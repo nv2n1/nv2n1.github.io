@@ -1,3 +1,4 @@
+{{- if and (ne .Kind "404") (ne .Layout "search") (ne .Layout "redirect") -}}
 {{/*
   Starts every AdSense unit on the page (ad.html emits no inline push script).
   Eager units load at once; units marked ad-lazy load only when they come
@@ -40,3 +41,4 @@
   lazy.forEach(function (el) { io.observe(el); });
 })();
 </script>
+{{- end -}}

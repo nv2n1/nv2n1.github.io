@@ -1,0 +1,16 @@
+{{ define "main" }}
+{{ $year := .Params.year | default .File.ContentBaseName }}
+{{ $posts := where (where site.RegularPages "Section" "posts") "Date.Year" (int $year) }}
+{{ $n := len $posts }}
+<h1>Posts from {{ $year }}</h1>
+
+<p>{{ $n }} {{ if eq $n 1 }}post{{ else }}posts{{ end }}.</p>
+
+<ul class="posts">
+  {{ range $posts.ByDate.Reverse }}
+  <li><time>{{ .Date.Format "2006-01-02" }}</time> <a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+  {{ end }}
+</ul>
+
+<p>Browse other years: <a href="/archive/">/archive/</a></p>
+{{ end }}

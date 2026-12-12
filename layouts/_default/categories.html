@@ -1,0 +1,74 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+<p>Every category is a learning topic inside an academy and learning path.</p>
+
+{{ $cats := site.Taxonomies.categories }}
+{{ $academyOrder := slice "linux-systems-administration-academy" "distributed-systems-academy" "programming-academy" "ai-engineering-hub" "web3-crypto-academy" }}
+{{ $pathMap := dict
+  "linux-systems-administration-academy" (slice "linux-essentials-path" "linux-sysadmin-path")
+  "distributed-systems-academy" (slice "advanced-systems-path" "security-cryptography-path")
+}}
+
+{{ range $academyKey := $academyOrder }}
+  {{ $academy := index hugo.Data.topics.academies $academyKey }}
+  {{ with $academy }}
+  <h2><a href="{{ .url }}">{{ .title }}</a></h2>
+  {{ $paths := index $pathMap $academyKey }}
+  {{ if $paths }}
+    {{ range $pathKey := $paths }}
+      {{ $path := index hugo.Data.topics.paths $pathKey }}
+      {{ with $path }}
+      <h3><a href="{{ .url }}">{{ .title }}</a></h3>
+      <ul>
+        {{ $items := slice }}
+        {{ range $catSlug, $meta := hugo.Data.topics.categories }}
+          {{ if eq ($meta.path | default "") $pathKey }}
+            {{ $tax := index $cats $catSlug }}
+            {{ $cnt := 0 }}{{ with $tax }}{{ $cnt = .Count }}{{ end }}
+            {{ if gt $cnt 0 }}
+              {{ $items = $items | append (dict "slug" $catSlug "title" $meta.title "count" $cnt) }}
+            {{ end }}
+          {{ end }}
+        {{ end }}
+        {{ range sort $items "count" "desc" }}
+        <li><a href="/category/{{ .slug }}/">{{ .title }}</a> ({{ .count }})</li>
+        {{ end }}
+      </ul>
+      {{ end }}
+    {{ end }}
+  {{ else }}
+    <h3>Topics</h3>
+    <ul>
+      {{ $items := slice }}
+      {{ range $catSlug, $meta := hugo.Data.topics.categories }}
+        {{ if eq ($meta.academy | default "") $academyKey }}
+          {{ $tax := index $cats $catSlug }}
+          {{ $cnt := 0 }}{{ with $tax }}{{ $cnt = .Count }}{{ end }}
+          {{ if gt $cnt 0 }}
+            {{ $items = $items | append (dict "slug" $catSlug "title" $meta.title "count" $cnt) }}
+          {{ end }}
+        {{ end }}
+      {{ end }}
+      {{ range sort $items "count" "desc" }}
+      <li><a href="/category/{{ .slug }}/">{{ .title }}</a> ({{ .count }})</li>
+      {{ end }}
+    </ul>
+  {{ end }}
+  {{ end }}
+{{ end }}
+
+{{ $unmapped := slice }}
+{{ range $slug, $tax := $cats }}
+  {{ if not (index hugo.Data.topics.categories $slug) }}
+    {{ $unmapped = $unmapped | append (dict "slug" $slug "title" ($slug | humanize) "count" $tax.Count) }}
+  {{ end }}
+{{ end }}
+{{ with $unmapped }}
+<h2>Other Categories</h2>
+<ul>
+  {{ range sort . "count" "desc" }}
+  <li><a href="/category/{{ .slug }}/">{{ .title }}</a> ({{ .count }})</li>
+  {{ end }}
+</ul>
+{{ end }}
+{{ end }}
