@@ -70,6 +70,7 @@ One caveat the table cannot show: in every case where user accounts are PQ-prote
 | 79 | Polygon | $0.65B | 4. Testing | ML-DSA-65, SLH-DSA | Devnet since Dec 3; mainnet hard fork next |
 | 87 | Starknet | $0.55B | 3. Opt-in live | STARK proofs, Falcon-512 | End-to-end PQ target 2027; settles via classical Ethereum |
 | 92 | Injective | $0.52B | 6. Roadmap | NIST lattice | In development, no dates |
+| 107 | Filecoin | $0.33B | 6. Roadmap | ML-DSA-65, leanSPHINCS (evaluating) | PQ accounts targeted early 2027 ([plan](https://filecoin.io/blog/filecoins-plan-for-quantum-safety)) |
 | 116 | Aptos | $0.30B | 5. Approved, awaiting activation | SLH-DSA-SHA2-128s (AIP-137) | Governance activation pending |
 | 184 | IOTA | $131M | 6. Roadmap | Classical today; PQ migration planned | See note below |
 | 186 | QRL | $130M | 1. PQ-native | XMSS ([ML-DSA-87 in QRL 2.0](/qrl-quantum-resistant-ledger-deep-research/)) | Zond smart-contract chain on testnet, mainnet gated on audits |
@@ -77,6 +78,7 @@ One caveat the table cannot show: in every case where user accounts are PQ-prote
 | 510 | QANplatform | $29M | 1. PQ-native | Lattice-based | * |
 | 709 | Abelian | $19M | 1. PQ-native | Lattice-based, privacy | * |
 | 1639 | Cellframe | $3.5M | 1. PQ-native | Dilithium/Falcon claims | * |
+
 
 \* No dated milestone announced; that is the nature of PQ-native chains, whose baseline already is the destination.
 
