@@ -7,1310 +7,831 @@ url: "/docs/linux/man/8-mount/"
 description: "mount – mount a filesystem"
 ---
 
-<p>mount &#8211; mount a filesystem</p>
-<h2>Synopsis</h2>
-<p><code>mount</code> [<code>-h</code>|<code>-V</code>] </p>
-<p> <code>mount</code> [<code>-l</code>] [<code>-t</code> <i>fstype</i>] </p>
-<p> <code>mount</code> <code>-a</code> [<code>-fFnrsvw</code>] [<code>-t</code> <i>fstype</i>] [<code>-O</code> <i>optlist</i>] </p>
-<p> <code>mount</code> [<code>-fnrsvw</code>] [<code>-o</code> <i>options</i>] <i>device</i>|<i>mountpoint</i> </p>
-<p> <code>mount</code> [<code>-fnrsvw</code>] [<code>-t</code> <i>fstype</i>] [<code>-o</code> <i>options</i>] <i>device mountpoint</i> </p>
-<p> <code>mount</code> <code>--bind</code>|<code>--rbind</code>|<code>--move</code> <i>olddir newdir</i> </p>
-<p> <code>mount</code> <code>--make</code>-[<code>shared</code>|<code>slave</code>|<code>private</code>|<code>unbindable</code>|<code>rshared</code>|<code>rslave</code>|<code>rprivate</code>|<code>runbindable</code>] <i>mountpoint</i></p>
-<h2>Description</h2>
-<p>All files accessible in a Unix system are arranged in one big tree, the file hierarchy, rooted at <i>/</i>. These files can be spread out over several devices. The <code>mount</code> command serves to attach the filesystem found on some device to the big file tree. Conversely, the <code><a href="/docs/linux/man/8-umount/">umount</a></code>(8) command will detach it again. The filesystem is used to control how data is stored on the device or provided in a virtual way by network or other services. </p>
-<p> The standard form of the <code>mount</code> command is:</p>
-<dl>
-<dd><code>mount -t</code> <i>type device dir</i>
-</dd></dl>
-<p> This tells the kernel to attach the filesystem found on <i>device</i> (which is of type <i>type</i>) at the directory <i>dir</i>. The option <code>-t</code> <i>type</i> is optional. The <code>mount</code> command is usually able to detect a filesystem. The root permissions are necessary to mount a filesystem by default. See section &quot;Non-superuser mounts&quot; below for more details. The previous contents (if any) and owner and mode of <i>dir</i> become invisible, and as long as this filesystem remains mounted, the pathname <i>dir</i> refers to the root of the filesystem on <i>device</i>. </p>
-<p> If only the directory or the device is given, for example:</p>
-<dl>
-<dd><code>mount /dir</code>
-</dd></dl>
-<p> then <code>mount</code> looks for a mountpoint (and if not found then for a device) in the <i>/etc/fstab</i> file. It&#8217;s possible to use the <code>--target</code> or <code>--source</code> options to avoid ambiguous interpretation of the given argument. For example:</p>
-<dl>
-<dd><code>mount --target /mountpoint</code>
-</dd></dl>
-<p> The same filesystem may be mounted more than once, and in some cases (e.g., network filesystems) the same filesystem may be mounted on the same mountpoint multiple times. The <code>mount</code> command does not implement any policy to control this behavior. All behavior is controlled by the kernel and it is usually specific to the filesystem driver. The exception is <code>--all</code>, in this case already mounted filesystems are ignored (see <code>--all</code> below for more details).</p>
-<h3>Listing the mounts</h3>
-<p>The listing mode is maintained for backward compatibility only. </p>
-<p> For more robust and customizable output use <code><a href="/docs/linux/man/8-findmnt/">findmnt</a></code>(8), <code>especially in your scripts</code>. Note that control characters in the mountpoint name are replaced with &#8216;?&#8217;. </p>
-<p> The following command lists all mounted filesystems (of type <i>type</i>):</p>
-<dl>
-<dd><code>mount</code> [<code>-l</code>] [<code>-t</code> <i>type</i>]
-</dd></dl>
-<p> The option <code>-l</code> adds labels to this listing. See below.</p>
-<h3>Indicating the device and filesystem</h3>
-<p>Most devices are indicated by a filename (of a block special device), like <i>/dev/sda1</i>, but there are other possibilities. For example, in the case of an NFS mount, <i>device</i> may look like <i>knuth.cwi.nl:/dir</i>. </p>
-<p> The device names of disk partitions are unstable; hardware reconfiguration, and adding or removing a device can cause changes in names. This is the reason why it&#8217;s strongly recommended to use filesystem or partition identifiers like UUID or LABEL. Currently supported identifiers (tags): </p>
-<p> LABEL=<i>label</i></p>
-<dl>
-<dd>Human readable filesystem identifier. See also <code>-L</code>.</dd></dl>
-<p> UUID=<i>uuid</i></p>
-<dl>
-<dd>Filesystem universally unique identifier. The format of the UUID is usually a series of hex digits separated by hyphens. See also <code>-U</code>. </dd>
-<p> Note that <code>mount</code> uses UUIDs as strings. The UUIDs from the command line or from <code><a href="/docs/linux/man/5-fstab/">fstab</a></code>(5) are not converted to internal binary representation. The string representation of the UUID should be based on lower case characters.</dl>
-<p> PARTLABEL=<i>label</i></p>
-<dl>
-<dd>Human readable partition identifier. This identifier is independent on filesystem and does not change by mkfs or mkswap operations It&#8217;s supported for example for GUID Partition Tables (GPT).</dd></dl>
-<p> PARTUUID=<i>uuid</i></p>
-<dl>
-<dd>Partition universally unique identifier. This identifier is independent on filesystem and does not change by mkfs or mkswap operations It&#8217;s supported for example for GUID Partition Tables (GPT).</dd></dl>
-<p> ID=<i>id</i></p>
-<dl>
-<dd>Hardware block device ID as generated by udevd. This identifier is usually based on WWN (unique storage identifier) and assigned by the hardware manufacturer. See <code>ls /dev/disk/by-id</code> for more details, this directory and running udevd is required. This identifier is not recommended for generic use as the identifier is not strictly defined and it depends on udev, udev rules and hardware.</dd></dl>
-<p> The command <code>lsblk --fs</code> provides an overview of filesystems, LABELs and UUIDs on available block devices. The command <code>blkid -p &lt;device&gt;</code> provides details about a filesystem on the specified device. </p>
-<p> Don&#8217;t forget that there is no guarantee that UUIDs and labels are really unique, especially if you move, share or copy the device. Use <code>lsblk -o +UUID,PARTUUID</code> to verify that the UUIDs are really unique in your system. </p>
-<p> The recommended setup is to use tags (e.g. <code>UUID</code>=<i>uuid</i>) rather than <i>/dev/disk/by-{label,uuid,id,partuuid,partlabel}</i> udev symlinks in the <i>/etc/fstab</i> file. Tags are more readable, robust and portable. The <code><a href="/docs/linux/man/8-mount/">mount</a></code>(8) command internally uses udev symlinks, so the use of symlinks in <i>/etc/fstab</i> has no advantage over tags. For more details see <code><a href="/docs/linux/man/3-libblkid/">libblkid</a></code>(3). </p>
-<p> The <i>proc</i> filesystem is not associated with a special device, and when mounting it, an arbitrary keyword &#8211; for example, <i>proc</i> &#8211; can be used instead of a device specification. (The customary choice <i>none</i> is less fortunate: the error message &#8216;none already mounted&#8217; from <code>mount</code> can be confusing.)</p>
-<h3>The files /etc/fstab, /etc/mtab and /proc/mounts</h3>
-<p>The file <i>/etc/fstab</i> (see <code><a href="/docs/linux/man/5-fstab/">fstab</a></code>(5)), may contain lines describing what devices are usually mounted where, using which options. The default location of the <code><a href="/docs/linux/man/5-fstab/">fstab</a></code>(5) file can be overridden with the <code>--fstab</code> <i>path</i> command-line option (see below for more details). </p>
-<p> The command</p>
-<dl>
-<dd><code>mount -a</code> [<code>-t</code> <i>type</i>] [<code>-O</code> <i>optlist</i>]
-</dd></dl>
-<p> (usually given in a bootscript) causes all filesystems mentioned in <i>fstab</i> (of the proper type and/or having or not having the proper options) to be mounted as indicated, except for those whose line contains the <code>noauto</code> keyword. Adding the <code>-F</code> option will make <code>mount</code> fork, so that the filesystems are mounted in parallel. </p>
-<p> When mounting a filesystem mentioned in <i>fstab</i> or <i>mtab</i>, it suffices to specify on the command line only the device, or only the mount point. </p>
-<p> The programs <code>mount</code> and <code><a href="/docs/linux/man/8-umount/">umount</a></code>(8) traditionally maintained a list of currently mounted filesystems in the file <i>/etc/mtab</i>. The support for regular classic <i>/etc/mtab</i> is completely disabled at compile time by default, because on current Linux systems it is better to make <i>/etc/mtab</i> a symlink to <i>/proc/mounts</i> instead. The regular <i>mtab</i> file maintained in userspace cannot reliably work with namespaces, containers and other advanced Linux features. If the regular <i>mtab</i> support is enabled, then it&#8217;s possible to use the file as well as the symlink. </p>
-<p> If no arguments are given to <code>mount</code>, the list of mounted filesystems is printed. </p>
-<p> If you want to override mount options from <i>/etc/fstab</i>, you have to use the <code>-o</code> option:</p>
-<dl>
-<dd><code>mount</code> <i>device</i>*<code>*</code>|<i>dir</i> <code>-o</code> <i>options</i>
-</dd></dl>
-<p> and then the mount options from the command line will be appended to the list of options from <i>/etc/fstab</i>. This default behaviour can be changed using the <code>--options-mode</code> command-line option. The usual behavior is that the last option wins if there are conflicting ones. </p>
-<p> The <code>mount</code> program does not read the <i>/etc/fstab</i> file if both <i>device</i> (or LABEL, UUID, ID, PARTUUID or PARTLABEL) and <i>dir</i> are specified. For example, to mount device <code>foo</code> at <code>/dir</code>:</p>
-<dl>
-<dd><code>mount /dev/foo /dir</code>
-</dd></dl>
-<p> This default behaviour can be changed by using the <code>--options-source-force</code> command-line option to always read configuration from <i>fstab</i>. For non-root users <code>mount</code> always reads the <i>fstab</i> configuration.</p>
-<h3>Non-superuser mounts</h3>
-<p>Normally, only the superuser can mount filesystems. However, when <i>fstab</i> contains the <code>user</code> option on a line, anybody can mount the corresponding filesystem. </p>
-<p> Thus, given a line</p>
-<dl>
-<dd><code>/dev/cdrom /cd iso9660 ro,user,noauto,unhide</code>
-</dd></dl>
-<p> any user can mount the iso9660 filesystem found on an inserted CDROM using the command:</p>
-<dl>
-<dd><code>mount /cd</code>
-</dd></dl>
-<p> Note that <code>mount</code> is very strict about non-root users and all paths specified on command line are verified before <i>fstab</i> is parsed or a helper program is executed. It&#8217;s strongly recommended to use a valid mountpoint to specify filesystem, otherwise <code>mount</code> may fail. For example it&#8217;s a bad idea to use NFS or CIFS source on command line. </p>
-<p> Since util-linux 2.35, <code>mount</code> does not exit when user permissions are inadequate according to libmount&#8217;s internal security rules. Instead, it drops suid permissions and continues as regular non-root user. This behavior supports use-cases where root permissions are not necessary (e.g., fuse filesystems, user namespaces, etc). </p>
-<p> For more details, see <code><a href="/docs/linux/man/5-fstab/">fstab</a></code>(5). Only the user that mounted a filesystem can unmount it again. If any user should be able to unmount it, then use <code>users</code> instead of <code>user</code> in the <i>fstab</i> line. The <code>owner</code> option is similar to the <code>user</code> option, with the restriction that the user must be the owner of the special file. This may be useful e.g. for <i>/dev/fd</i> if a login script makes the console user owner of this device. The <code>group</code> option is similar, with the restriction that the user must be a member of the group of the special file.</p>
-<h3>Bind mount operation</h3>
-<p>Remount part of the file hierarchy somewhere else. The call is:</p>
-<dl>
-<dd><code>mount --bind</code> <i>olddir newdir</i>
-</dd></dl>
-<p> or by using this <i>fstab</i> entry:</p>
-<dl>
-<dd><code>/</code><i>olddir</i> <code>/</code><i>newdir</i> <code>none bind</code>
-</dd></dl>
-<p> After this call the same contents are accessible in two places. </p>
-<p> It is important to understand that &quot;bind&quot; does not create any second-class or special node in the kernel VFS. The &quot;bind&quot; is just another operation to attach a filesystem. There is nowhere stored information that the filesystem has been attached by a &quot;bind&quot; operation. The <i>olddir</i> and <i>newdir</i> are independent and the <i>olddir</i> may be unmounted. </p>
-<p> One can also remount a single file (on a single file). It&#8217;s also possible to use a bind mount to create a mountpoint from a regular directory, for example:</p>
-<dl>
-<dd><code>mount --bind foo foo</code>
-</dd></dl>
-<p> The bind mount call attaches only (part of) a single filesystem, not possible submounts. The entire file hierarchy including submounts can be attached a second place by using:</p>
-<dl>
-<dd><code>mount --rbind</code> <i>olddir newdir</i>
-</dd></dl>
-<p> Note that the filesystem mount options maintained by the kernel will remain the same as those on the original mount point. The userspace mount options (e.g., _netdev) will not be copied by <code>mount</code> and it&#8217;s necessary to explicitly specify the options on the <code>mount</code> command line. </p>
-<p> Since util-linux 2.27 <code>mount</code> permits changing the mount options by passing the relevant options along with <code>--bind</code>. For example:</p>
-<dl>
-<dd><code>mount -o bind,ro foo foo</code>
-</dd></dl>
-<p> This feature is not supported by the Linux kernel; it is implemented in userspace by an additional <code><a href="/docs/linux/man/2-mount/">mount</a></code>(2) remounting system call. This solution is not atomic. </p>
-<p> The alternative (classic) way to create a read-only bind mount is to use the remount operation, for example:</p>
-<dl>
-<dd><code>mount --bind</code> <i>olddir newdir</i> <code>mount -o remount,bind,ro</code> <i>olddir newdir</i>
-</dd></dl>
-<p> Note that a read-only bind will create a read-only mountpoint (VFS entry), but the original filesystem superblock will still be writable, meaning that the <i>olddir</i> will be writable, but the <i>newdir</i> will be read-only. </p>
-<p> It&#8217;s also possible to change nosuid, nodev, noexec, noatime, nodiratime and relatime VFS entry flags via a &quot;remount,bind&quot; operation. The other flags (for example filesystem-specific flags) are silently ignored. It&#8217;s impossible to change mount options recursively (for example with <code>-o rbind,ro</code>). </p>
-<p> Since util-linux 2.31, <code>mount</code> ignores the <code>bind</code> flag from <i>/etc/fstab</i> on a <code>remount</code> operation (if &quot;-o remount&quot; is specified on command line). This is necessary to fully control mount options on remount by command line. In previous versions the bind flag has been always applied and it was impossible to re-define mount options without interaction with the bind semantic. This <code>mount</code> behavior does not affect situations when &quot;remount,bind&quot; is specified in the <i>/etc/fstab</i> file.</p>
-<h3>The move operation</h3>
-<p>Move a <code>mounted tree</code> to another place (atomically). The call is:</p>
-<dl>
-<dd><code>mount --move</code> <i>olddir newdir</i>
-</dd></dl>
-<p> This will cause the contents which previously appeared under <i>olddir</i> to now be accessible under <i>newdir</i>. The physical location of the files is not changed. Note that <i>olddir</i> has to be a mountpoint. </p>
-<p> Note also that moving a mount residing under a shared mount is invalid and unsupported. Use <code>findmnt -o TARGET,PROPAGATION</code> to see the current propagation flags.</p>
-<h3>Shared subtree operations</h3>
-<p>Since Linux 2.6.15 it is possible to mark a mount and its submounts as shared, private, slave or unbindable. A shared mount provides the ability to create mirrors of that mount such that mounts and unmounts within any of the mirrors propagate to the other mirror. A slave mount receives propagation from its master, but not vice versa. A private mount carries no propagation abilities. An unbindable mount is a private mount which cannot be cloned through a bind operation. The detailed semantics are documented in <i>Documentation/filesystems/sharedsubtree.txt</i> file in the kernel source tree; see also <code><a href="/docs/linux/man/7-mount_namespaces/">mount_namespaces</a></code>(7). </p>
-<p> Supported operations are: </p>
-<dl>
-<dd>
-<pre>mount --make-shared mountpoint
+<p>mount – mount a filesystem</p> <h2>SYNOPSIS</h2>
+<p>mount [-h|-V]</p><p>mount [-l] [-t fstype]</p><p>mount -a [-F] [-fnrsvw] [-t fstype] [-O optlist]</p><p>mount [-fnrsvw] [-o options] device|mountpoint</p><p>mount [-fnrsvw] [-o options] [-t fstype] device mountpoint</p><p>mount --bind|--rbind|--move olddir newdir</p><p>mount --make-[r]{shared|slave|private|unbindable} mountpoint</p><h2>DESCRIPTION</h2>
+<p>All files accessible in a Unix system are arranged in one big tree, the file hierarchy, rooted at <i>/</i>. These files can be spread out over several devices. The <b>mount</b> command serves to attach the filesystem found on some device to the big file tree. Conversely, the <b><a href="/docs/linux/man/8-umount/">umount</a></b>(8) command will detach it again. The filesystem is used to control how data is stored on the device or provided in a virtual way by network or other services.</p>
+<p>The standard form of the <b>mount</b> command is:</p> <p><b>mount -t</b> <i>type device dir</i> <br/>
+</p> <p>This tells the kernel to attach the filesystem found on <i>device</i> (which is of type <i>type</i>) at the directory <i>dir</i>. The option <b>-t</b> <i>type</i> is optional. The <b>mount</b> command is usually able to detect a filesystem. The root permissions are necessary to mount a filesystem by default. See section &quot;Non-superuser mounts&quot; below for more details. The previous contents (if any) and owner and mode of <i>dir</i> become invisible, and as long as this filesystem remains mounted, the pathname <i>dir</i> refers to the root of the filesystem on <i>device</i>.</p>
+<p>If only the directory or the device is given, for example:</p> <p><b>mount</b> <i>/dir</i> <br/>
+</p> <p>then <b>mount</b> looks for a mountpoint (and if not found then for a device) in the <i>/etc/fstab</i> file. It’s possible to use the <b>--target</b> or <b>--source</b> options to avoid ambiguous interpretation of the given argument. For example:</p> <p><b>mount --target</b> <i>/mountpoint</i> <br/>
+</p> <p>The same filesystem may be mounted more than once, and in some cases (e.g., network filesystems) the same filesystem may be mounted on the same mountpoint multiple times. The <b>mount</b> command does not implement any policy to control this behavior. All behavior is controlled by the kernel and it is usually specific to the filesystem driver. The exception is <b>--all</b>, in this case already mounted filesystems are ignored (see <b>--all</b> below for more details).</p> <h3>Listing the mounts</h3>
+<p>The listing mode is maintained for backward compatibility only.</p>
+<p>For more robust and customizable output use <b><a href="/docs/linux/man/8-findmnt/">findmnt</a></b>(8), <b>especially in your scripts</b>. Note that control characters in the mountpoint name are replaced with '?'.</p>
+<p>The following command lists all mounted filesystems (of type <i>type</i>):</p> <p><b>mount</b> [<b>-l</b>] [<b>-t</b> <i>type</i>] <br/>
+</p> <p>The option <b>-l</b> adds labels to this listing. See below.</p> <h3>Indicating the device and filesystem</h3>
+<p>Most devices are indicated by a filename (of a block special device), like <i>/dev/sda1</i>, but there are other possibilities. For example, in the case of an NFS mount, <i>device</i> may look like <i>knuth.cwi.nl:/dir</i>.</p>
+<p>The device names of disk partitions are unstable; hardware reconfiguration, and adding or removing a device can cause changes in names. This is the reason why it’s strongly recommended to use filesystem or partition identifiers like UUID or LABEL. Currently supported identifiers (tags):</p>
+<p>LABEL=<i>label</i></p>
+<p>Human readable filesystem identifier. See also <b>-L</b>.</p>
+<p>UUID=<i>uuid</i></p>
+<p>Filesystem universally unique identifier. The format of the UUID is usually a series of hex digits separated by hyphens. See also <b>-U</b>.</p><p>Note that <b>mount</b> uses UUIDs as strings. The UUIDs from the command line or from <b><a href="/docs/linux/man/5-fstab/">fstab</a></b>(5) are not converted to internal binary representation. The string representation of the UUID should be based on lower case characters.</p> <p>PARTLABEL=<i>label</i></p>
+<p>Human readable partition identifier. This identifier is independent on filesystem and does not change by <b>mkfs</b> or <b>mkswap</b> operations. It’s supported for example for GUID Partition Tables (GPT).</p>
+<p>PARTUUID=<i>uuid</i></p>
+<p>Partition universally unique identifier. This identifier is independent on filesystem and does not change by <b>mkfs</b> or <b>mkswap</b> operations. It’s supported for example for GUID Partition Tables (GPT).</p>
+<p>ID=<i>id</i></p>
+<p>Hardware block device ID as generated by udevd. This identifier is usually based on WWN (unique storage identifier) and assigned by the hardware manufacturer. See <b>ls /dev/disk/by-id</b> for more details, this directory and running udevd is required. This identifier is not recommended for generic use as the identifier is not strictly defined and it depends on udev, udev rules and hardware.</p>
+<p>The command <b>lsblk --fs</b> provides an overview of filesystems, LABELs and UUIDs on available block devices. The command <b>blkid -p &lt;device&gt;</b> provides details about a filesystem on the specified device.</p>
+<p>Don’t forget that there is no guarantee that UUIDs and labels are really unique, especially if you move, share or copy the device. Use <b>lsblk -o +UUID,PARTUUID</b> to verify that the UUIDs are really unique in your system.</p>
+<p>The recommended setup is to use tags (e.g. <b>UUID</b>=<i>uuid</i>) rather than <i>/dev/disk/by-{label,uuid,id,partuuid,partlabel}</i> udev symlinks in the <i>/etc/fstab</i> file. Tags are more readable, robust and portable. The <b><a href="/docs/linux/man/8-mount/">mount</a></b>(8) command internally uses udev symlinks, so the use of symlinks in <i>/etc/fstab</i> has no advantage over tags. For more details see <b><a href="/docs/linux/man/3-libblkid/">libblkid</a></b>(3).</p>
+<p>The <i>proc</i> filesystem is not associated with a special device, and when mounting it, an arbitrary keyword - for example, <i>proc</i> - can be used instead of a device specification. (The customary choice <i>none</i> is less fortunate: the error message 'none already mounted' from <b>mount</b> can be confusing.)</p> <h3>The files /etc/fstab, /etc/mtab and /proc/mounts</h3>
+<p>The file <i>/etc/fstab</i> (see <b><a href="/docs/linux/man/5-fstab/">fstab</a></b>(5)), may contain lines describing what devices are usually mounted where, using which options. The default location of the <b><a href="/docs/linux/man/5-fstab/">fstab</a></b>(5) file can be overridden with the <b>--fstab</b> <i>path</i> command-line option (see below for more details).</p>
+<p>The command</p> <p><b>mount -a</b> [<b>-t</b> <i>type</i>] [<b>-O</b> <i>optlist</i>] <br/>
+</p> <p>(usually given in a bootscript) causes all filesystems mentioned in <i>fstab</i> (of the proper type and/or having or not having the proper options) to be mounted as indicated, except for those whose line contains the <b>noauto</b> keyword. Adding the <b>-F</b> option will make <b>mount</b> fork, so that the filesystems are mounted in parallel.</p>
+<p>When mounting a filesystem mentioned in <i>fstab</i> or <i>mtab</i>, it suffices to specify on the command line only the device, or only the mount point.</p>
+<p>The programs <b>mount</b> and <b><a href="/docs/linux/man/8-umount/">umount</a></b>(8) traditionally maintained a list of currently mounted filesystems in the file <i>/etc/mtab</i>. The support for regular classic <i>/etc/mtab</i> is completely disabled at compile time by default, because on current Linux systems it is better to make <i>/etc/mtab</i> a symlink to <i>/proc/mounts</i> instead. The regular <i>mtab</i> file maintained in userspace cannot reliably work with namespaces, containers and other advanced Linux features. If the regular <i>mtab</i> support is enabled, then it’s possible to use the file as well as the symlink.</p>
+<p>If no arguments are given to <b>mount</b>, the list of mounted filesystems is printed.</p>
+<p>If you want to override mount options from <i>/etc/fstab</i>, you have to use the <b>-o</b> option:</p> <p><b>mount</b> <i>device</i>|<i>dir</i> <b>-o</b> <i>options</i> <br/>
+</p> <p>and then the mount options from the command line will be appended to the list of options from <i>/etc/fstab</i>. This default behaviour can be changed using the <b>--options-mode</b> command-line option. The usual behavior is that the last option wins if there are conflicting ones.</p>
+<p>The <b>mount</b> program does not read the <i>/etc/fstab</i> file if both <i>device</i> (or LABEL, UUID, ID, PARTUUID or PARTLABEL) and <i>dir</i> are specified. For example, to mount device <b>foo</b> at <b>/dir</b>:</p> <p><b>mount /dev/foo /dir</b> <br/>
+</p> <p>This default behaviour can be changed by using the <b>--options-source-force</b> command-line option to always read configuration from <i>fstab</i>. For non-root users <b>mount</b> always reads the <i>fstab</i> configuration.</p> <h3>Non-superuser mounts</h3>
+<p>Normally, only the superuser can mount filesystems. However, when <i>fstab</i> contains the <b>user</b> option on a line, anybody can mount the corresponding filesystem.</p>
+<p>Thus, given a line</p> <p><b>/dev/cdrom /cd iso9660 ro,user,noauto,unhide</b> <br/>
+</p> <p>any user can mount the iso9660 filesystem found on an inserted CDROM using the command:</p> <p><b>mount /cd</b> <br/>
+</p> <p>Note that <b>mount</b> is very strict about non-root users and all paths specified on command line are verified before <i>fstab</i> is parsed or a helper program is executed. It’s strongly recommended to use a valid mountpoint to specify filesystem, otherwise <b>mount</b> may fail. For example it’s a bad idea to use NFS or CIFS source on command line.</p>
+<p>Since util-linux 2.35, <b>mount</b> does not exit when user permissions are inadequate according to libmount’s internal security rules. Instead, it drops suid permissions and continues as regular non-root user. This behavior supports use-cases where root permissions are not necessary (e.g., fuse filesystems, user namespaces, etc).</p>
+<p>For more details, see <b><a href="/docs/linux/man/5-fstab/">fstab</a></b>(5). Only the user that mounted a filesystem can unmount it again. If any user should be able to unmount it, then use <b>users</b> instead of <b>user</b> in the <i>fstab</i> line. The <b>owner</b> option is similar to the <b>user</b> option, with the restriction that the user must be the owner of the special file. This may be useful e.g. for <i>/dev/fd</i> if a login script makes the console user owner of this device. The <b>group</b> option is similar, with the restriction that the user must be a member of the group of the special file.</p>
+<p>The <b>user</b> mount option is accepted if no username is specified. If used in the format <b>user=someone</b>, the option is silently ignored and visible only for external mount helpers (/sbin/mount.&lt;type&gt;) for compatibility with some network filesystems.</p>
+
+<p><br/>
+<b>Warning</b></p><p>When using the legacy <b><a href="/docs/linux/man/2-mount/">mount</a></b>(2) syscall (on older kernels without the new mount API), the mount target path is resolved by the kernel at syscall time. This means there is an inherent time-of-check-to-time-of-use (TOCTOU) window between the permission verification and the actual mount operation. If an ancestor directory of the mount target is writable by the unprivileged user, a path component could be swapped to redirect the mount to an unintended location. The new mount API (available since Linux 5.2) eliminates this issue by using file-descriptor-based target resolution. Administrators should ensure that mount target paths for <b>user</b> mounts do not traverse directories writable by unprivileged users.</p>
+ <h3>Bind mount operation</h3>
+<p>Remount part of the file hierarchy somewhere else. The call is:</p> <p><b>mount --bind</b> <i>olddir newdir</i> <br/>
+</p> <p>or by using this <i>fstab</i> entry:</p> <p><b>/</b><i>olddir</i> <b>/</b><i>newdir</i> <b>none bind</b> <br/>
+</p> <p>After this call the same contents are accessible in two places.</p>
+<p>It is important to understand that &quot;bind&quot; does not create any second-class or special node in the kernel VFS. The &quot;bind&quot; is just another operation to attach a filesystem. There is nowhere stored information that the filesystem has been attached by a &quot;bind&quot; operation. The <i>olddir</i> and <i>newdir</i> are independent and the <i>olddir</i> may be unmounted.</p>
+<p>One can also remount a single file (on a single file). It’s also possible to use a bind mount to create a mountpoint from a regular directory, for example:</p> <p><b>mount --bind foo foo</b> <br/>
+</p> <p>The bind mount call attaches only (part of) a single filesystem, not possible submounts. The entire file hierarchy including submounts can be attached a second place by using:</p> <p><b>mount --rbind</b> <i>olddir newdir</i> <br/>
+</p> <p>Note that the filesystem mount options maintained by the kernel will remain the same as those on the original mount point. The userspace mount options (e.g., _netdev) will not be copied by <b>mount</b> and it’s necessary to explicitly specify the options on the <b>mount</b> command line.</p>
+<p>Since util-linux 2.27 <b>mount</b> permits changing the mount options by passing the relevant options along with <b>--bind</b>. For example:</p> <p><b>mount -o bind,ro foo foo</b> <br/>
+</p> <p>This feature is not supported by the Linux kernel; it is implemented in userspace by an additional <b><a href="/docs/linux/man/2-mount/">mount</a></b>(2) remounting system call. This solution is not atomic.</p>
+<p>The alternative (classic) way to create a read-only bind mount is to use the remount operation, for example:</p> <p><b>mount --bind</b> <i>olddir newdir</i></p>
+<p><b>mount -o remount,bind,ro</b> <i>olddir newdir</i> <br/>
+</p> <p>Note that a read-only bind will create a read-only mountpoint (VFS entry), but the original filesystem superblock will still be writable, meaning that the <i>olddir</i> will be writable, but the <i>newdir</i> will be read-only.</p>
+<p>It’s also possible to change nosuid, nodev, noexec, noatime, nodiratime, relatime and nosymfollow VFS entry flags via a &quot;remount,bind&quot; operation. The other flags (for example filesystem-specific flags) are silently ignored. The classic <b><a href="/docs/linux/man/2-mount/">mount</a></b>(2) system call does not allow to change mount options recursively (for example with <b>-o rbind,ro</b>). The recursive semantic is possible with a new <b>mount_setattr</b>(2) kernel system call and it’s supported since libmount from util-linux v2.39 by a new experimental &quot;recursive&quot; option argument (e.g. <b>-o rbind,ro=recursive</b>). For more details see the <b>FILESYSTEM-INDEPENDENT MOUNT OPTIONS</b> section.</p>
+<p>Since util-linux 2.31, <b>mount</b> ignores the <b>bind</b> flag from <i>/etc/fstab</i> on a <b>remount</b> operation (if <b>-o remount</b> is specified on command line). This is necessary to fully control mount options on remount by command line. In previous versions the bind flag has been always applied and it was impossible to re-define mount options without interaction with the bind semantic. This <b>mount</b> behavior does not affect situations when &quot;remount,bind&quot; is specified in the <i>/etc/fstab</i> file.</p>
+<p>Since util-linux 2.39, <b>mount</b> may use the new kernel mount API if it is available. This new kernel interface provides a more precise way to work with mountpoint attributes. For example, the <b>-o bind,rw</b> operation will create a read-write node even if the original node was read-only. This was impossible with the old classic <a href="/docs/linux/man/2-mount/">mount</a>(2) syscall, where the read-only VFS flag was inherited from the original node.</p> <h3>The move operation</h3>
+<p>Move a <b>mounted tree</b> to another place (atomically). The call is:</p> <p><b>mount --move</b> <i>olddir newdir</i> <br/>
+</p> <p>This will cause the contents which previously appeared under <i>olddir</i> to now be accessible under <i>newdir</i>. The physical location of the files is not changed. Note that <i>olddir</i> has to be a mountpoint.</p>
+<p>Note also that moving a mount residing under a shared mount is invalid and unsupported. Use <b>findmnt -o TARGET,PROPAGATION</b> to see the current propagation flags.</p> <h3>Shared subtree operations</h3>
+<p>Since Linux 2.6.15 it is possible to mark a mount and its submounts as shared, private, slave or unbindable. A shared mount provides the ability to create mirrors of that mount such that mounts and unmounts within any of the mirrors propagate to the other mirror. A slave mount receives propagation from its master, but not vice versa. A private mount carries no propagation abilities. An unbindable mount is a private mount which cannot be cloned through a bind operation. The detailed semantics are documented in <i>Documentation/filesystems/sharedsubtree.txt</i> file in the kernel source tree; see also <b><a href="/docs/linux/man/7-mount_namespaces/">mount_namespaces</a></b>(7).</p>
+<p>Supported operations are:</p>
+ <pre>mount --make-shared mountpoint
 mount --make-slave mountpoint
 mount --make-private mountpoint
-mount --make-unbindable mountpoint</pre>
-</dd></dl>
-<p> The following commands allow one to recursively change the type of all the mounts under a given mountpoint. </p>
-<dl>
-<dd>
-<pre>mount --make-rshared mountpoint
+mount --make-unbindable mountpoint</pre> <p>The following commands allow one to recursively change the type of all the mounts under a given mountpoint.</p>
+ <pre>mount --make-rshared mountpoint
 mount --make-rslave mountpoint
 mount --make-rprivate mountpoint
-mount --make-runbindable mountpoint</pre>
-</dd></dl>
-<p> <code><a href="/docs/linux/man/8-mount/">mount</a></code>(8) <code>does not read</code> <code><a href="/docs/linux/man/5-fstab/">fstab</a></code>(5) when a <code>--make-</code>* operation is requested. All necessary information has to be specified on the command line. </p>
-<p> Note that the Linux kernel does not allow changing multiple propagation flags with a single <code><a href="/docs/linux/man/2-mount/">mount</a></code>(2) system call, and the flags cannot be mixed with other mount options and operations. </p>
-<p> Since util-linux 2.23 the <code>mount</code> command can be used to do more propagation (topology) changes by one <code><a href="/docs/linux/man/8-mount/">mount</a></code>(8) call and do it also together with other mount operations. The propagation flags are applied by additional <code><a href="/docs/linux/man/2-mount/">mount</a></code>(2) system calls when the preceding mount operations were successful. Note that this use case is not atomic. It is possible to specify the propagation flags in <code><a href="/docs/linux/man/5-fstab/">fstab</a></code>(5) as mount options (<code>private</code>, <code>slave</code>, <code>shared</code>, <code>unbindable</code>, <code>rprivate</code>, <code>rslave</code>, <code>rshared</code>, <code>runbindable</code>). </p>
-<p> For example: </p>
-<dl>
-<dd>
-<pre>mount --make-private --make-unbindable /dev/sda1 /foo</pre>
-</dd></dl>
-<p> is the same as: </p>
-<dl>
-<dd>
-<pre>mount /dev/sda1 /foo
+mount --make-runbindable mountpoint</pre> <p><b>mount</b> <b>does not read</b> <b><a href="/docs/linux/man/5-fstab/">fstab</a></b>(5) when a <b>--make-</b>* operation is requested. All necessary information has to be specified on the command line.</p>
+<p>Note that the Linux kernel does not allow changing multiple propagation flags with a single <b><a href="/docs/linux/man/2-mount/">mount</a></b>(2) system call, and the flags cannot be mixed with other mount options and operations.</p>
+<p>Since util-linux 2.23 the <b>mount</b> command can be used to do more propagation (topology) changes by one <b><a href="/docs/linux/man/8-mount/">mount</a></b>(8) call and do it also together with other mount operations. The propagation flags are applied by additional <b><a href="/docs/linux/man/2-mount/">mount</a></b>(2) system calls when the preceding mount operations were successful. Note that this use case is not atomic. It is possible to specify the propagation flags in <b><a href="/docs/linux/man/5-fstab/">fstab</a></b>(5) as mount options (<b>private</b>, <b>slave</b>, <b>shared</b>, <b>unbindable</b>, <b>rprivate</b>, <b>rslave</b>, <b>rshared</b>, <b>runbindable</b>).</p>
+<p>For example:</p>
+ <pre>mount --make-private --make-unbindable /dev/sda1 /foo</pre> <p>is the same as:</p>
+ <pre>mount /dev/sda1 /foo
 mount --make-private /foo
-mount --make-unbindable /foo</pre>
-</dd></dl>
-<h2>Command-Line Options</h2>
-<p>The full set of mount options used by an invocation of <code>mount</code> is determined by first extracting the mount options for the filesystem from the <i>fstab</i> table, then applying any options specified by the <code>-o</code> argument, and finally applying a <code>-r</code> or <code>-w</code> option, when present. </p>
-<p> The <code>mount</code> command does not pass all command-line options to the <code>/sbin/mount.</code><i>suffix</i> mount helpers. The interface between <code>mount</code> and the mount helpers is described below in the section <code>EXTERNAL HELPERS</code>. </p>
-<p> Command-line options available for the <code>mount</code> command are: </p>
-<p> <code>-a</code>, <code>--all</code></p>
-<dl>
-<dd>Mount all filesystems (of the given types) mentioned in <i>fstab</i> (except for those whose line contains the <code>noauto</code> keyword). The filesystems are mounted following their order in <i>fstab</i>. The <code>mount</code> command compares filesystem source, target (and fs root for bind mount or btrfs) to detect already mounted filesystems. The kernel table with already mounted filesystems is cached during <code>mount --all</code>. This means that all duplicated <i>fstab</i> entries will be mounted. </dd>
-<p> The option <code>--all</code> is possible to use for remount operation too. In this case all filters (<code>-t</code> and <code>-O</code>) are applied to the table of already mounted filesystems. </p>
-<p> Since version 2.35 is possible to use the command line option <code>-o</code> to alter mount options from <i>fstab</i> (see also <code>--options-mode</code>). </p>
-<p> Note that it is a bad practice to use <code>mount -a</code> for <i>fstab</i> checking. The recommended solution is <code>findmnt --verify</code>.</dl>
-<p> <code>-B</code>, <code>--bind</code></p>
-<dl>
-<dd>Remount a subtree somewhere else (so that its contents are available in both places). See above, under <code>Bind mounts</code>.</dd></dl>
-<p> <code>-c</code>, <code>--no-canonicalize</code></p>
-<dl>
-<dd>Don&#8217;t canonicalize paths. The <code>mount</code> command canonicalizes all paths (from the command line or <i>fstab</i>) by default. This option can be used together with the <code>-f</code> flag for already canonicalized absolute paths. The option is designed for mount helpers which call <code>mount -i</code>. It is strongly recommended to not use this command-line option for normal mount operations. </dd>
-<p> Note that <code>mount</code> does not pass this option to the <code>/sbin/mount.</code><i>type</i> helpers.</dl>
-<p> <code>-F</code>, <code>--fork</code></p>
-<dl>
-<dd>(Used in conjunction with <code>-a</code>.) Fork off a new incarnation of <code>mount</code> for each device. This will do the mounts on different devices or different NFS servers in parallel. This has the advantage that it is faster; also NFS timeouts proceed in parallel. A disadvantage is that the order of the mount operations is undefined. Thus, you cannot use this option if you want to mount both <i>/usr</i> and <i>/usr/spool</i>.</dd></dl>
-<p> <code>-f, --fake</code></p>
-<dl>
-<dd>Causes everything to be done except for the actual system call; if it&#8217;s not obvious, this &quot;fakes&quot; mounting the filesystem. This option is useful in conjunction with the <code>-v</code> flag to determine what the <code>mount</code> command is trying to do. It can also be used to add entries for devices that were mounted earlier with the <code>-n</code> option. The <code>-f</code> option checks for an existing record in <i>/etc/mtab</i> and fails when the record already exists (with a regular non-fake mount, this check is done by the kernel).</dd></dl>
-<p> <code>-i, --internal-only</code></p>
-<dl>
-<dd>Don&#8217;t call the <code>/sbin/mount.</code><i>filesystem</i> helper even if it exists.</dd></dl>
-<p> <code>-L</code>, <code>--label</code> <i>label</i></p>
-<dl>
-<dd>Mount the partition that has the specified <i>label</i>.</dd></dl>
-<p> <code>-l</code>, <code>--show-labels</code></p>
-<dl>
-<dd>Add the labels in the mount output. <code>mount</code> must have permission to read the disk device (e.g. be set-user-ID root) for this to work. One can set such a label for ext2, ext3 or ext4 using the <code><a href="/docs/linux/man/8-e2label/">e2label</a></code>(8) utility, or for XFS using <code><a href="/docs/linux/man/8-xfs_admin/">xfs_admin</a></code>(8), or for reiserfs using <code><a href="/docs/linux/man/8-reiserfstune/">reiserfstune</a></code>(8).</dd></dl>
-<p> <code>-M</code>, <code>--move</code></p>
-<dl>
-<dd>Move a subtree to some other place. See above, the subsection <code>The move operation</code>.</dd></dl>
-<p> <code>-n</code>, <code>--no-mtab</code></p>
-<dl>
-<dd>Mount without writing in <i>/etc/mtab</i>. This is necessary for example when <i>/etc</i> is on a read-only filesystem.</dd></dl>
-<p> <code>-N</code>, <code>--namespace</code> <i>ns</i></p>
-<dl>
-<dd>Perform the mount operation in the mount namespace specified by <i>ns</i>. <i>ns</i> is either PID of process running in that namespace or special file representing that namespace. </dd>
-<p> <code>mount</code> switches to the mount namespace when it reads <i>/etc/fstab</i>, writes <i>/etc/mtab: (or writes to _/run/mount</i>) and calls the <code><a href="/docs/linux/man/2-mount/">mount</a></code>(2) system call, otherwise it runs in the original mount namespace. This means that the target namespace does not have to contain any libraries or other requirements necessary to execute the <code><a href="/docs/linux/man/2-mount/">mount</a></code>(2) call. </p>
-<p> See <code><a href="/docs/linux/man/7-mount_namespaces/">mount_namespaces</a></code>(7) for more information.</dl>
-<p> <code>-O</code>, <code>--test-opts</code> <i>opts</i></p>
-<dl>
-<dd>Limit the set of filesystems to which the <code>-a</code> option applies. In this regard it is like the <code>-t</code> option except that <code>-O</code> is useless without <code>-a</code>. For example, the command </dd>
-<p> <code>mount -a -O no_netdev</code> </p>
-<p> mounts all filesystems except those which have the option <i>netdev</i> specified in the options field in the <i>/etc/fstab</i> file. </p>
-<p> It is different from <code>-t</code> in that each option is matched exactly; a leading <code>no</code> at the beginning of one option does not negate the rest. </p>
-<p> The <code>-t</code> and <code>-O</code> options are cumulative in effect; that is, the command </p>
-<p> <code>mount -a -t ext2 -O _netdev</code> </p>
-<p> mounts all ext2 filesystems with the _netdev option, not all filesystems that are either ext2 or have the _netdev option specified.</dl>
-<p> <code>-o</code>, <code>--options</code> <i>opts</i></p>
-<dl>
-<dd>Use the specified mount options. The <i>opts</i> argument is a comma-separated list. For example: </dd>
-<p> <code>mount LABEL=mydisk -o noatime,nodev,nosuid</code> </p>
-<p> For more details, see the <code>FILESYSTEM-INDEPENDENT MOUNT OPTIONS</code> and <code>FILESYSTEM-SPECIFIC MOUNT OPTIONS</code> sections.</dl>
-<p> <code>--options-mode</code> <i>mode</i></p>
-<dl>
-<dd>Controls how to combine options from <i>fstab</i>/<i>mtab</i> with options from the command line. <i>mode</i> can be one of <code>ignore</code>, <code>append</code>, <code>prepend</code> or <code>replace</code>. For example, <code>append</code> means that options from <i>fstab</i> are appended to options from the command line. The default value is <code>prepend</code> &#8212; it means command line options are evaluated after <i>fstab</i> options. Note that the last option wins if there are conflicting ones.</dd></dl>
-<p> <code>--options-source</code> <i>source</i></p>
-<dl>
-<dd>Source of default options. <i>source</i> is a comma-separated list of <code>fstab</code>, <code>mtab</code> and <code>disable</code>. <code>disable</code> disables <code>fstab</code> and <code>mtab</code> and disables <code>--options-source-force</code>. The default value is <code>fstab,mtab</code>.</dd></dl>
-<p> <code>--options-source-force</code></p>
-<dl>
-<dd>Use options from <i>fstab</i>/<i>mtab</i> even if both <i>device</i> and <i>dir</i> are specified.</dd></dl>
-<p> <code>-R</code>, <code>--rbind</code></p>
-<dl>
-<dd>Remount a subtree and all possible submounts somewhere else (so that its contents are available in both places). See above, the subsection <code>Bind mounts</code>.</dd></dl>
-<p> <code>-r</code>, <code>--read-only</code></p>
-<dl>
-<dd>Mount the filesystem read-only. A synonym is <code>-o ro</code>. </dd>
-<p> Note that, depending on the filesystem type, state and kernel behavior, the system may still write to the device. For example, ext3 and ext4 will replay the journal if the filesystem is dirty. To prevent this kind of write access, you may want to mount an ext3 or ext4 filesystem with the <code>ro,noload</code> mount options or set the block device itself to read-only mode, see the <code><a href="/docs/linux/man/8-blockdev/">blockdev</a></code>(8) command.</dl>
-<p> <code>-s</code></p>
-<dl>
-<dd>Tolerate sloppy mount options rather than failing. This will ignore mount options not supported by a filesystem type. Not all filesystems support this option. Currently it&#8217;s supported by the <code>mount.nfs</code> mount helper only.</dd></dl>
-<p> <code>--source</code> <i>device</i></p>
-<dl>
-<dd>If only one argument for the <code>mount</code> command is given, then the argument might be interpreted as the target (mountpoint) or source (device). This option allows you to explicitly define that the argument is the mount source.</dd></dl>
-<p> <code>--target</code> <i>directory</i></p>
-<dl>
-<dd>If only one argument for the mount command is given, then the argument might be interpreted as the target (mountpoint) or source (device). This option allows you to explicitly define that the argument is the mount target.</dd></dl>
-<p> <code>--target-prefix</code> <i>directory</i></p>
-<dl>
-<dd>Prepend the specified directory to all mount targets. This option can be used to follow <i>fstab</i>, but mount operations are done in another place, for example: </dd>
-<p> <code>mount --all --target-prefix /chroot -o X-mount.mkdir</code> </p>
-<p> mounts all from system <i>fstab</i> to <i>/chroot</i>, all missing mountpoint are created (due to X-mount.mkdir). See also <code>--fstab</code> to use an alternative <i>fstab</i>.</dl>
-<p> <code>-T</code>, <code>--fstab</code> <i>path</i></p>
-<dl>
-<dd>Specifies an alternative <i>fstab</i> file. If <i>path</i> is a directory, then the files in the directory are sorted by <code><a href="/docs/linux/man/3-strverscmp/">strverscmp</a></code>(3); files that start with &quot;.&quot; or without an <i>.fstab</i> extension are ignored. The option can be specified more than once. This option is mostly designed for initramfs or chroot scripts where additional configuration is specified beyond standard system configuration. </dd>
-<p> Note that <code>mount</code> does not pass the option <code>--fstab</code> to the <code>/sbin/mount.</code><i>type</i> helpers, meaning that the alternative <i>fstab</i> files will be invisible for the helpers. This is no problem for normal mounts, but user (non-root) mounts always require <i>fstab</i> to verify the user&#8217;s rights.</dl>
-<p> <code>-t</code>, <code>--types</code> <i>fstype</i></p>
-<dl>
-<dd>The argument following the <code>-t</code> is used to indicate the filesystem type. The filesystem types which are currently supported depend on the running kernel. See <i>/proc/filesystems</i> and <i>/lib/modules/$(uname -r)/kernel/fs</i> for a complete list of the filesystems. The most common are ext2, ext3, ext4, xfs, btrfs, vfat, sysfs, proc, nfs and cifs. </dd>
-<p> The programs <code>mount</code> and <code><a href="/docs/linux/man/8-umount/">umount</a></code>(8) support filesystem subtypes. The subtype is defined by a &#8216;.subtype&#8217; suffix. For example &#8216;fuse.sshfs&#8217;. It&#8217;s recommended to use subtype notation rather than add any prefix to the mount source (for example &#8216;sshfs#example.com&#8217; is deprecated). </p>
-<p> If no <code>-t</code> option is given, or if the <code>auto</code> type is specified, <code>mount</code> will try to guess the desired type. <code>mount</code> uses the <code><a href="/docs/linux/man/3-libblkid/">libblkid</a></code>(3) library for guessing the filesystem type; if that does not turn up anything that looks familiar, <code>mount</code> will try to read the file <i>/etc/filesystems</i>, or, if that does not exist, <i>/proc/filesystems</i>. All of the filesystem types listed there will be tried, except for those that are labeled &quot;nodev&quot; (e.g. <i>devpts</i>, <i>proc</i> and <i>nfs</i>). If <i>/etc/filesystems</i> ends in a line with a single *, mount will read <i>/proc/filesystems</i> afterwards. While trying, all filesystem types will be mounted with the mount option <code>silent</code>. </p>
-<p> The <code>auto</code> type may be useful for user-mounted floppies. Creating a file <i>/etc/filesystems</i> can be useful to change the probe order (e.g., to try vfat before msdos or ext3 before ext2) or if you use a kernel module autoloader. </p>
-<p> More than one type may be specified in a comma-separated list, for the <code>-t</code> option as well as in an <i>/etc/fstab</i> entry. The list of filesystem types for the <code>-t</code> option can be prefixed with <code>no</code> to specify the filesystem types on which no action should be taken. The prefix <code>no</code> has no effect when specified in an <i>/etc/fstab</i> entry. </p>
-<p> The prefix <code>no</code> can be meaningful with the <code>-a</code> option. For example, the command </p>
-<p> <code>mount -a -t nomsdos,smbfs</code> </p>
-<p> mounts all filesystems except those of type <i>msdos</i> and <i>smbfs</i>. </p>
-<p> For most types all the <code>mount</code> program has to do is issue a simple <code><a href="/docs/linux/man/2-mount/">mount</a></code>(2) system call, and no detailed knowledge of the filesystem type is required. For a few types however (like nfs, nfs4, cifs, smbfs, ncpfs) an ad hoc code is necessary. The nfs, nfs4, cifs, smbfs, and ncpfs filesystems have a separate mount program. In order to make it possible to treat all types in a uniform way, <code>mount</code> will execute the program <code>/sbin/mount.</code><i>type</i> (if that exists) when called with type <i>type</i>. Since different versions of the <code>smbmount</code> program have different calling conventions, <code>/sbin/mount.smbfs</code> may have to be a shell script that sets up the desired call.</dl>
-<p> <code>-U</code>, <code>--uuid</code> <i>uuid</i></p>
-<dl>
-<dd>Mount the partition that has the specified <i>uuid</i>.</dd></dl>
-<p> <code>-v</code>, <code>--verbose</code></p>
-<dl>
-<dd>Verbose mode.</dd></dl>
-<p> <code>-w</code>, <code>--rw</code>, <code>--read-write</code></p>
-<dl>
-<dd>Mount the filesystem read/write. Read-write is the kernel default and the <code>mount</code> default is to try read-only if the previous mount syscall with read-write flags on write-protected devices of filesystems failed. </dd>
-<p> A synonym is <code>-o rw</code>. </p>
-<p> Note that specifying <code>-w</code> on the command line forces <code>mount</code> to never try read-only mount on write-protected devices or already mounted read-only filesystems.</dl>
-<p> <code>-V</code>, <code>--version</code></p>
-<dl>
-<dd>Display version information and exit.</dd></dl>
-<p> <code>-h</code>, <code>--help</code></p>
-<dl>
-<dd>Display help text and exit.</dd></dl>
-<h2>Filesystem-Independent Mount Options</h2>
-<p>Some of these options are only useful when they appear in the <i>/etc/fstab</i> file. </p>
-<p> Some of these options could be enabled or disabled by default in the system kernel. To check the current setting see the options in <i>/proc/mounts</i>. Note that filesystems also have per-filesystem specific default mount options (see for example <code>tune2fs -l</code> output for ext_N_ filesystems). </p>
-<p> The following options apply to any filesystem that is being mounted (but not every filesystem actually honors them &#8211; e.g., the <code>sync</code> option today has an effect only for ext2, ext3, ext4, fat, vfat, ufs and xfs): </p>
-<p> <code>async</code></p>
-<dl>
-<dd>All I/O to the filesystem should be done asynchronously. (See also the <code>sync</code> option.)</dd></dl>
-<p> <code>atime</code></p>
-<dl>
-<dd>Do not use the <code>noatime</code> feature, so the inode access time is controlled by kernel defaults. See also the descriptions of the <code>relatime</code> and <code>strictatime</code> mount options.</dd></dl>
-<p> <code>noatime</code></p>
-<dl>
-<dd>Do not update inode access times on this filesystem (e.g. for faster access on the news spool to speed up news servers). This works for all inode types (directories too), so it implies <code>nodiratime</code>.</dd></dl>
-<p> <code>auto</code></p>
-<dl>
-<dd>Can be mounted with the <code>-a</code> option.</dd></dl>
-<p> <code>noauto</code></p>
-<dl>
-<dd>Can only be mounted explicitly (i.e., the <code>-a</code> option will not cause the filesystem to be mounted).</dd></dl>
-<p> <code>context=</code><i>context</i>, <code>fscontext=</code><i>context</i>, <code>defcontext=</code><i>context</i>, and <code>rootcontext=</code><i>context</i></p>
-<dl>
-<dd>The <code>context=</code> option is useful when mounting filesystems that do not support extended attributes, such as a floppy or hard disk formatted with VFAT, or systems that are not normally running under SELinux, such as an ext3 or ext4 formatted disk from a non-SELinux workstation. You can also use <code>context=</code> on filesystems you do not trust, such as a floppy. It also helps in compatibility with xattr-supporting filesystems on earlier 2.4.&lt;x&gt; kernel versions. Even where xattrs are supported, you can save time not having to label every file by assigning the entire disk one security context. </dd>
-<p> A commonly used option for removable media is <code>context=&quot;system_u:object_r:removable_t</code>. </p>
-<p> The <code>fscontext=</code> option works for all filesystems, regardless of their xattr support. The fscontext option sets the overarching filesystem label to a specific security context. This filesystem label is separate from the individual labels on the files. It represents the entire filesystem for certain kinds of permission checks, such as during mount or file creation. Individual file labels are still obtained from the xattrs on the files themselves. The context option actually sets the aggregate context that fscontext provides, in addition to supplying the same label for individual files. </p>
-<p> You can set the default security context for unlabeled files using <code>defcontext=</code> option. This overrides the value set for unlabeled files in the policy and requires a filesystem that supports xattr labeling. </p>
-<p> The <code>rootcontext=</code> option allows you to explicitly label the root inode of a FS being mounted before that FS or inode becomes visible to userspace. This was found to be useful for things like stateless Linux. </p>
-<p> Note that the kernel rejects any remount request that includes the context option, <code>even</code> when unchanged from the current context. </p>
-<p> <code>Warning: the</code> <i>context</i> <code>value might contain commas</code>, in which case the value has to be properly quoted, otherwise <code>mount</code> will interpret the comma as a separator between mount options. Don&#8217;t forget that the shell strips off quotes and thus <code>double quoting is required</code>. For example:</dl>
-<dl>
-<dd>mount -t tmpfs none /mnt -o \ &#8216;context=&quot;system_u:object_r:tmp_t:s0:c127,c456&quot;,noexec&#8217;
-</dd></dl>
-<p> For more details, see <code><a href="/docs/linux/man/8-selinux/">selinux</a></code>(8). </p>
-<p> <code>defaults</code></p>
-<dl>
-<dd>Use the default options: <code>rw</code>, <code>suid</code>, <code>dev</code>, <code>exec</code>, <code>auto</code>, <code>nouser</code>, and <code>async</code>. </dd>
-<p> Note that the real set of all default mount options depends on the kernel and filesystem type. See the beginning of this section for more details.</dl>
-<p> <code>dev</code></p>
-<dl>
-<dd>Interpret character or block special devices on the filesystem.</dd></dl>
-<p> <code>nodev</code></p>
-<dl>
-<dd>Do not interpret character or block special devices on the filesystem.</dd></dl>
-<p> <code>diratime</code></p>
-<dl>
-<dd>Update directory inode access times on this filesystem. This is the default. (This option is ignored when <code>noatime</code> is set.)</dd></dl>
-<p> <code>nodiratime</code></p>
-<dl>
-<dd>Do not update directory inode access times on this filesystem. (This option is implied when <code>noatime</code> is set.)</dd></dl>
-<p> <code>dirsync</code></p>
-<dl>
-<dd>All directory updates within the filesystem should be done synchronously. This affects the following system calls: <code><a href="/docs/linux/man/2-creat/">creat</a></code>(2), <code><a href="/docs/linux/man/2-link/">link</a></code>(2), <code><a href="/docs/linux/man/2-unlink/">unlink</a></code>(2), <code><a href="/docs/linux/man/2-symlink/">symlink</a></code>(2), <code><a href="/docs/linux/man/2-mkdir/">mkdir</a></code>(2), <code><a href="/docs/linux/man/2-rmdir/">rmdir</a></code>(2), <code><a href="/docs/linux/man/2-mknod/">mknod</a></code>(2) and <code><a href="/docs/linux/man/2-rename/">rename</a></code>(2).</dd></dl>
-<p> <code>exec</code></p>
-<dl>
-<dd>Permit execution of binaries.</dd></dl>
-<p> <code>noexec</code></p>
-<dl>
-<dd>Do not permit direct execution of any binaries on the mounted filesystem.</dd></dl>
-<p> <code>group</code></p>
-<dl>
-<dd>Allow an ordinary user to mount the filesystem if one of that user&#8217;s groups matches the group of the device. This option implies the options <code>nosuid</code> and <code>nodev</code> (unless overridden by subsequent options, as in the option line <code>group,dev,suid</code>).</dd></dl>
-<p> <code>iversion</code></p>
-<dl>
-<dd>Every time the inode is modified, the i_version field will be incremented.</dd></dl>
-<p> <code>noiversion</code></p>
-<dl>
-<dd>Do not increment the i_version inode field.</dd></dl>
-<p> <code>mand</code></p>
-<dl>
-<dd>Allow mandatory locks on this filesystem. See <code><a href="/docs/linux/man/2-fcntl/">fcntl</a></code>(2).</dd></dl>
-<p> <code>nomand</code></p>
-<dl>
-<dd>Do not allow mandatory locks on this filesystem.</dd></dl>
-<p> <code>_netdev</code></p>
-<dl>
-<dd>The filesystem resides on a device that requires network access (used to prevent the system from attempting to mount these filesystems until the network has been enabled on the system).</dd></dl>
-<p> <code>nofail</code></p>
-<dl>
-<dd>Do not report errors for this device if it does not exist.</dd></dl>
-<p> <code>relatime</code></p>
-<dl>
-<dd>Update inode access times relative to modify or change time. Access time is only updated if the previous access time was earlier than the current modify or change time. (Similar to <code>noatime</code>, but it doesn&#8217;t break <code><a href="/docs/linux/man/1-mutt/">mutt</a></code>(1) or other applications that need to know if a file has been read since the last time it was modified.) </dd>
-<p> Since Linux 2.6.30, the kernel defaults to the behavior provided by this option (unless <code>noatime</code> was specified), and the <code>strictatime</code> option is required to obtain traditional semantics. In addition, since Linux 2.6.30, the file&#8217;s last access time is always updated if it is more than 1 day old.</dl>
-<p> <code>norelatime</code></p>
-<dl>
-<dd>Do not use the <code>relatime</code> feature. See also the <code>strictatime</code> mount option.</dd></dl>
-<p> <code>strictatime</code></p>
-<dl>
-<dd>Allows to explicitly request full atime updates. This makes it possible for the kernel to default to <code>relatime</code> or <code>noatime</code> but still allow userspace to override it. For more details about the default system mount options see <i>/proc/mounts</i>.</dd></dl>
-<p> <code>nostrictatime</code></p>
-<dl>
-<dd>Use the kernel&#8217;s default behavior for inode access time updates.</dd></dl>
-<p> <code>lazytime</code></p>
-<dl>
-<dd>Only update times (atime, mtime, ctime) on the in-memory version of the file inode. </dd>
-<p> This mount option significantly reduces writes to the inode table for workloads that perform frequent random writes to preallocated files. </p>
-<p> The on-disk timestamps are updated only when: </p>
-<dl>
-<dd>&bull; the inode needs to be updated for some change unrelated to file timestamps</dd></dl>
-<dl>
-<dd>&bull; the application employs <code><a href="/docs/linux/man/2-fsync/">fsync</a></code>(2), <code><a href="/docs/linux/man/2-syncfs/">syncfs</a></code>(2), or <code><a href="/docs/linux/man/2-sync/">sync</a></code>(2)</dd></dl>
-<dl>
-<dd>&bull; an undeleted inode is evicted from memory</dd></dl>
-<dl>
-<dd>&bull; more than 24 hours have passed since the inode was written to disk.</dd></dl>
-</dl>
-<p> <code>nolazytime</code></p>
-<dl>
-<dd>Do not use the lazytime feature.</dd></dl>
-<p> <code>suid</code></p>
-<dl>
-<dd>Honor set-user-ID and set-group-ID bits or file capabilities when executing programs from this filesystem.</dd></dl>
-<p> <code>nosuid</code></p>
-<dl>
-<dd>Do not honor set-user-ID and set-group-ID bits or file capabilities when executing programs from this filesystem. In addition, SELinux domain transitions require permission nosuid_transition, which in turn needs also policy capability nnp_nosuid_transition.</dd></dl>
-<p> <code>silent</code></p>
-<dl>
-<dd>Turn on the silent flag.</dd></dl>
-<p> <code>loud</code></p>
-<dl>
-<dd>Turn off the silent flag.</dd></dl>
-<p> <code>owner</code></p>
-<dl>
-<dd>Allow an ordinary user to mount the filesystem if that user is the owner of the device. This option implies the options <code>nosuid</code> and <code>nodev</code> (unless overridden by subsequent options, as in the option line <code>owner,dev,suid</code>).</dd></dl>
-<p> <code>remount</code></p>
-<dl>
-<dd>Attempt to remount an already-mounted filesystem. This is commonly used to change the mount flags for a filesystem, especially to make a readonly filesystem writable. It does not change device or mount point. </dd>
-<p> The remount operation together with the <code>bind</code> flag has special semantics. See above, the subsection <code>Bind mounts</code>. </p>
-<p> The remount functionality follows the standard way the <code>mount</code> command works with options from <i>fstab</i>. This means that <code>mount</code> does not read <i>fstab</i> (or <i>mtab</i>) only when both <i>device</i> and <i>dir</i> are specified. </p>
-<p> <code>mount -o remount,rw /dev/foo /dir</code> </p>
-<p> After this call all old mount options are replaced and arbitrary stuff from <i>fstab</i> (or <i>mtab</i>) is ignored, except the loop= option which is internally generated and maintained by the mount command. </p>
-<p> <code>mount -o remount,rw /dir</code> </p>
-<p> After this call, mount reads <i>fstab</i> and merges these options with the options from the command line (<code>-o</code>). If no mountpoint is found in <i>fstab</i>, then a remount with unspecified source is allowed. </p>
-<p> <code>mount</code> allows the use of <code>--all</code> to remount all already mounted filesystems which match a specified filter (<code>-O</code> and <code>-t</code>). For example: </p>
-<p> <code>mount --all -o remount,ro -t vfat</code> </p>
-<p> remounts all already mounted vfat filesystems in read-only mode. Each of the filesystems is remounted by <code>mount -o remount,ro /dir</code> semantic. This means the <code>mount</code> command reads <i>fstab</i> or <i>mtab</i> and merges these options with the options from the command line.</dl>
-<p> <code>ro</code></p>
-<dl>
-<dd>Mount the filesystem read-only.</dd></dl>
-<p> <code>rw</code></p>
-<dl>
-<dd>Mount the filesystem read-write.</dd></dl>
-<p> <code>sync</code></p>
-<dl>
-<dd>All I/O to the filesystem should be done synchronously. In the case of media with a limited number of write cycles (e.g. some flash drives), <code>sync</code> may cause life-cycle shortening.</dd></dl>
-<p> <code>user</code></p>
-<dl>
-<dd>Allow an ordinary user to mount the filesystem. The name of the mounting user is written to the <i>mtab</i> file (or to the private libmount file in <i>/run/mount</i> on systems without a regular <i>mtab</i>) so that this same user can unmount the filesystem again. This option implies the options <code>noexec</code>, <code>nosuid</code>, and <code>nodev</code> (unless overridden by subsequent options, as in the option line <code>user,exec,dev,suid</code>).</dd></dl>
-<p> <code>nouser</code></p>
-<dl>
-<dd>Forbid an ordinary user to mount the filesystem. This is the default; it does not imply any other options.</dd></dl>
-<p> <code>users</code></p>
-<dl>
-<dd>Allow any user to mount and to unmount the filesystem, even when some other ordinary user mounted it. This option implies the options <code>noexec</code>, <code>nosuid</code>, and <code>nodev</code> (unless overridden by subsequent options, as in the option line <code>users,exec,dev,suid</code>).</dd></dl>
-<p> <code>X-</code>*</p>
-<dl>
-<dd>All options prefixed with &quot;X-&quot; are interpreted as comments or as userspace application-specific options. These options are not stored in user space (e.g., <i>mtab</i> file), nor sent to the mount.<i>type</i> helpers nor to the <code><a href="/docs/linux/man/2-mount/">mount</a></code>(2) system call. The suggested format is <code>X-</code><i>appname</i>.<i>option</i>.</dd></dl>
-<p> <code>x-</code>*</p>
-<dl>
-<dd>The same as <code>X-</code>* options, but stored permanently in user space. This means the options are also available for <code><a href="/docs/linux/man/8-umount/">umount</a></code>(8) or other operations. Note that maintaining mount options in user space is tricky, because it&#8217;s necessary use libmount-based tools and there is no guarantee that the options will be always available (for example after a move mount operation or in unshared namespace). </dd>
-<p> Note that before util-linux v2.30 the x-* options have not been maintained by libmount and stored in user space (functionality was the same as for X-* now), but due to the growing number of use-cases (in initrd, systemd etc.) the functionality has been extended to keep existing <i>fstab</i> configurations usable without a change.</dl>
-<p> <code>X-mount.mkdir</code>[=<i>mode</i>]</p>
-<dl>
-<dd>Allow to make a target directory (mountpoint) if it does not exit yet. The optional argument <i>mode</i> specifies the filesystem access mode used for <code><a href="/docs/linux/man/2-mkdir/">mkdir</a></code>(2) in octal notation. The default mode is 0755. This functionality is supported only for root users or when mount executed without suid permissions. The option is also supported as x-mount.mkdir, this notation is deprecated since v2.30.</dd></dl>
-<p> <code>nosymfollow</code></p>
-<dl>
-<dd>Do not follow symlinks when resolving paths. Symlinks can still be created, and <code><a href="/docs/linux/man/1-readlink/">readlink</a></code>(1), <code><a href="/docs/linux/man/2-readlink/">readlink</a></code>(2), <code><a href="/docs/linux/man/1-realpath/">realpath</a></code>(1), and <code><a href="/docs/linux/man/3-realpath/">realpath</a></code>(3) all still work properly.</dd></dl>
-<h2>Filesystem-Specific Mount Options</h2>
-<p>This section lists options that are specific to particular filesystems. Where possible, you should first consult filesystem-specific manual pages for details. Some of those pages are listed in the following table. </p>
-<table BORDER>
-<tr VALIGN=top>
-<td>
-<p> <code>Filesystem(s)</code> </td>
-<td>
-<p> <code>Manual page</code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<p> btrfs </td>
-<td>
-<p> <code><a href="/docs/linux/man/5-btrfs/">btrfs</a></code>(5)
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<p> cifs </td>
-<td>
-<p> <code><a href="/docs/linux/man/8-mount-cifs/">mount.cifs</a></code>(8)
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<p> ext2, ext3, ext4 </td>
-<td>
-<p> <code><a href="/docs/linux/man/5-ext4/">ext4</a></code>(5)
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<p> fuse </td>
-<td>
-<p> <code>fuse</code>(8)
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<p> nfs </td>
-<td>
-<p> <code><a href="/docs/linux/man/5-nfs/">nfs</a></code>(5)
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<p> tmpfs </td>
-<td>
-<p> <code>tmpfs</code>(5)
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<p> xfs </td>
-<td>
-<p> <code><a href="/docs/linux/man/5-xfs/">xfs</a></code>(5)
-</td>
-</tr>
+mount --make-unbindable /foo</pre> <h2>COMMAND-LINE OPTIONS</h2>
+<p>The full set of mount options used by an invocation of <b>mount</b> is determined by first extracting the mount options for the filesystem from the <i>fstab</i> table, then applying any options specified by the <b>-o</b> argument, and finally applying a <b>-r</b> or <b>-w</b> option, when present.</p>
+<p>The <b>mount</b> command does not pass all command-line options to the <b>/sbin/mount.</b><i>suffix</i> mount helpers. The interface between <b>mount</b> and the mount helpers is described below in the <b>EXTERNAL HELPERS</b> section.</p>
+<p>Command-line options available for the <b>mount</b> command are:</p>
+<p><b>-a</b>, <b>--all</b></p>
+<p>Mount all filesystems (of the given types) mentioned in <i>fstab</i> (except for those whose line contains the <b>noauto</b> keyword). This option was originally designed for use in init scripts. Note that many modern systemd-based distributions do not use <b>mount -a</b> on boot and instead mount filesystems in a more sophisticated way using systemd units.</p><p>The filesystems are mounted following their order in <i>fstab</i>. The <b>mount</b> command compares filesystem source, target (and fs root for bind mount or btrfs) to detect already mounted filesystems. The kernel table with already mounted filesystems is cached during <b>mount --all</b>. This means that all duplicated <i>fstab</i> entries will be mounted.</p>
+<p>The correct functionality depends on <i>/proc</i> (to detect already mounted filesystems) and on <i>/sys</i> (to evaluate filesystem tags like UUID= or LABEL=). It’s strongly recommended to mount <i>/proc</i> and <i>/sys</i> filesystems before <b>mount -a</b> is executed, or keep /proc and /sys at the beginning of <i>fstab</i>.</p>
+<p>The option <b>--all</b> is possible to use for remount operation too. In this case all filters (<b>-t</b> and <b>-O</b>) are applied to the table of already mounted filesystems.</p>
+<p>Since version 2.35 it is possible to use the command line option <b>-o</b> to alter mount options from <i>fstab</i> (see also <b>--options-mode</b>).</p>
+<p>Note that swap entries in <i>fstab</i> are silently ignored by <b>mount -a</b>. Use <b>swapon -a</b> to enable swap devices and files. See <b><a href="/docs/linux/man/8-swapon/">swapon</a></b>(8).</p>
+<p>Note that it is a bad practice to use <b>mount -a</b> for <i>fstab</i> checking. The recommended solution is <b>findmnt --verify</b>.</p> <p><b>--beneath</b></p>
+<p>Mount the filesystem beneath the top mount of the specified target (mountpoint), allowing the top mount to be unmounted. This option replaces the filesystem at the mountpoint in an atomic manner, ensuring there is no moment when the filesystem is absent.</p><p>For example update from a Btrfs filesystem to an XFS filesystem without ever revealing the underlying mountpoint:</p>  <pre>mount           -t btrfs /dev/sdA /mnt
+mount --beneath -t xfs   /dev/sdB /mnt
+umount /mnt</pre>
+
+<p><b>-B</b>, <b>--bind</b></p>
+<p>Remount a subtree somewhere else (so that its contents are available in both places). See above, under <b>Bind mount operation</b>.</p>
+<p><b>-c</b>, <b>--no-canonicalize</b></p>
+<p>Do not canonicalize any paths or tags during the mount process. The <b>mount</b> command automatically canonicalizes all paths (from the command line or <i>fstab</i>). This option can be used in conjunction with the <b>-f</b> flag for paths that are already canonicalized. This option is intended for mount helpers that call <b>mount -i</b>. It is highly recommended to not use this command-line option for regular mount operations. See also the X-mount.nocanonicalize mount options.</p><p>Note that <b>mount</b> does not pass this option to the <b>/sbin/mount.</b><i>type</i> helpers.</p> <p><b>--exclusive</b></p>
+<p>Ensures that the filesystem is mounted as a unique instance and that the filesystem superblock is not reused by the kernel. The filesystem may be reused later if mounted without the option. The option affects only the current mount and is allowed for non-root users as well.</p><p>See also the <b>--onlyonce</b> option. The difference between <b>--onlyonce</b> and <b>--exclusive</b> is that &quot;onlyonce&quot; ensures the same source is not mounted on the same mount point; this means mounting twice on /A is not allowed, but mounting on /A and /B is allowed. The &quot;exclusive&quot; mount ensures the filesystem itself is not reused, regardless of the mount point.</p> <p><b>-F</b>, <b>--fork</b></p>
+<p>(Used in conjunction with <b>-a</b>.) Fork off a new incarnation of <b>mount</b> for each device. This will do the mounts on different devices or different NFS servers in parallel. This has the advantage that it is faster; also NFS timeouts proceed in parallel. A disadvantage is that the order of the mount operations is undefined. Thus, you cannot use this option if you want to mount both <i>/usr</i> and <i>/usr/spool</i>.</p>
+<p><b>-f, --fake</b></p>
+<p>Causes everything to be done except for the mount-related system calls. The <b>--fake</b> option was originally designed to write an entry to <i>/etc/mtab</i> without actually mounting.</p><p>The <i>/etc/mtab</i> is no longer maintained in userspace, and starting from version 2.39, the mount operation can be a complex chain of operations with dependencies between the syscalls. The <b>--fake</b> option forces libmount to skip all mount source preparation, mount option analysis, and the actual mounting process.</p>
+<p>The difference between fake and non-fake execution is huge. This is the reason why the <b>--fake</b> option has minimal significance for the current <b><a href="/docs/linux/man/8-mount/">mount</a></b>(8) implementation and it is maintained mostly for backward compatibility.</p> <p><b>-i, --internal-only</b></p>
+<p>Don’t call the <b>/sbin/mount.</b><i>filesystem</i> helper even if it exists.</p>
+<p><b>-L</b>, <b>--label</b> <i>label</i></p>
+<p>Mount the partition that has the specified <i>label</i>.</p>
+<p><b>-l</b>, <b>--show-labels</b></p>
+<p>Add the labels in the mount output. <b>mount</b> must have permission to read the disk device (e.g. be set-user-ID root) for this to work. One can set such a label for ext2, ext3 or ext4 using the <b><a href="/docs/linux/man/8-e2label/">e2label</a></b>(8) utility, or for XFS using <b><a href="/docs/linux/man/8-xfs_admin/">xfs_admin</a></b>(8), or for reiserfs using <b><a href="/docs/linux/man/8-reiserfstune/">reiserfstune</a></b>(8).</p>
+<p><b>-M</b>, <b>--move</b></p>
+<p>Move a subtree to some other place. See above, the subsection <b>The move operation</b>.</p>
+<p><b>-m</b>, <b>--mkdir</b>[<b>=</b><i>mode</i>]</p>
+<p>Allow to make a target directory (mountpoint) if it does not exist yet. Alias to &quot;-o X-mount.mkdir[=mode]&quot;, the default mode is 0755. For more details see <b>X-mount.mkdir</b> below.</p>
+<p><b>--map-groups</b>, <b>--map-users</b> <i>inner</i>:_outer_:_count_</p>
+<p>Add the specified user/group mapping to an <b>X-mount.idmap</b> map. These options can be given multiple times to build up complete mappings for users and groups. For more details see <b>X-mount.idmap</b> below.</p>
+<p><b>--map-users</b> /proc/<i>PID</i>/ns/user</p>
+<p>Use the specified user namespace for user and group mapping in an id-mapped mount. This is an alias for &quot;-o X-mount.idmap=/proc/<i>PID</i>/ns/user&quot; and cannot be used twice nor together with the <i>inner</i>:_outer_:_count_ option format above. For more details see <b>X-mount.idmap</b> below.</p>
+<p><b>-n</b>, <b>--no-mtab</b></p>
+<p>Mount without writing in <i>/etc/mtab</i>. This is necessary for example when <i>/etc</i> is on a read-only filesystem.</p>
+<p><b>-N</b>, <b>--namespace</b> <i>ns</i></p>
+<p>Perform the mount operation in the mount namespace specified by <i>ns</i>. <i>ns</i> is either the PID of the process running in that namespace or a special file representing that namespace.</p><p><b>mount</b> switches to the mount namespace when it reads <i>/etc/fstab</i>, writes <i>/etc/mtab: (or writes to _/run/mount</i>) and calls <b><a href="/docs/linux/man/2-mount/">mount</a></b>(2), otherwise it runs in the original mount namespace. This means that the target namespace does not have to contain any libraries or other requirements necessary to execute the <b><a href="/docs/linux/man/2-mount/">mount</a></b>(2) call.</p>
+<p>See <b><a href="/docs/linux/man/7-mount_namespaces/">mount_namespaces</a></b>(7) for more information.</p> <p><b>-O</b>, <b>--test-opts</b> <i>opts</i></p>
+<p>Limit the set of filesystems to which the <b>-a</b> option applies. In this regard it is like the <b>-t</b> option except that <b>-O</b> is useless without <b>-a</b>. For example, the command</p><p><b>mount -a -O no_netdev</b></p>
+<p>mounts all filesystems except those which have the option <i>netdev</i> specified in the options field in the <i>/etc/fstab</i> file.</p>
+<p>It is different from <b>-t</b> in that each option is matched exactly; a leading <b>no</b> at the beginning of one option does not negate the rest.</p>
+<p>The <b>-t</b> and <b>-O</b> options are cumulative in effect; that is, the command</p>
+<p><b>mount -a -t ext2 -O _netdev</b></p>
+<p>mounts all ext2 filesystems with the _netdev option, not all filesystems that are either ext2 or have the _netdev option specified.</p> <p><b>-o</b>, <b>--options</b> <i>opts</i></p>
+<p>Use the specified mount options. The <i>opts</i> argument is a comma-separated list. For example:</p><p><b>mount LABEL=mydisk -o noatime,nodev,nosuid</b></p>
+<p>Note that the order of the options matters, as the last option wins if there are conflicting ones. Also, options on the command line override options from fstab.</p>
+<p>For more details, see the <b>FILESYSTEM-INDEPENDENT MOUNT OPTIONS</b> and <b>FILESYSTEM-SPECIFIC MOUNT OPTIONS</b> sections.</p> <p><b>--onlyonce</b></p>
+<p>Forces <b>mount</b> command to check if the filesystem is already mounted on specified mountpoint. This behavior is the default for <b>--all</b>; otherwise, it depends on the kernel filesystem driver. Some filesystems may be mounted more than once on the same mount point (e.g. tmpfs). See also <b>--exclusive</b>.</p>
+<p><b>--options-mode</b> <i>mode</i></p>
+<p>Controls how to combine options from <i>fstab</i>/<i>mtab</i> with options from the command line. <i>mode</i> can be one of <b>ignore</b>, <b>append</b>, <b>prepend</b> or <b>replace</b>. For example, <b>append</b> means that options from <i>fstab</i> are appended to options from the command line. The default value is <b>prepend</b> — it means command line options are evaluated after <i>fstab</i> options. Note that the last option wins if there are conflicting ones.</p>
+<p><b>--options-source</b> <i>source</i></p>
+<p>Source of default options. <i>source</i> is a comma-separated list of <b>fstab</b>, <b>mtab</b> and <b>disable</b>. <b>disable</b> disables <b>fstab</b> and <b>mtab</b> and enables <b>--options-source-force</b>. The default value is <b>fstab,mtab</b>.</p>
+<p><b>--options-source-force</b></p>
+<p>Use options from <i>fstab</i>/<i>mtab</i> even if both <i>device</i> and <i>dir</i> are specified.</p>
+<p><b>-R</b>, <b>--rbind</b></p>
+<p>Remount a subtree and all possible submounts somewhere else (so that its contents are available in both places). See above, the subsection <b>Bind mount operation</b>.</p>
+<p><b>-r</b>, <b>--ro</b>, <b>--read-only</b></p>
+<p>Mount the filesystem read-only. A synonym is <b>-o ro</b>.</p><p>Note that, depending on the filesystem type, state and kernel behavior, the system may still write to the device. For example, ext3 and ext4 will replay the journal if the filesystem is dirty. To prevent this kind of write access, you may want to mount an ext3 or ext4 filesystem with the <b>ro,noload</b> mount options or set the block device itself to read-only mode, see the <b><a href="/docs/linux/man/8-blockdev/">blockdev</a></b>(8) command.</p> <p><b>-s</b></p>
+<p>Tolerate sloppy mount options rather than failing. This will ignore mount options not supported by a filesystem type. Not all filesystems support this option. Currently it’s supported by the <b>mount.nfs</b> mount helper only.</p>
+<p><b>--source</b> <i>device</i></p>
+<p>If only one argument for the <b>mount</b> command is given, then the argument might be interpreted as the target (mountpoint) or source (device). This option allows you to explicitly define that the argument is the mount source.</p>
+<p><b>--target</b> <i>directory</i></p>
+<p>If only one argument for the mount command is given, then the argument might be interpreted as the target (mountpoint) or source (device). This option allows you to explicitly define that the argument is the mount target.</p>
+<p><b>--target-prefix</b> <i>directory</i></p>
+<p>Prepend the specified directory to all mount targets. This option can be used to follow <i>fstab</i>, but mount operations are done in another place, for example:</p><p><b>mount --all --target-prefix /chroot -o X-mount.mkdir</b></p>
+<p>mounts all from system <i>fstab</i> to <i>/chroot</i>, all missing mountpoint are created (due to X-mount.mkdir). See also <b>--fstab</b> to use an alternative <i>fstab</i>.</p> <p><b>-T</b>, <b>--fstab</b> <i>path</i></p>
+<p>Specifies an alternative <i>fstab</i> file. If <i>path</i> is a directory, then the files in the directory are sorted by <b><a href="/docs/linux/man/3-strverscmp/">strverscmp</a></b>(3); files that start with &quot;.&quot; or without an <i>.fstab</i> extension are ignored. The option can be specified more than once. This option is mostly designed for initramfs or chroot scripts where additional configuration is specified beyond standard system configuration.</p><p>Note that <b>mount</b> does not pass the option <b>--fstab</b> to the <b>/sbin/mount.</b><i>type</i> helpers, meaning that the alternative <i>fstab</i> files will be invisible for the helpers. This is no problem for normal mounts, but user (non-root) mounts always require <i>fstab</i> to verify the user’s rights.</p> <p><b>-t</b>, <b>--types</b> <i>fstype</i></p>
+<p>The argument following the <b>-t</b> is used to indicate the filesystem type. The filesystem types which are currently supported depend on the running kernel. See <i>/proc/filesystems</i> and <i>/lib/modules/$(uname -r)/kernel/fs</i> for a complete list of the filesystems. The most common are ext2, ext3, ext4, xfs, btrfs, vfat, sysfs, proc, nfs and cifs.</p><p>The programs <b>mount</b> and <b><a href="/docs/linux/man/8-umount/">umount</a></b>(8) support filesystem subtypes. The subtype is defined by a '.subtype' suffix. For example 'fuse.sshfs'. It’s recommended to use subtype notation rather than add any prefix to the mount source (for example 'sshfs#example.com' is deprecated).</p>
+<p>If no <b>-t</b> option is given, or if the <b>auto</b> type is specified, <b>mount</b> will try to guess the desired type. <b>mount</b> uses the <b><a href="/docs/linux/man/3-libblkid/">libblkid</a></b>(3) library for guessing the filesystem type; if that does not turn up anything that looks familiar, <b>mount</b> will try to read the file <i>/etc/filesystems</i>, or, if that does not exist, <i>/proc/filesystems</i>. All of the filesystem types listed there will be tried, except for those that are labeled &quot;nodev&quot; (e.g. <i>devpts</i>, <i>proc</i> and <i>nfs</i>). If <i>/etc/filesystems</i> ends in a line with a single *, mount will read <i>/proc/filesystems</i> afterwards. While trying, all filesystem types will be mounted with the mount option <b>silent</b>.</p>
+<p>The <b>auto</b> type may be useful for user-mounted floppies. Creating a file <i>/etc/filesystems</i> can be useful to change the probe order (e.g., to try vfat before msdos or ext3 before ext2) or if you use a kernel module autoloader.</p>
+<p>More than one type may be specified in a comma-separated list, for the <b>-t</b> option as well as in an <i>/etc/fstab</i> entry. The list of filesystem types for the <b>-t</b> option can be prefixed with <b>no</b> to specify the filesystem types on which no action should be taken. The prefix <b>no</b> has no effect when specified in an <i>/etc/fstab</i> entry.</p>
+<p>The prefix <b>no</b> can be meaningful with the <b>-a</b> option. For example, the command</p>
+<p><b>mount -a -t nomsdos,smbfs</b></p>
+<p>mounts all filesystems except those of type <i>msdos</i> and <i>smbfs</i>.</p>
+<p>For most types all the <b>mount</b> program has to do is issue a simple <b><a href="/docs/linux/man/2-mount/">mount</a></b>(2) system call, and no detailed knowledge of the filesystem type is required. For a few types however (like nfs, nfs4, cifs, smbfs, ncpfs) an ad hoc code is necessary. The nfs, nfs4, cifs, smbfs, and ncpfs filesystems have a separate mount program. In order to make it possible to treat all types in a uniform way, <b>mount</b> will execute the program <b>/sbin/mount.</b><i>type</i> (if that exists) when called with type <i>type</i>. Since different versions of the <b>smbmount</b> program have different calling conventions, <b>/sbin/mount.smbfs</b> may have to be a shell script that sets up the desired call.</p> <p><b>-U</b>, <b>--uuid</b> <i>uuid</i></p>
+<p>Mount the partition that has the specified <i>uuid</i>.</p>
+<p><b>-v</b>, <b>--verbose</b></p>
+<p>Enables verbose mode. Starting from version 2.41, if the new kernel mount API is available, it will also print kernel info messages.</p>
+<p><b>-w</b>, <b>--rw</b>, <b>--read-write</b></p>
+<p>Mount the filesystem read/write. Read-write is the kernel default and the <b>mount</b> default is to try read-only if the previous <b><a href="/docs/linux/man/2-mount/">mount</a></b>(2) syscall with read-write flags on write-protected devices failed.</p><p>A synonym is <b>-o rw</b>.</p>
+<p>Note that specifying <b>-w</b> on the command line forces <b>mount</b> to never try read-only mount on write-protected devices or already mounted read-only filesystems.</p> <p><b>-h</b>, <b>--help</b></p>
+<p>Display help text and exit.</p>
+<p><b>-V</b>, <b>--version</b></p>
+<p>Display version and exit.</p> <h2>FILESYSTEM-INDEPENDENT MOUNT OPTIONS</h2>
+<p>Some of these options are only useful when they appear in the <i>/etc/fstab</i> file.</p>
+<p>Some of these options could be enabled or disabled by default in the system kernel. To check the current setting see the options in <i>/proc/mounts</i>. Note that filesystems also have per-filesystem specific default mount options (see for example <b>tune2fs -l</b> output for ext<i>N</i> filesystems).</p> <h3>Virtual Filesystem Notes</h3>
+<p>The Virtual File System (VFS) is the abstract layer in the kernel that provides the filesystem interface to userspace programs. It also provides an abstraction within the kernel which allows different filesystem implementations to coexist. Some of the mount options only apply to this layer.</p>
+<p>The options <b>nosuid</b>, <b>noexec</b>, <b>nodiratime</b>, <b>relatime</b>, <b>noatime</b>, <b>strictatime</b>, and <b>nosymfollow</b> are interpreted only by the virtual-filesystem kernel layer and are applied to the mountpoint node rather than to the filesystem itself. To get a complete overview of filesystems and VFS options, try:</p>  <pre>findmnt -o TARGET,VFS-OPTIONS,FS-OPTIONS</pre>
+
+<p>Since v2.39, libmount can use a new kernel mount interface to set the VFS attributes recursively. For backward compatibility, this feature is not enabled by default, even if recursive operation (e.g. rbind) has been requested. The new option argument &quot;recursive&quot; can be specified, for example:</p>  <pre>mount -orbind,ro=recursive,noexec=recursive,nosuid /foo /bar</pre>
+
+<p>This recursively binds filesystems from /foo to /bar, making /bar and all submounts read-only and noexec, but only /bar itself will be &quot;nosuid&quot;. The &quot;recursive&quot; optional argument for VFS mount options is an EXPERIMENTAL feature.</p> <h3>Read-only Setting Notes</h3>
+<p>The read-only setting (<b>ro</b> or <b>rw</b>) is interpreted by the virtual-filesystem and the filesystem, and it depends on how the option is specified on the <b><a href="/docs/linux/man/8-mount/">mount</a></b>(8) command line. For backward compatibility, the default is to use it for both layers during standard mount operations.</p>
+<p>The operation &quot;-o bind,remount,ro&quot; is applied only to the VFS mountpoint, while the operation &quot;-o remount,ro&quot; is applied to both the VFS and filesystem superblock. This semantic allows for the creation of a read-only mountpoint while keeping the filesystem writable from another mountpoint.</p>
+<p>Since version 2.41, libmount has the ability to use optional arguments <i>vfs</i> and <i>fs</i> (e.g. ro=fs) to specify where the read-only setting should be applied. For example, using the command:</p> <p>mount -o ro=vfs /dev/sdc1 /A <br/>
+</p> <p>will mount the filesystem as read-write on the superblock level, but the /A node will be set as read-only. In previous versions, this required an additional &quot;-o bind,remount,ro&quot; operation to achieve the same result.</p> <h3>Generic Mount Options</h3>
+<p>The following options apply to any filesystem that is being mounted, but not every filesystem actually honors them. For example, the <b>sync</b> option only has an effect on ext2, ext3, ext4, fat, vfat, ufs, and xfs filesystems.</p>
+<p><b>async</b></p>
+<p>All I/O to the filesystem should be done asynchronously. (See also the <b>sync</b> option.)</p>
+<p><b>atime</b></p>
+<p>Do not use the <b>noatime</b> feature, so the inode access time is controlled by kernel defaults. See also the descriptions of the <b>relatime</b> and <b>strictatime</b> mount options.</p>
+<p><b>noatime</b></p>
+<p>Do not update inode access times on this filesystem (e.g. for faster access on the news spool to speed up news servers). This works for all inode types (directories too), so it implies <b>nodiratime</b>.</p>
+<p><b>auto</b></p>
+<p>Can be mounted with the <b>-a</b> option.</p>
+<p><b>noauto</b></p>
+<p>Can only be mounted explicitly (i.e., the <b>-a</b> option will not cause the filesystem to be mounted).</p>
+<p><b>context=</b><i>context</i>, <b>fscontext=</b><i>context</i>, <b>defcontext=</b><i>context</i>, and <b>rootcontext=</b><i>context</i></p>
+<p>The <b>context=</b> option is useful when mounting filesystems that do not support extended attributes, such as a floppy or hard disk formatted with VFAT, or systems that are not normally running under SELinux, such as an ext3 or ext4 formatted disk from a non-SELinux workstation. You can also use <b>context=</b> on filesystems you do not trust, such as a floppy. It also helps in compatibility with xattr-supporting filesystems on earlier 2.4.&lt;x&gt; kernel versions. Even where xattrs are supported, you can save time not having to label every file by assigning the entire disk one security context.</p><p>A commonly used option for removable media is <b>context=&quot;system_u:object_r:removable_t</b>.</p>
+<p>The <b>fscontext=</b> option works for all filesystems, regardless of their xattr support. The fscontext option sets the overarching filesystem label to a specific security context. This filesystem label is separate from the individual labels on the files. It represents the entire filesystem for certain kinds of permission checks, such as during mount or file creation. Individual file labels are still obtained from the xattrs on the files themselves. The context option actually sets the aggregate context that fscontext provides, in addition to supplying the same label for individual files.</p>
+<p>You can set the default security context for unlabeled files using <b>defcontext=</b> option. This overrides the value set for unlabeled files in the policy and requires a filesystem that supports xattr labeling.</p>
+<p>The <b>rootcontext=</b> option allows you to explicitly label the root inode of a FS being mounted before that FS or inode becomes visible to userspace. This was found to be useful for things like stateless Linux. The special value <b>@target</b> can be used to assign the current context of the target mountpoint location.</p>
+<p>Note that the kernel rejects any remount request that includes the context option, <b>even</b> when unchanged from the current context.</p>
+<p><b>Warning: the</b> <i>context</i> <b>value might contain commas</b>, in which case the value has to be properly quoted, otherwise <b>mount</b> will interpret the comma as a separator between mount options. Don’t forget that the shell strips off quotes and thus <b>double quoting is required</b>. For example:</p>  <pre>mount -t tmpfs none /mnt -o \
+'context=&quot;system_u:object_r:tmp_t:s0:c127,c456&quot;,noexec'</pre>
+
+<p>For more details, see <b><a href="/docs/linux/man/8-selinux/">selinux</a></b>(8).</p> <p><b>defaults</b></p>
+<p>Use the default options: <b>rw</b>, <b>suid</b>, <b>dev</b>, <b>exec</b>, <b>auto</b>, <b>nouser</b>, and <b>async</b>.</p><p>Note that the real set of all default mount options depends on the kernel and filesystem type. See the beginning of this section for more details.</p> <p><b>dev</b></p>
+<p>Interpret character or block special devices on the filesystem.</p>
+<p><b>nodev</b></p>
+<p>Do not interpret character or block special devices on the filesystem.</p>
+<p><b>diratime</b></p>
+<p>Update directory inode access times on this filesystem. This is the default. (This option is ignored when <b>noatime</b> is set.)</p>
+<p><b>nodiratime</b></p>
+<p>Do not update directory inode access times on this filesystem. (This option is implied when <b>noatime</b> is set.)</p>
+<p><b>dirsync</b></p>
+<p>All directory updates within the filesystem should be done synchronously. This affects the following system calls: <b><a href="/docs/linux/man/2-creat/">creat</a></b>(2), <b><a href="/docs/linux/man/2-link/">link</a></b>(2), <b><a href="/docs/linux/man/2-unlink/">unlink</a></b>(2), <b><a href="/docs/linux/man/2-symlink/">symlink</a></b>(2), <b><a href="/docs/linux/man/2-mkdir/">mkdir</a></b>(2), <b><a href="/docs/linux/man/2-rmdir/">rmdir</a></b>(2), <b><a href="/docs/linux/man/2-mknod/">mknod</a></b>(2) and <b><a href="/docs/linux/man/2-rename/">rename</a></b>(2).</p>
+<p><b>exec</b></p>
+<p>Permit execution of binaries and other executable files.</p>
+<p><b>noexec</b></p>
+<p>Do not permit direct execution of any binaries on the mounted filesystem.</p>
+<p><b>group</b></p>
+<p>Allow an ordinary user to mount the filesystem if one of that user’s groups matches the group of the device. This option implies the options <b>nosuid</b> and <b>nodev</b> (unless overridden by subsequent options, as in the option line <b>group,dev,suid</b>).</p>
+<p><b>iversion</b></p>
+<p>Every time the inode is modified, the i_version field will be incremented.</p>
+<p><b>noiversion</b></p>
+<p>Do not increment the i_version inode field.</p>
+<p><b>mand</b></p>
+<p>Allow mandatory locks on this filesystem. See <b><a href="/docs/linux/man/2-fcntl/">fcntl</a></b>(2). This option was deprecated in Linux 5.15.</p>
+<p><b>nomand</b></p>
+<p>Do not allow mandatory locks on this filesystem.</p>
+<p><b>_netdev</b></p>
+<p>The filesystem resides on a device that requires network access (used to prevent the system from attempting to mount these filesystems until the network has been enabled on the system).</p>
+<p><b>nofail</b></p>
+<p>Do not report errors for this device if it does not exist.</p>
+<p><b>relatime</b></p>
+<p>Update inode access times relative to modify or change time. Access time is only updated if the previous access time was earlier than or equal to the current modify or change time. (Similar to <b>noatime</b>, but it doesn’t break <b><a href="/docs/linux/man/1-mutt/">mutt</a></b>(1) or other applications that need to know if a file has been read since the last time it was modified.)</p><p>Since Linux 2.6.30, the kernel defaults to the behavior provided by this option (unless <b>noatime</b> was specified), and the <b>strictatime</b> option is required to obtain traditional semantics. In addition, since Linux 2.6.30, the file’s last access time is always updated if it is more than 1 day old.</p> <p><b>norelatime</b></p>
+<p>Do not use the <b>relatime</b> feature. See also the <b>strictatime</b> mount option.</p>
+<p><b>strictatime</b></p>
+<p>Allows to explicitly request full atime updates. This makes it possible for the kernel to default to <b>relatime</b> or <b>noatime</b> but still allow userspace to override it. For more details about the default system mount options see <i>/proc/mounts</i>.</p>
+<p><b>nostrictatime</b></p>
+<p>Use the kernel’s default behavior for inode access time updates.</p>
+<p><b>lazytime</b></p>
+<p>Only update times (atime, mtime, ctime) on the in-memory version of the file inode.</p><p>This mount option significantly reduces writes to the inode table for workloads that perform frequent random writes to preallocated files.</p>
+<p>The on-disk timestamps are updated only when:</p>
+
+<p>•the inode needs to be updated for some change unrelated to file timestamps</p>
+
+<p>•the application employs <b><a href="/docs/linux/man/2-fsync/">fsync</a></b>(2), <b><a href="/docs/linux/man/2-syncfs/">syncfs</a></b>(2), or <b><a href="/docs/linux/man/2-sync/">sync</a></b>(2)</p>
+
+<p>•an undeleted inode is evicted from memory</p>
+
+<p>•more than 24 hours have passed since the inode was written to disk.</p> <p><b>nolazytime</b></p>
+<p>Do not use the lazytime feature.</p>
+<p><b>suid</b></p>
+<p>Honor set-user-ID and set-group-ID bits or file capabilities when executing programs from this filesystem.</p>
+<p><b>nosuid</b></p>
+<p>Do not honor set-user-ID and set-group-ID bits or file capabilities when executing programs from this filesystem. In addition, SELinux domain transitions require permission <i>nosuid_transition</i>, which in turn needs also policy capability <i>nnp_nosuid_transition</i>.</p>
+<p><b>silent</b></p>
+<p>Turn on the silent flag.</p>
+<p><b>loud</b></p>
+<p>Turn off the silent flag.</p>
+<p><b>owner</b></p>
+<p>Allow an ordinary user to mount the filesystem if that user is the owner of the device. This option implies the options <b>nosuid</b> and <b>nodev</b> (unless overridden by subsequent options, as in the option line <b>owner,dev,suid</b>).</p>
+<p><b>remount</b></p>
+<p>Attempt to remount an already-mounted filesystem. This is commonly used to change the mount flags for a filesystem, especially to make a readonly filesystem writable. It does not change device or mount point.</p><p>The remount operation together with the <b>bind</b> flag has special semantics. See above, the subsection <b>Bind mount operation</b>.</p>
+<p>The default kernel behavior for VFS mount flags (nodev,nosuid,noexec,ro) is to reset all unspecified flags on remount. That’s why <b><a href="/docs/linux/man/8-mount/">mount</a></b>(8) tries to keep the current setting according to <i>fstab</i> or <i>/proc/self/mountinfo</i>. This default behavior is possible to change by <b>--options-mode</b>. The recursive change of the mount flags (supported since v2.39 on systems with <b>mount_setattr</b>(2) syscall), for example, <b>mount -o remount,ro=recursive</b>, do not use &quot;reset-unspecified&quot; behavior, and it works as a simple add/remove operation and unspecified flags are not modified.</p>
+<p>The remount functionality follows the standard way the <b>mount</b> command works with options from <i>fstab</i>. This means that <b>mount</b> does not read <i>fstab</i> (or <i>mtab</i>) only when both <i>device</i> and <i>dir</i> are specified.</p>
+<p><b>mount -o remount,rw /dev/foo /dir</b></p>
+<p>After this call all old mount options are replaced and arbitrary stuff from <i>fstab</i> (or <i>mtab</i>) is ignored, except the <b>loop=</b> option which is internally generated and maintained by the <b>mount</b> command.</p>
+<p><b>mount -o remount,rw /dir</b></p>
+<p>After this call, <b>mount</b> reads <i>fstab</i> and merges these options with the options from the command line (<b>-o</b>). If no mountpoint is found in <i>fstab</i>, then it defaults to mount options from <i>/proc/self/mountinfo</i>.</p>
+<p><b>mount</b> allows the use of <b>--all</b> to remount all already mounted filesystems which match a specified filter (<b>-O</b> and <b>-t</b>). For example:</p>
+<p><b>mount --all -o remount,ro -t vfat</b></p>
+<p>remounts all already mounted vfat filesystems in read-only mode. Each of the filesystems is remounted by <b>mount -o remount,ro</b> <i>/dir</i> semantic. This means the <b>mount</b> command reads <i>fstab</i> or <i>mtab</i> and merges these options with the options from the command line.</p> <p><b>ro</b>[<b>=</b>(<b>recursive</b>|<b>vfs</b>|<b>fs</b>)]</p>
+<p>Mount the filesystem read-only. The optional argument is an experimental feature supported only by the file-descriptor based kernel mount API and it is silently ignored for the old <b><a href="/docs/linux/man/2-mount/">mount</a></b>(2) syscall.</p><p>The <b>recursive</b> argument forces the VFS attribute to be applied recursively.</p>
+<p>The <b>vfs</b> and <b>fs</b> arguments specify the layer where the read-only flag should be applied. The <b>fs</b> specifies the filesystem superblock (unique filesystem instance in the kernel), and <b>vfs</b> specifies the mount node. If no attribute is specified, then both layers are set to read-only.</p>
+<p>For more details, please refer to the <b>Read-only Setting Notes</b> section.</p> <p><b>rw</b>[<b>=</b>(<b>recursive</b>|<b>vfs</b>|<b>fs</b>)]</p>
+<p>Mount the filesystem read-write.</p>
+<p><b>sync</b></p>
+<p>All I/O to the filesystem should be done synchronously. In the case of media with a limited number of write cycles (e.g. some flash drives), <b>sync</b> may cause life-cycle shortening.</p>
+<p><b>user</b></p>
+<p>Allow an ordinary user to mount the filesystem. The name of the mounting user is written to the <i>mtab</i> file (or to the private libmount file in <i>/run/mount</i> on systems without a regular <i>mtab</i>) so that this same user can unmount the filesystem again. This option implies the options <b>noexec</b>, <b>nosuid</b>, and <b>nodev</b> (unless overridden by subsequent options, as in the option line <b>user,exec,dev,suid</b>).</p>
+<p><b>nouser</b></p>
+<p>Forbid an ordinary user to mount the filesystem. This is the default; it does not imply any other options.</p>
+<p><b>users</b></p>
+<p>Allow any user to mount and to unmount the filesystem, even when some other ordinary user mounted it. This option implies the options <b>noexec</b>, <b>nosuid</b>, and <b>nodev</b> (unless overridden by subsequent options, as in the option line <b>users,exec,dev,suid</b>).</p>
+<p><b>X-</b>*</p>
+<p>All options prefixed with &quot;X-&quot; are interpreted as comments or as userspace application-specific options. These options are not stored in user space (e.g., <i>mtab</i> file), nor sent to the mount.<i>type</i> helpers nor to the <b><a href="/docs/linux/man/2-mount/">mount</a></b>(2) system call. The suggested format is <b>X-</b><i>appname</i>.<i>option</i>.</p>
+<p><b>x-</b>*</p>
+<p>The same as <b>X-</b>* options, but stored permanently in user space. This means the options are also available for <b><a href="/docs/linux/man/8-umount/">umount</a></b>(8) or other operations. Note that maintaining mount options in user space is tricky, because it’s necessary to use libmount-based tools and there is no guarantee that the options will be always available (for example after a move mount operation or in unshared namespace).</p><p>Note that before util-linux v2.30 the x-* options have not been maintained by libmount and stored in user space (functionality was the same as for X-* now), but due to the growing number of use-cases (in initrd, systemd etc.) the functionality has been extended to keep existing <i>fstab</i> configurations usable without a change.</p> <p><b>X-mount.auto-fstypes</b>=<i>list</i></p>
+<p>Specifies allowed or forbidden filesystem types for automatic filesystem detection.</p><p>The <i>list</i> is a comma-separated list of the filesystem names. The automatic filesystem detection is triggered by the &quot;auto&quot; filesystem type or when the filesystem type is not specified.</p>
+<p>The <i>list</i> follows how mount evaluates type patterns (see <b>-t</b> for more details). Only specified filesystem types are allowed, or all specified types are forbidden if the list is prefixed by &quot;no&quot;.</p>
+<p>For example, X-mount.auto-fstypes=&quot;ext4,btrfs&quot; accepts only ext4 and btrfs, and X-mount.auto-fstypes=&quot;novfat,xfs&quot; accepts all filesystems except vfat and xfs.</p>
+<p>Note that comma is used as a separator between mount options, it means that auto-fstypes values have to be properly quoted, don’t forget that the shell strips off quotes and thus double quoting is required. For example:</p> <p>mount -t auto -o’X-mount.auto-fstypes=&quot;noext2,ext3&quot;' /dev/sdc1 /mnt/test <br/>
+</p> <p><b>X-mount.mkdir</b>[<b>=</b><i>mode</i>]</p>
+<p>Allow to make a target directory (mountpoint) if it does not exist yet. The optional argument <i>mode</i> specifies the filesystem access mode used for <b><a href="/docs/linux/man/2-mkdir/">mkdir</a></b>(2) in octal notation. The default mode is 0755. This functionality is supported only for root users or when <b>mount</b> is executed without suid permissions. The option is also supported as <b>x-mount.mkdir</b>, but this notation is deprecated since v2.30. See also <b>--mkdir</b> command line option.</p>
+<p><b>X-mount.nocanonicalize</b>[<b>=</b><i>type</i>]</p>
+<p>Allows disabling of canonicalization for mount source and target paths. By default, the mount command resolves all paths to their absolute paths without symlinks. However, this behavior may not be desired in certain situations, such as when binding a mount over a symlink, or a symlink over a directory or another symlink. The optional argument <i>type</i> can be either &quot;source&quot; or &quot;target&quot; (mountpoint). If no <i>type</i> is specified, then canonicalization is disabled for both types. This mount option does not affect the conversion of source tags (e.g. <b>LABEL=</b> or <b>UUID=</b>) and <i>fstab</i> processing.</p><p>The command-line option <b>--no-canonicalize</b> overrides this mount option and affects all path and tag conversions in all situations, but for backward compatibility, it does not modify <b>open_tree</b>(2) syscall flags and does not allow the bind-mount over a symlink use case.</p>
+<p>Note that <b><a href="/docs/linux/man/8-mount/">mount</a></b>(8) ignores this option for unprivileged (non-root) users. Paths are always canonicalized in restricted mode to ensure safe target resolution.</p> <p><b>X-mount.noloop</b></p>
+<p>Do not create and mount a loop device, even if the source of the mount is a regular file.</p>
+<p><b>X-mount.subdir=</b><i>directory</i></p>
+<p>Allow mounting a subdirectory of a filesystem instead of the root directory. This is effective only when a new instance of a filesystem is attached to the system. The option is silently ignored for operations like remount, bind mount, or move.</p><p>For now, this feature is implemented by a temporary filesystem root-directory mount in an unshared namespace and then binding the sub-directory to the final mount point and unmounting the root of the filesystem. The sub-directory mount shows up atomically for the rest of the system although it is implemented by multiple <b><a href="/docs/linux/man/2-mount/">mount</a></b>(2) syscalls.</p>
+<p>Note that this feature will not work in session with an unshared private mount namespace (after <b>unshare --mount</b>) on old kernels or with <b><a href="/docs/linux/man/8-mount/">mount</a></b>(8) without support for file-descriptors-based mount kernel API. In this case, you need <b>unshare --mount --propagation shared</b>.</p>
+<p>For unprivileged (non-root) users, this feature requires Linux &gt;= 6.15 where the subdirectory is opened directly on the detached mount tree.</p>
+<p>This feature is EXPERIMENTAL.</p> <p><b>X-mount.owner</b>=<i>username</i>|<i>UID</i>, <b>X-mount.group</b>=<i>group</i>|<i>GID</i></p>
+<p>Set <i>mountpoint</i>'s ownership after mounting. Names resolved in the target mount namespace, see <b>-N</b>.</p>
+<p><b>X-mount.mode</b>=<i>mode</i></p>
+<p>Set <i>mountpoint</i>'s mode after mounting.</p>
+<p><b>X-mount.idmap</b>=<i>id-type</i>:<i>id-mount</i>:<i>id-host</i>:<i>id-range</i> [<i>id-type</i>:<i>id-mount</i>:<i>id-host</i>:<i>id-range</i>], <b>X-mount.idmap</b>=<i>file</i></p>
+<p>Use this option to create an idmapped mount. An idmapped mount allows to change ownership of all files located under a mount according to the ID-mapping associated with a user namespace. The ownership change is tied to the lifetime and localized to the relevant mount. The relevant ID-mapping can be specified in two ways:</p>
+<p>•A user can specify the ID-mapping directly.</p><p>The ID-mapping must be specified using the syntax <i>id-type</i>:<i>id-mount</i>:<i>id-host</i>:<i>id-range</i>. Specifying <b>u</b> as the <i>id-type</i> prefix creates a UID-mapping, <b>g</b> creates a GID-mapping and omitting <i>id-type</i> or specifying <b>b</b> creates both a UID- and GID-mapping. The <i>id-mount</i> parameter indicates the starting ID in the new mount. The <i>id-host</i> parameter indicates the starting ID in the filesystem. The <i>id-range</i> parameter indicates how many IDs are to be mapped. It is possible to specify multiple ID-mappings.</p>
+<p>The individual ID mappings must be separated by spaces. Please note that in the <i>/etc/fstab</i> file, spaces are interpreted as separators between fields. To avoid this, you must escape them using \040. For example, X-mount.idmap=0:0:1\040500:1000:1.</p>
+<p>For example, the ID-mapping <b>X-mount.idmap=u:1000:0:1 g:1001:1:2 5000:1000:2</b> creates an idmapped mount where UID 0 is mapped to UID 1000, GID 1 is mapped to GUID 1001, GID 2 is mapped to GID 1002, UID and GID 1000 are mapped to 5000, and UID and GID 1001 are mapped to 5001 in the mount.</p>
+<p>When an ID-mapping is specified directly a new user namespace will be allocated with the requested ID-mapping. The newly created user namespace will be attached to the mount.</p> 
+<p>•A user can specify a user namespace file.</p><p>The user namespace will then be attached to the mount and the ID-mapping of the user namespace will become the ID-mapping of the mount.</p>
+<p>For example, <b>X-mount.idmap=/proc/PID/ns/user</b> will attach the user namespace of the process PID to the mount.</p> <p><b>nosymfollow</b></p>
+<p>Do not follow symlinks when resolving paths. Symlinks can still be created, and <b><a href="/docs/linux/man/1-readlink/">readlink</a></b>(1), <b><a href="/docs/linux/man/2-readlink/">readlink</a></b>(2), <b><a href="/docs/linux/man/1-realpath/">realpath</a></b>(1), and <b><a href="/docs/linux/man/3-realpath/">realpath</a></b>(3) all still work properly.</p> <h2>FILESYSTEM-SPECIFIC MOUNT OPTIONS</h2>
+<p>This section lists options that are specific to particular filesystems. Where possible, you should first consult filesystem-specific manual pages for details. Some of those pages are listed in the following table.</p>
+<table border="1" style="border-style: solid;"> <tr> <td style="vertical-align: top;"><b></b><b>Filesystem(s)</b><b></b></td> <td style="vertical-align: top;"><b></b><b>Manual page</b><b></b></td> </tr> <tr> <td style="vertical-align: top;">btrfs</td> <td style="vertical-align: top;"><b><a href="/docs/linux/man/5-btrfs/">btrfs</a></b>(5)</td> </tr> <tr> <td style="vertical-align: top;">cephfs</td> <td style="vertical-align: top;"><b>mount.ceph</b>(8)</td> </tr> <tr> <td style="vertical-align: top;">cifs</td> <td style="vertical-align: top;"><b>mount.cifs</b>(8)</td> </tr> <tr> <td style="vertical-align: top;">ext2, ext3, ext4</td> <td style="vertical-align: top;"><b><a href="/docs/linux/man/5-ext4/">ext4</a></b>(5)</td> </tr> <tr> <td style="vertical-align: top;">fuse</td> <td style="vertical-align: top;"><b>fuse</b>(8)</td> </tr> <tr> <td style="vertical-align: top;">nfs</td> <td style="vertical-align: top;"><b><a href="/docs/linux/man/5-nfs/">nfs</a></b>(5)</td> </tr> <tr> <td style="vertical-align: top;">tmpfs</td> <td style="vertical-align: top;"><b>tmpfs</b>(5)</td> </tr> <tr> <td style="vertical-align: top;">xfs</td> <td style="vertical-align: top;"><b><a href="/docs/linux/man/5-xfs/">xfs</a></b>(5)</td> </tr>
 </table>
-<p> Note that some of the pages listed above might be available only after you install the respective userland tools. </p>
-<p> The following options apply only to certain filesystems. We sort them by filesystem. All options follow the <code>-o</code> flag. </p>
-<p> What options are supported depends a bit on the running kernel. Further information may be available in filesystem-specific files in the kernel source subdirectory <i>Documentation/filesystems</i>.</p>
-<h3>Mount options for adfs</h3>
-<p><code>uid=</code><i>value</i> and <code>gid=</code><i>value</i></p>
-<dl>
-<dd>Set the owner and group of the files in the filesystem (default: uid=gid=0).</dd></dl>
-<p> <code>ownmask=</code><i>value</i> and <code>othmask=</code><i>value</i></p>
-<dl>
-<dd>Set the permission mask for ADFS &#8216;owner&#8217; permissions and &#8216;other&#8217; permissions, respectively (default: 0700 and 0077, respectively). See also <i>/usr/src/linux/Documentation/filesystems/adfs.rst</i>.</dd></dl>
-<h3>Mount options for affs</h3>
-<p><code>uid=</code><i>value</i> and <code>gid=</code><i>value</i></p>
-<dl>
-<dd>Set the owner and group of the root of the filesystem (default: uid=gid=0, but with option <code>uid</code> or <code>gid</code> without specified value, the UID and GID of the current process are taken).</dd></dl>
-<p> <code>setuid=</code><i>value</i> and <code>setgid=</code><i>value</i></p>
-<dl>
-<dd>Set the owner and group of all files.</dd></dl>
-<p> <code>mode=</code><i>value</i></p>
-<dl>
-<dd>Set the mode of all files to <i>value</i> &amp; 0777 disregarding the original permissions. Add search permission to directories that have read permission. The value is given in octal.</dd></dl>
-<p> <code>protect</code></p>
-<dl>
-<dd>Do not allow any changes to the protection bits on the filesystem.</dd></dl>
-<p> <code>usemp</code></p>
-<dl>
-<dd>Set UID and GID of the root of the filesystem to the UID and GID of the mount point upon the first sync or umount, and then clear this option. Strange&#8230;</dd></dl>
-<p> <code>verbose</code></p>
-<dl>
-<dd>Print an informational message for each successful mount.</dd></dl>
-<p> <code>prefix=</code><i>string</i></p>
-<dl>
-<dd>Prefix used before volume name, when following a link.</dd></dl>
-<p> <code>volume=</code><i>string</i></p>
-<dl>
-<dd>Prefix (of length at most 30) used before &#8216;/&#8217; when following a symbolic link.</dd></dl>
-<p> <code>reserved=</code><i>value</i></p>
-<dl>
-<dd>(Default: 2.) Number of unused blocks at the start of the device.</dd></dl>
-<p> <code>root=</code><i>value</i></p>
-<dl>
-<dd>Give explicitly the location of the root block.</dd></dl>
-<p> <code>bs=</code><i>value</i></p>
-<dl>
-<dd>Give blocksize. Allowed values are 512, 1024, 2048, 4096.</dd></dl>
-<p> <code>grpquota</code>|<code>noquota</code>|<code>quota</code>|<code>usrquota</code></p>
-<dl>
-<dd>These options are accepted but ignored. (However, quota utilities may react to such strings in <i>/etc/fstab</i>.)</dd></dl>
-<h3>Mount options for debugfs</h3>
-<p>The debugfs filesystem is a pseudo filesystem, traditionally mounted on <i>/sys/kernel/debug</i>. As of kernel version 3.4, debugfs has the following options: </p>
-<p> <code>uid=</code><i>n</i><code>, gid=</code><i>n</i></p>
-<dl>
-<dd>Set the owner and group of the mountpoint.</dd></dl>
-<p> <code>mode=</code><i>value</i></p>
-<dl>
-<dd>Sets the mode of the mountpoint.</dd></dl>
-<h3>Mount options for devpts</h3>
-<p>The devpts filesystem is a pseudo filesystem, traditionally mounted on <i>/dev/pts</i>. In order to acquire a pseudo terminal, a process opens <i>/dev/ptmx</i>; the number of the pseudo terminal is then made available to the process and the pseudo terminal slave can be accessed as <i>/dev/pts/</i>&lt;number&gt;. </p>
-<p> <code>uid=</code><i>value</i> and <code>gid=</code><i>value</i></p>
-<dl>
-<dd>This sets the owner or the group of newly created pseudo terminals to the specified values. When nothing is specified, they will be set to the UID and GID of the creating process. For example, if there is a tty group with GID 5, then <code>gid=5</code> will cause newly created pseudo terminals to belong to the tty group.</dd></dl>
-<p> <code>mode=</code><i>value</i></p>
-<dl>
-<dd>Set the mode of newly created pseudo terminals to the specified value. The default is 0600. A value of <code>mode=620</code> and <code>gid=5</code> makes &quot;mesg y&quot; the default on newly created pseudo terminals.</dd></dl>
-<p> <code>newinstance</code></p>
-<dl>
-<dd>Create a private instance of the devpts filesystem, such that indices of pseudo terminals allocated in this new instance are independent of indices created in other instances of devpts. </dd>
-<p> All mounts of devpts without this <code>newinstance</code> option share the same set of pseudo terminal indices (i.e., legacy mode). Each mount of devpts with the <code>newinstance</code> option has a private set of pseudo terminal indices. </p>
-<p> This option is mainly used to support containers in the Linux kernel. It is implemented in Linux kernel versions starting with 2.6.29. Further, this mount option is valid only if <code>CONFIG_DEVPTS_MULTIPLE_INSTANCES</code> is enabled in the kernel configuration. </p>
-<p> To use this option effectively, <i>/dev/ptmx</i> must be a symbolic link to <i>pts/ptmx</i>. See <i>Documentation/filesystems/devpts.txt</i> in the Linux kernel source tree for details.</dl>
-<p> <code>ptmxmode=</code><i>value</i></p>
-<dl>
-<dd>Set the mode for the new <i>ptmx</i> device node in the devpts filesystem. </dd>
-<p> With the support for multiple instances of devpts (see <code>newinstance</code> option above), each instance has a private <i>ptmx</i> node in the root of the devpts filesystem (typically <i>/dev/pts/ptmx</i>). </p>
-<p> For compatibility with older versions of the kernel, the default mode of the new <i>ptmx</i> node is 0000. <code>ptmxmode=</code><i>value</i> specifies a more useful mode for the <i>ptmx</i> node and is highly recommended when the <code>newinstance</code> option is specified. </p>
-<p> This option is only implemented in Linux kernel versions starting with 2.6.29. Further, this option is valid only if <code>CONFIG_DEVPTS_MULTIPLE_INSTANCES</code> is enabled in the kernel configuration.</dl>
-<h3>Mount options for fat</h3>
-<p>(Note: <i>fat</i> is not a separate filesystem, but a common part of the <i>msdos</i>, <i>umsdos</i> and <i>vfat</i> filesystems.) </p>
-<p> <code>blocksize=</code>{<code>512</code>|<code>1024</code>|<code>2048</code>}</p>
-<dl>
-<dd>Set blocksize (default 512). This option is obsolete.</dd></dl>
-<p> <code>uid=</code><i>value</i> and <code>gid=</code><i>value</i></p>
-<dl>
-<dd>Set the owner and group of all files. (Default: the UID and GID of the current process.)</dd></dl>
-<p> <code>umask=</code><i>value</i></p>
-<dl>
-<dd>Set the umask (the bitmask of the permissions that are <code>not</code> present). The default is the umask of the current process. The value is given in octal.</dd></dl>
-<p> <code>dmask=</code><i>value</i></p>
-<dl>
-<dd>Set the umask applied to directories only. The default is the umask of the current process. The value is given in octal.</dd></dl>
-<p> <code>fmask=</code><i>value</i></p>
-<dl>
-<dd>Set the umask applied to regular files only. The default is the umask of the current process. The value is given in octal.</dd></dl>
-<p> <code>allow_utime=</code><i>value</i></p>
-<dl>
-<dd>This option controls the permission check of mtime/atime. </dd>
-<p> <code>20</code></p>
-<dl>
-<dd>If current process is in group of file&#8217;s group ID, you can change timestamp.</dd></dl>
-<p> <code>2</code></p>
-<dl>
-<dd>Other users can change timestamp.</dd></dl>
-</dl>
-<p> The default is set from &#8216;dmask&#8217; option. (If the directory is writable, <code><a href="/docs/linux/man/2-utime/">utime</a></code>(2) is also allowed. I.e. ~dmask &amp; 022) </p>
-<p> Normally <code><a href="/docs/linux/man/2-utime/">utime</a></code>(2) checks that the current process is owner of the file, or that it has the <code>CAP_FOWNER</code> capability. But FAT filesystems don&#8217;t have UID/GID on disk, so the normal check is too inflexible. With this option you can relax it. </p>
-<p> <code>check=</code><i>value</i></p>
-<dl>
-<dd>Three different levels of pickiness can be chosen: </dd>
-<p> <code>r</code>[<code>elaxed</code>]</p>
-<dl>
-<dd>Upper and lower case are accepted and equivalent, long name parts are truncated (e.g. <i>verylongname.foobar</i> becomes <i>verylong.foo</i>), leading and embedded spaces are accepted in each name part (name and extension).</dd></dl>
-<p> <code>n</code>[<code>ormal</code>]</p>
-<dl>
-<dd>Like &quot;relaxed&quot;, but many special characters (*, ?, &lt;, spaces, etc.) are rejected. This is the default.</dd></dl>
-<p> <code>s</code>[<code>trict</code>]</p>
-<dl>
-<dd>Like &quot;normal&quot;, but names that contain long parts or special characters that are sometimes used on Linux but are not accepted by MS-DOS (+, =, etc.) are rejected.</dd></dl>
-</dl>
-<p> <code>codepage=</code><i>value</i></p>
-<dl>
-<dd>Sets the codepage for converting to shortname characters on FAT and VFAT filesystems. By default, codepage 437 is used.</dd></dl>
-<p> <code>conv=</code><i>mode</i></p>
-<dl>
-<dd>This option is obsolete and may fail or be ignored.</dd></dl>
-<p> <code>cvf_format=</code><i>module</i></p>
-<dl>
-<dd>Forces the driver to use the CVF (Compressed Volume File) module cvf__module_ instead of auto-detection. If the kernel supports kmod, the cvf_format=xxx option also controls on-demand CVF module loading. This option is obsolete.</dd></dl>
-<p> <code>cvf_option=</code><i>option</i></p>
-<dl>
-<dd>Option passed to the CVF module. This option is obsolete.</dd></dl>
-<p> <code>debug</code></p>
-<dl>
-<dd>Turn on the <i>debug</i> flag. A version string and a list of filesystem parameters will be printed (these data are also printed if the parameters appear to be inconsistent).</dd></dl>
-<p> <code>discard</code></p>
-<dl>
-<dd>If set, causes discard/TRIM commands to be issued to the block device when blocks are freed. This is useful for SSD devices and sparse/thinly-provisioned LUNs.</dd></dl>
-<p> <code>dos1xfloppy</code></p>
-<dl>
-<dd>If set, use a fallback default BIOS Parameter Block configuration, determined by backing device size. These static parameters match defaults assumed by DOS 1.x for 160 kiB, 180 kiB, 320 kiB, and 360 kiB floppies and floppy images.</dd></dl>
-<p> <code>errors=</code>{<code>panic</code>|<code>continue</code>|<code>remount-ro</code>}</p>
-<dl>
-<dd>Specify FAT behavior on critical errors: panic, continue without doing anything, or remount the partition in read-only mode (default behavior).</dd></dl>
-<p> <code>fat=</code>{<code>12</code>|<code>16</code>|<code>32</code>}</p>
-<dl>
-<dd>Specify a 12, 16 or 32 bit fat. This overrides the automatic FAT type detection routine. Use with caution!</dd></dl>
-<p> <code>iocharset=</code><i>value</i></p>
-<dl>
-<dd>Character set to use for converting between 8 bit characters and 16 bit Unicode characters. The default is iso8859-1. Long filenames are stored on disk in Unicode format.</dd></dl>
-<p> <code>nfs=</code>{<code>stale_rw</code>|<code>nostale_ro</code>}</p>
-<dl>
-<dd>Enable this only if you want to export the FAT filesystem over NFS. </dd>
-<p> <code>stale_rw</code>: This option maintains an index (cache) of directory inodes which is used by the nfs-related code to improve look-ups. Full file operations (read/write) over NFS are supported but with cache eviction at NFS server, this could result in spurious <code>ESTALE</code> errors. </p>
-<p> <code>nostale_ro</code>: This option bases the inode number and file handle on the on-disk location of a file in the FAT directory entry. This ensures that <code>ESTALE</code> will not be returned after a file is evicted from the inode cache. However, it means that operations such as rename, create and unlink could cause file handles that previously pointed at one file to point at a different file, potentially causing data corruption. For this reason, this option also mounts the filesystem readonly. </p>
-<p> To maintain backward compatibility, <code>-o nfs</code> is also accepted, defaulting to <code>stale_rw</code>.</dl>
-<p> <code>tz=UTC</code></p>
-<dl>
-<dd>This option disables the conversion of timestamps between local time (as used by Windows on FAT) and UTC (which Linux uses internally). This is particularly useful when mounting devices (like digital cameras) that are set to UTC in order to avoid the pitfalls of local time.</dd></dl>
-<p> <code>time_offset=</code><i>minutes</i></p>
-<dl>
-<dd>Set offset for conversion of timestamps from local time used by FAT to UTC. I.e., <i>minutes</i> will be subtracted from each timestamp to convert it to UTC used internally by Linux. This is useful when the time zone set in the kernel via <code><a href="/docs/linux/man/2-settimeofday/">settimeofday</a></code>(2) is not the time zone used by the filesystem. Note that this option still does not provide correct time stamps in all cases in presence of DST &#8211; time stamps in a different DST setting will be off by one hour.</dd></dl>
-<p> <code>quiet</code></p>
-<dl>
-<dd>Turn on the <i>quiet</i> flag. Attempts to chown or chmod files do not return errors, although they fail. Use with caution!</dd></dl>
-<p> <code>rodir</code></p>
-<dl>
-<dd>FAT has the <code>ATTR_RO</code> (read-only) attribute. On Windows, the <code>ATTR_RO</code> of the directory will just be ignored, and is used only by applications as a flag (e.g. it&#8217;s set for the customized folder). </dd>
-<p> If you want to use <code>ATTR_RO</code> as read-only flag even for the directory, set this option.</dl>
-<p> <code>showexec</code></p>
-<dl>
-<dd>If set, the execute permission bits of the file will be allowed only if the extension part of the name is .EXE, .COM, or .BAT. Not set by default.</dd></dl>
-<p> <code>sys_immutable</code></p>
-<dl>
-<dd>If set, <code>ATTR_SYS</code> attribute on FAT is handled as <code>IMMUTABLE</code> flag on Linux. Not set by default.</dd></dl>
-<p> <code>flush</code></p>
-<dl>
-<dd>If set, the filesystem will try to flush to disk more early than normal. Not set by default.</dd></dl>
-<p> <code>usefree</code></p>
-<dl>
-<dd>Use the &quot;free clusters&quot; value stored on <code>FSINFO</code>. It&#8217;ll be used to determine number of free clusters without scanning disk. But it&#8217;s not used by default, because recent Windows don&#8217;t update it correctly in some case. If you are sure the &quot;free clusters&quot; on <code>FSINFO</code> is correct, by this option you can avoid scanning disk.</dd></dl>
-<p> <code>dots</code>, <code>nodots</code>, <code>dotsOK=</code>[<code>yes</code>|<code>no</code>]</p>
-<dl>
-<dd>Various misguided attempts to force Unix or DOS conventions onto a FAT filesystem.</dd></dl>
-<h3>Mount options for hfs</h3>
-<p><code>creator=</code><i>cccc</i><code>, type=</code><i>cccc</i></p>
-<dl>
-<dd>Set the creator/type values as shown by the MacOS finder used for creating new files. Default values: &#8216;????&#8217;.</dd></dl>
-<p> <code>uid=</code><i>n</i><code>, gid=</code><i>n</i></p>
-<dl>
-<dd>Set the owner and group of all files. (Default: the UID and GID of the current process.)</dd></dl>
-<p> <code>dir_umask=</code><i>n</i><code>, file_umask=</code><i>n</i><code>, umask=</code><i>n</i></p>
-<dl>
-<dd>Set the umask used for all directories, all regular files, or all files and directories. Defaults to the umask of the current process.</dd></dl>
-<p> <code>session=</code><i>n</i></p>
-<dl>
-<dd>Select the CDROM session to mount. Defaults to leaving that decision to the CDROM driver. This option will fail with anything but a CDROM as underlying device.</dd></dl>
-<p> <code>part=</code><i>n</i></p>
-<dl>
-<dd>Select partition number n from the device. Only makes sense for CDROMs. Defaults to not parsing the partition table at all.</dd></dl>
-<p> <code>quiet</code></p>
-<dl>
-<dd>Don&#8217;t complain about invalid mount options.</dd></dl>
-<h3>Mount options for hpfs</h3>
-<p><code>uid=</code><i>value</i> and <code>gid=</code><i>value</i></p>
-<dl>
-<dd>Set the owner and group of all files. (Default: the UID and GID of the current process.)</dd></dl>
-<p> <code>umask=</code><i>value</i></p>
-<dl>
-<dd>Set the umask (the bitmask of the permissions that are <code>not</code> present). The default is the umask of the current process. The value is given in octal.</dd></dl>
-<p> <code>case=</code>{<code>lower</code>|<code>asis</code>}</p>
-<dl>
-<dd>Convert all files names to lower case, or leave them. (Default: <code>case=lower</code>.)</dd></dl>
-<p> <code>conv=</code><i>mode</i></p>
-<dl>
-<dd>This option is obsolete and may fail or being ignored.</dd></dl>
-<p> <code>nocheck</code></p>
-<dl>
-<dd>Do not abort mounting when certain consistency checks fail.</dd></dl>
-<h3>Mount options for iso9660</h3>
-<p>ISO 9660 is a standard describing a filesystem structure to be used on CD-ROMs. (This filesystem type is also seen on some DVDs. See also the <i>udf</i> filesystem.) </p>
-<p> Normal <i>iso9660</i> filenames appear in an 8.3 format (i.e., DOS-like restrictions on filename length), and in addition all characters are in upper case. Also there is no field for file ownership, protection, number of links, provision for block/character devices, etc. </p>
-<p> Rock Ridge is an extension to iso9660 that provides all of these UNIX-like features. Basically there are extensions to each directory record that supply all of the additional information, and when Rock Ridge is in use, the filesystem is indistinguishable from a normal UNIX filesystem (except that it is read-only, of course). </p>
-<p> <code>norock</code></p>
-<dl>
-<dd>Disable the use of Rock Ridge extensions, even if available. Cf. <code>map</code>.</dd></dl>
-<p> <code>nojoliet</code></p>
-<dl>
-<dd>Disable the use of Microsoft Joliet extensions, even if available. Cf. <code>map</code>.</dd></dl>
-<p> <code>check=</code>{<code>r</code>[<code>elaxed</code>]|<code>s</code>[<code>trict</code>]}</p>
-<dl>
-<dd>With <code>check=relaxed</code>, a filename is first converted to lower case before doing the lookup. This is probably only meaningful together with <code>norock</code> and <code>map=normal</code>. (Default: <code>check=strict</code>.)</dd></dl>
-<p> <code>uid=</code><i>value</i> and <code>gid=</code><i>value</i></p>
-<dl>
-<dd>Give all files in the filesystem the indicated user or group id, possibly overriding the information found in the Rock Ridge extensions. (Default: <code>uid=0,gid=0</code>.)</dd></dl>
-<p> <code>map=</code>{<code>n</code>[<code>ormal</code>]|<code>o</code>[<code>ff</code>]|<code>a</code>[<code>corn</code>]}</p>
-<dl>
-<dd>For non-Rock Ridge volumes, normal name translation maps upper to lower case ASCII, drops a trailing &#8216;;1&#8217;, and converts &#8216;;&#8217; to &#8216;.&#8217;. With <code>map=off</code> no name translation is done. See <code>norock</code>. (Default: <code>map=normal</code>.) <code>map=acorn</code> is like <code>map=normal</code> but also apply Acorn extensions if present.</dd></dl>
-<p> <code>mode=</code><i>value</i></p>
-<dl>
-<dd>For non-Rock Ridge volumes, give all files the indicated mode. (Default: read and execute permission for everybody.) Octal mode values require a leading 0.</dd></dl>
-<p> <code>unhide</code></p>
-<dl>
-<dd>Also show hidden and associated files. (If the ordinary files and the associated or hidden files have the same filenames, this may make the ordinary files inaccessible.)</dd></dl>
-<p> <code>block=</code>{<code>512</code>|<code>1024</code>|<code>2048</code>}</p>
-<dl>
-<dd>Set the block size to the indicated value. (Default: <code>block=1024</code>.)</dd></dl>
-<p> <code>conv=</code><i>mode</i></p>
-<dl>
-<dd>This option is obsolete and may fail or being ignored.</dd></dl>
-<p> <code>cruft</code></p>
-<dl>
-<dd>If the high byte of the file length contains other garbage, set this mount option to ignore the high order bits of the file length. This implies that a file cannot be larger than 16 MB.</dd></dl>
-<p> <code>session=</code><i>x</i></p>
-<dl>
-<dd>Select number of session on a multisession CD.</dd></dl>
-<p> <code>sbsector=</code><i>xxx</i></p>
-<dl>
-<dd>Session begins from sector xxx.</dd></dl>
-<p> The following options are the same as for vfat and specifying them only makes sense when using discs encoded using Microsoft&#8217;s Joliet extensions. </p>
-<p> <code>iocharset=</code><i>value</i></p>
-<dl>
-<dd>Character set to use for converting 16 bit Unicode characters on CD to 8 bit characters. The default is iso8859-1.</dd></dl>
-<p> <code>utf8</code></p>
-<dl>
-<dd>Convert 16 bit Unicode characters on CD to UTF-8.</dd></dl>
-<h3>Mount options for jfs</h3>
-<p><code>iocharset=</code><i>name</i></p>
-<dl>
-<dd>Character set to use for converting from Unicode to ASCII. The default is to do no conversion. Use <code>iocharset=utf8</code> for UTF8 translations. This requires <code>CONFIG_NLS_UTF8</code> to be set in the kernel <i>.config</i> file.</dd></dl>
-<p> <code>resize=</code><i>value</i></p>
-<dl>
-<dd>Resize the volume to <i>value</i> blocks. JFS only supports growing a volume, not shrinking it. This option is only valid during a remount, when the volume is mounted read-write. The <code>resize</code> keyword with no value will grow the volume to the full size of the partition.</dd></dl>
-<p> <code>nointegrity</code></p>
-<dl>
-<dd>Do not write to the journal. The primary use of this option is to allow for higher performance when restoring a volume from backup media. The integrity of the volume is not guaranteed if the system abnormally ends.</dd></dl>
-<p> <code>integrity</code></p>
-<dl>
-<dd>Default. Commit metadata changes to the journal. Use this option to remount a volume where the <code>nointegrity</code> option was previously specified in order to restore normal behavior.</dd></dl>
-<p> <code>errors=</code>{<code>continue</code>|<code>remount-ro</code>|<code>panic</code>}</p>
-<dl>
-<dd>Define the behavior when an error is encountered. (Either ignore errors and just mark the filesystem erroneous and continue, or remount the filesystem read-only, or panic and halt the system.)</dd></dl>
-<p> <code>noquota</code>|<code>quota</code>|<code>usrquota</code>|<code>grpquota</code></p>
-<dl>
-<dd>These options are accepted but ignored.</dd></dl>
-<h3>Mount options for msdos</h3>
-<p>See mount options for fat. If the <i>msdos</i> filesystem detects an inconsistency, it reports an error and sets the file system read-only. The filesystem can be made writable again by remounting it.</p>
-<h3>Mount options for ncpfs</h3>
-<p>Just like <i>nfs</i>, the <i>ncpfs</i> implementation expects a binary argument (a <i>struct ncp_mount_data</i>) to the mount system call. This argument is constructed by <code><a href="/docs/linux/man/8-ncpmount/">ncpmount</a></code>(8) and the current version of <code>mount</code> (2.12) does not know anything about ncpfs.</p>
-<h3>Mount options for ntfs</h3>
-<p><code>iocharset=</code><i>name</i></p>
-<dl>
-<dd>Character set to use when returning file names. Unlike VFAT, NTFS suppresses names that contain nonconvertible characters. Deprecated.</dd></dl>
-<p> <code>nls=</code><i>name</i></p>
-<dl>
-<dd>New name for the option earlier called <i>iocharset</i>.</dd></dl>
-<p> <code>utf8</code></p>
-<dl>
-<dd>Use UTF-8 for converting file names.</dd></dl>
-<p> <code>uni_xlate=</code>{<code>0</code>|<code>1</code>|<code>2</code>}</p>
-<dl>
-<dd>For 0 (or &#8216;no&#8217; or &#8216;false&#8217;), do not use escape sequences for unknown Unicode characters. For 1 (or &#8216;yes&#8217; or &#8216;true&#8217;) or 2, use vfat-style 4-byte escape sequences starting with &quot;:&quot;. Here 2 gives a little-endian encoding and 1 a byteswapped bigendian encoding.</dd></dl>
-<p> <code>posix=[0|1]</code></p>
-<dl>
-<dd>If enabled (posix=1), the filesystem distinguishes between upper and lower case. The 8.3 alias names are presented as hard links instead of being suppressed. This option is obsolete.</dd></dl>
-<p> <code>uid=</code><i>value</i>, <code>gid=</code><i>value</i> and <code>umask=</code><i>value</i></p>
-<dl>
-<dd>Set the file permission on the filesystem. The umask value is given in octal. By default, the files are owned by root and not readable by somebody else.</dd></dl>
-<h3>Mount options for overlay</h3>
-<p>Since Linux 3.18 the overlay pseudo filesystem implements a union mount for other filesystems. </p>
-<p> An overlay filesystem combines two filesystems &#8211; an <code>upper</code> filesystem and a <code>lower</code> filesystem. When a name exists in both filesystems, the object in the upper filesystem is visible while the object in the lower filesystem is either hidden or, in the case of directories, merged with the upper object. </p>
-<p> The lower filesystem can be any filesystem supported by Linux and does not need to be writable. The lower filesystem can even be another overlayfs. The upper filesystem will normally be writable and if it is it must support the creation of trusted.* extended attributes, and must provide a valid d_type in readdir responses, so NFS is not suitable. </p>
-<p> A read-only overlay of two read-only filesystems may use any filesystem type. The options <code>lowerdir</code> and <code>upperdir</code> are combined into a merged directory by using:</p>
-<dl>
-<dl>
-<dd>
-<pre>mount -t overlay overlay \
- -olowerdir=/lower,upperdir=/upper,workdir=/work /merged</pre>
-</dd></dl>
-</dl>
-<p> <code>lowerdir=</code><i>directory</i></p>
-<dl>
-<dd>Any filesystem, does not need to be on a writable filesystem.</dd></dl>
-<p> <code>upperdir=</code><i>directory</i></p>
-<dl>
-<dd>The upperdir is normally on a writable filesystem.</dd></dl>
-<p> <code>workdir=</code><i>directory</i></p>
-<dl>
-<dd>The workdir needs to be an empty directory on the same filesystem as upperdir.</dd></dl>
-<p> <code>userxattr</code></p>
-<dl>
-<dd>Use the &quot;<code>user.overlay.</code>&quot; xattr namespace instead of &quot;<code>trusted.overlay.</code>&quot;. This is useful for unprivileged mounting of overlayfs.</dd></dl>
-<p> <code>redirect_dir=</code>{<code>on</code>|<code>off</code>|<code>follow</code>|<code>nofollow</code>}</p>
-<dl>
-<dd>If the <i>redirect_dir</i> feature is enabled, then the directory will be copied up (but not the contents). Then the &quot;{<code>trusted</code>|<code>user</code>}.overlay.redirect&quot; extended attribute is set to the path of the original location from the root of the overlay. Finally the directory is moved to the new location. </dd>
-<p> <code>on</code></p>
-<dl>
-<dd>Redirects are enabled.</dd></dl>
-<p> <code>off</code></p>
-<dl>
-<dd>Redirects are not created and only followed if &quot;redirect_always_follow&quot; feature is enabled in the kernel/module config.</dd></dl>
-<p> <code>follow</code></p>
-<dl>
-<dd>Redirects are not created, but followed.</dd></dl>
-<p> <code>nofollow</code></p>
-<dl>
-<dd>Redirects are not created and not followed (equivalent to &quot;redirect_dir=off&quot; if &quot;redirect_always_follow&quot; feature is not enabled).</dd></dl>
-</dl>
-<p> <code>index=</code>{<code>on</code>|<code>off</code>}</p>
-<dl>
-<dd>Inode index. If this feature is disabled and a file with multiple hard links is copied up, then this will &quot;break&quot; the link. Changes will not be propagated to other names referring to the same inode.</dd></dl>
-<p> <code>uuid=</code>{<code>on</code>|<code>off</code>}</p>
-<dl>
-<dd>Can be used to replace UUID of the underlying filesystem in file handles with null, and effectively disable UUID checks. This can be useful in case the underlying disk is copied and the UUID of this copy is changed. This is only applicable if all lower/upper/work directories are on the same filesystem, otherwise it will fallback to normal behaviour.</dd></dl>
-<p> <code>nfs_export=</code>{<code>on</code>|<code>off</code>}</p>
-<dl>
-<dd>When the underlying filesystems supports NFS export and the &quot;nfs_export&quot; feature is enabled, an overlay filesystem may be exported to NFS. </dd>
-<p> With the "nfs_export" feature, on copy_up of any lower object, an index entry is created under the index directory. The index entry name is the hexadecimal representation of the copy up origin file handle. For a non-directory object, the index entry is a hard link to the upper inode. For a directory object, the index entry has an extended attribute &quot;{<code>trusted</code>|<code>user</code>}.overlay.upper&quot; with an encoded file handle of the upper directory inode. </p>
-<p> When encoding a file handle from an overlay filesystem object, the following rules apply</p>
-<dl>
-<dl>
-<dd>&bull; For a non-upper object, encode a lower file handle from lower inode</dd></dl>
-<dl>
-<dd>&bull; For an indexed object, encode a lower file handle from copy_up origin</dd></dl>
-<dl>
-<dd>&bull; For a pure-upper object and for an existing non-indexed upper object, encode an upper file handle from upper inode</dd></dl>
-</dl>
-<p> The encoded overlay file handle includes</p>
-<dl>
-<dl>
-<dd>&bull; Header including path type information (e.g. lower/upper)</dd></dl>
-<dl>
-<dd>&bull; UUID of the underlying filesystem</dd></dl>
-<dl>
-<dd>&bull; Underlying filesystem encoding of underlying inode</dd></dl>
-</dl>
-<p> This encoding format is identical to the encoding format file handles that are stored in extended attribute &quot;{<code>trusted</code>|<code>user</code>}.overlay.origin&quot;. When decoding an overlay file handle, the following steps are followed</p>
-<dl>
-<dl>
-<dd>&bull; Find underlying layer by UUID and path type information.</dd></dl>
-<dl>
-<dd>&bull; Decode the underlying filesystem file handle to underlying dentry.</dd></dl>
-<dl>
-<dd>&bull; For a lower file handle, lookup the handle in index directory by name.</dd></dl>
-<dl>
-<dd>&bull; If a whiteout is found in index, return ESTALE. This represents an overlay object that was deleted after its file handle was encoded.</dd></dl>
-<dl>
-<dd>&bull; For a non-directory, instantiate a disconnected overlay dentry from the decoded underlying dentry, the path type and index inode, if found.</dd></dl>
-<dl>
-<dd>&bull; For a directory, use the connected underlying decoded dentry, path type and index, to lookup a connected overlay dentry.</dd></dl>
-</dl>
-<p> Decoding a non-directory file handle may return a disconnected dentry. copy_up of that disconnected dentry will create an upper index entry with no upper alias. </p>
-<p> When overlay filesystem has multiple lower layers, a middle layer directory may have a &quot;redirect&quot; to lower directory. Because middle layer &quot;redirects&quot; are not indexed, a lower file handle that was encoded from the &quot;redirect&quot; origin directory, cannot be used to find the middle or upper layer directory. Similarly, a lower file handle that was encoded from a descendant of the &quot;redirect&quot; origin directory, cannot be used to reconstruct a connected overlay path. To mitigate the cases of directories that cannot be decoded from a lower file handle, these directories are copied up on encode and encoded as an upper file handle. On an overlay filesystem with no upper layer this mitigation cannot be used NFS export in this setup requires turning off redirect follow (e.g. &quot;<i>redirect_dir=nofollow</i>&quot;). </p>
-<p> The overlay filesystem does not support non-directory connectable file handles, so exporting with the <i>subtree_check</i> exportfs configuration will cause failures to lookup files over NFS. </p>
-<p> When the NFS export feature is enabled, all directory index entries are verified on mount time to check that upper file handles are not stale. This verification may cause significant overhead in some cases. </p>
-<p> Note: the mount options <i>index=off,nfs_export=on</i> are conflicting for a read-write mount and will result in an error.</dl>
-<p> <code>xinfo=</code>{<code>on</code>|<code>off</code>|<code>auto</code>}</p>
-<dl>
-<dd>The &quot;xino&quot; feature composes a unique object identifier from the real object st_ino and an underlying fsid index. The &quot;xino&quot; feature uses the high inode number bits for fsid, because the underlying filesystems rarely use the high inode number bits. In case the underlying inode number does overflow into the high xino bits, overlay filesystem will fall back to the non xino behavior for that inode. </dd>
-<p> For a detailed description of the effect of this option please refer to <i></i> &lt;<a rel="nofollow" href="https://www.kernel.org/doc/html/latest/filesystems/overlayfs.html?highlight=overlayfs">https://www.kernel.org/doc/html/latest/filesystems/overlayfs.html?highlight=overlayfs</a>&gt;</dl>
-<p> <code>metacopy=</code>{<code>on</code>|<code>off</code>}</p>
-<dl>
-<dd>When metadata only copy up feature is enabled, overlayfs will only copy up metadata (as opposed to whole file), when a metadata specific operation like chown/chmod is performed. Full file will be copied up later when file is opened for WRITE operation. </dd>
-<p> In other words, this is delayed data copy up operation and data is copied up when there is a need to actually modify data.</dl>
-<p> <code>volatile</code></p>
-<dl>
-<dd>Volatile mounts are not guaranteed to survive a crash. It is strongly recommended that volatile mounts are only used if data written to the overlay can be recreated without significant effort. </dd>
-<p> The advantage of mounting with the &quot;volatile&quot; option is that all forms of sync calls to the upper filesystem are omitted. </p>
-<p> In order to avoid a giving a false sense of safety, the syncfs (and fsync) semantics of volatile mounts are slightly different than that of the rest of VFS. If any writeback error occurs on the upperdir's filesystem after a volatile mount takes place, all sync functions will return an error. Once this condition is reached, the filesystem will not recover, and every subsequent sync call will return an error, even if the upperdir has not experience a new error since the last sync call. </p>
-<p> When overlay is mounted with &quot;volatile&quot; option, the directory &quot;$workdir/work/incompat/volatile&quot; is created. During next mount, overlay checks for this directory and refuses to mount if present. This is a strong indicator that user should throw away upper and work directories and create fresh one. In very limited cases where the user knows that the system has not crashed and contents of upperdir are intact, The &quot;volatile&quot; directory can be removed.</dl>
-<h3>Mount options for reiserfs</h3>
-<p>Reiserfs is a journaling filesystem. </p>
-<p> <code>conv</code></p>
-<dl>
-<dd>Instructs version 3.6 reiserfs software to mount a version 3.5 filesystem, using the 3.6 format for newly created objects. This filesystem will no longer be compatible with reiserfs 3.5 tools.</dd></dl>
-<p> <code>hash=</code>{<code>rupasov</code>|<code>tea</code>|<code>r5</code>|<code>detect</code>}</p>
-<dl>
-<dd>Choose which hash function reiserfs will use to find files within directories. </dd>
-<p> <code>rupasov</code></p>
-<dl>
-<dd>A hash invented by Yury Yu. Rupasov. It is fast and preserves locality, mapping lexicographically close file names to close hash values. This option should not be used, as it causes a high probability of hash collisions.</dd></dl>
-<p> <code>tea</code></p>
-<dl>
-<dd>A Davis-Meyer function implemented by Jeremy Fitzhardinge. It uses hash permuting bits in the name. It gets high randomness and, therefore, low probability of hash collisions at some CPU cost. This may be used if <code>EHASHCOLLISION</code> errors are experienced with the r5 hash.</dd></dl>
-<p> <code>r5</code></p>
-<dl>
-<dd>A modified version of the rupasov hash. It is used by default and is the best choice unless the filesystem has huge directories and unusual file-name patterns.</dd></dl>
-<p> <code>detect</code></p>
-<dl>
-<dd>Instructs <code>mount</code> to detect which hash function is in use by examining the filesystem being mounted, and to write this information into the reiserfs superblock. This is only useful on the first mount of an old format filesystem.</dd></dl>
-</dl>
-<p> <code>hashed_relocation</code></p>
-<dl>
-<dd>Tunes the block allocator. This may provide performance improvements in some situations.</dd></dl>
-<p> <code>no_unhashed_relocation</code></p>
-<dl>
-<dd>Tunes the block allocator. This may provide performance improvements in some situations.</dd></dl>
-<p> <code>noborder</code></p>
-<dl>
-<dd>Disable the border allocator algorithm invented by Yury Yu. Rupasov. This may provide performance improvements in some situations.</dd></dl>
-<p> <code>nolog</code></p>
-<dl>
-<dd>Disable journaling. This will provide slight performance improvements in some situations at the cost of losing reiserfs&#8217;s fast recovery from crashes. Even with this option turned on, reiserfs still performs all journaling operations, save for actual writes into its journaling area. Implementation of <i>nolog</i> is a work in progress.</dd></dl>
-<p> <code>notail</code></p>
-<dl>
-<dd>By default, reiserfs stores small files and &#8216;file tails&#8217; directly into its tree. This confuses some utilities such as <code>lilo</code>(8). This option is used to disable packing of files into the tree.</dd></dl>
-<p> <code>replayonly</code></p>
-<dl>
-<dd>Replay the transactions which are in the journal, but do not actually mount the filesystem. Mainly used by <i>reiserfsck</i>.</dd></dl>
-<p> <code>resize=</code><i>number</i></p>
-<dl>
-<dd>A remount option which permits online expansion of reiserfs partitions. Instructs reiserfs to assume that the device has <i>number</i> blocks. This option is designed for use with devices which are under logical volume management (LVM). There is a special <i>resizer</i> utility which can be obtained from <i> <i></i> &lt;<a href="ftp://ftp.namesys.com/pub/reiserfsprogs">ftp://ftp.namesys.com/pub/reiserfsprogs</a>&gt;</i>.</dd></dl>
-<p> <code>user_xattr</code></p>
-<dl>
-<dd>Enable Extended User Attributes. See the <code><a href="/docs/linux/man/1-attr/">attr</a></code>(1) manual page.</dd></dl>
-<p> <code>acl</code></p>
-<dl>
-<dd>Enable POSIX Access Control Lists. See the <code><a href="/docs/linux/man/5-acl/">acl</a></code>(5) manual page.</dd></dl>
-<p> <code>barrier=none</code> / <code>barrier=flush</code></p>
-<dl>
-<dd>This disables / enables the use of write barriers in the journaling code. <code>barrier=none</code> disables, <code>barrier=flush</code> enables (default). This also requires an IO stack which can support barriers, and if reiserfs gets an error on a barrier write, it will disable barriers again with a warning. Write barriers enforce proper on-disk ordering of journal commits, making volatile disk write caches safe to use, at some performance penalty. If your disks are battery-backed in one way or another, disabling barriers may safely improve performance.</dd></dl>
-<h3>Mount options for ubifs</h3>
-<p>UBIFS is a flash filesystem which works on top of UBI volumes. Note that <code>atime</code> is not supported and is always turned off. </p>
-<p> The device name may be specified as</p>
-<dl>
-<dd><code>ubiX_Y</code></dd>
-<dl>
-<dd>UBI device number <code>X</code>, volume number <code>Y</code></dd></dl>
-<p> <code>ubiY</code></p>
-<dl>
-<dd>UBI device number <code>0</code>, volume number <code>Y</code></dd></dl>
-<p> <code>ubiX:NAME</code></p>
-<dl>
-<dd>UBI device number <code>X</code>, volume with name <code>NAME</code></dd></dl>
-<p> <code>ubi:NAME</code></p>
-<dl>
-<dd>UBI device number <code>0</code>, volume with name <code>NAME</code></dd></dl>
-</dl>
-<p> Alternative <code>!</code> separator may be used instead of <code>:</code>. </p>
-<p> The following mount options are available: </p>
-<p> <code>bulk_read</code></p>
-<dl>
-<dd>Enable bulk-read. VFS read-ahead is disabled because it slows down the filesystem. Bulk-Read is an internal optimization. Some flashes may read faster if the data are read at one go, rather than at several read requests. For example, OneNAND can do &quot;read-while-load&quot; if it reads more than one NAND page.</dd></dl>
-<p> <code>no_bulk_read</code></p>
-<dl>
-<dd>Do not bulk-read. This is the default.</dd></dl>
-<p> <code>chk_data_crc</code></p>
-<dl>
-<dd>Check data CRC-32 checksums. This is the default.</dd></dl>
-<p> <code>no_chk_data_crc</code></p>
-<dl>
-<dd>Do not check data CRC-32 checksums. With this option, the filesystem does not check CRC-32 checksum for data, but it does check it for the internal indexing information. This option only affects reading, not writing. CRC-32 is always calculated when writing the data.</dd></dl>
-<p> <code>compr=</code>{<code>none</code>|<code>lzo</code>|<code>zlib</code>}</p>
-<dl>
-<dd>Select the default compressor which is used when new files are written. It is still possible to read compressed files if mounted with the <code>none</code> option.</dd></dl>
-<h3>Mount options for udf</h3>
-<p>UDF is the &quot;Universal Disk Format&quot; filesystem defined by OSTA, the Optical Storage Technology Association, and is often used for DVD-ROM, frequently in the form of a hybrid UDF/ISO-9660 filesystem. It is, however, perfectly usable by itself on disk drives, flash drives and other block devices. See also <i>iso9660</i>. </p>
-<p> <code>uid=</code></p>
-<dl>
-<dd>Make all files in the filesystem belong to the given user. uid=forget can be specified independently of (or usually in addition to) uid=&lt;user&gt; and results in UDF not storing uids to the media. In fact the recorded uid is the 32-bit overflow uid -1 as defined by the UDF standard. The value is given as either &lt;user&gt; which is a valid user name or the corresponding decimal user id, or the special string &quot;forget&quot;.</dd></dl>
-<p> <code>gid=</code></p>
-<dl>
-<dd>Make all files in the filesystem belong to the given group. gid=forget can be specified independently of (or usually in addition to) gid=&lt;group&gt; and results in UDF not storing gids to the media. In fact the recorded gid is the 32-bit overflow gid -1 as defined by the UDF standard. The value is given as either &lt;group&gt; which is a valid group name or the corresponding decimal group id, or the special string &quot;forget&quot;.</dd></dl>
-<p> <code>umask=</code></p>
-<dl>
-<dd>Mask out the given permissions from all inodes read from the filesystem. The value is given in octal.</dd></dl>
-<p> <code>mode=</code></p>
-<dl>
-<dd>If <code>mode=</code> is set the permissions of all non-directory inodes read from the filesystem will be set to the given mode. The value is given in octal.</dd></dl>
-<p> <code>dmode=</code></p>
-<dl>
-<dd>If <code>dmode=</code> is set the permissions of all directory inodes read from the filesystem will be set to the given dmode. The value is given in octal.</dd></dl>
-<p> <code>bs=</code></p>
-<dl>
-<dd>Set the block size. Default value prior to kernel version 2.6.30 was 2048. Since 2.6.30 and prior to 4.11 it was logical device block size with fallback to 2048. Since 4.11 it is logical block size with fallback to any valid block size between logical device block size and 4096. </dd>
-<p> For other details see the <code><a href="/docs/linux/man/8-mkudffs/">mkudffs</a></code>(8) 2.0+ manpage, sections <code>COMPATIBILITY</code> and <code>BLOCK SIZE</code>.</dl>
-<p> <code>unhide</code></p>
-<dl>
-<dd>Show otherwise hidden files.</dd></dl>
-<p> <code>undelete</code></p>
-<dl>
-<dd>Show deleted files in lists.</dd></dl>
-<p> <code>adinicb</code></p>
-<dl>
-<dd>Embed data in the inode. (default)</dd></dl>
-<p> <code>noadinicb</code></p>
-<dl>
-<dd>Don&#8217;t embed data in the inode.</dd></dl>
-<p> <code>shortad</code></p>
-<dl>
-<dd>Use short UDF address descriptors.</dd></dl>
-<p> <code>longad</code></p>
-<dl>
-<dd>Use long UDF address descriptors. (default)</dd></dl>
-<p> <code>nostrict</code></p>
-<dl>
-<dd>Unset strict conformance.</dd></dl>
-<p> <code>iocharset=</code></p>
-<dl>
-<dd>Set the NLS character set. This requires kernel compiled with <code>CONFIG_UDF_NLS</code> option.</dd></dl>
-<p> <code>utf8</code></p>
-<dl>
-<dd>Set the UTF-8 character set.</dd></dl>
-<h3>Mount options for debugging and disaster recovery</h3>
-<p><code>novrs</code></p>
-<dl>
-<dd>Ignore the Volume Recognition Sequence and attempt to mount anyway.</dd></dl>
-<p> <code>session=</code></p>
-<dl>
-<dd>Select the session number for multi-session recorded optical media. (default= last session)</dd></dl>
-<p> <code>anchor=</code></p>
-<dl>
-<dd>Override standard anchor location. (default= 256)</dd></dl>
-<p> <code>lastblock=</code></p>
-<dl>
-<dd>Set the last block of the filesystem.</dd></dl>
-<h3>Unused historical mount options that may be encountered and should be removed</h3>
-<p><code>uid=ignore</code></p>
-<dl>
-<dd>Ignored, use uid=&lt;user&gt; instead.</dd></dl>
-<p> <code>gid=ignore</code></p>
-<dl>
-<dd>Ignored, use gid=&lt;group&gt; instead.</dd></dl>
-<p> <code>volume=</code></p>
-<dl>
-<dd>Unimplemented and ignored.</dd></dl>
-<p> <code>partition=</code></p>
-<dl>
-<dd>Unimplemented and ignored.</dd></dl>
-<p> <code>fileset=</code></p>
-<dl>
-<dd>Unimplemented and ignored.</dd></dl>
-<p> <code>rootdir=</code></p>
-<dl>
-<dd>Unimplemented and ignored.</dd></dl>
-<h3>Mount options for ufs</h3>
-<p><code>ufstype=</code><i>value</i></p>
-<dl>
-<dd>UFS is a filesystem widely used in different operating systems. The problem are differences among implementations. Features of some implementations are undocumented, so its hard to recognize the type of ufs automatically. That&#8217;s why the user must specify the type of ufs by mount option. Possible values are: </dd>
-<p> <code>old</code></p>
-<dl>
-<dd>Old format of ufs, this is the default, read only. (Don&#8217;t forget to give the <code>-r</code> option.)</dd></dl>
-<p> <code>44bsd</code></p>
-<dl>
-<dd>For filesystems created by a BSD-like system (NetBSD, FreeBSD, OpenBSD).</dd></dl>
-<p> <code>ufs2</code></p>
-<dl>
-<dd>Used in FreeBSD 5.x supported as read-write.</dd></dl>
-<p> <code>5xbsd</code></p>
-<dl>
-<dd>Synonym for ufs2.</dd></dl>
-<p> <code>sun</code></p>
-<dl>
-<dd>For filesystems created by SunOS or Solaris on Sparc.</dd></dl>
-<p> <code>sunx86</code></p>
-<dl>
-<dd>For filesystems created by Solaris on x86.</dd></dl>
-<p> <code>hp</code></p>
-<dl>
-<dd>For filesystems created by HP-UX, read-only.</dd></dl>
-<p> <code>nextstep</code></p>
-<dl>
-<dd>For filesystems created by NeXTStep (on NeXT station) (currently read only).</dd></dl>
-<p> <code>nextstep-cd</code></p>
-<dl>
-<dd>For NextStep CDROMs (block_size == 2048), read-only.</dd></dl>
-<p> <code>openstep</code></p>
-<dl>
-<dd>For filesystems created by OpenStep (currently read only). The same filesystem type is also used by Mac OS X.</dd></dl>
-</dl>
-<p> <code>onerror=</code><i>value</i></p>
-<dl>
-<dd>Set behavior on error: </dd>
-<p> <code>panic</code></p>
-<dl>
-<dd>If an error is encountered, cause a kernel panic.</dd></dl>
-<p> [<code>lock</code>|<code>umount</code>|<code>repair</code>]</p>
-<dl>
-<dd>These mount options don&#8217;t do anything at present; when an error is encountered only a console message is printed.</dd></dl>
-</dl>
-<h3>Mount options for umsdos</h3>
-<p>See mount options for msdos. The <code>dotsOK</code> option is explicitly killed by <i>umsdos</i>.</p>
-<h3>Mount options for vfat</h3>
-<p>First of all, the mount options for <i>fat</i> are recognized. The <code>dotsOK</code> option is explicitly killed by <i>vfat</i>. Furthermore, there are </p>
-<p> <code>uni_xlate</code></p>
-<dl>
-<dd>Translate unhandled Unicode characters to special escaped sequences. This lets you backup and restore filenames that are created with any Unicode characters. Without this option, a &#8216;?&#8217; is used when no translation is possible. The escape character is &#8216;:&#8217; because it is otherwise invalid on the vfat filesystem. The escape sequence that gets used, where u is the Unicode character, is: &#8216;:&#8217;, (u &amp; 0x3f), ((u&gt;&gt;6) &amp; 0x3f), (u&gt;&gt;12).</dd></dl>
-<p> <code>posix</code></p>
-<dl>
-<dd>Allow two files with names that only differ in case. This option is obsolete.</dd></dl>
-<p> <code>nonumtail</code></p>
-<dl>
-<dd>First try to make a short name without sequence number, before trying <i>name~num.ext</i>.</dd></dl>
-<p> <code>utf8</code></p>
-<dl>
-<dd>UTF8 is the filesystem safe 8-bit encoding of Unicode that is used by the console. It can be enabled for the filesystem with this option or disabled with utf8=0, utf8=no or utf8=false. If <i>uni_xlate</i> gets set, UTF8 gets disabled.</dd></dl>
-<p> <code>shortname=</code><i>mode</i></p>
-<dl>
-<dd>Defines the behavior for creation and display of filenames which fit into 8.3 characters. If a long name for a file exists, it will always be the preferred one for display. There are four <i>mode</i>s: </dd>
-<p> <code>lower</code></p>
-<dl>
-<dd>Force the short name to lower case upon display; store a long name when the short name is not all upper case.</dd></dl>
-<p> <code>win95</code></p>
-<dl>
-<dd>Force the short name to upper case upon display; store a long name when the short name is not all upper case.</dd></dl>
-<p> <code>winnt</code></p>
-<dl>
-<dd>Display the short name as is; store a long name when the short name is not all lower case or all upper case.</dd></dl>
-<p> <code>mixed</code></p>
-<dl>
-<dd>Display the short name as is; store a long name when the short name is not all upper case. This mode is the default since Linux 2.6.32.</dd></dl>
-</dl>
-<h3>Mount options for usbfs</h3>
-<p><code>devuid=</code><i>uid</i> and <code>devgid=</code><i>gid</i> and <code>devmode=</code><i>mode</i></p>
-<dl>
-<dd>Set the owner and group and mode of the device files in the usbfs filesystem (default: uid=gid=0, mode=0644). The mode is given in octal.</dd></dl>
-<p> <code>busuid=</code><i>uid</i> and <code>busgid=</code><i>gid</i> and <code>busmode=</code><i>mode</i></p>
-<dl>
-<dd>Set the owner and group and mode of the bus directories in the usbfs filesystem (default: uid=gid=0, mode=0555). The mode is given in octal.</dd></dl>
-<p> <code>listuid=</code><i>uid</i> and <code>listgid=</code><i>gid</i> and <code>listmode=</code><i>mode</i></p>
-<dl>
-<dd>Set the owner and group and mode of the file <i>devices</i> (default: uid=gid=0, mode=0444). The mode is given in octal.</dd></dl>
-<h2>Dm-Verity Support (Experimental)</h2>
-<p>The device-mapper verity target provides read-only transparent integrity checking of block devices using kernel crypto API. The <code>mount</code> command can open the dm-verity device and do the integrity verification before on the device filesystem is mounted. Requires libcryptsetup with in libmount (optionally via <code><a href="/docs/linux/man/3-dlopen/">dlopen</a></code>(3)). If libcryptsetup supports extracting the root hash of an already mounted device, existing devices will be automatically reused in case of a match. Mount options for dm-verity: </p>
-<p> <code>verity.hashdevice=</code><i>path</i></p>
-<dl>
-<dd>Path to the hash tree device associated with the source volume to pass to dm-verity.</dd></dl>
-<p> <code>verity.roothash=</code><i>hex</i></p>
-<dl>
-<dd>Hex-encoded hash of the root of <i>verity.hashdevice</i>. Mutually exclusive with <i>verity.roothashfile.</i></dd></dl>
-<p> <code>verity.roothashfile=</code><i>path</i></p>
-<dl>
-<dd>Path to file containing the hex-encoded hash of the root of <i>verity.hashdevice.</i> Mutually exclusive with <i>verity.roothash.</i></dd></dl>
-<p> <code>verity.hashoffset=</code><i>offset</i></p>
-<dl>
-<dd>If the hash tree device is embedded in the source volume, <i>offset</i> (default: 0) is used by dm-verity to get to the tree.</dd></dl>
-<p> <code>verity.fecdevice=</code><i>path</i></p>
-<dl>
-<dd>Path to the Forward Error Correction (FEC) device associated with the source volume to pass to dm-verity. Optional. Requires kernel built with <code>CONFIG_DM_VERITY_FEC</code>.</dd></dl>
-<p> <code>verity.fecoffset=</code><i>offset</i></p>
-<dl>
-<dd>If the FEC device is embedded in the source volume, <i>offset</i> (default: 0) is used by dm-verity to get to the FEC area. Optional.</dd></dl>
-<p> <code>verity.fecroots=</code><i>value</i></p>
-<dl>
-<dd>Parity bytes for FEC (default: 2). Optional.</dd></dl>
-<p> <code>verity.roothashsig=</code><i>path</i></p>
-<dl>
-<dd>Path to <code>pkcs7</code>(1ssl) signature of root hash hex string. Requires crypt_activate_by_signed_key() from cryptsetup and kernel built with <code>CONFIG_DM_VERITY_VERIFY_ROOTHASH_SIG</code>. For device reuse, signatures have to be either used by all mounts of a device or by none. Optional.</dd></dl>
-<p> Supported since util-linux v2.35. </p>
-<p> For example commands: </p>
-<dl>
-<dd>
-<pre>mksquashfs /etc /tmp/etc.squashfs
-dd if=/dev/zero of=/tmp/etc.hash bs=1M count=10
-veritysetup format /tmp/etc.squashfs /tmp/etc.hash
-openssl smime -sign -in &lt;hash&gt; -nocerts -inkey private.key \
+
+<p>Note that some of the pages listed above might be available only after you install the respective userland tools.</p>
+<p>The following options apply only to certain filesystems. We sort them by filesystem. All options follow the <b>-o</b> flag.</p>
+<p>What options are supported depends a bit on the running kernel. Further information may be available in filesystem-specific files in the kernel source subdirectory <i>Documentation/filesystems</i>.</p> <h3>Mount options for adfs</h3>
+<p><b>uid=</b><i>value</i> and <b>gid=</b><i>value</i></p>
+<p>Set the owner and group of the files in the filesystem (default: uid=gid=0).</p>
+<p><b>ownmask=</b><i>value</i> and <b>othmask=</b><i>value</i></p>
+<p>Set the permission mask for ADFS 'owner' permissions and 'other' permissions, respectively (default: 0700 and 0077, respectively). See also <i>/usr/src/linux/Documentation/filesystems/adfs.rst</i>.</p> <h3>Mount options for affs</h3>
+<p><b>uid=</b><i>value</i> and <b>gid=</b><i>value</i></p>
+<p>Set the owner and group of the root of the filesystem (default: uid=gid=0, but with option <b>uid</b> or <b>gid</b> without specified value, the UID and GID of the current process are taken).</p>
+<p><b>setuid=</b><i>value</i> and <b>setgid=</b><i>value</i></p>
+<p>Set the owner and group of all files.</p>
+<p><b>mode=</b><i>value</i></p>
+<p>Set the mode of all files to <i>value</i> &amp; 0777 disregarding the original permissions. Add search permission to directories that have read permission. The value is given in octal.</p>
+<p><b>protect</b></p>
+<p>Do not allow any changes to the protection bits on the filesystem.</p>
+<p><b>usemp</b></p>
+<p>Set UID and GID of the root of the filesystem to the UID and GID of the mount point upon the first sync or umount, and then clear this option. Strange...</p>
+<p><b>verbose</b></p>
+<p>Print an informational message for each successful mount.</p>
+<p><b>prefix=</b><i>string</i></p>
+<p>Prefix used before volume name, when following a link.</p>
+<p><b>volume=</b><i>string</i></p>
+<p>Prefix (of length at most 30) used before '/' when following a symbolic link.</p>
+<p><b>reserved=</b><i>value</i></p>
+<p>(Default: 2.) Number of unused blocks at the start of the device.</p>
+<p><b>root=</b><i>value</i></p>
+<p>Give explicitly the location of the root block.</p>
+<p><b>bs=</b><i>value</i></p>
+<p>Give blocksize. Allowed values are 512, 1024, 2048, 4096.</p>
+<p><b>grpquota</b>|<b>noquota</b>|<b>quota</b>|<b>usrquota</b></p>
+<p>These options are accepted but ignored. (However, quota utilities may react to such strings in <i>/etc/fstab</i>.)</p> <h3>Mount options for debugfs</h3>
+<p>The debugfs filesystem is a pseudo filesystem, traditionally mounted on <i>/sys/kernel/debug</i>. As of kernel version 3.4, debugfs has the following options:</p>
+<p><b>uid=</b><i>n</i><b>, gid=</b><i>n</i></p>
+<p>Set the owner and group of the mountpoint.</p>
+<p><b>mode=</b><i>value</i></p>
+<p>Sets the mode of the mountpoint.</p> <h3>Mount options for devpts</h3>
+<p>The devpts filesystem is a pseudo filesystem, traditionally mounted on <i>/dev/pts</i>. In order to acquire a pseudo terminal, a process opens <i>/dev/ptmx</i>; the number of the pseudo terminal is then made available to the process and the pseudo terminal slave can be accessed as <i>/dev/pts/</i>&lt;number&gt;.</p>
+<p><b>uid=</b><i>value</i> and <b>gid=</b><i>value</i></p>
+<p>This sets the owner or the group of newly created pseudo terminals to the specified values. When nothing is specified, they will be set to the UID and GID of the creating process. For example, if there is a tty group with GID 5, then <b>gid=5</b> will cause newly created pseudo terminals to belong to the tty group.</p>
+<p><b>mode=</b><i>value</i></p>
+<p>Set the mode of newly created pseudo terminals to the specified value. The default is 0600. A value of <b>mode=620</b> and <b>gid=5</b> makes &quot;mesg y&quot; the default on newly created pseudo terminals.</p>
+<p><b>newinstance</b></p>
+<p>Create a private instance of the devpts filesystem, such that indices of pseudo terminals allocated in this new instance are independent of indices created in other instances of devpts.</p><p>All mounts of devpts without this <b>newinstance</b> option share the same set of pseudo terminal indices (i.e., legacy mode). Each mount of devpts with the <b>newinstance</b> option has a private set of pseudo terminal indices.</p>
+<p>This option is mainly used to support containers in the Linux kernel. It is implemented in Linux kernel versions starting with 2.6.29. Further, this mount option is valid only if <b>CONFIG_DEVPTS_MULTIPLE_INSTANCES</b> is enabled in the kernel configuration.</p>
+<p>To use this option effectively, <i>/dev/ptmx</i> must be a symbolic link to <i>pts/ptmx</i>. See <i>Documentation/filesystems/devpts.txt</i> in the Linux kernel source tree for details.</p> <p><b>ptmxmode=</b><i>value</i></p>
+<p>Set the mode for the new <i>ptmx</i> device node in the devpts filesystem.</p><p>With the support for multiple instances of devpts (see <b>newinstance</b> option above), each instance has a private <i>ptmx</i> node in the root of the devpts filesystem (typically <i>/dev/pts/ptmx</i>).</p>
+<p>For compatibility with older versions of the kernel, the default mode of the new <i>ptmx</i> node is 0000. <b>ptmxmode=</b><i>value</i> specifies a more useful mode for the <i>ptmx</i> node and is highly recommended when the <b>newinstance</b> option is specified.</p>
+<p>This option is only implemented in Linux kernel versions starting with 2.6.29. Further, this option is valid only if <b>CONFIG_DEVPTS_MULTIPLE_INSTANCES</b> is enabled in the kernel configuration.</p> <h3>Mount options for fat</h3>
+<p>(Note: <i>fat</i> is not a separate filesystem, but a common part of the <i>msdos</i>, <i>umsdos</i> and <i>vfat</i> filesystems.)</p>
+<p><b>blocksize=</b>{<b>512</b>|<b>1024</b>|<b>2048</b>}</p>
+<p>Set blocksize (default 512). This option is obsolete.</p>
+<p><b>uid=</b><i>value</i> and <b>gid=</b><i>value</i></p>
+<p>Set the owner and group of all files. (Default: the UID and GID of the current process.)</p>
+<p><b>umask=</b><i>value</i></p>
+<p>Set the umask (the bitmask of the permissions that are <b>not</b> present). The default is the umask of the current process. The value is given in octal.</p>
+<p><b>dmask=</b><i>value</i></p>
+<p>Set the umask applied to directories only. The default is the umask of the current process. The value is given in octal.</p>
+<p><b>fmask=</b><i>value</i></p>
+<p>Set the umask applied to regular files only. The default is the umask of the current process. The value is given in octal.</p>
+<p><b>allow_utime=</b><i>value</i></p>
+<p>This option controls the permission check of mtime/atime. Possible values:</p><p><b>20</b></p>
+<p>If the current process is in the group of the file’s group ID, you can change the timestamp.</p>
+<p><b>2</b></p>
+<p>Other users can change the timestamp.</p>
+<p>The default is set from the above <b>dmask</b> option. (If the directory is writable, <b><a href="/docs/linux/man/2-utime/">utime</a></b>(2) is also allowed. That is: ~dmask &amp; 022.)</p>
+<p>Normally <b><a href="/docs/linux/man/2-utime/">utime</a></b>(2) checks that the current process is the owner of the file, or that it has the <b>CAP_FOWNER</b> capability. But FAT filesystems don’t have UID/GID on disk, so the normal check is too inflexible. With this option you can relax it.</p> <p><b>check=</b><i>value</i></p>
+<p>Three different levels of pickiness can be chosen:</p><p><b>r</b>[<b>elaxed</b>]</p>
+<p>Upper and lower case are accepted and equivalent, long name parts are truncated (e.g. <i>verylongname.foobar</i> becomes <i>verylong.foo</i>), leading and embedded spaces are accepted in each name part (name and extension).</p>
+<p><b>n</b>[<b>ormal</b>]</p>
+<p>Like &quot;relaxed&quot;, but many special characters (*, ?, &lt;, spaces, etc.) are rejected. This is the default.</p>
+<p><b>s</b>[<b>trict</b>]</p>
+<p>Like &quot;normal&quot;, but names that contain long parts or special characters that are sometimes used on Linux but are not accepted by MS-DOS (+, =, etc.) are rejected.</p> <p><b>codepage=</b><i>value</i></p>
+<p>Sets the codepage for converting to shortname characters on FAT and VFAT filesystems. By default, codepage 437 is used.</p>
+<p><b>conv=</b><i>mode</i></p>
+<p>This option is obsolete and may fail or be ignored.</p>
+<p><b>cvf_format=</b><i>module</i></p>
+<p>Forces the driver to use the CVF (Compressed Volume File) module cvf<i>_module</i> instead of auto-detection. If the kernel supports <b>kmod</b>, the <b>cvf_format=</b><i>xxx</i> option also controls on-demand CVF module loading. This option is obsolete.</p>
+<p><b>cvf_option=</b><i>option</i></p>
+<p>Option passed to the CVF module. This option is obsolete.</p>
+<p><b>debug</b></p>
+<p>Turn on the <i>debug</i> flag. A version string and a list of filesystem parameters will be printed (these data are also printed if the parameters appear to be inconsistent).</p>
+<p><b>discard</b></p>
+<p>If set, causes discard/TRIM commands to be issued to the block device when blocks are freed. This is useful for SSD devices and sparse/thinly-provisioned LUNs.</p>
+<p><b>dos1xfloppy</b></p>
+<p>If set, use a fallback default BIOS Parameter Block configuration, determined by backing device size. These static parameters match defaults assumed by DOS 1.x for 160 kiB, 180 kiB, 320 kiB, and 360 kiB floppies and floppy images.</p>
+<p><b>errors=</b>{<b>panic</b>|<b>continue</b>|<b>remount-ro</b>}</p>
+<p>Specify FAT behavior on critical errors: panic, continue without doing anything, or remount the partition in read-only mode (default behavior).</p>
+<p><b>fat=</b>{<b>12</b>|<b>16</b>|<b>32</b>}</p>
+<p>Specify a 12, 16 or 32 bit fat. This overrides the automatic FAT type detection routine. Use with caution!</p>
+<p><b>iocharset=</b><i>value</i></p>
+<p>Character set to use for converting between 8 bit characters and 16 bit Unicode characters. The default is iso8859-1. Long filenames are stored on disk in Unicode format.</p>
+<p><b>nfs=</b>{<b>stale_rw</b>|<b>nostale_ro</b>}</p>
+<p>Enable this only if you want to export the FAT filesystem over NFS.</p><p><b>stale_rw</b>: This option maintains an index (cache) of directory inodes which is used by the nfs-related code to improve look-ups. Full file operations (read/write) over NFS are supported but with cache eviction at NFS server, this could result in spurious <b>ESTALE</b> errors.</p>
+<p><b>nostale_ro</b>: This option bases the inode number and file handle on the on-disk location of a file in the FAT directory entry. This ensures that <b>ESTALE</b> will not be returned after a file is evicted from the inode cache. However, it means that operations such as rename, create and unlink could cause file handles that previously pointed at one file to point at a different file, potentially causing data corruption. For this reason, this option also mounts the filesystem readonly.</p>
+<p>To maintain backward compatibility, <b>-o nfs</b> is also accepted, defaulting to <b>stale_rw</b>.</p> <p><b>tz=UTC</b></p>
+<p>This option disables the conversion of timestamps between local time (as used by Windows on FAT) and UTC (which Linux uses internally). This is particularly useful when mounting devices (like digital cameras) that are set to UTC in order to avoid the pitfalls of local time.</p>
+<p><b>time_offset=</b><i>minutes</i></p>
+<p>Set offset for conversion of timestamps from local time used by FAT to UTC. I.e., <i>minutes</i> will be subtracted from each timestamp to convert it to UTC used internally by Linux. This is useful when the time zone set in the kernel via <b><a href="/docs/linux/man/2-settimeofday/">settimeofday</a></b>(2) is not the time zone used by the filesystem. Note that this option still does not provide correct time stamps in all cases in presence of DST - time stamps in a different DST setting will be off by one hour.</p>
+<p><b>quiet</b></p>
+<p>Turn on the <i>quiet</i> flag. Attempts to chown or chmod files do not return errors, although they fail. Use with caution!</p>
+<p><b>rodir</b></p>
+<p>FAT has the <b>ATTR_RO</b> (read-only) attribute. On Windows, the <b>ATTR_RO</b> of the directory will just be ignored, and is used only by applications as a flag (e.g. it’s set for the customized folder).</p><p>If you want to use <b>ATTR_RO</b> as read-only flag even for the directory, set this option.</p> <p><b>showexec</b></p>
+<p>If set, the execute permission bits of the file will be allowed only if the extension part of the name is .EXE, .COM, or .BAT. Not set by default.</p>
+<p><b>sys_immutable</b></p>
+<p>If set, <b>ATTR_SYS</b> attribute on FAT is handled as <b>IMMUTABLE</b> flag on Linux. Not set by default.</p>
+<p><b>flush</b></p>
+<p>If set, the filesystem will try to flush to disk more early than normal. Not set by default.</p>
+<p><b>usefree</b></p>
+<p>Use the &quot;free clusters&quot; value stored on <b>FSINFO</b>. It’ll be used to determine number of free clusters without scanning disk. But it’s not used by default, because recent Windows don’t update it correctly in some case. If you are sure the &quot;free clusters&quot; on <b>FSINFO</b> is correct, by this option you can avoid scanning disk.</p>
+<p><b>dots</b>, <b>nodots</b>, <b>dotsOK=</b>[<b>yes</b>|<b>no</b>]</p>
+<p>Various misguided attempts to force Unix or DOS conventions onto a FAT filesystem.</p> <h3>Mount options for hfs</h3>
+<p><b>creator=</b><i>cccc</i><b>, type=</b><i>cccc</i></p>
+<p>Set the creator/type values as shown by the MacOS finder used for creating new files. Default values: '????'.</p>
+<p><b>uid=</b><i>n</i><b>, gid=</b><i>n</i></p>
+<p>Set the owner and group of all files. (Default: the UID and GID of the current process.)</p>
+<p><b>dir_umask=</b><i>n</i><b>, file_umask=</b><i>n</i><b>, umask=</b><i>n</i></p>
+<p>Set the umask used for all directories, all regular files, or all files and directories. Defaults to the umask of the current process.</p>
+<p><b>session=</b><i>n</i></p>
+<p>Select the CDROM session to mount. Defaults to leaving that decision to the CDROM driver. This option will fail with anything but a CDROM as underlying device.</p>
+<p><b>part=</b><i>n</i></p>
+<p>Select partition number n from the device. Only makes sense for CDROMs. Defaults to not parsing the partition table at all.</p>
+<p><b>quiet</b></p>
+<p>Don’t complain about invalid mount options.</p> <h3>Mount options for hpfs</h3>
+<p><b>uid=</b><i>value</i> and <b>gid=</b><i>value</i></p>
+<p>Set the owner and group of all files. (Default: the UID and GID of the current process.)</p>
+<p><b>umask=</b><i>value</i></p>
+<p>Set the umask (the bitmask of the permissions that are <b>not</b> present). The default is the umask of the current process. The value is given in octal.</p>
+<p><b>case=</b>{<b>lower</b>|<b>asis</b>}</p>
+<p>Convert all files names to lower case, or leave them. (Default: <b>case=lower</b>.)</p>
+<p><b>conv=</b><i>mode</i></p>
+<p>This option is obsolete and may fail or being ignored.</p>
+<p><b>nocheck</b></p>
+<p>Do not abort mounting when certain consistency checks fail.</p> <h3>Mount options for iso9660</h3>
+<p>ISO 9660 is a standard describing a filesystem structure to be used on CD-ROMs. (This filesystem type is also seen on some DVDs. See also the <i>udf</i> filesystem.)</p>
+<p>Normal <i>iso9660</i> filenames appear in an 8.3 format (i.e., DOS-like restrictions on filename length), and in addition all characters are in upper case. Also there is no field for file ownership, protection, number of links, provision for block/character devices, etc.</p>
+<p>Rock Ridge is an extension to iso9660 that provides all of these UNIX-like features. Basically there are extensions to each directory record that supply all of the additional information, and when Rock Ridge is in use, the filesystem is indistinguishable from a normal UNIX filesystem (except that it is read-only, of course).</p>
+<p><b>norock</b></p>
+<p>Disable the use of Rock Ridge extensions, even if available. Cf. <b>map</b>.</p>
+<p><b>nojoliet</b></p>
+<p>Disable the use of Microsoft Joliet extensions, even if available. Cf. <b>map</b>.</p>
+<p><b>check=</b>{<b>r</b>[<b>elaxed</b>]|<b>s</b>[<b>trict</b>]}</p>
+<p>With <b>check=relaxed</b>, a filename is first converted to lower case before doing the lookup. This is probably only meaningful together with <b>norock</b> and <b>map=normal</b>. (Default: <b>check=strict</b>.)</p>
+<p><b>uid=</b><i>value</i> and <b>gid=</b><i>value</i></p>
+<p>Give all files in the filesystem the indicated user or group id, possibly overriding the information found in the Rock Ridge extensions. (Default: <b>uid=0,gid=0</b>.)</p>
+<p><b>map=</b>{<b>n</b>[<b>ormal</b>]|<b>o</b>[<b>ff</b>]|<b>a</b>[<b>corn</b>]}</p>
+<p>For non-Rock Ridge volumes, normal name translation maps upper to lower case ASCII, drops a trailing ';1', and converts ';' to '.'. With <b>map=off</b> no name translation is done. See <b>norock</b>. (Default: <b>map=normal</b>.) <b>map=acorn</b> is like <b>map=normal</b> but also apply Acorn extensions if present.</p>
+<p><b>mode=</b><i>value</i></p>
+<p>For non-Rock Ridge volumes, give all files the indicated mode. (Default: read and execute permission for everybody.) Octal mode values require a leading 0.</p>
+<p><b>unhide</b></p>
+<p>Also show hidden and associated files. (If the ordinary files and the associated or hidden files have the same filenames, this may make the ordinary files inaccessible.)</p>
+<p><b>block=</b>{<b>512</b>|<b>1024</b>|<b>2048</b>}</p>
+<p>Set the block size to the indicated value. (Default: <b>block=1024</b>.)</p>
+<p><b>conv=</b><i>mode</i></p>
+<p>This option is obsolete and may fail or being ignored.</p>
+<p><b>cruft</b></p>
+<p>If the high byte of the file length contains other garbage, set this mount option to ignore the high order bits of the file length. This implies that a file cannot be larger than 16 MB.</p>
+<p><b>session=</b><i>x</i></p>
+<p>Select number of session on a multisession CD, starting with 0.</p>
+<p><b>sbsector=</b><i>xxx</i></p>
+<p>Session begins from sector xxx.</p>
+<p>The following options are the same as for vfat and specifying them only makes sense when using discs encoded using Microsoft’s Joliet extensions.</p>
+<p><b>iocharset=</b><i>value</i></p>
+<p>Character set to use for converting 16 bit Unicode characters on CD to 8 bit characters. The default is iso8859-1.</p>
+<p><b>utf8</b></p>
+<p>Convert 16 bit Unicode characters on CD to UTF-8.</p> <h3>Mount options for jfs</h3>
+<p><b>iocharset=</b><i>name</i></p>
+<p>Character set to use for converting from Unicode to ASCII. The default is to do no conversion. Use <b>iocharset=utf8</b> for UTF8 translations. This requires <b>CONFIG_NLS_UTF8</b> to be set in the kernel <i>.config</i> file.</p>
+<p><b>resize=</b><i>value</i></p>
+<p>Resize the volume to <i>value</i> blocks. JFS only supports growing a volume, not shrinking it. This option is only valid during a remount, when the volume is mounted read-write. The <b>resize</b> keyword with no value will grow the volume to the full size of the partition.</p>
+<p><b>nointegrity</b></p>
+<p>Do not write to the journal. The primary use of this option is to allow for higher performance when restoring a volume from backup media. The integrity of the volume is not guaranteed if the system abnormally ends.</p>
+<p><b>integrity</b></p>
+<p>Default. Commit metadata changes to the journal. Use this option to remount a volume where the <b>nointegrity</b> option was previously specified in order to restore normal behavior.</p>
+<p><b>errors=</b>{<b>continue</b>|<b>remount-ro</b>|<b>panic</b>}</p>
+<p>Define the behavior when an error is encountered. (Either ignore errors and just mark the filesystem erroneous and continue, or remount the filesystem read-only, or panic and halt the system.)</p>
+<p><b>noquota</b>|<b>quota</b>|<b>usrquota</b>|<b>grpquota</b></p>
+<p>These options are accepted but ignored.</p> <h3>Mount options for msdos</h3>
+<p>See mount options for fat. If the <i>msdos</i> filesystem detects an inconsistency, it reports an error and sets the file system read-only. The filesystem can be made writable again by remounting it.</p> <h3>Mount options for ncpfs</h3>
+<p>Just like <i>nfs</i>, the <i>ncpfs</i> implementation expects a binary argument (a <i>struct ncp_mount_data</i>) to the <b><a href="/docs/linux/man/2-mount/">mount</a></b>(2) system call. This argument is constructed by <b><a href="/docs/linux/man/8-ncpmount/">ncpmount</a></b>(8) and the current version of <b>mount</b> (2.12) does not know anything about ncpfs.</p> <h3>Mount options for ntfs3</h3>
+<p>The ntfs3 kernel driver provides below mount options - as documented in <i></i> &lt;https://docs.kernel.org/filesystems/ntfs3.html&gt;</p>
+<p><b>iocharset=</b><i>name</i></p>
+<p>This option informs the driver how to interpret path strings and translate them to Unicode and back. If this option is not set, the default codepage will be used (CONFIG_NLS_DEFAULT).</p>
+<p>Example: iocharset=utf8</p>
+<p><b>uid=</b>|<b>gid=</b>|<b>umask=</b></p>
+<p>Controls the default permissions for files/directories created after the NTFS volume is mounted.</p>
+<p><b>dmask=</b>|<b>fmask=</b></p>
+<p>Instead of specifying umask which applies both to files and directories, fmask applies only to files and dmask only to directories.</p>
+<p><b>nohidden</b></p>
+<p>Files with the Windows-specific HIDDEN (FILE_ATTRIBUTE_HIDDEN) attribute will not be shown under Linux.</p>
+<p><b>sys_immutable</b></p>
+<p>Files with the Windows-specific SYSTEM (FILE_ATTRIBUTE_SYSTEM) attribute will be marked as system immutable files.</p>
+<p><b>hide_dot_files</b></p>
+<p>Updates the Windows-specific HIDDEN (FILE_ATTRIBUTE_HIDDEN) attribute when creating and moving or renaming files. Files whose names start with a dot will have the HIDDEN attribute set and files whose names do not start with a dot will have it unset.</p>
+<p><b>windows_names</b></p>
+<p>Prevents the creation of files and directories with a name not allowed by Windows, either because it contains some not allowed character (which are the characters “ * / : &lt; &gt; ? \ | and those whose code is less than 0x20), because the name (with or without extension) is a reserved file name (CON, AUX, NUL, PRN, LPT1-9, COM1-9) or because the last character is a space or a dot. Existing such files can still be read and renamed.</p>
+<p><b>discard</b></p>
+<p>Enable support of the TRIM command for improved performance on delete operations, which is recommended for use with the solid-state drives (SSD).</p>
+<p><b>force</b></p>
+<p>Forces the driver to mount partitions even if volume is marked dirty. Not recommended for use.</p>
+<p><b>sparse</b></p>
+<p>Create new files as sparse.</p>
+<p><b>showmeta</b></p>
+<p>Use this parameter to show all meta-files (System Files) on a mounted NTFS partition. By default, all meta-files are hidden.</p>
+<p><b>prealloc</b></p>
+<p>Preallocate space for files excessively when file size is increasing on writes. Decreases fragmentation in case of parallel write operations to different files.</p>
+<p><b>acl</b></p>
+<p>Support POSIX ACLs (Access Control Lists). Effective if supported by Kernel. Not to be confused with NTFS ACLs. The option specified as acl enables support for POSIX ACLs.</p> <h3>Mount options for overlay</h3>
+<p>Since Linux 3.18 the overlay pseudo filesystem implements a union mount for other filesystems.</p>
+<p>An overlay filesystem combines two filesystems - an <b>upper</b> filesystem and a <b>lower</b> filesystem. When a name exists in both filesystems, the object in the upper filesystem is visible while the object in the lower filesystem is either hidden or, in the case of directories, merged with the upper object.</p>
+<p>The lower filesystem can be any filesystem supported by Linux and does not need to be writable. The lower filesystem can even be another overlayfs. The upper filesystem will normally be writable and if it is it must support the creation of trusted.* extended attributes, and must provide a valid d_type in readdir responses, so NFS is not suitable.</p>
+<p>A read-only overlay of two read-only filesystems may use any filesystem type. The options <b>lowerdir</b> and <b>upperdir</b> are combined into a merged directory by using:</p>  <pre>mount -t overlay  overlay  \
+  -olowerdir=/lower,upperdir=/upper,workdir=/work  /merged</pre>
+
+<p><b>lowerdir=</b><i>directory</i></p>
+<p>Any filesystem, does not need to be on a writable filesystem.</p>
+<p><b>upperdir=</b><i>directory</i></p>
+<p>The upperdir is normally on a writable filesystem.</p>
+<p><b>workdir=</b><i>directory</i></p>
+<p>The workdir needs to be an empty directory on the same filesystem as upperdir.</p>
+<p><b>userxattr</b></p>
+<p>Use the &quot;<b>user.overlay.</b>&quot; xattr namespace instead of &quot;<b>trusted.overlay.</b>&quot;. This is useful for unprivileged mounting of overlayfs.</p>
+<p><b>redirect_dir=</b>{<b>on</b>|<b>off</b>|<b>follow</b>|<b>nofollow</b>}</p>
+<p>If the <i>redirect_dir</i> feature is enabled, then the directory will be copied up (but not the contents). Then the &quot;{<b>trusted</b>|<b>user</b>}.overlay.redirect&quot; extended attribute is set to the path of the original location from the root of the overlay. Finally the directory is moved to the new location.</p><p><b>on</b></p>
+<p>Redirects are enabled.</p>
+<p><b>off</b></p>
+<p>Redirects are not created and only followed if &quot;redirect_always_follow&quot; feature is enabled in the kernel/module config.</p>
+<p><b>follow</b></p>
+<p>Redirects are not created, but followed.</p>
+<p><b>nofollow</b></p>
+<p>Redirects are not created and not followed (equivalent to &quot;redirect_dir=off&quot; if &quot;redirect_always_follow&quot; feature is not enabled).</p> <p><b>index=</b>{<b>on</b>|<b>off</b>}</p>
+<p>Inode index. If this feature is disabled and a file with multiple hard links is copied up, then this will &quot;break&quot; the link. Changes will not be propagated to other names referring to the same inode.</p>
+<p><b>uuid=</b>{<b>on</b>|<b>off</b>}</p>
+<p>Can be used to replace UUID of the underlying filesystem in file handles with null, and effectively disable UUID checks. This can be useful in case the underlying disk is copied and the UUID of this copy is changed. This is only applicable if all lower/upper/work directories are on the same filesystem, otherwise it will fallback to normal behaviour.</p>
+<p><b>nfs_export=</b>{<b>on</b>|<b>off</b>}</p>
+<p>When the underlying filesystems supports NFS export and the &quot;nfs_export&quot; feature is enabled, an overlay filesystem may be exported to NFS.</p><p>With the &quot;nfs_export&quot; feature, on copy_up of any lower object, an index entry is created under the index directory. The index entry name is the hexadecimal representation of the copy up origin file handle. For a non-directory object, the index entry is a hard link to the upper inode. For a directory object, the index entry has an extended attribute &quot;{<b>trusted</b>|<b>user</b>}.overlay.upper&quot; with an encoded file handle of the upper directory inode.</p>
+<p>When encoding a file handle from an overlay filesystem object, the following rules apply</p> 
+<p>•For a non-upper object, encode a lower file handle from lower inode</p>
+
+<p>•For an indexed object, encode a lower file handle from copy_up origin</p>
+
+<p>•For a pure-upper object and for an existing non-indexed upper object, encode an upper file handle from upper inode</p> <p>The encoded overlay file handle includes</p> 
+<p>•Header including path type information (e.g. lower/upper)</p>
+
+<p>•UUID of the underlying filesystem</p>
+
+<p>•Underlying filesystem encoding of underlying inode</p> <p>This encoding format is identical to the encoding format of file handles that are stored in extended attribute &quot;{<b>trusted</b>|<b>user</b>}.overlay.origin&quot;. When decoding an overlay file handle, the following steps are followed</p> 
+<p>•Find underlying layer by UUID and path type information.</p>
+
+<p>•Decode the underlying filesystem file handle to underlying dentry.</p>
+
+<p>•For a lower file handle, lookup the handle in index directory by name.</p>
+
+<p>•If a whiteout is found in index, return <b>ESTALE</b>. This represents an overlay object that was deleted after its file handle was encoded.</p>
+
+<p>•For a non-directory, instantiate a disconnected overlay dentry from the decoded underlying dentry, the path type and index inode, if found.</p>
+
+<p>•For a directory, use the connected underlying decoded dentry, path type and index, to lookup a connected overlay dentry.</p> <p>Decoding a non-directory file handle may return a disconnected dentry. copy_up of that disconnected dentry will create an upper index entry with no upper alias.</p>
+<p>When overlay filesystem has multiple lower layers, a middle layer directory may have a &quot;redirect&quot; to lower directory. Because middle layer &quot;redirects&quot; are not indexed, a lower file handle that was encoded from the &quot;redirect&quot; origin directory, cannot be used to find the middle or upper layer directory. Similarly, a lower file handle that was encoded from a descendant of the &quot;redirect&quot; origin directory, cannot be used to reconstruct a connected overlay path. To mitigate the cases of directories that cannot be decoded from a lower file handle, these directories are copied up on encode and encoded as an upper file handle. On an overlay filesystem with no upper layer this mitigation cannot be used NFS export in this setup requires turning off redirect follow (e.g. &quot;<i>redirect_dir=nofollow</i>&quot;).</p>
+<p>The overlay filesystem does not support non-directory connectable file handles, so exporting with the <i>subtree_check</i> exportfs configuration will cause failures to lookup files over NFS.</p>
+<p>When the NFS export feature is enabled, all directory index entries are verified on mount time to check that upper file handles are not stale. This verification may cause significant overhead in some cases.</p>
+<p>Note: the mount options <i>index=off,nfs_export=on</i> are conflicting for a read-write mount and will result in an error.</p> <p><b>xino=</b>{<b>on</b>|<b>off</b>|<b>auto</b>}</p>
+<p>The &quot;xino&quot; feature composes a unique object identifier from the real object st_ino and an underlying fsid index. The &quot;xino&quot; feature uses the high inode number bits for fsid, because the underlying filesystems rarely use the high inode number bits. In case the underlying inode number does overflow into the high xino bits, overlay filesystem will fall back to the non xino behavior for that inode.</p><p>For a detailed description of the effect of this option please refer to <i></i> &lt;https://docs.kernel.org/filesystems/overlayfs.html&gt;</p> <p><b>metacopy=</b>{<b>on</b>|<b>off</b>}</p>
+<p>When metadata only copy up feature is enabled, overlayfs will only copy up metadata (as opposed to whole file), when a metadata specific operation like chown/chmod is performed. Full file will be copied up later when file is opened for WRITE operation.</p><p>In other words, this is delayed data copy up operation and data is copied up when there is a need to actually modify data.</p> <p><b>volatile</b></p>
+<p>Volatile mounts are not guaranteed to survive a crash. It is strongly recommended that volatile mounts are only used if data written to the overlay can be recreated without significant effort.</p><p>The advantage of mounting with the &quot;volatile&quot; option is that all forms of sync calls to the upper filesystem are omitted.</p>
+<p>In order to avoid a giving a false sense of safety, the syncfs (and fsync) semantics of volatile mounts are slightly different than that of the rest of VFS. If any writeback error occurs on the upperdir’s filesystem after a volatile mount takes place, all sync functions will return an error. Once this condition is reached, the filesystem will not recover, and every subsequent sync call will return an error, even if the upperdir has not experience a new error since the last sync call.</p>
+<p>When overlay is mounted with &quot;volatile&quot; option, the directory &quot;$workdir/work/incompat/volatile&quot; is created. During next mount, overlay checks for this directory and refuses to mount if present. This is a strong indicator that user should throw away upper and work directories and create fresh one. In very limited cases where the user knows that the system has not crashed and contents of upperdir are intact, The &quot;volatile&quot; directory can be removed.</p> <h3>Mount options for reiserfs</h3>
+<p>Reiserfs is a journaling filesystem.</p>
+<p><b>conv</b></p>
+<p>Instructs version 3.6 reiserfs software to mount a version 3.5 filesystem, using the 3.6 format for newly created objects. This filesystem will no longer be compatible with reiserfs 3.5 tools.</p>
+<p><b>hash=</b>{<b>rupasov</b>|<b>tea</b>|<b>r5</b>|<b>detect</b>}</p>
+<p>Choose which hash function reiserfs will use to find files within directories.</p><p><b>rupasov</b></p>
+<p>A hash invented by Yury Yu. Rupasov. It is fast and preserves locality, mapping lexicographically close file names to close hash values. This option should not be used, as it causes a high probability of hash collisions.</p>
+<p><b>tea</b></p>
+<p>A Davis-Meyer function implemented by Jeremy Fitzhardinge. It uses hash permuting bits in the name. It gets high randomness and, therefore, low probability of hash collisions at some CPU cost. This may be used if <b>EHASHCOLLISION</b> errors are experienced with the r5 hash.</p>
+<p><b>r5</b></p>
+<p>A modified version of the rupasov hash. It is used by default and is the best choice unless the filesystem has huge directories and unusual file-name patterns.</p>
+<p><b>detect</b></p>
+<p>Instructs <b>mount</b> to detect which hash function is in use by examining the filesystem being mounted, and to write this information into the reiserfs superblock. This is only useful on the first mount of an old format filesystem.</p> <p><b>hashed_relocation</b></p>
+<p>Tunes the block allocator. This may provide performance improvements in some situations.</p>
+<p><b>no_unhashed_relocation</b></p>
+<p>Tunes the block allocator. This may provide performance improvements in some situations.</p>
+<p><b>noborder</b></p>
+<p>Disable the border allocator algorithm invented by Yury Yu. Rupasov. This may provide performance improvements in some situations.</p>
+<p><b>nolog</b></p>
+<p>Disable journaling. This will provide slight performance improvements in some situations at the cost of losing reiserfs’s fast recovery from crashes. Even with this option turned on, reiserfs still performs all journaling operations, save for actual writes into its journaling area. Implementation of <i>nolog</i> is a work in progress.</p>
+<p><b>notail</b></p>
+<p>By default, reiserfs stores small files and 'file tails' directly into its tree. This confuses some utilities such as <b>lilo</b>(8). This option is used to disable packing of files into the tree.</p>
+<p><b>replayonly</b></p>
+<p>Replay the transactions which are in the journal, but do not actually mount the filesystem. Mainly used by <i>reiserfsck</i>.</p>
+<p><b>resize=</b><i>number</i></p>
+<p>A remount option which permits online expansion of reiserfs partitions. Instructs reiserfs to assume that the device has <i>number</i> blocks. This option is designed for use with devices which are under logical volume management (LVM). There is a special <i>resizer</i> utility which can be obtained from <i></i><i></i><i></i><i> &lt;ftp://ftp.namesys.com/pub/reiserfsprogs&gt;</i><i>.</i></p>
+<p><b>user_xattr</b></p>
+<p>Enable Extended User Attributes. See the <b><a href="/docs/linux/man/1-attr/">attr</a></b>(1) manual page.</p>
+<p><b>acl</b></p>
+<p>Enable POSIX Access Control Lists. See the <b><a href="/docs/linux/man/5-acl/">acl</a></b>(5) manual page.</p>
+<p><b>barrier=none</b> / <b>barrier=flush</b></p>
+<p>This disables / enables the use of write barriers in the journaling code. <b>barrier=none</b> disables, <b>barrier=flush</b> enables (default). This also requires an IO stack which can support barriers, and if reiserfs gets an error on a barrier write, it will disable barriers again with a warning. Write barriers enforce proper on-disk ordering of journal commits, making volatile disk write caches safe to use, at some performance penalty. If your disks are battery-backed in one way or another, disabling barriers may safely improve performance.</p> <h3>Mount options for ubifs</h3>
+<p>UBIFS is a flash filesystem which works on top of UBI volumes. Note that <b>atime</b> is not supported and is always turned off.</p>
+<p>The device name may be specified as</p> <p><b>ubiX_Y</b></p>
+<p>UBI device number <b>X</b>, volume number <b>Y</b></p>
+<p><b>ubiY</b></p>
+<p>UBI device number <b>0</b>, volume number <b>Y</b></p>
+<p><b>ubiX:NAME</b></p>
+<p>UBI device number <b>X</b>, volume with name <b>NAME</b></p>
+<p><b>ubi:NAME</b></p>
+<p>UBI device number <b>0</b>, volume with name <b>NAME</b></p>
+<p>Alternative <b>!</b> separator may be used instead of <b>:</b>.</p>
+<p>The following mount options are available:</p>
+<p><b>bulk_read</b></p>
+<p>Enable bulk-read. VFS read-ahead is disabled because it slows down the filesystem. Bulk-Read is an internal optimization. Some flashes may read faster if the data are read at one go, rather than at several read requests. For example, OneNAND can do &quot;read-while-load&quot; if it reads more than one NAND page.</p>
+<p><b>no_bulk_read</b></p>
+<p>Do not bulk-read. This is the default.</p>
+<p><b>chk_data_crc</b></p>
+<p>Check data CRC-32 checksums. This is the default.</p>
+<p><b>no_chk_data_crc</b></p>
+<p>Do not check data CRC-32 checksums. With this option, the filesystem does not check CRC-32 checksum for data, but it does check it for the internal indexing information. This option only affects reading, not writing. CRC-32 is always calculated when writing the data.</p>
+<p><b>compr=</b>{<b>none</b>|<b>lzo</b>|<b>zlib</b>}</p>
+<p>Select the default compressor which is used when new files are written. It is still possible to read compressed files if mounted with the <b>none</b> option.</p> <h3>Mount options for udf</h3>
+<p>UDF is the &quot;Universal Disk Format&quot; filesystem defined by OSTA, the Optical Storage Technology Association, and is often used for DVD-ROM, frequently in the form of a hybrid UDF/ISO-9660 filesystem. It is, however, perfectly usable by itself on disk drives, flash drives and other block devices. See also <i>iso9660</i>.</p>
+<p><b>uid=</b></p>
+<p>Make all files in the filesystem belong to the given user. uid=forget can be specified independently of (or usually in addition to) uid=&lt;user&gt; and results in UDF not storing uids to the media. In fact the recorded uid is the 32-bit overflow uid -1 as defined by the UDF standard. The value is given as either &lt;user&gt; which is a valid user name or the corresponding decimal user id, or the special string &quot;forget&quot;.</p>
+<p><b>gid=</b></p>
+<p>Make all files in the filesystem belong to the given group. gid=forget can be specified independently of (or usually in addition to) gid=&lt;group&gt; and results in UDF not storing gids to the media. In fact the recorded gid is the 32-bit overflow gid -1 as defined by the UDF standard. The value is given as either &lt;group&gt; which is a valid group name or the corresponding decimal group id, or the special string &quot;forget&quot;.</p>
+<p><b>umask=</b></p>
+<p>Mask out the given permissions from all inodes read from the filesystem. The value is given in octal.</p>
+<p><b>mode=</b></p>
+<p>If <b>mode=</b> is set the permissions of all non-directory inodes read from the filesystem will be set to the given mode. The value is given in octal.</p>
+<p><b>dmode=</b></p>
+<p>If <b>dmode=</b> is set the permissions of all directory inodes read from the filesystem will be set to the given dmode. The value is given in octal.</p>
+<p><b>bs=</b></p>
+<p>Set the block size. Default value prior to kernel version 2.6.30 was 2048. Since 2.6.30 and prior to 4.11 it was logical device block size with fallback to 2048. Since 4.11 it is logical block size with fallback to any valid block size between logical device block size and 4096.</p><p>For other details see the <b><a href="/docs/linux/man/8-mkudffs/">mkudffs</a></b>(8) 2.0+ manpage, see the <b>COMPATIBILITY</b> and <b>BLOCK SIZE</b> sections.</p> <p><b>unhide</b></p>
+<p>Show otherwise hidden files.</p>
+<p><b>undelete</b></p>
+<p>Show deleted files in lists.</p>
+<p><b>adinicb</b></p>
+<p>Embed data in the inode. (default)</p>
+<p><b>noadinicb</b></p>
+<p>Don’t embed data in the inode.</p>
+<p><b>shortad</b></p>
+<p>Use short UDF address descriptors.</p>
+<p><b>longad</b></p>
+<p>Use long UDF address descriptors. (default)</p>
+<p><b>nostrict</b></p>
+<p>Unset strict conformance.</p>
+<p><b>iocharset=</b></p>
+<p>Set the NLS character set. This requires kernel compiled with <b>CONFIG_UDF_NLS</b> option.</p>
+<p><b>utf8</b></p>
+<p>Set the UTF-8 character set.</p> <h3>Mount options for debugging and disaster recovery</h3>
+<p><b>novrs</b></p>
+<p>Ignore the Volume Recognition Sequence and attempt to mount anyway.</p>
+<p><b>session=</b></p>
+<p>Select the session number for multi-session recorded optical media. (default= last session)</p>
+<p><b>anchor=</b></p>
+<p>Override standard anchor location. (default= 256)</p>
+<p><b>lastblock=</b></p>
+<p>Set the last block of the filesystem.</p> <h3>Unused historical mount options that may be encountered and should be removed</h3>
+<p><b>uid=ignore</b></p>
+<p>Ignored, use uid=&lt;user&gt; instead.</p>
+<p><b>gid=ignore</b></p>
+<p>Ignored, use gid=&lt;group&gt; instead.</p>
+<p><b>volume=</b></p>
+<p>Unimplemented and ignored.</p>
+<p><b>partition=</b></p>
+<p>Unimplemented and ignored.</p>
+<p><b>fileset=</b></p>
+<p>Unimplemented and ignored.</p>
+<p><b>rootdir=</b></p>
+<p>Unimplemented and ignored.</p> <h3>Mount options for ufs</h3>
+<p><b>ufstype=</b><i>value</i></p>
+<p>UFS is a filesystem widely used in different operating systems. The problem are differences among implementations. Features of some implementations are undocumented, so its hard to recognize the type of ufs automatically. That’s why the user must specify the type of ufs by mount option. Possible values are:</p><p><b>old</b></p>
+<p>Old format of ufs, this is the default, read only. (Don’t forget to give the <b>-r</b> option.)</p>
+<p><b>44bsd</b></p>
+<p>For filesystems created by a BSD-like system (NetBSD, FreeBSD, OpenBSD).</p>
+<p><b>ufs2</b></p>
+<p>Used in FreeBSD 5.x supported as read-write.</p>
+<p><b>5xbsd</b></p>
+<p>Synonym for ufs2.</p>
+<p><b>sun</b></p>
+<p>For filesystems created by SunOS or Solaris on Sparc.</p>
+<p><b>sunx86</b></p>
+<p>For filesystems created by Solaris on x86.</p>
+<p><b>hp</b></p>
+<p>For filesystems created by HP-UX, read-only.</p>
+<p><b>nextstep</b></p>
+<p>For filesystems created by NeXTStep (on NeXT station) (currently read only).</p>
+<p><b>nextstep-cd</b></p>
+<p>For NextStep CDROMs (block_size == 2048), read-only.</p>
+<p><b>openstep</b></p>
+<p>For filesystems created by OpenStep (currently read only). The same filesystem type is also used by macOS.</p> <p><b>onerror=</b><i>value</i></p>
+<p>Set behavior on error:</p><p><b>panic</b></p>
+<p>If an error is encountered, cause a kernel panic.</p>
+<p><b>lock</b>|<b>umount</b>|<b>repair</b></p>
+<p>These mount options don’t do anything at present; when an error is encountered only a console message is printed.</p> <h3>Mount options for umsdos</h3>
+<p>See mount options for msdos. The <b>dotsOK</b> option is explicitly killed by <i>umsdos</i>.</p> <h3>Mount options for vfat</h3>
+<p>First of all, the mount options for <i>fat</i> are recognized. The <b>dotsOK</b> option is explicitly killed by <i>vfat</i>. Furthermore, there are</p>
+<p><b>uni_xlate</b></p>
+<p>Translate unhandled Unicode characters to special escaped sequences. This lets you backup and restore filenames that are created with any Unicode characters. Without this option, a '?' is used when no translation is possible. The escape character is ':' because it is otherwise invalid on the vfat filesystem. The escape sequence that gets used, where u is the Unicode character, is: ':', (u &amp; 0x3f), ((u&gt;&gt;6) &amp; 0x3f), (u&gt;&gt;12).</p>
+<p><b>posix</b></p>
+<p>Allow two files with names that only differ in case. This option is obsolete.</p>
+<p><b>nonumtail</b></p>
+<p>First try to make a short name without sequence number, before trying <i>name~num.ext</i>.</p>
+<p><b>utf8</b></p>
+<p>UTF8 is the filesystem safe 8-bit encoding of Unicode that is used by the console. It can be enabled for the filesystem with this option or disabled with utf8=0, utf8=no or utf8=false. If <i>uni_xlate</i> gets set, UTF8 gets disabled.</p>
+<p><b>shortname=</b><i>mode</i></p>
+<p>Defines the behavior for creation and display of filenames which fit into 8.3 characters. If a long name for a file exists, it will always be the preferred one for display. There are four <i>mode</i>s:</p><p><b>lower</b></p>
+<p>Force the short name to lower case upon display; store a long name when the short name is not all upper case.</p>
+<p><b>win95</b></p>
+<p>Force the short name to upper case upon display; store a long name when the short name is not all upper case.</p>
+<p><b>winnt</b></p>
+<p>Display the short name as is; store a long name when the short name is not all lower case or all upper case.</p>
+<p><b>mixed</b></p>
+<p>Display the short name as is; store a long name when the short name is not all upper case. This mode is the default since Linux 2.6.32.</p> <h3>Mount options for usbfs</h3>
+<p><b>devuid=</b><i>uid</i> and <b>devgid=</b><i>gid</i> and <b>devmode=</b><i>mode</i></p>
+<p>Set the owner and group and mode of the device files in the usbfs filesystem (default: uid=gid=0, mode=0644). The mode is given in octal.</p>
+<p><b>busuid=</b><i>uid</i> and <b>busgid=</b><i>gid</i> and <b>busmode=</b><i>mode</i></p>
+<p>Set the owner and group and mode of the bus directories in the usbfs filesystem (default: uid=gid=0, mode=0555). The mode is given in octal.</p>
+<p><b>listuid=</b><i>uid</i> and <b>listgid=</b><i>gid</i> and <b>listmode=</b><i>mode</i></p>
+<p>Set the owner and group and mode of the file <i>devices</i> (default: uid=gid=0, mode=0444). The mode is given in octal.</p> <h2>DM-VERITY SUPPORT</h2>
+<p>The device-mapper verity target provides read-only transparent integrity checking of block devices using kernel crypto API. The <b>mount</b> command can open the dm-verity device and do the integrity verification before the device filesystem is mounted. Requires libcryptsetup with in libmount (optionally via <b><a href="/docs/linux/man/3-dlopen/">dlopen</a></b>(3)). If libcryptsetup supports extracting the root hash of an already mounted device, existing devices will be automatically reused in case of a match. Mount options for dm-verity:</p>
+<p><b>verity.hashdevice=</b><i>path</i></p>
+<p>Path to the hash tree device associated with the source volume to pass to dm-verity.</p>
+<p><b>verity.roothash=</b><i>hex</i></p>
+<p>Hex-encoded hash of the root of <i>verity.hashdevice</i>. Mutually exclusive with <i>verity.roothashfile.</i></p>
+<p><b>verity.roothashfile=</b><i>path</i></p>
+<p>Path to file containing the hex-encoded hash of the root of <i>verity.hashdevice.</i> Mutually exclusive with <i>verity.roothash.</i></p>
+<p><b>verity.hashoffset=</b><i>offset</i></p>
+<p>If the hash tree device is embedded in the source volume, <i>offset</i> (default: 0) is used by dm-verity to get to the tree.</p>
+<p><b>verity.fecdevice=</b><i>path</i></p>
+<p>Path to the Forward Error Correction (FEC) device associated with the source volume to pass to dm-verity. Optional. Requires kernel built with <b>CONFIG_DM_VERITY_FEC</b>.</p>
+<p><b>verity.fecoffset=</b><i>offset</i></p>
+<p>If the FEC device is embedded in the source volume, <i>offset</i> (default: 0) is used by dm-verity to get to the FEC area. Optional.</p>
+<p><b>verity.fecroots=</b><i>value</i></p>
+<p>Parity bytes for FEC (default: 2). Optional.</p>
+<p><b>verity.roothashsig=</b><i>path</i></p>
+<p>Path to <b>pkcs7</b>(1ssl) signature of root hash hex string. Requires crypt_activate_by_signed_key() from cryptsetup and kernel built with <b>CONFIG_DM_VERITY_VERIFY_ROOTHASH_SIG</b>. For device reuse, signatures have to be either used by all mounts of a device or by none. Optional.</p>
+<p><b>verity.oncorruption=</b>{<b>ignore</b>|<b>restart</b>|<b>panic</b>}</p>
+<p>Instruct the kernel to ignore, reboot or panic when corruption is detected. By default the I/O operation simply fails. Requires Linux 4.1 or newer, and libcrypsetup 2.3.4 or newer. Optional.</p><p>Supported since util-linux v2.35.</p>
+<p>For example, the commands:</p>
+ <pre>mksquashfs /etc /tmp/etc.raw
+veritysetup format /tmp/etc.raw /tmp/etc.verity --root-hash-file=/tmp/etc.roothash
+openssl smime -sign -in /tmp/etc.roothash -nocerts -inkey private.key \
 -signer private.crt -noattr -binary -outform der -out /tmp/etc.roothash.p7s
-mount -o verity.hashdevice=/tmp/etc.hash,verity.roothash=&lt;hash&gt;,\
-verity.roothashsig=/tmp/etc.roothash.p7s /tmp/etc.squashfs /mnt</pre>
-</dd></dl>
-<p> create squashfs image from <i>/etc</i> directory, verity hash device and mount verified filesystem image to <i>/mnt</i>. The kernel will verify that the root hash is signed by a key from the kernel keyring if roothashsig is used.</p>
-<h2>Loop-Device Support</h2>
-<p>One further possible type is a mount via the loop device. For example, the command</p>
-<dl>
-<dd><code>mount /tmp/disk.img /mnt -t vfat -o loop=/dev/loop3</code>
-</dd></dl>
-<p> will set up the loop device <i>/dev/loop3</i> to correspond to the file <i>/tmp/disk.img</i>, and then mount this device on <i>/mnt</i>. </p>
-<p> If no explicit loop device is mentioned (but just an option &#8216;<code>-o loop</code>&#8216; is given), then <code>mount</code> will try to find some unused loop device and use that, for example</p>
-<dl>
-<dd><code>mount /tmp/disk.img /mnt -o loop</code>
-</dd></dl>
-<p> The <code>mount</code> command <code>automatically</code> creates a loop device from a regular file if a filesystem type is not specified or the filesystem is known for libblkid, for example:</p>
-<dl>
-<dd><code>mount /tmp/disk.img /mnt</code> </dd>
-<p> <code>mount -t ext4 /tmp/disk.img /mnt</code>
-</dl>
-<p> This type of mount knows about three options, namely <code>loop</code>, <code>offset</code> and <code>sizelimit</code>, that are really options to <code><a href="/docs/linux/man/8-losetup/">losetup</a></code>(8). (These options can be used in addition to those specific to the filesystem type.) </p>
-<p> Since Linux 2.6.25 auto-destruction of loop devices is supported, meaning that any loop device allocated by <code>mount</code> will be freed by <code>umount</code> independently of <i>/etc/mtab</i>. </p>
-<p> You can also free a loop device by hand, using <code>losetup -d</code> or <code>umount -d</code>. </p>
-<p> Since util-linux v2.29, <code>mount</code> re-uses the loop device rather than initializing a new device if the same backing file is already used for some loop device with the same offset and sizelimit. This is necessary to avoid a filesystem corruption.</p>
-<h2>Exit Status</h2>
-<p><code>mount</code> has the following exit status values (the bits can be ORed): </p>
-<p> <code>0</code></p>
-<dl>
-<dd>success</dd></dl>
-<p> <code>1</code></p>
-<dl>
-<dd>incorrect invocation or permissions</dd></dl>
-<p> <code>2</code></p>
-<dl>
-<dd>system error (out of memory, cannot fork, no more loop devices)</dd></dl>
-<p> <code>4</code></p>
-<dl>
-<dd>internal <code>mount</code> bug</dd></dl>
-<p> <code>8</code></p>
-<dl>
-<dd>user interrupt</dd></dl>
-<p> <code>16</code></p>
-<dl>
-<dd>problems writing or locking <i>/etc/mtab</i></dd></dl>
-<p> <code>32</code></p>
-<dl>
-<dd>mount failure</dd></dl>
-<p> <code>64</code></p>
-<dl>
-<dd>some mount succeeded </dd>
-<p> The command <code>mount -a</code> returns 0 (all succeeded), 32 (all failed), or 64 (some failed, some succeeded).</dl>
-<h2>External Helpers</h2>
-<p>The syntax of external mount helpers is: </p>
-<p> <code>/sbin/mount.</code><i>suffix</i> <i>spec dir</i> [<code>-sfnv</code>] [<code>-N</code> <i>namespace</i>] [<code>-o</code> <i>options</i>] [<code>-t</code> <i>type</i><code>.</code><i>subtype</i>] </p>
-<p> where the <i>suffix</i> is the filesystem type and the <code>-sfnvoN</code> options have the same meaning as the normal mount options. The <code>-t</code> option is used for filesystems with subtypes support (for example <code>/sbin/mount.fuse -t fuse.sshfs</code>). </p>
-<p> The command <code>mount</code> does not pass the mount options <code>unbindable</code>, <code>runbindable</code>, <code>private</code>, <code>rprivate</code>, <code>slave</code>, <code>rslave</code>, <code>shared</code>, <code>rshared</code>, <code>auto</code>, <code>noauto</code>, <code>comment</code>, <code>x-</code>*, <code>loop</code>, <code>offset</code> and <code>sizelimit</code> to the mount.&lt;suffix&gt; helpers. All other options are used in a comma-separated list as an argument to the <code>-o</code> option.</p>
-<h2>Environment</h2>
-<p>LIBMOUNT_FSTAB=&lt;path&gt;</p>
-<dl>
-<dd>overrides the default location of the <i>fstab</i> file (ignored for suid)</dd></dl>
-<p> LIBMOUNT_MTAB=&lt;path&gt;</p>
-<dl>
-<dd>overrides the default location of the <i>mtab</i> file (ignored for suid)</dd></dl>
-<p> LIBMOUNT_DEBUG=all</p>
-<dl>
-<dd>enables libmount debug output</dd></dl>
-<p> LIBBLKID_DEBUG=all</p>
-<dl>
-<dd>enables libblkid debug output</dd></dl>
-<p> LOOPDEV_DEBUG=all</p>
-<dl>
-<dd>enables loop device setup debug output</dd></dl>
-<h2>Files</h2>
-<p>See also &quot;<code>The files /etc/fstab, /etc/mtab and /proc/mounts</code>&quot; section above. </p>
-<p> <i>/etc/fstab</i></p>
-<dl>
-<dd>filesystem table</dd></dl>
-<p> <i>/run/mount</i></p>
-<dl>
-<dd>libmount private runtime directory</dd></dl>
-<p> <i>/etc/mtab</i></p>
-<dl>
-<dd>table of mounted filesystems or symlink to <i>/proc/mounts</i></dd></dl>
-<p> <i>/etc/mtab~</i></p>
-<dl>
-<dd>lock file (unused on systems with <i>mtab</i> symlink)</dd></dl>
-<p> <i>/etc/mtab.tmp</i></p>
-<dl>
-<dd>temporary file (unused on systems with <i>mtab</i> symlink)</dd></dl>
-<p> <i>/etc/filesystems</i></p>
-<dl>
-<dd>a list of filesystem types to try</dd></dl>
-<h2>History</h2>
-<p>A <code>mount</code> command existed in Version 5 AT&amp;T UNIX.</p>
-<h2>Bugs</h2>
-<p>It is possible for a corrupted filesystem to cause a crash. </p>
-<p> Some Linux filesystems don&#8217;t support <code>-o sync</code> and <code>-o dirsync</code> (the ext2, ext3, ext4, fat and vfat filesystems <i>do</i> support synchronous updates (a la BSD) when mounted with the <code>sync</code> option). </p>
-<p> The <code>-o remount</code> may not be able to change mount parameters (all <i>ext2fs</i>-specific parameters, except <code>sb</code>, are changeable with a remount, for example, but you can&#8217;t change <code>gid</code> or <code>umask</code> for the <i>fatfs</i>). </p>
-<p> It is possible that the files <i>/etc/mtab</i> and <i>/proc/mounts</i> don&#8217;t match on systems with a regular <i>mtab</i> file. The first file is based only on the <code>mount</code> command options, but the content of the second file also depends on the kernel and others settings (e.g. on a remote NFS server &#8212; in certain cases the <code>mount</code> command may report unreliable information about an NFS mount point and the <i>/proc/mount</i> file usually contains more reliable information.) This is another reason to replace the <i>mtab</i> file with a symlink to the <i>/proc/mounts</i> file. </p>
-<p> Checking files on NFS filesystems referenced by file descriptors (i.e. the <code>fcntl</code> and <code>ioctl</code> families of functions) may lead to inconsistent results due to the lack of a consistency check in the kernel even if the <code>noac</code> mount option is used. </p>
-<p> The <code>loop</code> option with the <code>offset</code> or <code>sizelimit</code> options used may fail when using older kernels if the <code>mount</code> command can&#8217;t confirm that the size of the block device has been configured as requested. This situation can be worked around by using the <code><a href="/docs/linux/man/8-losetup/">losetup</a></code>(8) command manually before calling <code>mount</code> with the configured loop device.</p>
-<h2>Authors</h2>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/2-mount/">mount</a></code>(2), <code><a href="/docs/linux/man/2-umount/">umount</a></code>(2), <code><a href="/docs/linux/man/5-filesystems/">filesystems</a></code>(5), <code><a href="/docs/linux/man/5-fstab/">fstab</a></code>(5), <code><a href="/docs/linux/man/5-nfs/">nfs</a></code>(5), <code><a href="/docs/linux/man/5-xfs/">xfs</a></code>(5), <code><a href="/docs/linux/man/7-mount_namespaces/">mount_namespaces</a></code>(7), <code><a href="/docs/linux/man/7-xattr/">xattr</a></code>(7), <code><a href="/docs/linux/man/8-e2label/">e2label</a></code>(8), <code><a href="/docs/linux/man/8-findmnt/">findmnt</a></code>(8), <code><a href="/docs/linux/man/8-losetup/">losetup</a></code>(8), <code><a href="/docs/linux/man/8-lsblk/">lsblk</a></code>(8), <code><a href="/docs/linux/man/8-mke2fs/">mke2fs</a></code>(8), <code><a href="/docs/linux/man/8-mountd/">mountd</a></code>(8), <code><a href="/docs/linux/man/8-nfsd/">nfsd</a></code>(8), <code><a href="/docs/linux/man/8-swapon/">swapon</a></code>(8), <code><a href="/docs/linux/man/8-tune2fs/">tune2fs</a></code>(8), <code><a href="/docs/linux/man/8-umount/">umount</a></code>(8), <code><a href="/docs/linux/man/8-xfs_admin/">xfs_admin</a></code>(8)</p>
-<h2>Reporting Bugs</h2>
-<p>For bug reports, use the issue tracker at <i></i> &lt;<a rel="nofollow" href="https://github.com/karelzak/util-linux/issues">https://github.com/karelzak/util-linux/issues</a>&gt;.</p>
-<h2>Availability</h2>
-<p>The <code>mount</code> command is part of the util-linux package which can be downloaded from <i>Linux Kernel Archive</i> &lt;<a rel="nofollow" href="https://www.kernel.org/pub/linux/utils/util-linux/">https://www.kernel.org/pub/linux/utils/util-linux/</a>&gt;.</p>
+mount -o verity.hashdevice=/tmp/etc.verity,verity.roothashfile=/tmp/etc.roothash,\
+verity.roothashsig=/tmp/etc.roothash.p7s /tmp/etc.raw /mnt</pre> <p>create squashfs image from <i>/etc</i> directory, verity hash device and mount verified filesystem image to <i>/mnt</i>. The kernel will verify that the root hash is signed by a key from the kernel keyring if roothashsig is used.</p> <h2>LOOP-DEVICE SUPPORT</h2>
+<p>One further possible type is a mount via the loop device. For example, the command</p> <p><b>mount /tmp/disk.img /mnt -t vfat -o loop=/dev/loop3</b> <br/>
+</p> <p>will set up the loop device <i>/dev/loop3</i> to correspond to the file <i>/tmp/disk.img</i>, and then mount this device on <i>/mnt</i>.</p>
+<p>If no explicit loop device is mentioned (but just an option '<b>-o loop</b>' is given), then <b>mount</b> will try to find some unused loop device and use that, for example</p> <p><b>mount /tmp/disk.img /mnt -o loop</b> <br/>
+</p> <p>The <b>mount</b> command <b>automatically</b> creates a loop device from a regular file if a filesystem type is not specified or the filesystem is known for libblkid, for example:</p> <p><b>mount /tmp/disk.img /mnt</b></p>
+<p><b>mount -t ext4 /tmp/disk.img /mnt</b> <br/>
+</p> <p>This type of mount knows about three options, namely <b>loop</b>, <b>offset</b> and <b>sizelimit</b>, that are really options to <b><a href="/docs/linux/man/8-losetup/">losetup</a></b>(8). (These options can be used in addition to those specific to the filesystem type.)</p>
+<p>Since Linux 2.6.25 auto-destruction of loop devices is supported, meaning that any loop device allocated by <b>mount</b> will be freed by <b>umount</b> independently of <i>/etc/mtab</i>.</p>
+<p>You can also free a loop device by hand, using <b>losetup -d</b> or <b>umount -d</b>.</p>
+<p>Since util-linux v2.29, <b>mount</b> re-uses the loop device rather than initializing a new device if the same backing file is already used for some loop device with the same offset and sizelimit. This is necessary to avoid a filesystem corruption.</p> <h2>EXIT STATUS</h2>
+<p><b>mount</b> has the following exit status values (the bits can be ORed):</p>
+<p><b>0</b></p>
+<p>success</p>
+<p><b>1</b></p>
+<p>incorrect invocation or permissions</p>
+<p><b>2</b></p>
+<p>system error (out of memory, cannot fork, no more loop devices)</p>
+<p><b>4</b></p>
+<p>internal <b>mount</b> bug</p>
+<p><b>8</b></p>
+<p>user interrupt</p>
+<p><b>16</b></p>
+<p>problems writing or locking <i>/etc/mtab</i></p>
+<p><b>32</b></p>
+<p>mount failure</p>
+<p><b>64</b></p>
+<p>some mount succeeded</p><p>The command <b>mount -a</b> returns 0 (all succeeded), 32 (all failed), or 64 (some failed, some succeeded).</p> <p><b>126</b></p>
+<p>failed to execute external /sbin/mount.&lt;type&gt; mount helper (since util-linux v2.41)</p> <h2>EXTERNAL HELPERS</h2>
+<p>The syntax of external mount helpers is:</p>
+<p><b>/sbin/mount.</b><i>suffix</i> <i>spec dir</i> [<b>-sfnv</b>] [<b>-N</b> <i>namespace</i>] [<b>-o</b> <i>options</i>] [<b>-t</b> <i>type</i><b>.</b><i>subtype</i>]</p>
+<p>where the <i>suffix</i> is the filesystem type and the <b>-sfnvoN</b> options have the same meaning as the normal mount options. The <b>-t</b> option is used for filesystems with subtypes support (for example <b>/sbin/mount.fuse -t fuse.sshfs</b>).</p>
+<p>The command <b>mount</b> does not pass the mount options <b>unbindable</b>, <b>runbindable</b>, <b>private</b>, <b>rprivate</b>, <b>slave</b>, <b>rslave</b>, <b>shared</b>, <b>rshared</b>, <b>auto</b>, <b>noauto</b>, <b>comment</b>, <b>x-</b>*, <b>loop</b>, <b>offset</b> and <b>sizelimit</b> to the mount.&lt;suffix&gt; helpers. All other options are used in a comma-separated list as an argument to the <b>-o</b> option.</p>
+<p>The exit status value of the helper is returned as the exit status of <b><a href="/docs/linux/man/8-mount/">mount</a></b>(8). The value 126 is sed if the mount helper program is found, but the execl() failed.</p> <h2>ENVIRONMENT</h2>
+<p><b>LIBMOUNT_FORCE_MOUNT2</b>={always|never|auto}</p>
+<p>force to use classic <b><a href="/docs/linux/man/2-mount/">mount</a></b>(2) system call (requires support for new file descriptors based mount API). The default is <b>auto</b>; in this case, libmount tries to be smart and use classic <b><a href="/docs/linux/man/2-mount/">mount</a></b>(2) only for well-known issues. If the new mount API is unavailable, libmount can still use traditional <b><a href="/docs/linux/man/2-mount/">mount</a></b>(2), although LIBMOUNT_FORCE_MOUNT2 is set to <b>never</b>.</p>
+<p><b>LIBMOUNT_FSTAB</b>=&lt;path&gt;</p>
+<p>overrides the default location of the <i>fstab</i> file (ignored for suid)</p>
+<p><b>LIBMOUNT_DEBUG</b>=all</p>
+<p>enables libmount debug output</p>
+<p><b>LIBBLKID_DEBUG</b>=all</p>
+<p>enables libblkid debug output</p>
+<p><b>LOOPDEV_DEBUG</b>=all</p>
+<p>enables loop device setup debug output</p> <h2>FILES</h2>
+<p>See also &quot;<b>The files /etc/fstab, /etc/mtab and /proc/mounts</b>&quot; section above.</p>
+<p><i>/etc/fstab</i></p>
+<p>filesystem table</p>
+<p><i>/run/mount</i></p>
+<p>libmount private runtime directory</p>
+<p><i>/etc/mtab</i></p>
+<p>table of mounted filesystems or symlink to <i>/proc/mounts</i></p>
+<p><i>/etc/mtab~</i></p>
+<p>lock file (unused on systems with <i>mtab</i> symlink)</p>
+<p><i>/etc/mtab.tmp</i></p>
+<p>temporary file (unused on systems with <i>mtab</i> symlink)</p>
+<p><i>/etc/filesystems</i></p>
+<p>a list of filesystem types to try</p> <h2>HISTORY</h2>
+<p>A <b>mount</b> command existed in Version 5 AT&amp;T UNIX.</p> <h2>BUGS</h2>
+<p>It is possible for a corrupted filesystem to cause a crash.</p>
+<p>Some Linux filesystems don’t support <b>-o sync</b> and <b>-o dirsync</b> (the ext2, ext3, ext4, fat and vfat filesystems <i>do</i> support synchronous updates (a la BSD) when mounted with the <b>sync</b> option).</p>
+<p>The <b>-o remount</b> may not be able to change mount parameters (all <i>ext2fs</i>-specific parameters, except <b>sb</b>, are changeable with a remount, for example, but you can’t change <b>gid</b> or <b>umask</b> for the <i>fatfs</i>).</p>
+<p>It is possible that the files <i>/etc/mtab</i> and <i>/proc/mounts</i> don’t match on systems with a regular <i>mtab</i> file. The first file is based only on the <b>mount</b> command options, but the content of the second file also depends on the kernel and others settings (e.g. on a remote NFS server — in certain cases the <b>mount</b> command may report unreliable information about an NFS mount point and the <i>/proc/mount</i> file usually contains more reliable information.) This is another reason to replace the <i>mtab</i> file with a symlink to the <i>/proc/mounts</i> file.</p>
+<p>Checking files on NFS filesystems referenced by file descriptors (i.e. the <b>fcntl</b> and <b>ioctl</b> families of functions) may lead to inconsistent results due to the lack of a consistency check in the kernel even if the <b>noac</b> mount option is used.</p>
+<p>The <b>loop</b> option with the <b>offset</b> or <b>sizelimit</b> options used may fail when using older kernels if the <b>mount</b> command can’t confirm that the size of the block device has been configured as requested. This situation can be worked around by using the <b><a href="/docs/linux/man/8-losetup/">losetup</a></b>(8) command manually before calling <b>mount</b> with the configured loop device.</p> <h2>AUTHORS</h2>
+<p><i>Karel Zak</i> &lt;kzak@redhat.com&gt;</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/2-mount/">mount</a></b>(2), <b><a href="/docs/linux/man/2-umount/">umount</a></b>(2), <b><a href="/docs/linux/man/5-filesystems/">filesystems</a></b>(5), <b><a href="/docs/linux/man/5-fstab/">fstab</a></b>(5), <b><a href="/docs/linux/man/5-nfs/">nfs</a></b>(5), <b><a href="/docs/linux/man/5-xfs/">xfs</a></b>(5), <b><a href="/docs/linux/man/7-mount_namespaces/">mount_namespaces</a></b>(7), <b><a href="/docs/linux/man/7-xattr/">xattr</a></b>(7), <b><a href="/docs/linux/man/8-e2label/">e2label</a></b>(8), <b><a href="/docs/linux/man/8-findmnt/">findmnt</a></b>(8), <b><a href="/docs/linux/man/8-losetup/">losetup</a></b>(8), <b><a href="/docs/linux/man/8-lsblk/">lsblk</a></b>(8), <b><a href="/docs/linux/man/8-mke2fs/">mke2fs</a></b>(8), <b><a href="/docs/linux/man/8-mountd/">mountd</a></b>(8), <b><a href="/docs/linux/man/8-nfsd/">nfsd</a></b>(8), <b><a href="/docs/linux/man/8-swapon/">swapon</a></b>(8), <b><a href="/docs/linux/man/8-tune2fs/">tune2fs</a></b>(8), <b><a href="/docs/linux/man/8-umount/">umount</a></b>(8), <b><a href="/docs/linux/man/8-xfs_admin/">xfs_admin</a></b>(8)</p> <h2>REPORTING BUGS</h2>
+<p>For bug reports, use the <i>issue tracker</i> &lt;https://github.com/util-linux/util-linux/issues&gt;.</p> <h2>AVAILABILITY</h2>
+<p>The <b>mount</b> command is part of the util-linux package which can be downloaded from <i>Linux Kernel Archive</i> &lt;https://www.kernel.org/pub/linux/utils/util-linux/&gt;.</p>

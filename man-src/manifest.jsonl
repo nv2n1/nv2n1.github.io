@@ -41714,7 +41714,7 @@
 {"id": 336424, "section": "3", "name": "strequate", "url": "/docs/linux/man/3-strequate/", "title": "strequate(3)", "description": ""}
 {"id": 336425, "section": "3", "name": "streqvcmp", "url": "/docs/linux/man/3-streqvcmp/", "title": "streqvcmp(3)", "description": ""}
 {"id": 336426, "section": "3", "name": "streqvmap", "url": "/docs/linux/man/3-streqvmap/", "title": "streqvmap(3)", "description": "streqvmap – Set the character mappings for the streqv functions"}
-{"id": 336427, "section": "3", "name": "strerror", "url": "/docs/linux/man/3-strerror/", "title": "strerror(3)", "description": "strerror, strerrorname_np, strerrordesc_np, strerror_r, strerror_l – return string describing error number"}
+{"id": 336427, "section": "3", "name": "strerror", "url": "/docs/linux/man/3-strerror/", "title": "strerror(3)", "description": "strerror, strerrorname_np, strerrordesc_np, strerror_r, strerror_l – string error-string"}
 {"id": 336428, "section": "3", "name": "strerror_l", "url": "/docs/linux/man/3-strerror_l/", "title": "strerror_l(3)", "description": "strerror, strerrorname_np, strerrordesc_np, strerror_r, strerror_l – return string describing error number"}
 {"id": 336429, "section": "3", "name": "strerror_r", "url": "/docs/linux/man/3-strerror_r/", "title": "strerror_r(3)", "description": "strerror, strerrorname_np, strerrordesc_np, strerror_r, strerror_l – return string describing error number"}
 {"id": 336430, "section": "3", "name": "strerrordesc_np", "url": "/docs/linux/man/3-strerrordesc_np/", "title": "strerrordesc_np(3)", "description": "strerror, strerrorname_np, strerrordesc_np, strerror_r, strerror_l – return string describing error number"}
@@ -47326,7 +47326,7 @@
 {"id": 342082, "section": "5", "name": "print_event-conf", "url": "/docs/linux/man/5-print_event-conf/", "title": "print_event-conf(5)", "description": ""}
 {"id": 342083, "section": "5", "name": "printers-conf", "url": "/docs/linux/man/5-printers-conf/", "title": "printers-conf(5)", "description": "printers.conf – printer configuration file for cups"}
 {"id": 342084, "section": "5", "name": "printers", "url": "/docs/linux/man/5-printers/", "title": "printers(5)", "description": ""}
-{"id": 342085, "section": "5", "name": "proc", "url": "/docs/linux/man/5-proc/", "title": "proc(5)", "description": "proc – process information pseudo-filesystem"}
+{"id": 342085, "section": "5", "name": "proc", "url": "/docs/linux/man/5-proc/", "title": "proc(5)", "description": "proc – process information, system information, and sysctl pseudo-filesystem"}
 {"id": 342086, "section": "5", "name": "procfs", "url": "/docs/linux/man/5-procfs/", "title": "procfs(5)", "description": "proc – process information pseudo-filesystem"}
 {"id": 342087, "section": "5", "name": "procmailex", "url": "/docs/linux/man/5-procmailex/", "title": "procmailex(5)", "description": "procmailex – procmail rcfile examples"}
 {"id": 342088, "section": "5", "name": "procmailrc", "url": "/docs/linux/man/5-procmailrc/", "title": "procmailrc(5)", "description": "procmailrc – procmail rcfile"}
@@ -52795,7 +52795,7 @@
 {"id": 347695, "section": "8", "name": "stunnel_selinux", "url": "/docs/linux/man/8-stunnel_selinux/", "title": "stunnel_selinux(8)", "description": "stunnel_selinux – Security Enhanced Linux Policy for the stunnel processes"}
 {"id": 347696, "section": "8", "name": "subscription-manager-gui", "url": "/docs/linux/man/8-subscription-manager-gui/", "title": "subscription-manager-gui(8)", "description": "subscription-manager-gui – Launches the UI client of the Subscription Manager."}
 {"id": 347697, "section": "8", "name": "subscription-manager", "url": "/docs/linux/man/8-subscription-manager/", "title": "subscription-manager(8)", "description": "subscription-manager – Registers systems to a subscription management service and then attaches and manages subscriptions for software products."}
-{"id": 347698, "section": "8", "name": "sudo", "url": "/docs/linux/man/8-sudo/", "title": "sudo(8)", "description": "sudo sudoedit – execute a command as another user"}
+{"id": 347698, "section": "8", "name": "sudo", "url": "/docs/linux/man/8-sudo/", "title": "sudo(8)", "description": "sudo, sudoedit – execute a command as another user"}
 {"id": 347699, "section": "8", "name": "sudo_logsrvd", "url": "/docs/linux/man/8-sudo_logsrvd/", "title": "sudo_logsrvd(8)", "description": "sudo_logsrvd – sudo event and I/O log server"}
 {"id": 347700, "section": "8", "name": "sudo_plugin", "url": "/docs/linux/man/8-sudo_plugin/", "title": "sudo_plugin(8)", "description": "sudo_plugin – Sudo Plugin API"}
 {"id": 347701, "section": "8", "name": "sudo_root", "url": "/docs/linux/man/8-sudo_root/", "title": "sudo_root(8)", "description": "sudo_root – How to run administrative commands"}
