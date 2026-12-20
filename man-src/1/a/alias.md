@@ -9,7 +9,7 @@ description: "alias – define or display aliases"
 
 <h2>PROLOG</h2>
 <p>This manual page is part of the POSIX Programmer's Manual. The Linux implementation of this interface may differ (consult the corresponding Linux manual page for details of Linux behavior), or the interface may not be implemented on Linux.</p> <h2>NAME</h2>
-<p>alias — define or display aliases</p> <h2>SYNOPSIS</h2>
+<p>alias – define or display aliases</p> <h2>SYNOPSIS</h2>
 <pre><code>alias [alias-name[=string]...]</code></pre><h2>DESCRIPTION</h2>
 <p>The <i>alias</i> utility shall create or redefine alias definitions or write the values of existing alias definitions to standard output. An alias definition provides a string value that shall replace a command name when it is encountered; see <i>Section 2.3.1</i>, <i>Alias Substitution</i>.</p>
 <p>An alias definition shall affect the current shell execution environment and the execution environments of the subshells of the current shell. When used as specified by this volume of POSIX.1‐2017, the alias definition shall not affect the parent process of the current shell nor any utility environment invoked by the shell; see <i>Section 2.12</i>, <i>Shell Execution Environment</i>.</p> <h2>OPTIONS</h2>
@@ -19,7 +19,7 @@ description: "alias – define or display aliases"
 <dt><i>alias-name</i></dt> 
 <dd>Write the alias definition to standard output.</dd> 
 <dt><i>alias-name</i>=<i>string</i></dt> 
-<dd> <br/> Assign the value of <i>string</i> to the alias <i>alias-name</i>.</dd>
+<dd>Assign the value of <i>string</i> to the alias <i>alias-name</i>.</dd>
 </dl>
 <p>If no operands are given, all alias definitions shall be written to standard output.</p> <h2>STDIN</h2>
 <p>Not used.</p> <h2>INPUT FILES</h2>
@@ -33,7 +33,7 @@ description: "alias – define or display aliases"
 <dt><i>LC_CTYPE</i></dt> 
 <dd>Determine the locale for the interpretation of sequences of bytes of text data as characters (for example, single-byte as opposed to multi-byte characters in arguments).</dd> 
 <dt><i>LC_MESSAGES</i></dt> 
-<dd> <br/> Determine the locale that should be used to affect the format and contents of diagnostic messages written to standard error.</dd> 
+<dd>Determine the locale that should be used to affect the format and contents of diagnostic messages written to standard error.</dd> 
 <dt><i>NLSPATH</i></dt> 
 <dd>Determine the location of message catalogs for the processing of <i>LC_MESSAGES</i>.</dd>
 </dl> <h2>ASYNCHRONOUS EVENTS</h2>

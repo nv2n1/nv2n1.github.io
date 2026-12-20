@@ -9,7 +9,7 @@ description: "continue – continue for, while, or until loop"
 
 <h2>PROLOG</h2>
 <p>This manual page is part of the POSIX Programmer's Manual. The Linux implementation of this interface may differ (consult the corresponding Linux manual page for details of Linux behavior), or the interface may not be implemented on Linux.</p> <h2>NAME</h2>
-<p>continue — continue for, while, or until loop</p> <h2>SYNOPSIS</h2>
+<p>continue – continue for, while, or until loop</p> <h2>SYNOPSIS</h2>
 <pre><code>continue [n]</code></pre><h2>DESCRIPTION</h2>
 <p>If <i>n</i> is specified, the <i>continue</i> utility shall return to the top of the <i>n</i>th enclosing <b>for</b>, <b>while</b>, or <b>until</b> loop. If <i>n</i> is not specified, <i>continue</i> shall behave as if <i>n</i> was specified as 1. Returning to the top of the loop involves repeating the condition list of a <b>while</b> or <b>until</b> loop or performing the next assignment of a <b>for</b> loop, and re-executing the loop if appropriate.</p>
 <p>The value of <i>n</i> is a positive decimal integer. If <i>n</i> is greater than the number of enclosing loops, the outermost enclosing loop shall be used. If there is no enclosing loop, the behavior is unspecified.</p>

@@ -9,7 +9,7 @@ description: "command – execute a simple command"
 
 <h2>PROLOG</h2>
 <p>This manual page is part of the POSIX Programmer's Manual. The Linux implementation of this interface may differ (consult the corresponding Linux manual page for details of Linux behavior), or the interface may not be implemented on Linux.</p> <h2>NAME</h2>
-<p>command — execute a simple command</p> <h2>SYNOPSIS</h2>
+<p>command – execute a simple command</p> <h2>SYNOPSIS</h2>
 <pre><code>command [-p] command_name [argument...]
 command [-p][-v|-V] command_name</code></pre><h2>DESCRIPTION</h2>
 <p>The <i>command</i> utility shall cause the shell to treat the arguments as a simple command, suppressing the shell function lookup that is described in <i>Section 2.9.1.1</i>, <i>Command Search and Execution</i>, item 1b.</p>
@@ -53,7 +53,7 @@ command [-p][-v|-V] command_name</code></pre><h2>DESCRIPTION</h2>
 <dt><i>argument</i></dt> 
 <dd>One of the strings treated as an argument to <i>command_name</i>.</dd> 
 <dt><i>command_name</i></dt> 
-<dd> <br/> The name of a utility or a special built-in utility.</dd>
+<dd>The name of a utility or a special built-in utility.</dd>
 </dl> <h2>STDIN</h2>
 <p>Not used.</p> <h2>INPUT FILES</h2>
 <p>None.</p> <h2>ENVIRONMENT VARIABLES</h2>
@@ -66,7 +66,7 @@ command [-p][-v|-V] command_name</code></pre><h2>DESCRIPTION</h2>
 <dt><i>LC_CTYPE</i></dt> 
 <dd>Determine the locale for the interpretation of sequences of bytes of text data as characters (for example, single-byte as opposed to multi-byte characters in arguments).</dd> 
 <dt><i>LC_MESSAGES</i></dt> 
-<dd> <br/> Determine the locale that should be used to affect the format and contents of diagnostic messages written to standard error and informative messages written to standard output.</dd> 
+<dd>Determine the locale that should be used to affect the format and contents of diagnostic messages written to standard error and informative messages written to standard output.</dd> 
 <dt><i>NLSPATH</i></dt> 
 <dd>Determine the location of message catalogs for the processing of <i>LC_MESSAGES</i>.</dd> 
 <dt><i>PATH</i></dt> 

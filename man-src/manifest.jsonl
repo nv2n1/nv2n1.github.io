@@ -31,7 +31,7 @@
 {"id": 290895, "section": "1", "name": "ps-2", "url": "/docs/linux/man/1-ps-2/", "title": "ps-2(1)", "description": "ps – report a snapshot of the current processes."}
 {"id": 290896, "section": "1", "name": "rm-2", "url": "/docs/linux/man/1-rm-2/", "title": "rm-2(1)", "description": "rm – remove files or directories"}
 {"id": 290898, "section": "2", "name": "pipe", "url": "/docs/linux/man/2-pipe/", "title": "pipe(2)", "description": "pipe, pipe2 – create pipe"}
-{"id": 290899, "section": "1", "name": "awk", "url": "/docs/linux/man/1-awk/", "title": "awk(1)", "description": "awk – pattern scanning and processing language"}
+{"id": 290899, "section": "1", "name": "awk", "url": "/docs/linux/man/1-awk/", "title": "awk(1)", "description": "gawk – pattern scanning and processing language"}
 {"id": 290900, "section": "1", "name": "sed", "url": "/docs/linux/man/1-sed/", "title": "sed(1)", "description": "sed – stream editor for filtering and transforming text"}
 {"id": 290901, "section": "1", "name": "tail", "url": "/docs/linux/man/1-tail/", "title": "tail(1)", "description": "tail – output the last part of files"}
 {"id": 290902, "section": "1", "name": "tar", "url": "/docs/linux/man/1-tar/", "title": "tar(1)", "description": "tar – an archiving utility"}
@@ -467,7 +467,7 @@
 {"id": 291395, "section": "1", "name": "aptitude-create-state-bundle", "url": "/docs/linux/man/1-aptitude-create-state-bundle/", "title": "aptitude-create-state-bundle(1)", "description": "aptitude-create-state-bundle – bundle the current aptitude state"}
 {"id": 291396, "section": "1", "name": "aptitude-run-state-bundle", "url": "/docs/linux/man/1-aptitude-run-state-bundle/", "title": "aptitude-run-state-bundle(1)", "description": "aptitude-run-state-bundle – unpack an aptitude state bundle and invoke aptitude on it"}
 {"id": 291397, "section": "1", "name": "apxs", "url": "/docs/linux/man/1-apxs/", "title": "apxs(1)", "description": "apxs – APache eXtenSion tool"}
-{"id": 291398, "section": "1", "name": "ar", "url": "/docs/linux/man/1-ar/", "title": "ar(1)", "description": "ar – create and maintain library archives"}
+{"id": 291398, "section": "1", "name": "ar", "url": "/docs/linux/man/1-ar/", "title": "ar(1)", "description": "ar – create, modify, and extract from archives"}
 {"id": 291399, "section": "1", "name": "arancid", "url": "/docs/linux/man/1-arancid/", "title": "arancid(1)", "description": "rancid – Cisco configuration filter"}
 {"id": 291400, "section": "1", "name": "arandr", "url": "/docs/linux/man/1-arandr/", "title": "arandr(1)", "description": "arandr – visual front end for XRandR 1.2"}
 {"id": 291401, "section": "1", "name": "arara", "url": "/docs/linux/man/1-arara/", "title": "arara(1)", "description": "arara – a TeX automation tool based on rules and directives."}
@@ -568,7 +568,7 @@
 {"id": 291520, "section": "1", "name": "aspell", "url": "/docs/linux/man/1-aspell/", "title": "aspell(1)", "description": "aspell – interactive spell checker"}
 {"id": 291521, "section": "1", "name": "assogiate", "url": "/docs/linux/man/1-assogiate/", "title": "assogiate(1)", "description": "assoGiate – modify the detection and display of file types"}
 {"id": 291522, "section": "1", "name": "asy", "url": "/docs/linux/man/1-asy/", "title": "asy(1)", "description": "asy – Asymptote: a script-based vector graphics language"}
-{"id": 291523, "section": "1", "name": "at", "url": "/docs/linux/man/1-at/", "title": "at(1)", "description": "at – execute commands at a later time"}
+{"id": 291523, "section": "1", "name": "at", "url": "/docs/linux/man/1-at/", "title": "at(1)", "description": "at, batch, atq, atrm – queue, examine, or delete jobs for later execution"}
 {"id": 291524, "section": "1", "name": "atasm", "url": "/docs/linux/man/1-atasm/", "title": "atasm(1)", "description": "atasm – assembler targeted for the 6502 CPU with Atari-specific features"}
 {"id": 291525, "section": "1", "name": "aterm", "url": "/docs/linux/man/1-aterm/", "title": "aterm(1)", "description": "aterm (Afterstep XVT) – a VT102 emulator for the X window system"}
 {"id": 291526, "section": "1", "name": "atktopbm", "url": "/docs/linux/man/1-atktopbm/", "title": "atktopbm(1)", "description": "atktopbm – convert Andrew Toolkit raster object to portable bitmap"}
@@ -741,7 +741,7 @@
 {"id": 291723, "section": "1", "name": "bbkeys", "url": "/docs/linux/man/1-bbkeys/", "title": "bbkeys(1)", "description": "bbkeys – a general XWindow keygrabber"}
 {"id": 291724, "section": "1", "name": "bbl2bib", "url": "/docs/linux/man/1-bbl2bib/", "title": "bbl2bib(1)", "description": "bbl2bib.pl – convert thebibliography environment to a bib file"}
 {"id": 291725, "section": "1", "name": "bbox", "url": "/docs/linux/man/1-bbox/", "title": "bbox(1)", "description": "bbox – prints out the bounding box of a rawppm or rawpbm image"}
-{"id": 291726, "section": "1", "name": "bc", "url": "/docs/linux/man/1-bc/", "title": "bc(1)", "description": "bc – arbitrary-precision arithmetic language"}
+{"id": 291726, "section": "1", "name": "bc", "url": "/docs/linux/man/1-bc/", "title": "bc(1)", "description": "bc – An arbitrary precision calculator language"}
 {"id": 291727, "section": "1", "name": "bcc", "url": "/docs/linux/man/1-bcc/", "title": "bcc(1)", "description": "bcc – Bruce's C compiler"}
 {"id": 291728, "section": "1", "name": "bccmd", "url": "/docs/linux/man/1-bccmd/", "title": "bccmd(1)", "description": "bccmd – Utility for the CSR BCCMD interface"}
 {"id": 291729, "section": "1", "name": "bcfg2", "url": "/docs/linux/man/1-bcfg2/", "title": "bcfg2(1)", "description": "bcfg2 – reconfigure machine based on settings in BCFG2"}
@@ -1038,7 +1038,7 @@
 {"id": 292045, "section": "1", "name": "c89-gcc", "url": "/docs/linux/man/1-c89-gcc/", "title": "c89-gcc(1)", "description": "c89 – ANSI (1989) C compiler"}
 {"id": 292046, "section": "1", "name": "c89", "url": "/docs/linux/man/1-c89/", "title": "c89(1)", "description": "c89 – ANSI (1989) C compiler"}
 {"id": 292047, "section": "1", "name": "c99-gcc", "url": "/docs/linux/man/1-c99-gcc/", "title": "c99-gcc(1)", "description": "c99 – ANSI (1999) C compiler"}
-{"id": 292048, "section": "1", "name": "c99", "url": "/docs/linux/man/1-c99/", "title": "c99(1)", "description": "c99 – compile standard C programs"}
+{"id": 292048, "section": "1", "name": "c99", "url": "/docs/linux/man/1-c99/", "title": "c99(1)", "description": "c99 – ANSI (1999) C compiler"}
 {"id": 292049, "section": "1", "name": "cabal-rpm", "url": "/docs/linux/man/1-cabal-rpm/", "title": "cabal-rpm(1)", "description": "cblrpm – a RPM packaging tool for Haskell Cabal packages"}
 {"id": 292050, "section": "1", "name": "cabextract", "url": "/docs/linux/man/1-cabextract/", "title": "cabextract(1)", "description": "cabextract – program to extract files from Microsoft cabinet (.cab) archives"}
 {"id": 292051, "section": "1", "name": "cacafire", "url": "/docs/linux/man/1-cacafire/", "title": "cacafire(1)", "description": "cacademo, cacafire – libcaca's demonstration applications"}
@@ -1054,7 +1054,7 @@
 {"id": 292061, "section": "1", "name": "caja-file-management-properties", "url": "/docs/linux/man/1-caja-file-management-properties/", "title": "caja-file-management-properties(1)", "description": "Caja-file-management-properties – Caja File Management Preferences"}
 {"id": 292062, "section": "1", "name": "caja-sendto", "url": "/docs/linux/man/1-caja-sendto/", "title": "caja-sendto(1)", "description": "caja-sendto – convenience application to send a file via email or instant messenger"}
 {"id": 292063, "section": "1", "name": "caja", "url": "/docs/linux/man/1-caja/", "title": "caja(1)", "description": "Caja – The MATE File Manager"}
-{"id": 292064, "section": "1", "name": "cal", "url": "/docs/linux/man/1-cal/", "title": "cal(1)", "description": "cal – print a calendar"}
+{"id": 292064, "section": "1", "name": "cal", "url": "/docs/linux/man/1-cal/", "title": "cal(1)", "description": "cal, ncal – displays a calendar and the date of Easter"}
 {"id": 292065, "section": "1", "name": "cal3d_converter", "url": "/docs/linux/man/1-cal3d_converter/", "title": "cal3d_converter(1)", "description": "cal3d_converter – convert cal3d files from / to binary and XML (version 0.11.0)"}
 {"id": 292066, "section": "1", "name": "calamaris", "url": "/docs/linux/man/1-calamaris/", "title": "calamaris(1)", "description": "calamaris – generate statistic out of log files from Proxy-Cache-Servers"}
 {"id": 292067, "section": "1", "name": "calc", "url": "/docs/linux/man/1-calc/", "title": "calc(1)", "description": "calc – arbitrary precision calculator"}
@@ -1456,7 +1456,7 @@
 {"id": 292463, "section": "1", "name": "composite-im6-q16", "url": "/docs/linux/man/1-composite-im6-q16/", "title": "composite-im6-q16(1)", "description": "composite – overlaps one image over another."}
 {"id": 292464, "section": "1", "name": "composite", "url": "/docs/linux/man/1-composite/", "title": "composite(1)", "description": "composite – overlaps one image over another."}
 {"id": 292465, "section": "1", "name": "comprancid", "url": "/docs/linux/man/1-comprancid/", "title": "comprancid(1)", "description": "rancid – Cisco configuration filter"}
-{"id": 292466, "section": "1", "name": "compress", "url": "/docs/linux/man/1-compress/", "title": "compress(1)", "description": "compress – compress data"}
+{"id": 292466, "section": "1", "name": "compress", "url": "/docs/linux/man/1-compress/", "title": "compress(1)", "description": "compress, uncompress.real – compress and expand data"}
 {"id": 292467, "section": "1", "name": "comps2solv", "url": "/docs/linux/man/1-comps2solv/", "title": "comps2solv(1)", "description": "comps2solv – convert rpm-md comps.xml file into a solv file"}
 {"id": 292468, "section": "1", "name": "compton-trans", "url": "/docs/linux/man/1-compton-trans/", "title": "compton-trans(1)", "description": "compton-trans – an opacity setter tool"}
 {"id": 292469, "section": "1", "name": "compton", "url": "/docs/linux/man/1-compton/", "title": "compton(1)", "description": "compton – a compositor for X11"}
@@ -1685,7 +1685,7 @@
 {"id": 292692, "section": "1", "name": "cswrap", "url": "/docs/linux/man/1-cswrap/", "title": "cswrap(1)", "description": "cswrap – generic compiler wrapper"}
 {"id": 292693, "section": "1", "name": "ctags-exuberant", "url": "/docs/linux/man/1-ctags-exuberant/", "title": "ctags-exuberant(1)", "description": "ctags – Generate tag files for source code"}
 {"id": 292694, "section": "1", "name": "ctags-emacs", "url": "/docs/linux/man/1-ctags-emacs/", "title": "ctags-emacs(1)", "description": "etags, ctags – generate tag file for Emacs, vi"}
-{"id": 292695, "section": "1", "name": "ctags", "url": "/docs/linux/man/1-ctags/", "title": "ctags(1)", "description": "ctags – create a tags file (DEVELOPMENT, FORTRAN)"}
+{"id": 292695, "section": "1", "name": "ctags", "url": "/docs/linux/man/1-ctags/", "title": "ctags(1)", "description": "ctags – Generate tag files for source code"}
 {"id": 292696, "section": "1", "name": "ctan-o-mat", "url": "/docs/linux/man/1-ctan-o-mat/", "title": "ctan-o-mat(1)", "description": "ctan-o-mat – Validate and upload a package for CTAN"}
 {"id": 292697, "section": "1", "name": "ctanbib", "url": "/docs/linux/man/1-ctanbib/", "title": "ctanbib(1)", "description": ""}
 {"id": 292698, "section": "1", "name": "ctangle", "url": "/docs/linux/man/1-ctangle/", "title": "ctangle(1)", "description": ""}

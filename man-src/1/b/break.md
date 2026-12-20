@@ -9,7 +9,7 @@ description: "break – exit from for, while, or until loop"
 
 <h2>PROLOG</h2>
 <p>This manual page is part of the POSIX Programmer's Manual. The Linux implementation of this interface may differ (consult the corresponding Linux manual page for details of Linux behavior), or the interface may not be implemented on Linux.</p> <h2>NAME</h2>
-<p>break — exit from for, while, or until loop</p> <h2>SYNOPSIS</h2>
+<p>break – exit from for, while, or until loop</p> <h2>SYNOPSIS</h2>
 <pre><code>break [n]</code></pre><h2>DESCRIPTION</h2>
 <p>If <i>n</i> is specified, the <i>break</i> utility shall exit from the <i>n</i>th enclosing <b>for</b>, <b>while</b>, or <b>until</b> loop. If <i>n</i> is not specified, <i>break</i> shall behave as if <i>n</i> was specified as 1. Execution shall continue with the command immediately following the exited loop. The value of <i>n</i> is a positive decimal integer. If <i>n</i> is greater than the number of enclosing loops, the outermost enclosing loop shall be exited. If there is no enclosing loop, the behavior is unspecified.</p>
 <p>A loop shall enclose a <i>break</i> or <i>continue</i> command if the loop lexically encloses the command. A loop lexically encloses a <i>break</i> or <i>continue</i> command if the command is:</p>

@@ -9,7 +9,7 @@ description: "bg – run jobs in the background"
 
 <h2>PROLOG</h2>
 <p>This manual page is part of the POSIX Programmer's Manual. The Linux implementation of this interface may differ (consult the corresponding Linux manual page for details of Linux behavior), or the interface may not be implemented on Linux.</p> <h2>NAME</h2>
-<p>bg — run jobs in the background</p> <h2>SYNOPSIS</h2>
+<p>bg – run jobs in the background</p> <h2>SYNOPSIS</h2>
 <pre><code>bg [job_id...]</code></pre><h2>DESCRIPTION</h2>
 <p>If job control is enabled (see the description of <i>set</i> <b>-m</b>), the <i>bg</i> utility shall resume suspended jobs from the current environment (see <i>Section 2.12</i>, <i>Shell Execution Environment</i>) by running them as background jobs. If the job specified by <i>job_id</i> is already a running background job, the <i>bg</i> utility shall have no effect and shall exit successfully.</p>
 <p>Using <i>bg</i> to place a job into the background shall cause its process ID to become ``known in the current shell execution environment'', as if it had been started as an asynchronous list; see <i>Section 2.9.3.1</i>, <i>Examples</i>.</p> <h2>OPTIONS</h2>
@@ -30,7 +30,7 @@ description: "bg – run jobs in the background"
 <dt><i>LC_CTYPE</i></dt> 
 <dd>Determine the locale for the interpretation of sequences of bytes of text data as characters (for example, single-byte as opposed to multi-byte characters in arguments).</dd> 
 <dt><i>LC_MESSAGES</i></dt> 
-<dd> <br/> Determine the locale that should be used to affect the format and contents of diagnostic messages written to standard error.</dd> 
+<dd>Determine the locale that should be used to affect the format and contents of diagnostic messages written to standard error.</dd> 
 <dt><i>NLSPATH</i></dt> 
 <dd>Determine the location of message catalogs for the processing of <i>LC_MESSAGES</i>.</dd>
 </dl> <h2>ASYNCHRONOUS EVENTS</h2>

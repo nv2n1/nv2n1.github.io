@@ -9,7 +9,7 @@ description: "cd – change the working directory"
 
 <h2>PROLOG</h2>
 <p>This manual page is part of the POSIX Programmer's Manual. The Linux implementation of this interface may differ (consult the corresponding Linux manual page for details of Linux behavior), or the interface may not be implemented on Linux.</p> <h2>NAME</h2>
-<p>cd — change the working directory</p> <h2>SYNOPSIS</h2>
+<p>cd – change the working directory</p> <h2>SYNOPSIS</h2>
 <pre><code>cd [-L|-P] [directory]
 cd -</code></pre><h2>DESCRIPTION</h2>
 <p>The <i>cd</i> utility shall change the working directory of the current shell execution environment (see <i>Section 2.12</i>, <i>Shell Execution Environment</i>) by executing the following steps in sequence. (In the following steps, the symbol <b>curpath</b> represents an intermediate value used to simplify the description of the algorithm used by <i>cd</i>. There is no requirement that <b>curpath</b> be made visible to the application.)</p>
@@ -83,7 +83,7 @@ cd -</code></pre><h2>DESCRIPTION</h2>
 <dt><i>LC_CTYPE</i></dt> 
 <dd>Determine the locale for the interpretation of sequences of bytes of text data as characters (for example, single-byte as opposed to multi-byte characters in arguments).</dd> 
 <dt><i>LC_MESSAGES</i></dt> 
-<dd> <br/> Determine the locale that should be used to affect the format and contents of diagnostic messages written to standard error.</dd> 
+<dd>Determine the locale that should be used to affect the format and contents of diagnostic messages written to standard error.</dd> 
 <dt><i>NLSPATH</i></dt> 
 <dd>Determine the location of message catalogs for the processing of <i>LC_MESSAGES</i>.</dd> 
 <dt><i>OLDPWD</i></dt> 

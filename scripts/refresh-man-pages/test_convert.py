@@ -113,6 +113,15 @@ class Linkify(unittest.TestCase):
         self.assertEqual(convert.fix_name_dash("<p>ls \u2013 list</p>"),
                          "<p>ls \u2013 list</p>")
 
+    def test_fix_name_dash_after_name_heading(self):
+        # POSIX pages start with PROLOG, so the NAME paragraph is not the
+        # first element of the body
+        body = ("<h2>PROLOG</h2>\n<p>This manual page is part of POSIX.</p>"
+                "<h2>NAME</h2>\n<p>alias \u2014 define aliases</p>")
+        out = convert.fix_name_dash(body)
+        self.assertIn("<p>alias \u2013 define aliases</p>", out)
+        self.assertNotIn("\u2014", out)
+
     def test_unknown_manlink_unwrapped_to_text(self):
         x = 'See <a class="link-man">nosuch(8)</a> for details.'
         self.assertEqual(convert.linkify(x, self.KNOWN),

@@ -9,7 +9,7 @@ description: "asa – interpret carriage-control characters"
 
 <h2>PROLOG</h2>
 <p>This manual page is part of the POSIX Programmer's Manual. The Linux implementation of this interface may differ (consult the corresponding Linux manual page for details of Linux behavior), or the interface may not be implemented on Linux.</p> <h2>NAME</h2>
-<p>asa — interpret carriage-control characters</p> <h2>SYNOPSIS</h2>
+<p>asa – interpret carriage-control characters</p> <h2>SYNOPSIS</h2>
 <pre><code>asa [file...]</code></pre><h2>DESCRIPTION</h2>
 <p>The <i>asa</i> utility shall write its input files to standard output, mapping carriage-control characters from the text files to line-printer control sequences in an implementation-defined manner.</p>
 <p>The first character of every line shall be removed from the input, and the following actions are performed.</p>
@@ -41,7 +41,7 @@ description: "asa – interpret carriage-control characters"
 <dt><i>LC_CTYPE</i></dt> 
 <dd>Determine the locale for the interpretation of sequences of bytes of text data as characters (for example, single-byte as opposed to multi-byte characters in arguments and input files).</dd> 
 <dt><i>LC_MESSAGES</i></dt> 
-<dd> <br/> Determine the locale that should be used to affect the format and contents of diagnostic messages written to standard error.</dd> 
+<dd>Determine the locale that should be used to affect the format and contents of diagnostic messages written to standard error.</dd> 
 <dt><i>NLSPATH</i></dt> 
 <dd>Determine the location of message catalogs for the processing of <i>LC_MESSAGES</i>.</dd>
 </dl> <h2>ASYNCHRONOUS EVENTS</h2>
