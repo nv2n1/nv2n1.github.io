@@ -1,0 +1,296 @@
+#!/usr/bin/env python3
+"""Convert Ubuntu man pages into the systutorials.com man-src format.
+
+Usage: python3 convert.py <batch-file> <outdir> <manifest.jsonl>
+
+batch-file lines: "<section>:<name>" optionally followed by "add".
+
+For each page: pick the best source file under /usr/share/man (plain
+section beats *posix), run mandoc -Thtml, reshape the HTML into the
+site's markup (h2 headings, dl/dt/dd, pre/code synopses, internal links
+to /docs/linux/man/<sec>-<name>/), and emit Hugo markdown. Reports one
+JSON line per page to <outdir>/report.jsonl.
+"""
+import glob
+import gzip
+import html as htmllib
+import json
+import os
+import re
+import subprocess
+import sys
+
+MAN_ROOT = os.environ.get("MAN_ROOT", "/usr/share/man")
+
+BLOCK_RE = re.compile(
+    r"<pre>.*?</pre>|<p>.*?</p>|<dl>.*?</dl>|<ul>.*?</ul>|<table>.*?</table>",
+    re.S)
+
+def load_known_pages(manifest_path):
+    """Map section -> set of lowercase page names, from the repo manifest."""
+    known = {}
+    with open(manifest_path, encoding="utf-8") as f:
+        for line in f:
+            try:
+                e = json.loads(line)
+            except ValueError:
+                continue  # a few WP-export lines have raw quotes
+            known.setdefault(e["section"], set()).add(e["name"].lower())
+    return known
+
+def find_source(sec, name):
+    """Return (path, main_section) for a page, plain section first."""
+    candidates = [f"{MAN_ROOT}/man{sec}/{name}.{sec}.gz",
+                  f"{MAN_ROOT}/man{sec}/{name}.{sec}",
+                  f"{MAN_ROOT}/man{sec}/{name}.{sec}posix.gz",
+                  f"{MAN_ROOT}/man{sec}/{name}.{sec}posix"]
+    for c in candidates:
+        if os.path.isfile(c):
+            return c, sec
+    hits = sorted(glob.glob(f"{MAN_ROOT}/man{sec}/{name}.{sec}*.gz"))
+    if hits:
+        plain = [h for h in hits
+                 if re.match(rf"{re.escape(name)}\.{sec}\.gz$", os.path.basename(h))]
+        posix = [h for h in hits if ".posix" in h]
+        for h in plain + posix + hits:
+            return h, sec
+    return None, sec
+
+def read_source(path):
+    if path.endswith(".gz"):
+        with gzip.open(path, "rb") as f:
+            return f.read().decode("utf-8", "replace")
+    with open(path, encoding="utf-8", errors="replace") as f:
+        return f.read()
+
+def run_mandoc(roff):
+    p = subprocess.run(["mandoc", "-Thtml"], input=roff,
+                       capture_output=True, text=True)
+    return p.stdout
+
+def cut_body(doc):
+    m = doc.split('<table class="foot">')[0]
+    m = m.split('<div class="manual-text">', 1)
+    body = m[1] if len(m) == 2 else doc
+    body = re.sub(r"</div>\s*$", "", body)  # manual-text closing div
+    return body
+
+def strip_attrs(x):
+    x = re.sub(r'\s+class="[^"]*"', "", x)
+    x = re.sub(r'\s+id="[^"]*"', "", x)
+    return x
+
+def fix_headings(x):
+    x = re.sub(r"<section[^>]*>|</section>", "", x)
+    # unwrap mandoc's in-page permalink anchors
+    x = re.sub(r'<a[^>]*href="#[^"]*"[^>]*>(.*?)</a>', r"\1", x, flags=re.S)
+    # .SS subheadings become h3 (site convention), .SH becomes h2
+    x = re.sub(r"<h2[^>]*>(.*?)</h2>",
+               lambda m: "<h3>" + m.group(1).strip() + "</h3>", x, flags=re.S)
+    x = re.sub(r"<h1[^>]*>(.*?)</h1>",
+               lambda m: "<h2>" + m.group(1).strip() + "</h2>", x, flags=re.S)
+    # indented blocks become paragraphs
+    x = re.sub(r"<div[^>]*>|</div>", lambda m: "<p>" if m.group(0)[1] == "d" else "</p>", x)
+    x = re.sub(r"</?span[^>]*>|<hr\s*/?>", "", x)
+    return x
+
+def inline_text(x):
+    t = re.sub(r"<[^>]+>", "", x)
+    return re.sub(r"\s+", " ", htmllib.unescape(t)).strip()
+
+def pre_text(x):
+    """Text of a <pre> block, preserving layout newlines and indentation."""
+    t = re.sub(r"<br\s*/?>", "\n", x)
+    t = re.sub(r"<[^>]+>", "", t)
+    t = htmllib.unescape(t)
+    t = re.sub(r"\n{2,}", "\n", t)
+    return t.strip("\n")
+
+def is_codeish(t):
+    if "#include" in t or "#define" in t or "typedef" in t or "extern " in t:
+        return True
+    return bool(re.search(r"[);]\s*$", t, re.M))
+
+def synopsis_to_pre(x):
+    """Normalize the SYNOPSIS section into pre/code + prose paragraphs."""
+    parts = re.split(r"(<h2>.*?</h2>)", x)
+    for i, part in enumerate(parts):
+        if part.startswith("<h2>") and inline_text(part).upper() == "SYNOPSIS":
+            tail = parts[i + 1] if i + 1 < len(parts) else ""
+            nxt = re.split(r"<h2>", tail, maxsplit=1)[0]
+            blocks = BLOCK_RE.findall(nxt)
+            if not blocks:
+                continue
+            code, out, p_orig = [], [], []
+
+            def flush_code():
+                if code:
+                    out.append("<pre><code>" + "\n".join(
+                        htmllib.escape(c, quote=False) for c in code)
+                        + "</code></pre>")
+                    code.clear()
+
+            for b in blocks:
+                if b.startswith("<pre>"):
+                    code.append(pre_text(b))
+                elif b.startswith("<p>"):
+                    flat, br = inline_text(b), pre_text(b)
+                    if not flat.strip():
+                        continue
+                    if is_codeish(flat):
+                        code.append(htmllib.escape(br, quote=False))
+                    else:
+                        flush_code()
+                        out.append("<p>" + flat + "</p>")
+                        p_orig.append(br)
+                else:
+                    flush_code()
+                    out.append(b)
+            if code:
+                flush_code()
+            if len(out) == 1 and out[0].startswith("<p>") and p_orig:
+                # single plain-paragraph synopsis (GNU help2man style)
+                out = ["<pre><code>" + htmllib.escape(p_orig[0], quote=False)
+                       + "</code></pre>"]
+            rest = tail[len(nxt):]
+            parts[i + 1] = "\n" + "".join(out) + rest
+            break
+    return "".join(parts)
+
+def unwrap_html(x):
+    parts = re.split(r"(<pre>.*?</pre>)", x, flags=re.S)
+    return "".join(p if p.startswith("<pre>") else re.sub(r"\n\s+", " ", p)
+                   for p in parts)
+
+def linkify(x, known):
+    """Turn name(N) references into links to existing repo pages."""
+    segs = re.split(r"(<pre>.*?</pre>|<a[^>]*>.*?</a>)", x, flags=re.S)
+    for i, seg in enumerate(segs):
+        if seg.startswith(("<pre>", "<a")):
+            continue
+
+        def bold_repl(m):
+            tag, name, sub = m.group(1), m.group(2), m.group(3)
+            if sub[0] in known and name.lower() in known[sub[0]]:
+                return (f"<{tag}><a href=\"/docs/linux/man/{sub[0]}-"
+                        f"{name.lower()}/\">{name}</a></{tag}>({sub})")
+            return m.group(0)
+
+        def plain_repl(m):
+            name, sub = m.group(1), m.group(2)
+            if sub[0] in known and name.lower() in known[sub[0]]:
+                return (f"<a href=\"/docs/linux/man/{sub[0]}-{name.lower()}/\">"
+                        f"{name}</a>({sub})")
+            return m.group(0)
+
+        seg = re.sub(r"<([bi])>([A-Za-z][A-Za-z0-9_.@+-]{0,60})</\1>"
+                     r"\((\d[a-z]{0,6})\)", bold_repl, seg)
+        segs[i] = re.sub(r"(?<![\w/>])([A-Za-z][A-Za-z0-9_.@+-]{0,60})"
+                         r"\((\d[a-z]{0,6})\)", plain_repl, seg)
+    return "".join(segs)
+
+def encode_entities(x):
+    x = re.sub(r"&#x([0-9A-Fa-f]+);", lambda m: f"&#{int(m.group(1), 16)};", x)
+    return "".join(c if ord(c) < 128 else f"&#{ord(c)};" for c in x)
+
+def extract_description(body_html, name):
+    m = re.search(r"<h2>\s*NAME\s*</h2>\s*<p>(.*?)</p>", body_html, re.S | re.I)
+    if not m:
+        m = re.search(r"^\s*<p>(.*?)</p>", body_html, re.S)
+        if not m:
+            return name
+        text = inline_text(m.group(1))
+    else:
+        text = inline_text(m.group(1))
+    text = re.sub(r"\s+", " ", text)
+    mm = re.match(rf"{re.escape(name)}\s+[-\u2013\u2014]\s*(.+)$", text, re.I)
+    if mm:
+        return f"{name} \u2013 {mm.group(1).strip()}"
+    if " - " in text:
+        return text.replace(" - ", " \u2013 ", 1)
+    return text
+
+def url_name(name):
+    return re.sub(r"[^A-Za-z0-9_-]+", "-", name).strip("-")
+
+def render(sec, name, known, mode="update"):
+    src, main_sec = find_source(sec, name)
+    if not src:
+        return None, {"spec": f"{sec}:{name}", "status": "missing"}
+    roff = read_source(src)
+    body = cut_body(run_mandoc(roff))
+    body = fix_headings(body)
+    body = strip_attrs(body)
+    body = synopsis_to_pre(body)
+    body = unwrap_html(body)
+    body = linkify(body, known)
+    body = re.sub(r"<p>\s*</p>", "", body)
+    body = re.sub(r"<p>(?:\s|<br\s*/?>)+</p>", "", body)  # br-only paragraphs
+    body = re.sub(r"<br\s*/?>\s*(<h[23]>)", r"\n\1", body)
+    body = re.sub(r"(</pre>)\s*<br\s*/?>", r"\1", body)
+    # drop the Ubuntu packaging version line, keep the license text
+    body = re.sub(r"Packaged by Ubuntu \([^)]{0,60}\)\s*(<br\s*/?>\s*)?", "", body)
+    body = re.sub(r"<dt>\s*</dt>", "", body)  # empty dt: dd attaches to prior dt
+    body = re.sub(r"\n{3,}", "\n\n", body).strip()
+    # en dash in the leading NAME line, like the existing pages
+    body = re.sub(r"^<h2>NAME</h2>\s*<p>([^<]{1,200}?) - ",
+                  lambda m: f"<h2>NAME</h2>\n<p>{m.group(1)} \u2013 ", body)
+    # site convention: drop a leading NAME/DESCRIPTION/SYNOPSIS heading
+    body = re.sub(r"^<h2>\s*(NAME|INTRO|INTRODUCTION|DESCRIPTION|SYNOPSIS)\s*</h2>\s*",
+                  "", body, flags=re.I)
+    body = encode_entities(body)
+    base = os.path.basename(src).removesuffix(".gz")
+    page_name = re.sub(r"\.[^.]*$", "", base)
+    desc = extract_description(body, page_name)
+    if mode == "update":
+        fm = {"title": f"{name}({sec})", "name": name, "section": sec,
+              "letter": name[0].lower(), "url": f"/docs/linux/man/{sec}-{name}/",
+              "description": desc}
+    else:
+        n = url_name(page_name).lower()
+        fm = {"title": f"{page_name}({main_sec})", "name": n,
+              "section": main_sec, "letter": n[0],
+              "url": f"/docs/linux/man/{main_sec}-{n}/", "description": desc}
+    return fm, body, {"spec": f"{sec}:{name}", "status": mode,
+                      "src": src, "description": desc}
+
+def write_page(outdir, fm, body):
+    d = os.path.join(outdir, fm["section"], fm["letter"])
+    os.makedirs(d, exist_ok=True)
+    p = os.path.join(d, fm["name"] + ".md")
+    lines = ["---"]
+    for k, v in fm.items():
+        lines.append(f'{k}: "{v}"')
+    lines += ["---", "", body, ""]
+    with open(p, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines))
+    return p
+
+def main():
+    batch_file, outdir, manifest = sys.argv[1], sys.argv[2], sys.argv[3]
+    known = load_known_pages(manifest)
+    os.makedirs(outdir, exist_ok=True)
+    rep = open(os.path.join(outdir, "report.jsonl"), "w", encoding="utf-8")
+    n_ok = 0
+    with open(batch_file, encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if not line or line.startswith("#"):
+                continue
+            spec, mode = (line.split() + ["update"])[:2]
+            sec, name = spec.split(":", 1)
+            r = render(sec, name, known, mode)
+            if r[0] is None:
+                rep.write(json.dumps(r[1]) + "\n")
+                continue
+            fm, body, report = r
+            path = write_page(outdir, fm, body)
+            report["path"] = path
+            rep.write(json.dumps(report) + "\n")
+            n_ok += 1
+            print(f"{report['status']:8s} {report['spec']:12s} <- {report['src']}")
+    rep.close()
+    print(f"converted {n_ok} pages -> {outdir}")
+
+if __name__ == "__main__":
+    main()
