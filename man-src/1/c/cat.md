@@ -1,5 +1,4 @@
 ---
-
 title: "cat(1)"
 name: "cat"
 section: "1"

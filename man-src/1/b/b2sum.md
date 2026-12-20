@@ -1,5 +1,4 @@
 ---
-
 title: "b2sum(1)"
 name: "b2sum"
 section: "1"
@@ -8,51 +7,45 @@ url: "/docs/linux/man/1-b2sum/"
 description: "b2sum – compute and check BLAKE2 message digest"
 ---
 
-<p> b2sum &#8211; compute and check BLAKE2 message digest </p>
-<h2>SYNOPSIS</h2>
-<p> <code>b2sum</code> [<i>OPTION</i>]&#8230; [<i>FILE</i>]&#8230;</p>
-<h2>DESCRIPTION</h2>
-<p> Print or check BLAKE2 (512-bit) checksums. </p>
-<p> With no FILE, or when FILE is -, read standard input.</p>
-<dl>
-<dt><code>-b</code>, <code>--binary</code></dt>
-<dd> read in binary mode</dd>
-<dt><code>-c</code>, <code>--check</code></dt>
-<dd> read BLAKE2 sums from the FILEs and check them</dd>
-<dt><code>-l</code>, <code>--length</code></dt>
-<dd> digest length in bits; must not exceed the maximum for the blake2 algorithm and must be a multiple of 8</dd>
-<dt><code>--tag</code></dt>
-<dd> create a BSD-style checksum</dd>
-<dt><code>-t</code>, <code>--text</code></dt>
-<dd> read in text mode (default)</dd>
-<dt><code>-z</code>, <code>--zero</code></dt>
-<dd> end each output line with NUL, not newline, and disable file name escaping</dd></dl>
-<h3>The following five options are useful only when verifying checksums:</h3>
-<dl>
-<dt><code>--ignore-missing</code></dt>
-<dd> don&#8217;t fail or report status for missing files</dd>
-<dt><code>--quiet</code></dt>
-<dd> don&#8217;t print OK for each successfully verified file</dd>
-<dt><code>--status</code></dt>
-<dd> don&#8217;t output anything, status code shows success</dd>
-<dt><code>--strict</code></dt>
-<dd> exit non-zero for improperly formatted checksum lines</dd>
-<dt><code>-w</code>, <code>--warn</code></dt>
-<dd> warn about improperly formatted checksum lines</dd>
-<dt><code>--help</code></dt>
-<dd> display this help and exit</dd>
-<dt><code>--version</code></dt>
-<dd> output version information and exit</dd></dl>
-<p> The sums are computed as described in RFC 7693. When checking, the input should be a former output of this program. The default mode is to print a line with checksum, a space, a character indicating input mode (&#8216;*&#8217; for binary, &#8216; &#8216; for text or where binary is insignificant), and name for each FILE. </p>
-<p> Note: There is no difference between binary mode and text mode on GNU systems.</p>
-<h2>AUTHOR</h2>
-<p> Written by Padraig Brady and Samuel Neves.</p>
-<h2>REPORTING BUGS</h2>
-<p> GNU coreutils online help: &lt;<a rel="nofollow" href="https://www.gnu.org/software/coreutils/">https://www.gnu.org/software/coreutils/</a>&gt;<br/>
- Report any translation bugs to &lt;<a rel="nofollow" href="https://translationproject.org/team/">https://translationproject.org/team/</a>&gt;</p>
-<h2>COPYRIGHT</h2>
-<p> Copyright &#169; 2020 Free Software Foundation, Inc. License GPLv3+: GNU GPL version 3 or later &lt;<a rel="nofollow" href="https://gnu.org/licenses/gpl.html">https://gnu.org/licenses/gpl.html</a>&gt;.<br/>
- This is free software: you are free to change and redistribute it. There is NO WARRANTY, to the extent permitted by law.</p>
-<h2>SEE ALSO</h2>
-<p> Full documentation &lt;<a rel="nofollow" href="https://www.gnu.org/software/coreutils/b2sum">https://www.gnu.org/software/coreutils/b2sum</a>&gt;<br/>
- or available locally via: info &#8216;(coreutils) b2sum invocation&#8217; </p>
+<p>b2sum – compute and check BLAKE2 message digest</p> <h2>SYNOPSIS</h2>
+<pre><code>b2sum [OPTION]... [FILE]...</code></pre><h2>DESCRIPTION</h2>
+<p>Print or check BLAKE2b (512-bit) checksums. Legacy interface to the cksum utility.</p>
+<p>With no FILE, or when FILE is -, read standard input.</p>
+<p>Mandatory arguments to long options are mandatory for short options too.</p>
+<dl> 
+<dt><b>-b, --binary</b></dt> 
+<dd>read in binary mode</dd> 
+<dt><b>-c, --check</b></dt> 
+<dd>read checksums from the FILEs and check them</dd> 
+<dt><b>-l, --length=BITS</b></dt> 
+<dd>digest length in bits; must not exceed the max size and must be a multiple of 8 for blake2b; must be 224, 256, 384, or 512 for sha2 or sha3</dd> 
+<dt><b>--tag</b></dt> 
+<dd>create a BSD-style checksum</dd> 
+<dt><b>-t, --text</b></dt> 
+<dd>read in text mode (default)</dd> 
+<dt><b>-z, --zero</b></dt> 
+<dd>end each output line with NUL, not newline, and disable file name escaping</dd>
+</dl> <h3>The following five options are useful only when verifying checksums:</h3>
+<dl> 
+<dt><b>--ignore-missing</b></dt> 
+<dd>don't fail or report status for missing files</dd> 
+<dt><b>--quiet</b></dt> 
+<dd>don't print OK for each successfully verified file</dd> 
+<dt><b>--status</b></dt> 
+<dd>don't output anything, status code shows success</dd> 
+<dt><b>--strict</b></dt> 
+<dd>exit non-zero for improperly formatted checksum lines</dd> 
+<dt><b>-w, --warn</b></dt> 
+<dd>warn about improperly formatted checksum lines</dd> 
+<dt><b>--help</b></dt> 
+<dd>display this help and exit</dd> 
+<dt><b>--version</b></dt> 
+<dd>output version information and exit</dd>
+</dl>
+<p>The sums are computed as described in RFC 7693. When checking, the input should be a former output of this program. The default mode is to print a line with: checksum, a space, a character indicating input mode ('*' for binary, ' ' for text or where binary is insignificant), and name for each FILE.</p>
+<p>There is no difference between binary mode and text mode on GNU systems.</p> <h2>AUTHOR</h2>
+<p>Written by Padraig Brady and Samuel Neves.</p> <h2>REPORTING BUGS</h2>
+<p>Report bugs to: bug-coreutils@gnu.org <br/> GNU coreutils home page: &lt;https://www.gnu.org/software/coreutils/&gt; <br/> General help using GNU software: &lt;https://www.gnu.org/gethelp/&gt; <br/> Report any translation bugs to &lt;https://translationproject.org/team/&gt;</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-cksum/">cksum</a></b>(1)</p>
+<p>Full documentation &lt;https://www.gnu.org/software/coreutils/b2sum&gt; <br/> or available locally via: info '(coreutils) b2sum invocation'</p>
+<p>Copyright © 2026 Free Software Foundation, Inc. <br/> License GPLv3+: GNU GPL version 3 or later &lt;https://gnu.org/licenses/gpl.html&gt;. <br/> This is free software: you are free to change and redistribute it. <br/> There is NO WARRANTY, to the extent permitted by law.</p>

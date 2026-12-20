@@ -1,5 +1,4 @@
 ---
-
 title: "bash(1)"
 name: "bash"
 section: "1"

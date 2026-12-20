@@ -1,77 +1,65 @@
 ---
-
 title: "cal(1)"
 name: "cal"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-cal/"
-description: "cal ncal – displays a calendar and the date of Easter"
+description: "cal – print a calendar"
 ---
 
-<p> <code>cal</code> <code>ncal</code> &#8211; displays a calendar and the date of Easter </p>
-<h2>SYNOPSIS</h2>
-<p> [-<code>31jy</code> ] [-<code>A </code><i>number</i> ] [-<code>B </code><i>number</i> ] [-<code>d </code><i>yyyy-mm</i> ] [[<i>month</i> ] <i>year</i> ]<br/>
- [-<code>31j</code> ] [-<code>A </code><i>number</i> ] [-<code>B </code><i>number</i> ] [-<code>d </code><i>yyyy-mm</i> ] &#8211;<code>m </code><i>month</i> [<i>year</i> ]<br/>
-<code>ncal</code> [-<code>C</code> ] [-<code>31jy</code> ] [-<code>A </code><i>number</i> ] [-<code>B </code><i>number</i> ] [-<code>d </code><i>yyyy-mm</i> ] [[<i>month</i> ] <i>year</i> ]<br/>
-<code>ncal</code> [-<code>C</code> ] [-<code>31j</code> ] [-<code>A </code><i>number</i> ] [-<code>B </code><i>number</i> ] [-<code>d </code><i>yyyy-mm</i> ] &#8211;<code>m </code><i>month</i> [<i>year</i> ]<br/>
-<code>ncal</code> [-<code>31bhjJpwySM</code> ] [-<code>A </code><i>number</i> ] [-<code>B </code><i>number</i> ] [-<code>H </code><i>yyyy-mm-dd</i> ] [-<code>d </code><i>yyyy-mm</i> ] [-<code>s </code><i>country_code</i> ] [[<i>month</i> ] <i>year</i> ]<br/>
-<code>ncal</code> [-<code>31bhJeoSM</code> ] [-<code>A </code><i>number</i> ] [-<code>B </code><i>number</i> ] [-<code>d </code><i>yyyy-mm</i> ] [<i>year</i> ]</p>
-<h2>DESCRIPTION</h2>
-<p> The utility displays a simple calendar in traditional format and <code>ncal</code> offers an alternative layout, more options and the date of Easter. The new format is a little cramped but it makes a year fit on a 25&#215;80 terminal. If arguments are not specified, the current month is displayed. </p>
-<p> The options are as follows:</p>
-<dl>
-<dt><code>-h</code></dt>
-<dd> Turns off highlighting of today.</dd>
-<dt><code>-J</code></dt>
-<dd> Display Julian Calendar, if combined with the &#8211;<code>o</code> option, display date of Orthodox Easter according to the Julian Calendar.</dd>
-<dt><code>-e</code></dt>
-<dd> Display date of Easter (for western churches).</dd>
-<dt><code>-j</code></dt>
-<dd> Display Julian days (days one-based, numbered from January 1).</dd>
-<dt><code>-m </code><i>month</i></dt>
-<dd> Display the specified <i>month</i> If <i>month</i> is specified as a decimal number, appending `f&#8217; or `p&#8217; displays the same month of the following or previous year respectively.</dd>
-<dt><code>-o</code></dt>
-<dd> Display date of Orthodox Easter (Greek and Russian Orthodox Churches).</dd>
-<dt><code>-p</code></dt>
-<dd> Print the country codes and switching days from Julian to Gregorian Calendar as they are assumed by <code>ncal</code> The country code as determined from the local environment is marked with an asterisk.</dd>
-<dt><code>-s </code><i>country_code</i></dt>
-<dd> Assume the switch from Julian to Gregorian Calendar at the date associated with the <i>country_code</i> If not specified, <code>ncal</code> tries to guess the switch date from the local environment or falls back to September 2, 1752. This was when Great Britain and her colonies switched to the Gregorian Calendar.</dd>
-<dt><code>-w</code></dt>
-<dd> Print the number of the week below each week column.</dd>
-<dt><code>-y</code></dt>
-<dd> Display a calendar for the specified year. This option is implied when a year but no month are specified on the command line.</dd>
-<dt><code>-3</code></dt>
-<dd> Display the previous, current and next month surrounding today.</dd>
-<dt><code>-1</code></dt>
-<dd> Display only the current month. This is the default.</dd>
-<dt><code>-A </code><i>number</i></dt>
-<dd> Months to add after. The specified number of months is added to the end of the display. This is in addition to any date range selected by the &#8211;<code>y</code> &#8211;<code>3</code> or &#8211;<code>1</code> options. For example, &#8220;<code>cal -y -B2 -A2</code> &#8221; shows everything from November of the previous year to February of the following year. Negative numbers are allowed, in which case the specified number of months is subtracted. For example, &#8220;<code>cal -y -B-6 </code> &#8221; shows July to December. And &#8220;<code>cal -A11</code> &#8221; simply shows the next 12 months.</dd>
-<dt><code>-B </code><i>number</i></dt>
-<dd> Months to add before. The specified number of months is added to the beginning of the display. See &#8211;<code>A</code> for examples.</dd>
-<dt><code>-C</code></dt>
-<dd> Completely switch to <code>cal</code> mode. For <code>cal</code> like output only, use &#8211;<code>b</code> instead.</dd>
-<dt><code>-N</code></dt>
-<dd> Switch to <code>ncal</code> mode.</dd>
-<dt><code>-d </code><i>yyyy-mm</i></dt>
-<dd> Use <i>yyyy-mm</i> as the current date (for debugging of date selection).</dd>
-<dt><code>-H </code><i>yyyy-mm-dd</i></dt>
-<dd> Use <i>yyyy-mm-dd</i> as the current date (for debugging of highlighting).</dd>
-<dt><code>-M</code></dt>
-<dd> Weeks start on Monday.</dd>
-<dt><code>-S</code></dt>
-<dd> Weeks start on Sunday.</dd>
-<dt><code>-b</code></dt>
-<dd> Use oldstyle format for ncal output.</dd></dl>
-<p> A single parameter specifies the year (1-9999) to be displayed; note the year must be fully specified: &#8220;<code>cal 89</code> &#8221; will <i>not</i> display a calendar for 1989. Two parameters denote the month and year; the month is either a number between 1 and 12, or a full or abbreviated name as specified by the current locale. Month and year default to those of the current system clock and time zone (so &#8220;<code>cal -m 8</code> &#8221; will display a calendar for the month of August in the current year). </p>
-<p> Not all options can be used together. For example, the options &#8211;<code>y , 3 , </code> and &#8211;<code>1 </code> are mutually exclusive. If inconsistent options are given, the later ones take precedence over the earlier ones. </p>
-<p> A year starts on January 1. </p>
-<p> Highlighting of dates is disabled if stdout is not a tty.</p>
-<h2>SEE ALSO</h2>
-<p> <a href="/docs/linux/man/3-calendar/">calendar</a>(3), <a href="/docs/linux/man/3-strftime/">strftime</a>(3)</p>
-<h2>HISTORY</h2>
-<p> A command appeared in AT&amp;T System v5 . The <code>ncal</code> command appeared in Fx 2.2.6 . The output of the <code>cal</code> command is supposed to be bit for bit compatible to the original Unix <code>cal</code> command, because its output is processed by other programs like CGI scripts, that should not be broken. Therefore it will always output 8 lines, even if only 7 contain data. This extra blank line also appears with the original <code>cal</code> command, at least on Solaris 8</p>
-<h2>AUTHORS</h2>
-<p> The <code>ncal</code> command and manual were written by An Wolfgang Helbig Aq Mt helbig [at] FreeBSD.org .</p>
-<h2>BUGS</h2>
-<p> The assignment of Julian-Gregorian switching dates to country codes is historically naive for many countries. </p>
-<p> Not all options are compatible and using them in different orders will give varying results. </p>
+<h2>PROLOG</h2>
+<p>This manual page is part of the POSIX Programmer's Manual. The Linux implementation of this interface may differ (consult the corresponding Linux manual page for details of Linux behavior), or the interface may not be implemented on Linux.</p> <h2>NAME</h2>
+<p>cal — print a calendar</p> <h2>SYNOPSIS</h2>
+<pre><code>cal [[month] year]</code></pre><h2>DESCRIPTION</h2>
+<p>The <i>cal</i> utility shall write a calendar to standard output using the Julian calendar for dates from January 1, 1 through September 2, 1752 and the Gregorian calendar for dates from September 14, 1752 through December 31, 9999 as though the Gregorian calendar had been adopted on September 14, 1752.</p>
+<p>If no operands are given, <i>cal</i> shall produce a one-month calendar for the current month in the current year. If only the <i>year</i> operand is given, <i>cal</i> shall produce a calendar for all twelve months in the given calendar year. If both <i>month</i> and <i>year</i> operands are given, <i>cal</i> shall produce a one-month calendar for the given month in the given year.</p> <h2>OPTIONS</h2>
+<p>None.</p> <h2>OPERANDS</h2>
+<p>The following operands shall be supported:</p>
+<dl> 
+<dt><i>month</i></dt> 
+<dd>Specify the month to be displayed, represented as a decimal integer from 1 (January) to 12 (December).</dd> 
+<dt><i>year</i></dt> 
+<dd>Specify the year for which the calendar is displayed, represented as a decimal integer from 1 to 9999.</dd>
+</dl> <h2>STDIN</h2>
+<p>Not used.</p> <h2>INPUT FILES</h2>
+<p>None.</p> <h2>ENVIRONMENT VARIABLES</h2>
+<p>The following environment variables shall affect the execution of <i>cal</i>:</p>
+<dl> 
+<dt><i>LANG</i></dt> 
+<dd>Provide a default value for the internationalization variables that are unset or null. (See the Base Definitions volume of POSIX.1‐2017, <i>Section 8.2</i>, <i>Internationalization Variables</i> for the precedence of internationalization variables used to determine the values of locale categories.)</dd> 
+<dt><i>LC_ALL</i></dt> 
+<dd>If set to a non-empty string value, override the values of all the other internationalization variables.</dd> 
+<dt><i>LC_CTYPE</i></dt> 
+<dd>Determine the locale for the interpretation of sequences of bytes of text data as characters (for example, single-byte as opposed to multi-byte characters in arguments).</dd> 
+<dt><i>LC_MESSAGES</i></dt> 
+<dd> <br/> Determine the locale that should be used to affect the format and contents of diagnostic messages written to standard error, and informative messages written to standard output.</dd> 
+<dt><i>LC_TIME</i></dt> 
+<dd>Determine the format and contents of the calendar.</dd> 
+<dt><i>NLSPATH</i></dt> 
+<dd>Determine the location of message catalogs for the processing of <i>LC_MESSAGES</i>.</dd> 
+<dt><i>TZ</i></dt> 
+<dd>Determine the timezone used to calculate the value of the current month.</dd>
+</dl> <h2>ASYNCHRONOUS EVENTS</h2>
+<p>Default.</p> <h2>STDOUT</h2>
+<p>The standard output shall be used to display the calendar, in an unspecified format.</p> <h2>STDERR</h2>
+<p>The standard error shall be used only for diagnostic messages.</p> <h2>OUTPUT FILES</h2>
+<p>None.</p> <h2>EXTENDED DESCRIPTION</h2>
+<p>None.</p> <h2>EXIT STATUS</h2>
+<p>The following exit values shall be returned:</p>
+<dl> 
+<dt> 0</dt> 
+<dd>Successful completion.</dd> 
+<dt>&gt;0</dt> 
+<dd>An error occurred.</dd>
+</dl> <h2>CONSEQUENCES OF ERRORS</h2>
+<p>Default.</p>
+<p><i>The following sections are informative.</i></p> <h2>APPLICATION USAGE</h2>
+<p>Note that:</p>
+ <pre>cal 83</pre> <p>refers to A.D. 83, not 1983.</p> <h2>EXAMPLES</h2>
+<p>None.</p> <h2>RATIONALE</h2>
+<p>Earlier versions of this standard incorrectly required that the command:</p>
+ <pre>cal 2000</pre> <p>write a one-month calendar for the current calendar month (no matter what the current year is) in the year 2000 to standard output. This did not match historic practice in any known version of the <i>cal</i> utility. The description has been updated to match historic practice. When only the <i>year</i> operand is given, <i>cal</i> writes a twelve-month calendar for the specified year.</p> <h2>FUTURE DIRECTIONS</h2>
+<p>A future version of this standard may support locale-specific recognition of the date of adoption of the Gregorian calendar.</p> <h2>SEE ALSO</h2>
+<p>The Base Definitions volume of POSIX.1‐2017, <i>Chapter 8</i>, <i>Environment Variables</i></p> <h2>COPYRIGHT</h2>
+<p>Portions of this text are reprinted and reproduced in electronic form from IEEE Std 1003.1-2017, Standard for Information Technology -- Portable Operating System Interface (POSIX), The Open Group Base Specifications Issue 7, 2018 Edition, Copyright (C) 2018 by the Institute of Electrical and Electronics Engineers, Inc and The Open Group. In the event of any discrepancy between this version and the original IEEE and The Open Group Standard, the original IEEE and The Open Group Standard is the referee document. The original Standard can be obtained online at http://www.opengroup.org/unix/online.html .</p>
+<p>Any typographical or formatting errors that appear in this page are most likely to have been introduced during the conversion of the source files to man page format. To report such errors, see https://www.kernel.org/doc/man-pages/reporting_bugs.html .</p>

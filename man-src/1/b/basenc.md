@@ -1,5 +1,4 @@
 ---
-
 title: "basenc(1)"
 name: "basenc"
 section: "1"
@@ -8,58 +7,42 @@ url: "/docs/linux/man/1-basenc/"
 description: "basenc – Encode/decode data and print to standard output"
 ---
 
-<p> basenc - Encode/decode data and print to standard output </p>
-<h2>SYNOPSIS</h2>
-<p> <code>basenc</code> [<i>OPTION</i>]... [<i>FILE</i>]  </p>
-<h2>DESCRIPTION</h2>
-<p> basenc encode or decode FILE, or standard input, to standard output. </p>
-<p> With no FILE, or when FILE is -, read standard input. </p>
-<p> Mandatory arguments to long options are mandatory for short options too. </p>
-<dl>
-<dt><code>--base64</code></dt>
-<dd> <p> same as &#8216;base64&#8217; program (RFC4648 section 4) </p>
- </dd>
-<dt><code>--base64url</code></dt>
-<dd> <p> file- and url-safe base64 (RFC4648 section 5) </p>
- </dd>
-<dt><code>--base32</code></dt>
-<dd> <p> same as &#8216;base32&#8217; program (RFC4648 section 6) </p>
- </dd>
-<dt><code>--base32hex</code></dt>
-<dd> <p> extended hex alphabet base32 (RFC4648 section 7) </p>
- </dd>
-<dt><code>--base16</code></dt>
-<dd> <p> hex encoding (RFC4648 section 8) </p>
- </dd>
-<dt><code>--base2msbf</code></dt>
-<dd> <p> bit string with most significant bit (msb) first </p>
- </dd>
-<dt><code>--base2lsbf</code></dt>
-<dd> <p> bit string with least significant bit (lsb) first </p>
- </dd>
-<dt><code>-d</code>, <code>--decode</code></dt>
-<dd> <p> decode data </p>
- </dd>
-<dt><code>-i</code>, <code>--ignore-garbage</code></dt>
-<dd> <p> when decoding, ignore non-alphabet characters </p>
- </dd>
-<dt><code>-w</code>, <code>--wrap</code>=<i>COLS</i></dt>
-<dd> <p> wrap encoded lines after COLS character (default 76). Use 0 to disable line wrapping </p>
- </dd>
-<dt><code>--z85</code></dt>
-<dd> <p> ascii85-like encoding (ZeroMQ spec:32/Z85); when encoding, input length must be a multiple of 4; when decoding, input length must be a multiple of 5 </p>
- </dd>
-<dt><code>--help</code></dt>
-<dd> <p> display this help and exit </p>
- </dd>
-<dt><code>--version</code></dt>
-<dd> <p> output version information and exit </p>
- </dd></dl>
-<p> When decoding, the input may contain newlines in addition to the bytes of the formal alphabet. Use <code>--ignore-garbage</code> to attempt to recover from any other non-alphabet bytes in the encoded stream.  </p>
-<h2>ENCODINGS EXAMPLES</h2>
-<pre><code>
-<dl>
-<dd> $ printf '\376\117\202' | basenc --base64
+<p>basenc – Encode/decode data and print to standard output</p> <h2>SYNOPSIS</h2>
+<pre><code>basenc [OPTION]... [FILE]</code></pre><h2>DESCRIPTION</h2>
+<p>basenc encode or decode FILE, or standard input, to standard output.</p>
+<p>With no FILE, or when FILE is -, read standard input.</p>
+<p>Mandatory arguments to long options are mandatory for short options too.</p>
+<dl> 
+<dt><b>--base64</b></dt> 
+<dd>same as 'base64' program (RFC4648 section 4)</dd> 
+<dt><b>--base64url</b></dt> 
+<dd>file- and url-safe base64 (RFC4648 section 5)</dd> 
+<dt><b>--base58</b></dt> 
+<dd>visually unambiguous base58 encoding</dd> 
+<dt><b>--base32</b></dt> 
+<dd>same as 'base32' program (RFC4648 section 6)</dd> 
+<dt><b>--base32hex</b></dt> 
+<dd>extended hex alphabet base32 (RFC4648 section 7)</dd> 
+<dt><b>--base16</b></dt> 
+<dd>hex encoding (RFC4648 section 8)</dd> 
+<dt><b>--base2msbf</b></dt> 
+<dd>bit string with most significant bit (msb) first</dd> 
+<dt><b>--base2lsbf</b></dt> 
+<dd>bit string with least significant bit (lsb) first</dd> 
+<dt><b>-d, --decode</b></dt> 
+<dd>decode data</dd> 
+<dt><b>-i, --ignore-garbage</b></dt> 
+<dd>when decoding, ignore non-alphabet characters</dd> 
+<dt><b>-w, --wrap=COLS</b></dt> 
+<dd>wrap encoded lines after COLS character (default 76). Use 0 to disable line wrapping</dd> 
+<dt><b>--z85</b></dt> 
+<dd>ascii85-like encoding (ZeroMQ spec:32/Z85); when encoding, input length must be a multiple of 4; when decoding, input length must be a multiple of 5</dd> 
+<dt><b>--help</b></dt> 
+<dd>display this help and exit</dd> 
+<dt><b>--version</b></dt> 
+<dd>output version information and exit</dd>
+</dl>
+<p>When decoding, the input may contain newlines in addition to the bytes of the formal alphabet. Use <b>--ignore-garbage</b> to attempt to recover from any other non-alphabet bytes in the encoded stream.</p> <h2>ENCODING EXAMPLES</h2> <pre>$ printf '\376\117\202' | basenc --base64
 /k+C
 $ printf '\376\117\202' | basenc --base64url
 _k-C
@@ -74,18 +57,8 @@ $ printf '\376\117\202' | basenc --base2lsbf
 $ printf '\376\117\202' | basenc --base2msbf
 111111100100111110000010
 $ printf '\376\117\202\000' | basenc --z85
-@.FaC
- </dd></dl>
-
-</code></pre>
-<h2>AUTHOR</h2>
-<p> Written by Simon Josefsson and Assaf Gordon.  </p>
-<h2>REPORTING BUGS</h2>
-<p> GNU coreutils online help: &lt;<a rel="nofollow" href="https://www.gnu.org/software/coreutils/">https://www.gnu.org/software/coreutils/</a>&gt; <br/>
- Report any translation bugs to &lt;<a rel="nofollow" href="https://translationproject.org/team/">https://translationproject.org/team/</a>&gt;  </p>
-<h2>COPYRIGHT</h2>
-<p> Copyright &#169; 2020 Free Software Foundation, Inc. License GPLv3+: GNU GPL version 3 or later &lt;<a rel="nofollow" href="https://gnu.org/licenses/gpl.html">https://gnu.org/licenses/gpl.html</a>&gt;. <br/>
- This is free software: you are free to change and redistribute it. There is NO WARRANTY, to the extent permitted by law.  </p>
-<h2>SEE ALSO</h2>
-<p> Full documentation &lt;<a rel="nofollow" href="https://www.gnu.org/software/coreutils/basenc">https://www.gnu.org/software/coreutils/basenc</a>&gt; <br/>
- or available locally via: info &#8216;(coreutils) basenc invocation&#8217; </p>
+@.FaC</pre> <pre></pre> <h2>AUTHOR</h2>
+<p>Written by Simon Josefsson and Assaf Gordon.</p> <h2>REPORTING BUGS</h2>
+<p>Report bugs to: bug-coreutils@gnu.org <br/> GNU coreutils home page: &lt;https://www.gnu.org/software/coreutils/&gt; <br/> General help using GNU software: &lt;https://www.gnu.org/gethelp/&gt; <br/> Report any translation bugs to &lt;https://translationproject.org/team/&gt;</p> <h2>SEE ALSO</h2>
+<p>Full documentation &lt;https://www.gnu.org/software/coreutils/basenc&gt; <br/> or available locally via: info '(coreutils) basenc invocation'</p>
+<p>Copyright © 2026 Free Software Foundation, Inc. <br/> License GPLv3+: GNU GPL version 3 or later &lt;https://gnu.org/licenses/gpl.html&gt;. <br/> This is free software: you are free to change and redistribute it. <br/> There is NO WARRANTY, to the extent permitted by law.</p>

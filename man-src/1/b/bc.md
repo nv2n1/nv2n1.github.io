@@ -1,381 +1,433 @@
 ---
-
 title: "bc(1)"
 name: "bc"
 section: "1"
 letter: "b"
 url: "/docs/linux/man/1-bc/"
-description: "bc – An arbitrary precision calculator language"
+description: "bc – arbitrary-precision arithmetic language"
 ---
 
-<p> bc &#8211; An arbitrary precision calculator language </p>
-<h2>SYNTAX</h2>
-<p> <code>bc</code> [ <code>-hlwsqv</code> ] [long-options] [ <i> file &#8230;</i> ]</p>
-<h2>DESCRIPTION</h2>
-<p> <code>bc</code> is a language that supports arbitrary precision numbers with interactive execution of statements. There are some similarities in the syntax to the C programming language. A standard math library is available by command line option. If requested, the math library is defined before processing any files. <code>bc</code> starts by processing code from all the files listed on the command line in the order listed. After all files have been processed, <code>bc</code> reads from the standard input. All code is executed as it is read. (If a file contains a command to halt the processor, <code>bc</code> will never read from the standard input.) </p>
-<p> This version of <code>bc</code> contains several extensions beyond traditional <code>bc</code> implementations and the POSIX draft standard. Command line options can cause these extensions to print a warning or to be rejected. This document describes the language accepted by this processor. Extensions will be identified as such.</p>
-<h3>OPTIONS</h3>
-<dl>
-<dt>-h, --help</dt>
-<dd> Print the usage and exit.</dd>
-<dt>-i, --interactive</dt>
-<dd> Force interactive mode.</dd>
-<dt>-l, --mathlib</dt>
-<dd> Define the standard math library.</dd>
-<dt>-w, --warn</dt>
-<dd> Give warnings for extensions to POSIX <code>bc</code>.</dd>
-<dt>-s, --standard</dt>
-<dd> Process exactly the POSIX <code>bc</code> language.</dd>
-<dt>-q, --quiet</dt>
-<dd> Do not print the normal GNU bc welcome.</dd>
-<dt>-v, --version</dt>
-<dd> Print the version number and copyright and quit.</dd></dl>
-<h3>NUMBERS</h3>
-<p> The most basic element in <code>bc</code> is the number. Numbers are arbitrary precision numbers. This precision is both in the integer part and the fractional part. All numbers are represented internally in decimal and all computation is done in decimal. (This version truncates results from divide and multiply operations.) There are two attributes of numbers, the length and the scale. The length is the total number of decimal digits used by <code>bc</code> to represent a number and the scale is the total number of decimal digits after the decimal point. For example: </p>
-<pre>
-<dl><dd> .000001 has a length of 6 and scale of 6.
- 1935.000 has a length of 7 and a scale of 3.
-</dd></dl>
-</pre>
-<h3>VARIABLES</h3>
-<p> Numbers are stored in two types of variables, simple variables and arrays. Both simple variables and array variables are named. Names begin with a letter followed by any number of letters, digits and underscores. All letters must be lower case. (Full alpha-numeric names are an extension. In POSIX <code>bc</code> all names are a single lower case letter.) The type of variable is clear by the context because all array variable names will be followed by brackets ([]). </p>
-<p> There are four special variables, <code>scale, ibase, obase,</code> and <code>last</code>. <code>scale</code> defines how some operations use digits after the decimal point. The default value of <code>scale</code> is 0. <code>ibase</code> and <code>obase</code> define the conversion base for input and output numbers. The default for both input and output is base 10. <code>last</code> (an extension) is a variable that has the value of the last printed number. These will be discussed in further detail where appropriate. All of these variables may have values assigned to them as well as used in expressions.</p>
-<h3>COMMENTS</h3>
-<p> Comments in <code>bc</code> start with the characters <code>/*</code> and end with the characters <code>*/</code>. Comments may start anywhere and appear as a single space in the input. (This causes comments to delimit other input items. For example, a comment can not be found in the middle of a variable name.) Comments include any newlines (end of line) between the start and the end of the comment. </p>
-<p> To support the use of scripts for <code>bc</code>, a single line comment has been added as an extension. A single line comment starts at a <code>#</code> character and continues to the next end of the line. The end of line character is not part of the comment and is processed normally.</p>
-<h3>EXPRESSIONS</h3>
-<p> The numbers are manipulated by expressions and statements. Since the language was designed to be interactive, statements and expressions are executed as soon as possible. There is no &quot;main&quot; program. Instead, code is executed as it is encountered. (Functions, discussed in detail later, are defined when encountered.) </p>
-<p> A simple expression is just a constant. <code>bc</code> converts constants into internal decimal numbers using the current input base, specified by the variable <code>ibase</code>. (There is an exception in functions.) The legal values of <code>ibase</code> are 2 through 36. (Bases greater than 16 are an extension.) Assigning a value outside this range to <code>ibase</code> will result in a value of 2 or 36. Input numbers may contain the characters 0-9 and A-Z. (Note: They must be capitals. Lower case letters are variable names.) Single digit numbers always have the value of the digit regardless of the value of <code>ibase</code>. (i.e. A = 10.) For multi-digit numbers, <code>bc</code> changes all input digits greater or equal to ibase to the value of <code>ibase</code>-1. This makes the number <code>ZZZ</code> always be the largest 3 digit number of the input base. </p>
-<p> Full expressions are similar to many other high level languages. Since there is only one kind of number, there are no rules for mixing types. Instead, there are rules on the scale of expressions. Every expression has a scale. This is derived from the scale of original numbers, the operation performed and in many cases, the value of the variable <code>scale</code>. Legal values of the variable <code>scale</code> are 0 to the maximum number representable by a C integer. </p>
-<p> In the following descriptions of legal expressions, &quot;expr&quot; refers to a complete expression and &quot;var&quot; refers to a simple or an array variable. A simple variable is just a</p>
-<dl>
-<dd> <i>name</i></dd></dl>
-<p> and an array variable is specified as</p>
-<dl>
-<dd> <i>name</i>[<i>expr</i>]</dd></dl>
-<p> Unless specifically mentioned the scale of the result is the maximum scale of the expressions involved.</p>
-<dl>
-<dt>&#8211; expr</dt>
-<dd> The result is the negation of the expression.</dd>
-<dt>++ var</dt>
-<dd> The variable is incremented by one and the new value is the result of the expression.</dd>
-<dt>&#8212; var</dt>
-<dd> The variable is decremented by one and the new value is the result of the expression.</dd>
-<dt>var ++</dt>
-<dd>
-&nbsp;The result of the expression is the value of the variable and then the variable is incremented by one.</dd>
-<dt>var &#8212;</dt>
-<dd> The result of the expression is the value of the variable and then the variable is decremented by one.</dd>
-<dt>expr + expr</dt>
-<dd> The result of the expression is the sum of the two expressions.</dd>
-<dt>expr &#8211; expr</dt>
-<dd> The result of the expression is the difference of the two expressions.</dd>
-<dt>expr * expr</dt>
-<dd> The result of the expression is the product of the two expressions.</dd>
-<dt>expr / expr</dt>
-<dd> The result of the expression is the quotient of the two expressions. The scale of the result is the value of the variable <code>scale</code>.</dd>
-<dt>expr % expr</dt>
-<dd> The result of the expression is the &quot;remainder&quot; and it is computed in the following way. To compute a%b, first a/b is computed to <code>scale</code> digits. That result is used to compute a-(a/b)*b to the scale of the maximum of <code>scale</code>+scale(b) and scale(a). If <code>scale</code> is set to zero and both expressions are integers this expression is the integer remainder function.</dd>
-<dt>expr ^ expr</dt>
-<dd> The result of the expression is the value of the first raised to the second. The second expression must be an integer. (If the second expression is not an integer, a warning is generated and the expression is truncated to get an integer value.) The scale of the result is <code>scale</code> if the exponent is negative. If the exponent is positive the scale of the result is the minimum of the scale of the first expression times the value of the exponent and the maximum of <code>scale</code> and the scale of the first expression. (e.g. scale(a^b) = min(scale(a)*b, max( <code>scale,</code> scale(a))).) It should be noted that expr^0 will always return the value of 1.</dd>
-<dt>( expr )</dt>
-<dd> This alters the standard precedence to force the evaluation of the expression.</dd>
-<dt>var = expr</dt>
-<dd> The variable is assigned the value of the expression.</dd>
-<dt>var &lt;op&gt;= expr</dt>
-<dd> This is equivalent to &quot;var = var &lt;op&gt; expr&quot; with the exception that the &quot;var&quot; part is evaluated only once. This can make a difference if &quot;var&quot; is an array.</dd></dl>
-<p> Relational expressions are a special kind of expression that always evaluate to 0 or 1, 0 if the relation is false and 1 if the relation is true. These may appear in any legal expression. (POSIX bc requires that relational expressions are used only in if, while, and for statements and that only one relational test may be done in them.) The relational operators are</p>
-<dl>
-<dt>expr1 &lt; expr2</dt>
-<dd> The result is 1 if expr1 is strictly less than expr2.</dd>
-<dt>expr1 &lt;= expr2</dt>
-<dd> The result is 1 if expr1 is less than or equal to expr2.</dd>
-<dt>expr1 &gt; expr2</dt>
-<dd> The result is 1 if expr1 is strictly greater than expr2.</dd>
-<dt>expr1 &gt;= expr2</dt>
-<dd> The result is 1 if expr1 is greater than or equal to expr2.</dd>
-<dt>expr1 == expr2</dt>
-<dd> The result is 1 if expr1 is equal to expr2.</dd>
-<dt>expr1 != expr2</dt>
-<dd> The result is 1 if expr1 is not equal to expr2.</dd></dl>
-<p> Boolean operations are also legal. (POSIX <code>bc</code> does NOT have boolean operations). The result of all boolean operations are 0 and 1 (for false and true) as in relational expressions. The boolean operators are:</p>
-<dl>
-<dt>!expr</dt>
-<dd> The result is 1 if expr is 0.</dd>
-<dt>expr &amp;&amp; expr</dt>
-<dd> The result is 1 if both expressions are non-zero.</dd>
-<dt>expr || expr</dt>
-<dd> The result is 1 if either expression is non-zero.</dd></dl>
-<p> The expression precedence is as follows: (lowest to highest) </p>
-<pre><code>
-|| operator, left associative &amp;&amp; operator, left associative !operator, nonassociative
-    Relational operators,
-    left associative
-        Assignment
-        operator,
-    right associative + and - operators, left associative *, / and % operators, left associative ^ operator, right associative
-                                                                                    unary -
-                                                                                    operator,
-    nonassociative++ and -- operators, nonassociative
-</code></pre>
-<p> This precedence was chosen so that POSIX compliant <code>bc</code> programs will run correctly. This will cause the use of the relational and logical operators to have some unusual behavior when used with assignment expressions. Consider the expression:</p>
-<dl>
-<dd> a = 3 &lt; 5</dd></dl>
-<p> Most C programmers would assume this would assign the result of &quot;3 &lt; 5&quot; (the value 1) to the variable &quot;a&quot;. What this does in <code>bc</code> is assign the value 3 to the variable &quot;a&quot; and then compare 3 to 5. It is best to use parenthesis when using relational and logical operators with the assignment operators. </p>
-<p> There are a few more special expressions that are provided in <code>bc</code>. These have to do with user defined functions and standard functions. They all appear as &quot;,<i>name/</i><code>(,</code><i>parameters/</i><code>)</code>&quot;. See the section on functions for user defined functions. The standard functions are:</p>
-<dl>
-<dt>length ( expression )</dt>
-<dd> The value of the length function is the number of significant digits in the expression.</dd>
-<dt>read ( )</dt>
-<dd> The read function (an extension) will read a number from the standard input, regardless of where the function occurs. Beware, this can cause problems with the mixing of data and program in the standard input. The best use for this function is in a previously written program that needs input from the user, but never allows program code to be input from the user. The value of the read function is the number read from the standard input using the current value of the variable <code>ibase</code> for the conversion base.</dd>
-<dt>scale ( expression )</dt>
-<dd> The value of the scale function is the number of digits after the decimal point in the expression.</dd>
-<dt>sqrt ( expression )</dt>
-<dd> The value of the sqrt function is the square root of the expression. If the expression is negative, a run time error is generated.</dd></dl>
-<h3>STATEMENTS</h3>
-<p> Statements (as in most algebraic languages) provide the sequencing of expression evaluation. In <code>bc</code> statements are executed &quot;as soon as possible.&quot; Execution happens when a newline in encountered and there is one or more complete statements. Due to this immediate execution, newlines are very important in <code>bc</code>. In fact, both a semicolon and a newline are used as statement separators. An improperly placed newline will cause a syntax error. Because newlines are statement separators, it is possible to hide a newline by using the backslash character. The sequence &quot;\&lt;nl&gt;&quot;, where &lt;nl&gt; is the newline appears to <code>bc</code> as whitespace instead of a newline. A statement list is a series of statements separated by semicolons and newlines. The following is a list of <code>bc</code> statements and what they do: (Things enclosed in brackets ([]) are optional parts of the statement.)</p>
-<dl>
-<dt>expression</dt>
-<dd> This statement does one of two things. If the expression starts with &quot;&lt;variable&gt; &lt;assignment&gt; &#8230;&quot;, it is considered to be an assignment statement. If the expression is not an assignment statement, the expression is evaluated and printed to the output. After the number is printed, a newline is printed. For example, &quot;a=1&quot; is an assignment statement and &quot;(a=1)&quot; is an expression that has an embedded assignment. All numbers that are printed are printed in the base specified by the variable <code>obase</code>. The legal values for <code> obase</code> are 2 through BC_BASE_MAX. (See the section LIMITS.) For bases 2 through 16, the usual method of writing numbers is used. For bases greater than 16, <code>bc</code> uses a multi-character digit method of printing the numbers where each higher base digit is printed as a base 10 number. The multi-character digits are separated by spaces. Each digit contains the number of characters required to represent the base ten value of &quot;obase-1&quot;. Since numbers are of arbitrary precision, some numbers may not be printable on a single output line. These long numbers will be split across lines using the &quot;\&quot; as the last character on a line. The maximum number of characters printed per line is 70. Due to the interactive nature of <code>bc</code>, printing a number causes the side effect of assigning the printed value to the special variable <code>last</code>. This allows the user to recover the last value printed without having to retype the expression that printed the number. Assigning to <code>last</code> is legal and will overwrite the last printed value with the assigned value. The newly assigned value will remain until the next number is printed or another value is assigned to <code>last</code>. (Some installations may allow the use of a single period (.) which is not part of a number as a short hand notation for for <code>last</code>.)</dd>
-<dt>string</dt>
-<dd> The string is printed to the output. Strings start with a double quote character and contain all characters until the next double quote character. All characters are take literally, including any newline. No newline character is printed after the string.</dd>
-<dt><code>print</code> list</dt>
-<dd> The print statement (an extension) provides another method of output. The &quot;list&quot; is a list of strings and expressions separated by commas. Each string or expression is printed in the order of the list. No terminating newline is printed. Expressions are evaluated and their value is printed and assigned to the variable <code>last</code>. Strings in the print statement are printed to the output and may contain special characters. Special characters start with the backslash character (\). The special characters recognized by <code>bc</code> are &quot;a&quot; (alert or bell), &quot;b&quot; (backspace), &quot;f&quot; (form feed), &quot;n&quot; (newline), &quot;r&quot; (carriage return), &quot;q&quot; (double quote), &quot;t&quot; (tab), and &quot;\&quot; (backslash). Any other character following the backslash will be ignored.</dd>
-<dt>{ statement_list }</dt>
-<dd> This is the compound statement. It allows multiple statements to be grouped together for execution.</dd>
-<dt><code>if</code> ( expression ) statement1 [<code>else</code> statement2]</dt>
-<dd> The if statement evaluates the expression and executes statement1 or statement2 depending on the value of the expression. If the expression is non-zero, statement1 is executed. If statement2 is present and the value of the expression is 0, then statement2 is executed. (The else clause is an extension.)</dd>
-<dt><code>while</code> ( expression ) statement</dt>
-<dd> The while statement will execute the statement while the expression is non-zero. It evaluates the expression before each execution of the statement. Termination of the loop is caused by a zero expression value or the execution of a break statement.</dd>
-<dt><code>for</code> ( [expression1] ; [expression2] ; [expression3] ) statement</dt>
-<dd> The for statement controls repeated execution of the statement. Expression1 is evaluated before the loop. Expression2 is evaluated before each execution of the statement. If it is non-zero, the statement is evaluated. If it is zero, the loop is terminated. After each execution of the statement, expression3 is evaluated before the reevaluation of expression2. If expression1 or expression3 are missing, nothing is evaluated at the point they would be evaluated. If expression2 is missing, it is the same as substituting the value 1 for expression2. (The optional expressions are an extension. POSIX <code>bc</code> requires all three expressions.) The following is equivalent code for the for statement:<br/>
-expression1;<br/>
-while (expression2) {<br/>
-    statement;<br/>
-    expression3;<br/>
-}</dd>
-<dt><code>break</code></dt>
-<dd> This statement causes a forced exit of the most recent enclosing while statement or for statement.</dd>
-<dt><code>continue</code></dt>
-<dd> The continue statement (an extension) causes the most recent enclosing for statement to start the next iteration.</dd>
-<dt><code>halt</code></dt>
-<dd> The halt statement (an extension) is an executed statement that causes the <code>bc</code> processor to quit only when it is executed. For example, &quot;if (0 == 1) halt&quot; will not cause <code>bc</code> to terminate because the halt is not executed.</dd>
-<dt><code>return</code></dt>
-<dd> Return the value 0 from a function. (See the section on functions.)</dd>
-<dt><code>return</code> ( expression )</dt>
-<dd> Return the value of the expression from a function. (See the section on functions.) As an extension, the parenthesis are not required.</dd></dl>
-<h3>PSEUDO STATEMENTS</h3>
-<p> These statements are not statements in the traditional sense. They are not executed statements. Their function is performed at &quot;compile&quot; time.</p>
-<dl>
-<dt><code>limits</code></dt>
-<dd> Print the local limits enforced by the local version of <code>bc</code>. This is an extension.</dd>
-<dt><code>quit</code></dt>
-<dd> When the quit statement is read, the <code>bc</code> processor is terminated, regardless of where the quit statement is found. For example, &quot;if (0 == 1) quit&quot; will cause <code>bc</code> to terminate.</dd>
-<dt><code>warranty</code></dt>
-<dd> Print a longer warranty notice. This is an extension.</dd></dl>
-<h3>FUNCTIONS</h3>
-<p> Functions provide a method of defining a computation that can be executed later. Functions in <code>bc</code> always compute a value and return it to the caller. Function definitions are &quot;dynamic&quot; in the sense that a function is undefined until a definition is encountered in the input. That definition is then used until another definition function for the same name is encountered. The new definition then replaces the older definition. A function is defined as follows: </p>
-<pre>
-<dl><dd><code>define </code><i>name </i><code>( </code><i>parameters </i><code>) { </code><i>newline
-    auto_list   statement_list </i><code>}</code>
-</dd></dl>
-</pre>
-<p> A function call is just an expression of the form &quot;,<i>name/</i><code>(,</code><i>parameters/</i><code>)</code>&quot;. </p>
-<p> Parameters are numbers or arrays (an extension). In the function definition, zero or more parameters are defined by listing their names separated by commas. All parameters are call by value parameters. Arrays are specified in the parameter definition by the notation &quot;,<i>name/</i><code>[]</code>&quot;. In the function call, actual parameters are full expressions for number parameters. The same notation is used for passing arrays as for defining array parameters. The named array is passed by value to the function. Since function definitions are dynamic, parameter numbers and types are checked when a function is called. Any mismatch in number or types of parameters will cause a runtime error. A runtime error will also occur for the call to an undefined function. </p>
-<p> The <i>auto_list</i> is an optional list of variables that are for &quot;local&quot; use. The syntax of the auto list (if present) is &quot;<code>auto </code><i>name</i>, &#8230; ;&quot;. (The semicolon is optional.) Each <i>name</i> is the name of an auto variable. Arrays may be specified by using the same notation as used in parameters. These variables have their values pushed onto a stack at the start of the function. The variables are then initialized to zero and used throughout the execution of the function. At function exit, these variables are popped so that the original value (at the time of the function call) of these variables are restored. The parameters are really auto variables that are initialized to a value provided in the function call. Auto variables are different than traditional local variables because if function A calls function B, B may access function A&#8217;s auto variables by just using the same name, unless function B has called them auto variables. Due to the fact that auto variables and parameters are pushed onto a stack, <code>bc</code> supports recursive functions. </p>
-<p> The function body is a list of <code>bc</code> statements. Again, statements are separated by semicolons or newlines. Return statements cause the termination of a function and the return of a value. There are two versions of the return statement. The first form, &quot;<code>return</code>&quot;, returns the value 0 to the calling expression. The second form, &quot;<code>return ( </code><i>expression </i><code>)</code>&quot;, computes the value of the expression and returns that value to the calling expression. There is an implied &quot;<code>return (0)</code>&quot; at the end of every function. This allows a function to terminate and return 0 without an explicit return statement. </p>
-<p> Functions also change the usage of the variable <code>ibase</code>. All constants in the function body will be converted using the value of <code>ibase</code> at the time of the function call. Changes of <code>ibase</code> will be ignored during the execution of the function except for the standard function <code>read</code>, which will always use the current value of <code>ibase</code> for conversion of numbers. </p>
-<p> Several extensions have been added to functions. First, the format of the definition has been slightly relaxed. The standard requires the opening brace be on the same line as the <code>define</code> keyword and all other parts must be on following lines. This version of <code>bc</code> will allow any number of newlines before and after the opening brace of the function. For example, the following definitions are legal. </p>
-<p>define d(n)<br/>
-{<br/>
-    return (2 * n);<br/>
-}<br/>
-define d(n)<br/>
-{<br/>
-    return (2 * n);<br/>
-}</p>
-<p> Functions may be defined as <code>void</code>. A void function returns no value and thus may not be used in any place that needs a value. A void function does not produce any output when called by itself on an input line. The key word <code>void</code> is placed between the key word <code>define</code> and the function name. For example, consider the following session. </p>
-<p>define py(y)<br/>
-{<br/>
-    print &#8220;&#8212;&gt;&#8221;, y, &#8220;&lt;&#8212;&#8220;, &#8220;
-&#8221;;<br/>
-}<br/>
-define void px(x)<br/>
-{<br/>
-    print &#8220;&#8212;&gt;&#8221;, x, &#8220;&lt;&#8212;&#8220;, &#8220;
-&#8221;;<br/>
-}<br/>
-py(1)&#8212;&gt;1 &lt; &#8212; -0 px(1)&#8212;&gt;1 &lt; &#8212; &#8211;<br/>
- Since <code>py</code> is not a void function, the call of <code>py(1)</code> prints the desired output and then prints a second line that is the value of the function. Since the value of a function that is not given an explicit return statement is zero, the zero is printed. For <code>px(1)</code>, no zero is printed because the function is a void function. </p>
-<p> Also, call by variable for arrays was added. To declare a call by variable array, the declaration of the array parameter in the function definition looks like &quot;,<i>*name/</i><code>[]</code>&quot;. The call to the function remains the same as call by value arrays.</p>
-<h3>MATH LIBRARY</h3>
-<p> If <code>bc</code> is invoked with the <code>-l</code> option, a math library is preloaded and the default scale is set to 20. The math functions will calculate their results to the scale set at the time of their call. The math library defines the following functions:</p>
-<dl>
-<dt>s (,<i>x/</i>)</dt>
-<dd> The sine of x, x is in radians.</dd>
-<dt>c (,<i>x/</i>)</dt>
-<dd> The cosine of x, x is in radians.</dd>
-<dt>a (,<i>x/</i>)</dt>
-<dd> The arctangent of x, arctangent returns radians.</dd>
-<dt>l (,<i>x/</i>)</dt>
-<dd> The natural logarithm of x.</dd>
-<dt>e (,<i>x/</i>)</dt>
-<dd> The exponential function of raising e to the value x.</dd>
-<dt>j (,<i>n,x/</i>)</dt>
-<dd> The Bessel function of integer order n of x.</dd></dl>
-<h3>EXAMPLES</h3>
-<p> In /bin/sh, the following will assign the value of &quot;pi&quot; to the shell variable <code>pi</code>.</p>
-<dl>
-<dd> <tt> pi=$(echo &quot;scale=10; 4*a(1)&quot; | bc -l) </tt></dd></dl>
-<p> The following is the definition of the exponential function used in the math library. This function is written in POSIX <code>bc</code>. </p>
-<p>scale = 20<br/>
-    /* Uses the fact that e^x = (e^(x/2))^2<br/>
-       When x is small enough, we use the series:<br/>
-         e^x = 1 + x + x^2/2! + x^3/3! + &#8230;<br/>
-    */<br/>
-    define<br/>
-    e(x)<br/>
-{<br/>
-    auto a, d, e, f, i, m, v, z<br/>
-                              /* Check the sign of x. */<br/>
-                              if (x &lt; 0){m = 1 x = -x} /* Precondition x. */<br/>
-                              z = scale;<br/>
-    scale = 4 + z + .44 * x;<br/>
-    while (x &gt; 1) {<br/>
-        f += 1;<br/>
-        x /= 2;<br/>
-    }<br/>
-    /* Initialize the variables. */<br/>
-    v = 1 + x<br/>
-                a = x<br/>
-            d = 1 for (i = 2; 1; i++)<br/>
-    {<br/>
-        e = (a *= x) / (d *= i) if (e == 0)<br/>
-        {<br/>
-            if (f &gt; 0)<br/>
-                while (f&#8211;)<br/>
-                    v = v * v;<br/>
-            scale = z if (m) return (1 / v);<br/>
-            return (v / 1);<br/>
-        }<br/>
-        v += e<br/>
-    }<br/>
-}</p>
-<p> The following is code that uses the extended features of <code>bc</code> to implement a simple program for calculating checkbook balances. This program is best kept in a file so that it can be used many times without having to retype it at every use. </p>
-<p>scale = 2 print &#8220;
-Check book program!
-&#8221; print &#8221;  Remember, deposits are negative transactions.
-&#8221; print &#8221;  Exit by a 0 transaction.
-
-&#8221; print &#8220;Initial balance? &#8220;;<br/>
-bal = read()<br/>
-    bal /= 1 print &#8220;
-&#8221; while (1)<br/>
-{<br/>
-    &#8220;current balance = &#8220;;<br/>
-    bal<br/>
-        &#8220;transaction? &#8220;;<br/>
-    trans = read() if (trans == 0) break;<br/>
-    bal -= trans<br/>
-        bal /= 1<br/>
-}<br/>
-quit</p>
-<p> The following is the definition of the recursive factorial function. </p>
-<pre><code>
-define f(x)
-{
-    if (x &lt;= 1)
-        return (1);
-    return (f(x - 1) * x);
+<h2>PROLOG</h2>
+<p>This manual page is part of the POSIX Programmer's Manual. The Linux implementation of this interface may differ (consult the corresponding Linux manual page for details of Linux behavior), or the interface may not be implemented on Linux.</p> <h2>NAME</h2>
+<p>bc — arbitrary-precision arithmetic language</p> <h2>SYNOPSIS</h2>
+<pre><code>bc [-l] [file...]</code></pre><h2>DESCRIPTION</h2>
+<p>The <i>bc</i> utility shall implement an arbitrary precision calculator. It shall take input from any files given, then read from the standard input. If the standard input and standard output to <i>bc</i> are attached to a terminal, the invocation of <i>bc</i> shall be considered to be <i>interactive</i>, causing behavioral constraints described in the following sections.</p> <h2>OPTIONS</h2>
+<p>The <i>bc</i> utility shall conform to the Base Definitions volume of POSIX.1‐2017, <i>Section 12.2</i>, <i>Utility Syntax Guidelines</i>.</p>
+<p>The following option shall be supported:</p>
+<dl> 
+<dt><b>-l</b></dt> 
+<dd>(The letter ell.) Define the math functions and initialize <i>scale</i> to 20, instead of the default zero; see the EXTENDED DESCRIPTION section.</dd>
+</dl> <h2>OPERANDS</h2>
+<p>The following operand shall be supported:</p>
+<dl> 
+<dt><i>file</i></dt> 
+<dd>A pathname of a text file containing <i>bc</i> program statements. After all <i>file</i>s have been read, <i>bc</i> shall read the standard input.</dd>
+</dl> <h2>STDIN</h2>
+<p>See the INPUT FILES section.</p> <h2>INPUT FILES</h2>
+<p>Input files shall be text files containing a sequence of comments, statements, and function definitions that shall be executed as they are read.</p> <h2>ENVIRONMENT VARIABLES</h2>
+<p>The following environment variables shall affect the execution of <i>bc</i>:</p>
+<dl> 
+<dt><i>LANG</i></dt> 
+<dd>Provide a default value for the internationalization variables that are unset or null. (See the Base Definitions volume of POSIX.1‐2017, <i>Section 8.2</i>, <i>Internationalization Variables</i> for the precedence of internationalization variables used to determine the values of locale categories.)</dd> 
+<dt><i>LC_ALL</i></dt> 
+<dd>If set to a non-empty string value, override the values of all the other internationalization variables.</dd> 
+<dt><i>LC_CTYPE</i></dt> 
+<dd>Determine the locale for the interpretation of sequences of bytes of text data as characters (for example, single-byte as opposed to multi-byte characters in arguments and input files).</dd> 
+<dt><i>LC_MESSAGES</i></dt> 
+<dd> <br/> Determine the locale that should be used to affect the format and contents of diagnostic messages written to standard error.</dd> 
+<dt><i>NLSPATH</i></dt> 
+<dd>Determine the location of message catalogs for the processing of <i>LC_MESSAGES</i>.</dd>
+</dl> <h2>ASYNCHRONOUS EVENTS</h2>
+<p>Default.</p> <h2>STDOUT</h2>
+<p>The output of the <i>bc</i> utility shall be controlled by the program read, and consist of zero or more lines containing the value of all executed expressions without assignments. The radix and precision of the output shall be controlled by the values of the <b>obase</b> and <b>scale</b> variables; see the EXTENDED DESCRIPTION section.</p> <h2>STDERR</h2>
+<p>The standard error shall be used only for diagnostic messages.</p> <h2>OUTPUT FILES</h2>
+<p>None.</p> <h2>EXTENDED DESCRIPTION</h2> <h3>Grammar</h3>
+<p>The grammar in this section and the lexical conventions in the following section shall together describe the syntax for <i>bc</i> programs. The general conventions for this style of grammar are described in <i>Section 1.3</i>, <i>Grammar Conventions</i>. A valid program can be represented as the non-terminal symbol <b>program</b> in the grammar. This formal syntax shall take precedence over the text syntax description.</p>
+ <pre>%token    EOF NEWLINE STRING LETTER NUMBER</pre>
+<pre>%token    MUL_OP
+/*        '*', '/', '%'                           */</pre>
+<pre>%token    ASSIGN_OP
+/*        '=', '+=', '-=', '*=', '/=', '%=', '^=' */</pre>
+<pre>%token    REL_OP
+/*        '==', '&lt;=', '&gt;=', '!=', '&lt;', '&gt;'        */</pre>
+<pre>%token    INCR_DECR
+/*        '++', '--'                              */</pre>
+<pre>%token    Define    Break    Quit    Length
+/*        'define', 'break', 'quit', 'length'     */</pre>
+<pre>%token    Return    For    If    While    Sqrt
+/*        'return', 'for', 'if', 'while', 'sqrt'  */</pre>
+<pre>%token    Scale    Ibase    Obase    Auto
+/*        'scale', 'ibase', 'obase', 'auto'       */</pre>
+<pre>%start    program</pre>
+<pre>%%</pre>
+<pre>program              : EOF
+                     | input_item program
+                     ;</pre>
+<pre>input_item           : semicolon_list NEWLINE
+                     | function
+                     ;</pre>
+<pre>semicolon_list       : /* empty */
+                     | statement
+                     | semicolon_list ';' statement
+                     | semicolon_list ';'
+                     ;</pre>
+<pre>statement_list       : /* empty */
+                     | statement
+                     | statement_list NEWLINE
+                     | statement_list NEWLINE statement
+                     | statement_list ';'
+                     | statement_list ';' statement
+                     ;</pre>
+<pre>statement            : expression
+                     | STRING
+                     | Break
+                     | Quit
+                     | Return
+                     | Return '(' return_expression ')'
+                     | For '(' expression ';'
+                           relational_expression ';'
+                           expression ')' statement
+                     | If '(' relational_expression ')' statement
+                     | While '(' relational_expression ')' statement
+                     | '{' statement_list '}'
+                     ;</pre>
+<pre>function             : Define LETTER '(' opt_parameter_list ')'
+                           '{' NEWLINE opt_auto_define_list
+                           statement_list '}'
+                     ;</pre>
+<pre>opt_parameter_list   : /* empty */
+                     | parameter_list
+                     ;</pre>
+<pre>parameter_list       : LETTER
+                     | define_list ',' LETTER
+                     ;</pre>
+<pre>opt_auto_define_list : /* empty */
+                     | Auto define_list NEWLINE
+                     | Auto define_list ';'
+                     ;</pre>
+<pre>define_list          : LETTER
+                     | LETTER '[' ']'
+                     | define_list ',' LETTER
+                     | define_list ',' LETTER '[' ']'
+                     ;</pre>
+<pre>opt_argument_list    : /* empty */
+                     | argument_list
+                     ;</pre>
+<pre>argument_list        : expression
+                     | LETTER '[' ']' ',' argument_list
+                     ;</pre>
+<pre>relational_expression : expression
+                     | expression REL_OP expression
+                     ;</pre>
+<pre>return_expression    : /* empty */
+                     | expression
+                     ;</pre>
+<pre>expression           : named_expression
+                     | NUMBER
+                     | '(' expression ')'
+                     | LETTER '(' opt_argument_list ')'
+                     | '-' expression
+                     | expression '+' expression
+                     | expression '-' expression
+                     | expression MUL_OP expression
+                     | expression '^' expression
+                     | INCR_DECR named_expression
+                     | named_expression INCR_DECR
+                     | named_expression ASSIGN_OP expression
+                     | Length '(' expression ')'
+                     | Sqrt '(' expression ')'
+                     | Scale '(' expression ')'
+                     ;</pre>
+<pre>named_expression     : LETTER
+                     | LETTER '[' expression ']'
+                     | Scale
+                     | Ibase
+                     | Obase
+                     ;</pre> <h3>Lexical Conventions in bc</h3>
+<p>The lexical conventions for <i>bc</i> programs, with respect to the preceding grammar, shall be as follows:</p>
+<dl> 
+<dt> 1.</dt> 
+<dd>Except as noted, <i>bc</i> shall recognize the longest possible token or delimiter beginning at a given point.</dd> 
+<dt> 2.</dt> 
+<dd>A comment shall consist of any characters beginning with the two adjacent characters <b>&quot;/*&quot;</b> and terminated by the next occurrence of the two adjacent characters <b>&quot;*/&quot;</b>. Comments shall have no effect except to delimit lexical tokens.</dd> 
+<dt> 3.</dt> 
+<dd>The &lt;newline&gt; shall be recognized as the token <b>NEWLINE</b>.</dd> 
+<dt> 4.</dt> 
+<dd>The token <b>STRING</b> shall represent a string constant; it shall consist of any characters beginning with the double-quote character (<b>'&quot;'</b>) and terminated by another occurrence of the double-quote character. The value of the string is the sequence of all characters between, but not including, the two double-quote characters. All characters shall be taken literally from the input, and there is no way to specify a string containing a double-quote character. The length of the value of each string shall be limited to {BC_STRING_MAX} bytes.</dd> 
+<dt> 5.</dt> 
+<dd>A &lt;blank&gt; shall have no effect except as an ordinary character if it appears within a <b>STRING</b> token, or to delimit a lexical token other than <b>STRING</b>.</dd> 
+<dt> 6.</dt> 
+<dd>The combination of a &lt;backslash&gt; character immediately followed by a &lt;newline&gt; shall have no effect other than to delimit lexical tokens with the following exceptions:</dd>
+</dl> <dl> 
+<dt> *</dt> 
+<dd>It shall be interpreted as the character sequence <b>&quot;\&lt;newline&gt;&quot;</b> in <b>STRING</b> tokens.</dd> 
+<dt> *</dt> 
+<dd>It shall be ignored as part of a multi-line <b>NUMBER</b> token.</dd>
+</dl> <dl> 
+<dt> 7.</dt> 
+<dd>The token <b>NUMBER</b> shall represent a numeric constant. It shall be recognized by the following grammar:</dd>
+</dl>  <pre>NUMBER  : integer
+        | '.' integer
+        | integer '.'
+        | integer '.' integer
+        ;</pre>
+<pre>integer : digit
+        | integer digit
+        ;</pre>
+<pre>digit   : 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7
+        | 8 | 9 | A | B | C | D | E | F
+        ;</pre> <dl> 
+<dt> 8.</dt> 
+<dd>The value of a <b>NUMBER</b> token shall be interpreted as a numeral in the base specified by the value of the internal register <b>ibase</b> (described below). Each of the <b>digit</b> characters shall have the value from 0 to 15 in the order listed here, and the &lt;period&gt; character shall represent the radix point. The behavior is undefined if digits greater than or equal to the value of <b>ibase</b> appear in the token. However, note the exception for single-digit values being assigned to <b>ibase</b> and <b>obase</b> themselves, in <i>Operations in bc</i>.</dd> 
+<dt> 9.</dt> 
+<dd>The following keywords shall be recognized as tokens: <table> <tr> <td><b>auto break define</b></td> <td><b>ibase if for</b></td> <td><b>length obase quit</b></td> <td><b>return scale sqrt</b></td> <td><b>while</b></td> </tr> </table></dd> 
+<dt>10.</dt> 
+<dd>Any of the following characters occurring anywhere except within a keyword shall be recognized as the token <b>LETTER</b>:</dd>
+</dl>  <pre>a b c d e f g h i j k l m n o p q r s t u v w x y z</pre> <dl> 
+<dt>11.</dt> 
+<dd>The following single-character and two-character sequences shall be recognized as the token <b>ASSIGN_OP</b>:</dd>
+</dl>  <pre>=   +=   -=   *=   /=   %=   ^=</pre> <dl> 
+<dt>12.</dt> 
+<dd>If an <b>'='</b> character, as the beginning of a token, is followed by a <b>'-'</b> character with no intervening delimiter, the behavior is undefined.</dd> 
+<dt>13.</dt> 
+<dd>The following single-characters shall be recognized as the token <b>MUL_OP</b>:</dd>
+</dl>  <pre>*   /   %</pre> <dl> 
+<dt>14.</dt> 
+<dd>The following single-character and two-character sequences shall be recognized as the token <b>REL_OP</b>:</dd>
+</dl>  <pre>==   &lt;=   &gt;=   !=   &lt;   &gt;</pre> <dl> 
+<dt>15.</dt> 
+<dd>The following two-character sequences shall be recognized as the token <b>INCR_DECR</b>:</dd>
+</dl>  <pre>++   --</pre> <dl> 
+<dt>16.</dt> 
+<dd>The following single characters shall be recognized as tokens whose names are the character:</dd>
+</dl>  <pre>&lt;newline&gt;  (  )  ,  +  -  ;  [  ]  ^  {  }</pre> <dl> 
+<dt>17.</dt> 
+<dd>The token <b>EOF</b> is returned when the end of input is reached.</dd>
+</dl> <h3>Operations in bc</h3>
+<p>There are three kinds of identifiers: ordinary identifiers, array identifiers, and function identifiers. All three types consist of single lowercase letters. Array identifiers shall be followed by square brackets (<b>&quot;[]&quot;</b>). An array subscript is required except in an argument or auto list. Arrays are singly dimensioned and can contain up to {BC_DIM_MAX} elements. Indexing shall begin at zero so an array is indexed from 0 to {BC_DIM_MAX}-1. Subscripts shall be truncated to integers. The application shall ensure that function identifiers are followed by parentheses, possibly enclosing arguments. The three types of identifiers do not conflict.</p>
+<p>The following table summarizes the rules for precedence and associativity of all operators. Operators on the same line shall have the same precedence; rows are in order of decreasing precedence.</p>
+<p> <br/> <b>Table: Operators in </b><i>bc</i><b></b> <br/>
+</p>
+<table style="border-style: solid;"> <tr style="border-bottom-style: solid;"> <td style="text-align: center; border-right-style: solid;"><b>Operator</b></td> <td style="text-align: center;"><b>Associativity</b></td> </tr> <tr> <td style="border-right-style: solid;">++, --</td> <td>N/A</td> </tr> <tr> <td style="border-right-style: solid;">unary -</td> <td>N/A</td> </tr> <tr> <td style="border-right-style: solid;">^</td> <td>Right to left</td> </tr> <tr> <td style="border-right-style: solid;">*, /, %</td> <td>Left to right</td> </tr> <tr> <td style="border-right-style: solid;">+, binary -</td> <td>Left to right</td> </tr> <tr> <td style="border-right-style: solid;">=, +=, -=, *=, /=, %=, ^=</td> <td>Right to left</td> </tr> <tr> <td style="border-right-style: solid;">==, &lt;=, &gt;=, !=, &lt;, &gt;</td> <td>None</td> </tr>
+</table>
+<p>Each expression or named expression has a <i>scale</i>, which is the number of decimal digits that shall be maintained as the fractional portion of the expression.</p>
+<p><i>Named expressions</i> are places where values are stored. Named expressions shall be valid on the left side of an assignment. The value of a named expression shall be the value stored in the place named. Simple identifiers and array elements are named expressions; they have an initial value of zero and an initial scale of zero.</p>
+<p>The internal registers <b>scale</b>, <b>ibase</b>, and <b>obase</b> are all named expressions. The scale of an expression consisting of the name of one of these registers shall be zero; values assigned to any of these registers are truncated to integers. The <b>scale</b> register shall contain a global value used in computing the scale of expressions (as described below). The value of the register <b>scale</b> is limited to 0 ≤ <b>scale</b> ≤ {BC_SCALE_MAX} and shall have a default value of zero. The <b>ibase</b> and <b>obase</b> registers are the input and output number radix, respectively. The value of <b>ibase</b> shall be limited to:</p>
+ <pre>2 ≤ ibase ≤ 16</pre> <p>The value of <b>obase</b> shall be limited to:</p>
+ <pre>2 ≤ obase ≤ {BC_BASE_MAX}</pre> <p>When either <b>ibase</b> or <b>obase</b> is assigned a single <b>digit</b> value from the list in <i>Lexical Conventions in bc</i>, the value shall be assumed in hexadecimal. (For example, <b>ibase</b>=A sets to base ten, regardless of the current <b>ibase</b> value.) Otherwise, the behavior is undefined when digits greater than or equal to the value of <b>ibase</b> appear in the input. Both <b>ibase</b> and <b>obase</b> shall have initial values of 10.</p>
+<p>Internal computations shall be conducted as if in decimal, regardless of the input and output bases, to the specified number of decimal digits. When an exact result is not achieved (for example, <b>scale</b>=0; 3.2/1)<b>,</b> the result shall be truncated.</p>
+<p>For all values of <b>obase</b> specified by this volume of POSIX.1‐2017, <i>bc</i> shall output numeric values by performing each of the following steps in order:</p>
+<dl> 
+<dt> 1.</dt> 
+<dd>If the value is less than zero, a &lt;hyphen-minus&gt; (<b>'-'</b>) character shall be output.</dd> 
+<dt> 2.</dt> 
+<dd>One of the following is output, depending on the numerical value:</dd>
+</dl> <dl> 
+<dt> *</dt> 
+<dd>If the absolute value of the numerical value is greater than or equal to one, the integer portion of the value shall be output as a series of digits appropriate to <b>obase</b> (as described below), most significant digit first. The most significant non-zero digit shall be output next, followed by each successively less significant digit.</dd> 
+<dt> *</dt> 
+<dd>If the absolute value of the numerical value is less than one but greater than zero and the scale of the numerical value is greater than zero, it is unspecified whether the character 0 is output.</dd> 
+<dt> *</dt> 
+<dd>If the numerical value is zero, the character 0 shall be output.</dd>
+</dl> <dl> 
+<dt> 3.</dt> 
+<dd>If the scale of the value is greater than zero and the numeric value is not zero, a &lt;period&gt; character shall be output, followed by a series of digits appropriate to <b>obase</b> (as described below) representing the most significant portion of the fractional part of the value. If <i>s</i> represents the scale of the value being output, the number of digits output shall be <i>s</i> if <b>obase</b> is 10, less than or equal to <i>s</i> if <b>obase</b> is greater than 10, or greater than or equal to <i>s</i> if <b>obase</b> is less than 10. For <b>obase</b> values other than 10, this should be the number of digits needed to represent a precision of 10<i>s</i>.</dd>
+</dl>
+<p>For <b>obase</b> values from 2 to 16, valid digits are the first <b>obase</b> of the single characters:</p>
+ <pre>0  1  2  3  4  5  6  7  8  9  A  B  C  D  E  F</pre> <p>which represent the values zero to 15, inclusive, respectively.</p>
+<p>For bases greater than 16, each digit shall be written as a separate multi-digit decimal number. Each digit except the most significant fractional digit shall be preceded by a single &lt;space&gt;. For bases from 17 to 100, <i>bc</i> shall write two-digit decimal numbers; for bases from 101 to 1000, three-digit decimal strings, and so on. For example, the decimal number 1024 in base 25 would be written as:</p>
+ <pre> 01 15 24</pre> <p>and in base 125, as:</p>
+ <pre> 008 024</pre> <p>Very large numbers shall be split across lines with 70 characters per line in the POSIX locale; other locales may split at different character boundaries. Lines that are continued shall end with a &lt;backslash&gt;.</p>
+<p>A function call shall consist of a function name followed by parentheses containing a &lt;comma&gt;-separated list of expressions, which are the function arguments. A whole array passed as an argument shall be specified by the array name followed by empty square brackets. All function arguments shall be passed by value. As a result, changes made to the formal parameters shall have no effect on the actual arguments. If the function terminates by executing a <b>return</b> statement, the value of the function shall be the value of the expression in the parentheses of the <b>return</b> statement or shall be zero if no expression is provided or if there is no <b>return</b> statement.</p>
+<p>The result of <b>sqrt</b>(<i>expression</i>) shall be the square root of the expression. The result shall be truncated in the least significant decimal place. The scale of the result shall be the scale of the expression or the value of <b>scale</b>, whichever is larger.</p>
+<p>The result of <b>length</b>(<i>expression</i>) shall be the total number of significant decimal digits in the expression. The scale of the result shall be zero.</p>
+<p>The result of <b>scale</b>(<i>expression</i>) shall be the scale of the expression. The scale of the result shall be zero.</p>
+<p>A numeric constant shall be an expression. The scale shall be the number of digits that follow the radix point in the input representing the constant, or zero if no radix point appears.</p>
+<p>The sequence ( <i>expression</i> ) shall be an expression with the same value and scale as <i>expression</i>. The parentheses can be used to alter the normal precedence.</p>
+<p>The semantics of the unary and binary operators are as follows:</p>
+<dl> 
+<dt>-<i>expression</i></dt> 
+<dd> <br/> The result shall be the negative of the <i>expression</i>. The scale of the result shall be the scale of <i>expression</i>.</dd>
+</dl>
+<p>The unary increment and decrement operators shall not modify the scale of the named expression upon which they operate. The scale of the result shall be the scale of that named expression.</p>
+<dl> 
+<dt>++<i>named-expression</i></dt> 
+<dd> <br/> The named expression shall be incremented by one. The result shall be the value of the named expression after incrementing.</dd> 
+<dt>--<i>named-expression</i></dt> 
+<dd> <br/> The named expression shall be decremented by one. The result shall be the value of the named expression after decrementing.</dd> 
+<dt><i>named-expression</i>++</dt> 
+<dd> <br/> The named expression shall be incremented by one. The result shall be the value of the named expression before incrementing.</dd> 
+<dt><i>named-expression</i>--</dt> 
+<dd> <br/> The named expression shall be decremented by one. The result shall be the value of the named expression before decrementing.</dd>
+</dl>
+<p>The exponentiation operator, &lt;circumflex&gt; (<b>'^'</b>), shall bind right to left.</p>
+<dl> 
+<dt><i>expression</i>^<i>expression</i></dt> 
+<dd> <br/> The result shall be the first <i>expression</i> raised to the power of the second <i>expression</i>. If the second expression is not an integer, the behavior is undefined. If <i>a</i> is the scale of the left expression and <i>b</i> is the absolute value of the right expression, the scale of the result shall be:</dd>
+</dl>  <pre>if b &gt;= 0 min(a * b, max(scale, a)) if b &lt; 0 scale</pre> <p>The multiplicative operators (<b>'*'</b>, <b>'/'</b>, <b>'%'</b>) shall bind left to right.</p>
+<dl> 
+<dt><i>expression</i>*<i>expression</i></dt> 
+<dd> <br/> The result shall be the product of the two expressions. If <i>a</i> and <i>b</i> are the scales of the two expressions, then the scale of the result shall be:</dd>
+</dl>  <pre>min(a+b,max(scale,a,b))</pre> <dl> 
+<dt><i>expression</i>/<i>expression</i></dt> 
+<dd> <br/> The result shall be the quotient of the two expressions. The scale of the result shall be the value of <b>scale</b>.</dd> 
+<dt><i>expression</i>%<i>expression</i></dt> 
+<dd> <br/> For expressions <i>a</i> and <i>b</i>, <i>a</i>%<i>b</i> shall be evaluated equivalent to the steps:</dd>
+</dl> <dl> 
+<dt> 1.</dt> 
+<dd>Compute <i>a</i>/<i>b</i> to current scale.</dd> 
+<dt> 2.</dt> 
+<dd>Use the result to compute:</dd>
+</dl>  <pre>a - (a / b) * b</pre> <p>to scale:</p>
+ <pre>max(scale + scale(b), scale(a))</pre> <p>The scale of the result shall be:</p>
+ <pre>max(scale + scale(b), scale(a))</pre> <p>When <b>scale</b> is zero, the <b>'%'</b> operator is the mathematical remainder operator.</p> <p>The additive operators (<b>'+'</b>, <b>'-'</b>) shall bind left to right.</p>
+<dl> 
+<dt><i>expression</i>+<i>expression</i></dt> 
+<dd> <br/> The result shall be the sum of the two expressions. The scale of the result shall be the maximum of the scales of the expressions.</dd> 
+<dt><i>expression</i>-<i>expression</i></dt> 
+<dd> <br/> The result shall be the difference of the two expressions. The scale of the result shall be the maximum of the scales of the expressions.</dd>
+</dl>
+<p>The assignment operators (<b>'='</b>, <b>&quot;+=&quot;</b>, <b>&quot;-=&quot;</b>, <b>&quot;*=&quot;</b>, <b>&quot;/=&quot;</b>, <b>&quot;%=&quot;</b>, <b>&quot;^=&quot;</b>) shall bind right to left.</p>
+<dl> 
+<dt><i>named-expression</i>=<i>expression</i></dt> 
+<dd> <br/> This expression shall result in assigning the value of the expression on the right to the named expression on the left. The scale of both the named expression and the result shall be the scale of <i>expression</i>.</dd>
+</dl>
+<p>The compound assignment forms:</p>
+ <pre><i>named-expression</i> &lt;<i>operator</i>&gt;= <i>expression</i></pre> <p>shall be equivalent to:</p>
+ <pre><i>named-expression</i>=<i>named-expression</i> &lt;<i>operator</i>&gt; <i>expression</i></pre> <p>except that the <i>named-expression</i> shall be evaluated only once.</p>
+<p>Unlike all other operators, the relational operators (<b>'&lt;'</b>, <b>'&gt;'</b>, <b>&quot;&lt;=&quot;</b>, <b>&quot;&gt;=&quot;</b>, <b>&quot;==&quot;</b>, <b>&quot;!=&quot;</b>) shall be only valid as the object of an <b>if</b>, <b>while</b>, or inside a <b>for</b> statement.</p>
+<dl> 
+<dt><i>expression1</i>&lt;<i>expression2</i></dt> 
+<dd> <br/> The relation shall be true if the value of <i>expression1</i> is strictly less than the value of <i>expression2</i>.</dd> 
+<dt><i>expression1</i>&gt;<i>expression2</i></dt> 
+<dd> <br/> The relation shall be true if the value of <i>expression1</i> is strictly greater than the value of <i>expression2</i>.</dd> 
+<dt><i>expression1</i>&lt;=<i>expression2</i></dt> 
+<dd> <br/> The relation shall be true if the value of <i>expression1</i> is less than or equal to the value of <i>expression2</i>.</dd> 
+<dt><i>expression1</i>&gt;=<i>expression2</i></dt> 
+<dd> <br/> The relation shall be true if the value of <i>expression1</i> is greater than or equal to the value of <i>expression2</i>.</dd> 
+<dt><i>expression1</i>==<i>expression2</i></dt> 
+<dd> <br/> The relation shall be true if the values of <i>expression1</i> and <i>expression2</i> are equal.</dd> 
+<dt><i>expression1</i>!=<i>expression2</i></dt> 
+<dd> <br/> The relation shall be true if the values of <i>expression1</i> and <i>expression2</i> are unequal.</dd>
+</dl>
+<p>There are only two storage classes in <i>bc</i>: global and automatic (local). Only identifiers that are local to a function need be declared with the <b>auto</b> command. The arguments to a function shall be local to the function. All other identifiers are assumed to be global and available to all functions. All identifiers, global and local, have initial values of zero. Identifiers declared as auto shall be allocated on entry to the function and released on returning from the function. They therefore do not retain values between function calls. Auto arrays shall be specified by the array name followed by empty square brackets. On entry to a function, the old values of the names that appear as parameters and as automatic variables shall be pushed onto a stack. Until the function returns, reference to these names shall refer only to the new values.</p>
+<p>References to any of these names from other functions that are called from this function also refer to the new value until one of those functions uses the same name for a local variable.</p>
+<p>When a statement is an expression, unless the main operator is an assignment, execution of the statement shall write the value of the expression followed by a &lt;newline&gt;.</p>
+<p>When a statement is a string, execution of the statement shall write the value of the string.</p>
+<p>Statements separated by &lt;semicolon&gt; or &lt;newline&gt; characters shall be executed sequentially. In an interactive invocation of <i>bc</i>, each time a &lt;newline&gt; is read that satisfies the grammatical production:</p>
+ <pre>input_item : semicolon_list NEWLINE</pre> <p>the sequential list of statements making up the <b>semicolon_list</b> shall be executed immediately and any output produced by that execution shall be written without any delay due to buffering.</p>
+<p>In an <b>if</b> statement (<b>if</b>(<i>relation</i>) <i>statement</i>), the <i>statement</i> shall be executed if the relation is true.</p>
+<p>The <b>while</b> statement (<b>while</b>(<i>relation</i>) <i>statement</i>) implements a loop in which the <i>relation</i> is tested; each time the <i>relation</i> is true, the <i>statement</i> shall be executed and the <i>relation</i> retested. When the <i>relation</i> is false, execution shall resume after <i>statement</i>.</p>
+<p>A <b>for</b> statement(<b>for</b>(<i>expression</i>; <i>relation</i>; <i>expression</i>) <i>statement</i>) shall be the same as:</p>
+ <pre><i>first-expression</i>
+while (<i>relation</i>) {
+    <i>statement</i>
+    <i>last-expression</i>
+}</pre> <p>The application shall ensure that all three expressions are present.</p>
+<p>The <b>break</b> statement shall cause termination of a <b>for</b> or <b>while</b> statement.</p>
+<p>The <b>auto</b> statement (<b>auto</b> <i>identifier</i> <b>[</b>,<i>identifier</i><b>]</b> ...) shall cause the values of the identifiers to be pushed down. The identifiers can be ordinary identifiers or array identifiers. Array identifiers shall be specified by following the array name by empty square brackets. The application shall ensure that the <b>auto</b> statement is the first statement in a function definition.</p>
+<p>A <b>define</b> statement:</p>
+ <pre>define <i>LETTER</i> ( <i>opt_parameter_list</i> ) {
+    <i>opt_auto_define_list</i>
+    <i>statement_list</i>
+}</pre> <p>defines a function named <b>LETTER</b>. If a function named <b>LETTER</b> was previously defined, the <b>define</b> statement shall replace the previous definition. The expression:</p>
+ <pre>LETTER ( <i>opt_argument_list</i> )</pre> <p>shall invoke the function named <b>LETTER</b>. The behavior is undefined if the number of arguments in the invocation does not match the number of parameters in the definition. Functions shall be defined before they are invoked. A function shall be considered to be defined within its own body, so recursive calls are valid. The values of numeric constants within a function shall be interpreted in the base specified by the value of the <b>ibase</b> register when the function is invoked.</p>
+<p>The <b>return</b> statements (<b>return</b> and <b>return</b>(<i>expression</i>)) shall cause termination of a function, popping of its auto variables, and specification of the result of the function. The first form shall be equivalent to <b>return</b>(0). The value and scale of the result returned by the function shall be the value and scale of the expression returned.</p>
+<p>The <b>quit</b> statement (<b>quit</b>) shall stop execution of a <i>bc</i> program at the point where the statement occurs in the input, even if it occurs in a function definition, or in an <b>if</b>, <b>for</b>, or <b>while</b> statement.</p>
+<p>The following functions shall be defined when the <b>-l</b> option is specified:</p>
+<dl> 
+<dt><b>s</b>( <i>expression</i> )</dt> 
+<dd> <br/> Sine of argument in radians.</dd> 
+<dt><b>c</b>( <i>expression</i> )</dt> 
+<dd> <br/> Cosine of argument in radians.</dd> 
+<dt><b>a</b>( <i>expression</i> )</dt> 
+<dd> <br/> Arctangent of argument.</dd> 
+<dt><b>l</b>( <i>expression</i> )</dt> 
+<dd> <br/> Natural logarithm of argument.</dd> 
+<dt><b>e</b>( <i>expression</i> )</dt> 
+<dd> <br/> Exponential function of argument.</dd> 
+<dt><b>j</b>( <i>expression1</i>, <i>expression2</i> )</dt> 
+<dd> <br/> Bessel function of <i>expression2</i> of the first kind of integer order <i>expression1</i>.</dd>
+</dl>
+<p>The scale of the result returned by these functions shall be the value of the <b>scale</b> register at the time the function is invoked. The value of the <b>scale</b> register after these functions have completed their execution shall be the same value it had upon invocation. The behavior is undefined if any of these functions is invoked with an argument outside the domain of the mathematical function.</p> <h2>EXIT STATUS</h2>
+<p>The following exit values shall be returned:</p>
+<dl> 
+<dt>0</dt> 
+<dd>All input files were processed successfully.</dd> 
+<dt><i>unspecified</i></dt> 
+<dd>An error occurred.</dd>
+</dl> <h2>CONSEQUENCES OF ERRORS</h2>
+<p>If any <i>file</i> operand is specified and the named file cannot be accessed, <i>bc</i> shall write a diagnostic message to standard error and terminate without any further action.</p>
+<p>In an interactive invocation of <i>bc</i>, the utility should print an error message and recover following any error in the input. In a non-interactive invocation of <i>bc</i>, invalid input causes undefined behavior.</p>
+<p><i>The following sections are informative.</i></p> <h2>APPLICATION USAGE</h2>
+<p>Automatic variables in <i>bc</i> do not work in exactly the same way as in either C or PL/1.</p>
+<p>For historical reasons, the exit status from <i>bc</i> cannot be relied upon to indicate that an error has occurred. Returning zero after an error is possible. Therefore, <i>bc</i> should be used primarily by interactive users (who can react to error messages) or by application programs that can somehow validate the answers returned as not including error messages.</p>
+<p>The <i>bc</i> utility always uses the &lt;period&gt; (<b>'.'</b>) character to represent a radix point, regardless of any decimal-point character specified as part of the current locale. In languages like C or <i>awk</i>, the &lt;period&gt; character is used in program source, so it can be portable and unambiguous, while the locale-specific character is used in input and output. Because there is no distinction between source and input in <i>bc</i>, this arrangement would not be possible. Using the locale-specific character in <i>bc</i>'s input would introduce ambiguities into the language; consider the following example in a locale with a &lt;comma&gt; as the decimal-point character:</p>
+ <pre>define f(a,b) {
+    ...
 }
-</code></pre>
-<h3>READLINE AND LIBEDIT OPTIONS</h3>
-<p> GNU <code>bc</code> can be compiled (via a configure option) to use the GNU <code>readline</code> input editor library or the BSD <code>libedit</code> library. This allows the user to do editing of lines before sending them to <code>bc</code>. It also allows for a history of previous lines typed. When this option is selected, <code>bc</code> has one more special variable. This special variable, <code>history</code> is the number of lines of history retained. For <code>readline</code>, a value of -1 means that an unlimited number of history lines are retained. Setting the value of <code>history</code> to a positive number restricts the number of history lines to the number given. The value of 0 disables the history feature. The default value is 100. For more information, read the user manuals for the GNU <code>readline</code>, <code>history</code> and BSD <code>libedit</code> libraries. One can not enable both <code>readline</code> and <code>libedit</code> at the same time.</p>
-<h3>DIFFERENCES</h3>
-<p> This version of <code>bc</code> was implemented from the POSIX P1003.2/D11 draft and contains several differences and extensions relative to the draft and traditional implementations. It is not implemented in the traditional way using <i><a href="/docs/linux/man/1-dc/">dc</a>(1).</i> This version is a single process which parses and runs a byte code translation of the program. There is an &quot;undocumented&quot; option (-c) that causes the program to output the byte code to the standard output instead of running it. It was mainly used for debugging the parser and preparing the math library. </p>
-<p> A major source of differences is extensions, where a feature is extended to add more functionality and additions, where new features are added. The following is the list of differences and extensions.</p>
-<dl>
-<dt>LANG environment</dt>
-<dd> This version does not conform to the POSIX standard in the processing of the LANG environment variable and all environment variables starting with LC_.</dd>
-<dt>names</dt>
-<dd> Traditional and POSIX <code>bc</code> have single letter names for functions, variables and arrays. They have been extended to be multi-character names that start with a letter and may contain letters, numbers and the underscore character.</dd>
-<dt>Strings</dt>
-<dd> Strings are not allowed to contain NUL characters. POSIX says all characters must be included in strings.</dd>
-<dt>last</dt>
-<dd> POSIX <code>bc</code> does not have a <code>last</code> variable. Some implementations of <code>bc</code> use the period (.) in a similar way.</dd>
-<dt>comparisons</dt>
-<dd> POSIX <code>bc</code> allows comparisons only in the if statement, the while statement, and the second expression of the for statement. Also, only one relational operation is allowed in each of those statements.</dd>
-<dt>if statement, else clause</dt>
-<dd> POSIX <code>bc</code> does not have an else clause.</dd>
-<dt>for statement</dt>
-<dd> POSIX <code>bc</code> requires all expressions to be present in the for statement.</dd>
-<dt>&amp;&amp;, ||, !</dt>
-<dd> POSIX <code>bc</code> does not have the logical operators.</dd>
-<dt>read function</dt>
-<dd> POSIX <code>bc</code> does not have a read function.</dd>
-<dt>print statement</dt>
-<dd> POSIX <code>bc</code> does not have a print statement.</dd>
-<dt>continue statement</dt>
-<dd> POSIX <code>bc</code> does not have a continue statement.</dd>
-<dt>return statement</dt>
-<dd> POSIX <code>bc</code> requires parentheses around the return expression.</dd>
-<dt>array parameters</dt>
-<dd> POSIX <code>bc</code> does not (currently) support array parameters in full. The POSIX grammar allows for arrays in function definitions, but does not provide a method to specify an array as an actual parameter. (This is most likely an oversight in the grammar.) Traditional implementations of <code>bc</code> have only call by value array parameters.</dd>
-<dt>function format</dt>
-<dd> POSIX <code>bc</code> requires the opening brace on the same line as the <code>define</code> key word and the <code>auto</code> statement on the next line.</dd>
-<dt>=+, =-, =*, =/, =%, =^</dt>
-<dd> POSIX <code>bc</code> does not require these &quot;old style&quot; assignment operators to be defined. This version may allow these &quot;old style&quot; assignments. Use the limits statement to see if the installed version supports them. If it does support the &quot;old style&quot; assignment operators, the statement &quot;a =- 1&quot; will decrement <code>a</code> by 1 instead of setting <code>a</code> to the value -1.</dd>
-<dt>spaces in numbers</dt>
-<dd> Other implementations of <code>bc</code> allow spaces in numbers. For example, &quot;x=1 3&quot; would assign the value 13 to the variable x. The same statement would cause a syntax error in this version of <code>bc</code>.</dd>
-<dt>errors and execution</dt>
-<dd> This implementation varies from other implementations in terms of what code will be executed when syntax and other errors are found in the program. If a syntax error is found in a function definition, error recovery tries to find the beginning of a statement and continue to parse the function. Once a syntax error is found in the function, the function will not be callable and becomes undefined. Syntax errors in the interactive execution code will invalidate the current execution block. The execution block is terminated by an end of line that appears after a complete sequence of statements. For example, </dd>
-<pre>
-<dl><dd>a = 1
-b = 2
-</dd></dl>
-</pre>
-<p> has two execution blocks and </p>
-<pre>
-<dl><dd>{ a = 1
-  b = 2 }
-</dd></dl>
-</pre>
-<p> has one execution block. Any runtime error will terminate the execution of the current execution block. A runtime warning will not terminate the current execution block.</p>
-<dt>Interrupts</dt>
-<dd> During an interactive session, the SIGINT signal (usually generated by the control-C character from the terminal) will cause execution of the current execution block to be interrupted. It will display a &quot;runtime&quot; error indicating which function was interrupted. After all runtime structures have been cleaned up, a message will be printed to notify the user that <code>bc</code> is ready for more input. All previously defined functions remain defined and the value of all non-auto variables are the value at the point of interruption. All auto variables and function parameters are removed during the clean up process. During a non-interactive session, the SIGINT signal will terminate the entire run of <code>bc</code>.</dd></dl>
-<h3>LIMITS</h3>
-<p> The following are the limits currently in place for this <code>bc</code> processor. Some of them may have been changed by an installation. Use the limits statement to see the actual values.</p>
-<dl>
-<dt>BC_BASE_MAX</dt>
-<dd> The maximum output base is currently set at 999. The maximum input base is 16.</dd>
-<dt>BC_DIM_MAX</dt>
-<dd> This is currently an arbitrary limit of 65535 as distributed. Your installation may be different.</dd>
-<dt>BC_SCALE_MAX</dt>
-<dd> The number of digits after the decimal point is limited to INT_MAX digits. Also, the number of digits before the decimal point is limited to INT_MAX digits.</dd>
-<dt>BC_STRING_MAX</dt>
-<dd> The limit on the number of characters in a string is INT_MAX characters.</dd>
-<dt>exponent</dt>
-<dd> The value of the exponent in the raise operation (^) is limited to LONG_MAX.</dd>
-<dt>variable names</dt>
-<dd> The current limit on the number of unique names is 32767 for each of simple variables, arrays and functions.</dd></dl>
-<h2>ENVIRONMENT VARIABLES</h2>
-<p> The following environment variables are processed by <code>bc</code>:</p>
-<dl>
-<dt>POSIXLY_CORRECT</dt>
-<dd> This is the same as the <code>-s</code> option.</dd>
-<dt>BC_ENV_ARGS</dt>
-<dd> This is another mechanism to get arguments to <code>bc</code>. The format is the same as the command line arguments. These arguments are processed first, so any files listed in the environment arguments are processed before any command line argument files. This allows the user to set up &quot;standard&quot; options and files to be processed at every invocation of <code>bc</code>. The files in the environment variables would typically contain function definitions for functions the user wants defined every time <code>bc</code> is run.</dd>
-<dt>BC_LINE_LENGTH</dt>
-<dd> This should be an integer specifying the number of characters in an output line for numbers. This includes the backslash and newline characters for long numbers. As an extension, the value of zero disables the multi-line feature. Any other value of this variable that is less than 3 sets the line length to 70.</dd></dl>
-<h2>DIAGNOSTICS</h2>
-<p> If any file on the command line can not be opened, <code>bc</code> will report that the file is unavailable and terminate. Also, there are compile and run time diagnostics that should be self-explanatory.</p>
-<h2>BUGS</h2>
-<p> Error recovery is not very good yet. </p>
-<p> Email bug reports to <code>bug-bc [at] gnu.org</code>. Be sure to include the word &#8220;bc&#8221; somewhere in the &#8220;Subject:&#8221; field.</p>
-<h2>AUTHOR</h2>
-<pre>
-Philip A. Nelson
-philnelson [at] acm.org
-</pre>
-<h2>ACKNOWLEDGEMENTS</h2>
-<p> The author would like to thank Steve Sommars (Steve.Sommars [at] att.com) for his extensive help in testing the implementation. Many great suggestions were given. This is a much better product due to his involvement. </p>
+...</pre>
+<pre>f(1,2,3)</pre> <p>Because of such ambiguities, the &lt;period&gt; character is used in input. Having input follow different conventions from output would be confusing in either pipeline usage or interactive usage, so the &lt;period&gt; is also used in output.</p> <h2>EXAMPLES</h2>
+<p>In the shell, the following assigns an approximation of the first ten digits of <b>'π'</b> to the variable <i>x</i>:</p>
+ <pre>x=$(printf &quot;%s\n&quot; 'scale = 10; 104348/33215' | bc)</pre> <p>The following <i>bc</i> program prints the same approximation of <b>'π'</b>, with a label, to standard output:</p>
+ <pre>scale = 10
+&quot;pi equals &quot;
+104348 / 33215</pre> <p>The following defines a function to compute an approximate value of the exponential function (note that such a function is predefined if the <b>-l</b> option is specified):</p>
+ <pre>scale = 20
+define e(x){
+    auto a, b, c, i, s
+    a = 1
+    b = 1
+    s = 1
+    for (i = 1; 1 == 1; i++){
+        a = a*x
+        b = b*i
+        c = a/b
+        if (c == 0) {
+             return(s)
+        }
+        s = s+c
+    }
+}</pre> <p>The following prints approximate values of the exponential function of the first ten integers:</p>
+ <pre>for (i = 1; i &lt;= 10; ++i) {
+    e(i)
+}</pre> <h2>RATIONALE</h2>
+<p>The <i>bc</i> utility is implemented historically as a front-end processor for <i>dc</i>; <i>dc</i> was not selected to be part of this volume of POSIX.1‐2017 because <i>bc</i> was thought to have a more intuitive programmatic interface. Current implementations that implement <i>bc</i> using <i>dc</i> are expected to be compliant.</p>
+<p>The exit status for error conditions has been left unspecified for several reasons:</p>
+<dl> 
+<dt> *</dt> 
+<dd>The <i>bc</i> utility is used in both interactive and non-interactive situations. Different exit codes may be appropriate for the two uses.</dd> 
+<dt> *</dt> 
+<dd>It is unclear when a non-zero exit should be given; divide-by-zero, undefined functions, and syntax errors are all possibilities.</dd> 
+<dt> *</dt> 
+<dd>It is not clear what utility the exit status has.</dd> 
+<dt> *</dt> 
+<dd>In the 4.3 BSD, System V, and Ninth Edition implementations, <i>bc</i> works in conjunction with <i>dc</i>. The <i>dc</i> utility is the parent, <i>bc</i> is the child. This was done to cleanly terminate <i>bc</i> if <i>dc</i> aborted.</dd>
+</dl>
+<p>The decision to have <i>bc</i> exit upon encountering an inaccessible input file is based on the belief that <i>bc</i> <i>file1</i> <i>file2</i> is used most often when at least <i>file1</i> contains data/function declarations/initializations. Having <i>bc</i> continue with prerequisite files missing is probably not useful. There is no implication in the CONSEQUENCES OF ERRORS section that <i>bc</i> must check all its files for accessibility before opening any of them.</p>
+<p>There was considerable debate on the appropriateness of the language accepted by <i>bc</i>. Several reviewers preferred to see either a pure subset of the C language or some changes to make the language more compatible with C. While the <i>bc</i> language has some obvious similarities to C, it has never claimed to be compatible with any version of C. An interpreter for a subset of C might be a very worthwhile utility, and it could potentially make <i>bc</i> obsolete. However, no such utility is known in historical practice, and it was not within the scope of this volume of POSIX.1‐2017 to define such a language and utility. If and when they are defined, it may be appropriate to include them in a future version of this standard. This left the following alternatives:</p>
+<dl> 
+<dt> 1.</dt> 
+<dd>Exclude any calculator language from this volume of POSIX.1‐2017.</dd>
+</dl> <p>The consensus of the standard developers was that a simple programmatic calculator language is very useful for both applications and interactive users. The only arguments for excluding any calculator were that it would become obsolete if and when a C-compatible one emerged, or that the absence would encourage the development of such a C-compatible one. These arguments did not sufficiently address the needs of current application developers.</p> <dl> 
+<dt> 2.</dt> 
+<dd>Standardize the historical <i>dc</i>, possibly with minor modifications.</dd>
+</dl> <p>The consensus of the standard developers was that <i>dc</i> is a fundamentally less usable language and that that would be far too severe a penalty for avoiding the issue of being similar to but incompatible with C.</p> <dl> 
+<dt> 3.</dt> 
+<dd>Standardize the historical <i>bc</i>, possibly with minor modifications.</dd>
+</dl> <p>This was the approach taken. Most of the proponents of changing the language would not have been satisfied until most or all of the incompatibilities with C were resolved. Since most of the changes considered most desirable would break historical applications and require significant modification to historical implementations, almost no modifications were made. The one significant modification that was made was the replacement of the historical <i>bc</i> assignment operators <b>&quot;=+&quot;</b>, and so on, with the more modern <b>&quot;+=&quot;</b>, and so on. The older versions are considered to be fundamentally flawed because of the lexical ambiguity in uses like <i>a</i>=-1.</p>
+<p>In order to permit implementations to deal with backwards-compatibility as they see fit, the behavior of this one ambiguous construct was made undefined. (At least three implementations have been known to support this change already, so the degree of change involved should not be great.)</p> <p>The <b>'%'</b> operator is the mathematical remainder operator when <b>scale</b> is zero. The behavior of this operator for other values of <b>scale</b> is from historical implementations of <i>bc</i>, and has been maintained for the sake of historical applications despite its non-intuitive nature.</p>
+<p>Historical implementations permit setting <b>ibase</b> and <b>obase</b> to a broader range of values. This includes values less than 2, which were not seen as sufficiently useful to standardize. These implementations do not interpret input properly for values of <b>ibase</b> that are greater than 16. This is because numeric constants are recognized syntactically, rather than lexically, as described in this volume of POSIX.1‐2017. They are built from lexical tokens of single hexadecimal digits and &lt;period&gt; characters. Since &lt;blank&gt; characters between tokens are not visible at the syntactic level, it is not possible to recognize the multi-digit ``digits'' used in the higher bases properly. The ability to recognize input in these bases was not considered useful enough to require modifying these implementations. Note that the recognition of numeric constants at the syntactic level is not a problem with conformance to this volume of POSIX.1‐2017, as it does not impact the behavior of conforming applications (and correct <i>bc</i> programs). Historical implementations also accept input with all of the digits <b>'0'</b>-<b>'9'</b> and <b>'A'</b>-<b>'F'</b> regardless of the value of <b>ibase</b>; since digits with value greater than or equal to <b>ibase</b> are not really appropriate, the behavior when they appear is undefined, except for the common case of:</p>
+ <pre>ibase=8;
+    /* Process in octal base. */
+...
+ibase=A
+    /* Restore decimal base. */</pre> <p>In some historical implementations, if the expression to be written is an uninitialized array element, a leading &lt;space&gt; and/or up to four leading 0 characters may be output before the character zero. This behavior is considered a bug; it is unlikely that any currently conforming application relies on:</p>
+ <pre>echo 'b[3]' | bc</pre> <p>returning 00000 rather than 0.</p>
+<p>Exact calculation of the number of fractional digits to output for a given value in a base other than 10 can be computationally expensive. Historical implementations use a faster approximation, and this is permitted. Note that the requirements apply only to values of <b>obase</b> that this volume of POSIX.1‐2017 requires implementations to support (in particular, not to 1, 0, or negative bases, if an implementation supports them as an extension).</p>
+<p>Historical implementations of <i>bc</i> did not allow array parameters to be passed as the last parameter to a function. New implementations are encouraged to remove this restriction even though it is not required by the grammar.</p> <h2>FUTURE DIRECTIONS</h2>
+<p>None.</p> <h2>SEE ALSO</h2>
+<p><i>Section 1.3</i>, <i>Grammar Conventions</i>, <i><i>awk</i></i></p>
+<p>The Base Definitions volume of POSIX.1‐2017, <i>Chapter 8</i>, <i>Environment Variables</i>, <i>Section 12.2</i>, <i>Utility Syntax Guidelines</i></p> <h2>COPYRIGHT</h2>
+<p>Portions of this text are reprinted and reproduced in electronic form from IEEE Std 1003.1-2017, Standard for Information Technology -- Portable Operating System Interface (POSIX), The Open Group Base Specifications Issue 7, 2018 Edition, Copyright (C) 2018 by the Institute of Electrical and Electronics Engineers, Inc and The Open Group. In the event of any discrepancy between this version and the original IEEE and The Open Group Standard, the original IEEE and The Open Group Standard is the referee document. The original Standard can be obtained online at http://www.opengroup.org/unix/online.html .</p>
+<p>Any typographical or formatting errors that appear in this page are most likely to have been introduced during the conversion of the source files to man page format. To report such errors, see https://www.kernel.org/doc/man-pages/reporting_bugs.html .</p>

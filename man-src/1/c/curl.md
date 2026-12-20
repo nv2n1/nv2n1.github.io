@@ -1,5 +1,4 @@
 ---
-
 title: "curl(1)"
 name: "curl"
 section: "1"

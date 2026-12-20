@@ -1,39 +1,82 @@
 ---
-
 title: "compress(1)"
 name: "compress"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-compress/"
-description: "compress, uncompress, zcat – compress and expand data"
+description: "compress – compress data"
 ---
 
-<p> compress, uncompress, zcat &#8211; compress and expand data</p>
-<h2>SYNOPSIS</h2>
-<p> <code>compress</code> [ <code>-f</code> ] [ <code>-v</code> ] [ <code>-c</code> ] [ <code>-V</code> ] [ <code>-r</code> ] [ <code>-b</code> <i>bits</i> ] [ <i>name &#8230;</i> ]<br/>
- <code>uncompress</code> [ <code>-f</code> ] [ <code>-v</code> ] [ <code>-c</code> ] [ <code>-V</code> ] [ <i>name &#8230;</i> ]<br/>
- <code>zcat</code> [ <code>-V</code> ] [ <i>name &#8230;</i> ]</p>
-<h2>DESCRIPTION</h2>
-<p> <i>Compress</i> reduces the size of the named files using adaptive Lempel-Ziv coding. Whenever possible, each file is replaced by one with the extension <code>.Z,</code> while keeping the same ownership modes, access and modification times. If no files are specified, the standard input is compressed to the standard output. <i>Compress</i> will only attempt to compress regular files. In particular, it will ignore symbolic links. If a file has multiple hard links, <i>compress</i> will refuse to compress it unless the <code>-f</code> flag is given. </p>
-<p> If <code>-f</code> is not given and <i>compress</i> is run in the foreground, the user is prompted as to whether an existing file should be overwritten. </p>
-<p> Compressed files can be restored to their original form using <i>uncompress</i> or <i>zcat.</i> </p>
-<p> <i>uncompress</i> takes a list of files on its command line and replaces each file whose name ends with <code>.Z</code> and which begins with the correct magic number with an uncompressed file without the <code>.Z.</code> The uncompressed file will have the mode, ownership and timestamps of the compressed file. </p>
-<p> The <code>-c</code> option makes <i>compress/uncompress</i> write to the standard output; no files are changed. </p>
-<p> <i>zcat</i> is identical to <i>uncompress</i> <code>-c.</code> <i>zcat</i> uncompresses either a list of files on the command line or its standard input and writes the uncompressed data on standard output. <i>zcat</i> will uncompress files that have the correct magic number whether they have a <code>.Z</code> suffix or not. </p>
-<p> If the <code>-r</code> flag is specified, <i>compress</i> will operate recursively. If any of the file names specified on the command line are directories, <i>compress</i> will descend into the directory and compress all the files it finds there. </p>
-<p> The <code>-V</code> flag tells each of these programs to print its version and patchlevel, along with any preprocessor flags specified during compilation, on stderr before doing any compression or uncompression. </p>
-<p> <i>Compress</i> uses the modified Lempel-Ziv algorithm popularized in &quot;A Technique for High Performance Data Compression&quot;, Terry A. Welch, <i>IEEE Computer,</i> vol. 17, no. 6 (June 1984), pp. 8-19. Common substrings in the file are first replaced by 9-bit codes 257 and up. When code 512 is reached, the algorithm switches to 10-bit codes and continues to use more bits until the limit specified by the <code>-b</code> flag is reached (default 16). <i>Bits</i> must be between 9 and 16. The default can be changed in the source to allow <i>compress</i> to be run on a smaller machine. </p>
-<p> After the <i>bits</i> limit is attained, <i>compress</i> periodically checks the compression ratio. If it is increasing, <i>compress</i> continues to use the existing code dictionary. However, if the compression ratio decreases, <i>compress</i> discards the table of substrings and rebuilds it from scratch. This allows the algorithm to adapt to the next &quot;block&quot; of the file. </p>
-<p> Note that the <code>-b</code> flag is omitted for <i>uncompress,</i> since the <i>bits</i> parameter specified during compression is encoded within the output, along with a magic number to ensure that neither decompression of random data nor recompression of compressed data is attempted. </p>
-<p> The amount of compression obtained depends on the size of the input, the number of <i>bits</i> per code, and the distribution of common substrings. Typically, text such as source code or English is reduced by 50-60%. Compression is generally much better than that achieved by Huffman coding (as used in <i>pack</i>), or adaptive Huffman coding (<i>compact</i>), and takes less time to compute. </p>
-<p> Under the <code>-v</code> option, a message is printed yielding the percentage of reduction for each file compressed.</p>
-<h2>DIAGNOSTICS</h2>
-<p> Exit status is normally 0; if the last file is larger after (attempted) compression, the status is 2; if an error occurs, exit status is 1. </p>
-<p> Usage: compress [-dfvcVr] [-b maxbits] [file &#8230;] Invalid options were specified on the command line. Missing maxbits Maxbits must follow <code>-b</code>. <i>file</i>: not in compressed format The file specified to <i>uncompress</i> has not been compressed. <i>file</i>: compressed with <i>xx</i> bits, can only handle <i>yy</i> bits <i>File</i> was compressed by a program that could deal with more <i>bits</i> than the compress code on this machine. Recompress the file with smaller <i>bits</i>. <i>file</i>: already has .Z suffix &#8212; no change The file is assumed to be already compressed. Rename the file and try again. <i>file</i>: filename too long to tack on .Z The file cannot be compressed because its name is longer than 12 characters. Rename and try again. This message does not occur on BSD systems. <i>file</i> already exists; do you wish to overwrite (y or n)? Respond &quot;y&quot; if you want the output file to be replaced; &quot;n&quot; if not. uncompress: corrupt input A SIGSEGV violation was detected which usually means that the input file has been corrupted. Compression: <i>xx.xx%</i> Percentage of the input saved by compression. (Relevant only for <code>-v</code>.) &#8212; not a regular file or directory: ignored When the input file is not a regular file or directory, (e.g. a symbolic link, socket, FIFO, device file), it is left unaltered. &#8212; has <i>xx </i> other links: unchanged The input file has links; it is left unchanged. See <i><a href="/docs/linux/man/1-ln/">ln</a></i>(1) for more information. Use the <code>-f</code> flag to force compression of multiply-linked files. &#8212; file unchanged No savings is achieved by compression. The input remains virgin.</p>
-<h2>BUGS</h2>
-<p> Although compressed files are compatible between machines with large memory, <code>-b</code>12 should be used for file transfer to architectures with a small process data space (64KB or less, as exhibited by the DEC PDP series, the Intel 80286, etc.) </p>
-<p> Invoking compress with a <code>-r</code> flag will occasionally cause it to produce spurious error warnings of the form </p>
-<p> &quot;&lt;filename&gt;.Z already has .Z suffix &#8211; ignored&quot; </p>
-<p> These warnings can be ignored. See the comments in compress42.c:compdir() in the source distribution for an explanation.</p>
-<h2>SEE ALSO</h2>
-<p> <code>pack</code>(1), <code>compact</code>(1) </p>
+<h2>PROLOG</h2>
+<p>This manual page is part of the POSIX Programmer's Manual. The Linux implementation of this interface may differ (consult the corresponding Linux manual page for details of Linux behavior), or the interface may not be implemented on Linux.</p> <h2>NAME</h2>
+<p>compress — compress data</p> <h2>SYNOPSIS</h2>
+<pre><code>compress [-fv] [-b bits] [file...]
+compress [-cfv] [-b bits] [file]</code></pre><h2>DESCRIPTION</h2>
+<p>The <i>compress</i> utility shall attempt to reduce the size of the named files by using adaptive Lempel-Ziv coding algorithm.</p>
+<dl> 
+<dt><b>Note:</b></dt> 
+<dd>Lempel-Ziv is US Patent 4464650, issued to William Eastman, Abraham Lempel, Jacob Ziv, Martin Cohn on August 7th, 1984, and assigned to Sperry Corporation.</dd>
+</dl> <p>Lempel-Ziv-Welch compression is covered by US Patent 4558302, issued to Terry A. Welch on December 10th, 1985, and assigned to Sperry Corporation.</p> <p>On systems not supporting adaptive Lempel-Ziv coding algorithm, the input files shall not be changed and an error value greater than two shall be returned. Except when the output is to the standard output, each file shall be replaced by one with the extension <b>.Z</b>. If the invoking process has appropriate privileges, the ownership, modes, access time, and modification time of the original file are preserved. If appending the <b>.Z</b> to the filename would make the name exceed {NAME_MAX} bytes, the command shall fail. If no files are specified, the standard input shall be compressed to the standard output.</p> <h2>OPTIONS</h2>
+<p>The <i>compress</i> utility shall conform to the Base Definitions volume of POSIX.1‐2017, <i>Section 12.2</i>, <i>Utility Syntax Guidelines</i>.</p>
+<p>The following options shall be supported:</p>
+<dl> 
+<dt><b>-b </b><i>bits</i></dt> 
+<dd>Specify the maximum number of bits to use in a code. For a conforming application, the <i>bits</i> argument shall be:</dd>
+</dl>  <pre>9 &lt;= <i>bits</i> &lt;= 14</pre> <p>The implementation may allow <i>bits</i> values of greater than 14. The default is 14, 15, or 16.</p> <dl> 
+<dt><b>-c</b></dt> 
+<dd>Cause <i>compress</i> to write to the standard output; the input file is not changed, and no <b>.Z</b> files are created.</dd> 
+<dt><b>-f</b></dt> 
+<dd>Force compression of <i>file</i>, even if it does not actually reduce the size of the file, or if the corresponding <i>file</i><b>.Z</b> file already exists. If the <b>-f</b> option is not given, and the process is not running in the background, the user is prompted as to whether an existing <i>file</i><b>.Z</b> file should be overwritten. If the response is affirmative, the existing file will be overwritten.</dd> 
+<dt><b>-v</b></dt> 
+<dd>Write the percentage reduction of each file to standard error.</dd>
+</dl> <h2>OPERANDS</h2>
+<p>The following operand shall be supported:</p>
+<dl> 
+<dt><i>file</i></dt> 
+<dd>A pathname of a file to be compressed.</dd>
+</dl> <h2>STDIN</h2>
+<p>The standard input shall be used only if no <i>file</i> operands are specified, or if a <i>file</i> operand is <b>'-'</b>.</p> <h2>INPUT FILES</h2>
+<p>If <i>file</i> operands are specified, the input files contain the data to be compressed.</p> <h2>ENVIRONMENT VARIABLES</h2>
+<p>The following environment variables shall affect the execution of <i>compress</i>:</p>
+<dl> 
+<dt><i>LANG</i></dt> 
+<dd>Provide a default value for the internationalization variables that are unset or null. (See the Base Definitions volume of POSIX.1‐2017, <i>Section 8.2</i>, <i>Internationalization Variables</i> for the precedence of internationalization variables used to determine the values of locale categories.)</dd> 
+<dt><i>LC_ALL</i></dt> 
+<dd>If set to a non-empty string value, override the values of all the other internationalization variables.</dd> 
+<dt><i>LC_COLLATE</i></dt> 
+<dd> <br/> Determine the locale for the behavior of ranges, equivalence classes, and multi-character collating elements used in the extended regular expression defined for the <b>yesexpr</b> locale keyword in the <i>LC_MESSAGES</i> category.</dd> 
+<dt><i>LC_CTYPE</i></dt> 
+<dd>Determine the locale for the interpretation of sequences of bytes of text data as characters (for example, single-byte as opposed to multi-byte characters in arguments), the behavior of character classes used in the extended regular expression defined for the <b>yesexpr</b> locale keyword in the <i>LC_MESSAGES</i> category.</dd> 
+<dt><i>LC_MESSAGES</i></dt> 
+<dd> <br/> Determine the locale used to process affirmative responses, and the locale used to affect the format and contents of diagnostic messages, prompts, and the output from the <b>-v</b> option written to standard error.</dd> 
+<dt><i>NLSPATH</i></dt> 
+<dd>Determine the location of message catalogs for the processing of <i>LC_MESSAGES</i>.</dd>
+</dl> <h2>ASYNCHRONOUS EVENTS</h2>
+<p>Default.</p> <h2>STDOUT</h2>
+<p>If no <i>file</i> operands are specified, or if a <i>file</i> operand is <b>'-'</b>, or if the <b>-c</b> option is specified, the standard output contains the compressed output.</p> <h2>STDERR</h2>
+<p>The standard error shall be used only for diagnostic and prompt messages and the output from <b>-v</b>.</p> <h2>OUTPUT FILES</h2>
+<p>The output files shall contain the compressed output. The format of compressed files is unspecified and interchange of such files between implementations (including access via unspecified file sharing mechanisms) is not required by POSIX.1‐2008.</p> <h2>EXTENDED DESCRIPTION</h2>
+<p>None.</p> <h2>EXIT STATUS</h2>
+<p>The following exit values shall be returned:</p>
+<dl> 
+<dt> 0</dt> 
+<dd>Successful completion.</dd> 
+<dt> 1</dt> 
+<dd>An error occurred.</dd> 
+<dt> 2</dt> 
+<dd>One or more files were not compressed because they would have increased in size (and the <b>-f</b> option was not specified).</dd> 
+<dt>&gt;2</dt> 
+<dd>An error occurred.</dd>
+</dl> <h2>CONSEQUENCES OF ERRORS</h2>
+<p>The input file shall remain unmodified.</p>
+<p><i>The following sections are informative.</i></p> <h2>APPLICATION USAGE</h2>
+<p>The amount of compression obtained depends on the size of the input, the number of <i>bits</i> per code, and the distribution of common substrings. Typically, text such as source code or English is reduced by 50‐60%. Compression is generally much better than that achieved by Huffman coding or adaptive Huffman coding (<i>compact</i>), and takes less time to compute.</p>
+<p>Although <i>compress</i> strictly follows the default actions upon receipt of a signal or when an error occurs, some unexpected results may occur. In some implementations it is likely that a partially compressed file is left in place, alongside its uncompressed input file. Since the general operation of <i>compress</i> is to delete the uncompressed file only after the <b>.Z</b> file has been successfully filled, an application should always carefully check the exit status of <i>compress</i> before arbitrarily deleting files that have like-named neighbors with <b>.Z</b> suffixes.</p>
+<p>The limit of 14 on the <i>bits</i> option-argument is to achieve portability to all systems (within the restrictions imposed by the lack of an explicit published file format). Some implementations based on 16-bit architectures cannot support 15 or 16-bit uncompression.</p> <h2>EXAMPLES</h2>
+<p>None.</p> <h2>RATIONALE</h2>
+<p>None.</p> <h2>FUTURE DIRECTIONS</h2>
+<p>None.</p> <h2>SEE ALSO</h2>
+<p><i><i>uncompress</i></i>, <i><i>zcat</i></i></p>
+<p>The Base Definitions volume of POSIX.1‐2017, <i>Chapter 8</i>, <i>Environment Variables</i>, <i>Section 12.2</i>, <i>Utility Syntax Guidelines</i></p> <h2>COPYRIGHT</h2>
+<p>Portions of this text are reprinted and reproduced in electronic form from IEEE Std 1003.1-2017, Standard for Information Technology -- Portable Operating System Interface (POSIX), The Open Group Base Specifications Issue 7, 2018 Edition, Copyright (C) 2018 by the Institute of Electrical and Electronics Engineers, Inc and The Open Group. In the event of any discrepancy between this version and the original IEEE and The Open Group Standard, the original IEEE and The Open Group Standard is the referee document. The original Standard can be obtained online at http://www.opengroup.org/unix/online.html .</p>
+<p>Any typographical or formatting errors that appear in this page are most likely to have been introduced during the conversion of the source files to man page format. To report such errors, see https://www.kernel.org/doc/man-pages/reporting_bugs.html .</p>

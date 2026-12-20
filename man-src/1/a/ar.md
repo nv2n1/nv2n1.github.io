@@ -1,135 +1,175 @@
 ---
-
 title: "ar(1)"
 name: "ar"
 section: "1"
 letter: "a"
 url: "/docs/linux/man/1-ar/"
-description: "ar – create, modify, and extract from archives"
+description: "ar – create and maintain library archives"
 ---
 
-<p> ar &#8211; create, modify, and extract from archives </p>
-<h2>SYNOPSIS</h2>
-<p> ar [<code>-X32_64</code>] [<code>--</code>]<i>p</i>[<i>mod</i>] [<code>--plugin</code> <i>name</i>] [<code>--target</code> <i>bfdname</i>] [<code>--output</code> <i>dirname</i>] [<code>--record-libdeps</code> <i>libdeps</i>] [<code>--thin</code>] [<i>relpos</i>] [<i>count</i>] <i>archive</i> [<i>member</i>&#8230;]</p>
-<h2>DESCRIPTION</h2>
-<p> The GNU <code>ar</code> program creates, modifies, and extracts from archives. An <i>archive</i> is a single file holding a collection of other files in a structure that makes it possible to retrieve the original individual files (called <i>members</i> of the archive). </p>
-<p> The original files&#8217; contents, mode (permissions), timestamp, owner, and group are preserved in the archive, and can be restored on extraction. </p>
-<p> GNU <code>ar</code> can maintain archives whose members have names of any length; however, depending on how <code>ar</code> is configured on your system, a limit on member-name length may be imposed for compatibility with archive formats maintained with other tools. If it exists, the limit is often 15 characters (typical of formats related to a.out) or 16 characters (typical of formats related to coff). </p>
-<p> <code>ar</code> is considered a binary utility because archives of this sort are most often used as <i>libraries</i> holding commonly needed subroutines. Since libraries often will depend on other libraries, <code>ar</code> can also record the dependencies of a library when the <code>--record-libdeps</code> option is specified. </p>
-<p> <code>ar</code> creates an index to the symbols defined in relocatable object modules in the archive when you specify the modifier <code>s</code>. Once created, this index is updated in the archive whenever <code>ar</code> makes a change to its contents (save for the <code>q</code> update operation). An archive with such an index speeds up linking to the library, and allows routines in the library to call each other without regard to their placement in the archive. </p>
-<p> You may use <code>nm -s</code> or <code>nm --print-armap</code> to list this index table. If an archive lacks the table, another form of <code>ar</code> called <code>ranlib</code> can be used to add just the table. </p>
-<p> GNU <code>ar</code> can optionally create a <i>thin</i> archive, which contains a symbol index and references to the original copies of the member files of the archive. This is useful for building libraries for use within a local build tree, where the relocatable objects are expected to remain available, and copying the contents of each object would only waste time and space. </p>
-<p> An archive can either be <i>thin</i> or it can be normal. It cannot be both at the same time. Once an archive is created its format cannot be changed without first deleting it and then creating a new archive in its place. </p>
-<p> Thin archives are also <i>flattened</i>, so that adding one thin archive to another thin archive does not nest it, as would happen with a normal archive. Instead the elements of the first archive are added individually to the second archive. </p>
-<p> The paths to the elements of the archive are stored relative to the archive itself. </p>
-<p> GNU <code>ar</code> is designed to be compatible with two different facilities. You can control its activity using command-line options, like the different varieties of <code>ar</code> on Unix systems; or, if you specify the single command-line option <code>-M</code>, you can control it with a script supplied via standard input, like the MRI &#8220;librarian&#8221; program.</p>
-<h2>OPTIONS</h2>
-<p> GNU <code>ar</code> allows you to mix the operation code <i>p</i> and modifier flags <i>mod</i> in any order, within the first command-line argument. </p>
-<p> If you wish, you may begin the first command-line argument with a dash. </p>
-<p> The <i>p</i> keyletter specifies what operation to execute; it may be any of the following, but you must specify only one of them:</p>
-<dl>
-<dt><code>d</code></dt>
-<dd> <i>Delete</i> modules from the archive. Specify the names of modules to be deleted as <i>member</i>&#8230;; the archive is untouched if you specify no files to delete. </dd>
-<p> If you specify the <code>v</code> modifier, <code>ar</code> lists each module as it is deleted.</p>
-<dt><code>m</code></dt>
-<dd> Use this operation to <i>move</i> members in an archive. </dd>
-<p> The ordering of members in an archive can make a difference in how programs are linked using the library, if a symbol is defined in more than one member. </p>
-<p> If no modifiers are used with <tt>&quot;m&quot;</tt>, any members you name in the <i>member</i> arguments are moved to the <i>end</i> of the archive; you can use the <code>a</code>, <code>b</code>, or <code>i</code> modifiers to move them to a specified place instead.</p>
-<dt><code>p</code></dt>
-<dd> <i>Print</i> the specified members of the archive, to the standard output file. If the <code>v</code> modifier is specified, show the member name before copying its contents to standard output. </dd>
-<p> If you specify no <i>member</i> arguments, all the files in the archive are printed.</p>
-<dt><code>q</code></dt>
-<dd> <i>Quick append</i>; Historically, add the files <i>member</i>&#8230; to the end of <i>archive</i>, without checking for replacement. </dd>
-<p> The modifiers <code>a</code>, <code>b</code>, and <code>i</code> do <i>not</i> affect this operation; new members are always placed at the end of the archive. </p>
-<p> The modifier <code>v</code> makes <code>ar</code> list each file as it is appended. </p>
-<p> Since the point of this operation is speed, implementations of <code>ar</code> have the option of not updating the archive&#8217;s symbol table if one exists. Too many different systems however assume that symbol tables are always up-to-date, so GNU <code>ar</code> will rebuild the table even with a quick append. </p>
-<p> Note &#8211; GNU <code>ar</code> treats the command <code>qs</code> as a synonym for <code>r</code> &#8211; replacing already existing files in the archive and appending new ones at the end.</p>
-<dt><code>r</code></dt>
-<dd> Insert the files <i>member</i>&#8230; into <i>archive</i> (with <i>replacement</i>). This operation differs from <code>q</code> in that any previously existing members are deleted if their names match those being added. </dd>
-<p> If one of the files named in <i>member</i>&#8230; does not exist, <code>ar</code> displays an error message, and leaves undisturbed any existing members of the archive matching that name. </p>
-<p> By default, new members are added at the end of the file; but you may use one of the modifiers <code>a</code>, <code>b</code>, or <code>i</code> to request placement relative to some existing member. </p>
-<p> The modifier <code>v</code> used with this operation elicits a line of output for each file inserted, along with one of the letters <code>a</code> or <code>r</code> to indicate whether the file was appended (no old member deleted) or replaced.</p>
-<dt><code>s</code></dt>
-<dd> Add an index to the archive, or update it if it already exists. Note this command is an exception to the rule that there can only be one command letter, as it is possible to use it as either a command or a modifier. In either case it does the same thing.</dd>
-<dt><code>t</code></dt>
-<dd> Display a <i>table</i> listing the contents of <i>archive</i>, or those of the files listed in <i>member</i>&#8230; that are present in the archive. Normally only the member name is shown, but if the modifier <code>O</code> is specified, then the corresponding offset of the member is also displayed. Finally, in order to see the modes (permissions), timestamp, owner, group, and size the <code>v</code> modifier should be included. </dd>
-<p> If you do not specify a <i>member</i>, all files in the archive are listed. </p>
-<p> If there is more than one file with the same name (say, <code>fie</code>) in an archive (say <code>b.a</code>), <code>ar t b.a fie</code> lists only the first instance; to see them all, you must ask for a complete listing&#8212;in our example, <code>ar t b.a</code>.</p>
-<dt><code>x</code></dt>
-<dd> <i>Extract</i> members (named <i>member</i>) from the archive. You can use the <code>v</code> modifier with this operation, to request that <code>ar</code> list each name as it extracts it. </dd>
-<p> If you do not specify a <i>member</i>, all files in the archive are extracted. </p>
-<p> Files cannot be extracted from a thin archive, and there are restrictions on extracting from archives created with <code>P</code>: The paths must not be absolute, may not contain <tt>&quot;..&quot;</tt>, and any subdirectories in the paths must exist. If it is desired to avoid these restrictions then used the <code>--output</code> option to specify an output directory.</dl>
-<p> A number of modifiers (<i>mod</i>) may immediately follow the <i>p</i> keyletter, to specify variations on an operation&#8217;s behavior:</p>
-<dl>
-<dt><code>a</code></dt>
-<dd> Add new files <i>after</i> an existing member of the archive. If you use the modifier <code>a</code>, the name of an existing archive member must be present as the <i>relpos</i> argument, before the <i>archive</i> specification.</dd>
-<dt><code>b</code></dt>
-<dd> Add new files <i>before</i> an existing member of the archive. If you use the modifier <code>b</code>, the name of an existing archive member must be present as the <i>relpos</i> argument, before the <i>archive</i> specification. (same as <code>i</code>).</dd>
-<dt><code>c</code></dt>
-<dd> <i>Create</i> the archive. The specified <i>archive</i> is always created if it did not exist, when you request an update. But a warning is issued unless you specify in advance that you expect to create it, by using this modifier.</dd>
-<dt><code>D</code></dt>
-<dd> Operate in <i>deterministic</i> mode. When adding files and the archive index use zero for UIDs, GIDs, timestamps, and use consistent file modes for all files. When this option is used, if <code>ar</code> is used with identical options and identical input files, multiple runs will create identical output files regardless of the input files&#8217; owners, groups, file modes, or modification times. </dd>
-<p> If <i>binutils</i> was configured with <code>--enable-deterministic-archives</code>, then this mode is on by default. It can be disabled with the <code>U</code> modifier, below.</p>
-<dt><code>f</code></dt>
-<dd> Truncate names in the archive. GNU <code>ar</code> will normally permit file names of any length. This will cause it to create archives which are not compatible with the native <code>ar</code> program on some systems. If this is a concern, the <code>f</code> modifier may be used to truncate file names when putting them in the archive.</dd>
-<dt><code>i</code></dt>
-<dd> Insert new files <i>before</i> an existing member of the archive. If you use the modifier <code>i</code>, the name of an existing archive member must be present as the <i>relpos</i> argument, before the <i>archive</i> specification. (same as <code>b</code>).</dd>
-<dt><code>l</code></dt>
-<dd> Specify dependencies of this library. The dependencies must immediately follow this option character, must use the same syntax as the linker command line, and must be specified within a single argument. I.e., if multiple items are needed, they must be quoted to form a single command line argument. For example <code>L &#8220;-L/usr/local/lib -lmydep1 -lmydep2&#8221;</code></dd>
-<dt><code>N</code></dt>
-<dd> Uses the <i>count</i> parameter. This is used if there are multiple entries in the archive with the same name. Extract or delete instance <i>count</i> of the given name from the archive.</dd>
-<dt><code>o</code></dt>
-<dd> Preserve the <i>original</i> dates of members when extracting them. If you do not specify this modifier, files extracted from the archive are stamped with the time of extraction.</dd>
-<dt><code>O</code></dt>
-<dd> Display member offsets inside the archive. Use together with the <code>t</code> option.</dd>
-<dt><code>P</code></dt>
-<dd> Use the full path name when matching or storing names in the archive. Archives created with full path names are not POSIX compliant, and thus may not work with tools other than up to date GNU tools. Modifying such archives with GNU <code>ar</code> without using <code>P</code> will remove the full path names unless the archive is a thin archive. Note that <code>P</code> may be useful when adding files to a thin archive since <code>r</code> without <code>P</code> ignores the path when choosing which element to replace. Thus </dd>
-<pre>
-        ar rcST archive.a subdir/file1 subdir/file2 file1
-</pre>
-<p> will result in the first <tt>&quot;subdir/file1&quot;</tt> being replaced with <tt>&quot;file1&quot;</tt> from the current directory. Adding <code>P</code> will prevent this replacement.</p>
-<dt><code>s</code></dt>
-<dd> Write an object-file index into the archive, or update an existing one, even if no other change is made to the archive. You may use this modifier flag either with any operation, or alone. Running <code>ar s</code> on an archive is equivalent to running <code>ranlib</code> on it.</dd>
-<dt><code>S</code></dt>
-<dd> Do not generate an archive symbol table. This can speed up building a large library in several steps. The resulting archive can not be used with the linker. In order to build a symbol table, you must omit the <code>S</code> modifier on the last execution of <code>ar</code>, or you must run <code>ranlib</code> on the archive.</dd>
-<dt><code>T</code></dt>
-<dd> Deprecated alias for <code>--thin</code>. <code>T</code> is not recommended because in many ar implementations <code>T</code> has a different meaning, as specified by X/Open System Interface.</dd>
-<dt><code>u</code></dt>
-<dd> Normally, <code>ar r</code>&#8230; inserts all files listed into the archive. If you would like to insert <i>only</i> those of the files you list that are newer than existing members of the same names, use this modifier. The <code>u</code> modifier is allowed only for the operation <code>r</code> (replace). In particular, the combination <code>qu</code> is not allowed, since checking the timestamps would lose any speed advantage from the operation <code>q</code>.</dd>
-<dt><code>U</code></dt>
-<dd> Do <i>not</i> operate in <i>deterministic</i> mode. This is the inverse of the <code>D</code> modifier, above: added files and the archive index will get their actual UID, GID, timestamp, and file mode values. </dd>
-<p> This is the default unless <i>binutils</i> was configured with <code>--enable-deterministic-archives</code>.</p>
-<dt><code>v</code></dt>
-<dd> This modifier requests the <i>verbose</i> version of an operation. Many operations display additional information, such as filenames processed, when the modifier <code>v</code> is appended.</dd>
-<dt><code>V</code></dt>
-<dd> This modifier shows the version number of <code>ar</code>.</dd></dl>
-<p> The <code>ar</code> program also supports some command-line options which are neither modifiers nor actions, but which do change its behaviour in specific ways:</p>
-<dl>
-<dt><code>--help</code></dt>
-<dd> Displays the list of command-line options supported by <code>ar</code> and then exits.</dd>
-<dt><code>--version</code></dt>
-<dd> Displays the version information of <code>ar</code> and then exits.</dd>
-<dt><code>-X32_64</code></dt>
-<dd> <code>ar</code> ignores an initial option spelled <code>-X32_64</code>, for compatibility with AIX. The behaviour produced by this option is the default for GNU <code>ar</code>. <code>ar</code> does not support any of the other <code>-X</code> options; in particular, it does not support <code>-X32</code> which is the default for AIX <code>ar</code>.</dd>
-<dt><code>--plugin</code> <i>name</i></dt>
-<dd> The optional command-line switch <code>--plugin</code> <i>name</i> causes <code>ar</code> to load the plugin called <i>name</i> which adds support for more file formats, including object files with link-time optimization information. </dd>
-<p> This option is only available if the toolchain has been built with plugin support enabled. </p>
-<p> If <code>--plugin</code> is not provided, but plugin support has been enabled then <code>ar</code> iterates over the files in <i>${libdir}/bfd-plugins</i> in alphabetic order and the first plugin that claims the object in question is used. </p>
-<p> Please note that this plugin search directory is <i>not</i> the one used by <code>ld</code>&#8216;s <code>-plugin</code> option. In order to make <code>ar</code> use the linker plugin it must be copied into the <i>${libdir}/bfd-plugins</i> directory. For GCC based compilations the linker plugin is called <i>liblto_plugin.so.0.0.0</i>. For Clang based compilations it is called <i>LLVMgold.so</i>. The GCC plugin is always backwards compatible with earlier versions, so it is sufficient to just copy the newest one.</p>
-<dt><code>--target</code> <i>target</i></dt>
-<dd> The optional command-line switch <code>--target</code> <i>bfdname</i> specifies that the archive members are in an object code format different from your system&#8217;s default format. See</dd>
-<dt><code>--output</code> <i>dirname</i></dt>
-<dd> The <code>--output</code> option can be used to specify a path to a directory into which archive members should be extracted. If this option is not specified then the current directory will be used. </dd>
-<p> Note &#8211; although the presence of this option does imply a <code>x</code> extraction operation that option must still be included on the command line.</p>
-<dt><code>--record-libdeps</code> <i>libdeps</i></dt>
-<dd> The <code>--record-libdeps</code> option is identical to the <code>l</code> modifier, just handled in long form.</dd>
-<dt><code>--thin</code></dt>
-<dd> Make the specified <i>archive</i> a <i>thin</i> archive. If it already exists and is a regular archive, the existing members must be present in the same directory as <i>archive</i>.</dd>
-<dt><code>@</code><i>file</i></dt>
-<dd> Read command-line options from <i>file</i>. The options read are inserted in place of the original @<i>file</i> option. If <i>file</i> does not exist, or cannot be read, then the option will be treated literally, and not removed. </dd>
-<p> Options in <i>file</i> are separated by whitespace. A whitespace character may be included in an option by surrounding the entire option in either single or double quotes. Any character (including a backslash) may be included by prefixing the character to be included with a backslash. The <i>file</i> may itself contain additional @<i>file</i> options; any such options will be processed recursively.</dl>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-nm/">nm</a></code>(1), <code><a href="/docs/linux/man/1-ranlib/">ranlib</a></code>(1), and the Info entries for <i>binutils</i>.</p>
-<h2>COPYRIGHT</h2>
-<p> Copyright (c) 1991-2022 Free Software Foundation, Inc. </p>
-<p> Permission is granted to copy, distribute and/or modify this document under the terms of the GNU Free Documentation License, Version 1.3 or any later version published by the Free Software Foundation; with no Invariant Sections, with no Front-Cover Texts, and with no Back-Cover Texts. A copy of the license is included in the section entitled &#8220;GNU Free Documentation License&#8221;. </p>
+<h2>PROLOG</h2>
+<p>This manual page is part of the POSIX Programmer's Manual. The Linux implementation of this interface may differ (consult the corresponding Linux manual page for details of Linux behavior), or the interface may not be implemented on Linux.</p> <h2>NAME</h2>
+<p>ar — create and maintain library archives</p> <h2>SYNOPSIS</h2>
+<pre><code>ar -d [-v] archive file...
+ar -m [-v] archive file...
+ar -m -a [-v] posname archive file...
+ar -m -b [-v] posname archive file...
+ar -m -i [-v] posname archive file...
+ar -p [-v] [-s] archive [file...]
+ar -q [-cv] archive file...
+ar -r [-cuv] archive file...
+ar -r -a [-cuv] posname archive file...
+ar -r -b [-cuv] posname archive file...
+ar -r -i [-cuv] posname archive file...
+ar -t [-v] [-s] archive [file...]
+ar -x [-v] [-sCT] archive [file...]</code></pre><h2>DESCRIPTION</h2>
+<p>The <i>ar</i> utility is part of the Software Development Utilities option.</p>
+<p>The <i>ar</i> utility can be used to create and maintain groups of files combined into an archive. Once an archive has been created, new files can be added, and existing files in an archive can be extracted, deleted, or replaced. When an archive consists entirely of valid object files, the implementation shall format the archive so that it is usable as a library for link editing (see <i>c99</i> and <i>fort77</i>). When some of the archived files are not valid object files, the suitability of the archive for library use is undefined. If an archive consists entirely of printable files, the entire archive shall be printable.</p>
+<p>When <i>ar</i> creates an archive, it creates administrative information indicating whether a symbol table is present in the archive. When there is at least one object file that <i>ar</i> recognizes as such in the archive, an archive symbol table shall be created in the archive and maintained by <i>ar</i>; it is used by the link editor to search the archive. Whenever the <i>ar</i> utility is used to create or update the contents of such an archive, the symbol table shall be rebuilt. The <b>-s</b> option shall force the symbol table to be rebuilt.</p>
+<p>All <i>file</i> operands can be pathnames. However, files within archives shall be named by a filename, which is the last component of the pathname used when the file was entered into the archive. The comparison of <i>file</i> operands to the names of files in archives shall be performed by comparing the last component of the operand to the name of the file in the archive.</p>
+<p>It is unspecified whether multiple files in the archive may be identically named. In the case of such files, however, each <i>file</i> and <i>posname</i> operand shall match only the first file in the archive having a name that is the same as the last component of the operand.</p> <h2>OPTIONS</h2>
+<p>The <i>ar</i> utility shall conform to the Base Definitions volume of POSIX.1‐2017, <i>Section 12.2</i>, <i>Utility Syntax Guidelines</i>, except for Guideline 9.</p>
+<p>The following options shall be supported:</p>
+<dl> 
+<dt><b>-a</b></dt> 
+<dd>Position new files in the archive after the file named by the <i>posname</i> operand.</dd> 
+<dt><b>-b</b></dt> 
+<dd>Position new files in the archive before the file named by the <i>posname</i> operand.</dd> 
+<dt><b>-c</b></dt> 
+<dd>Suppress the diagnostic message that is written to standard error by default when the archive <i>archive</i> is created.</dd> 
+<dt><b>-C</b></dt> 
+<dd>Prevent extracted files from replacing like-named files in the file system. This option is useful when <b>-T</b> is also used, to prevent truncated filenames from replacing files with the same prefix.</dd> 
+<dt><b>-d</b></dt> 
+<dd>Delete one or more <i>file</i>s from <i>archive</i>.</dd> 
+<dt><b>-i</b></dt> 
+<dd>Position new files in the archive before the file in the archive named by the <i>posname</i> operand (equivalent to <b>-b</b>).</dd> 
+<dt><b>-m</b></dt> 
+<dd>Move the named files in the archive. The <b>-a</b>, <b>-b</b>, or <b>-i</b> options with the <i>posname</i> operand indicate the position; otherwise, move the names files in the archive to the end of the archive.</dd> 
+<dt><b>-p</b></dt> 
+<dd>Write the contents of the <i>file</i>s in the archive named by <i>file</i> operands from <i>archive</i> to the standard output. If no <i>file</i> operands are specified, the contents of all files in the archive shall be written in the order of the archive.</dd> 
+<dt><b>-q</b></dt> 
+<dd>Append the named files to the end of the archive. In this case <i>ar</i> does not check whether the added files are already in the archive. This is useful to bypass the searching otherwise done when creating a large archive piece by piece.</dd> 
+<dt><b>-r</b></dt> 
+<dd>Replace or add <i>file</i>s to <i>archive</i>. If the archive named by <i>archive</i> does not exist, a new archive shall be created and a diagnostic message shall be written to standard error (unless the <b>-c</b> option is specified). If no <i>file</i>s are specified and the <i>archive</i> exists, the results are undefined. Files that replace existing files in the archive shall not change the order of the archive. Files that do not replace existing files in the archive shall be appended to the archive unless a <b>-a</b>, <b>-b</b>, or <b>-i</b> option specifies another position.</dd> 
+<dt><b>-s</b></dt> 
+<dd>Force the regeneration of the archive symbol table even if <i>ar</i> is not invoked with an option that modifies the archive contents. This option is useful to restore the archive symbol table after it has been stripped; see <i>strip</i>.</dd> 
+<dt><b>-t</b></dt> 
+<dd>Write a table of contents of <i>archive</i> to the standard output. Only the files specified by the <i>file</i> operands shall be included in the written list. If no <i>file</i> operands are specified, all files in <i>archive</i> shall be included in the order of the archive.</dd> 
+<dt><b>-T</b></dt> 
+<dd>Allow filename truncation of extracted files whose archive names are longer than the file system can support. By default, extracting a file with a name that is too long shall be an error; a diagnostic message shall be written and the file shall not be extracted.</dd> 
+<dt><b>-u</b></dt> 
+<dd>Update older files in the archive. When used with the <b>-r</b> option, files in the archive shall be replaced only if the corresponding <i>file</i> has a modification time that is at least as new as the modification time of the file in the archive.</dd> 
+<dt><b>-v</b></dt> 
+<dd>Give verbose output. When used with the option characters <b>-d</b>, <b>-r</b>, or <b>-x</b>, write a detailed file-by-file description of the archive creation and maintenance activity, as described in the STDOUT section.</dd>
+</dl> <p>When used with <b>-p</b>, write the name of the file in the archive to the standard output before writing the file in the archive itself to the standard output, as described in the STDOUT section.</p>
+<p>When used with <b>-t</b>, include a long listing of information about the files in the archive, as described in the STDOUT section.</p> <dl> 
+<dt><b>-x</b></dt> 
+<dd>Extract the files in the archive named by the <i>file</i> operands from <i>archive</i>. The contents of the archive shall not be changed. If no <i>file</i> operands are given, all files in the archive shall be extracted. The modification time of each file extracted shall be set to the time the file is extracted from the archive.</dd>
+</dl> <h2>OPERANDS</h2>
+<p>The following operands shall be supported:</p>
+<dl> 
+<dt><i>archive</i></dt> 
+<dd>A pathname of the archive.</dd> 
+<dt><i>file</i></dt> 
+<dd>A pathname. Only the last component shall be used when comparing against the names of files in the archive. If two or more <i>file</i> operands have the same last pathname component (basename), the results are unspecified. The implementation's archive format shall not truncate valid filenames of files added to or replaced in the archive.</dd> 
+<dt><i>posname</i></dt> 
+<dd>The name of a file in the archive, used for relative positioning; see options <b>-m</b> and <b>-r</b>.</dd>
+</dl> <h2>STDIN</h2>
+<p>Not used.</p> <h2>INPUT FILES</h2>
+<p>The archive named by <i>archive</i> shall be a file in the format created by <i>ar</i> <b>-r</b>.</p> <h2>ENVIRONMENT VARIABLES</h2>
+<p>The following environment variables shall affect the execution of <i>ar</i>:</p>
+<dl> 
+<dt><i>LANG</i></dt> 
+<dd>Provide a default value for the internationalization variables that are unset or null. (See the Base Definitions volume of POSIX.1‐2017, <i>Section 8.2</i>, <i>Internationalization Variables</i> for the precedence of internationalization variables used to determine the values of locale categories.)</dd> 
+<dt><i>LC_ALL</i></dt> 
+<dd>If set to a non-empty string value, override the values of all the other internationalization variables.</dd> 
+<dt><i>LC_CTYPE</i></dt> 
+<dd>Determine the locale for the interpretation of sequences of bytes of text data as characters (for example, single-byte as opposed to multi-byte characters in arguments and input files).</dd> 
+<dt><i>LC_MESSAGES</i></dt> 
+<dd> <br/> Determine the locale that should be used to affect the format and contents of diagnostic messages written to standard error.</dd> 
+<dt><i>LC_TIME</i></dt> 
+<dd>Determine the format and content for date and time strings written by <i>ar</i> <b>-tv</b>.</dd> 
+<dt><i>NLSPATH</i></dt> 
+<dd>Determine the location of message catalogs for the processing of <i>LC_MESSAGES</i>.</dd> 
+<dt><i>TMPDIR</i></dt> 
+<dd>Determine the pathname that overrides the default directory for temporary files, if any.</dd> 
+<dt><i>TZ</i></dt> 
+<dd>Determine the timezone used to calculate date and time strings written by <i>ar</i> <b>-tv</b>. If <i>TZ</i> is unset or null, an unspecified default timezone shall be used.</dd>
+</dl> <h2>ASYNCHRONOUS EVENTS</h2>
+<p>Default.</p> <h2>STDOUT</h2>
+<p>If the <b>-d</b> option is used with the <b>-v</b> option, the standard output format shall be:</p>
+ <pre>&quot;d - %s\n&quot;, &lt;<i>file</i>&gt;</pre> <p>where <i>file</i> is the operand specified on the command line.</p>
+<p>If the <b>-p</b> option is used with the <b>-v</b> option, <i>ar</i> shall precede the contents of each file with:</p>
+ <pre>&quot;\n&lt;%s&gt;\n\n&quot;, &lt;<i>file</i>&gt;</pre> <p>where <i>file</i> is the operand specified on the command line, if <i>file</i> operands were specified, and the name of the file in the archive if they were not.</p>
+<p>If the <b>-r</b> option is used with the <b>-v</b> option:</p>
+<dl> 
+<dt> *</dt> 
+<dd>If <i>file</i> is already in the archive, the standard output format shall be:</dd>
+</dl>  <pre>&quot;r - %s\n&quot;, &lt;<i>file</i>&gt;</pre> <p>where &lt;<i>file</i>&gt; is the operand specified on the command line.</p> <dl> 
+<dt> *</dt> 
+<dd>If <i>file</i> is not already in the archive, the standard output format shall be:</dd>
+</dl>  <pre>&quot;a - %s\n&quot;, &lt;<i>file</i>&gt;</pre> <p>where &lt;<i>file</i>&gt; is the operand specified on the command line.</p> <p>If the <b>-t</b> option is used, <i>ar</i> shall write the names of the files in the archive to the standard output in the format:</p>
+ <pre>&quot;%s\n&quot;, &lt;<i>file</i>&gt;</pre> <p>where <i>file</i> is the operand specified on the command line, if <i>file</i> operands were specified, or the name of the file in the archive if they were not.</p>
+<p>If the <b>-t</b> option is used with the <b>-v</b> option, the standard output format shall be:</p>
+ <pre>&quot;%s %u/%u %u %s %d %d:%d %d %s\n&quot;, &lt;<i>member mode</i>&gt;, &lt;<i>user ID</i>&gt;,
+    &lt;<i>group ID</i>&gt;, &lt;<i>number of bytes in member</i>&gt;,
+    &lt;<i>abbreviated month</i>&gt;, &lt;<i>day-of-month</i>&gt;, &lt;<i>hour</i>&gt;,
+    &lt;<i>minute</i>&gt;, &lt;<i>year</i>&gt;, &lt;<i>file</i>&gt;</pre> <p>where:</p>
+<dl> 
+<dt>&lt;<i>file</i>&gt;</dt> 
+<dd>Shall be the operand specified on the command line, if <i>file</i> operands were specified, or the name of the file in the archive if they were not.</dd> 
+<dt>&lt;<i>member mode</i>&gt;</dt> 
+<dd> <br/> Shall be formatted the same as the &lt;<i>file mode</i>&gt; string defined in the STDOUT section of <i>ls</i>, except that the first character, the &lt;<i>entry type</i>&gt;, is not used; the string represents the file mode of the file in the archive at the time it was added to or replaced in the archive.</dd>
+</dl>
+<p>The following represent the last-modification time of a file when it was most recently added to or replaced in the archive:</p>
+<dl> 
+<dt>&lt;<i>abbreviated month</i>&gt;</dt> 
+<dd> <br/> Equivalent to the format of the <b>%b</b> conversion specification format in <i>date</i>.</dd> 
+<dt>&lt;<i>day-of-month</i>&gt;</dt> 
+<dd> <br/> Equivalent to the format of the <b>%e</b> conversion specification format in <i>date</i>.</dd> 
+<dt>&lt;<i>hour</i>&gt;</dt> 
+<dd>Equivalent to the format of the <b>%H</b> conversion specification format in <i>date</i>.</dd> 
+<dt>&lt;<i>minute</i>&gt;</dt> 
+<dd>Equivalent to the format of the <b>%M</b> conversion specification format in <i>date</i>.</dd> 
+<dt>&lt;<i>year</i>&gt;</dt> 
+<dd>Equivalent to the format of the <b>%Y</b> conversion specification format in <i>date</i>.</dd>
+</dl>
+<p>When <i>LC_TIME</i> does not specify the POSIX locale, a different format and order of presentation of these fields relative to each other may be used in a format appropriate in the specified locale.</p>
+<p>If the <b>-x</b> option is used with the <b>-v</b> option, the standard output format shall be:</p>
+ <pre>&quot;x - %s\n&quot;, &lt;<i>file</i>&gt;</pre> <p>where <i>file</i> is the operand specified on the command line, if <i>file</i> operands were specified, or the name of the file in the archive if they were not.</p> <h2>STDERR</h2>
+<p>The standard error shall be used only for diagnostic messages. The diagnostic message about creating a new archive when <b>-c</b> is not specified shall not modify the exit status.</p> <h2>OUTPUT FILES</h2>
+<p>Archives are files with unspecified formats.</p> <h2>EXTENDED DESCRIPTION</h2>
+<p>None.</p> <h2>EXIT STATUS</h2>
+<p>The following exit values shall be returned:</p>
+<dl> 
+<dt> 0</dt> 
+<dd>Successful completion.</dd> 
+<dt>&gt;0</dt> 
+<dd>An error occurred.</dd>
+</dl> <h2>CONSEQUENCES OF ERRORS</h2>
+<p>Default.</p>
+<p><i>The following sections are informative.</i></p> <h2>APPLICATION USAGE</h2>
+<p>None.</p> <h2>EXAMPLES</h2>
+<p>None.</p> <h2>RATIONALE</h2>
+<p>The archive format is not described. It is recognized that there are several known <i>ar</i> formats, which are not compatible. The <i>ar</i> utility is included, however, to allow creation of archives that are intended for use only on one machine. The archive is specified as a file, and it can be moved as a file. This does allow an archive to be moved from one machine to another machine that uses the same implementation of <i>ar</i>.</p>
+<p>Utilities such as <i>pax</i> (and its forebears <i>tar</i> and <i>cpio</i>) also provide portable ``archives''. This is a not a duplication; the <i>ar</i> utility is included to provide an interface primarily for <i>make</i> and the compilers, based on a historical model.</p>
+<p>In historical implementations, the <b>-q</b> option (available on XSI-conforming systems) is known to execute quickly because <i>ar</i> does not check on whether the added members are already in the archive. This is useful to bypass the searching otherwise done when creating a large archive piece-by-piece. These remarks may but need not remain true for a brand new implementation of this utility; hence, these remarks have been moved into the RATIONALE.</p>
+<p>BSD implementations historically required applications to provide the <b>-s</b> option whenever the archive was supposed to contain a symbol table. As in this volume of POSIX.1‐2017, System V historically creates or updates an archive symbol table whenever an object file is removed from, added to, or updated in the archive.</p>
+<p>The OPERANDS section requires what might seem to be true without specifying it: the archive cannot truncate the filenames below {NAME_MAX}. Some historical implementations do so, however, causing unexpected results for the application. Therefore, this volume of POSIX.1‐2017 makes the requirement explicit to avoid misunderstandings.</p>
+<p>According to the System V documentation, the options <b>-dmpqrtx</b> are not required to begin with a &lt;hyphen-minus&gt; (<b>'-'</b>). This volume of POSIX.1‐2017 requires that a conforming application use the leading &lt;hyphen-minus&gt;.</p>
+<p>The archive format used by the 4.4 BSD implementation is documented in this RATIONALE as an example:</p>
+
+<p>A file created by <i>ar</i> begins with the ``magic'' string <b>&quot;!&lt;arch&gt;\n&quot;</b>. The rest of the archive is made up of objects, each of which is composed of a header for a file, a possible filename, and the file contents. The header is portable between machine architectures, and, if the file contents are printable, the archive is itself printable.</p><p>The header is made up of six ASCII fields, followed by a two-character trailer. The fields are the object name (16 characters), the file last modification time (12 characters), the user and group IDs (each 6 characters), the file mode (8 characters), and the file size (10 characters). All numeric fields are in decimal, except for the file mode, which is in octal.</p>
+<p>The modification time is the file <i>st_mtime</i> field. The user and group IDs are the file <i>st_uid</i> and <i>st_gid</i> fields. The file mode is the file <i>st_mode</i> field. The file size is the file <i>st_size</i> field. The two-byte trailer is the string <b>&quot;`&lt;newline&gt;&quot;</b>.</p>
+<p>Only the name field has any provision for overflow. If any filename is more than 16 characters in length or contains an embedded space, the string <b>&quot;#1/&quot;</b> followed by the ASCII length of the name is written in the name field. The file size (stored in the archive header) is incremented by the length of the name. The name is then written immediately following the archive header.</p>
+<p>Any unused characters in any of these fields are written as &lt;space&gt; characters. If any fields are their particular maximum number of characters in length, there is no separation between the fields.</p>
+<p>Objects in the archive are always an even number of bytes long; files that are an odd number of bytes long are padded with a &lt;newline&gt;, although the size in the header does not reflect this.</p> <p>The <i>ar</i> utility description requires that (when all its members are valid object files) <i>ar</i> produce an object code library, which the linkage editor can use to extract object modules. If the linkage editor needs a symbol table to permit random access to the archive, <i>ar</i> must provide it; however, <i>ar</i> does not require a symbol table.</p>
+<p>The BSD <b>-o</b> option was omitted. It is a rare conforming application that uses <i>ar</i> to extract object code from a library with concern for its modification time, since this can only be of importance to <i>make</i>. Hence, since this functionality is not deemed important for applications portability, the modification time of the extracted files is set to the current time.</p>
+<p>There is at least one known implementation (for a small computer) that can accommodate only object files for that system, disallowing mixed object and other files. The ability to handle any type of file is not only historical practice for most implementations, but is also a reasonable expectation.</p>
+<p>Consideration was given to changing the output format of <i>ar</i> <b>-tv</b> to the same format as the output of <i>ls</i> <b>-l</b>. This would have made parsing the output of <i>ar</i> the same as that of <i>ls</i>. This was rejected in part because the current <i>ar</i> format is commonly used and changes would break historical usage. Second, <i>ar</i> gives the user ID and group ID in numeric format separated by a &lt;slash&gt;. Changing this to be the user name and group name would not be correct if the archive were moved to a machine that contained a different user database. Since <i>ar</i> cannot know whether the archive was generated on the same machine, it cannot tell what to report.</p>
+<p>The text on the <b>-ur</b> option combination is historical practice—since one filename can easily represent two different files (for example, <b>/a/foo</b> and <b>/b/foo</b>), it is reasonable to replace the file in the archive even when the modification time in the archive is identical to that in the file system.</p> <h2>FUTURE DIRECTIONS</h2>
+<p>None.</p> <h2>SEE ALSO</h2>
+<p><i><i>c99</i></i>, <i><i>date</i></i>, <i><i>fort77</i></i>, <i><i>pax</i></i>, <i><i>strip</i></i></p>
+<p>The Base Definitions volume of POSIX.1‐2017, <i>Chapter 8</i>, <i>Environment Variables</i>, <i>Section 12.2</i>, <i>Utility Syntax Guidelines</i>, <i><b>&lt;unistd.h&gt;</b></i>, description of {POSIX_NO_TRUNC}</p> <h2>COPYRIGHT</h2>
+<p>Portions of this text are reprinted and reproduced in electronic form from IEEE Std 1003.1-2017, Standard for Information Technology -- Portable Operating System Interface (POSIX), The Open Group Base Specifications Issue 7, 2018 Edition, Copyright (C) 2018 by the Institute of Electrical and Electronics Engineers, Inc and The Open Group. In the event of any discrepancy between this version and the original IEEE and The Open Group Standard, the original IEEE and The Open Group Standard is the referee document. The original Standard can be obtained online at http://www.opengroup.org/unix/online.html .</p>
+<p>Any typographical or formatting errors that appear in this page are most likely to have been introduced during the conversion of the source files to man page format. To report such errors, see https://www.kernel.org/doc/man-pages/reporting_bugs.html .</p>

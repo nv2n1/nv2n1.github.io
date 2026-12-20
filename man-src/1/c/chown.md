@@ -1,5 +1,4 @@
 ---
-
 title: "chown(1)"
 name: "chown"
 section: "1"

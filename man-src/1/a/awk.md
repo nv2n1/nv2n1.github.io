@@ -1,1334 +1,876 @@
 ---
-
 title: "awk(1)"
 name: "awk"
 section: "1"
 letter: "a"
 url: "/docs/linux/man/1-awk/"
-description: "gawk – pattern scanning and processing language"
+description: "awk – pattern scanning and processing language"
 ---
 
-<p> gawk - pattern scanning and processing language </p>
-<h2>SYNOPSIS</h2>
-<p> <code>gawk</code> [ POSIX or GNU style options ] <code>-f</code> <i>program-file</i> [ <code>--</code> ] file ... <br/>
- <code>gawk</code> [ POSIX or GNU style options ] [ <code>--</code> ] <i>program-text</i> file ...  </p>
-<h2>DESCRIPTION</h2>
-<p> <i>Gawk</i> is the GNU Project&#8217;s implementation of the AWK programming language. It conforms to the definition of the language in the POSIX 1003.1 standard. This version in turn is based on the description in <i>The AWK Programming Language</i>, by Aho, Kernighan, and Weinberger. <i>Gawk</i> provides the additional features found in the current version of Brian Kernighan&#8217;s <i>awk</i> and numerous GNU-specific extensions. </p>
-<p> The command line consists of options to <i>gawk</i> itself, the AWK program text (if not supplied via the <code>-f</code> or <code>--include</code> options), and values to be made available in the <code>ARGC</code> and <code>ARGV</code> pre-defined AWK variables. </p>
-<p> When <i>gawk</i> is invoked with the <code>--profile</code> option, it starts gathering profiling statistics from the execution of the program. <i>Gawk</i> runs more slowly in this mode, and automatically produces an execution profile in the file <code>awkprof.out</code> when done. See the <code>--profile</code> option, below. </p>
-<p> <i>Gawk</i> also has an integrated debugger. An interactive debugging session can be started by supplying the <code>--debug</code> option to the command line. In this mode of execution, <i>gawk</i> loads the AWK source code and then prompts for debugging commands. <i>Gawk</i> can only debug AWK program source provided with the <code>-f</code> and <code>--include</code> options. The debugger is documented in <i>GAWK: Effective AWK Programming</i>.  </p>
-<h2>OPTION FORMAT</h2>
-<p> <i>Gawk</i> options may be either traditional POSIX-style one letter options, or GNU-style long options. POSIX options start with a single ``-&#8216;&#8216;, while long options start with ``--&#8216;&#8216;. Long options are provided for both GNU-specific features and for POSIX-mandated features. </p>
-<p> <i>Gawk</i>-specific options are typically used in long-option form. Arguments to long options are either joined with the option by an <code>=</code> sign, with no intervening spaces, or they may be provided in the next command line argument. Long options may be abbreviated, as long as the abbreviation remains unique. </p>
-<p> Additionally, every long option has a corresponding short option, so that the option&#8217;s functionality may be used from within <code>#!</code> executable scripts.  </p>
-<h2>OPTIONS</h2>
-<p> <i>Gawk</i> accepts the following options. Standard options are listed first, followed by options for <i>gawk</i> extensions, listed alphabetically by short option. </p>
-<dl>
-<dt><code>-f</code><i> program-file</i></dt>
-
-<dt><code>--file</code><i> program-file</i></dt>
-<dd> <p> Read the AWK program source from the file <i>program-file</i>, instead of from the first command line argument. Multiple <code>-f</code> (or <code>--file</code>) options may be used. Files read with <code>-f</code> are treated as if they begin with an implicit <code>@namespace &quot;awk&quot;</code> statement. </p>
- </dd>
-<dt><code>-F</code><i> fs</i></dt>
-
-<dt><code>--field-separator</code><i> fs</i></dt>
-<dd> <p> Use <i>fs</i> for the input field separator (the value of the <code>FS</code> predefined variable). </p>
- </dd>
-<dd> <p> <code>-v</code><i> var</i><code>=</code><i>val</i> </p>
- </dd>
-<dd> <p> <code>--assign </code><i>var</i><code>=</code><i>val</i> Assign the value <i>val</i> to the variable <i>var</i>, before execution of the program begins. Such variable values are available to the <code>BEGIN</code> rule of an AWK program. </p>
- </dd>
-<dt><code>-b</code></dt>
-
-<dt><code>--characters-as-bytes</code></dt>
-<dd> <p> Treat all input data as single-byte characters. In other words, don&#8217;t pay any attention to the locale information when attempting to process strings as multibyte characters. The <code>--posix</code> option overrides this one. </p>
- </dd>
-<dt><code>-c</code></dt>
-
-<dt><code>--traditional</code></dt>
-<dd> <p> Run in <i>compatibility</i> mode. In compatibility mode, <i>gawk</i> behaves identically to Brian Kernighan&#8217;s <i>awk</i>; none of the GNU-specific extensions are recognized. See <code>GNU EXTENSIONS</code>, below, for more information. </p>
- </dd>
-<dt><code>-C</code></dt>
-
-<dt><code>--copyright</code></dt>
-<dd> <p> Print the short version of the GNU copyright information message on the standard output and exit successfully. </p>
- </dd>
-<dd> <p> <code>-d</code>[<i>file</i>] </p>
- </dd>
-<dd> <p> <code>--dump-variables</code>[<code>=</code><i>file</i>] Print a sorted list of global variables, their types and final values to <i>file</i>. If no <i>file</i> is provided, <i>gawk</i> uses a file named <code>awkvars.out</code> in the current directory. </p>
-<p> Having a list of all the global variables is a good way to look for typographical errors in your programs. You would also use this option if you have a large program with a lot of functions, and you want to be sure that your functions don&#8217;t inadvertently use global variables that you meant to be local. (This is a particularly easy mistake to make with simple variable names like <code>i</code>, <code>j</code>, and so on.) </p>
- </dd>
-<dd> <p> <code>-D</code>[<i>file</i>] </p>
- </dd>
-<dd> <p> <code>--debug</code>[<code>=</code><i>file</i>] Enable debugging of AWK programs. By default, the debugger reads commands interactively from the keyboard (standard input). The optional <i>file</i> argument specifies a file with a list of commands for the debugger to execute non-interactively. </p>
- </dd>
-<dt><code>-e </code><i>program-text</i></dt>
-
-<dt><code>--source</code><i> program-text</i></dt>
-<dd> <p> Use <i>program-text</i> as AWK program source code. This option allows the easy intermixing of library functions (used via the <code>-f</code> and <code>--include</code> options) with source code entered on the command line. It is intended primarily for medium to large AWK programs used in shell scripts. Each argument supplied via <code>-e</code> is treated as if it begins with an implicit <code>@namespace &quot;awk&quot;</code> statement. </p>
- </dd>
-<dt><code>-E </code><i>file</i></dt>
-
-<dt><code>--exec</code><i> file</i></dt>
-<dd> <p> Similar to <code>-f</code>, however, this is option is the last one processed. This should be used with <code>#!</code> scripts, particularly for CGI applications, to avoid passing in options or source code (!) on the command line from a URL. This option disables command-line variable assignments. </p>
- </dd>
-<dt><code>-g</code></dt>
-
-<dt><code>--gen-pot</code></dt>
-<dd> <p> Scan and parse the AWK program, and generate a GNU <code>.pot</code> (Portable Object Template) format file on standard output with entries for all localizable strings in the program. The program itself is not executed. See the GNU <i>gettext</i> distribution for more information on <code>.pot</code> files. </p>
- </dd>
-<dt><code>-h</code></dt>
-
-<dt><code>--help</code></dt>
-<dd> <p> Print a relatively short summary of the available options on the standard output. (Per the <i>GNU Coding Standards</i>, these options cause an immediate, successful exit.) </p>
- </dd>
-<dt><code>-i </code><i>include-file</i></dt>
-
-<dt><code>--include</code><i> include-file</i></dt>
-<dd> <p> Load an awk source library. This searches for the library using the <code>AWKPATH</code> environment variable. If the initial search fails, another attempt will be made after appending the <code>.awk</code> suffix. The file will be loaded only once (i.e., duplicates are eliminated), and the code does not constitute the main program source. Files read with <code>--include</code> are treated as if they begin with an implicit <code>@namespace &quot;awk&quot;</code> statement. </p>
- </dd>
-<dt><code>-l </code><i>lib</i></dt>
-
-<dt><code>--load</code><i> lib</i></dt>
-<dd> <p> Load a <i>gawk</i> extension from the shared library <i>lib</i>. This searches for the library using the <code>AWKLIBPATH</code> environment variable. If the initial search fails, another attempt will be made after appending the default shared library suffix for the platform. The library initialization routine is expected to be named <code>dl_load()</code>. </p>
- </dd>
-<dt><code>-L </code>[<i>value</i>] </dt>
-
-<dt><code>--lint</code>[<code>=</code><i>value</i>] </dt>
-<dd> <p> Provide warnings about constructs that are dubious or non-portable to other AWK implementations. With an optional argument of <code>fatal</code>, lint warnings become fatal errors. This may be drastic, but its use will certainly encourage the development of cleaner AWK programs. With an optional argument of <code>invalid</code>, only warnings about things that are actually invalid are issued. (This is not fully implemented yet.) With an optional argument of <code>no-ext</code>, warnings about <i>gawk</i> extensions are disabled. </p>
- </dd>
-<dt><code>-M</code></dt>
-
-<dt><code>--bignum</code></dt>
-<dd> <p> Force arbitrary precision arithmetic on numbers. This option has no effect if <i>gawk</i> is not compiled to use the GNU MPFR and GMP libraries. (In such a case, <i>gawk</i> issues a warning.) </p>
- </dd>
-<dt><code>-n</code></dt>
-
-<dt><code>--non-decimal-data</code></dt>
-<dd> <p> Recognize octal and hexadecimal values in input data. <i>Use this option with great caution!</i> </p>
- </dd>
-<dt><code>-N</code></dt>
-
-<dt><code>--use-lc-numeric</code></dt>
-<dd> <p> Force <i>gawk</i> to use the locale&#8217;s decimal point character when parsing input data. Although the POSIX standard requires this behavior, and <i>gawk</i> does so when <code>--posix</code> is in effect, the default is to follow traditional behavior and use a period as the decimal point, even in locales where the period is not the decimal point character. This option overrides the default behavior, without the full draconian strictness of the <code>--posix</code> option. </p>
- </dd>
-<dd> <p> <code>-o</code>[<i>file</i>] </p>
- </dd>
-<dd> <p> <code>--pretty-print</code>[<code>=</code><i>file</i>] Output a pretty printed version of the program to <i>file</i>. If no <i>file</i> is provided, <i>gawk</i> uses a file named <code>awkprof.out</code> in the current directory. This option implies <code>--no-optimize</code>. </p>
- </dd>
-<dt><code>-O</code></dt>
-
-<dt><code>--optimize</code></dt>
-<dd> <p> Enable <i>gawk</i>&#8216;s default optimizations upon the internal representation of the program. Currently, this just includes simple constant folding. This option is on by default. </p>
- </dd>
-<dd> <p> <code>-p</code>[<i>prof-file</i>] </p>
- </dd>
-<dd> <p> <code>--profile</code>[<code>=</code><i>prof-file</i>] Start a profiling session, and send the profiling data to <i>prof-file</i>. The default is <code>awkprof.out</code>. The profile contains execution counts of each statement in the program in the left margin and function call counts for each user-defined function. This option implies <code>--no-optimize</code>. </p>
- </dd>
-<dt><code>-P</code></dt>
-
-<dt><code>--posix</code></dt>
-<dd> <p> This turns on <i>compatibility</i> mode, with the following additional restrictions: </p>
- </dd>
-<dl>
-
-<dl>
-<dt>&bull;</dt>
-<dd> <p> <code>\x</code> escape sequences are not recognized. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> You cannot continue lines after <code>?</code> and <code>:</code>. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> The synonym <code>func</code> for the keyword <code>function</code> is not recognized. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> The operators <code>**</code> and <code>**=</code> cannot be used in place of <code>^</code> and <code>^=</code>. </p>
- </dd></dl>
+<h2>PROLOG</h2>
+<p>This manual page is part of the POSIX Programmer's Manual. The Linux implementation of this interface may differ (consult the corresponding Linux manual page for details of Linux behavior), or the interface may not be implemented on Linux.</p> <h2>NAME</h2>
+<p>awk — pattern scanning and processing language</p> <h2>SYNOPSIS</h2>
+<pre><code>awk [-F sepstring] [-v assignment]... program [argument...]
+awk [-F sepstring] -f progfile [-f progfile]... [-v assignment]...
+     [argument...]</code></pre><h2>DESCRIPTION</h2>
+<p>The <i>awk</i> utility shall execute programs written in the <i>awk</i> programming language, which is specialized for textual data manipulation. An <i>awk</i> program is a sequence of patterns and corresponding actions. When input is read that matches a pattern, the action associated with that pattern is carried out.</p>
+<p>Input shall be interpreted as a sequence of records. By default, a record is a line, less its terminating &lt;newline&gt;, but this can be changed by using the <b>RS</b> built-in variable. Each record of input shall be matched in turn against each pattern in the program. For each pattern matched, the associated action shall be executed.</p>
+<p>The <i>awk</i> utility shall interpret each input record as a sequence of fields where, by default, a field is a string of non-&lt;blank&gt; non-&lt;newline&gt; characters. This default &lt;blank&gt; and &lt;newline&gt; field delimiter can be changed by using the <b>FS</b> built-in variable or the <b>-F</b> <i>sepstring</i> option. The <i>awk</i> utility shall denote the first field in a record $1, the second $2, and so on. The symbol $0 shall refer to the entire record; setting any other field causes the re-evaluation of $0. Assigning to $0 shall reset the values of all other fields and the <b>NF</b> built-in variable.</p> <h2>OPTIONS</h2>
+<p>The <i>awk</i> utility shall conform to the Base Definitions volume of POSIX.1‐2017, <i>Section 12.2</i>, <i>Utility Syntax Guidelines</i>.</p>
+<p>The following options shall be supported:</p>
+<dl> 
+<dt><b>-F </b><i>sepstring</i></dt> 
+<dd>Define the input field separator. This option shall be equivalent to:</dd>
+</dl>  <pre>-v FS=<i>sepstring</i></pre> <p>except that if <b>-F</b> <i>sepstring</i> and <b>-v</b> <i>FS=sepstring</i> are both used, it is unspecified whether the <b>FS</b> assignment resulting from <b>-F</b> <i>sepstring</i> is processed in command line order or is processed after the last <b>-v</b> <i>FS=sepstring</i>. See the description of the <b>FS</b> built-in variable, and how it is used, in the EXTENDED DESCRIPTION section.</p> <dl> 
+<dt><b>-f </b><i>progfile</i></dt> 
+<dd>Specify the pathname of the file <i>progfile</i> containing an <i>awk</i> program. A pathname of <b>'-'</b> shall denote the standard input. If multiple instances of this option are specified, the concatenation of the files specified as <i>progfile</i> in the order specified shall be the <i>awk</i> program. The <i>awk</i> program can alternatively be specified in the command line as a single argument.</dd> 
+<dt><b>-v </b><i>assignment</i></dt> 
+<dd> <br/> The application shall ensure that the <i>assignment</i> argument is in the same form as an <i>assignment</i> operand. The specified variable assignment shall occur prior to executing the <i>awk</i> program, including the actions associated with <b>BEGIN</b> patterns (if any). Multiple occurrences of this option can be specified.</dd>
+</dl> <h2>OPERANDS</h2>
+<p>The following operands shall be supported:</p>
+<dl> 
+<dt><i>program</i></dt> 
+<dd>If no <b>-f</b> option is specified, the first operand to <i>awk</i> shall be the text of the <i>awk</i> program. The application shall supply the <i>program</i> operand as a single argument to <i>awk</i>. If the text does not end in a &lt;newline&gt;, <i>awk</i> shall interpret the text as if it did.</dd> 
+<dt><i>argument</i></dt> 
+<dd>Either of the following two types of <i>argument</i> can be intermixed:</dd>
+</dl> <dl> 
+<dt><i>file</i></dt> 
+<dd>A pathname of a file that contains the input to be read, which is matched against the set of patterns in the program. If no <i>file</i> operands are specified, or if a <i>file</i> operand is <b>'-'</b>, the standard input shall be used.</dd> 
+<dt><i>assignment</i></dt> 
+<dd>An operand that begins with an &lt;underscore&gt; or alphabetic character from the portable character set (see the table in the Base Definitions volume of POSIX.1‐2017, <i>Section 6.1</i>, <i>Portable Character Set</i>), followed by a sequence of underscores, digits, and alphabetics from the portable character set, followed by the <b>'='</b> character, shall specify a variable assignment rather than a pathname. The characters before the <b>'='</b> represent the name of an <i>awk</i> variable; if that name is an <i>awk</i> reserved word (see <i>Grammar</i>) the behavior is undefined. The characters following the &lt;equals-sign&gt; shall be interpreted as if they appeared in the <i>awk</i> program preceded and followed by a double-quote (<b>'&quot;'</b>) character, as a <b>STRING</b> token (see <i>Grammar</i>), except that if the last character is an unescaped &lt;backslash&gt;, it shall be interpreted as a literal &lt;backslash&gt; rather than as the first character of the sequence <b>&quot;\&quot;&quot;</b>. The variable shall be assigned the value of that <b>STRING</b> token and, if appropriate, shall be considered a <i>numeric string</i> (see <i>Expressions in awk</i>), the variable shall also be assigned its numeric value. Each such variable assignment shall occur just prior to the processing of the following <i>file</i>, if any. Thus, an assignment before the first <i>file</i> argument shall be executed after the <b>BEGIN</b> actions (if any), while an assignment after the last <i>file</i> argument shall occur before the <b>END</b> actions (if any). If there are no <i>file</i> arguments, assignments shall be executed before processing the standard input.</dd>
+</dl> <h2>STDIN</h2>
+<p>The standard input shall be used only if no <i>file</i> operands are specified, or if a <i>file</i> operand is <b>'-'</b>, or if a <i>progfile</i> option-argument is <b>'-'</b>; see the INPUT FILES section. If the <i>awk</i> program contains no actions and no patterns, but is otherwise a valid <i>awk</i> program, standard input and any <i>file</i> operands shall not be read and <i>awk</i> shall exit with a return status of zero.</p> <h2>INPUT FILES</h2>
+<p>Input files to the <i>awk</i> program from any of the following sources shall be text files:</p>
+<dl> 
+<dt> *</dt> 
+<dd>Any <i>file</i> operands or their equivalents, achieved by modifying the <i>awk</i> variables <b>ARGV</b> and <b>ARGC</b></dd> 
+<dt> *</dt> 
+<dd>Standard input in the absence of any <i>file</i> operands</dd> 
+<dt> *</dt> 
+<dd>Arguments to the <b>getline</b> function</dd>
 </dl>
-<dt><code>-r</code></dt>
-
-<dt><code>--re-interval</code></dt>
-<dd> <p> Enable the use of <i>interval expressions</i> in regular expression matching (see <code>Regular Expressions</code>, below). Interval expressions were not traditionally available in the AWK language. The POSIX standard added them, to make <i>awk</i> and <i>egrep</i> consistent with each other. They are enabled by default, but this option remains for use together with <code>--traditional</code>. </p>
- </dd>
-<dt><code>-s</code></dt>
-
-<dt><code>--no-optimize</code></dt>
-<dd> <p> Disable <i>gawk</i>&#8216;s default optimizations upon the internal representation of the program. </p>
- </dd>
-<dt><code>-S</code></dt>
-
-<dt><code>--sandbox</code></dt>
-<dd> <p> Run <i>gawk</i> in sandbox mode, disabling the <code>system()</code> function, input redirection with <code>getline</code>, output redirection with <code>print</code> and <code>printf</code>, and loading dynamic extensions. Command execution (through pipelines) is also disabled. This effectively blocks a script from accessing local resources, except for the files specified on the command line. </p>
- </dd>
-<dt><code>-t</code></dt>
-
-<dt><code>--lint-old</code></dt>
-<dd> <p> Provide warnings about constructs that are not portable to the original version of UNIX <i>awk</i>. </p>
- </dd>
-<dt><code>-V</code></dt>
-
-<dt><code>--version</code></dt>
-<dd> <p> Print version information for this particular copy of <i>gawk</i> on the standard output. This is useful mainly for knowing if the current copy of <i>gawk</i> on your system is up to date with respect to whatever the Free Software Foundation is distributing. This is also useful when reporting bugs. (Per the <i>GNU Coding Standards</i>, these options cause an immediate, successful exit.) </p>
- </dd>
-<dt><code>--</code></dt>
-<dd> <p> Signal the end of options. This is useful to allow further arguments to the AWK program itself to start with a ``-&#8216;&#8216;. This provides consistency with the argument parsing convention used by most other POSIX programs. </p>
- </dd></dl>
-<p> In compatibility mode, any other options are flagged as invalid, but are otherwise ignored. In normal operation, as long as program text has been supplied, unknown options are passed on to the AWK program in the <code>ARGV</code> array for processing. This is particularly useful for running AWK programs via the <code>#!</code> executable interpreter mechanism. </p>
-<p> For POSIX compatibility, the <code>-W</code> option may be used, followed by the name of a long option.  </p>
-<h2>AWK PROGRAM EXECUTION</h2>
-<p> An AWK program consists of a sequence of optional directives, pattern-action statements, and optional function definitions. </p>
-<dl>
-<dd> <p> <code>@include &quot;</code><i>filename</i><code>&quot; <br/>
- @load &quot;</code><i>filename</i><code>&quot; <br/>
- @namespace &quot;</code><i>name</i><code>&quot; <br/>
- </code><i>pattern</i><code><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code>{ </code><i>action statements</i><code> }</code><br/>
- <br/>
- <code>function </code><i>name</i><code>(</code><i>parameter list</i><code>) { </code><i>statements</i><code> }</code> </p>
- </dd></dl>
-<p> <i>Gawk</i> first reads the program source from the <i>program-file</i>(s) if specified, from arguments to <code>--source</code>, or from the first non-option argument on the command line. The <code>-f</code> and <code>--source</code> options may be used multiple times on the command line. <i>Gawk</i> reads the program text as if all the <i>program-file</i>s and command line source texts had been concatenated together. This is useful for building libraries of AWK functions, without having to include them in each new AWK program that uses them. It also provides the ability to mix library functions with command line programs. </p>
-<p> In addition, lines beginning with <code>@include</code> may be used to include other source files into your program, making library use even easier. This is equivalent to using the <code>--include</code> option. </p>
-<p> Lines beginning with <code>@load</code> may be used to load extension functions into your program. This is equivalent to using the <code>--load</code> option. </p>
-<p> The environment variable <code>AWKPATH</code> specifies a search path to use when finding source files named with the <code>-f</code> and <code>--include</code> options. If this variable does not exist, the default path is <code>&quot;.:/usr/local/share/awk&quot;</code>. (The actual directory may vary, depending upon how <i>gawk</i> was built and installed.) If a file name given to the <code>-f</code> option contains a ``/&#8216;&#8216; character, no path search is performed. </p>
-<p> The environment variable <code>AWKLIBPATH</code> specifies a search path to use when finding source files named with the <code>--load</code> option. If this variable does not exist, the default path is <code>&quot;/usr/local/lib/gawk&quot;</code>. (The actual directory may vary, depending upon how <i>gawk</i> was built and installed.) </p>
-<p> <i>Gawk</i> executes AWK programs in the following order. First, all variable assignments specified via the <code>-v</code> option are performed. Next, <i>gawk</i> compiles the program into an internal form. Then, <i>gawk</i> executes the code in the <code>BEGIN</code> rule(s) (if any), and then proceeds to read each file named in the <code>ARGV</code> array (up to <code>ARGV[ARGC-1]</code>). If there are no files named on the command line, <i>gawk</i> reads the standard input. </p>
-<p> If a filename on the command line has the form <i>var</i><code>=</code><i>val</i> it is treated as a variable assignment. The variable <i>var</i> will be assigned the value <i>val</i>. (This happens after any <code>BEGIN</code> rule(s) have been run.) Command line variable assignment is most useful for dynamically assigning values to the variables AWK uses to control how input is broken into fields and records. It is also useful for controlling state if multiple passes are needed over a single data file. </p>
-<p> If the value of a particular element of <code>ARGV</code> is empty (<code>&quot;&quot;</code>), <i>gawk</i> skips over it. </p>
-<p> For each input file, if a <code>BEGINFILE</code> rule exists, <i>gawk</i> executes the associated code before processing the contents of the file. Similarly, <i>gawk</i> executes the code associated with <code>ENDFILE</code> after processing the file. </p>
-<p> For each record in the input, <i>gawk</i> tests to see if it matches any <i>pattern</i> in the AWK program. For each pattern that the record matches, <i>gawk</i> executes the associated <i>action</i>. The patterns are tested in the order they occur in the program. </p>
-<p> Finally, after all the input is exhausted, <i>gawk</i> executes the code in the <code>END</code> rule(s) (if any).  </p>
-<h3>Command Line Directories</h3>
-<p> According to POSIX, files named on the <i>awk</i> command line must be text files. The behavior is ``undefined&#8217;&#8216; if they are not. Most versions of <i>awk</i> treat a directory on the command line as a fatal error. </p>
-<p> Starting with version 4.0 of <i>gawk</i>, a directory on the command line produces a warning, but is otherwise skipped. If either of the <code>--posix</code> or <code>--traditional</code> options is given, then <i>gawk</i> reverts to treating directories on the command line as a fatal error.  </p>
-<h2>VARIABLES, RECORDS AND FIELDS</h2>
-<p> AWK variables are dynamic; they come into existence when they are first used. Their values are either floating-point numbers or strings, or both, depending upon how they are used. Additionally, <i>gawk</i> allows variables to have regular-expression type. AWK also has one dimensional arrays; arrays with multiple dimensions may be simulated. <i>Gawk</i> provides true arrays of arrays; see <code>Arrays</code>, below. Several pre-defined variables are set as a program runs; these are described as needed and summarized below.  </p>
-<h3>Records</h3>
-<p> Normally, records are separated by newline characters. You can control how records are separated by assigning values to the built-in variable <code>RS</code>. If <code>RS</code> is any single character, that character separates records. Otherwise, <code>RS</code> is a regular expression. Text in the input that matches this regular expression separates the record. However, in compatibility mode, only the first character of its string value is used for separating records. If <code>RS</code> is set to the null string, then records are separated by empty lines. When <code>RS</code> is set to the null string, the newline character always acts as a field separator, in addition to whatever value <code>FS</code> may have.  </p>
-<h3>Fields</h3>
-<p> As each input record is read, <i>gawk</i> splits the record into <i>fields</i>, using the value of the <code>FS</code> variable as the field separator. If <code>FS</code> is a single character, fields are separated by that character. If <code>FS</code> is the null string, then each individual character becomes a separate field. Otherwise, <code>FS</code> is expected to be a full regular expression. In the special case that <code>FS</code> is a single space, fields are separated by runs of spaces and/or tabs and/or newlines. <code>NOTE</code>: The value of <code>IGNORECASE</code> (see below) also affects how fields are split when <code>FS</code> is a regular expression, and how records are separated when <code>RS</code> is a regular expression. </p>
-<p> If the <code>FIELDWIDTHS</code> variable is set to a space-separated list of numbers, each field is expected to have fixed width, and <i>gawk</i> splits up the record using the specified widths. Each field width may optionally be preceded by a colon-separated value specifying the number of characters to skip before the field starts. The value of <code>FS</code> is ignored. Assigning a new value to <code>FS</code> or <code>FPAT</code> overrides the use of <code>FIELDWIDTHS</code>. </p>
-<p> Similarly, if the <code>FPAT</code> variable is set to a string representing a regular expression, each field is made up of text that matches that regular expression. In this case, the regular expression describes the fields themselves, instead of the text that separates the fields. Assigning a new value to <code>FS</code> or <code>FIELDWIDTHS</code> overrides the use of <code>FPAT</code>. </p>
-<p> Each field in the input record may be referenced by its position: <code>$1</code>, <code>$2</code>, and so on. <code>$0</code> is the whole record, including leading and trailing whitespace. Fields need not be referenced by constants: </p>
-<dl>
-<dd> <p> <code> n = 5 <br/>
- print $n </code> </p>
- </dd></dl>
-<p> prints the fifth field in the input record. </p>
-<p> The variable <code>NF</code> is set to the total number of fields in the input record. </p>
-<p> References to non-existent fields (i.e., fields after <code>$NF</code>) produce the null string. However, assigning to a non-existent field (e.g., <code>$(NF+2) = 5</code>) increases the value of <code>NF</code>, creates any intervening fields with the null string as their values, and causes the value of <code>$0</code> to be recomputed, with the fields being separated by the value of <code>OFS</code>. References to negative numbered fields cause a fatal error. Decrementing <code>NF</code> causes the values of fields past the new value to be lost, and the value of <code>$0</code> to be recomputed, with the fields being separated by the value of <code>OFS</code>. </p>
-<p> Assigning a value to an existing field causes the whole record to be rebuilt when <code>$0</code> is referenced. Similarly, assigning a value to <code>$0</code> causes the record to be resplit, creating new values for the fields.  </p>
-<h3>Built-in Variables</h3>
-<p> <i>Gawk</i>&#8216;s built-in variables are: </p>
-<dl>
-<dt><code>ARGC</code></dt>
-<dd> <p> The number of command line arguments (does not include options to <i>gawk</i>, or the program source). </p>
- </dd>
-<dt><code>ARGIND</code></dt>
-<dd> <p> The index in <code>ARGV</code> of the current file being processed. </p>
- </dd>
-<dt><code>ARGV</code></dt>
-<dd> <p> Array of command line arguments. The array is indexed from 0 to <code>ARGC</code> - 1. Dynamically changing the contents of <code>ARGV</code> can control the files used for data. </p>
- </dd>
-<dt><code>BINMODE</code></dt>
-<dd> <p> On non-POSIX systems, specifies use of ``binary&#8217;&#8216; mode for all file I/O. Numeric values of 1, 2, or 3, specify that input files, output files, or all files, respectively, should use binary I/O. String values of <code>&quot;r&quot;</code>, or <code>&quot;w&quot;</code> specify that input files, or output files, respectively, should use binary I/O. String values of <code>&quot;rw&quot;</code> or <code>&quot;wr&quot;</code> specify that all files should use binary I/O. Any other string value is treated as <code>&quot;rw&quot;</code>, but generates a warning message. </p>
- </dd>
-<dt><code>CONVFMT</code></dt>
-<dd> <p> The conversion format for numbers, <code>&quot;%.6g&quot;</code>, by default. </p>
- </dd>
-<dt><code>ENVIRON</code></dt>
-<dd> <p> An array containing the values of the current environment. The array is indexed by the environment variables, each element being the value of that variable (e.g., <code>ENVIRON[&quot;HOME&quot;]</code> might be <code>&quot;/home/arnold&quot;</code>). </p>
-<p> In POSIX mode, changing this array does not affect the environment seen by programs which <i>gawk</i> spawns via redirection or the <code>system()</code> function. Otherwise, <i>gawk</i> updates its real environment so that programs it spawns see the changes. </p>
- </dd>
-<dt><code>ERRNO</code></dt>
-<dd> <p> If a system error occurs either doing a redirection for <code>getline</code>, during a read for <code>getline</code>, or during a <code>close()</code>, then <code>ERRNO</code> is set to a string describing the error. The value is subject to translation in non-English locales. If the string in <code>ERRNO</code> corresponds to a system error in the <i><a href="/docs/linux/man/3-errno/">errno</a></i>(3) variable, then the numeric value can be found in <code>PROCINFO[errno].</code> For non-system errors, <code>PROCINFO[errno]</code> will be zero. </p>
- </dd>
-<dt><code>FIELDWIDTHS</code></dt>
-<dd> <p> A whitespace-separated list of field widths. When set, <i>gawk</i> parses the input into fields of fixed width, instead of using the value of the <code>FS</code> variable as the field separator. Each field width may optionally be preceded by a colon-separated value specifying the number of characters to skip before the field starts. See <code>Fields</code>, above. </p>
- </dd>
-<dt><code>FILENAME</code></dt>
-<dd> <p> The name of the current input file. If no files are specified on the command line, the value of <code>FILENAME</code> is ``-&#8216;&#8216;. However, <code>FILENAME</code> is undefined inside the <code>BEGIN</code> rule (unless set by <code>getline</code>). </p>
- </dd>
-<dt><code>FNR</code></dt>
-<dd> <p> The input record number in the current input file. </p>
- </dd>
-<dt><code>FPAT</code></dt>
-<dd> <p> A regular expression describing the contents of the fields in a record. When set, <i>gawk</i> parses the input into fields, where the fields match the regular expression, instead of using the value of <code>FS</code> as the field separator. See <code>Fields</code>, above. </p>
- </dd>
-<dt><code>FS</code></dt>
-<dd> <p> The input field separator, a space by default. See <code>Fields</code>, above. </p>
- </dd>
-<dt><code>FUNCTAB</code></dt>
-<dd> <p> An array whose indices and corresponding values are the names of all the user-defined or extension functions in the program. <code>NOTE</code>: You may not use the <code>delete</code> statement with the <code>FUNCTAB</code> array. </p>
- </dd>
-<dt><code>IGNORECASE</code></dt>
-<dd> <p> Controls the case-sensitivity of all regular expression and string operations. If <code>IGNORECASE</code> has a non-zero value, then string comparisons and pattern matching in rules, field splitting with <code>FS</code> and <code>FPAT</code>, record separating with <code>RS</code>, regular expression matching with <code>~</code> and <code>!~</code>, and the <code>gensub()</code>, <code>gsub()</code>, <code>index()</code>, <code>match()</code>, <code>patsplit()</code>, <code>split()</code>, and <code>sub()</code> built-in functions all ignore case when doing regular expression operations. <code>NOTE</code>: Array subscripting is <i>not</i> affected. However, the <code>asort()</code> and <code>asorti()</code> functions are affected. </p>
-<p> Thus, if <code>IGNORECASE</code> is not equal to zero, <code>/aB/</code> matches all of the strings <code>&quot;ab&quot;</code>, <code>&quot;aB&quot;</code>, <code>&quot;Ab&quot;</code>, and <code>&quot;AB&quot;</code>. As with all AWK variables, the initial value of <code>IGNORECASE</code> is zero, so all regular expression and string operations are normally case-sensitive. </p>
- </dd>
-<dt><code>LINT</code></dt>
-<dd> <p> Provides dynamic control of the <code>--lint</code> option from within an AWK program. When true, <i>gawk</i> prints lint warnings. When false, it does not. The values allowed for the <code>--lint</code> option may also be assigned to <code>LINT</code>, with the same effects. Any other true value just prints warnings. </p>
- </dd>
-<dt><code>NF</code></dt>
-<dd> <p> The number of fields in the current input record. </p>
- </dd>
-<dt><code>NR</code></dt>
-<dd> <p> The total number of input records seen so far. </p>
- </dd>
-<dt><code>OFMT</code></dt>
-<dd> <p> The output format for numbers, <code>&quot;%.6g&quot;</code>, by default. </p>
- </dd>
-<dt><code>OFS</code></dt>
-<dd> <p> The output field separator, a space by default. </p>
- </dd>
-<dt><code>ORS</code></dt>
-<dd> <p> The output record separator, by default a newline. </p>
- </dd>
-<dt><code>PREC</code></dt>
-<dd> <p> The working precision of arbitrary precision floating-point numbers, 53 by default. </p>
- </dd>
-<dt><code>PROCINFO</code></dt>
-<dd> <p> The elements of this array provide access to information about the running AWK program. On some systems, there may be elements in the array, <code>&quot;group1&quot;</code> through <code>&quot;group</code><i>n</i><code>&quot;</code> for some <i>n</i>, which is the number of supplementary groups that the process has. Use the <code>in</code> operator to test for these elements. The following elements are guaranteed to be available: </p>
- </dd>
-<dl>
-
-<dl>
-<dt><code>PROCINFO[&quot;argv&quot;]</code></dt>
-<dd> <p> The command line arguments as received by <i>gawk</i> at the C-language level. The subscripts start from zero. </p>
- </dd>
-<dt><code>PROCINFO[&quot;egid&quot;]</code></dt>
-<dd> <p> The value of the <i><a href="/docs/linux/man/2-getegid/">getegid</a></i>(2) system call. </p>
- </dd>
-<dt><code>PROCINFO[&quot;errno&quot;]</code></dt>
-<dd> <p> The value of <i><a href="/docs/linux/man/3-errno/">errno</a></i>(3) when <code>ERRNO</code> is set to the associated error message. </p>
- </dd>
-<dt><code>PROCINFO[&quot;euid&quot;]</code></dt>
-<dd> <p> The value of the <i><a href="/docs/linux/man/2-geteuid/">geteuid</a></i>(2) system call. </p>
- </dd>
-<dt><code>PROCINFO[&quot;FS&quot;]</code></dt>
-<dd> <p> <code>&quot;FS&quot;</code> if field splitting with <code>FS</code> is in effect, <code>&quot;FPAT&quot;</code> if field splitting with <code>FPAT</code> is in effect, <code>&quot;FIELDWIDTHS&quot;</code> if field splitting with <code>FIELDWIDTHS</code> is in effect, or <code>&quot;API&quot;</code> if API input parser field splitting is in effect. </p>
- </dd>
-<dt><code>PROCINFO[&quot;gid&quot;]</code></dt>
-<dd> <p> The value of the <i><a href="/docs/linux/man/2-getgid/">getgid</a></i>(2) system call. </p>
- </dd>
-<dt><code>PROCINFO[&quot;identifiers&quot;]</code></dt>
-<dd> <p> A subarray, indexed by the names of all identifiers used in the text of the AWK program. The values indicate what <i>gawk</i> knows about the identifiers after it has finished parsing the program; they are <i>not</i> updated while the program runs. For each identifier, the value of the element is one of the following: </p>
- </dd>
-<dl>
-
-<dl>
-<dt><code>&quot;array&quot;</code></dt>
-<dd> <p> The identifier is an array. </p>
- </dd>
-<dt><code>&quot;builtin&quot;</code></dt>
-<dd> <p> The identifier is a built-in function. </p>
- </dd>
-<dt><code>&quot;extension&quot;</code></dt>
-<dd> <p> The identifier is an extension function loaded via <code>@load</code> or <code>--load</code>. </p>
- </dd>
-<dt><code>&quot;scalar&quot;</code></dt>
-<dd> <p> The identifier is a scalar. </p>
- </dd>
-<dt><code>&quot;untyped&quot;</code></dt>
-<dd> <p> The identifier is untyped (could be used as a scalar or array, <i>gawk</i> doesn&#8217;t know yet). </p>
- </dd>
-<dt><code>&quot;user&quot;</code></dt>
-<dd> <p> The identifier is a user-defined function. </p>
- </dd></dl>
+<p>Whether the variable <b>RS</b> is set to a value other than a &lt;newline&gt; or not, for these files, implementations shall support records terminated with the specified separator up to {LINE_MAX} bytes and may support longer records.</p>
+<p>If <b>-f</b> <i>progfile</i> is specified, the application shall ensure that the files named by each of the <i>progfile</i> option-arguments are text files and their concatenation, in the same order as they appear in the arguments, is an <i>awk</i> program.</p> <h2>ENVIRONMENT VARIABLES</h2>
+<p>The following environment variables shall affect the execution of <i>awk</i>:</p>
+<dl> 
+<dt><i>LANG</i></dt> 
+<dd>Provide a default value for the internationalization variables that are unset or null. (See the Base Definitions volume of POSIX.1‐2017, <i>Section 8.2</i>, <i>Internationalization Variables</i> for the precedence of internationalization variables used to determine the values of locale categories.)</dd> 
+<dt><i>LC_ALL</i></dt> 
+<dd>If set to a non-empty string value, override the values of all the other internationalization variables.</dd> 
+<dt><i>LC_COLLATE</i></dt> 
+<dd> <br/> Determine the locale for the behavior of ranges, equivalence classes, and multi-character collating elements within regular expressions and in comparisons of string values.</dd> 
+<dt><i>LC_CTYPE</i></dt> 
+<dd>Determine the locale for the interpretation of sequences of bytes of text data as characters (for example, single-byte as opposed to multi-byte characters in arguments and input files), the behavior of character classes within regular expressions, the identification of characters as letters, and the mapping of uppercase and lowercase characters for the <b>toupper</b> and <b>tolower</b> functions.</dd> 
+<dt><i>LC_MESSAGES</i></dt> 
+<dd> <br/> Determine the locale that should be used to affect the format and contents of diagnostic messages written to standard error.</dd> 
+<dt><i>LC_NUMERIC</i></dt> 
+<dd> <br/> Determine the radix character used when interpreting numeric input, performing conversions between numeric and string values, and formatting numeric output. Regardless of locale, the &lt;period&gt; character (the decimal-point character of the POSIX locale) is the decimal-point character recognized in processing <i>awk</i> programs (including assignments in command line arguments).</dd> 
+<dt><i>NLSPATH</i></dt> 
+<dd>Determine the location of message catalogs for the processing of <i>LC_MESSAGES</i>.</dd> 
+<dt><i>PATH</i></dt> 
+<dd>Determine the search path when looking for commands executed by <i>system</i>(<i>expr</i>), or input and output pipes; see the Base Definitions volume of POSIX.1‐2017, <i>Chapter 8</i>, <i>Environment Variables</i>.</dd>
 </dl>
-<dt><code>PROCINFO[&quot;pgrpid&quot;]</code></dt>
-<dd> <p> The value of the <i><a href="/docs/linux/man/2-getpgrp/">getpgrp</a></i>(2) system call. </p>
- </dd>
-<dt><code>PROCINFO[&quot;pid&quot;]</code></dt>
-<dd> <p> The value of the <i><a href="/docs/linux/man/2-getpid/">getpid</a></i>(2) system call. </p>
- </dd>
-<dt><code>PROCINFO[&quot;platform&quot;]</code></dt>
-<dd> <p> A string indicating the platform for which <i>gawk</i> was compiled. It is one of: </p>
- </dd>
-<dl>
+<p>In addition, all environment variables shall be visible via the <i>awk</i> variable <b>ENVIRON</b>.</p> <h2>ASYNCHRONOUS EVENTS</h2>
+<p>Default.</p> <h2>STDOUT</h2>
+<p>The nature of the output files depends on the <i>awk</i> program.</p> <h2>STDERR</h2>
+<p>The standard error shall be used only for diagnostic messages.</p> <h2>OUTPUT FILES</h2>
+<p>The nature of the output files depends on the <i>awk</i> program.</p> <h2>EXTENDED DESCRIPTION</h2> <h3>Overall Program Structure</h3>
+<p>An <i>awk</i> program is composed of pairs of the form:</p>
+ <pre><i>pattern</i> { <i>action</i> }</pre> <p>Either the pattern or the action (including the enclosing brace characters) can be omitted.</p>
+<p>A missing pattern shall match any record of input, and a missing action shall be equivalent to:</p>
+ <pre>{ print }</pre> <p>Execution of the <i>awk</i> program shall start by first executing the actions associated with all <b>BEGIN</b> patterns in the order they occur in the program. Then each <i>file</i> operand (or standard input if no files were specified) shall be processed in turn by reading data from the file until a record separator is seen (&lt;newline&gt; by default). Before the first reference to a field in the record is evaluated, the record shall be split into fields, according to the rules in <i>Regular Expressions</i>, using the value of <b>FS</b> that was current at the time the record was read. Each pattern in the program then shall be evaluated in the order of occurrence, and the action associated with each pattern that matches the current record executed. The action for a matching pattern shall be executed before evaluating subsequent patterns. Finally, the actions associated with all <b>END</b> patterns shall be executed in the order they occur in the program.</p> <h3>Expressions in awk</h3>
+<p>Expressions describe computations used in <i>patterns</i> and <i>actions</i>. In the following table, valid expression operations are given in groups from highest precedence first to lowest precedence last, with equal-precedence operators grouped between horizontal lines. In expression evaluation, where the grammar is formally ambiguous, higher precedence operators shall be evaluated before lower precedence operators. In this table <i>expr</i>, <i>expr1</i>, <i>expr2</i>, and <i>expr3</i> represent any expression, while lvalue represents any entity that can be assigned to (that is, on the left side of an assignment operator). The precise syntax of expressions is given in <i>Grammar</i>.</p>
+<p> <br/> <b>Table 4-1: Expressions in Decreasing Precedence in </b><i>awk</i><b></b> <br/>
+</p>
+<table style="border-style: solid;"> <tr style="border-bottom-style: solid;"> <td style="text-align: center; border-right-style: solid;"><b>Syntax</b></td> <td style="text-align: center; border-right-style: solid;"><b>Name</b></td> <td style="text-align: center; border-right-style: solid;"><b>Type of Result</b></td> <td style="text-align: center;"><b>Associativity</b></td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">( <i>expr</i> )</td> <td style="border-right-style: solid;">Grouping</td> <td style="border-right-style: solid;">Type of <i>expr</i></td> <td>N/A</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">$<i>expr</i></td> <td style="border-right-style: solid;">Field reference</td> <td style="border-right-style: solid;">String</td> <td>N/A</td> </tr> <tr> <td style="border-right-style: solid;">lvalue ++</td> <td style="border-right-style: solid;">Post-increment</td> <td style="border-right-style: solid;">Numeric</td> <td>N/A</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">lvalue --</td> <td style="border-right-style: solid;">Post-decrement</td> <td style="border-right-style: solid;">Numeric</td> <td>N/A</td> </tr> <tr> <td style="border-right-style: solid;">++ lvalue</td> <td style="border-right-style: solid;">Pre-increment</td> <td style="border-right-style: solid;">Numeric</td> <td>N/A</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">-- lvalue</td> <td style="border-right-style: solid;">Pre-decrement</td> <td style="border-right-style: solid;">Numeric</td> <td>N/A</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;"><i>expr</i> ^ <i>expr</i></td> <td style="border-right-style: solid;">Exponentiation</td> <td style="border-right-style: solid;">Numeric</td> <td>Right</td> </tr> <tr> <td style="border-right-style: solid;">! <i>expr</i></td> <td style="border-right-style: solid;">Logical not</td> <td style="border-right-style: solid;">Numeric</td> <td>N/A</td> </tr> <tr> <td style="border-right-style: solid;">+ <i>expr</i></td> <td style="border-right-style: solid;">Unary plus</td> <td style="border-right-style: solid;">Numeric</td> <td>N/A</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">- <i>expr</i></td> <td style="border-right-style: solid;">Unary minus</td> <td style="border-right-style: solid;">Numeric</td> <td>N/A</td> </tr> <tr> <td style="border-right-style: solid;"><i>expr</i> * <i>expr</i></td> <td style="border-right-style: solid;">Multiplication</td> <td style="border-right-style: solid;">Numeric</td> <td>Left</td> </tr> <tr> <td style="border-right-style: solid;"><i>expr</i> / <i>expr</i></td> <td style="border-right-style: solid;">Division</td> <td style="border-right-style: solid;">Numeric</td> <td>Left</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;"><i>expr</i> % <i>expr</i></td> <td style="border-right-style: solid;">Modulus</td> <td style="border-right-style: solid;">Numeric</td> <td>Left</td> </tr> <tr> <td style="border-right-style: solid;"><i>expr</i> + <i>expr</i></td> <td style="border-right-style: solid;">Addition</td> <td style="border-right-style: solid;">Numeric</td> <td>Left</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;"><i>expr</i> - <i>expr</i></td> <td style="border-right-style: solid;">Subtraction</td> <td style="border-right-style: solid;">Numeric</td> <td>Left</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;"><i>expr</i> <i>expr</i></td> <td style="border-right-style: solid;">String concatenation</td> <td style="border-right-style: solid;">String</td> <td>Left</td> </tr> <tr> <td style="border-right-style: solid;"><i>expr</i> &lt; <i>expr</i></td> <td style="border-right-style: solid;">Less than</td> <td style="border-right-style: solid;">Numeric</td> <td>None</td> </tr> <tr> <td style="border-right-style: solid;"><i>expr</i> &lt;= <i>expr</i></td> <td style="border-right-style: solid;">Less than or equal to</td> <td style="border-right-style: solid;">Numeric</td> <td>None</td> </tr> <tr> <td style="border-right-style: solid;"><i>expr</i> != <i>expr</i></td> <td style="border-right-style: solid;">Not equal to</td> <td style="border-right-style: solid;">Numeric</td> <td>None</td> </tr> <tr> <td style="border-right-style: solid;"><i>expr</i> == <i>expr</i></td> <td style="border-right-style: solid;">Equal to</td> <td style="border-right-style: solid;">Numeric</td> <td>None</td> </tr> <tr> <td style="border-right-style: solid;"><i>expr</i> &gt; <i>expr</i></td> <td style="border-right-style: solid;">Greater than</td> <td style="border-right-style: solid;">Numeric</td> <td>None</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;"><i>expr</i> &gt;= <i>expr</i></td> <td style="border-right-style: solid;">Greater than or equal to</td> <td style="border-right-style: solid;">Numeric</td> <td>None</td> </tr> <tr> <td style="border-right-style: solid;"><i>expr</i> ~ <i>expr</i></td> <td style="border-right-style: solid;">ERE match</td> <td style="border-right-style: solid;">Numeric</td> <td>None</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;"><i>expr</i> !~ <i>expr</i></td> <td style="border-right-style: solid;">ERE non-match</td> <td style="border-right-style: solid;">Numeric</td> <td>None</td> </tr> <tr> <td style="border-right-style: solid;"><i>expr</i> in array</td> <td style="border-right-style: solid;">Array membership</td> <td style="border-right-style: solid;">Numeric</td> <td>Left</td> </tr> <tr> <td style="border-right-style: solid;">( <i>index</i> ) in <i>array</i></td> <td style="border-right-style: solid;">Multi-dimension array</td> <td style="border-right-style: solid;">Numeric</td> <td>Left</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;">membership</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;"><i>expr</i> &amp;&amp; <i>expr</i></td> <td style="border-right-style: solid;">Logical AND</td> <td style="border-right-style: solid;">Numeric</td> <td>Left</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;"><i>expr</i> || <i>expr</i></td> <td style="border-right-style: solid;">Logical OR</td> <td style="border-right-style: solid;">Numeric</td> <td>Left</td> </tr> <tr> <td style="border-right-style: solid;"><i>expr1</i> ? <i>expr2</i> : <i>expr3</i></td> <td style="border-right-style: solid;">Conditional expression</td> <td style="border-right-style: solid;">Type of selected</td> <td>Right</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"><i>expr2</i> or <i>expr3</i></td> </tr> <tr> <td style="border-right-style: solid;">lvalue ^= <i>expr</i></td> <td style="border-right-style: solid;">Exponentiation assignment</td> <td style="border-right-style: solid;">Numeric</td> <td>Right</td> </tr> <tr> <td style="border-right-style: solid;">lvalue %= <i>expr</i></td> <td style="border-right-style: solid;">Modulus assignment</td> <td style="border-right-style: solid;">Numeric</td> <td>Right</td> </tr> <tr> <td style="border-right-style: solid;">lvalue *= <i>expr</i></td> <td style="border-right-style: solid;">Multiplication assignment</td> <td style="border-right-style: solid;">Numeric</td> <td>Right</td> </tr> <tr> <td style="border-right-style: solid;">lvalue /= <i>expr</i></td> <td style="border-right-style: solid;">Division assignment</td> <td style="border-right-style: solid;">Numeric</td> <td>Right</td> </tr> <tr> <td style="border-right-style: solid;">lvalue += <i>expr</i></td> <td style="border-right-style: solid;">Addition assignment</td> <td style="border-right-style: solid;">Numeric</td> <td>Right</td> </tr> <tr> <td style="border-right-style: solid;">lvalue -= <i>expr</i></td> <td style="border-right-style: solid;">Subtraction assignment</td> <td style="border-right-style: solid;">Numeric</td> <td>Right</td> </tr> <tr> <td style="border-right-style: solid;">lvalue = <i>expr</i></td> <td style="border-right-style: solid;">Assignment</td> <td style="border-right-style: solid;">Type of <i>expr</i></td> <td>Right</td> </tr>
+</table>
+<p>Each expression shall have either a string value, a numeric value, or both. Except as stated for specific contexts, the value of an expression shall be implicitly converted to the type needed for the context in which it is used. A string value shall be converted to a numeric value either by the equivalent of the following calls to functions defined by the ISO C standard:</p>
+ <pre>setlocale(LC_NUMERIC, &quot;&quot;);
+<i>numeric_value</i> = atof(<i>string_value</i>);</pre> <p>or by converting the initial portion of the string to type <b>double</b> representation as follows:</p>
 
-<dl>
-<dt><code>&quot;djgpp&quot;</code>, <code>&quot;mingw&quot;</code></dt>
-<dd> <p> Microsoft Windows, using either DJGPP, or MinGW, respectively. </p>
- </dd>
-<dt><code>&quot;os2&quot;</code></dt>
-<dd> <p> OS/2. </p>
- </dd>
-<dt><code>&quot;posix&quot;</code></dt>
-<dd> <p> GNU/Linux, Cygwin, Mac OS X, and legacy Unix systems. </p>
- </dd>
-<dt><code>&quot;vms&quot;</code></dt>
-<dd> <p> OpenVMS or Vax/VMS. </p>
- </dd></dl>
+<p>The input string is decomposed into two parts: an initial, possibly empty, sequence of white-space characters (as specified by <i>isspace</i>()) and a subject sequence interpreted as a floating-point constant.</p><p>The expected form of the subject sequence is an optional <b>'+'</b> or <b>'-'</b> sign, then a non-empty sequence of digits optionally containing a &lt;period&gt;, then an optional exponent part. An exponent part consists of <b>'e'</b> or <b>'E'</b>, followed by an optional sign, followed by one or more decimal digits.</p>
+<p>The sequence starting with the first digit or the &lt;period&gt; (whichever occurs first) is interpreted as a floating constant of the C language, and if neither an exponent part nor a &lt;period&gt; appears, a &lt;period&gt; is assumed to follow the last digit in the string. If the subject sequence begins with a &lt;hyphen-minus&gt;, the value resulting from the conversion is negated.</p> <p>A numeric value that is exactly equal to the value of an integer (see <i>Section 1.1.2</i>, <i>Concepts Derived from the ISO C Standard</i>) shall be converted to a string by the equivalent of a call to the <b>sprintf</b> function (see <i>String Functions</i>) with the string <b>&quot;%d&quot;</b> as the <i>fmt</i> argument and the numeric value being converted as the first and only <i>expr</i> argument. Any other numeric value shall be converted to a string by the equivalent of a call to the <b>sprintf</b> function with the value of the variable <b>CONVFMT</b> as the <i>fmt</i> argument and the numeric value being converted as the first and only <i>expr</i> argument. The result of the conversion is unspecified if the value of <b>CONVFMT</b> is not a floating-point format specification. This volume of POSIX.1‐2017 specifies no explicit conversions between numbers and strings. An application can force an expression to be treated as a number by adding zero to it, or can force it to be treated as a string by concatenating the null string (<b>&quot;&quot;</b>) to it.</p>
+<p>A string value shall be considered a <i>numeric string</i> if it comes from one of the following:</p>
+<dl> 
+<dt> 1.</dt> 
+<dd>Field variables</dd> 
+<dt> 2.</dt> 
+<dd>Input from the <i>getline</i>() function</dd> 
+<dt> 3.</dt> 
+<dd><b>FILENAME</b></dd> 
+<dt> 4.</dt> 
+<dd><b>ARGV</b> array elements</dd> 
+<dt> 5.</dt> 
+<dd><b>ENVIRON</b> array elements</dd> 
+<dt> 6.</dt> 
+<dd>Array elements created by the <i>split</i>() function</dd> 
+<dt> 7.</dt> 
+<dd>A command line variable assignment</dd> 
+<dt> 8.</dt> 
+<dd>Variable assignment from another numeric string variable</dd>
 </dl>
-<dt><code>PROCINFO[&quot;ppid&quot;]</code></dt>
-<dd> <p> The value of the <i><a href="/docs/linux/man/2-getppid/">getppid</a></i>(2) system call. </p>
- </dd>
-<dt><code>PROCINFO[&quot;strftime&quot;]</code></dt>
-<dd> <p> The default time format string for <code>strftime()</code>. Changing its value affects how <code>strftime()</code> formats time values when called with no arguments. </p>
- </dd>
-<dt><code>PROCINFO[&quot;uid&quot;]</code></dt>
-<dd> <p> The value of the <i><a href="/docs/linux/man/2-getuid/">getuid</a></i>(2) system call. </p>
- </dd>
-<dt><code>PROCINFO[&quot;version&quot;]</code></dt>
-<dd> <p> The version of <i>gawk</i>. </p>
- </dd></dl>
-<p> The following elements are present if loading dynamic extensions is available: </p>
-<dl>
-<dt><code>PROCINFO[&quot;api_major&quot;]</code></dt>
-<dd> <p> The major version of the extension API. </p>
- </dd>
-<dt><code>PROCINFO[&quot;api_minor&quot;]</code></dt>
-<dd> <p> The minor version of the extension API. </p>
- </dd></dl>
-<p> The following elements are available if MPFR support is compiled into <i>gawk</i>: </p>
-<dl>
-<dt><code>PROCINFO[&quot;gmp_version&quot;]</code></dt>
-<dd> <p> The version of the GNU GMP library used for arbitrary precision number support in <i>gawk</i>. </p>
- </dd>
-<dt><code>PROCINFO[&quot;mpfr_version&quot;]</code></dt>
-<dd> <p> The version of the GNU MPFR library used for arbitrary precision number support in <i>gawk</i>. </p>
- </dd>
-<dt><code>PROCINFO[&quot;prec_max&quot;]</code></dt>
-<dd> <p> The maximum precision supported by the GNU MPFR library for arbitrary precision floating-point numbers. </p>
- </dd>
-<dt><code>PROCINFO[&quot;prec_min&quot;]</code></dt>
-<dd> <p> The minimum precision allowed by the GNU MPFR library for arbitrary precision floating-point numbers. </p>
- </dd></dl>
-<p> The following elements may set by a program to change <i>gawk</i>&#8216;s behavior: </p>
-<dl>
-<dt><code>PROCINFO[&quot;NONFATAL&quot;]</code></dt>
-<dd> <p> If this exists, then I/O errors for all redirections become nonfatal. </p>
- </dd>
-<dt><code>PROCINFO[&quot;</code><i>name</i><code>&quot;, &quot;NONFATAL&quot;]</code></dt>
-<dd> <p> Make I/O errors for <i>name</i> be nonfatal. </p>
- </dd>
-<dt><code>PROCINFO[&quot;</code><i>command</i><code>&quot;, &quot;pty&quot;]</code></dt>
-<dd> <p> Use a pseudo-tty for two-way communication with <i>command</i> instead of setting up two one-way pipes. </p>
- </dd>
-<dt><code>PROCINFO[&quot;</code><i>input</i><code>&quot;, &quot;READ_TIMEOUT&quot;]</code></dt>
-<dd> <p> The timeout in milliseconds for reading data from <i>input</i>, where <i>input</i> is a redirection string or a filename. A value of zero or less than zero means no timeout. </p>
- </dd>
-<dt><code>PROCINFO[&quot;</code><i>input</i><code>&quot;, &quot;RETRY&quot;]</code></dt>
-<dd> <p> If an I/O error that may be retried occurs when reading data from <i>input</i>, and this array entry exists, then <code>getline</code> returns -2 instead of following the default behavior of returning -1 and configuring <i>input</i> to return no further data. An I/O error that may be retried is one where <i><a href="/docs/linux/man/3-errno/">errno</a></i>(3) has the value EAGAIN, EWOULDBLOCK, EINTR, or ETIMEDOUT. This may be useful in conjunction with <code>PROCINFO[&quot;</code><i>input</i><code>&quot;, &quot;READ_TIMEOUT&quot;]</code> or in situations where a file descriptor has been configured to behave in a non-blocking fashion. </p>
- </dd>
-<dt><code>PROCINFO[&quot;sorted_in&quot;]</code></dt>
-<dd> <p> If this element exists in <code>PROCINFO</code>, then its value controls the order in which array elements are traversed in <code>for</code> loops. Supported values are <code>&quot;@ind_str_asc&quot;</code>, <code>&quot;@ind_num_asc&quot;</code>, <code>&quot;@val_type_asc&quot;</code>, <code>&quot;@val_str_asc&quot;</code>, <code>&quot;@val_num_asc&quot;</code>, <code>&quot;@ind_str_desc&quot;</code>, <code>&quot;@ind_num_desc&quot;</code>, <code>&quot;@val_type_desc&quot;</code>, <code>&quot;@val_str_desc&quot;</code>, <code>&quot;@val_num_desc&quot;</code>, and <code>&quot;@unsorted&quot;</code>. The value can also be the name (as a <i>string</i>) of any comparison function defined as follows: </p>
-<p> <code>function cmp_func(i1, v1, i2, v2)</code> </p>
-<p> where <i>i1</i> and <i>i2</i> are the indices, and <i>v1</i> and <i>v2</i> are the corresponding values of the two elements being compared. It should return a number less than, equal to, or greater than 0, depending on how the elements of the array are to be ordered. </p>
- </dd></dl>
+<p>and an implementation-dependent condition corresponding to either case (a) or (b) below is met.</p>
+<dl> 
+<dt> a.</dt> 
+<dd>After the equivalent of the following calls to functions defined by the ISO C standard, <i>string_value_end</i> would differ from <i>string_value</i>, and any characters before the terminating null character in <i>string_value_end</i> would be &lt;blank&gt; characters:</dd>
+</dl>  <pre>char *string_value_end;
+setlocale(LC_NUMERIC, &quot;&quot;);
+numeric_value = strtod (string_value, &amp;string_value_end);</pre> <dl> 
+<dt> b.</dt> 
+<dd>After all the following conversions have been applied, the resulting string would lexically be recognized as a <b>NUMBER</b> token as described by the lexical conventions in <i>Grammar</i>:</dd>
+</dl> <dl> 
+<dt>--</dt> 
+<dd>All leading and trailing &lt;blank&gt; characters are discarded.</dd> 
+<dt>--</dt> 
+<dd>If the first non-&lt;blank&gt; is <b>'+'</b> or <b>'-'</b>, it is discarded.</dd> 
+<dt>--</dt> 
+<dd>Each occurrence of the decimal point character from the current locale is changed to a &lt;period&gt;.</dd>
+</dl><p>In case (a) the numeric value of the <i>numeric string</i> shall be the value that would be returned by the <i>strtod</i>() call. In case (b) if the first non-&lt;blank&gt; is <b>'-'</b>, the numeric value of the <i>numeric string</i> shall be the negation of the numeric value of the recognized <b>NUMBER</b> token; otherwise, the numeric value of the <i>numeric string</i> shall be the numeric value of the recognized <b>NUMBER</b> token. Whether or not a string is a <i>numeric string</i> shall be relevant only in contexts where that term is used in this section.</p><p>When an expression is used in a Boolean context, if it has a numeric value, a value of zero shall be treated as false and any other value shall be treated as true. Otherwise, a string value of the null string shall be treated as false and any other value shall be treated as true. A Boolean context shall be one of the following:</p>
+<dl> 
+<dt> *</dt> 
+<dd>The first subexpression of a conditional expression</dd> 
+<dt> *</dt> 
+<dd>An expression operated on by logical NOT, logical AND, or logical OR</dd> 
+<dt> *</dt> 
+<dd>The second expression of a <b>for</b> statement</dd> 
+<dt> *</dt> 
+<dd>The expression of an <b>if</b> statement</dd> 
+<dt> *</dt> 
+<dd>The expression of the <b>while</b> clause in either a <b>while</b> or <b>do</b>...<b>while</b> statement</dd> 
+<dt> *</dt> 
+<dd>An expression used as a pattern (as in Overall Program Structure)</dd>
 </dl>
-<dt><code>ROUNDMODE</code></dt>
-<dd> <p> The rounding mode to use for arbitrary precision arithmetic on numbers, by default <code>&quot;N&quot;</code> (IEEE-754 roundTiesToEven mode). The accepted values are: </p>
- </dd>
-<dl>
-
-<dl>
-<dt><code>&quot;A&quot;</code> or <code>&quot;a&quot;</code></dt>
-<dd> <p> for rounding away from zero. These are only available if your version of the GNU MPFR library supports rounding away from zero. </p>
- </dd>
-<dt><code>&quot;D&quot;</code> or <code>&quot;d&quot;</code></dt>
-<dd> <p> for roundTowardNegative. </p>
- </dd>
-<dt><code>&quot;N&quot;</code> or <code>&quot;n&quot;</code></dt>
-<dd> <p> for roundTiesToEven. </p>
- </dd>
-<dt><code>&quot;U&quot;</code> or <code>&quot;u&quot;</code></dt>
-<dd> <p> for roundTowardPositive. </p>
- </dd>
-<dt><code>&quot;Z&quot;</code> or <code>&quot;z&quot;</code></dt>
-<dd> <p> for roundTowardZero. </p>
- </dd></dl>
+<p>All arithmetic shall follow the semantics of floating-point arithmetic as specified by the ISO C standard (see <i>Section 1.1.2</i>, <i>Concepts Derived from the ISO C Standard</i>).</p>
+<p>The value of the expression:</p>
+ <pre><i>expr1</i> ^ <i>expr2</i></pre> <p>shall be equivalent to the value returned by the ISO C standard function call:</p>
+ <pre>pow(<i>expr1</i>, <i>expr2</i>)</pre> <p>The expression:</p>
+ <pre>lvalue ^= <i>expr</i></pre> <p>shall be equivalent to the ISO C standard expression:</p>
+ <pre>lvalue = pow(lvalue, <i>expr</i>)</pre> <p>except that lvalue shall be evaluated only once. The value of the expression:</p>
+ <pre><i>expr1</i> % <i>expr2</i></pre> <p>shall be equivalent to the value returned by the ISO C standard function call:</p>
+ <pre>fmod(<i>expr1</i>, <i>expr2</i>)</pre> <p>The expression:</p>
+ <pre>lvalue %= <i>expr</i></pre> <p>shall be equivalent to the ISO C standard expression:</p>
+ <pre>lvalue = fmod(lvalue, <i>expr</i>)</pre> <p>except that lvalue shall be evaluated only once.</p>
+<p>Variables and fields shall be set by the assignment statement:</p>
+ <pre>lvalue = <i>expression</i></pre> <p>and the type of <i>expression</i> shall determine the resulting variable type. The assignment includes the arithmetic assignments (<b>&quot;+=&quot;</b>, <b>&quot;-=&quot;</b>, <b>&quot;*=&quot;</b>, <b>&quot;/=&quot;</b>, <b>&quot;%=&quot;</b>, <b>&quot;^=&quot;</b>, <b>&quot;++&quot;</b>, <b>&quot;--&quot;</b>) all of which shall produce a numeric result. The left-hand side of an assignment and the target of increment and decrement operators can be one of a variable, an array with index, or a field selector.</p>
+<p>The <i>awk</i> language supplies arrays that are used for storing numbers or strings. Arrays need not be declared. They shall initially be empty, and their sizes shall change dynamically. The subscripts, or element identifiers, are strings, providing a type of associative array capability. An array name followed by a subscript within square brackets can be used as an lvalue and thus as an expression, as described in the grammar; see <i>Grammar</i>. Unsubscripted array names can be used in only the following contexts:</p>
+<dl> 
+<dt> *</dt> 
+<dd>A parameter in a function definition or function call</dd> 
+<dt> *</dt> 
+<dd>The <b>NAME</b> token following any use of the keyword <b>in</b> as specified in the grammar (see <i>Grammar</i>); if the name used in this context is not an array name, the behavior is undefined</dd>
 </dl>
-<dt><code>RS</code></dt>
-<dd> <p> The input record separator, by default a newline. </p>
- </dd>
-<dt><code>RT</code></dt>
-<dd> <p> The record terminator. <i>Gawk</i> sets <code>RT</code> to the input text that matched the character or regular expression specified by <code>RS</code>. </p>
- </dd>
-<dt><code>RSTART</code></dt>
-<dd> <p> The index of the first character matched by <code>match()</code>; 0 if no match. (This implies that character indices start at one.) </p>
- </dd>
-<dt><code>RLENGTH</code></dt>
-<dd> <p> The length of the string matched by <code>match()</code>; -1 if no match. </p>
- </dd>
-<dt><code>SUBSEP</code></dt>
-<dd> <p> The string used to separate multiple subscripts in array elements, by default <code>&quot;\034&quot;</code>. </p>
- </dd>
-<dt><code>SYMTAB</code></dt>
-<dd> <p> An array whose indices are the names of all currently defined global variables and arrays in the program. The array may be used for indirect access to read or write the value of a variable: </p>
-<pre><code>foo = 5
-SYMTAB[&quot;foo&quot;] = 4
-print foo # prints 4
-</code></pre>
-<p> The <code>typeof()</code> function may be used to test if an element in <code>SYMTAB</code> is an array. You may not use the <code>delete</code> statement with the <code>SYMTAB</code> array, nor assign to elements with an index that is not a variable name. </p>
- </dd>
-<dt><code>TEXTDOMAIN</code></dt>
-<dd> <p> The text domain of the AWK program; used to find the localized translations for the program&#8217;s strings. </p>
- </dd></dl>
-<h3>Arrays</h3>
-<p> Arrays are subscripted with an expression between square brackets (<code>[</code> and <code>]</code>). If the expression is an expression list (<i>expr</i>, <i>expr</i> ...) then the array subscript is a string consisting of the concatenation of the (string) value of each expression, separated by the value of the <code>SUBSEP</code> variable. This facility is used to simulate multiply dimensioned arrays. For example: </p>
-<dl>
-<dd> <p> <code> i = &quot;A&quot;; j = &quot;B&quot;; k = &quot;C&quot; <br/>
- x[i, j, k] = &quot;hello, world\n&quot; </code> </p>
- </dd></dl>
-<p> assigns the string <code>&quot;hello, world\n&quot;</code> to the element of the array <code>x</code> which is indexed by the string <code>&quot;A\034B\034C&quot;</code>. All arrays in AWK are associative, i.e., indexed by string values. </p>
-<p> The special operator <code>in</code> may be used to test if an array has an index consisting of a particular value: </p>
-<dl>
-<dd> <pre><code>if (val in array)
-        print array[val]
-</code></pre>
- </dd></dl>
-<p> If the array has multiple subscripts, use <code>(i, j) in array</code>. </p>
-<p> The <code>in</code> construct may also be used in a <code>for</code> loop to iterate over all the elements of an array. However, the <code>(i, j) in array</code> construct only works in tests, not in <code>for</code> loops. </p>
-<p> An element may be deleted from an array using the <code>delete</code> statement. The <code>delete</code> statement may also be used to delete the entire contents of an array, just by specifying the array name without a subscript. </p>
-<p> <i>gawk</i> supports true multidimensional arrays. It does not require that such arrays be ``rectangular&#8217;&#8216; as in C or C++. For example: </p>
-<dl>
-<dd> <pre><code>a[1] = 5
-a[2][1] = 6
-a[2][2] = 7
-</code></pre>
- </dd></dl>
-<p> <code>NOTE</code>: You may need to tell <i>gawk</i> that an array element is really a subarray in order to use it where <i>gawk</i> expects an array (such as in the second argument to <code>split()</code>). You can do this by creating an element in the subarray and then deleting it with the <code>delete</code> statement.  </p>
-<h3>Namespaces</h3>
-<p> <i>Gawk</i> provides a simple <i>namespace</i> facility to help work around the fact that all variables in AWK are global. </p>
-<p> A <i>qualified name</i> consists of a two simple identifiers joined by a double colon (<code>::</code>). The left-hand identifier represents the namespace and the right-hand identifier is the variable within it. All simple (non-qualified) names are considered to be in the ``current&#8217;&#8216; namespace; the default namespace is <code>awk</code>. However, simple identifiers consisting solely of uppercase letters are forced into the <code>awk</code> namespace, even if the current namespace is different. </p>
-<p> You change the current namespace with an <code>@namespace &quot;</code><i>name</i><code>&quot;</code> directive. </p>
-<p> The standard predefined builtin function names may not be used as namespace names. The names of additional functions provided by <i>gawk</i> may be used as namespace names or as simple identifiers in other namespaces. For more details, see <i>GAWK: Effective AWK Programming</i>.  </p>
-<h3>Variable Typing And Conversion</h3>
-<p> Variables and fields may be (floating point) numbers, or strings, or both. They may also be regular expressions. How the value of a variable is interpreted depends upon its context. If used in a numeric expression, it will be treated as a number; if used as a string it will be treated as a string. </p>
-<p> To force a variable to be treated as a number, add zero to it; to force it to be treated as a string, concatenate it with the null string. </p>
-<p> Uninitialized variables have the numeric value zero and the string value &quot;&quot; (the null, or empty, string). </p>
-<p> When a string must be converted to a number, the conversion is accomplished using <i><a href="/docs/linux/man/3-strtod/">strtod</a></i>(3). A number is converted to a string by using the value of <code>CONVFMT</code> as a format string for <i><a href="/docs/linux/man/3-sprintf/">sprintf</a></i>(3), with the numeric value of the variable as the argument. However, even though all numbers in AWK are floating-point, integral values are <i>always</i> converted as integers. Thus, given </p>
-<dl>
-<dd> <pre><code>CONVFMT = &quot;%2.2f&quot;
-a = 12
-b = a &quot;&quot;
-</code></pre>
- </dd></dl>
-<p> the variable <code>b</code> has a string value of <code>&quot;12&quot;</code> and not <code>&quot;12.00&quot;</code>. </p>
-<p> <code>NOTE</code>: When operating in POSIX mode (such as with the <code>--posix</code> option), beware that locale settings may interfere with the way decimal numbers are treated: the decimal separator of the numbers you are feeding to <i>gawk</i> must conform to what your locale would expect, be it a comma (,) or a period (.). </p>
-<p> <i>Gawk</i> performs comparisons as follows: If two variables are numeric, they are compared numerically. If one value is numeric and the other has a string value that is a ``numeric string,&#8216;&#8216; then comparisons are also done numerically. Otherwise, the numeric value is converted to a string and a string comparison is performed. Two strings are compared, of course, as strings. </p>
-<p> Note that string constants, such as <code>&quot;57&quot;</code>, are <i>not</i> numeric strings, they are string constants. The idea of ``numeric string&#8217;&#8216; only applies to fields, <code>getline</code> input, <code>FILENAME</code>, <code>ARGV</code> elements, <code>ENVIRON</code> elements and the elements of an array created by <code>split()</code> or <code>patsplit()</code> that are numeric strings. The basic idea is that <i>user input</i>, and only user input, that looks numeric, should be treated that way.  </p>
-<h3>Octal and Hexadecimal Constants</h3>
-<p> You may use C-style octal and hexadecimal constants in your AWK program source code. For example, the octal value <code>011</code> is equal to decimal <code>9</code>, and the hexadecimal value <code>0x11</code> is equal to decimal 17.  </p>
-<h3>String Constants</h3>
-<p> String constants in AWK are sequences of characters enclosed between double quotes (like <code>&quot;value&quot;</code>). Within strings, certain <i>escape sequences</i> are recognized, as in C. These are: </p>
-<dl>
-<dt><code>\\</code></dt>
-<dd> <p> A literal backslash. </p>
- </dd>
-<dt><code>\a</code></dt>
-<dd> <p> The ``alert&#8217;&#8216; character; usually the ASCII BEL character. </p>
- </dd>
-<dt><code>\b</code></dt>
-<dd> <p> Backspace. </p>
- </dd>
-<dt><code>\f</code></dt>
-<dd> <p> Form-feed. </p>
- </dd>
-<dt><code>\n</code></dt>
-<dd> <p> Newline. </p>
- </dd>
-<dt><code>\r</code></dt>
-<dd> <p> Carriage return. </p>
- </dd>
-<dt><code>\t</code></dt>
-<dd> <p> Horizontal tab. </p>
- </dd>
-<dt><code>\v</code></dt>
-<dd> <p> Vertical tab. </p>
- </dd>
-<dt><code>\x</code><i>hex digits</i></dt>
-<dd> <p> The character represented by the string of hexadecimal digits following the <code>\x</code>. Up to two following hexadecimal digits are considered part of the escape sequence. E.g., <code>&quot;\x1B&quot;</code> is the ASCII ESC (escape) character. </p>
- </dd>
-<dt><code>\</code><i>ddd</i></dt>
-<dd> <p> The character represented by the 1-, 2-, or 3-digit sequence of octal digits. E.g., <code>&quot;\033&quot;</code> is the ASCII ESC (escape) character. </p>
- </dd>
-<dt><code>\</code><i>c</i></dt>
-<dd> <p> The literal character <i>c</i>. </p>
- </dd></dl>
-<p> In compatibility mode, the characters represented by octal and hexadecimal escape sequences are treated literally when used in regular expression constants. Thus, <code>/a\52b/</code> is equivalent to <code>/a\*b/</code>.  </p>
-<h3>Regexp Constants</h3>
-<p> A regular expression constant is a sequence of characters enclosed between forward slashes (like <code>/value/</code>). Regular expression matching is described more fully below; see <code>Regular Expressions</code>. </p>
-<p> The escape sequences described earlier may also be used inside constant regular expressions (e.g., <code>/[&nbsp;\t\f\n\r\v]/</code> matches whitespace characters). </p>
-<p> <i>Gawk</i> provides <i>strongly typed</i> regular expression constants. These are written with a leading <code>@</code> symbol (like so: <code>@/value/</code>). Such constants may be assigned to scalars (variables, array elements) and passed to user-defined functions. Variables that have been so assigned have regular expression type.  </p>
-<h2>PATTERNS AND ACTIONS</h2>
-<p> AWK is a line-oriented language. The pattern comes first, and then the action. Action statements are enclosed in <code>{</code> and <code>}</code>. Either the pattern may be missing, or the action may be missing, but, of course, not both. If the pattern is missing, the action executes for every single record of input. A missing action is equivalent to </p>
-<dl>
-<dd> <p> <code>{ print }</code> </p>
- </dd></dl>
-<p> which prints the entire record. </p>
-<p> Comments begin with the <code>#</code> character, and continue until the end of the line. Empty lines may be used to separate statements. Normally, a statement ends with a newline, however, this is not the case for lines ending in a comma, <code>{</code>, <code>?</code>, <code>:</code>, <code>&amp;&amp;</code>, or <code>||</code>. Lines ending in <code>do</code> or <code>else</code> also have their statements automatically continued on the following line. In other cases, a line can be continued by ending it with a ``\&#8216;&#8216;, in which case the newline is ignored. However, a ``\&#8216;&#8216; after a <code>#</code> is not special. </p>
-<p> Multiple statements may be put on one line by separating them with a ``;&#8216;&#8216;. This applies to both the statements within the action part of a pattern-action pair (the usual case), and to the pattern-action statements themselves.  </p>
-<h3>Patterns</h3>
-<p> AWK patterns may be one of the following: </p>
-<dl>
-<dd> <pre><code>
- BEGIN 
- END 
- BEGINFILE 
- ENDFILE 
- /  regular expression  / 
- relational expression 
- pattern   &amp;&amp;  pattern 
- pattern   ||  pattern 
- pattern   ?  pattern   :  pattern 
- (  pattern  ) 
- !   pattern 
- pattern1  ,  pattern2 
-</code></pre>
- </dd></dl>
-<p> <code>BEGIN</code> and <code>END</code> are two special kinds of patterns which are not tested against the input. The action parts of all <code>BEGIN</code> patterns are merged as if all the statements had been written in a single <code>BEGIN</code> rule. They are executed before any of the input is read. Similarly, all the <code>END</code> rules are merged, and executed when all the input is exhausted (or when an <code>exit</code> statement is executed). <code>BEGIN</code> and <code>END</code> patterns cannot be combined with other patterns in pattern expressions. <code>BEGIN</code> and <code>END</code> patterns cannot have missing action parts. </p>
-<p> <code>BEGINFILE</code> and <code>ENDFILE</code> are additional special patterns whose actions are executed before reading the first record of each command-line input file and after reading the last record of each file. Inside the <code>BEGINFILE</code> rule, the value of <code>ERRNO</code> is the empty string if the file was opened successfully. Otherwise, there is some problem with the file and the code should use <code>nextfile</code> to skip it. If that is not done, <i>gawk</i> produces its usual fatal error for files that cannot be opened. </p>
-<p> For <code>/</code><i>regular expression</i><code>/</code> patterns, the associated statement is executed for each input record that matches the regular expression. Regular expressions are the same as those in <i><a href="/docs/linux/man/1-egrep/">egrep</a></i>(1), and are summarized below. </p>
-<p> A <i>relational expression</i> may use any of the operators defined below in the section on actions. These generally test whether certain fields match certain regular expressions. </p>
-<p> The <code>&amp;&amp;</code>, <code>||</code>, and <code>!</code> operators are logical AND, logical OR, and logical NOT, respectively, as in C. They do short-circuit evaluation, also as in C, and are used for combining more primitive pattern expressions. As in most languages, parentheses may be used to change the order of evaluation. </p>
-<p> The <code>?:</code> operator is like the same operator in C. If the first pattern is true then the pattern used for testing is the second pattern, otherwise it is the third. Only one of the second and third patterns is evaluated. </p>
-<p> The <i>pattern1</i><code>, </code><i>pattern2</i> form of an expression is called a <i>range pattern</i>. It matches all input records starting with a record that matches <i>pattern1</i>, and continuing until a record that matches <i>pattern2</i>, inclusive. It does not combine with any other sort of pattern expression.  </p>
-<h3>Regular Expressions</h3>
-<p> Regular expressions are the extended kind found in <i>egrep</i>. They are composed of characters as follows: </p>
-<dl>
-<dt><i>c</i></dt>
-<dd> <p> Matches the non-metacharacter <i>c</i>. </p>
- </dd>
-<dt><i>\c</i></dt>
-<dd> <p> Matches the literal character <i>c</i>. </p>
- </dd>
-<dt><code>.</code></dt>
-<dd> <p> Matches any character <i>including</i> newline. </p>
- </dd>
-<dt><code>^</code></dt>
-<dd> <p> Matches the beginning of a string. </p>
- </dd>
-<dt><code>$</code></dt>
-<dd> <p> Matches the end of a string. </p>
- </dd>
-<dt><code>[</code><i>abc...</i><code>]</code></dt>
-<dd> <p> A character list: matches any of the characters <i>abc...</i>. You may include a range of characters by separating them with a dash. To include a literal dash in the list, put it first or last. </p>
- </dd>
-<dt><code>[^</code><i>abc...</i><code>]</code></dt>
-<dd> <p> A negated character list: matches any character except <i>abc...</i>. </p>
- </dd>
-<dt><i>r1</i><code>|</code><i>r2</i></dt>
-<dd> <p> Alternation: matches either <i>r1</i> or <i>r2</i>. </p>
- </dd>
-<dt><i>r1r2</i></dt>
-<dd> <p> Concatenation: matches <i>r1</i>, and then <i>r2</i>. </p>
- </dd>
-<dt><i>r</i><code>+</code></dt>
-<dd> <p> Matches one or more <i>r</i>&#8216;s. </p>
- </dd>
-<dt><i>r</i><code>*</code></dt>
-<dd> <p> Matches zero or more <i>r</i>&#8216;s. </p>
- </dd>
-<dt><i>r</i><code>?</code></dt>
-<dd> <p> Matches zero or one <i>r</i>&#8216;s. </p>
- </dd>
-<dt><code>(</code><i>r</i><code>)</code></dt>
-<dd> <p> Grouping: matches <i>r</i>. </p>
- </dd>
-<dd> <p> <i>r</i><code>{</code><i>n</i><code>}</code> </p>
- </dd>
-<dd> <p> <i>r</i><code>{</code><i>n</i><code>,}</code> </p>
- </dd>
-<dd> <p> <i>r</i><code>{</code><i>n</i><code>,</code><i>m</i><code>}</code> One or two numbers inside braces denote an <i>interval expression</i>. If there is one number in the braces, the preceding regular expression <i>r</i> is repeated <i>n</i> times. If there are two numbers separated by a comma, <i>r</i> is repeated <i>n</i> to <i>m</i> times. If there is one number followed by a comma, then <i>r</i> is repeated at least <i>n</i> times. </p>
- </dd>
-<dt><code>\y</code></dt>
-<dd> <p> Matches the empty string at either the beginning or the end of a word. </p>
- </dd>
-<dt><code>\B</code></dt>
-<dd> <p> Matches the empty string within a word. </p>
- </dd>
-<dt><code>\&lt;</code></dt>
-<dd> <p> Matches the empty string at the beginning of a word. </p>
- </dd>
-<dt><code>\&gt;</code></dt>
-<dd> <p> Matches the empty string at the end of a word. </p>
- </dd>
-<dt><code>\s</code></dt>
-<dd> <p> Matches any whitespace character. </p>
- </dd>
-<dt><code>\S</code></dt>
-<dd> <p> Matches any nonwhitespace character. </p>
- </dd>
-<dt><code>\w</code></dt>
-<dd> <p> Matches any word-constituent character (letter, digit, or underscore). </p>
- </dd>
-<dt><code>\W</code></dt>
-<dd> <p> Matches any character that is not word-constituent. </p>
- </dd>
-<dt><code>\`</code></dt>
-<dd> <p> Matches the empty string at the beginning of a buffer (string). </p>
- </dd>
-<dt><code>\&#8216;</code></dt>
-<dd> <p> Matches the empty string at the end of a buffer. </p>
- </dd></dl>
-<p> The escape sequences that are valid in string constants (see <code>String Constants</code>) are also valid in regular expressions. </p>
-<p> <i>Character classes</i> are a feature introduced in the POSIX standard. A character class is a special notation for describing lists of characters that have a specific attribute, but where the actual characters themselves can vary from country to country and/or from character set to character set. For example, the notion of what is an alphabetic character differs in the USA and in France. </p>
-<p> A character class is only valid in a regular expression <i>inside</i> the brackets of a character list. Character classes consist of <code>[:</code>, a keyword denoting the class, and <code>:]</code>. The character classes defined by the POSIX standard are: </p>
-<dl>
-<dt><code>[:alnum:]</code></dt>
-<dd> <p> Alphanumeric characters. </p>
- </dd>
-<dt><code>[:alpha:]</code></dt>
-<dd> <p> Alphabetic characters. </p>
- </dd>
-<dt><code>[:blank:]</code></dt>
-<dd> <p> Space or tab characters. </p>
- </dd>
-<dt><code>[:cntrl:]</code></dt>
-<dd> <p> Control characters. </p>
- </dd>
-<dt><code>[:digit:]</code></dt>
-<dd> <p> Numeric characters. </p>
- </dd>
-<dt><code>[:graph:]</code></dt>
-<dd> <p> Characters that are both printable and visible. (A space is printable, but not visible, while an <code>a</code> is both.) </p>
- </dd>
-<dt><code>[:lower:]</code></dt>
-<dd> <p> Lowercase alphabetic characters. </p>
- </dd>
-<dt><code>[:print:]</code></dt>
-<dd> <p> Printable characters (characters that are not control characters.) </p>
- </dd>
-<dt><code>[:punct:]</code></dt>
-<dd> <p> Punctuation characters (characters that are not letter, digits, control characters, or space characters). </p>
- </dd>
-<dt><code>[:space:]</code></dt>
-<dd> <p> Space characters (such as space, tab, and formfeed, to name a few). </p>
- </dd>
-<dt><code>[:upper:]</code></dt>
-<dd> <p> Uppercase alphabetic characters. </p>
- </dd>
-<dt><code>[:xdigit:]</code></dt>
-<dd> <p> Characters that are hexadecimal digits. </p>
- </dd></dl>
-<p> For example, before the POSIX standard, to match alphanumeric characters, you would have had to write <code>/[A-Za-z0-9]/</code>. If your character set had other alphabetic characters in it, this would not match them, and if your character set collated differently from ASCII, this might not even match the ASCII alphanumeric characters. With the POSIX character classes, you can write <code>/[[:alnum:]]/</code>, and this matches the alphabetic and numeric characters in your character set, no matter what it is. </p>
-<p> Two additional special sequences can appear in character lists. These apply to non-ASCII character sets, which can have single symbols (called <i>collating elements</i>) that are represented with more than one character, as well as several characters that are equivalent for <i>collating</i>, or sorting, purposes. (E.g., in French, a plain ``e&#8217;&#8216; and a grave-accented ``e`&#8216;&#8216; are equivalent.) </p>
-<dl>
-<dt>Collating Symbols</dt>
-<dd> <p> A collating symbol is a multi-character collating element enclosed in <code>[.</code> and <code>.]</code>. For example, if <code>ch</code> is a collating element, then <code>[[.ch.]]</code> is a regular expression that matches this collating element, while <code>[ch]</code> is a regular expression that matches either <code>c</code> or <code>h</code>. </p>
- </dd>
-<dt>Equivalence Classes</dt>
-<dd> <p> An equivalence class is a locale-specific name for a list of characters that are equivalent. The name is enclosed in <code>[=</code> and <code>=]</code>. For example, the name <code>e</code> might be used to represent all of ``e&#8217;&#8216;, ``e&#8217;&#8216;&#8216;, and ``e`&#8216;&#8216;. In this case, <code>[[=e=]]</code> is a regular expression that matches any of <code>e</code>, <code>e&#8217;</code>, or <code>e`</code>. </p>
- </dd></dl>
-<p> These features are very valuable in non-English speaking locales. The library functions that <i>gawk</i> uses for regular expression matching currently only recognize POSIX character classes; they do not recognize collating symbols or equivalence classes. </p>
-<p> The <code>\y</code>, <code>\B</code>, <code>\&lt;</code>, <code>\&gt;</code>, <code>\s</code>, <code>\S</code>, <code>\w</code>, <code>\W</code>, <code>\`</code>, and <code>\&#8216;</code> operators are specific to <i>gawk</i>; they are extensions based on facilities in the GNU regular expression libraries. </p>
-<p> The various command line options control how <i>gawk</i> interprets characters in regular expressions. </p>
-<dl>
-<dt>No options</dt>
-<dd> <p> In the default case, <i>gawk</i> provides all the facilities of POSIX regular expressions and the GNU regular expression operators described above. </p>
- </dd>
-<dt><code>--posix</code></dt>
-<dd> <p> Only POSIX regular expressions are supported, the GNU operators are not special. (E.g., <code>\w</code> matches a literal <code>w</code>). </p>
- </dd>
-<dt><code>--traditional</code></dt>
-<dd> <p> Traditional UNIX <i>awk</i> regular expressions are matched. The GNU operators are not special, and interval expressions are not available. Characters described by octal and hexadecimal escape sequences are treated literally, even if they represent regular expression metacharacters. </p>
- </dd>
-<dt><code>--re-interval</code></dt>
-<dd> <p> Allow interval expressions in regular expressions, even if <code>--traditional</code> has been provided. </p>
- </dd></dl>
-<h3>Actions</h3>
-<p> Action statements are enclosed in braces, <code>{</code> and <code>}</code>. Action statements consist of the usual assignment, conditional, and looping statements found in most languages. The operators, control statements, and input/output statements available are patterned after those in C.  </p>
-<h3>Operators</h3>
-<p> The operators in AWK, in order of decreasing precedence, are: </p>
-<dl>
-<dt><code>(</code>...<code>)</code></dt>
-<dd> <p> Grouping </p>
- </dd>
-<dt><code>$</code></dt>
-<dd> <p> Field reference. </p>
- </dd>
-<dt><code>++ --</code></dt>
-<dd> <p> Increment and decrement, both prefix and postfix. </p>
- </dd>
-<dt><code>^</code></dt>
-<dd> <p> Exponentiation (<code>**</code> may also be used, and <code>**=</code> for the assignment operator). </p>
- </dd>
-<dt><code>+ - !</code></dt>
-<dd> <p> Unary plus, unary minus, and logical negation. </p>
- </dd>
-<dt><code>* / %</code></dt>
-<dd> <p> Multiplication, division, and modulus. </p>
- </dd>
-<dt><code>+ -</code></dt>
-<dd> <p> Addition and subtraction. </p>
- </dd>
-<dt><i>space</i></dt>
-<dd> <p> String concatenation. </p>
- </dd>
-<dt><code>| |&amp;</code></dt>
-<dd> <p> Piped I/O for <code>getline</code>, <code>print</code>, and <code>printf</code>. </p>
- </dd>
-<dt><code>&lt; &gt; &lt;= &gt;= == !=</code></dt>
-<dd> <p> The regular relational operators. </p>
- </dd>
-<dt><code>~ !~</code></dt>
-<dd> <p> Regular expression match, negated match. <code>NOTE</code>: Do not use a constant regular expression (<code>/foo/</code>) on the left-hand side of a <code>~</code> or <code>!~</code>. Only use one on the right-hand side. The expression <code>/foo/ ~ </code><i>exp</i> has the same meaning as <code>(($0 ~ /foo/) ~ </code><i>exp</i><code>)</code>. This is usually <i>not</i> what you want. </p>
- </dd>
-<dt><code>in</code></dt>
-<dd> <p> Array membership. </p>
- </dd>
-<dt><code>&amp;&amp;</code></dt>
-<dd> <p> Logical AND. </p>
- </dd>
-<dt><code>||</code></dt>
-<dd> <p> Logical OR. </p>
- </dd>
-<dt><code>?:</code></dt>
-<dd> <p> The C conditional expression. This has the form <i>expr1</i><code> ? </code><i>expr2</i><code> : </code><i>expr3</i>. If <i>expr1</i> is true, the value of the expression is <i>expr2</i>, otherwise it is <i>expr3</i>. Only one of <i>expr2</i> and <i>expr3</i> is evaluated. </p>
- </dd>
-<dt><code>= += -= *= /= %= ^=</code></dt>
-<dd> <p> Assignment. Both absolute assignment <code>(</code><i>var</i><code> = </code><i>value</i><code>)</code> and operator-assignment (the other forms) are supported. </p>
- </dd></dl>
-<h3>Control Statements</h3>
-<p> The control statements are as follows: </p>
-<dl>
-<dd> <pre><code>
- if (  condition  )  statement  [ else   statement ]
- while (  condition  )  statement 
- do  statement  while (  condition  ) 
- for (  expr1  ;  expr2  ;  expr3  )  statement 
- for (  var  in   array  )  statement 
- break 
- continue 
- delete  array  [  index  ] 
- delete  array 
- exit  [ expression  ]
- {  statements  } 
- switch (  expression  ) {
-case  value  |  regex   :  statement
-...
- [ default:  statement ]
- } 
-</code></pre>
- </dd></dl>
-<h3>I/O Statements</h3>
-<p> The input/output statements are as follows: </p>
-<dl>
-<dt><code>close(</code><i>file </i>[<code>, </code><i>how</i>]<code>)</code></dt>
-<dd> <p> Close file, pipe or coprocess. The optional <i>how</i> should only be used when closing one end of a two-way pipe to a coprocess. It must be a string value, either <code>&quot;to&quot;</code> or <code>&quot;from&quot;</code>. </p>
- </dd>
-<dt><code>getline</code></dt>
-<dd> <p> Set <code>$0</code> from the next input record; set <code>NF</code>, <code>NR</code>, <code>FNR</code>, <code>RT</code>. </p>
- </dd>
-<dt><code>getline &lt;</code><i>file</i></dt>
-<dd> <p> Set <code>$0</code> from the next record of <i>file</i>; set <code>NF</code>, <code>RT</code>. </p>
- </dd>
-<dt><code>getline</code><i> var</i></dt>
-<dd> <p> Set <i>var</i> from the next input record; set <code>NR</code>, <code>FNR</code>, <code>RT</code>. </p>
- </dd>
-<dt><code>getline</code><i> var</i><code> &lt;</code><i>file</i></dt>
-<dd> <p> Set <i>var</i> from the next record of <i>file</i>; set <code>RT</code>. </p>
- </dd>
-<dt><i>command</i><code> | getline </code>[<i>var</i>]</dt>
-<dd> <p> Run <i>command</i>, piping the output either into <code>$0</code> or <i>var</i>, as above, and <code>RT</code>. </p>
- </dd>
-<dt><i>command</i><code> |&amp; getline </code>[<i>var</i>]</dt>
-<dd> <p> Run <i>command</i> as a coprocess piping the output either into <code>$0</code> or <i>var</i>, as above, and <code>RT</code>. Coprocesses are a <i>gawk</i> extension. (The <i>command</i> can also be a socket. See the subsection <code>Special File Names</code>, below.) </p>
- </dd>
-<dt><code>next</code></dt>
-<dd> <p> Stop processing the current input record. Read the next input record and start processing over with the first pattern in the AWK program. Upon reaching the end of the input data, execute any <code>END</code> rule(s). </p>
- </dd>
-<dt><code>nextfile</code></dt>
-<dd> <p> Stop processing the current input file. The next input record read comes from the next input file. Update <code>FILENAME</code> and <code>ARGIND</code>, reset <code>FNR</code> to 1, and start processing over with the first pattern in the AWK program. Upon reaching the end of the input data, execute any <code>ENDFILE</code> and <code>END</code> rule(s). </p>
- </dd>
-<dt><code>print</code></dt>
-<dd> <p> Print the current record. The output record is terminated with the value of <code>ORS</code>. </p>
- </dd>
-<dt><code>print</code><i> expr-list</i></dt>
-<dd> <p> Print expressions. Each expression is separated by the value of <code>OFS</code>. The output record is terminated with the value of <code>ORS</code>. </p>
- </dd>
-<dt><code>print</code><i> expr-list</i><code> &gt;</code><i>file</i></dt>
-<dd> <p> Print expressions on <i>file</i>. Each expression is separated by the value of <code>OFS</code>. The output record is terminated with the value of <code>ORS</code>. </p>
- </dd>
-<dt><code>printf</code><i> fmt, expr-list</i></dt>
-<dd> <p> Format and print. See <code>The </code><i>printf </i><code>Statement</code>, below. </p>
- </dd>
-<dt><code>printf</code><i> fmt, expr-list</i><code> &gt;</code><i>file</i></dt>
-<dd> <p> Format and print on <i>file</i>. </p>
- </dd>
-<dt><code>system(</code><i>cmd-line</i><code>)</code></dt>
-<dd> <p> Execute the command <i>cmd-line</i>, and return the exit status. (This may not be available on non-POSIX systems.) See <i>GAWK: Effective AWK Programming</i> for the full details on the exit status. </p>
- </dd>
-<dt><code>fflush(</code>[<i>file</i>]<code>)</code></dt>
-<dd> <p> Flush any buffers associated with the open output file or pipe <i>file</i>. If <i>file</i> is missing or if it is the null string, then flush all open output files and pipes. </p>
- </dd></dl>
-<p> Additional output redirections are allowed for <code>print</code> and <code>printf</code>. </p>
-<dl>
-<dt><code>print ... &gt;&gt;</code><i> file</i></dt>
-<dd> <p> Append output to the <i>file</i>. </p>
- </dd>
-<dt><code>print ... |</code><i> command</i></dt>
-<dd> <p> Write on a pipe. </p>
- </dd>
-<dt><code>print ... |&amp;</code><i> command</i></dt>
-<dd> <p> Send data to a coprocess or socket. (See also the subsection <code>Special File Names</code>, below.) </p>
- </dd></dl>
-<p> The <code>getline</code> command returns 1 on success, zero on end of file, and -1 on an error. If the <i><a href="/docs/linux/man/3-errno/">errno</a></i>(3) value indicates that the I/O operation may be retried, and <code>PROCINFO[&quot;</code><i>input</i>&quot;, &quot;RETRY&quot;] is set, then -2 is returned instead of -1, and further calls to <code>getline</code> may be attempted. Upon an error, <code>ERRNO</code> is set to a string describing the problem. </p>
-<p> <code>NOTE</code>: Failure in opening a two-way socket results in a non-fatal error being returned to the calling function. If using a pipe, coprocess, or socket to <code>getline</code>, or from <code>print</code> or <code>printf</code> within a loop, you <i>must</i> use <code>close()</code> to create new instances of the command or socket. AWK does not automatically close pipes, sockets, or coprocesses when they return EOF.  </p>
-<i></i><h3>The printf Statement</h3>
-<p> The AWK versions of the <code>printf</code> statement and <code>sprintf()</code> function (see below) accept the following conversion specification formats: </p>
-<dl>
-<dt><code>%a</code>,<code> %A</code></dt>
-<dd> <p> A floating point number of the form [<code>-</code>]<code>0x</code><i>h</i><code>.</code><i>hhhh</i><code>p+-</code><i>dd</i> (C99 hexadecimal floating point format). For <code>%A</code>, uppercase letters are used instead of lowercase ones. </p>
- </dd>
-<dt><code>%c</code></dt>
-<dd> <p> A single character. If the argument used for <code>%c</code> is numeric, it is treated as a character and printed. Otherwise, the argument is assumed to be a string, and the only first character of that string is printed. </p>
- </dd>
-<dt><code>%d</code>,<code> %i</code></dt>
-<dd> <p> A decimal number (the integer part). </p>
- </dd>
-<dt><code>%e</code>,<code> %E</code></dt>
-<dd> <p> A floating point number of the form [<code>-</code>]<i>d</i><code>.</code><i>dddddd</i><code>e</code>[<code>+-</code>]<i>dd</i>. The <code>%E</code> format uses <code>E</code> instead of <code>e</code>. </p>
- </dd>
-<dt><code>%f</code>,<code> %F</code></dt>
-<dd> <p> A floating point number of the form [<code>-</code>]<i>ddd</i><code>.</code><i>dddddd</i>. If the system library supports it, <code>%F</code> is available as well. This is like <code>%f</code>, but uses capital letters for special ``not a number&#8217;&#8216; and ``infinity&#8217;&#8216; values. If <code>%F</code> is not available, <i>gawk</i> uses <code>%f</code>. </p>
- </dd>
-<dt><code>%g</code>,<code> %G</code></dt>
-<dd> <p> Use <code>%e</code> or <code>%f</code> conversion, whichever is shorter, with nonsignificant zeros suppressed. The <code>%G</code> format uses <code>%E</code> instead of <code>%e</code>. </p>
- </dd>
-<dt><code>%o</code></dt>
-<dd> <p> An unsigned octal number (also an integer). </p>
- </dd>
-<dt><code>%u</code></dt>
-<dd> <p> An unsigned decimal number (again, an integer). </p>
- </dd>
-<dt><code>%s</code></dt>
-<dd> <p> A character string. </p>
- </dd>
-<dt><code>%x</code>,<code> %X</code></dt>
-<dd> <p> An unsigned hexadecimal number (an integer). The <code>%X</code> format uses <code>ABCDEF</code> instead of <code>abcdef</code>. </p>
- </dd>
-<dt><code>%%</code></dt>
-<dd> <p> A single <code>%</code> character; no argument is converted. </p>
- </dd></dl>
-<p> Optional, additional parameters may lie between the <code>%</code> and the control letter: </p>
-<dl>
-<dt><i>count</i><code>$</code></dt>
-<dd> <p> Use the <i>count</i>&#8216;th argument at this point in the formatting. This is called a <i>positional specifier</i> and is intended primarily for use in translated versions of format strings, not in the original text of an AWK program. It is a <i>gawk</i> extension. </p>
- </dd>
-<dt><code>-</code></dt>
-<dd> <p> The expression should be left-justified within its field. </p>
- </dd>
-<dt><i>space</i></dt>
-<dd> <p> For numeric conversions, prefix positive values with a space, and negative values with a minus sign. </p>
- </dd>
-<dt><code>+</code></dt>
-<dd> <p> The plus sign, used before the width modifier (see below), says to always supply a sign for numeric conversions, even if the data to be formatted is positive. The <code>+</code> overrides the space modifier. </p>
- </dd>
-<dt><code>#</code></dt>
-<dd> <p> Use an ``alternate form&#8217;&#8216; for certain control letters. For <code>%o</code>, supply a leading zero. For <code>%x</code>, and <code>%X</code>, supply a leading <code>0x</code> or <code>0X</code> for a nonzero result. For <code>%e</code>, <code>%E</code>, <code>%f</code> and <code>%F</code>, the result always contains a decimal point. For <code>%g</code>, and <code>%G</code>, trailing zeros are not removed from the result. </p>
- </dd>
-<dt><code>0</code></dt>
-<dd> <p> A leading <code>0</code> (zero) acts as a flag, indicating that output should be padded with zeroes instead of spaces. This applies only to the numeric output formats. This flag only has an effect when the field width is wider than the value to be printed. </p>
- </dd>
-<dt><code>&#8216;</code></dt>
-<dd> <p> A single quote character instructs <i>gawk</i> to insert the locale&#8217;s thousands-separator character into decimal numbers, and to also use the locale&#8217;s decimal point character with floating point formats. This requires correct locale support in the C library and in the definition of the current locale. </p>
- </dd>
-<dt><i>width</i></dt>
-<dd> <p> The field should be padded to this width. The field is normally padded with spaces. With the <code>0</code> flag, it is padded with zeroes. </p>
- </dd>
-<dt><code>.</code><i>prec</i></dt>
-<dd> <p> A number that specifies the precision to use when printing. For the <code>%e</code>, <code>%E</code>, <code>%f</code> and <code>%F</code>, formats, this specifies the number of digits you want printed to the right of the decimal point. For the <code>%g</code>, and <code>%G</code> formats, it specifies the maximum number of significant digits. For the <code>%d</code>, <code>%i</code>, <code>%o</code>, <code>%u</code>, <code>%x</code>, and <code>%X</code> formats, it specifies the minimum number of digits to print. For the <code>%s </code> format, it specifies the maximum number of characters from the string that should be printed. </p>
- </dd></dl>
-<p> The dynamic <i>width</i> and <i>prec</i> capabilities of the ISO C <code>printf()</code> routines are supported. A <code>*</code> in place of either the <i>width</i> or <i>prec</i> specifications causes their values to be taken from the argument list to <code>printf</code> or <code>sprintf()</code>. To use a positional specifier with a dynamic width or precision, supply the <i>count</i><code>$</code> after the <code>*</code> in the format string. For example, <code>&quot;%3$*2$.*1$s&quot;</code>.  </p>
-<h3>Special File Names</h3>
-<p> When doing I/O redirection from either <code>print</code> or <code>printf</code> into a file, or via <code>getline</code> from a file, <i>gawk</i> recognizes certain special filenames internally. These filenames allow access to open file descriptors inherited from <i>gawk</i>&#8216;s parent process (usually the shell). These file names may also be used on the command line to name data files. The filenames are: </p>
-<dl>
-<dt><code>-</code></dt>
-<dd> <p> The standard input. </p>
- </dd>
-<dt><code>/dev/stdin</code></dt>
-<dd> <p> The standard input. </p>
- </dd>
-<dt><code>/dev/stdout</code></dt>
-<dd> <p> The standard output. </p>
- </dd>
-<dt><code>/dev/stderr</code></dt>
-<dd> <p> The standard error output. </p>
- </dd>
-<dt><code>/dev/fd/</code><i>n</i></dt>
-<dd> <p> The file associated with the open file descriptor <i>n</i>. </p>
- </dd></dl>
-<p> These are particularly useful for error messages. For example: </p>
-<dl>
-<dd> <p> <code> print &quot;You blew it!&quot; &gt; &quot;/dev/stderr&quot; </code> </p>
- </dd></dl>
-<p> whereas you would otherwise have to use </p>
-<dl>
-<dd> <p> <code> print &quot;You blew it!&quot; | &quot;cat 1&gt;&amp;2&quot; </code> </p>
- </dd></dl>
-<p> The following special filenames may be used with the <code>|&amp;</code> coprocess operator for creating TCP/IP network connections: </p>
-<dl>
-<dt><code>/inet/tcp/</code><i>lport</i><code>/</code><i>rhost</i><code>/</code><i>rport</i></dt>
-
-<dt><code>/inet4/tcp/</code><i>lport</i><code>/</code><i>rhost</i><code>/</code><i>rport</i></dt>
-
-<dt><code>/inet6/tcp/</code><i>lport</i><code>/</code><i>rhost</i><code>/</code><i>rport</i></dt>
-<dd> <p> Files for a TCP/IP connection on local port <i>lport</i> to remote host <i>rhost</i> on remote port <i>rport</i>. Use a port of <code>0</code> to have the system pick a port. Use <code>/inet4</code> to force an IPv4 connection, and <code>/inet6</code> to force an IPv6 connection. Plain <code>/inet</code> uses the system default (most likely IPv4). Usable only with the <code>|&amp;</code> two-way I/O operator. </p>
- </dd>
-<dt><code>/inet/udp/</code><i>lport</i><code>/</code><i>rhost</i><code>/</code><i>rport</i></dt>
-
-<dt><code>/inet4/udp/</code><i>lport</i><code>/</code><i>rhost</i><code>/</code><i>rport</i></dt>
-
-<dt><code>/inet6/udp/</code><i>lport</i><code>/</code><i>rhost</i><code>/</code><i>rport</i></dt>
-<dd> <p> Similar, but use UDP/IP instead of TCP/IP. </p>
- </dd></dl>
-<h3>Numeric Functions</h3>
-<p> AWK has the following built-in arithmetic functions: </p>
-<dl>
-<dt><code>atan2(</code><i>y</i><code>,</code><i> x</i><code>)</code></dt>
-<dd> <p> Return the arctangent of <i>y/x</i> in radians. </p>
- </dd>
-<dt><code>cos(</code><i>expr</i><code>)</code></dt>
-<dd> <p> Return the cosine of <i>expr</i>, which is in radians. </p>
- </dd>
-<dt><code>exp(</code><i>expr</i><code>)</code></dt>
-<dd> <p> The exponential function. </p>
- </dd>
-<dt><code>int(</code><i>expr</i><code>)</code></dt>
-<dd> <p> Truncate to integer. </p>
- </dd>
-<dt><code>log(</code><i>expr</i><code>)</code></dt>
-<dd> <p> The natural logarithm function. </p>
- </dd>
-<dt><code>rand()</code></dt>
-<dd> <p> Return a random number <i>N</i>, between zero and one, such that 0 &le; <i>N</i> &lt; 1. </p>
- </dd>
-<dt><code>sin(</code><i>expr</i><code>)</code></dt>
-<dd> <p> Return the sine of <i>expr</i>, which is in radians. </p>
- </dd>
-<dt><code>sqrt(</code><i>expr</i><code>)</code></dt>
-<dd> <p> Return the square root of <i>expr</i>. </p>
- </dd>
-<dt><code>srand(</code>[<i>expr</i>]<code>)</code></dt>
-<dd> <p> Use <i>expr</i> as the new seed for the random number generator. If no <i>expr</i> is provided, use the time of day. Return the previous seed for the random number generator. </p>
- </dd></dl>
-<h3>String Functions</h3>
-<p> <i>Gawk</i> has the following built-in string functions: </p>
-<dl>
-<dt><code>asort(</code><i>s </i>[<code>, </code><i>d</i> [<code>, </code><i>how</i>] ]<code>)</code></dt>
-<dd> <p> Return the number of elements in the source array <i>s</i>. Sort the contents of <i>s</i> using <i>gawk</i>&#8216;s normal rules for comparing values, and replace the indices of the sorted values <i>s</i> with sequential integers starting with 1. If the optional destination array <i>d</i> is specified, first duplicate <i>s</i> into <i>d</i>, and then sort <i>d</i>, leaving the indices of the source array <i>s</i> unchanged. The optional string <i>how</i> controls the direction and the comparison mode. Valid values for <i>how</i> are any of the strings valid for <code>PROCINFO[&quot;sorted_in&quot;]</code>. It can also be the name of a user-defined comparison function as described in <code>PROCINFO[&quot;sorted_in&quot;]</code>. </p>
- </dd>
-<dt><code>asorti(</code><i>s </i>[<code>, </code><i>d</i> [<code>, </code><i>how</i>] ]<code>)</code></dt>
-<dd> <p> Return the number of elements in the source array <i>s</i>. The behavior is the same as that of <code>asort()</code>, except that the array <i>indices</i> are used for sorting, not the array values. When done, the array is indexed numerically, and the values are those of the original indices. The original values are lost; thus provide a second array if you wish to preserve the original. The purpose of the optional string <i>how</i> is the same as described previously for <code>asort()</code>. </p>
- </dd>
-<dt><code>gensub(</code><i>r</i><code>, </code><i>s</i><code>, </code><i>h </i>[<code>, </code><i>t</i>]<code>)</code></dt>
-<dd> <p> Search the target string <i>t</i> for matches of the regular expression <i>r</i>. If <i>h</i> is a string beginning with <code>g</code> or <code>G</code>, then replace all matches of <i>r</i> with <i>s</i>. Otherwise, <i>h</i> is a number indicating which match of <i>r</i> to replace. If <i>t</i> is not supplied, use <code>$0</code> instead. Within the replacement text <i>s</i>, the sequence <code>\</code><i>n</i>, where <i>n</i> is a digit from 1 to 9, may be used to indicate just the text that matched the <i>n</i>&#8216;th parenthesized subexpression. The sequence <code>\0</code> represents the entire matched text, as does the character <code>&amp;</code>. Unlike <code>sub()</code> and <code>gsub()</code>, the modified string is returned as the result of the function, and the original target string is <i>not</i> changed. </p>
- </dd>
-<dt><code>gsub(</code><i>r</i><code>, </code><i>s </i>[<code>, </code><i>t</i>]<code>)</code></dt>
-<dd> <p> For each substring matching the regular expression <i>r</i> in the string <i>t</i>, substitute the string <i>s</i>, and return the number of substitutions. If <i>t</i> is not supplied, use <code>$0</code>. An <code>&amp;</code> in the replacement text is replaced with the text that was actually matched. Use <code>\&amp;</code> to get a literal <code>&amp;</code>. (This must be typed as <code>&quot;\\&amp;&quot;</code>; see <i>GAWK: Effective AWK Programming</i> for a fuller discussion of the rules for ampersands and backslashes in the replacement text of <code>sub()</code>, <code>gsub()</code>, and <code>gensub()</code>.) </p>
- </dd>
-<dt><code>index(</code><i>s</i><code>,</code><i> t</i><code>)</code></dt>
-<dd> <p> Return the index of the string <i>t</i> in the string <i>s</i>, or zero if <i>t</i> is not present. (This implies that character indices start at one.) It is a fatal error to use a regexp constant for <i>t</i>. </p>
- </dd>
-<dt><code>length(</code>[<i>s</i>]<code>)</dt>
-<dd> <p> Return the length of the string </code><i>s</i>, or the length of <code>$0</code> if <i>s</i> is not supplied. As a non-standard extension, with an array argument, <code>length()</code> returns the number of elements in the array. </p>
- </dd>
-<dt><code>match(</code><i>s</i><code>, </code><i>r </i>[<code>, </code><i>a</i>]<code>)</code></dt>
-<dd> <p> Return the position in <i>s</i> where the regular expression <i>r</i> occurs, or zero if <i>r</i> is not present, and set the values of <code>RSTART</code> and <code>RLENGTH</code>. Note that the argument order is the same as for the <code>~</code> operator: <i>str</i><code> ~</code> <i>re</i>. If array <i>a</i> is provided, <i>a</i> is cleared and then elements 1 through <i>n</i> are filled with the portions of <i>s</i> that match the corresponding parenthesized subexpression in <i>r</i>. The zero&#8217;th element of <i>a</i> contains the portion of <i>s</i> matched by the entire regular expression <i>r</i>. Subscripts <code>a[</code><i>n</i><code>, &quot;start&quot;]</code>, and <code>a[</code><i>n</i><code>, &quot;length&quot;]</code> provide the starting index in the string and length respectively, of each matching substring. </p>
- </dd>
-<dt><code>patsplit(</code><i>s</i><code>, </code><i>a </i>[<code>, </code><i>r</i> [<code>, </code><i>seps</i>] ]<code>)</code></dt>
-<dd> <p> Split the string <i>s</i> into the array <i>a</i> and the separators array <i>seps</i> on the regular expression <i>r</i>, and return the number of fields. Element values are the portions of <i>s</i> that matched <i>r</i>. The value of <code>seps[</code><i>i</i><code>]</code> is the possibly null separator that appeared after <code>a[</code><i>i</i><code>]</code>. The value of <code>seps[0]</code> is the possibly null leading separator. If <i>r</i> is omitted, <code>FPAT</code> is used instead. The arrays <i>a</i> and <i>seps</i> are cleared first. Splitting behaves identically to field splitting with <code>FPAT</code>, described above. </p>
- </dd>
-<dt><code>split(</code><i>s</i><code>, </code><i>a </i>[<code>, </code><i>r</i> [<code>, </code><i>seps</i>] ]<code>)</code></dt>
-<dd> <p> Split the string <i>s</i> into the array <i>a</i> and the separators array <i>seps</i> on the regular expression <i>r</i>, and return the number of fields. If <i>r</i> is omitted, <code>FS</code> is used instead. The arrays <i>a</i> and <i>seps</i> are cleared first. <code>seps[</code><i>i</i><code>]</code> is the field separator matched by <i>r</i> between <code>a[</code><i>i</i><code>]</code> and <code>a[</code><i>i</i><code>+1]</code>. If <i>r</i> is a single space, then leading whitespace in <i>s</i> goes into the extra array element <code>seps[0]</code> and trailing whitespace goes into the extra array element <code>seps[</code><i>n</i><code>]</code>, where <i>n</i> is the return value of <code>split(</code><i>s</i><code>, </code><i>a</i><code>, </code><i>r</i><code>, </code><i>seps</i><code>)</code>. Splitting behaves identically to field splitting, described above. In particular, if <i>r</i> is a single-character string, that string acts as the separator, even if it happens to be a regular expression metacharacter. </p>
- </dd>
-<dt><code>sprintf(</code><i>fmt</i><code>,</code><i> expr-list</i><code>)</code></dt>
-<dd> <p> Print <i>expr-list</i> according to <i>fmt</i>, and return the resulting string. </p>
- </dd>
-<dt><code>strtonum(</code><i>str</i><code>)</code></dt>
-<dd> <p> Examine <i>str</i>, and return its numeric value. If <i>str</i> begins with a leading <code>0</code>, treat it as an octal number. If <i>str</i> begins with a leading <code>0x</code> or <code>0X</code>, treat it as a hexadecimal number. Otherwise, assume it is a decimal number. </p>
- </dd>
-<dt><code>sub(</code><i>r</i><code>, </code><i>s </i>[<code>, </code><i>t</i>]<code>)</code></dt>
-<dd> <p> Just like <code>gsub()</code>, but replace only the first matching substring. Return either zero or one. </p>
- </dd>
-<dt><code>substr(</code><i>s</i><code>, </code><i>i </i>[<code>, </code><i>n</i>]<code>)</code></dt>
-<dd> <p> Return the at most <i>n</i>-character substring of <i>s</i> starting at <i>i</i>. If <i>n</i> is omitted, use the rest of <i>s</i>. </p>
- </dd>
-<dt><code>tolower(</code><i>str</i><code>)</code></dt>
-<dd> <p> Return a copy of the string <i>str</i>, with all the uppercase characters in <i>str</i> translated to their corresponding lowercase counterparts. Non-alphabetic characters are left unchanged. </p>
- </dd>
-<dt><code>toupper(</code><i>str</i><code>)</code></dt>
-<dd> <p> Return a copy of the string <i>str</i>, with all the lowercase characters in <i>str</i> translated to their corresponding uppercase counterparts. Non-alphabetic characters are left unchanged. </p>
- </dd></dl>
-<p> <i>Gawk</i> is multibyte aware. This means that <code>index()</code>, <code>length()</code>, <code>substr()</code> and <code>match()</code> all work in terms of characters, not bytes.  </p>
-<h3>Time Functions</h3>
-<p> Since one of the primary uses of AWK programs is processing log files that contain time stamp information, <i>gawk</i> provides the following functions for obtaining time stamps and formatting them. </p>
-<dl>
-<dt><code>mktime(</code><i>datespec</i> [<code>, </code><i>utc-flag</i>]<code>)</code></dt>
-<dd> <p> Turn <i>datespec</i> into a time stamp of the same form as returned by <code>systime()</code>, and return the result. The <i>datespec</i> is a string of the form <i>YYYY MM DD HH MM SS[ DST]</i>. The contents of the string are six or seven numbers representing respectively the full year including century, the month from 1 to 12, the day of the month from 1 to 31, the hour of the day from 0 to 23, the minute from 0 to 59, the second from 0 to 60, and an optional daylight saving flag. The values of these numbers need not be within the ranges specified; for example, an hour of -1 means 1 hour before midnight. The origin-zero Gregorian calendar is assumed, with year 0 preceding year 1 and year -1 preceding year 0. If <i>utc-flag</i> is present and is non-zero or non-null, the time is assumed to be in the UTC time zone; otherwise, the time is assumed to be in the local time zone. If the <i>DST</i> daylight saving flag is positive, the time is assumed to be daylight saving time; if zero, the time is assumed to be standard time; and if negative (the default), <code>mktime()</code> attempts to determine whether daylight saving time is in effect for the specified time. If <i>datespec</i> does not contain enough elements or if the resulting time is out of range, <code>mktime()</code> returns -1. </p>
- </dd>
-<dt><code>strftime(</code>[<i>format </i>[<code>, </code><i>timestamp</i>[<code>, </code><i>utc-flag</i>]]]<code>)</code></dt>
-<dd> <p> Format <i>timestamp</i> according to the specification in <i>format</i>. If <i>utc-flag</i> is present and is non-zero or non-null, the result is in UTC, otherwise the result is in local time. The <i>timestamp</i> should be of the same form as returned by <code>systime()</code>. If <i>timestamp</i> is missing, the current time of day is used. If <i>format</i> is missing, a default format equivalent to the output of <i><a href="/docs/linux/man/1-date/">date</a></i>(1) is used. The default format is available in <code>PROCINFO[strftime]</code>. See the specification for the <code>strftime()</code> function in ISO C for the format conversions that are guaranteed to be available. </p>
- </dd>
-<dt><code>systime()</code></dt>
-<dd> <p> Return the current time of day as the number of seconds since the Epoch (1970-01-01 00:00:00 UTC on POSIX systems). </p>
- </dd></dl>
-<h3>Bit Manipulations Functions</h3>
-<p> <i>Gawk</i> supplies the following bit manipulation functions. They work by converting double-precision floating point values to <code>uintmax_t</code> integers, doing the operation, and then converting the result back to floating point. </p>
-<p> <code>NOTE</code>: Passing negative operands to any of these functions causes a fatal error. </p>
-<p> The functions are: </p>
-<dl>
-<dt><code>and(</code><i>v1</i><code>, </code><i>v2 </i>[, ...]<code>)</code></dt>
-<dd> <p> Return the bitwise AND of the values provided in the argument list. There must be at least two. </p>
- </dd>
-<dt><code>compl(</code><i>val</i><code>)</code></dt>
-<dd> <p> Return the bitwise complement of <i>val</i>. </p>
- </dd>
-<dt><code>lshift(</code><i>val</i><code>, </code><i>count</i><code>)</code></dt>
-<dd> <p> Return the value of <i>val</i>, shifted left by <i>count</i> bits. </p>
- </dd>
-<dt><code>or(</code><i>v1</i><code>, </code><i>v2 </i>[, ...]<code>)</code></dt>
-<dd> <p> Return the bitwise OR of the values provided in the argument list. There must be at least two. </p>
- </dd>
-<dt><code>rshift(</code><i>val</i><code>, </code><i>count</i><code>)</code></dt>
-<dd> <p> Return the value of <i>val</i>, shifted right by <i>count</i> bits. </p>
- </dd>
-<dt><code>xor(</code><i>v1</i><code>, </code><i>v2 </i>[, ...]<code>)</code></dt>
-<dd> <p> Return the bitwise XOR of the values provided in the argument list. There must be at least two. </p>
- </dd></dl>
-<h3>Type Functions</h3>
-<p> The following functions provide type related information about their arguments. </p>
-<dl>
-<dt><code>isarray(</code><i>x</i><code>)</code></dt>
-<dd> <p> Return true if <i>x</i> is an array, false otherwise. This function is mainly for use with the elements of multidimensional arrays and with function parameters. </p>
- </dd>
-<dt><code>typeof(</code><i>x</i><code>)</code></dt>
-<dd> <p> Return a string indicating the type of <i>x</i>. The string will be one of <code>&quot;array&quot;</code>, <code>&quot;number&quot;</code>, <code>&quot;regexp&quot;</code>, <code>&quot;string&quot;</code>, <code>&quot;strnum&quot;</code>, <code>&quot;unassigned&quot;</code>, or <code>&quot;undefined&quot;</code>. </p>
- </dd></dl>
-<h3>Internationalization Functions</h3>
-<p> The following functions may be used from within your AWK program for translating strings at run-time. For full details, see <i>GAWK: Effective AWK Programming</i>. </p>
-<dl>
-<dt><code>bindtextdomain(</code><i>directory </i>[<code>, </code><i>domain</i>]<code>)</code></dt>
-<dd> <p> Specify the directory where <i>gawk</i> looks for the <code>.gmo</code> files, in case they will not or cannot be placed in the ``standard&#8217;&#8216; locations (e.g., during testing). It returns the directory where <i>domain</i> is ``bound.&#8216;&#8216; </p>
-<p> The default <i>domain</i> is the value of <code>TEXTDOMAIN</code>. If <i>directory</i> is the null string (<code>&quot;&quot;</code>), then <code>bindtextdomain()</code> returns the current binding for the given <i>domain</i>. </p>
- </dd>
-<dt><code>dcgettext(</code><i>string </i>[<code>, </code><i>domain </i>[<code>, </code><i>category</i>]]<code>)</code></dt>
-<dd> <p> Return the translation of <i>string</i> in text domain <i>domain</i> for locale category <i>category</i>. The default value for <i>domain</i> is the current value of <code>TEXTDOMAIN</code>. The default value for <i>category</i> is <code>&quot;LC_MESSAGES&quot;</code>. </p>
-<p> If you supply a value for <i>category</i>, it must be a string equal to one of the known locale categories described in <i>GAWK: Effective AWK Programming</i>. You must also supply a text domain. Use <code>TEXTDOMAIN</code> if you want to use the current domain. </p>
- </dd>
-<dt><code>dcngettext(</code><i>string1</i><code>, </code><i>string2</i><code>, </code><i>number </i>[<code>, </code><i>domain </i>[<code>, </code><i>category</i>]]<code>)</code></dt>
-<dd> <p> Return the plural form used for <i>number</i> of the translation of <i>string1</i> and <i>string2</i> in text domain <i>domain</i> for locale category <i>category</i>. The default value for <i>domain</i> is the current value of <code>TEXTDOMAIN</code>. The default value for <i>category</i> is <code>&quot;LC_MESSAGES&quot;</code>. </p>
-<p> If you supply a value for <i>category</i>, it must be a string equal to one of the known locale categories described in <i>GAWK: Effective AWK Programming</i>. You must also supply a text domain. Use <code>TEXTDOMAIN</code> if you want to use the current domain. </p>
- </dd></dl>
-<h2>USER-DEFINED FUNCTIONS</h2>
-<p> Functions in AWK are defined as follows: </p>
-<dl>
-<dd> <p> <code>function </code><i>name</i><code>(</code><i>parameter list</i><code>) { </code><i>statements </i><code>}</code> </p>
- </dd></dl>
-<p> Functions execute when they are called from within expressions in either patterns or actions. Actual parameters supplied in the function call are used to instantiate the formal parameters declared in the function. Arrays are passed by reference, other variables are passed by value. </p>
-<p> Since functions were not originally part of the AWK language, the provision for local variables is rather clumsy: They are declared as extra parameters in the parameter list. The convention is to separate local variables from real parameters by extra spaces in the parameter list. For example: </p>
-<dl>
-<dd> <pre><code>function f(p, q, a, b) # a and b are local
-{
-        ...
-}
-/abc/ { ... ; f(1, 2) ; ... }
-</code></pre>
- </dd></dl>
-<p> The left parenthesis in a function call is required to immediately follow the function name, without any intervening whitespace. This avoids a syntactic ambiguity with the concatenation operator. This restriction does not apply to the built-in functions listed above. </p>
-<p> Functions may call each other and may be recursive. Function parameters used as local variables are initialized to the null string and the number zero upon function invocation. </p>
-<p> Use <code>return</code><i> expr</i> to return a value from a function. The return value is undefined if no value is provided, or if the function returns by ``falling off&#8217;&#8216; the end. </p>
-<p> As a <i>gawk</i> extension, functions may be called indirectly. To do this, assign the name of the function to be called, as a string, to a variable. Then use the variable as if it were the name of a function, prefixed with an <code>@</code> sign, like so: </p>
-<dl>
-<dd> <pre><code>function myfunc()
-{
-        print &quot;myfunc called&quot;
-        ...
-}
-{ ...
-        the_func = &quot;myfunc&quot;
-        @the_func() # call through the_func to myfunc
-        ...
-}
-</code></pre>
- </dd></dl>
-<p> As of version 4.1.2, this works with user-defined functions, built-in functions, and extension functions. </p>
-<p> If <code>--lint</code> has been provided, <i>gawk</i> warns about calls to undefined functions at parse time, instead of at run time. Calling an undefined function at run time is a fatal error. </p>
-<p> The word <code>func</code> may be used in place of <code>function</code>, although this is deprecated.  </p>
-<h2>DYNAMICALLY LOADING NEW FUNCTIONS</h2>
-<p> You can dynamically add new functions written in C or C++ to the running <i>gawk</i> interpreter with the <code>@load</code> statement. The full details are beyond the scope of this manual page; see <i>GAWK: Effective AWK Programming</i>.  </p>
-<h2>SIGNALS</h2>
-<p> The <i>gawk</i> profiler accepts two signals. <code>SIGUSR1</code> causes it to dump a profile and function call stack to the profile file, which is either <code>awkprof.out</code>, or whatever file was named with the <code>--profile</code> option. It then continues to run. <code>SIGHUP</code> causes <i>gawk</i> to dump the profile and function call stack and then exit.  </p>
-<h2>INTERNATIONALIZATION</h2>
-<p> String constants are sequences of characters enclosed in double quotes. In non-English speaking environments, it is possible to mark strings in the AWK program as requiring translation to the local natural language. Such strings are marked in the AWK program with a leading underscore (``_&#8216;&#8216;). For example, </p>
-<dl>
-<dd> <p> <code> gawk &#8216;BEGIN { print &quot;hello, world&quot; }&#8216; </p>
- </dd></dl>
-<p> </code> always prints <code>hello, world</code>. But, </p>
-<dl>
-<dd> <p> <code> gawk &#8216;BEGIN { print _&quot;hello, world&quot; }&#8216; </p>
- </dd></dl>
-<p> </code> might print <code>bonjour, monde</code> in France. </p>
-<p> There are several steps involved in producing and running a localizable AWK program. </p>
-<dl>
-<dt>1.</dt>
-<dd> <p> Add a <code>BEGIN</code> action to assign a value to the <code>TEXTDOMAIN</code> variable to set the text domain to a name associated with your program: </p>
-<p> <code> BEGIN { TEXTDOMAIN = &quot;myprog&quot; } </code> </p>
-<p> This allows <i>gawk</i> to find the <code>.gmo</code> file associated with your program. Without this step, <i>gawk</i> uses the <code>messages</code> text domain, which likely does not contain translations for your program. </p>
- </dd>
-<dt>2.</dt>
-<dd> <p> Mark all strings that should be translated with leading underscores. </p>
- </dd>
-<dt>3.</dt>
-<dd> <p> If necessary, use the <code>dcgettext()</code> and/or <code>bindtextdomain()</code> functions in your program, as appropriate. </p>
- </dd>
-<dt>4.</dt>
-<dd> <p> Run <code>gawk --gen-pot -f myprog.awk &gt; myprog.pot</code> to generate a <code>.pot</code> file for your program. </p>
- </dd>
-<dt>5.</dt>
-<dd> <p> Provide appropriate translations, and build and install the corresponding <code>.gmo</code> files. </p>
- </dd></dl>
-<p> The internationalization features are described in full detail in <i>GAWK: Effective AWK Programming</i>.  </p>
-<h2>POSIX COMPATIBILITY</h2>
-<p> A primary goal for <i>gawk</i> is compatibility with the POSIX standard, as well as with the latest version of Brian Kernighan&#8217;s <i>awk</i>. To this end, <i>gawk</i> incorporates the following user visible features which are not described in the AWK book, but are part of the Brian Kernighan&#8217;s version of <i>awk</i>, and are in the POSIX standard. </p>
-<p> The book indicates that command line variable assignment happens when <i>awk</i> would otherwise open the argument as a file, which is after the <code>BEGIN</code> rule is executed. However, in earlier implementations, when such an assignment appeared before any file names, the assignment would happen <i>before</i> the <code>BEGIN</code> rule was run. Applications came to depend on this ``feature.&#8216;&#8216; When <i>awk</i> was changed to match its documentation, the <code>-v</code> option for assigning variables before program execution was added to accommodate applications that depended upon the old behavior. (This feature was agreed upon by both the Bell Laboratories developers and the GNU developers.) </p>
-<p> When processing arguments, <i>gawk</i> uses the special option ``--&#8216;&#8216; to signal the end of arguments. In compatibility mode, it warns about but otherwise ignores undefined options. In normal operation, such arguments are passed on to the AWK program for it to process. </p>
-<p> The AWK book does not define the return value of <code>srand()</code>. The POSIX standard has it return the seed it was using, to allow keeping track of random number sequences. Therefore <code>srand()</code> in <i>gawk</i> also returns its current seed. </p>
-<p> Other features are: The use of multiple <code>-f</code> options (from MKS <i>awk</i>); the <code>ENVIRON</code> array; the <code>\a</code>, and <code>\v</code> escape sequences (done originally in <i>gawk</i> and fed back into the Bell Laboratories version); the <code>tolower()</code> and <code>toupper()</code> built-in functions (from the Bell Laboratories version); and the ISO C conversion specifications in <code>printf</code> (done first in the Bell Laboratories version).  </p>
-<h2>HISTORICAL FEATURES</h2>
-<p> There is one feature of historical AWK implementations that <i>gawk</i> supports: It is possible to call the <code>length()</code> built-in function not only with no argument, but even without parentheses! Thus, </p>
-<dl>
-<dd> <p> <code> a = length <code>&nbsp;&nbsp;&nbsp;&nbsp;</code># Holy Algol 60, Batman!<br/>
- </code> </p>
- </dd></dl>
-<p> is the same as either of </p>
-<dl>
-<dd> <p> <code> a = length() <br/>
- a = length($0) </code> </p>
- </dd></dl>
-<p> Using this feature is poor practice, and <i>gawk</i> issues a warning about its use if <code>--lint</code> is specified on the command line.  </p>
-<h2>GNU EXTENSIONS</h2>
-<p> <i>Gawk</i> has a too-large number of extensions to POSIX <i>awk</i>. They are described in this section. All the extensions described here can be disabled by invoking <i>gawk</i> with the <code>--traditional</code> or <code>--posix</code> options. </p>
-<p> The following features of <i>gawk</i> are not available in POSIX <i>awk</i>. </p>
-<dl>
-<dt>&bull;</dt>
-<dd> <p> No path search is performed for files named via the <code>-f</code> option. Therefore the <code>AWKPATH</code> environment variable is not special. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> There is no facility for doing file inclusion (<i>gawk</i>&#8216;s <code>@include</code> mechanism). </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> There is no facility for dynamically adding new functions written in C (<i>gawk</i>&#8216;s <code>@load</code> mechanism). </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> The <code>\x</code> escape sequence. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> The ability to continue lines after <code>?</code> and <code>:</code>. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Octal and hexadecimal constants in AWK programs. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> The <code>ARGIND</code>, <code>BINMODE</code>, <code>ERRNO</code>, <code>LINT</code>, <code>PREC</code>, <code>ROUNDMODE</code>, <code>RT</code> and <code>TEXTDOMAIN</code> variables are not special. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> The <code>IGNORECASE</code> variable and its side-effects are not available. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> The <code>FIELDWIDTHS</code> variable and fixed-width field splitting. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> The <code>FPAT</code> variable and field splitting based on field values. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> The <code>FUNCTAB</code>, <code>SYMTAB</code>, and <code>PROCINFO</code> arrays are not available. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> The use of <code>RS</code> as a regular expression. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> The special file names available for I/O redirection are not recognized. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> The <code>|&amp;</code> operator for creating coprocesses. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> The <code>BEGINFILE</code> and <code>ENDFILE</code> special patterns are not available. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> The ability to split out individual characters using the null string as the value of <code>FS</code>, and as the third argument to <code>split()</code>. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> An optional fourth argument to <code>split()</code> to receive the separator texts. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> The optional second argument to the <code>close()</code> function. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> The optional third argument to the <code>match()</code> function. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> The ability to use positional specifiers with <code>printf</code> and <code>sprintf()</code>. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> The ability to pass an array to <code>length()</code>. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> The <code>and()</code>, <code>asort()</code>, <code>asorti()</code>, <code>bindtextdomain()</code>, <code>compl()</code>, <code>dcgettext()</code>, <code>dcngettext()</code>, <code>gensub()</code>, <code>lshift()</code>, <code>mktime()</code>, <code>or()</code>, <code>patsplit()</code>, <code>rshift()</code>, <code>strftime()</code>, <code>strtonum()</code>, <code>systime()</code> and <code>xor()</code> functions. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Localizable strings. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Non-fatal I/O. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Retryable I/O. </p>
- </dd></dl>
-<p> The AWK book does not define the return value of the <code>close()</code> function. <i>Gawk</i>&#8216;s <code>close()</code> returns the value from <i><a href="/docs/linux/man/3-fclose/">fclose</a></i>(3), or <i><a href="/docs/linux/man/3-pclose/">pclose</a></i>(3), when closing an output file or pipe, respectively. It returns the process&#8217;s exit status when closing an input pipe. The return value is -1 if the named file, pipe or coprocess was not opened with a redirection. </p>
-<p> When <i>gawk</i> is invoked with the <code>--traditional</code> option, if the <i>fs</i> argument to the <code>-F</code> option is ``t&#8217;&#8216;, then <code>FS</code> is set to the tab character. Note that typing <code>gawk -F\t ...</code> simply causes the shell to quote the ``t,&#8216;&#8216; and does not pass ``\t&#8217;&#8216; to the <code>-F</code> option. Since this is a rather ugly special case, it is not the default behavior. This behavior also does not occur if <code>--posix</code> has been specified. To really get a tab character as the field separator, it is best to use single quotes: <code>gawk -F&#8217;\t&#8217; ...</code>.  </p>
-<h2>ENVIRONMENT VARIABLES</h2>
-<p> The <code>AWKPATH</code> environment variable can be used to provide a list of directories that <i>gawk</i> searches when looking for files named via the <code>-f</code>, <code>--file</code>, <code>-i</code> and <code>--include</code> options, and the <code>@include</code> directive. If the initial search fails, the path is searched again after appending <code>.awk</code> to the filename. </p>
-<p> The <code>AWKLIBPATH</code> environment variable can be used to provide a list of directories that <i>gawk</i> searches when looking for files named via the <code>-l</code> and <code>--load</code> options. </p>
-<p> The <code>GAWK_READ_TIMEOUT</code> environment variable can be used to specify a timeout in milliseconds for reading input from a terminal, pipe or two-way communication including sockets. </p>
-<p> For connection to a remote host via socket, <code>GAWK_SOCK_RETRIES</code> controls the number of retries, and <code>GAWK_MSEC_SLEEP</code> the interval between retries. The interval is in milliseconds. On systems that do not support <i><a href="/docs/linux/man/3-usleep/">usleep</a></i>(3), the value is rounded up to an integral number of seconds. </p>
-<p> If <code>POSIXLY_CORRECT</code> exists in the environment, then <i>gawk</i> behaves exactly as if <code>--posix</code> had been specified on the command line. If <code>--lint</code> has been specified, <i>gawk</i> issues a warning message to this effect.  </p>
-<h2>EXIT STATUS</h2>
-<p> If the <code>exit</code> statement is used with a value, then <i>gawk</i> exits with the numeric value given to it. </p>
-<p> Otherwise, if there were no problems during execution, <i>gawk</i> exits with the value of the C constant <code>EXIT_SUCCESS</code>. This is usually zero. </p>
-<p> If an error occurs, <i>gawk</i> exits with the value of the C constant <code>EXIT_FAILURE</code>. This is usually one. </p>
-<p> If <i>gawk</i> exits because of a fatal error, the exit status is 2. On non-POSIX systems, this value may be mapped to <code>EXIT_FAILURE</code>.  </p>
-<h2>VERSION INFORMATION</h2>
-<p> This man page documents <i>gawk</i>, version 5.1.  </p>
-<h2>AUTHORS</h2>
-<p> The original version of UNIX <i>awk</i> was designed and implemented by Alfred Aho, Peter Weinberger, and Brian Kernighan of Bell Laboratories. Brian Kernighan continues to maintain and enhance it. </p>
-<p> Paul Rubin and Jay Fenlason, of the Free Software Foundation, wrote <i>gawk</i>, to be compatible with the original version of <i>awk</i> distributed in Seventh Edition UNIX. John Woods contributed a number of bug fixes. David Trueman, with contributions from Arnold Robbins, made <i>gawk</i> compatible with the new version of UNIX <i>awk</i>. Arnold Robbins is the current maintainer. </p>
-<p> See <i>GAWK: Effective AWK Programming</i> for a full list of the contributors to <i>gawk</i> and its documentation. </p>
-<p> See the <code>README</code> file in the <i>gawk</i> distribution for up-to-date information about maintainers and which ports are currently supported.  </p>
-<h2>BUG REPORTS</h2>
-<p> If you find a bug in <i>gawk</i>, please send electronic mail to <code>bug-gawk [at] gnu.org</code>. Please include your operating system and its revision, the version of <i>gawk</i> (from <code>gawk --version</code>), which C compiler you used to compile it, and a test program and data that are as small as possible for reproducing the problem. </p>
-<p> Before sending a bug report, please do the following things. First, verify that you have the latest version of <i>gawk</i>. Many bugs (usually subtle ones) are fixed at each release, and if yours is out of date, the problem may already have been solved. Second, please see if setting the environment variable <code>LC_ALL</code> to <code>LC_ALL=C</code> causes things to behave as you expect. If so, it&#8217;s a locale issue, and may or may not really be a bug. Finally, please read this man page and the reference manual carefully to be sure that what you think is a bug really is, instead of just a quirk in the language. </p>
-<p> Whatever you do, do <code>NOT</code> post a bug report in <code>comp.lang.awk</code>. While the <i>gawk</i> developers occasionally read this newsgroup, posting bug reports there is an unreliable way to report bugs. Similarly, do <code>NOT</code> use a web forum (such as Stack Overflow) for reporting bugs. Instead, please use the electronic mail addresses given above. Really. </p>
-<p> If you&#8217;re using a GNU/Linux or BSD-based system, you may wish to submit a bug report to the vendor of your distribution. That&#8217;s fine, but please send a copy to the official email address as well, since there&#8217;s no guarantee that the bug report will be forwarded to the <i>gawk</i> maintainer.  </p>
-<h2>BUGS</h2>
-<p> The <code>-F</code> option is not necessary given the command line variable assignment feature; it remains only for backwards compatibility.  </p>
-<h2>SEE ALSO</h2>
-<p> <i><a href="/docs/linux/man/1-egrep/">egrep</a></i>(1), <i><a href="/docs/linux/man/1-sed/">sed</a></i>(1), <i><a href="/docs/linux/man/2-getpid/">getpid</a></i>(2), <i><a href="/docs/linux/man/2-getppid/">getppid</a></i>(2), <i><a href="/docs/linux/man/2-getpgrp/">getpgrp</a></i>(2), <i><a href="/docs/linux/man/2-getuid/">getuid</a></i>(2), <i><a href="/docs/linux/man/2-geteuid/">geteuid</a></i>(2), <i><a href="/docs/linux/man/2-getgid/">getgid</a></i>(2), <i><a href="/docs/linux/man/2-getegid/">getegid</a></i>(2), <i><a href="/docs/linux/man/2-getgroups/">getgroups</a></i>(2), <i><a href="/docs/linux/man/3-printf/">printf</a></i>(3), <i><a href="/docs/linux/man/3-strftime/">strftime</a></i>(3), <i><a href="/docs/linux/man/3-usleep/">usleep</a></i>(3) </p>
-<p> <i>The AWK Programming Language</i>, Alfred V. Aho, Brian W. Kernighan, Peter J. Weinberger, Addison-Wesley, 1988. ISBN 0-201-07981-X. </p>
-<p> <i>GAWK: Effective AWK Programming</i>, Edition 5.1, shipped with the <i>gawk</i> source. The current version of this document is available online at <code><a rel="nofollow" href="https://www.gnu.org/software/gawk/manual">https://www.gnu.org/software/gawk/manual</a></code>. </p>
-<p> The GNU <code>gettext</code> documentation, available online at <code><a rel="nofollow" href="https://www.gnu.org/software/gettext">https://www.gnu.org/software/gettext</a></code>.  </p>
-<h2>EXAMPLES</h2>
-<pre><code>Print and sort the login names of all users:
-         BEGIN { FS = &quot;:&quot; }
-                { print $1 | &quot;sort&quot; }
- Count lines in a file:
-                 { nlines++ }
-        END { print nlines }
- Precede each line by its number in the file:
-         { print FNR, $0 }
- Concatenate and line number (a variation on a theme):
-         { print NR, $0 }
- Run an external command for particular lines of data:
-         tail -f access_log |
-        awk '/myhome.html/ { system(&quot;nmap &quot; $1 &quot;&gt;&gt; logdir/myhome.html&quot;) }'
- </code></pre>
-<h2>ACKNOWLEDGEMENTS</h2>
-<p> Brian Kernighan provided valuable assistance during testing and debugging. We thank him.  </p>
-<h2>COPYING PERMISSIONS</h2>
-<p> Copyright &#169; 1989, 1991, 1992, 1993, 1994, 1995, 1996, 1997, 1998, 1999, 2001, 2002, 2003, 2004, 2005, 2007, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, Free Software Foundation, Inc. </p>
-<p> Permission is granted to make and distribute verbatim copies of this manual page provided the copyright notice and this permission notice are preserved on all copies. </p>
-<p> Permission is granted to copy and distribute modified versions of this manual page under the conditions for verbatim copying, provided that the entire resulting derived work is distributed under the terms of a permission notice identical to this one. </p>
-<p> Permission is granted to copy and distribute translations of this manual page into another language, under the above conditions for modified versions, except that this permission notice may be stated in a translation approved by the Foundation. </p>
+<p>A valid array <i>index</i> shall consist of one or more &lt;comma&gt;-separated expressions, similar to the way in which multi-dimensional arrays are indexed in some programming languages. Because <i>awk</i> arrays are really one-dimensional, such a &lt;comma&gt;-separated list shall be converted to a single string by concatenating the string values of the separate expressions, each separated from the other by the value of the <b>SUBSEP</b> variable. Thus, the following two index operations shall be equivalent:</p>
+ <pre><i>var</i><b>[</b><i>expr1</i>, <i>expr2</i>, ... <i>exprn</i><b>]</b></pre>
+<pre><i>var</i><b>[</b><i>expr1</i> SUBSEP <i>expr2</i> SUBSEP ... SUBSEP <i>exprn</i><b>]</b></pre> <p>The application shall ensure that a multi-dimensioned <i>index</i> used with the <b>in</b> operator is parenthesized. The <b>in</b> operator, which tests for the existence of a particular array element, shall not cause that element to exist. Any other reference to a nonexistent array element shall automatically create it.</p>
+<p>Comparisons (with the <b>'&lt;'</b>, <b>&quot;&lt;=&quot;</b>, <b>&quot;!=&quot;</b>, <b>&quot;==&quot;</b>, <b>'&gt;'</b>, and <b>&quot;&gt;=&quot;</b> operators) shall be made numerically if both operands are numeric, if one is numeric and the other has a string value that is a numeric string, or if one is numeric and the other has the uninitialized value. Otherwise, operands shall be converted to strings as required and a string comparison shall be made as follows:</p>
+<dl> 
+<dt> *</dt> 
+<dd>For the <b>&quot;!=&quot;</b> and <b>&quot;==&quot;</b> operators, the strings should be compared to check if they are identical but may be compared using the locale-specific collation sequence to check if they collate equally.</dd> 
+<dt> *</dt> 
+<dd>For the other operators, the strings shall be compared using the locale-specific collation sequence.</dd>
+</dl>
+<p>The value of the comparison expression shall be 1 if the relation is true, or 0 if the relation is false.</p> <h3>Variables and Special Variables</h3>
+<p>Variables can be used in an <i>awk</i> program by referencing them. With the exception of function parameters (see <i>User-Defined Functions</i>), they are not explicitly declared. Function parameter names shall be local to the function; all other variable names shall be global. The same name shall not be used as both a function parameter name and as the name of a function or a special <i>awk</i> variable. The same name shall not be used both as a variable name with global scope and as the name of a function. The same name shall not be used within the same scope both as a scalar variable and as an array. Uninitialized variables, including scalar variables, array elements, and field variables, shall have an uninitialized value. An uninitialized value shall have both a numeric value of zero and a string value of the empty string. Evaluation of variables with an uninitialized value, to either string or numeric, shall be determined by the context in which they are used.</p>
+<p>Field variables shall be designated by a <b>'$'</b> followed by a number or numerical expression. The effect of the field number <i>expression</i> evaluating to anything other than a non-negative integer is unspecified; uninitialized variables or string values need not be converted to numeric values in this context. New field variables can be created by assigning a value to them. References to nonexistent fields (that is, fields after $<b>NF</b>), shall evaluate to the uninitialized value. Such references shall not create new fields. However, assigning to a nonexistent field (for example, $(<b>NF</b>+2)=5) shall increase the value of <b>NF</b>; create any intervening fields with the uninitialized value; and cause the value of $0 to be recomputed, with the fields being separated by the value of <b>OFS</b>. Each field variable shall have a string value or an uninitialized value when created. Field variables shall have the uninitialized value when created from $0 using <b>FS</b> and the variable does not contain any characters. If appropriate, the field variable shall be considered a numeric string (see <i>Expressions in awk</i>).</p>
+<p>Implementations shall support the following other special variables that are set by <i>awk</i>:</p>
+<dl> 
+<dt><b>ARGC</b></dt> 
+<dd>The number of elements in the <b>ARGV</b> array.</dd> 
+<dt><b>ARGV</b></dt> 
+<dd>An array of command line arguments, excluding options and the <i>program</i> argument, numbered from zero to <b>ARGC</b>-1.</dd>
+</dl> <p>The arguments in <b>ARGV</b> can be modified or added to; <b>ARGC</b> can be altered. As each input file ends, <i>awk</i> shall treat the next non-null element of <b>ARGV</b>, up to the current value of <b>ARGC</b>-1, inclusive, as the name of the next input file. Thus, setting an element of <b>ARGV</b> to null means that it shall not be treated as an input file. The name <b>'-'</b> indicates the standard input. If an argument matches the format of an <i>assignment</i> operand, this argument shall be treated as an <i>assignment</i> rather than a <i>file</i> argument.</p> <dl> 
+<dt><b>CONVFMT</b></dt> 
+<dd>The <b>printf</b> format for converting numbers to strings (except for output statements, where <b>OFMT</b> is used); <b>&quot;%.6g&quot;</b> by default.</dd> 
+<dt><b>ENVIRON</b></dt> 
+<dd>An array representing the value of the environment, as described in the <i>exec</i> functions defined in the System Interfaces volume of POSIX.1‐2017. The indices of the array shall be strings consisting of the names of the environment variables, and the value of each array element shall be a string consisting of the value of that variable. If appropriate, the environment variable shall be considered a <i>numeric string</i> (see <i>Expressions in awk</i>); the array element shall also have its numeric value.</dd>
+</dl> <p>In all cases where the behavior of <i>awk</i> is affected by environment variables (including the environment of any commands that <i>awk</i> executes via the <b>system</b> function or via pipeline redirections with the <b>print</b> statement, the <b>printf</b> statement, or the <b>getline</b> function), the environment used shall be the environment at the time <i>awk</i> began executing; it is implementation-defined whether any modification of <b>ENVIRON</b> affects this environment.</p> <dl> 
+<dt><b>FILENAME</b></dt> 
+<dd>A pathname of the current input file. Inside a <b>BEGIN</b> action the value is undefined. Inside an <b>END</b> action the value shall be the name of the last input file processed.</dd> 
+<dt><b>FNR</b></dt> 
+<dd>The ordinal number of the current record in the current file. Inside a <b>BEGIN</b> action the value shall be zero. Inside an <b>END</b> action the value shall be the number of the last record processed in the last file processed.</dd> 
+<dt><b>FS</b></dt> 
+<dd>Input field separator regular expression; a &lt;space&gt; by default.</dd> 
+<dt><b>NF</b></dt> 
+<dd>The number of fields in the current record. Inside a <b>BEGIN</b> action, the use of <b>NF</b> is undefined unless a <b>getline</b> function without a <i>var</i> argument is executed previously. Inside an <b>END</b> action, <b>NF</b> shall retain the value it had for the last record read, unless a subsequent, redirected, <b>getline</b> function without a <i>var</i> argument is performed prior to entering the <b>END</b> action.</dd> 
+<dt><b>NR</b></dt> 
+<dd>The ordinal number of the current record from the start of input. Inside a <b>BEGIN</b> action the value shall be zero. Inside an <b>END</b> action the value shall be the number of the last record processed.</dd> 
+<dt><b>OFMT</b></dt> 
+<dd>The <b>printf</b> format for converting numbers to strings in output statements (see <i>Output Statements</i>); <b>&quot;%.6g&quot;</b> by default. The result of the conversion is unspecified if the value of <b>OFMT</b> is not a floating-point format specification.</dd> 
+<dt><b>OFS</b></dt> 
+<dd>The <b>print</b> statement output field separator; &lt;space&gt; by default.</dd> 
+<dt><b>ORS</b></dt> 
+<dd>The <b>print</b> statement output record separator; a &lt;newline&gt; by default.</dd> 
+<dt><b>RLENGTH</b></dt> 
+<dd>The length of the string matched by the <b>match</b> function.</dd> 
+<dt><b>RS</b></dt> 
+<dd>The first character of the string value of <b>RS</b> shall be the input record separator; a &lt;newline&gt; by default. If <b>RS</b> contains more than one character, the results are unspecified. If <b>RS</b> is null, then records are separated by sequences consisting of a &lt;newline&gt; plus one or more blank lines, leading or trailing blank lines shall not result in empty records at the beginning or end of the input, and a &lt;newline&gt; shall always be a field separator, no matter what the value of <b>FS</b> is.</dd> 
+<dt><b>RSTART</b></dt> 
+<dd>The starting position of the string matched by the <b>match</b> function, numbering from 1. This shall always be equivalent to the return value of the <b>match</b> function.</dd> 
+<dt><b>SUBSEP</b></dt> 
+<dd>The subscript separator string for multi-dimensional arrays; the default value is implementation-defined.</dd>
+</dl> <h3>Regular Expressions</h3>
+<p>The <i>awk</i> utility shall make use of the extended regular expression notation (see the Base Definitions volume of POSIX.1‐2017, <i>Section 9.4</i>, <i>Extended Regular Expressions</i>) except that it shall allow the use of C-language conventions for escaping special characters within the EREs, as specified in the table in the Base Definitions volume of POSIX.1‐2017, <i>Chapter 5</i>, <i>File Format Notation</i> (<b>'\\'</b>, <b>'\a'</b>, <b>'\b'</b>, <b>'\f'</b>, <b>'\n'</b>, <b>'\r'</b>, <b>'\t'</b>, <b>'\v'</b>) and the following table; these escape sequences shall be recognized both inside and outside bracket expressions. Note that records need not be separated by &lt;newline&gt; characters and string constants can contain &lt;newline&gt; characters, so even the <b>&quot;\n&quot;</b> sequence is valid in <i>awk</i> EREs. Using a &lt;slash&gt; character within an ERE requires the escaping shown in the following table.</p>
+<p> <br/> <b>Table 4-2: Escape Sequences in </b><i>awk</i><b></b> <br/>
+</p>
+<table style="border-style: solid;"> <tr> <td style="text-align: center; border-right-style: solid;"><b>Escape</b></td> </tr> <tr style="border-bottom-style: solid;"> <td style="text-align: center; border-right-style: solid;"><b>Sequence</b></td> <td style="text-align: center; border-right-style: solid;"><b>Description</b></td> <td style="text-align: center;"><b>Meaning</b></td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">\&quot;</td> <td style="border-right-style: solid;">&lt;backslash&gt; &lt;quotation-mark&gt;</td> <td>&lt;quotation-mark&gt; character</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">\/</td> <td style="border-right-style: solid;">&lt;backslash&gt; &lt;slash&gt;</td> <td>&lt;slash&gt; character</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">\ddd</td> <td style="border-right-style: solid;">A &lt;backslash&gt; character followed by the longest sequence of one, two, or three octal-digit characters (01234567). If all of the digits are 0 (that is, representation of the NUL character), the behavior is undefined.</td> <td>The character whose encoding is represented by the one, two, or three-digit octal integer. Multi-byte characters require multiple, concatenated escape sequences of this type, including the leading &lt;backslash&gt; for each byte.</td> </tr> <tr> <td style="border-right-style: solid;">\c</td> <td style="border-right-style: solid;">A &lt;backslash&gt; character followed by any character not described in this table or in the table in the Base Definitions volume of POSIX.1‐2017, &quot;Chapter 5&quot; &quot;, &quot; &quot;File Format Notation&quot; ( '\\' , '\a' , '\b' , '\f' , '\n' , '\r' , '\t' , '\v' ).</td> <td>Undefined</td> </tr>
+</table>
+<p>A regular expression can be matched against a specific field or string by using one of the two regular expression matching operators, <b>'~'</b> and <b>&quot;!~&quot;</b>. These operators shall interpret their right-hand operand as a regular expression and their left-hand operand as a string. If the regular expression matches the string, the <b>'~'</b> expression shall evaluate to a value of 1, and the <b>&quot;!~&quot;</b> expression shall evaluate to a value of 0. (The regular expression matching operation is as defined by the term matched in the Base Definitions volume of POSIX.1‐2017, <i>Section 9.1</i>, <i>Regular Expression Definitions</i>, where a match occurs on any part of the string unless the regular expression is limited with the &lt;circumflex&gt; or &lt;dollar-sign&gt; special characters.) If the regular expression does not match the string, the <b>'~'</b> expression shall evaluate to a value of 0, and the <b>&quot;!~&quot;</b> expression shall evaluate to a value of 1. If the right-hand operand is any expression other than the lexical token <b>ERE</b>, the string value of the expression shall be interpreted as an extended regular expression, including the escape conventions described above. Note that these same escape conventions shall also be applied in determining the value of a string literal (the lexical token <b>STRING</b>), and thus shall be applied a second time when a string literal is used in this context.</p>
+<p>When an <b>ERE</b> token appears as an expression in any context other than as the right-hand of the <b>'~'</b> or <b>&quot;!~&quot;</b> operator or as one of the built-in function arguments described below, the value of the resulting expression shall be the equivalent of:</p>
+ <pre>$0 ~ /<i>ere</i>/</pre> <p>The <i>ere</i> argument to the <b>gsub</b>, <b>match</b>, <b>sub</b> functions, and the <i>fs</i> argument to the <b>split</b> function (see <i>String Functions</i>) shall be interpreted as extended regular expressions. These can be either <b>ERE</b> tokens or arbitrary expressions, and shall be interpreted in the same manner as the right-hand side of the <b>'~'</b> or <b>&quot;!~&quot;</b> operator.</p>
+<p>An extended regular expression can be used to separate fields by assigning a string containing the expression to the built-in variable <b>FS</b>, either directly or as a consequence of using the <b>-F</b> <i>sepstring</i> option. The default value of the <b>FS</b> variable shall be a single &lt;space&gt;. The following describes <b>FS</b> behavior:</p>
+<dl> 
+<dt> 1.</dt> 
+<dd>If <b>FS</b> is a null string, the behavior is unspecified.</dd> 
+<dt> 2.</dt> 
+<dd>If <b>FS</b> is a single character:</dd>
+</dl> <dl> 
+<dt> a.</dt> 
+<dd>If <b>FS</b> is &lt;space&gt;, skip leading and trailing &lt;blank&gt; and &lt;newline&gt; characters; fields shall be delimited by sets of one or more &lt;blank&gt; or &lt;newline&gt; characters.</dd> 
+<dt> b.</dt> 
+<dd>Otherwise, if <b>FS</b> is any other character <i>c</i>, fields shall be delimited by each single occurrence of <i>c</i>.</dd>
+</dl> <dl> 
+<dt> 3.</dt> 
+<dd>Otherwise, the string value of <b>FS</b> shall be considered to be an extended regular expression. Each occurrence of a sequence matching the extended regular expression shall delimit fields.</dd>
+</dl>
+<p>Except for the <b>'~'</b> and <b>&quot;!~&quot;</b> operators, and in the <b>gsub</b>, <b>match</b>, <b>split</b>, and <b>sub</b> built-in functions, ERE matching shall be based on input records; that is, record separator characters (the first character of the value of the variable <b>RS</b>, &lt;newline&gt; by default) cannot be embedded in the expression, and no expression shall match the record separator character. If the record separator is not &lt;newline&gt;, &lt;newline&gt; characters embedded in the expression can be matched. For the <b>'~'</b> and <b>&quot;!~&quot;</b> operators, and in those four built-in functions, ERE matching shall be based on text strings; that is, any character (including &lt;newline&gt; and the record separator) can be embedded in the pattern, and an appropriate pattern shall match any character. However, in all <i>awk</i> ERE matching, the use of one or more NUL characters in the pattern, input record, or text string produces undefined results.</p> <h3>Patterns</h3>
+<p>A <i>pattern</i> is any valid <i>expression</i>, a range specified by two expressions separated by a comma, or one of the two special patterns <b>BEGIN</b> or <b>END</b>.</p> <h3>Special Patterns</h3>
+<p>The <i>awk</i> utility shall recognize two special patterns, <b>BEGIN</b> and <b>END</b>. Each <b>BEGIN</b> pattern shall be matched once and its associated action executed before the first record of input is read—except possibly by use of the <b>getline</b> function (see <i>Input/Output and General Functions</i>) in a prior <b>BEGIN</b> action—and before command line assignment is done. Each <b>END</b> pattern shall be matched once and its associated action executed after the last record of input has been read. These two patterns shall have associated actions.</p>
+<p><b>BEGIN</b> and <b>END</b> shall not combine with other patterns. Multiple <b>BEGIN</b> and <b>END</b> patterns shall be allowed. The actions associated with the <b>BEGIN</b> patterns shall be executed in the order specified in the program, as are the <b>END</b> actions. An <b>END</b> pattern can precede a <b>BEGIN</b> pattern in a program.</p>
+<p>If an <i>awk</i> program consists of only actions with the pattern <b>BEGIN</b>, and the <b>BEGIN</b> action contains no <b>getline</b> function, <i>awk</i> shall exit without reading its input when the last statement in the last <b>BEGIN</b> action is executed. If an <i>awk</i> program consists of only actions with the pattern <b>END</b> or only actions with the patterns <b>BEGIN</b> and <b>END</b>, the input shall be read before the statements in the <b>END</b> actions are executed.</p> <h3>Expression Patterns</h3>
+<p>An expression pattern shall be evaluated as if it were an expression in a Boolean context. If the result is true, the pattern shall be considered to match, and the associated action (if any) shall be executed. If the result is false, the action shall not be executed.</p> <h3>Pattern Ranges</h3>
+<p>A pattern range consists of two expressions separated by a comma; in this case, the action shall be performed for all records between a match of the first expression and the following match of the second expression, inclusive. At this point, the pattern range can be repeated starting at input records subsequent to the end of the matched range.</p> <h3>Actions</h3>
+<p>An action is a sequence of statements as shown in the grammar in <i>Grammar</i>. Any single statement can be replaced by a statement list enclosed in curly braces. The application shall ensure that statements in a statement list are separated by &lt;newline&gt; or &lt;semicolon&gt; characters. Statements in a statement list shall be executed sequentially in the order that they appear.</p>
+<p>The <i>expression</i> acting as the conditional in an <b>if</b> statement shall be evaluated and if it is non-zero or non-null, the following statement shall be executed; otherwise, if <b>else</b> is present, the statement following the <b>else</b> shall be executed.</p>
+<p>The <b>if</b>, <b>while</b>, <b>do</b>...<b>while</b>, <b>for</b>, <b>break</b>, and <b>continue</b> statements are based on the ISO C standard (see <i>Section 1.1.2</i>, <i>Concepts Derived from the ISO C Standard</i>), except that the Boolean expressions shall be treated as described in <i>Expressions in awk</i>, and except in the case of:</p>
+ <pre>for (<i>variable</i> in <i>array</i>)</pre> <p>which shall iterate, assigning each <i>index</i> of <i>array</i> to <i>variable</i> in an unspecified order. The results of adding new elements to <i>array</i> within such a <b>for</b> loop are undefined. If a <b>break</b> or <b>continue</b> statement occurs outside of a loop, the behavior is undefined.</p>
+<p>The <b>delete</b> statement shall remove an individual array element. Thus, the following code deletes an entire array:</p>
+ <pre>for (index in array)
+    delete array[index]</pre> <p>The <b>next</b> statement shall cause all further processing of the current input record to be abandoned. The behavior is undefined if a <b>next</b> statement appears or is invoked in a <b>BEGIN</b> or <b>END</b> action.</p>
+<p>The <b>exit</b> statement shall invoke all <b>END</b> actions in the order in which they occur in the program source and then terminate the program without reading further input. An <b>exit</b> statement inside an <b>END</b> action shall terminate the program without further execution of <b>END</b> actions. If an expression is specified in an <b>exit</b> statement, its numeric value shall be the exit status of <i>awk</i>, unless subsequent errors are encountered or a subsequent <b>exit</b> statement with an expression is executed.</p> <h3>Output Statements</h3>
+<p>Both <b>print</b> and <b>printf</b> statements shall write to standard output by default. The output shall be written to the location specified by <i>output_redirection</i> if one is supplied, as follows:</p>
+ <pre>&gt; <i>expression</i>
+&gt;&gt; <i>expression</i>
+| <i>expression</i></pre> <p>In all cases, the <i>expression</i> shall be evaluated to produce a string that is used as a pathname into which to write (for <b>'&gt;'</b> or <b>&quot;&gt;&gt;&quot;</b>) or as a command to be executed (for <b>'|'</b>). Using the first two forms, if the file of that name is not currently open, it shall be opened, creating it if necessary and using the first form, truncating the file. The output then shall be appended to the file. As long as the file remains open, subsequent calls in which <i>expression</i> evaluates to the same string value shall simply append output to the file. The file remains open until the <b>close</b> function (see <i>Input/Output and General Functions</i>) is called with an expression that evaluates to the same string value.</p>
+<p>The third form shall write output onto a stream piped to the input of a command. The stream shall be created if no stream is currently open with the value of <i>expression</i> as its command name. The stream created shall be equivalent to one created by a call to the <i>popen</i>() function defined in the System Interfaces volume of POSIX.1‐2017 with the value of <i>expression</i> as the <i>command</i> argument and a value of <i>w</i> as the <i>mode</i> argument. As long as the stream remains open, subsequent calls in which <i>expression</i> evaluates to the same string value shall write output to the existing stream. The stream shall remain open until the <b>close</b> function (see <i>Input/Output and General Functions</i>) is called with an expression that evaluates to the same string value. At that time, the stream shall be closed as if by a call to the <i>pclose</i>() function defined in the System Interfaces volume of POSIX.1‐2017.</p>
+<p>As described in detail by the grammar in <i>Grammar</i>, these output statements shall take a &lt;comma&gt;-separated list of <i>expression</i>s referred to in the grammar by the non-terminal symbols <b>expr_list</b>, <b>print_expr_list</b>, or <b>print_expr_list_opt</b>. This list is referred to here as the <i>expression list</i>, and each member is referred to as an <i>expression argument</i>.</p>
+<p>The <b>print</b> statement shall write the value of each expression argument onto the indicated output stream separated by the current output field separator (see variable <b>OFS</b> above), and terminated by the output record separator (see variable <b>ORS</b> above). All expression arguments shall be taken as strings, being converted if necessary; this conversion shall be as described in <i>Expressions in awk</i>, with the exception that the <b>printf</b> format in <b>OFMT</b> shall be used instead of the value in <b>CONVFMT</b>. An empty expression list shall stand for the whole input record ($0).</p>
+<p>The <b>printf</b> statement shall produce output based on a notation similar to the File Format Notation used to describe file formats in this volume of POSIX.1‐2017 (see the Base Definitions volume of POSIX.1‐2017, <i>Chapter 5</i>, <i>File Format Notation</i>). Output shall be produced as specified with the first <i>expression</i> argument as the string <i>format</i> and subsequent <i>expression</i> arguments as the strings <i>arg1</i> to <i>argn</i>, inclusive, with the following exceptions:</p>
+<dl> 
+<dt> 1.</dt> 
+<dd>The <i>format</i> shall be an actual character string rather than a graphical representation. Therefore, it cannot contain empty character positions. The &lt;space&gt; in the <i>format</i> string, in any context other than a <i>flag</i> of a conversion specification, shall be treated as an ordinary character that is copied to the output.</dd> 
+<dt> 2.</dt> 
+<dd>If the character set contains a <b>'</b>' character and that character appears in the <i>format</i> string, it shall be treated as an ordinary character that is copied to the output.</dd> 
+<dt> 3.</dt> 
+<dd>The <i>escape sequences</i> beginning with a &lt;backslash&gt; character shall be treated as sequences of ordinary characters that are copied to the output. Note that these same sequences shall be interpreted lexically by <i>awk</i> when they appear in literal strings, but they shall not be treated specially by the <b>printf</b> statement.</dd> 
+<dt> 4.</dt> 
+<dd>A <i>field width</i> or <i>precision</i> can be specified as the <b>'*'</b> character instead of a digit string. In this case the next argument from the expression list shall be fetched and its numeric value taken as the field width or precision.</dd> 
+<dt> 5.</dt> 
+<dd>The implementation shall not precede or follow output from the <b>d</b> or <b>u</b> conversion specifier characters with &lt;blank&gt; characters not specified by the <i>format</i> string.</dd> 
+<dt> 6.</dt> 
+<dd>The implementation shall not precede output from the <b>o</b> conversion specifier character with leading zeros not specified by the <i>format</i> string.</dd> 
+<dt> 7.</dt> 
+<dd>For the <b>c</b> conversion specifier character: if the argument has a numeric value, the character whose encoding is that value shall be output. If the value is zero or is not the encoding of any character in the character set, the behavior is undefined. If the argument does not have a numeric value, the first character of the string value shall be output; if the string does not contain any characters, the behavior is undefined.</dd> 
+<dt> 8.</dt> 
+<dd>For each conversion specification that consumes an argument, the next expression argument shall be evaluated. With the exception of the <b>c</b> conversion specifier character, the value shall be converted (according to the rules specified in <i>Expressions in awk</i>) to the appropriate type for the conversion specification.</dd> 
+<dt> 9.</dt> 
+<dd>If there are insufficient expression arguments to satisfy all the conversion specifications in the <i>format</i> string, the behavior is undefined.</dd> 
+<dt>10.</dt> 
+<dd>If any character sequence in the <i>format</i> string begins with a <b>'%'</b> character, but does not form a valid conversion specification, the behavior is unspecified.</dd>
+</dl>
+<p>Both <b>print</b> and <b>printf</b> can output at least {LINE_MAX} bytes.</p> <h3>Functions</h3>
+<p>The <i>awk</i> language has a variety of built-in functions: arithmetic, string, input/output, and general.</p> <h3>Arithmetic Functions</h3>
+<p>The arithmetic functions, except for <b>int</b>, shall be based on the ISO C standard (see <i>Section 1.1.2</i>, <i>Concepts Derived from the ISO C Standard</i>). The behavior is undefined in cases where the ISO C standard specifies that an error be returned or that the behavior is undefined. Although the grammar (see <i>Grammar</i>) permits built-in functions to appear with no arguments or parentheses, unless the argument or parentheses are indicated as optional in the following list (by displaying them within the <b>&quot;[]&quot;</b> brackets), such use is undefined.</p>
+<dl> 
+<dt><b>atan2</b>(<i>y</i>,<i>x</i>)</dt> 
+<dd>Return arctangent of <i>y</i>/<i>x</i> in radians in the range [-π,π].</dd> 
+<dt><b>cos</b>(<i>x</i>)</dt> 
+<dd>Return cosine of <i>x</i>, where <i>x</i> is in radians.</dd> 
+<dt><b>sin</b>(<i>x</i>)</dt> 
+<dd>Return sine of <i>x</i>, where <i>x</i> is in radians.</dd> 
+<dt><b>exp</b>(<i>x</i>)</dt> 
+<dd>Return the exponential function of <i>x</i>.</dd> 
+<dt><b>log</b>(<i>x</i>)</dt> 
+<dd>Return the natural logarithm of <i>x</i>.</dd> 
+<dt><b>sqrt</b>(<i>x</i>)</dt> 
+<dd>Return the square root of <i>x</i>.</dd> 
+<dt><b>int</b>(<i>x</i>)</dt> 
+<dd>Return the argument truncated to an integer. Truncation shall be toward 0 when <i>x</i>&gt;0.</dd> 
+<dt><b>rand</b>()</dt> 
+<dd>Return a random number <i>n</i>, such that 0≤<i>n</i>&lt;1.</dd> 
+<dt><b>srand</b>(<b>[</b><i>expr</i><b>]</b>)</dt> 
+<dd>Set the seed value for <i>rand</i> to <i>expr</i> or use the time of day if <i>expr</i> is omitted. The previous seed value shall be returned.</dd>
+</dl> <h3>String Functions</h3>
+<p>The string functions in the following list shall be supported. Although the grammar (see <i>Grammar</i>) permits built-in functions to appear with no arguments or parentheses, unless the argument or parentheses are indicated as optional in the following list (by displaying them within the <b>&quot;[]&quot;</b> brackets), such use is undefined.</p>
+<dl> 
+<dt><b>gsub</b>(<i>ere</i>, <i>repl</i><b>[</b>, <i>in</i><b>]</b>)</dt> 
+<dd> <br/> Behave like <b>sub</b> (see below), except that it shall replace all occurrences of the regular expression (like the <i>ed</i> utility global substitute) in $0 or in the <i>in</i> argument, when specified.</dd> 
+<dt><b>index</b>(<i>s</i>, <i>t</i>)</dt> 
+<dd>Return the position, in characters, numbering from 1, in string <i>s</i> where string <i>t</i> first occurs, or zero if it does not occur at all.</dd> 
+<dt><b>length[</b>(<b>[</b><i>s</i><b>]</b>)<b>]</b></dt> 
+<dd>Return the length, in characters, of its argument taken as a string, or of the whole record, $0, if there is no argument.</dd> 
+<dt><b>match</b>(<i>s</i>, <i>ere</i>)</dt> 
+<dd>Return the position, in characters, numbering from 1, in string <i>s</i> where the extended regular expression <i>ere</i> occurs, or zero if it does not occur at all. RSTART shall be set to the starting position (which is the same as the returned value), zero if no match is found; RLENGTH shall be set to the length of the matched string, -1 if no match is found.</dd> 
+<dt><b>split</b>(<i>s</i>, <i>a</i><b>[</b>, <i>fs </i><b>]</b>)</dt> 
+<dd> <br/> Split the string <i>s</i> into array elements <i>a</i>[1], <i>a</i>[2], ..., <i>a</i>[<i>n</i>], and return <i>n</i>. All elements of the array shall be deleted before the split is performed. The separation shall be done with the ERE <i>fs</i> or with the field separator <b>FS</b> if <i>fs</i> is not given. Each array element shall have a string value when created and, if appropriate, the array element shall be considered a numeric string (see <i>Expressions in awk</i>). The effect of a null string as the value of <i>fs</i> is unspecified.</dd> 
+<dt><b>sprintf</b>(<i>fmt</i>, <i>expr</i>, <i>expr</i>, ...)</dt> 
+<dd> <br/> Format the expressions according to the <b>printf</b> format given by <i>fmt</i> and return the resulting string.</dd> 
+<dt><b>sub(</b><i>ere</i>, <i>repl</i><b>[</b>, <i>in </i><b>]</b>)</dt> 
+<dd> <br/> Substitute the string <i>repl</i> in place of the first instance of the extended regular expression <i>ERE</i> in string <i>in</i> and return the number of substitutions. An &lt;ampersand&gt; (<b>'&amp;'</b>) appearing in the string <i>repl</i> shall be replaced by the string from <i>in</i> that matches the ERE. An &lt;ampersand&gt; preceded with a &lt;backslash&gt; shall be interpreted as the literal &lt;ampersand&gt; character. An occurrence of two consecutive &lt;backslash&gt; characters shall be interpreted as just a single literal &lt;backslash&gt; character. Any other occurrence of a &lt;backslash&gt; (for example, preceding any other character) shall be treated as a literal &lt;backslash&gt; character. Note that if <i>repl</i> is a string literal (the lexical token <b>STRING</b>; see <i>Grammar</i>), the handling of the &lt;ampersand&gt; character occurs after any lexical processing, including any lexical &lt;backslash&gt;-escape sequence processing. If <i>in</i> is specified and it is not an lvalue (see <i>Expressions in awk</i>), the behavior is undefined. If <i>in</i> is omitted, <i>awk</i> shall use the current record ($0) in its place.</dd> 
+<dt><b>substr</b>(<i>s</i>, <i>m</i><b>[</b>, <i>n </i><b>]</b>)</dt> 
+<dd> <br/> Return the at most <i>n</i>-character substring of <i>s</i> that begins at position <i>m</i>, numbering from 1. If <i>n</i> is omitted, or if <i>n</i> specifies more characters than are left in the string, the length of the substring shall be limited by the length of the string <i>s</i>.</dd> 
+<dt><b>tolower</b>(<i>s</i>)</dt> 
+<dd>Return a string based on the string <i>s</i>. Each character in <i>s</i> that is an uppercase letter specified to have a <b>tolower</b> mapping by the <i>LC_CTYPE</i> category of the current locale shall be replaced in the returned string by the lowercase letter specified by the mapping. Other characters in <i>s</i> shall be unchanged in the returned string.</dd> 
+<dt><b>toupper</b>(<i>s</i>)</dt> 
+<dd>Return a string based on the string <i>s</i>. Each character in <i>s</i> that is a lowercase letter specified to have a <b>toupper</b> mapping by the <i>LC_CTYPE</i> category of the current locale is replaced in the returned string by the uppercase letter specified by the mapping. Other characters in <i>s</i> are unchanged in the returned string.</dd>
+</dl>
+<p>All of the preceding functions that take <i>ERE</i> as a parameter expect a pattern or a string valued expression that is a regular expression as defined in <i>Regular Expressions</i>.</p> <h3>Input/Output and General Functions</h3>
+<p>The input/output and general functions are:</p>
+<dl> 
+<dt><b>close</b>(<i>expression</i>)</dt> 
+<dd> <br/> Close the file or pipe opened by a <b>print</b> or <b>printf</b> statement or a call to <b>getline</b> with the same string-valued <i>expression</i>. The limit on the number of open <i>expression</i> arguments is implementation-defined. If the close was successful, the function shall return zero; otherwise, it shall return non-zero.</dd> 
+<dt><i>expression | </i><b>getline [</b><i>var</i><b>]</b></dt> 
+<dd> <br/> Read a record of input from a stream piped from the output of a command. The stream shall be created if no stream is currently open with the value of <i>expression</i> as its command name. The stream created shall be equivalent to one created by a call to the <i>popen</i>() function with the value of <i>expression</i> as the <i>command</i> argument and a value of <i>r</i> as the <i>mode</i> argument. As long as the stream remains open, subsequent calls in which <i>expression</i> evaluates to the same string value shall read subsequent records from the stream. The stream shall remain open until the <b>close</b> function is called with an expression that evaluates to the same string value. At that time, the stream shall be closed as if by a call to the <i>pclose</i>() function. If <i>var</i> is omitted, $0 and <b>NF</b> shall be set; otherwise, <i>var</i> shall be set and, if appropriate, it shall be considered a numeric string (see <i>Expressions in awk</i>).</dd>
+</dl> <p>The <b>getline</b> operator can form ambiguous constructs when there are unparenthesized operators (including concatenate) to the left of the <b>'|'</b> (to the beginning of the expression containing <b>getline</b>). In the context of the <b>'$'</b> operator, <b>'|'</b> shall behave as if it had a lower precedence than <b>'$'</b>. The result of evaluating other operators is unspecified, and conforming applications shall parenthesize properly all such usages.</p> <dl> 
+<dt><b>getline</b></dt> 
+<dd>Set $0 to the next input record from the current input file. This form of <b>getline</b> shall set the <b>NF</b>, <b>NR</b>, and <b>FNR</b> variables.</dd> 
+<dt><b>getline </b><i>var</i></dt> 
+<dd>Set variable <i>var</i> to the next input record from the current input file and, if appropriate, <i>var</i> shall be considered a numeric string (see <i>Expressions in awk</i>). This form of <b>getline</b> shall set the <b>FNR</b> and <b>NR</b> variables.</dd> 
+<dt><b>getline </b><b>[</b><i>var</i><b>] </b>&lt; <i>expression</i></dt> 
+<dd> <br/> Read the next record of input from a named file. The <i>expression</i> shall be evaluated to produce a string that is used as a pathname. If the file of that name is not currently open, it shall be opened. As long as the stream remains open, subsequent calls in which <i>expression</i> evaluates to the same string value shall read subsequent records from the file. The file shall remain open until the <b>close</b> function is called with an expression that evaluates to the same string value. If <i>var</i> is omitted, $0 and <b>NF</b> shall be set; otherwise, <i>var</i> shall be set and, if appropriate, it shall be considered a numeric string (see <i>Expressions in awk</i>).</dd>
+</dl> <p>The <b>getline</b> operator can form ambiguous constructs when there are unparenthesized binary operators (including concatenate) to the right of the <b>'&lt;'</b> (up to the end of the expression containing the <b>getline</b>). The result of evaluating such a construct is unspecified, and conforming applications shall parenthesize properly all such usages.</p> <dl> 
+<dt><b>system</b>(<i>expression</i>)</dt> 
+<dd> <br/> Execute the command given by <i>expression</i> in a manner equivalent to the <i>system</i>() function defined in the System Interfaces volume of POSIX.1‐2017 and return the exit status of the command.</dd>
+</dl>
+<p>All forms of <b>getline</b> shall return 1 for successful input, zero for end-of-file, and -1 for an error.</p>
+<p>Where strings are used as the name of a file or pipeline, the application shall ensure that the strings are textually identical. The terminology ``same string value'' implies that ``equivalent strings'', even those that differ only by &lt;space&gt; characters, represent different files.</p> <h3>User-Defined Functions</h3>
+<p>The <i>awk</i> language also provides user-defined functions. Such functions can be defined as:</p>
+ <pre>function <i>name</i>(<b>[</b><i>parameter</i>, ...<b>]</b>) { <i>statements</i> }</pre> <p>A function can be referred to anywhere in an <i>awk</i> program; in particular, its use can precede its definition. The scope of a function is global.</p>
+<p>Function parameters, if present, can be either scalars or arrays; the behavior is undefined if an array name is passed as a parameter that the function uses as a scalar, or if a scalar expression is passed as a parameter that the function uses as an array. Function parameters shall be passed by value if scalar and by reference if array name.</p>
+<p>The number of parameters in the function definition need not match the number of parameters in the function call. Excess formal parameters can be used as local variables. If fewer arguments are supplied in a function call than are in the function definition, the extra parameters that are used in the function body as scalars shall evaluate to the uninitialized value until they are otherwise initialized, and the extra parameters that are used in the function body as arrays shall be treated as uninitialized arrays where each element evaluates to the uninitialized value until otherwise initialized.</p>
+<p>When invoking a function, no white space can be placed between the function name and the opening parenthesis. Function calls can be nested and recursive calls can be made upon functions. Upon return from any nested or recursive function call, the values of all of the calling function's parameters shall be unchanged, except for array parameters passed by reference. The <b>return</b> statement can be used to return a value. If a <b>return</b> statement appears outside of a function definition, the behavior is undefined.</p>
+<p>In the function definition, &lt;newline&gt; characters shall be optional before the opening brace and after the closing brace. Function definitions can appear anywhere in the program where a <i>pattern-action</i> pair is allowed.</p> <h3>Grammar</h3>
+<p>The grammar in this section and the lexical conventions in the following section shall together describe the syntax for <i>awk</i> programs. The general conventions for this style of grammar are described in <i>Section 1.3</i>, <i>Grammar Conventions</i>. A valid program can be represented as the non-terminal symbol <i>program</i> in the grammar. This formal syntax shall take precedence over the preceding text syntax description.</p>
+ <pre>%token NAME NUMBER STRING ERE
+%token FUNC_NAME   /* Name followed by '(' without white space. */</pre>
+<pre>/* Keywords */
+%token       Begin   End
+/*          'BEGIN' 'END'                            */</pre>
+<pre>%token       Break   Continue   Delete   Do   Else
+/*          'break' 'continue' 'delete' 'do' 'else'  */</pre>
+<pre>%token       Exit   For   Function   If   In
+/*          'exit' 'for' 'function' 'if' 'in'        */</pre>
+<pre>%token       Next   Print   Printf   Return   While
+/*          'next' 'print' 'printf' 'return' 'while' */</pre>
+<pre>/* Reserved function names */
+%token BUILTIN_FUNC_NAME
+            /* One token for the following:
+             * atan2 cos sin exp log sqrt int rand srand
+             * gsub index length match split sprintf sub
+             * substr tolower toupper close system
+             */
+%token GETLINE
+            /* Syntactically different from other built-ins. */</pre>
+<pre>/* Two-character tokens. */
+%token ADD_ASSIGN SUB_ASSIGN MUL_ASSIGN DIV_ASSIGN MOD_ASSIGN POW_ASSIGN
+/*     '+='       '-='       '*='       '/='       '%='       '^=' */</pre>
+<pre>%token OR   AND  NO_MATCH   EQ   LE   GE   NE   INCR  DECR  APPEND
+/*     '||' '&amp;&amp;' '!~' '==' '&lt;=' '&gt;=' '!=' '++'  '--'  '&gt;&gt;'   */</pre>
+<pre>/* One-character tokens. */
+%token '{' '}' '(' ')' '[' ']' ',' ';' NEWLINE
+%token '+' '-' '*' '%' '^' '!' '&gt;' '&lt;' '|' '?' ':' '~' '$' '='</pre>
+<pre>%start program
+%%</pre>
+<pre>program          : item_list
+                 | item_list item
+                 ;</pre>
+<pre>item_list        : /* empty */
+                 | item_list item terminator
+                 ;</pre>
+<pre>item             : action
+                 | pattern action
+                 | normal_pattern
+                 | Function NAME      '(' param_list_opt ')'
+                       newline_opt action
+                 | Function FUNC_NAME '(' param_list_opt ')'
+                       newline_opt action
+                 ;</pre>
+<pre>param_list_opt   : /* empty */
+                 | param_list
+                 ;</pre>
+<pre>param_list       : NAME
+                 | param_list ',' NAME
+                 ;</pre>
+<pre>pattern          : normal_pattern
+                 | special_pattern
+                 ;</pre>
+<pre>normal_pattern   : expr
+                 | expr ',' newline_opt expr
+                 ;</pre>
+<pre>special_pattern  : Begin
+                 | End
+                 ;</pre>
+<pre>action           : '{' newline_opt                             '}'
+                 | '{' newline_opt terminated_statement_list   '}'
+                 | '{' newline_opt unterminated_statement_list '}'
+                 ;</pre>
+<pre>terminator       : terminator NEWLINE
+                 |            ';'
+                 |            NEWLINE
+                 ;</pre>
+<pre>terminated_statement_list : terminated_statement
+                 | terminated_statement_list terminated_statement
+                 ;</pre>
+<pre>unterminated_statement_list : unterminated_statement
+                 | terminated_statement_list unterminated_statement
+                 ;</pre>
+<pre>terminated_statement : action newline_opt
+                 | If '(' expr ')' newline_opt terminated_statement
+                 | If '(' expr ')' newline_opt terminated_statement
+                       Else newline_opt terminated_statement
+                 | While '(' expr ')' newline_opt terminated_statement
+                 | For '(' simple_statement_opt ';'
+                      expr_opt ';' simple_statement_opt ')' newline_opt
+                      terminated_statement
+                 | For '(' NAME In NAME ')' newline_opt
+                      terminated_statement
+                 | ';' newline_opt
+                 | terminatable_statement NEWLINE newline_opt
+                 | terminatable_statement ';'     newline_opt
+                 ;</pre>
+<pre>unterminated_statement : terminatable_statement
+                 | If '(' expr ')' newline_opt unterminated_statement
+                 | If '(' expr ')' newline_opt terminated_statement
+                      Else newline_opt unterminated_statement
+                 | While '(' expr ')' newline_opt unterminated_statement
+                 | For '(' simple_statement_opt ';'
+                  expr_opt ';' simple_statement_opt ')' newline_opt
+                      unterminated_statement
+                 | For '(' NAME In NAME ')' newline_opt
+                      unterminated_statement
+                 ;</pre>
+<pre>terminatable_statement : simple_statement
+                 | Break
+                 | Continue
+                 | Next
+                 | Exit expr_opt
+                 | Return expr_opt
+                 | Do newline_opt terminated_statement While '(' expr ')'
+                 ;</pre>
+<pre>simple_statement_opt : /* empty */
+                 | simple_statement
+                 ;</pre>
+<pre>simple_statement : Delete NAME '[' expr_list ']'
+                 | expr
+                 | print_statement
+                 ;</pre>
+<pre>print_statement  : simple_print_statement
+                 | simple_print_statement output_redirection
+                 ;</pre>
+<pre>simple_print_statement : Print  print_expr_list_opt
+                 | Print  '(' multiple_expr_list ')'
+                 | Printf print_expr_list
+                 | Printf '(' multiple_expr_list ')'
+                 ;</pre>
+<pre>output_redirection : '&gt;'    expr
+                 | APPEND expr
+                 | '|'    expr
+                 ;</pre>
+<pre>expr_list_opt    : /* empty */
+                 | expr_list
+                 ;</pre>
+<pre>expr_list        : expr
+                 | multiple_expr_list
+                 ;</pre>
+<pre>multiple_expr_list : expr ',' newline_opt expr
+                 | multiple_expr_list ',' newline_opt expr
+                 ;</pre>
+<pre>expr_opt         : /* empty */
+                 | expr
+                 ;</pre>
+<pre>expr             : unary_expr
+                 | non_unary_expr
+                 ;</pre>
+<pre>unary_expr       : '+' expr
+                 | '-' expr
+                 | unary_expr '^'      expr
+                 | unary_expr '*'      expr
+                 | unary_expr '/'      expr
+                 | unary_expr '%'      expr
+                 | unary_expr '+'      expr
+                 | unary_expr '-'      expr
+                 | unary_expr          non_unary_expr
+                 | unary_expr '&lt;'      expr
+                 | unary_expr LE       expr
+                 | unary_expr NE       expr
+                 | unary_expr EQ       expr
+                 | unary_expr '&gt;'      expr
+                 | unary_expr GE       expr
+                 | unary_expr '~'      expr
+                 | unary_expr NO_MATCH expr
+                 | unary_expr In NAME
+                 | unary_expr AND newline_opt expr
+                 | unary_expr OR  newline_opt expr
+                 | unary_expr '?' expr ':' expr
+                 | unary_input_function
+                 ;</pre>
+<pre>non_unary_expr   : '(' expr ')'
+                 | '!' expr
+                 | non_unary_expr '^'      expr
+                 | non_unary_expr '*'      expr
+                 | non_unary_expr '/'      expr
+                 | non_unary_expr '%'      expr
+                 | non_unary_expr '+'      expr
+                 | non_unary_expr '-'      expr
+                 | non_unary_expr          non_unary_expr
+                 | non_unary_expr '&lt;'      expr
+                 | non_unary_expr LE       expr
+                 | non_unary_expr NE       expr
+                 | non_unary_expr EQ       expr
+                 | non_unary_expr '&gt;'      expr
+                 | non_unary_expr GE       expr
+                 | non_unary_expr '~'      expr
+                 | non_unary_expr NO_MATCH expr
+                 | non_unary_expr In NAME
+                 | '(' multiple_expr_list ')' In NAME
+                 | non_unary_expr AND newline_opt expr
+                 | non_unary_expr OR  newline_opt expr
+                 | non_unary_expr '?' expr ':' expr
+                 | NUMBER
+                 | STRING
+                 | lvalue
+                 | ERE
+                 | lvalue INCR
+                 | lvalue DECR
+                 | INCR lvalue
+                 | DECR lvalue
+                 | lvalue POW_ASSIGN expr
+                 | lvalue MOD_ASSIGN expr
+                 | lvalue MUL_ASSIGN expr
+                 | lvalue DIV_ASSIGN expr
+                 | lvalue ADD_ASSIGN expr
+                 | lvalue SUB_ASSIGN expr
+                 | lvalue '=' expr
+                 | FUNC_NAME '(' expr_list_opt ')'
+                      /* no white space allowed before '(' */
+                 | BUILTIN_FUNC_NAME '(' expr_list_opt ')'
+                 | BUILTIN_FUNC_NAME
+                 | non_unary_input_function
+                 ;</pre>
+<pre>print_expr_list_opt : /* empty */
+                 | print_expr_list
+                 ;</pre>
+<pre>print_expr_list  : print_expr
+                 | print_expr_list ',' newline_opt print_expr
+                 ;</pre>
+<pre>print_expr       : unary_print_expr
+                 | non_unary_print_expr
+                 ;</pre>
+<pre>unary_print_expr : '+' print_expr
+                 | '-' print_expr
+                 | unary_print_expr '^'      print_expr
+                 | unary_print_expr '*'      print_expr
+                 | unary_print_expr '/'      print_expr
+                 | unary_print_expr '%'      print_expr
+                 | unary_print_expr '+'      print_expr
+                 | unary_print_expr '-'      print_expr
+                 | unary_print_expr          non_unary_print_expr
+                 | unary_print_expr '~'      print_expr
+                 | unary_print_expr NO_MATCH print_expr
+                 | unary_print_expr In NAME
+                 | unary_print_expr AND newline_opt print_expr
+                 | unary_print_expr OR  newline_opt print_expr
+                 | unary_print_expr '?' print_expr ':' print_expr
+                 ;</pre>
+<pre>non_unary_print_expr : '(' expr ')'
+                 | '!' print_expr
+                 | non_unary_print_expr '^'      print_expr
+                 | non_unary_print_expr '*'      print_expr
+                 | non_unary_print_expr '/'      print_expr
+                 | non_unary_print_expr '%'      print_expr
+                 | non_unary_print_expr '+'      print_expr
+                 | non_unary_print_expr '-'      print_expr
+                 | non_unary_print_expr          non_unary_print_expr
+                 | non_unary_print_expr '~'      print_expr
+                 | non_unary_print_expr NO_MATCH print_expr
+                 | non_unary_print_expr In NAME
+                 | '(' multiple_expr_list ')' In NAME
+                 | non_unary_print_expr AND newline_opt print_expr
+                 | non_unary_print_expr OR  newline_opt print_expr
+                 | non_unary_print_expr '?' print_expr ':' print_expr
+                 | NUMBER
+                 | STRING
+                 | lvalue
+                 | ERE
+                 | lvalue INCR
+                 | lvalue DECR
+                 | INCR lvalue
+                 | DECR lvalue
+                 | lvalue POW_ASSIGN print_expr
+                 | lvalue MOD_ASSIGN print_expr
+                 | lvalue MUL_ASSIGN print_expr
+                 | lvalue DIV_ASSIGN print_expr
+                 | lvalue ADD_ASSIGN print_expr
+                 | lvalue SUB_ASSIGN print_expr
+                 | lvalue '=' print_expr
+                 | FUNC_NAME '(' expr_list_opt ')'
+                     /* no white space allowed before '(' */
+                 | BUILTIN_FUNC_NAME '(' expr_list_opt ')'
+                 | BUILTIN_FUNC_NAME
+                 ;</pre>
+<pre>lvalue           : NAME
+                 | NAME '[' expr_list ']'
+                 | '$' expr
+                 ;</pre>
+<pre>non_unary_input_function : simple_get
+                 | simple_get '&lt;' expr
+                 | non_unary_expr '|' simple_get
+                 ;</pre>
+<pre>unary_input_function : unary_expr '|' simple_get
+                 ;</pre>
+<pre>simple_get       : GETLINE
+                 | GETLINE lvalue
+                 ;</pre>
+<pre>newline_opt      : /* empty */
+                 | newline_opt NEWLINE
+                 ;</pre> <p>This grammar has several ambiguities that shall be resolved as follows:</p>
+<dl> 
+<dt> *</dt> 
+<dd>Operator precedence and associativity shall be as described in <i>Table 4-1, Expressions in Decreasing Precedence in <i>awk</i></i>.</dd> 
+<dt> *</dt> 
+<dd>In case of ambiguity, an <b>else</b> shall be associated with the most immediately preceding <b>if</b> that would satisfy the grammar.</dd> 
+<dt> *</dt> 
+<dd>In some contexts, a &lt;slash&gt; (<b>'/'</b>) that is used to surround an ERE could also be the division operator. This shall be resolved in such a way that wherever the division operator could appear, a &lt;slash&gt; is assumed to be the division operator. (There is no unary division operator.)</dd>
+</dl>
+<p>Each expression in an <i>awk</i> program shall conform to the precedence and associativity rules, even when this is not needed to resolve an ambiguity. For example, because <b>'$'</b> has higher precedence than <b>'++'</b>, the string <b>&quot;$x++--&quot;</b> is not a valid <i>awk</i> expression, even though it is unambiguously parsed by the grammar as <b>&quot;$(x++)--&quot;</b>.</p>
+<p>One convention that might not be obvious from the formal grammar is where &lt;newline&gt; characters are acceptable. There are several obvious placements such as terminating a statement, and a &lt;backslash&gt; can be used to escape &lt;newline&gt; characters between any lexical tokens. In addition, &lt;newline&gt; characters without &lt;backslash&gt; characters can follow a comma, an open brace, logical AND operator (<b>&quot;&amp;&amp;&quot;</b>), logical OR operator (<b>&quot;||&quot;</b>), the <b>do</b> keyword, the <b>else</b> keyword, and the closing parenthesis of an <b>if</b>, <b>for</b>, or <b>while</b> statement. For example:</p>
+ <pre>{ print  $1,
+         $2 }</pre> <h3>Lexical Conventions</h3>
+<p>The lexical conventions for <i>awk</i> programs, with respect to the preceding grammar, shall be as follows:</p>
+<dl> 
+<dt> 1.</dt> 
+<dd>Except as noted, <i>awk</i> shall recognize the longest possible token or delimiter beginning at a given point.</dd> 
+<dt> 2.</dt> 
+<dd>A comment shall consist of any characters beginning with the &lt;number-sign&gt; character and terminated by, but excluding the next occurrence of, a &lt;newline&gt;. Comments shall have no effect, except to delimit lexical tokens.</dd> 
+<dt> 3.</dt> 
+<dd>The &lt;newline&gt; shall be recognized as the token <b>NEWLINE</b>.</dd> 
+<dt> 4.</dt> 
+<dd>A &lt;backslash&gt; character immediately followed by a &lt;newline&gt; shall have no effect.</dd> 
+<dt> 5.</dt> 
+<dd>The token <b>STRING</b> shall represent a string constant. A string constant shall begin with the character <b>'&quot;'</b>. Within a string constant, a &lt;backslash&gt; character shall be considered to begin an escape sequence as specified in the table in the Base Definitions volume of POSIX.1‐2017, <i>Chapter 5</i>, <i>File Format Notation</i> (<b>'\\'</b>, <b>'\a'</b>, <b>'\b'</b>, <b>'\f'</b>, <b>'\n'</b>, <b>'\r'</b>, <b>'\t'</b>, <b>'\v'</b>). In addition, the escape sequences in <i>Table 4-2, Escape Sequences in <i>awk</i></i> shall be recognized. A &lt;newline&gt; shall not occur within a string constant. A string constant shall be terminated by the first unescaped occurrence of the character <b>'&quot;'</b> after the one that begins the string constant. The value of the string shall be the sequence of all unescaped characters and values of escape sequences between, but not including, the two delimiting <b>'&quot;'</b> characters.</dd> 
+<dt> 6.</dt> 
+<dd>The token <b>ERE</b> represents an extended regular expression constant. An ERE constant shall begin with the &lt;slash&gt; character. Within an ERE constant, a &lt;backslash&gt; character shall be considered to begin an escape sequence as specified in the table in the Base Definitions volume of POSIX.1‐2017, <i>Chapter 5</i>, <i>File Format Notation</i>. In addition, the escape sequences in <i>Table 4-2, Escape Sequences in <i>awk</i></i> shall be recognized. The application shall ensure that a &lt;newline&gt; does not occur within an ERE constant. An ERE constant shall be terminated by the first unescaped occurrence of the &lt;slash&gt; character after the one that begins the ERE constant. The extended regular expression represented by the ERE constant shall be the sequence of all unescaped characters and values of escape sequences between, but not including, the two delimiting &lt;slash&gt; characters.</dd> 
+<dt> 7.</dt> 
+<dd>A &lt;blank&gt; shall have no effect, except to delimit lexical tokens or within <b>STRING</b> or <b>ERE</b> tokens.</dd> 
+<dt> 8.</dt> 
+<dd>The token <b>NUMBER</b> shall represent a numeric constant. Its form and numeric value shall either be equivalent to the <b>decimal-floating-constant</b> token as specified by the ISO C standard, or it shall be a sequence of decimal digits and shall be evaluated as an integer constant in decimal. In addition, implementations may accept numeric constants with the form and numeric value equivalent to the <b>hexadecimal-constant</b> and <b>hexadecimal-floating-constant</b> tokens as specified by the ISO C standard.</dd>
+</dl> <p>If the value is too large or too small to be representable (see <i>Section 1.1.2</i>, <i>Concepts Derived from the ISO C Standard</i>), the behavior is undefined.</p> <dl> 
+<dt> 9.</dt> 
+<dd>A sequence of underscores, digits, and alphabetics from the portable character set (see the Base Definitions volume of POSIX.1‐2017, <i>Section 6.1</i>, <i>Portable Character Set</i>), beginning with an &lt;underscore&gt; or alphabetic character, shall be considered a word.</dd> 
+<dt>10.</dt> 
+<dd>The following words are keywords that shall be recognized as individual tokens; the name of the token is the same as the keyword: <table> <tr> <td><b>BEGIN break continue</b></td> <td><b>delete do else</b></td> <td><b>END exit for</b></td> <td><b>function getline if</b></td> <td><b>in next print</b></td> <td><b>printf return while</b></td> </tr> </table> </dd> 
+<dt>11.</dt> 
+<dd> <pre>The following words are names of built-in functions and shall be
+recognized as the token
+<b>BUILTIN_FUNC_NAME</b>:</pre> <table> <tr> <td><b>atan2 close cos exp</b></td> <td><b>gsub index int length</b></td> <td><b>log match rand sin</b></td> <td><b>split sprintf sqrt srand</b></td> <td><b>sub substr system tolower</b></td> <td><b>toupper</b></td> </tr> </table></dd>
+</dl> <p>The above-listed keywords and names of built-in functions are considered reserved words.</p> <dl> 
+<dt>12.</dt> 
+<dd>The token <b>NAME</b> shall consist of a word that is not a keyword or a name of a built-in function and is not followed immediately (without any delimiters) by the <b>'('</b> character.</dd> 
+<dt>13.</dt> 
+<dd>The token <b>FUNC_NAME</b> shall consist of a word that is not a keyword or a name of a built-in function, followed immediately (without any delimiters) by the <b>'('</b> character. The <b>'('</b> character shall not be included as part of the token.</dd> 
+<dt>14.</dt> 
+<dd>The following two-character sequences shall be recognized as the named tokens: <table style="border-style: solid;"> <tr style="border-bottom-style: solid;"> <td style="text-align: center; border-right-style: solid;"><b>Token Name</b></td> <td style="text-align: center; border-right-style: solid;"><b>Sequence</b></td> <td style="text-align: center; border-right-style: solid;"><b>Token Name</b></td> <td style="text-align: center;"><b>Sequence</b></td> </tr> <tr> <td style="border-right-style: solid;"><b>ADD_ASSIGN</b></td> <td style="text-align: center; border-right-style: solid;">+=</td> <td style="border-right-style: solid;"><b>NO_MATCH</b></td> <td style="text-align: center;">!~</td> </tr> <tr> <td style="border-right-style: solid;"><b>SUB_ASSIGN</b></td> <td style="text-align: center; border-right-style: solid;">-=</td> <td style="border-right-style: solid;"><b>EQ</b></td> <td style="text-align: center;">==</td> </tr> <tr> <td style="border-right-style: solid;"><b>MUL_ASSIGN</b></td> <td style="text-align: center; border-right-style: solid;">*=</td> <td style="border-right-style: solid;"><b>LE</b></td> <td style="text-align: center;">&lt;=</td> </tr> <tr> <td style="border-right-style: solid;"><b>DIV_ASSIGN</b></td> <td style="text-align: center; border-right-style: solid;">/=</td> <td style="border-right-style: solid;"><b>GE</b></td> <td style="text-align: center;">&gt;=</td> </tr> <tr> <td style="border-right-style: solid;"><b>MOD_ASSIGN</b></td> <td style="text-align: center; border-right-style: solid;">%=</td> <td style="border-right-style: solid;"><b>NE</b></td> <td style="text-align: center;">!=</td> </tr> <tr> <td style="border-right-style: solid;"><b>POW_ASSIGN</b></td> <td style="text-align: center; border-right-style: solid;">^=</td> <td style="border-right-style: solid;"><b>INCR</b></td> <td style="text-align: center;">++</td> </tr> <tr> <td style="border-right-style: solid;"><b>OR</b></td> <td style="text-align: center; border-right-style: solid;">||</td> <td style="border-right-style: solid;"><b>DECR</b></td> <td style="text-align: center;">--</td> </tr> <tr> <td style="border-right-style: solid;"><b>AND</b></td> <td style="text-align: center; border-right-style: solid;">&amp;&amp;</td> <td style="border-right-style: solid;"><b>APPEND</b></td> <td style="text-align: center;">&gt;&gt;</td> </tr> </table> </dd> 
+<dt>15.</dt> 
+<dd>The following single characters shall be recognized as tokens whose names are the character:</dd>
+</dl>  <pre>&lt;newline&gt; { } ( ) [ ] , ; + - * % ^ ! &gt; &lt; | ? : ~ $ =</pre> <p>There is a lexical ambiguity between the token <b>ERE</b> and the tokens <b>'/'</b> and <b>DIV_ASSIGN</b>. When an input sequence begins with a &lt;slash&gt; character in any syntactic context where the token <b>'/'</b> or <b>DIV_ASSIGN</b> could appear as the next token in a valid program, the longer of those two tokens that can be recognized shall be recognized. In any other syntactic context where the token <b>ERE</b> could appear as the next token in a valid program, the token <b>ERE</b> shall be recognized.</p> <h2>EXIT STATUS</h2>
+<p>The following exit values shall be returned:</p>
+<dl> 
+<dt> 0</dt> 
+<dd>All input files were processed successfully.</dd> 
+<dt>&gt;0</dt> 
+<dd>An error occurred.</dd>
+</dl>
+<p>The exit status can be altered within the program by using an <b>exit</b> expression.</p> <h2>CONSEQUENCES OF ERRORS</h2>
+<p>If any <i>file</i> operand is specified and the named file cannot be accessed, <i>awk</i> shall write a diagnostic message to standard error and terminate without any further action.</p>
+<p>If the program specified by either the <i>program</i> operand or a <i>progfile</i> operand is not a valid <i>awk</i> program (as specified in the EXTENDED DESCRIPTION section), the behavior is undefined.</p>
+<p><i>The following sections are informative.</i></p> <h2>APPLICATION USAGE</h2>
+<p>The <b>index</b>, <b>length</b>, <b>match</b>, and <b>substr</b> functions should not be confused with similar functions in the ISO C standard; the <i>awk</i> versions deal with characters, while the ISO C standard deals with bytes.</p>
+<p>Because the concatenation operation is represented by adjacent expressions rather than an explicit operator, it is often necessary to use parentheses to enforce the proper evaluation precedence.</p>
+<p>When using <i>awk</i> to process pathnames, it is recommended that LC_ALL, or at least LC_CTYPE and LC_COLLATE, are set to POSIX or C in the environment, since pathnames can contain byte sequences that do not form valid characters in some locales, in which case the utility's behavior would be undefined. In the POSIX locale each byte is a valid single-byte character, and therefore this problem is avoided.</p>
+<p>On implementations where the <b>&quot;==&quot;</b> operator checks if strings collate equally, applications needing to check whether strings are identical can use:</p>
+ <pre>length(a) == length(b) &amp;&amp; index(a,b) == 1</pre> <p>On implementations where the <b>&quot;==&quot;</b> operator checks if strings are identical, applications needing to check whether strings collate equally can use:</p>
+ <pre>a &lt;= b &amp;&amp; a &gt;= b</pre> <h2>EXAMPLES</h2>
+<p>The <i>awk</i> program specified in the command line is most easily specified within single-quotes (for example, '<i>program</i>') for applications using <i>sh</i>, because <i>awk</i> programs commonly contain characters that are special to the shell, including double-quotes. In the cases where an <i>awk</i> program contains single-quote characters, it is usually easiest to specify most of the program as strings within single-quotes concatenated by the shell with quoted single-quote characters. For example:</p>
+ <pre>awk '/'\''/ { print &quot;quote:&quot;, $0 }'</pre> <p>prints all lines from the standard input containing a single-quote character, prefixed with <i>quote</i>:.</p>
+<p>The following are examples of simple <i>awk</i> programs:</p>
+<dl> 
+<dt> 1.</dt> 
+<dd>Write to the standard output all input lines for which field 3 is greater than 5:</dd>
+</dl>  <pre>$3 &gt; 5</pre> <dl> 
+<dt> 2.</dt> 
+<dd>Write every tenth line:</dd>
+</dl>  <pre>(NR % 10) == 0</pre> <dl> 
+<dt> 3.</dt> 
+<dd>Write any line with a substring matching the regular expression:</dd>
+</dl>  <pre>/(G|D)(2[0-9][[:alpha:]]*)/</pre> <dl> 
+<dt> 4.</dt> 
+<dd>Print any line with a substring containing a <b>'G'</b> or <b>'D'</b>, followed by a sequence of digits and characters. This example uses character classes <b>digit</b> and <b>alpha</b> to match language-independent digit and alphabetic characters respectively:</dd>
+</dl>  <pre>/(G|D)([[:digit:][:alpha:]]*)/</pre> <dl> 
+<dt> 5.</dt> 
+<dd>Write any line in which the second field matches the regular expression and the fourth field does not:</dd>
+</dl>  <pre>$2 ~ /xyz/ &amp;&amp; $4 !~ /xyz/</pre> <dl> 
+<dt> 6.</dt> 
+<dd>Write any line in which the second field contains a &lt;backslash&gt;:</dd>
+</dl>  <pre>$2 ~ /\\/</pre> <dl> 
+<dt> 7.</dt> 
+<dd>Write any line in which the second field contains a &lt;backslash&gt;. Note that &lt;backslash&gt;-escapes are interpreted twice; once in lexical processing of the string and once in processing the regular expression:</dd>
+</dl>  <pre>$2 ~ &quot;\\\\&quot;</pre> <dl> 
+<dt> 8.</dt> 
+<dd>Write the second to the last and the last field in each line. Separate the fields by a &lt;colon&gt;:</dd>
+</dl>  <pre>{OFS=&quot;:&quot;;print $(NF-1), $NF}</pre> <dl> 
+<dt> 9.</dt> 
+<dd>Write the line number and number of fields in each line. The three strings representing the line number, the &lt;colon&gt;, and the number of fields are concatenated and that string is written to standard output:</dd>
+</dl>  <pre>{print NR &quot;:&quot; NF}</pre> <dl> 
+<dt>10.</dt> 
+<dd>Write lines longer than 72 characters:</dd>
+</dl>  <pre>length($0) &gt; 72</pre> <dl> 
+<dt>11.</dt> 
+<dd>Write the first two fields in opposite order separated by <b>OFS</b>:</dd>
+</dl>  <pre>{ print $2, $1 }</pre> <dl> 
+<dt>12.</dt> 
+<dd>Same, with input fields separated by a &lt;comma&gt; or &lt;space&gt; and &lt;tab&gt; characters, or both:</dd>
+</dl>  <pre>BEGIN { FS = &quot;,[ \t]*|[ \t]+&quot; }
+      { print $2, $1 }</pre> <dl> 
+<dt>13.</dt> 
+<dd>Add up the first column, print sum, and average:</dd>
+</dl>  <pre>      {s += $1 }
+END   {print &quot;sum is &quot;, s, &quot; average is&quot;, s/NR}</pre> <dl> 
+<dt>14.</dt> 
+<dd>Write fields in reverse order, one per line (many lines out for each line in):</dd>
+</dl>  <pre>{ for (i = NF; i &gt; 0; --i) print $i }</pre> <dl> 
+<dt>15.</dt> 
+<dd>Write all lines between occurrences of the strings <b>start</b> and <b>stop</b>:</dd>
+</dl>  <pre>/start/, /stop/</pre> <dl> 
+<dt>16.</dt> 
+<dd>Write all lines whose first field is different from the previous one:</dd>
+</dl>  <pre>$1 != prev { print; prev = $1 }</pre> <dl> 
+<dt>17.</dt> 
+<dd>Simulate <i>echo</i>:</dd>
+</dl>  <pre>BEGIN  {
+        for (i = 1; i &lt; ARGC; ++i)
+        printf(&quot;%s%s&quot;, ARGV[i], i==ARGC-1?&quot;\n&quot;:&quot; &quot;)
+}</pre> <dl> 
+<dt>18.</dt> 
+<dd>Write the path prefixes contained in the <i>PATH</i> environment variable, one per line:</dd>
+</dl>  <pre>BEGIN  {
+        n = split (ENVIRON[&quot;PATH&quot;], path, &quot;:&quot;)
+        for (i = 1; i &lt;= n; ++i)
+        print path[i]
+}</pre> <dl> 
+<dt>19.</dt> 
+<dd>If there is a file named <b>input</b> containing page headers of the form: Page #</dd>
+</dl> <p>and a file named <b>program</b> that contains:</p>
+ <pre>/Page/   { $2 = n++; }
+         { print }</pre> <p>then the command line:</p>
+ <pre>awk -f program n=5 input</pre> <p>prints the file <b>input</b>, filling in page numbers starting at 5.</p> <h2>RATIONALE</h2>
+<p>This description is based on the new <i>awk</i>, ``nawk'', (see the referenced <i>The AWK Programming Language</i>), which introduced a number of new features to the historical <i>awk</i>:</p>
+<dl> 
+<dt> 1.</dt> 
+<dd>New keywords: <b>delete</b>, <b>do</b>, <b>function</b>, <b>return</b></dd> 
+<dt> 2.</dt> 
+<dd>New built-in functions: <b>atan2</b>, <b>close</b>, <b>cos</b>, <b>gsub</b>, <b>match</b>, <b>rand</b>, <b>sin</b>, <b>srand</b>, <b>sub</b>, <b>system</b></dd> 
+<dt> 3.</dt> 
+<dd>New predefined variables: <b>FNR</b>, <b>ARGC</b>, <b>ARGV</b>, <b>RSTART</b>, <b>RLENGTH</b>, <b>SUBSEP</b></dd> 
+<dt> 4.</dt> 
+<dd>New expression operators: <b>?</b>, <b>:</b>, <b>,</b>, <b>^</b></dd> 
+<dt> 5.</dt> 
+<dd>The <b>FS</b> variable and the third argument to <b>split</b>, now treated as extended regular expressions.</dd> 
+<dt> 6.</dt> 
+<dd>The operator precedence, changed to more closely match the C language. Two examples of code that operate differently are:</dd>
+</dl>  <pre>while ( n /= 10 &gt; 1) ...
+if (!&quot;wk&quot; ~ /bwk/) ...</pre> <p>Several features have been added based on newer implementations of <i>awk</i>:</p>
+<dl> 
+<dt> *</dt> 
+<dd>Multiple instances of <b>-f</b> <i>progfile</i> are permitted.</dd> 
+<dt> *</dt> 
+<dd>The new option <b>-v</b> <i>assignment.</i></dd> 
+<dt> *</dt> 
+<dd>The new predefined variable <b>ENVIRON</b>.</dd> 
+<dt> *</dt> 
+<dd>New built-in functions <b>toupper</b> and <b>tolower</b>.</dd> 
+<dt> *</dt> 
+<dd>More formatting capabilities are added to <b>printf</b> to match the ISO C standard.</dd>
+</dl>
+<p>Earlier versions of this standard required implementations to support multiple adjacent &lt;semicolon&gt;s, lines with one or more &lt;semicolon&gt; before a rule (<i>pattern-action</i> pairs), and lines with only &lt;semicolon&gt;(s). These are not required by this standard and are considered poor programming practice, but can be accepted by an implementation of <i>awk</i> as an extension.</p>
+<p>The overall <i>awk</i> syntax has always been based on the C language, with a few features from the shell command language and other sources. Because of this, it is not completely compatible with any other language, which has caused confusion for some users. It is not the intent of the standard developers to address such issues. A few relatively minor changes toward making the language more compatible with the ISO C standard were made; most of these changes are based on similar changes in recent implementations, as described above. There remain several C-language conventions that are not in <i>awk</i>. One of the notable ones is the &lt;comma&gt; operator, which is commonly used to specify multiple expressions in the C language <b>for</b> statement. Also, there are various places where <i>awk</i> is more restrictive than the C language regarding the type of expression that can be used in a given context. These limitations are due to the different features that the <i>awk</i> language does provide.</p>
+<p>Regular expressions in <i>awk</i> have been extended somewhat from historical implementations to make them a pure superset of extended regular expressions, as defined by POSIX.1‐2008 (see the Base Definitions volume of POSIX.1‐2017, <i>Section 9.4</i>, <i>Extended Regular Expressions</i>). The main extensions are internationalization features and interval expressions. Historical implementations of <i>awk</i> have long supported &lt;backslash&gt;-escape sequences as an extension to extended regular expressions, and this extension has been retained despite inconsistency with other utilities. The number of escape sequences recognized in both extended regular expressions and strings has varied (generally increasing with time) among implementations. The set specified by POSIX.1‐2008 includes most sequences known to be supported by popular implementations and by the ISO C standard. One sequence that is not supported is hexadecimal value escapes beginning with <b>'\x'</b>. This would allow values expressed in more than 9 bits to be used within <i>awk</i> as in the ISO C standard. However, because this syntax has a non-deterministic length, it does not permit the subsequent character to be a hexadecimal digit. This limitation can be dealt with in the C language by the use of lexical string concatenation. In the <i>awk</i> language, concatenation could also be a solution for strings, but not for extended regular expressions (either lexical ERE tokens or strings used dynamically as regular expressions). Because of this limitation, the feature has not been added to POSIX.1‐2008.</p>
+<p>When a string variable is used in a context where an extended regular expression normally appears (where the lexical token ERE is used in the grammar) the string does not contain the literal &lt;slash&gt; characters.</p>
+<p>Some versions of <i>awk</i> allow the form:</p>
+ <pre>func name(args, ... ) { statements }</pre> <p>This has been deprecated by the authors of the language, who asked that it not be specified.</p>
+<p>Historical implementations of <i>awk</i> produce an error if a <b>next</b> statement is executed in a <b>BEGIN</b> action, and cause <i>awk</i> to terminate if a <b>next</b> statement is executed in an <b>END</b> action. This behavior has not been documented, and it was not believed that it was necessary to standardize it.</p>
+<p>The specification of conversions between string and numeric values is much more detailed than in the documentation of historical implementations or in the referenced <i>The AWK Programming Language</i>. Although most of the behavior is designed to be intuitive, the details are necessary to ensure compatible behavior from different implementations. This is especially important in relational expressions since the types of the operands determine whether a string or numeric comparison is performed. From the perspective of an application developer, it is usually sufficient to expect intuitive behavior and to force conversions (by adding zero or concatenating a null string) when the type of an expression does not obviously match what is needed. The intent has been to specify historical practice in almost all cases. The one exception is that, in historical implementations, variables and constants maintain both string and numeric values after their original value is converted by any use. This means that referencing a variable or constant can have unexpected side-effects. For example, with historical implementations the following program:</p>
+ <pre>{
+    a = &quot;+2&quot;
+    b = 2
+    if (NR % 2)
+        c = a + b
+    if (a == b)
+        print &quot;numeric comparison&quot;
+    else
+        print &quot;string comparison&quot;
+}</pre> <p>would perform a numeric comparison (and output numeric comparison) for each odd-numbered line, but perform a string comparison (and output string comparison) for each even-numbered line. POSIX.1‐2008 ensures that comparisons will be numeric if necessary. With historical implementations, the following program:</p>
+ <pre>BEGIN {
+    OFMT = &quot;%e&quot;
+    print 3.14
+    OFMT = &quot;%f&quot;
+    print 3.14
+}</pre> <p>would output <b>&quot;3.140000e+00&quot;</b> twice, because in the second <b>print</b> statement the constant <b>&quot;3.14&quot;</b> would have a string value from the previous conversion. POSIX.1‐2008 requires that the output of the second <b>print</b> statement be <b>&quot;3.140000&quot;</b>. The behavior of historical implementations was seen as too unintuitive and unpredictable.</p>
+<p>It was pointed out that with the rules contained in early drafts, the following script would print nothing:</p>
+ <pre>BEGIN {
+    y[1.5] = 1
+    OFMT = &quot;%e&quot;
+    print y[1.5]
+}</pre> <p>Therefore, a new variable, <b>CONVFMT</b>, was introduced. The <b>OFMT</b> variable is now restricted to affecting output conversions of numbers to strings and <b>CONVFMT</b> is used for internal conversions, such as comparisons or array indexing. The default value is the same as that for <b>OFMT</b>, so unless a program changes <b>CONVFMT</b> (which no historical program would do), it will receive the historical behavior associated with internal string conversions.</p>
+<p>The POSIX <i>awk</i> lexical and syntactic conventions are specified more formally than in other sources. Again the intent has been to specify historical practice. One convention that may not be obvious from the formal grammar as in other verbal descriptions is where &lt;newline&gt; characters are acceptable. There are several obvious placements such as terminating a statement, and a &lt;backslash&gt; can be used to escape &lt;newline&gt; characters between any lexical tokens. In addition, &lt;newline&gt; characters without &lt;backslash&gt; characters can follow a comma, an open brace, a logical AND operator (<b>&quot;&amp;&amp;&quot;</b>), a logical OR operator (<b>&quot;||&quot;</b>), the <b>do</b> keyword, the <b>else</b> keyword, and the closing parenthesis of an <b>if</b>, <b>for</b>, or <b>while</b> statement. For example:</p>
+ <pre>{ print $1,
+        $2 }</pre> <p>The requirement that <i>awk</i> add a trailing &lt;newline&gt; to the program argument text is to simplify the grammar, making it match a text file in form. There is no way for an application or test suite to determine whether a literal &lt;newline&gt; is added or whether <i>awk</i> simply acts as if it did.</p>
+<p>POSIX.1‐2008 requires several changes from historical implementations in order to support internationalization. Probably the most subtle of these is the use of the decimal-point character, defined by the <i>LC_NUMERIC</i> category of the locale, in representations of floating-point numbers. This locale-specific character is used in recognizing numeric input, in converting between strings and numeric values, and in formatting output. However, regardless of locale, the &lt;period&gt; character (the decimal-point character of the POSIX locale) is the decimal-point character recognized in processing <i>awk</i> programs (including assignments in command line arguments). This is essentially the same convention as the one used in the ISO C standard. The difference is that the C language includes the <i>setlocale</i>() function, which permits an application to modify its locale. Because of this capability, a C application begins executing with its locale set to the C locale, and only executes in the environment-specified locale after an explicit call to <i>setlocale</i>(). However, adding such an elaborate new feature to the <i>awk</i> language was seen as inappropriate for POSIX.1‐2008. It is possible to execute an <i>awk</i> program explicitly in any desired locale by setting the environment in the shell.</p>
+<p>The undefined behavior resulting from NULs in extended regular expressions allows future extensions for the GNU <i>gawk</i> program to process binary data.</p>
+<p>The behavior in the case of invalid <i>awk</i> programs (including lexical, syntactic, and semantic errors) is undefined because it was considered overly limiting on implementations to specify. In most cases such errors can be expected to produce a diagnostic and a non-zero exit status. However, some implementations may choose to extend the language in ways that make use of certain invalid constructs. Other invalid constructs might be deemed worthy of a warning, but otherwise cause some reasonable behavior. Still other constructs may be very difficult to detect in some implementations. Also, different implementations might detect a given error during an initial parsing of the program (before reading any input files) while others might detect it when executing the program after reading some input. Implementors should be aware that diagnosing errors as early as possible and producing useful diagnostics can ease debugging of applications, and thus make an implementation more usable.</p>
+<p>The unspecified behavior from using multi-character <b>RS</b> values is to allow possible future extensions based on extended regular expressions used for record separators. Historical implementations take the first character of the string and ignore the others.</p>
+<p>Unspecified behavior when <i>split</i>(<i>string</i>,<i>array</i>,&lt;null&gt;) is used is to allow a proposed future extension that would split up a string into an array of individual characters.</p>
+<p>In the context of the <b>getline</b> function, equally good arguments for different precedences of the <b>|</b> and <b>&lt;</b> operators can be made. Historical practice has been that:</p>
+ <pre>getline &lt; &quot;a&quot; &quot;b&quot;</pre> <p>is parsed as:</p>
+ <pre>( getline &lt; &quot;a&quot; ) &quot;b&quot;</pre> <p>although many would argue that the intent was that the file <b>ab</b> should be read. However:</p>
+ <pre>getline &lt; &quot;x&quot; + 1</pre> <p>parses as:</p>
+ <pre>getline &lt; ( &quot;x&quot; + 1 )</pre> <p>Similar problems occur with the <b>|</b> version of <b>getline</b>, particularly in combination with <b>$</b>. For example:</p>
+ <pre>$&quot;echo hi&quot; | getline</pre> <p>(This situation is particularly problematic when used in a <b>print</b> statement, where the <b>|getline</b> part might be a redirection of the <b>print</b>.)</p>
+<p>Since in most cases such constructs are not (or at least should not) be used (because they have a natural ambiguity for which there is no conventional parsing), the meaning of these constructs has been made explicitly unspecified. (The effect is that a conforming application that runs into the problem must parenthesize to resolve the ambiguity.) There appeared to be few if any actual uses of such constructs.</p>
+<p>Grammars can be written that would cause an error under these circumstances. Where backwards-compatibility is not a large consideration, implementors may wish to use such grammars.</p>
+<p>Some historical implementations have allowed some built-in functions to be called without an argument list, the result being a default argument list chosen in some ``reasonable'' way. Use of <b>length</b> as a synonym for <b>length($0)</b> is the only one of these forms that is thought to be widely known or widely used; this particular form is documented in various places (for example, most historical <i>awk</i> reference pages, although not in the referenced <i>The AWK Programming Language</i>) as legitimate practice. With this exception, default argument lists have always been undocumented and vaguely defined, and it is not at all clear how (or if) they should be generalized to user-defined functions. They add no useful functionality and preclude possible future extensions that might need to name functions without calling them. Not standardizing them seems the simplest course. The standard developers considered that <b>length</b> merited special treatment, however, since it has been documented in the past and sees possibly substantial use in historical programs. Accordingly, this usage has been made legitimate, but Issue 5 removed the obsolescent marking for XSI-conforming implementations and many otherwise conforming applications depend on this feature.</p>
+<p>In <b>sub</b> and <b>gsub</b>, if <i>repl</i> is a string literal (the lexical token <b>STRING</b>), then two consecutive &lt;backslash&gt; characters should be used in the string to ensure a single &lt;backslash&gt; will precede the &lt;ampersand&gt; when the resultant string is passed to the function. (For example, to specify one literal &lt;ampersand&gt; in the replacement string, use <b>gsub</b>(<b>ERE</b>, <b>&quot;\\&amp;&quot;</b>).)</p>
+<p>Historically, the only special character in the <i>repl</i> argument of <b>sub</b> and <b>gsub</b> string functions was the &lt;ampersand&gt; (<b>'&amp;'</b>) character and preceding it with the &lt;backslash&gt; character was used to turn off its special meaning.</p>
+<p>The description in the ISO POSIX‐2:1993 standard introduced behavior such that the &lt;backslash&gt; character was another special character and it was unspecified whether there were any other special characters. This description introduced several portability problems, some of which are described below, and so it has been replaced with the more historical description. Some of the problems include:</p>
+<dl> 
+<dt> *</dt> 
+<dd>Historically, to create the replacement string, a script could use <b>gsub</b>(<b>ERE</b>, <b>&quot;\\&amp;&quot;</b>), but with the ISO POSIX‐2:1993 standard wording, it was necessary to use <b>gsub</b>(<b>ERE</b>, <b>&quot;\\\\&amp;&quot;</b>). The &lt;backslash&gt; characters are doubled here because all string literals are subject to lexical analysis, which would reduce each pair of &lt;backslash&gt; characters to a single &lt;backslash&gt; before being passed to <b>gsub</b>.</dd> 
+<dt> *</dt> 
+<dd>Since it was unspecified what the special characters were, for portable scripts to guarantee that characters are printed literally, each character had to be preceded with a &lt;backslash&gt;. (For example, a portable script had to use <b>gsub</b>(<b>ERE</b>, <b>&quot;\\h\\i&quot;</b>) to produce a replacement string of <b>&quot;hi&quot;</b>.)</dd>
+</dl>
+<p>The description for comparisons in the ISO POSIX‐2:1993 standard did not properly describe historical practice because of the way numeric strings are compared as numbers. The current rules cause the following code:</p>
+ <pre>if (0 == &quot;000&quot;)
+    print &quot;strange, but true&quot;
+else
+    print &quot;not true&quot;</pre> <p>to do a numeric comparison, causing the <b>if</b> to succeed. It should be intuitively obvious that this is incorrect behavior, and indeed, no historical implementation of <i>awk</i> actually behaves this way.</p>
+<p>To fix this problem, the definition of <i>numeric string</i> was enhanced to include only those values obtained from specific circumstances (mostly external sources) where it is not possible to determine unambiguously whether the value is intended to be a string or a numeric.</p>
+<p>Variables that are assigned to a numeric string shall also be treated as a numeric string. (For example, the notion of a numeric string can be propagated across assignments.) In comparisons, all variables having the uninitialized value are to be treated as a numeric operand evaluating to the numeric value zero.</p>
+<p>Uninitialized variables include all types of variables including scalars, array elements, and fields. The definition of an uninitialized value in <i>Variables and Special Variables</i> is necessary to describe the value placed on uninitialized variables and on fields that are valid (for example, <b>&lt;</b> <b>$NF</b>) but have no characters in them and to describe how these variables are to be used in comparisons. A valid field, such as <b>$1</b>, that has no characters in it can be obtained from an input line of <b>&quot;\t\t&quot;</b> when <b>FS=</b><b>'\t'</b>. Historically, the comparison (<b>$1&lt;</b>10) was done numerically after evaluating <b>$1</b> to the value zero.</p>
+<p>The phrase ``... also shall have the numeric value of the numeric string'' was removed from several sections of the ISO POSIX‐2:1993 standard because is specifies an unnecessary implementation detail. It is not necessary for POSIX.1‐2008 to specify that these objects be assigned two different values. It is only necessary to specify that these objects may evaluate to two different values depending on context.</p>
+<p>Historical implementations of <i>awk</i> did not parse hexadecimal integer or floating constants like <b>&quot;0xa&quot;</b> and <b>&quot;0xap0&quot;</b>. Due to an oversight, the 2001 through 2004 editions of this standard required support for hexadecimal floating constants. This was due to the reference to <i>atof</i>(). This version of the standard allows but does not require implementations to use <i>atof</i>() and includes a description of how floating-point numbers are recognized as an alternative to match historic behavior. The intent of this change is to allow implementations to recognize floating-point constants according to either the ISO/IEC 9899:1990 standard or ISO/IEC 9899:1999 standard, and to allow (but not require) implementations to recognize hexadecimal integer constants.</p>
+<p>Historical implementations of <i>awk</i> did not support floating-point infinities and NaNs in <i>numeric strings</i>; e.g., <b>&quot;-INF&quot;</b> and <b>&quot;NaN&quot;</b>. However, implementations that use the <i>atof</i>() or <i>strtod</i>() functions to do the conversion picked up support for these values if they used a ISO/IEC 9899:1999 standard version of the function instead of a ISO/IEC 9899:1990 standard version. Due to an oversight, the 2001 through 2004 editions of this standard did not allow support for infinities and NaNs, but in this revision support is allowed (but not required). This is a silent change to the behavior of <i>awk</i> programs; for example, in the POSIX locale the expression:</p>
+ <pre>(&quot;-INF&quot; + 0 &lt; 0)</pre> <p>formerly had the value 0 because <b>&quot;-INF&quot;</b> converted to 0, but now it may have the value 0 or 1.</p> <h2>FUTURE DIRECTIONS</h2>
+<p>A future version of this standard may require the <b>&quot;!=&quot;</b> and <b>&quot;==&quot;</b> operators to perform string comparisons by checking if the strings are identical (and not by checking if they collate equally).</p> <h2>SEE ALSO</h2>
+<p><i>Section 1.3</i>, <i>Grammar Conventions</i>, <i><i>grep</i></i>, <i><i>lex</i></i>, <i><i>sed</i></i></p>
+<p>The Base Definitions volume of POSIX.1‐2017, <i>Chapter 5</i>, <i>File Format Notation</i>, <i>Section 6.1</i>, <i>Portable Character Set</i>, <i>Chapter 8</i>, <i>Environment Variables</i>, <i>Chapter 9</i>, <i>Regular Expressions</i>, <i>Section 12.2</i>, <i>Utility Syntax Guidelines</i></p>
+<p>The System Interfaces volume of POSIX.1‐2017, <i><i>atof</i>()</i>, <i><i>exec</i></i>, <i><i>isspace</i>()</i>, <i><i>popen</i>()</i>, <i><i>setlocale</i>()</i>, <i><i>strtod</i>()</i></p> <h2>COPYRIGHT</h2>
+<p>Portions of this text are reprinted and reproduced in electronic form from IEEE Std 1003.1-2017, Standard for Information Technology -- Portable Operating System Interface (POSIX), The Open Group Base Specifications Issue 7, 2018 Edition, Copyright (C) 2018 by the Institute of Electrical and Electronics Engineers, Inc and The Open Group. In the event of any discrepancy between this version and the original IEEE and The Open Group Standard, the original IEEE and The Open Group Standard is the referee document. The original Standard can be obtained online at http://www.opengroup.org/unix/online.html .</p>
+<p>Any typographical or formatting errors that appear in this page are most likely to have been introduced during the conversion of the source files to man page format. To report such errors, see https://www.kernel.org/doc/man-pages/reporting_bugs.html .</p>
