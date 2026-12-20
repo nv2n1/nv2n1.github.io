@@ -7,7 +7,7 @@ url: "/docs/linux/man/5-sshd_config/"
 description: "sshd_config – OpenSSH daemon configuration file"
 ---
 
-<p><code>sshd_config</code> — OpenSSH daemon configuration file</p> <h2>DESCRIPTION</h2>
+<p><code>sshd_config</code> – OpenSSH daemon configuration file</p> <h2>DESCRIPTION</h2>
 <p><a href="/docs/linux/man/8-sshd/">sshd</a>(8) reads configuration data from /etc/ssh/sshd_config (or the file specified with <code>-f</code> on the command line). The file contains keyword-argument pairs, one per line. Unless noted otherwise, for each keyword, the first obtained value will be used. Lines starting with ‘<code>#</code>’ and empty lines are interpreted as comments. Arguments may optionally be enclosed in double quotes (&quot;) in order to represent arguments containing spaces.</p>
 <p>Note that the Debian <code>openssh-server</code> package sets several options as standard in /etc/ssh/sshd_config which are not the default in <a href="/docs/linux/man/8-sshd/">sshd</a>(8):</p>
 

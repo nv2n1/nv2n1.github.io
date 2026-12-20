@@ -276,10 +276,19 @@ def linkify(x, known):
             continue
 
         def bold_repl(m):
+            # section number outside the tag: <b>sshd</b>(8)
             tag, name, sub = m.group(1), m.group(2), m.group(3)
             if sub[0] in known and name.lower() in known[sub[0]]:
                 return (f"<{tag}><a href=\"/docs/linux/man/{sub[0]}-"
                         f"{name.lower()}/\">{name}</a></{tag}>({sub})")
+            return m.group(0)
+
+        def bold_inside_repl(m):
+            # section number inside the tag: <i>libcurl(3)</i> (curl(1) style)
+            tag, name, sub = m.group(1), m.group(2), m.group(3)
+            if sub[0] in known and name.lower() in known[sub[0]]:
+                return (f"<{tag}><a href=\"/docs/linux/man/{sub[0]}-"
+                        f"{name.lower()}/\">{name}</a>({sub})</{tag}>")
             return m.group(0)
 
         def plain_repl(m):
@@ -289,6 +298,8 @@ def linkify(x, known):
                         f"{name}</a>({sub})")
             return m.group(0)
 
+        seg = re.sub(r"<([bi])>([A-Za-z][A-Za-z0-9_.@+-]{0,60})"
+                     r"\((\d[a-z]{0,6})\)</\1>", bold_inside_repl, seg)
         seg = re.sub(r"<([bi])>([A-Za-z][A-Za-z0-9_.@+-]{0,60})</\1>"
                      r"\((\d[a-z]{0,6})\)", bold_repl, seg)
         segs[i] = re.sub(r"(?<![\w/>])([A-Za-z][A-Za-z0-9_.@+-]{0,60})"
@@ -358,11 +369,10 @@ def render(sec, name, known, mode="update"):
     # site convention: drop a leading NAME/DESCRIPTION/SYNOPSIS heading
     body = re.sub(r"^<h2>\s*(NAME|INTRO|INTRODUCTION|DESCRIPTION|SYNOPSIS)\s*</h2>\s*",
                   "", body, flags=re.I)
-    # mdoc .Nd renders an em dash; the NAME line uses the site's en dash
-    first_p = re.match(r"^<p>.*?</p>", body, re.S)
-    if first_p and "\u2014" in first_p.group(0):
-        body = body.replace("\u2014", "\u2013", 1)
     body = decode_numeric_entities(body)
+    # mdoc .Nd renders an em dash (as &#x2014; before decoding); the leading
+    # NAME line uses the site's en dash. Must run after decoding.
+    body = fix_name_dash(body)
     base = os.path.basename(src).removesuffix(".gz")
     page_name = re.sub(r"\.[^.]*$", "", base)
     desc = extract_description(body, page_name)
@@ -377,6 +387,14 @@ def render(sec, name, known, mode="update"):
               "url": f"/docs/linux/man/{main_sec}-{n}/", "description": desc}
     return fm, body, {"spec": f"{sec}:{name}", "status": mode,
                       "src": src, "description": desc}
+
+def fix_name_dash(body):
+    """mdoc .Nd renders an em dash; the leading NAME line uses the site's
+    en dash. Call after decode_numeric_entities()."""
+    first_p = re.match(r"^<p>.*?</p>", body, re.S)
+    if first_p and "\u2014" in first_p.group(0):
+        return body.replace("\u2014", "\u2013", 1)
+    return body
 
 def write_page(outdir, fm, body):
     d = os.path.join(outdir, fm["section"], fm["letter"])

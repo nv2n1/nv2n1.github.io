@@ -8,7 +8,7 @@ url: "/docs/linux/man/1-ssh/"
 description: "ssh – OpenSSH remote login client"
 ---
 
-<p><code>ssh</code> — OpenSSH remote login client</p> <h2>SYNOPSIS</h2>
+<p><code>ssh</code> – OpenSSH remote login client</p> <h2>SYNOPSIS</h2>
 <table> <tr> <td><code>ssh</code></td> <td>[<code>-46AaCfGgKkMNnqsTtVvXxYyZ</code>] [<code>-B</code> <var>bind_interface</var>] [<code>-b</code> <var>bind_address</var>] [<code>-c</code> <var>cipher_spec</var>] [<code>-D</code> [<var>bind_address</var>:]<var>port</var>] [<code>-E</code> <var>log_file</var>] [<code>-e</code> <var>escape_char</var>] [<code>-F</code> <var>configfile</var>] [<code>-I</code> <var>pkcs11</var>] [<code>-i</code> <var>identity_file</var>] [<code>-J</code> <var>destination</var>] [<code>-L</code> <var>address</var>] [<code>-l</code> <var>login_name</var>] [<code>-m</code> <var>mac_spec</var>] [<code>-O</code> <var>ctl_cmd</var>] [<code>-o</code> <var>option</var>] [<code>-P</code> <var>tag</var>] [<code>-p</code> <var>port</var>] [<code>-R</code> <var>address</var>] [<code>-S</code> <var>ctl_path</var>] [<code>-W</code> <var>host</var>:<var>port</var>] [<code>-w</code> <var>local_tun</var>[:<var>remote_tun</var>]] <var>destination</var> [<var>command</var> [<var>argument ...</var>]]</td> </tr>
 </table><table> <tr> <td><code>ssh</code></td> <td>[<code>-Q</code> <var>query_option</var>]</td> </tr>
 </table><h2>DESCRIPTION</h2>
