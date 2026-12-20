@@ -1,6 +1,6 @@
 {"id": 290766, "section": "1", "name": "ls", "url": "/docs/linux/man/1-ls/", "title": "ls(1)", "description": "ls – list directory contents"}
 {"id": 290767, "section": "2", "name": "open", "url": "/docs/linux/man/2-open/", "title": "open(2)", "description": "open, openat, creat – open and possibly create a file"}
-{"id": 290768, "section": "3", "name": "printf", "url": "/docs/linux/man/3-printf/", "title": "printf(3)", "description": "printf, fprintf, dprintf, vprintf, vfprintf, vdprintf, – formatted output conversion"}
+{"id": 290768, "section": "3", "name": "printf", "url": "/docs/linux/man/3-printf/", "title": "printf(3)", "description": "printf, fprintf, dprintf, vprintf, vfprintf, vdprintf – formatted output conversion"}
 {"id": 290833, "section": "3", "name": "malloc", "url": "/docs/linux/man/3-malloc/", "title": "malloc(3)", "description": "malloc, free, calloc, realloc, reallocarray – allocate and free dynamic memory"}
 {"id": 290834, "section": "1", "name": "grep", "url": "/docs/linux/man/1-grep/", "title": "grep(1)", "description": "grep, egrep, fgrep, rgrep – print lines that match patterns"}
 {"id": 290835, "section": "2", "name": "stat", "url": "/docs/linux/man/2-stat/", "title": "stat(2)", "description": "stat, fstat, lstat, fstatat – get file status"}

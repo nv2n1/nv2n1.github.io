@@ -80,6 +80,35 @@ def strip_attrs(x):
     x = re.sub(r'\s+id="[^"]*"', "", x)
     return x
 
+def unwrap_block_divs(x):
+    """mandoc's <div class="Bd-indent"> wrappers: if the div's content holds
+    block-level elements, drop the wrapper entirely (never nest blocks in a
+    paragraph); if it holds only inline text, turn it into a paragraph."""
+    open_re = re.compile(r"<div[^>]*>")
+    while True:
+        m = open_re.search(x)
+        if not m:
+            return x
+        depth, j = 1, m.end()
+        close = re.compile(r"<div[^>]*>|</div>")
+        close_m = None
+        for c in close.finditer(x, m.end()):
+            if c.group(0) == "</div>":
+                depth -= 1
+                if depth == 0:
+                    close_m = c
+                    break
+            else:
+                depth += 1
+        if close_m is None:  # unbalanced; bail out
+            return x[:m.start()] + x[m.end():]
+        inner = x[m.end():close_m.start()]
+        if re.search(r"<(?:p|pre|dl|ul|table|h[23])[\s>]", inner):
+            x = x[:m.start()] + inner + x[close_m.end():]
+        else:
+            x = (x[:m.start()] + "<p>" + inner.strip() + "</p>"
+                 + x[close_m.end():])
+
 def fix_headings(x):
     x = re.sub(r"<section[^>]*>|</section>", "", x)
     # unwrap mandoc's in-page permalink anchors
@@ -89,8 +118,7 @@ def fix_headings(x):
                lambda m: "<h3>" + m.group(1).strip() + "</h3>", x, flags=re.S)
     x = re.sub(r"<h1[^>]*>(.*?)</h1>",
                lambda m: "<h2>" + m.group(1).strip() + "</h2>", x, flags=re.S)
-    # indented blocks become paragraphs
-    x = re.sub(r"<div[^>]*>|</div>", lambda m: "<p>" if m.group(0)[1] == "d" else "</p>", x)
+    x = unwrap_block_divs(x)
     x = re.sub(r"</?span[^>]*>|<hr\s*/?>", "", x)
     return x
 
@@ -138,7 +166,7 @@ def synopsis_to_pre(x):
                     if not flat.strip():
                         continue
                     if is_codeish(flat):
-                        code.append(htmllib.escape(br, quote=False))
+                        code.append(br)  # flush_code() does the escaping
                     else:
                         flush_code()
                         out.append("<p>" + htmllib.escape(flat, quote=False) + "</p>")
@@ -157,10 +185,28 @@ def synopsis_to_pre(x):
             break
     return "".join(parts)
 
+def clean_pre_brs(x):
+    """Strip mandoc's <br/> inside body <pre> blocks: it sits next to a real
+    newline, so keeping both double-spaces the code."""
+
+    def fix(m):
+        t = re.sub(r"\n?[ \t]*<br\s*/?>[ \t]*\n?", "\n", m.group(0))
+        return re.sub(r"^<pre>\n", "<pre>", t)
+
+    return re.sub(r"<pre>.*?</pre>", fix, x, flags=re.S)
+
 def unwrap_html(x):
     parts = re.split(r"(<pre>.*?</pre>)", x, flags=re.S)
-    return "".join(p if p.startswith("<pre>") else re.sub(r"\n\s+", " ", p)
-                   for p in parts)
+    out = []
+    for p in parts:
+        if p.startswith("<pre>"):
+            out.append(p)
+        else:
+            p = re.sub(r"\n\s+", " ", p)
+            # one definition-list item per line; easier to diff and review
+            p = re.sub(r"(<dt>|<dd>)", r"\n\1", p)
+            out.append(p)
+    return "".join(out)
 
 def linkify(x, known):
     """Turn name(N) references into links to existing repo pages."""
@@ -189,14 +235,15 @@ def linkify(x, known):
                          r"\((\d[a-z]{0,6})\)", plain_repl, seg)
     return "".join(segs)
 
-def encode_entities(x):
-    """Decode numeric character references to literal UTF-8 characters
-    (the site prefers normal characters, e.g. a real en dash). Named
-    entities the markup relies on (&lt; &gt; &amp; &quot;) stay escaped."""
-    x = re.sub(r"&#x([0-9A-Fa-f]+);",
-               lambda m: chr(int(m.group(1), 16)), x)
-    x = re.sub(r"&#(\d+);", lambda m: chr(int(m.group(1))), x)
-    return x
+def decode_numeric_entities(x):
+    """Decode numeric character references to literal UTF-8 characters for
+    code points >= 128 (a real en dash, NBSP, ...). Numeric references for
+    ASCII syntax characters (&#38; &#60; ...) must stay escaped to keep the
+    HTML valid; named entities (&lt; &gt; &amp; &quot;) are untouched."""
+    def repl(m):
+        cp = int(m.group(1), 16) if m.group(1) else int(m.group(2))
+        return chr(cp) if cp >= 128 else m.group(0)
+    return re.sub(r"&#x([0-9A-Fa-f]+);|&#(\d+);", repl, x)
 
 def extract_description(body_html, name):
     m = re.search(r"<h2>\s*NAME\s*</h2>\s*<p>(.*?)</p>", body_html, re.S | re.I)
@@ -210,10 +257,12 @@ def extract_description(body_html, name):
     text = re.sub(r"\s+", " ", text)
     mm = re.match(rf"{re.escape(name)}\s+[-\u2013\u2014]\s*(.+)$", text, re.I)
     if mm:
-        return f"{name} \u2013 {mm.group(1).strip()}"
-    if " - " in text:
-        return text.replace(" - ", " \u2013 ", 1)
-    return text
+        text = f"{name} \u2013 {mm.group(1).strip()}"
+    elif " - " in text:
+        text = text.replace(" - ", " \u2013 ", 1)
+    # drop a dangling list comma before the dash (upstream man-pages typos,
+    # e.g. "printf, ..., vdprintf, – formatted output conversion")
+    return re.sub(r",\s*\u2013", " \u2013", text)
 
 def url_name(name):
     return re.sub(r"[^A-Za-z0-9_-]+", "-", name).strip("-")
@@ -229,6 +278,7 @@ def render(sec, name, known, mode="update"):
     body = synopsis_to_pre(body)
     body = unwrap_html(body)
     body = linkify(body, known)
+    body = clean_pre_brs(body)
     body = re.sub(r"<p>\s*</p>", "", body)
     body = re.sub(r"<p>(?:\s|<br\s*/?>)+</p>", "", body)  # br-only paragraphs
     body = re.sub(r"<br\s*/?>\s*(<h[23]>)", r"\n\1", body)
@@ -236,14 +286,19 @@ def render(sec, name, known, mode="update"):
     # drop the Ubuntu packaging version line, keep the license text
     body = re.sub(r"Packaged by Ubuntu \([^)]{0,60}\)\s*(<br\s*/?>\s*)?", "", body)
     body = re.sub(r"<dt>\s*</dt>", "", body)  # empty dt: dd attaches to prior dt
+    # trailing line break before a block closer is redundant
+    body = re.sub(r"[ \t]*<br\s*/?>[ \t]*(</(?:dd|dt|p|li)>)", r"\1", body)
     body = re.sub(r"\n{3,}", "\n\n", body).strip()
-    # en dash in the leading NAME line, like the existing pages
+    # en dash in the leading NAME line, like the existing pages; drop a
+    # dangling list comma before the dash (upstream typos)
     body = re.sub(r"^<h2>NAME</h2>\s*<p>([^<]{1,200}?) - ",
-                  lambda m: f"<h2>NAME</h2>\n<p>{m.group(1)} \u2013 ", body)
+                  lambda m: ("<h2>NAME</h2>\n<p>"
+                             + m.group(1).rstrip().rstrip(",") + " \u2013 "),
+                  body)
     # site convention: drop a leading NAME/DESCRIPTION/SYNOPSIS heading
     body = re.sub(r"^<h2>\s*(NAME|INTRO|INTRODUCTION|DESCRIPTION|SYNOPSIS)\s*</h2>\s*",
                   "", body, flags=re.I)
-    body = encode_entities(body)
+    body = decode_numeric_entities(body)
     base = os.path.basename(src).removesuffix(".gz")
     page_name = re.sub(r"\.[^.]*$", "", base)
     desc = extract_description(body, page_name)
@@ -265,7 +320,7 @@ def write_page(outdir, fm, body):
     p = os.path.join(d, fm["name"] + ".md")
     lines = ["---"]
     for k, v in fm.items():
-        lines.append(f'{k}: "{v}"')
+        lines.append(f"{k}: {json.dumps(v, ensure_ascii=False)}")
     lines += ["---", "", body, ""]
     with open(p, "w", encoding="utf-8") as f:
         f.write("\n".join(lines))

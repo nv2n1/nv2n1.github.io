@@ -41,19 +41,41 @@ void *reallocarray(void *_Nullable p, size_t n, size_t size);</code></pre><p>Fea
 <p>The <b>free</b>() function returns no value, and preserves <i>errno</i>.</p>
 <p>The <b>realloc</b>() and <b>reallocarray</b>() functions return NULL if <i>p</i> is not NULL and the requested size is zero; this is not considered an error. (See &quot;Nonportable behavior&quot; for portability issues.) Otherwise, the returned pointer may be the same as <i>p</i> if the allocation was not moved (e.g., there was room to expand the allocation in-place), or different from <i>p</i> if the allocation was moved to a new address. If these functions fail, the original block is left untouched; it is not freed or moved.</p> <h2>ERRORS</h2>
 <p><b>calloc</b>(), <b>malloc</b>(), <b>realloc</b>(), and <b>reallocarray</b>() can fail with the following error:</p>
-<dl> <dt><b>ENOMEM</b></dt> <dd>Out of memory. Possibly, the application hit the <b>RLIMIT_AS</b> or <b>RLIMIT_DATA</b> limit described in <b><a href="/docs/linux/man/2-getrlimit/">getrlimit</a></b>(2). Another reason could be that the number of mappings created by the caller process exceeded the limit specified by <i>/proc/sys/vm/max_map_count</i>.</dd>
+<dl> 
+<dt><b>ENOMEM</b></dt> 
+<dd>Out of memory. Possibly, the application hit the <b>RLIMIT_AS</b> or <b>RLIMIT_DATA</b> limit described in <b><a href="/docs/linux/man/2-getrlimit/">getrlimit</a></b>(2). Another reason could be that the number of mappings created by the caller process exceeded the limit specified by <i>/proc/sys/vm/max_map_count</i>.</dd>
 </dl> <h2>ATTRIBUTES</h2>
 <p>For an explanation of the terms used in this section, see <b><a href="/docs/linux/man/7-attributes/">attributes</a></b>(7).</p>
 <table border="1" style="border-style: solid;"> <tr> <td><b>Interface</b></td> <td><b>Attribute</b></td> <td><b>Value</b></td> </tr> <tr> <td>malloc (), free (), calloc (), realloc ()</td> <td>Thread safety</td> <td>MT-Safe</td> </tr>
 </table> <h2>STANDARDS</h2>
-<dl> <dt><b>malloc</b>()</dt> <dd></dd> <dt><b>free</b>()</dt> <dd></dd> <dt><b>calloc</b>()</dt> <dd></dd> <dt><b>realloc</b>()</dt> <dd>C23, POSIX.1-2024.</dd> <dt><b>reallocarray</b>()</dt> <dd>POSIX.1-2024.</dd>
+<dl> 
+<dt><b>malloc</b>()</dt> 
+<dd></dd> 
+<dt><b>free</b>()</dt> 
+<dd></dd> 
+<dt><b>calloc</b>()</dt> 
+<dd></dd> 
+<dt><b>realloc</b>()</dt> 
+<dd>C23, POSIX.1-2024.</dd> 
+<dt><b>reallocarray</b>()</dt> 
+<dd>POSIX.1-2024.</dd>
 </dl> <h3>realloc(p, 0)</h3>
 <p>The behavior of <i>realloc(p, 0)</i> in glibc doesn't conform to any of C99, C11, POSIX.1-2001, POSIX.1-2004, POSIX.1-2008, POSIX.1-2013, POSIX.1-2017, or POSIX.1-2024. The C17 specification was changed to make it conforming, but that specification made it impossible to write code that reliably determines if the input pointer is freed after <i>realloc(p, 0)</i>, and C23 changed it again to make this undefined behavior, acknowledging that the C17 specification was broad enough, so that undefined behavior wasn't worse than that.</p>
 <p><b>reallocarray</b>() suffers the same issues in glibc.</p>
 <p>musl libc and the BSDs conform to all versions of ISO C and POSIX.1.</p>
 <p>gnulib provides the <i>realloc-posix</i> module, which provides wrappers <b>realloc</b>() and <b>reallocarray</b>() that conform to all versions of ISO C and POSIX.1.</p>
 <p>There's a proposal to standardize the BSD behavior: <a href="https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3621.txt">https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3621.txt</a>.</p> <h2>HISTORY</h2>
-<dl> <dt><b>malloc</b>()</dt> <dd></dd> <dt><b>free</b>()</dt> <dd></dd> <dt><b>calloc</b>()</dt> <dd></dd> <dt><b>realloc</b>()</dt> <dd>POSIX.1-2001, C89.</dd> <dt><b>reallocarray</b>()</dt> <dd>glibc 2.26. OpenBSD 5.6, FreeBSD 11.0.</dd>
+<dl> 
+<dt><b>malloc</b>()</dt> 
+<dd></dd> 
+<dt><b>free</b>()</dt> 
+<dd></dd> 
+<dt><b>calloc</b>()</dt> 
+<dd></dd> 
+<dt><b>realloc</b>()</dt> 
+<dd>POSIX.1-2001, C89.</dd> 
+<dt><b>reallocarray</b>()</dt> 
+<dd>glibc 2.26. OpenBSD 5.6, FreeBSD 11.0.</dd>
 </dl>
 <p><b>malloc</b>() and related functions rejected sizes greater than <b>PTRDIFF_MAX</b> starting in glibc 2.30.</p>
 <p><b>free</b>() preserved <i>errno</i> starting in glibc 2.33.</p> <h3>realloc(p, 0)</h3>
@@ -83,23 +105,16 @@ static inline void *my_mallocarray(size_t n, size_t size);
 int
 main(void)
 {
-<br/>
     char  *p;
-<br/>
     p = MALLOCARRAY(32, char);
-<br/>
     if (p == NULL)
-<br/>
         err(EXIT_FAILURE, &quot;malloc&quot;);
-<br/>
     strlcpy(p, &quot;foo&quot;, 32);
-<br/>
     puts(p);
 }
 static inline void *
 my_mallocarray(size_t n, size_t size)
 {
-<br/>
     return reallocarray(NULL, n, size);
 }
 </pre> <h2>SEE ALSO</h2>

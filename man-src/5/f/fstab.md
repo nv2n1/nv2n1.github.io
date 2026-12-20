@@ -15,10 +15,7 @@ description: "fstab – static information about the filesystems"
 <p>Each filesystem is described on a separate line, with fields separated by tabs or spaces. The line is split into fields before being parsed. This means that any spaces or tabs within the fields must be escaped using \040 or \011, even within quoted strings (e.g. LABEL=&quot;foo\040bar&quot;).</p>
 <p>Lines starting with '#' are comments. Blank lines are ignored.</p>
 <p>The following is a typical example of an <b>fstab</b> entry:</p>
-
-<p>
-<pre>LABEL=t-home2   /home      ext4    defaults,auto_da_alloc      0  2</pre>
-</p> <h3>The first field (<i>fs_spec</i>).</h3>
+ <pre>LABEL=t-home2   /home      ext4    defaults,auto_da_alloc      0  2</pre> <h3>The first field (<i>fs_spec</i>).</h3>
 <p>This field describes the block special device, remote filesystem or filesystem image for loop device to be mounted or swap file or swap device to be enabled.</p>
 <p>For ordinary mounts, it will hold (a link to) a block special device node (as created by <b><a href="/docs/linux/man/2-mknod/">mknod</a></b>(2)) for the device to be mounted, like <i>/dev/cdrom</i> or <i>/dev/sdb7</i>. For NFS mounts, this field is <i>&lt;host&gt;:&lt;dir&gt;</i>, e.g., <i>knuth.aeb.nl:/</i>. For filesystems with no storage, any string can be used, and will show up in <b><a href="/docs/linux/man/1-df/">df</a></b>(1) output, for example. Typical usage is <i>proc</i> for <b>procfs</b>; <i>mem</i>, <i>none</i>, or <i>tmpfs</i> for <b>tmpfs</b>. Other special filesystems, like <b>udev</b> and <b>sysfs</b>, are typically not listed in <b>fstab</b>.</p>
 <p>LABEL=&lt;label&gt; or UUID=&lt;uuid&gt; may be given instead of a device name. This is the recommended method, as device names are often a coincidence of hardware detection order, and can change when other disks are added or removed. For example, 'LABEL=Boot' or 'UUID=3e6be9de-8139-11d1-9106-a43f08d823a6'. (Use a filesystem-specific tool like <b><a href="/docs/linux/man/8-e2label/">e2label</a></b>(8), <b><a href="/docs/linux/man/8-xfs_admin/">xfs_admin</a></b>(8), or <b><a href="/docs/linux/man/8-fatlabel/">fatlabel</a></b>(8) to set LABELs on filesystems).</p>

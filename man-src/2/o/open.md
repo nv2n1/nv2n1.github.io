@@ -31,116 +31,345 @@ int openat2(int dirfd, const char *path,
 <p>The argument <i>flags</i> must include one of the following <i>access modes</i>: <b>O_RDONLY</b>, <b>O_WRONLY</b>, or <b>O_RDWR</b>. These request opening the file read-only, write-only, or read/write, respectively.</p>
 <p>In addition, zero or more file creation flags and file status flags can be bitwise ORed in <i>flags</i>. The <i>file creation flags</i> are <b>O_CLOEXEC</b>, <b>O_CREAT</b>, <b>O_DIRECTORY</b>, <b>O_EXCL</b>, <b>O_NOCTTY</b>, <b>O_NOFOLLOW</b>, <b>O_TMPFILE</b>, and <b>O_TRUNC</b>. The <i>file status flags</i> are all of the remaining flags listed below. The distinction between these two groups of flags is that the file creation flags affect the semantics of the open operation itself, while the file status flags affect the semantics of subsequent I/O operations. The file status flags can be retrieved and (in some cases) modified; see <b><a href="/docs/linux/man/2-fcntl/">fcntl</a></b>(2) for details.</p>
 <p>The full list of file creation flags and file status flags is as follows:</p>
-<dl> <dt><b>O_APPEND</b></dt> <dd>The file is opened in append mode. Before each <b><a href="/docs/linux/man/2-write/">write</a></b>(2), the file offset is positioned at the end of the file, as if with <b><a href="/docs/linux/man/2-lseek/">lseek</a></b>(2). The modification of the file offset and the write operation are performed as a single atomic step.</dd>
+<dl> 
+<dt><b>O_APPEND</b></dt> 
+<dd>The file is opened in append mode. Before each <b><a href="/docs/linux/man/2-write/">write</a></b>(2), the file offset is positioned at the end of the file, as if with <b><a href="/docs/linux/man/2-lseek/">lseek</a></b>(2). The modification of the file offset and the write operation are performed as a single atomic step.</dd>
 </dl>
-<dl>  <dd><b>O_APPEND</b> may lead to corrupted files on NFS filesystems if more than one process appends data to a file at once. This is because NFS does not support appending to a file, so the client kernel has to simulate it, which can't be done without a race condition.</dd>
+<dl> 
+ 
+<dd><b>O_APPEND</b> may lead to corrupted files on NFS filesystems if more than one process appends data to a file at once. This is because NFS does not support appending to a file, so the client kernel has to simulate it, which can't be done without a race condition.</dd>
 </dl>
-<dl> <dt><b>O_ASYNC</b></dt> <dd>Enable signal-driven I/O: generate a signal (<b>SIGIO</b> by default, but this can be changed via <b><a href="/docs/linux/man/2-fcntl/">fcntl</a></b>(2)) when input or output becomes possible on this file descriptor. This feature is available only for terminals, pseudoterminals, sockets, and (since Linux 2.6) pipes and FIFOs. See <b><a href="/docs/linux/man/2-fcntl/">fcntl</a></b>(2) for further details. See also BUGS, below.</dd> <dt><b>O_CLOEXEC</b> (since Linux 2.6.23)</dt> <dd>Enable the close-on-exec flag for the new file descriptor. Specifying this flag permits a program to avoid additional <b><a href="/docs/linux/man/2-fcntl/">fcntl</a></b>(2) <b>F_SETFD</b> operations to set the <b>FD_CLOEXEC</b> flag.</dd>
+<dl> 
+<dt><b>O_ASYNC</b></dt> 
+<dd>Enable signal-driven I/O: generate a signal (<b>SIGIO</b> by default, but this can be changed via <b><a href="/docs/linux/man/2-fcntl/">fcntl</a></b>(2)) when input or output becomes possible on this file descriptor. This feature is available only for terminals, pseudoterminals, sockets, and (since Linux 2.6) pipes and FIFOs. See <b><a href="/docs/linux/man/2-fcntl/">fcntl</a></b>(2) for further details. See also BUGS, below.</dd> 
+<dt><b>O_CLOEXEC</b> (since Linux 2.6.23)</dt> 
+<dd>Enable the close-on-exec flag for the new file descriptor. Specifying this flag permits a program to avoid additional <b><a href="/docs/linux/man/2-fcntl/">fcntl</a></b>(2) <b>F_SETFD</b> operations to set the <b>FD_CLOEXEC</b> flag.</dd>
 </dl>
-<dl>  <dd>Note that the use of this flag is essential in some multithreaded programs, because using a separate <b><a href="/docs/linux/man/2-fcntl/">fcntl</a></b>(2) <b>F_SETFD</b> operation to set the <b>FD_CLOEXEC</b> flag does not suffice to avoid race conditions where one thread opens a file descriptor and attempts to set its close-on-exec flag using <b><a href="/docs/linux/man/2-fcntl/">fcntl</a></b>(2) at the same time as another thread does a <b><a href="/docs/linux/man/2-fork/">fork</a></b>(2) plus <b><a href="/docs/linux/man/2-execve/">execve</a></b>(2). Depending on the order of execution, the race may lead to the file descriptor returned by <b>open</b>() being unintentionally leaked to the program executed by the child process created by <b><a href="/docs/linux/man/2-fork/">fork</a></b>(2). (This kind of race is in principle possible for any system call that creates a file descriptor whose close-on-exec flag should be set, and various other Linux system calls provide an equivalent of the <b>O_CLOEXEC</b> flag to deal with this problem.)</dd>
+<dl> 
+ 
+<dd>Note that the use of this flag is essential in some multithreaded programs, because using a separate <b><a href="/docs/linux/man/2-fcntl/">fcntl</a></b>(2) <b>F_SETFD</b> operation to set the <b>FD_CLOEXEC</b> flag does not suffice to avoid race conditions where one thread opens a file descriptor and attempts to set its close-on-exec flag using <b><a href="/docs/linux/man/2-fcntl/">fcntl</a></b>(2) at the same time as another thread does a <b><a href="/docs/linux/man/2-fork/">fork</a></b>(2) plus <b><a href="/docs/linux/man/2-execve/">execve</a></b>(2). Depending on the order of execution, the race may lead to the file descriptor returned by <b>open</b>() being unintentionally leaked to the program executed by the child process created by <b><a href="/docs/linux/man/2-fork/">fork</a></b>(2). (This kind of race is in principle possible for any system call that creates a file descriptor whose close-on-exec flag should be set, and various other Linux system calls provide an equivalent of the <b>O_CLOEXEC</b> flag to deal with this problem.)</dd>
 </dl>
-<dl> <dt><b>O_CREAT</b></dt> <dd>If <i>path</i> does not exist, create it as a regular file.</dd>
+<dl> 
+<dt><b>O_CREAT</b></dt> 
+<dd>If <i>path</i> does not exist, create it as a regular file.</dd>
 </dl>
-<dl>  <dd>The owner (user ID) of the new file is set to the effective user ID of the process.</dd>  <dd>The group ownership (group ID) of the new file is set either to the effective group ID of the process (System V semantics) or to the group ID of the parent directory (BSD semantics). On Linux, the behavior depends on whether the set-group-ID mode bit is set on the parent directory: if that bit is set, then BSD semantics apply; otherwise, System V semantics apply. For some filesystems, the behavior also depends on the <i>bsdgroups</i> and <i>sysvgroups</i> mount options described in <b><a href="/docs/linux/man/8-mount/">mount</a></b>(8).</dd>  <dd>The <i>mode</i> argument specifies the file mode bits to be applied when a new file is created. If neither <b>O_CREAT</b> nor <b>O_TMPFILE</b> is specified in <i>flags</i>, then <i>mode</i> is ignored (and can thus be specified as 0, or simply omitted). The <i>mode</i> argument <b>must</b> be supplied if <b>O_CREAT</b> or <b>O_TMPFILE</b> is specified in <i>flags</i>; if it is not supplied, some arbitrary bytes from the stack will be applied as the file mode.</dd>  <dd>The effective mode is modified by the process's <i>umask</i> in the usual way: in the absence of a default ACL, the mode of the created file is <i>(mode &amp; ~umask)</i>.</dd>  <dd>Note that <i>mode</i> applies only to future accesses of the newly created file; the <b>open</b>() call that creates a read-only file may well return a read/write file descriptor.</dd>  <dd>The following symbolic constants are provided for <i>mode</i>:</dd>
+<dl> 
+ 
+<dd>The owner (user ID) of the new file is set to the effective user ID of the process.</dd> 
+ 
+<dd>The group ownership (group ID) of the new file is set either to the effective group ID of the process (System V semantics) or to the group ID of the parent directory (BSD semantics). On Linux, the behavior depends on whether the set-group-ID mode bit is set on the parent directory: if that bit is set, then BSD semantics apply; otherwise, System V semantics apply. For some filesystems, the behavior also depends on the <i>bsdgroups</i> and <i>sysvgroups</i> mount options described in <b><a href="/docs/linux/man/8-mount/">mount</a></b>(8).</dd> 
+ 
+<dd>The <i>mode</i> argument specifies the file mode bits to be applied when a new file is created. If neither <b>O_CREAT</b> nor <b>O_TMPFILE</b> is specified in <i>flags</i>, then <i>mode</i> is ignored (and can thus be specified as 0, or simply omitted). The <i>mode</i> argument <b>must</b> be supplied if <b>O_CREAT</b> or <b>O_TMPFILE</b> is specified in <i>flags</i>; if it is not supplied, some arbitrary bytes from the stack will be applied as the file mode.</dd> 
+ 
+<dd>The effective mode is modified by the process's <i>umask</i> in the usual way: in the absence of a default ACL, the mode of the created file is <i>(mode &amp; ~umask)</i>.</dd> 
+ 
+<dd>Note that <i>mode</i> applies only to future accesses of the newly created file; the <b>open</b>() call that creates a read-only file may well return a read/write file descriptor.</dd> 
+ 
+<dd>The following symbolic constants are provided for <i>mode</i>:</dd>
+</dl> <dl> 
+<dt><b>S_IRWXU</b></dt> 
+<dd>00700 user (file owner) has read, write, and execute permission</dd> 
+<dt><b>S_IRUSR</b></dt> 
+<dd>00400 user has read permission</dd> 
+<dt><b>S_IWUSR</b></dt> 
+<dd>00200 user has write permission</dd> 
+<dt><b>S_IXUSR</b></dt> 
+<dd>00100 user has execute permission</dd> 
+<dt><b>S_IRWXG</b></dt> 
+<dd>00070 group has read, write, and execute permission</dd> 
+<dt><b>S_IRGRP</b></dt> 
+<dd>00040 group has read permission</dd> 
+<dt><b>S_IWGRP</b></dt> 
+<dd>00020 group has write permission</dd> 
+<dt><b>S_IXGRP</b></dt> 
+<dd>00010 group has execute permission</dd> 
+<dt><b>S_IRWXO</b></dt> 
+<dd>00007 others have read, write, and execute permission</dd> 
+<dt><b>S_IROTH</b></dt> 
+<dd>00004 others have read permission</dd> 
+<dt><b>S_IWOTH</b></dt> 
+<dd>00002 others have write permission</dd> 
+<dt><b>S_IXOTH</b></dt> 
+<dd>00001 others have execute permission</dd>
+</dl> <dl> 
+ 
+<dd>According to POSIX, the effect when other bits are set in <i>mode</i> is unspecified. On Linux, the following bits are also honored in <i>mode</i>:</dd>
+</dl> <dl> 
+<dt><b>S_ISUID</b></dt> 
+<dd>0004000 set-user-ID bit</dd> 
+<dt><b>S_ISGID</b></dt> 
+<dd>0002000 set-group-ID bit (see <b><a href="/docs/linux/man/7-inode/">inode</a></b>(7)).</dd> 
+<dt><b>S_ISVTX</b></dt> 
+<dd>0001000 sticky bit (see <b><a href="/docs/linux/man/7-inode/">inode</a></b>(7)).</dd>
+</dl> <dl> 
+<dt><b>O_DIRECT</b> (since Linux 2.4.10)</dt> 
+<dd>Try to minimize cache effects of the I/O to and from this file. In general this will degrade performance, but it is useful in special situations, such as when applications do their own caching. File I/O is done directly to/from user-space buffers. The <b>O_DIRECT</b> flag on its own makes an effort to transfer data synchronously, but does not give the guarantees of the <b>O_SYNC</b> flag that data and necessary metadata are transferred. To guarantee synchronous I/O, <b>O_SYNC</b> must be used in addition to <b>O_DIRECT</b>. See NOTES below for further discussion.</dd>
 </dl>
-<p>
-<dl> <dt><b>S_IRWXU</b></dt> <dd>00700 user (file owner) has read, write, and execute permission</dd> <dt><b>S_IRUSR</b></dt> <dd>00400 user has read permission</dd> <dt><b>S_IWUSR</b></dt> <dd>00200 user has write permission</dd> <dt><b>S_IXUSR</b></dt> <dd>00100 user has execute permission</dd> <dt><b>S_IRWXG</b></dt> <dd>00070 group has read, write, and execute permission</dd> <dt><b>S_IRGRP</b></dt> <dd>00040 group has read permission</dd> <dt><b>S_IWGRP</b></dt> <dd>00020 group has write permission</dd> <dt><b>S_IXGRP</b></dt> <dd>00010 group has execute permission</dd> <dt><b>S_IRWXO</b></dt> <dd>00007 others have read, write, and execute permission</dd> <dt><b>S_IROTH</b></dt> <dd>00004 others have read permission</dd> <dt><b>S_IWOTH</b></dt> <dd>00002 others have write permission</dd> <dt><b>S_IXOTH</b></dt> <dd>00001 others have execute permission</dd>
+<dl> 
+ 
+<dd>A semantically similar (but deprecated) interface for block devices is described in <b><a href="/docs/linux/man/8-raw/">raw</a></b>(8).</dd>
 </dl>
-</p>
-<dl>  <dd>According to POSIX, the effect when other bits are set in <i>mode</i> is unspecified. On Linux, the following bits are also honored in <i>mode</i>:</dd>
+<dl> 
+<dt><b>O_DIRECTORY</b></dt> 
+<dd>If <i>path</i> is not a directory, cause <b>open</b>() to fail. This flag was added in Linux 2.1.126, to avoid denial-of-service problems if <b>opendir</b>(3) is called on a FIFO or tape device.</dd> 
+<dt><b>O_DSYNC</b></dt> 
+<dd>Write operations on the file will complete according to the requirements of synchronized I/O <i>data</i> integrity completion.</dd>
 </dl>
-<p>
-<dl> <dt><b>S_ISUID</b></dt> <dd>0004000 set-user-ID bit</dd> <dt><b>S_ISGID</b></dt> <dd>0002000 set-group-ID bit (see <b><a href="/docs/linux/man/7-inode/">inode</a></b>(7)).</dd> <dt><b>S_ISVTX</b></dt> <dd>0001000 sticky bit (see <b><a href="/docs/linux/man/7-inode/">inode</a></b>(7)).</dd>
+<dl> 
+ 
+<dd>By the time <b><a href="/docs/linux/man/2-write/">write</a></b>(2) (and similar) return, the output data has been transferred to the underlying hardware, along with any file metadata that would be required to retrieve that data (i.e., as though each <b><a href="/docs/linux/man/2-write/">write</a></b>(2) was followed by a call to <b><a href="/docs/linux/man/2-fdatasync/">fdatasync</a></b>(2)). See VERSIONS.</dd>
 </dl>
-</p>
-<dl> <dt><b>O_DIRECT</b> (since Linux 2.4.10)</dt> <dd>Try to minimize cache effects of the I/O to and from this file. In general this will degrade performance, but it is useful in special situations, such as when applications do their own caching. File I/O is done directly to/from user-space buffers. The <b>O_DIRECT</b> flag on its own makes an effort to transfer data synchronously, but does not give the guarantees of the <b>O_SYNC</b> flag that data and necessary metadata are transferred. To guarantee synchronous I/O, <b>O_SYNC</b> must be used in addition to <b>O_DIRECT</b>. See NOTES below for further discussion.</dd>
+<dl> 
+<dt><b>O_EXCL</b></dt> 
+<dd>Ensure that this call creates the file: if this flag is specified in conjunction with <b>O_CREAT</b>, and <i>path</i> already exists, then <b>open</b>() fails with the error <b>EEXIST</b>.</dd>
 </dl>
-<dl>  <dd>A semantically similar (but deprecated) interface for block devices is described in <b><a href="/docs/linux/man/8-raw/">raw</a></b>(8).</dd>
+<dl> 
+ 
+<dd>When these two flags are specified, symbolic links are not followed: if <i>path</i> is a symbolic link, then <b>open</b>() fails regardless of where the symbolic link points.</dd> 
+ 
+<dd>In general, the behavior of <b>O_EXCL</b> is undefined if it is used without <b>O_CREAT</b>. There is one exception: on Linux 2.6 and later, <b>O_EXCL</b> can be used without <b>O_CREAT</b> if <i>path</i> refers to a block device. If the block device is in use by the system (e.g., mounted), <b>open</b>() fails with the error <b>EBUSY</b>.</dd> 
+ 
+<dd>On NFS, <b>O_EXCL</b> is supported only when using NFSv3 or later on kernel 2.6 or later. In NFS environments where <b>O_EXCL</b> support is not provided, programs that rely on it for performing locking tasks will contain a race condition. Portable programs that want to perform atomic file locking using a lockfile, and need to avoid reliance on NFS support for <b>O_EXCL</b>, can create a unique file on the same filesystem (e.g., incorporating hostname and PID), and use <b><a href="/docs/linux/man/2-link/">link</a></b>(2) to make a link to the lockfile. If <b><a href="/docs/linux/man/2-link/">link</a></b>(2) returns 0, the lock is successful. Otherwise, use <b><a href="/docs/linux/man/2-stat/">stat</a></b>(2) on the unique file to check if its link count has increased to 2, in which case the lock is also successful.</dd>
 </dl>
-<dl> <dt><b>O_DIRECTORY</b></dt> <dd>If <i>path</i> is not a directory, cause <b>open</b>() to fail. This flag was added in Linux 2.1.126, to avoid denial-of-service problems if <b>opendir</b>(3) is called on a FIFO or tape device.</dd> <dt><b>O_DSYNC</b></dt> <dd>Write operations on the file will complete according to the requirements of synchronized I/O <i>data</i> integrity completion.</dd>
+<dl> 
+<dt><b>O_LARGEFILE</b></dt> 
+<dd>(LFS) Allow files whose sizes cannot be represented in an <i>off_t</i> (but can be represented in an <i>off64_t</i>) to be opened. The <b>_LARGEFILE64_SOURCE</b> macro must be defined (before including <i>any</i> header files) in order to obtain this definition. Setting the <b>_FILE_OFFSET_BITS</b> feature test macro to 64 (rather than using <b>O_LARGEFILE</b>) is the preferred method of accessing large files on 32-bit systems (see <b><a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a></b>(7)).</dd> 
+<dt><b>O_NOATIME</b> (since Linux 2.6.8)</dt> 
+<dd>Do not update the file last access time (<i>st_atime</i> in the inode) when the file is <b><a href="/docs/linux/man/2-read/">read</a></b>(2).</dd>
 </dl>
-<dl>  <dd>By the time <b><a href="/docs/linux/man/2-write/">write</a></b>(2) (and similar) return, the output data has been transferred to the underlying hardware, along with any file metadata that would be required to retrieve that data (i.e., as though each <b><a href="/docs/linux/man/2-write/">write</a></b>(2) was followed by a call to <b><a href="/docs/linux/man/2-fdatasync/">fdatasync</a></b>(2)). See VERSIONS.</dd>
+<dl> 
+ 
+<dd>This flag can be employed only if one of the following conditions is true:</dd>
+</dl> <dl> 
+<dt>•</dt> 
+<dd>The effective UID of the process matches the owner UID of the file.</dd> 
+<dt>•</dt> 
+<dd>The calling process has the <b>CAP_FOWNER</b> capability in its user namespace and the owner UID of the file has a mapping in the namespace.</dd>
+</dl> <dl> 
+ 
+<dd>This flag is intended for use by indexing or backup programs, where its use can significantly reduce the amount of disk activity. This flag may not be effective on all filesystems. One example is NFS, where the server maintains the access time.</dd>
 </dl>
-<dl> <dt><b>O_EXCL</b></dt> <dd>Ensure that this call creates the file: if this flag is specified in conjunction with <b>O_CREAT</b>, and <i>path</i> already exists, then <b>open</b>() fails with the error <b>EEXIST</b>.</dd>
+<dl> 
+<dt><b>O_NOCTTY</b></dt> 
+<dd>If <i>path</i> refers to a terminal device—see <b><a href="/docs/linux/man/4-tty/">tty</a></b>(4)—it will not become the process's controlling terminal even if the process does not have one.</dd> 
+<dt><b>O_NOFOLLOW</b></dt> 
+<dd>If the trailing component (i.e., basename) of <i>path</i> is a symbolic link, then the open fails, with the error <b>ELOOP</b>. Symbolic links in earlier components of the pathname will still be followed. (Note that the <b>ELOOP</b> error that can occur in this case is indistinguishable from the case where an open fails because there are too many symbolic links found while resolving components in the path prefix of the pathname.)</dd>
 </dl>
-<dl>  <dd>When these two flags are specified, symbolic links are not followed: if <i>path</i> is a symbolic link, then <b>open</b>() fails regardless of where the symbolic link points.</dd>  <dd>In general, the behavior of <b>O_EXCL</b> is undefined if it is used without <b>O_CREAT</b>. There is one exception: on Linux 2.6 and later, <b>O_EXCL</b> can be used without <b>O_CREAT</b> if <i>path</i> refers to a block device. If the block device is in use by the system (e.g., mounted), <b>open</b>() fails with the error <b>EBUSY</b>.</dd>  <dd>On NFS, <b>O_EXCL</b> is supported only when using NFSv3 or later on kernel 2.6 or later. In NFS environments where <b>O_EXCL</b> support is not provided, programs that rely on it for performing locking tasks will contain a race condition. Portable programs that want to perform atomic file locking using a lockfile, and need to avoid reliance on NFS support for <b>O_EXCL</b>, can create a unique file on the same filesystem (e.g., incorporating hostname and PID), and use <b><a href="/docs/linux/man/2-link/">link</a></b>(2) to make a link to the lockfile. If <b><a href="/docs/linux/man/2-link/">link</a></b>(2) returns 0, the lock is successful. Otherwise, use <b><a href="/docs/linux/man/2-stat/">stat</a></b>(2) on the unique file to check if its link count has increased to 2, in which case the lock is also successful.</dd>
+<dl> 
+ 
+<dd>This flag is a FreeBSD extension, which was added in Linux 2.1.126, and has subsequently been standardized in POSIX.1-2008.</dd> 
+ 
+<dd>See also <b>O_PATH</b> below.</dd>
 </dl>
-<dl> <dt><b>O_LARGEFILE</b></dt> <dd>(LFS) Allow files whose sizes cannot be represented in an <i>off_t</i> (but can be represented in an <i>off64_t</i>) to be opened. The <b>_LARGEFILE64_SOURCE</b> macro must be defined (before including <i>any</i> header files) in order to obtain this definition. Setting the <b>_FILE_OFFSET_BITS</b> feature test macro to 64 (rather than using <b>O_LARGEFILE</b>) is the preferred method of accessing large files on 32-bit systems (see <b><a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a></b>(7)).</dd> <dt><b>O_NOATIME</b> (since Linux 2.6.8)</dt> <dd>Do not update the file last access time (<i>st_atime</i> in the inode) when the file is <b><a href="/docs/linux/man/2-read/">read</a></b>(2).</dd>
+<dl> 
+<dt><b>O_NONBLOCK</b> or <b>O_NDELAY</b></dt> 
+<dd>When possible, the file is opened in nonblocking mode. Neither the <b>open</b>() nor any subsequent I/O operations on the file descriptor which is returned will cause the calling process to wait.</dd>
 </dl>
-<dl>  <dd>This flag can be employed only if one of the following conditions is true:</dd>
+<dl> 
+ 
+<dd>Note that the setting of this flag has no effect on the operation of <b><a href="/docs/linux/man/2-poll/">poll</a></b>(2), <b><a href="/docs/linux/man/2-select/">select</a></b>(2), <b><a href="/docs/linux/man/7-epoll/">epoll</a></b>(7), and similar, since those interfaces merely inform the caller about whether a file descriptor is &quot;ready&quot;, meaning that an I/O operation performed on the file descriptor with the <b>O_NONBLOCK</b> flag <i>clear</i> would not block.</dd> 
+ 
+<dd>Note that this flag has no effect for regular files and block devices; that is, I/O operations will (briefly) block when device activity is required, regardless of whether <b>O_NONBLOCK</b> is set. Since <b>O_NONBLOCK</b> semantics might eventually be implemented, applications should not depend upon blocking behavior when specifying this flag for regular files and block devices.</dd> 
+ 
+<dd>For the handling of FIFOs (named pipes), see also <b><a href="/docs/linux/man/7-fifo/">fifo</a></b>(7). For a discussion of the effect of <b>O_NONBLOCK</b> in conjunction with mandatory file locks and with file leases, see <b><a href="/docs/linux/man/2-fcntl/">fcntl</a></b>(2).</dd>
 </dl>
-<p>
-<dl> <dt>•</dt> <dd>The effective UID of the process matches the owner UID of the file.</dd> <dt>•</dt> <dd>The calling process has the <b>CAP_FOWNER</b> capability in its user namespace and the owner UID of the file has a mapping in the namespace.</dd>
+<dl> 
+<dt><b>O_PATH</b> (since Linux 2.6.39)</dt> 
+<dd>Obtain a file descriptor that can be used for two purposes: to indicate a location in the filesystem tree and to perform operations that act purely at the file descriptor level. The file itself is not opened, and other file operations (e.g., <b><a href="/docs/linux/man/2-read/">read</a></b>(2), <b><a href="/docs/linux/man/2-write/">write</a></b>(2), <b><a href="/docs/linux/man/2-fchmod/">fchmod</a></b>(2), <b><a href="/docs/linux/man/2-fchown/">fchown</a></b>(2), <b><a href="/docs/linux/man/2-fgetxattr/">fgetxattr</a></b>(2), <b><a href="/docs/linux/man/2-ioctl/">ioctl</a></b>(2), <b><a href="/docs/linux/man/2-mmap/">mmap</a></b>(2)) fail with the error <b>EBADF</b>.</dd>
 </dl>
-</p>
-<dl>  <dd>This flag is intended for use by indexing or backup programs, where its use can significantly reduce the amount of disk activity. This flag may not be effective on all filesystems. One example is NFS, where the server maintains the access time.</dd>
-</dl>
-<dl> <dt><b>O_NOCTTY</b></dt> <dd>If <i>path</i> refers to a terminal device—see <b><a href="/docs/linux/man/4-tty/">tty</a></b>(4)—it will not become the process's controlling terminal even if the process does not have one.</dd> <dt><b>O_NOFOLLOW</b></dt> <dd>If the trailing component (i.e., basename) of <i>path</i> is a symbolic link, then the open fails, with the error <b>ELOOP</b>. Symbolic links in earlier components of the pathname will still be followed. (Note that the <b>ELOOP</b> error that can occur in this case is indistinguishable from the case where an open fails because there are too many symbolic links found while resolving components in the path prefix of the pathname.)</dd>
-</dl>
-<dl>  <dd>This flag is a FreeBSD extension, which was added in Linux 2.1.126, and has subsequently been standardized in POSIX.1-2008.</dd>  <dd>See also <b>O_PATH</b> below.</dd>
-</dl>
-<dl> <dt><b>O_NONBLOCK</b> or <b>O_NDELAY</b></dt> <dd>When possible, the file is opened in nonblocking mode. Neither the <b>open</b>() nor any subsequent I/O operations on the file descriptor which is returned will cause the calling process to wait.</dd>
-</dl>
-<dl>  <dd>Note that the setting of this flag has no effect on the operation of <b><a href="/docs/linux/man/2-poll/">poll</a></b>(2), <b><a href="/docs/linux/man/2-select/">select</a></b>(2), <b><a href="/docs/linux/man/7-epoll/">epoll</a></b>(7), and similar, since those interfaces merely inform the caller about whether a file descriptor is &quot;ready&quot;, meaning that an I/O operation performed on the file descriptor with the <b>O_NONBLOCK</b> flag <i>clear</i> would not block.</dd>  <dd>Note that this flag has no effect for regular files and block devices; that is, I/O operations will (briefly) block when device activity is required, regardless of whether <b>O_NONBLOCK</b> is set. Since <b>O_NONBLOCK</b> semantics might eventually be implemented, applications should not depend upon blocking behavior when specifying this flag for regular files and block devices.</dd>  <dd>For the handling of FIFOs (named pipes), see also <b><a href="/docs/linux/man/7-fifo/">fifo</a></b>(7). For a discussion of the effect of <b>O_NONBLOCK</b> in conjunction with mandatory file locks and with file leases, see <b><a href="/docs/linux/man/2-fcntl/">fcntl</a></b>(2).</dd>
-</dl>
-<dl> <dt><b>O_PATH</b> (since Linux 2.6.39)</dt> <dd>Obtain a file descriptor that can be used for two purposes: to indicate a location in the filesystem tree and to perform operations that act purely at the file descriptor level. The file itself is not opened, and other file operations (e.g., <b><a href="/docs/linux/man/2-read/">read</a></b>(2), <b><a href="/docs/linux/man/2-write/">write</a></b>(2), <b><a href="/docs/linux/man/2-fchmod/">fchmod</a></b>(2), <b><a href="/docs/linux/man/2-fchown/">fchown</a></b>(2), <b><a href="/docs/linux/man/2-fgetxattr/">fgetxattr</a></b>(2), <b><a href="/docs/linux/man/2-ioctl/">ioctl</a></b>(2), <b><a href="/docs/linux/man/2-mmap/">mmap</a></b>(2)) fail with the error <b>EBADF</b>.</dd>
-</dl>
-<dl>  <dd>The following operations <i>can</i> be performed on the resulting file descriptor:</dd>
-</dl>
-<p>
-<dl> <dt>•</dt> <dd><b><a href="/docs/linux/man/2-close/">close</a></b>(2).</dd> <dt>•</dt> <dd><b><a href="/docs/linux/man/2-fchdir/">fchdir</a></b>(2), if the file descriptor refers to a directory (since Linux 3.5).</dd> <dt>•</dt> <dd><b><a href="/docs/linux/man/2-fstat/">fstat</a></b>(2) (since Linux 3.6).</dd> <dt>•</dt> <dd><b><a href="/docs/linux/man/2-fstatfs/">fstatfs</a></b>(2) (since Linux 3.12).</dd> <dt>•</dt> <dd>Duplicating the file descriptor (<b><a href="/docs/linux/man/2-dup/">dup</a></b>(2), <b><a href="/docs/linux/man/2-fcntl/">fcntl</a></b>(2) <b>F_DUPFD</b>, etc.).</dd> <dt>•</dt> <dd>Getting and setting file descriptor flags (<b><a href="/docs/linux/man/2-fcntl/">fcntl</a></b>(2) <b>F_GETFD</b> and <b>F_SETFD</b>).</dd> <dt>•</dt> <dd>Retrieving open file status flags using the <b><a href="/docs/linux/man/2-fcntl/">fcntl</a></b>(2) <b>F_GETFL</b> operation: the returned flags will include the bit <b>O_PATH</b>.</dd> <dt>•</dt> <dd>Passing the file descriptor as the <i>dirfd</i> argument of <b>openat</b>() and the other &quot;*at()&quot; system calls. This includes <b><a href="/docs/linux/man/2-linkat/">linkat</a></b>(2) with <b>AT_EMPTY_PATH</b> (or via procfs using <b>AT_SYMLINK_FOLLOW</b>) even if the file is not a directory.</dd> <dt>•</dt> <dd>Passing the file descriptor to another process via a UNIX domain socket (see <b>SCM_RIGHTS</b> in <b><a href="/docs/linux/man/7-unix/">unix</a></b>(7)).</dd>
-</dl>
-</p>
-<dl>  <dd>When <b>O_PATH</b> is specified in <i>flags</i>, flag bits other than <b>O_CLOEXEC</b>, <b>O_DIRECTORY</b>, and <b>O_NOFOLLOW</b> are ignored.</dd>  <dd>Opening a file or directory with the <b>O_PATH</b> flag requires no permissions on the object itself (but does require execute permission on the directories in the path prefix). Depending on the subsequent operation, a check for suitable file permissions may be performed (e.g., <b><a href="/docs/linux/man/2-fchdir/">fchdir</a></b>(2) requires execute permission on the directory referred to by its file descriptor argument). By contrast, obtaining a reference to a filesystem object by opening it with the <b>O_RDONLY</b> flag requires that the caller have read permission on the object, even when the subsequent operation (e.g., <b><a href="/docs/linux/man/2-fchdir/">fchdir</a></b>(2), <b><a href="/docs/linux/man/2-fstat/">fstat</a></b>(2)) does not require read permission on the object.</dd>  <dd>If <i>path</i> is a symbolic link and the <b>O_NOFOLLOW</b> flag is also specified, then the call returns a file descriptor referring to the symbolic link. This file descriptor can be used as the <i>dirfd</i> argument in calls to <b><a href="/docs/linux/man/2-fchownat/">fchownat</a></b>(2), <b><a href="/docs/linux/man/2-fstatat/">fstatat</a></b>(2), <b><a href="/docs/linux/man/2-linkat/">linkat</a></b>(2), and <b><a href="/docs/linux/man/2-readlinkat/">readlinkat</a></b>(2) with an empty pathname to have the calls operate on the symbolic link.</dd>  <dd>If <i>path</i> refers to an automount point that has not yet been triggered, so no other filesystem is mounted on it, then the call returns a file descriptor referring to the automount directory without triggering a mount. <b><a href="/docs/linux/man/2-fstatfs/">fstatfs</a></b>(2) can then be used to determine if it is, in fact, an untriggered automount point (<b>.f_type == AUTOFS_SUPER_MAGIC</b>).</dd>  <dd>One use of <b>O_PATH</b> for regular files is to provide the equivalent of POSIX.1's <b>O_EXEC</b> functionality. This permits us to open a file for which we have execute permission but not read permission, and then execute that file, with steps something like the following:</dd>  <dd> <br/> <pre>char buf[PATH_MAX];
+<dl> 
+ 
+<dd>The following operations <i>can</i> be performed on the resulting file descriptor:</dd>
+</dl> <dl> 
+<dt>•</dt> 
+<dd><b><a href="/docs/linux/man/2-close/">close</a></b>(2).</dd> 
+<dt>•</dt> 
+<dd><b><a href="/docs/linux/man/2-fchdir/">fchdir</a></b>(2), if the file descriptor refers to a directory (since Linux 3.5).</dd> 
+<dt>•</dt> 
+<dd><b><a href="/docs/linux/man/2-fstat/">fstat</a></b>(2) (since Linux 3.6).</dd> 
+<dt>•</dt> 
+<dd><b><a href="/docs/linux/man/2-fstatfs/">fstatfs</a></b>(2) (since Linux 3.12).</dd> 
+<dt>•</dt> 
+<dd>Duplicating the file descriptor (<b><a href="/docs/linux/man/2-dup/">dup</a></b>(2), <b><a href="/docs/linux/man/2-fcntl/">fcntl</a></b>(2) <b>F_DUPFD</b>, etc.).</dd> 
+<dt>•</dt> 
+<dd>Getting and setting file descriptor flags (<b><a href="/docs/linux/man/2-fcntl/">fcntl</a></b>(2) <b>F_GETFD</b> and <b>F_SETFD</b>).</dd> 
+<dt>•</dt> 
+<dd>Retrieving open file status flags using the <b><a href="/docs/linux/man/2-fcntl/">fcntl</a></b>(2) <b>F_GETFL</b> operation: the returned flags will include the bit <b>O_PATH</b>.</dd> 
+<dt>•</dt> 
+<dd>Passing the file descriptor as the <i>dirfd</i> argument of <b>openat</b>() and the other &quot;*at()&quot; system calls. This includes <b><a href="/docs/linux/man/2-linkat/">linkat</a></b>(2) with <b>AT_EMPTY_PATH</b> (or via procfs using <b>AT_SYMLINK_FOLLOW</b>) even if the file is not a directory.</dd> 
+<dt>•</dt> 
+<dd>Passing the file descriptor to another process via a UNIX domain socket (see <b>SCM_RIGHTS</b> in <b><a href="/docs/linux/man/7-unix/">unix</a></b>(7)).</dd>
+</dl> <dl> 
+ 
+<dd>When <b>O_PATH</b> is specified in <i>flags</i>, flag bits other than <b>O_CLOEXEC</b>, <b>O_DIRECTORY</b>, and <b>O_NOFOLLOW</b> are ignored.</dd> 
+ 
+<dd>Opening a file or directory with the <b>O_PATH</b> flag requires no permissions on the object itself (but does require execute permission on the directories in the path prefix). Depending on the subsequent operation, a check for suitable file permissions may be performed (e.g., <b><a href="/docs/linux/man/2-fchdir/">fchdir</a></b>(2) requires execute permission on the directory referred to by its file descriptor argument). By contrast, obtaining a reference to a filesystem object by opening it with the <b>O_RDONLY</b> flag requires that the caller have read permission on the object, even when the subsequent operation (e.g., <b><a href="/docs/linux/man/2-fchdir/">fchdir</a></b>(2), <b><a href="/docs/linux/man/2-fstat/">fstat</a></b>(2)) does not require read permission on the object.</dd> 
+ 
+<dd>If <i>path</i> is a symbolic link and the <b>O_NOFOLLOW</b> flag is also specified, then the call returns a file descriptor referring to the symbolic link. This file descriptor can be used as the <i>dirfd</i> argument in calls to <b><a href="/docs/linux/man/2-fchownat/">fchownat</a></b>(2), <b><a href="/docs/linux/man/2-fstatat/">fstatat</a></b>(2), <b><a href="/docs/linux/man/2-linkat/">linkat</a></b>(2), and <b><a href="/docs/linux/man/2-readlinkat/">readlinkat</a></b>(2) with an empty pathname to have the calls operate on the symbolic link.</dd> 
+ 
+<dd>If <i>path</i> refers to an automount point that has not yet been triggered, so no other filesystem is mounted on it, then the call returns a file descriptor referring to the automount directory without triggering a mount. <b><a href="/docs/linux/man/2-fstatfs/">fstatfs</a></b>(2) can then be used to determine if it is, in fact, an untriggered automount point (<b>.f_type == AUTOFS_SUPER_MAGIC</b>).</dd> 
+ 
+<dd>One use of <b>O_PATH</b> for regular files is to provide the equivalent of POSIX.1's <b>O_EXEC</b> functionality. This permits us to open a file for which we have execute permission but not read permission, and then execute that file, with steps something like the following:</dd> 
+ 
+<dd> <br/> <pre>char buf[PATH_MAX];
 fd = open(&quot;some_prog&quot;, O_PATH);
 snprintf(buf, PATH_MAX, &quot;/proc/self/fd/%d&quot;, fd);
 execl(buf, &quot;some_prog&quot;, (char *) NULL);
-    </pre> </dd>  <dd>An <b>O_PATH</b> file descriptor can also be passed as the argument of <b><a href="/docs/linux/man/3-fexecve/">fexecve</a></b>(3).</dd>
+    </pre> </dd> 
+ 
+<dd>An <b>O_PATH</b> file descriptor can also be passed as the argument of <b><a href="/docs/linux/man/3-fexecve/">fexecve</a></b>(3).</dd>
 </dl>
-<dl> <dt><b>O_SYNC</b></dt> <dd>Write operations on the file will complete according to the requirements of synchronized I/O <i>file</i> integrity completion (by contrast with the synchronized I/O <i>data</i> integrity completion provided by <b>O_DSYNC</b>.)</dd>
+<dl> 
+<dt><b>O_SYNC</b></dt> 
+<dd>Write operations on the file will complete according to the requirements of synchronized I/O <i>file</i> integrity completion (by contrast with the synchronized I/O <i>data</i> integrity completion provided by <b>O_DSYNC</b>.)</dd>
 </dl>
-<dl>  <dd>By the time <b><a href="/docs/linux/man/2-write/">write</a></b>(2) (or similar) returns, the output data and associated file metadata have been transferred to the underlying hardware (i.e., as though each <b><a href="/docs/linux/man/2-write/">write</a></b>(2) was followed by a call to <b><a href="/docs/linux/man/2-fsync/">fsync</a></b>(2)). See VERSIONS.</dd>
+<dl> 
+ 
+<dd>By the time <b><a href="/docs/linux/man/2-write/">write</a></b>(2) (or similar) returns, the output data and associated file metadata have been transferred to the underlying hardware (i.e., as though each <b><a href="/docs/linux/man/2-write/">write</a></b>(2) was followed by a call to <b><a href="/docs/linux/man/2-fsync/">fsync</a></b>(2)). See VERSIONS.</dd>
 </dl>
-<dl> <dt><b>O_TMPFILE</b> (since Linux 3.11)</dt> <dd>Create an unnamed temporary regular file. The <i>path</i> argument specifies a directory; an unnamed inode will be created in that directory's filesystem. Anything written to the resulting file will be lost when the last file descriptor is closed, unless the file is given a name.</dd>
+<dl> 
+<dt><b>O_TMPFILE</b> (since Linux 3.11)</dt> 
+<dd>Create an unnamed temporary regular file. The <i>path</i> argument specifies a directory; an unnamed inode will be created in that directory's filesystem. Anything written to the resulting file will be lost when the last file descriptor is closed, unless the file is given a name.</dd>
 </dl>
-<dl>  <dd><b>O_TMPFILE</b> must be specified with one of <b>O_RDWR</b> or <b>O_WRONLY</b> and, optionally, <b>O_EXCL</b>. If <b>O_EXCL</b> is not specified, then <b><a href="/docs/linux/man/2-linkat/">linkat</a></b>(2) can be used to link the temporary file into the filesystem, making it permanent, using code like the following:</dd>  <dd> <br/> <pre>char path[PATH_MAX];
+<dl> 
+ 
+<dd><b>O_TMPFILE</b> must be specified with one of <b>O_RDWR</b> or <b>O_WRONLY</b> and, optionally, <b>O_EXCL</b>. If <b>O_EXCL</b> is not specified, then <b><a href="/docs/linux/man/2-linkat/">linkat</a></b>(2) can be used to link the temporary file into the filesystem, making it permanent, using code like the following:</dd> 
+ 
+<dd> <br/> <pre>char path[PATH_MAX];
 fd = open(&quot;/path/to/dir&quot;, O_TMPFILE | O_RDWR,
-<br/>
                         S_IRUSR | S_IWUSR);
 /* File I/O on 'fd'...  */
 linkat(fd, &quot;&quot;, AT_FDCWD, &quot;/path/for/file&quot;, AT_EMPTY_PATH);
 /* If the caller doesn't have the CAP_DAC_READ_SEARCH
-<br/>
    capability (needed to use AT_EMPTY_PATH with linkat(2)),
-<br/>
    and there is a proc(5) filesystem mounted, then the
-<br/>
    linkat(2) call above can be replaced with:
 snprintf(path, PATH_MAX,  &quot;/proc/self/fd/%d&quot;, fd);
 linkat(AT_FDCWD, path, AT_FDCWD, &quot;/path/for/file&quot;,
-<br/>
                         AT_SYMLINK_FOLLOW);
 */
-    </pre> </dd>  <dd>In this case, the <b>open</b>() <i>mode</i> argument determines the file permission mode, as with <b>O_CREAT</b>.</dd>  <dd>Specifying <b>O_EXCL</b> in conjunction with <b>O_TMPFILE</b> prevents a temporary file from being linked into the filesystem in the above manner. (Note that the meaning of <b>O_EXCL</b> in this case is different from the meaning of <b>O_EXCL</b> otherwise.)</dd>  <dd>There are two main use cases for <b>O_TMPFILE</b>:</dd>
+    </pre> </dd> 
+ 
+<dd>In this case, the <b>open</b>() <i>mode</i> argument determines the file permission mode, as with <b>O_CREAT</b>.</dd> 
+ 
+<dd>Specifying <b>O_EXCL</b> in conjunction with <b>O_TMPFILE</b> prevents a temporary file from being linked into the filesystem in the above manner. (Note that the meaning of <b>O_EXCL</b> in this case is different from the meaning of <b>O_EXCL</b> otherwise.)</dd> 
+ 
+<dd>There are two main use cases for <b>O_TMPFILE</b>:</dd>
+</dl> <dl> 
+<dt>•</dt> 
+<dd>Improved <b><a href="/docs/linux/man/3-tmpfile/">tmpfile</a></b>(3) functionality: race-free creation of temporary files that (1) are automatically deleted when closed; (2) can never be reached via any pathname; (3) are not subject to symlink attacks; and (4) do not require the caller to devise unique names.</dd> 
+<dt>•</dt> 
+<dd>Creating a file that is initially invisible, which is then populated with data and adjusted to have appropriate filesystem attributes (<b><a href="/docs/linux/man/2-fchown/">fchown</a></b>(2), <b><a href="/docs/linux/man/2-fchmod/">fchmod</a></b>(2), <b><a href="/docs/linux/man/2-fsetxattr/">fsetxattr</a></b>(2), etc.) before being atomically linked into the filesystem in a fully formed state (using <b><a href="/docs/linux/man/2-linkat/">linkat</a></b>(2) as described above).</dd>
+</dl> <dl> 
+ 
+<dd><b>O_TMPFILE</b> requires support by the underlying filesystem; only a subset of Linux filesystems provide that support. In the initial implementation, support was provided in the ext2, ext3, ext4, UDF, Minix, and tmpfs filesystems. Support for other filesystems has subsequently been added as follows: XFS (Linux 3.15); Btrfs (Linux 3.16); F2FS (Linux 3.16); and ubifs (Linux 4.9)</dd>
 </dl>
-<p>
-<dl> <dt>•</dt> <dd>Improved <b><a href="/docs/linux/man/3-tmpfile/">tmpfile</a></b>(3) functionality: race-free creation of temporary files that (1) are automatically deleted when closed; (2) can never be reached via any pathname; (3) are not subject to symlink attacks; and (4) do not require the caller to devise unique names.</dd> <dt>•</dt> <dd>Creating a file that is initially invisible, which is then populated with data and adjusted to have appropriate filesystem attributes (<b><a href="/docs/linux/man/2-fchown/">fchown</a></b>(2), <b><a href="/docs/linux/man/2-fchmod/">fchmod</a></b>(2), <b><a href="/docs/linux/man/2-fsetxattr/">fsetxattr</a></b>(2), etc.) before being atomically linked into the filesystem in a fully formed state (using <b><a href="/docs/linux/man/2-linkat/">linkat</a></b>(2) as described above).</dd>
-</dl>
-</p>
-<dl>  <dd><b>O_TMPFILE</b> requires support by the underlying filesystem; only a subset of Linux filesystems provide that support. In the initial implementation, support was provided in the ext2, ext3, ext4, UDF, Minix, and tmpfs filesystems. Support for other filesystems has subsequently been added as follows: XFS (Linux 3.15); Btrfs (Linux 3.16); F2FS (Linux 3.16); and ubifs (Linux 4.9)</dd>
-</dl>
-<dl> <dt><b>O_TRUNC</b></dt> <dd>If the file already exists and is a regular file and the access mode allows writing (i.e., is <b>O_RDWR</b> or <b>O_WRONLY</b>) it will be truncated to length 0. If the file is a FIFO or terminal device file, the <b>O_TRUNC</b> flag is ignored. Otherwise, the effect of <b>O_TRUNC</b> is unspecified.</dd>
+<dl> 
+<dt><b>O_TRUNC</b></dt> 
+<dd>If the file already exists and is a regular file and the access mode allows writing (i.e., is <b>O_RDWR</b> or <b>O_WRONLY</b>) it will be truncated to length 0. If the file is a FIFO or terminal device file, the <b>O_TRUNC</b> flag is ignored. Otherwise, the effect of <b>O_TRUNC</b> is unspecified.</dd>
 </dl> <h3>creat()</h3>
 <p>A call to <b>creat</b>() is equivalent to calling <b>open</b>() with <i>flags</i> equal to <b>O_CREAT|O_WRONLY|O_TRUNC</b>.</p> <h3>openat()</h3>
 <p>The <b>openat</b>() system call operates in exactly the same way as <b>open</b>(), except for the differences described here.</p>
 <p>The <i>dirfd</i> argument is used in conjunction with the <i>path</i> argument as follows:</p>
-<dl> <dt>•</dt> <dd>If the pathname given in <i>path</i> is absolute, then <i>dirfd</i> is ignored.</dd> <dt>•</dt> <dd>If the pathname given in <i>path</i> is relative and <i>dirfd</i> is the special value <b>AT_FDCWD</b>, then <i>path</i> is interpreted relative to the current working directory of the calling process (like <b>open</b>()).</dd> <dt>•</dt> <dd>If the pathname given in <i>path</i> is relative, then it is interpreted relative to the directory referred to by the file descriptor <i>dirfd</i> (rather than relative to the current working directory of the calling process, as is done by <b>open</b>() for a relative pathname). In this case, <i>dirfd</i> must be a directory that was opened for reading (<b>O_RDONLY</b>) or using the <b>O_PATH</b> flag.</dd>
+<dl> 
+<dt>•</dt> 
+<dd>If the pathname given in <i>path</i> is absolute, then <i>dirfd</i> is ignored.</dd> 
+<dt>•</dt> 
+<dd>If the pathname given in <i>path</i> is relative and <i>dirfd</i> is the special value <b>AT_FDCWD</b>, then <i>path</i> is interpreted relative to the current working directory of the calling process (like <b>open</b>()).</dd> 
+<dt>•</dt> 
+<dd>If the pathname given in <i>path</i> is relative, then it is interpreted relative to the directory referred to by the file descriptor <i>dirfd</i> (rather than relative to the current working directory of the calling process, as is done by <b>open</b>() for a relative pathname). In this case, <i>dirfd</i> must be a directory that was opened for reading (<b>O_RDONLY</b>) or using the <b>O_PATH</b> flag.</dd>
 </dl>
 <p>If the pathname given in <i>path</i> is relative, and <i>dirfd</i> is not a valid file descriptor, an error (<b>EBADF</b>) results. (Specifying an invalid file descriptor number in <i>dirfd</i> can be used as a means to ensure that <i>path</i> is absolute.)</p> <h3>openat2(2)</h3>
 <p>The <b><a href="/docs/linux/man/2-openat2/">openat2</a></b>(2) system call is an extension of <b>openat</b>(), and provides a superset of the features of <b>openat</b>(). It is documented separately, in <b><a href="/docs/linux/man/2-openat2/">openat2</a></b>(2).</p> <h2>RETURN VALUE</h2>
 <p>On success, <b>open</b>(), <b>openat</b>(), and <b>creat</b>() return the new file descriptor (a nonnegative integer). On error, -1 is returned and <i>errno</i> is set to indicate the error.</p> <h2>ERRORS</h2>
 <p><b>open</b>(), <b>openat</b>(), and <b>creat</b>() can fail with the following errors:</p>
-<dl> <dt><b>EACCES</b></dt> <dd>The requested access to the file is not allowed, or search permission is denied for one of the directories in the path prefix of <i>path</i>, or the file did not exist yet and write access to the parent directory is not allowed. (See also <b><a href="/docs/linux/man/7-path_resolution/">path_resolution</a></b>(7).)</dd> <dt><b>EACCES</b></dt> <dd>Where <b>O_CREAT</b> is specified, the <i>protected_fifos</i> or <i>protected_regular</i> sysctl is enabled, the file already exists and is a FIFO or regular file, the owner of the file is neither the current user nor the owner of the containing directory, and the containing directory is both world- or group-writable and sticky. For details, see the descriptions of <i>/proc/sys/fs/protected_fifos</i> and <i>/proc/sys/fs/protected_regular</i> in <b>proc_sys_fs</b>(5).</dd> <dt><b>EBADF</b></dt> <dd>(<b>openat</b>()) <i>path</i> is relative but <i>dirfd</i> is neither <b>AT_FDCWD</b> nor a valid file descriptor.</dd> <dt><b>EBUSY</b></dt> <dd><b>O_EXCL</b> was specified in <i>flags</i> and <i>path</i> refers to a block device that is in use by the system (e.g., it is mounted).</dd> <dt><b>EDQUOT</b></dt> <dd>Where <b>O_CREAT</b> is specified, the file does not exist, and the user's quota of disk blocks or inodes on the filesystem has been exhausted.</dd> <dt><b>EEXIST</b></dt> <dd><i>path</i> already exists and <b>O_CREAT</b> and <b>O_EXCL</b> were used.</dd> <dt><b>EFAULT</b></dt> <dd><i>path</i> points outside your accessible address space.</dd> <dt><b>EFBIG</b></dt> <dd>See <b>EOVERFLOW</b>.</dd> <dt><b>EINTR</b></dt> <dd>While blocked waiting to complete an open of a slow device (e.g., a FIFO; see <b><a href="/docs/linux/man/7-fifo/">fifo</a></b>(7)), the call was interrupted by a signal handler; see <b><a href="/docs/linux/man/7-signal/">signal</a></b>(7).</dd> <dt><b>EINVAL</b></dt> <dd>The filesystem does not support the <b>O_DIRECT</b> flag. See <b>NOTES</b> for more information.</dd> <dt><b>EINVAL</b></dt> <dd>Invalid value in <i>flags</i>.</dd> <dt><b>EINVAL</b></dt> <dd><b>O_TMPFILE</b> was specified in <i>flags</i>, but neither <b>O_WRONLY</b> nor <b>O_RDWR</b> was specified.</dd> <dt><b>EINVAL</b></dt> <dd><b>O_CREAT</b> and <b>O_DIRECTORY</b> were both specified in <i>flags ,</i> and the Linux kernel version is 6.4 or later. (Earlier kernels were inconsistent in this area, and POSIX does not specify the behavior.)</dd> <dt><b>EINVAL</b></dt> <dd><b>O_CREAT</b> was specified in <i>flags</i> and the final component (&quot;basename&quot;) of the new file's <i>path</i> is invalid (e.g., it contains characters not permitted by the underlying filesystem).</dd> <dt><b>EINVAL</b></dt> <dd>The final component (&quot;basename&quot;) of <i>path</i> is invalid (e.g., it contains characters not permitted by the underlying filesystem).</dd> <dt><b>EISDIR</b></dt> <dd><i>path</i> refers to a directory and the access requested involved writing (that is, <b>O_WRONLY</b> or <b>O_RDWR</b> is set).</dd> <dt><b>EISDIR</b></dt> <dd><i>path</i> refers to an existing directory, <b>O_TMPFILE</b> and one of <b>O_WRONLY</b> or <b>O_RDWR</b> were specified in <i>flags</i>, but this kernel version does not provide the <b>O_TMPFILE</b> functionality.</dd> <dt><b>ELOOP</b></dt> <dd>Too many symbolic links were encountered in resolving <i>path</i>.</dd> <dt><b>ELOOP</b></dt> <dd><i>path</i> was a symbolic link, and <i>flags</i> specified <b>O_NOFOLLOW</b> but not <b>O_PATH</b>.</dd> <dt><b>EMFILE</b></dt> <dd>The per-process limit on the number of open file descriptors has been reached (see the description of <b>RLIMIT_NOFILE</b> in <b><a href="/docs/linux/man/2-getrlimit/">getrlimit</a></b>(2)).</dd> <dt><b>ENAMETOOLONG</b></dt> <dd><i>path</i> was too long.</dd> <dt><b>ENFILE</b></dt> <dd>The system-wide limit on the total number of open files has been reached.</dd> <dt><b>ENODEV</b></dt> <dd><i>path</i> refers to a device special file and no corresponding device exists. (This is a Linux kernel bug; in this situation <b>ENXIO</b> must be returned.)</dd> <dt><b>ENOENT</b></dt> <dd><b>O_CREAT</b> is not set and the named file does not exist.</dd> <dt><b>ENOENT</b></dt> <dd>A directory component in <i>path</i> does not exist or is a dangling symbolic link.</dd> <dt><b>ENOENT</b></dt> <dd><i>path</i> refers to a nonexistent directory, <b>O_TMPFILE</b> and one of <b>O_WRONLY</b> or <b>O_RDWR</b> were specified in <i>flags</i>, but this kernel version does not provide the <b>O_TMPFILE</b> functionality.</dd> <dt><b>ENOMEM</b></dt> <dd>The named file is a FIFO, but memory for the FIFO buffer can't be allocated because the per-user hard limit on memory allocation for pipes has been reached and the caller is not privileged; see <b><a href="/docs/linux/man/7-pipe/">pipe</a></b>(7).</dd> <dt><b>ENOMEM</b></dt> <dd>Insufficient kernel memory was available.</dd> <dt><b>ENOSPC</b></dt> <dd><i>path</i> was to be created but the device containing <i>path</i> has no room for the new file.</dd> <dt><b>ENOTDIR</b></dt> <dd>A component used as a directory in <i>path</i> is not, in fact, a directory, or <b>O_DIRECTORY</b> was specified and <i>path</i> was not a directory.</dd> <dt><b>ENOTDIR</b></dt> <dd>(<b>openat</b>()) <i>path</i> is a relative pathname and <i>dirfd</i> is a file descriptor referring to a file other than a directory.</dd> <dt><b>ENXIO</b></dt> <dd><b>O_NONBLOCK</b> | <b>O_WRONLY</b> is set, the named file is a FIFO, and no process has the FIFO open for reading.</dd> <dt><b>ENXIO</b></dt> <dd>The file is a device special file and no corresponding device exists.</dd> <dt><b>ENXIO</b></dt> <dd>The file is a UNIX domain socket.</dd> <dt><b>EOPNOTSUPP</b></dt> <dd>The filesystem containing <i>path</i> does not support <b>O_TMPFILE</b>.</dd> <dt><b>EOVERFLOW</b></dt> <dd><i>path</i> refers to a regular file that is too large to be opened. The usual scenario here is that an application compiled on a 32-bit platform without <i>-D_FILE_OFFSET_BITS=64</i> tried to open a file whose size exceeds <i>(1&lt;&lt;31)-1</i> bytes; see also <b>O_LARGEFILE</b> above. This is the error specified by POSIX.1; before Linux 2.6.24, Linux gave the error <b>EFBIG</b> for this case.</dd> <dt><b>EPERM</b></dt> <dd>The <b>O_NOATIME</b> flag was specified, but the effective user ID of the caller did not match the owner of the file and the caller was not privileged.</dd> <dt><b>EPERM</b></dt> <dd>The operation was prevented by a file seal; see <b><a href="/docs/linux/man/2-fcntl/">fcntl</a></b>(2).</dd> <dt><b>EROFS</b></dt> <dd><i>path</i> refers to a file on a read-only filesystem and write access was requested.</dd> <dt><b>ETXTBSY</b></dt> <dd><i>path</i> refers to an executable image which is currently being executed and write access was requested.</dd> <dt><b>ETXTBSY</b></dt> <dd><i>path</i> refers to a file that is currently in use as a swap file, and the <b>O_TRUNC</b> flag was specified.</dd> <dt><b>ETXTBSY</b></dt> <dd><i>path</i> refers to a file that is currently being read by the kernel (e.g., for module/firmware loading), and write access was requested.</dd> <dt><b>EWOULDBLOCK</b></dt> <dd>The <b>O_NONBLOCK</b> flag was specified, and an incompatible lease was held on the file (see <b><a href="/docs/linux/man/2-fcntl/">fcntl</a></b>(2)).</dd>
+<dl> 
+<dt><b>EACCES</b></dt> 
+<dd>The requested access to the file is not allowed, or search permission is denied for one of the directories in the path prefix of <i>path</i>, or the file did not exist yet and write access to the parent directory is not allowed. (See also <b><a href="/docs/linux/man/7-path_resolution/">path_resolution</a></b>(7).)</dd> 
+<dt><b>EACCES</b></dt> 
+<dd>Where <b>O_CREAT</b> is specified, the <i>protected_fifos</i> or <i>protected_regular</i> sysctl is enabled, the file already exists and is a FIFO or regular file, the owner of the file is neither the current user nor the owner of the containing directory, and the containing directory is both world- or group-writable and sticky. For details, see the descriptions of <i>/proc/sys/fs/protected_fifos</i> and <i>/proc/sys/fs/protected_regular</i> in <b>proc_sys_fs</b>(5).</dd> 
+<dt><b>EBADF</b></dt> 
+<dd>(<b>openat</b>()) <i>path</i> is relative but <i>dirfd</i> is neither <b>AT_FDCWD</b> nor a valid file descriptor.</dd> 
+<dt><b>EBUSY</b></dt> 
+<dd><b>O_EXCL</b> was specified in <i>flags</i> and <i>path</i> refers to a block device that is in use by the system (e.g., it is mounted).</dd> 
+<dt><b>EDQUOT</b></dt> 
+<dd>Where <b>O_CREAT</b> is specified, the file does not exist, and the user's quota of disk blocks or inodes on the filesystem has been exhausted.</dd> 
+<dt><b>EEXIST</b></dt> 
+<dd><i>path</i> already exists and <b>O_CREAT</b> and <b>O_EXCL</b> were used.</dd> 
+<dt><b>EFAULT</b></dt> 
+<dd><i>path</i> points outside your accessible address space.</dd> 
+<dt><b>EFBIG</b></dt> 
+<dd>See <b>EOVERFLOW</b>.</dd> 
+<dt><b>EINTR</b></dt> 
+<dd>While blocked waiting to complete an open of a slow device (e.g., a FIFO; see <b><a href="/docs/linux/man/7-fifo/">fifo</a></b>(7)), the call was interrupted by a signal handler; see <b><a href="/docs/linux/man/7-signal/">signal</a></b>(7).</dd> 
+<dt><b>EINVAL</b></dt> 
+<dd>The filesystem does not support the <b>O_DIRECT</b> flag. See <b>NOTES</b> for more information.</dd> 
+<dt><b>EINVAL</b></dt> 
+<dd>Invalid value in <i>flags</i>.</dd> 
+<dt><b>EINVAL</b></dt> 
+<dd><b>O_TMPFILE</b> was specified in <i>flags</i>, but neither <b>O_WRONLY</b> nor <b>O_RDWR</b> was specified.</dd> 
+<dt><b>EINVAL</b></dt> 
+<dd><b>O_CREAT</b> and <b>O_DIRECTORY</b> were both specified in <i>flags ,</i> and the Linux kernel version is 6.4 or later. (Earlier kernels were inconsistent in this area, and POSIX does not specify the behavior.)</dd> 
+<dt><b>EINVAL</b></dt> 
+<dd><b>O_CREAT</b> was specified in <i>flags</i> and the final component (&quot;basename&quot;) of the new file's <i>path</i> is invalid (e.g., it contains characters not permitted by the underlying filesystem).</dd> 
+<dt><b>EINVAL</b></dt> 
+<dd>The final component (&quot;basename&quot;) of <i>path</i> is invalid (e.g., it contains characters not permitted by the underlying filesystem).</dd> 
+<dt><b>EISDIR</b></dt> 
+<dd><i>path</i> refers to a directory and the access requested involved writing (that is, <b>O_WRONLY</b> or <b>O_RDWR</b> is set).</dd> 
+<dt><b>EISDIR</b></dt> 
+<dd><i>path</i> refers to an existing directory, <b>O_TMPFILE</b> and one of <b>O_WRONLY</b> or <b>O_RDWR</b> were specified in <i>flags</i>, but this kernel version does not provide the <b>O_TMPFILE</b> functionality.</dd> 
+<dt><b>ELOOP</b></dt> 
+<dd>Too many symbolic links were encountered in resolving <i>path</i>.</dd> 
+<dt><b>ELOOP</b></dt> 
+<dd><i>path</i> was a symbolic link, and <i>flags</i> specified <b>O_NOFOLLOW</b> but not <b>O_PATH</b>.</dd> 
+<dt><b>EMFILE</b></dt> 
+<dd>The per-process limit on the number of open file descriptors has been reached (see the description of <b>RLIMIT_NOFILE</b> in <b><a href="/docs/linux/man/2-getrlimit/">getrlimit</a></b>(2)).</dd> 
+<dt><b>ENAMETOOLONG</b></dt> 
+<dd><i>path</i> was too long.</dd> 
+<dt><b>ENFILE</b></dt> 
+<dd>The system-wide limit on the total number of open files has been reached.</dd> 
+<dt><b>ENODEV</b></dt> 
+<dd><i>path</i> refers to a device special file and no corresponding device exists. (This is a Linux kernel bug; in this situation <b>ENXIO</b> must be returned.)</dd> 
+<dt><b>ENOENT</b></dt> 
+<dd><b>O_CREAT</b> is not set and the named file does not exist.</dd> 
+<dt><b>ENOENT</b></dt> 
+<dd>A directory component in <i>path</i> does not exist or is a dangling symbolic link.</dd> 
+<dt><b>ENOENT</b></dt> 
+<dd><i>path</i> refers to a nonexistent directory, <b>O_TMPFILE</b> and one of <b>O_WRONLY</b> or <b>O_RDWR</b> were specified in <i>flags</i>, but this kernel version does not provide the <b>O_TMPFILE</b> functionality.</dd> 
+<dt><b>ENOMEM</b></dt> 
+<dd>The named file is a FIFO, but memory for the FIFO buffer can't be allocated because the per-user hard limit on memory allocation for pipes has been reached and the caller is not privileged; see <b><a href="/docs/linux/man/7-pipe/">pipe</a></b>(7).</dd> 
+<dt><b>ENOMEM</b></dt> 
+<dd>Insufficient kernel memory was available.</dd> 
+<dt><b>ENOSPC</b></dt> 
+<dd><i>path</i> was to be created but the device containing <i>path</i> has no room for the new file.</dd> 
+<dt><b>ENOTDIR</b></dt> 
+<dd>A component used as a directory in <i>path</i> is not, in fact, a directory, or <b>O_DIRECTORY</b> was specified and <i>path</i> was not a directory.</dd> 
+<dt><b>ENOTDIR</b></dt> 
+<dd>(<b>openat</b>()) <i>path</i> is a relative pathname and <i>dirfd</i> is a file descriptor referring to a file other than a directory.</dd> 
+<dt><b>ENXIO</b></dt> 
+<dd><b>O_NONBLOCK</b> | <b>O_WRONLY</b> is set, the named file is a FIFO, and no process has the FIFO open for reading.</dd> 
+<dt><b>ENXIO</b></dt> 
+<dd>The file is a device special file and no corresponding device exists.</dd> 
+<dt><b>ENXIO</b></dt> 
+<dd>The file is a UNIX domain socket.</dd> 
+<dt><b>EOPNOTSUPP</b></dt> 
+<dd>The filesystem containing <i>path</i> does not support <b>O_TMPFILE</b>.</dd> 
+<dt><b>EOVERFLOW</b></dt> 
+<dd><i>path</i> refers to a regular file that is too large to be opened. The usual scenario here is that an application compiled on a 32-bit platform without <i>-D_FILE_OFFSET_BITS=64</i> tried to open a file whose size exceeds <i>(1&lt;&lt;31)-1</i> bytes; see also <b>O_LARGEFILE</b> above. This is the error specified by POSIX.1; before Linux 2.6.24, Linux gave the error <b>EFBIG</b> for this case.</dd> 
+<dt><b>EPERM</b></dt> 
+<dd>The <b>O_NOATIME</b> flag was specified, but the effective user ID of the caller did not match the owner of the file and the caller was not privileged.</dd> 
+<dt><b>EPERM</b></dt> 
+<dd>The operation was prevented by a file seal; see <b><a href="/docs/linux/man/2-fcntl/">fcntl</a></b>(2).</dd> 
+<dt><b>EROFS</b></dt> 
+<dd><i>path</i> refers to a file on a read-only filesystem and write access was requested.</dd> 
+<dt><b>ETXTBSY</b></dt> 
+<dd><i>path</i> refers to an executable image which is currently being executed and write access was requested.</dd> 
+<dt><b>ETXTBSY</b></dt> 
+<dd><i>path</i> refers to a file that is currently in use as a swap file, and the <b>O_TRUNC</b> flag was specified.</dd> 
+<dt><b>ETXTBSY</b></dt> 
+<dd><i>path</i> refers to a file that is currently being read by the kernel (e.g., for module/firmware loading), and write access was requested.</dd> 
+<dt><b>EWOULDBLOCK</b></dt> 
+<dd>The <b>O_NONBLOCK</b> flag was specified, and an incompatible lease was held on the file (see <b><a href="/docs/linux/man/2-fcntl/">fcntl</a></b>(2)).</dd>
 </dl> <h2>VERSIONS</h2>
 <p>The (undefined) effect of <b>O_RDONLY | O_TRUNC</b> varies among implementations. On many systems the file is actually truncated.</p> <h3>Synchronized I/O</h3>
 <p>The POSIX.1-2008 &quot;synchronized I/O&quot; option specifies different variants of synchronized I/O, and specifies the <b>open</b>() flags <b>O_SYNC</b>, <b>O_DSYNC</b>, and <b>O_RSYNC</b> for controlling the behavior. Regardless of whether an implementation supports this option, it must at least support the use of <b>O_SYNC</b> for regular files.</p>
@@ -151,9 +380,37 @@ linkat(AT_FDCWD, path, AT_FDCWD, &quot;/path/for/file&quot;,
 <p>Since Linux 2.6.33, proper <b>O_SYNC</b> support is provided. However, to ensure backward binary compatibility, <b>O_DSYNC</b> was defined with the same value as the historical <b>O_SYNC</b>, and <b>O_SYNC</b> was defined as a new (two-bit) flag value that includes the <b>O_DSYNC</b> flag value. This ensures that applications compiled against new headers get at least <b>O_DSYNC</b> semantics before Linux 2.6.33.</p> <h3>C library/kernel differences</h3>
 <p>Since glibc 2.26, the glibc wrapper function for <b>open</b>() employs the <b>openat</b>() system call, rather than the kernel's <b>open</b>() system call. For certain architectures, this is also true before glibc 2.26.</p> <h3>POSIX</h3>
 <p>POSIX.1-2024 specifies <b>O_CLOFORK</b>, but Linux doesn't support it.</p> <h2>STANDARDS</h2>
-<dl> <dt><b>open</b>()</dt> <dd></dd> <dt><b>creat</b>()</dt> <dd></dd> <dt><b>openat</b>()</dt> <dd>POSIX.1-2024.</dd> <dt><b><a href="/docs/linux/man/2-openat2/">openat2</a></b>(2)</dt> <dd>Linux.</dd> <dt><b>O_DIRECT</b></dt> <dd></dd> <dt><b>O_NOATIME</b></dt> <dd></dd> <dt><b>O_PATH</b></dt> <dd></dd> <dt><b>O_TMPFILE</b></dt> <dd>Linux.</dd>
+<dl> 
+<dt><b>open</b>()</dt> 
+<dd></dd> 
+<dt><b>creat</b>()</dt> 
+<dd></dd> 
+<dt><b>openat</b>()</dt> 
+<dd>POSIX.1-2024.</dd> 
+<dt><b><a href="/docs/linux/man/2-openat2/">openat2</a></b>(2)</dt> 
+<dd>Linux.</dd> 
+<dt><b>O_DIRECT</b></dt> 
+<dd></dd> 
+<dt><b>O_NOATIME</b></dt> 
+<dd></dd> 
+<dt><b>O_PATH</b></dt> 
+<dd></dd> 
+<dt><b>O_TMPFILE</b></dt> 
+<dd>Linux.</dd>
 </dl> <h2>HISTORY</h2>
-<dl> <dt><b>open</b>()</dt> <dd></dd> <dt><b>creat</b>()</dt> <dd>SVr4, 4.3BSD, POSIX.1-2001.</dd> <dt><b>openat</b>()</dt> <dd>POSIX.1-2008. Linux 2.6.16, glibc 2.4.</dd> <dt><b>O_CLOEXEC</b></dt> <dd></dd> <dt><b>O_DIRECTORY</b></dt> <dd></dd> <dt><b>O_NOFOLLOW</b></dt> <dd>POSIX.1-2008.</dd>
+<dl> 
+<dt><b>open</b>()</dt> 
+<dd></dd> 
+<dt><b>creat</b>()</dt> 
+<dd>SVr4, 4.3BSD, POSIX.1-2001.</dd> 
+<dt><b>openat</b>()</dt> 
+<dd>POSIX.1-2008. Linux 2.6.16, glibc 2.4.</dd> 
+<dt><b>O_CLOEXEC</b></dt> 
+<dd></dd> 
+<dt><b>O_DIRECTORY</b></dt> 
+<dd></dd> 
+<dt><b>O_NOFOLLOW</b></dt> 
+<dd>POSIX.1-2008.</dd>
 </dl> <h2>NOTES</h2>
 <p>Under Linux, the <b>O_NONBLOCK</b> flag is sometimes used in cases where one wants to open but does not necessarily have the intention to read or write. For example, this may be used to open a device in order to get a file descriptor for use with <b><a href="/docs/linux/man/2-ioctl/">ioctl</a></b>(2).</p>
 <p>Note that <b>open</b>() can open device special files, but <b>creat</b>() cannot create them; use <b><a href="/docs/linux/man/2-mknod/">mknod</a></b>(2) instead.</p>
@@ -171,7 +428,11 @@ linkat(AT_FDCWD, path, AT_FDCWD, &quot;/path/for/file&quot;,
 <p>Linux reserves the special, nonstandard access mode 3 (binary 11) in <i>flags</i> to mean: check for read and write permission on the file and return a file descriptor that can't be used for reading or writing. This nonstandard access mode is used by some Linux drivers to return a file descriptor that is to be used only for device-specific <b><a href="/docs/linux/man/2-ioctl/">ioctl</a></b>(2) operations.</p> <h3>Rationale for openat() and other directory file descriptor APIs</h3>
 <p><b>openat</b>() and the other system calls and library functions that take a directory file descriptor argument (i.e., <b><a href="/docs/linux/man/2-execveat/">execveat</a></b>(2), <b><a href="/docs/linux/man/2-faccessat/">faccessat</a></b>(2), <b><a href="/docs/linux/man/2-fanotify_mark/">fanotify_mark</a></b>(2), <b><a href="/docs/linux/man/2-fchmodat/">fchmodat</a></b>(2), <b><a href="/docs/linux/man/2-fchownat/">fchownat</a></b>(2), <b>fspick</b>(2), <b><a href="/docs/linux/man/2-fstatat/">fstatat</a></b>(2), <b><a href="/docs/linux/man/2-futimesat/">futimesat</a></b>(2), <b><a href="/docs/linux/man/2-linkat/">linkat</a></b>(2), <b><a href="/docs/linux/man/2-mkdirat/">mkdirat</a></b>(2), <b><a href="/docs/linux/man/2-mknodat/">mknodat</a></b>(2), <b>mount_setattr</b>(2), <b>move_mount</b>(2), <b><a href="/docs/linux/man/2-name_to_handle_at/">name_to_handle_at</a></b>(2), <b>open_tree</b>(2), <b><a href="/docs/linux/man/2-openat2/">openat2</a></b>(2), <b><a href="/docs/linux/man/2-readlinkat/">readlinkat</a></b>(2), <b><a href="/docs/linux/man/2-renameat/">renameat</a></b>(2), <b><a href="/docs/linux/man/2-renameat2/">renameat2</a></b>(2), <b><a href="/docs/linux/man/2-statx/">statx</a></b>(2), <b><a href="/docs/linux/man/2-symlinkat/">symlinkat</a></b>(2), <b><a href="/docs/linux/man/2-unlinkat/">unlinkat</a></b>(2), <b><a href="/docs/linux/man/2-utimensat/">utimensat</a></b>(2), <b><a href="/docs/linux/man/3-mkfifoat/">mkfifoat</a></b>(3), and <b><a href="/docs/linux/man/3-scandirat/">scandirat</a></b>(3)) address two problems with the older interfaces that preceded them. Here, the explanation is in terms of the <b>openat</b>() call, but the rationale is analogous for the other interfaces.</p>
 <p>First, <b>openat</b>() allows an application to avoid race conditions that could occur when using <b>open</b>() to open files in directories other than the current working directory. These race conditions result from the fact that some component of the directory prefix given to <b>open</b>() could be changed in parallel with the call to <b>open</b>(). Suppose, for example, that we wish to create the file <i>dir1/dir2/xxx.dep</i> if the file <i>dir1/dir2/xxx</i> exists. The problem is that between the existence check and the file-creation step, <i>dir1</i> or <i>dir2</i> (which might be symbolic links) could be modified to point to a different location. Such races can be avoided by opening a file descriptor for the target directory, and then specifying that file descriptor as the <i>dirfd</i> argument of (say) <b><a href="/docs/linux/man/2-fstatat/">fstatat</a></b>(2) and <b>openat</b>(). The use of the <i>dirfd</i> file descriptor also has other benefits:</p>
-<dl> <dt>•</dt> <dd>the file descriptor is a stable reference to the directory, even if the directory is renamed; and</dd> <dt>•</dt> <dd>the open file descriptor prevents the underlying filesystem from being dismounted, just as when a process has a current working directory on a filesystem.</dd>
+<dl> 
+<dt>•</dt> 
+<dd>the file descriptor is a stable reference to the directory, even if the directory is renamed; and</dd> 
+<dt>•</dt> 
+<dd>the open file descriptor prevents the underlying filesystem from being dismounted, just as when a process has a current working directory on a filesystem.</dd>
 </dl>
 <p>Second, <b>openat</b>() allows the implementation of a per-thread &quot;current working directory&quot;, via file descriptor(s) maintained by the application. (This functionality can also be obtained by tricks based on the use of <i>/proc/self/fd/</i>dirfd, but less efficiently.)</p>
 <p>The <i>dirfd</i> argument for these APIs can be obtained by using <b>open</b>() or <b>openat</b>() to open a directory (with either the <b>O_RDONLY</b> or the <b>O_PATH</b> flag). Alternatively, such a file descriptor can be obtained by applying <b><a href="/docs/linux/man/3-dirfd/">dirfd</a></b>(3) to a directory stream created using <b>opendir</b>(3).</p>

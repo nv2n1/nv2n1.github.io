@@ -17,13 +17,23 @@ int close_range(unsigned int first, unsigned int last, int flags);</code></pre><
 <p>The <b>close_range</b>() system call closes all open file descriptors from <i>first</i> to <i>last</i> (included).</p>
 <p>Errors closing a given file descriptor are currently ignored.</p>
 <p><i>flags</i> is a bit mask containing 0 or more of the following:</p>
-<dl> <dt><b>CLOSE_RANGE_CLOEXEC</b> (since Linux 5.11)</dt> <dd>Set the close-on-exec flag on the specified file descriptors, rather than immediately closing them.</dd> <dt><b>CLOSE_RANGE_UNSHARE</b></dt> <dd>Unshare the specified file descriptors from any other processes before closing them, avoiding races with other threads sharing the file descriptor table.</dd>
+<dl> 
+<dt><b>CLOSE_RANGE_CLOEXEC</b> (since Linux 5.11)</dt> 
+<dd>Set the close-on-exec flag on the specified file descriptors, rather than immediately closing them.</dd> 
+<dt><b>CLOSE_RANGE_UNSHARE</b></dt> 
+<dd>Unshare the specified file descriptors from any other processes before closing them, avoiding races with other threads sharing the file descriptor table.</dd>
 </dl> <h2>RETURN VALUE</h2>
 <p>On success, <b>close_range</b>() returns 0. On error, -1 is returned and <i>errno</i> is set to indicate the error.</p> <h2>ERRORS</h2>
-<dl> <dt><b>EINVAL</b></dt> <dd><i>flags</i> is not valid, or <i>first</i> is greater than <i>last</i>.</dd>
+<dl> 
+<dt><b>EINVAL</b></dt> 
+<dd><i>flags</i> is not valid, or <i>first</i> is greater than <i>last</i>.</dd>
 </dl>
 <p>The following can occur with <b>CLOSE_RANGE_UNSHARE</b> (when constructing the new descriptor table):</p>
-<dl> <dt><b>EMFILE</b></dt> <dd>The number of open file descriptors exceeds the limit specified in <i>/proc/sys/fs/nr_open</i> (see <b><a href="/docs/linux/man/5-proc/">proc</a></b>(5)). This error can occur in situations where that limit was lowered before a call to <b>close_range</b>() where the <b>CLOSE_RANGE_UNSHARE</b> flag is specified.</dd> <dt><b>ENOMEM</b></dt> <dd>Insufficient kernel memory was available.</dd>
+<dl> 
+<dt><b>EMFILE</b></dt> 
+<dd>The number of open file descriptors exceeds the limit specified in <i>/proc/sys/fs/nr_open</i> (see <b><a href="/docs/linux/man/5-proc/">proc</a></b>(5)). This error can occur in situations where that limit was lowered before a call to <b>close_range</b>() where the <b>CLOSE_RANGE_UNSHARE</b> flag is specified.</dd> 
+<dt><b>ENOMEM</b></dt> 
+<dd>Insufficient kernel memory was available.</dd>
 </dl> <h2>STANDARDS</h2>
 <p>None.</p> <h2>HISTORY</h2>
 <p>FreeBSD. Linux 5.9, glibc 2.34.</p> <h2>NOTES</h2> <h3>Closing all open file descriptors</h3>
@@ -75,85 +85,47 @@ $<b> ./a.out /tmp/a /tmp/b /tmp/c</b>;
 static void
 show_fds(void)
 {
-<br/>
     DIR            *dirp;
-<br/>
     char           path[PATH_MAX], target[PATH_MAX];
-<br/>
     ssize_t        len;
-<br/>
     struct dirent  *dp;
-<br/>
     dirp = opendir(&quot;/proc/self/fd&quot;);
-<br/>
     if (dirp  == NULL) {
-<br/>
         perror(&quot;opendir&quot;);
-<br/>
         exit(EXIT_FAILURE);
-<br/>
     }
-<br/>
     for (;;) {
-<br/>
         dp = readdir(dirp);
-<br/>
         if (dp == NULL)
-<br/>
             break;
-<br/>
         if (dp-&gt;d_type == DT_LNK) {
-<br/>
             snprintf(path, sizeof(path), &quot;/proc/self/fd/%s&quot;,
-<br/>
                      dp-&gt;d_name);
-<br/>
             len = readlink(path, target, sizeof(target));
-<br/>
             printf(&quot;%s ==&gt; %.*s\n&quot;, path, (int) len, target);
-<br/>
         }
-<br/>
     }
-<br/>
     closedir(dirp);
 }
 int
 main(int argc, char *argv[])
 {
-<br/>
     int  fd;
-<br/>
     for (size_t j = 1; j &lt; argc; j++) {
-<br/>
         fd = open(argv[j], O_RDONLY);
-<br/>
         if (fd == -1) {
-<br/>
             perror(argv[j]);
-<br/>
             exit(EXIT_FAILURE);
-<br/>
         }
-<br/>
         printf(&quot;%s opened as FD %d\n&quot;, argv[j], fd);
-<br/>
     }
-<br/>
     show_fds();
-<br/>
     printf(&quot;========= About to call close_range() =======\n&quot;);
-<br/>
     if (close_range(3, ~0U, 0) == -1) {
-<br/>
         perror(&quot;close_range&quot;);
-<br/>
         exit(EXIT_FAILURE);
-<br/>
     }
-<br/>
     show_fds();
-<br/>
     exit(EXIT_FAILURE);
 }
 </pre> <h2>SEE ALSO</h2>

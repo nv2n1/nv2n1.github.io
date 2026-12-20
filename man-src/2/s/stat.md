@@ -37,20 +37,66 @@ int fstatat(int dirfd, const char *restrict path,
 <p>If <i>path</i> is relative and <i>dirfd</i> is the special value <b>AT_FDCWD</b>, then <i>path</i> is interpreted relative to the current working directory of the calling process (like <b>stat</b>() and <b>lstat</b>()).</p>
 <p>If <i>path</i> is absolute, then <i>dirfd</i> is ignored.</p>
 <p><i>flags</i> can either be 0, or include one or more of the following flags ORed:</p>
-<dl> <dt><b>AT_EMPTY_PATH</b> (since Linux 2.6.39)</dt> <dd>If <i>path</i> is an empty string (or NULL, since Linux 6.11) operate on the file referred to by <i>dirfd</i> (which may have been obtained using the <b><a href="/docs/linux/man/2-open/">open</a></b>(2) <b>O_PATH</b> flag). In this case, <i>dirfd</i> can refer to any type of file, not just a directory, and the behavior of <b>fstatat</b>() is similar to that of <b>fstat</b>(). If <i>dirfd</i> is <b>AT_FDCWD</b>, the call operates on the current working directory. This flag is Linux-specific; define <b>_GNU_SOURCE</b> to obtain its definition.</dd> <dt><b>AT_NO_AUTOMOUNT</b> (since Linux 2.6.38)</dt> <dd>Don't automount the terminal (&quot;basename&quot;) component of <i>path.</i> Since Linux 3.1 this flag is ignored. Since Linux 4.11 this flag is implied.</dd> <dt><b>AT_SYMLINK_NOFOLLOW</b></dt> <dd>If <i>path</i> is a symbolic link, do not dereference it: instead return information about the link itself, like <b>lstat</b>(). (By default, <b>fstatat</b>() dereferences symbolic links, like <b>stat</b>().)</dd>
+<dl> 
+<dt><b>AT_EMPTY_PATH</b> (since Linux 2.6.39)</dt> 
+<dd>If <i>path</i> is an empty string (or NULL, since Linux 6.11) operate on the file referred to by <i>dirfd</i> (which may have been obtained using the <b><a href="/docs/linux/man/2-open/">open</a></b>(2) <b>O_PATH</b> flag). In this case, <i>dirfd</i> can refer to any type of file, not just a directory, and the behavior of <b>fstatat</b>() is similar to that of <b>fstat</b>(). If <i>dirfd</i> is <b>AT_FDCWD</b>, the call operates on the current working directory. This flag is Linux-specific; define <b>_GNU_SOURCE</b> to obtain its definition.</dd> 
+<dt><b>AT_NO_AUTOMOUNT</b> (since Linux 2.6.38)</dt> 
+<dd>Don't automount the terminal (&quot;basename&quot;) component of <i>path.</i> Since Linux 3.1 this flag is ignored. Since Linux 4.11 this flag is implied.</dd> 
+<dt><b>AT_SYMLINK_NOFOLLOW</b></dt> 
+<dd>If <i>path</i> is a symbolic link, do not dereference it: instead return information about the link itself, like <b>lstat</b>(). (By default, <b>fstatat</b>() dereferences symbolic links, like <b>stat</b>().)</dd>
 </dl>
 <p>See <b><a href="/docs/linux/man/2-openat/">openat</a></b>(2) for an explanation of the need for <b>fstatat</b>().</p> <h2>RETURN VALUE</h2>
 <p>On success, zero is returned. On error, -1 is returned, and <i>errno</i> is set to indicate the error.</p> <h2>ERRORS</h2>
-<dl> <dt><b>EACCES</b></dt> <dd>Search permission is denied for one of the directories in the path prefix of <i>path</i>. (See also <b><a href="/docs/linux/man/7-path_resolution/">path_resolution</a></b>(7).)</dd> <dt><b>EBADF</b></dt> <dd><i>fd</i> is not a valid open file descriptor.</dd> <dt><b>EBADF</b></dt> <dd>(<b>fstatat</b>()) <i>path</i> is relative but <i>dirfd</i> is neither <b>AT_FDCWD</b> nor a valid file descriptor.</dd> <dt><b>EFAULT</b></dt> <dd>Bad address.</dd> <dt><b>EINVAL</b></dt> <dd>(<b>fstatat</b>()) Invalid flag specified in <i>flags</i>.</dd> <dt><b>ELOOP</b></dt> <dd>Too many symbolic links encountered while traversing the path.</dd> <dt><b>ENAMETOOLONG</b></dt> <dd><i>path</i> is too long.</dd> <dt><b>ENOENT</b></dt> <dd>A component of <i>path</i> does not exist or is a dangling symbolic link.</dd> <dt><b>ENOENT</b></dt> <dd><i>path</i> is an empty string and <b>AT_EMPTY_PATH</b> was not specified in <i>flags</i>.</dd> <dt><b>ENOMEM</b></dt> <dd>Out of memory (i.e., kernel memory).</dd> <dt><b>ENOTDIR</b></dt> <dd>A component of the path prefix of <i>path</i> is not a directory.</dd> <dt><b>ENOTDIR</b></dt> <dd>(<b>fstatat</b>()) <i>path</i> is relative and <i>dirfd</i> is a file descriptor referring to a file other than a directory.</dd> <dt><b>EOVERFLOW</b></dt> <dd><i>path</i> or <i>fd</i> refers to a file whose size, inode number, or number of blocks cannot be represented in, respectively, the types <i>off_t</i>, <i>ino_t</i>, or <i>blkcnt_t</i>. This error can occur when, for example, an application compiled on a 32-bit platform without <i>-D_FILE_OFFSET_BITS=64</i> calls <b>stat</b>() on a file whose size exceeds <i>(1&lt;&lt;31)-1</i> bytes.</dd>
+<dl> 
+<dt><b>EACCES</b></dt> 
+<dd>Search permission is denied for one of the directories in the path prefix of <i>path</i>. (See also <b><a href="/docs/linux/man/7-path_resolution/">path_resolution</a></b>(7).)</dd> 
+<dt><b>EBADF</b></dt> 
+<dd><i>fd</i> is not a valid open file descriptor.</dd> 
+<dt><b>EBADF</b></dt> 
+<dd>(<b>fstatat</b>()) <i>path</i> is relative but <i>dirfd</i> is neither <b>AT_FDCWD</b> nor a valid file descriptor.</dd> 
+<dt><b>EFAULT</b></dt> 
+<dd>Bad address.</dd> 
+<dt><b>EINVAL</b></dt> 
+<dd>(<b>fstatat</b>()) Invalid flag specified in <i>flags</i>.</dd> 
+<dt><b>ELOOP</b></dt> 
+<dd>Too many symbolic links encountered while traversing the path.</dd> 
+<dt><b>ENAMETOOLONG</b></dt> 
+<dd><i>path</i> is too long.</dd> 
+<dt><b>ENOENT</b></dt> 
+<dd>A component of <i>path</i> does not exist or is a dangling symbolic link.</dd> 
+<dt><b>ENOENT</b></dt> 
+<dd><i>path</i> is an empty string and <b>AT_EMPTY_PATH</b> was not specified in <i>flags</i>.</dd> 
+<dt><b>ENOMEM</b></dt> 
+<dd>Out of memory (i.e., kernel memory).</dd> 
+<dt><b>ENOTDIR</b></dt> 
+<dd>A component of the path prefix of <i>path</i> is not a directory.</dd> 
+<dt><b>ENOTDIR</b></dt> 
+<dd>(<b>fstatat</b>()) <i>path</i> is relative and <i>dirfd</i> is a file descriptor referring to a file other than a directory.</dd> 
+<dt><b>EOVERFLOW</b></dt> 
+<dd><i>path</i> or <i>fd</i> refers to a file whose size, inode number, or number of blocks cannot be represented in, respectively, the types <i>off_t</i>, <i>ino_t</i>, or <i>blkcnt_t</i>. This error can occur when, for example, an application compiled on a 32-bit platform without <i>-D_FILE_OFFSET_BITS=64</i> calls <b>stat</b>() on a file whose size exceeds <i>(1&lt;&lt;31)-1</i> bytes.</dd>
 </dl> <h2>STANDARDS</h2>
 <p>POSIX.1-2024.</p> <h2>HISTORY</h2>
-<dl> <dt><b>stat</b>()</dt> <dd></dd> <dt><b>fstat</b>()</dt> <dd></dd> <dt><b>lstat</b>()</dt> <dd>SVr4, 4.3BSD, POSIX.1-2001.</dd> <dt><b>fstatat</b>()</dt> <dd>POSIX.1-2008. Linux 2.6.16, glibc 2.4.</dd>
+<dl> 
+<dt><b>stat</b>()</dt> 
+<dd></dd> 
+<dt><b>fstat</b>()</dt> 
+<dd></dd> 
+<dt><b>lstat</b>()</dt> 
+<dd>SVr4, 4.3BSD, POSIX.1-2001.</dd> 
+<dt><b>fstatat</b>()</dt> 
+<dd>POSIX.1-2008. Linux 2.6.16, glibc 2.4.</dd>
 </dl>
 <p>According to POSIX.1-2001, <b>lstat</b>() on a symbolic link need return valid information only in the <i>st_size</i> field and the file type of the <i>st_mode</i> field of the <i>stat</i> structure. POSIX.1-2008 tightens the specification, requiring <b>lstat</b>() to return valid information in all fields except the mode bits in <i>st_mode</i>.</p>
 <p>Use of the <i>st_blocks</i> and <i>st_blksize</i> fields may be less portable. (They were introduced in BSD. The interpretation differs between systems, and possibly on a single system when NFS mounts are involved.)</p> <h3>C library/kernel differences</h3>
 <p>Over time, increases in the size of the <i>stat</i> structure have led to three successive versions of <b>stat</b>(): <i>sys_stat</i>() (slot <i>__NR_oldstat</i>), <i>sys_newstat</i>() (slot <i>__NR_stat</i>), and <i>sys_stat64()</i> (slot <i>__NR_stat64</i>) on 32-bit platforms such as i386. The first two versions were already present in Linux 1.0 (albeit with different names); the last was added in Linux 2.4. Similar remarks apply for <b>fstat</b>() and <b>lstat</b>().</p>
 <p>The kernel-internal versions of the <i>stat</i> structure dealt with by the different versions are, respectively:</p>
-<dl> <dt><i>__old_kernel_stat</i></dt> <dd>The original structure, with rather narrow fields, and no padding.</dd> <dt><i>stat</i></dt> <dd>Larger <i>st_ino</i> field and padding added to various parts of the structure to allow for future expansion.</dd> <dt><i>stat64</i></dt> <dd>Even larger <i>st_ino</i> field, larger <i>st_uid</i> and <i>st_gid</i> fields to accommodate the Linux-2.4 expansion of UIDs and GIDs to 32 bits, and various other enlarged fields and further padding in the structure. (Various padding bytes were eventually consumed in Linux 2.6, with the advent of 32-bit device IDs and nanosecond components for the timestamp fields.)</dd>
+<dl> 
+<dt><i>__old_kernel_stat</i></dt> 
+<dd>The original structure, with rather narrow fields, and no padding.</dd> 
+<dt><i>stat</i></dt> 
+<dd>Larger <i>st_ino</i> field and padding added to various parts of the structure to allow for future expansion.</dd> 
+<dt><i>stat64</i></dt> 
+<dd>Even larger <i>st_ino</i> field, larger <i>st_uid</i> and <i>st_gid</i> fields to accommodate the Linux-2.4 expansion of UIDs and GIDs to 32 bits, and various other enlarged fields and further padding in the structure. (Various padding bytes were eventually consumed in Linux 2.6, with the advent of 32-bit device IDs and nanosecond components for the timestamp fields.)</dd>
 </dl>
 <p>The glibc <b>stat</b>() wrapper function hides these details from applications, invoking the most recent version of the system call provided by the kernel, and repacking the returned information if required for old binaries.</p>
 <p>On modern 64-bit systems, life is simpler: there is a single <b>stat</b>() system call and the kernel deals with a <i>stat</i> structure that contains fields of a sufficient size.</p>
@@ -66,83 +112,44 @@ int fstatat(int dirfd, const char *restrict path,
 int
 main(int argc, char *argv[])
 {
-<br/>
     struct stat sb;
-<br/>
     if (argc != 2) {
-<br/>
         fprintf(stderr, &quot;Usage: %s &lt;path&gt;\n&quot;, argv[0]);
-<br/>
         exit(EXIT_FAILURE);
-<br/>
     }
-<br/>
     if (lstat(argv[1], &amp;sb) == -1) {
-<br/>
         perror(&quot;lstat&quot;);
-<br/>
         exit(EXIT_FAILURE);
-<br/>
     }
-<br/>
     printf(&quot;ID of containing device:  [%x,%x]\n&quot;,
-<br/>
            major(sb.st_dev),
-<br/>
            minor(sb.st_dev));
-<br/>
     printf(&quot;File type:                &quot;);
-<br/>
     switch (sb.st_mode &amp; S_IFMT) {
-<br/>
     case S_IFBLK:  printf(&quot;block device\n&quot;);            break;
-<br/>
     case S_IFCHR:  printf(&quot;character device\n&quot;);        break;
-<br/>
     case S_IFDIR:  printf(&quot;directory\n&quot;);               break;
-<br/>
     case S_IFIFO:  printf(&quot;FIFO/pipe\n&quot;);               break;
-<br/>
     case S_IFLNK:  printf(&quot;symlink\n&quot;);                 break;
-<br/>
     case S_IFREG:  printf(&quot;regular file\n&quot;);            break;
-<br/>
     case S_IFSOCK: printf(&quot;socket\n&quot;);                  break;
-<br/>
     default:       printf(&quot;unknown?\n&quot;);                break;
-<br/>
     }
-<br/>
     printf(&quot;I-node number:            %ju\n&quot;, (uintmax_t) sb.st_ino);
-<br/>
     printf(&quot;Mode:                     %jo (octal)\n&quot;,
-<br/>
            (uintmax_t) sb.st_mode);
-<br/>
     printf(&quot;Link count:               %ju\n&quot;, (uintmax_t) sb.st_nlink);
-<br/>
     printf(&quot;Ownership:                UID=%ju   GID=%ju\n&quot;,
-<br/>
            (uintmax_t) sb.st_uid, (uintmax_t) sb.st_gid);
-<br/>
     printf(&quot;Preferred I/O block size: %jd bytes\n&quot;,
-<br/>
            (intmax_t) sb.st_blksize);
-<br/>
     printf(&quot;File size:                %jd bytes\n&quot;,
-<br/>
            (intmax_t) sb.st_size);
-<br/>
     printf(&quot;Blocks allocated:         %jd\n&quot;,
-<br/>
            (intmax_t) sb.st_blocks);
-<br/>
     printf(&quot;Last status change:       %s&quot;, ctime(&amp;sb.st_ctime));
-<br/>
     printf(&quot;Last file access:         %s&quot;, ctime(&amp;sb.st_atime));
-<br/>
     printf(&quot;Last file modification:   %s&quot;, ctime(&amp;sb.st_mtime));
-<br/>
     exit(EXIT_SUCCESS);
 }
 </pre> <h2>SEE ALSO</h2>
