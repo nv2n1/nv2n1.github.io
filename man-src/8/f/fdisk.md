@@ -7,155 +7,106 @@ url: "/docs/linux/man/8-fdisk/"
 description: "fdisk – manipulate disk partition table"
 ---
 
-<p>fdisk &#8211; manipulate disk partition table</p>
-<h2>Synopsis</h2>
-<p><code>fdisk</code> [options] <i>device</i> </p>
-<p> <code>fdisk</code> <code>-l</code> [<i>device</i>&#8230;]</p>
-<h2>Description</h2>
-<p><code>fdisk</code> is a dialog-driven program for creation and manipulation of partition tables. It understands GPT, MBR, Sun, SGI and BSD partition tables. </p>
-<p> Block devices can be divided into one or more logical disks called <i>partitions</i>. This division is recorded in the <i>partition table</i>, usually found in sector 0 of the disk. (In the BSD world one talks about `disk slices&#8217; and a `disklabel&#8217;.) </p>
-<p> All partitioning is driven by device I/O limits (the topology) by default. <code>fdisk</code> is able to optimize the disk layout for a 4K-sector size and use an alignment offset on modern devices for MBR and GPT. It is always a good idea to follow <code>fdisk</code>&#8216;s defaults as the default values (e.g., first and last partition sectors) and partition sizes specified by the +/-&lt;size&gt;{M,G,&#8230;} notation are always aligned according to the device properties. </p>
-<p> CHS (Cylinder-Head-Sector) addressing is deprecated and not used by default. Please, do not follow old articles and recommendations with <code>fdisk -S &lt;n&gt; -H &lt;n&gt;</code> advices for SSD or 4K-sector devices. </p>
-<p> Note that <code><a href="/docs/linux/man/8-partx/">partx</a></code>(8) provides a rich interface for scripts to print disk layouts, <code>fdisk</code> is mostly designed for humans. Backward compatibility in the output of <code>fdisk</code> is not guaranteed. The input (the commands) should always be backward compatible.</p>
-<h2>Options</h2>
-<p><code>-b</code>, <code>--sector-size</code> <i>sectorsize</i></p>
-<dl>
-<dd>Specify the sector size of the disk. Valid values are 512, 1024, 2048, and 4096. (Recent kernels know the sector size. Use this option only on old kernels or to override the kernel&#8217;s ideas.) Since util-linux-2.17, <code>fdisk</code> differentiates between logical and physical sector size. This option changes both sector sizes to <i>sectorsize</i>.</dd></dl>
-<p> <code>-B</code>, <code>--protect-boot</code></p>
-<dl>
-<dd>Don&#8217;t erase the beginning of the first disk sector when creating a new disk label. This feature is supported for GPT and MBR.</dd></dl>
-<p> <code>-c</code>, <code>--compatibility</code>[=<i>mode</i>]</p>
-<dl>
-<dd>Specify the compatibility mode, &#8216;dos&#8217; or &#8216;nondos&#8217;. The default is non-DOS mode. For backward compatibility, it is possible to use the option without the <i>mode</i> argument &#8212; then the default is used. Note that the optional <i>mode</i> argument cannot be separated from the <code>-c</code> option by a space, the correct form is for example <code>-c</code>=<i>dos</i>.</dd></dl>
-<p> <code>-h</code>, <code>--help</code></p>
-<dl>
-<dd>Display a help text and exit.</dd></dl>
-<p> <code>-L</code>, <code>--color</code>[=<i>when</i>]</p>
-<dl>
-<dd>Colorize the output. The optional argument <i>when</i> can be <code>auto</code>, <code>never</code> or <code>always</code>. If the <i>when</i> argument is omitted, it defaults to <code>auto</code>. The colors can be disabled; for the current built-in default see the <code>--help</code> output. See also the <code>COLORS</code> section.</dd></dl>
-<p> <code>-l</code>, <code>--list</code></p>
-<dl>
-<dd>List the partition tables for the specified devices and then exit. </dd>
-<p> If no devices are given, the devices mentioned in <i>/proc/partitions</i> (if this file exists) are used. Devices are always listed in the order in which they are specified on the command-line, or by the kernel listed in <i>/proc/partitions</i>.</dl>
-<p> <code>-x</code>, <code>--list-details</code></p>
-<dl>
-<dd>Like <code>--list</code>, but provides more details.</dd></dl>
-<p> <code>--lock</code>[=<i>mode</i>]</p>
-<dl>
-<dd>Use exclusive BSD lock for device or file it operates. The optional argument <i>mode</i> can be <code>yes</code>, <code>no</code> (or 1 and 0) or <code>nonblock</code>. If the <i>mode</i> argument is omitted, it defaults to <code>&quot;yes&quot;</code>. This option overwrites environment variable <code>$LOCK_BLOCK_DEVICE</code>. The default is not to use any lock at all, but it&#8217;s recommended to avoid collisions with udevd or other tools.</dd></dl>
-<p> <code>-n</code>, <code>--noauto-pt</code></p>
-<dl>
-<dd>Don&#8217;t automatically create a default partition table on empty device. The partition table has to be explicitly created by user (by command like &#8216;o&#8217;, &#8216;g&#8217;, etc.).</dd></dl>
-<p> <code>-o</code>, <code>--output</code> <i>list</i></p>
-<dl>
-<dd>Specify which output columns to print. Use <code>--help</code> to get a list of all supported columns. </dd>
-<p> The default list of columns may be extended if <i>list</i> is specified in the format <i>+list</i> (e.g., <code>-o +UUID</code>).</dl>
-<p> <code>-s</code>, <code>--getsz</code></p>
-<dl>
-<dd>Print the size in 512-byte sectors of each given block device. This option is DEPRECATED in favour of <code><a href="/docs/linux/man/8-blockdev/">blockdev</a></code>(8).</dd></dl>
-<p> <code>-t</code>, <code>--type</code> <i>type</i></p>
-<dl>
-<dd>Enable support only for disklabels of the specified <i>type</i>, and disable support for all other types.</dd></dl>
-<p> <code>-u</code>, <code>--units</code>[=<i>unit</i>]</p>
-<dl>
-<dd>When listing partition tables, show sizes in &#8216;sectors&#8217; or in &#8216;cylinders&#8217;. The default is to show sizes in sectors. For backward compatibility, it is possible to use the option without the <i>unit</i> argument &#8212; then the default is used. Note that the optional <i>unit</i> argument cannot be separated from the <code>-u</code> option by a space, the correct form is for example &#8216;*-u=*<i>cylinders</i>&#8216;.</dd></dl>
-<p> <code>-C</code>, <code>--cylinders</code> <i>number</i></p>
-<dl>
-<dd>Specify the number of cylinders of the disk. I have no idea why anybody would want to do so.</dd></dl>
-<p> <code>-H</code>, <code>--heads</code> <i>number</i></p>
-<dl>
-<dd>Specify the number of heads of the disk. (Not the physical number, of course, but the number used for partition tables.) Reasonable values are 255 and 16.</dd></dl>
-<p> <code>-S</code>, <code>--sectors</code> <i>number</i></p>
-<dl>
-<dd>Specify the number of sectors per track of the disk. (Not the physical number, of course, but the number used for partition tables.) A reasonable value is 63.</dd></dl>
-<p> <code>-w</code>, <code>--wipe</code> <i>when</i></p>
-<dl>
-<dd>Wipe filesystem, RAID and partition-table signatures from the device, in order to avoid possible collisions. The argument <i>when</i> can be <code>auto</code>, <code>never</code> or <code>always</code>. When this option is not given, the default is <code>auto</code>, in which case signatures are wiped only when in interactive mode. In all cases detected signatures are reported by warning messages before a new partition table is created. See also <code><a href="/docs/linux/man/8-wipefs/">wipefs</a></code>(8) command.</dd></dl>
-<p> <code>-W</code>, <code>--wipe-partitions</code> <i>when</i></p>
-<dl>
-<dd>Wipe filesystem, RAID and partition-table signatures from a newly created partitions, in order to avoid possible collisions. The argument <i>when</i> can be <code>auto</code>, <code>never</code> or <code>always</code>. When this option is not given, the default is <code>auto</code>, in which case signatures are wiped only when in interactive mode and after confirmation by user. In all cases detected signatures are reported by warning messages before a new partition is created. See also <code><a href="/docs/linux/man/8-wipefs/">wipefs</a></code>(8) command.</dd></dl>
-<p> <code>-V</code>, <code>--version</code></p>
-<dl>
-<dd>Display version information and exit.</dd></dl>
-<h2>Devices</h2>
-<p>The <i>device</i> is usually <i>/dev/sda</i>, <i>/dev/sdb</i> or so. A device name refers to the entire disk. Old systems without libata (a library used inside the Linux kernel to support ATA host controllers and devices) make a difference between IDE and SCSI disks. In such cases the device name will be <i>/dev/hd*</i> (IDE) or <i>/dev/sd*</i> (SCSI). </p>
-<p> The <i>partition</i> is a device name followed by a partition number. For example, <i>/dev/sda1</i> is the first partition on the first hard disk in the system. See also Linux kernel documentation (the <i>Documentation/admin-guide/devices.txt</i> file).</p>
-<h2>Sizes</h2>
-<p>The &quot;last sector&quot; dialog accepts partition size specified by number of sectors or by +/-&lt;size&gt;{K,B,M,G,&#8230;} notation. </p>
-<p> If the size is prefixed by &#8216;+&#8217; then it is interpreted as relative to the partition first sector. If the size is prefixed by &#8216;-&#8216; then it is interpreted as relative to the high limit (last available sector for the partition). </p>
-<p> In the case the size is specified in bytes than the number may be followed by the multiplicative suffixes KiB=1024, MiB=1024*1024, and so on for GiB, TiB, PiB, EiB, ZiB and YiB. The &quot;iB&quot; is optional, e.g., &quot;K&quot; has the same meaning as &quot;KiB&quot;. </p>
-<p> The relative sizes are always aligned according to device I/O limits. The +/-&lt;size&gt;{K,B,M,G,&#8230;} notation is recommended. </p>
-<p> For backward compatibility fdisk also accepts the suffixes KB=1000, MB=1000*1000, and so on for GB, TB, PB, EB, ZB and YB. These 10^N suffixes are deprecated.</p>
-<h2>Script Files</h2>
-<p><code>fdisk</code> allows reading (by &#8216;I&#8217; command) <code><a href="/docs/linux/man/8-sfdisk/">sfdisk</a></code>(8) compatible script files. The script is applied to in-memory partition table, and then it is possible to modify the partition table before you write it to the device. </p>
-<p> And vice-versa it is possible to write the current in-memory disk layout to the script file by command &#8216;O&#8217;. </p>
-<p> The script files are compatible between <code><a href="/docs/linux/man/8-cfdisk/">cfdisk</a></code>(8), <code><a href="/docs/linux/man/8-sfdisk/">sfdisk</a></code>(8), <code>fdisk</code> and other libfdisk applications. For more details see <code><a href="/docs/linux/man/8-sfdisk/">sfdisk</a></code>(8).</p>
-<h2>Disk Labels</h2>
-<p><code>GPT (GUID Partition Table)</code></p>
-<dl>
-<dd>GPT is modern standard for the layout of the partition table. GPT uses 64-bit logical block addresses, checksums, UUIDs and names for partitions and an unlimited number of partitions (although the number of partitions is usually restricted to 128 in many partitioning tools). </dd>
-<p> Note that the first sector is still reserved for a <code>protective MBR</code> in the GPT specification. It prevents MBR-only partitioning tools from mis-recognizing and overwriting GPT disks. </p>
-<p> GPT is always a better choice than MBR, especially on modern hardware with a UEFI boot loader.</dl>
-<p> <code>DOS-type (MBR)</code></p>
-<dl>
-<dd>A DOS-type partition table can describe an unlimited number of partitions. In sector 0 there is room for the description of 4 partitions (called `primary&#8217;). One of these may be an extended partition; this is a box holding logical partitions, with descriptors found in a linked list of sectors, each preceding the corresponding logical partitions. The four primary partitions, present or not, get numbers 1-4. Logical partitions are numbered starting from 5. </dd>
-<p> In a DOS-type partition table the starting offset and the size of each partition is stored in two ways: as an absolute number of sectors (given in 32 bits), and as a <code>Cylinders/Heads/Sectors</code> triple (given in 10+8+6 bits). The former is OK &#8212; with 512-byte sectors this will work up to 2 TB. The latter has two problems. First, these C/H/S fields can be filled only when the number of heads and the number of sectors per track are known. And second, even if we know what these numbers should be, the 24 bits that are available do not suffice. DOS uses C/H/S only, Windows uses both, Linux never uses C/H/S. The <code>C/H/S addressing is deprecated</code> and may be unsupported in some later <code>fdisk</code> version. </p>
-<p> <code>Please, read the DOS-mode section if you want DOS-compatible partitions.</code> <code>fdisk</code> does not care about cylinder boundaries by default.</dl>
-<p> <code>BSD/Sun-type</code></p>
-<dl>
-<dd>A BSD/Sun disklabel can describe 8 partitions, the third of which should be a `whole disk&#8217; partition. Do not start a partition that actually uses its first sector (like a swap partition) at cylinder 0, since that will destroy the disklabel. Note that a <code>BSD label</code> is usually nested within a DOS partition.</dd></dl>
-<p> <code>IRIX/SGI-type</code></p>
-<dl>
-<dd>An IRIX/SGI disklabel can describe 16 partitions, the eleventh of which should be an entire `volume&#8217; partition, while the ninth should be labeled `volume header&#8217;. The volume header will also cover the partition table, i.e., it starts at block zero and extends by default over five cylinders. The remaining space in the volume header may be used by header directory entries. No partitions may overlap with the volume header. Also do not change its type or make some filesystem on it, since you will lose the partition table. Use this type of label only when working with Linux on IRIX/SGI machines or IRIX/SGI disks under Linux. </dd>
-<p> A sync() and an ioctl(BLKRRPART) (rereading the partition table from disk) are performed before exiting when the partition table has been updated.</dl>
-<h2>Dos Mode And Dos 6.X Warning</h2>
-<p><code>Note that all this is deprecated. You don&#8217;t have to care about things like</code> <code>geometry and cylinders on modern operating systems. If you really want</code> <code>DOS-compatible partitioning then you have to enable DOS mode and cylinder</code> <code>units by using the &#8216;-c=dos -u=cylinders&#8217; fdisk command-line options.</code> </p>
-<p> The DOS 6.x FORMAT command looks for some information in the first sector of the data area of the partition, and treats this information as more reliable than the information in the partition table. DOS FORMAT expects DOS FDISK to clear the first 512 bytes of the data area of a partition whenever a size change occurs. DOS FORMAT will look at this extra information even if the /U flag is given &#8212; we consider this a bug in DOS FORMAT and DOS FDISK. </p>
-<p> The bottom line is that if you use <code>fdisk</code> or <code>cfdisk</code> to change the size of a DOS partition table entry, then you must also use <code><a href="/docs/linux/man/1-dd/">dd</a></code>(1) to <code>zero the first 512 bytes</code> of that partition before using DOS FORMAT to format the partition. For example, if you were using <code>fdisk</code> to make a DOS partition table entry for <i>/dev/sda1</i>, then (after exiting <code>fdisk</code> and rebooting Linux so that the partition table information is valid) you would use the command <code>dd if=/dev/zero of=/dev/sda1 bs=512 count=1</code> to zero the first 512 bytes of the partition. </p>
-<p> <code>fdisk</code> usually obtains the disk geometry automatically. This is not necessarily the physical disk geometry (indeed, modern disks do not really have anything like a physical geometry, certainly not something that can be described in the simplistic Cylinders/Heads/Sectors form), but it is the disk geometry that MS-DOS uses for the partition table. </p>
-<p> Usually all goes well by default, and there are no problems if Linux is the only system on the disk. However, if the disk has to be shared with other operating systems, it is often a good idea to let an <code>fdisk</code> from another operating system make at least one partition. When Linux boots it looks at the partition table, and tries to deduce what (fake) geometry is required for good cooperation with other systems. </p>
-<p> Whenever a partition table is printed out in DOS mode, a consistency check is performed on the partition table entries. This check verifies that the physical and logical start and end points are identical, and that each partition starts and ends on a cylinder boundary (except for the first partition). </p>
-<p> Some versions of MS-DOS create a first partition which does not begin on a cylinder boundary, but on sector 2 of the first cylinder. Partitions beginning in cylinder 1 cannot begin on a cylinder boundary, but this is unlikely to cause difficulty unless you have OS/2 on your machine. </p>
-<p> For best results, you should always use an OS-specific partition table program. For example, you should make DOS partitions with the DOS FDISK program and Linux partitions with the Linux <code>fdisk</code> or Linux <code><a href="/docs/linux/man/8-cfdisk/">cfdisk</a></code>(8) programs.</p>
-<h2>Colors</h2>
-<p>Implicit coloring can be disabled by an empty file <i>/etc/terminal-colors.d/fdisk.disable</i>. </p>
-<p> See <code><a href="/docs/linux/man/5-terminal-colors-d/">terminal-colors.d</a></code>(5) for more details about colorization configuration. The logical color names supported by <code>fdisk</code> are: </p>
-<p> <code>header</code></p>
-<dl>
-<dd>The header of the output tables.</dd></dl>
-<p> <code>help-title</code></p>
-<dl>
-<dd>The help section titles.</dd></dl>
-<p> <code>warn</code></p>
-<dl>
-<dd>The warning messages.</dd></dl>
-<p> <code>welcome</code></p>
-<dl>
-<dd>The welcome message.</dd></dl>
-<h2>Environment</h2>
-<p><code>FDISK_DEBUG</code>=all</p>
-<dl>
-<dd>enables fdisk debug output.</dd></dl>
-<p> <code>LIBFDISK_DEBUG</code>=all</p>
-<dl>
-<dd>enables libfdisk debug output.</dd></dl>
-<p> <code>LIBBLKID_DEBUG</code>=all</p>
-<dl>
-<dd>enables libblkid debug output.</dd></dl>
-<p> <code>LIBSMARTCOLS_DEBUG</code>=all</p>
-<dl>
-<dd>enables libsmartcols debug output.</dd></dl>
-<p> <code>LIBSMARTCOLS_DEBUG_PADDING</code>=on</p>
-<dl>
-<dd>use visible padding characters.</dd></dl>
-<p> <code>LOCK_BLOCK_DEVICE</code>=&lt;mode&gt;</p>
-<dl>
-<dd>use exclusive BSD lock. The mode is &quot;1&quot; or &quot;0&quot;. See <code>--lock</code> for more details.</dd></dl>
-<h2>Authors</h2>
-<p>The original version was written by Andries E. Brouwer, A. V. Le Blanc and others.</p>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/8-cfdisk/">cfdisk</a></code>(8), <code><a href="/docs/linux/man/8-mkfs/">mkfs</a></code>(8), <code><a href="/docs/linux/man/8-partx/">partx</a></code>(8), <code><a href="/docs/linux/man/8-sfdisk/">sfdisk</a></code>(8)</p>
-<h2>Reporting Bugs</h2>
-<p>For bug reports, use the issue tracker at <i></i> &lt;<a rel="nofollow" href="https://github.com/karelzak/util-linux/issues">https://github.com/karelzak/util-linux/issues</a>&gt;.</p>
-<h2>Availability</h2>
-<p>The <code>fdisk</code> command is part of the util-linux package which can be downloaded from <i>Linux Kernel Archive</i> &lt;<a rel="nofollow" href="https://www.kernel.org/pub/linux/utils/util-linux/">https://www.kernel.org/pub/linux/utils/util-linux/</a>&gt;.</p>
+<p>fdisk – manipulate disk partition table</p> <h2>SYNOPSIS</h2>
+<p>fdisk [options] device</p><p>fdisk -l [device...]</p><h2>DESCRIPTION</h2>
+<p><b>fdisk</b> is a dialog-driven program for creation and manipulation of partition tables. It understands GPT, MBR, Sun, SGI and BSD partition tables.</p>
+<p>Block devices can be divided into one or more logical disks called <i>partitions</i>. This division is recorded in the <i>partition table</i>, usually found in sector 0 of the disk. (In the BSD world one talks about `disk slices' and a `disklabel'.)</p>
+<p>All partitioning is driven by device I/O limits (the topology) by default. <b>fdisk</b> is able to optimize the disk layout for a 4K-sector size and use an alignment offset on modern devices for MBR and GPT. It is always a good idea to follow <b>fdisk</b>'s defaults as the default values (e.g., first and last partition sectors) and partition sizes specified by the +/-&lt;size&gt;{M,G,...} notation are always aligned according to the device properties.</p>
+<p>CHS (Cylinder-Head-Sector) addressing is deprecated and not used by default. Please, do not follow old articles and recommendations with <b>fdisk -S &lt;n&gt; -H &lt;n&gt;</b> advice for SSD or 4K-sector devices.</p>
+<p>Note that <b><a href="/docs/linux/man/8-partx/">partx</a></b>(8) provides a rich interface for scripts to print disk layouts, <b>fdisk</b> is mostly designed for humans. Backward compatibility in the output of <b>fdisk</b> is not guaranteed. The input (the commands) should always be backward compatible.</p> <h2>OPTIONS</h2>
+<p><b>-b</b>, <b>--sector-size</b> <i>sectorsize</i></p>
+<p>Specify the sector size of the disk. Valid values are 512, 1024, 2048, and 4096. The kernel is aware of the sector size for regular block devices. Use this option only on very old kernels, when working with disk images, or to override the kernel’s default sector size. Since util-linux-2.17, <b>fdisk</b> distinguishes between logical and physical sector size. This option changes both sector sizes to the specified <i>sectorsize</i>.</p>
+<p><b>-B</b>, <b>--protect-boot</b></p>
+<p>Don’t erase the beginning of the first disk sector when creating a new disk label. This feature is supported for GPT and MBR.</p>
+<p><b>-c</b>, <b>--compatibility</b>[<b>=</b><i>mode</i>]</p>
+<p>Specify the compatibility mode: 'dos' or 'nondos'. The default is non-DOS mode. For backward compatibility, it is possible to use the option without the <i>mode</i> argument — then the default is used. Note that the optional <i>mode</i> argument cannot be separated from the <b>-c</b> option by a space; the correct form is <b>-c=dos</b>, for example.</p>
+<p><b>-L</b>, <b>--color</b>[<b>=</b><i>when</i>]</p>
+<p>Colorize the output. The optional argument <i>when</i> can be <b>auto</b>, <b>never</b> or <b>always</b>. If the <i>when</i> argument is omitted, it defaults to <b>auto</b>. The colors can be disabled; for the current built-in default see the <b>--help</b> output. See also the <b>COLORS</b> section.</p>
+<p><b>-l</b>, <b>--list</b></p>
+<p>List the partition tables for the specified devices and then exit.</p><p>If no devices are given, the devices mentioned in <i>/proc/partitions</i> (if this file exists) are used. Devices are always listed in the order in which they are specified on the command-line, or by the kernel listed in <i>/proc/partitions</i>.</p> <p><b>-x</b>, <b>--list-details</b></p>
+<p>Like <b>--list</b>, but provides more details.</p>
+<p><b>--lock</b>[<b>=</b><i>mode</i>]</p>
+<p>Use an exclusive BSD lock for the device or file that is operated upon. The optional argument <i>mode</i> can be <b>yes</b> (<b>1</b>), <b>no</b> (<b>0</b>), or <b>nonblock</b>. If the <i>mode</i> argument is omitted, it defaults to <b>yes</b>. This option overrides the environment variable <b>$LOCK_BLOCK_DEVICE</b>. The default is to not use any lock at all, but using a lock is recommended to avoid collisions with <b><a href="/docs/linux/man/8-systemd-udevd/">systemd-udevd</a></b>(8) or other tools.</p>
+<p><b>-n</b>, <b>--noauto-pt</b></p>
+<p>Don’t automatically create a default partition table on empty device. The partition table has to be explicitly created by user (by command like 'o', 'g', etc.).</p>
+<p><b>-o</b>, <b>--output</b> <i>list</i></p>
+<p>Specify which output columns to print. Use <b>--help</b> to get a list of all supported columns.</p><p>The default list of columns may be extended if <i>list</i> is specified in the format <i>+list</i> (e.g., <b>-o +UUID</b>).</p> <p><b>--bytes</b>*</p>
+<p>Print SIZE in bytes rather than in human readable format.</p>
+<p><b>-s</b>, <b>--getsz</b></p>
+<p>Print the size in 512-byte sectors of each given block device. This option is DEPRECATED in favour of <b><a href="/docs/linux/man/8-blockdev/">blockdev</a></b>(8).</p>
+<p><b>-t</b>, <b>--type</b> <i>type</i></p>
+<p>Enable support only for disklabels of the specified <i>type</i>, and disable support for all other types.</p>
+<p><b>-u</b>, <b>--units</b>[<b>=</b><i>unit</i>]</p>
+<p>When listing partition tables, show sizes in 'sectors' or in 'cylinders'. The default is to show sizes in sectors. For backward compatibility, it is possible to use the option without the <i>unit</i> argument — then the default is used. Note that the optional <i>unit</i> argument cannot be separated from the <b>-u</b> option by a space; the correct form is <b>-u=cylinders</b>, for example.</p>
+<p><b>-C</b>, <b>--cylinders</b> <i>number</i></p>
+<p>Specify the <i>number</i> of cylinders of the disk. I have no idea why anybody would want to do so.</p>
+<p><b>-H</b>, <b>--heads</b> <i>number</i></p>
+<p>Specify the number of heads of the disk. (Not the physical number, of course, but the number used for partition tables.) Reasonable values are 255 and 16.</p>
+<p><b>-S</b>, <b>--sectors</b> <i>number</i></p>
+<p>Specify the number of sectors per track of the disk. (Not the physical number, of course, but the number used for partition tables.) A reasonable value is 63.</p>
+<p><b>-w</b>, <b>--wipe</b> <i>when</i></p>
+<p>Wipe filesystem, RAID and partition-table signatures from the device, in order to avoid possible collisions. The argument <i>when</i> can be <b>auto</b>, <b>never</b> or <b>always</b>. When this option is not given, the default is <b>auto</b>, in which case signatures are wiped only when in interactive mode. In all cases detected signatures are reported by warning messages before a new partition table is created. See also <b><a href="/docs/linux/man/8-wipefs/">wipefs</a></b>(8) command.</p>
+<p><b>-W</b>, <b>--wipe-partitions</b> <i>when</i></p>
+<p>Wipe filesystem, RAID and partition-table signatures from a newly created partitions, in order to avoid possible collisions. The argument <i>when</i> can be <b>auto</b>, <b>never</b> or <b>always</b>. When this option is not given, the default is <b>auto</b>, in which case signatures are wiped only when in interactive mode and after confirmation by user. In all cases detected signatures are reported by warning messages before a new partition is created. See also <b><a href="/docs/linux/man/8-wipefs/">wipefs</a></b>(8) command.</p>
+<p><b>-h</b>, <b>--help</b></p>
+<p>Display help text and exit.</p>
+<p><b>-V</b>, <b>--version</b></p>
+<p>Display version and exit.</p> <h2>DEVICES</h2>
+<p>The <i>device</i> is usually <i>/dev/sda</i>, <i>/dev/sdb</i> or so. A device name refers to the entire disk. Old systems without libata (a library used inside the Linux kernel to support ATA host controllers and devices) make a difference between IDE and SCSI disks. In such cases the device name will be <i>/dev/hd*</i> (IDE) or <i>/dev/sd*</i> (SCSI).</p>
+<p>The <i>partition</i> is a device name followed by a partition number. For example, <i>/dev/sda1</i> is the first partition on the first hard disk in the system. See also Linux kernel documentation (the <i>Documentation/admin-guide/devices.txt</i> file).</p> <h2>SIZES</h2>
+<p>The &quot;last sector&quot; dialog accepts partition size specified by number of sectors or by +/-&lt;size&gt;{K,B,M,G,...} notation.</p>
+<p>If the size is prefixed by '+' then it is interpreted as relative to the partition first sector. If the size is prefixed by '-' then it is interpreted as relative to the high limit (last available sector for the partition).</p>
+<p>In the case the size is specified in bytes, then the number may be followed by the multiplicative suffixes KiB (1024 bytes), MiB (1024*1024 bytes), and so on for GiB, TiB, PiB, EiB, ZiB and YiB. The &quot;iB&quot; is optional, e.g., &quot;K&quot; has the same meaning as &quot;KiB&quot;.</p>
+<p>The relative sizes if specified with multiplicative suffixes (e.g. +100MiB) are always aligned according to device I/O limits. The +/-&lt;size&gt;{K,B,M,G,...} notation is recommended.</p>
+<p>The last sector of the partition is strictly calculated as &lt;start&gt; + &lt;size&gt; (without -1) if the size is specified by the +&lt;sectors&gt; notation. In this case, the size is not aligned to the device I/O limits.</p>
+<p>For backward compatibility <b>fdisk</b> also accepts the suffixes KB (1000 bytes), MB (1000*1000 bytes), and so on for GB, TB, PB, EB, ZB and YB. These 10^N suffixes are deprecated.</p> <h2>SCRIPT FILES</h2>
+<p><b>fdisk</b> allows reading (by 'I' command) <b><a href="/docs/linux/man/8-sfdisk/">sfdisk</a></b>(8) compatible script files. The script is applied to in-memory partition table, and then it is possible to modify the partition table before you write it to the device.</p>
+<p>And vice-versa it is possible to write the current in-memory disk layout to the script file by command 'O'.</p>
+<p>The script files are compatible between <b><a href="/docs/linux/man/8-cfdisk/">cfdisk</a></b>(8), <b><a href="/docs/linux/man/8-sfdisk/">sfdisk</a></b>(8), <b>fdisk</b> and other libfdisk applications. For more details see <b><a href="/docs/linux/man/8-sfdisk/">sfdisk</a></b>(8).</p> <h2>DISK LABELS</h2>
+<p><b>GPT (GUID Partition Table)</b></p>
+<p>GPT is modern standard for the layout of the partition table. GPT uses 64-bit logical block addresses, checksums, UUIDs and names for partitions and an unlimited number of partitions (although the number of partitions is usually restricted to 128 in many partitioning tools).</p><p>Note that the first sector is still reserved for a <b>protective MBR</b> in the GPT specification. It prevents MBR-only partitioning tools from mis-recognizing and overwriting GPT disks.</p>
+<p>GPT is always a better choice than MBR, especially on modern hardware with a UEFI boot loader.</p> <p><b>DOS-type (MBR)</b></p>
+<p>A DOS-type partition table can describe an unlimited number of partitions. In sector 0 there is room for the description of 4 partitions (called `primary'). One of these may be an extended partition; this is a box holding logical partitions, with descriptors found in a linked list of sectors, each preceding the corresponding logical partitions. The four primary partitions, present or not, get numbers 1-4. Logical partitions are numbered starting from 5.</p><p>In a DOS-type partition table the starting offset and the size of each partition is stored in two ways: as an absolute number of sectors (given in 32 bits), and as a <b>Cylinders/Heads/Sectors</b> triple (given in 10+8+6 bits). The former is OK — with 512-byte sectors this will work up to 2 TB. The latter has two problems. First, these C/H/S fields can be filled only when the number of heads and the number of sectors per track are known. And second, even if we know what these numbers should be, the 24 bits that are available do not suffice. DOS uses C/H/S only, Windows uses both, Linux never uses C/H/S. The <b>C/H/S addressing is deprecated</b> and may be unsupported in some later <b>fdisk</b> version.</p>
+<p><b>Please, read the DOS-mode section if you want DOS-compatible partitions.</b> <b>fdisk</b> does not care about cylinder boundaries by default.</p> <p><b>BSD/Sun-type</b></p>
+<p>A BSD/Sun disklabel can describe 8 partitions, the third of which should be a `whole disk' partition. Do not start a partition that actually uses its first sector (like a swap partition) at cylinder 0, since that will destroy the disklabel. Note that a <b>BSD label</b> is usually nested within a DOS partition.</p>
+<p><b>IRIX/SGI-type</b></p>
+<p>An IRIX/SGI disklabel can describe 16 partitions, the eleventh of which should be an entire `volume' partition, while the ninth should be labeled `volume header'. The volume header will also cover the partition table, i.e., it starts at block zero and extends by default over five cylinders. The remaining space in the volume header may be used by header directory entries. No partitions may overlap with the volume header. Also do not change its type or make some filesystem on it, since you will lose the partition table. Use this type of label only when working with Linux on IRIX/SGI machines or IRIX/SGI disks under Linux.</p><p>A <b><a href="/docs/linux/man/2-sync/">sync</a></b>(2) and an ioctl(BLKRRPART) (rereading the partition table from disk) are performed before exiting when the partition table has been updated.</p> <h2>DOS MODE AND DOS 6.X WARNING</h2>
+<p><b>Note that all this is deprecated. You don’t have to care about things like</b> <b>geometry and cylinders on modern operating systems. If you really want</b> <b>DOS-compatible partitioning then you have to enable DOS mode and cylinder</b> <b>units by using the '-c=dos -u=cylinders' fdisk command-line options.</b></p>
+<p>The DOS 6.x FORMAT command looks for some information in the first sector of the data area of the partition, and treats this information as more reliable than the information in the partition table. DOS FORMAT expects DOS FDISK to clear the first 512 bytes of the data area of a partition whenever a size change occurs. DOS FORMAT will look at this extra information even if the /U flag is given — we consider this a bug in DOS FORMAT and DOS FDISK.</p>
+<p>The bottom line is that if you use <b>fdisk</b> or <b><a href="/docs/linux/man/8-cfdisk/">cfdisk</a></b>(8) to change the size of a DOS partition table entry, then you must also use <b><a href="/docs/linux/man/1-dd/">dd</a></b>(1) to <b>zero the first 512 bytes</b> of that partition before using DOS FORMAT to format the partition. For example, if you were using <b>fdisk</b> to make a DOS partition table entry for <i>/dev/sda1</i>, then (after exiting <b>fdisk</b> and rebooting Linux so that the partition table information is valid) you would use the command <b>dd if=/dev/zero of=/dev/sda1 bs=512 count=1</b> to zero the first 512 bytes of the partition.</p>
+<p><b>fdisk</b> usually obtains the disk geometry automatically. This is not necessarily the physical disk geometry (indeed, modern disks do not really have anything like a physical geometry, certainly not something that can be described in the simplistic Cylinders/Heads/Sectors form), but it is the disk geometry that MS-DOS uses for the partition table.</p>
+<p>Usually all goes well by default, and there are no problems if Linux is the only system on the disk. However, if the disk has to be shared with other operating systems, it is often a good idea to let an <b>fdisk</b> from another operating system make at least one partition. When Linux boots it looks at the partition table, and tries to deduce what (fake) geometry is required for good cooperation with other systems.</p>
+<p>Whenever a partition table is printed out in DOS mode, a consistency check is performed on the partition table entries. This check verifies that the physical and logical start and end points are identical, and that each partition starts and ends on a cylinder boundary (except for the first partition).</p>
+<p>Some versions of MS-DOS create a first partition which does not begin on a cylinder boundary, but on sector 2 of the first cylinder. Partitions beginning in cylinder 1 cannot begin on a cylinder boundary, but this is unlikely to cause difficulty unless you have OS/2 on your machine.</p>
+<p>For best results, you should always use an OS-specific partition table program. For example, you should make DOS partitions with the DOS FDISK program and Linux partitions with the Linux <b>fdisk</b> or Linux <b><a href="/docs/linux/man/8-cfdisk/">cfdisk</a></b>(8) programs.</p> <h2>COLORS</h2>
+<p>The output colorization is implemented by <b>terminal-colors.d</b>(5) functionality. Implicit coloring can be disabled by an empty file</p> <p><i>/etc/terminal-colors.d/fdisk.disable</i> <br/>
+</p> <p>for the <b>fdisk</b> command or for all tools by</p> <p><i>/etc/terminal-colors.d/disable</i> <br/>
+</p> <p>Since version 2.41, the $NO_COLOR environment variable is also supported to disable output colorization unless explicitly enabled by a command-line option.</p>
+<p>The user-specific <i>$XDG_CONFIG_HOME/terminal-colors.d</i> or <i>$HOME/.config/terminal-colors.d</i> overrides the global setting.</p>
+<p>Note that the output colorization may be enabled by default, and in this case <i>terminal-colors.d</i> directories do not have to exist yet.</p>
+<p>The logical color names supported by <b>fdisk</b> are:</p>
+<p><b>header</b></p>
+<p>The header of the output tables.</p>
+<p><b>help-title</b></p>
+<p>The help section titles.</p>
+<p><b>warn</b></p>
+<p>The warning messages.</p>
+<p><b>welcome</b></p>
+<p>The welcome message.</p> <h2>ENVIRONMENT</h2>
+<p><b>FDISK_DEBUG</b>=all</p>
+<p>enables fdisk debug output.</p>
+<p><b>LIBFDISK_DEBUG</b>=all</p>
+<p>enables libfdisk debug output.</p>
+<p><b>LIBBLKID_DEBUG</b>=all</p>
+<p>enables libblkid debug output.</p>
+<p><b>LIBSMARTCOLS_DEBUG</b>=all</p>
+<p>enables libsmartcols debug output.</p>
+<p><b>LIBSMARTCOLS_DEBUG_PADDING</b>=on</p>
+<p>use visible padding characters.</p>
+<p><b>LOCK_BLOCK_DEVICE</b>=&lt;mode&gt;</p>
+<p>use exclusive BSD lock. The mode is &quot;1&quot; or &quot;0&quot;. See <b>--lock</b> for more details.</p> <h2>AUTHORS</h2>
+<p><i>Karel Zak</i> &lt;kzak@redhat.com&gt;, <i>Davidlohr Bueso</i> &lt;dave@gnu.org&gt;</p>
+<p>The original version was written by Andries E. Brouwer, A. V. Le Blanc and others.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/8-cfdisk/">cfdisk</a></b>(8), <b><a href="/docs/linux/man/8-mkfs/">mkfs</a></b>(8), <b><a href="/docs/linux/man/8-partx/">partx</a></b>(8), <b><a href="/docs/linux/man/8-sfdisk/">sfdisk</a></b>(8)</p> <h2>REPORTING BUGS</h2>
+<p>For bug reports, use the <i>issue tracker</i> &lt;https://github.com/util-linux/util-linux/issues&gt;.</p> <h2>AVAILABILITY</h2>
+<p>The <b>fdisk</b> command is part of the util-linux package which can be downloaded from <i>Linux Kernel Archive</i> &lt;https://www.kernel.org/pub/linux/utils/util-linux/&gt;.</p>

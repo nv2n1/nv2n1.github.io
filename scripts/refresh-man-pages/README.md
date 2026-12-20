@@ -20,9 +20,10 @@ result into the site's Markdown format:
   synopsis paragraphs become a single `<pre><code>` block
 - references like `foo(2)` become links to `/docs/linux/man/2-foo/`
   when the target page exists (checked against `manifest.jsonl`)
-- bodies are entity-encoded ASCII; a leading NAME/DESCRIPTION/SYNOPSIS
-  heading is dropped, matching the site convention that
-  `scripts/fix-man-headings.py` enforces
+- bodies keep normal UTF-8 characters (a real en dash in the NAME
+  line); only `&`, `<`, `>` stay HTML-escaped, and a leading
+  NAME/DESCRIPTION/SYNOPSIS heading is dropped, matching the site
+  convention that `scripts/fix-man-headings.py` enforces
 - POSIX `1p/3p/7p` pages are mapped into sections 1/3/7; the plain
   (non-POSIX) page wins when both exist
 - the "Packaged by Ubuntu (...)" version line is stripped; the license

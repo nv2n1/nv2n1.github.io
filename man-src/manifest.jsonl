@@ -1,6 +1,6 @@
 {"id": 290766, "section": "1", "name": "ls", "url": "/docs/linux/man/1-ls/", "title": "ls(1)", "description": "ls – list directory contents"}
 {"id": 290767, "section": "2", "name": "open", "url": "/docs/linux/man/2-open/", "title": "open(2)", "description": "open, openat, creat – open and possibly create a file"}
-{"id": 290768, "section": "3", "name": "printf", "url": "/docs/linux/man/3-printf/", "title": "printf(3)", "description": "printf, fprintf, dprintf, sprintf, snprintf, vprintf, vfprintf, vdprintf, vsprintf, vsnprintf – formatted output conversion"}
+{"id": 290768, "section": "3", "name": "printf", "url": "/docs/linux/man/3-printf/", "title": "printf(3)", "description": "printf, fprintf, dprintf, vprintf, vfprintf, vdprintf – formatted output conversion"}
 {"id": 290833, "section": "3", "name": "malloc", "url": "/docs/linux/man/3-malloc/", "title": "malloc(3)", "description": "malloc, free, calloc, realloc, reallocarray – allocate and free dynamic memory"}
 {"id": 290834, "section": "1", "name": "grep", "url": "/docs/linux/man/1-grep/", "title": "grep(1)", "description": "grep, egrep, fgrep, rgrep – print lines that match patterns"}
 {"id": 290835, "section": "2", "name": "stat", "url": "/docs/linux/man/2-stat/", "title": "stat(2)", "description": "stat, fstat, lstat, fstatat – get file status"}
@@ -56854,3 +56854,4 @@
 {"id": 351764, "section": "3", "name": "std-codecvt-9", "url": "/docs/linux/man/3-std-codecvt-9/", "title": "std-codecvt-9(3)", "description": "std::wstring_convert<Codecvt,Elem,Wide_alloc,Byte_alloc>::converted – std::wstring_convert<Codecvt,Elem,Wide_alloc,Byte_alloc>::converted"}
 {"id": 351765, "section": "3", "name": "std-codecvt-10", "url": "/docs/linux/man/3-std-codecvt-10/", "title": "std-codecvt-10(3)", "description": "std::wstring_convert<Codecvt,Elem,Wide_alloc,Byte_alloc>::from_bytes – std::wstring_convert<Codecvt,Elem,Wide_alloc,Byte_alloc>::from_bytes"}
 {"id": 352040, "section": "7", "name": "salt", "url": "/docs/linux/man/7-salt/", "title": "salt(7)", "description": "salt – Salt Documentation"}
+{"id": 352041, "section": "2", "name": "close_range", "url": "/docs/linux/man/2-close_range/", "title": "close_range(2)", "description": "close_range – close all file descriptors in a given range"}
