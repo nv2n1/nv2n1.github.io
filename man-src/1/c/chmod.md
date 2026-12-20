@@ -1,5 +1,4 @@
 ---
-
 title: "chmod(1)"
 name: "chmod"
 section: "1"

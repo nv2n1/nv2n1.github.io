@@ -356,7 +356,7 @@
 {"id": 291257, "section": "1", "name": "alevtd", "url": "/docs/linux/man/1-alevtd/", "title": "alevtd(1)", "description": "alevtd – webserver for videotext pages"}
 {"id": 291258, "section": "1", "name": "alexandria", "url": "/docs/linux/man/1-alexandria/", "title": "alexandria(1)", "description": "alexandria – a book collection manager"}
 {"id": 291259, "section": "1", "name": "ali", "url": "/docs/linux/man/1-ali/", "title": "ali(1)", "description": "ali – list mail aliases"}
-{"id": 291260, "section": "1", "name": "alias", "url": "/docs/linux/man/1-alias/", "title": "alias(1)", "description": "bash, :, ., [, alias, bg, bind, break, builtin, caller, cd, command, compgen, complete, compopt, continue, declare, dirs, disown, echo, enable, eval, exec, exit, export, false, fc, fg, getopts, has..."}
+{"id": 291260, "section": "1", "name": "alias", "url": "/docs/linux/man/1-alias/", "title": "alias(1)", "description": "alias – define or display aliases"}
 {"id": 291261, "section": "1", "name": "alien", "url": "/docs/linux/man/1-alien/", "title": "alien(1)", "description": "alien – Convert or install an alien binary package"}
 {"id": 291262, "section": "1", "name": "align_image_stack", "url": "/docs/linux/man/1-align_image_stack/", "title": "align_image_stack(1)", "description": "align_image_stack – Align overlapping images for HDR or focus stack creation"}
 {"id": 291263, "section": "1", "name": "alink", "url": "/docs/linux/man/1-alink/", "title": "alink(1)", "description": "alink – link (reloacatable) object files created by AS"}
@@ -549,7 +549,7 @@
 {"id": 291501, "section": "1", "name": "artha", "url": "/docs/linux/man/1-artha/", "title": "artha(1)", "description": "Artha – An cross-platform thesaurus based on WordNet"}
 {"id": 291502, "section": "1", "name": "as", "url": "/docs/linux/man/1-as/", "title": "as(1)", "description": "AS – the portable GNU assembler."}
 {"id": 291503, "section": "1", "name": "as86", "url": "/docs/linux/man/1-as86/", "title": "as86(1)", "description": "as86 – Assembler for 8086..80386 processors"}
-{"id": 291504, "section": "1", "name": "asa", "url": "/docs/linux/man/1-asa/", "title": "asa(1)", "description": "asa – convert ASA (Fortran) carriage control charachters"}
+{"id": 291504, "section": "1", "name": "asa", "url": "/docs/linux/man/1-asa/", "title": "asa(1)", "description": "asa – interpret carriage-control characters"}
 {"id": 291505, "section": "1", "name": "ascii-xfr", "url": "/docs/linux/man/1-ascii-xfr/", "title": "ascii-xfr(1)", "description": "ascii-xfr – upload/download files using the ASCII protocol"}
 {"id": 291506, "section": "1", "name": "ascii", "url": "/docs/linux/man/1-ascii/", "title": "ascii(1)", "description": "ascii – report character aliases"}
 {"id": 291507, "section": "1", "name": "asciidoc", "url": "/docs/linux/man/1-asciidoc/", "title": "asciidoc(1)", "description": "asciidoc – converts an AsciiDoc text file to HTML or DocBook"}
@@ -568,7 +568,7 @@
 {"id": 291520, "section": "1", "name": "aspell", "url": "/docs/linux/man/1-aspell/", "title": "aspell(1)", "description": "aspell – interactive spell checker"}
 {"id": 291521, "section": "1", "name": "assogiate", "url": "/docs/linux/man/1-assogiate/", "title": "assogiate(1)", "description": "assoGiate – modify the detection and display of file types"}
 {"id": 291522, "section": "1", "name": "asy", "url": "/docs/linux/man/1-asy/", "title": "asy(1)", "description": "asy – Asymptote: a script-based vector graphics language"}
-{"id": 291523, "section": "1", "name": "at", "url": "/docs/linux/man/1-at/", "title": "at(1)", "description": "at, batch, atq, atrm – queue, examine or delete jobs for later execution"}
+{"id": 291523, "section": "1", "name": "at", "url": "/docs/linux/man/1-at/", "title": "at(1)", "description": "at, batch, atq, atrm – queue, examine, or delete jobs for later execution"}
 {"id": 291524, "section": "1", "name": "atasm", "url": "/docs/linux/man/1-atasm/", "title": "atasm(1)", "description": "atasm – assembler targeted for the 6502 CPU with Atari-specific features"}
 {"id": 291525, "section": "1", "name": "aterm", "url": "/docs/linux/man/1-aterm/", "title": "aterm(1)", "description": "aterm (Afterstep XVT) – a VT102 emulator for the X window system"}
 {"id": 291526, "section": "1", "name": "atktopbm", "url": "/docs/linux/man/1-atktopbm/", "title": "atktopbm(1)", "description": "atktopbm – convert Andrew Toolkit raster object to portable bitmap"}
@@ -791,7 +791,7 @@
 {"id": 291773, "section": "1", "name": "bf_copy", "url": "/docs/linux/man/1-bf_copy/", "title": "bf_copy(1)", "description": "bf_copy – shell script to copy a bogofilter working directory"}
 {"id": 291774, "section": "1", "name": "bf_tar", "url": "/docs/linux/man/1-bf_tar/", "title": "bf_tar(1)", "description": "bf_tar – shell script to write a tar file of a bogofilter directory to stdout"}
 {"id": 291798, "section": "1", "name": "bfuse", "url": "/docs/linux/man/1-bfuse/", "title": "bfuse(1)", "description": "bfuse – Create a FUSE filesystem out of BlackBerry databases."}
-{"id": 291799, "section": "1", "name": "bg", "url": "/docs/linux/man/1-bg/", "title": "bg(1)", "description": "bash, :, ., [, alias, bg, bind, break, builtin, caller, cd, command, compgen, complete, compopt, continue, declare, dirs, disown, echo, enable, eval, exec, exit, export, false, fc, fg, getopts, has..."}
+{"id": 291799, "section": "1", "name": "bg", "url": "/docs/linux/man/1-bg/", "title": "bg(1)", "description": "bg – run jobs in the background"}
 {"id": 291800, "section": "1", "name": "bg5latex", "url": "/docs/linux/man/1-bg5latex/", "title": "bg5latex(1)", "description": "bg5latex – Use LaTeX directly on a Big5 encoded .tex file bg5pdflatex – Use pdfLaTeX directly on a Big5 encoded .tex file bg5+latex – Use LaTeX directly on a Big5+ encoded .tex file bg5+pdflatex – ..."}
 {"id": 291801, "section": "1", "name": "bg5pdflatex", "url": "/docs/linux/man/1-bg5pdflatex/", "title": "bg5pdflatex(1)", "description": "bg5latex – Use LaTeX directly on a Big5 encoded .tex file bg5pdflatex – Use pdfLaTeX directly on a Big5 encoded .tex file bg5+latex – Use LaTeX directly on a Big5+ encoded .tex file bg5+pdflatex – ..."}
 {"id": 291802, "section": "1", "name": "bg5conv", "url": "/docs/linux/man/1-bg5conv/", "title": "bg5conv(1)", "description": "bg5conv – convert a TeX document in Big 5 encoding into `preprocessed' form."}
@@ -908,7 +908,7 @@
 {"id": 291915, "section": "1", "name": "bpython", "url": "/docs/linux/man/1-bpython/", "title": "bpython(1)", "description": "bpython – a fancy {curses, GTK+, urwid} interface to the Python interactive interpreter"}
 {"id": 291916, "section": "1", "name": "brancid", "url": "/docs/linux/man/1-brancid/", "title": "brancid(1)", "description": "rancid – Cisco configuration filter"}
 {"id": 291917, "section": "1", "name": "brasero", "url": "/docs/linux/man/1-brasero/", "title": "brasero(1)", "description": "brasero – Simple and easy to use CD/DVD burning application for the GNOME Desktop"}
-{"id": 291918, "section": "1", "name": "break", "url": "/docs/linux/man/1-break/", "title": "break(1)", "description": "bash, :, ., [, alias, bg, bind, break, builtin, caller, cd, command, compgen, complete, compopt, continue, declare, dirs, disown, echo, enable, eval, exec, exit, export, false, fc, fg, getopts, has..."}
+{"id": 291918, "section": "1", "name": "break", "url": "/docs/linux/man/1-break/", "title": "break(1)", "description": "break – exit from for, while, or until loop"}
 {"id": 291919, "section": "1", "name": "brecsum", "url": "/docs/linux/man/1-brecsum/", "title": "brecsum(1)", "description": "brecsum – Generate SHA1 sums of raw Blackberry database records."}
 {"id": 291920, "section": "1", "name": "brltty", "url": "/docs/linux/man/1-brltty/", "title": "brltty(1)", "description": "brltty – refreshable braille display driver for Linux/Unix"}
 {"id": 291921, "section": "1", "name": "bro-cut", "url": "/docs/linux/man/1-bro-cut/", "title": "bro-cut(1)", "description": "bro-cut – parse Bro logs"}
@@ -1025,7 +1025,7 @@
 {"id": 292032, "section": "1", "name": "bzexe", "url": "/docs/linux/man/1-bzexe/", "title": "bzexe(1)", "description": "bzexe – compress executable files in place"}
 {"id": 292033, "section": "1", "name": "bzfgrep", "url": "/docs/linux/man/1-bzfgrep/", "title": "bzfgrep(1)", "description": "bzgrep, bzfgrep, bzegrep – search possibly bzip2 compressed files for a regular expression"}
 {"id": 292034, "section": "1", "name": "bzgrep", "url": "/docs/linux/man/1-bzgrep/", "title": "bzgrep(1)", "description": "bzgrep, bzfgrep, bzegrep – search possibly bzip2 compressed files for a regular expression"}
-{"id": 292035, "section": "1", "name": "bzip2", "url": "/docs/linux/man/1-bzip2/", "title": "bzip2(1)", "description": "bzip2, bunzip2 – a block-sorting file compressor, v1.0.8 bzcat – decompresses files to stdout bzip2recover – recovers data from damaged bzip2 files"}
+{"id": 292035, "section": "1", "name": "bzip2", "url": "/docs/linux/man/1-bzip2/", "title": "bzip2(1)", "description": "bzip2, bunzip2 – a block-sorting file compressor, v1.0.8 bzcat – decompresses files to stdout bzip2recover - recovers data from damaged bzip2 files"}
 {"id": 292036, "section": "1", "name": "bzip2recover", "url": "/docs/linux/man/1-bzip2recover/", "title": "bzip2recover(1)", "description": "bzip2, bunzip2 – a block-sorting file compressor, v1.0.8 bzcat – decompresses files to stdout bzip2recover – recovers data from damaged bzip2 files"}
 {"id": 292037, "section": "1", "name": "bzless", "url": "/docs/linux/man/1-bzless/", "title": "bzless(1)", "description": "bzmore, bzless – file perusal filter for crt viewing of bzip2 compressed text"}
 {"id": 292038, "section": "1", "name": "bzmore", "url": "/docs/linux/man/1-bzmore/", "title": "bzmore(1)", "description": "bzmore, bzless – file perusal filter for crt viewing of bzip2 compressed text"}
@@ -1054,7 +1054,7 @@
 {"id": 292061, "section": "1", "name": "caja-file-management-properties", "url": "/docs/linux/man/1-caja-file-management-properties/", "title": "caja-file-management-properties(1)", "description": "Caja-file-management-properties – Caja File Management Preferences"}
 {"id": 292062, "section": "1", "name": "caja-sendto", "url": "/docs/linux/man/1-caja-sendto/", "title": "caja-sendto(1)", "description": "caja-sendto – convenience application to send a file via email or instant messenger"}
 {"id": 292063, "section": "1", "name": "caja", "url": "/docs/linux/man/1-caja/", "title": "caja(1)", "description": "Caja – The MATE File Manager"}
-{"id": 292064, "section": "1", "name": "cal", "url": "/docs/linux/man/1-cal/", "title": "cal(1)", "description": "cal ncal – displays a calendar and the date of Easter"}
+{"id": 292064, "section": "1", "name": "cal", "url": "/docs/linux/man/1-cal/", "title": "cal(1)", "description": "cal, ncal – displays a calendar and the date of Easter"}
 {"id": 292065, "section": "1", "name": "cal3d_converter", "url": "/docs/linux/man/1-cal3d_converter/", "title": "cal3d_converter(1)", "description": "cal3d_converter – convert cal3d files from / to binary and XML (version 0.11.0)"}
 {"id": 292066, "section": "1", "name": "calamaris", "url": "/docs/linux/man/1-calamaris/", "title": "calamaris(1)", "description": "calamaris – generate statistic out of log files from Proxy-Cache-Servers"}
 {"id": 292067, "section": "1", "name": "calc", "url": "/docs/linux/man/1-calc/", "title": "calc(1)", "description": "calc – arbitrary precision calculator"}
@@ -1160,7 +1160,7 @@
 {"id": 292167, "section": "1", "name": "cd-it8", "url": "/docs/linux/man/1-cd-it8/", "title": "cd-it8(1)", "description": "cd-it8 – Color Manager Testing Tool"}
 {"id": 292168, "section": "1", "name": "cd-paranoia", "url": "/docs/linux/man/1-cd-paranoia/", "title": "cd-paranoia(1)", "description": "cd-paranoia – 9.8 (Paranoia release III via libcdio) – an audio CD reading utility which includes extra data verification features"}
 {"id": 292169, "section": "1", "name": "cd-read", "url": "/docs/linux/man/1-cd-read/", "title": "cd-read(1)", "description": "cd-read – reads Information from a CD or CD-image"}
-{"id": 292170, "section": "1", "name": "cd", "url": "/docs/linux/man/1-cd/", "title": "cd(1)", "description": "bash, :, ., [, alias, bg, bind, break, builtin, caller, cd, command, compgen, complete, compopt, continue, declare, dirs, disown, echo, enable, eval, exec, exit, export, false, fc, fg, getopts, has..."}
+{"id": 292170, "section": "1", "name": "cd", "url": "/docs/linux/man/1-cd/", "title": "cd(1)", "description": "cd – change the working directory"}
 {"id": 292171, "section": "1", "name": "cdargs", "url": "/docs/linux/man/1-cdargs/", "title": "cdargs(1)", "description": "cdargs – bookmarks and browser for cd shell built-in"}
 {"id": 292172, "section": "1", "name": "cdb", "url": "/docs/linux/man/1-cdb/", "title": "cdb(1)", "description": "cdb – Constant DataBase manipulation tool"}
 {"id": 292173, "section": "1", "name": "cdda2ogg", "url": "/docs/linux/man/1-cdda2ogg/", "title": "cdda2ogg(1)", "description": "cdda2ogg — extract audio CD audio tracks and encode them"}
@@ -1253,7 +1253,7 @@
 {"id": 292260, "section": "1", "name": "chemtool", "url": "/docs/linux/man/1-chemtool/", "title": "chemtool(1)", "description": "chemtool – chemical structures editor"}
 {"id": 292261, "section": "1", "name": "cherryd", "url": "/docs/linux/man/1-cherryd/", "title": "cherryd(1)", "description": "cherryd – cherryd"}
 {"id": 292262, "section": "1", "name": "cherrytree", "url": "/docs/linux/man/1-cherrytree/", "title": "cherrytree(1)", "description": "cherrytree – a hierarchical note taking application"}
-{"id": 292263, "section": "1", "name": "chfn", "url": "/docs/linux/man/1-chfn/", "title": "chfn(1)", "description": "chfn – change real user name and information"}
+{"id": 292263, "section": "1", "name": "chfn", "url": "/docs/linux/man/1-chfn/", "title": "chfn(1)", "description": "chfn – change full user name and information"}
 {"id": 292264, "section": "1", "name": "chgrp", "url": "/docs/linux/man/1-chgrp/", "title": "chgrp(1)", "description": "chgrp – change group ownership"}
 {"id": 292265, "section": "1", "name": "chicken-bug", "url": "/docs/linux/man/1-chicken-bug/", "title": "chicken-bug(1)", "description": "chicken-bug – generates a bug report from user input"}
 {"id": 292266, "section": "1", "name": "chicken-install", "url": "/docs/linux/man/1-chicken-install/", "title": "chicken-install(1)", "description": "chicken-install – download and install extension libraries for CHICKEN Scheme"}
@@ -1268,7 +1268,7 @@
 {"id": 292275, "section": "1", "name": "chktrust", "url": "/docs/linux/man/1-chktrust/", "title": "chktrust(1)", "description": "chktrust – Check the trust of a PE executable."}
 {"id": 292276, "section": "1", "name": "chkweb", "url": "/docs/linux/man/1-chkweb/", "title": "chkweb(1)", "description": "chkweb – runs the LaTeX parts of a CWEB file through chktex"}
 {"id": 292277, "section": "1", "name": "chmoddic", "url": "/docs/linux/man/1-chmoddic/", "title": "chmoddic(1)", "description": ""}
-{"id": 292278, "section": "1", "name": "choom", "url": "/docs/linux/man/1-choom/", "title": "choom(1)", "description": "choom – display and adjust OOM-killer score."}
+{"id": 292278, "section": "1", "name": "choom", "url": "/docs/linux/man/1-choom/", "title": "choom(1)", "description": "choom – display or adjust OOM-killer score"}
 {"id": 292279, "section": "1", "name": "chromium-browser", "url": "/docs/linux/man/1-chromium-browser/", "title": "chromium-browser(1)", "description": "chromium-browser – the web browser from Google"}
 {"id": 292280, "section": "1", "name": "chronic", "url": "/docs/linux/man/1-chronic/", "title": "chronic(1)", "description": ""}
 {"id": 292281, "section": "1", "name": "chrony", "url": "/docs/linux/man/1-chrony/", "title": "chrony(1)", "description": "chrony – programs for keeping computer clocks accurate"}
@@ -1316,7 +1316,7 @@
 {"id": 292323, "section": "1", "name": "cjpeg", "url": "/docs/linux/man/1-cjpeg/", "title": "cjpeg(1)", "description": "cjpeg – compress an image file to a JPEG file"}
 {"id": 292324, "section": "1", "name": "ckbcomp", "url": "/docs/linux/man/1-ckbcomp/", "title": "ckbcomp(1)", "description": "ckbcomp – compile a XKB keyboard description to a keymap suitable for loadkeys or kbdcontrol"}
 {"id": 292325, "section": "1", "name": "ckeygen", "url": "/docs/linux/man/1-ckeygen/", "title": "ckeygen(1)", "description": "ckeygen – manipulate public/private keys"}
-{"id": 292326, "section": "1", "name": "cksum", "url": "/docs/linux/man/1-cksum/", "title": "cksum(1)", "description": "cksum – checksum and count the bytes in a file"}
+{"id": 292326, "section": "1", "name": "cksum", "url": "/docs/linux/man/1-cksum/", "title": "cksum(1)", "description": "cksum – compute and verify file checksums"}
 {"id": 292327, "section": "1", "name": "cl-dump", "url": "/docs/linux/man/1-cl-dump/", "title": "cl-dump(1)", "description": "cl-dump – Dump and decode Directory Server replication change log"}
 {"id": 292328, "section": "1", "name": "cl_status", "url": "/docs/linux/man/1-cl_status/", "title": "cl_status(1)", "description": "cl_status – Check Status of the High-Availability Linux (Linux-HA) Subsystem"}
 {"id": 292329, "section": "1", "name": "clambc", "url": "/docs/linux/man/1-clambc/", "title": "clambc(1)", "description": "clambc – Bytecode Analysis and Testing Tool"}
@@ -1439,7 +1439,7 @@
 {"id": 292446, "section": "1", "name": "combined_log_format_to_db", "url": "/docs/linux/man/1-combined_log_format_to_db/", "title": "combined_log_format_to_db(1)", "description": "combined_log_format_to_db – convert Apache Combined Log Format to Fsdb"}
 {"id": 292447, "section": "1", "name": "combinediff", "url": "/docs/linux/man/1-combinediff/", "title": "combinediff(1)", "description": "combinediff – create a cumulative unified patch from two incremental patches"}
 {"id": 292448, "section": "1", "name": "comm", "url": "/docs/linux/man/1-comm/", "title": "comm(1)", "description": "comm – compare two sorted files line by line"}
-{"id": 292449, "section": "1", "name": "command", "url": "/docs/linux/man/1-command/", "title": "command(1)", "description": "bash, :, ., [, alias, bg, bind, break, builtin, caller, cd, command, compgen, complete, compopt, continue, declare, dirs, disown, echo, enable, eval, exec, exit, export, false, fc, fg, getopts, has..."}
+{"id": 292449, "section": "1", "name": "command", "url": "/docs/linux/man/1-command/", "title": "command(1)", "description": "command – execute a simple command"}
 {"id": 292450, "section": "1", "name": "comp", "url": "/docs/linux/man/1-comp/", "title": "comp(1)", "description": "comp – compose a message"}
 {"id": 292451, "section": "1", "name": "compare-im6", "url": "/docs/linux/man/1-compare-im6/", "title": "compare-im6(1)", "description": "compare – mathematically and visually annotate the difference between an image and its reconstruction."}
 {"id": 292452, "section": "1", "name": "compare-im6-q16", "url": "/docs/linux/man/1-compare-im6-q16/", "title": "compare-im6-q16(1)", "description": "compare – mathematically and visually annotate the difference between an image and its reconstruction."}
@@ -1456,7 +1456,7 @@
 {"id": 292463, "section": "1", "name": "composite-im6-q16", "url": "/docs/linux/man/1-composite-im6-q16/", "title": "composite-im6-q16(1)", "description": "composite – overlaps one image over another."}
 {"id": 292464, "section": "1", "name": "composite", "url": "/docs/linux/man/1-composite/", "title": "composite(1)", "description": "composite – overlaps one image over another."}
 {"id": 292465, "section": "1", "name": "comprancid", "url": "/docs/linux/man/1-comprancid/", "title": "comprancid(1)", "description": "rancid – Cisco configuration filter"}
-{"id": 292466, "section": "1", "name": "compress", "url": "/docs/linux/man/1-compress/", "title": "compress(1)", "description": "compress, uncompress, zcat – compress and expand data"}
+{"id": 292466, "section": "1", "name": "compress", "url": "/docs/linux/man/1-compress/", "title": "compress(1)", "description": "compress, uncompress.real – compress and expand data"}
 {"id": 292467, "section": "1", "name": "comps2solv", "url": "/docs/linux/man/1-comps2solv/", "title": "comps2solv(1)", "description": "comps2solv – convert rpm-md comps.xml file into a solv file"}
 {"id": 292468, "section": "1", "name": "compton-trans", "url": "/docs/linux/man/1-compton-trans/", "title": "compton-trans(1)", "description": "compton-trans – an opacity setter tool"}
 {"id": 292469, "section": "1", "name": "compton", "url": "/docs/linux/man/1-compton/", "title": "compton(1)", "description": "compton – a compositor for X11"}
@@ -1536,7 +1536,7 @@
 {"id": 292543, "section": "1", "name": "containerd-config", "url": "/docs/linux/man/1-containerd-config/", "title": "containerd-config(1)", "description": "containerd-config – information on the containerd config"}
 {"id": 292544, "section": "1", "name": "containerd", "url": "/docs/linux/man/1-containerd/", "title": "containerd(1)", "description": "containerd"}
 {"id": 292545, "section": "1", "name": "context", "url": "/docs/linux/man/1-context/", "title": "context(1)", "description": "mtx-context – ConTeXt Process Management"}
-{"id": 292546, "section": "1", "name": "continue", "url": "/docs/linux/man/1-continue/", "title": "continue(1)", "description": "bash, :, ., [, alias, bg, bind, break, builtin, caller, cd, command, compgen, complete, compopt, continue, declare, dirs, disown, echo, enable, eval, exec, exit, export, false, fc, fg, getopts, has..."}
+{"id": 292546, "section": "1", "name": "continue", "url": "/docs/linux/man/1-continue/", "title": "continue(1)", "description": "continue – continue for, while, or until loop"}
 {"id": 292547, "section": "1", "name": "control_rancid", "url": "/docs/linux/man/1-control_rancid/", "title": "control_rancid(1)", "description": "control_rancid – run rancid for devices of a group"}
 {"id": 292548, "section": "1", "name": "convcal", "url": "/docs/linux/man/1-convcal/", "title": "convcal(1)", "description": "convcal – convert dates to different formats"}
 {"id": 292549, "section": "1", "name": "convcard", "url": "/docs/linux/man/1-convcard/", "title": "convcard(1)", "description": "convcard – converts a vCard version 2.1 in a vCard version 3.0 and vice versa"}

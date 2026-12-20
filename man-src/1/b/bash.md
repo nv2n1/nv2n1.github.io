@@ -1,5 +1,4 @@
 ---
-
 title: "bash(1)"
 name: "bash"
 section: "1"
@@ -1866,7 +1865,7 @@ complete -D -F _completion_loader
 </dl>
 <dl> 
 <dt><b>complete</b> [<b>-abcdefgjksuv</b>] [<b>-o</b> <i>comp-option</i>] [<b>-DEI</b>] [<b>-A</b> <i>action</i>]</dt> 
-<dd> <br/> [<b>-G</b> <i>globpat</i>] [<b>-W</b> <i>wordlist</i>] [<b>-F</b> <i>function</i>] [<b>-C</b> <i>command</i>] <br/> [<b>-X</b> <i>filterpat</i>] [<b>-P</b> <i>prefix</i>] [<b>-S</b> <i>suffix</i>] <i>name</i> [<i>name</i> ...]</dd> 
+<dd>[<b>-G</b> <i>globpat</i>] [<b>-W</b> <i>wordlist</i>] [<b>-F</b> <i>function</i>] [<b>-C</b> <i>command</i>] <br/> [<b>-X</b> <i>filterpat</i>] [<b>-P</b> <i>prefix</i>] [<b>-S</b> <i>suffix</i>] <i>name</i> [<i>name</i> ...]</dd> 
 <dt><b>complete</b> <b>-pr</b> [<b>-DEI</b>] [<i>name</i> ...]</dt> 
 <dd>Specify how arguments to each <i>name</i> should be completed.</dd>
 </dl>

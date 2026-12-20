@@ -386,6 +386,8 @@ def render(sec, name, known, mode="update"):
     body = re.sub(r"<dt>\s*</dt>", "", body)  # empty dt: dd attaches to prior dt
     # trailing line break before a block closer is redundant
     body = re.sub(r"[ \t]*<br\s*/?>[ \t]*(</(?:dd|dt|p|li)>)", r"\1", body)
+    # POSIX pages open definition items with a stray <br/>
+    body = re.sub(r"(<dd>)\s*<br\s*/?>\s*", r"\1", body)
     body = re.sub(r"\n{3,}", "\n\n", body).strip()
     # en dash in the leading NAME line, like the existing pages; drop a
     # dangling list comma before the dash (upstream typos)
@@ -418,11 +420,17 @@ def render(sec, name, known, mode="update"):
                       "src": src, "description": desc}
 
 def fix_name_dash(body):
-    """mdoc .Nd renders an em dash; the leading NAME line uses the site's
-    en dash. Call after decode_numeric_entities()."""
+    """mdoc .Nd and POSIX NAME lines render an em dash; the site's NAME line
+    uses an en dash. Handles both a body-leading paragraph (man pages) and
+    the paragraph after <h2>NAME</h2> (POSIX pages start with PROLOG).
+    Call after decode_numeric_entities()."""
     first_p = re.match(r"^<p>.*?</p>", body, re.S)
     if first_p and "\u2014" in first_p.group(0):
         return body.replace("\u2014", "\u2013", 1)
+    name_p = re.search(r"<h2>\s*NAME\s*</h2>\s*<p>.*?</p>", body, re.S | re.I)
+    if name_p and "\u2014" in name_p.group(0):
+        fixed = name_p.group(0).replace("\u2014", "\u2013", 1)
+        return body.replace(name_p.group(0), fixed, 1)
     return body
 
 def write_page(outdir, fm, body):
