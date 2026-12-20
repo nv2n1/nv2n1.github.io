@@ -16,7 +16,7 @@ Reference for the Google AdSense setup across `www.systutorials.com` (`ca-pub-59
 | `8448452066` | `bb-code-editor-2` | `rectangle` | Lazy | Below *Basic Grammar* on `/tools/bbeditor/` |
 | `7135370395` | `hub-bottom-1` | `horizontal` | Lazy | Bottom of `/docs/linux/man/`, Academy/Path/Hub pages, and Category pages (`>= 10` posts) |
 
-All units use `data-full-width-responsive="true"` via `layouts/partials/ad.html` (except the manual blocks in `content/tools/bbeditor.md` which match the same markup). Auto Ads in the AdSense console is configured for **link intent only** (no in-page banner Auto Ads).
+All horizontal/hub units use `data-full-width-responsive="true"` via `layouts/partials/ad.html` (and the manual blocks in `content/tools/bbeditor.md`), while in-content rectangle units (`ad-in-content`) set `data-full-width-responsive="false"` to stay within the content column width on mobile. Auto Ads in the AdSense console is configured for **link intent only** (no in-page banner Auto Ads).
 
 ---
 
@@ -77,13 +77,13 @@ Length tags are generated at CI build time (`.github/workflows/pages.yml`) into 
 - **Utility page gating:** `layouts/partials/ad-recovery.html` and `layouts/partials/ad-init.html` skip `404`, `search`, and `redirect` layouts.
 - **Lazy loading (`layouts/partials/ad-init.html`):**
   - Eager units (`slotTop`, `bb-code-editor-1`) push immediately.
-  - Units with `.ad-lazy` (`slotMid`, `slotBottom`, `man-compact-bottom`, `bb-code-editor-2`, `hub-bottom-1`) push via `IntersectionObserver` with `rootMargin: '250px 0px'`.
+  - Units with `.ad-lazy` (`slotMid`, `slotBottom`, `man-compact-bottom`, `bb-code-editor-2`, `hub-bottom-1`) push via `IntersectionObserver` with `rootMargin: '800px 0px'`, flushing any earlier unpushed lazy units in DOM order so `adsbygoogle.push({})` always matches the observed slot.
 - **Unfilled / blocked collapse:**
-  - `MutationObserver` watches `data-ad-status` on each `<ins.adsbygoogle>` and adds `.ad-empty` immediately when `data-ad-status="unfilled"`.
-  - A `3000ms` fallback timer adds `.ad-empty` if `adsbygoogle.js` is blocked or fails to insert an iframe.
+  - `MutationObserver` watches `data-ad-status` on each `<ins.adsbygoogle>`, adding `.ad-empty` immediately when `data-ad-status="unfilled"` and removing `.ad-empty` if a late-arriving ad later transitions to `data-ad-status="filled"`.
+  - A `5000ms` fallback timer adds `.ad-empty` if `adsbygoogle.js` is blocked or fails to insert an iframe (while keeping `MutationObserver` active for late fills).
 - **CSS reservations (`static/css/site.css`):**
   - `.ad-slot`: `min-height: 100px` mobile / `90px` desktop (`max-width: 728px`), `margin: 2rem auto`, `text-align: center`.
-  - `.ad-slot.ad-in-content`: `min-height: 250px`.
+  - `.ad-slot.ad-in-content`: `min-height: 300px` (280px rectangle + ~20px label).
   - `.ad-slot.ad-empty`: `min-height: 0; margin: 0`.
   - `.ad-slot:not(.ad-empty)::before`: renders a muted `"Advertisement"` micro-label.
 

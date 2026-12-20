@@ -2,11 +2,12 @@
   One AdSense display unit.
 
   Context: dict with
-    slot  (string, required) AdSense ad unit id
-    class (string, optional) wrapper class, default "ad-slot"
-    format (string, optional) data-ad-format, default "auto"
-    lazy  (bool, optional)   load only when near the viewport (ad-init.html)
-    label (string, optional) HTML comment label
+    slot      (string, required) AdSense ad unit id
+    class     (string, optional) wrapper class, default "ad-slot"
+    format    (string, optional) data-ad-format, default "auto"
+    fullWidth (string, optional) data-full-width-responsive, default "true"
+    lazy      (bool, optional)   load only when near the viewport (ad-init.html)
+    label     (string, optional) HTML comment label
 */}}
 <div class="{{ .class | default "ad-slot" }}">
   <!-- {{ .label | default .slot }} -->
@@ -15,5 +16,5 @@
        data-ad-client="ca-pub-5988258742963952"
        data-ad-slot="{{ .slot }}"
        data-ad-format="{{ .format | default "auto" }}"
-       data-full-width-responsive="true"></ins>
+       data-full-width-responsive="{{ .fullWidth | default "true" }}"></ins>
 </div>

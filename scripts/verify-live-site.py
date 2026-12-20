@@ -101,7 +101,7 @@ class GuardrailRunner:
             return "nav, CSS, icon, JSON-LD, 0 ads"
 
         def test_css():
-            css = self.get("/css/site.css?v=2")
+            css = self.get("/css/site.css?v=3")
             assert ".chroma" in css and "prefers-color-scheme:dark" in css.replace(" ", "") or "prefers-color-scheme: dark" in css, "missing chroma or dark mode"
             assert "Advertisement" in css, "missing Advertisement label style"
             return f"{len(css)} bytes"
@@ -196,7 +196,7 @@ class GuardrailRunner:
             ads = extract_ads(ecrypt)
             assert len(ads) == 3, f"setting-up-ecryptfs-in-linux expected 3 ads, got {ads}"
             assert all(fmt == "rectangle" for _, fmt in ads), f"expected all rectangle on long post, got {ads}"
-            assert "MutationObserver" in ecrypt and "250px 0px" in ecrypt, "missing updated ad-init"
+            assert "MutationObserver" in ecrypt and "800px 0px" in ecrypt, "missing updated ad-init"
 
             cmp_html = self.get("/claude-code-vs-opencode-vs-claude-desktop-vs-google-antigravity/")
             cmp_ads = extract_ads(cmp_html)
