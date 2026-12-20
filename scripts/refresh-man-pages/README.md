@@ -65,7 +65,71 @@ Two Ubuntu 26.10 quirks to know about:
 Any package installed before the `excludes` fix is missing its man
 pages; reinstall it with `apt-get install --reinstall <pkg>`.
 
-## Running a batch
+## Bulk regeneration tool (`refresh_all.py`)
+
+`refresh_all.py` automates the full pipeline in Python (container setup,
+source discovery, chunked parallel `mandoc` conversion, HTML/front-matter
+validation, quarantine of failing pages, atomic `man-src/` and
+`manifest.jsonl` updates, and checkpoint/resume) and prints a compact
+summary so AI agents (`opencode`, `agy`, etc.) spend credits only on real
+converter edge cases.
+
+### 1. One-time container setup
+
+```bash
+python3 scripts/refresh-man-pages/refresh_all.py setup-container
+# Optional: install additional Ubuntu packages whose man pages you want:
+python3 scripts/refresh-man-pages/refresh_all.py setup-container \
+  --extra-packages openssh-client openssh-server curl git openssl
+```
+
+### 2. Discover refreshable pages
+
+```bash
+python3 scripts/refresh-man-pages/refresh_all.py discover
+```
+
+### 3. Run bulk regeneration (resumable, parallel, validated)
+
+```bash
+# Dry run first (writes nothing to man-src/ or manifest.jsonl)
+python3 scripts/refresh-man-pages/refresh_all.py run --sections 1 --dry-run
+
+# Refresh all installed pages across all sections in 500-page chunks
+python3 scripts/refresh-man-pages/refresh_all.py run \
+  --sections 1,2,3,4,5,6,7,8 \
+  --chunk-size 500 --workers 8 \
+  --state-file /tmp/man-refresh.state --resume
+```
+
+- Valid pages are written to `man-src/` and `manifest.jsonl` is updated
+  atomically (only changed descriptions; legacy lines stay byte-for-byte
+  untouched).
+- Any page that fails `validate.py` is **quarantined** (not written to
+  `man-src/`) and logged to `/tmp/man-refresh-work/failures.jsonl` and
+  `/tmp/man-refresh-work/failures.batch`.
+- After fixing a converter edge case in `convert.py`, re-run only the
+  failed pages:
+
+  ```bash
+  python3 scripts/refresh-man-pages/refresh_all.py run \
+    --batch-file /tmp/man-refresh-work/failures.batch
+  ```
+
+- Pass `--local` if running directly inside Linux / the container without
+  Docker, `--add-new` to also add installed pages not yet in
+  `manifest.jsonl`, or `--json` for machine-readable stdout.
+
+### Low-token agent runbook (opencode / agy)
+
+To regenerate pages with minimal AI token usage, give the agent this loop:
+
+1. Run `refresh_all.py run --sections <...> --chunk-size 500 --workers 8 --state-file /tmp/man-refresh.state --resume --json` (or `--limit 500` per PR).
+2. Read the compact JSON summary. Only open `failures.jsonl` if `validation_failed > 0`.
+3. If there are failures, fix the root cause in `convert.py`, add a unit test in `test_convert.py`, and retry with `--batch-file /tmp/man-refresh-work/failures.batch`.
+4. Verify with `python3 scripts/fix-man-headings.py man-src/` (0 fixes) and `hugo --quiet -d /tmp/hugo-test-build`, then open a PR.
+
+## Manual single-batch workflow (`convert.py`)
 
 ```bash
 cat > batch.txt <<'EOF'
@@ -75,15 +139,13 @@ cat > batch.txt <<'EOF'
 EOF
 docker cp man-src/manifest.jsonl ubuntu-man:/work/
 docker exec -w /work ubuntu-man python3 convert.py batch.txt out \
-  manifest.jsonl
+  manifest.jsonl --workers 8
 ```
 
-Copy files from `out/<section>/<letter>/<name>.md` into `man-src/`,
-keep each existing page's front matter fields (only the description
-should change), append new pages to `manifest.jsonl` (next free `id`),
-and verify with:
+Validate rendered files directly with:
 
 ```bash
+python3 scripts/refresh-man-pages/validate.py out/
 python3 scripts/fix-man-headings.py man-src/   # must report 0 fixes
 hugo --quiet -d /tmp/hugo-test-build
 ```

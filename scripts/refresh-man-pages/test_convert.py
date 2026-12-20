@@ -5,6 +5,7 @@ Run: python3 scripts/refresh-man-pages/test_convert.py
 """
 import importlib.util
 import os
+import tempfile
 import unittest
 
 spec = importlib.util.spec_from_file_location(
@@ -133,6 +134,36 @@ class SynopsisToPre(unittest.TestCase):
         x = '<h2>SYNOPSIS</h2><p><b>prog</b> [options]...</p><h2>DESC</h2><p>d</p>'
         out = convert.synopsis_to_pre(x)
         self.assertIn("<pre><code>prog [options]...</code></pre>", out)
+
+class FindSource(unittest.TestCase):
+    def _setup_man(self, tmp, sec, files):
+        d = os.path.join(tmp, f"man{sec}")
+        os.makedirs(d, exist_ok=True)
+        for name in files:
+            open(os.path.join(d, name), "w").close()
+
+    def test_missing_page_does_not_match_prefix_sibling(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self._setup_man(tmp, "1", ["ssh-add.1.gz", "catchsegv.1.gz"])
+            old = convert.MAN_ROOT
+            convert.MAN_ROOT = tmp
+            try:
+                self.assertEqual(convert.find_source("1", "ssh"), (None, "1"))
+                self.assertEqual(convert.find_source("1", "cat"), (None, "1"))
+            finally:
+                convert.MAN_ROOT = old
+
+    def test_resolves_ws_implementation_suffix(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self._setup_man(tmp, "8", ["sudo.ws.8.gz"])
+            old = convert.MAN_ROOT
+            convert.MAN_ROOT = tmp
+            try:
+                path, sec = convert.find_source("8", "sudo")
+                self.assertEqual(sec, "8")
+                self.assertTrue(path.endswith("/man8/sudo.ws.8.gz"))
+            finally:
+                convert.MAN_ROOT = old
 
 if __name__ == "__main__":
     unittest.main()

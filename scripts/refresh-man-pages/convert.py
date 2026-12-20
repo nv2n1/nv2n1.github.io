@@ -11,6 +11,8 @@ site's markup (h2 headings, dl/dt/dd, pre/code synopses, internal links
 to /docs/linux/man/<sec>-<name>/), and emit Hugo markdown. Reports one
 JSON line per page to <outdir>/report.jsonl.
 """
+import argparse
+from concurrent.futures import ThreadPoolExecutor
 import glob
 import gzip
 import html as htmllib
@@ -70,7 +72,7 @@ def find_source(sec, name):
     for c in candidates:
         if os.path.isfile(c):
             return c, sec
-    hits = sorted(glob.glob(f"{MAN_ROOT}/man{sec}/{name}*.gz"))
+    hits = sorted(glob.glob(f"{MAN_ROOT}/man{sec}/{name}.{sec}*.gz"))
     if hits:
         plain = [h for h in hits
                  if re.match(rf"{re.escape(name)}\.{sec}\.gz$", os.path.basename(h))]
@@ -414,30 +416,61 @@ def write_page(outdir, fm, body):
     return p
 
 def main():
-    batch_file, outdir, manifest = sys.argv[1], sys.argv[2], sys.argv[3]
-    known = load_known_pages(manifest)
-    os.makedirs(outdir, exist_ok=True)
-    rep = open(os.path.join(outdir, "report.jsonl"), "w", encoding="utf-8")
-    n_ok = 0
-    with open(batch_file, encoding="utf-8") as f:
+    ap = argparse.ArgumentParser(
+        description="Convert Ubuntu man pages into systutorials.com man-src format.")
+    ap.add_argument("batch_file", help="File of '<section>:<name> [add]' lines")
+    ap.add_argument("outdir", help="Output directory for rendered markdown and report.jsonl")
+    ap.add_argument("manifest", help="Path to man-src/manifest.jsonl")
+    ap.add_argument("--workers", type=int, default=1,
+                    help="Parallel mandoc worker threads (default: 1)")
+    ap.add_argument("--quiet", action="store_true",
+                    help="Suppress per-page progress lines")
+    args = ap.parse_args()
+
+    known = load_known_pages(args.manifest)
+    os.makedirs(args.outdir, exist_ok=True)
+
+    tasks = []
+    with open(args.batch_file, encoding="utf-8") as f:
         for line in f:
             line = line.strip()
             if not line or line.startswith("#"):
                 continue
             spec, mode = (line.split() + ["update"])[:2]
             sec, name = spec.split(":", 1)
-            r = render(sec, name, known, mode)
-            if r[0] is None:
-                rep.write(json.dumps(r[1]) + "\n")
-                continue
-            fm, body, report = r
-            path = write_page(outdir, fm, body)
-            report["path"] = path
-            rep.write(json.dumps(report) + "\n")
-            n_ok += 1
-            print(f"{report['status']:8s} {report['spec']:12s} <- {report['src']}")
-    rep.close()
-    print(f"converted {n_ok} pages -> {outdir}")
+            tasks.append((sec, name, mode))
+
+    def process(item):
+        sec, name, mode = item
+        r = render(sec, name, known, mode)
+        if r[0] is None:
+            return r[1], False
+        fm, body, report = r
+        path = write_page(args.outdir, fm, body)
+        report["path"] = path
+        return report, True
+
+    workers = max(1, args.workers)
+    n_ok = 0
+    with open(os.path.join(args.outdir, "report.jsonl"), "w", encoding="utf-8") as rep:
+        if workers == 1:
+            results = (process(t) for t in tasks)
+            for report, ok in results:
+                rep.write(json.dumps(report, ensure_ascii=False) + "\n")
+                if ok:
+                    n_ok += 1
+                    if not args.quiet:
+                        print(f"{report['status']:8s} {report['spec']:12s} <- {report['src']}")
+        else:
+            with ThreadPoolExecutor(max_workers=workers) as ex:
+                for report, ok in ex.map(process, tasks):
+                    rep.write(json.dumps(report, ensure_ascii=False) + "\n")
+                    if ok:
+                        n_ok += 1
+                        if not args.quiet:
+                            print(f"{report['status']:8s} {report['spec']:12s} <- {report['src']}")
+    if not args.quiet:
+        print(f"converted {n_ok} pages -> {args.outdir}")
 
 if __name__ == "__main__":
     main()
