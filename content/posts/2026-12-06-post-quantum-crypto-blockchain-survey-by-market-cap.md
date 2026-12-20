@@ -70,6 +70,7 @@ One caveat the table cannot show: in every case where user accounts are PQ-prote
 | 79 | Polygon | $0.65B | 4. Testing | ML-DSA-65, SLH-DSA | Devnet since Dec 3; mainnet hard fork next |
 | 87 | Starknet | $0.55B | 3. Opt-in live | STARK proofs, Falcon-512 | End-to-end PQ target 2027; settles via classical Ethereum |
 | 92 | Injective | $0.52B | 6. Roadmap | NIST lattice | In development, no dates |
+| 107 | Filecoin | $0.33B | 6. Roadmap | ML-DSA-65 + leanSPHINCS/leanXMSS under evaluation | PQ accounts and hybrid block signatures targeted early 2027 ([plan](https://filecoin.io/blog/filecoins-plan-for-quantum-safety), [FIP #1333](https://github.com/filecoin-project/FIPs/discussions/1333)) |
 | 116 | Aptos | $0.30B | 5. Approved, awaiting activation | SLH-DSA-SHA2-128s (AIP-137) | Governance activation pending |
 | 184 | IOTA | $131M | 6. Roadmap | Classical today; PQ migration planned | See note below |
 | 186 | QRL | $130M | 1. PQ-native | XMSS ([ML-DSA-87 in QRL 2.0](/qrl-quantum-resistant-ledger-deep-research/)) | Zond smart-contract chain on testnet, mainnet gated on audits |
@@ -83,6 +84,8 @@ One caveat the table cannot show: in every case where user accounts are PQ-prote
 **Zcash note**: the WOTS proposal covers transparent payments only. Shielded pools (Sapling, Orchard) never expose public keys on-chain, so their quantum exposure profile is fundamentally different from transparent UTXOs. Proving-system assumptions are a separate, non-Shor question.
 
 **IOTA note**: the only major chain that has *walked away* from hash-based signatures. It launched with WOTS+ in 2017, then removed them in the Chrysalis upgrade for usability and key-reuse reasons. Its current migration planning is worth watching precisely because it has already lived the tradeoff the rest of the industry is about to face: PQ signatures are big, stateful, and awkward.
+
+**Filecoin note**: exposure goes beyond user accounts. Storage proofs (PoRep/PoSt) rely on Groth16 SNARKs over BLS12-381, and block signatures and the drand beacon use BLS. The plan replaces these with hash-based proofs and leader election for new sectors in late 2027. Node key exchange in Lotus and Forest is already hybrid X25519 + ML-KEM-768.
 
 ## What the sorting shows
 
