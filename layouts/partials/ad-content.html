@@ -188,25 +188,27 @@
 {{ if or (eq .length "short") (eq .length "compact") (eq $cut1 "") }}
   {{ $c }}
   {{ if eq .length "compact" }}
-    {{ partial "ad.html" (dict "slot" (.slotCompact | default .slotBottom) "class" "ad-slot ad-in-content" "format" .format "lazy" true "label" "man-compact-bottom") }}
+    {{ partial "ad.html" (dict "slot" (.slotCompact | default .slotBottom) "class" "ad-slot ad-in-content" "format" .format "fullWidth" "false" "lazy" true "label" "man-compact-bottom") }}
   {{ else if ne .length "short" }}
-    {{ partial "ad.html" (dict "slot" .slotBottom "class" "ad-slot ad-in-content" "format" .format "lazy" true "label" "after-the-content-1") }}
+    {{ partial "ad.html" (dict "slot" .slotBottom "class" "ad-slot ad-in-content" "format" .format "fullWidth" "false" "lazy" true "label" "after-the-content-1") }}
   {{ end }}
 {{ else }}
   {{ $head | safeHTML }}
   {{ $topFormat := "horizontal" }}
   {{ $topClass := "ad-slot" }}
+  {{ $topFullWidth := "true" }}
   {{ if eq .length "long" }}
     {{ $topFormat = .format }}
     {{ $topClass = "ad-slot ad-in-content" }}
+    {{ $topFullWidth = "false" }}
   {{ end }}
-  {{ partial "ad.html" (dict "slot" .slotTop "class" $topClass "format" $topFormat "label" "above-the-fold-1") }}
+  {{ partial "ad.html" (dict "slot" .slotTop "class" $topClass "format" $topFormat "fullWidth" $topFullWidth "label" "above-the-fold-1") }}
   {{ $middle | safeHTML }}
   {{ if and (not $skipMid) .slotMid }}
-    {{ partial "ad.html" (dict "slot" .slotMid "class" "ad-slot ad-in-content" "format" .format "lazy" true "label" "in-the-content-1") }}
+    {{ partial "ad.html" (dict "slot" .slotMid "class" "ad-slot ad-in-content" "format" .format "fullWidth" "false" "lazy" true "label" "in-the-content-1") }}
   {{ end }}
   {{ if ne $tail "" }}{{ $tail | safeHTML }}{{ end }}
   {{ if not $skipBottom }}
-    {{ partial "ad.html" (dict "slot" .slotBottom "class" "ad-slot ad-in-content" "format" .format "lazy" true "label" "after-the-content-1") }}
+    {{ partial "ad.html" (dict "slot" .slotBottom "class" "ad-slot ad-in-content" "format" .format "fullWidth" "false" "lazy" true "label" "after-the-content-1") }}
   {{ end }}
 {{ end }}

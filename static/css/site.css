@@ -330,9 +330,9 @@ nav.crumbs, .crumbs {
   letter-spacing: 0.05em;
 }
 
-/* in-content units use rectangle formats, 250 to 280px tall */
+/* in-content units use rectangle formats, up to 280px tall (+ ~20px label) */
 .ad-slot.ad-in-content {
-  min-height: 250px;
+  min-height: 300px;
 }
 
 /* blocked script or no fill: leave no hole */

@@ -15,13 +15,15 @@
   var collapseIfUnfilled = function (ins) {
     var slot = ins.closest('.ad-slot');
     if (!slot) { return; }
+    var initSt = ins.getAttribute('data-ad-status');
+    if (initSt === 'unfilled') { slot.classList.add('ad-empty'); return; }
+    if (initSt === 'filled') { slot.classList.remove('ad-empty'); return; }
     var mo = null;
     var timer = setTimeout(function () {
-      if (mo) { mo.disconnect(); }
       if (ins.getAttribute('data-ad-status') === 'unfilled' || !ins.querySelector('iframe')) {
         slot.classList.add('ad-empty');
       }
-    }, 3000);
+    }, 5000);
     if ('MutationObserver' in window) {
       mo = new MutationObserver(function () {
         var st = ins.getAttribute('data-ad-status');
@@ -32,6 +34,7 @@
         } else if (st === 'filled') {
           clearTimeout(timer);
           mo.disconnect();
+          slot.classList.remove('ad-empty');
         }
       });
       mo.observe(ins, { attributes: true, attributeFilter: ['data-ad-status'] });
@@ -43,21 +46,27 @@
     if (!window.adsbygoogle || Array.isArray(window.adsbygoogle)) {
       document.querySelectorAll('.ad-slot').forEach(function (el) { el.classList.add('ad-empty'); });
     }
-  }, 3000);
+  }, 5000);
   if (!lazy.length) { return; }
   if (!('IntersectionObserver' in window)) {
     lazy.forEach(function (ins) { push(); collapseIfUnfilled(ins); });
     return;
   }
+  var lazyQueue = Array.prototype.slice.call(lazy);
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
       if (!entry.isIntersecting) { return; }
-      io.unobserve(entry.target);
-      push();
-      collapseIfUnfilled(entry.target);
+      var idx = lazyQueue.indexOf(entry.target);
+      if (idx === -1) { return; }
+      var batch = lazyQueue.splice(0, idx + 1);
+      batch.forEach(function (el) {
+        io.unobserve(el);
+        push();
+        collapseIfUnfilled(el);
+      });
     });
-  }, { rootMargin: '250px 0px' });
-  lazy.forEach(function (el) { io.observe(el); });
+  }, { rootMargin: '800px 0px' });
+  lazyQueue.forEach(function (el) { io.observe(el); });
 })();
 </script>
 {{- end -}}
