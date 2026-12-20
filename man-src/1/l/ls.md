@@ -8,7 +8,7 @@ url: "/docs/linux/man/1-ls/"
 description: "ls – list directory contents"
 ---
 
-<p>ls &#8211; list directory contents</p> <h2>SYNOPSIS</h2>
+<p>ls – list directory contents</p> <h2>SYNOPSIS</h2>
 <pre><code>ls [OPTION]... [FILE]...</code></pre><h2>DESCRIPTION</h2>
 <p>List information about the FILEs (the current directory by default). Sort entries alphabetically if none of <b>-cftuvSUX</b> nor <b>--sort</b> is specified.</p>
 <p>Mandatory arguments to long options are mandatory for short options too.</p>
@@ -24,4 +24,4 @@ description: "ls – list directory contents"
 <p>Report bugs to: bug-coreutils@gnu.org <br/> GNU coreutils home page: &lt;https://www.gnu.org/software/coreutils/&gt; <br/> General help using GNU software: &lt;https://www.gnu.org/gethelp/&gt; <br/> Report any translation bugs to &lt;https://translationproject.org/team/&gt;</p> <h2>SEE ALSO</h2>
 <p><b><a href="/docs/linux/man/1-dircolors/">dircolors</a></b>(1)</p>
 <p>Full documentation &lt;https://www.gnu.org/software/coreutils/ls&gt; <br/> or available locally via: info '(coreutils) ls invocation'</p>
-<p>Copyright &#169; 2026 Free Software Foundation, Inc. <br/> License GPLv3+: GNU GPL version 3 or later &lt;https://gnu.org/licenses/gpl.html&gt;. <br/> This is free software: you are free to change and redistribute it. <br/> There is NO WARRANTY, to the extent permitted by law.</p>
+<p>Copyright © 2026 Free Software Foundation, Inc. <br/> License GPLv3+: GNU GPL version 3 or later &lt;https://gnu.org/licenses/gpl.html&gt;. <br/> This is free software: you are free to change and redistribute it. <br/> There is NO WARRANTY, to the extent permitted by law.</p>

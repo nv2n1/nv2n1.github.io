@@ -8,13 +8,13 @@ url: "/docs/linux/man/1-systemctl/"
 description: "systemctl – Control the systemd system and service manager"
 ---
 
-<p>systemctl &#8211; Control the systemd system and service manager</p> <h2>SYNOPSIS</h2>
+<p>systemctl – Control the systemd system and service manager</p> <h2>SYNOPSIS</h2>
 <pre><code>systemctl [OPTIONS...] COMMAND [UNIT...]</code></pre><h2>DESCRIPTION</h2>
 <p><b>systemctl</b> may be used to introspect and control the state of the &quot;systemd&quot; system and service manager. Please refer to <b><a href="/docs/linux/man/1-systemd/">systemd</a></b>(1) for an introduction into the basic concepts and functionality this tool manages.</p> <h2>COMMANDS</h2>
 <p>The following commands are understood:</p> <h3>Unit Commands (Introspection and Modification)</h3>
 <p><b>list-units</b> [<i>PATTERN</i>...]</p>
 <p>List units that <b>systemd</b> currently has in memory. This includes units that are either referenced directly or through a dependency, units that are pinned by applications programmatically, or units that were active in the past and have failed. By default, only units which are active, have pending jobs, or have failed are shown; this can be changed with option <b>--all</b>. If one or more <i>PATTERN</i>s are specified, only units matching one of them are shown. The units that are shown are additionally filtered by <b>--type=</b> and <b>--state=</b> if those options are specified.
-<p>Note that this command does not show unit templates, but only instances of unit templates. Units templates that are not instantiated are not runnable, and will thus never show up in the output of this command. Specifically this means that foo@.service will never be shown in this list &#8212; unless instantiated, e.g. as foo@bar.service. Use <b>list-unit-files</b> (see below) for listing installed unit template files.</p>
+<p>Note that this command does not show unit templates, but only instances of unit templates. Units templates that are not instantiated are not runnable, and will thus never show up in the output of this command. Specifically this means that foo@.service will never be shown in this list — unless instantiated, e.g. as foo@bar.service. Use <b>list-unit-files</b> (see below) for listing installed unit template files.</p>
 <p>Produces output similar to</p>
 
 <p>
@@ -31,7 +31,7 @@ description: "systemctl – Control the systemd system and service manager"
   systemd-journald.service     loaded active running Journal Service
 <br/>
   systemd-logind.service       loaded active running Login Service
-&#9679; user@1000.service            loaded failed failed  User Manager for UID 1000
+● user@1000.service            loaded failed failed  User Manager for UID 1000
 <br/>
   ...
 <br/>
@@ -44,7 +44,7 @@ To show all installed unit files use 'systemctl list-unit-files'.</pre>
 </p>
 <p>The header and the last unit of a given type are underlined if the terminal supports that. A colored dot is shown next to services which were masked, not found, or otherwise failed.</p>
 <p>The LOAD column shows the load state, one of <b>loaded</b>, <b>not-found</b>, <b>bad-setting</b>, <b>error</b>, <b>masked</b>. The ACTIVE columns shows the general unit state, one of the following:</p>
-<p><b>Table&#160;1.&#160;Unit ACTIVE states</b></p>
+<p><b>Table 1. Unit ACTIVE states</b></p>
 <table border="1" style="border-style: solid;"> <tr> <td><b>State</b></td> <td><b>Description</b></td> </tr> <tr> <td><i>active</i></td> <td>Started, bound, plugged in, ..., depending on the unit type.</td> </tr> <tr> <td><i>inactive</i></td> <td>Stopped, unbound, unplugged, ..., depending on the unit type.</td> </tr> <tr> <td><i>failed</i></td> <td>Similar to <b>inactive</b>, but the unit failed in some way (process returned error code on exit, crashed, an operation timed out, or after too many restarts).</td> </tr> <tr> <td><i>activating</i></td> <td>Changing from <b>inactive</b> to <b>active</b>.</td> </tr> <tr> <td><i>deactivating</i></td> <td>Changing from <b>active</b> to <b>inactive</b>.</td> </tr> <tr> <td><i>maintenance</i></td> <td>Unit is <b>inactive</b> and a maintenance operation is in progress.</td> </tr> <tr> <td><i>reloading</i></td> <td>Unit is <b>active</b> and it is reloading its configuration.</td> </tr> <tr> <td><i>refreshing</i></td> <td>Unit is <b>active</b> and a new mount is being activated in its namespace.</td> </tr>
 </table>
 <p>The SUB column shows the unit-type-specific detailed state of the unit, possible values vary by unit type. The list of possible LOAD, ACTIVE, and SUB states is not constant and new systemd releases may both add and remove values.</p>
@@ -124,11 +124,11 @@ Sun 2017-02-26 20:57:49 EST  2h 3min left  Sun 2017-02-26 11:56:36 EST  6h ago  
 <p>This function is intended to generate human-readable output. If you are looking for computer-parsable output, use <b>show</b> instead. By default, this function only shows 10 lines of output and ellipsizes lines to fit in the terminal window. This can be changed with <b>--lines</b> and <b>--full</b>, see above. In addition, <b>journalctl --unit=</b><b></b><i>NAME</i> or <b>journalctl --user-unit=</b><b></b><i>NAME</i> use a similar filter for messages and might be more convenient.</p>
 <p>Note that this operation only displays <i>runtime</i> status, i.e. information about the current invocation of the unit (if it is running) or the most recent invocation (if it is not running anymore, and has not been released from memory). Information about earlier invocations, invocations from previous system boots, or prior invocations that have already been released from memory may be retrieved via <b>journalctl --unit=</b>.</p>
 <p>systemd implicitly loads units as necessary, so just running the <b>status</b> will attempt to load a file. The command is thus not useful for determining if something was already loaded or not. The units may possibly also be quickly unloaded after the operation is completed if there's no reason to keep it in memory thereafter.</p>
-<p><b>Example&#160;1.&#160;Example output from systemctl status</b></p>
+<p><b>Example 1. Example output from systemctl status</b></p>
 
 <p>
 <pre>$ systemctl status bluetooth
-&#9679; bluetooth.service - Bluetooth service
+● bluetooth.service - Bluetooth service
 <br/>
    Loaded: loaded (/usr/lib/systemd/system/bluetooth.service; enabled; preset: enabled)
 <br/>
@@ -148,13 +148,13 @@ Sun 2017-02-26 20:57:49 EST  2h 3min left  Sun 2017-02-26 11:56:36 EST  6h ago  
 <br/>
    CGroup: /system.slice/bluetooth.service
 <br/>
-           &#9492;&#9472;930 /usr/lib/bluetooth/bluetoothd
+           └─930 /usr/lib/bluetooth/bluetoothd
 Jan 12 10:46:45 example.com bluetoothd[8900]: Not enough free handles to register service
 Jan 12 10:46:45 example.com bluetoothd[8900]: Current Time Service could not be registered
 Jan 12 10:46:45 example.com bluetoothd[8900]: gatt-time-server: Input/output error (5)</pre>
 </p>
-<p>The dot (&quot;&#9679;&quot;) uses color on supported terminals to summarize the unit state at a glance. Along with its color, its shape varies according to its state: &quot;inactive&quot; or &quot;maintenance&quot; is a white circle (&quot;&#9675;&quot;), &quot;active&quot; is a green dot (&quot;&#9679;&quot;), &quot;deactivating&quot; is a white dot, &quot;failed&quot; or &quot;error&quot; is a red cross (&quot;&#215;&quot;), and &quot;reloading&quot; or &quot;refreshing&quot; is a green clockwise circle arrow (&quot;&#8635;&quot;).</p>
-<p>The &quot;Loaded:&quot; line in the output will show &quot;loaded&quot; if the unit has been loaded into memory. Other possible values for &quot;Loaded:&quot; include: &quot;error&quot; if there was a problem loading it, &quot;not-found&quot; if no unit file was found for this unit, &quot;bad-setting&quot; if an essential unit file setting could not be parsed and &quot;masked&quot; if the unit file has been masked. Along with showing the path to the unit file, this line will also show the enablement state. Enabled units are included in the dependency network between units, and thus are started at boot or via some other form of activation. See the full table of possible enablement states &#8212; including the definition of &quot;masked&quot; &#8212; in the documentation for the <b>is-enabled</b> command.</p>
+<p>The dot (&quot;●&quot;) uses color on supported terminals to summarize the unit state at a glance. Along with its color, its shape varies according to its state: &quot;inactive&quot; or &quot;maintenance&quot; is a white circle (&quot;○&quot;), &quot;active&quot; is a green dot (&quot;●&quot;), &quot;deactivating&quot; is a white dot, &quot;failed&quot; or &quot;error&quot; is a red cross (&quot;×&quot;), and &quot;reloading&quot; or &quot;refreshing&quot; is a green clockwise circle arrow (&quot;↻&quot;).</p>
+<p>The &quot;Loaded:&quot; line in the output will show &quot;loaded&quot; if the unit has been loaded into memory. Other possible values for &quot;Loaded:&quot; include: &quot;error&quot; if there was a problem loading it, &quot;not-found&quot; if no unit file was found for this unit, &quot;bad-setting&quot; if an essential unit file setting could not be parsed and &quot;masked&quot; if the unit file has been masked. Along with showing the path to the unit file, this line will also show the enablement state. Enabled units are included in the dependency network between units, and thus are started at boot or via some other form of activation. See the full table of possible enablement states — including the definition of &quot;masked&quot; — in the documentation for the <b>is-enabled</b> command.</p>
 <p>The &quot;Active:&quot; line shows active state. The value is usually &quot;active&quot; or &quot;inactive&quot;. Active could mean started, bound, plugged in, etc depending on the unit type. The unit could also be in process of changing states, reporting a state of &quot;activating&quot; or &quot;deactivating&quot;. A special &quot;failed&quot; state is entered when the service failed in some way, such as a crash, exiting with an error code or timing out. If the failed state is entered the cause will be logged for later reference.</p>
 </p>
 <p><b>show</b> [<i>PATTERN</i>...|<i>JOB</i>...]</p>
@@ -221,7 +221,7 @@ Jan 12 10:46:45 example.com bluetoothd[8900]: gatt-time-server: Input/output err
 <p>Send a UNIX process signal to one or more processes of the unit. Use <b>--kill-whom=</b> to select which process to send the signal to. Use <b>--signal=</b> to select the signal to send. Combine with <b>--kill-value=</b> to enqueue a POSIX Realtime Signal with an associated value.</p>
 <p><b>clean </b><b></b><i>PATTERN</i><b>...</b></p>
 <p>Remove the configuration, state, cache, logs, runtime or file descriptor store data of the specified units. Use <b>--what=</b> to select which kind of resource to remove. For service units this may be used to remove the directories configured with <i>ConfigurationDirectory=</i>, <i>StateDirectory=</i>, <i>CacheDirectory=</i>, <i>LogsDirectory=</i> and <i>RuntimeDirectory=</i>, see <b>systemd.exec</b>(5) for details. It may also be used to clear the file descriptor store as enabled via <i>FileDescriptorStoreMax=</i>, see <b>systemd.service</b>(5) for details. For timer units this may be used to clear out the persistent timestamp data if <i>Persistent=</i> is used and <b>--what=state</b> is selected, see <b>systemd.timer</b>(5). This command only applies to units that use either of these settings. If <b>--what=</b> is not specified, the cache and runtime data as well as the file descriptor store are removed (as these three types of resources are generally redundant and reproducible on the next invocation of the unit). Multiple values can be separated by commas. Note that the specified units must be stopped to invoke this operation.
-<p><b>Table&#160;2.&#160; Possible values for --what=</b></p>
+<p><b>Table 2.  Possible values for --what=</b></p>
 <table border="1" style="border-style: solid;"> <tr> <td><b>Value</b></td> <td><b>Unit Setting</b></td> </tr> <tr> <td>&quot;runtime&quot;</td> <td><i>RuntimeDirectory=</i></td> </tr> <tr> <td>&quot;state&quot;</td> <td><i>StateDirectory=</i></td> </tr> <tr> <td>&quot;cache&quot;</td> <td><i>CacheDirectory=</i></td> </tr> <tr> <td>&quot;logs&quot;</td> <td><i>LogsDirectory=</i></td> </tr> <tr> <td>&quot;configuration&quot;</td> <td><i>ConfigurationDirectory=</i></td> </tr> <tr> <td>&quot;fdstore&quot;</td> <td><i>FileDescriptorStorePreserve=</i></td> </tr> <tr> <td>&quot;all&quot;</td> <td>All of the above</td> </tr> <tr> <td>&quot;help&quot;</td> <td>Show the supported values and exit</td> </tr>
 </table>
 <p>Added in version 243. <br/>
@@ -334,7 +334,7 @@ Jan 12 10:46:45 example.com bluetoothd[8900]: gatt-time-server: Input/output err
 </p>
 <p><b>is-enabled </b><b></b><i>UNIT</i><b>...</b></p>
 <p>Checks whether any of the specified unit files are enabled (as with <b>enable</b>). Returns an exit code of 0 if at least one is enabled, non-zero otherwise. Prints the current enable status (see table). To suppress this output, use <b>--quiet</b>. To show installation targets, use <b>--full</b>.
-<p><b>Table&#160;3.&#160; is-enabled output</b></p>
+<p><b>Table 3.  is-enabled output</b></p>
 <table border="1" style="border-style: solid;"> <tr> <td><b>Name</b></td> <td><b>Description</b></td> <td><b>Exit Code</b></td> </tr> <tr> <td>&quot;enabled&quot;</td> <td rowspan="2">Enabled via .wants/, .requires/ or <i>Alias=</i> symlinks (permanently in /etc/systemd/system/, or transiently in /run/systemd/system/).</td> <td>0</td> </tr> <tr> <td>&quot;enabled-runtime&quot;</td> </tr> <tr> <td>&quot;linked&quot;</td> <td rowspan="2">Made available through one or more symlinks to the unit file (permanently in /etc/systemd/system/ or transiently in /run/systemd/system/), even though the unit file might reside outside of the unit file search path.</td> <td>&gt; 0</td> </tr> <tr> <td>&quot;linked-runtime&quot;</td> </tr> <tr> <td>&quot;alias&quot;</td> <td>The name is an alias (symlink to another unit file).</td> <td>0</td> </tr> <tr> <td>&quot;masked&quot;</td> <td rowspan="2">Completely disabled, so that any start operation on it fails (permanently in /etc/systemd/system/ or transiently in /run/systemd/systemd/).</td> <td>&gt; 0</td> </tr> <tr> <td>&quot;masked-runtime&quot;</td> </tr> <tr> <td>&quot;static&quot;</td> <td>The unit file is not enabled, and has no provisions for enabling in the [Install] unit file section.</td> <td>0</td> </tr> <tr> <td>&quot;indirect&quot;</td> <td>The unit file itself is not enabled, but it has a non-empty <i>Also=</i> setting in the [Install] unit file section, listing other unit files that might be enabled, or it has an alias under a different name through a symlink that is not specified in <i>Also=</i>. For template unit files, an instance different than the one specified in <i>DefaultInstance=</i> is enabled.</td> <td>0</td> </tr> <tr> <td>&quot;disabled&quot;</td> <td>The unit file is not enabled, but contains an [Install] section with installation instructions.</td> <td>&gt; 0</td> </tr> <tr> <td>&quot;generated&quot;</td> <td>The unit file was generated dynamically via a generator tool. See <b>systemd.generator</b>(7). Generated unit files may not be enabled, they are enabled implicitly by their generator.</td> <td>0</td> </tr> <tr> <td>&quot;transient&quot;</td> <td>The unit file has been created dynamically with the runtime API. Transient units may not be enabled.</td> <td>0</td> </tr> <tr> <td>&quot;bad&quot;</td> <td>The unit file is invalid or another error occurred. Note that <b>is-enabled</b> will not actually return this state, but print an error message instead. However, the unit file listing printed by <b>list-unit-files</b> might show it.</td> <td>&gt; 0</td> </tr> <tr> <td>&quot;not-found&quot;</td> <td>The unit file does not exist.</td> <td>4</td> </tr>
 </table>
 <p>Added in version 238. <br/>
@@ -439,7 +439,7 @@ Jan 12 10:46:45 example.com bluetoothd[8900]: gatt-time-server: Input/output err
 <p><b>is-system-running</b></p>
 <p>Checks whether the system is operational. This returns success (exit code 0) when the system is fully up and running, specifically not in startup, shutdown or maintenance mode, and with no failed services. Failure is returned otherwise (exit code non-zero). In addition, the current state is printed in a short string to standard output, see the table below. Use <b>--quiet</b> to suppress this output.
 <p>Use <b>--wait</b> to wait until the boot process is completed before printing the current state and returning the appropriate error status. If <b>--wait</b> is in use, states <i>initializing</i> or <i>starting</i> will not be reported, instead the command will block until a later state (such as <i>running</i> or <i>degraded</i>) is reached.</p>
-<p><b>Table&#160;4.&#160;is-system-running output</b></p>
+<p><b>Table 4. is-system-running output</b></p>
 <table border="1" style="border-style: solid;"> <tr> <td><b>Name</b></td> <td><b>Description</b></td> <td><b>Exit Code</b></td> </tr> <tr> <td><i>initializing</i></td> <td>Early bootup, before basic.target is reached or the <i>maintenance</i> state entered.</td> <td>&gt; 0</td> </tr> <tr> <td><i>starting</i></td> <td>Late bootup, before the job queue becomes idle for the first time, or one of the rescue targets are reached.</td> <td>&gt; 0</td> </tr> <tr> <td><i>running</i></td> <td>The system is fully operational.</td> <td>0</td> </tr> <tr> <td><i>degraded</i></td> <td>The system is operational but one or more units failed.</td> <td>&gt; 0</td> </tr> <tr> <td><i>maintenance</i></td> <td>The rescue or emergency target is active.</td> <td>&gt; 0</td> </tr> <tr> <td><i>stopping</i></td> <td>The manager is shutting down.</td> <td>&gt; 0</td> </tr> <tr> <td><i>offline</i></td> <td>The manager is not running. Specifically, this is the operational state if an incompatible program is running as system manager (PID 1).</td> <td>&gt; 0</td> </tr> <tr> <td><i>unknown</i></td> <td>The operational state could not be determined, due to lack of resources or another error cause.</td> <td>&gt; 0</td> </tr>
 </table>
 <p>Added in version 215. <br/>
@@ -576,7 +576,7 @@ Jan 12 10:46:45 example.com bluetoothd[8900]: gatt-time-server: Input/output err
 </p>
 <p><b>-p</b>, <b>--property=</b></p>
 <p>When showing unit/job/manager properties with the <b>show</b> command, limit display to properties specified in the argument. The argument should be a comma-separated list of property names, such as &quot;MainPID&quot;. Unless specified, all known properties are shown. If specified more than once, all properties with the specified names are shown. Shell completion is implemented for property names.
-<p>For the manager itself, <b>systemctl&#160;show</b> will show all available properties, most of which are derived or closely match the options described in <b>systemd-system.conf</b>(5).</p>
+<p>For the manager itself, <b>systemctl show</b> will show all available properties, most of which are derived or closely match the options described in <b>systemd-system.conf</b>(5).</p>
 <p>Properties for units vary by unit type, so showing any unit (even a non-existent one) is a way to list properties pertaining to this type. Similarly, showing any job will list properties pertaining to all jobs. Properties for units are documented in <b>systemd.unit</b>(5), and the pages for individual unit types <b>systemd.service</b>(5), <b>systemd.socket</b>(5), etc.</p>
 </p>
 <p><b>-P</b></p>
@@ -671,15 +671,15 @@ Jan 12 10:46:45 example.com bluetoothd[8900]: gatt-time-server: Input/output err
 <p><b>--no-warn</b></p>
 <p>Do not generate the warnings shown by default in the following cases:
 
-<p>&#8226;when <b>systemctl</b> is invoked without procfs mounted on /proc/,</p>
+<p>•when <b>systemctl</b> is invoked without procfs mounted on /proc/,</p>
 
-<p>&#8226;when using <b>enable</b> or <b>disable</b> on units without install information (i.e. do not have or have an empty [Install] section),</p>
+<p>•when using <b>enable</b> or <b>disable</b> on units without install information (i.e. do not have or have an empty [Install] section),</p>
 
-<p>&#8226;when using <b>disable</b> combined with <b>--user</b> on units that are enabled in global scope,</p>
+<p>•when using <b>disable</b> combined with <b>--user</b> on units that are enabled in global scope,</p>
 
-<p>&#8226;when a <b>stop</b>-ped, <b>disable</b>-d, or <b>mask</b>-ed unit still has active triggering units,</p>
+<p>•when a <b>stop</b>-ped, <b>disable</b>-d, or <b>mask</b>-ed unit still has active triggering units,</p>
 
-<p>&#8226;when a unit file is changed and requires <b>daemon-reload</b>.</p>
+<p>•when a unit file is changed and requires <b>daemon-reload</b>.</p>
 <p>Added in version 253.</p>
 </p>
 <p><b>--no-block</b></p>
@@ -714,7 +714,7 @@ Jan 12 10:46:45 example.com bluetoothd[8900]: gatt-time-server: Input/output err
 <p>Added in version 254.</p>
 </p>
 <p><b>--kill-subgroup=</b><b></b><i>PATH</i></p>
-<p>Takes a control group sub-path to send signals to, for use with the <b>kill</b> command. By default the chosen signal is delivered to all processes of the unit's cgroups (as well as the main/control processes (if outside) &#8211; subject to <b>--kill-whom=</b>). But with this option a subgroup can be selelected instead. This functionality is only available if &quot;cgroup&quot; or &quot;cgroup-fail&quot; are used with <b>--kill-whom=</b>, and in fact the former is the default if <b>--kill-subgroup=</b> is used.
+<p>Takes a control group sub-path to send signals to, for use with the <b>kill</b> command. By default the chosen signal is delivered to all processes of the unit's cgroups (as well as the main/control processes (if outside) – subject to <b>--kill-whom=</b>). But with this option a subgroup can be selelected instead. This functionality is only available if &quot;cgroup&quot; or &quot;cgroup-fail&quot; are used with <b>--kill-whom=</b>, and in fact the former is the default if <b>--kill-subgroup=</b> is used.
 <p>The specified path may, but doesn't have to be prefixed with a slash, and its absence or presence has no effect, the path is either way taken relative to the unit's main control group path.</p>
 <p>This functionality is only available on units where control group delegation is enabled (see <i>Delegate=</i> in <b>systemd.resource-control</b>(5)).</p>
 <p>Added in version 258.</p>
@@ -775,7 +775,7 @@ Specifying <b>--force</b> twice with any of these operations might result in dat
 <p>Added in version 220.</p>
 </p>
 <p><b>--boot-loader-menu=</b><b></b><i>timeout</i></p>
-<p>When used with the <b>reboot</b>, <b>poweroff</b>, or <b>halt</b> command, indicate to the system's boot loader to show the boot loader menu on the following boot. Takes a time value as parameter &#8212; indicating the menu timeout. Pass zero in order to disable the menu timeout. Note that not all boot loaders support this functionality.
+<p>When used with the <b>reboot</b>, <b>poweroff</b>, or <b>halt</b> command, indicate to the system's boot loader to show the boot loader menu on the following boot. Takes a time value as parameter — indicating the menu timeout. Pass zero in order to disable the menu timeout. Note that not all boot loaders support this functionality.
 <p>Added in version 242.</p>
 </p>
 <p><b>--boot-loader-entry=</b><b></b><i>ID</i></p>
@@ -783,7 +783,7 @@ Specifying <b>--force</b> twice with any of these operations might result in dat
 <p>Added in version 242.</p>
 </p>
 <p><b>--reboot-argument=</b></p>
-<p>This switch is used with <b>reboot</b>. The value is architecture and firmware specific. As an example, &quot;recovery&quot; might be used to trigger system recovery, and &quot;fota&quot; might be used to trigger a &#8220;firmware over the air&#8221; update.
+<p>This switch is used with <b>reboot</b>. The value is architecture and firmware specific. As an example, &quot;recovery&quot; might be used to trigger system recovery, and &quot;fota&quot; might be used to trigger a “firmware over the air” update.
 <p>Added in version 246.</p>
 </p>
 <p><b>--kernel-cmdline=</b></p>
@@ -804,7 +804,7 @@ Specifying <b>--force</b> twice with any of these operations might result in dat
 <p>&quot;@seconds-since-the-epoch&quot;
 <p>Added in version 251.</p>
 </p>
-<p><b>us</b>, <b>&#956;s</b></p>
+<p><b>us</b>, <b>μs</b></p>
 <p>&quot;Day YYYY-MM-DD HH:MM:SS.UUUUUU TZ&quot;
 <p>Added in version 248.</p>
 </p>
@@ -812,7 +812,7 @@ Specifying <b>--force</b> twice with any of these operations might result in dat
 <p>&quot;Day YYYY-MM-DD HH:MM:SS UTC&quot;
 <p>Added in version 248.</p>
 </p>
-<p><b>us+utc</b>, <b>&#956;s+utc</b></p>
+<p><b>us+utc</b>, <b>μs+utc</b></p>
 <p>&quot;Day YYYY-MM-DD HH:MM:SS.UUUUUU UTC&quot;
 <p>Added in version 248.</p>
 </p>
@@ -832,7 +832,7 @@ Specifying <b>--force</b> twice with any of these operations might result in dat
 </p>
 <p><b>--when=</b></p>
 <p>When used with <b>halt</b>, <b>poweroff</b>, <b>reboot</b> or <b>kexec</b>, schedule the action to be performed at the given timestamp, which should adhere to the syntax documented in <b>systemd.time</b>(7) section &quot;PARSING TIMESTAMPS&quot;. Specially, if &quot;show&quot; is given, the currently scheduled action will be shown, which can be canceled by passing an empty string or &quot;cancel&quot;. &quot;auto&quot; will schedule the action according to maintenance window or one minute in the future.
-<p>The specified timestamp is a lower bound only: it declares the earliest point in time the requested action may take place, i.e. the action is executed as soon as possible, but not before the given timestamp. It is <i>not</i> a condition that is checked, and specifying a timestamp in the past is not an error: the action is then executed immediately. This is intentional, as the alternative would be racy and surprising &#8212; consider <b>--when=now</b>, which by the time the request is processed necessarily refers to the past, or <b>--when=+50ms</b>, which might well already have elapsed due to scheduling latencies before the request is dispatched. In both cases the requested action is still carried out, as the user asked for it.</p>
+<p>The specified timestamp is a lower bound only: it declares the earliest point in time the requested action may take place, i.e. the action is executed as soon as possible, but not before the given timestamp. It is <i>not</i> a condition that is checked, and specifying a timestamp in the past is not an error: the action is then executed immediately. This is intentional, as the alternative would be racy and surprising — consider <b>--when=now</b>, which by the time the request is processed necessarily refers to the past, or <b>--when=+50ms</b>, which might well already have elapsed due to scheduling latencies before the request is dispatched. In both cases the requested action is still carried out, as the user asked for it.</p>
 <p>If a timestamp in the past shall not result in the action being executed, this must be checked for explicitly before invoking <b>systemctl</b>.</p>
 <p>Added in version 254.</p>
 </p>
@@ -868,7 +868,7 @@ EOF</pre>
 <p>Print a short version string and exit.</p> <h2>EXIT STATUS</h2>
 <p>On success, 0 is returned, a non-zero failure code otherwise.</p>
 <p><b>systemctl</b> uses the return codes defined by LSB, as defined in <b>LSB 3.0.0</b>[3].</p>
-<p><b>Table&#160;5.&#160;LSB return codes</b></p>
+<p><b>Table 5. LSB return codes</b></p>
 <table border="1" style="border-style: solid;"> <tr> <td><b>Value</b></td> <td><b>Description in LSB</b></td> <td><b>Use in systemd</b></td> </tr> <tr> <td><b>0</b></td> <td>&quot;program is running or service is OK&quot;</td> <td>unit is active</td> </tr> <tr> <td><b>1</b></td> <td>&quot;program is dead and /var/run pid file exists&quot;</td> <td>unit <i>not</i> failed (used by <b>is-failed</b>)</td> </tr> <tr> <td><b>2</b></td> <td>&quot;program is dead and /var/lock lock file exists&quot;</td> <td>unused</td> </tr> <tr> <td><b>3</b></td> <td>&quot;program is not running&quot;</td> <td>unit is not active</td> </tr> <tr> <td><b>4</b></td> <td>&quot;program or service status is unknown&quot;</td> <td>no such unit</td> </tr>
 </table>
 

@@ -141,7 +141,7 @@ def synopsis_to_pre(x):
                         code.append(htmllib.escape(br, quote=False))
                     else:
                         flush_code()
-                        out.append("<p>" + flat + "</p>")
+                        out.append("<p>" + htmllib.escape(flat, quote=False) + "</p>")
                         p_orig.append(br)
                 else:
                     flush_code()
@@ -190,8 +190,13 @@ def linkify(x, known):
     return "".join(segs)
 
 def encode_entities(x):
-    x = re.sub(r"&#x([0-9A-Fa-f]+);", lambda m: f"&#{int(m.group(1), 16)};", x)
-    return "".join(c if ord(c) < 128 else f"&#{ord(c)};" for c in x)
+    """Decode numeric character references to literal UTF-8 characters
+    (the site prefers normal characters, e.g. a real en dash). Named
+    entities the markup relies on (&lt; &gt; &amp; &quot;) stay escaped."""
+    x = re.sub(r"&#x([0-9A-Fa-f]+);",
+               lambda m: chr(int(m.group(1), 16)), x)
+    x = re.sub(r"&#(\d+);", lambda m: chr(int(m.group(1))), x)
+    return x
 
 def extract_description(body_html, name):
     m = re.search(r"<h2>\s*NAME\s*</h2>\s*<p>(.*?)</p>", body_html, re.S | re.I)

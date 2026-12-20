@@ -8,8 +8,8 @@ url: "/docs/linux/man/2-stat/"
 description: "stat, fstat, lstat, fstatat – get file status"
 ---
 
-<p>stat, fstat, lstat, fstatat &#8211; get file status</p> <h2>LIBRARY</h2>
-<p>Standard C library (<i>libc</i>,&#160;<i>-lc</i>)</p> <h2>SYNOPSIS</h2>
+<p>stat, fstat, lstat, fstatat – get file status</p> <h2>LIBRARY</h2>
+<p>Standard C library (<i>libc</i>, <i>-lc</i>)</p> <h2>SYNOPSIS</h2>
 <pre><code>#include &lt;sys/stat.h&gt;
 int stat(const char *restrict path,
          struct stat *restrict statbuf);
@@ -26,7 +26,7 @@ int fstatat(int dirfd, const char *restrict path,
         _POSIX_C_SOURCE &gt;= 200809L
     Before glibc 2.10:
         _ATFILE_SOURCE</code></pre><h2>DESCRIPTION</h2>
-<p>These functions return information about a file, in the buffer pointed to by <i>statbuf</i>. No permissions are required on the file itself, but&#8212;in the case of <b>stat</b>(), <b>fstatat</b>(), and <b>lstat</b>()&#8212;execute (search) permission is required on all of the directories in <i>path</i> that lead to the file.</p>
+<p>These functions return information about a file, in the buffer pointed to by <i>statbuf</i>. No permissions are required on the file itself, but—in the case of <b>stat</b>(), <b>fstatat</b>(), and <b>lstat</b>()—execute (search) permission is required on all of the directories in <i>path</i> that lead to the file.</p>
 <p><b>stat</b>() and <b>fstatat</b>() retrieve information about the file pointed to by <i>path</i>; the differences for <b>fstatat</b>() are described below.</p>
 <p><b>lstat</b>() is identical to <b>stat</b>(), except that if <i>path</i> is a symbolic link, then it returns information about the link itself, not the file that the link refers to.</p>
 <p><b>fstat</b>() is identical to <b>stat</b>(), except that the file about which information is to be retrieved is specified by the file descriptor <i>fd</i>.</p> <h3>The stat structure</h3>

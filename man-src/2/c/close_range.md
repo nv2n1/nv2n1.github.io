@@ -7,8 +7,8 @@ url: "/docs/linux/man/2-close_range/"
 description: "close_range – close all file descriptors in a given range"
 ---
 
-<p>close_range &#8211; close all file descriptors in a given range</p> <h2>LIBRARY</h2>
-<p>Standard C library (<i>libc</i>,&#160;<i>-lc</i>)</p> <h2>SYNOPSIS</h2>
+<p>close_range – close all file descriptors in a given range</p> <h2>LIBRARY</h2>
+<p>Standard C library (<i>libc</i>, <i>-lc</i>)</p> <h2>SYNOPSIS</h2>
 <pre><code>#define _GNU_SOURCE         /* See feature_test_macros(7) */
 #include &lt;unistd.h&gt;
 #include &lt;linux/close_range.h&gt; /* Definition of CLOSE_RANGE_*

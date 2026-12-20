@@ -7,7 +7,7 @@ url: "/docs/linux/man/4-null/"
 description: "null, zero – data sink"
 ---
 
-<p>null, zero &#8211; data sink</p> <h2>DESCRIPTION</h2>
+<p>null, zero – data sink</p> <h2>DESCRIPTION</h2>
 <p>Data written to the <i>/dev/null</i> and <i>/dev/zero</i> special files is discarded.</p>
 <p>Reads from <i>/dev/null</i> always return end of file (i.e., <b><a href="/docs/linux/man/2-read/">read</a></b>(2) returns 0), whereas reads from <i>/dev/zero</i> always return bytes containing zero ('\0' characters).</p>
 <p>These devices are typically created by:</p>

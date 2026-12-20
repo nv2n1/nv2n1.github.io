@@ -8,8 +8,8 @@ url: "/docs/linux/man/3-malloc/"
 description: "malloc, free, calloc, realloc, reallocarray – allocate and free dynamic memory"
 ---
 
-<p>malloc, free, calloc, realloc, reallocarray &#8211; allocate and free dynamic memory</p> <h2>LIBRARY</h2>
-<p>Standard C library (<i>libc</i>,&#160;<i>-lc</i>)</p> <h2>SYNOPSIS</h2>
+<p>malloc, free, calloc, realloc, reallocarray – allocate and free dynamic memory</p> <h2>LIBRARY</h2>
+<p>Standard C library (<i>libc</i>, <i>-lc</i>)</p> <h2>SYNOPSIS</h2>
 <pre><code>#include &lt;stdlib.h&gt;
 void *malloc(size_t size);
 void free(void *_Nullable p);
@@ -48,7 +48,7 @@ void *reallocarray(void *_Nullable p, size_t n, size_t size);</code></pre><p>Fea
 </table> <h2>STANDARDS</h2>
 <dl> <dt><b>malloc</b>()</dt> <dd></dd> <dt><b>free</b>()</dt> <dd></dd> <dt><b>calloc</b>()</dt> <dd></dd> <dt><b>realloc</b>()</dt> <dd>C23, POSIX.1-2024.</dd> <dt><b>reallocarray</b>()</dt> <dd>POSIX.1-2024.</dd>
 </dl> <h3>realloc(p, 0)</h3>
-<p>The behavior of <i>realloc(p,&#160;0)</i> in glibc doesn't conform to any of C99, C11, POSIX.1-2001, POSIX.1-2004, POSIX.1-2008, POSIX.1-2013, POSIX.1-2017, or POSIX.1-2024. The C17 specification was changed to make it conforming, but that specification made it impossible to write code that reliably determines if the input pointer is freed after <i>realloc(p,&#160;0)</i>, and C23 changed it again to make this undefined behavior, acknowledging that the C17 specification was broad enough, so that undefined behavior wasn't worse than that.</p>
+<p>The behavior of <i>realloc(p, 0)</i> in glibc doesn't conform to any of C99, C11, POSIX.1-2001, POSIX.1-2004, POSIX.1-2008, POSIX.1-2013, POSIX.1-2017, or POSIX.1-2024. The C17 specification was changed to make it conforming, but that specification made it impossible to write code that reliably determines if the input pointer is freed after <i>realloc(p, 0)</i>, and C23 changed it again to make this undefined behavior, acknowledging that the C17 specification was broad enough, so that undefined behavior wasn't worse than that.</p>
 <p><b>reallocarray</b>() suffers the same issues in glibc.</p>
 <p>musl libc and the BSDs conform to all versions of ISO C and POSIX.1.</p>
 <p>gnulib provides the <i>realloc-posix</i> module, which provides wrappers <b>realloc</b>() and <b>reallocarray</b>() that conform to all versions of ISO C and POSIX.1.</p>
@@ -56,11 +56,11 @@ void *reallocarray(void *_Nullable p, size_t n, size_t size);</code></pre><p>Fea
 <dl> <dt><b>malloc</b>()</dt> <dd></dd> <dt><b>free</b>()</dt> <dd></dd> <dt><b>calloc</b>()</dt> <dd></dd> <dt><b>realloc</b>()</dt> <dd>POSIX.1-2001, C89.</dd> <dt><b>reallocarray</b>()</dt> <dd>glibc 2.26. OpenBSD 5.6, FreeBSD 11.0.</dd>
 </dl>
 <p><b>malloc</b>() and related functions rejected sizes greater than <b>PTRDIFF_MAX</b> starting in glibc 2.30.</p>
-<p><b>free</b>() preserved <i>errno</i> starting in glibc 2.33.</p> <h3>realloc(p,&#160;0)</h3>
-<p>C89 was ambiguous in its specification of <i>realloc(p,&#160;0)</i>. C99 partially fixed this.</p>
+<p><b>free</b>() preserved <i>errno</i> starting in glibc 2.33.</p> <h3>realloc(p, 0)</h3>
+<p>C89 was ambiguous in its specification of <i>realloc(p, 0)</i>. C99 partially fixed this.</p>
 <p>The original implementation in glibc would have been conforming to C99. However, and ironically, trying to comply with C99 before the standard was released, glibc changed its behavior in glibc 2.1.1 into something that ended up not conforming to the final C99 specification (but this is debated, as the wording of the standard seems self-contradicting).</p> <h2>NOTES</h2>
 <p>By default, Linux follows an optimistic memory allocation strategy. This means that when <b>malloc</b>() returns non-NULL there is no guarantee that the memory really is available. In case it turns out that the system is out of memory, one or more processes will be killed by the OOM killer. For more information, see the description of <i>/proc/sys/vm/overcommit_memory</i> and <i>/proc/sys/vm/oom_adj</i> in <b><a href="/docs/linux/man/5-proc/">proc</a></b>(5), and the Linux kernel source file <i>Documentation/vm/overcommit-accounting.rst</i>.</p>
-<p>Normally, <b>malloc</b>() allocates memory from the heap, and adjusts the size of the heap as required, using <b><a href="/docs/linux/man/2-sbrk/">sbrk</a></b>(2). When allocating blocks of memory larger than <b>MMAP_THRESHOLD</b> bytes, the glibc <b>malloc</b>() implementation allocates the memory as a private anonymous mapping using <b><a href="/docs/linux/man/2-mmap/">mmap</a></b>(2). <b>MMAP_THRESHOLD</b> is 128&#160;kB by default, but is adjustable using <b><a href="/docs/linux/man/3-mallopt/">mallopt</a></b>(3). Prior to Linux 4.7 allocations performed using <b><a href="/docs/linux/man/2-mmap/">mmap</a></b>(2) were unaffected by the <b>RLIMIT_DATA</b> resource limit; since Linux 4.7, this limit is also enforced for allocations performed using <b><a href="/docs/linux/man/2-mmap/">mmap</a></b>(2).</p>
+<p>Normally, <b>malloc</b>() allocates memory from the heap, and adjusts the size of the heap as required, using <b><a href="/docs/linux/man/2-sbrk/">sbrk</a></b>(2). When allocating blocks of memory larger than <b>MMAP_THRESHOLD</b> bytes, the glibc <b>malloc</b>() implementation allocates the memory as a private anonymous mapping using <b><a href="/docs/linux/man/2-mmap/">mmap</a></b>(2). <b>MMAP_THRESHOLD</b> is 128 kB by default, but is adjustable using <b><a href="/docs/linux/man/3-mallopt/">mallopt</a></b>(3). Prior to Linux 4.7 allocations performed using <b><a href="/docs/linux/man/2-mmap/">mmap</a></b>(2) were unaffected by the <b>RLIMIT_DATA</b> resource limit; since Linux 4.7, this limit is also enforced for allocations performed using <b><a href="/docs/linux/man/2-mmap/">mmap</a></b>(2).</p>
 <p>To avoid corruption in multithreaded applications, mutexes are used internally to protect the memory-management data structures employed by these functions. In a multithreaded application in which threads simultaneously allocate and free memory, there could be contention for these mutexes. To scalably handle memory allocation in multithreaded applications, glibc creates additional <i>memory allocation arenas</i> if mutex contention is detected. Each arena is a large region of memory that is internally allocated by the system (using <b><a href="/docs/linux/man/2-brk/">brk</a></b>(2) or <b><a href="/docs/linux/man/2-mmap/">mmap</a></b>(2)), and managed with its own mutexes.</p>
 <p>If your program uses a private memory allocator, it should do so by replacing <b>malloc</b>(), <b>free</b>(), <b>calloc</b>(), and <b>realloc</b>(). The replacement functions must implement the documented glibc behaviors, including <i>errno</i> handling, size-zero allocations, and overflow checking; otherwise, other library routines may crash or operate incorrectly. For example, if the replacement <i>free</i>() does not preserve <i>errno</i>, then seemingly unrelated library routines may fail without having a valid reason in <i>errno</i>. Private memory allocators may also need to replace other glibc functions; see &quot;Replacing malloc&quot; in the glibc manual for details.</p>
 <p>Crashes in memory allocators are almost always related to heap corruption, such as overflowing an allocated chunk or freeing the same pointer twice.</p>
@@ -68,10 +68,10 @@ void *reallocarray(void *_Nullable p, size_t n, size_t size);</code></pre><p>Fea
 <p>The behavior of these functions when the requested size is zero is glibc specific; other implementations may return NULL without setting <i>errno</i>, and portable POSIX programs should tolerate such behavior. See <b><a href="/docs/linux/man/3-realloc/">realloc</a></b>(3p).</p>
 <p>POSIX requires memory allocators to set <i>errno</i> upon failure. However, the C standard does not require this, and applications portable to non-POSIX platforms should not assume this.</p>
 <p>Portable programs should not use private memory allocators, as POSIX and the C standard do not allow replacement of <b>malloc</b>(), <b>free</b>(), <b>calloc</b>(), and <b>realloc</b>().</p> <h2>BUGS</h2>
-<p>Programmers would naturally expect by induction that <i>realloc(p,&#160;size)</i> is consistent with <i>free(p)</i> and <i>malloc(size)</i>, as that is the behavior in the general case. This is not explicitly required by POSIX.1-2024 or C11, but all conforming implementations are consistent with that.</p>
-<p>The glibc implementation of <b>realloc</b>() is not consistent with that, and as a consequence, it is dangerous to call <i>realloc(p,&#160;0)</i> in glibc.</p>
-<p>A trivial workaround for glibc is calling it as <i>realloc(p,&#160;size?size:1)</i>.</p>
-<p>The workaround for <b>reallocarray</b>() in glibc &#8212;which shares the same bug&#8212; would be <i>reallocarray(p,&#160;n?n:1,&#160;size?size:1)</i>.</p> <h2>EXAMPLES</h2>
+<p>Programmers would naturally expect by induction that <i>realloc(p, size)</i> is consistent with <i>free(p)</i> and <i>malloc(size)</i>, as that is the behavior in the general case. This is not explicitly required by POSIX.1-2024 or C11, but all conforming implementations are consistent with that.</p>
+<p>The glibc implementation of <b>realloc</b>() is not consistent with that, and as a consequence, it is dangerous to call <i>realloc(p, 0)</i> in glibc.</p>
+<p>A trivial workaround for glibc is calling it as <i>realloc(p, size?size:1)</i>.</p>
+<p>The workaround for <b>reallocarray</b>() in glibc —which shares the same bug— would be <i>reallocarray(p, n?n:1, size?size:1)</i>.</p> <h2>EXAMPLES</h2>
 <pre>#include &lt;err.h&gt;
 #include &lt;stddef.h&gt;
 #include &lt;stdio.h&gt;
