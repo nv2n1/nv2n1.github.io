@@ -80,6 +80,26 @@ def strip_attrs(x):
     x = re.sub(r'\s+id="[^"]*"', "", x)
     return x
 
+BLOCK_SPLIT_RE = re.compile(
+    r"(<div(?:\s[^>]*)?>.*?</div>|<pre(?:\s[^>]*)?>.*?</pre>"
+    r"|<p(?:\s[^>]*)?>.*?</p>|<dl(?:\s[^>]*)?>.*?</dl>"
+    r"|<ul(?:\s[^>]*)?>.*?</ul>|<table(?:\s[^>]*)?>.*?</table>"
+    r"|<h2(?:\s[^>]*)?>.*?</h2>|<h3(?:\s[^>]*)?>.*?</h3>)", re.S)
+BLOCK_OPEN_RE = re.compile(r"<(?:p|pre|dl|ul|table|h[23]|div)(?:\s[^>]*)?>")
+
+def wrap_bare_text(x):
+    """Wrap bare top-level text runs (mandoc emits them for man pages whose
+    text lines sit between .Bd displays without a .PP) in paragraphs."""
+    fixed = []
+    for part in BLOCK_SPLIT_RE.split(x):
+        if BLOCK_OPEN_RE.match(part):
+            fixed.append(part)
+        elif part.strip():
+            fixed.append("<p>" + part.strip() + "</p>")
+        else:
+            fixed.append(part)
+    return "".join(fixed)
+
 def unwrap_block_divs(x):
     """mandoc's <div class="Bd-indent"> wrappers: if the div's content holds
     block-level elements, drop the wrapper entirely (never nest blocks in a
@@ -103,8 +123,10 @@ def unwrap_block_divs(x):
         if close_m is None:  # unbalanced; bail out
             return x[:m.start()] + x[m.end():]
         inner = x[m.end():close_m.start()]
-        if re.search(r"<(?:p|pre|dl|ul|table|h[23])[\s>]", inner):
-            x = x[:m.start()] + inner + x[close_m.end():]
+        if re.search(r"<(?:p|pre|dl|ul|table|h[23]|div)[\s>]", inner):
+            # keep block children, but wrap bare text runs (before, between,
+            # or after them) in paragraphs so no text is left unwrapped
+            x = x[:m.start()] + wrap_bare_text(inner) + x[close_m.end():]
         else:
             x = (x[:m.start()] + "<p>" + inner.strip() + "</p>"
                  + x[close_m.end():])
@@ -120,6 +142,8 @@ def fix_headings(x):
                lambda m: "<h2>" + m.group(1).strip() + "</h2>", x, flags=re.S)
     x = unwrap_block_divs(x)
     x = re.sub(r"</?span[^>]*>|<hr\s*/?>", "", x)
+    # safety net: wrap any bare top-level text left in the section
+    x = wrap_bare_text(x)
     return x
 
 def inline_text(x):

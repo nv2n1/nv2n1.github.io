@@ -30,21 +30,17 @@ int vdprintf(int fd,
 <p>The format string is a character string, beginning and ending in its initial shift state, if any. The format string is composed of zero or more directives: ordinary characters (not <b>%</b>), which are copied unchanged to the output stream; and conversion specifications, each of which results in fetching zero or more subsequent arguments. Each conversion specification is introduced by the character <b>%</b>, and ends with a <i>conversion specifier</i>. In between there may be (in this order) zero or more <i>flags</i>, an optional minimum <i>field width</i>, an optional <i>precision</i> and an optional <i>length modifier</i>.</p>
 <p>The overall syntax of a conversion specification is:</p>
 
-<pre>%[argument$][flags][width][.precision][length modifier]conversion</pre>
-<p>The arguments must correspond properly (after type promotion) with the conversion specifier. By default, the arguments are used in the order given, where each '*' (see <i>Field width</i> and <i>Precision</i> below) and each conversion specifier asks for the next argument (and it is an error if insufficiently many arguments are given). One can also specify explicitly which argument is taken, at each place where an argument is required, by writing &quot;%m$&quot; instead of '%' and &quot;*m$&quot; instead of '*', where the decimal integer <i>m</i> denotes the position in the argument list of the desired argument, indexed starting from 1. Thus,</p>
+<pre>%[argument$][flags][width][.precision][length modifier]conversion</pre><p>The arguments must correspond properly (after type promotion) with the conversion specifier. By default, the arguments are used in the order given, where each '*' (see <i>Field width</i> and <i>Precision</i> below) and each conversion specifier asks for the next argument (and it is an error if insufficiently many arguments are given). One can also specify explicitly which argument is taken, at each place where an argument is required, by writing &quot;%m$&quot; instead of '%' and &quot;*m$&quot; instead of '*', where the decimal integer <i>m</i> denotes the position in the argument list of the desired argument, indexed starting from 1. Thus,</p>
 
 <pre>printf(&quot;%*d&quot;, width, num);
-</pre>
-<p>and</p>
+</pre><p>and</p>
 
 <pre>printf(&quot;%2$*1$d&quot;, width, num);
-</pre>
-<p>are equivalent. The second style allows repeated references to the same argument. The C99 standard does not include the style using '$', which comes from the Single UNIX Specification. If the style using '$' is used, it must be used throughout for all conversions taking an argument and all width and precision arguments, but it may be mixed with &quot;%%&quot; formats, which do not consume an argument. There may be no gaps in the numbers of arguments specified using '$'; for example, if arguments 1 and 3 are specified, argument 2 must also be specified somewhere in the format string.</p>
+</pre><p>are equivalent. The second style allows repeated references to the same argument. The C99 standard does not include the style using '$', which comes from the Single UNIX Specification. If the style using '$' is used, it must be used throughout for all conversions taking an argument and all width and precision arguments, but it may be mixed with &quot;%%&quot; formats, which do not consume an argument. There may be no gaps in the numbers of arguments specified using '$'; for example, if arguments 1 and 3 are specified, argument 2 must also be specified somewhere in the format string.</p>
 <p>For some numeric conversions a radix character (&quot;decimal point&quot;) or thousands' grouping character is used. The actual character used depends on the <b>LC_NUMERIC</b> part of the locale. (See <b><a href="/docs/linux/man/3-setlocale/">setlocale</a></b>(3).) The POSIX locale uses '.' as radix character, and does not have a grouping character. Thus,</p>
 
 <pre>printf(&quot;%'.2f&quot;, 1234567.89);
-</pre>
-<p>results in &quot;1234567.89&quot; in the POSIX locale, in &quot;1234567,89&quot; in the nl_NL locale, and in &quot;1.234.567,89&quot; in the da_DK locale.</p> <h3>Flag characters</h3>
+</pre><p>results in &quot;1234567.89&quot; in the POSIX locale, in &quot;1234567,89&quot; in the nl_NL locale, and in &quot;1.234.567,89&quot; in the da_DK locale.</p> <h3>Flag characters</h3>
 <p>The character % is followed by zero or more of the following flags:</p>
 <dl> 
 <dt><b>#</b></dt> 
@@ -193,22 +189,18 @@ int vdprintf(int fd,
 <pre>#include &lt;math.h&gt;
 #include &lt;stdio.h&gt;
 fprintf(stdout, &quot;pi = %.5f\n&quot;, 4 * atan(1.0));
-</pre>
-<p>To print a date and time in the form &quot;Sunday, July 3, 10:02&quot;, where <i>weekday</i> and <i>month</i> are pointers to strings:</p>
+</pre><p>To print a date and time in the form &quot;Sunday, July 3, 10:02&quot;, where <i>weekday</i> and <i>month</i> are pointers to strings:</p>
 
 <pre>#include &lt;stdio.h&gt;
 fprintf(stdout, &quot;%s, %s %d, %.2d:%.2d\n&quot;,
         weekday, month, day, hour, min);
-</pre>
-<p>Many countries use the day-month-year order. Hence, an internationalized version must be able to print the arguments in an order specified by the format:</p>
+</pre><p>Many countries use the day-month-year order. Hence, an internationalized version must be able to print the arguments in an order specified by the format:</p>
 
 <pre>#include &lt;stdio.h&gt;
 fprintf(stdout, format,
         weekday, month, day, hour, min);
-</pre>
-<p>where <i>format</i> depends on locale, and may permute the arguments. With the value:</p>
+</pre><p>where <i>format</i> depends on locale, and may permute the arguments. With the value:</p>
 
 <pre>&quot;%1$s, %3$d. %2$s, %4$d:%5$.2d\n&quot;
-</pre>
-<p>one might obtain &quot;Sonntag, 3. Juli, 10:02&quot;.</p> <h2>SEE ALSO</h2>
+</pre><p>one might obtain &quot;Sonntag, 3. Juli, 10:02&quot;.</p> <h2>SEE ALSO</h2>
 <p><b><a href="/docs/linux/man/1-printf/">printf</a></b>(1), <b><a href="/docs/linux/man/3-asprintf/">asprintf</a></b>(3), <b><a href="/docs/linux/man/3-puts/">puts</a></b>(3), <b><a href="/docs/linux/man/3-scanf/">scanf</a></b>(3), <b><a href="/docs/linux/man/3-setlocale/">setlocale</a></b>(3), <b><a href="/docs/linux/man/3-snprintf/">snprintf</a></b>(3), <b><a href="/docs/linux/man/3-strfromd/">strfromd</a></b>(3), <b><a href="/docs/linux/man/3-wcrtomb/">wcrtomb</a></b>(3), <b><a href="/docs/linux/man/3-wprintf/">wprintf</a></b>(3), <b><a href="/docs/linux/man/5-locale/">locale</a></b>(5)</p>

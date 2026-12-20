@@ -25,9 +25,7 @@ void *reallocarray(void *_Nullable p, size_t n, size_t size);</code></pre><p>Fea
 <p>If the multiplication of <i>n</i> and <i>size</i> would result in integer overflow, then <b>calloc</b>() returns an error. By contrast, an integer overflow would not be detected in the following call to <b>malloc</b>(), with the result that an incorrectly sized block of memory would be allocated:</p>
 
 <pre>malloc(n * size);
-</pre>
-
-<h3>realloc()</h3>
+</pre><h3>realloc()</h3>
 <p>The <b>realloc</b>() function changes the size of the memory block pointed to by <i>p</i> to <i>size</i> bytes. The contents of the memory will be unchanged in the range from the start of the region up to the minimum of the old and new sizes. If the new size is larger than the old size, the added memory will <i>not</i> be initialized.</p>
 <p>If <i>p</i> is NULL, then the call is equivalent to <i>malloc(size)</i>, for all values of <i>size</i>.</p>
 <p>If <i>size</i> is equal to zero, and <i>p</i> is not NULL, then the call is equivalent to <i>free(p)</i> (but see &quot;Nonportable behavior&quot; for portability issues).</p>
@@ -35,8 +33,7 @@ void *reallocarray(void *_Nullable p, size_t n, size_t size);</code></pre><p>Fea
 <p>The <b>reallocarray</b>() function changes the size of (and possibly moves) the memory block pointed to by <i>p</i> to be large enough for an array of <i>n</i> elements, each of which is <i>size</i> bytes. It is equivalent to the call</p>
 
 <pre>realloc(p, n * size);
-</pre>
-<p>However, unlike that <b>realloc</b>() call, <b>reallocarray</b>() fails safely in the case where the multiplication would overflow. If such an overflow occurs, <b>reallocarray</b>() returns an error.</p> <h2>RETURN VALUE</h2>
+</pre><p>However, unlike that <b>realloc</b>() call, <b>reallocarray</b>() fails safely in the case where the multiplication would overflow. If such an overflow occurs, <b>reallocarray</b>() returns an error.</p> <h2>RETURN VALUE</h2>
 <p>The <b>malloc</b>(), <b>calloc</b>(), <b>realloc</b>(), and <b>reallocarray</b>() functions return a pointer to the allocated memory, which is suitably aligned for any type that fits into the requested size or less. On error, these functions return NULL and set <i>errno</i>. Attempting to allocate more than <b>PTRDIFF_MAX</b> bytes is considered an error, as an object that large could cause later pointer subtraction to overflow.</p>
 <p>The <b>free</b>() function returns no value, and preserves <i>errno</i>.</p>
 <p>The <b>realloc</b>() and <b>reallocarray</b>() functions return NULL if <i>p</i> is not NULL and the requested size is zero; this is not considered an error. (See &quot;Nonportable behavior&quot; for portability issues.) Otherwise, the returned pointer may be the same as <i>p</i> if the allocation was not moved (e.g., there was room to expand the allocation in-place), or different from <i>p</i> if the allocation was moved to a new address. If these functions fail, the original block is left untouched; it is not freed or moved.</p> <h2>ERRORS</h2>

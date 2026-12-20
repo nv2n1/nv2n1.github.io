@@ -43,13 +43,11 @@ int close_range(unsigned int first, unsigned int last, int flags);</code></pre><
 <pre>/* we don't want anything past stderr here */
 close_range(3, ~0U, CLOSE_RANGE_UNSHARE);
 execve(....);
-</pre>
-<p><b>CLOSE_RANGE_UNSHARE</b> is conceptually equivalent to</p>
+</pre><p><b>CLOSE_RANGE_UNSHARE</b> is conceptually equivalent to</p>
 
 <pre>unshare(CLONE_FILES);
 close_range(first, last, 0);
-</pre>
-<p>but can be more efficient: if the unshared range extends past the current maximum number of file descriptors allocated in the caller's file descriptor table (the common case when <i>last</i> is ~0U), the kernel will unshare a new file descriptor table for the caller up to <i>first</i>, copying as few file descriptors as possible. This avoids subsequent <b><a href="/docs/linux/man/2-close/">close</a></b>(2) calls entirely; the whole operation is complete once the table is unshared.</p> <h3>Closing files on <i>exec</i></h3>
+</pre><p>but can be more efficient: if the unshared range extends past the current maximum number of file descriptors allocated in the caller's file descriptor table (the common case when <i>last</i> is ~0U), the kernel will unshare a new file descriptor table for the caller up to <i>first</i>, copying as few file descriptors as possible. This avoids subsequent <b><a href="/docs/linux/man/2-close/">close</a></b>(2) calls entirely; the whole operation is complete once the table is unshared.</p> <h3>Closing files on <i>exec</i></h3>
 <p>This is particularly useful in cases where multiple pre-<b>exec</b> setup steps risk conflicting with each other. For example, setting up a <b><a href="/docs/linux/man/2-seccomp/">seccomp</a></b>(2) profile can conflict with a <b>close_range</b>() call: if the file descriptors are closed before the <b><a href="/docs/linux/man/2-seccomp/">seccomp</a></b>(2) profile is set up, the profile setup can't use them itself, or control their closure; if the file descriptors are closed afterwards, the seccomp profile can't block the <b>close_range</b>() call or any fallbacks. Using <b>CLOSE_RANGE_CLOEXEC</b> avoids this: the descriptors can be marked before the <b><a href="/docs/linux/man/2-seccomp/">seccomp</a></b>(2) profile is set up, and the profile can control access to <b>close_range</b>() without affecting the calling process.</p> <h2>EXAMPLES</h2>
 <p>The program shown below opens the files named in its command-line arguments, displays the list of files that it has opened (by iterating through the entries in <i>/proc/PID/fd</i>), uses <b>close_range</b>() to close all file descriptors greater than or equal to 3, and then once more displays the process's list of open files. The following example demonstrates the use of the program:</p>
 
@@ -70,8 +68,7 @@ $<b> ./a.out /tmp/a /tmp/b /tmp/c</b>;
 /proc/self/fd/1 ==&gt; /dev/pts/1
 /proc/self/fd/2 ==&gt; /dev/pts/1
 /proc/self/fd/3 ==&gt; /proc/9005/fd
-</pre>
-<p>Note that the lines showing the pathname <i>/proc/9005/fd</i> result from the calls to <b>opendir</b>(3).</p> <h3>Program source</h3>
+</pre><p>Note that the lines showing the pathname <i>/proc/9005/fd</i> result from the calls to <b>opendir</b>(3).</p> <h3>Program source</h3>
 
 <pre>#define _GNU_SOURCE
 #include &lt;dirent.h&gt;

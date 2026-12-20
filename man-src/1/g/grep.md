@@ -224,8 +224,7 @@ description: "grep, egrep, fgrep, rgrep – print lines that match patterns"
 
 <pre>$ <b>grep</b> -n -- 'f.*\.c$' *g*.h /dev/null
 argmatch.h:1:/* definitions and prototypes for argmatch.c
-</pre>
-<p>The only line that matches is line 1 of argmatch.h. Note that the regular expression syntax used in the pattern differs from the globbing syntax that the shell uses to match file names.</p> <h2>SEE ALSO</h2> <h3>Regular Manual Pages</h3>
+</pre><p>The only line that matches is line 1 of argmatch.h. Note that the regular expression syntax used in the pattern differs from the globbing syntax that the shell uses to match file names.</p> <h2>SEE ALSO</h2> <h3>Regular Manual Pages</h3>
 <p><b><a href="/docs/linux/man/1-awk/">awk</a></b>(1), <b><a href="/docs/linux/man/1-cmp/">cmp</a></b>(1), <b><a href="/docs/linux/man/1-diff/">diff</a></b>(1), <b><a href="/docs/linux/man/1-find/">find</a></b>(1), <b><a href="/docs/linux/man/1-perl/">perl</a></b>(1), <b><a href="/docs/linux/man/1-sed/">sed</a></b>(1), <b><a href="/docs/linux/man/1-sort/">sort</a></b>(1), <b><a href="/docs/linux/man/1-xargs/">xargs</a></b>(1), <b><a href="/docs/linux/man/2-read/">read</a></b>(2), <b><a href="/docs/linux/man/3-pcre2/">pcre2</a></b>(3), <b><a href="/docs/linux/man/3-pcre2syntax/">pcre2syntax</a></b>(3), <b><a href="/docs/linux/man/3-pcre2pattern/">pcre2pattern</a></b>(3), <b><a href="/docs/linux/man/5-terminfo/">terminfo</a></b>(5), <b><a href="/docs/linux/man/7-glob/">glob</a></b>(7), <b><a href="/docs/linux/man/7-regex/">regex</a></b>(7)</p> <h3>Full Documentation</h3>
 <p>A complete manual &lt;https://www.gnu.org/software/grep/manual/&gt; is available. If the <b>info</b> and <b>grep</b> programs are properly installed at your site, the command</p>
 <dl> 

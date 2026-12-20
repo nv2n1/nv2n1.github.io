@@ -36,6 +36,5 @@ description: "passwd – the password file"
 <p>/etc/shadow</p>
 <p>Optional encrypted password file.</p>
 <p>/etc/passwd-</p>
-Backup file for /etc/passwd.
-<p>Note that this file is used by the tools of the shadow toolsuite, but not by all user and password management tools.</p> <h2>SEE ALSO</h2>
+<p>Backup file for /etc/passwd.</p><p>Note that this file is used by the tools of the shadow toolsuite, but not by all user and password management tools.</p> <h2>SEE ALSO</h2>
 <p><b><a href="/docs/linux/man/3-crypt/">crypt</a></b>(3), <b><a href="/docs/linux/man/1-getent/">getent</a></b>(1), <b><a href="/docs/linux/man/3-getpwnam/">getpwnam</a></b>(3), <b><a href="/docs/linux/man/1-login/">login</a></b>(1), <b><a href="/docs/linux/man/1-passwd/">passwd</a></b>(1), <b><a href="/docs/linux/man/8-pwck/">pwck</a></b>(8), <b><a href="/docs/linux/man/8-pwconv/">pwconv</a></b>(8), <b><a href="/docs/linux/man/8-pwunconv/">pwunconv</a></b>(8), <b><a href="/docs/linux/man/5-shadow/">shadow</a></b>(5), <b><a href="/docs/linux/man/1-su/">su</a></b>(1), <b><a href="/docs/linux/man/8-sulogin/">sulogin</a></b>(8).</p>

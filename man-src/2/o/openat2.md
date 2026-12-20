@@ -158,13 +158,11 @@ long syscall(SYS_openat2, int dirfd, const char *path,
 
 <pre>struct open_how how = { .flags = O_RDWR,
                         .resolve = RESOLVE_IN_ROOT };
-</pre>
-<p>or explicitly using <b><a href="/docs/linux/man/3-memset/">memset</a></b>(3) or similar:</p>
+</pre><p>or explicitly using <b><a href="/docs/linux/man/3-memset/">memset</a></b>(3) or similar:</p>
 
 <pre>struct open_how how;
 memset(&amp;how, 0, sizeof(how));
 how.flags = O_RDWR;
 how.resolve = RESOLVE_IN_ROOT;
-</pre>
-<p>A user-space application that wishes to determine which extensions the running kernel supports can do so by conducting a binary search on <i>size</i> with a structure which has every byte nonzero (to find the largest value which doesn't produce an error of <b>E2BIG</b>).</p> <h2>SEE ALSO</h2>
+</pre><p>A user-space application that wishes to determine which extensions the running kernel supports can do so by conducting a binary search on <i>size</i> with a structure which has every byte nonzero (to find the largest value which doesn't produce an error of <b>E2BIG</b>).</p> <h2>SEE ALSO</h2>
 <p><b><a href="/docs/linux/man/2-openat/">openat</a></b>(2), <b>open_how</b>(2type), <b><a href="/docs/linux/man/7-path_resolution/">path_resolution</a></b>(7), <b><a href="/docs/linux/man/7-symlink/">symlink</a></b>(7)</p>

@@ -15,9 +15,7 @@ description: "null, zero – data sink"
 <pre>mknod -m 666 /dev/null c 1 3
 mknod -m 666 /dev/zero c 1 5
 chown root:root /dev/null /dev/zero
-</pre>
-
-<h2>FILES</h2>
+</pre><h2>FILES</h2>
 <p><i>/dev/null</i> <br/> <i>/dev/zero</i></p> <h2>NOTES</h2>
 <p>If these devices are not writable and readable for all users, many programs will act strangely.</p>
 <p>Since Linux 2.6.31, reads from <i>/dev/zero</i> are interruptible by signals. (This change was made to help with bad latencies for large reads from <i>/dev/zero</i>.)</p> <h2>SEE ALSO</h2>
