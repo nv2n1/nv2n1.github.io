@@ -82,6 +82,13 @@ class Linkify(unittest.TestCase):
         self.assertEqual(out, 'See <a href="/docs/linux/man/8-sshd/">sshd</a>(8)'
                               ' for details.')
 
+    def test_pattern_cannot_match_other_a_tags(self):
+        # <abbr> must not be mistaken for an <a> element
+        x = 'an <abbr title="anchor">abbr</abbr> <a class="link-man">sshd(8)</a>'
+        out = convert.linkify(x, self.KNOWN)
+        self.assertIn('<abbr title="anchor">abbr</abbr>', out)
+        self.assertNotIn('<p>an <abbr', out)
+
     def test_unknown_manlink_unwrapped_to_text(self):
         x = 'See <a class="link-man">nosuch(8)</a> for details.'
         self.assertEqual(convert.linkify(x, self.KNOWN),

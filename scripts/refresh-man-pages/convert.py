@@ -268,7 +268,7 @@ def linkify(x, known):
                     f"{name}</a>({sub})")
         return inner  # unknown target: plain text, like the old pages
 
-    x = re.sub(r"<a(?![^>]*href=)[^>]*>(.*?)</a>", manlink, x, flags=re.S)
+    x = re.sub(r"<a(?![^>]*href=)(?:\s[^>]*)?>(.*?)</a>", manlink, x, flags=re.S)
 
     segs = re.split(r"(<pre>.*?</pre>|<a[^>]*>.*?</a>)", x, flags=re.S)
     for i, seg in enumerate(segs):
@@ -358,6 +358,10 @@ def render(sec, name, known, mode="update"):
     # site convention: drop a leading NAME/DESCRIPTION/SYNOPSIS heading
     body = re.sub(r"^<h2>\s*(NAME|INTRO|INTRODUCTION|DESCRIPTION|SYNOPSIS)\s*</h2>\s*",
                   "", body, flags=re.I)
+    # mdoc .Nd renders an em dash; the NAME line uses the site's en dash
+    first_p = re.match(r"^<p>.*?</p>", body, re.S)
+    if first_p and "\u2014" in first_p.group(0):
+        body = body.replace("\u2014", "\u2013", 1)
     body = decode_numeric_entities(body)
     base = os.path.basename(src).removesuffix(".gz")
     page_name = re.sub(r"\.[^.]*$", "", base)
