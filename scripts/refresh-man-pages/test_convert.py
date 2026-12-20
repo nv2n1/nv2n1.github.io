@@ -82,6 +82,32 @@ class Linkify(unittest.TestCase):
         self.assertEqual(out, 'See <a href="/docs/linux/man/8-sshd/">sshd</a>(8)'
                               ' for details.')
 
+    def test_pattern_cannot_match_other_a_tags(self):
+        # <abbr> must not be mistaken for an <a> element, even when its text
+        # looks like a man reference (the old pattern rewrote it), and a real
+        # anchor in the same text must still be linkified
+        x = ('an <abbr>sshd(8)</abbr> and '
+             '<a class="link-man">sshd(8)</a> for details.')
+        out = convert.linkify(x, self.KNOWN)
+        self.assertIn("<abbr>sshd(8)</abbr>", out)
+        self.assertIn('<a href="/docs/linux/man/8-sshd/">sshd</a>(8)', out)
+
+    def test_italic_ref_with_section_inside_tag(self):
+        # curl(1) style: <i>libcurl(3)</i>
+        x = '<p>See the <i>libcurl(3)</i> man page.</p>'
+        out = convert.linkify(x, {"3": {"libcurl"}})
+        self.assertEqual(out, '<p>See the <i><a href="/docs/linux/man/3-libcurl/">'
+                              'libcurl</a>(3)</i> man page.</p>')
+
+    def test_fix_name_dash(self):
+        body = "<p><code>ssh</code> \u2014 OpenSSH remote login client</p>"
+        out = convert.fix_name_dash(body)
+        self.assertIn("\u2013", out)
+        self.assertNotIn("\u2014", out)
+        # already an en dash: untouched
+        self.assertEqual(convert.fix_name_dash("<p>ls \u2013 list</p>"),
+                         "<p>ls \u2013 list</p>")
+
     def test_unknown_manlink_unwrapped_to_text(self):
         x = 'See <a class="link-man">nosuch(8)</a> for details.'
         self.assertEqual(convert.linkify(x, self.KNOWN),
