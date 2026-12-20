@@ -22,9 +22,29 @@ import sys
 
 MAN_ROOT = os.environ.get("MAN_ROOT", "/usr/share/man")
 
-BLOCK_RE = re.compile(
-    r"<pre>.*?</pre>|<p>.*?</p>|<dl>.*?</dl>|<ul>.*?</ul>|<table>.*?</table>",
-    re.S)
+# Block-level elements mandoc emits (ol for .Bl -enum lists). Nesting-aware
+# handling matters for mdoc pages: mandoc puts <dl> directly inside <dd>.
+BLOCK_TAGS = ("p", "pre", "dl", "ul", "ol", "table", "h2", "h3", "div")
+TAG_RE = re.compile(r"<(/?)([a-zA-Z][a-zA-Z0-9]*)((?:\s[^>]*)?)>")
+
+def top_level_blocks(x):
+    """Spans (start, end) of top-level block elements in x, tracking tag
+    depth so nested lists (e.g. <dl> inside <dd>) stay inside their parent.
+    Text outside these spans is bare top-level text."""
+    spans, start, depth = [], None, 0
+    for m in TAG_RE.finditer(x):
+        if m.group(2).lower() not in BLOCK_TAGS:
+            continue
+        if m.group(1):  # closing tag
+            depth = max(0, depth - 1)
+            if depth == 0 and start is not None:
+                spans.append((start, m.end()))
+                start = None
+        else:
+            if depth == 0:
+                start = m.start()
+            depth += 1
+    return spans
 
 def load_known_pages(manifest_path):
     """Map section -> set of lowercase page names, from the repo manifest."""
@@ -80,25 +100,24 @@ def strip_attrs(x):
     x = re.sub(r'\s+id="[^"]*"', "", x)
     return x
 
-BLOCK_SPLIT_RE = re.compile(
-    r"(<div(?:\s[^>]*)?>.*?</div>|<pre(?:\s[^>]*)?>.*?</pre>"
-    r"|<p(?:\s[^>]*)?>.*?</p>|<dl(?:\s[^>]*)?>.*?</dl>"
-    r"|<ul(?:\s[^>]*)?>.*?</ul>|<table(?:\s[^>]*)?>.*?</table>"
-    r"|<h2(?:\s[^>]*)?>.*?</h2>|<h3(?:\s[^>]*)?>.*?</h3>)", re.S)
-BLOCK_OPEN_RE = re.compile(r"<(?:p|pre|dl|ul|table|h[23]|div)(?:\s[^>]*)?>")
-
 def wrap_bare_text(x):
     """Wrap bare top-level text runs (mandoc emits them for man pages whose
     text lines sit between .Bd displays without a .PP) in paragraphs."""
-    fixed = []
-    for part in BLOCK_SPLIT_RE.split(x):
-        if BLOCK_OPEN_RE.match(part):
-            fixed.append(part)
-        elif part.strip():
-            fixed.append("<p>" + part.strip() + "</p>")
+    out, pos = [], 0
+    for start, end in top_level_blocks(x):
+        seg = x[pos:start]
+        if seg.strip():
+            out.append("<p>" + seg.strip() + "</p>")
         else:
-            fixed.append(part)
-    return "".join(fixed)
+            out.append(seg)
+        out.append(x[start:end])
+        pos = end
+    tail = x[pos:]
+    if tail.strip():
+        out.append("<p>" + tail.strip() + "</p>")
+    else:
+        out.append(tail)
+    return "".join(out)
 
 def unwrap_block_divs(x):
     """mandoc's <div class="Bd-indent"> wrappers: if the div's content holds
@@ -123,7 +142,7 @@ def unwrap_block_divs(x):
         if close_m is None:  # unbalanced; bail out
             return x[:m.start()] + x[m.end():]
         inner = x[m.end():close_m.start()]
-        if re.search(r"<(?:p|pre|dl|ul|table|h[23]|div)[\s>]", inner):
+        if re.search(r"<(?:p|pre|dl|ul|ol|table|h[23]|div)[\s>]", inner):
             # keep block children, but wrap bare text runs (before, between,
             # or after them) in paragraphs so no text is left unwrapped
             x = x[:m.start()] + wrap_bare_text(inner) + x[close_m.end():]
@@ -170,7 +189,7 @@ def synopsis_to_pre(x):
         if part.startswith("<h2>") and inline_text(part).upper() == "SYNOPSIS":
             tail = parts[i + 1] if i + 1 < len(parts) else ""
             nxt = re.split(r"<h2>", tail, maxsplit=1)[0]
-            blocks = BLOCK_RE.findall(nxt)
+            blocks = [nxt[s:e] for s, e in top_level_blocks(nxt)]
             if not blocks:
                 continue
             code, out, p_orig = [], [], []
@@ -234,6 +253,23 @@ def unwrap_html(x):
 
 def linkify(x, known):
     """Turn name(N) references into links to existing repo pages."""
+    # mdoc pages: mandoc emits .Xr references as href-less anchors
+    # (<a class="link-man">sshd(8)</a>); give them site hrefs, and unwrap
+    # the ones pointing at pages the site does not have
+    def manlink(m):
+        inner = m.group(1)
+        mm = re.fullmatch(r"\s*([A-Za-z][A-Za-z0-9_.@+-]{0,60})"
+                          r"\((\d[a-z]{0,6})\)\s*", inner)
+        if not mm:
+            return m.group(0)
+        name, sub = mm.group(1), mm.group(2)
+        if sub[0] in known and name.lower() in known[sub[0]]:
+            return (f'<a href="/docs/linux/man/{sub[0]}-{name.lower()}/">'
+                    f"{name}</a>({sub})")
+        return inner  # unknown target: plain text, like the old pages
+
+    x = re.sub(r"<a(?![^>]*href=)[^>]*>(.*?)</a>", manlink, x, flags=re.S)
+
     segs = re.split(r"(<pre>.*?</pre>|<a[^>]*>.*?</a>)", x, flags=re.S)
     for i, seg in enumerate(segs):
         if seg.startswith(("<pre>", "<a")):

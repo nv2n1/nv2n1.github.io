@@ -1,0 +1,112 @@
+#!/usr/bin/env python3
+"""Unit tests for the pure helpers in convert.py (no container needed).
+
+Run: python3 scripts/refresh-man-pages/test_convert.py
+"""
+import importlib.util
+import os
+import unittest
+
+spec = importlib.util.spec_from_file_location(
+    "convert", os.path.join(os.path.dirname(__file__), "convert.py"))
+convert = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(convert)
+
+# mdoc nested .Bl -tag lists: mandoc puts <dl> directly inside <dd>
+NESTED_DL = ('<dl><dt>-a</dt><dd>outer<dl><dt>-b</dt><dd>inner</dd></dl>'
+             '</dd><dt>-c</dt><dd>outer2</dd></dl>')
+
+class TopLevelBlocks(unittest.TestCase):
+    def test_nested_dl_is_one_span(self):
+        x = "x " + NESTED_DL + " y"
+        spans = convert.top_level_blocks(x)
+        self.assertEqual(len(spans), 1)
+        s, e = spans[0]
+        self.assertEqual(x[s:e], NESTED_DL)
+
+    def test_span_covers_whole_nested_list(self):
+        x = "a<dl><dt>1</dt><dd>o<dl><dt>2</dt><dd>i</dd></dl></dd></dl>b"
+        spans = convert.top_level_blocks(x)
+        self.assertEqual(len(spans), 1)
+        self.assertEqual(x[spans[0][0]:spans[0][1]], x[1:len(x) - 1])
+
+class WrapBareText(unittest.TestCase):
+    def test_bare_text_around_nested_dl(self):
+        out = convert.wrap_bare_text("before " + NESTED_DL + " after")
+        self.assertTrue(out.startswith("<p>before</p>"))
+        self.assertTrue(out.endswith("<p>after</p>"))
+        self.assertIn(NESTED_DL, out)
+        inner = out[out.index("<dl>"):out.rindex("</dl>")]
+        self.assertNotIn("<p>", inner)
+
+    def test_ol_not_wrapped(self):
+        out = convert.wrap_bare_text("intro\n<ol><li>one</li></ol>\ntail")
+        self.assertNotIn("<p><ol>", out)
+        self.assertIn("<ol><li>one</li></ol>", out)
+        self.assertIn("<p>intro</p>", out)
+        self.assertIn("<p>tail</p>", out)
+
+    def test_no_double_wrap_of_paragraphs(self):
+        x = '<h2>NAME</h2><p class="Pp">cmd - desc</p>'
+        self.assertEqual(convert.wrap_bare_text(x), x)
+
+    def test_plain_paragraph_untouched(self):
+        x = "<p>already wrapped</p>"
+        self.assertEqual(convert.wrap_bare_text(x), x)
+
+class UnwrapBlockDivs(unittest.TestCase):
+    def test_mixed_content_div(self):
+        # systemctl(1) case: bare text plus a block inside one div
+        x = '<div class="Bd-indent">lead-in <p>block</p></div>'
+        self.assertEqual(convert.unwrap_block_divs(x), "<p>lead-in</p><p>block</p>")
+
+    def test_inline_div_becomes_paragraph(self):
+        self.assertEqual(convert.unwrap_block_divs("<div>just text</div>"),
+                         "<p>just text</p>")
+
+    def test_block_only_div_unwrapped(self):
+        self.assertEqual(convert.unwrap_block_divs("<div><dl><dt>a</dt></dl></div>"),
+                         "<dl><dt>a</dt></dl>")
+
+class DecodeNumericEntities(unittest.TestCase):
+    def test_decodes_non_ascii_only(self):
+        out = convert.decode_numeric_entities("&#8211; &#160; &#38; &#60; &#62;")
+        self.assertEqual(out, "\u2013 \u00a0 &#38; &#60; &#62;")
+
+class Linkify(unittest.TestCase):
+    KNOWN = {"8": {"sshd"}, "7": {"feature_test_macros"}}
+
+    def test_mdoc_manlink_anchor_gets_href(self):
+        x = 'See <a class="link-man">sshd(8)</a> for details.'
+        out = convert.linkify(x, self.KNOWN)
+        self.assertEqual(out, 'See <a href="/docs/linux/man/8-sshd/">sshd</a>(8)'
+                              ' for details.')
+
+    def test_unknown_manlink_unwrapped_to_text(self):
+        x = 'See <a class="link-man">nosuch(8)</a> for details.'
+        self.assertEqual(convert.linkify(x, self.KNOWN),
+                         "See nosuch(8) for details.")
+
+    def test_external_links_untouched(self):
+        x = 'site <a href="https://example.net/">x(8)</a> end'
+        self.assertEqual(convert.linkify(x, self.KNOWN), x)
+
+    def test_bold_reference_linked(self):
+        out = convert.linkify("<p><b>sshd</b>(8) daemon</p>", self.KNOWN)
+        self.assertIn('<a href="/docs/linux/man/8-sshd/">sshd</a>', out)
+
+class SynopsisToPre(unittest.TestCase):
+    def test_keeps_ol_block(self):
+        x = ('<h2>SYNOPSIS</h2><p>prog [options]</p>'
+             '<ol><li>a</li></ol><h2>DESCRIPTION</h2><p>body</p>')
+        out = convert.synopsis_to_pre(x)
+        self.assertIn("<ol><li>a</li></ol>", out)
+        self.assertNotIn("<p><ol>", out)
+
+    def test_gnu_synopsis_becomes_pre(self):
+        x = '<h2>SYNOPSIS</h2><p><b>prog</b> [options]...</p><h2>DESC</h2><p>d</p>'
+        out = convert.synopsis_to_pre(x)
+        self.assertIn("<pre><code>prog [options]...</code></pre>", out)
+
+if __name__ == "__main__":
+    unittest.main()
