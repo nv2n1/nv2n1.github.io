@@ -63,11 +63,14 @@ def find_source(sec, name):
     candidates = [f"{MAN_ROOT}/man{sec}/{name}.{sec}.gz",
                   f"{MAN_ROOT}/man{sec}/{name}.{sec}",
                   f"{MAN_ROOT}/man{sec}/{name}.{sec}posix.gz",
-                  f"{MAN_ROOT}/man{sec}/{name}.{sec}posix"]
+                  f"{MAN_ROOT}/man{sec}/{name}.{sec}posix",
+                  # implementation-suffixed pages, e.g. sudo.ws.8.gz on
+                  # Ubuntu 26.10 (upstream project suffix)
+                  f"{MAN_ROOT}/man{sec}/{name}.ws.{sec}.gz"]
     for c in candidates:
         if os.path.isfile(c):
             return c, sec
-    hits = sorted(glob.glob(f"{MAN_ROOT}/man{sec}/{name}.{sec}*.gz"))
+    hits = sorted(glob.glob(f"{MAN_ROOT}/man{sec}/{name}*.gz"))
     if hits:
         plain = [h for h in hits
                  if re.match(rf"{re.escape(name)}\.{sec}\.gz$", os.path.basename(h))]
@@ -375,7 +378,9 @@ def render(sec, name, known, mode="update"):
     body = fix_name_dash(body)
     base = os.path.basename(src).removesuffix(".gz")
     page_name = re.sub(r"\.[^.]*$", "", base)
-    desc = extract_description(body, page_name)
+    # in update mode the repo's name is canonical even when the source file
+    # carries an implementation suffix (sudo.ws.8.gz -> sudo)
+    desc = extract_description(body, name if mode == "update" else page_name)
     if mode == "update":
         fm = {"title": f"{name}({sec})", "name": name, "section": sec,
               "letter": name[0].lower(), "url": f"/docs/linux/man/{sec}-{name}/",
