@@ -4,9 +4,13 @@
 Run: python3 scripts/refresh-man-pages/test_convert.py
 """
 import importlib.util
+import json
 import os
+import subprocess
+import sys
 import tempfile
 import unittest
+from unittest import mock
 
 spec = importlib.util.spec_from_file_location(
     "convert", os.path.join(os.path.dirname(__file__), "convert.py"))
@@ -164,6 +168,75 @@ class FindSource(unittest.TestCase):
                 self.assertTrue(path.endswith("/man8/sudo.ws.8.gz"))
             finally:
                 convert.MAN_ROOT = old
+
+    def test_resolves_mixed_case_filename(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self._setup_man(tmp, "4", ["ttyS.4.gz"])
+            old = convert.MAN_ROOT
+            convert.MAN_ROOT = tmp
+            try:
+                path, sec = convert.find_source("4", "ttys")
+                self.assertEqual(sec, "4")
+                self.assertIsNotNone(path)
+                self.assertTrue(os.path.isfile(path))
+                self.assertEqual(os.path.basename(path).lower(), "ttys.4.gz")
+            finally:
+                convert.MAN_ROOT = old
+
+
+class RunBatch(unittest.TestCase):
+    def test_per_page_exception_does_not_abort_batch(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            outdir = os.path.join(tmp, "out")
+
+            def fake_render(sec, name, known, mode="update"):
+                if name == "boom":
+                    raise RuntimeError("corrupt roff")
+                fm = {"title": f"{name}({sec})", "name": name, "section": sec,
+                      "letter": name[0], "url": f"/docs/linux/man/{sec}-{name}/",
+                      "description": f"{name} \u2013 ok"}
+                return fm, f"<p>{name} \u2013 ok</p>", {
+                    "spec": f"{sec}:{name}", "status": mode,
+                    "src": f"/usr/share/man/man{sec}/{name}.{sec}.gz",
+                    "description": fm["description"],
+                }
+
+            with mock.patch.object(convert, "render", side_effect=fake_render):
+                n_ok = convert.run_batch(
+                    [("1", "boom", "update"), ("1", "ok", "update")],
+                    outdir, {}, workers=1, quiet=True,
+                )
+            self.assertEqual(n_ok, 1)
+            with open(os.path.join(outdir, "report.jsonl"), encoding="utf-8") as f:
+                recs = [json.loads(l) for l in f]
+            self.assertEqual(len(recs), 2)
+            self.assertEqual(recs[0]["status"], "error")
+            self.assertIn("RuntimeError", recs[0]["error"])
+            self.assertEqual(recs[1]["status"], "update")
+            self.assertTrue(os.path.isfile(recs[1]["path"]))
+
+    def test_multiprocess_workers_cli(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            batch = os.path.join(tmp, "batch.txt")
+            outdir = os.path.join(tmp, "out")
+            manifest = os.path.join(tmp, "manifest.jsonl")
+            with open(batch, "w", encoding="utf-8") as f:
+                f.write("1:missing_a\n2:missing_b\n")
+            open(manifest, "w", encoding="utf-8").close()
+
+            env = os.environ.copy()
+            env["MAN_ROOT"] = tmp
+            script = os.path.join(os.path.dirname(__file__), "convert.py")
+            res = subprocess.run(
+                [sys.executable, script, batch, outdir, manifest,
+                 "--workers", "2", "--quiet"],
+                env=env, capture_output=True, text=True,
+            )
+            self.assertEqual(res.returncode, 0, res.stderr)
+            with open(os.path.join(outdir, "report.jsonl"), encoding="utf-8") as f:
+                recs = [json.loads(l) for l in f]
+            self.assertEqual([r["spec"] for r in recs], ["1:missing_a", "2:missing_b"])
+            self.assertTrue(all(r["status"] == "missing" for r in recs))
 
 if __name__ == "__main__":
     unittest.main()

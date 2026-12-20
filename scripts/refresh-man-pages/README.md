@@ -86,8 +86,12 @@ python3 scripts/refresh-man-pages/refresh_all.py setup-container \
 ### 2. Discover refreshable pages
 
 ```bash
-python3 scripts/refresh-man-pages/refresh_all.py discover
+python3 scripts/refresh-man-pages/refresh_all.py discover \
+  --stale-out /tmp/man-refresh-work/stale.txt
 ```
+
+`--stale-out` lists manifest pages with no installed source in the container
+so you can decide which `--extra-packages` to install.
 
 ### 3. Run bulk regeneration (resumable, parallel, validated)
 
@@ -95,19 +99,23 @@ python3 scripts/refresh-man-pages/refresh_all.py discover
 # Dry run first (writes nothing to man-src/ or manifest.jsonl)
 python3 scripts/refresh-man-pages/refresh_all.py run --sections 1 --dry-run
 
-# Refresh all installed pages across all sections in 500-page chunks
+# Refresh in resumable, PR-sized runs (at most 500 changed pages per PR)
 python3 scripts/refresh-man-pages/refresh_all.py run \
   --sections 1,2,3,4,5,6,7,8 \
-  --chunk-size 500 --workers 8 \
+  --chunk-size 500 --max-changed 500 --workers 8 \
   --state-file /tmp/man-refresh.state --resume
 ```
 
-- Valid pages are written to `man-src/` and `manifest.jsonl` is updated
-  atomically (only changed descriptions; legacy lines stay byte-for-byte
-  untouched).
-- Any page that fails `validate.py` is **quarantined** (not written to
-  `man-src/`) and logged to `/tmp/man-refresh-work/failures.jsonl` and
+- Valid pages are written to `man-src/` and `manifest.jsonl` is synced
+  atomically **after each chunk** (before updating `--state-file`), so a
+  crash or `--max-changed` stop never leaves `manifest.jsonl` out of sync.
+- Any page that errors during conversion or fails `validate.py` is
+  **quarantined** (not written to `man-src/`) and logged to
+  `/tmp/man-refresh-work/failures.jsonl` and
   `/tmp/man-refresh-work/failures.batch`.
+- Specs not found in `MAN_ROOT` are written to
+  `/tmp/man-refresh-work/missing.batch`, and all modified repo-relative
+  paths are written to `/tmp/man-refresh-work/changed_files.txt`.
 - After fixing a converter edge case in `convert.py`, re-run only the
   failed pages:
 
@@ -118,16 +126,19 @@ python3 scripts/refresh-man-pages/refresh_all.py run \
 
 - Pass `--local` if running directly inside Linux / the container without
   Docker, `--add-new` to also add installed pages not yet in
-  `manifest.jsonl`, or `--json` for machine-readable stdout.
+  `manifest.jsonl`, or `--json` for machine-readable stdout. Note that
+  pages added via `--add-new` are not cross-linked from other pages
+  converted in the same run (since `manifest.jsonl` is loaded once per
+  invocation); a second pass links them.
 
 ### Low-token agent runbook (opencode / agy)
 
 To regenerate pages with minimal AI token usage, give the agent this loop:
 
-1. Run `refresh_all.py run --sections <...> --chunk-size 500 --workers 8 --state-file /tmp/man-refresh.state --resume --json` (or `--limit 500` per PR).
+1. Run `refresh_all.py run --sections <...> --chunk-size 500 --max-changed 500 --workers 8 --state-file /tmp/man-refresh.state --resume --json`.
 2. Read the compact JSON summary. Only open `failures.jsonl` if `validation_failed > 0`.
 3. If there are failures, fix the root cause in `convert.py`, add a unit test in `test_convert.py`, and retry with `--batch-file /tmp/man-refresh-work/failures.batch`.
-4. Verify with `python3 scripts/fix-man-headings.py man-src/` (0 fixes) and `hugo --quiet -d /tmp/hugo-test-build`, then open a PR.
+4. Verify with `python3 scripts/fix-man-headings.py man-src/` (0 fixes) and `hugo --quiet -d /tmp/hugo-test-build`, then open a PR (see `changed_files.txt` for the exact changed files).
 
 ## Manual single-batch workflow (`convert.py`)
 

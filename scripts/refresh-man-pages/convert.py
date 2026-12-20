@@ -12,7 +12,7 @@ to /docs/linux/man/<sec>-<name>/), and emit Hugo markdown. Reports one
 JSON line per page to <outdir>/report.jsonl.
 """
 import argparse
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor
 import glob
 import gzip
 import html as htmllib
@@ -23,6 +23,10 @@ import subprocess
 import sys
 
 MAN_ROOT = os.environ.get("MAN_ROOT", "/usr/share/man")
+
+# Implementation-specific filename suffixes before the section number
+# (e.g. sudo.ws.8.gz on Ubuntu 26.10). Shared with refresh_all.py.
+IMPL_SUFFIXES = ("ws",)
 
 # Block-level elements mandoc emits (ol for .Bl -enum lists). Nesting-aware
 # handling matters for mdoc pages: mandoc puts <dl> directly inside <dd>.
@@ -65,10 +69,10 @@ def find_source(sec, name):
     candidates = [f"{MAN_ROOT}/man{sec}/{name}.{sec}.gz",
                   f"{MAN_ROOT}/man{sec}/{name}.{sec}",
                   f"{MAN_ROOT}/man{sec}/{name}.{sec}posix.gz",
-                  f"{MAN_ROOT}/man{sec}/{name}.{sec}posix",
-                  # implementation-suffixed pages, e.g. sudo.ws.8.gz on
-                  # Ubuntu 26.10 (upstream project suffix)
-                  f"{MAN_ROOT}/man{sec}/{name}.ws.{sec}.gz"]
+                  f"{MAN_ROOT}/man{sec}/{name}.{sec}posix"]
+    for sfx in IMPL_SUFFIXES:
+        candidates.append(f"{MAN_ROOT}/man{sec}/{name}.{sfx}.{sec}.gz")
+        candidates.append(f"{MAN_ROOT}/man{sec}/{name}.{sfx}.{sec}")
     for c in candidates:
         if os.path.isfile(c):
             return c, sec
@@ -79,6 +83,24 @@ def find_source(sec, name):
         posix = [h for h in hits if ".posix" in h]
         for h in plain + posix + hits:
             return h, sec
+    # Case-insensitive fallback for mixed-case filenames (e.g. ttyS.4.gz
+    # when the repo's canonical name is lowercase "ttys").
+    sec_dir = os.path.join(MAN_ROOT, f"man{sec}")
+    if os.path.isdir(sec_dir):
+        sfx_alt = "|".join(re.escape(s) for s in IMPL_SUFFIXES)
+        pat = re.compile(
+            rf"^{re.escape(name)}(?:\.(?:{sfx_alt}))?\.{re.escape(sec)}(?:posix)?(?:\.gz)?$",
+            re.IGNORECASE,
+        )
+        ci_hits = sorted(
+            os.path.join(sec_dir, fn)
+            for fn in os.listdir(sec_dir)
+            if pat.match(fn) and os.path.isfile(os.path.join(sec_dir, fn))
+        )
+        if ci_hits:
+            plain = [h for h in ci_hits if "posix" not in os.path.basename(h).lower()]
+            for h in plain + ci_hits:
+                return h, sec
     return None, sec
 
 def read_source(path):
@@ -415,6 +437,70 @@ def write_page(outdir, fm, body):
         f.write("\n".join(lines))
     return p
 
+_WORKER_KNOWN = None
+_WORKER_OUTDIR = None
+
+
+def _init_worker(known, outdir, man_root):
+    global _WORKER_KNOWN, _WORKER_OUTDIR, MAN_ROOT
+    _WORKER_KNOWN = known
+    _WORKER_OUTDIR = outdir
+    MAN_ROOT = man_root
+
+
+def _process_task(item):
+    sec, name, mode = item
+    spec = f"{sec}:{name}"
+    try:
+        r = render(sec, name, _WORKER_KNOWN, mode)
+        if r[0] is None:
+            return r[1], False
+        fm, body, report = r
+        path = write_page(_WORKER_OUTDIR, fm, body)
+        report["path"] = path
+        return report, True
+    except Exception as exc:
+        return {
+            "spec": spec,
+            "status": "error",
+            "mode": mode,
+            "error": f"{type(exc).__name__}: {exc}",
+        }, False
+
+
+def run_batch(tasks, outdir, known, workers=1, quiet=False):
+    """Convert a list of (sec, name, mode) tasks and write report.jsonl."""
+    os.makedirs(outdir, exist_ok=True)
+    workers = max(1, workers)
+    n_ok = 0
+    report_path = os.path.join(outdir, "report.jsonl")
+    with open(report_path, "w", encoding="utf-8") as rep:
+        if workers == 1:
+            _init_worker(known, outdir, MAN_ROOT)
+            results = (_process_task(t) for t in tasks)
+            for report, ok in results:
+                rep.write(json.dumps(report, ensure_ascii=False) + "\n")
+                if ok:
+                    n_ok += 1
+                    if not quiet:
+                        print(f"{report['status']:8s} {report['spec']:12s} <- {report['src']}")
+        else:
+            with ProcessPoolExecutor(
+                max_workers=workers,
+                initializer=_init_worker,
+                initargs=(known, outdir, MAN_ROOT),
+            ) as ex:
+                for report, ok in ex.map(_process_task, tasks):
+                    rep.write(json.dumps(report, ensure_ascii=False) + "\n")
+                    if ok:
+                        n_ok += 1
+                        if not quiet:
+                            print(f"{report['status']:8s} {report['spec']:12s} <- {report['src']}")
+    if not quiet:
+        print(f"converted {n_ok} pages -> {outdir}")
+    return n_ok
+
+
 def main():
     ap = argparse.ArgumentParser(
         description="Convert Ubuntu man pages into systutorials.com man-src format.")
@@ -422,14 +508,12 @@ def main():
     ap.add_argument("outdir", help="Output directory for rendered markdown and report.jsonl")
     ap.add_argument("manifest", help="Path to man-src/manifest.jsonl")
     ap.add_argument("--workers", type=int, default=1,
-                    help="Parallel mandoc worker threads (default: 1)")
+                    help="Parallel mandoc worker processes (default: 1)")
     ap.add_argument("--quiet", action="store_true",
                     help="Suppress per-page progress lines")
     args = ap.parse_args()
 
     known = load_known_pages(args.manifest)
-    os.makedirs(args.outdir, exist_ok=True)
-
     tasks = []
     with open(args.batch_file, encoding="utf-8") as f:
         for line in f:
@@ -440,37 +524,7 @@ def main():
             sec, name = spec.split(":", 1)
             tasks.append((sec, name, mode))
 
-    def process(item):
-        sec, name, mode = item
-        r = render(sec, name, known, mode)
-        if r[0] is None:
-            return r[1], False
-        fm, body, report = r
-        path = write_page(args.outdir, fm, body)
-        report["path"] = path
-        return report, True
-
-    workers = max(1, args.workers)
-    n_ok = 0
-    with open(os.path.join(args.outdir, "report.jsonl"), "w", encoding="utf-8") as rep:
-        if workers == 1:
-            results = (process(t) for t in tasks)
-            for report, ok in results:
-                rep.write(json.dumps(report, ensure_ascii=False) + "\n")
-                if ok:
-                    n_ok += 1
-                    if not args.quiet:
-                        print(f"{report['status']:8s} {report['spec']:12s} <- {report['src']}")
-        else:
-            with ThreadPoolExecutor(max_workers=workers) as ex:
-                for report, ok in ex.map(process, tasks):
-                    rep.write(json.dumps(report, ensure_ascii=False) + "\n")
-                    if ok:
-                        n_ok += 1
-                        if not args.quiet:
-                            print(f"{report['status']:8s} {report['spec']:12s} <- {report['src']}")
-    if not args.quiet:
-        print(f"converted {n_ok} pages -> {args.outdir}")
+    run_batch(tasks, args.outdir, known, workers=args.workers, quiet=args.quiet)
 
 if __name__ == "__main__":
     main()

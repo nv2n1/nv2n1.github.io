@@ -3,11 +3,13 @@
 
 Run: python3 scripts/refresh-man-pages/test_refresh_all.py
 """
+import argparse
 import json
 import os
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 if SCRIPT_DIR not in sys.path:
@@ -143,6 +145,36 @@ class ManifestAndDiscoveryTests(unittest.TestCase):
             specs_add = refresh_all.build_specs(manifest, installed, add_new=True)
             self.assertIn(("1", "newcmd", "add"), specs_add)
 
+    def test_mixed_case_matches_update_and_not_add(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            os.makedirs(os.path.join(tmp, "man4"))
+            open(os.path.join(tmp, "man4", "ttyS.4.gz"), "w").close()
+            installed = refresh_all.discover_installed_local(tmp)
+            manifest = {("4", "ttys"): {}}
+            specs = refresh_all.build_specs(manifest, installed, add_new=True)
+            self.assertEqual(specs, [("4", "ttys", "update")])
+
+    def test_discover_writes_stale_out(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = os.path.join(tmp, "repo")
+            man_root = os.path.join(tmp, "man")
+            os.makedirs(os.path.join(repo, "man-src"))
+            os.makedirs(os.path.join(man_root, "man1"))
+            open(os.path.join(man_root, "man1", "ls.1.gz"), "w").close()
+            mpath = os.path.join(repo, "man-src", "manifest.jsonl")
+            with open(mpath, "w", encoding="utf-8") as f:
+                f.write(json.dumps({"id": 1, "section": "1", "name": "ls"}) + "\n")
+                f.write(json.dumps({"id": 2, "section": "3", "name": "std_foo"}) + "\n")
+            stale_out = os.path.join(tmp, "stale.txt")
+            args = argparse.Namespace(
+                repo=repo, container="ubuntu-man", local=True,
+                man_root=man_root, stale_out=stale_out, json=True,
+            )
+            with mock.patch("builtins.print"):
+                refresh_all.cmd_discover(args)
+            with open(stale_out, encoding="utf-8") as f:
+                self.assertEqual(f.read().splitlines(), ["3:std_foo"])
+
 
 class ApplyChunkTests(unittest.TestCase):
     def test_quarantines_invalid_and_applies_valid(self):
@@ -175,6 +207,133 @@ class ApplyChunkTests(unittest.TestCase):
             self.assertEqual(res["failed"], 1)
             self.assertTrue(os.path.isfile(os.path.join(repo, "man-src", "1", "l", "ls.md")))
             self.assertFalse(os.path.isfile(os.path.join(repo, "man-src", "1", "b", "bad.md")))
+
+    def test_add_mode_refuses_to_overwrite_existing_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = os.path.join(tmp, "repo")
+            rendered = os.path.join(tmp, "rendered")
+            os.makedirs(os.path.join(repo, "man-src", "4", "t"))
+            os.makedirs(os.path.join(rendered, "4", "t"))
+
+            existing = os.path.join(repo, "man-src", "4", "t", "ttys.md")
+            with open(existing, "w", encoding="utf-8") as f:
+                f.write(_make_md("<p>original</p>", name="ttys", sec="4", desc="orig"))
+
+            new_src = os.path.join(rendered, "4", "t", "ttys.md")
+            with open(new_src, "w", encoding="utf-8") as f:
+                f.write(_make_md("<p>overwritten</p>", name="ttys", sec="4", desc="new"))
+
+            with open(os.path.join(rendered, "report.jsonl"), "w", encoding="utf-8") as f:
+                f.write(json.dumps({
+                    "spec": "4:ttyS", "status": "add", "src": "/usr/share/man/man4/ttyS.4.gz",
+                    "description": "new", "path": new_src,
+                }) + "\n")
+
+            res = refresh_all.apply_chunk_results(rendered, repo, dry_run=False)
+            self.assertEqual(res["added"], 0)
+            self.assertEqual(res["failed"], 1)
+            self.assertEqual(res["failures"][0]["errors"][0]["code"], "add_collision")
+            with open(existing, encoding="utf-8") as f:
+                self.assertIn("<p>original</p>", f.read())
+
+    def test_error_and_missing_and_max_changed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = os.path.join(tmp, "repo")
+            rendered = os.path.join(tmp, "rendered")
+            os.makedirs(os.path.join(repo, "man-src", "1", "a"))
+            os.makedirs(os.path.join(rendered, "1", "a"))
+            os.makedirs(os.path.join(rendered, "1", "b"))
+
+            a_src = os.path.join(rendered, "1", "a", "alpha.md")
+            b_src = os.path.join(rendered, "1", "b", "beta.md")
+            with open(a_src, "w", encoding="utf-8") as f:
+                f.write(_make_md("<p>alpha</p>", name="alpha", sec="1"))
+            with open(b_src, "w", encoding="utf-8") as f:
+                f.write(_make_md("<p>beta</p>", name="beta", sec="1"))
+
+            with open(os.path.join(rendered, "report.jsonl"), "w", encoding="utf-8") as f:
+                f.write(json.dumps({"spec": "1:gone", "status": "missing"}) + "\n")
+                f.write(json.dumps({
+                    "spec": "1:boom", "status": "error", "mode": "update",
+                    "error": "ValueError: bad",
+                }) + "\n")
+                f.write(json.dumps({
+                    "spec": "1:alpha", "status": "update", "src": "/man1/alpha.1.gz",
+                    "description": "alpha", "path": a_src,
+                }) + "\n")
+                f.write(json.dumps({
+                    "spec": "1:beta", "status": "update", "src": "/man1/beta.1.gz",
+                    "description": "beta", "path": b_src,
+                }) + "\n")
+
+            res = refresh_all.apply_chunk_results(rendered, repo, dry_run=False, max_changed=1)
+            self.assertEqual(res["missing_specs"], ["1:gone"])
+            self.assertEqual(res["failed"], 1)
+            self.assertEqual(res["failures"][0]["errors"][0]["code"], "convert_error")
+            self.assertEqual(res["updated"], 1)
+            self.assertTrue(res["stopped_early"])
+            self.assertEqual(res["completed_specs"], ["1:alpha"])
+            self.assertFalse(os.path.isfile(os.path.join(repo, "man-src", "1", "b", "beta.md")))
+
+    def test_per_chunk_manifest_sync_survives_midrun_crash(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = os.path.join(tmp, "repo")
+            workdir = os.path.join(tmp, "work")
+            state_file = os.path.join(tmp, "state.txt")
+            batch_file = os.path.join(tmp, "batch.txt")
+            os.makedirs(os.path.join(repo, "man-src", "1", "a"))
+            os.makedirs(os.path.join(repo, "man-src", "1", "b"))
+
+            mpath = os.path.join(repo, "man-src", "manifest.jsonl")
+            with open(mpath, "w", encoding="utf-8") as f:
+                f.write(json.dumps({
+                    "id": 1, "section": "1", "name": "alpha",
+                    "url": "/docs/linux/man/1-alpha/", "title": "alpha(1)",
+                    "description": "old alpha",
+                }) + "\n")
+                f.write(json.dumps({
+                    "id": 2, "section": "1", "name": "beta",
+                    "url": "/docs/linux/man/1-beta/", "title": "beta(1)",
+                    "description": "old beta",
+                }) + "\n")
+            with open(batch_file, "w", encoding="utf-8") as f:
+                f.write("1:alpha\n1:beta\n")
+
+            call_count = {"n": 0}
+
+            def fake_run_chunk(chunk_specs, chunk_dir, manifest_path, man_root, workers):
+                call_count["n"] += 1
+                if call_count["n"] == 2:
+                    raise RuntimeError("simulated mid-run crash")
+                outdir = os.path.join(chunk_dir, "out")
+                os.makedirs(os.path.join(outdir, "1", "a"), exist_ok=True)
+                p = os.path.join(outdir, "1", "a", "alpha.md")
+                with open(p, "w", encoding="utf-8") as wf:
+                    wf.write(_make_md("<p>alpha</p>", name="alpha", sec="1", desc="new alpha"))
+                with open(os.path.join(outdir, "report.jsonl"), "w", encoding="utf-8") as rf:
+                    rf.write(json.dumps({
+                        "spec": "1:alpha", "status": "update",
+                        "src": "/man1/alpha.1.gz", "description": "new alpha",
+                        "path": p,
+                    }) + "\n")
+                return outdir
+
+            args = argparse.Namespace(
+                repo=repo, container="ubuntu-man", local=True, man_root=tmp,
+                sections=None, batch_file=batch_file, add_new=False,
+                offset=0, limit=None, max_changed=None, chunk_size=1,
+                workers=1, workdir=workdir, state_file=state_file,
+                resume=False, dry_run=False, allow_failures=False, json=True,
+            )
+            with mock.patch.object(refresh_all, "run_chunk_local", side_effect=fake_run_chunk):
+                with self.assertRaises(RuntimeError):
+                    refresh_all.cmd_run(args)
+
+            # Chunk 1's manifest description AND checkpoint state must both be persisted!
+            entries, _ = refresh_all.load_manifest(mpath)
+            self.assertEqual(entries[("1", "alpha")]["description"], "new alpha")
+            self.assertEqual(entries[("1", "beta")]["description"], "old beta")
+            self.assertEqual(refresh_all.load_state(state_file), {"1:alpha"})
 
 
 if __name__ == "__main__":

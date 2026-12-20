@@ -4,24 +4,25 @@
 Designed to be invoked by an AI agent (opencode, agy, etc.) or a human in a
 single command. Python handles all repetitive work (container setup, source
 discovery, chunked parallel conversion, HTML/front-matter validation,
-quarantine of failing pages, safe man-src/ and manifest.jsonl updates, and
-checkpoint/resume), emitting only a compact summary so agents spend tokens
-only on real converter edge cases.
+quarantine of failing pages, per-chunk atomic man-src/ and manifest.jsonl
+updates, and checkpoint/resume), emitting only a compact summary so agents
+spend tokens only on real converter edge cases.
 
 Examples:
     # 1. One-time Docker container setup (Ubuntu 26.10 + mandoc + gnu-coreutils)
     python3 scripts/refresh-man-pages/refresh_all.py setup-container
 
     # 2. See how many manifest pages are available in the container
-    python3 scripts/refresh-man-pages/refresh_all.py discover
+    python3 scripts/refresh-man-pages/refresh_all.py discover \\
+        --stale-out /tmp/man-refresh-work/stale.txt
 
     # 3. Refresh all installed pages in section 1 (dry run first)
     python3 scripts/refresh-man-pages/refresh_all.py run --sections 1 --dry-run
 
-    # 4. Refresh in resumable 500-page chunks with 8 parallel workers
+    # 4. Refresh in resumable, PR-sized runs (at most 500 changed pages)
     python3 scripts/refresh-man-pages/refresh_all.py run \\
-        --sections 1,2,3,4,5,6,7,8 --chunk-size 500 --workers 8 \\
-        --state-file /tmp/man-refresh.state --resume
+        --sections 1,2,3,4,5,6,7,8 --chunk-size 500 --max-changed 500 \\
+        --workers 8 --state-file /tmp/man-refresh.state --resume
 
     # 5. Re-run only quarantined failures after fixing convert.py
     python3 scripts/refresh-man-pages/refresh_all.py run \\
@@ -42,6 +43,7 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 if SCRIPT_DIR not in sys.path:
     sys.path.insert(0, SCRIPT_DIR)
 
+import convert  # noqa: E402
 import validate  # noqa: E402
 
 BASE_PACKAGES = (
@@ -52,24 +54,25 @@ BASE_PACKAGES = (
 )
 
 ALL_SECTIONS = ("1", "2", "3", "4", "5", "6", "7", "8")
+_IMPL_SFX_ALT = "|".join(re.escape(s) for s in convert.IMPL_SUFFIXES)
 
-# Inline scanner executed inside Docker (or locally via discover_installed_local).
+# Inline scanner executed inside Docker (receives root and suffix alternation).
 _SCAN_SNIPPET = r"""
 import json, os, re, sys
-root = sys.argv[1]
+root, sfx_alt = sys.argv[1], sys.argv[2]
 out = {}
 for sec in ("1", "2", "3", "4", "5", "6", "7", "8"):
     d = os.path.join(root, f"man{sec}")
     if not os.path.isdir(d):
         continue
     names = set()
+    pat = re.compile(rf"^(.+?)(?:\.(?:{sfx_alt}))?\.{sec}[a-z0-9_-]*$")
     for fn in os.listdir(d):
         p = os.path.join(d, fn)
         if not os.path.isfile(p):
             continue
         base = fn[:-3] if fn.endswith(".gz") else fn
-        # Match <name>.<sec>, <name>.<sec>posix, <name>.<sec>..., or <name>.ws.<sec>
-        m = re.match(rf"^(.+?)(?:\.ws)?\.{sec}[a-z0-9_-]*$", base)
+        m = pat.match(base)
         if m:
             names.add(m.group(1))
     out[sec] = sorted(names)
@@ -185,12 +188,13 @@ def discover_installed_local(man_root):
         if not os.path.isdir(d):
             continue
         names = set()
+        pat = re.compile(rf"^(.+?)(?:\.(?:{_IMPL_SFX_ALT}))?\.{sec}[a-z0-9_-]*$")
         for fn in os.listdir(d):
             p = os.path.join(d, fn)
             if not os.path.isfile(p):
                 continue
             base = fn[:-3] if fn.endswith(".gz") else fn
-            m = re.match(rf"^(.+?)(?:\.ws)?\.{sec}[a-z0-9_-]*$", base)
+            m = pat.match(base)
             if m:
                 names.add(m.group(1))
         out[sec] = names
@@ -200,7 +204,8 @@ def discover_installed_local(man_root):
 def discover_installed_docker(container, man_root):
     """Scan MAN_ROOT inside a running Docker container in one exec call."""
     res = subprocess.run(
-        ["docker", "exec", container, "python3", "-c", _SCAN_SNIPPET, man_root],
+        ["docker", "exec", container, "python3", "-c",
+         _SCAN_SNIPPET, man_root, _IMPL_SFX_ALT],
         capture_output=True, text=True, check=True,
     )
     raw = json.loads(res.stdout)
@@ -261,36 +266,33 @@ def build_specs(manifest_entries, installed_by_sec, sections=None,
             specs = [s for s in specs if s[0] in sec_filter]
     else:
         specs = []
-        # Match manifest pages that exist in installed_by_sec.
         installed_lower = {
-            sec: {n.lower(): n for n in names}
+            sec: {n.lower() for n in names}
             for sec, names in installed_by_sec.items()
         }
-        seen_by_sec = {sec: set() for sec in ALL_SECTIONS}
+        manifest_lower = {sec: set() for sec in ALL_SECTIONS}
+        for (sec, name) in manifest_entries:
+            manifest_lower.setdefault(sec, set()).add(name.lower())
+
         for (sec, name) in sorted(manifest_entries.keys()):
             if sec_filter and sec not in sec_filter:
                 continue
-            avail = installed_by_sec.get(sec)
-            if not avail:
-                continue
-            if name in avail:
+            if name.lower() in installed_lower.get(sec, set()):
+                # convert.find_source() resolves mixed-case filenames (e.g.
+                # ttyS.4.gz) while keeping the repo's lowercase name canonical.
                 specs.append((sec, name, "update"))
-                seen_by_sec.setdefault(sec, set()).add(name.lower())
-            elif name.lower() in installed_lower.get(sec, {}):
-                # Repo name is lowercase while man file may have mixed case;
-                # only include if exact filename matches convert.py's lookup.
-                real = installed_lower[sec][name.lower()]
-                if real == name:
-                    specs.append((sec, name, "update"))
-                    seen_by_sec.setdefault(sec, set()).add(name.lower())
 
         if add_new:
             for sec in sorted(installed_by_sec.keys()):
                 if sec_filter and sec not in sec_filter:
                     continue
+                known_lower = manifest_lower.get(sec, set())
+                seen_new = set()
                 for name in sorted(installed_by_sec[sec]):
-                    if name.lower() not in seen_by_sec.get(sec, set()):
+                    low = name.lower()
+                    if low not in known_lower and low not in seen_new:
                         specs.append((sec, name, "add"))
+                        seen_new.add(low)
 
     if completed:
         specs = [s for s in specs if f"{s[0]}:{s[1]}" not in completed]
@@ -306,6 +308,8 @@ def run_chunk_local(chunk_specs, chunk_dir, manifest_path, man_root, workers):
     """Run convert.py directly on the host for one chunk."""
     batch_path = os.path.join(chunk_dir, "batch.txt")
     outdir = os.path.join(chunk_dir, "out")
+    if os.path.exists(outdir):
+        shutil.rmtree(outdir)
     with open(batch_path, "w", encoding="utf-8") as f:
         for sec, name, mode in chunk_specs:
             suffix = f" {mode}" if mode != "update" else ""
@@ -375,11 +379,11 @@ def run_chunk_docker(container, chunk_specs, chunk_dir, man_root, workers):
     return outdir
 
 
-def apply_chunk_results(rendered_dir, repo_root, dry_run=False):
+def apply_chunk_results(rendered_dir, repo_root, dry_run=False, max_changed=None):
     """Validate and apply one chunk's rendered pages into man-src/.
 
-    Returns a dict with counts, failures, desc_updates, new_entries,
-    written_files, and completed_specs.
+    If max_changed is set, stops applying once updated + added reaches it so
+    unprocessed specs remain uncheckpointed for the next PR/run.
     """
     report_path = os.path.join(rendered_dir, "report.jsonl")
     man_src = os.path.join(repo_root, "man-src")
@@ -390,12 +394,14 @@ def apply_chunk_results(rendered_dir, repo_root, dry_run=False):
         "unchanged": 0,
         "added": 0,
         "missing": 0,
+        "missing_specs": [],
         "failed": 0,
         "failures": [],
         "desc_updates": {},
         "new_entries": [],
         "written_files": [],
         "completed_specs": [],
+        "stopped_early": False,
     }
 
     with open(report_path, encoding="utf-8") as f:
@@ -403,17 +409,32 @@ def apply_chunk_results(rendered_dir, repo_root, dry_run=False):
             line = line.strip()
             if not line:
                 continue
+            if max_changed is not None and (stats["updated"] + stats["added"]) >= max_changed:
+                stats["stopped_early"] = True
+                break
+
             rec = json.loads(line)
             status = rec.get("status")
             spec = rec.get("spec", "")
             if status == "missing":
                 stats["missing"] += 1
+                stats["missing_specs"].append(spec)
+                continue
+            if status == "error":
+                stats["failed"] += 1
+                stats["failures"].append({
+                    "spec": spec,
+                    "mode": rec.get("mode", "update"),
+                    "src": rec.get("src"),
+                    "errors": [{
+                        "code": "convert_error",
+                        "detail": rec.get("error", "unknown error"),
+                    }],
+                })
                 continue
 
             stats["converted"] += 1
-            # Map container/host path into rendered_dir relative path.
             rel_path = rec.get("path", "")
-            # report["path"] is <outdir>/<sec>/<letter>/<name>.md
             parts = rel_path.replace("\\", "/").split("/")
             if len(parts) < 3:
                 stats["failed"] += 1
@@ -427,6 +448,20 @@ def apply_chunk_results(rendered_dir, repo_root, dry_run=False):
             sec_dir, letter_dir, fname = parts[-3], parts[-2], parts[-1]
             local_rendered = os.path.join(rendered_dir, sec_dir, letter_dir, fname)
             target_path = os.path.join(man_src, sec_dir, letter_dir, fname)
+
+            if status == "add" and os.path.isfile(target_path):
+                stats["failed"] += 1
+                stats["failures"].append({
+                    "spec": spec,
+                    "mode": status,
+                    "src": rec.get("src"),
+                    "rendered_path": local_rendered,
+                    "errors": [{
+                        "code": "add_collision",
+                        "detail": f"refusing to overwrite existing {target_path}",
+                    }],
+                })
+                continue
 
             existing_for_check = target_path if (
                 status == "update" and os.path.isfile(target_path)
@@ -463,7 +498,7 @@ def apply_chunk_results(rendered_dir, repo_root, dry_run=False):
                     wf.write(new_text)
             stats["written_files"].append(target_path)
 
-            if status == "add" and old_text is None:
+            if status == "add":
                 stats["added"] += 1
                 stats["new_entries"].append(fm)
             else:
@@ -528,41 +563,60 @@ def cmd_discover(args):
     total_manifest = 0
     total_matched = 0
     total_new = 0
+    stale_specs = []
     for sec in ALL_SECTIONS:
-        m_names = {n for (s, n) in manifest_entries if s == sec}
+        m_names = sorted(n for (s, n) in manifest_entries if s == sec)
         i_names = installed.get(sec, set())
-        matched = m_names & i_names
+        i_lower = {n.lower() for n in i_names}
         m_lower = {n.lower() for n in m_names}
+        matched = [n for n in m_names if n.lower() in i_lower]
+        stale = [f"{sec}:{n}" for n in m_names if n.lower() not in i_lower]
+        stale_specs.extend(stale)
         new_only = {n for n in i_names if n.lower() not in m_lower}
         by_sec[sec] = {
             "manifest": len(m_names),
             "installed": len(i_names),
             "refreshable": len(matched),
+            "stale": len(stale),
             "new_available": len(new_only),
         }
         total_manifest += len(m_names)
         total_matched += len(matched)
         total_new += len(new_only)
 
+    if args.stale_out:
+        parent = os.path.dirname(os.path.abspath(args.stale_out))
+        if parent:
+            os.makedirs(parent, exist_ok=True)
+        with open(args.stale_out, "w", encoding="utf-8") as sf:
+            for spec in stale_specs:
+                sf.write(spec + "\n")
+
     summary = {
         "total_manifest": total_manifest,
         "total_refreshable": total_matched,
+        "total_stale": len(stale_specs),
         "total_new_available": total_new,
         "sections": by_sec,
     }
+    if args.stale_out:
+        summary["stale_out"] = args.stale_out
+
     if args.json:
         print(json.dumps(summary, indent=2))
         return
 
-    print(f"Section | Manifest | Installed | Refreshable | New")
-    print(f"--------+----------+-----------+-------------+----")
+    print("Section | Manifest | Installed | Refreshable |  Stale | New")
+    print("--------+----------+-----------+-------------+--------+----")
     for sec in ALL_SECTIONS:
         s = by_sec[sec]
         print(f"   {sec}    | {s['manifest']:8d} | {s['installed']:9d} | "
-              f"{s['refreshable']:11d} | {s['new_available']:4d}")
-    print(f"--------+----------+-----------+-------------+----")
+              f"{s['refreshable']:11d} | {s['stale']:6d} | {s['new_available']:4d}")
+    print("--------+----------+-----------+-------------+--------+----")
     print(f"  ALL   | {total_manifest:8d} |           | "
-          f"{total_matched:11d} | {total_new:4d}")
+          f"{total_matched:11d} | {len(stale_specs):6d} | {total_new:4d}")
+    if args.stale_out:
+        print(f"Wrote {len(stale_specs)} unrefreshable specs -> {args.stale_out}")
 
 
 def cmd_run(args):
@@ -610,10 +664,10 @@ def cmd_run(args):
         "manifest_updated": 0,
         "manifest_added": 0,
         "dry_run": args.dry_run,
+        "stopped_early": False,
     }
     all_failures = []
-    all_desc_updates = {}
-    all_new_entries = []
+    all_missing_specs = []
     all_written_files = []
 
     if specs and not args.local:
@@ -623,6 +677,13 @@ def cmd_run(args):
     num_chunks = (len(specs) + chunk_size - 1) // chunk_size
 
     for idx in range(num_chunks):
+        remaining_budget = None
+        if args.max_changed is not None:
+            remaining_budget = args.max_changed - (totals["updated"] + totals["added"])
+            if remaining_budget <= 0:
+                totals["stopped_early"] = True
+                break
+
         chunk = specs[idx * chunk_size:(idx + 1) * chunk_size]
         chunk_dir = os.path.join(args.workdir, f"chunk_{idx:04d}")
         os.makedirs(chunk_dir, exist_ok=True)
@@ -636,7 +697,10 @@ def cmd_run(args):
                 args.container, chunk, chunk_dir, args.man_root, args.workers
             )
 
-        res = apply_chunk_results(rendered_dir, repo_root, dry_run=args.dry_run)
+        res = apply_chunk_results(
+            rendered_dir, repo_root, dry_run=args.dry_run,
+            max_changed=remaining_budget,
+        )
         totals["converted"] += res["converted"]
         totals["updated"] += res["updated"]
         totals["unchanged"] += res["unchanged"]
@@ -644,19 +708,23 @@ def cmd_run(args):
         totals["missing"] += res["missing"]
         totals["validation_failed"] += res["failed"]
         all_failures.extend(res["failures"])
-        all_desc_updates.update(res["desc_updates"])
-        all_new_entries.extend(res["new_entries"])
+        all_missing_specs.extend(res["missing_specs"])
         all_written_files.extend(res["written_files"])
 
-        if not args.dry_run and args.state_file:
-            append_state(args.state_file, res["completed_specs"])
+        if not args.dry_run:
+            # Sync manifest per chunk BEFORE checkpointing state so a crash or
+            # interruption never leaves manifest.jsonl out of sync with man-src/.
+            m_upd, m_add = sync_manifest(
+                manifest_path, res["desc_updates"], res["new_entries"]
+            )
+            totals["manifest_updated"] += m_upd
+            totals["manifest_added"] += m_add
+            if args.state_file:
+                append_state(args.state_file, res["completed_specs"])
 
-    if not args.dry_run:
-        m_upd, m_add = sync_manifest(
-            manifest_path, all_desc_updates, all_new_entries
-        )
-        totals["manifest_updated"] = m_upd
-        totals["manifest_added"] = m_add
+        if res["stopped_early"]:
+            totals["stopped_early"] = True
+            break
 
     # Write failure artifacts so an agent can inspect/fix and re-run only failed specs.
     failures_jsonl = os.path.join(args.workdir, "failures.jsonl")
@@ -673,6 +741,24 @@ def cmd_run(args):
             if os.path.exists(p):
                 os.unlink(p)
 
+    # Write missing.batch when any requested specs were not found.
+    missing_batch = os.path.join(args.workdir, "missing.batch")
+    if all_missing_specs:
+        with open(missing_batch, "w", encoding="utf-8") as mf:
+            for spec in all_missing_specs:
+                mf.write(spec + "\n")
+    elif os.path.exists(missing_batch):
+        os.unlink(missing_batch)
+
+    # Write changed_files.txt so an agent can easily stage/review PR slices.
+    changed_files_path = os.path.join(args.workdir, "changed_files.txt")
+    rel_changed = [os.path.relpath(p, repo_root) for p in all_written_files]
+    if not args.dry_run and (totals["manifest_updated"] or totals["manifest_added"]):
+        rel_changed.append(os.path.relpath(manifest_path, repo_root))
+    with open(changed_files_path, "w", encoding="utf-8") as cf:
+        for rel in rel_changed:
+            cf.write(rel + "\n")
+
     error_counts = Counter(
         err["code"] for item in all_failures for err in item["errors"]
     )
@@ -688,6 +774,10 @@ def cmd_run(args):
     if all_failures:
         totals["failures_jsonl"] = failures_jsonl
         totals["failures_batch"] = failures_batch
+    if all_missing_specs:
+        totals["missing_specs"] = all_missing_specs[:20]
+        totals["missing_batch"] = missing_batch
+    totals["changed_files_txt"] = changed_files_path
 
     summary_path = os.path.join(args.workdir, "summary.json")
     with open(summary_path, "w", encoding="utf-8") as sf:
@@ -698,7 +788,8 @@ def cmd_run(args):
         print(json.dumps(totals, ensure_ascii=False, indent=2))
     else:
         mode_tag = " [DRY RUN]" if args.dry_run else ""
-        print(f"Man-page refresh complete{mode_tag} in {totals['elapsed_s']}s")
+        early_tag = " (stopped at --max-changed)" if totals["stopped_early"] else ""
+        print(f"Man-page refresh complete{mode_tag}{early_tag} in {totals['elapsed_s']}s")
         print(f"  candidates={totals['candidates']} converted={totals['converted']} "
               f"updated={totals['updated']} unchanged={totals['unchanged']} "
               f"added={totals['added']} missing={totals['missing']} "
@@ -706,14 +797,17 @@ def cmd_run(args):
         if not args.dry_run:
             print(f"  manifest: {totals['manifest_updated']} descriptions updated, "
                   f"{totals['manifest_added']} entries added")
+        if all_missing_specs:
+            print(f"  missing: {missing_batch} ({len(all_missing_specs)} specs)")
         if all_failures:
             print(f"  failure breakdown: {dict(error_counts)}")
-            print(f"  sample failures: " + ", ".join(
+            print("  sample failures: " + ", ".join(
                 f"{f['spec']}({','.join(f['codes'])})"
                 for f in totals["sample_failures"]
             ))
             print(f"  details: {failures_jsonl}")
             print(f"  retry:   --batch-file {failures_batch}")
+        print(f"  changed: {changed_files_path} ({len(rel_changed)} files)")
         print(f"  summary: {summary_path}")
 
     sys.exit(2 if all_failures and not args.allow_failures else 0)
@@ -744,6 +838,8 @@ def main():
     p_disc.add_argument("--local", action="store_true",
                         help="Scan local MAN_ROOT instead of Docker")
     p_disc.add_argument("--man-root", default="/usr/share/man")
+    p_disc.add_argument("--stale-out", default=None,
+                        help="Write manifest specs with no installed source to this file")
     p_disc.add_argument("--json", action="store_true")
     p_disc.set_defaults(func=cmd_discover)
 
@@ -764,10 +860,12 @@ def main():
                        help="Also add installed pages not yet in manifest.jsonl")
     p_run.add_argument("--offset", type=int, default=0)
     p_run.add_argument("--limit", type=int, default=None)
+    p_run.add_argument("--max-changed", type=int, default=None,
+                       help="Stop once this many pages have been updated/added (PR-size cap)")
     p_run.add_argument("--chunk-size", type=int, default=500,
                        help="Pages per conversion/checkpoint chunk (default: 500)")
     p_run.add_argument("--workers", type=int, default=8,
-                       help="Parallel mandoc workers per chunk (default: 8)")
+                       help="Parallel mandoc worker processes per chunk (default: 8)")
     p_run.add_argument("--workdir", default="/tmp/man-refresh-work",
                        help="Temp directory for chunks, failures, and summary.json")
     p_run.add_argument("--state-file", default=None,
