@@ -4,251 +4,195 @@ name: "vdprintf"
 section: "3"
 letter: "v"
 url: "/docs/linux/man/3-vdprintf/"
-description: "printf, fprintf, dprintf, sprintf, snprintf, vprintf, vfprintf, vdprintf, vsprintf, vsnprintf – formatted output conversion"
+description: "printf, fprintf, dprintf, vprintf, vfprintf, vdprintf – formatted output conversion"
 ---
 
-<p>printf, fprintf, dprintf, sprintf, snprintf, vprintf, vfprintf, vdprintf, vsprintf, vsnprintf &#8211; formatted output conversion</p>
-<h2>Synopsis</h2>
+<p>printf, fprintf, dprintf, vprintf, vfprintf, vdprintf – formatted output conversion</p> <h2>LIBRARY</h2>
+<p>Standard C library (<i>libc</i>, <i>-lc</i>)</p> <h2>SYNOPSIS</h2>
 <pre><code>#include &lt;stdio.h&gt;
-int printf(const char *format, ...);
-int fprintf(FILE *stream, const char *format, ...);
-int dprintf(int fd, const char *format, ...);
-int sprintf(char *str, const char *format, ...);
-int snprintf(char *str, size_t size, const char *format, ...);
-#include &lt;stdarg.h&gt;
-int vprintf(const char *format, va_list ap);
-int vfprintf(FILE *stream, const char *format, va_list ap);
-int vdprintf(int fd, const char *format, va_list ap);
-int vsprintf(char *str, const char *format, va_list ap);
-int vsnprintf(char *str, size_t size, const char *format, va_list ap);</code></pre>
-<p> Feature Test Macro Requirements for glibc (see <code><a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a></code>(7)): <code>snprintf</code>(), <code>vsnprintf</code>():</p>
-<dl>
-<dd>_XOPEN_SOURCE&nbsp;&gt;=&nbsp;500 || _ISOC99_SOURCE ||<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;||&nbsp;/*&nbsp;Glibc versions&nbsp;&lt;=&nbsp;2.19:&nbsp;*/&nbsp;_BSD_SOURCE</dd></dl>
-<p> <code>dprintf</code>(), <code>vdprintf</code>():</p>
-<dl>
-<dl>
-<dt>Since glibc 2.10:</dt>
-<dd>_POSIX_C_SOURCE&nbsp;&gt;=&nbsp;200809L</dd>
-<dt>Before glibc 2.10:</dt>
-<dd>_GNU_SOURCE</dd></dl>
+int printf(const char *restrict format, ...);
+int fprintf(FILE *restrict stream,
+            const char *restrict format, ...);
+int dprintf(int fd,
+            const char *restrict format, ...);
+int vprintf(const char *restrict format, va_list ap);
+int vfprintf(FILE *restrict stream,
+            const char *restrict format, va_list ap);
+int vdprintf(int fd,
+            const char *restrict format, va_list ap);</code></pre><p>Feature Test Macro Requirements for glibc (see <a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a>(7)):</p><p>dprintf(), vdprintf():</p><pre><code>    Since glibc 2.10:
+        _POSIX_C_SOURCE &gt;= 200809L
+    Before glibc 2.10:
+        _GNU_SOURCE</code></pre><h2>DESCRIPTION</h2>
+<p>The functions in the <b>printf</b>() family produce output according to a <i>format</i> as described below. The functions <b>printf</b>() and <b>vprintf</b>() write output to <i>stdout</i>, the standard output stream; <b>fprintf</b>() and <b>vfprintf</b>() write output to the given output <i>stream</i>.</p>
+<p>The function <b>dprintf</b>() is the same as <b>fprintf</b>() except that it outputs to a file descriptor, <i>fd</i>, instead of to a <b><a href="/docs/linux/man/3-stdio/">stdio</a></b>(3) stream.</p>
+<p>The functions <b>vprintf</b>(), <b>vfprintf</b>(), <b>vdprintf</b>() are equivalent to the functions <b>printf</b>(), <b>fprintf</b>(), <b>dprintf</b>(), respectively, except that they are called with a <i>va_list</i> instead of a variable number of arguments. These functions do not call the <i>va_end</i> macro. Because they invoke the <i>va_arg</i> macro, the value of <i>ap</i> is undefined after the call. See <b><a href="/docs/linux/man/3-stdarg/">stdarg</a></b>(3).</p>
+<p>All of these functions write the output under the control of a <i>format</i> string that specifies how subsequent arguments (or arguments accessed via the variable-length argument facilities of <b><a href="/docs/linux/man/3-stdarg/">stdarg</a></b>(3)) are converted for output.</p> <h3>Format of the format string</h3>
+<p>The format string is a character string, beginning and ending in its initial shift state, if any. The format string is composed of zero or more directives: ordinary characters (not <b>%</b>), which are copied unchanged to the output stream; and conversion specifications, each of which results in fetching zero or more subsequent arguments. Each conversion specification is introduced by the character <b>%</b>, and ends with a <i>conversion specifier</i>. In between there may be (in this order) zero or more <i>flags</i>, an optional minimum <i>field width</i>, an optional <i>precision</i> and an optional <i>length modifier</i>.</p>
+<p>The overall syntax of a conversion specification is:</p>
+
+<pre>%[argument$][flags][width][.precision][length modifier]conversion</pre><p>The arguments must correspond properly (after type promotion) with the conversion specifier. By default, the arguments are used in the order given, where each '*' (see <i>Field width</i> and <i>Precision</i> below) and each conversion specifier asks for the next argument (and it is an error if insufficiently many arguments are given). One can also specify explicitly which argument is taken, at each place where an argument is required, by writing &quot;%m$&quot; instead of '%' and &quot;*m$&quot; instead of '*', where the decimal integer <i>m</i> denotes the position in the argument list of the desired argument, indexed starting from 1. Thus,</p>
+
+<pre>printf(&quot;%*d&quot;, width, num);
+</pre><p>and</p>
+
+<pre>printf(&quot;%2$*1$d&quot;, width, num);
+</pre><p>are equivalent. The second style allows repeated references to the same argument. The C99 standard does not include the style using '$', which comes from the Single UNIX Specification. If the style using '$' is used, it must be used throughout for all conversions taking an argument and all width and precision arguments, but it may be mixed with &quot;%%&quot; formats, which do not consume an argument. There may be no gaps in the numbers of arguments specified using '$'; for example, if arguments 1 and 3 are specified, argument 2 must also be specified somewhere in the format string.</p>
+<p>For some numeric conversions a radix character (&quot;decimal point&quot;) or thousands' grouping character is used. The actual character used depends on the <b>LC_NUMERIC</b> part of the locale. (See <b><a href="/docs/linux/man/3-setlocale/">setlocale</a></b>(3).) The POSIX locale uses '.' as radix character, and does not have a grouping character. Thus,</p>
+
+<pre>printf(&quot;%'.2f&quot;, 1234567.89);
+</pre><p>results in &quot;1234567.89&quot; in the POSIX locale, in &quot;1234567,89&quot; in the nl_NL locale, and in &quot;1.234.567,89&quot; in the da_DK locale.</p> <h3>Flag characters</h3>
+<p>The character % is followed by zero or more of the following flags:</p>
+<dl> 
+<dt><b>#</b></dt> 
+<dd>The value should be converted to an &quot;alternate form&quot;. For <b>o</b> conversions, the first character of the output string is made zero (by prefixing a 0 if it was not zero already). For <b>x</b> and <b>X</b> conversions, a nonzero result has the string &quot;0x&quot; (or &quot;0X&quot; for <b>X</b> conversions) prepended to it. For <b>a</b>, <b>A</b>, <b>e</b>, <b>E</b>, <b>f</b>, <b>F</b>, <b>g</b>, and <b>G</b> conversions, the result will always contain a decimal point, even if no digits follow it (normally, a decimal point appears in the results of those conversions only if a digit follows). For <b>g</b> and <b>G</b> conversions, trailing zeros are not removed from the result as they would otherwise be. For <b>m</b>, if <i>errno</i> contains a valid error code, the output of <i>strerrorname_np(errno)</i> is printed; otherwise, the value stored in <i>errno</i> is printed as a decimal number. For other conversions, the result is undefined.</dd> 
+<dt><b>0</b></dt> 
+<dd>The value should be zero padded. For <b>d</b>, <b>i</b>, <b>o</b>, <b>u</b>, <b>x</b>, <b>X</b>, <b>a</b>, <b>A</b>, <b>e</b>, <b>E</b>, <b>f</b>, <b>F</b>, <b>g</b>, and <b>G</b> conversions, the converted value is padded on the left with zeros rather than blanks. If the <b>0</b> and <b>-</b> flags both appear, the <b>0</b> flag is ignored. If a precision is given with an integer conversion (<b>d</b>, <b>i</b>, <b>o</b>, <b>u</b>, <b>x</b>, and <b>X</b>), the <b>0</b> flag is ignored. For other conversions, the behavior is undefined.</dd> 
+<dt><b>-</b></dt> 
+<dd>The converted value is to be left adjusted on the field boundary. (The default is right justification.) The converted value is padded on the right with blanks, rather than on the left with blanks or zeros. A <b>-</b> overrides a <b>0</b> if both are given.</dd> 
+<dt><b>' '</b></dt> 
+<dd>(a space) A blank should be left before a positive number (or empty string) produced by a signed conversion.</dd> 
+<dt><b>+</b></dt> 
+<dd>A sign (+ or -) should always be placed before a number produced by a signed conversion. By default, a sign is used only for negative numbers. A <b>+</b> overrides a space if both are used.</dd>
 </dl>
-<h2>Description</h2>
-<p>The functions in the <code>printf</code>() family produce output according to a <i>format</i> as described below. The functions <code>printf</code>() and <code>vprintf</code>() write output to <i>stdout</i>, the standard output stream; <code>fprintf</code>() and <code>vfprintf</code>() write output to the given output <i>stream</i>; <code>sprintf</code>(), <code>snprintf</code>(), <code>vsprintf</code>(), and <code>vsnprintf</code>() write to the character string <i>str</i>. The function <code>dprintf</code>() is the same as <code>fprintf</code>() except that it outputs to a file descriptor, <i>fd</i>, instead of to a <i>stdio</i> stream. The functions <code>snprintf</code>() and <code>vsnprintf</code>() write at most <i>size</i> bytes (including the terminating null byte (&#8216;\0&#8217;)) to <i>str</i>. </p>
-<p> The functions <code>vprintf</code>(), <code>vfprintf</code>(), <code>vdprintf</code>(), <code>vsprintf</code>(), <code>vsnprintf</code>() are equivalent to the functions <code>printf</code>(), <code>fprintf</code>(), <code>dprintf</code>(), <code>sprintf</code>(), <code>snprintf</code>(), respectively, except that they are called with a <i>va_list</i> instead of a variable number of arguments. These functions do not call the <i>va_end</i> macro. Because they invoke the <i>va_arg</i> macro, the value of <i>ap</i> is undefined after the call. See <code><a href="/docs/linux/man/3-stdarg/">stdarg</a></code>(3). </p>
-<p> All of these functions write the output under the control of a <i>format</i> string that specifies how subsequent arguments (or arguments accessed via the variable-length argument facilities of <code><a href="/docs/linux/man/3-stdarg/">stdarg</a></code>(3)) are converted for output. </p>
-<p> C99 and POSIX.1-2001 specify that the results are undefined if a call to <code>sprintf</code>(), <code>snprintf</code>(), <code>vsprintf</code>(), or <code>vsnprintf</code>() would cause copying to take place between objects that overlap (e.g., if the target string array and one of the supplied input arguments refer to the same buffer). See NOTES.  </p>
-<h3>Format of the format string</h3>
-<p> The format string is a character string, beginning and ending in its initial shift state, if any. The format string is composed of zero or more directives: ordinary characters (not <code>%</code>), which are copied unchanged to the output stream; and conversion specifications, each of which results in fetching zero or more subsequent arguments. Each conversion specification is introduced by the character <code>%</code>, and ends with a <i>conversion specifier</i>. In between there may be (in this order) zero or more <i>flags</i>, an optional minimum <i>field width</i>, an optional <i>precision</i> and an optional <i>length modifier</i>. </p>
-<p> The arguments must correspond properly (after type promotion) with the conversion specifier. By default, the arguments are used in the order given, where each &#8216;*&#8216; (see <i>Field width</i> and <i>Precision</i> below) and each conversion specifier asks for the next argument (and it is an error if insufficiently many arguments are given). One can also specify explicitly which argument is taken, at each place where an argument is required, by writing &quot;%m$&quot; instead of &#8216;%&#8216; and &quot;*m$&quot; instead of &#8216;*&#8216;, where the decimal integer <i>m</i> denotes the position in the argument list of the desired argument, indexed starting from 1. Thus, </p>
-<p> printf(&quot;%*d&quot;, width, num); </p>
-<p> and </p>
-<p> printf(&quot;%2$*1$d&quot;, width, num); </p>
-<p> are equivalent. The second style allows repeated references to the same argument. The C99 standard does not include the style using &#8216;$&#8216;, which comes from the Single UNIX Specification. If the style using &#8216;$&#8216; is used, it must be used throughout for all conversions taking an argument and all width and precision arguments, but it may be mixed with &quot;%%&quot; formats, which do not consume an argument. There may be no gaps in the numbers of arguments specified using &#8216;$&#8216;; for example, if arguments 1 and 3 are specified, argument 2 must also be specified somewhere in the format string. </p>
-<p> For some numeric conversions a radix character (&quot;decimal point&quot;) or thousands&#8217; grouping character is used. The actual character used depends on the <code>LC_NUMERIC</code> part of the locale. (See <code><a href="/docs/linux/man/3-setlocale/">setlocale</a></code>(3).) The POSIX locale uses &#8216;.&#8216; as radix character, and does not have a grouping character. Thus, </p>
-<p> printf(&quot;%&#8216;.2f&quot;, 1234567.89); </p>
-<p> results in &quot;1234567.89&quot; in the POSIX locale, in &quot;1234567,89&quot; in the nl_NL locale, and in &quot;1.234.567,89&quot; in the da_DK locale.  </p>
-<h3>Flag characters</h3>
-<p> The character % is followed by zero or more of the following flags: </p>
-<dl>
-<dt><code>#</code></dt>
-<dd> <p> The value should be converted to an &quot;alternate form&quot;. For <code>o</code> conversions, the first character of the output string is made zero (by prefixing a 0 if it was not zero already). For <code>x</code> and <code>X</code> conversions, a nonzero result has the string &quot;0x&quot; (or &quot;0X&quot; for <code>X</code> conversions) prepended to it. For <code>a</code>, <code>A</code>, <code>e</code>, <code>E</code>, <code>f</code>, <code>F</code>, <code>g</code>, and <code>G</code> conversions, the result will always contain a decimal point, even if no digits follow it (normally, a decimal point appears in the results of those conversions only if a digit follows). For <code>g</code> and <code>G</code> conversions, trailing zeros are not removed from the result as they would otherwise be. For other conversions, the result is undefined. </p>
- </dd>
-<dt><code>0</code></dt>
-<dd> <p> The value should be zero padded. For <code>d</code>, <code>i</code>, <code>o</code>, <code>u</code>, <code>x</code>, <code>X</code>, <code>a</code>, <code>A</code>, <code>e</code>, <code>E</code>, <code>f</code>, <code>F</code>, <code>g</code>, and <code>G</code> conversions, the converted value is padded on the left with zeros rather than blanks. If the <code>0</code> and <code>-</code> flags both appear, the <code>0</code> flag is ignored. If a precision is given with a numeric conversion (<code>d</code>, <code>i</code>, <code>o</code>, <code>u</code>, <code>x</code>, and <code>X</code>), the <code>0</code> flag is ignored. For other conversions, the behavior is undefined. </p>
- </dd>
-<dt><code>-</code></dt>
-<dd> <p> The converted value is to be left adjusted on the field boundary. (The default is right justification.) The converted value is padded on the right with blanks, rather than on the left with blanks or zeros. A <code>-</code> overrides a <code>0</code> if both are given. </p>
- </dd>
-<dt><code>&#8216; &#8216;</code></dt>
-<dd> <p> (a space) A blank should be left before a positive number (or empty string) produced by a signed conversion. </p>
- </dd>
-<dt><code>+</code></dt>
-<dd> <p> A sign (+ or -) should always be placed before a number produced by a signed conversion. By default, a sign is used only for negative numbers. A <code>+</code> overrides a space if both are used. </p>
- </dd></dl>
-<p> The five flag characters above are defined in the C99 standard. The Single UNIX Specification specifies one further flag character. </p>
-<dl>
-<dt><code>&#8216;</code></dt>
-<dd> <p> For decimal conversion (<code>i</code>, <code>d</code>, <code>u</code>, <code>f</code>, <code>F</code>, <code>g</code>, <code>G</code>) the output is to be grouped with thousands&#8217; grouping characters if the locale information indicates any. (See <code><a href="/docs/linux/man/3-setlocale/">setlocale</a></code>(3).) Note that many versions of <code><a href="/docs/linux/man/1-gcc/">gcc</a></code>(1) cannot parse this option and will issue a warning. (SUSv2 did not include <i>%&#8216;F</i>, but SUSv3 added it.) </p>
- </dd></dl>
-<p> glibc 2.2 adds one further flag character. </p>
-<dl>
-<dt><code>I</code></dt>
-<dd> <p> For decimal integer conversion (<code>i</code>, <code>d</code>, <code>u</code>) the output uses the locale&#8217;s alternative output digits, if any. For example, since glibc 2.2.3 this will give Arabic-Indic digits in the Persian (&quot;fa_IR&quot;) locale. </p>
- </dd></dl>
-<h3>Field width</h3>
-<p> An optional decimal digit string (with nonzero first digit) specifying a minimum field width. If the converted value has fewer characters than the field width, it will be padded with spaces on the left (or right, if the left-adjustment flag has been given). Instead of a decimal digit string one may write &quot;*&quot; or &quot;*m$&quot; (for some decimal integer <i>m</i>) to specify that the field width is given in the next argument, or in the <i>m</i>-th argument, respectively, which must be of type <i>int</i>. A negative field width is taken as a &#8216;-&#8216; flag followed by a positive field width. In no case does a nonexistent or small field width cause truncation of a field; if the result of a conversion is wider than the field width, the field is expanded to contain the conversion result.  </p>
-<h3>Precision</h3>
-<p> An optional precision, in the form of a period (&#8216;.&#8216;) followed by an optional decimal digit string. Instead of a decimal digit string one may write &quot;*&quot; or &quot;*m$&quot; (for some decimal integer <i>m</i>) to specify that the precision is given in the next argument, or in the <i>m</i>-th argument, respectively, which must be of type <i>int</i>. If the precision is given as just &#8216;.&#8216;, the precision is taken to be zero. A negative precision is taken as if the precision were omitted. This gives the minimum number of digits to appear for <code>d</code>, <code>i</code>, <code>o</code>, <code>u</code>, <code>x</code>, and <code>X</code> conversions, the number of digits to appear after the radix character for <code>a</code>, <code>A</code>, <code>e</code>, <code>E</code>, <code>f</code>, and <code>F</code> conversions, the maximum number of significant digits for <code>g</code> and <code>G</code> conversions, or the maximum number of characters to be printed from a string for <code>s</code> and <code>S</code> conversions.  </p>
-<h3>Length modifier</h3>
-<p> Here, &quot;integer conversion&quot; stands for <code>d</code>, <code>i</code>, <code>o</code>, <code>u</code>, <code>x</code>, or <code>X</code> conversion. </p>
-<dl>
-<dt><code>hh</code></dt>
-<dd> <p> A following integer conversion corresponds to a <i>signed char</i> or <i>unsigned char</i> argument, or a following <code>n</code> conversion corresponds to a pointer to a <i>signed char</i> argument. </p>
- </dd>
-<dt><code>h</code></dt>
-<dd> <p> A following integer conversion corresponds to a <i>short</i> or <i>unsigned short</i> argument, or a following <code>n</code> conversion corresponds to a pointer to a <i>short</i> argument. </p>
- </dd>
-<dt><code>l</code></dt>
-<dd> <p> (ell) A following integer conversion corresponds to a <i>long</i> or <i>unsigned long</i> argument, or a following <code>n</code> conversion corresponds to a pointer to a <i>long</i> argument, or a following <code>c</code> conversion corresponds to a <i>wint_t</i> argument, or a following <code>s</code> conversion corresponds to a pointer to <i>wchar_t</i> argument. </p>
- </dd>
-<dt><code>ll</code></dt>
-<dd> <p> (ell-ell). A following integer conversion corresponds to a <i>long long</i> or <i>unsigned long long</i> argument, or a following <code>n</code> conversion corresponds to a pointer to a <i>long long</i> argument. </p>
- </dd>
-<dt><code>q</code></dt>
-<dd> <p> A synonym for <code>ll</code>. This is a nonstandard extension, derived from BSD; avoid its use in new code. </p>
- </dd>
-<dt><code>L</code></dt>
-<dd> <p> A following <code>a</code>, <code>A</code>, <code>e</code>, <code>E</code>, <code>f</code>, <code>F</code>, <code>g</code>, or <code>G</code> conversion corresponds to a <i>long double</i> argument. (C99 allows %LF, but SUSv2 does not.) </p>
- </dd>
-<dt><code>j</code></dt>
-<dd> <p> A following integer conversion corresponds to an <i>intmax_t</i> or <i>uintmax_t</i> argument, or a following <code>n</code> conversion corresponds to a pointer to an <i>intmax_t</i> argument. </p>
- </dd>
-<dt><code>z</code></dt>
-<dd> <p> A following integer conversion corresponds to a <i>size_t</i> or <i>ssize_t</i> argument, or a following <code>n</code> conversion corresponds to a pointer to a <i>size_t</i> argument. </p>
- </dd>
-<dt><code>Z</code></dt>
-<dd> <p> A nonstandard synonym for <code>z</code> that predates the appearance of <code>z</code>. Do not use in new code. </p>
- </dd>
-<dt><code>t</code></dt>
-<dd> <p> A following integer conversion corresponds to a <i>ptrdiff_t</i> argument, or a following <code>n</code> conversion corresponds to a pointer to a <i>ptrdiff_t</i> argument. </p>
- </dd></dl>
-<p> SUSv3 specifies all of the above, except for those modifiers explicitly noted as being nonstandard extensions. SUSv2 specified only the length modifiers <code>h</code> (in <code>hd</code>, <code>hi</code>, <code>ho</code>, <code>hx</code>, <code>hX</code>, <code>hn</code>) and <code>l</code> (in <code>ld</code>, <code>li</code>, <code>lo</code>, <code>lx</code>, <code>lX</code>, <code>ln</code>, <code>lc</code>, <code>ls</code>) and <code>L</code> (in <code>Le</code>, <code>LE</code>, <code>Lf</code>, <code>Lg</code>, <code>LG</code>). </p>
-<p> As a nonstandard extension, the GNU implementations treats <code>ll</code> and <code>L</code> as synonyms, so that one can, for example, write <code>llg</code> (as a synonym for the standards-compliant <code>Lg</code>) and <code>Ld</code> (as a synonym for the standards compliant <code>lld</code>). Such usage is nonportable.  </p>
-<h3>Conversion specifiers</h3>
-<p> A character that specifies the type of conversion to be applied. The conversion specifiers and their meanings are: </p>
-<dl>
-<dt><code>d</code>, <code>i</code></dt>
-<dd> <p> The <i>int</i> argument is converted to signed decimal notation. The precision, if any, gives the minimum number of digits that must appear; if the converted value requires fewer digits, it is padded on the left with zeros. The default precision is 1. When 0 is printed with an explicit precision 0, the output is empty. </p>
- </dd>
-<dt><code>o</code>, <code>u</code>, <code>x</code>, <code>X</code></dt>
-<dd> <p> The <i>unsigned int</i> argument is converted to unsigned octal (<code>o</code>), unsigned decimal (<code>u</code>), or unsigned hexadecimal (<code>x</code> and <code>X</code>) notation. The letters <code>abcdef</code> are used for <code>x</code> conversions; the letters <code>ABCDEF</code> are used for <code>X</code> conversions. The precision, if any, gives the minimum number of digits that must appear; if the converted value requires fewer digits, it is padded on the left with zeros. The default precision is 1. When 0 is printed with an explicit precision 0, the output is empty. </p>
- </dd>
-<dt><code>e</code>, <code>E</code></dt>
-<dd> <p> The <i>double</i> argument is rounded and converted in the style [-]d <code>.</code>ddd <code>e</code>&plusmn;dd where there is one digit (which is nonzero if the argument is nonzero) before the decimal-point character and the number of digits after it is equal to the precision; if the precision is missing, it is taken as 6; if the precision is zero, no decimal-point character appears. An <code>E</code> conversion uses the letter <code>E</code> (rather than <code>e</code>) to introduce the exponent. The exponent always contains at least two digits; if the value is zero, the exponent is 00. </p>
- </dd>
-<dt><code>f</code>, <code>F</code></dt>
-<dd> <p> The <i>double</i> argument is rounded and converted to decimal notation in the style [-]ddd <code>.</code>ddd, where the number of digits after the decimal-point character is equal to the precision specification. If the precision is missing, it is taken as 6; if the precision is explicitly zero, no decimal-point character appears. If a decimal point appears, at least one digit appears before it. </p>
- </dd>
-<dd> <p> (SUSv2 does not know about <code>F</code> and says that character string representations for infinity and NaN may be made available. SUSv3 adds a specification for <code>F</code>. The C99 standard specifies &quot;[-]inf&quot; or &quot;[-]infinity&quot; for infinity, and a string starting with &quot;nan&quot; for NaN, in the case of <code>f</code> conversion, and &quot;[-]INF&quot; or &quot;[-]INFINITY&quot; or &quot;NAN&quot; in the case of <code>F</code> conversion.) </p>
- </dd>
-<dt><code>g</code>, <code>G</code></dt>
-<dd> <p> The <i>double</i> argument is converted in style <code>f</code> or <code>e</code> (or <code>F</code> or <code>E</code> for <code>G</code> conversions). The precision specifies the number of significant digits. If the precision is missing, 6 digits are given; if the precision is zero, it is treated as 1. Style <code>e</code> is used if the exponent from its conversion is less than -4 or greater than or equal to the precision. Trailing zeros are removed from the fractional part of the result; a decimal point appears only if it is followed by at least one digit. </p>
- </dd>
-<dt><code>a</code>, <code>A</code></dt>
-<dd> <p> (C99; not in SUSv2, but added in SUSv3) For <code>a</code> conversion, the <i>double</i> argument is converted to hexadecimal notation (using the letters abcdef) in the style [-]<code>0x</code>h <code>.</code>hhhh <code>p</code>&plusmn;d; for <code>A</code> conversion the prefix <code>0X</code>, the letters ABCDEF, and the exponent separator <code>P</code> is used. There is one hexadecimal digit before the decimal point, and the number of digits after it is equal to the precision. The default precision suffices for an exact representation of the value if an exact representation in base 2 exists and otherwise is sufficiently large to distinguish values of type <i>double</i>. The digit before the decimal point is unspecified for nonnormalized numbers, and nonzero but otherwise unspecified for normalized numbers. The exponent always contains at least one digit; if the value is zero, the exponent is 0. </p>
- </dd>
-<dt><code>c</code></dt>
-<dd> <p> If no <code>l</code> modifier is present, the <i>int</i> argument is converted to an <i>unsigned char</i>, and the resulting character is written. If an <code>l</code> modifier is present, the <i>wint_t</i> (wide character) argument is converted to a multibyte sequence by a call to the <code><a href="/docs/linux/man/3-wcrtomb/">wcrtomb</a></code>(3) function, with a conversion state starting in the initial state, and the resulting multibyte string is written. </p>
- </dd>
-<dt><code>s</code></dt>
-<dd> <p> If no <code>l</code> modifier is present: the <i>const char&nbsp;*</i> argument is expected to be a pointer to an array of character type (pointer to a string). Characters from the array are written up to (but not including) a terminating null byte (&#8216;\0&#8217;); if a precision is specified, no more than the number specified are written. If a precision is given, no null byte need be present; if the precision is not specified, or is greater than the size of the array, the array must contain a terminating null byte. </p>
- </dd>
-<dd> <p> If an <code>l</code> modifier is present: the <i>const wchar_t&nbsp;*</i> argument is expected to be a pointer to an array of wide characters. Wide characters from the array are converted to multibyte characters (each by a call to the <code><a href="/docs/linux/man/3-wcrtomb/">wcrtomb</a></code>(3) function, with a conversion state starting in the initial state before the first wide character), up to and including a terminating null wide character. The resulting multibyte characters are written up to (but not including) the terminating null byte. If a precision is specified, no more bytes than the number specified are written, but no partial multibyte characters are written. Note that the precision determines the number of <i>bytes</i> written, not the number of <i>wide characters</i> or <i>screen positions</i>. The array must contain a terminating null wide character, unless a precision is given and it is so small that the number of bytes written exceeds it before the end of the array is reached. </p>
- </dd>
-<dt><code>C</code></dt>
-<dd> <p> (Not in C99 or C11, but in SUSv2, SUSv3, and SUSv4.) Synonym for <code>lc</code>. Don&#8217;t use. </p>
- </dd>
-<dt><code>S</code></dt>
-<dd> <p> (Not in C99 or C11, but in SUSv2, SUSv3, and SUSv4.) Synonym for <code>ls</code>. Don&#8217;t use. </p>
- </dd>
-<dt><code>p</code></dt>
-<dd> <p> The <i>void&nbsp;*</i> pointer argument is printed in hexadecimal (as if by <code>%#x</code> or <code>%#lx</code>). </p>
- </dd>
-<dt><code>n</code></dt>
-<dd> <p> The number of characters written so far is stored into the integer pointed to by the corresponding argument. That argument shall be an <i>int&nbsp;*</i>, or variant whose size matches the (optionally) supplied integer length modifier. No argument is converted. (This specifier is not supported by the bionic C library.) The behavior is undefined if the conversion specification includes any flags, a field width, or a precision. </p>
- </dd>
-<dt><code>m</code></dt>
-<dd> <p> (Glibc extension; supported by uClibc and musl.) Print output of <i>strerror(errno)</i>. No argument is required. </p>
- </dd>
-<dt><code>%</code></dt>
-<dd> <p> A &#8216;%&#8216; is written. No argument is converted. The complete conversion specification is &#8216;%%&#8216;. </p>
- </dd></dl>
-<h2>RETURN VALUE</h2>
-<p> Upon successful return, these functions return the number of characters printed (excluding the null byte used to end output to strings). </p>
-<p> The functions <code>snprintf</code>() and <code>vsnprintf</code>() do not write more than <i>size</i> bytes (including the terminating null byte (&#8216;\0&#8217;)). If the output was truncated due to this limit, then the return value is the number of characters (excluding the terminating null byte) which would have been written to the final string if enough space had been available. Thus, a return value of <i>size</i> or more means that the output was truncated. (See also below under NOTES.) </p>
-<p> If an output error is encountered, a negative value is returned.  </p>
-<h2>ATTRIBUTES</h2>
-<p> For an explanation of the terms used in this section, see <code><a href="/docs/linux/man/7-attributes/">attributes</a></code>(7). </p>
-<table BORDER>
-<tr VALIGN=top>
-<td><code>Interface</code></td>
-<td><code>Attribute</code></td>
-<td><code>Value</code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td> <code>printf</code>(), <code>fprintf</code>(),  <code>sprintf</code>(), <code>snprintf</code>(),  <code>vprintf</code>(), <code>vfprintf</code>(),  <code>vsprintf</code>(), <code>vsnprintf</code>() 
-</td>
-<td>Thread safety</td>
-<td>MT-Safe locale
-</td>
-</tr>
-</table>
-<h2>CONFORMING TO</h2>
-<p> <code>fprintf</code>(), <code>printf</code>(), <code>sprintf</code>(), <code>vprintf</code>(), <code>vfprintf</code>(), <code>vsprintf</code>(): POSIX.1-2001, POSIX.1-2008, C89, C99. </p>
-<p> <code>snprintf</code>(), <code>vsnprintf</code>(): POSIX.1-2001, POSIX.1-2008, C99. </p>
-<p> The <code>dprintf</code>() and <code>vdprintf</code>() functions were originally GNU extensions that were later standardized in POSIX.1-2008. </p>
-<p> Concerning the return value of <code>snprintf</code>(), SUSv2 and C99 contradict each other: when <code>snprintf</code>() is called with <i>size</i>=0 then SUSv2 stipulates an unspecified return value less than 1, while C99 allows <i>str</i> to be NULL in this case, and gives the return value (as always) as the number of characters that would have been written in case the output string has been large enough. POSIX.1-2001 and later align their specification of <code>snprintf</code>() with C99. </p>
-<p> glibc 2.1 adds length modifiers <code>hh</code>, <code>j</code>, <code>t</code>, and <code>z</code> and conversion characters <code>a</code> and <code>A</code>. </p>
-<p> glibc 2.2 adds the conversion character <code>F</code> with C99 semantics, and the flag character <code>I</code>.  </p>
-<h2>NOTES</h2>
-<p> Some programs imprudently rely on code such as the following </p>
-<p> <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;sprintf(buf,&nbsp;&quot;%s some further text&quot;, buf); </p>
-<p> to append text to <i>buf</i>. However, the standards explicitly note that the results are undefined if source and destination buffers overlap when calling <code>sprintf</code>(), <code>snprintf</code>(), <code>vsprintf</code>(), and <code>vsnprintf</code>(). Depending on the version of <code><a href="/docs/linux/man/1-gcc/">gcc</a></code>(1) used, and the compiler options employed, calls such as the above will <code>not</code> produce the expected results. </p>
-<p> The glibc implementation of the functions <code>snprintf</code>() and <code>vsnprintf</code>() conforms to the C99 standard, that is, behaves as described above, since glibc version 2.1. Until glibc 2.0.6, they would return -1 when the output was truncated.  </p>
-<h2>BUGS</h2>
-<p> Because <code>sprintf</code>() and <code>vsprintf</code>() assume an arbitrarily long string, callers must be careful not to overflow the actual space; this is often impossible to assure. Note that the length of the strings produced is locale-dependent and difficult to predict. Use <code>snprintf</code>() and <code>vsnprintf</code>() instead (or <code><a href="/docs/linux/man/3-asprintf/">asprintf</a></code>(3) and <code><a href="/docs/linux/man/3-vasprintf/">vasprintf</a></code>(3)). </p>
-<p> Code such as <code>printf(</code><i>foo</i><code>);</code> often indicates a bug, since <i>foo</i> may contain a % character. If <i>foo</i> comes from untrusted user input, it may contain <code>%n</code>, causing the <code>printf</code>() call to write to memory and creating a security hole.  </p>
-<h2>EXAMPLES</h2>
-<p> To print <i>Pi</i> to five decimal places: </p>
-<p> #include &lt;math.h&gt; #include &lt;stdio.h&gt; fprintf(stdout, &quot;pi = %.5f\n&quot;, 4 * atan(1.0)); </p>
-<p> To print a date and time in the form &quot;Sunday, July 3, 10:02&quot;, where <i>weekday</i> and <i>month</i> are pointers to strings: </p>
-<p> #include &lt;stdio.h&gt; fprintf(stdout, &quot;%s, %s %d, %.2d:%.2d\n&quot;, <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;weekday, month, day, hour, min); </p>
-<p> Many countries use the day-month-year order. Hence, an internationalized version must be able to print the arguments in an order specified by the format: </p>
-<p> #include &lt;stdio.h&gt; fprintf(stdout, format, <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;weekday, month, day, hour, min); </p>
-<p> where <i>format</i> depends on locale, and may permute the arguments. With the value: </p>
-<p> &quot;%1$s, %3$d. %2$s, %4$d:%5$.2d\n&quot; </p>
-<p> one might obtain &quot;Sonntag, 3. Juli, 10:02&quot;. </p>
-<p> To allocate a sufficiently large string and print into it (code correct for both glibc 2.0 and glibc 2.1): </p>
-<p> #include &lt;stdio.h&gt; #include &lt;stdlib.h&gt; #include &lt;stdarg.h&gt; </p>
-<p> char * make_message(const char *fmt, ...) { <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;int n&nbsp;=&nbsp;0; <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;size_t size&nbsp;=&nbsp;0; <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;char&nbsp;*p&nbsp;=&nbsp;NULL; <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;va_list ap; </p>
-<p> <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Determine required size&nbsp;*/ </p>
-<p> <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;va_start(ap, fmt); <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;n&nbsp;=&nbsp;vsnprintf(p, size, fmt, ap); <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;va_end(ap); </p>
-<p> <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(n&nbsp;&lt;&nbsp;0) <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return NULL; </p>
-<p> <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;One extra byte for&nbsp;&#8216;\0&#8217;&nbsp;*/ </p>
-<p> <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;size&nbsp;=&nbsp;(size_t)&nbsp;n&nbsp;+&nbsp;1; <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;p&nbsp;=&nbsp;malloc(size); <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(p&nbsp;==&nbsp;NULL) <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return NULL; </p>
-<p> <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;va_start(ap, fmt); <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;n&nbsp;=&nbsp;vsnprintf(p, size, fmt, ap); <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;va_end(ap); </p>
-<p> <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(n&nbsp;&lt;&nbsp;0)&nbsp;{ <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;free(p); <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return NULL; <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;} </p>
-<p> <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;return p; } </p>
-<p> If truncation occurs in glibc versions prior to 2.0.6, this is treated as an error instead of being handled gracefully.  </p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-printf/">printf</a></code>(1), <code><a href="/docs/linux/man/3-asprintf/">asprintf</a></code>(3), <code><a href="/docs/linux/man/3-puts/">puts</a></code>(3), <code><a href="/docs/linux/man/3-scanf/">scanf</a></code>(3), <code><a href="/docs/linux/man/3-setlocale/">setlocale</a></code>(3), <code><a href="/docs/linux/man/3-strfromd/">strfromd</a></code>(3), <code><a href="/docs/linux/man/3-wcrtomb/">wcrtomb</a></code>(3), <code><a href="/docs/linux/man/3-wprintf/">wprintf</a></code>(3), <code><a href="/docs/linux/man/5-locale/">locale</a></code>(5)  </p>
-<h2>COLOPHON</h2>
-<p> This page is part of release 5.10 of the Linux <i>man-pages</i> project. A description of the project, information about reporting bugs, and the latest version of this page, can be found at <a rel="nofollow" href="https://www.kernel.org/doc/man-pages/.">https://www.kernel.org/doc/man-pages/.</a> </p>
+<p>The five flag characters above are defined in the C99 standard. POSIX specifies one further flag character.</p>
+<dl> 
+<dt><b>'</b></dt> 
+<dd>For decimal conversion (<b>i</b>, <b>d</b>, <b>u</b>, <b>f</b>, <b>F</b>, <b>g</b>, <b>G</b>) the output is to be grouped with thousands' grouping characters as a <i>non-monetary</i> quantity. Misleadingly, this isn't necessarily every thousand: for example Karbi (&quot;mjw_IN&quot;), groups its digits into 3 once, then 2 repeatedly. Compare <b><a href="/docs/linux/man/7-locale/">locale</a></b>(7) <i>grouping</i> and <i>thousands_sep</i>, contrast with <i>mon_grouping</i>/<i>mon_thousands_sep</i> and <b><a href="/docs/linux/man/3-strfmon/">strfmon</a></b>(3). This is a no-op in the default &quot;C&quot; locale.</dd>
+</dl>
+<p>glibc 2.2 adds one further flag character.</p>
+<dl> 
+<dt><b>I</b></dt> 
+<dd>For decimal integer conversion (<b>i</b>, <b>d</b>, <b>u</b>) the output uses the locale's alternative output digits, if any. For example, since glibc 2.2.3 this will give Arabic-Indic digits in the Persian (&quot;fa_IR&quot;) locale.</dd>
+</dl> <h3>Field width</h3>
+<p>An optional decimal digit string (with nonzero first digit) specifying a minimum field width. If the converted value has fewer characters than the field width, it will be padded with spaces on the left (or right, if the left-adjustment flag has been given). Instead of a decimal digit string one may write &quot;*&quot; or &quot;*m$&quot; (for some decimal integer <i>m</i>) to specify that the field width is given in the next argument, or in the <i>m</i>-th argument, respectively, which must be of type <i>int</i>. A negative field width is taken as a '-' flag followed by a positive field width. In no case does a nonexistent or small field width cause truncation of a field; if the result of a conversion is wider than the field width, the field is expanded to contain the conversion result.</p> <h3>Precision</h3>
+<p>An optional precision, in the form of a period ('.') followed by an optional decimal digit string. Instead of a decimal digit string one may write &quot;*&quot; or &quot;*m$&quot; (for some decimal integer <i>m</i>) to specify that the precision is given in the next argument, or in the <i>m</i>-th argument, respectively, which must be of type <i>int</i>. If the precision is given as just '.', the precision is taken to be zero. A negative precision is taken as if the precision were omitted. This gives the minimum number of digits to appear for <b>d</b>, <b>i</b>, <b>o</b>, <b>u</b>, <b>x</b>, and <b>X</b> conversions, the number of digits to appear after the radix character for <b>a</b>, <b>A</b>, <b>e</b>, <b>E</b>, <b>f</b>, and <b>F</b> conversions, the maximum number of significant digits for <b>g</b> and <b>G</b> conversions, or the maximum number of characters to be printed from a string for <b>s</b> and <b>S</b> conversions.</p> <h3>Length modifier</h3>
+<p>Here, &quot;integer conversion&quot; stands for <b>d</b>, <b>i</b>, <b>o</b>, <b>u</b>, <b>x</b>, or <b>X</b> conversion.</p>
+<dl> 
+<dt><b>hh</b></dt> 
+<dd>A following integer conversion corresponds to a <i>signed char</i> or <i>unsigned char</i> argument, or a following <b>n</b> conversion corresponds to a pointer to a <i>signed char</i> argument.</dd> 
+<dt><b>h</b></dt> 
+<dd>A following integer conversion corresponds to a <i>short</i> or <i>unsigned short</i> argument, or a following <b>n</b> conversion corresponds to a pointer to a <i>short</i> argument.</dd> 
+<dt><b>l</b></dt> 
+<dd>(ell) A following integer conversion corresponds to a <i>long</i> or <i>unsigned long</i> argument, or a following <b>n</b> conversion corresponds to a pointer to a <i>long</i> argument, or a following <b>c</b> conversion corresponds to a <i>wint_t</i> argument, or a following <b>s</b> conversion corresponds to a pointer to <i>wchar_t</i> argument. On a following <b>a</b>, <b>A</b>, <b>e</b>, <b>E</b>, <b>f</b>, <b>F</b>, <b>g</b>, or <b>G</b> conversion, this length modifier is ignored (C99; not in SUSv2).</dd> 
+<dt><b>ll</b></dt> 
+<dd>(ell-ell). A following integer conversion corresponds to a <i>long long</i> or <i>unsigned long long</i> argument, or a following <b>n</b> conversion corresponds to a pointer to a <i>long long</i> argument.</dd> 
+<dt><b>q</b></dt> 
+<dd>A synonym for <b>ll</b>. This is a nonstandard extension, derived from BSD; avoid its use in new code.</dd> 
+<dt><b>L</b></dt> 
+<dd>A following <b>a</b>, <b>A</b>, <b>e</b>, <b>E</b>, <b>f</b>, <b>F</b>, <b>g</b>, or <b>G</b> conversion corresponds to a <i>long double</i> argument. (C99 allows %LF, but SUSv2 does not.)</dd> 
+<dt><b>j</b></dt> 
+<dd>A following integer conversion corresponds to an <i>intmax_t</i> or <i>uintmax_t</i> argument, or a following <b>n</b> conversion corresponds to a pointer to an <i>intmax_t</i> argument.</dd> 
+<dt><b>w</b><i>N</i></dt> 
+<dd>A following integer conversion corresponds to an integer of a width of <i>N</i> bits (C23).</dd> 
+<dt><b>z</b></dt> 
+<dd>A following integer conversion corresponds to a <i>size_t</i> or <i>ssize_t</i> argument, or a following <b>n</b> conversion corresponds to a pointer to a <i>size_t</i> argument.</dd> 
+<dt><b>Z</b></dt> 
+<dd>A nonstandard synonym for <b>z</b> that predates the appearance of <b>z</b>. Do not use in new code.</dd> 
+<dt><b>t</b></dt> 
+<dd>A following integer conversion corresponds to a <i>ptrdiff_t</i> argument, or a following <b>n</b> conversion corresponds to a pointer to a <i>ptrdiff_t</i> argument.</dd>
+</dl>
+<p>SUSv3 specifies all of the above, except for those modifiers explicitly noted as being nonstandard extensions. SUSv2 specified only the length modifiers <b>h</b> (in <b>hd</b>, <b>hi</b>, <b>ho</b>, <b>hx</b>, <b>hX</b>, <b>hn</b>) and <b>l</b> (in <b>ld</b>, <b>li</b>, <b>lo</b>, <b>lx</b>, <b>lX</b>, <b>ln</b>, <b>lc</b>, <b>ls</b>) and <b>L</b> (in <b>Le</b>, <b>LE</b>, <b>Lf</b>, <b>Lg</b>, <b>LG</b>).</p>
+<p>As a nonstandard extension, the GNU implementations treats <b>ll</b> and <b>L</b> as synonyms, so that one can, for example, write <b>llg</b> (as a synonym for the standards-compliant <b>Lg</b>) and <b>Ld</b> (as a synonym for the standards compliant <b>lld</b>). Such usage is nonportable.</p> <h3>Conversion specifiers</h3>
+<p>A character that specifies the type of conversion to be applied. The conversion specifiers and their meanings are:</p>
+<dl> 
+<dt><b>d</b>, <b>i</b></dt> 
+<dd>The <i>int</i> argument is converted to signed decimal notation. The precision, if any, gives the minimum number of digits that must appear; if the converted value requires fewer digits, it is padded on the left with zeros. The default precision is 1. When 0 is printed with an explicit precision 0, the output is empty.</dd> 
+<dt><b>o</b>, <b>u</b>, <b>x</b>, <b>X</b></dt> 
+<dd>The <i>unsigned int</i> argument is converted to unsigned octal (<b>o</b>), unsigned decimal (<b>u</b>), or unsigned hexadecimal (<b>x</b> and <b>X</b>) notation. The letters <b>abcdef</b> are used for <b>x</b> conversions; the letters <b>ABCDEF</b> are used for <b>X</b> conversions. The precision, if any, gives the minimum number of digits that must appear; if the converted value requires fewer digits, it is padded on the left with zeros. The default precision is 1. When 0 is printed with an explicit precision 0, the output is empty.</dd> 
+<dt><b>e</b>, <b>E</b></dt> 
+<dd>The <i>double</i> argument is rounded and converted in the style [-]d<b>.</b>ddd<b>e</b>±dd where there is one digit (which is nonzero if the argument is nonzero) before the decimal-point character and the number of digits after it is equal to the precision; if the precision is missing, it is taken as 6; if the precision is zero, no decimal-point character appears. An <b>E</b> conversion uses the letter <b>E</b> (rather than <b>e</b>) to introduce the exponent. The exponent always contains at least two digits; if the value is zero, the exponent is 00.</dd> 
+<dt><b>f</b>, <b>F</b></dt> 
+<dd>The <i>double</i> argument is rounded and converted to decimal notation in the style [-]ddd<b>.</b>ddd, where the number of digits after the decimal-point character is equal to the precision specification. If the precision is missing, it is taken as 6; if the precision is explicitly zero, no decimal-point character appears. If a decimal point appears, at least one digit appears before it.</dd>
+<dd>(SUSv2 does not know about <b>F</b> and says that character string representations for infinity and NaN may be made available. SUSv3 adds a specification for <b>F</b>. The C99 standard specifies &quot;[-]inf&quot; or &quot;[-]infinity&quot; for infinity, and a string starting with &quot;nan&quot; for NaN, in the case of <b>f</b> conversion, and &quot;[-]INF&quot; or &quot;[-]INFINITY&quot; or &quot;NAN&quot; in the case of <b>F</b> conversion.)</dd></dl>
+<dl> 
+<dt><b>g</b>, <b>G</b></dt> 
+<dd>The <i>double</i> argument is converted in style <b>f</b> or <b>e</b> (or <b>F</b> or <b>E</b> for <b>G</b> conversions). The precision specifies the number of significant digits. If the precision is missing, 6 digits are given; if the precision is zero, it is treated as 1. Style <b>e</b> is used if the exponent from its conversion is less than -4 or greater than or equal to the precision. Trailing zeros are removed from the fractional part of the result; a decimal point appears only if it is followed by at least one digit.</dd> 
+<dt><b>a</b>, <b>A</b></dt> 
+<dd>(C99; not in SUSv2, but added in SUSv3) For <b>a</b> conversion, the <i>double</i> argument is converted to hexadecimal notation (using the letters abcdef) in the style [-]<b>0x</b>h<b>.</b>hhhh<b>p</b>±d; for <b>A</b> conversion the prefix <b>0X</b>, the letters ABCDEF, and the exponent separator <b>P</b> is used. There is one hexadecimal digit before the radix point, and the number of digits after it is equal to the precision. The default precision suffices for an exact representation of the value if an exact representation in base 2 exists and otherwise is sufficiently large to distinguish values of type <i>double</i>. The digit before the radix point is unspecified for nonnormalized numbers, and nonzero but otherwise unspecified for normalized numbers. The exponent, <i>d</i>, is the appropriate exponent of 2 expressed as a decimal integer; it always contains at least one digit; if the value is zero, the exponent is 0.</dd> 
+<dt><b>c</b></dt> 
+<dd>If no <b>l</b> modifier is present, the <i>int</i> argument is converted to an <i>unsigned char</i>, and the resulting character is written. If an <b>l</b> modifier is present, the <i>wint_t</i> (wide character) argument is converted to a multibyte sequence by a call to the <b><a href="/docs/linux/man/3-wcrtomb/">wcrtomb</a></b>(3) function, with a conversion state starting in the initial state, and the resulting multibyte string is written.</dd> 
+<dt><b>s</b></dt> 
+<dd>If no <b>l</b> modifier is present: the <i>const char *</i> argument is expected to be a pointer to an array of character type (pointer to a string). Characters from the array are written up to (but not including) a terminating null byte ('\0'); if a precision is specified, no more than the number specified are written. If a precision is given, no null byte need be present; if the precision is not specified, or is greater than the size of the array, the array must contain a terminating null byte.</dd>
+<dd>If an <b>l</b> modifier is present: the <i>const wchar_t *</i> argument is expected to be a pointer to an array of wide characters. Wide characters from the array are converted to multibyte characters (each by a call to the <b><a href="/docs/linux/man/3-wcrtomb/">wcrtomb</a></b>(3) function, with a conversion state starting in the initial state before the first wide character), up to and including a terminating null wide character. The resulting multibyte characters are written up to (but not including) the terminating null byte. If a precision is specified, no more bytes than the number specified are written, but no partial multibyte characters are written. Note that the precision determines the number of <i>bytes</i> written, not the number of <i>wide characters</i> or <i>screen positions</i>. The array must contain a terminating null wide character, unless a precision is given and it is so small that the number of bytes written exceeds it before the end of the array is reached.</dd></dl>
+<dl> 
+<dt><b>C</b></dt> 
+<dd>(Not in C99 or C11, but in SUSv2, SUSv3, and SUSv4.) Synonym for <b>lc</b>. Don't use.</dd> 
+<dt><b>S</b></dt> 
+<dd>(Not in C99 or C11, but in SUSv2, SUSv3, and SUSv4.) Synonym for <b>ls</b>. Don't use.</dd> 
+<dt><b>p</b></dt> 
+<dd>The <i>void *</i> pointer argument is printed in hexadecimal (as if by <b>%#x</b> or <b>%#lx</b>).</dd> 
+<dt><b>n</b></dt> 
+<dd>The number of characters written so far is stored into the integer pointed to by the corresponding argument. That argument shall be an <i>int *</i>, or variant whose size matches the (optionally) supplied integer length modifier. No argument is converted. (This specifier is not supported by the bionic C library.) The behavior is undefined if the conversion specification includes any flags, a field width, or a precision.</dd> 
+<dt><b>m</b></dt> 
+<dd>(glibc extension; supported by uClibc and musl, and on Android from API level 29.) Print output of <i>strerror(errno)</i> (or <i>strerrorname_np(errno)</i> in the alternate form). No argument is required.</dd> 
+<dt><b>%</b></dt> 
+<dd>A '%' is written. No argument is converted. The complete conversion specification is '%%'.</dd>
+</dl> <h2>RETURN VALUE</h2>
+<p>Upon successful return, these functions return the number of bytes printed (excluding the null byte used to end output to strings).</p>
+<p>On error, a negative value is returned, and <i>errno</i> is set to indicate the error.</p> <h2>ERRORS</h2>
+<p>See <b><a href="/docs/linux/man/2-write/">write</a></b>(2) and <b><a href="/docs/linux/man/3-putwc/">putwc</a></b>(3). In addition, the following error may occur:</p>
+<dl> 
+<dt><b>EOVERFLOW</b></dt> 
+<dd>The value to be returned is greater than <b>INT_MAX</b>.</dd>
+</dl>
+<p>The <b>dprintf</b>() function may fail additionally if:</p>
+<dl> 
+<dt><b>EBADF</b></dt> 
+<dd>The <i>fd</i> argument is not a valid file descriptor.</dd>
+</dl> <h2>ATTRIBUTES</h2>
+<p>For an explanation of the terms used in this section, see <b><a href="/docs/linux/man/7-attributes/">attributes</a></b>(7).</p>
+<table border="1" style="border-style: solid;"> <tr> <td><b>Interface</b></td> <td><b>Attribute</b></td> <td><b>Value</b></td> </tr> <tr> <td>printf (), fprintf (), vprintf (), vfprintf ()</td> <td>Thread safety</td> <td>MT-Safe locale</td> </tr>
+</table> <h2>STANDARDS</h2>
+<dl> 
+<dt><b>fprintf</b>()</dt> 
+ 
+<dt><b>printf</b>()</dt> 
+ 
+<dt><b>vprintf</b>()</dt> 
+ 
+<dt><b>vfprintf</b>()</dt> 
+<dd>C11, POSIX.1-2008.</dd> 
+<dt><b>dprintf</b>()</dt> 
+ 
+<dt><b>vdprintf</b>()</dt> 
+<dd>GNU, POSIX.1-2008.</dd>
+</dl> <h2>HISTORY</h2>
+<dl> 
+<dt><b>fprintf</b>()</dt> 
+ 
+<dt><b>printf</b>()</dt> 
+ 
+<dt><b>vprintf</b>()</dt> 
+ 
+<dt><b>vfprintf</b>()</dt> 
+<dd>C89, POSIX.1-2001.</dd> 
+<dt><b>dprintf</b>()</dt> 
+ 
+<dt><b>vdprintf</b>()</dt> 
+<dd>GNU, POSIX.1-2008.</dd>
+</dl>
+<p>Issue 4 of the X/Open Portability Guide (SUSv1, 1994) adds <b>'</b>.</p>
+<p>glibc 2.1 adds length modifiers <b>hh</b>, <b>j</b>, <b>t</b>, and <b>z</b> and conversion characters <b>a</b> and <b>A</b>.</p>
+<p>glibc 2.2 adds the conversion character <b>F</b> with C99 semantics, and the flag character <b>I</b>.</p>
+<p>glibc 2.35 gives a meaning to the alternate form (<b>#</b>) of the <b>m</b> conversion specifier, that is <i>%#m</i>.</p> <h2>BUGS</h2>
+<p>Code such as <b>printf(</b><i>foo</i><b>);</b> often indicates a bug, since <i>foo</i> may contain a % character. If <i>foo</i> comes from untrusted user input, it may contain <b>%n</b>, causing the <b>printf</b>() call to write to memory and creating a security hole.</p> <h2>EXAMPLES</h2>
+<p>To print <i>Pi</i> to five decimal places:</p>
+
+<pre>#include &lt;math.h&gt;
+#include &lt;stdio.h&gt;
+fprintf(stdout, &quot;pi = %.5f\n&quot;, 4 * atan(1.0));
+</pre><p>To print a date and time in the form &quot;Sunday, July 3, 10:02&quot;, where <i>weekday</i> and <i>month</i> are pointers to strings:</p>
+
+<pre>#include &lt;stdio.h&gt;
+fprintf(stdout, &quot;%s, %s %d, %.2d:%.2d\n&quot;,
+        weekday, month, day, hour, min);
+</pre><p>Many countries use the day-month-year order. Hence, an internationalized version must be able to print the arguments in an order specified by the format:</p>
+
+<pre>#include &lt;stdio.h&gt;
+fprintf(stdout, format,
+        weekday, month, day, hour, min);
+</pre><p>where <i>format</i> depends on locale, and may permute the arguments. With the value:</p>
+
+<pre>&quot;%1$s, %3$d. %2$s, %4$d:%5$.2d\n&quot;
+</pre><p>one might obtain &quot;Sonntag, 3. Juli, 10:02&quot;.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-printf/">printf</a></b>(1), <b><a href="/docs/linux/man/3-asprintf/">asprintf</a></b>(3), <b><a href="/docs/linux/man/3-puts/">puts</a></b>(3), <b><a href="/docs/linux/man/3-scanf/">scanf</a></b>(3), <b><a href="/docs/linux/man/3-setlocale/">setlocale</a></b>(3), <b><a href="/docs/linux/man/3-snprintf/">snprintf</a></b>(3), <b><a href="/docs/linux/man/3-strfromd/">strfromd</a></b>(3), <b><a href="/docs/linux/man/3-wcrtomb/">wcrtomb</a></b>(3), <b><a href="/docs/linux/man/3-wprintf/">wprintf</a></b>(3), <b><a href="/docs/linux/man/5-locale/">locale</a></b>(5)</p>
