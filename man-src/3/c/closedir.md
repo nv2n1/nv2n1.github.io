@@ -8,40 +8,20 @@ url: "/docs/linux/man/3-closedir/"
 description: "closedir – close a directory"
 ---
 
-<p> closedir &#8211; close a directory </p>
-<h2>SYNOPSIS</h2>
-<pre><code>
+<p>closedir – close a directory</p> <h2>LIBRARY</h2>
+<p>Standard C library (<i>libc</i>, <i>-lc</i>)</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;sys/types.h&gt;
 #include &lt;dirent.h&gt;
-#include &lt;sys/types.h&gt;
-int closedir(DIR *dirp);
-</code></pre>
-<h2>DESCRIPTION</h2>
-<p> The <code>closedir</code>() function closes the directory stream associated with <i>dirp</i>. A successful call to <code>closedir</code>() also closes the underlying file descriptor associated with <i>dirp</i>. The directory stream descriptor <i>dirp</i> is not available after this call.</p>
-<h2>RETURN VALUE</h2>
-<p> The <code>closedir</code>() function returns 0 on success. On error, -1 is returned, and <i>errno</i> is set appropriately.</p>
-<h2>ERRORS</h2>
-<dl>
-<dt><code>EBADF</code></dt>
-<dd> Invalid directory stream descriptor <i>dirp</i>.</dd></dl>
-<h2>ATTRIBUTES</h2>
-<p> For an explanation of the terms used in this section, see <code><a href="/docs/linux/man/7-attributes/">attributes</a></code>(7). </p>
-<table BORDER>
-<tr VALIGN=top>
-<td><code>Interface</code></td>
-<td><code>Attribute</code></td>
-<td><code>Value</code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td> <code>closedir</code>() </td>
-<td>Thread safety</td>
-<td>MT-Safe
-</td>
-</tr>
-</table>
-<h2>CONFORMING TO</h2>
-<p> POSIX.1-2001, POSIX.1-2008, SVr4, 4.3BSD.</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/2-close/">close</a></code>(2), <code>opendir</code>(3), <code><a href="/docs/linux/man/3-readdir/">readdir</a></code>(3), <code><a href="/docs/linux/man/3-rewinddir/">rewinddir</a></code>(3), <code><a href="/docs/linux/man/3-scandir/">scandir</a></code>(3), <code><a href="/docs/linux/man/3-seekdir/">seekdir</a></code>(3), <code><a href="/docs/linux/man/3-telldir/">telldir</a></code>(3)</p>
-<h2>COLOPHON</h2>
-<p> This page is part of release 5.10 of the Linux <i>man-pages</i> project. A description of the project, information about reporting bugs, and the latest version of this page, can be found at <a rel="nofollow" href="https://www.kernel.org/doc/man-pages/.">https://www.kernel.org/doc/man-pages/.</a> </p>
+int closedir(DIR *dirp);</code></pre><h2>DESCRIPTION</h2>
+<p>The <b>closedir</b>() function closes the directory stream associated with <i>dirp</i>. A successful call to <b>closedir</b>() also closes the underlying file descriptor associated with <i>dirp</i>. The directory stream descriptor <i>dirp</i> is not available after this call.</p> <h2>RETURN VALUE</h2>
+<p>The <b>closedir</b>() function returns 0 on success. On error, -1 is returned, and <i>errno</i> is set to indicate the error.</p> <h2>ERRORS</h2>
+<dl> 
+<dt><b>EBADF</b></dt> 
+<dd>Invalid directory stream descriptor <i>dirp</i>.</dd>
+</dl> <h2>ATTRIBUTES</h2>
+<p>For an explanation of the terms used in this section, see <b><a href="/docs/linux/man/7-attributes/">attributes</a></b>(7).</p>
+<table border="1" style="border-style: solid;"> <tr> <td><b>Interface</b></td> <td><b>Attribute</b></td> <td><b>Value</b></td> </tr> <tr> <td>closedir ()</td> <td>Thread safety</td> <td>MT-Safe</td> </tr>
+</table> <h2>STANDARDS</h2>
+<p>POSIX.1-2008.</p> <h2>HISTORY</h2>
+<p>POSIX.1-2001, SVr4, 4.3BSD.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/2-close/">close</a></b>(2), <b>opendir</b>(3), <b><a href="/docs/linux/man/3-readdir/">readdir</a></b>(3), <b><a href="/docs/linux/man/3-rewinddir/">rewinddir</a></b>(3), <b><a href="/docs/linux/man/3-scandir/">scandir</a></b>(3), <b><a href="/docs/linux/man/3-seekdir/">seekdir</a></b>(3), <b><a href="/docs/linux/man/3-telldir/">telldir</a></b>(3)</p>
