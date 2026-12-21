@@ -4,194 +4,88 @@ name: "systemd-gpt-auto-generator"
 section: "8"
 letter: "s"
 url: "/docs/linux/man/8-systemd-gpt-auto-generator/"
-description: "systemd-gpt-auto-generator – Generator for automatically discovering and mounting root, /home/, /srv/, /var/ and /var/tmp/ partitions, as well as discovering and enabling swap partitions, based on ..."
+description: "systemd-gpt-auto-generator – Generator for automatically discovering and mounting root, /home/, /srv/, /var/ and /var/tmp/ partitions, as well as discovering and enabling swap partitions, based on GPT partition type GUIDs"
 ---
 
-<p>systemd-gpt-auto-generator &#8211; Generator for automatically discovering and mounting root, /home/, /srv/, /var/ and /var/tmp/ partitions, as well as discovering and enabling swap partitions, based on GPT partition type GUIDs</p>
-<h2>Synopsis</h2>
-<p>/lib/systemd/system-generators/systemd-gpt-auto-generator</p>
-<h2>Description</h2>
-<p>systemd-gpt-auto-generator is a unit generator that automatically discovers root, /home/, /srv/, /var/, /var/tmp/, the EFI System Partition, the Extended Boot Loader Partition and swap partitions and creates mount and swap units for them, based on the partition type GUIDs of GUID partition tables (GPT), see m[blue]<code>UEFI Specification</code>m[][1], chapter 5. It implements the m[blue]<code>Discoverable Partitions Specification</code>m[][2]. Note that this generator has no effect on non-GPT systems, and on specific mount points that are directories already containing files. Also, on systems where the units are explicitly configured (for example, listed in <code><a href="/docs/linux/man/5-fstab/">fstab</a></code>(5)), the units this generator creates are overridden, but additional implicit dependencies might be created. </p>
-<p> This generator will only look for the root partition on the same physical disk the EFI System Partition (ESP) is located on. Note that support from the boot loader is required: the EFI variable <i>LoaderDevicePartUUID</i> of the <code>4a67b082-0a4c-41cf-b6c7-440b29bb8c4f</code> vendor UUID is used to determine from which partition, and hence the disk from which the system was booted. If the boot loader does not set this variable, this generator will not be able to autodetect the root partition. See the m[blue]<code>Boot Loader Interface</code>m[][3] for details. </p>
-<p> Similarly, this generator will only look for the other partitions on the same physical disk as the root partition. In this case, boot loader support is not required. These partitions will not be searched for on systems where the root file system is distributed on multiple disks, for example via btrfs RAID. </p>
-<p> systemd-gpt-auto-generator is useful for centralizing file system configuration in the partition table and making configuration in /etc/fstab or on the kernel command line unnecessary. </p>
-<p> This generator looks for the partitions based on their partition type GUID. The following partition type GUIDs are identified: </p>
-<p> <code>Table 1. Partition Type GUIDs</code> </p>
-<table BORDER>
-<tr VALIGN=top>
-<td><code> Partition Type GUID </code></td>
-<td><code> Name </code></td>
-<td><code> Mount Point </code></td>
-<td><code> Explanation </code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td> 44479540-f297-41b2-9af7-d131d5f0458a </td>
-<td> Root Partition (x86) </td>
-<td> / </td>
-<td> On 32-bit x86 systems, the first x86 root partition on the disk the EFI ESP is located on is mounted to the root directory /.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> 4f68bce3-e8cd-4db1-96e7-fbcaf984b709 </td>
-<td> Root Partition (x86-64) </td>
-<td> / </td>
-<td> On 64-bit x86 systems, the first x86-64 root partition on the disk the EFI ESP is located on is mounted to the root directory /.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> 69dad710-2ce4-4e3c-b16c-21a1d49abed3 </td>
-<td> Root Partition (32-bit ARM) </td>
-<td> / </td>
-<td> On 32-bit ARM systems, the first ARM root partition on the disk the EFI ESP is located on is mounted to the root directory /.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> b921b045-1df0-41c3-af44-4c6f280d3fae </td>
-<td> Root Partition (64-bit ARM) </td>
-<td> / </td>
-<td> On 64-bit ARM systems, the first ARM root partition on the disk the EFI ESP is located on is mounted to the root directory /.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> 993d8d3d-f80e-4225-855a-9daf8ed7ea97 </td>
-<td> Root Partition (Itanium/IA-64) </td>
-<td> / </td>
-<td> On Itanium systems, the first Itanium root partition on the disk the EFI ESP is located on is mounted to the root directory /.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> 60d5a7fe-8e7d-435c-b714-3dd8162144e1 </td>
-<td> Root Partition (RISCV-V 32) </td>
-<td> / </td>
-<td> On RISC-V 32-bit systems, the first RISCV-V 32-bit root partition on the disk the EFI ESP is located on is mounted to the root directory /.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> 72ec70a6-cf74-40e6-bd49-4bda08e8f224 </td>
-<td> Root Partition (RISCV-V 64) </td>
-<td> / </td>
-<td> On RISC-V 64-bit systems, the first RISCV-V 64-bit root partition on the disk the EFI ESP is located on is mounted to the root directory /.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> 933ac7e1-2eb4-4f13-b844-0e14e2aef915 </td>
-<td> Home Partition </td>
-<td> /home/ </td>
-<td> The first home partition on the disk the root partition is located on is mounted to /home/.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> 3b8f8425-20e0-4f3b-907f-1a25a76f98e8 </td>
-<td> Server Data Partition </td>
-<td> /srv/ </td>
-<td> The first server data partition on the disk the root partition is located on is mounted to /srv/.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> 4d21b016-b534-45c2-a9fb-5c16e091fd2d </td>
-<td> Variable Data Partition </td>
-<td> /var/ </td>
-<td> The first variable data partition on the disk the root partition is located on is mounted to /var/ &#8212; under the condition its partition UUID matches the first 128 bit of the HMAC-SHA256 of the GPT type uuid of this partition keyed by the machine ID of the installation stored in <code><a href="/docs/linux/man/5-machine-id/">machine-id</a></code>(5).
-</td>
-</tr>
-<tr VALIGN=top>
-<td> 7ec6f557-3bc5-4aca-b293-16ef5df639d1 </td>
-<td> Temporary Data Partition </td>
-<td> /var/tmp/ </td>
-<td> The first temporary data partition on the disk the root partition is located on is mounted to /var/tmp/.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> 0657fd6d-a4ab-43c4-84e5-0933c84b4f4f </td>
-<td> Swap </td>
-<td> n/a </td>
-<td> All swap partitions located on the disk the root partition is located on are enabled.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> c12a7328-f81f-11d2-ba4b-00a0c93ec93b </td>
-<td> EFI System Partition (ESP) </td>
-<td> /efi/ or /boot/ </td>
-<td> The first ESP located on the disk the root partition is located on is mounted to /boot/ or /efi/, see below.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> bc13c2ff-59e6-4262-a352-b275fd6f7172 </td>
-<td> Extended Boot Loader Partition </td>
-<td> /boot/ </td>
-<td> The first Extended Boot Loader Partition is mounted to /boot/, see below.
-</td>
-</tr>
+<p>systemd-gpt-auto-generator – Generator for automatically discovering and mounting root, /home/, /srv/, /var/ and /var/tmp/ partitions, as well as discovering and enabling swap partitions, based on GPT partition type GUIDs</p> <h2>SYNOPSIS</h2>
+<pre><code>/usr/lib/systemd/system-generators/systemd-gpt-auto-generator</code></pre><h2>DESCRIPTION</h2>
+<p>systemd-gpt-auto-generator is a unit generator that automatically discovers the root partition, /home/, /srv/, /var/, /var/tmp/, the EFI System Partition (ESP), the Extended Boot Loader Partition (XBOOTLDR), and swap partitions and creates mount and swap units for them, based on the partition type GUIDs of GUID partition tables (GPT). See <b>UEFI Specification</b>[1], chapter 5 for more details. It implements the <b>UAPI.2 Discoverable Partitions Specification</b>[2].</p>
+<p>Note that this generator has no effect on non-GPT systems. It will also not create mount point configuration for directories which already contain files or if the mount point is explicitly configured in <b><a href="/docs/linux/man/5-fstab/">fstab</a></b>(5). Additionally no unit will be created for the ESP or the XBOOTLDR partition if mount entries are found in the /boot/ or /efi/ hierarchies in <b><a href="/docs/linux/man/5-fstab/">fstab</a></b>(5).</p>
+<p>If the units this generator creates are overridden, for example by units in directories with higher precedence, drop-ins and additional dependencies created by this generator might still be used.</p>
+<p>When run in the initial RAM disk (initrd) this generator can automatically search for the root file system. Specifically:</p>
+
+<p>•It will look for the root partition on the same physical disk where the EFI System Partition (ESP) is located. Note that support from the boot loader is required for this to work: the EFI variable <i>LoaderDevicePartUUID</i> of the <b>4a67b082-0a4c-41cf-b6c7-440b29bb8c4f</b> vendor UUID is used to determine from which partition (and hence disk) the system was booted. If the boot loader does not set this variable, this generator will not be able to detect the root partition. See the <b>Boot Loader Interface</b>[3] for details.</p>
+
+<p>•Alternatively, it will look for the root file system on a loopback block device whose &quot;.lo_name&quot; field is set to one of the literal strings &quot;rootdisk&quot; or &quot;rootdisk.raw&quot;. This field can be set via <b>losetup</b>'s <b>--loop-ref=</b> string. For images downloaded via <b>systemd-import-generator</b>(8) make sure to set the &quot;blockdev&quot; option and set the local name string to &quot;rootdisk&quot; to achieve this effect. Note that discovery of the root file system on loopback block devices like this is only done if &quot;root=gpt-auto&quot; or &quot;root=dissect&quot; is specified explicitly on the kernel command line, unlike the discovery based on the boot loader reported ESP which is also enabled if no &quot;root=&quot; parameter is specified at all. (The latter relies on <b>systemd-udevd.service</b>'s /dev/gpt-auto-root block device symlink generation).</p>
+
+<p>•It will also generate a unit file mounting the EFI System Partition (ESP) to /sysefi/, if applicable. Unlike the file systems mentioned above this mount is not activated by default however, but can be pulled in by services requiring ESP access from within the initrd. Note that this mount point is initrd-specific and does not make use of autofs. The ESP is typically mounted at a different place and via autofs once the system transitions out of the initrd.</p>
+<p>When run on the host system (i.e. after successfully transitioning out of the initrd into the root filesystem) this generator will look for all other partitions on the same physical disk as the root partition. For this discovery, boot loader support is not required. Moreover, it is not required that the root partition was automatically discovered by the initrd (as described above) for the discovery of the non-root file partitions to take place. Or in other words: automatic discovery of the root file system and of the non-root file systems are independent operations, that do not rely on each other, and are done during two distinct phases of the boot process (one in the initrd, the other after). These partitions will not be searched for on systems where the root file system is distributed on multiple disks, for example via btrfs RAID.</p>
+<p>The root partition can be configured explicitly by symlinking /run/systemd/volatile-root to /dev/block/$major:$minor. This is especially useful if the root mount has been replaced by some form of volatile file system (overlayfs).</p>
+<p>systemd-gpt-auto-generator is useful for centralizing file system configuration in the partition table and making configuration in /etc/fstab or on the kernel command line unnecessary.</p>
+<p>This generator looks for the partitions based on their partition type GUID. The following partition type GUIDs are identified:</p>
+<p><b>Table 1. Partition Type GUIDs</b></p>
+<table border="1" style="border-style: solid;"> <tr> <td><b>Partition Type</b></td> <td><b>GUID</b></td> <td><b>Name</b></td> <td><b>Mount Point</b></td> <td><b>Explanation</b></td> </tr> <tr> <td><b>SD_GPT_ROOT_X86_64</b></td> <td><b>4f68bce3-e8cd-4db1-96e7-fbcaf984b709</b></td> <td>Root Partition (x86-64)</td> <td>/</td> <td>The first partition with this type UUID, located on the same disk as the ESP used for booting, is used as the root file system / on AMD64 / 64-bit x86 systems.</td> </tr> <tr> <td><b>SD_GPT_ROOT_ARM64</b></td> <td><b>b921b045-1df0-41c3-af44-4c6f280d3fae</b></td> <td>Root Partition (64-bit ARM)</td> <td>/</td> <td>The first partition with this type UUID, located on the same disk as the ESP used for booting, is used as the root file system / on AArch64 / 64-bit ARM systems.</td> </tr> <tr> <td><b>SD_GPT_ROOT_ALPHA</b> <b>SD_GPT_ROOT_ARC</b> <b>SD_GPT_ROOT_ARM</b> <b>SD_GPT_ROOT_ARM64</b> <b>SD_GPT_ROOT_IA64</b> <b>SD_GPT_ROOT_LOONGARCH64</b> <b>SD_GPT_ROOT_MIPS</b> <b>SD_GPT_ROOT_MIPS64</b> <b>SD_GPT_ROOT_MIPS_LE</b> <b>SD_GPT_ROOT_MIPS64_LE</b> <b>SD_GPT_ROOT_PARISC</b> <b>SD_GPT_ROOT_PPC</b> <b>SD_GPT_ROOT_PPC64</b> <b>SD_GPT_ROOT_PPC64_LE</b> <b>SD_GPT_ROOT_RISCV32</b> <b>SD_GPT_ROOT_RISCV64</b> <b>SD_GPT_ROOT_S390</b> <b>SD_GPT_ROOT_S390X</b> <b>SD_GPT_ROOT_TILEGX</b> <b>SD_GPT_ROOT_X86</b> <b>SD_GPT_ROOT_X86_64</b> <b>SD_GPT_USR_ALPHA</b> <b>SD_GPT_USR_ARC</b> <b>SD_GPT_USR_ARM</b> <b>SD_GPT_USR_IA64</b> <b>SD_GPT_USR_LOONGARCH64</b> <b>SD_GPT_USR_MIPS_LE</b> <b>SD_GPT_USR_MIPS64_LE</b> <b>SD_GPT_USR_PARISC</b> <b>SD_GPT_USR_PPC</b> <b>SD_GPT_USR_PPC64</b> <b>SD_GPT_USR_PPC64_LE</b> <b>SD_GPT_USR_RISCV32</b> <b>SD_GPT_USR_RISCV64</b> <b>SD_GPT_USR_S390</b> <b>SD_GPT_USR_S390X</b> <b>SD_GPT_USR_TILEGX</b> <b>SD_GPT_USR_X86</b></td> <td>...</td> <td>Root partitions for other architectures</td> <td>/</td> <td>The first partition with the type UUID matching the architecture, located on the same disk as the ESP used for booting, is used as the root file system /. For the full list and constant values, see <b>UAPI.2 Discoverable Partitions Specification</b>[2].</td> </tr> <tr> <td><b>SD_GPT_HOME</b></td> <td><b>933ac7e1-2eb4-4f13-b844-0e14e2aef915</b></td> <td>Home Partition</td> <td>/home/</td> <td>The first partition with this type UUID on the same disk as the root partition is mounted to /home/.</td> </tr> <tr> <td><b>SD_GPT_SRV</b></td> <td><b>3b8f8425-20e0-4f3b-907f-1a25a76f98e8</b></td> <td>Server Data Partition</td> <td>/srv/</td> <td>The first partition with this type UUID on the same disk as the root partition is mounted to /srv/.</td> </tr> <tr> <td><b>SD_GPT_VAR</b></td> <td><b>4d21b016-b534-45c2-a9fb-5c16e091fd2d</b></td> <td>Variable Data Partition</td> <td>/var/</td> <td>The first partition with this type UUID on the same disk as the root partition is mounted to /var/ — under the condition its partition UUID matches the first 128 bit of the HMAC-SHA256 of the GPT type uuid of this partition keyed by the machine ID of the installation stored in <b><a href="/docs/linux/man/5-machine-id/">machine-id</a></b>(5). This can be generated using <b><a href="/docs/linux/man/1-systemd-id128/">systemd-id128</a></b>(1).</td> </tr> <tr> <td><b>SD_GPT_TMP</b></td> <td><b>7ec6f557-3bc5-4aca-b293-16ef5df639d1</b></td> <td>Temporary Data Partition</td> <td>/var/tmp/</td> <td>The first partition with this type UUID on the same disk as the root partition is mounted to /var/tmp/.</td> </tr> <tr> <td><b>SD_GPT_SWAP</b></td> <td><b>0657fd6d-a4ab-43c4-84e5-0933c84b4f4f</b></td> <td>Swap</td> <td>n/a</td> <td>All partitions with this type UUID on the same disk as the root partition are used as swap.</td> </tr> <tr> <td><b>SD_GPT_ESP</b></td> <td><b>c12a7328-f81f-11d2-ba4b-00a0c93ec93b</b></td> <td>EFI System Partition (ESP)</td> <td>/efi/ or /boot/ once the system transitioned out of the initrd, /sysefi/ before</td> <td>The first partition with this type UUID located on the same disk as the root partition is mounted to /boot/ or /efi/, see below.</td> </tr> <tr> <td><b>SD_GPT_XBOOTLDR</b></td> <td><b>bc13c2ff-59e6-4262-a352-b275fd6f7172</b></td> <td>Extended Boot Loader Partition</td> <td>/boot/</td> <td>The first partition with this type UUID located on the same disk as the root partition is mounted to /boot/, see below.</td> </tr>
 </table>
-<p> This generator understands the following attribute flags for partitions: </p>
-<p> <code>Table 2. Partition Attributes</code> </p>
-<table BORDER>
-<tr VALIGN=top>
-<td><code> Name </code></td>
-<td><code> Value </code></td>
-<td><code> Applicable to </code></td>
-<td><code> Explanation </code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td> <code>GPT_FLAG_READ_ONLY</code> </td>
-<td> 0x1000000000000000 </td>
-<td> /, /home/, /srv/, /var/, /var/tmp/, Extended Boot Loader Partition </td>
-<td> Partition is mounted read-only
-</td>
-</tr>
-<tr VALIGN=top>
-<td> <code>GPT_FLAG_NO_AUTO</code> </td>
-<td> 0x8000000000000000 </td>
-<td> /, /home/, /srv/, /var/, /var/tmp/, Extended Boot Loader Partition </td>
-<td> Partition is not mounted automatically
-</td>
-</tr>
-<tr VALIGN=top>
-<td> <code>GPT_FLAG_NO_BLOCK_IO_PROTOCOL</code> </td>
-<td> 0x0000000000000002 </td>
-<td> EFI System Partition (ESP) </td>
-<td> Partition is not mounted automatically
-</td>
-</tr>
+
+<p>This generator understands the following attribute flags for partitions:</p>
+<p><b>Table 2. Partition Attribute Flags</b></p>
+<table border="1" style="border-style: solid;"> <tr> <td><b>Flag</b></td> <td><b>Value</b></td> <td><b>Applicable to</b></td> <td><b>Explanation</b></td> </tr> <tr> <td><b>SD_GPT_FLAG_READ_ONLY</b></td> <td><b>0x1000000000000000</b></td> <td>/, /home/, /srv/, /var/, /var/tmp/, Extended Boot Loader Partition</td> <td>Partition is mounted read-only</td> </tr> <tr> <td><b>SD_GPT_FLAG_NO_AUTO</b></td> <td><b>0x8000000000000000</b></td> <td>/, /home/, /srv/, /var/, /var/tmp/, Extended Boot Loader Partition</td> <td>Partition is not mounted automatically</td> </tr> <tr> <td><b>SD_GPT_FLAG_NO_BLOCK_IO_PROTOCOL</b></td> <td><b>0x0000000000000002</b></td> <td>EFI System Partition (ESP)</td> <td>Partition is not mounted automatically</td> </tr>
 </table>
-<p> The /home/, /srv/, /var/ and /var/tmp/ partitions may be encrypted in LUKS format. In this case, a device mapper device is set up under the names /dev/mapper/home, /dev/mapper/srv, /dev/mapper/var and /dev/mapper/tmp. Note that this might create conflicts if the same partition is listed in /etc/crypttab with a different device mapper device name. </p>
-<p> When systemd is running in the initrd the / partition may be encrypted in LUKS format as well. In this case, a device mapper device is set up under the name /dev/mapper/root, and a sysroot.mount is set up that mounts the device under /sysroot. For more information, see <code><a href="/docs/linux/man/7-bootup/">bootup</a></code>(7). </p>
-<p> Mount and automount units for the EFI System Partition (ESP) are generated on EFI systems. The ESP is mounted to /boot/ (except if an Extended Boot Loader partition exists, see below), unless a mount point directory /efi/ exists, in which case it is mounted there. Since this generator creates an automount unit, the mount will only be activated on-demand, when accessed. On systems where /boot/ (or /efi/ if it exists) is an explicitly configured mount (for example, listed in <code><a href="/docs/linux/man/5-fstab/">fstab</a></code>(5)) or where the /boot/ (or /efi/) mount point is non-empty, no mount units are generated. </p>
-<p> If the disk contains an Extended Boot Loader partition, as defined in the m[blue]<code>Boot Loader Specification</code>m[][4], it is made available at /boot/ (by means of an automount point, similar to the ESP, see above). If both an EFI System Partition and an Extended Boot Loader partition exist the latter is preferably mounted to /boot/. Make sure to create both /efi/ and /boot/ to ensure both partitions are mounted. </p>
-<p> When using this generator in conjunction with btrfs file systems, make sure to set the correct default subvolumes on them, using <code>btrfs subvolume set-default</code>. </p>
-<p> systemd-gpt-auto-generator implements <code><a href="/docs/linux/man/7-systemd-generator/">systemd.generator</a></code>(7).</p>
-<h2>Kernel Command Line</h2>
-<p>systemd-gpt-auto-generator understands the following kernel command line parameters: </p>
-<p> <i>systemd.gpt_auto</i>, <i>rd.systemd.gpt_auto</i></p>
-<dl>
-<dd>Those options take an optional boolean argument, and default to yes. The generator is enabled by default, and a negative value may be used to disable it.</dd></dl>
-<p> <i>root=</i></p>
-<dl>
-<dd>When used with the special value &quot;gpt-auto&quot;, automatic discovery of the root partition based on the GPT partition type is enabled. Any other value disables this generator.</dd></dl>
-<p> <i>rw</i>, <i>ro</i></p>
-<dl>
-<dd>Mount the root partition read-write or read-only <i>initially</i>. </dd>
-<p> Note that unlike most kernel command line options these settings do not override configuration in the file system, and the file system may be remounted later. See <code><a href="/docs/linux/man/8-systemd-remount-fs-service/">systemd-remount-fs.service</a></code>(8).</dl>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/1-systemd/">systemd</a></code>(1), <code><a href="/docs/linux/man/5-systemd-mount/">systemd.mount</a></code>(5), <code><a href="/docs/linux/man/5-systemd-swap/">systemd.swap</a></code>(5), <code><a href="/docs/linux/man/8-systemd-fstab-generator/">systemd-fstab-generator</a></code>(8), <code>systemd-cryptsetup [at] .service</code>(8), <code><a href="/docs/linux/man/5-machine-id/">machine-id</a></code>(5), <code><a href="/docs/linux/man/8-cryptsetup/">cryptsetup</a></code>(8), <code><a href="/docs/linux/man/5-fstab/">fstab</a></code>(5), <code><a href="/docs/linux/man/8-btrfs/">btrfs</a></code>(8)</p>
-<h2>Notes</h2>
-<dl>
-<dt> 1.</dt>
+
+<p>The <br/> /home/, /srv/, /var/, /var/tmp/ and swap partitions may be encrypted in LUKS format. In this case, a device mapper device is set up under the names /dev/mapper/home, /dev/mapper/srv, /dev/mapper/var, /dev/mapper/tmp or /dev/mapper/swap. Note that this might create conflicts if the same partition is listed in /etc/crypttab with a different device mapper device name.</p>
+<p>When systemd is running in the initrd the / partition may be encrypted with LUKS as well. In this case, a device mapper device is set up under the name /dev/mapper/root, and a sysroot.mount is set up that mounts the device under /sysroot. For more information, see <b><a href="/docs/linux/man/7-bootup/">bootup</a></b>(7).</p>
+<p>Mount and automount units for the EFI System Partition (ESP) and Extended Boot Loader Partition (XBOOTLDR) are generated on EFI systems. If the disk contains an XBOOTLDR partition, as defined in the <b>UAPI.1 Boot Loader Specification</b>[4], it is made available at /boot/. This generator creates an automount unit; the mount will only be activated on-demand when accessed. The mount point will be created if necessary.</p>
+<p>The ESP is mounted to /boot/ if that directory is not used for XBOOTLDR, and otherwise to /efi/. Same as for /boot/, an automount unit is used. The mount point will be created if necessary. These apply once the system transitioned out of the initrd phase. Before that, if components in the initrd require ESP access, it will be mounted to /sysefi/.</p>
+<p>No configuration is created for mount points that are configured in <b><a href="/docs/linux/man/5-fstab/">fstab</a></b>(5) or when the target directory contains files.</p>
+<p>When using this generator in conjunction with btrfs file systems, make sure to set the correct default subvolumes on them, using <b>btrfs subvolume set-default</b>.</p>
+<p>If the system was booted via <b>systemd-stub</b>(7) and the stub reported to userspace that the kernel image was measured to a TPM2 PCR, then any discovered root and /var/ volume identifiers (and volume encryption keys, in case they are encrypted) will be automatically measured into PCR 15 on activation, via <b>systemd-pcrfs@.service</b>(8). Moreover, information about the LUKS key slot used to unlock the volume is measured into NvPCR &quot;cryptsetup&quot;. Finally, if the root or /usr/ partition is protected via Verity its root hash and the serial/issuer of the key used for the provided root hash signature (if any) are measured into the NvPCR &quot;verity&quot;.</p>
+<p>Mount constraint metadata contained in the file systems is validated by pulling in <b>systemd-validatefs@.service</b>(8) for generated mounts.</p>
+<p>systemd-gpt-auto-generator implements <b>systemd.generator</b>(7).</p> <h2>KERNEL COMMAND LINE</h2>
+<p>systemd-gpt-auto-generator understands the following kernel command line parameters:</p>
+<p><i>systemd.gpt_auto</i>, <i>rd.systemd.gpt_auto</i></p>
+<p>Those options take an optional boolean argument, and default to yes. The generator is enabled by default, and a false value may be used to disable it (e.g. &quot;systemd.gpt_auto=0&quot;).</p><p>Added in version 242.</p> <p><i>systemd.image_policy=</i></p>
+<p>Takes an image dissection policy string as argument (as per <b>systemd.image-policy</b>(7)), and allows enforcing a policy on dissection and use of the automatically discovered GPT partition table entries.</p><p>Note that the specified image policy is not taken into account for automatic root or /usr/ file system discovery unless <i>root=dissect</i>/<i>mount.usr=dissect</i> (or <i>root=dissect-force</i>) are specified. (The policy will always be applied to the other auto-discoverable partition types.)</p>
+<p>Added in version 254.</p> <p><i>systemd.image_filter=</i></p>
+<p>Takes an image dissection filter string as argument (as per <b>systemd.image-filter</b>(7)), and allows enforcing a set of globbing patterns on the partition matching of the automatically discovered GPT partition table entries.</p><p>Note that the specified image filter is not taken into account for automatic root or /usr/ file system discovery unless <i>root=dissect</i>/<i>mount.usr=dissect</i> (or <i>root=dissect-force</i>) are specified. (The filter will always be applied to the other auto-discoverable partition types.)</p>
+<p>Added in version 258.</p> <p><i>root=</i>, <i>rootfstype=</i>, <i>rootflags=</i></p>
+<p>When <i>root=</i> is used with the special value &quot;gpt-auto&quot;, basic automatic discovery of the root partition based on the GPT partition type is enabled. Use of the root partition is delayed until factory reset mode is left, in case it is enabled during the current boot. See <b>Factory Reset</b>[5] for more information on that. If &quot;gpt-auto-force&quot; is specified automatic discovery of the root partition is enabled, ignoring any factory reset mode.</p><p>If <i>root=</i> is set to the special value &quot;dissect&quot; full automatic discovery of the root partition based on GPT partition information is enabled. This is a superset of <i>root=gpt-auto</i>, as it automatically configures Verity partitions (including signature-based setup) following the logic defined for that in the <b>UAPI.2 Discoverable Partitions Specification</b>[6]. Moreover it takes the configured image policy and image filter into account for all partition types, including the root file system. &quot;root=dissect&quot; will wait for the factory reset phase to be completed if it is in effect before activating the root file system. Use &quot;root=dissect-force&quot; to ignore the factory reset phase and activate the root file system immediately.</p>
+<p>Any other value (i.e. besides &quot;gpt-auto&quot;, &quot;gpt-auto-force&quot;, &quot;dissect&quot;, &quot;dissect-force&quot;) disables automatic root file system discovery.</p>
+<p>If <i>root=</i> is not specified at all on the kernel command line automatic discovery of the root partition via the ESP reported by the boot loader is also enabled (taking factory reset state into account, i.e. equivalent to &quot;root=gpt-auto&quot;), however in this case discovery based on the loopback block device &quot;.lo_name&quot; field is not enabled.</p>
+<p>The <i>rootfstype=</i> and <i>rootflags=</i> options are used to select the file system type and options when the root file system is automatically discovered.</p>
+<p>Added in version 242.</p> <p><i>mount.usr=</i>, <i>mount.usrfstype=</i>, <i>mount.usrflags=</i></p>
+<p>Similar to <i>root=</i>, <i>rootfstype=</i>, <i>rootflags=</i> (see above), but applies to the /usr/ partition instead. Note that the &quot;gpt-auto&quot;, &quot;gpt-auto-force&quot;, &quot;dissect-force&quot; settings that root= understands are not supported by <i>mount.usr=</i> (however &quot;dissect&quot; is).</p><p>Also note that automatic partition discovery for /usr/ must be enabled explicitly, unlike the discovery for the root file system, which is enabled if no <i>root=</i> parameter is passed at all.</p>
+<p>Added in version 258.</p> <p><i>rw</i>, <i>ro</i></p>
+<p>Mount the root partition read-write or read-only <i>initially</i>.</p><p>Note that unlike most kernel command line options these settings do not override configuration in the file system, and the file system may be remounted later. See <b>systemd-remount-fs.service</b>(8).</p>
+<p>Added in version 242.</p> <p><i>systemd.swap=</i></p>
+<p>Takes a boolean argument or enables the option if specified without an argument. If disabled, automatic discovery of swap partition(s) based on GPT partition type is disabled. Defaults to enabled.</p><p>Added in version 254.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-systemd/">systemd</a></b>(1), <b>systemd.mount</b>(5), <b>systemd.swap</b>(5), <b><a href="/docs/linux/man/8-systemd-fstab-generator/">systemd-fstab-generator</a></b>(8), <b>systemd-cryptsetup@.service</b>(8), <b>systemd-pcrfs@.service</b>(8), <b>systemd-validatefs@.service</b>(8), <b><a href="/docs/linux/man/5-machine-id/">machine-id</a></b>(5), <b><a href="/docs/linux/man/8-cryptsetup/">cryptsetup</a></b>(8), <b><a href="/docs/linux/man/5-fstab/">fstab</a></b>(5), <b><a href="/docs/linux/man/8-btrfs/">btrfs</a></b>(8)</p> <h2>NOTES</h2>
+<dl> 
+<dt> 1.</dt> 
 <dd>UEFI Specification</dd>
-<dl>
-<dd><a rel="nofollow" href="https://uefi.org/specifications">https://uefi.org/specifications</a></dd></dl>
-<dt> 2.</dt>
-<dd>Discoverable Partitions Specification</dd>
-<dl>
-<dd><a rel="nofollow" href="https://systemd.io/DISCOVERABLE_PARTITIONS">https://systemd.io/DISCOVERABLE_PARTITIONS</a></dd></dl>
-<dt> 3.</dt>
-<dd>Boot Loader Interface</dd>
-<dl>
-<dd><a rel="nofollow" href="https://systemd.io/BOOT_LOADER_INTERFACE">https://systemd.io/BOOT_LOADER_INTERFACE</a></dd></dl>
-<dt> 4.</dt>
-<dd>Boot Loader Specification</dd>
-<dl>
-<dd><a rel="nofollow" href="https://systemd.io/BOOT_LOADER_SPECIFICATION">https://systemd.io/BOOT_LOADER_SPECIFICATION</a></dd></dl>
 </dl>
+<p>https://uefi.org/specifications</p>
+<dl> 
+<dt> 2.</dt> 
+<dd>UAPI.2 Discoverable Partitions Specification</dd>
+</dl>
+<p>https://uapi-group.org/specifications/specs/discoverable_partitions_specification</p>
+<dl> 
+<dt> 3.</dt> 
+<dd>Boot Loader Interface</dd>
+</dl>
+<p>https://systemd.io/BOOT_LOADER_INTERFACE</p>
+<dl> 
+<dt> 4.</dt> 
+<dd>UAPI.1 Boot Loader Specification</dd>
+</dl>
+<p>https://uapi-group.org/specifications/specs/boot_loader_specification</p>
+<dl> 
+<dt> 5.</dt> 
+<dd>Factory Reset</dd>
+</dl>
+<p>https://systemd.io/FACTORY_RESET</p>
+<dl> 
+<dt> 6.</dt> 
+<dd>UAPI.2 Discoverable Partitions Specification</dd>
+</dl>
+<p>https://uapi-group.org/specifications/specs/discoverable_partitions_specification/</p>

@@ -4,19 +4,14 @@ name: "munlock"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-munlock/"
-description: "mUnlock – unlock a mutex."
+description: "munlock – unlock a range of process address space"
 ---
 
-<p>mUnlock &#8211; unlock a mutex. </p>
-<h2>Synopsis</h2>
-<pre>#include &lt;util/ulocks.h&gt;</pre>
-<pre>NEOERR *mUnlock(pthread_mutex_t *mutex);</pre>
-<h2>Arguments</h2>
-<p>mutex &#8211; mutex to unlock. </p>
-<h2>Description</h2>
-<p>Unlocks the mutex &lt;mutex&gt;. </p>
-<p> MT-Level: Safe. </p>
-<h2>Return Value</h2>
-<p>None. </p>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/3-mcreate/">mCreate</a></code>(3), <a href="/docs/linux/man/3-fcreate/">fCreate</a><code>(3), <a href="/docs/linux/man/3-munlock/">mUnlock</a></code>(3), <a href="/docs/linux/man/3-funlock/">fUnlock</a><code>(3), <a href="/docs/linux/man/3-cbroadcast/">cBroadcast</a></code>(3), <a href="/docs/linux/man/3-csignal/">cSignal</a><code>(3), <a href="/docs/linux/man/3-ffind/">fFind</a></code>(3), <a href="/docs/linux/man/3-cdestroy/">cDestroy</a><code>(3), <a href="/docs/linux/man/3-ccreate/">cCreate</a></code>(3), <a href="/docs/linux/man/3-mdestroy/">mDestroy</a><code>(3), <a href="/docs/linux/man/3-cwait/">cWait</a></code>(3), <a href="/docs/linux/man/3-flock/">fLock</a><code>(3), <a href="/docs/linux/man/3-fdestroy/">fDestroy</a></code>(3), mLock</p>
+<h2>PROLOG</h2>
+<p>This manual page is part of the POSIX Programmer's Manual. The Linux implementation of this interface may differ (consult the corresponding Linux manual page for details of Linux behavior), or the interface may not be implemented on Linux.</p> <h2>NAME</h2>
+<p>munlock – unlock a range of process address space</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;sys/mman.h&gt;
+int munlock(const void *addr, size_t len);</code></pre><h2>DESCRIPTION</h2>
+<p>Refer to <i><i>mlock</i>()</i>.</p> <h2>COPYRIGHT</h2>
+<p>Portions of this text are reprinted and reproduced in electronic form from IEEE Std 1003.1-2017, Standard for Information Technology -- Portable Operating System Interface (POSIX), The Open Group Base Specifications Issue 7, 2018 Edition, Copyright (C) 2018 by the Institute of Electrical and Electronics Engineers, Inc and The Open Group. In the event of any discrepancy between this version and the original IEEE and The Open Group Standard, the original IEEE and The Open Group Standard is the referee document. The original Standard can be obtained online at http://www.opengroup.org/unix/online.html .</p>
+<p>Any typographical or formatting errors that appear in this page are most likely to have been introduced during the conversion of the source files to man page format. To report such errors, see https://www.kernel.org/doc/man-pages/reporting_bugs.html .</p>
