@@ -7,128 +7,136 @@ url: "/docs/linux/man/4-loop-control/"
 description: "loop, loop-control – loop devices"
 ---
 
-<p>loop, loop-control &#8211; loop devices</p>
-<h2>Synopsis</h2>
-<pre><code>#include &lt;linux/loop.h&gt;</code></pre>
-<h2>Description</h2>
-<p>The loop device is a block device that maps its data blocks not to a physical device such as a hard disk or optical disk drive, but to the blocks of a regular file in a filesystem or to another block device. This can be useful for example to provide a block device for a filesystem image stored in a file, so that it can be mounted with the <code><a href="/docs/linux/man/8-mount/">mount</a></code>(8) command. You could do </p>
-<p> $ <code>dd if=/dev/zero of=file.img bs=1MiB count=10</code> $ <code>sudo losetup /dev/loop4 file.img</code> $ <code>sudo mkfs -t ext4 /dev/loop4</code> $ <code>sudo mkdir /myloopdev</code> $ <code>sudo mount /dev/loop4 /myloopdev</code> </p>
-<p> See <code><a href="/docs/linux/man/8-losetup/">losetup</a></code>(8) for another example. </p>
-<p> A transfer function can be specified for each loop device for encryption and decryption purposes. </p>
-<p> The following <code><a href="/docs/linux/man/2-ioctl/">ioctl</a></code>(2) operations are provided by the loop block device:</p>
-<dl>
-<dt><code>LOOP_SET_FD</code></dt>
-<dd>Associate the loop device with the open file whose file descriptor is passed as the (third) <code><a href="/docs/linux/man/2-ioctl/">ioctl</a></code>(2) argument.</dd>
-<dt><code>LOOP_CLR_FD</code></dt>
-<dd>Disassociate the loop device from any file descriptor.</dd>
-<dt><code>LOOP_SET_STATUS</code></dt>
-<dd>Set the status of the loop device using the (third) <code><a href="/docs/linux/man/2-ioctl/">ioctl</a></code>(2) argument. This argument is a pointer to a <i>loop_info</i> structure, defined in <i>&lt;linux/loop.h&gt;</i> as:</dd>
-<dd>struct loop_info {<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lo_number;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;ioctl r/o&nbsp;*/<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;dev_t&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lo_device;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;ioctl r/o&nbsp;*/<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;unsigned long lo_inode;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;ioctl r/o&nbsp;*/<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;dev_t&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lo_rdevice;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;ioctl r/o&nbsp;*/<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lo_offset;<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lo_encrypt_type;<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lo_encrypt_key_size;&nbsp;&nbsp;/*&nbsp;ioctl w/o&nbsp;*/<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lo_flags;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;ioctl r/w&nbsp;(r/o before<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Linux 2.6.25)&nbsp;*/<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;char&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lo_name[LO_NAME_SIZE];<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;unsigned char lo_encrypt_key[LO_KEY_SIZE];<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;ioctl w/o&nbsp;*/<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;unsigned long lo_init[2];<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;char&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;reserved[4]; };</dd>
-<dd>The encryption type (<i>lo_encrypt_type</i>) should be one of <code>LO_CRYPT_NONE</code>, <code>LO_CRYPT_XOR</code>, <code>LO_CRYPT_DES</code>, <code>LO_CRYPT_FISH2</code>, <code>LO_CRYPT_BLOW</code>, <code>LO_CRYPT_CAST128</code>, <code>LO_CRYPT_IDEA</code>, <code>LO_CRYPT_DUMMY</code>, <code>LO_CRYPT_SKIPJACK</code>, or (since Linux 2.6.0) <code>LO_CRYPT_CRYPTOAPI</code>.</dd>
-<dd>The <i>lo_flags</i> field is a bit mask that can include zero or more of the following:</dd>
-<dl>
-<dl>
-<dt><code>LO_FLAGS_READ_ONLY</code></dt>
-<dd>The loopback device is read-only.</dd>
-<dt><code>LO_FLAGS_AUTOCLEAR</code> (since Linux 2.6.25)</dt>
-<dd>The loopback device will autodestruct on last close.</dd>
-<dt><code>LO_FLAGS_PARTSCAN</code> (since Linux 3.2)</dt>
-<dd>Allow automatic partition scanning.</dd>
-<dt><code>LO_FLAGS_DIRECT_IO</code> (since Linux 4.10)</dt>
-<dd>Use direct I/O mode to access the backing file.</dd></dl>
-</dl>
-<dd>The only <i>lo_flags</i> that can be modified by <code>LOOP_SET_STATUS</code> are <code>LO_FLAGS_AUTOCLEAR</code> and <code>LO_FLAGS_PARTSCAN</code>.</dd>
-<dt><code>LOOP_GET_STATUS</code></dt>
-<dd>Get the status of the loop device. The (third) <code><a href="/docs/linux/man/2-ioctl/">ioctl</a></code>(2) argument must be a pointer to a <i>struct loop_info</i>.</dd>
-<dt><code>LOOP_CHANGE_FD</code> (since Linux 2.6.5)</dt>
-<dd>Switch the backing store of the loop device to the new file identified file descriptor specified in the (third) <code><a href="/docs/linux/man/2-ioctl/">ioctl</a></code>(2) argument, which is an integer. This operation is possible only if the loop device is read-only and the new backing store is the same size and type as the old backing store.</dd>
-<dt><code>LOOP_SET_CAPACITY</code> (since Linux 2.6.30)</dt>
-<dd>Resize a live loop device. One can change the size of the underlying backing store and then use this operation so that the loop driver learns about the new size. This operation takes no argument.</dd>
-<dt><code>LOOP_SET_DIRECT_IO</code> (since Linux 4.10)</dt>
-<dd>Set DIRECT I/O mode on the loop device, so that it can be used to open backing file. The (third) <code><a href="/docs/linux/man/2-ioctl/">ioctl</a></code>(2) argument is an unsigned long value. A nonzero represents direct I/O mode.</dd>
-<dt><code>LOOP_SET_BLOCK_SIZE</code> (since Linux 4.14)</dt>
-<dd>Set the block size of the loop device. The (third) <code><a href="/docs/linux/man/2-ioctl/">ioctl</a></code>(2) argument is an unsigned long value. This value must be a power of two in the range [512,pagesize]; otherwise, an <code>EINVAL</code> error results.</dd>
-<dt><code>LOOP_CONFIGURE</code> (since Linux 5.8)</dt>
-<dd>Setup and configure all loop device parameters in a single step using the (third) <code><a href="/docs/linux/man/2-ioctl/">ioctl</a></code>(2) argument. This argument is a pointer to a <i>loop_config</i> structure, defined in <i>&lt;linux/loop.h&gt;</i> as:</dd>
-<dd>struct loop_config {<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;__u32&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fd;<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;__u32&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;block_size;<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;struct loop_info64&nbsp;&nbsp;info;<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;__u64&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;__reserved[8]; };</dd>
-<dd>In addition to doing what <code>LOOP_SET_STATUS</code> can do, <code>LOOP_CONFIGURE</code> can also be used to do the following:</dd>
-<dl>
-<dl>
-<dt>*</dt>
-<dd>set the correct block size immediately by setting <i>loop_config.block_size</i>;</dd>
-<dt>*</dt>
-<dd>explicitly request direct I/O mode by setting <code>LO_FLAGS_DIRECT_IO</code> in <i>loop_config.info.lo_flags</i>; and</dd>
-<dt>*</dt>
-<dd>explicitly request read-only mode by setting <code>LO_FLAGS_READ_ONLY</code> in <i>loop_config.info.lo_flags</i>.</dd></dl>
-</dl>
-</dl>
-<p> Since Linux 2.6, there are two new <code><a href="/docs/linux/man/2-ioctl/">ioctl</a></code>(2) operations:</p>
-<dl>
-<dt><code>LOOP_SET_STATUS64</code>, <code>LOOP_GET_STATUS64</code></dt>
-<dd>These are similar to <code>LOOP_SET_STATUS</code> and <code>LOOP_GET_STATUS</code> described above but use the <i>loop_info64</i> structure, which has some additional fields and a larger range for some other fields:</dd>
-<dd>struct loop_info64 {<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;uint64_t lo_device;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;ioctl r/o&nbsp;*/<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;uint64_t lo_inode;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;ioctl r/o&nbsp;*/<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;uint64_t lo_rdevice;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;ioctl r/o&nbsp;*/<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;uint64_t lo_offset;<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;uint64_t lo_sizelimit;&nbsp;&nbsp;/*&nbsp;bytes, 0&nbsp;==&nbsp;max available&nbsp;*/<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;uint32_t lo_number;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;ioctl r/o&nbsp;*/<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;uint32_t lo_encrypt_type;<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;uint32_t lo_encrypt_key_size;&nbsp;/*&nbsp;ioctl w/o&nbsp;*/<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;uint32_t lo_flags;&nbsp;i&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;ioctl r/w&nbsp;(r/o before<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Linux 2.6.25)&nbsp;*/<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;uint8_t&nbsp;&nbsp;lo_file_name[LO_NAME_SIZE];<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;uint8_t&nbsp;&nbsp;lo_crypt_name[LO_NAME_SIZE];<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;uint8_t&nbsp;&nbsp;lo_encrypt_key[LO_KEY_SIZE];&nbsp;/*&nbsp;ioctl w/o&nbsp;*/<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;uint64_t lo_init[2]; };</dd></dl>
-<h3>/dev/loop-control</h3>
-<p>Since Linux 3.1, the kernel provides the <i>/dev/loop-control</i> device, which permits an application to dynamically find a free device, and to add and remove loop devices from the system. To perform these operations, one first opens <i>/dev/loop-control</i> and then employs one of the following <code><a href="/docs/linux/man/2-ioctl/">ioctl</a></code>(2) operations:</p>
-<dl>
-<dt><code>LOOP_CTL_GET_FREE</code></dt>
-<dd>Allocate or find a free loop device for use. On success, the device number is returned as the result of the call. This operation takes no argument.</dd>
-<dt><code>LOOP_CTL_ADD</code></dt>
-<dd>Add the new loop device whose device number is specified as a long integer in the third <code><a href="/docs/linux/man/2-ioctl/">ioctl</a></code>(2) argument. On success, the device index is returned as the result of the call. If the device is already allocated, the call fails with the error <code>EEXIST</code>.</dd>
-<dt><code>LOOP_CTL_REMOVE</code></dt>
-<dd>Remove the loop device whose device number is specified as a long integer in the third <code><a href="/docs/linux/man/2-ioctl/">ioctl</a></code>(2) argument. On success, the device number is returned as the result of the call. If the device is in use, the call fails with the error <code>EBUSY</code>.</dd></dl>
-<h2>Files</h2>
-<dl>
-<dt><i>/dev/loop*</i></dt>
-<dd>The loop block special device files.</dd></dl>
-<h2>Examples</h2>
-<p>The program below uses the <i>/dev/loop-control</i> device to find a free loop device, opens the loop device, opens a file to be used as the underlying storage for the device, and then associates the loop device with the backing store. The following shell session demonstrates the use of the program: </p>
-<pre><code>$ dd if=/dev/zero of=file.img bs=1MiB count=10
+<p>loop, loop-control – loop devices</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;linux/loop.h&gt;</code></pre><h2>DESCRIPTION</h2>
+<p>The loop device is a block device that maps its data blocks not to a physical device such as a hard disk or optical disk drive, but to the blocks of a regular file in a filesystem or to another block device. This can be useful for example to provide a block device for a filesystem image stored in a file, so that it can be mounted with the <b><a href="/docs/linux/man/8-mount/">mount</a></b>(8) command. You could do</p>
+
+<pre>$<b> dd if=/dev/zero of=file.img bs=1MiB count=10</b>;
+$<b> sudo losetup /dev/loop4 file.img</b>;
+$<b> sudo mkfs -t ext4 /dev/loop4</b>;
+$<b> sudo mkdir /myloopdev</b>;
+$<b> sudo mount /dev/loop4 /myloopdev</b>;
+</pre><p>See <b><a href="/docs/linux/man/8-losetup/">losetup</a></b>(8) for another example.</p>
+<p>A transfer function can be specified for each loop device for encryption and decryption purposes.</p>
+<p>The following <b><a href="/docs/linux/man/2-ioctl/">ioctl</a></b>(2) operations are provided by the loop block device:</p>
+<dl> 
+<dt><b>LOOP_SET_FD</b></dt> 
+<dd>Associate the loop device with the open file whose file descriptor is passed as the (third) <b><a href="/docs/linux/man/2-ioctl/">ioctl</a></b>(2) argument.</dd> 
+<dt><b>LOOP_CLR_FD</b></dt> 
+<dd>Disassociate the loop device from any file descriptor.</dd> 
+<dt><b>LOOP_SET_STATUS</b></dt> 
+<dd>Set the status of the loop device using the (third) <b><a href="/docs/linux/man/2-ioctl/">ioctl</a></b>(2) argument. This argument is a pointer to a <i>loop_info</i> structure, defined in <i>&lt;linux/loop.h&gt;</i> as:</dd>
+<dd><pre>struct loop_info {
+    int           lo_number;      /* ioctl r/o */
+    dev_t         lo_device;      /* ioctl r/o */
+    unsigned long lo_inode;       /* ioctl r/o */
+    dev_t         lo_rdevice;     /* ioctl r/o */
+    int           lo_offset;
+    int           lo_encrypt_type;
+    int           lo_encrypt_key_size;  /* ioctl w/o */
+    int           lo_flags;       /* ioctl r/w (r/o before
+                                     Linux 2.6.25) */
+    char          lo_name[LO_NAME_SIZE];
+    unsigned char lo_encrypt_key[LO_KEY_SIZE];
+                                  /* ioctl w/o */
+    unsigned long lo_init[2];
+    char          reserved[4];
+};
+    </pre> </dd> 
+ 
+<dd>The encryption type (<i>lo_encrypt_type</i>) should be one of <b>LO_CRYPT_NONE</b>, <b>LO_CRYPT_XOR</b>, <b>LO_CRYPT_DES</b>, <b>LO_CRYPT_FISH2</b>, <b>LO_CRYPT_BLOW</b>, <b>LO_CRYPT_CAST128</b>, <b>LO_CRYPT_IDEA</b>, <b>LO_CRYPT_DUMMY</b>, <b>LO_CRYPT_SKIPJACK</b>, or (since Linux 2.6.0) <b>LO_CRYPT_CRYPTOAPI</b>.</dd> 
+ 
+<dd>The <i>lo_flags</i> field is a bit mask that can include zero or more of the following:</dd></dl> <dl> 
+<dt><b>LO_FLAGS_READ_ONLY</b></dt> 
+<dd>The loopback device is read-only.</dd> 
+<dt><b>LO_FLAGS_AUTOCLEAR</b> (since Linux 2.6.25)</dt> 
+<dd>The loopback device will autodestruct on last close.</dd> 
+<dt><b>LO_FLAGS_PARTSCAN</b> (since Linux 3.2)</dt> 
+<dd>Allow automatic partition scanning.</dd> 
+<dt><b>LO_FLAGS_DIRECT_IO</b> (since Linux 4.10)</dt> 
+<dd>Use direct I/O mode to access the backing file.</dd>
+<dd>The only <i>lo_flags</i> that can be modified by <b>LOOP_SET_STATUS</b> are <b>LO_FLAGS_AUTOCLEAR</b> and <b>LO_FLAGS_PARTSCAN</b>.</dd></dl>
+<dl> 
+<dt><b>LOOP_GET_STATUS</b></dt> 
+<dd>Get the status of the loop device. The (third) <b><a href="/docs/linux/man/2-ioctl/">ioctl</a></b>(2) argument must be a pointer to a <i>struct loop_info</i>.</dd> 
+<dt><b>LOOP_CHANGE_FD</b> (since Linux 2.6.5)</dt> 
+<dd>Switch the backing store of the loop device to the new file identified file descriptor specified in the (third) <b><a href="/docs/linux/man/2-ioctl/">ioctl</a></b>(2) argument, which is an integer. This operation is possible only if the loop device is read-only and the new backing store is the same size and type as the old backing store.</dd> 
+<dt><b>LOOP_SET_CAPACITY</b> (since Linux 2.6.30)</dt> 
+<dd>Resize a live loop device. One can change the size of the underlying backing store and then use this operation so that the loop driver learns about the new size. This operation takes no argument.</dd> 
+<dt><b>LOOP_SET_DIRECT_IO</b> (since Linux 4.10)</dt> 
+<dd>Set DIRECT I/O mode on the loop device, so that it can be used to open backing file. The (third) <b><a href="/docs/linux/man/2-ioctl/">ioctl</a></b>(2) argument is an unsigned long value. A nonzero represents direct I/O mode.</dd> 
+<dt><b>LOOP_SET_BLOCK_SIZE</b> (since Linux 4.14)</dt> 
+<dd>Set the block size of the loop device. The (third) <b><a href="/docs/linux/man/2-ioctl/">ioctl</a></b>(2) argument is an unsigned long value. This value must be a power of two in the range [512,pagesize]; otherwise, an <b>EINVAL</b> error results.</dd> 
+<dt><b>LOOP_CONFIGURE</b> (since Linux 5.8)</dt> 
+<dd>Setup and configure all loop device parameters in a single step using the (third) <b><a href="/docs/linux/man/2-ioctl/">ioctl</a></b>(2) argument. This argument is a pointer to a <i>loop_config</i> structure, defined in <i>&lt;linux/loop.h&gt;</i> as:</dd>
+<dd><pre>struct loop_config {
+    __u32               fd;
+    __u32               block_size;
+    struct loop_info64  info;
+    __u64               __reserved[8];
+};
+    </pre> </dd> 
+ 
+<dd>In addition to doing what <b>LOOP_SET_STATUS</b> can do, <b>LOOP_CONFIGURE</b> can also be used to do the following:</dd></dl> <dl> 
+<dt>•</dt> 
+<dd>set the correct block size immediately by setting <i>loop_config.block_size</i>;</dd> 
+<dt>•</dt> 
+<dd>explicitly request direct I/O mode by setting <b>LO_FLAGS_DIRECT_IO</b> in <i>loop_config.info.lo_flags</i>; and</dd> 
+<dt>•</dt> 
+<dd>explicitly request read-only mode by setting <b>LO_FLAGS_READ_ONLY</b> in <i>loop_config.info.lo_flags</i>.</dd>
+</dl> <p>Since Linux 2.6, there are two new <b><a href="/docs/linux/man/2-ioctl/">ioctl</a></b>(2) operations:</p>
+<dl> 
+<dt><b>LOOP_SET_STATUS64</b></dt> 
+ 
+<dt><b>LOOP_GET_STATUS64</b></dt> 
+<dd>These are similar to <b>LOOP_SET_STATUS</b> and <b>LOOP_GET_STATUS</b> described above but use the <i>loop_info64</i> structure, which has some additional fields and a larger range for some other fields:</dd>
+<dd><pre>struct loop_info64 {
+    uint64_t lo_device;           /* ioctl r/o */
+    uint64_t lo_inode;            /* ioctl r/o */
+    uint64_t lo_rdevice;          /* ioctl r/o */
+    uint64_t lo_offset;
+    uint64_t lo_sizelimit;  /* bytes, 0 == max available */
+    uint32_t lo_number;           /* ioctl r/o */
+    uint32_t lo_encrypt_type;
+    uint32_t lo_encrypt_key_size; /* ioctl w/o */
+    uint32_t lo_flags; i          /* ioctl r/w (r/o before
+                                     Linux 2.6.25) */
+    uint8_t  lo_file_name[LO_NAME_SIZE];
+    uint8_t  lo_crypt_name[LO_NAME_SIZE];
+    uint8_t  lo_encrypt_key[LO_KEY_SIZE]; /* ioctl w/o */
+    uint64_t lo_init[2];
+};
+    </pre> </dd></dl> <h3>/dev/loop-control</h3>
+<p>Since Linux 3.1, the kernel provides the <i>/dev/loop-control</i> device, which permits an application to dynamically find a free device, and to add and remove loop devices from the system. To perform these operations, one first opens <i>/dev/loop-control</i> and then employs one of the following <b><a href="/docs/linux/man/2-ioctl/">ioctl</a></b>(2) operations:</p>
+<dl> 
+<dt><b>LOOP_CTL_GET_FREE</b></dt> 
+<dd>Allocate or find a free loop device for use. On success, the device number is returned as the result of the call. This operation takes no argument.</dd> 
+<dt><b>LOOP_CTL_ADD</b></dt> 
+<dd>Add the new loop device whose device number is specified as a long integer in the third <b><a href="/docs/linux/man/2-ioctl/">ioctl</a></b>(2) argument. On success, the device index is returned as the result of the call. If the device is already allocated, the call fails with the error <b>EEXIST</b>.</dd> 
+<dt><b>LOOP_CTL_REMOVE</b></dt> 
+<dd>Remove the loop device whose device number is specified as a long integer in the third <b><a href="/docs/linux/man/2-ioctl/">ioctl</a></b>(2) argument. On success, the device number is returned as the result of the call. If the device is in use, the call fails with the error <b>EBUSY</b>.</dd>
+</dl> <h2>FILES</h2>
+<dl> 
+<dt><i>/dev/loop*</i></dt> 
+<dd>The loop block special device files.</dd>
+</dl> <h2>EXAMPLES</h2>
+<p>The program below uses the <i>/dev/loop-control</i> device to find a free loop device, opens the loop device, opens a file to be used as the underlying storage for the device, and then associates the loop device with the backing store. The following shell session demonstrates the use of the program:</p>
+
+<pre>$<b> dd if=/dev/zero of=file.img bs=1MiB count=10</b>;
 10+0 records in
 10+0 records out
 10485760 bytes (10 MB) copied, 0.00609385 s, 1.7 GB/s
-$ sudo ./mnt_loop file.img
+$<b> sudo ./mnt_loop file.img</b>;
 loopname = /dev/loop5
-Program source
+</pre><h3>Program source</h3>
+
+<pre>#include &lt;err.h&gt;
 #include &lt;fcntl.h&gt;
 #include &lt;linux/loop.h&gt;
 #include &lt;sys/ioctl.h&gt;
 #include &lt;stdio.h&gt;
 #include &lt;stdlib.h&gt;
 #include &lt;unistd.h&gt;
-#define errExit(msg)    do { perror(msg); exit(EXIT_FAILURE); \
-} while (0)
 int
 main(int argc, char *argv[])
 {
@@ -136,30 +144,26 @@ main(int argc, char *argv[])
     long devnr;
     char loopname[4096];
     if (argc != 2) {
-        fprintf(stderr, &quot;Usage: %s backing-file
-&quot;, argv[0]);
+        fprintf(stderr, &quot;Usage: %s backing-file\n&quot;, argv[0]);
         exit(EXIT_FAILURE);
     }
     loopctlfd = open(&quot;/dev/loop-control&quot;, O_RDWR);
     if (loopctlfd == -1)
-    errExit(&quot;open: /dev/loop-control&quot;);
+        err(EXIT_FAILURE, &quot;open: /dev/loop-control&quot;);
     devnr = ioctl(loopctlfd, LOOP_CTL_GET_FREE);
     if (devnr == -1)
-    errExit(&quot;ioctl-LOOP_CTL_GET_FREE&quot;);
+        err(EXIT_FAILURE, &quot;ioctl-LOOP_CTL_GET_FREE&quot;);
     sprintf(loopname, &quot;/dev/loop%ld&quot;, devnr);
-    printf(&quot;loopname = %s
-&quot;, loopname);
+    printf(&quot;loopname = %s\n&quot;, loopname);
     loopfd = open(loopname, O_RDWR);
     if (loopfd == -1)
-    errExit(&quot;open: loopname&quot;);
+        err(EXIT_FAILURE, &quot;open: loopname&quot;);
     backingfile = open(argv[1], O_RDWR);
     if (backingfile == -1)
-    errExit(&quot;open: backing-file&quot;);
+        err(EXIT_FAILURE, &quot;open: backing-file&quot;);
     if (ioctl(loopfd, LOOP_SET_FD, backingfile) == -1)
-    errExit(&quot;ioctl-LOOP_SET_FD&quot;);
+        err(EXIT_FAILURE, &quot;ioctl-LOOP_SET_FD&quot;);
     exit(EXIT_SUCCESS);
-}</code></pre>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/8-losetup/">losetup</a></code>(8), <code><a href="/docs/linux/man/8-mount/">mount</a></code>(8)</p>
-<h2>Colophon</h2>
-<p>This page is part of release 5.10 of the Linux <i>man-pages</i> project. A description of the project, information about reporting bugs, and the latest version of this page, can be found at <a rel="nofollow" href="https://www.kernel.org/doc/man-pages/.">https://www.kernel.org/doc/man-pages/.</a> </p>
+}
+</pre> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/8-losetup/">losetup</a></b>(8), <b><a href="/docs/linux/man/8-mount/">mount</a></b>(8)</p>
