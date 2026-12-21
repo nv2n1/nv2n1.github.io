@@ -7,36 +7,37 @@ url: "/docs/linux/man/8-rtmon/"
 description: "rtmon – listens to and monitors RTnetlink"
 ---
 
-<p>rtmon &#8211; listens to and monitors RTnetlink</p>
-<h2>Synopsis</h2>
-<p><code>rtmon</code> [ options ] file FILE [ all | LISTofOBJECTS ]</p>
-<h2>Description</h2>
-<p>This manual page documents briefly the <code>rtmon</code> command. <code>rtmon</code> listens on <i>netlink</i> socket and monitors routing table changes. <i>rtmon</i> can be started before the first network configuration command is issued. For example if you insert: <code>rtmon file /var/log/rtmon.log</code> in a startup script, you will be able to view the full history later. Certainly, it is possible to start rtmon at any time. It prepends the history with the state snapshot dumped at the moment of starting. </p>
-<h2>Options</h2>
+<p>rtmon – listens to and monitors RTnetlink</p> <h2>SYNOPSIS</h2>
+<p>rtmon [ OPTIONS ] file FILE [ all | OBJECTS ]</p><p>OPTIONS := { f[amily] { inet | inet6 | link | help } | -4 | -6 | -0 | -V[ersion] }</p><p>OBJECTS := [ link ] [ address ] [ route ]</p><h2>DESCRIPTION</h2>
+<p>This manual page documents briefly the <b>rtmon</b> command.</p>
+<p><b>rtmon</b> listens on <i>netlink</i> socket and monitors routing table changes.</p>
+<p><i>rtmon</i> can be started before the first network configuration command is issued. For example if you insert:</p>
+<p><b>rtmon file /var/log/rtmon.log</b></p>
+<p>in a startup script, you will be able to view the full history later. Certainly, it is possible to start rtmon at any time. It prepends the history with the state snapshot dumped at the moment of starting.</p>
+ <h2>OPTIONS</h2>
 <p><i>rtmon supports the following options:</i></p>
-<dl>
-<dt><code>-Version</code></dt>
-<dd>Print version and exit.</dd>
-<dt><code>help</code></dt>
-<dd>Show summary of options.</dd>
-<dt><code>file FILE [ all | LISTofOBJECTS ]</code></dt>
-<dd>Log output to FILE. LISTofOBJECTS is the list of object types that we want to monitor. It may contain &#8216;link&#8217;, &#8216;address&#8217;, &#8216;route&#8217; and &#8216;all&#8217;. &#8216;link&#8217; specifies the network device, &#8216;address&#8217; the protocol (IP or IPv6) address on a device, &#8216;route&#8217; the routing table entry and &#8216;all&#8217; does what the name says.</dd>
-<dt><code>-family [ inet | inet6 | link | help ]</code></dt>
-<dd>Specify protocol family. &#8216;inet&#8217; is IPv4, &#8216;inet6&#8217; is IPv6, &#8216;link&#8217; means that no networking protocol is involved and &#8216;help&#8217; prints usage information.</dd>
-<dt><code>-4</code></dt>
-<dd>Use IPv4. Shortcut for -family inet.</dd>
-<dt><code>-6</code></dt>
-<dd>Use IPv6. Shortcut for -family inet6.</dd>
-<dt><code>-0</code></dt>
-<dd>Use a special family identifier meaning that no networking protocol is involved. Shortcut for -family link.</dd></dl>
-<h2>Usage Examples</h2>
-<dl>
-<dt><code># rtmon file /var/log/rtmon.log</code></dt>
-<dd>Log to file /var/log/rtmon.log, then run:</dd>
-<dt><code># ip monitor file /var/log/rtmon.log</code></dt>
-<dd>to display logged output from file.</dd></dl>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/8-ip/">ip</a></code>(8)</p>
-<h2>Author</h2>
-<p><code>rtmon</code> was written by Alexey Kuznetsov &lt;kuznet [at] ms2.inr.ac.ru&gt;. </p>
-<p> This manual page was written by Michael Prokop &lt;mika [at] grml.org&gt;, for the Debian project (but may be used by others).</p>
+<dl> 
+<dt><b>-Version</b></dt> 
+<dd>Print version and exit.</dd> 
+<dt><b>help</b></dt> 
+<dd>Show summary of options.</dd> 
+<dt><b>file FILE [ all | OBJECTS ]</b></dt> 
+<dd>Log output to FILE. OBJECTS is the list of object types that we want to monitor. It may contain 'link', 'address', 'route' and 'all'. 'link' specifies the network device, 'address' the protocol (IP or IPv6) address on a device, 'route' the routing table entry and 'all' does what the name says.</dd> 
+<dt><b>-family [ inet | inet6 | link | help ]</b></dt> 
+<dd>Specify protocol family. 'inet' is IPv4, 'inet6' is IPv6, 'link' means that no networking protocol is involved and 'help' prints usage information.</dd> 
+<dt><b>-4</b></dt> 
+<dd>Use IPv4. Shortcut for -family inet.</dd> 
+<dt><b>-6</b></dt> 
+<dd>Use IPv6. Shortcut for -family inet6.</dd> 
+<dt><b>-0</b></dt> 
+<dd>Use a special family identifier meaning that no networking protocol is involved. Shortcut for -family link.</dd>
+</dl> <h2>USAGE EXAMPLES</h2>
+<dl> 
+<dt><b># rtmon file /var/log/rtmon.log</b></dt> 
+<dd>Log to file /var/log/rtmon.log, then run:</dd> 
+<dt><b># ip monitor file /var/log/rtmon.log</b></dt> 
+<dd>to display logged output from file.</dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/8-ip/">ip</a></b>(8) <b><a href="/docs/linux/man/8-ip-monitor/">ip-monitor</a></b>(8)</p> <h2>AUTHOR</h2>
+<p><b>rtmon</b> was written by Alexey Kuznetsov &lt;kuznet@ms2.inr.ac.ru&gt;.</p>
+<p>This manual page was written by Michael Prokop &lt;mika@grml.org&gt;, for the Debian project (but may be used by others).</p>
