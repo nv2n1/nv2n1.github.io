@@ -8,63 +8,38 @@ url: "/docs/linux/man/3-getfsent/"
 description: "getfsent, getfsspec, getfsfile, setfsent, endfsent – handle fstab entries"
 ---
 
-<p> getfsent, getfsspec, getfsfile, setfsent, endfsent &#8211; handle fstab entries </p>
-<h2>SYNOPSIS</h2>
-<p> <code>#include &lt;fstab.h&gt;</code> </p>
-<p> <code>void endfsent(void);</code> </p>
-<p> <code>struct fstab *getfsent(void);</code> </p>
-<p> <code>struct fstab *getfsfile(const char *</code><i>mount_point</i><code>);</code> </p>
-<p> <code>struct fstab *getfsspec(const char *</code><i>special_file</i><code>);</code> </p>
-<p> <code>int setfsent(void);</code></p>
-<h2>DESCRIPTION</h2>
-<p> These functions read from the file <i>/etc/fstab</i>. The <i>struct fstab</i> is defined by: </p>
-<p> struct fstab {<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;char&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*fs_spec;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;block device name&nbsp;*/<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;char&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*fs_file;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;mount point&nbsp;*/<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;char&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*fs_vfstype;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;file-system type&nbsp;*/<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;char&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*fs_mntops;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;mount options&nbsp;*/<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;const char&nbsp;*fs_type;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;rw/rq/ro/sw/xx option&nbsp;*/<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fs_freq;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;dump frequency, in days&nbsp;*/<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fs_passno;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;pass number on parallel dump&nbsp;*/ }; </p>
-<p> Here the field <i>fs_type</i> contains (on a *BSD system) one of the five strings &quot;rw&quot;, &quot;rq&quot;, &quot;ro&quot;, &quot;sw&quot;, &quot;xx&quot; (read-write, read-write with quota, read-only, swap, ignore). </p>
-<p> The function <code>setfsent</code>() opens the file when required and positions it at the first line. </p>
-<p> The function <code>getfsent</code>() parses the next line from the file. (After opening it when required.) </p>
-<p> The function <code>endfsent</code>() closes the file when required. </p>
-<p> The function <code>getfsspec</code>() searches the file from the start and returns the first entry found for which the <i>fs_spec</i> field matches the <i>special_file</i> argument. </p>
-<p> The function <code>getfsfile</code>() searches the file from the start and returns the first entry found for which the <i>fs_file</i> field matches the <i>mount_point</i> argument.</p>
-<h2>RETURN VALUE</h2>
-<p> Upon success, the functions <code>getfsent</code>(), <code>getfsfile</code>(), and <code>getfsspec</code>() return a pointer to a <i>struct fstab</i>, while <code>setfsent</code>() returns 1. Upon failure or end-of-file, these functions return NULL and 0, respectively.</p>
-<h2>ATTRIBUTES</h2>
-<p> For an explanation of the terms used in this section, see <code><a href="/docs/linux/man/7-attributes/">attributes</a></code>(7). </p>
-<table BORDER>
-<tr VALIGN=top>
-<td><code>Interface</code></td>
-<td><code>Attribute</code></td>
-<td><code>Value</code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td> <code>endfsent</code>(),<br/>
- <code>setfsent</code>() </td>
-<td>Thread safety</td>
-<td>MT-Unsafe race:fsent
-</td>
-</tr>
-<tr VALIGN=top>
-<td> <code>getfsent</code>(),<br/>
- <code>getfsspec</code>(),<br/>
- <code>getfsfile</code>() </td>
-<td>Thread safety</td>
-<td>MT-Unsafe race:fsent locale
-</td>
-</tr>
-</table>
-<h2>CONFORMING TO</h2>
-<p> These functions are not in POSIX.1. Several operating systems have them, for example, *BSD, SunOS, Digital UNIX, AIX (which also has a <code>getfstype</code>()). HP-UX has functions of the same names, that however use a <i>struct checklist</i> instead of a <i>struct fstab</i>, and calls these functions obsolete, superseded by <code><a href="/docs/linux/man/3-getmntent/">getmntent</a></code>(3).</p>
-<h2>NOTES</h2>
-<p> These functions are not thread-safe. </p>
-<p> Since Linux allows mounting a block special device in several places, and since several devices can have the same mount point, where the last device with a given mount point is the interesting one, while <code>getfsfile</code>() and <code>getfsspec</code>() only return the first occurrence, these two functions are not suitable for use under Linux.</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/3-getmntent/">getmntent</a></code>(3), <code><a href="/docs/linux/man/5-fstab/">fstab</a></code>(5)</p>
-<h2>COLOPHON</h2>
-<p> This page is part of release 5.10 of the Linux <i>man-pages</i> project. A description of the project, information about reporting bugs, and the latest version of this page, can be found at <a rel="nofollow" href="https://www.kernel.org/doc/man-pages/.">https://www.kernel.org/doc/man-pages/.</a> </p>
+<p>getfsent, getfsspec, getfsfile, setfsent, endfsent – handle fstab entries</p> <h2>LIBRARY</h2>
+<p>Standard C library (<i>libc</i>, <i>-lc</i>)</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;fstab.h&gt;
+int setfsent(void);
+struct fstab *getfsent(void);
+void endfsent(void);
+struct fstab *getfsfile(const char *mount_point);
+struct fstab *getfsspec(const char *special_file);</code></pre><h2>DESCRIPTION</h2>
+<p>These functions read from the file <i>/etc/fstab</i>. The <i>struct fstab</i> is defined by:</p>
+
+<pre>struct fstab {
+    char       *fs_spec;       /* block device name */
+    char       *fs_file;       /* mount point */
+    char       *fs_vfstype;    /* filesystem type */
+    char       *fs_mntops;     /* mount options */
+    const char *fs_type;       /* rw/rq/ro/sw/xx option */
+    int         fs_freq;       /* dump frequency, in days */
+    int         fs_passno;     /* pass number on parallel dump */
+};
+</pre><p>Here the field <i>fs_type</i> contains (on a *BSD system) one of the five strings &quot;rw&quot;, &quot;rq&quot;, &quot;ro&quot;, &quot;sw&quot;, &quot;xx&quot; (read-write, read-write with quota, read-only, swap, ignore).</p>
+<p>The function <b>setfsent</b>() opens the file when required and positions it at the first line.</p>
+<p>The function <b>getfsent</b>() parses the next line from the file. (After opening it when required.)</p>
+<p>The function <b>endfsent</b>() closes the file when required.</p>
+<p>The function <b>getfsspec</b>() searches the file from the start and returns the first entry found for which the <i>fs_spec</i> field matches the <i>special_file</i> argument.</p>
+<p>The function <b>getfsfile</b>() searches the file from the start and returns the first entry found for which the <i>fs_file</i> field matches the <i>mount_point</i> argument.</p> <h2>RETURN VALUE</h2>
+<p>Upon success, the functions <b>getfsent</b>(), <b>getfsfile</b>(), and <b>getfsspec</b>() return a pointer to a <i>struct fstab</i>, while <b>setfsent</b>() returns 1. Upon failure or end-of-file, these functions return NULL and 0, respectively.</p> <h2>ATTRIBUTES</h2>
+<p>For an explanation of the terms used in this section, see <b><a href="/docs/linux/man/7-attributes/">attributes</a></b>(7).</p>
+<table border="1" style="border-style: solid;"> <tr> <td><b>Interface</b></td> <td><b>Attribute</b></td> <td><b>Value</b></td> </tr> <tr> <td>endfsent (), setfsent ()</td> <td>Thread safety</td> <td>MT-Unsafe race:fsent</td> </tr> <tr> <td>getfsent (), getfsspec (), getfsfile ()</td> <td>Thread safety</td> <td>MT-Unsafe race:fsent locale</td> </tr>
+</table> <h2>VERSIONS</h2>
+<p>Several operating systems have these functions, for example, *BSD, SunOS, Digital UNIX, AIX (which also has a <b>getfstype</b>()). HP-UX has functions of the same names, that however use a <i>struct checklist</i> instead of a <i>struct fstab</i>, and calls these functions obsolete, superseded by <b><a href="/docs/linux/man/3-getmntent/">getmntent</a></b>(3).</p> <h2>STANDARDS</h2>
+<p>None.</p> <h2>HISTORY</h2>
+<p>The <b>getfsent</b>() function appeared in 4.0BSD; the other four functions appeared in 4.3BSD.</p> <h2>NOTES</h2>
+<p>These functions are not thread-safe.</p>
+<p>Since Linux allows mounting a block special device in several places, and since several devices can have the same mount point, where the last device with a given mount point is the interesting one, while <b>getfsfile</b>() and <b>getfsspec</b>() only return the first occurrence, these two functions are not suitable for use under Linux.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/3-getmntent/">getmntent</a></b>(3), <b><a href="/docs/linux/man/5-fstab/">fstab</a></b>(5)</p>
