@@ -5,139 +5,64 @@ name: "uncompress"
 section: "1"
 letter: "u"
 url: "/docs/linux/man/1-uncompress/"
-description: "gzip, gunzip, zcat – compress or expand files"
+description: "uncompress – expand compressed data"
 ---
 
-<p> gzip, gunzip, zcat &#8211; compress or expand files </p>
-<h2>SYNOPSIS</h2>
-<p> <code>gzip</code> [<code> -acdfhklLnNrtvV19 </code>] [<code>-S suffix</code>] [ <i>name &#8230;</i> ]<br/>
- <code>gunzip</code> [<code> -acfhklLnNrtvV </code>] [<code>-S suffix</code>] [ <i>name &#8230;</i> ]<br/>
- <code>zcat</code> [<code> -fhLV </code>] [ <i>name &#8230;</i> ]</p>
-<h2>DESCRIPTION</h2>
-<p> <i>Gzip</i> reduces the size of the named files using Lempel-Ziv coding (LZ77). Whenever possible, each file is replaced by one with the extension <code>.gz</code>, while keeping the same ownership modes, access and modification times. (The default extension is <code>z</code> for MSDOS, OS/2 FAT, Windows NT FAT and Atari.) If no files are specified, or if a file name is &quot;-&quot;, the standard input is compressed to the standard output. <i>Gzip</i> will only attempt to compress regular files. In particular, it will ignore symbolic links. </p>
-<p> If the compressed file name is too long for its file system, <i>gzip</i> truncates it. <i>Gzip</i> attempts to truncate only the parts of the file name longer than 3 characters. (A part is delimited by dots.) If the name consists of small parts only, the longest parts are truncated. For example, if file names are limited to 14 characters, gzip.msdos.exe is compressed to gzi.msd.exe.gz. Names are not truncated on systems which do not have a limit on file name length. </p>
-<p> By default, <i>gzip</i> keeps the original file name and timestamp in the compressed file. These are used when decompressing the file with the <code>-N</code> option. This is useful when the compressed file name was truncated or when the timestamp was not preserved after a file transfer. </p>
-<p> Compressed files can be restored to their original form using <i>gzip -d</i> or <i>gunzip</i> or <i>zcat</i>. If the original name saved in the compressed file is not suitable for its file system, a new name is constructed from the original one to make it legal. </p>
-<p> <i>gunzip</i> takes a list of files on its command line and replaces each file whose name ends with .gz, -gz, .z, -z, or _z (ignoring case) and which begins with the correct magic number with an uncompressed file without the original extension. <i>gunzip</i> also recognizes the special extensions <code>.tgz</code> and <code>.taz</code> as shorthands for <code>.tar.gz</code> and <code>.tar.Z</code> respectively. When compressing, <i>gzip</i> uses the <code>.tgz</code> extension if necessary instead of truncating a file with a <code>.tar</code> extension. </p>
-<p> <i>gunzip</i> can currently decompress files created by <i>gzip</i>, <i>zip</i>, <i>compress</i>, <i>compress -H</i> or <i>pack</i>. The detection of the input format is automatic. When using the first two formats, <i>gunzip</i> checks a 32 bit CRC. For <i>pack</i> and <i>gunzip</i> checks the uncompressed length. The standard <i>compress</i> format was not designed to allow consistency checks. However <i>gunzip</i> is sometimes able to detect a bad .Z file. If you get an error when uncompressing a .Z file, do not assume that the .Z file is correct simply because the standard <i>uncompress</i> does not complain. This generally means that the standard <i>uncompress</i> does not check its input, and happily generates garbage output. The SCO compress -H format (lzh compression method) does not include a CRC but also allows some consistency checks. </p>
-<p> Files created by <i>zip</i> can be uncompressed by gzip only if they have a single member compressed with the &#8216;deflation&#8217; method. This feature is only intended to help conversion of tar.zip files to the tar.gz format. To extract a <i>zip</i> file with a single member, use a command like <i>gunzip &lt;foo.zip</i> or <i>gunzip -S .zip foo.zip</i>. To extract zip files with several members, use <i>unzip</i> instead of <i>gunzip</i>. </p>
-<p> <i>zcat</i> is identical to <i>gunzip</i> <code>-c</code>. (On some systems, <i>zcat</i> may be installed as <i>gzcat</i> to preserve the original link to <i>compress</i>.) <i>zcat</i> uncompresses either a list of files on the command line or its standard input and writes the uncompressed data on standard output. <i>zcat</i> will uncompress files that have the correct magic number whether they have a <code>.gz</code> suffix or not. </p>
-<p> <i>Gzip</i> uses the Lempel-Ziv algorithm used in <i>zip</i> and PKZIP. The amount of compression obtained depends on the size of the input and the distribution of common substrings. Typically, text such as source code or English is reduced by 60-70%. Compression is generally much better than that achieved by LZW (as used in <i>compress</i>), Huffman coding (as used in <i>pack</i>), or adaptive Huffman coding (<i>compact</i>). </p>
-<p> Compression is always performed, even if the compressed file is slightly larger than the original. The worst case expansion is a few bytes for the gzip file header, plus 5 bytes every 32K block, or an expansion ratio of 0.015% for large files. Note that the actual number of used disk blocks almost never increases. <i>gzip</i> preserves the mode, ownership and timestamps of files when compressing or decompressing.</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-a --ascii</code></dt>
-<dd> Ascii text mode: convert end-of-lines using local conventions. This option is supported only on some non-Unix systems. For MSDOS, CR LF is converted to LF when compressing, and LF is converted to CR LF when decompressing.</dd>
-<dt><code>-c --stdout --to-stdout</code></dt>
-<dd> Write output on standard output; keep original files unchanged. If there are several input files, the output consists of a sequence of independently compressed members. To obtain better compression, concatenate all input files before compressing them.</dd>
-<dt><code>-d --decompress --uncompress</code></dt>
-<dd> Decompress.</dd>
-<dt><code>-f --force</code></dt>
-<dd> Force compression or decompression even if the file has multiple links or the corresponding file already exists, or if the compressed data is read from or written to a terminal. If the input data is not in a format recognized by <i>gzip</i>, and if the option --stdout is also given, copy the input data without change to the standard output: let <i>zcat</i> behave as <i>cat</i>. If <code>-f</code> is not given, and when not running in the background, <i>gzip</i> prompts to verify whether an existing file should be overwritten.</dd>
-<dt><code>-h --help</code></dt>
-<dd> Display a help screen and quit.</dd>
-<dt><code>-k --keep</code></dt>
-<dd> Keep (don&#8217;t delete) input files during compression or decompression.</dd>
-<dt><code>-l --list</code></dt>
-<dd> For each compressed file, list the following fields: </dd>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;compressed size: size of the compressed file<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;uncompressed size: size of the uncompressed file<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;ratio: compression ratio&nbsp;(0.0%&nbsp;if unknown)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;uncompressed_name: name of the uncompressed file </p>
-<p> The uncompressed size is given as -1 for files not in gzip format, such as compressed .Z files. To get the uncompressed size for such a file, you can use: </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;zcat file.Z | wc -c </p>
-<p> In combination with the --verbose option, the following fields are also displayed: </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;method: compression method<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;crc: the 32-bit CRC of the uncompressed data<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;date&nbsp;&amp;&nbsp;time: timestamp for the uncompressed file </p>
-<p> The compression methods currently supported are deflate, compress, lzh (SCO compress -H) and pack. The crc is given as ffffffff for a file not in gzip format. </p>
-<p> With --name, the uncompressed name, date and time are those stored within the compress file if present. </p>
-<p> With --verbose, the size totals and compression ratio for all files is also displayed, unless some sizes are unknown. With --quiet, the title and totals lines are not displayed.</p>
-<dt><code>-L --license</code></dt>
-<dd> Display the <i>gzip</i> license and quit.</dd>
-<dt><code>-n --no-name</code></dt>
-<dd> When compressing, do not save the original file name and timestamp by default. (The original name is always saved if the name had to be truncated.) When decompressing, do not restore the original file name if present (remove only the <i>gzip</i> suffix from the compressed file name) and do not restore the original timestamp if present (copy it from the compressed file). This option is the default when decompressing.</dd>
-<dt><code>-N --name</code></dt>
-<dd> When compressing, always save the original file name and timestamp; this is the default. When decompressing, restore the original file name and timestamp if present. This option is useful on systems which have a limit on file name length or when the timestamp has been lost after a file transfer.</dd>
-<dt><code>-q --quiet</code></dt>
-<dd> Suppress all warnings.</dd>
-<dt><code>-r --recursive</code></dt>
-<dd> Travel the directory structure recursively. If any of the file names specified on the command line are directories, <i>gzip</i> will descend into the directory and compress all the files it finds there (or decompress them in the case of <i>gunzip</i> ).</dd>
-<dt><code>-S .suf --suffix .suf</code></dt>
-<dd> When compressing, use suffix .suf instead of .gz. Any non-empty suffix can be given, but suffixes other than .z and .gz should be avoided to avoid confusion when files are transferred to other systems. </dd>
-<p> When decompressing, add .suf to the beginning of the list of suffixes to try, when deriving an output file name from an input file name.</p>
-<dt><code>--synchronous</code></dt>
-<dd> Use synchronous output. With this option, <i>gzip</i> is less likely to lose data during a system crash, but it can be considerably slower.</dd>
-<dt><code>-t --test</code></dt>
-<dd> Test. Check the compressed file integrity.</dd>
-<dt><code>-v --verbose</code></dt>
-<dd> Verbose. Display the name and percentage reduction for each file compressed or decompressed.</dd>
-<dt><code>-V --version</code></dt>
-<dd> Version. Display the version number and compilation options then quit.</dd>
-<dt><code>-# --fast --best</code></dt>
-<dd> Regulate the speed of compression using the specified digit <i>#</i>, where <code>-1</code> or <code>--fast</code> indicates the fastest compression method (less compression) and <code>-9</code> or <code>--best</code> indicates the slowest compression method (best compression). The default compression level is <code>-6</code> (that is, biased towards high compression at expense of speed).</dd>
-<dt><code>--rsyncable</code></dt>
-<dd> When you synchronize a compressed file between two computers, this option allows rsync to transfer only files that were changed in the archive instead of the entire archive. Normally, after a change is made to any file in the archive, the compression algorithm can generate a new version of the archive that does not match the previous version of the archive. In this case, rsync transfers the entire new version of the archive to the remote computer. With this option, rsync can transfer only the changed files as well as a small amount of metadata that is required to update the archive structure in the area that was changed.</dd></dl>
-<h2>ADVANCED USAGE</h2>
-<p> Multiple compressed files can be concatenated. In this case, <i>gunzip</i> will extract all members at once. For example: </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gzip -c file1&nbsp;&nbsp;&gt;&nbsp;foo.gz<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gzip -c file2&nbsp;&gt;&gt;&nbsp;foo.gz </p>
-<p> Then </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gunzip -c foo </p>
-<p> is equivalent to </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cat file1 file2 </p>
-<p> In case of damage to one member of a .gz file, other members can still be recovered (if the damaged member is removed). However, you can get better compression by compressing all members at once: </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cat file1 file2 | gzip&nbsp;&gt;&nbsp;foo.gz </p>
-<p> compresses better than </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gzip -c file1 file2&nbsp;&gt;&nbsp;foo.gz </p>
-<p> If you want to recompress concatenated files to get better compression, do: </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gzip -cd old.gz | gzip&nbsp;&gt;&nbsp;new.gz </p>
-<p> If a compressed file consists of several members, the uncompressed size and CRC reported by the --list option applies to the last member only. If you need the uncompressed size for all members, you can use: </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gzip -cd file.gz | wc -c </p>
-<p> If you wish to create a single archive file with multiple members so that members can later be extracted independently, use an archiver such as tar or zip. GNU tar supports the -z option to invoke gzip transparently. gzip is designed as a complement to tar, not as a replacement.</p>
-<h2>ENVIRONMENT</h2>
-<p> The obsolescent environment variable <code>GZIP</code> can hold a set of default options for <i>gzip</i>. These options are interpreted first and can be overwritten by explicit command line parameters. As this can cause problems when using scripts, this feature is supported only for options that are reasonably likely to not cause too much harm, and <i>gzip</i> warns if it is used. This feature will be removed in a future release of <i>gzip</i>. </p>
-<p> You can use an alias or script instead. For example, if <i>gzip</i> is in the directory <code>/usr/bin</code> you can prepend <code>$HOME/bin</code> to your <code>PATH</code> and create an executable script <code>$HOME/bin/gzip</code> containing the following: </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#!&nbsp;/bin/sh<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;export PATH=/usr/bin<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exec gzip -9&nbsp;&quot;$@&quot;</p>
-<h2>SEE ALSO</h2>
-<p> <a href="/docs/linux/man/1-znew/">znew</a>(1), <a href="/docs/linux/man/1-zcmp/">zcmp</a>(1), <a href="/docs/linux/man/1-zmore/">zmore</a>(1), <a href="/docs/linux/man/1-zforce/">zforce</a>(1), <a href="/docs/linux/man/1-gzexe/">gzexe</a>(1), <a href="/docs/linux/man/1-zip/">zip</a>(1), <a href="/docs/linux/man/1-unzip/">unzip</a>(1), <a href="/docs/linux/man/1-compress/">compress</a>(1) </p>
-<p> The <i>gzip</i> file format is specified in P. Deutsch, GZIP file format specification version 4.3, <code>&lt;<a rel="nofollow" href="https://www.ietf.org/rfc/rfc1952.txt">https://www.ietf.org/rfc/rfc1952.txt</a>&gt;</code>, Internet RFC 1952 (May 1996). The <i>zip</i> deflation format is specified in P. Deutsch, DEFLATE Compressed Data Format Specification version 1.3, <code>&lt;<a rel="nofollow" href="https://www.ietf.org/rfc/rfc1951.txt">https://www.ietf.org/rfc/rfc1951.txt</a>&gt;</code>, Internet RFC 1951 (May 1996).</p>
-<h2>DIAGNOSTICS</h2>
-<p> Exit status is normally 0; if an error occurs, exit status is 1. If a warning occurs, exit status is 2.</p>
-<dl>
-<dt>Usage: gzip [-cdfhklLnNrtvV19] [-S suffix] [file &#8230;]</dt>
-<dd> Invalid options were specified on the command line.</dd>
-<dt><i>file</i>: not in gzip format</dt>
-<dd> The file specified to <i>gunzip</i> has not been compressed.</dd>
-<dt><i>file</i>: Corrupt input. Use zcat to recover some data.</dt>
-<dd> The compressed file has been damaged. The data up to the point of failure can be recovered using </dd>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;zcat&nbsp;<i>file</i>&nbsp;&gt;&nbsp;recover</p>
-<dt><i>file</i>: compressed with <i>xx</i> bits, can only handle <i>yy</i> bits</dt>
-<dd> <i>File</i> was compressed (using LZW) by a program that could deal with more <i>bits</i> than the decompress code on this machine. Recompress the file with gzip, which compresses better and uses less memory.</dd>
-<dt><i>file</i>: already has .gz suffix &#8212; unchanged</dt>
-<dd> The file is assumed to be already compressed. Rename the file and try again.</dd>
-<dt><i>file</i> already exists; do you wish to overwrite (y or n)?</dt>
-<dd> Respond &quot;y&quot; if you want the output file to be replaced; &quot;n&quot; if not.</dd>
-<dt>gunzip: corrupt input</dt>
-<dd> A SIGSEGV violation was detected which usually means that the input file has been corrupted.</dd>
-<dt><i>xx.x%</i> Percentage of the input saved by compression.</dt>
-<dd> (Relevant only for <code>-v</code> and <code>-l</code>.)</dd>
-<dt>&#8212; not a regular file or directory: ignored</dt>
-<dd> When the input file is not a regular file or directory, (e.g. a symbolic link, socket, FIFO, device file), it is left unaltered.</dd>
-<dt>&#8212; has <i>xx</i> other links: unchanged</dt>
-<dd> The input file has links; it is left unchanged. See <i><a href="/docs/linux/man/1-ln/">ln</a></i>(1) for more information. Use the <code>-f</code> flag to force compression of multiply-linked files.</dd></dl>
-<h2>CAVEATS</h2>
-<p> When writing compressed data to a tape, it is generally necessary to pad the output with zeroes up to a block boundary. When the data is read and the whole block is passed to <i>gunzip</i> for decompression, <i>gunzip</i> detects that there is extra trailing garbage after the compressed data and emits a warning by default. You can use the --quiet option to suppress the warning.</p>
-<h2>BUGS</h2>
-<p> The gzip format represents the input size modulo 2^32, so the --list option reports incorrect uncompressed sizes and compression ratios for uncompressed files 4 GB and larger. To work around this problem, you can use the following command to discover a large uncompressed file&#8217;s true size: </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;zcat file.gz | wc -c </p>
-<p> The --list option reports sizes as -1 and crc as ffffffff if the compressed file is on a non seekable media. </p>
-<p> In some rare cases, the --best option gives worse compression than the default compression level (-6). On some highly redundant files, <i>compress</i> compresses better than <i>gzip</i>.</p>
-<h2>COPYRIGHT NOTICE</h2>
-<p> Copyright &#169; 1998-1999, 2001-2002, 2012, 2015-2018 Free Software Foundation, Inc.<br/>
- Copyright &#169; 1992, 1993 Jean-loup Gailly </p>
-<p> Permission is granted to make and distribute verbatim copies of this manual provided the copyright notice and this permission notice are preserved on all copies. </p>
-<p> Permission is granted to copy and distribute modified versions of this manual under the conditions for verbatim copying, provided that the entire resulting derived work is distributed under the terms of a permission notice identical to this one. </p>
-<p> Permission is granted to copy and distribute translations of this manual into another language, under the above conditions for modified versions, except that this permission notice may be stated in a translation approved by the Foundation. </p>
+<h2>PROLOG</h2>
+<p>This manual page is part of the POSIX Programmer's Manual. The Linux implementation of this interface may differ (consult the corresponding Linux manual page for details of Linux behavior), or the interface may not be implemented on Linux.</p> <h2>NAME</h2>
+<p>uncompress – expand compressed data</p> <h2>SYNOPSIS</h2>
+<pre><code>uncompress [-cfv] [file...]</code></pre><h2>DESCRIPTION</h2>
+<p>The <i>uncompress</i> utility shall restore files to their original state after they have been compressed using the <i>compress</i> utility. If no files are specified, the standard input shall be uncompressed to the standard output. If the invoking process has appropriate privileges, the ownership, modes, access time, and modification time of the original file shall be preserved.</p>
+<p>This utility shall support the uncompressing of any files produced by the <i>compress</i> utility on the same implementation. For files produced by <i>compress</i> on other systems, <i>uncompress</i> supports 9 to 14-bit compression (see <i><i>compress</i></i>, <b>-b</b>); it is implementation-defined whether values of <b>-b</b> greater than 14 are supported.</p> <h2>OPTIONS</h2>
+<p>The <i>uncompress</i> utility shall conform to the Base Definitions volume of POSIX.1‐2017, <i>Section 12.2</i>, <i>Utility Syntax Guidelines</i>, except that Guideline 1 does apply since the utility name has ten letters.</p>
+<p>The following options shall be supported:</p>
+<dl> 
+<dt><b>-c</b></dt> 
+<dd>Write to standard output; no files are changed.</dd> 
+<dt><b>-f</b></dt> 
+<dd>Do not prompt for overwriting files. Except when run in the background, if <b>-f</b> is not given the user shall be prompted as to whether an existing file should be overwritten. If the standard input is not a terminal and <b>-f</b> is not given, <i>uncompress</i> shall write a diagnostic message to standard error and exit with a status greater than zero.</dd> 
+<dt><b>-v</b></dt> 
+<dd>Write messages to standard error concerning the expansion of each file.</dd>
+</dl> <h2>OPERANDS</h2>
+<p>The following operand shall be supported:</p>
+<dl> 
+<dt><i>file</i></dt> 
+<dd>A pathname of a file. If <i>file</i> already has the <b>.Z</b> suffix specified, it shall be used as the input file and the output file shall be named <b>file</b> with the <b>.Z</b> suffix removed. Otherwise, <i>file</i> shall be used as the name of the output file and <b>file</b> with the <b>.Z</b> suffix appended shall be used as the input file.</dd>
+</dl> <h2>STDIN</h2>
+<p>The standard input shall be used only if no <i>file</i> operands are specified, or if a <i>file</i> operand is <b>'-'</b>.</p> <h2>INPUT FILES</h2>
+<p>Input files shall be in the format produced by the <i>compress</i> utility.</p> <h2>ENVIRONMENT VARIABLES</h2>
+<p>The following environment variables shall affect the execution of <i>uncompress</i>:</p>
+<dl> 
+<dt><i>LANG</i></dt> 
+<dd>Provide a default value for the internationalization variables that are unset or null. (See the Base Definitions volume of POSIX.1‐2017, <i>Section 8.2</i>, <i>Internationalization Variables</i> for the precedence of internationalization variables used to determine the values of locale categories.)</dd> 
+<dt><i>LC_ALL</i></dt> 
+<dd>If set to a non-empty string value, override the values of all the other internationalization variables.</dd> 
+<dt><i>LC_CTYPE</i></dt> 
+<dd>Determine the locale for the interpretation of sequences of bytes of text data as characters (for example, single-byte as opposed to multi-byte characters in arguments).</dd> 
+<dt><i>LC_MESSAGES</i></dt> 
+<dd>Determine the locale that should be used to affect the format and contents of diagnostic messages written to standard error.</dd> 
+<dt><i>NLSPATH</i></dt> 
+<dd>Determine the location of message catalogs for the processing of <i>LC_MESSAGES</i>.</dd>
+</dl> <h2>ASYNCHRONOUS EVENTS</h2>
+<p>Default.</p> <h2>STDOUT</h2>
+<p>When there are no <i>file</i> operands or the <b>-c</b> option is specified, the uncompressed output is written to standard output.</p> <h2>STDERR</h2>
+<p>Prompts shall be written to the standard error output under the conditions specified in the DESCRIPTION and OPTIONS sections. The prompts shall contain the <i>file</i> pathname, but their format is otherwise unspecified. Otherwise, the standard error output shall be used only for diagnostic messages.</p> <h2>OUTPUT FILES</h2>
+<p>Output files are the same as the respective input files to <i>compress</i>.</p> <h2>EXTENDED DESCRIPTION</h2>
+<p>None.</p> <h2>EXIT STATUS</h2>
+<p>The following exit values shall be returned:</p>
+<dl> 
+<dt> 0</dt> 
+<dd>Successful completion.</dd> 
+<dt>&gt;0</dt> 
+<dd>An error occurred.</dd>
+</dl> <h2>CONSEQUENCES OF ERRORS</h2>
+<p>The input file remains unmodified.</p>
+<p><i>The following sections are informative.</i></p> <h2>APPLICATION USAGE</h2>
+<p>The limit of 14 on the <i>compress</i> <b>-b</b> <i>bits</i> argument is to achieve portability to all systems (within the restrictions imposed by the lack of an explicit published file format). Some implementations based on 16-bit architectures cannot support 15 or 16-bit uncompression.</p> <h2>EXAMPLES</h2>
+<p>None.</p> <h2>RATIONALE</h2>
+<p>None.</p> <h2>FUTURE DIRECTIONS</h2>
+<p>None.</p> <h2>SEE ALSO</h2>
+<p><i><i>compress</i></i>, <i><i>zcat</i></i></p>
+<p>The Base Definitions volume of POSIX.1‐2017, <i>Chapter 8</i>, <i>Environment Variables</i>, <i>Section 12.2</i>, <i>Utility Syntax Guidelines</i></p> <h2>COPYRIGHT</h2>
+<p>Portions of this text are reprinted and reproduced in electronic form from IEEE Std 1003.1-2017, Standard for Information Technology -- Portable Operating System Interface (POSIX), The Open Group Base Specifications Issue 7, 2018 Edition, Copyright (C) 2018 by the Institute of Electrical and Electronics Engineers, Inc and The Open Group. In the event of any discrepancy between this version and the original IEEE and The Open Group Standard, the original IEEE and The Open Group Standard is the referee document. The original Standard can be obtained online at http://www.opengroup.org/unix/online.html .</p>
+<p>Any typographical or formatting errors that appear in this page are most likely to have been introduced during the conversion of the source files to man page format. To report such errors, see https://www.kernel.org/doc/man-pages/reporting_bugs.html .</p>

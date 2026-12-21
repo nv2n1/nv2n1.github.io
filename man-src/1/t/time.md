@@ -5,129 +5,95 @@ name: "time"
 section: "1"
 letter: "t"
 url: "/docs/linux/man/1-time/"
-description: "time – run programs and summarize system resource usage"
+description: "time – time a simple command"
 ---
 
-<p> time &#8211; run programs and summarize system resource usage </p>
-<h2>SYNOPSIS</h2>
-<dl>
-<dt><code>time</code></dt>
-<dd> [ <code>-apqvV</code> ] [ <code>-f</code><i> FORMAT</i> ] [ <code>-o</code><i> FILE</i> ]<br/>
- [ <code>--append</code> ] [ <code>--verbose</code> ] [ <code>--quiet</code> ] [ <code>--portability</code> ]<br/>
- [ <code>--format=</code><i>FORMAT</i> ] [ <code>--output=</code><i>FILE</i> ] [ <code>--version</code> ]<br/>
- [ <code>--help</code> ] <i>COMMAND</i> [ <i>ARGS</i> ]</dd></dl>
-<h2>DESCRIPTION</h2>
-<p> <code>time</code> run the program <i>COMMAND</i> with any given arguments <i>ARG&#8230;</i>. When <i>COMMAND</i> finishes, <code>time</code> displays information about resources used by <i>COMMAND</i> (on the standard error output, by default). If <i>COMMAND</i> exits with non-zero status, <code>time</code> displays a warning message and the exit status. </p>
-<p> <code>time</code> determines which information to display about the resources used by the <i>COMMAND</i> from the string <i>FORMAT</i>. If no format is specified on the command line, but the <code>TIME</code> environment variable is set, its value is used as the format. Otherwise, a default format built into <code>time</code> is used. </p>
-<p> Options to <code>time</code> must appear on the command line before <i>COMMAND</i>. Anything on the command line after <i>COMMAND</i> is passed as arguments to <i>COMMAND</i>. </p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-o</code><i> FILE, </i><code>--output=</code><i>FILE </i></dt>
-<dd> Write the resource use statistics to <i>FILE</i> instead of to the standard error stream. By default, this overwrites the file, destroying the file&#8217;s previous contents. This option is useful for collecting information on interactive programs and programs that produce output on the standard error stream.</dd>
-<dt><code>-a</code>, <code>--append</code></dt>
-<dd> Append the resource use information to the output file instead of overwriting it. This option is only useful with the `-o&#8217; or `&#8211;output&#8217; option.</dd>
-<dt><code>-f</code><i> FORMAT, </i><code>--format</code><i> FORMAT </i></dt>
-<dd> Use <i>FORMAT</i> as the format string that controls the output of <code>time</code>. See the below more information.</dd>
-<dt><code>--help</code></dt>
-<dd> Print a summary of the command line options and exit.</dd>
-<dt><code>-p</code>, <code>--portability</code></dt>
-<dd> Use the following format string, for conformance with POSIX standard 1003.2:<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;real&nbsp;%e<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;user&nbsp;%U<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sys&nbsp;%S</dd>
-<dt><code>-v</code>, <code>--verbose</code></dt>
-<dd> Use the built-in verbose format, which displays each available piece of information on the program&#8217;s resource use on its own line, with an English description of its meaning.</dd>
-<dt><code>--quiet</code></dt>
-<dd> Do not report the status of the program even if it is different from zero.</dd>
-<dt><code>-V</code>, <code>--version</code></dt>
-<dd> Print the version number of <code>time</code> and exit. </dd>
+<h2>PROLOG</h2>
+<p>This manual page is part of the POSIX Programmer's Manual. The Linux implementation of this interface may differ (consult the corresponding Linux manual page for details of Linux behavior), or the interface may not be implemented on Linux.</p> <h2>NAME</h2>
+<p>time – time a simple command</p> <h2>SYNOPSIS</h2>
+<pre><code>time [-p] utility [argument...]</code></pre><h2>DESCRIPTION</h2>
+<p>The <i>time</i> utility shall invoke the utility named by the <i>utility</i> operand with arguments supplied as the <i>argument</i> operands and write a message to standard error that lists timing statistics for the utility. The message shall include the following information:</p>
+<dl> 
+<dt> *</dt> 
+<dd>The elapsed (real) time between invocation of <i>utility</i> and its termination.</dd> 
+<dt> *</dt> 
+<dd>The User CPU time, equivalent to the sum of the <i>tms_utime</i> and <i>tms_cutime</i> fields returned by the <i>times</i>() function defined in the System Interfaces volume of POSIX.1‐2017 for the process in which <i>utility</i> is executed.</dd> 
+<dt> *</dt> 
+<dd>The System CPU time, equivalent to the sum of the <i>tms_stime</i> and <i>tms_cstime</i> fields returned by the <i>times</i>() function for the process in which <i>utility</i> is executed.</dd>
 </dl>
-<h2>FORMATTING THE OUTPUT</h2>
-<p> The format string <i>FORMAT</i> controls the contents of the <code>time</code> output. The format string can be set using the `-f&#8217; or `&#8211;format&#8217;, `-v&#8217; or `&#8211;verbose&#8217;, or `-p&#8217; or `&#8211;portability&#8217; options. If they are not given, but the <i>TIME</i> environment variable is set, its value is used as the format string. Otherwise, a built-in default format is used. The default format is:<br/>
-&nbsp;&nbsp;%Uuser&nbsp;%Ssystem&nbsp;%Eelapsed&nbsp;%PCPU&nbsp;(%Xtext+%Ddata&nbsp;%Mmax)k<br/>
-&nbsp;&nbsp;%Iinputs+%Ooutputs&nbsp;(%Fmajor+%Rminor)pagefaults&nbsp;%Wswaps </p>
-<p> The format string usually consists of `resource specifiers&#8217; interspersed with plain text. A percent sign (`%&#8217;) in the format string causes the following character to be interpreted as a resource specifier, which is similar to the formatting characters in the <code><a href="/docs/linux/man/3-printf/">printf</a></code>(3) function. </p>
-<p> A backslash (`\&#8217;) introduces a `backslash escape&#8217;, which is translated into a single printing character upon output. `	&#8217; outputs a tab character, `
-&#8217; outputs a newline, and `\&#8217; outputs a backslash. A backslash followed by any other character outputs a question mark (`?&#8217;) followed by a backslash, to indicate that an invalid backslash escape was given. </p>
-<p> Other text in the format string is copied verbatim to the output. <code>time</code> always prints a newline after printing the resource use information, so normally format strings do not end with a newline character (or `
-&#8217;). </p>
-<p> There are many resource specifications. Not all resources are measured by all versions of Unix, so some of the values might be reported as zero. Any character following a percent sign that is not listed in the table below causes a question mark (`?&#8217;) to be output, followed by that character, to indicate that an invalid resource specifier was given. </p>
-<p> The resource specifiers, which are a superset of those recognized by the <code><a href="/docs/linux/man/1-tcsh/">tcsh</a></code>(1) builtin `time&#8217; command, are:</p>
-<dl>
-<dl>
-<dt>%</dt>
-<dd> A literal `%&#8217;.</dd>
-<dt>C</dt>
-<dd> Name and command line arguments of the command being timed.</dd>
-<dt>D</dt>
-<dd> Average size of the process&#8217;s unshared data area, in Kilobytes.</dd>
-<dt>E</dt>
-<dd> Elapsed real (wall clock) time used by the process, in [hours:]minutes:seconds.</dd>
-<dt>F</dt>
-<dd> Number of major, or I/O-requiring, page faults that occurred while the process was running. These are faults where the page has actually migrated out of primary memory.</dd>
-<dt>I</dt>
-<dd> Number of file system inputs by the process.</dd>
-<dt>K</dt>
-<dd> Average total (data+stack+text) memory use of the process, in Kilobytes.</dd>
-<dt>M</dt>
-<dd> Maximum resident set size of the process during its lifetime, in Kilobytes.</dd>
-<dt>O</dt>
-<dd> Number of file system outputs by the process.</dd>
-<dt>P</dt>
-<dd> Percentage of the CPU that this job got. This is just user + system times divided by the total running time. It also prints a percentage sign.</dd>
-<dt>R</dt>
-<dd> Number of minor, or recoverable, page faults. These are pages that are not valid (so they fault) but which have not yet been claimed by other virtual pages. Thus the data in the page is still valid but the system tables must be updated.</dd>
-<dt>S</dt>
-<dd> Total number of CPU-seconds used by the system on behalf of the process (in kernel mode), in seconds.</dd>
-<dt>U</dt>
-<dd> Total number of CPU-seconds that the process used directly (in user mode), in seconds.</dd>
-<dt>W</dt>
-<dd> Number of times the process was swapped out of main memory.</dd>
-<dt>X</dt>
-<dd> Average amount of shared text in the process, in Kilobytes.</dd>
-<dt>Z</dt>
-<dd> System&#8217;s page size, in bytes. This is a per-system constant, but varies between systems.</dd>
-<dt>c</dt>
-<dd> Number of times the process was context-switched involuntarily (because the time slice expired).</dd>
-<dt>e</dt>
-<dd> Elapsed real (wall clock) time used by the process, in seconds.</dd>
-<dt>k</dt>
-<dd> Number of signals delivered to the process.</dd>
-<dt>p</dt>
-<dd> Average unshared stack size of the process, in Kilobytes.</dd>
-<dt>r</dt>
-<dd> Number of socket messages received by the process.</dd>
-<dt>s</dt>
-<dd> Number of socket messages sent by the process.</dd>
-<dt>t</dt>
-<dd> Average resident set size of the process, in Kilobytes.</dd>
-<dt>w</dt>
-<dd> Number of times that the program was context-switched voluntarily, for instance while waiting for an I/O operation to complete.</dd>
-<dt>x</dt>
-<dd> Exit status of the command.</dd>
-<dl>
+<p>The precision of the timing shall be no less than the granularity defined for the size of the clock tick unit on the system, but the results shall be reported in terms of standard time units (for example, 0.02 seconds, 00:00:00.02, 1m33.75s, 365.21 seconds), not numbers of clock ticks.</p>
+<p>When <i>time</i> is used as part of a pipeline, the times reported are unspecified, except when it is the sole command within a grouping command (see <i>Section 2.9.4.1</i>, <i>Grouping Commands</i>) in that pipeline. For example, the commands on the left are unspecified; those on the right report on utilities <b>a</b> and <b>c</b>, respectively:</p>
+ <pre>time a | b | c    { time a; } | b | c
+a | b | time c    a | b | (time c)</pre> <h2>OPTIONS</h2>
+<p>The <i>time</i> utility shall conform to the Base Definitions volume of POSIX.1‐2017, <i>Section 12.2</i>, <i>Utility Syntax Guidelines</i>.</p>
+<p>The following option shall be supported:</p>
+<dl> 
+<dt><b>-p</b></dt> 
+<dd>Write the timing output to standard error in the format shown in the STDERR section.</dd>
+</dl> <h2>OPERANDS</h2>
+<p>The following operands shall be supported:</p>
+<dl> 
+<dt><i>utility</i></dt> 
+<dd>The name of a utility that is to be invoked. If the <i>utility</i> operand names any of the special built-in utilities in <i>Section 2.14</i>, <i>Special Built-In Utilities</i>, the results are undefined.</dd> 
+<dt><i>argument</i></dt> 
+<dd>Any string to be supplied as an argument when invoking the utility named by the <i>utility</i> operand.</dd>
+</dl> <h2>STDIN</h2>
+<p>Not used.</p> <h2>INPUT FILES</h2>
+<p>None.</p> <h2>ENVIRONMENT VARIABLES</h2>
+<p>The following environment variables shall affect the execution of <i>time</i>:</p>
+<dl> 
+<dt><i>LANG</i></dt> 
+<dd>Provide a default value for the internationalization variables that are unset or null. (See the Base Definitions volume of POSIX.1‐2017, <i>Section 8.2</i>, <i>Internationalization Variables</i> for the precedence of internationalization variables used to determine the values of locale categories.)</dd> 
+<dt><i>LC_ALL</i></dt> 
+<dd>If set to a non-empty string value, override the values of all the other internationalization variables.</dd> 
+<dt><i>LC_CTYPE</i></dt> 
+<dd>Determine the locale for the interpretation of sequences of bytes of text data as characters (for example, single-byte as opposed to multi-byte characters in arguments).</dd> 
+<dt><i>LC_MESSAGES</i></dt> 
+<dd>Determine the locale that should be used to affect the format and contents of diagnostic and informative messages written to standard error.</dd> 
+<dt><i>LC_NUMERIC</i></dt> 
+<dd>Determine the locale for numeric formatting.</dd> 
+<dt><i>NLSPATH</i></dt> 
+<dd>Determine the location of message catalogs for the processing of <i>LC_MESSAGES</i>.</dd> 
+<dt><i>PATH</i></dt> 
+<dd>Determine the search path that shall be used to locate the utility to be invoked; see the Base Definitions volume of POSIX.1‐2017, <i>Chapter 8</i>, <i>Environment Variables</i>.</dd>
+</dl> <h2>ASYNCHRONOUS EVENTS</h2>
+<p>Default.</p> <h2>STDOUT</h2>
+<p>Not used.</p> <h2>STDERR</h2>
+<p>If the <i>utility</i> utility is invoked, the standard error shall be used to write the timing statistics and may be used to write a diagnostic message if the utility terminates abnormally; otherwise, the standard error shall be used to write diagnostic messages and may also be used to write the timing statistics.</p>
+<p>If <b>-p</b> is specified, the following format shall be used for the timing statistics in the POSIX locale:</p>
+ <pre>&quot;real %f\nuser %f\nsys %f\n&quot;, &lt;<i>real seconds</i>&gt;, &lt;<i>user seconds</i>&gt;,
+    &lt;<i>system seconds</i>&gt;</pre> <p>where each floating-point number shall be expressed in seconds. The precision used may be less than the default six digits of <b>%f</b>, but shall be sufficiently precise to accommodate the size of the clock tick on the system (for example, if there were 60 clock ticks per second, at least two digits shall follow the radix character). The number of digits following the radix character shall be no less than one, even if this always results in a trailing zero. The implementation may append white space and additional information following the format shown here. The implementation may also prepend a single empty line before the format shown here.</p> <h2>OUTPUT FILES</h2>
+<p>None.</p> <h2>EXTENDED DESCRIPTION</h2>
+<p>None.</p> <h2>EXIT STATUS</h2>
+<p>If the <i>utility</i> utility is invoked, the exit status of <i>time</i> shall be the exit status of <i>utility</i>; otherwise, the <i>time</i> utility shall exit with one of the following values:</p>
+<dl> 
+<dt>1‐125</dt> 
+<dd>An error occurred in the <i>time</i> utility.</dd> 
+<dt>  126</dt> 
+<dd>The utility specified by <i>utility</i> was found but could not be invoked.</dd> 
+<dt>  127</dt> 
+<dd>The utility specified by <i>utility</i> could not be found.</dd>
+</dl> <h2>CONSEQUENCES OF ERRORS</h2>
+<p>Default.</p>
+<p><i>The following sections are informative.</i></p> <h2>APPLICATION USAGE</h2>
+<p>The <i>command</i>, <i>env</i>, <i>nice</i>, <i>nohup</i>, <i>time</i>, and <i>xargs</i> utilities have been specified to use exit code 127 if an error occurs so that applications can distinguish ``failure to find a utility'' from ``invoked utility exited with an error indication''. The value 127 was chosen because it is not commonly used for other meanings; most utilities use small values for ``normal error conditions'' and the values above 128 can be confused with termination due to receipt of a signal. The value 126 was chosen in a similar manner to indicate that the utility could be found, but not invoked. Some scripts produce meaningful error messages differentiating the 126 and 127 cases. The distinction between exit codes 126 and 127 is based on KornShell practice that uses 127 when all attempts to <i>exec</i> the utility fail with <b>[ENOENT]</b>, and uses 126 when any attempt to <i>exec</i> the utility fails for any other reason.</p> <h2>EXAMPLES</h2>
+<p>It is frequently desirable to apply <i>time</i> to pipelines or lists of commands. This can be done by placing pipelines and command lists in a single file; this file can then be invoked as a utility, and the <i>time</i> applies to everything in the file.</p>
+<p>Alternatively, the following command can be used to apply <i>time</i> to a complex command:</p>
+ <pre>time sh -c '<i>complex-command-line</i>'</pre> <h2>RATIONALE</h2>
+<p>When the <i>time</i> utility was originally proposed to be included in the ISO POSIX‐2:1993 standard, questions were raised about its suitability for inclusion on the grounds that it was not useful for conforming applications, specifically:</p>
+<dl> 
+<dt> *</dt> 
+<dd>The underlying CPU definitions from the System Interfaces volume of POSIX.1‐2017 are vague, so the numeric output could not be compared accurately between systems or even between invocations.</dd> 
+<dt> *</dt> 
+<dd>The creation of portable benchmark programs was outside the scope this volume of POSIX.1‐2017.</dd>
 </dl>
-</dl>
-</dl>
-<h2>EXAMPLES</h2>
-<p> To run the command `wc /etc/hosts&#8217; and show the default information:<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;time wc&nbsp;/etc/hosts </p>
-<p> To run the command `ls -Fs&#8217; and show just the user, system, and total time:<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;time -f&nbsp;&quot;	%E real,	%U user,	%S sys&quot;&nbsp;ls -Fs </p>
-<p> To edit the file BORK and have `time&#8217; append the elapsed time and number of signals to the file `log&#8217;, reading the format string from the environment variable `TIME&#8217;:<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;export TIME=&quot;	%E,	%k&quot;&nbsp;#&nbsp;If using bash or ksh<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;setenv TIME&nbsp;&quot;	%E,	%k&quot;&nbsp;#&nbsp;If using csh or tcsh<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;time -a -o log emacs bork </p>
-<p> Users of the <code>bash</code> shell need to use an explicit path in order to run the external <code>time</code> command and not the shell builtin variant. On system where <code>time</code> is installed in <i>/usr/bin</i>, the first example would become<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/usr/bin/time wc&nbsp;/etc/hosts </p>
-<h2>ACCURACY</h2>
-<p> The elapsed time is not collected atomically with the execution of the program; as a result, in bizarre circumstances (if the <code>time</code> command gets stopped or swapped out in between when the program being timed exits and when <code>time</code> calculates how long it took to run), it could be much larger than the actual execution time. </p>
-<p> When the running time of a command is very nearly zero, some values (e.g., the percentage of CPU used) may be reported as either zero (which is wrong) or a question mark. </p>
-<p> Most information shown by <code>time</code> is derived from the <code><a href="/docs/linux/man/2-wait3/">wait3</a></code>(2) system call. The numbers are only as good as those returned by <code><a href="/docs/linux/man/2-wait3/">wait3</a></code>(2). On systems that do not have a <code><a href="/docs/linux/man/2-wait3/">wait3</a></code>(2) call that returns status information, the <code><a href="/docs/linux/man/2-times/">times</a></code>(2) system call is used instead. However, it provides much less information than <code><a href="/docs/linux/man/2-wait3/">wait3</a></code>(2), so on those systems <code>time</code> reports the majority of the resources as zero. </p>
-<p> The `%I&#8217; and `%O&#8217; values are allegedly only `real&#8217; input and output and do not include those supplied by caching devices. The meaning of `real&#8217; I/O reported by `%I&#8217; and `%O&#8217; may be muddled for workstations, especially diskless ones. </p>
-<h2>DIAGNOSTICS</h2>
-<p> The <code>time</code> command returns when the program exits, stops, or is terminated by a signal. If the program exited normally, the return value of <code>time</code> is the return value of the program it executed and measured. Otherwise, the return value is 128 plus the number of the signal which caused the program to stop or terminate.</p>
-<h2>AUTHOR</h2>
-<p> <code>time</code> was written by David MacKenzie. This man page was added by Dirk Eddelbuettel &lt;edd [at] debian.org&gt;, the Debian GNU/Linux maintainer, for use by the Debian GNU/Linux distribution but may of course be used by others. </p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-tcsh/">tcsh</a></code>(1), <code><a href="/docs/linux/man/3-printf/">printf</a></code>(3) </p>
+<p>However, <i>time</i> does fit in the scope of user portability. Human judgement can be applied to the analysis of the output, and it could be very useful in hands-on debugging of applications or in providing subjective measures of system performance. Hence it has been included in this volume of POSIX.1‐2017.</p>
+<p>The default output format has been left unspecified because historical implementations differ greatly in their style of depicting this numeric output. The <b>-p</b> option was invented to provide scripts with a common means of obtaining this information.</p>
+<p>In the KornShell, <i>time</i> is a shell reserved word that can be used to time an entire pipeline, rather than just a simple command. The POSIX definition has been worded to allow this implementation. Consideration was given to invalidating this approach because of the historical model from the C shell and System V shell. However, since the System V <i>time</i> utility historically has not produced accurate results in pipeline timing (because the constituent processes are not all owned by the same parent process, as allowed by POSIX), it did not seem worthwhile to break historical KornShell usage.</p>
+<p>The term <i>utility</i> is used, rather than <i>command</i>, to highlight the fact that shell compound commands, pipelines, special built-ins, and so on, cannot be used directly. However, <i>utility</i> includes user application programs and shell scripts, not just the standard utilities.</p> <h2>FUTURE DIRECTIONS</h2>
+<p>None.</p> <h2>SEE ALSO</h2>
+<p><i>Chapter 2</i>, <i>Shell Command Language</i>, <i><i>sh</i></i></p>
+<p>The Base Definitions volume of POSIX.1‐2017, <i>Chapter 8</i>, <i>Environment Variables</i>, <i>Section 12.2</i>, <i>Utility Syntax Guidelines</i></p>
+<p>The System Interfaces volume of POSIX.1‐2017, <i><i>times</i>()</i></p> <h2>COPYRIGHT</h2>
+<p>Portions of this text are reprinted and reproduced in electronic form from IEEE Std 1003.1-2017, Standard for Information Technology -- Portable Operating System Interface (POSIX), The Open Group Base Specifications Issue 7, 2018 Edition, Copyright (C) 2018 by the Institute of Electrical and Electronics Engineers, Inc and The Open Group. In the event of any discrepancy between this version and the original IEEE and The Open Group Standard, the original IEEE and The Open Group Standard is the referee document. The original Standard can be obtained online at http://www.opengroup.org/unix/online.html .</p>
+<p>Any typographical or formatting errors that appear in this page are most likely to have been introduced during the conversion of the source files to man page format. To report such errors, see https://www.kernel.org/doc/man-pages/reporting_bugs.html .</p>

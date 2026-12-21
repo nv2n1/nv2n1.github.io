@@ -5,134 +5,66 @@ name: "uustat"
 section: "1"
 letter: "u"
 url: "/docs/linux/man/1-uustat/"
-description: "uustat – UUCP status inquiry and control"
+description: "uustat – uucp status enquiry and job control"
 ---
 
-<p> uustat &#8211; UUCP status inquiry and control</p>
-<h2>SYNOPSIS</h2>
-<p> <code>uustat -a</code> </p>
-<p> <code>uustat --all</code> </p>
-<p> <code>uustat</code> [ <code>-eKRiMNQ ] [</code> <code>-sS</code> system ] [ <code>-uU</code> user ] [ <code>-cC</code> command ] [ <code>-oy</code> hours ] [ <code>-B</code> lines ] [ <code>--executions</code> ] [ <code>--kill-all</code> ] [ <code>--rejuvenate-all</code> ] [ <code>--prompt</code> ] [ <code>--mail</code> ] [ <code>--notify</code> ] [ <code>--no-list</code> ] [ <code>--system</code> system ] [ <code>--not-system</code> system ] [ <code>--user</code> user ] [ <code>--not-user</code> user ] [ <code>--command</code> command ] [ <code>--not-command</code> command ] [ <code>--older-than</code> hours ] [ <code>--younger-than</code> hours ] [ <code>--mail-lines</code> lines ] </p>
-<p> <code>uustat</code> [ <code>-kr</code> jobid ] [ <code>--kill</code> jobid ] [ <code>--rejuvenate</code> jobid ] </p>
-<p> <code>uustat -q [</code> <code>-sS</code> system ] [ <code>-oy</code> hours ] [ <code>--system</code> system ] [ <code>--not-system</code> system ] [ <code>--older-than</code> hours ] [ <code>--younger-than</code> hours ] </p>
-<p> <code>uustat --list [</code> <code>-sS</code> system ] [ <code>-oy</code> hours ] [ <code>--system</code> system ] [ <code>--not-system</code> system ] [ <code>--older-than</code> hours ] [ <code>--younger-than</code> hours ] </p>
-<p> <code>uustat -m</code> </p>
-<p> <code>uustat --status</code> </p>
-<p> <code>uustat -p</code> </p>
-<p> <code>uustat --ps</code></p>
-<h2>DESCRIPTION</h2>
-<p> The <i>uustat</i> command can display various types of status information about the UUCP system. It can also be used to cancel or rejuvenate requests made by <i>uucp</i> (1) or <i>uux</i> (1). </p>
-<p> By default <i>uustat</i> displays all jobs queued up for the invoking user, as if given the <code>--user</code> option with the appropriate argument. </p>
-<p> If any of the <code>-a,</code> <code>--all,</code> <code>-e,</code> <code>--executions,</code> <code>-s,</code> <code>--system,</code> <code>-S,</code> <code>--not-system,</code> <code>-u,</code> <code>--user,</code> <code>-U,</code> <code>--not-user,</code> <code>-c,</code> <code>--command,</code> <code>-C,</code> <code>--not-command,</code> <code>-o,</code> <code>--older-than,</code> <code>-y,</code> <code>--younger-than</code> options are given, then all jobs which match the combined specifications are displayed. </p>
-<p> The <code>-K</code> or <code>--kill-all</code> option may be used to kill off a selected group of jobs, such as all jobs more than 7 days old.</p>
-<h2>OPTIONS</h2>
-<p> The following options may be given to <i>uustat.</i></p>
-<dl>
-<dt><code>-a, --all</code></dt>
-<dd> List all queued file transfer requests.</dd>
-<dt><code>-e, --executions</code></dt>
-<dd> List queued execution requests rather than queued file transfer requests. Queued execution requests are processed by <i>uuxqt</i> (8) rather than <i>uucico</i> (8). Queued execution requests may be waiting for some file to be transferred from a remote system. They are created by an invocation of <i>uux</i> (1).</dd>
-<dt><code>-s system, --system system</code></dt>
-<dd> List all jobs queued up for the named system. These options may be specified multiple times, in which case all jobs for all the systems will be listed. If used with <code>--list</code> only the systems named will be listed.</dd>
-<dt><code>-S system, --not-system system</code></dt>
-<dd> List all jobs queued for systems other than the one named. These options may be specified multiple times, in which case no jobs from any of the specified systems will be listed. If used with <code>--list</code> only the systems not named will be listed. These options may not be used with <code>-s</code> or <code>--system.</code></dd>
-<dt><code>-u user, --user user</code></dt>
-<dd> List all jobs queued up for the named user. These options may be specified multiple times, in which case all jobs for all the users will be listed.</dd>
-<dt><code>-U user, --not-user user</code></dt>
-<dd> List all jobs queued up for users other than the one named. These options may be specified multiple times, in which case no jobs from any of the specified users will be listed. These options may not be used with <code>-u</code> or <code>--user.</code></dd>
-<dt><code>-c command, --command command</code></dt>
-<dd> List all jobs requesting the execution of the named command. If <code>command</code> is <i>ALL</i> this will list all jobs requesting the execution of some command (as opposed to simply requesting a file transfer). These options may be specified multiple times, in which case all jobs requesting any of the commands will be listed.</dd>
-<dt><code>-C command, --not-command command</code></dt>
-<dd> List all jobs requesting execution of some command other than the named command, or, if <code>command</code> is <i>ALL,</i> list all jobs that simply request a file transfer (as opposed to requesting the execution of some command). These options may be specified multiple times, in which case no job requesting one of the specified commands will be listed. These options may not be used with <code>-c</code> or <code>--command.</code></dd>
-<dt><code>-o hours, --older-than hours</code></dt>
-<dd> List all queued jobs older than the given number of hours. If used with <code>--list</code> only systems whose oldest job is older than the given number of hours will be listed.</dd>
-<dt><code>-y hours, --younger-than hours</code></dt>
-<dd> List all queued jobs younger than the given number of hours. If used with <code>--list</code> only systems whose oldest job is younger than the given number of hours will be listed.</dd>
-<dt><code>-k jobid, --kill jobid</code></dt>
-<dd> Kill the named job. The job id is shown by the default output format, as well as by the <code>-j</code> or <code>--jobid</code> option to <i>uucp</i> (1) or <i>uux</i> (1). A job may only be killed by the user who created the job, or by the UUCP administrator or the superuser. The <code>-k</code> or <code>--kill</code> options may be used multiple times on the command line to kill several jobs.</dd>
-<dt><code>-r jobid, --rejuvenate jobid</code></dt>
-<dd> Rejuvenate the named job. This will mark it as having been invoked at the current time, affecting the output of the <code>-o,</code> <code>--older-than,</code> <code>-y,</code> or <code>--younger-than</code> options and preserving it from any automated cleanup daemon. The job id is shown by the default output format, as well as by the <code>-j</code> or <code>--jobid</code> options to <i>uucp</i> (1) or <i>uux</i> (1). A job may only be rejuvenated by the user who created the job, or by the UUCP administrator or the superuser. The <code>-r</code> or <code>--rejuvenate</code> options may be used multiple times on the command line to rejuvenate several jobs.</dd>
-<dt><code>-q, --list</code></dt>
-<dd> Display the status of commands, executions and conversations for all remote systems for which commands or executions are queued. The <code>-s,</code> <code>--system,</code> <code>-S,</code> <code>--not-system,</code> <code>-o,</code> <code>--older-than,</code> <code>-y,</code> and <code>--younger-than</code> options may be used to restrict the systems which are listed. Systems for which no commands or executions are queued will never be listed.</dd>
-<dt><code>-m, --status</code></dt>
-<dd> Display the status of conversations for all remote systems.</dd>
-<dt><code>-p, --ps</code></dt>
-<dd> Display the status of all processes holding UUCP locks on systems or ports.</dd>
-<dt><code>-i, --prompt</code></dt>
-<dd> For each listed job, prompt whether to kill the job or not. If the first character of the input line is <i>y</i> or <i>Y</i> the job will be killed.</dd>
-<dt><code>-K, --kill-all</code></dt>
-<dd> Automatically kill each listed job. This can be useful for automatic cleanup scripts, in conjunction with the <code>--mail</code> and <code>--notify</code> options.</dd>
-<dt><code>-R, --rejuvenate-all</code></dt>
-<dd> Automatically rejuvenate each listed job. This may not be used with <code>--kill-all.</code></dd>
-<dt><code>-M, --mail</code></dt>
-<dd> For each listed job, send mail to the UUCP administrator. If the job is killed (due to <code>--kill-all</code> or <code>--prompt</code> with an affirmative response) the mail will indicate that. A comment specified by the <code>--comment</code> option may be included. If the job is an execution, the initial portion of its standard input will be included in the mail message; the number of lines to include may be set with the <code>--mail-lines</code> option (the default is 100). If the standard input contains null characters, it is assumed to be a binary file and is not included.</dd>
-<dt><code>-N, --notify</code></dt>
-<dd> For each listed job, send mail to the user who requested the job. The mail is identical to that sent by the <code>-M</code> or <code>--mail</code> options.</dd>
-<dt><code>-W comment, --comment comment</code></dt>
-<dd> Specify a comment to be included in mail sent with the <code>-M,</code> <code>--mail,</code> <code>-N,</code> or <code>--notify</code> options.</dd>
-<dt><code>-B lines, --mail-lines lines</code></dt>
-<dd> When the <code>-M,</code> <code>--mail,</code> <code>-N,</code> or <code>--notify</code> options are used to send mail about an execution with standard input, this option controls the number of lines of standard input to include in the message. The default is 100.</dd>
-<dt><code>-Q, --no-list</code></dt>
-<dd> Do not actually list the job, but only take any actions indicated by the <code>-i,</code> <code>--prompt,</code> <code>-K,</code> <code>--kill-all,</code> <code>-M,</code> <code>--mail,</code> <code>-N</code> or <code>--notify</code> options.</dd>
-<dt><code>-x type, --debug type</code></dt>
-<dd> Turn on particular debugging types. The following types are recognized: abnormal, chat, handshake, uucp-proto, proto, port, config, spooldir, execute, incoming, outgoing. Only abnormal, config, spooldir and execute are meaningful for <i>uustat.</i> </dd>
-<p> Multiple types may be given, separated by commas, and the <code>--debug</code> option may appear multiple times. A number may also be given, which will turn on that many types from the foregoing list; for example, <code>--debug 2</code> is equivalent to <code>--debug abnormal,chat.</code></p>
-<dt><code>-I file, --config file</code></dt>
-<dd> Set configuration file to use. This option may not be available, depending upon how <i>uustat</i> was compiled.</dd>
-<dt><code>-v, --version</code></dt>
-<dd> Report version information and exit.</dd>
-<dt><code>--help</code></dt>
-<dd> Print a help message and exit.</dd></dl>
-<h2>EXAMPLES</h2>
-<pre>
-uustat --all
-</pre>
-<p> Display status of all jobs. A sample output line is as follows: </p>
-<pre>
-bugsA027h bugs ian 04-01 13:50 Executing rmail ian [at] airs.com (sending 1283 bytes)
-</pre>
-<p> The format is </p>
-<pre>
-jobid system user queue-date command (size)
-</pre>
-<p> The jobid may be passed to the <code>--kill</code> or <code>--rejuvenate</code> options. The size indicates how much data is to be transferred to the remote system, and is absent for a file receive request. The <code>--system,</code> <code>--not-system,</code> <code>--user,</code> <code>--not-user,</code> <code>--command,</code> <code>--not-command,</code> <code>--older-than,</code> and <code>--younger-than</code> options may be used to control which jobs are listed. </p>
-<pre>
-uustat --executions
-</pre>
-<p> Display status of queued up execution requests. A sample output line is as follows: </p>
-<pre>
-bugs bugs!ian 05-20 12:51 rmail ian
-</pre>
-<p> The format is </p>
-<pre>
-system requestor queue-date command
-</pre>
-<p> The <code>--system,</code> <code>--not-system,</code> <code>--user,</code> <code>--not-user,</code> <code>--command,</code> <code>--not-command,</code> <code>--older-than,</code> and <code>--younger-than</code> options may be used to control which requests are listed. </p>
-<pre>
-uustat --list
-</pre>
-<p> Display status for all systems with queued up commands. A sample output line is as follows: </p>
-<pre>
-bugs            4C (1 hour)   0X (0 secs) 04-01 14:45 Dial failed
-</pre>
-<p> This indicates the system, the number of queued commands, the age of the oldest queued command, the number of queued local executions, the age of the oldest queued execution, the date of the last conversation, and the status of that conversation. </p>
-<pre>
-uustat --status
-</pre>
-<p> Display conversation status for all remote systems. A sample output line is as follows: </p>
-<pre>
-bugs           04-01 15:51 Conversation complete
-</pre>
-<p> This indicates the system, the date of the last conversation, and the status of that conversation. If the last conversation failed, <i>uustat</i> will indicate how many attempts have been made to call the system. If the retry period is currently preventing calls to that system, <i>uustat</i> also displays the time when the next call will be permitted. </p>
-<pre>
-uustat --ps
-</pre>
-<p> Display the status of all processes holding UUCP locks. The output format is system dependent, as <i>uustat</i> simply invokes <i>ps</i> (1) on each process holding a lock. </p>
-<pre><code>
-uustat-- command rmail-- older - than 168 --kill - all-- no - list-- mail-- notify-- comment "Queued for over 1 week"
-</code></pre>
-<p> This will kill all <i>rmail</i> commands that have been queued up waiting for delivery for over 1 week (168 hours). For each such command, mail will be sent both to the UUCP administrator and to the user who requested the rmail execution. The mail message sent will include the string given by the <code>--comment</code> option. The <code>--no-list</code> option prevents any of the jobs from being listed on the terminal, so any output from the program will be error messages.</p>
-<h2>SEE ALSO</h2>
-<p> <a href="/docs/linux/man/1-ps/">ps</a>(1), rmail(1), <a href="/docs/linux/man/1-uucp/">uucp</a>(1), <a href="/docs/linux/man/1-uux/">uux</a>(1), <a href="/docs/linux/man/8-uucico/">uucico</a>(8), <a href="/docs/linux/man/8-uuxqt/">uuxqt</a>(8)</p>
-<h2>AUTHOR</h2>
-<p> Ian Lance Taylor (ian [at] airs.com) </p>
+<h2>PROLOG</h2>
+<p>This manual page is part of the POSIX Programmer's Manual. The Linux implementation of this interface may differ (consult the corresponding Linux manual page for details of Linux behavior), or the interface may not be implemented on Linux.</p> <h2>NAME</h2>
+<p>uustat – uucp status enquiry and job control</p> <h2>SYNOPSIS</h2>
+<pre><code>uustat [-q|-k jobid|-r jobid]
+uustat [-s system] [-u user]</code></pre><h2>DESCRIPTION</h2>
+<p>The <i>uustat</i> utility shall display the status of, or cancel, previously specified <i>uucp</i> requests, or provide general status on <i>uucp</i> connections to other systems.</p>
+<p>When no options are given, <i>uustat</i> shall write to standard output the status of all <i>uucp</i> requests issued by the current user.</p>
+<p>Typical implementations of this utility require a communications line configured to use the Base Definitions volume of POSIX.1‐2017, <i>Chapter 11</i>, <i>General Terminal Interface</i>, but other communications means may be used. On systems where there are no available communications means (either temporarily or permanently), this utility shall write an error message describing the problem and exit with a non-zero exit status.</p> <h2>OPTIONS</h2>
+<p>The <i>uustat</i> utility shall conform to the Base Definitions volume of POSIX.1‐2017, <i>Section 12.2</i>, <i>Utility Syntax Guidelines</i>.</p>
+<p>The following options shall be supported:</p>
+<dl> 
+<dt><b>-q</b></dt> 
+<dd>Write the jobs queued for each machine.</dd> 
+<dt><b>-k </b><i>jobid</i></dt> 
+<dd>Kill the <i>uucp</i> request whose job identification is <i>jobid</i>. The application shall ensure that the killed <i>uucp</i> request belongs to the person invoking <i>uustat</i> unless that user has appropriate privileges.</dd> 
+<dt><b>-r </b><i>jobid</i></dt> 
+<dd>Rejuvenate <i>jobid</i>. The files associated with <i>jobid</i> are touched so that their modification time is set to the current time. This prevents the cleanup program from deleting the job until the jobs modification time reaches the limit imposed by the program.</dd> 
+<dt><b>-s </b><i>system</i></dt> 
+<dd>Write the status of all <i>uucp</i> requests for remote system <i>system</i>.</dd> 
+<dt><b>-u </b><i>user</i></dt> 
+<dd>Write the status of all <i>uucp</i> requests issued by <i>user</i>.</dd>
+</dl> <h2>OPERANDS</h2>
+<p>None.</p> <h2>STDIN</h2>
+<p>Not used.</p> <h2>INPUT FILES</h2>
+<p>None.</p> <h2>ENVIRONMENT VARIABLES</h2>
+<p>The following environment variables shall affect the execution of <i>uustat</i>:</p>
+<dl> 
+<dt><i>LANG</i></dt> 
+<dd>Provide a default value for the internationalization variables that are unset or null. (See the Base Definitions volume of POSIX.1‐2017, <i>Section 8.2</i>, <i>Internationalization Variables</i> for the precedence of internationalization variables used to determine the values of locale categories.)</dd> 
+<dt><i>LC_ALL</i></dt> 
+<dd>If set to a non-empty string value, override the values of all the other internationalization variables.</dd> 
+<dt><i>LC_CTYPE</i></dt> 
+<dd>Determine the locale for the interpretation of sequences of bytes of text data as characters (for example, single-byte as opposed to multi-byte characters in arguments).</dd> 
+<dt><i>LC_MESSAGES</i></dt> 
+<dd>Determine the locale that should be used to affect the format and contents of diagnostic messages written to standard error, and informative messages written to standard output.</dd> 
+<dt><i>NLSPATH</i></dt> 
+<dd>Determine the location of message catalogs for the processing of <i>LC_MESSAGES</i>.</dd>
+</dl> <h2>ASYNCHRONOUS EVENTS</h2>
+<p>Default.</p> <h2>STDOUT</h2>
+<p>The standard output shall consist of information about each job selected, in an unspecified format. The information shall include at least the job ID, the user ID or name, and the remote system name.</p> <h2>STDERR</h2>
+<p>The standard error shall be used only for diagnostic messages.</p> <h2>OUTPUT FILES</h2>
+<p>None.</p> <h2>EXTENDED DESCRIPTION</h2>
+<p>None.</p> <h2>EXIT STATUS</h2>
+<p>The following exit values shall be returned:</p>
+<dl> 
+<dt> 0</dt> 
+<dd>Successful completion.</dd> 
+<dt>&gt;0</dt> 
+<dd>An error occurred.</dd>
+</dl> <h2>CONSEQUENCES OF ERRORS</h2>
+<p>Default.</p>
+<p><i>The following sections are informative.</i></p> <h2>APPLICATION USAGE</h2>
+<p>This utility is part of the UUCP Utilities option and need not be supported by all implementations.</p> <h2>EXAMPLES</h2>
+<p>None.</p> <h2>RATIONALE</h2>
+<p>None.</p> <h2>FUTURE DIRECTIONS</h2>
+<p>None.</p> <h2>SEE ALSO</h2>
+<p><i><i>uucp</i></i></p>
+<p>The Base Definitions volume of POSIX.1‐2017, <i>Chapter 8</i>, <i>Environment Variables</i>, <i>Chapter 11</i>, <i>General Terminal Interface</i>, <i>Section 12.2</i>, <i>Utility Syntax Guidelines</i></p> <h2>COPYRIGHT</h2>
+<p>Portions of this text are reprinted and reproduced in electronic form from IEEE Std 1003.1-2017, Standard for Information Technology -- Portable Operating System Interface (POSIX), The Open Group Base Specifications Issue 7, 2018 Edition, Copyright (C) 2018 by the Institute of Electrical and Electronics Engineers, Inc and The Open Group. In the event of any discrepancy between this version and the original IEEE and The Open Group Standard, the original IEEE and The Open Group Standard is the referee document. The original Standard can be obtained online at http://www.opengroup.org/unix/online.html .</p>
+<p>Any typographical or formatting errors that appear in this page are most likely to have been introduced during the conversion of the source files to man page format. To report such errors, see https://www.kernel.org/doc/man-pages/reporting_bugs.html .</p>

@@ -5,46 +5,47 @@ name: "ucfq"
 section: "1"
 letter: "u"
 url: "/docs/linux/man/1-ucfq/"
-description: "ucfq – query the ucf database"
+description: "ucfq – query ucf database"
 ---
 
-<p> ucfq &#8211; query the ucf database </p>
-<h2>SYNOPSIS</h2>
-<pre><code>
-usage : ucfq[options](/ path / to / file | package)[/ path / to / file | package...]
-</code></pre>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>--help</code> <code>h</code> Print out a usage message.</dt>
-<dt><code>--debug</code> <code>-d</code> Turn on debugging mode.</dt>
-<dt><code>--verbose</code> <code>-v</code> Make the script more verbose..</dt>
-<dt><code>--with-colons</code> <code>-w</code></dt>
-<dl>
-<dl>
-<dd> Normally, the script presents the information in a human readable tabular format, but that may be harder for a machine to parse. With this option, the output is a compact, colon separated line, with no dividers, headers, or footer.</dd></dl>
+<p>ucfq – query ucf database</p> <h2>SYNOPSIS</h2>
+<pre><code> usage: ucfq [options] /path/file.conf|package...</code></pre><h2>OPTIONS</h2>
+<dl> 
+<dt><b>--help</b> <b>-h</b> Print out a usage message.</dt> 
+ 
+<dt><b>--version</b> <b>-V</b> Print version.</dt> 
+ 
+<dt><b>--debug</b> <b>-d</b> Turn on debugging mode.</dt> 
+ 
+<dt><b>--verbose</b> <b>-v</b> Make the script more verbose.</dt> 
+ 
+<dt><b>--with-colons</b> <b>-w</b></dt> 
+
+</dl> <p>Normally, the script presents the information in a human readable tabular format, but that may be harder for a machine to parse. With this option, the output is a compact, colon separated line, with no dividers, headers, or footer.</p> 
+<dl> 
+<dt><b>--state-dir</b> dir</dt> 
+
+</dl> <p>Set the state directory to &quot;/path/to/dir&quot; instead of the default &quot;/var/lib/ucf&quot;. Used mostly for testing.</p> 
+<dl> 
+<dt><b>--root</b> dir</dt> 
+
+</dl> <p>Set the root directory. Defaults to the value of the &quot;\$DPKG_ROOT&quot; environment variable or &quot;/&quot; otherwise.</p>  <h2>DESCRIPTION</h2>
+<p>This script takes a set of arguments, each of which is a package name (and thus does not contain a /) or a full path to a configuration file, and outputs the associated package, if any, if the file exists on disk, and whether it has been modified by the user. The output is either a human readable tabular form, or a compact colon-separated machine friendly format.</p>
+<p>This script can be used in package &quot;postrm&quot; scripts during purge to query the system for configuration files that may still exist on the system, and whether these files have been locally modified by the user -- assuming that the package registered all the configuration files with <b>ucf</b> using <b>ucfr</b>.</p> <h2>AUTHORS</h2>
+<dl> 
+<dt>Manoj Srivastava &lt;srivasta@debian.org&gt;</dt> 
+ 
+<dt>Mark Hindley &lt;leepen@debian.org&gt;</dt> 
+
+</dl> <h2>COPYRIGHT AND LICENSE</h2>
+<p>This script is a part of the Ucf package, and is</p>
+<dl> 
+<dt>Copyright (c) 2006 Manoj Srivastava &lt;srivasta@debian.org&gt;</dt> 
+ 
+<dt>Copyright (c) 2024 Mark Hindley &lt;leepen@debian.org&gt;</dt> 
+
 </dl>
-<dl>
-</dl>
-<dt><code>--state-dr</code> dir</dt>
-<dl>
-<dl>
-<dd> Set the state directory to <tt>&quot;/path/to/dir&quot;</tt> instead of the default <tt>&quot;/var/lib/ucf&quot;</tt>. Used mostly for testing.</dd></dl>
-</dl>
-<dl>
-</dl>
-</dl>
-<h2>DESCRIPTION</h2>
-<p> This script takes a set of arguments, each of which is a package name (and thus does not contain a /) or a full path to a configuration file, and outputs the associated package, if any, if the file exists on disk, and whether it has been modified by the user. The output is either a human readable tabular form, or a compact colon-separated machine friendly format. </p>
-<p> This script can potentially be used in package <tt>&quot;postrm&quot;</tt> scripts during purge to query the system for configuration files that may still exist on the system, and whether these files have been locally modified by the user &#8212; assuming that the package registered all the configuration files with <code>ucf</code> using <tt>&quot;ucfr&quot;</tt>.</p>
-<h2>CAVEATS</h2>
-<p> This is very inchoate, at the moment, and needs testing.</p>
-<h2>BUGS</h2>
-<p> None Known so far.</p>
-<h2>AUTHOR</h2>
-<p> Manoj Srivastava &lt;srivasta\@debian.org&gt;</p>
-<h2>COPYRIGHT AND LICENSE</h2>
-<p> This script is a part of the Ucf package, and is </p>
-<p> Copyright (c) 2006 Manoj Srivastava &lt;srivasta\@debian.org&gt; </p>
-<p> This program is free software; you can redistribute it and / or modify it under the terms of the GNU General Public License as published by the Free Software Foundation; either version 2 of the License, or (at your option) any later version. </p>
-<p> This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details. </p>
-<p> You should have received a copy of the GNU General Public License along with this program; if not, write to the Free Software Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA </p>
+<p>This program is free software; you can redistribute it and / or modify it under the terms of the GNU General Public License as published by the Free Software Foundation; either version 2 of the License, or (at your option) any later version.</p>
+<p>This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.</p>
+<p>You should have received a copy of the GNU General Public License along with this program; if not, write to the Free Software Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-ucf/">ucf</a></b>(1), <b><a href="/docs/linux/man/1-ucfr/">ucfr</a></b>(1)</p>
