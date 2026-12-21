@@ -8,41 +8,21 @@ url: "/docs/linux/man/3-dysize/"
 description: "dysize – get number of days for a given year"
 ---
 
-<p> dysize &#8211; get number of days for a given year </p>
-<h2>SYNOPSIS</h2>
-<p> <code>#include &lt;time.h&gt;</code> </p>
-<p> <code>int dysize(int </code><i>year</i><code>);</code> </p>
-<p> Feature Test Macro Requirements for glibc (see <code><a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a></code>(7)): </p>
-<p> <code>dysize</code>():<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;Since glibc 2.19:<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;_DEFAULT_SOURCE<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;Glibc 2.19 and earlier:<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;_BSD_SOURCE ||&nbsp;_SVID_SOURCE</p>
-<h2>DESCRIPTION</h2>
-<p> The function returns 365 for a normal year and 366 for a leap year. The calculation for leap year is based on: </p>
-<p> (year) %4 == 0 &amp;&amp; ((year) %100 != 0 || (year) %400 == 0) </p>
-<p> The formula is defined in the macro <i>__isleap(year)</i> also found in <i>&lt;time.h&gt;</i>.</p>
-<h2>ATTRIBUTES</h2>
-<p> For an explanation of the terms used in this section, see <code><a href="/docs/linux/man/7-attributes/">attributes</a></code>(7). </p>
-<table BORDER>
-<tr VALIGN=top>
-<td><code>Interface</code></td>
-<td><code>Attribute</code></td>
-<td><code>Value</code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td> <code>dysize</code>() </td>
-<td>Thread safety</td>
-<td>MT-Safe
-</td>
-</tr>
-</table>
-<h2>CONFORMING TO</h2>
-<p> This function occurs in SunOS 4.x.</p>
-<h2>NOTES</h2>
-<p> This is a compatibility function only. Don&#8217;t use it in new programs.</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/3-strftime/">strftime</a></code>(3)</p>
-<h2>COLOPHON</h2>
-<p> This page is part of release 5.10 of the Linux <i>man-pages</i> project. A description of the project, information about reporting bugs, and the latest version of this page, can be found at <a rel="nofollow" href="https://www.kernel.org/doc/man-pages/.">https://www.kernel.org/doc/man-pages/.</a> </p>
+<p>dysize – get number of days for a given year</p> <h2>LIBRARY</h2>
+<p>Standard C library (<i>libc</i>, <i>-lc</i>)</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;time.h&gt;
+int dysize(int year);</code></pre><p>Feature Test Macro Requirements for glibc (see <a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a>(7)):</p><p>dysize():</p><pre><code>    Since glibc 2.19:
+        _DEFAULT_SOURCE
+    glibc 2.19 and earlier:
+        _BSD_SOURCE || _SVID_SOURCE</code></pre><h2>DESCRIPTION</h2>
+<p>The function returns 365 for a normal year and 366 for a leap year. The calculation for leap year is based on:</p>
+
+<pre>(year) %4 == 0 &amp;&amp; ((year) %100 != 0 || (year) %400 == 0)
+</pre><p>The formula is defined in the macro <i>__isleap(year)</i> also found in <i>&lt;time.h&gt;</i>.</p> <h2>ATTRIBUTES</h2>
+<p>For an explanation of the terms used in this section, see <b><a href="/docs/linux/man/7-attributes/">attributes</a></b>(7).</p>
+<table border="1" style="border-style: solid;"> <tr> <td><b>Interface</b></td> <td><b>Attribute</b></td> <td><b>Value</b></td> </tr> <tr> <td>dysize ()</td> <td>Thread safety</td> <td>MT-Safe</td> </tr>
+</table> <h2>STANDARDS</h2>
+<p>None.</p> <h2>HISTORY</h2>
+<p>SunOS 4.x.</p>
+<p>This is a compatibility function only. Don't use it in new programs.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/3-strftime/">strftime</a></b>(3)</p>

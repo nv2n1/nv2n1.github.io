@@ -57,39 +57,27 @@ int munmap(size_t length;
 <dd>Compatibility flag. Ignored.</dd> 
 <dt><b>MAP_FIXED</b></dt> 
 <dd>Don't interpret <i>addr</i> as a hint: place the mapping at exactly that address. <i>addr</i> must be suitably aligned: for most architectures a multiple of the page size is sufficient; however, some architectures may impose additional restrictions. If the memory region specified by <i>addr</i> and <i>length</i> overlaps pages of any existing mapping(s), then the overlapped part of the existing mapping(s) will be discarded. If the specified address cannot be used, <b>mmap</b>() will fail.</dd>
-</dl>
-<dl> 
- 
-<dd>Software that aspires to be portable should use the <b>MAP_FIXED</b> flag with care, keeping in mind that the exact layout of a process's memory mappings is allowed to change significantly between Linux versions, C library versions, and operating system releases. <i>Carefully read the discussion of this flag in NOTES!</i></dd>
-</dl>
+<dd>Software that aspires to be portable should use the <b>MAP_FIXED</b> flag with care, keeping in mind that the exact layout of a process's memory mappings is allowed to change significantly between Linux versions, C library versions, and operating system releases. <i>Carefully read the discussion of this flag in NOTES!</i></dd></dl>
 <dl> 
 <dt><b>MAP_FIXED_NOREPLACE</b> (since Linux 4.17)</dt> 
 <dd>This flag provides behavior that is similar to <b>MAP_FIXED</b> with respect to the <i>addr</i> enforcement, but differs in that <b>MAP_FIXED_NOREPLACE</b> never clobbers a preexisting mapped range. If the requested range would collide with an existing mapping, then this call fails with the error <b>EEXIST.</b> This flag can therefore be used as a way to atomically (with respect to other threads) attempt to map an address range: one thread will succeed; all others will report failure.</dd>
-</dl>
-<dl> 
- 
-<dd>Note that older kernels which do not recognize the <b>MAP_FIXED_NOREPLACE</b> flag will typically (upon detecting a collision with a preexisting mapping) fall back to a “non-<b>MAP_FIXED</b>” type of behavior: they will return an address that is different from the requested address. Therefore, backward-compatible software should check the returned address against the requested address.</dd>
-</dl>
+<dd>Note that older kernels which do not recognize the <b>MAP_FIXED_NOREPLACE</b> flag will typically (upon detecting a collision with a preexisting mapping) fall back to a “non-<b>MAP_FIXED</b>” type of behavior: they will return an address that is different from the requested address. Therefore, backward-compatible software should check the returned address against the requested address.</dd></dl>
 <dl> 
 <dt><b>MAP_GROWSDOWN</b></dt> 
 <dd>This flag is used for stacks. It indicates to the kernel virtual memory system that the mapping should extend downward in memory. Touching an address in the &quot;guard&quot; page below the mapping will cause the mapping to grow by a page. This growth can be repeated until the mapping grows to within a page of the high end of the next lower mapping, at which point touching the &quot;guard&quot; page will result in a <b>SIGSEGV</b> signal.</dd> 
 <dt><b>MAP_HUGETLB</b> (since Linux 2.6.32)</dt> 
 <dd>Allocate the mapping using &quot;huge&quot; pages. See the Linux kernel source file <i>Documentation/admin-guide/mm/hugetlbpage.rst</i> for further information, as well as NOTES, below.</dd> 
 <dt><b>MAP_HUGE_2MB</b></dt> 
-<dd></dd> 
+ 
 <dt><b>MAP_HUGE_1GB</b> (since Linux 3.8)</dt> 
 <dd>Used in conjunction with <b>MAP_HUGETLB</b> to select alternative hugetlb page sizes (respectively, 2 MB and 1 GB) on systems that support multiple hugetlb page sizes.</dd>
-</dl>
-<dl> 
- 
 <dd>More generally, the desired huge page size can be configured by encoding the base-2 logarithm of the desired page size in the six bits at the offset <b>MAP_HUGE_SHIFT</b>. (A value of zero in this bit field provides the default huge page size; the default huge page size can be discovered via the <i>Hugepagesize</i> field exposed by <i>/proc/meminfo</i>.) Thus, the above two constants are defined as:</dd> 
  
-<dd> <br/> <pre>#define MAP_HUGE_2MB    (21 &lt;&lt; MAP_HUGE_SHIFT)
+<dd><pre>#define MAP_HUGE_2MB    (21 &lt;&lt; MAP_HUGE_SHIFT)
 #define MAP_HUGE_1GB    (30 &lt;&lt; MAP_HUGE_SHIFT)
     </pre> </dd> 
  
-<dd>The range of huge page sizes that are supported by the system can be discovered by listing the subdirectories in <i>/sys/kernel/mm/hugepages</i>.</dd>
-</dl>
+<dd>The range of huge page sizes that are supported by the system can be discovered by listing the subdirectories in <i>/sys/kernel/mm/hugepages</i>.</dd></dl>
 <dl> 
 <dt><b>MAP_LOCKED</b> (since Linux 2.5.37)</dt> 
 <dd>Mark the mapped region to be locked in the same way as <b><a href="/docs/linux/man/2-mlock/">mlock</a></b>(2). This implementation will try to populate (prefault) the whole range but the <b>mmap</b>() call doesn't fail with <b>ENOMEM</b> if this fails. Therefore major faults might happen later on. So the semantic is not as strong as <b><a href="/docs/linux/man/2-mlock/">mlock</a></b>(2). One should use <b>mmap</b>() plus <b><a href="/docs/linux/man/2-mlock/">mlock</a></b>(2) when major faults are not acceptable after the initialization of the mapping. The <b>MAP_LOCKED</b> flag is ignored in older kernels.</dd> 
@@ -101,19 +89,11 @@ int munmap(size_t length;
 <dd>Populate (prefault) page tables for a mapping. For a file mapping, this causes read-ahead on the file. This will help to reduce blocking on page faults later. The <b>mmap</b>() call doesn't fail if the mapping cannot be populated (for example, due to limitations on the number of mapped huge pages when using <b>MAP_HUGETLB</b>). Support for <b>MAP_POPULATE</b> in conjunction with private mappings was added in Linux 2.6.23.</dd> 
 <dt><b>MAP_STACK</b> (since Linux 2.6.27)</dt> 
 <dd>Allocate the mapping at an address suitable for a process or thread stack.</dd>
-</dl>
-<dl> 
- 
-<dd>This flag is currently a no-op on Linux. However, by employing this flag, applications can ensure that they transparently obtain support if the flag is implemented in the future. Thus, it is used in the glibc threading implementation to allow for the fact that some architectures may (later) require special treatment for stack allocations. A further reason to employ this flag is portability: <b>MAP_STACK</b> exists (and has an effect) on some other systems (e.g., some of the BSDs).</dd>
-</dl>
+<dd>This flag is currently a no-op on Linux. However, by employing this flag, applications can ensure that they transparently obtain support if the flag is implemented in the future. Thus, it is used in the glibc threading implementation to allow for the fact that some architectures may (later) require special treatment for stack allocations. A further reason to employ this flag is portability: <b>MAP_STACK</b> exists (and has an effect) on some other systems (e.g., some of the BSDs).</dd></dl>
 <dl> 
 <dt><b>MAP_SYNC</b> (since Linux 4.15)</dt> 
 <dd>This flag is available only with the <b>MAP_SHARED_VALIDATE</b> mapping type; mappings of type <b>MAP_SHARED</b> will silently ignore this flag. This flag is supported only for files supporting DAX (direct mapping of persistent memory). For other files, creating a mapping with this flag results in an <b>EOPNOTSUPP</b> error.</dd>
-</dl>
-<dl> 
- 
-<dd>Shared file mappings with this flag provide the guarantee that while some memory is mapped writable in the address space of the process, it will be visible in the same file at the same offset even after the system crashes or is rebooted. In conjunction with the use of appropriate CPU instructions, this provides users of such mappings with a more efficient way of making data modifications persistent.</dd>
-</dl>
+<dd>Shared file mappings with this flag provide the guarantee that while some memory is mapped writable in the address space of the process, it will be visible in the same file at the same offset even after the system crashes or is rebooted. In conjunction with the use of appropriate CPU instructions, this provides users of such mappings with a more efficient way of making data modifications persistent.</dd></dl>
 <dl> 
 <dt><b>MAP_UNINITIALIZED</b> (since Linux 2.6.33)</dt> 
 <dd>Don't clear anonymous pages. This flag is intended to improve performance on embedded devices. This flag is honored only if the kernel was configured with the <b>CONFIG_MMAP_ALLOW_UNINITIALIZED</b> option. Because of the security implications, that option is normally enabled only on embedded devices (i.e., devices where one has complete control of the contents of user memory).</dd>

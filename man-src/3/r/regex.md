@@ -42,15 +42,11 @@ typedef /* ... */  regoff_t;</code></pre><h2>DESCRIPTION</h2> <h3>Compilation</h
 <dd>Report only overall success. <b>regexec</b>() will use only <i>pmatch</i> for <b>REG_STARTEND</b>, ignoring <i>n</i>.</dd> 
 <dt><b>REG_NEWLINE</b></dt> 
 <dd>Match-any-character operators don't match a newline.</dd>
-</dl>
-<dl> 
- 
 <dd>A nonmatching list (<b>[^...]</b>) not containing a newline does not match a newline.</dd> 
  
 <dd>Match-beginning-of-line operator (<b>^</b>) matches the empty string immediately after a newline, regardless of whether <i>eflags</i>, the execution flags of <b>regexec</b>(), contains <b>REG_NOTBOL</b>.</dd> 
  
-<dd>Match-end-of-line operator (<b>$</b>) matches the empty string immediately before a newline, regardless of whether <i>eflags</i> contains <b>REG_NOTEOL</b>.</dd>
-</dl> <h3>Matching</h3>
+<dd>Match-end-of-line operator (<b>$</b>) matches the empty string immediately before a newline, regardless of whether <i>eflags</i> contains <b>REG_NOTEOL</b>.</dd></dl> <h3>Matching</h3>
 <p><b>regexec</b>() is used to match a null-terminated string against the compiled pattern buffer in <i>*preg</i>, which must have been initialised with <b>regcomp</b>(). <i>eflags</i> is the bitwise OR of zero or more of the following flags:</p>
 <dl> 
 <dt><b>REG_NOTBOL</b></dt> 

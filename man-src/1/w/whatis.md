@@ -8,77 +8,71 @@ url: "/docs/linux/man/1-whatis/"
 description: "whatis – display one-line manual page descriptions"
 ---
 
-<p> whatis &#8211; display one-line manual page descriptions </p>
-<h2>SYNOPSIS</h2>
-<p> <code>whatis</code> [<code>-dlv?V</code>] [<code>-r</code>|<code>-w</code>] [<code>-s</code> <i>list</i>] [<code>-m</code> <i>system</i>[,&#8230;]] [<code>-M</code> <i>path</i>] [<code>-L</code> <i>locale</i>] [<code>-C</code> <i>file</i>] <i>name</i> &#8230;</p>
-<h2>DESCRIPTION</h2>
-<p> Each manual page has a short description available within it. <code>whatis</code> searches the manual page names and displays the manual page descriptions of any <i>name</i> matched. </p>
-<p> <i>name</i> may contain wildcards (<code>-w</code>) or be a regular expression (<code>-r</code>). Using these options, it may be necessary to quote the <i>name</i> or escape (\) the special characters to stop the shell from interpreting them. </p>
-<p> <code>index</code> databases are used during the search, and are updated by the <code>mandb</code> program. Depending on your installation, this may be run by a periodic cron job, or may need to be run manually after new manual pages have been installed. To produce an old style text <code>whatis</code> database from the relative <code>index</code> database, issue the command: </p>
-<p> <code>whatis -M</code> <i>manpath</i> <code>-w &#8216;*&#8217; | sort &gt;</code> <i>manpath/whatis</i> </p>
-<p> where <i>manpath</i> is a manual page hierarchy such as <i>/usr/man</i>.</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-d</code>, <code>--debug</code></dt>
-<dd> Print debugging information.</dd>
-<dt><code>-v</code>, <code>--verbose</code></dt>
-<dd> Print verbose warning messages.</dd>
-<dt><code>-r</code>, <code>--regex</code></dt>
-<dd> Interpret each <i>name</i> as a regular expression. If a <i>name</i> matches any part of a page name, a match will be made. This option causes <code>whatis</code> to be somewhat slower due to the nature of database searches.</dd>
-<dt><code>-w</code>, <code>--wildcard</code></dt>
-<dd> Interpret each <i>name</i> as a pattern containing shell style wildcards. For a match to be made, an expanded <i>name</i> must match the entire page name. This option causes <code>whatis</code> to be somewhat slower due to the nature of database searches.</dd>
-<dt><code>-l</code>, <code>--long</code></dt>
-<dd> Do not trim output to the terminal width. Normally, output will be truncated to the terminal width to avoid ugly results from poorly-written <code>NAME</code> sections.</dd>
-<dt><code>-s</code> <i>list/</i>, <code>--sections=</code><i>list/</i>, <code>--section=</code><i>list</i></dt>
-<dd> Search only the given manual sections. <i>list</i> is a colon- or comma-separated list of sections. If an entry in <i>list</i> is a simple section, for example &quot;3&quot;, then the displayed list of descriptions will include pages in sections &quot;3&quot;, &quot;3perl&quot;, &quot;3x&quot;, and so on; while if an entry in <i>list</i> has an extension, for example &quot;3perl&quot;, then the list will only include pages in that exact part of the manual section.</dd>
-<dt><code>-m</code> <i>system</i>[,&#8230;], <code>--systems=</code><i>system</i>[,&#8230;]</dt>
-<dd> If this system has access to other operating systems&#8217; manual page names, they can be accessed using this option. To search NewOS&#8217;s manual page names, use the option <code>-m</code> <code>NewOS</code>. </dd>
-<p> The <i>system</i> specified can be a combination of comma delimited operating system names. To include a search of the native operating system&#8217;s manual page names, include the system name <code>man</code> in the argument string. This option will override the $<code>SYSTEM</code> environment variable.</p>
-<dt><code>-M&nbsp;</code><i>path</i>,&nbsp;<code>--manpath=</code><i>path</i></dt>
-<dd> Specify an alternate set of colon-delimited manual page hierarchies to search. By default, <code>whatis</code> uses the $<code>MANPATH</code> environment variable, unless it is empty or unset, in which case it will determine an appropriate manpath based on your $<code>PATH</code> environment variable. This option overrides the contents of $<code>MANPATH</code>.</dd>
-<dt><code>-L&nbsp;</code><i>locale</i>,&nbsp;<code>--locale=</code><i>locale</i></dt>
-<dd> <code>whatis</code> will normally determine your current locale by a call to the C function <code><a href="/docs/linux/man/3-setlocale/">setlocale</a></code>(3) which interrogates various environment variables, possibly including $<code>LC_MESSAGES</code> and $<code>LANG</code>. To temporarily override the determined value, use this option to supply a <i>locale</i> string directly to <code>whatis</code>. Note that it will not take effect until the search for pages actually begins. Output such as the help message will always be displayed in the initially determined locale.</dd>
-<dt><code>-C&nbsp;</code><i>file</i>,&nbsp;<code>--config-file=</code><i>file</i></dt>
-<dd> Use this user configuration file rather than the default of <i>~/.manpath</i>.</dd>
-<dt><code>-?</code>, <code>--help</code></dt>
-<dd> Print a help message and exit.</dd>
-<dt><code>--usage</code></dt>
-<dd> Print a short usage message and exit.</dd>
-<dt><code>-V</code>, <code>--version</code></dt>
-<dd> Display version information.</dd></dl>
-<h2>EXIT STATUS</h2>
-<dl>
-<dt><code>0</code></dt>
-<dd> Successful program execution.</dd>
-<dt><code>1</code></dt>
-<dd> Usage, syntax or configuration file error.</dd>
-<dt><code>2</code></dt>
-<dd> Operational error.</dd>
-<dt><code>16</code></dt>
-<dd> Nothing was found that matched the criteria specified.</dd></dl>
-<h2>ENVIRONMENT</h2>
-<dl>
-<dt><code>SYSTEM</code></dt>
-<dd> If $<code>SYSTEM</code> is set, it will have the same effect as if it had been specified as the argument to the <code>-m</code> option.</dd>
-<dt><code>MANPATH</code></dt>
-<dd> If $<code>MANPATH</code> is set, its value is interpreted as the colon-delimited manual page hierarchy search path to use. </dd>
-<p> See the <code>SEARCH PATH</code> section of <code><a href="/docs/linux/man/5-manpath/">manpath</a></code>(5) for the default behaviour and details of how this environment variable is handled.</p>
-<dt><code>MANWIDTH</code></dt>
-<dd> If $<code>MANWIDTH</code> is set, its value is used as the terminal width (see the <code>--long</code> option). If it is not set, the terminal width will be calculated using the value of $<code>COLUMNS</code>, and <code><a href="/docs/linux/man/2-ioctl/">ioctl</a></code>(2) if available, or falling back to 80 characters if all else fails.</dd></dl>
-<h2>FILES</h2>
-<dl>
-<dt><i>/usr/share/man/index.(bt|db|dir|pag)</i></dt>
-<dd> A traditional global <i>index</i> database cache.</dd>
-<dt><i>/var/cache/man/index.(bt|db|dir|pag)</i></dt>
-<dd> An FHS compliant global <i>index</i> database cache.</dd>
-<dt><i>/usr/share/man/&#8230;/whatis</i></dt>
-<dd> A traditional <code>whatis</code> text database.</dd></dl>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-apropos/">apropos</a></code>(1), <code><a href="/docs/linux/man/1-man/">man</a></code>(1), <code><a href="/docs/linux/man/8-mandb/">mandb</a></code>(8)</p>
-<h2>AUTHOR</h2>
-<pre><code>
-Wilf.(G.Wilford[at] ee.surrey.ac.uk).Fabrizio Polacco(fpolacco[at] debian.org).Colin Watson(cjwatson[at] debian.org).
-</code></pre>
-<h2>BUGS</h2>
-<p> <a rel="nofollow" href="https://gitlab.com/cjwatson/man-db/-/issues">https://gitlab.com/cjwatson/man-db/-/issues</a><br/>
- <a rel="nofollow" href="https://savannah.nongnu.org/bugs/?group=man-db">https://savannah.nongnu.org/bugs/?group=man-db</a> </p>
+<p>whatis – display one-line manual page descriptions</p> <h2>SYNOPSIS</h2>
+<pre><code>whatis [-dlv?V] [-r|-w] [-s
+    list] [-m system[,...]] [-M path]
+    [-L locale] [-C file] name ...</code></pre><h2>DESCRIPTION</h2>
+<p>Each manual page has a short description available within it. <b>whatis</b> searches the manual page names and displays the manual page descriptions of any <i>name</i> matched.</p>
+<p><i>name</i> may contain wildcards (<b>-w</b>) or be a regular expression (<b>-r</b>). Using these options, it may be necessary to quote the <i>name</i> or escape (\) the special characters to stop the shell from interpreting them.</p>
+<p><b>index</b> databases are used during the search, and are updated by the <b>mandb</b> program. Depending on your installation, this may be run by a periodic cron job, or may need to be run manually after new manual pages have been installed. To produce an old style text <b>whatis</b> database from the relative <b>index</b> database, issue the command:</p>
+<p><b>whatis -M</b> <i>manpath</i> <b>-w '*' | sort &gt;</b> <i>manpath/whatis</i></p>
+<p>where <i>manpath</i> is a manual page hierarchy such as <i>/usr/man</i>.</p> <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-d</b>, <b>--debug</b></dt> 
+<dd>Print debugging information.</dd> 
+<dt><b>-v</b>, <b>--verbose</b></dt> 
+<dd>Print verbose warning messages.</dd> 
+<dt><b>-r</b>, <b>--regex</b></dt> 
+<dd>Interpret each <i>name</i> as a regular expression. If a <i>name</i> matches any part of a page name, a match will be made. This option causes <b>whatis</b> to be somewhat slower due to the nature of database searches.</dd> 
+<dt><b>-w</b>, <b>--wildcard</b></dt> 
+<dd>Interpret each <i>name</i> as a pattern containing shell style wildcards. For a match to be made, an expanded <i>name</i> must match the entire page name. This option causes <b>whatis</b> to be somewhat slower due to the nature of database searches.</dd> 
+<dt><b>-l</b>, <b>--long</b></dt> 
+<dd>Do not trim output to the terminal width. Normally, output will be truncated to the terminal width to avoid ugly results from poorly-written <b>NAME</b> sections.</dd> 
+<dt><b>-s</b> <i>list</i>, <b>--sections=</b><i>list</i>, <b>--section=</b><i>list</i></dt> 
+<dd>Search only the given manual sections. <i>list</i> is a colon- or comma-separated list of sections. If an entry in <i>list</i> is a simple section, for example &quot;3&quot;, then the displayed list of descriptions will include pages in sections &quot;3&quot;, &quot;3perl&quot;, &quot;3x&quot;, and so on; while if an entry in <i>list</i> has an extension, for example &quot;3perl&quot;, then the list will only include pages in that exact part of the manual section.</dd> 
+<dt><b>-m</b> <i>system</i>[,...], <b>--systems=</b><i>system</i>[,...]</dt> 
+<dd>If this system has access to other operating systems' manual page names, they can be accessed using this option. To search NewOS's manual page names, use the option <b>-m</b> <b>NewOS</b>. <p>The <i>system</i> specified can be a combination of comma delimited operating system names. To include a search of the native operating system's manual page names, include the system name <b>man</b> in the argument string. This option will override the $<b>SYSTEM</b> environment variable.</p> </dd> 
+<dt><b>-M </b><i>path</i><b>, <b>--manpath=</b></b><i><b>path</b></i></dt> 
+<dd>Specify an alternate set of colon-delimited manual page hierarchies to search. By default, <b>whatis</b> uses the $<b>MANPATH</b> environment variable, unless it is empty or unset, in which case it will determine an appropriate manpath based on your $<b>PATH</b> environment variable. This option overrides the contents of $<b>MANPATH</b>.</dd> 
+<dt><b>-L </b><i>locale</i><b>, <b>--locale=</b></b><i><b>locale</b></i></dt> 
+<dd><b>whatis</b> will normally determine your current locale by a call to the C function <b><a href="/docs/linux/man/3-setlocale/">setlocale</a></b>(3) which interrogates various environment variables, possibly including $<b>LC_MESSAGES</b> and $<b>LANG</b>. To temporarily override the determined value, use this option to supply a <i>locale</i> string directly to <b>whatis</b>. Note that it will not take effect until the search for pages actually begins. Output such as the help message will always be displayed in the initially determined locale.</dd> 
+<dt><b>-C </b><i>file</i><b>, <b>--config-file=</b></b><i><b>file</b></i></dt> 
+<dd>Use this user configuration file rather than the default of <i>~/.manpath</i>.</dd> 
+<dt><b>-?</b>, <b>--help</b></dt> 
+<dd>Print a help message and exit.</dd> 
+<dt><b>--usage</b></dt> 
+<dd>Print a short usage message and exit.</dd> 
+<dt><b>-V</b>, <b>--version</b></dt> 
+<dd>Display version information.</dd>
+</dl> <h2>EXIT STATUS</h2>
+<dl> 
+<dt><b>0</b></dt> 
+<dd>Successful program execution.</dd> 
+<dt><b>1</b></dt> 
+<dd>Usage, syntax or configuration file error.</dd> 
+<dt><b>2</b></dt> 
+<dd>Operational error.</dd> 
+<dt><b>16</b></dt> 
+<dd>Nothing was found that matched the criteria specified.</dd>
+</dl> <h2>ENVIRONMENT</h2>
+<dl> 
+<dt><b>SYSTEM</b></dt> 
+<dd>If $<b>SYSTEM</b> is set, it will have the same effect as if it had been specified as the argument to the <b>-m</b> option.</dd> 
+<dt><b>MANPATH</b></dt> 
+<dd>If $<b>MANPATH</b> is set, its value is interpreted as the colon-delimited manual page hierarchy search path to use. <p>See the <b>SEARCH PATH</b> section of <b><a href="/docs/linux/man/5-manpath/">manpath</a></b>(5) for the default behaviour and details of how this environment variable is handled.</p> </dd> 
+<dt><b>MANWIDTH</b></dt> 
+<dd>If $<b>MANWIDTH</b> is set, its value is used as the terminal width (see the <b>--long</b> option). If it is not set, the terminal width will be calculated using the value of $<b>COLUMNS</b>, and <b><a href="/docs/linux/man/2-ioctl/">ioctl</a></b>(2) if available, or falling back to 80 characters if all else fails.</dd>
+</dl> <h2>FILES</h2>
+<dl> 
+<dt><i>/usr/share/man/index.(bt|db|dir|pag)</i></dt> 
+<dd>A traditional global <i>index</i> database cache.</dd> 
+<dt><i>/var/cache/man/index.(bt|db|dir|pag)</i></dt> 
+<dd>An FHS compliant global <i>index</i> database cache.</dd> 
+<dt><i>/usr/share/man/.../whatis</i></dt> 
+<dd>A traditional <b>whatis</b> text database.</dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-apropos/">apropos</a></b>(1), <b><a href="/docs/linux/man/1-man/">man</a></b>(1), <b><a href="/docs/linux/man/8-mandb/">mandb</a></b>(8)</p> <h2>AUTHOR</h2>
+<pre>Wilf. (G.Wilford@ee.surrey.ac.uk).
+Fabrizio Polacco (fpolacco@debian.org).
+Colin Watson (cjwatson@debian.org).</pre> <h2>BUGS</h2>
+<p>https://gitlab.com/man-db/man-db/-/issues <br/> https://savannah.nongnu.org/bugs/?group=man-db</p>

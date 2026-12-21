@@ -5,24 +5,27 @@ name: "arc4random_buf"
 section: "3"
 letter: "a"
 url: "/docs/linux/man/3-arc4random_buf/"
-description: "arc4random arc4random_buf arc4random_uniform arc4random_stir arc4random_addrandom – arc4 random number generator"
+description: "arc4random, arc4random_uniform, arc4random_buf – cryptographically-secure pseudorandom number generator"
 ---
 
-<p> <code>arc4random</code> <code>arc4random_buf</code> <code>arc4random_uniform</code> <code>arc4random_stir</code> <code>arc4random_addrandom</code> &#8211; arc4 random number generator </p>
-<h2>LIBRARY</h2>
-<p> Lb libbsd</p>
-<h2>SYNOPSIS</h2>
-<p> In bsd/stdlib.h Ft u_int32_t Fn arc4random void Ft void Fn arc4random_buf void *buf size_t nbytes Ft u_int32_t Fn arc4random_uniform u_int32_t upper_bound Ft void Fn arc4random_stir void Ft void Fn arc4random_addrandom unsigned char *dat int datlen</p>
-<h2>DESCRIPTION</h2>
-<p> The Fn arc4random function uses the key stream generator employed by the arc4 cipher, which uses 8*8 8 bit S-Boxes. The S-Boxes can be in about (2**1700) states. The Fn arc4random function returns pseudo-random numbers in the range of 0 to (2**32)-1, and therefore has twice the range of <a href="/docs/linux/man/3-rand/">rand</a>(3) and <a href="/docs/linux/man/3-random/">random</a>(3). </p>
-<p> Fn arc4random_buf function fills the region Fa buf of length Fa nbytes with ARC4-derived random data. </p>
-<p> Fn arc4random_uniform will return a uniformly distributed random number less than Fa upper_bound . Fn arc4random_uniform is recommended over constructions like &#8220;<code>arc4random() % upper_bound</code> &#8221; as it avoids &quot;modulo bias&quot; when the upper bound is not a power of two. </p>
-<p> The Fn arc4random_stir function reads data from /dev/urandom and uses it to permute the S-Boxes via Fn arc4random_addrandom . </p>
-<p> There is no need to call Fn arc4random_stir before using Fn arc4random functions family, since they automatically initialize themselves.</p>
-<h2>EXAMPLES</h2>
-<p> The following produces a drop-in replacement for the traditional Fn rand and Fn random functions using Fn arc4random : </p>
-<blockquote><p><tt>&quot;#define foo4random() (arc4random() % ((unsigned)RAND_MAX + 1))&quot;</tt></p></blockquote>
-<h2>SEE ALSO</h2>
-<p> <a href="/docs/linux/man/3-rand/">rand</a>(3), <a href="/docs/linux/man/3-random/">random</a>(3), srandomdev(3)</p>
-<h2>HISTORY</h2>
-<p> RC4 has been designed by RSA Data Security, Inc. It was posted anonymously to the USENET and was confirmed to be equivalent by several sources who had access to the original cipher. Since RC4 used to be a trade secret, the cipher is now referred to as ARC4 </p>
+<p>arc4random, arc4random_uniform, arc4random_buf – cryptographically-secure pseudorandom number generator</p> <h2>LIBRARY</h2>
+<p>Standard C library (<i>libc</i>, <i>-lc</i>)</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;stdlib.h&gt;
+uint32_t arc4random(void);
+uint32_t arc4random_uniform(uint32_t upper_bound);
+void arc4random_buf(size_t n;
+                    void buf[n], size_t n);</code></pre><h2>DESCRIPTION</h2>
+<p>These functions give cryptographically-secure pseudorandom numbers.</p>
+<p><b>arc4random</b>() returns a uniformly-distributed value.</p>
+<p><b>arc4random_uniform</b>() returns a uniformly-distributed value less than <i>upper_bound</i> (see BUGS).</p>
+<p><b>arc4random_buf</b>() fills the memory pointed to by <i>buf</i>, with <i>n</i> bytes of pseudorandom data.</p>
+<p>The <b><a href="/docs/linux/man/3-rand/">rand</a></b>(3) and <b><a href="/docs/linux/man/3-drand48/">drand48</a></b>(3) families of functions should only be used where the quality of the pseudorandom numbers is not a concern <i>and</i> there's a need for repeatability of the results. Unless you meet both of those conditions, use the <b>arc4random</b>() functions.</p> <h2>RETURN VALUE</h2>
+<p><b>arc4random</b>() returns a pseudorandom number.</p>
+<p><b>arc4random_uniform</b>() returns a pseudorandom number less than <i>upper_bound</i> for valid input, or <b>0</b> when <i>upper_bound</i> is invalid.</p> <h2>ATTRIBUTES</h2>
+<p>For an explanation of the terms used in this section, see <b><a href="/docs/linux/man/7-attributes/">attributes</a></b>(7).</p>
+<table border="1" style="border-style: solid;"> <tr> <td><b>Interface</b></td> <td><b>Attribute</b></td> <td><b>Value</b></td> </tr> <tr> <td>arc4random (), arc4random_uniform (), arc4random_buf ()</td> <td>Thread safety</td> <td>MT-Safe</td> </tr>
+</table> <h2>STANDARDS</h2>
+<p>BSD.</p> <h2>HISTORY</h2>
+<p>OpenBSD 2.1, FreeBSD 3.0, NetBSD 1.6, DragonFly 1.0, libbsd, glibc 2.36.</p> <h2>BUGS</h2>
+<p>An <i>upper_bound</i> of <b>0</b> doesn't make sense in a call to <b>arc4random_uniform</b>(). Such a call will fail, and return <b>0</b>. Be careful, since that value is <i>not</i> less than <i>upper_bound</i>. In some cases, such as accessing an array, using that value could result in undefined behavior.</p> <h2>SEE ALSO</h2>
+<p><b>getrandom</b>(3), <b><a href="/docs/linux/man/3-rand/">rand</a></b>(3), <b><a href="/docs/linux/man/3-drand48/">drand48</a></b>(3), <b><a href="/docs/linux/man/7-random/">random</a></b>(7)</p>
