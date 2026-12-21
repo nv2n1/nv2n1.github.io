@@ -4,86 +4,120 @@ name: "kernel-install"
 section: "8"
 letter: "k"
 url: "/docs/linux/man/8-kernel-install/"
-description: "kernel-install – Add and remove kernel and initramfs images to and from /boot"
+description: "kernel-install – Add and remove kernel and initrd images to and from the boot partition"
 ---
 
-<p>kernel-install &#8211; Add and remove kernel and initramfs images to and from /boot</p>
-<h2>Synopsis</h2>
-<dl>
-<dt> <code>kernel-install</code> COMMAND [OPTIONS&#8230;] <i>KERNEL-VERSION</i> <i>KERNEL-IMAGE</i> [<i>INITRD-FILE</i>&#8230;]</dt></dl>
-<h2>Description</h2>
-<p><code>kernel-install</code></p>
-<dd>is used to install and remove kernel and initramfs images to and from the boot loader partition, referred to as <i>$BOOT</i> here. It will usually be one of /boot/, /efi/, or /boot/efi/, see below. </dd>
-<p> <code>kernel-install</code> will execute the files located in the directory /usr/lib/kernel/install.d/ and the local administration directory /etc/kernel/install.d/. All files are collectively sorted and executed in lexical order, regardless of the directory in which they live. However, files with identical filenames replace each other. Files in /etc/kernel/install.d/ take precedence over files with the same name in /usr/lib/kernel/install.d/. This can be used to override a system-supplied executables with a local file if needed; a symbolic link in /etc/kernel/install.d/ with the same name as an executable in /usr/lib/kernel/install.d/, pointing to /dev/null, disables the executable entirely. Executables must have the extension &quot;.install&quot;; other extensions are ignored. </p>
-<p> An executable should return <code>0</code> on success. It may also return <code>77</code> to cause the whole operation to terminate (executables later in lexical order will be skipped).</p>
-<h2>Commands</h2>
-<p>The following commands are understood: </p>
-<p> <code>add </code><i>KERNEL-VERSION</i><i>KERNEL-IMAGE</i><code> [</code><i>INITRD-FILE</i><code> &#8230;]</code></p>
-<dl>
-<dd>This command expects a kernel version string and a path to a kernel image file as arguments. <code>kernel-install</code> calls the executables from /usr/lib/kernel/install.d/*.install and /etc/kernel/install.d/*.install with the following arguments: </dd>
-<dl>
-<dd>
-<pre>add <i>KERNEL-VERSION</i> $BOOT/<i>MACHINE-ID</i>/<i>KERNEL-VERSION</i>/ <i>KERNEL-IMAGE</i> [<i>INITRD-FILE</i> ...]</pre>
-</dd></dl>
-<p> Three default plugins execute the following operations in this case: </p>
-<dl>
-<dd>&bull; 00-entry-directory.install creates the directory $BOOT/<i>MACHINE-ID</i>/<i>KERNEL-VERSION</i>/ if $BOOT/<i>MACHINE-ID</i>/ already exists.</dd></dl>
-<dl>
-<dd>&bull; 50-depmod.install runs <code><a href="/docs/linux/man/8-depmod/">depmod</a></code>(8) for the <i>KERNEL-VERSION</i>.</dd></dl>
-<dl>
-<dd>&bull; 90-loaderentry.install copies <i>KERNEL-IMAGE</i> to $BOOT/<i>MACHINE-ID</i>/<i>KERNEL-VERSION</i>/linux. If an <i>INITRD-FILE</i> is provided, it also copies <i>INITRD-FILE</i> to $BOOT/<i>MACHINE-ID</i>/<i>KERNEL_VERSION</i>/<i>INITRD-FILE</i>. It also creates a boot loader entry according to the m[blue]<code>Boot Loader Specification</code>m[][1] in $BOOT/loader/entries/<i>MACHINE-ID</i>&#8211;<i>KERNEL-VERSION</i>.conf. The title of the entry is the <i>PRETTY_NAME</i> parameter specified in /etc/os-release or /usr/lib/os-release (if the former is missing), or &quot;Linux <i>KERNEL-VERSION</i>&quot;, if unset. </dd>
-<p> If the entry directory $BOOT/<i>MACHINE-ID</i>/<i>KERNEL-VERSION</i>/ does not exist, this plugin does nothing.</dl>
+<p>kernel-install – Add and remove kernel and initrd images to and from the boot partition</p> <h2>SYNOPSIS</h2>
+<p>kernel-install [OPTIONS...] add KERNEL-VERSION KERNEL-IMAGE [INITRD-FILE...]</p><p>kernel-install [OPTIONS...] add-all</p><p>kernel-install [OPTIONS...] remove KERNEL-VERSION</p><p>kernel-install [OPTIONS...] inspect [KERNEL-VERSION] [KERNEL-IMAGE] [INITRD-FILE...]</p><p>kernel-install [OPTIONS...] list</p><h2>DESCRIPTION</h2>
+<p><b>kernel-install</b> is used to install and remove kernel and initrd images [1] to and from the boot partition, referred to as <i>$BOOT</i> here. It will usually be one of /boot/, /efi/, or /boot/efi/, see below.</p>
+<p><b>kernel-install</b> will run the executable files (&quot;plugins&quot;) located in the directory /usr/lib/kernel/install.d/ and the local administration directory /etc/kernel/install.d/. All files are collectively sorted and executed in lexicographic order, regardless of the directory in which they live. However, files with identical filenames replace each other. Files in /etc/kernel/install.d/ take precedence over files with the same name in /usr/lib/kernel/install.d/. This can be used to override a system-supplied executables with a local file if needed; a symbolic link in /etc/kernel/install.d/ with the same name as an executable in /usr/lib/kernel/install.d/, pointing to /dev/null, disables the executable entirely. Executables must have the extension &quot;.install&quot;; other extensions are ignored.</p>
+<p>An executable placed in these directories should return <b>0</b> on success. It may also return <b>77</b> to cause the whole operation to terminate (executables later in lexicographic order will be skipped).</p> <h2>COMMANDS</h2>
+<p>The following commands are understood:</p>
+<p><b>add [[[</b><b></b><i>KERNEL-VERSION</i><b>] </b><b></b><i>KERNEL-IMAGE</i><b>] [</b><b></b><i>INITRD-FILE</i><b> ...]]</b></p>
+<p>This command takes a kernel version string and a path to a kernel image file as arguments. If the former is omitted, specified as an empty string or as &quot;-&quot; it defaults to the current kernel version, i.e. the same string <b>uname -r</b> returns. If the latter is omitted, specified as an empty string or as &quot;-&quot; defaults to /usr/lib/modules/<i>KERNEL_VERSION</i>/vmlinuz. Optionally, one or more initrd images may be specified as well (note that plugins might generate additional ones).</p><p>The executable files from /usr/lib/kernel/install.d/*.install and /etc/kernel/install.d/*.install (i.e. the plugins) are called with the following arguments:</p>
+ <pre>add <i>KERNEL-VERSION</i> $BOOT/<i>ENTRY-TOKEN</i>/<i>KERNEL-VERSION</i>/ <i>KERNEL-IMAGE</i> [<i>INITRD-FILE</i> ...]</pre> <p>The third argument directly refers to the path where to place kernel images, initrd images and other resources for <b>UAPI.1 Boot Loader Specification</b>[2] Type #1 entries (the &quot;entry directory&quot;). If other boot loader schemes are used the parameter may be ignored.</p>
+<p>The <i>ENTRY-TOKEN</i> string is typically the machine ID and is supposed to identify the local installation on the system. For details see below.</p>
+<p><b>kernel-install</b> creates $BOOT/<i>ENTRY-TOKEN</i>/<i>KERNEL-VERSION</i>, if enabled (see <i>$KERNEL_INSTALL_LAYOUT</i>).</p>
+<p>Three default plugins execute the following operations in this case:</p>
+<p>50-depmod.install</p>
+<p>The plugin runs <b><a href="/docs/linux/man/8-depmod/">depmod</a></b>(8) for the <i>KERNEL-VERSION</i>.</p>
+<p>90-loaderentry.install</p>
+<p>The plugin copies <i>KERNEL-IMAGE</i> to $BOOT/<i>ENTRY-TOKEN</i>/<i>KERNEL-VERSION</i>/linux. If <i>INITRD-FILE</i>s are provided, it also copies them to $BOOT/<i>ENTRY-TOKEN</i>/<i>KERNEL_VERSION</i>/<i>INITRD-FILE</i>. This can also be used to prepend microcode before the actual initrd. It also creates a boot loader entry according to the <b>UAPI.1 Boot Loader Specification</b>[2] (Type #1) in $BOOT/loader/entries/<i>ENTRY-TOKEN</i>-<i>KERNEL-VERSION</i>.conf. The title of the entry is the <i>PRETTY_NAME</i> parameter specified in /etc/os-release or /usr/lib/os-release (if the former is missing), or &quot;Linux <i>KERNEL-VERSION</i>&quot;, if unset.</p><p>If <i>$KERNEL_INSTALL_LAYOUT</i> is not &quot;bls&quot;, this plugin does nothing.</p> <p>90-uki-copy.install</p>
+<p>If <i>$KERNEL_INSTALL_STAGING_AREA/uki.efi</i> exists, the plugin copies it to $BOOT/EFI/Linux/<i>ENTRY-TOKEN</i>-<i>KERNEL-VERSION</i>.efi. Also, files in $KERNEL_INSTALL_STAGING_AREA/uki.efi.extra.d&quot;/ are copied to $BOOT/EFI/Linux/<i>ENTRY-TOKEN</i>-<i>KERNEL-VERSION</i>.efi.extra.d/.</p><p>If <i>$KERNEL_INSTALL_STAGING_AREA/uki.efi</i> does not exist, and the <i>KERNEL-IMAGE</i> argument has a &quot;.efi&quot; extension, the plugin copies the image to $BOOT/EFI/Linux/<i>ENTRY-TOKEN</i>-<i>KERNEL-VERSION</i>.efi. Also, files in <i>KERNEL-IMAGE</i>.extra.d/ and $KERNEL_INSTALL_STAGING_AREA/uki.efi.extra.d&quot;/ are copied to $BOOT/EFI/Linux/<i>ENTRY-TOKEN</i>-<i>KERNEL-VERSION</i>.efi.extra.d/.</p>
+<p>If <i>$KERNEL_INSTALL_LAYOUT</i> is not &quot;uki&quot;, this plugin does nothing.</p> <p>Added in version 198.</p> <p><b>add-all</b></p>
+<p>This is the same as <b>add</b> (see above), but invokes the operation iteratively for every installed kernel in /usr/lib/modules/. This operation is only supported on systems where the kernel image is installed in /usr/lib/modules/<i>KERNEL-VERSION</i>/vmlinuz.</p><p>Added in version 255.</p> <p><b>remove </b><b></b><i>KERNEL-VERSION</i></p>
+<p>This command expects a kernel version string as single argument.</p><p>The executable files from /usr/lib/kernel/install.d/*.install and /etc/kernel/install.d/*.install (i.e. the plugins) are called with the following arguments:</p>
+ <pre>remove <i>KERNEL-VERSION</i> $BOOT/<i>ENTRY-TOKEN</i>/<i>KERNEL-VERSION</i>/</pre> <p>Afterwards, <b>kernel-install</b> removes the entry directory $BOOT/<i>ENTRY-TOKEN</i>/<i>KERNEL-VERSION</i>/ and its contents, if it exists.</p>
+<p>Three default plugins execute the following operations in this case:</p>
+<p>50-depmod.install</p>
+<p>The plugin removes the files generated by <b>depmod</b> for this kernel again.</p>
+<p>90-loaderentry.install</p>
+<p>The plugin removes the file $BOOT/loader/entries/<i>ENTRY-TOKEN</i>-<i>KERNEL-VERSION</i>.conf.</p>
+<p>90-uki-copy.install</p>
+<p>The plugin removes the file $BOOT/EFI/Linux/<i>ENTRY-TOKEN</i>-<i>KERNEL-VERSION</i>.efi and $BOOT/EFI/Linux/<i>ENTRY-TOKEN</i>-<i>KERNEL-VERSION</i>.efi.extra.d/ directory including its contents.</p>
+<p>Added in version 198.</p> <p><b>inspect [[[</b><b></b><i>KERNEL-VERSION</i><b>] </b><b></b><i>KERNEL-IMAGE</i><b>] [</b><b></b><i>INITRD-FILE</i><b> ...]]</b></p>
+<p>Takes the same parameters as <b>add</b>.</p><p>Shows the various paths and parameters configured or auto-detected. In particular shows the values of the various <i>$KERNEL_INSTALL_*</i> environment variables listed below, as they would be passed to plugins. The <b>--json</b> option can be used to get the output of this verb as a JSON object.</p>
+<p>Added in version 251.</p> <p><b>list</b></p>
+<p>Shows the various installed kernels. This enumerates the subdirectories of /usr/lib/modules/, and shows whether a kernel image is installed there.</p><p>Added in version 255.</p> <h2>COMPATIBILITY WITH THE KERNEL BUILD SYSTEM</h2>
+<p><b>installkernel</b> [OPTIONS...] VERSION VMLINUZ [MAP] [INSTALLATION-DIR]</p>
+<p>When invoked as <b>installkernel</b>, this program accepts arguments as specified by the kernel build system's <b>make install</b> command. The <i>VERSION</i> and <i>VMLINUZ</i> parameters specify the kernel version and the kernel binary. The other two parameters (<i>MAP</i> and <i>INSTALLATION-DIR</i>) are currently ignored.</p> <h2>THE $BOOT PARTITION</h2>
+<p>The partition where the kernels and <b>UAPI.1 Boot Loader Specification</b>[2] snippets are located is called <i>$BOOT</i>. <b>kernel-install</b> determines the location of this partition by checking /efi/, /boot/, and /boot/efi/ in turn. The first location where $BOOT/loader/entries/ or $BOOT/<i>ENTRY-TOKEN</i>/ exists is used.</p> <h2>OPTIONS</h2>
+<p>The following options are understood:</p>
+<p><b>--esp-path=</b></p>
+<p>Path to the EFI System Partition (ESP). If not specified, /efi/, /boot/, and /boot/efi/ are checked in turn. It is recommended to mount the ESP to /efi/, if possible.</p>
+<p><b>--boot-path=</b></p>
+<p>Path to the Extended Boot Loader partition, as defined in the <b>UAPI.1 Boot Loader Specification</b>[2]. If not specified, /boot/ is checked. It is recommended to mount the Extended Boot Loader partition to /boot/, if possible.</p>
+<p><b>--make-entry-directory=yes|no|auto</b></p>
+<p>Controls creation and deletion of the <b>UAPI.1 Boot Loader Specification</b>[2] Type #1 entry directory on the file system containing resources such as kernel and initrd images during <b>add</b> and <b>remove</b>, respectively. The directory is named after the entry token, and is placed immediately below the boot root directory. When &quot;auto&quot;, the directory is created or removed only when the install layout is &quot;bls&quot;. Defaults to &quot;auto&quot;.</p><p>Added in version 254.</p> <p><b>--entry-type=type1|type2|all</b></p>
+<p>Controls the type of entries handled by the command. This is typically useful when multiple types of boot entries with the same kernel version are installed, and only one should be removed. When &quot;type1&quot; or &quot;type2&quot; is specified, each plugin is invoked with <i>$KERNEL_INSTALL_BOOT_ENTRY_TYPE</i> environment variable with the specified value. When &quot;all&quot; is specified, the environment variable will not be set. Defaults to &quot;all&quot;.</p><p>Added in version 258.</p> <p><b>--entry-token=</b></p>
+<p>Controls how to name and identify boot loader entries for this kernel installation or deletion. Takes one of &quot;auto&quot;, &quot;machine-id&quot;, &quot;os-id&quot;, &quot;os-image-id&quot;, or an arbitrary string prefixed by &quot;literal:&quot; as argument.</p><p>If set to <b>machine-id</b> the entries are named after the machine ID of the running system (e.g. &quot;b0e793a9baf14b5fa13ecbe84ff637ac&quot;). See <b><a href="/docs/linux/man/5-machine-id/">machine-id</a></b>(5) for details about the machine ID concept and file.</p>
+<p>If set to <b>os-id</b> the entries are named after the OS ID of the running system, i.e. the <i>ID=</i> field of <b><a href="/docs/linux/man/5-os-release/">os-release</a></b>(5) (e.g. &quot;fedora&quot;). Similarly, if set to <b>os-image-id</b> the entries are named after the OS image ID of the running system, i.e. the <i>IMAGE_ID=</i> field of os-release (e.g. &quot;vendorx-cashier-system&quot;).</p>
+<p>If set to <b>auto</b> (the default), the /etc/kernel/entry-token (or $KERNEL_INSTALL_CONF_ROOT/entry-token) file will be read if it exists, and the stored value used. Otherwise, if the local machine ID is initialized, it is used. Otherwise, <i>IMAGE_ID=</i> from os-release will be used, if set. Otherwise, <i>ID=</i> from os-release will be used, if set. Otherwise, a randomly generated machine ID is used.</p>
+<p>Using the machine ID for naming the entries is generally preferable, however there are cases where using the other identifiers is a good option. Specifically: if the identification data that the machine ID entails shall not be stored on the (unencrypted) <i>$BOOT_ROOT</i> partition, or if the ID shall be generated on first boot and is not known when the entries are prepared. Note that using the machine ID has the benefit that multiple parallel installations of the same OS can coexist on the same medium, and they can update their boot loader entries independently. When using another identifier (such as the OS ID or the OS image ID), parallel installations of the same OS would try to use the same entry name. To support parallel installations, the installer must use a different entry token when adding a second installation.</p>
+<p>Added in version 254.</p> <p><b>-v</b>, <b>--verbose</b></p>
+<p>Output additional information about operations being performed.</p><p>Added in version 242.</p> <p><b>--root=</b><b></b><i>root</i></p>
+<p>Takes a directory path as an argument. All paths will be prefixed with the given alternate <i>root</i> path, including config search paths. This is useful to operate on a system image mounted to the specified directory instead of the host system itself.</p><p>Added in version 255.</p> <p><b>--image=</b><b></b><i>image</i></p>
+<p>Takes a path to a disk image file or block device node. If specified, all operations are applied to the file system in the indicated disk image. This option is similar to <b>--root=</b>, but operates on file systems stored in disk images or block devices. The disk image should either contain just a file system or a set of file systems within a GPT partition table, following the <b>UAPI.2 Discoverable Partitions Specification</b>[3]. For further information on supported disk images, see <b><a href="/docs/linux/man/1-systemd-nspawn/">systemd-nspawn</a></b>(1)'s switch of the same name.</p><p>Added in version 255.</p> <p><b>-h</b>, <b>--help</b></p>
+<p>Print a short help text and exit.</p>
+<p><b>--version</b></p>
+<p>Print a short version string and exit.</p>
+<p><b>--no-pager</b></p>
+<p>Do not pipe output into a pager.</p>
+<p><b>--json=</b><b></b><i>MODE</i></p>
+<p>Shows output formatted as JSON. Expects one of &quot;short&quot; (for the shortest possible output without any redundant whitespace or line breaks), &quot;pretty&quot; (for a pretty version of the same, with indentation and line breaks) or &quot;off&quot; (to turn off JSON output, the default).</p>
+<p><b>--image-policy=</b><b></b><i>policy</i></p>
+<p>Takes an image policy string as argument, as per <b>systemd.image-policy</b>(7). The policy is enforced when operating on the disk image specified via <b>--image=</b>, see above. If not specified, defaults to the &quot;*&quot; policy, i.e. all recognized file systems in the image are used.</p>
+<p><b>--no-legend</b></p>
+<p>Do not print the legend, i.e. column headers and the footer with hints.</p> <h2>ENVIRONMENT VARIABLES</h2> <h3>Environment variables exported for plugins</h3>
+<p>If <b>--verbose</b> is used, <i>$KERNEL_INSTALL_VERBOSE=1</i> will be exported for plugins. They may output additional logs in this case.</p>
+<p><i>$KERNEL_INSTALL_IMAGE_TYPE=uki|pe|unknown</i> is set for the plugins to specify the type of the kernel image.</p>
+<p>uki</p>
+<p>Unified kernel image.</p><p>Added in version 254.</p> <p>pe</p>
+<p>PE binary.</p><p>Added in version 254.</p> <p>unknown</p>
+<p>Unknown type.</p><p>Added in version 254.</p> <p><i>$KERNEL_INSTALL_MACHINE_ID</i> is set for the plugins to the desired machine-id to use. It's always a 128-bit ID. Normally it is read from /etc/machine-id, but it can also be overridden via <i>$MACHINE_ID</i> (see below). If not specified via these methods, a fallback value will generated by <b>kernel-install</b> and used only for a single invocation.</p>
+<p><i>$KERNEL_INSTALL_ENTRY_TOKEN</i> is set for the plugins to the desired entry &quot;token&quot; to use. It's an identifier that shall be used to identify the local installation, and is often the machine ID, i.e. same as <i>$KERNEL_INSTALL_MACHINE_ID</i>, but might also be a different type of identifier, for example a fixed string or the <i>ID=</i>, <i>IMAGE_ID=</i> values from /etc/os-release. The string passed here will be used to name Boot Loader Specification entries, or the directories the kernel image and initial RAM disk images are placed into.</p>
+<p>Note that while <i>$KERNEL_INSTALL_ENTRY_TOKEN</i> and <i>$KERNEL_INSTALL_MACHINE_ID</i> are often set to the same value, the latter is guaranteed to be a valid 32 character ID in lowercase hexadecimals while the former can be any short string. The entry token to use is read from /etc/kernel/entry-token, if it exists. Otherwise, a few possible candidates below <i>$BOOT</i> are checked for Boot Loader Specification Type 1 entry directories, and if found the entry token is derived from that. If that is not successful, <i>$KERNEL_INSTALL_MACHINE_ID</i> is used as fallback.</p>
+<p><i>$KERNEL_INSTALL_BOOT_ROOT</i> is set for the plugins to the absolute path of the root directory (mount point, usually) of the hierarchy where boot loader entries, kernel images, and associated resources should be placed. This usually is the path where the XBOOTLDR partition or the ESP (EFI System Partition) are mounted, and also conceptually referred to as <i>$BOOT</i>. Can be overridden by setting <i>$BOOT_ROOT</i> (see below).</p>
+<p><i>$KERNEL_INSTALL_LAYOUT=auto|bls|uki|other|...</i> is set for the plugins to specify the installation layout. Additional layout names may be defined by convention. If a plugin uses a special layout, it is encouraged to declare its own layout name and configure <i>layout=</i> in install.conf upon initial installation. The following values are currently understood:</p>
+<p>bls</p>
+<p>Standard <b>UAPI.1 Boot Loader Specification</b>[2] Type #1 layout, compatible with <b><a href="/docs/linux/man/7-systemd-boot/">systemd-boot</a></b>(7): entries in $BOOT/loader/entries/<i>ENTRY-TOKEN</i>-<i>KERNEL-VERSION</i>[+<i>TRIES</i>].conf, kernel and initrds under $BOOT/<i>ENTRY-TOKEN</i>/<i>KERNEL-VERSION</i>/</p><p>Implemented by 90-loaderentry.install.</p>
+<p>Added in version 250.</p> <p>uki</p>
+<p>Standard <b>UAPI.1 Boot Loader Specification</b>[2] Type #2 layout, compatible with <b><a href="/docs/linux/man/7-systemd-boot/">systemd-boot</a></b>(7): unified kernel images under $BOOT/EFI/Linux as $BOOT/EFI/Linux/<i>ENTRY-TOKEN</i>-<i>KERNEL-VERSION</i>[+<i>TRIES</i>].efi.</p><p>Implemented by 90-uki-copy.install.</p>
+<p>Added in version 253.</p> <p>other</p>
+<p>Some other layout not understood natively by <b>kernel-install</b>.</p><p>Added in version 250.</p> <p>auto</p>
+<p>Pick the layout automatically. If the kernel is a UKI set layout to <b>uki</b>. If not default to <b>bls</b> if $BOOT/loader/entries.srel with content &quot;type1&quot; or $BOOT/<i>ENTRY-TOKEN</i> exists, or <b>other</b> otherwise.</p><p>Leaving layout blank has the same effect. This is the default.</p>
+<p>Added in version 254.</p> <p><i>$KERNEL_INSTALL_INITRD_GENERATOR</i> and <i>$KERNEL_INSTALL_UKI_GENERATOR</i> are set for plugins to select the initrd and/or UKI generator. This may be configured as <i>initrd_generator=</i> and <i>uki_generator=</i> in install.conf, see below.</p>
+<p><i>$KERNEL_INSTALL_STAGING_AREA</i> is set for plugins to a path to a directory. Plugins may drop files in that directory, and they will be installed as part of the loader entry, based on the file name and extension: Files named initrd* will be installed as <i>INITRD-FILE</i>s, and files named microcode* will be prepended before <i>INITRD-FILE</i>s.</p> <h3>Environment variables understood by kernel-install</h3>
+<p><i>$KERNEL_INSTALL_CONF_ROOT</i> can be set to override the location of the configuration files read by <b>kernel-install</b>. When set, install.conf, entry-token, and other files will be read from this directory only. Note that this path is relative to the host, and in particular <i>symlinks in this directory are resolved relative to the host</i>, even if <b>--root=</b><b></b><i>root</i> is used. This means that it is generally <i>not</i> correct to use this variable to specify a directory underneath <i>root</i> if symlinks are used there.</p>
+<p><i>$KERNEL_INSTALL_PLUGINS</i> can be set to override the list of plugins executed by <b>kernel-install</b>. The argument is a whitespace-separated list of paths. &quot;KERNEL_INSTALL_PLUGINS=:&quot; may be used to prevent any plugins from running.</p>
+<p><i>$MACHINE_ID</i> can be set for <b>kernel-install</b> to override <i>$KERNEL_INSTALL_MACHINE_ID</i>, the machine ID.</p>
+<p><i>$BOOT_ROOT</i> can be set for <b>kernel-install</b> to override <i>$KERNEL_INSTALL_BOOT_ROOT</i>, the installation location for boot entries.</p>
+<p>The last two variables may also be set in install.conf. Variables set in the environment take precedence over the values specified in the config file.</p> <h2>EXIT STATUS</h2>
+<p>If every executable returns 0 or 77, 0 is returned, and a non-zero failure code otherwise.</p> <h2>FILES</h2>
+<p>/etc/kernel/install.d/*.install, /usr/lib/kernel/install.d/*.install</p>
+<p>Drop-in files which are executed by <b>kernel-install</b>.</p><p>Added in version 198.</p> <p>/etc/kernel/cmdline, /usr/lib/kernel/cmdline, /proc/cmdline</p>
+<p>Specifies the kernel command line to use. The first of the files that is found will be used. Lines starting with the &quot;#&quot; character are ignored. When running in a container, /proc/cmdline is ignored. <i>$KERNEL_INSTALL_CONF_ROOT</i> may be used to override the search path; see below for details.</p><p>Added in version 198.</p> <p>/etc/kernel/devicetree, /usr/lib/kernel/devicetree</p>
+<p>Specifies the partial path to the file containing the device tree blob to install with the kernel and use at boot. The first of the files that is found will be used. <i>$KERNEL_INSTALL_CONF_ROOT</i> may be used to override the search path; see below for details.</p><p>The devicetree file contains a path, and this path specifies a location relative to the kernel install tree. A set of locations is checked, including in particular /usr/lib/modules/<i>KERNEL_VERSION</i>/dtb/, which is the recommended location to place the dtb files under. For example, with &quot;broadcom/bcm2711-rpi-4-b.dtb&quot; in the devicetree file, the device tree blob for the Raspberry Pi 4 Model B would be installed, and the actual file would be /usr/lib/modules/<i>KERNEL_VERSION</i>/dtb/broadcom/bcm2711-rpi-4-b.dtb.</p>
+<p>Added in version 255.</p> <p>/etc/kernel/tries</p>
+<p>Read by 90-loaderentry.install and 90-uki-copy.install. If this file exists, a numeric value is read from it and the naming of the generated entry file or UKI is altered to include it as $BOOT/loader/entries/<i>ENTRY-TOKEN</i>-<i>KERNEL-VERSION</i>+<i>TRIES</i>.conf or $BOOT/EFI/Linux/<i>ENTRY-TOKEN</i>-<i>KERNEL-VERSION</i>+<i>TRIES</i>.efi, respectively. This is useful for boot loaders such as <b><a href="/docs/linux/man/7-systemd-boot/">systemd-boot</a></b>(7) which implement boot attempt counting with a counter embedded in the entry file name. <i>$KERNEL_INSTALL_CONF_ROOT</i> may be used to override the search path; see below for details.</p><p>Added in version 240.</p> <p>/etc/kernel/entry-token</p>
+<p>If this file exists it is read and used as &quot;entry token&quot; for this system, i.e. is used for naming Boot Loader Specification entries. See <i>$KERNEL_INSTALL_ENTRY_TOKEN</i> above for details. <i>$KERNEL_INSTALL_CONF_ROOT</i> may be used to override the search path; see below for details.</p><p>Added in version 251.</p> <p>/etc/machine-id</p>
+<p>The content of this file specifies the machine identification <i>MACHINE-ID</i>.</p><p>Added in version 198.</p> <p>/etc/os-release, /usr/lib/os-release</p>
+<p>Read by 90-loaderentry.install. If available, <i>PRETTY_NAME=</i> is read from these files and used as the title of the boot menu entry. Otherwise, &quot;Linux <i>KERNEL-VERSION</i>&quot; will be used.</p><p>Added in version 198.</p> <p>/etc/kernel/install.conf, /run/kernel/install.conf, /usr/local/lib/kernel/install.conf, /usr/lib/kernel/install.conf, /etc/kernel/install.conf.d/*.conf, /run/kernel/install.conf.d/*.conf, /usr/local/lib/kernel/install.conf.d/*.conf, /usr/lib/kernel/install.conf.d/*.conf</p>
+<p>Configuration file with options for <b>kernel-install</b>, as a series of <i>KEY=</i><i>VALUE</i> assignments, compatible with shell syntax, following the same rules as described in <b><a href="/docs/linux/man/5-os-release/">os-release</a></b>(5). The first of the files that is found will be used. <i>$KERNEL_INSTALL_CONF_ROOT</i> may be used to override the search path; see below for details. Drop-in files may also be used to extend the configuration with overrides, see <b>systemd.unit</b>(5).</p><p>Currently, the following keys are supported: <i>MACHINE_ID=</i>, <i>BOOT_ROOT=</i>, <i>layout=</i>, <i>initrd_generator=</i>, <i>uki_generator=</i>. See the Environment variables section above for details.</p>
+<p>Added in version 250.</p> <p>/etc/kernel/uki.conf</p>
+<p>Ini-style configuration file for <b>ukify</b>(1) which is only effective when <i>$KERNEL_INSTALL_LAYOUT</i> or <i>layout=</i> in install.conf is set to <b>uki</b> and <i>$KERNEL_INSTALL_UKI_GENERATOR</i> or <i>uki_generator=</i> in install.conf is set to <b>ukify</b>, or is unset. <i>$KERNEL_INSTALL_CONF_ROOT</i> may be used to override the search path; see below for details.</p><p>Added in version 255.</p> <p>/usr/lib/modules/<i>KERNEL-VERSION/</i></p>
+<p>Location for installed kernel modules and other kernel related resources. For each locally installed kernel a directory named after the kernel version (<b>uname -r</b>) is kept.</p><p>Added in version 255.</p> <p>/usr/lib/modules/<i>KERNEL-VERSION/vmlinuz</i></p>
+<p>Location for installed kernel images. This is the recommended location for OS package managers to install kernel images into (as applicable), from which <b>kernel-install add</b> then copies it into the final boot partition.</p><p>Added in version 255.</p> <p>For various cases listed above, if the <i>$KERNEL_INSTALL_CONF_ROOT</i> environment variable is set, it will override the search path. The files will be loaded <i>only</i> from the directory specified by the environment variable. When the variable is not set, the listed paths are tried in turn, and the first file that exists is used.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/5-machine-id/">machine-id</a></b>(5), <b><a href="/docs/linux/man/5-os-release/">os-release</a></b>(5), <b><a href="/docs/linux/man/8-depmod/">depmod</a></b>(8), <b><a href="/docs/linux/man/7-systemd-boot/">systemd-boot</a></b>(7), <b>ukify</b>(1), <b>UAPI.1 Boot Loader Specification</b>[2]</p> <h2>NOTES</h2>
+<dl> 
+<dt> 1.</dt> 
+<dd>Nowadays actually CPIO archives used as an &quot;initramfs&quot;, rather than &quot;initrd&quot;. See <b><a href="/docs/linux/man/7-bootup/">bootup</a></b>(7) for an explanation.</dd> 
+<dt> 2.</dt> 
+<dd>UAPI.1 Boot Loader Specification</dd>
 </dl>
-<p> <code>remove </code><i>KERNEL-VERSION</i></p>
-<dl>
-<dd>This command expects a kernel version string as single argument. This calls executables from /usr/lib/kernel/install.d/*.install and /etc/kernel/install.d/*.install with the following arguments: </dd>
-<dl>
-<dd>
-<pre>remove <i>KERNEL-VERSION</i> $BOOT/<i>MACHINE-ID</i>/<i>KERNEL-VERSION</i>/</pre>
-</dd></dl>
-<p> Afterwards, <code>kernel-install</code> removes the directory $BOOT/<i>MACHINE-ID</i>/<i>KERNEL-VERSION</i>/ and its contents. </p>
-<p> Two default plugins execute the following operations in this case: </p>
-<dl>
-<dd>&bull; 50-depmod.install removes the files generated by <code>depmod</code> for this kernel again.</dd></dl>
-<dl>
-<dd>&bull; 90-loaderentry.install removes the file $BOOT/loader/entries/<i>MACHINE-ID</i>&#8211;<i>KERNEL-VERSION</i>.conf.</dd></dl>
+<p>https://uapi-group.org/specifications/specs/boot_loader_specification</p>
+<dl> 
+<dt> 3.</dt> 
+<dd>UAPI.2 Discoverable Partitions Specification</dd>
 </dl>
-<h2>The Fi$Bootfr Partition</h2>
-<p>The partition where the kernels and m[blue]<code>Boot Loader Specification</code>m[][1] snippets are located is called <i>$BOOT</i>. <code>kernel-install</code> determines the location of this partition by checking /efi/, /boot/, and /boot/efi/ in turn. The first location where $BOOT/loader/entries/ or $BOOT/$MACHINE_ID/ exists is used.</p>
-<h2>Options</h2>
-<p>The following options are understood: </p>
-<p> <code>-v</code>, <code>--verbose</code></p>
-<dl>
-<dd>Output additional information about operations being performed.</dd></dl>
-<p> <code>-h</code>, <code>--help</code></p>
-<dl>
-<dd>Print a short help text and exit.</dd></dl>
-<h2>Environment Variables</h2>
-<p>If <code>--verbose</code> is used, <i>$KERNEL_INSTALL_VERBOSE=1</i> will be set for the plugins. They may output additional logs in this case.</p>
-<h2>Exit Status</h2>
-<p>If every executable returns 0 or 77, 0 is returned, and a non-zero failure code otherwise.</p>
-<h2>Files</h2>
-<p>/usr/lib/kernel/install.d/*.install /etc/kernel/install.d/*.install</p>
-<dl>
-<dd>Drop-in files which are executed by kernel-install.</dd></dl>
-<p> /etc/kernel/cmdline /proc/cmdline</p>
-<dl>
-<dd>Read by 90-loaderentry.install. The content of the file /etc/kernel/cmdline specifies the kernel command line to use. If that file does not exist, /proc/cmdline is used.</dd></dl>
-<p> /etc/kernel/tries</p>
-<dl>
-<dd>Read by 90-loaderentry.install. If this file exists a numeric value is read from it and the naming of the generated entry file is slightly altered to include it as $BOOT/loader/entries/<i>MACHINE-ID</i>&#8211;<i>KERNEL-VERSION</i>+<i>TRIES</i>.conf. This is useful for boot loaders such as <code><a href="/docs/linux/man/7-systemd-boot/">systemd-boot</a></code>(7) which implement boot attempt counting with a counter embedded in the entry file name.</dd></dl>
-<p> /etc/machine-id</p>
-<dl>
-<dd>The content of this file specifies the machine identification <i>MACHINE-ID</i>. If it cannot read /etc/machine-id, kernel-install will use &quot;Linux&quot; as the machine ID instead.</dd></dl>
-<p> /etc/os-release /usr/lib/os-release</p>
-<dl>
-<dd>The content of the file specifies the operating system title <i>PRETTY_NAME</i>.</dd></dl>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/5-machine-id/">machine-id</a></code>(5), <code><a href="/docs/linux/man/5-os-release/">os-release</a></code>(5), <code><a href="/docs/linux/man/8-depmod/">depmod</a></code>(8), <code><a href="/docs/linux/man/7-systemd-boot/">systemd-boot</a></code>(7), m[blue]<code>Boot Loader Specification</code>m[][1]</p>
-<h2>Notes</h2>
-<dl>
-<dt> 1.</dt>
-<dd>Boot Loader Specification</dd>
-<dl>
-<dd><a rel="nofollow" href="https://systemd.io/BOOT_LOADER_SPECIFICATION">https://systemd.io/BOOT_LOADER_SPECIFICATION</a></dd></dl>
-</dl>
+<p>https://uapi-group.org/specifications/specs/discoverable_partitions_specification</p>
