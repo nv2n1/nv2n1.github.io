@@ -5,162 +5,228 @@ name: "editor"
 section: "1"
 letter: "e"
 url: "/docs/linux/man/1-editor/"
-description: "nano – Nano's ANOther editor, inspired by Pico"
+description: "vim – Vi IMproved, a programmer's text editor"
 ---
 
-<p> nano &#8211; Nano&#8217;s ANOther editor, inspired by Pico</p>
-<h2>SYNOPSIS</h2>
-<p> <code>nano</code> [<i>options</i>] [[<code>+</code><i>line</i>[<code>,</code><i>column</i>]] <i>file</i>]&#8230; </p>
-<p> <code>nano</code> [<i>options</i>] [[<code>+</code>[<code>crCR</code>](<code>/</code>|<code>?</code>)<i>string</i>] <i>file</i>]&#8230; </p>
-<h2>DESCRIPTION</h2>
-<p> <code>nano</code> is a small and friendly editor. It copies the look and feel of Pico, but is free software, and implements several features that Pico lacks, such as: opening multiple files, scrolling per line, undo/redo, syntax coloring, line numbering, and soft-wrapping overlong lines. </p>
-<p> When giving a filename on the command line, the cursor can be put on a specific line by adding the line number with a plus sign (<code>+</code>) before the filename, and even in a specific column by adding it with a comma. (Negative numbers count from the end of the file or line.) The cursor can be put on the first or last occurrence of a specific string by specifying that string after <code>+/</code> or <code>+?</code> before the filename. The string can be made case sensitive and/or caused to be interpreted as a regular expression by inserting <code>c</code> and/or <code>r</code> after the <code>+</code> sign. These search modes can be explicitly disabled by using the uppercase variant of those letters: <code>C</code> and/or <code>R</code>. When the string contains spaces, it needs to be enclosed in quotes. To give an example: to open a file at the first occurrence of the word &quot;Foo&quot;, you would do: </p>
-<dl>
-<dd> <code>nano +c/Foo </code><i>file</i></dd></dl>
-<p> As a special case: if instead of a filename a dash (<code>--</code>) is given, <code>nano</code> will read data from standard input. </p>
-<h2>EDITING</h2>
-<p> Entering text and moving around in a file is straightforward: typing the letters and using the normal cursor movement keys. Commands are entered by using the Control (^) and the Alt or Meta (M-) keys. Typing <code>^K</code> deletes the current line and puts it in the cutbuffer. Consecutive <code>^K</code>s will put all deleted lines together in the cutbuffer. Any cursor movement or executing any other command will cause the next <code>^K</code> to overwrite the cutbuffer. A <code>^U</code> will paste the current contents of the cutbuffer at the current cursor position. </p>
-<p> When a more precise piece of text needs to be cut or copied, you can mark its start with <code>^6</code>, move the cursor to its end (the marked text will be highlighted), and then use <code>^K</code> to cut it, or <code>M-6</code> to copy it to the cutbuffer. You can also save the marked text to a file with <code>^O</code>, or spell check it with <code>^T^T</code>. </p>
-<p> On some terminals, text can be selected also by holding down Shift while using the arrow keys. Holding down the Ctrl or Alt key too will increase the stride. Any cursor movement without Shift being held will cancel such a selection. </p>
-<p> The two lines at the bottom of the screen show some important commands; the built-in help (<code>^G</code>) lists all the available ones. The default key bindings can be changed via a <i>nanorc</i> file &#8212; see <code><a href="/docs/linux/man/5-nanorc/">nanorc</a></code>(5). </p>
-<h2>NOTICE</h2>
-<p> Since version 4.0, <code>nano</code> by default: </p>
-<dl>
-<dd> &bull; does not automatically hard-wrap lines that become overlong,<br/>
- &bull; includes the line below the title bar in the editing area,<br/>
- &bull; does linewise (smooth) scrolling.</dd></dl>
-<p> If you want the old, Pico behavior back, you can use <code>--breaklonglines</code>, <code>--emptyline</code>, and <code>--jumpyscrolling</code> (or <code>-bej</code> for short). </p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-A</code>, <code>--smarthome</code></dt>
-<dd> Make the Home key smarter. When Home is pressed anywhere but at the very beginning of non-whitespace characters on a line, the cursor will jump to that beginning (either forwards or backwards). If the cursor is already at that position, it will jump to the true beginning of the line.</dd>
-<dt><code>-B</code>, <code>--backup</code></dt>
-<dd> When saving a file, back up the previous version of it, using the current filename suffixed with a tilde (<code>~</code>).</dd>
-<dt><code>-C&nbsp;</code><i>directory</i>, <code>--backupdir=</code><i>directory</i></dt>
-<dd> Make and keep not just one backup file, but make and keep a uniquely numbered one every time a file is saved &#8212; when backups are enabled (<code>-B</code>). The uniquely numbered files are stored in the specified <i>directory</i>.</dd>
-<dt><code>-D</code>, <code>--boldtext</code></dt>
-<dd> For the interface, use bold instead of reverse video. This will be overridden by setting the options <code>titlecolor</code>, <code>statuscolor</code>, <code>keycolor</code>, <code>functioncolor</code>, <code>numbercolor</code>, and/or <code>selectedcolor</code> in your nanorc file. See <code><a href="/docs/linux/man/5-nanorc/">nanorc</a></code>(5).</dd>
-<dt><code>-E</code>, <code>--tabstospaces</code></dt>
-<dd> Convert each typed tab to spaces &#8212; to the number of spaces that a tab at that position would take up.</dd>
-<dt><code>-F</code>, <code>--multibuffer</code></dt>
-<dd> Read a file into a new buffer by default.</dd>
-<dt><code>-G</code>, <code>--locking</code></dt>
-<dd> Use vim-style file locking when editing files.</dd>
-<dt><code>-H</code>, <code>--historylog</code></dt>
-<dd> Save the last hundred search strings and replacement strings and executed commands, so they can be easily reused in later sessions.</dd>
-<dt><code>-I</code>, <code>--ignorercfiles</code></dt>
-<dd> Don&#8217;t look at the system&#8217;s <i>nanorc</i> nor at the user&#8217;s <i>nanorc</i>.</dd>
-<dt><code>-J&nbsp;</code><i>number</i>, <code>--guidestripe=</code><i>number</i></dt>
-<dd> Draw a vertical stripe at the given column, to help judge the width of the text. (The color of the stripe can be changed with <code>set stripecolor</code> in your <i>nanorc</i> file.)</dd>
-<dt><code>-K</code>, <code>--rawsequences</code></dt>
-<dd> Interpret escape sequences directly, instead of asking <code>ncurses</code> to translate them. (If you need this option to get some keys to work properly, it means that the terminfo terminal description that is used does not fully match the actual behavior of your terminal. This can happen when you ssh into a BSD machine, for example.) Using this option disables <code>nano</code>&#8216;s mouse support.</dd>
-<dt><code>-L</code>, <code>--nonewlines</code></dt>
-<dd> Don&#8217;t automatically add a newline when a text does not end with one. (This can cause you to save non-POSIX text files.)</dd>
-<dt><code>-M</code>, <code>--trimblanks</code></dt>
-<dd> Snip trailing whitespace from the wrapped line when automatic hard-wrapping occurs or when text is justified.</dd>
-<dt><code>-N</code>, <code>--noconvert</code></dt>
-<dd> Disable automatic conversion of files from DOS/Mac format.</dd>
-<dt><code>-O</code>, <code>--bookstyle</code></dt>
-<dd> When justifying, treat any line that starts with whitespace as the beginning of a paragraph (unless auto-indenting is on).</dd>
-<dt><code>-P</code>, <code>--positionlog</code></dt>
-<dd> For the 200 most recent files, log the last position of the cursor, and place it at that position again upon reopening such a file.</dd>
-<dt><code>-Q &quot;</code><i>regex</i><code>&quot;</code>, <code>--quotestr=&quot;</code><i>regex</i><code>&quot;</code></dt>
-<dd> Set the regular expression for matching the quoting part of a line. The default value is &quot;<code>^([&nbsp;	]*([!#%:;&gt;|}]|//))+</code>&quot;. (Note that <code>	</code> stands for an actual Tab.) This makes it possible to rejustify blocks of quoted text when composing email, and to rewrap blocks of line comments when writing source code.</dd>
-<dt><code>-R</code>, <code>--restricted</code></dt>
-<dd> Restricted mode: don&#8217;t read or write to any file not specified on the command line. This means: don&#8217;t read or write history files; don&#8217;t allow suspending; don&#8217;t allow spell checking; don&#8217;t allow a file to be appended to, prepended to, or saved under a different name if it already has one; and don&#8217;t make backup files. Restricted mode can also be activated by invoking <code>nano</code> with any name beginning with &#8216;r&#8217; (e.g. &quot;rnano&quot;).</dd>
-<dt><code>-S</code>, <code>--softwrap</code></dt>
-<dd> Display over multiple screen rows lines that exceed the screen&#8217;s width. (You can make this soft-wrapping occur at whitespace instead of rudely at the screen&#8217;s edge, by using also <code>--atblanks</code>.) (The old short option, <code>-$</code>, is deprecated.)</dd>
-<dt><code>-T&nbsp;</code><i>number</i>, <code>--tabsize=</code><i>number</i></dt>
-<dd> Set the size (width) of a tab to <i>number</i> columns. The value of <i>number</i> must be greater than 0. The default value is <code>8</code>.</dd>
-<dt><code>-U</code>, <code>--quickblank</code></dt>
-<dd> Make status-bar messages disappear after 1 keystroke instead of after 20. Note that option <code>-c</code> (<code>--constantshow</code>) overrides this. When option <code>--minibar</code> or <code>--zero</code> is in effect, <code>--quickblank</code> makes a message disappear after 0.8 seconds instead of after the default 1.5 seconds.</dd>
-<dt><code>-V</code>, <code>--version</code></dt>
-<dd> Show the current version number and exit.</dd>
-<dt><code>-W</code>, <code>--wordbounds</code></dt>
-<dd> Detect word boundaries differently by treating punctuation characters as part of a word.</dd>
-<dt><code>-X &quot;</code><i>characters</i><code>&quot;</code>, <code>--wordchars=&quot;</code><i>characters</i><code>&quot;</code></dt>
-<dd> Specify which other characters (besides the normal alphanumeric ones) should be considered as part of a word. When using this option, you probably want to omit <code>-W</code> (<code>--wordbounds</code>).</dd>
-<dt><code>-Y&nbsp;</code><i>name</i>, <code>--syntax=</code><i>name</i></dt>
-<dd> Specify the name of the syntax highlighting to use from among the ones defined in the <i>nanorc</i> files.</dd>
-<dt><code>-Z</code>, <code>--zap</code></dt>
-<dd> Let an unmodified Backspace or Delete erase the marked region (instead of a single character, and without affecting the cutbuffer).</dd>
-<dt><code>-a</code>, <code>--atblanks</code></dt>
-<dd> When doing soft line wrapping, wrap lines at whitespace instead of always at the edge of the screen.</dd>
-<dt><code>-b</code>, <code>--breaklonglines</code></dt>
-<dd> Automatically hard-wrap the current line when it becomes overlong. (This option is the opposite of <code>-w</code> (<code>--nowrap</code>) &#8212; the last one given takes effect.)</dd>
-<dt><code>-c</code>, <code>--constantshow</code></dt>
-<dd> Constantly show the cursor position on the status bar. Note that this overrides option <code>-U</code> (<code>--quickblank</code>).</dd>
-<dt><code>-d</code>, <code>--rebinddelete</code></dt>
-<dd> Interpret the Delete and Backspace keys differently so that both Backspace and Delete work properly. You should only use this option when on your system either Backspace acts like Delete or Delete acts like Backspace.</dd>
-<dt><code>-e</code>, <code>--emptyline</code></dt>
-<dd> Do not use the line below the title bar, leaving it entirely blank.</dd>
-<dt><code>-f&nbsp;</code><i>file</i>, <code>--rcfile=</code><i>file</i></dt>
-<dd> Read only this <i>file</i> for setting nano&#8217;s options, instead of reading both the system-wide and the user&#8217;s nanorc files.</dd>
-<dt><code>-g</code>, <code>--showcursor</code></dt>
-<dd> Make the cursor visible in the file browser (putting it on the highlighted item) and in the help viewer. Useful for braille users and people with poor vision.</dd>
-<dt><code>-h</code>, <code>--help</code></dt>
-<dd> Show a summary of the available command-line options and exit.</dd>
-<dt><code>-i</code>, <code>--autoindent</code></dt>
-<dd> Automatically indent a newly created line to the same number of tabs and/or spaces as the previous line (or as the next line if the previous line is the beginning of a paragraph).</dd>
-<dt><code>-j</code>, <code>--jumpyscrolling</code></dt>
-<dd> Scroll the buffer contents per half-screen instead of per line.</dd>
-<dt><code>-k</code>, <code>--cutfromcursor</code></dt>
-<dd> Make the &#8216;Cut Text&#8217; command (normally <code>^K</code>) cut from the current cursor position to the end of the line, instead of cutting the entire line.</dd>
-<dt><code>-l</code>, <code>--linenumbers</code></dt>
-<dd> Display line numbers to the left of the text area. (Any line with an anchor additionally gets a mark in the margin.)</dd>
-<dt><code>-m</code>, <code>--mouse</code></dt>
-<dd> Enable mouse support, if available for your system. When enabled, mouse clicks can be used to place the cursor, set the mark (with a double click), and execute shortcuts. The mouse will work in the X Window System, and on the console when gpm is running. Text can still be selected through dragging by holding down the Shift key.</dd>
-<dt><code>-n</code>, <code>--noread</code></dt>
-<dd> Treat any name given on the command line as a new file. This allows <code>nano</code> to write to named pipes: it will start with a blank buffer, and will write to the pipe when the user saves the &quot;file&quot;. This way <code>nano</code> can be used as an editor in combination with for instance <code>gpg</code> without having to write sensitive data to disk first.</dd>
-<dt><code>-o&nbsp;</code><i>directory</i>, <code>--operatingdir=</code><i>directory</i></dt>
-<dd> Set the operating directory. This makes <code>nano</code> set up something similar to a chroot.</dd>
-<dt><code>-p</code>, <code>--preserve</code></dt>
-<dd> Preserve the XON and XOFF sequences (<code>^Q</code> and <code>^S</code>) so they will be caught by the terminal.</dd>
-<dt><code>-q</code>, <code>--indicator</code></dt>
-<dd> Display a &quot;scrollbar&quot; on the righthand side of the edit window. It shows the position of the viewport in the buffer and how much of the buffer is covered by the viewport.</dd>
-<dt><code>-r&nbsp;</code><i>number</i>, <code>--fill=</code><i>number</i></dt>
-<dd> Set the target width for justifying and automatic hard-wrapping at this <i>number</i> of columns. If the value is 0 or less, wrapping will occur at the width of the screen minus <i>number</i> columns, allowing the wrap point to vary along with the width of the screen if the screen is resized. The default value is <code>-8</code>.</dd>
-<dt><code>-s </code><i>program</i> [<i>argument </i>&#8230;], <code>--speller=</code><i>program</i> [<i>argument </i>&#8230;]</dt>
-<dd> Use this command to perform spell checking and correcting, instead of using the built-in corrector that calls <code><a href="/docs/linux/man/1-hunspell/">hunspell</a></code>(1) or <code>spell</code>(1).</dd>
-<dt><code>-t</code>, <code>--saveonexit</code></dt>
-<dd> Save a changed buffer without prompting (when exiting with <code>^X</code>). (The old form of the long option, <code>--tempfile</code>, is deprecated.)</dd>
-<dt><code>-u</code>, <code>--unix</code></dt>
-<dd> Save a file by default in Unix format. This overrides nano&#8217;s default behavior of saving a file in the format that it had. (This option has no effect when you also use <code>--noconvert</code>.)</dd>
-<dt><code>-v</code>, <code>--view</code></dt>
-<dd> Just view the file and disallow editing: read-only mode. This mode allows the user to open also other files for viewing, unless <code>--restricted</code> is given too.</dd>
-<dt><code>-w</code>, <code>--nowrap</code></dt>
-<dd> Do not automatically hard-wrap the current line when it becomes overlong. This is the default. (This option is the opposite of <code>-b</code> (<code>--breaklonglines</code>) &#8212; the last one given takes effect.)</dd>
-<dt><code>-x</code>, <code>--nohelp</code></dt>
-<dd> Don&#8217;t show the two help lines at the bottom of the screen.</dd>
-<dt><code>-y</code>, <code>--afterends</code></dt>
-<dd> Make Ctrl+Right and Ctrl+Delete stop at word ends instead of beginnings.</dd>
-<dt><code>-z</code>, <code>--suspendable</code></dt>
-<dd> Obsolete option; ignored. Suspension is enabled by default, reachable via <code>^T^Z</code>. (If you want a plain <code>^Z</code> to suspend nano, add <code>bind ^Z suspend main</code> to your nanorc.)</dd>
-<dt><code>-%</code>, <code>--stateflags</code></dt>
-<dd> Use the top-right corner of the screen for showing some state flags: <code>I</code> when auto-indenting, <code>M</code> when the mark is on, <code>L</code> when hard-wrapping (breaking long lines), <code>R</code> when recording a macro, and <code>S</code> when soft-wrapping. When the buffer is modified, a star (<code>*</code>) is shown after the filename in the center of the title bar.</dd>
-<dt><code>-_</code>, <code>--minibar</code></dt>
-<dd> Suppress the title bar and instead show information about the current buffer at the bottom of the screen, in the space for the status bar. In this &quot;minibar&quot; the filename is shown on the left, followed by an asterisk if the buffer has been modified. On the right are displayed the current line and column number, the code of the character under the cursor (in Unicode format: U+xxxx), the same flags as are shown by <code>--stateflags</code>, and a percentage that expresses how far the cursor is into the file (linewise). When a file is loaded or saved, and also when switching between buffers, the number of lines in the buffer is displayed after the filename. This number is cleared upon the next keystroke, or replaced with an [i/n] counter when multiple buffers are open. The line plus column numbers and the character code are displayed only when <code>--constantshow</code> is used, and can be toggled on and off with <code>M-C</code>. The state flags are displayed only when <code>--stateflags</code> is used.</dd>
-<dt><code>-0</code>, <code>--zero</code></dt>
-<dd> Hide all elements of the interface (title bar, status bar, and help lines) and use all rows of the terminal for showing the contents of the buffer. The status bar appears only when there is a significant message, and disappears after 1.5 seconds or upon the next keystroke. With <code>M-Z</code> the title bar plus status bar can be toggled. With <code>M-X</code> the help lines.</dd>
-<dt><code>-!</code>, <code>--magic</code></dt>
-<dd> When neither the file&#8217;s name nor its first line give a clue, try using libmagic to determine the applicable syntax. </dd>
+<p>vim – Vi IMproved, a programmer's text editor</p> <h2>SYNOPSIS</h2>
+<p>vim [options] [file ..] vim [options] - vim [options] -t tag vim [options] -q [errorfile]</p><p>ex view gvim gview evim eview rvim rview rgvim rgview</p><h2>DESCRIPTION</h2>
+<p><b>Vim</b> is a text editor that is upwards compatible to Vi. It can be used to edit all kinds of plain text. It is especially useful for editing programs.</p>
+<p>There are a lot of enhancements above Vi: multi level undo, multi windows and buffers, syntax highlighting, command line editing, filename completion, on-line help, visual selection, etc.. See &quot;:help vi_diff.txt&quot; for a summary of the differences between <b>Vim</b> and Vi.</p>
+<p>While running <b>Vim</b> a lot of help can be obtained from the on-line help system, with the &quot;:help&quot; command. See the ON-LINE HELP section below.</p>
+<p>Most often <b>Vim</b> is started to edit a single file with the command</p>
+<p>	vim file</p>
+<p>More generally <b>Vim</b> is started with:</p>
+<p>	vim [options] [filelist]</p>
+<p>If the filelist is missing, the editor will start with an empty buffer. Otherwise exactly one out of the following four may be used to choose one or more files to be edited.</p>
+<dl> 
+<dt>file ..</dt> 
+<dd>A list of filenames. The first one will be the current file and read into the buffer. The cursor will be positioned on the first line of the buffer. You can get to the other files with the &quot;:next&quot; command. To edit a file that starts with a dash, precede the filelist with &quot;--&quot;.</dd> 
+<dt>-</dt> 
+<dd>The file to edit is read from stdin. Commands are read from stderr, which should be a tty.</dd> 
+<dt>-t {tag}</dt> 
+<dd>The file to edit and the initial cursor position depends on a &quot;tag&quot;, a sort of goto label. {tag} is looked up in the tags file, the associated file becomes the current file and the associated command is executed. Mostly this is used for C programs, in which case {tag} could be a function name. The effect is that the file containing that function becomes the current file and the cursor is positioned on the start of the function. See &quot;:help tag-commands&quot;.</dd> 
+<dt>-q [errorfile]</dt> 
+<dd>Start in quickFix mode. The file [errorfile] is read and the first error is displayed. If [errorfile] is omitted, the filename is obtained from the 'errorfile' option (defaults to &quot;AztecC.Err&quot; for the Amiga, &quot;errors.err&quot; on other systems). Further errors can be jumped to with the &quot;:cn&quot; command. See &quot;:help quickfix&quot;.</dd>
 </dl>
-<h2>TOGGLES</h2>
-<p> Several of the above options can be switched on and off also while <code>nano</code> is running. For example, <code>M-L</code> toggles the hard-wrapping of long lines, <code>M-S</code> toggles soft-wrapping, <code>M-N</code> toggles line numbers, <code>M-M</code> toggles the mouse, <code>M-I</code> auto-indentation, and <code>M-X</code> the help lines. See at the end of the <code>^G</code> help text for a complete list. </p>
-<p> The <code>M-X</code> toggle is special: it works in all menus except the help viewer and the linter. All other toggles work in the main menu only. </p>
-<h2>FILES</h2>
-<p> When <code>--rcfile</code> is given, <code>nano</code> will read just the specified file for setting its options and syntaxes and key bindings. Without that option, <code>nano</code> will read two configuration files: first the system&#8217;s <i>nanorc</i> (if it exists), and then the user&#8217;s <i>nanorc</i> (if it exists), either <i>~/.nanorc</i> or <i>$XDG_CONFIG_HOME/nano/nanorc</i> or <i>~/.config/nano/nanorc</i>, whichever is encountered first. See <code><a href="/docs/linux/man/5-nanorc/">nanorc</a></code>(5) for more information on the possible contents of those files. </p>
-<p> See <i>/usr/share/nano/</i> and <i>/usr/share/nano/extra/</i> for available syntax-coloring definitions. </p>
-<h2>NOTES</h2>
-<p> If no alternative spell checker command is specified on the command line nor in one of the <i>nanorc</i> files, <code>nano</code> will check the <code>SPELL</code> environment variable for one. </p>
-<p> In some cases <code>nano</code> will try to dump the buffer into an emergency file. This will happen mainly if <code>nano</code> receives a SIGHUP or SIGTERM or runs out of memory. It will write the buffer into a file named <i>nano.save</i> if the buffer didn&#8217;t have a name already, or will add a &quot;.save&quot; suffix to the current filename. If an emergency file with that name already exists in the current directory, it will add &quot;.save&quot; plus a number (e.g. &quot;.save.1&quot;) to the current filename in order to make it unique. In multibuffer mode, <code>nano</code> will write all the open buffers to their respective emergency files. </p>
-<h2>BUGS</h2>
-<p> The recording and playback of keyboard macros works correctly only on a terminal emulator, not on a Linux console (VT), because the latter does not by default distinguish modified from unmodified arrow keys. </p>
-<p> Please report any other bugs that you encounter via:<br/>
- <i><a rel="nofollow" href="https://savannah.gnu.org/bugs/?group=nano">https://savannah.gnu.org/bugs/?group=nano</a></i>. </p>
-<p> When nano crashes, it will save any modified buffers to emergency .save files. If you are able to reproduce the crash and you want to get a backtrace, define the environment variable <code>NANO_NOCATCH</code>. </p>
-<h2>HOMEPAGE</h2>
-<p> <i><a rel="nofollow" href="https://nano-editor.org/">https://nano-editor.org/</a></i> </p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/5-nanorc/">nanorc</a></code>(5) </p>
-<p> <i>/usr/share/doc/nano/</i> (or equivalent on your system) </p>
+<p><b>Vim</b> behaves differently, depending on the name of the command (the executable may still be the same file).</p>
+<dl> 
+<dt>vim</dt> 
+<dd>The &quot;normal&quot; way, everything is default.</dd> 
+<dt>ex</dt> 
+<dd>Start in Ex mode. Go to Normal mode with the &quot;:vi&quot; command. Can also be done with the &quot;-e&quot; argument.</dd> 
+<dt>view</dt> 
+<dd>Start in read-only mode. You will be protected from writing the files. Can also be done with the &quot;-R&quot; argument.</dd> 
+<dt>gvim gview</dt> 
+<dd>The GUI version. Starts a new window. Can also be done with the &quot;-g&quot; argument.</dd> 
+<dt>evim eview</dt> 
+<dd>The GUI version in easy mode. Starts a new window. Can also be done with the &quot;-y&quot; argument.</dd> 
+<dt>rvim rview rgvim rgview</dt> 
+<dd>Like the above, but with restrictions. It will not be possible to start shell commands, or suspend <b>Vim.</b> Can also be done with the &quot;-Z&quot; argument.</dd>
+</dl> <h2>OPTIONS</h2>
+<p>The options may be given in any order, before or after filenames. Options without an argument can be combined after a single dash.</p>
+<dl> 
+<dt>+[num]</dt> 
+<dd>For the first file the cursor will be positioned on line &quot;num&quot;. If &quot;num&quot; is missing, the cursor will be positioned on the last line.</dd> 
+<dt>+/{pat}</dt> 
+<dd>For the first file the cursor will be positioned in the line with the first occurrence of {pat}. See &quot;:help search-pattern&quot; for the available search patterns.</dd> 
+<dt>+{command}</dt> 
+ 
+<dt>-c {command}</dt> 
+<dd>{command} will be executed after the first file has been read. {command} is interpreted as an Ex command. If the {command} contains spaces it must be enclosed in double quotes (this depends on the shell that is used). Example: vim &quot;+set si&quot; main.c <br/> Note: You can use up to 10 &quot;+&quot; or &quot;-c&quot; commands.</dd> 
+<dt>-A</dt> 
+<dd>If <b>Vim</b> has been compiled with ARABIC support for editing right-to-left oriented files and Arabic keyboard mapping, this option starts <b>Vim</b> in Arabic mode, i.e. 'arabic' is set. Otherwise an error message is given and <b>Vim</b> aborts.</dd> 
+<dt>-b</dt> 
+<dd>Binary mode. A few options will be set that makes it possible to edit a binary or executable file.</dd> 
+<dt>-C</dt> 
+<dd>Compatible. Set the 'compatible' option. This will make <b>Vim</b> behave mostly like Vi, even though a .vimrc file exists.</dd> 
+<dt>-d</dt> 
+<dd>Start in diff mode. There should between two to eight file name arguments. <b>Vim</b> will open all the files and show differences between them. Works like <a href="/docs/linux/man/1-vimdiff/">vimdiff</a>(1).</dd> 
+<dt>-d {device}, -dev {device}</dt> 
+<dd>Open {device} for use as a terminal. Only on the Amiga. Example: &quot;-d con:20/30/600/150&quot;.</dd> 
+<dt>-D</dt> 
+<dd>Debugging. Go to debugging mode when executing the first command from a script.</dd> 
+<dt>-e</dt> 
+<dd>Start <b>Vim</b> in Ex mode, just like the executable was called &quot;ex&quot;.</dd> 
+<dt>-display {display}</dt> 
+<dd>Run <b>Vim</b> on <i>{display}</i>, connecting to that X server instead of the one in $DISPLAY. The &quot;--display&quot; long form is accepted only by the GTK+ 2 or GTK+ 3 GUI. Both forms require the <b>+xterm_clipboard</b> feature.</dd> 
+<dt>-E</dt> 
+<dd>Start <b>Vim</b> in improved Ex mode, just like the executable was called &quot;exim&quot;.</dd> 
+<dt>-f</dt> 
+<dd>Foreground. For the GUI version, <b>Vim</b> will not fork and detach from the shell it was started in. On the Amiga, <b>Vim</b> is not restarted to open a new window. This option should be used when <b>Vim</b> is executed by a program that will wait for the edit session to finish (e.g. mail). On the Amiga the &quot;:sh&quot; and &quot;:!&quot; commands will not work.</dd> 
+<dt>-F</dt> 
+<dd>If <b>Vim</b> has been compiled with FKMAP support for editing right-to-left oriented files and Farsi keyboard mapping, this option starts <b>Vim</b> in Farsi mode, i.e. 'fkmap' and 'rightleft' are set. Otherwise an error message is given and <b>Vim</b> aborts. <br/> Note: Farsi support has been removed in patch 8.1.0932.</dd> 
+<dt>-g</dt> 
+<dd>If <b>Vim</b> has been compiled with GUI support, this option enables the GUI. If no GUI support was compiled in, an error message is given and <b>Vim</b> aborts.</dd> 
+<dt>-H</dt> 
+<dd>If <b>Vim</b> has been compiled with RIGHTLEFT support for editing right-to-left oriented files and Hebrew keyboard mapping, this option starts <b>Vim</b> in Hebrew mode, i.e. 'hkmap' and 'rightleft' are set. Otherwise an error message is given and <b>Vim</b> aborts.</dd> 
+<dt>-i {viminfo}</dt> 
+<dd>Specifies the filename to use when reading or writing the viminfo file, instead of the default &quot;~/.viminfo&quot;. This can also be used to skip the use of the .viminfo file, by giving the name &quot;NONE&quot;.</dd> 
+<dt>-l</dt> 
+<dd>Lisp mode. Sets the 'lisp' and 'showmatch' options on.</dd> 
+<dt>-L</dt> 
+<dd>Same as -r.</dd> 
+<dt>-m</dt> 
+<dd>Modifying files is disabled. Resets the 'write' option. You can still modify the buffer, but writing a file is not possible.</dd> 
+<dt>-M</dt> 
+<dd>Modifications not allowed. The 'modifiable' and 'write' options will be unset, so that changes are not allowed and files can not be written. Note that these options can be set to enable making modifications.</dd> 
+<dt>-n</dt> 
+<dd>No swap file will be used. Recovery after a crash will be impossible. Handy if you want to edit a file on a very slow medium (e.g. floppy). Can also be done with &quot;:set uc=0&quot;. Can be undone with &quot;:set uc=200&quot;.</dd> 
+<dt>-N</dt> 
+<dd>No-compatible mode. Resets the 'compatible' option. This will make <b>Vim</b> behave a bit better, but less Vi compatible, even though a .vimrc file does not exist.</dd> 
+<dt>-nb</dt> 
+<dd>Become an editor server for NetBeans. See the docs for details.</dd> 
+<dt>-o[N]</dt> 
+<dd>Open N windows stacked. When N is omitted, open one window for each file.</dd> 
+<dt>-O[N]</dt> 
+<dd>Open N windows side by side. When N is omitted, open one window for each file.</dd> 
+<dt>-p[N]</dt> 
+<dd>Open N tab pages. When N is omitted, open one tab page for each file.</dd> 
+<dt>-P {parent-title}</dt> 
+<dd>Win32 GUI only: Specify the title of the parent application. When possible, Vim will run in an MDI window inside the application. {parent-title} must appear in the window title of the parent application. Make sure that it is specific enough. Note that the implementation is still primitive. It won't work with all applications and the menu doesn't work.</dd> 
+<dt>-r</dt> 
+<dd>List swap files, with information about using them for recovery.</dd> 
+<dt>-r {file}</dt> 
+<dd>Recovery mode. The swap file is used to recover a crashed editing session. The swap file is a file with the same filename as the text file with &quot;.swp&quot; appended. See &quot;:help recovery&quot;.</dd> 
+<dt>-R</dt> 
+<dd>Read-only mode. The 'readonly' option will be set. You can still edit the buffer, but will be prevented from accidentally overwriting a file. If you do want to overwrite a file, add an exclamation mark to the Ex command, as in &quot;:w!&quot;. The -R option also implies the -n option (see above). The 'readonly' option can be reset with &quot;:set noro&quot;. See &quot;:help 'readonly'&quot;.</dd> 
+<dt>-s</dt> 
+<dd>Silent mode. Only when started as &quot;Ex&quot; or when the &quot;-e&quot; option was given before the &quot;-s&quot; option.</dd> 
+<dt>-s {scriptin}</dt> 
+<dd>The script file {scriptin} is read. The characters in the file are interpreted as if you had typed them. The same can be done with the command &quot;:source! {scriptin}&quot;. If the end of the file is reached before the editor exits, further characters are read from the keyboard.</dd> 
+<dt>-S {file}</dt> 
+<dd>{file} will be sourced after the first file has been read. This is equivalent to -c &quot;source {file}&quot;. {file} cannot start with '-'. If {file} is omitted &quot;Session.vim&quot; is used (only works when -S is the last argument).</dd> 
+<dt>-T {terminal}</dt> 
+<dd>Tells <b>Vim</b> the name of the terminal you are using. Only required when the automatic way doesn't work. Should be a terminal known to <b>Vim</b> (builtin) or defined in the termcap or terminfo file.</dd> 
+<dt>-u {vimrc}</dt> 
+<dd>Use the commands in the file {vimrc} for initializations. All the other initializations are skipped. Use this to edit a special kind of files. It can also be used to skip all initializations by giving the name &quot;NONE&quot;. See &quot;:help initialization&quot; within vim for more details.</dd> 
+<dt>-U {gvimrc}</dt> 
+<dd>Use the commands in the file {gvimrc} for GUI initializations. All the other GUI initializations are skipped. It can also be used to skip all GUI initializations by giving the name &quot;NONE&quot;. See &quot;:help gui-init&quot; within vim for more details.</dd> 
+<dt>-v</dt> 
+<dd>Start <b>Vim</b> in Vi mode, just like the executable was called &quot;vi&quot;. This only has effect when the executable is called &quot;ex&quot;.</dd> 
+<dt>-V[N]</dt> 
+<dd>Verbose. Give messages about which files are sourced and for reading and writing a viminfo file. The optional number N is the value for 'verbose'. Default is 10.</dd> 
+<dt>-V[N]{filename}</dt> 
+<dd>Like -V and set 'verbosefile' to {filename}. The result is that messages are not displayed but written to the file {filename}. {filename} must not start with a digit.</dd> 
+<dt>-w{number}</dt> 
+<dd>Set the 'window' option to {number}.</dd> 
+<dt>-w {scriptout}</dt> 
+<dd>All the characters that you type are recorded in the file {scriptout}, until you exit <b>Vim.</b> This is useful if you want to create a script file to be used with &quot;vim -s&quot; or &quot;:source!&quot;. If the {scriptout} file exists, characters are appended.</dd> 
+<dt>-W {scriptout}</dt> 
+<dd>Like -w, but an existing file is overwritten.</dd> 
+<dt>-x</dt> 
+<dd>If <b>Vim</b> has been compiled with encryption support, use encryption when writing files. Will prompt for a crypt key.</dd> 
+<dt>-X</dt> 
+<dd>Don't connect to the X server. Shortens startup time in a terminal, but the window title and clipboard will not be used.</dd> 
+<dt>-Y</dt> 
+<dd>Don't connect to the wayland compositor</dd> 
+<dt>-y</dt> 
+<dd>Start <b>Vim</b> in easy mode, just like the executable was called &quot;evim&quot; or &quot;eview&quot;. Makes <b>Vim</b> behave like a click-and-type editor.</dd> 
+<dt>-Z</dt> 
+<dd>Restricted mode. Works like the executable starts with &quot;r&quot;.</dd> 
+<dt>--</dt> 
+<dd>Denotes the end of the options. Arguments after this will be handled as a file name. This can be used to edit a filename that starts with a '-'.</dd> 
+<dt>--clean</dt> 
+<dd>Do not use any personal configuration (vimrc, plugins, etc.). Useful to see if a problem reproduces with a clean Vim setup.</dd> 
+<dt>--cmd {command}</dt> 
+<dd>Like using &quot;-c&quot;, but the command is executed just before processing any vimrc file. You can use up to 10 of these commands, independently from &quot;-c&quot; commands.</dd> 
+<dt>--echo-wid</dt> 
+<dd>GTK GUI only: Echo the Window ID on stdout.</dd> 
+<dt>--gui-dialog-file {name}</dt> 
+<dd>When using the GUI, instead of showing a dialog, write the title and message of the dialog to file {name}. The file is created or appended to. Only useful for testing, to avoid that the test gets stuck on a dialog that can't be seen. Without the GUI the argument is ignored.</dd> 
+<dt>--help, -h, -?</dt> 
+<dd>Give a bit of help about the command line arguments and options. After this <b>Vim</b> exits.</dd> 
+<dt>--literal</dt> 
+<dd>Take file name arguments literally, do not expand wildcards. This has no effect on Unix where the shell expands wildcards.</dd> 
+<dt>--log {filename}</dt> 
+<dd>If <b>Vim</b> has been compiled with eval and channel feature, start logging and write entries to {filename}. This works like calling <i>ch_logfile({filename}, 'ao')</i> very early during startup.</dd> 
+<dt>--nofork</dt> 
+<dd>Foreground. For the GUI version, <b>Vim</b> will not fork and detach from the shell it was started in.</dd> 
+<dt>--noplugin</dt> 
+<dd>Skip loading plugins. Implied by -u NONE.</dd> 
+<dt>--not-a-term</dt> 
+<dd>Tells <b>Vim</b> that the user knows that the input and/or output is not connected to a terminal. This will avoid the warning and the two second delay that would happen.</dd> 
+<dt>--remote</dt> 
+<dd>Connect to a Vim server and make it edit the files given in the rest of the arguments. If no server is found a warning is given and the files are edited in the current Vim.</dd> 
+<dt>--remote-expr {expr}</dt> 
+<dd>Connect to a Vim server, evaluate {expr} in it and print the result on stdout.</dd> 
+<dt>--remote-send {keys}</dt> 
+<dd>Connect to a Vim server and send {keys} to it.</dd> 
+<dt>--remote-silent</dt> 
+<dd>As --remote, but without the warning when no server is found.</dd> 
+<dt>--remote-wait</dt> 
+<dd>As --remote, but Vim does not exit until the files have been edited.</dd> 
+<dt>--remote-wait-silent</dt> 
+<dd>As --remote-wait, but without the warning when no server is found.</dd> 
+<dt>--serverlist</dt> 
+<dd>List the names of all Vim servers that can be found.</dd> 
+<dt>--servername {name}</dt> 
+<dd>Use {name} as the server name. Used for the current Vim, unless used with a --remote argument, then it's the name of the server to connect to. If the socketserver backend is being used, if the name starts with &quot;/&quot;, &quot;./&quot;, or &quot;../&quot;, it is taken as either an absolute, relative or relative path to the socket.</dd> 
+<dt>--clientserver {backend}</dt> 
+<dd>Use {backend} as the backend for clientserver functionality, either &quot;socket&quot;, &quot;x11&quot;, or &quot;mswin&quot; respectively. Only available when compiled with both socketserver and X11 features present, or if compiled with socketserver on MS-Windows. The $VIM_CLIENTSERVER environment variable may also be set which will be interpreted in the same way, but the --clientserver argument will always take priority.</dd> 
+<dt>--socketid {id}</dt> 
+<dd>GTK GUI only: Use the GtkPlug mechanism to run gVim in another window.</dd> 
+<dt>--startuptime {file}</dt> 
+<dd>During startup write timing messages to the file {fname}.</dd> 
+<dt>--ttyfail</dt> 
+<dd>When stdin or stdout is not a terminal (tty) then exit right away.</dd> 
+<dt>--version</dt> 
+<dd>Print version information and exit.</dd> 
+<dt>--windowid {id}</dt> 
+<dd>Win32 GUI only: Make gVim try to use the window {id} as a parent, so that it runs inside that window.</dd>
+</dl> <h2>ON-LINE HELP</h2>
+<p>Type &quot;:help&quot; in <b>Vim</b> to get started. Type &quot;:help subject&quot; to get help on a specific subject. For example: &quot;:help ZZ&quot; to get help for the &quot;ZZ&quot; command. Use &lt;Tab&gt; and CTRL-D to complete subjects (&quot;:help cmdline-completion&quot;). Tags are present to jump from one place to another (sort of hypertext links, see &quot;:help&quot;). All documentation files can be viewed in this way, for example &quot;:help syntax.txt&quot;.</p> <h2>FILES</h2>
+<dl> 
+<dt>/usr/share/vim/vim92/doc/*.txt</dt> 
+<dd>The <b>Vim</b> documentation files. Use &quot;:help doc-file-list&quot; to get the complete list. <br/> <i>vim??</i> is short version number, like vim91 for <b>Vim 9.1</b></dd> 
+<dt>/usr/share/vim/vim92/doc/tags</dt> 
+<dd>The tags file used for finding information in the documentation files.</dd> 
+<dt>/usr/share/vim/vim92/syntax/syntax.vim</dt> 
+<dd>System wide syntax initializations.</dd> 
+<dt>/usr/share/vim/vim92/syntax/*.vim</dt> 
+<dd>Syntax files for various languages.</dd> 
+<dt>/usr/share/vim/vimrc</dt> 
+<dd>System wide <b>Vim</b> initializations.</dd> 
+<dt>~/.vimrc, ~/.vim/vimrc, $XDG_CONFIG_HOME/vim/vimrc</dt> 
+<dd>Your personal <b>Vim</b> initializations (first one found is used).</dd> 
+<dt>/usr/share/vim/gvimrc</dt> 
+<dd>System wide gvim initializations.</dd> 
+<dt>~/.gvimrc, ~/.vim/gvimrc, $XDG_CONFIG_HOME/vim/gvimrc</dt> 
+<dd>Your personal <b>gVim</b> initializations (first one found is used).</dd> 
+<dt>/usr/share/vim/vim92/optwin.vim</dt> 
+<dd>Script used for the &quot;:options&quot; command, a nice way to view and set options.</dd> 
+<dt>/usr/share/vim/vim92/menu.vim</dt> 
+<dd>System wide menu initializations for <b>gVim.</b></dd> 
+<dt>/usr/share/vim/vim92/bugreport.vim</dt> 
+<dd>Script to generate a bug report. See &quot;:help bugs&quot;.</dd> 
+<dt>/usr/share/vim/vim92/filetype.vim</dt> 
+<dd>Script to detect the type of a file by its name. See &quot;:help 'filetype'&quot;.</dd> 
+<dt>/usr/share/vim/vim92/scripts.vim</dt> 
+<dd>Script to detect the type of a file by its contents. See &quot;:help 'filetype'&quot;.</dd> 
+<dt>/usr/share/vim/vim92/print/*.ps</dt> 
+<dd>Files used for PostScript printing.</dd>
+</dl>
+<p>For recent info read the VIM home page: <br/> &lt;URL:http://www.vim.org/&gt;</p> <h2>SEE ALSO</h2>
+<p>vimtutor(1)</p> <h2>AUTHOR</h2>
+<p>Most of <b>Vim</b> was made by Bram Moolenaar, with a lot of help from others. See &quot;:help credits&quot; in <b>Vim.</b> <br/> <b>Vim</b> is based on Stevie, worked on by: Tim Thompson, Tony Andrews and G.R. (Fred) Walter. Although hardly any of the original code remains.</p> <h2>BUGS</h2>
+<p>Probably. See &quot;:help todo&quot; for a list of known problems.</p>
+<p>Note that a number of things that may be regarded as bugs by some, are in fact caused by a too-faithful reproduction of Vi's behaviour. And if you think other things are bugs &quot;because Vi does it differently&quot;, you should take a closer look at the vi_diff.txt file (or type :help vi_diff.txt when in Vim). Also have a look at the 'compatible' and 'cpoptions' options.</p>
