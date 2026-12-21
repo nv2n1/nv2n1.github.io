@@ -4,56 +4,52 @@ name: "stpcpy"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stpcpy/"
-description: "stpcpy – copy a string returning a pointer to its end"
+description: "stpcpy – string return-offset-pointer copy"
 ---
 
-<p>stpcpy &#8211; copy a string returning a pointer to its end</p>
-<h2>Synopsis</h2>
+<p>stpcpy – string return-offset-pointer copy</p> <h2>LIBRARY</h2>
+<p>Standard C library (<i>libc</i>, <i>-lc</i>)</p> <h2>SYNOPSIS</h2>
 <pre><code>#include &lt;string.h&gt;
-char *stpcpy(char *dest, const char *src);</code></pre>
-<p> Feature Test Macro Requirements for glibc (see <code><a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a></code>(7)): <code>stpcpy</code>():</p>
-<dl>
-<dl>
-<dt>Since glibc 2.10:</dt>
-<dd>_POSIX_C_SOURCE&nbsp;&gt;=&nbsp;200809L</dd>
-<dt>Before glibc 2.10:</dt>
-<dd>_GNU_SOURCE</dd></dl>
-</dl>
-<h2>Description</h2>
-<p>The <code>stpcpy</code>() function copies the string pointed to by <i>src</i> (including the terminating null byte (&#8216;\0&#8217;)) to the array pointed to by <i>dest</i>. The strings may not overlap, and the destination string <i>dest</i> must be large enough to receive the copy.  </p>
-<h2>RETURN VALUE</h2>
-<p> <code>stpcpy</code>() returns a pointer to the <code>end</code> of the string <i>dest</i> (that is, the address of the terminating null byte) rather than the beginning.  </p>
-<h2>ATTRIBUTES</h2>
-<p> For an explanation of the terms used in this section, see <code><a href="/docs/linux/man/7-attributes/">attributes</a></code>(7). </p>
-<table BORDER>
-<tr VALIGN=top>
-<td><code>Interface</code></td>
-<td><code>Attribute</code></td>
-<td><code>Value</code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td> <code>stpcpy</code>() </td>
-<td>Thread safety</td>
-<td>MT-Safe
-</td>
-</tr>
-</table>
-<h2>CONFORMING TO</h2>
-<p> This function was added to POSIX.1-2008. Before that, it was not part of the C or POSIX.1 standards, nor customary on UNIX systems. It first appeared at least as early as 1986, in the Lattice C AmigaDOS compiler, then in the GNU fileutils and GNU textutils in 1989, and in the GNU C library by 1992. It is also present on the BSDs.  </p>
-<h2>BUGS</h2>
-<p> This function may overrun the buffer <i>dest</i>.  </p>
-<h2>EXAMPLES</h2>
-<p> For example, this program uses <code>stpcpy</code>() to concatenate <code>foo</code> and <code>bar</code> to produce <code>foobar</code>, which it then prints. </p>
-<p> #define _GNU_SOURCE #include &lt;string.h&gt; #include &lt;stdio.h&gt; </p>
-<p> int main(void) { <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;char buffer[20]; <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;char&nbsp;*to&nbsp;=&nbsp;buffer; </p>
-<p> <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;to&nbsp;=&nbsp;stpcpy(to,&nbsp;&quot;foo&quot;); <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;to&nbsp;=&nbsp;stpcpy(to,&nbsp;&quot;bar&quot;); <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;%s\n&quot;, buffer); }  </p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/3-bcopy/">bcopy</a></code>(3), <code><a href="/docs/linux/man/3-memccpy/">memccpy</a></code>(3), <code><a href="/docs/linux/man/3-memcpy/">memcpy</a></code>(3), <code><a href="/docs/linux/man/3-memmove/">memmove</a></code>(3), <code><a href="/docs/linux/man/3-stpncpy/">stpncpy</a></code>(3), <code><a href="/docs/linux/man/3-strcpy/">strcpy</a></code>(3), <code><a href="/docs/linux/man/3-string/">string</a></code>(3), <code><a href="/docs/linux/man/3-wcpcpy/">wcpcpy</a></code>(3)  </p>
-<h2>COLOPHON</h2>
-<p> This page is part of release 5.10 of the Linux <i>man-pages</i> project. A description of the project, information about reporting bugs, and the latest version of this page, can be found at <a rel="nofollow" href="https://www.kernel.org/doc/man-pages/.">https://www.kernel.org/doc/man-pages/.</a> </p>
+char *stpcpy(char *restrict dst, const char *restrict src);</code></pre><p>Feature Test Macro Requirements for glibc (see <a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a>(7)):</p><p>stpcpy():</p><pre><code>    Since glibc 2.10:
+        _POSIX_C_SOURCE &gt;= 200809L
+    Before glibc 2.10:
+        _GNU_SOURCE</code></pre><h2>DESCRIPTION</h2>
+<p><b>stpcpy</b>() is similar to <b><a href="/docs/linux/man/3-strcpy/">strcpy</a></b>(3), but returns a pointer to the terminating null byte in <i>dst</i>.</p>
+<p>It is equivalent to all of the following expressions:</p>
+
+<pre>memset(mempcpy(dst, src, strlen(src)), '\0', 1);
+strcpy(mempcpy(dst, src, strlen(src)), &quot;&quot;);
+strcpy(dst, src) + strlen(src)
+</pre><h2>RETURN VALUE</h2>
+<p>This function returns a pointer to the terminating null byte of the copied string.</p> <h2>ATTRIBUTES</h2>
+<p>For an explanation of the terms used in this section, see <b><a href="/docs/linux/man/7-attributes/">attributes</a></b>(7).</p>
+<table border="1" style="border-style: solid;"> <tr> <td><b>Interface</b></td> <td><b>Attribute</b></td> <td><b>Value</b></td> </tr> <tr> <td>stpcpy ()</td> <td>Thread safety</td> <td>MT-Safe</td> </tr>
+</table> <h2>STANDARDS</h2>
+<p>POSIX.1-2008.</p> <h2>HISTORY</h2>
+<p>POSIX.1-2008.</p> <h2>EXAMPLES</h2>
+<pre>#include &lt;err.h&gt;
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;string.h&gt;
+int
+main(void)
+{
+    char    *p;
+    char    *buf1;
+    size_t  len, size;
+    size = strlen(&quot;Hello &quot;) + strlen(&quot;world&quot;) + strlen(&quot;!&quot;) + 1;
+    buf1 = malloc(sizeof(*buf1) * size);
+    if (buf1 == NULL)
+        err(EXIT_FAILURE, &quot;malloc()&quot;);
+    p = buf1;
+    p = stpcpy(p, &quot;Hello &quot;);
+    p = stpcpy(p, &quot;world&quot;);
+    p = stpcpy(p, &quot;!&quot;);
+    len = p - buf1;
+    printf(&quot;[len = %zu]: &quot;, len);
+    puts(buf1);  // &quot;Hello world!&quot;
+    free(buf1);
+    exit(EXIT_SUCCESS);
+}
+</pre> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/3-strcpy/">strcpy</a></b>(3), <b><a href="/docs/linux/man/3-string/">string</a></b>(3), <b><a href="/docs/linux/man/3-wcpcpy/">wcpcpy</a></b>(3), <b>string_copying</b>(7)</p>
