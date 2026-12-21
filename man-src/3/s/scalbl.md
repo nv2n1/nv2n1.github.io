@@ -4,70 +4,48 @@ name: "scalbl"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-scalbl/"
-description: "scalb, scalbf, scalbl – multiply floating-point number by integral power of radix (OBSOLETE)"
+description: "scalb, scalbf, scalbl – scale by an integer power of radix (OBSOLETE)"
 ---
 
-<p>scalb, scalbf, scalbl &#8211; multiply floating-point number by integral power of radix (OBSOLETE)</p>
-<h2>Synopsis</h2>
+<p>scalb, scalbf, scalbl – scale by an integer power of radix (OBSOLETE)</p> <h2>LIBRARY</h2>
+<p>Math library (<i>libm</i>, <i>-lm</i>)</p> <h2>SYNOPSIS</h2>
 <pre><code>#include &lt;math.h&gt;
-double scalb(double x, double exp);
-float scalbf(float x, float exp);
-long double scalbl(long double x, long double exp);</code></pre>
-<p> Link with <i>-lm</i>. Feature Test Macro Requirements for glibc (see <code><a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a></code>(7)): <code>scalb</code>():</p>
-<dl>
-<dd>_XOPEN_SOURCE&nbsp;&gt;=&nbsp;500<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;||&nbsp;/*&nbsp;Since glibc 2.19:&nbsp;*/&nbsp;_DEFAULT_SOURCE<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;||&nbsp;/*&nbsp;Glibc versions&nbsp;&lt;=&nbsp;2.19:&nbsp;*/&nbsp;_BSD_SOURCE ||&nbsp;_SVID_SOURCE</dd></dl>
-<p> <code>scalbf</code>(), <code>scalbl</code>():</p>
-<dl>
-<dd>_XOPEN_SOURCE&nbsp;&gt;=&nbsp;600<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;||&nbsp;/*&nbsp;Since glibc 2.19:&nbsp;*/&nbsp;_DEFAULT_SOURCE<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;||&nbsp;/*&nbsp;Glibc versions&nbsp;&lt;=&nbsp;2.19:&nbsp;*/&nbsp;_BSD_SOURCE ||&nbsp;_SVID_SOURCE</dd></dl>
-<h2>Description</h2>
-<p>These functions multiply their first argument <i>x</i> by <code>FLT_RADIX</code> (probably 2) to the power of <i>exp</i>, that is: </p>
-<pre> x * FLT_RADIX ** exp</pre>
-<p>The definition of <code>FLT_RADIX</code> can be obtained by including <i>&lt;float.h&gt;</i>.</p>
-<h2>Return Value</h2>
-<p>On success, these functions return <i>x</i> * <code>FLT_RADIX</code> ** <i>exp</i>. </p>
-<p> If <i>x</i> or <i>exp</i> is a NaN, a NaN is returned. </p>
-<p> If <i>x</i> is positive infinity (negative infinity), and <i>exp</i> is not negative infinity, positive infinity (negative infinity) is returned. </p>
-<p> If <i>x</i> is +0 (-0), and <i>exp</i> is not positive infinity, +0 (-0) is returned. </p>
-<p> If <i>x</i> is zero, and <i>exp</i> is positive infinity, a domain error occurs, and a NaN is returned. </p>
-<p> If <i>x</i> is an infinity, and <i>exp</i> is negative infinity, a domain error occurs, and a NaN is returned. </p>
-<p> If the result overflows, a range error occurs, and the functions return <code>HUGE_VAL</code>, <code>HUGE_VALF</code>, or <code>HUGE_VALL</code>, respectively, with a sign the same as <i>x</i>. </p>
-<p> If the result underflows, a range error occurs, and the functions return zero, with a sign the same as <i>x</i>.</p>
-<h2>Errors</h2>
-<p>See <code><a href="/docs/linux/man/7-math_error/">math_error</a></code>(7) for information on how to determine whether an error has occurred when calling these functions. </p>
-<p> The following errors can occur:</p>
-<dl>
-<dt>Domain error: <i>x</i> is 0, and <i>exp</i> is positive infinity, or <i>x</i> is positive infinity and <i>exp</i> is negative infinity and the other argument is not a NaN</dt>
-<dd><i>errno</i> is set to <code>EDOM</code>. An invalid floating-point exception (<code>FE_INVALID</code>) is raised.</dd>
-<dt>Range error, overflow</dt>
-<dd><i>errno</i> is set to <code>ERANGE</code>. An overflow floating-point exception (<code>FE_OVERFLOW</code>) is raised.</dd>
-<dt>Range error, underflow</dt>
-<dd><i>errno</i> is set to <code>ERANGE</code>. An underflow floating-point exception (<code>FE_UNDERFLOW</code>) is raised.</dd></dl>
-<h2>Attributes</h2>
-<p>For an explanation of the terms used in this section, see <code><a href="/docs/linux/man/7-attributes/">attributes</a></code>(7). </p>
-<table BORDER>
-<tr VALIGN=top>
-<td><code>Interface</code></td>
-<td><code>Attribute</code></td>
-<td><code>Value</code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td> <code>scalb</code>(), <code>scalbf</code>(), <code>scalbl</code>() </td>
-<td>Thread safety</td>
-<td>MT-Safe
-</td>
-</tr>
-</table>
-<h2>Conforming To</h2>
-<p><code>scalb</code>() is specified in POSIX.1-2001, but marked obsolescent. POSIX.1-2008 removes the specification of <code>scalb</code>(), recommending the use of <code><a href="/docs/linux/man/3-scalbln/">scalbln</a></code>(3), <code><a href="/docs/linux/man/3-scalblnf/">scalblnf</a></code>(3), or <code><a href="/docs/linux/man/3-scalblnl/">scalblnl</a></code>(3) instead. The <code>scalb</code>() function is from 4.3BSD. </p>
-<p> <code>scalbf</code>() and <code>scalbl</code>() are unstandardized; <code>scalbf</code>() is nevertheless present on several other systems</p>
-<h2>Bugs</h2>
-<p>Before glibc 2.20, these functions did not set <i>errno</i> for domain and range errors.</p>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/3-ldexp/">ldexp</a></code>(3), <code><a href="/docs/linux/man/3-scalbln/">scalbln</a></code>(3)</p>
-<h2>Colophon</h2>
-<p>This page is part of release 5.10 of the Linux <i>man-pages</i> project. A description of the project, information about reporting bugs, and the latest version of this page, can be found at <a rel="nofollow" href="https://www.kernel.org/doc/man-pages/.">https://www.kernel.org/doc/man-pages/.</a> </p>
+[[deprecated]] double scalb(double x, double e);
+[[deprecated]] float scalbf(float x, float e);
+[[deprecated]] long double scalbl(long double x, long double e);</code></pre><p>Feature Test Macro Requirements for glibc (see <a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a>(7)):</p><p>scalb():</p><pre><code>    _XOPEN_SOURCE &gt;= 500
+        || /* Since glibc 2.19: */ _DEFAULT_SOURCE
+        || /* glibc &lt;= 2.19: */ _BSD_SOURCE || _SVID_SOURCE</code></pre><p>scalbf(), scalbl():</p><pre><code>    _XOPEN_SOURCE &gt;= 600
+        || /* Since glibc 2.19: */ _DEFAULT_SOURCE
+        || /* glibc &lt;= 2.19: */ _BSD_SOURCE || _SVID_SOURCE</code></pre><h2>DESCRIPTION</h2>
+<p>These functions multiply their first argument <i>x</i> by <b>FLT_RADIX</b> (probably 2) to the power of <i>e</i>, that is:</p>
+
+<pre>    x * FLT_RADIX ** e</pre>
+<p>The definition of <b>FLT_RADIX</b> can be obtained by including <i>&lt;float.h&gt;</i>.</p> <h2>RETURN VALUE</h2>
+<p>On success, these functions return <i>x</i> * <b>FLT_RADIX</b> ** <i>e</i>.</p>
+<p>If <i>x</i> or <i>e</i> is a NaN, a NaN is returned.</p>
+<p>If <i>x</i> is positive infinity (negative infinity), and <i>e</i> is not negative infinity, positive infinity (negative infinity) is returned.</p>
+<p>If <i>x</i> is +0 (-0), and <i>e</i> is not positive infinity, +0 (-0) is returned.</p>
+<p>If <i>x</i> is zero, and <i>e</i> is positive infinity, a domain error occurs, and a NaN is returned.</p>
+<p>If <i>x</i> is an infinity, and <i>e</i> is negative infinity, a domain error occurs, and a NaN is returned.</p>
+<p>If the result overflows, a range error occurs, and the functions return <b>HUGE_VAL</b>, <b>HUGE_VALF</b>, or <b>HUGE_VALL</b>, respectively, with a sign the same as <i>x</i>.</p>
+<p>If the result underflows, a range error occurs, and the functions return zero, with a sign the same as <i>x</i>.</p> <h2>ERRORS</h2>
+<p>See <b><a href="/docs/linux/man/7-math_error/">math_error</a></b>(7) for information on how to determine whether an error has occurred when calling these functions.</p>
+<p>The following errors can occur:</p>
+<dl> 
+<dt>Domain error: <i>x</i> is 0, and <i>e</i> is positive infinity, or <i>x</i> is positive infinity and <i>e</i> is negative infinity and the other argument is not a NaN</dt> 
+<dd><i>errno</i> is set to <b>EDOM</b>. An invalid floating-point exception (<b>FE_INVALID</b>) is raised.</dd> 
+<dt>Range error, overflow</dt> 
+<dd><i>errno</i> is set to <b>ERANGE</b>. An overflow floating-point exception (<b>FE_OVERFLOW</b>) is raised.</dd> 
+<dt>Range error, underflow</dt> 
+<dd><i>errno</i> is set to <b>ERANGE</b>. An underflow floating-point exception (<b>FE_UNDERFLOW</b>) is raised.</dd>
+</dl> <h2>ATTRIBUTES</h2>
+<p>For an explanation of the terms used in this section, see <b><a href="/docs/linux/man/7-attributes/">attributes</a></b>(7).</p>
+<table border="1" style="border-style: solid;"> <tr> <td><b>Interface</b></td> <td><b>Attribute</b></td> <td><b>Value</b></td> </tr> <tr> <td>scalb (), scalbf (), scalbl ()</td> <td>Thread safety</td> <td>MT-Safe</td> </tr>
+</table> <h2>STANDARDS</h2>
+<p>None.</p> <h2>HISTORY</h2>
+<dl> 
+<dt><b>scalb</b>()</dt> 
+<dd>4.3BSD. Obsolescent in POSIX.1-2001; Removed in POSIX.1-2008, recommending the use of <b><a href="/docs/linux/man/3-scalbln/">scalbln</a></b>(3), <b><a href="/docs/linux/man/3-scalblnf/">scalblnf</a></b>(3), or <b><a href="/docs/linux/man/3-scalblnl/">scalblnl</a></b>(3) instead.</dd>
+</dl> <h2>BUGS</h2>
+<p>Before glibc 2.20, these functions did not set <i>errno</i> for domain and range errors.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/3-ldexp/">ldexp</a></b>(3), <b><a href="/docs/linux/man/3-scalbln/">scalbln</a></b>(3)</p>
