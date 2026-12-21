@@ -5,15 +5,11 @@ name: "shasum"
 section: "1"
 letter: "s"
 url: "/docs/linux/man/1-shasum/"
-description: "shasum - Print or Check SHA Checksums"
+description: "shasum – Print or Check SHA Checksums"
 ---
 
-shasum - Print or Check SHA Checksums 
-
-<h2>SYNOPSIS</h2>
-
- <pre><code>
- Usage: shasum [OPTION]... [FILE]...
+<p>shasum – Print or Check SHA Checksums</p> <h2>SYNOPSIS</h2>
+<pre><code> Usage: shasum [OPTION]... [FILE]...
  Print or check SHA checksums.
  With no FILE, or when FILE is -, read standard input.
    -a, --algorithm   1 (default), 224, 256, 384, 512, 512224, 512256
@@ -45,37 +41,20 @@ shasum - Print or Check SHA Checksums
  and name for each FILE.  The line starts with a `\' character if the
  FILE name contains either newlines or backslashes, which are then
  replaced by the two-character sequences `\n' and `\\' respectively.
- Report shasum bugs to mshelor [at] cpan.org
-</code></pre>
+ Report shasum bugs to mshelor@cpan.org</code></pre><h2>DESCRIPTION</h2>
+<p>Running <i>shasum</i> is often the quickest way to compute SHA message digests. The user simply feeds data to the script through files or standard input, and then collects the results from standard output.</p>
+<p>The following command shows how to compute digests for typical inputs such as the NIST test vector &quot;abc&quot;:</p>
 
-<h2>DESCRIPTION</h2>
-
- Running <i>shasum</i> is often the quickest way to compute SHA message digests. The user simply feeds data to the script through files or standard input, and then collects the results from standard output. 
-
- The following command shows how to compute digests for typical inputs such as the NIST test vector ``abc'': 
-
- <pre>
-        perl -e &quot;print qq(abc)&quot; | shasum
-</pre> 
-
- Or, if you want to use SHA-256 instead of the default SHA-1, simply say: 
-
- <pre>
-        perl -e &quot;print qq(abc)&quot; | shasum -a 256
-</pre> 
-
- Since <i>shasum</i> mimics the behavior of the combined GNU <i>sha1sum</i>, <i>sha224sum</i>, <i>sha256sum</i>, <i>sha384sum</i>, and <i>sha512sum</i> programs, you can install this script as a convenient drop-in replacement. 
-
- Unlike the GNU programs, <i>shasum</i> encompasses the full SHA standard by allowing partial-byte inputs. This is accomplished through the BITS option (<i>-0</i>). The following example computes the SHA-224 digest of the 7-bit message <i>0001100</i>: 
-
- <pre>
-        perl -e &quot;print qq(0001100)&quot; | shasum -0 -a 224
+<pre>        perl -e &quot;print qq(abc)&quot; | shasum
 </pre>
+<p>Or, if you want to use SHA-256 instead of the default SHA-1, simply say:</p>
 
-<h2>AUTHOR</h2>
+<pre>        perl -e &quot;print qq(abc)&quot; | shasum -a 256
+</pre>
+<p>Since <i>shasum</i> mimics the behavior of the combined GNU <i>sha1sum</i>, <i>sha224sum</i>, <i>sha256sum</i>, <i>sha384sum</i>, and <i>sha512sum</i> programs, you can install this script as a convenient drop-in replacement.</p>
+<p>Unlike the GNU programs, <i>shasum</i> encompasses the full SHA standard by allowing partial-byte inputs. This is accomplished through the BITS option (<i>-0</i>). The following example computes the SHA-224 digest of the 7-bit message <i>0001100</i>:</p>
 
- Copyright (C) 2003-2018 Mark Shelor &lt;mshelor [at] cpan.org&gt;.
-
-<h2>SEE ALSO</h2>
-
- <i>shasum</i> is implemented using the Perl module Digest::SHA.
+<pre>        perl -e &quot;print qq(0001100)&quot; | shasum -0 -a 224
+</pre> <h2>AUTHOR</h2>
+<p>Copyright (C) 2003-2023 Mark Shelor &lt;mshelor@cpan.org&gt;.</p> <h2>SEE ALSO</h2>
+<p><i>shasum</i> is implemented using the Perl module Digest::SHA.</p>
