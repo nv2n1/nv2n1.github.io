@@ -5,11 +5,10 @@ name: "rbash"
 section: "1"
 letter: "r"
 url: "/docs/linux/man/1-rbash/"
-description: "rbash – restricted bash, see"
+description: "rbash – restricted bash, see bash(1)"
 ---
 
-<p> rbash &#8211; restricted bash, see <code></p>
-<p> <a href="/docs/linux/man/1-bash/">bash</a></code>(1)</p>
-<h2>RESTRICTED SHELL</h2>
-<h2>SEE ALSO</h2>
-<p> <a href="/docs/linux/man/1-bash/">bash</a>(1) </p>
+<p>rbash – restricted bash, see <b><a href="/docs/linux/man/1-bash/">bash</a></b>(1)</p> <h2>RESTRICTED SHELL</h2>
+<p>See the file man1/bash.1.</p>
+ <h2>SEE ALSO</h2>
+<p>bash(1)</p>

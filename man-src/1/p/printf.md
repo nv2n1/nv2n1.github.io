@@ -8,87 +8,60 @@ url: "/docs/linux/man/1-printf/"
 description: "printf – format and print data"
 ---
 
-<p> printf - format and print data </p>
-<h2>SYNOPSIS</h2>
-<p> <code>printf</code> <i>FORMAT </i>[<i>ARGUMENT</i>]... <br/>
- <code>printf</code> <i>OPTION</i>  </p>
-<h2>DESCRIPTION</h2>
-<p> Print ARGUMENT(s) according to FORMAT, or execute according to OPTION: </p>
-<dl>
-<dt><code>--help</code></dt>
-<dd> <p> display this help and exit </p>
- </dd>
-<dt><code>--version</code></dt>
-<dd> <p> output version information and exit </p>
- </dd></dl>
-<p> FORMAT controls the output as in C printf. Interpreted sequences are: </p>
-<dl>
-<dt>\&quot;</dt>
-<dd> <p> double quote </p>
- </dd>
-<dt>\\</dt>
-<dd> <p> backslash </p>
- </dd>
-<dt>\a</dt>
-<dd> <p> alert (BEL) </p>
- </dd>
-<dt>\b</dt>
-<dd> <p> backspace </p>
- </dd>
-<dt>\c</dt>
-<dd> <p> produce no further output </p>
- </dd>
-<dt>\e</dt>
-<dd> <p> escape </p>
- </dd>
-<dt>\f</dt>
-<dd> <p> form feed </p>
- </dd>
-<dt>\n</dt>
-<dd> <p> new line </p>
- </dd>
-<dt>\r</dt>
-<dd> <p> carriage return </p>
- </dd>
-<dt>\t</dt>
-<dd> <p> horizontal tab </p>
- </dd>
-<dt>\v</dt>
-<dd> <p> vertical tab </p>
- </dd>
-<dt>\NNN</dt>
-<dd> <p> byte with octal value NNN (1 to 3 digits) </p>
- </dd>
-<dt>\xHH</dt>
-<dd> <p> byte with hexadecimal value HH (1 to 2 digits) </p>
- </dd>
-<dt>\uHHHH</dt>
-<dd> <p> Unicode (ISO/IEC 10646) character with hex value HHHH (4 digits) </p>
- </dd>
-<dt>\UHHHHHHHH</dt>
-<dd> <p> Unicode character with hex value HHHHHHHH (8 digits) </p>
- </dd>
-<dt>%%</dt>
-<dd> <p> a single % </p>
- </dd>
-<dt>%b</dt>
-<dd> <p> ARGUMENT as a string with &#8216;\&#8216; escapes interpreted, except that octal escapes are of the form \0 or \0NNN </p>
- </dd>
-<dt>%q</dt>
-<dd> <p> ARGUMENT is printed in a format that can be reused as shell input, escaping non-printable characters with the proposed POSIX $&#8216;&#8216; syntax. </p>
- </dd></dl>
-<p> and all C format specifications ending with one of diouxXfeEgGcs, with ARGUMENTs converted to proper type first. Variable widths are handled. </p>
-<p> NOTE: your shell may have its own version of printf, which usually supersedes the version described here. Please refer to your shell&#8217;s documentation for details about the options it supports.  </p>
-<h2>AUTHOR</h2>
-<p> Written by David MacKenzie.  </p>
-<h2>REPORTING BUGS</h2>
-<p> GNU coreutils online help: &lt;<a rel="nofollow" href="https://www.gnu.org/software/coreutils/">https://www.gnu.org/software/coreutils/</a>&gt; <br/>
- Report any translation bugs to &lt;<a rel="nofollow" href="https://translationproject.org/team/">https://translationproject.org/team/</a>&gt;  </p>
-<h2>COPYRIGHT</h2>
-<p> Copyright &#169; 2020 Free Software Foundation, Inc. License GPLv3+: GNU GPL version 3 or later &lt;<a rel="nofollow" href="https://gnu.org/licenses/gpl.html">https://gnu.org/licenses/gpl.html</a>&gt;. <br/>
- This is free software: you are free to change and redistribute it. There is NO WARRANTY, to the extent permitted by law.  </p>
-<h2>SEE ALSO</h2>
-<p> <a href="/docs/linux/man/3-printf/">printf</a>(3) </p>
-<p> <br/>
- Full documentation &lt;<a rel="nofollow" href="https://www.gnu.org/software/coreutils/printf">https://www.gnu.org/software/coreutils/printf</a>&gt; <br/>
- or available locally via: info &#8216;(coreutils) printf invocation&#8217; </p>
+<p>printf – format and print data</p> <h2>SYNOPSIS</h2>
+<pre><code>printf FORMAT [ARGUMENT]...
+  
+  printf OPTION</code></pre><h2>DESCRIPTION</h2>
+<p>Print ARGUMENT(s) according to FORMAT, or execute according to OPTION:</p>
+<dl> 
+<dt><b>--help</b></dt> 
+<dd>display this help and exit</dd> 
+<dt><b>--version</b></dt> 
+<dd>output version information and exit</dd>
+</dl>
+<p>FORMAT controls the output as in C printf. Interpreted sequences are:</p>
+<dl> 
+<dt>\&quot;</dt> 
+<dd>double quote</dd> 
+<dt>\\</dt> 
+<dd>backslash</dd> 
+<dt>\a</dt> 
+<dd>alert (BEL)</dd> 
+<dt>\b</dt> 
+<dd>backspace</dd> 
+<dt>\c</dt> 
+<dd>produce no further output</dd> 
+<dt>\e</dt> 
+<dd>escape</dd> 
+<dt>\f</dt> 
+<dd>form feed</dd> 
+<dt>\n</dt> 
+<dd>new line</dd> 
+<dt>\r</dt> 
+<dd>carriage return</dd> 
+<dt>\t</dt> 
+<dd>horizontal tab</dd> 
+<dt>\v</dt> 
+<dd>vertical tab</dd> 
+<dt>\NNN</dt> 
+<dd>byte with octal value NNN (1 to 3 digits)</dd> 
+<dt>\xHH</dt> 
+<dd>byte with hexadecimal value HH (1 to 2 digits)</dd> 
+<dt>\uHHHH</dt> 
+<dd>Unicode (ISO/IEC 10646) character with hex value HHHH (4 digits)</dd> 
+<dt>\UHHHHHHHH</dt> 
+<dd>Unicode character with hex value HHHHHHHH (8 digits)</dd> 
+<dt>%%</dt> 
+<dd>a single %</dd> 
+<dt>%b</dt> 
+<dd>ARGUMENT as a string with '\' escapes interpreted, except that octal escapes should have a leading 0 like \0NNN</dd> 
+<dt>%q</dt> 
+<dd>ARGUMENT is printed in a format that can be reused as shell input, escaping non-printable characters with the POSIX $'' syntax</dd>
+</dl>
+<p>and all C format specifications ending with one of diouxXfeEgGcs, with ARGUMENTs converted to proper type first. Variable widths are handled.</p>
+<p>Your shell may have its own version of printf, which usually supersedes the version described here. Please refer to your shell's documentation for details about the options it supports.</p> <h2>AUTHOR</h2>
+<p>Written by David MacKenzie.</p> <h2>REPORTING BUGS</h2>
+<p>Report bugs to: bug-coreutils@gnu.org <br/> GNU coreutils home page: &lt;https://www.gnu.org/software/coreutils/&gt; <br/> General help using GNU software: &lt;https://www.gnu.org/gethelp/&gt; <br/> Report any translation bugs to &lt;https://translationproject.org/team/&gt;</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/3-printf/">printf</a></b>(3)</p>
+<p>Full documentation &lt;https://www.gnu.org/software/coreutils/printf&gt; <br/> or available locally via: info '(coreutils) printf invocation'</p>
+<p>Copyright © 2026 Free Software Foundation, Inc. <br/> License GPLv3+: GNU GPL version 3 or later &lt;https://gnu.org/licenses/gpl.html&gt;. <br/> This is free software: you are free to change and redistribute it. <br/> There is NO WARRANTY, to the extent permitted by law.</p>

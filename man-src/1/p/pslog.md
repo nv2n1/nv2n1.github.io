@@ -8,17 +8,14 @@ url: "/docs/linux/man/1-pslog/"
 description: "pslog – report current logs path of a process"
 ---
 
-<p> pslog &#8211; report current logs path of a process </p>
-<h2>SYNOPSIS</h2>
-<p> <code>pslog</code> <i>pid</i> &#8230;<br/>
- <code>pslog -V</code></p>
-<h2>DESCRIPTION</h2>
-<p> The <code>pslog</code> command reports the current working logs of a process.</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-V</code></dt>
-<dd> Display version information.</dd></dl>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-pgrep/">pgrep</a></code>(1), <code><a href="/docs/linux/man/1-ps/">ps</a></code>(1), <code><a href="/docs/linux/man/1-pwdx/">pwdx</a></code>(1).</p>
-<h2>AUTHOR</h2>
-<p> Vito Mule&#8217; wrote <code>pslog</code> in 2015. Please send bug reports to </p>
+<p>pslog – report current logs path of a process</p> <h2>SYNOPSIS</h2>
+<pre><code>pslog pid ...
+  
+  pslog -V</code></pre><h2>DESCRIPTION</h2>
+<p>The <b>pslog</b> command reports the current working logs of a process.</p> <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-V</b></dt> 
+<dd>Display version information.</dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-pgrep/">pgrep</a></b>(1), <b><a href="/docs/linux/man/1-ps/">ps</a></b>(1), <b><a href="/docs/linux/man/1-pwdx/">pwdx</a></b>(1).</p> <h2>AUTHOR</h2>
+<p>Vito Mule’ <a href="mailto:mulevito@gmail.com">mulevito@gmail.com</a> wrote <b>pslog</b> in 2015. Please send bug reports to <a href="mailto:mulevito@gmail.com">mulevito@gmail.com</a>.</p>
