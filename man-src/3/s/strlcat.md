@@ -4,51 +4,24 @@ name: "strlcat"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-strlcat/"
-description: "strlcpy strlcat – size-bounded string copying and concatenation"
+description: "strlcpy, strlcat – string return-hypothetical-non-truncated-length copy/catenate (with truncation)"
 ---
 
-<p><code>strlcpy</code> <code>strlcat</code> &#8211; size-bounded string copying and concatenation</p>
-<h2>Library</h2>
-<p>Lb libbsd</p>
-<h2>Synopsis</h2>
-<p>In bsd/string.h Ft size_t Fn strlcpy char *dst const char *src size_t size Ft size_t Fn strlcat char *dst const char *src size_t size</p>
-<h2>Description</h2>
-<p>The Fn strlcpy and Fn strlcat functions copy and concatenate strings respectively. They are designed to be safer, more consistent, and less error prone replacements for <a href="/docs/linux/man/3-strncpy/">strncpy</a>(3) and <a href="/docs/linux/man/3-strncat/">strncat</a>(3). Unlike those functions, Fn strlcpy and Fn strlcat take the full size of the buffer (not just the length) and guarantee to NUL-terminate the result (as long as Fa size is larger than 0 or, in the case of Fn strlcat , as long as there is at least one byte free in Fa dst ) . Note that a byte for the NUL should be included in Fa size . Also note that Fn strlcpy and Fn strlcat only operate on true &#8220;C&#8221; strings. This means that for Fn strlcpy Fa src must be NUL-terminated and for Fn strlcat both Fa src and Fa dst must be NUL-terminated. </p>
-<p> The Fn strlcpy function copies up to Fa size &#8211; 1 characters from the NUL-terminated string Fa src to Fa dst , NUL-terminating the result. </p>
-<p> The Fn strlcat function appends the NUL-terminated string Fa src to the end of Fa dst . It will append at most Fa size &#8211; strlen(dst) &#8211; 1 bytes, NUL-terminating the result.</p>
-<h2>Return Values</h2>
-<p>The Fn strlcpy and Fn strlcat functions return the total length of the string they tried to create. For Fn strlcpy that means the length of Fa src . For Fn strlcat that means the initial length of Fa dst plus the length of Fa src . While this may seem somewhat confusing, it was done to make truncation detection simple. </p>
-<p> Note, however, that if Fn strlcat traverses Fa size characters without finding a NUL, the length of the string is considered to be Fa size and the destination string will not be NUL-terminated (since there was no space for the NUL). This keeps Fn strlcat from running off the end of a string. In practice this should not happen (as it means that either Fa size is incorrect or that Fa dst is not a proper &#8220;C&#8221; string). The check exists to prevent potential security problems in incorrect code.</p>
-<h2>Examples</h2>
-<p>The following code fragment illustrates the simple case: </p>
-<blockquote>
-<pre>char *s, *p, buf[BUFSIZ];
-...
-(void)strlcpy(buf, s, sizeof(buf));
-(void)strlcat(buf, p, sizeof(buf));</pre>
-</blockquote>
-<p> To detect truncation, perhaps while building a pathname, something like the following might be used: </p>
-<blockquote>
-<pre>char *dir, *file, pname[MAXPATHLEN];
-...
-if (strlcpy(pname, dir, sizeof(pname)) &gt;= sizeof(pname))
- goto toolong;
-if (strlcat(pname, file, sizeof(pname)) &gt;= sizeof(pname))
- goto toolong;</pre>
-</blockquote>
-<p> Since it is known how many characters were copied the first time, things can be sped up a bit by using a copy instead of an append: </p>
-<blockquote>
-<pre>char *dir, *file, pname[MAXPATHLEN];
-size_t n;
-...
-n = strlcpy(pname, dir, sizeof(pname));
-if (n &gt;= sizeof(pname))
- goto toolong;
-if (strlcpy(pname + n, file, sizeof(pname) - n) &gt;= sizeof(pname) - n)
- goto toolong;</pre>
-</blockquote>
-<p> However, one may question the validity of such optimizations, as they defeat the whole purpose of Fn strlcpy and Fn strlcat . As a matter of fact, the first version of this manual page got it wrong.</p>
-<h2>See Also</h2>
-<p><a href="/docs/linux/man/3-snprintf/">snprintf</a>(3), <a href="/docs/linux/man/3-strncat/">strncat</a>(3), <a href="/docs/linux/man/3-strncpy/">strncpy</a>(3)</p>
-<h2>History</h2>
-<p>The Fn strlcpy and Fn strlcat functions first appeared in Ox 2.4 , and made their appearance in Fx 3.3 .</p>
+<p>strlcpy, strlcat – string return-hypothetical-non-truncated-length copy/catenate (with truncation)</p> <h2>LIBRARY</h2>
+<p>Standard C library (<i>libc</i>, <i>-lc</i>)</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;string.h&gt;
+size_t strlcpy(size_t dsize;
+               char dst[restrict dsize], const char *restrict src,
+               size_t dsize);
+size_t strlcat(size_t dsize;
+               char dst[restrict dsize], const char *restrict src,
+               size_t dsize);</code></pre><h2>DESCRIPTION</h2>
+<p><b>strlcpy</b>() copies the string pointed to by <i>src</i>, into a string at the buffer pointed to by <i>dst</i>.</p>
+<p><b>strlcat</b>() catenates the string pointed to by <i>src</i>, after the string pointed to by <i>dst</i> (overwriting its terminating null byte).</p>
+<p>For both functions, if the string doesn't fit in the buffer, it is truncated.</p> <h2>RETURN VALUE</h2>
+<p>These functions return the total length of the string they tried to create, as if truncation didn't happen.</p> <h2>STANDARDS</h2>
+<p>POSIX.1-2024.</p> <h2>HISTORY</h2>
+<p>OpenBSD 2.4, POSIX.1-2024, glibc 2.38.</p> <h2>BUGS</h2>
+<p>These functions are vulnerable to denial of service (DoS) attacks, since they read the entire source string.</p>
+<p><b><a href="/docs/linux/man/9-strscpy/">strscpy</a></b>(9) is a better function for copying with truncation, as it doesn't have that issue. It's not provided by libc, so users should write their own implementation.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/3-strlcpy/">strlcpy</a></b>(3), <b><a href="/docs/linux/man/3-strcpy/">strcpy</a></b>(3), <b><a href="/docs/linux/man/3-string/">string</a></b>(3)</p>

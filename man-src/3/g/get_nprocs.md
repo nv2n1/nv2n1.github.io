@@ -8,49 +8,36 @@ url: "/docs/linux/man/3-get_nprocs/"
 description: "get_nprocs, get_nprocs_conf – get number of processors"
 ---
 
-<p> get_nprocs, get_nprocs_conf &#8211; get number of processors </p>
-<h2>SYNOPSIS</h2>
-<p> <code>#include &lt;sys/sysinfo.h&gt;</code> </p>
-<p> <code>int get_nprocs(void);</code><br/>
- <code>int get_nprocs_conf(void);</code></p>
-<h2>DESCRIPTION</h2>
-<p> The function <code>get_nprocs_conf</code>() returns the number of processors configured by the operating system. </p>
-<p> The function <code>get_nprocs</code>() returns the number of processors currently available in the system. This may be less than the number returned by <code>get_nprocs_conf</code>() because processors may be offline (e.g., on hotpluggable systems).</p>
-<h2>RETURN VALUE</h2>
-<p> As given in DESCRIPTION.</p>
-<h2>ATTRIBUTES</h2>
-<p> For an explanation of the terms used in this section, see <code><a href="/docs/linux/man/7-attributes/">attributes</a></code>(7). </p>
-<table BORDER>
-<tr VALIGN=top>
-<td><code>Interface</code></td>
-<td><code>Attribute</code></td>
-<td><code>Value</code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td> <code>get_nprocs</code>(),<br/>
- <code>get_nprocs_conf</code>() </td>
-<td>Thread safety</td>
-<td>MT-Safe
-</td>
-</tr>
-</table>
-<h2>CONFORMING TO</h2>
-<p> These functions are GNU extensions.</p>
-<h2>NOTES</h2>
-<p> The current implementation of these functions is rather expensive, since they open and parse files in the <i>/sys</i> filesystem each time they are called. </p>
-<p> The following <code><a href="/docs/linux/man/3-sysconf/">sysconf</a></code>(3) calls make use of the functions documented on this page to return the same information. </p>
-<p> np = sysconf(_SC_NPROCESSORS_CONF); /* processors configured */ np = sysconf(_SC_NPROCESSORS_ONLN); /* processors available */</p>
-<h2>EXAMPLES</h2>
-<p> The following example shows how <code>get_nprocs</code>() and <code>get_nprocs_conf</code>() can be used. </p>
-<p> #include &lt;stdlib.h&gt; #include &lt;stdio.h&gt; #include &lt;sys/sysinfo.h&gt; </p>
-<p> int main(int argc, char *argv[]) {<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;This system has&nbsp;%d processors configured and&nbsp;&quot;<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;%d processors available.
-&quot;,<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;get_nprocs_conf(), get_nprocs());<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_SUCCESS); }</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-nproc/">nproc</a></code>(1)</p>
-<h2>COLOPHON</h2>
-<p> This page is part of release 5.10 of the Linux <i>man-pages</i> project. A description of the project, information about reporting bugs, and the latest version of this page, can be found at <a rel="nofollow" href="https://www.kernel.org/doc/man-pages/.">https://www.kernel.org/doc/man-pages/.</a> </p>
+<p>get_nprocs, get_nprocs_conf – get number of processors</p> <h2>LIBRARY</h2>
+<p>Standard C library (<i>libc</i>, <i>-lc</i>)</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;sys/sysinfo.h&gt;
+int get_nprocs(void);
+int get_nprocs_conf(void);</code></pre><h2>DESCRIPTION</h2>
+<p>The function <b>get_nprocs_conf</b>() returns the number of processors configured by the operating system.</p>
+<p>The function <b>get_nprocs</b>() returns the number of processors currently available in the system. This may be less than the number returned by <b>get_nprocs_conf</b>() because processors may be offline (e.g., on hotpluggable systems).</p> <h2>RETURN VALUE</h2>
+<p>As given in DESCRIPTION.</p> <h2>ATTRIBUTES</h2>
+<p>For an explanation of the terms used in this section, see <b><a href="/docs/linux/man/7-attributes/">attributes</a></b>(7).</p>
+<table border="1" style="border-style: solid;"> <tr> <td><b>Interface</b></td> <td><b>Attribute</b></td> <td><b>Value</b></td> </tr> <tr> <td>get_nprocs (), get_nprocs_conf ()</td> <td>Thread safety</td> <td>MT-Safe</td> </tr>
+</table> <h2>STANDARDS</h2>
+<p>GNU.</p> <h2>NOTES</h2>
+<p>The current implementation of these functions is rather expensive, since they open and parse files in the <i>/sys</i> filesystem each time they are called.</p>
+<p>The following <b><a href="/docs/linux/man/3-sysconf/">sysconf</a></b>(3) calls make use of the functions documented on this page to return the same information.</p>
+
+<pre>np = sysconf(_SC_NPROCESSORS_CONF);     /* processors configured */
+np = sysconf(_SC_NPROCESSORS_ONLN);     /* processors available */
+</pre><h2>EXAMPLES</h2>
+<p>The following example shows how <b>get_nprocs</b>() and <b>get_nprocs_conf</b>() can be used.</p>
+
+<pre>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;sys/sysinfo.h&gt;
+int
+main(void)
+{
+    printf(&quot;This system has %d processors configured and &quot;
+            &quot;%d processors available.\n&quot;,
+            get_nprocs_conf(), get_nprocs());
+    exit(EXIT_SUCCESS);
+}
+</pre> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-nproc/">nproc</a></b>(1)</p>

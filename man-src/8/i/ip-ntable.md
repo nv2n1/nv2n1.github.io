@@ -7,41 +7,30 @@ url: "/docs/linux/man/8-ip-ntable/"
 description: "ip-ntable – neighbour table configuration"
 ---
 
-<p>ip-ntable &#8211; neighbour table configuration</p>
-<h2>Synopsis</h2>
-<pre><code>ip
-[ OPTIONS ]
-ntable
-{ COMMAND |
-    help }
-</code></pre>
-<p> <code>ip ntable change name</code> <i>NAME</i> [ <code>dev</code> <i>DEV</i> ] [ <code>thresh1</code> <i>VAL</i> ] [ <code>thresh2</code> <i>VAL</i> ] [ <code>thresh3</code> <i>VAL</i> ] [ <code>gc_int</code> <i>MSEC</i> ] [ <code>base_reachable</code> <i>MSEC</i> ] [ <code>retrans</code> <i>MSEC</i> ] [ <code>gc_stale</code> <i>MSEC</i> ] [ <code>delay_probe</code> <i>MSEC</i> ] [ <code>queue</code> <i>LEN</i> ] [ <code>app_probs</code> <i>VAL</i> ] [ <code>ucast_probes</code> <i>VAL</i> ] [ <code>mcast_probes</code> <i>VAL</i> ] [ <code>anycast_delay</code> <i>MSEC</i> ] [ <code>proxy_delay</code> <i>MSEC</i> ] [ <code>proxy_queue</code> <i>LEN</i> ] [ <code>locktime</code> <i>MSEC</i> ]<br/>
- <code>ip ntable show</code> [ <code>dev</code> <i>DEV</i> ] [ <code>name</code> <i>NAME</i> ] </p>
-<h2>Description</h2>
+<p>ip-ntable – neighbour table configuration</p> <h2>SYNOPSIS</h2>
+<p>ip [ OPTIONS ] ntable { COMMAND | help }</p><p>ip ntable change name NAME [ dev DEV ] [ thresh1 VAL ] [ thresh2 VAL ] [ thresh3 VAL ] [ gc_int MSEC ] [ base_reachable MSEC ] [ retrans MSEC ] [ gc_stale MSEC ] [ delay_probe MSEC ] [ queue LEN ] [ app_probes VAL ] [ ucast_probes VAL ] [ mcast_probes VAL ] [ mcast_reprobes VAL ] [ anycast_delay MSEC ] [ proxy_delay MSEC ] [ proxy_queue LEN ] [ locktime MSEC ]</p><p>ip ntable show [ dev DEV ] [ name NAME ]</p><h2>DESCRIPTION</h2>
 <p><i>ip ntable</i> controls the parameters for the neighbour tables.</p>
-<h3>ip ntable show &#8211; list the ip neighbour tables</h3>
+ <h3>ip ntable show - list the ip neighbour tables</h3>
 <p>This commands displays neighbour table parameters and statistics.</p>
-<dl>
-<dt><code>dev</code><i> DEV</i></dt>
-<dd>only list the table attached to this device.</dd>
-<dt><code>name</code><i> NAME</i></dt>
-<dd>only lists the table with the given name.</dd></dl>
-<h3>ip ntable change &#8211; modify table parameter</h3>
+
+<dl> 
+<dt><b>dev</b><i> DEV</i></dt> 
+<dd>only list the table attached to this device.  </dd> 
+<dt><b>name</b><i> NAME</i></dt> 
+<dd>only lists the table with the given name.  </dd>
+</dl> <h3>ip ntable change - modify table parameter</h3>
 <p>This command allows modifying table parameters such as timers and queue lengths.</p>
-<dl>
-<dt><code>name</code><i> NAME</i></dt>
-<dd>the name of the table to modify.</dd>
-<dt><code>dev</code><i> DEV</i></dt>
-<dd>the name of the device to modify the table values. </dd>
-<h2>Examples</h2>
+<dl> 
+<dt><b>name</b><i> NAME</i></dt> 
+<dd>the name of the table to modify.  </dd> 
+<dt><b>dev</b><i> DEV</i></dt> 
+<dd>the name of the device to modify the table values.  </dd>
+</dl> <h2>EXAMPLES</h2>
 <p>ip ntable show dev eth0</p>
-<dl>
-<dd>Shows the neighbour table (IPv4 ARP and IPv6 ndisc) parameters on device eth0.</dd></dl>
-<p> ip ntable change name arp_cache queue 8 dev eth0</p>
-<dl>
-<dd>Changes the number of packets queued while address is being resolved from the default value (3) to 8 packets.</dd></dl>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/8-ip/">ip</a></code>(8) </p>
-<h2>Author</h2>
+<p>Shows the neighbour table (IPv4 ARP and IPv6 ndisc) parameters on device eth0.</p>
+<p>ip ntable change name arp_cache queue 8 dev eth0</p>
+<p>Changes the number of packets queued while address is being resolved from the default value (3) to 8 packets.</p>
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/8-ip/">ip</a></b>(8)</p>
+ <h2>AUTHOR</h2>
 <p>Manpage by Stephen Hemminger</p>
-</dl>
