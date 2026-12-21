@@ -8,138 +8,149 @@ url: "/docs/linux/man/2-recvmsg/"
 description: "recv, recvfrom, recvmsg – receive a message from a socket"
 ---
 
-<p> recv, recvfrom, recvmsg &#8211; receive a message from a socket </p>
-<h2>SYNOPSIS</h2>
-<pre><code>
-#include &lt;sys/socket.h&gt;
-#include &lt;sys/types.h&gt;
-ssize_t recv(int sockfd, void *buf, size_t len, int flags);
-ssize_t recvfrom(int sockfd, void *buf, size_t len, int flags,
-                 struct sockaddr *src_addr, socklen_t *addrlen);
-ssize_t recvmsg(int sockfd, struct msghdr *msg, int flags);
-</code></pre>
-<h2>DESCRIPTION</h2>
-<p> The <code>recv</code>(), <code>recvfrom</code>(), and <code>recvmsg</code>() calls are used to receive messages from a socket. They may be used to receive data on both connectionless and connection-oriented sockets. This page first describes common features of all three system calls, and then describes the differences between the calls. </p>
-<p> The only difference between <code>recv</code>() and <code><a href="/docs/linux/man/2-read/">read</a></code>(2) is the presence of <i>flags</i>. With a zero <i>flags</i> argument, <code>recv</code>() is generally equivalent to <code><a href="/docs/linux/man/2-read/">read</a></code>(2) (but see NOTES). Also, the following call </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;recv(sockfd, buf, len, flags); </p>
-<p> is equivalent to </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;recvfrom(sockfd, buf, len, flags, NULL, NULL); </p>
-<p> All three calls return the length of the message on successful completion. If a message is too long to fit in the supplied buffer, excess bytes may be discarded depending on the type of socket the message is received from. </p>
-<p> If no messages are available at the socket, the receive calls wait for a message to arrive, unless the socket is nonblocking (see <code><a href="/docs/linux/man/2-fcntl/">fcntl</a></code>(2)), in which case the value -1 is returned and the external variable <i>errno</i> is set to <code>EAGAIN</code> or <code>EWOULDBLOCK</code>. The receive calls normally return any data available, up to the requested amount, rather than waiting for receipt of the full amount requested. </p>
-<p> An application can use <code><a href="/docs/linux/man/2-select/">select</a></code>(2), <code><a href="/docs/linux/man/2-poll/">poll</a></code>(2), or <code><a href="/docs/linux/man/7-epoll/">epoll</a></code>(7) to determine when more data arrives on a socket.</p>
-<h3>The flags argument</h3>
-<p> The <i>flags</i> argument is formed by ORing one or more of the following values:</p>
-<dl>
-<dt><code>MSG_CMSG_CLOEXEC</code> (<code>recvmsg</code>() only; since Linux 2.6.23)</dt>
-<dd> Set the close-on-exec flag for the file descriptor received via a UNIX domain file descriptor using the <code>SCM_RIGHTS</code> operation (described in <code><a href="/docs/linux/man/7-unix/">unix</a></code>(7)). This flag is useful for the same reasons as the <code>O_CLOEXEC</code> flag of <code><a href="/docs/linux/man/2-open/">open</a></code>(2).</dd>
-<dt><code>MSG_DONTWAIT</code> (since Linux 2.2)</dt>
-<dd> Enables nonblocking operation; if the operation would block, the call fails with the error <code>EAGAIN</code> or <code>EWOULDBLOCK</code>. This provides similar behavior to setting the <code>O_NONBLOCK</code> flag (via the <code><a href="/docs/linux/man/2-fcntl/">fcntl</a></code>(2) <code>F_SETFL</code> operation), but differs in that <code>MSG_DONTWAIT</code> is a per-call option, whereas <code>O_NONBLOCK</code> is a setting on the open file description (see <code><a href="/docs/linux/man/2-open/">open</a></code>(2)), which will affect all threads in the calling process and as well as other processes that hold file descriptors referring to the same open file description.</dd>
-<dt><code>MSG_ERRQUEUE</code> (since Linux 2.2)</dt>
-<dd> This flag specifies that queued errors should be received from the socket error queue. The error is passed in an ancillary message with a type dependent on the protocol (for IPv4 <code>IP_RECVERR</code>). The user should supply a buffer of sufficient size. See <code><a href="/docs/linux/man/3-cmsg/">cmsg</a></code>(3) and <code><a href="/docs/linux/man/7-ip/">ip</a></code>(7) for more information. The payload of the original packet that caused the error is passed as normal data via <i>msg_iovec</i>. The original destination address of the datagram that caused the error is supplied via <i>msg_name</i>.</dd>
-<dd> The error is supplied in a <i>sock_extended_err</i> structure:</dd>
-<dd> #define SO_EE_ORIGIN_NONE 0 #define SO_EE_ORIGIN_LOCAL 1 #define SO_EE_ORIGIN_ICMP 2 #define SO_EE_ORIGIN_ICMP6 3 </dd>
-<p> struct sock_extended_err {<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;uint32_t ee_errno;&nbsp;&nbsp;&nbsp;/*&nbsp;Error number&nbsp;*/<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;uint8_t&nbsp;&nbsp;ee_origin;&nbsp;&nbsp;/*&nbsp;Where the error originated&nbsp;*/<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;uint8_t&nbsp;&nbsp;ee_type;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Type&nbsp;*/<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;uint8_t&nbsp;&nbsp;ee_code;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Code&nbsp;*/<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;uint8_t&nbsp;&nbsp;ee_pad;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Padding&nbsp;*/<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;uint32_t ee_info;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Additional information&nbsp;*/<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;uint32_t ee_data;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Other data&nbsp;*/<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;More data may follow&nbsp;*/ }; </p>
-<p> struct sockaddr *SO_EE_OFFENDER(struct sock_extended_err *);</p>
-<dd> <i>ee_errno</i> contains the <i>errno</i> number of the queued error. <i>ee_origin</i> is the origin code of where the error originated. The other fields are protocol-specific. The macro <code>SOCK_EE_OFFENDER</code> returns a pointer to the address of the network object where the error originated from given a pointer to the ancillary message. If this address is not known, the <i>sa_family</i> member of the <i>sockaddr</i> contains <code>AF_UNSPEC</code> and the other fields of the <i>sockaddr</i> are undefined. The payload of the packet that caused the error is passed as normal data.</dd>
-<dd> For local errors, no address is passed (this can be checked with the <i>cmsg_len</i> member of the <i>cmsghdr</i>). For error receives, the <code>MSG_ERRQUEUE</code> flag is set in the <i>msghdr</i>. After an error has been passed, the pending socket error is regenerated based on the next queued error and will be passed on the next socket operation.</dd>
-<dt><code>MSG_OOB</code></dt>
-<dd> This flag requests receipt of out-of-band data that would not be received in the normal data stream. Some protocols place expedited data at the head of the normal data queue, and thus this flag cannot be used with such protocols.</dd>
-<dt><code>MSG_PEEK</code></dt>
-<dd> This flag causes the receive operation to return data from the beginning of the receive queue without removing that data from the queue. Thus, a subsequent receive call will return the same data.</dd>
-<dt><code>MSG_TRUNC</code> (since Linux 2.2)</dt>
-<dd> For raw (<code>AF_PACKET</code>), Internet datagram (since Linux 2.4.27/2.6.8), netlink (since Linux 2.6.22), and UNIX datagram (since Linux 3.4) sockets: return the real length of the packet or datagram, even when it was longer than the passed buffer.</dd>
-<dd> For use with Internet stream sockets, see <code><a href="/docs/linux/man/7-tcp/">tcp</a></code>(7).</dd>
-<dt><code>MSG_WAITALL</code> (since Linux 2.2)</dt>
-<dd> This flag requests that the operation block until the full request is satisfied. However, the call may still return less data than requested if a signal is caught, an error or disconnect occurs, or the next data to be received is of a different type than that returned. This flag has no effect for datagram sockets.</dd></dl>
-<h3>recvfrom()</h3>
-<p> <code>recvfrom</code>() places the received message into the buffer <i>buf</i>. The caller must specify the size of the buffer in <i>len</i>. </p>
-<p> If <i>src_addr</i> is not NULL, and the underlying protocol provides the source address of the message, that source address is placed in the buffer pointed to by <i>src_addr</i>. In this case, <i>addrlen</i> is a value-result argument. Before the call, it should be initialized to the size of the buffer associated with <i>src_addr</i>. Upon return, <i>addrlen</i> is updated to contain the actual size of the source address. The returned address is truncated if the buffer provided is too small; in this case, <i>addrlen</i> will return a value greater than was supplied to the call. </p>
-<p> If the caller is not interested in the source address, <i>src_addr</i> and <i>addrlen</i> should be specified as NULL.</p>
-<h3>recv()</h3>
-<p> The <code>recv</code>() call is normally used only on a <i>connected</i> socket (see <code><a href="/docs/linux/man/2-connect/">connect</a></code>(2)). It is equivalent to the call: </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;recvfrom(fd, buf, len, flags, NULL, 0);</p>
-<h3>recvmsg()</h3>
-<p> The <code>recvmsg</code>() call uses a <i>msghdr</i> structure to minimize the number of directly supplied arguments. This structure is defined as follows in <i>&lt;sys/socket.h&gt;</i>: </p>
-<p> struct iovec { /* Scatter/gather array items */<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;void&nbsp;&nbsp;*iov_base;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Starting address&nbsp;*/<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;size_t iov_len;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Number of bytes to transfer&nbsp;*/ }; </p>
-<p> struct msghdr {<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;void&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*msg_name;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Optional address&nbsp;*/<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;socklen_t&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;msg_namelen;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Size of address&nbsp;*/<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;struct iovec&nbsp;*msg_iov;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Scatter/gather array&nbsp;*/<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;size_t&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;msg_iovlen;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;#&nbsp;elements in msg_iov&nbsp;*/<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;void&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*msg_control;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Ancillary data, see below&nbsp;*/<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;size_t&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;msg_controllen;&nbsp;/*&nbsp;Ancillary data buffer len&nbsp;*/<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;msg_flags;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Flags on received message&nbsp;*/ }; </p>
-<p> The <i>msg_name</i> field points to a caller-allocated buffer that is used to return the source address if the socket is unconnected. The caller should set <i>msg_namelen</i> to the size of this buffer before this call; upon return from a successful call, <i>msg_namelen</i> will contain the length of the returned address. If the application does not need to know the source address, <i>msg_name</i> can be specified as NULL. </p>
-<p> The fields <i>msg_iov</i> and <i>msg_iovlen</i> describe scatter-gather locations, as discussed in <code><a href="/docs/linux/man/2-readv/">readv</a></code>(2). </p>
-<p> The field <i>msg_control</i>, which has length <i>msg_controllen</i>, points to a buffer for other protocol control-related messages or miscellaneous ancillary data. When <code>recvmsg</code>() is called, <i>msg_controllen</i> should contain the length of the available buffer in <i>msg_control</i>; upon return from a successful call it will contain the length of the control message sequence. </p>
-<p> The messages are of the form: </p>
-<p> struct cmsghdr {<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;size_t cmsg_len;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Data byte count, including header<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(type is socklen_t in POSIX)&nbsp;*/<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;&nbsp;&nbsp;&nbsp;cmsg_level;&nbsp;&nbsp;/*&nbsp;Originating protocol&nbsp;*/<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;&nbsp;&nbsp;&nbsp;cmsg_type;&nbsp;&nbsp;&nbsp;/*&nbsp;Protocol-specific type&nbsp;*/ /* followed by<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;unsigned char cmsg_data[];&nbsp;*/ }; </p>
-<p> Ancillary data should be accessed only by the macros defined in <code><a href="/docs/linux/man/3-cmsg/">cmsg</a></code>(3). </p>
-<p> As an example, Linux uses this ancillary data mechanism to pass extended errors, IP options, or file descriptors over UNIX domain sockets. For further information on the use of ancillary data in various socket domains, see <code><a href="/docs/linux/man/7-unix/">unix</a></code>(7) and <code><a href="/docs/linux/man/7-ip/">ip</a></code>(7). </p>
-<p> The <i>msg_flags</i> field in the <i>msghdr</i> is set on return of <code>recvmsg</code>(). It can contain several flags:</p>
-<dl>
-<dt><code>MSG_EOR</code></dt>
-<dd> indicates end-of-record; the data returned completed a record (generally used with sockets of type <code>SOCK_SEQPACKET</code>).</dd>
-<dt><code>MSG_TRUNC</code></dt>
-<dd> indicates that the trailing portion of a datagram was discarded because the datagram was larger than the buffer supplied.</dd>
-<dt><code>MSG_CTRUNC</code></dt>
-<dd> indicates that some control data was discarded due to lack of space in the buffer for ancillary data.</dd>
-<dt><code>MSG_OOB</code></dt>
-<dd> is returned to indicate that expedited or out-of-band data was received.</dd>
-<dt><code>MSG_ERRQUEUE</code></dt>
-<dd> indicates that no data was received but an extended error from the socket error queue.</dd></dl>
-<h2>RETURN VALUE</h2>
-<p> These calls return the number of bytes received, or -1 if an error occurred. In the event of an error, <i>errno</i> is set to indicate the error. </p>
-<p> When a stream socket peer has performed an orderly shutdown, the return value will be 0 (the traditional &quot;end-of-file&quot; return). </p>
-<p> Datagram sockets in various domains (e.g., the UNIX and Internet domains) permit zero-length datagrams. When such a datagram is received, the return value is 0. </p>
-<p> The value 0 may also be returned if the requested number of bytes to receive from a stream socket was 0.</p>
-<h2>ERRORS</h2>
-<p> These are some standard errors generated by the socket layer. Additional errors may be generated and returned from the underlying protocol modules; see their manual pages.</p>
-<dl>
-<dt><code>EAGAIN</code> or <code>EWOULDBLOCK</code></dt>
-<dd> The socket is marked nonblocking and the receive operation would block, or a receive timeout had been set and the timeout expired before data was received. POSIX.1 allows either error to be returned for this case, and does not require these constants to have the same value, so a portable application should check for both possibilities.</dd>
-<dt><code>EBADF</code></dt>
-<dd> The argument <i>sockfd</i> is an invalid file descriptor.</dd>
-<dt><code>ECONNREFUSED</code></dt>
-<dd> A remote host refused to allow the network connection (typically because it is not running the requested service).</dd>
-<dt><code>EFAULT</code></dt>
-<dd> The receive buffer pointer(s) point outside the process&#8217;s address space.</dd>
-<dt><code>EINTR</code></dt>
-<dd> The receive was interrupted by delivery of a signal before any data was available; see <code><a href="/docs/linux/man/7-signal/">signal</a></code>(7).</dd>
-<dt><code>EINVAL</code></dt>
-<dd> Invalid argument passed.</dd>
-<dt><code>ENOMEM</code></dt>
-<dd> Could not allocate memory for <code>recvmsg</code>().</dd>
-<dt><code>ENOTCONN</code></dt>
-<dd> The socket is associated with a connection-oriented protocol and has not been connected (see <code><a href="/docs/linux/man/2-connect/">connect</a></code>(2) and <code><a href="/docs/linux/man/2-accept/">accept</a></code>(2)).</dd>
-<dt><code>ENOTSOCK</code></dt>
-<dd> The file descriptor <i>sockfd</i> does not refer to a socket.</dd></dl>
-<h2>CONFORMING TO</h2>
-<p> POSIX.1-2001, POSIX.1-2008, 4.4BSD (these interfaces first appeared in 4.2BSD). </p>
-<p> POSIX.1 describes only the <code>MSG_OOB</code>, <code>MSG_PEEK</code>, and <code>MSG_WAITALL</code> flags.</p>
-<h2>NOTES</h2>
-<p> If a zero-length datagram is pending, <code><a href="/docs/linux/man/2-read/">read</a></code>(2) and <code>recv</code>() with a <i>flags</i> argument of zero provide different behavior. In this circumstance, <code><a href="/docs/linux/man/2-read/">read</a></code>(2) has no effect (the datagram remains pending), while <code>recv</code>() consumes the pending datagram. </p>
-<p> The <i>socklen_t</i> type was invented by POSIX. See also <code><a href="/docs/linux/man/2-accept/">accept</a></code>(2). </p>
-<p> According to POSIX.1, the <i>msg_controllen</i> field of the <i>msghdr</i> structure should be typed as <i>socklen_t</i>, and the <i>msg_iovlen</i> field should be typed as <i>int</i>, but glibc currently types both as <i>size_t</i>. </p>
-<p> See <code><a href="/docs/linux/man/2-recvmmsg/">recvmmsg</a></code>(2) for information about a Linux-specific system call that can be used to receive multiple datagrams in a single call.</p>
-<h2>EXAMPLES</h2>
-<p> An example of the use of <code>recvfrom</code>() is shown in <code><a href="/docs/linux/man/3-getaddrinfo/">getaddrinfo</a></code>(3).</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/2-fcntl/">fcntl</a></code>(2), <code><a href="/docs/linux/man/2-getsockopt/">getsockopt</a></code>(2), <code><a href="/docs/linux/man/2-read/">read</a></code>(2), <code><a href="/docs/linux/man/2-recvmmsg/">recvmmsg</a></code>(2), <code><a href="/docs/linux/man/2-select/">select</a></code>(2), <code><a href="/docs/linux/man/2-shutdown/">shutdown</a></code>(2), <code><a href="/docs/linux/man/2-socket/">socket</a></code>(2), <code><a href="/docs/linux/man/3-cmsg/">cmsg</a></code>(3), <code><a href="/docs/linux/man/3-sockatmark/">sockatmark</a></code>(3), <code><a href="/docs/linux/man/7-ip/">ip</a></code>(7), <code><a href="/docs/linux/man/7-ipv6/">ipv6</a></code>(7), <code><a href="/docs/linux/man/7-socket/">socket</a></code>(7), <code><a href="/docs/linux/man/7-tcp/">tcp</a></code>(7), <code><a href="/docs/linux/man/7-udp/">udp</a></code>(7), <code><a href="/docs/linux/man/7-unix/">unix</a></code>(7)</p>
-<h2>COLOPHON</h2>
-<p> This page is part of release 5.10 of the Linux <i>man-pages</i> project. A description of the project, information about reporting bugs, and the latest version of this page, can be found at <a rel="nofollow" href="https://www.kernel.org/doc/man-pages/.">https://www.kernel.org/doc/man-pages/.</a> </p>
+<p>recv, recvfrom, recvmsg – receive a message from a socket</p> <h2>LIBRARY</h2>
+<p>Standard C library (<i>libc</i>, <i>-lc</i>)</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;sys/socket.h&gt;
+ssize_t recv(size_t size;
+                 int sockfd, void buf[size], size_t size,
+                 int flags);
+ssize_t recvfrom(size_t size;
+                 int sockfd, void buf[restrict size], size_t size,
+                 int flags,
+                 struct sockaddr *_Nullable restrict src_addr,
+                 socklen_t *_Nullable restrict addrlen);
+ssize_t recvmsg(int sockfd, struct msghdr *msg, int flags);</code></pre><h2>DESCRIPTION</h2>
+<p>The <b>recv</b>(), <b>recvfrom</b>(), and <b>recvmsg</b>() calls are used to receive messages from a socket. They may be used to receive data on both connectionless and connection-oriented sockets. This page first describes common features of all three system calls, and then describes the differences between the calls.</p>
+<p>The only difference between <b>recv</b>() and <b><a href="/docs/linux/man/2-read/">read</a></b>(2) is the presence of <i>flags</i>. With a zero <i>flags</i> argument, <b>recv</b>() is generally equivalent to <b><a href="/docs/linux/man/2-read/">read</a></b>(2) (but see NOTES). Also, the following call</p>
+
+<pre>recv(sockfd, buf, size, flags);
+</pre><p>is equivalent to</p>
+
+<pre>recvfrom(sockfd, buf, size, flags, NULL, NULL);
+</pre><p>All three calls return the size of the message on successful completion. If a message is too long to fit in the supplied buffer, excess bytes may be discarded depending on the type of socket the message is received from.</p>
+<p>If no messages are available at the socket, the receive calls wait for a message to arrive, unless the socket is nonblocking (see <b><a href="/docs/linux/man/2-fcntl/">fcntl</a></b>(2)), in which case the value -1 is returned and <i>errno</i> is set to <b>EAGAIN</b> or <b>EWOULDBLOCK</b>. The receive calls normally return any data available, up to the requested amount, rather than waiting for receipt of the full amount requested.</p>
+<p>An application can use <b><a href="/docs/linux/man/2-select/">select</a></b>(2), <b><a href="/docs/linux/man/2-poll/">poll</a></b>(2), or <b><a href="/docs/linux/man/7-epoll/">epoll</a></b>(7) to determine when more data arrives on a socket.</p> <h3>The flags argument</h3>
+<p>The <i>flags</i> argument is formed by ORing one or more of the following values:</p>
+<dl> 
+<dt><b>MSG_CMSG_CLOEXEC</b> (<b>recvmsg</b>() only; since Linux 2.6.23)</dt> 
+<dd>Set the close-on-exec flag for the file descriptor received via a UNIX domain file descriptor using the <b>SCM_RIGHTS</b> operation (described in <b><a href="/docs/linux/man/7-unix/">unix</a></b>(7)). This flag is useful for the same reasons as the <b>O_CLOEXEC</b> flag of <b><a href="/docs/linux/man/2-open/">open</a></b>(2).</dd> 
+<dt><b>MSG_DONTWAIT</b> (since Linux 2.2)</dt> 
+<dd>Enables nonblocking operation; if the operation would block, the call fails with <b>EAGAIN</b> or <b>EWOULDBLOCK</b>. This provides similar behavior to setting the <b>O_NONBLOCK</b> flag (via the <b><a href="/docs/linux/man/2-fcntl/">fcntl</a></b>(2) <b>F_SETFL</b> operation), but differs in that <b>MSG_DONTWAIT</b> is a per-call option, whereas <b>O_NONBLOCK</b> is a setting on the open file description (see <b><a href="/docs/linux/man/2-open/">open</a></b>(2)), which will affect all threads in the calling process as well as other processes that hold file descriptors referring to the same open file description.</dd> 
+<dt><b>MSG_ERRQUEUE</b> (since Linux 2.2)</dt> 
+<dd>This flag specifies that queued errors should be received from the socket error queue. The error is passed in an ancillary message with a type dependent on the protocol (for IPv4 <b>IP_RECVERR</b>). The user should supply a buffer of sufficient size. See <b><a href="/docs/linux/man/3-cmsg/">cmsg</a></b>(3) and <b><a href="/docs/linux/man/7-ip/">ip</a></b>(7) for more information. The payload of the original packet that caused the error is passed as normal data via <i>msg_iovec</i>. The original destination address of the datagram that caused the error is supplied via <i>msg_name</i>.</dd>
+<dd>The error is supplied in a <i>sock_extended_err</i> structure:</dd> 
+ 
+<dd><pre>#define SO_EE_ORIGIN_NONE    0
+#define SO_EE_ORIGIN_LOCAL   1
+#define SO_EE_ORIGIN_ICMP    2
+#define SO_EE_ORIGIN_ICMP6   3
+struct sock_extended_err
+{
+    uint32_t ee_errno;   /* Error number */
+    uint8_t  ee_origin;  /* Where the error originated */
+    uint8_t  ee_type;    /* Type */
+    uint8_t  ee_code;    /* Code */
+    uint8_t  ee_pad;     /* Padding */
+    uint32_t ee_info;    /* Additional information */
+    uint32_t ee_data;    /* Other data */
+    /* More data may follow */
+};
+struct sockaddr *SO_EE_OFFENDER(struct sock_extended_err *);
+    </pre> </dd> 
+ 
+<dd><i>ee_errno</i> contains the <i>errno</i> number of the queued error. <i>ee_origin</i> is the origin code of where the error originated. The other fields are protocol-specific. The macro <b>SO_EE_OFFENDER</b> returns a pointer to the address of the network object where the error originated from given a pointer to the ancillary message. If this address is not known, the <i>sa_family</i> member of the <i>sockaddr</i> contains <b>AF_UNSPEC</b> and the other fields of the <i>sockaddr</i> are undefined. The payload of the packet that caused the error is passed as normal data.</dd> 
+ 
+<dd>For local errors, no address is passed (this can be checked with the <i>cmsg_len</i> member of the <i>cmsghdr</i>). For error receives, the <b>MSG_ERRQUEUE</b> flag is set in the <i>msghdr</i>. After an error has been passed, the pending socket error is regenerated based on the next queued error and will be passed on the next socket operation.</dd></dl>
+<dl> 
+<dt><b>MSG_OOB</b></dt> 
+<dd>This flag requests receipt of out-of-band data that would not be received in the normal data stream. Some protocols place expedited data at the head of the normal data queue, and thus this flag cannot be used with such protocols.</dd> 
+<dt><b>MSG_PEEK</b></dt> 
+<dd>This flag causes the receive operation to return data from the beginning of the receive queue without removing that data from the queue. Thus, a subsequent receive call will return the same data.</dd> 
+<dt><b>MSG_TRUNC</b> (since Linux 2.2)</dt> 
+<dd>For raw (<b>AF_PACKET</b>), Internet datagram (since Linux 2.4.27/2.6.8), netlink (since Linux 2.6.22), and UNIX datagram as well as sequenced-packet (since Linux 3.4) sockets: return the real size of the packet or datagram, even when it was longer than the passed buffer.</dd>
+<dd>For use with Internet stream sockets, see <b><a href="/docs/linux/man/7-tcp/">tcp</a></b>(7).</dd></dl>
+<dl> 
+<dt><b>MSG_WAITALL</b> (since Linux 2.2)</dt> 
+<dd>This flag requests that the operation block until the full request is satisfied. However, the call may still return less data than requested if a signal is caught, an error or disconnect occurs, or the next data to be received is of a different type than that returned. This flag has no effect for datagram sockets.</dd>
+</dl> <h3>recvfrom()</h3>
+<p><b>recvfrom</b>() places the received message into the buffer <i>buf</i>. The caller must specify the size of the buffer in <i>size</i>.</p>
+<p>If <i>src_addr</i> is not NULL, and the underlying protocol provides the source address of the message, that source address is placed in the buffer pointed to by <i>src_addr</i>. In this case, <i>addrlen</i> is a value-result argument. Before the call, it should be initialized to the size of the buffer associated with <i>src_addr</i>. Upon return, <i>addrlen</i> is updated to contain the actual size of the source address. The returned address is truncated if the buffer provided is too small; in this case, <i>addrlen</i> will return a value greater than was supplied to the call.</p>
+<p>If the caller is not interested in the source address, <i>src_addr</i> and <i>addrlen</i> should be specified as NULL.</p> <h3>recv()</h3>
+<p>The <b>recv</b>() call is normally used only on a <i>connected</i> socket (see <b><a href="/docs/linux/man/2-connect/">connect</a></b>(2)). It is equivalent to the call:</p>
+
+<pre>recvfrom(fd, buf, size, flags, NULL, NULL);
+</pre><h3>recvmsg()</h3>
+<p>The <b>recvmsg</b>() call uses a <i>msghdr</i> structure to minimize the number of directly supplied arguments. This structure is defined as follows in <i>&lt;sys/socket.h&gt;</i>:</p>
+
+<pre>struct msghdr {
+    void         *msg_name;       /* Optional address */
+    socklen_t     msg_namelen;    /* Size of address */
+    struct iovec *msg_iov;        /* Scatter/gather array */
+    size_t        msg_iovlen;     /* # elements in msg_iov */
+    void         *msg_control;    /* Ancillary data, see below */
+    size_t        msg_controllen; /* Ancillary data buffer size */
+    int           msg_flags;      /* Flags on received message */
+};
+</pre><p>The <i>msg_name</i> field points to a caller-allocated buffer that is used to return the source address if the socket is unconnected. The caller should set <i>msg_namelen</i> to the size of this buffer before this call; upon return from a successful call, <i>msg_namelen</i> will contain the size of the returned address. If the application does not need to know the source address, <i>msg_name</i> can be specified as NULL.</p>
+<p>The fields <i>msg_iov</i> and <i>msg_iovlen</i> describe scatter-gather locations, as discussed in <b><a href="/docs/linux/man/2-readv/">readv</a></b>(2).</p>
+<p>The field <i>msg_control</i>, which has size <i>msg_controllen</i>, points to a buffer for other protocol control-related messages or miscellaneous ancillary data. When <b>recvmsg</b>() is called, <i>msg_controllen</i> should contain the size of the available buffer in <i>msg_control</i>; upon return from a successful call it will contain the size of the control message sequence.</p>
+<p>The messages are of the form:</p>
+
+<pre>struct cmsghdr {
+    size_t cmsg_len;    /* Data byte count, including header
+                           (type is socklen_t in POSIX) */
+    int    cmsg_level;  /* Originating protocol */
+    int    cmsg_type;   /* Protocol-specific type */
+/* followed by
+    unsigned char cmsg_data[]; */
+};
+</pre><p>Ancillary data should be accessed only by the macros defined in <b><a href="/docs/linux/man/3-cmsg/">cmsg</a></b>(3).</p>
+<p>As an example, Linux uses this ancillary data mechanism to pass extended errors, IP options, or file descriptors over UNIX domain sockets. For further information on the use of ancillary data in various socket domains, see <b><a href="/docs/linux/man/7-unix/">unix</a></b>(7) and <b><a href="/docs/linux/man/7-ip/">ip</a></b>(7).</p>
+<p>The <i>msg_flags</i> field in the <i>msghdr</i> is set on return of <b>recvmsg</b>(). It can contain several flags:</p>
+<dl> 
+<dt><b>MSG_EOR</b></dt> 
+<dd>indicates end-of-record; the data returned completed a record (generally, used with sockets of type <b>SOCK_SEQPACKET</b>).</dd> 
+<dt><b>MSG_TRUNC</b></dt> 
+<dd>indicates that the trailing portion of a datagram was discarded because the datagram was larger than the buffer supplied.</dd> 
+<dt><b>MSG_CTRUNC</b></dt> 
+<dd>indicates that some control data was discarded due to lack of space in the buffer for ancillary data.</dd> 
+<dt><b>MSG_OOB</b></dt> 
+<dd>is returned to indicate that expedited or out-of-band data was received.</dd> 
+<dt><b>MSG_ERRQUEUE</b></dt> 
+<dd>indicates that no data was received but an extended error from the socket error queue.</dd> 
+<dt><b>MSG_CMSG_CLOEXEC</b> (since Linux 2.6.23)</dt> 
+<dd>indicates that <b>MSG_CMSG_CLOEXEC</b> was specified in the <i>flags</i> argument of <b>recvmsg</b>().</dd>
+</dl> <h2>RETURN VALUE</h2>
+<p>These calls return the number of bytes received, or -1 if an error occurred. In the event of an error, <i>errno</i> is set to indicate the error.</p>
+<p>When a stream socket peer has performed an orderly shutdown, the return value will be 0 (the traditional &quot;end-of-file&quot; return).</p>
+<p>Datagram sockets in various domains (e.g., the UNIX and Internet domains) permit zero-size datagrams. When such a datagram is received, the return value is 0.</p>
+<p>The value 0 may also be returned if the requested number of bytes to receive from a stream socket was 0.</p> <h2>ERRORS</h2>
+<p>These are some standard errors generated by the socket layer. Additional errors may be generated and returned from the underlying protocol modules; see their manual pages.</p>
+<dl> 
+<dt><b>EAGAIN</b> or <b>EWOULDBLOCK</b></dt> 
+<dd>The socket is marked nonblocking and the receive operation would block, or a receive timeout had been set and the timeout expired before data was received. POSIX.1 allows either error to be returned for this case, and does not require these constants to have the same value, so a portable application should check for both possibilities.</dd> 
+<dt><b>EBADF</b></dt> 
+<dd>The argument <i>sockfd</i> is an invalid file descriptor.</dd> 
+<dt><b>ECONNREFUSED</b></dt> 
+<dd>A remote host refused to allow the network connection (typically because it is not running the requested service).</dd> 
+<dt><b>EFAULT</b></dt> 
+<dd>The receive buffer pointer(s) point outside the process's address space.</dd> 
+<dt><b>EINTR</b></dt> 
+<dd>The receive was interrupted by delivery of a signal before any data was available; see <b><a href="/docs/linux/man/7-signal/">signal</a></b>(7).</dd> 
+<dt><b>EINVAL</b></dt> 
+<dd>Invalid argument passed.</dd> 
+<dt><b>ENOMEM</b></dt> 
+<dd>Could not allocate memory for <b>recvmsg</b>().</dd> 
+<dt><b>ENOTCONN</b></dt> 
+<dd>The socket is associated with a connection-oriented protocol and has not been connected (see <b><a href="/docs/linux/man/2-connect/">connect</a></b>(2) and <b><a href="/docs/linux/man/2-accept/">accept</a></b>(2)).</dd> 
+<dt><b>ENOTSOCK</b></dt> 
+<dd>The file descriptor <i>sockfd</i> does not refer to a socket.</dd>
+</dl> <h2>VERSIONS</h2>
+<p>According to POSIX.1, the <i>msg_controllen</i> field of the <i>msghdr</i> structure should be typed as <i>socklen_t</i>, and the <i>msg_iovlen</i> field should be typed as <i>int</i>, but glibc currently types both as <i>size_t</i>.</p> <h2>STANDARDS</h2>
+<p>POSIX.1-2024.</p> <h2>HISTORY</h2>
+<p>POSIX.1-2001, 4.2BSD.</p>
+<p>POSIX.1 describes only the <b>MSG_OOB</b>, <b>MSG_PEEK</b>, and <b>MSG_WAITALL</b> flags.</p> <h2>NOTES</h2>
+<p>If a zero-size datagram is pending, <b><a href="/docs/linux/man/2-read/">read</a></b>(2) and <b>recv</b>() with a <i>flags</i> argument of zero provide different behavior. In this circumstance, <b><a href="/docs/linux/man/2-read/">read</a></b>(2) has no effect (the datagram remains pending), while <b>recv</b>() consumes the pending datagram.</p>
+<p>See <b><a href="/docs/linux/man/2-recvmmsg/">recvmmsg</a></b>(2) for information about a Linux-specific system call that can be used to receive multiple datagrams in a single call.</p> <h2>EXAMPLES</h2>
+<p>An example of the use of <b>recvfrom</b>() is shown in <b><a href="/docs/linux/man/3-getaddrinfo/">getaddrinfo</a></b>(3).</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/2-fcntl/">fcntl</a></b>(2), <b><a href="/docs/linux/man/2-getsockopt/">getsockopt</a></b>(2), <b><a href="/docs/linux/man/2-read/">read</a></b>(2), <b><a href="/docs/linux/man/2-recvmmsg/">recvmmsg</a></b>(2), <b><a href="/docs/linux/man/2-select/">select</a></b>(2), <b><a href="/docs/linux/man/2-shutdown/">shutdown</a></b>(2), <b><a href="/docs/linux/man/2-socket/">socket</a></b>(2), <b><a href="/docs/linux/man/3-cmsg/">cmsg</a></b>(3), <b><a href="/docs/linux/man/3-sockatmark/">sockatmark</a></b>(3), <b><a href="/docs/linux/man/7-ip/">ip</a></b>(7), <b><a href="/docs/linux/man/7-ipv6/">ipv6</a></b>(7), <b><a href="/docs/linux/man/7-socket/">socket</a></b>(7), <b><a href="/docs/linux/man/7-tcp/">tcp</a></b>(7), <b><a href="/docs/linux/man/7-udp/">udp</a></b>(7), <b><a href="/docs/linux/man/7-unix/">unix</a></b>(7)</p>

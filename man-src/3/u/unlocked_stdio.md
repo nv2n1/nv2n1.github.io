@@ -7,8 +7,8 @@ url: "/docs/linux/man/3-unlocked_stdio/"
 description: "getc_unlocked, getchar_unlocked, putc_unlocked, putchar_unlocked – nonlocking stdio functions"
 ---
 
-<p>getc_unlocked, getchar_unlocked, putc_unlocked, putchar_unlocked &#8211; nonlocking stdio functions</p>
-<h2>Synopsis</h2>
+<p>getc_unlocked, getchar_unlocked, putc_unlocked, putchar_unlocked – nonlocking stdio functions</p> <h2>LIBRARY</h2>
+<p>Standard C library (<i>libc</i>, <i>-lc</i>)</p> <h2>SYNOPSIS</h2>
 <pre><code>#include &lt;stdio.h&gt;
 int getc_unlocked(FILE *stream);
 int getchar_unlocked(void);
@@ -18,15 +18,20 @@ void clearerr_unlocked(FILE *stream);
 int feof_unlocked(FILE *stream);
 int ferror_unlocked(FILE *stream);
 int fileno_unlocked(FILE *stream);
-int fflush_unlocked(FILE *stream);
+int fflush_unlocked(FILE *_Nullable stream);
 int fgetc_unlocked(FILE *stream);
 int fputc_unlocked(int c, FILE *stream);
-size_t fread_unlocked(void *ptr, size_t size, size_t n,
-                      FILE *stream);
-size_t fwrite_unlocked(const void *ptr, size_t size, size_t n,
-                       FILE *stream);
-char *fgets_unlocked(char *s, int n, FILE *stream);
-int fputs_unlocked(const char *s, FILE *stream);
+size_t fread_unlocked(size_t size, size_t n;
+                      void ptr[restrict size * n],
+                      size_t size, size_t n,
+                      FILE *restrict stream);
+size_t fwrite_unlocked(size_t size, size_t n;
+                      const void ptr[restrict size * n],
+                      size_t size, size_t n,
+                      FILE *restrict stream);
+char *fgets_unlocked(int n;
+                      char s[restrict n], int n, FILE *restrict stream);
+int fputs_unlocked(const char *restrict s, FILE *restrict stream);
 #include &lt;wchar.h&gt;
 wint_t getwc_unlocked(FILE *stream);
 wint_t getwchar_unlocked(void);
@@ -34,60 +39,38 @@ wint_t fgetwc_unlocked(FILE *stream);
 wint_t fputwc_unlocked(wchar_t wc, FILE *stream);
 wint_t putwc_unlocked(wchar_t wc, FILE *stream);
 wint_t putwchar_unlocked(wchar_t wc);
-wchar_t *fgetws_unlocked(wchar_t *ws, int n, FILE *stream);
-int fputws_unlocked(const wchar_t *ws, FILE *stream);</code></pre>
-<p> Feature Test Macro Requirements for glibc (see <code><a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a></code>(7)): <code>getc_unlocked</code>(), <code>getchar_unlocked</code>(), <code>putc_unlocked</code>(), <code>putchar_unlocked</code>():</p>
-<dl>
-<dd>/* Since glibc 2.24: */ _POSIX_C_SOURCE&nbsp;&gt;=&nbsp;199309L<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;||&nbsp;/*&nbsp;Glibc versions&nbsp;&lt;=&nbsp;2.23:&nbsp;*/&nbsp;_POSIX_C_SOURCE<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;||&nbsp;/*&nbsp;Glibc versions&nbsp;&lt;=&nbsp;2.19:&nbsp;*/&nbsp;_SVID_SOURCE ||&nbsp;_BSD_SOURCE</dd></dl>
-<p> <code>clearerr_unlocked</code>(), <code>feof_unlocked</code>(), <code>ferror_unlocked</code>(), <code>fileno_unlocked</code>(), <code>fflush_unlocked</code>(), <code>fgetc_unlocked</code>(), <code>fputc_unlocked</code>(), <code>fread_unlocked</code>(), <code>fwrite_unlocked</code>():</p>
-<dl>
-<dd>/* Glibc since 2.19: */ _DEFAULT_SOURCE<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;||&nbsp;/*&nbsp;Glibc versions&nbsp;&lt;=&nbsp;2.19:&nbsp;*/&nbsp;_SVID_SOURCE ||&nbsp;_BSD_SOURCE</dd></dl>
-<p> <code>fgets_unlocked</code>(), <code>fputs_unlocked</code>(), <code>getwc_unlocked</code>(), <code>getwchar_unlocked</code>(), <code>fgetwc_unlocked</code>(), <code>fputwc_unlocked</code>(), <code>putwchar_unlocked</code>(), <code>fgetws_unlocked</code>(), <code>fputws_unlocked</code>():</p>
-<dl>
-<dd>_GNU_SOURCE</dd></dl>
-<h2>Description</h2>
-<p>Each of these functions has the same behavior as its counterpart without the &quot;_unlocked&quot; suffix, except that they do not use locking (they do not set locks themselves, and do not test for the presence of locks set by others) and hence are thread-unsafe. See <code><a href="/docs/linux/man/3-flockfile/">flockfile</a></code>(3).</p>
-<h2>Attributes</h2>
-<p>For an explanation of the terms used in this section, see <code><a href="/docs/linux/man/7-attributes/">attributes</a></code>(7). </p>
-<table BORDER>
-<tr VALIGN=top>
-<td><code>Interface</code></td>
-<td><code>Attribute</code></td>
-<td><code>Value</code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td> <code>getc_unlocked</code>(), <code>putc_unlocked</code>(), <code>clearerr_unlocked</code>(), <code>fflush_unlocked</code>(), <code>fgetc_unlocked</code>(), <code>fputc_unlocked</code>(), <code>fread_unlocked</code>(), <code>fwrite_unlocked</code>(), <code>fgets_unlocked</code>(), <code>fputs_unlocked</code>(), <code>getwc_unlocked</code>(), <code>fgetwc_unlocked</code>(), <code>fputwc_unlocked</code>(), <code>putwc_unlocked</code>(), <code>fgetws_unlocked</code>(), <code>fputws_unlocked</code>() </td>
-<td>Thread safety</td>
-<td>MT-Safe race:stream
-</td>
-</tr>
-<tr VALIGN=top>
-<td> <code>getchar_unlocked</code>(), <code>getwchar_unlocked</code>() </td>
-<td>Thread safety</td>
-<td>MT-Unsafe race:stdin
-</td>
-</tr>
-<tr VALIGN=top>
-<td> <code>putchar_unlocked</code>(), <code>putwchar_unlocked</code>() </td>
-<td>Thread safety</td>
-<td>MT-Unsafe race:stdout
-</td>
-</tr>
-<tr VALIGN=top>
-<td> <code>feof_unlocked</code>(), <code>ferror_unlocked</code>(), <code>fileno_unlocked</code>() </td>
-<td>Thread safety</td>
-<td>MT-Safe
-</td>
-</tr>
-</table>
-<h2>Conforming To</h2>
-<p>The four functions <code>getc_unlocked</code>(), <code>getchar_unlocked</code>(), <code>putc_unlocked</code>(), <code>putchar_unlocked</code>() are in POSIX.1-2001 and POSIX.1-2008. </p>
-<p> The nonstandard <code>*_unlocked</code>() variants occur on a few UNIX systems, and are available in recent glibc. They should probably not be used.</p>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/3-flockfile/">flockfile</a></code>(3), <code><a href="/docs/linux/man/3-stdio/">stdio</a></code>(3)</p>
-<h2>Colophon</h2>
-<p>This page is part of release 5.10 of the Linux <i>man-pages</i> project. A description of the project, information about reporting bugs, and the latest version of this page, can be found at <a rel="nofollow" href="https://www.kernel.org/doc/man-pages/.">https://www.kernel.org/doc/man-pages/.</a> </p>
+wchar_t *fgetws_unlocked(int n;
+                      wchar_t ws[restrict n], int n,
+                      FILE *restrict stream);
+int fputws_unlocked(const wchar_t *restrict ws,
+                      FILE *restrict stream);</code></pre><p>Feature Test Macro Requirements for glibc (see <a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a>(7)):</p><p>getc_unlocked(), getchar_unlocked(), putc_unlocked(), putchar_unlocked():</p><pre><code>    /* glibc &gt;= 2.24: */ _POSIX_C_SOURCE &gt;= 199309L
+        || /* glibc &lt;= 2.23: */ _POSIX_C_SOURCE
+        || /* glibc &lt;= 2.19: */ _SVID_SOURCE || _BSD_SOURCE</code></pre><p>clearerr_unlocked(), feof_unlocked(), ferror_unlocked(), fileno_unlocked(), fflush_unlocked(), fgetc_unlocked(), fputc_unlocked(), fread_unlocked(), fwrite_unlocked():</p><pre><code>    /* glibc &gt;= 2.19: */ _DEFAULT_SOURCE
+        || /* glibc &lt;= 2.19: */ _SVID_SOURCE || _BSD_SOURCE</code></pre><p>fgets_unlocked(), fputs_unlocked(), getwc_unlocked(), getwchar_unlocked(), fgetwc_unlocked(), fputwc_unlocked(), putwchar_unlocked(), fgetws_unlocked(), fputws_unlocked():</p><pre><code>    _GNU_SOURCE</code></pre><h2>DESCRIPTION</h2>
+<p>Each of these functions has the same behavior as its counterpart without the &quot;_unlocked&quot; suffix, except that they do not use locking (they do not set locks themselves, and do not test for the presence of locks set by others) and hence are thread-unsafe. See <b><a href="/docs/linux/man/3-flockfile/">flockfile</a></b>(3).</p> <h2>ATTRIBUTES</h2>
+<p>For an explanation of the terms used in this section, see <b><a href="/docs/linux/man/7-attributes/">attributes</a></b>(7).</p>
+<table border="1" style="border-style: solid;"> <tr> <td><b>Interface</b></td> <td><b>Attribute</b></td> <td><b>Value</b></td> </tr> <tr> <td>getc_unlocked (), putc_unlocked (), clearerr_unlocked (), fflush_unlocked (), fgetc_unlocked (), fputc_unlocked (), fread_unlocked (), fwrite_unlocked (), fgets_unlocked (), fputs_unlocked (), getwc_unlocked (), fgetwc_unlocked (), fputwc_unlocked (), putwc_unlocked (), fgetws_unlocked (), fputws_unlocked ()</td> <td>Thread safety</td> <td>MT-Safe race:stream</td> </tr> <tr> <td>getchar_unlocked (), getwchar_unlocked ()</td> <td>Thread safety</td> <td>MT-Unsafe race:stdin</td> </tr> <tr> <td>putchar_unlocked (), putwchar_unlocked ()</td> <td>Thread safety</td> <td>MT-Unsafe race:stdout</td> </tr> <tr> <td>feof_unlocked (), ferror_unlocked (), fileno_unlocked ()</td> <td>Thread safety</td> <td>MT-Safe</td> </tr>
+</table> <h2>STANDARDS</h2>
+<dl> 
+<dt><b>getc_unlocked</b>()</dt> 
+ 
+<dt><b>getchar_unlocked</b>()</dt> 
+ 
+<dt><b>putc_unlocked</b>()</dt> 
+ 
+<dt><b>putchar_unlocked</b>()</dt> 
+<dd>POSIX.1-2008.</dd> 
+<dt>Others:</dt> 
+<dd>None.</dd>
+</dl> <h2>HISTORY</h2>
+<dl> 
+<dt><b>getc_unlocked</b>()</dt> 
+ 
+<dt><b>getchar_unlocked</b>()</dt> 
+ 
+<dt><b>putc_unlocked</b>()</dt> 
+ 
+<dt><b>putchar_unlocked</b>()</dt> 
+<dd>POSIX.1-2001.</dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/3-flockfile/">flockfile</a></b>(3), <b><a href="/docs/linux/man/3-stdio/">stdio</a></b>(3)</p>
