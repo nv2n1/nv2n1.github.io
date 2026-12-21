@@ -8,194 +8,153 @@ url: "/docs/linux/man/3-gethostbyname/"
 description: "gethostbyname, gethostbyaddr, sethostent, gethostent, endhostent, h_errno, herror, hstrerror, gethostbyaddr_r, gethostbyname2, gethostbyname2_r, gethostbyname_r, gethostent_r – get network host entry"
 ---
 
-<p> gethostbyname, gethostbyaddr, sethostent, gethostent, endhostent, h_errno, herror, hstrerror, gethostbyaddr_r, gethostbyname2, gethostbyname2_r, gethostbyname_r, gethostent_r &#8211; get network host entry </p>
-<h2>SYNOPSIS</h2>
-<pre><code>
-#include &lt;netdb.h&gt;
-extern int h_errno;
-struct hostent *gethostbyname(const char *name);
-#include &lt;sys/socket.h&gt; /* for AF_INET */
-struct hostent *gethostbyaddr(const void *addr,
-                              socklen_t len, int type);
+<p>gethostbyname, gethostbyaddr, sethostent, gethostent, endhostent, h_errno, herror, hstrerror, gethostbyaddr_r, gethostbyname2, gethostbyname2_r, gethostbyname_r, gethostent_r – get network host entry</p> <h2>LIBRARY</h2>
+<p>Standard C library (<i>libc</i>, <i>-lc</i>)</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;netdb.h&gt;
 void sethostent(int stayopen);
 void endhostent(void);
-void herror(const char *s);
-const char *hstrerror(int err);
+[[deprecated]] extern int h_errno;
+[[deprecated]] struct hostent *gethostbyname(const char *name);
+[[deprecated]] struct hostent *gethostbyaddr(socklen_t size;
+                                             const void addr[size],
+                                             socklen_t size, int type);
+[[deprecated]] void herror(const char *s);
+[[deprecated]] const char *hstrerror(int err);
 /* System V/POSIX extension */
 struct hostent *gethostent(void);
 /* GNU extensions */
+[[deprecated]]
 struct hostent *gethostbyname2(const char *name, int af);
-int gethostent_r(
-    struct hostent *ret, char *buf, size_t buflen,
-    struct hostent **result, int *h_errnop);
-int gethostbyaddr_r(const void *addr, socklen_t len, int type,
-                    struct hostent *ret, char *buf, size_t buflen,
-                    struct hostent **result, int *h_errnop);
-int gethostbyname_r(const char *name,
-                    struct hostent *ret, char *buf, size_t buflen,
-                    struct hostent **result, int *h_errnop);
-int gethostbyname2_r(const char *name, int af,
-                     struct hostent *ret, char *buf, size_t buflen,
-                     struct hostent **result, int *h_errnop);
-</code></pre>
-<p> Feature Test Macro Requirements for glibc (see <code><a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a></code>(7)): </p>
-<p> <code>gethostbyname2</code>(), <code>gethostent_r</code>(), <code>gethostbyaddr_r</code>(), <code>gethostbyname_r</code>(), <code>gethostbyname2_r</code>():</p>
-<dl>
-<dl>
-<dt>Since glibc 2.19:</dt>
-<dd> _DEFAULT_SOURCE</dd>
-<dt>Glibc versions up to and including 2.19:</dt>
-<dd> _BSD_SOURCE || _SVID_SOURCE</dd></dl>
-</dl>
-<p> <code>herror</code>(), <code>hstrerror</code>():</p>
-<dl>
-<dl>
-<dt>Since glibc 2.19:</dt>
-<dd> _DEFAULT_SOURCE</dd>
-<dt>Glibc 2.8 to 2.19:</dt>
-<dd> _BSD_SOURCE || _SVID_SOURCE</dd>
-<dt>Before glibc 2.8:</dt>
-<dd> none</dd></dl>
-</dl>
-<p> <code>h_errno</code>:</p>
-<dl>
-<dl>
-<dt>Since glibc 2.19</dt>
-<dd> _DEFAULT_SOURCE || _POSIX_C_SOURCE &lt; 200809L</dd>
-<dt>Glibc 2.12 to 2.19:</dt>
-<dd> _BSD_SOURCE || _SVID_SOURCE || _POSIX_C_SOURCE &lt; 200809L</dd>
-<dt>Before glibc 2.12:</dt>
-<dd> none</dd></dl>
-</dl>
-<h2>DESCRIPTION</h2>
-<p> The <code>gethostbyname*</code>(), <code>gethostbyaddr*</code>(), <code>herror</code>(), and <code>hstrerror</code>() functions are obsolete. Applications should use <code><a href="/docs/linux/man/3-getaddrinfo/">getaddrinfo</a></code>(3), <code><a href="/docs/linux/man/3-getnameinfo/">getnameinfo</a></code>(3), and <code><a href="/docs/linux/man/3-gai_strerror/">gai_strerror</a></code>(3) instead. </p>
-<p> The <code>gethostbyname</code>() function returns a structure of type <i>hostent</i> for the given host <i>name</i>. Here <i>name</i> is either a hostname or an IPv4 address in standard dot notation (as for <code>inet_addr</code>(3)). If <i>name</i> is an IPv4 address, no lookup is performed and <code>gethostbyname</code>() simply copies <i>name</i> into the <i>h_name</i> field and its <i>struct in_addr</i> equivalent into the <i>h_addr_list[0]</i> field of the returned <i>hostent</i> structure. If <i>name</i> doesn&#8217;t end in a dot and the environment variable <code>HOSTALIASES</code> is set, the alias file pointed to by <code>HOSTALIASES</code> will first be searched for <i>name</i> (see <code><a href="/docs/linux/man/7-hostname/">hostname</a></code>(7) for the file format). The current domain and its parents are searched unless <i>name</i> ends in a dot. </p>
-<p> The <code>gethostbyaddr</code>() function returns a structure of type <i>hostent</i> for the given host address <i>addr</i> of length <i>len</i> and address type <i>type</i>. Valid address types are <code>AF_INET</code> and <code>AF_INET6</code>. The host address argument is a pointer to a struct of a type depending on the address type, for example a <i>struct in_addr *</i> (probably obtained via a call to <code>inet_addr</code>(3)) for address type <code>AF_INET</code>. </p>
-<p> The <code>sethostent</code>() function specifies, if <i>stayopen</i> is true (1), that a connected TCP socket should be used for the name server queries and that the connection should remain open during successive queries. Otherwise, name server queries will use UDP datagrams. </p>
-<p> The <code>endhostent</code>() function ends the use of a TCP connection for name server queries. </p>
-<p> The (obsolete) <code>herror</code>() function prints the error message associated with the current value of <i>h_errno</i> on <i>stderr</i>. </p>
-<p> The (obsolete) <code>hstrerror</code>() function takes an error number (typically <i>h_errno</i>) and returns the corresponding message string. </p>
-<p> The domain name queries carried out by <code>gethostbyname</code>() and <code>gethostbyaddr</code>() rely on the Name Service Switch (<code><a href="/docs/linux/man/5-nsswitch-conf/">nsswitch.conf</a></code>(5)) configured sources or a local name server (<code><a href="/docs/linux/man/8-named/">named</a></code>(8)). The default action is to query the Name Service Switch (<code><a href="/docs/linux/man/5-nsswitch-conf/">nsswitch.conf</a></code>(5)) configured sources, failing that, a local name server (<code><a href="/docs/linux/man/8-named/">named</a></code>(8)).</p>
-<h3>Historical</h3>
-<p> The <code><a href="/docs/linux/man/5-nsswitch-conf/">nsswitch.conf</a></code>(5) file is the modern way of controlling the order of host lookups. </p>
-<p> In glibc 2.4 and earlier, the <i>order</i> keyword was used to control the order of host lookups as defined in <i>/etc/host.conf</i> (<code><a href="/docs/linux/man/5-host-conf/">host.conf</a></code>(5)). </p>
-<p> The <i>hostent</i> structure is defined in <i>&lt;netdb.h&gt;</i> as follows: </p>
-<p> struct hostent {<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;char&nbsp;&nbsp;*h_name;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;official name of host&nbsp;*/<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;char&nbsp;**h_aliases;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;alias list&nbsp;*/<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;&nbsp;&nbsp;&nbsp;h_addrtype;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;host address type&nbsp;*/<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;&nbsp;&nbsp;&nbsp;h_length;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;length of address&nbsp;*/<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;char&nbsp;**h_addr_list;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;list of addresses&nbsp;*/ } #define h_addr h_addr_list[0] /* for backward compatibility */ </p>
-<p> The members of the <i>hostent</i> structure are:</p>
-<dl>
-<dt><i>h_name</i></dt>
-<dd> The official name of the host.</dd>
-<dt><i>h_aliases</i></dt>
-<dd> An array of alternative names for the host, terminated by a null pointer.</dd>
-<dt><i>h_addrtype</i></dt>
-<dd> The type of address; always <code>AF_INET</code> or <code>AF_INET6</code> at present.</dd>
-<dt><i>h_length</i></dt>
-<dd> The length of the address in bytes.</dd>
-<dt><i>h_addr_list</i></dt>
-<dd> An array of pointers to network addresses for the host (in network byte order), terminated by a null pointer.</dd>
-<dt><i>h_addr</i></dt>
-<dd> The first address in <i>h_addr_list</i> for backward compatibility.</dd></dl>
-<h2>RETURN VALUE</h2>
-<p> The <code>gethostbyname</code>() and <code>gethostbyaddr</code>() functions return the <i>hostent</i> structure or a null pointer if an error occurs. On error, the <i>h_errno</i> variable holds an error number. When non-NULL, the return value may point at static data, see the notes below.</p>
-<h2>ERRORS</h2>
-<p> The variable <i>h_errno</i> can have the following values:</p>
-<dl>
-<dt><code>HOST_NOT_FOUND</code></dt>
-<dd> The specified host is unknown.</dd>
-<dt><code>NO_DATA</code></dt>
-<dd> The requested name is valid but does not have an IP address. Another type of request to the name server for this domain may return an answer. The constant <code>NO_ADDRESS</code> is a synonym for <code>NO_DATA</code>.</dd>
-<dt><code>NO_RECOVERY</code></dt>
-<dd> A nonrecoverable name server error occurred.</dd>
-<dt><code>TRY_AGAIN</code></dt>
-<dd> A temporary error occurred on an authoritative name server. Try again later.</dd></dl>
-<h2>FILES</h2>
-<dl>
-<dt><i>/etc/host.conf</i></dt>
-<dd> resolver configuration file</dd>
-<dt><i>/etc/hosts</i></dt>
-<dd> host database file</dd>
-<dt><i>/etc/nsswitch.conf</i></dt>
-<dd> name service switch configuration</dd></dl>
-<h2>ATTRIBUTES</h2>
-<p> For an explanation of the terms used in this section, see <code><a href="/docs/linux/man/7-attributes/">attributes</a></code>(7). </p>
-<table BORDER>
-<tr VALIGN=top>
-<td><code>Interface</code></td>
-<td><code>Attribute</code></td>
-<td><code>Value</code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td> <code>gethostbyname</code>() </td>
-<td>Thread safety</td>
-<td> MT-Unsafe race:hostbyname env<br/>
- locale
-</td>
-</tr>
-<tr VALIGN=top>
-<td> <code>gethostbyaddr</code>() </td>
-<td>Thread safety</td>
-<td> MT-Unsafe race:hostbyaddr env<br/>
- locale
-</td>
-</tr>
-<tr VALIGN=top>
-<td> <code>sethostent</code>(),<br/>
- <code>endhostent</code>(),<br/>
- <code>gethostent_r</code>() </td>
-<td>Thread safety</td>
-<td> MT-Unsafe race:hostent env<br/>
- locale
-</td>
-</tr>
-<tr VALIGN=top>
-<td> <code>herror</code>(),<br/>
- <code>hstrerror</code>() </td>
-<td>Thread safety</td>
-<td>MT-Safe
-</td>
-</tr>
-<tr VALIGN=top>
-<td> <code>gethostent</code>() </td>
-<td>Thread safety</td>
-<td> MT-Unsafe race:hostent<br/>
- race:hostentbuf env locale
-</td>
-</tr>
-<tr VALIGN=top>
-<td> <code>gethostbyname2</code>() </td>
-<td>Thread safety</td>
-<td> MT-Unsafe race:hostbyname2<br/>
- env locale
-</td>
-</tr>
-<tr VALIGN=top>
-<td> <code>gethostbyaddr_r</code>(), <code>gethostbyname_r</code>(), <code>gethostbyname2_r</code>() </td>
-<td>Thread safety</td>
-<td>MT-Safe env locale
-</td>
-</tr>
+int gethostent_r(size_t bufsize;
+                 struct hostent *restrict ret,
+                 char buf[restrict bufsize], size_t bufsize,
+                 struct hostent **restrict result,
+                 int *restrict h_errnop);
+[[deprecated]]
+int gethostbyaddr_r(socklen_t size, size_t bufsize;
+                 const void addr[restrict size], socklen_t size,
+                 int type,
+                 struct hostent *restrict ret,
+                 char buf[restrict bufsize], size_t bufsize,
+                 struct hostent **restrict result,
+                 int *restrict h_errnop);
+[[deprecated]]
+int gethostbyname_r(size_t bufsize;
+                 const char *restrict name,
+                 struct hostent *restrict ret,
+                 char buf[restrict bufsize], size_t bufsize,
+                 struct hostent **restrict result,
+                 int *restrict h_errnop);
+[[deprecated]]
+int gethostbyname2_r(size_t bufsize;
+                 const char *restrict name, int af,
+                 struct hostent *restrict ret,
+                 char buf[restrict bufsize], size_t bufsize,
+                 struct hostent **restrict result,
+                 int *restrict h_errnop);</code></pre><p>Feature Test Macro Requirements for glibc (see <a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a>(7)):</p><p>gethostbyname2(), gethostent_r(), gethostbyaddr_r(), gethostbyname_r(), gethostbyname2_r():</p><pre><code>    Since glibc 2.19:
+        _DEFAULT_SOURCE
+    glibc up to and including 2.19:
+        _BSD_SOURCE || _SVID_SOURCE</code></pre><p>herror(), hstrerror():</p><pre><code>    Since glibc 2.19:
+        _DEFAULT_SOURCE
+    glibc 2.8 to glibc 2.19:
+        _BSD_SOURCE || _SVID_SOURCE
+    Before glibc 2.8:
+        none</code></pre><p>h_errno:</p><pre><code>    Since glibc 2.19
+        _DEFAULT_SOURCE || _POSIX_C_SOURCE &lt; 200809L
+    glibc 2.12 to glibc 2.19:
+        _BSD_SOURCE || _SVID_SOURCE || _POSIX_C_SOURCE &lt; 200809L
+    Before glibc 2.12:
+        none</code></pre><h2>DESCRIPTION</h2>
+<p>The <b>gethostbyname*</b>(), <b>gethostbyaddr*</b>(), <b>herror</b>(), and <b>hstrerror</b>() functions are obsolete. Applications should use <b><a href="/docs/linux/man/3-getaddrinfo/">getaddrinfo</a></b>(3), <b><a href="/docs/linux/man/3-getnameinfo/">getnameinfo</a></b>(3), and <b><a href="/docs/linux/man/3-gai_strerror/">gai_strerror</a></b>(3) instead.</p>
+<p>The <b>sethostent</b>() function specifies, if <i>stayopen</i> is true (1), that a connected TCP socket should be used for the name server queries and that the connection should remain open during successive queries. Otherwise, name server queries will use UDP datagrams.</p>
+<p>The <b>endhostent</b>() function ends the use of a TCP connection for name server queries.</p>
+<p>The <b>gethostbyname</b>() function returns a structure of type <i>hostent</i> for the given host <i>name</i>. Here <i>name</i> is either a hostname or an IPv4 address in standard dot notation (as for <b><a href="/docs/linux/man/3-inet_addr/">inet_addr</a></b>(3)). If <i>name</i> is an IPv4 address, no lookup is performed and <b>gethostbyname</b>() simply copies <i>name</i> into the <i>h_name</i> field and its <i>struct in_addr</i> equivalent into the <i>h_addr_list[0]</i> field of the returned <i>hostent</i> structure. If <i>name</i> doesn't end in a dot and the environment variable <b>HOSTALIASES</b> is set, the alias file pointed to by <b>HOSTALIASES</b> will first be searched for <i>name</i> (see <b><a href="/docs/linux/man/7-hostname/">hostname</a></b>(7) for the file format). The current domain and its parents are searched unless <i>name</i> ends in a dot.</p>
+<p>The <b>gethostbyaddr</b>() function returns a structure of type <i>hostent</i> for the given host address <i>addr</i> of size <i>size</i> and address type <i>type</i>. Valid address types are <b>AF_INET</b> and <b>AF_INET6</b> (defined in <i>&lt;sys/socket.h&gt;</i>). The host address argument is a pointer to a struct of a type depending on the address type, for example a <i>struct in_addr *</i> (probably obtained via a call to <b><a href="/docs/linux/man/3-inet_addr/">inet_addr</a></b>(3)) for address type <b>AF_INET</b>.</p>
+<p>The (obsolete) <b>herror</b>() function prints the error message associated with the current value of <i>h_errno</i> on <i>stderr</i>.</p>
+<p>The (obsolete) <b>hstrerror</b>() function takes an error number (typically <i>h_errno</i>) and returns the corresponding message string.</p>
+<p>The domain name queries carried out by <b>gethostbyname</b>() and <b>gethostbyaddr</b>() rely on the Name Service Switch (<b>nsswitch.conf</b>(5)) configured sources or a local name server (<b><a href="/docs/linux/man/8-named/">named</a></b>(8)). The default action is to query the Name Service Switch (<b>nsswitch.conf</b>(5)) configured sources, failing that, a local name server (<b><a href="/docs/linux/man/8-named/">named</a></b>(8)).</p> <h3>Historical</h3>
+<p>The <b>nsswitch.conf</b>(5) file is the modern way of controlling the order of host lookups.</p>
+<p>In glibc 2.4 and earlier, the <i>order</i> keyword was used to control the order of host lookups as defined in <i>/etc/host.conf</i> (<b>host.conf</b>(5)).</p>
+<p>The <i>hostent</i> structure is defined in <i>&lt;netdb.h&gt;</i> as follows:</p>
+
+<pre>struct hostent {
+    char  *h_name;            /* official name of host */
+    char **h_aliases;         /* alias list */
+    int    h_addrtype;        /* host address type */
+    int    h_length;          /* size of address */
+    char **h_addr_list;       /* list of addresses */
+}
+#define h_addr h_addr_list[0] /* for backward compatibility */
+</pre><p>The members of the <i>hostent</i> structure are:</p>
+<dl> 
+<dt><i>h_name</i></dt> 
+<dd>The official name of the host.</dd> 
+<dt><i>h_aliases</i></dt> 
+<dd>An array of alternative names for the host, terminated by a null pointer.</dd> 
+<dt><i>h_addrtype</i></dt> 
+<dd>The type of address; always <b>AF_INET</b> or <b>AF_INET6</b> at present.</dd> 
+<dt><i>h_length</i></dt> 
+<dd>The size of the address in bytes.</dd> 
+<dt><i>h_addr_list</i></dt> 
+<dd>An array of pointers to network addresses for the host (in network byte order), terminated by a null pointer.</dd> 
+<dt><i>h_addr</i></dt> 
+<dd>The first address in <i>h_addr_list</i> for backward compatibility.</dd>
+</dl> <h2>RETURN VALUE</h2>
+<p>The <b>gethostbyname</b>() and <b>gethostbyaddr</b>() functions return the <i>hostent</i> structure or a null pointer if an error occurs. On error, the <i>h_errno</i> variable holds an error number. When non-NULL, the return value may point at static data, see the notes below.</p> <h2>ERRORS</h2>
+<p>The variable <i>h_errno</i> can have the following values:</p>
+<dl> 
+<dt><b>HOST_NOT_FOUND</b></dt> 
+<dd>The specified host is unknown.</dd> 
+<dt><b>NO_DATA</b></dt> 
+<dd>The requested name is valid but does not have an IP address. Another type of request to the name server for this domain may return an answer. The constant <b>NO_ADDRESS</b> is a synonym for <b>NO_DATA</b>.</dd> 
+<dt><b>NO_RECOVERY</b></dt> 
+<dd>A nonrecoverable name server error occurred.</dd> 
+<dt><b>TRY_AGAIN</b></dt> 
+<dd>A temporary error occurred on an authoritative name server. Try again later.</dd>
+</dl> <h2>FILES</h2>
+<dl> 
+<dt><i>/etc/host.conf</i></dt> 
+<dd>resolver configuration file</dd> 
+<dt><i>/etc/hosts</i></dt> 
+<dd>host database file</dd> 
+<dt><i>/etc/nsswitch.conf</i></dt> 
+<dd>name service switch configuration</dd>
+</dl> <h2>ATTRIBUTES</h2>
+<p>For an explanation of the terms used in this section, see <b><a href="/docs/linux/man/7-attributes/">attributes</a></b>(7).</p>
+<table border="1" style="border-style: solid;"> <tr> <td><b>Interface</b></td> <td><b>Attribute</b></td> <td><b>Value</b></td> </tr> <tr> <td>gethostbyname ()</td> <td>Thread safety</td> <td>MT-Unsafe race:hostbyname env locale</td> </tr> <tr> <td>gethostbyaddr ()</td> <td>Thread safety</td> <td>MT-Unsafe race:hostbyaddr env locale</td> </tr> <tr> <td>sethostent (), endhostent (), gethostent_r ()</td> <td>Thread safety</td> <td>MT-Unsafe race:hostent env locale</td> </tr> <tr> <td>herror (), hstrerror ()</td> <td>Thread safety</td> <td>MT-Safe</td> </tr> <tr> <td>gethostent ()</td> <td>Thread safety</td> <td>MT-Unsafe race:hostent race:hostentbuf env locale</td> </tr> <tr> <td>gethostbyname2 ()</td> <td>Thread safety</td> <td>MT-Unsafe race:hostbyname2 env locale</td> </tr> <tr> <td>gethostbyaddr_r (), gethostbyname_r (), gethostbyname2_r ()</td> <td>Thread safety</td> <td>MT-Safe env locale</td> </tr>
 </table>
-<p> In the above table, <i>hostent</i> in <i>race:hostent</i> signifies that if any of the functions <code>sethostent</code>(), <code>gethostent</code>(), <code>gethostent_r</code>(), or <code>endhostent</code>() are used in parallel in different threads of a program, then data races could occur.</p>
-<h2>CONFORMING TO</h2>
-<p> POSIX.1-2001 specifies <code>gethostbyname</code>(), <code>gethostbyaddr</code>(), <code>sethostent</code>(), <code>endhostent</code>(), <code>gethostent</code>(), and <i>h_errno</i>; <code>gethostbyname</code>(), <code>gethostbyaddr</code>(), and <i>h_errno</i> are marked obsolescent in that standard. POSIX.1-2008 removes the specifications of <code>gethostbyname</code>(), <code>gethostbyaddr</code>(), and <i>h_errno</i>, recommending the use of <code><a href="/docs/linux/man/3-getaddrinfo/">getaddrinfo</a></code>(3) and <code><a href="/docs/linux/man/3-getnameinfo/">getnameinfo</a></code>(3) instead.</p>
-<h2>NOTES</h2>
-<p> The functions <code>gethostbyname</code>() and <code>gethostbyaddr</code>() may return pointers to static data, which may be overwritten by later calls. Copying the <i>struct hostent</i> does not suffice, since it contains pointers; a deep copy is required. </p>
-<p> In the original BSD implementation the <i>len</i> argument of <code>gethostbyname</code>() was an <i>int</i>. The SUSv2 standard is buggy and declares the <i>len</i> argument of <code>gethostbyaddr</code>() to be of type <i>size_t</i>. (That is wrong, because it has to be <i>int</i>, and <i>size_t</i> is not. POSIX.1-2001 makes it <i>socklen_t</i>, which is OK.) See also <code><a href="/docs/linux/man/2-accept/">accept</a></code>(2). </p>
-<p> The BSD prototype for <code>gethostbyaddr</code>() uses <i>const char&nbsp;*</i> for the first argument.</p>
-<h3>System V/POSIX extension</h3>
-<p> POSIX requires the <code>gethostent</code>() call, which should return the next entry in the host data base. When using DNS/BIND this does not make much sense, but it may be reasonable if the host data base is a file that can be read line by line. On many systems, a routine of this name reads from the file <i>/etc/hosts</i>. It may be available only when the library was built without DNS support. The glibc version will ignore ipv6 entries. This function is not reentrant, and glibc adds a reentrant version <code>gethostent_r</code>().</p>
-<h3>GNU extensions</h3>
-<p> Glibc2 also has a <code>gethostbyname2</code>() that works like <code>gethostbyname</code>(), but permits to specify the address family to which the address must belong. </p>
-<p> Glibc2 also has reentrant versions <code>gethostent_r</code>(), <code>gethostbyaddr_r</code>(), <code>gethostbyname_r</code>(), and <code>gethostbyname2_r</code>(). The caller supplies a <i>hostent</i> structure <i>ret</i> which will be filled in on success, and a temporary work buffer <i>buf</i> of size <i>buflen</i>. After the call, <i>result</i> will point to the result on success. In case of an error or if no entry is found <i>result</i> will be NULL. The functions return 0 on success and a nonzero error number on failure. In addition to the errors returned by the nonreentrant versions of these functions, if <i>buf</i> is too small, the functions will return <code>ERANGE</code>, and the call should be retried with a larger buffer. The global variable <i>h_errno</i> is not modified, but the address of a variable in which to store error numbers is passed in <i>h_errnop</i>.</p>
-<h2>BUGS</h2>
-<p> <code>gethostbyname</code>() does not recognize components of a dotted IPv4 address string that are expressed in hexadecimal.</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/3-getaddrinfo/">getaddrinfo</a></code>(3), <code><a href="/docs/linux/man/3-getnameinfo/">getnameinfo</a></code>(3), <code>inet</code>(3), <code>inet_ntop</code>(3), <code>inet_pton</code>(3), <code><a href="/docs/linux/man/3-resolver/">resolver</a></code>(3), <code><a href="/docs/linux/man/5-hosts/">hosts</a></code>(5), <code><a href="/docs/linux/man/5-nsswitch-conf/">nsswitch.conf</a></code>(5), <code><a href="/docs/linux/man/7-hostname/">hostname</a></code>(7), <code><a href="/docs/linux/man/8-named/">named</a></code>(8)</p>
-<h2>COLOPHON</h2>
-<p> This page is part of release 5.10 of the Linux <i>man-pages</i> project. A description of the project, information about reporting bugs, and the latest version of this page, can be found at <a rel="nofollow" href="https://www.kernel.org/doc/man-pages/.">https://www.kernel.org/doc/man-pages/.</a> </p>
+<p>In the above table, <i>hostent</i> in <i>race:hostent</i> signifies that if any of the functions <b>sethostent</b>(), <b>gethostent</b>(), <b>gethostent_r</b>(), or <b>endhostent</b>() are used in parallel in different threads of a program, then data races could occur.</p> <h2>STANDARDS</h2>
+<dl> 
+<dt><b>sethostent</b>()</dt> 
+ 
+<dt><b>endhostent</b>()</dt> 
+ 
+<dt><b>gethostent</b>()</dt> 
+<dd>POSIX.1-2008.</dd> 
+<dt><b>gethostent_r</b>()</dt> 
+<dd>GNU.</dd> 
+<dt>Others:</dt> 
+<dd>None.</dd>
+</dl> <h2>HISTORY</h2>
+<dl> 
+<dt><b>sethostent</b>()</dt> 
+ 
+<dt><b>endhostent</b>()</dt> 
+ 
+<dt><b>gethostent</b>()</dt> 
+<dd>POSIX.1-2001.</dd> 
+<dt><b>gethostbyname</b>()</dt> 
+ 
+<dt><b>gethostbyaddr</b>()</dt> 
+ 
+<dt><i>h_errno</i></dt> 
+<dd>Marked obsolescent in POSIX.1-2001. Removed in POSIX.1-2008, recommending the use of <b><a href="/docs/linux/man/3-getaddrinfo/">getaddrinfo</a></b>(3) and <b><a href="/docs/linux/man/3-getnameinfo/">getnameinfo</a></b>(3) instead.</dd>
+</dl> <h2>NOTES</h2>
+<p>The functions <b>gethostbyname</b>() and <b>gethostbyaddr</b>() may return pointers to static data, which may be overwritten by later calls. Copying the <i>struct hostent</i> does not suffice, since it contains pointers; a deep copy is required.</p>
+<p>In the original BSD implementation the <i>size</i> argument of <b>gethostbyname</b>() was an <i>int</i>. The SUSv2 standard is buggy and declares the <i>size</i> argument of <b>gethostbyaddr</b>() to be of type <i>size_t</i>. (That is wrong, because it has to be <i>int</i>, and <i>size_t</i> is not. POSIX.1-2001 makes it <i>socklen_t</i>, which is OK.) See also <b><a href="/docs/linux/man/2-accept/">accept</a></b>(2).</p>
+<p>The BSD prototype for <b>gethostbyaddr</b>() uses <i>const char *</i> for the first argument.</p> <h3>System V/POSIX extension</h3>
+<p>POSIX requires the <b>gethostent</b>() call, which should return the next entry in the host data base. When using DNS/BIND this does not make much sense, but it may be reasonable if the host data base is a file that can be read line by line. On many systems, a routine of this name reads from the file <i>/etc/hosts</i>. It may be available only when the library was built without DNS support. The glibc version will ignore ipv6 entries. This function is not reentrant, and glibc adds a reentrant version <b>gethostent_r</b>().</p> <h3>GNU extensions</h3>
+<p>glibc2 also has a <b>gethostbyname2</b>() that works like <b>gethostbyname</b>(), but permits to specify the address family to which the address must belong.</p>
+<p>glibc2 also has reentrant versions <b>gethostent_r</b>(), <b>gethostbyaddr_r</b>(), <b>gethostbyname_r</b>(), and <b>gethostbyname2_r</b>(). The caller supplies a <i>hostent</i> structure <i>ret</i> which will be filled in on success, and a temporary work buffer <i>buf</i> of size <i>bufsize</i>. After the call, <i>result</i> will point to the result on success. In case of an error or if no entry is found <i>result</i> will be NULL. The functions return 0 on success and a nonzero error number on failure. In addition to the errors returned by the nonreentrant versions of these functions, if <i>buf</i> is too small, the functions will return <b>ERANGE</b>, and the call should be retried with a larger buffer. The global variable <i>h_errno</i> is not modified, but the address of a variable in which to store error numbers is passed in <i>h_errnop</i>.</p> <h2>BUGS</h2>
+<p><b>gethostbyname</b>() does not recognize components of a dotted IPv4 address string that are expressed in hexadecimal.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/3-getaddrinfo/">getaddrinfo</a></b>(3), <b><a href="/docs/linux/man/3-getnameinfo/">getnameinfo</a></b>(3), <b><a href="/docs/linux/man/3-inet/">inet</a></b>(3), <b><a href="/docs/linux/man/3-inet_ntop/">inet_ntop</a></b>(3), <b><a href="/docs/linux/man/3-inet_pton/">inet_pton</a></b>(3), <b><a href="/docs/linux/man/3-resolver/">resolver</a></b>(3), <b><a href="/docs/linux/man/5-hosts/">hosts</a></b>(5), <b>nsswitch.conf</b>(5), <b><a href="/docs/linux/man/7-hostname/">hostname</a></b>(7), <b><a href="/docs/linux/man/8-named/">named</a></b>(8)</p>

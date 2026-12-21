@@ -8,21 +8,16 @@ url: "/docs/linux/man/1-mtrace/"
 description: "mtrace – interpret the malloc trace log"
 ---
 
-<p> mtrace &#8211; interpret the malloc trace log </p>
-<h2>SYNOPSIS</h2>
-<p> <code>mtrace</code> [<i>option</i>]&#8230; [<i>binary</i>] <i>mtracedata</i></p>
-<h2>DESCRIPTION</h2>
-<p> <code>mtrace</code> is a Perl script used to interpret and provide human readable output of the trace log contained in the file <i>mtracedata</i>, whose contents were produced by <code><a href="/docs/linux/man/3-mtrace/">mtrace</a></code>(3). If <i>binary</i> is provided, the output of <code>mtrace</code> also contains the source file name with line number information for problem locations (assuming that <i>binary</i> was compiled with debugging information). </p>
-<p> For more information about the <code><a href="/docs/linux/man/3-mtrace/">mtrace</a></code>(3) function and <code>mtrace</code> script usage, see <code><a href="/docs/linux/man/3-mtrace/">mtrace</a></code>(3).</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>--help</code></dt>
-<dd> Print help and exit.</dd>
-<dt><code>--version</code></dt>
-<dd> Print version information and exit.</dd></dl>
-<h2>BUGS</h2>
-<p> For bug reporting instructions, please see:</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-memusage/">memusage</a></code>(1), <code><a href="/docs/linux/man/3-mtrace/">mtrace</a></code>(3)</p>
-<h2>COLOPHON</h2>
-<p> This page is part of release 5.10 of the Linux <i>man-pages</i> project. A description of the project, information about reporting bugs, and the latest version of this page, can be found at <a rel="nofollow" href="https://www.kernel.org/doc/man-pages/.">https://www.kernel.org/doc/man-pages/.</a> </p>
+<p>mtrace – interpret the malloc trace log</p> <h2>SYNOPSIS</h2>
+<table> <tr> <td><code>mtrace</code></td> <td>[<i>option</i> ...] [<i>binary</i>] <i>mtracedata</i></td> </tr>
+</table><h2>DESCRIPTION</h2>
+<p><b>mtrace</b> is a Perl script used to interpret and provide human readable output of the trace log contained in the file <i>mtracedata</i>, whose contents were produced by <b><a href="/docs/linux/man/3-mtrace/">mtrace</a></b>(3). If <i>binary</i> is provided, the output of <b>mtrace</b> also contains the source file name with line number information for problem locations (assuming that <i>binary</i> was compiled with debugging information).</p>
+<p>For more information about the <b><a href="/docs/linux/man/3-mtrace/">mtrace</a></b>(3) function and <b>mtrace</b> script usage, see <b><a href="/docs/linux/man/3-mtrace/">mtrace</a></b>(3).</p> <h2>OPTIONS</h2>
+<dl> 
+<dt><b>--help</b></dt> 
+<dd>Print help and exit.</dd> 
+<dt><b>--version</b></dt> 
+<dd>Print version information and exit.</dd>
+</dl> <h2>BUGS</h2>
+<p>For bug reporting instructions, please see: <a href="http://www.gnu.org/software/libc/bugs.html">http://www.gnu.org/software/libc/bugs.html</a>.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-memusage/">memusage</a></b>(1), <b><a href="/docs/linux/man/3-mtrace/">mtrace</a></b>(3)</p>

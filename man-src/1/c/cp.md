@@ -46,11 +46,7 @@ description: "cp – copy files and directories"
 <dd>hard link files instead of copying</dd> 
 <dt><b>-n, --no-clobber</b></dt> 
 <dd>(deprecated) do not overwrite an existing file and do not fail</dd>
-</dl>
-<dl> 
- 
-<dd>(overrides a <b>-u</b> or previous</dd>
-</dl>
+<dd>(overrides a <b>-u</b> or previous</dd></dl>
 <dl> 
 <dt><b>-i</b> option). See also <b>--update</b>; equivalent to</dt> 
 <dd><b>--update</b>=<i>none</i>.</dd> 

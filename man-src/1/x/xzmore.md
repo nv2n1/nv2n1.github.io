@@ -8,18 +8,15 @@ url: "/docs/linux/man/1-xzmore/"
 description: "xzmore, lzmore – view xz or lzma compressed (text) files"
 ---
 
-<p> xzmore, lzmore &#8211; view xz or lzma compressed (text) files </p>
-<h2>SYNOPSIS</h2>
-<p> <code>xzmore</code> [<i>file&#8230;</i>]<br/>
- <code>lzmore</code> [<i>file&#8230;</i>]</p>
-<h2>DESCRIPTION</h2>
-<p> <code>xzmore</code> is a filter which allows examination of <code><a href="/docs/linux/man/1-xz/">xz</a></code>(1) or <code><a href="/docs/linux/man/1-lzma/">lzma</a></code>(1) compressed text files one screenful at a time on a soft-copy terminal. </p>
-<p> To use a pager other than the default <code>more,</code> set environment variable <code>PAGER</code> to the name of the desired program. The name <code>lzmore</code> is provided for backward compatibility with LZMA Utils.</p>
-<dl>
-<dt><code>e</code> or <code>q</code></dt>
-<dd> When the prompt --More&#8211;(Next file: <i>file</i>) is printed, this command causes <code>xzmore</code> to exit.</dd>
-<dt><code>s</code></dt>
-<dd> When the prompt --More&#8211;(Next file: <i>file</i>) is printed, this command causes <code>xzmore</code> to skip the next file and continue.</dd></dl>
-<p> For list of keyboard commands supported while actually viewing the content of a file, refer to manual of the pager you use, usually <code><a href="/docs/linux/man/1-more/">more</a></code>(1).</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-more/">more</a></code>(1), <code><a href="/docs/linux/man/1-xz/">xz</a></code>(1), <code><a href="/docs/linux/man/1-xzless/">xzless</a></code>(1), <code><a href="/docs/linux/man/1-zmore/">zmore</a></code>(1) </p>
+<p>xzmore, lzmore – view xz or lzma compressed (text) files</p> <h2>SYNOPSIS</h2>
+<pre><code>xzmore [file...]
+  
+  lzmore [file...] (DEPRECATED)</code></pre><h2>DESCRIPTION</h2>
+<p><b>xzmore</b> displays text from compressed files to a terminal using <b><a href="/docs/linux/man/1-more/">more</a></b>(1). Files supported by <b><a href="/docs/linux/man/1-xz/">xz</a></b>(1) are decompressed; other files are assumed to be in uncompressed form already. If no <i>files</i> are given, <b>xzmore</b> reads from standard input. See the <b><a href="/docs/linux/man/1-more/">more</a></b>(1) manual for the keyboard commands.</p>
+<p>Note that scrolling backwards might not be possible depending on the implementation of <b><a href="/docs/linux/man/1-more/">more</a></b>(1). This is because <b>xzmore</b> uses a pipe to pass the decompressed data to <b><a href="/docs/linux/man/1-more/">more</a></b>(1). <b><a href="/docs/linux/man/1-xzless/">xzless</a></b>(1) uses <b><a href="/docs/linux/man/1-less/">less</a></b>(1) which provides more advanced features.</p>
+<p>The command <b>lzmore</b> is provided for backward compatibility with LZMA Utils. It is deprecated and will be removed in a future version.</p> <h2>ENVIRONMENT</h2>
+<dl> 
+<dt><b>PAGER</b></dt> 
+<dd>If <b>PAGER</b> is set, its value is used as the pager instead of <b><a href="/docs/linux/man/1-more/">more</a></b>(1).</dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-more/">more</a></b>(1), <b><a href="/docs/linux/man/1-xz/">xz</a></b>(1), <b><a href="/docs/linux/man/1-xzless/">xzless</a></b>(1), <b><a href="/docs/linux/man/1-zmore/">zmore</a></b>(1)</p>

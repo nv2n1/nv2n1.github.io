@@ -5,38 +5,39 @@ name: "lsb_release"
 section: "1"
 letter: "l"
 url: "/docs/linux/man/1-lsb_release/"
-description: "lsb_release – print distribution-specific information"
+description: "lsb_release – print distribution-specific information (minimal implementation)."
 ---
 
-<p> lsb_release &#8211; print distribution-specific information </p>
-<h2>SYNOPSIS</h2>
-<p> <code>lsb_release</code> <i>[options]</i></p>
-<h2>DESCRIPTION</h2>
-<p> The <code>lsb_release</code> command provides certain LSB (Linux Standard Base) and distribution-specific information. </p>
-<p> If no options are given, the <i>-v</i> option is assumed.</p>
-<h2>OPTIONS</h2>
-<p> The program follows the usual GNU command line syntax, with long options starting with two dashes (`&#8211;&#8216;). A summary of options are included below.</p>
-<dl>
-<dt><code>-v, --version</code></dt>
-<dd> Show the version of the LSB against which your current installation is compliant. The version is expressed as a colon separated list of LSB module descriptions.</dd>
-<dt><code>-i, --id</code></dt>
-<dd> Display the distributor&#8217;s ID.</dd>
-<dt><code>-d, --description</code></dt>
-<dd> Display a description of the currently installed distribution.</dd>
-<dt><code>-r, --release</code></dt>
-<dd> Display the release number of the currently installed distribution.</dd>
-<dt><code>-c, --codename</code></dt>
-<dd> Display the code name of the currently installed distribution.</dd>
-<dt><code>-a, --all</code></dt>
-<dd> Display all of the above information.</dd>
-<dt><code>-s, --short</code></dt>
-<dd> Use the short output format for any information displayed. This format omits the leading header(s).</dd>
-<dt><code>-h, --help</code></dt>
-<dd> Show summary of options.</dd></dl>
-<h2>NOTES</h2>
-<p> This is a reimplementation of the <code>lsb_release</code> command provided by the Free Standards Group. Any bugs are solely the responsibility of the author below. </p>
-<p> Detection of systems using a mix of packages from various distributions or releases is something of a black art; the current heuristic tends to assume that the installation is of the earliest distribution which is still being used by <code>apt</code> but that heuristic is subject to error.</p>
-<h2>SEE ALSO</h2>
-<p> lsb(8)</p>
-<h2>AUTHOR</h2>
-<p> Chris Lawrence &lt;lawrencc [at] debian.org&gt;. </p>
+<p>lsb_release – print distribution-specific information (minimal implementation).</p> <h2>SYNOPSIS</h2>
+<pre><code>lsb_release [options]</code></pre><h2>DESCRIPTION</h2>
+<p>This is a bare-bones version of the <b>lsb_release</b> command, implemented as a tiny POSIX shell script (less than 100 lines of commented code).</p>
+<p>Instead of using LSB packages, this version of <b>lsb_release</b> uses the information in <i>/etc/os-release</i> and <i>/usr/lib/os-release</i>. Nevertheless, the output of this version is byte-for-byte compatible with the Python-based version provided by Debian and its derivatives.</p>
+<p>Using this implementation it is possible to avoid installing Python in a base OS image while still retaining compatibility with older scripts that expect <b>lsb_release</b> to exist.</p> <h2>OPTIONS</h2>
+<p>The program follows the usual GNU command line syntax, with long options starting with two dashes (&quot;--&quot;). A summary of options are included below.</p>
+<dl> 
+<dt><b>-h</b>, <b>--help</b></dt> 
+<dd>Show a help message with a list of options and exit.</dd> 
+<dt><b>-v</b>, <b>--version</b></dt> 
+<dd>Show LSB modules this system supports.</dd> 
+<dt><b>-i</b>, <b>--id</b></dt> 
+<dd>Show distributor ID.</dd> 
+<dt><b>-d</b>, <b>--description</b></dt> 
+<dd>Show description of this distribution.</dd> 
+<dt><b>-r</b>, <b>--release</b></dt> 
+<dd>Show release number of this distribution.</dd> 
+<dt><b>-c</b>, <b>--codename</b></dt> 
+<dd>Show code name of this distribution.</dd> 
+<dt><b>-a</b>, <b>--all</b></dt> 
+<dd>Show all of the above information.</dd> 
+<dt><b>-s</b>, <b>--short</b></dt> 
+<dd>Show requested information in short format.</dd>
+</dl> <h2>FILES</h2>
+<dl> 
+<dt><i>/usr/lib/os-release</i></dt> 
+<dd>Distribution-provided file with operating system identification data.</dd> 
+<dt><i>/etc/os-release</i></dt> 
+<dd>Machine-specific file with operating system identification data. If present, <i>/etc/os-release</i> is read instead of <i>/usr/lib/os-release</i>.</dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/5-os-release/">os-release</a></b>(5)</p> <h2>AUTHOR</h2>
+<p>Gioele Barabucci &lt;https://gioele.io&gt;</p> <h2>LICENSE</h2>
+<p>This implementation of <b>lsb_release</b> is free software released under the terms of the ISC license.</p>

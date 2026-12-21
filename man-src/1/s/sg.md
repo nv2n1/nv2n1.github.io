@@ -5,32 +5,22 @@ name: "sg"
 section: "1"
 letter: "s"
 url: "/docs/linux/man/1-sg/"
-description: "sg – execute command as different group ID"
+description: "newgrp – log in to a new group"
 ---
 
-<p> sg &#8211; execute command as different group ID </p>
-<h2>SYNOPSIS</h2>
-<dl>
-<dt> <code>sg</code> [-] [group&nbsp;[-c&nbsp;]&nbsp;command]</dt></dl>
-<h2>DESCRIPTION</h2>
-<dd>The <code>sg</code> command works similar to <code>newgrp</code> but accepts a command. The command will be executed with the /bin/sh shell. With most shells you may run <code>sg</code> from, you need to enclose multi-word commands in quotes. Another difference between <code>newgrp</code> and <code>sg</code> is that some shells treat <code>newgrp</code> specially, replacing themselves with a new instance of a shell that <code>newgrp</code> creates. This doesn&#8217;t happen with <code>sg</code>, so upon exit from a <code>sg</code> command you are returned to your previous group ID.</dd>
-<h2>CONFIGURATION</h2>
-<p> The following configuration variables in /etc/login.defs change the behavior of this tool: </p>
-<p> <code>SYSLOG_SG_ENAB</code> (boolean)</p>
-<dl>
-<dd> Enable &quot;syslog&quot; logging of <code>sg</code> activity.</dd></dl>
-<h2>FILES</h2>
-<p> /etc/passwd</p>
-<dl>
-<dd> User account information.</dd></dl>
-<p> /etc/shadow</p>
-<dl>
-<dd> Secure user account information.</dd></dl>
-<p> /etc/group</p>
-<dl>
-<dd> Group account information.</dd></dl>
-<p> /etc/gshadow</p>
-<dl>
-<dd> Secure group account information.</dd></dl>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-id/">id</a></code>(1), <code><a href="/docs/linux/man/1-login/">login</a></code>(1), <code><a href="/docs/linux/man/1-newgrp/">newgrp</a></code>(1), <code><a href="/docs/linux/man/1-su/">su</a></code>(1), <code><a href="/docs/linux/man/1-gpasswd/">gpasswd</a></code>(1), <code><a href="/docs/linux/man/5-group/">group</a></code>(5), <code><a href="/docs/linux/man/5-gshadow/">gshadow</a></code>(5). </p>
+<p>newgrp – log in to a new group</p> <h2>SYNOPSIS</h2>
+<p>newgrp [group [command]]</p><p>newgrp [-c command] [group]</p><h2>DESCRIPTION</h2>
+<p><b>newgrp</b> changes the group identification of its caller, analogously to <b><a href="/docs/linux/man/1-login/">login</a></b>(1). The same person remains logged in, and the current directory is unchanged, but calculations of access permissions to files are performed with respect to the new group ID.</p>
+<p>If no group is specified, the GID is changed to the login GID.</p>
+<p>An optional command can be specified, which is invoked after group change instead of the user’s shell.</p> <h2>OPTIONS</h2>
+<p><b>-c</b>, <b>--command</b>=<i>command</i></p>
+<p>Pass <i>command</i> to the user’s shell with the <b>-c</b> option.</p>
+<p><b>-h</b>, <b>--help</b></p>
+<p>Display help text and exit.</p>
+<p><b>-V</b>, <b>--version</b></p>
+<p>Display version and exit.</p> <h2>FILES</h2>
+<p><i>/etc/group</i>, <i>/etc/passwd</i></p> <h2>AUTHORS</h2>
+<p>Originally by Michael Haardt. Currently maintained by <i>Peter Orbaek</i> &lt;poe@daimi.aau.dk&gt;.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-login/">login</a></b>(1), <b><a href="/docs/linux/man/5-group/">group</a></b>(5)</p> <h2>REPORTING BUGS</h2>
+<p>For bug reports, use the <i>issue tracker</i> &lt;https://github.com/util-linux/util-linux/issues&gt;.</p> <h2>AVAILABILITY</h2>
+<p>The <b>newgrp</b> command is part of the util-linux package which can be downloaded from <i>Linux Kernel Archive</i> &lt;https://www.kernel.org/pub/linux/utils/util-linux/&gt;.</p>

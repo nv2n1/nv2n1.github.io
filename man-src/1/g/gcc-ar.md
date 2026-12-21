@@ -5,15 +5,14 @@ name: "gcc-ar"
 section: "1"
 letter: "g"
 url: "/docs/linux/man/1-gcc-ar/"
-description: "gcc-ar – a wrapper around ar adding the –plugin option"
+description: "gcc-ar – a wrapper around ar adding the --plugin option"
 ---
 
-<p> gcc-ar &#8211; a wrapper around ar adding the --plugin option</p>
-<h2>SYNOPSIS</h2>
-<p> gcc-ar [<code>OPTION</code>] &#8230; [<i></i><i>ARGS</i><i></i>&#8230;] </p>
-<h2>DESCRIPTION</h2>
-<p> <code>gcc-ar</code> is a wrapper around <a href="/docs/linux/man/1-ar/">ar</a>(1) adding the appropriate <code>--plugin</code> option for the GCC 11 compiler. </p>
-<h2>OPTIONS</h2>
-<p> See <a href="/docs/linux/man/1-ar/">ar</a>(1) for a list of options that ar understands. </p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-ar/">ar</a>(1)</code> </p>
+<p>gcc-ar – a wrapper around ar adding the --plugin option</p>
+ <h2>SYNOPSIS</h2>
+<pre><code>gcc-ar [OPTION] ... [ARGS...]</code></pre><h2>DESCRIPTION</h2>
+<p><b>gcc-ar</b> is a wrapper around <b><a href="/docs/linux/man/1-ar/">ar</a></b>(1) adding the appropriate <b>--plugin</b> option for the GCC 15 compiler.</p>
+ <h2>OPTIONS</h2>
+<p>See <b><a href="/docs/linux/man/1-ar/">ar</a></b>(1) for a list of options that nm understands.</p>
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-ar/">ar</a></b>(1)</p>

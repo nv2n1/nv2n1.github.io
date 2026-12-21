@@ -8,67 +8,41 @@ url: "/docs/linux/man/1-ipcs/"
 description: "ipcs – show information on IPC facilities"
 ---
 
-<p> ipcs &#8211; show information on IPC facilities </p>
-<h2>SYNOPSIS</h2>
-<p> <code>ipcs</code> [options]</p>
-<h2>DESCRIPTION</h2>
-<p> <code>ipcs</code> shows information on System V inter-process communication facilities. By default it shows information about all three resources: shared memory segments, message queues, and semaphore arrays.</p>
-<h2>OPTIONS</h2>
-<p> <code>-i</code>, <code>--id</code> <i>id</i></p>
-<dl>
-<dd> Show full details on just the one resource element identified by <i>id</i>. This option needs to be combined with one of the three resource options: <code>-m</code>, <code>-q</code> or <code>-s</code>.</dd></dl>
-<p> <code>-h</code>, <code>--help</code></p>
-<dl>
-<dd> Display help text and exit.</dd></dl>
-<p> <code>-V</code>, <code>--version</code></p>
-<dl>
-<dd> Display version information and exit.</dd></dl>
-<h3>Resource options</h3>
-<p> <code>-m</code>, <code>--shmems</code></p>
-<dl>
-<dd> Write information about active shared memory segments.</dd></dl>
-<p> <code>-q</code>, <code>--queues</code></p>
-<dl>
-<dd> Write information about active message queues.</dd></dl>
-<p> <code>-s</code>, <code>--semaphores</code></p>
-<dl>
-<dd> Write information about active semaphore sets.</dd></dl>
-<p> <code>-a</code>, <code>--all</code></p>
-<dl>
-<dd> Write information about all three resources (default).</dd></dl>
-<h3>Output formats</h3>
-<p> Of these options only one takes effect: the last one specified. </p>
-<p> <code>-c</code>, <code>--creator</code></p>
-<dl>
-<dd> Show creator and owner.</dd></dl>
-<p> <code>-l</code>, <code>--limits</code></p>
-<dl>
-<dd> Show resource limits.</dd></dl>
-<p> <code>-p</code>, <code>--pid</code></p>
-<dl>
-<dd> Show PIDs of creator and last operator.</dd></dl>
-<p> <code>-t</code>, <code>--time</code></p>
-<dl>
-<dd> Write time information. The time of the last control operation that changed the access permissions for all facilities, the time of the last <code><a href="/docs/linux/man/2-msgsnd/">msgsnd</a></code>(2) and <code><a href="/docs/linux/man/2-msgrcv/">msgrcv</a></code>(2) operations on message queues, the time of the last <code><a href="/docs/linux/man/2-shmat/">shmat</a></code>(2) and <code><a href="/docs/linux/man/2-shmdt/">shmdt</a></code>(2) operations on shared memory, and the time of the last <code><a href="/docs/linux/man/2-semop/">semop</a></code>(2) operation on semaphores.</dd></dl>
-<p> <code>-u</code>, <code>--summary</code></p>
-<dl>
-<dd> Show status summary.</dd></dl>
-<h3>Representation</h3>
-<p> These affect only the <code>-l</code> (<code>--limits</code>) option. </p>
-<p> <code>-b</code>, <code>--bytes</code></p>
-<dl>
-<dd> Print sizes in bytes.</dd></dl>
-<p> <code>--human</code></p>
-<dl>
-<dd> Print sizes in human-readable format.</dd></dl>
-<h2>CONFORMING TO</h2>
-<p> The Linux <code>ipcs</code> utility is not fully compatible to the POSIX <code>ipcs</code> utility. The Linux version does not support the POSIX <code>-a</code>, <code>-b</code> and <code>-o</code> options, but does support the <code>-l</code> and <code>-u</code> options not defined by POSIX. A portable application shall not use the <code>-a</code>, <code>-b</code>, <code>-o</code>, <code>-l</code>, and <code>-u</code> options.</p>
-<h2>NOTES</h2>
-<p> The current implementation of <code>ipcs</code> obtains information about available IPC resources by parsing the files in <i>/proc/sysvipc</i>. Before util-linux version v2.23, an alternate mechanism was used: the <code>IPC_STAT</code> command of <code><a href="/docs/linux/man/2-msgctl/">msgctl</a></code>(2), <code><a href="/docs/linux/man/2-semctl/">semctl</a></code>(2), and <code><a href="/docs/linux/man/2-shmctl/">shmctl</a></code>(2). This mechanism is also used in later util-linux versions in the case where <i>/proc</i> is unavailable. A limitation of the <code>IPC_STAT</code> mechanism is that it can only be used to retrieve information about IPC resources for which the user has read permission.</p>
-<h2>AUTHORS</h2>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-ipcmk/">ipcmk</a></code>(1), <code><a href="/docs/linux/man/1-ipcrm/">ipcrm</a></code>(1), <code><a href="/docs/linux/man/2-msgrcv/">msgrcv</a></code>(2), <code><a href="/docs/linux/man/2-msgsnd/">msgsnd</a></code>(2), <code><a href="/docs/linux/man/2-semget/">semget</a></code>(2), <code><a href="/docs/linux/man/2-semop/">semop</a></code>(2), <code><a href="/docs/linux/man/2-shmat/">shmat</a></code>(2), <code><a href="/docs/linux/man/2-shmdt/">shmdt</a></code>(2), <code><a href="/docs/linux/man/2-shmget/">shmget</a></code>(2), <code><a href="/docs/linux/man/7-sysvipc/">sysvipc</a></code>(7)</p>
-<h2>REPORTING BUGS</h2>
-<p> For bug reports, use the issue tracker at <i></i> &lt;<a rel="nofollow" href="https://github.com/karelzak/util-linux/issues">https://github.com/karelzak/util-linux/issues</a>&gt;.</p>
-<h2>AVAILABILITY</h2>
-<p> The <code>ipcs</code> command is part of the util-linux package which can be downloaded from <i>Linux Kernel Archive</i> &lt;<a rel="nofollow" href="https://www.kernel.org/pub/linux/utils/util-linux/">https://www.kernel.org/pub/linux/utils/util-linux/</a>&gt;. </p>
+<p>ipcs – show information on IPC facilities</p> <h2>SYNOPSIS</h2>
+<pre><code>ipcs [options]</code></pre><h2>DESCRIPTION</h2>
+<p><b>ipcs</b> shows information on System V inter-process communication facilities. By default it shows information about all three resources: shared memory segments, message queues, and semaphore arrays.</p> <h2>OPTIONS</h2>
+<p><b>-i</b>, <b>--id</b> <i>id</i></p>
+<p>Show full details on just the one resource element identified by <i>id</i>. This option needs to be combined with one of the three resource options: <b>-m</b>, <b>-q</b> or <b>-s</b>.</p>
+<p><b>-h</b>, <b>--help</b></p>
+<p>Display help text and exit.</p>
+<p><b>-V</b>, <b>--version</b></p>
+<p>Display version and exit.</p> <h3>Resource options</h3>
+<p><b>-m</b>, <b>--shmems</b></p>
+<p>Write information about active shared memory segments.</p>
+<p><b>-q</b>, <b>--queues</b></p>
+<p>Write information about active message queues.</p>
+<p><b>-s</b>, <b>--semaphores</b></p>
+<p>Write information about active semaphore sets.</p>
+<p><b>-a</b>, <b>--all</b></p>
+<p>Write information about all three resources (default).</p> <h3>Output formats</h3>
+<p>Of these options only one takes effect: the last one specified.</p>
+<p><b>-c</b>, <b>--creator</b></p>
+<p>Show creator and owner.</p>
+<p><b>-l</b>, <b>--limits</b></p>
+<p>Show resource limits.</p>
+<p><b>-p</b>, <b>--pid</b></p>
+<p>Show PIDs of creator and last operator.</p>
+<p><b>-t</b>, <b>--time</b></p>
+<p>Write time information. The time of the last control operation that changed the access permissions for all facilities, the time of the last <b><a href="/docs/linux/man/2-msgsnd/">msgsnd</a></b>(2) and <b><a href="/docs/linux/man/2-msgrcv/">msgrcv</a></b>(2) operations on message queues, the time of the last <b><a href="/docs/linux/man/2-shmat/">shmat</a></b>(2) and <b><a href="/docs/linux/man/2-shmdt/">shmdt</a></b>(2) operations on shared memory, and the time of the last <b><a href="/docs/linux/man/2-semop/">semop</a></b>(2) operation on semaphores.</p>
+<p><b>-u</b>, <b>--summary</b></p>
+<p>Show status summary.</p> <h3>Representation</h3>
+<p>These affect only the <b>-l</b> (<b>--limits</b>) option.</p>
+<p><b>-b</b>, <b>--bytes</b></p>
+<p>Print sizes in bytes rather than in human-readable form.</p><p>By default, sizes are shown in units that are powers of 1024 bytes. The formal abbreviations for these units (KiB, MiB, GiB, ...) are further shortened to just their first letter: K, M, G, ....</p> <p><b>--human</b></p>
+<p>Print sizes in human-readable format.</p> <h2>CONFORMING TO</h2>
+<p>The Linux <b>ipcs</b> utility is not fully compatible to the POSIX <b>ipcs</b> utility. The Linux version does not support the POSIX <b>-a</b>, <b>-b</b> and <b>-o</b> options, but does support the <b>-l</b> and <b>-u</b> options not defined by POSIX. A portable application shall not use the <b>-a</b>, <b>-b</b>, <b>-o</b>, <b>-l</b>, and <b>-u</b> options.</p> <h2>NOTES</h2>
+<p>The current implementation of <b>ipcs</b> obtains information about available IPC resources by parsing the files in <i>/proc/sysvipc</i>. Before util-linux version v2.23, an alternate mechanism was used: the <b>IPC_STAT</b> command of <b><a href="/docs/linux/man/2-msgctl/">msgctl</a></b>(2), <b><a href="/docs/linux/man/2-semctl/">semctl</a></b>(2), and <b><a href="/docs/linux/man/2-shmctl/">shmctl</a></b>(2). This mechanism is also used in later util-linux versions in the case where <i>/proc</i> is unavailable. A limitation of the <b>IPC_STAT</b> mechanism is that it can only be used to retrieve information about IPC resources for which the user has read permission.</p> <h2>AUTHORS</h2>
+<p><i>Krishna Balasubramanian</i> &lt;balasub@cis.ohio-state.edu&gt;</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-ipcmk/">ipcmk</a></b>(1), <b><a href="/docs/linux/man/1-ipcrm/">ipcrm</a></b>(1), <b><a href="/docs/linux/man/2-msgrcv/">msgrcv</a></b>(2), <b><a href="/docs/linux/man/2-msgsnd/">msgsnd</a></b>(2), <b><a href="/docs/linux/man/2-semget/">semget</a></b>(2), <b><a href="/docs/linux/man/2-semop/">semop</a></b>(2), <b><a href="/docs/linux/man/2-shmat/">shmat</a></b>(2), <b><a href="/docs/linux/man/2-shmdt/">shmdt</a></b>(2), <b><a href="/docs/linux/man/2-shmget/">shmget</a></b>(2), <b><a href="/docs/linux/man/7-sysvipc/">sysvipc</a></b>(7)</p> <h2>REPORTING BUGS</h2>
+<p>For bug reports, use the <i>issue tracker</i> &lt;https://github.com/util-linux/util-linux/issues&gt;.</p> <h2>AVAILABILITY</h2>
+<p>The <b>ipcs</b> command is part of the util-linux package which can be downloaded from <i>Linux Kernel Archive</i> &lt;https://www.kernel.org/pub/linux/utils/util-linux/&gt;.</p>

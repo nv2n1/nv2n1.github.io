@@ -4,178 +4,193 @@ name: "fd_clr"
 section: "3"
 letter: "f"
 url: "/docs/linux/man/3-fd_clr/"
-description: "select, pselect, FD_CLR, FD_ISSET, FD_SET, FD_ZERO – synchronous I/O multiplexing"
+description: "select, pselect, FD_CLR, FD_ISSET, FD_SET, FD_ZERO, fd_set – synchronous I/O multiplexing"
 ---
 
-<p>select, pselect, FD_CLR, FD_ISSET, FD_SET, FD_ZERO &#8211; synchronous I/O multiplexing </p>
-<h2>Synopsis</h2>
-<pre><code>#include &lt;sys/select.h&gt;</code>
-<code>int select(int </code><i>nfds</i><code>, fd_set *</code><i>readfds</i><code>, fd_set *</code><i>writefds</i><code>,</code>
-<code> fd_set *</code><i>exceptfds</i><code>, struct timeval *</code><i>timeout</i><code>);</code>
-<code>void FD_CLR(int </code><i>fd</i><code>, fd_set *</code><i>set</i><code>);</code>
-<code>int FD_ISSET(int </code><i>fd</i><code>, fd_set *</code><i>set</i><code>);</code>
-<code>void FD_SET(int </code><i>fd</i><code>, fd_set *</code><i>set</i><code>);</code>
-<code>void FD_ZERO(fd_set *</code><i>set</i><code>);</code>
-<code>int pselect(int </code><i>nfds</i><code>, fd_set *</code><i>readfds</i><code>, fd_set *</code><i>writefds</i><code>,</code>
-<code> fd_set *</code><i>exceptfds</i><code>, const struct timespec *</code><i>timeout</i><code>,</code>
-<code> const sigset_t *</code><i>sigmask</i><code>);</code></pre>
-<p>Feature Test Macro Requirements for glibc (see <code><a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a></code>(7)): </p>
-<p> <code>pselect</code>(): _POSIX_C_SOURCE&nbsp;&gt;=&nbsp;200112L</p>
-<h2>Description</h2>
-<p><code>select</code>() allows a program to monitor multiple file descriptors, waiting until one or more of the file descriptors become &quot;ready&quot; for some class of I/O operation (e.g., input possible). A file descriptor is considered ready if it is possible to perform a corresponding I/O operation (e.g., <code><a href="/docs/linux/man/2-read/">read</a></code>(2), or a sufficiently small <code><a href="/docs/linux/man/2-write/">write</a></code>(2)) without blocking. </p>
-<p> <code>select</code>() can monitor only file descriptors numbers that are less than <code>FD_SETSIZE</code>; <code><a href="/docs/linux/man/2-poll/">poll</a></code>(2) and <code><a href="/docs/linux/man/7-epoll/">epoll</a></code>(7) do not have this limitation. See BUGS.</p>
-<h3>File descriptor sets</h3>
-<p>The principal arguments of <code>select</code>() are three &quot;sets&quot; of file descriptors (declared with the type <i>fd_set</i>), which allow the caller to wait for three classes of events on the specified set of file descriptors. Each of the <i>fd_set</i> arguments may be specified as NULL if no file descriptors are to be watched for the corresponding class of events. </p>
-<p> <code>Note well</code>: Upon return, each of the file descriptor sets is modified in place to indicate which file descriptors are currently &quot;ready&quot;. Thus, if using <code>select</code>() within a loop, the sets <i>must be reinitialized</i> before each call. The implementation of the <i>fd_set</i> arguments as value-result arguments is a design error that is avoided in <code><a href="/docs/linux/man/2-poll/">poll</a></code>(2) and <code><a href="/docs/linux/man/7-epoll/">epoll</a></code>(7). </p>
-<p> The contents of a file descriptor set can be manipulated using the following macros:</p>
-<dl COMPACT>
-<dt><code>FD_ZERO</code>()</dt>
-<dd>This macro clears (removes all file descriptors from) <i>set</i>. It should be employed as the first step in initializing a file descriptor set.</dd>
-<dt><code>FD_SET</code>()</dt>
-<dd>This macro adds the file descriptor <i>fd</i> to <i>set</i>. Adding a file descriptor that is already present in the set is a no-op, and does not produce an error.</dd>
-<dt><code>FD_CLR</code>()</dt>
-<dd>This macro removes the file descriptor <i>fd</i> from <i>set</i>. Removing a file descriptor that is not present in the set is a no-op, and does not produce an error.</dd>
-<dt><code>FD_ISSET</code>()</dt>
-<dd><code>select</code>() modifies the contents of the sets according to the rules described below. After calling <code>select</code>(), the <code>FD_ISSET</code>() macro can be used to test if a file descriptor is still present in a set. <code>FD_ISSET</code>() returns nonzero if the file descriptor <i>fd</i> is present in <i>set</i>, and zero if it is not.</dd></dl>
-<h3>Arguments</h3>
-<p>The arguments of <code>select</code>() are as follows:</p>
-<dl COMPACT>
-<dt><i>readfds</i></dt>
+<p>select, pselect, FD_CLR, FD_ISSET, FD_SET, FD_ZERO, fd_set – synchronous I/O multiplexing</p> <h2>LIBRARY</h2>
+<p>Standard C library (<i>libc</i>, <i>-lc</i>)</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;sys/select.h&gt;
+typedef /* ... */ fd_set;
+int select(int nfds, fd_set *_Nullable restrict readfds,
+           fd_set *_Nullable restrict writefds,
+           fd_set *_Nullable restrict exceptfds,
+           struct timeval *_Nullable restrict timeout);
+void FD_CLR(int fd, fd_set *set);
+int  FD_ISSET(int fd, const fd_set *set);
+void FD_SET(int fd, fd_set *set);
+void FD_ZERO(fd_set *set);
+int pselect(int nfds, fd_set *_Nullable restrict readfds,
+           fd_set *_Nullable restrict writefds,
+           fd_set *_Nullable restrict exceptfds,
+           const struct timespec *_Nullable restrict timeout,
+           const sigset_t *_Nullable restrict sigmask);</code></pre><p>Feature Test Macro Requirements for glibc (see <a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a>(7)):</p><p>pselect():</p><pre><code>    _POSIX_C_SOURCE &gt;= 200112L</code></pre><h2>DESCRIPTION</h2>
+<p><b>WARNING</b>: <b>select</b>() can monitor only file descriptors numbers that are less than <b>FD_SETSIZE</b> (1024)—an unreasonably low limit for many modern applications—and this limitation will not change. All modern applications should instead use <b><a href="/docs/linux/man/2-poll/">poll</a></b>(2) or <b><a href="/docs/linux/man/7-epoll/">epoll</a></b>(7), which do not suffer this limitation.</p>
+<p><b>select</b>() allows a program to monitor multiple file descriptors, waiting until one or more of the file descriptors become &quot;ready&quot; for some class of I/O operation (e.g., input possible). A file descriptor is considered ready if it is possible to perform a corresponding I/O operation (e.g., <b><a href="/docs/linux/man/2-read/">read</a></b>(2), or a sufficiently small <b><a href="/docs/linux/man/2-write/">write</a></b>(2)) without blocking.</p> <h3>fd_set</h3>
+<p>A structure type that can represent a set of file descriptors. According to POSIX, the maximum number of file descriptors in an <i>fd_set</i> structure is the value of the macro <b>FD_SETSIZE</b>.</p> <h3>File descriptor sets</h3>
+<p>The principal arguments of <b>select</b>() are three &quot;sets&quot; of file descriptors (declared with the type <i>fd_set</i>), which allow the caller to wait for three classes of events on the specified set of file descriptors. Each of the <i>fd_set</i> arguments may be specified as NULL if no file descriptors are to be watched for the corresponding class of events.</p>
+<p><b>Note well</b>: Upon return, each of the file descriptor sets is modified in place to indicate which file descriptors are currently &quot;ready&quot;. Thus, if using <b>select</b>() within a loop, the sets <i>must be reinitialized</i> before each call.</p>
+<p>The contents of a file descriptor set can be manipulated using the following macros:</p>
+<dl> 
+<dt><b>FD_ZERO</b>()</dt> 
+<dd>This macro clears (removes all file descriptors from) <i>set</i>. It should be employed as the first step in initializing a file descriptor set.</dd> 
+<dt><b>FD_SET</b>()</dt> 
+<dd>This macro adds the file descriptor <i>fd</i> to <i>set</i>. Adding a file descriptor that is already present in the set is a no-op, and does not produce an error.</dd> 
+<dt><b>FD_CLR</b>()</dt> 
+<dd>This macro removes the file descriptor <i>fd</i> from <i>set</i>. Removing a file descriptor that is not present in the set is a no-op, and does not produce an error.</dd> 
+<dt><b>FD_ISSET</b>()</dt> 
+<dd><b>select</b>() modifies the contents of the sets according to the rules described below. After calling <b>select</b>(), the <b>FD_ISSET</b>() macro can be used to test if a file descriptor is still present in a set. <b>FD_ISSET</b>() returns nonzero if the file descriptor <i>fd</i> is present in <i>set</i>, and zero if it is not.</dd>
+</dl> <h3>Arguments</h3>
+<p>The arguments of <b>select</b>() are as follows:</p>
+<dl> 
+<dt><i>readfds</i></dt> 
 <dd>The file descriptors in this set are watched to see if they are ready for reading. A file descriptor is ready for reading if a read operation will not block; in particular, a file descriptor is also ready on end-of-file.</dd>
-<dd>After <code>select</code>() has returned, <i>readfds</i> will be cleared of all file descriptors except for those that are ready for reading.</dd>
-<dt><i>writefds</i></dt>
+<dd>After <b>select</b>() has returned, <i>readfds</i> will be cleared of all file descriptors except for those that are ready for reading.</dd></dl>
+<dl> 
+<dt><i>writefds</i></dt> 
 <dd>The file descriptors in this set are watched to see if they are ready for writing. A file descriptor is ready for writing if a write operation will not block. However, even if a file descriptor indicates as writable, a large write may still block.</dd>
-<dd>After <code>select</code>() has returned, <i>writefds</i> will be cleared of all file descriptors except for those that are ready for writing.</dd>
-<dt><i>exceptfds</i></dt>
-<dd>The file descriptors in this set are watched for &quot;exceptional conditions&quot;. For examples of some exceptional conditions, see the discussion of <code>POLLPRI</code> in <code><a href="/docs/linux/man/2-poll/">poll</a></code>(2).</dd>
-<dd>After <code>select</code>() has returned, <i>exceptfds</i> will be cleared of all file descriptors except for those for which an exceptional condition has occurred.</dd>
-<dt><i>nfds</i></dt>
-<dd>This argument should be set to the highest-numbered file descriptor in any of the three sets, plus 1. The indicated file descriptors in each set are checked, up to this limit (but see BUGS).</dd>
-<dt><i>timeout</i></dt>
-<dd>The <i>timeout</i> argument is a <i>timeval</i> structure (shown below) that specifies the interval that <code>select</code>() should block waiting for a file descriptor to become ready. The call will block until either:</dd>
-<dl COMPACT>
-<dl COMPACT>
-<dt>&bull;</dt>
-<dd>a file descriptor becomes ready;</dd>
-<dt>&bull;</dt>
-<dd>the call is interrupted by a signal handler; or</dd>
-<dt>&bull;</dt>
-<dd>the timeout expires.</dd></dl>
+<dd>After <b>select</b>() has returned, <i>writefds</i> will be cleared of all file descriptors except for those that are ready for writing.</dd></dl>
+<dl> 
+<dt><i>exceptfds</i></dt> 
+<dd>The file descriptors in this set are watched for &quot;exceptional conditions&quot;. For examples of some exceptional conditions, see the discussion of <b>POLLPRI</b> in <b><a href="/docs/linux/man/2-poll/">poll</a></b>(2).</dd>
+<dd>After <b>select</b>() has returned, <i>exceptfds</i> will be cleared of all file descriptors except for those for which an exceptional condition has occurred.</dd></dl>
+<dl> 
+<dt><i>nfds</i></dt> 
+<dd>This argument should be set to the highest-numbered file descriptor in any of the three sets, plus 1. The indicated file descriptors in each set are checked, up to this limit (but see BUGS).</dd> 
+<dt><i>timeout</i></dt> 
+<dd>The <i>timeout</i> argument is a <i>timeval</i> structure (shown below) that specifies the interval that <b>select</b>() should block waiting for a file descriptor to become ready. The call will block until either:</dd>
+</dl> <dl> 
+<dt>•</dt> 
+<dd>a file descriptor becomes ready;</dd> 
+<dt>•</dt> 
+<dd>the call is interrupted by a signal handler; or</dd> 
+<dt>•</dt> 
+<dd>the timeout expires.</dd>
+<dd>Note that the <i>timeout</i> interval will be rounded up to the system clock granularity, and kernel scheduling delays mean that the blocking interval may overrun by a small amount.</dd> 
+ 
+<dd>If both fields of the <i>timeval</i> structure are zero, then <b>select</b>() returns immediately. (This is useful for polling.)</dd> 
+ 
+<dd>If <i>timeout</i> is specified as NULL, <b>select</b>() blocks indefinitely waiting for a file descriptor to become ready.</dd></dl> <h3>pselect()</h3>
+<p>The <b>pselect</b>() system call allows an application to safely wait until either a file descriptor becomes ready or until a signal is caught.</p>
+<p>The operation of <b>select</b>() and <b>pselect</b>() is identical, other than these three differences:</p>
+<dl> 
+<dt>•</dt> 
+<dd><b>select</b>() uses a timeout that is a <i>struct timeval</i> (with seconds and microseconds), while <b>pselect</b>() uses a <i>struct timespec</i> (with seconds and nanoseconds).</dd> 
+<dt>•</dt> 
+<dd><b>select</b>() may update the <i>timeout</i> argument to indicate how much time was left. <b>pselect</b>() does not change this argument.</dd> 
+<dt>•</dt> 
+<dd><b>select</b>() has no <i>sigmask</i> argument, and behaves as <b>pselect</b>() called with NULL <i>sigmask</i>.</dd>
 </dl>
-<dd>Note that the <i>timeout</i> interval will be rounded up to the system clock granularity, and kernel scheduling delays mean that the blocking interval may overrun by a small amount.</dd>
-<dd>If both fields of the <i>timeval</i> structure are zero, then <code>select</code>() returns immediately. (This is useful for polling.)</dd>
-<dd>If <i>timeout</i> is specified as NULL, <code>select</code>() blocks indefinitely waiting for a file descriptor to become ready.</dd></dl>
-<h3>pselect()</h3>
-<p>The <code>pselect</code>() system call allows an application to safely wait until either a file descriptor becomes ready or until a signal is caught. </p>
-<p> The operation of <code>select</code>() and <code>pselect</code>() is identical, other than these three differences:</p>
-<dl COMPACT>
-<dt>&bull;</dt>
-<dd><code>select</code>() uses a timeout that is a <i>struct timeval</i> (with seconds and microseconds), while <code>pselect</code>() uses a <i>struct timespec</i> (with seconds and nanoseconds).</dd>
-<dt>&bull;</dt>
-<dd><code>select</code>() may update the <i>timeout</i> argument to indicate how much time was left. <code>pselect</code>() does not change this argument.</dd>
-<dt>&bull;</dt>
-<dd><code>select</code>() has no <i>sigmask</i> argument, and behaves as <code>pselect</code>() called with NULL <i>sigmask</i>.</dd></dl>
-<p> <i>sigmask</i> is a pointer to a signal mask (see <code><a href="/docs/linux/man/2-sigprocmask/">sigprocmask</a></code>(2)); if it is not NULL, then <code>pselect</code>() first replaces the current signal mask by the one pointed to by <i>sigmask</i>, then does the &quot;select&quot; function, and then restores the original signal mask. (If <i>sigmask</i> is NULL, the signal mask is not modified during the <code>pselect</code>() call.) </p>
-<p> Other than the difference in the precision of the <i>timeout</i> argument, the following <code>pselect</code>() call: </p>
-<p> ready = pselect(nfds, &amp;readfds, &amp;writefds, &amp;exceptfds,<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;timeout,&nbsp;&amp;sigmask); </p>
-<p> is equivalent to <i>atomically</i> executing the following calls: </p>
-<p> sigset_t origmask; </p>
-<p> pthread_sigmask(SIG_SETMASK, &amp;sigmask, &amp;origmask); ready = select(nfds, &amp;readfds, &amp;writefds, &amp;exceptfds, timeout); pthread_sigmask(SIG_SETMASK, &amp;origmask, NULL); </p>
-<p> The reason that <code>pselect</code>() is needed is that if one wants to wait for either a signal or for a file descriptor to become ready, then an atomic test is needed to prevent race conditions. (Suppose the signal handler sets a global flag and returns. Then a test of this global flag followed by a call of <code>select</code>() could hang indefinitely if the signal arrived just after the test but just before the call. By contrast, <code>pselect</code>() allows one to first block signals, handle the signals that have come in, then call <code>pselect</code>() with the desired <i>sigmask</i>, avoiding the race.)</p>
-<h3>The timeout</h3>
-<p>The <i>timeout</i> argument for <code>select</code>() is a structure of the following type: </p>
-<p> struct timeval {<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;time_t&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tv_sec;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;seconds&nbsp;*/<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;suseconds_t tv_usec;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;microseconds&nbsp;*/ }; </p>
-<p> The corresponding argument for <code>pselect</code>() has the following type: </p>
-<p> struct timespec {<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;time_t&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tv_sec;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;seconds&nbsp;*/<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;long&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tv_nsec;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;nanoseconds&nbsp;*/ }; </p>
-<p> On Linux, <code>select</code>() modifies <i>timeout</i> to reflect the amount of time not slept; most other implementations do not do this. (POSIX.1 permits either behavior.) This causes problems both when Linux code which reads <i>timeout</i> is ported to other operating systems, and when code is ported to Linux that reuses a <i>struct timeval</i> for multiple <code>select</code>()s in a loop without reinitializing it. Consider <i>timeout</i> to be undefined after <code>select</code>() returns.</p>
-<h2>Return Value</h2>
-<p>On success, <code>select</code>() and <code>pselect</code>() return the number of file descriptors contained in the three returned descriptor sets (that is, the total number of bits that are set in <i>readfds</i>, <i>writefds</i>, <i>exceptfds</i>). The return value may be zero if the timeout expired before any file descriptors became ready. </p>
-<p> On error, -1 is returned, and <i>errno</i> is set to indicate the error; the file descriptor sets are unmodified, and <i>timeout</i> becomes undefined.</p>
-<h2>Errors</h2>
-<dl COMPACT>
-<dt><code>EBADF</code></dt>
-<dd>An invalid file descriptor was given in one of the sets. (Perhaps a file descriptor that was already closed, or one on which an error has occurred.) However, see BUGS.</dd>
-<dt><code>EINTR</code></dt>
-<dd>A signal was caught; see <code><a href="/docs/linux/man/7-signal/">signal</a></code>(7).</dd>
-<dt><code>EINVAL</code></dt>
-<dd><i>nfds</i> is negative or exceeds the <code>RLIMIT_NOFILE</code> resource limit (see <code><a href="/docs/linux/man/2-getrlimit/">getrlimit</a></code>(2)).</dd>
-<dt><code>EINVAL</code></dt>
-<dd>The value contained within <i>timeout</i> is invalid.</dd>
-<dt><code>ENOMEM</code></dt>
-<dd>Unable to allocate memory for internal tables.</dd></dl>
-<h2>Versions</h2>
-<p><code>pselect</code>() was added to Linux in kernel 2.6.16. Prior to this, <code>pselect</code>() was emulated in glibc (but see BUGS).</p>
-<h2>Conforming To</h2>
-<p><code>select</code>() conforms to POSIX.1-2001, POSIX.1-2008, and 4.4BSD (<code>select</code>() first appeared in 4.2BSD). Generally portable to/from non-BSD systems supporting clones of the BSD socket layer (including System V variants). However, note that the System V variant typically sets the timeout variable before returning, but the BSD variant does not. </p>
-<p> <code>pselect</code>() is defined in POSIX.1g, and in POSIX.1-2001 and POSIX.1-2008.</p>
-<h2>Notes</h2>
-<p>An <i>fd_set</i> is a fixed size buffer. Executing <code>FD_CLR</code>() or <code>FD_SET</code>() with a value of <i>fd</i> that is negative or is equal to or larger than <code>FD_SETSIZE</code> will result in undefined behavior. Moreover, POSIX requires <i>fd</i> to be a valid file descriptor. </p>
-<p> The operation of <code>select</code>() and <code>pselect</code>() is not affected by the <code>O_NONBLOCK</code> flag. </p>
-<p> On some other UNIX systems, <code>select</code>() can fail with the error <code>EAGAIN</code> if the system fails to allocate kernel-internal resources, rather than <code>ENOMEM</code> as Linux does. POSIX specifies this error for <code><a href="/docs/linux/man/2-poll/">poll</a></code>(2), but not for <code>select</code>(). Portable programs may wish to check for <code>EAGAIN</code> and loop, just as with <code>EINTR</code>.</p>
-<h3>The self-pipe trick</h3>
-<p>On systems that lack <code>pselect</code>(), reliable (and more portable) signal trapping can be achieved using the self-pipe trick. In this technique, a signal handler writes a byte to a pipe whose other end is monitored by <code>select</code>() in the main program. (To avoid possibly blocking when writing to a pipe that may be full or reading from a pipe that may be empty, nonblocking I/O is used when reading from and writing to the pipe.)</p>
-<h3>Emulating <a href="/docs/linux/man/3-usleep/">usleep</a>(3)</h3>
-<p>Before the advent of <code><a href="/docs/linux/man/3-usleep/">usleep</a></code>(3), some code employed a call to <code>select</code>() with all three sets empty, <i>nfds</i> zero, and a non-NULL <i>timeout</i> as a fairly portable way to sleep with subsecond precision.</p>
-<h3>Correspondence between select() and poll() notifications</h3>
-<p>Within the Linux kernel source, we find the following definitions which show the correspondence between the readable, writable, and exceptional condition notifications of <code>select</code>() and the event notifications provided by <code><a href="/docs/linux/man/2-poll/">poll</a></code>(2) and <code><a href="/docs/linux/man/7-epoll/">epoll</a></code>(7): </p>
-<p> #define POLLIN_SET (EPOLLRDNORM | EPOLLRDBAND | EPOLLIN |<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;EPOLLHUP | EPOLLERR)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Ready for reading&nbsp;*/ #define POLLOUT_SET (EPOLLWRBAND | EPOLLWRNORM | EPOLLOUT |<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;EPOLLERR)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Ready for writing&nbsp;*/ #define POLLEX_SET (EPOLLPRI)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Exceptional condition&nbsp;*/</p>
-<h3>Multithreaded applications</h3>
-<p>If a file descriptor being monitored by <code>select</code>() is closed in another thread, the result is unspecified. On some UNIX systems, <code>select</code>() unblocks and returns, with an indication that the file descriptor is ready (a subsequent I/O operation will likely fail with an error, unless another process reopens file descriptor between the time <code>select</code>() returned and the I/O operation is performed). On Linux (and some other systems), closing the file descriptor in another thread has no effect on <code>select</code>(). In summary, any application that relies on a particular behavior in this scenario must be considered buggy.</p>
-<h3>C library/kernel differences</h3>
-<p>The Linux kernel allows file descriptor sets of arbitrary size, determining the length of the sets to be checked from the value of <i>nfds</i>. However, in the glibc implementation, the <i>fd_set</i> type is fixed in size. See also BUGS. </p>
-<p> The <code>pselect</code>() interface described in this page is implemented by glibc. The underlying Linux system call is named <code>pselect6</code>(). This system call has somewhat different behavior from the glibc wrapper function. </p>
-<p> The Linux <code>pselect6</code>() system call modifies its <i>timeout</i> argument. However, the glibc wrapper function hides this behavior by using a local variable for the timeout argument that is passed to the system call. Thus, the glibc <code>pselect</code>() function does not modify its <i>timeout</i> argument; this is the behavior required by POSIX.1-2001. </p>
-<p> The final argument of the <code>pselect6</code>() system call is not a <i>sigset_t&nbsp;*</i> pointer, but is instead a structure of the form: </p>
-<p> struct {<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;const kernel_sigset_t&nbsp;*ss;&nbsp;&nbsp;&nbsp;/*&nbsp;Pointer to signal set&nbsp;*/<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;size_t ss_len;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Size&nbsp;(in bytes)&nbsp;of object<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pointed to by&nbsp;&#8216;ss&#8217;&nbsp;*/ }; </p>
-<p> This allows the system call to obtain both a pointer to the signal set and its size, while allowing for the fact that most architectures support a maximum of 6 arguments to a system call. See <code><a href="/docs/linux/man/2-sigprocmask/">sigprocmask</a></code>(2) for a discussion of the difference between the kernel and libc notion of the signal set.</p>
-<h3>Historical glibc details</h3>
-<p>Glibc 2.0 provided an incorrect version of <code>pselect</code>() that did not take a <i>sigmask</i> argument. </p>
-<p> In glibc versions 2.1 to 2.2.1, one must define <code>_GNU_SOURCE</code> in order to obtain the declaration of <code>pselect</code>() from <i>&lt;sys/select.h&gt;</i>.</p>
-<h2>Bugs</h2>
-<p>POSIX allows an implementation to define an upper limit, advertised via the constant <code>FD_SETSIZE</code>, on the range of file descriptors that can be specified in a file descriptor set. The Linux kernel imposes no fixed limit, but the glibc implementation makes <i>fd_set</i> a fixed-size type, with <code>FD_SETSIZE</code> defined as 1024, and the <code>FD_*</code>() macros operating according to that limit. To monitor file descriptors greater than 1023, use <code><a href="/docs/linux/man/2-poll/">poll</a></code>(2) or <code><a href="/docs/linux/man/7-epoll/">epoll</a></code>(7) instead. </p>
-<p> According to POSIX, <code>select</code>() should check all specified file descriptors in the three file descriptor sets, up to the limit <i>nfds-1</i>. However, the current implementation ignores any file descriptor in these sets that is greater than the maximum file descriptor number that the process currently has open. According to POSIX, any such file descriptor that is specified in one of the sets should result in the error <code>EBADF</code>. </p>
-<p> Starting with version 2.1, glibc provided an emulation of <code>pselect</code>() that was implemented using <code><a href="/docs/linux/man/2-sigprocmask/">sigprocmask</a></code>(2) and <code>select</code>(). This implementation remained vulnerable to the very race condition that <code>pselect</code>() was designed to prevent. Modern versions of glibc use the (race-free) <code>pselect</code>() system call on kernels where it is provided. </p>
-<p> On Linux, <code>select</code>() may report a socket file descriptor as &quot;ready for reading&quot;, while nevertheless a subsequent read blocks. This could for example happen when data has arrived but upon examination has the wrong checksum and is discarded. There may be other circumstances in which a file descriptor is spuriously reported as ready. Thus it may be safer to use <code>O_NONBLOCK</code> on sockets that should not block. </p>
-<p> On Linux, <code>select</code>() also modifies <i>timeout</i> if the call is interrupted by a signal handler (i.e., the <code>EINTR</code> error return). This is not permitted by POSIX.1. The Linux <code>pselect</code>() system call has the same behavior, but the glibc wrapper hides this behavior by internally copying the <i>timeout</i> to a local variable and passing that variable to the system call.</p>
-<h2>Examples</h2>
-<p>#include &lt;stdio.h&gt; #include &lt;stdlib.h&gt; #include &lt;sys/select.h&gt; </p>
-<p> int main(void) {<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;fd_set rfds;<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;struct timeval tv;<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;int retval; </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Watch stdin&nbsp;(fd 0)&nbsp;to see when it has input.&nbsp;*/ </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;FD_ZERO(&amp;rfds);<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;FD_SET(0,&nbsp;&amp;rfds); </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Wait up to five seconds.&nbsp;*/ </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;tv.tv_sec&nbsp;=&nbsp;5;<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;tv.tv_usec&nbsp;=&nbsp;0; </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;retval&nbsp;=&nbsp;select(1,&nbsp;&amp;rfds, NULL, NULL,&nbsp;&amp;tv);<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Don&#8217;t rely on the value of tv now!&nbsp;*/ </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(retval&nbsp;==&nbsp;-1)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;perror(&quot;select()&quot;);<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;else if&nbsp;(retval)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;Data is available now.
-&quot;);<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;FD_ISSET(0,&nbsp;&amp;rfds)&nbsp;will be true.&nbsp;*/<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;else<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;No data within five seconds.
-&quot;); </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_SUCCESS); }</p>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/2-accept/">accept</a></code>(2), <code><a href="/docs/linux/man/2-connect/">connect</a></code>(2), <code><a href="/docs/linux/man/2-poll/">poll</a></code>(2), <code><a href="/docs/linux/man/2-read/">read</a></code>(2), <code><a href="/docs/linux/man/2-recv/">recv</a></code>(2), <code><a href="/docs/linux/man/2-restart_syscall/">restart_syscall</a></code>(2), <code><a href="/docs/linux/man/2-send/">send</a></code>(2), <code><a href="/docs/linux/man/2-sigprocmask/">sigprocmask</a></code>(2), <code><a href="/docs/linux/man/2-write/">write</a></code>(2), <code><a href="/docs/linux/man/7-epoll/">epoll</a></code>(7), <code><a href="/docs/linux/man/7-time/">time</a></code>(7) </p>
-<p> For a tutorial with discussion and examples, see <code><a href="/docs/linux/man/2-select_tut/">select_tut</a></code>(2).</p>
-<h2>Colophon</h2>
-<p>This page is part of release 5.10 of the Linux <i>man-pages</i> project. A description of the project, information about reporting bugs, and the latest version of this page, can be found at <a rel="nofollow" href="https://www.kernel.org/doc/man-pages/.">https://www.kernel.org/doc/man-pages/.</a></p>
+<p><i>sigmask</i> is a pointer to a signal mask (see <b><a href="/docs/linux/man/2-sigprocmask/">sigprocmask</a></b>(2)); if it is not NULL, then <b>pselect</b>() first replaces the current signal mask by the one pointed to by <i>sigmask</i>, then does the &quot;select&quot; function, and then restores the original signal mask. (If <i>sigmask</i> is NULL, the signal mask is not modified during the <b>pselect</b>() call.)</p>
+<p>Other than the difference in the precision of the <i>timeout</i> argument, the following <b>pselect</b>() call:</p>
+
+<pre>ready = pselect(nfds, &amp;readfds, &amp;writefds, &amp;exceptfds,
+                timeout, &amp;sigmask);
+</pre><p>is equivalent to <i>atomically</i> executing the following calls:</p>
+
+<pre>sigset_t origmask;
+pthread_sigmask(SIG_SETMASK, &amp;sigmask, &amp;origmask);
+ready = select(nfds, &amp;readfds, &amp;writefds, &amp;exceptfds, timeout);
+pthread_sigmask(SIG_SETMASK, &amp;origmask, NULL);
+</pre><p>The reason that <b>pselect</b>() is needed is that if one wants to wait for either a signal or for a file descriptor to become ready, then an atomic test is needed to prevent race conditions. (Suppose the signal handler sets a global flag and returns. Then a test of this global flag followed by a call of <b>select</b>() could hang indefinitely if the signal arrived just after the test but just before the call. By contrast, <b>pselect</b>() allows one to first block signals, handle the signals that have come in, then call <b>pselect</b>() with the desired <i>sigmask</i>, avoiding the race.)</p> <h3>The timeout</h3>
+<p>The <i>timeout</i> argument for <b>select</b>() is a structure of the following type:</p>
+
+<pre>struct timeval {
+    time_t      tv_sec;         /* seconds */
+    suseconds_t tv_usec;        /* microseconds */
+};
+</pre><p>The corresponding argument for <b>pselect</b>() is a <b><a href="/docs/linux/man/3-timespec/">timespec</a></b>(3) structure.</p>
+<p>On Linux, <b>select</b>() modifies <i>timeout</i> to reflect the amount of time not slept; most other implementations do not do this. (POSIX.1 permits either behavior.) This causes problems both when Linux code which reads <i>timeout</i> is ported to other operating systems, and when code is ported to Linux that reuses a <i>struct timeval</i> for multiple <b>select</b>()s in a loop without reinitializing it. Consider <i>timeout</i> to be undefined after <b>select</b>() returns.</p> <h2>RETURN VALUE</h2>
+<p>On success, <b>select</b>() and <b>pselect</b>() return the number of file descriptors contained in the three returned descriptor sets (that is, the total number of bits that are set in <i>readfds</i>, <i>writefds</i>, <i>exceptfds</i>). The return value may be zero if the timeout expired before any file descriptors became ready.</p>
+<p>On error, -1 is returned, and <i>errno</i> is set to indicate the error; the file descriptor sets are unmodified, and <i>timeout</i> becomes undefined.</p> <h2>ERRORS</h2>
+<dl> 
+<dt><b>EBADF</b></dt> 
+<dd>An invalid file descriptor was given in one of the sets. (Perhaps a file descriptor that was already closed, or one on which an error has occurred.) However, see BUGS.</dd> 
+<dt><b>EINTR</b></dt> 
+<dd>A signal was caught; see <b><a href="/docs/linux/man/7-signal/">signal</a></b>(7).</dd> 
+<dt><b>EINVAL</b></dt> 
+<dd><i>nfds</i> is negative or exceeds the <b>RLIMIT_NOFILE</b> resource limit (see <b><a href="/docs/linux/man/2-getrlimit/">getrlimit</a></b>(2)).</dd> 
+<dt><b>EINVAL</b></dt> 
+<dd>The value contained within <i>timeout</i> is invalid.</dd> 
+<dt><b>ENOMEM</b></dt> 
+<dd>Unable to allocate memory for internal tables.</dd>
+</dl> <h2>VERSIONS</h2>
+<p>On some other UNIX systems, <b>select</b>() can fail with the error <b>EAGAIN</b> if the system fails to allocate kernel-internal resources, rather than <b>ENOMEM</b> as Linux does. POSIX specifies this error for <b><a href="/docs/linux/man/2-poll/">poll</a></b>(2), but not for <b>select</b>(). Portable programs may wish to check for <b>EAGAIN</b> and loop, just as with <b>EINTR</b>.</p> <h2>STANDARDS</h2>
+<p>POSIX.1-2024.</p> <h2>HISTORY</h2>
+<dl> 
+<dt><b>select</b>()</dt> 
+<dd>POSIX.1-2001, 4.4BSD (first appeared in 4.2BSD).</dd>
+<dd>Generally portable to/from non-BSD systems supporting clones of the BSD socket layer (including System V variants). However, note that the System V variant typically sets the timeout variable before returning, but the BSD variant does not.</dd></dl>
+<dl> 
+<dt><b>pselect</b>()</dt> 
+<dd>Linux 2.6.16. POSIX.1g, POSIX.1-2001.</dd>
+<dd>Prior to this, it was emulated in glibc (but see BUGS).</dd></dl>
+<dl> 
+<dt><b>fd_set</b></dt> 
+<dd>POSIX.1-2001.</dd>
+</dl> <h2>NOTES</h2>
+<p>The following header also provides the <i>fd_set</i> type: <i>&lt;sys/time.h&gt;</i>.</p>
+<p>An <i>fd_set</i> is a fixed size buffer. Executing <b>FD_CLR</b>() or <b>FD_SET</b>() with a value of <i>fd</i> that is negative or is equal to or larger than <b>FD_SETSIZE</b> will result in undefined behavior. Moreover, POSIX requires <i>fd</i> to be a valid file descriptor.</p>
+<p>The operation of <b>select</b>() and <b>pselect</b>() is not affected by the <b>O_NONBLOCK</b> flag.</p> <h3>The self-pipe trick</h3>
+<p>On systems that lack <b>pselect</b>(), reliable (and more portable) signal trapping can be achieved using the self-pipe trick. In this technique, a signal handler writes a byte to a pipe whose other end is monitored by <b>select</b>() in the main program. (To avoid possibly blocking when writing to a pipe that may be full or reading from a pipe that may be empty, nonblocking I/O is used when reading from and writing to the pipe.)</p> <h3>Emulating <a href="/docs/linux/man/3-usleep/">usleep</a>(3)</h3>
+<p>Before the advent of <b><a href="/docs/linux/man/3-usleep/">usleep</a></b>(3), some code employed a call to <b>select</b>() with all three sets empty, <i>nfds</i> zero, and a non-NULL <i>timeout</i> as a fairly portable way to sleep with subsecond precision.</p> <h3>Correspondence between select() and poll() notifications</h3>
+<p>Within the Linux kernel source, we find the following definitions which show the correspondence between the readable, writable, and exceptional condition notifications of <b>select</b>() and the event notifications provided by <b><a href="/docs/linux/man/2-poll/">poll</a></b>(2) and <b><a href="/docs/linux/man/7-epoll/">epoll</a></b>(7):</p>
+
+<pre>#define POLLIN_SET  (EPOLLRDNORM | EPOLLRDBAND | EPOLLIN |
+                     EPOLLHUP | EPOLLERR)
+                   /* Ready for reading */
+#define POLLOUT_SET (EPOLLWRBAND | EPOLLWRNORM | EPOLLOUT |
+                     EPOLLERR)
+                   /* Ready for writing */
+#define POLLEX_SET  (EPOLLPRI)
+                   /* Exceptional condition */
+</pre><h3>Multithreaded applications</h3>
+<p>If a file descriptor being monitored by <b>select</b>() is closed in another thread, the result is unspecified. On some UNIX systems, <b>select</b>() unblocks and returns, with an indication that the file descriptor is ready (a subsequent I/O operation will likely fail with an error, unless another process reopens the file descriptor between the time <b>select</b>() returned and the I/O operation is performed). On Linux (and some other systems), closing the file descriptor in another thread has no effect on <b>select</b>(). In summary, any application that relies on a particular behavior in this scenario must be considered buggy.</p> <h3>C library/kernel differences</h3>
+<p>The Linux kernel allows file descriptor sets of arbitrary size, determining the length of the sets to be checked from the value of <i>nfds</i>. However, in the glibc implementation, the <i>fd_set</i> type is fixed in size. See also BUGS.</p>
+<p>The <b>pselect</b>() interface described in this page is implemented by glibc. The underlying Linux system call is named <b>pselect6</b>(). This system call has somewhat different behavior from the glibc wrapper function.</p>
+<p>The Linux <b>pselect6</b>() system call modifies its <i>timeout</i> argument. However, the glibc wrapper function hides this behavior by using a local variable for the timeout argument that is passed to the system call. Thus, the glibc <b>pselect</b>() function does not modify its <i>timeout</i> argument; this is the behavior required by POSIX.1-2001.</p>
+<p>The final argument of the <b>pselect6</b>() system call is not a <i>sigset_t *</i> pointer, but is instead a structure of the form:</p>
+
+<pre>struct {
+    const kernel_sigset_t *ss;   /* Pointer to signal set */
+    size_t ss_len;               /* Size (in bytes) of object
+                                    pointed to by 'ss' */
+};
+</pre><p>This allows the system call to obtain both a pointer to the signal set and its size, while allowing for the fact that most architectures support a maximum of 6 arguments to a system call. See <b><a href="/docs/linux/man/2-sigprocmask/">sigprocmask</a></b>(2) for a discussion of the difference between the kernel and libc notion of the signal set.</p> <h3>Historical glibc details</h3>
+<p>glibc 2.0 provided an incorrect version of <b>pselect</b>() that did not take a <i>sigmask</i> argument.</p>
+<p>From glibc 2.1 to glibc 2.2.1, one must define <b>_GNU_SOURCE</b> in order to obtain the declaration of <b>pselect</b>() from <i>&lt;sys/select.h&gt;</i>.</p> <h2>BUGS</h2>
+<p>POSIX allows an implementation to define an upper limit, advertised via the constant <b>FD_SETSIZE</b>, on the range of file descriptors that can be specified in a file descriptor set. The Linux kernel imposes no fixed limit, but the glibc implementation makes <i>fd_set</i> a fixed-size type, with <b>FD_SETSIZE</b> defined as 1024, and the <b>FD_*</b>() macros operating according to that limit. To monitor file descriptors greater than 1023, use <b><a href="/docs/linux/man/2-poll/">poll</a></b>(2) or <b><a href="/docs/linux/man/7-epoll/">epoll</a></b>(7) instead.</p>
+<p>The implementation of the <i>fd_set</i> arguments as value-result arguments is a design error that is avoided in <b><a href="/docs/linux/man/2-poll/">poll</a></b>(2) and <b><a href="/docs/linux/man/7-epoll/">epoll</a></b>(7).</p>
+<p>According to POSIX, <b>select</b>() should check all specified file descriptors in the three file descriptor sets, up to the limit <i>nfds-1</i>. However, the current implementation ignores any file descriptor in these sets that is greater than the maximum file descriptor number that the process currently has open. According to POSIX, any such file descriptor that is specified in one of the sets should result in the error <b>EBADF</b>.</p>
+<p>Starting with glibc 2.1, glibc provided an emulation of <b>pselect</b>() that was implemented using <b><a href="/docs/linux/man/2-sigprocmask/">sigprocmask</a></b>(2) and <b>select</b>(). This implementation remained vulnerable to the very race condition that <b>pselect</b>() was designed to prevent. Modern versions of glibc use the (race-free) <b>pselect</b>() system call on kernels where it is provided.</p>
+<p>On Linux, <b>select</b>() may report a socket file descriptor as &quot;ready for reading&quot;, while nevertheless a subsequent read blocks. This could for example happen when data has arrived but upon examination has the wrong checksum and is discarded. There may be other circumstances in which a file descriptor is spuriously reported as ready. Thus it may be safer to use <b>O_NONBLOCK</b> on sockets that should not block.</p>
+<p>On Linux, <b>select</b>() also modifies <i>timeout</i> if the call is interrupted by a signal handler (i.e., the <b>EINTR</b> error return). This is not permitted by POSIX.1. The Linux <b>pselect</b>() system call has the same behavior, but the glibc wrapper hides this behavior by internally copying the <i>timeout</i> to a local variable and passing that variable to the system call.</p> <h2>EXAMPLES</h2>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;sys/select.h&gt;
+#include &lt;sys/time.h&gt;
+int
+main(void)
+{
+    int             retval;
+    fd_set          rfds;
+    struct timeval  tv;
+    /* Watch stdin (fd 0) to see when it has input.  */
+    FD_ZERO(&amp;rfds);
+    FD_SET(0, &amp;rfds);
+    /* Wait up to five seconds.  */
+    tv.tv_sec = 5;
+    tv.tv_usec = 0;
+    retval = select(1, &amp;rfds, NULL, NULL, &amp;tv);
+    /* Don't rely on the value of tv now! */
+    if (retval == -1)
+        perror(&quot;select()&quot;);
+    else if (retval)
+        printf(&quot;Data is available now.\n&quot;);
+        /* FD_ISSET(0, &amp;rfds) will be true.  */
+    else
+        printf(&quot;No data within five seconds.\n&quot;);
+    exit(EXIT_SUCCESS);
+}
+</pre> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/2-accept/">accept</a></b>(2), <b><a href="/docs/linux/man/2-connect/">connect</a></b>(2), <b><a href="/docs/linux/man/2-poll/">poll</a></b>(2), <b><a href="/docs/linux/man/2-read/">read</a></b>(2), <b><a href="/docs/linux/man/2-recv/">recv</a></b>(2), <b><a href="/docs/linux/man/2-restart_syscall/">restart_syscall</a></b>(2), <b><a href="/docs/linux/man/2-send/">send</a></b>(2), <b><a href="/docs/linux/man/2-sigprocmask/">sigprocmask</a></b>(2), <b><a href="/docs/linux/man/2-write/">write</a></b>(2), <b><a href="/docs/linux/man/3-timespec/">timespec</a></b>(3), <b><a href="/docs/linux/man/7-epoll/">epoll</a></b>(7), <b><a href="/docs/linux/man/7-time/">time</a></b>(7)</p>
+<p>For a tutorial with discussion and examples, see <b><a href="/docs/linux/man/2-select_tut/">select_tut</a></b>(2).</p>

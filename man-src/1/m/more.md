@@ -5,143 +5,111 @@ name: "more"
 section: "1"
 letter: "m"
 url: "/docs/linux/man/1-more/"
-description: "more – file perusal filter for crt viewing"
+description: "more – display the contents of a file in a terminal"
 ---
 
-<p> more &#8211; file perusal filter for crt viewing </p>
-<h2>SYNOPSIS</h2>
-<p> <code>more</code> [options] <i>file</i> &#8230;</p>
-<h2>DESCRIPTION</h2>
-<p> <code>more</code> is a filter for paging through text one screenful at a time. This version is especially primitive. Users should realize that <code><a href="/docs/linux/man/1-less/">less</a></code>(1) provides <code><a href="/docs/linux/man/1-more/">more</a></code>(1) emulation plus extensive enhancements.</p>
-<h2>OPTIONS</h2>
-<p> Options are also taken from the environment variable <code>MORE</code> (make sure to precede them with a dash (<code>--</code>)) but command-line options will override those. </p>
-<p> <code>-d</code>, <code>--silent</code></p>
-<dl>
-<dd> Prompt with &quot;[Press space to continue, &#8216;q&#8217; to quit.]&quot;, and display &quot;[Press &#8216;h&#8217; for instructions.]&quot; instead of ringing the bell when an illegal key is pressed.</dd></dl>
-<p> <code>-l</code>, <code>--logical</code></p>
-<dl>
-<dd> Do not pause after any line containing a <code>^L</code> (form feed).</dd></dl>
-<p> <code>-f</code>, <code>--no-pause</code></p>
-<dl>
-<dd> Count logical lines, rather than screen lines (i.e., long lines are not folded).</dd></dl>
-<p> <code>-p</code>, <code>--print-over</code></p>
-<dl>
-<dd> Do not scroll. Instead, clear the whole screen and then display the text. Notice that this option is switched on automatically if the executable is named <code>page</code>.</dd></dl>
-<p> <code>-c</code>, <code>--clean-print</code></p>
-<dl>
-<dd> Do not scroll. Instead, paint each screen from the top, clearing the remainder of each line as it is displayed.</dd></dl>
-<p> <code>-s</code>, <code>--squeeze</code></p>
-<dl>
-<dd> Squeeze multiple blank lines into one.</dd></dl>
-<p> <code>-u</code>, <code>--plain</code></p>
-<dl>
-<dd> Suppress underlining. This option is silently ignored as backwards compatibility.</dd></dl>
-<p> <code>-n</code>, <code>--lines</code> <i>number</i></p>
-<dl>
-<dd> Specify the <i>number</i> of lines per screenful. The <i>number</i> argument is a positive decimal integer. The <code>--lines</code> option shall override any values obtained from any other source, such as number of lines reported by terminal.</dd></dl>
-<p> <code>--</code><i>number</i></p>
-<dl>
-<dd> A numeric option means the same as <code>--lines</code> option argument.</dd></dl>
-<p> <code>+</code><i>number</i></p>
-<dl>
-<dd> Start displaying each file at line <i>number</i>.</dd></dl>
-<p> <code>+</code>/<i>string</i></p>
-<dl>
-<dd> The <i>string</i> to be searched in each file before starting to display it.</dd></dl>
-<p> <code>--help</code></p>
-<dl>
-<dd> Display help text and exit.</dd></dl>
-<p> <code>-V</code>, <code>--version</code></p>
-<dl>
-<dd> Display version information and exit.</dd></dl>
-<h2>COMMANDS</h2>
-<p> Interactive commands for <code>more</code> are based on <code><a href="/docs/linux/man/1-vi/">vi</a></code>(1). Some commands may be preceded by a decimal number, called k in the descriptions below. In the following descriptions, <code>^X</code> means <code>control-X</code>. </p>
-<p> <code>h</code> or <code>?</code></p>
-<dl>
-<dd> Help; display a summary of these commands. If you forget all other commands, remember this one.</dd></dl>
-<p> <code>SPACE</code></p>
-<dl>
-<dd> Display next k lines of text. Defaults to current screen size.</dd></dl>
-<p> <code>z</code></p>
-<dl>
-<dd> Display next k lines of text. Defaults to current screen size. Argument becomes new default.</dd></dl>
-<p> <code>RETURN</code></p>
-<dl>
-<dd> Display next k lines of text. Defaults to 1. Argument becomes new default.</dd></dl>
-<p> <code>d</code> or <code>^D</code></p>
-<dl>
-<dd> Scroll k lines. Default is current scroll size, initially 11. Argument becomes new default.</dd></dl>
-<p> <code>q</code> or <code>Q</code> or <code>INTERRUPT</code></p>
-<dl>
-<dd> Exit.</dd></dl>
-<p> <code>s</code></p>
-<dl>
-<dd> Skip forward k lines of text. Defaults to 1.</dd></dl>
-<p> <code>f</code></p>
-<dl>
-<dd> Skip forward k screenfuls of text. Defaults to 1.</dd></dl>
-<p> <code>b</code> or <code>^B</code></p>
-<dl>
-<dd> Skip backwards k screenfuls of text. Defaults to 1. Only works with files, not pipes.</dd></dl>
-<p> <code>&#8216;</code></p>
-<dl>
-<dd> Go to the place where the last search started.</dd></dl>
-<p> <code>=</code></p>
-<dl>
-<dd> Display current line number.</dd></dl>
-<p> <code>/pattern</code></p>
-<dl>
-<dd> Search for kth occurrence of regular expression. Defaults to 1.</dd></dl>
-<p> <code>n</code></p>
-<dl>
-<dd> Search for kth occurrence of last regular expression. Defaults to 1.</dd></dl>
-<p> <code>!command</code> or <code>:!command</code></p>
-<dl>
-<dd> Execute <i>command</i> in a subshell.</dd></dl>
-<p> <code>v</code></p>
-<dl>
-<dd> Start up an editor at current line. The editor is taken from the environment variable <code>VISUAL</code> if defined, or <code>EDITOR</code> if <code>VISUAL</code> is not defined, or defaults to <code><a href="/docs/linux/man/1-vi/">vi</a></code>(1) if neither <code>VISUAL</code> nor <code>EDITOR</code> is defined.</dd></dl>
-<p> <code>^L</code></p>
-<dl>
-<dd> Redraw screen.</dd></dl>
-<p> <code>:n</code></p>
-<dl>
-<dd> Go to kth next file. Defaults to 1.</dd></dl>
-<p> <code>:p</code></p>
-<dl>
-<dd> Go to kth previous file. Defaults to 1.</dd></dl>
-<p> <code>:f</code></p>
-<dl>
-<dd> Display current file name and line number.</dd></dl>
-<p> <code>.</code></p>
-<dl>
-<dd> Repeat previous command.</dd></dl>
-<h2>ENVIRONMENT</h2>
-<p> The <code>more</code> command respects the following environment variables, if they exist: </p>
-<p> <code>MORE</code></p>
-<dl>
-<dd> This variable may be set with favored options to <code>more</code>.</dd></dl>
-<p> <code>SHELL</code></p>
-<dl>
-<dd> Current shell in use (normally set by the shell at login time).</dd></dl>
-<p> <code>TERM</code></p>
-<dl>
-<dd> The terminal type used by <code>more</code> to get the terminal characteristics necessary to manipulate the screen.</dd></dl>
-<p> <code>VISUAL</code></p>
-<dl>
-<dd> The editor the user prefers. Invoked when command key <i>v</i> is pressed.</dd></dl>
-<p> <code>EDITOR</code></p>
-<dl>
-<dd> The editor of choice when <code>VISUAL</code> is not specified.</dd></dl>
-<h2>HISTORY</h2>
-<p> The <code>more</code> command appeared in 3.0BSD. This man page documents <code>more</code> version 5.19 (Berkeley 6/29/88), which is currently in use in the Linux community. Documentation was produced using several other versions of the man page, and extensive inspection of the source code.</p>
-<h2>AUTHORS</h2>
-<p> Eric Shienbrood, UC Berkeley. </p>
-<p> Modified by Geoff Peck, UCB to add underlining, single spacing. </p>
-<p> Modified by John Foderaro, UCB to add -c and MORE environment variable.</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-less/">less</a></code>(1), <code><a href="/docs/linux/man/1-vi/">vi</a></code>(1)</p>
-<h2>REPORTING BUGS</h2>
-<p> For bug reports, use the issue tracker at <i></i> &lt;<a rel="nofollow" href="https://github.com/karelzak/util-linux/issues">https://github.com/karelzak/util-linux/issues</a>&gt;.</p>
-<h2>AVAILABILITY</h2>
-<p> The <code>more</code> command is part of the util-linux package which can be downloaded from <i>Linux Kernel Archive</i> &lt;<a rel="nofollow" href="https://www.kernel.org/pub/linux/utils/util-linux/">https://www.kernel.org/pub/linux/utils/util-linux/</a>&gt;. </p>
+<p>more – display the contents of a file in a terminal</p> <h2>SYNOPSIS</h2>
+<pre><code>more [options] file ...</code></pre><h2>DESCRIPTION</h2>
+<p><b>more</b> is a filter for paging through text one screenful at a time. This version is especially primitive. Users should realize that <b><a href="/docs/linux/man/1-less/">less</a></b>(1) provides <b><a href="/docs/linux/man/1-more/">more</a></b>(1) emulation plus extensive enhancements.</p> <h2>OPTIONS</h2>
+<p>Options are also taken from the environment variable <b>MORE</b> (make sure to precede them with a dash (<b>-</b>)) but command-line options will override those.</p>
+<p><b>-d</b>, <b>--silent</b></p>
+<p>Prompt with &quot;[Press space to continue, 'q' to quit.]&quot;, and display &quot;[Press 'h' for instructions.]&quot; instead of ringing the bell when an illegal key is pressed.</p>
+<p><b>-l</b>, <b>--logical</b></p>
+<p>Do not pause after any line containing a <b>^L</b> (form feed).</p>
+<p><b>-e</b>, <b>--exit-on-eof</b></p>
+<p>Exit on End-Of-File, enabled by default if POSIXLY_CORRECT environment variable is not set or if not executed on terminal.</p>
+<p><b>-f</b>, <b>--no-pause</b></p>
+<p>Count logical lines, rather than screen lines (i.e., long lines are not folded).</p>
+<p><b>-p</b>, <b>--print-over</b></p>
+<p>Do not scroll. Instead, clear the whole screen and then display the text. Notice that this option is switched on automatically if the executable is named <b>page</b>.</p>
+<p><b>-c</b>, <b>--clean-print</b></p>
+<p>Do not scroll. Instead, paint each screen from the top, clearing the remainder of each line as it is displayed.</p>
+<p><b>-s</b>, <b>--squeeze</b></p>
+<p>Squeeze multiple blank lines into one.</p>
+<p><b>-u</b>, <b>--plain</b></p>
+<p>Suppress underlining. This option is silently ignored as backwards compatibility.</p>
+<p><b>-n</b>, <b>--lines</b> <i>number</i></p>
+<p>Specify the <i>number</i> of lines per screenful. The <i>number</i> argument is a positive decimal integer. The <b>--lines</b> option shall override any values obtained from any other source, such as number of lines reported by terminal.</p>
+<p><b>-</b><i>number</i></p>
+<p>A numeric option means the same as <b>--lines</b> option argument.</p>
+<p><b>+</b><i>number</i></p>
+<p>Start displaying each file at line <i>number</i>.</p>
+<p><b>+</b>/<i>string</i></p>
+<p>The <i>string</i> to be searched in each file before starting to display it.</p>
+<p><b>-h</b>, <b>--help</b></p>
+<p>Display help text and exit.</p>
+<p><b>-V</b>, <b>--version</b></p>
+<p>Display version and exit.</p> <h2>COMMANDS</h2>
+<p>Interactive commands for <b>more</b> are based on <b><a href="/docs/linux/man/1-vi/">vi</a></b>(1). Some commands may be preceded by a decimal number, called k in the descriptions below. In the following descriptions, <b>^X</b> means <b>control-X</b>.</p>
+<p><b>h</b> or <b>?</b></p>
+<p>Help; display a summary of these commands. If you forget all other commands, remember this one.</p>
+<p><b>SPACE</b></p>
+<p>Display next k lines of text. Defaults to current screen size.</p>
+<p><b>z</b></p>
+<p>Display next k lines of text. Defaults to current screen size. Argument becomes new default.</p>
+<p><b>RETURN</b></p>
+<p>Display next k lines of text. Defaults to 1. Argument becomes new default.</p>
+<p><b>d</b> or <b>^D</b></p>
+<p>Scroll k lines. Default is current scroll size, initially 11. Argument becomes new default.</p>
+<p><b>q</b> or <b>Q</b> or <b>INTERRUPT</b></p>
+<p>Exit.</p>
+<p><b>s</b></p>
+<p>Skip forward k lines of text. Defaults to 1.</p>
+<p><b>f</b></p>
+<p>Skip forward k screenfuls of text. Defaults to 1.</p>
+<p><b>b</b> or <b>^B</b></p>
+<p>Skip backwards k screenfuls of text. Defaults to 1. Only works with files, not pipes.</p>
+<p><b>'</b></p>
+<p>Go to the place where the last search started.</p>
+<p><b>=</b></p>
+<p>Display current line number.</p>
+<p><b>/pattern</b></p>
+<p>Search for kth occurrence of regular expression. Defaults to 1.</p>
+<p><b>n</b></p>
+<p>Search for kth occurrence of last regular expression. Defaults to 1.</p>
+<p><b>!command</b> or <b>:!command</b></p>
+<p>Execute <i>command</i> in a subshell.</p>
+<p><b>v</b></p>
+<p>Start up an editor at current line. The editor is taken from the environment variable <b>VISUAL</b> if defined, or <b>EDITOR</b> if <b>VISUAL</b> is not defined, or defaults to <b><a href="/docs/linux/man/1-vi/">vi</a></b>(1) if neither <b>VISUAL</b> nor <b>EDITOR</b> is defined.</p>
+<p><b>^L</b></p>
+<p>Redraw screen.</p>
+<p><b>:n</b></p>
+<p>Go to kth next file. Defaults to 1.</p>
+<p><b>:p</b></p>
+<p>Go to kth previous file. Defaults to 1.</p>
+<p><b>:f</b></p>
+<p>Display current file name and line number.</p>
+<p><b>.</b></p>
+<p>Repeat previous command.</p> <h2>SECURITY</h2>
+<p>When either MORESECURE or PAGERSECURE is set, <b>more</b> will run in &quot;secure&quot; mode and effectively disable the following commands:</p>
+<p><b>!command</b> or <b>:!command</b></p>
+<p>Execute <i>command</i> in a subshell.</p>
+<p><b>v</b></p>
+<p>Start up an editor.</p> <h2>ENVIRONMENT</h2>
+<p>The <b>more</b> command respects the following environment variables, if they exist:</p>
+<p><b>MORE</b></p>
+<p>This variable may be set with favored options to <b>more</b>.</p>
+<p><b>SHELL</b></p>
+<p>Current shell in use (normally set by the shell at login time).</p>
+<p><b>TERM</b></p>
+<p>The terminal type used by <b>more</b> to get the terminal characteristics necessary to manipulate the screen.</p>
+<p><b>VISUAL</b></p>
+<p>The editor the user prefers. Invoked when command key <i>v</i> is pressed.</p>
+<p><b>EDITOR</b></p>
+<p>The editor of choice when <b>VISUAL</b> is not specified.</p>
+<p><b>POSIXLY_CORRECT</b></p>
+<p>Disable exit-on-eof (see option <b>-e</b> for more details).</p>
+<p><b>MORESECURE</b></p>
+<p>Run <b>more</b> in &quot;secure&quot; mode. See SECURITY for details.</p>
+<p><b>PAGERSECURE</b></p>
+<p>Equivalent to MORESECURE.</p>
+<p><b>MORE_SHELL_LINES</b></p>
+<p>Specify the <i>number</i> of lines the shell prompt occupies on the terminal screen. If this value is set, the <i>number</i> of lines for the shell prompt is subtracted from the number of lines used to print a page on the screen. The value must be greater than zero and less than the current number of lines per screen; otherwise it is silently ignored. This is useful in situations where the printed page has to remain on the screen after exiting <b><a href="/docs/linux/man/1-more/">more</a></b>(1) without scrolling up too much as the shell prints a new prompt.</p> <h2>HISTORY</h2>
+<p>The <b>more</b> command appeared in 3.0BSD. This man page documents <b>more</b> version 5.19 (Berkeley 6/29/88), which is currently in use in the Linux community. Documentation was produced using several other versions of the man page, and extensive inspection of the source code.</p> <h2>AUTHORS</h2>
+<p>Eric Shienbrood, UC Berkeley.</p>
+<p>Modified by Geoff Peck, UCB to add underlining, single spacing.</p>
+<p>Modified by John Foderaro, UCB to add -c and MORE environment variable.</p>
+<p>Modified by Christian Goeschel Ndjomouo to add MORESECURE, PAGERSECURE and MORE_SHELL_LINES environment variables, and a SECURITY section</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-less/">less</a></b>(1), <b><a href="/docs/linux/man/1-vi/">vi</a></b>(1)</p> <h2>REPORTING BUGS</h2>
+<p>For bug reports, use the <i>issue tracker</i> &lt;https://github.com/util-linux/util-linux/issues&gt;.</p> <h2>AVAILABILITY</h2>
+<p>The <b>more</b> command is part of the util-linux package which can be downloaded from <i>Linux Kernel Archive</i> &lt;https://www.kernel.org/pub/linux/utils/util-linux/&gt;.</p>

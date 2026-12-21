@@ -7,32 +7,28 @@ url: "/docs/linux/man/8-tc-hfsc/"
 description: "HFSC – Hierarchical Fair Service Curve's control under linux"
 ---
 
-<p>HFSC &#8211; Hierarchical Fair Service Curve&#8217;s control under linux</p>
-<h2>Synopsis</h2>
-<pre>tc qdisc add ... hfsc [ <code>default</code> CLASSID ]
-tc class add ... hfsc [ [ <code>rt</code> SC ] [ <code>ls</code> SC ] | [ <code>sc</code> SC ] ] [ <code>ul</code> SC ]
-<code>rt</code> : realtime service curve
-<code>ls</code> : linkshare service curve
-<code>sc</code> : rt+ls service curve
-<code>ul</code> : upperlimit service curve
-&bull; at least one of <code>rt</code>, <code>ls</code> or <code>sc</code> must be specified
-&bull; <code>ul</code> can only be specified with <code>ls</code> or <code>sc</code>
-<dl><dt>SC := [ [ <code>m1</code> BPS ] <code>d</code> SEC ] <code>m2</code> BPS</dt><dd><code>m1</code> : slope of the first segment
-<code>d</code> : x-coordinate of intersection
-<code>m2</code> : slope of the second segment
-</dd></dl><dl><dt>SC := [ [ <code>umax</code> BYTE ] <code>dmax</code> SEC ] <code>rate</code> BPS</dt><dd><code>umax</code> : maximum unit of work
-<code>dmax</code> : maximum delay
-<code>rate</code> : rate
-</dd></dl></pre>
-<p>For description of BYTE, BPS and SEC &#8211; please see <code>UNITS</code> section of <code><a href="/docs/linux/man/8-tc/">tc</a></code>(8).</p>
-<h2>DESCRIPTION (qdisc)</h2>
-<p>HFSC qdisc has only one optional parameter &#8211; <code>default</code>. CLASSID specifies the minor part of the default classid, where packets not classified by other means (e.g. u32 filter, CLASSIFY target of iptables) will be enqueued. If <code>default</code> is not specified, unclassified packets will be dropped.</p>
-<h2>DESCRIPTION (class)</h2>
-<p>HFSC class is used to create a class hierarchy for HFSC scheduler. For explanation of the algorithm, and the meaning behind <code>rt</code>, <code>ls</code>, <code>sc</code> and <code>ul</code> service curves &#8211; please refer to <code><a href="/docs/linux/man/7-tc-hfsc/">tc-hfsc</a></code>(7). </p>
-<p> As you can see in <code>SYNOPSIS</code>, service curve (SC) can be specified in two ways. Either as maximum delay for certain amount of work, or as a bandwidth assigned for certain amount of time. Obviously, <code>m1</code> is simply <code>umax</code>/<code>dmax</code>. </p>
-<p> Both <code>m2</code> and <code>rate</code> are mandatory. If you omit other parameters, you will specify linear service curve.</p>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/8-tc/">tc</a></code>(8), <code><a href="/docs/linux/man/7-tc-hfsc/">tc-hfsc</a></code>(7), <code><a href="/docs/linux/man/8-tc-stab/">tc-stab</a></code>(8) </p>
-<p> Please direct bugreports and patches to: &lt;netdev [at] vger.kernel.org&gt;</p>
-<h2>Author</h2>
-<p>Manpage created by Michal Soltys (soltys [at] ziu.info)</p>
+<p>HFSC – Hierarchical Fair Service Curve's control under linux</p> <h2>SYNOPSIS</h2>
+<pre><code>tc qdisc add ... hfsc [ default CLASSID ]
+tc class add ... hfsc [ [ rt SC ] [ ls SC ] | [ sc SC ] ] [ ul SC ]
+rt : realtime service curve
+ls : linkshare service curve
+sc : rt+ls service curve
+ul : upperlimit service curve
+• at least one of rt, ls or sc must be specified
+• ul can only be specified with ls or sc</code></pre><dl> 
+<dt>SC := [ [ <b>m1</b> BPS ] <b>d</b> SEC ] <b>m2</b> BPS</dt> 
+<dd> <pre><b>m1</b> : slope of the first segment
+<b>d</b>  : x-coordinate of intersection
+<b>m2</b> : slope of the second segment</pre> </dd> 
+<dt>SC := [ [ <b>umax</b> BYTE ] <b>dmax</b> SEC ] <b>rate</b> BPS</dt> 
+<dd> <pre><b>umax</b> : maximum unit of work
+<b>dmax</b> : maximum delay
+<b>rate</b> : rate</pre> </dd>
+</dl><pre><code></code></pre><p>For description of BYTE, BPS and SEC - please see UNITS section of <a href="/docs/linux/man/8-tc/">tc</a>(8).</p><h2>DESCRIPTION (qdisc)</h2>
+<p>HFSC qdisc has only one optional parameter - <b>default</b>. CLASSID specifies the minor part of the default classid, where packets not classified by other means (e.g. u32 filter, CLASSIFY target of iptables) will be enqueued. If <b>default</b> is not specified, unclassified packets will be dropped.</p> <h2>DESCRIPTION (class)</h2>
+<p>HFSC class is used to create a class hierarchy for HFSC scheduler. For explanation of the algorithm, and the meaning behind <b>rt</b>, <b>ls</b>, <b>sc</b> and <b>ul</b> service curves - please refer to <b><a href="/docs/linux/man/7-tc-hfsc/">tc-hfsc</a></b>(7).</p>
+<p>As you can see in <b>SYNOPSIS</b>, service curve (SC) can be specified in two ways. Either as maximum delay for certain amount of work, or as a bandwidth assigned for certain amount of time. Obviously, <b>m1</b> is simply <b>umax</b>/<b>dmax</b>.</p>
+<p>Both <b>m2</b> and <b>rate</b> are mandatory. If you omit other parameters, you will specify linear service curve.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/8-tc/">tc</a></b>(8), <b><a href="/docs/linux/man/7-tc-hfsc/">tc-hfsc</a></b>(7), <b><a href="/docs/linux/man/8-tc-stab/">tc-stab</a></b>(8)</p>
+<p>Please direct bugreports and patches to: &lt;netdev@vger.kernel.org&gt;</p> <h2>AUTHOR</h2>
+<p>Manpage created by Michal Soltys (soltys@ziu.info)</p>

@@ -8,432 +8,509 @@ url: "/docs/linux/man/1-objcopy/"
 description: "objcopy – copy and translate object files"
 ---
 
-<p> objcopy &#8211; copy and translate object files </p>
-<h2>SYNOPSIS</h2>
-<p> objcopy [<code>-F</code> <i>bfdname</i>|<code>--target=</code><i>bfdname</i>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-I</code>&nbsp;<i>bfdname</i>|<code>--input-target=</code><i>bfdname</i>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-O</code>&nbsp;<i>bfdname</i>|<code>--output-target=</code><i>bfdname</i>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-B</code>&nbsp;<i>bfdarch</i>|<code>--binary-architecture=</code><i>bfdarch</i>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-S</code>|<code>--strip-all</code>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-g</code>|<code>--strip-debug</code>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>--strip-unneeded</code>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-K</code>&nbsp;<i>symbolname</i>|<code>--keep-symbol=</code><i>symbolname</i>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>--keep-file-symbols</code>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>--keep-section-symbols</code>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-N</code>&nbsp;<i>symbolname</i>|<code>--strip-symbol=</code><i>symbolname</i>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>--strip-unneeded-symbol=</code><i>symbolname</i>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-G</code>&nbsp;<i>symbolname</i>|<code>--keep-global-symbol=</code><i>symbolname</i>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>--localize-hidden</code>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-L</code>&nbsp;<i>symbolname</i>|<code>--localize-symbol=</code><i>symbolname</i>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>--globalize-symbol=</code><i>symbolname</i>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>--globalize-symbols=</code><i>filename</i>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-W</code>&nbsp;<i>symbolname</i>|<code>--weaken-symbol=</code><i>symbolname</i>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-w</code>|<code>--wildcard</code>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-x</code>|<code>--discard-all</code>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-X</code>|<code>--discard-locals</code>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-b</code>&nbsp;<i>byte</i>|<code>--byte=</code><i>byte</i>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-i</code>&nbsp;[<i>breadth</i>]|<code>--interleave</code>[=<i>breadth</i>]]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>--interleave-width=</code><i>width</i>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-j</code>&nbsp;<i>sectionpattern</i>|<code>--only-section=</code><i>sectionpattern</i>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-R</code>&nbsp;<i>sectionpattern</i>|<code>--remove-section=</code><i>sectionpattern</i>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>--keep-section=</code><i>sectionpattern</i>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>--remove-relocations=</code><i>sectionpattern</i>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-p</code>|<code>--preserve-dates</code>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-D</code>|<code>--enable-deterministic-archives</code>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-U</code>|<code>--disable-deterministic-archives</code>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>--debugging</code>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>--gap-fill=</code><i>val</i>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>--pad-to=</code><i>address</i>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>--set-start=</code><i>val</i>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>--adjust-start=</code><i>incr</i>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>--change-addresses=</code><i>incr</i>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>--change-section-address</code>&nbsp;<i>sectionpattern</i>{=,+,-}<i>val</i>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>--change-section-lma</code>&nbsp;<i>sectionpattern</i>{=,+,-}<i>val</i>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>--change-section-vma</code>&nbsp;<i>sectionpattern</i>{=,+,-}<i>val</i>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>--change-warnings</code>]&nbsp;[<code>--no-change-warnings</code>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>--set-section-flags</code>&nbsp;<i>sectionpattern</i>=<i>flags</i>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>--set-section-alignment</code>&nbsp;<i>sectionpattern</i>=<i>align</i>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>--add-section</code>&nbsp;<i>sectionname</i>=<i>filename</i>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>--dump-section</code>&nbsp;<i>sectionname</i>=<i>filename</i>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>--update-section</code>&nbsp;<i>sectionname</i>=<i>filename</i>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>--rename-section</code>&nbsp;<i>oldname</i>=<i>newname</i>[,<i>flags</i>]]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>--long-section-names</code>&nbsp;{enable,disable,keep}]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>--change-leading-char</code>]&nbsp;[<code>--remove-leading-char</code>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>--reverse-bytes=</code><i>num</i>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>--srec-len=</code><i>ival</i>]&nbsp;[<code>--srec-forceS3</code>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>--redefine-sym</code>&nbsp;<i>old</i>=<i>new</i>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>--redefine-syms=</code><i>filename</i>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>--weaken</code>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>--keep-symbols=</code><i>filename</i>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>--strip-symbols=</code><i>filename</i>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>--strip-unneeded-symbols=</code><i>filename</i>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>--keep-global-symbols=</code><i>filename</i>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>--localize-symbols=</code><i>filename</i>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>--weaken-symbols=</code><i>filename</i>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>--add-symbol</code>&nbsp;<i>name</i>=[<i>section</i>:]<i>value</i>[,<i>flags</i>]]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>--alt-machine-code=</code><i>index</i>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>--prefix-symbols=</code><i>string</i>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>--prefix-sections=</code><i>string</i>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>--prefix-alloc-sections=</code><i>string</i>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>--add-gnu-debuglink=</code><i>path-to-file</i>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>--only-keep-debug</code>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>--strip-dwo</code>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>--extract-dwo</code>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>--extract-symbol</code>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>--writable-text</code>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>--readonly-text</code>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>--pure</code>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>--impure</code>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>--file-alignment=</code><i>num</i>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>--heap=</code><i>size</i>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>--image-base=</code><i>address</i>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>--section-alignment=</code><i>num</i>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>--stack=</code><i>size</i>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>--subsystem=</code><i>which</i>:<i>major</i>.<i>minor</i>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>--compress-debug-sections</code>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>--decompress-debug-sections</code>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>--elf-stt-common=</code><i>val</i>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>--merge-notes</code>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>--no-merge-notes</code>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>--verilog-data-width=</code><i>val</i>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-v</code>|<code>--verbose</code>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-V</code>|<code>--version</code>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>--help</code>]&nbsp;[<code>--info</code>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>infile</i>&nbsp;[<i>outfile</i>]</p>
-<h2>DESCRIPTION</h2>
-<p> The GNU <code>objcopy</code> utility copies the contents of an object file to another. <code>objcopy</code> uses the GNU BFD Library to read and write the object files. It can write the destination object file in a format different from that of the source object file. The exact behavior of <code>objcopy</code> is controlled by command-line options. Note that <code>objcopy</code> should be able to copy a fully linked file between any two formats. However, copying a relocatable object file between any two formats may not work as expected. </p>
-<p> <code>objcopy</code> creates temporary files to do its translations and deletes them afterward. <code>objcopy</code> uses BFD to do all its translation work; it has access to all the formats described in BFD and thus is able to recognize most formats without being told explicitly. </p>
-<p> <code>objcopy</code> can be used to generate S-records by using an output target of <code>srec</code> (e.g., use <code>-O srec</code>). </p>
-<p> <code>objcopy</code> can be used to generate a raw binary file by using an output target of <code>binary</code> (e.g., use <code>-O binary</code>). When <code>objcopy</code> generates a raw binary file, it will essentially produce a memory dump of the contents of the input object file. All symbols and relocation information will be discarded. The memory dump will start at the load address of the lowest section copied into the output file. </p>
-<p> When generating an S-record or a raw binary file, it may be helpful to use <code>-S</code> to remove sections containing debugging information. In some cases <code>-R</code> will be useful to remove sections which contain information that is not needed by the binary file. </p>
-<p> Note&#8212;<code>objcopy</code> is not able to change the endianness of its input files. If the input format has an endianness (some formats do not), <code>objcopy</code> can only copy the inputs into file formats that have the same endianness or which have no endianness (e.g., <code>srec</code>). (However, see the <code>--reverse-bytes</code> option.)</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><i>infile</i></dt>
-<dt><i>outfile</i></dt>
-<dd> The input and output files, respectively. If you do not specify <i>outfile</i>, <code>objcopy</code> creates a temporary file and destructively renames the result with the name of <i>infile</i>.</dd>
-<dt><code>-I</code> <i>bfdname</i></dt>
-<dt><code>--input-target=</code><i>bfdname</i></dt>
-<dd> Consider the source file&#8217;s object format to be <i>bfdname</i>, rather than attempting to deduce it.</dd>
-<dt><code>-O</code> <i>bfdname</i></dt>
-<dt><code>--output-target=</code><i>bfdname</i></dt>
-<dd> Write the output file using the object format <i>bfdname</i>.</dd>
-<dt><code>-F</code> <i>bfdname</i></dt>
-<dt><code>--target=</code><i>bfdname</i></dt>
-<dd> Use <i>bfdname</i> as the object format for both the input and the output file; i.e., simply transfer data from source to destination with no translation.</dd>
-<dt><code>-B</code> <i>bfdarch</i></dt>
-<dt><code>--binary-architecture=</code><i>bfdarch</i></dt>
-<dd> Useful when transforming a architecture-less input file into an object file. In this case the output architecture can be set to <i>bfdarch</i>. This option will be ignored if the input file has a known <i>bfdarch</i>. You can access this binary data inside a program by referencing the special symbols that are created by the conversion process. These symbols are called _binary_<i>objfile</i>_start, _binary_<i>objfile</i>_end and _binary_<i>objfile</i>_size. e.g. you can transform a picture file into an object file and then access it in your code using these symbols.</dd>
-<dt><code>-j</code> <i>sectionpattern</i></dt>
-<dt><code>--only-section=</code><i>sectionpattern</i></dt>
-<dd> Copy only the indicated sections from the input file to the output file. This option may be given more than once. Note that using this option inappropriately may make the output file unusable. Wildcard characters are accepted in <i>sectionpattern</i>. </dd>
-<p> If the first character of <i>sectionpattern</i> is the exclamation point (!) then matching sections will not be copied, even if earlier use of <code>--only-section</code> on the same command line would otherwise copy it. For example: </p>
-<pre>
-          --only-section=.text.* --only-section=!.text.foo
-</pre>
-<p> will copy all sectinos matching &#8216;.text.*&#8217; but not the section &#8216;.text.foo&#8217;.</p>
-<dt><code>-R</code> <i>sectionpattern</i></dt>
-<dt><code>--remove-section=</code><i>sectionpattern</i></dt>
-<dd> Remove any section matching <i>sectionpattern</i> from the output file. This option may be given more than once. Note that using this option inappropriately may make the output file unusable. Wildcard characters are accepted in <i>sectionpattern</i>. Using both the <code>-j</code> and <code>-R</code> options together results in undefined behaviour. </dd>
-<p> If the first character of <i>sectionpattern</i> is the exclamation point (!) then matching sections will not be removed even if an earlier use of <code>--remove-section</code> on the same command line would otherwise remove it. For example: </p>
-<pre>
-          --remove-section=.text.* --remove-section=!.text.foo
-</pre>
-<p> will remove all sections matching the pattern &#8216;.text.*&#8217;, but will not remove the section &#8216;.text.foo&#8217;.</p>
-<dt><code>--keep-section=</code><i>sectionpattern</i></dt>
-<dd> When removing sections from the output file, keep sections that match <i>sectionpattern</i>.</dd>
-<dt><code>--remove-relocations=</code><i>sectionpattern</i></dt>
-<dd> Remove non-dynamic relocations from the output file for any section matching <i>sectionpattern</i>. This option may be given more than once. Note that using this option inappropriately may make the output file unusable, and attempting to remove a dynamic relocation section such as <code>.rela.plt</code> from an executable or shared library with <code>--remove-relocations=.plt</code> will not work. Wildcard characters are accepted in <i>sectionpattern</i>. For example: </dd>
-<pre>
-          --remove-relocations=.text.*
-</pre>
-<p> will remove the relocations for all sections matching the pattern &#8216;.text.*&#8217;. </p>
-<p> If the first character of <i>sectionpattern</i> is the exclamation point (!) then matching sections will not have their relocation removed even if an earlier use of <code>--remove-relocations</code> on the same command line would otherwise cause the relocations to be removed. For example: </p>
-<pre>
-          --remove-relocations=.text.* --remove-relocations=!.text.foo
-</pre>
-<p> will remove all relocations for sections matching the pattern &#8216;.text.*&#8217;, but will not remove relocations for the section &#8216;.text.foo&#8217;.</p>
-<dt><code>-S</code></dt>
-<dt><code>--strip-all</code></dt>
-<dd> Do not copy relocation and symbol information from the source file. Also deletes debug sections.</dd>
-<dt><code>-g</code></dt>
-<dt><code>--strip-debug</code></dt>
-<dd> Do not copy debugging symbols or sections from the source file.</dd>
-<dt><code>--strip-unneeded</code></dt>
-<dd> Remove all symbols that are not needed for relocation processing in addition to debugging symbols and sections stripped by <code>--strip-debug</code>.</dd>
-<dt><code>-K</code> <i>symbolname</i></dt>
-<dt><code>--keep-symbol=</code><i>symbolname</i></dt>
-<dd> When stripping symbols, keep symbol <i>symbolname</i> even if it would normally be stripped. This option may be given more than once.</dd>
-<dt><code>-N</code> <i>symbolname</i></dt>
-<dt><code>--strip-symbol=</code><i>symbolname</i></dt>
-<dd> Do not copy symbol <i>symbolname</i> from the source file. This option may be given more than once.</dd>
-<dt><code>--strip-unneeded-symbol=</code><i>symbolname</i></dt>
-<dd> Do not copy symbol <i>symbolname</i> from the source file unless it is needed by a relocation. This option may be given more than once.</dd>
-<dt><code>-G</code> <i>symbolname</i></dt>
-<dt><code>--keep-global-symbol=</code><i>symbolname</i></dt>
-<dd> Keep only symbol <i>symbolname</i> global. Make all other symbols local to the file, so that they are not visible externally. This option may be given more than once. Note: this option cannot be used in conjunction with the <code>--globalize-symbol</code> or <code>--globalize-symbols</code> options.</dd>
-<dt><code>--localize-hidden</code></dt>
-<dd> In an ELF object, mark all symbols that have hidden or internal visibility as local. This option applies on top of symbol-specific localization options such as <code>-L</code>.</dd>
-<dt><code>-L</code> <i>symbolname</i></dt>
-<dt><code>--localize-symbol=</code><i>symbolname</i></dt>
-<dd> Convert a global or weak symbol called <i>symbolname</i> into a local symbol, so that it is not visible externally. This option may be given more than once. Note &#8211; unique symbols are not converted.</dd>
-<dt><code>-W</code> <i>symbolname</i></dt>
-<dt><code>--weaken-symbol=</code><i>symbolname</i></dt>
-<dd> Make symbol <i>symbolname</i> weak. This option may be given more than once.</dd>
-<dt><code>--globalize-symbol=</code><i>symbolname</i></dt>
-<dd> Give symbol <i>symbolname</i> global scoping so that it is visible outside of the file in which it is defined. This option may be given more than once. Note: this option cannot be used in conjunction with the <code>-G</code> or <code>--keep-global-symbol</code> options.</dd>
-<dt><code>-w</code></dt>
-<dt><code>--wildcard</code></dt>
-<dd> Permit regular expressions in <i>symbolname</i>s used in other command line options. The question mark (?), asterisk (*), backslash (\) and square brackets ([]) operators can be used anywhere in the symbol name. If the first character of the symbol name is the exclamation point (!) then the sense of the switch is reversed for that symbol. For example: </dd>
-<pre>
-          -w -W !foo -W fo*
-</pre>
-<p> would cause objcopy to weaken all symbols that start with &#8220;fo&#8221; except for the symbol &#8220;foo&#8221;.</p>
-<dt><code>-x</code></dt>
-<dt><code>--discard-all</code></dt>
-<dd> Do not copy non-global symbols from the source file.</dd>
-<dt><code>-X</code></dt>
-<dt><code>--discard-locals</code></dt>
-<dd> Do not copy compiler-generated local symbols. (These usually start with <code>L</code> or <code>.</code>.)</dd>
-<dt><code>-b</code> <i>byte</i></dt>
-<dt><code>--byte=</code><i>byte</i></dt>
-<dd> If interleaving has been enabled via the <code>--interleave</code> option then start the range of bytes to keep at the <i>byte</i>th byte. <i>byte</i> can be in the range from 0 to <i>breadth</i>-1, where <i>breadth</i> is the value given by the <code>--interleave</code> option.</dd>
-<dt><code>-i [</code><i>breadth</i><code>]</code></dt>
-<dt><code>--interleave[=</code><i>breadth</i><code>]</code></dt>
-<dd> Only copy a range out of every <i>breadth</i> bytes. (Header data is not affected). Select which byte in the range begins the copy with the <code>--byte</code> option. Select the width of the range with the <code>--interleave-width</code> option. </dd>
-<p> This option is useful for creating files to program ROM. It is typically used with an <tt>&quot;srec&quot;</tt> output target. Note that <code>objcopy</code> will complain if you do not specify the <code>--byte</code> option as well. </p>
-<p> The default interleave breadth is 4, so with <code>--byte</code> set to 0, <code>objcopy</code> would copy the first byte out of every four bytes from the input to the output.</p>
-<dt><code>--interleave-width=</code><i>width</i></dt>
-<dd> When used with the <code>--interleave</code> option, copy <i>width</i> bytes at a time. The start of the range of bytes to be copied is set by the <code>--byte</code> option, and the extent of the range is set with the <code>--interleave</code> option. </dd>
-<p> The default value for this option is 1. The value of <i>width</i> plus the <i>byte</i> value set by the <code>--byte</code> option must not exceed the interleave breadth set by the <code>--interleave</code> option. </p>
-<p> This option can be used to create images for two 16-bit flashes interleaved in a 32-bit bus by passing <code>-b 0 -i 4 --interleave-width=2</code> and <code>-b 2 -i 4 --interleave-width=2</code> to two <code>objcopy</code> commands. If the input was &#8216;12345678&#8217; then the outputs would be &#8216;1256&#8217; and &#8216;3478&#8217; respectively.</p>
-<dt><code>-p</code></dt>
-<dt><code>--preserve-dates</code></dt>
-<dd> Set the access and modification dates of the output file to be the same as those of the input file.</dd>
-<dt><code>-D</code></dt>
-<dt><code>--enable-deterministic-archives</code></dt>
-<dd> Operate in <i>deterministic</i> mode. When copying archive members and writing the archive index, use zero for UIDs, GIDs, timestamps, and use consistent file modes for all files. </dd>
-<p> If <i>binutils</i> was configured with <code>--enable-deterministic-archives</code>, then this mode is on by default. It can be disabled with the <code>-U</code> option, below.</p>
-<dt><code>-U</code></dt>
-<dt><code>--disable-deterministic-archives</code></dt>
-<dd> Do <i>not</i> operate in <i>deterministic</i> mode. This is the inverse of the <code>-D</code> option, above: when copying archive members and writing the archive index, use their actual UID, GID, timestamp, and file mode values. </dd>
-<p> This is the default unless <i>binutils</i> was configured with <code>--enable-deterministic-archives</code>.</p>
-<dt><code>--debugging</code></dt>
-<dd> Convert debugging information, if possible. This is not the default because only certain debugging formats are supported, and the conversion process can be time consuming.</dd>
-<dt><code>--gap-fill</code> <i>val</i></dt>
-<dd> Fill gaps between sections with <i>val</i>. This operation applies to the <i>load address</i> (LMA) of the sections. It is done by increasing the size of the section with the lower address, and filling in the extra space created with <i>val</i>.</dd>
-<dt><code>--pad-to</code> <i>address</i></dt>
-<dd> Pad the output file up to the load address <i>address</i>. This is done by increasing the size of the last section. The extra space is filled in with the value specified by <code>--gap-fill</code> (default zero).</dd>
-<dt><code>--set-start</code> <i>val</i></dt>
-<dd> Set the start address (also known as the entry address) of the new file to <i>val</i>. Not all object file formats support setting the start address.</dd>
-<dt><code>--change-start</code> <i>incr</i></dt>
-<dt><code>--adjust-start</code> <i>incr</i></dt>
-<dd> Change the start address (also known as the entry address) by adding <i>incr</i>. Not all object file formats support setting the start address.</dd>
-<dt><code>--change-addresses</code> <i>incr</i></dt>
-<dt><code>--adjust-vma</code> <i>incr</i></dt>
-<dd> Change the VMA and LMA addresses of all sections, as well as the start address, by adding <i>incr</i>. Some object file formats do not permit section addresses to be changed arbitrarily. Note that this does not relocate the sections; if the program expects sections to be loaded at a certain address, and this option is used to change the sections such that they are loaded at a different address, the program may fail.</dd>
-<dt><code>--change-section-address</code> <i>sectionpattern</i><code>{=,+,-}</code><i>val</i></dt>
-<dt><code>--adjust-section-vma</code> <i>sectionpattern</i><code>{=,+,-}</code><i>val</i></dt>
-<dd> Set or change both the VMA address and the LMA address of any section matching <i>sectionpattern</i>. If <code>=</code> is used, the section address is set to <i>val</i>. Otherwise, <i>val</i> is added to or subtracted from the section address. See the comments under <code>--change-addresses</code>, above. If <i>sectionpattern</i> does not match any sections in the input file, a warning will be issued, unless <code>--no-change-warnings</code> is used.</dd>
-<dt><code>--change-section-lma</code> <i>sectionpattern</i><code>{=,+,-}</code><i>val</i></dt>
-<dd> Set or change the LMA address of any sections matching <i>sectionpattern</i>. The LMA address is the address where the section will be loaded into memory at program load time. Normally this is the same as the VMA address, which is the address of the section at program run time, but on some systems, especially those where a program is held in ROM, the two can be different. If <code>=</code> is used, the section address is set to <i>val</i>. Otherwise, <i>val</i> is added to or subtracted from the section address. See the comments under <code>--change-addresses</code>, above. If <i>sectionpattern</i> does not match any sections in the input file, a warning will be issued, unless <code>--no-change-warnings</code> is used.</dd>
-<dt><code>--change-section-vma</code> <i>sectionpattern</i><code>{=,+,-}</code><i>val</i></dt>
-<dd> Set or change the VMA address of any section matching <i>sectionpattern</i>. The VMA address is the address where the section will be located once the program has started executing. Normally this is the same as the LMA address, which is the address where the section will be loaded into memory, but on some systems, especially those where a program is held in ROM, the two can be different. If <code>=</code> is used, the section address is set to <i>val</i>. Otherwise, <i>val</i> is added to or subtracted from the section address. See the comments under <code>--change-addresses</code>, above. If <i>sectionpattern</i> does not match any sections in the input file, a warning will be issued, unless <code>--no-change-warnings</code> is used.</dd>
-<dt><code>--change-warnings</code></dt>
-<dt><code>--adjust-warnings</code></dt>
-<dd> If <code>--change-section-address</code> or <code>--change-section-lma</code> or <code>--change-section-vma</code> is used, and the section pattern does not match any sections, issue a warning. This is the default.</dd>
-<dt><code>--no-change-warnings</code></dt>
-<dt><code>--no-adjust-warnings</code></dt>
-<dd> Do not issue a warning if <code>--change-section-address</code> or <code>--adjust-section-lma</code> or <code>--adjust-section-vma</code> is used, even if the section pattern does not match any sections.</dd>
-<dt><code>--set-section-flags</code> <i>sectionpattern</i><code>=</code><i>flags</i></dt>
-<dd> Set the flags for any sections matching <i>sectionpattern</i>. The <i>flags</i> argument is a comma separated string of flag names. The recognized names are <code>alloc</code>, <code>contents</code>, <code>load</code>, <code>noload</code>, <code>readonly</code>, <code>code</code>, <code>data</code>, <code>rom</code>, <code>exclude</code>, <code>share</code>, and <code>debug</code>. You can set the <code>contents</code> flag for a section which does not have contents, but it is not meaningful to clear the <code>contents</code> flag of a section which does have contents&#8212;just remove the section instead. Not all flags are meaningful for all object file formats. In particular the <code>share</code> flag is only meaningful for COFF format files and not for ELF format files.</dd>
-<dt><code>--set-section-alignment</code> <i>sectionpattern</i><code>=</code><i>align</i></dt>
-<dd> Set the alignment for any sections matching <i>sectionpattern</i>. <i>align</i> specifies the alignment in bytes and must be a power of two, i.e. 1, 2, 4, 8&#8230;.</dd>
-<dt><code>--add-section</code> <i>sectionname</i><code>=</code><i>filename</i></dt>
-<dd> Add a new section named <i>sectionname</i> while copying the file. The contents of the new section are taken from the file <i>filename</i>. The size of the section will be the size of the file. This option only works on file formats which can support sections with arbitrary names. Note &#8211; it may be necessary to use the <code>--set-section-flags</code> option to set the attributes of the newly created section.</dd>
-<dt><code>--dump-section</code> <i>sectionname</i><code>=</code><i>filename</i></dt>
-<dd> Place the contents of section named <i>sectionname</i> into the file <i>filename</i>, overwriting any contents that may have been there previously. This option is the inverse of <code>--add-section</code>. This option is similar to the <code>--only-section</code> option except that it does not create a formatted file, it just dumps the contents as raw binary data, without applying any relocations. The option can be specified more than once.</dd>
-<dt><code>--update-section</code> <i>sectionname</i><code>=</code><i>filename</i></dt>
-<dd> Replace the existing contents of a section named <i>sectionname</i> with the contents of file <i>filename</i>. The size of the section will be adjusted to the size of the file. The section flags for <i>sectionname</i> will be unchanged. For ELF format files the section to segment mapping will also remain unchanged, something which is not possible using <code>--remove-section</code> followed by <code>--add-section</code>. The option can be specified more than once. </dd>
-<p> Note &#8211; it is possible to use <code>--rename-section</code> and <code>--update-section</code> to both update and rename a section from one command line. In this case, pass the original section name to <code>--update-section</code>, and the original and new section names to <code>--rename-section</code>.</p>
-<dt><code>--add-symbol</code> <i>name</i><code>=[</code><i>section</i><code>:]</code><i>value</i><code>[,</code><i>flags</i><code>]</code></dt>
-<dd> Add a new symbol named <i>name</i> while copying the file. This option may be specified multiple times. If the <i>section</i> is given, the symbol will be associated with and relative to that section, otherwise it will be an ABS symbol. Specifying an undefined section will result in a fatal error. There is no check for the value, it will be taken as specified. Symbol flags can be specified and not all flags will be meaningful for all object file formats. By default, the symbol will be global. The special flag &#8216;before=<i>othersym</i>&#8216; will insert the new symbol in front of the specified <i>othersym</i>, otherwise the symbol(s) will be added at the end of the symbol table in the order they appear.</dd>
-<dt><code>--rename-section</code> <i>oldname</i><code>=</code><i>newname</i><code>[,</code><i>flags</i><code>]</code></dt>
-<dd> Rename a section from <i>oldname</i> to <i>newname</i>, optionally changing the section&#8217;s flags to <i>flags</i> in the process. This has the advantage over using a linker script to perform the rename in that the output stays as an object file and does not become a linked executable. This option accepts the same set of flags as the <code>--sect-section-flags</code> option. </dd>
-<p> This option is particularly helpful when the input format is binary, since this will always create a section called .data. If for example, you wanted instead to create a section called .rodata containing binary data you could use the following command line to achieve it: </p>
-<pre>
-          objcopy -I binary -O &lt;output_format&gt; -B &lt;architecture&gt; \
+<p>objcopy – copy and translate object files</p> <h2>SYNOPSIS</h2>
+<pre><code>objcopy [-F bfdname|--target=bfdname]
+  
+   [-I bfdname|--input-target=bfdname]
+  
+   [-O bfdname|--output-target=bfdname]
+  
+   [-B bfdarch|--binary-architecture=bfdarch]
+  
+   [-S|--strip-all]
+  
+   [-g|--strip-debug]
+  
+   [--strip-unneeded]
+  
+   [-K symbolname|--keep-symbol=symbolname]
+  
+   [--keep-file-symbols]
+  
+   [--keep-section-symbols]
+  
+   [-N symbolname|--strip-symbol=symbolname]
+  
+   [--strip-unneeded-symbol=symbolname]
+  
+   [-G symbolname|--keep-global-symbol=symbolname]
+  
+   [--localize-hidden]
+  
+   [-L symbolname|--localize-symbol=symbolname]
+  
+   [--globalize-symbol=symbolname]
+  
+   [--globalize-symbols=filename]
+  
+   [-W symbolname|--weaken-symbol=symbolname]
+  
+   [-w|--wildcard]
+  
+   [-x|--discard-all]
+  
+   [-X|--discard-locals]
+  
+   [-b byte|--byte=byte]
+  
+   [-i [breadth]|--interleave[=breadth]]
+  
+   [--interleave-width=width]
+  
+   [-j sectionpattern|--only-section=sectionpattern]
+  
+   [-R
+    sectionpattern|--remove-section=sectionpattern]
+  
+   [--keep-section=sectionpattern]
+  
+   [--remove-relocations=sectionpattern]
+  
+   [--strip-section-headers]
+  
+   [-p|--preserve-dates]
+  
+   [-D|--enable-deterministic-archives]
+  
+   [-U|--disable-deterministic-archives]
+  
+   [--debugging]
+  
+   [--gap-fill=val]
+  
+   [--pad-to=address]
+  
+   [--set-start=val]
+  
+   [--adjust-start=incr]
+  
+   [--change-addresses=incr]
+  
+   [--change-section-address sectionpattern{=,+,-}val]
+  
+   [--change-section-lma sectionpattern{=,+,-}val]
+  
+   [--change-section-vma sectionpattern{=,+,-}val]
+  
+   [--change-warnings] [--no-change-warnings]
+  
+   [--set-section-flags sectionpattern=flags]
+  
+   [--set-section-alignment sectionpattern=align]
+  
+   [--add-section sectionname=filename]
+  
+   [--dump-section sectionname=filename]
+  
+   [--update-section sectionname=filename]
+  
+   [--rename-section oldname=newname[,flags]]
+  
+   [--long-section-names {enable,disable,keep}]
+  
+   [--change-leading-char] [--remove-leading-char]
+  
+   [--reverse-bytes=num]
+  
+   [--srec-len=ival] [--srec-forceS3]
+  
+   [--redefine-sym old=new]
+  
+   [--redefine-syms=filename]
+  
+   [--weaken]
+  
+   [--keep-symbols=filename]
+  
+   [--strip-symbols=filename]
+  
+   [--strip-unneeded-symbols=filename]
+  
+   [--keep-global-symbols=filename]
+  
+   [--localize-symbols=filename]
+  
+   [--weaken-symbols=filename]
+  
+   [--binary-symbol-prefixstring]
+  
+   [--add-symbol
+    name=[section:]value[,flags]]
+  
+   [--alt-machine-code=index]
+  
+   [--prefix-symbols=string]
+  
+   [--prefix-sections=string]
+  
+   [--prefix-alloc-sections=string]
+  
+   [--add-gnu-debuglink=path-to-file]
+  
+   [--only-keep-debug]
+  
+   [--strip-dwo]
+  
+   [--extract-dwo]
+  
+   [--extract-symbol]
+  
+   [--writable-text]
+  
+   [--readonly-text]
+  
+   [--pure]
+  
+   [--impure]
+  
+   [--file-alignment=num]
+  
+   [--heap=reserve[,commit]]
+  
+   [--image-base=address]
+  
+   [--section-alignment=num]
+  
+   [--stack=reserve[,commit]]
+  
+   [--subsystem=which:major.minor]
+  
+   [--compress-debug-sections]
+  
+   [--decompress-debug-sections]
+  
+   [--elf-stt-common=val]
+  
+   [--merge-notes]
+  
+   [--no-merge-notes]
+  
+   [--verilog-data-width=val]
+  
+   [-v|--verbose]
+  
+   [-V|--version]
+  
+   [--help] [--info]
+  
+   infile [outfile]</code></pre><h2>DESCRIPTION</h2>
+<p>The GNU <b>objcopy</b> utility copies the contents of an object file to another. <b>objcopy</b> uses the GNU BFD Library to read and write the object files. It can write the destination object file in a format different from that of the source object file. The exact behavior of <b>objcopy</b> is controlled by command-line options. Note that <b>objcopy</b> should be able to copy a fully linked file between any two formats. However, copying a relocatable object file between any two formats may not work as expected.</p>
+<p><b>objcopy</b> creates temporary files to do its translations and deletes them afterward. <b>objcopy</b> uses BFD to do all its translation work; it has access to all the formats described in BFD and thus is able to recognize most formats without being told explicitly.</p>
+<p><b>objcopy</b> can be used to generate S-records by using an output target of <b>srec</b> (e.g., use <b>-O srec</b>).</p>
+<p><b>objcopy</b> can be used to generate a raw binary file by using an output target of <b>binary</b> (e.g., use <b>-O binary</b>). When <b>objcopy</b> generates a raw binary file, it will essentially produce a memory dump of the contents of the input object file. All symbols and relocation information will be discarded. The memory dump will start at the load address of the lowest section copied into the output file.</p>
+<p>When generating an S-record or a raw binary file, it may be helpful to use <b>-S</b> to remove sections containing debugging information. In some cases <b>-R</b> will be useful to remove sections which contain information that is not needed by the binary file.</p>
+<p>Note---<b>objcopy</b> is not able to change the endianness of its input files. If the input format has an endianness (some formats do not), <b>objcopy</b> can only copy the inputs into file formats that have the same endianness or which have no endianness (e.g., <b>srec</b>). (However, see the <b>--reverse-bytes</b> option.)</p> <h2>OPTIONS</h2>
+<dl> 
+<dt><i>infile</i></dt> 
+ 
+<dt><i>outfile</i></dt> 
+<dd>The input and output files, respectively. If you do not specify <i>outfile</i>, <b>objcopy</b> creates a temporary file and destructively renames the result with the name of <i>infile</i>.</dd> 
+<dt><b>-I</b> <i>bfdname</i></dt> 
+ 
+<dt><b>--input-target=</b><i>bfdname</i></dt> 
+<dd>Consider the source file's object format to be <i>bfdname</i>, rather than attempting to deduce it.</dd> 
+<dt><b>-O</b> <i>bfdname</i></dt> 
+ 
+<dt><b>--output-target=</b><i>bfdname</i></dt> 
+<dd>Write the output file using the object format <i>bfdname</i>.</dd> 
+<dt><b>-F</b> <i>bfdname</i></dt> 
+ 
+<dt><b>--target=</b><i>bfdname</i></dt> 
+<dd>Use <i>bfdname</i> as the object format for both the input and the output file; i.e., simply transfer data from source to destination with no translation.</dd> 
+<dt><b>-B</b> <i>bfdarch</i></dt> 
+ 
+<dt><b>--binary-architecture=</b><i>bfdarch</i></dt> 
+<dd>Useful when transforming a architecture-less input file into an object file. In this case the output architecture can be set to <i>bfdarch</i>. This option will be ignored if the input file has a known <i>bfdarch</i>. You can access this binary data inside a program by referencing the special symbols that are created by the conversion process. These symbols are called _binary_<i>objfile</i>_start, _binary_<i>objfile</i>_end and _binary_<i>objfile</i>_size. e.g. you can transform a picture file into an object file and then access it in your code using these symbols.</dd> 
+<dt><b>-j</b> <i>sectionpattern</i></dt> 
+ 
+<dt><b>--only-section=</b><i>sectionpattern</i></dt> 
+<dd>Copy only the indicated sections from the input file to the output file. This option may be given more than once. Note that using this option inappropriately may make the output file unusable. Wildcard characters are accepted in <i>sectionpattern</i>. <p>If the first character of <i>sectionpattern</i> is the exclamation point (!) then matching sections will not be copied, even if earlier use of <b>--only-section</b> on the same command line would otherwise copy it. For example:</p>  <pre>          --only-section=.text.* --only-section=!.text.foo
+    </pre> <p>will copy all sectinos matching '.text.*' but not the section '.text.foo'.</p> </dd> 
+<dt><b>-R</b> <i>sectionpattern</i></dt> 
+ 
+<dt><b>--remove-section=</b><i>sectionpattern</i></dt> 
+<dd>Remove any section matching <i>sectionpattern</i> from the output file. This option may be given more than once. Note that using this option inappropriately may make the output file unusable. Wildcard characters are accepted in <i>sectionpattern</i>. Using both the <b>-j</b> and <b>-R</b> options together results in undefined behaviour. <p>If the first character of <i>sectionpattern</i> is the exclamation point (!) then matching sections will not be removed even if an earlier use of <b>--remove-section</b> on the same command line would otherwise remove it. For example:</p>  <pre>          --remove-section=.text.* --remove-section=!.text.foo
+    </pre> <p>will remove all sections matching the pattern '.text.*', but will not remove the section '.text.foo'.</p> </dd> 
+<dt><b>--keep-section=</b><i>sectionpattern</i></dt> 
+<dd>When removing sections from the output file, keep sections that match <i>sectionpattern</i>.</dd> 
+<dt><b>--remove-relocations=</b><i>sectionpattern</i></dt> 
+<dd>Remove non-dynamic relocations from the output file for any section matching <i>sectionpattern</i>. This option may be given more than once. Note that using this option inappropriately may make the output file unusable, and attempting to remove a dynamic relocation section such as <b>.rela.plt</b> from an executable or shared library with <b>--remove-relocations=.plt</b> will not work. Wildcard characters are accepted in <i>sectionpattern</i>. For example:  <pre>          --remove-relocations=.text.*
+    </pre> <p>will remove the relocations for all sections matching the pattern '.text.*'.</p> <p>If the first character of <i>sectionpattern</i> is the exclamation point (!) then matching sections will not have their relocation removed even if an earlier use of <b>--remove-relocations</b> on the same command line would otherwise cause the relocations to be removed. For example:</p>  <pre>          --remove-relocations=.text.* --remove-relocations=!.text.foo
+    </pre> <p>will remove all relocations for sections matching the pattern '.text.*', but will not remove relocations for the section '.text.foo'.</p> </dd> 
+<dt><b>--strip-section-headers</b></dt> 
+<dd>Strip section header This option is specific to ELF files. Implies <b>--strip-all</b> and <b>--merge-notes</b>.</dd> 
+<dt><b>-S</b></dt> 
+ 
+<dt><b>--strip-all</b></dt> 
+<dd>Do not copy relocation and symbol information from the source file. Also deletes debug sections.</dd> 
+<dt><b>-g</b></dt> 
+ 
+<dt><b>--strip-debug</b></dt> 
+<dd>Do not copy debugging symbols or sections from the source file.</dd> 
+<dt><b>--strip-unneeded</b></dt> 
+<dd>Remove all symbols that are not needed for relocation processing in addition to debugging symbols and sections stripped by <b>--strip-debug</b>.</dd> 
+<dt><b>-K</b> <i>symbolname</i></dt> 
+ 
+<dt><b>--keep-symbol=</b><i>symbolname</i></dt> 
+<dd>When stripping symbols, keep symbol <i>symbolname</i> even if it would normally be stripped. This option may be given more than once.</dd> 
+<dt><b>-N</b> <i>symbolname</i></dt> 
+ 
+<dt><b>--strip-symbol=</b><i>symbolname</i></dt> 
+<dd>Do not copy symbol <i>symbolname</i> from the source file. This option may be given more than once.</dd> 
+<dt><b>--strip-unneeded-symbol=</b><i>symbolname</i></dt> 
+<dd>Do not copy symbol <i>symbolname</i> from the source file unless it is needed by a relocation. This option may be given more than once.</dd> 
+<dt><b>-G</b> <i>symbolname</i></dt> 
+ 
+<dt><b>--keep-global-symbol=</b><i>symbolname</i></dt> 
+<dd>Keep only symbol <i>symbolname</i> global. Make all other symbols local to the file, so that they are not visible externally. This option may be given more than once. Note: this option cannot be used in conjunction with the <b>--globalize-symbol</b> or <b>--globalize-symbols</b> options.</dd> 
+<dt><b>--localize-hidden</b></dt> 
+<dd>In an ELF object, mark all symbols that have hidden or internal visibility as local. This option applies on top of symbol-specific localization options such as <b>-L</b>.</dd> 
+<dt><b>-L</b> <i>symbolname</i></dt> 
+ 
+<dt><b>--localize-symbol=</b><i>symbolname</i></dt> 
+<dd>Convert a global or weak symbol called <i>symbolname</i> into a local symbol, so that it is not visible externally. This option may be given more than once. Note - unique symbols are not converted.</dd> 
+<dt><b>-W</b> <i>symbolname</i></dt> 
+ 
+<dt><b>--weaken-symbol=</b><i>symbolname</i></dt> 
+<dd>Make symbol <i>symbolname</i> weak. This option may be given more than once.</dd> 
+<dt><b>--binary-symbol-prefix=</b><i>string</i></dt> 
+<dd>When used with <b>--input-target=binary</b>, sets <i>string</i> as the base name for the symbols generated for the input file. These symbols are:  <pre>        &lt;string&gt;_start
+        &lt;string&gt;_end
+        &lt;string&gt;_size
+    </pre> <p>By default, the binary input handler derives the prefix symbol name from a mangled version of the input file name and _binary prefix. This option allows specifying it explicitly.</p> </dd> 
+<dt><b>--globalize-symbol=</b><i>symbolname</i></dt> 
+<dd>Give symbol <i>symbolname</i> global scoping so that it is visible outside of the file in which it is defined. This option may be given more than once. Note: this option cannot be used in conjunction with the <b>-G</b> or <b>--keep-global-symbol</b> options.</dd> 
+<dt><b>-w</b></dt> 
+ 
+<dt><b>--wildcard</b></dt> 
+<dd>Permit regular expressions in <i>symbolname</i>s used in other command line options. The question mark (?), asterisk (*), backslash (\) and square brackets ([]) operators can be used anywhere in the symbol name. If the first character of the symbol name is the exclamation point (!) then the sense of the switch is reversed for that symbol. For example:  <pre>          -w -W !foo -W fo*
+    </pre> <p>would cause objcopy to weaken all symbols that start with &quot;fo&quot; except for the symbol &quot;foo&quot;.</p> </dd> 
+<dt><b>-x</b></dt> 
+ 
+<dt><b>--discard-all</b></dt> 
+<dd>Do not copy non-global symbols from the source file.</dd> 
+<dt><b>-X</b></dt> 
+ 
+<dt><b>--discard-locals</b></dt> 
+<dd>Do not copy compiler-generated local symbols. (These usually start with <b>L</b> or <b>.</b>.)</dd> 
+<dt><b>-b</b> <i>byte</i></dt> 
+ 
+<dt><b>--byte=</b><i>byte</i></dt> 
+<dd>If interleaving has been enabled via the <b>--interleave</b> option then start the range of bytes to keep at the <i>byte</i>th byte. <i>byte</i> can be in the range from 0 to <i>breadth</i>-1, where <i>breadth</i> is the value given by the <b>--interleave</b> option.</dd> 
+<dt><b>-i [</b><i>breadth</i><b>]</b></dt> 
+ 
+<dt><b>--interleave[=</b><i>breadth</i><b>]</b></dt> 
+<dd>Only copy a range out of every <i>breadth</i> bytes. (Header data is not affected). Select which byte in the range begins the copy with the <b>--byte</b> option. Select the width of the range with the <b>--interleave-width</b> option. <p>This option is useful for creating files to program ROM. It is typically used with an &quot;srec&quot; output target. Note that <b>objcopy</b> will complain if you do not specify the <b>--byte</b> option as well.</p> <p>The default interleave breadth is 4, so with <b>--byte</b> set to 0, <b>objcopy</b> would copy the first byte out of every four bytes from the input to the output.</p> </dd> 
+<dt><b>--interleave-width=</b><i>width</i></dt> 
+<dd>When used with the <b>--interleave</b> option, copy <i>width</i> bytes at a time. The start of the range of bytes to be copied is set by the <b>--byte</b> option, and the extent of the range is set with the <b>--interleave</b> option. <p>The default value for this option is 1. The value of <i>width</i> plus the <i>byte</i> value set by the <b>--byte</b> option must not exceed the interleave breadth set by the <b>--interleave</b> option.</p> <p>This option can be used to create images for two 16-bit flashes interleaved in a 32-bit bus by passing <b>-b 0 -i 4 --interleave-width=2</b> and <b>-b 2 -i 4 --interleave-width=2</b> to two <b>objcopy</b> commands. If the input was '12345678' then the outputs would be '1256' and '3478' respectively.</p> </dd> 
+<dt><b>-p</b></dt> 
+ 
+<dt><b>--preserve-dates</b></dt> 
+<dd>Set the access and modification dates of the output file to be the same as those of the input file. <p>This option also copies the date stored in a PE format file's header, unless the SOURCE_DATE_EPOCH environment variable is defined. If it is defined then this variable will be used as the date stored in the header, interpreted as the number of seconds since the Unix epoch.</p> </dd> 
+<dt><b>-D</b></dt> 
+ 
+<dt><b>--enable-deterministic-archives</b></dt> 
+<dd>Operate in <i>deterministic</i> mode. When copying archive members and writing the archive index, use zero for UIDs, GIDs, timestamps, and use consistent file modes for all files. <p>If <i>binutils</i> was configured with <b>--enable-deterministic-archives</b>, then this mode is on by default. It can be disabled with the <b>-U</b> option, below.</p> </dd> 
+<dt><b>-U</b></dt> 
+ 
+<dt><b>--disable-deterministic-archives</b></dt> 
+<dd>Do <i>not</i> operate in <i>deterministic</i> mode. This is the inverse of the <b>-D</b> option, above: when copying archive members and writing the archive index, use their actual UID, GID, timestamp, and file mode values. <p>This is the default unless <i>binutils</i> was configured with <b>--enable-deterministic-archives</b>.</p> </dd> 
+<dt><b>--debugging</b></dt> 
+<dd>Convert debugging information, if possible. This is not the default because only certain debugging formats are supported, and the conversion process can be time consuming.</dd> 
+<dt><b>--gap-fill</b> <i>val</i></dt> 
+<dd>Fill gaps between sections with <i>val</i>. This operation applies to the <i>load address</i> (LMA) of the sections. It is done by increasing the size of the section with the lower address, and filling in the extra space created with <i>val</i>.</dd> 
+<dt><b>--pad-to</b> <i>address</i></dt> 
+<dd>Pad the output file up to the load address <i>address</i>. This is done by increasing the size of the last section. The extra space is filled in with the value specified by <b>--gap-fill</b> (default zero).</dd> 
+<dt><b>--set-start</b> <i>val</i></dt> 
+<dd>Set the start address (also known as the entry address) of the new file to <i>val</i>. Not all object file formats support setting the start address.</dd> 
+<dt><b>--change-start</b> <i>incr</i></dt> 
+ 
+<dt><b>--adjust-start</b> <i>incr</i></dt> 
+<dd>Change the start address (also known as the entry address) by adding <i>incr</i>. Not all object file formats support setting the start address.</dd> 
+<dt><b>--change-addresses</b> <i>incr</i></dt> 
+ 
+<dt><b>--adjust-vma</b> <i>incr</i></dt> 
+<dd>Change the VMA and LMA addresses of all sections, as well as the start address, by adding <i>incr</i>. Some object file formats do not permit section addresses to be changed arbitrarily. Note that this does not relocate the sections; if the program expects sections to be loaded at a certain address, and this option is used to change the sections such that they are loaded at a different address, the program may fail.</dd> 
+<dt><b>--change-section-address</b> <i>sectionpattern</i><b>{=,+,-}</b><i>val</i></dt> 
+ 
+<dt><b>--adjust-section-vma</b> <i>sectionpattern</i><b>{=,+,-}</b><i>val</i></dt> 
+<dd>Set or change both the VMA address and the LMA address of any section matching <i>sectionpattern</i>. If <b>=</b> is used, the section address is set to <i>val</i>. Otherwise, <i>val</i> is added to or subtracted from the section address. See the comments under <b>--change-addresses</b>, above. If <i>sectionpattern</i> does not match any sections in the input file, a warning will be issued, unless <b>--no-change-warnings</b> is used.</dd> 
+<dt><b>--change-section-lma</b> <i>sectionpattern</i><b>{=,+,-}</b><i>val</i></dt> 
+<dd>Set or change the LMA address of any sections matching <i>sectionpattern</i>. The LMA address is the address where the section will be loaded into memory at program load time. Normally this is the same as the VMA address, which is the address of the section at program run time, but on some systems, especially those where a program is held in ROM, the two can be different. If <b>=</b> is used, the section address is set to <i>val</i>. Otherwise, <i>val</i> is added to or subtracted from the section address. See the comments under <b>--change-addresses</b>, above. If <i>sectionpattern</i> does not match any sections in the input file, a warning will be issued, unless <b>--no-change-warnings</b> is used.</dd> 
+<dt><b>--change-section-vma</b> <i>sectionpattern</i><b>{=,+,-}</b><i>val</i></dt> 
+<dd>Set or change the VMA address of any section matching <i>sectionpattern</i>. The VMA address is the address where the section will be located once the program has started executing. Normally this is the same as the LMA address, which is the address where the section will be loaded into memory, but on some systems, especially those where a program is held in ROM, the two can be different. If <b>=</b> is used, the section address is set to <i>val</i>. Otherwise, <i>val</i> is added to or subtracted from the section address. See the comments under <b>--change-addresses</b>, above. If <i>sectionpattern</i> does not match any sections in the input file, a warning will be issued, unless <b>--no-change-warnings</b> is used. <p>Note - changing the VMA of sections in a fully linked binary can be dangerous since there may be code that expects the sections to be located at their old address.</p> </dd> 
+<dt><b>--change-warnings</b></dt> 
+ 
+<dt><b>--adjust-warnings</b></dt> 
+<dd>If <b>--change-section-address</b> or <b>--change-section-lma</b> or <b>--change-section-vma</b> is used, and the section pattern does not match any sections, issue a warning. This is the default.</dd> 
+<dt><b>--no-change-warnings</b></dt> 
+ 
+<dt><b>--no-adjust-warnings</b></dt> 
+<dd>Do not issue a warning if <b>--change-section-address</b> or <b>--adjust-section-lma</b> or <b>--adjust-section-vma</b> is used, even if the section pattern does not match any sections.</dd> 
+<dt><b>--set-section-flags</b> <i>sectionpattern</i><b>=</b><i>flags</i></dt> 
+<dd>Set the flags for any sections matching <i>sectionpattern</i>. The <i>flags</i> argument is a comma separated string of flag names. The recognized names are <b>alloc</b>, <b>contents</b>, <b>load</b>, <b>noload</b>, <b>readonly</b>, <b>code</b>, <b>data</b>, <b>rom</b>, <b>exclude</b>, <b>share</b>, <b>debug</b>, and <b>large</b>. You can set the <b>contents</b> flag for a section which does not have contents, but it is not meaningful to clear the <b>contents</b> flag of a section which does have contents--just remove the section instead. Not all flags are meaningful for all object file formats. In particular the <b>share</b> flag is only meaningful for COFF format files and not for ELF format files. The ELF x86-64 specific flag <b>large</b> corresponds to SHF_X86_64_LARGE.</dd> 
+<dt><b>--set-section-alignment</b> <i>sectionpattern</i><b>=</b><i>align</i></dt> 
+<dd>Set the alignment for any sections matching <i>sectionpattern</i>. <i>align</i> specifies the alignment in bytes and must be a power of two, i.e. 1, 2, 4, 8.... <p>Note - setting a section's alignment will not automatically align its LMA or VMA addresses. If those need to be changed as well then the <b>--change-section-lma</b> and/or <b>--change-section-vma</b> options should be used. Also note that changing VMAs can cause problems in fully linked binaries where there may be code that expects the contents of the sections to be located at their old address.</p> </dd> 
+<dt><b>--add-section</b> <i>sectionname</i><b>=</b><i>filename</i></dt> 
+<dd>Add a new section named <i>sectionname</i> while copying the file. The contents of the new section are taken from the file <i>filename</i>. The size of the section will be the size of the file. This option only works on file formats which can support sections with arbitrary names. Note - it may be necessary to use the <b>--set-section-flags</b> option to set the attributes of the newly created section.</dd> 
+<dt><b>--dump-section</b> <i>sectionname</i><b>=</b><i>filename</i></dt> 
+<dd>Place the contents of section named <i>sectionname</i> into the file <i>filename</i>, overwriting any contents that may have been there previously. This option is the inverse of <b>--add-section</b>. This option is similar to the <b>--only-section</b> option except that it does not create a formatted file, it just dumps the contents as raw binary data, without applying any relocations. The option can be specified more than once.</dd> 
+<dt><b>--update-section</b> <i>sectionname</i><b>=</b><i>filename</i></dt> 
+<dd>Replace the existing contents of a section named <i>sectionname</i> with the contents of file <i>filename</i>. The size of the section will be adjusted to the size of the file. The section flags for <i>sectionname</i> will be unchanged. For ELF format files the section to segment mapping will also remain unchanged, something which is not possible using <b>--remove-section</b> followed by <b>--add-section</b>. The option can be specified more than once. <p>Note - it is possible to use <b>--rename-section</b> and <b>--update-section</b> to both update and rename a section from one command line. In this case, pass the original section name to <b>--update-section</b>, and the original and new section names to <b>--rename-section</b>.</p> </dd> 
+<dt><b>--add-symbol</b> <i>name</i><b>=[</b><i>section</i><b>:]</b><i>value</i><b>[,</b><i>flags</i><b>]</b></dt> 
+<dd>Add a new symbol named <i>name</i> while copying the file. This option may be specified multiple times. If the <i>section</i> is given, the symbol will be associated with and relative to that section, otherwise it will be an ABS symbol. Specifying an undefined section will result in a fatal error. There is no check for the value, it will be taken as specified. Symbol flags can be specified and not all flags will be meaningful for all object file formats. By default, the symbol will be global. The special flag 'before=<i>othersym</i>' will insert the new symbol in front of the specified <i>othersym</i>, otherwise the symbol(s) will be added at the end of the symbol table in the order they appear.</dd> 
+<dt><b>--rename-section</b> <i>oldname</i><b>=</b><i>newname</i><b>[,</b><i>flags</i><b>]</b></dt> 
+<dd>Rename a section from <i>oldname</i> to <i>newname</i>, optionally changing the section's flags to <i>flags</i> in the process. This has the advantage over using a linker script to perform the rename in that the output stays as an object file and does not become a linked executable. This option accepts the same set of flags as the <b>--set-section-flags</b> option. <p>This option is particularly helpful when the input format is binary, since this will always create a section called .data. If for example, you wanted instead to create a section called .rodata containing binary data you could use the following command line to achieve it:</p>  <pre>          objcopy -I binary -O &lt;output_format&gt; -B &lt;architecture&gt; \
            --rename-section .data=.rodata,alloc,load,readonly,data,contents \
            &lt;input_binary_file&gt; &lt;output_object_file&gt;
-</pre>
-<dt><code>--long-section-names {enable,disable,keep}</code></dt>
-<dd> Controls the handling of long section names when processing <tt>&quot;COFF&quot;</tt> and <tt>&quot;PE-COFF&quot;</tt> object formats. The default behaviour, <code>keep</code>, is to preserve long section names if any are present in the input file. The <code>enable</code> and <code>disable</code> options forcibly enable or disable the use of long section names in the output object; when <code>disable</code> is in effect, any long section names in the input object will be truncated. The <code>enable</code> option will only emit long section names if any are present in the inputs; this is mostly the same as <code>keep</code>, but it is left undefined whether the <code>enable</code> option might force the creation of an empty string table in the output file.</dd>
-<dt><code>--change-leading-char</code></dt>
-<dd> Some object file formats use special characters at the start of symbols. The most common such character is underscore, which compilers often add before every symbol. This option tells <code>objcopy</code> to change the leading character of every symbol when it converts between object file formats. If the object file formats use the same leading character, this option has no effect. Otherwise, it will add a character, or remove a character, or change a character, as appropriate.</dd>
-<dt><code>--remove-leading-char</code></dt>
-<dd> If the first character of a global symbol is a special symbol leading character used by the object file format, remove the character. The most common symbol leading character is underscore. This option will remove a leading underscore from all global symbols. This can be useful if you want to link together objects of different file formats with different conventions for symbol names. This is different from <code>--change-leading-char</code> because it always changes the symbol name when appropriate, regardless of the object file format of the output file.</dd>
-<dt><code>--reverse-bytes=</code><i>num</i></dt>
-<dd> Reverse the bytes in a section with output contents. A section length must be evenly divisible by the value given in order for the swap to be able to take place. Reversing takes place before the interleaving is performed. </dd>
-<p> This option is used typically in generating ROM images for problematic target systems. For example, on some target boards, the 32-bit words fetched from 8-bit ROMs are re-assembled in little-endian byte order regardless of the CPU byte order. Depending on the programming model, the endianness of the ROM may need to be modified. </p>
-<p> Consider a simple file with a section containing the following eight bytes: <tt>12345678</tt>. </p>
-<p> Using <code>--reverse-bytes=2</code> for the above example, the bytes in the output file would be ordered <tt>21436587</tt>. </p>
-<p> Using <code>--reverse-bytes=4</code> for the above example, the bytes in the output file would be ordered <tt>43218765</tt>. </p>
-<p> By using <code>--reverse-bytes=2</code> for the above example, followed by <code>--reverse-bytes=4</code> on the output file, the bytes in the second output file would be ordered <tt>34127856</tt>.</p>
-<dt><code>--srec-len=</code><i>ival</i></dt>
-<dd> Meaningful only for srec output. Set the maximum length of the Srecords being produced to <i>ival</i>. This length covers both address, data and crc fields.</dd>
-<dt><code>--srec-forceS3</code></dt>
-<dd> Meaningful only for srec output. Avoid generation of S1/S2 records, creating S3-only record format.</dd>
-<dt><code>--redefine-sym</code> <i>old</i><code>=</code><i>new</i></dt>
-<dd> Change the name of a symbol <i>old</i>, to <i>new</i>. This can be useful when one is trying link two things together for which you have no source, and there are name collisions.</dd>
-<dt><code>--redefine-syms=</code><i>filename</i></dt>
-<dd> Apply <code>--redefine-sym</code> to each symbol pair &quot;<i>old</i> <i>new</i>&quot; listed in the file <i>filename</i>. <i>filename</i> is simply a flat file, with one symbol pair per line. Line comments may be introduced by the hash character. This option may be given more than once.</dd>
-<dt><code>--weaken</code></dt>
-<dd> Change all global symbols in the file to be weak. This can be useful when building an object which will be linked against other objects using the <code>-R</code> option to the linker. This option is only effective when using an object file format which supports weak symbols.</dd>
-<dt><code>--keep-symbols=</code><i>filename</i></dt>
-<dd> Apply <code>--keep-symbol</code> option to each symbol listed in the file <i>filename</i>. <i>filename</i> is simply a flat file, with one symbol name per line. Line comments may be introduced by the hash character. This option may be given more than once.</dd>
-<dt><code>--strip-symbols=</code><i>filename</i></dt>
-<dd> Apply <code>--strip-symbol</code> option to each symbol listed in the file <i>filename</i>. <i>filename</i> is simply a flat file, with one symbol name per line. Line comments may be introduced by the hash character. This option may be given more than once.</dd>
-<dt><code>--strip-unneeded-symbols=</code><i>filename</i></dt>
-<dd> Apply <code>--strip-unneeded-symbol</code> option to each symbol listed in the file <i>filename</i>. <i>filename</i> is simply a flat file, with one symbol name per line. Line comments may be introduced by the hash character. This option may be given more than once.</dd>
-<dt><code>--keep-global-symbols=</code><i>filename</i></dt>
-<dd> Apply <code>--keep-global-symbol</code> option to each symbol listed in the file <i>filename</i>. <i>filename</i> is simply a flat file, with one symbol name per line. Line comments may be introduced by the hash character. This option may be given more than once.</dd>
-<dt><code>--localize-symbols=</code><i>filename</i></dt>
-<dd> Apply <code>--localize-symbol</code> option to each symbol listed in the file <i>filename</i>. <i>filename</i> is simply a flat file, with one symbol name per line. Line comments may be introduced by the hash character. This option may be given more than once.</dd>
-<dt><code>--globalize-symbols=</code><i>filename</i></dt>
-<dd> Apply <code>--globalize-symbol</code> option to each symbol listed in the file <i>filename</i>. <i>filename</i> is simply a flat file, with one symbol name per line. Line comments may be introduced by the hash character. This option may be given more than once. Note: this option cannot be used in conjunction with the <code>-G</code> or <code>--keep-global-symbol</code> options.</dd>
-<dt><code>--weaken-symbols=</code><i>filename</i></dt>
-<dd> Apply <code>--weaken-symbol</code> option to each symbol listed in the file <i>filename</i>. <i>filename</i> is simply a flat file, with one symbol name per line. Line comments may be introduced by the hash character. This option may be given more than once.</dd>
-<dt><code>--alt-machine-code=</code><i>index</i></dt>
-<dd> If the output architecture has alternate machine codes, use the <i>index</i>th code instead of the default one. This is useful in case a machine is assigned an official code and the tool-chain adopts the new code, but other applications still depend on the original code being used. For ELF based architectures if the <i>index</i> alternative does not exist then the value is treated as an absolute number to be stored in the e_machine field of the ELF header.</dd>
-<dt><code>--writable-text</code></dt>
-<dd> Mark the output text as writable. This option isn&#8217;t meaningful for all object file formats.</dd>
-<dt><code>--readonly-text</code></dt>
-<dd> Make the output text write protected. This option isn&#8217;t meaningful for all object file formats.</dd>
-<dt><code>--pure</code></dt>
-<dd> Mark the output file as demand paged. This option isn&#8217;t meaningful for all object file formats.</dd>
-<dt><code>--impure</code></dt>
-<dd> Mark the output file as impure. This option isn&#8217;t meaningful for all object file formats.</dd>
-<dt><code>--prefix-symbols=</code><i>string</i></dt>
-<dd> Prefix all symbols in the output file with <i>string</i>.</dd>
-<dt><code>--prefix-sections=</code><i>string</i></dt>
-<dd> Prefix all section names in the output file with <i>string</i>.</dd>
-<dt><code>--prefix-alloc-sections=</code><i>string</i></dt>
-<dd> Prefix all the names of all allocated sections in the output file with <i>string</i>.</dd>
-<dt><code>--add-gnu-debuglink=</code><i>path-to-file</i></dt>
-<dd> Creates a .gnu_debuglink section which contains a reference to <i>path-to-file</i> and adds it to the output file. Note: the file at <i>path-to-file</i> must exist. Part of the process of adding the .gnu_debuglink section involves embedding a checksum of the contents of the debug info file into the section. </dd>
-<p> If the debug info file is built in one location but it is going to be installed at a later time into a different location then do not use the path to the installed location. The <code>--add-gnu-debuglink</code> option will fail because the installed file does not exist yet. Instead put the debug info file in the current directory and use the <code>--add-gnu-debuglink</code> option without any directory components, like this: </p>
-<pre>
-         objcopy --add-gnu-debuglink=foo.debug
-</pre>
-<p> At debug time the debugger will attempt to look for the separate debug info file in a set of known locations. The exact set of these locations varies depending upon the distribution being used, but it typically includes:</p>
-<dl>
-<dl>
-<dt>&quot;* The same directory as the executable.&quot;</dt>
-<dt>&quot;* A sub-directory of the directory containing the executable&quot;</dt>
-<dd> called .debug</dd>
-<dt>&quot;* A global debug directory such as /usr/lib/debug.&quot;</dt>
-</dl>
-</dl>
-<dl>
-<dd>
-<p> As long as the debug info file has been installed into one of these locations before the debugger is run everything should work correctly.</dd></dl>
-<dt><code>--keep-section-symbils</code></dt>
-<dd> When stripping a file, perhaps with <code>--strip-debug</code> or <code>--strip-unneeded</code>, retain any symbols specifying section names, which would otherwise get stripped.</dd>
-<dt><code>--keep-file-symbols</code></dt>
-<dd> When stripping a file, perhaps with <code>--strip-debug</code> or <code>--strip-unneeded</code>, retain any symbols specifying source file names, which would otherwise get stripped.</dd>
-<dt><code>--only-keep-debug</code></dt>
-<dd> Strip a file, removing contents of any sections that would not be stripped by <code>--strip-debug</code> and leaving the debugging sections intact. In ELF files, this preserves all note sections in the output. </dd>
-<p> Note &#8211; the section headers of the stripped sections are preserved, including their sizes, but the contents of the section are discarded. The section headers are preserved so that other tools can match up the debuginfo file with the real executable, even if that executable has been relocated to a different address space. </p>
-<p> The intention is that this option will be used in conjunction with <code>--add-gnu-debuglink</code> to create a two part executable. One a stripped binary which will occupy less space in RAM and in a distribution and the second a debugging information file which is only needed if debugging abilities are required. The suggested procedure to create these files is as follows:</p>
-<dl>
-<dl>
-<dt>1.&lt;Link the executable as normal. Assuming that it is called&gt;</dt>
-<dd> <tt>&quot;foo&quot;</tt> then&#8230;</dd>
-<dt>1.&lt;Run &quot;objcopy --only-keep-debug foo foo.dbg&quot; to&gt;</dt>
-<dd> create a file containing the debugging info.</dd>
-<dt>1.&lt;Run &quot;objcopy --strip-debug foo&quot; to create a&gt;</dt>
-<dd> stripped executable.</dd>
-<dt>1.&lt;Run &quot;objcopy --add-gnu-debuglink=foo.dbg foo&quot;&gt;</dt>
-<dd> to add a link to the debugging info into the stripped executable.</dd></dl>
-</dl>
-<dl>
-<dd>
-<p> Note&#8212;the choice of <tt>&quot;.dbg&quot;</tt> as an extension for the debug info file is arbitrary. Also the <tt>&quot;--only-keep-debug&quot;</tt> step is optional. You could instead do this:</p>
-</dd><dl>
-<dt>1.&lt;Link the executable as normal.&gt;</dt>
-<dt>1.&lt;Copy &quot;foo&quot; to &quot;foo.full&quot;&gt;</dt>
-<dt>1.&lt;Run &quot;objcopy --strip-debug foo&quot;&gt;</dt>
-<dt>1.&lt;Run &quot;objcopy --add-gnu-debuglink=foo.full foo&quot;&gt;</dt>
-</dl>
-</dl>
-<dl>
-<dd>
-<p> i.e., the file pointed to by the <code>--add-gnu-debuglink</code> can be the full executable. It does not have to be a file created by the <code>--only-keep-debug</code> switch. </p>
-<p> Note&#8212;this switch is only intended for use on fully linked files. It does not make sense to use it on object files where the debugging information may be incomplete. Besides the gnu_debuglink feature currently only supports the presence of one filename containing debugging information, not multiple filenames on a one-per-object-file basis.</dd></dl>
-<dt><code>--strip-dwo</code></dt>
-<dd> Remove the contents of all DWARF .dwo sections, leaving the remaining debugging sections and all symbols intact. This option is intended for use by the compiler as part of the <code>-gsplit-dwarf</code> option, which splits debug information between the .o file and a separate .dwo file. The compiler generates all debug information in the same file, then uses the <code>--extract-dwo</code> option to copy the .dwo sections to the .dwo file, then the <code>--strip-dwo</code> option to remove those sections from the original .o file.</dd>
-<dt><code>--extract-dwo</code></dt>
-<dd> Extract the contents of all DWARF .dwo sections. See the <code>--strip-dwo</code> option for more information.</dd>
-<dt><code>--file-alignment</code> <i>num</i></dt>
-<dd> Specify the file alignment. Sections in the file will always begin at file offsets which are multiples of this number. This defaults to 512. [This option is specific to PE targets.]</dd>
-<dt><code>--heap</code> <i>reserve</i></dt>
-<dt><code>--heap</code> <i>reserve</i><code>,</code><i>commit</i></dt>
-<dd> Specify the number of bytes of memory to reserve (and optionally commit) to be used as heap for this program. [This option is specific to PE targets.]</dd>
-<dt><code>--image-base</code> <i>value</i></dt>
-<dd> Use <i>value</i> as the base address of your program or dll. This is the lowest memory location that will be used when your program or dll is loaded. To reduce the need to relocate and improve performance of your dlls, each should have a unique base address and not overlap any other dlls. The default is 0x400000 for executables, and 0x10000000 for dlls. [This option is specific to PE targets.]</dd>
-<dt><code>--section-alignment</code> <i>num</i></dt>
-<dd> Sets the section alignment field in the PE header. Sections in memory will always begin at addresses which are a multiple of this number. Defaults to 0x1000. [This option is specific to PE targets.]</dd>
-<dt><code>--stack</code> <i>reserve</i></dt>
-<dt><code>--stack</code> <i>reserve</i><code>,</code><i>commit</i></dt>
-<dd> Specify the number of bytes of memory to reserve (and optionally commit) to be used as stack for this program. [This option is specific to PE targets.]</dd>
-<dt><code>--subsystem</code> <i>which</i></dt>
-<dt><code>--subsystem</code> <i>which</i><code>:</code><i>major</i></dt>
-<dt><code>--subsystem</code> <i>which</i><code>:</code><i>major</i><code>.</code><i>minor</i></dt>
-<dd> Specifies the subsystem under which your program will execute. The legal values for <i>which</i> are <tt>&quot;native&quot;</tt>, <tt>&quot;windows&quot;</tt>, <tt>&quot;console&quot;</tt>, <tt>&quot;posix&quot;</tt>, <tt>&quot;efi-app&quot;</tt>, <tt>&quot;efi-bsd&quot;</tt>, <tt>&quot;efi-rtd&quot;</tt>, <tt>&quot;sal-rtd&quot;</tt>, and <tt>&quot;xbox&quot;</tt>. You may optionally set the subsystem version also. Numeric values are also accepted for <i>which</i>. [This option is specific to PE targets.]</dd>
-<dt><code>--extract-symbol</code></dt>
-<dd> Keep the file&#8217;s section flags and symbols but remove all section data. Specifically, the option:</dd>
-<dl>
-<dl>
-<dt>*&lt;removes the contents of all sections;&gt;</dt>
-<dt>*&lt;sets the size of every section to zero; and&gt;</dt>
-<dt>*&lt;sets the file&#8217;s start address to zero.&gt;</dt>
-</dl>
-</dl>
-<dl>
-<dd>
-<p> This option is used to build a <i>.sym</i> file for a VxWorks kernel. It can also be a useful way of reducing the size of a <code>--just-symbols</code> linker input file.</dd></dl>
-<dt><code>--compress-debug-sections</code></dt>
-<dd> Compress DWARF debug sections using zlib with SHF_COMPRESSED from the ELF ABI. Note &#8211; if compression would actually make a section <i>larger</i>, then it is not compressed.</dd>
-<dt><code>--compress-debug-sections=none</code></dt>
-<dt><code>--compress-debug-sections=zlib</code></dt>
-<dt><code>--compress-debug-sections=zlib-gnu</code></dt>
-<dt><code>--compress-debug-sections=zlib-gabi</code></dt>
-<dd> For ELF files, these options control how DWARF debug sections are compressed. <code>--compress-debug-sections=none</code> is equivalent to <code>--decompress-debug-sections</code>. <code>--compress-debug-sections=zlib</code> and <code>--compress-debug-sections=zlib-gabi</code> are equivalent to <code>--compress-debug-sections</code>. <code>--compress-debug-sections=zlib-gnu</code> compresses DWARF debug sections using zlib. The debug sections are renamed to begin with <code>.zdebug</code> instead of <code>.debug</code>. Note &#8211; if compression would actually make a section <i>larger</i>, then it is not compressed nor renamed.</dd>
-<dt><code>--decompress-debug-sections</code></dt>
-<dd> Decompress DWARF debug sections using zlib. The original section names of the compressed sections are restored.</dd>
-<dt><code>--elf-stt-common=yes</code></dt>
-<dt><code>--elf-stt-common=no</code></dt>
-<dd> For ELF files, these options control whether common symbols should be converted to the <tt>&quot;STT_COMMON&quot;</tt> or <tt>&quot;STT_OBJECT&quot;</tt> type. <code>--elf-stt-common=yes</code> converts common symbol type to <tt>&quot;STT_COMMON&quot;</tt>. <code>--elf-stt-common=no</code> converts common symbol type to <tt>&quot;STT_OBJECT&quot;</tt>.</dd>
-<dt><code>--merge-notes</code></dt>
-<dt><code>--no-merge-notes</code></dt>
-<dd> For ELF files, attempt (or do not attempt) to reduce the size of any SHT_NOTE type sections by removing duplicate notes.</dd>
-<dt><code>-V</code></dt>
-<dt><code>--version</code></dt>
-<dd> Show the version number of <code>objcopy</code>.</dd>
-<dt><code>--verilog-data-width=</code><i>bytes</i></dt>
-<dd> For Verilog output, this options controls the number of bytes converted for each output data element. The input target controls the endianness of the conversion.</dd>
-<dt><code>-v</code></dt>
-<dt><code>--verbose</code></dt>
-<dd> Verbose output: list all object files modified. In the case of archives, <code>objcopy -V</code> lists all members of the archive.</dd>
-<dt><code>--help</code></dt>
-<dd> Show a summary of the options to <code>objcopy</code>.</dd>
-<dt><code>--info</code></dt>
-<dd> Display a list showing all architectures and object formats available.</dd>
-<dt><code>@</code><i>file</i></dt>
-<dd> Read command-line options from <i>file</i>. The options read are inserted in place of the original @<i>file</i> option. If <i>file</i> does not exist, or cannot be read, then the option will be treated literally, and not removed. </dd>
-<p> Options in <i>file</i> are separated by whitespace. A whitespace character may be included in an option by surrounding the entire option in either single or double quotes. Any character (including a backslash) may be included by prefixing the character to be included with a backslash. The <i>file</i> may itself contain additional @<i>file</i> options; any such options will be processed recursively.</dl>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-ld/">ld</a></code>(1), <code><a href="/docs/linux/man/1-objdump/">objdump</a></code>(1), and the Info entries for <i>binutils</i>.</p>
-<h2>COPYRIGHT</h2>
-<p> Copyright (c) 1991-2022 Free Software Foundation, Inc. </p>
-<p> Permission is granted to copy, distribute and/or modify this document under the terms of the GNU Free Documentation License, Version 1.3 or any later version published by the Free Software Foundation; with no Invariant Sections, with no Front-Cover Texts, and with no Back-Cover Texts. A copy of the license is included in the section entitled &#8220;GNU Free Documentation License&#8221;. </p>
+    </pre> </dd> 
+<dt><b>--long-section-names {enable,disable,keep}</b></dt> 
+<dd>Controls the handling of long section names when processing &quot;COFF&quot; and &quot;PE-COFF&quot; object formats. The default behaviour, <b>keep</b>, is to preserve long section names if any are present in the input file. The <b>enable</b> and <b>disable</b> options forcibly enable or disable the use of long section names in the output object; when <b>disable</b> is in effect, any long section names in the input object will be truncated. The <b>enable</b> option will only emit long section names if any are present in the inputs; this is mostly the same as <b>keep</b>, but it is left undefined whether the <b>enable</b> option might force the creation of an empty string table in the output file.</dd> 
+<dt><b>--change-leading-char</b></dt> 
+<dd>Some object file formats use special characters at the start of symbols. The most common such character is underscore, which compilers often add before every symbol. This option tells <b>objcopy</b> to change the leading character of every symbol when it converts between object file formats. If the object file formats use the same leading character, this option has no effect. Otherwise, it will add a character, or remove a character, or change a character, as appropriate.</dd> 
+<dt><b>--remove-leading-char</b></dt> 
+<dd>If the first character of a global symbol is a special symbol leading character used by the object file format, remove the character. The most common symbol leading character is underscore. This option will remove a leading underscore from all global symbols. This can be useful if you want to link together objects of different file formats with different conventions for symbol names. This is different from <b>--change-leading-char</b> because it always changes the symbol name when appropriate, regardless of the object file format of the output file.</dd> 
+<dt><b>--reverse-bytes=</b><i>num</i></dt> 
+<dd>Reverse the bytes in a section with output contents. A section length must be evenly divisible by the value given in order for the swap to be able to take place. Reversing takes place before the interleaving is performed. <p>This option is used typically in generating ROM images for problematic target systems. For example, on some target boards, the 32-bit words fetched from 8-bit ROMs are re-assembled in little-endian byte order regardless of the CPU byte order. Depending on the programming model, the endianness of the ROM may need to be modified.</p> <p>Consider a simple file with a section containing the following eight bytes: 12345678.</p> <p>Using <b>--reverse-bytes=2</b> for the above example, the bytes in the output file would be ordered 21436587.</p> <p>Using <b>--reverse-bytes=4</b> for the above example, the bytes in the output file would be ordered 43218765.</p> <p>By using <b>--reverse-bytes=2</b> for the above example, followed by <b>--reverse-bytes=4</b> on the output file, the bytes in the second output file would be ordered 34127856.</p> </dd> 
+<dt><b>--srec-len=</b><i>ival</i></dt> 
+<dd>Meaningful only for srec output. Set the maximum length of the Srecords being produced to <i>ival</i>. This length covers both address, data and crc fields.</dd> 
+<dt><b>--srec-forceS3</b></dt> 
+<dd>Meaningful only for srec output. Avoid generation of S1/S2 records, creating S3-only record format.</dd> 
+<dt><b>--redefine-sym</b> <i>old</i><b>=</b><i>new</i></dt> 
+<dd>Change the name of a symbol <i>old</i>, to <i>new</i>. This can be useful when one is trying link two things together for which you have no source, and there are name collisions.</dd> 
+<dt><b>--redefine-syms=</b><i>filename</i></dt> 
+<dd>Apply <b>--redefine-sym</b> to each symbol pair &quot;<i>old</i> <i>new</i>&quot; listed in the file <i>filename</i>. <i>filename</i> is simply a flat file, with one symbol pair per line. Line comments may be introduced by the hash character. This option may be given more than once.</dd> 
+<dt><b>--weaken</b></dt> 
+<dd>Change all global symbols in the file to be weak. This can be useful when building an object which will be linked against other objects using the <b>-R</b> option to the linker. This option is only effective when using an object file format which supports weak symbols.</dd> 
+<dt><b>--keep-symbols=</b><i>filename</i></dt> 
+<dd>Apply <b>--keep-symbol</b> option to each symbol listed in the file <i>filename</i>. <i>filename</i> is simply a flat file, with one symbol name per line. Line comments may be introduced by the hash character. This option may be given more than once.</dd> 
+<dt><b>--strip-symbols=</b><i>filename</i></dt> 
+<dd>Apply <b>--strip-symbol</b> option to each symbol listed in the file <i>filename</i>. <i>filename</i> is simply a flat file, with one symbol name per line. Line comments may be introduced by the hash character. This option may be given more than once.</dd> 
+<dt><b>--strip-unneeded-symbols=</b><i>filename</i></dt> 
+<dd>Apply <b>--strip-unneeded-symbol</b> option to each symbol listed in the file <i>filename</i>. <i>filename</i> is simply a flat file, with one symbol name per line. Line comments may be introduced by the hash character. This option may be given more than once.</dd> 
+<dt><b>--keep-global-symbols=</b><i>filename</i></dt> 
+<dd>Apply <b>--keep-global-symbol</b> option to each symbol listed in the file <i>filename</i>. <i>filename</i> is simply a flat file, with one symbol name per line. Line comments may be introduced by the hash character. This option may be given more than once.</dd> 
+<dt><b>--localize-symbols=</b><i>filename</i></dt> 
+<dd>Apply <b>--localize-symbol</b> option to each symbol listed in the file <i>filename</i>. <i>filename</i> is simply a flat file, with one symbol name per line. Line comments may be introduced by the hash character. This option may be given more than once.</dd> 
+<dt><b>--globalize-symbols=</b><i>filename</i></dt> 
+<dd>Apply <b>--globalize-symbol</b> option to each symbol listed in the file <i>filename</i>. <i>filename</i> is simply a flat file, with one symbol name per line. Line comments may be introduced by the hash character. This option may be given more than once. Note: this option cannot be used in conjunction with the <b>-G</b> or <b>--keep-global-symbol</b> options.</dd> 
+<dt><b>--weaken-symbols=</b><i>filename</i></dt> 
+<dd>Apply <b>--weaken-symbol</b> option to each symbol listed in the file <i>filename</i>. <i>filename</i> is simply a flat file, with one symbol name per line. Line comments may be introduced by the hash character. This option may be given more than once.</dd> 
+<dt><b>--alt-machine-code=</b><i>index</i></dt> 
+<dd>If the output architecture has alternate machine codes, use the <i>index</i>th code instead of the default one. This is useful in case a machine is assigned an official code and the tool-chain adopts the new code, but other applications still depend on the original code being used. For ELF based architectures if the <i>index</i> alternative does not exist then the value is treated as an absolute number to be stored in the e_machine field of the ELF header.</dd> 
+<dt><b>--writable-text</b></dt> 
+<dd>Mark the output text as writable. This option isn't meaningful for all object file formats.</dd> 
+<dt><b>--readonly-text</b></dt> 
+<dd>Make the output text write protected. This option isn't meaningful for all object file formats.</dd> 
+<dt><b>--pure</b></dt> 
+<dd>Mark the output file as demand paged. This option isn't meaningful for all object file formats.</dd> 
+<dt><b>--impure</b></dt> 
+<dd>Mark the output file as impure. This option isn't meaningful for all object file formats.</dd> 
+<dt><b>--prefix-symbols=</b><i>string</i></dt> 
+<dd>Prefix all symbols in the output file with <i>string</i>.</dd> 
+<dt><b>--prefix-sections=</b><i>string</i></dt> 
+<dd>Prefix all section names in the output file with <i>string</i>.</dd> 
+<dt><b>--prefix-alloc-sections=</b><i>string</i></dt> 
+<dd>Prefix all the names of all allocated sections in the output file with <i>string</i>.</dd> 
+<dt><b>--add-gnu-debuglink=</b><i>path-to-file</i></dt> 
+<dd>Creates a .gnu_debuglink section which contains a reference to <i>path-to-file</i> and adds it to the output file. Note: the file at <i>path-to-file</i> must exist. Part of the process of adding the .gnu_debuglink section involves embedding a checksum of the contents of the debug info file into the section. <p>If the debug info file is built in one location but it is going to be installed at a later time into a different location then do not use the path to the installed location. The <b>--add-gnu-debuglink</b> option will fail because the installed file does not exist yet. Instead put the debug info file in the current directory and use the <b>--add-gnu-debuglink</b> option without any directory components, like this:</p>  <pre>         objcopy --add-gnu-debuglink=foo.debug
+    </pre> <p>At debug time, the debugger will attempt to look for the separate debug info file in a set of known locations. The exact set of these locations varies depending upon the distribution being used, but it typically includes:</p> </dd>
+</dl> <ul> <li>The same directory as the executable.</li> <li>A sub-directory of the directory containing the executable called .debug.</li> <li>A global debug directory such as /usr/lib/debug.</li>
+</ul> <p>As long as the debug info file has been installed into one of these locations before the debugger is run everything should work correctly.</p> <dl> 
+<dt><b>--keep-section-symbols</b></dt> 
+<dd>When stripping a file, perhaps with <b>--strip-debug</b> or <b>--strip-unneeded</b>, retain any symbols specifying section names, which would otherwise get stripped.</dd> 
+<dt><b>--keep-file-symbols</b></dt> 
+<dd>When stripping a file, perhaps with <b>--strip-debug</b> or <b>--strip-unneeded</b>, retain any symbols specifying source file names, which would otherwise get stripped.</dd> 
+<dt><b>--only-keep-debug</b></dt> 
+<dd>Strip a file, removing contents of any sections that would not be stripped by <b>--strip-debug</b> and leaving the debugging sections intact. In ELF files, this preserves all note sections in the output. <p>Note - the section headers of the stripped sections are preserved, including their sizes, but the contents of the section are discarded. The section headers are preserved so that other tools can match up the debuginfo file with the real executable, even if that executable has been relocated to a different address space.</p> <p>The intention is that this option will be used in conjunction with <b>--add-gnu-debuglink</b> to create a two part executable. One a stripped binary which will occupy less space in RAM and in a distribution and the second a debugging information file which is only needed if debugging abilities are required. The suggested procedure to create these files is as follows:</p> </dd>
+</dl> <dl> 
+<dt>1.</dt> 
+<dd>Link the executable as normal. Assuming that it is called &quot;foo&quot; then...</dd> 
+<dt>2.</dt> 
+<dd>Run &quot;objcopy --only-keep-debug foo foo.dbg&quot; to create a file containing the debugging info.</dd> 
+<dt>3.</dt> 
+<dd>Run &quot;objcopy --strip-debug foo&quot; to create a stripped executable.</dd> 
+<dt>4.</dt> 
+<dd>Run &quot;objcopy --add-gnu-debuglink=foo.dbg foo&quot; to add a link to the debugging info into the stripped executable.</dd>
+</dl> <p>Note---the choice of &quot;.dbg&quot; as an extension for the debug info file is arbitrary. Also the &quot;--only-keep-debug&quot; step is optional. You could instead do this:</p>
+<dl> 
+<dt>1.</dt> 
+<dd>Link the executable as normal.</dd> 
+<dt>2.</dt> 
+<dd>Copy &quot;foo&quot; to &quot;foo.full&quot;.</dd> 
+<dt>3.</dt> 
+<dd>Run &quot;objcopy --strip-debug foo&quot;.</dd> 
+<dt>4.</dt> 
+<dd>Run &quot;objcopy --add-gnu-debuglink=foo.full foo&quot;.</dd>
+</dl> <p>i.e., the file pointed to by the <b>--add-gnu-debuglink</b> can be the full executable. It does not have to be a file created by the <b>--only-keep-debug</b> switch.</p>
+<p>Note---this switch is only intended for use on fully linked files. It does not make sense to use it on object files where the debugging information may be incomplete. Besides the gnu_debuglink feature currently only supports the presence of one filename containing debugging information, not multiple filenames on a one-per-object-file basis.</p> <dl> 
+<dt><b>--strip-dwo</b></dt> 
+<dd>Remove the contents of all DWARF .dwo sections, leaving the remaining debugging sections and all symbols intact. This option is intended for use by the compiler as part of the <b>-gsplit-dwarf</b> option, which splits debug information between the .o file and a separate .dwo file. The compiler generates all debug information in the same file, then uses the <b>--extract-dwo</b> option to copy the .dwo sections to the .dwo file, then the <b>--strip-dwo</b> option to remove those sections from the original .o file.</dd> 
+<dt><b>--extract-dwo</b></dt> 
+<dd>Extract the contents of all DWARF .dwo sections. See the <b>--strip-dwo</b> option for more information.</dd> 
+<dt><b>--file-alignment</b> <i>num</i></dt> 
+<dd>Specify the file alignment. Sections in the file will always begin at file offsets which are multiples of this number. This defaults to 512. [This option is specific to PE targets.]</dd> 
+<dt><b>--heap</b> <i>reserve</i></dt> 
+ 
+<dt><b>--heap</b> <i>reserve</i><b>,</b><i>commit</i></dt> 
+<dd>Specify the number of bytes of memory to reserve (and optionally commit) to be used as heap for this program. [This option is specific to PE targets.]</dd> 
+<dt><b>--image-base</b> <i>value</i></dt> 
+<dd>Use <i>value</i> as the base address of your program or dll. This is the lowest memory location that will be used when your program or dll is loaded. To reduce the need to relocate and improve performance of your dlls, each should have a unique base address and not overlap any other dlls. The default is 0x400000 for executables, and 0x10000000 for dlls. [This option is specific to PE targets.]</dd> 
+<dt><b>--section-alignment</b> <i>num</i></dt> 
+<dd>[This option is specific to PE targets.] <p>Sets the section alignment field in the PE header - if one is present in the binary. Sections in memory will always begin at addresses which are a multiple of this number. Defaults to 0x1000.</p> <p>Note - if a section's LMA or VMA addresses are no longer aligned, and those addresses have not been set via the <b>--set-section-lma</b> or <b>--set-section-vma</b> options, and the file has been fully relocated then a warning message will be issued. It will then be up to the user to decide if the LMA and VMA need updating.</p> </dd> 
+<dt><b>--stack</b> <i>reserve</i></dt> 
+ 
+<dt><b>--stack</b> <i>reserve</i><b>,</b><i>commit</i></dt> 
+<dd>Specify the number of bytes of memory to reserve (and optionally commit) to be used as stack for this program. [This option is specific to PE targets.]</dd> 
+<dt><b>--subsystem</b> <i>which</i></dt> 
+ 
+<dt><b>--subsystem</b> <i>which</i><b>:</b><i>major</i></dt> 
+ 
+<dt><b>--subsystem</b> <i>which</i><b>:</b><i>major</i><b>.</b><i>minor</i></dt> 
+<dd>Specifies the subsystem under which your program will execute. The legal values for <i>which</i> are &quot;native&quot;, &quot;windows&quot;, &quot;console&quot;, &quot;posix&quot;, &quot;efi-app&quot;, &quot;efi-bsd&quot;, &quot;efi-rtd&quot;, &quot;sal-rtd&quot;, and &quot;xbox&quot;. You may optionally set the subsystem version also. Numeric values are also accepted for <i>which</i>. [This option is specific to PE targets.]</dd> 
+<dt><b>--extract-symbol</b></dt> 
+<dd>Keep the file's section flags and symbols but remove all section data. Specifically, this option:</dd>
+</dl> <ul> <li>Removes the contents of all sections.</li> <li>Sets the size of every section to zero.</li> <li>Sets the file's start address to zero.</li>
+</ul> <p>This option is used to build a <i>.sym</i> file for a VxWorks kernel. It can also be a useful way of reducing the size of a <b>--just-symbols</b> linker input file.</p> <dl> 
+<dt><b>--compress-debug-sections</b></dt> 
+<dd>Compress DWARF debug sections using zlib with SHF_COMPRESSED from the ELF ABI. Note - if compression would actually make a section <i>larger</i>, then it is not compressed.</dd> 
+<dt><b>--compress-debug-sections=none</b></dt> 
+ 
+<dt><b>--compress-debug-sections=zlib</b></dt> 
+ 
+<dt><b>--compress-debug-sections=zlib-gnu</b></dt> 
+ 
+<dt><b>--compress-debug-sections=zlib-gabi</b></dt> 
+ 
+<dt><b>--compress-debug-sections=zstd</b></dt> 
+<dd>For ELF files, these options control how DWARF debug sections are compressed. <b>--compress-debug-sections=none</b> is equivalent to <b>--decompress-debug-sections</b>. <b>--compress-debug-sections=zlib</b> and <b>--compress-debug-sections=zlib-gabi</b> are equivalent to <b>--compress-debug-sections</b>. <b>--compress-debug-sections=zlib-gnu</b> compresses DWARF debug sections using the obsoleted zlib-gnu format. The debug sections are renamed to begin with <b>.zdebug</b>. <b>--compress-debug-sections=zstd</b> compresses DWARF debug sections using zstd. Note - if compression would actually make a section <i>larger</i>, then it is not compressed nor renamed.</dd> 
+<dt><b>--decompress-debug-sections</b></dt> 
+<dd>Decompress DWARF debug sections. For a <b>.zdebug</b> section, the original name is restored.</dd> 
+<dt><b>--elf-stt-common=yes</b></dt> 
+ 
+<dt><b>--elf-stt-common=no</b></dt> 
+<dd>For ELF files, these options control whether common symbols should be converted to the &quot;STT_COMMON&quot; or &quot;STT_OBJECT&quot; type. <b>--elf-stt-common=yes</b> converts common symbol type to &quot;STT_COMMON&quot;. <b>--elf-stt-common=no</b> converts common symbol type to &quot;STT_OBJECT&quot;.</dd> 
+<dt><b>--merge-notes</b></dt> 
+ 
+<dt><b>--no-merge-notes</b></dt> 
+<dd>For ELF files, attempt (or do not attempt) to reduce the size of any SHT_NOTE type sections by removing duplicate notes.</dd> 
+<dt><b>-V</b></dt> 
+ 
+<dt><b>--version</b></dt> 
+<dd>Show the version number of <b>objcopy</b>.</dd> 
+<dt><b>--verilog-data-width=</b><i>bytes</i></dt> 
+<dd>For Verilog output, this options controls the number of bytes converted for each output data element. The input target controls the endianness of the conversion.</dd> 
+<dt><b>-v</b></dt> 
+ 
+<dt><b>--verbose</b></dt> 
+<dd>Verbose output: list all object files modified. In the case of archives, <b>objcopy -V</b> lists all members of the archive.</dd> 
+<dt><b>--help</b></dt> 
+<dd>Show a summary of the options to <b>objcopy</b>.</dd> 
+<dt><b>--info</b></dt> 
+<dd>Display a list showing all architectures and object formats available.</dd> 
+<dt><b>@</b><i>file</i></dt> 
+<dd>Read command-line options from <i>file</i>. The options read are inserted in place of the original @<i>file</i> option. If <i>file</i> does not exist, or cannot be read, then the option will be treated literally, and not removed. <p>Options in <i>file</i> are separated by whitespace. A whitespace character may be included in an option by surrounding the entire option in either single or double quotes. Any character (including a backslash) may be included by prefixing the character to be included with a backslash. The <i>file</i> may itself contain additional @<i>file</i> options; any such options will be processed recursively.</p> </dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-ld/">ld</a></b>(1), <b><a href="/docs/linux/man/1-objdump/">objdump</a></b>(1), and the Info entries for <i>binutils</i>.</p> <h2>COPYRIGHT</h2>
+<p>Copyright (c) 1991-2026 Free Software Foundation, Inc.</p>
+<p>Permission is granted to copy, distribute and/or modify this document under the terms of the GNU Free Documentation License, Version 1.3 or any later version published by the Free Software Foundation; with no Invariant Sections, with no Front-Cover Texts, and with no Back-Cover Texts. A copy of the license is included in the section entitled &quot;GNU Free Documentation License&quot;.</p>

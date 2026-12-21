@@ -5,49 +5,60 @@ name: "qdel"
 section: "1"
 letter: "q"
 url: "/docs/linux/man/1-qdel/"
-description: "qdel – delete xxQS_NAMExx jobs from queues"
+description: "qdel – delete batch jobs"
 ---
 
-<p> qdel &#8211; delete xxQS_NAMExx jobs from queues </p>
-<h2>SYNTAX</h2>
-<p> <code>qdel</code> [<code>-f</code>] [<code>-help</code>] [<code>-u</code> <i>wc_user_list</i>] [<i>wc_job_range_list</i>] [<code>-t</code> <i>task_id_range</i>]</p>
-<h2>DESCRIPTION</h2>
-<p> <i>Qdel</i> provides a means for a user/operator/manager to delete one or more jobs. A manager/operator can delete jobs belonging to any user, while a regular user can only delete his or her own jobs. If a manager wants to delete another user&#8217;s job, the manager can specify the job id. A manager using a job name or pattern must also specify the user&#8217;s name via &quot;-u wc_user_list&quot;. A &quot;qdel wc_job_name&quot; will delete only the jobs of the calling user by default. <i>Qdel</i> deletes jobs in the order in which their job identifiers are presented. Find additional information concerning <i>wc_user_list</i> and <i>wc_job_list</i> in</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-f</code></dt>
-<dd> Force deletion of job(s). The job(s) are deleted from the list of jobs registered at even if the controlling the job(s) does not respond to the delete request sent by </dd>
-<p> Users who are neither xxQS_NAMExx managers nor operators can only use the <code>-f</code> option (for their own jobs) if the cluster configuration entry <code>qmaster_params</code> contains the flag ENABLE_FORCED_QDEL (see However, the behavior for administrative and non-administrative users differs. Jobs are deleted from the xxQS_NAMExx database immediately in the case of administrators. Otherwise, a regular deletion is attempted first and a forced cancellation is only executed if the regular deletion was unsuccessful. </p>
-<p> Additionally, regular qdel requests can result in a forced deletion of a job if <code>ENABLE_FORCED_QDEL_IF_UNKNOWN</code> is set in the <code>qmaster_params</code> (see</p>
-<dt><code>-help</code></dt>
-<dd> Prints a listing of all options.</dd>
-<dt><code>-t</code></dt>
-<dd> Deletes specified tasks of an array job. It means tasks created by the <i>qsub -t</i> command. For example, after creating an array job with the command &quot;qsub -t 1-100 $SGE_ROOT/examples/sleeper.sh&quot; it is possible to delete tasks 5-10 from the job array with the command &quot;qdel job_id -t 5-10&quot;. All other tasks (1-4 and 11-100) will be executed.</dd>
-<dt><code>-u wc_user_list</code></dt>
-<dd> Deletes only those jobs which were submitted by users specified in the list of usernames. For managers it is possible to use <code>qdel -u &quot;*&quot;</code> to delete all jobs of all users. If a manager wants to delete a specific job of a user, he has to specify the user and the job. If no job is specified, all jobs from that user are deleted.</dd>
-<dt><code>wc_job_range_list</code></dt>
-<dd> A list of jobs which should be deleted.</dd></dl>
-<h2>ENVIRONMENT VARIABLES</h2>
-<dl>
-<dt><code>xxQS_NAME_Sxx_ROOT</code></dt>
-<dd> Specifies the location of the xxQS_NAMExx standard configuration files.</dd>
-<dt><code>xxQS_NAME_Sxx_CELL</code></dt>
-<dd> If set, specifies the default xxQS_NAMExx cell. To address a xxQS_NAMExx cell <i>qdel</i> uses (in the order of precedence): </dd>
-<dl>
-<dl>
-<dd> The name of the cell specified in the environment variable xxQS_NAME_Sxx_CELL, if it is set. </dd>
-<p> The name of the default cell, i.e. <code>default</code>. </p>
-</dl>
-</dl>
-<dt><code>xxQS_NAME_Sxx_DEBUG_LEVEL</code></dt>
-<dd> If set, specifies that debug information should be written to stderr. In addition the level of detail in which debug information is generated is defined.</dd>
-<dt><code>xxQS_NAME_Sxx_QMASTER_PORT</code></dt>
-<dd> If set, specifies the tcp port on which is expected to listen for communication requests. Most installations will use a services map entry for the service &quot;sge_qmaster&quot; instead to define that port.</dd></dl>
-<h2>FILES</h2>
-<pre>
-<i>&lt;xxqs_name_sxx_root&gt;/&lt;cell&gt;/common/act_qmaster</i>
-                          xxQS_NAMExx master host file
-</pre>
-<h2>SEE ALSO</h2>
-<h2>COPYRIGHT</h2>
-<p> See for a full statement of rights and permissions. </p>
+<h2>PROLOG</h2>
+<p>This manual page is part of the POSIX Programmer's Manual. The Linux implementation of this interface may differ (consult the corresponding Linux manual page for details of Linux behavior), or the interface may not be implemented on Linux.</p> <h2>NAME</h2>
+<p>qdel – delete batch jobs</p> <h2>SYNOPSIS</h2>
+<pre><code>qdel job_identifier...</code></pre><h2>DESCRIPTION</h2>
+<p>A batch job is deleted by sending a request to the batch server that manages the batch job. A batch job that has been deleted is no longer subject to management by batch services.</p>
+<p>The <i>qdel</i> utility is a user-accessible client of batch services that requests the deletion of one or more batch jobs.</p>
+<p>The <i>qdel</i> utility shall request a batch server to delete those batch jobs for which a batch <i>job_identifier</i> is presented to the utility.</p>
+<p>The <i>qdel</i> utility shall delete batch jobs in the order in which their batch <i>job_identifier</i>s are presented to the utility.</p>
+<p>If the <i>qdel</i> utility fails to process any batch <i>job_identifier</i> successfully, the utility shall proceed to process the remaining batch <i>job_identifier</i>s, if any.</p>
+<p>The <i>qdel</i> utility shall delete each batch job by sending a <i>Delete Job Request</i> to the batch server that manages the batch job.</p>
+<p>The <i>qdel</i> utility shall not exit until the batch job corresponding to each successfully processed batch <i>job_identifier</i> has been deleted.</p> <h2>OPTIONS</h2>
+<p>None.</p> <h2>OPERANDS</h2>
+<p>The <i>qdel</i> utility shall accept one or more operands that conform to the syntax for a batch <i>job_identifier</i> (see <i>Section 3.3.1</i>, <i>Batch Job Identifier</i>).</p> <h2>STDIN</h2>
+<p>Not used.</p> <h2>INPUT FILES</h2>
+<p>None.</p> <h2>ENVIRONMENT VARIABLES</h2>
+<p>The following environment variables shall affect the execution of <i>qdel</i>:</p>
+<dl> 
+<dt><i>LANG</i></dt> 
+<dd>Provide a default value for the internationalization variables that are unset or null. (See the Base Definitions volume of POSIX.1‐2017, <i>Section 8.2</i>, <i>Internationalization Variables</i> the precedence of internationalization variables used to determine the values of locale categories.)</dd> 
+<dt><i>LC_ALL</i></dt> 
+<dd>If set to a non-empty string value, override the values of all the other internationalization variables.</dd> 
+<dt><i>LC_CTYPE</i></dt> 
+<dd>Determine the locale for the interpretation of sequences of bytes of text data as characters (for example, single-byte as opposed to multi-byte characters in arguments).</dd> 
+<dt><i>LC_MESSAGES</i></dt> 
+<dd>Determine the locale that should be used to affect the format and contents of diagnostic messages written to standard error.</dd> 
+<dt><i>LOGNAME</i></dt> 
+<dd>Determine the login name of the user.</dd>
+</dl> <h2>ASYNCHRONOUS EVENTS</h2>
+<p>Default.</p> <h2>STDOUT</h2>
+<p>An implementation of the <i>qdel</i> utility may write informative messages to standard output.</p> <h2>STDERR</h2>
+<p>The standard error shall be used only for diagnostic messages.</p> <h2>OUTPUT FILES</h2>
+<p>None.</p> <h2>EXTENDED DESCRIPTION</h2>
+<p>None.</p> <h2>EXIT STATUS</h2>
+<p>The following exit values shall be returned:</p>
+<dl> 
+<dt> 0</dt> 
+<dd>Successful completion.</dd> 
+<dt>&gt;0</dt> 
+<dd>An error occurred.</dd>
+</dl> <h2>CONSEQUENCES OF ERRORS</h2>
+<p>In addition to the default behavior, the <i>qdel</i> utility shall not be required to write a diagnostic message to standard error when the error reply received from a batch server indicates that the batch <i>job_identifier</i> does not exist on the server. Whether or not the <i>qdel</i> utility waits to output the diagnostic message while attempting to locate the job on other servers is implementation-defined.</p>
+<p><i>The following sections are informative.</i></p> <h2>APPLICATION USAGE</h2>
+<p>None.</p> <h2>EXAMPLES</h2>
+<p>None.</p> <h2>RATIONALE</h2>
+<p>The <i>qdel</i> utility allows users and administrators to delete jobs.</p>
+<p>The <i>qdel</i> utility provides functionality that is not otherwise available. For example, the <i>kill</i> utility of the operating system does not suffice. First, to use the <i>kill</i> utility, the user might have to log in on a remote node, because the <i>kill</i> utility does not operate across the network. Second, unlike <i>qdel</i>, <i>kill</i> cannot remove jobs from queues. Lastly, the arguments of the <i>qdel</i> utility are job identifiers rather than process identifiers, and so this utility can be passed the output of the <i>qselect</i> utility, thus providing users with a means of deleting a list of jobs.</p>
+<p>Because a set of jobs can be selected using the <i>qselect</i> utility, the <i>qdel</i> utility has not been complicated with options that provide for selection of jobs. Instead, the batch jobs to be deleted are identified individually by their job identifiers.</p>
+<p>Historically, the <i>qdel</i> utility has been a component of NQS, the existing practice on which it is based. However, the <i>qdel</i> utility defined in this volume of POSIX.1‐2017 does not provide an option for specifying a signal number to send to the batch job prior to the killing of the process; that capability has been subsumed by the <i>qsig</i> utility.</p>
+<p>A discussion was held about the delays of networking and the possibility that the batch server may never respond, due to a down router, down batch server, or other network mishap. The DESCRIPTION records this under the words ``fails to process any job identifier''. In the broad sense, the network problem is also an error, which causes the failure to process the batch job identifier.</p> <h2>FUTURE DIRECTIONS</h2>
+<p>The <i>qdel</i> utility may be removed in a future version.</p> <h2>SEE ALSO</h2>
+<p><i>Chapter 3</i>, <i>Batch Environment Services</i>, <i><i>kill</i></i>, <i><i>qselect</i></i>, <i><i>qsig</i></i></p>
+<p>The Base Definitions volume of POSIX.1‐2017, <i>Chapter 8</i>, <i>Environment Variables</i></p> <h2>COPYRIGHT</h2>
+<p>Portions of this text are reprinted and reproduced in electronic form from IEEE Std 1003.1-2017, Standard for Information Technology -- Portable Operating System Interface (POSIX), The Open Group Base Specifications Issue 7, 2018 Edition, Copyright (C) 2018 by the Institute of Electrical and Electronics Engineers, Inc and The Open Group. In the event of any discrepancy between this version and the original IEEE and The Open Group Standard, the original IEEE and The Open Group Standard is the referee document. The original Standard can be obtained online at http://www.opengroup.org/unix/online.html .</p>
+<p>Any typographical or formatting errors that appear in this page are most likely to have been introduced during the conversion of the source files to man page format. To report such errors, see https://www.kernel.org/doc/man-pages/reporting_bugs.html .</p>

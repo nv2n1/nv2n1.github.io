@@ -5,15 +5,14 @@ name: "gcc-nm"
 section: "1"
 letter: "g"
 url: "/docs/linux/man/1-gcc-nm/"
-description: "gcc-nm – a wrapper around nm adding the –plugin option"
+description: "gcc-nm – a wrapper around nm adding the --plugin option"
 ---
 
-<p> gcc-nm &#8211; a wrapper around nm adding the --plugin option</p>
-<h2>SYNOPSIS</h2>
-<p> gcc-nm [<code>OPTION</code>] &#8230; [<i></i><i>ARGS</i><i></i>&#8230;] </p>
-<h2>DESCRIPTION</h2>
-<p> <code>gcc-nm</code> is a wrapper around <a href="/docs/linux/man/1-nm/">nm</a>(1) adding the appropriate <code>--plugin</code> option for the GCC 11 compiler. </p>
-<h2>OPTIONS</h2>
-<p> See <a href="/docs/linux/man/1-nm/">nm</a>(1) for a list of options that nm understands. </p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-nm/">nm</a>(1)</code> </p>
+<p>gcc-nm – a wrapper around nm adding the --plugin option</p>
+ <h2>SYNOPSIS</h2>
+<pre><code>gcc-nm [OPTION] ... [ARGS...]</code></pre><h2>DESCRIPTION</h2>
+<p><b>gcc-nm</b> is a wrapper around <b><a href="/docs/linux/man/1-nm/">nm</a></b>(1) adding the appropriate <b>--plugin</b> option for the GCC 15 compiler.</p>
+ <h2>OPTIONS</h2>
+<p>See <b><a href="/docs/linux/man/1-nm/">nm</a></b>(1) for a list of options that nm understands.</p>
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-nm/">nm</a></b>(1)</p>

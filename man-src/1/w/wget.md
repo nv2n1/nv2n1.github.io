@@ -5,722 +5,566 @@ name: "wget"
 section: "1"
 letter: "w"
 url: "/docs/linux/man/1-wget/"
-description: "Wget – The non-interactive network downloader."
+description: "wget – The non-interactive network downloader."
 ---
 
-<p> Wget &#8211; The non-interactive network downloader. </p>
-<h2>SYNOPSIS</h2>
-<p> wget [<i>option</i>]&#8230; [<i></i><i>URL</i><i></i>]&#8230;</p>
-<h2>DESCRIPTION</h2>
-<p> GNU Wget is a free utility for non-interactive download of files from the Web. It supports HTTP, HTTPS, and FTP protocols, as well as retrieval through HTTP proxies. </p>
-<p> Wget is non-interactive, meaning that it can work in the background, while the user is not logged on. This allows you to start a retrieval and disconnect from the system, letting Wget finish the work. By contrast, most of the Web browsers require constant user&#8217;s presence, which can be a great hindrance when transferring a lot of data. </p>
-<p> Wget can follow links in HTML, XHTML, and CSS pages, to create local versions of remote web sites, fully recreating the directory structure of the original site. This is sometimes referred to as &#8220;recursive downloading.&#8221; While doing that, Wget respects the Robot Exclusion Standard (<i>/robots.txt</i>). Wget can be instructed to convert the links in downloaded files to point at the local files, for offline viewing. </p>
-<p> Wget has been designed for robustness over slow or unstable network connections; if a download fails due to a network problem, it will keep retrying until the whole file has been retrieved. If the server supports regetting, it will instruct the server to continue the download from where it left off.</p>
-<h2>OPTIONS</h2>
-<h3>Option Syntax</h3>
-<p> Since Wget uses GNU getopt to process command-line arguments, every option has a long form along with the short one. Long options are more convenient to remember, but take time to type. You may freely mix different option styles, or specify options after the command-line arguments. Thus you may write: </p>
-<pre>
-        wget -r --tries=10 <a rel="nofollow" href="http://fly.srk.fer.hr/">http://fly.srk.fer.hr/</a> -o log
+<p>Wget – The non-interactive network downloader.</p> <h2>SYNOPSIS</h2>
+<pre><code>wget [option]... [URL]...</code></pre><h2>DESCRIPTION</h2>
+<p>GNU Wget is a free utility for non-interactive download of files from the Web. It supports HTTP, HTTPS, and FTP protocols, as well as retrieval through HTTP proxies.</p>
+<p>Wget is non-interactive, meaning that it can work in the background, while the user is not logged on. This allows you to start a retrieval and disconnect from the system, letting Wget finish the work. By contrast, most of the Web browsers require constant user's presence, which can be a great hindrance when transferring a lot of data.</p>
+<p>Wget can follow links in HTML, XHTML, and CSS pages, to create local versions of remote web sites, fully recreating the directory structure of the original site. This is sometimes referred to as &quot;recursive downloading.&quot; While doing that, Wget respects the Robot Exclusion Standard (<i>/robots.txt</i>). Wget can be instructed to convert the links in downloaded files to point at the local files, for offline viewing.</p>
+<p>Wget has been designed for robustness over slow or unstable network connections; if a download fails due to a network problem, it will keep retrying until the whole file has been retrieved. If the server supports regetting, it will instruct the server to continue the download from where it left off.</p> <h2>OPTIONS</h2> <h3>Option Syntax</h3>
+<p>Since Wget uses GNU getopt to process command-line arguments, every option has a long form along with the short one. Long options are more convenient to remember, but take time to type. You may freely mix different option styles, or specify options after the command-line arguments. Thus you may write:</p>
+
+<pre>        wget -r --tries=10 http://fly.srk.fer.hr/ -o log
 </pre>
-<p> The space between the option accepting an argument and the argument may be omitted. Instead of <code>-o log</code> you can write <code>-olog</code>. </p>
-<p> You may put several options that do not require arguments together, like: </p>
-<pre>
-        wget -drc &lt;URL&gt;
+<p>The space between the option accepting an argument and the argument may be omitted. Instead of <b>-o log</b> you can write <b>-olog</b>.</p>
+<p>You may put several options that do not require arguments together, like:</p>
+
+<pre>        wget -drc &lt;URL&gt;
 </pre>
-<p> This is completely equivalent to: </p>
-<pre>
-        wget -d -r -c &lt;URL&gt;
+<p>This is completely equivalent to:</p>
+
+<pre>        wget -d -r -c &lt;URL&gt;
 </pre>
-<p> Since the options can be specified after the arguments, you may terminate them with <code>&#8212;</code>. So the following will try to download URL <code>-x</code>, reporting failure to <i>log</i>: </p>
-<pre>
-        wget -o log -- -x
+<p>Since the options can be specified after the arguments, you may terminate them with <b>--</b>. So the following will try to download URL <b>-x</b>, reporting failure to <i>log</i>:</p>
+
+<pre>        wget -o log -- -x
 </pre>
-<p> The options that accept comma-separated lists all respect the convention that specifying an empty list clears its value. This can be useful to clear the <i>.wgetrc</i> settings. For instance, if your <i>.wgetrc</i> sets <tt>&quot;exclude_directories&quot;</tt> to <i>/cgi-bin</i>, the following example will first reset it, and then set it to exclude <i>/~nobody</i> and <i>/~somebody</i>. You can also clear the lists in <i>.wgetrc</i>. </p>
-<pre>
-        wget -X &quot;&quot; -X /~nobody,/~somebody
+<p>The options that accept comma-separated lists all respect the convention that specifying an empty list clears its value. This can be useful to clear the <i>.wgetrc</i> settings. For instance, if your <i>.wgetrc</i> sets &quot;exclude_directories&quot; to <i>/cgi-bin</i>, the following example will first reset it, and then set it to exclude <i>/~nobody</i> and <i>/~somebody</i>. You can also clear the lists in <i>.wgetrc</i>.</p>
+
+<pre>        wget -X &quot;&quot; -X /~nobody,/~somebody
 </pre>
-<p> Most options that do not accept arguments are <i>boolean</i> options, so named because their state can be captured with a yes-or-no (&#8220;boolean&#8221;) variable. For example, <code>--follow-ftp</code> tells Wget to follow FTP links from HTML files and, on the other hand, <code>--no-glob</code> tells it not to perform file globbing on FTP URLs. A boolean option is either <i>affirmative</i> or <i>negative</i> (beginning with <code>--no</code>). All such options share several properties. </p>
-<p> Unless stated otherwise, it is assumed that the default behavior is the opposite of what the option accomplishes. For example, the documented existence of <code>--follow-ftp</code> assumes that the default is to <i>not</i> follow FTP links from HTML pages. </p>
-<p> Affirmative options can be negated by prepending the <code>--no-</code> to the option name; negative options can be negated by omitting the <code>--no-</code> prefix. This might seem superfluous&#8212;if the default for an affirmative option is to not do something, then why provide a way to explicitly turn it off? But the startup file may in fact change the default. For instance, using <tt>&quot;follow_ftp = on&quot;</tt> in <i>.wgetrc</i> makes Wget <i>follow</i> FTP links by default, and using <code>--no-follow-ftp</code> is the only way to restore the factory default from the command line.</p>
-<h3>Basic Startup Options</h3>
-<dl>
-<dt><code>-V</code></dt>
-<dt><code>--version</code></dt>
-<dd> Display the version of Wget.</dd>
-<dt><code>-h</code></dt>
-<dt><code>--help</code></dt>
-<dd> Print a help message describing all of Wget&#8217;s command-line options.</dd>
-<dt><code>-b</code></dt>
-<dt><code>--background</code></dt>
-<dd> Go to background immediately after startup. If no output file is specified via the <code>-o</code>, output is redirected to <i>wget-log</i>.</dd>
-<dt><code>-e</code> <i>command</i></dt>
-<dt><code>--execute</code> <i>command</i></dt>
-<dd> Execute <i>command</i> as if it were a part of <i>.wgetrc</i>. A command thus invoked will be executed <i>after</i> the commands in <i>.wgetrc</i>, thus taking precedence over them. If you need to specify more than one wgetrc command, use multiple instances of <code>-e</code>.</dd></dl>
-<h3>Logging and Input File Options</h3>
-<dl>
-<dt><code>-o</code> <i>logfile</i></dt>
-<dt><code>--output-file=</code><i>logfile</i></dt>
-<dd> Log all messages to <i>logfile</i>. The messages are normally reported to standard error.</dd>
-<dt><code>-a</code> <i>logfile</i></dt>
-<dt><code>--append-output=</code><i>logfile</i></dt>
-<dd> Append to <i>logfile</i>. This is the same as <code>-o</code>, only it appends to <i>logfile</i> instead of overwriting the old log file. If <i>logfile</i> does not exist, a new file is created.</dd>
-<dt><code>-d</code></dt>
-<dt><code>--debug</code></dt>
-<dd> Turn on debug output, meaning various information important to the developers of Wget if it does not work properly. Your system administrator may have chosen to compile Wget without debug support, in which case <code>-d</code> will not work. Please note that compiling with debug support is always safe&#8212;Wget compiled with the debug support will <i>not</i> print any debug info unless requested with <code>-d</code>.</dd>
-<dt><code>-q</code></dt>
-<dt><code>--quiet</code></dt>
-<dd> Turn off Wget&#8217;s output.</dd>
-<dt><code>-v</code></dt>
-<dt><code>--verbose</code></dt>
-<dd> Turn on verbose output, with all the available data. The default output is verbose.</dd>
-<dt><code>-nv</code></dt>
-<dt><code>--no-verbose</code></dt>
-<dd> Turn off verbose without being completely quiet (use <code>-q</code> for that), which means that error messages and basic information still get printed.</dd>
-<dt><code>--report-speed=</code><i>type</i></dt>
-<dd> Output bandwidth as <i>type</i>. The only accepted value is <code>bits</code>.</dd>
-<dt><code>-i</code> <i>file</i></dt>
-<dt><code>--input-file=</code><i>file</i></dt>
-<dd> Read URLs from a local or external <i>file</i>. If <code>--</code> is specified as <i>file</i>, URLs are read from the standard input. (Use <code>./-</code> to read from a file literally named <code>--</code>.) </dd>
-<p> If this function is used, no URLs need be present on the command line. If there are URLs both on the command line and in an input file, those on the command lines will be the first ones to be retrieved. If <code>--force-html</code> is not specified, then <i>file</i> should consist of a series of URLs, one per line. </p>
-<p> However, if you specify <code>--force-html</code>, the document will be regarded as <code>html</code>. In that case you may have problems with relative links, which you can solve either by adding <tt>&quot;&lt;base href=&quot;</tt>url<tt>&quot;&gt;&quot;</tt> to the documents or by specifying <code>--base=</code><i>url</i> on the command line. </p>
-<p> If the <i>file</i> is an external one, the document will be automatically treated as <code>html</code> if the Content-Type matches <code>text/html</code>. Furthermore, the <i>file</i>&#8216;s location will be implicitly used as base href if none was specified.</p>
-<dt><code>--input-metalink=</code><i>file</i></dt>
-<dd> Downloads files covered in local Metalink <i>file</i>. Metalink version 3 and 4 are supported.</dd>
-<dt><code>--keep-badhash</code></dt>
-<dd> Keeps downloaded Metalink&#8217;s files with a bad hash. It appends .badhash to the name of Metalink&#8217;s files which have a checksum mismatch, except without overwriting existing files.</dd>
-<dt><code>--metalink-over-http</code></dt>
-<dd> Issues HTTP HEAD request instead of GET and extracts Metalink metadata from response headers. Then it switches to Metalink download. If no valid Metalink metadata is found, it falls back to ordinary HTTP download. Enables <code>Content-Type: application/metalink4+xml</code> files download/processing.</dd>
-<dt><code>--metalink-index=</code><i>number</i></dt>
-<dd> Set the Metalink <code>application/metalink4+xml</code> metaurl ordinal NUMBER. From 1 to the total number of &#8220;application/metalink4+xml&#8221; available. Specify 0 or <code>inf</code> to choose the first good one. Metaurls, such as those from a <code>--metalink-over-http</code>, may have been sorted by priority key&#8217;s value; keep this in mind to choose the right NUMBER.</dd>
-<dt><code>--preferred-location</code></dt>
-<dd> Set preferred location for Metalink resources. This has effect if multiple resources with same priority are available.</dd>
-<dt><code>--xattr</code></dt>
-<dd> Enable use of file system&#8217;s extended attributes to save the original URL and the Referer HTTP header value if used. </dd>
-<p> Be aware that the URL might contain private information like access tokens or credentials.</p>
-<dt><code>-F</code></dt>
-<dt><code>--force-html</code></dt>
-<dd> When input is read from a file, force it to be treated as an HTML file. This enables you to retrieve relative links from existing HTML files on your local disk, by adding <tt>&quot;&lt;base href=&quot;</tt>url<tt>&quot;&gt;&quot;</tt> to HTML, or using the <code>--base</code> command-line option.</dd>
-<dt><code>-B</code> <i></i><i>URL</i><i></i></dt>
-<dt><code>--base=</code><i></i><i>URL</i><i></i></dt>
-<dd> Resolves relative links using <i></i><i>URL</i><i></i> as the point of reference, when reading links from an HTML file specified via the <code>-i</code>/<code>--input-file</code> option (together with <code>--force-html</code>, or when the input file was fetched remotely from a server describing it as HTML). This is equivalent to the presence of a <tt>&quot;BASE&quot;</tt> tag in the HTML input file, with <i></i><i>URL</i><i></i> as the value for the <tt>&quot;href&quot;</tt> attribute. </dd>
-<p> For instance, if you specify <code><a rel="nofollow" href="http://foo/bar/a.html">http://foo/bar/a.html</a></code> for <i></i><i>URL</i><i></i>, and Wget reads <code>../baz/b.html</code> from the input file, it would be resolved to <code><a rel="nofollow" href="http://foo/baz/b.html">http://foo/baz/b.html</a></code>.</p>
-<dt><code>--config=</code><i></i><i>FILE</i><i></i></dt>
-<dd> Specify the location of a startup file you wish to use instead of the default one(s). Use --no-config to disable reading of config files. If both --config and --no-config are given, --no-config is ignored.</dd>
-<dt><code>--rejected-log=</code><i>logfile</i></dt>
-<dd> Logs all URL rejections to <i>logfile</i> as comma separated values. The values include the reason of rejection, the URL and the parent URL it was found in.</dd></dl>
-<h3>Download Options</h3>
-<dl>
-<dt><code>--bind-address=</code><i></i><i>ADDRESS</i><i></i></dt>
-<dd> When making client TCP/IP connections, bind to <i></i><i>ADDRESS</i><i></i> on the local machine. <i></i><i>ADDRESS</i><i></i> may be specified as a hostname or IP address. This option can be useful if your machine is bound to multiple IPs.</dd>
-<dt><code>--bind-dns-address=</code><i></i><i>ADDRESS</i><i></i></dt>
-<dd> [libcares only] This address overrides the route for DNS requests. If you ever need to circumvent the standard settings from /etc/resolv.conf, this option together with <code>--dns-servers</code> is your friend. <i></i><i>ADDRESS</i><i></i> must be specified either as IPv4 or IPv6 address. Wget needs to be built with libcares for this option to be available.</dd>
-<dt><code>--dns-servers=</code><i></i><i>ADDRESSES</i><i></i></dt>
-<dd> [libcares only] The given address(es) override the standard nameserver addresses, e.g. as configured in /etc/resolv.conf. <i></i><i>ADDRESSES</i><i></i> may be specified either as IPv4 or IPv6 addresses, comma-separated. Wget needs to be built with libcares for this option to be available.</dd>
-<dt><code>-t</code> <i>number</i></dt>
-<dt><code>--tries=</code><i>number</i></dt>
-<dd> Set number of tries to <i>number</i>. Specify 0 or <code>inf</code> for infinite retrying. The default is to retry 20 times, with the exception of fatal errors like &#8220;connection refused&#8221; or &#8220;not found&#8221; (404), which are not retried.</dd>
-<dt><code>-O</code> <i>file</i></dt>
-<dt><code>--output-document=</code><i>file</i></dt>
-<dd> The documents will not be written to the appropriate files, but all will be concatenated together and written to <i>file</i>. If <code>--</code> is used as <i>file</i>, documents will be printed to standard output, disabling link conversion. (Use <code>./-</code> to print to a file literally named <code>--</code>.) </dd>
-<p> Use of <code>-O</code> is <i>not</i> intended to mean simply &quot;use the name <i>file</i> instead of the one in the URL;&quot; rather, it is analogous to shell redirection: <code>wget -O file <a rel="nofollow" href="http://foo">http://foo</a></code> is intended to work like <code>wget -O -- <a rel="nofollow" href="http://foo">http://foo</a> &gt; file</code>; <i>file</i> will be truncated immediately, and <i>all</i> downloaded content will be written there. </p>
-<p> For this reason, <code>-N</code> (for timestamp-checking) is not supported in combination with <code>-O</code>: since <i>file</i> is always newly created, it will always have a very new timestamp. A warning will be issued if this combination is used. </p>
-<p> Similarly, using <code>-r</code> or <code>-p</code> with <code>-O</code> may not work as you expect: Wget won&#8217;t just download the first file to <i>file</i> and then download the rest to their normal names: <i>all</i> downloaded content will be placed in <i>file</i>. This was disabled in version 1.11, but has been reinstated (with a warning) in 1.11.2, as there are some cases where this behavior can actually have some use. </p>
-<p> A combination with <code>-nc</code> is only accepted if the given output file does not exist. </p>
-<p> Note that a combination with <code>-k</code> is only permitted when downloading a single document, as in that case it will just convert all relative URIs to external ones; <code>-k</code> makes no sense for multiple URIs when they&#8217;re all being downloaded to a single file; <code>-k</code> can be used only when the output is a regular file.</p>
-<dt><code>-nc</code></dt>
-<dt><code>--no-clobber</code></dt>
-<dd> If a file is downloaded more than once in the same directory, Wget&#8217;s behavior depends on a few options, including <code>-nc</code>. In certain cases, the local file will be <i>clobbered</i>, or overwritten, upon repeated download. In other cases it will be preserved. </dd>
-<p> When running Wget without <code>-N</code>, <code>-nc</code>, <code>-r</code>, or <code>-p</code>, downloading the same file in the same directory will result in the original copy of <i>file</i> being preserved and the second copy being named <i>file</i><code>.1</code>. If that file is downloaded yet again, the third copy will be named <i>file</i><code>.2</code>, and so on. (This is also the behavior with <code>-nd</code>, even if <code>-r</code> or <code>-p</code> are in effect.) When <code>-nc</code> is specified, this behavior is suppressed, and Wget will refuse to download newer copies of <i>file</i>. Therefore, &quot;<tt>&quot;no-clobber&quot;</tt>&quot; is actually a misnomer in this mode&#8212;it&#8217;s not clobbering that&#8217;s prevented (as the numeric suffixes were already preventing clobbering), but rather the multiple version saving that&#8217;s prevented. </p>
-<p> When running Wget with <code>-r</code> or <code>-p</code>, but without <code>-N</code>, <code>-nd</code>, or <code>-nc</code>, re-downloading a file will result in the new copy simply overwriting the old. Adding <code>-nc</code> will prevent this behavior, instead causing the original version to be preserved and any newer copies on the server to be ignored. </p>
-<p> When running Wget with <code>-N</code>, with or without <code>-r</code> or <code>-p</code>, the decision as to whether or not to download a newer copy of a file depends on the local and remote timestamp and size of the file. <code>-nc</code> may not be specified at the same time as <code>-N</code>. </p>
-<p> A combination with <code>-O</code>/<code>--output-document</code> is only accepted if the given output file does not exist. </p>
-<p> Note that when <code>-nc</code> is specified, files with the suffixes <code>.html</code> or <code>.htm</code> will be loaded from the local disk and parsed as if they had been retrieved from the Web.</p>
-<dt><code>--backups=</code><i>backups</i></dt>
-<dd> Before (over)writing a file, back up an existing file by adding a <code>.1</code> suffix (<code>_1</code> on VMS) to the file name. Such backup files are rotated to <code>.2</code>, <code>.3</code>, and so on, up to <i>backups</i> (and lost beyond that).</dd>
-<dt><code>--no-netrc</code></dt>
-<dd> Do not try to obtain credentials from <i>.netrc</i> file. By default <i>.netrc</i> file is searched for credentials in case none have been passed on command line and authentication is required.</dd>
-<dt><code>-c</code></dt>
-<dt><code>--continue</code></dt>
-<dd> Continue getting a partially-downloaded file. This is useful when you want to finish up a download started by a previous instance of Wget, or by another program. For instance: </dd>
-<pre>
-        wget -c <a href="ftp://sunsite.doc.ic.ac.uk/ls-lR.Z">ftp://sunsite.doc.ic.ac.uk/ls-lR.Z</a>
-</pre>
-<p> If there is a file named <i>ls-lR.Z</i> in the current directory, Wget will assume that it is the first portion of the remote file, and will ask the server to continue the retrieval from an offset equal to the length of the local file. </p>
-<p> Note that you don&#8217;t need to specify this option if you just want the current invocation of Wget to retry downloading a file should the connection be lost midway through. This is the default behavior. <code>-c</code> only affects resumption of downloads started <i>prior</i> to this invocation of Wget, and whose local files are still sitting around. </p>
-<p> Without <code>-c</code>, the previous example would just download the remote file to <i>ls-lR.Z.1</i>, leaving the truncated <i>ls-lR.Z</i> file alone. </p>
-<p> If you use <code>-c</code> on a non-empty file, and the server does not support continued downloading, Wget will restart the download from scratch and overwrite the existing file entirely. </p>
-<p> Beginning with Wget 1.7, if you use <code>-c</code> on a file which is of equal size as the one on the server, Wget will refuse to download the file and print an explanatory message. The same happens when the file is smaller on the server than locally (presumably because it was changed on the server since your last download attempt)&#8212;because &#8220;continuing&#8221; is not meaningful, no download occurs. </p>
-<p> On the other side of the coin, while using <code>-c</code>, any file that&#8217;s bigger on the server than locally will be considered an incomplete download and only <tt>&quot;(length(remote) - length(local))&quot;</tt> bytes will be downloaded and tacked onto the end of the local file. This behavior can be desirable in certain cases&#8212;for instance, you can use <code>wget -c</code> to download just the new portion that&#8217;s been appended to a data collection or log file. </p>
-<p> However, if the file is bigger on the server because it&#8217;s been <i>changed</i>, as opposed to just <i>appended</i> to, you&#8217;ll end up with a garbled file. Wget has no way of verifying that the local file is really a valid prefix of the remote file. You need to be especially careful of this when using <code>-c</code> in conjunction with <code>-r</code>, since every file will be considered as an &#8220;incomplete download&#8221; candidate. </p>
-<p> Another instance where you&#8217;ll get a garbled file if you try to use <code>-c</code> is if you have a lame HTTP proxy that inserts a &#8220;transfer interrupted&#8221; string into the local file. In the future a &#8220;rollback&#8221; option may be added to deal with this case. </p>
-<p> Note that <code>-c</code> only works with FTP servers and with HTTP servers that support the <tt>&quot;Range&quot;</tt> header.</p>
-<dt><code>--start-pos=</code><i></i><i>OFFSET</i><i></i></dt>
-<dd> Start downloading at zero-based position <i></i><i>OFFSET</i><i></i>. Offset may be expressed in bytes, kilobytes with the `k&#8217; suffix, or megabytes with the `m&#8217; suffix, etc. </dd>
-<p> <code>--start-pos</code> has higher precedence over <code>--continue</code>. When <code>--start-pos</code> and <code>--continue</code> are both specified, wget will emit a warning then proceed as if <code>--continue</code> was absent. </p>
-<p> Server support for continued download is required, otherwise <code>--start-pos</code> cannot help. See <code>-c</code> for details.</p>
-<dt><code>--progress=</code><i>type</i></dt>
-<dd> Select the type of the progress indicator you wish to use. Legal indicators are &#8220;dot&#8221; and &#8220;bar&#8221;. </dd>
-<p> The &#8220;bar&#8221; indicator is used by default. It draws an ASCII progress bar graphics (a.k.a &#8220;thermometer&#8221; display) indicating the status of retrieval. If the output is not a TTY, the &#8220;dot&#8221; bar will be used by default. </p>
-<p> Use <code>--progress=dot</code> to switch to the &#8220;dot&#8221; display. It traces the retrieval by printing dots on the screen, each dot representing a fixed amount of downloaded data. </p>
-<p> The progress <i>type</i> can also take one or more parameters. The parameters vary based on the <i>type</i> selected. Parameters to <i>type</i> are passed by appending them to the type sperated by a colon (:) like this: <code>--progress=</code><i>type</i><code>:</code><i>parameter1</i><code>:</code><i>parameter2</i>. </p>
-<p> When using the dotted retrieval, you may set the <i>style</i> by specifying the type as <code>dot:</code><i>style</i>. Different styles assign different meaning to one dot. With the <tt>&quot;default&quot;</tt> style each dot represents 1K, there are ten dots in a cluster and 50 dots in a line. The <tt>&quot;binary&quot;</tt> style has a more &#8220;computer&#8221;-like orientation&#8212;8K dots, 16-dots clusters and 48 dots per line (which makes for 384K lines). The <tt>&quot;mega&quot;</tt> style is suitable for downloading large files&#8212;each dot represents 64K retrieved, there are eight dots in a cluster, and 48 dots on each line (so each line contains 3M). If <tt>&quot;mega&quot;</tt> is not enough then you can use the <tt>&quot;giga&quot;</tt> style&#8212;each dot represents 1M retrieved, there are eight dots in a cluster, and 32 dots on each line (so each line contains 32M). </p>
-<p> With <code>--progress=bar</code>, there are currently two possible parameters, <i>force</i> and <i>noscroll</i>. </p>
-<p> When the output is not a TTY, the progress bar always falls back to &#8220;dot&#8221;, even if <code>--progress=bar</code> was passed to Wget during invocation. This behaviour can be overridden and the &#8220;bar&#8221; output forced by using the &#8220;force&#8221; parameter as <code>--progress=bar:force</code>. </p>
-<p> By default, the <code>bar</code> style progress bar scroll the name of the file from left to right for the file being downloaded if the filename exceeds the maximum length allotted for its display. In certain cases, such as with <code>--progress=bar:force</code>, one may not want the scrolling filename in the progress bar. By passing the &#8220;noscroll&#8221; parameter, Wget can be forced to display as much of the filename as possible without scrolling through it. </p>
-<p> Note that you can set the default style using the <tt>&quot;progress&quot;</tt> command in <i>.wgetrc</i>. That setting may be overridden from the command line. For example, to force the bar output without scrolling, use <code>--progress=bar:force:noscroll</code>.</p>
-<dt><code>--show-progress</code></dt>
-<dd> Force wget to display the progress bar in any verbosity. </dd>
-<p> By default, wget only displays the progress bar in verbose mode. One may however, want wget to display the progress bar on screen in conjunction with any other verbosity modes like <code>--no-verbose</code> or <code>--quiet</code>. This is often a desired a property when invoking wget to download several small/large files. In such a case, wget could simply be invoked with this parameter to get a much cleaner output on the screen. </p>
-<p> This option will also force the progress bar to be printed to <i>stderr</i> when used alongside the <code>--output-file</code> option.</p>
-<dt><code>-N</code></dt>
-<dt><code>--timestamping</code></dt>
-<dd> Turn on time-stamping.</dd>
-<dt><code>--no-if-modified-since</code></dt>
-<dd> Do not send If-Modified-Since header in <code>-N</code> mode. Send preliminary HEAD request instead. This has only effect in <code>-N</code> mode.</dd>
-<dt><code>--no-use-server-timestamps</code></dt>
-<dd> Don&#8217;t set the local file&#8217;s timestamp by the one on the server. </dd>
-<p> By default, when a file is downloaded, its timestamps are set to match those from the remote file. This allows the use of <code>--timestamping</code> on subsequent invocations of wget. However, it is sometimes useful to base the local file&#8217;s timestamp on when it was actually downloaded; for that purpose, the <code>--no-use-server-timestamps</code> option has been provided.</p>
-<dt><code>-S</code></dt>
-<dt><code>--server-response</code></dt>
-<dd> Print the headers sent by HTTP servers and responses sent by FTP servers.</dd>
-<dt><code>--spider</code></dt>
-<dd> When invoked with this option, Wget will behave as a Web <i>spider</i>, which means that it will not download the pages, just check that they are there. For example, you can use Wget to check your bookmarks: </dd>
-<pre>
-        wget --spider --force-html -i bookmarks.html
-</pre>
-<p> This feature needs much more work for Wget to get close to the functionality of real web spiders.</p>
-<dt><code>-T seconds</code></dt>
-<dt><code>--timeout=</code><i>seconds</i></dt>
-<dd> Set the network timeout to <i>seconds</i> seconds. This is equivalent to specifying <code>--dns-timeout</code>, <code>--connect-timeout</code>, and <code>--read-timeout</code>, all at the same time. </dd>
-<p> When interacting with the network, Wget can check for timeout and abort the operation if it takes too long. This prevents anomalies like hanging reads and infinite connects. The only timeout enabled by default is a 900-second read timeout. Setting a timeout to 0 disables it altogether. Unless you know what you are doing, it is best not to change the default timeout settings. </p>
-<p> All timeout-related options accept decimal values, as well as subsecond values. For example, <code>0.1</code> seconds is a legal (though unwise) choice of timeout. Subsecond timeouts are useful for checking server response times or for testing network latency.</p>
-<dt><code>--dns-timeout=</code><i>seconds</i></dt>
-<dd> Set the DNS lookup timeout to <i>seconds</i> seconds. DNS lookups that don&#8217;t complete within the specified time will fail. By default, there is no timeout on DNS lookups, other than that implemented by system libraries.</dd>
-<dt><code>--connect-timeout=</code><i>seconds</i></dt>
-<dd> Set the connect timeout to <i>seconds</i> seconds. TCP connections that take longer to establish will be aborted. By default, there is no connect timeout, other than that implemented by system libraries.</dd>
-<dt><code>--read-timeout=</code><i>seconds</i></dt>
-<dd> Set the read (and write) timeout to <i>seconds</i> seconds. The &#8220;time&#8221; of this timeout refers to <i>idle time</i>: if, at any point in the download, no data is received for more than the specified number of seconds, reading fails and the download is restarted. This option does not directly affect the duration of the entire download. </dd>
-<p> Of course, the remote server may choose to terminate the connection sooner than this option requires. The default read timeout is 900 seconds.</p>
-<dt><code>--limit-rate=</code><i>amount</i></dt>
-<dd> Limit the download speed to <i>amount</i> bytes per second. Amount may be expressed in bytes, kilobytes with the <code>k</code> suffix, or megabytes with the <code>m</code> suffix. For example, <code>--limit-rate=20k</code> will limit the retrieval rate to 20KB/s. This is useful when, for whatever reason, you don&#8217;t want Wget to consume the entire available bandwidth. </dd>
-<p> This option allows the use of decimal numbers, usually in conjunction with power suffixes; for example, <code>--limit-rate=2.5k</code> is a legal value. </p>
-<p> Note that Wget implements the limiting by sleeping the appropriate amount of time after a network read that took less time than specified by the rate. Eventually this strategy causes the TCP transfer to slow down to approximately the specified rate. However, it may take some time for this balance to be achieved, so don&#8217;t be surprised if limiting the rate doesn&#8217;t work well with very small files.</p>
-<dt><code>-w</code> <i>seconds</i></dt>
-<dt><code>--wait=</code><i>seconds</i></dt>
-<dd> Wait the specified number of seconds between the retrievals. Use of this option is recommended, as it lightens the server load by making the requests less frequent. Instead of in seconds, the time can be specified in minutes using the <tt>&quot;m&quot;</tt> suffix, in hours using <tt>&quot;h&quot;</tt> suffix, or in days using <tt>&quot;d&quot;</tt> suffix. </dd>
-<p> Specifying a large value for this option is useful if the network or the destination host is down, so that Wget can wait long enough to reasonably expect the network error to be fixed before the retry. The waiting interval specified by this function is influenced by <tt>&quot;--random-wait&quot;</tt>, which see.</p>
-<dt><code>--waitretry=</code><i>seconds</i></dt>
-<dd> If you don&#8217;t want Wget to wait between <i>every</i> retrieval, but only between retries of failed downloads, you can use this option. Wget will use <i>linear backoff</i>, waiting 1 second after the first failure on a given file, then waiting 2 seconds after the second failure on that file, up to the maximum number of <i>seconds</i> you specify. </dd>
-<p> By default, Wget will assume a value of 10 seconds.</p>
-<dt><code>--random-wait</code></dt>
-<dd> Some web sites may perform log analysis to identify retrieval programs such as Wget by looking for statistically significant similarities in the time between requests. This option causes the time between requests to vary between 0.5 and 1.5 * <i>wait</i> seconds, where <i>wait</i> was specified using the <code>--wait</code> option, in order to mask Wget&#8217;s presence from such analysis. </dd>
-<p> A 2001 article in a publication devoted to development on a popular consumer platform provided code to perform this analysis on the fly. Its author suggested blocking at the class C address level to ensure automated retrieval programs were blocked despite changing DHCP-supplied addresses. </p>
-<p> The <code>--random-wait</code> option was inspired by this ill-advised recommendation to block many unrelated users from a web site due to the actions of one.</p>
-<dt><code>--no-proxy</code></dt>
-<dd> Don&#8217;t use proxies, even if the appropriate <tt>*_proxy</tt> environment variable is defined.</dd>
-<dt><code>-Q</code> <i>quota</i></dt>
-<dt><code>--quota=</code><i>quota</i></dt>
-<dd> Specify download quota for automatic retrievals. The value can be specified in bytes (default), kilobytes (with <code>k</code> suffix), or megabytes (with <code>m</code> suffix). </dd>
-<p> Note that quota will never affect downloading a single file. So if you specify <code>wget -Q10k <a rel="nofollow" href="https://example.com/ls-lR.gz">https://example.com/ls-lR.gz</a></code>, all of the <i>ls-lR.gz</i> will be downloaded. The same goes even when several URLs are specified on the command-line. The quota is checked only at the end of each downloaded file, so it will never result in a partially downloaded file. Thus you may safely type <code>wget -Q2m -i sites</code>&#8212;download will be aborted after the file that exhausts the quota is completely downloaded. </p>
-<p> Setting quota to 0 or to <code>inf</code> unlimits the download quota.</p>
-<dt><code>--no-dns-cache</code></dt>
-<dd> Turn off caching of DNS lookups. Normally, Wget remembers the IP addresses it looked up from DNS so it doesn&#8217;t have to repeatedly contact the DNS server for the same (typically small) set of hosts it retrieves from. This cache exists in memory only; a new Wget run will contact DNS again. </dd>
-<p> However, it has been reported that in some situations it is not desirable to cache host names, even for the duration of a short-running application like Wget. With this option Wget issues a new DNS lookup (more precisely, a new call to <tt>&quot;gethostbyname&quot;</tt> or <tt>&quot;getaddrinfo&quot;</tt>) each time it makes a new connection. Please note that this option will <i>not</i> affect caching that might be performed by the resolving library or by an external caching layer, such as NSCD. </p>
-<p> If you don&#8217;t understand exactly what this option does, you probably won&#8217;t need it.</p>
-<dt><code>--restrict-file-names=</code><i>modes</i></dt>
-<dd> Change which characters found in remote URLs must be escaped during generation of local filenames. Characters that are <i>restricted</i> by this option are escaped, i.e. replaced with %HH, where <code>HH</code> is the hexadecimal number that corresponds to the restricted character. This option may also be used to force all alphabetical cases to be either lower- or uppercase. </dd>
-<p> By default, Wget escapes the characters that are not valid or safe as part of file names on your operating system, as well as control characters that are typically unprintable. This option is useful for changing these defaults, perhaps because you are downloading to a non-native partition, or because you want to disable escaping of the control characters, or you want to further restrict characters to only those in the ASCII range of values. </p>
-<p> The <i>modes</i> are a comma-separated set of text values. The acceptable values are <code>unix</code>, <code>windows</code>, <code>nocontrol</code>, <code>ascii</code>, <code>lowercase</code>, and <code>uppercase</code>. The values <code>unix</code> and <code>windows</code> are mutually exclusive (one will override the other), as are <code>lowercase</code> and <code>uppercase</code>. Those last are special cases, as they do not change the set of characters that would be escaped, but rather force local file paths to be converted either to lower- or uppercase. </p>
-<p> When &#8220;unix&#8221; is specified, Wget escapes the character <code>/</code> and the control characters in the ranges 0&#8211;31 and 128&#8211;159. This is the default on Unix-like operating systems. </p>
-<p> When &#8220;windows&#8221; is given, Wget escapes the characters <code>\</code>, <code>|</code>, <code>/</code>, <code>:</code>, <code>?</code>, <code>&quot;</code>, <code>*</code>, <code>&lt;</code>, <code>&gt;</code>, and the control characters in the ranges 0&#8211;31 and 128&#8211;159. In addition to this, Wget in Windows mode uses <code>+</code> instead of <code>:</code> to separate host and port in local file names, and uses <code>@</code> instead of <code>?</code> to separate the query portion of the file name from the rest. Therefore, a URL that would be saved as <code><a rel="nofollow" href="http://www.xemacs.org">www.xemacs.org</a>:4300/search.pl?input=blah</code> in Unix mode would be saved as <code><a rel="nofollow" href="http://www.xemacs.org+4300">www.xemacs.org+4300</a>/search.pl [at] input=blah</code> in Windows mode. This mode is the default on Windows. </p>
-<p> If you specify <code>nocontrol</code>, then the escaping of the control characters is also switched off. This option may make sense when you are downloading URLs whose names contain UTF-8 characters, on a system which can save and display filenames in UTF-8 (some possible byte values used in UTF-8 byte sequences fall in the range of values designated by Wget as &#8220;controls&#8221;). </p>
-<p> The <code>ascii</code> mode is used to specify that any bytes whose values are outside the range of ASCII characters (that is, greater than 127) shall be escaped. This can be useful when saving filenames whose encoding does not match the one used locally.</p>
-<dt><code>-4</code></dt>
-<dt><code>--inet4-only</code></dt>
-<dt><code>-6</code></dt>
-<dt><code>--inet6-only</code></dt>
-<dd> Force connecting to IPv4 or IPv6 addresses. With <code>--inet4-only</code> or <code>-4</code>, Wget will only connect to IPv4 hosts, ignoring AAAA records in DNS, and refusing to connect to IPv6 addresses specified in URLs. Conversely, with <code>--inet6-only</code> or <code>-6</code>, Wget will only connect to IPv6 hosts and ignore A records and IPv4 addresses. </dd>
-<p> Neither options should be needed normally. By default, an IPv6-aware Wget will use the address family specified by the host&#8217;s DNS record. If the DNS responds with both IPv4 and IPv6 addresses, Wget will try them in sequence until it finds one it can connect to. (Also see <tt>&quot;--prefer-family&quot;</tt> option described below.) </p>
-<p> These options can be used to deliberately force the use of IPv4 or IPv6 address families on dual family systems, usually to aid debugging or to deal with broken network configuration. Only one of <code>--inet6-only</code> and <code>--inet4-only</code> may be specified at the same time. Neither option is available in Wget compiled without IPv6 support.</p>
-<dt><code>--prefer-family=none/IPv4/IPv6</code></dt>
-<dd> When given a choice of several addresses, connect to the addresses with specified address family first. The address order returned by DNS is used without change by default. </dd>
-<p> This avoids spurious errors and connect attempts when accessing hosts that resolve to both IPv6 and IPv4 addresses from IPv4 networks. For example, <code><a rel="nofollow" href="http://www.kame.net">www.kame.net</a></code> resolves to <code>2001:200:0:8002:203:47ff:fea5:3085</code> and to <code>203.178.141.194</code>. When the preferred family is <tt>&quot;IPv4&quot;</tt>, the IPv4 address is used first; when the preferred family is <tt>&quot;IPv6&quot;</tt>, the IPv6 address is used first; if the specified value is <tt>&quot;none&quot;</tt>, the address order returned by DNS is used without change. </p>
-<p> Unlike <code>-4</code> and <code>-6</code>, this option doesn&#8217;t inhibit access to any address family, it only changes the <i>order</i> in which the addresses are accessed. Also note that the reordering performed by this option is <i>stable</i>&#8212;it doesn&#8217;t affect order of addresses of the same family. That is, the relative order of all IPv4 addresses and of all IPv6 addresses remains intact in all cases.</p>
-<dt><code>--retry-connrefused</code></dt>
-<dd> Consider &#8220;connection refused&#8221; a transient error and try again. Normally Wget gives up on a URL when it is unable to connect to the site because failure to connect is taken as a sign that the server is not running at all and that retries would not help. This option is for mirroring unreliable sites whose servers tend to disappear for short periods of time.</dd>
-<dt><code>--user=</code><i>user</i></dt>
-<dt><code>--password=</code><i>password</i></dt>
-<dd> Specify the username <i>user</i> and password <i>password</i> for both FTP and HTTP file retrieval. These parameters can be overridden using the <code>--ftp-user</code> and <code>--ftp-password</code> options for FTP connections and the <code>--http-user</code> and <code>--http-password</code> options for HTTP connections.</dd>
-<dt><code>--ask-password</code></dt>
-<dd> Prompt for a password for each connection established. Cannot be specified when <code>--password</code> is being used, because they are mutually exclusive.</dd>
-<dt><code>--use-askpass=</code><i>command</i></dt>
-<dd> Prompt for a user and password using the specified command. If no command is specified then the command in the environment variable WGET_ASKPASS is used. If WGET_ASKPASS is not set then the command in the environment variable SSH_ASKPASS is used. </dd>
-<p> You can set the default command for use-askpass in the <i>.wgetrc</i>. That setting may be overridden from the command line.</p>
-<dt><code>--no-iri</code></dt>
-<dd> Turn off internationalized URI (IRI) support. Use <code>--iri</code> to turn it on. IRI support is activated by default. </dd>
-<p> You can set the default state of IRI support using the <tt>&quot;iri&quot;</tt> command in <i>.wgetrc</i>. That setting may be overridden from the command line.</p>
-<dt><code>--local-encoding=</code><i>encoding</i></dt>
-<dd> Force Wget to use <i>encoding</i> as the default system encoding. That affects how Wget converts URLs specified as arguments from locale to UTF-8 for IRI support. </dd>
-<p> Wget use the function <tt>&quot;nl_langinfo()&quot;</tt> and then the <tt>&quot;CHARSET&quot;</tt> environment variable to get the locale. If it fails, ASCII is used. </p>
-<p> You can set the default local encoding using the <tt>&quot;local_encoding&quot;</tt> command in <i>.wgetrc</i>. That setting may be overridden from the command line.</p>
-<dt><code>--remote-encoding=</code><i>encoding</i></dt>
-<dd> Force Wget to use <i>encoding</i> as the default remote server encoding. That affects how Wget converts URIs found in files from remote encoding to UTF-8 during a recursive fetch. This options is only useful for IRI support, for the interpretation of non-ASCII characters. </dd>
-<p> For HTTP, remote encoding can be found in HTTP <tt>&quot;Content-Type&quot;</tt> header and in HTML <tt>&quot;Content-Type http-equiv&quot;</tt> meta tag. </p>
-<p> You can set the default encoding using the <tt>&quot;remoteencoding&quot;</tt> command in <i>.wgetrc</i>. That setting may be overridden from the command line.</p>
-<dt><code>--unlink</code></dt>
-<dd> Force Wget to unlink file instead of clobbering existing file. This option is useful for downloading to the directory with hardlinks.</dd></dl>
-<h3>Directory Options</h3>
-<dl>
-<dt><code>-nd</code></dt>
-<dt><code>--no-directories</code></dt>
-<dd> Do not create a hierarchy of directories when retrieving recursively. With this option turned on, all files will get saved to the current directory, without clobbering (if a name shows up more than once, the filenames will get extensions <code>.n</code>).</dd>
-<dt><code>-x</code></dt>
-<dt><code>--force-directories</code></dt>
-<dd> The opposite of <code>-nd</code>&#8212;create a hierarchy of directories, even if one would not have been created otherwise. E.g. <code>wget -x <a rel="nofollow" href="http://fly.srk.fer.hr/robots.txt">http://fly.srk.fer.hr/robots.txt</a></code> will save the downloaded file to <i>fly.srk.fer.hr/robots.txt</i>.</dd>
-<dt><code>-nH</code></dt>
-<dt><code>--no-host-directories</code></dt>
-<dd> Disable generation of host-prefixed directories. By default, invoking Wget with <code>-r <a rel="nofollow" href="http://fly.srk.fer.hr/">http://fly.srk.fer.hr/</a></code> will create a structure of directories beginning with <i>fly.srk.fer.hr/</i>. This option disables such behavior.</dd>
-<dt><code>--protocol-directories</code></dt>
-<dd> Use the protocol name as a directory component of local file names. For example, with this option, <code>wget -r http://</code><i>host</i> will save to <code>http/</code><i>host</i><code>/&#8230;</code> rather than just to <i>host</i><code>/&#8230;</code>.</dd>
-<dt><code>--cut-dirs=</code><i>number</i></dt>
-<dd> Ignore <i>number</i> directory components. This is useful for getting a fine-grained control over the directory where recursive retrieval will be saved. </dd>
-<p> Take, for example, the directory at <code><a href="ftp://ftp.xemacs.org/pub/xemacs/">ftp://ftp.xemacs.org/pub/xemacs/</a></code>. If you retrieve it with <code>-r</code>, it will be saved locally under <i><a href="ftp://ftp.xemacs.org">ftp.xemacs.org</a>/pub/xemacs/</i>. While the <code>-nH</code> option can remove the <i><a href="ftp://ftp.xemacs.org">ftp.xemacs.org</a>/</i> part, you are still stuck with <i>pub/xemacs</i>. This is where <code>--cut-dirs</code> comes in handy; it makes Wget not &#8220;see&#8221; <i>number</i> remote directory components. Here are several examples of how <code>--cut-dirs</code> option works. </p>
-<pre><code>
-No options-&gt;ftp.xemacs.org / pub / xemacs /
-        -nH-&gt;pub / xemacs /
-        -nH-- cut -
-    dirs = 1-&gt;xemacs /
-               -nH-- cut -
-           dirs = 2-&gt;.
-                  --cut -
-                  dirs = 1-&gt;ftp.xemacs.org / xemacs /
-                         ...
-</code></pre>
-<p> If you just want to get rid of the directory structure, this option is similar to a combination of <code>-nd</code> and <code>-P</code>. However, unlike <code>-nd</code>, <code>--cut-dirs</code> does not lose with subdirectories&#8212;for instance, with <code>-nH --cut-dirs=1</code>, a <i>beta/</i> subdirectory will be placed to <i>xemacs/beta</i>, as one would expect.</p>
-<dt><code>-P</code> <i>prefix</i></dt>
-<dt><code>--directory-prefix=</code><i>prefix</i></dt>
-<dd> Set directory prefix to <i>prefix</i>. The <i>directory prefix</i> is the directory where all other files and subdirectories will be saved to, i.e. the top of the retrieval tree. The default is <code>.</code> (the current directory).</dd></dl>
-<h3>HTTP Options</h3>
-<dl>
-<dt><code>--default-page=</code><i>name</i></dt>
-<dd> Use <i>name</i> as the default file name when it isn&#8217;t known (i.e., for URLs that end in a slash), instead of <i>index.html</i>.</dd>
-<dt><code>-E</code></dt>
-<dt><code>--adjust-extension</code></dt>
-<dd> If a file of type <code>application/xhtml+xml</code> or <code>text/html</code> is downloaded and the URL does not end with the regexp <code>\.[Hh][Tt][Mm][Ll]?</code>, this option will cause the suffix <code>.html</code> to be appended to the local filename. This is useful, for instance, when you&#8217;re mirroring a remote site that uses <code>.asp</code> pages, but you want the mirrored pages to be viewable on your stock Apache server. Another good use for this is when you&#8217;re downloading CGI-generated materials. A URL like <code><a rel="nofollow" href="http://site.com/article.cgi?25">http://site.com/article.cgi?25</a></code> will be saved as <i>article.cgi?25.html</i>. </dd>
-<p> Note that filenames changed in this way will be re-downloaded every time you re-mirror a site, because Wget can&#8217;t tell that the local <i>X.html</i> file corresponds to remote URL <i>X</i> (since it doesn&#8217;t yet know that the URL produces output of type <code>text/html</code> or <code>application/xhtml+xml</code>. </p>
-<p> As of version 1.12, Wget will also ensure that any downloaded files of type <code>text/css</code> end in the suffix <code>.css</code>, and the option was renamed from <code>--html-extension</code>, to better reflect its new behavior. The old option name is still acceptable, but should now be considered deprecated. </p>
-<p> As of version 1.19.2, Wget will also ensure that any downloaded files with a <tt>&quot;Content-Encoding&quot;</tt> of <code>br</code>, <code>compress</code>, <code>deflate</code> or <code>gzip</code> end in the suffix <code>.br</code>, <code>.Z</code>, <code>.zlib</code> and <code>.gz</code> respectively. </p>
-<p> At some point in the future, this option may well be expanded to include suffixes for other types of content, including content types that are not parsed by Wget.</p>
-<dt><code>--http-user=</code><i>user</i></dt>
-<dt><code>--http-password=</code><i>password</i></dt>
-<dd> Specify the username <i>user</i> and password <i>password</i> on an HTTP server. According to the type of the challenge, Wget will encode them using either the <tt>&quot;basic&quot;</tt> (insecure), the <tt>&quot;digest&quot;</tt>, or the Windows <tt>&quot;NTLM&quot;</tt> authentication scheme. </dd>
-<p> Another way to specify username and password is in the URL itself. Either method reveals your password to anyone who bothers to run <tt>&quot;ps&quot;</tt>. To prevent the passwords from being seen, use the <code>--use-askpass</code> or store them in <i>.wgetrc</i> or <i>.netrc</i>, and make sure to protect those files from other users with <tt>&quot;chmod&quot;</tt>. If the passwords are really important, do not leave them lying in those files either&#8212;edit the files and delete them after Wget has started the download.</p>
-<dt><code>--no-http-keep-alive</code></dt>
-<dd> Turn off the &#8220;keep-alive&#8221; feature for HTTP downloads. Normally, Wget asks the server to keep the connection open so that, when you download more than one document from the same server, they get transferred over the same TCP connection. This saves time and at the same time reduces the load on the server. </dd>
-<p> This option is useful when, for some reason, persistent (keep-alive) connections don&#8217;t work for you, for example due to a server bug or due to the inability of server-side scripts to cope with the connections.</p>
-<dt><code>--no-cache</code></dt>
-<dd> Disable server-side cache. In this case, Wget will send the remote server appropriate directives (<code>Cache-Control: no-cache</code> and <code>Pragma: no-cache</code>) to get the file from the remote service, rather than returning the cached version. This is especially useful for retrieving and flushing out-of-date documents on proxy servers. </dd>
-<p> Caching is allowed by default.</p>
-<dt><code>--no-cookies</code></dt>
-<dd> Disable the use of cookies. Cookies are a mechanism for maintaining server-side state. The server sends the client a cookie using the <tt>&quot;Set-Cookie&quot;</tt> header, and the client responds with the same cookie upon further requests. Since cookies allow the server owners to keep track of visitors and for sites to exchange this information, some consider them a breach of privacy. The default is to use cookies; however, <i>storing</i> cookies is not on by default.</dd>
-<dt><code>--load-cookies</code> <i>file</i></dt>
-<dd> Load cookies from <i>file</i> before the first HTTP retrieval. <i>file</i> is a textual file in the format originally used by Netscape&#8217;s <i>cookies.txt</i> file. </dd>
-<p> You will typically use this option when mirroring sites that require that you be logged in to access some or all of their content. The login process typically works by the web server issuing an HTTP cookie upon receiving and verifying your credentials. The cookie is then resent by the browser when accessing that part of the site, and so proves your identity. </p>
-<p> Mirroring such a site requires Wget to send the same cookies your browser sends when communicating with the site. This is achieved by <code>--load-cookies</code>&#8212;simply point Wget to the location of the <i>cookies.txt</i> file, and it will send the same cookies your browser would send in the same situation. Different browsers keep textual cookie files in different locations:</p>
-<dl>
-<dl>
-<dt>&quot;Netscape 4.x.&quot;</dt>
-<dd> The cookies are in <i>~/.netscape/cookies.txt</i>.</dd>
-<dt>&quot;Mozilla and Netscape 6.x.&quot;</dt>
-<dd> Mozilla&#8217;s cookie file is also named <i>cookies.txt</i>, located somewhere under <i>~/.mozilla</i>, in the directory of your profile. The full path usually ends up looking somewhat like <i>~/.mozilla/default/some-weird-string/cookies.txt</i>.</dd>
-<dt>&quot;Internet Explorer.&quot;</dt>
-<dd> You can produce a cookie file Wget can use by using the File menu, Import and Export, Export Cookies. This has been tested with Internet Explorer 5; it is not guaranteed to work with earlier versions.</dd>
-<dt>&quot;Other browsers.&quot;</dt>
-<dd> If you are using a different browser to create your cookies, <code>--load-cookies</code> will only work if you can locate or produce a cookie file in the Netscape format that Wget expects.</dd></dl>
-</dl>
-<dl>
-<dd>
-<p> If you cannot use <code>--load-cookies</code>, there might still be an alternative. If your browser supports a &#8220;cookie manager&#8221;, you can use it to view the cookies used when accessing the site you&#8217;re mirroring. Write down the name and value of the cookie, and manually instruct Wget to send those cookies, bypassing the &#8220;official&#8221; cookie support: </p>
-<pre>
-        wget --no-cookies --header &quot;Cookie: &lt;name&gt;=&lt;value&gt;&quot;
-</pre>
-</dd></dl>
-<dt><code>--save-cookies</code> <i>file</i></dt>
-<dd> Save cookies to <i>file</i> before exiting. This will not save cookies that have expired or that have no expiry time (so-called &#8220;session cookies&#8221;), but also see <code>--keep-session-cookies</code>.</dd>
-<dt><code>--keep-session-cookies</code></dt>
-<dd> When specified, causes <code>--save-cookies</code> to also save session cookies. Session cookies are normally not saved because they are meant to be kept in memory and forgotten when you exit the browser. Saving them is useful on sites that require you to log in or to visit the home page before you can access some pages. With this option, multiple Wget runs are considered a single browser session as far as the site is concerned. </dd>
-<p> Since the cookie file format does not normally carry session cookies, Wget marks them with an expiry timestamp of 0. Wget&#8217;s <code>--load-cookies</code> recognizes those as session cookies, but it might confuse other browsers. Also note that cookies so loaded will be treated as other session cookies, which means that if you want <code>--save-cookies</code> to preserve them again, you must use <code>--keep-session-cookies</code> again.</p>
-<dt><code>--ignore-length</code></dt>
-<dd> Unfortunately, some HTTP servers (CGI programs, to be more precise) send out bogus <tt>&quot;Content-Length&quot;</tt> headers, which makes Wget go wild, as it thinks not all the document was retrieved. You can spot this syndrome if Wget retries getting the same document again and again, each time claiming that the (otherwise normal) connection has closed on the very same byte. </dd>
-<p> With this option, Wget will ignore the <tt>&quot;Content-Length&quot;</tt> header&#8212;as if it never existed.</p>
-<dt><code>--header=</code><i>header-line</i></dt>
-<dd> Send <i>header-line</i> along with the rest of the headers in each HTTP request. The supplied header is sent as-is, which means it must contain name and value separated by colon, and must not contain newlines. </dd>
-<p> You may define more than one additional header by specifying <code>--header</code> more than once. </p>
-<pre>
-        wget --header='Accept-Charset: iso-8859-2' \
+<p>Most options that do not accept arguments are <i>boolean</i> options, so named because their state can be captured with a yes-or-no (&quot;boolean&quot;) variable. For example, <b>--follow-ftp</b> tells Wget to follow FTP links from HTML files and, on the other hand, <b>--no-glob</b> tells it not to perform file globbing on FTP URLs. A boolean option is either <i>affirmative</i> or <i>negative</i> (beginning with <b>--no</b>). All such options share several properties.</p>
+<p>Unless stated otherwise, it is assumed that the default behavior is the opposite of what the option accomplishes. For example, the documented existence of <b>--follow-ftp</b> assumes that the default is to <i>not</i> follow FTP links from HTML pages.</p>
+<p>Affirmative options can be negated by prepending the <b>--no-</b> to the option name; negative options can be negated by omitting the <b>--no-</b> prefix. This might seem superfluous---if the default for an affirmative option is to not do something, then why provide a way to explicitly turn it off? But the startup file may in fact change the default. For instance, using &quot;follow_ftp = on&quot; in <i>.wgetrc</i> makes Wget <i>follow</i> FTP links by default, and using <b>--no-follow-ftp</b> is the only way to restore the factory default from the command line.</p> <h3>Basic Startup Options</h3>
+<dl> 
+<dt><b>-V</b></dt> 
+ 
+<dt><b>--version</b></dt> 
+<dd>Display the version of Wget.</dd> 
+<dt><b>-h</b></dt> 
+ 
+<dt><b>--help</b></dt> 
+<dd>Print a help message describing all of Wget's command-line options.</dd> 
+<dt><b>-b</b></dt> 
+ 
+<dt><b>--background</b></dt> 
+<dd>Go to background immediately after startup. If no output file is specified via the <b>-o</b>, output is redirected to <i>wget-log</i>.</dd> 
+<dt><b>-e</b> <i>command</i></dt> 
+ 
+<dt><b>--execute</b> <i>command</i></dt> 
+<dd>Execute <i>command</i> as if it were a part of <i>.wgetrc</i>. A command thus invoked will be executed <i>after</i> the commands in <i>.wgetrc</i>, thus taking precedence over them. If you need to specify more than one wgetrc command, use multiple instances of <b>-e</b>.</dd>
+</dl> <h3>Logging and Input File Options</h3>
+<dl> 
+<dt><b>-o</b> <i>logfile</i></dt> 
+ 
+<dt><b>--output-file=</b><i>logfile</i></dt> 
+<dd>Log all messages to <i>logfile</i>. The messages are normally reported to standard error.</dd> 
+<dt><b>-a</b> <i>logfile</i></dt> 
+ 
+<dt><b>--append-output=</b><i>logfile</i></dt> 
+<dd>Append to <i>logfile</i>. This is the same as <b>-o</b>, only it appends to <i>logfile</i> instead of overwriting the old log file. If <i>logfile</i> does not exist, a new file is created.</dd> 
+<dt><b>-d</b></dt> 
+ 
+<dt><b>--debug</b></dt> 
+<dd>Turn on debug output, meaning various information important to the developers of Wget if it does not work properly. Your system administrator may have chosen to compile Wget without debug support, in which case <b>-d</b> will not work. Please note that compiling with debug support is always safe---Wget compiled with the debug support will <i>not</i> print any debug info unless requested with <b>-d</b>.</dd> 
+<dt><b>-q</b></dt> 
+ 
+<dt><b>--quiet</b></dt> 
+<dd>Turn off Wget's output.</dd> 
+<dt><b>-v</b></dt> 
+ 
+<dt><b>--verbose</b></dt> 
+<dd>Turn on verbose output, with all the available data. The default output is verbose.</dd> 
+<dt><b>-nv</b></dt> 
+ 
+<dt><b>--no-verbose</b></dt> 
+<dd>Turn off verbose without being completely quiet (use <b>-q</b> for that), which means that error messages and basic information still get printed.</dd> 
+<dt><b>--report-speed=</b><i>type</i></dt> 
+<dd>Output bandwidth as <i>type</i>. The only accepted value is <b>bits</b>.</dd> 
+<dt><b>-i</b> <i>file</i></dt> 
+ 
+<dt><b>--input-file=</b><i>file</i></dt> 
+<dd>Read URLs from a local or external <i>file</i>. If <b>-</b> is specified as <i>file</i>, URLs are read from the standard input. (Use <b>./-</b> to read from a file literally named <b>-</b>.) <p>If this function is used, no URLs need be present on the command line. If there are URLs both on the command line and in an input file, those on the command lines will be the first ones to be retrieved. If <b>--force-html</b> is not specified, then <i>file</i> should consist of a series of URLs, one per line.</p> <p>However, if you specify <b>--force-html</b>, the document will be regarded as <b>html</b>. In that case you may have problems with relative links, which you can solve either by adding &quot;&lt;base href=&quot;<i>url</i>&quot;&gt;&quot; to the documents or by specifying <b>--base=</b><i>url</i> on the command line.</p> <p>If the <i>file</i> is an external one, the document will be automatically treated as <b>html</b> if the Content-Type matches <b>text/html</b>. Furthermore, the <i>file</i>'s location will be implicitly used as base href if none was specified.</p> <p>If the <i>file</i> is a local file, on systems that support it, it will be opened with the &quot;O_NONBLOCK&quot; flag to allow non-blocking reads from the file. <b>Wget</b> will attempt to continue reading from the file until EOF is reached or it is closed. This allows one to stream a list of files for retrieval where the list is dynamically generated during the execution of the process. Currently, this feature is not available on Windows platforms.</p> </dd> 
+<dt><b>--input-metalink=</b><i>file</i></dt> 
+<dd>Downloads files covered in local Metalink <i>file</i>. Metalink version 3 and 4 are supported.</dd> 
+<dt><b>--keep-badhash</b></dt> 
+<dd>Keeps downloaded Metalink's files with a bad hash. It appends .badhash to the name of Metalink's files which have a checksum mismatch, except without overwriting existing files.</dd> 
+<dt><b>--metalink-over-http</b></dt> 
+<dd>Issues HTTP HEAD request instead of GET and extracts Metalink metadata from response headers. Then it switches to Metalink download. If no valid Metalink metadata is found, it falls back to ordinary HTTP download. Enables <b>Content-Type: application/metalink4+xml</b> files download/processing.</dd> 
+<dt><b>--metalink-index=</b><i>number</i></dt> 
+<dd>Set the Metalink <b>application/metalink4+xml</b> metaurl ordinal NUMBER. From 1 to the total number of &quot;application/metalink4+xml&quot; available. Specify 0 or <b>inf</b> to choose the first good one. Metaurls, such as those from a <b>--metalink-over-http</b>, may have been sorted by priority key's value; keep this in mind to choose the right NUMBER.</dd> 
+<dt><b>--preferred-location</b></dt> 
+<dd>Set preferred location for Metalink resources. This has effect if multiple resources with same priority are available.</dd> 
+<dt><b>--xattr</b></dt> 
+<dd>Enable use of file system's extended attributes to save the original URL and the Referer HTTP header value if used. <p>Be aware that the URL might contain private information like access tokens or credentials.</p> </dd> 
+<dt><b>-F</b></dt> 
+ 
+<dt><b>--force-html</b></dt> 
+<dd>When input is read from a file, force it to be treated as an HTML file. This enables you to retrieve relative links from existing HTML files on your local disk, by adding &quot;&lt;base href=&quot;<i>url</i>&quot;&gt;&quot; to HTML, or using the <b>--base</b> command-line option.</dd> 
+<dt><b>-B</b> <i>URL</i></dt> 
+ 
+<dt><b>--base=</b><i>URL</i></dt> 
+<dd>Resolves relative links using <i>URL</i> as the point of reference, when reading links from an HTML file specified via the <b>-i</b>/<b>--input-file</b> option (together with <b>--force-html</b>, or when the input file was fetched remotely from a server describing it as HTML). This is equivalent to the presence of a &quot;BASE&quot; tag in the HTML input file, with <i>URL</i> as the value for the &quot;href&quot; attribute. <p>For instance, if you specify <b>http://foo/bar/a.html</b> for <i>URL</i>, and Wget reads <b>../baz/b.html</b> from the input file, it would be resolved to <b>http://foo/baz/b.html</b>.</p> </dd> 
+<dt><b>--config=</b><i>FILE</i></dt> 
+<dd>Specify the location of a startup file you wish to use instead of the default one(s). Use --no-config to disable reading of config files. If both --config and --no-config are given, --no-config is ignored.</dd> 
+<dt><b>--rejected-log=</b><i>logfile</i></dt> 
+<dd>Logs all URL rejections to <i>logfile</i> as comma separated values. The values include the reason of rejection, the URL and the parent URL it was found in.</dd>
+</dl> <h3>Download Options</h3>
+<dl> 
+<dt><b>--bind-address=</b><i>ADDRESS</i></dt> 
+<dd>When making client TCP/IP connections, bind to <i>ADDRESS</i> on the local machine. <i>ADDRESS</i> may be specified as a hostname or IP address. This option can be useful if your machine is bound to multiple IPs.</dd> 
+<dt><b>--bind-dns-address=</b><i>ADDRESS</i></dt> 
+<dd>[libcares only] This address overrides the route for DNS requests. If you ever need to circumvent the standard settings from /etc/resolv.conf, this option together with <b>--dns-servers</b> is your friend. <i>ADDRESS</i> must be specified either as IPv4 or IPv6 address. Wget needs to be built with libcares for this option to be available.</dd> 
+<dt><b>--dns-servers=</b><i>ADDRESSES</i></dt> 
+<dd>[libcares only] The given address(es) override the standard nameserver addresses, e.g. as configured in /etc/resolv.conf. <i>ADDRESSES</i> may be specified either as IPv4 or IPv6 addresses, comma-separated. Wget needs to be built with libcares for this option to be available.</dd> 
+<dt><b>-t</b> <i>number</i></dt> 
+ 
+<dt><b>--tries=</b><i>number</i></dt> 
+<dd>Set number of tries to <i>number</i>. Specify 0 or <b>inf</b> for infinite retrying. The default is to retry 20 times, with the exception of fatal errors like &quot;connection refused&quot; or &quot;not found&quot; (404), which are not retried.</dd> 
+<dt><b>-O</b> <i>file</i></dt> 
+ 
+<dt><b>--output-document=</b><i>file</i></dt> 
+<dd>The documents will not be written to the appropriate files, but all will be concatenated together and written to <i>file</i>. If <b>-</b> is used as <i>file</i>, documents will be printed to standard output, disabling link conversion. (Use <b>./-</b> to print to a file literally named <b>-</b>.) <p>Use of <b>-O</b> is <i>not</i> intended to mean simply &quot;use the name <i>file</i> instead of the one in the URL;&quot; rather, it is analogous to shell redirection: <b>wget -O file http://foo</b> is intended to work like <b>wget -O - http://foo &gt; file</b>; <i>file</i> will be truncated immediately, and <i>all</i> downloaded content will be written there.</p> <p>For this reason, <b>-N</b> (for timestamp-checking) is not supported in combination with <b>-O</b>: since <i>file</i> is always newly created, it will always have a very new timestamp. A warning will be issued if this combination is used.</p> <p>Similarly, using <b>-r</b> or <b>-p</b> with <b>-O</b> may not work as you expect: Wget won't just download the first file to <i>file</i> and then download the rest to their normal names: <i>all</i> downloaded content will be placed in <i>file</i>. This was disabled in version 1.11, but has been reinstated (with a warning) in 1.11.2, as there are some cases where this behavior can actually have some use.</p> <p>A combination with <b>-nc</b> is only accepted if the given output file does not exist.</p> <p>Note that a combination with <b>-k</b> is only permitted when downloading a single document, as in that case it will just convert all relative URIs to external ones; <b>-k</b> makes no sense for multiple URIs when they're all being downloaded to a single file; <b>-k</b> can be used only when the output is a regular file.</p> </dd> 
+<dt><b>-nc</b></dt> 
+ 
+<dt><b>--no-clobber</b></dt> 
+<dd>If a file is downloaded more than once in the same directory, Wget's behavior depends on a few options, including <b>-nc</b>. In certain cases, the local file will be <i>clobbered</i>, or overwritten, upon repeated download. In other cases it will be preserved. <p>When running Wget without <b>-N</b>, <b>-nc</b>, <b>-r</b>, or <b>-p</b>, downloading the same file in the same directory will result in the original copy of <i>file</i> being preserved and the second copy being named <i>file</i><b>.1</b>. If that file is downloaded yet again, the third copy will be named <i>file</i><b>.2</b>, and so on. (This is also the behavior with <b>-nd</b>, even if <b>-r</b> or <b>-p</b> are in effect.) When <b>-nc</b> is specified, this behavior is suppressed, and Wget will refuse to download newer copies of <i>file</i>. Therefore, &quot;&quot;no-clobber&quot;&quot; is actually a misnomer in this mode---it's not clobbering that's prevented (as the numeric suffixes were already preventing clobbering), but rather the multiple version saving that's prevented.</p> <p>When running Wget with <b>-r</b> or <b>-p</b>, but without <b>-N</b>, <b>-nd</b>, or <b>-nc</b>, re-downloading a file will result in the new copy simply overwriting the old. Adding <b>-nc</b> will prevent this behavior, instead causing the original version to be preserved and any newer copies on the server to be ignored.</p> <p>When running Wget with <b>-N</b>, with or without <b>-r</b> or <b>-p</b>, the decision as to whether or not to download a newer copy of a file depends on the local and remote timestamp and size of the file. <b>-nc</b> may not be specified at the same time as <b>-N</b>.</p> <p>A combination with <b>-O</b>/<b>--output-document</b> is only accepted if the given output file does not exist.</p> <p>Note that when <b>-nc</b> is specified, files with the suffixes <b>.html</b> or <b>.htm</b> will be loaded from the local disk and parsed as if they had been retrieved from the Web.</p> </dd> 
+<dt><b>--backups=</b><i>backups</i></dt> 
+<dd>Before (over)writing a file, back up an existing file by adding a <b>.1</b> suffix (<b>_1</b> on VMS) to the file name. Such backup files are rotated to <b>.2</b>, <b>.3</b>, and so on, up to <i>backups</i> (and lost beyond that).</dd> 
+<dt><b>--no-netrc</b></dt> 
+<dd>Do not try to obtain credentials from <i>.netrc</i> file. By default <i>.netrc</i> file is searched for credentials in case none have been passed on command line and authentication is required.</dd> 
+<dt><b>-c</b></dt> 
+ 
+<dt><b>--continue</b></dt> 
+<dd>Continue getting a partially-downloaded file. This is useful when you want to finish up a download started by a previous instance of Wget, or by another program. For instance:  <pre>        wget -c ftp://sunsite.doc.ic.ac.uk/ls-lR.Z
+    </pre> <p>If there is a file named <i>ls-lR.Z</i> in the current directory, Wget will assume that it is the first portion of the remote file, and will ask the server to continue the retrieval from an offset equal to the length of the local file.</p> <p>Note that you don't need to specify this option if you just want the current invocation of Wget to retry downloading a file should the connection be lost midway through. This is the default behavior. <b>-c</b> only affects resumption of downloads started <i>prior</i> to this invocation of Wget, and whose local files are still sitting around.</p> <p>Without <b>-c</b>, the previous example would just download the remote file to <i>ls-lR.Z.1</i>, leaving the truncated <i>ls-lR.Z</i> file alone.</p> <p>If you use <b>-c</b> on a non-empty file, and the server does not support continued downloading, Wget will restart the download from scratch and overwrite the existing file entirely.</p> <p>Beginning with Wget 1.7, if you use <b>-c</b> on a file which is of equal size as the one on the server, Wget will refuse to download the file and print an explanatory message. The same happens when the file is smaller on the server than locally (presumably because it was changed on the server since your last download attempt)---because &quot;continuing&quot; is not meaningful, no download occurs.</p> <p>On the other side of the coin, while using <b>-c</b>, any file that's bigger on the server than locally will be considered an incomplete download and only &quot;(length(remote) - length(local))&quot; bytes will be downloaded and tacked onto the end of the local file. This behavior can be desirable in certain cases---for instance, you can use <b>wget -c</b> to download just the new portion that's been appended to a data collection or log file.</p> <p>However, if the file is bigger on the server because it's been <i>changed</i>, as opposed to just <i>appended</i> to, you'll end up with a garbled file. Wget has no way of verifying that the local file is really a valid prefix of the remote file. You need to be especially careful of this when using <b>-c</b> in conjunction with <b>-r</b>, since every file will be considered as an &quot;incomplete download&quot; candidate.</p> <p>Another instance where you'll get a garbled file if you try to use <b>-c</b> is if you have a lame HTTP proxy that inserts a &quot;transfer interrupted&quot; string into the local file. In the future a &quot;rollback&quot; option may be added to deal with this case.</p> <p>Note that <b>-c</b> only works with FTP servers and with HTTP servers that support the &quot;Range&quot; header.</p> </dd> 
+<dt><b>--start-pos=</b><i>OFFSET</i></dt> 
+<dd>Start downloading at zero-based position <i>OFFSET</i>. Offset may be expressed in bytes, kilobytes with the `k' suffix, or megabytes with the `m' suffix, etc. <p><b>--start-pos</b> has higher precedence over <b>--continue</b>. When <b>--start-pos</b> and <b>--continue</b> are both specified, wget will emit a warning then proceed as if <b>--continue</b> was absent.</p> <p>Server support for continued download is required, otherwise <b>--start-pos</b> cannot help. See <b>-c</b> for details.</p> </dd> 
+<dt><b>--progress=</b><i>type</i></dt> 
+<dd>Select the type of the progress indicator you wish to use. Legal indicators are &quot;dot&quot; and &quot;bar&quot;. <p>The &quot;bar&quot; indicator is used by default. It draws an ASCII progress bar graphics (a.k.a &quot;thermometer&quot; display) indicating the status of retrieval. If the output is not a TTY, the &quot;dot&quot; bar will be used by default.</p> <p>Use <b>--progress=dot</b> to switch to the &quot;dot&quot; display. It traces the retrieval by printing dots on the screen, each dot representing a fixed amount of downloaded data.</p> <p>The progress <i>type</i> can also take one or more parameters. The parameters vary based on the <i>type</i> selected. Parameters to <i>type</i> are passed by appending them to the type sperated by a colon (:) like this: <b>--progress=</b><i>type</i><b>:</b><i>parameter1</i><b>:</b><i>parameter2</i>.</p> <p>When using the dotted retrieval, you may set the <i>style</i> by specifying the type as <b>dot:</b><i>style</i>. Different styles assign different meaning to one dot. With the &quot;default&quot; style each dot represents 1K, there are ten dots in a cluster and 50 dots in a line. The &quot;binary&quot; style has a more &quot;computer&quot;-like orientation---8K dots, 16-dots clusters and 48 dots per line (which makes for 384K lines). The &quot;mega&quot; style is suitable for downloading large files---each dot represents 64K retrieved, there are eight dots in a cluster, and 48 dots on each line (so each line contains 3M). If &quot;mega&quot; is not enough then you can use the &quot;giga&quot; style---each dot represents 1M retrieved, there are eight dots in a cluster, and 32 dots on each line (so each line contains 32M).</p> <p>With <b>--progress=bar</b>, there are currently two possible parameters, <i>force</i> and <i>noscroll</i>.</p> <p>When the output is not a TTY, the progress bar always falls back to &quot;dot&quot;, even if <b>--progress=bar</b> was passed to Wget during invocation. This behaviour can be overridden and the &quot;bar&quot; output forced by using the &quot;force&quot; parameter as <b>--progress=bar:force</b>.</p> <p>By default, the <b>bar</b> style progress bar scroll the name of the file from left to right for the file being downloaded if the filename exceeds the maximum length allotted for its display. In certain cases, such as with <b>--progress=bar:force</b>, one may not want the scrolling filename in the progress bar. By passing the &quot;noscroll&quot; parameter, Wget can be forced to display as much of the filename as possible without scrolling through it.</p> <p>Note that you can set the default style using the &quot;progress&quot; command in <i>.wgetrc</i>. That setting may be overridden from the command line. For example, to force the bar output without scrolling, use <b>--progress=bar:force:noscroll</b>.</p> </dd> 
+<dt><b>--show-progress</b></dt> 
+<dd>Force wget to display the progress bar in any verbosity. <p>By default, wget only displays the progress bar in verbose mode. One may however, want wget to display the progress bar on screen in conjunction with any other verbosity modes like <b>--no-verbose</b> or <b>--quiet</b>. This is often a desired a property when invoking wget to download several small/large files. In such a case, wget could simply be invoked with this parameter to get a much cleaner output on the screen.</p> <p>This option will also force the progress bar to be printed to <i>stderr</i> when used alongside the <b>--output-file</b> option.</p> </dd> 
+<dt><b>-N</b></dt> 
+ 
+<dt><b>--timestamping</b></dt> 
+<dd>Turn on time-stamping.</dd> 
+<dt><b>--no-if-modified-since</b></dt> 
+<dd>Do not send If-Modified-Since header in <b>-N</b> mode. Send preliminary HEAD request instead. This has only effect in <b>-N</b> mode.</dd> 
+<dt><b>--no-use-server-timestamps</b></dt> 
+<dd>Don't set the local file's timestamp by the one on the server. <p>By default, when a file is downloaded, its timestamps are set to match those from the remote file. This allows the use of <b>--timestamping</b> on subsequent invocations of wget. However, it is sometimes useful to base the local file's timestamp on when it was actually downloaded; for that purpose, the <b>--no-use-server-timestamps</b> option has been provided.</p> </dd> 
+<dt><b>-S</b></dt> 
+ 
+<dt><b>--server-response</b></dt> 
+<dd>Print the headers sent by HTTP servers and responses sent by FTP servers.</dd> 
+<dt><b>--spider</b></dt> 
+<dd>When invoked with this option, Wget will behave as a Web <i>spider</i>, which means that it will not download the pages, just check that they are there. For example, you can use Wget to check your bookmarks:  <pre>        wget --spider --force-html -i bookmarks.html
+    </pre> <p>This feature needs much more work for Wget to get close to the functionality of real web spiders.</p> </dd> 
+<dt><b>-T seconds</b></dt> 
+ 
+<dt><b>--timeout=</b><i>seconds</i></dt> 
+<dd>Set the network timeout to <i>seconds</i> seconds. This is equivalent to specifying <b>--dns-timeout</b>, <b>--connect-timeout</b>, and <b>--read-timeout</b>, all at the same time. <p>When interacting with the network, Wget can check for timeout and abort the operation if it takes too long. This prevents anomalies like hanging reads and infinite connects. The only timeout enabled by default is a 900-second read timeout. Setting a timeout to 0 disables it altogether. Unless you know what you are doing, it is best not to change the default timeout settings.</p> <p>All timeout-related options accept decimal values, as well as subsecond values. For example, <b>0.1</b> seconds is a legal (though unwise) choice of timeout. Subsecond timeouts are useful for checking server response times or for testing network latency.</p> </dd> 
+<dt><b>--dns-timeout=</b><i>seconds</i></dt> 
+<dd>Set the DNS lookup timeout to <i>seconds</i> seconds. DNS lookups that don't complete within the specified time will fail. By default, there is no timeout on DNS lookups, other than that implemented by system libraries.</dd> 
+<dt><b>--connect-timeout=</b><i>seconds</i></dt> 
+<dd>Set the connect timeout to <i>seconds</i> seconds. TCP connections that take longer to establish will be aborted. By default, there is no connect timeout, other than that implemented by system libraries.</dd> 
+<dt><b>--read-timeout=</b><i>seconds</i></dt> 
+<dd>Set the read (and write) timeout to <i>seconds</i> seconds. The &quot;time&quot; of this timeout refers to <i>idle time</i>: if, at any point in the download, no data is received for more than the specified number of seconds, reading fails and the download is restarted. This option does not directly affect the duration of the entire download. <p>Of course, the remote server may choose to terminate the connection sooner than this option requires. The default read timeout is 900 seconds.</p> </dd> 
+<dt><b>--limit-rate=</b><i>amount</i></dt> 
+<dd>Limit the download speed to <i>amount</i> bytes per second. Amount may be expressed in bytes, kilobytes with the <b>k</b> suffix, or megabytes with the <b>m</b> suffix. For example, <b>--limit-rate=20k</b> will limit the retrieval rate to 20KB/s. This is useful when, for whatever reason, you don't want Wget to consume the entire available bandwidth. <p>This option allows the use of decimal numbers, usually in conjunction with power suffixes; for example, <b>--limit-rate=2.5k</b> is a legal value.</p> <p>Note that Wget implements the limiting by sleeping the appropriate amount of time after a network read that took less time than specified by the rate. Eventually this strategy causes the TCP transfer to slow down to approximately the specified rate. However, it may take some time for this balance to be achieved, so don't be surprised if limiting the rate doesn't work well with very small files.</p> </dd> 
+<dt><b>-w</b> <i>seconds</i></dt> 
+ 
+<dt><b>--wait=</b><i>seconds</i></dt> 
+<dd>Wait the specified number of seconds between the retrievals. Use of this option is recommended, as it lightens the server load by making the requests less frequent. Instead of in seconds, the time can be specified in minutes using the &quot;m&quot; suffix, in hours using &quot;h&quot; suffix, or in days using &quot;d&quot; suffix. <p>Specifying a large value for this option is useful if the network or the destination host is down, so that Wget can wait long enough to reasonably expect the network error to be fixed before the retry. The waiting interval specified by this function is influenced by &quot;--random-wait&quot;, which see.</p> </dd> 
+<dt><b>--waitretry=</b><i>seconds</i></dt> 
+<dd>If you don't want Wget to wait between <i>every</i> retrieval, but only between retries of failed downloads, you can use this option. Wget will use <i>linear backoff</i>, waiting 1 second after the first failure on a given file, then waiting 2 seconds after the second failure on that file, up to the maximum number of <i>seconds</i> you specify. <p>By default, Wget will assume a value of 10 seconds.</p> </dd> 
+<dt><b>--random-wait</b></dt> 
+<dd>Some web sites may perform log analysis to identify retrieval programs such as Wget by looking for statistically significant similarities in the time between requests. This option causes the time between requests to vary between 0.5 and 1.5 * <i>wait</i> seconds, where <i>wait</i> was specified using the <b>--wait</b> option, in order to mask Wget's presence from such analysis. <p>A 2001 article in a publication devoted to development on a popular consumer platform provided code to perform this analysis on the fly. Its author suggested blocking at the class C address level to ensure automated retrieval programs were blocked despite changing DHCP-supplied addresses.</p> <p>The <b>--random-wait</b> option was inspired by this ill-advised recommendation to block many unrelated users from a web site due to the actions of one.</p> </dd> 
+<dt><b>--no-proxy</b></dt> 
+<dd>Don't use proxies, even if the appropriate *_proxy environment variable is defined.</dd> 
+<dt><b>-Q</b> <i>quota</i></dt> 
+ 
+<dt><b>--quota=</b><i>quota</i></dt> 
+<dd>Specify download quota for automatic retrievals. The value can be specified in bytes (default), kilobytes (with <b>k</b> suffix), or megabytes (with <b>m</b> suffix). <p>Note that quota will never affect downloading a single file. So if you specify <b>wget -Q10k https://example.com/ls-lR.gz</b>, all of the <i>ls-lR.gz</i> will be downloaded. The same goes even when several URLs are specified on the command-line. The quota is checked only at the end of each downloaded file, so it will never result in a partially downloaded file. Thus you may safely type <b>wget -Q2m -i sites</b>---download will be aborted after the file that exhausts the quota is completely downloaded.</p> <p>Setting quota to 0 or to <b>inf</b> unlimits the download quota.</p> </dd> 
+<dt><b>--no-dns-cache</b></dt> 
+<dd>Turn off caching of DNS lookups. Normally, Wget remembers the IP addresses it looked up from DNS so it doesn't have to repeatedly contact the DNS server for the same (typically small) set of hosts it retrieves from. This cache exists in memory only; a new Wget run will contact DNS again. <p>However, it has been reported that in some situations it is not desirable to cache host names, even for the duration of a short-running application like Wget. With this option Wget issues a new DNS lookup (more precisely, a new call to &quot;gethostbyname&quot; or &quot;getaddrinfo&quot;) each time it makes a new connection. Please note that this option will <i>not</i> affect caching that might be performed by the resolving library or by an external caching layer, such as NSCD.</p> <p>If you don't understand exactly what this option does, you probably won't need it.</p> </dd> 
+<dt><b>--restrict-file-names=</b><i>modes</i></dt> 
+<dd>Change which characters found in remote URLs must be escaped during generation of local filenames. Characters that are <i>restricted</i> by this option are escaped, i.e. replaced with <b>%HH</b><b></b>, where <b>HH</b> is the hexadecimal number that corresponds to the restricted character. This option may also be used to force all alphabetical cases to be either lower- or uppercase. <p>By default, Wget escapes the characters that are not valid or safe as part of file names on your operating system, as well as control characters that are typically unprintable. This option is useful for changing these defaults, perhaps because you are downloading to a non-native partition, or because you want to disable escaping of the control characters, or you want to further restrict characters to only those in the ASCII range of values.</p> <p>The <i>modes</i> are a comma-separated set of text values. The acceptable values are <b>unix</b>, <b>windows</b>, <b>nocontrol</b>, <b>ascii</b>, <b>lowercase</b>, and <b>uppercase</b>. The values <b>unix</b> and <b>windows</b> are mutually exclusive (one will override the other), as are <b>lowercase</b> and <b>uppercase</b>. Those last are special cases, as they do not change the set of characters that would be escaped, but rather force local file paths to be converted either to lower- or uppercase.</p> <p>When &quot;unix&quot; is specified, Wget escapes the character <b>/</b> and the control characters in the ranges 0--31 and 128--159. This is the default on Unix-like operating systems.</p> <p>When &quot;windows&quot; is given, Wget escapes the characters <b>\</b>, <b>|</b>, <b>/</b>, <b>:</b>, <b>?</b>, <b>&quot;</b>, <b>*</b>, <b>&lt;</b>, <b>&gt;</b>, and the control characters in the ranges 0--31 and 128--159. In addition to this, Wget in Windows mode uses <b>+</b> instead of <b>:</b> to separate host and port in local file names, and uses <b>@</b> instead of <b>?</b> to separate the query portion of the file name from the rest. Therefore, a URL that would be saved as <b>www.xemacs.org:4300/search.pl?input=blah</b> in Unix mode would be saved as <b>www.xemacs.org+4300/search.pl@input=blah</b> in Windows mode. This mode is the default on Windows.</p> <p>If you specify <b>nocontrol</b>, then the escaping of the control characters is also switched off. This option may make sense when you are downloading URLs whose names contain UTF-8 characters, on a system which can save and display filenames in UTF-8 (some possible byte values used in UTF-8 byte sequences fall in the range of values designated by Wget as &quot;controls&quot;).</p> <p>The <b>ascii</b> mode is used to specify that any bytes whose values are outside the range of ASCII characters (that is, greater than 127) shall be escaped. This can be useful when saving filenames whose encoding does not match the one used locally.</p> </dd> 
+<dt><b>-4</b></dt> 
+ 
+<dt><b>--inet4-only</b></dt> 
+ 
+<dt><b>-6</b></dt> 
+ 
+<dt><b>--inet6-only</b></dt> 
+<dd>Force connecting to IPv4 or IPv6 addresses. With <b>--inet4-only</b> or <b>-4</b>, Wget will only connect to IPv4 hosts, ignoring AAAA records in DNS, and refusing to connect to IPv6 addresses specified in URLs. Conversely, with <b>--inet6-only</b> or <b>-6</b>, Wget will only connect to IPv6 hosts and ignore A records and IPv4 addresses. <p>Neither options should be needed normally. By default, an IPv6-aware Wget will use the address family specified by the host's DNS record. If the DNS responds with both IPv4 and IPv6 addresses, Wget will try them in sequence until it finds one it can connect to. (Also see &quot;--prefer-family&quot; option described below.)</p> <p>These options can be used to deliberately force the use of IPv4 or IPv6 address families on dual family systems, usually to aid debugging or to deal with broken network configuration. Only one of <b>--inet6-only</b> and <b>--inet4-only</b> may be specified at the same time. Neither option is available in Wget compiled without IPv6 support.</p> </dd> 
+<dt><b>--prefer-family=none/IPv4/IPv6</b></dt> 
+<dd>When given a choice of several addresses, connect to the addresses with specified address family first. The address order returned by DNS is used without change by default. <p>This avoids spurious errors and connect attempts when accessing hosts that resolve to both IPv6 and IPv4 addresses from IPv4 networks. For example, <b>www.kame.net</b> resolves to <b>2001:200:0:8002:203:47ff:fea5:3085</b> and to <b>203.178.141.194</b>. When the preferred family is &quot;IPv4&quot;, the IPv4 address is used first; when the preferred family is &quot;IPv6&quot;, the IPv6 address is used first; if the specified value is &quot;none&quot;, the address order returned by DNS is used without change.</p> <p>Unlike <b>-4</b> and <b>-6</b>, this option doesn't inhibit access to any address family, it only changes the <i>order</i> in which the addresses are accessed. Also note that the reordering performed by this option is <i>stable</i>---it doesn't affect order of addresses of the same family. That is, the relative order of all IPv4 addresses and of all IPv6 addresses remains intact in all cases.</p> </dd> 
+<dt><b>--retry-connrefused</b></dt> 
+<dd>Consider &quot;connection refused&quot; a transient error and try again. Normally Wget gives up on a URL when it is unable to connect to the site because failure to connect is taken as a sign that the server is not running at all and that retries would not help. This option is for mirroring unreliable sites whose servers tend to disappear for short periods of time.</dd> 
+<dt><b>--user=</b><i>user</i></dt> 
+ 
+<dt><b>--password=</b><i>password</i></dt> 
+<dd>Specify the username <i>user</i> and password <i>password</i> for both FTP and HTTP file retrieval. These parameters can be overridden using the <b>--ftp-user</b> and <b>--ftp-password</b> options for FTP connections and the <b>--http-user</b> and <b>--http-password</b> options for HTTP connections.</dd> 
+<dt><b>--ask-password</b></dt> 
+<dd>Prompt for a password for each connection established. Cannot be specified when <b>--password</b> is being used, because they are mutually exclusive.</dd> 
+<dt><b>--use-askpass=</b><i>command</i></dt> 
+<dd>Prompt for a user and password using the specified command. If no command is specified then the command in the environment variable WGET_ASKPASS is used. If WGET_ASKPASS is not set then the command in the environment variable SSH_ASKPASS is used. <p>You can set the default command for use-askpass in the <i>.wgetrc</i>. That setting may be overridden from the command line.</p> </dd> 
+<dt><b>--no-iri</b></dt> 
+<dd>Turn off internationalized URI (IRI) support. Use <b>--iri</b> to turn it on. IRI support is activated by default. <p>You can set the default state of IRI support using the &quot;iri&quot; command in <i>.wgetrc</i>. That setting may be overridden from the command line.</p> </dd> 
+<dt><b>--local-encoding=</b><i>encoding</i></dt> 
+<dd>Force Wget to use <i>encoding</i> as the default system encoding. That affects how Wget converts URLs specified as arguments from locale to UTF-8 for IRI support. <p>Wget use the function nl_langinfo() and then the &quot;CHARSET&quot; environment variable to get the locale. If it fails, ASCII is used.</p> <p>You can set the default local encoding using the &quot;local_encoding&quot; command in <i>.wgetrc</i>. That setting may be overridden from the command line.</p> </dd> 
+<dt><b>--remote-encoding=</b><i>encoding</i></dt> 
+<dd>Force Wget to use <i>encoding</i> as the default remote server encoding. That affects how Wget converts URIs found in files from remote encoding to UTF-8 during a recursive fetch. This options is only useful for IRI support, for the interpretation of non-ASCII characters. <p>For HTTP, remote encoding can be found in HTTP &quot;Content-Type&quot; header and in HTML &quot;Content-Type http-equiv&quot; meta tag.</p> <p>You can set the default encoding using the &quot;remoteencoding&quot; command in <i>.wgetrc</i>. That setting may be overridden from the command line.</p> </dd> 
+<dt><b>--unlink</b></dt> 
+<dd>Force Wget to unlink file instead of clobbering existing file. This option is useful for downloading to the directory with hardlinks.</dd>
+</dl> <h3>Directory Options</h3>
+<dl> 
+<dt><b>-nd</b></dt> 
+ 
+<dt><b>--no-directories</b></dt> 
+<dd>Do not create a hierarchy of directories when retrieving recursively. With this option turned on, all files will get saved to the current directory, without clobbering (if a name shows up more than once, the filenames will get extensions <b>.n</b>).</dd> 
+<dt><b>-x</b></dt> 
+ 
+<dt><b>--force-directories</b></dt> 
+<dd>The opposite of <b>-nd</b>---create a hierarchy of directories, even if one would not have been created otherwise. E.g. <b>wget -x</b> <b>http://fly.srk.fer.hr/robots.txt</b> will save the downloaded file to <i>fly.srk.fer.hr/robots.txt</i>.</dd> 
+<dt><b>-nH</b></dt> 
+ 
+<dt><b>--no-host-directories</b></dt> 
+<dd>Disable generation of host-prefixed directories. By default, invoking Wget with <b>-r http://fly.srk.fer.hr/</b> will create a structure of directories beginning with <i>fly.srk.fer.hr/</i>. This option disables such behavior.</dd> 
+<dt><b>--protocol-directories</b></dt> 
+<dd>Use the protocol name as a directory component of local file names. For example, with this option, <b>wget -r http://</b><i>host</i> will save to <b>http/</b><i>host</i><b>/...</b> rather than just to <i>host</i><b>/...</b>.</dd> 
+<dt><b>--cut-dirs=</b><i>number</i></dt> 
+<dd>Ignore <i>number</i> directory components. This is useful for getting a fine-grained control over the directory where recursive retrieval will be saved. <p>Take, for example, the directory at <b>ftp://ftp.xemacs.org/pub/xemacs/</b>. If you retrieve it with <b>-r</b>, it will be saved locally under <i>ftp.xemacs.org/pub/xemacs/</i>. While the <b>-nH</b> option can remove the <i>ftp.xemacs.org/</i> part, you are still stuck with <i>pub/xemacs</i>. This is where <b>--cut-dirs</b> comes in handy; it makes Wget not &quot;see&quot; <i>number</i> remote directory components. Here are several examples of how <b>--cut-dirs</b> option works.</p>  <pre>        No options        -&gt; ftp.xemacs.org/pub/xemacs/
+        -nH               -&gt; pub/xemacs/
+        -nH --cut-dirs=1  -&gt; xemacs/
+        -nH --cut-dirs=2  -&gt; .
+        
+        --cut-dirs=1      -&gt; ftp.xemacs.org/xemacs/
+        ...
+    </pre> <p>If you just want to get rid of the directory structure, this option is similar to a combination of <b>-nd</b> and <b>-P</b>. However, unlike <b>-nd</b>, <b>--cut-dirs</b> does not lose with subdirectories---for instance, with <b>-nH --cut-dirs=1</b>, a <i>beta/</i> subdirectory will be placed to <i>xemacs/beta</i>, as one would expect.</p> </dd> 
+<dt><b>-P</b> <i>prefix</i></dt> 
+ 
+<dt><b>--directory-prefix=</b><i>prefix</i></dt> 
+<dd>Set directory prefix to <i>prefix</i>. The <i>directory prefix</i> is the directory where all other files and subdirectories will be saved to, i.e. the top of the retrieval tree. The default is <b>.</b> (the current directory).</dd>
+</dl> <h3>HTTP Options</h3>
+<dl> 
+<dt><b>--default-page=</b><i>name</i></dt> 
+<dd>Use <i>name</i> as the default file name when it isn't known (i.e., for URLs that end in a slash), instead of <i>index.html</i>.</dd> 
+<dt><b>-E</b></dt> 
+ 
+<dt><b>--adjust-extension</b></dt> 
+<dd>If a file of type <b>application/xhtml+xml</b> or <b>text/html</b> is downloaded and the URL does not end with the regexp <b>\.[Hh][Tt][Mm][Ll]?</b>, this option will cause the suffix <b>.html</b> to be appended to the local filename. This is useful, for instance, when you're mirroring a remote site that uses <b>.asp</b> pages, but you want the mirrored pages to be viewable on your stock Apache server. Another good use for this is when you're downloading CGI-generated materials. A URL like <b>http://site.com/article.cgi?25</b> will be saved as <i>article.cgi?25.html</i>. <p>Note that filenames changed in this way will be re-downloaded every time you re-mirror a site, because Wget can't tell that the local <i>X.html</i> file corresponds to remote URL <i>X</i> (since it doesn't yet know that the URL produces output of type <b>text/html</b> or <b>application/xhtml+xml</b>.</p> <p>As of version 1.12, Wget will also ensure that any downloaded files of type <b>text/css</b> end in the suffix <b>.css</b>, and the option was renamed from <b>--html-extension</b>, to better reflect its new behavior. The old option name is still acceptable, but should now be considered deprecated.</p> <p>As of version 1.19.2, Wget will also ensure that any downloaded files with a &quot;Content-Encoding&quot; of <b>br</b>, <b>compress</b>, <b>deflate</b> or <b>gzip</b> end in the suffix <b>.br</b>, <b>.Z</b>, <b>.zlib</b> and <b>.gz</b> respectively.</p> <p>At some point in the future, this option may well be expanded to include suffixes for other types of content, including content types that are not parsed by Wget.</p> </dd> 
+<dt><b>--http-user=</b><i>user</i></dt> 
+ 
+<dt><b>--http-password=</b><i>password</i></dt> 
+<dd>Specify the username <i>user</i> and password <i>password</i> on an HTTP server. According to the type of the challenge, Wget will encode them using either the &quot;basic&quot; (insecure), the &quot;digest&quot;, or the Windows &quot;NTLM&quot; authentication scheme. <p>Another way to specify username and password is in the URL itself. Either method reveals your password to anyone who bothers to run &quot;ps&quot;. To prevent the passwords from being seen, use the <b>--use-askpass</b> or store them in <i>.wgetrc</i> or <i>.netrc</i>, and make sure to protect those files from other users with &quot;chmod&quot;. If the passwords are really important, do not leave them lying in those files either---edit the files and delete them after Wget has started the download.</p> </dd> 
+<dt><b>--no-http-keep-alive</b></dt> 
+<dd>Turn off the &quot;keep-alive&quot; feature for HTTP downloads. Normally, Wget asks the server to keep the connection open so that, when you download more than one document from the same server, they get transferred over the same TCP connection. This saves time and at the same time reduces the load on the server. <p>This option is useful when, for some reason, persistent (keep-alive) connections don't work for you, for example due to a server bug or due to the inability of server-side scripts to cope with the connections.</p> </dd> 
+<dt><b>--no-cache</b></dt> 
+<dd>Disable server-side cache. In this case, Wget will send the remote server appropriate directives (<b>Cache-Control: no-cache</b> and <b>Pragma: no-cache</b>) to get the file from the remote service, rather than returning the cached version. This is especially useful for retrieving and flushing out-of-date documents on proxy servers. <p>Caching is allowed by default.</p> </dd> 
+<dt><b>--no-cookies</b></dt> 
+<dd>Disable the use of cookies. Cookies are a mechanism for maintaining server-side state. The server sends the client a cookie using the &quot;Set-Cookie&quot; header, and the client responds with the same cookie upon further requests. Since cookies allow the server owners to keep track of visitors and for sites to exchange this information, some consider them a breach of privacy. The default is to use cookies; however, <i>storing</i> cookies is not on by default.</dd> 
+<dt><b>--load-cookies</b> <i>file</i></dt> 
+<dd>Load cookies from <i>file</i> before the first HTTP retrieval. <i>file</i> is a textual file in the format originally used by Netscape's <i>cookies.txt</i> file. <p>You will typically use this option when mirroring sites that require that you be logged in to access some or all of their content. The login process typically works by the web server issuing an HTTP cookie upon receiving and verifying your credentials. The cookie is then resent by the browser when accessing that part of the site, and so proves your identity.</p> <p>Mirroring such a site requires Wget to send the same cookies your browser sends when communicating with the site. This is achieved by <b>--load-cookies</b>---simply point Wget to the location of the <i>cookies.txt</i> file, and it will send the same cookies your browser would send in the same situation. Different browsers keep textual cookie files in different locations:</p> </dd>
+</dl> <dl> 
+<dt>&quot;Netscape 4.x.&quot;</dt> 
+<dd>The cookies are in <i>~/.netscape/cookies.txt</i>.</dd> 
+<dt>&quot;Mozilla and Netscape 6.x.&quot;</dt> 
+<dd>Mozilla's cookie file is also named <i>cookies.txt</i>, located somewhere under <i>~/.mozilla</i>, in the directory of your profile. The full path usually ends up looking somewhat like <i>~/.mozilla/default/some-weird-string/cookies.txt</i>.</dd> 
+<dt>&quot;Internet Explorer.&quot;</dt> 
+<dd>You can produce a cookie file Wget can use by using the File menu, Import and Export, Export Cookies. This has been tested with Internet Explorer 5; it is not guaranteed to work with earlier versions.</dd> 
+<dt>&quot;Other browsers.&quot;</dt> 
+<dd>If you are using a different browser to create your cookies, <b>--load-cookies</b> will only work if you can locate or produce a cookie file in the Netscape format that Wget expects.</dd>
+</dl> <p>If you cannot use <b>--load-cookies</b>, there might still be an alternative. If your browser supports a &quot;cookie manager&quot;, you can use it to view the cookies used when accessing the site you're mirroring. Write down the name and value of the cookie, and manually instruct Wget to send those cookies, bypassing the &quot;official&quot; cookie support:</p>
+
+<pre>        wget --no-cookies --header &quot;Cookie: &lt;name&gt;=&lt;value&gt;&quot;
+</pre> <dl> 
+<dt><b>--save-cookies</b> <i>file</i></dt> 
+<dd>Save cookies to <i>file</i> before exiting. This will not save cookies that have expired or that have no expiry time (so-called &quot;session cookies&quot;), but also see <b>--keep-session-cookies</b>.</dd> 
+<dt><b>--keep-session-cookies</b></dt> 
+<dd>When specified, causes <b>--save-cookies</b> to also save session cookies. Session cookies are normally not saved because they are meant to be kept in memory and forgotten when you exit the browser. Saving them is useful on sites that require you to log in or to visit the home page before you can access some pages. With this option, multiple Wget runs are considered a single browser session as far as the site is concerned. <p>Since the cookie file format does not normally carry session cookies, Wget marks them with an expiry timestamp of 0. Wget's <b>--load-cookies</b> recognizes those as session cookies, but it might confuse other browsers. Also note that cookies so loaded will be treated as other session cookies, which means that if you want <b>--save-cookies</b> to preserve them again, you must use <b>--keep-session-cookies</b> again.</p> </dd> 
+<dt><b>--ignore-length</b></dt> 
+<dd>Unfortunately, some HTTP servers (CGI programs, to be more precise) send out bogus &quot;Content-Length&quot; headers, which makes Wget go wild, as it thinks not all the document was retrieved. You can spot this syndrome if Wget retries getting the same document again and again, each time claiming that the (otherwise normal) connection has closed on the very same byte. <p>With this option, Wget will ignore the &quot;Content-Length&quot; header---as if it never existed.</p> </dd> 
+<dt><b>--header=</b><i>header-line</i></dt> 
+<dd>Send <i>header-line</i> along with the rest of the headers in each HTTP request. The supplied header is sent as-is, which means it must contain name and value separated by colon, and must not contain newlines. <p>You may define more than one additional header by specifying <b>--header</b> more than once.</p>  <pre>        wget --header='Accept-Charset: iso-8859-2' \
              --header='Accept-Language: hr'        \
-               <a rel="nofollow" href="http://fly.srk.fer.hr/">http://fly.srk.fer.hr/</a>
-</pre>
-<p> Specification of an empty string as the header value will clear all previous user-defined headers. </p>
-<p> As of Wget 1.10, this option can be used to override headers otherwise generated automatically. This example instructs Wget to connect to localhost, but to specify <code>foo.bar</code> in the <tt>&quot;Host&quot;</tt> header: </p>
-<pre>
-        wget --header=&quot;Host: foo.bar&quot; <a rel="nofollow" href="http://localhost/">http://localhost/</a>
-</pre>
-<p> In versions of Wget prior to 1.10 such use of <code>--header</code> caused sending of duplicate headers.</p>
-<dt><code>--compression=</code><i>type</i></dt>
-<dd> Choose the type of compression to be used. Legal values are <code>auto</code>, <code>gzip</code> and <code>none</code>. </dd>
-<p> If <code>auto</code> or <code>gzip</code> are specified, Wget asks the server to compress the file using the gzip compression format. If the server compresses the file and responds with the <tt>&quot;Content-Encoding&quot;</tt> header field set appropriately, the file will be decompressed automatically. </p>
-<p> If <code>none</code> is specified, wget will not ask the server to compress the file and will not decompress any server responses. This is the default. </p>
-<p> Compression support is currently experimental. In case it is turned on, please report any bugs to <tt>&quot;bug-wget [at] gnu.org&quot;</tt>.</p>
-<dt><code>--max-redirect=</code><i>number</i></dt>
-<dd> Specifies the maximum number of redirections to follow for a resource. The default is 20, which is usually far more than necessary. However, on those occasions where you want to allow more (or fewer), this is the option to use.</dd>
-<dt><code>--proxy-user=</code><i>user</i></dt>
-<dt><code>--proxy-password=</code><i>password</i></dt>
-<dd> Specify the username <i>user</i> and password <i>password</i> for authentication on a proxy server. Wget will encode them using the <tt>&quot;basic&quot;</tt> authentication scheme. </dd>
-<p> Security considerations similar to those with <code>--http-password</code> pertain here as well.</p>
-<dt><code>--referer=</code><i>url</i></dt>
-<dd> Include `Referer: <i>url</i>&#8216; header in HTTP request. Useful for retrieving documents with server-side processing that assume they are always being retrieved by interactive web browsers and only come out properly when Referer is set to one of the pages that point to them.</dd>
-<dt><code>--save-headers</code></dt>
-<dd> Save the headers sent by the HTTP server to the file, preceding the actual contents, with an empty line as the separator.</dd>
-<dt><code>-U</code> <i>agent-string</i></dt>
-<dt><code>--user-agent=</code><i>agent-string</i></dt>
-<dd> Identify as <i>agent-string</i> to the HTTP server. </dd>
-<p> The HTTP protocol allows the clients to identify themselves using a <tt>&quot;User-Agent&quot;</tt> header field. This enables distinguishing the WWW software, usually for statistical purposes or for tracing of protocol violations. Wget normally identifies as <code>Wget/</code><i>version</i>, <i>version</i> being the current version number of Wget. </p>
-<p> However, some sites have been known to impose the policy of tailoring the output according to the <tt>&quot;User-Agent&quot;</tt>-supplied information. While this is not such a bad idea in theory, it has been abused by servers denying information to clients other than (historically) Netscape or, more frequently, Microsoft Internet Explorer. This option allows you to change the <tt>&quot;User-Agent&quot;</tt> line issued by Wget. Use of this option is discouraged, unless you really know what you are doing. </p>
-<p> Specifying empty user agent with <code>--user-agent=&quot;&quot;</code> instructs Wget not to send the <tt>&quot;User-Agent&quot;</tt> header in HTTP requests.</p>
-<dt><code>--post-data=</code><i>string</i></dt>
-<dt><code>--post-file=</code><i>file</i></dt>
-<dd> Use POST as the method for all HTTP requests and send the specified data in the request body. <code>--post-data</code> sends <i>string</i> as data, whereas <code>--post-file</code> sends the contents of <i>file</i>. Other than that, they work in exactly the same way. In particular, they <i>both</i> expect content of the form <tt>&quot;key1=value1&amp;key2=value2&quot;</tt>, with percent-encoding for special characters; the only difference is that one expects its content as a command-line parameter and the other accepts its content from a file. In particular, <code>--post-file</code> is <i>not</i> for transmitting files as form attachments: those must appear as <tt>&quot;key=value&quot;</tt> data (with appropriate percent-coding) just like everything else. Wget does not currently support <tt>&quot;multipart/form-data&quot;</tt> for transmitting POST data; only <tt>&quot;application/x-www-form-urlencoded&quot;</tt>. Only one of <code>--post-data</code> and <code>--post-file</code> should be specified. </dd>
-<p> Please note that wget does not require the content to be of the form <tt>&quot;key1=value1&amp;key2=value2&quot;</tt>, and neither does it test for it. Wget will simply transmit whatever data is provided to it. Most servers however expect the POST data to be in the above format when processing HTML Forms. </p>
-<p> When sending a POST request using the <code>--post-file</code> option, Wget treats the file as a binary file and will send every character in the POST request without stripping trailing newline or formfeed characters. Any other control characters in the text will also be sent as-is in the POST request. </p>
-<p> Please be aware that Wget needs to know the size of the POST data in advance. Therefore the argument to <tt>&quot;--post-file&quot;</tt> must be a regular file; specifying a FIFO or something like <i>/dev/stdin</i> won&#8217;t work. It&#8217;s not quite clear how to work around this limitation inherent in HTTP/1.0. Although HTTP/1.1 introduces <i>chunked</i> transfer that doesn&#8217;t require knowing the request length in advance, a client can&#8217;t use chunked unless it knows it&#8217;s talking to an HTTP/1.1 server. And it can&#8217;t know that until it receives a response, which in turn requires the request to have been completed &#8212; a chicken-and-egg problem. </p>
-<p> Note: As of version 1.15 if Wget is redirected after the POST request is completed, its behaviour will depend on the response code returned by the server. In case of a 301 Moved Permanently, 302 Moved Temporarily or 307 Temporary Redirect, Wget will, in accordance with RFC2616, continue to send a POST request. In case a server wants the client to change the Request method upon redirection, it should send a 303 See Other response code. </p>
-<p> This example shows how to log in to a server using POST and then proceed to download the desired pages, presumably only accessible to authorized users: </p>
-<pre>
-        # Log in to the server.  This can be done only once.
+               http://fly.srk.fer.hr/
+    </pre> <p>Specification of an empty string as the header value will clear all previous user-defined headers.</p> <p>As of Wget 1.10, this option can be used to override headers otherwise generated automatically. This example instructs Wget to connect to localhost, but to specify <b>foo.bar</b> in the &quot;Host&quot; header:</p>  <pre>        wget --header=&quot;Host: foo.bar&quot; http://localhost/
+    </pre> <p>In versions of Wget prior to 1.10 such use of <b>--header</b> caused sending of duplicate headers.</p> </dd> 
+<dt><b>--compression=</b><i>type</i></dt> 
+<dd>Choose the type of compression to be used. Legal values are <b>auto</b>, <b>gzip</b> and <b>none</b>. <p>If <b>auto</b> or <b>gzip</b> are specified, Wget asks the server to compress the file using the gzip compression format. If the server compresses the file and responds with the &quot;Content-Encoding&quot; header field set appropriately, the file will be decompressed automatically.</p> <p>If <b>none</b> is specified, wget will not ask the server to compress the file and will not decompress any server responses. This is the default.</p> <p>Compression support is currently experimental. In case it is turned on, please report any bugs to &quot;bug-wget@gnu.org&quot;.</p> </dd> 
+<dt><b>--max-redirect=</b><i>number</i></dt> 
+<dd>Specifies the maximum number of redirections to follow for a resource. The default is 20, which is usually far more than necessary. However, on those occasions where you want to allow more (or fewer), this is the option to use.</dd> 
+<dt><b>--proxy-user=</b><i>user</i></dt> 
+ 
+<dt><b>--proxy-password=</b><i>password</i></dt> 
+<dd>Specify the username <i>user</i> and password <i>password</i> for authentication on a proxy server. Wget will encode them using the &quot;basic&quot; authentication scheme. <p>Security considerations similar to those with <b>--http-password</b> pertain here as well.</p> </dd> 
+<dt><b>--referer=</b><i>url</i></dt> 
+<dd>Include `Referer: <i>url</i>' header in HTTP request. Useful for retrieving documents with server-side processing that assume they are always being retrieved by interactive web browsers and only come out properly when Referer is set to one of the pages that point to them.</dd> 
+<dt><b>--save-headers</b></dt> 
+<dd>Save the headers sent by the HTTP server to the file, preceding the actual contents, with an empty line as the separator.</dd> 
+<dt><b>-U</b> <i>agent-string</i></dt> 
+ 
+<dt><b>--user-agent=</b><i>agent-string</i></dt> 
+<dd>Identify as <i>agent-string</i> to the HTTP server. <p>The HTTP protocol allows the clients to identify themselves using a &quot;User-Agent&quot; header field. This enables distinguishing the WWW software, usually for statistical purposes or for tracing of protocol violations. Wget normally identifies as <b>Wget/</b><i>version</i>, <i>version</i> being the current version number of Wget.</p> <p>However, some sites have been known to impose the policy of tailoring the output according to the &quot;User-Agent&quot;-supplied information. While this is not such a bad idea in theory, it has been abused by servers denying information to clients other than (historically) Netscape or, more frequently, Microsoft Internet Explorer. This option allows you to change the &quot;User-Agent&quot; line issued by Wget. Use of this option is discouraged, unless you really know what you are doing.</p> <p>Specifying empty user agent with <b>--user-agent=&quot;&quot;</b> instructs Wget not to send the &quot;User-Agent&quot; header in HTTP requests.</p> </dd> 
+<dt><b>--post-data=</b><i>string</i></dt> 
+ 
+<dt><b>--post-file=</b><i>file</i></dt> 
+<dd>Use POST as the method for all HTTP requests and send the specified data in the request body. <b>--post-data</b> sends <i>string</i> as data, whereas <b>--post-file</b> sends the contents of <i>file</i>. Other than that, they work in exactly the same way. In particular, they <i>both</i> expect content of the form &quot;key1=value1&amp;key2=value2&quot;, with percent-encoding for special characters; the only difference is that one expects its content as a command-line parameter and the other accepts its content from a file. In particular, <b>--post-file</b> is <i>not</i> for transmitting files as form attachments: those must appear as &quot;key=value&quot; data (with appropriate percent-coding) just like everything else. Wget does not currently support &quot;multipart/form-data&quot; for transmitting POST data; only &quot;application/x-www-form-urlencoded&quot;. Only one of <b>--post-data</b> and <b>--post-file</b> should be specified. <p>Please note that wget does not require the content to be of the form &quot;key1=value1&amp;key2=value2&quot;, and neither does it test for it. Wget will simply transmit whatever data is provided to it. Most servers however expect the POST data to be in the above format when processing HTML Forms.</p> <p>When sending a POST request using the <b>--post-file</b> option, Wget treats the file as a binary file and will send every character in the POST request without stripping trailing newline or formfeed characters. Any other control characters in the text will also be sent as-is in the POST request.</p> <p>Please be aware that Wget needs to know the size of the POST data in advance. Therefore the argument to &quot;--post-file&quot; must be a regular file; specifying a FIFO or something like <i>/dev/stdin</i> won't work. It's not quite clear how to work around this limitation inherent in HTTP/1.0. Although HTTP/1.1 introduces <i>chunked</i> transfer that doesn't require knowing the request length in advance, a client can't use chunked unless it knows it's talking to an HTTP/1.1 server. And it can't know that until it receives a response, which in turn requires the request to have been completed -- a chicken-and-egg problem.</p> <p>Note: As of version 1.15 if Wget is redirected after the POST request is completed, its behaviour will depend on the response code returned by the server. In case of a 301 Moved Permanently, 302 Moved Temporarily or 307 Temporary Redirect, Wget will, in accordance with RFC2616, continue to send a POST request. In case a server wants the client to change the Request method upon redirection, it should send a 303 See Other response code.</p> <p>This example shows how to log in to a server using POST and then proceed to download the desired pages, presumably only accessible to authorized users:</p>  <pre>        # Log in to the server.  This can be done only once.
         wget --save-cookies cookies.txt \
              --post-data 'user=foo&amp;password=bar' \
-             <a rel="nofollow" href="http://example.com/auth.php">http://example.com/auth.php</a>
+             http://example.com/auth.php
+        
         # Now grab the page or pages we care about.
         wget --load-cookies cookies.txt \
-             -p <a rel="nofollow" href="http://example.com/interesting/article.php">http://example.com/interesting/article.php</a>
-</pre>
-<p> If the server is using session cookies to track user authentication, the above will not work because <code>--save-cookies</code> will not save them (and neither will browsers) and the <i>cookies.txt</i> file will be empty. In that case use <code>--keep-session-cookies</code> along with <code>--save-cookies</code> to force saving of session cookies.</p>
-<dt><code>--method=</code><i>HTTP-Method</i></dt>
-<dd> For the purpose of RESTful scripting, Wget allows sending of other HTTP Methods without the need to explicitly set them using <code>--header=Header-Line</code>. Wget will use whatever string is passed to it after <code>--method</code> as the HTTP Method to the server.</dd>
-<dt><code>--body-data=</code><i>Data-String</i></dt>
-<dt><code>--body-file=</code><i>Data-File</i></dt>
-<dd> Must be set when additional data needs to be sent to the server along with the Method specified using <code>--method</code>. <code>--body-data</code> sends <i>string</i> as data, whereas <code>--body-file</code> sends the contents of <i>file</i>. Other than that, they work in exactly the same way. </dd>
-<p> Currently, <code>--body-file</code> is <i>not</i> for transmitting files as a whole. Wget does not currently support <tt>&quot;multipart/form-data&quot;</tt> for transmitting data; only <tt>&quot;application/x-www-form-urlencoded&quot;</tt>. In the future, this may be changed so that wget sends the <code>--body-file</code> as a complete file instead of sending its contents to the server. Please be aware that Wget needs to know the contents of BODY Data in advance, and hence the argument to <code>--body-file</code> should be a regular file. See <code>--post-file</code> for a more detailed explanation. Only one of <code>--body-data</code> and <code>--body-file</code> should be specified. </p>
-<p> If Wget is redirected after the request is completed, Wget will suspend the current method and send a GET request till the redirection is completed. This is true for all redirection response codes except 307 Temporary Redirect which is used to explicitly specify that the request method should <i>not</i> change. Another exception is when the method is set to <tt>&quot;POST&quot;</tt>, in which case the redirection rules specified under <code>--post-data</code> are followed.</p>
-<dt><code>--content-disposition</code></dt>
-<dd> If this is set to on, experimental (not fully-functional) support for <tt>&quot;Content-Disposition&quot;</tt> headers is enabled. This can currently result in extra round-trips to the server for a <tt>&quot;HEAD&quot;</tt> request, and is known to suffer from a few bugs, which is why it is not currently enabled by default. </dd>
-<p> This option is useful for some file-downloading CGI programs that use <tt>&quot;Content-Disposition&quot;</tt> headers to describe what the name of a downloaded file should be. </p>
-<p> When combined with <code>--metalink-over-http</code> and <code>--trust-server-names</code>, a <code>Content-Type: application/metalink4+xml</code> file is named using the <tt>&quot;Content-Disposition&quot;</tt> filename field, if available.</p>
-<dt><code>--content-on-error</code></dt>
-<dd> If this is set to on, wget will not skip the content when the server responds with a http status code that indicates error.</dd>
-<dt><code>--trust-server-names</code></dt>
-<dd> If this is set, on a redirect, the local file name will be based on the redirection URL. By default the local file name is based on the original URL. When doing recursive retrieving this can be helpful because in many web sites redirected URLs correspond to an underlying file structure, while link URLs do not.</dd>
-<dt><code>--auth-no-challenge</code></dt>
-<dd> If this option is given, Wget will send Basic HTTP authentication information (plaintext username and password) for all requests, just like Wget 1.10.2 and prior did by default. </dd>
-<p> Use of this option is not recommended, and is intended only to support some few obscure servers, which never send HTTP authentication challenges, but accept unsolicited auth info, say, in addition to form-based authentication.</p>
-<dt><code>--retry-on-host-error</code></dt>
-<dd> Consider host errors, such as &#8220;Temporary failure in name resolution&#8221;, as non-fatal, transient errors.</dd>
-<dt><code>--retry-on-http-error=</code><i>code[,code,&#8230;]</i></dt>
-<dd> Consider given HTTP response codes as non-fatal, transient errors. Supply a comma-separated list of 3-digit HTTP response codes as argument. Useful to work around special circumstances where retries are required, but the server responds with an error code normally not retried by Wget. Such errors might be 503 (Service Unavailable) and 429 (Too Many Requests). Retries enabled by this option are performed subject to the normal retry timing and retry count limitations of Wget. </dd>
-<p> Using this option is intended to support special use cases only and is generally not recommended, as it can force retries even in cases where the server is actually trying to decrease its load. Please use wisely and only if you know what you are doing.</dl>
-<h3>HTTPS (SSL/TLS) Options</h3>
-<p> To support encrypted HTTP (HTTPS) downloads, Wget must be compiled with an external SSL library. The current default is GnuTLS. In addition, Wget also supports HSTS (HTTP Strict Transport Security). If Wget is compiled without SSL support, none of these options are available.</p>
-<dl>
-<dt><code>--secure-protocol=</code><i>protocol</i></dt>
-<dd> Choose the secure protocol to be used. Legal values are <code>auto</code>, <code>SSLv2</code>, <code>SSLv3</code>, <code>TLSv1</code>, <code>TLSv1_1</code>, <code>TLSv1_2</code>, <code>TLSv1_3</code> and <code>PFS</code>. If <code>auto</code> is used, the SSL library is given the liberty of choosing the appropriate protocol automatically, which is achieved by sending a TLSv1 greeting. This is the default. </dd>
-<p> Specifying <code>SSLv2</code>, <code>SSLv3</code>, <code>TLSv1</code>, <code>TLSv1_1</code>, <code>TLSv1_2</code> or <code>TLSv1_3</code> forces the use of the corresponding protocol. This is useful when talking to old and buggy SSL server implementations that make it hard for the underlying SSL library to choose the correct protocol version. Fortunately, such servers are quite rare. </p>
-<p> Specifying <code>PFS</code> enforces the use of the so-called Perfect Forward Security cipher suites. In short, PFS adds security by creating a one-time key for each SSL connection. It has a bit more CPU impact on client and server. We use known to be secure ciphers (e.g. no MD4) and the TLS protocol. This mode also explicitly excludes non-PFS key exchange methods, such as RSA.</p>
-<dt><code>--https-only</code></dt>
-<dd> When in recursive mode, only HTTPS links are followed.</dd>
-<dt><code>--ciphers</code></dt>
-<dd> Set the cipher list string. Typically this string sets the cipher suites and other SSL/TLS options that the user wish should be used, in a set order of preference (GnuTLS calls it &#8216;priority string&#8217;). This string will be fed verbatim to the SSL/TLS engine (OpenSSL or GnuTLS) and hence its format and syntax is dependent on that. Wget will not process or manipulate it in any way. Refer to the OpenSSL or GnuTLS documentation for more information.</dd>
-<dt><code>--no-check-certificate</code></dt>
-<dd> Don&#8217;t check the server certificate against the available certificate authorities. Also don&#8217;t require the URL host name to match the common name presented by the certificate. </dd>
-<p> As of Wget 1.10, the default is to verify the server&#8217;s certificate against the recognized certificate authorities, breaking the SSL handshake and aborting the download if the verification fails. Although this provides more secure downloads, it does break interoperability with some sites that worked with previous Wget versions, particularly those using self-signed, expired, or otherwise invalid certificates. This option forces an &#8220;insecure&#8221; mode of operation that turns the certificate verification errors into warnings and allows you to proceed. </p>
-<p> If you encounter &#8220;certificate verification&#8221; errors or ones saying that &#8220;common name doesn&#8217;t match requested host name&#8221;, you can use this option to bypass the verification and proceed with the download. <i>Only use this option if you are otherwise convinced of the site&#8217;s authenticity, or if you really don&#8217;t care about the validity of its certificate.</i> It is almost always a bad idea not to check the certificates when transmitting confidential or important data. For self-signed/internal certificates, you should download the certificate and verify against that instead of forcing this insecure mode. If you are really sure of not desiring any certificate verification, you can specify --check-certificate=quiet to tell wget to not print any warning about invalid certificates, albeit in most cases this is the wrong thing to do.</p>
-<dt><code>--certificate=</code><i>file</i></dt>
-<dd> Use the client certificate stored in <i>file</i>. This is needed for servers that are configured to require certificates from the clients that connect to them. Normally a certificate is not required and this switch is optional.</dd>
-<dt><code>--certificate-type=</code><i>type</i></dt>
-<dd> Specify the type of the client certificate. Legal values are <code>PEM</code> (assumed by default) and <code>DER</code>, also known as <code>ASN1</code>.</dd>
-<dt><code>--private-key=</code><i>file</i></dt>
-<dd> Read the private key from <i>file</i>. This allows you to provide the private key in a file separate from the certificate.</dd>
-<dt><code>--private-key-type=</code><i>type</i></dt>
-<dd> Specify the type of the private key. Accepted values are <code>PEM</code> (the default) and <code>DER</code>.</dd>
-<dt><code>--ca-certificate=</code><i>file</i></dt>
-<dd> Use <i>file</i> as the file with the bundle of certificate authorities (&#8220;CA&#8221;) to verify the peers. The certificates must be in PEM format. </dd>
-<p> Without this option Wget looks for CA certificates at the system-specified locations, chosen at OpenSSL installation time.</p>
-<dt><code>--ca-directory=</code><i>directory</i></dt>
-<dd> Specifies directory containing CA certificates in PEM format. Each file contains one CA certificate, and the file name is based on a hash value derived from the certificate. This is achieved by processing a certificate directory with the <tt>&quot;c_rehash&quot;</tt> utility supplied with OpenSSL. Using <code>--ca-directory</code> is more efficient than <code>--ca-certificate</code> when many certificates are installed because it allows Wget to fetch certificates on demand. </dd>
-<p> Without this option Wget looks for CA certificates at the system-specified locations, chosen at OpenSSL installation time.</p>
-<dt><code>--crl-file=</code><i>file</i></dt>
-<dd> Specifies a CRL file in <i>file</i>. This is needed for certificates that have been revocated by the CAs.</dd>
-<dt><code>--pinnedpubkey=file/hashes</code></dt>
-<dd> Tells wget to use the specified public key file (or hashes) to verify the peer. This can be a path to a file which contains a single public key in PEM or DER format, or any number of base64 encoded sha256 hashes preceded by &#8220;sha256//&#8221; and separated by &#8220;;&#8221; </dd>
-<p> When negotiating a TLS or SSL connection, the server sends a certificate indicating its identity. A public key is extracted from this certificate and if it does not exactly match the public key(s) provided to this option, wget will abort the connection before sending or receiving any data.</p>
-<dt><code>--random-file=</code><i>file</i></dt>
-<dd> [OpenSSL and LibreSSL only] Use <i>file</i> as the source of random data for seeding the pseudo-random number generator on systems without <i>/dev/urandom</i>. </dd>
-<p> On such systems the SSL library needs an external source of randomness to initialize. Randomness may be provided by EGD (see <code>--egd-file</code> below) or read from an external source specified by the user. If this option is not specified, Wget looks for random data in <tt>$RANDFILE</tt> or, if that is unset, in <i></i>$HOME<i>/.rnd</i>. </p>
-<p> If you&#8217;re getting the &#8220;Could not seed OpenSSL PRNG; disabling SSL.&#8221; error, you should provide random data using some of the methods described above.</p>
-<dt><code>--egd-file=</code><i>file</i></dt>
-<dd> [OpenSSL only] Use <i>file</i> as the EGD socket. EGD stands for <i>Entropy Gathering Daemon</i>, a user-space program that collects data from various unpredictable system sources and makes it available to other programs that might need it. Encryption software, such as the SSL library, needs sources of non-repeating randomness to seed the random number generator used to produce cryptographically strong keys. </dd>
-<p> OpenSSL allows the user to specify his own source of entropy using the <tt>&quot;RAND_FILE&quot;</tt> environment variable. If this variable is unset, or if the specified file does not produce enough randomness, OpenSSL will read random data from EGD socket specified using this option. </p>
-<p> If this option is not specified (and the equivalent startup command is not used), EGD is never contacted. EGD is not needed on modern Unix systems that support <i>/dev/urandom</i>.</p>
-<dt><code>--no-hsts</code></dt>
-<dd> Wget supports HSTS (HTTP Strict Transport Security, RFC 6797) by default. Use <code>--no-hsts</code> to make Wget act as a non-HSTS-compliant UA. As a consequence, Wget would ignore all the <tt>&quot;Strict-Transport-Security&quot;</tt> headers, and would not enforce any existing HSTS policy.</dd>
-<dt><code>--hsts-file=</code><i>file</i></dt>
-<dd> By default, Wget stores its HSTS database in <i>~/.wget-hsts</i>. You can use <code>--hsts-file</code> to override this. Wget will use the supplied file as the HSTS database. Such file must conform to the correct HSTS database format used by Wget. If Wget cannot parse the provided file, the behaviour is unspecified. </dd>
-<p> The Wget&#8217;s HSTS database is a plain text file. Each line contains an HSTS entry (ie. a site that has issued a <tt>&quot;Strict-Transport-Security&quot;</tt> header and that therefore has specified a concrete HSTS policy to be applied). Lines starting with a dash (<tt>&quot;#&quot;</tt>) are ignored by Wget. Please note that in spite of this convenient human-readability hand-hacking the HSTS database is generally not a good idea. </p>
-<p> An HSTS entry line consists of several fields separated by one or more whitespace: </p>
-<p> <tt>&quot;&lt;hostname&gt; SP [&lt;port&gt;] SP &lt;include subdomains&gt; SP &lt;created&gt; SP &lt;max-age&gt;&quot;</tt> </p>
-<p> The <i>hostname</i> and <i>port</i> fields indicate the hostname and port to which the given HSTS policy applies. The <i>port</i> field may be zero, and it will, in most of the cases. That means that the port number will not be taken into account when deciding whether such HSTS policy should be applied on a given request (only the hostname will be evaluated). When <i>port</i> is different to zero, both the target hostname and the port will be evaluated and the HSTS policy will only be applied if both of them match. This feature has been included for testing/development purposes only. The Wget testsuite (in <i>testenv/</i>) creates HSTS databases with explicit ports with the purpose of ensuring Wget&#8217;s correct behaviour. Applying HSTS policies to ports other than the default ones is discouraged by RFC 6797 (see Appendix B &#8220;Differences between HSTS Policy and Same-Origin Policy&#8221;). Thus, this functionality should not be used in production environments and <i>port</i> will typically be zero. The last three fields do what they are expected to. The field <i>include_subdomains</i> can either be <tt>1</tt> or <tt>0</tt> and it signals whether the subdomains of the target domain should be part of the given HSTS policy as well. The <i>created</i> and <i>max-age</i> fields hold the timestamp values of when such entry was created (first seen by Wget) and the HSTS-defined value &#8216;max-age&#8217;, which states how long should that HSTS policy remain active, measured in seconds elapsed since the timestamp stored in <i>created</i>. Once that time has passed, that HSTS policy will no longer be valid and will eventually be removed from the database. </p>
-<p> If you supply your own HSTS database via <code>--hsts-file</code>, be aware that Wget may modify the provided file if any change occurs between the HSTS policies requested by the remote servers and those in the file. When Wget exits, it effectively updates the HSTS database by rewriting the database file with the new entries. </p>
-<p> If the supplied file does not exist, Wget will create one. This file will contain the new HSTS entries. If no HSTS entries were generated (no <tt>&quot;Strict-Transport-Security&quot;</tt> headers were sent by any of the servers) then no file will be created, not even an empty one. This behaviour applies to the default database file (<i>~/.wget-hsts</i>) as well: it will not be created until some server enforces an HSTS policy. </p>
-<p> Care is taken not to override possible changes made by other Wget processes at the same time over the HSTS database. Before dumping the updated HSTS entries on the file, Wget will re-read it and merge the changes. </p>
-<p> Using a custom HSTS database and/or modifying an existing one is discouraged. For more information about the potential security threats arose from such practice, see section 14 &#8220;Security Considerations&#8221; of RFC 6797, specially section 14.9 &#8220;Creative Manipulation of HSTS Policy Store&#8221;.</p>
-<dt><code>--warc-file=</code><i>file</i></dt>
-<dd> Use <i>file</i> as the destination WARC file.</dd>
-<dt><code>--warc-header=</code><i>string</i></dt>
-<dd> Use <i>string</i> into as the warcinfo record.</dd>
-<dt><code>--warc-max-size=</code><i>size</i></dt>
-<dd> Set the maximum size of the WARC files to <i>size</i>.</dd>
-<dt><code>--warc-cdx</code></dt>
-<dd> Write CDX index files.</dd>
-<dt><code>--warc-dedup=</code><i>file</i></dt>
-<dd> Do not store records listed in this CDX file.</dd>
-<dt><code>--no-warc-compression</code></dt>
-<dd> Do not compress WARC files with GZIP.</dd>
-<dt><code>--no-warc-digests</code></dt>
-<dd> Do not calculate SHA1 digests.</dd>
-<dt><code>--no-warc-keep-log</code></dt>
-<dd> Do not store the log file in a WARC record.</dd>
-<dt><code>--warc-tempdir=</code><i>dir</i></dt>
-<dd> Specify the location for temporary files created by the WARC writer.</dd></dl>
-<h3>FTP Options</h3>
-<dl>
-<dt><code>--ftp-user=</code><i>user</i></dt>
-<dt><code>--ftp-password=</code><i>password</i></dt>
-<dd> Specify the username <i>user</i> and password <i>password</i> on an FTP server. Without this, or the corresponding startup option, the password defaults to <code>-wget@</code>, normally used for anonymous FTP. </dd>
-<p> Another way to specify username and password is in the URL itself. Either method reveals your password to anyone who bothers to run <tt>&quot;ps&quot;</tt>. To prevent the passwords from being seen, store them in <i>.wgetrc</i> or <i>.netrc</i>, and make sure to protect those files from other users with <tt>&quot;chmod&quot;</tt>. If the passwords are really important, do not leave them lying in those files either&#8212;edit the files and delete them after Wget has started the download.</p>
-<dt><code>--no-remove-listing</code></dt>
-<dd> Don&#8217;t remove the temporary <i>.listing</i> files generated by FTP retrievals. Normally, these files contain the raw directory listings received from FTP servers. Not removing them can be useful for debugging purposes, or when you want to be able to easily check on the contents of remote server directories (e.g. to verify that a mirror you&#8217;re running is complete). </dd>
-<p> Note that even though Wget writes to a known filename for this file, this is not a security hole in the scenario of a user making <i>.listing</i> a symbolic link to <i>/etc/passwd</i> or something and asking <tt>&quot;root&quot;</tt> to run Wget in his or her directory. Depending on the options used, either Wget will refuse to write to <i>.listing</i>, making the globbing/recursion/time-stamping operation fail, or the symbolic link will be deleted and replaced with the actual <i>.listing</i> file, or the listing will be written to a <i>.listing.number</i> file. </p>
-<p> Even though this situation isn&#8217;t a problem, though, <tt>&quot;root&quot;</tt> should never run Wget in a non-trusted user&#8217;s directory. A user could do something as simple as linking <i>index.html</i> to <i>/etc/passwd</i> and asking <tt>&quot;root&quot;</tt> to run Wget with <code>-N</code> or <code>-r</code> so the file will be overwritten.</p>
-<dt><code>--no-glob</code></dt>
-<dd> Turn off FTP globbing. Globbing refers to the use of shell-like special characters (<i>wildcards</i>), like <code>*</code>, <code>?</code>, <code>[</code> and <code>]</code> to retrieve more than one file from the same directory at once, like: </dd>
-<pre>
-        wget <a href="ftp://gnjilux.srk.fer.hr/*.msg">ftp://gnjilux.srk.fer.hr/*.msg</a>
-</pre>
-<p> By default, globbing will be turned on if the URL contains a globbing character. This option may be used to turn globbing on or off permanently. </p>
-<p> You may have to quote the URL to protect it from being expanded by your shell. Globbing makes Wget look for a directory listing, which is system-specific. This is why it currently works only with Unix FTP servers (and the ones emulating Unix <tt>&quot;ls&quot;</tt> output).</p>
-<dt><code>--no-passive-ftp</code></dt>
-<dd> Disable the use of the <i>passive</i> FTP transfer mode. Passive FTP mandates that the client connect to the server to establish the data connection rather than the other way around. </dd>
-<p> If the machine is connected to the Internet directly, both passive and active FTP should work equally well. Behind most firewall and NAT configurations passive FTP has a better chance of working. However, in some rare firewall configurations, active FTP actually works when passive FTP doesn&#8217;t. If you suspect this to be the case, use this option, or set <tt>&quot;passive_ftp=off&quot;</tt> in your init file.</p>
-<dt><code>--preserve-permissions</code></dt>
-<dd> Preserve remote file permissions instead of permissions set by umask.</dd>
-<dt><code>--retr-symlinks</code></dt>
-<dd> By default, when retrieving FTP directories recursively and a symbolic link is encountered, the symbolic link is traversed and the pointed-to files are retrieved. Currently, Wget does not traverse symbolic links to directories to download them recursively, though this feature may be added in the future. </dd>
-<p> When <code>--retr-symlinks=no</code> is specified, the linked-to file is not downloaded. Instead, a matching symbolic link is created on the local filesystem. The pointed-to file will not be retrieved unless this recursive retrieval would have encountered it separately and downloaded it anyway. This option poses a security risk where a malicious FTP Server may cause Wget to write to files outside of the intended directories through a specially crafted .LISTING file. </p>
-<p> Note that when retrieving a file (not a directory) because it was specified on the command-line, rather than because it was recursed to, this option has no effect. Symbolic links are always traversed in this case.</dl>
-<h3>FTPS Options</h3>
-<dl>
-<dt><code>--ftps-implicit</code></dt>
-<dd> This option tells Wget to use FTPS implicitly. Implicit FTPS consists of initializing SSL/TLS from the very beginning of the control connection. This option does not send an <tt>&quot;AUTH TLS&quot;</tt> command: it assumes the server speaks FTPS and directly starts an SSL/TLS connection. If the attempt is successful, the session continues just like regular FTPS (<tt>&quot;PBSZ&quot;</tt> and <tt>&quot;PROT&quot;</tt> are sent, etc.). Implicit FTPS is no longer a requirement for FTPS implementations, and thus many servers may not support it. If <code>--ftps-implicit</code> is passed and no explicit port number specified, the default port for implicit FTPS, 990, will be used, instead of the default port for the &#8220;normal&#8221; (explicit) FTPS which is the same as that of FTP, 21.</dd>
-<dt><code>--no-ftps-resume-ssl</code></dt>
-<dd> Do not resume the SSL/TLS session in the data channel. When starting a data connection, Wget tries to resume the SSL/TLS session previously started in the control connection. SSL/TLS session resumption avoids performing an entirely new handshake by reusing the SSL/TLS parameters of a previous session. Typically, the FTPS servers want it that way, so Wget does this by default. Under rare circumstances however, one might want to start an entirely new SSL/TLS session in every data connection. This is what <code>--no-ftps-resume-ssl</code> is for.</dd>
-<dt><code>--ftps-clear-data-connection</code></dt>
-<dd> All the data connections will be in plain text. Only the control connection will be under SSL/TLS. Wget will send a <tt>&quot;PROT C&quot;</tt> command to achieve this, which must be approved by the server.</dd>
-<dt><code>--ftps-fallback-to-ftp</code></dt>
-<dd> Fall back to FTP if FTPS is not supported by the target server. For security reasons, this option is not asserted by default. The default behaviour is to exit with an error. If a server does not successfully reply to the initial <tt>&quot;AUTH TLS&quot;</tt> command, or in the case of implicit FTPS, if the initial SSL/TLS connection attempt is rejected, it is considered that such server does not support FTPS.</dd></dl>
-<h3>Recursive Retrieval Options</h3>
-<dl>
-<dt><code>-r</code></dt>
-<dt><code>--recursive</code></dt>
-<dd> Turn on recursive retrieving. The default maximum depth is 5.</dd>
-<dt><code>-l</code> <i>depth</i></dt>
-<dt><code>--level=</code><i>depth</i></dt>
-<dd> Set the maximum number of subdirectories that Wget will recurse into to <i>depth</i>. In order to prevent one from accidentally downloading very large websites when using recursion this is limited to a depth of 5 by default, i.e., it will traverse at most 5 directories deep starting from the provided URL. Set <code>-l 0</code> or <code>-l inf</code> for infinite recursion depth. </dd>
-<pre>
-        wget -r -l 0 http://&lt;site&gt;/1.html
-</pre>
-<p> Ideally, one would expect this to download just <i>1.html</i>. but unfortunately this is not the case, because <code>-l 0</code> is equivalent to <code>-l inf</code>&#8212;that is, infinite recursion. To download a single HTML page (or a handful of them), specify them all on the command line and leave away <code>-r</code> and <code>-l</code>. To download the essential items to view a single HTML page, see <code>page requisites</code>.</p>
-<dt><code>--delete-after</code></dt>
-<dd> This option tells Wget to delete every single file it downloads, <i>after</i> having done so. It is useful for pre-fetching popular pages through a proxy, e.g.: </dd>
-<pre>
-        wget -r -nd --delete-after <a rel="nofollow" href="http://whatever.com/~popular/page/">http://whatever.com/~popular/page/</a>
-</pre>
-<p> The <code>-r</code> option is to retrieve recursively, and <code>-nd</code> to not create directories. </p>
-<p> Note that <code>--delete-after</code> deletes files on the local machine. It does not issue the <code>DELE</code> command to remote FTP sites, for instance. Also note that when <code>--delete-after</code> is specified, <code>--convert-links</code> is ignored, so <code>.orig</code> files are simply not created in the first place.</p>
-<dt><code>-k</code></dt>
-<dt><code>--convert-links</code></dt>
-<dd> After the download is complete, convert the links in the document to make them suitable for local viewing. This affects not only the visible hyperlinks, but any part of the document that links to external content, such as embedded images, links to style sheets, hyperlinks to non-HTML content, etc. </dd>
-<p> Each link will be changed in one of the two ways:</p>
-<dl>
-<dl>
-<dt>&bull;</dt>
-<dd> The links to files that have been downloaded by Wget will be changed to refer to the file they point to as a relative link. </dd>
-<p> Example: if the downloaded file <i>/foo/doc.html</i> links to <i>/bar/img.gif</i>, also downloaded, then the link in <i>doc.html</i> will be modified to point to <code>../bar/img.gif</code>. This kind of transformation works reliably for arbitrary combinations of directories.</p>
-<dt>&bull;</dt>
-<dd> The links to files that have not been downloaded by Wget will be changed to include host name and absolute path of the location they point to. </dd>
-<p> Example: if the downloaded file <i>/foo/doc.html</i> links to <i>/bar/img.gif</i> (or to <i>../bar/img.gif</i>), then the link in <i>doc.html</i> will be modified to point to <i><a rel="nofollow" href="http://hostname/bar/img.gif">http://hostname/bar/img.gif</a></i>.</dl>
+             -p http://example.com/interesting/article.php
+    </pre> <p>If the server is using session cookies to track user authentication, the above will not work because <b>--save-cookies</b> will not save them (and neither will browsers) and the <i>cookies.txt</i> file will be empty. In that case use <b>--keep-session-cookies</b> along with <b>--save-cookies</b> to force saving of session cookies.</p> </dd> 
+<dt><b>--method=</b><i>HTTP-Method</i></dt> 
+<dd>For the purpose of RESTful scripting, Wget allows sending of other HTTP Methods without the need to explicitly set them using <b>--header=Header-Line</b>. Wget will use whatever string is passed to it after <b>--method</b> as the HTTP Method to the server.</dd> 
+<dt><b>--body-data=</b><i>Data-String</i></dt> 
+ 
+<dt><b>--body-file=</b><i>Data-File</i></dt> 
+<dd>Must be set when additional data needs to be sent to the server along with the Method specified using <b>--method</b>. <b>--body-data</b> sends <i>string</i> as data, whereas <b>--body-file</b> sends the contents of <i>file</i>. Other than that, they work in exactly the same way. <p>Currently, <b>--body-file</b> is <i>not</i> for transmitting files as a whole. Wget does not currently support &quot;multipart/form-data&quot; for transmitting data; only &quot;application/x-www-form-urlencoded&quot;. In the future, this may be changed so that wget sends the <b>--body-file</b> as a complete file instead of sending its contents to the server. Please be aware that Wget needs to know the contents of BODY Data in advance, and hence the argument to <b>--body-file</b> should be a regular file. See <b>--post-file</b> for a more detailed explanation. Only one of <b>--body-data</b> and <b>--body-file</b> should be specified.</p> <p>If Wget is redirected after the request is completed, Wget will suspend the current method and send a GET request till the redirection is completed. This is true for all redirection response codes except 307 Temporary Redirect which is used to explicitly specify that the request method should <i>not</i> change. Another exception is when the method is set to &quot;POST&quot;, in which case the redirection rules specified under <b>--post-data</b> are followed.</p> </dd> 
+<dt><b>--content-disposition</b></dt> 
+<dd>If this is set to on, experimental (not fully-functional) support for &quot;Content-Disposition&quot; headers is enabled. This can currently result in extra round-trips to the server for a &quot;HEAD&quot; request, and is known to suffer from a few bugs, which is why it is not currently enabled by default. <p>This option is useful for some file-downloading CGI programs that use &quot;Content-Disposition&quot; headers to describe what the name of a downloaded file should be.</p> <p>When combined with <b>--metalink-over-http</b> and <b>--trust-server-names</b>, a <b>Content-Type: application/metalink4+xml</b> file is named using the &quot;Content-Disposition&quot; filename field, if available.</p> </dd> 
+<dt><b>--content-on-error</b></dt> 
+<dd>If this is set to on, wget will not skip the content when the server responds with a http status code that indicates error.</dd> 
+<dt><b>--trust-server-names</b></dt> 
+<dd>If this is set, on a redirect, the local file name will be based on the redirection URL. By default the local file name is based on the original URL. When doing recursive retrieving this can be helpful because in many web sites redirected URLs correspond to an underlying file structure, while link URLs do not.</dd> 
+<dt><b>--auth-no-challenge</b></dt> 
+<dd>If this option is given, Wget will send Basic HTTP authentication information (plaintext username and password) for all requests, just like Wget 1.10.2 and prior did by default. <p>Use of this option is not recommended, and is intended only to support some few obscure servers, which never send HTTP authentication challenges, but accept unsolicited auth info, say, in addition to form-based authentication.</p> </dd> 
+<dt><b>--retry-on-host-error</b></dt> 
+<dd>Consider host errors, such as &quot;Temporary failure in name resolution&quot;, as non-fatal, transient errors.</dd> 
+<dt><b>--retry-on-http-error=</b><i>code[,code,...]</i></dt> 
+<dd>Consider given HTTP response codes as non-fatal, transient errors. Supply a comma-separated list of 3-digit HTTP response codes as argument. Useful to work around special circumstances where retries are required, but the server responds with an error code normally not retried by Wget. Such errors might be 503 (Service Unavailable) and 429 (Too Many Requests). Retries enabled by this option are performed subject to the normal retry timing and retry count limitations of Wget. <p>Using this option is intended to support special use cases only and is generally not recommended, as it can force retries even in cases where the server is actually trying to decrease its load. Please use wisely and only if you know what you are doing.</p> </dd>
+</dl> <h3>HTTPS (SSL/TLS) Options</h3>
+<p>To support encrypted HTTP (HTTPS) downloads, Wget must be compiled with an external SSL library. The current default is GnuTLS. In addition, Wget also supports HSTS (HTTP Strict Transport Security). If Wget is compiled without SSL support, none of these options are available.</p>
+<dl> 
+<dt><b>--secure-protocol=</b><i>protocol</i></dt> 
+<dd>Choose the secure protocol to be used. Legal values are <b>auto</b>, <b>SSLv2</b>, <b>SSLv3</b>, <b>TLSv1</b>, <b>TLSv1_1</b>, <b>TLSv1_2</b>, <b>TLSv1_3</b> and <b>PFS</b>. If <b>auto</b> is used, the SSL library is given the liberty of choosing the appropriate protocol automatically, which is achieved by sending a TLSv1 greeting. This is the default. <p>Specifying <b>SSLv2</b>, <b>SSLv3</b>, <b>TLSv1</b>, <b>TLSv1_1</b>, <b>TLSv1_2</b> or <b>TLSv1_3</b> forces the use of the corresponding protocol. This is useful when talking to old and buggy SSL server implementations that make it hard for the underlying SSL library to choose the correct protocol version. Fortunately, such servers are quite rare.</p> <p>Specifying <b>PFS</b> enforces the use of the so-called Perfect Forward Security cipher suites. In short, PFS adds security by creating a one-time key for each SSL connection. It has a bit more CPU impact on client and server. We use known to be secure ciphers (e.g. no MD4) and the TLS protocol. This mode also explicitly excludes non-PFS key exchange methods, such as RSA.</p> </dd> 
+<dt><b>--https-only</b></dt> 
+<dd>When in recursive mode, only HTTPS links are followed.</dd> 
+<dt><b>--ciphers</b></dt> 
+<dd>Set the cipher list string. Typically this string sets the cipher suites and other SSL/TLS options that the user wish should be used, in a set order of preference (GnuTLS calls it 'priority string'). This string will be fed verbatim to the SSL/TLS engine (OpenSSL or GnuTLS) and hence its format and syntax is dependent on that. Wget will not process or manipulate it in any way. Refer to the OpenSSL or GnuTLS documentation for more information.</dd> 
+<dt><b>--no-check-certificate</b></dt> 
+<dd>Don't check the server certificate against the available certificate authorities. Also don't require the URL host name to match the common name presented by the certificate. <p>As of Wget 1.10, the default is to verify the server's certificate against the recognized certificate authorities, breaking the SSL handshake and aborting the download if the verification fails. Although this provides more secure downloads, it does break interoperability with some sites that worked with previous Wget versions, particularly those using self-signed, expired, or otherwise invalid certificates. This option forces an &quot;insecure&quot; mode of operation that turns the certificate verification errors into warnings and allows you to proceed.</p> <p>If you encounter &quot;certificate verification&quot; errors or ones saying that &quot;common name doesn't match requested host name&quot;, you can use this option to bypass the verification and proceed with the download. <i>Only use this option if you are otherwise convinced of the</i> <i>site's authenticity, or if you really don't care about the validity of</i> <i>its certificate.</i> It is almost always a bad idea not to check the certificates when transmitting confidential or important data. For self-signed/internal certificates, you should download the certificate and verify against that instead of forcing this insecure mode. If you are really sure of not desiring any certificate verification, you can specify --check-certificate=quiet to tell wget to not print any warning about invalid certificates, albeit in most cases this is the wrong thing to do.</p> </dd> 
+<dt><b>--certificate=</b><i>file</i></dt> 
+<dd>Use the client certificate stored in <i>file</i>. This is needed for servers that are configured to require certificates from the clients that connect to them. Normally a certificate is not required and this switch is optional.</dd> 
+<dt><b>--certificate-type=</b><i>type</i></dt> 
+<dd>Specify the type of the client certificate. Legal values are <b>PEM</b> (assumed by default) and <b>DER</b>, also known as <b>ASN1</b>.</dd> 
+<dt><b>--private-key=</b><i>file</i></dt> 
+<dd>Read the private key from <i>file</i>. This allows you to provide the private key in a file separate from the certificate.</dd> 
+<dt><b>--private-key-type=</b><i>type</i></dt> 
+<dd>Specify the type of the private key. Accepted values are <b>PEM</b> (the default) and <b>DER</b>.</dd> 
+<dt><b>--ca-certificate=</b><i>file</i></dt> 
+<dd>Use <i>file</i> as the file with the bundle of certificate authorities (&quot;CA&quot;) to verify the peers. The certificates must be in PEM format. <p>Without this option Wget looks for CA certificates at the system-specified locations, chosen at OpenSSL installation time.</p> </dd> 
+<dt><b>--ca-directory=</b><i>directory</i></dt> 
+<dd>Specifies directory containing CA certificates in PEM format. Each file contains one CA certificate, and the file name is based on a hash value derived from the certificate. This is achieved by processing a certificate directory with the &quot;c_rehash&quot; utility supplied with OpenSSL. Using <b>--ca-directory</b> is more efficient than <b>--ca-certificate</b> when many certificates are installed because it allows Wget to fetch certificates on demand. <p>Without this option Wget looks for CA certificates at the system-specified locations, chosen at OpenSSL installation time.</p> </dd> 
+<dt><b>--crl-file=</b><i>file</i></dt> 
+<dd>Specifies a CRL file in <i>file</i>. This is needed for certificates that have been revocated by the CAs.</dd> 
+<dt><b>--pinnedpubkey=file/hashes</b></dt> 
+<dd>Tells wget to use the specified public key file (or hashes) to verify the peer. This can be a path to a file which contains a single public key in PEM or DER format, or any number of base64 encoded sha256 hashes preceded by &quot;sha256//&quot; and separated by &quot;;&quot; <p>When negotiating a TLS or SSL connection, the server sends a certificate indicating its identity. A public key is extracted from this certificate and if it does not exactly match the public key(s) provided to this option, wget will abort the connection before sending or receiving any data.</p> </dd> 
+<dt><b>--random-file=</b><i>file</i></dt> 
+<dd>[OpenSSL and LibreSSL only] Use <i>file</i> as the source of random data for seeding the pseudo-random number generator on systems without <i>/dev/urandom</i>. <p>On such systems the SSL library needs an external source of randomness to initialize. Randomness may be provided by EGD (see <b>--egd-file</b> below) or read from an external source specified by the user. If this option is not specified, Wget looks for random data in $RANDFILE or, if that is unset, in <i>$HOME</i><i>/.rnd</i>.</p> <p>If you're getting the &quot;Could not seed OpenSSL PRNG; disabling SSL.&quot; error, you should provide random data using some of the methods described above.</p> </dd> 
+<dt><b>--egd-file=</b><i>file</i></dt> 
+<dd>[OpenSSL only] Use <i>file</i> as the EGD socket. EGD stands for <i>Entropy</i> <i>Gathering Daemon</i>, a user-space program that collects data from various unpredictable system sources and makes it available to other programs that might need it. Encryption software, such as the SSL library, needs sources of non-repeating randomness to seed the random number generator used to produce cryptographically strong keys. <p>OpenSSL allows the user to specify his own source of entropy using the &quot;RAND_FILE&quot; environment variable. If this variable is unset, or if the specified file does not produce enough randomness, OpenSSL will read random data from EGD socket specified using this option.</p> <p>If this option is not specified (and the equivalent startup command is not used), EGD is never contacted. EGD is not needed on modern Unix systems that support <i>/dev/urandom</i>.</p> </dd> 
+<dt><b>--no-hsts</b></dt> 
+<dd>Wget supports HSTS (HTTP Strict Transport Security, RFC 6797) by default. Use <b>--no-hsts</b> to make Wget act as a non-HSTS-compliant UA. As a consequence, Wget would ignore all the &quot;Strict-Transport-Security&quot; headers, and would not enforce any existing HSTS policy.</dd> 
+<dt><b>--hsts-file=</b><i>file</i></dt> 
+<dd>By default, Wget stores its HSTS database in <i>~/.wget-hsts</i>. You can use <b>--hsts-file</b> to override this. Wget will use the supplied file as the HSTS database. Such file must conform to the correct HSTS database format used by Wget. If Wget cannot parse the provided file, the behaviour is unspecified. <p>The Wget's HSTS database is a plain text file. Each line contains an HSTS entry (ie. a site that has issued a &quot;Strict-Transport-Security&quot; header and that therefore has specified a concrete HSTS policy to be applied). Lines starting with a dash (&quot;#&quot;) are ignored by Wget. Please note that in spite of this convenient human-readability hand-hacking the HSTS database is generally not a good idea.</p> <p>An HSTS entry line consists of several fields separated by one or more whitespace:</p> <p>&quot;&lt;hostname&gt; SP [&lt;port&gt;] SP &lt;include subdomains&gt; SP &lt;created&gt; SP &lt;max-age&gt;&quot;</p> <p>The <i>hostname</i> and <i>port</i> fields indicate the hostname and port to which the given HSTS policy applies. The <i>port</i> field may be zero, and it will, in most of the cases. That means that the port number will not be taken into account when deciding whether such HSTS policy should be applied on a given request (only the hostname will be evaluated). When <i>port</i> is different to zero, both the target hostname and the port will be evaluated and the HSTS policy will only be applied if both of them match. This feature has been included for testing/development purposes only. The Wget testsuite (in <i>testenv/</i>) creates HSTS databases with explicit ports with the purpose of ensuring Wget's correct behaviour. Applying HSTS policies to ports other than the default ones is discouraged by RFC 6797 (see Appendix B &quot;Differences between HSTS Policy and Same-Origin Policy&quot;). Thus, this functionality should not be used in production environments and <i>port</i> will typically be zero. The last three fields do what they are expected to. The field <i>include_subdomains</i> can either be 1 or 0 and it signals whether the subdomains of the target domain should be part of the given HSTS policy as well. The <i>created</i> and <i>max-age</i> fields hold the timestamp values of when such entry was created (first seen by Wget) and the HSTS-defined value 'max-age', which states how long should that HSTS policy remain active, measured in seconds elapsed since the timestamp stored in <i>created</i>. Once that time has passed, that HSTS policy will no longer be valid and will eventually be removed from the database.</p> <p>If you supply your own HSTS database via <b>--hsts-file</b>, be aware that Wget may modify the provided file if any change occurs between the HSTS policies requested by the remote servers and those in the file. When Wget exits, it effectively updates the HSTS database by rewriting the database file with the new entries.</p> <p>If the supplied file does not exist, Wget will create one. This file will contain the new HSTS entries. If no HSTS entries were generated (no &quot;Strict-Transport-Security&quot; headers were sent by any of the servers) then no file will be created, not even an empty one. This behaviour applies to the default database file (<i>~/.wget-hsts</i>) as well: it will not be created until some server enforces an HSTS policy.</p> <p>Care is taken not to override possible changes made by other Wget processes at the same time over the HSTS database. Before dumping the updated HSTS entries on the file, Wget will re-read it and merge the changes.</p> <p>Using a custom HSTS database and/or modifying an existing one is discouraged. For more information about the potential security threats arose from such practice, see section 14 &quot;Security Considerations&quot; of RFC 6797, specially section 14.9 &quot;Creative Manipulation of HSTS Policy Store&quot;.</p> </dd> 
+<dt><b>--warc-file=</b><i>file</i></dt> 
+<dd>Use <i>file</i> as the destination WARC file.</dd> 
+<dt><b>--warc-header=</b><i>string</i></dt> 
+<dd>Use <i>string</i> into as the warcinfo record.</dd> 
+<dt><b>--warc-max-size=</b><i>size</i></dt> 
+<dd>Set the maximum size of the WARC files to <i>size</i>.</dd> 
+<dt><b>--warc-cdx</b></dt> 
+<dd>Write CDX index files.</dd> 
+<dt><b>--warc-dedup=</b><i>file</i></dt> 
+<dd>Do not store records listed in this CDX file.</dd> 
+<dt><b>--no-warc-compression</b></dt> 
+<dd>Do not compress WARC files with GZIP.</dd> 
+<dt><b>--no-warc-digests</b></dt> 
+<dd>Do not calculate SHA1 digests.</dd> 
+<dt><b>--no-warc-keep-log</b></dt> 
+<dd>Do not store the log file in a WARC record.</dd> 
+<dt><b>--warc-tempdir=</b><i>dir</i></dt> 
+<dd>Specify the location for temporary files created by the WARC writer.</dd>
+</dl> <h3>FTP Options</h3>
+<dl> 
+<dt><b>--ftp-user=</b><i>user</i></dt> 
+ 
+<dt><b>--ftp-password=</b><i>password</i></dt> 
+<dd>Specify the username <i>user</i> and password <i>password</i> on an FTP server. Without this, or the corresponding startup option, the password defaults to <b>-wget@</b>, normally used for anonymous FTP. <p>Another way to specify username and password is in the URL itself. Either method reveals your password to anyone who bothers to run &quot;ps&quot;. To prevent the passwords from being seen, store them in <i>.wgetrc</i> or <i>.netrc</i>, and make sure to protect those files from other users with &quot;chmod&quot;. If the passwords are really important, do not leave them lying in those files either---edit the files and delete them after Wget has started the download.</p> </dd> 
+<dt><b>--no-remove-listing</b></dt> 
+<dd>Don't remove the temporary <i>.listing</i> files generated by FTP retrievals. Normally, these files contain the raw directory listings received from FTP servers. Not removing them can be useful for debugging purposes, or when you want to be able to easily check on the contents of remote server directories (e.g. to verify that a mirror you're running is complete). <p>Note that even though Wget writes to a known filename for this file, this is not a security hole in the scenario of a user making <i>.listing</i> a symbolic link to <i>/etc/passwd</i> or something and asking &quot;root&quot; to run Wget in his or her directory. Depending on the options used, either Wget will refuse to write to <i>.listing</i>, making the globbing/recursion/time-stamping operation fail, or the symbolic link will be deleted and replaced with the actual <i>.listing</i> file, or the listing will be written to a <i>.listing.number</i> file.</p> <p>Even though this situation isn't a problem, though, &quot;root&quot; should never run Wget in a non-trusted user's directory. A user could do something as simple as linking <i>index.html</i> to <i>/etc/passwd</i> and asking &quot;root&quot; to run Wget with <b>-N</b> or <b>-r</b> so the file will be overwritten.</p> </dd> 
+<dt><b>--no-glob</b></dt> 
+<dd>Turn off FTP globbing. Globbing refers to the use of shell-like special characters (<i>wildcards</i>), like <b>*</b>, <b>?</b>, <b>[</b> and <b>]</b> to retrieve more than one file from the same directory at once, like:  <pre>        wget ftp://gnjilux.srk.fer.hr/*.msg
+    </pre> <p>By default, globbing will be turned on if the URL contains a globbing character. This option may be used to turn globbing on or off permanently.</p> <p>You may have to quote the URL to protect it from being expanded by your shell. Globbing makes Wget look for a directory listing, which is system-specific. This is why it currently works only with Unix FTP servers (and the ones emulating Unix &quot;ls&quot; output).</p> </dd> 
+<dt><b>--no-passive-ftp</b></dt> 
+<dd>Disable the use of the <i>passive</i> FTP transfer mode. Passive FTP mandates that the client connect to the server to establish the data connection rather than the other way around. <p>If the machine is connected to the Internet directly, both passive and active FTP should work equally well. Behind most firewall and NAT configurations passive FTP has a better chance of working. However, in some rare firewall configurations, active FTP actually works when passive FTP doesn't. If you suspect this to be the case, use this option, or set &quot;passive_ftp=off&quot; in your init file.</p> </dd> 
+<dt><b>--preserve-permissions</b></dt> 
+<dd>Preserve remote file permissions instead of permissions set by umask.</dd> 
+<dt><b>--retr-symlinks</b></dt> 
+<dd>By default, when retrieving FTP directories recursively and a symbolic link is encountered, the symbolic link is traversed and the pointed-to files are retrieved. Currently, Wget does not traverse symbolic links to directories to download them recursively, though this feature may be added in the future. <p>When <b>--retr-symlinks=no</b> is specified, the linked-to file is not downloaded. Instead, a matching symbolic link is created on the local file system. The pointed-to file will not be retrieved unless this recursive retrieval would have encountered it separately and downloaded it anyway. This option poses a security risk where a malicious FTP Server may cause Wget to write to files outside of the intended directories through a specially crafted .LISTING file.</p> <p>Note that when retrieving a file (not a directory) because it was specified on the command-line, rather than because it was recursed to, this option has no effect. Symbolic links are always traversed in this case.</p> </dd>
+</dl> <h3>FTPS Options</h3>
+<dl> 
+<dt><b>--ftps-implicit</b></dt> 
+<dd>This option tells Wget to use FTPS implicitly. Implicit FTPS consists of initializing SSL/TLS from the very beginning of the control connection. This option does not send an &quot;AUTH TLS&quot; command: it assumes the server speaks FTPS and directly starts an SSL/TLS connection. If the attempt is successful, the session continues just like regular FTPS (&quot;PBSZ&quot; and &quot;PROT&quot; are sent, etc.). Implicit FTPS is no longer a requirement for FTPS implementations, and thus many servers may not support it. If <b>--ftps-implicit</b> is passed and no explicit port number specified, the default port for implicit FTPS, 990, will be used, instead of the default port for the &quot;normal&quot; (explicit) FTPS which is the same as that of FTP, 21.</dd> 
+<dt><b>--no-ftps-resume-ssl</b></dt> 
+<dd>Do not resume the SSL/TLS session in the data channel. When starting a data connection, Wget tries to resume the SSL/TLS session previously started in the control connection. SSL/TLS session resumption avoids performing an entirely new handshake by reusing the SSL/TLS parameters of a previous session. Typically, the FTPS servers want it that way, so Wget does this by default. Under rare circumstances however, one might want to start an entirely new SSL/TLS session in every data connection. This is what <b>--no-ftps-resume-ssl</b> is for.</dd> 
+<dt><b>--ftps-clear-data-connection</b></dt> 
+<dd>All the data connections will be in plain text. Only the control connection will be under SSL/TLS. Wget will send a &quot;PROT C&quot; command to achieve this, which must be approved by the server.</dd> 
+<dt><b>--ftps-fallback-to-ftp</b></dt> 
+<dd>Fall back to FTP if FTPS is not supported by the target server. For security reasons, this option is not asserted by default. The default behaviour is to exit with an error. If a server does not successfully reply to the initial &quot;AUTH TLS&quot; command, or in the case of implicit FTPS, if the initial SSL/TLS connection attempt is rejected, it is considered that such server does not support FTPS.</dd>
+</dl> <h3>Recursive Retrieval Options</h3>
+<dl> 
+<dt><b>-r</b></dt> 
+ 
+<dt><b>--recursive</b></dt> 
+<dd>Turn on recursive retrieving. The default maximum depth is 5.</dd> 
+<dt><b>-l</b> <i>depth</i></dt> 
+ 
+<dt><b>--level=</b><i>depth</i></dt> 
+<dd>Set the maximum number of subdirectories that Wget will recurse into to <i>depth</i>. In order to prevent one from accidentally downloading very large websites when using recursion this is limited to a depth of 5 by default, i.e., it will traverse at most 5 directories deep starting from the provided URL. Set <b>-l 0</b> or <b>-l inf</b> for infinite recursion depth.  <pre>        wget -r -l 0 http://&lt;site&gt;/1.html
+    </pre> <p>Ideally, one would expect this to download just <i>1.html</i>. but unfortunately this is not the case, because <b>-l 0</b> is equivalent to <b>-l inf</b>---that is, infinite recursion. To download a single HTML page (or a handful of them), specify them all on the command line and leave away <b>-r</b> and <b>-l</b>. To download the essential items to view a single HTML page, see <b>page requisites</b>.</p> </dd> 
+<dt><b>--delete-after</b></dt> 
+<dd>This option tells Wget to delete every single file it downloads, <i>after</i> having done so. It is useful for pre-fetching popular pages through a proxy, e.g.:  <pre>        wget -r -nd --delete-after http://whatever.com/~popular/page/
+    </pre> <p>The <b>-r</b> option is to retrieve recursively, and <b>-nd</b> to not create directories.</p> <p>Note that <b>--delete-after</b> deletes files on the local machine. It does not issue the <b>DELE</b> command to remote FTP sites, for instance. Also note that when <b>--delete-after</b> is specified, <b>--convert-links</b> is ignored, so <b>.orig</b> files are simply not created in the first place.</p> </dd> 
+<dt><b>-k</b></dt> 
+ 
+<dt><b>--convert-links</b></dt> 
+<dd>After the download is complete, convert the links in the document to make them suitable for local viewing. This affects not only the visible hyperlinks, but any part of the document that links to external content, such as embedded images, links to style sheets, hyperlinks to non-HTML content, etc. <p>Each link will be changed in one of the two ways:</p> </dd>
+</dl> <ul> <li>The links to files that have been downloaded by Wget will be changed to refer to the file they point to as a relative link. <p>Example: if the downloaded file <i>/foo/doc.html</i> links to <i>/bar/img.gif</i>, also downloaded, then the link in <i>doc.html</i> will be modified to point to <b>../bar/img.gif</b>. This kind of transformation works reliably for arbitrary combinations of directories.</p> </li> <li>The links to files that have not been downloaded by Wget will be changed to include host name and absolute path of the location they point to. <p>Example: if the downloaded file <i>/foo/doc.html</i> links to <i>/bar/img.gif</i> (or to <i>../bar/img.gif</i>), then the link in <i>doc.html</i> will be modified to point to <i>http://hostname/bar/img.gif</i>.</p> </li>
+</ul> <p>Because of this, local browsing works reliably: if a linked file was downloaded, the link will refer to its local name; if it was not downloaded, the link will refer to its full Internet address rather than presenting a broken link. The fact that the former links are converted to relative links ensures that you can move the downloaded hierarchy to another directory.</p>
+<p>Note that only at the end of the download can Wget know which links have been downloaded. Because of that, the work done by <b>-k</b> will be performed at the end of all the downloads.</p> <dl> 
+<dt><b>--convert-file-only</b></dt> 
+<dd>This option converts only the filename part of the URLs, leaving the rest of the URLs untouched. This filename part is sometimes referred to as the &quot;basename&quot;, although we avoid that term here in order not to cause confusion. <p>It works particularly well in conjunction with <b>--adjust-extension</b>, although this coupling is not enforced. It proves useful to populate Internet caches with files downloaded from different hosts.</p> <p>Example: if some link points to <i>//foo.com/bar.cgi?xyz</i> with <b>--adjust-extension</b> asserted and its local destination is intended to be <i>./foo.com/bar.cgi?xyz.css</i>, then the link would be converted to <i>//foo.com/bar.cgi?xyz.css</i>. Note that only the filename part has been modified. The rest of the URL has been left untouched, including the net path (&quot;//&quot;) which would otherwise be processed by Wget and converted to the effective scheme (ie. &quot;http://&quot;).</p> </dd> 
+<dt><b>-K</b></dt> 
+ 
+<dt><b>--backup-converted</b></dt> 
+<dd>When converting a file, back up the original version with a <b>.orig</b> suffix. Affects the behavior of <b>-N</b>.</dd> 
+<dt><b>-m</b></dt> 
+ 
+<dt><b>--mirror</b></dt> 
+<dd>Turn on options suitable for mirroring. This option turns on recursion and time-stamping, sets infinite recursion depth and keeps FTP directory listings. It is currently equivalent to <b>-r -N -l inf --no-remove-listing</b>.</dd> 
+<dt><b>-p</b></dt> 
+ 
+<dt><b>--page-requisites</b></dt> 
+<dd>This option causes Wget to download all the files that are necessary to properly display a given HTML page. This includes such things as inlined images, sounds, and referenced stylesheets. <p>Ordinarily, when downloading a single HTML page, any requisite documents that may be needed to display it properly are not downloaded. Using <b>-r</b> together with <b>-l</b> can help, but since Wget does not ordinarily distinguish between external and inlined documents, one is generally left with &quot;leaf documents&quot; that are missing their requisites.</p> <p>For instance, say document <i>1.html</i> contains an &quot;&lt;IMG&gt;&quot; tag referencing <i>1.gif</i> and an &quot;&lt;A&gt;&quot; tag pointing to external document <i>2.html</i>. Say that <i>2.html</i> is similar but that its image is <i>2.gif</i> and it links to <i>3.html</i>. Say this continues up to some arbitrarily high number.</p> <p>If one executes the command:</p>  <pre>        wget -r -l 2 http://&lt;site&gt;/1.html
+    </pre> <p>then <i>1.html</i>, <i>1.gif</i>, <i>2.html</i>, <i>2.gif</i>, and <i>3.html</i> will be downloaded. As you can see, <i>3.html</i> is without its requisite <i>3.gif</i> because Wget is simply counting the number of hops (up to 2) away from <i>1.html</i> in order to determine where to stop the recursion. However, with this command:</p>  <pre>        wget -r -l 2 -p http://&lt;site&gt;/1.html
+    </pre> <p>all the above files <i>and</i> <i>3.html</i>'s requisite <i>3.gif</i> will be downloaded. Similarly,</p>  <pre>        wget -r -l 1 -p http://&lt;site&gt;/1.html
+    </pre> <p>will cause <i>1.html</i>, <i>1.gif</i>, <i>2.html</i>, and <i>2.gif</i> to be downloaded. One might think that:</p>  <pre>        wget -r -l 0 -p http://&lt;site&gt;/1.html
+    </pre> <p>would download just <i>1.html</i> and <i>1.gif</i>, but unfortunately this is not the case, because <b>-l 0</b> is equivalent to <b>-l inf</b>---that is, infinite recursion. To download a single HTML page (or a handful of them, all specified on the command-line or in a <b>-i</b> URL input file) and its (or their) requisites, simply leave off <b>-r</b> and <b>-l</b>:</p>  <pre>        wget -p http://&lt;site&gt;/1.html
+    </pre> <p>Note that Wget will behave as if <b>-r</b> had been specified, but only that single page and its requisites will be downloaded. Links from that page to external documents will not be followed. Actually, to download a single page and all its requisites (even if they exist on separate websites), and make sure the lot displays properly locally, this author likes to use a few options in addition to <b>-p</b>:</p>  <pre>        wget -E -H -k -K -p http://&lt;site&gt;/&lt;document&gt;
+    </pre> <p>To finish off this topic, it's worth knowing that Wget's idea of an external document link is any URL specified in an &quot;&lt;A&gt;&quot; tag, an &quot;&lt;AREA&gt;&quot; tag, or a &quot;&lt;LINK&gt;&quot; tag other than &quot;&lt;LINK REL=&quot;stylesheet&quot;&gt;&quot;.</p> </dd> 
+<dt><b>--strict-comments</b></dt> 
+<dd>Turn on strict parsing of HTML comments. The default is to terminate comments at the first occurrence of <b>--&gt;</b>. <p>According to specifications, HTML comments are expressed as SGML <i>declarations</i>. Declaration is special markup that begins with <b>&lt;!</b> and ends with <b>&gt;</b>, such as <b>&lt;!DOCTYPE ...&gt;</b>, that may contain comments between a pair of <b>--</b> delimiters. HTML comments are &quot;empty declarations&quot;, SGML declarations without any non-comment text. Therefore, <b>&lt;!--foo--&gt;</b> is a valid comment, and so is <b>&lt;!--one-- --two--&gt;</b>, but <b>&lt;!--1--2--&gt;</b> is not.</p> <p>On the other hand, most HTML writers don't perceive comments as anything other than text delimited with <b>&lt;!--</b> and <b>--&gt;</b>, which is not quite the same. For example, something like <b>&lt;!------------&gt;</b> works as a valid comment as long as the number of dashes is a multiple of four (!). If not, the comment technically lasts until the next <b>--</b>, which may be at the other end of the document. Because of this, many popular browsers completely ignore the specification and implement what users have come to expect: comments delimited with <b>&lt;!--</b> and <b>--&gt;</b>.</p> <p>Until version 1.9, Wget interpreted comments strictly, which resulted in missing links in many web pages that displayed fine in browsers, but had the misfortune of containing non-compliant comments. Beginning with version 1.9, Wget has joined the ranks of clients that implements &quot;naive&quot; comments, terminating each comment at the first occurrence of <b>--&gt;</b>.</p> <p>If, for whatever reason, you want strict comment parsing, use this option to turn it on.</p> </dd>
+</dl> <h3>Recursive Accept/Reject Options</h3>
+<dl> 
+<dt><b>-A</b> <i>acclist</i> <b>--accept</b> <i>acclist</i></dt> 
+ 
+<dt><b>-R</b> <i>rejlist</i> <b>--reject</b> <i>rejlist</i></dt> 
+<dd>Specify comma-separated lists of file name suffixes or patterns to accept or reject. Note that if any of the wildcard characters, <b>*</b>, <b>?</b>, <b>[</b> or <b>]</b>, appear in an element of <i>acclist</i> or <i>rejlist</i>, it will be treated as a pattern, rather than a suffix. In this case, you have to enclose the pattern into quotes to prevent your shell from expanding it, like in <b>-A &quot;*.mp3&quot;</b> or <b>-A '*.mp3'</b>.</dd> 
+<dt><b>--accept-regex</b> <i>urlregex</i></dt> 
+ 
+<dt><b>--reject-regex</b> <i>urlregex</i></dt> 
+<dd>Specify a regular expression to accept or reject the complete URL.</dd> 
+<dt><b>--regex-type</b> <i>regextype</i></dt> 
+<dd>Specify the regular expression type. Possible types are <b>posix</b> or <b>pcre</b>. Note that to be able to use <b>pcre</b> type, wget has to be compiled with libpcre support.</dd> 
+<dt><b>-D</b> <i>domain-list</i></dt> 
+ 
+<dt><b>--domains=</b><i>domain-list</i></dt> 
+<dd>Set domains to be followed. <i>domain-list</i> is a comma-separated list of domains. Note that it does <i>not</i> turn on <b>-H</b>.</dd> 
+<dt><b>--exclude-domains</b> <i>domain-list</i></dt> 
+<dd>Specify the domains that are <i>not</i> to be followed.</dd> 
+<dt><b>--follow-ftp</b></dt> 
+<dd>Follow FTP links from HTML documents. Without this option, Wget will ignore all the FTP links.</dd> 
+<dt><b>--follow-tags=</b><i>list</i></dt> 
+<dd>Wget has an internal table of HTML tag / attribute pairs that it considers when looking for linked documents during a recursive retrieval. If a user wants only a subset of those tags to be considered, however, he or she should be specify such tags in a comma-separated <i>list</i> with this option.</dd> 
+<dt><b>--ignore-tags=</b><i>list</i></dt> 
+<dd>This is the opposite of the <b>--follow-tags</b> option. To skip certain HTML tags when recursively looking for documents to download, specify them in a comma-separated <i>list</i>. <p>In the past, this option was the best bet for downloading a single page and its requisites, using a command-line like:</p>  <pre>        wget --ignore-tags=a,area -H -k -K -r http://&lt;site&gt;/&lt;document&gt;
+    </pre> <p>However, the author of this option came across a page with tags like &quot;&lt;LINK REL=&quot;home&quot; HREF=&quot;/&quot;&gt;&quot; and came to the realization that specifying tags to ignore was not enough. One can't just tell Wget to ignore &quot;&lt;LINK&gt;&quot;, because then stylesheets will not be downloaded. Now the best bet for downloading a single page and its requisites is the dedicated <b>--page-requisites</b> option.</p> </dd> 
+<dt><b>--ignore-case</b></dt> 
+<dd>Ignore case when matching files and directories. This influences the behavior of -R, -A, -I, and -X options, as well as globbing implemented when downloading from FTP sites. For example, with this option, <b>-A &quot;*.txt&quot;</b> will match <b>file1.txt</b>, but also <b>file2.TXT</b>, <b>file3.TxT</b>, and so on. The quotes in the example are to prevent the shell from expanding the pattern.</dd> 
+<dt><b>-H</b></dt> 
+ 
+<dt><b>--span-hosts</b></dt> 
+<dd>Enable spanning across hosts when doing recursive retrieving.</dd> 
+<dt><b>-L</b></dt> 
+ 
+<dt><b>--relative</b></dt> 
+<dd>Follow relative links only. Useful for retrieving a specific home page without any distractions, not even those from the same hosts.</dd> 
+<dt><b>-I</b> <i>list</i></dt> 
+ 
+<dt><b>--include-directories=</b><i>list</i></dt> 
+<dd>Specify a comma-separated list of directories you wish to follow when downloading. Elements of <i>list</i> may contain wildcards.</dd> 
+<dt><b>-X</b> <i>list</i></dt> 
+ 
+<dt><b>--exclude-directories=</b><i>list</i></dt> 
+<dd>Specify a comma-separated list of directories you wish to exclude from download. Elements of <i>list</i> may contain wildcards.</dd> 
+<dt><b>-np</b></dt> 
+ 
+<dt><b>--no-parent</b></dt> 
+<dd>Do not ever ascend to the parent directory when retrieving recursively. This is a useful option, since it guarantees that only the files <i>below</i> a certain hierarchy will be downloaded.</dd>
+</dl> <h2>ENVIRONMENT</h2>
+<p>Wget supports proxies for both HTTP and FTP retrievals. The standard way to specify proxy location, which Wget recognizes, is using the following environment variables:</p>
+<dl> 
+<dt><b>http_proxy</b></dt> 
+ 
+<dt><b>https_proxy</b></dt> 
+<dd>If set, the <b>http_proxy</b> and <b>https_proxy</b> variables should contain the URLs of the proxies for HTTP and HTTPS connections respectively.</dd> 
+<dt><b>ftp_proxy</b></dt> 
+<dd>This variable should contain the URL of the proxy for FTP connections. It is quite common that <b>http_proxy</b> and <b>ftp_proxy</b> are set to the same URL.</dd> 
+<dt><b>no_proxy</b></dt> 
+<dd>This variable should contain a comma-separated list of domain extensions proxy should <i>not</i> be used for. For instance, if the value of <b>no_proxy</b> is <b>.mit.edu</b>, proxy will not be used to retrieve documents from MIT.</dd>
+</dl> <h2>EXIT STATUS</h2>
+<p>Wget may return one of several error codes if it encounters problems.</p>
+<dl> 
+<dt>0</dt> 
+<dd>No problems occurred.</dd> 
+<dt>1</dt> 
+<dd>Generic error code.</dd> 
+<dt>2</dt> 
+<dd>Parse error---for instance, when parsing command-line options, the <b>.wgetrc</b> or <b>.netrc</b>...</dd> 
+<dt>3</dt> 
+<dd>File I/O error.</dd> 
+<dt>4</dt> 
+<dd>Network failure.</dd> 
+<dt>5</dt> 
+<dd>SSL verification failure.</dd> 
+<dt>6</dt> 
+<dd>Username/password authentication failure.</dd> 
+<dt>7</dt> 
+<dd>Protocol errors.</dd> 
+<dt>8</dt> 
+<dd>Server issued an error response.</dd>
 </dl>
-<dl>
-<dd>
-<p> Because of this, local browsing works reliably: if a linked file was downloaded, the link will refer to its local name; if it was not downloaded, the link will refer to its full Internet address rather than presenting a broken link. The fact that the former links are converted to relative links ensures that you can move the downloaded hierarchy to another directory. </p>
-<p> Note that only at the end of the download can Wget know which links have been downloaded. Because of that, the work done by <code>-k</code> will be performed at the end of all the downloads.</dd></dl>
-<dt><code>--convert-file-only</code></dt>
-<dd> This option converts only the filename part of the URLs, leaving the rest of the URLs untouched. This filename part is sometimes referred to as the &#8220;basename&#8221;, although we avoid that term here in order not to cause confusion. </dd>
-<p> It works particularly well in conjunction with <code>--adjust-extension</code>, although this coupling is not enforced. It proves useful to populate Internet caches with files downloaded from different hosts. </p>
-<p> Example: if some link points to <i>//foo.com/bar.cgi?xyz</i> with <code>--adjust-extension</code> asserted and its local destination is intended to be <i>./foo.com/bar.cgi?xyz.css</i>, then the link would be converted to <i>//foo.com/bar.cgi?xyz.css</i>. Note that only the filename part has been modified. The rest of the URL has been left untouched, including the net path (<tt>&quot;//&quot;</tt>) which would otherwise be processed by Wget and converted to the effective scheme (ie. <tt>&quot;http://&quot;</tt>).</p>
-<dt><code>-K</code></dt>
-<dt><code>--backup-converted</code></dt>
-<dd> When converting a file, back up the original version with a <code>.orig</code> suffix. Affects the behavior of <code>-N</code>.</dd>
-<dt><code>-m</code></dt>
-<dt><code>--mirror</code></dt>
-<dd> Turn on options suitable for mirroring. This option turns on recursion and time-stamping, sets infinite recursion depth and keeps FTP directory listings. It is currently equivalent to <code>-r -N -l inf --no-remove-listing</code>.</dd>
-<dt><code>-p</code></dt>
-<dt><code>--page-requisites</code></dt>
-<dd> This option causes Wget to download all the files that are necessary to properly display a given HTML page. This includes such things as inlined images, sounds, and referenced stylesheets. </dd>
-<p> Ordinarily, when downloading a single HTML page, any requisite documents that may be needed to display it properly are not downloaded. Using <code>-r</code> together with <code>-l</code> can help, but since Wget does not ordinarily distinguish between external and inlined documents, one is generally left with &#8220;leaf documents&#8221; that are missing their requisites. </p>
-<p> For instance, say document <i>1.html</i> contains an <tt>&quot;&lt;IMG&gt;&quot;</tt> tag referencing <i>1.gif</i> and an <tt>&quot;&lt;A&gt;&quot;</tt> tag pointing to external document <i>2.html</i>. Say that <i>2.html</i> is similar but that its image is <i>2.gif</i> and it links to <i>3.html</i>. Say this continues up to some arbitrarily high number. </p>
-<p> If one executes the command: </p>
-<pre>
-        wget -r -l 2 http://&lt;site&gt;/1.html
-</pre>
-<p> then <i>1.html</i>, <i>1.gif</i>, <i>2.html</i>, <i>2.gif</i>, and <i>3.html</i> will be downloaded. As you can see, <i>3.html</i> is without its requisite <i>3.gif</i> because Wget is simply counting the number of hops (up to 2) away from <i>1.html</i> in order to determine where to stop the recursion. However, with this command: </p>
-<pre>
-        wget -r -l 2 -p http://&lt;site&gt;/1.html
-</pre>
-<p> all the above files <i>and</i> <i>3.html</i>&#8216;s requisite <i>3.gif</i> will be downloaded. Similarly, </p>
-<pre>
-        wget -r -l 1 -p http://&lt;site&gt;/1.html
-</pre>
-<p> will cause <i>1.html</i>, <i>1.gif</i>, <i>2.html</i>, and <i>2.gif</i> to be downloaded. One might think that: </p>
-<pre>
-        wget -r -l 0 -p http://&lt;site&gt;/1.html
-</pre>
-<p> would download just <i>1.html</i> and <i>1.gif</i>, but unfortunately this is not the case, because <code>-l 0</code> is equivalent to <code>-l inf</code>&#8212;that is, infinite recursion. To download a single HTML page (or a handful of them, all specified on the command-line or in a <code>-i</code> URL input file) and its (or their) requisites, simply leave off <code>-r</code> and <code>-l</code>: </p>
-<pre>
-        wget -p http://&lt;site&gt;/1.html
-</pre>
-<p> Note that Wget will behave as if <code>-r</code> had been specified, but only that single page and its requisites will be downloaded. Links from that page to external documents will not be followed. Actually, to download a single page and all its requisites (even if they exist on separate websites), and make sure the lot displays properly locally, this author likes to use a few options in addition to <code>-p</code>: </p>
-<pre>
-        wget -E -H -k -K -p http://&lt;site&gt;/&lt;document&gt;
-</pre>
-<p> To finish off this topic, it&#8217;s worth knowing that Wget&#8217;s idea of an external document link is any URL specified in an <tt>&quot;&lt;A&gt;&quot;</tt> tag, an <tt>&quot;&lt;AREA&gt;&quot;</tt> tag, or a <tt>&quot;&lt;LINK&gt;&quot;</tt> tag other than <tt>&quot;&lt;LINK REL=&quot;stylesheet&quot;&gt;&quot;</tt>.</p>
-<dt><code>--strict-comments</code></dt>
-<dd> Turn on strict parsing of HTML comments. The default is to terminate comments at the first occurrence of <code>--&gt;</code>. </dd>
-<p> According to specifications, HTML comments are expressed as SGML <i>declarations</i>. Declaration is special markup that begins with <code>&lt;!</code> and ends with <code>&gt;</code>, such as <code>&lt;!DOCTYPE &#8230;&gt;</code>, that may contain comments between a pair of <code>&#8212;</code> delimiters. HTML comments are &#8220;empty declarations&#8221;, SGML declarations without any non-comment text. Therefore, <code>&lt;!--foo--&gt;</code> is a valid comment, and so is <code>&lt;!--one&#8212; --two--&gt;</code>, but <code>&lt;!--1--2--&gt;</code> is not. </p>
-<p> On the other hand, most HTML writers don&#8217;t perceive comments as anything other than text delimited with <code>&lt;!--</code> and <code>--&gt;</code>, which is not quite the same. For example, something like <code>&lt;!&#8212;&#8212;&#8212;&#8212;&gt;</code> works as a valid comment as long as the number of dashes is a multiple of four (!). If not, the comment technically lasts until the next <code>&#8212;</code>, which may be at the other end of the document. Because of this, many popular browsers completely ignore the specification and implement what users have come to expect: comments delimited with <code>&lt;!--</code> and <code>--&gt;</code>. </p>
-<p> Until version 1.9, Wget interpreted comments strictly, which resulted in missing links in many web pages that displayed fine in browsers, but had the misfortune of containing non-compliant comments. Beginning with version 1.9, Wget has joined the ranks of clients that implements &#8220;naive&#8221; comments, terminating each comment at the first occurrence of <code>--&gt;</code>. </p>
-<p> If, for whatever reason, you want strict comment parsing, use this option to turn it on.</dl>
-<h3>Recursive Accept/Reject Options</h3>
-<dl>
-<dt><code>-A</code> <i>acclist</i> <code>--accept</code> <i>acclist</i></dt>
-<dt><code>-R</code> <i>rejlist</i> <code>--reject</code> <i>rejlist</i></dt>
-<dd> Specify comma-separated lists of file name suffixes or patterns to accept or reject. Note that if any of the wildcard characters, <code>*</code>, <code>?</code>, <code>[</code> or <code>]</code>, appear in an element of <i>acclist</i> or <i>rejlist</i>, it will be treated as a pattern, rather than a suffix. In this case, you have to enclose the pattern into quotes to prevent your shell from expanding it, like in <code>-A &#8220;*.mp3&#8221;</code> or <code>-A &#8216;*.mp3&#8217;</code>.</dd>
-<dt><code>--accept-regex</code> <i>urlregex</i></dt>
-<dt><code>--reject-regex</code> <i>urlregex</i></dt>
-<dd> Specify a regular expression to accept or reject the complete URL.</dd>
-<dt><code>--regex-type</code> <i>regextype</i></dt>
-<dd> Specify the regular expression type. Possible types are <code>posix</code> or <code>pcre</code>. Note that to be able to use <code>pcre</code> type, wget has to be compiled with libpcre support.</dd>
-<dt><code>-D</code> <i>domain-list</i></dt>
-<dt><code>--domains=</code><i>domain-list</i></dt>
-<dd> Set domains to be followed. <i>domain-list</i> is a comma-separated list of domains. Note that it does <i>not</i> turn on <code>-H</code>.</dd>
-<dt><code>--exclude-domains</code> <i>domain-list</i></dt>
-<dd> Specify the domains that are <i>not</i> to be followed.</dd>
-<dt><code>--follow-ftp</code></dt>
-<dd> Follow FTP links from HTML documents. Without this option, Wget will ignore all the FTP links.</dd>
-<dt><code>--follow-tags=</code><i>list</i></dt>
-<dd> Wget has an internal table of HTML tag / attribute pairs that it considers when looking for linked documents during a recursive retrieval. If a user wants only a subset of those tags to be considered, however, he or she should be specify such tags in a comma-separated <i>list</i> with this option.</dd>
-<dt><code>--ignore-tags=</code><i>list</i></dt>
-<dd> This is the opposite of the <code>--follow-tags</code> option. To skip certain HTML tags when recursively looking for documents to download, specify them in a comma-separated <i>list</i>. </dd>
-<p> In the past, this option was the best bet for downloading a single page and its requisites, using a command-line like: </p>
-<pre>
-        wget --ignore-tags=a,area -H -k -K -r http://&lt;site&gt;/&lt;document&gt;
-</pre>
-<p> However, the author of this option came across a page with tags like <tt>&quot;&lt;LINK REL=&quot;home&quot; href=&quot;/&quot;&gt;&quot;</tt> and came to the realization that specifying tags to ignore was not enough. One can&#8217;t just tell Wget to ignore <tt>&quot;&lt;LINK&gt;&quot;</tt>, because then stylesheets will not be downloaded. Now the best bet for downloading a single page and its requisites is the dedicated <code>--page-requisites</code> option.</p>
-<dt><code>--ignore-case</code></dt>
-<dd> Ignore case when matching files and directories. This influences the behavior of -R, -A, -I, and -X options, as well as globbing implemented when downloading from FTP sites. For example, with this option, <code>-A &#8220;*.txt&#8221;</code> will match <code>file1.txt</code>, but also <code>file2.TXT</code>, <code>file3.TxT</code>, and so on. The quotes in the example are to prevent the shell from expanding the pattern.</dd>
-<dt><code>-H</code></dt>
-<dt><code>--span-hosts</code></dt>
-<dd> Enable spanning across hosts when doing recursive retrieving.</dd>
-<dt><code>-L</code></dt>
-<dt><code>--relative</code></dt>
-<dd> Follow relative links only. Useful for retrieving a specific home page without any distractions, not even those from the same hosts.</dd>
-<dt><code>-I</code> <i>list</i></dt>
-<dt><code>--include-directories=</code><i>list</i></dt>
-<dd> Specify a comma-separated list of directories you wish to follow when downloading. Elements of <i>list</i> may contain wildcards.</dd>
-<dt><code>-X</code> <i>list</i></dt>
-<dt><code>--exclude-directories=</code><i>list</i></dt>
-<dd> Specify a comma-separated list of directories you wish to exclude from download. Elements of <i>list</i> may contain wildcards.</dd>
-<dt><code>-np</code></dt>
-<dt><code>--no-parent</code></dt>
-<dd> Do not ever ascend to the parent directory when retrieving recursively. This is a useful option, since it guarantees that only the files <i>below</i> a certain hierarchy will be downloaded.</dd></dl>
-<h2>ENVIRONMENT</h2>
-<p> Wget supports proxies for both HTTP and FTP retrievals. The standard way to specify proxy location, which Wget recognizes, is using the following environment variables:</p>
-<dl>
-<dt><code>http_proxy</code></dt>
-<dt><code>https_proxy</code></dt>
-<dd> If set, the <code>http_proxy</code> and <code>https_proxy</code> variables should contain the URLs of the proxies for HTTP and HTTPS connections respectively.</dd>
-<dt><code>ftp_proxy</code></dt>
-<dd> This variable should contain the URL of the proxy for FTP connections. It is quite common that <code>http_proxy</code> and <code>ftp_proxy</code> are set to the same URL.</dd>
-<dt><code>no_proxy</code></dt>
-<dd> This variable should contain a comma-separated list of domain extensions proxy should <i>not</i> be used for. For instance, if the value of <code>no_proxy</code> is <code>.mit.edu</code>, proxy will not be used to retrieve documents from MIT.</dd></dl>
-<h2>EXIT STATUS</h2>
-<p> Wget may return one of several error codes if it encounters problems.</p>
-<dl>
-<dt>0</dt>
-<dd> No problems occurred.</dd>
-<dt>1</dt>
-<dd> Generic error code.</dd>
-<dt>2</dt>
-<dd> Parse error&#8212;for instance, when parsing command-line options, the <code>.wgetrc</code> or <code>.netrc</code>&#8230;</dd>
-<dt>3</dt>
-<dd> File I/O error.</dd>
-<dt>4</dt>
-<dd> Network failure.</dd>
-<dt>5</dt>
-<dd> SSL verification failure.</dd>
-<dt>6</dt>
-<dd> Username/password authentication failure.</dd>
-<dt>7</dt>
-<dd> Protocol errors.</dd>
-<dt>8</dt>
-<dd> Server issued an error response.</dd></dl>
-<p> With the exceptions of 0 and 1, the lower-numbered exit codes take precedence over higher-numbered ones, when multiple types of errors are encountered. </p>
-<p> In versions of Wget prior to 1.12, Wget&#8217;s exit status tended to be unhelpful and inconsistent. Recursive downloads would virtually always return 0 (success), regardless of any issues encountered, and non-recursive fetches only returned the status corresponding to the most recently-attempted download.</p>
-<h2>FILES</h2>
-<dl>
-<dt><code>/etc/wgetrc</code></dt>
-<dd> Default location of the <i>global</i> startup file.</dd>
-<dt><code>.wgetrc</code></dt>
-<dd> User startup file.</dd></dl>
-<h2>BUGS</h2>
-<p> You are welcome to submit bug reports via the GNU Wget bug tracker (see &lt;<code><a rel="nofollow" href="https://savannah.gnu.org/bugs/?func=additem">https://savannah.gnu.org/bugs/?func=additem</a>&amp;group=wget</code>&gt;) or to our mailing list &lt;<code>bug-wget [at] gnu.org</code>&gt;. </p>
-<p> Visit &lt;<code><a rel="nofollow" href="https://lists.gnu.org/mailman/listinfo/bug-wget">https://lists.gnu.org/mailman/listinfo/bug-wget</a></code>&gt; to get more info (how to subscribe, list archives, &#8230;). </p>
-<p> Before actually submitting a bug report, please try to follow a few simple guidelines.</p>
-<dl>
-<dt>1.</dt>
-<dd> Please try to ascertain that the behavior you see really is a bug. If Wget crashes, it&#8217;s a bug. If Wget does not behave as documented, it&#8217;s a bug. If things work strange, but you are not sure about the way they are supposed to work, it might well be a bug, but you might want to double-check the documentation and the mailing lists.</dd>
-<dt>2.</dt>
-<dd> Try to repeat the bug in as simple circumstances as possible. E.g. if Wget crashes while downloading <code>wget -rl0 -kKE -t5 --no-proxy <a rel="nofollow" href="http://example.com">http://example.com</a> -o /tmp/log</code>, you should try to see if the crash is repeatable, and if will occur with a simpler set of options. You might even try to start the download at the page where the crash occurred to see if that page somehow triggered the crash. </dd>
-<p> Also, while I will probably be interested to know the contents of your <i>.wgetrc</i> file, just dumping it into the debug message is probably a bad idea. Instead, you should first try to see if the bug repeats with <i>.wgetrc</i> moved out of the way. Only if it turns out that <i>.wgetrc</i> settings affect the bug, mail me the relevant parts of the file.</p>
-<dt>3.</dt>
-<dd> Please start Wget with <code>-d</code> option and send us the resulting output (or relevant parts thereof). If Wget was compiled without debug support, recompile it&#8212;it is <i>much</i> easier to trace bugs with debug support on. </dd>
-<p> Note: please make sure to remove any potentially sensitive information from the debug log before sending it to the bug address. The <tt>&quot;-d&quot;</tt> won&#8217;t go out of its way to collect sensitive information, but the log <i>will</i> contain a fairly complete transcript of Wget&#8217;s communication with the server, which may include passwords and pieces of downloaded data. Since the bug address is publicly archived, you may assume that all bug reports are visible to the public.</p>
-<dt>4.</dt>
-<dd> If Wget has crashed, try to run it in a debugger, e.g. <tt>&quot;gdb `which wget` core&quot;</tt> and type <tt>&quot;where&quot;</tt> to get the backtrace. This may not work if the system administrator has disabled core files, but it is safe to try.</dd></dl>
-<h2>SEE ALSO</h2>
-<p> This is <code>not</code> the complete manual for GNU Wget. For more complete information, including more detailed explanations of some of the options, and a number of commands available for use with <i>.wgetrc</i> files and the <code>-e</code> option, see the GNU Info entry for <i>wget</i>. </p>
-<p> Also see <code>wget2</code>(1), the updated version of GNU Wget with even better support for recursive downloading and modern protocols like HTTP/2.</p>
-<h2>AUTHOR</h2>
-<p> Originally written by Hrvoje Nikšić &lt;hniksic [at] xemacs.org&gt;. Currently maintained by Darshit Shah &lt;darnir [at] gnu.org&gt; and Tim Rühsen &lt;tim.ruehsen [at] gmx.de&gt;.</p>
-<h2>COPYRIGHT</h2>
-<p> Copyright (c) 1996&#8211;2011, 2015, 2018&#8211;2021 Free Software Foundation, Inc. </p>
-<p> Permission is granted to copy, distribute and/or modify this document under the terms of the GNU Free Documentation License, Version 1.3 or any later version published by the Free Software Foundation; with no Invariant Sections, with no Front-Cover Texts, and with no Back-Cover Texts. A copy of the license is included in the section entitled &#8220;GNU Free Documentation License&#8221;. </p>
+<p>With the exceptions of 0 and 1, the lower-numbered exit codes take precedence over higher-numbered ones, when multiple types of errors are encountered.</p>
+<p>In versions of Wget prior to 1.12, Wget's exit status tended to be unhelpful and inconsistent. Recursive downloads would virtually always return 0 (success), regardless of any issues encountered, and non-recursive fetches only returned the status corresponding to the most recently-attempted download.</p> <h2>FILES</h2>
+<dl> 
+<dt><b>/etc/wgetrc</b></dt> 
+<dd>Default location of the <i>global</i> startup file.</dd> 
+<dt><b>.wgetrc</b></dt> 
+<dd>User startup file.</dd>
+</dl> <h2>BUGS</h2>
+<p>You are welcome to submit bug reports via the GNU Wget bug tracker (see &lt;<b>https://savannah.gnu.org/bugs/?func=additem&amp;group=wget</b>&gt;) or to our mailing list &lt;<b>bug-wget@gnu.org</b>&gt;.</p>
+<p>Visit &lt;<b>https://lists.gnu.org/mailman/listinfo/bug-wget</b>&gt; to get more info (how to subscribe, list archives, ...).</p>
+<p>Before actually submitting a bug report, please try to follow a few simple guidelines.</p>
+<dl> 
+<dt>1.</dt> 
+<dd>Please try to ascertain that the behavior you see really is a bug. If Wget crashes, it's a bug. If Wget does not behave as documented, it's a bug. If things work strange, but you are not sure about the way they are supposed to work, it might well be a bug, but you might want to double-check the documentation and the mailing lists.</dd> 
+<dt>2.</dt> 
+<dd>Try to repeat the bug in as simple circumstances as possible. E.g. if Wget crashes while downloading <b>wget -rl0 -kKE -t5 --no-proxy</b> <b>http://example.com -o /tmp/log</b>, you should try to see if the crash is repeatable, and if will occur with a simpler set of options. You might even try to start the download at the page where the crash occurred to see if that page somehow triggered the crash. <p>Also, while I will probably be interested to know the contents of your <i>.wgetrc</i> file, just dumping it into the debug message is probably a bad idea. Instead, you should first try to see if the bug repeats with <i>.wgetrc</i> moved out of the way. Only if it turns out that <i>.wgetrc</i> settings affect the bug, mail me the relevant parts of the file.</p> </dd> 
+<dt>3.</dt> 
+<dd>Please start Wget with <b>-d</b> option and send us the resulting output (or relevant parts thereof). If Wget was compiled without debug support, recompile it---it is <i>much</i> easier to trace bugs with debug support on. <p>Note: please make sure to remove any potentially sensitive information from the debug log before sending it to the bug address. The &quot;-d&quot; won't go out of its way to collect sensitive information, but the log <i>will</i> contain a fairly complete transcript of Wget's communication with the server, which may include passwords and pieces of downloaded data. Since the bug address is publicly archived, you may assume that all bug reports are visible to the public.</p> </dd> 
+<dt>4.</dt> 
+<dd>If Wget has crashed, try to run it in a debugger, e.g. &quot;gdb `which wget` core&quot; and type &quot;where&quot; to get the backtrace. This may not work if the system administrator has disabled core files, but it is safe to try.</dd>
+</dl> <h2>SEE ALSO</h2>
+<p>This is <b>not</b> the complete manual for GNU Wget. For more complete information, including more detailed explanations of some of the options, and a number of commands available for use with <i>.wgetrc</i> files and the <b>-e</b> option, see the GNU Info entry for <i>wget</i>.</p>
+<p>Also see <b>wget2</b>(1), the updated version of GNU Wget with even better support for recursive downloading and modern protocols like HTTP/2.</p> <h2>AUTHOR</h2>
+<p>Originally written by Hrvoje Nikšić &lt;hniksic@xemacs.org&gt;. Currently maintained by Darshit Shah &lt;darnir@gnu.org&gt; and Tim Rühsen &lt;tim.ruehsen@gmx.de&gt;.</p> <h2>COPYRIGHT</h2>
+<p>Copyright (c) 1996--2011, 2015, 2018--2024 Free Software Foundation, Inc.</p>
+<p>Permission is granted to copy, distribute and/or modify this document under the terms of the GNU Free Documentation License, Version 1.3 or any later version published by the Free Software Foundation; with no Invariant Sections, with no Front-Cover Texts, and with no Back-Cover Texts. A copy of the license is included in the section entitled &quot;GNU Free Documentation License&quot;.</p>

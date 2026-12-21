@@ -296,7 +296,7 @@ description: "tar – an archiving utility"
 <dt><b>--old-archive</b>, <b>--portability</b></dt> 
 <dd>Same as <b>--format=v7</b>.</dd> 
 <dt><b>--pax-option</b>=<i>keyword</i>[[:]=<i>value</i>][,<i>keyword</i>[[:]=<i>value</i>]]...</dt> 
-<dd>Control pax keywords when creating <b>PAX</b> archives (<b>-H</b> <b>pax</b>). This option is equivalent to the <b>-o</b> option of the <b>pax</b>(1) utility.</dd> 
+<dd>Control pax keywords when creating <b>PAX</b> archives (<b>-H</b> <b>pax</b>). This option is equivalent to the <b>-o</b> option of the <b><a href="/docs/linux/man/1-pax/">pax</a></b>(1) utility.</dd> 
 <dt><b>--posix</b></dt> 
 <dd>Same as <b>--format=posix</b>.</dd> 
 <dt><b>-V</b>, <b>--label</b>=<i>TEXT</i></dt> 

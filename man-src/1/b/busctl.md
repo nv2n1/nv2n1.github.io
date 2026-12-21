@@ -89,7 +89,7 @@ ARRAY &quot;s&quot; {
 <p>The following command invokes the &quot;StartUnit&quot; method on the &quot;org.freedesktop.systemd1.Manager&quot; interface of the &quot;/org/freedesktop/systemd1&quot; object of the &quot;org.freedesktop.systemd1&quot; service, and passes it two strings &quot;cups.service&quot; and &quot;replace&quot;. As a result of the method call, a single object path parameter is received and shown:</p>
  <pre># busctl call org.freedesktop.systemd1 /org/freedesktop/systemd1 org.freedesktop.systemd1.Manager StartUnit ss &quot;cups.service&quot; &quot;replace&quot;
 o &quot;/org/freedesktop/systemd1/job/42684&quot;</pre> <h2>SEE ALSO</h2>
-<p><b><a href="/docs/linux/man/1-dbus-daemon/">dbus-daemon</a></b>(1), <b>D-Bus</b>[3], <b>sd-bus</b>(3), <b>varlinkctl</b>(1), <b><a href="/docs/linux/man/1-systemd/">systemd</a></b>(1), <b><a href="/docs/linux/man/1-machinectl/">machinectl</a></b>(1), <b><a href="/docs/linux/man/1-wireshark/">wireshark</a></b>(1)</p> <h2>NOTES</h2>
+<p><b><a href="/docs/linux/man/1-dbus-daemon/">dbus-daemon</a></b>(1), <b>D-Bus</b>[3], <b>sd-bus</b>(3), <b><a href="/docs/linux/man/1-varlinkctl/">varlinkctl</a></b>(1), <b><a href="/docs/linux/man/1-systemd/">systemd</a></b>(1), <b><a href="/docs/linux/man/1-machinectl/">machinectl</a></b>(1), <b><a href="/docs/linux/man/1-wireshark/">wireshark</a></b>(1)</p> <h2>NOTES</h2>
 <dl> 
 <dt> 1.</dt> 
 <dd>PCAP Next Generation (pcapng) Capture File Format</dd>

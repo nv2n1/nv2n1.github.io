@@ -5,48 +5,352 @@ name: "ed"
 section: "1"
 letter: "e"
 url: "/docs/linux/man/1-ed/"
-description: "ed – line-oriented text editor"
+description: "ed – edit text"
 ---
 
-<p> ed &#8211; line-oriented text editor </p>
-<h2>SYNOPSIS</h2>
-<p> <code>ed</code> [<i>options</i>] [<i>file</i>]</p>
-<h2>DESCRIPTION</h2>
-<p> GNU ed is a line-oriented text editor. It is used to create, display, modify and otherwise manipulate text files, both interactively and via shell scripts. A restricted version of ed, red, can only edit files in the current directory and cannot execute shell commands. Ed is the &#8216;standard&#8217; text editor in the sense that it is the original editor for Unix, and thus widely available. For most purposes, however, it is superseded by full-screen editors such as GNU Emacs or GNU Moe.</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-h</code>, <code>--help</code></dt>
-<dd> display this help and exit</dd>
-<dt><code>-V</code>, <code>--version</code></dt>
-<dd> output version information and exit</dd>
-<dt><code>-E</code>, <code>--extended-regexp</code></dt>
-<dd> use extended regular expressions</dd>
-<dt><code>-G</code>, <code>--traditional</code></dt>
-<dd> run in compatibility mode</dd>
-<dt><code>-l</code>, <code>--loose-exit-status</code></dt>
-<dd> exit with 0 status even if a command fails</dd>
-<dt><code>-p</code>, <code>--prompt</code>=<i>STRING</i></dt>
-<dd> use STRING as an interactive prompt</dd>
-<dt><code>-r</code>, <code>--restricted</code></dt>
-<dd> run in restricted mode</dd>
-<dt><code>-s</code>, <code>--quiet</code>, <code>--silent</code></dt>
-<dd> suppress diagnostics, byte counts and &#8216;!&#8217; prompt</dd>
-<dt><code>-v</code>, <code>--verbose</code></dt>
-<dd> be verbose; equivalent to the &#8216;H&#8217; command</dd>
-<dt><code>--strip-trailing-cr</code></dt>
-<dd> strip carriage returns at end of text lines</dd></dl>
-<p> Start edit by reading in &#8216;file&#8217; if given. If &#8216;file&#8217; begins with a &#8216;!&#8217;, read output of shell command. </p>
-<p> Exit status: 0 for a normal exit, 1 for environmental problems (file not found, invalid flags, I/O errors, etc), 2 to indicate a corrupt or invalid input file, 3 for an internal consistency error (e.g., bug) which caused ed to panic.</p>
-<h2>REPORTING BUGS</h2>
-<p> Report bugs to bug-ed [at] gnu.org<br/>
- Ed home page: <a rel="nofollow" href="http://www.gnu.org/software/ed/ed.html">http://www.gnu.org/software/ed/ed.html</a><br/>
- General help using GNU software: <a rel="nofollow" href="http://www.gnu.org/gethelp">http://www.gnu.org/gethelp</a></p>
-<h2>COPYRIGHT</h2>
-<p> Copyright &#169; 1994 Andrew L. Moore.<br/>
- Copyright &#169; 2022 Antonio Diaz Diaz. License GPLv2+: GNU GPL version 2 or later &lt;<a rel="nofollow" href="http://gnu.org/licenses/gpl.html">http://gnu.org/licenses/gpl.html</a>&gt;<br/>
- This is free software: you are free to change and redistribute it. There is NO WARRANTY, to the extent permitted by law.</p>
-<h2>SEE ALSO</h2>
-<p> The full documentation for <code>ed</code> is maintained as a Texinfo manual. If the <code>info</code> and <code>ed</code> programs are properly installed at your site, the command</p>
-<dl>
-<dd> <code>info ed</code></dd></dl>
-<p> should give you access to the complete manual. </p>
+<h2>PROLOG</h2>
+<p>This manual page is part of the POSIX Programmer's Manual. The Linux implementation of this interface may differ (consult the corresponding Linux manual page for details of Linux behavior), or the interface may not be implemented on Linux.</p> <h2>NAME</h2>
+<p>ed – edit text</p> <h2>SYNOPSIS</h2>
+<pre><code>ed [-p string] [-s] [file]</code></pre><h2>DESCRIPTION</h2>
+<p>The <i>ed</i> utility is a line-oriented text editor that uses two modes: <i>command mode</i> and <i>input mode</i>. In command mode the input characters shall be interpreted as commands, and in input mode they shall be interpreted as text. See the EXTENDED DESCRIPTION section.</p>
+<p>If an operand is <b>'-'</b>, the results are unspecified.</p> <h2>OPTIONS</h2>
+<p>The <i>ed</i> utility shall conform to the Base Definitions volume of POSIX.1‐2017, <i>Section 12.2</i>, <i>Utility Syntax Guidelines</i>, except for the unspecified usage of <b>'-'</b>.</p>
+<p>The following options shall be supported:</p>
+<dl> 
+<dt><b>-p </b><i>string</i></dt> 
+<dd>Use <i>string</i> as the prompt string when in command mode. By default, there shall be no prompt string.</dd> 
+<dt><b>-s</b></dt> 
+<dd>Suppress the writing of byte counts by <b>e</b>, <b>E</b>, <b>r</b>, and <b>w</b> commands and of the <b>'!'</b> prompt after a !<i>command</i>.</dd>
+</dl> <h2>OPERANDS</h2>
+<p>The following operand shall be supported:</p>
+<dl> 
+<dt><i>file</i></dt> 
+<dd>If the <i>file</i> argument is given, <i>ed</i> shall simulate an <b>e</b> command on the file named by the pathname, <i>file</i>, before accepting commands from the standard input.</dd>
+</dl> <h2>STDIN</h2>
+<p>The standard input shall be a text file consisting of commands, as described in the EXTENDED DESCRIPTION section.</p> <h2>INPUT FILES</h2>
+<p>The input files shall be text files.</p> <h2>ENVIRONMENT VARIABLES</h2>
+<p>The following environment variables shall affect the execution of <i>ed</i>:</p>
+<dl> 
+<dt><i>HOME</i></dt> 
+<dd>Determine the pathname of the user's home directory.</dd> 
+<dt><i>LANG</i></dt> 
+<dd>Provide a default value for the internationalization variables that are unset or null. (See the Base Definitions volume of POSIX.1‐2017, <i>Section 8.2</i>, <i>Internationalization Variables</i> for the precedence of internationalization variables used to determine the values of locale categories.)</dd> 
+<dt><i>LC_ALL</i></dt> 
+<dd>If set to a non-empty string value, override the values of all the other internationalization variables.</dd> 
+<dt><i>LC_COLLATE</i></dt> 
+<dd>Determine the locale for the behavior of ranges, equivalence classes, and multi-character collating elements within regular expressions.</dd> 
+<dt><i>LC_CTYPE</i></dt> 
+<dd>Determine the locale for the interpretation of sequences of bytes of text data as characters (for example, single-byte as opposed to multi-byte characters in arguments and input files) and the behavior of character classes within regular expressions.</dd> 
+<dt><i>LC_MESSAGES</i></dt> 
+<dd>Determine the locale that should be used to affect the format and contents of diagnostic messages written to standard error and informative messages written to standard output.</dd> 
+<dt><i>NLSPATH</i></dt> 
+<dd>Determine the location of message catalogs for the processing of <i>LC_MESSAGES</i>.</dd>
+</dl> <h2>ASYNCHRONOUS EVENTS</h2>
+<p>The <i>ed</i> utility shall take the standard action for all signals (see the ASYNCHRONOUS EVENTS section in <i>Section 1.4</i>, <i>Utility Description Defaults</i>) with the following exceptions:</p>
+<dl> 
+<dt>SIGINT</dt> 
+<dd>The <i>ed</i> utility shall interrupt its current activity, write the string <b>&quot;?\n&quot;</b> to standard output, and return to command mode (see the EXTENDED DESCRIPTION section).</dd> 
+<dt>SIGHUP</dt> 
+<dd>If the buffer is not empty and has changed since the last write, the <i>ed</i> utility shall attempt to write a copy of the buffer in a file. First, the file named <b>ed.hup</b> in the current directory shall be used; if that fails, the file named <b>ed.hup</b> in the directory named by the <i>HOME</i> environment variable shall be used. In any case, the <i>ed</i> utility shall exit without writing the file to the currently remembered pathname and without returning to command mode.</dd> 
+<dt>SIGQUIT</dt> 
+<dd>The <i>ed</i> utility shall ignore this event.</dd>
+</dl> <h2>STDOUT</h2>
+<p>Various editing commands and the prompting feature (see <b>-p</b>) write to standard output, as described in the EXTENDED DESCRIPTION section.</p> <h2>STDERR</h2>
+<p>The standard error shall be used only for diagnostic messages.</p> <h2>OUTPUT FILES</h2>
+<p>The output files shall be text files whose formats are dependent on the editing commands given.</p> <h2>EXTENDED DESCRIPTION</h2>
+<p>The <i>ed</i> utility shall operate on a copy of the file it is editing; changes made to the copy shall have no effect on the file until a <b>w</b> (write) command is given. The copy of the text is called the <i>buffer</i>.</p>
+<p>Commands to <i>ed</i> have a simple and regular structure: zero, one, or two <i>addresses</i> followed by a single-character <i>command</i>, possibly followed by parameters to that command. These addresses specify one or more lines in the buffer. Every command that requires addresses has default addresses, so that the addresses very often can be omitted. If the <b>-p</b> option is specified, the prompt string shall be written to standard output before each command is read.</p>
+<p>In general, only one command can appear on a line. Certain commands allow text to be input. This text is placed in the appropriate place in the buffer. While <i>ed</i> is accepting text, it is said to be in <i>input mode</i>. In this mode, no commands shall be recognized; all input is merely collected. Input mode is terminated by entering a line consisting of two characters: a &lt;period&gt; (<b>'.'</b>) followed by a &lt;newline&gt;. This line is not considered part of the input text.</p> <h3>Regular Expressions in ed</h3>
+<p>The <i>ed</i> utility shall support basic regular expressions, as described in the Base Definitions volume of POSIX.1‐2017, <i>Section 9.3</i>, <i>Basic Regular Expressions</i>. Since regular expressions in <i>ed</i> are always matched against single lines (excluding the terminating &lt;newline&gt; characters), never against any larger section of text, there is no way for a regular expression to match a &lt;newline&gt;.</p>
+<p>A null RE shall be equivalent to the last RE encountered.</p>
+<p>Regular expressions are used in addresses to specify lines, and in some commands (for example, the <b>s</b> substitute command) to specify portions of a line to be substituted.</p> <h3>Addresses in ed</h3>
+<p>Addressing in <i>ed</i> relates to the current line. Generally, the current line is the last line affected by a command. The current line number is the address of the current line. If the edit buffer is not empty, the initial value for the current line shall be the last line in the edit buffer; otherwise, zero.</p>
+<p>Addresses shall be constructed as follows:</p>
+<dl> 
+<dt> 1.</dt> 
+<dd>The &lt;period&gt; character (<b>'.'</b>) shall address the current line.</dd> 
+<dt> 2.</dt> 
+<dd>The &lt;dollar-sign&gt; character (<b>'$'</b>) shall address the last line of the edit buffer.</dd> 
+<dt> 3.</dt> 
+<dd>The positive decimal number <i>n</i> shall address the <i>n</i>th line of the edit buffer.</dd> 
+<dt> 4.</dt> 
+<dd>The &lt;apostrophe&gt;-x character pair (<b>&quot;'x&quot;</b>) shall address the line marked with the mark name character <i>x</i>, which shall be a lowercase letter from the portable character set. It shall be an error if the character has not been set to mark a line or if the line that was marked is not currently present in the edit buffer.</dd> 
+<dt> 5.</dt> 
+<dd>A BRE enclosed by &lt;slash&gt; characters (<b>'/'</b>) shall address the first line found by searching forwards from the line following the current line toward the end of the edit buffer and stopping at the first line for which the line excluding the terminating &lt;newline&gt; matches the BRE. The BRE consisting of a null BRE delimited by a pair of &lt;slash&gt; characters shall address the next line for which the line excluding the terminating &lt;newline&gt; matches the last BRE encountered. In addition, the second &lt;slash&gt; can be omitted at the end of a command line. Within the BRE, a &lt;backslash&gt;-&lt;slash&gt; pair (<b>&quot;\/&quot;</b>) shall represent a literal &lt;slash&gt; instead of the BRE delimiter. If necessary, the search shall wrap around to the beginning of the buffer and continue up to and including the current line, so that the entire buffer is searched.</dd> 
+<dt> 6.</dt> 
+<dd>A BRE enclosed by &lt;question-mark&gt; characters (<b>'?'</b>) shall address the first line found by searching backwards from the line preceding the current line toward the beginning of the edit buffer and stopping at the first line for which the line excluding the terminating &lt;newline&gt; matches the BRE. The BRE consisting of a null BRE delimited by a pair of &lt;question-mark&gt; characters (<b>&quot;??&quot;</b>) shall address the previous line for which the line excluding the terminating &lt;newline&gt; matches the last BRE encountered. In addition, the second &lt;question-mark&gt; can be omitted at the end of a command line. Within the BRE, a &lt;backslash&gt;-&lt;question-mark&gt; pair (<b>&quot;\?&quot;</b>) shall represent a literal &lt;question-mark&gt; instead of the BRE delimiter. If necessary, the search shall wrap around to the end of the buffer and continue up to and including the current line, so that the entire buffer is searched.</dd> 
+<dt> 7.</dt> 
+<dd>A &lt;plus-sign&gt; (<b>'+'</b>) or &lt;hyphen-minus&gt; character (<b>'-'</b>) followed by a decimal number shall address the current line plus or minus the number. A &lt;plus-sign&gt; or &lt;hyphen-minus&gt; character not followed by a decimal number shall address the current line plus or minus 1.</dd>
+</dl>
+<p>Addresses can be followed by zero or more address offsets, optionally &lt;blank&gt;-separated. Address offsets are constructed as follows:</p>
+<dl> 
+<dt> *</dt> 
+<dd>A &lt;plus-sign&gt; or &lt;hyphen-minus&gt; character followed by a decimal number shall add or subtract, respectively, the indicated number of lines to or from the address. A &lt;plus-sign&gt; or &lt;hyphen-minus&gt; character not followed by a decimal number shall add or subtract 1 to or from the address.</dd> 
+<dt> *</dt> 
+<dd>A decimal number shall add the indicated number of lines to the address.</dd>
+</dl>
+<p>It shall not be an error for an intermediate address value to be less than zero or greater than the last line in the edit buffer. It shall be an error for the final address value to be less than zero or greater than the last line in the edit buffer. It shall be an error if a search for a BRE fails to find a matching line.</p>
+<p>Commands accept zero, one, or two addresses. If more than the required number of addresses are provided to a command that requires zero addresses, it shall be an error. Otherwise, if more than the required number of addresses are provided to a command, the addresses specified first shall be evaluated and then discarded until the maximum number of valid addresses remain, for the specified command.</p>
+<p>Addresses shall be separated from each other by a &lt;comma&gt; (<b>','</b>) or &lt;semicolon&gt; character (<b>';'</b>). In the case of a &lt;semicolon&gt; separator, the current line (<b>'.'</b>) shall be set to the first address, and only then will the second address be calculated. This feature can be used to determine the starting line for forwards and backwards searches; see rules 5. and 6.</p>
+<p>Addresses can be omitted on either side of the &lt;comma&gt; or &lt;semicolon&gt; separator, in which case the resulting address pairs shall be as follows:</p>
+<table style="border-style: solid;"> <tr style="border-bottom-style: solid;"> <td style="text-align: center; border-right-style: solid;"><b>Specified</b></td> <td style="text-align: center;"><b>Resulting</b></td> </tr> <tr> <td style="border-right-style: solid;">,</td> <td>1 , $</td> </tr> <tr> <td style="border-right-style: solid;">, addr</td> <td>1 , addr</td> </tr> <tr> <td style="border-right-style: solid;">addr ,</td> <td>addr , addr</td> </tr> <tr> <td style="border-right-style: solid;">;</td> <td>. ; $</td> </tr> <tr> <td style="border-right-style: solid;">; addr</td> <td>. ; addr</td> </tr> <tr> <td style="border-right-style: solid;">addr ;</td> <td>addr ; addr</td> </tr>
+</table>
+<p>Any &lt;blank&gt; characters included between addresses, address separators, or address offsets shall be ignored.</p> <h3>Commands in ed</h3>
+<p>In the following list of <i>ed</i> commands, the default addresses are shown in parentheses. The number of addresses shown in the default shall be the number expected by the command. The parentheses are not part of the address; they show that the given addresses are the default.</p>
+<p>It is generally invalid for more than one command to appear on a line. However, any command (except <b>e</b>, <b>E</b>, <b>f</b>, <b>q</b>, <b>Q</b>, <b>r</b>, <b>w</b>, and <b>!</b>) can be suffixed by the letter <b>l</b>, <b>n</b>, or <b>p</b>; in which case, except for the <b>l</b>, <b>n</b>, and <b>p</b> commands, the command shall be executed and then the new current line shall be written as described below under the <b>l</b>, <b>n</b>, and <b>p</b> commands. When an <b>l</b>, <b>n</b>, or <b>p</b> suffix is used with an <b>l</b>, <b>n</b>, or <b>p</b> command, the command shall write to standard output as described below, but it is unspecified whether the suffix writes the current line again in the requested format or whether the suffix has no effect. For example, the <b>pl</b> command (base <b>p</b> command with an <b>l</b> suffix) shall either write just the current line or write it twice—once as specified for <b>p</b> and once as specified for <b>l</b>. Also, the <b>g</b>, <b>G</b>, <b>v</b>, and <b>V</b> commands shall take a command as a parameter.</p>
+<p>Each address component can be preceded by zero or more &lt;blank&gt; characters. The command letter can be preceded by zero or more &lt;blank&gt; characters. If a suffix letter (<b>l</b>, <b>n</b>, or <b>p</b>) is given, the application shall ensure that it immediately follows the command.</p>
+<p>The <b>e</b>, <b>E</b>, <b>f</b>, <b>r</b>, and <b>w</b> commands shall take an optional <i>file</i> parameter, separated from the command letter by one or more &lt;blank&gt; characters.</p>
+<p>If changes have been made in the buffer since the last <b>w</b> command that wrote the entire buffer, <i>ed</i> shall warn the user if an attempt is made to destroy the editor buffer via the <b>e</b> or <b>q</b> commands. The <i>ed</i> utility shall write the string:</p>
+ <pre>&quot;?\n&quot;</pre> <p>(followed by an explanatory message if <i>help mode</i> has been enabled via the <b>H</b> command) to standard output and shall continue in command mode with the current line number unchanged. If the <b>e</b> or <b>q</b> command is repeated with no intervening command, it shall take effect.</p>
+<p>If a terminal disconnect (see the Base Definitions volume of POSIX.1‐2017, <i>Chapter 11</i>, <i>General Terminal Interface</i>, Modem Disconnect and Closing a Device Terminal), is detected:</p>
+<dl> 
+<dt> *</dt> 
+<dd>If accompanied by a SIGHUP signal, the <i>ed</i> utility shall operate as described in the ASYNCHRONOUS EVENTS section for a SIGHUP signal.</dd> 
+<dt> *</dt> 
+<dd>If not accompanied by a SIGHUP signal, the <i>ed</i> utility shall act as if an end-of-file had been detected on standard input.</dd>
+</dl>
+<p>If an end-of-file is detected on standard input:</p>
+<dl> 
+<dt> *</dt> 
+<dd>If the <i>ed</i> utility is in input mode, <i>ed</i> shall terminate input mode and return to command mode. It is unspecified if any partially entered lines (that is, input text without a terminating &lt;newline&gt;) are discarded from the input text.</dd> 
+<dt> *</dt> 
+<dd>If the <i>ed</i> utility is in command mode, it shall act as if a <b>q</b> command had been entered.</dd>
+</dl>
+<p>If the closing delimiter of an RE or of a replacement string (for example, <b>'/'</b>) in a <b>g</b>, <b>G</b>, <b>s</b>, <b>v</b>, or <b>V</b> command would be the last character before a &lt;newline&gt;, that delimiter can be omitted, in which case the addressed line shall be written. For example, the following pairs of commands are equivalent:</p>
+ <pre>s/s1/s2   s/s1/s2/p
+g/s1      g/s1/p
+?s1       ?s1?</pre> <p>If an invalid command is entered, <i>ed</i> shall write the string:</p>
+ <pre>&quot;?\n&quot;</pre> <p>(followed by an explanatory message if <i>help mode</i> has been enabled via the <b>H</b> command) to standard output and shall continue in command mode with the current line number unchanged.</p> <h3>Append Command</h3>
+<dl> 
+<dt><i>Synopsis</i>:</dt> 
+
+</dl>  <pre>(.)a
+&lt;<i>text</i>&gt;
+.</pre> <p>The <b>a</b> command shall read the given text and append it after the addressed line; the current line number shall become the address of the last inserted line or, if there were none, the addressed line. Address 0 shall be valid for this command; it shall cause the appended text to be placed at the beginning of the buffer.</p> <h3>Change Command</h3>
+<dl> 
+<dt><i>Synopsis</i>:</dt> 
+
+</dl>  <pre>(.,.)c
+&lt;<i>text</i>&gt;
+.</pre> <p>The <b>c</b> command shall delete the addressed lines, then accept input text that replaces these lines; the current line shall be set to the address of the last line input; or, if there were none, at the line after the last line deleted; if the lines deleted were originally at the end of the buffer, the current line number shall be set to the address of the new last line; if no lines remain in the buffer, the current line number shall be set to zero. Address 0 shall be valid for this command; it shall be interpreted as if address 1 were specified.</p> <h3>Delete Command</h3>
+<dl> 
+<dt><i>Synopsis</i>:</dt> 
+
+</dl>  <pre>(.,.)d</pre> <p>The <b>d</b> command shall delete the addressed lines from the buffer. The address of the line after the last line deleted shall become the current line number; if the lines deleted were originally at the end of the buffer, the current line number shall be set to the address of the new last line; if no lines remain in the buffer, the current line number shall be set to zero.</p> <h3>Edit Command</h3>
+<dl> 
+<dt><i>Synopsis</i>:</dt> 
+
+</dl>  <pre>e <b>[</b><i>file</i><b>]</b></pre> <p>The <b>e</b> command shall delete the entire contents of the buffer and then read in the file named by the pathname <i>file</i>. The current line number shall be set to the address of the last line of the buffer. If no pathname is given, the currently remembered pathname, if any, shall be used (see the <b>f</b> command). The number of bytes read shall be written to standard output, unless the <b>-s</b> option was specified, in the following format:</p>
+ <pre>&quot;%d\n&quot;, &lt;<i>number of bytes read</i>&gt;</pre> <p>The name <i>file</i> shall be remembered for possible use as a default pathname in subsequent <b>e</b>, <b>E</b>, <b>r</b>, and <b>w</b> commands. If <i>file</i> is replaced by <b>'!'</b>, the rest of the line shall be taken to be a shell command line whose output is to be read. Such a shell command line shall not be remembered as the current <i>file</i>. All marks shall be discarded upon the completion of a successful <b>e</b> command. If the buffer has changed since the last time the entire buffer was written, the user shall be warned, as described previously.</p> <h3>Edit Without Checking Command</h3>
+<dl> 
+<dt><i>Synopsis</i>:</dt> 
+
+</dl>  <pre>E <b>[</b><i>file</i><b>]</b></pre> <p>The <b>E</b> command shall possess all properties and restrictions of the <b>e</b> command except that the editor shall not check to see whether any changes have been made to the buffer since the last <b>w</b> command.</p> <h3>Filename Command</h3>
+<dl> 
+<dt><i>Synopsis</i>:</dt> 
+
+</dl>  <pre>f <b>[</b><i>file</i><b>]</b></pre> <p>If <i>file</i> is given, the <b>f</b> command shall change the currently remembered pathname to <i>file</i>; whether the name is changed or not, it shall then write the (possibly new) currently remembered pathname to the standard output in the following format:</p>
+ <pre>&quot;%s\n&quot;, &lt;<i>pathname</i>&gt;</pre> <p>The current line number shall be unchanged.</p> <h3>Global Command</h3>
+<dl> 
+<dt><i>Synopsis</i>:</dt> 
+
+</dl>  <pre>(1,$)g/<i>RE</i>/<i>command list</i></pre> <p>In the <b>g</b> command, the first step shall be to mark every line for which the line excluding the terminating &lt;newline&gt; matches the given RE. Then, going sequentially from the beginning of the file to the end of the file, the given <i>command list</i> shall be executed for each marked line, with the current line number set to the address of that line. Any line modified by the <i>command list</i> shall be unmarked. When the <b>g</b> command completes, the current line number shall have the value assigned by the last command in the <i>command list</i>. If there were no matching lines, the current line number shall not be changed. A single command or the first of a list of commands shall appear on the same line as the global command. All lines of a multi-line list except the last line shall be ended with a &lt;backslash&gt; preceding the terminating &lt;newline&gt;; the <b>a</b>, <b>i</b>, and <b>c</b> commands and associated input are permitted. The <b>'.'</b> terminating input mode can be omitted if it would be the last line of the <i>command list</i>. An empty <i>command list</i> shall be equivalent to the <b>p</b> command. The use of the <b>g</b>, <b>G</b>, <b>v</b>, <b>V</b>, and <b>!</b> commands in the <i>command list</i> produces undefined results. Any character other than &lt;space&gt; or &lt;newline&gt; can be used instead of a &lt;slash&gt; to delimit the RE. Within the RE, the RE delimiter itself can be used as a literal character if it is preceded by a &lt;backslash&gt;.</p> <h3>Interactive Global Command</h3>
+<dl> 
+<dt><i>Synopsis</i>:</dt> 
+
+</dl>  <pre>(1,$)G/<i>RE</i>/</pre> <p>In the <b>G</b> command, the first step shall be to mark every line for which the line excluding the terminating &lt;newline&gt; matches the given RE. Then, for every such line, that line shall be written, the current line number shall be set to the address of that line, and any one command (other than one of the <b>a</b>, <b>c</b>, <b>i</b>, <b>g</b>, <b>G</b>, <b>v</b>, and <b>V</b> commands) shall be read and executed. A &lt;newline&gt; shall act as a null command (causing no action to be taken on the current line); an <b>'&amp;'</b> shall cause the re-execution of the most recent non-null command executed within the current invocation of <b>G</b>. Note that the commands input as part of the execution of the <b>G</b> command can address and affect any lines in the buffer. Any line modified by the command shall be unmarked. The final value of the current line number shall be the value set by the last command successfully executed. (Note that the last command successfully executed shall be the <b>G</b> command itself if a command fails or the null command is specified.) If there were no matching lines, the current line number shall not be changed. The <b>G</b> command can be terminated by a SIGINT signal. Any character other than &lt;space&gt; or &lt;newline&gt; can be used instead of a &lt;slash&gt; to delimit the RE and the replacement. Within the RE, the RE delimiter itself can be used as a literal character if it is preceded by a &lt;backslash&gt;.</p> <h3>Help Command</h3>
+<dl> 
+<dt><i>Synopsis</i>:</dt> 
+
+</dl>  <pre>h</pre> <p>The <b>h</b> command shall write a short message to standard output that explains the reason for the most recent <b>'?'</b> notification. The current line number shall be unchanged.</p> <h3>Help-Mode Command</h3>
+<dl> 
+<dt><i>Synopsis</i>:</dt> 
+
+</dl>  <pre>H</pre> <p>The <b>H</b> command shall cause <i>ed</i> to enter a mode in which help messages (see the <b>h</b> command) shall be written to standard output for all subsequent <b>'?'</b> notifications. The <b>H</b> command alternately shall turn this mode on and off; it is initially off. If the help-mode is being turned on, the <b>H</b> command also explains the previous <b>'?'</b> notification, if there was one. The current line number shall be unchanged.</p> <h3>Insert Command</h3>
+<dl> 
+<dt><i>Synopsis</i>:</dt> 
+
+</dl>  <pre>(.)i
+&lt;<i>text</i>&gt;
+.</pre> <p>The <b>i</b> command shall insert the given text before the addressed line; the current line is set to the last inserted line or, if there was none, to the addressed line. This command differs from the <b>a</b> command only in the placement of the input text. Address 0 shall be valid for this command; it shall be interpreted as if address 1 were specified.</p> <h3>Join Command</h3>
+<dl> 
+<dt><i>Synopsis</i>:</dt> 
+
+</dl>  <pre>(.,.+1)j</pre> <p>The <b>j</b> command shall join contiguous lines by removing the appropriate &lt;newline&gt; characters. If exactly one address is given, this command shall do nothing. If lines are joined, the current line number shall be set to the address of the joined line; otherwise, the current line number shall be unchanged.</p> <h3>Mark Command</h3>
+<dl> 
+<dt><i>Synopsis</i>:</dt> 
+
+</dl>  <pre>(.)k<i>x</i></pre> <p>The <b>k</b> command shall mark the addressed line with name <i>x</i>, which the application shall ensure is a lowercase letter from the portable character set. The address <b>&quot;'x&quot;</b> shall then refer to this line; the current line number shall be unchanged.</p> <h3>List Command</h3>
+<dl> 
+<dt><i>Synopsis</i>:</dt> 
+
+</dl>  <pre>(.,.)l</pre> <p>The <b>l</b> command shall write to standard output the addressed lines in a visually unambiguous form. The characters listed in the Base Definitions volume of POSIX.1‐2017, <i>Table 5-1</i>, <i>Escape Sequences and Associated Actions</i> (<b>'\\'</b>, <b>'\a'</b>, <b>'\b'</b>, <b>'\f'</b>, <b>'\r'</b>, <b>'\t'</b>, <b>'\v'</b>) shall be written as the corresponding escape sequence; the <b>'\n'</b> in that table is not applicable. Non-printable characters not in the table shall be written as one three-digit octal number (with a preceding &lt;backslash&gt; character) for each byte in the character (most significant byte first).</p>
+<p>Long lines shall be folded, with the point of folding indicated by &lt;newline&gt; preceded by a &lt;backslash&gt;; the length at which folding occurs is unspecified, but should be appropriate for the output device. The end of each line shall be marked with a <b>'$'</b>, and <b>'$'</b> characters within the text shall be written with a preceding &lt;backslash&gt;. An <b>l</b> command can be appended to any other command other than <b>e</b>, <b>E</b>, <b>f</b>, <b>q</b>, <b>Q</b>, <b>r</b>, <b>w</b>, or <b>!</b>. The current line number shall be set to the address of the last line written.</p> <h3>Move Command</h3>
+<dl> 
+<dt><i>Synopsis</i>:</dt> 
+
+</dl>  <pre>(.,.)m<i>address</i></pre> <p>The <b>m</b> command shall reposition the addressed lines after the line addressed by <i>address</i>. Address 0 shall be valid for <i>address</i> and cause the addressed lines to be moved to the beginning of the buffer. It shall be an error if address <i>address</i> falls within the range of moved lines. The current line number shall be set to the address of the last line moved.</p> <h3>Number Command</h3>
+<dl> 
+<dt><i>Synopsis</i>:</dt> 
+
+</dl>  <pre>(.,.)n</pre> <p>The <b>n</b> command shall write to standard output the addressed lines, preceding each line by its line number and a &lt;tab&gt;; the current line number shall be set to the address of the last line written. The <b>n</b> command can be appended to any command other than <b>e</b>, <b>E</b>, <b>f</b>, <b>q</b>, <b>Q</b>, <b>r</b>, <b>w</b>, or <b>!</b>.</p> <h3>Print Command</h3>
+<dl> 
+<dt><i>Synopsis</i>:</dt> 
+
+</dl>  <pre>(.,.)p</pre> <p>The <b>p</b> command shall write to standard output the addressed lines; the current line number shall be set to the address of the last line written. The <b>p</b> command can be appended to any command other than <b>e</b>, <b>E</b>, <b>f</b>, <b>q</b>, <b>Q</b>, <b>r</b>, <b>w</b>, or <b>!</b>.</p> <h3>Prompt Command</h3>
+<dl> 
+<dt><i>Synopsis</i>:</dt> 
+
+</dl>  <pre>P</pre> <p>The <b>P</b> command shall cause <i>ed</i> to prompt with an &lt;asterisk&gt; (<b>'*'</b>) (or <i>string</i>, if <b>-p</b> is specified) for all subsequent commands. The <b>P</b> command alternatively shall turn this mode on and off; it shall be initially on if the <b>-p</b> option is specified; otherwise, off. The current line number shall be unchanged.</p> <h3>Quit Command</h3>
+<dl> 
+<dt><i>Synopsis</i>:</dt> 
+
+</dl>  <pre>q</pre> <p>The <b>q</b> command shall cause <i>ed</i> to exit. If the buffer has changed since the last time the entire buffer was written, the user shall be warned, as described previously.</p> <h3>Quit Without Checking Command</h3>
+<dl> 
+<dt><i>Synopsis</i>:</dt> 
+
+</dl>  <pre>Q</pre> <p>The <b>Q</b> command shall cause <i>ed</i> to exit without checking whether changes have been made in the buffer since the last <b>w</b> command.</p> <h3>Read Command</h3>
+<dl> 
+<dt><i>Synopsis</i>:</dt> 
+
+</dl>  <pre>($)r<b> [</b><i>file</i><b>]</b></pre> <p>The <b>r</b> command shall read in the file named by the pathname <i>file</i> and append it after the addressed line. If no <i>file</i> argument is given, the currently remembered pathname, if any, shall be used (see the <b>e</b> and <b>f</b> commands). The currently remembered pathname shall not be changed unless there is no remembered pathname. Address 0 shall be valid for <b>r</b> and shall cause the file to be read at the beginning of the buffer. If the read is successful, and <b>-s</b> was not specified, the number of bytes read shall be written to standard output in the following format:</p>
+ <pre>&quot;%d\n&quot;, &lt;<i>number of bytes read</i>&gt;</pre> <p>The current line number shall be set to the address of the last line read in. If <i>file</i> is replaced by <b>'!'</b>, the rest of the line shall be taken to be a shell command line whose output is to be read. Such a shell command line shall not be remembered as the current pathname.</p> <h3>Substitute Command</h3>
+<dl> 
+<dt><i>Synopsis</i>:</dt> 
+
+</dl>  <pre>(.,.)s/<i>RE</i>/<i>replacement</i>/<i>flags</i></pre> <p>The <b>s</b> command shall search each addressed line for an occurrence of the specified RE and replace either the first or all (non-overlapped) matched strings with the <i>replacement</i>; see the following description of the <b>g</b> suffix. It is an error if the substitution fails on every addressed line. Any character other than &lt;space&gt; or &lt;newline&gt; can be used instead of a &lt;slash&gt; to delimit the RE and the replacement. Within the RE, the RE delimiter itself can be used as a literal character if it is preceded by a &lt;backslash&gt;. The current line shall be set to the address of the last line on which a substitution occurred.</p>
+<p>An &lt;ampersand&gt; (<b>'&amp;'</b>) appearing in the <i>replacement</i> shall be replaced by the string matching the RE on the current line. The special meaning of <b>'&amp;'</b> in this context can be suppressed by preceding it by &lt;backslash&gt;. As a more general feature, the characters <b>'\n'</b>, where <i>n</i> is a digit, shall be replaced by the text matched by the corresponding back-reference expression. If the corresponding back-reference expression does not match, then the characters <b>'\n'</b> shall be replaced by the empty string. When the character <b>'%'</b> is the only character in the <i>replacement</i>, the <i>replacement</i> used in the most recent substitute command shall be used as the <i>replacement</i> in the current substitute command; if there was no previous substitute command, the use of <b>'%'</b> in this manner shall be an error. The <b>'%'</b> shall lose its special meaning when it is in a replacement string of more than one character or is preceded by a &lt;backslash&gt;. For each &lt;backslash&gt; encountered in scanning <i>replacement</i> from beginning to end, the following character shall lose its special meaning (if any). It is unspecified what special meaning is given to any character other than &lt;backslash&gt;, <b>'&amp;'</b>, <b>'%'</b>, or digits.</p>
+<p>A line can be split by substituting a &lt;newline&gt; into it. The application shall ensure it escapes the &lt;newline&gt; in the <i>replacement</i> by preceding it by &lt;backslash&gt;. Such substitution cannot be done as part of a <b>g</b> or <b>v</b> <i>command list</i>. The current line number shall be set to the address of the last line on which a substitution is performed. If no substitution is performed, the current line number shall be unchanged. If a line is split, a substitution shall be considered to have been performed on each of the new lines for the purpose of determining the new current line number. A substitution shall be considered to have been performed even if the replacement string is identical to the string that it replaces.</p>
+<p>The application shall ensure that the value of <i>flags</i> is zero or more of:</p>
+<dl> 
+<dt><i>count</i></dt> 
+<dd>Substitute for the <i>count</i>th occurrence only of the RE found on each addressed line.</dd> 
+<dt><b>g</b></dt> 
+<dd>Globally substitute for all non-overlapping instances of the RE rather than just the first one. If both <b>g</b> and <i>count</i> are specified, the results are unspecified.</dd> 
+<dt><b>l</b></dt> 
+<dd>Write to standard output the final line in which a substitution was made. The line shall be written in the format specified for the <b>l</b> command.</dd> 
+<dt><b>n</b></dt> 
+<dd>Write to standard output the final line in which a substitution was made. The line shall be written in the format specified for the <b>n</b> command.</dd> 
+<dt><b>p</b></dt> 
+<dd>Write to standard output the final line in which a substitution was made. The line shall be written in the format specified for the <b>p</b> command.</dd>
+</dl> <h3>Copy Command</h3>
+<dl> 
+<dt><i>Synopsis</i>:</dt> 
+
+</dl>  <pre>(.,.)t<i>address</i></pre> <p>The <b>t</b> command shall be equivalent to the <b>m</b> command, except that a copy of the addressed lines shall be placed after address <i>address</i> (which can be 0); the current line number shall be set to the address of the last line added.</p> <h3>Undo Command</h3>
+<dl> 
+<dt><i>Synopsis</i>:</dt> 
+
+</dl>  <pre>u</pre> <p>The <b>u</b> command shall nullify the effect of the most recent command that modified anything in the buffer, namely the most recent <b>a</b>, <b>c</b>, <b>d</b>, <b>g</b>, <b>i</b>, <b>j</b>, <b>m</b>, <b>r</b>, <b>s</b>, <b>t</b>, <b>u</b>, <b>v</b>, <b>G</b>, or <b>V</b> command. All changes made to the buffer by a <b>g</b>, <b>G</b>, <b>v</b>, or <b>V</b> global command shall be undone as a single change; if no changes were made by the global command (such as with <b>g</b>/RE/<b>p</b>), the <b>u</b> command shall have no effect. The current line number shall be set to the value it had immediately before the command being undone started.</p> <h3>Global Non-Matched Command</h3>
+<dl> 
+<dt><i>Synopsis</i>:</dt> 
+
+</dl>  <pre>(1,$)v/<i>RE</i>/<i>command list</i></pre> <p>This command shall be equivalent to the global command <b>g</b> except that the lines that are marked during the first step shall be those for which the line excluding the terminating &lt;newline&gt; does not match the RE.</p> <h3>Interactive Global Not-Matched Command</h3>
+<dl> 
+<dt><i>Synopsis</i>:</dt> 
+
+</dl>  <pre>(1,$)V/<i>RE</i>/</pre> <p>This command shall be equivalent to the interactive global command <b>G</b> except that the lines that are marked during the first step shall be those for which the line excluding the terminating &lt;newline&gt; does not match the RE.</p> <h3>Write Command</h3>
+<dl> 
+<dt><i>Synopsis</i>:</dt> 
+
+</dl>  <pre>(1,$)w<b> [</b><i>file</i><b>]</b></pre> <p>The <b>w</b> command shall write the addressed lines into the file named by the pathname <i>file</i>. The command shall create the file, if it does not exist, or shall replace the contents of the existing file. The currently remembered pathname shall not be changed unless there is no remembered pathname. If no pathname is given, the currently remembered pathname, if any, shall be used (see the <b>e</b> and <b>f</b> commands); the current line number shall be unchanged. If the command is successful, the number of bytes written shall be written to standard output, unless the <b>-s</b> option was specified, in the following format:</p>
+ <pre>&quot;%d\n&quot;, &lt;<i>number of bytes written</i>&gt;</pre> <p>If <i>file</i> begins with <b>'!'</b>, the rest of the line shall be taken to be a shell command line whose standard input shall be the addressed lines. Such a shell command line shall not be remembered as the current pathname. This usage of the write command with <b>'!'</b> shall not be considered as a ``last <b>w</b> command that wrote the entire buffer'', as described previously; thus, this alone shall not prevent the warning to the user if an attempt is made to destroy the editor buffer via the <b>e</b> or <b>q</b> commands.</p> <h3>Line Number Command</h3>
+<dl> 
+<dt><i>Synopsis</i>:</dt> 
+
+</dl>  <pre>($)=</pre> <p>The line number of the addressed line shall be written to standard output in the following format:</p>
+ <pre>&quot;%d\n&quot;, &lt;<i>line number</i>&gt;</pre> <p>The current line number shall be unchanged by this command.</p> <h3>Shell Escape Command</h3>
+<dl> 
+<dt><i>Synopsis</i>:</dt> 
+
+</dl>  <pre>!<i>command</i></pre> <p>The remainder of the line after the <b>'!'</b> shall be sent to the command interpreter to be interpreted as a shell command line. Within the text of that shell command line, the unescaped character <b>'%'</b> shall be replaced with the remembered pathname; if a <b>'!'</b> appears as the first character of the command, it shall be replaced with the text of the previous shell command executed via <b>'!'</b>. Thus, <b>&quot;!!&quot;</b> shall repeat the previous !<i>command</i>. If any replacements of <b>'%'</b> or <b>'!'</b> are performed, the modified line shall be written to the standard output before <i>command</i> is executed. The <b>!</b> command shall write:</p>
+ <pre>&quot;!\n&quot;</pre> <p>to standard output upon completion, unless the <b>-s</b> option is specified. The current line number shall be unchanged.</p> <h3>Null Command</h3>
+<dl> 
+<dt><i>Synopsis</i>:</dt> 
+
+</dl>  <pre>(.+1)</pre> <p>An address alone on a line shall cause the addressed line to be written. A &lt;newline&gt; alone shall be equivalent to <b>&quot;+1p&quot;</b>. The current line number shall be set to the address of the written line.</p> <h2>EXIT STATUS</h2>
+<p>The following exit values shall be returned:</p>
+<dl> 
+<dt> 0</dt> 
+<dd>Successful completion without any file or command errors.</dd> 
+<dt>&gt;0</dt> 
+<dd>An error occurred.</dd>
+</dl> <h2>CONSEQUENCES OF ERRORS</h2>
+<p>When an error in the input script is encountered, or when an error is detected that is a consequence of the data (not) present in the file or due to an external condition such as a read or write error:</p>
+<dl> 
+<dt> *</dt> 
+<dd>If the standard input is a terminal device file, all input shall be flushed, and a new command read.</dd> 
+<dt> *</dt> 
+<dd>If the standard input is a regular file, <i>ed</i> shall terminate with a non-zero exit status.</dd>
+</dl>
+<p><i>The following sections are informative.</i></p> <h2>APPLICATION USAGE</h2>
+<p>Because of the extremely terse nature of the default error messages, the prudent script writer begins the <i>ed</i> input commands with an <b>H</b> command, so that if any errors do occur at least some clue as to the cause is made available.</p>
+<p>In earlier versions of this standard, an obsolescent <b>-</b> option was described. This is no longer specified. Applications should use the <b>-s</b> option. Using <b>-</b> as a <i>file</i> operand now produces unspecified results. This allows implementations to continue to support the former required behavior.</p> <h2>EXAMPLES</h2>
+<p>None.</p> <h2>RATIONALE</h2>
+<p>The initial description of this utility was adapted from the SVID. It contains some features not found in Version 7 or BSD-derived systems. Some of the differences between the POSIX and BSD <i>ed</i> utilities include, but need not be limited to:</p>
+<dl> 
+<dt> *</dt> 
+<dd>The BSD <b>-</b> option does not suppress the <b>'!'</b> prompt after a <b>!</b> command.</dd> 
+<dt> *</dt> 
+<dd>BSD does not support the special meanings of the <b>'%'</b> and <b>'!'</b> characters within a <b>!</b> command.</dd> 
+<dt> *</dt> 
+<dd>BSD does not support the <i>addresses</i> <b>';'</b> and <b>','</b>.</dd> 
+<dt> *</dt> 
+<dd>BSD allows the command/suffix pairs <b>pp</b>, <b>ll</b>, and so on, which are unspecified in this volume of POSIX.1‐2017.</dd> 
+<dt> *</dt> 
+<dd>BSD does not support the <b>'!'</b> character part of the <b>e</b>, <b>r</b>, or <b>w</b> commands.</dd> 
+<dt> *</dt> 
+<dd>A failed <b>g</b> command in BSD sets the line number to the last line searched if there are no matches.</dd> 
+<dt> *</dt> 
+<dd>BSD does not default the <i>command list</i> to the <b>p</b> command.</dd> 
+<dt> *</dt> 
+<dd>BSD does not support the <b>G</b>, <b>h</b>, <b>H</b>, <b>n</b>, or <b>V</b> commands.</dd> 
+<dt> *</dt> 
+<dd>On BSD, if there is no inserted text, the insert command changes the current line to the referenced line -1; that is, the line before the specified line.</dd> 
+<dt> *</dt> 
+<dd>On BSD, the <i>join</i> command with only a single address changes the current line to that address.</dd> 
+<dt> *</dt> 
+<dd>BSD does not support the <b>P</b> command; moreover, in BSD it is synonymous with the <b>p</b> command.</dd> 
+<dt> *</dt> 
+<dd>BSD does not support the <i>undo</i> of the commands <b>j</b>, <b>m</b>, <b>r</b>, <b>s</b>, or <b>t</b>.</dd> 
+<dt> *</dt> 
+<dd>The Version 7 <i>ed</i> command <b>W</b>, and the BSD <i>ed</i> commands <b>W</b>, <b>wq</b>, and <b>z</b> are not present in this volume of POSIX.1‐2017.</dd>
+</dl>
+<p>The <b>-s</b> option was added to allow the functionality of the removed <b>-</b> option in a manner compatible with the Utility Syntax Guidelines.</p>
+<p>In early proposals there was a limit, {ED_FILE_MAX}, that described the historical limitations of some <i>ed</i> utilities in their handling of large files; some of these have had problems with files larger than 100000 bytes. It was this limitation that prompted much of the desire to include a <i>split</i> command in this volume of POSIX.1‐2017. Since this limit was removed, this volume of POSIX.1‐2017 requires that implementations document the file size limits imposed by <i>ed</i> in the conformance document. The limit {ED_LINE_MAX} was also removed; therefore, the global limit {LINE_MAX} is used for input and output lines.</p>
+<p>The manner in which the <b>l</b> command writes non-printable characters was changed to avoid the historical backspace-overstrike method. On video display terminals, the overstrike is ambiguous because most terminals simply replace overstruck characters, making the <b>l</b> format not useful for its intended purpose of unambiguously understanding the content of the line. The historical &lt;backslash&gt;-escapes were also ambiguous. (The string <b>&quot;a\0011&quot;</b> could represent a line containing those six characters or a line containing the three characters <b>'a'</b>, a byte with a binary value of 1, and a 1.) In the format required here, a &lt;backslash&gt; appearing in the line is written as <b>&quot;\\&quot;</b> so that the output is truly unambiguous. The method of marking the ends of lines was adopted from the <i>ex</i> editor and is required for any line ending in &lt;space&gt; characters; the <b>'$'</b> is placed on all lines so that a real <b>'$'</b> at the end of a line cannot be misinterpreted.</p>
+<p>Earlier versions of this standard allowed for implementations with bytes other than eight bits, but this has been modified in this version.</p>
+<p>The description of how a NUL is written was removed. The NUL character cannot be in text files, and this volume of POSIX.1‐2017 should not dictate behavior in the case of undefined, erroneous input.</p>
+<p>Unlike some of the other editing utilities, the filenames accepted by the <b>E</b>, <b>e</b>, <b>R</b>, and <b>r</b> commands are not patterns.</p>
+<p>Early proposals stated that the <b>-p</b> option worked only when standard input was associated with a terminal device. This has been changed to conform to historical implementations, thereby allowing applications to interpose themselves between a user and the <i>ed</i> utility.</p>
+<p>The form of the substitute command that uses the <b>n</b> suffix was limited in some historical documentation (where this was described incorrectly as ``backreferencing''). This limit has been omitted because there is no reason why an editor processing lines of {LINE_MAX} length should have this restriction. The command <b>s/x/X/2047</b> should be able to substitute the 2047th occurrence of <b>'x'</b> on a line.</p>
+<p>The use of printing commands with printing suffixes (such as <b>pn</b>, <b>lp</b>, and so on) was made unspecified because BSD-based systems allow this, whereas System V does not.</p>
+<p>Some BSD-based systems exit immediately upon receipt of end-of-file if all of the lines in the file have been deleted. Since this volume of POSIX.1‐2017 refers to the <b>q</b> command in this instance, such behavior is not allowed.</p>
+<p>Some historical implementations returned exit status zero even if command errors had occurred; this is not allowed by this volume of POSIX.1‐2017.</p>
+<p>Some historical implementations contained a bug that allowed a single &lt;period&gt; to be entered in input mode as &lt;backslash&gt; &lt;period&gt; &lt;newline&gt;. This is not allowed by <i>ed</i> because there is no description of escaping any of the characters in input mode; &lt;backslash&gt; characters are entered into the buffer exactly as typed. The typical method of entering a single &lt;period&gt; has been to precede it with another character and then use the substitute command to delete that character.</p>
+<p>It is difficult under some modes of some versions of historical operating system terminal drivers to distinguish between an end-of-file condition and terminal disconnect. POSIX.1‐2008 does not require implementations to distinguish between the two situations, which permits historical implementations of the <i>ed</i> utility on historical platforms to conform. Implementations are encouraged to distinguish between the two, if possible, and take appropriate action on terminal disconnect.</p>
+<p>Historically, <i>ed</i> accepted a zero address for the <b>a</b> and <b>r</b> commands in order to insert text at the start of the edit buffer. When the buffer was empty the command <b>.=</b> returned zero. POSIX.1‐2008 requires conformance to historical practice.</p>
+<p>For consistency with the <b>a</b> and <b>r</b> commands and better user functionality, the <b>i</b> and <b>c</b> commands must also accept an address of 0, in which case 0<i>i</i> is treated as 1<i>i</i> and likewise for the <b>c</b> command.</p>
+<p>All of the following are valid addresses:</p>
+<dl> 
+<dt>+++</dt> 
+<dd>Three lines after the current line.</dd> 
+<dt>/<i>pattern</i>/-</dt> 
+<dd>One line before the next occurrence of pattern.</dd> 
+<dt>-2</dt> 
+<dd>Two lines before the current line.</dd> 
+<dt>3 ---- 2</dt> 
+<dd>Line one (note the intermediate negative address).</dd> 
+<dt>1 2 3</dt> 
+<dd>Line six.</dd>
+</dl>
+<p>Any number of addresses can be provided to commands taking addresses; for example, <b>&quot;1,2,3,4,5p&quot;</b> prints lines 4 and 5, because two is the greatest valid number of addresses accepted by the <b>print</b> command. This, in combination with the &lt;semicolon&gt; delimiter, permits users to create commands based on ordered patterns in the file. For example, the command <b>&quot;3;/foo/;+2p&quot;</b> will display the first line after line 3 that contains the pattern <i>foo</i>, plus the next two lines. Note that the address <b>&quot;3;&quot;</b> must still be evaluated before being discarded, because the search origin for the <b>&quot;/foo/&quot;</b> command depends on this.</p>
+<p>Historically, <i>ed</i> disallowed address chains, as discussed above, consisting solely of &lt;comma&gt; or &lt;semicolon&gt; separators; for example, <b>&quot;,,,&quot;</b> or <b>&quot;;;;&quot;</b> were considered an error. For consistency of address specification, this restriction is removed. The following table lists some of the address forms now possible:</p>
+<table style="border-style: solid;"> <tr style="border-bottom-style: solid;"> <td style="text-align: center; border-right-style: solid;"><b>Address</b></td> <td style="text-align: center; border-right-style: solid;"><b>Addr1</b></td> <td style="text-align: center; border-right-style: solid;"><b>Addr2</b></td> <td style="text-align: center; border-right-style: solid;"><b>Status</b></td> <td style="text-align: center;"><b>Comment</b></td> </tr> <tr> <td style="border-right-style: solid;">7,</td> <td style="text-align: right; border-right-style: solid;">7</td> <td style="text-align: right; border-right-style: solid;">7</td> <td style="border-right-style: solid;">Historical</td> </tr> <tr> <td style="border-right-style: solid;">7,5,</td> <td style="text-align: right; border-right-style: solid;">5</td> <td style="text-align: right; border-right-style: solid;">5</td> <td style="border-right-style: solid;">Historical</td> </tr> <tr> <td style="border-right-style: solid;">7,5,9</td> <td style="text-align: right; border-right-style: solid;">5</td> <td style="text-align: right; border-right-style: solid;">9</td> <td style="border-right-style: solid;">Historical</td> </tr> <tr> <td style="border-right-style: solid;">7,9</td> <td style="text-align: right; border-right-style: solid;">7</td> <td style="text-align: right; border-right-style: solid;">9</td> <td style="border-right-style: solid;">Historical</td> </tr> <tr> <td style="border-right-style: solid;">7,+</td> <td style="text-align: right; border-right-style: solid;">7</td> <td style="text-align: right; border-right-style: solid;">8</td> <td style="border-right-style: solid;">Historical</td> </tr> <tr> <td style="border-right-style: solid;">,</td> <td style="text-align: right; border-right-style: solid;">1</td> <td style="text-align: right; border-right-style: solid;">$</td> <td style="border-right-style: solid;">Historical</td> </tr> <tr> <td style="border-right-style: solid;">,7</td> <td style="text-align: right; border-right-style: solid;">1</td> <td style="text-align: right; border-right-style: solid;">7</td> <td style="border-right-style: solid;">Extension</td> </tr> <tr> <td style="border-right-style: solid;">,,</td> <td style="text-align: right; border-right-style: solid;">$</td> <td style="text-align: right; border-right-style: solid;">$</td> <td style="border-right-style: solid;">Extension</td> </tr> <tr> <td style="border-right-style: solid;">,;</td> <td style="text-align: right; border-right-style: solid;">$</td> <td style="text-align: right; border-right-style: solid;">$</td> <td style="border-right-style: solid;">Extension</td> </tr> <tr> <td style="border-right-style: solid;">7;</td> <td style="text-align: right; border-right-style: solid;">7</td> <td style="text-align: right; border-right-style: solid;">7</td> <td style="border-right-style: solid;">Historical</td> </tr> <tr> <td style="border-right-style: solid;">7;5;</td> <td style="text-align: right; border-right-style: solid;">5</td> <td style="text-align: right; border-right-style: solid;">5</td> <td style="border-right-style: solid;">Historical</td> </tr> <tr> <td style="border-right-style: solid;">7;5;9</td> <td style="text-align: right; border-right-style: solid;">5</td> <td style="text-align: right; border-right-style: solid;">9</td> <td style="border-right-style: solid;">Historical</td> </tr> <tr> <td style="border-right-style: solid;">7;5,9</td> <td style="text-align: right; border-right-style: solid;">5</td> <td style="text-align: right; border-right-style: solid;">9</td> <td style="border-right-style: solid;">Historical</td> </tr> <tr> <td style="border-right-style: solid;">7;$;4</td> <td style="text-align: right; border-right-style: solid;">$</td> <td style="text-align: right; border-right-style: solid;">4</td> <td style="border-right-style: solid;">Historical</td> <td>Valid, but erroneous.</td> </tr> <tr> <td style="border-right-style: solid;">7;9</td> <td style="text-align: right; border-right-style: solid;">7</td> <td style="text-align: right; border-right-style: solid;">9</td> <td style="border-right-style: solid;">Historical</td> </tr> <tr> <td style="border-right-style: solid;">7;+</td> <td style="text-align: right; border-right-style: solid;">7</td> <td style="text-align: right; border-right-style: solid;">8</td> <td style="border-right-style: solid;">Historical</td> </tr> <tr> <td style="border-right-style: solid;">;</td> <td style="text-align: right; border-right-style: solid;">.</td> <td style="text-align: right; border-right-style: solid;">$</td> <td style="border-right-style: solid;">Historical</td> </tr> <tr> <td style="border-right-style: solid;">;7</td> <td style="text-align: right; border-right-style: solid;">.</td> <td style="text-align: right; border-right-style: solid;">7</td> <td style="border-right-style: solid;">Extension</td> </tr> <tr> <td style="border-right-style: solid;">;;</td> <td style="text-align: right; border-right-style: solid;">$</td> <td style="text-align: right; border-right-style: solid;">$</td> <td style="border-right-style: solid;">Extension</td> </tr> <tr> <td style="border-right-style: solid;">;,</td> <td style="text-align: right; border-right-style: solid;">$</td> <td style="text-align: right; border-right-style: solid;">$</td> <td style="border-right-style: solid;">Extension</td> </tr>
+</table>
+<p>Historically, <i>ed</i> accepted the <b>'^'</b> character as an address, in which case it was identical to the &lt;hyphen-minus&gt; character. POSIX.1‐2008 does not require or prohibit this behavior.</p> <h2>FUTURE DIRECTIONS</h2>
+<p>None.</p> <h2>SEE ALSO</h2>
+<p><i>Section 1.4</i>, <i>Utility Description Defaults</i>, <i><i>ex</i></i>, <i><i>sed</i></i>, <i><i>sh</i></i>, <i><i>vi</i></i></p>
+<p>The Base Definitions volume of POSIX.1‐2017, <i>Table 5-1</i>, <i>Escape Sequences and Associated Actions</i>, <i>Chapter 8</i>, <i>Environment Variables</i>, <i>Section 9.3</i>, <i>Basic Regular Expressions</i>, <i>Chapter 11</i>, <i>General Terminal Interface</i>, <i>Section 12.2</i>, <i>Utility Syntax Guidelines</i></p> <h2>COPYRIGHT</h2>
+<p>Portions of this text are reprinted and reproduced in electronic form from IEEE Std 1003.1-2017, Standard for Information Technology -- Portable Operating System Interface (POSIX), The Open Group Base Specifications Issue 7, 2018 Edition, Copyright (C) 2018 by the Institute of Electrical and Electronics Engineers, Inc and The Open Group. In the event of any discrepancy between this version and the original IEEE and The Open Group Standard, the original IEEE and The Open Group Standard is the referee document. The original Standard can be obtained online at http://www.opengroup.org/unix/online.html .</p>
+<p>Any typographical or formatting errors that appear in this page are most likely to have been introduced during the conversion of the source files to man page format. To report such errors, see https://www.kernel.org/doc/man-pages/reporting_bugs.html .</p>

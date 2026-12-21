@@ -8,39 +8,28 @@ url: "/docs/linux/man/3-killpg/"
 description: "killpg – send signal to a process group"
 ---
 
-<p> killpg &#8211; send signal to a process group </p>
-<h2>SYNOPSIS</h2>
-<p> <code>#include &lt;signal.h&gt;</code> </p>
-<p> <code>int killpg(int </code><i>pgrp</i><code>, int </code><i>sig</i><code>);</code> </p>
-<p> Feature Test Macro Requirements for glibc (see <code><a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a></code>(7)):</p>
-<dl>
-<dt><code>killpg</code>():</dt>
-<dd> _XOPEN_SOURCE&nbsp;&gt;=&nbsp;500<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;||&nbsp;/*&nbsp;Since glibc 2.19:&nbsp;*/&nbsp;_DEFAULT_SOURCE<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;||&nbsp;/*&nbsp;Glibc versions&nbsp;&lt;=&nbsp;2.19:&nbsp;*/&nbsp;_BSD_SOURCE</dd></dl>
-<h2>DESCRIPTION</h2>
-<p> <code>killpg</code>() sends the signal <i>sig</i> to the process group <i>pgrp</i>. See <code><a href="/docs/linux/man/7-signal/">signal</a></code>(7) for a list of signals. </p>
-<p> If <i>pgrp</i> is 0, <code>killpg</code>() sends the signal to the calling process&#8217;s process group. (POSIX says: if <i>pgrp</i> is less than or equal to 1, the behavior is undefined.) </p>
-<p> For the permissions required to send a signal to another process, see <code><a href="/docs/linux/man/2-kill/">kill</a></code>(2).</p>
-<h2>RETURN VALUE</h2>
-<p> On success, zero is returned. On error, -1 is returned, and <i>errno</i> is set appropriately.</p>
-<h2>ERRORS</h2>
-<dl>
-<dt><code>EINVAL</code></dt>
-<dd> <i>sig</i> is not a valid signal number.</dd>
-<dt><code>EPERM</code></dt>
-<dd> The process does not have permission to send the signal to any of the target processes. For the required permissions, see <code><a href="/docs/linux/man/2-kill/">kill</a></code>(2).</dd>
-<dt><code>ESRCH</code></dt>
-<dd> No process can be found in the process group specified by <i>pgrp</i>.</dd>
-<dt><code>ESRCH</code></dt>
-<dd> The process group was given as 0 but the sending process does not have a process group.</dd></dl>
-<h2>CONFORMING TO</h2>
-<p> POSIX.1-2001, POSIX.1-2008, SVr4, 4.4BSD (<code>killpg</code>() first appeared in 4BSD).</p>
-<h2>NOTES</h2>
-<p> There are various differences between the permission checking in BSD-type systems and System V-type systems. See the POSIX rationale for <code>kill</code>(3p). A difference not mentioned by POSIX concerns the return value <code>EPERM</code>: BSD documents that no signal is sent and <code>EPERM</code> returned when the permission check failed for at least one target process, while POSIX documents <code>EPERM</code> only when the permission check failed for all target processes.</p>
-<h3>C library/kernel differences</h3>
-<p> On Linux, <code>killpg</code>() is implemented as a library function that makes the call <i>kill(-pgrp, sig)</i>.</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/2-getpgrp/">getpgrp</a></code>(2), <code><a href="/docs/linux/man/2-kill/">kill</a></code>(2), <code><a href="/docs/linux/man/2-signal/">signal</a></code>(2), <code><a href="/docs/linux/man/7-capabilities/">capabilities</a></code>(7), <code><a href="/docs/linux/man/7-credentials/">credentials</a></code>(7)</p>
-<h2>COLOPHON</h2>
-<p> This page is part of release 5.10 of the Linux <i>man-pages</i> project. A description of the project, information about reporting bugs, and the latest version of this page, can be found at <a rel="nofollow" href="https://www.kernel.org/doc/man-pages/.">https://www.kernel.org/doc/man-pages/.</a> </p>
+<p>killpg – send signal to a process group</p> <h2>LIBRARY</h2>
+<p>Standard C library (<i>libc</i>, <i>-lc</i>)</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;signal.h&gt;
+int killpg(int pgrp, int sig);</code></pre><p>Feature Test Macro Requirements for glibc (see <a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a>(7)):</p><p>killpg():</p><pre><code>    _XOPEN_SOURCE &gt;= 500
+        || /* Since glibc 2.19: */ _DEFAULT_SOURCE
+        || /* glibc &lt;= 2.19: */ _BSD_SOURCE</code></pre><h2>DESCRIPTION</h2>
+<p><b>killpg</b>() sends the signal <i>sig</i> to the process group <i>pgrp</i>. See <b><a href="/docs/linux/man/7-signal/">signal</a></b>(7) for a list of signals.</p>
+<p>If <i>pgrp</i> is 0, <b>killpg</b>() sends the signal to the calling process's process group. (POSIX says: if <i>pgrp</i> is less than or equal to 1, the behavior is undefined.)</p>
+<p>For the permissions required to send a signal to another process, see <b><a href="/docs/linux/man/2-kill/">kill</a></b>(2).</p> <h2>RETURN VALUE</h2>
+<p>On success, zero is returned. On error, -1 is returned, and <i>errno</i> is set to indicate the error.</p> <h2>ERRORS</h2>
+<dl> 
+<dt><b>EINVAL</b></dt> 
+<dd><i>sig</i> is not a valid signal number.</dd> 
+<dt><b>EPERM</b></dt> 
+<dd>The process does not have permission to send the signal to any of the target processes. For the required permissions, see <b><a href="/docs/linux/man/2-kill/">kill</a></b>(2).</dd> 
+<dt><b>ESRCH</b></dt> 
+<dd>No process can be found in the process group specified by <i>pgrp</i>.</dd> 
+<dt><b>ESRCH</b></dt> 
+<dd>The process group was given as 0 but the sending process does not have a process group.</dd>
+</dl> <h2>VERSIONS</h2>
+<p>There are various differences between the permission checking in BSD-type systems and System V-type systems. See the POSIX rationale for <b>kill</b>(3p). A difference not mentioned by POSIX concerns the return value <b>EPERM</b>: BSD documents that no signal is sent and <b>EPERM</b> returned when the permission check failed for at least one target process, while POSIX documents <b>EPERM</b> only when the permission check failed for all target processes.</p> <h3>C library/kernel differences</h3>
+<p>On Linux, <b>killpg</b>() is implemented as a library function that makes the call <i>kill(-pgrp, sig)</i>.</p> <h2>STANDARDS</h2>
+<p>POSIX.1-2008.</p> <h2>HISTORY</h2>
+<p>POSIX.1-2001, SVr4, 4.4BSD (first appeared in 4BSD).</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/2-getpgrp/">getpgrp</a></b>(2), <b><a href="/docs/linux/man/2-kill/">kill</a></b>(2), <b><a href="/docs/linux/man/2-signal/">signal</a></b>(2), <b><a href="/docs/linux/man/7-capabilities/">capabilities</a></b>(7), <b><a href="/docs/linux/man/7-credentials/">credentials</a></b>(7)</p>

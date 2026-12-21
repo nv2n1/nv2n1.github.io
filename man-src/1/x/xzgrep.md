@@ -5,24 +5,57 @@ name: "xzgrep"
 section: "1"
 letter: "x"
 url: "/docs/linux/man/1-xzgrep/"
-description: "xzgrep – search compressed files for a regular expression"
+description: "xzgrep – search possibly-compressed files for patterns"
 ---
 
-<p> xzgrep &#8211; search compressed files for a regular expression </p>
-<h2>SYNOPSIS</h2>
-<p> <code>xzgrep</code> [<i>grep_options</i>] [<code>-e</code>] <i>pattern</i> <i>file</i>&#8230;<br/>
- <code>xzegrep</code> &#8230;<br/>
- <code>xzfgrep</code> &#8230;<br/>
- <code>lzgrep</code> &#8230;<br/>
- <code>lzegrep</code> &#8230;<br/>
- <code>lzfgrep</code> &#8230;</p>
-<h2>DESCRIPTION</h2>
-<p> <code>xzgrep</code> invokes <code><a href="/docs/linux/man/1-grep/">grep</a></code>(1) on <i>files</i> which may be either uncompressed or compressed with <code><a href="/docs/linux/man/1-xz/">xz</a></code>(1), <code><a href="/docs/linux/man/1-lzma/">lzma</a></code>(1), <code><a href="/docs/linux/man/1-gzip/">gzip</a></code>(1), <code><a href="/docs/linux/man/1-bzip2/">bzip2</a></code>(1), <code><a href="/docs/linux/man/1-lzop/">lzop</a></code>(1), or <code><a href="/docs/linux/man/1-zstd/">zstd</a></code>(1). All options specified are passed directly to <code><a href="/docs/linux/man/1-grep/">grep</a></code>(1). </p>
-<p> If no <i>file</i> is specified, then standard input is decompressed if necessary and fed to <code><a href="/docs/linux/man/1-grep/">grep</a></code>(1). When reading from standard input, <code><a href="/docs/linux/man/1-gzip/">gzip</a></code>(1), <code><a href="/docs/linux/man/1-bzip2/">bzip2</a></code>(1), <code><a href="/docs/linux/man/1-lzop/">lzop</a></code>(1), and <code><a href="/docs/linux/man/1-zstd/">zstd</a></code>(1) compressed files are not supported. </p>
-<p> If <code>xzgrep</code> is invoked as <code>xzegrep</code> or <code>xzfgrep</code> then <code><a href="/docs/linux/man/1-egrep/">egrep</a></code>(1) or <code><a href="/docs/linux/man/1-fgrep/">fgrep</a></code>(1) is used instead of <code><a href="/docs/linux/man/1-grep/">grep</a></code>(1). The same applies to names <code>lzgrep</code>, <code>lzegrep</code>, and <code>lzfgrep</code>, which are provided for backward compatibility with LZMA Utils. </p>
-<h2>ENVIRONMENT</h2>
-<dl>
-<dt><code>GREP</code></dt>
-<dd> If the <code>GREP</code> environment variable is set, <code>xzgrep</code> uses it instead of <code><a href="/docs/linux/man/1-grep/">grep</a></code>(1), <code><a href="/docs/linux/man/1-egrep/">egrep</a></code>(1), or <code><a href="/docs/linux/man/1-fgrep/">fgrep</a></code>(1).</dd></dl>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-grep/">grep</a></code>(1), <code><a href="/docs/linux/man/1-xz/">xz</a></code>(1), <code><a href="/docs/linux/man/1-gzip/">gzip</a></code>(1), <code><a href="/docs/linux/man/1-bzip2/">bzip2</a></code>(1), <code><a href="/docs/linux/man/1-lzop/">lzop</a></code>(1), <code><a href="/docs/linux/man/1-zstd/">zstd</a></code>(1), <code><a href="/docs/linux/man/1-zgrep/">zgrep</a></code>(1) </p>
+<p>xzgrep – search possibly-compressed files for patterns</p> <h2>SYNOPSIS</h2>
+<pre><code>xzgrep [option...] [pattern_list]
+    [file...]
+  
+  xzegrep ...
+  
+  xzfgrep ...
+  
+  lzgrep ... (DEPRECATED)
+  
+  lzegrep ... (DEPRECATED)
+  
+  lzfgrep ... (DEPRECATED)</code></pre><h2>DESCRIPTION</h2>
+<p><b>xzgrep</b> invokes <b><a href="/docs/linux/man/1-grep/">grep</a></b>(1) on uncompressed contents of files. The formats of the <i>files</i> are determined from the filename suffixes. Any <i>file</i> with a suffix supported by <b><a href="/docs/linux/man/1-xz/">xz</a></b>(1), <b><a href="/docs/linux/man/1-gzip/">gzip</a></b>(1), <b><a href="/docs/linux/man/1-bzip2/">bzip2</a></b>(1), <b><a href="/docs/linux/man/1-lzop/">lzop</a></b>(1), <b><a href="/docs/linux/man/1-zstd/">zstd</a></b>(1), or <b><a href="/docs/linux/man/1-lz4/">lz4</a></b>(1) will be decompressed; all other files are assumed to be uncompressed.</p>
+<p>If no <i>files</i> are specified or <i>file</i> is <b>-</b> then standard input is read. When reading from standard input, only files supported by <b><a href="/docs/linux/man/1-xz/">xz</a></b>(1) are decompressed. Other files are assumed to be in uncompressed form already.</p>
+<p>Most <i>options</i> of <b><a href="/docs/linux/man/1-grep/">grep</a></b>(1) are supported. However, the following options are not supported:</p>
+<dl> 
+ 
+<dd><b>-r</b>, <b>--recursive</b></dd> 
+ 
+<dd><b>-R</b>, <b>--dereference-recursive</b></dd> 
+ 
+<dd><b>-d</b>, <b>--directories=</b><i>action</i></dd> 
+ 
+<dd><b>-Z</b>, <b>--null</b></dd> 
+ 
+<dd><b>-z</b>, <b>--null-data</b></dd> 
+ 
+<dd><b>--include=</b><i>glob</i></dd> 
+ 
+<dd><b>--exclude=</b><i>glob</i></dd> 
+ 
+<dd><b>--exclude-from=</b><i>file</i></dd> 
+ 
+<dd><b>--exclude-dir=</b><i>glob</i></dd>
+</dl>
+<p><b>xzegrep</b> is an alias for <b>xzgrep -E</b>. <b>xzfgrep</b> is an alias for <b>xzgrep -F</b>.</p>
+<p>The commands <b>lzgrep</b>, <b>lzegrep</b>, and <b>lzfgrep</b> are provided for backward compatibility with LZMA Utils. They are deprecated and will be removed in a future version.</p> <h2>EXIT STATUS</h2>
+<dl> 
+<dt>0</dt> 
+<dd>At least one match was found from at least one of the input files. No errors occurred.</dd> 
+<dt>1</dt> 
+<dd>No matches were found from any of the input files. No errors occurred.</dd> 
+<dt>&gt;1</dt> 
+<dd>One or more errors occurred. It is unknown if matches were found.</dd>
+</dl> <h2>ENVIRONMENT</h2>
+<dl> 
+<dt><b>GREP</b></dt> 
+<dd>If <b>GREP</b> is set to a non-empty value, it is used instead of <b>grep</b>, <b>grep -E</b>, or <b>grep -F</b>.</dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-grep/">grep</a></b>(1), <b><a href="/docs/linux/man/1-xz/">xz</a></b>(1), <b><a href="/docs/linux/man/1-gzip/">gzip</a></b>(1), <b><a href="/docs/linux/man/1-bzip2/">bzip2</a></b>(1), <b><a href="/docs/linux/man/1-lzop/">lzop</a></b>(1), <b><a href="/docs/linux/man/1-zstd/">zstd</a></b>(1), <b><a href="/docs/linux/man/1-lz4/">lz4</a></b>(1), <b><a href="/docs/linux/man/1-zgrep/">zgrep</a></b>(1)</p>

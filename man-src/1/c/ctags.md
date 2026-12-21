@@ -715,7 +715,7 @@ int variable;
 <p>See ctags-incompatibilities(7) about known incompatible changes with Exuberant Ctags.</p>
 <p>See ctags-client-tools(7) if you are interested in writing a tool for processing tags files.</p>
 <p>See ctags-lang-python(7) about python input specific notes.</p>
-<p>See readtags(1) about a client tool for binary searching a name in a sorted tags file.</p>
+<p>See <a href="/docs/linux/man/1-readtags/">readtags</a>(1) about a client tool for binary searching a name in a sorted tags file.</p>
 <p>The official Universal Ctags web site at: &lt;https://ctags.io/&gt;</p>
 <p>Also <b><a href="/docs/linux/man/1-ex/">ex</a>(1)</b>, <b><a href="/docs/linux/man/1-vi/">vi</a>(1)</b>, <b>elvis(1)</b>, or, better yet, <b><a href="/docs/linux/man/1-vim/">vim</a>(1)</b>, the official editor of ctags. For more information on <b><a href="/docs/linux/man/1-vim/">vim</a>(1)</b>, see the Vim web site at: &lt;https://www.vim.org/&gt;</p>
 <p>About the file format for <b>TAGS</b>, see emacs git &lt;https://git.savannah.gnu.org/cgit/emacs.git/tree/etc/ETAGS.EBNF&gt;.</p> <h2>AUTHOR</h2>

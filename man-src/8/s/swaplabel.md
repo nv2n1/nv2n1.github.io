@@ -7,32 +7,23 @@ url: "/docs/linux/man/8-swaplabel/"
 description: "swaplabel – print or change the label or UUID of a swap area"
 ---
 
-<p>swaplabel &#8211; print or change the label or UUID of a swap area</p>
-<h2>Synopsis</h2>
-<p><code>swaplabel</code> [<code>-L</code> <i>label</i>] [<code>-U</code> <i>UUID</i>] <i>device</i></p>
-<h2>Description</h2>
-<p><code>swaplabel</code> will display or change the label or UUID of a swap partition located on <i>device</i> (or regular file). </p>
-<p> If the optional arguments <code>-L</code> and <code>-U</code> are not given, <code>swaplabel</code> will simply display the current swap-area label and UUID of <i>device</i>. </p>
-<p> If an optional argument is present, then <code>swaplabel</code> will change the appropriate value on <i>device</i>. These values can also be set during swap creation using <code><a href="/docs/linux/man/8-mkswap/">mkswap</a></code>(8). The <code>swaplabel</code> utility allows changing the label or UUID on an actively used swap device.</p>
-<h2>Options</h2>
-<p><code>-h</code>, <code>--help</code></p>
-<dl>
-<dd>Display help text and exit.</dd></dl>
-<p> <code>-L</code>, <code>--label</code> <i>label</i></p>
-<dl>
-<dd>Specify a new <i>label</i> for the device. Swap partition labels can be at most 16 characters long. If <i>label</i> is longer than 16 characters, <code>swaplabel</code> will truncate it and print a warning message.</dd></dl>
-<p> <code>-U</code>, <code>--uuid</code> <i>UUID</i></p>
-<dl>
-<dd>Specify a new <i>UUID</i> for the device. The <i>UUID</i> must be in the standard 8-4-4-4-12 character format, such as is output by <code><a href="/docs/linux/man/1-uuidgen/">uuidgen</a></code>(1).</dd></dl>
-<h2>Environment</h2>
+<p>swaplabel – print or change the label or UUID of a swap area</p> <h2>SYNOPSIS</h2>
+<pre><code>swaplabel [-L label] [-U UUID]
+    device</code></pre><h2>DESCRIPTION</h2>
+<p><b>swaplabel</b> will display or change the label or UUID of a swap partition located on <i>device</i> (or regular file).</p>
+<p>If the optional arguments <b>-L</b> and <b>-U</b> are not given, <b>swaplabel</b> will simply display the current swap-area label and UUID of <i>device</i>.</p>
+<p>If an optional argument is present, then <b>swaplabel</b> will change the appropriate value on <i>device</i>. These values can also be set during swap creation using <b><a href="/docs/linux/man/8-mkswap/">mkswap</a></b>(8). The <b>swaplabel</b> utility allows changing the label or UUID on an actively used swap device.</p> <h2>OPTIONS</h2>
+<p><b>-L</b>, <b>--label</b> <i>label</i></p>
+<p>Specify a new <i>label</i> for the device. Swap partition labels can be at most 16 characters long. If <i>label</i> is longer than 16 characters, <b>swaplabel</b> will truncate it and print a warning message.</p>
+<p><b>-U</b>, <b>--uuid</b> <i>UUID</i></p>
+<p>Specify a new <i>UUID</i> for the device. The <i>UUID</i> must be in the standard 8-4-4-4-12 character format, such as is output by <b><a href="/docs/linux/man/1-uuidgen/">uuidgen</a></b>(1).</p>
+<p><b>-h</b>, <b>--help</b></p>
+<p>Display help text and exit.</p>
+<p><b>-V</b>, <b>--version</b></p>
+<p>Display version and exit.</p> <h2>ENVIRONMENT</h2>
 <p>LIBBLKID_DEBUG=all</p>
-<dl>
-<dd>enables libblkid debug output.</dd></dl>
-<h2>Authors</h2>
-<p><code>swaplabel</code> was written by and</p>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/1-uuidgen/">uuidgen</a></code>(1), <code><a href="/docs/linux/man/8-mkswap/">mkswap</a></code>(8), <code><a href="/docs/linux/man/8-swapon/">swapon</a></code>(8)</p>
-<h2>Reporting Bugs</h2>
-<p>For bug reports, use the issue tracker at <i></i> &lt;<a rel="nofollow" href="https://github.com/karelzak/util-linux/issues">https://github.com/karelzak/util-linux/issues</a>&gt;.</p>
-<h2>Availability</h2>
-<p>The <code>swaplabel</code> command is part of the util-linux package which can be downloaded from <i>Linux Kernel Archive</i> &lt;<a rel="nofollow" href="https://www.kernel.org/pub/linux/utils/util-linux/">https://www.kernel.org/pub/linux/utils/util-linux/</a>&gt;.</p>
+<p>enables libblkid debug output.</p> <h2>AUTHORS</h2>
+<p><b>swaplabel</b> was written by <i>Jason Borden</i> &lt;jborden@bluehost.com&gt; and <i>Karel Zak</i> &lt;kzak@redhat.com&gt;.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-uuidgen/">uuidgen</a></b>(1), <b><a href="/docs/linux/man/8-mkswap/">mkswap</a></b>(8), <b><a href="/docs/linux/man/8-swapon/">swapon</a></b>(8)</p> <h2>REPORTING BUGS</h2>
+<p>For bug reports, use the <i>issue tracker</i> &lt;https://github.com/util-linux/util-linux/issues&gt;.</p> <h2>AVAILABILITY</h2>
+<p>The <b>swaplabel</b> command is part of the util-linux package which can be downloaded from <i>Linux Kernel Archive</i> &lt;https://www.kernel.org/pub/linux/utils/util-linux/&gt;.</p>
