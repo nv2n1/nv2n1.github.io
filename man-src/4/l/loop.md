@@ -26,10 +26,7 @@ $<b> sudo mount /dev/loop4 /myloopdev</b>;
 <dd>Disassociate the loop device from any file descriptor.</dd> 
 <dt><b>LOOP_SET_STATUS</b></dt> 
 <dd>Set the status of the loop device using the (third) <b><a href="/docs/linux/man/2-ioctl/">ioctl</a></b>(2) argument. This argument is a pointer to a <i>loop_info</i> structure, defined in <i>&lt;linux/loop.h&gt;</i> as:</dd>
-</dl>
-<dl> 
- 
-<dd> <br/> <pre>struct loop_info {
+<dd><pre>struct loop_info {
     int           lo_number;      /* ioctl r/o */
     dev_t         lo_device;      /* ioctl r/o */
     unsigned long lo_inode;       /* ioctl r/o */
@@ -49,8 +46,7 @@ $<b> sudo mount /dev/loop4 /myloopdev</b>;
  
 <dd>The encryption type (<i>lo_encrypt_type</i>) should be one of <b>LO_CRYPT_NONE</b>, <b>LO_CRYPT_XOR</b>, <b>LO_CRYPT_DES</b>, <b>LO_CRYPT_FISH2</b>, <b>LO_CRYPT_BLOW</b>, <b>LO_CRYPT_CAST128</b>, <b>LO_CRYPT_IDEA</b>, <b>LO_CRYPT_DUMMY</b>, <b>LO_CRYPT_SKIPJACK</b>, or (since Linux 2.6.0) <b>LO_CRYPT_CRYPTOAPI</b>.</dd> 
  
-<dd>The <i>lo_flags</i> field is a bit mask that can include zero or more of the following:</dd>
-</dl> <dl> 
+<dd>The <i>lo_flags</i> field is a bit mask that can include zero or more of the following:</dd></dl> <dl> 
 <dt><b>LO_FLAGS_READ_ONLY</b></dt> 
 <dd>The loopback device is read-only.</dd> 
 <dt><b>LO_FLAGS_AUTOCLEAR</b> (since Linux 2.6.25)</dt> 
@@ -59,10 +55,7 @@ $<b> sudo mount /dev/loop4 /myloopdev</b>;
 <dd>Allow automatic partition scanning.</dd> 
 <dt><b>LO_FLAGS_DIRECT_IO</b> (since Linux 4.10)</dt> 
 <dd>Use direct I/O mode to access the backing file.</dd>
-</dl> <dl> 
- 
-<dd>The only <i>lo_flags</i> that can be modified by <b>LOOP_SET_STATUS</b> are <b>LO_FLAGS_AUTOCLEAR</b> and <b>LO_FLAGS_PARTSCAN</b>.</dd>
-</dl>
+<dd>The only <i>lo_flags</i> that can be modified by <b>LOOP_SET_STATUS</b> are <b>LO_FLAGS_AUTOCLEAR</b> and <b>LO_FLAGS_PARTSCAN</b>.</dd></dl>
 <dl> 
 <dt><b>LOOP_GET_STATUS</b></dt> 
 <dd>Get the status of the loop device. The (third) <b><a href="/docs/linux/man/2-ioctl/">ioctl</a></b>(2) argument must be a pointer to a <i>struct loop_info</i>.</dd> 
@@ -76,10 +69,7 @@ $<b> sudo mount /dev/loop4 /myloopdev</b>;
 <dd>Set the block size of the loop device. The (third) <b><a href="/docs/linux/man/2-ioctl/">ioctl</a></b>(2) argument is an unsigned long value. This value must be a power of two in the range [512,pagesize]; otherwise, an <b>EINVAL</b> error results.</dd> 
 <dt><b>LOOP_CONFIGURE</b> (since Linux 5.8)</dt> 
 <dd>Setup and configure all loop device parameters in a single step using the (third) <b><a href="/docs/linux/man/2-ioctl/">ioctl</a></b>(2) argument. This argument is a pointer to a <i>loop_config</i> structure, defined in <i>&lt;linux/loop.h&gt;</i> as:</dd>
-</dl>
-<dl> 
- 
-<dd> <br/> <pre>struct loop_config {
+<dd><pre>struct loop_config {
     __u32               fd;
     __u32               block_size;
     struct loop_info64  info;
@@ -87,8 +77,7 @@ $<b> sudo mount /dev/loop4 /myloopdev</b>;
 };
     </pre> </dd> 
  
-<dd>In addition to doing what <b>LOOP_SET_STATUS</b> can do, <b>LOOP_CONFIGURE</b> can also be used to do the following:</dd>
-</dl> <dl> 
+<dd>In addition to doing what <b>LOOP_SET_STATUS</b> can do, <b>LOOP_CONFIGURE</b> can also be used to do the following:</dd></dl> <dl> 
 <dt>•</dt> 
 <dd>set the correct block size immediately by setting <i>loop_config.block_size</i>;</dd> 
 <dt>•</dt> 
@@ -98,13 +87,10 @@ $<b> sudo mount /dev/loop4 /myloopdev</b>;
 </dl> <p>Since Linux 2.6, there are two new <b><a href="/docs/linux/man/2-ioctl/">ioctl</a></b>(2) operations:</p>
 <dl> 
 <dt><b>LOOP_SET_STATUS64</b></dt> 
-<dd></dd> 
+ 
 <dt><b>LOOP_GET_STATUS64</b></dt> 
 <dd>These are similar to <b>LOOP_SET_STATUS</b> and <b>LOOP_GET_STATUS</b> described above but use the <i>loop_info64</i> structure, which has some additional fields and a larger range for some other fields:</dd>
-</dl>
-<dl> 
- 
-<dd> <br/> <pre>struct loop_info64 {
+<dd><pre>struct loop_info64 {
     uint64_t lo_device;           /* ioctl r/o */
     uint64_t lo_inode;            /* ioctl r/o */
     uint64_t lo_rdevice;          /* ioctl r/o */
@@ -120,8 +106,7 @@ $<b> sudo mount /dev/loop4 /myloopdev</b>;
     uint8_t  lo_encrypt_key[LO_KEY_SIZE]; /* ioctl w/o */
     uint64_t lo_init[2];
 };
-    </pre> </dd>
-</dl> <h3>/dev/loop-control</h3>
+    </pre> </dd></dl> <h3>/dev/loop-control</h3>
 <p>Since Linux 3.1, the kernel provides the <i>/dev/loop-control</i> device, which permits an application to dynamically find a free device, and to add and remove loop devices from the system. To perform these operations, one first opens <i>/dev/loop-control</i> and then employs one of the following <b><a href="/docs/linux/man/2-ioctl/">ioctl</a></b>(2) operations:</p>
 <dl> 
 <dt><b>LOOP_CTL_GET_FREE</b></dt> 
