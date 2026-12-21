@@ -8,97 +8,83 @@ url: "/docs/linux/man/3-getgrent_r/"
 description: "getgrent_r, fgetgrent_r – get group file entry reentrantly"
 ---
 
-<p> getgrent_r, fgetgrent_r &#8211; get group file entry reentrantly </p>
-<h2>SYNOPSIS</h2>
-<pre><code>
-#include &lt;grp.h&gt;
-int getgrent_r(struct group *gbuf, char *buf,
-               size_t buflen, struct group **gbufp);
-int fgetgrent_r(FILE *stream, struct group *gbuf, char *buf,
-                size_t buflen, struct group **gbufp);
-</code></pre>
-<p> Feature Test Macro Requirements for glibc (see <code><a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a></code>(7)): </p>
-<p> <code>getgrent_r</code>(): _GNU_SOURCE<br/>
- <code>fgetgrent_r</code>():<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;Since glibc 2.19:<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;_DEFAULT_SOURCE<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;Glibc 2.19 and earlier:<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;_SVID_SOURCE</p>
-<h2>DESCRIPTION</h2>
-<p> The functions <code>getgrent_r</code>() and <code>fgetgrent_r</code>() are the reentrant versions of <code><a href="/docs/linux/man/3-getgrent/">getgrent</a></code>(3) and <code><a href="/docs/linux/man/3-fgetgrent/">fgetgrent</a></code>(3). The former reads the next group entry from the stream initialized by <code><a href="/docs/linux/man/3-setgrent/">setgrent</a></code>(3). The latter reads the next group entry from <i>stream</i>. </p>
-<p> The <i>group</i> structure is defined in <i>&lt;grp.h&gt;</i> as follows: </p>
-<p> struct group {<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;char&nbsp;&nbsp;&nbsp;*gr_name;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;group name&nbsp;*/<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;char&nbsp;&nbsp;&nbsp;*gr_passwd;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;group password&nbsp;*/<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;gid_t&nbsp;&nbsp;&nbsp;gr_gid;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;group ID&nbsp;*/<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;char&nbsp;&nbsp;**gr_mem;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;NULL-terminated array of pointers<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;to names of group members&nbsp;*/ }; </p>
-<p> For more information about the fields of this structure, see <code><a href="/docs/linux/man/5-group/">group</a></code>(5). </p>
-<p> The nonreentrant functions return a pointer to static storage, where this static storage contains further pointers to group name, password and members. The reentrant functions described here return all of that in caller-provided buffers. First of all there is the buffer <i>gbuf</i> that can hold a <i>struct group</i>. And next the buffer <i>buf</i> of size <i>buflen</i> that can hold additional strings. The result of these functions, the <i>struct group</i> read from the stream, is stored in the provided buffer <i>*gbuf</i>, and a pointer to this <i>struct group</i> is returned in <i>*gbufp</i>.</p>
-<h2>RETURN VALUE</h2>
-<p> On success, these functions return 0 and <i>*gbufp</i> is a pointer to the <i>struct group</i>. On error, these functions return an error value and <i>*gbufp</i> is NULL.</p>
-<h2>ERRORS</h2>
-<dl>
-<dt><code>ENOENT</code></dt>
-<dd> No more entries.</dd>
-<dt><code>ERANGE</code></dt>
-<dd> Insufficient buffer space supplied. Try again with larger buffer.</dd></dl>
-<h2>ATTRIBUTES</h2>
-<p> For an explanation of the terms used in this section, see <code><a href="/docs/linux/man/7-attributes/">attributes</a></code>(7). </p>
-<table BORDER>
-<tr VALIGN=top>
-<td><code>Interface</code></td>
-<td><code>Attribute</code></td>
-<td><code>Value</code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td> <code>getgrent_r</code>() </td>
-<td>Thread safety</td>
-<td>MT-Unsafe race:grent locale
-</td>
-</tr>
-<tr VALIGN=top>
-<td> <code>fgetgrent_r</code>() </td>
-<td>Thread safety</td>
-<td>MT-Safe
-</td>
-</tr>
+<p>getgrent_r, fgetgrent_r – get group file entry reentrantly</p> <h2>LIBRARY</h2>
+<p>Standard C library (<i>libc</i>, <i>-lc</i>)</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;grp.h&gt;
+int getgrent_r(size_t size;
+               struct group *restrict gbuf,
+               char buf[restrict size], size_t size,
+               struct group **restrict gbufp);
+int fgetgrent_r(size_t size;
+               FILE *restrict stream, struct group *restrict gbuf,
+               char buf[restrict size], size_t size,
+               struct group **restrict gbufp);</code></pre><p>Feature Test Macro Requirements for glibc (see <a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a>(7)):</p><p>getgrent_r():</p><pre><code>    _GNU_SOURCE</code></pre><p>fgetgrent_r():</p><pre><code>    Since glibc 2.19:
+        _DEFAULT_SOURCE
+    glibc 2.19 and earlier:
+        _SVID_SOURCE</code></pre><h2>DESCRIPTION</h2>
+<p>The functions <b>getgrent_r</b>() and <b>fgetgrent_r</b>() are the reentrant versions of <b><a href="/docs/linux/man/3-getgrent/">getgrent</a></b>(3) and <b><a href="/docs/linux/man/3-fgetgrent/">fgetgrent</a></b>(3). The former reads the next group entry from the stream initialized by <b><a href="/docs/linux/man/3-setgrent/">setgrent</a></b>(3). The latter reads the next group entry from <i>stream</i>.</p>
+<p>The <i>group</i> structure is defined in <i>&lt;grp.h&gt;</i> as follows:</p>
+
+<pre>struct group {
+    char   *gr_name;        /* group name */
+    char   *gr_passwd;      /* group password */
+    gid_t   gr_gid;         /* group ID */
+    char  **gr_mem;         /* NULL-terminated array of pointers
+                               to names of group members */
+};
+</pre><p>For more information about the fields of this structure, see <b><a href="/docs/linux/man/5-group/">group</a></b>(5).</p>
+<p>The nonreentrant functions return a pointer to static storage, where this static storage contains further pointers to group name, password, and members. The reentrant functions described here return all of that in caller-provided buffers. First of all there is the buffer <i>gbuf</i> that can hold a <i>struct group</i>. And next the buffer <i>buf</i> of size <i>size</i> that can hold additional strings. The result of these functions, the <i>struct group</i> read from the stream, is stored in the provided buffer <i>*gbuf</i>, and a pointer to this <i>struct group</i> is returned in <i>*gbufp</i>.</p> <h2>RETURN VALUE</h2>
+<p>On success, these functions return 0 and <i>*gbufp</i> is a pointer to the <i>struct group</i>. On error, these functions return an error value and <i>*gbufp</i> is NULL.</p> <h2>ERRORS</h2>
+<dl> 
+<dt><b>ENOENT</b></dt> 
+<dd>No more entries.</dd> 
+<dt><b>ERANGE</b></dt> 
+<dd>Insufficient buffer space supplied. Try again with larger buffer.</dd>
+</dl> <h2>ATTRIBUTES</h2>
+<p>For an explanation of the terms used in this section, see <b><a href="/docs/linux/man/7-attributes/">attributes</a></b>(7).</p>
+<table border="1" style="border-style: solid;"> <tr> <td><b>Interface</b></td> <td><b>Attribute</b></td> <td><b>Value</b></td> </tr> <tr> <td>getgrent_r ()</td> <td>Thread safety</td> <td>MT-Unsafe race:grent locale</td> </tr> <tr> <td>fgetgrent_r ()</td> <td>Thread safety</td> <td>MT-Safe</td> </tr>
 </table>
-<p> In the above table, <i>grent</i> in <i>race:grent</i> signifies that if any of the functions <code><a href="/docs/linux/man/3-setgrent/">setgrent</a></code>(3), <code><a href="/docs/linux/man/3-getgrent/">getgrent</a></code>(3), <code><a href="/docs/linux/man/3-endgrent/">endgrent</a></code>(3), or <code>getgrent_r</code>() are used in parallel in different threads of a program, then data races could occur.</p>
-<h2>CONFORMING TO</h2>
-<p> These functions are GNU extensions, done in a style resembling the POSIX version of functions like <code><a href="/docs/linux/man/3-getpwnam_r/">getpwnam_r</a></code>(3). Other systems use the prototype </p>
-<p> struct group *getgrent_r(struct group *grp, char *buf,<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;int buflen); </p>
-<p> or, better, </p>
-<p> int getgrent_r(struct group *grp, char *buf, int buflen,<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FILE&nbsp;**gr_fp);</p>
-<h2>NOTES</h2>
-<p> The function <code>getgrent_r</code>() is not really reentrant since it shares the reading position in the stream with all other threads.</p>
-<h2>EXAMPLES</h2>
-<p> #define _GNU_SOURCE #include &lt;grp.h&gt; #include &lt;stdio.h&gt; #include &lt;stdint.h&gt; #include &lt;stdlib.h&gt; #define BUFLEN 4096 </p>
-<p> int main(void) {<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;struct group grp;<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;struct group&nbsp;*grpp;<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;char buf[BUFLEN];<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;int i; </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;setgrent();<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;while&nbsp;(1)&nbsp;{<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i&nbsp;=&nbsp;getgrent_r(&amp;grp, buf, sizeof(buf),&nbsp;&amp;grpp);<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(i)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;break;<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;%s&nbsp;(%jd):&quot;, grpp-&gt;gr_name,&nbsp;(intmax_t)&nbsp;grpp-&gt;gr_gid);<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for&nbsp;(int j&nbsp;=&nbsp;0;&nbsp;;&nbsp;j++)&nbsp;{<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(grpp-&gt;gr_mem[j]&nbsp;==&nbsp;NULL)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;break;<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;&nbsp;%s&quot;, grpp-&gt;gr_mem[j]);<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;
-&quot;);<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;}<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;endgrent();<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_SUCCESS); }</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/3-fgetgrent/">fgetgrent</a></code>(3), <code><a href="/docs/linux/man/3-getgrent/">getgrent</a></code>(3), <code><a href="/docs/linux/man/3-getgrgid/">getgrgid</a></code>(3), <code><a href="/docs/linux/man/3-getgrnam/">getgrnam</a></code>(3), <code><a href="/docs/linux/man/3-putgrent/">putgrent</a></code>(3), <code><a href="/docs/linux/man/5-group/">group</a></code>(5)</p>
-<h2>COLOPHON</h2>
-<p> This page is part of release 5.10 of the Linux <i>man-pages</i> project. A description of the project, information about reporting bugs, and the latest version of this page, can be found at <a rel="nofollow" href="https://www.kernel.org/doc/man-pages/.">https://www.kernel.org/doc/man-pages/.</a> </p>
+<p>In the above table, <i>grent</i> in <i>race:grent</i> signifies that if any of the functions <b><a href="/docs/linux/man/3-setgrent/">setgrent</a></b>(3), <b><a href="/docs/linux/man/3-getgrent/">getgrent</a></b>(3), <b><a href="/docs/linux/man/3-endgrent/">endgrent</a></b>(3), or <b>getgrent_r</b>() are used in parallel in different threads of a program, then data races could occur.</p> <h2>VERSIONS</h2>
+<p>Other systems use the prototype</p>
+
+<pre>struct group *getgrent_r(struct group *grp, char buf[.size],
+                         int size);
+</pre><p>or, better,</p>
+
+<pre>int getgrent_r(struct group *grp, char buf[.size], int size,
+               FILE **gr_fp);
+</pre><h2>STANDARDS</h2>
+<p>GNU.</p> <h2>HISTORY</h2>
+<p>These functions are done in a style resembling the POSIX version of functions like <b><a href="/docs/linux/man/3-getpwnam_r/">getpwnam_r</a></b>(3).</p> <h2>NOTES</h2>
+<p>The function <b>getgrent_r</b>() is not really reentrant since it shares the reading position in the stream with all other threads.</p> <h2>EXAMPLES</h2>
+<pre>#define _GNU_SOURCE
+#include &lt;grp.h&gt;
+#include &lt;stdint.h&gt;
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#define BUFLEN 4096
+int
+main(void)
+{
+    struct group grp;
+    struct group *grpp;
+    char buf[BUFLEN];
+    int i;
+    setgrent();
+    for (;;) {
+        i = getgrent_r(&amp;grp, buf, sizeof(buf), &amp;grpp);
+        if (i)
+            break;
+        printf(&quot;%s (%jd):&quot;, grpp-&gt;gr_name, (intmax_t) grpp-&gt;gr_gid);
+        for (size_t j = 0; ; j++) {
+            if (grpp-&gt;gr_mem[j] == NULL)
+                break;
+            printf(&quot; %s&quot;, grpp-&gt;gr_mem[j]);
+        }
+        printf(&quot;\n&quot;);
+    }
+    endgrent();
+    exit(EXIT_SUCCESS);
+}
+</pre> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/3-fgetgrent/">fgetgrent</a></b>(3), <b><a href="/docs/linux/man/3-getgrent/">getgrent</a></b>(3), <b><a href="/docs/linux/man/3-getgrgid/">getgrgid</a></b>(3), <b><a href="/docs/linux/man/3-getgrnam/">getgrnam</a></b>(3), <b><a href="/docs/linux/man/3-putgrent/">putgrent</a></b>(3), <b><a href="/docs/linux/man/5-group/">group</a></b>(5)</p>

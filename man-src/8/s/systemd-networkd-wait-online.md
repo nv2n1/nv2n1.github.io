@@ -4,46 +4,29 @@ name: "systemd-networkd-wait-online"
 section: "8"
 letter: "s"
 url: "/docs/linux/man/8-systemd-networkd-wait-online/"
-description: "systemd-networkd-wait-online.service, systemd-networkd-wait-online – Wait for network to come online"
+description: "systemd-networkd-wait-online.service, systemd-networkd-wait-online@.service, systemd-networkd-wait-online – Wait for network to come online"
 ---
 
-<p>systemd-networkd-wait-online.service, systemd-networkd-wait-online &#8211; Wait for network to come online</p>
-<h2>Synopsis</h2>
-<p>systemd-networkd-wait-online.service </p>
-<p> /lib/systemd/systemd-networkd-wait-online</p>
-<h2>Description</h2>
-<p><code>systemd-networkd-wait-online</code> is a oneshot system service (see <code><a href="/docs/linux/man/5-systemd-service/">systemd.service</a></code>(5)), that waits for the network to be configured. By default, it will wait for all links it is aware of and which are managed by <code><a href="/docs/linux/man/8-systemd-networkd-service/">systemd-networkd.service</a></code>(8) to be fully configured or failed, and for at least one link to be online. Here, online means that the link&#8217;s operational state is equal or higher than &quot;degraded&quot;. The threshold can be configured by <code>--operational-state=</code> option.</p>
-<h2>Options</h2>
-<p>The following options are understood: </p>
-<p> <code>-i</code> <i>INTERFACE</i>[:<i>MIN_OPERSTATE</i>[:<i>MAX_OPERSTATE</i>]], <code>--interface=</code><i>INTERFACE</i>[:<i>MIN_OPERSTATE</i>[:<i>MAX_OPERSTATE</i>]]</p>
-<dl>
-<dd>Network interface to wait for before deciding if the system is online. This is useful when a system has several interfaces which will be configured, but a particular one is necessary to access some network resources. When used, all other interfaces are ignored. This option may be used more than once to wait for multiple network interfaces. When this option is specified multiple times, then <code>systemd-networkd-wait-online</code> waits for all specified interfaces to be online. Optionally, required minimum and maximum operational states can be specified after a colon &quot;:&quot;. Please see <code><a href="/docs/linux/man/1-networkctl/">networkctl</a></code>(1) for possible operational states. If the operational state is not specified here, then the value from <i>RequiredForOnline=</i> in the corresponding .network file is used if present, and &quot;degraded&quot; otherwise.</dd></dl>
-<p> <code>--ignore=</code><i>INTERFACE</i></p>
-<dl>
-<dd>Network interfaces to be ignored when deciding if the system is online. By default, only the loopback interface is ignored. This option may be used more than once to ignore multiple network interfaces.</dd></dl>
-<p> <code>-o</code> <i>MIN_OPERSTATE</i>[:<i>MAX_OPERSTATE</i>], <code>--operational-state=</code><i>MIN_OPERSTATE</i>[:<i>MAX_OPERSTATE</i>]</p>
-<dl>
-<dd>Takes a minimum operational state and an optional maximum operational state. Please see <code><a href="/docs/linux/man/1-networkctl/">networkctl</a></code>(1) for possible operational states. If set, the specified value overrides <i>RequiredForOnline=</i> settings in .network files. But this does not override operational states specified in <code>--interface=</code> option.</dd></dl>
-<p> <code>-4</code>, <code>--ipv4</code></p>
-<dl>
-<dd>Waiting for an IPv4 address of each network interface to be configured. If this option is specified with <code>--any</code>, then <code>systemd-networkd-wait-online</code> exits with success when at least one interface becomes online and has an IPv4 address. The option is applied only for the operational state &quot;degraded&quot; or above. If neither <code>--ipv4</code> nor <code>--ipv6</code> is specified, then the value from <i>RequiredFamilyForOnline=</i> in the corresponding .network file is used if present.</dd></dl>
-<p> <code>-6</code>, <code>--ipv6</code></p>
-<dl>
-<dd>Waiting for an IPv6 address of each network interface to be configured. If this option is specified with <code>--any</code>, then <code>systemd-networkd-wait-online</code> exits with success when at least one interface becomes online and has an IPv6 address. The option is applied only for the operational state &quot;degraded&quot; or above. If neither <code>--ipv4</code> nor <code>--ipv6</code> is specified, then the value from <i>RequiredFamilyForOnline=</i> in the corresponding .network file is used if present.</dd></dl>
-<p> <code>--any</code></p>
-<dl>
-<dd>Even if several interfaces are in configuring state, <code>systemd-networkd-wait-online</code> exits with success when at least one interface becomes online. When this option is specified with <code>--interface=</code>, then <code>systemd-networkd-wait-online</code> waits for one of the specified interfaces to be online. This option is useful when some interfaces may not have carrier on boot.</dd></dl>
-<p> <code>--timeout=</code><i>SECS</i></p>
-<dl>
-<dd>Fail the service if the network is not online by the time the timeout elapses. A timeout of 0 disables the timeout. Defaults to 120 seconds.</dd></dl>
-<p> <code>-q</code>, <code>--quiet</code></p>
-<dl>
-<dd>Suppress log messages.</dd></dl>
-<p> <code>-h</code>, <code>--help</code></p>
-<dl>
-<dd>Print a short help text and exit.</dd></dl>
-<p> <code>--version</code></p>
-<dl>
-<dd>Print a short version string and exit.</dd></dl>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/1-systemd/">systemd</a></code>(1), <code><a href="/docs/linux/man/5-systemd-service/">systemd.service</a></code>(5), <code><a href="/docs/linux/man/8-systemd-networkd-service/">systemd-networkd.service</a></code>(8), <code><a href="/docs/linux/man/1-networkctl/">networkctl</a></code>(1) </p>
+<p>systemd-networkd-wait-online.service, systemd-networkd-wait-online@.service, systemd-networkd-wait-online – Wait for network to come online</p> <h2>SYNOPSIS</h2>
+<p>systemd-networkd-wait-online.service</p><p>systemd-networkd-wait-online@.service</p><p>/usr/lib/systemd/systemd-networkd-wait-online</p><h2>DESCRIPTION</h2>
+<p><b>systemd-networkd-wait-online</b> is a oneshot system service (see <b>systemd.service</b>(5)), that waits for the network to be configured. By default, it will wait for all links it is aware of and which are managed by <b>systemd-networkd.service</b>(8) to be fully configured or failed, and for at least one link to be online. Here, online means that the link's operational state is equal or higher than &quot;degraded&quot;. The threshold can be configured by <b>--operational-state=</b> option.</p>
+<p>The service systemd-networkd-wait-online.service invokes <b>systemd-networkd-wait-online</b> without any options. Thus, it waits for all managed interfaces to be configured or failed, and for at least one to be online.</p>
+<p>The service systemd-networkd-wait-online@.service takes an interface name, and invokes <b>systemd-networkd-wait-online</b> with <b>-i</b> and the specified interface name. Thus, wait for the specified interface to be configured and online. For example, systemd-networkd-wait-online@eth0.service waits for eth0 to be configured by <b>systemd-networkd</b> and online.</p> <h2>OPTIONS</h2>
+<p>The following options are understood:</p>
+<p><b>-i</b> <i>INTERFACE</i>[:<i>MIN_OPERSTATE</i>[:<i>MAX_OPERSTATE</i>]], <b>--interface=</b><b></b><i>INTERFACE</i><b>[:</b><i>MIN_OPERSTATE</i>[:<i>MAX_OPERSTATE</i>]]</p>
+<p>Network interface to wait for before deciding if the system is online. This is useful when a system has several interfaces which will be configured, but a particular one is necessary to access some network resources. When used, all other interfaces are ignored. This option may be used more than once to wait for multiple network interfaces. When this option is specified multiple times, then <b>systemd-networkd-wait-online</b> waits for all specified interfaces to be online. Optionally, required minimum and maximum operational states can be specified after a colon &quot;:&quot;. Please see <b><a href="/docs/linux/man/1-networkctl/">networkctl</a></b>(1) for possible operational states. If the operational state is not specified here, then the value from <i>RequiredForOnline=</i> in the corresponding .network file is used if present, and &quot;degraded&quot; otherwise.</p><p>Added in version 213.</p> <p><b>--ignore=</b><b></b><i>INTERFACE</i></p>
+<p>Network interfaces to be ignored when deciding if the system is online. By default, only the loopback interface is ignored. This option may be used more than once to ignore multiple network interfaces.</p><p>Added in version 219.</p> <p><b>-o</b> <i>MIN_OPERSTATE</i>[:<i>MAX_OPERSTATE</i>], <b>--operational-state=</b><b></b><i>MIN_OPERSTATE</i><b>[:</b><i>MAX_OPERSTATE</i>]</p>
+<p>Takes a minimum operational state and an optional maximum operational state. Please see <b><a href="/docs/linux/man/1-networkctl/">networkctl</a></b>(1) for possible operational states. If set, the specified value overrides <i>RequiredForOnline=</i> settings in .network files. But this does not override operational states specified in <b>--interface=</b> option.</p><p>Added in version 242.</p> <p><b>-4</b>, <b>--ipv4</b></p>
+<p>Waiting for an IPv4 address of each network interface to be configured. If this option is specified with <b>--any</b>, then <b>systemd-networkd-wait-online</b> exits with success when at least one interface becomes online and has an IPv4 address. If the required minimum operational state is below &quot;routable&quot;, then each link (or at least one link with <b>--any</b>) must have an IPv4 link-local or routable address. If the required minimum operational state is &quot;routable&quot;, then each link must have an IPv4 routable address.</p><p>If neither <b>--ipv4</b> nor <b>--ipv6</b> is specified, then the value from <i>RequiredFamilyForOnline=</i> in the corresponding .network file is used if present.</p>
+<p>Added in version 249.</p> <p><b>-6</b>, <b>--ipv6</b></p>
+<p>Waiting for an IPv6 address of each network interface to be configured. If this option is specified with <b>--any</b>, then <b>systemd-networkd-wait-online</b> exits with success when at least one interface becomes online and has an IPv6 address. If the required minimum operational state is below &quot;routable&quot;, then each link (or at least one link with <b>--any</b>) must have an IPv6 link-local or routable address. If the required minimum operational state is &quot;routable&quot;, then each link must have an IPv6 routable address.</p><p>If neither <b>--ipv4</b> nor <b>--ipv6</b> is specified, then the value from <i>RequiredFamilyForOnline=</i> in the corresponding .network file is used if present.</p>
+<p>Added in version 249.</p> <p><b>--dns</b></p>
+<p>Waiting for DNS servers to be accessible on each interface. If this option is specified with <b>--any</b>, then <b>systemd-networkd-wait-online</b> exits with success when at least one interface becomes online and has an accessible DNS server.</p><p>If a link has the property <i>DefaultRoute=yes</i> (either because the <i>DNSDefaultRoute=</i> network property is explicitly configured, or because the link does not have any &quot;routing-only&quot; domains), or if the search domain &quot;.&quot; is configured, then wait for link-specific DNS servers to be accessible. Otherwise, allow global DNS servers to satisfy the condition.</p>
+<p>Added in version 258.</p> <p><b>--any</b></p>
+<p>Even if several interfaces are in configuring state, <b>systemd-networkd-wait-online</b> exits with success when at least one interface becomes online. When this option is specified with <b>--interface=</b>, then <b>systemd-networkd-wait-online</b> waits for one of the specified interfaces to be online. This option is useful when some interfaces may not have carrier on boot.</p><p>Added in version 242.</p> <p><b>--timeout=</b><b></b><i>SECS</i></p>
+<p>Fail the service if the network is not online by the time the timeout elapses. A timeout of 0 disables the timeout. Defaults to 120 seconds.</p><p>Added in version 219.</p> <p><b>-q</b>, <b>--quiet</b></p>
+<p>Suppress log messages.</p><p>Added in version 242.</p> <p><b>-h</b>, <b>--help</b></p>
+<p>Print a short help text and exit.</p>
+<p><b>--version</b></p>
+<p>Print a short version string and exit.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-systemd/">systemd</a></b>(1), <b>systemd.service</b>(5), <b>systemd-networkd.service</b>(8), <b><a href="/docs/linux/man/1-networkctl/">networkctl</a></b>(1)</p>

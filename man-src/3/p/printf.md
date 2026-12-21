@@ -103,11 +103,7 @@ int vdprintf(int fd,
 <dd>The <i>double</i> argument is rounded and converted in the style [-]d<b>.</b>ddd<b>e</b>±dd where there is one digit (which is nonzero if the argument is nonzero) before the decimal-point character and the number of digits after it is equal to the precision; if the precision is missing, it is taken as 6; if the precision is zero, no decimal-point character appears. An <b>E</b> conversion uses the letter <b>E</b> (rather than <b>e</b>) to introduce the exponent. The exponent always contains at least two digits; if the value is zero, the exponent is 00.</dd> 
 <dt><b>f</b>, <b>F</b></dt> 
 <dd>The <i>double</i> argument is rounded and converted to decimal notation in the style [-]ddd<b>.</b>ddd, where the number of digits after the decimal-point character is equal to the precision specification. If the precision is missing, it is taken as 6; if the precision is explicitly zero, no decimal-point character appears. If a decimal point appears, at least one digit appears before it.</dd>
-</dl>
-<dl> 
- 
-<dd>(SUSv2 does not know about <b>F</b> and says that character string representations for infinity and NaN may be made available. SUSv3 adds a specification for <b>F</b>. The C99 standard specifies &quot;[-]inf&quot; or &quot;[-]infinity&quot; for infinity, and a string starting with &quot;nan&quot; for NaN, in the case of <b>f</b> conversion, and &quot;[-]INF&quot; or &quot;[-]INFINITY&quot; or &quot;NAN&quot; in the case of <b>F</b> conversion.)</dd>
-</dl>
+<dd>(SUSv2 does not know about <b>F</b> and says that character string representations for infinity and NaN may be made available. SUSv3 adds a specification for <b>F</b>. The C99 standard specifies &quot;[-]inf&quot; or &quot;[-]infinity&quot; for infinity, and a string starting with &quot;nan&quot; for NaN, in the case of <b>f</b> conversion, and &quot;[-]INF&quot; or &quot;[-]INFINITY&quot; or &quot;NAN&quot; in the case of <b>F</b> conversion.)</dd></dl>
 <dl> 
 <dt><b>g</b>, <b>G</b></dt> 
 <dd>The <i>double</i> argument is converted in style <b>f</b> or <b>e</b> (or <b>F</b> or <b>E</b> for <b>G</b> conversions). The precision specifies the number of significant digits. If the precision is missing, 6 digits are given; if the precision is zero, it is treated as 1. Style <b>e</b> is used if the exponent from its conversion is less than -4 or greater than or equal to the precision. Trailing zeros are removed from the fractional part of the result; a decimal point appears only if it is followed by at least one digit.</dd> 
@@ -117,11 +113,7 @@ int vdprintf(int fd,
 <dd>If no <b>l</b> modifier is present, the <i>int</i> argument is converted to an <i>unsigned char</i>, and the resulting character is written. If an <b>l</b> modifier is present, the <i>wint_t</i> (wide character) argument is converted to a multibyte sequence by a call to the <b><a href="/docs/linux/man/3-wcrtomb/">wcrtomb</a></b>(3) function, with a conversion state starting in the initial state, and the resulting multibyte string is written.</dd> 
 <dt><b>s</b></dt> 
 <dd>If no <b>l</b> modifier is present: the <i>const char *</i> argument is expected to be a pointer to an array of character type (pointer to a string). Characters from the array are written up to (but not including) a terminating null byte ('\0'); if a precision is specified, no more than the number specified are written. If a precision is given, no null byte need be present; if the precision is not specified, or is greater than the size of the array, the array must contain a terminating null byte.</dd>
-</dl>
-<dl> 
- 
-<dd>If an <b>l</b> modifier is present: the <i>const wchar_t *</i> argument is expected to be a pointer to an array of wide characters. Wide characters from the array are converted to multibyte characters (each by a call to the <b><a href="/docs/linux/man/3-wcrtomb/">wcrtomb</a></b>(3) function, with a conversion state starting in the initial state before the first wide character), up to and including a terminating null wide character. The resulting multibyte characters are written up to (but not including) the terminating null byte. If a precision is specified, no more bytes than the number specified are written, but no partial multibyte characters are written. Note that the precision determines the number of <i>bytes</i> written, not the number of <i>wide characters</i> or <i>screen positions</i>. The array must contain a terminating null wide character, unless a precision is given and it is so small that the number of bytes written exceeds it before the end of the array is reached.</dd>
-</dl>
+<dd>If an <b>l</b> modifier is present: the <i>const wchar_t *</i> argument is expected to be a pointer to an array of wide characters. Wide characters from the array are converted to multibyte characters (each by a call to the <b><a href="/docs/linux/man/3-wcrtomb/">wcrtomb</a></b>(3) function, with a conversion state starting in the initial state before the first wide character), up to and including a terminating null wide character. The resulting multibyte characters are written up to (but not including) the terminating null byte. If a precision is specified, no more bytes than the number specified are written, but no partial multibyte characters are written. Note that the precision determines the number of <i>bytes</i> written, not the number of <i>wide characters</i> or <i>screen positions</i>. The array must contain a terminating null wide character, unless a precision is given and it is so small that the number of bytes written exceeds it before the end of the array is reached.</dd></dl>
 <dl> 
 <dt><b>C</b></dt> 
 <dd>(Not in C99 or C11, but in SUSv2, SUSv3, and SUSv4.) Synonym for <b>lc</b>. Don't use.</dd> 
@@ -153,29 +145,29 @@ int vdprintf(int fd,
 </table> <h2>STANDARDS</h2>
 <dl> 
 <dt><b>fprintf</b>()</dt> 
-<dd></dd> 
+ 
 <dt><b>printf</b>()</dt> 
-<dd></dd> 
+ 
 <dt><b>vprintf</b>()</dt> 
-<dd></dd> 
+ 
 <dt><b>vfprintf</b>()</dt> 
 <dd>C11, POSIX.1-2008.</dd> 
 <dt><b>dprintf</b>()</dt> 
-<dd></dd> 
+ 
 <dt><b>vdprintf</b>()</dt> 
 <dd>GNU, POSIX.1-2008.</dd>
 </dl> <h2>HISTORY</h2>
 <dl> 
 <dt><b>fprintf</b>()</dt> 
-<dd></dd> 
+ 
 <dt><b>printf</b>()</dt> 
-<dd></dd> 
+ 
 <dt><b>vprintf</b>()</dt> 
-<dd></dd> 
+ 
 <dt><b>vfprintf</b>()</dt> 
 <dd>C89, POSIX.1-2001.</dd> 
 <dt><b>dprintf</b>()</dt> 
-<dd></dd> 
+ 
 <dt><b>vdprintf</b>()</dt> 
 <dd>GNU, POSIX.1-2008.</dd>
 </dl>

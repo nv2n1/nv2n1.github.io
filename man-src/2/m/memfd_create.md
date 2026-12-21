@@ -8,188 +8,196 @@ url: "/docs/linux/man/2-memfd_create/"
 description: "memfd_create – create an anonymous file"
 ---
 
-<p> memfd_create &#8211; create an anonymous file </p>
-<h2>SYNOPSIS</h2>
-<pre><code>
-#define _GNU_SOURCE /* See feature_test_macros(7) */
+<p>memfd_create – create an anonymous file</p> <h2>LIBRARY</h2>
+<p>Standard C library (<i>libc</i>, <i>-lc</i>)</p> <h2>SYNOPSIS</h2>
+<pre><code>#define _GNU_SOURCE         /* See feature_test_macros(7) */
 #include &lt;sys/mman.h&gt;
-int memfd_create(const char *name, unsigned int flags);
-</code></pre>
-<h2>DESCRIPTION</h2>
-<p> <code>memfd_create</code>() creates an anonymous file and returns a file descriptor that refers to it. The file behaves like a regular file, and so can be modified, truncated, memory-mapped, and so on. However, unlike a regular file, it lives in RAM and has a volatile backing storage. Once all references to the file are dropped, it is automatically released. Anonymous memory is used for all backing pages of the file. Therefore, files created by <code>memfd_create</code>() have the same semantics as other anonymous memory allocations such as those allocated using <code><a href="/docs/linux/man/2-mmap/">mmap</a></code>(2) with the <code>MAP_ANONYMOUS</code> flag. </p>
-<p> The initial size of the file is set to 0. Following the call, the file size should be set using <code><a href="/docs/linux/man/2-ftruncate/">ftruncate</a></code>(2). (Alternatively, the file may be populated by calls to <code><a href="/docs/linux/man/2-write/">write</a></code>(2) or similar.) </p>
-<p> The name supplied in <i>name</i> is used as a filename and will be displayed as the target of the corresponding symbolic link in the directory <i>/proc/self/fd/</i>. The displayed name is always prefixed with <i>memfd:</i> and serves only for debugging purposes. Names do not affect the behavior of the file descriptor, and as such multiple files can have the same name without any side effects. </p>
-<p> The following values may be bitwise ORed in <i>flags</i> to change the behavior of <code>memfd_create</code>():</p>
-<dl>
-<dt><code>MFD_CLOEXEC</code></dt>
-<dd> Set the close-on-exec (<code>FD_CLOEXEC</code>) flag on the new file descriptor. See the description of the <code>O_CLOEXEC</code> flag in <code><a href="/docs/linux/man/2-open/">open</a></code>(2) for reasons why this may be useful.</dd>
-<dt><code>MFD_ALLOW_SEALING</code></dt>
-<dd> Allow sealing operations on this file. See the discussion of the <code>F_ADD_SEALS</code> and <code>F_GET_SEALS</code> operations in <code><a href="/docs/linux/man/2-fcntl/">fcntl</a></code>(2), and also NOTES, below. The initial set of seals is empty. If this flag is not set, the initial set of seals will be <code>F_SEAL_SEAL</code>, meaning that no other seals can be set on the file.</dd>
-<dt><code>MFD_HUGETLB</code> (since Linux 4.14)</dt>
-<dd> The anonymous file will be created in the hugetlbfs filesystem using huge pages. See the Linux kernel source file <i>Documentation/admin-guide/mm/hugetlbpage.rst</i> for more information about hugetlbfs. Specifying both <code>MFD_HUGETLB</code> and <code>MFD_ALLOW_SEALING</code> in <i>flags</i> is supported since Linux 4.16.</dd>
-<dt><code>MFD_HUGE_2MB</code>, <code>MFD_HUGE_1GB</code>, <code>&#8230;</code></dt>
-<dd> Used in conjunction with <code>MFD_HUGETLB</code> to select alternative hugetlb page sizes (respectively, 2 MB, 1 GB, &#8230;) on systems that support multiple hugetlb page sizes. Definitions for known huge page sizes are included in the header file <i>&lt;linux/memfd.h&gt;.</i></dd>
-<dd> For details on encoding huge page sizes not included in the header file, see the discussion of the similarly named constants in <code><a href="/docs/linux/man/2-mmap/">mmap</a></code>(2).</dd></dl>
-<p> Unused bits in <i>flags</i> must be 0. </p>
-<p> As its return value, <code>memfd_create</code>() returns a new file descriptor that can be used to refer to the file. This file descriptor is opened for both reading and writing (<code>O_RDWR</code>) and <code>O_LARGEFILE</code> is set for the file descriptor. </p>
-<p> With respect to <code><a href="/docs/linux/man/2-fork/">fork</a></code>(2) and <code><a href="/docs/linux/man/2-execve/">execve</a></code>(2), the usual semantics apply for the file descriptor created by <code>memfd_create</code>(). A copy of the file descriptor is inherited by the child produced by <code><a href="/docs/linux/man/2-fork/">fork</a></code>(2) and refers to the same file. The file descriptor is preserved across <code><a href="/docs/linux/man/2-execve/">execve</a></code>(2), unless the close-on-exec flag has been set.</p>
-<h2>RETURN VALUE</h2>
-<p> On success, <code>memfd_create</code>() returns a new file descriptor. On error, -1 is returned and <i>errno</i> is set to indicate the error.</p>
-<h2>ERRORS</h2>
-<dl>
-<dt><code>EFAULT</code></dt>
-<dd> The address in <i>name</i> points to invalid memory.</dd>
-<dt><code>EINVAL</code></dt>
-<dd> <i>flags</i> included unknown bits.</dd>
-<dt><code>EINVAL</code></dt>
-<dd> <i>name</i> was too long. (The limit is 249 bytes, excluding the terminating null byte.)</dd>
-<dt><code>EINVAL</code></dt>
-<dd> Both <code>MFD_HUGETLB</code> and <code>MFD_ALLOW_SEALING</code> were specified in <i>flags</i>.</dd>
-<dt><code>EMFILE</code></dt>
-<dd> The per-process limit on the number of open file descriptors has been reached.</dd>
-<dt><code>ENFILE</code></dt>
-<dd> The system-wide limit on the total number of open files has been reached.</dd>
-<dt><code>ENOMEM</code></dt>
-<dd> There was insufficient memory to create a new anonymous file.</dd></dl>
-<h2>VERSIONS</h2>
-<p> The <code>memfd_create</code>() system call first appeared in Linux 3.17; glibc support was added in version 2.27.</p>
-<h2>CONFORMING TO</h2>
-<p> The <code>memfd_create</code>() system call is Linux-specific.</p>
-<h2>NOTES</h2>
-<p> The <code>memfd_create</code>() system call provides a simple alternative to manually mounting a <code>tmpfs</code>(5) filesystem and creating and opening a file in that filesystem. The primary purpose of <code>memfd_create</code>() is to create files and associated file descriptors that are used with the file-sealing APIs provided by <code><a href="/docs/linux/man/2-fcntl/">fcntl</a></code>(2). </p>
-<p> The <code>memfd_create</code>() system call also has uses without file sealing (which is why file-sealing is disabled, unless explicitly requested with the <code>MFD_ALLOW_SEALING</code> flag). In particular, it can be used as an alternative to creating files in <i>tmp</i> or as an alternative to using the <code><a href="/docs/linux/man/2-open/">open</a></code>(2) <code>O_TMPFILE</code> in cases where there is no intention to actually link the resulting file into the filesystem.</p>
-<h3>File sealing</h3>
-<p> In the absence of file sealing, processes that communicate via shared memory must either trust each other, or take measures to deal with the possibility that an untrusted peer may manipulate the shared memory region in problematic ways. For example, an untrusted peer might modify the contents of the shared memory at any time, or shrink the shared memory region. The former possibility leaves the local process vulnerable to time-of-check-to-time-of-use race conditions (typically dealt with by copying data from the shared memory region before checking and using it). The latter possibility leaves the local process vulnerable to <code>SIGBUS</code> signals when an attempt is made to access a now-nonexistent location in the shared memory region. (Dealing with this possibility necessitates the use of a handler for the <code>SIGBUS</code> signal.) </p>
-<p> Dealing with untrusted peers imposes extra complexity on code that employs shared memory. Memory sealing enables that extra complexity to be eliminated, by allowing a process to operate secure in the knowledge that its peer can&#8217;t modify the shared memory in an undesired fashion. </p>
-<p> An example of the usage of the sealing mechanism is as follows:</p>
-<dl>
-<dt>1.</dt>
-<dd> The first process creates a <code>tmpfs</code>(5) file using <code>memfd_create</code>(). The call yields a file descriptor used in subsequent steps.</dd>
-<dt>2.</dt>
-<dd> The first process sizes the file created in the previous step using <code><a href="/docs/linux/man/2-ftruncate/">ftruncate</a></code>(2), maps it using <code><a href="/docs/linux/man/2-mmap/">mmap</a></code>(2), and populates the shared memory with the desired data.</dd>
-<dt>3.</dt>
-<dd> The first process uses the <code><a href="/docs/linux/man/2-fcntl/">fcntl</a></code>(2) <code>F_ADD_SEALS</code> operation to place one or more seals on the file, in order to restrict further modifications on the file. (If placing the seal <code>F_SEAL_WRITE</code>, then it will be necessary to first unmap the shared writable mapping created in the previous step. Otherwise, behavior similar to <code>F_SEAL_WRITE</code> can be achieved by using <code>F_SEAL_FUTURE_WRITE</code>, which will prevent future writes via <code><a href="/docs/linux/man/2-mmap/">mmap</a></code>(2) and <code><a href="/docs/linux/man/2-write/">write</a></code>(2) from succeeding while keeping existing shared writable mappings).</dd>
-<dt>4.</dt>
-<dd> A second process obtains a file descriptor for the <code>tmpfs</code>(5) file and maps it. Among the possible ways in which this could happen are the following:</dd>
-<dl>
-<dl>
-<dt>*</dt>
-<dd> The process that called <code>memfd_create</code>() could transfer the resulting file descriptor to the second process via a UNIX domain socket (see <code><a href="/docs/linux/man/7-unix/">unix</a></code>(7) and <code><a href="/docs/linux/man/3-cmsg/">cmsg</a></code>(3)). The second process then maps the file using <code><a href="/docs/linux/man/2-mmap/">mmap</a></code>(2).</dd>
-<dt>*</dt>
-<dd> The second process is created via <code><a href="/docs/linux/man/2-fork/">fork</a></code>(2) and thus automatically inherits the file descriptor and mapping. (Note that in this case and the next, there is a natural trust relationship between the two processes, since they are running under the same user ID. Therefore, file sealing would not normally be necessary.)</dd>
-<dt>*</dt>
-<dd> The second process opens the file <i>/proc/&lt;pid&gt;/fd/&lt;fd&gt;</i>, where <i>&lt;pid&gt;</i> is the PID of the first process (the one that called <code>memfd_create</code>()), and <i>&lt;fd&gt;</i> is the number of the file descriptor returned by the call to <code>memfd_create</code>() in that process. The second process then maps the file using <code><a href="/docs/linux/man/2-mmap/">mmap</a></code>(2).</dd></dl>
-</dl>
-<dt>5.</dt>
-<dd> The second process uses the <code><a href="/docs/linux/man/2-fcntl/">fcntl</a></code>(2) <code>F_GET_SEALS</code> operation to retrieve the bit mask of seals that has been applied to the file. This bit mask can be inspected in order to determine what kinds of restrictions have been placed on file modifications. If desired, the second process can apply further seals to impose additional restrictions (so long as the <code>F_SEAL_SEAL</code> seal has not yet been applied).</dd></dl>
-<h2>EXAMPLES</h2>
-<p> Below are shown two example programs that demonstrate the use of <code>memfd_create</code>() and the file sealing API. </p>
-<p> The first program, <i>t_memfd_create.c</i>, creates a <code>tmpfs</code>(5) file using <code>memfd_create</code>(), sets a size for the file, maps it into memory, and optionally places some seals on the file. The program accepts up to three command-line arguments, of which the first two are required. The first argument is the name to associate with the file, the second argument is the size to be set for the file, and the optional third argument is a string of characters that specify seals to be set on file. </p>
-<p> The second program, <i>t_get_seals.c</i>, can be used to open an existing file that was created via <code>memfd_create</code>() and inspect the set of seals that have been applied to that file. </p>
-<p> The following shell session demonstrates the use of these programs. First we create a <code>tmpfs</code>(5) file and set some seals on it: </p>
-<p> $ <code>./t_memfd_create my_memfd_file 4096 sw &amp;</code> [1] 11775 PID: 11775; fd: 3; /proc/11775/fd/3 </p>
-<p> At this point, the <i>t_memfd_create</i> program continues to run in the background. From another program, we can obtain a file descriptor for the file created by <code>memfd_create</code>() by opening the <i>/proc/[pid]/fd</i> file that corresponds to the file descriptor opened by <code>memfd_create</code>(). Using that pathname, we inspect the content of the <i>/proc/[pid]/fd</i> symbolic link, and use our <i>t_get_seals</i> program to view the seals that have been placed on the file: </p>
-<p> $ <code>readlink /proc/11775/fd/3</code> /memfd:my_memfd_file (deleted) $ <code>./t_get_seals /proc/11775/fd/3</code> Existing seals: WRITE SHRINK</p>
-<h3>Program source: t_memfd_create.c</h3>
-<p> #define _GNU_SOURCE #include &lt;stdint.h&gt; #include &lt;sys/mman.h&gt; #include &lt;fcntl.h&gt; #include &lt;stdlib.h&gt; #include &lt;unistd.h&gt; #include &lt;string.h&gt; #include &lt;stdio.h&gt; </p>
-<p> #define errExit(msg) do { perror(msg); exit(EXIT_FAILURE); \<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}&nbsp;while&nbsp;(0) </p>
-<p> int main(int argc, char *argv[]) {<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;int fd;<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;unsigned int seals;<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;char&nbsp;*addr;<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;char&nbsp;*name,&nbsp;*seals_arg;<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;ssize_t len; </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(argc&nbsp;&lt;&nbsp;3)&nbsp;{<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fprintf(stderr,&nbsp;&quot;%s name size&nbsp;[seals]
-&quot;, argv[0]);<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fprintf(stderr,&nbsp;&quot;	&#8217;seals&#8217;&nbsp;can contain any of the&nbsp;&quot;<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;following characters:
-&quot;);<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fprintf(stderr,&nbsp;&quot;		g &#8211; F_SEAL_GROW
-&quot;);<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fprintf(stderr,&nbsp;&quot;		s &#8211; F_SEAL_SHRINK
-&quot;);<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fprintf(stderr,&nbsp;&quot;		w &#8211; F_SEAL_WRITE
-&quot;);<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fprintf(stderr,&nbsp;&quot;		W &#8211; F_SEAL_FUTURE_WRITE
-&quot;);<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fprintf(stderr,&nbsp;&quot;		S &#8211; F_SEAL_SEAL
-&quot;);<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_FAILURE);<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;} </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;name&nbsp;=&nbsp;argv[1];<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;len&nbsp;=&nbsp;atoi(argv[2]);<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;seals_arg&nbsp;=&nbsp;argv[3]; </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Create an anonymous file in tmpfs;&nbsp;allow seals to be<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;placed on the file&nbsp;*/ </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;fd&nbsp;=&nbsp;memfd_create(name, MFD_ALLOW_SEALING);<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(fd&nbsp;==&nbsp;-1)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;errExit(&quot;memfd_create&quot;); </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Size the file as specified on the command line&nbsp;*/ </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(ftruncate(fd, len)&nbsp;==&nbsp;-1)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;errExit(&quot;truncate&quot;); </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;PID:&nbsp;%jd;&nbsp;fd:&nbsp;%d;&nbsp;/proc/%jd/fd/%d
-&quot;,<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(intmax_t)&nbsp;getpid(), fd,&nbsp;(intmax_t)&nbsp;getpid(), fd); </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Code to map the file and populate the mapping with data<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;omitted&nbsp;*/ </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;If a&nbsp;&#8216;seals&#8217;&nbsp;command-line argument was supplied, set some<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;seals on the file&nbsp;*/ </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(seals_arg&nbsp;!=&nbsp;NULL)&nbsp;{<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;seals&nbsp;=&nbsp;0; </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(strchr(seals_arg,&nbsp;&#8216;g&#8217;)&nbsp;!=&nbsp;NULL)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;seals |=&nbsp;F_SEAL_GROW;<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(strchr(seals_arg,&nbsp;&#8216;s&#8217;)&nbsp;!=&nbsp;NULL)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;seals |=&nbsp;F_SEAL_SHRINK;<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(strchr(seals_arg,&nbsp;&#8216;w&#8217;)&nbsp;!=&nbsp;NULL)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;seals |=&nbsp;F_SEAL_WRITE;<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(strchr(seals_arg,&nbsp;&#8216;W&#8217;)&nbsp;!=&nbsp;NULL)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;seals |=&nbsp;F_SEAL_FUTURE_WRITE;<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(strchr(seals_arg,&nbsp;&#8216;S&#8217;)&nbsp;!=&nbsp;NULL)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;seals |=&nbsp;F_SEAL_SEAL; </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(fcntl(fd, F_ADD_SEALS, seals)&nbsp;==&nbsp;-1)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;errExit(&quot;fcntl&quot;);<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;} </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Keep running, so that the file created by memfd_create()<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;continues to exist&nbsp;*/ </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;pause(); </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_SUCCESS); }</p>
-<h3>Program source: t_get_seals.c</h3>
-<p> #define _GNU_SOURCE #include &lt;sys/mman.h&gt; #include &lt;fcntl.h&gt; #include &lt;unistd.h&gt; #include &lt;stdlib.h&gt; #include &lt;string.h&gt; #include &lt;stdio.h&gt; </p>
-<p> #define errExit(msg) do { perror(msg); exit(EXIT_FAILURE); \<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}&nbsp;while&nbsp;(0) </p>
-<p> int main(int argc, char *argv[]) {<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;int fd;<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;unsigned int seals; </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(argc&nbsp;!=&nbsp;2)&nbsp;{<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fprintf(stderr,&nbsp;&quot;%s&nbsp;/proc/PID/fd/FD
-&quot;, argv[0]);<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_FAILURE);<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;} </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;fd&nbsp;=&nbsp;open(argv[1], O_RDWR);<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(fd&nbsp;==&nbsp;-1)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;errExit(&quot;open&quot;); </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;seals&nbsp;=&nbsp;fcntl(fd, F_GET_SEALS);<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(seals&nbsp;==&nbsp;-1)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;errExit(&quot;fcntl&quot;); </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;Existing seals:&quot;);<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(seals&nbsp;&amp;&nbsp;F_SEAL_SEAL)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;&nbsp;SEAL&quot;);<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(seals&nbsp;&amp;&nbsp;F_SEAL_GROW)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;&nbsp;GROW&quot;);<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(seals&nbsp;&amp;&nbsp;F_SEAL_WRITE)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;&nbsp;WRITE&quot;);<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(seals&nbsp;&amp;&nbsp;F_SEAL_FUTURE_WRITE)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;&nbsp;FUTURE_WRITE&quot;);<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(seals&nbsp;&amp;&nbsp;F_SEAL_SHRINK)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;&nbsp;SHRINK&quot;);<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;
-&quot;); </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Code to map the file and access the contents of the<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;resulting mapping omitted&nbsp;*/ </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_SUCCESS); }</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/2-fcntl/">fcntl</a></code>(2), <code><a href="/docs/linux/man/2-ftruncate/">ftruncate</a></code>(2), <code><a href="/docs/linux/man/2-mmap/">mmap</a></code>(2), <code><a href="/docs/linux/man/2-shmget/">shmget</a></code>(2), <code><a href="/docs/linux/man/3-shm_open/">shm_open</a></code>(3)</p>
-<h2>COLOPHON</h2>
-<p> This page is part of release 5.10 of the Linux <i>man-pages</i> project. A description of the project, information about reporting bugs, and the latest version of this page, can be found at <a rel="nofollow" href="https://www.kernel.org/doc/man-pages/.">https://www.kernel.org/doc/man-pages/.</a> </p>
+int memfd_create(const char *name, unsigned int flags);</code></pre><h2>DESCRIPTION</h2>
+<p><b>memfd_create</b>() creates an anonymous file and returns a file descriptor that refers to it. The file behaves like a regular file, and so can be modified, truncated, memory-mapped, and so on. However, unlike a regular file, it lives in RAM and has a volatile backing storage. Once all references to the file are dropped, it is automatically released. Anonymous memory is used for all backing pages of the file. Therefore, files created by <b>memfd_create</b>() have the same semantics as other anonymous memory allocations such as those allocated using <b><a href="/docs/linux/man/2-mmap/">mmap</a></b>(2) with the <b>MAP_ANONYMOUS</b> flag.</p>
+<p>The initial size of the file is set to 0. Following the call, the file size should be set using <b><a href="/docs/linux/man/2-ftruncate/">ftruncate</a></b>(2). (Alternatively, the file may be populated by calls to <b><a href="/docs/linux/man/2-write/">write</a></b>(2) or similar.)</p>
+<p>The name supplied in <i>name</i> is used as a filename and will be displayed as the target of the corresponding symbolic link in the directory <i>/proc/self/fd/</i>. The displayed name is always prefixed with <i>memfd:</i> and serves only for debugging purposes. Names do not affect the behavior of the file descriptor, and as such multiple files can have the same name without any side effects.</p>
+<p>The following values may be bitwise ORed in <i>flags</i> to change the behavior of <b>memfd_create</b>():</p>
+<dl> 
+<dt><b>MFD_CLOEXEC</b></dt> 
+<dd>Set the close-on-exec (<b>FD_CLOEXEC</b>) flag on the new file descriptor. See the description of the <b>O_CLOEXEC</b> flag in <b><a href="/docs/linux/man/2-open/">open</a></b>(2) for reasons why this may be useful.</dd> 
+<dt><b>MFD_ALLOW_SEALING</b></dt> 
+<dd>Allow sealing operations on this file. See the discussion of the <b>F_ADD_SEALS</b> and <b>F_GET_SEALS</b> operations in <b><a href="/docs/linux/man/2-fcntl/">fcntl</a></b>(2), and also NOTES, below. The initial set of seals is empty. If this flag is not set, the initial set of seals will be <b>F_SEAL_SEAL</b>, meaning that no other seals can be set on the file.</dd> 
+<dt><b>MFD_HUGETLB</b> (since Linux 4.14)</dt> 
+<dd>The anonymous file will be created in the hugetlbfs filesystem using huge pages. See the Linux kernel source file <i>Documentation/admin-guide/mm/hugetlbpage.rst</i> for more information about hugetlbfs. Specifying both <b>MFD_HUGETLB</b> and <b>MFD_ALLOW_SEALING</b> in <i>flags</i> is supported since Linux 4.16.</dd> 
+<dt><b>MFD_HUGE_2MB</b></dt> 
+ 
+<dt><b>MFD_HUGE_1GB</b></dt> 
+ 
+<dt>...</dt> 
+<dd>Used in conjunction with <b>MFD_HUGETLB</b> to select alternative hugetlb page sizes (respectively, 2 MB, 1 GB, ...) on systems that support multiple hugetlb page sizes. Definitions for known huge page sizes are included in the header file <i>&lt;linux/memfd.h&gt;.</i></dd>
+<dd>For details on encoding huge page sizes not included in the header file, see the discussion of the similarly named constants in <b><a href="/docs/linux/man/2-mmap/">mmap</a></b>(2).</dd></dl>
+<p>Unused bits in <i>flags</i> must be 0.</p>
+<p>As its return value, <b>memfd_create</b>() returns a new file descriptor that can be used to refer to the file. This file descriptor is opened for both reading and writing (<b>O_RDWR</b>) and <b>O_LARGEFILE</b> is set for the file descriptor.</p>
+<p>With respect to <b><a href="/docs/linux/man/2-fork/">fork</a></b>(2) and <b><a href="/docs/linux/man/2-execve/">execve</a></b>(2), the usual semantics apply for the file descriptor created by <b>memfd_create</b>(). A copy of the file descriptor is inherited by the child produced by <b><a href="/docs/linux/man/2-fork/">fork</a></b>(2) and refers to the same file. The file descriptor is preserved across <b><a href="/docs/linux/man/2-execve/">execve</a></b>(2), unless the close-on-exec flag has been set.</p> <h2>RETURN VALUE</h2>
+<p>On success, <b>memfd_create</b>() returns a new file descriptor. On error, -1 is returned and <i>errno</i> is set to indicate the error.</p> <h2>ERRORS</h2>
+<dl> 
+<dt><b>EFAULT</b></dt> 
+<dd>The address in <i>name</i> points to invalid memory.</dd> 
+<dt><b>EINVAL</b></dt> 
+<dd><i>flags</i> included unknown bits.</dd> 
+<dt><b>EINVAL</b></dt> 
+<dd><i>name</i> was too long. (The limit is 249 bytes, excluding the terminating null byte.)</dd> 
+<dt><b>EINVAL</b></dt> 
+<dd>Both <b>MFD_HUGETLB</b> and <b>MFD_ALLOW_SEALING</b> were specified in <i>flags</i>.</dd> 
+<dt><b>EMFILE</b></dt> 
+<dd>The per-process limit on the number of open file descriptors has been reached.</dd> 
+<dt><b>ENFILE</b></dt> 
+<dd>The system-wide limit on the total number of open files has been reached.</dd> 
+<dt><b>ENOMEM</b></dt> 
+<dd>There was insufficient memory to create a new anonymous file.</dd> 
+<dt><b>EPERM</b></dt> 
+<dd>The <b>MFD_HUGETLB</b> flag was specified, but the caller was not privileged (did not have the <b>CAP_IPC_LOCK</b> capability) and is not a member of the <i>hugetlb_shm_group</i> group; see the description of <i>/proc/sys/vm/hugetlb_shm_group</i> in <b>proc_sys_vm</b>(5).</dd>
+</dl> <h2>STANDARDS</h2>
+<p>Linux.</p> <h2>HISTORY</h2>
+<p>Linux 3.17, glibc 2.27.</p> <h2>NOTES</h2>
+<p>The <b>memfd_create</b>() system call provides a simple alternative to manually mounting a <b>tmpfs</b>(5) filesystem and creating and opening a file in that filesystem. The primary purpose of <b>memfd_create</b>() is to create files and associated file descriptors that are used with the file-sealing APIs provided by <b><a href="/docs/linux/man/2-fcntl/">fcntl</a></b>(2).</p>
+<p>The <b>memfd_create</b>() system call also has uses without file sealing (which is why file-sealing is disabled, unless explicitly requested with the <b>MFD_ALLOW_SEALING</b> flag). In particular, it can be used as an alternative to creating files in <i>tmp</i> or as an alternative to using the <b><a href="/docs/linux/man/2-open/">open</a></b>(2) <b>O_TMPFILE</b> in cases where there is no intention to actually link the resulting file into the filesystem.</p> <h3>File sealing</h3>
+<p>In the absence of file sealing, processes that communicate via shared memory must either trust each other, or take measures to deal with the possibility that an untrusted peer may manipulate the shared memory region in problematic ways. For example, an untrusted peer might modify the contents of the shared memory at any time, or shrink the shared memory region. The former possibility leaves the local process vulnerable to time-of-check-to-time-of-use race conditions (typically dealt with by copying data from the shared memory region before checking and using it). The latter possibility leaves the local process vulnerable to <b>SIGBUS</b> signals when an attempt is made to access a now-nonexistent location in the shared memory region. (Dealing with this possibility necessitates the use of a handler for the <b>SIGBUS</b> signal.)</p>
+<p>Dealing with untrusted peers imposes extra complexity on code that employs shared memory. Memory sealing enables that extra complexity to be eliminated, by allowing a process to operate secure in the knowledge that its peer can't modify the shared memory in an undesired fashion.</p>
+<p>An example of the usage of the sealing mechanism is as follows:</p>
+<dl> 
+<dt>(1)</dt> 
+<dd>The first process creates a <b>tmpfs</b>(5) file using <b>memfd_create</b>(). The call yields a file descriptor used in subsequent steps.</dd> 
+<dt>(2)</dt> 
+<dd>The first process sizes the file created in the previous step using <b><a href="/docs/linux/man/2-ftruncate/">ftruncate</a></b>(2), maps it using <b><a href="/docs/linux/man/2-mmap/">mmap</a></b>(2), and populates the shared memory with the desired data.</dd> 
+<dt>(3)</dt> 
+<dd>The first process uses the <b><a href="/docs/linux/man/2-fcntl/">fcntl</a></b>(2) <b>F_ADD_SEALS</b> operation to place one or more seals on the file, in order to restrict further modifications on the file. (If placing the seal <b>F_SEAL_WRITE</b>, then it will be necessary to first unmap the shared writable mapping created in the previous step. Otherwise, behavior similar to <b>F_SEAL_WRITE</b> can be achieved by using <b>F_SEAL_FUTURE_WRITE</b>, which will prevent future writes via <b><a href="/docs/linux/man/2-mmap/">mmap</a></b>(2) and <b><a href="/docs/linux/man/2-write/">write</a></b>(2) from succeeding while keeping existing shared writable mappings).</dd> 
+<dt>(4)</dt> 
+<dd>A second process obtains a file descriptor for the <b>tmpfs</b>(5) file and maps it. Among the possible ways in which this could happen are the following:</dd>
+</dl> <dl> 
+<dt>•</dt> 
+<dd>The process that called <b>memfd_create</b>() could transfer the resulting file descriptor to the second process via a UNIX domain socket (see <b><a href="/docs/linux/man/7-unix/">unix</a></b>(7) and <b><a href="/docs/linux/man/3-cmsg/">cmsg</a></b>(3)). The second process then maps the file using <b><a href="/docs/linux/man/2-mmap/">mmap</a></b>(2).</dd> 
+<dt>•</dt> 
+<dd>The second process is created via <b><a href="/docs/linux/man/2-fork/">fork</a></b>(2) and thus automatically inherits the file descriptor and mapping. (Note that in this case and the next, there is a natural trust relationship between the two processes, since they are running under the same user ID. Therefore, file sealing would not normally be necessary.)</dd> 
+<dt>•</dt> 
+<dd>The second process opens the file <i>/proc/</i>pid<i>/fd/</i>fd, where <i>&lt;pid&gt;</i> is the PID of the first process (the one that called <b>memfd_create</b>()), and <i>&lt;fd&gt;</i> is the number of the file descriptor returned by the call to <b>memfd_create</b>() in that process. The second process then maps the file using <b><a href="/docs/linux/man/2-mmap/">mmap</a></b>(2).</dd>
+</dl> <dl> 
+<dt>(5)</dt> 
+<dd>The second process uses the <b><a href="/docs/linux/man/2-fcntl/">fcntl</a></b>(2) <b>F_GET_SEALS</b> operation to retrieve the bit mask of seals that has been applied to the file. This bit mask can be inspected in order to determine what kinds of restrictions have been placed on file modifications. If desired, the second process can apply further seals to impose additional restrictions (so long as the <b>F_SEAL_SEAL</b> seal has not yet been applied).</dd>
+</dl> <h2>EXAMPLES</h2>
+<p>Below are shown two example programs that demonstrate the use of <b>memfd_create</b>() and the file sealing API.</p>
+<p>The first program, <i>t_memfd_create.c</i>, creates a <b>tmpfs</b>(5) file using <b>memfd_create</b>(), sets a size for the file, maps it into memory, and optionally places some seals on the file. The program accepts up to three command-line arguments, of which the first two are required. The first argument is the name to associate with the file, the second argument is the size to be set for the file, and the optional third argument is a string of characters that specify seals to be set on the file.</p>
+<p>The second program, <i>t_get_seals.c</i>, can be used to open an existing file that was created via <b>memfd_create</b>() and inspect the set of seals that have been applied to that file.</p>
+<p>The following shell session demonstrates the use of these programs. First we create a <b>tmpfs</b>(5) file and set some seals on it:</p>
+
+<pre>$<b> ./t_memfd_create my_memfd_file 4096 sw &amp;</b>
+[1] 11775
+PID: 11775; fd: 3; /proc/11775/fd/3
+</pre><p>At this point, the <i>t_memfd_create</i> program continues to run in the background. From another program, we can obtain a file descriptor for the file created by <b>memfd_create</b>() by opening the <i>/proc/</i>pid<i>/fd</i> file that corresponds to the file descriptor opened by <b>memfd_create</b>(). Using that pathname, we inspect the content of the <i>/proc/</i>pid<i>/fd</i> symbolic link, and use our <i>t_get_seals</i> program to view the seals that have been placed on the file:</p>
+
+<pre>$<b> readlink /proc/11775/fd/3</b>;
+/memfd:my_memfd_file (deleted)
+$<b> ./t_get_seals /proc/11775/fd/3</b>;
+Existing seals: WRITE SHRINK
+</pre><h3>Program source: t_memfd_create.c</h3>
+
+<pre>#define _GNU_SOURCE
+#include &lt;err.h&gt;
+#include &lt;fcntl.h&gt;
+#include &lt;stdint.h&gt;
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;string.h&gt;
+#include &lt;sys/mman.h&gt;
+#include &lt;sys/types.h&gt;
+#include &lt;unistd.h&gt;
+int
+main(int argc, char *argv[])
+{
+    int           fd;
+    char          *name, *seals_arg;
+    ssize_t       size;
+    unsigned int  seals;
+    if (argc &lt; 3) {
+        fprintf(stderr, &quot;%s name size [seals]\n&quot;, argv[0]);
+        fprintf(stderr, &quot;\t'seals' can contain any of the &quot;
+                &quot;following characters:\n&quot;);
+        fprintf(stderr, &quot;\t\tg - F_SEAL_GROW\n&quot;);
+        fprintf(stderr, &quot;\t\ts - F_SEAL_SHRINK\n&quot;);
+        fprintf(stderr, &quot;\t\tw - F_SEAL_WRITE\n&quot;);
+        fprintf(stderr, &quot;\t\tW - F_SEAL_FUTURE_WRITE\n&quot;);
+        fprintf(stderr, &quot;\t\tS - F_SEAL_SEAL\n&quot;);
+        exit(EXIT_FAILURE);
+    }
+    name = argv[1];
+    size = atoi(argv[2]);
+    seals_arg = argv[3];
+    /* Create an anonymous file in tmpfs; allow seals to be
+       placed on the file.  */
+    fd = memfd_create(name, MFD_ALLOW_SEALING);
+    if (fd == -1)
+        err(EXIT_FAILURE, &quot;memfd_create&quot;);
+    /* Size the file as specified on the command line.  */
+    if (ftruncate(fd, size) == -1)
+        err(EXIT_FAILURE, &quot;truncate&quot;);
+    printf(&quot;PID: %jd; fd: %d; /proc/%jd/fd/%d\n&quot;,
+           (intmax_t) getpid(), fd, (intmax_t) getpid(), fd);
+    /* Code to map the file and populate the mapping with data
+       omitted.  */
+    /* If a 'seals' command-line argument was supplied, set some
+       seals on the file.  */
+    if (seals_arg != NULL) {
+        seals = 0;
+        if (strchr(seals_arg, 'g') != NULL)
+            seals |= F_SEAL_GROW;
+        if (strchr(seals_arg, 's') != NULL)
+            seals |= F_SEAL_SHRINK;
+        if (strchr(seals_arg, 'w') != NULL)
+            seals |= F_SEAL_WRITE;
+        if (strchr(seals_arg, 'W') != NULL)
+            seals |= F_SEAL_FUTURE_WRITE;
+        if (strchr(seals_arg, 'S') != NULL)
+            seals |= F_SEAL_SEAL;
+        if (fcntl(fd, F_ADD_SEALS, seals) == -1)
+            err(EXIT_FAILURE, &quot;fcntl&quot;);
+    }
+    /* Keep running, so that the file created by memfd_create()
+       continues to exist.  */
+    pause();
+    exit(EXIT_SUCCESS);
+}
+</pre> <h3>Program source: t_get_seals.c</h3>
+
+<pre>#define _GNU_SOURCE
+#include &lt;err.h&gt;
+#include &lt;fcntl.h&gt;
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+int
+main(int argc, char *argv[])
+{
+    int           fd;
+    unsigned int  seals;
+    if (argc != 2) {
+        fprintf(stderr, &quot;%s /proc/PID/fd/FD\n&quot;, argv[0]);
+        exit(EXIT_FAILURE);
+    }
+    fd = open(argv[1], O_RDWR);
+    if (fd == -1)
+        err(EXIT_FAILURE, &quot;open&quot;);
+    seals = fcntl(fd, F_GET_SEALS);
+    if (seals == -1)
+        err(EXIT_FAILURE, &quot;fcntl&quot;);
+    printf(&quot;Existing seals:&quot;);
+    if (seals &amp; F_SEAL_SEAL)
+        printf(&quot; SEAL&quot;);
+    if (seals &amp; F_SEAL_GROW)
+        printf(&quot; GROW&quot;);
+    if (seals &amp; F_SEAL_WRITE)
+        printf(&quot; WRITE&quot;);
+    if (seals &amp; F_SEAL_FUTURE_WRITE)
+        printf(&quot; FUTURE_WRITE&quot;);
+    if (seals &amp; F_SEAL_SHRINK)
+        printf(&quot; SHRINK&quot;);
+    printf(&quot;\n&quot;);
+    /* Code to map the file and access the contents of the
+       resulting mapping omitted.  */
+    exit(EXIT_SUCCESS);
+}
+</pre> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/2-fcntl/">fcntl</a></b>(2), <b><a href="/docs/linux/man/2-ftruncate/">ftruncate</a></b>(2), <b>memfd_secret</b>(2), <b><a href="/docs/linux/man/2-mmap/">mmap</a></b>(2), <b><a href="/docs/linux/man/2-shmget/">shmget</a></b>(2), <b><a href="/docs/linux/man/3-shm_open/">shm_open</a></b>(3)</p>
