@@ -1159,10 +1159,7 @@ curl --url-query &quot;+name=%20foo&quot; https://example.com</pre> <p>Added in 
 <dd>The URL that was fetched last. This is most meaningful if you have told curl to follow location: headers.</dd> 
 <dt>xfer_id</dt> 
 <dd>The numerical identifier of the last transfer done. -1 if no transfer has been started yet for the handle. The transfer id is unique among all transfers performed using the same connection cache. (Added in 8.2.0)</dd>
-</dl> <dl> 
- 
-<dd>TIME OUTPUT FORMAT <p>To show time with &quot;%time{}&quot; the characters within &quot;{}&quot; create a special format string that may contain special character sequences called conversion specifications. Each conversion specification starts with &quot;%&quot; and is followed by a character that instructs curl to output a particular time detail. All other characters used are displayed as-is.</p> <p>The following conversion specification are available:</p> </dd>
-</dl> <dl> 
+<dd>TIME OUTPUT FORMAT <p>To show time with &quot;%time{}&quot; the characters within &quot;{}&quot; create a special format string that may contain special character sequences called conversion specifications. Each conversion specification starts with &quot;%&quot; and is followed by a character that instructs curl to output a particular time detail. All other characters used are displayed as-is.</p> <p>The following conversion specification are available:</p> </dd></dl> <dl> 
 <dt>%a</dt> 
 <dd>The abbreviated name of the day of the week according to the current locale.</dd> 
 <dt>%A</dt> 

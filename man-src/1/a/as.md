@@ -5,1198 +5,1258 @@ name: "as"
 section: "1"
 letter: "a"
 url: "/docs/linux/man/1-as/"
-description: "AS – the portable GNU assembler."
+description: "as – the portable GNU assembler."
 ---
 
-<p> AS &#8211; the portable GNU assembler. </p>
-<h2>SYNOPSIS</h2>
-<p> as [<code>-a</code>[<code>cdghlns</code>][=<i>file</i>]] [<code>--alternate</code>] [<code>-D</code>]<br/>
-&nbsp;[<code>--compress-debug-sections</code>]&nbsp;&nbsp;[<code>--nocompress-debug-sections</code>]<br/>
-&nbsp;[<code>--debug-prefix-map</code>&nbsp;<i>old</i>=<i>new</i>]<br/>
-&nbsp;[<code>--defsym</code>&nbsp;<i>sym</i>=<i>val</i>]&nbsp;[<code>-f</code>]&nbsp;[<code>-g</code>]&nbsp;[<code>--gstabs</code>]<br/>
-&nbsp;[<code>--gstabs+</code>]&nbsp;[<code>--gdwarf-&lt;N&gt;</code>]&nbsp;[<code>--gdwarf-sections</code>]<br/>
-&nbsp;[<code>--gdwarf-cie-version</code>=<i></i><i>VERSION</i><i></i>]<br/>
-&nbsp;[<code>--help</code>]&nbsp;[<code>-I</code>&nbsp;<i>dir</i>]&nbsp;[<code>-J</code>]<br/>
-&nbsp;[<code>-K</code>]&nbsp;[<code>-L</code>]&nbsp;[<code>--listing-lhs-width</code>=<i></i><i>NUM</i><i></i>]<br/>
-&nbsp;[<code>--listing-lhs-width2</code>=<i></i><i>NUM</i><i></i>]&nbsp;[<code>--listing-rhs-width</code>=<i></i><i>NUM</i><i></i>]<br/>
-&nbsp;[<code>--listing-cont-lines</code>=<i></i><i>NUM</i><i></i>]&nbsp;[<code>--keep-locals</code>]<br/>
-&nbsp;[<code>--no-pad-sections</code>]<br/>
-&nbsp;[<code>-o</code>&nbsp;<i>objfile</i>]&nbsp;[<code>-R</code>]<br/>
-&nbsp;[<code>--statistics</code>]<br/>
-&nbsp;[<code>-v</code>]&nbsp;[<code>-version</code>]&nbsp;[<code>--version</code>]<br/>
-&nbsp;[<code>-W</code>]&nbsp;[<code>--warn</code>]&nbsp;[<code>--fatal-warnings</code>]&nbsp;[<code>-w</code>]&nbsp;[<code>-x</code>]<br/>
-&nbsp;[<code>-Z</code>]&nbsp;[<code>@</code><i></i><i>FILE</i><i></i>]<br/>
-&nbsp;[<code>--sectname-subst</code>]&nbsp;[<code>--size-check=[error|warning]</code>]<br/>
-&nbsp;[<code>--elf-stt-common=[no|yes]</code>]<br/>
-&nbsp;[<code>--generate-missing-build-notes=[no|yes]</code>]<br/>
-&nbsp;[<code>--multibyte-handling=[allow|warn|warn-sym-only]</code>]<br/>
-&nbsp;[<code>--target-help</code>]&nbsp;[<i>target-options</i>]<br/>
-&nbsp;[<code>&#8212;</code>|<i>files</i>&nbsp;&#8230;]</p>
-<h2>TARGET</h2>
-<p> <i>Target AArch64 options:</i><br/>
-&nbsp;&nbsp;&nbsp;[<code>-EB</code>|<code>-EL</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mabi</code>=<i></i><i>ABI</i><i></i>] </p>
-<p> <i>Target Alpha options:</i><br/>
-&nbsp;&nbsp;&nbsp;[<code>-m</code><i>cpu</i>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mdebug</code>&nbsp;|&nbsp;<code>-no-mdebug</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-replace</code>&nbsp;|&nbsp;<code>-noreplace</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-relax</code>]&nbsp;[<code>-g</code>]&nbsp;[<code>-G</code><i>size</i>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-F</code>]&nbsp;[<code>-32addr</code>] </p>
-<p> <i>Target </i><i>ARC</i><i> options:</i><br/>
-&nbsp;&nbsp;&nbsp;[<code>-mcpu=</code><i>cpu</i>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mA6</code>|<code>-mARC600</code>|<code>-mARC601</code>|<code>-mA7</code>|<code>-mARC700</code>|<code>-mEM</code>|<code>-mHS</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mcode-density</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mrelax</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-EB</code>|<code>-EL</code>] </p>
-<p> <i>Target </i><i>ARM</i><i> options:</i><br/>
-&nbsp;&nbsp;&nbsp;[<code>-mcpu</code>=<i>processor</i>[+<i>extension</i>&#8230;]]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-march</code>=<i>architecture</i>[+<i>extension</i>&#8230;]]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mfpu</code>=<i>floating-point-format</i>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mfloat-abi</code>=<i>abi</i>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-meabi</code>=<i>ver</i>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mthumb</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-EB</code>|<code>-EL</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mapcs-32</code>|<code>-mapcs-26</code>|<code>-mapcs-float</code>|<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;<code>-mapcs-reentrant</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mthumb-interwork</code>]&nbsp;[<code>-k</code>] </p>
-<p> <i>Target Blackfin options:</i><br/>
-&nbsp;&nbsp;&nbsp;[<code>-mcpu</code>=<i>processor</i>[-<i>sirevision</i>]]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mfdpic</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mno-fdpic</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mnopic</code>] </p>
-<p> <i>Target </i><i>BPF</i><i> options:</i><br/>
-&nbsp;&nbsp;&nbsp;[<code>-EL</code>]&nbsp;[<code>-EB</code>] </p>
-<p> <i>Target </i><i>CRIS</i><i> options:</i><br/>
-&nbsp;&nbsp;&nbsp;[<code>--underscore</code>&nbsp;|&nbsp;<code>--no-underscore</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>--pic</code>]&nbsp;[<code>-N</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>--emulation=criself</code>&nbsp;|&nbsp;<code>--emulation=crisaout</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>--march=v0_v10</code>&nbsp;|&nbsp;<code>--march=v10</code>&nbsp;|&nbsp;<code>--march=v32</code>&nbsp;|&nbsp;<code>--march=common_v10_v32</code>] </p>
-<p> <i>Target C-SKY options:</i><br/>
-&nbsp;&nbsp;&nbsp;[<code>-march=</code><i>arch</i>]&nbsp;[<code>-mcpu=</code><i>cpu</i>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-EL</code>]&nbsp;[<code>-mlittle-endian</code>]&nbsp;[<code>-EB</code>]&nbsp;[<code>-mbig-endian</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-fpic</code>]&nbsp;[<code>-pic</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mljump</code>]&nbsp;[<code>-mno-ljump</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-force2bsr</code>]&nbsp;[<code>-mforce2bsr</code>]&nbsp;[<code>-no-force2bsr</code>]&nbsp;[<code>-mno-force2bsr</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-jsri2bsr</code>]&nbsp;[<code>-mjsri2bsr</code>]&nbsp;[<code>-no-jsri2bsr</code>&nbsp;]&nbsp;[<code>-mno-jsri2bsr</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mnolrw</code>&nbsp;]&nbsp;[<code>-mno-lrw</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-melrw</code>]&nbsp;[<code>-mno-elrw</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mlaf</code>&nbsp;]&nbsp;[<code>-mliterals-after-func</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mno-laf</code>]&nbsp;[<code>-mno-literals-after-func</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mlabr</code>]&nbsp;[<code>-mliterals-after-br</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mno-labr</code>]&nbsp;[<code>-mnoliterals-after-br</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mistack</code>]&nbsp;[<code>-mno-istack</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mhard-float</code>]&nbsp;[<code>-mmp</code>]&nbsp;[<code>-mcp</code>]&nbsp;[<code>-mcache</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-msecurity</code>]&nbsp;[<code>-mtrust</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mdsp</code>]&nbsp;[<code>-medsp</code>]&nbsp;[<code>-mvdsp</code>] </p>
-<p> <i>Target D10V options:</i><br/>
-&nbsp;&nbsp;&nbsp;[<code>-O</code>] </p>
-<p> <i>Target D30V options:</i><br/>
-&nbsp;&nbsp;&nbsp;[<code>-O</code>|<code>-n</code>|<code>-N</code>] </p>
-<p> <i>Target </i><i>EPIPHANY</i><i> options:</i><br/>
-&nbsp;&nbsp;&nbsp;[<code>-mepiphany</code>|<code>-mepiphany16</code>] </p>
-<p> <i>Target H8/300 options:</i><br/>
-&nbsp;&nbsp;&nbsp;[-h-tick-hex] </p>
-<p> <i>Target i386 options:</i><br/>
-&nbsp;&nbsp;&nbsp;[<code>--32</code>|<code>--x32</code>|<code>--64</code>]&nbsp;[<code>-n</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-march</code>=<i></i><i>CPU</i><i></i>[+<i></i><i>EXTENSION</i><i></i>&#8230;]]&nbsp;[<code>-mtune</code>=<i></i><i>CPU</i><i></i>] </p>
-<p> <i>Target </i><i>IA-64</i><i> options:</i><br/>
-&nbsp;&nbsp;&nbsp;[<code>-mconstant-gp</code>|<code>-mauto-pic</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-milp32</code>|<code>-milp64</code>|<code>-mlp64</code>|<code>-mp64</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mle</code>|<code>mbe</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mtune=itanium1</code>|<code>-mtune=itanium2</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-munwind-check=warning</code>|<code>-munwind-check=error</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mhint.b=ok</code>|<code>-mhint.b=warning</code>|<code>-mhint.b=error</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-x</code>|<code>-xexplicit</code>]&nbsp;[<code>-xauto</code>]&nbsp;[<code>-xdebug</code>] </p>
-<p> <i>Target </i><i>IP2K</i><i> options:</i><br/>
-&nbsp;&nbsp;&nbsp;[<code>-mip2022</code>|<code>-mip2022ext</code>] </p>
-<p> <i>Target M32C options:</i><br/>
-&nbsp;&nbsp;&nbsp;[<code>-m32c</code>|<code>-m16c</code>]&nbsp;[-relax]&nbsp;[-h-tick-hex] </p>
-<p> <i>Target M32R options:</i><br/>
-&nbsp;&nbsp;&nbsp;[<code>--m32rx</code>|<code>--[no-]warn-explicit-parallel-conflicts</code>|<br/>
-&nbsp;&nbsp;&nbsp;<code>--W[n]p</code>] </p>
-<p> <i>Target M680X0 options:</i><br/>
-&nbsp;&nbsp;&nbsp;[<code>-l</code>]&nbsp;[<code>-m68000</code>|<code>-m68010</code>|<code>-m68020</code>|&#8230;] </p>
-<p> <i>Target M68HC11 options:</i><br/>
-&nbsp;&nbsp;&nbsp;[<code>-m68hc11</code>|<code>-m68hc12</code>|<code>-m68hcs12</code>|<code>-mm9s12x</code>|<code>-mm9s12xg</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mshort</code>|<code>-mlong</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mshort-double</code>|<code>-mlong-double</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>--force-long-branches</code>]&nbsp;[<code>--short-branches</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>--strict-direct-mode</code>]&nbsp;[<code>--print-insn-syntax</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>--print-opcodes</code>]&nbsp;[<code>--generate-example</code>] </p>
-<p> <i>Target </i><i>MCORE</i><i> options:</i><br/>
-&nbsp;&nbsp;&nbsp;[<code>-jsri2bsr</code>]&nbsp;[<code>-sifilter</code>]&nbsp;[<code>-relax</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mcpu=[210|340]</code>] </p>
-<p> <i>Target Meta options:</i><br/>
-&nbsp;&nbsp;&nbsp;[<code>-mcpu=</code><i>cpu</i>]&nbsp;[<code>-mfpu=</code><i>cpu</i>]&nbsp;[<code>-mdsp=</code><i>cpu</i>] <i>Target </i><i>MICROBLAZE</i><i> options:</i> </p>
-<p> <i>Target </i><i>MIPS</i><i> options:</i><br/>
-&nbsp;&nbsp;&nbsp;[<code>-nocpp</code>]&nbsp;[<code>-EL</code>]&nbsp;[<code>-EB</code>]&nbsp;[<code>-O</code>[<i>optimization level</i>]]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-g</code>[<i>debug level</i>]]&nbsp;[<code>-G</code>&nbsp;<i>num</i>]&nbsp;[<code>-KPIC</code>]&nbsp;[<code>-call_shared</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-non_shared</code>]&nbsp;[<code>-xgot</code>&nbsp;[<code>-mvxworks-pic</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mabi</code>=<i></i><i>ABI</i><i></i>]&nbsp;[<code>-32</code>]&nbsp;[<code>-n32</code>]&nbsp;[<code>-64</code>]&nbsp;[<code>-mfp32</code>]&nbsp;[<code>-mgp32</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mfp64</code>]&nbsp;[<code>-mgp64</code>]&nbsp;[<code>-mfpxx</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-modd-spreg</code>]&nbsp;[<code>-mno-odd-spreg</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-march</code>=<i></i><i>CPU</i><i></i>]&nbsp;[<code>-mtune</code>=<i></i><i>CPU</i><i></i>]&nbsp;[<code>-mips1</code>]&nbsp;[<code>-mips2</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mips3</code>]&nbsp;[<code>-mips4</code>]&nbsp;[<code>-mips5</code>]&nbsp;[<code>-mips32</code>]&nbsp;[<code>-mips32r2</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mips32r3</code>]&nbsp;[<code>-mips32r5</code>]&nbsp;[<code>-mips32r6</code>]&nbsp;[<code>-mips64</code>]&nbsp;[<code>-mips64r2</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mips64r3</code>]&nbsp;[<code>-mips64r5</code>]&nbsp;[<code>-mips64r6</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-construct-floats</code>]&nbsp;[<code>-no-construct-floats</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mignore-branch-isa</code>]&nbsp;[<code>-mno-ignore-branch-isa</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mnan=</code><i>encoding</i>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-trap</code>]&nbsp;[<code>-no-break</code>]&nbsp;[<code>-break</code>]&nbsp;[<code>-no-trap</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mips16</code>]&nbsp;[<code>-no-mips16</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mmips16e2</code>]&nbsp;[<code>-mno-mips16e2</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mmicromips</code>]&nbsp;[<code>-mno-micromips</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-msmartmips</code>]&nbsp;[<code>-mno-smartmips</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mips3d</code>]&nbsp;[<code>-no-mips3d</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mdmx</code>]&nbsp;[<code>-no-mdmx</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mdsp</code>]&nbsp;[<code>-mno-dsp</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mdspr2</code>]&nbsp;[<code>-mno-dspr2</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mdspr3</code>]&nbsp;[<code>-mno-dspr3</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mmsa</code>]&nbsp;[<code>-mno-msa</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mxpa</code>]&nbsp;[<code>-mno-xpa</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mmt</code>]&nbsp;[<code>-mno-mt</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mmcu</code>]&nbsp;[<code>-mno-mcu</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mcrc</code>]&nbsp;[<code>-mno-crc</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mginv</code>]&nbsp;[<code>-mno-ginv</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mloongson-mmi</code>]&nbsp;[<code>-mno-loongson-mmi</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mloongson-cam</code>]&nbsp;[<code>-mno-loongson-cam</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mloongson-ext</code>]&nbsp;[<code>-mno-loongson-ext</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mloongson-ext2</code>]&nbsp;[<code>-mno-loongson-ext2</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-minsn32</code>]&nbsp;[<code>-mno-insn32</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mfix7000</code>]&nbsp;[<code>-mno-fix7000</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mfix-rm7000</code>]&nbsp;[<code>-mno-fix-rm7000</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mfix-vr4120</code>]&nbsp;[<code>-mno-fix-vr4120</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mfix-vr4130</code>]&nbsp;[<code>-mno-fix-vr4130</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mfix-r5900</code>]&nbsp;[<code>-mno-fix-r5900</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mdebug</code>]&nbsp;[<code>-no-mdebug</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mpdr</code>]&nbsp;[<code>-mno-pdr</code>] </p>
-<p> <i>Target </i><i>MMIX</i><i> options:</i><br/>
-&nbsp;&nbsp;&nbsp;[<code>--fixed-special-register-names</code>]&nbsp;[<code>--globalize-symbols</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>--gnu-syntax</code>]&nbsp;[<code>--relax</code>]&nbsp;[<code>--no-predefined-symbols</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>--no-expand</code>]&nbsp;[<code>--no-merge-gregs</code>]&nbsp;[<code>-x</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>--linker-allocated-gregs</code>] </p>
-<p> <i>Target Nios </i><i>II</i><i> options:</i><br/>
-&nbsp;&nbsp;&nbsp;[<code>-relax-all</code>]&nbsp;[<code>-relax-section</code>]&nbsp;[<code>-no-relax</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-EB</code>]&nbsp;[<code>-EL</code>] </p>
-<p> <i>Target </i><i>NDS32</i><i> options:</i><br/>
-&nbsp;&nbsp;&nbsp;&nbsp;[<code>-EL</code>]&nbsp;[<code>-EB</code>]&nbsp;[<code>-O</code>]&nbsp;[<code>-Os</code>]&nbsp;[<code>-mcpu=</code><i>cpu</i>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;[<code>-misa=</code><i>isa</i>]&nbsp;[<code>-mabi=</code><i>abi</i>]&nbsp;[<code>-mall-ext</code>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;[<code>-m[no-]16-bit</code>]&nbsp;&nbsp;[<code>-m[no-]perf-ext</code>]&nbsp;[<code>-m[no-]perf2-ext</code>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;[<code>-m[no-]string-ext</code>]&nbsp;[<code>-m[no-]dsp-ext</code>]&nbsp;[<code>-m[no-]mac</code>]&nbsp;[<code>-m[no-]div</code>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;[<code>-m[no-]audio-isa-ext</code>]&nbsp;[<code>-m[no-]fpu-sp-ext</code>]&nbsp;[<code>-m[no-]fpu-dp-ext</code>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;[<code>-m[no-]fpu-fma</code>]&nbsp;[<code>-mfpu-freg=</code><i></i><i>FREG</i><i></i>]&nbsp;[<code>-mreduced-regs</code>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;[<code>-mfull-regs</code>]&nbsp;[<code>-m[no-]dx-regs</code>]&nbsp;[<code>-mpic</code>]&nbsp;[<code>-mno-relax</code>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;[<code>-mb2bb</code>] </p>
-<p> <i>Target </i><i>PDP11</i><i> options:</i><br/>
-&nbsp;&nbsp;&nbsp;[<code>-mpic</code>|<code>-mno-pic</code>]&nbsp;[<code>-mall</code>]&nbsp;[<code>-mno-extensions</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-m</code><i>extension</i>|<code>-mno-</code><i>extension</i>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-m</code><i>cpu</i>]&nbsp;[<code>-m</code><i>machine</i>] </p>
-<p> <i>Target picoJava options:</i><br/>
-&nbsp;&nbsp;&nbsp;[<code>-mb</code>|<code>-me</code>] </p>
-<p> <i>Target PowerPC options:</i><br/>
-&nbsp;&nbsp;&nbsp;[<code>-a32</code>|<code>-a64</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mpwrx</code>|<code>-mpwr2</code>|<code>-mpwr</code>|<code>-m601</code>|<code>-mppc</code>|<code>-mppc32</code>|<code>-m603</code>|<code>-m604</code>|<code>-m403</code>|<code>-m405</code>|<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;<code>-m440</code>|<code>-m464</code>|<code>-m476</code>|<code>-m7400</code>|<code>-m7410</code>|<code>-m7450</code>|<code>-m7455</code>|<code>-m750cl</code>|<code>-mgekko</code>|<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;<code>-mbroadway</code>|<code>-mppc64</code>|<code>-m620</code>|<code>-me500</code>|<code>-e500x2</code>|<code>-me500mc</code>|<code>-me500mc64</code>|<code>-me5500</code>|<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;<code>-me6500</code>|<code>-mppc64bridge</code>|<code>-mbooke</code>|<code>-mpower4</code>|<code>-mpwr4</code>|<code>-mpower5</code>|<code>-mpwr5</code>|<code>-mpwr5x</code>|<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;<code>-mpower6</code>|<code>-mpwr6</code>|<code>-mpower7</code>|<code>-mpwr7</code>|<code>-mpower8</code>|<code>-mpwr8</code>|<code>-mpower9</code>|<code>-mpwr9</code><code>-ma2</code>|<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;<code>-mcell</code>|<code>-mspe</code>|<code>-mspe2</code>|<code>-mtitan</code>|<code>-me300</code>|<code>-mcom</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-many</code>]&nbsp;[<code>-maltivec</code>|<code>-mvsx</code>|<code>-mhtm</code>|<code>-mvle</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mregnames</code>|<code>-mno-regnames</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mrelocatable</code>|<code>-mrelocatable-lib</code>|<code>-K&nbsp;</code><code>PIC</code>]&nbsp;[<code>-memb</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mlittle</code>|<code>-mlittle-endian</code>|<code>-le</code>|<code>-mbig</code>|<code>-mbig-endian</code>|<code>-be</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-msolaris</code>|<code>-mno-solaris</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-nops=</code><i>count</i>] </p>
-<p> <i>Target </i><i>PRU</i><i> options:</i><br/>
-&nbsp;&nbsp;&nbsp;[<code>-link-relax</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mnolink-relax</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mno-warn-regname-label</code>] </p>
-<p> <i>Target RISC-V options:</i><br/>
-&nbsp;&nbsp;&nbsp;[<code>-fpic</code>|<code>-fPIC</code>|<code>-fno-pic</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-march</code>=<i></i><i>ISA</i><i></i>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mabi</code>=<i></i><i>ABI</i><i></i>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mlittle-endian</code>|<code>-mbig-endian</code>] </p>
-<p> <i>Target </i><i>RL78</i><i> options:</i><br/>
-&nbsp;&nbsp;&nbsp;[<code>-mg10</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-m32bit-doubles</code>|<code>-m64bit-doubles</code>] </p>
-<p> <i>Target </i><i>RX</i><i> options:</i><br/>
-&nbsp;&nbsp;&nbsp;[<code>-mlittle-endian</code>|<code>-mbig-endian</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-m32bit-doubles</code>|<code>-m64bit-doubles</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-muse-conventional-section-names</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-msmall-data-limit</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mpid</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mrelax</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mint-register=</code><i>number</i>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mgcc-abi</code>|<code>-mrx-abi</code>] </p>
-<p> <i>Target s390 options:</i><br/>
-&nbsp;&nbsp;&nbsp;[<code>-m31</code>|<code>-m64</code>]&nbsp;[<code>-mesa</code>|<code>-mzarch</code>]&nbsp;[<code>-march</code>=<i></i><i>CPU</i><i></i>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mregnames</code>|<code>-mno-regnames</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mwarn-areg-zero</code>] </p>
-<p> <i>Target </i><i>SCORE</i><i> options:</i><br/>
-&nbsp;&nbsp;&nbsp;[<code>-EB</code>][<code>-EL</code>][<code>-FIXDD</code>][<code>-NWARN</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-SCORE5</code>][<code>-SCORE5U</code>][<code>-SCORE7</code>][<code>-SCORE3</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-march=score7</code>][<code>-march=score3</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-USE_R1</code>][<code>-KPIC</code>][<code>-O0</code>][<code>-G</code>&nbsp;<i>num</i>][<code>-V</code>] </p>
-<p> <i>Target </i><i>SPARC</i><i> options:</i><br/>
-&nbsp;&nbsp;&nbsp;[<code>-Av6</code>|<code>-Av7</code>|<code>-Av8</code>|<code>-Aleon</code>|<code>-Asparclet</code>|<code>-Asparclite</code><br/>
-&nbsp;&nbsp;&nbsp;&nbsp;<code>-Av8plus</code>|<code>-Av8plusa</code>|<code>-Av8plusb</code>|<code>-Av8plusc</code>|<code>-Av8plusd</code><br/>
-&nbsp;&nbsp;&nbsp;&nbsp;<code>-Av8plusv</code>|<code>-Av8plusm</code>|<code>-Av9</code>|<code>-Av9a</code>|<code>-Av9b</code>|<code>-Av9c</code><br/>
-&nbsp;&nbsp;&nbsp;&nbsp;<code>-Av9d</code>|<code>-Av9e</code>|<code>-Av9v</code>|<code>-Av9m</code>|<code>-Asparc</code>|<code>-Asparcvis</code><br/>
-&nbsp;&nbsp;&nbsp;&nbsp;<code>-Asparcvis2</code>|<code>-Asparcfmaf</code>|<code>-Asparcima</code>|<code>-Asparcvis3</code><br/>
-&nbsp;&nbsp;&nbsp;&nbsp;<code>-Asparcvisr</code>|<code>-Asparc5</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-xarch=v8plus</code>|<code>-xarch=v8plusa</code>]|<code>-xarch=v8plusb</code>|<code>-xarch=v8plusc</code><br/>
-&nbsp;&nbsp;&nbsp;&nbsp;<code>-xarch=v8plusd</code>|<code>-xarch=v8plusv</code>|<code>-xarch=v8plusm</code>|<code>-xarch=v9</code><br/>
-&nbsp;&nbsp;&nbsp;&nbsp;<code>-xarch=v9a</code>|<code>-xarch=v9b</code>|<code>-xarch=v9c</code>|<code>-xarch=v9d</code>|<code>-xarch=v9e</code><br/>
-&nbsp;&nbsp;&nbsp;&nbsp;<code>-xarch=v9v</code>|<code>-xarch=v9m</code>|<code>-xarch=sparc</code>|<code>-xarch=sparcvis</code><br/>
-&nbsp;&nbsp;&nbsp;&nbsp;<code>-xarch=sparcvis2</code>|<code>-xarch=sparcfmaf</code>|<code>-xarch=sparcima</code><br/>
-&nbsp;&nbsp;&nbsp;&nbsp;<code>-xarch=sparcvis3</code>|<code>-xarch=sparcvisr</code>|<code>-xarch=sparc5</code><br/>
-&nbsp;&nbsp;&nbsp;&nbsp;<code>-bump</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-32</code>|<code>-64</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>--enforce-aligned-data</code>][<code>--dcti-couples-detect</code>] </p>
-<p> <i>Target </i><i>TIC54X</i><i> options:</i><br/>
-&nbsp;[<code>-mcpu=54[123589]</code>|<code>-mcpu=54[56]lp</code>]&nbsp;[<code>-mfar-mode</code>|<code>-mf</code>]<br/>
-&nbsp;[<code>-merrors-to-file</code>&nbsp;<i>&lt;filename&gt;</i>|<code>-me</code>&nbsp;<i>&lt;filename&gt;</i>] </p>
-<p> <i>Target </i><i>TIC6X</i><i> options:</i><br/>
-&nbsp;&nbsp;&nbsp;[<code>-march=</code><i>arch</i>]&nbsp;[<code>-mbig-endian</code>|<code>-mlittle-endian</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mdsbt</code>|<code>-mno-dsbt</code>]&nbsp;[<code>-mpid=no</code>|<code>-mpid=near</code>|<code>-mpid=far</code>]<br/>
-&nbsp;&nbsp;&nbsp;[<code>-mpic</code>|<code>-mno-pic</code>] </p>
-<p> <i>Target TILE-Gx options:</i><br/>
-&nbsp;&nbsp;&nbsp;[<code>-m32</code>|<code>-m64</code>][<code>-EB</code>][<code>-EL</code>] </p>
-<p> <i>Target Visium options:</i><br/>
-&nbsp;&nbsp;&nbsp;[<code>-mtune=</code><i>arch</i>] </p>
-<p> <i>Target Xtensa options:</i><br/>
-&nbsp;[<code>--[no-]text-section-literals</code>]&nbsp;[<code>--[no-]auto-litpools</code>]<br/>
-&nbsp;[<code>--[no-]absolute-literals</code>]<br/>
-&nbsp;[<code>--[no-]target-align</code>]&nbsp;[<code>--[no-]longcalls</code>]<br/>
-&nbsp;[<code>--[no-]transform</code>]<br/>
-&nbsp;[<code>--rename-section</code>&nbsp;<i>oldname</i>=<i>newname</i>]<br/>
-&nbsp;[<code>--[no-]trampolines</code>]<br/>
-&nbsp;[<code>--abi-windowed</code>|<code>--abi-call0</code>] </p>
-<p> <i>Target Z80 options:</i><br/>
-&nbsp;&nbsp;[<code>-march=</code><i></i><i>CPU</i><i></i><i>[-EXT]</i><i>[+EXT]</i>]<br/>
-&nbsp;&nbsp;[<code>-local-prefix=</code><i></i><i>PREFIX</i><i></i>]<br/>
-&nbsp;&nbsp;[<code>-colonless</code>]<br/>
-&nbsp;&nbsp;[<code>-sdcc</code>]<br/>
-&nbsp;&nbsp;[<code>-fp-s=</code><i></i><i>FORMAT</i><i></i>]<br/>
-&nbsp;&nbsp;[<code>-fp-d=</code><i></i><i>FORMAT</i><i></i>]</p>
-<h2>DESCRIPTION</h2>
-<p> GNU <code>as</code> is really a family of assemblers. If you use (or have used) the GNU assembler on one architecture, you should find a fairly similar environment when you use it on another architecture. Each version has much in common with the others, including object file formats, most assembler directives (often called <i>pseudo-ops</i>) and assembler syntax. </p>
-<p> <code>as</code> is primarily intended to assemble the output of the GNU C compiler <tt>&quot;gcc&quot;</tt> for use by the linker <tt>&quot;ld&quot;</tt>. Nevertheless, we&#8217;ve tried to make <code>as</code> assemble correctly everything that other assemblers for the same machine would assemble. Any exceptions are documented explicitly. This doesn&#8217;t mean <code>as</code> always uses the same syntax as another assembler for the same architecture; for example, we know of several incompatible versions of 680&#215;0 assembly language syntax. </p>
-<p> Each time you run <code>as</code> it assembles exactly one source program. The source program is made up of one or more files. (The standard input is also a file.) </p>
-<p> You give <code>as</code> a command line that has zero or more input file names. The input files are read (from left file name to right). A command-line argument (in any position) that has no special meaning is taken to be an input file name. </p>
-<p> If you give <code>as</code> no file names it attempts to read one input file from the <code>as</code> standard input, which is normally your terminal. You may have to type <code>ctl-D</code> to tell <code>as</code> there is no more program to assemble. </p>
-<p> Use <code>&#8212;</code> if you need to explicitly name the standard input file in your command line. </p>
-<p> If the source is empty, <code>as</code> produces a small, empty object file. </p>
-<p> <code>as</code> may write warnings and error messages to the standard error file (usually your terminal). This should not happen when a compiler runs <code>as</code> automatically. Warnings report an assumption made so that <code>as</code> could keep assembling a flawed program; errors report a grave problem that stops the assembly. </p>
-<p> If you are invoking <code>as</code> via the GNU C compiler, you can use the <code>-Wa</code> option to pass arguments through to the assembler. The assembler arguments must be separated from each other (and the <code>-Wa</code>) by commas. For example: </p>
-<pre>
-        gcc -c -g -O -Wa,-alh,-L file.c
+<p>AS – the portable GNU assembler.</p> <h2>SYNOPSIS</h2>
+<pre><code>as [-a[cdghilns][=file]]
+  
+   [--alternate]
+  
+   [--compress-debug-sections] [--nocompress-debug-sections]
+  
+   [-D]
+  
+   [--dump-config]
+  
+   [--debug-prefix-map old=new]
+  
+   [--defsym sym=val]
+  
+   [--elf-stt-common=[no|yes]]
+  
+   [--emulation=name]
+  
+   [-f]
+  
+   [-g] [--gstabs] [--gstabs+]
+  
+   [--gdwarf-&lt;N&gt;] [--gdwarf-sections]
+  
+   [--gdwarf-cie-version=VERSION]
+  
+   [--generate-missing-build-notes=[no|yes]]
+  
+   [--gsframe] [--gsframe=[no|yes]]
+  
+   [--gsframe-3]
+  
+   [--hash-size=N]
+  
+   [--help] [--target-help]
+  
+   [--info] [--no-info]
+  
+   [-I dir]
+  
+   [-J]
+  
+   [-K]
+  
+   [--keep-locals]
+  
+   [-L]
+  
+   [--listing-lhs-width=NUM]
+  
+   [--listing-lhs-width2=NUM]
+  
+   [--listing-rhs-width=NUM]
+  
+   [--listing-cont-lines=NUM]
+  
+   [--multibyte-handling=[allow|warn|warn-sym-only]]
+  
+   [--no-pad-sections]
+  
+   [-o objfile] [-R]
+  
+   [--reloc-section-sym=[all|internal|none]]
+  
+   [--scfi=experimental]
+  
+   [--sectname-subst]
+  
+   [--size-check=[error|warning]]
+  
+   [--statistics]
+  
+   [-v] [--verbose]
+  
+   [-version] [--version]
+  
+   [-W] [--no-warn] [--warn] [--fatal-warnings]
+  
+   [-w] [-x]
+  
+   [-Z] [@FILE]
+  
+   [target-options]
+  
+   [--|files ...]</code></pre><h2>TARGET</h2>
+<p><i>Target AArch64 options:</i> <br/> [<b>-EB</b>|<b>-EL</b>] <br/> [<b>-mabi</b>=<i>ABI</i>]</p>
+<p><i>Target Alpha options:</i> <br/> [<b>-m</b><i>cpu</i>] <br/> [<b>-mdebug</b> | <b>-no-mdebug</b>] <br/> [<b>-replace</b> | <b>-noreplace</b>] <br/> [<b>-relax</b>] [<b>-g</b>] [<b>-G</b><i>size</i>] <br/> [<b>-F</b>] [<b>-32addr</b>]</p>
+<p><i>Target ARC options:</i> <br/> [<b>-mcpu=</b><i>cpu</i>] <br/> [<b>-mA6</b>|<b>-mARC600</b>|<b>-mARC601</b>|<b>-mA7</b>|<b>-mARC700</b>|<b>-mEM</b>|<b>-mHS</b>] <br/> [<b>-mcode-density</b>] <br/> [<b>-mrelax</b>] <br/> [<b>-EB</b>|<b>-EL</b>]</p>
+<p><i>Target ARM options:</i> <br/> [<b>-mcpu</b>=<i>processor</i>[+<i>extension</i>...]] <br/> [<b>-march</b>=<i>architecture</i>[+<i>extension</i>...]] <br/> [<b>-mfpu</b>=<i>floating-point-format</i>] <br/> [<b>-mfloat-abi</b>=<i>abi</i>] <br/> [<b>-meabi</b>=<i>ver</i>] <br/> [<b>-mthumb</b>] <br/> [<b>-EB</b>|<b>-EL</b>] <br/> [<b>-mapcs-32</b>|<b>-mapcs-26</b>|<b>-mapcs-float</b>| <br/> <b>-mapcs-reentrant</b>] <br/> [<b>-mthumb-interwork</b>] [<b>-k</b>]</p>
+<p><i>Target Blackfin options:</i> <br/> [<b>-mcpu</b>=<i>processor</i>[-<i>sirevision</i>]] <br/> [<b>-mfdpic</b>] <br/> [<b>-mno-fdpic</b>] <br/> [<b>-mnopic</b>]</p>
+<p><i>Target BPF options:</i> <br/> [<b>-EL</b>] [<b>-EB</b>]</p>
+<p><i>Target CRIS options:</i> <br/> [<b>--underscore</b> | <b>--no-underscore</b>] <br/> [<b>--pic</b>] [<b>-N</b>] <br/> [<b>--emulation=criself</b> | <b>--emulation=crisaout</b>] <br/> [<b>--march=v0_v10</b> | <b>--march=v10</b> | <b>--march=v32</b> | <b>--march=common_v10_v32</b>]</p>
+<p><i>Target C-SKY options:</i> <br/> [<b>-march=</b><i>arch</i>] [<b>-mcpu=</b><i>cpu</i>] <br/> [<b>-EL</b>] [<b>-mlittle-endian</b>] [<b>-EB</b>] [<b>-mbig-endian</b>] <br/> [<b>-fpic</b>] [<b>-pic</b>] <br/> [<b>-mljump</b>] [<b>-mno-ljump</b>] <br/> [<b>-force2bsr</b>] [<b>-mforce2bsr</b>] [<b>-no-force2bsr</b>] [<b>-mno-force2bsr</b>] <br/> [<b>-jsri2bsr</b>] [<b>-mjsri2bsr</b>] [<b>-no-jsri2bsr</b> ] [<b>-mno-jsri2bsr</b>] <br/> [<b>-mnolrw</b> ] [<b>-mno-lrw</b>] <br/> [<b>-melrw</b>] [<b>-mno-elrw</b>] <br/> [<b>-mlaf</b> ] [<b>-mliterals-after-func</b>] <br/> [<b>-mno-laf</b>] [<b>-mno-literals-after-func</b>] <br/> [<b>-mlabr</b>] [<b>-mliterals-after-br</b>] <br/> [<b>-mno-labr</b>] [<b>-mnoliterals-after-br</b>] <br/> [<b>-mistack</b>] [<b>-mno-istack</b>] <br/> [<b>-mhard-float</b>] [<b>-mmp</b>] [<b>-mcp</b>] [<b>-mcache</b>] <br/> [<b>-msecurity</b>] [<b>-mtrust</b>] <br/> [<b>-mdsp</b>] [<b>-medsp</b>] [<b>-mvdsp</b>]</p>
+<p><i>Target D10V options:</i> <br/> [<b>-O</b>]</p>
+<p><i>Target D30V options:</i> <br/> [<b>-O</b>|<b>-n</b>|<b>-N</b>]</p>
+<p><i>Target EPIPHANY options:</i> <br/> [<b>-mepiphany</b>|<b>-mepiphany16</b>]</p>
+<p><i>Target H8/300 options:</i> <br/> [-h-tick-hex]</p>
+<p><i>Target i386 options:</i> <br/> [<b>--32</b>|<b>--x32</b>|<b>--64</b>] [<b>-n</b>] <br/> [<b>-march</b>=<i>CPU</i>[+<i>EXTENSION</i>...]] [<b>-mtune</b>=<i>CPU</i>]</p>
+<p><i>Target IA-64 options:</i> <br/> [<b>-mconstant-gp</b>|<b>-mauto-pic</b>] <br/> [<b>-milp32</b>|<b>-milp64</b>|<b>-mlp64</b>|<b>-mp64</b>] <br/> [<b>-mle</b>|<b>mbe</b>] <br/> [<b>-mtune=itanium1</b>|<b>-mtune=itanium2</b>] <br/> [<b>-munwind-check=warning</b>|<b>-munwind-check=error</b>] <br/> [<b>-mhint.b=ok</b>|<b>-mhint.b=warning</b>|<b>-mhint.b=error</b>] <br/> [<b>-x</b>|<b>-xexplicit</b>] [<b>-xauto</b>] [<b>-xdebug</b>]</p>
+<p><i>Target IP2K options:</i> <br/> [<b>-mip2022</b>|<b>-mip2022ext</b>]</p>
+<p><i>Target M32C options:</i> <br/> [<b>-m32c</b>|<b>-m16c</b>] [-relax] [-h-tick-hex]</p>
+<p><i>Target M32R options:</i> <br/> [<b>--m32rx</b>|<b>--[no-]warn-explicit-parallel-conflicts</b>| <br/> <b>--W[n]p</b>]</p>
+<p><i>Target M680X0 options:</i> <br/> [<b>-l</b>] [<b>-m68000</b>|<b>-m68010</b>|<b>-m68020</b>|...]</p>
+<p><i>Target M68HC11 options:</i> <br/> [<b>-m68hc11</b>|<b>-m68hc12</b>|<b>-m68hcs12</b>|<b>-mm9s12x</b>|<b>-mm9s12xg</b>] <br/> [<b>-mshort</b>|<b>-mlong</b>] <br/> [<b>-mshort-double</b>|<b>-mlong-double</b>] <br/> [<b>--force-long-branches</b>] [<b>--short-branches</b>] <br/> [<b>--strict-direct-mode</b>] [<b>--print-insn-syntax</b>] <br/> [<b>--print-opcodes</b>] [<b>--generate-example</b>]</p>
+<p><i>Target MCORE options:</i> <br/> [<b>-jsri2bsr</b>] [<b>-sifilter</b>] [<b>-relax</b>] <br/> [<b>-mcpu=[210|340]</b>]</p>
+<p><i>Target Meta options:</i> <br/> [<b>-mcpu=</b><i>cpu</i>] [<b>-mfpu=</b><i>cpu</i>] [<b>-mdsp=</b><i>cpu</i>] <i>Target MICROBLAZE options:</i> <br/> [<b>-mlittle-endian</b>] [<b>-mbig-endian</b>]</p>
+<p><i>Target MIPS options:</i> <br/> [<b>-nocpp</b>] [<b>-EL</b>] [<b>-EB</b>] [<b>-O</b>[<i>optimization level</i>]] <br/> [<b>-g</b>[<i>debug level</i>]] [<b>-G</b> <i>num</i>] [<b>-KPIC</b>] [<b>-call_shared</b>] <br/> [<b>-non_shared</b>] [<b>-xgot</b> [<b>-mvxworks-pic</b>] <br/> [<b>-mabi</b>=<i>ABI</i>] [<b>-32</b>] [<b>-n32</b>] [<b>-64</b>] [<b>-mfp32</b>] [<b>-mgp32</b>] <br/> [<b>-mfp64</b>] [<b>-mgp64</b>] [<b>-mfpxx</b>] <br/> [<b>-modd-spreg</b>] [<b>-mno-odd-spreg</b>] <br/> [<b>-march</b>=<i>CPU</i>] [<b>-mtune</b>=<i>CPU</i>] [<b>-mips1</b>] [<b>-mips2</b>] <br/> [<b>-mips3</b>] [<b>-mips4</b>] [<b>-mips5</b>] [<b>-mips32</b>] [<b>-mips32r2</b>] <br/> [<b>-mips32r3</b>] [<b>-mips32r5</b>] [<b>-mips32r6</b>] [<b>-mips64</b>] [<b>-mips64r2</b>] <br/> [<b>-mips64r3</b>] [<b>-mips64r5</b>] [<b>-mips64r6</b>] <br/> [<b>-construct-floats</b>] [<b>-no-construct-floats</b>] <br/> [<b>-mignore-branch-isa</b>] [<b>-mno-ignore-branch-isa</b>] <br/> [<b>-mnan=</b><i>encoding</i>] <br/> [<b>-trap</b>] [<b>-no-break</b>] [<b>-break</b>] [<b>-no-trap</b>] <br/> [<b>-mips16</b>] [<b>-no-mips16</b>] <br/> [<b>-mmips16e2</b>] [<b>-mno-mips16e2</b>] <br/> [<b>-mmicromips</b>] [<b>-mno-micromips</b>] <br/> [<b>-msmartmips</b>] [<b>-mno-smartmips</b>] <br/> [<b>-mips3d</b>] [<b>-no-mips3d</b>] <br/> [<b>-mdmx</b>] [<b>-no-mdmx</b>] <br/> [<b>-mdsp</b>] [<b>-mno-dsp</b>] <br/> [<b>-mdspr2</b>] [<b>-mno-dspr2</b>] <br/> [<b>-mdspr3</b>] [<b>-mno-dspr3</b>] <br/> [<b>-mmsa</b>] [<b>-mno-msa</b>] <br/> [<b>-mxpa</b>] [<b>-mno-xpa</b>] <br/> [<b>-mmt</b>] [<b>-mno-mt</b>] <br/> [<b>-mmcu</b>] [<b>-mno-mcu</b>] <br/> [<b>-mcrc</b>] [<b>-mno-crc</b>] <br/> [<b>-mginv</b>] [<b>-mno-ginv</b>] <br/> [<b>-mloongson-mmi</b>] [<b>-mno-loongson-mmi</b>] <br/> [<b>-mloongson-cam</b>] [<b>-mno-loongson-cam</b>] <br/> [<b>-mloongson-ext</b>] [<b>-mno-loongson-ext</b>] <br/> [<b>-mloongson-ext2</b>] [<b>-mno-loongson-ext2</b>] <br/> [<b>-minsn32</b>] [<b>-mno-insn32</b>] <br/> [<b>-mfix7000</b>] [<b>-mno-fix7000</b>] <br/> [<b>-mfix-rm7000</b>] [<b>-mno-fix-rm7000</b>] <br/> [<b>-mfix-vr4120</b>] [<b>-mno-fix-vr4120</b>] <br/> [<b>-mfix-vr4130</b>] [<b>-mno-fix-vr4130</b>] <br/> [<b>-mfix-r5900</b>] [<b>-mno-fix-r5900</b>] <br/> [<b>-mdebug</b>] [<b>-no-mdebug</b>] <br/> [<b>-mpdr</b>] [<b>-mno-pdr</b>]</p>
+<p><i>Target MMIX options:</i> <br/> [<b>--fixed-special-register-names</b>] [<b>--globalize-symbols</b>] <br/> [<b>--gnu-syntax</b>] [<b>--relax</b>] [<b>--no-predefined-symbols</b>] <br/> [<b>--no-expand</b>] [<b>--no-merge-gregs</b>] [<b>-x</b>] <br/> [<b>--linker-allocated-gregs</b>]</p>
+<p><i>Target NDS32 options:</i> <br/> [<b>-EL</b>] [<b>-EB</b>] [<b>-O</b>] [<b>-Os</b>] [<b>-mcpu=</b><i>cpu</i>] <br/> [<b>-misa=</b><i>isa</i>] [<b>-mabi=</b><i>abi</i>] [<b>-mall-ext</b>] <br/> [<b>-m[no-]16-bit</b>] [<b>-m[no-]perf-ext</b>] [<b>-m[no-]perf2-ext</b>] <br/> [<b>-m[no-]string-ext</b>] [<b>-m[no-]dsp-ext</b>] [<b>-m[no-]mac</b>] [<b>-m[no-]div</b>] <br/> [<b>-m[no-]audio-isa-ext</b>] [<b>-m[no-]fpu-sp-ext</b>] [<b>-m[no-]fpu-dp-ext</b>] <br/> [<b>-m[no-]fpu-fma</b>] [<b>-mfpu-freg=</b><i>FREG</i>] [<b>-mreduced-regs</b>] <br/> [<b>-mfull-regs</b>] [<b>-m[no-]dx-regs</b>] [<b>-mpic</b>] [<b>-mno-relax</b>] <br/> [<b>-mb2bb</b>]</p>
+<p><i>Target PDP11 options:</i> <br/> [<b>-mpic</b>|<b>-mno-pic</b>] [<b>-mall</b>] [<b>-mno-extensions</b>] <br/> [<b>-m</b><i>extension</i>|<b>-mno-</b><i>extension</i>] <br/> [<b>-m</b><i>cpu</i>] [<b>-m</b><i>machine</i>]</p>
+<p><i>Target picoJava options:</i> <br/> [<b>-mb</b>|<b>-me</b>]</p>
+<p><i>Target PowerPC options:</i> <br/> [<b>-a32</b>|<b>-a64</b>] <br/> [<b>-mpwrx</b>|<b>-mpwr2</b>|<b>-mpwr</b>|<b>-m601</b>|<b>-mppc</b>|<b>-mppc32</b>|<b>-m603</b>|<b>-m604</b>|<b>-m403</b>|<b>-m405</b>| <br/> <b>-m440</b>|<b>-m464</b>|<b>-m476</b>|<b>-m7400</b>|<b>-m7410</b>|<b>-m7450</b>|<b>-m7455</b>|<b>-m750cl</b>|<b>-mgekko</b>| <br/> <b>-mbroadway</b>|<b>-mppc64</b>|<b>-m620</b>|<b>-me500</b>|<b>-e500x2</b>|<b>-me500mc</b>|<b>-me500mc64</b>|<b>-me5500</b>| <br/> <b>-me6500</b>|<b>-mppc64bridge</b>|<b>-mbooke</b>|<b>-mpower4</b>|<b>-mpwr4</b>|<b>-mpower5</b>|<b>-mpwr5</b>|<b>-mpwr5x</b>| <br/> <b>-mpower6</b>|<b>-mpwr6</b>|<b>-mpower7</b>|<b>-mpwr7</b>|<b>-mpower8</b>|<b>-mpwr8</b>|<b>-mpower9</b>|<b>-mpwr9</b><b>-ma2</b>| <br/> <b>-mcell</b>|<b>-mspe</b>|<b>-mspe2</b>|<b>-mtitan</b>|<b>-me300</b>|<b>-mcom</b>] <br/> [<b>-many</b>] [<b>-maltivec</b>|<b>-mvsx</b>|<b>-mhtm</b>|<b>-mvle</b>] <br/> [<b>-mregnames</b>|<b>-mno-regnames</b>] <br/> [<b>-mrelocatable</b>|<b>-mrelocatable-lib</b>|<b>-K PIC</b>] [<b>-memb</b>] <br/> [<b>-mlittle</b>|<b>-mlittle-endian</b>|<b>-le</b>|<b>-mbig</b>|<b>-mbig-endian</b>|<b>-be</b>] <br/> [<b>-nops=</b><i>count</i>]</p>
+<p><i>Target PRU options:</i> <br/> [<b>-link-relax</b>] <br/> [<b>-mnolink-relax</b>] <br/> [<b>-mno-warn-regname-label</b>]</p>
+<p><i>Target RISC-V options:</i> <br/> [<b>-fpic</b>|<b>-fPIC</b>|<b>-fno-pic</b>] <br/> [<b>-march</b>=<i>ISA</i>|<i>Profiles</i>|<i>Profiles_ISA</i>] <br/> [<b>-mabi</b>=<i>ABI</i>] <br/> [<b>-mlittle-endian</b>|<b>-mbig-endian</b>]</p>
+<p><i>Target RL78 options:</i> <br/> [<b>-mg10</b>] <br/> [<b>-m32bit-doubles</b>|<b>-m64bit-doubles</b>]</p>
+<p><i>Target RX options:</i> <br/> [<b>-mlittle-endian</b>|<b>-mbig-endian</b>] <br/> [<b>-m32bit-doubles</b>|<b>-m64bit-doubles</b>] <br/> [<b>-muse-conventional-section-names</b>] <br/> [<b>-msmall-data-limit</b>] <br/> [<b>-mpid</b>] <br/> [<b>-mrelax</b>] <br/> [<b>-mint-register=</b><i>number</i>] <br/> [<b>-mgcc-abi</b>|<b>-mrx-abi</b>]</p>
+<p><i>Target s390 options:</i> <br/> [<b>-m31</b>|<b>-m64</b>] [<b>-mesa</b>|<b>-mzarch</b>] [<b>-march</b>=<i>CPU</i>] <br/> [<b>-mregnames</b>|<b>-mno-regnames</b>] <br/> [<b>-mwarn-areg-zero</b>] <br/> [<b>-mwarn-regtype-mismatch=strict</b> <br/> <b>-mwarn-regtype-mismatch=relaxed</b> <br/> <b>-mwarn-regtype-mismatch=no</b> <br/> <b>-mno-warn-regtype-mismatch</b>]</p>
+<p><i>Target SCORE options:</i> <br/> [<b>-EB</b>][<b>-EL</b>][<b>-FIXDD</b>][<b>-NWARN</b>] <br/> [<b>-SCORE5</b>][<b>-SCORE5U</b>][<b>-SCORE7</b>][<b>-SCORE3</b>] <br/> [<b>-march=score7</b>][<b>-march=score3</b>] <br/> [<b>-USE_R1</b>][<b>-KPIC</b>][<b>-O0</b>][<b>-G</b> <i>num</i>][<b>-V</b>]</p>
+<p><i>Target SPARC options:</i> <br/> [<b>-Av6</b>|<b>-Av7</b>|<b>-Av8</b>|<b>-Aleon</b>|<b>-Asparclet</b>|<b>-Asparclite</b> <br/> <b>-Av8plus</b>|<b>-Av8plusa</b>|<b>-Av8plusb</b>|<b>-Av8plusc</b>|<b>-Av8plusd</b> <br/> <b>-Av8plusv</b>|<b>-Av8plusm</b>|<b>-Av9</b>|<b>-Av9a</b>|<b>-Av9b</b>|<b>-Av9c</b> <br/> <b>-Av9d</b>|<b>-Av9e</b>|<b>-Av9v</b>|<b>-Av9m</b>|<b>-Asparc</b>|<b>-Asparcvis</b> <br/> <b>-Asparcvis2</b>|<b>-Asparcfmaf</b>|<b>-Asparcima</b>|<b>-Asparcvis3</b> <br/> <b>-Asparcvisr</b>|<b>-Asparc5</b>] <br/> [<b>-xarch=v8plus</b>|<b>-xarch=v8plusa</b>]|<b>-xarch=v8plusb</b>|<b>-xarch=v8plusc</b> <br/> <b>-xarch=v8plusd</b>|<b>-xarch=v8plusv</b>|<b>-xarch=v8plusm</b>|<b>-xarch=v9</b> <br/> <b>-xarch=v9a</b>|<b>-xarch=v9b</b>|<b>-xarch=v9c</b>|<b>-xarch=v9d</b>|<b>-xarch=v9e</b> <br/> <b>-xarch=v9v</b>|<b>-xarch=v9m</b>|<b>-xarch=sparc</b>|<b>-xarch=sparcvis</b> <br/> <b>-xarch=sparcvis2</b>|<b>-xarch=sparcfmaf</b>|<b>-xarch=sparcima</b> <br/> <b>-xarch=sparcvis3</b>|<b>-xarch=sparcvisr</b>|<b>-xarch=sparc5</b> <br/> <b>-bump</b>] <br/> [<b>-32</b>|<b>-64</b>] <br/> [<b>--enforce-aligned-data</b>][<b>--dcti-couples-detect</b>]</p>
+<p><i>Target TIC54X options:</i> <br/> [<b>-mcpu=54[123589]</b>|<b>-mcpu=54[56]lp</b>] [<b>-mfar-mode</b>|<b>-mf</b>] <br/> [<b>-merrors-to-file</b> <i>&lt;filename&gt;</i>|<b>-me</b> <i>&lt;filename&gt;</i>]</p>
+<p><i>Target TIC6X options:</i> <br/> [<b>-march=</b><i>arch</i>] [<b>-mbig-endian</b>|<b>-mlittle-endian</b>] <br/> [<b>-mdsbt</b>|<b>-mno-dsbt</b>] [<b>-mpid=no</b>|<b>-mpid=near</b>|<b>-mpid=far</b>] <br/> [<b>-mpic</b>|<b>-mno-pic</b>]</p>
+<p><i>Target TILE-Gx options:</i> <br/> [<b>-m32</b>|<b>-m64</b>][<b>-EB</b>][<b>-EL</b>]</p>
+<p><i>Target Visium options:</i> <br/> [<b>-mtune=</b><i>arch</i>]</p>
+<p><i>Target Xtensa options:</i> <br/> [<b>--[no-]text-section-literals</b>] [<b>--[no-]auto-litpools</b>] <br/> [<b>--[no-]absolute-literals</b>] <br/> [<b>--[no-]target-align</b>] [<b>--[no-]longcalls</b>] <br/> [<b>--[no-]transform</b>] <br/> [<b>--rename-section</b> <i>oldname</i>=<i>newname</i>] <br/> [<b>--[no-]trampolines</b>] <br/> [<b>--abi-windowed</b>|<b>--abi-call0</b>]</p>
+<p><i>Target Z80 options:</i> <br/> [<b>-march=</b><i>CPU</i><i>[-EXT]</i><i>[+EXT]</i>] <br/> [<b>-local-prefix=</b><i>PREFIX</i>] <br/> [<b>-colonless</b>] <br/> [<b>-sdcc</b>] <br/> [<b>-fp-s=</b><i>FORMAT</i>] <br/> [<b>-fp-d=</b><i>FORMAT</i>]</p> <h2>DESCRIPTION</h2>
+<p>GNU <b>as</b> is really a family of assemblers. If you use (or have used) the GNU assembler on one architecture, you should find a fairly similar environment when you use it on another architecture. Each version has much in common with the others, including object file formats, most assembler directives (often called <i>pseudo-ops</i>) and assembler syntax.</p>
+<p><b>as</b> is primarily intended to assemble the output of the GNU C compiler &quot;gcc&quot; for use by the linker &quot;ld&quot;. Nevertheless, we've tried to make <b>as</b> assemble correctly everything that other assemblers for the same machine would assemble. Any exceptions are documented explicitly. This doesn't mean <b>as</b> always uses the same syntax as another assembler for the same architecture; for example, we know of several incompatible versions of 680x0 assembly language syntax.</p>
+<p>Each time you run <b>as</b> it assembles exactly one source program. The source program is made up of one or more files. (The standard input is also a file.)</p>
+<p>You give <b>as</b> a command line that has zero or more input file names. The input files are read (from left file name to right). A command-line argument (in any position) that has no special meaning is taken to be an input file name.</p>
+<p>If you give <b>as</b> no file names it attempts to read one input file from the <b>as</b> standard input, which is normally your terminal. You may have to type <b>ctl-D</b> to tell <b>as</b> there is no more program to assemble.</p>
+<p>Use <b>--</b> if you need to explicitly name the standard input file in your command line.</p>
+<p>If the source is empty, <b>as</b> produces a small, empty object file.</p>
+<p><b>as</b> may write warnings and error messages to the standard error file (usually your terminal). This should not happen when a compiler runs <b>as</b> automatically. Warnings report an assumption made so that <b>as</b> could keep assembling a flawed program; errors report a grave problem that stops the assembly.</p>
+<p>If you are invoking <b>as</b> via the GNU C compiler, you can use the <b>-Wa</b> option to pass arguments through to the assembler. The assembler arguments must be separated from each other (and the <b>-Wa</b>) by commas. For example:</p>
+
+<pre>        gcc -c -g -O -Wa,-alh,-L file.c
 </pre>
-<p> This passes two options to the assembler: <code>-alh</code> (emit a listing to standard output with high-level and assembly source) and <code>-L</code> (retain local symbols in the symbol table). </p>
-<p> Usually you do not need to use this <code>-Wa</code> mechanism, since many compiler command-line options are automatically passed to the assembler by the compiler. (You can call the GNU compiler driver with the <code>-v</code> option to see precisely what options it passes to each compilation pass, including the assembler.)</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>@</code><i>file</i></dt>
-<dd> Read command-line options from <i>file</i>. The options read are inserted in place of the original @<i>file</i> option. If <i>file</i> does not exist, or cannot be read, then the option will be treated literally, and not removed. </dd>
-<p> Options in <i>file</i> are separated by whitespace. A whitespace character may be included in an option by surrounding the entire option in either single or double quotes. Any character (including a backslash) may be included by prefixing the character to be included with a backslash. The <i>file</i> may itself contain additional @<i>file</i> options; any such options will be processed recursively.</p>
-<dt><code>-a[cdghlmns]</code></dt>
-<dd> Turn on listings, in any of a variety of ways:</dd>
-<dl>
-<dl>
-<dt><code>-ac</code></dt>
-<dd> omit false conditionals</dd>
-<dt><code>-ad</code></dt>
-<dd> omit debugging directives</dd>
-<dt><code>-ag</code></dt>
-<dd> include general information, like as version and options passed</dd>
-<dt><code>-ah</code></dt>
-<dd> include high-level source</dd>
-<dt><code>-al</code></dt>
-<dd> include assembly</dd>
-<dt><code>-am</code></dt>
-<dd> include macro expansions</dd>
-<dt><code>-an</code></dt>
-<dd> omit forms processing</dd>
-<dt><code>-as</code></dt>
-<dd> include symbols</dd>
-<dt><code>=file</code></dt>
-<dd> set the name of the listing file</dd></dl>
+<p>This passes two options to the assembler: <b>-alh</b> (emit a listing to standard output with high-level and assembly source) and <b>-L</b> (retain internal symbols in the symbol table).</p>
+<p>Usually you do not need to use this <b>-Wa</b> mechanism, since many compiler command-line options are automatically passed to the assembler by the compiler. (You can call the GNU compiler driver with the <b>-v</b> option to see precisely what options it passes to each compilation pass, including the assembler.)</p> <h2>OPTIONS</h2>
+<dl> 
+<dt><b>@</b><i>file</i></dt> 
+<dd>Read command-line options from <i>file</i>. The options read are inserted in place of the original @<i>file</i> option. If <i>file</i> does not exist, or cannot be read, then the option will be treated literally, and not removed. <p>Options in <i>file</i> are separated by whitespace. A whitespace character may be included in an option by surrounding the entire option in either single or double quotes. Any character (including a backslash) may be included by prefixing the character to be included with a backslash. The <i>file</i> may itself contain additional @<i>file</i> options; any such options will be processed recursively.</p> </dd> 
+<dt><b>-a[cdghilmns]</b></dt> 
+<dd>Turn on listings, in any of a variety of ways:</dd>
+</dl> <dl> 
+<dt><b>-ac</b></dt> 
+<dd>omit false conditionals</dd> 
+<dt><b>-ad</b></dt> 
+<dd>omit debugging directives</dd> 
+<dt><b>-ag</b></dt> 
+<dd>include general information, like as version and options passed</dd> 
+<dt><b>-ah</b></dt> 
+<dd>include high-level source</dd> 
+<dt><b>-al</b></dt> 
+<dd>include assembly</dd> 
+<dt><b>-ali</b></dt> 
+<dd>include assembly with ginsn</dd> 
+<dt><b>-am</b></dt> 
+<dd>include macro expansions</dd> 
+<dt><b>-an</b></dt> 
+<dd>omit forms processing</dd> 
+<dt><b>-as</b></dt> 
+<dd>include symbols</dd> 
+<dt><b>=file</b></dt> 
+<dd>set the name of the listing file</dd>
+</dl> <p>You may combine these options; for example, use <b>-aln</b> for assembly listing without forms processing. The <b>=file</b> option, if used, must be the last one. By itself, <b>-a</b> defaults to <b>-ahls</b>.</p> <dl> 
+<dt><b>--alternate</b></dt> 
+<dd>Begin in alternate macro mode.</dd> 
+<dt><b>--compress-debug-sections</b></dt> 
+<dd>Compress DWARF debug sections using zlib with SHF_COMPRESSED from the ELF ABI. The resulting object file may not be compatible with older linkers and object file utilities. Note if compression would make a given section <i>larger</i> then it is not compressed.</dd> 
+<dt><b>--compress-debug-sections=none</b></dt> 
+ 
+<dt><b>--compress-debug-sections=zlib</b></dt> 
+ 
+<dt><b>--compress-debug-sections=zlib-gnu</b></dt> 
+ 
+<dt><b>--compress-debug-sections=zlib-gabi</b></dt> 
+ 
+<dt><b>--compress-debug-sections=zstd</b></dt> 
+<dd>These options control how DWARF debug sections are compressed. <b>--compress-debug-sections=none</b> is equivalent to <b>--nocompress-debug-sections</b>. <b>--compress-debug-sections=zlib</b> and <b>--compress-debug-sections=zlib-gabi</b> are equivalent to <b>--compress-debug-sections</b>. <b>--compress-debug-sections=zlib-gnu</b> compresses DWARF debug sections using the obsoleted zlib-gnu format. The debug sections are renamed to begin with <b>.zdebug</b>. <b>--compress-debug-sections=zstd</b> compresses DWARF debug sections using zstd. Note - if compression would actually make a section <i>larger</i>, then it is not compressed nor renamed.</dd> 
+<dt><b>--nocompress-debug-sections</b></dt> 
+<dd>Do not compress DWARF debug sections. This is usually the default for all targets except the x86/x86_64, but a configure time option can be used to override this.</dd> 
+<dt><b>-D</b></dt> 
+<dd>Enable debugging in target specific backends, if supported. Otherwise ignored. Even if ignored, this option is accepted for script compatibility with calls to other assemblers.</dd> 
+<dt><b>--debug-prefix-map</b> <i>old</i><b>=</b><i>new</i></dt> 
+<dd>When assembling files in directory <i>old</i>, record debugging information describing them as in <i>new</i> instead.</dd> 
+<dt><b>--defsym</b> <i>sym</i><b>=</b><i>value</i></dt> 
+<dd>Define the symbol <i>sym</i> to be <i>value</i> before assembling the input file. <i>value</i> must be an integer constant. As in C, a leading <b>0x</b> indicates a hexadecimal value, and a leading <b>0</b> indicates an octal value. The value of the symbol can be overridden inside a source file via the use of a &quot;.set&quot; pseudo-op.</dd> 
+<dt><b>--dump-config</b></dt> 
+<dd>Displays how the assembler is configured and then exits.</dd> 
+<dt><b>--elf-stt-common=no</b></dt> 
+ 
+<dt><b>--elf-stt-common=yes</b></dt> 
+<dd>These options control whether the ELF assembler should generate common symbols with the &quot;STT_COMMON&quot; type. The default can be controlled by a configure option <b>--enable-elf-stt-common</b>.</dd> 
+<dt><b>--emit-local-absolute</b></dt> 
+<dd>Emit even pre-defined (local) absolute symbols to the outgoing symbol table. Note that this isn't the exact opposite of <b>--strip-local-absolute</b>.</dd> 
+<dt><b>--emulation=</b><i>name</i></dt> 
+<dd>If the assembler is configured to support multiple different target configurations then this option can be used to select the desired form.</dd> 
+<dt><b>-f</b></dt> 
+<dd>&quot;fast&quot;---skip whitespace and comment preprocessing (assume source is compiler output).</dd> 
+<dt><b>-g</b></dt> 
+ 
+<dt><b>--gen-debug</b></dt> 
+<dd>Generate debugging information for each assembler source line using whichever debug format is preferred by the target. This currently means either STABS, ECOFF or DWARF2. When the debug format is DWARF then a &quot;.debug_info&quot; and &quot;.debug_line&quot; section is only emitted when the assembly file doesn't generate one itself.</dd> 
+<dt><b>--gstabs</b></dt> 
+<dd>Generate stabs debugging information for each assembler line. This may help debugging assembler code, if the debugger can handle it.</dd> 
+<dt><b>--gstabs+</b></dt> 
+<dd>Generate stabs debugging information for each assembler line, with GNU extensions that probably only gdb can handle, and that could make other debuggers crash or refuse to read your program. This may help debugging assembler code. Currently the only GNU extension is the location of the current working directory at assembling time.</dd> 
+<dt><b>--gdwarf-2</b></dt> 
+<dd>Generate DWARF2 debugging information for each assembler line. This may help debugging assembler code, if the debugger can handle it. Note---this option is only supported by some targets, not all of them.</dd> 
+<dt><b>--gdwarf-3</b></dt> 
+<dd>This option is the same as the <b>--gdwarf-2</b> option, except that it allows for the possibility of the generation of extra debug information as per version 3 of the DWARF specification. Note - enabling this option does not guarantee the generation of any extra information, the choice to do so is on a per target basis.</dd> 
+<dt><b>--gdwarf-4</b></dt> 
+<dd>This option is the same as the <b>--gdwarf-2</b> option, except that it allows for the possibility of the generation of extra debug information as per version 4 of the DWARF specification. Note - enabling this option does not guarantee the generation of any extra information, the choice to do so is on a per target basis.</dd> 
+<dt><b>--gdwarf-5</b></dt> 
+<dd>This option is the same as the <b>--gdwarf-2</b> option, except that it allows for the possibility of the generation of extra debug information as per version 5 of the DWARF specification. Note - enabling this option does not guarantee the generation of any extra information, the choice to do so is on a per target basis.</dd> 
+<dt><b>--gdwarf-sections</b></dt> 
+<dd>Instead of creating a .debug_line section, create a series of .debug_line.<i>foo</i> sections where <i>foo</i> is the name of the corresponding code section. For example a code section called <i>.text.func</i> will have its dwarf line number information placed into a section called <i>.debug_line.text.func</i>. If the code section is just called <i>.text</i> then debug line section will still be called just <i>.debug_line</i> without any suffix.</dd> 
+<dt><b>--gdwarf-cie-version=</b><i>version</i></dt> 
+<dd>Control which version of DWARF Common Information Entries (CIEs) are produced. When this flag is not specified the default is version 1, though some targets can modify this default. Other possible values for <i>version</i> are 3 or 4.</dd> 
+<dt><b>--generate-missing-build-notes=yes</b></dt> 
+ 
+<dt><b>--generate-missing-build-notes=no</b></dt> 
+<dd>These options control whether the ELF assembler should generate GNU Build attribute notes if none are present in the input sources. The default can be controlled by the <b>--enable-generate-build-notes</b> configure option.</dd> 
+<dt><b>--gsframe</b></dt> 
+ 
+<dt><b>--gsframe</b></dt> 
+ 
+<dt><b>--gsframe=no</b></dt> 
+ 
+<dt><b>--gsframe=yes</b></dt> 
+<dd>Create <i>.sframe</i> section from CFI directives. The explicit <b>--gsframe=yes</b> option behaves the same as <b>--gsframe</b>. Generation can be suppressed with <b>--gsframe=no</b>. The default can be controlled by a configure option <b>--enable-default-sframe</b>. The current version of the emitted SFrame stack trace data is SFRAME_VERSION_3.</dd> 
+<dt><b>--gsframe-3</b></dt> 
+<dd>Generate SFrame stack trace information as per Version 3 of the specification.</dd> 
+<dt><b>--hash-size</b> <i>N</i></dt> 
+<dd>Ignored. Supported for command line compatibility with other assemblers.</dd> 
+<dt><b>--help</b></dt> 
+<dd>Print a summary of the command-line options and exit.</dd> 
+<dt><b>--target-help</b></dt> 
+<dd>Print a summary of all target specific options and exit.</dd> 
+<dt><b>--info</b></dt> 
+<dd>Don't suppress informational messages.</dd> 
+<dt><b>--no-info</b></dt> 
+<dd>Suppress informational messages.</dd> 
+<dt><b>-I</b> <i>dir</i></dt> 
+<dd>Add directory <i>dir</i> to the search list for &quot;.include&quot; directives.</dd> 
+<dt><b>-J</b></dt> 
+<dd>Don't warn about signed overflow.</dd> 
+<dt><b>-K</b></dt> 
+<dd>Issue warnings when difference tables altered for long displacements.</dd> 
+<dt><b>-L</b></dt> 
+ 
+<dt><b>--keep-locals</b></dt> 
+<dd>Keep (in the symbol table) internal symbols. These symbols start with system-specific local label prefixes, typically <b>.L</b> for ELF systems or <b>L</b> for traditional a.out systems.</dd> 
+<dt><b>--listing-lhs-width=</b><i>number</i></dt> 
+<dd>Set the maximum width, in words, of the output data column for an assembler listing to <i>number</i>.</dd> 
+<dt><b>--listing-lhs-width2=</b><i>number</i></dt> 
+<dd>Set the maximum width, in words, of the output data column for continuation lines in an assembler listing to <i>number</i>.</dd> 
+<dt><b>--listing-rhs-width=</b><i>number</i></dt> 
+<dd>Set the maximum width of an input source line, as displayed in a listing, to <i>number</i> bytes.</dd> 
+<dt><b>--listing-cont-lines=</b><i>number</i></dt> 
+<dd>Set the maximum number of lines printed in a listing for a single line of input to <i>number</i> + 1.</dd> 
+<dt><b>--multibyte-handling=allow</b></dt> 
+ 
+<dt><b>--multibyte-handling=warn</b></dt> 
+ 
+<dt><b>--multibyte-handling=warn-sym-only</b></dt> 
+ 
+<dt><b>--multibyte-handling=warn_sym_only</b></dt> 
+<dd>Controls how the assembler handles multibyte characters in the input. The default (which can be restored by using the <b>allow</b> argument) is to allow such characters without complaint. Using the <b>warn</b> argument will make the assembler generate a warning message whenever any multibyte character is encountered. Using the <b>warn-sym-only</b> argument will only cause a warning to be generated when a symbol is defined with a name that contains multibyte characters. (References to undefined symbols will not generate a warning).</dd> 
+<dt><b>--no-pad-sections</b></dt> 
+<dd>Stop the assembler for padding the ends of output sections to the alignment of that section. The default is to pad the sections, but this can waste space which might be needed on targets which have tight memory constraints.</dd> 
+<dt><b>-o</b> <i>objfile</i></dt> 
+<dd>Name the object-file output from <b>as</b> <i>objfile</i>.</dd> 
+<dt><b>-R</b></dt> 
+<dd>Fold the data section into the text section.</dd> 
+<dt><b>--reduce-memory-overheads</b></dt> 
+<dd>Ignored. Supported for compatibility with tools that pass the same option to both the assembler and the linker.</dd> 
+<dt><b>--reloc-section-sym=all</b></dt> 
+ 
+<dt><b>--reloc-section-sym=internal</b></dt> 
+ 
+<dt><b>--reloc-section-sym=none</b></dt> 
+<dd>Control whether relocations referencing local binding symbols are adjusted to use section symbols instead. With &quot;all&quot; (the default), relocations against all eligible local binding symbols are converted. With &quot;internal&quot;, only relocations against internal labels (symbols matching the &quot;.L&quot; prefix) are converted. With &quot;none&quot;, no such conversions are performed.</dd> 
+<dt><b>--scfi=experimental</b></dt> 
+<dd>This option controls whether the assembler should synthesize CFI for hand-written input. If the input already contains some synthesizable CFI directives, the assembler ignores them and emits a warning. Note that &quot;--scfi=experimental&quot; is not intended to be used for compiler-generated code, including inline assembly. This experimental support is work in progress. Only System V AMD64 ABI is supported. <p>Each input function in assembly must begin with the &quot;.type&quot; directive, and should ideally be closed off using a &quot;.size&quot; directive. When using SCFI, each &quot;.type&quot; directive prompts GAS to start a new FDE (a.k.a., Function Descriptor Entry). This implies that with each &quot;.type&quot; directive, a previous block of instructions, if any, is finalised as a distinct FDE.</p> </dd> 
+<dt><b>--sectname-subst</b></dt> 
+<dd>Honor substitution sequences in section names.</dd> 
+<dt><b>--size-check=error</b></dt> 
+ 
+<dt><b>--size-check=warning</b></dt> 
+<dd>Issue an error or warning for invalid ELF .size directive.</dd> 
+<dt><b>--statistics</b></dt> 
+<dd>Print the maximum space (in bytes) and total time (in seconds) used by assembly.</dd> 
+<dt><b>--strip-local-absolute</b></dt> 
+<dd>Remove local absolute symbols from the outgoing symbol table.</dd> 
+<dt><b>-v</b></dt> 
+ 
+<dt><b>--verbose</b></dt> 
+<dd>Print the <b>as</b> version.</dd> 
+<dt><b>--version</b></dt> 
+ 
+<dt><b>-version</b></dt> 
+<dd>Print the <b>as</b> version and exit.</dd> 
+<dt><b>-W</b></dt> 
+ 
+<dt><b>--no-warn</b></dt> 
+<dd>Suppress warning messages.</dd> 
+<dt><b>--warn</b></dt> 
+<dd>Don't suppress warning messages or treat them as errors.</dd> 
+<dt><b>--fatal-warnings</b></dt> 
+<dd>Treat warnings as errors.</dd> 
+<dt><b>-w</b></dt> 
+<dd>Ignored.</dd> 
+<dt><b>-x</b></dt> 
+<dd>Ignored.</dd> 
+<dt><b>-Z</b></dt> 
+<dd>Generate an object file even after errors.</dd> 
+<dt><b>-- |</b> <i>files</i> <b>...</b></dt> 
+<dd>Standard input, or source files to assemble.</dd>
 </dl>
-<dl>
-<dd>
-<p> You may combine these options; for example, use <code>-aln</code> for assembly listing without forms processing. The <code>=file</code> option, if used, must be the last one. By itself, <code>-a</code> defaults to <code>-ahls</code>.</dd></dl>
-<dt><code>--alternate</code></dt>
-<dd> Begin in alternate macro mode.</dd>
-<dt><code>--compress-debug-sections</code></dt>
-<dd> Compress DWARF debug sections using zlib with SHF_COMPRESSED from the ELF ABI. The resulting object file may not be compatible with older linkers and object file utilities. Note if compression would make a given section <i>larger</i> then it is not compressed.</dd>
-<dt><code>--compress-debug-sections=none</code></dt>
-<dt><code>--compress-debug-sections=zlib</code></dt>
-<dt><code>--compress-debug-sections=zlib-gnu</code></dt>
-<dt><code>--compress-debug-sections=zlib-gabi</code></dt>
-<dd> These options control how DWARF debug sections are compressed. <code>--compress-debug-sections=none</code> is equivalent to <code>--nocompress-debug-sections</code>. <code>--compress-debug-sections=zlib</code> and <code>--compress-debug-sections=zlib-gabi</code> are equivalent to <code>--compress-debug-sections</code>. <code>--compress-debug-sections=zlib-gnu</code> compresses DWARF debug sections using zlib. The debug sections are renamed to begin with <code>.zdebug</code>. Note if compression would make a given section <i>larger</i> then it is not compressed nor renamed.</dd>
-<dt><code>--nocompress-debug-sections</code></dt>
-<dd> Do not compress DWARF debug sections. This is usually the default for all targets except the x86/x86_64, but a configure time option can be used to override this.</dd>
-<dt><code>-D</code></dt>
-<dd> Ignored. This option is accepted for script compatibility with calls to other assemblers.</dd>
-<dt><code>--debug-prefix-map</code> <i>old</i><code>=</code><i>new</i></dt>
-<dd> When assembling files in directory <i>old</i>, record debugging information describing them as in <i>new</i> instead.</dd>
-<dt><code>--defsym</code> <i>sym</i><code>=</code><i>value</i></dt>
-<dd> Define the symbol <i>sym</i> to be <i>value</i> before assembling the input file. <i>value</i> must be an integer constant. As in C, a leading <code>0x</code> indicates a hexadecimal value, and a leading <code>0</code> indicates an octal value. The value of the symbol can be overridden inside a source file via the use of a <tt>&quot;.set&quot;</tt> pseudo-op.</dd>
-<dt><code>-f</code></dt>
-<dd> &#8220;fast&#8221;&#8212;skip whitespace and comment preprocessing (assume source is compiler output).</dd>
-<dt><code>-g</code></dt>
-<dt><code>--gen-debug</code></dt>
-<dd> Generate debugging information for each assembler source line using whichever debug format is preferred by the target. This currently means either STABS, ECOFF or DWARF2. When the debug format is DWARF then a <tt>&quot;.debug_info&quot;</tt> and <tt>&quot;.debug_line&quot;</tt> section is only emitted when the assembly file doesn&#8217;t generate one itself.</dd>
-<dt><code>--gstabs</code></dt>
-<dd> Generate stabs debugging information for each assembler line. This may help debugging assembler code, if the debugger can handle it.</dd>
-<dt><code>--gstabs+</code></dt>
-<dd> Generate stabs debugging information for each assembler line, with GNU extensions that probably only gdb can handle, and that could make other debuggers crash or refuse to read your program. This may help debugging assembler code. Currently the only GNU extension is the location of the current working directory at assembling time.</dd>
-<dt><code>--gdwarf-2</code></dt>
-<dd> Generate DWARF2 debugging information for each assembler line. This may help debugging assembler code, if the debugger can handle it. Note&#8212;this option is only supported by some targets, not all of them.</dd>
-<dt><code>--gdwarf-3</code></dt>
-<dd> This option is the same as the <code>--gdwarf-2</code> option, except that it allows for the possibility of the generation of extra debug information as per version 3 of the DWARF specification. Note &#8211; enabling this option does not guarantee the generation of any extra information, the choice to do so is on a per target basis.</dd>
-<dt><code>--gdwarf-4</code></dt>
-<dd> This option is the same as the <code>--gdwarf-2</code> option, except that it allows for the possibility of the generation of extra debug information as per version 4 of the DWARF specification. Note &#8211; enabling this option does not guarantee the generation of any extra information, the choice to do so is on a per target basis.</dd>
-<dt><code>--gdwarf-5</code></dt>
-<dd> This option is the same as the <code>--gdwarf-2</code> option, except that it allows for the possibility of the generation of extra debug information as per version 5 of the DWARF specification. Note &#8211; enabling this option does not guarantee the generation of any extra information, the choice to do so is on a per target basis.</dd>
-<dt><code>--gdwarf-sections</code></dt>
-<dd> Instead of creating a .debug_line section, create a series of .debug_line.<i>foo</i> sections where <i>foo</i> is the name of the corresponding code section. For example a code section called <i>.text.func</i> will have its dwarf line number information placed into a section called <i>.debug_line.text.func</i>. If the code section is just called <i>.text</i> then debug line section will still be called just <i>.debug_line</i> without any suffix.</dd>
-<dt><code>--gdwarf-cie-version=</code><i>version</i></dt>
-<dd> Control which version of DWARF Common Information Entries (CIEs) are produced. When this flag is not specificed the default is version 1, though some targets can modify this default. Other possible values for <i>version</i> are 3 or 4.</dd>
-<dt><code>--size-check=error</code></dt>
-<dt><code>--size-check=warning</code></dt>
-<dd> Issue an error or warning for invalid ELF .size directive.</dd>
-<dt><code>--elf-stt-common=no</code></dt>
-<dt><code>--elf-stt-common=yes</code></dt>
-<dd> These options control whether the ELF assembler should generate common symbols with the <tt>&quot;STT_COMMON&quot;</tt> type. The default can be controlled by a configure option <code>--enable-elf-stt-common</code>.</dd>
-<dt><code>--generate-missing-build-notes=yes</code></dt>
-<dt><code>--generate-missing-build-notes=no</code></dt>
-<dd> These options control whether the ELF assembler should generate GNU Build attribute notes if none are present in the input sources. The default can be controlled by the <code>--enable-generate-build-notes</code> configure option.</dd>
-<dt><code>--help</code></dt>
-<dd> Print a summary of the command-line options and exit.</dd>
-<dt><code>--target-help</code></dt>
-<dd> Print a summary of all target specific options and exit.</dd>
-<dt><code>-I</code> <i>dir</i></dt>
-<dd> Add directory <i>dir</i> to the search list for <tt>&quot;.include&quot;</tt> directives.</dd>
-<dt><code>-J</code></dt>
-<dd> Don&#8217;t warn about signed overflow.</dd>
-<dt><code>-K</code></dt>
-<dd> Issue warnings when difference tables altered for long displacements.</dd>
-<dt><code>-L</code></dt>
-<dt><code>--keep-locals</code></dt>
-<dd> Keep (in the symbol table) local symbols. These symbols start with system-specific local label prefixes, typically <code>.L</code> for ELF systems or <code>L</code> for traditional a.out systems.</dd>
-<dt><code>--listing-lhs-width=</code><i>number</i></dt>
-<dd> Set the maximum width, in words, of the output data column for an assembler listing to <i>number</i>.</dd>
-<dt><code>--listing-lhs-width2=</code><i>number</i></dt>
-<dd> Set the maximum width, in words, of the output data column for continuation lines in an assembler listing to <i>number</i>.</dd>
-<dt><code>--listing-rhs-width=</code><i>number</i></dt>
-<dd> Set the maximum width of an input source line, as displayed in a listing, to <i>number</i> bytes.</dd>
-<dt><code>--listing-cont-lines=</code><i>number</i></dt>
-<dd> Set the maximum number of lines printed in a listing for a single line of input to <i>number</i> + 1.</dd>
-<dt><code>--multibyte-handling=allow</code></dt>
-<dt><code>--multibyte-handling=warn</code></dt>
-<dt><code>--multibyte-handling=warn-sym-only</code></dt>
-<dd> Controls how the assembler handles multibyte characters in the input. The default (which can be restored by using the <code>allow</code> argument) is to allow such characters without complaint. Using the <code>warn</code> argument will make the assembler generate a warning message whenever any multibyte character is encountered. Using the <code>warn-sym-only</code> argument will only cause a warning to be generated when a symbol is defined with a name that contains multibyte characters. (References to undefined symbols will not generate a warning).</dd>
-<dt><code>--no-pad-sections</code></dt>
-<dd> Stop the assembler for padding the ends of output sections to the alignment of that section. The default is to pad the sections, but this can waste space which might be needed on targets which have tight memory constraints.</dd>
-<dt><code>-o</code> <i>objfile</i></dt>
-<dd> Name the object-file output from <code>as</code> <i>objfile</i>.</dd>
-<dt><code>-R</code></dt>
-<dd> Fold the data section into the text section.</dd>
-<dt><code>--sectname-subst</code></dt>
-<dd> Honor substitution sequences in section names.</dd>
-<dt><code>--statistics</code></dt>
-<dd> Print the maximum space (in bytes) and total time (in seconds) used by assembly.</dd>
-<dt><code>--strip-local-absolute</code></dt>
-<dd> Remove local absolute symbols from the outgoing symbol table.</dd>
-<dt><code>-v</code></dt>
-<dt><code>-version</code></dt>
-<dd> Print the <code>as</code> version.</dd>
-<dt><code>--version</code></dt>
-<dd> Print the <code>as</code> version and exit.</dd>
-<dt><code>-W</code></dt>
-<dt><code>--no-warn</code></dt>
-<dd> Suppress warning messages.</dd>
-<dt><code>--fatal-warnings</code></dt>
-<dd> Treat warnings as errors.</dd>
-<dt><code>--warn</code></dt>
-<dd> Don&#8217;t suppress warning messages or treat them as errors.</dd>
-<dt><code>-w</code></dt>
-<dd> Ignored.</dd>
-<dt><code>-x</code></dt>
-<dd> Ignored.</dd>
-<dt><code>-Z</code></dt>
-<dd> Generate an object file even after errors.</dd>
-<dt><code>&#8212; |</code> <i>files</i> <code>&#8230;</code></dt>
-<dd> Standard input, or source files to assemble.</dd></dl>
-<p> The following options are available when as is configured for the 64-bit mode of the ARM Architecture (AArch64).</p>
-<dl>
-<dt><code>-EB</code></dt>
-<dd> This option specifies that the output generated by the assembler should be marked as being encoded for a big-endian processor.</dd>
-<dt><code>-EL</code></dt>
-<dd> This option specifies that the output generated by the assembler should be marked as being encoded for a little-endian processor.</dd>
-<dt><code>-mabi=</code><i>abi</i></dt>
-<dd> Specify which ABI the source code uses. The recognized arguments are: <tt>&quot;ilp32&quot;</tt> and <tt>&quot;lp64&quot;</tt>, which decides the generated object file in ELF32 and ELF64 format respectively. The default is <tt>&quot;lp64&quot;</tt>.</dd>
-<dt><code>-mcpu=</code><i>processor</i><code>[+</code><i>extension</i><code>&#8230;]</code></dt>
-<dd> This option specifies the target processor. The assembler will issue an error message if an attempt is made to assemble an instruction which will not execute on the target processor. The following processor names are recognized: <tt>&quot;cortex-a34&quot;</tt>, <tt>&quot;cortex-a35&quot;</tt>, <tt>&quot;cortex-a53&quot;</tt>, <tt>&quot;cortex-a55&quot;</tt>, <tt>&quot;cortex-a57&quot;</tt>, <tt>&quot;cortex-a65&quot;</tt>, <tt>&quot;cortex-a65ae&quot;</tt>, <tt>&quot;cortex-a72&quot;</tt>, <tt>&quot;cortex-a73&quot;</tt>, <tt>&quot;cortex-a75&quot;</tt>, <tt>&quot;cortex-a76&quot;</tt>, <tt>&quot;cortex-a76ae&quot;</tt>, <tt>&quot;cortex-a77&quot;</tt>, <tt>&quot;cortex-a78&quot;</tt>, <tt>&quot;cortex-a78ae&quot;</tt>, <tt>&quot;cortex-a78c&quot;</tt>, <tt>&quot;cortex-a510&quot;</tt>, <tt>&quot;cortex-a710&quot;</tt>, <tt>&quot;ares&quot;</tt>, <tt>&quot;exynos-m1&quot;</tt>, <tt>&quot;falkor&quot;</tt>, <tt>&quot;neoverse-n1&quot;</tt>, <tt>&quot;neoverse-n2&quot;</tt>, <tt>&quot;neoverse-e1&quot;</tt>, <tt>&quot;neoverse-v1&quot;</tt>, <tt>&quot;qdf24xx&quot;</tt>, <tt>&quot;saphira&quot;</tt>, <tt>&quot;thunderx&quot;</tt>, <tt>&quot;vulcan&quot;</tt>, <tt>&quot;xgene1&quot;</tt> <tt>&quot;xgene2&quot;</tt>, <tt>&quot;cortex-r82&quot;</tt>, <tt>&quot;cortex-x1&quot;</tt>, and <tt>&quot;cortex-x2&quot;</tt>. The special name <tt>&quot;all&quot;</tt> may be used to allow the assembler to accept instructions valid for any supported processor, including all optional extensions. </dd>
-<p> In addition to the basic instruction set, the assembler can be told to accept, or restrict, various extension mnemonics that extend the processor. </p>
-<p> If some implementations of a particular processor can have an extension, then then those extensions are automatically enabled. Consequently, you will not normally have to specify any additional extensions.</p>
-<dt><code>-march=</code><i>architecture</i><code>[+</code><i>extension</i><code>&#8230;]</code></dt>
-<dd> This option specifies the target architecture. The assembler will issue an error message if an attempt is made to assemble an instruction which will not execute on the target architecture. The following architecture names are recognized: <tt>&quot;armv8-a&quot;</tt>, <tt>&quot;armv8.1-a&quot;</tt>, <tt>&quot;armv8.2-a&quot;</tt>, <tt>&quot;armv8.3-a&quot;</tt>, <tt>&quot;armv8.4-a&quot;</tt> <tt>&quot;armv8.5-a&quot;</tt>, <tt>&quot;armv8.6-a&quot;</tt>, <tt>&quot;armv8.7-a&quot;</tt>, <tt>&quot;armv8.8-a&quot;</tt>, <tt>&quot;armv8-r&quot;</tt>, <tt>&quot;armv9-a&quot;</tt>, <tt>&quot;armv9.1-a&quot;</tt>, <tt>&quot;armv9.2-a&quot;</tt>, and <tt>&quot;armv9.3-a&quot;</tt>. </dd>
-<p> If both <code>-mcpu</code> and <code>-march</code> are specified, the assembler will use the setting for <code>-mcpu</code>. If neither are specified, the assembler will default to <code>-mcpu=all</code>. </p>
-<p> The architecture option can be extended with the same instruction set extension options as the <code>-mcpu</code> option. Unlike <code>-mcpu</code>, extensions are not always enabled by default,</p>
-<dt><code>-mverbose-error</code></dt>
-<dd> This option enables verbose error messages for AArch64 gas. This option is enabled by default.</dd>
-<dt><code>-mno-verbose-error</code></dt>
-<dd> This option disables verbose error messages in AArch64 gas.</dd></dl>
-<p> The following options are available when as is configured for an Alpha processor.</p>
-<dl>
-<dt><code>-m</code><i>cpu</i></dt>
-<dd> This option specifies the target processor. If an attempt is made to assemble an instruction which will not execute on the target processor, the assembler may either expand the instruction as a macro or issue an error message. This option is equivalent to the <tt>&quot;.arch&quot;</tt> directive. </dd>
-<p> The following processor names are recognized: <tt>21064</tt>, <tt>&quot;21064a&quot;</tt>, <tt>21066</tt>, <tt>21068</tt>, <tt>21164</tt>, <tt>&quot;21164a&quot;</tt>, <tt>&quot;21164pc&quot;</tt>, <tt>21264</tt>, <tt>&quot;21264a&quot;</tt>, <tt>&quot;21264b&quot;</tt>, <tt>&quot;ev4&quot;</tt>, <tt>&quot;ev5&quot;</tt>, <tt>&quot;lca45&quot;</tt>, <tt>&quot;ev5&quot;</tt>, <tt>&quot;ev56&quot;</tt>, <tt>&quot;pca56&quot;</tt>, <tt>&quot;ev6&quot;</tt>, <tt>&quot;ev67&quot;</tt>, <tt>&quot;ev68&quot;</tt>. The special name <tt>&quot;all&quot;</tt> may be used to allow the assembler to accept instructions valid for any Alpha processor. </p>
-<p> In order to support existing practice in OSF/1 with respect to <tt>&quot;.arch&quot;</tt>, and existing practice within <code>MILO</code> (the Linux ARC bootloader), the numbered processor names (e.g. 21064) enable the processor-specific PALcode instructions, while the &#8220;electro-vlasic&#8221; names (e.g. <tt>&quot;ev4&quot;</tt>) do not.</p>
-<dt><code>-mdebug</code></dt>
-<dt><code>-no-mdebug</code></dt>
-<dd> Enables or disables the generation of <tt>&quot;.mdebug&quot;</tt> encapsulation for stabs directives and procedure descriptors. The default is to automatically enable <tt>&quot;.mdebug&quot;</tt> when the first stabs directive is seen.</dd>
-<dt><code>-relax</code></dt>
-<dd> This option forces all relocations to be put into the object file, instead of saving space and resolving some relocations at assembly time. Note that this option does not propagate all symbol arithmetic into the object file, because not all symbol arithmetic can be represented. However, the option can still be useful in specific applications.</dd>
-<dt><code>-replace</code></dt>
-<dt><code>-noreplace</code></dt>
-<dd> Enables or disables the optimization of procedure calls, both at assemblage and at link time. These options are only available for VMS targets and <tt>&quot;-replace&quot;</tt> is the default. See section 1.4.1 of the OpenVMS Linker Utility Manual.</dd>
-<dt><code>-g</code></dt>
-<dd> This option is used when the compiler generates debug information. When <code>gcc</code> is using <code>mips-tfile</code> to generate debug information for ECOFF, local labels must be passed through to the object file. Otherwise this option has no effect.</dd>
-<dt><code>-G</code><i>size</i></dt>
-<dd> A local common symbol larger than <i>size</i> is placed in <tt>&quot;.bss&quot;</tt>, while smaller symbols are placed in <tt>&quot;.sbss&quot;</tt>.</dd>
-<dt><code>-F</code></dt>
-<dt><code>-32addr</code></dt>
-<dd> These options are ignored for backward compatibility.</dd></dl>
-<p> The following options are available when as is configured for an ARC processor.</p>
-<dl>
-<dt><code>-mcpu=</code><i>cpu</i></dt>
-<dd> This option selects the core processor variant.</dd>
-<dt><code>-EB | -EL</code></dt>
-<dd> Select either big-endian (-EB) or little-endian (-EL) output.</dd>
-<dt><code>-mcode-density</code></dt>
-<dd> Enable Code Density extension instructions.</dd></dl>
-<p> The following options are available when as is configured for the ARM processor family.</p>
-<dl>
-<dt><code>-mcpu=</code><i>processor</i><code>[+</code><i>extension</i><code>&#8230;]</code></dt>
-<dd> Specify which ARM processor variant is the target.</dd>
-<dt><code>-march=</code><i>architecture</i><code>[+</code><i>extension</i><code>&#8230;]</code></dt>
-<dd> Specify which ARM architecture variant is used by the target.</dd>
-<dt><code>-mfpu=</code><i>floating-point-format</i></dt>
-<dd> Select which Floating Point architecture is the target.</dd>
-<dt><code>-mfloat-abi=</code><i>abi</i></dt>
-<dd> Select which floating point ABI is in use.</dd>
-<dt><code>-mthumb</code></dt>
-<dd> Enable Thumb only instruction decoding.</dd>
-<dt><code>-mapcs-32 | -mapcs-26 | -mapcs-float | -mapcs-reentrant</code></dt>
-<dd> Select which procedure calling convention is in use.</dd>
-<dt><code>-EB | -EL</code></dt>
-<dd> Select either big-endian (-EB) or little-endian (-EL) output.</dd>
-<dt><code>-mthumb-interwork</code></dt>
-<dd> Specify that the code has been generated with interworking between Thumb and ARM code in mind.</dd>
-<dt><code>-mccs</code></dt>
-<dd> Turns on CodeComposer Studio assembly syntax compatibility mode.</dd>
-<dt><code>-k</code></dt>
-<dd> Specify that PIC code has been generated.</dd></dl>
-<p> The following options are available when as is configured for the Blackfin processor family.</p>
-<dl>
-<dt><code>-mcpu=</code><i>processor</i>[<code>--</code><i>sirevision</i>]</dt>
-<dd> This option specifies the target processor. The optional <i>sirevision</i> is not used in assembler. It&#8217;s here such that GCC can easily pass down its <tt>&quot;-mcpu=&quot;</tt> option. The assembler will issue an error message if an attempt is made to assemble an instruction which will not execute on the target processor. The following processor names are recognized: <tt>&quot;bf504&quot;</tt>, <tt>&quot;bf506&quot;</tt>, <tt>&quot;bf512&quot;</tt>, <tt>&quot;bf514&quot;</tt>, <tt>&quot;bf516&quot;</tt>, <tt>&quot;bf518&quot;</tt>, <tt>&quot;bf522&quot;</tt>, <tt>&quot;bf523&quot;</tt>, <tt>&quot;bf524&quot;</tt>, <tt>&quot;bf525&quot;</tt>, <tt>&quot;bf526&quot;</tt>, <tt>&quot;bf527&quot;</tt>, <tt>&quot;bf531&quot;</tt>, <tt>&quot;bf532&quot;</tt>, <tt>&quot;bf533&quot;</tt>, <tt>&quot;bf534&quot;</tt>, <tt>&quot;bf535&quot;</tt> (not implemented yet), <tt>&quot;bf536&quot;</tt>, <tt>&quot;bf537&quot;</tt>, <tt>&quot;bf538&quot;</tt>, <tt>&quot;bf539&quot;</tt>, <tt>&quot;bf542&quot;</tt>, <tt>&quot;bf542m&quot;</tt>, <tt>&quot;bf544&quot;</tt>, <tt>&quot;bf544m&quot;</tt>, <tt>&quot;bf547&quot;</tt>, <tt>&quot;bf547m&quot;</tt>, <tt>&quot;bf548&quot;</tt>, <tt>&quot;bf548m&quot;</tt>, <tt>&quot;bf549&quot;</tt>, <tt>&quot;bf549m&quot;</tt>, <tt>&quot;bf561&quot;</tt>, and <tt>&quot;bf592&quot;</tt>.</dd>
-<dt><code>-mfdpic</code></dt>
-<dd> Assemble for the FDPIC ABI.</dd>
-<dt><code>-mno-fdpic</code></dt>
-<dt><code>-mnopic</code></dt>
-<dd> Disable -mfdpic.</dd></dl>
-<p> The following options are available when as is configured for the Linux kernel BPF processor family. </p>
-<p> <tt>@chapter</tt> BPF Dependent Features</p>
-<h3>Options</h3>
-<dl>
-<dt><code>-EB</code></dt>
-<dd> This option specifies that the assembler should emit big-endian eBPF.</dd>
-<dt><code>-EL</code></dt>
-<dd> This option specifies that the assembler should emit little-endian eBPF.</dd></dl>
-<p> Note that if no endianness option is specified in the command line, the host endianness is used. See the info pages for documentation of the CRIS-specific options. </p>
-<p> The following options are available when as is configured for the C-SKY processor family.</p>
-<dl>
-<dt><code>-march=</code><i>archname</i></dt>
-<dd> Assemble for architecture <i>archname</i>. The <code>--help</code> option lists valid values for <i>archname</i>.</dd>
-<dt><code>-mcpu=</code><i>cpuname</i></dt>
-<dd> Assemble for architecture <i>cpuname</i>. The <code>--help</code> option lists valid values for <i>cpuname</i>.</dd>
-<dt><code>-EL</code></dt>
-<dt><code>-mlittle-endian</code></dt>
-<dd> Generate little-endian output.</dd>
-<dt><code>-EB</code></dt>
-<dt><code>-mbig-endian</code></dt>
-<dd> Generate big-endian output.</dd>
-<dt><code>-fpic</code></dt>
-<dt><code>-pic</code></dt>
-<dd> Generate position-independent code.</dd>
-<dt><code>-mljump</code></dt>
-<dt><code>-mno-ljump</code></dt>
-<dd> Enable/disable transformation of the short branch instructions <tt>&quot;jbf&quot;</tt>, <tt>&quot;jbt&quot;</tt>, and <tt>&quot;jbr&quot;</tt> to <tt>&quot;jmpi&quot;</tt>. This option is for V2 processors only. It is ignored on CK801 and CK802 targets, which do not support the <tt>&quot;jmpi&quot;</tt> instruction, and is enabled by default for other processors.</dd>
-<dt><code>-mbranch-stub</code></dt>
-<dt><code>-mno-branch-stub</code></dt>
-<dd> Pass through <tt>&quot;R_CKCORE_PCREL_IMM26BY2&quot;</tt> relocations for <tt>&quot;bsr&quot;</tt> instructions to the linker. </dd>
-<p> This option is only available for bare-metal C-SKY V2 ELF targets, where it is enabled by default. It cannot be used in code that will be dynamically linked against shared libraries.</p>
-<dt><code>-force2bsr</code></dt>
-<dt><code>-mforce2bsr</code></dt>
-<dt><code>-no-force2bsr</code></dt>
-<dt><code>-mno-force2bsr</code></dt>
-<dd> Enable/disable transformation of <tt>&quot;jbsr&quot;</tt> instructions to <tt>&quot;bsr&quot;</tt>. This option is always enabled (and <code>-mno-force2bsr</code> is ignored) for CK801/CK802 targets. It is also always enabled when <code>-mbranch-stub</code> is in effect.</dd>
-<dt><code>-jsri2bsr</code></dt>
-<dt><code>-mjsri2bsr</code></dt>
-<dt><code>-no-jsri2bsr</code></dt>
-<dt><code>-mno-jsri2bsr</code></dt>
-<dd> Enable/disable transformation of <tt>&quot;jsri&quot;</tt> instructions to <tt>&quot;bsr&quot;</tt>. This option is enabled by default.</dd>
-<dt><code>-mnolrw</code></dt>
-<dt><code>-mno-lrw</code></dt>
-<dd> Enable/disable transformation of <tt>&quot;lrw&quot;</tt> instructions into a <tt>&quot;movih&quot;</tt>/<tt>&quot;ori&quot;</tt> pair.</dd>
-<dt><code>-melrw</code></dt>
-<dt><code>-mno-elrw</code></dt>
-<dd> Enable/disable extended <tt>&quot;lrw&quot;</tt> instructions. This option is enabled by default for CK800-series processors.</dd>
-<dt><code>-mlaf</code></dt>
-<dt><code>-mliterals-after-func</code></dt>
-<dt><code>-mno-laf</code></dt>
-<dt><code>-mno-literals-after-func</code></dt>
-<dd> Enable/disable placement of literal pools after each function.</dd>
-<dt><code>-mlabr</code></dt>
-<dt><code>-mliterals-after-br</code></dt>
-<dt><code>-mno-labr</code></dt>
-<dt><code>-mnoliterals-after-br</code></dt>
-<dd> Enable/disable placement of literal pools after unconditional branches. This option is enabled by default.</dd>
-<dt><code>-mistack</code></dt>
-<dt><code>-mno-istack</code></dt>
-<dd> Enable/disable interrupt stack instructions. This option is enabled by default on CK801, CK802, and CK802 processors.</dd></dl>
-<p> The following options explicitly enable certain optional instructions. These features are also enabled implicitly by using <tt>&quot;-mcpu=&quot;</tt> to specify a processor that supports it.</p>
-<dl>
-<dt><code>-mhard-float</code></dt>
-<dd> Enable hard float instructions.</dd>
-<dt><code>-mmp</code></dt>
-<dd> Enable multiprocessor instructions.</dd>
-<dt><code>-mcp</code></dt>
-<dd> Enable coprocessor instructions.</dd>
-<dt><code>-mcache</code></dt>
-<dd> Enable cache prefetch instruction.</dd>
-<dt><code>-msecurity</code></dt>
-<dd> Enable C-SKY security instructions.</dd>
-<dt><code>-mtrust</code></dt>
-<dd> Enable C-SKY trust instructions.</dd>
-<dt><code>-mdsp</code></dt>
-<dd> Enable DSP instructions.</dd>
-<dt><code>-medsp</code></dt>
-<dd> Enable enhanced DSP instructions.</dd>
-<dt><code>-mvdsp</code></dt>
-<dd> Enable vector DSP instructions.</dd></dl>
-<p> The following options are available when as is configured for an Epiphany processor.</p>
-<dl>
-<dt><code>-mepiphany</code></dt>
-<dd> Specifies that the both 32 and 16 bit instructions are allowed. This is the default behavior.</dd>
-<dt><code>-mepiphany16</code></dt>
-<dd> Restricts the permitted instructions to just the 16 bit set.</dd></dl>
-<p> The following options are available when as is configured for an H8/300 processor. <tt>@chapter</tt> H8/300 Dependent Features</p>
-<h3>Options</h3>
-<p> The Renesas H8/300 version of <tt>&quot;as&quot;</tt> has one machine-dependent option:</p>
-<dl>
-<dt><code>-h-tick-hex</code></dt>
-<dd> Support H&#8217;00 style hex constants in addition to 0x00 style.</dd>
-<dt><code>-mach=</code><i>name</i></dt>
-<dd> Sets the H8300 machine variant. The following machine names are recognised: <tt>&quot;h8300h&quot;</tt>, <tt>&quot;h8300hn&quot;</tt>, <tt>&quot;h8300s&quot;</tt>, <tt>&quot;h8300sn&quot;</tt>, <tt>&quot;h8300sx&quot;</tt> and <tt>&quot;h8300sxn&quot;</tt>.</dd></dl>
-<p> The following options are available when as is configured for an i386 processor.</p>
-<dl>
-<dt><code>--32 | --x32 | --64</code></dt>
-<dd> Select the word size, either 32 bits or 64 bits. <code>--32</code> implies Intel i386 architecture, while <code>--x32</code> and <code>--64</code> imply AMD x86-64 architecture with 32-bit or 64-bit word-size respectively. </dd>
-<p> These options are only available with the ELF object file format, and require that the necessary BFD support has been included (on a 32-bit platform you have to add --enable-64-bit-bfd to configure enable 64-bit usage and use x86-64 as target platform).</p>
-<dt><code>-n</code></dt>
-<dd> By default, x86 GAS replaces multiple nop instructions used for alignment within code sections with multi-byte nop instructions such as leal 0(%esi,1),%esi. This switch disables the optimization if a single byte nop (0x90) is explicitly specified as the fill byte for alignment.</dd>
-<dt><code>--divide</code></dt>
-<dd> On SVR4-derived platforms, the character <code>/</code> is treated as a comment character, which means that it cannot be used in expressions. The <code>--divide</code> option turns <code>/</code> into a normal character. This does not disable <code>/</code> at the beginning of a line starting a comment, or affect using <code>#</code> for starting a comment.</dd>
-<dt><code>-march=</code><i></i><i>CPU</i><i></i><code>[+</code><i></i><i>EXTENSION</i><i></i><code>&#8230;]</code></dt>
-<dd> This option specifies the target processor. The assembler will issue an error message if an attempt is made to assemble an instruction which will not execute on the target processor. The following processor names are recognized: <tt>&quot;i8086&quot;</tt>, <tt>&quot;i186&quot;</tt>, <tt>&quot;i286&quot;</tt>, <tt>&quot;i386&quot;</tt>, <tt>&quot;i486&quot;</tt>, <tt>&quot;i586&quot;</tt>, <tt>&quot;i686&quot;</tt>, <tt>&quot;pentium&quot;</tt>, <tt>&quot;pentiumpro&quot;</tt>, <tt>&quot;pentiumii&quot;</tt>, <tt>&quot;pentiumiii&quot;</tt>, <tt>&quot;pentium4&quot;</tt>, <tt>&quot;prescott&quot;</tt>, <tt>&quot;nocona&quot;</tt>, <tt>&quot;core&quot;</tt>, <tt>&quot;core2&quot;</tt>, <tt>&quot;corei7&quot;</tt>, <tt>&quot;l1om&quot;</tt>, <tt>&quot;k1om&quot;</tt>, <tt>&quot;iamcu&quot;</tt>, <tt>&quot;k6&quot;</tt>, <tt>&quot;k6_2&quot;</tt>, <tt>&quot;athlon&quot;</tt>, <tt>&quot;opteron&quot;</tt>, <tt>&quot;k8&quot;</tt>, <tt>&quot;amdfam10&quot;</tt>, <tt>&quot;bdver1&quot;</tt>, <tt>&quot;bdver2&quot;</tt>, <tt>&quot;bdver3&quot;</tt>, <tt>&quot;bdver4&quot;</tt>, <tt>&quot;znver1&quot;</tt>, <tt>&quot;znver2&quot;</tt>, <tt>&quot;znver3&quot;</tt>, <tt>&quot;btver1&quot;</tt>, <tt>&quot;btver2&quot;</tt>, <tt>&quot;generic32&quot;</tt> and <tt>&quot;generic64&quot;</tt>. </dd>
-<p> In addition to the basic instruction set, the assembler can be told to accept various extension mnemonics. For example, <tt>&quot;-march=i686+sse4+vmx&quot;</tt> extends <i>i686</i> with <i>sse4</i> and <i>vmx</i>. The following extensions are currently supported: <tt>8087</tt>, <tt>287</tt>, <tt>387</tt>, <tt>687</tt>, <tt>&quot;no87&quot;</tt>, <tt>&quot;no287&quot;</tt>, <tt>&quot;no387&quot;</tt>, <tt>&quot;no687&quot;</tt>, <tt>&quot;cmov&quot;</tt>, <tt>&quot;nocmov&quot;</tt>, <tt>&quot;fxsr&quot;</tt>, <tt>&quot;nofxsr&quot;</tt>, <tt>&quot;mmx&quot;</tt>, <tt>&quot;nommx&quot;</tt>, <tt>&quot;sse&quot;</tt>, <tt>&quot;sse2&quot;</tt>, <tt>&quot;sse3&quot;</tt>, <tt>&quot;sse4a&quot;</tt>, <tt>&quot;ssse3&quot;</tt>, <tt>&quot;sse4.1&quot;</tt>, <tt>&quot;sse4.2&quot;</tt>, <tt>&quot;sse4&quot;</tt>, <tt>&quot;nosse&quot;</tt>, <tt>&quot;nosse2&quot;</tt>, <tt>&quot;nosse3&quot;</tt>, <tt>&quot;nosse4a&quot;</tt>, <tt>&quot;nossse3&quot;</tt>, <tt>&quot;nosse4.1&quot;</tt>, <tt>&quot;nosse4.2&quot;</tt>, <tt>&quot;nosse4&quot;</tt>, <tt>&quot;avx&quot;</tt>, <tt>&quot;avx2&quot;</tt>, <tt>&quot;noavx&quot;</tt>, <tt>&quot;noavx2&quot;</tt>, <tt>&quot;adx&quot;</tt>, <tt>&quot;rdseed&quot;</tt>, <tt>&quot;prfchw&quot;</tt>, <tt>&quot;smap&quot;</tt>, <tt>&quot;mpx&quot;</tt>, <tt>&quot;sha&quot;</tt>, <tt>&quot;rdpid&quot;</tt>, <tt>&quot;ptwrite&quot;</tt>, <tt>&quot;cet&quot;</tt>, <tt>&quot;gfni&quot;</tt>, <tt>&quot;vaes&quot;</tt>, <tt>&quot;vpclmulqdq&quot;</tt>, <tt>&quot;prefetchwt1&quot;</tt>, <tt>&quot;clflushopt&quot;</tt>, <tt>&quot;se1&quot;</tt>, <tt>&quot;clwb&quot;</tt>, <tt>&quot;movdiri&quot;</tt>, <tt>&quot;movdir64b&quot;</tt>, <tt>&quot;enqcmd&quot;</tt>, <tt>&quot;serialize&quot;</tt>, <tt>&quot;tsxldtrk&quot;</tt>, <tt>&quot;kl&quot;</tt>, <tt>&quot;nokl&quot;</tt>, <tt>&quot;widekl&quot;</tt>, <tt>&quot;nowidekl&quot;</tt>, <tt>&quot;hreset&quot;</tt>, <tt>&quot;avx512f&quot;</tt>, <tt>&quot;avx512cd&quot;</tt>, <tt>&quot;avx512er&quot;</tt>, <tt>&quot;avx512pf&quot;</tt>, <tt>&quot;avx512vl&quot;</tt>, <tt>&quot;avx512bw&quot;</tt>, <tt>&quot;avx512dq&quot;</tt>, <tt>&quot;avx512ifma&quot;</tt>, <tt>&quot;avx512vbmi&quot;</tt>, <tt>&quot;avx512_4fmaps&quot;</tt>, <tt>&quot;avx512_4vnniw&quot;</tt>, <tt>&quot;avx512_vpopcntdq&quot;</tt>, <tt>&quot;avx512_vbmi2&quot;</tt>, <tt>&quot;avx512_vnni&quot;</tt>, <tt>&quot;avx512_bitalg&quot;</tt>, <tt>&quot;avx512_vp2intersect&quot;</tt>, <tt>&quot;tdx&quot;</tt>, <tt>&quot;avx512_bf16&quot;</tt>, <tt>&quot;avx_vnni&quot;</tt>, <tt>&quot;avx512_fp16&quot;</tt>, <tt>&quot;noavx512f&quot;</tt>, <tt>&quot;noavx512cd&quot;</tt>, <tt>&quot;noavx512er&quot;</tt>, <tt>&quot;noavx512pf&quot;</tt>, <tt>&quot;noavx512vl&quot;</tt>, <tt>&quot;noavx512bw&quot;</tt>, <tt>&quot;noavx512dq&quot;</tt>, <tt>&quot;noavx512ifma&quot;</tt>, <tt>&quot;noavx512vbmi&quot;</tt>, <tt>&quot;noavx512_4fmaps&quot;</tt>, <tt>&quot;noavx512_4vnniw&quot;</tt>, <tt>&quot;noavx512_vpopcntdq&quot;</tt>, <tt>&quot;noavx512_vbmi2&quot;</tt>, <tt>&quot;noavx512_vnni&quot;</tt>, <tt>&quot;noavx512_bitalg&quot;</tt>, <tt>&quot;noavx512_vp2intersect&quot;</tt>, <tt>&quot;notdx&quot;</tt>, <tt>&quot;noavx512_bf16&quot;</tt>, <tt>&quot;noavx_vnni&quot;</tt>, <tt>&quot;noavx512_fp16&quot;</tt>, <tt>&quot;noenqcmd&quot;</tt>, <tt>&quot;noserialize&quot;</tt>, <tt>&quot;notsxldtrk&quot;</tt>, <tt>&quot;amx_int8&quot;</tt>, <tt>&quot;noamx_int8&quot;</tt>, <tt>&quot;amx_bf16&quot;</tt>, <tt>&quot;noamx_bf16&quot;</tt>, <tt>&quot;amx_tile&quot;</tt>, <tt>&quot;noamx_tile&quot;</tt>, <tt>&quot;nouintr&quot;</tt>, <tt>&quot;nohreset&quot;</tt>, <tt>&quot;vmx&quot;</tt>, <tt>&quot;vmfunc&quot;</tt>, <tt>&quot;smx&quot;</tt>, <tt>&quot;xsave&quot;</tt>, <tt>&quot;xsaveopt&quot;</tt>, <tt>&quot;xsavec&quot;</tt>, <tt>&quot;xsaves&quot;</tt>, <tt>&quot;aes&quot;</tt>, <tt>&quot;pclmul&quot;</tt>, <tt>&quot;fsgsbase&quot;</tt>, <tt>&quot;rdrnd&quot;</tt>, <tt>&quot;f16c&quot;</tt>, <tt>&quot;bmi2&quot;</tt>, <tt>&quot;fma&quot;</tt>, <tt>&quot;movbe&quot;</tt>, <tt>&quot;ept&quot;</tt>, <tt>&quot;lzcnt&quot;</tt>, <tt>&quot;popcnt&quot;</tt>, <tt>&quot;hle&quot;</tt>, <tt>&quot;rtm&quot;</tt>, <tt>&quot;invpcid&quot;</tt>, <tt>&quot;clflush&quot;</tt>, <tt>&quot;mwaitx&quot;</tt>, <tt>&quot;clzero&quot;</tt>, <tt>&quot;wbnoinvd&quot;</tt>, <tt>&quot;pconfig&quot;</tt>, <tt>&quot;waitpkg&quot;</tt>, <tt>&quot;uintr&quot;</tt>, <tt>&quot;cldemote&quot;</tt>, <tt>&quot;rdpru&quot;</tt>, <tt>&quot;mcommit&quot;</tt>, <tt>&quot;sev_es&quot;</tt>, <tt>&quot;lwp&quot;</tt>, <tt>&quot;fma4&quot;</tt>, <tt>&quot;xop&quot;</tt>, <tt>&quot;cx16&quot;</tt>, <tt>&quot;syscall&quot;</tt>, <tt>&quot;rdtscp&quot;</tt>, <tt>&quot;3dnow&quot;</tt>, <tt>&quot;3dnowa&quot;</tt>, <tt>&quot;sse4a&quot;</tt>, <tt>&quot;sse5&quot;</tt>, <tt>&quot;snp&quot;</tt>, <tt>&quot;invlpgb&quot;</tt>, <tt>&quot;tlbsync&quot;</tt>, <tt>&quot;svme&quot;</tt> and <tt>&quot;padlock&quot;</tt>. Note that rather than extending a basic instruction set, the extension mnemonics starting with <tt>&quot;no&quot;</tt> revoke the respective functionality. </p>
-<p> When the <tt>&quot;.arch&quot;</tt> directive is used with <code>-march</code>, the <tt>&quot;.arch&quot;</tt> directive will take precedent.</p>
-<dt><code>-mtune=</code><i></i><i>CPU</i><i></i></dt>
-<dd> This option specifies a processor to optimize for. When used in conjunction with the <code>-march</code> option, only instructions of the processor specified by the <code>-march</code> option will be generated. </dd>
-<p> Valid <i></i><i>CPU</i><i></i> values are identical to the processor list of <code>-march=</code><i></i><i>CPU</i><i></i>.</p>
-<dt><code>-msse2avx</code></dt>
-<dd> This option specifies that the assembler should encode SSE instructions with VEX prefix.</dd>
-<dt><code>-muse-unaligned-vector-move</code></dt>
-<dd> This option specifies that the assembler should encode aligned vector move as unaligned vector move.</dd>
-<dt><code>-msse-check=</code><i>none</i></dt>
-<dt><code>-msse-check=</code><i>warning</i></dt>
-<dt><code>-msse-check=</code><i>error</i></dt>
-<dd> These options control if the assembler should check SSE instructions. <code>-msse-check=</code><i>none</i> will make the assembler not to check SSE instructions, which is the default. <code>-msse-check=</code><i>warning</i> will make the assembler issue a warning for any SSE instruction. <code>-msse-check=</code><i>error</i> will make the assembler issue an error for any SSE instruction.</dd>
-<dt><code>-mavxscalar=</code><i>128</i></dt>
-<dt><code>-mavxscalar=</code><i>256</i></dt>
-<dd> These options control how the assembler should encode scalar AVX instructions. <code>-mavxscalar=</code><i>128</i> will encode scalar AVX instructions with 128bit vector length, which is the default. <code>-mavxscalar=</code><i>256</i> will encode scalar AVX instructions with 256bit vector length. </dd>
-<p> WARNING: Don&#8217;t use this for production code &#8211; due to CPU errata the resulting code may not work on certain models.</p>
-<dt><code>-mvexwig=</code><i>0</i></dt>
-<dt><code>-mvexwig=</code><i>1</i></dt>
-<dd> These options control how the assembler should encode VEX.W-ignored (WIG) VEX instructions. <code>-mvexwig=</code><i>0</i> will encode WIG VEX instructions with vex.w = 0, which is the default. <code>-mvexwig=</code><i>1</i> will encode WIG EVEX instructions with vex.w = 1. </dd>
-<p> WARNING: Don&#8217;t use this for production code &#8211; due to CPU errata the resulting code may not work on certain models.</p>
-<dt><code>-mevexlig=</code><i>128</i></dt>
-<dt><code>-mevexlig=</code><i>256</i></dt>
-<dt><code>-mevexlig=</code><i>512</i></dt>
-<dd> These options control how the assembler should encode length-ignored (LIG) EVEX instructions. <code>-mevexlig=</code><i>128</i> will encode LIG EVEX instructions with 128bit vector length, which is the default. <code>-mevexlig=</code><i>256</i> and <code>-mevexlig=</code><i>512</i> will encode LIG EVEX instructions with 256bit and 512bit vector length, respectively.</dd>
-<dt><code>-mevexwig=</code><i>0</i></dt>
-<dt><code>-mevexwig=</code><i>1</i></dt>
-<dd> These options control how the assembler should encode w-ignored (WIG) EVEX instructions. <code>-mevexwig=</code><i>0</i> will encode WIG EVEX instructions with evex.w = 0, which is the default. <code>-mevexwig=</code><i>1</i> will encode WIG EVEX instructions with evex.w = 1.</dd>
-<dt><code>-mmnemonic=</code><i>att</i></dt>
-<dt><code>-mmnemonic=</code><i>intel</i></dt>
-<dd> This option specifies instruction mnemonic for matching instructions. The <tt>&quot;.att_mnemonic&quot;</tt> and <tt>&quot;.intel_mnemonic&quot;</tt> directives will take precedent.</dd>
-<dt><code>-msyntax=</code><i>att</i></dt>
-<dt><code>-msyntax=</code><i>intel</i></dt>
-<dd> This option specifies instruction syntax when processing instructions. The <tt>&quot;.att_syntax&quot;</tt> and <tt>&quot;.intel_syntax&quot;</tt> directives will take precedent.</dd>
-<dt><code>-mnaked-reg</code></dt>
-<dd> This option specifies that registers don&#8217;t require a <code>%</code> prefix. The <tt>&quot;.att_syntax&quot;</tt> and <tt>&quot;.intel_syntax&quot;</tt> directives will take precedent.</dd>
-<dt><code>-madd-bnd-prefix</code></dt>
-<dd> This option forces the assembler to add BND prefix to all branches, even if such prefix was not explicitly specified in the source code.</dd>
-<dt><code>-mno-shared</code></dt>
-<dd> On ELF target, the assembler normally optimizes out non-PLT relocations against defined non-weak global branch targets with default visibility. The <code>-mshared</code> option tells the assembler to generate code which may go into a shared library where all non-weak global branch targets with default visibility can be preempted. The resulting code is slightly bigger. This option only affects the handling of branch instructions.</dd>
-<dt><code>-mbig-obj</code></dt>
-<dd> On PE/COFF target this option forces the use of big object file format, which allows more than 32768 sections.</dd>
-<dt><code>-momit-lock-prefix=</code><i>no</i></dt>
-<dt><code>-momit-lock-prefix=</code><i>yes</i></dt>
-<dd> These options control how the assembler should encode lock prefix. This option is intended as a workaround for processors, that fail on lock prefix. This option can only be safely used with single-core, single-thread computers <code>-momit-lock-prefix=</code><i>yes</i> will omit all lock prefixes. <code>-momit-lock-prefix=</code><i>no</i> will encode lock prefix as usual, which is the default.</dd>
-<dt><code>-mfence-as-lock-add=</code><i>no</i></dt>
-<dt><code>-mfence-as-lock-add=</code><i>yes</i></dt>
-<dd> These options control how the assembler should encode lfence, mfence and sfence. <code>-mfence-as-lock-add=</code><i>yes</i> will encode lfence, mfence and sfence as <code>lock addl </code>$0x0<code>, (%rsp)</code> in 64-bit mode and <code>lock addl </code>$0x0<code>, (%esp)</code> in 32-bit mode. <code>-mfence-as-lock-add=</code><i>no</i> will encode lfence, mfence and sfence as usual, which is the default.</dd>
-<dt><code>-mrelax-relocations=</code><i>no</i></dt>
-<dt><code>-mrelax-relocations=</code><i>yes</i></dt>
-<dd> These options control whether the assembler should generate relax relocations, R_386_GOT32X, in 32-bit mode, or R_X86_64_GOTPCRELX and R_X86_64_REX_GOTPCRELX, in 64-bit mode. <code>-mrelax-relocations=</code><i>yes</i> will generate relax relocations. <code>-mrelax-relocations=</code><i>no</i> will not generate relax relocations. The default can be controlled by a configure option <code>--enable-x86-relax-relocations</code>.</dd>
-<dt><code>-malign-branch-boundary=</code><i></i><i>NUM</i><i></i></dt>
-<dd> This option controls how the assembler should align branches with segment prefixes or NOP. <i></i><i>NUM</i><i></i> must be a power of 2. It should be 0 or no less than 16. Branches will be aligned within <i></i><i>NUM</i><i></i> byte boundary. <code>-malign-branch-boundary=0</code>, which is the default, doesn&#8217;t align branches.</dd>
-<dt><code>-malign-branch=</code><i></i><i>TYPE</i><i></i><code>[+</code><i></i><i>TYPE</i><i></i><code>&#8230;]</code></dt>
-<dd> This option specifies types of branches to align. <i></i><i>TYPE</i><i></i> is combination of <code>jcc</code>, which aligns conditional jumps, <code>fused</code>, which aligns fused conditional jumps, <code>jmp</code>, which aligns unconditional jumps, <code>call</code> which aligns calls, <code>ret</code>, which aligns rets, <code>indirect</code>, which aligns indirect jumps and calls. The default is <code>-malign-branch=jcc+fused+jmp</code>.</dd>
-<dt><code>-malign-branch-prefix-size=</code><i></i><i>NUM</i><i></i></dt>
-<dd> This option specifies the maximum number of prefixes on an instruction to align branches. <i></i><i>NUM</i><i></i> should be between 0 and 5. The default <i></i><i>NUM</i><i></i> is 5.</dd>
-<dt><code>-mbranches-within-32B-boundaries</code></dt>
-<dd> This option aligns conditional jumps, fused conditional jumps and unconditional jumps within 32 byte boundary with up to 5 segment prefixes on an instruction. It is equivalent to <code>-malign-branch-boundary=32</code> <code>-malign-branch=jcc+fused+jmp</code> <code>-malign-branch-prefix-size=5</code>. The default doesn&#8217;t align branches.</dd>
-<dt><code>-mlfence-after-load=</code><i>no</i></dt>
-<dt><code>-mlfence-after-load=</code><i>yes</i></dt>
-<dd> These options control whether the assembler should generate lfence after load instructions. <code>-mlfence-after-load=</code><i>yes</i> will generate lfence. <code>-mlfence-after-load=</code><i>no</i> will not generate lfence, which is the default.</dd>
-<dt><code>-mlfence-before-indirect-branch=</code><i>none</i></dt>
-<dt><code>-mlfence-before-indirect-branch=</code><i>all</i></dt>
-<dt><code>-mlfence-before-indirect-branch=</code><i>register</i></dt>
-<dt><code>-mlfence-before-indirect-branch=</code><i>memory</i></dt>
-<dd> These options control whether the assembler should generate lfence before indirect near branch instructions. <code>-mlfence-before-indirect-branch=</code><i>all</i> will generate lfence before indirect near branch via register and issue a warning before indirect near branch via memory. It also implicitly sets <code>-mlfence-before-ret=</code><i>shl</i> when there&#8217;s no explicit <code>-mlfence-before-ret=</code>. <code>-mlfence-before-indirect-branch=</code><i>register</i> will generate lfence before indirect near branch via register. <code>-mlfence-before-indirect-branch=</code><i>memory</i> will issue a warning before indirect near branch via memory. <code>-mlfence-before-indirect-branch=</code><i>none</i> will not generate lfence nor issue warning, which is the default. Note that lfence won&#8217;t be generated before indirect near branch via register with <code>-mlfence-after-load=</code><i>yes</i> since lfence will be generated after loading branch target register.</dd>
-<dt><code>-mlfence-before-ret=</code><i>none</i></dt>
-<dt><code>-mlfence-before-ret=</code><i>shl</i></dt>
-<dt><code>-mlfence-before-ret=</code><i>or</i></dt>
-<dt><code>-mlfence-before-ret=</code><i>yes</i></dt>
-<dt><code>-mlfence-before-ret=</code><i>not</i></dt>
-<dd> These options control whether the assembler should generate lfence before ret. <code>-mlfence-before-ret=</code><i>or</i> will generate generate or instruction with lfence. <code>-mlfence-before-ret=</code><i>shl/yes</i> will generate shl instruction with lfence. <code>-mlfence-before-ret=</code><i>not</i> will generate not instruction with lfence. <code>-mlfence-before-ret=</code><i>none</i> will not generate lfence, which is the default.</dd>
-<dt><code>-mx86-used-note=</code><i>no</i></dt>
-<dt><code>-mx86-used-note=</code><i>yes</i></dt>
-<dd> These options control whether the assembler should generate GNU_PROPERTY_X86_ISA_1_USED and GNU_PROPERTY_X86_FEATURE_2_USED GNU property notes. The default can be controlled by the <code>--enable-x86-used-note</code> configure option.</dd>
-<dt><code>-mevexrcig=</code><i>rne</i></dt>
-<dt><code>-mevexrcig=</code><i>rd</i></dt>
-<dt><code>-mevexrcig=</code><i>ru</i></dt>
-<dt><code>-mevexrcig=</code><i>rz</i></dt>
-<dd> These options control how the assembler should encode SAE-only EVEX instructions. <code>-mevexrcig=</code><i>rne</i> will encode RC bits of EVEX instruction with 00, which is the default. <code>-mevexrcig=</code><i>rd</i>, <code>-mevexrcig=</code><i>ru</i> and <code>-mevexrcig=</code><i>rz</i> will encode SAE-only EVEX instructions with 01, 10 and 11 RC bits, respectively.</dd>
-<dt><code>-mamd64</code></dt>
-<dt><code>-mintel64</code></dt>
-<dd> This option specifies that the assembler should accept only AMD64 or Intel64 ISA in 64-bit mode. The default is to accept common, Intel64 only and AMD64 ISAs.</dd>
-<dt><code>-O0 | -O | -O1 | -O2 | -Os</code></dt>
-<dd> Optimize instruction encoding with smaller instruction size. <code>-O</code> and <code>-O1</code> encode 64-bit register load instructions with 64-bit immediate as 32-bit register load instructions with 31-bit or 32-bits immediates, encode 64-bit register clearing instructions with 32-bit register clearing instructions, encode 256-bit/512-bit VEX/EVEX vector register clearing instructions with 128-bit VEX vector register clearing instructions, encode 128-bit/256-bit EVEX vector register load/store instructions with VEX vector register load/store instructions, and encode 128-bit/256-bit EVEX packed integer logical instructions with 128-bit/256-bit VEX packed integer logical. </dd>
-<p> <code>-O2</code> includes <code>-O1</code> optimization plus encodes 256-bit/512-bit EVEX vector register clearing instructions with 128-bit EVEX vector register clearing instructions. In 64-bit mode VEX encoded instructions with commutative source operands will also have their source operands swapped if this allows using the 2-byte VEX prefix form instead of the 3-byte one. Certain forms of AND as well as OR with the same (register) operand specified twice will also be changed to TEST. </p>
-<p> <code>-Os</code> includes <code>-O2</code> optimization plus encodes 16-bit, 32-bit and 64-bit register tests with immediate as 8-bit register test with immediate. <code>-O0</code> turns off this optimization.</dl>
-<p> The following options are available when as is configured for the Ubicom IP2K series.</p>
-<dl>
-<dt><code>-mip2022ext</code></dt>
-<dd> Specifies that the extended IP2022 instructions are allowed.</dd>
-<dt><code>-mip2022</code></dt>
-<dd> Restores the default behaviour, which restricts the permitted instructions to just the basic IP2022 ones.</dd></dl>
-<p> The following options are available when as is configured for the Renesas M32C and M16C processors.</p>
-<dl>
-<dt><code>-m32c</code></dt>
-<dd> Assemble M32C instructions.</dd>
-<dt><code>-m16c</code></dt>
-<dd> Assemble M16C instructions (the default).</dd>
-<dt><code>-relax</code></dt>
-<dd> Enable support for link-time relaxations.</dd>
-<dt><code>-h-tick-hex</code></dt>
-<dd> Support H&#8217;00 style hex constants in addition to 0x00 style.</dd></dl>
-<p> The following options are available when as is configured for the Renesas M32R (formerly Mitsubishi M32R) series.</p>
-<dl>
-<dt><code>--m32rx</code></dt>
-<dd> Specify which processor in the M32R family is the target. The default is normally the M32R, but this option changes it to the M32RX.</dd>
-<dt><code>--warn-explicit-parallel-conflicts or --Wp</code></dt>
-<dd> Produce warning messages when questionable parallel constructs are encountered.</dd>
-<dt><code>--no-warn-explicit-parallel-conflicts or --Wnp</code></dt>
-<dd> Do not produce warning messages when questionable parallel constructs are encountered.</dd></dl>
-<p> The following options are available when as is configured for the Motorola 68000 series.</p>
-<dl>
-<dt><code>-l</code></dt>
-<dd> Shorten references to undefined symbols, to one word instead of two.</dd>
-<dt><code>-m68000 | -m68008 | -m68010 | -m68020 | -m68030</code></dt>
-<dt><code>| -m68040 | -m68060 | -m68302 | -m68331 | -m68332</code></dt>
-<dt><code>| -m68333 | -m68340 | -mcpu32 | -m5200</code></dt>
-<dd> Specify what processor in the 68000 family is the target. The default is normally the 68020, but this can be changed at configuration time.</dd>
-<dt><code>-m68881 | -m68882 | -mno-68881 | -mno-68882</code></dt>
-<dd> The target machine does (or does not) have a floating-point coprocessor. The default is to assume a coprocessor for 68020, 68030, and cpu32. Although the basic 68000 is not compatible with the 68881, a combination of the two can be specified, since it&#8217;s possible to do emulation of the coprocessor instructions with the main processor.</dd>
-<dt><code>-m68851 | -mno-68851</code></dt>
-<dd> The target machine does (or does not) have a memory-management unit coprocessor. The default is to assume an MMU for 68020 and up.</dd></dl>
-<p> The following options are available when as is configured for an Altera Nios II processor.</p>
-<dl>
-<dt><code>-relax-section</code></dt>
-<dd> Replace identified out-of-range branches with PC-relative <tt>&quot;jmp&quot;</tt> sequences when possible. The generated code sequences are suitable for use in position-independent code, but there is a practical limit on the extended branch range because of the length of the sequences. This option is the default.</dd>
-<dt><code>-relax-all</code></dt>
-<dd> Replace branch instructions not determinable to be in range and all call instructions with <tt>&quot;jmp&quot;</tt> and <tt>&quot;callr&quot;</tt> sequences (respectively). This option generates absolute relocations against the target symbols and is not appropriate for position-independent code.</dd>
-<dt><code>-no-relax</code></dt>
-<dd> Do not replace any branches or calls.</dd>
-<dt><code>-EB</code></dt>
-<dd> Generate big-endian output.</dd>
-<dt><code>-EL</code></dt>
-<dd> Generate little-endian output. This is the default.</dd>
-<dt><code>-march=</code><i>architecture</i></dt>
-<dd> This option specifies the target architecture. The assembler issues an error message if an attempt is made to assemble an instruction which will not execute on the target architecture. The following architecture names are recognized: <tt>&quot;r1&quot;</tt>, <tt>&quot;r2&quot;</tt>. The default is <tt>&quot;r1&quot;</tt>.</dd></dl>
-<p> The following options are available when as is configured for a PRU processor.</p>
-<dl>
-<dt><code>-mlink-relax</code></dt>
-<dd> Assume that LD would optimize LDI32 instructions by checking the upper 16 bits of the <i>expression</i>. If they are all zeros, then LD would shorten the LDI32 instruction to a single LDI. In such case <tt>&quot;as&quot;</tt> will output DIFF relocations for diff expressions.</dd>
-<dt><code>-mno-link-relax</code></dt>
-<dd> Assume that LD would not optimize LDI32 instructions. As a consequence, DIFF relocations will not be emitted.</dd>
-<dt><code>-mno-warn-regname-label</code></dt>
-<dd> Do not warn if a label name matches a register name. Usually assembler programmers will want this warning to be emitted. C compilers may want to turn this off.</dd></dl>
-<p> The following options are available when as is configured for a MIPS processor.</p>
-<dl>
-<dt><code>-G</code> <i>num</i></dt>
-<dd> This option sets the largest size of an object that can be referenced implicitly with the <tt>&quot;gp&quot;</tt> register. It is only accepted for targets that use ECOFF format, such as a DECstation running Ultrix. The default value is 8.</dd>
-<dt><code>-EB</code></dt>
-<dd> Generate &#8220;big endian&#8221; format output.</dd>
-<dt><code>-EL</code></dt>
-<dd> Generate &#8220;little endian&#8221; format output.</dd>
-<dt><code>-mips1</code></dt>
-<dt><code>-mips2</code></dt>
-<dt><code>-mips3</code></dt>
-<dt><code>-mips4</code></dt>
-<dt><code>-mips5</code></dt>
-<dt><code>-mips32</code></dt>
-<dt><code>-mips32r2</code></dt>
-<dt><code>-mips32r3</code></dt>
-<dt><code>-mips32r5</code></dt>
-<dt><code>-mips32r6</code></dt>
-<dt><code>-mips64</code></dt>
-<dt><code>-mips64r2</code></dt>
-<dt><code>-mips64r3</code></dt>
-<dt><code>-mips64r5</code></dt>
-<dt><code>-mips64r6</code></dt>
-<dd> Generate code for a particular MIPS Instruction Set Architecture level. <code>-mips1</code> is an alias for <code>-march=r3000</code>, <code>-mips2</code> is an alias for <code>-march=r6000</code>, <code>-mips3</code> is an alias for <code>-march=r4000</code> and <code>-mips4</code> is an alias for <code>-march=r8000</code>. <code>-mips5</code>, <code>-mips32</code>, <code>-mips32r2</code>, <code>-mips32r3</code>, <code>-mips32r5</code>, <code>-mips32r6</code>, <code>-mips64</code>, <code>-mips64r2</code>, <code>-mips64r3</code>, <code>-mips64r5</code>, and <code>-mips64r6</code> correspond to generic MIPS V, MIPS32, MIPS32 Release 2, MIPS32 Release 3, MIPS32 Release 5, MIPS32 Release 6, MIPS64, MIPS64 Release 2, MIPS64 Release 3, MIPS64 Release 5, and MIPS64 Release 6 ISA processors, respectively.</dd>
-<dt><code>-march=</code><i>cpu</i></dt>
-<dd> Generate code for a particular MIPS CPU.</dd>
-<dt><code>-mtune=</code><i>cpu</i></dt>
-<dd> Schedule and tune for a particular MIPS CPU.</dd>
-<dt><code>-mfix7000</code></dt>
-<dt><code>-mno-fix7000</code></dt>
-<dd> Cause nops to be inserted if the read of the destination register of an mfhi or mflo instruction occurs in the following two instructions.</dd>
-<dt><code>-mfix-rm7000</code></dt>
-<dt><code>-mno-fix-rm7000</code></dt>
-<dd> Cause nops to be inserted if a dmult or dmultu instruction is followed by a load instruction.</dd>
-<dt><code>-mfix-r5900</code></dt>
-<dt><code>-mno-fix-r5900</code></dt>
-<dd> Do not attempt to schedule the preceding instruction into the delay slot of a branch instruction placed at the end of a short loop of six instructions or fewer and always schedule a <tt>&quot;nop&quot;</tt> instruction there instead. The short loop bug under certain conditions causes loops to execute only once or twice, due to a hardware bug in the R5900 chip.</dd>
-<dt><code>-mdebug</code></dt>
-<dt><code>-no-mdebug</code></dt>
-<dd> Cause stabs-style debugging output to go into an ECOFF-style .mdebug section instead of the standard ELF .stabs sections.</dd>
-<dt><code>-mpdr</code></dt>
-<dt><code>-mno-pdr</code></dt>
-<dd> Control generation of <tt>&quot;.pdr&quot;</tt> sections.</dd>
-<dt><code>-mgp32</code></dt>
-<dt><code>-mfp32</code></dt>
-<dd> The register sizes are normally inferred from the ISA and ABI, but these flags force a certain group of registers to be treated as 32 bits wide at all times. <code>-mgp32</code> controls the size of general-purpose registers and <code>-mfp32</code> controls the size of floating-point registers.</dd>
-<dt><code>-mgp64</code></dt>
-<dt><code>-mfp64</code></dt>
-<dd> The register sizes are normally inferred from the ISA and ABI, but these flags force a certain group of registers to be treated as 64 bits wide at all times. <code>-mgp64</code> controls the size of general-purpose registers and <code>-mfp64</code> controls the size of floating-point registers.</dd>
-<dt><code>-mfpxx</code></dt>
-<dd> The register sizes are normally inferred from the ISA and ABI, but using this flag in combination with <code>-mabi=32</code> enables an ABI variant which will operate correctly with floating-point registers which are 32 or 64 bits wide.</dd>
-<dt><code>-modd-spreg</code></dt>
-<dt><code>-mno-odd-spreg</code></dt>
-<dd> Enable use of floating-point operations on odd-numbered single-precision registers when supported by the ISA. <code>-mfpxx</code> implies <code>-mno-odd-spreg</code>, otherwise the default is <code>-modd-spreg</code>.</dd>
-<dt><code>-mips16</code></dt>
-<dt><code>-no-mips16</code></dt>
-<dd> Generate code for the MIPS 16 processor. This is equivalent to putting <tt>&quot;.module mips16&quot;</tt> at the start of the assembly file. <code>-no-mips16</code> turns off this option.</dd>
-<dt><code>-mmips16e2</code></dt>
-<dt><code>-mno-mips16e2</code></dt>
-<dd> Enable the use of MIPS16e2 instructions in MIPS16 mode. This is equivalent to putting <tt>&quot;.module mips16e2&quot;</tt> at the start of the assembly file. <code>-mno-mips16e2</code> turns off this option.</dd>
-<dt><code>-mmicromips</code></dt>
-<dt><code>-mno-micromips</code></dt>
-<dd> Generate code for the microMIPS processor. This is equivalent to putting <tt>&quot;.module micromips&quot;</tt> at the start of the assembly file. <code>-mno-micromips</code> turns off this option. This is equivalent to putting <tt>&quot;.module nomicromips&quot;</tt> at the start of the assembly file.</dd>
-<dt><code>-msmartmips</code></dt>
-<dt><code>-mno-smartmips</code></dt>
-<dd> Enables the SmartMIPS extension to the MIPS32 instruction set. This is equivalent to putting <tt>&quot;.module smartmips&quot;</tt> at the start of the assembly file. <code>-mno-smartmips</code> turns off this option.</dd>
-<dt><code>-mips3d</code></dt>
-<dt><code>-no-mips3d</code></dt>
-<dd> Generate code for the MIPS-3D Application Specific Extension. This tells the assembler to accept MIPS-3D instructions. <code>-no-mips3d</code> turns off this option.</dd>
-<dt><code>-mdmx</code></dt>
-<dt><code>-no-mdmx</code></dt>
-<dd> Generate code for the MDMX Application Specific Extension. This tells the assembler to accept MDMX instructions. <code>-no-mdmx</code> turns off this option.</dd>
-<dt><code>-mdsp</code></dt>
-<dt><code>-mno-dsp</code></dt>
-<dd> Generate code for the DSP Release 1 Application Specific Extension. This tells the assembler to accept DSP Release 1 instructions. <code>-mno-dsp</code> turns off this option.</dd>
-<dt><code>-mdspr2</code></dt>
-<dt><code>-mno-dspr2</code></dt>
-<dd> Generate code for the DSP Release 2 Application Specific Extension. This option implies <code>-mdsp</code>. This tells the assembler to accept DSP Release 2 instructions. <code>-mno-dspr2</code> turns off this option.</dd>
-<dt><code>-mdspr3</code></dt>
-<dt><code>-mno-dspr3</code></dt>
-<dd> Generate code for the DSP Release 3 Application Specific Extension. This option implies <code>-mdsp</code> and <code>-mdspr2</code>. This tells the assembler to accept DSP Release 3 instructions. <code>-mno-dspr3</code> turns off this option.</dd>
-<dt><code>-mmsa</code></dt>
-<dt><code>-mno-msa</code></dt>
-<dd> Generate code for the MIPS SIMD Architecture Extension. This tells the assembler to accept MSA instructions. <code>-mno-msa</code> turns off this option.</dd>
-<dt><code>-mxpa</code></dt>
-<dt><code>-mno-xpa</code></dt>
-<dd> Generate code for the MIPS eXtended Physical Address (XPA) Extension. This tells the assembler to accept XPA instructions. <code>-mno-xpa</code> turns off this option.</dd>
-<dt><code>-mmt</code></dt>
-<dt><code>-mno-mt</code></dt>
-<dd> Generate code for the MT Application Specific Extension. This tells the assembler to accept MT instructions. <code>-mno-mt</code> turns off this option.</dd>
-<dt><code>-mmcu</code></dt>
-<dt><code>-mno-mcu</code></dt>
-<dd> Generate code for the MCU Application Specific Extension. This tells the assembler to accept MCU instructions. <code>-mno-mcu</code> turns off this option.</dd>
-<dt><code>-mcrc</code></dt>
-<dt><code>-mno-crc</code></dt>
-<dd> Generate code for the MIPS cyclic redundancy check (CRC) Application Specific Extension. This tells the assembler to accept CRC instructions. <code>-mno-crc</code> turns off this option.</dd>
-<dt><code>-mginv</code></dt>
-<dt><code>-mno-ginv</code></dt>
-<dd> Generate code for the Global INValidate (GINV) Application Specific Extension. This tells the assembler to accept GINV instructions. <code>-mno-ginv</code> turns off this option.</dd>
-<dt><code>-mloongson-mmi</code></dt>
-<dt><code>-mno-loongson-mmi</code></dt>
-<dd> Generate code for the Loongson MultiMedia extensions Instructions (MMI) Application Specific Extension. This tells the assembler to accept MMI instructions. <code>-mno-loongson-mmi</code> turns off this option.</dd>
-<dt><code>-mloongson-cam</code></dt>
-<dt><code>-mno-loongson-cam</code></dt>
-<dd> Generate code for the Loongson Content Address Memory (CAM) instructions. This tells the assembler to accept Loongson CAM instructions. <code>-mno-loongson-cam</code> turns off this option.</dd>
-<dt><code>-mloongson-ext</code></dt>
-<dt><code>-mno-loongson-ext</code></dt>
-<dd> Generate code for the Loongson EXTensions (EXT) instructions. This tells the assembler to accept Loongson EXT instructions. <code>-mno-loongson-ext</code> turns off this option.</dd>
-<dt><code>-mloongson-ext2</code></dt>
-<dt><code>-mno-loongson-ext2</code></dt>
-<dd> Generate code for the Loongson EXTensions R2 (EXT2) instructions. This option implies <code>-mloongson-ext</code>. This tells the assembler to accept Loongson EXT2 instructions. <code>-mno-loongson-ext2</code> turns off this option.</dd>
-<dt><code>-minsn32</code></dt>
-<dt><code>-mno-insn32</code></dt>
-<dd> Only use 32-bit instruction encodings when generating code for the microMIPS processor. This option inhibits the use of any 16-bit instructions. This is equivalent to putting <tt>&quot;.set insn32&quot;</tt> at the start of the assembly file. <code>-mno-insn32</code> turns off this option. This is equivalent to putting <tt>&quot;.set noinsn32&quot;</tt> at the start of the assembly file. By default <code>-mno-insn32</code> is selected, allowing all instructions to be used.</dd>
-<dt><code>--construct-floats</code></dt>
-<dt><code>--no-construct-floats</code></dt>
-<dd> The <code>--no-construct-floats</code> option disables the construction of double width floating point constants by loading the two halves of the value into the two single width floating point registers that make up the double width register. By default <code>--construct-floats</code> is selected, allowing construction of these floating point constants.</dd>
-<dt><code>--relax-branch</code></dt>
-<dt><code>--no-relax-branch</code></dt>
-<dd> The <code>--relax-branch</code> option enables the relaxation of out-of-range branches. By default <code>--no-relax-branch</code> is selected, causing any out-of-range branches to produce an error.</dd>
-<dt><code>-mignore-branch-isa</code></dt>
-<dt><code>-mno-ignore-branch-isa</code></dt>
-<dd> Ignore branch checks for invalid transitions between ISA modes. The semantics of branches does not provide for an ISA mode switch, so in most cases the ISA mode a branch has been encoded for has to be the same as the ISA mode of the branch&#8217;s target label. Therefore GAS has checks implemented that verify in branch assembly that the two ISA modes match. <code>-mignore-branch-isa</code> disables these checks. By default <code>-mno-ignore-branch-isa</code> is selected, causing any invalid branch requiring a transition between ISA modes to produce an error.</dd>
-<dt><code>-mnan=</code><i>encoding</i></dt>
-<dd> Select between the IEEE 754-2008 (<code>-mnan=2008</code>) or the legacy (<code>-mnan=legacy</code>) NaN encoding format. The latter is the default.</dd>
-<dt><code>--emulation=</code><i>name</i></dt>
-<dd> This option was formerly used to switch between ELF and ECOFF output on targets like IRIX 5 that supported both. MIPS ECOFF support was removed in GAS 2.24, so the option now serves little purpose. It is retained for backwards compatibility. </dd>
-<p> The available configuration names are: <code>mipself</code>, <code>mipslelf</code> and <code>mipsbelf</code>. Choosing <code>mipself</code> now has no effect, since the output is always ELF. <code>mipslelf</code> and <code>mipsbelf</code> select little- and big-endian output respectively, but <code>-EL</code> and <code>-EB</code> are now the preferred options instead.</p>
-<dt><code>-nocpp</code></dt>
-<dd> <code>as</code> ignores this option. It is accepted for compatibility with the native tools.</dd>
-<dt><code>--trap</code></dt>
-<dt><code>--no-trap</code></dt>
-<dt><code>--break</code></dt>
-<dt><code>--no-break</code></dt>
-<dd> Control how to deal with multiplication overflow and division by zero. <code>--trap</code> or <code>--no-break</code> (which are synonyms) take a trap exception (and only work for Instruction Set Architecture level 2 and higher); <code>--break</code> or <code>--no-trap</code> (also synonyms, and the default) take a break exception.</dd>
-<dt><code>-n</code></dt>
-<dd> When this option is used, <code>as</code> will issue a warning every time it generates a nop instruction from a macro.</dd></dl>
-<p> The following options are available when as is configured for a LoongArch processor.</p>
-<dl>
-<dt><code>-fpic</code></dt>
-<dt><code>-fPIC</code></dt>
-<dd> Generate position-independent code</dd>
-<dt><code>-fno-pic</code></dt>
-<dd> Don&#8217;t generate position-independent code (default)</dd></dl>
-<p> The following options are available when as is configured for a Meta processor.</p>
-<dl>
-<dt>&quot;-mcpu=metac11&quot;</dt>
-<dd> Generate code for Meta 1.1.</dd>
-<dt>&quot;-mcpu=metac12&quot;</dt>
-<dd> Generate code for Meta 1.2.</dd>
-<dt>&quot;-mcpu=metac21&quot;</dt>
-<dd> Generate code for Meta 2.1.</dd>
-<dt>&quot;-mfpu=metac21&quot;</dt>
-<dd> Allow code to use FPU hardware of Meta 2.1.</dd></dl>
-<p> See the info pages for documentation of the MMIX-specific options. </p>
-<p> The following options are available when as is configured for a NDS32 processor.</p>
-<dl>
-<dt>&quot;-O1&quot;</dt>
-<dd> Optimize for performance.</dd>
-<dt>&quot;-Os&quot;</dt>
-<dd> Optimize for space.</dd>
-<dt>&quot;-EL&quot;</dt>
-<dd> Produce little endian data output.</dd>
-<dt>&quot;-EB&quot;</dt>
-<dd> Produce little endian data output.</dd>
-<dt>&quot;-mpic&quot;</dt>
-<dd> Generate PIC.</dd>
-<dt>&quot;-mno-fp-as-gp-relax&quot;</dt>
-<dd> Suppress fp-as-gp relaxation for this file.</dd>
-<dt>&quot;-mb2bb-relax&quot;</dt>
-<dd> Back-to-back branch optimization.</dd>
-<dt>&quot;-mno-all-relax&quot;</dt>
-<dd> Suppress all relaxation for this file.</dd>
-<dt>&quot;-march=&lt;arch name&gt;&quot;</dt>
-<dd> Assemble for architecture &lt;arch name&gt; which could be v3, v3j, v3m, v3f, v3s, v2, v2j, v2f, v2s.</dd>
-<dt>&quot;-mbaseline=&lt;baseline&gt;&quot;</dt>
-<dd> Assemble for baseline &lt;baseline&gt; which could be v2, v3, v3m.</dd>
-<dt>&quot;-mfpu-freg=<i>FREG</i>&quot;</dt>
-<dd> Specify a FPU configuration.</dd>
-<dl>
-<dl>
-<dt>&quot;0 8 SP / 4 DP registers&quot;</dt>
-<dt>&quot;1 16 SP / 8 DP registers&quot;</dt>
-<dt>&quot;2 32 SP / 16 DP registers&quot;</dt>
-<dt>&quot;3 32 SP / 32 DP registers&quot;</dt>
+<p>The following options are available when as is configured for the 64-bit mode of the ARM Architecture (AArch64).</p>
+<dl> 
+<dt><b>-EB</b></dt> 
+<dd>This option specifies that the output generated by the assembler should be marked as being encoded for a big-endian processor.</dd> 
+<dt><b>-EL</b></dt> 
+<dd>This option specifies that the output generated by the assembler should be marked as being encoded for a little-endian processor.</dd> 
+<dt><b>-mabi=</b><i>abi</i></dt> 
+<dd>Specify which ABI the source code uses. The recognized arguments are: &quot;ilp32&quot; and &quot;lp64&quot;, which decides the generated object file in ELF32 and ELF64 format respectively. The default is &quot;lp64&quot;.</dd> 
+<dt><b>-mcpu=</b><i>processor</i><b>[+</b><i>extension</i><b>...]</b></dt> 
+<dd>This option specifies the target processor. The assembler will issue an error message if an attempt is made to assemble an instruction which will not execute on the target processor. The following processor names are recognized: &quot;cortex-a34&quot;, &quot;cortex-a35&quot;, &quot;cortex-a53&quot;, &quot;cortex-a55&quot;, &quot;cortex-a57&quot;, &quot;cortex-a65&quot;, &quot;cortex-a65ae&quot;, &quot;cortex-a72&quot;, &quot;cortex-a73&quot;, &quot;cortex-a75&quot;, &quot;cortex-a76&quot;, &quot;cortex-a76ae&quot;, &quot;cortex-a77&quot;, &quot;cortex-a78&quot;, &quot;cortex-a78ae&quot;, &quot;cortex-a78c&quot;, &quot;cortex-a510&quot;, &quot;cortex-a520&quot;, &quot;cortex-a710&quot;, &quot;cortex-a720&quot;, &quot;ares&quot;, &quot;exynos-m1&quot;, &quot;falkor&quot;, &quot;neoverse-n1&quot;, &quot;neoverse-n2&quot;, &quot;neoverse-e1&quot;, &quot;neoverse-v1&quot;, &quot;qdf24xx&quot;, &quot;saphira&quot;, &quot;thunderx&quot;, &quot;vulcan&quot;, &quot;xgene1&quot; &quot;xgene2&quot;, &quot;cortex-r82&quot;, &quot;cortex-x1&quot;, &quot;cortex-x2&quot;, &quot;cortex-x3&quot;, and &quot;cortex-x4&quot;. The special name &quot;all&quot; may be used to allow the assembler to accept instructions valid for any supported processor, including all optional extensions. <p>In addition to the basic instruction set, the assembler can be told to accept, or restrict, various extension mnemonics that extend the processor.</p> <p>If some implementations of a particular processor can have an extension, then then those extensions are automatically enabled. Consequently, you will not normally have to specify any additional extensions.</p> </dd> 
+<dt><b>-march=</b><i>architecture</i><b>[+</b><i>extension</i><b>...]</b></dt> 
+<dd>This option specifies the target architecture. The assembler will issue an error message if an attempt is made to assemble an instruction which will not execute on the target architecture. The following architecture names are recognized: &quot;armv8-a&quot;, &quot;armv8.1-a&quot;, &quot;armv8.2-a&quot;, &quot;armv8.3-a&quot;, &quot;armv8.4-a&quot; &quot;armv8.5-a&quot;, &quot;armv8.6-a&quot;, &quot;armv8.7-a&quot;, &quot;armv8.8-a&quot;, &quot;armv8.9-a&quot;, &quot;armv8-r&quot;, &quot;armv9-a&quot;, &quot;armv9.1-a&quot;, &quot;armv9.2-a&quot;, &quot;armv9.3-a&quot;, &quot;armv9.4-a&quot; and &quot;armv9.5-a&quot;. <p>If both <b>-mcpu</b> and <b>-march</b> are specified, the assembler will use the setting for <b>-mcpu</b>. If neither are specified, the assembler will default to <b>-mcpu=all</b>.</p> <p>The architecture option can be extended with the same instruction set extension options as the <b>-mcpu</b> option. Unlike <b>-mcpu</b>, extensions are not always enabled by default.</p> </dd> 
+<dt><b>-mbig-obj</b></dt> 
+<dd>On PE/COFF target this option forces the use of big object file format, which allows more than 32768 sections.</dd> 
+<dt><b>-mverbose-error</b></dt> 
+<dd>This option enables verbose error messages for AArch64 gas. This option is enabled by default.</dd> 
+<dt><b>-mno-verbose-error</b></dt> 
+<dd>This option disables verbose error messages in AArch64 gas.</dd> 
+<dt><b>-menable-sysreg-checking</b></dt> 
+<dd>This option enables error messages that are issued if an attempt is made to assemble a system register access which will not execute on the target architecture.</dd>
 </dl>
+<p>The following options are available when as is configured for an Alpha processor.</p>
+<dl> 
+<dt><b>-m</b><i>cpu</i></dt> 
+<dd>This option specifies the target processor. If an attempt is made to assemble an instruction which will not execute on the target processor, the assembler may either expand the instruction as a macro or issue an error message. This option is equivalent to the &quot;.arch&quot; directive. <p>The following processor names are recognized: 21064, &quot;21064a&quot;, 21066, 21068, 21164, &quot;21164a&quot;, &quot;21164pc&quot;, 21264, &quot;21264a&quot;, &quot;21264b&quot;, &quot;ev4&quot;, &quot;ev5&quot;, &quot;lca45&quot;, &quot;ev5&quot;, &quot;ev56&quot;, &quot;pca56&quot;, &quot;ev6&quot;, &quot;ev67&quot;, &quot;ev68&quot;. The special name &quot;all&quot; may be used to allow the assembler to accept instructions valid for any Alpha processor.</p> <p>In order to support existing practice in OSF/1 with respect to &quot;.arch&quot;, and existing practice within <b>MILO</b> (the Linux ARC bootloader), the numbered processor names (e.g. 21064) enable the processor-specific PALcode instructions, while the &quot;electro-vlasic&quot; names (e.g. &quot;ev4&quot;) do not.</p> </dd> 
+<dt><b>-mdebug</b></dt> 
+ 
+<dt><b>-no-mdebug</b></dt> 
+<dd>Enables or disables the generation of &quot;.mdebug&quot; encapsulation for stabs directives and procedure descriptors. The default is to automatically enable &quot;.mdebug&quot; when the first stabs directive is seen.</dd> 
+<dt><b>-relax</b></dt> 
+<dd>This option forces all relocations to be put into the object file, instead of saving space and resolving some relocations at assembly time. Note that this option does not propagate all symbol arithmetic into the object file, because not all symbol arithmetic can be represented. However, the option can still be useful in specific applications.</dd> 
+<dt><b>-replace</b></dt> 
+ 
+<dt><b>-noreplace</b></dt> 
+<dd>Enables or disables the optimization of procedure calls, both at assemblage and at link time. These options are only available for VMS targets and &quot;-replace&quot; is the default. See section 1.4.1 of the OpenVMS Linker Utility Manual.</dd> 
+<dt><b>-g</b></dt> 
+<dd>This option is used when the compiler generates debug information. When <b>gcc</b> is using <b>mips-tfile</b> to generate debug information for ECOFF, local labels must be passed through to the object file. Otherwise this option has no effect.</dd> 
+<dt><b>-G</b><i>size</i></dt> 
+<dd>A local common symbol larger than <i>size</i> is placed in &quot;.bss&quot;, while smaller symbols are placed in &quot;.sbss&quot;.</dd> 
+<dt><b>-F</b></dt> 
+ 
+<dt><b>-32addr</b></dt> 
+<dd>These options are ignored for backward compatibility.</dd>
 </dl>
-<dl>
+<p>The following options are available when as is configured for an ARC processor.</p>
+<dl> 
+<dt><b>-mcpu=</b><i>cpu</i></dt> 
+<dd>This option selects the core processor variant.</dd> 
+<dt><b>-EB | -EL</b></dt> 
+<dd>Select either big-endian (-EB) or little-endian (-EL) output.</dd> 
+<dt><b>-mcode-density</b></dt> 
+<dd>Enable Code Density extension instructions.</dd>
 </dl>
-<dt>&quot;-mabi=<i>abi</i>&quot;</dt>
-<dd> Specify a abi version &lt;abi&gt; could be v1, v2, v2fp, v2fpp.</dd>
-<dt>&quot;-m[no-]mac&quot;</dt>
-<dd> Enable/Disable Multiply instructions support.</dd>
-<dt>&quot;-m[no-]div&quot;</dt>
-<dd> Enable/Disable Divide instructions support.</dd>
-<dt>&quot;-m[no-]16bit-ext&quot;</dt>
-<dd> Enable/Disable 16-bit extension</dd>
-<dt>&quot;-m[no-]dx-regs&quot;</dt>
-<dd> Enable/Disable d0/d1 registers</dd>
-<dt>&quot;-m[no-]perf-ext&quot;</dt>
-<dd> Enable/Disable Performance extension</dd>
-<dt>&quot;-m[no-]perf2-ext&quot;</dt>
-<dd> Enable/Disable Performance extension 2</dd>
-<dt>&quot;-m[no-]string-ext&quot;</dt>
-<dd> Enable/Disable String extension</dd>
-<dt>&quot;-m[no-]reduced-regs&quot;</dt>
-<dd> Enable/Disable Reduced Register configuration (GPR16) option</dd>
-<dt>&quot;-m[no-]audio-isa-ext&quot;</dt>
-<dd> Enable/Disable AUDIO ISA extension</dd>
-<dt>&quot;-m[no-]fpu-sp-ext&quot;</dt>
-<dd> Enable/Disable FPU SP extension</dd>
-<dt>&quot;-m[no-]fpu-dp-ext&quot;</dt>
-<dd> Enable/Disable FPU DP extension</dd>
-<dt>&quot;-m[no-]fpu-fma&quot;</dt>
-<dd> Enable/Disable FPU fused-multiply-add instructions</dd>
-<dt>&quot;-mall-ext&quot;</dt>
-<dd> Turn on all extensions and instructions support</dd></dl>
-<p> The following options are available when as is configured for a PowerPC processor.</p>
-<dl>
-<dt><code>-a32</code></dt>
-<dd> Generate ELF32 or XCOFF32.</dd>
-<dt><code>-a64</code></dt>
-<dd> Generate ELF64 or XCOFF64.</dd>
-<dt><code>-K </code><code>PIC</code></dt>
-<dd> Set EF_PPC_RELOCATABLE_LIB in ELF flags.</dd>
-<dt><code>-mpwrx | -mpwr2</code></dt>
-<dd> Generate code for POWER/2 (RIOS2).</dd>
-<dt><code>-mpwr</code></dt>
-<dd> Generate code for POWER (RIOS1)</dd>
-<dt><code>-m601</code></dt>
-<dd> Generate code for PowerPC 601.</dd>
-<dt><code>-mppc, -mppc32, -m603, -m604</code></dt>
-<dd> Generate code for PowerPC 603/604.</dd>
-<dt><code>-m403, -m405</code></dt>
-<dd> Generate code for PowerPC 403/405.</dd>
-<dt><code>-m440</code></dt>
-<dd> Generate code for PowerPC 440. BookE and some 405 instructions.</dd>
-<dt><code>-m464</code></dt>
-<dd> Generate code for PowerPC 464.</dd>
-<dt><code>-m476</code></dt>
-<dd> Generate code for PowerPC 476.</dd>
-<dt><code>-m7400, -m7410, -m7450, -m7455</code></dt>
-<dd> Generate code for PowerPC 7400/7410/7450/7455.</dd>
-<dt><code>-m750cl, -mgekko, -mbroadway</code></dt>
-<dd> Generate code for PowerPC 750CL/Gekko/Broadway.</dd>
-<dt><code>-m821, -m850, -m860</code></dt>
-<dd> Generate code for PowerPC 821/850/860.</dd>
-<dt><code>-mppc64, -m620</code></dt>
-<dd> Generate code for PowerPC 620/625/630.</dd>
-<dt><code>-me500, -me500x2</code></dt>
-<dd> Generate code for Motorola e500 core complex.</dd>
-<dt><code>-me500mc</code></dt>
-<dd> Generate code for Freescale e500mc core complex.</dd>
-<dt><code>-me500mc64</code></dt>
-<dd> Generate code for Freescale e500mc64 core complex.</dd>
-<dt><code>-me5500</code></dt>
-<dd> Generate code for Freescale e5500 core complex.</dd>
-<dt><code>-me6500</code></dt>
-<dd> Generate code for Freescale e6500 core complex.</dd>
-<dt><code>-mspe</code></dt>
-<dd> Generate code for Motorola SPE instructions.</dd>
-<dt><code>-mspe2</code></dt>
-<dd> Generate code for Freescale SPE2 instructions.</dd>
-<dt><code>-mtitan</code></dt>
-<dd> Generate code for AppliedMicro Titan core complex.</dd>
-<dt><code>-mppc64bridge</code></dt>
-<dd> Generate code for PowerPC 64, including bridge insns.</dd>
-<dt><code>-mbooke</code></dt>
-<dd> Generate code for 32-bit BookE.</dd>
-<dt><code>-ma2</code></dt>
-<dd> Generate code for A2 architecture.</dd>
-<dt><code>-me300</code></dt>
-<dd> Generate code for PowerPC e300 family.</dd>
-<dt><code>-maltivec</code></dt>
-<dd> Generate code for processors with AltiVec instructions.</dd>
-<dt><code>-mvle</code></dt>
-<dd> Generate code for Freescale PowerPC VLE instructions.</dd>
-<dt><code>-mvsx</code></dt>
-<dd> Generate code for processors with Vector-Scalar (VSX) instructions.</dd>
-<dt><code>-mhtm</code></dt>
-<dd> Generate code for processors with Hardware Transactional Memory instructions.</dd>
-<dt><code>-mpower4, -mpwr4</code></dt>
-<dd> Generate code for Power4 architecture.</dd>
-<dt><code>-mpower5, -mpwr5, -mpwr5x</code></dt>
-<dd> Generate code for Power5 architecture.</dd>
-<dt><code>-mpower6, -mpwr6</code></dt>
-<dd> Generate code for Power6 architecture.</dd>
-<dt><code>-mpower7, -mpwr7</code></dt>
-<dd> Generate code for Power7 architecture.</dd>
-<dt><code>-mpower8, -mpwr8</code></dt>
-<dd> Generate code for Power8 architecture.</dd>
-<dt><code>-mpower9, -mpwr9</code></dt>
-<dd> Generate code for Power9 architecture.</dd>
-<dt><code>-mpower10, -mpwr10</code></dt>
-<dd> Generate code for Power10 architecture.</dd>
-<dt><code>-mcell</code></dt>
-<dt><code>-mcell</code></dt>
-<dd> Generate code for Cell Broadband Engine architecture.</dd>
-<dt><code>-mcom</code></dt>
-<dd> Generate code Power/PowerPC common instructions.</dd>
-<dt><code>-many</code></dt>
-<dd> Generate code for any architecture (PWR/PWRX/PPC).</dd>
-<dt><code>-mregnames</code></dt>
-<dd> Allow symbolic names for registers.</dd>
-<dt><code>-mno-regnames</code></dt>
-<dd> Do not allow symbolic names for registers.</dd>
-<dt><code>-mrelocatable</code></dt>
-<dd> Support for GCC&#8216;s -mrelocatable option.</dd>
-<dt><code>-mrelocatable-lib</code></dt>
-<dd> Support for GCC&#8216;s -mrelocatable-lib option.</dd>
-<dt><code>-memb</code></dt>
-<dd> Set PPC_EMB bit in ELF flags.</dd>
-<dt><code>-mlittle, -mlittle-endian, -le</code></dt>
-<dd> Generate code for a little endian machine.</dd>
-<dt><code>-mbig, -mbig-endian, -be</code></dt>
-<dd> Generate code for a big endian machine.</dd>
-<dt><code>-msolaris</code></dt>
-<dd> Generate code for Solaris.</dd>
-<dt><code>-mno-solaris</code></dt>
-<dd> Do not generate code for Solaris.</dd>
-<dt><code>-nops=</code><i>count</i></dt>
-<dd> If an alignment directive inserts more than <i>count</i> nops, put a branch at the beginning to skip execution of the nops.</dd></dl>
-<p> The following options are available when as is configured for a RISC-V processor.</p>
-<dl>
-<dt><code>-fpic</code></dt>
-<dt><code>-fPIC</code></dt>
-<dd> Generate position-independent code</dd>
-<dt><code>-fno-pic</code></dt>
-<dd> Don&#8217;t generate position-independent code (default)</dd>
-<dt><code>-march=ISA</code></dt>
-<dd> Select the base isa, as specified by ISA. For example -march=rv32ima. If this option and the architecture attributes aren&#8217;t set, then assembler will check the default configure setting --with-arch=ISA.</dd>
-<dt><code>-misa-spec=ISAspec</code></dt>
-<dd> Select the default isa spec version. If the version of ISA isn&#8217;t set by -march, then assembler helps to set the version according to the default chosen spec. If this option isn&#8217;t set, then assembler will check the default configure setting --with-isa-spec=ISAspec.</dd>
-<dt><code>-mpriv-spec=PRIVspec</code></dt>
-<dd> Select the privileged spec version. We can decide whether the CSR is valid or not according to the chosen spec. If this option and the privilege attributes aren&#8217;t set, then assembler will check the default configure setting --with-priv-spec=PRIVspec.</dd>
-<dt><code>-mabi=ABI</code></dt>
-<dd> Selects the ABI, which is either &#8220;ilp32&#8221; or &#8220;lp64&#8221;, optionally followed by &#8220;f&#8221;, &#8220;d&#8221;, or &#8220;q&#8221; to indicate single-precision, double-precision, or quad-precision floating-point calling convention, or none to indicate the soft-float calling convention. Also, &#8220;ilp32&#8221; can optionally be followed by &#8220;e&#8221; to indicate the RVE ABI, which is always soft-float.</dd>
-<dt><code>-mrelax</code></dt>
-<dd> Take advantage of linker relaxations to reduce the number of instructions required to materialize symbol addresses. (default)</dd>
-<dt><code>-mno-relax</code></dt>
-<dd> Don&#8217;t do linker relaxations.</dd>
-<dt><code>-march-attr</code></dt>
-<dd> Generate the default contents for the riscv elf attribute section if the .attribute directives are not set. This section is used to record the information that a linker or runtime loader needs to check compatibility. This information includes ISA string, stack alignment requirement, unaligned memory accesses, and the major, minor and revision version of privileged specification.</dd>
-<dt><code>-mno-arch-attr</code></dt>
-<dd> Don&#8217;t generate the default riscv elf attribute section if the .attribute directives are not set.</dd>
-<dt><code>-mcsr-check</code></dt>
-<dd> Enable the CSR checking for the ISA-dependent CRS and the read-only CSR. The ISA-dependent CSR are only valid when the specific ISA is set. The read-only CSR can not be written by the CSR instructions.</dd>
-<dt><code>-mno-csr-check</code></dt>
-<dd> Don&#8217;t do CSR checking.</dd>
-<dt><code>-mlittle-endian</code></dt>
-<dd> Generate code for a little endian machine.</dd>
-<dt><code>-mbig-endian</code></dt>
-<dd> Generate code for a big endian machine.</dd></dl>
-<p> See the info pages for documentation of the RX-specific options. </p>
-<p> The following options are available when as is configured for the s390 processor family.</p>
-<dl>
-<dt><code>-m31</code></dt>
-<dt><code>-m64</code></dt>
-<dd> Select the word size, either 31/32 bits or 64 bits.</dd>
-<dt><code>-mesa</code></dt>
-<dt><code>-mzarch</code></dt>
-<dd> Select the architecture mode, either the Enterprise System Architecture (esa) or the z/Architecture mode (zarch).</dd>
-<dt><code>-march=</code><i>processor</i></dt>
-<dd> Specify which s390 processor variant is the target, <code>g5</code> (or <code>arch3</code>), <code>g6</code>, <code>z900</code> (or <code>arch5</code>), <code>z990</code> (or <code>arch6</code>), <code>z9-109</code>, <code>z9-ec</code> (or <code>arch7</code>), <code>z10</code> (or <code>arch8</code>), <code>z196</code> (or <code>arch9</code>), <code>zEC12</code> (or <code>arch10</code>), <code>z13</code> (or <code>arch11</code>), <code>z14</code> (or <code>arch12</code>), <code>z15</code> (or <code>arch13</code>), or <code>z16</code> (or <code>arch14</code>).</dd>
-<dt><code>-mregnames</code></dt>
-<dt><code>-mno-regnames</code></dt>
-<dd> Allow or disallow symbolic names for registers.</dd>
-<dt><code>-mwarn-areg-zero</code></dt>
-<dd> Warn whenever the operand for a base or index register has been specified but evaluates to zero.</dd></dl>
-<p> The following options are available when as is configured for a TMS320C6000 processor.</p>
-<dl>
-<dt><code>-march=</code><i>arch</i></dt>
-<dd> Enable (only) instructions from architecture <i>arch</i>. By default, all instructions are permitted. </dd>
-<p> The following values of <i>arch</i> are accepted: <tt>&quot;c62x&quot;</tt>, <tt>&quot;c64x&quot;</tt>, <tt>&quot;c64x+&quot;</tt>, <tt>&quot;c67x&quot;</tt>, <tt>&quot;c67x+&quot;</tt>, <tt>&quot;c674x&quot;</tt>.</p>
-<dt><code>-mdsbt</code></dt>
-<dt><code>-mno-dsbt</code></dt>
-<dd> The <code>-mdsbt</code> option causes the assembler to generate the <tt>&quot;Tag_ABI_DSBT&quot;</tt> attribute with a value of 1, indicating that the code is using DSBT addressing. The <code>-mno-dsbt</code> option, the default, causes the tag to have a value of 0, indicating that the code does not use DSBT addressing. The linker will emit a warning if objects of different type (DSBT and non-DSBT) are linked together.</dd>
-<dt><code>-mpid=no</code></dt>
-<dt><code>-mpid=near</code></dt>
-<dt><code>-mpid=far</code></dt>
-<dd> The <code>-mpid=</code> option causes the assembler to generate the <tt>&quot;Tag_ABI_PID&quot;</tt> attribute with a value indicating the form of data addressing used by the code. <code>-mpid=no</code>, the default, indicates position-dependent data addressing, <code>-mpid=near</code> indicates position-independent addressing with GOT accesses using near DP addressing, and <code>-mpid=far</code> indicates position-independent addressing with GOT accesses using far DP addressing. The linker will emit a warning if objects built with different settings of this option are linked together.</dd>
-<dt><code>-mpic</code></dt>
-<dt><code>-mno-pic</code></dt>
-<dd> The <code>-mpic</code> option causes the assembler to generate the <tt>&quot;Tag_ABI_PIC&quot;</tt> attribute with a value of 1, indicating that the code is using position-independent code addressing, The <tt>&quot;-mno-pic&quot;</tt> option, the default, causes the tag to have a value of 0, indicating position-dependent code addressing. The linker will emit a warning if objects of different type (position-dependent and position-independent) are linked together.</dd>
-<dt><code>-mbig-endian</code></dt>
-<dt><code>-mlittle-endian</code></dt>
-<dd> Generate code for the specified endianness. The default is little-endian.</dd></dl>
-<p> The following options are available when as is configured for a TILE-Gx processor.</p>
-<dl>
-<dt><code>-m32 | -m64</code></dt>
-<dd> Select the word size, either 32 bits or 64 bits.</dd>
-<dt><code>-EB | -EL</code></dt>
-<dd> Select the endianness, either big-endian (-EB) or little-endian (-EL).</dd></dl>
-<p> The following option is available when as is configured for a Visium processor.</p>
-<dl>
-<dt><code>-mtune=</code><i>arch</i></dt>
-<dd> This option specifies the target architecture. If an attempt is made to assemble an instruction that will not execute on the target architecture, the assembler will issue an error message. </dd>
-<p> The following names are recognized: <tt>&quot;mcm24&quot;</tt> <tt>&quot;mcm&quot;</tt> <tt>&quot;gr5&quot;</tt> <tt>&quot;gr6&quot;</tt></dl>
-<p> The following options are available when as is configured for an Xtensa processor.</p>
-<dl>
-<dt><code>--text-section-literals | --no-text-section-literals</code></dt>
-<dd> Control the treatment of literal pools. The default is <code>--no-text-section-literals</code>, which places literals in separate sections in the output file. This allows the literal pool to be placed in a data RAM/ROM. With <code>--text-section-literals</code>, the literals are interspersed in the text section in order to keep them as close as possible to their references. This may be necessary for large assembly files, where the literals would otherwise be out of range of the <tt>&quot;L32R&quot;</tt> instructions in the text section. Literals are grouped into pools following <tt>&quot;.literal_position&quot;</tt> directives or preceding <tt>&quot;ENTRY&quot;</tt> instructions. These options only affect literals referenced via PC-relative <tt>&quot;L32R&quot;</tt> instructions; literals for absolute mode <tt>&quot;L32R&quot;</tt> instructions are handled separately.</dd>
-<dt><code>--auto-litpools | --no-auto-litpools</code></dt>
-<dd> Control the treatment of literal pools. The default is <code>--no-auto-litpools</code>, which in the absence of <code>--text-section-literals</code> places literals in separate sections in the output file. This allows the literal pool to be placed in a data RAM/ROM. With <code>--auto-litpools</code>, the literals are interspersed in the text section in order to keep them as close as possible to their references, explicit <tt>&quot;.literal_position&quot;</tt> directives are not required. This may be necessary for very large functions, where single literal pool at the beginning of the function may not be reachable by <tt>&quot;L32R&quot;</tt> instructions at the end. These options only affect literals referenced via PC-relative <tt>&quot;L32R&quot;</tt> instructions; literals for absolute mode <tt>&quot;L32R&quot;</tt> instructions are handled separately. When used together with <code>--text-section-literals</code>, <code>--auto-litpools</code> takes precedence.</dd>
-<dt><code>--absolute-literals | --no-absolute-literals</code></dt>
-<dd> Indicate to the assembler whether <tt>&quot;L32R&quot;</tt> instructions use absolute or PC-relative addressing. If the processor includes the absolute addressing option, the default is to use absolute <tt>&quot;L32R&quot;</tt> relocations. Otherwise, only the PC-relative <tt>&quot;L32R&quot;</tt> relocations can be used.</dd>
-<dt><code>--target-align | --no-target-align</code></dt>
-<dd> Enable or disable automatic alignment to reduce branch penalties at some expense in code size. This optimization is enabled by default. Note that the assembler will always align instructions like <tt>&quot;LOOP&quot;</tt> that have fixed alignment requirements.</dd>
-<dt><code>--longcalls | --no-longcalls</code></dt>
-<dd> Enable or disable transformation of call instructions to allow calls across a greater range of addresses. This option should be used when call targets can potentially be out of range. It may degrade both code size and performance, but the linker can generally optimize away the unnecessary overhead when a call ends up within range. The default is <code>--no-longcalls</code>.</dd>
-<dt><code>--transform | --no-transform</code></dt>
-<dd> Enable or disable all assembler transformations of Xtensa instructions, including both relaxation and optimization. The default is <code>--transform</code>; <code>--no-transform</code> should only be used in the rare cases when the instructions must be exactly as specified in the assembly source. Using <code>--no-transform</code> causes out of range instruction operands to be errors.</dd>
-<dt><code>--rename-section</code> <i>oldname</i><code>=</code><i>newname</i></dt>
-<dd> Rename the <i>oldname</i> section to <i>newname</i>. This option can be used multiple times to rename multiple sections.</dd>
-<dt><code>--trampolines | --no-trampolines</code></dt>
-<dd> Enable or disable transformation of jump instructions to allow jumps across a greater range of addresses. This option should be used when jump targets can potentially be out of range. In the absence of such jumps this option does not affect code size or performance. The default is <code>--trampolines</code>.</dd>
-<dt><code>--abi-windowed | --abi-call0</code></dt>
-<dd> Choose ABI tag written to the <tt>&quot;.xtensa.info&quot;</tt> section. ABI tag indicates ABI of the assembly code. A warning is issued by the linker on an attempt to link object files with inconsistent ABI tags. Default ABI is chosen by the Xtensa core configuration.</dd></dl>
-<p> The following options are available when as is configured for an Z80 processor. </p>
-<p> <tt>@chapter</tt> Z80 Dependent Features</p>
-<h3>Command-line Options</h3>
-<dl>
-<dt><code>-march=</code><i></i><i>CPU</i><i></i><code>[-</code><i></i><i>EXT</i><i></i><code>&#8230;][+</code><i></i><i>EXT</i><i></i><code>&#8230;]</code></dt>
-<dd> This option specifies the target processor. The assembler will issue an error message if an attempt is made to assemble an instruction which will not execute on the target processor. The following processor names are recognized: <tt>&quot;z80&quot;</tt>, <tt>&quot;z180&quot;</tt>, <tt>&quot;ez80&quot;</tt>, <tt>&quot;gbz80&quot;</tt>, <tt>&quot;z80n&quot;</tt>, <tt>&quot;r800&quot;</tt>. In addition to the basic instruction set, the assembler can be told to accept some extention mnemonics. For example, <tt>&quot;-march=z180+sli+infc&quot;</tt> extends <i>z180</i> with <i></i><i>SLI</i><i></i> instructions and <i></i><i>IN F,</i><i>(C)</i>. The following extentions are currently supported: <tt>&quot;full&quot;</tt> (all known instructions), <tt>&quot;adl&quot;</tt> (ADL CPU mode by default, eZ80 only), <tt>&quot;sli&quot;</tt> (instruction known as <i></i><i>SLI</i><i></i>, <i></i><i>SLL</i><i></i> or <i></i><i>SL1</i><i></i>), <tt>&quot;xyhl&quot;</tt> (instructions with halves of index registers: <i></i><i>IXL</i><i></i>, <i></i><i>IXH</i><i></i>, <i></i><i>IYL</i><i></i>, <i></i><i>IYH</i><i></i>), <tt>&quot;xdcb&quot;</tt> (instructions like <i>RotOp (II+d),R</i> and <i>BitOp n,(II+d),R</i>), <tt>&quot;infc&quot;</tt> (instruction <i></i><i>IN F,</i><i>(C)</i> or <i></i><i>IN</i><i> (C)</i>), <tt>&quot;outc0&quot;</tt> (instruction <i></i><i>OUT</i><i> (C),0</i>). Note that rather than extending a basic instruction set, the extention mnemonics starting with <tt>&quot;-&quot;</tt> revoke the respective functionality: <tt>&quot;-march=z80-full+xyhl&quot;</tt> first removes all default extentions and adds support for index registers halves only. </dd>
-<p> If this option is not specified then <tt>&quot;-march=z80+xyhl+infc&quot;</tt> is assumed.</p>
-<dt><code>-local-prefix=</code><i>prefix</i></dt>
-<dd> Mark all labels with specified prefix as local. But such label can be marked global explicitly in the code. This option do not change default local label prefix <tt>&quot;.L&quot;</tt>, it is just adds new one.</dd>
-<dt><code>-colonless</code></dt>
-<dd> Accept colonless labels. All symbols at line begin are treated as labels.</dd>
-<dt><code>-sdcc</code></dt>
-<dd> Accept assembler code produced by SDCC.</dd>
-<dt><code>-fp-s=</code><i></i><i>FORMAT</i><i></i></dt>
-<dd> Single precision floating point numbers format. Default: ieee754 (32 bit).</dd>
-<dt><code>-fp-d=</code><i></i><i>FORMAT</i><i></i></dt>
-<dd> Double precision floating point numbers format. Default: ieee754 (64 bit).</dd></dl>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-gcc/">gcc</a></code>(1), <code><a href="/docs/linux/man/1-ld/">ld</a></code>(1), and the Info entries for <i>binutils</i> and <i>ld</i>.</p>
-<h2>COPYRIGHT</h2>
-<p> Copyright (c) 1991-2022 Free Software Foundation, Inc. </p>
-<p> Permission is granted to copy, distribute and/or modify this document under the terms of the GNU Free Documentation License, Version 1.3 or any later version published by the Free Software Foundation; with no Invariant Sections, with no Front-Cover Texts, and with no Back-Cover Texts. A copy of the license is included in the section entitled &#8220;GNU Free Documentation License&#8221;. </p>
+<p>The following options are available when as is configured for the ARM processor family.</p>
+<dl> 
+<dt><b>-mcpu=</b><i>processor</i><b>[+</b><i>extension</i><b>...]</b></dt> 
+<dd>Specify which ARM processor variant is the target.</dd> 
+<dt><b>-march=</b><i>architecture</i><b>[+</b><i>extension</i><b>...]</b></dt> 
+<dd>Specify which ARM architecture variant is used by the target.</dd> 
+<dt><b>-mfpu=</b><i>floating-point-format</i></dt> 
+<dd>Select which Floating Point architecture is the target.</dd> 
+<dt><b>-mfloat-abi=</b><i>abi</i></dt> 
+<dd>Select which floating point ABI is in use.</dd> 
+<dt><b>-mthumb</b></dt> 
+<dd>Enable Thumb only instruction decoding.</dd> 
+<dt><b>-mapcs-32 | -mapcs-26 | -mapcs-float | -mapcs-reentrant</b></dt> 
+<dd>Select which procedure calling convention is in use.</dd> 
+<dt><b>-EB | -EL</b></dt> 
+<dd>Select either big-endian (-EB) or little-endian (-EL) output.</dd> 
+<dt><b>-mthumb-interwork</b></dt> 
+<dd>Specify that the code has been generated with interworking between Thumb and ARM code in mind.</dd> 
+<dt><b>-mccs</b></dt> 
+<dd>Turns on CodeComposer Studio assembly syntax compatibility mode.</dd> 
+<dt><b>-k</b></dt> 
+<dd>Specify that PIC code has been generated.</dd>
+</dl>
+<p>The following options are available when as is configured for the Blackfin processor family.</p>
+<dl> 
+<dt><b>-mcpu=</b><i>processor</i>[<b>-</b><i>sirevision</i>]</dt> 
+<dd>This option specifies the target processor. The optional <i>sirevision</i> is not used in assembler. It's here such that GCC can easily pass down its &quot;-mcpu=&quot; option. The assembler will issue an error message if an attempt is made to assemble an instruction which will not execute on the target processor. The following processor names are recognized: &quot;bf504&quot;, &quot;bf506&quot;, &quot;bf512&quot;, &quot;bf514&quot;, &quot;bf516&quot;, &quot;bf518&quot;, &quot;bf522&quot;, &quot;bf523&quot;, &quot;bf524&quot;, &quot;bf525&quot;, &quot;bf526&quot;, &quot;bf527&quot;, &quot;bf531&quot;, &quot;bf532&quot;, &quot;bf533&quot;, &quot;bf534&quot;, &quot;bf535&quot; (not implemented yet), &quot;bf536&quot;, &quot;bf537&quot;, &quot;bf538&quot;, &quot;bf539&quot;, &quot;bf542&quot;, &quot;bf542m&quot;, &quot;bf544&quot;, &quot;bf544m&quot;, &quot;bf547&quot;, &quot;bf547m&quot;, &quot;bf548&quot;, &quot;bf548m&quot;, &quot;bf549&quot;, &quot;bf549m&quot;, &quot;bf561&quot;, and &quot;bf592&quot;.</dd> 
+<dt><b>-mfdpic</b></dt> 
+<dd>Assemble for the FDPIC ABI.</dd> 
+<dt><b>-mno-fdpic</b></dt> 
+ 
+<dt><b>-mnopic</b></dt> 
+<dd>Disable -mfdpic.</dd>
+</dl>
+<p>The following options are available when as is configured for the Linux kernel BPF processor family.</p>
+<p>@chapter BPF Dependent Features</p> <h3>BPF Options</h3>
+<dl> 
+<dt><b>-EB</b></dt> 
+<dd>This option specifies that the assembler should emit big-endian eBPF.</dd> 
+<dt><b>-EL</b></dt> 
+<dd>This option specifies that the assembler should emit little-endian eBPF.</dd> 
+<dt><b>-mdialect=</b><i>dialect</i></dt> 
+<dd>This option specifies the assembly language dialect to recognize while assembling. The assembler supports <b>normal</b> and <b>pseudoc</b>.</dd> 
+<dt><b>-misa-spec=</b><i>spec</i></dt> 
+<dd>This option specifies the version of the BPF instruction set to use when assembling. The BPF ISA versions supported are <b>v1</b> <b>v2</b>, <b>v3</b> and <b>v4</b>. <p>The value <b>xbpf</b> can be specified to recognize extra instructions that are used by GCC for testing purposes. But beware this is not valid BPF.</p> </dd> 
+<dt><b>-mno-relax</b></dt> 
+<dd>This option tells the assembler to not relax instructions.</dd>
+</dl>
+<p>Note that if no endianness option is specified in the command line, the host endianness is used. See the info pages for documentation of the CRIS-specific options.</p>
+<p>The following options are available when as is configured for the C-SKY processor family.</p>
+<dl> 
+<dt><b>-march=</b><i>archname</i></dt> 
+<dd>Assemble for architecture <i>archname</i>. The <b>--help</b> option lists valid values for <i>archname</i>.</dd> 
+<dt><b>-mcpu=</b><i>cpuname</i></dt> 
+<dd>Assemble for architecture <i>cpuname</i>. The <b>--help</b> option lists valid values for <i>cpuname</i>.</dd> 
+<dt><b>-EL</b></dt> 
+ 
+<dt><b>-mlittle-endian</b></dt> 
+<dd>Generate little-endian output.</dd> 
+<dt><b>-EB</b></dt> 
+ 
+<dt><b>-mbig-endian</b></dt> 
+<dd>Generate big-endian output.</dd> 
+<dt><b>-fpic</b></dt> 
+ 
+<dt><b>-pic</b></dt> 
+<dd>Generate position-independent code.</dd> 
+<dt><b>-mljump</b></dt> 
+ 
+<dt><b>-mno-ljump</b></dt> 
+<dd>Enable/disable transformation of the short branch instructions &quot;jbf&quot;, &quot;jbt&quot;, and &quot;jbr&quot; to &quot;jmpi&quot;. This option is for V2 processors only. It is ignored on CK801 and CK802 targets, which do not support the &quot;jmpi&quot; instruction, and is enabled by default for other processors.</dd> 
+<dt><b>-mbranch-stub</b></dt> 
+ 
+<dt><b>-mno-branch-stub</b></dt> 
+<dd>Pass through &quot;R_CKCORE_PCREL_IMM26BY2&quot; relocations for &quot;bsr&quot; instructions to the linker. <p>This option is only available for bare-metal C-SKY V2 ELF targets, where it is enabled by default. It cannot be used in code that will be dynamically linked against shared libraries.</p> </dd> 
+<dt><b>-force2bsr</b></dt> 
+ 
+<dt><b>-mforce2bsr</b></dt> 
+ 
+<dt><b>-no-force2bsr</b></dt> 
+ 
+<dt><b>-mno-force2bsr</b></dt> 
+<dd>Enable/disable transformation of &quot;jbsr&quot; instructions to &quot;bsr&quot;. This option is always enabled (and <b>-mno-force2bsr</b> is ignored) for CK801/CK802 targets. It is also always enabled when <b>-mbranch-stub</b> is in effect.</dd> 
+<dt><b>-jsri2bsr</b></dt> 
+ 
+<dt><b>-mjsri2bsr</b></dt> 
+ 
+<dt><b>-no-jsri2bsr</b></dt> 
+ 
+<dt><b>-mno-jsri2bsr</b></dt> 
+<dd>Enable/disable transformation of &quot;jsri&quot; instructions to &quot;bsr&quot;. This option is enabled by default.</dd> 
+<dt><b>-mnolrw</b></dt> 
+ 
+<dt><b>-mno-lrw</b></dt> 
+<dd>Enable/disable transformation of &quot;lrw&quot; instructions into a &quot;movih&quot;/&quot;ori&quot; pair.</dd> 
+<dt><b>-melrw</b></dt> 
+ 
+<dt><b>-mno-elrw</b></dt> 
+<dd>Enable/disable extended &quot;lrw&quot; instructions. This option is enabled by default for CK800-series processors.</dd> 
+<dt><b>-mlaf</b></dt> 
+ 
+<dt><b>-mliterals-after-func</b></dt> 
+ 
+<dt><b>-mno-laf</b></dt> 
+ 
+<dt><b>-mno-literals-after-func</b></dt> 
+<dd>Enable/disable placement of literal pools after each function.</dd> 
+<dt><b>-mlabr</b></dt> 
+ 
+<dt><b>-mliterals-after-br</b></dt> 
+ 
+<dt><b>-mno-labr</b></dt> 
+ 
+<dt><b>-mnoliterals-after-br</b></dt> 
+<dd>Enable/disable placement of literal pools after unconditional branches. This option is enabled by default.</dd> 
+<dt><b>-mistack</b></dt> 
+ 
+<dt><b>-mno-istack</b></dt> 
+<dd>Enable/disable interrupt stack instructions. This option is enabled by default on CK801, CK802, and CK802 processors.</dd>
+</dl>
+<p>The following options explicitly enable certain optional instructions. These features are also enabled implicitly by using &quot;-mcpu=&quot; to specify a processor that supports it.</p>
+<dl> 
+<dt><b>-mhard-float</b></dt> 
+<dd>Enable hard float instructions.</dd> 
+<dt><b>-mmp</b></dt> 
+<dd>Enable multiprocessor instructions.</dd> 
+<dt><b>-mcp</b></dt> 
+<dd>Enable coprocessor instructions.</dd> 
+<dt><b>-mcache</b></dt> 
+<dd>Enable cache prefetch instruction.</dd> 
+<dt><b>-msecurity</b></dt> 
+<dd>Enable C-SKY security instructions.</dd> 
+<dt><b>-mtrust</b></dt> 
+<dd>Enable C-SKY trust instructions.</dd> 
+<dt><b>-mdsp</b></dt> 
+<dd>Enable DSP instructions.</dd> 
+<dt><b>-medsp</b></dt> 
+<dd>Enable enhanced DSP instructions.</dd> 
+<dt><b>-mvdsp</b></dt> 
+<dd>Enable vector DSP instructions.</dd>
+</dl>
+<p>The following options are available when as is configured for an Epiphany processor.</p>
+<dl> 
+<dt><b>-mepiphany</b></dt> 
+<dd>Specifies that the both 32 and 16 bit instructions are allowed. This is the default behavior.</dd> 
+<dt><b>-mepiphany16</b></dt> 
+<dd>Restricts the permitted instructions to just the 16 bit set.</dd>
+</dl>
+<p>The following options are available when as is configured for an H8/300 processor. @chapter H8/300 Dependent Features</p> <h3>Options</h3>
+<p>The Renesas H8/300 version of &quot;as&quot; has one machine-dependent option:</p>
+<dl> 
+<dt><b>-h-tick-hex</b></dt> 
+<dd>Support H'00 style hex constants in addition to 0x00 style.</dd> 
+<dt><b>-mach=</b><i>name</i></dt> 
+<dd>Sets the H8300 machine variant. The following machine names are recognised: &quot;h8300h&quot;, &quot;h8300hn&quot;, &quot;h8300s&quot;, &quot;h8300sn&quot;, &quot;h8300sx&quot; and &quot;h8300sxn&quot;.</dd>
+</dl>
+<p>The following options are available when as is configured for an i386 processor.</p>
+<dl> 
+<dt><b>--32 | --x32 | --64</b></dt> 
+<dd>Select the word size, either 32 bits or 64 bits. <b>--32</b> implies Intel i386 architecture, while <b>--x32</b> and <b>--64</b> imply AMD x86-64 architecture with 32-bit or 64-bit word-size respectively. <p>These options are only available with the ELF object file format, and require that the necessary BFD support has been included (on a 32-bit platform you have to add --enable-64-bit-bfd to configure enable 64-bit usage and use x86-64 as target platform).</p> </dd> 
+<dt><b>-n</b></dt> 
+<dd>By default, x86 GAS replaces multiple nop instructions used for alignment within code sections with multi-byte nop instructions such as leal 0(%esi,1),%esi. This switch disables the optimization if a single byte nop (0x90) is explicitly specified as the fill byte for alignment.</dd> 
+<dt><b>--divide</b></dt> 
+<dd>On SVR4-derived platforms, the character <b>/</b> is treated as a comment character, which means that it cannot be used in expressions. The <b>--divide</b> option turns <b>/</b> into a normal character. This does not disable <b>/</b> at the beginning of a line starting a comment, or affect using <b>#</b> for starting a comment.</dd> 
+<dt><b>-march=</b><i>CPU</i><b>[+</b><i>EXTENSION</i><b>...]</b></dt> 
+<dd>This option specifies the target processor. The assembler will issue an error message if an attempt is made to assemble an instruction which will not execute on the target processor. The following processor names are recognized: &quot;i8086&quot;, &quot;i186&quot;, &quot;i286&quot;, &quot;i386&quot;, &quot;i486&quot;, &quot;i586&quot;, &quot;i686&quot;, &quot;pentium&quot;, &quot;pentiumpro&quot;, &quot;pentiumii&quot;, &quot;pentiumiii&quot;, &quot;pentium4&quot;, &quot;prescott&quot;, &quot;nocona&quot;, &quot;core&quot;, &quot;core2&quot;, &quot;corei7&quot;, &quot;iamcu&quot;, &quot;k6&quot;, &quot;k6_2&quot;, &quot;athlon&quot;, &quot;opteron&quot;, &quot;k8&quot;, &quot;amdfam10&quot;, &quot;bdver1&quot;, &quot;bdver2&quot;, &quot;bdver3&quot;, &quot;bdver4&quot;, &quot;znver1&quot;, &quot;znver2&quot;, &quot;znver3&quot;, &quot;znver4&quot;, &quot;znver5&quot;, &quot;znver6&quot;, &quot;btver1&quot;, &quot;btver2&quot;, &quot;generic32&quot; and &quot;generic64&quot;. <p>In addition to the basic instruction set, the assembler can be told to accept various extension mnemonics. For example, &quot;-march=i686+sse4+vmx&quot; extends <i>i686</i> with <i>sse4</i> and <i>vmx</i>. The following extensions are currently supported: 8087, 287, 387, 687, &quot;cmov&quot;, &quot;fxsr&quot;, &quot;mmx&quot;, &quot;sse&quot;, &quot;sse2&quot;, &quot;sse3&quot;, &quot;sse4a&quot;, &quot;ssse3&quot;, &quot;sse4.1&quot;, &quot;sse4.2&quot;, &quot;sse4&quot;, &quot;avx&quot;, &quot;avx2&quot;, &quot;lahf_sahf&quot;, &quot;monitor&quot;, &quot;adx&quot;, &quot;rdseed&quot;, &quot;prfchw&quot;, &quot;smap&quot;, &quot;mpx&quot;, &quot;sha&quot;, &quot;rdpid&quot;, &quot;ptwrite&quot;, &quot;cet&quot;, &quot;gfni&quot;, &quot;vaes&quot;, &quot;vpclmulqdq&quot;, &quot;prefetchwt1&quot;, &quot;clflushopt&quot;, &quot;se1&quot;, &quot;clwb&quot;, &quot;movdiri&quot;, &quot;movdir64b&quot;, &quot;enqcmd&quot;, &quot;serialize&quot;, &quot;tsxldtrk&quot;, &quot;kl&quot;, &quot;widekl&quot;, &quot;hreset&quot;, &quot;avx512f&quot;, &quot;avx512cd&quot;, &quot;avx512er&quot;, &quot;avx512pf&quot;, &quot;avx512vl&quot;, &quot;avx512bw&quot;, &quot;avx512dq&quot;, &quot;avx512ifma&quot;, &quot;avx512vbmi&quot;, &quot;avx512_4fmaps&quot;, &quot;avx512_4vnniw&quot;, &quot;avx512_vpopcntdq&quot;, &quot;avx512_vbmi2&quot;, &quot;avx512_vnni&quot;, &quot;avx512_bitalg&quot;, &quot;avx512_vp2intersect&quot;, &quot;tdx&quot;, &quot;avx512_bf16&quot;, &quot;avx_vnni&quot;, &quot;avx512_fp16&quot;, &quot;avx512_bmm&quot;, &quot;prefetchi&quot;, &quot;avx_ifma&quot;, &quot;avx_vnni_int8&quot;, &quot;cmpccxadd&quot;, &quot;wrmsrns&quot;, &quot;msrlist&quot;, &quot;avx_ne_convert&quot;, &quot;rao_int&quot;, &quot;fred&quot;, &quot;lkgs&quot;, &quot;avx_vnni_int16&quot;, &quot;sha512&quot;, &quot;sm3&quot;, &quot;sm4&quot;, &quot;pbndkb&quot;, &quot;avx10.1&quot;, &quot;avx10.1/512&quot;, &quot;avx10.1/256&quot;, &quot;avx10.1/128&quot;, &quot;user_msr&quot;, &quot;msr_imm&quot;, &quot;apx_f&quot;, &quot;apx_nci&quot;, &quot;apx_ndd&quot;, &quot;apx_nf&quot;, &quot;apx_nci_ndd_nf&quot;, &quot;avx10.2&quot;, &quot;avx10.2/512&quot;, &quot;avx10.2/256&quot;, &quot;avx10.2/128&quot;, &quot;movrs&quot;, &quot;amx_int8&quot;, &quot;amx_bf16&quot;, &quot;amx_fp16&quot;, &quot;amx_complex&quot;, &quot;amx_transpose&quot;, &quot;amx_tf32&quot;, &quot;amx_fp8&quot; &quot;amx_movrs&quot;, &quot;amx_avx512&quot;, &quot;amx_tile&quot;, &quot;vmx&quot;, &quot;vmfunc&quot;, &quot;smx&quot;, &quot;xsave&quot;, &quot;xsaveopt&quot;, &quot;xsavec&quot;, &quot;xsaves&quot;, &quot;aes&quot;, &quot;pclmul&quot;, &quot;fsgsbase&quot;, &quot;rdrnd&quot;, &quot;f16c&quot;, &quot;bmi2&quot;, &quot;fma&quot;, &quot;movbe&quot;, &quot;ept&quot;, &quot;lzcnt&quot;, &quot;popcnt&quot;, &quot;hle&quot;, &quot;rtm&quot;, &quot;tsx&quot;, &quot;invpcid&quot;, &quot;clflush&quot;, &quot;mwaitx&quot;, &quot;clzero&quot;, &quot;wbnoinvd&quot;, &quot;pconfig&quot;, &quot;waitpkg&quot;, &quot;uintr&quot;, &quot;cldemote&quot;, &quot;rdpru&quot;, &quot;mcommit&quot;, &quot;sev_es&quot;, &quot;lwp&quot;, &quot;fma4&quot;, &quot;xop&quot;, &quot;cx16&quot;, &quot;syscall&quot;, &quot;rdtscp&quot;, &quot;3dnow&quot;, &quot;3dnowa&quot;, &quot;sse4a&quot;, &quot;sse5&quot;, &quot;snp&quot;, &quot;invlpgb&quot;, &quot;tlbsync&quot;, &quot;rmpquery&quot;, &quot;rmpread&quot;, &quot;svme&quot;, &quot;gmism2&quot;, &quot;gmiccs&quot;, &quot;padlockrng2&quot;, &quot;padlockphe2&quot;, &quot;padlockxmodx&quot; and &quot;padlock&quot;. Note that these extension mnemonics can be prefixed with &quot;no&quot; to revoke the respective (and any dependent) functionality. Note further that the suffixes permitted on &quot;-march=avx10.&lt;N&gt;&quot; enforce a vector length restriction, i.e. despite these otherwise being &quot;enabling&quot; options, using these suffixes will disable all insns with wider vector or mask register operands.</p> <p>When the &quot;.arch&quot; directive is used with <b>-march</b>, the &quot;.arch&quot; directive will take precedent.</p> </dd> 
+<dt><b>-mtune=</b><i>CPU</i></dt> 
+<dd>This option specifies a processor to optimize for. When used in conjunction with the <b>-march</b> option, only instructions of the processor specified by the <b>-march</b> option will be generated. <p>Valid <i>CPU</i> values are identical to the processor list of <b>-march=</b><i>CPU</i>.</p> </dd> 
+<dt><b>-moperand-check=</b><i>none</i></dt> 
+ 
+<dt><b>-moperand-check=</b><i>warning</i></dt> 
+ 
+<dt><b>-moperand-check=</b><i>error</i></dt> 
+<dd>These options control if the assembler should check certain instruction operands or operand combinations. An example instructions where operand size cannot be inferred from its operands and also hasn't been specified by way of an instruction suffix. <b>-moperand-check=</b><i>none</i> will make the assembler not perform these checks. <b>-moperand-check=</b><i>warning</i> will make the assembler issue a warning when respective checks fail, which is the default. <b>-moperand-check=</b><i>error</i> will make the assembler issue an error when respective checks fail.</dd> 
+<dt><b>-msse2avx</b></dt> 
+<dd>This option specifies that the assembler should encode SSE instructions with VEX prefix, requiring AVX to be available. SSE instructions using extended GPRs will be encoded with EVEX prefix, requiring AVX512 or AVX10 to be available.</dd> 
+<dt><b>-muse-unaligned-vector-move</b></dt> 
+<dd>This option specifies that the assembler should encode aligned vector move as unaligned vector move.</dd> 
+<dt><b>-msse-check=</b><i>none</i></dt> 
+ 
+<dt><b>-msse-check=</b><i>warning</i></dt> 
+ 
+<dt><b>-msse-check=</b><i>error</i></dt> 
+<dd>These options control if the assembler should check SSE instructions. <b>-msse-check=</b><i>none</i> will make the assembler not to check SSE instructions, which is the default. <b>-msse-check=</b><i>warning</i> will make the assembler issue a warning for any SSE instruction. <b>-msse-check=</b><i>error</i> will make the assembler issue an error for any SSE instruction.</dd> 
+<dt><b>-mavxscalar=</b><i>128</i></dt> 
+ 
+<dt><b>-mavxscalar=</b><i>256</i></dt> 
+<dd>These options control how the assembler should encode scalar AVX instructions. <b>-mavxscalar=</b><i>128</i> will encode scalar AVX instructions with 128bit vector length, which is the default. <b>-mavxscalar=</b><i>256</i> will encode scalar AVX instructions with 256bit vector length. <p>WARNING: Don't use this for production code - due to CPU errata the resulting code may not work on certain models.</p> </dd> 
+<dt><b>-mvexwig=</b><i>0</i></dt> 
+ 
+<dt><b>-mvexwig=</b><i>1</i></dt> 
+<dd>These options control how the assembler should encode VEX.W-ignored (WIG) VEX instructions. <b>-mvexwig=</b><i>0</i> will encode WIG VEX instructions with vex.w = 0, which is the default. <b>-mvexwig=</b><i>1</i> will encode WIG EVEX instructions with vex.w = 1. <p>WARNING: Don't use this for production code - due to CPU errata the resulting code may not work on certain models.</p> </dd> 
+<dt><b>-mevexlig=</b><i>128</i></dt> 
+ 
+<dt><b>-mevexlig=</b><i>256</i></dt> 
+ 
+<dt><b>-mevexlig=</b><i>512</i></dt> 
+<dd>These options control how the assembler should encode length-ignored (LIG) EVEX instructions. <b>-mevexlig=</b><i>128</i> will encode LIG EVEX instructions with 128bit vector length, which is the default. <b>-mevexlig=</b><i>256</i> and <b>-mevexlig=</b><i>512</i> will encode LIG EVEX instructions with 256bit and 512bit vector length, respectively.</dd> 
+<dt><b>-mevexwig=</b><i>0</i></dt> 
+ 
+<dt><b>-mevexwig=</b><i>1</i></dt> 
+<dd>These options control how the assembler should encode w-ignored (WIG) EVEX instructions. <b>-mevexwig=</b><i>0</i> will encode WIG EVEX instructions with evex.w = 0, which is the default. <b>-mevexwig=</b><i>1</i> will encode WIG EVEX instructions with evex.w = 1.</dd> 
+<dt><b>-mmnemonic=</b><i>att</i></dt> 
+ 
+<dt><b>-mmnemonic=</b><i>intel</i></dt> 
+<dd>This option specifies instruction mnemonic for matching instructions. The &quot;.att_mnemonic&quot; and &quot;.intel_mnemonic&quot; directives will take precedent.</dd> 
+<dt><b>-msyntax=</b><i>att</i></dt> 
+ 
+<dt><b>-msyntax=</b><i>intel</i></dt> 
+<dd>This option specifies instruction syntax when processing instructions. The &quot;.att_syntax&quot; and &quot;.intel_syntax&quot; directives will take precedent.</dd> 
+<dt><b>-mnaked-reg</b></dt> 
+<dd>This option specifies that registers don't require a <b>%</b> prefix. The &quot;.att_syntax&quot; and &quot;.intel_syntax&quot; directives will take precedent.</dd> 
+<dt><b>-madd-bnd-prefix</b></dt> 
+<dd>This option forces the assembler to add BND prefix to all branches, even if such prefix was not explicitly specified in the source code.</dd> 
+<dt><b>-mno-shared</b></dt> 
+<dd>On ELF target, the assembler normally optimizes out non-PLT relocations against defined non-weak global branch targets with default visibility. The <b>-mshared</b> option tells the assembler to generate code which may go into a shared library where all non-weak global branch targets with default visibility can be preempted. The resulting code is slightly bigger. This option only affects the handling of branch instructions.</dd> 
+<dt><b>-mbig-obj</b></dt> 
+<dd>On PE/COFF target this option forces the use of big object file format, which allows more than 32768 sections.</dd> 
+<dt><b>-momit-lock-prefix=</b><i>no</i></dt> 
+ 
+<dt><b>-momit-lock-prefix=</b><i>yes</i></dt> 
+<dd>These options control how the assembler should encode lock prefix. This option is intended as a workaround for processors, that fail on lock prefix. This option can only be safely used with single-core, single-thread computers <b>-momit-lock-prefix=</b><i>yes</i> will omit all lock prefixes. <b>-momit-lock-prefix=</b><i>no</i> will encode lock prefix as usual, which is the default.</dd> 
+<dt><b>-mfence-as-lock-add=</b><i>no</i></dt> 
+ 
+<dt><b>-mfence-as-lock-add=</b><i>yes</i></dt> 
+<dd>These options control how the assembler should encode lfence, mfence and sfence. <b>-mfence-as-lock-add=</b><i>yes</i> will encode lfence, mfence and sfence as <b>lock addl </b><b>$0x0</b><b>, (%rsp)</b> in 64-bit mode and <b>lock addl </b><b>$0x0</b><b>, (%esp)</b> in 32-bit mode. <b>-mfence-as-lock-add=</b><i>no</i> will encode lfence, mfence and sfence as usual, which is the default.</dd> 
+<dt><b>-mrelax-relocations=</b><i>no</i></dt> 
+ 
+<dt><b>-mrelax-relocations=</b><i>yes</i></dt> 
+<dd>These options control whether the assembler should generate relax relocations, R_386_GOT32X, in 32-bit mode, or R_X86_64_GOTPCRELX and R_X86_64_REX_GOTPCRELX, in 64-bit mode. <b>-mrelax-relocations=</b><i>yes</i> will generate relax relocations. <b>-mrelax-relocations=</b><i>no</i> will not generate relax relocations.</dd> 
+<dt><b>-mtls-check=</b><i>no</i></dt> 
+ 
+<dt><b>-mtls-check=</b><i>yes</i></dt> 
+<dd>These options control whether the assembler check tls relocation. <b>-mtls-check=</b><i>yes</i> will check tls relocation. <b>-mtls-check=</b><i>no</i> will not check tls relocation The default can be controlled by a configure option <b>--enable-x86-tls-check</b>.</dd> 
+<dt><b>-malign-branch-boundary=</b><i>NUM</i></dt> 
+<dd>This option controls how the assembler should align branches with segment prefixes or NOP. <i>NUM</i> must be a power of 2. It should be 0 or no less than 16. Branches will be aligned within <i>NUM</i> byte boundary. <b>-malign-branch-boundary=0</b>, which is the default, doesn't align branches.</dd> 
+<dt><b>-malign-branch=</b><i>TYPE</i><b>[+</b><i>TYPE</i><b>...]</b></dt> 
+<dd>This option specifies types of branches to align. <i>TYPE</i> is combination of <b>jcc</b>, which aligns conditional jumps, <b>fused</b>, which aligns fused conditional jumps, <b>jmp</b>, which aligns unconditional jumps, <b>call</b> which aligns calls, <b>ret</b>, which aligns rets, <b>indirect</b>, which aligns indirect jumps and calls. The default is <b>-malign-branch=jcc+fused+jmp</b>.</dd> 
+<dt><b>-malign-branch-prefix-size=</b><i>NUM</i></dt> 
+<dd>This option specifies the maximum number of prefixes on an instruction to align branches. <i>NUM</i> should be between 0 and 5. The default <i>NUM</i> is 5.</dd> 
+<dt><b>-mbranches-within-32B-boundaries</b></dt> 
+<dd>This option aligns conditional jumps, fused conditional jumps and unconditional jumps within 32 byte boundary with up to 5 segment prefixes on an instruction. It is equivalent to <b>-malign-branch-boundary=32</b> <b>-malign-branch=jcc+fused+jmp</b> <b>-malign-branch-prefix-size=5</b>. The default doesn't align branches.</dd> 
+<dt><b>-mlfence-after-load=</b><i>no</i></dt> 
+ 
+<dt><b>-mlfence-after-load=</b><i>yes</i></dt> 
+<dd>These options control whether the assembler should generate lfence after load instructions. <b>-mlfence-after-load=</b><i>yes</i> will generate lfence. <b>-mlfence-after-load=</b><i>no</i> will not generate lfence, which is the default.</dd> 
+<dt><b>-mlfence-before-indirect-branch=</b><i>none</i></dt> 
+ 
+<dt><b>-mlfence-before-indirect-branch=</b><i>all</i></dt> 
+ 
+<dt><b>-mlfence-before-indirect-branch=</b><i>register</i></dt> 
+ 
+<dt><b>-mlfence-before-indirect-branch=</b><i>memory</i></dt> 
+<dd>These options control whether the assembler should generate lfence before indirect near branch instructions. <b>-mlfence-before-indirect-branch=</b><i>all</i> will generate lfence before indirect near branch via register and issue a warning before indirect near branch via memory. It also implicitly sets <b>-mlfence-before-ret=</b><i>shl</i> when there's no explicit <b>-mlfence-before-ret=</b>. <b>-mlfence-before-indirect-branch=</b><i>register</i> will generate lfence before indirect near branch via register. <b>-mlfence-before-indirect-branch=</b><i>memory</i> will issue a warning before indirect near branch via memory. <b>-mlfence-before-indirect-branch=</b><i>none</i> will not generate lfence nor issue warning, which is the default. Note that lfence won't be generated before indirect near branch via register with <b>-mlfence-after-load=</b><i>yes</i> since lfence will be generated after loading branch target register.</dd> 
+<dt><b>-mlfence-before-ret=</b><i>none</i></dt> 
+ 
+<dt><b>-mlfence-before-ret=</b><i>shl</i></dt> 
+ 
+<dt><b>-mlfence-before-ret=</b><i>or</i></dt> 
+ 
+<dt><b>-mlfence-before-ret=</b><i>yes</i></dt> 
+ 
+<dt><b>-mlfence-before-ret=</b><i>not</i></dt> 
+<dd>These options control whether the assembler should generate lfence before ret. <b>-mlfence-before-ret=</b><i>or</i> will generate generate or instruction with lfence. <b>-mlfence-before-ret=</b><i>shl/yes</i> will generate shl instruction with lfence. <b>-mlfence-before-ret=</b><i>not</i> will generate not instruction with lfence. <b>-mlfence-before-ret=</b><i>none</i> will not generate lfence, which is the default.</dd> 
+<dt><b>-mx86-used-note=</b><i>no</i></dt> 
+ 
+<dt><b>-mx86-used-note=</b><i>yes</i></dt> 
+<dd>These options control whether the assembler should generate GNU_PROPERTY_X86_ISA_1_USED and GNU_PROPERTY_X86_FEATURE_2_USED GNU property notes. The default can be controlled by the <b>--enable-x86-used-note</b> configure option.</dd> 
+<dt><b>-mevexrcig=</b><i>rne</i></dt> 
+ 
+<dt><b>-mevexrcig=</b><i>rd</i></dt> 
+ 
+<dt><b>-mevexrcig=</b><i>ru</i></dt> 
+ 
+<dt><b>-mevexrcig=</b><i>rz</i></dt> 
+<dd>These options control how the assembler should encode SAE-only EVEX instructions. <b>-mevexrcig=</b><i>rne</i> will encode RC bits of EVEX instruction with 00, which is the default. <b>-mevexrcig=</b><i>rd</i>, <b>-mevexrcig=</b><i>ru</i> and <b>-mevexrcig=</b><i>rz</i> will encode SAE-only EVEX instructions with 01, 10 and 11 RC bits, respectively.</dd> 
+<dt><b>-mamd64</b></dt> 
+ 
+<dt><b>-mintel64</b></dt> 
+<dd>This option specifies that the assembler should accept only AMD64 or Intel64 ISA in 64-bit mode. The default is to accept common, Intel64 only and AMD64 ISAs.</dd> 
+<dt><b>-O0 | -O | -O1 | -O2 | -Os</b></dt> 
+<dd>Optimize instruction encoding with smaller instruction size. <b>-O</b> and <b>-O1</b> encode 64-bit register load instructions with 64-bit immediate as 32-bit register load instructions with 31-bit or 32-bits immediates, encode 64-bit register clearing instructions with 32-bit register clearing instructions, encode 256-bit/512-bit VEX/EVEX vector register clearing instructions with 128-bit VEX vector register clearing instructions, encode 128-bit/256-bit EVEX vector register load/store instructions with VEX vector register load/store instructions, and encode 128-bit/256-bit EVEX packed integer logical instructions with 128-bit/256-bit VEX packed integer logical. <p><b>-O2</b> includes <b>-O1</b> optimization plus encodes 256-bit/512-bit EVEX vector register clearing instructions with 128-bit EVEX vector register clearing instructions. In 64-bit mode VEX encoded instructions with commutative source operands will also have their source operands swapped if this allows using the 2-byte VEX prefix form instead of the 3-byte one. Certain forms of AND as well as OR with the same (register) operand specified twice will also be changed to TEST.</p> <p><b>-Os</b> includes <b>-O2</b> optimization plus encodes 16-bit, 32-bit and 64-bit register tests with immediate as 8-bit register test with immediate. <b>-O0</b> turns off this optimization.</p> </dd>
+</dl>
+<p>The following options are available when as is configured for the Ubicom IP2K series.</p>
+<dl> 
+<dt><b>-mip2022ext</b></dt> 
+<dd>Specifies that the extended IP2022 instructions are allowed.</dd> 
+<dt><b>-mip2022</b></dt> 
+<dd>Restores the default behaviour, which restricts the permitted instructions to just the basic IP2022 ones.</dd>
+</dl>
+<p>The following options are available when as is configured for the Renesas M32C and M16C processors.</p>
+<dl> 
+<dt><b>-m32c</b></dt> 
+<dd>Assemble M32C instructions.</dd> 
+<dt><b>-m16c</b></dt> 
+<dd>Assemble M16C instructions (the default).</dd> 
+<dt><b>-relax</b></dt> 
+<dd>Enable support for link-time relaxations.</dd> 
+<dt><b>-h-tick-hex</b></dt> 
+<dd>Support H'00 style hex constants in addition to 0x00 style.</dd>
+</dl>
+<p>The following options are available when as is configured for the Renesas M32R (formerly Mitsubishi M32R) series.</p>
+<dl> 
+<dt><b>--m32rx</b></dt> 
+<dd>Specify which processor in the M32R family is the target. The default is normally the M32R, but this option changes it to the M32RX.</dd> 
+<dt><b>--warn-explicit-parallel-conflicts or --Wp</b></dt> 
+<dd>Produce warning messages when questionable parallel constructs are encountered.</dd> 
+<dt><b>--no-warn-explicit-parallel-conflicts or --Wnp</b></dt> 
+<dd>Do not produce warning messages when questionable parallel constructs are encountered.</dd>
+</dl>
+<p>The following options are available when as is configured for the Motorola 68000 series.</p>
+<dl> 
+<dt><b>-l</b></dt> 
+<dd>Shorten references to undefined symbols, to one word instead of two.</dd> 
+<dt><b>-m68000 | -m68008 | -m68010 | -m68020 | -m68030</b></dt> 
+ 
+<dt><b>| -m68040 | -m68060 | -m68302 | -m68331 | -m68332</b></dt> 
+ 
+<dt><b>| -m68333 | -m68340 | -mcpu32 | -m5200</b></dt> 
+<dd>Specify what processor in the 68000 family is the target. The default is normally the 68020, but this can be changed at configuration time.</dd> 
+<dt><b>-m68881 | -m68882 | -mno-68881 | -mno-68882</b></dt> 
+<dd>The target machine does (or does not) have a floating-point coprocessor. The default is to assume a coprocessor for 68020, 68030, and cpu32. Although the basic 68000 is not compatible with the 68881, a combination of the two can be specified, since it's possible to do emulation of the coprocessor instructions with the main processor.</dd> 
+<dt><b>-m68851 | -mno-68851</b></dt> 
+<dd>The target machine does (or does not) have a memory-management unit coprocessor. The default is to assume an MMU for 68020 and up.</dd>
+</dl>
+<p>For details about the PDP-11 machine dependent features options, see <b>PDP-11-Options</b>.</p>
+<dl> 
+<dt><b>-mpic | -mno-pic</b></dt> 
+<dd>Generate position-independent (or position-dependent) code. The default is <b>-mpic</b>.</dd> 
+<dt><b>-mall</b></dt> 
+ 
+<dt><b>-mall-extensions</b></dt> 
+<dd>Enable all instruction set extensions. This is the default.</dd> 
+<dt><b>-mno-extensions</b></dt> 
+<dd>Disable all instruction set extensions.</dd> 
+<dt><b>-m</b><i>extension</i> <b>| -mno-</b><i>extension</i></dt> 
+<dd>Enable (or disable) a particular instruction set extension.</dd> 
+<dt><b>-m</b><i>cpu</i></dt> 
+<dd>Enable the instruction set extensions supported by a particular CPU, and disable all other extensions.</dd> 
+<dt><b>-m</b><i>machine</i></dt> 
+<dd>Enable the instruction set extensions supported by a particular machine model, and disable all other extensions.</dd>
+</dl>
+<p>The following options are available when as is configured for a picoJava processor.</p>
+<dl> 
+<dt><b>-mb</b></dt> 
+<dd>Generate &quot;big endian&quot; format output.</dd> 
+<dt><b>-ml</b></dt> 
+<dd>Generate &quot;little endian&quot; format output.</dd>
+</dl>
+<p>The following options are available when as is configured for a PRU processor.</p>
+<dl> 
+<dt><b>-mlink-relax</b></dt> 
+<dd>Assume that LD would optimize LDI32 instructions by checking the upper 16 bits of the <i>expression</i>. If they are all zeros, then LD would shorten the LDI32 instruction to a single LDI. In such case &quot;as&quot; will output DIFF relocations for diff expressions.</dd> 
+<dt><b>-mno-link-relax</b></dt> 
+<dd>Assume that LD would not optimize LDI32 instructions. As a consequence, DIFF relocations will not be emitted.</dd> 
+<dt><b>-mno-warn-regname-label</b></dt> 
+<dd>Do not warn if a label name matches a register name. Usually assembler programmers will want this warning to be emitted. C compilers may want to turn this off.</dd> 
+<dt><b>-mcore-revision=</b><i>revision</i></dt> 
+<dd>This option specifies the PRU core revision to assemble for. The following revisions are recognized: &quot;V1&quot;, &quot;V2&quot;, &quot;V3&quot; and &quot;V4&quot;. The assembler defaults to &quot;V3&quot;.</dd>
+</dl>
+<p>The following options are available when as is configured for a MIPS processor.</p>
+<dl> 
+<dt><b>-G</b> <i>num</i></dt> 
+<dd>This option sets the largest size of an object that can be referenced implicitly with the &quot;gp&quot; register. It is only accepted for targets that use ECOFF format, such as a DECstation running Ultrix. The default value is 8.</dd> 
+<dt><b>-EB</b></dt> 
+<dd>Generate &quot;big endian&quot; format output.</dd> 
+<dt><b>-EL</b></dt> 
+<dd>Generate &quot;little endian&quot; format output.</dd> 
+<dt><b>-mips1</b></dt> 
+ 
+<dt><b>-mips2</b></dt> 
+ 
+<dt><b>-mips3</b></dt> 
+ 
+<dt><b>-mips4</b></dt> 
+ 
+<dt><b>-mips5</b></dt> 
+ 
+<dt><b>-mips32</b></dt> 
+ 
+<dt><b>-mips32r2</b></dt> 
+ 
+<dt><b>-mips32r3</b></dt> 
+ 
+<dt><b>-mips32r5</b></dt> 
+ 
+<dt><b>-mips32r6</b></dt> 
+ 
+<dt><b>-mips64</b></dt> 
+ 
+<dt><b>-mips64r2</b></dt> 
+ 
+<dt><b>-mips64r3</b></dt> 
+ 
+<dt><b>-mips64r5</b></dt> 
+ 
+<dt><b>-mips64r6</b></dt> 
+<dd>Generate code for a particular MIPS Instruction Set Architecture level. <b>-mips1</b> is an alias for <b>-march=r3000</b>, <b>-mips2</b> is an alias for <b>-march=r6000</b>, <b>-mips3</b> is an alias for <b>-march=r4000</b> and <b>-mips4</b> is an alias for <b>-march=r8000</b>. <b>-mips5</b>, <b>-mips32</b>, <b>-mips32r2</b>, <b>-mips32r3</b>, <b>-mips32r5</b>, <b>-mips32r6</b>, <b>-mips64</b>, <b>-mips64r2</b>, <b>-mips64r3</b>, <b>-mips64r5</b>, and <b>-mips64r6</b> correspond to generic MIPS V, MIPS32, MIPS32 Release 2, MIPS32 Release 3, MIPS32 Release 5, MIPS32 Release 6, MIPS64, MIPS64 Release 2, MIPS64 Release 3, MIPS64 Release 5, and MIPS64 Release 6 ISA processors, respectively.</dd> 
+<dt><b>-march=</b><i>cpu</i></dt> 
+<dd>Generate code for a particular MIPS CPU.</dd> 
+<dt><b>-mtune=</b><i>cpu</i></dt> 
+<dd>Schedule and tune for a particular MIPS CPU.</dd> 
+<dt><b>-mfix7000</b></dt> 
+ 
+<dt><b>-mno-fix7000</b></dt> 
+<dd>Cause nops to be inserted if the read of the destination register of an mfhi or mflo instruction occurs in the following two instructions.</dd> 
+<dt><b>-mfix-rm7000</b></dt> 
+ 
+<dt><b>-mno-fix-rm7000</b></dt> 
+<dd>Cause nops to be inserted if a dmult or dmultu instruction is followed by a load instruction.</dd> 
+<dt><b>-mfix-r5900</b></dt> 
+ 
+<dt><b>-mno-fix-r5900</b></dt> 
+<dd>Do not attempt to schedule the preceding instruction into the delay slot of a branch instruction placed at the end of a short loop of six instructions or fewer and always schedule a &quot;nop&quot; instruction there instead. The short loop bug under certain conditions causes loops to execute only once or twice, due to a hardware bug in the R5900 chip.</dd> 
+<dt><b>-mdebug</b></dt> 
+ 
+<dt><b>-no-mdebug</b></dt> 
+<dd>Cause stabs-style debugging output to go into an ECOFF-style .mdebug section instead of the standard ELF .stabs sections.</dd> 
+<dt><b>-mpdr</b></dt> 
+ 
+<dt><b>-mno-pdr</b></dt> 
+<dd>Control generation of &quot;.pdr&quot; sections.</dd> 
+<dt><b>-mgp32</b></dt> 
+ 
+<dt><b>-mfp32</b></dt> 
+<dd>The register sizes are normally inferred from the ISA and ABI, but these flags force a certain group of registers to be treated as 32 bits wide at all times. <b>-mgp32</b> controls the size of general-purpose registers and <b>-mfp32</b> controls the size of floating-point registers.</dd> 
+<dt><b>-mgp64</b></dt> 
+ 
+<dt><b>-mfp64</b></dt> 
+<dd>The register sizes are normally inferred from the ISA and ABI, but these flags force a certain group of registers to be treated as 64 bits wide at all times. <b>-mgp64</b> controls the size of general-purpose registers and <b>-mfp64</b> controls the size of floating-point registers.</dd> 
+<dt><b>-mfpxx</b></dt> 
+<dd>The register sizes are normally inferred from the ISA and ABI, but using this flag in combination with <b>-mabi=32</b> enables an ABI variant which will operate correctly with floating-point registers which are 32 or 64 bits wide.</dd> 
+<dt><b>-modd-spreg</b></dt> 
+ 
+<dt><b>-mno-odd-spreg</b></dt> 
+<dd>Enable use of floating-point operations on odd-numbered single-precision registers when supported by the ISA. <b>-mfpxx</b> implies <b>-mno-odd-spreg</b>, otherwise the default is <b>-modd-spreg</b>.</dd> 
+<dt><b>-mips16</b></dt> 
+ 
+<dt><b>-no-mips16</b></dt> 
+<dd>Generate code for the MIPS 16 processor. This is equivalent to putting &quot;.module mips16&quot; at the start of the assembly file. <b>-no-mips16</b> turns off this option.</dd> 
+<dt><b>-mmips16e2</b></dt> 
+ 
+<dt><b>-mno-mips16e2</b></dt> 
+<dd>Enable the use of MIPS16e2 instructions in MIPS16 mode. This is equivalent to putting &quot;.module mips16e2&quot; at the start of the assembly file. <b>-mno-mips16e2</b> turns off this option.</dd> 
+<dt><b>-mmicromips</b></dt> 
+ 
+<dt><b>-mno-micromips</b></dt> 
+<dd>Generate code for the microMIPS processor. This is equivalent to putting &quot;.module micromips&quot; at the start of the assembly file. <b>-mno-micromips</b> turns off this option. This is equivalent to putting &quot;.module nomicromips&quot; at the start of the assembly file.</dd> 
+<dt><b>-msmartmips</b></dt> 
+ 
+<dt><b>-mno-smartmips</b></dt> 
+<dd>Enables the SmartMIPS extension to the MIPS32 instruction set. This is equivalent to putting &quot;.module smartmips&quot; at the start of the assembly file. <b>-mno-smartmips</b> turns off this option.</dd> 
+<dt><b>-mips3d</b></dt> 
+ 
+<dt><b>-no-mips3d</b></dt> 
+<dd>Generate code for the MIPS-3D Application Specific Extension. This tells the assembler to accept MIPS-3D instructions. <b>-no-mips3d</b> turns off this option.</dd> 
+<dt><b>-mdmx</b></dt> 
+ 
+<dt><b>-no-mdmx</b></dt> 
+<dd>Generate code for the MDMX Application Specific Extension. This tells the assembler to accept MDMX instructions. <b>-no-mdmx</b> turns off this option.</dd> 
+<dt><b>-mdsp</b></dt> 
+ 
+<dt><b>-mno-dsp</b></dt> 
+<dd>Generate code for the DSP Release 1 Application Specific Extension. This tells the assembler to accept DSP Release 1 instructions. <b>-mno-dsp</b> turns off this option.</dd> 
+<dt><b>-mdspr2</b></dt> 
+ 
+<dt><b>-mno-dspr2</b></dt> 
+<dd>Generate code for the DSP Release 2 Application Specific Extension. This option implies <b>-mdsp</b>. This tells the assembler to accept DSP Release 2 instructions. <b>-mno-dspr2</b> turns off this option.</dd> 
+<dt><b>-mdspr3</b></dt> 
+ 
+<dt><b>-mno-dspr3</b></dt> 
+<dd>Generate code for the DSP Release 3 Application Specific Extension. This option implies <b>-mdsp</b> and <b>-mdspr2</b>. This tells the assembler to accept DSP Release 3 instructions. <b>-mno-dspr3</b> turns off this option.</dd> 
+<dt><b>-mmsa</b></dt> 
+ 
+<dt><b>-mno-msa</b></dt> 
+<dd>Generate code for the MIPS SIMD Architecture Extension. This tells the assembler to accept MSA instructions. <b>-mno-msa</b> turns off this option.</dd> 
+<dt><b>-mxpa</b></dt> 
+ 
+<dt><b>-mno-xpa</b></dt> 
+<dd>Generate code for the MIPS eXtended Physical Address (XPA) Extension. This tells the assembler to accept XPA instructions. <b>-mno-xpa</b> turns off this option.</dd> 
+<dt><b>-mmt</b></dt> 
+ 
+<dt><b>-mno-mt</b></dt> 
+<dd>Generate code for the MT Application Specific Extension. This tells the assembler to accept MT instructions. <b>-mno-mt</b> turns off this option.</dd> 
+<dt><b>-mmcu</b></dt> 
+ 
+<dt><b>-mno-mcu</b></dt> 
+<dd>Generate code for the MCU Application Specific Extension. This tells the assembler to accept MCU instructions. <b>-mno-mcu</b> turns off this option.</dd> 
+<dt><b>-mcrc</b></dt> 
+ 
+<dt><b>-mno-crc</b></dt> 
+<dd>Generate code for the MIPS cyclic redundancy check (CRC) Application Specific Extension. This tells the assembler to accept CRC instructions. <b>-mno-crc</b> turns off this option.</dd> 
+<dt><b>-mginv</b></dt> 
+ 
+<dt><b>-mno-ginv</b></dt> 
+<dd>Generate code for the Global INValidate (GINV) Application Specific Extension. This tells the assembler to accept GINV instructions. <b>-mno-ginv</b> turns off this option.</dd> 
+<dt><b>-mloongson-mmi</b></dt> 
+ 
+<dt><b>-mno-loongson-mmi</b></dt> 
+<dd>Generate code for the Loongson MultiMedia extensions Instructions (MMI) Application Specific Extension. This tells the assembler to accept MMI instructions. <b>-mno-loongson-mmi</b> turns off this option.</dd> 
+<dt><b>-mloongson-cam</b></dt> 
+ 
+<dt><b>-mno-loongson-cam</b></dt> 
+<dd>Generate code for the Loongson Content Address Memory (CAM) instructions. This tells the assembler to accept Loongson CAM instructions. <b>-mno-loongson-cam</b> turns off this option.</dd> 
+<dt><b>-mloongson-ext</b></dt> 
+ 
+<dt><b>-mno-loongson-ext</b></dt> 
+<dd>Generate code for the Loongson EXTensions (EXT) instructions. This tells the assembler to accept Loongson EXT instructions. <b>-mno-loongson-ext</b> turns off this option.</dd> 
+<dt><b>-mloongson-ext2</b></dt> 
+ 
+<dt><b>-mno-loongson-ext2</b></dt> 
+<dd>Generate code for the Loongson EXTensions R2 (EXT2) instructions. This option implies <b>-mloongson-ext</b>. This tells the assembler to accept Loongson EXT2 instructions. <b>-mno-loongson-ext2</b> turns off this option.</dd> 
+<dt><b>-minsn32</b></dt> 
+ 
+<dt><b>-mno-insn32</b></dt> 
+<dd>Only use 32-bit instruction encodings when generating code for the microMIPS processor. This option inhibits the use of any 16-bit instructions. This is equivalent to putting &quot;.set insn32&quot; at the start of the assembly file. <b>-mno-insn32</b> turns off this option. This is equivalent to putting &quot;.set noinsn32&quot; at the start of the assembly file. By default <b>-mno-insn32</b> is selected, allowing all instructions to be used.</dd> 
+<dt><b>--construct-floats</b></dt> 
+ 
+<dt><b>--no-construct-floats</b></dt> 
+<dd>The <b>--no-construct-floats</b> option disables the construction of double width floating point constants by loading the two halves of the value into the two single width floating point registers that make up the double width register. By default <b>--construct-floats</b> is selected, allowing construction of these floating point constants.</dd> 
+<dt><b>--relax-branch</b></dt> 
+ 
+<dt><b>--no-relax-branch</b></dt> 
+<dd>The <b>--relax-branch</b> option enables the relaxation of out-of-range branches. By default <b>--no-relax-branch</b> is selected, causing any out-of-range branches to produce an error.</dd> 
+<dt><b>-mignore-branch-isa</b></dt> 
+ 
+<dt><b>-mno-ignore-branch-isa</b></dt> 
+<dd>Ignore branch checks for invalid transitions between ISA modes. The semantics of branches does not provide for an ISA mode switch, so in most cases the ISA mode a branch has been encoded for has to be the same as the ISA mode of the branch's target label. Therefore GAS has checks implemented that verify in branch assembly that the two ISA modes match. <b>-mignore-branch-isa</b> disables these checks. By default <b>-mno-ignore-branch-isa</b> is selected, causing any invalid branch requiring a transition between ISA modes to produce an error.</dd> 
+<dt><b>-mnan=</b><i>encoding</i></dt> 
+<dd>Select between the IEEE 754-2008 (<b>-mnan=2008</b>) or the legacy (<b>-mnan=legacy</b>) NaN encoding format. The latter is the default.</dd> 
+<dt><b>--emulation=</b><i>name</i></dt> 
+<dd>This option was formerly used to switch between ELF and ECOFF output on targets like IRIX 5 that supported both. MIPS ECOFF support was removed in GAS 2.24, so the option now serves little purpose. It is retained for backwards compatibility. <p>The available configuration names are: <b>mipself</b>, <b>mipslelf</b> and <b>mipsbelf</b>. Choosing <b>mipself</b> now has no effect, since the output is always ELF. <b>mipslelf</b> and <b>mipsbelf</b> select little- and big-endian output respectively, but <b>-EL</b> and <b>-EB</b> are now the preferred options instead.</p> </dd> 
+<dt><b>-nocpp</b></dt> 
+<dd><b>as</b> ignores this option. It is accepted for compatibility with the native tools.</dd> 
+<dt><b>--trap</b></dt> 
+ 
+<dt><b>--no-trap</b></dt> 
+ 
+<dt><b>--break</b></dt> 
+ 
+<dt><b>--no-break</b></dt> 
+<dd>Control how to deal with multiplication overflow and division by zero. <b>--trap</b> or <b>--no-break</b> (which are synonyms) take a trap exception (and only work for Instruction Set Architecture level 2 and higher); <b>--break</b> or <b>--no-trap</b> (also synonyms, and the default) take a break exception.</dd> 
+<dt><b>-n</b></dt> 
+<dd>When this option is used, <b>as</b> will issue a warning every time it generates a nop instruction from a macro.</dd>
+</dl>
+<p>The following options are available when as is configured for a LoongArch processor.</p>
+<dl> 
+<dt><b>-fpic</b></dt> 
+ 
+<dt><b>-fPIC</b></dt> 
+<dd>Generate position-independent code</dd> 
+<dt><b>-fno-pic</b></dt> 
+<dd>Don't generate position-independent code (default)</dd>
+</dl>
+<p>The following options are available when as is configured for a Meta processor.</p>
+<dl> 
+<dt>&quot;-mcpu=metac11&quot;</dt> 
+<dd>Generate code for Meta 1.1.</dd> 
+<dt>&quot;-mcpu=metac12&quot;</dt> 
+<dd>Generate code for Meta 1.2.</dd> 
+<dt>&quot;-mcpu=metac21&quot;</dt> 
+<dd>Generate code for Meta 2.1.</dd> 
+<dt>&quot;-mfpu=metac21&quot;</dt> 
+<dd>Allow code to use FPU hardware of Meta 2.1.</dd>
+</dl>
+<p>See the info pages for documentation of the MMIX-specific options.</p>
+<p>The following options are available when as is configured for a NDS32 processor.</p>
+<dl> 
+<dt>&quot;-O1&quot;</dt> 
+<dd>Optimize for performance.</dd> 
+<dt>&quot;-Os&quot;</dt> 
+<dd>Optimize for space.</dd> 
+<dt>&quot;-EL&quot;</dt> 
+<dd>Produce little endian data output.</dd> 
+<dt>&quot;-EB&quot;</dt> 
+<dd>Produce little endian data output.</dd> 
+<dt>&quot;-mpic&quot;</dt> 
+<dd>Generate PIC.</dd> 
+<dt>&quot;-mno-fp-as-gp-relax&quot;</dt> 
+<dd>Suppress fp-as-gp relaxation for this file.</dd> 
+<dt>&quot;-mb2bb-relax&quot;</dt> 
+<dd>Back-to-back branch optimization.</dd> 
+<dt>&quot;-mno-all-relax&quot;</dt> 
+<dd>Suppress all relaxation for this file.</dd> 
+<dt>&quot;-march=&lt;arch name&gt;&quot;</dt> 
+<dd>Assemble for architecture &lt;arch name&gt; which could be v3, v3j, v3m, v3f, v3s, v2, v2j, v2f, v2s.</dd> 
+<dt>&quot;-mbaseline=&lt;baseline&gt;&quot;</dt> 
+<dd>Assemble for baseline &lt;baseline&gt; which could be v2, v3, v3m.</dd> 
+<dt>&quot;-mfpu-freg=<i>FREG</i>&quot;</dt> 
+<dd>Specify a FPU configuration.</dd>
+</dl> <dl> 
+<dt>&quot;0 8 SP / 4 DP registers&quot;</dt> 
+ 
+<dt>&quot;1 16 SP / 8 DP registers&quot;</dt> 
+ 
+<dt>&quot;2 32 SP / 16 DP registers&quot;</dt> 
+ 
+<dt>&quot;3 32 SP / 32 DP registers&quot;</dt> 
+
+</dl> 
+<dl> 
+<dt>&quot;-mabi=<i>abi</i>&quot;</dt> 
+<dd>Specify a abi version &lt;abi&gt; could be v1, v2, v2fp, v2fpp.</dd> 
+<dt>&quot;-m[no-]mac&quot;</dt> 
+<dd>Enable/Disable Multiply instructions support.</dd> 
+<dt>&quot;-m[no-]div&quot;</dt> 
+<dd>Enable/Disable Divide instructions support.</dd> 
+<dt>&quot;-m[no-]16bit-ext&quot;</dt> 
+<dd>Enable/Disable 16-bit extension</dd> 
+<dt>&quot;-m[no-]dx-regs&quot;</dt> 
+<dd>Enable/Disable d0/d1 registers</dd> 
+<dt>&quot;-m[no-]perf-ext&quot;</dt> 
+<dd>Enable/Disable Performance extension</dd> 
+<dt>&quot;-m[no-]perf2-ext&quot;</dt> 
+<dd>Enable/Disable Performance extension 2</dd> 
+<dt>&quot;-m[no-]string-ext&quot;</dt> 
+<dd>Enable/Disable String extension</dd> 
+<dt>&quot;-m[no-]reduced-regs&quot;</dt> 
+<dd>Enable/Disable Reduced Register configuration (GPR16) option</dd> 
+<dt>&quot;-m[no-]audio-isa-ext&quot;</dt> 
+<dd>Enable/Disable AUDIO ISA extension</dd> 
+<dt>&quot;-m[no-]fpu-sp-ext&quot;</dt> 
+<dd>Enable/Disable FPU SP extension</dd> 
+<dt>&quot;-m[no-]fpu-dp-ext&quot;</dt> 
+<dd>Enable/Disable FPU DP extension</dd> 
+<dt>&quot;-m[no-]fpu-fma&quot;</dt> 
+<dd>Enable/Disable FPU fused-multiply-add instructions</dd> 
+<dt>&quot;-mall-ext&quot;</dt> 
+<dd>Turn on all extensions and instructions support</dd>
+</dl>
+<p>The following options are available when as is configured for a PowerPC processor.</p>
+<dl> 
+<dt><b>-a32</b></dt> 
+<dd>Generate ELF32 or XCOFF32.</dd> 
+<dt><b>-a64</b></dt> 
+<dd>Generate ELF64 or XCOFF64.</dd> 
+<dt><b>-K PIC</b></dt> 
+<dd>Set EF_PPC_RELOCATABLE_LIB in ELF flags.</dd> 
+<dt><b>-mpwrx | -mpwr2</b></dt> 
+<dd>Generate code for POWER/2 (RIOS2).</dd> 
+<dt><b>-mpwr</b></dt> 
+<dd>Generate code for POWER (RIOS1)</dd> 
+<dt><b>-m601</b></dt> 
+<dd>Generate code for PowerPC 601.</dd> 
+<dt><b>-mppc, -mppc32, -m603, -m604</b></dt> 
+<dd>Generate code for PowerPC 603/604.</dd> 
+<dt><b>-m403, -m405</b></dt> 
+<dd>Generate code for PowerPC 403/405.</dd> 
+<dt><b>-m440</b></dt> 
+<dd>Generate code for PowerPC 440. BookE and some 405 instructions.</dd> 
+<dt><b>-m464</b></dt> 
+<dd>Generate code for PowerPC 464.</dd> 
+<dt><b>-m476</b></dt> 
+<dd>Generate code for PowerPC 476.</dd> 
+<dt><b>-m7400, -m7410, -m7450, -m7455</b></dt> 
+<dd>Generate code for PowerPC 7400/7410/7450/7455.</dd> 
+<dt><b>-m750cl, -mgekko, -mbroadway</b></dt> 
+<dd>Generate code for PowerPC 750CL/Gekko/Broadway.</dd> 
+<dt><b>-m821, -m850, -m860</b></dt> 
+<dd>Generate code for PowerPC 821/850/860.</dd> 
+<dt><b>-mppc64, -m620</b></dt> 
+<dd>Generate code for PowerPC 620/625/630.</dd> 
+<dt><b>-me200z2, -me200z4</b></dt> 
+<dd>Generate code for e200 variants, e200z2 with LSP, e200z4 with SPE.</dd> 
+<dt><b>-me300</b></dt> 
+<dd>Generate code for PowerPC e300 family.</dd> 
+<dt><b>-me500, -me500x2</b></dt> 
+<dd>Generate code for Motorola e500 core complex.</dd> 
+<dt><b>-me500mc</b></dt> 
+<dd>Generate code for Freescale e500mc core complex.</dd> 
+<dt><b>-me500mc64</b></dt> 
+<dd>Generate code for Freescale e500mc64 core complex.</dd> 
+<dt><b>-me5500</b></dt> 
+<dd>Generate code for Freescale e5500 core complex.</dd> 
+<dt><b>-me6500</b></dt> 
+<dd>Generate code for Freescale e6500 core complex.</dd> 
+<dt><b>-mlsp</b></dt> 
+<dd>Enable LSP instructions. (Disables SPE and SPE2.)</dd> 
+<dt><b>-mspe</b></dt> 
+<dd>Generate code for Motorola SPE instructions. (Disables LSP.)</dd> 
+<dt><b>-mspe2</b></dt> 
+<dd>Generate code for Freescale SPE2 instructions. (Disables LSP.)</dd> 
+<dt><b>-mtitan</b></dt> 
+<dd>Generate code for AppliedMicro Titan core complex.</dd> 
+<dt><b>-mppc64bridge</b></dt> 
+<dd>Generate code for PowerPC 64, including bridge insns.</dd> 
+<dt><b>-mbooke</b></dt> 
+<dd>Generate code for 32-bit BookE.</dd> 
+<dt><b>-ma2</b></dt> 
+<dd>Generate code for A2 architecture.</dd> 
+<dt><b>-maltivec</b></dt> 
+<dd>Generate code for processors with AltiVec instructions.</dd> 
+<dt><b>-mvle</b></dt> 
+<dd>Generate code for Freescale PowerPC VLE instructions.</dd> 
+<dt><b>-mvsx</b></dt> 
+<dd>Generate code for processors with Vector-Scalar (VSX) instructions.</dd> 
+<dt><b>-mhtm</b></dt> 
+<dd>Generate code for processors with Hardware Transactional Memory instructions.</dd> 
+<dt><b>-mpower4, -mpwr4</b></dt> 
+<dd>Generate code for Power4 architecture.</dd> 
+<dt><b>-mpower5, -mpwr5, -mpwr5x</b></dt> 
+<dd>Generate code for Power5 architecture.</dd> 
+<dt><b>-mpower6, -mpwr6</b></dt> 
+<dd>Generate code for Power6 architecture.</dd> 
+<dt><b>-mpower7, -mpwr7</b></dt> 
+<dd>Generate code for Power7 architecture.</dd> 
+<dt><b>-mpower8, -mpwr8</b></dt> 
+<dd>Generate code for Power8 architecture.</dd> 
+<dt><b>-mpower9, -mpwr9</b></dt> 
+<dd>Generate code for Power9 architecture.</dd> 
+<dt><b>-mpower10, -mpwr10</b></dt> 
+<dd>Generate code for Power10 architecture.</dd> 
+<dt><b>-mpower11, -mpwr11</b></dt> 
+<dd>Generate code for Power11 architecture.</dd> 
+<dt><b>-mfuture</b></dt> 
+<dd>Generate code for 'future' architecture.</dd> 
+<dt><b>-mcell</b></dt> 
+ 
+<dt><b>-mcell</b></dt> 
+<dd>Generate code for Cell Broadband Engine architecture.</dd> 
+<dt><b>-mcom</b></dt> 
+<dd>Generate code Power/PowerPC common instructions.</dd> 
+<dt><b>-many</b></dt> 
+<dd>Generate code for any architecture (PWR/PWRX/PPC).</dd> 
+<dt><b>-mregnames</b></dt> 
+<dd>Allow symbolic names for registers.</dd> 
+<dt><b>-mno-regnames</b></dt> 
+<dd>Do not allow symbolic names for registers.</dd> 
+<dt><b>-mrelocatable</b></dt> 
+<dd>Support for GCC's -mrelocatable option.</dd> 
+<dt><b>-mrelocatable-lib</b></dt> 
+<dd>Support for GCC's -mrelocatable-lib option.</dd> 
+<dt><b>-memb</b></dt> 
+<dd>Set PPC_EMB bit in ELF flags.</dd> 
+<dt><b>-mlittle, -mlittle-endian, -le</b></dt> 
+<dd>Generate code for a little endian machine.</dd> 
+<dt><b>-mbig, -mbig-endian, -be</b></dt> 
+<dd>Generate code for a big endian machine.</dd> 
+<dt><b>-nops=</b><i>count</i></dt> 
+<dd>If an alignment directive inserts more than <i>count</i> nops, put a branch at the beginning to skip execution of the nops.</dd>
+</dl>
+<p>The following options are available when as is configured for a RISC-V processor.</p>
+<dl> 
+<dt><b>-fpic</b></dt> 
+ 
+<dt><b>-fPIC</b></dt> 
+<dd>Generate position-independent code</dd> 
+<dt><b>-fno-pic</b></dt> 
+<dd>Don't generate position-independent code (default)</dd> 
+<dt><b>-march=ISA|Profiles|Profiles_ISA</b></dt> 
+<dd>Select the base isa, as specified by ISA or Profiles or Profies_ISA. For example <b>-march=rv32ima</b> <b>-march=RVI20U64</b> <b>-march=RVI20U64_d</b>. If this option and the architecture attributes aren't set, then assembler will check the default configure setting --with-arch=ISA.</dd> 
+<dt><b>-misa-spec=ISAspec</b></dt> 
+<dd>Select the default isa spec version. If the version of ISA isn't set by -march, then assembler helps to set the version according to the default chosen spec. If this option isn't set, then assembler will check the default configure setting --with-isa-spec=ISAspec.</dd> 
+<dt><b>-mpriv-spec=PRIVspec</b></dt> 
+<dd>Select the privileged spec version. We can decide whether the CSR is valid or not according to the chosen spec. If this option and the privilege attributes aren't set, then assembler will check the default configure setting --with-priv-spec=PRIVspec.</dd> 
+<dt><b>-mabi=ABI</b></dt> 
+<dd>Selects the ABI, which is either &quot;ilp32&quot; or &quot;lp64&quot;, optionally followed by &quot;f&quot;, &quot;d&quot;, or &quot;q&quot; to indicate single-precision, double-precision, or quad-precision floating-point calling convention, or none or &quot;e&quot; to indicate the soft-float calling convention (&quot;e&quot; indicates a soft-float RVE ABI).</dd> 
+<dt><b>-mrelax</b></dt> 
+<dd>Take advantage of linker relaxations to reduce the number of instructions required to materialize symbol addresses. (default)</dd> 
+<dt><b>-mno-relax</b></dt> 
+<dd>Don't do linker relaxations.</dd> 
+<dt><b>-march-attr</b></dt> 
+<dd>Generate the default contents for the riscv elf attribute section if the .attribute directives are not set. This section is used to record the information that a linker or runtime loader needs to check compatibility. This information includes ISA string, stack alignment requirement, unaligned memory accesses, and the major, minor and revision version of privileged specification.</dd> 
+<dt><b>-mno-arch-attr</b></dt> 
+<dd>Don't generate the default riscv elf attribute section if the .attribute directives are not set.</dd> 
+<dt><b>-mcsr-check</b></dt> 
+<dd>Enable the CSR checking for the ISA-dependent CRS and the read-only CSR. The ISA-dependent CSR are only valid when the specific ISA is set. The read-only CSR can not be written by the CSR instructions.</dd> 
+<dt><b>-mno-csr-check</b></dt> 
+<dd>Don't do CSR checking.</dd> 
+<dt><b>-mlittle-endian</b></dt> 
+<dd>Generate code for a little endian machine.</dd> 
+<dt><b>-mbig-endian</b></dt> 
+<dd>Generate code for a big endian machine.</dd>
+</dl>
+<p>See the info pages for documentation of the RX-specific options.</p>
+<p>The following options are available when as is configured for the s390 processor family.</p>
+<dl> 
+<dt><b>-m31</b></dt> 
+ 
+<dt><b>-m64</b></dt> 
+<dd>Select the word size, either 31/32 bits or 64 bits.</dd> 
+<dt><b>-mesa</b></dt> 
+ 
+<dt><b>-mzarch</b></dt> 
+<dd>Select the architecture mode, either the Enterprise System Architecture (esa) or the z/Architecture mode (zarch).</dd> 
+<dt><b>-march=</b><i>processor</i></dt> 
+<dd>Specify which s390 processor variant is the target, <b>g5</b> (or <b>arch3</b>), <b>g6</b>, <b>z900</b> (or <b>arch5</b>), <b>z990</b> (or <b>arch6</b>), <b>z9-109</b>, <b>z9-ec</b> (or <b>arch7</b>), <b>z10</b> (or <b>arch8</b>), <b>z196</b> (or <b>arch9</b>), <b>zEC12</b> (or <b>arch10</b>), <b>z13</b> (or <b>arch11</b>), <b>z14</b> (or <b>arch12</b>), <b>z15</b> (or <b>arch13</b>), <b>z16</b> (or <b>arch14</b>), or <b>z17</b> (or <b>arch15</b>).</dd> 
+<dt><b>-mregnames</b></dt> 
+ 
+<dt><b>-mno-regnames</b></dt> 
+<dd>Allow or disallow symbolic names for registers.</dd> 
+<dt><b>-mwarn-areg-zero</b></dt> 
+<dd>Warn whenever the operand for a base or index register has been specified but evaluates to zero.</dd> 
+<dt><b>-mwarn-regtype-mismatch=strict</b></dt> 
+ 
+<dt><b>-mwarn-regtype-mismatch=relaxed</b></dt> 
+ 
+<dt><b>-mwarn-regtype-mismatch=no</b></dt> 
+ 
+<dt><b>-mno-warn-regtype-mismatch</b></dt> 
+<dd>Controls whether the assembler performs register name type checks and generates a warning message in case of a mismatch with the operand register type. The default (which can be restored by using the <b>relaxed</b> argument) is to perform relaxed register name type checks, which allow floating point register (FPR) names %f0 to %f15 to be specified as argument to vector register (VR) operands and vector register (VR) names %v0 to %v15 to be specified as argument to floating point register (FPR) operands. This is acceptable as the FPR are embedded into the lower half of the VR. Using the <b>strict</b> argument strict register name type checks are performed. The <b>no</b> argument, which is equivalent to <b>-mno-warn-regtype-mismatch</b>, disables any register name type checks.</dd>
+</dl>
+<p>The following options are available when as is configured for a TMS320C6000 processor.</p>
+<dl> 
+<dt><b>-march=</b><i>arch</i></dt> 
+<dd>Enable (only) instructions from architecture <i>arch</i>. By default, all instructions are permitted. <p>The following values of <i>arch</i> are accepted: &quot;c62x&quot;, &quot;c64x&quot;, &quot;c64x+&quot;, &quot;c67x&quot;, &quot;c67x+&quot;, &quot;c674x&quot;.</p> </dd> 
+<dt><b>-mdsbt</b></dt> 
+ 
+<dt><b>-mno-dsbt</b></dt> 
+<dd>The <b>-mdsbt</b> option causes the assembler to generate the &quot;Tag_ABI_DSBT&quot; attribute with a value of 1, indicating that the code is using DSBT addressing. The <b>-mno-dsbt</b> option, the default, causes the tag to have a value of 0, indicating that the code does not use DSBT addressing. The linker will emit a warning if objects of different type (DSBT and non-DSBT) are linked together.</dd> 
+<dt><b>-mpid=no</b></dt> 
+ 
+<dt><b>-mpid=near</b></dt> 
+ 
+<dt><b>-mpid=far</b></dt> 
+<dd>The <b>-mpid=</b> option causes the assembler to generate the &quot;Tag_ABI_PID&quot; attribute with a value indicating the form of data addressing used by the code. <b>-mpid=no</b>, the default, indicates position-dependent data addressing, <b>-mpid=near</b> indicates position-independent addressing with GOT accesses using near DP addressing, and <b>-mpid=far</b> indicates position-independent addressing with GOT accesses using far DP addressing. The linker will emit a warning if objects built with different settings of this option are linked together.</dd> 
+<dt><b>-mpic</b></dt> 
+ 
+<dt><b>-mno-pic</b></dt> 
+<dd>The <b>-mpic</b> option causes the assembler to generate the &quot;Tag_ABI_PIC&quot; attribute with a value of 1, indicating that the code is using position-independent code addressing, The &quot;-mno-pic&quot; option, the default, causes the tag to have a value of 0, indicating position-dependent code addressing. The linker will emit a warning if objects of different type (position-dependent and position-independent) are linked together.</dd> 
+<dt><b>-mbig-endian</b></dt> 
+ 
+<dt><b>-mlittle-endian</b></dt> 
+<dd>Generate code for the specified endianness. The default is little-endian.</dd>
+</dl>
+<p>The following options are available when as is configured for a TILE-Gx processor.</p>
+<dl> 
+<dt><b>-m32 | -m64</b></dt> 
+<dd>Select the word size, either 32 bits or 64 bits.</dd> 
+<dt><b>-EB | -EL</b></dt> 
+<dd>Select the endianness, either big-endian (-EB) or little-endian (-EL).</dd>
+</dl>
+<p>The following option is available when as is configured for a Visium processor.</p>
+<dl> 
+<dt><b>-mtune=</b><i>arch</i></dt> 
+<dd>This option specifies the target architecture. If an attempt is made to assemble an instruction that will not execute on the target architecture, the assembler will issue an error message. <p>The following names are recognized: &quot;mcm24&quot; &quot;mcm&quot; &quot;gr5&quot; &quot;gr6&quot;</p> </dd>
+</dl>
+<p>The following options are available when as is configured for an Xtensa processor.</p>
+<dl> 
+<dt><b>--text-section-literals | --no-text-section-literals</b></dt> 
+<dd>Control the treatment of literal pools. The default is <b>--no-text-section-literals</b>, which places literals in separate sections in the output file. This allows the literal pool to be placed in a data RAM/ROM. With <b>--text-section-literals</b>, the literals are interspersed in the text section in order to keep them as close as possible to their references. This may be necessary for large assembly files, where the literals would otherwise be out of range of the &quot;L32R&quot; instructions in the text section. Literals are grouped into pools following &quot;.literal_position&quot; directives or preceding &quot;ENTRY&quot; instructions. These options only affect literals referenced via PC-relative &quot;L32R&quot; instructions; literals for absolute mode &quot;L32R&quot; instructions are handled separately.</dd> 
+<dt><b>--auto-litpools | --no-auto-litpools</b></dt> 
+<dd>Control the treatment of literal pools. The default is <b>--no-auto-litpools</b>, which in the absence of <b>--text-section-literals</b> places literals in separate sections in the output file. This allows the literal pool to be placed in a data RAM/ROM. With <b>--auto-litpools</b>, the literals are interspersed in the text section in order to keep them as close as possible to their references, explicit &quot;.literal_position&quot; directives are not required. This may be necessary for very large functions, where single literal pool at the beginning of the function may not be reachable by &quot;L32R&quot; instructions at the end. These options only affect literals referenced via PC-relative &quot;L32R&quot; instructions; literals for absolute mode &quot;L32R&quot; instructions are handled separately. When used together with <b>--text-section-literals</b>, <b>--auto-litpools</b> takes precedence.</dd> 
+<dt><b>--absolute-literals | --no-absolute-literals</b></dt> 
+<dd>Indicate to the assembler whether &quot;L32R&quot; instructions use absolute or PC-relative addressing. If the processor includes the absolute addressing option, the default is to use absolute &quot;L32R&quot; relocations. Otherwise, only the PC-relative &quot;L32R&quot; relocations can be used.</dd> 
+<dt><b>--target-align | --no-target-align</b></dt> 
+<dd>Enable or disable automatic alignment to reduce branch penalties at some expense in code size. This optimization is enabled by default. Note that the assembler will always align instructions like &quot;LOOP&quot; that have fixed alignment requirements.</dd> 
+<dt><b>--longcalls | --no-longcalls</b></dt> 
+<dd>Enable or disable transformation of call instructions to allow calls across a greater range of addresses. This option should be used when call targets can potentially be out of range. It may degrade both code size and performance, but the linker can generally optimize away the unnecessary overhead when a call ends up within range. The default is <b>--no-longcalls</b>.</dd> 
+<dt><b>--transform | --no-transform</b></dt> 
+<dd>Enable or disable all assembler transformations of Xtensa instructions, including both relaxation and optimization. The default is <b>--transform</b>; <b>--no-transform</b> should only be used in the rare cases when the instructions must be exactly as specified in the assembly source. Using <b>--no-transform</b> causes out of range instruction operands to be errors.</dd> 
+<dt><b>--rename-section</b> <i>oldname</i><b>=</b><i>newname</i></dt> 
+<dd>Rename the <i>oldname</i> section to <i>newname</i>. This option can be used multiple times to rename multiple sections.</dd> 
+<dt><b>--trampolines | --no-trampolines</b></dt> 
+<dd>Enable or disable transformation of jump instructions to allow jumps across a greater range of addresses. This option should be used when jump targets can potentially be out of range. In the absence of such jumps this option does not affect code size or performance. The default is <b>--trampolines</b>.</dd> 
+<dt><b>--abi-windowed | --abi-call0</b></dt> 
+<dd>Choose ABI tag written to the &quot;.xtensa.info&quot; section. ABI tag indicates ABI of the assembly code. A warning is issued by the linker on an attempt to link object files with inconsistent ABI tags. Default ABI is chosen by the Xtensa core configuration.</dd>
+</dl>
+<p>The following options are available when as is configured for an Z80 processor.</p>
+<p>@chapter Z80 Dependent Features</p> <h3>Command-line Options</h3>
+<dl> 
+<dt><b>-march=</b><i>CPU</i><b>[-</b><i>EXT</i><b>...][+</b><i>EXT</i><b>...]</b></dt> 
+<dd>This option specifies the target processor. The assembler will issue an error message if an attempt is made to assemble an instruction which will not execute on the target processor. The following processor names are recognized: &quot;z80&quot;, &quot;z180&quot;, &quot;ez80&quot;, &quot;gbz80&quot;, &quot;z80n&quot;, &quot;r800&quot;. In addition to the basic instruction set, the assembler can be told to accept some extension mnemonics. For example, &quot;-march=z180+sli+infc&quot; extends <i>z180</i> with <i>SLI</i> instructions and <i>IN F,(C)</i>. The following extensions are currently supported: &quot;full&quot; (all known instructions), &quot;adl&quot; (ADL CPU mode by default, eZ80 only), &quot;sli&quot; (instruction known as <i>SLI</i>, <i>SLL</i> or <i>SL1</i>), &quot;xyhl&quot; (instructions with halves of index registers: <i>IXL</i>, <i>IXH</i>, <i>IYL</i>, <i>IYH</i>), &quot;xdcb&quot; (instructions like <i>RotOp (II+d),R</i> and <i>BitOp n,(II+d),R</i>), &quot;infc&quot; (instruction <i>IN F,(C)</i> or <i>IN (C)</i>), &quot;outc0&quot; (instruction <i>OUT (C),0</i>). Note that rather than extending a basic instruction set, the extension mnemonics starting with &quot;-&quot; revoke the respective functionality: &quot;-march=z80-full+xyhl&quot; first removes all default extensions and adds support for index registers halves only. <p>If this option is not specified then &quot;-march=z80+xyhl+infc&quot; is assumed.</p> </dd> 
+<dt><b>-local-prefix=</b><i>prefix</i></dt> 
+<dd>Mark all labels with specified prefix as local. But such label can be marked global explicitly in the code. This option do not change default local label prefix &quot;.L&quot;, it is just adds new one.</dd> 
+<dt><b>-colonless</b></dt> 
+<dd>Accept colonless labels. All symbols at line begin are treated as labels.</dd> 
+<dt><b>-sdcc</b></dt> 
+<dd>Accept assembler code produced by SDCC.</dd> 
+<dt><b>-fp-s=</b><i>FORMAT</i></dt> 
+<dd>Single precision floating point numbers format. Default: ieee754 (32 bit).</dd> 
+<dt><b>-fp-d=</b><i>FORMAT</i></dt> 
+<dd>Double precision floating point numbers format. Default: ieee754 (64 bit).</dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-gcc/">gcc</a></b>(1), <b><a href="/docs/linux/man/1-ld/">ld</a></b>(1), and the Info entries for <i>binutils</i> and <i>ld</i>.</p> <h2>COPYRIGHT</h2>
+<p>Copyright (c) 1991-2026 Free Software Foundation, Inc.</p>
+<p>Permission is granted to copy, distribute and/or modify this document under the terms of the GNU Free Documentation License, Version 1.3 or any later version published by the Free Software Foundation; with no Invariant Sections, with no Front-Cover Texts, and with no Back-Cover Texts. A copy of the license is included in the section entitled &quot;GNU Free Documentation License&quot;.</p>

@@ -54,6 +54,23 @@ BASE_PACKAGES = (
 )
 
 ALL_SECTIONS = ("1", "2", "3", "4", "5", "6", "7", "8")
+
+# Pages whose installed name is a container/platform artifact rather than a
+# real upstream manual page: gnu* overlay shims (gnuls when ls is also
+# installed), cross-toolchain duplicates (aarch64-linux-gnu-*), and
+# version-pinned compiler pages (gcc-15, gcov-15, ...).
+def is_artifact_add(sec, name, installed_by_sec):
+    if name.startswith("gnu") and name != "gnu":
+        return name[3:] in installed_by_sec.get(sec, set())
+    if "linux-gnu" in name:
+        return True
+    m = re.match(r"^(.+)-\d+$", name)
+    if m:
+        # version-pinned duplicate (gcc-15, gcov-dump-15, ...) when the
+        # unpinned page is also installed
+        return m.group(1) in installed_by_sec.get(sec, set())
+    return False
+
 _IMPL_SFX_ALT = "|".join(re.escape(s) for s in convert.IMPL_SUFFIXES)
 
 # Inline scanner executed inside Docker (receives root and suffix alternation).
@@ -290,9 +307,12 @@ def build_specs(manifest_entries, installed_by_sec, sections=None,
                 seen_new = set()
                 for name in sorted(installed_by_sec[sec]):
                     low = name.lower()
-                    if low not in known_lower and low not in seen_new:
-                        specs.append((sec, name, "add"))
-                        seen_new.add(low)
+                    if low in known_lower or low in seen_new:
+                        continue
+                    if is_artifact_add(sec, name, installed_by_sec):
+                        continue
+                    specs.append((sec, name, "add"))
+                    seen_new.add(low)
 
     if completed:
         specs = [s for s in specs if f"{s[0]}:{s[1]}" not in completed]
@@ -478,8 +498,24 @@ def apply_chunk_results(rendered_dir, repo_root, dry_run=False, max_changed=None
                 })
                 continue
 
+            old_text_for_style = None
+            if os.path.isfile(target_path):
+                with open(target_path, encoding="utf-8") as of:
+                    old_text_for_style = of.read()
+
             with open(local_rendered, encoding="utf-8") as rf:
                 new_text = rf.read()
+
+            # match the existing file's front-matter style (blank line after
+            # the opening ---) so style-only diffs never mark a page changed
+            if old_text_for_style is not None:
+                old_blank = old_text_for_style.startswith("---\n\n")
+                new_blank = new_text.startswith("---\n\n")
+                if old_blank and not new_blank:
+                    new_text = new_text.replace("---\n", "---\n\n", 1)
+                elif not old_blank and new_blank:
+                    new_text = new_text.replace("---\n\n", "---\n", 1)
+
             fm, _ = validate.parse_front_matter(new_text)
 
             old_text = None

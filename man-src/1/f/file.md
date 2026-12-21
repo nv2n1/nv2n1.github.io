@@ -8,275 +8,182 @@ url: "/docs/linux/man/1-file/"
 description: "file – determine file type"
 ---
 
-<p> <code>file</code> - determine file type </p>
-<h2>SYNOPSIS</h2>
-<p> <code>file</code> [-<code>bcdEhiklLNnprsSvzZ0</code> ] [-<code>-apple</code> ] [-<code>-exclude-quiet</code> ] [-<code>-extension</code> ] [-<code>-mime-encoding</code> ] [-<code>-mime-type</code> ] [-<code>e </code><i>testname</i> ] [-<code>F </code><i>separator</i> ] [-<code>f </code><i>namefile</i> ] [-<code>m </code><i>magicfiles</i> ] [-<code>P </code><i>name=value</i> ] <i>file ...</i> <br/>
-<code>file</code> -<code>C</code> [-<code>m </code><i>magicfiles</i> ] <br/>
-<code>file</code> [-<code>-help</code> ]  </p>
-<h2>DESCRIPTION</h2>
-<p> This manual page documents version 5.41 of the <code>file</code> command. </p>
-<p> <code>file</code> tests each argument in an attempt to classify it. There are three sets of tests, performed in this order: filesystem tests, magic tests, and language tests. The <i>first</i> test that succeeds causes the file type to be printed. </p>
-<p> The type printed will usually contain one of the words <i>text</i> (the file contains only printing characters and a few common control characters and is probably safe to read on an <code>ASCII</code> terminal), <i>executable</i> (the file contains the result of compiling a program in a form understandable to some <code>UNIX</code> kernel or another), or <i>data</i> meaning anything else (data is usually ``binary&#8217;&#8216; or non-printable). Exceptions are well-known file formats (core files, tar archives) that are known to contain binary data. When modifying magic files or the program itself, make sure to <i>preserve these keywords</i> Users depend on knowing that all the readable files in a directory have the word ``text&#8217;&#8216; printed. Don&#8217;t do as Berkeley did and change ``shell commands text&#8217;&#8216; to ``shell script&#8217;&#8216; </p>
-<p> The filesystem tests are based on examining the return from a <a href="/docs/linux/man/2-stat/">stat</a>(2) system call. The program checks to see if the file is empty, or if it&#8217;s some sort of special file. Any known file types appropriate to the system you are running on (sockets, symbolic links, or named pipes (FIFOs) on those systems that implement them) are intuited if they are defined in the system header file In sys/stat.h . </p>
-<p> The magic tests are used to check for files with data in particular fixed formats. The canonical example of this is a binary executable (compiled program) <code>a.out</code> file, whose format is defined in In elf.h , In a.out.h and possibly In exec.h in the standard include directory. These files have a ``magic number&#8217;&#8216; stored in a particular place near the beginning of the file that tells the <code>UNIX</code> operating system that the file is a binary executable, and which of several types thereof. The concept of a ``magic number&#8217;&#8216; has been applied by extension to data files. Any file with some invariant identifier at a small fixed offset into the file can usually be described in this way. The information identifying these files is read from /etc/magic and the compiled magic file /usr/share/misc/magic.mgc or the files in the directory /usr/share/misc/magic if the compiled file does not exist. In addition, if $HOME/.magic.mgc or $HOME/.magic exists, it will be used in preference to the system magic files. </p>
-<p> If a file does not match any of the entries in the magic file, it is examined to see if it seems to be a text file. ASCII, ISO-8859-x, non-ISO 8-bit extended-ASCII character sets (such as those used on Macintosh and IBM PC systems), UTF-8-encoded Unicode, UTF-16-encoded Unicode, and EBCDIC character sets can be distinguished by the different ranges and sequences of bytes that constitute printable text in each set. If a file passes any of these tests, its character set is reported. ASCII, ISO-8859-x, UTF-8, and extended-ASCII files are identified as ``text&#8217;&#8216; because they will be mostly readable on nearly any terminal; UTF-16 and EBCDIC are only ``character data&#8217;&#8216; because, while they contain text, it is text that will require translation before it can be read. In addition, <code>file</code> will attempt to determine other characteristics of text-type files. If the lines of a file are terminated by CR, CRLF, or NEL, instead of the Unix-standard LF, this will be reported. Files that contain embedded escape sequences or overstriking will also be identified. </p>
-<p> Once <code>file</code> has determined the character set used in a text-type file, it will attempt to determine in what language the file is written. The language tests look for particular strings (cf. In names.h ) that can appear anywhere in the first few blocks of a file. For example, the keyword <i>.br</i> indicates that the file is most likely a <a href="/docs/linux/man/1-troff/">troff</a>(1) input file, just as the keyword <i>struct</i> indicates a C program. These tests are less reliable than the previous two groups, so they are performed last. The language test routines also test for some miscellany (such as <a href="/docs/linux/man/1-tar/">tar</a>(1) archives, JSON files). </p>
-<p> Any file that cannot be identified as having been written in any of the character sets listed above is simply said to be ``data&#8217;&#8216;  </p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>--apple</code></dt>
-<dd> <p> Causes the <code>file</code> command to output the file type and creator code as used by older MacOS versions. The code consists of eight letters, the first describing the file type, the latter the creator. This option works properly only for file formats that have the apple-style output defined. </p>
- </dd>
-<dt><code>-b , --brief</code></dt>
-<dd> <p> Do not prepend filenames to output lines (brief mode). </p>
- </dd>
-<dt><code>-C , --compile</code></dt>
-<dd> <p> Write a magic.mgc output file that contains a pre-parsed version of the magic file or directory. </p>
- </dd>
-<dt><code>-c , --checking-printout</code></dt>
-<dd> <p> Cause a checking printout of the parsed form of the magic file. This is usually used in conjunction with the -<code>m</code> option to debug a new magic file before installing it. </p>
- </dd>
-<dt><code>-d</code></dt>
-<dd> <p> Prints internal debugging information to stderr. </p>
- </dd>
-<dt><code>-E</code></dt>
-<dd> <p> On filesystem errors (file not found etc), instead of handling the error as regular output as POSIX mandates and keep going, issue an error message and exit. </p>
- </dd>
-<dt><code>-e , --exclude </code><i>testname</i></dt>
-<dd> <p> Exclude the test named in <i>testname</i> from the list of tests made to determine the file type. Valid test names are: </p>
- </dd>
-<dl>
-<dt><code>apptype</code></dt>
-<dd> <p> <code>EMX</code> application type (only on EMX). </p>
- </dd>
-<dt><code>ascii</code></dt>
-<dd> <p> Various types of text files (this test will try to guess the text encoding, irrespective of the setting of the `encoding&#8217; option). </p>
- </dd>
-<dt><code>encoding</code></dt>
-<dd> <p> Different text encodings for soft magic tests. </p>
- </dd>
-<dt><code>tokens</code></dt>
-<dd> <p> Ignored for backwards compatibility. </p>
- </dd>
-<dt><code>cdf</code></dt>
-<dd> <p> Prints details of Compound Document Files. </p>
- </dd>
-<dt><code>compress</code></dt>
-<dd> <p> Checks for, and looks inside, compressed files. </p>
- </dd>
-<dt><code>csv</code></dt>
-<dd> <p> Checks Comma Separated Value files. </p>
- </dd>
-<dt><code>elf</code></dt>
-<dd> <p> Prints ELF file details, provided soft magic tests are enabled and the elf magic is found. </p>
- </dd>
-<dt><code>json</code></dt>
-<dd> <p> Examines JSON (RFC-7159) files by parsing them for compliance. </p>
- </dd>
-<dt><code>soft</code></dt>
-<dd> <p> Consults magic files. </p>
- </dd>
-<dt><code>tar</code></dt>
-<dd> <p> Examines tar files by verifying the checksum of the 512 byte tar header. Excluding this test can provide more detailed content description by using the soft magic method. </p>
- </dd>
-<dt><code>text</code></dt>
-<dd> <p> A synonym for `ascii&#8217; </p>
- </dd></dl>
-<dt><code>--exclude-quiet</code></dt>
-<dd> <p> Like -<code>-exclude</code> but ignore tests that <code>file</code> does not know about. This is intended for compatibility with older versions of <code>file.</code> </p>
- </dd>
-<dt><code>--extension</code></dt>
-<dd> <p> Print a slash-separated list of valid extensions for the file type found. </p>
- </dd>
-<dt><code>-F , --separator </code><i>separator</i></dt>
-<dd> <p> Use the specified string as the separator between the filename and the file result returned. Defaults to `:&#8216; </p>
- </dd>
-<dt><code>-f , --files-from </code><i>namefile</i></dt>
-<dd> <p> Read the names of the files to be examined from <i>namefile</i> (one per line) before the argument list. Either <i>namefile</i> or at least one filename argument must be present; to test the standard input, use `-&#8216; as a filename argument. Please note that <i>namefile</i> is unwrapped and the enclosed filenames are processed when this option is encountered and before any further options processing is done. This allows one to process multiple lists of files with different command line arguments on the same <code>file</code> invocation. Thus if you want to set the delimiter, you need to do it before you specify the list of files, like: ``-<code>F </code><i>@ -</i><code>f </code><i>namefile</i> &#8216;&#8216; instead of: ``-<code>f </code><i>namefile -</i><code>F </code><i>file ...</i> &#8216;&#8216; </p>
- </dd>
-<dt><code>-h , --no-dereference</code></dt>
-<dd> <p> This option causes symlinks not to be followed (on systems that support symbolic links). This is the default if the environment variable <code>POSIXLY_CORRECT</code> is not defined. </p>
- </dd>
-<dt><code>-i , --mime</code></dt>
-<dd> <p> Causes the <code>file</code> command to output mime type strings rather than the more traditional human readable ones. Thus it may say `text/plain; charset=us-ascii&#8217; rather than ``ASCII text&#8217;&#8216; </p>
- </dd>
-<dt><code>--mime-type , --mime-encoding</code></dt>
-<dd> <p> Like -<code>i</code> but print only the specified element(s). </p>
- </dd>
-<dt><code>-k , --keep-going</code></dt>
-<dd> <p> Don&#8217;t stop at the first match, keep going. Subsequent matches will be have the string `\012- &#8216; prepended. (If you want a newline, see the -<code>r</code> option.) The magic pattern with the highest strength (see the -<code>l</code> option) comes first. </p>
- </dd>
-<dt><code>-l , --list</code></dt>
-<dd> <p> Shows a list of patterns and their strength sorted descending by <a href="/docs/linux/man/5-magic/">magic</a>(5) strength which is used for the matching (see also the -<code>k</code> option). </p>
- </dd>
-<dt><code>-L , --dereference</code></dt>
-<dd> <p> This option causes symlinks to be followed, as the like-named option in <a href="/docs/linux/man/1-ls/">ls</a>(1) (on systems that support symbolic links). This is the default if the environment variable <code>POSIXLY_CORRECT</code> is defined. </p>
- </dd>
-<dt><code>-m , --magic-file </code><i>magicfiles</i></dt>
-<dd> <p> Specify an alternate list of files and directories containing magic. This can be a single item, or a colon-separated list. If a compiled magic file is found alongside a file or directory, it will be used instead. </p>
- </dd>
-<dt><code>-N , --no-pad</code></dt>
-<dd> <p> Don&#8217;t pad filenames so that they align in the output. </p>
- </dd>
-<dt><code>-n , --no-buffer</code></dt>
-<dd> <p> Force stdout to be flushed after checking each file. This is only useful if checking a list of files. It is intended to be used by programs that want filetype output from a pipe. </p>
- </dd>
-<dt><code>-p , --preserve-date</code></dt>
-<dd> <p> On systems that support utime(3) or <a href="/docs/linux/man/2-utimes/">utimes</a>(2), attempt to preserve the access time of files analyzed, to pretend that <code>file</code> never read them. </p>
- </dd>
-<dt><code>-P , --parameter </code><i>name=value</i></dt>
-<dd> <p> Set various parameter limits. </p>
- </dd>
-<dl>
-<dt><code>Name Ta </code><code>Default Ta </code><code>Explanation</code></dt>
-
-<dt><code>bytes Ta </code>1048576 Ta max number of bytes to read from file </dt>
-
-<dt><code>elf_notes Ta </code>256 Ta max ELF notes processed </dt>
-
-<dt><code>elf_phnum Ta </code>2048 Ta max ELF program sections processed </dt>
-
-<dt><code>elf_shnum Ta </code>32768 Ta max ELF sections processed </dt>
-
-<dt><code>encoding Ta </code>65536 Ta max number of bytes to scan for encoding evaluation </dt>
-
-<dt><code>indir Ta </code>50 Ta recursion limit for indirect magic </dt>
-
-<dt><code>name Ta </code>50 Ta use count limit for name/use magic </dt>
-
-<dt><code>regex Ta </code>8192 Ta length limit for regex searches </dt>
+<h2>PROLOG</h2>
+<p>This manual page is part of the POSIX Programmer's Manual. The Linux implementation of this interface may differ (consult the corresponding Linux manual page for details of Linux behavior), or the interface may not be implemented on Linux.</p> <h2>NAME</h2>
+<p>file – determine file type</p> <h2>SYNOPSIS</h2>
+<pre><code>file [-dh] [-M file] [-m file] file...
+file -i [-h] file...</code></pre><h2>DESCRIPTION</h2>
+<p>The <i>file</i> utility shall perform a series of tests in sequence on each specified <i>file</i> in an attempt to classify it:</p>
+<dl> 
+<dt> 1.</dt> 
+<dd>If <i>file</i> does not exist, cannot be read, or its file status could not be determined, the output shall indicate that the file was processed, but that its type could not be determined.</dd> 
+<dt> 2.</dt> 
+<dd>If the file is not a regular file, its file type shall be identified. The file types directory, FIFO, socket, block special, and character special shall be identified as such. Other implementation-defined file types may also be identified. If <i>file</i> is a symbolic link, by default the link shall be resolved and <i>file</i> shall test the type of file referenced by the symbolic link. (See the <b>-h</b> and <b>-i</b> options below.)</dd> 
+<dt> 3.</dt> 
+<dd>If the length of <i>file</i> is zero, it shall be identified as an empty file.</dd> 
+<dt> 4.</dt> 
+<dd>The <i>file</i> utility shall examine an initial segment of <i>file</i> and shall make a guess at identifying its contents based on position-sensitive tests. (The answer is not guaranteed to be correct; see the <b>-d</b>, <b>-M</b>, and <b>-m</b> options below.)</dd> 
+<dt> 5.</dt> 
+<dd>The <i>file</i> utility shall examine <i>file</i> and make a guess at identifying its contents based on context-sensitive default system tests. (The answer is not guaranteed to be correct.)</dd> 
+<dt> 6.</dt> 
+<dd>The file shall be identified as a data file.</dd>
 </dl>
-<dt><code>-r , --raw</code></dt>
-<dd> <p> Don&#8217;t translate unprintable characters to \ooo. Normally <code>file</code> translates unprintable characters to their octal representation. </p>
- </dd>
-<dt><code>-s , --special-files</code></dt>
-<dd> <p> Normally, <code>file</code> only attempts to read and determine the type of argument files which <a href="/docs/linux/man/2-stat/">stat</a>(2) reports are ordinary files. This prevents problems, because reading special files may have peculiar consequences. Specifying the -<code>s</code> option causes <code>file</code> to also read argument files which are block or character special files. This is useful for determining the filesystem types of the data in raw disk partitions, which are block special files. This option also causes <code>file</code> to disregard the file size as reported by <a href="/docs/linux/man/2-stat/">stat</a>(2) since on some systems it reports a zero size for raw disk partitions. </p>
- </dd>
-<dt><code>-S , --no-sandbox</code></dt>
-<dd> <p> On systems where libseccomp ( <a rel="nofollow" href="https://github.com/seccomp/libseccomp">https://github.com/seccomp/libseccomp</a> is available, the -<code>S</code> option disables sandboxing which is enabled by default. This option is needed for <code>file</code> to execute external decompressing programs, i.e. when the -<code>z</code> option is specified and the built-in decompressors are not available. On systems where sandboxing is not available, this option has no effect. </p>
-<p> <i>Note:</i> This Debian version of file was built without seccomp support, so this option has no effect. </p>
- </dd>
-<dt><code>-v , --version</code></dt>
-<dd> <p> Print the version of the program and exit. </p>
- </dd>
-<dt><code>-z , --uncompress</code></dt>
-<dd> <p> Try to look inside compressed files. </p>
- </dd>
-<dt><code>-Z , --uncompress-noreport</code></dt>
-<dd> <p> Try to look inside compressed files, but report information about the contents only not the compression. </p>
- </dd>
-<dt><code>-0 , --print0</code></dt>
-<dd> <p> Output a null character `\0&#8217; after the end of the filename. Nice to <a href="/docs/linux/man/1-cut/">cut</a>(1) the output. This does not affect the separator, which is still printed. </p>
-<p> If this option is repeated more than once, then <code>file</code> prints just the filename followed by a NUL followed by the description (or ERROR: text) followed by a second NUL for each entry. </p>
- </dd>
-<dt><code>--help</code></dt>
-<dd> <p> Print a help message and exit. </p>
- </dd></dl>
-<h2>ENVIRONMENT</h2>
-<p> The environment variable <code>MAGIC</code> can be used to set the default magic file name. If that variable is set, then <code>file</code> will not attempt to open $HOME/.magic <code>file</code> adds ``.mgc &#8216;&#8216; to the value of this variable as appropriate. The environment variable <code>POSIXLY_CORRECT</code> controls (on systems that support symbolic links), whether <code>file</code> will attempt to follow symlinks or not. If set, then <code>file</code> follows symlink, otherwise it does not. This is also controlled by the -<code>L</code> and -<code>h</code> options.  </p>
-<h2>FILES</h2>
-<dl>
-<dt><code>/usr/share/misc/magic.mgc </code></dt>
-<dd> <p> Default compiled list of magic. </p>
- </dd>
-<dt><code>/usr/share/misc/magic </code></dt>
-<dd> <p> Directory containing default magic files. </p>
- </dd></dl>
-<h2>EXIT STATUS</h2>
-<p> <code>file</code> will exit with <code>0</code> if the operation was successful or <code>&gt;0</code> if an error was encountered. The following errors cause diagnostic messages, but don&#8217;t affect the program exit code (as POSIX requires), unless -<code>E</code> is specified: </p>
-<ul>
-<li> <p> A file cannot be found  </li>
-<li>  There is no permission to read a file  </li>
-<li>  The file type cannot be determined  </li>
-</ul>
- </p>
-<h2>EXAMPLES</h2>
-<blockquote><pre><code>$ file file.c file /dev/{wd0a,hda}
-file.c: C program text
-file: ELF 32-bit LSB executable, Intel 80386, version 1 (SYSV),
-          dynamically linked (uses shared libs), stripped
-/dev/wd0a: block special (0/0)
-/dev/hda: block special (3/0)
-$ file -s /dev/wd0{b,d}
-/dev/wd0b: data
-/dev/wd0d: x86 boot sector
-$ file -s /dev/hda{,1,2,3,4,5,6,7,8,9,10}
-/dev/hda: x86 boot sector
-/dev/hda1: Linux/i386 ext2 filesystem
-/dev/hda2: x86 boot sector
-/dev/hda3: x86 boot sector, extended partition table
-/dev/hda4: Linux/i386 ext2 filesystem
-/dev/hda5: Linux/i386 swap file
-/dev/hda6: Linux/i386 swap file
-/dev/hda7: Linux/i386 swap file
-/dev/hda8: Linux/i386 swap file
-/dev/hda9: empty
-/dev/hda10: empty
-$ file -i file.c file /dev/{wd0a,hda}
-file.c: text/x-c
-file: application/x-executable
-/dev/hda: application/x-not-regular-file
-/dev/wd0a: application/x-not-regular-file
-</code></pre>
-</blockquote>
-<h2>SEE ALSO</h2>
-<p> <a href="/docs/linux/man/1-hexdump/">hexdump</a>(1), <a href="/docs/linux/man/1-od/">od</a>(1), <a href="/docs/linux/man/1-strings/">strings</a>(1), <a href="/docs/linux/man/5-magic/">magic</a>(5)  </p>
-<h2>STANDARDS CONFORMANCE</h2>
-<p> This program is believed to exceed the System V Interface Definition of FILE(CMD), as near as one can determine from the vague language contained therein. Its behavior is mostly compatible with the System V program of the same name. This version knows more magic, however, so it will produce different (albeit more accurate) output in many cases. </p>
-<p> The one significant difference between this version and System V is that this version treats any white space as a delimiter, so that spaces in pattern strings must be escaped. For example, </p>
-<blockquote><pre><code>&gt;10 string language impress (imPRESS data)
-</code></pre>
-</blockquote>
-<p> in an existing magic file would have to be changed to </p>
-<blockquote><pre><code>&gt;10 string language\ impress (imPRESS data)
-</code></pre>
-</blockquote>
-<p> In addition, in this version, if a pattern string contains a backslash, it must be escaped. For example </p>
-<blockquote><pre><code>0 string \begindata Andrew Toolkit document
-</code></pre>
-</blockquote>
-<p> in an existing magic file would have to be changed to </p>
-<blockquote><pre><code>0 string \\begindata Andrew Toolkit document
-</code></pre>
-</blockquote>
-<p> SunOS releases 3.2 and later from Sun Microsystems include a <code>file</code> command derived from the System V one, but with some extensions. This version differs from Sun&#8217;s only in minor ways. It includes the extension of the `&amp;&#8216; operator, used as, for example, </p>
-<blockquote><pre><code>&gt;16 long&amp;0x7fffffff &gt;0 not stripped
-</code></pre>
-</blockquote>
-<h2>SECURITY</h2>
-<p> On systems where libseccomp ( <a rel="nofollow" href="https://github.com/seccomp/libseccomp">https://github.com/seccomp/libseccomp</a> is available, <code>file</code> is enforces limiting system calls to only the ones necessary for the operation of the program. This enforcement does not provide any security benefit when <code>file</code> is asked to decompress input files running external programs with the -<code>z</code> option. To enable execution of external decompressors, one needs to disable sandboxing using the -<code>S</code> option.  </p>
-<h2>MAGIC DIRECTORY</h2>
-<p> The magic file entries have been collected from various sources, mainly USENET, and contributed by various authors. Christos Zoulas (address below) will collect additional or corrected magic file entries. A consolidation of magic file entries will be distributed periodically. </p>
-<p> The order of entries in the magic file is significant. Depending on what system you are using, the order that they are put together may be incorrect.  </p>
-<h2>HISTORY</h2>
-<p> There has been a <code>file</code> command in every <code>UNIX since at least Research Version 4</code> (man page dated November, 1973). The System V version introduced one significant major change: the external list of magic types. This slowed the program down slightly but made it a lot more flexible. </p>
-<p> This program, based on the System V version, was written by Ian Darwin Aq ian [at] darwinsys.com without looking at anybody else&#8217;s source code. </p>
-<p> John Gilmore revised the code extensively, making it better than the first version. Geoff Collyer found several inadequacies and provided some magic file entries. Contributions of the `&amp;&#8216; operator by Rob McMahon, Aq cudcv [at] warwick.ac.uk , 1989. </p>
-<p> Guy Harris, Aq guy [at] netapp.com , made many changes from 1993 to the present. </p>
-<p> Primary development and maintenance from 1990 to the present by Christos Zoulas Aq christos [at] astron.com . </p>
-<p> Altered by Chris Lowth Aq chris [at] lowth.com , 2000: handle the -<code>i</code> option to output mime type strings, using an alternative magic file and internal logic. </p>
-<p> Altered by Eric Fischer Aq enf [at] pobox.com , July, 2000, to identify character codes and attempt to identify the languages of non-ASCII files. </p>
-<p> Altered by Reuben Thomas Aq rrt [at] sc3d.org , 2007-2011, to improve MIME support, merge MIME and non-MIME magic, support directories as well as files of magic, apply many bug fixes, update and fix a lot of magic, improve the build system, improve the documentation, and rewrite the Python bindings in pure Python. </p>
-<p> The list of contributors to the `magic&#8217; directory (magic files) is too long to include here. You know who you are; thank you. Many contributors are listed in the source files.  </p>
-<h2>LEGAL NOTICE</h2>
-<p> Copyright (c) Ian F. Darwin, Toronto, Canada, 1986-1999. Covered by the standard Berkeley Software Distribution copyright; see the file COPYING in the source distribution. </p>
-<p> The files tar.h and is_tar.c were written by John Gilmore from his public-domain <a href="/docs/linux/man/1-tar/">tar</a>(1) program, and are not covered by the above license.  </p>
-<h2>BUGS</h2>
-<p> Please report bugs and send patches to the bug tracker at <a rel="nofollow" href="https://bugs.astron.com/">https://bugs.astron.com/</a> or the mailing list at Aq file [at] astron.com (visit <a rel="nofollow" href="https://mailman.astron.com/mailman/listinfo/file">https://mailman.astron.com/mailman/listinfo/file</a> first to subscribe).  </p>
-<h2>TODO</h2>
-<p> Fix output so that tests for MIME and APPLE flags are not needed all over the place, and actual output is only done in one place. This needs a design. Suggestion: push possible outputs on to a list, then pick the last-pushed (most specific, one hopes) value at the end, or use a default if the list is empty. This should not slow down evaluation. </p>
-<p> The handling of <code>MAGIC_CONTINUE</code> and printing \012- between entries is clumsy and complicated; refactor and centralize. </p>
-<p> Some of the encoding logic is hard-coded in encoding.c and can be moved to the magic files if we had a !:charset annotation. </p>
-<p> Continue to squash all magic bugs. See Debian BTS for a good source. </p>
-<p> Store arbitrarily long strings, for example for %s patterns, so that they can be printed out. Fixes Debian bug #271672. This can be done by allocating strings in a string pool, storing the string pool at the end of the magic file and converting all the string pointers to relative offsets from the string pool. </p>
-<p> Add syntax for relative offsets after current level (Debian bug #466037). </p>
-<p> Make file -ki work, i.e. give multiple MIME types. </p>
-<p> Add a zip library so we can peek inside Office2007 documents to print more details about their contents. </p>
-<p> Add an option to print URLs for the sources of the file descriptions. </p>
-<p> Combine script searches and add a way to map executable names to MIME types (e.g. have a magic value for !:mime which causes the resulting string to be looked up in a table). This would avoid adding the same magic repeatedly for each new hash-bang interpreter. </p>
-<p> When a file descriptor is available, we can skip and adjust the buffer instead of the hacky buffer management we do now. </p>
-<p> Fix ``name&#8217;&#8216; and ``use&#8217;&#8216; to check for consistency at compile time (duplicate ``name&#8217;&#8216; ``use&#8217;&#8216; pointing to undefined ``name&#8217;&#8216; ). Make ``name&#8217;&#8216; / ``use&#8217;&#8216; more efficient by keeping a sorted list of names. Special-case ^ to flip endianness in the parser so that it does not have to be escaped, and document it. </p>
-<p> If the offsets specified internally in the file exceed the buffer size ( <code>HOWMANY</code> variable in file.h), then we don&#8217;t seek to that offset, but we give up. It would be better if buffer managements was done when the file descriptor is available so we can seek around the file. One must be careful though because this has performance and thus security considerations, because one can slow down things by repeateadly seeking. </p>
-<p> There is support now for keeping separate buffers and having offsets from the end of the file, but the internal buffer management still needs an overhaul.  </p>
-<h2>AVAILABILITY</h2>
-<p> You can obtain the original author&#8217;s latest version by anonymous FTP on <a href="ftp://ftp.astron.com">ftp.astron.com</a> in the directory /pub/file/file-X.YZ.tar.gz </p>
+<p>If <i>file</i> does not exist, cannot be read, or its file status could not be determined, the output shall indicate that the file was processed, but that its type could not be determined.</p>
+<p>If <i>file</i> is a symbolic link, by default the link shall be resolved and <i>file</i> shall test the type of file referenced by the symbolic link.</p> <h2>OPTIONS</h2>
+<p>The <i>file</i> utility shall conform to the Base Definitions volume of POSIX.1‐2017, <i>Section 12.2</i>, <i>Utility Syntax Guidelines</i>, except that the order of the <b>-m</b>, <b>-d</b>, and <b>-M</b> options shall be significant.</p>
+<p>The following options shall be supported by the implementation:</p>
+<dl> 
+<dt><b>-d</b></dt> 
+<dd>Apply any position-sensitive default system tests and context-sensitive default system tests to the file. This is the default if no <b>-M</b> or <b>-m</b> option is specified.</dd> 
+<dt><b>-h</b></dt> 
+<dd>When a symbolic link is encountered, identify the file as a symbolic link. If <b>-h</b> is not specified and <i>file</i> is a symbolic link that refers to a nonexistent file, <i>file</i> shall identify the file as a symbolic link, as if <b>-h</b> had been specified.</dd> 
+<dt><b>-i</b></dt> 
+<dd>If a file is a regular file, do not attempt to classify the type of the file further, but identify the file as specified in the STDOUT section.</dd> 
+<dt><b>-M </b><i>file</i></dt> 
+<dd>Specify the name of a file containing position-sensitive tests that shall be applied to a file in order to classify it (see the EXTENDED DESCRIPTION). No position-sensitive default system tests nor context-sensitive default system tests shall be applied unless the <b>-d</b> option is also specified.</dd> 
+<dt><b>-m </b><i>file</i></dt> 
+<dd>Specify the name of a file containing position-sensitive tests that shall be applied to a file in order to classify it (see the EXTENDED DESCRIPTION).</dd>
+</dl>
+<p>If the <b>-m</b> option is specified without specifying the <b>-d</b> option or the <b>-M</b> option, position-sensitive default system tests shall be applied after the position-sensitive tests specified by the <b>-m</b> option. If the <b>-M</b> option is specified with the <b>-d</b> option, the <b>-m</b> option, or both, or the <b>-m</b> option is specified with the <b>-d</b> option, the concatenation of the position-sensitive tests specified by these options shall be applied in the order specified by the appearance of these options. If a <b>-M</b> or <b>-m</b> <i>file</i> option-argument is <b>-</b>, the results are unspecified.</p> <h2>OPERANDS</h2>
+<p>The following operand shall be supported:</p>
+<dl> 
+<dt><i>file</i></dt> 
+<dd>A pathname of a file to be tested.</dd>
+</dl> <h2>STDIN</h2>
+<p>The standard input shall be used if a <i>file</i> operand is <b>'-'</b> and the implementation treats the <b>'-'</b> as meaning standard input. Otherwise, the standard input shall not be used.</p> <h2>INPUT FILES</h2>
+<p>The <i>file</i> can be any file type.</p> <h2>ENVIRONMENT VARIABLES</h2>
+<p>The following environment variables shall affect the execution of <i>file</i>:</p>
+<dl> 
+<dt><i>LANG</i></dt> 
+<dd>Provide a default value for the internationalization variables that are unset or null. (See the Base Definitions volume of POSIX.1‐2017, <i>Section 8.2</i>, <i>Internationalization Variables</i> for the precedence of internationalization variables used to determine the values of locale categories.)</dd> 
+<dt><i>LC_ALL</i></dt> 
+<dd>If set to a non-empty string value, override the values of all the other internationalization variables.</dd> 
+<dt><i>LC_CTYPE</i></dt> 
+<dd>Determine the locale for the interpretation of sequences of bytes of text data as characters (for example, single-byte as opposed to multi-byte characters in arguments and input files).</dd> 
+<dt><i>LC_MESSAGES</i></dt> 
+<dd>Determine the locale that should be used to affect the format and contents of diagnostic messages written to standard error and informative messages written to standard output.</dd> 
+<dt><i>NLSPATH</i></dt> 
+<dd>Determine the location of message catalogs for the processing of <i>LC_MESSAGES</i>.</dd>
+</dl> <h2>ASYNCHRONOUS EVENTS</h2>
+<p>Default.</p> <h2>STDOUT</h2>
+<p>In the POSIX locale, the following format shall be used to identify each operand, <i>file</i> specified:</p>
+ <pre>&quot;%s: %s\n&quot;, &lt;<i>file</i>&gt;, &lt;<i>type</i>&gt;</pre> <p>The values for &lt;<i>type</i>&gt; are unspecified, except that in the POSIX locale, if <i>file</i> is identified as one of the types listed in the following table, &lt;<i>type</i>&gt; shall contain (but is not limited to) the corresponding string, unless the file is identified by a position-sensitive test specified by a <b>-M</b> or <b>-m</b> option. Each &lt;space&gt; shown in the strings shall be exactly one &lt;space&gt;.</p>
+<p> <br/> <b>Table 4-9: File Utility Output Strings</b> <br/>
+</p>
+<table style="border-style: solid;"> <tr style="border-bottom-style: solid;"> <td style="text-align: center; border-right-style: solid;"><b>If </b><i>file</i><b> is:</b></td> <td style="text-align: center; border-right-style: solid;"><b>&lt;</b><i>type</i><b>&gt; shall contain the string:</b></td> <td style="text-align: center;"><b>Notes</b></td> </tr> <tr> <td style="border-right-style: solid;">Nonexistent</td> <td style="border-right-style: solid;">cannot open</td> </tr> <tr> </tr> <tr> <td style="border-right-style: solid;">Block special</td> <td style="border-right-style: solid;">block special</td> <td>1</td> </tr> <tr> <td style="border-right-style: solid;">Character special</td> <td style="border-right-style: solid;">character special</td> <td>1</td> </tr> <tr> <td style="border-right-style: solid;">Directory</td> <td style="border-right-style: solid;">directory</td> <td>1</td> </tr> <tr> <td style="border-right-style: solid;">FIFO</td> <td style="border-right-style: solid;">fifo</td> <td>1</td> </tr> <tr> <td style="border-right-style: solid;">Socket</td> <td style="border-right-style: solid;">socket</td> <td>1</td> </tr> <tr> <td style="border-right-style: solid;">Symbolic link</td> <td style="border-right-style: solid;">symbolic link to</td> <td>1</td> </tr> <tr> <td style="border-right-style: solid;">Regular file</td> <td style="border-right-style: solid;">regular file</td> <td>1,2</td> </tr> <tr> <td style="border-right-style: solid;">Empty regular file</td> <td style="border-right-style: solid;">empty</td> <td>3</td> </tr> <tr> <td style="border-right-style: solid;">Regular file that cannot be read</td> <td style="border-right-style: solid;">cannot open</td> <td>3</td> </tr> <tr> </tr> <tr> <td style="border-right-style: solid;">Executable binary</td> <td style="border-right-style: solid;">executable</td> <td>3,4,6</td> </tr> <tr> <td style="border-right-style: solid;"><i>ar</i> archive library (see <i>ar</i>)</td> <td style="border-right-style: solid;">archive</td> <td>3,4,6</td> </tr> <tr> <td style="border-right-style: solid;">Extended <i>cpio</i> format (see <i>pax</i>)</td> <td style="border-right-style: solid;">cpio archive</td> <td>3,4,6</td> </tr> <tr> <td style="border-right-style: solid;">Extended <i>tar</i> format (see <b>ustar</b> in <i>pax</i>)</td> <td style="border-right-style: solid;">tar archive</td> <td>3,4,6</td> </tr> <tr> </tr> <tr> <td style="border-right-style: solid;">Shell script</td> <td style="border-right-style: solid;">commands text</td> <td>3,5,6</td> </tr> <tr> <td style="border-right-style: solid;">C-language source</td> <td style="border-right-style: solid;">c program text</td> <td>3,5,6</td> </tr> <tr> <td style="border-right-style: solid;">FORTRAN source</td> <td style="border-right-style: solid;">fortran program text</td> <td>3,5,6</td> </tr> <tr> </tr> <tr> <td style="border-right-style: solid;">Regular file whose type cannot be determined</td> <td style="border-right-style: solid;">data</td> <td>3</td> </tr>
+</table>
+<dl> 
+<dt><b>Notes:</b></dt> 
+
+</dl> <dl> 
+<dt> 1.</dt> 
+<dd>This is a file type test.</dd> 
+<dt> 2.</dt> 
+<dd>This test is applied only if the <b>-i</b> option is specified.</dd> 
+<dt> 3.</dt> 
+<dd>This test is applied only if the <b>-i</b> option is not specified.</dd> 
+<dt> 4.</dt> 
+<dd>This is a position-sensitive default system test.</dd> 
+<dt> 5.</dt> 
+<dd>This is a context-sensitive default system test.</dd> 
+<dt> 6.</dt> 
+<dd>Position-sensitive default system tests and context-sensitive default system tests are not applied if the <b>-M</b> option is specified unless the <b>-d</b> option is also specified.</dd>
+</dl> <p>In the POSIX locale, if <i>file</i> is identified as a symbolic link (see the <b>-h</b> option), the following alternative output format shall be used:</p>
+ <pre>&quot;%s: %s %s\n&quot;, &lt;<i>file</i>&gt;, &lt;<i>type</i>&gt;, &lt;<i>contents of link</i>&gt;&quot;</pre> <p>If the file named by the <i>file</i> operand does not exist, cannot be read, or the type of the file named by the <i>file</i> operand cannot be determined, this shall not be considered an error that affects the exit status.</p> <h2>STDERR</h2>
+<p>The standard error shall be used only for diagnostic messages.</p> <h2>OUTPUT FILES</h2>
+<p>None.</p> <h2>EXTENDED DESCRIPTION</h2>
+<p>A file specified as an option-argument to the <b>-m</b> or <b>-M</b> options shall contain one position-sensitive test per line, which shall be applied to the file. If the test succeeds, the message field of the line shall be printed and no further tests shall be applied, with the exception that tests on immediately following lines beginning with a single <b>'&gt;'</b> character shall be applied.</p>
+<p>Each line shall be composed of the following four &lt;tab&gt;-separated fields. (Implementations may allow any combination of one or more white-space characters other than &lt;newline&gt; to act as field separators.)</p>
+<dl> 
+<dt><i>offset</i></dt> 
+<dd>An unsigned number (optionally preceded by a single <b>'&gt;'</b> character) specifying the <i>offset</i>, in bytes, of the value in the file that is to be compared against the <i>value</i> field of the line. If the file is shorter than the specified offset, the test shall fail.</dd>
+</dl> <p>If the <i>offset</i> begins with the character <b>'&gt;'</b>, the test contained in the line shall not be applied to the file unless the test on the last line for which the <i>offset</i> did not begin with a <b>'&gt;'</b> was successful. By default, the <i>offset</i> shall be interpreted as an unsigned decimal number. With a leading 0x or 0X, the <i>offset</i> shall be interpreted as a hexadecimal number; otherwise, with a leading 0, the <i>offset</i> shall be interpreted as an octal number.</p> <dl> 
+<dt><i>type</i></dt> 
+<dd>The type of the value in the file to be tested. The type shall consist of the type specification characters <b>d</b>, <b>s</b>, and <b>u</b>, specifying signed decimal, string, and unsigned decimal, respectively.</dd>
+</dl> <p>The <i>type</i> string shall be interpreted as the bytes from the file starting at the specified <i>offset</i> and including the same number of bytes specified by the <i>value</i> field. If insufficient bytes remain in the file past the <i>offset</i> to match the <i>value</i> field, the test shall fail.</p>
+<p>The type specification characters <b>d</b> and <b>u</b> can be followed by an optional unsigned decimal integer that specifies the number of bytes represented by the type. The type specification characters <b>d</b> and <b>u</b> can be followed by an optional <b>C</b>, <b>S</b>, <b>I</b>, or <b>L</b>, indicating that the value is of type <b>char</b>, <b>short</b>, <b>int</b>, or <b>long</b>, respectively.</p>
+<p>The default number of bytes represented by the type specifiers <b>d</b>, <b>f</b>, and <b>u</b> shall correspond to their respective C-language types as follows. If the system claims conformance to the C-Language Development Utilities option, those specifiers shall correspond to the default sizes used in the <i>c99</i> utility. Otherwise, the default sizes shall be implementation-defined.</p>
+<p>For the type specifier characters <b>d</b> and <b>u</b>, the default number of bytes shall correspond to the size of a basic integer type of the implementation. For these specifier characters, the implementation shall support values of the optional number of bytes to be converted corresponding to the number of bytes in the C-language types <b>char</b>, <b>short</b>, <b>int</b>, or <b>long</b>. These numbers can also be specified by an application as the characters <b>C</b>, <b>S</b>, <b>I</b>, and <b>L</b>, respectively. The byte order used when interpreting numeric values is implementation-defined, but shall correspond to the order in which a constant of the corresponding type is stored in memory on the system.</p>
+<p>All type specifiers, except for <b>s</b>, can be followed by a mask specifier of the form &amp;<i>number</i>. The mask value shall be AND'ed with the value of the input file before the comparison with the <i>value</i> field of the line is made. By default, the mask shall be interpreted as an unsigned decimal number. With a leading 0x or 0X, the mask shall be interpreted as an unsigned hexadecimal number; otherwise, with a leading 0, the mask shall be interpreted as an unsigned octal number.</p>
+<p>The strings <b>byte</b>, <b>short</b>, <b>long</b>, and <b>string</b> shall also be supported as type fields, being interpreted as <b>dC</b>, <b>dS</b>, <b>dL</b>, and <b>s</b>, respectively.</p> <dl> 
+<dt><i>value</i></dt> 
+<dd>The <i>value</i> to be compared with the value from the file.</dd>
+</dl> <p>If the specifier from the type field is <b>s</b> or <b>string</b>, then interpret the value as a string. Otherwise, interpret it as a number. If the value is a string, then the test shall succeed only when a string value exactly matches the bytes from the file.</p>
+<p>If the <i>value</i> is a string, it can contain the following sequences:</p>
+<dl> 
+<dt>\<i>character</i></dt> 
+<dd>The &lt;backslash&gt;-escape sequences as specified in the Base Definitions volume of POSIX.1‐2017, <i>Table 5-1</i>, <i>Escape Sequences and Associated Actions</i> (<b>'\\'</b>, <b>'\a'</b>, <b>'\b'</b>, <b>'\f'</b>, <b>'\n'</b>, <b>'\r'</b>, <b>'\t'</b>, <b>'\v'</b>). In addition, the escape sequence <b>'\ '</b> (the &lt;backslash&gt; character followed by a &lt;space&gt; character) shall be recognized to represent a &lt;space&gt; character. The results of using any other character, other than an octal digit, following the &lt;backslash&gt; are unspecified.</dd> 
+<dt>\<i>octal</i></dt> 
+<dd>Octal sequences that can be used to represent characters with specific coded values. An octal sequence shall consist of a &lt;backslash&gt; followed by the longest sequence of one, two, or three octal-digit characters (01234567).</dd>
+</dl>
+<p>By default, any value that is not a string shall be interpreted as a signed decimal number. Any such value, with a leading 0x or 0X, shall be interpreted as an unsigned hexadecimal number; otherwise, with a leading zero, the value shall be interpreted as an unsigned octal number.</p>
+<p>If the value is not a string, it can be preceded by a character indicating the comparison to be performed. Permissible characters and the comparisons they specify are as follows:</p>
+<dl> 
+<dt>=</dt> 
+<dd>The test shall succeed if the value from the file equals the <i>value</i> field.</dd> 
+<dt>&lt;</dt> 
+<dd>The test shall succeed if the value from the file is less than the <i>value</i> field.</dd> 
+<dt>&gt;</dt> 
+<dd>The test shall succeed if the value from the file is greater than the <i>value</i> field.</dd> 
+<dt>&amp;</dt> 
+<dd>The test shall succeed if all of the set bits in the <i>value</i> field are set in the value from the file.</dd> 
+<dt>^</dt> 
+<dd>The test shall succeed if at least one of the set bits in the <i>value</i> field is not set in the value from the file.</dd> 
+<dt>x</dt> 
+<dd>The test shall succeed if the file is large enough to contain a value of the type specified starting at the offset specified.</dd>
+</dl> <dl> 
+<dt><i>message</i></dt> 
+<dd>The <i>message</i> to be printed if the test succeeds. The <i>message</i> shall be interpreted using the notation for the <i>printf</i> formatting specification; see <i>printf</i>. If the <i>value</i> field was a string, then the value from the file shall be the argument for the <i>printf</i> formatting specification; otherwise, the value from the file shall be the argument.</dd>
+</dl> <h2>EXIT STATUS</h2>
+<p>The following exit values shall be returned:</p>
+<dl> 
+<dt> 0</dt> 
+<dd>Successful completion.</dd> 
+<dt>&gt;0</dt> 
+<dd>An error occurred.</dd>
+</dl> <h2>CONSEQUENCES OF ERRORS</h2>
+<p>Default.</p>
+<p><i>The following sections are informative.</i></p> <h2>APPLICATION USAGE</h2>
+<p>The <i>file</i> utility can only be required to guess at many of the file types because only exhaustive testing can determine some types with certainty. For example, binary data on some implementations might match the initial segment of an executable or a <i>tar</i> archive.</p>
+<p>Note that the table indicates that the output contains the stated string. Systems may add text before or after the string. For executables, as an example, the machine architecture and various facts about how the file was link-edited may be included. Note also that on systems that recognize shell script files starting with <b>&quot;#!&quot;</b> as executable files, these may be identified as executable binary files rather than as shell scripts.</p> <h2>EXAMPLES</h2>
+<p>Determine whether an argument is a binary executable file:</p>
+ <pre>file -- &quot;$1&quot; | grep -q ':.*executable' &amp;&amp;
+    printf &quot;%s is executable.\n$1&quot;</pre> <h2>RATIONALE</h2>
+<p>The <b>-f</b> option was omitted because the same effect can (and should) be obtained using the <i>xargs</i> utility.</p>
+<p>Historical versions of the <i>file</i> utility attempt to identify the following types of files: symbolic link, directory, character special, block special, socket, <i>tar</i> archive, <i>cpio</i> archive, SCCS archive, archive library, empty, <i>compress</i> output, <i>pack</i> output, binary data, C source, FORTRAN source, assembler source, <i>nroff</i>/<i>troff</i>/<i>eqn</i>/<i>tbl</i> source <i>troff</i> output, shell script, C shell script, English text, ASCII text, various executables, APL workspace, compiled terminfo entries, and CURSES screen images. Only those types that are reasonably well specified in POSIX or are directly related to POSIX utilities are listed in the table.</p>
+<p>Historical systems have used a ``magic file'' named <b>/etc/magic</b> to help identify file types. Because it is generally useful for users and scripts to be able to identify special file types, the <b>-m</b> flag and a portable format for user-created magic files has been specified. No requirement is made that an implementation of <i>file</i> use this method of identifying files, only that users be permitted to add their own classifying tests.</p>
+<p>In addition, three options have been added to historical practice. The <b>-d</b> flag has been added to permit users to cause their tests to follow any default system tests. The <b>-i</b> flag has been added to permit users to test portably for regular files in shell scripts. The <b>-M</b> flag has been added to permit users to ignore any default system tests.</p>
+<p>The POSIX.1‐2008 description of default system tests and the interaction between the <b>-d</b>, <b>-M</b>, and <b>-m</b> options did not clearly indicate that there were two types of ``default system tests''. The ``position-sensitive tests'' determine file types by looking for certain string or binary values at specific offsets in the file being examined. These position-sensitive tests were implemented in historical systems using the magic file described above. Some of these tests are now built into the <i>file</i> utility itself on some implementations so the output can provide more detail than can be provided by magic files. For example, a magic file can easily identify a <b>core</b> file on most implementations, but cannot name the program file that dropped the core. A magic file could produce output such as:</p>
+ <pre>/home/dwc/core: ELF 32-bit MSB core file SPARC Version 1</pre> <p>but by building the test into the <i>file</i> utility, you could get output such as:</p>
+ <pre>/home/dwc/core: ELF 32-bit MSB core file SPARC Version 1, from 'testprog'</pre> <p>These extended built-in tests are still to be treated as position-sensitive default system tests even if they are not listed in <b>/etc/magic</b> or any other magic file.</p>
+<p>The context-sensitive default system tests were always built into the <i>file</i> utility. These tests looked for language constructs in text files trying to identify shell scripts, C, FORTRAN, and other computer language source files, and even plain text files. With the addition of the <b>-m</b> and <b>-M</b> options the distinction between position-sensitive and context-sensitive default system tests became important because the order of testing is important. The context-sensitive system default tests should never be applied before any position-sensitive tests even if the <b>-d</b> option is specified before a <b>-m</b> option or <b>-M</b> option due to the high probability that the context-sensitive system default tests will incorrectly identify arbitrary text files as text files before position-sensitive tests specified by the <b>-m</b> or <b>-M</b> option would be applied to give a more accurate identification.</p>
+<p>Leaving the meaning of <b>-M -</b> and <b>-m -</b> unspecified allows an existing prototype of these options to continue to work in a backwards-compatible manner. (In that implementation, <b>-M -</b> was roughly equivalent to <b>-d</b> in POSIX.1‐2008.)</p>
+<p>The historical <b>-c</b> option was omitted as not particularly useful to users or portable shell scripts. In addition, a reasonable implementation of the <i>file</i> utility would report any errors found each time the magic file is read.</p>
+<p>The historical format of the magic file was the same as that specified by the Rationale in the ISO POSIX‐2:1993 standard for the <i>offset</i>, <i>value</i>, and <i>message</i> fields; however, it used less precise type fields than the format specified by the current normative text. The new type field values are a superset of the historical ones.</p>
+<p>The following is an example magic file:</p>
+ <pre>0  short     070707              cpio archive
+0  short     0143561             Byte-swapped cpio archive
+0  string    070707              ASCII cpio archive
+0  long      0177555             Very old archive
+0  short     0177545             Old archive
+0  short     017437              Old packed data
+0  string    \037\036            Packed data
+0  string    \377\037            Compacted data
+0  string    \037\235            Compressed data
+&gt;2 byte&amp;0x80 &gt;0                  Block compressed
+&gt;2 byte&amp;0x1f x                   %d bits
+0  string    \032\001            Compiled Terminfo Entry
+0  short     0433                Curses screen image
+0  short     0434                Curses screen image
+0  string    &lt;ar&gt;                System V Release 1 archive
+0  string    !&lt;arch&gt;\n__.SYMDEF  Archive random library
+0  string    !&lt;arch&gt;             Archive
+0  string    ARF_BEGARF          PHIGS clear text archive
+0  long      0x137A2950          Scalable OpenFont binary
+0  long      0x137A2951          Encrypted scalable OpenFont binary</pre> <p>The use of a basic integer data type is intended to allow the implementation to choose a word size commonly used by applications on that architecture.</p>
+<p>Earlier versions of this standard allowed for implementations with bytes other than eight bits, but this has been modified in this version.</p> <h2>FUTURE DIRECTIONS</h2>
+<p>None.</p> <h2>SEE ALSO</h2>
+<p><i><i>ar</i></i>, <i><i>ls</i></i>, <i><i>pax</i></i>, <i><i>printf</i></i></p>
+<p>The Base Definitions volume of POSIX.1‐2017, <i>Table 5-1</i>, <i>Escape Sequences and Associated Actions</i>, <i>Chapter 8</i>, <i>Environment Variables</i>, <i>Section 12.2</i>, <i>Utility Syntax Guidelines</i></p> <h2>COPYRIGHT</h2>
+<p>Portions of this text are reprinted and reproduced in electronic form from IEEE Std 1003.1-2017, Standard for Information Technology -- Portable Operating System Interface (POSIX), The Open Group Base Specifications Issue 7, 2018 Edition, Copyright (C) 2018 by the Institute of Electrical and Electronics Engineers, Inc and The Open Group. In the event of any discrepancy between this version and the original IEEE and The Open Group Standard, the original IEEE and The Open Group Standard is the referee document. The original Standard can be obtained online at http://www.opengroup.org/unix/online.html .</p>
+<p>Any typographical or formatting errors that appear in this page are most likely to have been introduced during the conversion of the source files to man page format. To report such errors, see https://www.kernel.org/doc/man-pages/reporting_bugs.html .</p>

@@ -8,59 +8,53 @@ url: "/docs/linux/man/1-diff3/"
 description: "diff3 – compare three files line by line"
 ---
 
-<p> diff3 &#8211; compare three files line by line </p>
-<h2>SYNOPSIS</h2>
-<p> <code>diff3</code> [<i>OPTION</i>]&#8230; <i>MYFILE OLDFILE YOURFILE</i></p>
-<h2>DESCRIPTION</h2>
-<p> Compare three files line by line. </p>
-<p> Mandatory arguments to long options are mandatory for short options too.</p>
-<dl>
-<dt><code>-A</code>, <code>--show-all</code></dt>
-<dd> output all changes, bracketing conflicts</dd>
-<dt><code>-e</code>, <code>--ed</code></dt>
-<dd> output ed script incorporating changes from OLDFILE to YOURFILE into MYFILE</dd>
-<dt><code>-E</code>, <code>--show-overlap</code></dt>
-<dd> like <code>-e</code>, but bracket conflicts</dd>
-<dt><code>-3</code>, <code>--easy-only</code></dt>
-<dd> like <code>-e</code>, but incorporate only nonoverlapping changes</dd>
-<dt><code>-x</code>, <code>--overlap-only</code></dt>
-<dd> like <code>-e</code>, but incorporate only overlapping changes</dd>
-<dt><code>-X</code></dt>
-<dd> like <code>-x</code>, but bracket conflicts</dd>
-<dt><code>-i</code></dt>
-<dd> append &#8216;w&#8217; and &#8216;q&#8217; commands to ed scripts</dd>
-<dt><code>-m</code>, <code>--merge</code></dt>
-<dd> output actual merged file, according to <code>-A</code> if no other options are given</dd>
-<dt><code>-a</code>, <code>--text</code></dt>
-<dd> treat all files as text</dd>
-<dt><code>--strip-trailing-cr</code></dt>
-<dd> strip trailing carriage return on input</dd>
-<dt><code>-T</code>, <code>--initial-tab</code></dt>
-<dd> make tabs line up by prepending a tab</dd>
-<dt><code>--diff-program</code>=<i>PROGRAM</i></dt>
-<dd> use PROGRAM to compare files</dd>
-<dt><code>-L</code>, <code>--label</code>=<i>LABEL</i></dt>
-<dd> use LABEL instead of file name (can be repeated up to three times)</dd>
-<dt><code>--help</code></dt>
-<dd> display this help and exit</dd>
-<dt><code>-v</code>, <code>--version</code></dt>
-<dd> output version information and exit</dd></dl>
-<p> The default output format is a somewhat human-readable representation of the changes. </p>
-<p> The <code>-e</code>, <code>-E</code>, <code>-x</code>, <code>-X</code> (and corresponding long) options cause an ed script to be output instead of the default. </p>
-<p> Finally, the <code>-m</code> (<code>--merge</code>) option causes diff3 to do the merge internally and output the actual merged file. For unusual input, this is more robust than using ed. </p>
-<p> If a FILE is &#8216;-&#8216;, read standard input. Exit status is 0 if successful, 1 if conflicts, 2 if trouble.</p>
-<h2>AUTHOR</h2>
-<p> Written by Randy Smith.</p>
-<h2>REPORTING BUGS</h2>
-<p> Report bugs to: bug-diffutils [at] gnu.org<br/>
- GNU diffutils home page: &lt;<a rel="nofollow" href="https://www.gnu.org/software/diffutils/">https://www.gnu.org/software/diffutils/</a>&gt;<br/>
- General help using GNU software: &lt;<a rel="nofollow" href="https://www.gnu.org/gethelp/">https://www.gnu.org/gethelp/</a>&gt;</p>
-<h2>COPYRIGHT</h2>
-<p> Copyright &#169; 2021 Free Software Foundation, Inc. License GPLv3+: GNU GPL version 3 or later &lt;<a rel="nofollow" href="https://gnu.org/licenses/gpl.html">https://gnu.org/licenses/gpl.html</a>&gt;.<br/>
- This is free software: you are free to change and redistribute it. There is NO WARRANTY, to the extent permitted by law.</p>
-<h2>SEE ALSO</h2>
-<p> <a href="/docs/linux/man/1-cmp/">cmp</a>(1), <a href="/docs/linux/man/1-diff/">diff</a>(1), <a href="/docs/linux/man/1-sdiff/">sdiff</a>(1) </p>
-<p> The full documentation for <code>diff3</code> is maintained as a Texinfo manual. If the <code>info</code> and <code>diff3</code> programs are properly installed at your site, the command</p>
-<dl>
-<dd> <code>info diff3</code></dd></dl>
-<p> should give you access to the complete manual. </p>
+<p>diff3 – compare three files line by line</p> <h2>SYNOPSIS</h2>
+<pre><code>diff3 [OPTION]... MYFILE OLDFILE YOURFILE</code></pre><h2>DESCRIPTION</h2>
+<p>Compare three files line by line.</p>
+<p>Mandatory arguments to long options are mandatory for short options too.</p>
+<dl> 
+<dt><b>-A</b>, <b>--show-all</b></dt> 
+<dd>output all changes, bracketing conflicts</dd> 
+<dt><b>-e</b>, <b>--ed</b></dt> 
+<dd>output ed script incorporating changes from OLDFILE to YOURFILE into MYFILE</dd> 
+<dt><b>-E</b>, <b>--show-overlap</b></dt> 
+<dd>like <b>-e</b>, but bracket conflicts</dd> 
+<dt><b>-3</b>, <b>--easy-only</b></dt> 
+<dd>like <b>-e</b>, but incorporate only nonoverlapping changes</dd> 
+<dt><b>-x</b>, <b>--overlap-only</b></dt> 
+<dd>like <b>-e</b>, but incorporate only overlapping changes</dd> 
+<dt><b>-X</b></dt> 
+<dd>like <b>-x</b>, but bracket conflicts</dd> 
+<dt><b>-i</b></dt> 
+<dd>append 'w' and 'q' commands to ed scripts</dd> 
+<dt><b>-m</b>, <b>--merge</b></dt> 
+<dd>output actual merged file, according to <b>-A</b> if no other options are given</dd> 
+<dt><b>-a</b>, <b>--text</b></dt> 
+<dd>treat all files as text</dd> 
+<dt><b>--strip-trailing-cr</b></dt> 
+<dd>strip trailing carriage return on input</dd> 
+<dt><b>-T</b>, <b>--initial-tab</b></dt> 
+<dd>make tabs line up by prepending a tab</dd> 
+<dt><b>--diff-program</b>=<i>PROGRAM</i></dt> 
+<dd>use PROGRAM to compare files</dd> 
+<dt><b>-L</b>, <b>--label</b>=<i>LABEL</i></dt> 
+<dd>use LABEL instead of file name (can be repeated up to three times)</dd> 
+<dt><b>--help</b></dt> 
+<dd>display this help and exit</dd> 
+<dt><b>-v</b>, <b>--version</b></dt> 
+<dd>output version information and exit</dd>
+</dl>
+<p>The default output format is a somewhat human-readable representation of the changes.</p>
+<p>The <b>-e</b>, <b>-E</b>, <b>-x</b>, <b>-X</b> (and corresponding long) options cause an ed script to be output instead of the default.</p>
+<p>Finally, the <b>-m</b> (<b>--merge</b>) option causes diff3 to do the merge internally and output the actual merged file. For unusual input, this is more robust than using ed.</p>
+<p>If a FILE is '-', read standard input. Exit status is 0 if successful, 1 if conflicts, 2 if trouble.</p> <h2>AUTHOR</h2>
+<p>Written by Randy Smith.</p> <h2>REPORTING BUGS</h2>
+<p>Report bugs to: bug-diffutils@gnu.org <br/> GNU diffutils home page: &lt;https://www.gnu.org/software/diffutils/&gt; <br/> General help using GNU software: &lt;https://www.gnu.org/gethelp/&gt;</p> <h2>COPYRIGHT</h2>
+<p>Copyright © 2025 Free Software Foundation, Inc. License GPLv3+: GNU GPL version 3 or later &lt;https://gnu.org/licenses/gpl.html&gt;. <br/> This is free software: you are free to change and redistribute it. There is NO WARRANTY, to the extent permitted by law.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-cmp/">cmp</a></b>(1), <b><a href="/docs/linux/man/1-diff/">diff</a></b>(1), <b><a href="/docs/linux/man/1-sdiff/">sdiff</a></b>(1)</p>
+<p>The full documentation for <b>diff3</b> is maintained as a Texinfo manual. If the <b>info</b> and <b>diff3</b> programs are properly installed at your site, the command</p>
+<dl> 
+ 
+<dd><b>info diff3</b></dd>
+</dl>
+<p>should give you access to the complete manual.</p>

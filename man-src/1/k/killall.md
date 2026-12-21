@@ -8,60 +8,70 @@ url: "/docs/linux/man/1-killall/"
 description: "killall – kill processes by name"
 ---
 
-<p> killall &#8211; kill processes by name </p>
-<h2>SYNOPSIS</h2>
-<p> <code>killall</code> [<code>-Z</code>,<code>&nbsp;--context</code> <i>pattern</i>] [<code>-e</code>,<code>&nbsp;--exact</code>] [<code>-g</code>,<code>&nbsp;--process-group</code>] [<code>-i</code>,<code>&nbsp;--interactive</code>] [<code>-n</code>,<code>&nbsp;--ns</code> <i>PID</i>] [<code>-o</code>,<code>&nbsp;--older-than</code> <i>TIME</i>] [<code>-q</code>,<code>&nbsp;--quiet</code>] [<code>-r</code>,<code>&nbsp;--regexp</code>] [<code>-s</code>,<code>&nbsp;--signal</code> <i>SIGNAL</i>,&nbsp;<code>--</code><i>SIGNAL</i>] [<code>-u</code>,<code>&nbsp;--user</code> <i>user</i>] [<code>-v</code>,<code>&nbsp;--verbose</code>] [<code>-w</code>,<code>&nbsp;--wait</code>] [<code>-y</code>,<code>&nbsp;--younger-than</code> <i>TIME</i>] [<code>-I</code>,<code>&nbsp;--ignore-case</code>] [<code>-V</code>,<code>&nbsp;--version</code>] [<code>&#8212;</code>] <i>name</i> &#8230;<br/>
- <code>killall</code> -l<br/>
- <code>killall</code> <code>-V</code>,<code>&nbsp;--version</code></p>
-<h2>DESCRIPTION</h2>
-<p> <code>killall</code> sends a signal to all processes running any of the specified commands. If no signal name is specified, SIGTERM is sent. </p>
-<p> Signals can be specified either by name (e.g. <code>-HUP</code> or <code>-SIGHUP</code>) or by number (e.g. <code>-1</code>) or by option <code>-s</code>. </p>
-<p> If the command name is not regular expression (option <code>-r</code>) and contains a slash (<code>/</code>), processes executing that particular file will be selected for killing, independent of their name. </p>
-<p> <code>killall</code> returns a zero return code if at least one process has been killed for each listed command, or no commands were listed and at least one process matched the <code>-u</code> and <code>-Z</code> search criteria. <code>killall</code> returns non-zero otherwise. </p>
-<p> A <code>killall</code> process never kills itself (but may kill other <code>killall</code> processes).</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-e</code>, <code>--exact</code></dt>
-<dd> Require an exact match for very long names. If a command name is longer than 15 characters, the full name may be unavailable (i.e. it is swapped out). In this case, <code>killall</code> will kill everything that matches within the first 15 characters. With <code>-e</code>, such entries are skipped. <code>killall</code> prints a message for each skipped entry if <code>-v</code> is specified in addition to <code>-e</code>.</dd>
-<dt><code>-I</code>, <code>--ignore-case</code></dt>
-<dd> Do case insensitive process name match.</dd>
-<dt><code>-g</code>, <code>--process-group</code></dt>
-<dd> Kill the process group to which the process belongs. The kill signal is only sent once per group, even if multiple processes belonging to the same process group were found.</dd>
-<dt><code>-i</code>, <code>--interactive</code></dt>
-<dd> Interactively ask for confirmation before killing.</dd>
-<dt><code>-l</code>, <code>--list</code></dt>
-<dd> List all known signal names.</dd>
-<dt><code>-n</code>, <code>--ns</code></dt>
-<dd> Match against the PID namespace of the given PID. The default is to match against all namespaces.</dd>
-<dt><code>-o</code>, <code>--older-than</code></dt>
-<dd> Match only processes that are older (started before) the time specified. The time is specified as a float then a unit. The units are s,m,h,d,w,M,y for seconds, minutes, hours, days, weeks, months and years respectively.</dd>
-<dt><code>-q</code>, <code>--quiet</code></dt>
-<dd> Do not complain if no processes were killed.</dd>
-<dt><code>-r</code>, <code>--regexp</code></dt>
-<dd> Interpret process name pattern as a POSIX extended regular expression, per <code><a href="/docs/linux/man/3-regex/">regex</a></code>(3).</dd>
-<dt><code>-s</code>, <code>--signal</code>, <code>--</code><i>SIGNAL</i></dt>
-<dd> Send this signal instead of SIGTERM.</dd>
-<dt><code>-u</code>, <code>--user</code></dt>
-<dd> Kill only processes the specified user owns. Command names are optional.</dd>
-<dt><code>-v</code>, <code>--verbose</code></dt>
-<dd> Report if the signal was successfully sent.</dd>
-<dt><code>-V</code>, <code>--version</code></dt>
-<dd> Display version information.</dd>
-<dt><code>-w</code>, <code>--wait</code></dt>
-<dd> Wait for all killed processes to die. <code>killall</code> checks once per second if any of the killed processes still exist and only returns if none are left. Note that <code>killall</code> may wait forever if the signal was ignored, had no effect, or if the process stays in zombie state.</dd>
-<dt><code>-y</code>, <code>--younger-than</code></dt>
-<dd> Match only processes that are younger (started after) the time specified. The time is specified as a float then a unit. The units are s,m,h,d,w,M,y for seconds, minutes, hours, days, weeks, Months and years respectively.</dd>
-<dt><code>-Z</code>, <code>--context</code></dt>
-<dd> Specify security context: kill only processes having security context that match with given extended regular expression pattern. Must precede other arguments on the command line. Command names are optional.</dd></dl>
-<h2>FILES</h2>
-<dl>
-<dt>/proc</dt>
-<dd> location of the proc file system</dd></dl>
-<h2>KNOWN BUGS</h2>
-<p> Killing by file only works for executables that are kept open during execution, i.e. impure executables can&#8217;t be killed this way. </p>
-<p> Be warned that typing <code>killall</code> <i>name</i> may not have the desired effect on non-Linux systems, especially when done by a privileged user. </p>
-<p> <code>killall -w</code> doesn&#8217;t detect if a process disappears and is replaced by a new process with the same PID between scans. </p>
-<p> If processes change their name, <code>killall</code> may not be able to match them correctly. </p>
-<p> <code>killall</code> has a limit of names that can be specified on the command line. This figure is the size of an unsigned long integer multiplied by 8. For most 32 bit systems the limit is 32 and similarly for a 64 bit system the limit is usually 64.</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-kill/">kill</a></code>(1), <code><a href="/docs/linux/man/1-fuser/">fuser</a></code>(1), <code><a href="/docs/linux/man/1-pgrep/">pgrep</a></code>(1), <code><a href="/docs/linux/man/1-pidof/">pidof</a></code>(1), <code><a href="/docs/linux/man/1-pkill/">pkill</a></code>(1), <code><a href="/docs/linux/man/1-ps/">ps</a></code>(1), <code><a href="/docs/linux/man/2-kill/">kill</a></code>(2), <code><a href="/docs/linux/man/3-regex/">regex</a></code>(3). </p>
+<p>killall – kill processes by name</p> <h2>SYNOPSIS</h2>
+<pre><code>killall [-Z, --context pattern]
+    [-e, --exact]
+    [-g, --process-group]
+    [-i, --interactive] [-n, --ns
+    PID] [-o, --older-than TIME]
+    [-q, --quiet] [-r, --regexp]
+    [-s, --signal
+    SIGNAL, -SIGNAL]
+    [-u, --user user]
+    [-v, --verbose] [-w, --wait]
+    [-y, --younger-than TIME]
+    [-I, --ignore-case]
+    [-V, --version] [--] name ...
+  
+  killall -l, --list
+  
+  killall -V, --version</code></pre><h2>DESCRIPTION</h2>
+<p><b>killall</b> sends a signal to all processes running any of the specified commands. If no signal name is specified, SIGTERM is sent.</p>
+<p>Signals can be specified either by name (e.g. <b>-HUP</b> or <b>-SIGHUP</b>) or by number (e.g. <b>-1</b>) or by option <b>-s</b>.</p>
+<p>If the command name is not regular expression (option <b>-r</b>) and contains a slash (<b>/</b>), processes executing that particular file will be selected for killing, independent of their name.</p>
+<p><b>killall</b> returns a zero return code if at least one process has been killed for each listed command, or no commands were listed and at least one process matched the <b>-u</b> and <b>-Z</b> search criteria. <b>killall</b> returns non-zero otherwise.</p>
+<p>A <b>killall</b> process never kills itself (but may kill other <b>killall</b> processes).</p> <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-e</b>, <b>--exact</b></dt> 
+<dd>Require an exact match for very long names. If a command name is longer than 15 characters, the full name may be unavailable (i.e. it is swapped out). In this case, <b>killall</b> will kill everything that matches within the first 15 characters. With <b>-e</b>, such entries are skipped. <b>killall</b> prints a message for each skipped entry if <b>-v</b> is specified in addition to <b>-e</b>.</dd> 
+<dt><b>-I</b>, <b>--ignore-case</b></dt> 
+<dd>Do case insensitive process name match.</dd> 
+<dt><b>-g</b>, <b>--process-group</b></dt> 
+<dd>Kill the process group to which the process belongs. The kill signal is only sent once per group, even if multiple processes belonging to the same process group were found.</dd> 
+<dt><b>-i</b>, <b>--interactive</b></dt> 
+<dd>Interactively ask for confirmation before killing.</dd> 
+<dt><b>-l</b>, <b>--list</b></dt> 
+<dd>List all known signal names.</dd> 
+<dt><b>-n</b>, <b>--ns</b></dt> 
+<dd>Match against the PID namespace of the given PID. The default is to match against all namespaces.</dd> 
+<dt><b>-o</b>, <b>--older-than</b></dt> 
+<dd>Match only processes that are older (started before) the time specified. The time is specified as a float then a unit. The units are s,m,h,d,w,M,y for seconds, minutes, hours, days, weeks, months and years respectively.</dd> 
+<dt><b>-q</b>, <b>--quiet</b></dt> 
+<dd>Do not complain if no processes were killed.</dd> 
+<dt><b>-r</b>, <b>--regexp</b></dt> 
+<dd>Interpret process name pattern as a POSIX extended regular expression, per <b><a href="/docs/linux/man/3-regex/">regex</a></b>(3).</dd> 
+<dt><b>-s</b>, <b>--signal</b>, <b>-</b><i>SIGNAL</i><b></b></dt> 
+<dd>Send this signal instead of SIGTERM.</dd> 
+<dt><b>-u</b>, <b>--user</b></dt> 
+<dd>Kill only processes the specified user owns. Command names are optional.</dd> 
+<dt><b>-v</b>, <b>--verbose</b></dt> 
+<dd>Report if the signal was successfully sent.</dd> 
+<dt><b>-V</b>, <b>--version</b></dt> 
+<dd>Display version information.</dd> 
+<dt><b>-w</b>, <b>--wait</b></dt> 
+<dd>Wait for all killed processes to die. <b>killall</b> checks once per second if any of the killed processes still exist and only returns if none are left. Note that <b>killall</b> may wait forever if the signal was ignored, had no effect, or if the process stays in zombie state.</dd> 
+<dt><b>-y</b>, <b>--younger-than</b></dt> 
+<dd>Match only processes that are younger (started after) the time specified. The time is specified as a float then a unit. The units are s,m,h,d,w,M,y for seconds, minutes, hours, days, weeks, Months and years respectively.</dd> 
+<dt><b>-Z</b>, <b>--context</b></dt> 
+<dd>Specify security context: kill only processes having security context that match with given extended regular expression pattern. Must precede other arguments on the command line. Command names are optional.</dd>
+</dl> <h2>FILES</h2>
+<dl> 
+<dt>/proc</dt> 
+<dd>location of the proc file system</dd>
+</dl> <h2>KNOWN BUGS</h2>
+<p>Killing by file only works for executables that are kept open during execution, i.e. impure executables can't be killed this way.</p>
+<p>Be warned that typing <b>killall</b> <i>name</i> may not have the desired effect on non-Linux systems, especially when done by a privileged user.</p>
+<p><b>killall -w</b> doesn't detect if a process disappears and is replaced by a new process with the same PID between scans.</p>
+<p>If processes change their name, <b>killall</b> may not be able to match them correctly.</p>
+<p><b>killall</b> has a limit of names that can be specified on the command line. This figure is the size of an unsigned long integer multiplied by 8. For most 32 bit systems the limit is 32 and similarly for a 64 bit system the limit is usually 64.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-kill/">kill</a></b>(1), <b><a href="/docs/linux/man/1-fuser/">fuser</a></b>(1), <b><a href="/docs/linux/man/1-pgrep/">pgrep</a></b>(1), <b><a href="/docs/linux/man/1-pidof/">pidof</a></b>(1), <b><a href="/docs/linux/man/1-pkill/">pkill</a></b>(1), <b><a href="/docs/linux/man/1-ps/">ps</a></b>(1), <b><a href="/docs/linux/man/2-kill/">kill</a></b>(2), <b><a href="/docs/linux/man/3-regex/">regex</a></b>(3).</p>

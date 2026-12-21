@@ -8,29 +8,18 @@ url: "/docs/linux/man/1-expiry/"
 description: "expiry – check and enforce password expiration policy"
 ---
 
-<p> expiry &#8211; check and enforce password expiration policy </p>
-<h2>SYNOPSIS</h2>
-<dl>
-<dt> <code>expiry</code> <i>option</i></dt></dl>
-<h2>DESCRIPTION</h2>
-<dd>The <code>expiry</code> command checks (<code>-c</code>) the current password expiration and forces (<code>-f</code>) changes when required. It is callable as a normal user command.</dd>
-<h2>OPTIONS</h2>
-<p> The options which apply to the <code>expiry</code> command are: </p>
-<p> <code>-c</code>, <code>--check</code></p>
-<dl>
-<dd> Check the password expiration of the current user.</dd></dl>
-<p> <code>-f</code>, <code>--force</code></p>
-<dl>
-<dd> Force a password change if the current user has an expired password.</dd></dl>
-<p> <code>-h</code>, <code>--help</code></p>
-<dl>
-<dd> Display help message and exit.</dd></dl>
-<h2>FILES</h2>
-<p> /etc/passwd</p>
-<dl>
-<dd> User account information.</dd></dl>
-<p> /etc/shadow</p>
-<dl>
-<dd> Secure user account information.</dd></dl>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/5-passwd/">passwd</a></code>(5), <code><a href="/docs/linux/man/5-shadow/">shadow</a></code>(5). </p>
+<p>expiry – check and enforce password expiration policy</p> <h2>SYNOPSIS</h2>
+<pre><code>expiry option</code></pre><h2>DESCRIPTION</h2>
+<p>The <b>expiry</b> command checks (<b>-c</b>) the current password expiration and forces (<b>-f</b>) changes when required. It is callable as a normal user command.</p> <h2>OPTIONS</h2>
+<p>The options which apply to the <b>expiry</b> command are:</p>
+<p><b>-c</b>, <b>--check</b></p>
+<p>Check the password expiration of the current user.</p>
+<p><b>-f</b>, <b>--force</b></p>
+<p>Force a password change if the current user has an expired password.</p>
+<p><b>-h</b>, <b>--help</b></p>
+<p>Display help message and exit.</p> <h2>FILES</h2>
+<p>/etc/passwd</p>
+<p>User account information.</p>
+<p>/etc/shadow</p>
+<p>Secure user account information.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/5-passwd/">passwd</a></b>(5), <b><a href="/docs/linux/man/5-shadow/">shadow</a></b>(5).</p>

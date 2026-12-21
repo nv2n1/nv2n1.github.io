@@ -335,15 +335,15 @@ x[i, j, k] = &quot;hello, world\n&quot;</p>
 <p>The following special filenames may be used with the <b>|&amp;</b> coprocess operator for creating TCP/IP network connections:</p>
 <dl> 
 <dt><b>/inet/tcp/</b><i>lport</i><b>/</b><i>rhost</i><b>/</b><i>rport</i></dt> 
-<dd></dd> 
+ 
 <dt><b>/inet4/tcp/</b><i>lport</i><b>/</b><i>rhost</i><b>/</b><i>rport</i></dt> 
-<dd></dd> 
+ 
 <dt><b>/inet6/tcp/</b><i>lport</i><b>/</b><i>rhost</i><b>/</b><i>rport</i></dt> 
 <dd>Files for a TCP/IP connection on local port <i>lport</i> to remote host <i>rhost</i> on remote port <i>rport</i>. Use a port of <b>0</b> to have the system pick a port. Use <b>/inet4</b> to force an IPv4 connection, and <b>/inet6</b> to force an IPv6 connection. Plain <b>/inet</b> uses the system default (most likely IPv4). Usable only with the <b>|&amp;</b> two-way I/O operator.</dd> 
 <dt><b>/inet/udp/</b><i>lport</i><b>/</b><i>rhost</i><b>/</b><i>rport</i></dt> 
-<dd></dd> 
+ 
 <dt><b>/inet4/udp/</b><i>lport</i><b>/</b><i>rhost</i><b>/</b><i>rport</i></dt> 
-<dd></dd> 
+ 
 <dt><b>/inet6/udp/</b><i>lport</i><b>/</b><i>rhost</i><b>/</b><i>rport</i></dt> 
 <dd>Similar, but use UDP/IP instead of TCP/IP.</dd>
 </dl> <h3>Numeric Functions</h3>
@@ -495,12 +495,12 @@ x[i, j, k] = &quot;hello, world\n&quot;</p>
 <p>Paul Rubin and Jay Fenlason, of the Free Software Foundation, wrote <i>gawk</i>, to be compatible with the original version of <i>awk</i> distributed in Seventh Edition UNIX. John Woods contributed a number of bug fixes. David Trueman, with contributions from Arnold Robbins, made <i>gawk</i> compatible with the new version of UNIX <i>awk</i>. Arnold Robbins is the current maintainer.</p>
 <p>See <i>GAWK: Effective AWK Programming</i> for a full list of the contributors to <i>gawk</i> and its documentation.</p>
 <p>See the <b>README</b> file in the <i>gawk</i> distribution for up-to-date information about maintainers and which ports are currently supported.</p> <h2>BUG REPORTS AND QUESTIONS</h2>
-<p>If you find a bug in <i>gawk</i>, please use the <i>gawkbug</i>(1) program to report it.</p>
+<p>If you find a bug in <i>gawk</i>, please use the <i><a href="/docs/linux/man/1-gawkbug/">gawkbug</a></i>(1) program to report it.</p>
 <p>Full instructions for reporting a bug are provided in <i>https://www.gnu.org/software/gawk/manual/html_node/Bugs.html</i>. <i>Please</i> carefully read and follow the instructions given there. This will make bug reporting and resolution much easier for everyone involved. Really.</p>
 <p>On the other hand, if you have a question as to how to accomplish a particular task using <i>awk</i> or <i>gawk</i>, send an email to <b>help-gawk@gnu.org</b> with your request for help.</p> <h2>BUGS</h2>
 <p>The <b>-F</b> option is not necessary given the command line variable assignment feature; it remains only for backwards compatibility.</p>
 <p>This manual page is too long; <i>gawk</i> has too many features.</p> <h2>SEE ALSO</h2>
-<p><i><a href="/docs/linux/man/1-egrep/">egrep</a></i>(1), <i><a href="/docs/linux/man/1-sed/">sed</a></i>(1), <i>gawkbug</i>(1), <i><a href="/docs/linux/man/3-printf/">printf</a></i>(3), and <i><a href="/docs/linux/man/3-strftime/">strftime</a></i>(3).</p>
+<p><i><a href="/docs/linux/man/1-egrep/">egrep</a></i>(1), <i><a href="/docs/linux/man/1-sed/">sed</a></i>(1), <i><a href="/docs/linux/man/1-gawkbug/">gawkbug</a></i>(1), <i><a href="/docs/linux/man/3-printf/">printf</a></i>(3), and <i><a href="/docs/linux/man/3-strftime/">strftime</a></i>(3).</p>
 <p><i>The AWK Programming Language</i>, second edition, Alfred V. Aho, Brian W. Kernighan, Peter J. Weinberger, Addison-Wesley, 2023. ISBN 9-780138-269722.</p>
 <p><i>GAWK: Effective AWK Programming</i>, Edition 5.3, shipped with the <i>gawk</i> source. The current version of this document is available online at <i>https://www.gnu.org/software/gawk/manual</i>.</p>
 <p>The GNU <b>gettext</b> documentation, available online at <i>https://www.gnu.org/software/gettext</i>.</p> <h2>EXAMPLES</h2>

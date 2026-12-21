@@ -101,9 +101,6 @@ description: "grep, egrep, fgrep, rgrep – print lines that match patterns"
 <dd>Process a binary file as if it were text; this is equivalent to the <b>--binary-files=text</b> option.</dd> 
 <dt><b>--binary-files=</b><i>TYPE</i></dt> 
 <dd>If a file's data or metadata indicate that the file contains binary data, assume that the file is of type <i>TYPE</i>. Non-text bytes indicate binary data; these are either output bytes that are improperly encoded for the current locale, or null input bytes when the <b>-z</b> option is not given.</dd>
-</dl>
-<dl> 
- 
 <dd>By default, <i>TYPE</i> is <b>binary</b>, and <b>grep</b> suppresses output after null input binary data is discovered, and suppresses output lines that contain improperly encoded data. When some output is suppressed, <b>grep</b> follows any output with a message to standard error saying that a binary file matches.</dd> 
  
 <dd>If <i>TYPE</i> is <b>without-match</b>, when <b>grep</b> discovers null input binary data it assumes that the rest of the file does not match; this is equivalent to the <b>-I</b> option.</dd> 
@@ -112,8 +109,7 @@ description: "grep, egrep, fgrep, rgrep – print lines that match patterns"
  
 <dd>When <i>type</i> is <b>binary</b>, <b>grep</b> may treat non-text bytes as line terminators even without the <b>-z</b> option. This means choosing <b>binary</b> versus <b>text</b> can affect whether a pattern matches a file. For example, when <i>type</i> is <b>binary</b> the pattern <b>q$ might</b> match <b>q</b> immediately followed by a null byte, even though this is not matched when <i>type</i> is <b>text</b>. Conversely, when <i>type</i> is <b>binary</b> the pattern <b>.</b> (period) might not match a null byte.</dd> 
  
-<dd><i>Warning:</i> The <b>-a</b> option might output binary garbage, which can have nasty side effects if the output is a terminal and if the terminal driver interprets some of it as commands. On the other hand, when reading files whose text encodings are unknown, it can be helpful to use <b>-a</b> or to set <b>LC_ALL='C'</b> in the environment, in order to find more matches even if the matches are unsafe for direct display.</dd>
-</dl>
+<dd><i>Warning:</i> The <b>-a</b> option might output binary garbage, which can have nasty side effects if the output is a terminal and if the terminal driver interprets some of it as commands. On the other hand, when reading files whose text encodings are unknown, it can be helpful to use <b>-a</b> or to set <b>LC_ALL='C'</b> in the environment, in order to find more matches even if the matches are unsafe for direct display.</dd></dl>
 <dl> 
 <dt><b>-D</b><i> ACTION</i><b>, --devices=</b><i>ACTION</i></dt> 
 <dd>If an input file is a device, FIFO or socket, use <i>ACTION</i> to process it. By default, <i>ACTION</i> is <b>read</b>, which means that devices are read just as if they were ordinary files. If <i>ACTION</i> is <b>skip</b>, devices are silently skipped.</dd> 

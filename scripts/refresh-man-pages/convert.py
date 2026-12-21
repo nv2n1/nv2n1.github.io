@@ -384,10 +384,28 @@ def render(sec, name, known, mode="update"):
     # drop the Ubuntu packaging version line, keep the license text
     body = re.sub(r"Packaged by Ubuntu \([^)]{0,60}\)\s*(<br\s*/?>\s*)?", "", body)
     body = re.sub(r"<dt>\s*</dt>", "", body)  # empty dt: dd attaches to prior dt
+    body = re.sub(r"<dd>\s*</dd>", "", body)  # empty dd: renders as a stray gap
     # trailing line break before a block closer is redundant
     body = re.sub(r"[ \t]*<br\s*/?>[ \t]*(</(?:dd|dt|p|li)>)", r"\1", body)
     # POSIX pages open definition items with a stray <br/>
     body = re.sub(r"(<dd>)\s*<br\s*/?>\s*", r"\1", body)
+    # drop empty sections (heading directly followed by another heading, or
+    # at the very end), e.g. man-pages 6.x pages with an empty NOTES section
+    body = re.sub(r"<h2>[^<]{1,60}</h2>(?=\s*<h2>)", "", body)
+    body = re.sub(r"<h2>[^<]{1,60}</h2>\s*$", "", body)
+    # <dl> blocks without any <dt> (their empty <dt> was removed above) are
+    # continuations of the preceding list: merge their <dd> items into it
+    dtless = re.compile(r"</dl>\s*<dl>((?:(?!</?dl)(?!<dt).)*)</dl>", re.S)
+
+    def merge_dtless(m):
+        inner = m.group(1).strip()
+        return (inner + "</dl>") if inner else "</dl>"
+
+    while True:
+        merged = dtless.sub(merge_dtless, body)
+        if merged == body:
+            break
+        body = merged
     body = re.sub(r"\n{3,}", "\n\n", body).strip()
     # en dash in the leading NAME line, like the existing pages; drop a
     # dangling list comma before the dash (upstream typos)

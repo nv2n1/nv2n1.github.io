@@ -8,43 +8,56 @@ url: "/docs/linux/man/1-gcov-dump/"
 description: "gcov-dump – offline gcda and gcno profile dump tool"
 ---
 
-<p> gcov-dump &#8211; offline gcda and gcno profile dump tool </p>
-<h2>SYNOPSIS</h2>
-<p> gcov-dump [<code>-v</code>|<code>--version</code>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-h</code>|<code>--help</code>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-l</code>|<code>--long</code>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-p</code>|<code>--positions</code>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-r</code>|<code>--raw</code>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>gcovfiles</i></p>
-<h2>DESCRIPTION</h2>
-<p> <code>gcov-dump</code> is a tool you can use in conjunction with GCC to dump content of gcda and gcno profile files offline.</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-h</code></dt>
-<dt><code>--help</code></dt>
-<dd> Display help about using <code>gcov-dump</code> (on the standard output), and exit without doing any further processing.</dd>
-<dt><code>-l</code></dt>
-<dt><code>--long</code></dt>
-<dd> Dump content of records.</dd>
-<dt><code>-p</code></dt>
-<dt><code>--positions</code></dt>
-<dd> Dump positions of records.</dd>
-<dt><code>-r</code></dt>
-<dt><code>--raw</code></dt>
-<dd> Print content records in raw format.</dd>
-<dt><code>-v</code></dt>
-<dt><code>--version</code></dt>
-<dd> Display the <code>gcov-dump</code> version number (on the standard output), and exit without doing any further processing.</dd></dl>
-<h2>COPYRIGHT</h2>
-<p> Copyright (c) 2017-2021 Free Software Foundation, Inc. </p>
-<p> Permission is granted to copy, distribute and/or modify this document under the terms of the GNU Free Documentation License, Version 1.3 or any later version published by the Free Software Foundation; with the Invariant Sections being &#8220;GNU General Public License&#8221; and &#8220;Funding Free Software&#8221;, the Front-Cover texts being (a) (see below), and with the Back-Cover Texts being (b) (see below). A copy of the license is included in the <i>gfdl</i>(7) man page. </p>
-<p> (a) The FSF&#8216;s Front-Cover Text is: </p>
-<pre>
-     A GNU Manual
+<p>gcov-dump – offline gcda and gcno profile dump tool</p> <h2>SYNOPSIS</h2>
+<pre><code>gcov-dump [-v|--version]
+  
+   [-h|--help]
+  
+   [-l|--long]
+  
+   [-p|--positions]
+  
+   [-r|--raw]
+  
+   [-s|--stable]
+  
+   gcovfiles</code></pre><h2>DESCRIPTION</h2>
+<p><b>gcov-dump</b> is a tool you can use in conjunction with GCC to dump content of gcda and gcno profile files offline.</p> <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-h</b></dt> 
+ 
+<dt><b>--help</b></dt> 
+<dd>Display help about using <b>gcov-dump</b> (on the standard output), and exit without doing any further processing.</dd> 
+<dt><b>-l</b></dt> 
+ 
+<dt><b>--long</b></dt> 
+<dd>Dump content of records.</dd> 
+<dt><b>-p</b></dt> 
+ 
+<dt><b>--positions</b></dt> 
+<dd>Dump positions of records.</dd> 
+<dt><b>-r</b></dt> 
+ 
+<dt><b>--raw</b></dt> 
+<dd>Print content records in raw format.</dd> 
+<dt><b>-s</b></dt> 
+ 
+<dt><b>--stable</b></dt> 
+<dd>Print content in stable format usable for comparison.</dd> 
+<dt><b>-v</b></dt> 
+ 
+<dt><b>--version</b></dt> 
+<dd>Display the <b>gcov-dump</b> version number (on the standard output), and exit without doing any further processing.</dd>
+</dl> <h2>COPYRIGHT</h2>
+<p>Copyright (c) 2017-2025 Free Software Foundation, Inc.</p>
+<p>Permission is granted to copy, distribute and/or modify this document under the terms of the GNU Free Documentation License, Version 1.3 or any later version published by the Free Software Foundation; with the Invariant Sections being &quot;GNU General Public License&quot; and &quot;Funding Free Software&quot;, the Front-Cover texts being (a) (see below), and with the Back-Cover Texts being (b) (see below). A copy of the license is included in the <b>gfdl</b>(7) man page.</p>
+<p>(a) The FSF's Front-Cover Text is:</p>
+
+<pre>     A GNU Manual
 </pre>
-<p> (b) The FSF&#8216;s Back-Cover Text is: </p>
-<pre>
-     You have freedom to copy and modify this GNU Manual, like GNU
+<p>(b) The FSF's Back-Cover Text is:</p>
+
+<pre>     You have freedom to copy and modify this GNU Manual, like GNU
      software.  Copies published by the Free Software Foundation raise
      funds for GNU development.
 </pre>

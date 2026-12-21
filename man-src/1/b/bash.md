@@ -46,7 +46,7 @@ description: "bash – GNU Bourne-Again SHell"
 <dt><b>--help</b></dt> 
 <dd>Display a usage message on standard output and exit successfully.</dd> 
 <dt><b>--init-file</b> <i>file</i></dt> 
-<dd></dd> 
+ 
 <dt><b>--rcfile</b> <i>file</i></dt> 
 <dd>Execute commands from <i>file</i> instead of the system wide initialization file <i>/etc/bash.bashrc</i> and the standard personal initialization file <i>~/.bashrc</i> if the shell is interactive (see <small><b>INVOCATION</b></small> below).</dd> 
 <dt><b>--login</b></dt> 
@@ -119,21 +119,13 @@ description: "bash – GNU Bourne-Again SHell"
 <dd><i>list</i> is executed in a subshell (see <small><b>COMMAND EXECUTION ENVIRONMENT</b></small> below for a description of a subshell environment). Variable assignments and builtin commands that affect the shell's environment do not remain in effect after the command completes. The return status is the exit status of <i>list</i>.</dd> 
 <dt>{ <i>list</i>; }</dt> 
 <dd><i>list</i> is executed in the current shell environment. <i>list</i> must be terminated with a newline or semicolon. This is known as a <i>group command</i>. The return status is the exit status of <i>list</i>.</dd>
-</dl>
-<dl> 
- 
-<dd>Note that unlike the metacharacters <b>(</b> and <b>)</b>, <b>{</b> and <b>}</b> are <i>reserved words</i> and must occur where a reserved word is permitted to be recognized. Since they do not cause a word break, they must be separated from <i>list</i> by whitespace or another shell metacharacter.</dd>
-</dl>
+<dd>Note that unlike the metacharacters <b>(</b> and <b>)</b>, <b>{</b> and <b>}</b> are <i>reserved words</i> and must occur where a reserved word is permitted to be recognized. Since they do not cause a word break, they must be separated from <i>list</i> by whitespace or another shell metacharacter.</dd></dl>
 <dl> 
 <dt>((<i>expression</i>))</dt> 
 <dd>The arithmetic <i>expression</i> is evaluated according to the rules described below under <b>ARITHMETIC EVALUATION</b>. If the value of the expression is non-zero, the return status is 0; otherwise the return status is 1. The <i>expression</i> undergoes the same expansions as if it were within double quotes, but unescaped double quote characters in <i>expression</i> are not treated specially and are removed. Since this can potentially result in empty strings, this command treats those as expressions that evaluate to 0.</dd> 
 <dt><b>[[</b> <i>expression</i> <b>]]</b></dt> 
 <dd>Evaluate the conditional expression <i>expression</i> and return a status of zero (true) or non-zero (false). Expressions are composed of the primaries described below under <b>CONDITIONAL EXPRESSIONS</b>. The words between the <b>[[</b> and <b>]]</b> do not undergo word splitting and pathname expansion. The shell performs tilde expansion, parameter and variable expansion, arithmetic expansion, command substitution, process substitution, and quote removal on those words. Conditional operators such as <b>-f</b> must be unquoted to be recognized as primaries.</dd>
-</dl>
-<dl> 
- 
-<dd>When used with <b>[[</b>, the <b>&lt;</b> and <b>&gt;</b> operators sort lexicographically using the current locale.</dd>
-</dl>
+<dd>When used with <b>[[</b>, the <b>&lt;</b> and <b>&gt;</b> operators sort lexicographically using the current locale.</dd></dl>
 <p>See the description of the <i>test</i> builtin command (section SHELL BUILTIN COMMANDS below) for the handling of parameters (i.e. missing parameters).</p>
 <dl> 
  
@@ -163,28 +155,20 @@ description: "bash – GNU Bourne-Again SHell"
 <dd>First, expand The list of words following <b>in</b>, generating a list of items. Then, the variable <i>name</i> is set to each element of this list in turn, and <i>list</i> is executed each time. If the <b>in</b> <i>word</i> is omitted, the <b>for</b> command executes <i>list</i> once for each positional parameter that is set (see <small><b>PARAMETERS</b></small> below). The return status is the exit status of the last command that executes. If the expansion of the items following <b>in</b> results in an empty list, no commands are executed, and the return status is 0.</dd> 
 <dt><b>for</b> (( <i>expr1</i> ; <i>expr2</i> ; <i>expr3</i> )) [;] <b>do</b> <i>list</i> ; <b>done</b></dt> 
 <dd>First, evaluate the arithmetic expression <i>expr1</i> according to the rules described below under <b>ARITHMETIC EVALUATION</b>. Then, repeatedly evaluate the arithmetic expression <i>expr2</i> until it evaluates to zero. Each time <i>expr2</i> evaluates to a non-zero value, execute <i>list</i> and evaluate the arithmetic expression <i>expr3</i>. If any expression is omitted, it behaves as if it evaluates to 1. The return value is the exit status of the last command in <i>list</i> that is executed, or non-zero if any of the expressions is invalid.</dd>
-</dl>
-<dl> 
- 
-<dd>Use the <b>break</b> and <b>continue</b> builtins (see <small><b>SHELL BUILTIN COMMANDS</b></small> below) to control loop execution.</dd>
-</dl>
+<dd>Use the <b>break</b> and <b>continue</b> builtins (see <small><b>SHELL BUILTIN COMMANDS</b></small> below) to control loop execution.</dd></dl>
 <dl> 
 <dt><b>select</b> <i>name</i> [ <b>in</b> <i>word</i> ] ; <b>do</b> <i>list</i> ; <b>done</b></dt> 
 <dd>First, expand the list of words following <b>in</b>, generating a list of items, and print the set of expanded words the standard error, each preceded by a number. If the <b>in</b> <i>word</i> is omitted, print the positional parameters (see <small><b>PARAMETERS</b></small> below). <b>select</b> then displays the <small><b>PS3</b></small> prompt and reads a line from the standard input. If the line consists of a number corresponding to one of the displayed words, then <b>select</b> sets the value of <i>name</i> to that word. If the line is empty, <b>select</b> displays the words and prompt again. If EOF is read, <b>select</b> completes and returns 1. Any other value sets <i>name</i> to null. The line read is saved in the variable <b>REPLY</b>. The <i>list</i> is executed after each selection until a <b>break</b> command is executed. The exit status of <b>select</b> is the exit status of the last command executed in <i>list</i>, or zero if no commands were executed.</dd> 
 <dt><b>case</b> <i>word</i> <b>in</b> [ [(] <i>pattern</i> [ <b>|</b> <i>pattern</i> ] ... ) <i>list</i> ;; ] ... <b>esac</b></dt> 
 <dd>A <b>case</b> command first expands <i>word</i>, and tries to match it against each <i>pattern</i> in turn, proceeding from first to last, using the matching rules described under <b>Pattern Matching</b> below. A pattern list is a set of one or more patterns separated by , and the ) operator terminates the pattern list. The <i>word</i> is expanded using tilde expansion, parameter and variable expansion, arithmetic expansion, command substitution, process substitution and quote removal. Each <i>pattern</i> examined is expanded using tilde expansion, parameter and variable expansion, arithmetic expansion, command substitution, process substitution, and quote removal. If the <b>nocasematch</b> shell option is enabled, the match is performed without regard to the case of alphabetic characters. A <i>clause</i> is a pattern list and an associated <i>list</i>.</dd>
-</dl>
-<dl> 
- 
 <dd>When a match is found, <b>case</b> executes the corresponding <i>list</i>. If the <b>;;</b> operator terminates the case clause, the <b>case</b> command completes after the first match. Using <b>;&amp;</b> in place of <b>;;</b> causes execution to continue with the <i>list</i> associated with the next pattern list. Using <b>;;&amp;</b> in place of <b>;;</b> causes the shell to test the next pattern list in the statement, if any, and execute any associated <i>list</i> if the match succeeds, continuing the case statement execution as if the pattern list had not matched. The exit status is zero if no pattern matches.</dd> 
  
-<dd>Otherwise, it is the exit status of the last command executed in the last <i>list</i> executed.</dd>
-</dl>
+<dd>Otherwise, it is the exit status of the last command executed in the last <i>list</i> executed.</dd></dl>
 <dl> 
 <dt><b>if</b> <i>list</i>; <b>then</b> <i>list</i>; [ <b>elif</b> <i>list</i>; <b>then</b> <i>list</i>; ] ... [ <b>else</b> <i>list</i>; ] <b>fi</b></dt> 
 <dd>The <b>if</b> <i>list</i> is executed. If its exit status is zero, the <b>then</b> <i>list</i> is executed. Otherwise, each <b>elif</b> <i>list</i> is executed in turn, and if its exit status is zero, the corresponding <b>then</b> <i>list</i> is executed and the command completes. Otherwise, the <b>else</b> <i>list</i> is executed, if present. The exit status is the exit status of the last command executed, or zero if no condition tested true.</dd> 
 <dt><b>while</b> <i>list-1</i>; <b>do</b> <i>list-2</i>; <b>done</b></dt> 
-<dd></dd> 
+ 
 <dt><b>until</b> <i>list-1</i>; <b>do</b> <i>list-2</i>; <b>done</b></dt> 
 <dd>The <b>while</b> command continuously executes the list <i>list-2</i> as long as the last command in the list <i>list-1</i> returns an exit status of zero. The <b>until</b> command is identical to the <b>while</b> command, except that the test is negated: <i>list-2</i> is executed as long as the last command in <i>list-1</i> returns a non-zero exit status. The exit status of the <b>while</b> and <b>until</b> commands is the exit status of the last command executed in <i>list-2</i>, or zero if none was executed.</dd>
 </dl> <h3>Coprocesses</h3>
@@ -198,7 +182,7 @@ description: "bash – GNU Bourne-Again SHell"
 <p>A shell function is an object that is called like a simple command and executes a compound command with a new set of positional parameters. Shell functions are declared as follows:</p>
 <dl> 
 <dt><i>fname</i> () <i>compound-command</i> [<i>redirection</i>]</dt> 
-<dd></dd> 
+ 
 <dt><b>function</b> <i>fname</i> [()] <i>compound-command</i> [<i>redirection</i>]</dt> 
 <dd>This defines a function named <i>fname</i>. The reserved word <b>function</b> is optional. If the <b>function</b> reserved word is supplied, the parentheses are optional. The <i>body</i> of the function is the compound command <i>compound-command</i> (see <b>Compound Commands</b> above). That command is usually a <i>list</i> of commands between { and }, but may be any command listed under <b>Compound Commands</b> above. If the <b>function</b> reserved word is used, but the parentheses are not supplied, the braces are recommended. <i>compound-command</i> is executed whenever <i>fname</i> is specified as the name of a simple command. When in posix mode, <i>fname</i> must be a valid shell <i>name</i> and may not be the name of one of the <small>POSIX</small> <i>special builtins</i>. In default mode, a function name can be any unquoted shell word that does not contain <b>$</b>.</dd>
 </dl>
@@ -220,7 +204,7 @@ description: "bash – GNU Bourne-Again SHell"
 <dt><b>\b</b></dt> 
 <dd>backspace</dd> 
 <dt><b>\e</b></dt> 
-<dd></dd> 
+ 
 <dt><b>\E</b></dt> 
 <dd>an escape character</dd> 
 <dt><b>\f</b></dt> 
@@ -366,11 +350,7 @@ description: "bash – GNU Bourne-Again SHell"
 <dd>Expands to the effective user ID of the current user, initialized at shell startup. This variable is readonly.</dd> 
 <dt><b>FUNCNAME</b></dt> 
 <dd>An array variable containing the names of all shell functions currently in the execution call stack. The element with index 0 is the name of any currently-executing shell function. The bottom-most element (the one with the highest index) is “main”. This variable exists only when a shell function is executing. Assignments to <small><b>FUNCNAME</b></small> have no effect. If <small><b>FUNCNAME</b></small> is unset, it loses its special properties, even if it is subsequently reset.</dd>
-</dl>
-<dl> 
- 
-<dd>This variable can be used with <small><b>BASH_LINENO</b></small> and <b>BASH_SOURCE</b>. Each element of <small><b>FUNCNAME</b></small> has corresponding elements in <small><b>BASH_LINENO</b></small> and <small><b>BASH_SOURCE</b></small> to describe the call stack. For instance, <b>${FUNCNAME[</b><i>$i</i><b>]}</b> was called from the file <b>${BASH_SOURCE[</b><i>$i+1</i><b>]}</b> at line number <b>${BASH_LINENO[</b><i>$i</i><b>]}</b>. The <b>caller</b> builtin displays the current call stack using this information.</dd>
-</dl>
+<dd>This variable can be used with <small><b>BASH_LINENO</b></small> and <b>BASH_SOURCE</b>. Each element of <small><b>FUNCNAME</b></small> has corresponding elements in <small><b>BASH_LINENO</b></small> and <small><b>BASH_SOURCE</b></small> to describe the call stack. For instance, <b>${FUNCNAME[</b><i>$i</i><b>]}</b> was called from the file <b>${BASH_SOURCE[</b><i>$i+1</i><b>]}</b> at line number <b>${BASH_LINENO[</b><i>$i</i><b>]}</b>. The <b>caller</b> builtin displays the current call stack using this information.</dd></dl>
 <dl> 
 <dt><b>GROUPS</b></dt> 
 <dd>An array variable containing the list of groups of which the current user is a member. Assignments to <small><b>GROUPS</b></small> have no effect. If <small><b>GROUPS</b></small> is unset, it loses its special properties, even if it is subsequently reset.</dd> 
@@ -456,9 +436,6 @@ description: "bash – GNU Bourne-Again SHell"
 <dd>A colon-separated list of patterns defining the set of file names to be ignored by pathname expansion. If a file name matched by a pathname expansion pattern also matches one of the patterns in <b>GLOBIGNORE</b>, it is removed from the list of matches. The pattern matching honors the setting of the <b>extglob</b> shell option.</dd> 
 <dt><b>GLOBSORT</b></dt> 
 <dd>Controls how the results of pathname expansion are sorted. The value of this variable specifies the sort criteria and sort order for the results of pathname expansion. If this variable is unset or set to the null string, pathname expansion uses the historical behavior of sorting by name, in ascending lexicographic order as determined by the <small><b>LC_COLLATE</b></small> shell variable.</dd>
-</dl>
-<dl> 
- 
 <dd>If set, a valid value begins with an optional <i>+</i>, which is ignored, or <i>-</i>, which reverses the sort order from ascending to descending, followed by a sort specifier. The valid sort specifiers are <i>name</i>, <i>numeric</i>, <i>size</i>, <i>mtime</i>, <i>atime</i>, <i>ctime</i>, and <i>blocks</i>, which sort the files on name, names in numeric rather than lexicographic order, file size, modification time, access time, inode change time, and number of blocks, respectively. If any of the non-name keys compare as equal (e.g., if two files are the same size), sorting uses the name as a secondary sort key.</dd> 
  
 <dd>For example, a value of <i>-mtime</i> sorts the results in descending order by modification time (newest first).</dd> 
@@ -467,8 +444,7 @@ description: "bash – GNU Bourne-Again SHell"
  
 <dd>A sort specifier of <i>nosort</i> disables sorting completely; <b>bash</b> returns the results in the order they are read from the file system, ignoring any leading <i>-</i>.</dd> 
  
-<dd>If the sort specifier is missing, it defaults to <i>name</i>, so a value of <i>+</i> is equivalent to the null string, and a value of <i>-</i> sorts by name in descending order. Any invalid value restores the historical sorting behavior.</dd>
-</dl>
+<dd>If the sort specifier is missing, it defaults to <i>name</i>, so a value of <i>+</i> is equivalent to the null string, and a value of <i>-</i> sorts by name in descending order. Any invalid value restores the historical sorting behavior.</dd></dl>
 <dl> 
 <dt><b>HISTCONTROL</b></dt> 
 <dd>A colon-separated list of values controlling how commands are saved on the history list. If the list of values includes <i>ignorespace</i>, lines which begin with a <b>space</b> character are not saved in the history list. A value of <i>ignoredups</i> causes lines matching the previous history entry not to be saved. A value of <i>ignoreboth</i> is shorthand for <i>ignorespace</i> and <i>ignoredups</i>. A value of <i>erasedups</i> causes all previous lines matching the current line to be removed from the history list before that line is saved. Any value not in the above list is ignored. If <small><b>HISTCONTROL</b></small> is unset, or does not include a valid value, <b>bash</b> saves all lines read by the shell parser on the history list, subject to the value of <b>HISTIGNORE</b>. If the first line of a multi-line compound command was saved, the second and subsequent lines are not tested, and are added to the history regardless of the value of <b>HISTCONTROL</b>. If the first line was not saved, the second and subsequent lines of the command are not saved either.</dd> 
@@ -478,11 +454,7 @@ description: "bash – GNU Bourne-Again SHell"
 <dd>The maximum number of lines contained in the history file. When this variable is assigned a value, the history file is truncated, if necessary, to contain no more than the number of history entries that total no more than that number of lines by removing the oldest entries. If the history list contains multi-line entries, the history file may contain more lines than this maximum to avoid leaving partial history entries. The history file is also truncated to this size after writing it when a shell exits or by the <b>history</b> builtin. If the value is 0, the history file is truncated to zero size. Non-numeric values and numeric values less than zero inhibit truncation. The shell sets the default value to the value of <small><b>HISTSIZE</b></small> after reading any startup files.</dd> 
 <dt><b>HISTIGNORE</b></dt> 
 <dd>A colon-separated list of patterns used to decide which command lines should be saved on the history list. If a command line matches one of the patterns in the value of <b>HISTIGNORE</b>, it is not saved on the history list. Each pattern is anchored at the beginning of the line and must match the complete line (<b>bash</b> does not implicitly append a “<b>*</b>”). Each pattern is tested against the line after the checks specified by <small><b>HISTCONTROL</b></small> are applied. In addition to the normal shell pattern matching characters, “<b>&amp;</b>” matches the previous history line. A backslash escapes the “<b>&amp;</b>”; the backslash is removed before attempting a match. If the first line of a multi-line compound command was saved, the second and subsequent lines are not tested, and are added to the history regardless of the value of <b>HISTIGNORE</b>. If the first line was not saved, the second and subsequent lines of the command are not saved either. The pattern matching honors the setting of the <b>extglob</b> shell option.</dd>
-</dl>
-<dl> 
- 
-<dd><small><b>HISTIGNORE</b></small> subsumes some of the function of <b>HISTCONTROL</b>. A pattern of “&amp;” is identical to “ignoredups”, and a pattern of “[ ]*” is identical to “ignorespace”. Combining these two patterns, separating them with a colon, provides the functionality of “ignoreboth”.</dd>
-</dl>
+<dd><small><b>HISTIGNORE</b></small> subsumes some of the function of <b>HISTCONTROL</b>. A pattern of “&amp;” is identical to “ignoredups”, and a pattern of “[ ]*” is identical to “ignorespace”. Combining these two patterns, separating them with a colon, provides the functionality of “ignoreboth”.</dd></dl>
 <dl> 
 <dt><b>HISTSIZE</b></dt> 
 <dd>The number of commands to remember in the command history (see <small><b>HISTORY</b></small> below). If the value is 0, commands are not saved in the history list. Numeric values less than zero result in every command being saved on the history list (there is no limit). The shell sets the default value to 500 after reading any startup files.</dd> 
@@ -565,14 +537,11 @@ description: "bash – GNU Bourne-Again SHell"
 <dd>The number of CPU seconds spent in system mode.</dd> 
 <dt><b>%P</b></dt> 
 <dd>The CPU percentage, computed as (%U + %S) / %R.</dd>
-</dl> <dl> 
- 
 <dd>The optional <i>p</i> is a digit specifying the <i>precision</i>, the number of fractional digits after a decimal point. A value of 0 causes no decimal point or fraction to be output. <b>time</b> prints at most six digits after the decimal point; values of <i>p</i> greater than 6 are changed to 6. If <i>p</i> is not specified, <b>time</b> prints three digits after the decimal point.</dd> 
  
 <dd>The optional <b>l</b> specifies a longer format, including minutes, of the form <i>MM</i>m<i>SS</i>.<i>FF</i>s. The value of <i>p</i> determines whether or not the fraction is included.</dd> 
  
-<dd>If this variable is not set, <b>bash</b> acts as if it had the value <b>$'\nreal\t%3lR\nuser\t%3lU\nsys\t%3lS'</b>. If the value is null, <b>bash</b> does not display any timing information. A trailing newline is added when the format string is displayed.</dd>
-</dl>
+<dd>If this variable is not set, <b>bash</b> acts as if it had the value <b>$'\nreal\t%3lR\nuser\t%3lU\nsys\t%3lS'</b>. If the value is null, <b>bash</b> does not display any timing information. A trailing newline is added when the format string is displayed.</dd></dl>
 <dl> 
 <dt><b>TMOUT</b></dt> 
 <dd>If set to a value greater than zero, the <b>read</b> builtin uses the value as its default timeout. The <b>select</b> command terminates if input does not arrive after <small><b>TMOUT</b></small> seconds when input is coming from a terminal. In an interactive shell, the value is interpreted as the number of seconds to wait for a line of input after issuing the primary prompt. <b>Bash</b> terminates after waiting for that number of seconds if a complete line of input does not arrive.</dd> 
@@ -643,12 +612,9 @@ description: "bash – GNU Bourne-Again SHell"
 <dt>${<i>parameter</i><b>:+</b><i>word</i>}</dt> 
 <dd><b>Use Alternate Value</b>. If <i>parameter</i> is null or unset, nothing is substituted, otherwise the expansion of <i>word</i> is substituted. The value of <i>parameter</i> is not used.</dd> 
 <dt>${<i>parameter</i><b>:</b><i>offset</i>}</dt> 
-<dd></dd> 
+ 
 <dt>${<i>parameter</i><b>:</b><i>offset</i><b>:</b><i>length</i>}</dt> 
 <dd><b>Substring Expansion</b>. Expands to up to <i>length</i> characters of the value of <i>parameter</i> starting at the character specified by <i>offset</i>. If <i>parameter</i> is <b>@</b> or <b>*</b>, an indexed array subscripted by <b>@</b> or <b>*</b>, or an associative array name, the results differ as described below. If <b>:</b><i>length</i> is omitted (the first form above), this expands to the substring of the value of <i>parameter</i> starting at the character specified by <i>offset</i> and extending to the end of the value. If <i>offset</i> is omitted, it is treated as 0. If <i>length</i> is omitted, but the colon after <i>offset</i> is present, it is treated as 0. <i>length</i> and <i>offset</i> are arithmetic expressions (see <small><b>ARITHMETIC EVALUATION</b></small> below).</dd>
-</dl>
-<dl> 
- 
 <dd>If <i>offset</i> evaluates to a number less than zero, the value is used as an offset in characters from the end of the value of <i>parameter</i>. If <i>length</i> evaluates to a number less than zero, it is interpreted as an offset in characters from the end of the value of <i>parameter</i> rather than a number of characters, and the expansion is the characters between <i>offset</i> and that result. Note that a negative offset must be separated from the colon by at least one space to avoid being confused with the <b>:-</b> expansion.</dd> 
  
 <dd>If <i>parameter</i> is <b>@</b> or <b>*</b>, the result is <i>length</i> positional parameters beginning at <i>offset</i>. A negative <i>offset</i> is taken relative to one greater than the greatest positional parameter, so an offset of -1 evaluates to the last positional parameter (or 0 if there are no positional parameters). It is an expansion error if <i>length</i> evaluates to a number less than zero.</dd> 
@@ -657,38 +623,34 @@ description: "bash – GNU Bourne-Again SHell"
  
 <dd>Substring expansion applied to an associative array produces undefined results.</dd> 
  
-<dd>Substring indexing is zero-based unless the positional parameters are used, in which case the indexing starts at 1 by default. If <i>offset</i> is 0, and the positional parameters are used, <b>$0</b> is prefixed to the list.</dd>
-</dl>
+<dd>Substring indexing is zero-based unless the positional parameters are used, in which case the indexing starts at 1 by default. If <i>offset</i> is 0, and the positional parameters are used, <b>$0</b> is prefixed to the list.</dd></dl>
 <dl> 
 <dt>${<b>!</b><i>prefix</i><b>*</b>}</dt> 
-<dd></dd> 
+ 
 <dt>${<b>!</b><i>prefix</i><b>@</b>}</dt> 
 <dd><b>Names matching prefix</b>. Expands to the names of variables whose names begin with <i>prefix</i>, separated by the first character of the <small><b>IFS</b></small> special variable. When <i>@</i> is used and the expansion appears within double quotes, each variable name expands to a separate word.</dd> 
 <dt>${<b>!</b><i>name</i>[<i>@</i>]}</dt> 
-<dd></dd> 
+ 
 <dt>${<b>!</b><i>name</i>[<i>*</i>]}</dt> 
 <dd><b>List of array keys</b>. If <i>name</i> is an array variable, expands to the list of array indices (keys) assigned in <i>name</i>. If <i>name</i> is not an array, expands to 0 if <i>name</i> is set and null otherwise. When <i>@</i> is used and the expansion appears within double quotes, each key expands to a separate word.</dd> 
 <dt>${<b>#</b><i>parameter</i>}</dt> 
 <dd><b>Parameter length</b>. Substitutes the length in characters of the expanded value of <i>parameter</i>. If <i>parameter</i> is <b>*</b> or <b>@</b>, the value substituted is the number of positional parameters. If <i>parameter</i> is an array name subscripted by <b>*</b> or <b>@</b>, the value substituted is the number of elements in the array. If <i>parameter</i> is an indexed array name subscripted by a negative number, that number is interpreted as relative to one greater than the maximum index of <i>parameter</i>, so negative indices count back from the end of the array, and an index of -1 references the last element.</dd> 
 <dt>${<i>parameter</i><b>#</b><i>word</i>}</dt> 
-<dd></dd> 
+ 
 <dt>${<i>parameter</i><b>##</b><i>word</i>}</dt> 
 <dd><b>Remove matching prefix pattern</b>. The <i>word</i> is expanded to produce a pattern just as in pathname expansion, and matched against the expanded value of <i>parameter</i> using the rules described under <b>Pattern Matching</b> below. If the pattern matches the beginning of the value of <i>parameter</i>, then the result of the expansion is the expanded value of <i>parameter</i> with the shortest matching pattern (the “#” case) or the longest matching pattern (the “##” case) deleted. If <i>parameter</i> is <b>@</b> or <b>*</b>, the pattern removal operation is applied to each positional parameter in turn, and the expansion is the resultant list. If <i>parameter</i> is an array variable subscripted with <b>@</b> or <b>*</b>, the pattern removal operation is applied to each member of the array in turn, and the expansion is the resultant list.</dd> 
 <dt>${<i>parameter</i><b>%</b><i>word</i>}</dt> 
-<dd></dd> 
+ 
 <dt>${<i>parameter</i><b>%%</b><i>word</i>}</dt> 
 <dd><b>Remove matching suffix pattern</b>. The <i>word</i> is expanded to produce a pattern just as in pathname expansion, and matched against the expanded value of <i>parameter</i> using the rules described under <b>Pattern Matching</b> below. If the pattern matches a trailing portion of the expanded value of <i>parameter</i>, then the result of the expansion is the expanded value of <i>parameter</i> with the shortest matching pattern (the “%” case) or the longest matching pattern (the “%%” case) deleted. If <i>parameter</i> is <b>@</b> or <b>*</b>, the pattern removal operation is applied to each positional parameter in turn, and the expansion is the resultant list. If <i>parameter</i> is an array variable subscripted with <b>@</b> or <b>*</b>, the pattern removal operation is applied to each member of the array in turn, and the expansion is the resultant list.</dd> 
 <dt>${<i>parameter</i><b>/</b><i>pattern</i><b>/</b><i>string</i>}</dt> 
-<dd></dd> 
+ 
 <dt>${<i>parameter</i><b>//</b><i>pattern</i><b>/</b><i>string</i>}</dt> 
-<dd></dd> 
+ 
 <dt>${<i>parameter</i><b>/#</b><i>pattern</i><b>/</b><i>string</i>}</dt> 
-<dd></dd> 
+ 
 <dt>${<i>parameter</i><b>/%</b><i>pattern</i><b>/</b><i>string</i>}</dt> 
 <dd><b>Pattern substitution</b>. The <i>pattern</i> is expanded to produce a pattern and matched against the expanded value of <i>parameter</i> as described under <b>Pattern Matching</b> below. The longest match of <i>pattern</i> in the expanded value is replaced with <i>string</i>. <i>string</i> undergoes tilde expansion, parameter and variable expansion, arithmetic expansion, command and process substitution, and quote removal.</dd>
-</dl>
-<dl> 
- 
 <dd>In the first form above, only the first match is replaced. If there are two slashes separating <i>parameter</i> and <i>pattern</i> (the second form above), all matches of <i>pattern</i> are replaced with <i>string</i>. If <i>pattern</i> is preceded by <b>#</b> (the third form above), it must match at the beginning of the expanded value of <i>parameter</i>. If <i>pattern</i> is preceded by <b>%</b> (the fourth form above), it must match at the end of the expanded value of <i>parameter</i>.</dd> 
  
 <dd>If the expansion of <i>string</i> is null, matches of <i>pattern</i> are deleted and the <b>/</b> following <i>pattern</i> may be omitted.</dd> 
@@ -701,24 +663,19 @@ description: "bash – GNU Bourne-Again SHell"
  
 <dd>If the <b>nocasematch</b> shell option is enabled, the match is performed without regard to the case of alphabetic characters.</dd> 
  
-<dd>If <i>parameter</i> is <b>@</b> or <b>*</b>, the substitution operation is applied to each positional parameter in turn, and the expansion is the resultant list. If <i>parameter</i> is an array variable subscripted with <b>@</b> or <b>*</b>, the substitution operation is applied to each member of the array in turn, and the expansion is the resultant list.</dd>
-</dl>
+<dd>If <i>parameter</i> is <b>@</b> or <b>*</b>, the substitution operation is applied to each positional parameter in turn, and the expansion is the resultant list. If <i>parameter</i> is an array variable subscripted with <b>@</b> or <b>*</b>, the substitution operation is applied to each member of the array in turn, and the expansion is the resultant list.</dd></dl>
 <dl> 
 <dt>${<i>parameter</i><b>^</b><i>pattern</i>}</dt> 
-<dd></dd> 
+ 
 <dt>${<i>parameter</i><b>^^</b><i>pattern</i>}</dt> 
-<dd></dd> 
+ 
 <dt>${<i>parameter</i><b>,</b><i>pattern</i>}</dt> 
-<dd></dd> 
+ 
 <dt>${<i>parameter</i><b>,,</b><i>pattern</i>}</dt> 
 <dd><b>Case modification</b>. This expansion modifies the case of alphabetic characters in <i>parameter</i>. First, the <i>pattern</i> is expanded to produce a pattern as described below under <b>Pattern Matching</b>. <b>Bash</b> then examines characters in the expanded value of <i>parameter</i> against <i>pattern</i> as described below. If a character matches the pattern, its case is converted. The pattern should not attempt to match more than one character.</dd>
-</dl>
-<dl> 
- 
 <dd>Using “^” converts lowercase letters matching <i>pattern</i> to uppercase; “,” converts matching uppercase letters to lowercase. The <b>^</b> and <b>,</b> variants examine the first character in the expanded value and convert its case if it matches <i>pattern</i>; the <b>^^</b> and <b>,,</b> variants examine all characters in the expanded value and convert each one that matches <i>pattern</i>. If <i>pattern</i> is omitted, it is treated like a <b>?</b>, which matches every character.</dd> 
  
-<dd>If <i>parameter</i> is <b>@</b> or <b>*</b>, the case modification operation is applied to each positional parameter in turn, and the expansion is the resultant list. If <i>parameter</i> is an array variable subscripted with <b>@</b> or <b>*</b>, the case modification operation is applied to each member of the array in turn, and the expansion is the resultant list.</dd>
-</dl>
+<dd>If <i>parameter</i> is <b>@</b> or <b>*</b>, the case modification operation is applied to each positional parameter in turn, and the expansion is the resultant list. If <i>parameter</i> is an array variable subscripted with <b>@</b> or <b>*</b>, the case modification operation is applied to each member of the array in turn, and the expansion is the resultant list.</dd></dl>
 <dl> 
 <dt>${<i>parameter</i><b>@</b><i>operator</i>}</dt> 
 <dd><b>Parameter transformation</b>. The expansion is either a transformation of the value of <i>parameter</i> or information about <i>parameter</i> itself, depending on the value of <i>operator</i>. Each <i>operator</i> is a single letter:</dd>
@@ -790,13 +747,9 @@ description: "bash – GNU Bourne-Again SHell"
 <dd>Matches any single character.</dd> 
 <dt><b>[</b>...<b>]</b></dt> 
 <dd>Matches any one of the characters enclosed between the brackets. This is known as a <i>bracket expression</i> and matches a single character. A pair of characters separated by a hyphen denotes a <i>range expression</i>; any character that falls between those two characters, inclusive, using the current locale's collating sequence and character set, matches. If the first character following the <b>[</b> is a <b>!</b> or a <b>^</b> then any character not within the range matches. To match a <b>-</b>, include it as the first or last character in the set. To match a <b>]</b>, include it as the first character in the set.</dd>
-</dl>
-<dl> 
- 
 <dd>The sorting order of characters in range expressions, and the characters included in the range, are determined by the current locale and the values of the <small><b>LC_COLLATE</b></small> or <small><b>LC_ALL</b></small> shell variables, if set. To obtain the traditional interpretation of range expressions, where <b>[a-d]</b> is equivalent to <b>[abcd]</b>, set the value of the <b>LC_COLLATE</b> or <b>LC_ALL</b> shell variables to <b>C</b>, or enable the <b>globasciiranges</b> shell option.</dd> 
  
-<dd>Within a bracket expression, <i>character classes</i> can be specified using the syntax <b>[:</b><i>class</i><b>:]</b>, where <i>class</i> is one of the following classes defined in the <small>POSIX</small> standard:</dd>
-</dl>
+<dd>Within a bracket expression, <i>character classes</i> can be specified using the syntax <b>[:</b><i>class</i><b>:]</b>, where <i>class</i> is one of the following classes defined in the <small>POSIX</small> standard:</dd></dl>
 <p><b>alnum alpha ascii blank cntrl digit graph lower print punct space upper word xdigit</b></p>
 <dl> 
  
@@ -994,11 +947,11 @@ description: "bash – GNU Bourne-Again SHell"
 <dt><b>-z <i>string</i></b></dt> 
 <dd>True if the length of <i>string</i> is zero.</dd> 
 <dt><i>string</i></dt> 
-<dd></dd> 
+ 
 <dt><b>-n <i>string</i></b></dt> 
 <dd>True if the length of <i>string</i> is non-zero.</dd> 
 <dt><i>string1</i> <b>==</b> <i>string2</i></dt> 
-<dd></dd> 
+ 
 <dt><i>string1</i> <b>=</b> <i>string2</i></dt> 
 <dd>True if the strings are equal. <b>=</b> should be used with the <b>test</b> command for <small>POSIX</small> conformance. When used with the <b>[[</b> command, this performs pattern matching as described above (<b>Compound Commands</b>).</dd> 
 <dt><i>string1</i> <b>!=</b> <i>string2</i></dt> 
@@ -1443,11 +1396,7 @@ Control-o: &quot;&gt; output&quot;</pre> <p>In the above example, <i>C-u</i> is 
 <dd>Insert the character typed.</dd> 
 <dt><b>bracketed-paste-begin</b></dt> 
 <dd>This function is intended to be bound to the “bracketed paste” escape sequence sent by some terminals, and such a binding is assigned by default. It allows <b>readline</b> to insert the pasted text as a single unit without treating each character as if it had been read from the keyboard. The pasted characters are inserted as if each one was bound to <b>self-insert</b> instead of executing any editing commands.</dd>
-</dl>
-<dl> 
- 
-<dd>Bracketed paste sets the region to the inserted text and activates the region.</dd>
-</dl>
+<dd>Bracketed paste sets the region to the inserted text and activates the region.</dd></dl>
 <dl> 
 <dt><b>transpose-chars (C-t)</b></dt> 
 <dd>Drag the character before point forward over the character at point, moving point forward as well. If point is at the end of the line, then this transposes the two characters before point. Negative arguments have no effect.</dd> 
@@ -1463,11 +1412,7 @@ Control-o: &quot;&gt; output&quot;</pre> <p>In the above example, <i>C-u</i> is 
 <dd>Capitalize the current (or following) word. With a negative argument, capitalize the previous word, but do not move point.</dd> 
 <dt><b>overwrite-mode</b></dt> 
 <dd>Toggle overwrite mode. With an explicit positive numeric argument, switches to overwrite mode. With an explicit non-positive numeric argument, switches to insert mode. This command affects only <b>emacs</b> mode; <b>vi</b> mode does overwrite differently. Each call to <i>readline()</i> starts in insert mode.</dd>
-</dl>
-<dl> 
- 
-<dd>In overwrite mode, characters bound to <b>self-insert</b> replace the text at point rather than pushing the text to the right. Characters bound to <b>backward-delete-char</b> replace the character before point with a space. By default, this command is unbound, but may be bound to the Insert key on some keyboards.</dd>
-</dl> <h3>Killing and Yanking</h3>
+<dd>In overwrite mode, characters bound to <b>self-insert</b> replace the text at point rather than pushing the text to the right. Characters bound to <b>backward-delete-char</b> replace the character before point with a space. By default, this command is unbound, but may be bound to the Insert key on some keyboards.</dd></dl> <h3>Killing and Yanking</h3>
 <dl> 
 <dt><b>kill-line (C-k)</b></dt> 
 <dd>Kill the text from point to the end of the current line. With a negative numeric argument, kill backward from the cursor to the beginning of the line.</dd> 
@@ -1738,37 +1683,33 @@ complete -D -F _completion_loader
 <dt><b>:</b> [<i>arguments</i>]</dt> 
 <dd>No effect; the command does nothing beyond expanding <i>arguments</i> and performing any specified redirections. The return status is zero.</dd> 
 <dt><b>.</b> [<b>-p</b> <i>path</i>] <i>filename</i> [<i>arguments</i>]</dt> 
-<dd></dd> 
+ 
 <dt><b>source</b> [<b>-p</b> <i>path</i>] <i>filename</i> [<i>arguments</i>]</dt> 
 <dd>The <b>.</b> command (<b>source</b>) reads and execute commands from <i>filename</i> in the current shell environment and returns the exit status of the last command executed from <i>filename</i>.</dd>
-</dl>
-<dl> 
- 
 <dd>If <i>filename</i> does not contain a slash, <b>.</b> searches for it. If the <b>-p</b> option is supplied, <b>.</b> treats <i>path</i> as a colon-separated list of directories in which to find <i>filename</i>; otherwise, <b>.</b> uses the entries in <small><b>PATH</b></small> to find the directory containing <i>filename</i>. <i>filename</i> does not need to be executable. When <b>bash</b> is not in posix mode, it searches the current directory if <i>filename</i> is not found in <b>PATH</b>, but does not search the current directory if <b>-p</b> is supplied. If the <b>sourcepath</b> option to the <b>shopt</b> builtin command is turned off, <b>.</b> does not search <b>PATH</b>.</dd> 
  
 <dd>If any <i>arguments</i> are supplied, they become the positional parameters when <i>filename</i> is executed. Otherwise the positional parameters are unchanged.</dd> 
  
-<dd>If the <b>-T</b> option is enabled, <b>.</b> inherits any trap on <b>DEBUG</b>; if it is not, any <b>DEBUG</b> trap string is saved and restored around the call to <b>.</b>, and <b>.</b> unsets the <b>DEBUG</b> trap while it executes. If <b>-T</b> is not set, and the sourced file changes the <b>DEBUG</b> trap, the new value persists after <b>.</b> completes. The return status is the status of the last command executed from <i>filename</i> (0 if no commands are executed), and non-zero if <i>filename</i> is not found or cannot be read.</dd>
-</dl>
+<dd>If the <b>-T</b> option is enabled, <b>.</b> inherits any trap on <b>DEBUG</b>; if it is not, any <b>DEBUG</b> trap string is saved and restored around the call to <b>.</b>, and <b>.</b> unsets the <b>DEBUG</b> trap while it executes. If <b>-T</b> is not set, and the sourced file changes the <b>DEBUG</b> trap, the new value persists after <b>.</b> completes. The return status is the status of the last command executed from <i>filename</i> (0 if no commands are executed), and non-zero if <i>filename</i> is not found or cannot be read.</dd></dl>
 <dl> 
 <dt><b>alias</b> [<b>-p</b>] [<i>name</i>[=<i>value</i>] ...]</dt> 
 <dd>With no arguments or with the <b>-p</b> option, <b>alias</b> prints the list of aliases in the form <b>alias</b> <i>name</i>=<i>value</i> on standard output. When arguments are supplied, define an alias for each <i>name</i> whose <i>value</i> is given. A trailing space in <i>value</i> causes the next word to be checked for alias substitution when the alias is expanded during command parsing. For each <i>name</i> in the argument list for which no <i>value</i> is supplied, print the name and value of the alias <i>name</i>. <b>alias</b> returns true unless a <i>name</i> is given (without a corresponding =<i>value</i>) for which no alias has been defined.</dd> 
 <dt><b>bg</b> [<i>jobspec</i> ...]</dt> 
 <dd>Resume each suspended job <i>jobspec</i> in the background, as if it had been started with <b>&amp;</b>. If <i>jobspec</i> is not present, the shell uses its notion of the <i>current job</i>. <b>bg</b> <i>jobspec</i> returns 0 unless run when job control is disabled or, when run with job control enabled, any specified <i>jobspec</i> was not found or was started without job control.</dd> 
 <dt><b>bind</b> [<b>-m</b> <i>keymap</i>] [<b>-lsvSVX</b>]</dt> 
-<dd></dd> 
+ 
 <dt><b>bind</b> [<b>-m</b> <i>keymap</i>] [<b>-q</b> <i>function</i>] [<b>-u</b> <i>function</i>] [<b>-r</b> <i>keyseq</i>]</dt> 
-<dd></dd> 
+ 
 <dt><b>bind</b> [<b>-m</b> <i>keymap</i>] <b>-f</b> <i>filename</i></dt> 
-<dd></dd> 
+ 
 <dt><b>bind</b> [<b>-m</b> <i>keymap</i>] <b>-x</b> <i>keyseq</i>[:] <i>shell-command</i></dt> 
-<dd></dd> 
+ 
 <dt><b>bind</b> [<b>-m</b> <i>keymap</i>] <i>keyseq</i>:<i>function-name</i></dt> 
-<dd></dd> 
+ 
 <dt><b>bind</b> [<b>-m</b> <i>keymap</i>] <b>-p</b>|<b>-P</b> [<i>readline-command</i>]</dt> 
-<dd></dd> 
+ 
 <dt><b>bind</b> [<b>-m</b> <i>keymap</i>] <i>keyseq</i>:<i>readline-command</i></dt> 
-<dd></dd> 
+ 
 <dt><b>bind</b> <i>readline-command-line</i></dt> 
 <dd>Display current <b>readline</b> key and function bindings, bind a key sequence to a <b>readline</b> function or macro or to a shell command, or set a <b>readline</b> variable. Each non-option argument is a key binding or command as it would appear in a <b>readline</b> initialization file such as <i>.inputrc</i>, but each binding or command must be passed as a separate argument; e.g., '&quot;\C-x\C-r&quot;: re-read-init-file'. In the following descriptions, output available to be re-read is formatted as commands that would appear in a <b>readline</b> initialization file or that would be supplied as individual arguments to a <b>bind</b> command. Options, if supplied, have the following meanings:</dd>
 </dl> <dl> 
@@ -1808,21 +1749,14 @@ complete -D -F _completion_loader
 <dd>Execute the specified shell builtin <i>shell-builtin</i>, passing it <i>arguments</i>, and return its exit status. This is useful when defining a function whose name is the same as a shell builtin, retaining the functionality of the builtin within the function. The <b>cd</b> builtin is commonly redefined this way. The return status is false if <i>shell-builtin</i> is not a shell builtin command.</dd> 
 <dt><b>caller</b> [<i>expr</i>]</dt> 
 <dd>Returns the context of any active subroutine call (a shell function or a script executed with the <b>.</b> or <b>source</b> builtins).</dd>
-</dl>
-<dl> 
- 
 <dd>Without <i>expr</i>, <b>caller</b> displays the line number and source filename of the current subroutine call. If a non-negative integer is supplied as <i>expr</i>, <b>caller</b> displays the line number, subroutine name, and source file corresponding to that position in the current execution call stack. This extra information may be used, for example, to print a stack trace. The current frame is frame 0.</dd> 
  
-<dd>The return value is 0 unless the shell is not executing a subroutine call or <i>expr</i> does not correspond to a valid position in the call stack.</dd>
-</dl>
+<dd>The return value is 0 unless the shell is not executing a subroutine call or <i>expr</i> does not correspond to a valid position in the call stack.</dd></dl>
 <dl> 
 <dt><b>cd</b> [<b>-L</b>] [<b>-@</b>] [<i>dir</i>]</dt> 
-<dd></dd> 
+ 
 <dt><b>cd</b> <b>-P</b> [<b>-e</b>] [<b>-@</b>] [<i>dir</i>]</dt> 
 <dd>Change the current directory to <i>dir</i>. if <i>dir</i> is not supplied, the value of the <small><b>HOME</b></small> shell variable is used as <i>dir</i>. The variable <small><b>CDPATH</b></small> exists, and <i>dir</i> does not begin with a slash (/), <b>cd</b> uses it as a search path: the shell searches each directory name in <small><b>CDPATH</b></small> for <i>dir</i>. Alternative directory names in <small><b>CDPATH</b></small> are separated by a colon (:). A null directory name in <small><b>CDPATH</b></small> is the same as the current directory, i.e., “.”.</dd>
-</dl>
-<dl> 
- 
 <dd>The <b>-P</b> option causes <b>cd</b> to use the physical directory structure by resolving symbolic links while traversing <i>dir</i> and before processing instances of <i>..</i> in <i>dir</i> (see also the <b>-P</b> option to the <b>set</b> builtin command).</dd> 
  
 <dd>The <b>-L</b> option forces <b>cd</b> to follow symbolic links by resolving the link after processing instances of <i>..</i> in <i>dir</i>. If <i>..</i> appears in <i>dir</i>, <b>cd</b> processes it by removing the immediately previous pathname component from <i>dir</i>, back to a slash or the beginning of <i>dir</i>, and verifying that the portion of <i>dir</i> it has processed to that point is still a valid directory name after removing the pathname component. If it is not a valid directory name, <b>cd</b> returns a non-zero status. If neither <b>-L</b> nor <b>-P</b> is supplied, <b>cd</b> behaves as if <b>-L</b> had been supplied.</dd> 
@@ -1837,48 +1771,35 @@ complete -D -F _completion_loader
  
 <dd>If the directory change is successful, <b>cd</b> sets the value of the <b>PWD</b> environment variable to the new directory name, and sets the <b>OLDPWD</b> environment variable to the value of the current working directory before the change.</dd> 
  
-<dd>The return value is true if the directory was successfully changed; false otherwise.</dd>
-</dl>
+<dd>The return value is true if the directory was successfully changed; false otherwise.</dd></dl>
 <dl> 
 <dt><b>command</b> [<b>-pVv</b>] <i>command</i> [<i>arg</i> ...]</dt> 
 <dd>The <b>command</b> builtin runs <i>command</i> with <i>args</i> suppressing the normal shell function lookup for <i>command</i>. Only builtin commands or commands found in the <small><b>PATH</b></small> named <i>command</i> are executed. If the <b>-p</b> option is supplied, the search for <i>command</i> is performed using a default value for <small><b>PATH</b></small> that is guaranteed to find all of the standard utilities.</dd>
-</dl>
-<dl> 
- 
 <dd>If either the <b>-V</b> or <b>-v</b> option is supplied, <b>command</b> prints a description of <i>command</i>. The <b>-v</b> option displays a single word indicating the command or filename used to invoke <i>command</i>; the <b>-V</b> option produces a more verbose description.</dd> 
  
-<dd>If the <b>-V</b> or <b>-v</b> option is supplied, the exit status is zero if <i>command</i> was found, and non-zero if not. If neither option is supplied and an error occurred or <i>command</i> cannot be found, the exit status is 127. Otherwise, the exit status of the <b>command</b> builtin is the exit status of <i>command</i>.</dd>
-</dl>
+<dd>If the <b>-V</b> or <b>-v</b> option is supplied, the exit status is zero if <i>command</i> was found, and non-zero if not. If neither option is supplied and an error occurred or <i>command</i> cannot be found, the exit status is 127. Otherwise, the exit status of the <b>command</b> builtin is the exit status of <i>command</i>.</dd></dl>
 <dl> 
 <dt><b>compgen</b> [<b>-V</b> <i>varname</i>] [<i>option</i>] [<i>word</i>]</dt> 
 <dd>Generate possible completion matches for <i>word</i> according to the <i>option</i>s, which may be any option accepted by the <b>complete</b> builtin with the exceptions of <b>-p</b>, <b>-r</b>, <b>-D</b>, <b>-E</b>, and <b>-I</b>, and write the matches to the standard output.</dd>
-</dl>
-<dl> 
- 
 <dd>If the <b>-V</b> option is supplied, <b>compgen</b> stores the generated completions into the indexed array variable <i>varname</i> instead of writing them to the standard output.</dd> 
  
 <dd>When using the <b>-F</b> or <b>-C</b> options, the various shell variables set by the programmable completion facilities, while available, will not have useful values.</dd> 
  
 <dd>The matches will be generated in the same way as if the programmable completion code had generated them directly from a completion specification with the same flags. If <i>word</i> is specified, only those completions matching <i>word</i> will be displayed or stored.</dd> 
  
-<dd>The return value is true unless an invalid option is supplied, or no matches were generated.</dd>
-</dl>
+<dd>The return value is true unless an invalid option is supplied, or no matches were generated.</dd></dl>
 <dl> 
 <dt><b>complete</b> [<b>-abcdefgjksuv</b>] [<b>-o</b> <i>comp-option</i>] [<b>-DEI</b>] [<b>-A</b> <i>action</i>]</dt> 
 <dd>[<b>-G</b> <i>globpat</i>] [<b>-W</b> <i>wordlist</i>] [<b>-F</b> <i>function</i>] [<b>-C</b> <i>command</i>] <br/> [<b>-X</b> <i>filterpat</i>] [<b>-P</b> <i>prefix</i>] [<b>-S</b> <i>suffix</i>] <i>name</i> [<i>name</i> ...]</dd> 
 <dt><b>complete</b> <b>-pr</b> [<b>-DEI</b>] [<i>name</i> ...]</dt> 
 <dd>Specify how arguments to each <i>name</i> should be completed.</dd>
-</dl>
-<dl> 
- 
 <dd>If the <b>-p</b> option is supplied, or if no options or <i>name</i>s are supplied, print existing completion specifications in a way that allows them to be reused as input. The <b>-r</b> option removes a completion specification for each <i>name</i>, or, if no <i>name</i>s are supplied, all completion specifications.</dd> 
  
 <dd>The <b>-D</b> option indicates that other supplied options and actions should apply to the “default” command completion; that is, completion attempted on a command for which no completion has previously been defined. The <b>-E</b> option indicates that other supplied options and actions should apply to “empty” command completion; that is, completion attempted on a blank line. The <b>-I</b> option indicates that other supplied options and actions should apply to completion on the initial non-assignment word on the line, or after a command delimiter such as <b>;</b> or <b>|</b>, which is usually command name completion. If multiple options are supplied, the <b>-D</b> option takes precedence over <b>-E</b>, and both take precedence over <b>-I</b>. If any of <b>-D</b>, <b>-E</b>, or <b>-I</b> are supplied, any other <i>name</i> arguments are ignored; these completions only apply to the case specified by the option.</dd> 
  
 <dd>The process of applying these completion specifications when attempting word completion is described above under <b>Programmable Completion</b>.</dd> 
  
-<dd>Other options, if specified, have the following meanings. The arguments to the <b>-G</b>, <b>-W</b>, and <b>-X</b> options (and, if necessary, the <b>-P</b> and <b>-S</b> options) should be quoted to protect them from expansion before the <b>complete</b> builtin is invoked.</dd>
-</dl> <dl> 
+<dd>Other options, if specified, have the following meanings. The arguments to the <b>-G</b>, <b>-W</b>, and <b>-X</b> options (and, if necessary, the <b>-P</b> and <b>-S</b> options) should be quoted to protect them from expansion before the <b>complete</b> builtin is invoked.</dd></dl> <dl> 
 <dt><b>-o</b> <i>comp-option</i></dt> 
 <dd>The <i>comp-option</i> controls several aspects of the compspec's behavior beyond the simple generation of completions. <i>comp-option</i> may be one of:</dd>
 </dl> <dl> 
@@ -1971,25 +1892,18 @@ complete -D -F _completion_loader
 <p>The return value is true unless an invalid option is supplied, an option other than <b>-p</b>, <b>-r</b>, <b>-D</b>, <b>-E</b>, or <b>-I</b> is supplied without a <i>name</i> argument, an attempt is made to remove a completion specification for a <i>name</i> for which no specification exists, or an error occurs adding a completion specification.</p> <dl> 
 <dt><b>compopt</b> [<b>-o</b> <i>option</i>] [<b>-DEI</b>] [<b>+o</b> <i>option</i>] [<i>name</i>]</dt> 
 <dd>Modify completion options for each <i>name</i> according to the <i>option</i>s, or for the currently-executing completion if no <i>name</i>s are supplied. If no <i>option</i>s are supplied, display the completion options for each <i>name</i> or the current completion. The possible values of <i>option</i> are those valid for the <b>complete</b> builtin described above.</dd>
-</dl>
-<dl> 
- 
 <dd>The <b>-D</b> option indicates that other supplied options should apply to the “default” command completion; the <b>-E</b> option indicates that other supplied options should apply to “empty” command completion; and the <b>-I</b> option indicates that other supplied options should apply to completion on the initial word on the line. These are determined in the same way as the <b>complete</b> builtin.</dd> 
  
 <dd>If multiple options are supplied, the <b>-D</b> option takes precedence over <b>-E</b>, and both take precedence over <b>-I</b>.</dd> 
  
-<dd>The return value is true unless an invalid option is supplied, an attempt is made to modify the options for a <i>name</i> for which no completion specification exists, or an output error occurs.</dd>
-</dl>
+<dd>The return value is true unless an invalid option is supplied, an attempt is made to modify the options for a <i>name</i> for which no completion specification exists, or an output error occurs.</dd></dl>
 <dl> 
 <dt><b>continue</b> [<i>n</i>]</dt> 
 <dd><b>continue</b> resumes the next iteration of the enclosing <b>for</b>, <b>while</b>, <b>until</b>, or <b>select</b> loop. If <i>n</i> is specified, <b>bash</b> resumes the <i>n</i>th enclosing loop. <i>n</i> must be ≥ 1. If <i>n</i> is greater than the number of enclosing loops, the shell resumes the last enclosing loop (the “top-level” loop). The return value is 0 unless <i>n</i> is not greater than or equal to 1.</dd> 
 <dt><b>declare</b> [<b>-aAfFgiIlnrtux</b>] [<b>-p</b>] [<i>name</i>[=<i>value</i>] ...]</dt> 
-<dd></dd> 
+ 
 <dt><b>typeset</b> [<b>-aAfFgiIlnrtux</b>] [<b>-p</b>] [<i>name</i>[=<i>value</i>] ...]</dt> 
 <dd>Declare variables and/or give them attributes. If no <i>name</i>s are given then display the values of variables or functions. The <b>-p</b> option will display the attributes and values of each <i>name</i>. When <b>-p</b> is used with <i>name</i> arguments, additional options, other than <b>-f</b> and <b>-F</b>, are ignored.</dd>
-</dl>
-<dl> 
- 
 <dd>When <b>-p</b> is supplied without <i>name</i> arguments, <b>declare</b> will display the attributes and values of all variables having the attributes specified by the additional options. If no other options are supplied with <b>-p</b>, <b>declare</b> will display the attributes and values of all shell variables. The <b>-f</b> option restricts the display to shell functions.</dd> 
  
 <dd>The <b>-F</b> option inhibits the display of function definitions; only the function name and attributes are printed. If the <b>extdebug</b> shell option is enabled using <b>shopt</b>, the source file name and line number where each <i>name</i> is defined are displayed as well. The <b>-F</b> option implies <b>-f</b>.</dd> 
@@ -1998,8 +1912,7 @@ complete -D -F _completion_loader
  
 <dd>The <b>-I</b> option causes local variables to inherit the attributes (except the <i>nameref</i> attribute) and value of any existing variable with the same <i>name</i> at a surrounding scope. If there is no existing variable, the local variable is initially unset.</dd> 
  
-<dd>The following options can be used to restrict output to variables with the specified attribute or to give variables attributes:</dd>
-</dl> <dl> 
+<dd>The following options can be used to restrict output to variables with the specified attribute or to give variables attributes:</dd></dl> <dl> 
 <dt><b>-a</b></dt> 
 <dd>Each <i>name</i> is an indexed array variable (see <b>Arrays</b> above).</dd> 
 <dt><b>-A</b></dt> 
@@ -2026,11 +1939,7 @@ complete -D -F _completion_loader
 <p>The return value is 0 unless an invalid option is encountered, an attempt is made to define a function using “-f foo=bar”, an attempt is made to assign a value to a readonly variable, an attempt is made to assign a value to an array variable without using the compound assignment syntax (see <b>Arrays</b> above), one of the <i>names</i> is not a valid shell variable name, an attempt is made to turn off readonly status for a readonly variable, an attempt is made to turn off array status for an array variable, or an attempt is made to display a non-existent function with <b>-f</b>.</p> <dl> 
 <dt><b>dirs [<b>-clpv</b>] [+<i>n</i>] [-<i>n</i>]</b></dt> 
 <dd>Without options, display the list of currently remembered directories. The default display is on a single line with directory names separated by spaces. Directories are added to the list with the <b>pushd</b> command; the <b>popd</b> command removes entries from the list. The current directory is always the first directory in the stack.</dd>
-</dl>
-<dl> 
- 
-<dd>Options, if supplied, have the following meanings:</dd>
-</dl> <dl> 
+<dd>Options, if supplied, have the following meanings:</dd></dl> <dl> 
 <dt><b>-c</b></dt> 
 <dd>Clears the directory stack by deleting all of the entries.</dd> 
 <dt><b>-l</b></dt> 
@@ -2047,25 +1956,17 @@ complete -D -F _completion_loader
 <p>The return value is 0 unless an invalid option is supplied or <i>n</i> indexes beyond the end of the directory stack.</p> <dl> 
 <dt><b>disown</b> [<b>-ar</b>] [<b>-h</b>] [<i>id</i> ...]</dt> 
 <dd>Without options, remove each <i>id</i> from the table of active jobs. Each <i>id</i> may be a job specification <i>jobspec</i> or a process ID <i>pid</i>; if <i>id</i> is a <i>pid</i>, <b>disown</b> uses the job containing <i>pid</i> as <i>jobspec</i>.</dd>
-</dl>
-<dl> 
- 
 <dd>If the <b>-h</b> option is supplied, <b>disown</b> does not remove the jobs corresponding to each <i>id</i> from the jobs table, but rather marks them so the shell does not send <small><b>SIGHUP</b></small> to the job if the shell receives a <b>SIGHUP</b>.</dd> 
  
 <dd>If no <i>id</i> is supplied, the <b>-a</b> option means to remove or mark all jobs; the <b>-r</b> option without an <i>id</i> argument removes or marks running jobs. If no <i>id</i> is supplied, and neither the <b>-a</b> nor the <b>-r</b> option is supplied, <b>disown</b> removes or marks the current job.</dd> 
  
-<dd>The return value is 0 unless an <i>id</i> does not specify a valid job.</dd>
-</dl>
+<dd>The return value is 0 unless an <i>id</i> does not specify a valid job.</dd></dl>
 <dl> 
 <dt><b>echo</b> [<b>-neE</b>] [<i>arg</i> ...]</dt> 
 <dd>Output the <i>arg</i>s, separated by spaces, followed by a newline. The return status is 0 unless a write error occurs. If <b>-n</b> is specified, the trailing newline is not printed.</dd>
-</dl>
-<dl> 
- 
 <dd>If the <b>-e</b> option is given, <b>echo</b> interprets the following backslash-escaped characters. The <b>-E</b> option disables interpretation of these escape characters, even on systems where they are interpreted by default. The <b>xpg_echo</b> shell option determines whether or not <b>echo</b> interprets any options and expands these escape characters. <b>echo</b> does not interpret <b>--</b> to mean the end of options.</dd> 
  
-<dd><b>echo</b> interprets the following escape sequences:</dd>
-</dl> <dl> 
+<dd><b>echo</b> interprets the following escape sequences:</dd></dl> <dl> 
 <dt><b>\a</b></dt> 
 <dd>alert (bell)</dd> 
 <dt><b>\b</b></dt> 
@@ -2073,7 +1974,7 @@ complete -D -F _completion_loader
 <dt><b>\c</b></dt> 
 <dd>suppress further output</dd> 
 <dt><b>\e</b></dt> 
-<dd></dd> 
+ 
 <dt><b>\E</b></dt> 
 <dd>an escape character</dd> 
 <dt><b>\f</b></dt> 
@@ -2100,9 +2001,6 @@ complete -D -F _completion_loader
 <p><b>echo</b> writes any unrecognized backslash-escaped characters unchanged.</p> <dl> 
 <dt><b>enable</b> [<b>-a</b>] [<b>-dnps</b>] [<b>-f</b> <i>filename</i>] [<i>name</i> ...]</dt> 
 <dd>Enable and disable builtin shell commands. Disabling a builtin allows an executable file which has the same name as a shell builtin to be executed without specifying a full pathname, even though the shell normally searches for builtins before files.</dd>
-</dl>
-<dl> 
- 
 <dd>If <b>-n</b> is supplied, each <i>name</i> is disabled; otherwise, <i>name</i>s are enabled. For example, to use the <b>test</b> binary found using <small><b>PATH</b></small> instead of the shell builtin version, run “enable -n test”.</dd> 
  
 <dd>If no <i>name</i> arguments are supplied, or if the <b>-p</b> option is supplied, print a list of shell builtins. With no other option arguments, the list consists of all enabled shell builtins. If <b>-n</b> is supplied, print only disabled builtins. If <b>-a</b> is supplied, the list printed includes all builtins, with an indication of whether or not each is enabled. The <b>-s</b> option means to restrict the output to the <small>POSIX</small> <i>special</i> builtins.</dd> 
@@ -2111,44 +2009,32 @@ complete -D -F _completion_loader
  
 <dd>If no options are supplied and a <i>name</i> is not a shell builtin, <b>enable</b> will attempt to load <i>name</i> from a shared object named <i>name</i>, as if the command were “enable -f <i>name name</i>”.</dd> 
  
-<dd>The return value is 0 unless a <i>name</i> is not a shell builtin or there is an error loading a new builtin from a shared object.</dd>
-</dl>
+<dd>The return value is 0 unless a <i>name</i> is not a shell builtin or there is an error loading a new builtin from a shared object.</dd></dl>
 <dl> 
 <dt><b>eval</b> [<i>arg</i> ...]</dt> 
 <dd>Concatenate the <i>arg</i>s together into a single command, separating them with spaces. <b>Bash</b> then reads and execute this command, and returns its exit status as the return status of <b>eval</b>. If there are no <i>args</i>, or only null arguments, <b>eval</b> returns 0.</dd> 
 <dt><b>exec</b> [<b>-cl</b>] [<b>-a</b> <i>name</i>] [<i>command</i> [<i>arguments</i>]]</dt> 
 <dd>If <i>command</i> is specified, it replaces the shell without creating a new process. <i>command</i> cannot be a shell builtin or function. The <i>arguments</i> become the arguments to <i>command</i>. If the <b>-l</b> option is supplied, the shell places a dash at the beginning of the zeroth argument passed to <i>command</i>. This is what <i><a href="/docs/linux/man/1-login/">login</a></i>(1) does. The <b>-c</b> option causes <i>command</i> to be executed with an empty environment. If <b>-a</b> is supplied, the shell passes <i>name</i> as the zeroth argument to the executed command.</dd>
-</dl>
-<dl> 
- 
 <dd>If <i>command</i> cannot be executed for some reason, a non-interactive shell exits, unless the <b>execfail</b> shell option is enabled. In that case, it returns a non-zero status. An interactive shell returns a non-zero status if the file cannot be executed. A subshell exits unconditionally if <b>exec</b> fails.</dd> 
  
-<dd>If <i>command</i> is not specified, any redirections take effect in the current shell, and the return status is 0. If there is a redirection error, the return status is 1.</dd>
-</dl>
+<dd>If <i>command</i> is not specified, any redirections take effect in the current shell, and the return status is 0. If there is a redirection error, the return status is 1.</dd></dl>
 <dl> 
 <dt><b>exit</b> [<i>n</i>]</dt> 
 <dd>Cause the shell to exit with a status of <i>n</i>. If <i>n</i> is omitted, the exit status is that of the last command executed. Any trap on <small><b>EXIT</b></small> is executed before the shell terminates.</dd> 
 <dt><b>export</b> [<b>-fn</b>] [<i>name</i>[=<i>value</i>]] ...</dt> 
-<dd></dd> 
+ 
 <dt><b>export -p [<b>-f</b>]</b></dt> 
 <dd>The supplied <i>names</i> are marked for automatic export to the environment of subsequently executed commands. If the <b>-f</b> option is given, the <i>names</i> refer to functions.</dd>
-</dl>
-<dl> 
- 
 <dd>The <b>-n</b> option unexports, or removes the export attribute, from each <i>name</i>. If no <i>names</i> are given, or if only the <b>-p</b> option is supplied, <b>export</b> displays a list of names of all exported variables on the standard output. Using <b>-p</b> and <b>-f</b> together displays exported functions. The <b>-p</b> option displays output in a form that may be reused as input.</dd> 
  
-<dd><b>export</b> allows the value of a variable to be set when it is exported or unexported by following the variable name with =<i>value</i>. This sets the value of the variable to <i>value</i> while modifying the export attribute. <b>export</b> returns an exit status of 0 unless an invalid option is encountered, one of the <i>names</i> is not a valid shell variable name, or <b>-f</b> is supplied with a <i>name</i> that is not a function.</dd>
-</dl>
+<dd><b>export</b> allows the value of a variable to be set when it is exported or unexported by following the variable name with =<i>value</i>. This sets the value of the variable to <i>value</i> while modifying the export attribute. <b>export</b> returns an exit status of 0 unless an invalid option is encountered, one of the <i>names</i> is not a valid shell variable name, or <b>-f</b> is supplied with a <i>name</i> that is not a function.</dd></dl>
 <dl> 
 <dt><b>false</b></dt> 
 <dd>Does nothing; returns a non-zero status.</dd> 
 <dt><b>fc</b> [<b>-e</b> <i>ename</i>] [<b>-lnr</b>] [<i>first</i>] [<i>last</i>]</dt> 
-<dd></dd> 
+ 
 <dt><b>fc</b> <b>-s</b> [<i>pat</i>=<i>rep</i>] [<i>cmd</i>]</dt> 
 <dd>The first form selects a range of commands from <i>first</i> to <i>last</i> from the history list and displays or edits and re-executes them. <i>First</i> and <i>last</i> may be specified as a string (to locate the last command beginning with that string) or as a number (an index into the history list, where a negative number is used as an offset from the current command number).</dd>
-</dl>
-<dl> 
- 
 <dd>When listing, a <i>first</i> or <i>last</i> of 0 is equivalent to -1 and -0 is equivalent to the current command (usually the <b>fc</b> command); otherwise 0 is equivalent to -1 and -0 is invalid. If <i>last</i> is not specified, it is set to the current command for listing (so that “fc -l -10” prints the last 10 commands) and to <i>first</i> otherwise. If <i>first</i> is not specified, it is set to the previous command for editing and -16 for listing.</dd> 
  
 <dd>If the <b>-l</b> option is supplied, the commands are listed on the standard output. The <b>-n</b> option suppresses the command numbers when listing. The <b>-r</b> option reverses the order of the commands.</dd> 
@@ -2159,16 +2045,12 @@ complete -D -F _completion_loader
  
 <dd>A useful alias to use with <b>fc</b> is “r=&quot;fc -s&quot;”, so that typing “r cc” runs the last command beginning with “cc” and typing “r” re-executes the last command.</dd> 
  
-<dd>If the first form is used, the return value is zero unless an invalid option is encountered or <i>first</i> or <i>last</i> specify history lines out of range. When editing and re-executing a file of commands, the return value is the value of the last command executed or failure if an error occurs with the temporary file. If the second form is used, the return status is that of the re-executed command, unless <i>cmd</i> does not specify a valid history entry, in which case <b>fc</b> returns a non-zero status.</dd>
-</dl>
+<dd>If the first form is used, the return value is zero unless an invalid option is encountered or <i>first</i> or <i>last</i> specify history lines out of range. When editing and re-executing a file of commands, the return value is the value of the last command executed or failure if an error occurs with the temporary file. If the second form is used, the return status is that of the re-executed command, unless <i>cmd</i> does not specify a valid history entry, in which case <b>fc</b> returns a non-zero status.</dd></dl>
 <dl> 
 <dt><b>fg</b> [<i>jobspec</i>]</dt> 
 <dd>Resume <i>jobspec</i> in the foreground, and make it the current job. If <i>jobspec</i> is not present, <b>fg</b> uses the shell's notion of the <i>current job</i>. The return value is that of the command placed into the foreground, or failure if run when job control is disabled or, when run with job control enabled, if <i>jobspec</i> does not specify a valid job or <i>jobspec</i> specifies a job that was started without job control.</dd> 
 <dt><b>getopts</b> <i>optstring</i> <i>name</i> [<i>arg</i> ...]</dt> 
 <dd><b>getopts</b> is used by shell scripts and functions to parse positional parameters and obtain options and their arguments. <i>optstring</i> contains the option characters to be recognized; if a character is followed by a colon, the option is expected to have an argument, which should be separated from it by white space. The colon and question mark characters may not be used as option characters.</dd>
-</dl>
-<dl> 
- 
 <dd>Each time it is invoked, <b>getopts</b> places the next option in the shell variable <i>name</i>, initializing <i>name</i> if it does not exist, and the index of the next argument to be processed into the variable <b>OPTIND</b>. <small><b>OPTIND</b></small> is initialized to 1 each time the shell or a shell script is invoked. When an option requires an argument, <b>getopts</b> places that argument into the variable <b>OPTARG</b>.</dd> 
  
 <dd>The shell does not reset <small><b>OPTIND</b></small> automatically; it must be manually reset between multiple calls to <b>getopts</b> within the same shell invocation to use a new set of parameters.</dd> 
@@ -2183,66 +2065,50 @@ complete -D -F _completion_loader
  
 <dd>If a required argument is not found, and <b>getopts</b> is not silent, it sets the value of <i>name</i> to a question mark (<b>?</b>), unsets <b>OPTARG</b>, and prints a diagnostic message. If <b>getopts</b> is silent, it sets the value of <i>name</i> to a colon (<b>:</b>) and sets <small><b>OPTARG</b></small> to the option character found.</dd> 
  
-<dd><b>getopts</b> returns true if an option, specified or unspecified, is found. It returns false if the end of options is encountered or an error occurs.</dd>
-</dl>
+<dd><b>getopts</b> returns true if an option, specified or unspecified, is found. It returns false if the end of options is encountered or an error occurs.</dd></dl>
 <dl> 
 <dt><b>hash</b> [<b>-lr</b>] [<b>-p</b> <i>filename</i>] [<b>-dt</b>] [<i>name</i>]</dt> 
 <dd>Each time <b>hash</b> is invoked, it remembers the full pathname of the command <i>name</i> as determined by searching the directories in <b>$PATH</b>. Any previously-remembered pathname associated with <i>name</i> is discarded. If the <b>-p</b> option is supplied, <b>hash</b> uses <i>filename</i> as the full pathname of the command.</dd>
-</dl>
-<dl> 
- 
 <dd>The <b>-r</b> option causes the shell to forget all remembered locations. Assigning to the <b>PATH</b> variable also clears all hashed filenames. The <b>-d</b> option causes the shell to forget the remembered location of each <i>name</i>.</dd> 
  
 <dd>If the <b>-t</b> option is supplied, <b>hash</b> prints the full pathname corresponding to each <i>name</i>. If multiple <i>name</i> arguments are supplied with <b>-t</b>, <b>hash</b> prints the <i>name</i> before the corresponding hashed full pathname. The <b>-l</b> option displays output in a format that may be reused as input.</dd> 
  
 <dd>If no arguments are given, or if only <b>-l</b> is supplied, <b>hash</b> prints information about remembered commands. The <b>-t</b>, <b>-d</b>, and <b>-p</b> options (the options that act on the <i>name</i> arguments) are mutually exclusive. Only one will be active. If more than one is supplied, <b>-t</b> has higher priority than <b>-p</b>, and both have higher priority than <b>-d</b>.</dd> 
  
-<dd>The return status is zero unless a <i>name</i> is not found or an invalid option is supplied.</dd>
-</dl>
+<dd>The return status is zero unless a <i>name</i> is not found or an invalid option is supplied.</dd></dl>
 <dl> 
 <dt><b>help</b> [<b>-dms</b>] [<i>pattern</i>]</dt> 
 <dd>Display helpful information about builtin commands. If <i>pattern</i> is specified, <b>help</b> gives detailed help on all commands matching <i>pattern</i> as described below; otherwise it displays a list of all the builtins and shell compound commands.</dd>
-</dl>
-<dl> 
- 
-<dd>Options, if supplied, have the follow meanings:</dd>
-</dl> <dl> 
+<dd>Options, if supplied, have the follow meanings:</dd></dl> <dl> 
 <dt><b>-d</b></dt> 
 <dd>Display a short description of each <i>pattern</i></dd> 
 <dt><b>-m</b></dt> 
 <dd>Display the description of each <i>pattern</i> in a manpage-like format</dd> 
 <dt><b>-s</b></dt> 
 <dd>Display only a short usage synopsis for each <i>pattern</i></dd>
-</dl> <dl> 
- 
 <dd>If <i>pattern</i> contains pattern matching characters (see <small><b>Pattern Matching</b></small> above) it's treated as a shell pattern and <b>help</b> prints the description of each help topic matching <i>pattern</i>.</dd> 
  
 <dd>If not, and <i>pattern</i> exactly matches the name of a help topic, <b>help</b> prints the description associated with that topic. Otherwise, <b>help</b> performs prefix matching and prints the descriptions of all matching help topics.</dd> 
  
-<dd>The return status is 0 unless no command matches <i>pattern</i>.</dd>
-</dl>
+<dd>The return status is 0 unless no command matches <i>pattern</i>.</dd></dl>
 <dl> 
 <dt><b>history [</b><i>n</i><b>]</b></dt> 
-<dd></dd> 
+ 
 <dt><b>history</b> <b>-c</b></dt> 
-<dd></dd> 
+ 
 <dt><b>history -d</b> <i>offset</i></dt> 
-<dd></dd> 
+ 
 <dt><b>history -d</b> <i>start</i>-<i>end</i></dt> 
-<dd></dd> 
+ 
 <dt><b>history</b> <b>-anrw</b> [<i>filename</i>]</dt> 
-<dd></dd> 
+ 
 <dt><b>history</b> <b>-p</b> <i>arg</i> [<i>arg</i> ...]</dt> 
-<dd></dd> 
+ 
 <dt><b>history</b> <b>-s</b> <i>arg</i> [<i>arg</i> ...]</dt> 
 <dd>With no options, display the command history list with numbers. Entries prefixed with a <b>*</b> have been modified. An argument of <i>n</i> lists only the last <i>n</i> entries. If the shell variable <small><b>HISTTIMEFORMAT</b></small> is set and not null, it is used as a format string for <i><a href="/docs/linux/man/3-strftime/">strftime</a></i>(3) to display the time stamp associated with each displayed history entry. If <b>history</b> uses <b>HISTTIMEFORMAT</b>, it does not print an intervening space between the formatted time stamp and the history entry.</dd>
-</dl>
-<dl> 
- 
 <dd>If <i>filename</i> is supplied, <b>history</b> uses it as the name of the history file; if not, it uses the value of <b>HISTFILE</b>. If <i>filename</i> is not supplied and <small><b>HISTFILE</b></small> is unset or null, the <b>-a, -n, -r,</b> and <b>-w</b> options have no effect.</dd> 
  
-<dd>Options, if supplied, have the following meanings:</dd>
-</dl> <dl> 
+<dd>Options, if supplied, have the following meanings:</dd></dl> <dl> 
 <dt><b>-c</b></dt> 
 <dd>Clear the history list by deleting all the entries. This can be used with the other options to replace the history list.</dd> 
 <dt><b>-d</b> <i>offset</i></dt> 
@@ -2261,15 +2127,12 @@ complete -D -F _completion_loader
 <dd>Perform history substitution on the following <i>args</i> and display the result on the standard output, without storing the results in the history list. Each <i>arg</i> must be quoted to disable normal history expansion.</dd> 
 <dt><b>-s</b></dt> 
 <dd>Store the <i>args</i> in the history list as a single entry. The last command in the history list is removed before adding the <i>args</i>.</dd>
-</dl> <dl> 
- 
 <dd>If the <small><b>HISTTIMEFORMAT</b></small> variable is set, <b>history</b> writes the time stamp information associated with each history entry to the history file, marked with the history comment character as described above. When the history file is read, lines beginning with the history comment character followed immediately by a digit are interpreted as timestamps for the following history entry.</dd> 
  
-<dd>The return value is 0 unless an invalid option is encountered, an error occurs while reading or writing the history file, an invalid <i>offset</i> or range is supplied as an argument to <b>-d</b>, or the history expansion supplied as an argument to <b>-p</b> fails.</dd>
-</dl>
+<dd>The return value is 0 unless an invalid option is encountered, an error occurs while reading or writing the history file, an invalid <i>offset</i> or range is supplied as an argument to <b>-d</b>, or the history expansion supplied as an argument to <b>-p</b> fails.</dd></dl>
 <dl> 
 <dt><b>jobs</b> [<b>-lnprs</b>] [ <i>jobspec</i> ... ]</dt> 
-<dd></dd> 
+ 
 <dt><b>jobs</b> <b>-x</b> <i>command</i> [ <i>args</i> ... ]</dt> 
 <dd>The first form lists the active jobs. The options have the following meanings:</dd>
 </dl> <dl> 
@@ -2283,43 +2146,32 @@ complete -D -F _completion_loader
 <dd>Display only running jobs.</dd> 
 <dt><b>-s</b></dt> 
 <dd>Display only stopped jobs.</dd>
-</dl> <dl> 
- 
 <dd>If <i>jobspec</i> is supplied, <b>jobs</b> restricts output to information about that job. The return status is 0 unless an invalid option is encountered or an invalid <i>jobspec</i> is supplied.</dd> 
  
-<dd>If the <b>-x</b> option is supplied, <b>jobs</b> replaces any <i>jobspec</i> found in <i>command</i> or <i>args</i> with the corresponding process group ID, and executes <i>command</i>, passing it <i>args</i>, returning its exit status.</dd>
-</dl>
+<dd>If the <b>-x</b> option is supplied, <b>jobs</b> replaces any <i>jobspec</i> found in <i>command</i> or <i>args</i> with the corresponding process group ID, and executes <i>command</i>, passing it <i>args</i>, returning its exit status.</dd></dl>
 <dl> 
 <dt><b>kill</b> [<b>-s</b> <i>sigspec</i> | <b>-n</b> <i>signum</i> | <b>-</b><i>sigspec</i>] <i>id</i> [ ... ]</dt> 
-<dd></dd> 
+ 
 <dt><b>kill</b> <b>-l</b>|<b>-L</b> [<i>sigspec</i> | <i>exit_status</i>]</dt> 
 <dd>Send the signal specified by <i>sigspec</i> or <i>signum</i> to the processes named by each <i>id</i>. Each <i>id</i> may be a job specification <i>jobspec</i> or a process ID <i>pid</i>. <i>sigspec</i> is either a case-insensitive signal name such as <small><b>SIGKILL</b></small> (with or without the <small><b>SIG</b></small> prefix) or a signal number; <i>signum</i> is a signal number. If <i>sigspec</i> is not supplied, then <b>kill</b> sends <b>SIGTERM</b>.</dd>
-</dl>
-<dl> 
- 
 <dd>The <b>-l</b> option lists the signal names. If any arguments are supplied when <b>-l</b> is given, <b>kill</b> lists the names of the signals corresponding to the arguments, and the return status is 0. The <i>exit_status</i> argument to <b>-l</b> is a number specifying either a signal number or the exit status of a process terminated by a signal; if it is supplied, <b>kill</b> prints the name of the signal that caused the process to terminate. <b>kill</b> assumes that process exit statuses are greater than 128; anything less than that is a signal number. The <b>-L</b> option is equivalent to <b>-l</b>.</dd> 
  
-<dd><b>kill</b> returns true if at least one signal was successfully sent, or false if an error occurs or an invalid option is encountered.</dd>
-</dl>
+<dd><b>kill</b> returns true if at least one signal was successfully sent, or false if an error occurs or an invalid option is encountered.</dd></dl>
 <dl> 
 <dt><b>let</b> <i>arg</i> [<i>arg</i> ...]</dt> 
 <dd>Each <i>arg</i> is evaluated as an arithmetic expression (see <small><b>ARITHMETIC EVALUATION</b></small> above). If the last <i>arg</i> evaluates to 0, <b>let</b> returns 1; otherwise <b>let</b> returns 0.</dd> 
 <dt><b>local</b> [<i>option</i>] [<i>name</i>[=<i>value</i>] ... | - ]</dt> 
 <dd>For each argument, create a local variable named <i>name</i> and assign it <i>value</i>. The <i>option</i> can be any of the options accepted by <b>declare</b>. When <b>local</b> is used within a function, it causes the variable <i>name</i> to have a visible scope restricted to that function and its children. It is an error to use <b>local</b> when not within a function.</dd>
-</dl>
-<dl> 
- 
 <dd>If <i>name</i> is -, it makes the set of shell options local to the function in which <b>local</b> is invoked: any shell options changed using the <b>set</b> builtin inside the function after the call to <b>local</b> are restored to their original values when the function returns. The restore is performed as if a series of <b>set</b> commands were executed to restore the values that were in place before the function.</dd> 
  
 <dd>With no operands, <b>local</b> writes a list of local variables to the standard output.</dd> 
  
-<dd>The return status is 0 unless <b>local</b> is used outside a function, an invalid <i>name</i> is supplied, or <i>name</i> is a readonly variable.</dd>
-</dl>
+<dd>The return status is 0 unless <b>local</b> is used outside a function, an invalid <i>name</i> is supplied, or <i>name</i> is a readonly variable.</dd></dl>
 <dl> 
 <dt><b>logout [<i>n</i>]</b></dt> 
 <dd>Exit a login shell, returning a status of <i>n</i> to the shell's parent.</dd> 
 <dt><b>mapfile</b> [<b>-d</b> <i>delim</i>] [<b>-n</b> <i>count</i>] [<b>-O</b> <i>origin</i>] [<b>-s</b> <i>count</i>] [<b>-t</b>] [<b>-u</b> <i>fd</i>] [<b>-C</b> <i>callback</i>] [<b>-c</b> <i>quantum</i>] [<i>array</i>]</dt> 
-<dd></dd> 
+ 
 <dt><b>readarray</b> [<b>-d</b> <i>delim</i>] [<b>-n</b> <i>count</i>] [<b>-O</b> <i>origin</i>] [<b>-s</b> <i>count</i>] [<b>-t</b>] [<b>-u</b> <i>fd</i>] [<b>-C</b> <i>callback</i>] [<b>-c</b> <i>quantum</i>] [<i>array</i>]</dt> 
 <dd>Read lines from the standard input, or from file descriptor <i>fd</i> if the <b>-u</b> option is supplied, into the indexed array variable <i>array</i>. The variable <small><b>MAPFILE</b></small> is the default <i>array</i>. Options, if supplied, have the following meanings:</dd>
 </dl> <dl> 
@@ -2339,14 +2191,11 @@ complete -D -F _completion_loader
 <dd>Evaluate <i>callback</i> each time <i>quantum</i> lines are read. The <b>-c</b> option specifies <i>quantum</i>.</dd> 
 <dt><b>-c</b></dt> 
 <dd>Specify the number of lines read between each call to <i>callback</i>.</dd>
-</dl> <dl> 
- 
 <dd>If <b>-C</b> is specified without <b>-c</b>, the default quantum is 5000. When <i>callback</i> is evaluated, it is supplied the index of the next array element to be assigned and the line to be assigned to that element as additional arguments. <i>callback</i> is evaluated after the line is read but before the array element is assigned.</dd> 
  
 <dd>If not supplied with an explicit origin, <b>mapfile</b> will clear <i>array</i> before assigning to it.</dd> 
  
-<dd><b>mapfile</b> returns zero unless an invalid option or option argument is supplied, <i>array</i> is invalid or unassignable, or if <i>array</i> is not an indexed array.</dd>
-</dl>
+<dd><b>mapfile</b> returns zero unless an invalid option or option argument is supplied, <i>array</i> is invalid or unassignable, or if <i>array</i> is not an indexed array.</dd></dl>
 <dl> 
 <dt><b>popd</b> [-<b>n</b>] [+<i>n</i>] [-<i>n</i>]</dt> 
 <dd>Remove entries from the directory stack. The elements are numbered from 0 starting at the first directory listed by <b>dirs</b>, so <b>popd</b> is equivalent to “popd +0.” With no arguments, <b>popd</b> removes the top directory from the stack, and changes to the new top directory. Arguments, if supplied, have the following meanings:</dd>
@@ -2357,22 +2206,15 @@ complete -D -F _completion_loader
 <dd>Remove the <i>n</i>th entry counting from the left of the list shown by <b>dirs</b>, starting with zero, from the stack. For example: “popd +0” removes the first directory, “popd +1” the second.</dd> 
 <dt><b>-</b><i>n</i></dt> 
 <dd>Remove the <i>n</i>th entry counting from the right of the list shown by <b>dirs</b>, starting with zero. For example: “popd -0” removes the last directory, “popd -1” the next to last.</dd>
-</dl> <dl> 
- 
 <dd>If the top element of the directory stack is modified, and the <i>-n</i> option was not supplied, <b>popd</b> uses the <b>cd</b> builtin to change to the directory at the top of the stack. If the <b>cd</b> fails, <b>popd</b> returns a non-zero value.</dd> 
  
 <dd>Otherwise, <b>popd</b> returns false if an invalid option is supplied, the directory stack is empty, or <i>n</i> specifies a non-existent directory stack entry.</dd> 
  
-<dd>If the <b>popd</b> command is successful, <b>bash</b> runs <b>dirs</b> to show the final contents of the directory stack, and the return status is 0.</dd>
-</dl>
+<dd>If the <b>popd</b> command is successful, <b>bash</b> runs <b>dirs</b> to show the final contents of the directory stack, and the return status is 0.</dd></dl>
 <dl> 
 <dt><b>printf</b> [<b>-v</b> <i>var</i>] <i>format</i> [<i>arguments</i>]</dt> 
 <dd>Write the formatted <i>arguments</i> to the standard output under the control of the <i>format</i>. The <b>-v</b> option assigns the output to the variable <i>var</i> rather than printing it to the standard output.</dd>
-</dl>
-<dl> 
- 
-<dd>The <i>format</i> is a character string which contains three types of objects: plain characters, which are simply copied to standard output, character escape sequences, which are converted and copied to the standard output, and format specifications, each of which causes printing of the next successive <i>argument</i>. In addition to the standard <i><a href="/docs/linux/man/3-printf/">printf</a></i>(3) format characters <b>cCsSndiouxXeEfFgGaA</b>, <b>printf</b> interprets the following additional format specifiers:</dd>
-</dl> <dl> 
+<dd>The <i>format</i> is a character string which contains three types of objects: plain characters, which are simply copied to standard output, character escape sequences, which are converted and copied to the standard output, and format specifications, each of which causes printing of the next successive <i>argument</i>. In addition to the standard <i><a href="/docs/linux/man/3-printf/">printf</a></i>(3) format characters <b>cCsSndiouxXeEfFgGaA</b>, <b>printf</b> interprets the following additional format specifiers:</dd></dl> <dl> 
 <dt><b>%b</b></dt> 
 <dd>causes <b>printf</b> to expand backslash escape sequences in the corresponding <i>argument</i> in the same way as <b>echo -e</b>.</dd> 
 <dt><b>%q</b></dt> 
@@ -2381,8 +2223,6 @@ complete -D -F _completion_loader
 <dd>like <b>%q</b>, but applies any supplied precision to the <i>argument</i> before quoting it.</dd> 
 <dt><b>%(<i>datefmt</i>)T</b></dt> 
 <dd>causes <b>printf</b> to output the date-time string resulting from using <i>datefmt</i> as a format string for <i><a href="/docs/linux/man/3-strftime/">strftime</a></i>(3). The corresponding <i>argument</i> is an integer representing the number of seconds since the epoch. This format specifier recognizes two special argument values: -1 represents the current time, and -2 represents the time the shell was invoked. If no argument is specified, conversion behaves as if -1 had been supplied. This is an exception to the usual <b>printf</b> behavior.</dd>
-</dl> <dl> 
- 
 <dd>The %b, %q, and %T format specifiers all use the field width and precision arguments from the format specification and write that many bytes from (or use that wide a field for) the expanded argument, which usually contains more characters than the original.</dd> 
  
 <dd>The %n format specifier accepts a corresponding argument that is treated as a shell variable name.</dd> 
@@ -2391,11 +2231,10 @@ complete -D -F _completion_loader
  
 <dd>Arguments to non-string format specifiers are treated as C constants, except that a leading plus or minus sign is allowed, and if the leading character is a single or double quote, the value is the numeric value of the following character, using the current locale.</dd> 
  
-<dd>The <i>format</i> is reused as necessary to consume all of the <i>arguments</i>. If the <i>format</i> requires more <i>arguments</i> than are supplied, the extra format specifications behave as if a zero value or null string, as appropriate, had been supplied. The return value is zero on success, non-zero if an invalid option is supplied or a write or assignment error occurs.</dd>
-</dl>
+<dd>The <i>format</i> is reused as necessary to consume all of the <i>arguments</i>. If the <i>format</i> requires more <i>arguments</i> than are supplied, the extra format specifications behave as if a zero value or null string, as appropriate, had been supplied. The return value is zero on success, non-zero if an invalid option is supplied or a write or assignment error occurs.</dd></dl>
 <dl> 
 <dt><b>pushd</b> [<b>-n</b>] [+<i>n</i>] [-<i>n</i>]</dt> 
-<dd></dd> 
+ 
 <dt><b>pushd</b> [<b>-n</b>] [<i>dir</i>]</dt> 
 <dd>Add a directory to the top of the directory stack, or rotate the stack, making the new top of the stack the current working directory. With no arguments, <b>pushd</b> exchanges the top two elements of the directory stack. Arguments, if supplied, have the following meanings:</dd>
 </dl> <dl> 
@@ -2407,24 +2246,17 @@ complete -D -F _completion_loader
 <dd>Rotates the stack so that the <i>n</i>th directory (counting from the right of the list shown by <b>dirs</b>, starting with zero) is at the top.</dd> 
 <dt><i>dir</i></dt> 
 <dd>Adds <i>dir</i> to the directory stack at the top.</dd>
-</dl> <dl> 
- 
 <dd>After the stack has been modified, if the <b>-n</b> option was not supplied, <b>pushd</b> uses the <b>cd</b> builtin to change to the directory at the top of the stack. If the <b>cd</b> fails, <b>pushd</b> returns a non-zero value.</dd> 
  
 <dd>Otherwise, if no arguments are supplied, <b>pushd</b> returns zero unless the directory stack is empty. When rotating the directory stack, <b>pushd</b> returns zero unless the directory stack is empty or <i>n</i> specifies a non-existent directory stack element.</dd> 
  
-<dd>If the <b>pushd</b> command is successful, <b>bash</b> runs <b>dirs</b> to show the final contents of the directory stack.</dd>
-</dl>
+<dd>If the <b>pushd</b> command is successful, <b>bash</b> runs <b>dirs</b> to show the final contents of the directory stack.</dd></dl>
 <dl> 
 <dt><b>pwd</b> [<b>-LP</b>]</dt> 
 <dd>Print the absolute pathname of the current working directory. The pathname printed contains no symbolic links if the <b>-P</b> option is supplied or the <b>-o physical</b> option to the <b>set</b> builtin command is enabled. If the <b>-L</b> option is used, the pathname printed may contain symbolic links. The return status is 0 unless an error occurs while reading the name of the current directory or an invalid option is supplied.</dd> 
 <dt><b>read</b> [<b>-Eers</b>] [<b>-a</b> <i>aname</i>] [<b>-d</b> <i>delim</i>] [<b>-i</b> <i>text</i>] [<b>-n</b> <i>nchars</i>] [<b>-N</b> <i>nchars</i>] [<b>-p</b> <i>prompt</i>] [<b>-t</b> <i>timeout</i>] [<b>-u</b> <i>fd</i>] [<i>name</i> ...]</dt> 
 <dd>Read one line from the standard input, or from the file descriptor <i>fd</i> supplied as an argument to the <b>-u</b> option, split it into words as described above under <b>Word Splitting</b>, and assign the first word to the first <i>name</i>, the second word to the second <i>name</i>, and so on. If there are more words than names, the remaining words and their intervening delimiters are assigned to the last <i>name</i>. If there are fewer words read from the input stream than names, the remaining names are assigned empty values. The characters in the value of the <small><b>IFS</b></small> variable are used to split the line into words using the same rules the shell uses for expansion (described above under <b>Word Splitting</b>). The backslash character (<b>\</b>) removes any special meaning for the next character read and is used for line continuation.</dd>
-</dl>
-<dl> 
- 
-<dd>Options, if supplied, have the following meanings:</dd>
-</dl> <dl> 
+<dd>Options, if supplied, have the following meanings:</dd></dl> <dl> 
 <dt><b>-a <i>aname</i></b></dt> 
 <dd>The words are assigned to sequential indices of the array variable <i>aname</i>, starting at 0. <i>aname</i> is unset before any new values are assigned. Other <i>name</i> arguments are ignored.</dd> 
 <dt><b>-d <i>delim</i></b></dt> 
@@ -2449,43 +2281,32 @@ complete -D -F _completion_loader
 <dd>Cause <b>read</b> to time out and return failure if it does not read a complete line of input (or a specified number of characters) within <i>timeout</i> seconds. <i>timeout</i> may be a decimal number with a fractional portion following the decimal point. This option is only effective if <b>read</b> is reading input from a terminal, pipe, or other special file; it has no effect when reading from regular files. If <b>read</b> times out, it saves any partial input read into the specified variable <i>name</i>, and the exit status is greater than 128. If <i>timeout</i> is 0, <b>read</b> returns immediately, without trying to read any data. In this case, the exit status is 0 if input is available on the specified file descriptor, or the read will return EOF, non-zero otherwise.</dd> 
 <dt><b>-u <i>fd</i></b></dt> 
 <dd>Read input from file descriptor <i>fd</i> instead of the standard input.</dd>
-</dl> <dl> 
- 
 <dd>Other than the case where <i>delim</i> is the empty string, <b>read</b> ignores any NUL characters in the input.</dd> 
  
 <dd>If no <i>names</i> are supplied, <b>read</b> assigns the line read, without the ending delimiter but otherwise unmodified, to the variable <b>REPLY</b>.</dd> 
  
-<dd>The exit status is zero, unless end-of-file is encountered, <b>read</b> times out (in which case the status is greater than 128), a variable assignment error (such as assigning to a readonly variable) occurs, or an invalid file descriptor is supplied as the argument to <b>-u</b>.</dd>
-</dl>
+<dd>The exit status is zero, unless end-of-file is encountered, <b>read</b> times out (in which case the status is greater than 128), a variable assignment error (such as assigning to a readonly variable) occurs, or an invalid file descriptor is supplied as the argument to <b>-u</b>.</dd></dl>
 <dl> 
 <dt><b>readonly</b> [<b>-aAf</b>] [<b>-p</b>] [<i>name</i>[=<i>word</i>] ...]</dt> 
 <dd>The given <i>names</i> are marked readonly; the values of these <i>names</i> may not be changed by subsequent assignment or unset. If the <b>-f</b> option is supplied, each <i>name</i> refers to a shell function. The <b>-a</b> option restricts the variables to indexed arrays; the <b>-A</b> option restricts the variables to associative arrays. If both options are supplied, <b>-A</b> takes precedence. If no <i>name</i> arguments are supplied, or if the <b>-p</b> option is supplied, print a list of all readonly names. The other options may be used to restrict the output to a subset of the set of readonly names. The <b>-p</b> option displays output in a format that may be reused as input.</dd>
-</dl>
-<dl> 
- 
 <dd><b>readonly</b> allows the value of a variable to be set at the same time the readonly attribute is changed by following the variable name with =<i>value</i>. This sets the value of the variable is to <i>value</i> while modifying the readonly attribute.</dd> 
  
-<dd>The return status is 0 unless an invalid option is encountered, one of the <i>names</i> is not a valid shell variable name, or <b>-f</b> is supplied with a <i>name</i> that is not a function.</dd>
-</dl>
+<dd>The return status is 0 unless an invalid option is encountered, one of the <i>names</i> is not a valid shell variable name, or <b>-f</b> is supplied with a <i>name</i> that is not a function.</dd></dl>
 <dl> 
 <dt><b>return</b> [<i>n</i>]</dt> 
 <dd>Stop executing a shell function or sourced file and return the value specified by <i>n</i> to its caller. If <i>n</i> is omitted, the return status is that of the last command executed. If <b>return</b> is executed by a trap handler, the last command used to determine the status is the last command executed before the trap handler. If <b>return</b> is executed during a <b>DEBUG</b> trap, the last command used to determine the status is the last command executed by the trap handler before <b>return</b> was invoked.</dd>
-</dl>
-<dl> 
- 
 <dd>When <b>return</b> is used to terminate execution of a script being executed by the <b>.</b> (<b>source</b>) command, it causes the shell to stop executing that script and return either <i>n</i> or the exit status of the last command executed within the script as the exit status of the script. If <i>n</i> is supplied, the return value is its least significant 8 bits.</dd> 
  
 <dd>Any command associated with the <b>RETURN</b> trap is executed before execution resumes after the function or script.</dd> 
  
-<dd>The return status is non-zero if <b>return</b> is supplied a non-numeric argument, or is used outside a function and not during execution of a script by <b>.</b> or <b>source</b>.</dd>
-</dl>
+<dd>The return status is non-zero if <b>return</b> is supplied a non-numeric argument, or is used outside a function and not during execution of a script by <b>.</b> or <b>source</b>.</dd></dl>
 <dl> 
 <dt><b>set</b> [<b>-abefhkmnptuvxBCEHPT</b>] [<b>-o</b> <i>option-name</i>] [<b>--</b>] [<b>-</b>] [<i>arg</i> ...]</dt> 
-<dd></dd> 
+ 
 <dt><b>set</b> [<b>+abefhkmnptuvxBCEHPT</b>] [<b>+o</b> <i>option-name</i>] [<b>--</b>] [<b>-</b>] [<i>arg</i> ...]</dt> 
-<dd></dd> 
+ 
 <dt><b>set -o</b></dt> 
-<dd></dd> 
+ 
 <dt><b>set +o</b></dt> 
 <dd>Without options, display the name and value of each shell variable in a format that can be reused as input for setting or resetting the currently-set variables. Read-only variables cannot be reset. In posix mode, only shell variables are listed. The output is sorted according to the current locale. When options are specified, they set or unset shell attributes. Any arguments remaining after option processing are treated as values for the positional parameters and are assigned, in order, to <b>$1</b>, <b>$2</b>, ..., <b>$<i>n</i></b>. Options, if specified, have the following meanings:</dd>
 </dl> <dl> 
@@ -2495,11 +2316,7 @@ complete -D -F _completion_loader
 <dd>Report the status of terminated background jobs immediately, rather than before the next primary prompt or after a foreground command terminates. This is effective only when job control is enabled.</dd> 
 <dt><b>-e</b></dt> 
 <dd>Exit immediately if a <i>pipeline</i> (which may consist of a single <i>simple command</i>), a <i>list</i>, or a <i>compound command</i> (see <small><b>SHELL GRAMMAR</b></small> above), exits with a non-zero status. The shell does not exit if the command that fails is part of the command list immediately following a <b>while</b> or <b>until</b> reserved word, part of the test following the <b>if</b> or <b>elif</b> reserved words, part of any command executed in a <b>&amp;&amp;</b> or <b>||</b> list except the command following the final <b>&amp;&amp;</b> or <b>||</b>, any command in a pipeline but the last (subject to the state of the <b>pipefail</b> shell option), or if the command's return value is being inverted with <b>!</b>. If a compound command other than a subshell returns a non-zero status because a command failed while <b>-e</b> was being ignored, the shell does not exit. A trap on <b>ERR</b>, if set, is executed before the shell exits. This option applies to the shell environment and each subshell environment separately (see <small><b>COMMAND EXECUTION ENVIRONMENT</b></small> above), and may cause subshells to exit before executing all the commands in the subshell.</dd>
-</dl>
-<dl> 
- 
-<dd>If a compound command or shell function executes in a context where <b>-e</b> is being ignored, none of the commands executed within the compound command or function body will be affected by the <b>-e</b> setting, even if <b>-e</b> is set and a command returns a failure status. If a compound command or shell function sets <b>-e</b> while executing in a context where <b>-e</b> is ignored, that setting will not have any effect until the compound command or the command containing the function call completes.</dd>
-</dl>
+<dd>If a compound command or shell function executes in a context where <b>-e</b> is being ignored, none of the commands executed within the compound command or function body will be affected by the <b>-e</b> setting, even if <b>-e</b> is set and a command returns a failure status. If a compound command or shell function sets <b>-e</b> while executing in a context where <b>-e</b> is ignored, that setting will not have any effect until the compound command or the command containing the function call completes.</dd></dl>
 <dl> 
 <dt><b>-f</b></dt> 
 <dd>Disable pathname expansion.</dd> 
@@ -2602,13 +2419,9 @@ complete -D -F _completion_loader
 <dd>Rename positional parameters from <i>n</i>+1 ... to <b>$1</b> <b>....</b> Parameters represented by the numbers <b>$#</b> down to <b>$#</b>-<i>n</i>+1 are unset. <i>n</i> must be a non-negative number less than or equal to <b>$#</b>. If <i>n</i> is 0, no parameters are changed. If <i>n</i> is not given, it is assumed to be 1. If <i>n</i> is greater than <b>$#</b>, the positional parameters are not changed. The return status is greater than zero if <i>n</i> is greater than <b>$#</b> or less than zero; otherwise 0.</dd> 
 <dt><b>shopt</b> [<b>-pqsu</b>] [<b>-o</b>] [<i>optname</i> ...]</dt> 
 <dd>Toggle the values of settings controlling optional shell behavior. The settings can be either those listed below, or, if the <b>-o</b> option is used, those available with the <b>-o</b> option to the <b>set</b> builtin command.</dd>
-</dl>
-<dl> 
- 
 <dd>With no options, or with the <b>-p</b> option, display a list of all settable options, with an indication of whether or not each is set; if any <i>optnames</i> are supplied, the output is restricted to those options. The <b>-p</b> option displays output in a form that may be reused as input.</dd> 
  
-<dd>Other options have the following meanings:</dd>
-</dl> <dl> 
+<dd>Other options have the following meanings:</dd></dl> <dl> 
 <dt><b>-s</b></dt> 
 <dd>Enable (set) each <i>optname</i>.</dd> 
 <dt><b>-u</b></dt> 
@@ -2644,17 +2457,17 @@ complete -D -F _completion_loader
 <dt><b>cmdhist</b></dt> 
 <dd>If set, <b>bash</b> attempts to save all lines of a multiple-line command in the same history entry. This allows easy re-editing of multi-line commands. This option is enabled by default, but only has an effect if command history is enabled, as described above under <b>HISTORY</b>.</dd> 
 <dt><b>compat31</b></dt> 
-<dd></dd> 
+ 
 <dt><b>compat32</b></dt> 
-<dd></dd> 
+ 
 <dt><b>compat40</b></dt> 
-<dd></dd> 
+ 
 <dt><b>compat41</b></dt> 
-<dd></dd> 
+ 
 <dt><b>compat42</b></dt> 
-<dd></dd> 
+ 
 <dt><b>compat43</b></dt> 
-<dd></dd> 
+ 
 <dt><b>compat44</b></dt> 
 <dd>These control aspects of the shell's compatibility mode (see <small><b>SHELL COMPATIBILITY MODE</b></small> below).</dd> 
 <dt><b>complete_fullquote</b></dt> 
@@ -2759,14 +2572,10 @@ complete -D -F _completion_loader
 <dt><b>suspend</b> [<b>-f</b>]</dt> 
 <dd>Suspend the execution of this shell until it receives a <small><b>SIGCONT</b></small> signal. A login shell, or a shell without job control enabled, cannot be suspended; the <b>-f</b> option will override this and force the suspension. The return status is 0 unless the shell is a login shell or job control is not enabled and <b>-f</b> is not supplied.</dd> 
 <dt><b>test</b> <i>expr</i></dt> 
-<dd></dd> 
+ 
 <dt><b>[</b> <i>expr</i> <b>]</b></dt> 
 <dd>Return a status of 0 (true) or 1 (false) depending on the evaluation of the conditional expression <i>expr</i>. Each operator and operand must be a separate argument. Expressions are composed of the primaries described above under <b>CONDITIONAL EXPRESSIONS</b>. <b>test</b> does not accept any options, nor does it accept and ignore an argument of <b>--</b> as signifying the end of options.</dd>
-</dl>
-<dl> 
- 
-<dd>Expressions may be combined using the following operators, listed in decreasing order of precedence. The evaluation depends on the number of arguments; see below. <b>test</b> uses operator precedence when there are five or more arguments.</dd>
-</dl> <dl> 
+<dd>Expressions may be combined using the following operators, listed in decreasing order of precedence. The evaluation depends on the number of arguments; see below. <b>test</b> uses operator precedence when there are five or more arguments.</dd></dl> <dl> 
 <dt><b>! <i>expr</i></b></dt> 
 <dd>True if <i>expr</i> is false.</dd> 
 <dt><b>( <i>expr</i> )</b></dt> 
@@ -2798,9 +2607,6 @@ complete -D -F _completion_loader
 <dd>Print the accumulated user and system times for the shell and for processes run from the shell. The return status is 0.</dd> 
 <dt><b>trap</b> [<b>-lpP</b>] [[<i>action</i>] <i>sigspec</i> ...]</dt> 
 <dd>The <i>action</i> is a command that is read and executed when the shell receives any of the signals <i>sigspec</i>. If <i>action</i> is absent (and there is a single <i>sigspec</i>) or <b>-</b>, each specified <i>sigspec</i> is reset to the value it had when the shell was started. If <i>action</i> is the null string the signal specified by each <i>sigspec</i> is ignored by the shell and by the commands it invokes.</dd>
-</dl>
-<dl> 
- 
 <dd>If no arguments are supplied, <b>trap</b> displays the actions associated with each trapped signal as a set of <b>trap</b> commands that can be reused as shell input to restore the current signal dispositions. If <b>-p</b> is given, and <i>action</i> is not present, then <b>trap</b> displays the actions associated with each <i>sigspec</i> or, if none are supplied, for all trapped signals, as a set of <b>trap</b> commands that can be reused as shell input to restore the current signal dispositions. The <b>-P</b> option behaves similarly, but displays only the actions associated with each <i>sigspec</i> argument. <b>-P</b> requires at least one <i>sigspec</i> argument. The <b>-P</b> or <b>-p</b> options may be used in a subshell environment (e.g., command substitution) and, as long as they are used before <b>trap</b> is used to change a signal's handling, will display the state of its parent's traps.</dd> 
  
 <dd>The <b>-l</b> option prints a list of signal names and their corresponding numbers. Each <i>sigspec</i> is either a signal name defined in &lt;<i>signal.h</i>&gt;, or a signal number. Signal names are case insensitive and the <small><b>SIG</b></small> prefix is optional. If <b>-l</b> is supplied with no <i>sigspec</i> arguments, it prints a list of valid signal names.</dd> 
@@ -2809,36 +2615,27 @@ complete -D -F _completion_loader
  
 <dd>If a <i>sigspec</i> is <b>ERR</b>, <i>action</i> is executed whenever a pipeline (which may consist of a single simple command), a list, or a compound command returns a non-zero exit status, subject to the following conditions. The <small><b>ERR</b></small> trap is not executed if the failed command is part of the command list immediately following a <b>while</b> or <b>until</b> reserved word, part of the test in an <i>if</i> statement, part of a command executed in a <b>&amp;&amp;</b> or <b>||</b> list except the command following the final <b>&amp;&amp;</b> or <b>||</b>, any command in a pipeline but the last (subject to the state of the <b>pipefail</b> shell option), or if the command's return value is being inverted using <b>!</b>. These are the same conditions obeyed by the <b>errexit</b> (<b>-e</b>) option.</dd> 
  
-<dd>When the shell is not interactive, signals ignored upon entry to the shell cannot be trapped or reset. Interactive shells permit trapping signals ignored on entry. Trapped signals that are not being ignored are reset to their original values in a subshell or subshell environment when one is created. The return status is false if any <i>sigspec</i> is invalid; otherwise <b>trap</b> returns true.</dd>
-</dl>
+<dd>When the shell is not interactive, signals ignored upon entry to the shell cannot be trapped or reset. Interactive shells permit trapping signals ignored on entry. Trapped signals that are not being ignored are reset to their original values in a subshell or subshell environment when one is created. The return status is false if any <i>sigspec</i> is invalid; otherwise <b>trap</b> returns true.</dd></dl>
 <dl> 
 <dt><b>true</b></dt> 
 <dd>Does nothing, returns a 0 status.</dd> 
 <dt><b>type</b> [<b>-aftpP</b>] <i>name</i> [<i>name</i> ...]</dt> 
 <dd>Indicate how each <i>name</i> would be interpreted if used as a command name.</dd>
-</dl>
-<dl> 
- 
 <dd>If the <b>-t</b> option is used, <b>type</b> prints a string which is one of <i>alias</i>, <i>keyword</i>, <i>function</i>, <i>builtin</i>, or <i>file</i> if <i>name</i> is an alias, shell reserved word, function, builtin, or executable file, respectively. If the <i>name</i> is not found, <b>type</b> prints nothing and returns a non-zero exit status.</dd> 
  
 <dd>If the <b>-p</b> option is used, <b>type</b> either returns the pathname of the executable file that would be found by searching <b>$PATH</b> for <i>name</i> or nothing if “type -t name” would not return <i>file</i>. The <b>-P</b> option forces a <small><b>PATH</b></small> search for each <i>name</i>, even if “type -t name” would not return <i>file</i>. If <i>name</i> is present in the table of hashed commands, <b>-p</b> and <b>-P</b> print the hashed value, which is not necessarily the file that appears first in <b>PATH</b>.</dd> 
  
 <dd>If the <b>-a</b> option is used, <b>type</b> prints all of the places that contain a command named <i>name</i>. This includes aliases, reserved words, functions, and builtins, but the path search options (<b>-p</b> and <b>-P</b>) can be supplied to restrict the output to executable files. <b>type</b> does not consult the table of hashed commands when using <b>-a</b> with <b>-p</b>, and only performs a <small><b>PATH</b></small> search for <i>name</i>.</dd> 
  
-<dd>The <b>-f</b> option suppresses shell function lookup, as with the <b>command</b> builtin. <b>type</b> returns true if all of the arguments are found, false if any are not found.</dd>
-</dl>
+<dd>The <b>-f</b> option suppresses shell function lookup, as with the <b>command</b> builtin. <b>type</b> returns true if all of the arguments are found, false if any are not found.</dd></dl>
 <dl> 
 <dt><b>ulimit</b> [<b>-HS</b>] <b>-a</b></dt> 
-<dd></dd> 
+ 
 <dt><b>ulimit</b> [<b>-HS</b>] [<b>-bcdefiklmnpqrstuvxPRT</b> [<i>limit</i>]]</dt> 
 <dd>Provides control over the resources available to the shell and to processes it starts, on systems that allow such control.</dd>
-</dl>
-<dl> 
- 
 <dd>The <b>-H</b> and <b>-S</b> options specify whether the hard or soft limit is set for the given resource. A hard limit cannot be increased by a non-root user once it is set; a soft limit may be increased up to the value of the hard limit. If neither <b>-H</b> nor <b>-S</b> is specified, <b>ulimit</b> sets both the soft and hard limits.</dd> 
  
-<dd>The value of <i>limit</i> can be a number in the unit specified for the resource or one of the special values <b>hard</b>, <b>soft</b>, or <b>unlimited</b>, which stand for the current hard limit, the current soft limit, and no limit, respectively. If <i>limit</i> is omitted, <b>ulimit</b> prints the current value of the soft limit of the resource, unless the <b>-H</b> option is given. When more than one resource is specified, the limit name and unit, if appropriate, are printed before the value. Other options are interpreted as follows:</dd>
-</dl> <dl> 
+<dd>The value of <i>limit</i> can be a number in the unit specified for the resource or one of the special values <b>hard</b>, <b>soft</b>, or <b>unlimited</b>, which stand for the current hard limit, the current soft limit, and no limit, respectively. If <i>limit</i> is omitted, <b>ulimit</b> prints the current value of the soft limit of the resource, unless the <b>-H</b> option is given. When more than one resource is specified, the limit name and unit, if appropriate, are printed before the value. Other options are interpreted as follows:</dd></dl> <dl> 
 <dt><b>-a</b></dt> 
 <dd>Report all current limits; no limits are set.</dd> 
 <dt><b>-b</b></dt> 
@@ -2894,9 +2691,6 @@ complete -D -F _completion_loader
 <dd>For each <i>name</i>, remove the corresponding variable or function. If the <b>-v</b> option is given, each <i>name</i> refers to a shell variable, and that variable is removed. If <b>-f</b> is specified, each <i>name</i> refers to a shell function, and the function definition is removed. If the <b>-n</b> option is supplied, and <i>name</i> is a variable with the <i>nameref</i> attribute, <i>name</i> will be unset rather than the variable it references. <b>-n</b> has no effect if the <b>-f</b> option is supplied. Read-only variables and functions may not be unset. When variables or functions are removed, they are also removed from the environment passed to subsequent commands. If no options are supplied, each <i>name</i> refers to a variable; if there is no variable by that name, a function with that name, if any, is unset. Some shell variables may not be unset. If any of <b>BASH_ALIASES</b>, <b>BASH_ARGV0</b>, <b>BASH_CMDS</b>, <b>BASH_COMMAND</b>, <b>BASH_SUBSHELL</b>, <b>BASHPID</b>, <b>COMP_WORDBREAKS</b>, <b>DIRSTACK</b>, <b>EPOCHREALTIME</b>, <b>EPOCHSECONDS</b>, <b>FUNCNAME</b>, <b>GROUPS</b>, <b>HISTCMD</b>, <b>LINENO</b>, <b>RANDOM</b>, <b>SECONDS</b>, or <small><b>SRANDOM</b></small> are unset, they lose their special properties, even if they are subsequently reset. The exit status is true unless a <i>name</i> is readonly or may not be unset.</dd> 
 <dt><b>wait</b> [<b>-fn</b>] [<b>-p</b> <i>varname</i>] [<i>id</i> ...]</dt> 
 <dd>Wait for each specified child process <i>id</i> and return the termination status of the last <i>id</i>. Each <i>id</i> may be a process ID <i>pid</i> or a job specification <i>jobspec</i>; if a jobspec is supplied, <b>wait</b> waits for all processes in the job.</dd>
-</dl>
-<dl> 
- 
 <dd>If no options or <i>id</i>s are supplied, <b>wait</b> waits for all running background jobs and the last-executed process substitution, if its process id is the same as <b>$!</b>, and the return status is zero.</dd> 
  
 <dd>If the <b>-n</b> option is supplied, <b>wait</b> waits for any one of the given <i>id</i>s or, if no <i>id</i>s are supplied, any job or process substitution, to complete and returns its exit status. If none of the supplied <i>id</i>s is a child of the shell, or if no <i>id</i>s are supplied and the shell has no unwaited-for children, the exit status is 127.</dd> 
@@ -2905,8 +2699,7 @@ complete -D -F _completion_loader
  
 <dd>Supplying the <b>-f</b> option, when job control is enabled, forces <b>wait</b> to wait for each <i>id</i> to terminate before returning its status, instead of returning when it changes status.</dd> 
  
-<dd>If none of the <i>id</i>s specify one of the shell's active child processes, the return status is 127. If <b>wait</b> is interrupted by a signal, any <i>varname</i> will remain unset, and the return status will be greater than 128, as described under <b>SIGNALS</b> above. Otherwise, the return status is the exit status of the last <i>id</i>.</dd>
-</dl> <h2>SHELL COMPATIBILITY MODE</h2>
+<dd>If none of the <i>id</i>s specify one of the shell's active child processes, the return status is 127. If <b>wait</b> is interrupted by a signal, any <i>varname</i> will remain unset, and the return status will be greater than 128, as described under <b>SIGNALS</b> above. Otherwise, the return status is the exit status of the last <i>id</i>.</dd></dl> <h2>SHELL COMPATIBILITY MODE</h2>
 <p>Bash-4.0 introduced the concept of a <i>shell compatibility level</i>, specified as a set of options to the shopt builtin (<b>compat31</b>, <b>compat32</b>, <b>compat40</b>, <b>compat41</b>, and so on). There is only one current compatibility level — each option is mutually exclusive. The compatibility level is intended to allow users to select behavior from previous versions that is incompatible with newer versions while they migrate scripts to use current features and behavior. It's intended to be a temporary solution.</p>
 <p>This section does not mention behavior that is standard for a particular version (e.g., setting <b>compat32</b> means that quoting the right hand side of the regexp matching operator quotes special regexp characters in the word, which is default behavior in bash-3.2 and subsequent versions).</p>
 <p>If a user enables, say, <b>compat32</b>, it may affect the behavior of other compatibility levels up to and including the current compatibility level. The idea is that each compatibility level controls behavior that changed in that version of <b>bash</b>, but that behavior may have been present in earlier versions. For instance, the change to use locale-based comparisons with the <b>[[</b> command came in bash-4.1, and earlier versions used ASCII-based comparisons, so enabling <b>compat32</b> will enable ASCII-based comparisons as well. That granularity may not be sufficient for all uses, and as a result users should employ compatibility levels carefully. Read the documentation for a particular feature to find out the current behavior.</p>
@@ -2916,49 +2709,49 @@ complete -D -F _completion_loader
 <p>The following table describes the behavior changes controlled by each compatibility level setting. The <b>compat</b><i>NN</i> tag is used as shorthand for setting the compatibility level to <i>NN</i> using one of the following mechanisms. For versions prior to bash-5.0, the compatibility level may be set using the corresponding <b>compat</b><i>NN</i> shopt option. For bash-4.3 and later versions, the <small><b>BASH_COMPAT</b></small> variable is preferred, and it is required for bash-5.1 and later versions.</p>
 <dl> 
 <dt><b>compat31</b></dt> 
-<dd></dd>
+
 </dl> <dl> 
 <dt>•</dt> 
 <dd>Quoting the rhs of the <b>[[</b> command's regexp matching operator (=~) has no special effect.</dd>
 </dl> <dl> 
 <dt><b>compat32</b></dt> 
-<dd></dd>
+
 </dl> <dl> 
 <dt>•</dt> 
 <dd>The <b>&lt;</b> and <b>&gt;</b> operators to the <b>[[</b> command do not consider the current locale when comparing strings; they use ASCII ordering.</dd>
 </dl> <dl> 
 <dt><b>compat40</b></dt> 
-<dd></dd>
+
 </dl> <dl> 
 <dt>•</dt> 
 <dd>The <b>&lt;</b> and <b>&gt;</b> operators to the <b>[[</b> command do not consider the current locale when comparing strings; they use ASCII ordering. <b>Bash</b> versions prior to bash-4.1 use ASCII collation and <i><a href="/docs/linux/man/3-strcmp/">strcmp</a></i>(3); bash-4.1 and later use the current locale's collation sequence and <i><a href="/docs/linux/man/3-strcoll/">strcoll</a></i>(3).</dd>
 </dl> <dl> 
 <dt><b>compat41</b></dt> 
-<dd></dd>
+
 </dl> <ul> <li>In posix mode, <b>time</b> may be followed by options and still be recognized as a reserved word (this is <small>POSIX</small> interpretation 267).</li> <li>In <i>posix</i> mode, the parser requires that an even number of single quotes occur in the <i>word</i> portion of a double-quoted parameter expansion and treats them specially, so that characters within the single quotes are considered quoted (this is <small>POSIX</small> interpretation 221).</li>
 </ul> <dl> 
 <dt><b>compat42</b></dt> 
-<dd></dd>
+
 </dl> <ul> <li>The replacement string in double-quoted pattern substitution does not undergo quote removal, as it does in versions after bash-4.2.</li> <li>In posix mode, single quotes are considered special when expanding the <i>word</i> portion of a double-quoted parameter expansion and can be used to quote a closing brace or other special character (this is part of <small>POSIX</small> interpretation 221); in later versions, single quotes are not special within double-quoted word expansions.</li>
 </ul> <dl> 
 <dt><b>compat43</b></dt> 
-<dd></dd>
+
 </dl> <ul> <li>Word expansion errors are considered non-fatal errors that cause the current command to fail, even in posix mode (the default behavior is to make them fatal errors that cause the shell to exit).</li> <li>When executing a shell function, the loop state (while/until/etc.) is not reset, so <b>break</b> or <b>continue</b> in that function will break or continue loops in the calling context. Bash-4.4 and later reset the loop state to prevent this.</li>
 </ul> <dl> 
 <dt><b>compat44</b></dt> 
-<dd></dd>
+
 </dl> <ul> <li>The shell sets up the values used by <small><b>BASH_ARGV</b></small> and <small><b>BASH_ARGC</b></small> so they can expand to the shell's positional parameters even if extended debugging mode is not enabled.</li> <li>A subshell inherits loops from its parent context, so <b>break</b> or <b>continue</b> will cause the subshell to exit. Bash-5.0 and later reset the loop state to prevent the exit</li> <li>Variable assignments preceding builtins like <b>export</b> and <b>readonly</b> that set attributes continue to affect variables with the same name in the calling environment even if the shell is not in posix mode.</li>
 </ul> <dl> 
 <dt><b>compat50</b></dt> 
-<dd></dd>
+
 </dl> <ul> <li>Bash-5.1 changed the way <small><b>$RANDOM</b></small> is generated to introduce slightly more randomness. If the shell compatibility level is set to 50 or lower, it reverts to the method from bash-5.0 and previous versions, so seeding the random number generator by assigning a value to <small><b>RANDOM</b></small> will produce the same sequence as in bash-5.0.</li> <li>If the command hash table is empty, bash versions prior to bash-5.1 printed an informational message to that effect, even when producing output that can be reused as input. Bash-5.1 suppresses that message when the <b>-l</b> option is supplied.</li>
 </ul> <dl> 
 <dt><b>compat51</b></dt> 
-<dd></dd>
+
 </dl> <ul> <li>The <b>unset</b> builtin treats attempts to unset array subscripts <b>@</b> and <b>*</b> differently depending on whether the array is indexed or associative, and differently than in previous versions.</li> <li>Arithmetic commands ( <b>((</b>...<b>))</b> ) and the expressions in an arithmetic for statement can be expanded more than once.</li> <li>Expressions used as arguments to arithmetic operators in the <b>[[</b> conditional command can be expanded more than once.</li> <li>The expressions in substring parameter brace expansion can be expanded more than once.</li> <li>The expressions in the <b>$((</b>...<b>))</b> word expansion can be expanded more than once.</li> <li>Arithmetic expressions used as indexed array subscripts can be expanded more than once.</li> <li><b>test -v</b>, when given an argument of <b>A[@]</b>, where <b>A</b> is an existing associative array, will return true if the array has any set elements. Bash-5.2 will look for and report on a key named <b>@</b>.</li> <li>The ${<i>parameter</i><b>[:]=</b><i>value</i>} word expansion will return <i>value</i>, before any variable-specific transformations have been performed (e.g., converting to lowercase). Bash-5.2 will return the final value assigned to the variable.</li> <li>Parsing command substitutions will behave as if extended globbing (see the description of the <b>shopt</b> builtin above) is enabled, so that parsing a command substitution containing an extglob pattern (say, as part of a shell function) will not fail. This assumes the intent is to enable extglob before the command is executed and word expansions are performed. It will fail at word expansion time if extglob hasn't been enabled by the time the command is executed.</li>
 </ul> <dl> 
 <dt><b>compat52</b></dt> 
-<dd></dd>
+
 </dl> <ul> <li>The <b>test</b> builtin uses its historical algorithm to parse parenthesized subexpressions when given five or more arguments.</li> <li>If the <b>-p</b> or <b>-P</b> option is supplied to the <b>bind</b> builtin, <b>bind</b> treats any arguments remaining after option processing as bindable command names, and displays any key sequences bound to those commands, instead of treating the arguments as key sequences to bind.</li>
 </ul> <h2>RESTRICTED SHELL</h2>
 <p>If <b>bash</b> is started with the name <b>rbash</b>, or the <b>-r</b> option is supplied at invocation, the shell becomes <i>restricted</i>. A restricted shell is used to set up an environment more controlled than the standard shell. It behaves identically to <b>bash</b> with the exception that the following are disallowed or not performed:</p>
@@ -2968,21 +2761,21 @@ complete -D -F _completion_loader
 <p>When a command that is found to be a shell script is executed (see <small><b>COMMAND EXECUTION</b></small> above), <b>rbash</b> turns off any restrictions in the shell spawned to execute the script.</p> <h2>SEE ALSO</h2>
 <dl> 
 <dt><i>Bash Reference Manual</i>, Brian Fox and Chet Ramey</dt> 
-<dd></dd> 
+ 
 <dt><i>The Gnu Readline Library</i>, Brian Fox and Chet Ramey</dt> 
-<dd></dd> 
+ 
 <dt><i>The Gnu History Library</i>, Brian Fox and Chet Ramey</dt> 
-<dd></dd> 
+ 
 <dt><i>Portable Operating System Interface (POSIX) Part 2: Shell and Utilities</i>, IEEE —</dt> 
 <dd>http://pubs.opengroup.org/onlinepubs/9799919799/</dd> 
 <dt>http://tiswww.case.edu/~chet/bash/POSIX — a description of posix mode</dt> 
-<dd></dd> 
+ 
 <dt><i><a href="/docs/linux/man/1-sh/">sh</a></i>(1), <i>ksh</i>(1), <i><a href="/docs/linux/man/1-csh/">csh</a></i>(1)</dt> 
-<dd></dd> 
+ 
 <dt><i><a href="/docs/linux/man/1-emacs/">emacs</a></i>(1), <i><a href="/docs/linux/man/1-vi/">vi</a></i>(1)</dt> 
-<dd></dd> 
+ 
 <dt><i><a href="/docs/linux/man/3-readline/">readline</a></i>(3)</dt> 
-<dd></dd>
+
 </dl> <h2>FILES</h2>
 <dl> 
 <dt><i>/bin/bash</i></dt> 
@@ -3012,15 +2805,15 @@ complete -D -F _completion_loader
 
 <dl> 
 <dt>The version number of <b>bash</b></dt> 
-<dd></dd> 
+ 
 <dt>The hardware and operating system</dt> 
-<dd></dd> 
+ 
 <dt>The compiler used to compile</dt> 
-<dd></dd> 
+ 
 <dt>A description of the bug behavior</dt> 
-<dd></dd> 
+ 
 <dt>A short script or “recipe” which exercises the bug</dt> 
-<dd></dd>
+
 </dl>
 <p><i>bashbug</i> inserts the first three items automatically into the template it provides for filing a bug report.</p>
 <p>Comments and bug reports concerning this manual page should be directed to <i>chet.ramey@case.edu</i>.</p> <h2>BUGS</h2>
