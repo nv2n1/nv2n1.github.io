@@ -8,77 +8,59 @@ url: "/docs/linux/man/3-clock_getcpuclockid/"
 description: "clock_getcpuclockid – obtain ID of a process CPU-time clock"
 ---
 
-<p> clock_getcpuclockid &#8211; obtain ID of a process CPU-time clock </p>
-<h2>SYNOPSIS</h2>
-<p> <code>#include &lt;time.h&gt;</code> </p>
-<pre><code>
-int clock_getcpuclockid(pid_t pid, clockid_t *clockid);
-</code></pre>
-<p> Link with <i>-lrt</i> (only for glibc versions before 2.17). </p>
-<p> Feature Test Macro Requirements for glibc (see <code><a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a></code>(7)): </p>
-<p> <code>clock_getcpuclockid</code>():</p>
-<dl>
-<dd> _POSIX_C_SOURCE&nbsp;&gt;=&nbsp;200112L</dd></dl>
-<h2>DESCRIPTION</h2>
-<p> The <code>clock_getcpuclockid</code>() function obtains the ID of the CPU-time clock of the process whose ID is <i>pid</i>, and returns it in the location pointed to by <i>clockid</i>. If <i>pid</i> is zero, then the clock ID of the CPU-time clock of the calling process is returned.</p>
-<h2>RETURN VALUE</h2>
-<p> On success, <code>clock_getcpuclockid</code>() returns 0; on error, it returns one of the positive error numbers listed in ERRORS.</p>
-<h2>ERRORS</h2>
-<dl>
-<dt><code>ENOSYS</code></dt>
-<dd> The kernel does not support obtaining the per-process CPU-time clock of another process, and <i>pid</i> does not specify the calling process.</dd>
-<dt><code>EPERM</code></dt>
-<dd> The caller does not have permission to access the CPU-time clock of the process specified by <i>pid</i>. (Specified in POSIX.1-2001; does not occur on Linux unless the kernel does not support obtaining the per-process CPU-time clock of another process.)</dd>
-<dt><code>ESRCH</code></dt>
-<dd> There is no process with the ID <i>pid</i>.</dd></dl>
-<h2>VERSIONS</h2>
-<p> The <code>clock_getcpuclockid</code>() function is available in glibc since version 2.2.</p>
-<h2>ATTRIBUTES</h2>
-<p> For an explanation of the terms used in this section, see <code><a href="/docs/linux/man/7-attributes/">attributes</a></code>(7). </p>
-<table BORDER>
-<tr VALIGN=top>
-<td><code>Interface</code></td>
-<td><code>Attribute</code></td>
-<td><code>Value</code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td> <code>clock_getcpuclockid</code>() </td>
-<td>Thread safety</td>
-<td>MT-Safe
-</td>
-</tr>
-</table>
-<h2>CONFORMING TO</h2>
-<p> POSIX.1-2001, POSIX.1-2008.</p>
-<h2>NOTES</h2>
-<p> Calling <code><a href="/docs/linux/man/2-clock_gettime/">clock_gettime</a></code>(2) with the clock ID obtained by a call to <code>clock_getcpuclockid</code>() with a <i>pid</i> of 0, is the same as using the clock ID <code>CLOCK_PROCESS_CPUTIME_ID</code>.</p>
-<h2>EXAMPLES</h2>
-<p> The example program below obtains the CPU-time clock ID of the process whose ID is given on the command line, and then uses <code><a href="/docs/linux/man/2-clock_gettime/">clock_gettime</a></code>(2) to obtain the time on that clock. An example run is the following: </p>
-<p> $<code> ./a.out 1</code> # Show CPU clock of init process CPU-time clock for PID 1 is 2.213466748 seconds</p>
-<h3>Program source</h3>
-<p> #define _XOPEN_SOURCE 600 #include &lt;stdint.h&gt; #include &lt;stdio.h&gt; #include &lt;unistd.h&gt; #include &lt;stdlib.h&gt; #include &lt;time.h&gt; </p>
-<p> int main(int argc, char *argv[]) {<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;clockid_t clockid;<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;struct timespec ts; </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(argc&nbsp;!=&nbsp;2)&nbsp;{<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fprintf(stderr,&nbsp;&quot;%s&nbsp;&lt;process-ID&gt;
-&quot;, argv[0]);<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_FAILURE);<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;} </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(clock_getcpuclockid(atoi(argv[1]),&nbsp;&amp;clockid)&nbsp;!=&nbsp;0)&nbsp;{<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;perror(&quot;clock_getcpuclockid&quot;);<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_FAILURE);<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;} </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(clock_gettime(clockid,&nbsp;&amp;ts)&nbsp;==&nbsp;-1)&nbsp;{<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;perror(&quot;clock_gettime&quot;);<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_FAILURE);<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;} </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;CPU-time clock for PID&nbsp;%s is&nbsp;%jd.%09ld seconds
-&quot;,<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;argv[1],&nbsp;(intmax_t)&nbsp;ts.tv_sec, ts.tv_nsec);<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_SUCCESS); }</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/2-clock_getres/">clock_getres</a></code>(2), <code><a href="/docs/linux/man/2-timer_create/">timer_create</a></code>(2), <code><a href="/docs/linux/man/3-pthread_getcpuclockid/">pthread_getcpuclockid</a></code>(3), <code><a href="/docs/linux/man/7-time/">time</a></code>(7)</p>
-<h2>COLOPHON</h2>
-<p> This page is part of release 5.10 of the Linux <i>man-pages</i> project. A description of the project, information about reporting bugs, and the latest version of this page, can be found at <a rel="nofollow" href="https://www.kernel.org/doc/man-pages/.">https://www.kernel.org/doc/man-pages/.</a> </p>
+<p>clock_getcpuclockid – obtain ID of a process CPU-time clock</p> <h2>LIBRARY</h2>
+<p>Standard C library (<i>libc</i>, <i>-lc</i>), since glibc 2.17</p>
+<p>Before glibc 2.17, Real-time library (<i>librt</i>, <i>-lrt</i>)</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;time.h&gt;
+int clock_getcpuclockid(pid_t pid, clockid_t *clockid);</code></pre><p>Feature Test Macro Requirements for glibc (see <a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a>(7)):</p><p>clock_getcpuclockid():</p><pre><code>    _POSIX_C_SOURCE &gt;= 200112L</code></pre><h2>DESCRIPTION</h2>
+<p>The <b>clock_getcpuclockid</b>() function obtains the ID of the CPU-time clock of the process whose ID is <i>pid</i>, and returns it in the location pointed to by <i>clockid</i>. If <i>pid</i> is zero, then the clock ID of the CPU-time clock of the calling process is returned.</p> <h2>RETURN VALUE</h2>
+<p>On success, <b>clock_getcpuclockid</b>() returns 0; on error, it returns one of the positive error numbers listed in ERRORS.</p> <h2>ERRORS</h2>
+<dl> 
+<dt><b>ENOSYS</b></dt> 
+<dd>The kernel does not support obtaining the per-process CPU-time clock of another process, and <i>pid</i> does not specify the calling process.</dd> 
+<dt><b>EPERM</b></dt> 
+<dd>The caller does not have permission to access the CPU-time clock of the process specified by <i>pid</i>. (Specified in POSIX.1-2001; does not occur on Linux unless the kernel does not support obtaining the per-process CPU-time clock of another process.)</dd> 
+<dt><b>ESRCH</b></dt> 
+<dd>There is no process with the ID <i>pid</i>.</dd>
+</dl> <h2>ATTRIBUTES</h2>
+<p>For an explanation of the terms used in this section, see <b><a href="/docs/linux/man/7-attributes/">attributes</a></b>(7).</p>
+<table border="1" style="border-style: solid;"> <tr> <td><b>Interface</b></td> <td><b>Attribute</b></td> <td><b>Value</b></td> </tr> <tr> <td>clock_getcpuclockid ()</td> <td>Thread safety</td> <td>MT-Safe</td> </tr>
+</table> <h2>STANDARDS</h2>
+<p>POSIX.1-2008.</p> <h2>HISTORY</h2>
+<p>glibc 2.2. POSIX.1-2001.</p> <h2>NOTES</h2>
+<p>Calling <b><a href="/docs/linux/man/2-clock_gettime/">clock_gettime</a></b>(2) with the clock ID obtained by a call to <b>clock_getcpuclockid</b>() with a <i>pid</i> of 0, is the same as using the clock ID <b>CLOCK_PROCESS_CPUTIME_ID</b>.</p> <h2>EXAMPLES</h2>
+<p>The example program below obtains the CPU-time clock ID of the process whose ID is given on the command line, and then uses <b><a href="/docs/linux/man/2-clock_gettime/">clock_gettime</a></b>(2) to obtain the time on that clock. An example run is the following:</p>
+
+<pre>$<b> ./a.out 1</b>                 # Show CPU clock of init process
+CPU-time clock for PID 1 is 2.213466748 seconds
+</pre><h3>Program source</h3>
+
+<pre>#define _XOPEN_SOURCE 600
+#include &lt;stdint.h&gt;
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;time.h&gt;
+#include &lt;unistd.h&gt;
+int
+main(int argc, char *argv[])
+{
+    clockid_t clockid;
+    struct timespec ts;
+    if (argc != 2) {
+        fprintf(stderr, &quot;%s &lt;process-ID&gt;\n&quot;, argv[0]);
+        exit(EXIT_FAILURE);
+    }
+    if (clock_getcpuclockid(atoi(argv[1]), &amp;clockid) != 0) {
+        perror(&quot;clock_getcpuclockid&quot;);
+        exit(EXIT_FAILURE);
+    }
+    if (clock_gettime(clockid, &amp;ts) == -1) {
+        perror(&quot;clock_gettime&quot;);
+        exit(EXIT_FAILURE);
+    }
+    printf(&quot;CPU-time clock for PID %s is %jd.%09ld seconds\n&quot;,
+           argv[1], (intmax_t) ts.tv_sec, ts.tv_nsec);
+    exit(EXIT_SUCCESS);
+}
+</pre> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/2-clock_getres/">clock_getres</a></b>(2), <b><a href="/docs/linux/man/2-timer_create/">timer_create</a></b>(2), <b><a href="/docs/linux/man/3-pthread_getcpuclockid/">pthread_getcpuclockid</a></b>(3), <b><a href="/docs/linux/man/7-time/">time</a></b>(7)</p>

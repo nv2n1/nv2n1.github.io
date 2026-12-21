@@ -5,100 +5,60 @@ name: "clock_getres"
 section: "3"
 letter: "c"
 url: "/docs/linux/man/3-clock_getres/"
-description: "clock_getres, clock_gettime, clock_settime – clock and time functions"
+description: "clock_getres, clock_gettime, clock_settime – clock and timer functions"
 ---
 
-<p> clock_getres, clock_gettime, clock_settime &#8211; clock and time functions </p>
-<h2>SYNOPSIS</h2>
-<p> <code>#include &lt;time.h&gt;</code> </p>
-<p> <code>int clock_getres(clockid_t </code><i>clk_id</i><code>, struct timespec *</code><i>res</i><code>);</code> </p>
-<p> <code>int clock_gettime(clockid_t </code><i>clk_id</i><code>, struct timespec *</code><i>tp</i><code>);</code> </p>
-<p> <code>int clock_settime(clockid_t </code><i>clk_id</i><code>, const struct timespec *</code><i>tp</i><code>);</code> </p>
-<p> Link with <i>-lrt</i> (only for glibc versions before 2.17). </p>
-<p> Feature Test Macro Requirements for glibc (see <code><a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a></code>(7)): </p>
-<p> <code>clock_getres</code>(), <code>clock_gettime</code>(), <code>clock_settime</code>():</p>
-<dl>
-<dd> _POSIX_C_SOURCE&nbsp;&gt;=&nbsp;199309L</dd></dl>
-<h2>DESCRIPTION</h2>
-<p> The function <code>clock_getres</code>() finds the resolution (precision) of the specified clock <i>clk_id</i>, and, if <i>res</i> is non-NULL, stores it in the <i>struct timespec</i> pointed to by <i>res</i>. The resolution of clocks depends on the implementation and cannot be configured by a particular process. If the time value pointed to by the argument <i>tp</i> of <code>clock_settime</code>() is not a multiple of <i>res</i>, then it is truncated to a multiple of <i>res</i>. </p>
-<p> The functions <code>clock_gettime</code>() and <code>clock_settime</code>() retrieve and set the time of the specified clock <i>clk_id</i>. </p>
-<p> The <i>res</i> and <i>tp</i> arguments are <i>timespec</i> structures, as specified in <i>&lt;time.h&gt;</i>: </p>
-<p> struct timespec {<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;time_t&nbsp;&nbsp;&nbsp;tv_sec;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;seconds&nbsp;*/<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;long&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tv_nsec;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;nanoseconds&nbsp;*/ }; </p>
-<p> The <i>clk_id</i> argument is the identifier of the particular clock on which to act. A clock may be system-wide and hence visible for all processes, or per-process if it measures time only within a single process. </p>
-<p> All implementations support the system-wide real-time clock, which is identified by <code>CLOCK_REALTIME</code>. Its time represents seconds and nanoseconds since the Epoch. When its time is changed, timers for a relative interval are unaffected, but timers for an absolute point in time are affected. </p>
-<p> More clocks may be implemented. The interpretation of the corresponding time values and the effect on timers is unspecified. </p>
-<p> Sufficiently recent versions of glibc and the Linux kernel support the following clocks:</p>
-<dl>
-<dt><code>CLOCK_REALTIME</code></dt>
-<dd> System-wide clock that measures real (i.e., wall-clock) time. Setting this clock requires appropriate privileges. This clock is affected by discontinuous jumps in the system time (e.g., if the system administrator manually changes the clock), and by the incremental adjustments performed by <code><a href="/docs/linux/man/3-adjtime/">adjtime</a></code>(3) and NTP.</dd>
-<dt><code>CLOCK_REALTIME_COARSE</code> (since Linux 2.6.32; Linux-specific)</dt>
-<dd> A faster but less precise version of <code>CLOCK_REALTIME</code>. Use when you need very fast, but not fine-grained timestamps. Requires per-architecture support, and probably also architecture support for this flag in the <code><a href="/docs/linux/man/7-vdso/">vdso</a></code>(7).</dd>
-<dt><code>CLOCK_MONOTONIC</code></dt>
-<dd> Clock that cannot be set and represents monotonic time since&#8212;as described by POSIX&#8212;&quot;some unspecified point in the past&quot;. On Linux, that point corresponds to the number of seconds that the system has been running since it was booted.</dd>
-<dd> The <code>CLOCK_MONOTONIC</code> clock is not affected by discontinuous jumps in the system time (e.g., if the system administrator manually changes the clock), but is affected by the incremental adjustments performed by <code><a href="/docs/linux/man/3-adjtime/">adjtime</a></code>(3) and NTP. This clock does not count time that the system is suspended.</dd>
-<dt><code>CLOCK_MONOTONIC_COARSE</code> (since Linux 2.6.32; Linux-specific)</dt>
-<dd> A faster but less precise version of <code>CLOCK_MONOTONIC</code>. Use when you need very fast, but not fine-grained timestamps. Requires per-architecture support, and probably also architecture support for this flag in the <code><a href="/docs/linux/man/7-vdso/">vdso</a></code>(7).</dd>
-<dt><code>CLOCK_MONOTONIC_RAW</code> (since Linux 2.6.28; Linux-specific)</dt>
-<dd> Similar to <code>CLOCK_MONOTONIC</code>, but provides access to a raw hardware-based time that is not subject to NTP adjustments or the incremental adjustments performed by <code><a href="/docs/linux/man/3-adjtime/">adjtime</a></code>(3). This clock does not count time that the system is suspended.</dd>
-<dt><code>CLOCK_BOOTTIME</code> (since Linux 2.6.39; Linux-specific)</dt>
-<dd> Identical to <code>CLOCK_MONOTONIC</code>, except it also includes any time that the system is suspended. This allows applications to get a suspend-aware monotonic clock without having to deal with the complications of <code>CLOCK_REALTIME</code>, which may have discontinuities if the time is changed using <code><a href="/docs/linux/man/2-settimeofday/">settimeofday</a></code>(2) or similar.</dd>
-<dt><code>CLOCK_PROCESS_CPUTIME_ID</code> (since Linux 2.6.12)</dt>
-<dd> Per-process CPU-time clock (measures CPU time consumed by all threads in the process).</dd>
-<dt><code>CLOCK_THREAD_CPUTIME_ID</code> (since Linux 2.6.12)</dt>
-<dd> Thread-specific CPU-time clock.</dd></dl>
-<h2>RETURN VALUE</h2>
-<p> <code>clock_gettime</code>(), <code>clock_settime</code>(), and <code>clock_getres</code>() return 0 for success, or -1 for failure (in which case <i>errno</i> is set appropriately).</p>
-<h2>ERRORS</h2>
-<dl>
-<dt><code>EFAULT</code></dt>
-<dd> <i>tp</i> points outside the accessible address space.</dd>
-<dt><code>EINVAL</code></dt>
-<dd> The <i>clk_id</i> specified is not supported on this system.</dd>
-<dt><code>EINVAL</code></dt>
-<dd> (<code>clock_settime</code>()): <i>tp.tv_sec</i> is negative or <i>tp.tv_nsec</i> is outside the range [0..999,999,999].</dd>
-<dt><code>EINVAL</code> (since Linux 4.3)</dt>
-<dd> A call to <code>clock_settime</code>() with a <i>clk_id</i> of <code>CLOCK_REALTIME</code> attempted to set the time to a value less than the current value of the <code>CLOCK_MONOTONIC</code> clock.</dd>
-<dt><code>EPERM</code></dt>
-<dd> <code>clock_settime</code>() does not have permission to set the clock indicated.</dd></dl>
-<h2>VERSIONS</h2>
-<p> These system calls first appeared in Linux 2.6.</p>
-<h2>ATTRIBUTES</h2>
-<p> For an explanation of the terms used in this section, see <code><a href="/docs/linux/man/7-attributes/">attributes</a></code>(7). </p>
-<table BORDER>
-<tr VALIGN=top>
-<td><code>Interface</code></td>
-<td><code>Attribute</code></td>
-<td><code>Value</code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td> <code>clock_getres</code>(), <code>clock_gettime</code>(), <code>clock_settime</code>() </td>
-<td>Thread safety</td>
-<td>MT-Safe
-</td>
-</tr>
-</table>
-<h2>CONFORMING TO</h2>
-<p> POSIX.1-2001, POSIX.1-2008, SUSv2.</p>
-<h2>AVAILABILITY</h2>
-<p> On POSIX systems on which these functions are available, the symbol <code>_POSIX_TIMERS</code> is defined in <i>&lt;unistd.h&gt;</i> to a value greater than 0. The symbols <code>_POSIX_MONOTONIC_CLOCK</code>, <code>_POSIX_CPUTIME</code>, <code>_POSIX_THREAD_CPUTIME</code> indicate that <code>CLOCK_MONOTONIC</code>, <code>CLOCK_PROCESS_CPUTIME_ID</code>, <code>CLOCK_THREAD_CPUTIME_ID</code> are available. (See also <code><a href="/docs/linux/man/3-sysconf/">sysconf</a></code>(3).)</p>
-<h2>NOTES</h2>
-<p> POSIX.1 specifies the following:</p>
-<dl>
-<dd>
-<p> Setting the value of the <code>CLOCK_REALTIME</code> clock via <code>clock_settime</code>() shall have no effect on threads that are blocked waiting for a relative time service based upon this clock, including the <code>nanosleep</code>() function; nor on the expiration of relative timers based upon this clock. Consequently, these time services shall expire when the requested relative interval elapses, independently of the new or old value of the clock.</dd></dl>
-<h3>C library/kernel differences</h3>
-<p> On some architectures, an implementation of <code>clock_gettime</code>() is provided in the <code><a href="/docs/linux/man/7-vdso/">vdso</a></code>(7).</p>
-<h3>Historical note for SMP systems</h3>
-<p> Before Linux added kernel support for <code>CLOCK_PROCESS_CPUTIME_ID</code> and <code>CLOCK_THREAD_CPUTIME_ID</code>, glibc implemented these clocks on many platforms using timer registers from the CPUs (TSC on i386, AR.ITC on Itanium). These registers may differ between CPUs and as a consequence these clocks may return <code>bogus results</code> if a process is migrated to another CPU. </p>
-<p> If the CPUs in an SMP system have different clock sources, then there is no way to maintain a correlation between the timer registers since each CPU will run at a slightly different frequency. If that is the case, then <i>clock_getcpuclockid(0)</i> will return <code>ENOENT</code> to signify this condition. The two clocks will then be useful only if it can be ensured that a process stays on a certain CPU. </p>
-<p> The processors in an SMP system do not start all at exactly the same time and therefore the timer registers are typically running at an offset. Some architectures include code that attempts to limit these offsets on bootup. However, the code cannot guarantee to accurately tune the offsets. Glibc contains no provisions to deal with these offsets (unlike the Linux Kernel). Typically these offsets are small and therefore the effects may be negligible in most cases. </p>
-<p> Since glibc 2.4, the wrapper functions for the system calls described in this page avoid the abovementioned problems by employing the kernel implementation of <code>CLOCK_PROCESS_CPUTIME_ID</code> and <code>CLOCK_THREAD_CPUTIME_ID</code>, on systems that provide such an implementation (i.e., Linux 2.6.12 and later).</p>
-<h2>BUGS</h2>
-<p> According to POSIX.1-2001, a process with &quot;appropriate privileges&quot; may set the <code>CLOCK_PROCESS_CPUTIME_ID</code> and <code>CLOCK_THREAD_CPUTIME_ID</code> clocks using <code>clock_settime</code>(). On Linux, these clocks are not settable (i.e., no process has &quot;appropriate privileges&quot;).</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-date/">date</a></code>(1), <code><a href="/docs/linux/man/2-gettimeofday/">gettimeofday</a></code>(2), <code><a href="/docs/linux/man/2-settimeofday/">settimeofday</a></code>(2), <code><a href="/docs/linux/man/2-time/">time</a></code>(2), <code><a href="/docs/linux/man/3-adjtime/">adjtime</a></code>(3), <code><a href="/docs/linux/man/3-clock_getcpuclockid/">clock_getcpuclockid</a></code>(3), <code><a href="/docs/linux/man/3-ctime/">ctime</a></code>(3), <code><a href="/docs/linux/man/3-ftime/">ftime</a></code>(3), <code><a href="/docs/linux/man/3-pthread_getcpuclockid/">pthread_getcpuclockid</a></code>(3), <code><a href="/docs/linux/man/3-sysconf/">sysconf</a></code>(3), <code><a href="/docs/linux/man/7-time/">time</a></code>(7), <code><a href="/docs/linux/man/7-vdso/">vdso</a></code>(7), <code><a href="/docs/linux/man/8-hwclock/">hwclock</a></code>(8)</p>
-<h2>COLOPHON</h2>
-<p> This page is part of release 5.05 of the Linux <i>man-pages</i> project. A description of the project, information about reporting bugs, and the latest version of this page, can be found at <a rel="nofollow" href="https://www.kernel.org/doc/man-pages/.">https://www.kernel.org/doc/man-pages/.</a> </p>
+<h2>PROLOG</h2>
+<p>This manual page is part of the POSIX Programmer's Manual. The Linux implementation of this interface may differ (consult the corresponding Linux manual page for details of Linux behavior), or the interface may not be implemented on Linux.</p> <h2>NAME</h2>
+<p>clock_getres, clock_gettime, clock_settime – clock and timer functions</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;time.h&gt;
+int clock_getres(clockid_t clock_id, struct timespec *res);
+int clock_gettime(clockid_t clock_id, struct timespec *tp);
+int clock_settime(clockid_t clock_id, const struct timespec *tp);</code></pre><h2>DESCRIPTION</h2>
+<p>The <i>clock_getres</i>() function shall return the resolution of any clock. Clock resolutions are implementation-defined and cannot be set by a process. If the argument <i>res</i> is not NULL, the resolution of the specified clock shall be stored in the location pointed to by <i>res</i>. If <i>res</i> is NULL, the clock resolution is not returned. If the <i>time</i> argument of <i>clock_settime</i>() is not a multiple of <i>res</i>, then the value is truncated to a multiple of <i>res</i>.</p>
+<p>The <i>clock_gettime</i>() function shall return the current value <i>tp</i> for the specified clock, <i>clock_id</i>.</p>
+<p>The <i>clock_settime</i>() function shall set the specified clock, <i>clock_id</i>, to the value specified by <i>tp</i>. Time values that are between two consecutive non-negative integer multiples of the resolution of the specified clock shall be truncated down to the smaller multiple of the resolution.</p>
+<p>A clock may be system-wide (that is, visible to all processes) or per-process (measuring time that is meaningful only within a process). All implementations shall support a <i>clock_id</i> of CLOCK_REALTIME as defined in <i>&lt;time.h&gt;</i>. This clock represents the clock measuring real time for the system. For this clock, the values returned by <i>clock_gettime</i>() and specified by <i>clock_settime</i>() represent the amount of time (in seconds and nanoseconds) since the Epoch. An implementation may also support additional clocks. The interpretation of time values for these clocks is unspecified.</p>
+<p>If the value of the CLOCK_REALTIME clock is set via <i>clock_settime</i>(), the new value of the clock shall be used to determine the time of expiration for absolute time services based upon the CLOCK_REALTIME clock. This applies to the time at which armed absolute timers expire. If the absolute time requested at the invocation of such a time service is before the new value of the clock, the time service shall expire immediately as if the clock had reached the requested time normally.</p>
+<p>Setting the value of the CLOCK_REALTIME clock via <i>clock_settime</i>() shall have no effect on threads that are blocked waiting for a relative time service based upon this clock, including the <i>nanosleep</i>() function; nor on the expiration of relative timers based upon this clock. Consequently, these time services shall expire when the requested relative interval elapses, independently of the new or old value of the clock.</p>
+<p>If the Monotonic Clock option is supported, all implementations shall support a <i>clock_id</i> of CLOCK_MONOTONIC defined in <i>&lt;time.h&gt;</i>. This clock represents the monotonic clock for the system. For this clock, the value returned by <i>clock_gettime</i>() represents the amount of time (in seconds and nanoseconds) since an unspecified point in the past (for example, system start-up time, or the Epoch). This point does not change after system start-up time. The value of the CLOCK_MONOTONIC clock cannot be set via <i>clock_settime</i>(). This function shall fail if it is invoked with a <i>clock_id</i> argument of CLOCK_MONOTONIC.</p>
+<p>The effect of setting a clock via <i>clock_settime</i>() on armed per-process timers associated with a clock other than CLOCK_REALTIME is implementation-defined.</p>
+<p>If the value of the CLOCK_REALTIME clock is set via <i>clock_settime</i>(), the new value of the clock shall be used to determine the time at which the system shall awaken a thread blocked on an absolute <i>clock_nanosleep</i>() call based upon the CLOCK_REALTIME clock. If the absolute time requested at the invocation of such a time service is before the new value of the clock, the call shall return immediately as if the clock had reached the requested time normally.</p>
+<p>Setting the value of the CLOCK_REALTIME clock via <i>clock_settime</i>() shall have no effect on any thread that is blocked on a relative <i>clock_nanosleep</i>() call. Consequently, the call shall return when the requested relative interval elapses, independently of the new or old value of the clock.</p>
+<p>Appropriate privileges to set a particular clock are implementation-defined.</p>
+<p>If _POSIX_CPUTIME is defined, implementations shall support clock ID values obtained by invoking <i>clock_getcpuclockid</i>(), which represent the CPU-time clock of a given process. Implementations shall also support the special <b>clockid_t</b> value CLOCK_PROCESS_CPUTIME_ID, which represents the CPU-time clock of the calling process when invoking one of the <i>clock_*</i>() or <i>timer_*</i>() functions. For these clock IDs, the values returned by <i>clock_gettime</i>() and specified by <i>clock_settime</i>() represent the amount of execution time of the process associated with the clock. Changing the value of a CPU-time clock via <i>clock_settime</i>() shall have no effect on the behavior of the sporadic server scheduling policy (see <i>Scheduling Policies</i>).</p>
+<p>If _POSIX_THREAD_CPUTIME is defined, implementations shall support clock ID values obtained by invoking <i>pthread_getcpuclockid</i>(), which represent the CPU-time clock of a given thread. Implementations shall also support the special <b>clockid_t</b> value CLOCK_THREAD_CPUTIME_ID, which represents the CPU-time clock of the calling thread when invoking one of the <i>clock_*</i>() or <i>timer_*</i>() functions. For these clock IDs, the values returned by <i>clock_gettime</i>() and specified by <i>clock_settime</i>() shall represent the amount of execution time of the thread associated with the clock. Changing the value of a CPU-time clock via <i>clock_settime</i>() shall have no effect on the behavior of the sporadic server scheduling policy (see <i>Scheduling Policies</i>).</p> <h2>RETURN VALUE</h2>
+<p>A return value of 0 shall indicate that the call succeeded. A return value of -1 shall indicate that an error occurred, and <i>errno</i> shall be set to indicate the error.</p> <h2>ERRORS</h2>
+<p>The <i>clock_getres</i>(), <i>clock_gettime</i>(), and <i>clock_settime</i>() functions shall fail if:</p>
+<dl> 
+<dt><b>EINVAL</b></dt> 
+<dd>The <i>clock_id</i> argument does not specify a known clock.</dd>
+</dl>
+<p>The <i>clock_gettime</i>() function shall fail if:</p>
+<dl> 
+<dt><b>EOVERFLOW</b></dt> 
+<dd>The number of seconds will not fit in an object of type <b>time_t</b>.</dd>
+</dl>
+<p>The <i>clock_settime</i>() function shall fail if:</p>
+<dl> 
+<dt><b>EINVAL</b></dt> 
+<dd>The <i>tp</i> argument to <i>clock_settime</i>() is outside the range for the given clock ID.</dd> 
+<dt><b>EINVAL</b></dt> 
+<dd>The <i>tp</i> argument specified a nanosecond value less than zero or greater than or equal to 1000 million.</dd> 
+<dt><b>EINVAL</b></dt> 
+<dd>The value of the <i>clock_id</i> argument is CLOCK_MONOTONIC.</dd>
+</dl>
+<p>The <i>clock_settime</i>() function may fail if:</p>
+<dl> 
+<dt><b>EPERM</b></dt> 
+<dd>The requesting process does not have appropriate privileges to set the specified clock.</dd>
+</dl>
+<p><i>The following sections are informative.</i></p> <h2>EXAMPLES</h2>
+<p>None.</p> <h2>APPLICATION USAGE</h2>
+<p>Note that the absolute value of the monotonic clock is meaningless (because its origin is arbitrary), and thus there is no need to set it. Furthermore, realtime applications can rely on the fact that the value of this clock is never set and, therefore, that time intervals measured with this clock will not be affected by calls to <i>clock_settime</i>().</p> <h2>RATIONALE</h2>
+<p>None.</p> <h2>FUTURE DIRECTIONS</h2>
+<p>None.</p> <h2>SEE ALSO</h2>
+<p><i>Scheduling Policies</i>, <i><i>clock_getcpuclockid</i>()</i>, <i><i>clock_nanosleep</i>()</i>, <i><i>ctime</i>()</i>, <i><i>mq_receive</i>()</i>, <i><i>mq_send</i>()</i>, <i><i>nanosleep</i>()</i>, <i><i>pthread_mutex_timedlock</i>()</i>, <i><i>sem_timedwait</i>()</i>, <i><i>time</i>()</i>, <i><i>timer_create</i>()</i>, <i><i>timer_getoverrun</i>()</i></p>
+<p>The Base Definitions volume of POSIX.1‐2017, <i><b>&lt;time.h&gt;</b></i></p> <h2>COPYRIGHT</h2>
+<p>Portions of this text are reprinted and reproduced in electronic form from IEEE Std 1003.1-2017, Standard for Information Technology -- Portable Operating System Interface (POSIX), The Open Group Base Specifications Issue 7, 2018 Edition, Copyright (C) 2018 by the Institute of Electrical and Electronics Engineers, Inc and The Open Group. In the event of any discrepancy between this version and the original IEEE and The Open Group Standard, the original IEEE and The Open Group Standard is the referee document. The original Standard can be obtained online at http://www.opengroup.org/unix/online.html .</p>
+<p>Any typographical or formatting errors that appear in this page are most likely to have been introduced during the conversion of the source files to man page format. To report such errors, see https://www.kernel.org/doc/man-pages/reporting_bugs.html .</p>
