@@ -33,159 +33,139 @@ description: "proc – process information, system information, and sysctl pseud
 <dl> 
 <dt><i>/proc/</i>pid subdirectories</dt> 
 <dd>See <b>proc_pid</b>(5).</dd>
-</dl>
-<dl> 
- 
 <dd>Each one of these subdirectories contains files and subdirectories exposing information about the process with the corresponding process ID.</dd> 
  
 <dd>Underneath each of the <i>/proc/</i>pid directories, a <i>task</i> subdirectory contains subdirectories of the form <i>task/</i>tid, which contain corresponding information about each of the threads in the process, where <i>tid</i> is the kernel thread ID of the thread.</dd> 
  
-<dd>The <i>/proc/</i>pid subdirectories are visible when iterating through <i>/proc</i> with <b><a href="/docs/linux/man/2-getdents/">getdents</a></b>(2) (and thus are visible when one uses <b><a href="/docs/linux/man/1-ls/">ls</a></b>(1) to view the contents of <i>/proc</i>).</dd>
-</dl>
+<dd>The <i>/proc/</i>pid subdirectories are visible when iterating through <i>/proc</i> with <b><a href="/docs/linux/man/2-getdents/">getdents</a></b>(2) (and thus are visible when one uses <b><a href="/docs/linux/man/1-ls/">ls</a></b>(1) to view the contents of <i>/proc</i>).</dd></dl>
 <dl> 
 <dt><i>/proc/</i>tid subdirectories</dt> 
 <dd>See <b>proc_tid</b>(5).</dd>
-</dl>
-<dl> 
- 
 <dd>Each one of these subdirectories contains files and subdirectories exposing information about the thread with the corresponding thread ID. The contents of these directories are the same as the corresponding <i>/proc/</i>pid<i>/task/</i>tid directories.</dd> 
  
-<dd>The <i>/proc/</i>tid subdirectories are <i>not</i> visible when iterating through <i>/proc</i> with <b><a href="/docs/linux/man/2-getdents/">getdents</a></b>(2) (and thus are <i>not</i> visible when one uses <b><a href="/docs/linux/man/1-ls/">ls</a></b>(1) to view the contents of <i>/proc</i>).</dd>
-</dl>
+<dd>The <i>/proc/</i>tid subdirectories are <i>not</i> visible when iterating through <i>/proc</i> with <b><a href="/docs/linux/man/2-getdents/">getdents</a></b>(2) (and thus are <i>not</i> visible when one uses <b><a href="/docs/linux/man/1-ls/">ls</a></b>(1) to view the contents of <i>/proc</i>).</dd></dl>
 <dl> 
 <dt><i>/proc/self</i></dt> 
 <dd>See <b>proc_self</b>(5).</dd>
-</dl>
-<dl> 
- 
-<dd>When a process accesses this magic symbolic link, it resolves to the process's own <i>/proc/</i>pid directory.</dd>
-</dl>
+<dd>When a process accesses this magic symbolic link, it resolves to the process's own <i>/proc/</i>pid directory.</dd></dl>
 <dl> 
 <dt><i>/proc/thread-self</i></dt> 
 <dd>See <b>proc_thread-self</b>(5).</dd>
-</dl>
-<dl> 
- 
-<dd>When a thread accesses this magic symbolic link, it resolves to the process's own <i>/proc/self/task/</i>tid directory.</dd>
-</dl>
+<dd>When a thread accesses this magic symbolic link, it resolves to the process's own <i>/proc/self/task/</i>tid directory.</dd></dl>
 <dl> 
 <dt><i>/proc/[a-z]*</i></dt> 
-<dd></dd>
-</dl>
-<dl> 
- 
+
 <dd>Various other files and subdirectories under <i>/proc</i> expose system-wide information.</dd> 
  
-<dd>See also:</dd>
-</dl> <dl> 
+<dd>See also:</dd></dl> <dl> 
 <dt><b>proc_apm</b>(5)</dt> 
-<dd></dd> 
+ 
 <dt><b>proc_buddyinfo</b>(5)</dt> 
-<dd></dd> 
+ 
 <dt><b>proc_bus</b>(5)</dt> 
-<dd></dd> 
+ 
 <dt><b>proc_cgroups</b>(5)</dt> 
-<dd></dd> 
+ 
 <dt><b>proc_cmdline</b>(5)</dt> 
-<dd></dd> 
+ 
 <dt><b>proc_config.gz</b>(5)</dt> 
-<dd></dd> 
+ 
 <dt><b>proc_cpuinfo</b>(5)</dt> 
-<dd></dd> 
+ 
 <dt><b>proc_crypto</b>(5)</dt> 
-<dd></dd> 
+ 
 <dt><b>proc_devices</b>(5)</dt> 
-<dd></dd> 
+ 
 <dt><b>proc_diskstats</b>(5)</dt> 
-<dd></dd> 
+ 
 <dt><b>proc_dma</b>(5)</dt> 
-<dd></dd> 
+ 
 <dt><b>proc_driver</b>(5)</dt> 
-<dd></dd> 
+ 
 <dt><b>proc_execdomains</b>(5)</dt> 
-<dd></dd> 
+ 
 <dt><b>proc_fb</b>(5)</dt> 
-<dd></dd> 
+ 
 <dt><b>proc_filesystems</b>(5)</dt> 
-<dd></dd> 
+ 
 <dt><b>proc_fs</b>(5)</dt> 
-<dd></dd> 
+ 
 <dt><b>proc_ide</b>(5)</dt> 
-<dd></dd> 
+ 
 <dt><b>proc_interrupts</b>(5)</dt> 
-<dd></dd> 
+ 
 <dt><b>proc_iomem</b>(5)</dt> 
-<dd></dd> 
+ 
 <dt><b>proc_ioports</b>(5)</dt> 
-<dd></dd> 
+ 
 <dt><b>proc_kallsyms</b>(5)</dt> 
-<dd></dd> 
+ 
 <dt><b>proc_kcore</b>(5)</dt> 
-<dd></dd> 
+ 
 <dt><b>proc_key-users</b>(5)</dt> 
-<dd></dd> 
+ 
 <dt><b>proc_keys</b>(5)</dt> 
-<dd></dd> 
+ 
 <dt><b>proc_kmsg</b>(5)</dt> 
-<dd></dd> 
+ 
 <dt><b>proc_kpagecgroup</b>(5)</dt> 
-<dd></dd> 
+ 
 <dt><b>proc_kpagecount</b>(5)</dt> 
-<dd></dd> 
+ 
 <dt><b>proc_kpageflags</b>(5)</dt> 
-<dd></dd> 
+ 
 <dt><b>proc_ksyms</b>(5)</dt> 
-<dd></dd> 
+ 
 <dt><b>proc_loadavg</b>(5)</dt> 
-<dd></dd> 
+ 
 <dt><b>proc_locks</b>(5)</dt> 
-<dd></dd> 
+ 
 <dt><b>proc_malloc</b>(5)</dt> 
-<dd></dd> 
+ 
 <dt><b>proc_meminfo</b>(5)</dt> 
-<dd></dd> 
+ 
 <dt><b>proc_modules</b>(5)</dt> 
-<dd></dd> 
+ 
 <dt><b>proc_mounts</b>(5)</dt> 
-<dd></dd> 
+ 
 <dt><b>proc_mtrr</b>(5)</dt> 
-<dd></dd> 
+ 
 <dt><b>proc_net</b>(5)</dt> 
-<dd></dd> 
+ 
 <dt><b>proc_partitions</b>(5)</dt> 
-<dd></dd> 
+ 
 <dt><b>proc_pci</b>(5)</dt> 
-<dd></dd> 
+ 
 <dt><b>proc_profile</b>(5)</dt> 
-<dd></dd> 
+ 
 <dt><b>proc_scsi</b>(5)</dt> 
-<dd></dd> 
+ 
 <dt><b>proc_slabinfo</b>(5)</dt> 
-<dd></dd> 
+ 
 <dt><b>proc_stat</b>(5)</dt> 
-<dd></dd> 
+ 
 <dt><b>proc_swaps</b>(5)</dt> 
-<dd></dd> 
+ 
 <dt><b>proc_sys</b>(5)</dt> 
-<dd></dd> 
+ 
 <dt><b>proc_sysrq-trigger</b>(5)</dt> 
-<dd></dd> 
+ 
 <dt><b>proc_sysvipc</b>(5)</dt> 
-<dd></dd> 
+ 
 <dt><b>proc_timer_list</b>(5)</dt> 
-<dd></dd> 
+ 
 <dt><b>proc_timer_stats</b>(5)</dt> 
-<dd></dd> 
+ 
 <dt><b>proc_tty</b>(5)</dt> 
-<dd></dd> 
+ 
 <dt><b>proc_uptime</b>(5)</dt> 
-<dd></dd> 
+ 
 <dt><b>proc_version</b>(5)</dt> 
-<dd></dd> 
+ 
 <dt><b>proc_vmstat</b>(5)</dt> 
-<dd></dd> 
+ 
 <dt><b>proc_zoneinfo</b>(5)</dt> 
-<dd></dd>
+
 </dl> <h2>NOTES</h2>
 <p>Many files contain strings (e.g., the environment and command line) that are in the internal format, with subfields terminated by null bytes ('\0'). When inspecting such files, you may find that the results are more readable if you use a command of the following form to display them:</p>
 
