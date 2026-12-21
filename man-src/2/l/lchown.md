@@ -8,159 +8,137 @@ url: "/docs/linux/man/2-lchown/"
 description: "chown, fchown, lchown, fchownat – change ownership of a file"
 ---
 
-<p> chown, fchown, lchown, fchownat &#8211; change ownership of a file </p>
-<h2>SYNOPSIS</h2>
-<pre><code>
-#include &lt;unistd.h&gt;
-int chown(const char *pathname, uid_t owner, gid_t group);
+<p>chown, fchown, lchown, fchownat – change ownership of a file</p> <h2>LIBRARY</h2>
+<p>Standard C library (<i>libc</i>, <i>-lc</i>)</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;unistd.h&gt;
+int chown(const char *path, uid_t owner, gid_t group);
 int fchown(int fd, uid_t owner, gid_t group);
-int lchown(const char *pathname, uid_t owner, gid_t group);
-#include &lt;fcntl.h&gt; /* Definition of AT_* constants */
+int lchown(const char *path, uid_t owner, gid_t group);
+#include &lt;fcntl.h&gt;           /* Definition of AT_* constants */
 #include &lt;unistd.h&gt;
-int fchownat(int dirfd, const char *pathname,
-             uid_t owner, gid_t group, int flags);
-</code></pre>
-<p> Feature Test Macro Requirements for glibc (see <code><a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a></code>(7)): </p>
-<p> <code>fchown</code>(), <code>lchown</code>():</p>
-<dl>
-<dd> /* Since glibc 2.12: */ _POSIX_C_SOURCE&nbsp;&gt;=&nbsp;200809L<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;||&nbsp;_XOPEN_SOURCE&nbsp;&gt;=&nbsp;500<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;||&nbsp;/*&nbsp;Glibc versions&nbsp;&lt;=&nbsp;2.19:&nbsp;*/&nbsp;_BSD_SOURCE</dd></dl>
-<p> <code>fchownat</code>():</p>
-<dl>
-<dl>
-<dt>Since glibc 2.10:</dt>
-<dd> _POSIX_C_SOURCE&nbsp;&gt;=&nbsp;200809L</dd>
-<dt>Before glibc 2.10:</dt>
-<dd> _ATFILE_SOURCE</dd></dl>
+int fchownat(int dirfd, const char *path,
+             uid_t owner, gid_t group, int flags);</code></pre><p>Feature Test Macro Requirements for glibc (see <a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a>(7)):</p><p>fchown(), lchown():</p><pre><code>    /* Since glibc 2.12: */ _POSIX_C_SOURCE &gt;= 200809L
+        || _XOPEN_SOURCE &gt;= 500
+        || /* glibc &lt;= 2.19: */ _BSD_SOURCE</code></pre><p>fchownat():</p><pre><code>    Since glibc 2.10:
+        _POSIX_C_SOURCE &gt;= 200809L
+    Before glibc 2.10:
+        _ATFILE_SOURCE</code></pre><h2>DESCRIPTION</h2>
+<p>These system calls change the owner and group of a file. The <b>chown</b>(), <b>fchown</b>(), and <b>lchown</b>() system calls differ only in how the file is specified:</p>
+<dl> 
+<dt>•</dt> 
+<dd><b>chown</b>() changes the ownership of the file specified by <i>path</i>, which is dereferenced if it is a symbolic link.</dd> 
+<dt>•</dt> 
+<dd><b>fchown</b>() changes the ownership of the file referred to by the open file descriptor <i>fd</i>.</dd> 
+<dt>•</dt> 
+<dd><b>lchown</b>() is like <b>chown</b>(), but does not dereference symbolic links.</dd>
 </dl>
-<h2>DESCRIPTION</h2>
-<p> These system calls change the owner and group of a file. The <code>chown</code>(), <code>fchown</code>(), and <code>lchown</code>() system calls differ only in how the file is specified:</p>
-<dl>
-<dt>*</dt>
-<dd> <code>chown</code>() changes the ownership of the file specified by <i>pathname</i>, which is dereferenced if it is a symbolic link.</dd>
-<dt>*</dt>
-<dd> <code>fchown</code>() changes the ownership of the file referred to by the open file descriptor <i>fd</i>.</dd>
-<dt>*</dt>
-<dd> <code>lchown</code>() is like <code>chown</code>(), but does not dereference symbolic links.</dd></dl>
-<p> Only a privileged process (Linux: one with the <code>CAP_CHOWN</code> capability) may change the owner of a file. The owner of a file may change the group of the file to any group of which that owner is a member. A privileged process (Linux: with <code>CAP_CHOWN</code>) may change the group arbitrarily. </p>
-<p> If the <i>owner</i> or <i>group</i> is specified as -1, then that ID is not changed. </p>
-<p> When the owner or group of an executable file is changed by an unprivileged user, the <code>S_ISUID</code> and <code>S_ISGID</code> mode bits are cleared. POSIX does not specify whether this also should happen when root does the <code>chown</code>(); the Linux behavior depends on the kernel version, and since Linux 2.2.13, root is treated like other users. In case of a non-group-executable file (i.e., one for which the <code>S_IXGRP</code> bit is not set) the <code>S_ISGID</code> bit indicates mandatory locking, and is not cleared by a <code>chown</code>(). </p>
-<p> When the owner or group of an executable file is changed (by any user), all capability sets for the file are cleared.</p>
-<h3>fchownat()</h3>
-<p> The <code>fchownat</code>() system call operates in exactly the same way as <code>chown</code>(), except for the differences described here. </p>
-<p> If the pathname given in <i>pathname</i> is relative, then it is interpreted relative to the directory referred to by the file descriptor <i>dirfd</i> (rather than relative to the current working directory of the calling process, as is done by <code>chown</code>() for a relative pathname). </p>
-<p> If <i>pathname</i> is relative and <i>dirfd</i> is the special value <code>AT_FDCWD</code>, then <i>pathname</i> is interpreted relative to the current working directory of the calling process (like <code>chown</code>()). </p>
-<p> If <i>pathname</i> is absolute, then <i>dirfd</i> is ignored. </p>
-<p> The <i>flags</i> argument is a bit mask created by ORing together 0 or more of the following values;</p>
-<dl>
-<dt><code>AT_EMPTY_PATH</code> (since Linux 2.6.39)</dt>
-<dd> If <i>pathname</i> is an empty string, operate on the file referred to by <i>dirfd</i> (which may have been obtained using the <code><a href="/docs/linux/man/2-open/">open</a></code>(2) <code>O_PATH</code> flag). In this case, <i>dirfd</i> can refer to any type of file, not just a directory. If <i>dirfd</i> is <code>AT_FDCWD</code>, the call operates on the current working directory. This flag is Linux-specific; define <code>_GNU_SOURCE</code> to obtain its definition.</dd>
-<dt><code>AT_SYMLINK_NOFOLLOW</code></dt>
-<dd> If <i>pathname</i> is a symbolic link, do not dereference it: instead operate on the link itself, like <code>lchown</code>(). (By default, <code>fchownat</code>() dereferences symbolic links, like <code>chown</code>().)</dd></dl>
-<p> See <code><a href="/docs/linux/man/2-openat/">openat</a></code>(2) for an explanation of the need for <code>fchownat</code>().</p>
-<h2>RETURN VALUE</h2>
-<p> On success, zero is returned. On error, -1 is returned, and <i>errno</i> is set appropriately.</p>
-<h2>ERRORS</h2>
-<p> Depending on the filesystem, errors other than those listed below can be returned. </p>
-<p> The more general errors for <code>chown</code>() are listed below.</p>
-<dl>
-<dt><code>EACCES</code></dt>
-<dd> Search permission is denied on a component of the path prefix. (See also <code><a href="/docs/linux/man/7-path_resolution/">path_resolution</a></code>(7).)</dd>
-<dt><code>EFAULT</code></dt>
-<dd> <i>pathname</i> points outside your accessible address space.</dd>
-<dt><code>ELOOP</code></dt>
-<dd> Too many symbolic links were encountered in resolving <i>pathname</i>.</dd>
-<dt><code>ENAMETOOLONG</code></dt>
-<dd> <i>pathname</i> is too long.</dd>
-<dt><code>ENOENT</code></dt>
-<dd> The file does not exist.</dd>
-<dt><code>ENOMEM</code></dt>
-<dd> Insufficient kernel memory was available.</dd>
-<dt><code>ENOTDIR</code></dt>
-<dd> A component of the path prefix is not a directory.</dd>
-<dt><code>EPERM</code></dt>
-<dd> The calling process did not have the required permissions (see above) to change owner and/or group.</dd>
-<dt><code>EPERM</code></dt>
-<dd> The file is marked immutable or append-only. (See <code><a href="/docs/linux/man/2-ioctl_iflags/">ioctl_iflags</a></code>(2).)</dd>
-<dt><code>EROFS</code></dt>
-<dd> The named file resides on a read-only filesystem.</dd></dl>
-<p> The general errors for <code>fchown</code>() are listed below:</p>
-<dl>
-<dt><code>EBADF</code></dt>
-<dd> <i>fd</i> is not a valid open file descriptor.</dd>
-<dt><code>EIO</code></dt>
-<dd> A low-level I/O error occurred while modifying the inode.</dd>
-<dt><code>ENOENT</code></dt>
-<dd> See above.</dd>
-<dt><code>EPERM</code></dt>
-<dd> See above.</dd>
-<dt><code>EROFS</code></dt>
-<dd> See above.</dd></dl>
-<p> The same errors that occur for <code>chown</code>() can also occur for <code>fchownat</code>(). The following additional errors can occur for <code>fchownat</code>():</p>
-<dl>
-<dt><code>EBADF</code></dt>
-<dd> <i>dirfd</i> is not a valid file descriptor.</dd>
-<dt><code>EINVAL</code></dt>
-<dd> Invalid flag specified in <i>flags</i>.</dd>
-<dt><code>ENOTDIR</code></dt>
-<dd> <i>pathname</i> is relative and <i>dirfd</i> is a file descriptor referring to a file other than a directory.</dd></dl>
-<h2>VERSIONS</h2>
-<p> <code>fchownat</code>() was added to Linux in kernel 2.6.16; library support was added to glibc in version 2.4.</p>
-<h2>CONFORMING TO</h2>
-<p> <code>chown</code>(), <code>fchown</code>(), <code>lchown</code>(): 4.4BSD, SVr4, POSIX.1-2001, POSIX.1-2008. </p>
-<p> The 4.4BSD version can be used only by the superuser (that is, ordinary users cannot give away files). </p>
-<p> <code>fchownat</code>(): POSIX.1-2008.</p>
-<h2>NOTES</h2>
-<h3>Ownership of new files</h3>
-<p> When a new file is created (by, for example, <code><a href="/docs/linux/man/2-open/">open</a></code>(2) or <code><a href="/docs/linux/man/2-mkdir/">mkdir</a></code>(2)), its owner is made the same as the filesystem user ID of the creating process. The group of the file depends on a range of factors, including the type of filesystem, the options used to mount the filesystem, and whether or not the set-group-ID mode bit is enabled on the parent directory. If the filesystem supports the <code>-o grpid</code> (or, synonymously <code>-o bsdgroups</code>) and <code>-o nogrpid</code> (or, synonymously <code>-o sysvgroups</code>) <code><a href="/docs/linux/man/8-mount/">mount</a></code>(8) options, then the rules are as follows:</p>
-<dl>
-<dt>*</dt>
-<dd> If the filesystem is mounted with <code>-o grpid</code>, then the group of a new file is made the same as that of the parent directory.</dd>
-<dt>*</dt>
-<dd> If the filesystem is mounted with <code>-o nogrpid</code> and the set-group-ID bit is disabled on the parent directory, then the group of a new file is made the same as the process&#8217;s filesystem GID.</dd>
-<dt>*</dt>
-<dd> If the filesystem is mounted with <code>-o nogrpid</code> and the set-group-ID bit is enabled on the parent directory, then the group of a new file is made the same as that of the parent directory.</dd></dl>
-<p> As at Linux 4.12, the <code>-o grpid</code> and <code>-o nogrpid</code> mount options are supported by ext2, ext3, ext4, and XFS. Filesystems that don&#8217;t support these mount options follow the <code>-o nogrpid</code> rules.</p>
-<h3>Glibc notes</h3>
-<p> On older kernels where <code>fchownat</code>() is unavailable, the glibc wrapper function falls back to the use of <code>chown</code>() and <code>lchown</code>(). When <i>pathname</i> is a relative pathname, glibc constructs a pathname based on the symbolic link in <i>/proc/self/fd</i> that corresponds to the <i>dirfd</i> argument.</p>
-<h3>NFS</h3>
-<p> The <code>chown</code>() semantics are deliberately violated on NFS filesystems which have UID mapping enabled. Additionally, the semantics of all system calls which access the file contents are violated, because <code>chown</code>() may cause immediate access revocation on already open files. Client side caching may lead to a delay between the time where ownership have been changed to allow access for a user and the time where the file can actually be accessed by the user on other clients.</p>
-<h3>Historical details</h3>
-<p> The original Linux <code>chown</code>(), <code>fchown</code>(), and <code>lchown</code>() system calls supported only 16-bit user and group IDs. Subsequently, Linux 2.4 added <code>chown32</code>(), <code>fchown32</code>(), and <code>lchown32</code>(), supporting 32-bit IDs. The glibc <code>chown</code>(), <code>fchown</code>(), and <code>lchown</code>() wrapper functions transparently deal with the variations across kernel versions. </p>
-<p> In versions of Linux prior to 2.1.81 (and distinct from 2.1.46), <code>chown</code>() did not follow symbolic links. Since Linux 2.1.81, <code>chown</code>() does follow symbolic links, and there is a new system call <code>lchown</code>() that does not follow symbolic links. Since Linux 2.1.86, this new call (that has the same semantics as the old <code>chown</code>()) has got the same syscall number, and <code>chown</code>() got the newly introduced number.</p>
-<h2>EXAMPLES</h2>
-<p> The following program changes the ownership of the file named in its second command-line argument to the value specified in its first command-line argument. The new owner can be specified either as a numeric user ID, or as a username (which is converted to a user ID by using <code><a href="/docs/linux/man/3-getpwnam/">getpwnam</a></code>(3) to perform a lookup in the system password file).</p>
-<h3>Program source</h3>
-<p> #include &lt;pwd.h&gt; #include &lt;stdio.h&gt; #include &lt;stdlib.h&gt; #include &lt;unistd.h&gt; </p>
-<p> int main(int argc, char *argv[]) {<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;uid_t uid;<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;struct passwd&nbsp;*pwd;<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;char&nbsp;*endptr; </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(argc&nbsp;!=&nbsp;3 || argv[1][0]&nbsp;==&nbsp;&#8216;\0&#8217;)&nbsp;{ <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fprintf(stderr,&nbsp;&quot;%s&nbsp;&lt;owner&gt;&nbsp;&lt;file&gt;\n&quot;, argv[0]); <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_FAILURE); <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;} </p>
-<p> <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;uid&nbsp;=&nbsp;strtol(argv[1],&nbsp;&amp;endptr, 10);&nbsp;&nbsp;/*&nbsp;Allow a numeric string&nbsp;*/ </p>
-<p> <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(*endptr&nbsp;!=&nbsp;&#8216;\0&#8217;)&nbsp;{&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Was not pure numeric string&nbsp;*/ <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pwd&nbsp;=&nbsp;getpwnam(argv[1]);&nbsp;&nbsp;&nbsp;/*&nbsp;Try getting UID for username&nbsp;*/ <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(pwd&nbsp;==&nbsp;NULL)&nbsp;{ <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;perror(&quot;getpwnam&quot;); <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_FAILURE); <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;} </p>
-<p> <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;uid&nbsp;=&nbsp;pwd-&gt;pw_uid; <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;} </p>
-<p> <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(chown(argv[2], uid, -1)&nbsp;==&nbsp;-1)&nbsp;{ <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;perror(&quot;chown&quot;); <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_FAILURE); <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;} </p>
-<p> <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_SUCCESS); }  </p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-chgrp/">chgrp</a></code>(1), <code><a href="/docs/linux/man/1-chown/">chown</a></code>(1), <code><a href="/docs/linux/man/2-chmod/">chmod</a></code>(2), <code><a href="/docs/linux/man/2-flock/">flock</a></code>(2), <code><a href="/docs/linux/man/7-path_resolution/">path_resolution</a></code>(7), <code><a href="/docs/linux/man/7-symlink/">symlink</a></code>(7)  </p>
-<h2>COLOPHON</h2>
-<p> This page is part of release 5.10 of the Linux <i>man-pages</i> project. A description of the project, information about reporting bugs, and the latest version of this page, can be found at <a rel="nofollow" href="https://www.kernel.org/doc/man-pages/.">https://www.kernel.org/doc/man-pages/.</a> </p>
+<p>Only a privileged process (Linux: one with the <b>CAP_CHOWN</b> capability) may change the owner of a file. The owner of a file may change the group of the file to any group of which that owner is a member. A privileged process (Linux: with <b>CAP_CHOWN</b>) may change the group arbitrarily.</p>
+<p>If the <i>owner</i> or <i>group</i> is specified as -1, then that ID is not changed.</p>
+<p>When the owner or group of an executable file is changed by an unprivileged user, the <b>S_ISUID</b> and <b>S_ISGID</b> mode bits are cleared. POSIX does not specify whether this also should happen when root does the <b>chown</b>(); the Linux behavior depends on the kernel version, and since Linux 2.2.13, root is treated like other users. In case of a non-group-executable file (i.e., one for which the <b>S_IXGRP</b> bit is not set) the <b>S_ISGID</b> bit indicates mandatory locking, and is not cleared by a <b>chown</b>().</p>
+<p>When the owner or group of an executable file is changed (by any user), all capability sets for the file are cleared.</p> <h3>fchownat()</h3>
+<p>The <b>fchownat</b>() system call operates in exactly the same way as <b>chown</b>(), except for the differences described here.</p>
+<p>If <i>path</i> is relative, then it is interpreted relative to the directory referred to by the file descriptor <i>dirfd</i> (rather than relative to the current working directory of the calling process, as is done by <b>chown</b>() for a relative pathname).</p>
+<p>If <i>path</i> is relative and <i>dirfd</i> is the special value <b>AT_FDCWD</b>, then <i>path</i> is interpreted relative to the current working directory of the calling process (like <b>chown</b>()).</p>
+<p>If <i>path</i> is absolute, then <i>dirfd</i> is ignored.</p>
+<p>The <i>flags</i> argument is a bit mask created by ORing together 0 or more of the following values;</p>
+<dl> 
+<dt><b>AT_EMPTY_PATH</b> (since Linux 2.6.39)</dt> 
+<dd>If <i>path</i> is an empty string, operate on the file referred to by <i>dirfd</i> (which may have been obtained using the <b><a href="/docs/linux/man/2-open/">open</a></b>(2) <b>O_PATH</b> flag). In this case, <i>dirfd</i> can refer to any type of file, not just a directory. If <i>dirfd</i> is <b>AT_FDCWD</b>, the call operates on the current working directory. This flag is Linux-specific; define <b>_GNU_SOURCE</b> to obtain its definition.</dd> 
+<dt><b>AT_SYMLINK_NOFOLLOW</b></dt> 
+<dd>If <i>path</i> is a symbolic link, do not dereference it: instead operate on the link itself, like <b>lchown</b>(). (By default, <b>fchownat</b>() dereferences symbolic links, like <b>chown</b>().)</dd>
+</dl>
+<p>See <b><a href="/docs/linux/man/2-openat/">openat</a></b>(2) for an explanation of the need for <b>fchownat</b>().</p> <h2>RETURN VALUE</h2>
+<p>On success, zero is returned. On error, -1 is returned, and <i>errno</i> is set to indicate the error.</p> <h2>ERRORS</h2>
+<p>Depending on the filesystem, errors other than those listed below can be returned.</p>
+<p>The more general errors for <b>chown</b>() are listed below.</p>
+<dl> 
+<dt><b>EACCES</b></dt> 
+<dd>Search permission is denied on a component of the path prefix. (See also <b><a href="/docs/linux/man/7-path_resolution/">path_resolution</a></b>(7).)</dd> 
+<dt><b>EBADF</b></dt> 
+<dd>(<b>fchown</b>()) <i>fd</i> is not a valid open file descriptor.</dd> 
+<dt><b>EBADF</b></dt> 
+<dd>(<b>fchownat</b>()) <i>path</i> is relative but <i>dirfd</i> is neither <b>AT_FDCWD</b> nor a valid file descriptor.</dd> 
+<dt><b>EFAULT</b></dt> 
+<dd><i>path</i> points outside your accessible address space.</dd> 
+<dt><b>EINVAL</b></dt> 
+<dd>(<b>fchownat</b>()) Invalid flag specified in <i>flags</i>.</dd> 
+<dt><b>EIO</b></dt> 
+<dd>(<b>fchown</b>()) A low-level I/O error occurred while modifying the inode.</dd> 
+<dt><b>ELOOP</b></dt> 
+<dd>Too many symbolic links were encountered in resolving <i>path</i>.</dd> 
+<dt><b>ENAMETOOLONG</b></dt> 
+<dd><i>path</i> is too long.</dd> 
+<dt><b>ENOENT</b></dt> 
+<dd>The file does not exist.</dd> 
+<dt><b>ENOMEM</b></dt> 
+<dd>Insufficient kernel memory was available.</dd> 
+<dt><b>ENOTDIR</b></dt> 
+<dd>A component of the path prefix is not a directory.</dd> 
+<dt><b>ENOTDIR</b></dt> 
+<dd>(<b>fchownat</b>()) <i>path</i> is relative and <i>dirfd</i> is a file descriptor referring to a file other than a directory.</dd> 
+<dt><b>EPERM</b></dt> 
+<dd>The calling process did not have the required permissions (see above) to change owner and/or group.</dd> 
+<dt><b>EPERM</b></dt> 
+<dd>The file is marked immutable or append-only. (See <b><a href="/docs/linux/man/2-fs_ioc_setflags/">FS_IOC_SETFLAGS</a></b>(2const).)</dd> 
+<dt><b>EROFS</b></dt> 
+<dd>The named file resides on a read-only filesystem.</dd>
+</dl> <h2>VERSIONS</h2>
+<p>The 4.4BSD version can be used only by the superuser (that is, ordinary users cannot give away files).</p> <h2>STANDARDS</h2>
+<p>POSIX.1-2024.</p> <h2>HISTORY</h2>
+<dl> 
+<dt><b>chown</b>()</dt> 
+<dd>SVr4, POSIX.1-1988, 4.4BSD.</dd> 
+<dt><b>fchown</b>()</dt> 
+<dd>SVr4, 4.4BSD, SUSv1, POSIX.1-2001.</dd> 
+<dt><b>lchown</b>()</dt> 
+<dd>SVr4, 4.4BSD, SUSv1, POSIX.1-2001 XSI, POSIX.1-2008.</dd> 
+<dt><b>fchownat</b>()</dt> 
+<dd>POSIX.1-2008. Linux 2.6.16, glibc 2.4.</dd>
+</dl> <h2>NOTES</h2> <h3>Ownership of new files</h3>
+<p>When a new file is created (by, for example, <b><a href="/docs/linux/man/2-open/">open</a></b>(2) or <b><a href="/docs/linux/man/2-mkdir/">mkdir</a></b>(2)), its owner is made the same as the filesystem user ID of the creating process. The group of the file depends on a range of factors, including the type of filesystem, the options used to mount the filesystem, and whether or not the set-group-ID mode bit is enabled on the parent directory. If the filesystem supports the <b>-o grpid</b> (or, synonymously <b>-o bsdgroups</b>) and <b>-o nogrpid</b> (or, synonymously <b>-o sysvgroups</b>) <b><a href="/docs/linux/man/8-mount/">mount</a></b>(8) options, then the rules are as follows:</p>
+<dl> 
+<dt>•</dt> 
+<dd>If the filesystem is mounted with <b>-o grpid</b>, then the group of a new file is made the same as that of the parent directory.</dd> 
+<dt>•</dt> 
+<dd>If the filesystem is mounted with <b>-o nogrpid</b> and the set-group-ID bit is disabled on the parent directory, then the group of a new file is made the same as the process's filesystem GID.</dd> 
+<dt>•</dt> 
+<dd>If the filesystem is mounted with <b>-o nogrpid</b> and the set-group-ID bit is enabled on the parent directory, then the group of a new file is made the same as that of the parent directory.</dd>
+</dl>
+<p>As at Linux 4.12, the <b>-o grpid</b> and <b>-o nogrpid</b> mount options are supported by ext2, ext3, ext4, and XFS. Filesystems that don't support these mount options follow the <b>-o nogrpid</b> rules.</p> <h3>glibc notes</h3>
+<p>On older kernels where <b>fchownat</b>() is unavailable, the glibc wrapper function falls back to the use of <b>chown</b>() and <b>lchown</b>(). When <i>path</i> is relative, glibc constructs a pathname based on the symbolic link in <i>/proc/self/fd</i> that corresponds to the <i>dirfd</i> argument.</p> <h3>NFS</h3>
+<p>The <b>chown</b>() semantics are deliberately violated on NFS filesystems which have UID mapping enabled. Additionally, the semantics of all system calls which access the file contents are violated, because <b>chown</b>() may cause immediate access revocation on already open files. Client side caching may lead to a delay between the time where ownership have been changed to allow access for a user and the time where the file can actually be accessed by the user on other clients.</p> <h3>Historical details</h3>
+<p>The original Linux <b>chown</b>(), <b>fchown</b>(), and <b>lchown</b>() system calls supported only 16-bit user and group IDs. Subsequently, Linux 2.4 added <b>chown32</b>(), <b>fchown32</b>(), and <b>lchown32</b>(), supporting 32-bit IDs. The glibc <b>chown</b>(), <b>fchown</b>(), and <b>lchown</b>() wrapper functions transparently deal with the variations across kernel versions.</p>
+<p>Before Linux 2.1.81 (except 2.1.46), <b>chown</b>() did not follow symbolic links. Since Linux 2.1.81, <b>chown</b>() does follow symbolic links, and there is a new system call <b>lchown</b>() that does not follow symbolic links. Since Linux 2.1.86, this new call (that has the same semantics as the old <b>chown</b>()) has got the same syscall number, and <b>chown</b>() got the newly introduced number.</p> <h2>EXAMPLES</h2>
+<p>The following program changes the ownership of the file named in its second command-line argument to the value specified in its first command-line argument. The new owner can be specified either as a numeric user ID, or as a username (which is converted to a user ID by using <b><a href="/docs/linux/man/3-getpwnam/">getpwnam</a></b>(3) to perform a lookup in the system password file).</p> <h3>Program source</h3>
+<pre>#include &lt;pwd.h&gt;
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;sys/types.h&gt;
+#include &lt;unistd.h&gt;
+int
+main(int argc, char *argv[])
+{
+    char           *endptr;
+    uid_t          uid;
+    struct passwd  *pwd;
+    if (argc != 3 || argv[1][0] == '\0') {
+        fprintf(stderr, &quot;%s &lt;owner&gt; &lt;file&gt;\n&quot;, argv[0]);
+        exit(EXIT_FAILURE);
+    }
+    uid = strtol(argv[1], &amp;endptr, 10);  /* Allow a numeric string */
+    if (*endptr != '\0') {         /* Was not pure numeric string */
+        pwd = getpwnam(argv[1]);   /* Try getting UID for username */
+        if (pwd == NULL) {
+            perror(&quot;getpwnam&quot;);
+            exit(EXIT_FAILURE);
+        }
+        uid = pwd-&gt;pw_uid;
+    }
+    if (chown(argv[2], uid, -1) == -1) {
+        perror(&quot;chown&quot;);
+        exit(EXIT_FAILURE);
+    }
+    exit(EXIT_SUCCESS);
+}
+</pre> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-chgrp/">chgrp</a></b>(1), <b><a href="/docs/linux/man/1-chown/">chown</a></b>(1), <b><a href="/docs/linux/man/2-chmod/">chmod</a></b>(2), <b><a href="/docs/linux/man/2-flock/">flock</a></b>(2), <b><a href="/docs/linux/man/7-path_resolution/">path_resolution</a></b>(7), <b><a href="/docs/linux/man/7-symlink/">symlink</a></b>(7)</p>
