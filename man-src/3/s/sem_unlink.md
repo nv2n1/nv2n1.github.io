@@ -7,42 +7,23 @@ url: "/docs/linux/man/3-sem_unlink/"
 description: "sem_unlink – remove a named semaphore"
 ---
 
-<p>sem_unlink &#8211; remove a named semaphore</p>
-<h2>Synopsis</h2>
+<p>sem_unlink – remove a named semaphore</p> <h2>LIBRARY</h2>
+<p>POSIX threads library (<i>libpthread</i>, <i>-lpthread</i>)</p> <h2>SYNOPSIS</h2>
 <pre><code>#include &lt;semaphore.h&gt;
-int sem_unlink(const char *name);</code></pre>
-<p> Link with <i>-pthread</i>.</p>
-<h2>Description</h2>
-<p><code>sem_unlink</code>() removes the named semaphore referred to by <i>name</i>. The semaphore name is removed immediately. The semaphore is destroyed once all other processes that have the semaphore open close it.</p>
-<h2>Return Value</h2>
-<p>On success <code>sem_unlink</code>() returns 0; on error, -1 is returned, with <i>errno</i> set to indicate the error.</p>
-<h2>Errors</h2>
-<dl>
-<dt><code>EACCES</code></dt>
-<dd>The caller does not have permission to unlink this semaphore.</dd>
-<dt><code>ENAMETOOLONG</code></dt>
-<dd><i>name</i> was too long.</dd>
-<dt><code>ENOENT</code></dt>
-<dd>There is no semaphore with the given <i>name</i>.</dd></dl>
-<h2>Attributes</h2>
-<p>For an explanation of the terms used in this section, see <code><a href="/docs/linux/man/7-attributes/">attributes</a></code>(7). </p>
-<table BORDER>
-<tr VALIGN=top>
-<td><code>Interface</code></td>
-<td><code>Attribute</code></td>
-<td><code>Value</code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td> <code>sem_unlink</code>() </td>
-<td>Thread safety</td>
-<td>MT-Safe
-</td>
-</tr>
-</table>
-<h2>Conforming To</h2>
-<p>POSIX.1-2001, POSIX.1-2008.</p>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/3-sem_getvalue/">sem_getvalue</a></code>(3), <code><a href="/docs/linux/man/3-sem_open/">sem_open</a></code>(3), <code><a href="/docs/linux/man/3-sem_post/">sem_post</a></code>(3), <code><a href="/docs/linux/man/3-sem_wait/">sem_wait</a></code>(3), <code><a href="/docs/linux/man/7-sem_overview/">sem_overview</a></code>(7)</p>
-<h2>Colophon</h2>
-<p>This page is part of release 5.10 of the Linux <i>man-pages</i> project. A description of the project, information about reporting bugs, and the latest version of this page, can be found at <a rel="nofollow" href="https://www.kernel.org/doc/man-pages/.">https://www.kernel.org/doc/man-pages/.</a> </p>
+int sem_unlink(const char *name);</code></pre><h2>DESCRIPTION</h2>
+<p><b>sem_unlink</b>() removes the named semaphore referred to by <i>name</i>. The semaphore name is removed immediately. The semaphore is destroyed once all other processes that have the semaphore open close it.</p> <h2>RETURN VALUE</h2>
+<p>On success <b>sem_unlink</b>() returns 0; on error, -1 is returned, with <i>errno</i> set to indicate the error.</p> <h2>ERRORS</h2>
+<dl> 
+<dt><b>EACCES</b></dt> 
+<dd>The caller does not have permission to unlink this semaphore.</dd> 
+<dt><b>ENAMETOOLONG</b></dt> 
+<dd><i>name</i> was too long.</dd> 
+<dt><b>ENOENT</b></dt> 
+<dd>There is no semaphore with the given <i>name</i>.</dd>
+</dl> <h2>ATTRIBUTES</h2>
+<p>For an explanation of the terms used in this section, see <b><a href="/docs/linux/man/7-attributes/">attributes</a></b>(7).</p>
+<table border="1" style="border-style: solid;"> <tr> <td><b>Interface</b></td> <td><b>Attribute</b></td> <td><b>Value</b></td> </tr> <tr> <td>sem_unlink ()</td> <td>Thread safety</td> <td>MT-Safe</td> </tr>
+</table> <h2>STANDARDS</h2>
+<p>POSIX.1-2008.</p> <h2>HISTORY</h2>
+<p>POSIX.1-2001.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/3-sem_getvalue/">sem_getvalue</a></b>(3), <b><a href="/docs/linux/man/3-sem_open/">sem_open</a></b>(3), <b><a href="/docs/linux/man/3-sem_post/">sem_post</a></b>(3), <b><a href="/docs/linux/man/3-sem_wait/">sem_wait</a></b>(3), <b><a href="/docs/linux/man/7-sem_overview/">sem_overview</a></b>(7)</p>

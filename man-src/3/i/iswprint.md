@@ -8,39 +8,18 @@ url: "/docs/linux/man/3-iswprint/"
 description: "iswprint – test for printing wide character"
 ---
 
-<p> iswprint &#8211; test for printing wide character </p>
-<h2>SYNOPSIS</h2>
-<pre><code>
-#include &lt;wctype.h&gt;
-int iswprint(wint_t wc);
-</code></pre>
-<h2>DESCRIPTION</h2>
-<p> The <code>iswprint</code>() function is the wide-character equivalent of the <code>isprint</code>(3) function. It tests whether <i>wc</i> is a wide character belonging to the wide-character class &quot;print&quot;. </p>
-<p> The wide-character class &quot;print&quot; is disjoint from the wide-character class &quot;cntrl&quot;. </p>
-<p> The wide-character class &quot;print&quot; contains the wide-character class &quot;graph&quot;.</p>
-<h2>RETURN VALUE</h2>
-<p> The <code>iswprint</code>() function returns nonzero if <i>wc</i> is a wide character belonging to the wide-character class &quot;print&quot;. Otherwise, it returns zero.</p>
-<h2>ATTRIBUTES</h2>
-<p> For an explanation of the terms used in this section, see <code><a href="/docs/linux/man/7-attributes/">attributes</a></code>(7). </p>
-<table BORDER>
-<tr VALIGN=top>
-<td><code>Interface</code></td>
-<td><code>Attribute</code></td>
-<td><code>Value</code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td> <code>iswprint</code>() </td>
-<td>Thread safety</td>
-<td>MT-Safe locale
-</td>
-</tr>
-</table>
-<h2>CONFORMING TO</h2>
-<p> POSIX.1-2001, POSIX.1-2008, C99.</p>
-<h2>NOTES</h2>
-<p> The behavior of <code>iswprint</code>() depends on the <code>LC_CTYPE</code> category of the current locale.</p>
-<h2>SEE ALSO</h2>
-<p> <code>isprint</code>(3), <code>iswctype</code>(3)</p>
-<h2>COLOPHON</h2>
-<p> This page is part of release 5.10 of the Linux <i>man-pages</i> project. A description of the project, information about reporting bugs, and the latest version of this page, can be found at <a rel="nofollow" href="https://www.kernel.org/doc/man-pages/.">https://www.kernel.org/doc/man-pages/.</a> </p>
+<p>iswprint – test for printing wide character</p> <h2>LIBRARY</h2>
+<p>Standard C library (<i>libc</i>, <i>-lc</i>)</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;wctype.h&gt;
+int iswprint(wint_t wc);</code></pre><h2>DESCRIPTION</h2>
+<p>The <b>iswprint</b>() function is the wide-character equivalent of the <b><a href="/docs/linux/man/3-isprint/">isprint</a></b>(3) function. It tests whether <i>wc</i> is a wide character belonging to the wide-character class &quot;print&quot;.</p>
+<p>The wide-character class &quot;print&quot; is disjoint from the wide-character class &quot;cntrl&quot;.</p>
+<p>The wide-character class &quot;print&quot; contains the wide-character class &quot;graph&quot;.</p> <h2>RETURN VALUE</h2>
+<p>The <b>iswprint</b>() function returns nonzero if <i>wc</i> is a wide character belonging to the wide-character class &quot;print&quot;. Otherwise, it returns zero.</p> <h2>ATTRIBUTES</h2>
+<p>For an explanation of the terms used in this section, see <b><a href="/docs/linux/man/7-attributes/">attributes</a></b>(7).</p>
+<table border="1" style="border-style: solid;"> <tr> <td><b>Interface</b></td> <td><b>Attribute</b></td> <td><b>Value</b></td> </tr> <tr> <td>iswprint ()</td> <td>Thread safety</td> <td>MT-Safe locale</td> </tr>
+</table> <h2>STANDARDS</h2>
+<p>C11, POSIX.1-2008.</p> <h2>HISTORY</h2>
+<p>POSIX.1-2001, C99.</p> <h2>NOTES</h2>
+<p>The behavior of <b>iswprint</b>() depends on the <b>LC_CTYPE</b> category of the current locale.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/3-isprint/">isprint</a></b>(3), <b><a href="/docs/linux/man/3-iswctype/">iswctype</a></b>(3)</p>
