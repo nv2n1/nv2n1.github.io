@@ -8,40 +8,42 @@ url: "/docs/linux/man/2-nfsservctl/"
 description: "nfsservctl – syscall interface to kernel nfs daemon"
 ---
 
-<p> nfsservctl &#8211; syscall interface to kernel nfs daemon </p>
-<h2>SYNOPSIS</h2>
-<pre><code>
-#include &lt;linux/nfsd/syscall.h&gt;
+<p>nfsservctl – syscall interface to kernel nfs daemon</p> <h2>LIBRARY</h2>
+<p>Standard C library (<i>libc</i>, <i>-lc</i>)</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;linux/nfsd/syscall.h&gt;
 long nfsservctl(int cmd, struct nfsctl_arg *argp,
-                union nfsctl_res *resp);
-</code></pre>
-<h2>DESCRIPTION</h2>
-<p> <i>Note</i>: Since Linux 3.1, this system call no longer exists. It has been replaced by a set of files in the <i>nfsd</i> filesystem; see <code><a href="/docs/linux/man/7-nfsd/">nfsd</a></code>(7). </p>
-<p> /*<br/>
-&nbsp;*&nbsp;These are the commands understood by nfsctl().<br/>
-&nbsp;*/ #define NFSCTL_SVC 0 /* This is a server process. */ #define NFSCTL_ADDCLIENT 1 /* Add an NFS client. */ #define NFSCTL_DELCLIENT 2 /* Remove an NFS client. */ #define NFSCTL_EXPORT 3 /* Export a filesystem. */ #define NFSCTL_UNEXPORT 4 /* Unexport a filesystem. */ #define NFSCTL_UGIDUPDATE 5 /* Update a client&#8217;s UID/GID map<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(only in Linux 2.4.x and earlier).&nbsp;*/ #define NFSCTL_GETFH 6 /* Get a file handle (used by mountd)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(only in Linux 2.4.x and earlier).&nbsp;*/ </p>
-<p> struct nfsctl_arg {<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ca_version;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;safeguard&nbsp;*/<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;union&nbsp;{<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;struct nfsctl_svc&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;u_svc;<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;struct nfsctl_client&nbsp;&nbsp;u_client;<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;struct nfsctl_export&nbsp;&nbsp;u_export;<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;struct nfsctl_uidmap&nbsp;&nbsp;u_umap;<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;struct nfsctl_fhparm&nbsp;&nbsp;u_getfh;<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;unsigned int&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;u_debug;<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;}&nbsp;u; } </p>
-<p> union nfsctl_res {<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;struct knfs_fh&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cr_getfh;<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;unsigned int&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cr_debug; };</p>
-<h2>RETURN VALUE</h2>
-<p> On success, zero is returned. On error, -1 is returned, and <i>errno</i> is set appropriately.</p>
-<h2>VERSIONS</h2>
-<p> This system call was removed from the Linux kernel in version 3.1. Library support was removed from glibc in version 2.28.</p>
-<h2>CONFORMING TO</h2>
-<p> This call is Linux-specific.</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/7-nfsd/">nfsd</a></code>(7)</p>
-<h2>COLOPHON</h2>
-<p> This page is part of release 5.10 of the Linux <i>man-pages</i> project. A description of the project, information about reporting bugs, and the latest version of this page, can be found at <a rel="nofollow" href="https://www.kernel.org/doc/man-pages/.">https://www.kernel.org/doc/man-pages/.</a> </p>
+                union nfsctl_res *resp);</code></pre><h2>DESCRIPTION</h2>
+<p><i>Note</i>: Since Linux 3.1, this system call no longer exists. It has been replaced by a set of files in the <i>nfsd</i> filesystem; see <b><a href="/docs/linux/man/7-nfsd/">nfsd</a></b>(7).</p>
+
+<pre>/*
+ * These are the commands understood by nfsctl().
+ */
+#define NFSCTL_SVC        0  /* This is a server process.  */
+#define NFSCTL_ADDCLIENT  1  /* Add an NFS client.  */
+#define NFSCTL_DELCLIENT  2  /* Remove an NFS client.  */
+#define NFSCTL_EXPORT     3  /* Export a filesystem.  */
+#define NFSCTL_UNEXPORT   4  /* Unexport a filesystem.  */
+#define NFSCTL_UGIDUPDATE 5  /* Update a client's UID/GID map
+                                (only in Linux 2.4.x and earlier).  */
+#define NFSCTL_GETFH      6  /* Get a file handle (used by mountd(8))
+                                (only in Linux 2.4.x and earlier).  */
+struct nfsctl_arg {
+    int                       ca_version;     /* safeguard */
+    union {
+        struct nfsctl_svc     u_svc;
+        struct nfsctl_client  u_client;
+        struct nfsctl_export  u_export;
+        struct nfsctl_uidmap  u_umap;
+        struct nfsctl_fhparm  u_getfh;
+        unsigned int          u_debug;
+    } u;
+}
+union nfsctl_res {
+        struct knfs_fh          cr_getfh;
+        unsigned int            cr_debug;
+};
+</pre><h2>RETURN VALUE</h2>
+<p>On success, zero is returned. On error, -1 is returned, and <i>errno</i> is set to indicate the error.</p> <h2>STANDARDS</h2>
+<p>Linux.</p> <h2>HISTORY</h2>
+<p>Removed in Linux 3.1. Removed in glibc 2.28.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/7-nfsd/">nfsd</a></b>(7)</p>

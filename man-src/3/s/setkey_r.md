@@ -7,140 +7,104 @@ url: "/docs/linux/man/3-setkey_r/"
 description: "encrypt, setkey, encrypt_r, setkey_r – encrypt 64-bit messages"
 ---
 
-<p>encrypt, setkey, encrypt_r, setkey_r &#8211; encrypt 64-bit messages</p>
-<h2>Synopsis</h2>
-<pre><code>#define _XOPEN_SOURCE /* See feature_test_macros(7) */
+<p>encrypt, setkey, encrypt_r, setkey_r – encrypt 64-bit messages</p> <h2>LIBRARY</h2>
+<p>Password hashing library (<i>libcrypt</i>, <i>-lcrypt</i>)</p> <h2>SYNOPSIS</h2>
+<pre><code>#define _XOPEN_SOURCE       /* See feature_test_macros(7) */
 #include &lt;unistd.h&gt;
-void encrypt(char block[64], int edflag);
-#define _XOPEN_SOURCE /* See feature_test_macros(7) */
+[[deprecated]] void encrypt(char block[64], int edflag);
+#define _XOPEN_SOURCE       /* See feature_test_macros(7) */
 #include &lt;stdlib.h&gt;
-void setkey(const char *key);
-#define _GNU_SOURCE /* See feature_test_macros(7) */
+[[deprecated]] void setkey(const char *key);
+#define _GNU_SOURCE         /* See feature_test_macros(7) */
 #include &lt;crypt.h&gt;
-void setkey_r(const char *key, struct crypt_data *data);
-void encrypt_r(char *block, int edflag, struct crypt_data *data);</code></pre>
-<p> Each of these requires linking with <i>-lcrypt</i>.</p>
-<h2>Description</h2>
-<p>These functions encrypt and decrypt 64-bit messages. The <code>setkey</code>() function sets the key used by <code>encrypt</code>(). The <i>key</i> argument used here is an array of 64 bytes, each of which has numerical value 1 or 0. The bytes key[n] where n=8*i-1 are ignored, so that the effective key length is 56 bits. The <code>encrypt</code>() function modifies the passed buffer, encoding if <i>edflag</i> is 0, and decoding if 1 is being passed. Like the <i>key</i> argument, also <i>block</i> is a bit vector representation of the actual value that is encoded. The result is returned in that same vector. These two functions are not reentrant, that is, the key data is kept in static storage. The functions <code>setkey_r</code>() and <code>encrypt_r</code>() are the reentrant versions. They use the following structure to hold the key data: struct crypt_data {<br/>
-    char keysched[16 * 8];<br/>
-    char sb0[32768];<br/>
-    char sb1[32768];<br/>
-    char sb2[32768];<br/>
-    char sb3[32768];<br/>
-    char crypt_3_buf[14];<br/>
-    char current_salt[2];<br/>
-    long current_saltbits;<br/>
-    int direction;<br/>
-    int initialized;<br/>
-}; Before calling <code>setkey_r</code>() set <i>data-&gt;initialized</i> to zero.</p>
-<h2>Return Value</h2>
-<p>These functions do not return any value.</p>
-<h2>Errors</h2>
-<p>Set <i>errno</i> to zero before calling the above functions. On success, it is unchanged.</p>
-<dl>
-<dt><code>ENOSYS</code></dt>
-<dd>The function is not provided. (For example because of former USA export restrictions.)</dd></dl>
-<h2>Versions</h2>
-<p>Because they employ the DES block cipher, which is no longer considered secure, <code>crypt</code>(), <code>crypt_r</code>(), <code>setkey</code>(), and <code>setkey_r</code>() were removed in glibc 2.28. Applications should switch to a modern cryptography library, such as <code>libgcrypt</code>.</p>
-<h2>Attributes</h2>
-<p>For an explanation of the terms used in this section, see <code><a href="/docs/linux/man/7-attributes/">attributes</a></code>(7). </p>
-<table BORDER>
-<tr VALIGN=top>
-<td><code>Interface</code></td>
-<td><code>Attribute</code></td>
-<td><code>Value</code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td> <code>encrypt</code>(), <code>setkey</code>() </td>
-<td>Thread safety</td>
-<td>MT-Unsafe race:crypt
-</td>
-</tr>
-<tr VALIGN=top>
-<td> <code>encrypt_r</code>(), <code>setkey_r</code>() </td>
-<td>Thread safety</td>
-<td>MT-Safe
-</td>
-</tr>
-</table>
-<h2>Conforming To</h2>
-<p><code>encrypt</code>(), <code>setkey</code>(): POSIX.1-2001, POSIX.1-2008, SUS, SVr4. </p>
-<p> The functions <code>encrypt_r</code>() and <code>setkey_r</code>() are GNU extensions.</p>
-<h2>Notes</h2>
-<h3>Availability in glibc</h3>
-<p>See <code><a href="/docs/linux/man/3-crypt/">crypt</a></code>(3).</p>
-<h3>Features in glibc</h3>
-<p>In glibc 2.2, these functions use the DES algorithm.</p>
-<h2>Examples</h2>
-<pre><code>#define _XOPEN_SOURCE
+[[deprecated]] void setkey_r(const char *key, struct crypt_data *data);
+[[deprecated]] void encrypt_r(char *block, int edflag,
+                              struct crypt_data *data);</code></pre><h2>DESCRIPTION</h2>
+<p>These functions encrypt and decrypt 64-bit messages. The <b>setkey</b>() function sets the key used by <b>encrypt</b>(). The <i>key</i> argument used here is an array of 64 bytes, each of which has numerical value 1 or 0. The bytes key[n] where n=8*i-1 are ignored, so that the effective key length is 56 bits.</p>
+<p>The <b>encrypt</b>() function modifies the passed buffer, encoding if <i>edflag</i> is 0, and decoding if 1 is being passed. Like the <i>key</i> argument, also <i>block</i> is a bit vector representation of the actual value that is encoded. The result is returned in that same vector.</p>
+<p>These two functions are not reentrant, that is, the key data is kept in static storage. The functions <b>setkey_r</b>() and <b>encrypt_r</b>() are the reentrant versions. They use the following structure to hold the key data:</p>
+
+<pre>struct crypt_data {
+    char keysched[16 * 8];
+    char sb0[32768];
+    char sb1[32768];
+    char sb2[32768];
+    char sb3[32768];
+    char crypt_3_buf[14];
+    char current_salt[2];
+    long current_saltbits;
+    int  direction;
+    int  initialized;
+};
+</pre><p>Before calling <b>setkey_r</b>() set <i>data-&gt;initialized</i> to zero.</p> <h2>RETURN VALUE</h2>
+<p>These functions do not return any value.</p> <h2>ERRORS</h2>
+<p>Set <i>errno</i> to zero before calling the above functions. On success, <i>errno</i> is unchanged.</p>
+<dl> 
+<dt><b>ENOSYS</b></dt> 
+<dd>The function is not provided. (For example because of former USA export restrictions.)</dd>
+</dl> <h2>ATTRIBUTES</h2>
+<p>For an explanation of the terms used in this section, see <b><a href="/docs/linux/man/7-attributes/">attributes</a></b>(7).</p>
+<table border="1" style="border-style: solid;"> <tr> <td><b>Interface</b></td> <td><b>Attribute</b></td> <td><b>Value</b></td> </tr> <tr> <td>encrypt (), setkey ()</td> <td>Thread safety</td> <td>MT-Unsafe race:crypt</td> </tr> <tr> <td>encrypt_r (), setkey_r ()</td> <td>Thread safety</td> <td>MT-Safe</td> </tr>
+</table> <h2>STANDARDS</h2>
+<dl> 
+<dt><b>encrypt</b>()</dt> 
+ 
+<dt><b>setkey</b>()</dt> 
+<dd>POSIX.1-2008.</dd> 
+<dt><b>encrypt_r</b>()</dt> 
+ 
+<dt><b>setkey_r</b>()</dt> 
+<dd>None.</dd>
+</dl> <h2>HISTORY</h2>
+<p>Removed in glibc 2.28.</p>
+<p>Because they employ the DES block cipher, which is no longer considered secure, these functions were removed from glibc. Applications should switch to a modern cryptography library, such as <b>libgcrypt</b>.</p>
+<dl> 
+<dt><b>encrypt</b>()</dt> 
+ 
+<dt><b>setkey</b>()</dt> 
+<dd>POSIX.1-2001, SUS, SVr4.</dd>
+</dl> <h3>Availability in glibc</h3>
+<p>See <b><a href="/docs/linux/man/3-crypt/">crypt</a></b>(3).</p> <h3>Features in glibc</h3>
+<p>In glibc 2.2, these functions use the DES algorithm.</p> <h2>EXAMPLES</h2>
+<pre>#define _XOPEN_SOURCE
 #include &lt;crypt.h&gt;
 #include &lt;stdio.h&gt;
 #include &lt;stdlib.h&gt;
 #include &lt;unistd.h&gt;
-int main(void)
+int
+main(void)
 {
     char key[64];
     char orig[9] = &quot;eggplant&quot;;
     char buf[64];
     char txt[9];
-    for (int i = 0; i &lt; 64; i++) {
+    for (size_t i = 0; i &lt; 64; i++) {
         key[i] = rand() &amp; 1;
     }
-    for (int i = 0; i &lt; 8; i++) {
-        for (int j = 0; j &lt; 8; j++) {
+    for (size_t i = 0; i &lt; 8; i++) {
+        for (size_t j = 0; j &lt; 8; j++) {
             buf[i * 8 + j] = orig[i] &gt;&gt; j &amp; 1;
         }
         setkey(key);
     }
-    printf(&quot;Before encrypting: %s
-&quot;, orig);
+    printf(&quot;Before encrypting: %s\n&quot;, orig);
     encrypt(buf, 0);
-    for (int i = 0; i &lt; 8; i++) {
-        for (int j = 0, txt[i] = '</code>\0';&nbsp;j&nbsp;&lt;&nbsp;8;&nbsp;j++)&nbsp;{
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;txt[i]&nbsp;|=&nbsp;buf[i&nbsp;*&nbsp;8&nbsp;+&nbsp;j]&nbsp;&lt;&lt;&nbsp;j;
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;txt[8]&nbsp;=&nbsp;'\0';
-
-&nbsp;&nbsp;&nbsp;&nbsp;}
-
-&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;After encrypting:&nbsp;&nbsp;%s\n&quot;, txt);
-
-
-&nbsp;<p> &nbsp;&nbsp;&nbsp;encrypt(buf, 1);
-
-&nbsp;&nbsp;&nbsp;&nbsp;for&nbsp;(int i&nbsp;=&nbsp;0;&nbsp;i&nbsp;&lt;&nbsp;8;&nbsp;i++)&nbsp;{
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for&nbsp;(int j&nbsp;=&nbsp;0, txt[i]&nbsp;=&nbsp;'\0';&nbsp;j&nbsp;&lt;&nbsp;8;&nbsp;j++)&nbsp;{
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;txt[i]&nbsp;|=&nbsp;buf[i&nbsp;*&nbsp;8&nbsp;+&nbsp;j]&nbsp;&lt;&lt;&nbsp;j;
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;txt[8]&nbsp;=&nbsp;'\0';
-
-&nbsp;&nbsp;&nbsp;&nbsp;}
-
-&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;After decrypting:&nbsp;&nbsp;%s\n&quot;, txt);
-
-&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_SUCCESS);
+    for (size_t i = 0; i &lt; 8; i++) {
+        for (size_t j = 0, txt[i] = '\0'; j &lt; 8; j++) {
+            txt[i] |= buf[i * 8 + j] &lt;&lt; j;
+        }
+        txt[8] = '\0';
+    }
+    printf(&quot;After encrypting:  %s\n&quot;, txt);
+    encrypt(buf, 1);
+    for (size_t i = 0; i &lt; 8; i++) {
+        for (size_t j = 0, txt[i] = '\0'; j &lt; 8; j++) {
+            txt[i] |= buf[i * 8 + j] &lt;&lt; j;
+        }
+        txt[8] = '\0';
+    }
+    printf(&quot;After decrypting:  %s\n&quot;, txt);
+    exit(EXIT_SUCCESS);
 }
-
- </p>
-<h2>SEE ALSO</h2>
-
- cbc_crypt (3),
- crypt (3),
- ecb_crypt (3),
-
-<h2>COLOPHON</h2>
-This page is part of release 5.10 of the Linux
- man-pages project.
-A description of the project,
-information about reporting bugs,
-and the latest version of this page,
-can be found at
-https://www.kernel.org/doc/man-pages/.
+</pre> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/3-cbc_crypt/">cbc_crypt</a></b>(3), <b><a href="/docs/linux/man/3-crypt/">crypt</a></b>(3), <b><a href="/docs/linux/man/3-ecb_crypt/">ecb_crypt</a></b>(3)</p>

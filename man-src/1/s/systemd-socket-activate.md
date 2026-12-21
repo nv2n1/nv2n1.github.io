@@ -8,64 +8,28 @@ url: "/docs/linux/man/1-systemd-socket-activate/"
 description: "systemd-socket-activate – Test socket activation of daemons"
 ---
 
-<p> systemd-socket-activate &#8211; Test socket activation of daemons </p>
-<h2>SYNOPSIS</h2>
-<dl>
-<dt> <code>systemd-socket-activate</code> [OPTIONS&#8230;] <i>daemon</i> [OPTIONS&#8230;]</dt></dl>
-<h2>DESCRIPTION</h2>
-<p> <code>systemd-socket-activate</code></p>
-<dd>may be used to launch a socket-activated service program from the command line for testing purposes. It may also be used to launch individual instances of the service program per connection. </dd>
-<p> The daemon to launch and its options should be specified after options intended for <code>systemd-socket-activate</code>. </p>
-<p> If the <code>--inetd</code> option is given, the socket file descriptor will be used as the standard input and output of the launched process. Otherwise, standard input and output will be inherited, and sockets will be passed through file descriptors 3 and higher. Sockets passed through <i>$LISTEN_FDS</i> to <code>systemd-socket-activate</code> will be passed through to the daemon, in the original positions. Other sockets specified with <code>--listen=</code> will use consecutive descriptors. By default, <code>systemd-socket-activate</code> listens on a stream socket, use <code>--datagram</code> and <code>--seqpacket</code> to listen on datagram or sequential packet sockets instead (see below).</p>
-<h2>OPTIONS</h2>
-<p> <code>-l </code><i>address</i>, <code>--listen=</code><i>address</i></p>
-<dl>
-<dd> Listen on this <i>address</i>. Takes a string like &quot;2000&quot; or &quot;127.0.0.1:2001&quot;.</dd></dl>
-<p> <code>-a</code>, <code>--accept</code></p>
-<dl>
-<dd> Launch an instance of the service program for each connection and pass the connection socket.</dd></dl>
-<p> <code>-d</code>, <code>--datagram</code></p>
-<dl>
-<dd> Listen on a datagram socket (<code>SOCK_DGRAM</code>), instead of a stream socket (<code>SOCK_STREAM</code>). May not be combined with <code>--seqpacket</code>.</dd></dl>
-<p> <code>--seqpacket</code></p>
-<dl>
-<dd> Listen on a sequential packet socket (<code>SOCK_SEQPACKET</code>), instead of a stream socket (<code>SOCK_STREAM</code>). May not be combined with <code>--datagram</code>.</dd></dl>
-<p> <code>--inetd</code></p>
-<dl>
-<dd> Use the inetd protocol for passing file descriptors, i.e. as standard input and standard output, instead of the new-style protocol for passing file descriptors using <i>$LISTEN_FDS</i> (see above).</dd></dl>
-<p> <code>-E </code><i>VAR</i><code>[=</code><i>VALUE</i>], <code>--setenv=</code><i>VAR</i><code>[=</code><i>VALUE</i>]</p>
-<dl>
-<dd> Add this variable to the environment of the launched process. If <i>VAR</i> is followed by &quot;=&quot;, assume that it is a variable-value pair. Otherwise, obtain the value from the environment of <code>systemd-socket-activate</code> itself.</dd></dl>
-<p> <code>--fdname=</code><i>NAME</i>[:<i>NAME</i>&#8230;]</p>
-<dl>
-<dd> Specify names for the file descriptors passed. This is equivalent to setting <i>FileDescriptorName=</i> in socket unit files, and enables use of <code>sd_listen_fds_with_names</code>(3). Multiple entries may be specifies using separate options or by separating names with colons (&quot;:&quot;) in one option. In case more names are given than descriptors, superfluous ones will be ignored. In case less names are given than descriptors, the remaining file descriptors will be unnamed.</dd></dl>
-<p> <code>-h</code>, <code>--help</code></p>
-<dl>
-<dd> Print a short help text and exit.</dd></dl>
-<p> <code>--version</code></p>
-<dl>
-<dd> Print a short version string and exit.</dd></dl>
-<h2>ENVIRONMENT VARIABLES</h2>
-<p> <i>$LISTEN_FDS</i>, <i>$LISTEN_PID</i>, <i>$LISTEN_FDNAMES</i></p>
-<dl>
-<dd> See <code><a href="/docs/linux/man/3-sd_listen_fds/">sd_listen_fds</a></code>(3).</dd></dl>
-<p> <i>$SYSTEMD_LOG_TARGET</i>, <i>$SYSTEMD_LOG_LEVEL</i>, <i>$SYSTEMD_LOG_TIME</i>, <i>$SYSTEMD_LOG_COLOR</i>, <i>$SYSTEMD_LOG_LOCATION</i></p>
-<dl>
-<dd> Same as in <code><a href="/docs/linux/man/1-systemd/">systemd</a></code>(1).</dd></dl>
-<h2>EXAMPLES</h2>
-<p> <code>Example 1. Run an echo server on port 2000</code> </p>
-<dl>
-<dd>
-<pre>
-$ systemd-socket-activate -l 2000 --inetd -a cat
-</pre>
-</dd></dl>
-<p> <code>Example 2. Run a socket-activated instance of <a href="/docs/linux/man/8-systemd-journal-gatewayd/">systemd-journal-gatewayd</a>(8)</code> </p>
-<dl>
-<dd>
-<pre>
-$ systemd-socket-activate -l 19531 /lib/systemd/systemd-journal-gatewayd
-</pre>
-</dd></dl>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-systemd/">systemd</a></code>(1), <code><a href="/docs/linux/man/5-systemd-socket/">systemd.socket</a></code>(5), <code><a href="/docs/linux/man/5-systemd-service/">systemd.service</a></code>(5), <code><a href="/docs/linux/man/1-systemd-run/">systemd-run</a></code>(1), <code><a href="/docs/linux/man/3-sd_listen_fds/">sd_listen_fds</a></code>(3), <code>sd_listen_fds_with_names</code>(3), <code><a href="/docs/linux/man/1-cat/">cat</a></code>(1) </p>
+<p>systemd-socket-activate – Test socket activation of daemons</p> <h2>SYNOPSIS</h2>
+<pre><code>systemd-socket-activate [OPTIONS...]
+    COMMAND [ARGS...]</code></pre><h2>DESCRIPTION</h2>
+<p><b>systemd-socket-activate</b> may be used to launch a socket-activated service program from the command line for testing purposes. It may also be used to launch individual instances of the service program per connection.</p>
+<p>The daemon to launch and its options should be specified after options intended for <b>systemd-socket-activate</b>.</p>
+<p>If the <b>--inetd</b> option is given, the socket file descriptor will be used as the standard input and output of the launched process. Otherwise, standard input and output will be inherited, and sockets will be passed through file descriptors 3 and higher. Sockets passed through <i>$LISTEN_FDS</i> to <b>systemd-socket-activate</b> will be passed through to the daemon, in the original positions. Other sockets specified with <b>--listen=</b> will use consecutive descriptors. By default, <b>systemd-socket-activate</b> listens on a stream socket, use <b>--datagram</b> and <b>--seqpacket</b> to listen on datagram or sequential packet sockets instead (see below).</p> <h2>OPTIONS</h2>
+<p><b>-l </b><b></b><i>address</i>, <b>--listen=</b><b></b><i>address</i></p>
+<p>Listen on this <i>address</i>. Takes a string like &quot;2000&quot; or &quot;127.0.0.1:2001&quot;.</p><p>Added in version 230.</p> <p><b>-a</b>, <b>--accept</b></p>
+<p>Launch an instance of the service program for each connection and pass the connection socket. May not be combined with <b>--now</b>.</p><p>Added in version 230.</p> <p><b>-d</b>, <b>--datagram</b></p>
+<p>Listen on a datagram socket (<b>SOCK_DGRAM</b>), instead of a stream socket (<b>SOCK_STREAM</b>). May not be combined with <b>--seqpacket</b>.</p><p>Added in version 230.</p> <p><b>--seqpacket</b></p>
+<p>Listen on a sequential packet socket (<b>SOCK_SEQPACKET</b>), instead of a stream socket (<b>SOCK_STREAM</b>). May not be combined with <b>--datagram</b>.</p><p>Added in version 230.</p> <p><b>--inetd</b></p>
+<p>Use the inetd protocol for passing file descriptors, i.e. as standard input and standard output, instead of the new-style protocol for passing file descriptors using <i>$LISTEN_FDS</i> (see above).</p><p>Added in version 230.</p> <p><b>-E </b><b></b><i>VAR</i><b>[=</b><i>VALUE</i>], <b>--setenv=</b><b></b><i>VAR</i><b>[=</b><i>VALUE</i>]</p>
+<p>Add this variable to the environment of the launched process. If <i>VAR</i> is followed by &quot;=&quot;, assume that it is a variable–value pair. Otherwise, obtain the value from the environment of <b>systemd-socket-activate</b> itself.</p><p>Added in version 230.</p> <p><b>--fdname=</b><b></b><i>NAME</i><b>[:</b><i>NAME</i>...]</p>
+<p>Specify names for the file descriptors passed. This is equivalent to setting <i>FileDescriptorName=</i> in socket unit files, and enables use of <b>sd_listen_fds_with_names</b>(3). Multiple entries may be specifies using separate options or by separating names with colons (&quot;:&quot;) in one option. In case more names are given than descriptors, superfluous ones will be ignored. In case less names are given than descriptors, the remaining file descriptors will be unnamed.</p><p>Added in version 230.</p> <p><b>--now</b></p>
+<p>Start the service program instantly, instead of waiting for a connection on the socket(s). May not be combined with <b>--accept</b>.</p><p>Added in version 258.</p> <p><b>-h</b>, <b>--help</b></p>
+<p>Print a short help text and exit.</p>
+<p><b>--version</b></p>
+<p>Print a short version string and exit.</p> <h2>ENVIRONMENT VARIABLES</h2>
+<p><i>$LISTEN_FDS</i>, <i>$LISTEN_PID</i>, <i>$LISTEN_PIDFDID</i>, <i>$LISTEN_FDNAMES</i></p>
+<p>See <b><a href="/docs/linux/man/3-sd_listen_fds/">sd_listen_fds</a></b>(3).</p><p>Added in version 230.</p> <p><i>$SYSTEMD_LOG_TARGET</i>, <i>$SYSTEMD_LOG_LEVEL</i>, <i>$SYSTEMD_LOG_TIME</i>, <i>$SYSTEMD_LOG_COLOR</i>, <i>$SYSTEMD_LOG_LOCATION</i></p>
+<p>Same as in <b><a href="/docs/linux/man/1-systemd/">systemd</a></b>(1).</p><p>Added in version 230.</p> <h2>EXAMPLES</h2>
+<p><b>Example 1. Run an echo server on port 2000</b></p>
+ <pre>$ systemd-socket-activate -l 2000 --inetd -a cat</pre> <p><b>Example 2. Run a socket-activated instance of <a href="/docs/linux/man/8-systemd-journal-gatewayd/">systemd-journal-gatewayd</a>(8)</b></p>
+ <pre>$ systemd-socket-activate -l 19531 /usr/lib/systemd/systemd-journal-gatewayd</pre> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-systemd/">systemd</a></b>(1), <b>systemd.socket</b>(5), <b>systemd.service</b>(5), <b><a href="/docs/linux/man/1-systemd-run/">systemd-run</a></b>(1), <b><a href="/docs/linux/man/3-sd_listen_fds/">sd_listen_fds</a></b>(3), <b>sd_listen_fds_with_names</b>(3), <b><a href="/docs/linux/man/1-cat/">cat</a></b>(1)</p>

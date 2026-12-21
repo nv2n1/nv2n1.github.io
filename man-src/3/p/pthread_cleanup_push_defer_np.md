@@ -4,25 +4,32 @@ name: "pthread_cleanup_push_defer_np"
 section: "3"
 letter: "p"
 url: "/docs/linux/man/3-pthread_cleanup_push_defer_np/"
-description: "pthread_cleanup_push_defer_np, pthread_cleanup_pop_restore_np – push and pop thread cancellation clean-up handlers while saving cancelability type"
+description: "pthread_cleanup_push_defer_np, pthread_cleanup_pop_restore_np – push and pop thread cancelation clean-up handlers while saving cancelability type"
 ---
 
-<p>pthread_cleanup_push_defer_np, pthread_cleanup_pop_restore_np &#8211; push and pop thread cancellation clean-up handlers while saving cancelability type</p>
-<h2>Synopsis</h2>
+<p>pthread_cleanup_push_defer_np, pthread_cleanup_pop_restore_np – push and pop thread cancelation clean-up handlers while saving cancelability type</p> <h2>LIBRARY</h2>
+<p>POSIX threads library (<i>libpthread</i>, <i>-lpthread</i>)</p> <h2>SYNOPSIS</h2>
 <pre><code>#include &lt;pthread.h&gt;
-void pthread_cleanup_push_defer_np(void (*routine)(void *),
+void pthread_cleanup_push_defer_np(typeof(void (void *)) *routine,
                                    void *arg);
-void pthread_cleanup_pop_restore_np(int execute);</code></pre>
-<p> Compile and link with <i>-pthread</i>. Feature Test Macro Requirements for glibc (see <code><a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a></code>(7)): <code>pthread_cleanup_push_defer_np</code>(), <code>pthread_cleanup_pop_defer_np</code>():</p>
-<dl>
-<dd>_GNU_SOURCE</dd></dl>
-<h2>Description</h2>
-<p>These functions are the same as <code><a href="/docs/linux/man/3-pthread_cleanup_push/">pthread_cleanup_push</a></code>(3) and <code><a href="/docs/linux/man/3-pthread_cleanup_pop/">pthread_cleanup_pop</a></code>(3), except for the differences noted on this page. Like <code><a href="/docs/linux/man/3-pthread_cleanup_push/">pthread_cleanup_push</a></code>(3), <code>pthread_cleanup_push_defer_np</code>() pushes <i>routine</i> onto the thread&#8217;s stack of cancellation clean-up handlers. In addition, it also saves the thread&#8217;s current cancelability type, and sets the cancelability type to &quot;deferred&quot; (see <code><a href="/docs/linux/man/3-pthread_setcanceltype/">pthread_setcanceltype</a></code>(3)); this ensures that cancellation clean-up will occur even if the thread&#8217;s cancelability type was &quot;asynchronous&quot; before the call. Like <code><a href="/docs/linux/man/3-pthread_cleanup_pop/">pthread_cleanup_pop</a></code>(3), <code>pthread_cleanup_pop_restore_np</code>() pops the top-most clean-up handler from the thread&#8217;s stack of cancellation clean-up handlers. In addition, it restores the thread&#8217;s cancelability type to its value at the time of the matching <code>pthread_cleanup_push_defer_np</code>(). The caller must ensure that calls to these functions are paired within the same function, and at the same lexical nesting level. Other restrictions apply, as described in <code><a href="/docs/linux/man/3-pthread_cleanup_push/">pthread_cleanup_push</a></code>(3). This sequence of calls: pthread_cleanup_push_defer_np(routine, arg); pthread_cleanup_pop_restore_np(execute); is equivalent to (but shorter and more efficient than): </p>
-<pre><code>int oldtype;</code></pre>
-<p> pthread_cleanup_push(routine, arg); pthread_setcanceltype(PTHREAD_CANCEL_DEFERRED, &amp;oldtype); &#8230; pthread_setcanceltype(oldtype, NULL); pthread_cleanup_pop(execute);</p>
-<h2>Conforming To</h2>
-<p>These functions are nonstandard GNU extensions; hence the suffix &quot;_np&quot; (nonportable) in the names.</p>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/3-pthread_cancel/">pthread_cancel</a></code>(3), <code><a href="/docs/linux/man/3-pthread_cleanup_push/">pthread_cleanup_push</a></code>(3), <code><a href="/docs/linux/man/3-pthread_setcancelstate/">pthread_setcancelstate</a></code>(3), <code><a href="/docs/linux/man/3-pthread_testcancel/">pthread_testcancel</a></code>(3), <code><a href="/docs/linux/man/7-pthreads/">pthreads</a></code>(7)</p>
-<h2>Colophon</h2>
-<p>This page is part of release 5.10 of the Linux <i>man-pages</i> project. A description of the project, information about reporting bugs, and the latest version of this page, can be found at <a rel="nofollow" href="https://www.kernel.org/doc/man-pages/.">https://www.kernel.org/doc/man-pages/.</a> </p>
+void pthread_cleanup_pop_restore_np(int execute);</code></pre><p>Feature Test Macro Requirements for glibc (see <a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a>(7)):</p><p>pthread_cleanup_push_defer_np(), pthread_cleanup_pop_defer_np():</p><pre><code>    _GNU_SOURCE</code></pre><h2>DESCRIPTION</h2>
+<p>These functions are the same as <b><a href="/docs/linux/man/3-pthread_cleanup_push/">pthread_cleanup_push</a></b>(3) and <b><a href="/docs/linux/man/3-pthread_cleanup_pop/">pthread_cleanup_pop</a></b>(3), except for the differences noted on this page.</p>
+<p>Like <b><a href="/docs/linux/man/3-pthread_cleanup_push/">pthread_cleanup_push</a></b>(3), <b>pthread_cleanup_push_defer_np</b>() pushes <i>routine</i> onto the thread's stack of cancelation clean-up handlers. In addition, it also saves the thread's current cancelability type, and sets the cancelability type to &quot;deferred&quot; (see <b><a href="/docs/linux/man/3-pthread_setcanceltype/">pthread_setcanceltype</a></b>(3)); this ensures that cancelation clean-up will occur even if the thread's cancelability type was &quot;asynchronous&quot; before the call.</p>
+<p>Like <b><a href="/docs/linux/man/3-pthread_cleanup_pop/">pthread_cleanup_pop</a></b>(3), <b>pthread_cleanup_pop_restore_np</b>() pops the top-most clean-up handler from the thread's stack of cancelation clean-up handlers. In addition, it restores the thread's cancelability type to its value at the time of the matching <b>pthread_cleanup_push_defer_np</b>().</p>
+<p>The caller must ensure that calls to these functions are paired within the same function, and at the same lexical nesting level. Other restrictions apply, as described in <b><a href="/docs/linux/man/3-pthread_cleanup_push/">pthread_cleanup_push</a></b>(3).</p>
+<p>This sequence of calls:</p>
+
+<pre>pthread_cleanup_push_defer_np(routine, arg);
+pthread_cleanup_pop_restore_np(execute);
+</pre><p>is equivalent to (but shorter and more efficient than):</p>
+
+<pre>int oldtype;
+pthread_cleanup_push(routine, arg);
+pthread_setcanceltype(PTHREAD_CANCEL_DEFERRED, &amp;oldtype);
+...
+pthread_setcanceltype(oldtype, NULL);
+pthread_cleanup_pop(execute);
+</pre><h2>STANDARDS</h2>
+<p>GNU; hence the suffix &quot;_np&quot; (nonportable) in the names.</p> <h2>HISTORY</h2>
+<p>glibc 2.0</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/3-pthread_cancel/">pthread_cancel</a></b>(3), <b><a href="/docs/linux/man/3-pthread_cleanup_push/">pthread_cleanup_push</a></b>(3), <b><a href="/docs/linux/man/3-pthread_setcancelstate/">pthread_setcancelstate</a></b>(3), <b><a href="/docs/linux/man/3-pthread_testcancel/">pthread_testcancel</a></b>(3), <b><a href="/docs/linux/man/7-pthreads/">pthreads</a></b>(7)</p>

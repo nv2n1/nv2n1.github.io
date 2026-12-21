@@ -5,10 +5,93 @@ name: "wait"
 section: "1"
 letter: "w"
 url: "/docs/linux/man/1-wait/"
-description: "bash, :, ., [, alias, bg, bind, break, builtin, caller, cd, command, compgen, complete, compopt, continue, declare, dirs, disown, echo, enable, eval, exec, exit, export, false, fc, fg, getopts, has..."
+description: "wait – await process completion"
 ---
 
-<p> bash, :, ., [, alias, bg, bind, break, builtin, caller, cd, command, compgen, complete, compopt, continue, declare, dirs, disown, echo, enable, eval, exec, exit, export, false, fc, fg, getopts, hash, help, history, jobs, kill, let, local, logout, mapfile, popd, printf, pushd, pwd, read, readonly, return, set, shift, shopt, source, suspend, test, times, trap, true, type, typeset, ulimit, umask, unalias, unset, wait &#8211; bash built-in commands, see <code><a href="/docs/linux/man/1-bash/">bash</a></code>(1)</p>
-<h2>BASH BUILTIN COMMANDS</h2>
-<h2>SEE ALSO</h2>
-<p> <a href="/docs/linux/man/1-bash/">bash</a>(1), <a href="/docs/linux/man/1-sh/">sh</a>(1) </p>
+<h2>PROLOG</h2>
+<p>This manual page is part of the POSIX Programmer's Manual. The Linux implementation of this interface may differ (consult the corresponding Linux manual page for details of Linux behavior), or the interface may not be implemented on Linux.</p> <h2>NAME</h2>
+<p>wait – await process completion</p> <h2>SYNOPSIS</h2>
+<pre><code>wait [pid...]</code></pre><h2>DESCRIPTION</h2>
+<p>When an asynchronous list (see <i>Section 2.9.3.1</i>, <i>Examples</i>) is started by the shell, the process ID of the last command in each element of the asynchronous list shall become known in the current shell execution environment; see <i>Section 2.12</i>, <i>Shell Execution Environment</i>.</p>
+<p>If the <i>wait</i> utility is invoked with no operands, it shall wait until all process IDs known to the invoking shell have terminated and exit with a zero exit status.</p>
+<p>If one or more <i>pid</i> operands are specified that represent known process IDs, the <i>wait</i> utility shall wait until all of them have terminated. If one or more <i>pid</i> operands are specified that represent unknown process IDs, <i>wait</i> shall treat them as if they were known process IDs that exited with exit status 127. The exit status returned by the <i>wait</i> utility shall be the exit status of the process requested by the last <i>pid</i> operand.</p>
+<p>The known process IDs are applicable only for invocations of <i>wait</i> in the current shell execution environment.</p> <h2>OPTIONS</h2>
+<p>None.</p> <h2>OPERANDS</h2>
+<p>The following operand shall be supported:</p>
+<dl> 
+<dt><i>pid</i></dt> 
+<dd>One of the following:</dd>
+</dl> <dl> 
+<dt> 1.</dt> 
+<dd>The unsigned decimal integer process ID of a command, for which the utility is to wait for the termination.</dd> 
+<dt> 2.</dt> 
+<dd>A job control job ID (see the Base Definitions volume of POSIX.1‐2017, <i>Section 3.204</i>, <i>Job Control Job ID</i>) that identifies a background process group to be waited for. The job control job ID notation is applicable only for invocations of <i>wait</i> in the current shell execution environment; see <i>Section 2.12</i>, <i>Shell Execution Environment</i>. The exit status of <i>wait</i> shall be determined by the last command in the pipeline.</dd>
+</dl> <dl> 
+<dt><b>Note:</b></dt> 
+<dd>The job control job ID type of <i>pid</i> is only available on systems supporting the User Portability Utilities option.</dd>
+</dl> <h2>STDIN</h2>
+<p>Not used.</p> <h2>INPUT FILES</h2>
+<p>None.</p> <h2>ENVIRONMENT VARIABLES</h2>
+<p>The following environment variables shall affect the execution of <i>wait</i>:</p>
+<dl> 
+<dt><i>LANG</i></dt> 
+<dd>Provide a default value for the internationalization variables that are unset or null. (See the Base Definitions volume of POSIX.1‐2017, <i>Section 8.2</i>, <i>Internationalization Variables</i> for the precedence of internationalization variables used to determine the values of locale categories.)</dd> 
+<dt><i>LC_ALL</i></dt> 
+<dd>If set to a non-empty string value, override the values of all the other internationalization variables.</dd> 
+<dt><i>LC_CTYPE</i></dt> 
+<dd>Determine the locale for the interpretation of sequences of bytes of text data as characters (for example, single-byte as opposed to multi-byte characters in arguments).</dd> 
+<dt><i>LC_MESSAGES</i></dt> 
+<dd>Determine the locale that should be used to affect the format and contents of diagnostic messages written to standard error.</dd> 
+<dt><i>NLSPATH</i></dt> 
+<dd>Determine the location of message catalogs for the processing of <i>LC_MESSAGES</i>.</dd>
+</dl> <h2>ASYNCHRONOUS EVENTS</h2>
+<p>Default.</p> <h2>STDOUT</h2>
+<p>Not used.</p> <h2>STDERR</h2>
+<p>The standard error shall be used only for diagnostic messages.</p> <h2>OUTPUT FILES</h2>
+<p>None.</p> <h2>EXTENDED DESCRIPTION</h2>
+<p>None.</p> <h2>EXIT STATUS</h2>
+<p>If one or more operands were specified, all of them have terminated or were not known by the invoking shell, and the status of the last operand specified is known, then the exit status of <i>wait</i> shall be the exit status information of the command indicated by the last operand specified. If the process terminated abnormally due to the receipt of a signal, the exit status shall be greater than 128 and shall be distinct from the exit status generated by other signals, but the exact value is unspecified. (See the <i>kill</i> <b>-l</b> option.) Otherwise, the <i>wait</i> utility shall exit with one of the following values:</p>
+<dl> 
+<dt>    0</dt> 
+<dd>The <i>wait</i> utility was invoked with no operands and all process IDs known by the invoking shell have terminated.</dd> 
+<dt>1‐126</dt> 
+<dd>The <i>wait</i> utility detected an error.</dd> 
+<dt>  127</dt> 
+<dd>The command identified by the last <i>pid</i> operand specified is unknown.</dd>
+</dl> <h2>CONSEQUENCES OF ERRORS</h2>
+<p>Default.</p>
+<p><i>The following sections are informative.</i></p> <h2>APPLICATION USAGE</h2>
+<p>On most implementations, <i>wait</i> is a shell built-in. If it is called in a subshell or separate utility execution environment, such as one of the following:</p>
+ <pre>(wait)
+nohup wait ...
+find . -exec wait ... \;</pre> <p>it returns immediately because there are no known process IDs to wait for in those environments.</p>
+<p>Historical implementations of interactive shells have discarded the exit status of terminated background processes before each shell prompt. Therefore, the status of background processes was usually lost unless it terminated while <i>wait</i> was waiting for it. This could be a serious problem when a job that was expected to run for a long time actually terminated quickly with a syntax or initialization error because the exit status returned was usually zero if the requested process ID was not found. This volume of POSIX.1‐2017 requires the implementation to keep the status of terminated jobs available until the status is requested, so that scripts like:</p>
+ <pre>j1&amp;
+p1=$!
+j2&amp;
+wait $p1
+echo Job 1 exited with status $?
+wait $!
+echo Job 2 exited with status $?</pre> <p>work without losing status on any of the jobs. The shell is allowed to discard the status of any process if it determines that the application cannot get the process ID for that process from the shell. It is also required to remember only {CHILD_MAX} number of processes in this way. Since the only way to get the process ID from the shell is by using the <b>'!'</b> shell parameter, the shell is allowed to discard the status of an asynchronous list if <b>&quot;$!&quot;</b> was not referenced before another asynchronous list was started. (This means that the shell only has to keep the status of the last asynchronous list started if the application did not reference <b>&quot;$!&quot;</b>. If the implementation of the shell is smart enough to determine that a reference to <b>&quot;$!&quot;</b> was not saved anywhere that the application can retrieve it later, it can use this information to trim the list of saved information. Note also that a successful call to <i>wait</i> with no operands discards the exit status of all asynchronous lists.)</p>
+<p>If the exit status of <i>wait</i> is greater than 128, there is no way for the application to know if the waited-for process exited with that value or was killed by a signal. Since most utilities exit with small values, there is seldom any ambiguity. Even in the ambiguous cases, most applications just need to know that the asynchronous job failed; it does not matter whether it detected an error and failed or was killed and did not complete its job normally.</p> <h2>EXAMPLES</h2>
+<p>Although the exact value used when a process is terminated by a signal is unspecified, if it is known that a signal terminated a process, a script can still reliably determine which signal by using <i>kill</i> as shown by the following script:</p>
+ <pre>sleep 1000&amp;
+pid=$!
+kill -kill $pid
+wait $pid
+echo $pid was terminated by a SIG$(kill -l $?) signal.</pre> <p>If the following sequence of commands is run in less than 31 seconds:</p>
+ <pre>sleep 257 | sleep 31 &amp;
+jobs -l %%</pre> <p>either of the following commands returns the exit status of the second <i>sleep</i> in the pipeline:</p>
+ <pre>wait <i>&lt;pid of sleep 31&gt;</i>
+wait %%</pre> <h2>RATIONALE</h2>
+<p>The description of <i>wait</i> does not refer to the <i>waitpid</i>() function from the System Interfaces volume of POSIX.1‐2017 because that would needlessly overspecify this interface. However, the wording means that <i>wait</i> is required to wait for an explicit process when it is given an argument so that the status information of other processes is not consumed. Historical implementations use the <i>wait</i>() function defined in the System Interfaces volume of POSIX.1‐2017 until <i>wait</i>() returns the requested process ID or finds that the requested process does not exist. Because this means that a shell script could not reliably get the status of all background children if a second background job was ever started before the first job finished, it is recommended that the <i>wait</i> utility use a method such as the functionality provided by the <i>waitpid</i>() function.</p>
+<p>The ability to wait for multiple <i>pid</i> operands was adopted from the KornShell.</p>
+<p>This new functionality was added because it is needed to determine the exit status of any asynchronous list accurately. The only compatibility problem that this change creates is for a script like</p>
+ <pre>while sleep 60 do
+    job&amp; echo Job started $(date) as $!  done</pre> <p>which causes the shell to monitor all of the jobs started until the script terminates or runs out of memory. This would not be a problem if the loop did not reference <b>&quot;$!&quot;</b> or if the script would occasionally <i>wait</i> for jobs it started.</p> <h2>FUTURE DIRECTIONS</h2>
+<p>None.</p> <h2>SEE ALSO</h2>
+<p><i>Chapter 2</i>, <i>Shell Command Language</i>, <i><i>kill</i></i>, <i><i>sh</i></i></p>
+<p>The Base Definitions volume of POSIX.1‐2017, <i>Section 3.204</i>, <i>Job Control Job ID</i>, <i>Chapter 8</i>, <i>Environment Variables</i></p>
+<p>The System Interfaces volume of POSIX.1‐2017, <i><i>wait</i>()</i></p> <h2>COPYRIGHT</h2>
+<p>Portions of this text are reprinted and reproduced in electronic form from IEEE Std 1003.1-2017, Standard for Information Technology -- Portable Operating System Interface (POSIX), The Open Group Base Specifications Issue 7, 2018 Edition, Copyright (C) 2018 by the Institute of Electrical and Electronics Engineers, Inc and The Open Group. In the event of any discrepancy between this version and the original IEEE and The Open Group Standard, the original IEEE and The Open Group Standard is the referee document. The original Standard can be obtained online at http://www.opengroup.org/unix/online.html .</p>
+<p>Any typographical or formatting errors that appear in this page are most likely to have been introduced during the conversion of the source files to man page format. To report such errors, see https://www.kernel.org/doc/man-pages/reporting_bugs.html .</p>

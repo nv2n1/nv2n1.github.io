@@ -5,79 +5,95 @@ name: "uux"
 section: "1"
 letter: "u"
 url: "/docs/linux/man/1-uux/"
-description: "uux – Remote command execution over UUCP"
+description: "uux – remote command execution"
 ---
 
-<p> uux &#8211; Remote command execution over UUCP</p>
-<h2>SYNOPSIS</h2>
-<p> <code>uux</code> [ options ] command</p>
-<h2>DESCRIPTION</h2>
-<p> The <i>uux</i> command is used to execute a command on a remote system, or to execute a command on the local system using files from remote systems. The command is not executed immediately; the request is queued until the <i>uucico</i> (8) daemon calls the system and executes it. The daemon is started automatically unless one of the <code>-r</code> or <code>--nouucico</code> options is given. </p>
-<p> The actual command execution is done by the <i>uuxqt</i> (8) daemon. </p>
-<p> File arguments can be gathered from remote systems to the execution system, as can standard input. Standard output may be directed to a file on a remote system. </p>
-<p> The command name may be preceded by a system name followed by an exclamation point if it is to be executed on a remote system. An empty system name is taken as the local system. </p>
-<p> Each argument that contains an exclamation point is treated as naming a file. The system which the file is on is before the exclamation point, and the pathname on that system follows it. An empty system name is taken as the local system; this must be used to transfer a file to a command being executed on a remote system. If the path is not absolute, it will be appended to the current working directory on the local system; the result may not be meaningful on the remote system. A pathname may begin with ~/, in which case it is relative to the UUCP public directory (usually /usr/spool/uucppublic or /var/spool/uucppublic) on the appropriate system. A pathname may begin with ~name/, in which case it is relative to the home directory of the named user on the appropriate system. </p>
-<p> Standard input and output may be redirected as usual; the pathnames used may contain exclamation points to indicate that they are on remote systems. Note that the redirection characters must be quoted so that they are passed to <i>uux</i> rather than interpreted by the shell. Append redirection (&gt;&gt;) does not work. </p>
-<p> All specified files are gathered together into a single directory before execution of the command begins. This means that each file must have a distinct base name. For example, </p>
-<pre>
-uux 'sys1!diff sys2!~user1/foo sys3!~user2/foo &gt;!foo.diff'
-</pre>
-<p> will fail because both files will be copied to sys1 and stored under the name foo. </p>
-<p> Arguments may be quoted by parentheses to avoid interpretation of exclamation points. This is useful when executing the <i>uucp</i> command on a remote system. </p>
-<p> A request to execute an empty command (e.g., <i>uux sys!)</i> will create a poll file for the specified system. </p>
-<p> The exit status of <i>uux</i> is one of the codes found in the header file <code>sysexits.h.</code> In particular, <code>EX_OK</code> ( <code>0</code> ) indicates success, and <code>EX_TEMPFAIL</code> ( <code>75</code> ) indicates a temporary failure.</p>
-<h2>OPTIONS</h2>
-<p> The following options may be given to <i>uux.</i></p>
-<dl>
-<dt><code>-, -p, --stdin</code></dt>
-<dd> Read standard input and use it as the standard input for the command to be executed.</dd>
-<dt><code>-c, --nocopy</code></dt>
-<dd> Do not copy local files to the spool directory. This is the default. If they are removed before being processed by the <i>uucico</i> (8) daemon, the copy will fail. The files must be readable by the <i>uucico</i> (8) daemon, as well as the by the invoker of <i>uux.</i></dd>
-<dt><code>-C, --copy</code></dt>
-<dd> Copy local files to the spool directory.</dd>
-<dt><code>-l, --link</code></dt>
-<dd> Link local files into the spool directory. If a file can not be linked because it is on a different device, it will be copied unless one of the <code>-c</code> or <code>--nocopy</code> options also appears (in other words, use of <code>--link</code> switches the default from <code>--nocopy</code> to <code>--copy).</code> If the files are changed before being processed by the <i>uucico</i> (8) daemon, the changed versions will be used. The files must be readable by the <i>uucico</i> (8) daemon, as well as by the invoker of <i>uux.</i></dd>
-<dt><code>-g grade, --grade grade</code></dt>
-<dd> Set the grade of the file transfer command. Jobs of a higher grade are executed first. Grades run 0 &#8230; 9 A &#8230; Z a &#8230; z from high to low.</dd>
-<dt><code>-n, --notification=no</code></dt>
-<dd> Do not send mail about the status of the job, even if it fails.</dd>
-<dt><code>-z, --notification=error</code></dt>
-<dd> Send mail about the status of the job if an error occurs. For many <i>uuxqt</i> daemons, including the Taylor UUCP <i>uuxqt,</i> this is the default action; for those, <code>--notification=error</code> will have no effect. However, some <i>uuxqt</i> daemons will send mail if the job succeeds unless the <code>--notification=error</code> option is used, and some other <i>uuxqt</i> daemons will not send mail if the job fails unless the <code>--notification=error</code> option is used.</dd>
-<dt><code>-r, --nouucico</code></dt>
-<dd> Do not start the <i>uucico</i> (8) daemon immediately; merely queue up the execution request for later processing.</dd>
-<dt><code>-j, --jobid</code></dt>
-<dd> Print jobids on standard output. A jobid will be generated for each file copy operation required to perform the operation. These file copies may be cancelled by passing the jobid to the <code>--kill</code> switch of <i>uustat</i> (1), which will make the execution impossible to complete.</dd>
-<dt><code>-a address, --requestor address</code></dt>
-<dd> Report job status to the specified e-mail address.</dd>
-<dt><code>-x type, --debug type</code></dt>
-<dd> Turn on particular debugging types. The following types are recognized: abnormal, chat, handshake, uucp-proto, proto, port, config, spooldir, execute, incoming, outgoing. Only abnormal, config, spooldir and execute are meaningful for <i>uux.</i> </dd>
-<p> Multiple types may be given, separated by commas, and the <code>--debug</code> option may appear multiple times. A number may also be given, which will turn on that many types from the foregoing list; for example, <code>--debug 2</code> is equivalent to <code>--debug abnormal,chat.</code></p>
-<dt><code>-I file, --config file</code></dt>
-<dd> Set configuration file to use. This option may not be available, depending upon how <i>uux</i> was compiled.</dd>
-<dt><code>-v, --version</code></dt>
-<dd> Report version information and exit.</dd>
-<dt><code>--help</code></dt>
-<dd> Print a help message and exit.</dd></dl>
-<h2>EXAMPLES</h2>
-<pre>
-uux -z - sys1!rmail user1
-</pre>
-<p> Execute the command &#8220;rmail user1&#8221; on the system sys1, giving it as standard input whatever is given to <i>uux</i> as standard input. If a failure occurs, send a message using <i>mail</i> (1). </p>
-<pre>
-uux 'diff -c sys1!~user1/file1 sys2!~user2/file2 &gt;!file.diff'
-</pre>
-<p> Fetch the two named files from system sys1 and system sys2 and execute <i>diff</i> putting the result in file.diff in the current directory. The current directory must be writable by the <i>uuxqt</i> (8) daemon for this to work. </p>
-<pre>
-uux 'sys1!uucp ~user1/file1 (sys2!~user2/file2)'
-</pre>
-<p> Execute <i>uucp</i> on the system sys1 copying file1 (on system sys1) to sys2. This illustrates the use of parentheses for quoting.</p>
-<h2>RESTRICTIONS</h2>
-<p> The remote system may not permit you to execute certain commands. Many remote systems only permit the execution of <i>rmail</i> and <i>rnews.</i> </p>
-<p> Some of the options are dependent on the capabilities of the <i>uuxqt</i> (8) daemon on the remote system.</p>
-<h2>SEE ALSO</h2>
-<p> <a href="/docs/linux/man/1-mail/">mail</a>(1), <a href="/docs/linux/man/1-uustat/">uustat</a>(1), <a href="/docs/linux/man/1-uucp/">uucp</a>(1), <a href="/docs/linux/man/8-uucico/">uucico</a>(8), <a href="/docs/linux/man/8-uuxqt/">uuxqt</a>(8)</p>
-<h2>BUGS</h2>
-<p> Files can not be referenced across multiple systems. </p>
-<p> Too many jobids are output by <code>--jobid,</code> and there is no good way to cancel a local execution requiring remote files.</p>
-<h2>AUTHOR</h2>
-<p> Ian Lance Taylor (ian [at] airs.com) </p>
+<h2>PROLOG</h2>
+<p>This manual page is part of the POSIX Programmer's Manual. The Linux implementation of this interface may differ (consult the corresponding Linux manual page for details of Linux behavior), or the interface may not be implemented on Linux.</p> <h2>NAME</h2>
+<p>uux – remote command execution</p> <h2>SYNOPSIS</h2>
+<pre><code>uux [-jnp] command-string</code></pre><h2>DESCRIPTION</h2>
+<p>The <i>uux</i> utility shall gather zero or more files from various systems, execute a shell pipeline (see <i>Section 2.9</i>, <i>Shell Commands</i>) on a specified system, and then send the standard output of the command to a file on a specified system. Only the first command of a pipeline can have a <i>system-name</i>! prefix. All other commands in the pipeline shall be executed on the system of the first command.</p>
+<p>The following restrictions are applicable to the shell pipeline processed by <i>uux</i>:</p>
+<dl> 
+<dt> *</dt> 
+<dd>In gathering files from different systems, pathname expansion shall not be performed by <i>uux</i>. Thus, a request such as:</dd>
+</dl>  <pre>uux &quot;c99 remsys!~/*.c&quot;</pre> <p>would attempt to copy the file named literally <b>*.c</b> to the local system.</p> <dl> 
+<dt> *</dt> 
+<dd>The redirection operators <b>&quot;&gt;&gt;&quot;</b>, <b>&quot;&lt;&lt;&quot;</b>, <b>&quot;&gt;|&quot;</b>, and <b>&quot;&gt;&amp;&quot;</b> shall not be accepted. Any use of these redirection operators shall cause this utility to write an error message describing the problem and exit with a non-zero exit status.</dd> 
+<dt> *</dt> 
+<dd>The reserved word <b>!</b> cannot be used at the head of the pipeline to modify the exit status. (See the <i>command-string</i> operand description below.)</dd> 
+<dt> *</dt> 
+<dd>Alias substitution shall not be performed.</dd>
+</dl>
+<p>A filename can be specified as for <i>uucp</i>; it can be an absolute pathname, a pathname preceded by ~<i>name</i> (which is replaced by the corresponding login directory), a pathname specified as ~/<i>dest</i> (<i>dest</i> is prefixed by the public directory called <i>PUBDIR</i>; the actual location of <i>PUBDIR</i> is implementation-defined), or a simple filename (which is prefixed by <i>uux</i> with the current directory). See <i><i>uucp</i></i> for the details.</p>
+<p>The execution of commands on remote systems shall take place in an execution directory known to the <i>uucp</i> system. All files required for the execution shall be put into this directory unless they already reside on that machine. Therefore, the application shall ensure that non-local filenames (without path or machine reference) are unique within the <i>uux</i> request.</p>
+<p>The <i>uux</i> utility shall attempt to get all files to the execution system. For files that are output files, the application shall ensure that the filename is escaped using parentheses.</p>
+<p>The remote system shall notify the user by mail if the requested command on the remote system was disallowed or the files were not accessible. This notification can be turned off by the <b>-n</b> option.</p>
+<p>Typical implementations of this utility require a communications line configured to use the Base Definitions volume of POSIX.1‐2017, <i>Chapter 11</i>, <i>General Terminal Interface</i>, but other communications means may be used. On systems where there are no available communications means (either temporarily or permanently), this utility shall write an error message describing the problem and exit with a non-zero exit status.</p>
+<p>The <i>uux</i> utility cannot guarantee support for all character encodings in all circumstances. For example, transmission data may be restricted to 7 bits by the underlying network, 8-bit data and filenames need not be portable to non-internationalized systems, and so on. Under these circumstances, it is recommended that only characters defined in the ISO/IEC 646:1991 standard International Reference Version (equivalent to ASCII) 7-bit range of characters be used and that only characters defined in the portable filename character set be used for naming files.</p> <h2>OPTIONS</h2>
+<p>The <i>uux</i> utility shall conform to the Base Definitions volume of POSIX.1‐2017, <i>Section 12.2</i>, <i>Utility Syntax Guidelines</i>.</p>
+<p>The following options shall be supported:</p>
+<dl> 
+<dt><b>-j</b></dt> 
+<dd>Write the job identification string to standard output. This job identification can be used by <i>uustat</i> to obtain the status or terminate a job.</dd> 
+<dt><b>-n</b></dt> 
+<dd>Do not notify the user if the command fails.</dd> 
+<dt><b>-p</b></dt> 
+<dd>Make the standard input to <i>uux</i> the standard input to the <i>command-string</i>.</dd>
+</dl> <h2>OPERANDS</h2>
+<p>The following operand shall be supported:</p>
+<dl> 
+<dt><i>command-string</i></dt> 
+<dd>A string made up of one or more arguments that are similar to normal command arguments, except that the command and any filenames can be prefixed by <i>system-name</i>!. A null <i>system-name</i> shall be interpreted as the local system.</dd>
+</dl> <h2>STDIN</h2>
+<p>The standard input shall not be used unless the <b>'-'</b> or <b>-p</b> option is specified; in those cases, the standard input shall be made the standard input of the <i>command-string</i>.</p> <h2>INPUT FILES</h2>
+<p>Input files shall be selected according to the contents of <i>command-string</i>.</p> <h2>ENVIRONMENT VARIABLES</h2>
+<p>The following environment variables shall affect the execution of <i>uux</i>:</p>
+<dl> 
+<dt><i>LANG</i></dt> 
+<dd>Provide a default value for the internationalization variables that are unset or null. (See the Base Definitions volume of POSIX.1‐2017, <i>Section 8.2</i>, <i>Internationalization Variables</i> for the precedence of internationalization variables used to determine the values of locale categories.)</dd> 
+<dt><i>LC_ALL</i></dt> 
+<dd>If set to a non-empty string value, override the values of all the other internationalization variables.</dd> 
+<dt><i>LC_CTYPE</i></dt> 
+<dd>Determine the locale for the interpretation of sequences of bytes of text data as characters (for example, single-byte as opposed to multi-byte characters in arguments).</dd> 
+<dt><i>LC_MESSAGES</i></dt> 
+<dd>Determine the locale that should be used to affect the format and contents of diagnostic messages written to standard error.</dd> 
+<dt><i>NLSPATH</i></dt> 
+<dd>Determine the location of message catalogs for the processing of <i>LC_MESSAGES</i>.</dd>
+</dl> <h2>ASYNCHRONOUS EVENTS</h2>
+<p>Default.</p> <h2>STDOUT</h2>
+<p>The standard output shall not be used unless the <b>-j</b> option is specified; in that case, the job identification string shall be written to standard output in the following format:</p>
+ <pre>&quot;%s\n&quot;, &lt;<i>jobid</i>&gt;</pre> <h2>STDERR</h2>
+<p>The standard error shall be used only for diagnostic messages.</p> <h2>OUTPUT FILES</h2>
+<p>Output files shall be created or written, or both, according to the contents of <i>command-string</i>.</p>
+<p>If <b>-n</b> is not used, mail files shall be modified following any command or file-access failures on the remote system.</p> <h2>EXTENDED DESCRIPTION</h2>
+<p>None.</p> <h2>EXIT STATUS</h2>
+<p>The following exit values shall be returned:</p>
+<dl> 
+<dt> 0</dt> 
+<dd>Successful completion.</dd> 
+<dt>&gt;0</dt> 
+<dd>An error occurred.</dd>
+</dl> <h2>CONSEQUENCES OF ERRORS</h2>
+<p>Default.</p>
+<p><i>The following sections are informative.</i></p> <h2>APPLICATION USAGE</h2>
+<p>This utility is part of the UUCP Utilities option and need not be supported by all implementations.</p>
+<p>Note that, for security reasons, many installations limit the list of commands executable on behalf of an incoming request from <i>uux</i>. Many sites permit little more than the receipt of mail via <i>uux</i>.</p>
+<p>Any characters special to the command interpreter should be quoted either by quoting the entire <i>command-string</i> or quoting the special characters as individual arguments.</p>
+<p>As noted in <i>uucp</i>, shell pattern matching notation characters appearing in pathnames are expanded on the appropriate local system. This is done under the control of local settings of <i>LC_COLLATE</i> and <i>LC_CTYPE</i>. Thus, care should be taken when using bracketed filename patterns, as collation and typing rules may vary from one system to another. Also be aware that certain types of expression (that is, equivalence classes, character classes, and collating symbols) need not be supported on non-internationalized systems.</p> <h2>EXAMPLES</h2>
+<dl> 
+<dt> 1.</dt> 
+<dd>The following command gets <b>file1</b> from system <b>a</b> and <b>file2</b> from system <b>b</b>, executes <i>diff</i> on the local system, and puts the results in <b>file.diff</b> in the local <i>PUBDIR</i> directory. (<i>PUBDIR</i> is the <i>uucp</i> public directory on the local system.)</dd>
+</dl>  <pre>uux &quot;!diff a!/usr/file1 b!/a4/file2 &gt;!~/file.diff&quot;</pre> <dl> 
+<dt> 2.</dt> 
+<dd>The following command fails because <i>uux</i> places all files copied to a system in the same working directory. Although the files <b>xyz</b> are from two different systems, their filenames are the same and conflict.</dd>
+</dl>  <pre>uux &quot;!diff a!/usr1/xyz b!/usr2/xyz &gt;!~/xyz.diff&quot;</pre> <dl> 
+<dt> 3.</dt> 
+<dd>The following command succeeds (assuming <i>diff</i> is permitted on system <b>a</b>) because the file local to system <b>a</b> is not copied to the working directory, and hence does not conflict with the file from system <b>c</b>.</dd>
+</dl>  <pre>uux &quot;a!diff a!/usr/xyz c!/usr/xyz &gt;!~/xyz.diff&quot;</pre> <h2>RATIONALE</h2>
+<p>None.</p> <h2>FUTURE DIRECTIONS</h2>
+<p>None.</p> <h2>SEE ALSO</h2>
+<p><i>Chapter 2</i>, <i>Shell Command Language</i>, <i><i>uucp</i></i>, <i><i>uuencode</i></i>, <i><i>uustat</i></i></p>
+<p>The Base Definitions volume of POSIX.1‐2017, <i>Chapter 8</i>, <i>Environment Variables</i>, <i>Chapter 11</i>, <i>General Terminal Interface</i>, <i>Section 12.2</i>, <i>Utility Syntax Guidelines</i></p> <h2>COPYRIGHT</h2>
+<p>Portions of this text are reprinted and reproduced in electronic form from IEEE Std 1003.1-2017, Standard for Information Technology -- Portable Operating System Interface (POSIX), The Open Group Base Specifications Issue 7, 2018 Edition, Copyright (C) 2018 by the Institute of Electrical and Electronics Engineers, Inc and The Open Group. In the event of any discrepancy between this version and the original IEEE and The Open Group Standard, the original IEEE and The Open Group Standard is the referee document. The original Standard can be obtained online at http://www.opengroup.org/unix/online.html .</p>
+<p>Any typographical or formatting errors that appear in this page are most likely to have been introduced during the conversion of the source files to man page format. To report such errors, see https://www.kernel.org/doc/man-pages/reporting_bugs.html .</p>
