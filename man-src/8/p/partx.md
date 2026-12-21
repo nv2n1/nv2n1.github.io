@@ -7,114 +7,69 @@ url: "/docs/linux/man/8-partx/"
 description: "partx – tell the kernel about the presence and numbering of on-disk partitions"
 ---
 
-<p>partx &#8211; tell the kernel about the presence and numbering of on-disk partitions</p>
-<h2>Synopsis</h2>
-<p><code>partx</code> [<code>-a</code>|<code>-d</code>|<code>-P</code>|<code>-r</code>|<code>-s</code>|<code>-u</code>] [<code>-t</code> <i>type</i>] [<code>-n</code> <i>M</i>:_N_] [-] <i>disk</i> </p>
-<p> <code>partx</code> [<code>-a</code>|<code>-d</code>|<code>-P</code>|<code>-r</code>|<code>-s</code>|<code>-u</code>] [<code>-t</code> <i>type</i>] <i>partition</i> [<i>disk</i>]</p>
-<h2>Description</h2>
-<p>Given a device or disk-image, <code>partx</code> tries to parse the partition table and list its contents. It can also tell the kernel to add or remove partitions from its bookkeeping. </p>
-<p> The <i>disk</i> argument is optional when a <i>partition</i> argument is provided. To force scanning a partition as if it were a whole disk (for example to list nested subpartitions), use the argument &quot;-&quot; (hyphen-minus). For example:</p>
-<dl>
-<dd>partx --show &#8211; /dev/sda3
-</dd></dl>
-<p> This will see sda3 as a whole-disk rather than as a partition. </p>
-<p> <code>partx is not an fdisk program</code> &#8211; adding and removing partitions does not change the disk, it just tells the kernel about the presence and numbering of on-disk partitions.</p>
-<h2>Options</h2>
-<p><code>-a</code>, <code>--add</code></p>
-<dl>
-<dd>Add the specified partitions, or read the disk and add all partitions.</dd></dl>
-<p> <code>-b</code>, <code>--bytes</code></p>
-<dl>
-<dd>Print the SIZE column in bytes rather than in human-readable format.</dd></dl>
-<p> <code>-d</code>, <code>--delete</code></p>
-<dl>
-<dd>Delete the specified partitions or all partitions. It is not error to remove non-existing partitions, so this option is possible to use together with large <code>--nr</code> ranges without care about the current partitions set on the device.</dd></dl>
-<p> <code>-g</code>, <code>--noheadings</code></p>
-<dl>
-<dd>Do not print a header line with <code>--show</code> or <code>--raw</code>.</dd></dl>
-<p> <code>-l</code>, <code>--list</code></p>
-<dl>
-<dd>List the partitions. Note that all numbers are in 512-byte sectors. This output format is DEPRECATED in favour of <code>--show</code>. Do not use it in newly written scripts.</dd></dl>
-<p> <code>-n</code>, <code>--nr</code> <i>M</i><code>:</code><i>N</i></p>
-<dl>
-<dd>Specify the range of partitions. For backward compatibility also the format <i>M</i><code>--</code><i>N</i> is supported. The range may contain negative numbers, for example <code>--nr -1:-1</code> means the last partition, and <code>--nr -2:-1</code> means the last two partitions. Supported range specifications are: </dd>
-<p> <i>M</i></p>
-<dl>
-<dd>Specifies just one partition (e.g. <code>--nr 3</code>).</dd></dl>
-<p> <i>M</i><code>:</code></p>
-<dl>
-<dd>Specifies the lower limit only (e.g. <code>--nr 2:</code>).</dd></dl>
-<p> <code>:</code><i>N</i></p>
-<dl>
-<dd>Specifies the upper limit only (e.g. <code>--nr :4</code>).</dd></dl>
-<p> <i>M</i><code>:</code><i>N</i></p>
-<dl>
-<dd>Specifies the lower and upper limits (e.g. <code>--nr 2:4</code>).</dd></dl>
-</dl>
-<p> <code>-o</code>, <code>--output</code> <i>list</i></p>
-<dl>
-<dd>Define the output columns to use for <code>--show</code>, <code>--pairs</code> and <code>--raw</code> output. If no output arrangement is specified, then a default set is used. Use <code>--help</code> to get <i>list</i> of all supported columns. This option cannot be combined with the <code>--add</code>, <code>--delete</code>, <code>--update</code> or <code>--list</code> options.</dd></dl>
-<p> <code>--output-all</code></p>
-<dl>
-<dd>Output all available columns.</dd></dl>
-<p> <code>-P</code>, <code>--pairs</code></p>
-<dl>
-<dd>List the partitions using the KEY=&quot;value&quot; format.</dd></dl>
-<p> <code>-r</code>, <code>--raw</code></p>
-<dl>
-<dd>List the partitions using the raw output format.</dd></dl>
-<p> <code>-s</code>, <code>--show</code></p>
-<dl>
-<dd>List the partitions. The output columns can be selected and rearranged with the <code>--output</code> option. All numbers (except SIZE) are in 512-byte sectors.</dd></dl>
-<p> <code>-t</code>, <code>--type</code> <i>type</i></p>
-<dl>
-<dd>Specify the partition table type.</dd></dl>
-<p> <code>--list-types</code></p>
-<dl>
-<dd>List supported partition types and exit.</dd></dl>
-<p> <code>-u</code>, <code>--update</code></p>
-<dl>
-<dd>Update the specified partitions.</dd></dl>
-<p> <code>-S</code>, <code>--sector-size</code> <i>size</i></p>
-<dl>
-<dd>Overwrite default sector size.</dd></dl>
-<p> <code>-v</code>, <code>--verbose</code></p>
-<dl>
-<dd>Verbose mode.</dd></dl>
-<p> <code>-V</code>, <code>--version</code></p>
-<dl>
-<dd>Display version information and exit.</dd></dl>
-<p> <code>-h</code>, <code>--help</code></p>
-<dl>
-<dd>Display help text and exit.</dd></dl>
-<h2>Environment</h2>
+<p>partx – tell the kernel about the presence and numbering of on-disk partitions</p> <h2>SYNOPSIS</h2>
+<p>partx [-a|-d|-P|-r|-s|-u] [-t type] [-n M:_N_] [-] disk</p><p>partx [-a|-d|-P|-r|-s|-u] [-t type] partition [disk]</p><h2>DESCRIPTION</h2>
+<p>Given a device or disk-image, <b>partx</b> tries to parse the partition table and list its contents. It can also tell the kernel to add or remove partitions from its bookkeeping.</p>
+<p>The <i>disk</i> argument is optional when a <i>partition</i> argument is provided. To force scanning a partition as if it were a whole disk (for example to list nested subpartitions), use the argument &quot;-&quot; (hyphen-minus). For example:</p> <p>partx --show - /dev/sda3 <br/>
+</p> <p>This will see sda3 as a whole-disk rather than as a partition.</p>
+<p><b>partx is not an fdisk program</b> - adding and removing partitions does not change the disk, it just tells the kernel about the presence and numbering of on-disk partitions.</p> <h2>OPTIONS</h2>
+<p><b>-a</b>, <b>--add</b></p>
+<p>Add the specified partitions, or read the disk and add all partitions.</p>
+<p><b>-b</b>, <b>--bytes</b></p>
+<p>Print sizes in bytes rather than in human-readable form.</p><p>By default, sizes are shown in units that are powers of 1024 bytes. The formal abbreviations for these units (KiB, MiB, GiB, ...) are further shortened to just their first letter: K, M, G, ....</p> <p><b>-d</b>, <b>--delete</b></p>
+<p>Delete the specified partitions or all partitions. It is not error to remove non-existing partitions, so this option is possible to use together with large <b>--nr</b> ranges without care about the current partitions set on the device.</p>
+<p><b>-g</b>, <b>--noheadings</b></p>
+<p>Do not print a header line with <b>--show</b> or <b>--raw</b>.</p>
+<p><b>-l</b>, <b>--list</b></p>
+<p>List the partitions. Note that all numbers are in 512-byte sectors. This output format is DEPRECATED in favour of <b>--show</b>. Do not use it in newly written scripts.</p>
+<p><b>-n</b>, <b>--nr</b> <i>M</i><b>:</b><i>N</i></p>
+<p>Specify the range of partitions. For backward compatibility also the format <i>M</i><b>-</b><i>N</i> is supported. The range may contain negative numbers, for example <b>--nr -1:-1</b> means the last partition, and <b>--nr -2:-1</b> means the last two partitions. Supported range specifications are:</p><p><i>M</i></p>
+<p>Specifies just one partition (e.g. <b>--nr 3</b>).</p>
+<p><i>M</i><b>:</b></p>
+<p>Specifies the lower limit only (e.g. <b>--nr 2:</b>).</p>
+<p><b>:</b><i>N</i></p>
+<p>Specifies the upper limit only (e.g. <b>--nr :4</b>).</p>
+<p><i>M</i><b>:</b><i>N</i></p>
+<p>Specifies the lower and upper limits (e.g. <b>--nr 2:4</b>).</p> <p><b>-o</b>, <b>--output</b> <i>list</i></p>
+<p>Define the output columns to use for <b>--show</b>, <b>--pairs</b> and <b>--raw</b> output. If no output arrangement is specified, then a default set is used. Use <b>--help</b> to get <i>list</i> of all supported columns. This option cannot be combined with the <b>--add</b>, <b>--delete</b>, <b>--update</b> or <b>--list</b> options.</p>
+<p><b>--output-all</b></p>
+<p>Output all available columns.</p>
+<p><b>-P</b>, <b>--pairs</b></p>
+<p>List the partitions using the KEY=&quot;value&quot; format.</p>
+<p><b>-r</b>, <b>--raw</b></p>
+<p>List the partitions using the raw output format.</p>
+<p><b>-s</b>, <b>--show</b></p>
+<p>List the partitions. The output columns can be selected and rearranged with the <b>--output</b> option. All numbers (except SIZE) are in 512-byte sectors.</p>
+<p><b>-t</b>, <b>--type</b> <i>type</i></p>
+<p>Specify the partition table type.</p>
+<p><b>--list-types</b></p>
+<p>List supported partition types and exit.</p>
+<p><b>-u</b>, <b>--update</b></p>
+<p>Update the specified partitions.</p>
+<p><b>-S</b>, <b>--sector-size</b> <i>size</i></p>
+<p>Overwrite default sector size.</p>
+<p><b>-v</b>, <b>--verbose</b></p>
+<p>Verbose mode.</p>
+<p><b>-h</b>, <b>--help</b></p>
+<p>Display help text and exit.</p>
+<p><b>-V</b>, <b>--version</b></p>
+<p>Display version and exit.</p> <h2>ENVIRONMENT</h2>
 <p>LIBBLKID_DEBUG=all</p>
-<dl>
-<dd>enables libblkid debug output.</dd></dl>
-<h2>Example</h2>
+<p>enables libblkid debug output.</p> <h2>EXAMPLE</h2>
 <p>partx --show /dev/sdb3, partx --show --nr 3 /dev/sdb, partx --show /dev/sdb3 /dev/sdb</p>
-<dl>
-<dd>All three commands list partition 3 of /dev/sdb.</dd></dl>
-<p> partx --show &#8211; /dev/sdb3</p>
-<dl>
-<dd>Lists all subpartitions on <i>/dev/sdb3</i> (the device is used as whole-disk).</dd></dl>
-<p> partx -o START -g --nr 5 /dev/sdb</p>
-<dl>
-<dd>Prints the start sector of partition 5 on <i>/dev/sdb</i> without header.</dd></dl>
-<p> partx -o SECTORS,SIZE /dev/sda5 /dev/sda</p>
-<dl>
-<dd>Lists the length in sectors and human-readable size of partition 5 on <i>/dev/sda</i>.</dd></dl>
-<p> partx --add --nr 3:5 /dev/sdd</p>
-<dl>
-<dd>Adds all available partitions from 3 to 5 (inclusive) on <i>/dev/sdd</i>.</dd></dl>
-<p> partx -d --nr :-1 /dev/sdd</p>
-<dl>
-<dd>Removes the last partition on <i>/dev/sdd</i>.</dd></dl>
-<h2>Authors</h2>
-<p>The original version was written by</p>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/8-addpart/">addpart</a></code>(8), <code><a href="/docs/linux/man/8-delpart/">delpart</a></code>(8), <code><a href="/docs/linux/man/8-fdisk/">fdisk</a></code>(8), <code><a href="/docs/linux/man/8-parted/">parted</a></code>(8), <code><a href="/docs/linux/man/8-partprobe/">partprobe</a></code>(8)</p>
-<h2>Reporting Bugs</h2>
-<p>For bug reports, use the issue tracker at <i></i> &lt;<a rel="nofollow" href="https://github.com/karelzak/util-linux/issues">https://github.com/karelzak/util-linux/issues</a>&gt;.</p>
-<h2>Availability</h2>
-<p>The <code>partx</code> command is part of the util-linux package which can be downloaded from <i>Linux Kernel Archive</i> &lt;<a rel="nofollow" href="https://www.kernel.org/pub/linux/utils/util-linux/">https://www.kernel.org/pub/linux/utils/util-linux/</a>&gt;.</p>
+<p>All three commands list partition 3 of <i>/dev/sdb</i>.</p>
+<p>partx --show - /dev/sdb3</p>
+<p>Lists all subpartitions on <i>/dev/sdb3</i> (the device is used as whole-disk).</p>
+<p>partx -o START -g --nr 5 /dev/sdb</p>
+<p>Prints the start sector of partition 5 on <i>/dev/sdb</i> without header.</p>
+<p>partx -o SECTORS,SIZE /dev/sda5 /dev/sda</p>
+<p>Lists the length in sectors and human-readable size of partition 5 on <i>/dev/sda</i>.</p>
+<p>partx --add --nr 3:5 /dev/sdd</p>
+<p>Adds all available partitions from 3 to 5 (inclusive) on <i>/dev/sdd</i>.</p>
+<p>partx -d --nr -1: /dev/sdd</p>
+<p>Removes the last partition on <i>/dev/sdd</i>.</p> <h2>AUTHORS</h2>
+<p><i>Davidlohr Bueso</i> &lt;dave@gnu.org&gt;, <i>Karel Zak</i> &lt;kzak@redhat.com&gt;</p>
+<p>The original version was written by <i>Andries E. Brouwer</i> &lt;aeb@cwi.nl&gt;</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/8-addpart/">addpart</a></b>(8), <b><a href="/docs/linux/man/8-delpart/">delpart</a></b>(8), <b><a href="/docs/linux/man/8-fdisk/">fdisk</a></b>(8), <b><a href="/docs/linux/man/8-parted/">parted</a></b>(8), <b><a href="/docs/linux/man/8-partprobe/">partprobe</a></b>(8)</p> <h2>REPORTING BUGS</h2>
+<p>For bug reports, use the <i>issue tracker</i> &lt;https://github.com/util-linux/util-linux/issues&gt;.</p> <h2>AVAILABILITY</h2>
+<p>The <b>partx</b> command is part of the util-linux package which can be downloaded from <i>Linux Kernel Archive</i> &lt;https://www.kernel.org/pub/linux/utils/util-linux/&gt;.</p>

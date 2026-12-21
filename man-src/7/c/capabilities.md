@@ -22,14 +22,10 @@ description: "capabilities – overview of Linux capabilities"
 <dd>Employ features that can block system suspend (<b><a href="/docs/linux/man/7-epoll/">epoll</a></b>(7) <b>EPOLLWAKEUP</b>, <i>/proc/sys/wake_lock</i>).</dd> 
 <dt><b>CAP_BPF</b> (since Linux 5.8)</dt> 
 <dd>Employ privileged BPF operations; see <b><a href="/docs/linux/man/2-bpf/">bpf</a></b>(2) and <b><a href="/docs/linux/man/7-bpf-helpers/">bpf-helpers</a></b>(7).</dd>
-</dl>
-<dl> 
- 
-<dd>This capability was added in Linux 5.8 to separate out BPF functionality from the overloaded <b>CAP_SYS_ADMIN</b> capability.</dd>
-</dl>
+<dd>This capability was added in Linux 5.8 to separate out BPF functionality from the overloaded <b>CAP_SYS_ADMIN</b> capability.</dd></dl>
 <dl> 
 <dt><b>CAP_CHECKPOINT_RESTORE</b> (since Linux 5.9)</dt> 
-<dd></dd>
+
 </dl> <dl> 
 <dt>•</dt> 
 <dd>Update <i>/proc/sys/kernel/ns_last_pid</i> (see <b><a href="/docs/linux/man/7-pid_namespaces/">pid_namespaces</a></b>(7));</dd> 
@@ -37,17 +33,14 @@ description: "capabilities – overview of Linux capabilities"
 <dd>employ the <i>set_tid</i> feature of <b><a href="/docs/linux/man/2-clone3/">clone3</a></b>(2);</dd> 
 <dt>•</dt> 
 <dd>read the contents of the symbolic links in <i>/proc/</i>pid<i>/map_files</i> for other processes.</dd>
-</dl> <dl> 
- 
-<dd>This capability was added in Linux 5.9 to separate out checkpoint/restore functionality from the overloaded <b>CAP_SYS_ADMIN</b> capability.</dd>
-</dl>
+<dd>This capability was added in Linux 5.9 to separate out checkpoint/restore functionality from the overloaded <b>CAP_SYS_ADMIN</b> capability.</dd></dl>
 <dl> 
 <dt><b>CAP_CHOWN</b></dt> 
 <dd>Make arbitrary changes to file UIDs and GIDs (see <b><a href="/docs/linux/man/2-chown/">chown</a></b>(2)).</dd> 
 <dt><b>CAP_DAC_OVERRIDE</b></dt> 
 <dd>Bypass file read, write, and execute permission checks. (DAC is an abbreviation of &quot;discretionary access control&quot;.)</dd> 
 <dt><b>CAP_DAC_READ_SEARCH</b></dt> 
-<dd></dd>
+
 </dl> <dl> 
 <dt>•</dt> 
 <dd>Bypass file read permission checks and directory read and execute permission checks;</dd> 
@@ -57,12 +50,12 @@ description: "capabilities – overview of Linux capabilities"
 <dd>use the <b><a href="/docs/linux/man/2-linkat/">linkat</a></b>(2) <b>AT_EMPTY_PATH</b> flag to create a link to a file referred to by a file descriptor.</dd>
 </dl> <dl> 
 <dt><b>CAP_FOWNER</b></dt> 
-<dd></dd>
+
 </dl> <dl> 
 <dt>•</dt> 
 <dd>Bypass permission checks on operations that normally require the filesystem UID of the process to match the UID of the file (e.g., <b><a href="/docs/linux/man/2-chmod/">chmod</a></b>(2), <b><a href="/docs/linux/man/2-utime/">utime</a></b>(2)), excluding those operations covered by <b>CAP_DAC_OVERRIDE</b> and <b>CAP_DAC_READ_SEARCH</b>;</dd> 
 <dt>•</dt> 
-<dd>set inode flags (see <b>FS_IOC_SETFLAGS</b>(2const)) on arbitrary files;</dd> 
+<dd>set inode flags (see <b><a href="/docs/linux/man/2-fs_ioc_setflags/">FS_IOC_SETFLAGS</a></b>(2const)) on arbitrary files;</dd> 
 <dt>•</dt> 
 <dd>set Access Control Lists (ACLs) on arbitrary files;</dd> 
 <dt>•</dt> 
@@ -73,7 +66,7 @@ description: "capabilities – overview of Linux capabilities"
 <dd>specify <b>O_NOATIME</b> for arbitrary files in <b><a href="/docs/linux/man/2-open/">open</a></b>(2) and <b><a href="/docs/linux/man/2-fcntl/">fcntl</a></b>(2).</dd>
 </dl> <dl> 
 <dt><b>CAP_FSETID</b></dt> 
-<dd></dd>
+
 </dl> <dl> 
 <dt>•</dt> 
 <dd>Don't clear set-user-ID and set-group-ID mode bits when a file is modified;</dd> 
@@ -81,7 +74,7 @@ description: "capabilities – overview of Linux capabilities"
 <dd>set the set-group-ID bit for a file whose GID does not match the filesystem or any of the supplementary GIDs of the calling process.</dd>
 </dl> <dl> 
 <dt><b>CAP_IPC_LOCK</b></dt> 
-<dd></dd>
+
 </dl> <dl> 
 <dt>•</dt> 
 <dd>Lock memory (<b><a href="/docs/linux/man/2-mlock/">mlock</a></b>(2), <b><a href="/docs/linux/man/2-mlockall/">mlockall</a></b>(2), <b><a href="/docs/linux/man/2-mmap/">mmap</a></b>(2), <b><a href="/docs/linux/man/2-shmctl/">shmctl</a></b>(2));</dd> 
@@ -95,7 +88,7 @@ description: "capabilities – overview of Linux capabilities"
 <dt><b>CAP_LEASE</b> (since Linux 2.4)</dt> 
 <dd>Establish leases on arbitrary files (see <b><a href="/docs/linux/man/2-fcntl/">fcntl</a></b>(2)).</dd> 
 <dt><b>CAP_LINUX_IMMUTABLE</b></dt> 
-<dd>Set the <b>FS_APPEND_FL</b> and <b>FS_IMMUTABLE_FL</b> inode flags (see <b>FS_IOC_SETFLAGS</b>(2const)).</dd> 
+<dd>Set the <b>FS_APPEND_FL</b> and <b>FS_IMMUTABLE_FL</b> inode flags (see <b><a href="/docs/linux/man/2-fs_ioc_setflags/">FS_IOC_SETFLAGS</a></b>(2const)).</dd> 
 <dt><b>CAP_MAC_ADMIN</b> (since Linux 2.6.25)</dt> 
 <dd>Allow MAC configuration or state changes. Implemented for the Smack Linux Security Module (LSM).</dd> 
 <dt><b>CAP_MAC_OVERRIDE</b> (since Linux 2.6.25)</dt> 
@@ -129,7 +122,7 @@ description: "capabilities – overview of Linux capabilities"
 <dt><b>CAP_NET_BROADCAST</b></dt> 
 <dd>(Unused) Make socket broadcasts, and listen to multicasts.</dd> 
 <dt><b>CAP_NET_RAW</b></dt> 
-<dd></dd>
+
 </dl> <dl> 
 <dt>•</dt> 
 <dd>Use RAW and PACKET sockets;</dd> 
@@ -143,13 +136,10 @@ description: "capabilities – overview of Linux capabilities"
 <dd>call <b><a href="/docs/linux/man/2-perf_event_open/">perf_event_open</a></b>(2);</dd> 
 <dt>•</dt> 
 <dd>employ various BPF operations that have performance implications.</dd>
-</dl> <dl> 
- 
-<dd>This capability was added in Linux 5.8 to separate out performance monitoring functionality from the overloaded <b>CAP_SYS_ADMIN</b> capability. See also the kernel source file <i>Documentation/admin-guide/perf-security.rst</i>.</dd>
-</dl>
+<dd>This capability was added in Linux 5.8 to separate out performance monitoring functionality from the overloaded <b>CAP_SYS_ADMIN</b> capability. See also the kernel source file <i>Documentation/admin-guide/perf-security.rst</i>.</dd></dl>
 <dl> 
 <dt><b>CAP_SETGID</b></dt> 
-<dd></dd>
+
 </dl> <dl> 
 <dt>•</dt> 
 <dd>Make arbitrary manipulations of process GIDs and supplementary GID list;</dd> 
@@ -160,22 +150,14 @@ description: "capabilities – overview of Linux capabilities"
 </dl> <dl> 
 <dt><b>CAP_SETFCAP</b> (since Linux 2.6.24)</dt> 
 <dd>Set arbitrary capabilities on a file.</dd>
-</dl>
-<dl> 
- 
-<dd>Since Linux 5.12, this capability is also needed to map user ID 0 in a new user namespace; see <b><a href="/docs/linux/man/7-user_namespaces/">user_namespaces</a></b>(7) for details.</dd>
-</dl>
+<dd>Since Linux 5.12, this capability is also needed to map user ID 0 in a new user namespace; see <b><a href="/docs/linux/man/7-user_namespaces/">user_namespaces</a></b>(7) for details.</dd></dl>
 <dl> 
 <dt><b>CAP_SETPCAP</b></dt> 
 <dd>If file capabilities are supported (i.e., since Linux 2.6.24): add any capability from the calling thread's bounding set to its inheritable set; drop capabilities from the bounding set (via <b><a href="/docs/linux/man/2-prctl/">prctl</a></b>(2) <b>PR_CAPBSET_DROP</b>); make changes to the <i>securebits</i> flags.</dd>
-</dl>
-<dl> 
- 
-<dd>If file capabilities are not supported (i.e., before Linux 2.6.24): grant or remove any capability in the caller's permitted capability set to or from any other process. (This property of <b>CAP_SETPCAP</b> is not available when the kernel is configured to support file capabilities, since <b>CAP_SETPCAP</b> has entirely different semantics for such kernels.)</dd>
-</dl>
+<dd>If file capabilities are not supported (i.e., before Linux 2.6.24): grant or remove any capability in the caller's permitted capability set to or from any other process. (This property of <b>CAP_SETPCAP</b> is not available when the kernel is configured to support file capabilities, since <b>CAP_SETPCAP</b> has entirely different semantics for such kernels.)</dd></dl>
 <dl> 
 <dt><b>CAP_SETUID</b></dt> 
-<dd></dd>
+
 </dl> <dl> 
 <dt>•</dt> 
 <dd>Make arbitrary manipulations of process UIDs (<b><a href="/docs/linux/man/2-setuid/">setuid</a></b>(2), <b><a href="/docs/linux/man/2-setreuid/">setreuid</a></b>(2), <b><a href="/docs/linux/man/2-setresuid/">setresuid</a></b>(2), <b><a href="/docs/linux/man/2-setfsuid/">setfsuid</a></b>(2));</dd> 
@@ -186,10 +168,6 @@ description: "capabilities – overview of Linux capabilities"
 </dl> <dl> 
 <dt><b>CAP_SYS_ADMIN</b></dt> 
 <dd><i>Note</i>: this capability is overloaded; see <i>Notes to kernel developers</i> below.</dd>
-</dl>
-<dl> 
- 
-<dd></dd>
 </dl> <dl> 
 <dt>•</dt> 
 <dd>Perform a range of system administration operations including: <b><a href="/docs/linux/man/2-quotactl/">quotactl</a></b>(2), <b><a href="/docs/linux/man/2-mount/">mount</a></b>(2), <b><a href="/docs/linux/man/2-umount/">umount</a></b>(2), <b><a href="/docs/linux/man/2-pivot_root/">pivot_root</a></b>(2), <b><a href="/docs/linux/man/2-swapon/">swapon</a></b>(2), <b><a href="/docs/linux/man/2-swapoff/">swapoff</a></b>(2), <b><a href="/docs/linux/man/2-sethostname/">sethostname</a></b>(2), and <b><a href="/docs/linux/man/2-setdomainname/">setdomainname</a></b>(2);</dd> 
@@ -257,7 +235,7 @@ description: "capabilities – overview of Linux capabilities"
 <dt><b>CAP_SYS_BOOT</b></dt> 
 <dd>Use <b><a href="/docs/linux/man/2-reboot/">reboot</a></b>(2) and <b><a href="/docs/linux/man/2-kexec_load/">kexec_load</a></b>(2).</dd> 
 <dt><b>CAP_SYS_CHROOT</b></dt> 
-<dd></dd>
+
 </dl> <dl> 
 <dt>•</dt> 
 <dd>Use <b><a href="/docs/linux/man/2-chroot/">chroot</a></b>(2);</dd> 
@@ -265,7 +243,7 @@ description: "capabilities – overview of Linux capabilities"
 <dd>change mount namespaces using <b><a href="/docs/linux/man/2-setns/">setns</a></b>(2).</dd>
 </dl> <dl> 
 <dt><b>CAP_SYS_MODULE</b></dt> 
-<dd></dd>
+
 </dl> <dl> 
 <dt>•</dt> 
 <dd>Load and unload kernel modules (see <b><a href="/docs/linux/man/2-init_module/">init_module</a></b>(2) and <b><a href="/docs/linux/man/2-delete_module/">delete_module</a></b>(2));</dd> 
@@ -273,7 +251,7 @@ description: "capabilities – overview of Linux capabilities"
 <dd>before Linux 2.6.25: drop capabilities from the system-wide capability bounding set.</dd>
 </dl> <dl> 
 <dt><b>CAP_SYS_NICE</b></dt> 
-<dd></dd>
+
 </dl> <dl> 
 <dt>•</dt> 
 <dd>Lower the process nice value (<b><a href="/docs/linux/man/2-nice/">nice</a></b>(2), <b><a href="/docs/linux/man/2-setpriority/">setpriority</a></b>(2)) and change the nice value for arbitrary processes;</dd> 
@@ -293,7 +271,7 @@ description: "capabilities – overview of Linux capabilities"
 <dt><b>CAP_SYS_PACCT</b></dt> 
 <dd>Use <b><a href="/docs/linux/man/2-acct/">acct</a></b>(2).</dd> 
 <dt><b>CAP_SYS_PTRACE</b></dt> 
-<dd></dd>
+
 </dl> <dl> 
 <dt>•</dt> 
 <dd>Trace arbitrary processes using <b><a href="/docs/linux/man/2-ptrace/">ptrace</a></b>(2);</dd> 
@@ -309,7 +287,7 @@ description: "capabilities – overview of Linux capabilities"
 <dd>perform other privileged process-inspection and debugging operations. (See uses of the <i>ptrace_may_access</i>() kernel function.)</dd>
 </dl> <dl> 
 <dt><b>CAP_SYS_RAWIO</b></dt> 
-<dd></dd>
+
 </dl> <dl> 
 <dt>•</dt> 
 <dd>Perform I/O port operations (<b><a href="/docs/linux/man/2-iopl/">iopl</a></b>(2) and <b><a href="/docs/linux/man/2-ioperm/">ioperm</a></b>(2));</dd> 
@@ -335,7 +313,7 @@ description: "capabilities – overview of Linux capabilities"
 <dd>perform a range of device-specific operations on other devices.</dd>
 </dl> <dl> 
 <dt><b>CAP_SYS_RESOURCE</b></dt> 
-<dd></dd>
+
 </dl> <dl> 
 <dt>•</dt> 
 <dd>Use reserved space on ext2 filesystems;</dd> 
@@ -373,7 +351,7 @@ description: "capabilities – overview of Linux capabilities"
 <dt><b>CAP_SYS_TTY_CONFIG</b></dt> 
 <dd>Use <b><a href="/docs/linux/man/2-vhangup/">vhangup</a></b>(2); employ various privileged <b><a href="/docs/linux/man/2-ioctl/">ioctl</a></b>(2) operations on virtual terminals.</dd> 
 <dt><b>CAP_SYSLOG</b> (since Linux 2.6.37)</dt> 
-<dd></dd>
+
 </dl> <dl> 
 <dt>•</dt> 
 <dd>Perform privileged <b><a href="/docs/linux/man/2-syslog/">syslog</a></b>(2) operations. See <b><a href="/docs/linux/man/2-syslog/">syslog</a></b>(2) for information on which operations require privilege.</dd> 
@@ -410,41 +388,25 @@ description: "capabilities – overview of Linux capabilities"
 <dl> 
 <dt><i>Permitted</i></dt> 
 <dd>This is a limiting superset for the effective capabilities that the thread may assume. It is also a limiting superset for the capabilities that may be added to the inheritable set by a thread that does not have the <b>CAP_SETPCAP</b> capability in its effective set.</dd>
-</dl>
-<dl> 
- 
-<dd>If a thread drops a capability from its permitted set, it can never reacquire that capability (unless it <b><a href="/docs/linux/man/2-execve/">execve</a></b>(2)s either a set-user-ID-root program, or a program whose associated file capabilities grant that capability).</dd>
-</dl>
+<dd>If a thread drops a capability from its permitted set, it can never reacquire that capability (unless it <b><a href="/docs/linux/man/2-execve/">execve</a></b>(2)s either a set-user-ID-root program, or a program whose associated file capabilities grant that capability).</dd></dl>
 <dl> 
 <dt><i>Inheritable</i></dt> 
 <dd>This is a set of capabilities preserved across an <b><a href="/docs/linux/man/2-execve/">execve</a></b>(2). Inheritable capabilities remain inheritable when executing any program, and inheritable capabilities are added to the permitted set when executing a program that has the corresponding bits set in the file inheritable set.</dd>
-</dl>
-<dl> 
- 
-<dd>Because inheritable capabilities are not generally preserved across <b><a href="/docs/linux/man/2-execve/">execve</a></b>(2) when running as a non-root user, applications that wish to run helper programs with elevated capabilities should consider using ambient capabilities, described below.</dd>
-</dl>
+<dd>Because inheritable capabilities are not generally preserved across <b><a href="/docs/linux/man/2-execve/">execve</a></b>(2) when running as a non-root user, applications that wish to run helper programs with elevated capabilities should consider using ambient capabilities, described below.</dd></dl>
 <dl> 
 <dt><i>Effective</i></dt> 
 <dd>This is the set of capabilities used by the kernel to perform permission checks for the thread.</dd> 
 <dt><i>Bounding</i> (per-thread since Linux 2.6.25)</dt> 
 <dd>The capability bounding set is a mechanism that can be used to limit the capabilities that are gained during <b><a href="/docs/linux/man/2-execve/">execve</a></b>(2).</dd>
-</dl>
-<dl> 
- 
 <dd>Since Linux 2.6.25, this is a per-thread capability set. In older kernels, the capability bounding set was a system wide attribute shared by all threads on the system.</dd> 
  
-<dd>For more details, see <i>Capability bounding set</i> below.</dd>
-</dl>
+<dd>For more details, see <i>Capability bounding set</i> below.</dd></dl>
 <dl> 
 <dt><i>Ambient</i> (since Linux 4.3)</dt> 
 <dd>This is a set of capabilities that are preserved across an <b><a href="/docs/linux/man/2-execve/">execve</a></b>(2) of a program that is not privileged. The ambient capability set obeys the invariant that no capability can ever be ambient if it is not both permitted and inheritable.</dd>
-</dl>
-<dl> 
- 
 <dd>The ambient capability set can be directly modified using <b><a href="/docs/linux/man/2-prctl/">prctl</a></b>(2). Ambient capabilities are automatically lowered if either of the corresponding permitted or inheritable capabilities is lowered.</dd> 
  
-<dd>Executing a program that changes UID or GID due to the set-user-ID or set-group-ID bits or executing a program that has any file capabilities set will clear the ambient set. Ambient capabilities are added to the permitted set and assigned to the effective set when <b><a href="/docs/linux/man/2-execve/">execve</a></b>(2) is called. If ambient capabilities cause a process's permitted and effective capabilities to increase during an <b><a href="/docs/linux/man/2-execve/">execve</a></b>(2), this does not trigger the secure-execution mode described in <b>ld.so</b>(8).</dd>
-</dl>
+<dd>Executing a program that changes UID or GID due to the set-user-ID or set-group-ID bits or executing a program that has any file capabilities set will clear the ambient set. Ambient capabilities are added to the permitted set and assigned to the effective set when <b><a href="/docs/linux/man/2-execve/">execve</a></b>(2) is called. If ambient capabilities cause a process's permitted and effective capabilities to increase during an <b><a href="/docs/linux/man/2-execve/">execve</a></b>(2), this does not trigger the secure-execution mode described in <b>ld.so</b>(8).</dd></dl>
 <p>A child created via <b><a href="/docs/linux/man/2-fork/">fork</a></b>(2) inherits copies of its parent's capability sets. For details on how <b><a href="/docs/linux/man/2-execve/">execve</a></b>(2) affects capabilities, see <i>Transformation of capabilities during execve()</i> below.</p>
 <p>Using <b><a href="/docs/linux/man/2-capset/">capset</a></b>(2), a thread may manipulate its own capability sets; see <i>Programmatically adjusting capability sets</i> below.</p>
 <p>Since Linux 3.2, the file <i>/proc/sys/kernel/cap_last_cap</i> exposes the numerical value of the highest capability supported by the running kernel; this can be used to determine the highest bit that may be set in a capability set.</p> <h3>File capabilities</h3>
@@ -457,11 +419,7 @@ description: "capabilities – overview of Linux capabilities"
 <dd>This set is ANDed with the thread's inheritable set to determine which inheritable capabilities are enabled in the permitted set of the thread after the <b><a href="/docs/linux/man/2-execve/">execve</a></b>(2).</dd> 
 <dt><i>Effective</i>:</dt> 
 <dd>This is not a set, but rather just a single bit. If this bit is set, then during an <b><a href="/docs/linux/man/2-execve/">execve</a></b>(2) all of the new permitted capabilities for the thread are also raised in the effective set. If this bit is not set, then after an <b><a href="/docs/linux/man/2-execve/">execve</a></b>(2), none of the new permitted capabilities is in the new effective set.</dd>
-</dl>
-<dl> 
- 
-<dd>Enabling the file effective capability bit implies that any file permitted or inheritable capability that causes a thread to acquire the corresponding permitted capability during an <b><a href="/docs/linux/man/2-execve/">execve</a></b>(2) (see <i>Transformation of capabilities during execve()</i> below) will also acquire that capability in its effective set. Therefore, when assigning capabilities to a file (<b><a href="/docs/linux/man/8-setcap/">setcap</a></b>(8), <b><a href="/docs/linux/man/3-cap_set_file/">cap_set_file</a></b>(3), <b><a href="/docs/linux/man/3-cap_set_fd/">cap_set_fd</a></b>(3)), if we specify the effective flag as being enabled for any capability, then the effective flag must also be specified as enabled for all other capabilities for which the corresponding permitted or inheritable flag is enabled.</dd>
-</dl> <h3>File capability extended attribute versioning</h3>
+<dd>Enabling the file effective capability bit implies that any file permitted or inheritable capability that causes a thread to acquire the corresponding permitted capability during an <b><a href="/docs/linux/man/2-execve/">execve</a></b>(2) (see <i>Transformation of capabilities during execve()</i> below) will also acquire that capability in its effective set. Therefore, when assigning capabilities to a file (<b><a href="/docs/linux/man/8-setcap/">setcap</a></b>(8), <b><a href="/docs/linux/man/3-cap_set_file/">cap_set_file</a></b>(3), <b><a href="/docs/linux/man/3-cap_set_fd/">cap_set_fd</a></b>(3)), if we specify the effective flag as being enabled for any capability, then the effective flag must also be specified as enabled for all other capabilities for which the corresponding permitted or inheritable flag is enabled.</dd></dl> <h3>File capability extended attribute versioning</h3>
 <p>To allow extensibility, the kernel supports a scheme to encode a version number inside the <i>security.capability</i> extended attribute that is used to implement file capabilities. These version numbers are internal to the implementation, and not directly visible to user-space applications. To date, the following versions are supported:</p>
 <dl> 
 <dt><b>VFS_CAP_REVISION_1</b></dt> 
@@ -470,13 +428,9 @@ description: "capabilities – overview of Linux capabilities"
 <dd>This version allows for file capability masks that are 64 bits in size, and was necessary as the number of supported capabilities grew beyond 32. The kernel transparently continues to support the execution of files that have 32-bit version 1 capability masks, but when adding capabilities to files that did not previously have capabilities, or modifying the capabilities of existing files, it automatically uses the version 2 scheme (or possibly the version 3 scheme, as described below).</dd> 
 <dt><b>VFS_CAP_REVISION_3</b> (since Linux 4.14)</dt> 
 <dd>Version 3 file capabilities are provided to support namespaced file capabilities (described below).</dd>
-</dl>
-<dl> 
- 
 <dd>As with version 2 file capabilities, version 3 capability masks are 64 bits in size. But in addition, the root user ID of namespace is encoded in the <i>security.capability</i> extended attribute. (A namespace's root user ID is the value that user ID 0 inside that namespace maps to in the initial user namespace.)</dd> 
  
-<dd>Version 3 file capabilities are designed to coexist with version 2 capabilities; that is, on a modern Linux system, there may be some files with version 2 capabilities while others have version 3 capabilities.</dd>
-</dl>
+<dd>Version 3 file capabilities are designed to coexist with version 2 capabilities; that is, on a modern Linux system, there may be some files with version 2 capabilities while others have version 3 capabilities.</dd></dl>
 <p>Before Linux 4.14, the only kind of file capability extended attribute that could be attached to a file was a <b>VFS_CAP_REVISION_2</b> attribute. Since Linux 4.14, the version of the <i>security.capability</i> extended attribute that is attached to a file depends on the circumstances in which the attribute was created.</p>
 <p>Starting with Linux 4.14, a <i>security.capability</i> extended attribute is automatically created as (or converted to) a version 3 (<b>VFS_CAP_REVISION_3</b>) attribute if both of the following are true:</p>
 <dl> 
@@ -579,15 +533,11 @@ P'(effective)   = P'(permitted)
 <dl> 
 <dt><b>SECBIT_KEEP_CAPS</b></dt> 
 <dd>Setting this flag allows a thread that has one or more 0 UIDs to retain capabilities in its permitted set when it switches all of its UIDs to nonzero values. If this flag is not set, then such a UID switch causes the thread to lose all permitted capabilities. This flag is always cleared on an <b><a href="/docs/linux/man/2-execve/">execve</a></b>(2).</dd>
-</dl>
-<dl> 
- 
 <dd>Note that even with the <b>SECBIT_KEEP_CAPS</b> flag set, the effective capabilities of a thread are cleared when it switches its effective UID to a nonzero value. However, if the thread has set this flag and its effective UID is already nonzero, and the thread subsequently switches all other UIDs to nonzero values, then the effective capabilities will not be cleared.</dd> 
  
 <dd>The setting of the <b>SECBIT_KEEP_CAPS</b> flag is ignored if the <b>SECBIT_NO_SETUID_FIXUP</b> flag is set. (The latter flag provides a superset of the effect of the former flag.)</dd> 
  
-<dd>This flag provides the same functionality as the older <b><a href="/docs/linux/man/2-prctl/">prctl</a></b>(2) <b>PR_SET_KEEPCAPS</b> operation.</dd>
-</dl>
+<dd>This flag provides the same functionality as the older <b><a href="/docs/linux/man/2-prctl/">prctl</a></b>(2) <b>PR_SET_KEEPCAPS</b> operation.</dd></dl>
 <dl> 
 <dt><b>SECBIT_NO_SETUID_FIXUP</b></dt> 
 <dd>Setting this flag stops the kernel from adjusting the process's permitted, effective, and ambient capability sets when the thread's effective and filesystem UIDs are switched between zero and nonzero values. See <i>Effect of user ID changes on capabilities</i> above.</dd> 

@@ -8,127 +8,114 @@ url: "/docs/linux/man/3-insque/"
 description: "insque, remque – insert/remove an item from a queue"
 ---
 
-<p> insque, remque &#8211; insert/remove an item from a queue </p>
-<h2>SYNOPSIS</h2>
-<pre><code>
-#include &lt;search.h&gt;
+<p>insque, remque – insert/remove an item from a queue</p> <h2>LIBRARY</h2>
+<p>Standard C library (<i>libc</i>, <i>-lc</i>)</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;search.h&gt;
 void insque(void *elem, void *prev);
-void remque(void *elem);
-</code></pre>
-<p> Feature Test Macro Requirements for glibc (see <code><a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a></code>(7)): </p>
-<p> <code>insque</code>(), <code>remque</code>():</p>
-<dl>
-<dd> _XOPEN_SOURCE&nbsp;&gt;=&nbsp;500<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;||&nbsp;/*&nbsp;Glibc since 2.19:&nbsp;*/&nbsp;_DEFAULT_SOURCE<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;||&nbsp;/*&nbsp;Glibc versions&nbsp;&lt;=&nbsp;2.19:&nbsp;*/&nbsp;_SVID_SOURCE</dd></dl>
-<h2>DESCRIPTION</h2>
-<p> The <code>insque</code>() and <code>remque</code>() functions manipulate doubly linked lists. Each element in the list is a structure of which the first two elements are a forward and a backward pointer. The linked list may be linear (i.e., NULL forward pointer at the end of the list and NULL backward pointer at the start of the list) or circular. </p>
-<p> The <code>insque</code>() function inserts the element pointed to by <i>elem</i> immediately after the element pointed to by <i>prev</i>. </p>
-<p> If the list is linear, then the call <i>insque(elem, NULL)</i> can be used to insert the initial list element, and the call sets the forward and backward pointers of <i>elem</i> to NULL. </p>
-<p> If the list is circular, the caller should ensure that the forward and backward pointers of the first element are initialized to point to that element, and the <i>prev</i> argument of the <code>insque</code>() call should also point to the element. </p>
-<p> The <code>remque</code>() function removes the element pointed to by <i>elem</i> from the doubly linked list.</p>
-<h2>ATTRIBUTES</h2>
-<p> For an explanation of the terms used in this section, see <code><a href="/docs/linux/man/7-attributes/">attributes</a></code>(7). </p>
-<table BORDER>
-<tr VALIGN=top>
-<td><code>Interface</code></td>
-<td><code>Attribute</code></td>
-<td><code>Value</code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td> <code>insque</code>(), <code>remque</code>() </td>
-<td>Thread safety</td>
-<td>MT-Safe
-</td>
-</tr>
-</table>
-<h2>CONFORMING TO</h2>
-<p> POSIX.1-2001, POSIX.1-2008.</p>
-<h2>NOTES</h2>
-<p> On ancient systems, the arguments of these functions were of type <i>struct qelem *</i>, defined as: </p>
-<p> struct qelem {<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;struct qelem&nbsp;*q_forw;<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;struct qelem&nbsp;*q_back;<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;char&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;q_data[1]; }; </p>
-<p> This is still what you will get if <code>_GNU_SOURCE</code> is defined before including <i>&lt;search.h&gt;</i>. </p>
-<p> The location of the prototypes for these functions differs among several versions of UNIX. The above is the POSIX version. Some systems place them in <i>&lt;string.h&gt;</i>.</p>
-<h2>BUGS</h2>
-<p> In glibc 2.4 and earlier, it was not possible to specify <i>prev</i> as NULL. Consequently, to build a linear list, the caller had to build a list using an initial call that contained the first two elements of the list, with the forward and backward pointers in each element suitably initialized.</p>
-<h2>EXAMPLES</h2>
-<p> The program below demonstrates the use of <code>insque</code>(). Here is an example run of the program: </p>
-<p> $ <code>./a.out -c a b c</code> Traversing completed list:<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;a<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;b<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;c That was a circular list</p>
-<h3>Program source</h3>
-<p> #include &lt;stdio.h&gt; #include &lt;stdlib.h&gt; #include &lt;unistd.h&gt; #include &lt;search.h&gt; </p>
-<p> struct element {<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;struct element&nbsp;*forward;<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;struct element&nbsp;*backward;<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;char&nbsp;*name; }; </p>
-<p> static struct element * new_element(void) {<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;struct element&nbsp;*e&nbsp;=&nbsp;malloc(sizeof(*e));<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(e&nbsp;==&nbsp;NULL)&nbsp;{<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fprintf(stderr,&nbsp;&quot;malloc()&nbsp;failed
-&quot;);<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_FAILURE);<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;} </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;return e; } </p>
-<p> int main(int argc, char *argv[]) {<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;struct element&nbsp;*first,&nbsp;*elem,&nbsp;*prev;<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;int circular, opt, errfnd; </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;The&nbsp;&quot;-c&quot;&nbsp;command-line option can be used to specify that the<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;list is circular&nbsp;*/ </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;errfnd&nbsp;=&nbsp;0;<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;circular&nbsp;=&nbsp;0;<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;while&nbsp;((opt&nbsp;=&nbsp;getopt(argc, argv,&nbsp;&quot;c&quot;))&nbsp;!=&nbsp;-1)&nbsp;{<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;switch&nbsp;(opt)&nbsp;{<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;case&nbsp;&#8216;c&#8217;:<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;circular&nbsp;=&nbsp;1;<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;break;<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;default:<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;errfnd&nbsp;=&nbsp;1;<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;break;<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;} </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(errfnd || optind&nbsp;&gt;=&nbsp;argc)&nbsp;{<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fprintf(stderr,&nbsp;&nbsp;&quot;Usage:&nbsp;%s&nbsp;[-c]&nbsp;string&#8230;
-&quot;, argv[0]);<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_FAILURE);<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;} </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Create first element and place it in the linked list&nbsp;*/ </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;elem&nbsp;=&nbsp;new_element();<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;first&nbsp;=&nbsp;elem; </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;elem-&gt;name&nbsp;=&nbsp;argv[optind]; </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(circular)&nbsp;{<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;elem-&gt;forward&nbsp;=&nbsp;elem;<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;elem-&gt;backward&nbsp;=&nbsp;elem;<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;insque(elem, elem);<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;}&nbsp;else&nbsp;{<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;insque(elem, NULL);<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;} </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Add remaining command-line arguments as list elements&nbsp;*/ </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;while&nbsp;(++optind&nbsp;&lt;&nbsp;argc)&nbsp;{<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;prev&nbsp;=&nbsp;elem; </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;elem&nbsp;=&nbsp;new_element();<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;elem-&gt;name&nbsp;=&nbsp;argv[optind];<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;insque(elem, prev);<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;} </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Traverse the list from the start, printing element names&nbsp;*/ </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;Traversing completed list:
-&quot;);<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;elem&nbsp;=&nbsp;first;<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;do&nbsp;{<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;&nbsp;&nbsp;&nbsp;&nbsp;%s
-&quot;, elem-&gt;name);<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;elem&nbsp;=&nbsp;elem-&gt;forward;<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;}&nbsp;while&nbsp;(elem&nbsp;!=&nbsp;NULL&nbsp;&amp;&amp;&nbsp;elem&nbsp;!=&nbsp;first); </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(elem&nbsp;==&nbsp;first)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;That was a circular list
-&quot;); </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_SUCCESS); }</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/7-queue/">queue</a></code>(7)</p>
-<h2>COLOPHON</h2>
-<p> This page is part of release 5.10 of the Linux <i>man-pages</i> project. A description of the project, information about reporting bugs, and the latest version of this page, can be found at <a rel="nofollow" href="https://www.kernel.org/doc/man-pages/.">https://www.kernel.org/doc/man-pages/.</a> </p>
+void remque(void *elem);</code></pre><p>Feature Test Macro Requirements for glibc (see <a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a>(7)):</p><p>insque(), remque():</p><pre><code>    _XOPEN_SOURCE &gt;= 500
+        || /* glibc &gt;= 2.19: */ _DEFAULT_SOURCE
+        || /* glibc &lt;= 2.19: */ _SVID_SOURCE</code></pre><h2>DESCRIPTION</h2>
+<p>The <b>insque</b>() and <b>remque</b>() functions manipulate doubly linked lists. Each element in the list is a structure of which the first two elements are a forward and a backward pointer. The linked list may be linear (i.e., NULL forward pointer at the end of the list and NULL backward pointer at the start of the list) or circular.</p>
+<p>The <b>insque</b>() function inserts the element pointed to by <i>elem</i> immediately after the element pointed to by <i>prev</i>.</p>
+<p>If the list is linear, then the call <i>insque(elem, NULL)</i> can be used to insert the initial list element, and the call sets the forward and backward pointers of <i>elem</i> to NULL.</p>
+<p>If the list is circular, the caller should ensure that the forward and backward pointers of the first element are initialized to point to that element, and the <i>prev</i> argument of the <b>insque</b>() call should also point to the element.</p>
+<p>The <b>remque</b>() function removes the element pointed to by <i>elem</i> from the doubly linked list.</p> <h2>ATTRIBUTES</h2>
+<p>For an explanation of the terms used in this section, see <b><a href="/docs/linux/man/7-attributes/">attributes</a></b>(7).</p>
+<table border="1" style="border-style: solid;"> <tr> <td><b>Interface</b></td> <td><b>Attribute</b></td> <td><b>Value</b></td> </tr> <tr> <td>insque (), remque ()</td> <td>Thread safety</td> <td>MT-Safe</td> </tr>
+</table> <h2>VERSIONS</h2>
+<p>On ancient systems, the arguments of these functions were of type <i>struct qelem *</i>, defined as:</p>
+
+<pre>struct qelem {
+    struct qelem *q_forw;
+    struct qelem *q_back;
+    char          q_data[1];
+};
+</pre><p>This is still what you will get if <b>_GNU_SOURCE</b> is defined before including <i>&lt;search.h&gt;</i>.</p>
+<p>The location of the prototypes for these functions differs among several versions of UNIX. The above is the POSIX version. Some systems place them in <i>&lt;string.h&gt;</i>.</p> <h2>STANDARDS</h2>
+<p>POSIX.1-2008.</p> <h2>HISTORY</h2>
+<p>POSIX.1-2001.</p> <h2>BUGS</h2>
+<p>In glibc 2.4 and earlier, it was not possible to specify <i>prev</i> as NULL. Consequently, to build a linear list, the caller had to build a list using an initial call that contained the first two elements of the list, with the forward and backward pointers in each element suitably initialized.</p> <h2>EXAMPLES</h2>
+<p>The program below demonstrates the use of <b>insque</b>(). Here is an example run of the program:</p>
+
+<pre>$ <b>./a.out -c a b c</b>
+Traversing completed list:
+    a
+    b
+    c
+That was a circular list
+</pre><h3>Program source</h3>
+
+<pre>#include &lt;search.h&gt;
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;unistd.h&gt;
+struct element {
+    struct element *forward;
+    struct element *backward;
+    char *name;
+};
+static struct element *
+new_element(void)
+{
+    struct element *e;
+    e = malloc(sizeof(*e));
+    if (e == NULL) {
+        fprintf(stderr, &quot;malloc() failed\n&quot;);
+        exit(EXIT_FAILURE);
+    }
+    return e;
+}
+int
+main(int argc, char *argv[])
+{
+    struct element *first, *elem, *prev;
+    int circular, opt, errfnd;
+    /* The &quot;-c&quot; command-line option can be used to specify that the
+       list is circular.  */
+    errfnd = 0;
+    circular = 0;
+    while ((opt = getopt(argc, argv, &quot;c&quot;)) != -1) {
+        switch (opt) {
+        case 'c':
+            circular = 1;
+            break;
+        default:
+            errfnd = 1;
+            break;
+        }
+    }
+    if (errfnd || optind &gt;= argc) {
+        fprintf(stderr,  &quot;Usage: %s [-c] string...\n&quot;, argv[0]);
+        exit(EXIT_FAILURE);
+    }
+    /* Create first element and place it in the linked list.  */
+    elem = new_element();
+    first = elem;
+    elem-&gt;name = argv[optind];
+    if (circular) {
+        elem-&gt;forward = elem;
+        elem-&gt;backward = elem;
+        insque(elem, elem);
+    } else {
+        insque(elem, NULL);
+    }
+    /* Add remaining command-line arguments as list elements.  */
+    while (++optind &lt; argc) {
+        prev = elem;
+        elem = new_element();
+        elem-&gt;name = argv[optind];
+        insque(elem, prev);
+    }
+    /* Traverse the list from the start, printing element names.  */
+    printf(&quot;Traversing completed list:\n&quot;);
+    elem = first;
+    do {
+        printf(&quot;    %s\n&quot;, elem-&gt;name);
+        elem = elem-&gt;forward;
+    } while (elem != NULL &amp;&amp; elem != first);
+    if (elem == first)
+        printf(&quot;That was a circular list\n&quot;);
+    exit(EXIT_SUCCESS);
+}
+</pre> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/7-queue/">queue</a></b>(7)</p>
