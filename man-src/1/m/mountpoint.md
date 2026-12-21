@@ -8,52 +8,34 @@ url: "/docs/linux/man/1-mountpoint/"
 description: "mountpoint – see if a directory or file is a mountpoint"
 ---
 
-<p> mountpoint &#8211; see if a directory or file is a mountpoint </p>
-<h2>SYNOPSIS</h2>
-<p> <code>mountpoint</code> [<code>-d</code>|<code>-q</code>] <i>directory</i>|<i>file</i> </p>
-<p> <code>mountpoint</code> <code>-x</code> <i>device</i></p>
-<h2>DESCRIPTION</h2>
-<p> <code>mountpoint</code> checks whether the given <i>directory</i> or <i>file</i> is mentioned in the <i>/proc/self/mountinfo</i> file.</p>
-<h2>OPTIONS</h2>
-<p> <code>-d</code>, <code>--fs-devno</code></p>
-<dl>
-<dd> Show the major/minor numbers of the device that is mounted on the given directory.</dd></dl>
-<p> <code>-q</code>, <code>--quiet</code></p>
-<dl>
-<dd> Be quiet &#8211; don&#8217;t print anything.</dd></dl>
-<p> <code>--nofollow</code></p>
-<dl>
-<dd> Do not follow symbolic link if it the last element of the <i>directory</i> path.</dd></dl>
-<p> <code>-x</code>, <code>--devno</code></p>
-<dl>
-<dd> Show the major/minor numbers of the given blockdevice on standard output.</dd></dl>
-<p> <code>-V</code>, <code>--version</code></p>
-<dl>
-<dd> Display version information and exit.</dd></dl>
-<p> <code>-h</code>, <code>--help</code></p>
-<dl>
-<dd> Display help text and exit.</dd></dl>
-<h2>EXIT STATUS</h2>
-<p> <code>mountpoint</code> has the following exit status values: </p>
-<p> <code>0</code></p>
-<dl>
-<dd> success; the directory is a mountpoint, or device is block device on <code>--devno</code></dd></dl>
-<p> <code>1</code></p>
-<dl>
-<dd> failure; incorrect invocation, permissions or system error</dd></dl>
-<p> <code>32</code></p>
-<dl>
-<dd> failure; the directory is not a mountpoint, or device is not a block device on <code>--devno</code></dd></dl>
-<h2>ENVIRONMENT</h2>
-<p> LIBMOUNT_DEBUG=all</p>
-<dl>
-<dd> enables libmount debug output.</dd></dl>
-<h2>NOTES</h2>
-<p> The util-linux <code>mountpoint</code> implementation was written from scratch for libmount. The original version for sysvinit suite was written by Miquel van Smoorenburg.</p>
-<h2>AUTHORS</h2>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/8-mount/">mount</a></code>(8)</p>
-<h2>REPORTING BUGS</h2>
-<p> For bug reports, use the issue tracker at <i></i> &lt;<a rel="nofollow" href="https://github.com/karelzak/util-linux/issues">https://github.com/karelzak/util-linux/issues</a>&gt;.</p>
-<h2>AVAILABILITY</h2>
-<p> The <code>mountpoint</code> command is part of the util-linux package which can be downloaded from <i>Linux Kernel Archive</i> &lt;<a rel="nofollow" href="https://www.kernel.org/pub/linux/utils/util-linux/">https://www.kernel.org/pub/linux/utils/util-linux/</a>&gt;. </p>
+<p>mountpoint – see if a directory or file is a mountpoint</p> <h2>SYNOPSIS</h2>
+<p>mountpoint [-d|-q] directory|file</p><p>mountpoint -x device</p><h2>DESCRIPTION</h2>
+<p><b>mountpoint</b> checks whether the given <i>directory</i> or <i>file</i> is a mountpoint. On kernels that support the <b>statmount</b>(2) system call (Linux 6.8 and newer), it uses that interface. On older kernels, it falls back to reading <i>/proc/self/mountinfo</i>.</p> <h2>OPTIONS</h2>
+<p><b>-d</b>, <b>--fs-devno</b></p>
+<p>Show the major/minor numbers of the device that is mounted on the given directory.</p>
+<p><b>-q</b>, <b>--quiet</b></p>
+<p>Be quiet - don’t print anything.</p>
+<p><b>--nofollow</b></p>
+<p>Do not follow symbolic link if it the last element of the <i>directory</i> path.</p>
+<p><b>-x</b>, <b>--devno</b></p>
+<p>Show the major/minor numbers of the given blockdevice on standard output.</p>
+<p><b>--show</b></p>
+<p>Print the mountpoint path for the given path. This resolves the given directory or file to its actual mountpoint, which is useful with bind mounts, symlinks, or paths within filesystems. This option requires kernel support for the <b>statmount</b>(2) system call (Linux 6.8 and newer). On older kernels, this option will fail with an error message.</p>
+<p><b>-h</b>, <b>--help</b></p>
+<p>Display help text and exit.</p>
+<p><b>-V</b>, <b>--version</b></p>
+<p>Display version and exit.</p> <h2>EXIT STATUS</h2>
+<p><b>mountpoint</b> has the following exit status values:</p>
+<p><b>0</b></p>
+<p>success; the directory is a mountpoint, or device is block device on <b>--devno</b></p>
+<p><b>1</b></p>
+<p>failure; incorrect invocation, permissions or system error</p>
+<p><b>32</b></p>
+<p>failure; the directory is not a mountpoint, or device is not a block device on <b>--devno</b></p> <h2>ENVIRONMENT</h2>
+<p><b>LIBMOUNT_DEBUG</b>=all</p>
+<p>enables libmount debug output.</p> <h2>NOTES</h2>
+<p>The util-linux <b>mountpoint</b> implementation was written from scratch for libmount. The original version for sysvinit suite was written by Miquel van Smoorenburg.</p> <h2>AUTHORS</h2>
+<p><i>Karel Zak</i> &lt;kzak@redhat.com&gt;</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/8-mount/">mount</a></b>(8)</p> <h2>REPORTING BUGS</h2>
+<p>For bug reports, use the <i>issue tracker</i> &lt;https://github.com/util-linux/util-linux/issues&gt;.</p> <h2>AVAILABILITY</h2>
+<p>The <b>mountpoint</b> command is part of the util-linux package which can be downloaded from <i>Linux Kernel Archive</i> &lt;https://www.kernel.org/pub/linux/utils/util-linux/&gt;.</p>

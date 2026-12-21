@@ -26,95 +26,57 @@ long syscall(SYS_openat2, int dirfd, const char *path,
 <dl> 
 <dt><i>flags</i></dt> 
 <dd>This field specifies the file creation and file status flags to use when opening the file. All of the <b>O_*</b> flags defined for <b><a href="/docs/linux/man/2-openat/">openat</a></b>(2) are valid <b>openat2</b>() flag values.</dd>
-</dl>
-<dl> 
- 
 <dd>Whereas <b><a href="/docs/linux/man/2-openat/">openat</a></b>(2) ignores unknown bits in its <i>flags</i> argument, <b>openat2</b>() returns an error if unknown or conflicting flags are specified in <i>how.flags</i>.</dd> 
  
-<dd><b>openat2</b>() also supports the below additional flags:</dd>
-</dl> <dl> 
+<dd><b>openat2</b>() also supports the below additional flags:</dd></dl> <dl> 
 <dt><b>OPENAT2_REGULAR</b> (since Linux 7.2)</dt> 
 <dd>Open the file specified by <i>path</i> only if it is a regular file.</dd>
 </dl> <dl> 
 <dt><i>mode</i></dt> 
 <dd>This field specifies the mode for the new file, with identical semantics to the <i>mode</i> argument of <b><a href="/docs/linux/man/2-openat/">openat</a></b>(2).</dd>
-</dl>
-<dl> 
- 
-<dd>Whereas <b><a href="/docs/linux/man/2-openat/">openat</a></b>(2) ignores bits other than those in the range <i>07777</i> in its <i>mode</i> argument, <b>openat2</b>() returns an error if <i>how.mode</i> contains bits other than <i>07777</i>. Similarly, an error is returned if <b>openat2</b>() is called with a nonzero <i>how.mode</i> and <i>how.flags</i> does not contain <b>O_CREAT</b> or <b>O_TMPFILE</b>.</dd>
-</dl>
+<dd>Whereas <b><a href="/docs/linux/man/2-openat/">openat</a></b>(2) ignores bits other than those in the range <i>07777</i> in its <i>mode</i> argument, <b>openat2</b>() returns an error if <i>how.mode</i> contains bits other than <i>07777</i>. Similarly, an error is returned if <b>openat2</b>() is called with a nonzero <i>how.mode</i> and <i>how.flags</i> does not contain <b>O_CREAT</b> or <b>O_TMPFILE</b>.</dd></dl>
 <dl> 
 <dt><i>resolve</i></dt> 
 <dd>This is a bit-mask of flags that modify the way in which <b>all</b> components of <i>path</i> will be resolved. (See <b><a href="/docs/linux/man/7-path_resolution/">path_resolution</a></b>(7) for background information.)</dd>
-</dl>
-<dl> 
- 
-<dd>The primary use case for these flags is to allow trusted programs to restrict how untrusted paths (or paths inside untrusted directories) are resolved. The full list of <i>resolve</i> flags is as follows:</dd>
-</dl> <dl> 
+<dd>The primary use case for these flags is to allow trusted programs to restrict how untrusted paths (or paths inside untrusted directories) are resolved. The full list of <i>resolve</i> flags is as follows:</dd></dl> <dl> 
 <dt><b>RESOLVE_BENEATH</b></dt> 
 <dd>Do not permit the path resolution to succeed if any component of the resolution is not a descendant of the directory indicated by <i>dirfd</i>. This causes absolute symbolic links (and absolute values of <i>path</i>) to be rejected.</dd>
-</dl>
-<dl> 
- 
-<dd>Currently, this flag also disables magic-link resolution (see below). However, this may change in the future. Therefore, to ensure that magic links are not resolved, the caller should explicitly specify <b>RESOLVE_NO_MAGICLINKS</b>.</dd>
-</dl>
+<dd>Currently, this flag also disables magic-link resolution (see below). However, this may change in the future. Therefore, to ensure that magic links are not resolved, the caller should explicitly specify <b>RESOLVE_NO_MAGICLINKS</b>.</dd></dl>
 <dl> 
 <dt><b>RESOLVE_IN_ROOT</b></dt> 
 <dd>Treat the directory referred to by <i>dirfd</i> as the root directory while resolving <i>path</i>. Absolute symbolic links are interpreted relative to <i>dirfd</i>. If a prefix component of <i>path</i> equates to <i>dirfd</i>, then an immediately following <i>..</i> component likewise equates to <i>dirfd</i> (just as <i>/..</i> is traditionally equivalent to <i>/</i>). If <i>path</i> is absolute, it is also interpreted relative to <i>dirfd</i>.</dd>
-</dl>
-<dl> 
- 
 <dd>The effect of this flag is as though the calling process had used <b><a href="/docs/linux/man/2-chroot/">chroot</a></b>(2) to (temporarily) modify its root directory (to the directory referred to by <i>dirfd</i>). However, unlike <b><a href="/docs/linux/man/2-chroot/">chroot</a></b>(2) (which changes the filesystem root permanently for a process), <b>RESOLVE_IN_ROOT</b> allows a program to efficiently restrict path resolution on a per-open basis.</dd> 
  
-<dd>Currently, this flag also disables magic-link resolution. However, this may change in the future. Therefore, to ensure that magic links are not resolved, the caller should explicitly specify <b>RESOLVE_NO_MAGICLINKS</b>.</dd>
-</dl>
+<dd>Currently, this flag also disables magic-link resolution. However, this may change in the future. Therefore, to ensure that magic links are not resolved, the caller should explicitly specify <b>RESOLVE_NO_MAGICLINKS</b>.</dd></dl>
 <dl> 
 <dt><b>RESOLVE_NO_MAGICLINKS</b></dt> 
 <dd>Disallow all magic-link resolution during path resolution.</dd>
-</dl>
-<dl> 
- 
 <dd>Magic links are symbolic link-like objects that are most notably found in <b><a href="/docs/linux/man/5-proc/">proc</a></b>(5); examples include <i>/proc/</i>pid<i>/exe</i> and <i>/proc/</i>pid<i>/fd/*</i>. (See <b><a href="/docs/linux/man/7-symlink/">symlink</a></b>(7) for more details.)</dd> 
  
-<dd>Unknowingly opening magic links can be risky for some applications. Examples of such risks include the following:</dd>
-</dl> <dl> 
+<dd>Unknowingly opening magic links can be risky for some applications. Examples of such risks include the following:</dd></dl> <dl> 
 <dt>•</dt> 
 <dd>If the process opening a pathname is a controlling process that currently has no controlling terminal (see <b><a href="/docs/linux/man/7-credentials/">credentials</a></b>(7)), then opening a magic link inside <i>/proc/</i>pid<i>/fd</i> that happens to refer to a terminal would cause the process to acquire a controlling terminal.</dd> 
 <dt>•</dt> 
 <dd>In a containerized environment, a magic link inside <i>/proc</i> may refer to an object outside the container, and thus may provide a means to escape from the container.</dd>
-</dl> <dl> 
- 
 <dd>Because of such risks, an application may prefer to disable magic link resolution using the <b>RESOLVE_NO_MAGICLINKS</b> flag.</dd> 
  
-<dd>If the trailing component (i.e., basename) of <i>path</i> is a magic link, <i>how.resolve</i> contains <b>RESOLVE_NO_MAGICLINKS</b>, and <i>how.flags</i> contains both <b>O_PATH</b> and <b>O_NOFOLLOW</b>, then an <b>O_PATH</b> file descriptor referencing the magic link will be returned.</dd>
-</dl>
+<dd>If the trailing component (i.e., basename) of <i>path</i> is a magic link, <i>how.resolve</i> contains <b>RESOLVE_NO_MAGICLINKS</b>, and <i>how.flags</i> contains both <b>O_PATH</b> and <b>O_NOFOLLOW</b>, then an <b>O_PATH</b> file descriptor referencing the magic link will be returned.</dd></dl>
 <dl> 
 <dt><b>RESOLVE_NO_SYMLINKS</b></dt> 
 <dd>Disallow resolution of symbolic links during path resolution. This option implies <b>RESOLVE_NO_MAGICLINKS</b>.</dd>
-</dl>
-<dl> 
- 
 <dd>If the trailing component (i.e., basename) of <i>path</i> is a symbolic link, <i>how.resolve</i> contains <b>RESOLVE_NO_SYMLINKS</b>, and <i>how.flags</i> contains both <b>O_PATH</b> and <b>O_NOFOLLOW</b>, then an <b>O_PATH</b> file descriptor referencing the symbolic link will be returned.</dd> 
  
 <dd>Note that the effect of the <b>RESOLVE_NO_SYMLINKS</b> flag, which affects the treatment of symbolic links in all of the components of <i>path</i>, differs from the effect of the <b>O_NOFOLLOW</b> file creation flag (in <i>how.flags</i>), which affects the handling of symbolic links only in the final component of <i>path</i>.</dd> 
  
-<dd>Applications that employ the <b>RESOLVE_NO_SYMLINKS</b> flag are encouraged to make its use configurable (unless it is used for a specific security purpose), as symbolic links are very widely used by end-users. Setting this flag indiscriminately—i.e., for purposes not specifically related to security—for all uses of <b>openat2</b>() may result in spurious errors on previously functional systems. This may occur if, for example, a system pathname that is used by an application is modified (e.g., in a new distribution release) so that a pathname component (now) contains a symbolic link.</dd>
-</dl>
+<dd>Applications that employ the <b>RESOLVE_NO_SYMLINKS</b> flag are encouraged to make its use configurable (unless it is used for a specific security purpose), as symbolic links are very widely used by end-users. Setting this flag indiscriminately—i.e., for purposes not specifically related to security—for all uses of <b>openat2</b>() may result in spurious errors on previously functional systems. This may occur if, for example, a system pathname that is used by an application is modified (e.g., in a new distribution release) so that a pathname component (now) contains a symbolic link.</dd></dl>
 <dl> 
 <dt><b>RESOLVE_NO_XDEV</b></dt> 
 <dd>Disallow traversal of mount points during path resolution (including all bind mounts). Consequently, <i>path</i> must either be on the same mount as the directory referred to by <i>dirfd</i>, or on the same mount as the current working directory if <i>dirfd</i> is specified as <b>AT_FDCWD</b>.</dd>
-</dl>
-<dl> 
- 
-<dd>Applications that employ the <b>RESOLVE_NO_XDEV</b> flag are encouraged to make its use configurable (unless it is used for a specific security purpose), as bind mounts are widely used by end-users. Setting this flag indiscriminately—i.e., for purposes not specifically related to security—for all uses of <b>openat2</b>() may result in spurious errors on previously functional systems. This may occur if, for example, a system pathname that is used by an application is modified (e.g., in a new distribution release) so that a pathname component (now) contains a bind mount.</dd>
-</dl>
+<dd>Applications that employ the <b>RESOLVE_NO_XDEV</b> flag are encouraged to make its use configurable (unless it is used for a specific security purpose), as bind mounts are widely used by end-users. Setting this flag indiscriminately—i.e., for purposes not specifically related to security—for all uses of <b>openat2</b>() may result in spurious errors on previously functional systems. This may occur if, for example, a system pathname that is used by an application is modified (e.g., in a new distribution release) so that a pathname component (now) contains a bind mount.</dd></dl>
 <dl> 
 <dt><b>RESOLVE_CACHED</b> (since Linux 5.12)</dt> 
 <dd>Make the open operation fail unless all path components are already present in the kernel's lookup cache. If any kind of revalidation or I/O is needed to satisfy the lookup, <b>openat2</b>() fails with the error <b>EAGAIN</b>. This is useful in providing a fast-path open that can be performed without resorting to thread offload, or other mechanisms that an application might use to offload slower operations.</dd>
-</dl> <dl> 
- 
-<dd>If any bits other than those listed above are set in <i>how.resolve</i>, an error is returned.</dd>
-</dl> <h2>RETURN VALUE</h2>
+<dd>If any bits other than those listed above are set in <i>how.resolve</i>, an error is returned.</dd></dl> <h2>RETURN VALUE</h2>
 <p>On success, a new file descriptor is returned. On error, -1 is returned, and <i>errno</i> is set to indicate the error.</p> <h2>ERRORS</h2>
 <p>The set of errors returned by <b>openat2</b>() includes all of the errors returned by <b><a href="/docs/linux/man/2-openat/">openat</a></b>(2), as well as the following additional errors:</p>
 <dl> 

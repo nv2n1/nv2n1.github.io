@@ -7,53 +7,36 @@ url: "/docs/linux/man/3-putpwent/"
 description: "putpwent – write a password file entry"
 ---
 
-<p>putpwent &#8211; write a password file entry</p>
-<h2>Synopsis</h2>
-<pre><code>#include &lt;pwd.h&gt;
-#include &lt;stdio.h&gt;
+<p>putpwent – write a password file entry</p> <h2>LIBRARY</h2>
+<p>Standard C library (<i>libc</i>, <i>-lc</i>)</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;stdio.h&gt;
 #include &lt;sys/types.h&gt;
-int putpwent(const struct passwd *p, FILE *stream);</code></pre>
-<p> Feature Test Macro Requirements for glibc (see <code><a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a></code>(7)): <code>putpwent</code>():<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;Since glibc 2.19:<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;_DEFAULT_SOURCE<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;Glibc 2.19 and earlier:<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;_SVID_SOURCE</p>
-<h2>Description</h2>
-<p>The <code>putpwent</code>() function writes a password entry from the structure <i>p</i> in the file associated with <i>stream</i>. The <i>passwd</i> structure is defined in <i>&lt;pwd.h&gt;</i> as follows: </p>
-<pre><code>struct passwd {
-    char *pw_name;   /* username */
-    char *pw_passwd; /* user password */
-    uid_t pw_uid;    /* user ID */
-    gid_t pw_gid;    /* group ID */
-    char *pw_gecos;  /* real name */
-    char *pw_dir;    /* home directory */
-    char *pw_shell;  /* shell program */
-};</code></pre>
-<h2>Return Value</h2>
-<p>The <code>putpwent</code>() function returns 0 on success, or -1 if an error occurs. In the event of an error, <i>errno</i> is set to indicate the cause.</p>
-<h2>Errors</h2>
-<dl>
-<dt><code>EINVAL</code></dt>
-<dd>Invalid (NULL) argument given.</dd></dl>
-<h2>Attributes</h2>
-<p>For an explanation of the terms used in this section, see <code><a href="/docs/linux/man/7-attributes/">attributes</a></code>(7). </p>
-<table BORDER>
-<tr VALIGN=top>
-<td><code>Interface</code></td>
-<td><code>Attribute</code></td>
-<td><code>Value</code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td> <code>putpwent</code>() </td>
-<td>Thread safety</td>
-<td>MT-Safe locale
-</td>
-</tr>
-</table>
-<h2>Conforming To</h2>
-<p>SVr4.</p>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/3-endpwent/">endpwent</a></code>(3), <code><a href="/docs/linux/man/3-fgetpwent/">fgetpwent</a></code>(3), <code><a href="/docs/linux/man/3-getpw/">getpw</a></code>(3), <code><a href="/docs/linux/man/3-getpwent/">getpwent</a></code>(3), <code><a href="/docs/linux/man/3-getpwnam/">getpwnam</a></code>(3), <code><a href="/docs/linux/man/3-getpwuid/">getpwuid</a></code>(3), <code><a href="/docs/linux/man/3-setpwent/">setpwent</a></code>(3)</p>
-<h2>Colophon</h2>
-<p>This page is part of release 5.10 of the Linux <i>man-pages</i> project. A description of the project, information about reporting bugs, and the latest version of this page, can be found at <a rel="nofollow" href="https://www.kernel.org/doc/man-pages/.">https://www.kernel.org/doc/man-pages/.</a> </p>
+#include &lt;pwd.h&gt;
+int putpwent(const struct passwd *restrict p, FILE *restrict stream);</code></pre><p>Feature Test Macro Requirements for glibc (see <a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a>(7)):</p><p>putpwent():</p><pre><code>    Since glibc 2.19:
+        _DEFAULT_SOURCE
+    glibc 2.19 and earlier:
+        _SVID_SOURCE</code></pre><h2>DESCRIPTION</h2>
+<p>The <b>putpwent</b>() function writes a password entry from the structure <i>p</i> in the file associated with <i>stream</i>.</p>
+<p>The <i>passwd</i> structure is defined in <i>&lt;pwd.h&gt;</i> as follows:</p>
+
+<pre>struct passwd {
+    char    *pw_name;        /* username */
+    char    *pw_passwd;      /* user password */
+    uid_t    pw_uid;         /* user ID */
+    gid_t    pw_gid;         /* group ID */
+    char    *pw_gecos;       /* real name */
+    char    *pw_dir;         /* home directory */
+    char    *pw_shell;       /* shell program */
+};
+</pre><h2>RETURN VALUE</h2>
+<p>The <b>putpwent</b>() function returns 0 on success. On failure, it returns -1, and <i>errno</i> is set to indicate the error.</p> <h2>ERRORS</h2>
+<dl> 
+<dt><b>EINVAL</b></dt> 
+<dd>Invalid (NULL) argument given.</dd>
+</dl> <h2>ATTRIBUTES</h2>
+<p>For an explanation of the terms used in this section, see <b><a href="/docs/linux/man/7-attributes/">attributes</a></b>(7).</p>
+<table border="1" style="border-style: solid;"> <tr> <td><b>Interface</b></td> <td><b>Attribute</b></td> <td><b>Value</b></td> </tr> <tr> <td>putpwent ()</td> <td>Thread safety</td> <td>MT-Safe locale</td> </tr>
+</table> <h2>STANDARDS</h2>
+<p>None.</p> <h2>HISTORY</h2>
+<p>SVr4.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/3-endpwent/">endpwent</a></b>(3), <b><a href="/docs/linux/man/3-fgetpwent/">fgetpwent</a></b>(3), <b><a href="/docs/linux/man/3-getpw/">getpw</a></b>(3), <b><a href="/docs/linux/man/3-getpwent/">getpwent</a></b>(3), <b><a href="/docs/linux/man/3-getpwnam/">getpwnam</a></b>(3), <b><a href="/docs/linux/man/3-getpwuid/">getpwuid</a></b>(3), <b><a href="/docs/linux/man/3-setpwent/">setpwent</a></b>(3)</p>

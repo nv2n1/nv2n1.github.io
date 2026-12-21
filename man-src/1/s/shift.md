@@ -5,10 +5,35 @@ name: "shift"
 section: "1"
 letter: "s"
 url: "/docs/linux/man/1-shift/"
-description: "bash, :, ., [, alias, bg, bind, break, builtin, caller, cd, command, compgen, complete, compopt, continue, declare, dirs, disown, echo, enable, eval, exec, exit, export, false, fc, fg, getopts, has..."
+description: "shift – shift positional parameters"
 ---
 
-<p> bash, :, ., [, alias, bg, bind, break, builtin, caller, cd, command, compgen, complete, compopt, continue, declare, dirs, disown, echo, enable, eval, exec, exit, export, false, fc, fg, getopts, hash, help, history, jobs, kill, let, local, logout, mapfile, popd, printf, pushd, pwd, read, readonly, return, set, shift, shopt, source, suspend, test, times, trap, true, type, typeset, ulimit, umask, unalias, unset, wait &#8211; bash built-in commands, see <code><a href="/docs/linux/man/1-bash/">bash</a></code>(1)</p>
-<h2>BASH BUILTIN COMMANDS</h2>
-<h2>SEE ALSO</h2>
-<p> <a href="/docs/linux/man/1-bash/">bash</a>(1), <a href="/docs/linux/man/1-sh/">sh</a>(1) </p>
+<h2>PROLOG</h2>
+<p>This manual page is part of the POSIX Programmer's Manual. The Linux implementation of this interface may differ (consult the corresponding Linux manual page for details of Linux behavior), or the interface may not be implemented on Linux.</p> <h2>NAME</h2>
+<p>shift – shift positional parameters</p> <h2>SYNOPSIS</h2>
+<pre><code>shift [n]</code></pre><h2>DESCRIPTION</h2>
+<p>The positional parameters shall be shifted. Positional parameter 1 shall be assigned the value of parameter (1+<i>n</i>), parameter 2 shall be assigned the value of parameter (2+<i>n</i>), and so on. The parameters represented by the numbers <b>&quot;$#&quot;</b> down to <b>&quot;$#-n+1&quot;</b> shall be unset, and the parameter <b>'#'</b> is updated to reflect the new number of positional parameters.</p>
+<p>The value <i>n</i> shall be an unsigned decimal integer less than or equal to the value of the special parameter <b>'#'</b>. If <i>n</i> is not given, it shall be assumed to be 1. If <i>n</i> is 0, the positional and special parameters are not changed.</p> <h2>OPTIONS</h2>
+<p>None.</p> <h2>OPERANDS</h2>
+<p>See the DESCRIPTION.</p> <h2>STDIN</h2>
+<p>Not used.</p> <h2>INPUT FILES</h2>
+<p>None.</p> <h2>ENVIRONMENT VARIABLES</h2>
+<p>None.</p> <h2>ASYNCHRONOUS EVENTS</h2>
+<p>Default.</p> <h2>STDOUT</h2>
+<p>Not used.</p> <h2>STDERR</h2>
+<p>The standard error shall be used only for diagnostic messages.</p> <h2>OUTPUT FILES</h2>
+<p>None.</p> <h2>EXTENDED DESCRIPTION</h2>
+<p>None.</p> <h2>EXIT STATUS</h2>
+<p>If the <i>n</i> operand is invalid or is greater than <b>&quot;$#&quot;</b>, this may be considered a syntax error and a non-interactive shell may exit; if the shell does not exit in this case, a non-zero exit status shall be returned. Otherwise, zero shall be returned.</p> <h2>CONSEQUENCES OF ERRORS</h2>
+<p>Default.</p>
+<p><i>The following sections are informative.</i></p> <h2>APPLICATION USAGE</h2>
+<p>None.</p> <h2>EXAMPLES</h2>
+<pre><b>$</b> set a b c d e
+<b>$</b> shift 2
+<b>$</b> echo $*
+<b>c d e</b></pre> <h2>RATIONALE</h2>
+<p>None.</p> <h2>FUTURE DIRECTIONS</h2>
+<p>None.</p> <h2>SEE ALSO</h2>
+<p><i>Section 2.14</i>, <i>Special Built-In Utilities</i></p> <h2>COPYRIGHT</h2>
+<p>Portions of this text are reprinted and reproduced in electronic form from IEEE Std 1003.1-2017, Standard for Information Technology -- Portable Operating System Interface (POSIX), The Open Group Base Specifications Issue 7, 2018 Edition, Copyright (C) 2018 by the Institute of Electrical and Electronics Engineers, Inc and The Open Group. In the event of any discrepancy between this version and the original IEEE and The Open Group Standard, the original IEEE and The Open Group Standard is the referee document. The original Standard can be obtained online at http://www.opengroup.org/unix/online.html .</p>
+<p>Any typographical or formatting errors that appear in this page are most likely to have been introduced during the conversion of the source files to man page format. To report such errors, see https://www.kernel.org/doc/man-pages/reporting_bugs.html .</p>

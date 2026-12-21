@@ -8,42 +8,36 @@ url: "/docs/linux/man/1-shuf/"
 description: "shuf – generate random permutations"
 ---
 
-<p> shuf &#8211; generate random permutations </p>
-<h2>SYNOPSIS</h2>
-<p> <code>shuf</code> [<i>OPTION</i>]&#8230; [<i>FILE</i>]<br/>
- <code>shuf</code> <i>-e </i>[<i>OPTION</i>]&#8230; [<i>ARG</i>]&#8230;<br/>
- <code>shuf</code> <i>-i LO-HI </i>[<i>OPTION</i>]&#8230;</p>
-<h2>DESCRIPTION</h2>
-<p> Write a random permutation of the input lines to standard output. </p>
-<p> With no FILE, or when FILE is -, read standard input. </p>
-<p> Mandatory arguments to long options are mandatory for short options too.</p>
-<dl>
-<dt><code>-e</code>, <code>--echo</code></dt>
-<dd> treat each ARG as an input line</dd>
-<dt><code>-i</code>, <code>--input-range</code>=<i>LO-HI</i></dt>
-<dd> treat each number LO through HI as an input line</dd>
-<dt><code>-n</code>, <code>--head-count</code>=<i>COUNT</i></dt>
-<dd> output at most COUNT lines</dd>
-<dt><code>-o</code>, <code>--output</code>=<i>FILE</i></dt>
-<dd> write result to FILE instead of standard output</dd>
-<dt><code>--random-source</code>=<i>FILE</i></dt>
-<dd> get random bytes from FILE</dd>
-<dt><code>-r</code>, <code>--repeat</code></dt>
-<dd> output lines can be repeated</dd>
-<dt><code>-z</code>, <code>--zero-terminated</code></dt>
-<dd> line delimiter is NUL, not newline</dd>
-<dt><code>--help</code></dt>
-<dd> display this help and exit</dd>
-<dt><code>--version</code></dt>
-<dd> output version information and exit</dd></dl>
-<h2>AUTHOR</h2>
-<p> Written by Paul Eggert.</p>
-<h2>REPORTING BUGS</h2>
-<p> GNU coreutils online help: &lt;<a rel="nofollow" href="https://www.gnu.org/software/coreutils/">https://www.gnu.org/software/coreutils/</a>&gt;<br/>
- Report any translation bugs to &lt;<a rel="nofollow" href="https://translationproject.org/team/">https://translationproject.org/team/</a>&gt;</p>
-<h2>COPYRIGHT</h2>
-<p> Copyright &#169; 2020 Free Software Foundation, Inc. License GPLv3+: GNU GPL version 3 or later &lt;<a rel="nofollow" href="https://gnu.org/licenses/gpl.html">https://gnu.org/licenses/gpl.html</a>&gt;.<br/>
- This is free software: you are free to change and redistribute it. There is NO WARRANTY, to the extent permitted by law.</p>
-<h2>SEE ALSO</h2>
-<p> Full documentation &lt;<a rel="nofollow" href="https://www.gnu.org/software/coreutils/shuf">https://www.gnu.org/software/coreutils/shuf</a>&gt;<br/>
- or available locally via: info &#8216;(coreutils) shuf invocation&#8217; </p>
+<p>shuf – generate random permutations</p> <h2>SYNOPSIS</h2>
+<pre><code>shuf [OPTION]... [FILE]
+  
+  shuf -e [OPTION]... [ARG]...
+  
+  shuf -i LO-HI [OPTION]...</code></pre><h2>DESCRIPTION</h2>
+<p>Write a random permutation of the input lines to standard output.</p>
+<p>With no FILE, or when FILE is -, read standard input.</p>
+<p>Mandatory arguments to long options are mandatory for short options too.</p>
+<dl> 
+<dt><b>-e, --echo</b></dt> 
+<dd>treat each ARG as an input line</dd> 
+<dt><b>-i, --input-range=LO-HI</b></dt> 
+<dd>treat each number LO through HI as an input line</dd> 
+<dt><b>-n, --head-count=COUNT</b></dt> 
+<dd>output at most COUNT lines</dd> 
+<dt><b>-o, --output=FILE</b></dt> 
+<dd>write result to FILE instead of standard output</dd> 
+<dt><b>--random-source=FILE</b></dt> 
+<dd>get random bytes from FILE</dd> 
+<dt><b>-r, --repeat</b></dt> 
+<dd>output lines can be repeated</dd> 
+<dt><b>-z, --zero-terminated</b></dt> 
+<dd>line delimiter is NUL, not newline</dd> 
+<dt><b>--help</b></dt> 
+<dd>display this help and exit</dd> 
+<dt><b>--version</b></dt> 
+<dd>output version information and exit</dd>
+</dl> <h2>AUTHOR</h2>
+<p>Written by Paul Eggert.</p> <h2>REPORTING BUGS</h2>
+<p>Report bugs to: bug-coreutils@gnu.org <br/> GNU coreutils home page: &lt;https://www.gnu.org/software/coreutils/&gt; <br/> General help using GNU software: &lt;https://www.gnu.org/gethelp/&gt; <br/> Report any translation bugs to &lt;https://translationproject.org/team/&gt;</p> <h2>SEE ALSO</h2>
+<p>Full documentation &lt;https://www.gnu.org/software/coreutils/shuf&gt; <br/> or available locally via: info '(coreutils) shuf invocation'</p>
+<p>Copyright © 2026 Free Software Foundation, Inc. <br/> License GPLv3+: GNU GPL version 3 or later &lt;https://gnu.org/licenses/gpl.html&gt;. <br/> This is free software: you are free to change and redistribute it. <br/> There is NO WARRANTY, to the extent permitted by law.</p>

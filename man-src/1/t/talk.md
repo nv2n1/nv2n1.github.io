@@ -8,41 +8,92 @@ url: "/docs/linux/man/1-talk/"
 description: "talk – talk to another user"
 ---
 
-<p> <code>talk</code> &#8211; talk to another user </p>
-<h2>SYNOPSIS</h2>
-<p> <code>talk</code> <i>person</i> [<i>-x</i> ] [<i>ttyname</i> ]</p>
-<h2>DESCRIPTION</h2>
-<p> <code>Talk</code> is a visual communication program which copies lines from your terminal to that of another user. </p>
-<p> Options available:</p>
-<dl>
-<dt><i>person</i></dt>
-<dd> If you wish to talk to someone on your own machine, then <i>person</i> is just the person&#8217;s login name. If you wish to talk to a user on another host, then <i>person</i> is of the form `user [at] host&#8217; ( or `host.user&#8217; or `host!user&#8217; or `host:user&#8217; ).</dd>
-<dt><i>-x</i></dt>
-<dd> If you wish to talk to a user who has dot character in username, the <i>-x</i> argument will force `user [at] host&#8217; form of the <i>person</i> and talk will take dots as part of user name.</dd>
-<dt><i>ttyname</i></dt>
-<dd> If you wish to talk to a user who is logged in more than once, the <i>ttyname</i> argument may be used to indicate the appropriate terminal name, where <i>ttyname</i> is of the form `ttyXX&#8217; or `pts/X&#8217;</dd></dl>
-<p> When first called, <code>talk</code> contacts the talk daemon on the other user&#8217;s machine, which sends the message </p>
-<blockquote>
-<pre><code>
-Message from TalkDaemon[at] his_machine... talk : connection requested by your_name[at] your_machine.talk : respond with : talk your_name[at] your_machine
-</code></pre>
-</blockquote>
-<p> to that user. At this point, he then replies by typing </p>
-<blockquote><p><tt>talk &nbsp;your_name [at] your_machine</tt></p></blockquote>
-<p> It doesn&#8217;t matter from which machine the recipient replies, as long as his login name is the same. Once communication is established, the two parties may type simultaneously; their output will appear in separate windows. Typing control-L (^L) will cause the screen to be reprinted. The erase, kill line, and word erase characters (normally ^H, ^U, and ^W respectively) will behave normally. To exit, just type the interrupt character (normally ^C); <code>talk</code> then moves the cursor to the bottom of the screen and restores the terminal to its previous state. </p>
-<p> As of netkit-ntalk 0.15 <code>talk</code> supports scrollback; use esc-p and esc-n to scroll your window, and ctrl-p and ctrl-n to scroll the other window. These keys are now opposite from the way they were in 0.16; while this will probably be confusing at first, the rationale is that the key combinations with escape are harder to type and should therefore be used to scroll one&#8217;s own screen, since one needs to do that much less often. </p>
-<p> If you do not want to receive talk requests, you may block them using the <a href="/docs/linux/man/1-mesg/">mesg</a>(1) command. By default, talk requests are normally not blocked. Certain commands, in particular <a href="/docs/linux/man/1-nroff/">nroff</a>(1), pine(1), and <a href="/docs/linux/man/1-pr/">pr</a>(1), may block messages temporarily in order to prevent messy output. </p>
-<h2>FILES</h2>
-<dl>
-<dt><code>/etc/hosts </code></dt>
-<dd> to find the recipient&#8217;s machine</dd>
-<dt><code>/var/run/utmp </code></dt>
-<dd> to find the recipient&#8217;s tty</dd></dl>
-<h2>SEE ALSO</h2>
-<p> <a href="/docs/linux/man/1-mail/">mail</a>(1), <a href="/docs/linux/man/1-mesg/">mesg</a>(1), <a href="/docs/linux/man/1-who/">who</a>(1), <a href="/docs/linux/man/1-write/">write</a>(1), talkd(8)</p>
-<h2>BUGS</h2>
-<p> The protocol used to communicate with the talk daemon is braindead. </p>
-<p> Also, the version of <a href="/docs/linux/man/1-talk/">talk</a>(1) released with BSD 4.2 uses a different and even more braindead protocol that is completely incompatible. Some vendor Unixes (particularly those from Sun) have been found to use this old protocol. </p>
-<p> Old versions of <code>talk</code> may have trouble running on machines with more than one IP address, such as machines with dynamic SLIP or PPP connections. This problem is fixed as of netkit-ntalk 0.11, but may affect people you are trying to communicate with.</p>
-<h2>HISTORY</h2>
-<p> The <code>talk</code> command appeared in BSD 4.2 </p>
+<h2>PROLOG</h2>
+<p>This manual page is part of the POSIX Programmer's Manual. The Linux implementation of this interface may differ (consult the corresponding Linux manual page for details of Linux behavior), or the interface may not be implemented on Linux.</p> <h2>NAME</h2>
+<p>talk – talk to another user</p> <h2>SYNOPSIS</h2>
+<pre><code>talk address [terminal]</code></pre><h2>DESCRIPTION</h2>
+<p>The <i>talk</i> utility is a two-way, screen-oriented communication program.</p>
+<p>When first invoked, <i>talk</i> shall send a message similar to:</p>
+ <pre>Message from &lt;<i>unspecified string</i>&gt;
+talk: connection requested by <i>your_address</i>
+talk: respond with: talk <i>your_address</i></pre> <p>to the specified <i>address</i>. At this point, the recipient of the message can reply by typing:</p>
+ <pre>talk <i>your_address</i></pre> <p>Once communication is established, the two parties can type simultaneously, with their output displayed in separate regions of the screen. Characters shall be processed as follows:</p>
+<dl> 
+<dt> *</dt> 
+<dd>Typing the &lt;alert&gt; character shall alert the recipient's terminal.</dd> 
+<dt> *</dt> 
+<dd>Typing &lt;control&gt;‐L shall cause the sender's screen regions to be refreshed.</dd> 
+<dt> *</dt> 
+<dd>Typing the erase and kill characters shall affect the sender's terminal in the manner described by the <b>termios</b> interface in the Base Definitions volume of POSIX.1‐2017, <i>Chapter 11</i>, <i>General Terminal Interface</i>.</dd> 
+<dt> *</dt> 
+<dd>Typing the interrupt or end-of-file characters shall terminate the local <i>talk</i> utility. Once the <i>talk</i> session has been terminated on one side, the other side of the <i>talk</i> session shall be notified that the <i>talk</i> session has been terminated and shall be able to do nothing except exit.</dd> 
+<dt> *</dt> 
+<dd>Typing characters from <i>LC_CTYPE</i> classifications <b>print</b> or <b>space</b> shall cause those characters to be sent to the recipient's terminal.</dd> 
+<dt> *</dt> 
+<dd>When and only when the <i>stty</i> <b>iexten</b> local mode is enabled, the existence and processing of additional special control characters and multi-byte or single-byte functions shall be implementation-defined.</dd> 
+<dt> *</dt> 
+<dd>Typing other non-printable characters shall cause implementation-defined sequences of printable characters to be sent to the recipient's terminal.</dd>
+</dl>
+<p>Permission to be a recipient of a <i>talk</i> message can be denied or granted by use of the <i>mesg</i> utility. However, a user's privilege may further constrain the domain of accessibility of other users' terminals. The <i>talk</i> utility shall fail when the user lacks appropriate privileges to perform the requested action.</p>
+<p>Certain block-mode terminals do not have all the capabilities necessary to support the simultaneous exchange of messages required for <i>talk</i>. When this type of exchange cannot be supported on such terminals, the implementation may support an exchange with reduced levels of simultaneous interaction or it may report an error describing the terminal-related deficiency.</p> <h2>OPTIONS</h2>
+<p>None.</p> <h2>OPERANDS</h2>
+<p>The following operands shall be supported:</p>
+<dl> 
+<dt><i>address</i></dt> 
+<dd>The recipient of the <i>talk</i> session. One form of <i>address</i> is the &lt;<i>user name</i>&gt;, as returned by the <i>who</i> utility. Other address formats and how they are handled are unspecified.</dd> 
+<dt><i>terminal</i></dt> 
+<dd>If the recipient is logged in more than once, the <i>terminal</i> argument can be used to indicate the appropriate terminal name. If <i>terminal</i> is not specified, the <i>talk</i> message shall be displayed on one or more accessible terminals in use by the recipient. The format of <i>terminal</i> shall be the same as that returned by the <i>who</i> utility.</dd>
+</dl> <h2>STDIN</h2>
+<p>Characters read from standard input shall be copied to the recipient's terminal in an unspecified manner. If standard input is not a terminal, talk shall write a diagnostic message and exit with a non-zero status.</p> <h2>INPUT FILES</h2>
+<p>None.</p> <h2>ENVIRONMENT VARIABLES</h2>
+<p>The following environment variables shall affect the execution of <i>talk</i>:</p>
+<dl> 
+<dt><i>LANG</i></dt> 
+<dd>Provide a default value for the internationalization variables that are unset or null. (See the Base Definitions volume of POSIX.1‐2017, <i>Section 8.2</i>, <i>Internationalization Variables</i> for the precedence of internationalization variables used to determine the values of locale categories.)</dd> 
+<dt><i>LC_ALL</i></dt> 
+<dd>If set to a non-empty string value, override the values of all the other internationalization variables.</dd> 
+<dt><i>LC_CTYPE</i></dt> 
+<dd>Determine the locale for the interpretation of sequences of bytes of text data as characters (for example, single-byte as opposed to multi-byte characters in arguments and input files). If the recipient's locale does not use an <i>LC_CTYPE</i> equivalent to the sender's, the results are undefined.</dd> 
+<dt><i>LC_MESSAGES</i></dt> 
+<dd>Determine the locale that should be used to affect the format and contents of diagnostic messages written to standard error and informative messages written to standard output.</dd> 
+<dt><i>NLSPATH</i></dt> 
+<dd>Determine the location of message catalogs for the processing of <i>LC_MESSAGES</i>.</dd> 
+<dt><i>TERM</i></dt> 
+<dd>Determine the name of the invoker's terminal type. If this variable is unset or null, an unspecified default terminal type shall be used.</dd>
+</dl> <h2>ASYNCHRONOUS EVENTS</h2>
+<p>When the <i>talk</i> utility receives a SIGINT signal, the utility shall terminate and exit with a zero status. It shall take the standard action for all other signals.</p> <h2>STDOUT</h2>
+<p>If standard output is a terminal, characters copied from the recipient's standard input may be written to standard output. Standard output also may be used for diagnostic messages. If standard output is not a terminal, <i>talk</i> shall exit with a non-zero status.</p> <h2>STDERR</h2>
+<p>None.</p> <h2>OUTPUT FILES</h2>
+<p>None.</p> <h2>EXTENDED DESCRIPTION</h2>
+<p>None.</p> <h2>EXIT STATUS</h2>
+<p>The following exit values shall be returned:</p>
+<dl> 
+<dt> 0</dt> 
+<dd>Successful completion.</dd> 
+<dt>&gt;0</dt> 
+<dd>An error occurred or <i>talk</i> was invoked on a terminal incapable of supporting it.</dd>
+</dl> <h2>CONSEQUENCES OF ERRORS</h2>
+<p>Default.</p>
+<p><i>The following sections are informative.</i></p> <h2>APPLICATION USAGE</h2>
+<p>Because the handling of non-printable, non-&lt;space&gt; characters is tied to the <i>stty</i> description of <b>iexten</b>, implementation extensions within the terminal driver can be accessed. For example, some implementations provide line editing functions with certain control character sequences.</p> <h2>EXAMPLES</h2>
+<p>None.</p> <h2>RATIONALE</h2>
+<p>The <i>write</i> utility was included in this volume of POSIX.1‐2017 since it can be implemented on all terminal types. The <i>talk</i> utility, which cannot be implemented on certain terminals, was considered to be a ``better'' communications interface. Both of these programs are in widespread use on historical implementations. Therefore, both utilities have been specified.</p>
+<p>All references to networking abilities (<i>talk</i>ing to a user on another system) were removed as being outside the scope of this volume of POSIX.1‐2017.</p>
+<p>Historical BSD and System V versions of <i>talk</i> terminate both of the conversations when either user breaks out of the session. This can lead to adverse consequences if a user unwittingly continues to enter text that is interpreted by the shell when the other terminates the session. Therefore, the version of <i>talk</i> specified by this volume of POSIX.1‐2017 requires both users to terminate their end of the session explicitly.</p>
+<p>Only messages sent to the terminal of the invoking user can be internationalized in any way:</p>
+<dl> 
+<dt> *</dt> 
+<dd>The original ``Message from &lt;<i>unspecified string</i>&gt; ...'' message sent to the terminal of the recipient cannot be internationalized because the environment of the recipient is as yet inaccessible to the <i>talk</i> utility. The environment of the invoking party is irrelevant.</dd> 
+<dt> *</dt> 
+<dd>Subsequent communication between the two parties cannot be internationalized because the two parties may specify different languages in their environment (and non-portable characters cannot be mapped from one language to another).</dd> 
+<dt> *</dt> 
+<dd>Neither party can be required to communicate in a language other than C and/or the one specified by their environment because unavailable terminal hardware support (for example, fonts) may be required.</dd>
+</dl>
+<p>The text in the STDOUT section reflects the usage of the verb ``display'' in this section; some <i>talk</i> implementations actually use standard output to write to the terminal, but this volume of POSIX.1‐2017 does not require that to be the case.</p>
+<p>The format of the terminal name is unspecified, but the descriptions of <i>ps</i>, <i>talk</i>, <i>who</i>, and <i>write</i> require that they all use or accept the same format.</p>
+<p>The handling of non-printable characters is partially implementation-defined because the details of mapping them to printable sequences is not needed by the user. Historical implementations, for security reasons, disallow the transmission of non-printable characters that may send commands to the other terminal.</p> <h2>FUTURE DIRECTIONS</h2>
+<p>None.</p> <h2>SEE ALSO</h2>
+<p><i><i>mesg</i></i>, <i><i>stty</i></i>, <i><i>who</i></i>, <i><i>write</i></i></p>
+<p>The Base Definitions volume of POSIX.1‐2017, <i>Chapter 8</i>, <i>Environment Variables</i>, <i>Chapter 11</i>, <i>General Terminal Interface</i></p> <h2>COPYRIGHT</h2>
+<p>Portions of this text are reprinted and reproduced in electronic form from IEEE Std 1003.1-2017, Standard for Information Technology -- Portable Operating System Interface (POSIX), The Open Group Base Specifications Issue 7, 2018 Edition, Copyright (C) 2018 by the Institute of Electrical and Electronics Engineers, Inc and The Open Group. In the event of any discrepancy between this version and the original IEEE and The Open Group Standard, the original IEEE and The Open Group Standard is the referee document. The original Standard can be obtained online at http://www.opengroup.org/unix/online.html .</p>
+<p>Any typographical or formatting errors that appear in this page are most likely to have been introduced during the conversion of the source files to man page format. To report such errors, see https://www.kernel.org/doc/man-pages/reporting_bugs.html .</p>

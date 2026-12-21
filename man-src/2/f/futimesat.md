@@ -8,40 +8,28 @@ url: "/docs/linux/man/2-futimesat/"
 description: "futimesat – change timestamps of a file relative to a directory file descriptor"
 ---
 
-<p> futimesat &#8211; change timestamps of a file relative to a directory file descriptor </p>
-<h2>SYNOPSIS</h2>
-<pre><code>
-#include &lt;fcntl.h&gt; /* Definition of AT_* constants */
+<p>futimesat – change timestamps of a file relative to a directory file descriptor</p> <h2>LIBRARY</h2>
+<p>Standard C library (<i>libc</i>, <i>-lc</i>)</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;fcntl.h&gt;            /* Definition of AT_* constants */
 #include &lt;sys/time.h&gt;
-int futimesat(int dirfd, const char *pathname,
-              const struct timeval times[2]);
-</code></pre>
-<p> Feature Test Macro Requirements for glibc (see <code><a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a></code>(7)): </p>
-<p> <code>futimesat</code>(): _GNU_SOURCE</p>
-<h2>DESCRIPTION</h2>
-<p> This system call is obsolete. Use <code><a href="/docs/linux/man/2-utimensat/">utimensat</a></code>(2) instead. </p>
-<p> The <code>futimesat</code>() system call operates in exactly the same way as <code><a href="/docs/linux/man/2-utimes/">utimes</a></code>(2), except for the differences described in this manual page. </p>
-<p> If the pathname given in <i>pathname</i> is relative, then it is interpreted relative to the directory referred to by the file descriptor <i>dirfd</i> (rather than relative to the current working directory of the calling process, as is done by <code><a href="/docs/linux/man/2-utimes/">utimes</a></code>(2) for a relative pathname). </p>
-<p> If <i>pathname</i> is relative and <i>dirfd</i> is the special value <code>AT_FDCWD</code>, then <i>pathname</i> is interpreted relative to the current working directory of the calling process (like <code><a href="/docs/linux/man/2-utimes/">utimes</a></code>(2)). </p>
-<p> If <i>pathname</i> is absolute, then <i>dirfd</i> is ignored.</p>
-<h2>RETURN VALUE</h2>
-<p> On success, <code>futimesat</code>() returns a 0. On error, -1 is returned and <i>errno</i> is set to indicate the error.</p>
-<h2>ERRORS</h2>
-<p> The same errors that occur for <code><a href="/docs/linux/man/2-utimes/">utimes</a></code>(2) can also occur for <code>futimesat</code>(). The following additional errors can occur for <code>futimesat</code>():</p>
-<dl>
-<dt><code>EBADF</code></dt>
-<dd> <i>dirfd</i> is not a valid file descriptor.</dd>
-<dt><code>ENOTDIR</code></dt>
-<dd> <i>pathname</i> is relative and <i>dirfd</i> is a file descriptor referring to a file other than a directory.</dd></dl>
-<h2>VERSIONS</h2>
-<p> <code>futimesat</code>() was added to Linux in kernel 2.6.16; library support was added to glibc in version 2.4.</p>
-<h2>CONFORMING TO</h2>
-<p> This system call is nonstandard. It was implemented from a specification that was proposed for POSIX.1, but that specification was replaced by the one for <code><a href="/docs/linux/man/2-utimensat/">utimensat</a></code>(2). </p>
-<p> A similar system call exists on Solaris.</p>
-<h2>NOTES</h2>
-<h3>Glibc notes</h3>
-<p> If <i>pathname</i> is NULL, then the glibc <code>futimesat</code>() wrapper function updates the times for the file referred to by <i>dirfd</i>.</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/2-stat/">stat</a></code>(2), <code><a href="/docs/linux/man/2-utimensat/">utimensat</a></code>(2), <code><a href="/docs/linux/man/2-utimes/">utimes</a></code>(2), <code><a href="/docs/linux/man/3-futimes/">futimes</a></code>(3), <code><a href="/docs/linux/man/7-path_resolution/">path_resolution</a></code>(7)</p>
-<h2>COLOPHON</h2>
-<p> This page is part of release 5.10 of the Linux <i>man-pages</i> project. A description of the project, information about reporting bugs, and the latest version of this page, can be found at <a rel="nofollow" href="https://www.kernel.org/doc/man-pages/.">https://www.kernel.org/doc/man-pages/.</a> </p>
+[[deprecated]] int futimesat(int dirfd, const char *path,
+                             const struct timeval times[2]);</code></pre><p>Feature Test Macro Requirements for glibc (see <a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a>(7)):</p><p>futimesat():</p><pre><code>    _GNU_SOURCE</code></pre><h2>DESCRIPTION</h2>
+<p>This system call is obsolete. Use <b><a href="/docs/linux/man/2-utimensat/">utimensat</a></b>(2) instead.</p>
+<p>The <b>futimesat</b>() system call operates in exactly the same way as <b><a href="/docs/linux/man/2-utimes/">utimes</a></b>(2), except for the differences described in this manual page.</p>
+<p>If <i>path</i> is relative, then it is interpreted relative to the directory referred to by the file descriptor <i>dirfd</i> (rather than relative to the current working directory of the calling process, as is done by <b><a href="/docs/linux/man/2-utimes/">utimes</a></b>(2) for a relative pathname).</p>
+<p>If <i>path</i> is relative and <i>dirfd</i> is the special value <b>AT_FDCWD</b>, then <i>path</i> is interpreted relative to the current working directory of the calling process (like <b><a href="/docs/linux/man/2-utimes/">utimes</a></b>(2)).</p>
+<p>If <i>path</i> is absolute, then <i>dirfd</i> is ignored. (See <b><a href="/docs/linux/man/2-openat/">openat</a></b>(2) for an explanation of why the <i>dirfd</i> argument is useful.)</p> <h2>RETURN VALUE</h2>
+<p>On success, <b>futimesat</b>() returns a 0. On error, -1 is returned and <i>errno</i> is set to indicate the error.</p> <h2>ERRORS</h2>
+<p>The same errors that occur for <b><a href="/docs/linux/man/2-utimes/">utimes</a></b>(2) can also occur for <b>futimesat</b>(). The following additional errors can occur for <b>futimesat</b>():</p>
+<dl> 
+<dt><b>EBADF</b></dt> 
+<dd><i>path</i> is relative but <i>dirfd</i> is neither <b>AT_FDCWD</b> nor a valid file descriptor.</dd> 
+<dt><b>ENOTDIR</b></dt> 
+<dd><i>path</i> is relative and <i>dirfd</i> is a file descriptor referring to a file other than a directory.</dd>
+</dl> <h2>VERSIONS</h2> <h3>glibc</h3>
+<p>If <i>path</i> is NULL, then the glibc <b>futimesat</b>() wrapper function updates the times for the file referred to by <i>dirfd</i>.</p> <h2>STANDARDS</h2>
+<p>None.</p> <h2>HISTORY</h2>
+<p>Linux 2.6.16, glibc 2.4.</p>
+<p>It was implemented from a specification that was proposed for POSIX.1, but that specification was replaced by the one for <b><a href="/docs/linux/man/2-utimensat/">utimensat</a></b>(2).</p>
+<p>A similar system call exists on Solaris.</p>  <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/2-stat/">stat</a></b>(2), <b><a href="/docs/linux/man/2-utimensat/">utimensat</a></b>(2), <b><a href="/docs/linux/man/2-utimes/">utimes</a></b>(2), <b><a href="/docs/linux/man/3-futimes/">futimes</a></b>(3), <b><a href="/docs/linux/man/7-path_resolution/">path_resolution</a></b>(7)</p>

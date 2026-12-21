@@ -7,65 +7,41 @@ url: "/docs/linux/man/3-sethostid/"
 description: "gethostid, sethostid – get or set the unique identifier of the current host"
 ---
 
-<p>gethostid, sethostid &#8211; get or set the unique identifier of the current host</p>
-<h2>Synopsis</h2>
+<p>gethostid, sethostid – get or set the unique identifier of the current host</p> <h2>LIBRARY</h2>
+<p>Standard C library (<i>libc</i>, <i>-lc</i>)</p> <h2>SYNOPSIS</h2>
 <pre><code>#include &lt;unistd.h&gt;
 long gethostid(void);
-int sethostid(long hostid);</code></pre>
-<p> Feature Test Macro Requirements for glibc (see <code><a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a></code>(7)): <code>gethostid</code>():</p>
-<dl>
-<dd>_BSD_SOURCE || _XOPEN_SOURCE&nbsp;&gt;=&nbsp;500</dd></dl>
-<p> <code>sethostid</code>(): </p>
-<pre> Since glibc 2.21:
- _DEFAULT_SOURCE
- In glibc 2.19 and 2.20:
- _DEFAULT_SOURCE || (_XOPEN_SOURCE &amp;&amp; _XOPEN_SOURCE&nbsp;&lt;&nbsp;500)
- Up to and including glibc 2.19:
- _BSD_SOURCE || (_XOPEN_SOURCE &amp;&amp; _XOPEN_SOURCE&nbsp;&lt;&nbsp;500)</pre>
-<h2>Description</h2>
-<p><code>gethostid</code>() and <code>sethostid</code>() respectively get or set a unique 32-bit identifier for the current machine. The 32-bit identifier was intended to be unique among all UNIX systems in existence. This normally resembles the Internet address for the local machine, as returned by <code><a href="/docs/linux/man/3-gethostbyname/">gethostbyname</a></code>(3), and thus usually never needs to be set. </p>
-<p> The <code>sethostid</code>() call is restricted to the superuser.</p>
-<h2>Return Value</h2>
-<p><code>gethostid</code>() returns the 32-bit identifier for the current host as set by <code>sethostid</code>(). </p>
-<p> On success, <code>sethostid</code>() returns 0; on error, -1 is returned, and <i>errno</i> is set to indicate the error.</p>
-<h2>Errors</h2>
-<p><code>sethostid</code>() can fail with the following errors:</p>
-<dl>
-<dt><code>EACCES</code></dt>
-<dd>The caller did not have permission to write to the file used to store the host ID.</dd>
-<dt><code>EPERM</code></dt>
-<dd>The calling process&#8217;s effective user or group ID is not the same as its corresponding real ID.</dd></dl>
-<h2>Attributes</h2>
-<p>For an explanation of the terms used in this section, see <code><a href="/docs/linux/man/7-attributes/">attributes</a></code>(7). </p>
-<table BORDER>
-<tr VALIGN=top>
-<td><code>Interface</code></td>
-<td><code>Attribute</code></td>
-<td><code>Value</code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td> <code>gethostid</code>() </td>
-<td>Thread safety</td>
-<td>MT-Safe hostid env locale
-</td>
-</tr>
-<tr VALIGN=top>
-<td> <code>sethostid</code>() </td>
-<td>Thread safety</td>
-<td>MT-Unsafe const:hostid
-</td>
-</tr>
-</table>
-<h2>Conforming To</h2>
-<p>4.2BSD; these functions were dropped in 4.4BSD. SVr4 includes <code>gethostid</code>() but not <code>sethostid</code>(). </p>
-<p> POSIX.1-2001 and POSIX.1-2008 specify <code>gethostid</code>() but not <code>sethostid</code>().</p>
-<h2>Notes</h2>
-<p>In the glibc implementation, the <i>hostid</i> is stored in the file <i>/etc/hostid</i>. (In glibc versions before 2.2, the file <i>/var/adm/hostid</i> was used.) </p>
-<p> In the glibc implementation, if <code>gethostid</code>() cannot open the file containing the host ID, then it obtains the hostname using <code><a href="/docs/linux/man/2-gethostname/">gethostname</a></code>(2), passes that hostname to <code><a href="/docs/linux/man/3-gethostbyname_r/">gethostbyname_r</a></code>(3) in order to obtain the host&#8217;s IPv4 address, and returns a value obtained by bit-twiddling the IPv4 address. (This value may not be unique.)</p>
-<h2>Bugs</h2>
-<p>It is impossible to ensure that the identifier is globally unique.</p>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/1-hostid/">hostid</a></code>(1), <code><a href="/docs/linux/man/3-gethostbyname/">gethostbyname</a></code>(3)</p>
-<h2>Colophon</h2>
-<p>This page is part of release 5.10 of the Linux <i>man-pages</i> project. A description of the project, information about reporting bugs, and the latest version of this page, can be found at <a rel="nofollow" href="https://www.kernel.org/doc/man-pages/.">https://www.kernel.org/doc/man-pages/.</a> </p>
+int sethostid(long hostid);</code></pre><p>Feature Test Macro Requirements for glibc (see <a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a>(7)):</p><p>gethostid():</p><pre><code>    Since glibc 2.20:
+        _DEFAULT_SOURCE || _XOPEN_SOURCE &gt;= 500
+    Up to and including glibc 2.19:
+        _BSD_SOURCE || _XOPEN_SOURCE &gt;= 500</code></pre><p>sethostid():</p><pre><code>    Since glibc 2.21:
+        _DEFAULT_SOURCE
+    In glibc 2.19 and 2.20:
+        _DEFAULT_SOURCE || (_XOPEN_SOURCE &amp;&amp; _XOPEN_SOURCE &lt; 500)
+    Up to and including glibc 2.19:
+        _BSD_SOURCE || (_XOPEN_SOURCE &amp;&amp; _XOPEN_SOURCE &lt; 500)</code></pre><h2>DESCRIPTION</h2>
+<p><b>gethostid</b>() and <b>sethostid</b>() respectively get or set a unique 32-bit identifier for the current machine. The 32-bit identifier was intended to be unique among all UNIX systems in existence. This normally resembles the Internet address for the local machine, as returned by <b><a href="/docs/linux/man/3-gethostbyname/">gethostbyname</a></b>(3), and thus usually never needs to be set.</p>
+<p>The <b>sethostid</b>() call is restricted to the superuser.</p> <h2>RETURN VALUE</h2>
+<p><b>gethostid</b>() returns the 32-bit identifier for the current host as set by <b>sethostid</b>().</p>
+<p>On success, <b>sethostid</b>() returns 0; on error, -1 is returned, and <i>errno</i> is set to indicate the error.</p> <h2>ERRORS</h2>
+<p><b>sethostid</b>() can fail with the following errors:</p>
+<dl> 
+<dt><b>EACCES</b></dt> 
+<dd>The caller did not have permission to write to the file used to store the host ID.</dd> 
+<dt><b>EPERM</b></dt> 
+<dd>The calling process's effective user or group ID is not the same as its corresponding real ID.</dd>
+</dl> <h2>ATTRIBUTES</h2>
+<p>For an explanation of the terms used in this section, see <b><a href="/docs/linux/man/7-attributes/">attributes</a></b>(7).</p>
+<table border="1" style="border-style: solid;"> <tr> <td><b>Interface</b></td> <td><b>Attribute</b></td> <td><b>Value</b></td> </tr> <tr> <td>gethostid ()</td> <td>Thread safety</td> <td>MT-Safe hostid env locale</td> </tr> <tr> <td>sethostid ()</td> <td>Thread safety</td> <td>MT-Unsafe const:hostid</td> </tr>
+</table> <h2>VERSIONS</h2>
+<p>In the glibc implementation, the <i>hostid</i> is stored in the file <i>/etc/hostid</i>. (Before glibc 2.2, the file <i>/var/adm/hostid</i> was used.)</p>
+<p>In the glibc implementation, if <b>gethostid</b>() cannot open the file containing the host ID, then it obtains the hostname using <b><a href="/docs/linux/man/2-gethostname/">gethostname</a></b>(2), passes that hostname to <b><a href="/docs/linux/man/3-gethostbyname_r/">gethostbyname_r</a></b>(3) in order to obtain the host's IPv4 address, and returns a value obtained by bit-twiddling the IPv4 address. (This value may not be unique.)</p> <h2>STANDARDS</h2>
+<dl> 
+<dt><b>gethostid</b>()</dt> 
+<dd>POSIX.1-2008.</dd> 
+<dt><b>sethostid</b>()</dt> 
+<dd>None.</dd>
+</dl> <h2>HISTORY</h2>
+<p>4.2BSD; dropped in 4.4BSD. SVr4 and POSIX.1-2001 include <b>gethostid</b>() but not <b>sethostid</b>().</p> <h2>BUGS</h2>
+<p>It is impossible to ensure that the identifier is globally unique.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-hostid/">hostid</a></b>(1), <b><a href="/docs/linux/man/3-gethostbyname/">gethostbyname</a></b>(3)</p>

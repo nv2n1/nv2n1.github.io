@@ -198,10 +198,7 @@ description: "ps – report a snapshot of the current processes."
 <dd>Repeat header lines, one per page of output.</dd> 
 <dt><b>k</b><i> spec</i></dt> 
 <dd>Specify sorting order. Sorting syntax is [<b>+</b>|<b>-</b>]<i>key</i>[,[<b>+</b>|<b>-</b>]<i>key</i>[,...]]. Choose a multi-letter key from the <b>STANDARD FORMAT SPECIFIERS</b> section. The &quot;+&quot; is optional since default direction is increasing numerical or lexicographic order. Identical to <b>--sort</b>.</dd>
-</dl> <dl> 
- 
-<dd>Examples: <br/> <b>ps jaxkuid,-ppid,+pid</b> <br/> <b>ps axk comm o comm,args</b> <br/> <b>ps kstart_time -ef</b></dd>
-</dl> <dl> 
+<dd>Examples: <br/> <b>ps jaxkuid,-ppid,+pid</b> <br/> <b>ps axk comm o comm,args</b> <br/> <b>ps kstart_time -ef</b></dd></dl> <dl> 
 <dt><b>--lines</b><i> n</i></dt> 
 <dd>Set screen height.</dd> 
 <dt><b>n</b></dt> 
@@ -210,11 +207,7 @@ description: "ps – report a snapshot of the current processes."
 <dd>Print no header line at all. <b>--no-heading</b> is an alias for this option.</dd> 
 <dt><b>O</b><i> order</i></dt> 
 <dd>Sorting order (overloaded). The BSD <b>O</b> option can act like <b>-O</b> (user-defined output format with some common fields predefined) or can be used to specify sort order. Heuristics are used to determine the behavior of this option. To ensure that the desired behavior is obtained (sorting or formatting), specify the option in some other way (e.g., with <b>-O</b> or <b>--sort</b>).</dd>
-</dl>
-<dl> 
- 
-<dd>For sorting, obsolete BSD <b>O</b> option syntax is <b>O</b>[<b>+</b>|<b>-</b>]<i>k1</i>[,[<b>+</b>|<b>-</b>]<i>k2</i>[,...]]. It orders the processes listing according to the multilevel sort specified by the sequence of one-letter short keys <i>k1</i>,<i>k2</i>, ... described in the <b>OBSOLETE SORT KEYS</b> section below. The &quot;+&quot; is currently optional, merely re-iterating the default direction on a key, but may help to distinguish an <b>O</b> sort from an <b>O</b> format. The &quot;-&quot; reverses direction only on the key it precedes.</dd>
-</dl>
+<dd>For sorting, obsolete BSD <b>O</b> option syntax is <b>O</b>[<b>+</b>|<b>-</b>]<i>k1</i>[,[<b>+</b>|<b>-</b>]<i>k2</i>[,...]]. It orders the processes listing according to the multilevel sort specified by the sequence of one-letter short keys <i>k1</i>,<i>k2</i>, ... described in the <b>OBSOLETE SORT KEYS</b> section below. The &quot;+&quot; is currently optional, merely re-iterating the default direction on a key, but may help to distinguish an <b>O</b> sort from an <b>O</b> format. The &quot;-&quot; reverses direction only on the key it precedes.</dd></dl>
 <dl> 
 <dt><b>--rows</b><i> n</i></dt> 
 <dd>Set screen height.</dd> 

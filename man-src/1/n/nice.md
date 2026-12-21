@@ -8,29 +8,31 @@ url: "/docs/linux/man/1-nice/"
 description: "nice – run a program with modified scheduling priority"
 ---
 
-<p> nice &#8211; run a program with modified scheduling priority </p>
-<h2>SYNOPSIS</h2>
-<p> <code>nice</code> [<i>OPTION</i>] [<i>COMMAND </i>[<i>ARG</i>]&#8230;]</p>
-<h2>DESCRIPTION</h2>
-<p> Run COMMAND with an adjusted niceness, which affects process scheduling. With no COMMAND, print the current niceness. Niceness values range from <code>-20</code> (most favorable to the process) to 19 (least favorable to the process). </p>
-<p> Mandatory arguments to long options are mandatory for short options too.</p>
-<dl>
-<dt><code>-n</code>, <code>--adjustment</code>=<i>N</i></dt>
-<dd> add integer N to the niceness (default 10)</dd>
-<dt><code>--help</code></dt>
-<dd> display this help and exit</dd>
-<dt><code>--version</code></dt>
-<dd> output version information and exit</dd></dl>
-<p> NOTE: your shell may have its own version of nice, which usually supersedes the version described here. Please refer to your shell&#8217;s documentation for details about the options it supports.</p>
-<h2>AUTHOR</h2>
-<p> Written by David MacKenzie.</p>
-<h2>REPORTING BUGS</h2>
-<p> GNU coreutils online help: &lt;<a rel="nofollow" href="https://www.gnu.org/software/coreutils/">https://www.gnu.org/software/coreutils/</a>&gt;<br/>
- Report any translation bugs to &lt;<a rel="nofollow" href="https://translationproject.org/team/">https://translationproject.org/team/</a>&gt;</p>
-<h2>COPYRIGHT</h2>
-<p> Copyright &#169; 2020 Free Software Foundation, Inc. License GPLv3+: GNU GPL version 3 or later &lt;<a rel="nofollow" href="https://gnu.org/licenses/gpl.html">https://gnu.org/licenses/gpl.html</a>&gt;.<br/>
- This is free software: you are free to change and redistribute it. There is NO WARRANTY, to the extent permitted by law.</p>
-<h2>SEE ALSO</h2>
-<p> <a href="/docs/linux/man/2-nice/">nice</a>(2), <a href="/docs/linux/man/1-renice/">renice</a>(1) </p>
-<p> Full documentation &lt;<a rel="nofollow" href="https://www.gnu.org/software/coreutils/nice">https://www.gnu.org/software/coreutils/nice</a>&gt;<br/>
- or available locally via: info &#8216;(coreutils) nice invocation&#8217; </p>
+<p>nice – run a program with modified scheduling priority</p> <h2>SYNOPSIS</h2>
+<pre><code>nice [OPTION] [COMMAND [ARG]...]</code></pre><h2>DESCRIPTION</h2>
+<p>Run COMMAND with an adjusted niceness, which affects process scheduling. With no COMMAND, print the current niceness. Niceness values range from <b>-20</b> (most favorable to the process) to 19 (least favorable to the process).</p>
+<p>Mandatory arguments to long options are mandatory for short options too.</p>
+<dl> 
+<dt><b>-n, --adjustment=N</b></dt> 
+<dd>add integer N to the niceness (default 10)</dd> 
+<dt><b>--help</b></dt> 
+<dd>display this help and exit</dd> 
+<dt><b>--version</b></dt> 
+<dd>output version information and exit</dd>
+</dl>
+<p>Your shell may have its own version of nice, which usually supersedes the version described here. Please refer to your shell's documentation for details about the options it supports.</p> <h3>Exit status:</h3>
+<dl> 
+<dt>125</dt> 
+<dd>if the nice command itself fails</dd> 
+<dt>126</dt> 
+<dd>if COMMAND is found but cannot be invoked</dd> 
+<dt>127</dt> 
+<dd>if COMMAND cannot be found</dd> 
+<dt>-</dt> 
+<dd>the exit status of COMMAND otherwise</dd>
+</dl> <h2>AUTHOR</h2>
+<p>Written by David MacKenzie.</p> <h2>REPORTING BUGS</h2>
+<p>Report bugs to: bug-coreutils@gnu.org <br/> GNU coreutils home page: &lt;https://www.gnu.org/software/coreutils/&gt; <br/> General help using GNU software: &lt;https://www.gnu.org/gethelp/&gt; <br/> Report any translation bugs to &lt;https://translationproject.org/team/&gt;</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/2-nice/">nice</a></b>(2), <b><a href="/docs/linux/man/1-renice/">renice</a></b>(1)</p>
+<p>Full documentation &lt;https://www.gnu.org/software/coreutils/nice&gt; <br/> or available locally via: info '(coreutils) nice invocation'</p>
+<p>Copyright © 2026 Free Software Foundation, Inc. <br/> License GPLv3+: GNU GPL version 3 or later &lt;https://gnu.org/licenses/gpl.html&gt;. <br/> This is free software: you are free to change and redistribute it. <br/> There is NO WARRANTY, to the extent permitted by law.</p>

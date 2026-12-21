@@ -5,222 +5,231 @@ name: "sed"
 section: "1"
 letter: "s"
 url: "/docs/linux/man/1-sed/"
-description: "sed – stream editor for filtering and transforming text"
+description: "sed – stream editor"
 ---
 
-<p> sed - stream editor for filtering and transforming text </p>
-<h2>SYNOPSIS</h2>
-<p> <code>sed</code> [<i>OPTION</i>]... <i>{script-only-if-no-other-script} </i>[<i>input-file</i>]...  </p>
-<h2>DESCRIPTION</h2>
-<p> <i>Sed</i> is a stream editor. A stream editor is used to perform basic text transformations on an input stream (a file or input from a pipeline). While in some ways similar to an editor which permits scripted edits (such as <i>ed</i>), <i>sed</i> works by making only one pass over the input(s), and is consequently more efficient. But it is <i>sed</i>&#8216;s ability to filter text in a pipeline which particularly distinguishes it from other types of editors. </p>
-<dl>
-<dt><code>-n</code>, <code>--quiet</code>, <code>--silent</code></dt>
-
-<dd> <p> suppress automatic printing of pattern space </p>
- </dd>
-<dt><code>--debug</code></dt>
-
-<dd> <p> annotate program execution </p>
- </dd>
-<dt><code>-e</code> script, <code>--expression</code>=<i>script</i></dt>
-
-<dd> <p> add the script to the commands to be executed </p>
- </dd>
-<dt><code>-f</code> script-file, <code>--file</code>=<i>script-file</i></dt>
-
-<dd> <p> add the contents of script-file to the commands to be executed </p>
- </dd>
-<dt><code>--follow-symlinks</code></dt>
-
-<dd> <p> follow symlinks when processing in place </p>
- </dd>
-<dt><code>-i[SUFFIX]</code>, <code>--in-place</code>[=<i>SUFFIX</i>] </dt>
-
-<dd> <p> edit files in place (makes backup if SUFFIX supplied) </p>
- </dd>
-<dt><code>-l</code> N, <code>--line-length</code>=<i>N</i></dt>
-
-<dd> <p> specify the desired line-wrap length for the `l&#8217; command </p>
- </dd>
-<dt><code>--posix</code></dt>
-
-<dd> <p> disable all GNU extensions. </p>
- </dd>
-<dt><code>-E</code>, <code>-r</code>, <code>--regexp-extended</code></dt>
-
-<dd> <p> use extended regular expressions in the script (for portability use POSIX <code>-E</code>). </p>
- </dd>
-<dt><code>-s</code>, <code>--separate</code></dt>
-
-<dd> <p> consider files as separate rather than as a single, continuous long stream. </p>
- </dd>
-<dt><code>--sandbox</code></dt>
-
-<dd> <p> operate in sandbox mode (disable e/r/w commands). </p>
- </dd>
-<dt><code>-u</code>, <code>--unbuffered</code></dt>
-
-<dd> <p> load minimal amounts of data from the input files and flush the output buffers more often </p>
- </dd>
-<dt><code>-z</code>, <code>--null-data</code></dt>
-
-<dd> <p> separate lines by NUL characters </p>
- </dd>
-<dt><code>--help</code></dt>
-<dd> <p> display this help and exit </p>
- </dd>
-<dt><code>--version</code></dt>
-<dd> <p> output version information and exit </p>
- </dd></dl>
-<p> If no <code>-e</code>, <code>--expression</code>, <code>-f</code>, or <code>--file</code> option is given, then the first non-option argument is taken as the sed script to interpret. All remaining arguments are names of input files; if no input files are specified, then the standard input is read. </p>
-<p> GNU sed home page: &lt;<a rel="nofollow" href="https://www.gnu.org/software/sed/">https://www.gnu.org/software/sed/</a>&gt;. General help using GNU software: &lt;<a rel="nofollow" href="https://www.gnu.org/gethelp/">https://www.gnu.org/gethelp/</a>&gt;. E-mail bug reports to: &lt;bug-sed [at] gnu.org&gt;.  </p>
-<h2>COMMAND SYNOPSIS</h2>
-<p> This is just a brief synopsis of <i>sed</i> commands to serve as a reminder to those who already know <i>sed</i>; other documentation (such as the texinfo document) must be consulted for fuller descriptions.  </p>
-<h3>Zero-address ``commands''</h3>
-<dl>
-<dt>:&nbsp;<i>label</i></dt>
-<dd> <p> Label for <code>b</code> and <code>t</code> commands. </p>
- </dd>
-<dt>#<i>comment</i></dt>
-<dd> <p> The comment extends until the next newline (or the end of a <code>-e</code> script fragment). </p>
- </dd>
-<dt>}</dt>
-<dd> <p> The closing bracket of a { } block. </p>
- </dd></dl>
-<h3>Zero- or One- address commands</h3>
-<dl>
-<dt>=</dt>
-<dd> <p> Print the current line number. </p>
- </dd>
-<dt>a \</dt>
-
-<dt><i>text</i></dt>
-<dd> <p> Append <i>text</i>, which has each embedded newline preceded by a backslash. </p>
- </dd>
-<dt>i \</dt>
-
-<dt><i>text</i></dt>
-<dd> <p> Insert <i>text</i>, which has each embedded newline preceded by a backslash. </p>
- </dd>
-<dt>q [<i>exit-code</i>]</dt>
-<dd> <p> Immediately quit the <i>sed</i> script without processing any more input, except that if auto-print is not disabled the current pattern space will be printed. The exit code argument is a GNU extension. </p>
- </dd>
-<dt>Q [<i>exit-code</i>]</dt>
-<dd> <p> Immediately quit the <i>sed</i> script without processing any more input. This is a GNU extension. </p>
- </dd>
-<dt>r&nbsp;<i>filename</i></dt>
-<dd> <p> Append text read from <i>filename</i>. </p>
- </dd>
-<dt>R&nbsp;<i>filename</i></dt>
-<dd> <p> Append a line read from <i>filename</i>. Each invocation of the command reads a line from the file. This is a GNU extension. </p>
- </dd></dl>
-<h3>Commands which accept address ranges</h3>
-<dl>
-<dt>{</dt>
-<dd> <p> Begin a block of commands (end with a }). </p>
- </dd>
-<dt>b&nbsp;<i>label</i></dt>
-<dd> <p> Branch to <i>label</i>; if <i>label</i> is omitted, branch to end of script. </p>
- </dd>
-<dt>c \</dt>
-
-<dt><i>text</i></dt>
-<dd> <p> Replace the selected lines with <i>text</i>, which has each embedded newline preceded by a backslash. </p>
- </dd>
-<dt>d</dt>
-<dd> <p> Delete pattern space. Start next cycle. </p>
- </dd>
-<dt>D</dt>
-<dd> <p> If pattern space contains no newline, start a normal new cycle as if the d command was issued. Otherwise, delete text in the pattern space up to the first newline, and restart cycle with the resultant pattern space, without reading a new line of input. </p>
- </dd>
-<dt>h H</dt>
-<dd> <p> Copy/append pattern space to hold space. </p>
- </dd>
-<dt>g G</dt>
-<dd> <p> Copy/append hold space to pattern space. </p>
- </dd>
-<dt>l</dt>
-<dd> <p> List out the current line in a ``visually unambiguous&#8217;&#8216; form. </p>
- </dd>
-<dt>l&nbsp;<i>width</i></dt>
-<dd> <p> List out the current line in a ``visually unambiguous&#8217;&#8216; form, breaking it at <i>width</i> characters. This is a GNU extension. </p>
- </dd>
-<dt>n N</dt>
-<dd> <p> Read/append the next line of input into the pattern space. </p>
- </dd>
-<dt>p</dt>
-<dd> <p> Print the current pattern space. </p>
- </dd>
-<dt>P</dt>
-<dd> <p> Print up to the first embedded newline of the current pattern space. </p>
- </dd>
-<dt>s/<i>regexp</i>/<i>replacement</i>/ </dt>
-<dd> <p> Attempt to match <i>regexp</i> against the pattern space. If successful, replace that portion matched with <i>replacement</i>. The <i>replacement</i> may contain the special character <code>&amp;</code> to refer to that portion of the pattern space which matched, and the special escapes \1 through \9 to refer to the corresponding matching sub-expressions in the <i>regexp</i>. </p>
- </dd>
-<dt>t&nbsp;<i>label</i></dt>
-<dd> <p> If a s/// has done a successful substitution since the last input line was read and since the last t or T command, then branch to <i>label</i>; if <i>label</i> is omitted, branch to end of script. </p>
- </dd>
-<dt>T&nbsp;<i>label</i></dt>
-<dd> <p> If no s/// has done a successful substitution since the last input line was read and since the last t or T command, then branch to <i>label</i>; if <i>label</i> is omitted, branch to end of script. This is a GNU extension. </p>
- </dd>
-<dt>w&nbsp;<i>filename</i></dt>
-<dd> <p> Write the current pattern space to <i>filename</i>. </p>
- </dd>
-<dt>W&nbsp;<i>filename</i></dt>
-<dd> <p> Write the first line of the current pattern space to <i>filename</i>. This is a GNU extension. </p>
- </dd>
-<dt>x</dt>
-<dd> <p> Exchange the contents of the hold and pattern spaces. </p>
- </dd>
-<dt>y/<i>source</i>/<i>dest</i>/ </dt>
-<dd> <p> Transliterate the characters in the pattern space which appear in <i>source</i> to the corresponding character in <i>dest</i>. </p>
- </dd></dl>
-<h2>Addresses</h2>
-<p> <i>Sed</i> commands can be given with no addresses, in which case the command will be executed for all input lines; with one address, in which case the command will only be executed for input lines which match that address; or with two addresses, in which case the command will be executed for all input lines which match the inclusive range of lines starting from the first address and continuing to the second address. Three things to note about address ranges: the syntax is <i>addr1</i>,<i>addr2</i> (i.e., the addresses are separated by a comma); the line which <i>addr1</i> matched will always be accepted, even if <i>addr2</i> selects an earlier line; and if <i>addr2</i> is a <i>regexp</i>, it will not be tested against the line that <i>addr1</i> matched. </p>
-<p> After the address (or address-range), and before the command, a <code>!</code> may be inserted, which specifies that the command shall only be executed if the address (or address-range) does <code>not</code> match. </p>
-<p> The following address types are supported: </p>
-<dl>
-<dt><i>number</i></dt>
-<dd> <p> Match only the specified line <i>number</i> (which increments cumulatively across files, unless the <code>-s</code> option is specified on the command line). </p>
- </dd>
-<dt><i>first</i>~<i>step</i></dt>
-<dd> <p> Match every <i>step</i>&#8216;th line starting with line <i>first</i>. For example, ``sed -n 1~2p&#8217;&#8216; will print all the odd-numbered lines in the input stream, and the address 2~5 will match every fifth line, starting with the second. <i>first</i> can be zero; in this case, <i>sed</i> operates as if it were equal to <i>step</i>. (This is an extension.) </p>
- </dd>
-<dt>$</dt>
-<dd> <p> Match the last line. </p>
- </dd>
-<dt>/<i>regexp</i>/ </dt>
-<dd> <p> Match lines matching the regular expression <i>regexp</i>. Matching is performed on the current pattern space, which can be modified with commands such as ``s///&#8216;&#8216;. </p>
- </dd>
-<dt>\c <i>regexp</i><code>c</code></dt>
-<dd> <p> Match lines matching the regular expression <i>regexp</i>. The <code>c</code> may be any character. </p>
- </dd></dl>
-<p> GNU <i>sed</i> also supports some special 2-address forms: </p>
-<dl>
-<dt>0,<i>addr2</i></dt>
-<dd> <p> Start out in &quot;matched first address&quot; state, until <i>addr2</i> is found. This is similar to 1,<i>addr2</i>, except that if <i>addr2</i> matches the very first line of input the 0,<i>addr2</i> form will be at the end of its range, whereas the 1,<i>addr2</i> form will still be at the beginning of its range. This works only when <i>addr2</i> is a regular expression. </p>
- </dd>
-<dt><i>addr1</i>,+<i>N</i></dt>
-<dd> <p> Will match <i>addr1</i> and the <i>N</i> lines following <i>addr1</i>. </p>
- </dd>
-<dt><i>addr1</i>,~<i>N</i></dt>
-<dd> <p> Will match <i>addr1</i> and the lines following <i>addr1</i> until the next line whose input line number is a multiple of <i>N</i>. </p>
- </dd></dl>
-<h2>REGULAR EXPRESSIONS</h2>
-<p> POSIX.2 BREs <i>should</i> be supported, but they aren&#8217;t completely because of performance problems. The <code>\n</code> sequence in a regular expression matches the newline character, and similarly for <code>\a</code>, <code>\t</code>, and other sequences. The <i>-E</i> option switches to using extended regular expressions instead; it has been supported for years by GNU sed, and is now included in POSIX.  </p>
-<h2>BUGS</h2>
-<p> E-mail bug reports to <code>bug-sed [at] gnu.org</code>. Also, please include the output of ``sed --version&#8217;&#8216; in the body of your report if at all possible.  </p>
-<h2>AUTHOR</h2>
-<p> Written by Jay Fenlason, Tom Lord, Ken Pizzini, Paolo Bonzini, Jim Meyering, and Assaf Gordon. </p>
-<p> This sed program was built with SELinux support. SELinux is enabled on this system. </p>
-<p> GNU sed home page: &lt;<a rel="nofollow" href="https://www.gnu.org/software/sed/">https://www.gnu.org/software/sed/</a>&gt;. General help using GNU software: &lt;<a rel="nofollow" href="https://www.gnu.org/gethelp/">https://www.gnu.org/gethelp/</a>&gt;. E-mail bug reports to: &lt;bug-sed [at] gnu.org&gt;.  </p>
-<h2>COPYRIGHT</h2>
-<p> Copyright &#169; 2020 Free Software Foundation, Inc. License GPLv3+: GNU GPL version 3 or later &lt;<a rel="nofollow" href="https://gnu.org/licenses/gpl.html">https://gnu.org/licenses/gpl.html</a>&gt;. <br/>
- This is free software: you are free to change and redistribute it. There is NO WARRANTY, to the extent permitted by law.  </p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-awk/">awk</a></code>(1), <code><a href="/docs/linux/man/1-ed/">ed</a></code>(1), <code><a href="/docs/linux/man/1-grep/">grep</a></code>(1), <code><a href="/docs/linux/man/1-tr/">tr</a></code>(1), <code><a href="/docs/linux/man/1-perlre/">perlre</a></code>(1), sed.info, any of various books on <i>sed</i>, the <i>sed</i> FAQ (<a rel="nofollow" href="http://sed.sf.net/grabbag/tutorials/sedfaq.txt">http://sed.sf.net/grabbag/tutorials/sedfaq.txt</a>), <a rel="nofollow" href="http://sed.sf.net/grabbag/.">http://sed.sf.net/grabbag/.</a> </p>
-<p> The full documentation for <code>sed</code> is maintained as a Texinfo manual. If the <code>info</code> and <code>sed</code> programs are properly installed at your site, the command </p>
-<dl>
-<dd> <p> <code>info sed</code> </p>
- </dd></dl>
-<p> should give you access to the complete manual. </p>
+<h2>PROLOG</h2>
+<p>This manual page is part of the POSIX Programmer's Manual. The Linux implementation of this interface may differ (consult the corresponding Linux manual page for details of Linux behavior), or the interface may not be implemented on Linux.</p> <h2>NAME</h2>
+<p>sed – stream editor</p> <h2>SYNOPSIS</h2>
+<pre><code>sed [-n] script [file...]
+sed [-n] -e script [-e script]... [-f script_file]... [file...]
+sed [-n] [-e script]... -f script_file [-f script_file]... [file...]</code></pre><h2>DESCRIPTION</h2>
+<p>The <i>sed</i> utility is a stream editor that shall read one or more text files, make editing changes according to a script of editing commands, and write the results to standard output. The script shall be obtained from either the <i>script</i> operand string or a combination of the option-arguments from the <b>-e</b> <i>script</i> and <b>-f</b> <i>script_file</i> options.</p> <h2>OPTIONS</h2>
+<p>The <i>sed</i> utility shall conform to the Base Definitions volume of POSIX.1‐2017, <i>Section 12.2</i>, <i>Utility Syntax Guidelines</i>, except that the order of presentation of the <b>-e</b> and <b>-f</b> options is significant.</p>
+<p>The following options shall be supported:</p>
+<dl> 
+<dt><b>-e </b><i>script</i></dt> 
+<dd>Add the editing commands specified by the <i>script</i> option-argument to the end of the script of editing commands.</dd> 
+<dt><b>-f </b><i>script_file</i></dt> 
+<dd>Add the editing commands in the file <i>script_file</i> to the end of the script of editing commands.</dd> 
+<dt><b>-n</b></dt> 
+<dd>Suppress the default output (in which each line, after it is examined for editing, is written to standard output). Only lines explicitly selected for output are written.</dd>
+</dl>
+<p>If any <b>-e</b> or <b>-f</b> options are specified, the script of editing commands shall initially be empty. The commands specified by each <b>-e</b> or <b>-f</b> option shall be added to the script in the order specified. When each addition is made, if the previous addition (if any) was from a <b>-e</b> option, a &lt;newline&gt; shall be inserted before the new addition. The resulting script shall have the same properties as the <i>script</i> operand, described in the OPERANDS section.</p> <h2>OPERANDS</h2>
+<p>The following operands shall be supported:</p>
+<dl> 
+<dt><i>file</i></dt> 
+<dd>A pathname of a file whose contents are read and edited. If multiple <i>file</i> operands are specified, the named files shall be read in the order specified and the concatenation shall be edited. If no <i>file</i> operands are specified, the standard input shall be used.</dd> 
+<dt><i>script</i></dt> 
+<dd>A string to be used as the script of editing commands. The application shall not present a <i>script</i> that violates the restrictions of a text file except that the final character need not be a &lt;newline&gt;.</dd>
+</dl> <h2>STDIN</h2>
+<p>The standard input shall be used if no <i>file</i> operands are specified, and shall be used if a <i>file</i> operand is <b>'-'</b> and the implementation treats the <b>'-'</b> as meaning standard input. Otherwise, the standard input shall not be used. See the INPUT FILES section.</p> <h2>INPUT FILES</h2>
+<p>The input files shall be text files. The <i>script_file</i>s named by the <b>-f</b> option shall consist of editing commands.</p> <h2>ENVIRONMENT VARIABLES</h2>
+<p>The following environment variables shall affect the execution of <i>sed</i>:</p>
+<dl> 
+<dt><i>LANG</i></dt> 
+<dd>Provide a default value for the internationalization variables that are unset or null. (See the Base Definitions volume of POSIX.1‐2017, <i>Section 8.2</i>, <i>Internationalization Variables</i> for the precedence of internationalization variables used to determine the values of locale categories.)</dd> 
+<dt><i>LC_ALL</i></dt> 
+<dd>If set to a non-empty string value, override the values of all the other internationalization variables.</dd> 
+<dt><i>LC_COLLATE</i></dt> 
+<dd>Determine the locale for the behavior of ranges, equivalence classes, and multi-character collating elements within regular expressions.</dd> 
+<dt><i>LC_CTYPE</i></dt> 
+<dd>Determine the locale for the interpretation of sequences of bytes of text data as characters (for example, single-byte as opposed to multi-byte characters in arguments and input files), and the behavior of character classes within regular expressions.</dd> 
+<dt><i>LC_MESSAGES</i></dt> 
+<dd>Determine the locale that should be used to affect the format and contents of diagnostic messages written to standard error.</dd> 
+<dt><i>NLSPATH</i></dt> 
+<dd>Determine the location of message catalogs for the processing of <i>LC_MESSAGES</i>.</dd>
+</dl> <h2>ASYNCHRONOUS EVENTS</h2>
+<p>Default.</p> <h2>STDOUT</h2>
+<p>The input files shall be written to standard output, with the editing commands specified in the script applied. If the <b>-n</b> option is specified, only those input lines selected by the script shall be written to standard output.</p> <h2>STDERR</h2>
+<p>The standard error shall be used only for diagnostic and warning messages.</p> <h2>OUTPUT FILES</h2>
+<p>The output files shall be text files whose formats are dependent on the editing commands given.</p> <h2>EXTENDED DESCRIPTION</h2>
+<p>The <i>script</i> shall consist of editing commands of the following form:</p>
+ <pre><b>[</b><i>address</i><b>[</b>,<i>address</i><b>]]</b><i>function</i></pre> <p>where <i>function</i> represents a single-character command verb from the list in <i>Editing Commands in sed</i>, followed by any applicable arguments.</p>
+<p>The command can be preceded by &lt;blank&gt; characters and/or &lt;semicolon&gt; characters. The function can be preceded by &lt;blank&gt; characters. These optional characters shall have no effect.</p>
+<p>In default operation, <i>sed</i> cyclically shall append a line of input, less its terminating &lt;newline&gt; character, into the pattern space. Reading from input shall be skipped if a &lt;newline&gt; was in the pattern space prior to a <b>D</b> command ending the previous cycle. The <i>sed</i> utility shall then apply in sequence all commands whose addresses select that pattern space, until a command starts the next cycle or quits. If no commands explicitly started a new cycle, then at the end of the script the pattern space shall be copied to standard output (except when <b>-n</b> is specified) and the pattern space shall be deleted. Whenever the pattern space is written to standard output or a named file, <i>sed</i> shall immediately follow it with a &lt;newline&gt;.</p>
+<p>Some of the editing commands use a hold space to save all or part of the pattern space for subsequent retrieval. The pattern and hold spaces shall each be able to hold at least 8192 bytes.</p> <h3>Addresses in sed</h3>
+<p>An address is either a decimal number that counts input lines cumulatively across files, a <b>'$'</b> character that addresses the last line of input, or a context address (which consists of a BRE, as described in <i>Regular Expressions in sed</i>, preceded and followed by a delimiter, usually a &lt;slash&gt;).</p>
+<p>An editing command with no addresses shall select every pattern space.</p>
+<p>An editing command with one address shall select each pattern space that matches the address.</p>
+<p>An editing command with two addresses shall select the inclusive range from the first pattern space that matches the first address through the next pattern space that matches the second. (If the second address is a number less than or equal to the line number first selected, only one line shall be selected.) Starting at the first line following the selected range, <i>sed</i> shall look again for the first address. Thereafter, the process shall be repeated. Omitting either or both of the address components in the following form produces undefined results:</p>
+ <pre><b>[</b><i>address</i><b>[</b>,<i>address</i><b>]]</b></pre> <h3>Regular Expressions in sed</h3>
+<p>The <i>sed</i> utility shall support the BREs described in the Base Definitions volume of POSIX.1‐2017, <i>Section 9.3</i>, <i>Basic Regular Expressions</i>, with the following additions:</p>
+<dl> 
+<dt> *</dt> 
+<dd>In a context address, the construction <b>&quot;\cBREc&quot;</b>, where <i>c</i> is any character other than &lt;backslash&gt; or &lt;newline&gt;, shall be identical to <b>&quot;/BRE/&quot;</b>. If the character designated by <i>c</i> appears following a &lt;backslash&gt;, then it shall be considered to be that literal character, which shall not terminate the BRE. For example, in the context address <b>&quot;\xabc\xdefx&quot;</b>, the second <i>x</i> stands for itself, so that the BRE is <b>&quot;abcxdef&quot;</b>.</dd> 
+<dt> *</dt> 
+<dd>The escape sequence <b>'\n'</b> shall match a &lt;newline&gt; embedded in the pattern space. A literal &lt;newline&gt; shall not be used in the BRE of a context address or in the substitute function.</dd> 
+<dt> *</dt> 
+<dd>If an RE is empty (that is, no pattern is specified) <i>sed</i> shall behave as if the last RE used in the last command applied (either as an address or as part of a substitute command) was specified.</dd>
+</dl> <h3>Editing Commands in sed</h3>
+<p>In the following list of editing commands, the maximum number of permissible addresses for each function is indicated by [<i>0addr</i>], [<i>1addr</i>], or [<i>2addr</i>], representing zero, one, or two addresses.</p>
+<p>The argument <i>text</i> shall consist of one or more lines. Each embedded &lt;newline&gt; in the text shall be preceded by a &lt;backslash&gt;. Other &lt;backslash&gt; characters in text shall be removed, and the following character shall be treated literally.</p>
+<p>The <b>r</b> and <b>w</b> command verbs, and the <i>w</i> flag to the <b>s</b> command, take an <i>rfile</i> (or <i>wfile</i>) parameter, separated from the command verb letter or flag by one or more &lt;blank&gt; characters; implementations may allow zero separation as an extension.</p>
+<p>The argument <i>rfile</i> or the argument <i>wfile</i> shall terminate the editing command. Each <i>wfile</i> shall be created before processing begins. Implementations shall support at least ten <i>wfile</i> arguments in the script; the actual number (greater than or equal to 10) that is supported by the implementation is unspecified. The use of the <i>wfile</i> parameter shall cause that file to be initially created, if it does not exist, or shall replace the contents of an existing file.</p>
+<p>The <b>b</b>, <b>r</b>, <b>s</b>, <b>t</b>, <b>w</b>, <b>y</b>, and <b>:</b> command verbs shall accept additional arguments. The following synopses indicate which arguments shall be separated from the command verbs by a single &lt;space&gt;.</p>
+<p>The <b>a</b> and <b>r</b> commands schedule text for later output. The text specified for the <b>a</b> command, and the contents of the file specified for the <b>r</b> command, shall be written to standard output just before the next attempt to fetch a line of input when executing the <b>N</b> or <b>n</b> commands, or when reaching the end of the script. If written when reaching the end of the script, and the <b>-n</b> option was not specified, the text shall be written after copying the pattern space to standard output. The contents of the file specified for the <b>r</b> command shall be as of the time the output is written, not the time the <b>r</b> command is applied. The text shall be output in the order in which the <b>a</b> and <b>r</b> commands were applied to the input.</p>
+<p>Editing commands other than <b>{...}</b>, <b>a</b>, <b>b</b>, <b>c</b>, <b>i</b>, <b>r</b>, <b>t</b>, <b>w</b>, <b>:</b>, and <b>#</b> can be followed by a &lt;semicolon&gt;, optional &lt;blank&gt; characters, and another editing command. However, when an <b>s</b> editing command is used with the <i>w</i> flag, following it with another command in this manner produces undefined results.</p>
+<p>A function can be preceded by a <b>'!'</b> character, in which case the function shall be applied if the addresses do not select the pattern space. Zero or more &lt;blank&gt; characters shall be accepted before the <b>'!'</b> character. It is unspecified whether &lt;blank&gt; characters can follow the <b>'!'</b> character, and conforming applications shall not follow the <b>'!'</b> character with &lt;blank&gt; characters.</p>
+<p>If a <i>label</i> argument (to a <b>b</b>, <b>t</b>, or <b>:</b> command) contains characters outside of the portable filename character set, or if a <i>label</i> is longer than 8 bytes, the behavior is unspecified. The implementation shall support <i>label</i> arguments recognized as unique up to at least 8 bytes; the actual length (greater than or equal to 8) supported by the implementation is unspecified. It is unspecified whether exceeding the maximum supported label length causes an error or a silent truncation.</p>
+<dl> 
+<dt><b>[</b><i>2addr</i><b>] {</b><i>editing command</i></dt> 
+ 
+<dt><i>editing command</i></dt> 
+ 
+<dt>...</dt> 
+ 
+<dt><b>}</b></dt> 
+<dd>Execute a list of <i>sed</i> editing commands only when the pattern space is selected. The list of <i>sed</i> editing commands shall be surrounded by braces. The braces can be preceded or followed by &lt;blank&gt; characters. The &lt;right-brace&gt; shall be preceded by a &lt;newline&gt; or &lt;semicolon&gt; (before any optional &lt;blank&gt; characters preceding the &lt;right-brace&gt;).</dd>
+</dl> <p>Each command in the list of commands shall be terminated by a &lt;newline&gt; character, or by a &lt;semicolon&gt; character if permitted when the command is used outside the braces. The editing commands can be preceded by &lt;blank&gt; characters, but shall not be followed by &lt;blank&gt; characters.</p> <dl> 
+<dt><b>[</b><i>1addr</i><b>]a\</b></dt> 
+ 
+<dt><i>text</i></dt> 
+<dd>Write text to standard output as described previously.</dd> 
+<dt><b>[</b><i>2addr</i><b>]b [</b><i>label</i><b>]</b></dt> 
+<dd>Branch to the <b>:</b> command verb bearing the <i>label</i> argument. If <i>label</i> is not specified, branch to the end of the script.</dd> 
+<dt><b>[</b><i>2addr</i><b>]c\</b></dt> 
+ 
+<dt><i>text</i></dt> 
+<dd>Delete the pattern space. With a 0 or 1 address or at the end of a 2-address range, place <i>text</i> on the output and start the next cycle.</dd> 
+<dt><b>[</b><i>2addr</i><b>]d</b></dt> 
+<dd>Delete the pattern space and start the next cycle.</dd> 
+<dt><b>[</b><i>2addr</i><b>]D</b></dt> 
+<dd>If the pattern space contains no &lt;newline&gt;, delete the pattern space and start a normal new cycle as if the <b>d</b> command was issued. Otherwise, delete the initial segment of the pattern space through the first &lt;newline&gt;, and start the next cycle with the resultant pattern space and without reading any new input.</dd> 
+<dt><b>[</b><i>2addr</i><b>]g</b></dt> 
+<dd>Replace the contents of the pattern space by the contents of the hold space.</dd> 
+<dt><b>[</b><i>2addr</i><b>]G</b></dt> 
+<dd>Append to the pattern space a &lt;newline&gt; followed by the contents of the hold space.</dd> 
+<dt><b>[</b><i>2addr</i><b>]h</b></dt> 
+<dd>Replace the contents of the hold space with the contents of the pattern space.</dd> 
+<dt><b>[</b><i>2addr</i><b>]H</b></dt> 
+<dd>Append to the hold space a &lt;newline&gt; followed by the contents of the pattern space.</dd> 
+<dt><b>[</b><i>1addr</i><b>]i\</b></dt> 
+ 
+<dt><i>text</i></dt> 
+<dd>Write <i>text</i> to standard output.</dd> 
+<dt><b>[</b><i>2addr</i><b>]l</b></dt> 
+<dd>(The letter ell.) Write the pattern space to standard output in a visually unambiguous form. The characters listed in the Base Definitions volume of POSIX.1‐2017, <i>Table 5-1</i>, <i>Escape Sequences and Associated Actions</i> (<b>'\\'</b>, <b>'\a'</b>, <b>'\b'</b>, <b>'\f'</b>, <b>'\r'</b>, <b>'\t'</b>, <b>'\v'</b>) shall be written as the corresponding escape sequence; the <b>'\n'</b> in that table is not applicable. Non-printable characters not in that table shall be written as one three-digit octal number (with a preceding &lt;backslash&gt;) for each byte in the character (most significant byte first).</dd>
+</dl> <p>Long lines shall be folded, with the point of folding indicated by writing a &lt;backslash&gt; followed by a &lt;newline&gt;; the length at which folding occurs is unspecified, but should be appropriate for the output device. The end of each line shall be marked with a <b>'$'</b>.</p> <dl> 
+<dt><b>[</b><i>2addr</i><b>]n</b></dt> 
+<dd>Write the pattern space to standard output if the default output has not been suppressed, and replace the pattern space with the next line of input, less its terminating &lt;newline&gt;.</dd>
+</dl> <p>If no next line of input is available, the <b>n</b> command verb shall branch to the end of the script and quit without starting a new cycle.</p> <dl> 
+<dt><b>[</b><i>2addr</i><b>]N</b></dt> 
+<dd>Append the next line of input, less its terminating &lt;newline&gt;, to the pattern space, using an embedded &lt;newline&gt; to separate the appended material from the original material. Note that the current line number changes.</dd>
+</dl> <p>If no next line of input is available, the <b>N</b> command verb shall branch to the end of the script and quit without starting a new cycle or copying the pattern space to standard output.</p> <dl> 
+<dt><b>[</b><i>2addr</i><b>]p</b></dt> 
+<dd>Write the pattern space to standard output.</dd> 
+<dt><b>[</b><i>2addr</i><b>]P</b></dt> 
+<dd>Write the pattern space, up to the first &lt;newline&gt;, to standard output.</dd> 
+<dt><b>[</b><i>1addr</i><b>]q</b></dt> 
+<dd>Branch to the end of the script and quit without starting a new cycle.</dd> 
+<dt><b>[</b><i>1addr</i><b>]r </b><i>rfile</i></dt> 
+<dd>Copy the contents of <i>rfile</i> to standard output as described previously. If <i>rfile</i> does not exist or cannot be read, it shall be treated as if it were an empty file, causing no error condition.</dd> 
+<dt><b>[</b><i>2addr</i><b>]s/</b><i>BRE</i><b>/</b><i>replacement</i><b>/</b><i>flags</i></dt> 
+<dd>Substitute the replacement string for instances of the BRE in the pattern space. Any character other than &lt;backslash&gt; or &lt;newline&gt; can be used instead of a &lt;slash&gt; to delimit the BRE and the replacement. Within the BRE and the replacement, the BRE delimiter itself can be used as a literal character if it is preceded by a &lt;backslash&gt;.</dd>
+</dl> <p>The replacement string shall be scanned from beginning to end. An &lt;ampersand&gt; (<b>'&amp;'</b>) appearing in the replacement shall be replaced by the string matching the BRE. The special meaning of <b>'&amp;'</b> in this context can be suppressed by preceding it by a &lt;backslash&gt;. The characters &quot;\<i>n&quot;</i>, where <i>n</i> is a digit, shall be replaced by the text matched by the corresponding back-reference expression. If the corresponding back-reference expression does not match, then the characters &quot;\<i>n&quot;</i> shall be replaced by the empty string. The special meaning of &quot;\<i>n&quot;</i> where <i>n</i> is a digit in this context, can be suppressed by preceding it by a &lt;backslash&gt;. For each other &lt;backslash&gt; encountered, the following character shall lose its special meaning (if any).</p>
+<p>A line can be split by substituting a &lt;newline&gt; into it. The application shall escape the &lt;newline&gt; in the replacement by preceding it by a &lt;backslash&gt;.</p>
+<p>The meaning of an unescaped &lt;backslash&gt; immediately followed by any character other than <b>'&amp;'</b>, &lt;backslash&gt;, a digit, &lt;newline&gt;, or the delimiter character used for this command, is unspecified.</p>
+<p>A substitution shall be considered to have been performed even if the replacement string is identical to the string that it replaces. Any &lt;backslash&gt; used to alter the default meaning of a subsequent character shall be discarded from the BRE or the replacement before evaluating the BRE or using the replacement.</p>
+<p>The value of <i>flags</i> shall be zero or more of:</p>
+<dl> 
+<dt><i>n</i></dt> 
+<dd>Substitute for the <i>n</i>th occurrence only of the BRE found within the pattern space.</dd> 
+<dt><b>g</b></dt> 
+<dd>Globally substitute for all non-overlapping instances of the BRE rather than just the first one. If both <b>g</b> and <i>n</i> are specified, the results are unspecified.</dd> 
+<dt><b>p</b></dt> 
+<dd>Write the pattern space to standard output if a replacement was made.</dd> 
+<dt><b>w </b><i>wfile</i></dt> 
+<dd>Write. Append the pattern space to <i>wfile</i> if a replacement was made. A conforming application shall precede the <i>wfile</i> argument with one or more &lt;blank&gt; characters. If the <b>w</b> flag is not the last flag value given in a concatenation of multiple flag values, the results are undefined.</dd>
+</dl> <dl> 
+<dt><b>[</b><i>2addr</i><b>]t [</b><i>label</i><b>]</b></dt> 
+<dd>Test. Branch to the <b>:</b> command verb bearing the <i>label</i> if any substitutions have been made since the most recent reading of an input line or execution of a <b>t</b>. If <i>label</i> is not specified, branch to the end of the script.</dd> 
+<dt><b>[</b><i>2addr</i><b>]w </b><i>wfile</i></dt> 
+<dd>Append (write) the pattern space to <i>wfile</i>.</dd> 
+<dt><b>[</b><i>2addr</i><b>]x</b></dt> 
+<dd>Exchange the contents of the pattern and hold spaces.</dd> 
+<dt><b>[</b><i>2addr</i><b>]y/</b><i>string1</i><b>/</b><i>string2</i><b>/</b></dt> 
+<dd>Replace all occurrences of characters in <i>string1</i> with the corresponding characters in <i>string2</i>. If a &lt;backslash&gt; followed by an <b>'n'</b> appear in <i>string1</i> or <i>string2</i>, the two characters shall be handled as a single &lt;newline&gt;. If the number of characters in <i>string1</i> and <i>string2</i> are not equal, or if any of the characters in <i>string1</i> appear more than once, the results are undefined. Any character other than &lt;backslash&gt; or &lt;newline&gt; can be used instead of &lt;slash&gt; to delimit the strings. If the delimiter is not <b>'n'</b>, within <i>string1</i> and <i>string2</i>, the delimiter itself can be used as a literal character if it is preceded by a &lt;backslash&gt;. If a &lt;backslash&gt; character is immediately followed by a &lt;backslash&gt; character in <i>string1</i> or <i>string2</i>, the two &lt;backslash&gt; characters shall be counted as a single literal &lt;backslash&gt; character. The meaning of a &lt;backslash&gt; followed by any character that is not <b>'n'</b>, a &lt;backslash&gt;, or the delimiter character is undefined.</dd> 
+<dt><b>[</b><i>0addr</i><b>]:</b><i>label</i></dt> 
+<dd>Do nothing. This command bears a <i>label</i> to which the <b>b</b> and <b>t</b> commands branch.</dd> 
+<dt><b>[</b><i>1addr</i><b>]=</b></dt> 
+<dd>Write the following to standard output:</dd>
+</dl>  <pre>&quot;%d\n&quot;, &lt;<i>current line number</i>&gt;</pre> <dl> 
+<dt><b>[</b><i>0addr</i><b>]</b></dt> 
+<dd>Ignore this empty command.</dd> 
+<dt><b>[</b><i>0addr</i><b>]#</b></dt> 
+<dd>Ignore the <b>'#'</b> and the remainder of the line (treat them as a comment), with the single exception that if the first two characters in the script are <b>&quot;#n&quot;</b>, the default output shall be suppressed; this shall be the equivalent of specifying <b>-n</b> on the command line.</dd>
+</dl> <h2>EXIT STATUS</h2>
+<p>The following exit values shall be returned:</p>
+<dl> 
+<dt> 0</dt> 
+<dd>Successful completion.</dd> 
+<dt>&gt;0</dt> 
+<dd>An error occurred.</dd>
+</dl> <h2>CONSEQUENCES OF ERRORS</h2>
+<p>Default.</p>
+<p><i>The following sections are informative.</i></p> <h2>APPLICATION USAGE</h2>
+<p>Regular expressions match entire strings, not just individual lines, but a &lt;newline&gt; is matched by <b>'\n'</b> in a <i>sed</i> RE; a &lt;newline&gt; is not allowed by the general definition of regular expression in POSIX.1‐2008. Also note that <b>'\n'</b> cannot be used to match a &lt;newline&gt; at the end of an arbitrary input line; &lt;newline&gt; characters appear in the pattern space as a result of the <b>N</b> editing command.</p>
+<p>When using <i>sed</i> to process pathnames, it is recommended that LC_ALL, or at least LC_CTYPE and LC_COLLATE, are set to POSIX or C in the environment, since pathnames can contain byte sequences that do not form valid characters in some locales, in which case the utility's behavior would be undefined. In the POSIX locale each byte is a valid single-byte character, and therefore this problem is avoided.</p> <h2>EXAMPLES</h2>
+<p>This <i>sed</i> script simulates the BSD <i>cat</i> <b>-s</b> command, squeezing excess empty lines from standard input.</p>
+ <pre>sed -n '
+# Write non-empty lines.
+/./ {
+    p
+    d
+    }
+# Write a single empty line, then look for more empty lines.
+/^$/    p
+# Get next line, discard the held &lt;newline&gt; (empty line),
+# and look for more empty lines.
+:Empty
+/^$/    {
+    N
+    s/.//
+    b Empty
+    }
+# Write the non-empty line before going back to search
+# for the first in a set of empty lines.
+    p
+'</pre> <p>The following <i>sed</i> command is a much simpler method of squeezing empty lines, although it is not quite the same as <i>cat</i> <b>-s</b> since it removes any initial empty lines:</p>
+ <pre>sed -n '/./,/^$/p'</pre> <h2>RATIONALE</h2>
+<p>This volume of POSIX.1‐2017 requires implementations to support at least ten distinct <i>wfile</i>s, matching historical practice on many implementations. Implementations are encouraged to support more, but conforming applications should not exceed this limit.</p>
+<p>The exit status codes specified here are different from those in System V. System V returns 2 for garbled <i>sed</i> commands, but returns zero with its usage message or if the input file could not be opened. The standard developers considered this to be a bug.</p>
+<p>The manner in which the <b>l</b> command writes non-printable characters was changed to avoid the historical backspace-overstrike method, and other requirements to achieve unambiguous output were added. See the RATIONALE for <i><i>ed</i></i> for details of the format chosen, which is the same as that chosen for <i>sed</i>.</p>
+<p>This volume of POSIX.1‐2017 requires implementations to provide pattern and hold spaces of at least 8192 bytes, larger than the 4000 bytes spaces used by some historical implementations, but less than the 20480 bytes limit used in an early proposal. Implementations are encouraged to allocate dynamically larger pattern and hold spaces as needed.</p>
+<p>The requirements for acceptance of &lt;blank&gt; and &lt;space&gt; characters in command lines has been made more explicit than in early proposals to describe clearly the historical practice and to remove confusion about the phrase ``protect initial blanks [<i>sic</i>] and tabs from the stripping that is done on every script line'' that appears in much of the historical documentation of the <i>sed</i> utility description of text. (Not all implementations are known to have stripped &lt;blank&gt; characters from text lines, although they all have allowed leading &lt;blank&gt; characters preceding the address on a command line.)</p>
+<p>The treatment of <b>'#'</b> comments differs from the SVID which only allows a comment as the first line of the script, but matches BSD-derived implementations. The comment character is treated as a command, and it has the same properties in terms of being accepted with leading &lt;blank&gt; characters; the BSD implementation has historically supported this.</p>
+<p>Early proposals required that a <i>script_file</i> have at least one non-comment line. Some historical implementations have behaved in unexpected ways if this were not the case. The standard developers considered that this was incorrect behavior and that application developers should not have to avoid this feature. A correct implementation of this volume of POSIX.1‐2017 shall permit <i>script_file</i>s that consist only of comment lines.</p>
+<p>Early proposals indicated that if <b>-e</b> and <b>-f</b> options were intermixed, all <b>-e</b> options were processed before any <b>-f</b> options. This has been changed to process them in the order presented because it matches historical practice and is more intuitive.</p>
+<p>The treatment of the <b>p</b> flag to the <b>s</b> command differs between System V and BSD-based systems when the default output is suppressed. In the two examples:</p>
+ <pre>echo a | sed    's/a/A/p'
+echo a | sed -n 's/a/A/p'</pre> <p>this volume of POSIX.1‐2017, BSD, System V documentation, and the SVID indicate that the first example should write two lines with <b>A</b>, whereas the second should write one. Some System V systems write the <b>A</b> only once in both examples because the <b>p</b> flag is ignored if the <b>-n</b> option is not specified.</p>
+<p>This is a case of a diametrical difference between systems that could not be reconciled through the compromise of declaring the behavior to be unspecified. The SVID/BSD/System V documentation behavior was adopted for this volume of POSIX.1‐2017 because:</p>
+<dl> 
+<dt> *</dt> 
+<dd>No known documentation for any historic system describes the interaction between the <b>p</b> flag and the <b>-n</b> option.</dd> 
+<dt> *</dt> 
+<dd>The selected behavior is more correct as there is no technical justification for any interaction between the <b>p</b> flag and the <b>-n</b> option. A relationship between <b>-n</b> and the <b>p</b> flag might imply that they are only used together, but this ignores valid scripts that interrupt the cyclical nature of the processing through the use of the <b>D</b>, <b>d</b>, <b>q</b>, or branching commands. Such scripts rely on the <b>p</b> suffix to write the pattern space because they do not make use of the default output at the ``bottom'' of the script.</dd> 
+<dt> *</dt> 
+<dd>Because the <b>-n</b> option makes the <b>p</b> flag unnecessary, any interaction would only be useful if <i>sed</i> scripts were written to run both with and without the <b>-n</b> option. This is believed to be unlikely. It is even more unlikely that programmers have coded the <b>p</b> flag expecting it to be unnecessary. Because the interaction was not documented, the likelihood of a programmer discovering the interaction and depending on it is further decreased.</dd> 
+<dt> *</dt> 
+<dd>Finally, scripts that break under the specified behavior produce too much output instead of too little, which is easier to diagnose and correct.</dd>
+</dl>
+<p>The form of the substitute command that uses the <b>n</b> suffix was limited to the first 512 matches in an early proposal. This limit has been removed because there is no reason an editor processing lines of {LINE_MAX} length should have this restriction. The command <b>s/a/A/2047</b> should be able to substitute the 2047th occurrence of <b>a</b> on a line.</p>
+<p>The <b>b</b>, <b>t</b>, and <b>:</b> commands are documented to ignore leading white space, but no mention is made of trailing white space. Historical implementations of <i>sed</i> assigned different locations to the labels <b>'x'</b> and <b>&quot;x &quot;</b>. This is not useful, and leads to subtle programming errors, but it is historical practice, and changing it could theoretically break working scripts. Implementors are encouraged to provide warning messages about labels that are never referenced by a <b>b</b> or <b>t</b> command, jumps to labels that do not exist, and label arguments that are subject to truncation.</p>
+<p>Earlier versions of this standard allowed for implementations with bytes other than eight bits, but this has been modified in this version.</p> <h2>FUTURE DIRECTIONS</h2>
+<p>None.</p> <h2>SEE ALSO</h2>
+<p><i><i>awk</i></i>, <i><i>ed</i></i>, <i><i>grep</i></i></p>
+<p>The Base Definitions volume of POSIX.1‐2017, <i>Table 5-1</i>, <i>Escape Sequences and Associated Actions</i>, <i>Chapter 8</i>, <i>Environment Variables</i>, <i>Section 9.3</i>, <i>Basic Regular Expressions</i>, <i>Section 12.2</i>, <i>Utility Syntax Guidelines</i></p> <h2>COPYRIGHT</h2>
+<p>Portions of this text are reprinted and reproduced in electronic form from IEEE Std 1003.1-2017, Standard for Information Technology -- Portable Operating System Interface (POSIX), The Open Group Base Specifications Issue 7, 2018 Edition, Copyright (C) 2018 by the Institute of Electrical and Electronics Engineers, Inc and The Open Group. In the event of any discrepancy between this version and the original IEEE and The Open Group Standard, the original IEEE and The Open Group Standard is the referee document. The original Standard can be obtained online at http://www.opengroup.org/unix/online.html .</p>
+<p>Any typographical or formatting errors that appear in this page are most likely to have been introduced during the conversion of the source files to man page format. To report such errors, see https://www.kernel.org/doc/man-pages/reporting_bugs.html .</p>

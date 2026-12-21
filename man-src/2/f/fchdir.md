@@ -8,55 +8,51 @@ url: "/docs/linux/man/2-fchdir/"
 description: "chdir, fchdir – change working directory"
 ---
 
-<p> chdir, fchdir &#8211; change working directory </p>
-<h2>SYNOPSIS</h2>
-<p> <code>#include &lt;unistd.h&gt;</code> </p>
-<p> <code>int chdir(const char *</code><i>path</i><code>);</code><br/>
- <code>int fchdir(int </code><i>fd</i><code>);</code> </p>
-<p> Feature Test Macro Requirements for glibc (see <code><a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a></code>(7)): </p>
-<p> <code>fchdir</code>():</p>
-<dl>
-<dd> _XOPEN_SOURCE&nbsp;&gt;=&nbsp;500<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;||&nbsp;/*&nbsp;Since glibc 2.12:&nbsp;*/&nbsp;_POSIX_C_SOURCE&nbsp;&gt;=&nbsp;200809L<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;||&nbsp;/*&nbsp;Glibc up to and including 2.19:&nbsp;*/&nbsp;_BSD_SOURCE</dd></dl>
-<h2>DESCRIPTION</h2>
-<p> <code>chdir</code>() changes the current working directory of the calling process to the directory specified in <i>path</i>. </p>
-<p> <code>fchdir</code>() is identical to <code>chdir</code>(); the only difference is that the directory is given as an open file descriptor.</p>
-<h2>RETURN VALUE</h2>
-<p> On success, zero is returned. On error, -1 is returned, and <i>errno</i> is set appropriately.</p>
-<h2>ERRORS</h2>
-<p> Depending on the filesystem, other errors can be returned. The more general errors for <code>chdir</code>() are listed below:</p>
-<dl>
-<dt><code>EACCES</code></dt>
-<dd> Search permission is denied for one of the components of <i>path</i>. (See also <code><a href="/docs/linux/man/7-path_resolution/">path_resolution</a></code>(7).)</dd>
-<dt><code>EFAULT</code></dt>
-<dd> <i>path</i> points outside your accessible address space.</dd>
-<dt><code>EIO</code></dt>
-<dd> An I/O error occurred.</dd>
-<dt><code>ELOOP</code></dt>
-<dd> Too many symbolic links were encountered in resolving <i>path</i>.</dd>
-<dt><code>ENAMETOOLONG</code></dt>
-<dd> <i>path</i> is too long.</dd>
-<dt><code>ENOENT</code></dt>
-<dd> The directory specified in <i>path</i> does not exist.</dd>
-<dt><code>ENOMEM</code></dt>
-<dd> Insufficient kernel memory was available.</dd>
-<dt><code>ENOTDIR</code></dt>
-<dd> A component of <i>path</i> is not a directory.</dd></dl>
-<p> The general errors for <code>fchdir</code>() are listed below:</p>
-<dl>
-<dt><code>EACCES</code></dt>
-<dd> Search permission was denied on the directory open on <i>fd</i>.</dd>
-<dt><code>EBADF</code></dt>
-<dd> <i>fd</i> is not a valid file descriptor.</dd>
-<dt><code>ENOTDIR</code></dt>
-<dd> <i>fd</i> does not refer to a directory.</dd></dl>
-<h2>CONFORMING TO</h2>
-<p> POSIX.1-2001, POSIX.1-2008, SVr4, 4.4BSD.</p>
-<h2>NOTES</h2>
-<p> The current working directory is the starting point for interpreting relative pathnames (those not starting with &#8216;/&#8217;). </p>
-<p> A child process created via <code><a href="/docs/linux/man/2-fork/">fork</a></code>(2) inherits its parent&#8217;s current working directory. The current working directory is left unchanged by <code><a href="/docs/linux/man/2-execve/">execve</a></code>(2).</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/2-chroot/">chroot</a></code>(2), <code><a href="/docs/linux/man/3-getcwd/">getcwd</a></code>(3), <code><a href="/docs/linux/man/7-path_resolution/">path_resolution</a></code>(7)</p>
-<h2>COLOPHON</h2>
-<p> This page is part of release 5.10 of the Linux <i>man-pages</i> project. A description of the project, information about reporting bugs, and the latest version of this page, can be found at <a rel="nofollow" href="https://www.kernel.org/doc/man-pages/.">https://www.kernel.org/doc/man-pages/.</a> </p>
+<p>chdir, fchdir – change working directory</p> <h2>LIBRARY</h2>
+<p>Standard C library (<i>libc</i>, <i>-lc</i>)</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;unistd.h&gt;
+int chdir(const char *path);
+int fchdir(int fd);</code></pre><p>Feature Test Macro Requirements for glibc (see <a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a>(7)):</p><p>fchdir():</p><pre><code>    _XOPEN_SOURCE &gt;= 500
+        || /* Since glibc 2.12: */ _POSIX_C_SOURCE &gt;= 200809L
+        || /* glibc up to and including 2.19: */ _BSD_SOURCE</code></pre><h2>DESCRIPTION</h2>
+<p><b>chdir</b>() changes the current working directory of the calling process to the directory specified in <i>path</i>.</p>
+<p><b>fchdir</b>() is identical to <b>chdir</b>(); the only difference is that the directory is given as an open file descriptor.</p> <h2>RETURN VALUE</h2>
+<p>On success, zero is returned. On error, -1 is returned, and <i>errno</i> is set to indicate the error.</p> <h2>ERRORS</h2>
+<p>Depending on the filesystem, other errors can be returned. The more general errors for <b>chdir</b>() are listed below:</p>
+<dl> 
+<dt><b>EACCES</b></dt> 
+<dd>Search permission is denied for one of the components of <i>path</i>. (See also <b><a href="/docs/linux/man/7-path_resolution/">path_resolution</a></b>(7).)</dd> 
+<dt><b>EFAULT</b></dt> 
+<dd><i>path</i> points outside your accessible address space.</dd> 
+<dt><b>EIO</b></dt> 
+<dd>An I/O error occurred.</dd> 
+<dt><b>ELOOP</b></dt> 
+<dd>Too many symbolic links were encountered in resolving <i>path</i>.</dd> 
+<dt><b>ENAMETOOLONG</b></dt> 
+<dd><i>path</i> is too long.</dd> 
+<dt><b>ENOENT</b></dt> 
+<dd>The directory specified in <i>path</i> does not exist.</dd> 
+<dt><b>ENOMEM</b></dt> 
+<dd>Insufficient kernel memory was available.</dd> 
+<dt><b>ENOTDIR</b></dt> 
+<dd>A component of <i>path</i> is not a directory.</dd>
+</dl>
+<p>The general errors for <b>fchdir</b>() are listed below:</p>
+<dl> 
+<dt><b>EACCES</b></dt> 
+<dd>Search permission was denied on the directory open on <i>fd</i>.</dd> 
+<dt><b>EBADF</b></dt> 
+<dd><i>fd</i> is not a valid file descriptor.</dd> 
+<dt><b>ENOTDIR</b></dt> 
+<dd><i>fd</i> does not refer to a directory.</dd>
+</dl> <h2>STANDARDS</h2>
+<p>POSIX.1-2024.</p> <h2>HISTORY</h2>
+<dl> 
+<dt><b>chdir</b>()</dt> 
+<dd>SVr4, POSIX.1-1988, 4.4BSD.</dd> 
+<dt><b>fchdir</b>()</dt> 
+<dd>SVr4, 4.4BSD, SUSv1, POSIX.1-2001 XSI, POSIX.1-2008.</dd>
+</dl> <h2>NOTES</h2>
+<p>The current working directory is the starting point for interpreting relative pathnames (those not starting with '/').</p>
+<p>A child process created via <b><a href="/docs/linux/man/2-fork/">fork</a></b>(2) inherits its parent's current working directory. The current working directory is left unchanged by <b><a href="/docs/linux/man/2-execve/">execve</a></b>(2).</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/2-chroot/">chroot</a></b>(2), <b><a href="/docs/linux/man/3-getcwd/">getcwd</a></b>(3), <b><a href="/docs/linux/man/7-path_resolution/">path_resolution</a></b>(7)</p>
