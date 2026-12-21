@@ -168,7 +168,7 @@ class ManifestAndDiscoveryTests(unittest.TestCase):
             stale_out = os.path.join(tmp, "stale.txt")
             args = argparse.Namespace(
                 repo=repo, container="ubuntu-man", local=True,
-                man_root=man_root, stale_out=stale_out, json=True,
+                man_root=man_root, stale_out=stale_out, json=True, manifest=None,
             )
             with mock.patch("builtins.print"):
                 refresh_all.cmd_discover(args)
@@ -321,7 +321,8 @@ class ApplyChunkTests(unittest.TestCase):
             args = argparse.Namespace(
                 repo=repo, container="ubuntu-man", local=True, man_root=tmp,
                 sections=None, batch_file=batch_file, add_new=False,
-                offset=0, limit=None, max_changed=None, chunk_size=1,
+                offset=0, limit=None, max_changed=None, max_lines=None, max_pages=50, additions_file=None, manifest=None,
+                repo_root=repo, chunk_size=1,
                 workers=1, workdir=workdir, state_file=state_file,
                 resume=False, dry_run=False, allow_failures=False, json=True,
             )
@@ -338,3 +339,60 @@ class ApplyChunkTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class MaxLinesBudgetTests(unittest.TestCase):
+    def _make(self, rendered, sec, letter, name, body_lines):
+        os.makedirs(os.path.join(rendered, sec, letter), exist_ok=True)
+        path = os.path.join(rendered, sec, letter, name + ".md")
+        body = "\n".join(f"<p>line {i}</p>" for i in range(body_lines))
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(_make_md(body, name=name, sec=sec))
+        return path
+
+    def test_budget_stops_and_skips_oversized(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = os.path.join(tmp, "repo")
+            rendered = os.path.join(tmp, "rendered")
+            for sec, letter, name, lines in (("1", "a", "small1", 30),
+                                             ("1", "b", "huge", 5000),
+                                             ("1", "c", "small2", 40)):
+                self._make(rendered, sec, letter, name, lines)
+            with open(os.path.join(rendered, "report.jsonl"), "w") as f:
+                for spec, letter, name in (("1:small1", "a", "small1"),
+                                           ("1:huge", "b", "huge"),
+                                           ("1:small2", "c", "small2")):
+                    f.write(json.dumps({"spec": spec, "status": "update",
+                                        "path": os.path.join(
+                                            rendered, "1", letter, name + ".md")}) + "\n")
+            res = refresh_all.apply_chunk_results(rendered, repo, max_lines=100)
+            self.assertEqual(res["lines_used"], 70)  # 30 + 40, huge skipped
+            self.assertEqual(res["oversized"], [{"spec": "1:huge", "lines": 5004}])
+            self.assertEqual(res["completed_specs"], ["1:small1", "1:small2"])
+            self.assertFalse(os.path.isfile(
+                os.path.join(repo, "man-src", "1", "b", "huge.md")))
+            self.assertTrue(os.path.isfile(
+                os.path.join(repo, "man-src", "1", "a", "small1.md")))
+
+
+class SyncManifestAdditionsTests(unittest.TestCase):
+    def test_additions_path_keeps_manifest_append_free(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            mpath = os.path.join(tmp, "manifest.jsonl")
+            with open(mpath, "w", encoding="utf-8") as f:
+                f.write(json.dumps({"id": 1, "section": "1", "name": "alpha",
+                                    "url": "/docs/linux/man/1-alpha/",
+                                    "title": "alpha(1)",
+                                    "description": "old"}) + "\n")
+            add_path = os.path.join(tmp, "bulk-036.additions.jsonl")
+            upd = {("1", "alpha"): "new alpha"}
+            new_entries = [{"section": "2", "name": "f_setfl",
+                            "url": "/docs/linux/man/2-f_setfl/",
+                            "title": "f_setfl(2)", "description": "d"}]
+            upd_n, add_n = refresh_all.sync_manifest(
+                mpath, upd, new_entries, additions_path=add_path)
+            self.assertEqual((upd_n, add_n), (1, 1))
+            manifest_text = open(mpath, encoding="utf-8").read()
+            self.assertNotIn("f_setfl", manifest_text)
+            self.assertIn("new alpha", manifest_text)
+            self.assertIn("f_setfl", open(add_path, encoding="utf-8").read())
