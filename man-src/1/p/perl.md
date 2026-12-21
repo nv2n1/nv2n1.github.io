@@ -8,33 +8,17 @@ url: "/docs/linux/man/1-perl/"
 description: "perl – The Perl 5 language interpreter"
 ---
 
-<p> perl &#8211; The Perl 5 language interpreter </p>
-<h2>SYNOPSIS</h2>
-<p> <code>perl</code><tt>&nbsp;&nbsp;&nbsp;</tt>[&nbsp;<code>-sTtuUWX</code>&nbsp;]<br/>
- <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[&nbsp;<code>-hv</code>&nbsp;]&nbsp;[&nbsp;<code>-V</code>[:<i>configvar</i>]&nbsp;]<br/>
- <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[&nbsp;<code>-cw</code>&nbsp;]&nbsp;[&nbsp;<code>-d</code>[<code>t</code>][:<i>debugger</i>]&nbsp;]&nbsp;[&nbsp;<code>-D</code>[<i>number/list</i>]&nbsp;]<br/>
- <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[&nbsp;<code>-pna</code>&nbsp;]&nbsp;[&nbsp;<code>-F</code><i>pattern</i>&nbsp;]&nbsp;[&nbsp;<code>-l</code>[<i>octal</i>]&nbsp;]&nbsp;[&nbsp;<code>-0</code>[<i>octal/hexadecimal</i>]&nbsp;]<br/>
- <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[&nbsp;<code>-I</code><i>dir</i>&nbsp;]&nbsp;[&nbsp;<code>-m</code>[<code>--</code>]<i>module</i>&nbsp;]&nbsp;[&nbsp;<code>-M</code>[<code>--</code>]<i>&#8216;module&#8230;&#8217;</i>&nbsp;]&nbsp;[&nbsp;<code>-f</code>&nbsp;]<br/>
- <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[&nbsp;<code>-C&nbsp;[</code>number/list<code>]&nbsp;</code>]<br/>
- <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[&nbsp;<code>-S</code>&nbsp;]<br/>
- <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[&nbsp;<code>-x</code>[<i>dir</i>]&nbsp;]<br/>
- <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[&nbsp;<code>-i</code>[<i>extension</i>]&nbsp;]<br/>
- <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[&nbsp;[<code>-e</code>|<code>-E</code>]&nbsp;<i>&#8216;command&#8217;</i>&nbsp;]&nbsp;[&nbsp;<code>&#8212;</code>&nbsp;]&nbsp;[&nbsp;<i>programfile</i>&nbsp;]&nbsp;[&nbsp;<i>argument</i>&nbsp;]&#8230;</p>
-<p> For more information on these options, you can run <tt>&quot;perldoc perlrun&quot;</tt>.</p>
-<h2>GETTING HELP</h2>
-<p> The <i>perldoc</i> program gives you access to all the documentation that comes with Perl. You can get more documentation, tutorials and community support online at &lt;<a rel="nofollow" href="http://www.perl.org/">http://www.perl.org/</a>&gt;. </p>
-<p> If you&#8217;re new to Perl, you should start by running <tt>&quot;perldoc perlintro&quot;</tt>, which is a general intro for beginners and provides some background to help you navigate the rest of Perl&#8217;s extensive documentation. Run <tt>&quot;perldoc perldoc&quot;</tt> to learn more things you can do with <i>perldoc</i>. </p>
-<p> For ease of access, the Perl manual has been split up into several sections.</p>
-<h3>Overview</h3>
-<pre>
-    perl                Perl overview (this section)
+<p>perl – The Perl 5 language interpreter</p> <h2>SYNOPSIS</h2>
+<p>perl [ -sTtuUWX ] [ -hv ] [ -V[:configvar] ] [ -cw ] [ -d[t][:debugger] ] [ -D[number/list] ] [ -pna ] [ -Fpattern ] [ -l[octal] ] [ -0[octal/hexadecimal] ] [ -Idir ] [ -m[-]module ] [ -M[-]'module...' ] [ -f ] [ -C [number/list] ] [ -S ] [ -x[dir] ] [ -i[extension] ] [ [-e|-E] 'command' ] [ -- ] [ programfile ] [ argument ]...</p><p>For more information on these options, you can run "perldoc perlrun".</p><h2>GETTING HELP</h2>
+<p>The <i>perldoc</i> program gives you access to all the documentation that comes with Perl. You can get more documentation, tutorials and community support online at &lt;https://www.perl.org/&gt;.</p>
+<p>If you're new to Perl, you should start by running &quot;perldoc perlintro&quot;, which is a general intro for beginners and provides some background to help you navigate the rest of Perl's extensive documentation. Run &quot;perldoc perldoc&quot; to learn more things you can do with <i>perldoc</i>.</p>
+<p>For ease of access, the Perl manual has been split up into several sections.</p> <h3>Overview</h3>
+<pre>    perl                Perl overview (this section)
     perlintro           Perl introduction for beginners
     perlrun             Perl execution and options
     perltoc             Perl documentation table of contents
-</pre>
-<h3>Tutorials</h3>
-<pre>
-    perlreftut          Perl references short introduction
+</pre> <h3>Tutorials</h3>
+<pre>    perlreftut          Perl references short introduction
     perldsc             Perl data structures intro
     perllol             Perl data structures: arrays of arrays
     perlrequick         Perl regular expressions quick start
@@ -55,20 +39,20 @@ description: "perl – The Perl 5 language interpreter"
       perlfaq7          Perl Language Issues
       perlfaq8          System Interaction
       perlfaq9          Networking
-</pre>
-<h3>Reference Manual</h3>
-<pre>
-    perlsyn             Perl syntax
+</pre> <h3>Reference Manual</h3>
+<pre>    perlsyn             Perl syntax: declarations, statements, comments
     perldata            Perl data structures
-    perlop              Perl operators and precedence
+    perlop              Perl expressions: operators, precedence, string literals
     perlsub             Perl subroutines
     perlfunc            Perl built-in functions
       perlopentut       Perl open() tutorial
       perlpacktut       Perl pack() and unpack() tutorial
     perlpod             Perl plain old documentation
     perlpodspec         Perl plain old documentation format specification
+    perldocstyle        Perl style guide for core docs
     perlpodstyle        Perl POD style guide
     perldiag            Perl diagnostic messages
+    perldeprecation     Perl deprecations
     perllexwarn         Perl warnings and their control
     perldebug           Perl debugging
     perlvar             Perl predefined variables
@@ -81,6 +65,7 @@ description: "perl – The Perl 5 language interpreter"
     perlobj             Perl objects
     perltie             Perl objects hidden behind simple variables
       perldbmfilter     Perl DBM filters
+    perlclass           Perl class syntax
     perlipc             Perl interprocess communication
     perlfork            Perl fork() information
     perlnumber          Perl number semantics
@@ -95,6 +80,7 @@ description: "perl – The Perl 5 language interpreter"
     perlunitut          Perl Unicode tutorial
     perlebcdic          Considerations for running Perl on EBCDIC platforms
     perlsec             Perl security
+    perlsecpolicy       Perl security report handling policy
     perlmod             Perl modules: how they work
     perlmodlib          Perl modules: how to write and use
     perlmodstyle        Perl modules: how to write modules with style
@@ -105,22 +91,21 @@ description: "perl – The Perl 5 language interpreter"
     perlfilter          Perl source filters
     perldtrace          Perl's support for DTrace
     perlglossary        Perl Glossary
-</pre>
-<h3>Internals and C Language Interface</h3>
-<pre><code>
-    perlembed           Perl ways to embed perl in your C or C++ application
+</pre> <h3>Internals and C Language Interface</h3>
+<pre>    perlembed           Perl ways to embed perl in your C or C++ application
     perldebguts         Perl debugging guts and tips
     perlxstut           Perl XS tutorial
     perlxs              Perl XS application programming interface
     perlxstypemap       Perl XS C/Perl type conversion tools
-    perlclib            Internal replacements for standard C library functions
+    perlclib            Interacting with standard C library functions
     perlguts            Perl internal functions for those doing extensions
     perlcall            Perl calling conventions from C
     perlmroapi          Perl method resolution plugin interface
     perlreapi           Perl regular expression plugin interface
     perlreguts          Perl regular expression engine internals
+    perlclassguts       Internals of class syntax
     perlapi             Perl API listing (autogenerated)
-    perlintern Perl internal functions(autogenerated)
+    perlintern          Perl internal functions (autogenerated)
     perliol             C API for Perl's implementation of IO in Layers
     perlapio            Perl internal IO abstraction interface
     perlhack            Perl hackers guide
@@ -129,15 +114,58 @@ description: "perl – The Perl 5 language interpreter"
     perlhacktut         Walk through the creation of a simple C code patch
     perlhacktips        Tips for Perl core C code hacking
     perlpolicy          Perl development policies
+    perlgov             Perl Rules of Governance
     perlgit             Using git with the Perl repository
-</code></pre>
-<h3>Miscellaneous</h3>
-<pre>
-    perlbook            Perl book information
-    perlcommunity       Perl community information
-    perldoc             Look up Perl documentation in Pod format
-    perlhist            Perl history records
+</pre> <h3>History</h3>
+<pre>    perlhist            Perl history records
     perldelta           Perl changes since previous version
+    perl5422delta       Perl changes in version 5.42.2
+    perl5421delta       Perl changes in version 5.42.1
+    perl5420delta       Perl changes in version 5.42.0
+    perl5404delta       Perl changes in version 5.40.4
+    perl5403delta       Perl changes in version 5.40.3
+    perl5402delta       Perl changes in version 5.40.2
+    perl5401delta       Perl changes in version 5.40.1
+    perl5400delta       Perl changes in version 5.40.0
+    perl5385delta       Perl changes in version 5.38.5
+    perl5384delta       Perl changes in version 5.38.4
+    perl5383delta       Perl changes in version 5.38.3
+    perl5382delta       Perl changes in version 5.38.2
+    perl5381delta       Perl changes in version 5.38.1
+    perl5380delta       Perl changes in version 5.38.0
+    perl5363delta       Perl changes in version 5.36.3
+    perl5362delta       Perl changes in version 5.36.2
+    perl5361delta       Perl changes in version 5.36.1
+    perl5360delta       Perl changes in version 5.36.0
+    perl5343delta       Perl changes in version 5.34.3
+    perl5342delta       Perl changes in version 5.34.2
+    perl5341delta       Perl changes in version 5.34.1
+    perl5340delta       Perl changes in version 5.34.0
+    perl5321delta       Perl changes in version 5.32.1
+    perl5320delta       Perl changes in version 5.32.0
+    perl5303delta       Perl changes in version 5.30.3
+    perl5302delta       Perl changes in version 5.30.2
+    perl5301delta       Perl changes in version 5.30.1
+    perl5300delta       Perl changes in version 5.30.0
+    perl5283delta       Perl changes in version 5.28.3
+    perl5282delta       Perl changes in version 5.28.2
+    perl5281delta       Perl changes in version 5.28.1
+    perl5280delta       Perl changes in version 5.28.0
+    perl5263delta       Perl changes in version 5.26.3
+    perl5262delta       Perl changes in version 5.26.2
+    perl5261delta       Perl changes in version 5.26.1
+    perl5260delta       Perl changes in version 5.26.0
+    perl5244delta       Perl changes in version 5.24.4
+    perl5243delta       Perl changes in version 5.24.3
+    perl5242delta       Perl changes in version 5.24.2
+    perl5241delta       Perl changes in version 5.24.1
+    perl5240delta       Perl changes in version 5.24.0
+    perl5224delta       Perl changes in version 5.22.4
+    perl5223delta       Perl changes in version 5.22.3
+    perl5222delta       Perl changes in version 5.22.2
+    perl5221delta       Perl changes in version 5.22.1
+    perl5220delta       Perl changes in version 5.22.0
+    perl5203delta       Perl changes in version 5.20.3
     perl5202delta       Perl changes in version 5.20.2
     perl5201delta       Perl changes in version 5.20.1
     perl5200delta       Perl changes in version 5.20.0
@@ -176,33 +204,31 @@ description: "perl – The Perl 5 language interpreter"
     perl56delta         Perl changes in version 5.6
     perl5005delta       Perl changes in version 5.005
     perl5004delta       Perl changes in version 5.004
+</pre> <h3>Miscellaneous</h3>
+<pre>    perlbook            Perl book information
+    perlcommunity       Perl community information
+    perldoc             Look up Perl documentation in Pod format
     perlexperiment      A listing of experimental features in Perl
     perlartistic        Perl Artistic License
     perlgpl             GNU General Public License
-</pre>
-<h3>Language-Specific</h3>
-<p>    perlcn              Perl for Simplified Chinese (in EUC-CN)<br/>
-    perljp              Perl for Japanese (in EUC-JP)<br/>
-    perlko              Perl for Korean (in EUC-KR)<br/>
-    perltw              Perl for Traditional Chinese (in Big5)</p>
-<h3>Platform-Specific</h3>
-<pre><code>
-    perlaix             Perl notes for AIX
+</pre> <h3>Language-Specific</h3>
+<pre>    perlcn              Perl for Simplified Chinese (in UTF-8)
+    perljp              Perl for Japanese (in EUC-JP)
+    perlko              Perl for Korean (in EUC-KR)
+    perltw              Perl for Traditional Chinese (in Big5)
+</pre> <h3>Platform-Specific</h3>
+<pre>    perlaix             Perl notes for AIX
     perlamiga           Perl notes for AmigaOS
     perlandroid         Perl notes for Android
     perlbs2000          Perl notes for POSIX-BC BS2000
-    perlce              Perl notes for WinCE
     perlcygwin          Perl notes for Cygwin
-    perldos             Perl notes for DOS
     perlfreebsd         Perl notes for FreeBSD
     perlhaiku           Perl notes for Haiku
     perlhpux            Perl notes for HP-UX
     perlhurd            Perl notes for Hurd
     perlirix            Perl notes for Irix
     perllinux           Perl notes for Linux
-    perlmacos           Perl notes for Mac OS (Classic)
     perlmacosx          Perl notes for Mac OS X
-    perlnetware         Perl notes for NetWare
     perlopenbsd         Perl notes for OpenBSD
     perlos2             Perl notes for OS/2
     perlos390           Perl notes for OS/390
@@ -211,62 +237,56 @@ description: "perl – The Perl 5 language interpreter"
     perlqnx             Perl notes for QNX
     perlriscos          Perl notes for RISC OS
     perlsolaris         Perl notes for Solaris
-    perlsymbian         Perl notes for Symbian
     perlsynology        Perl notes for Synology
     perltru64           Perl notes for Tru64
     perlvms             Perl notes for VMS
     perlvos             Perl notes for Stratus VOS
     perlwin32           Perl notes for Windows
-</code></pre>
-<h3>Stubs for Deleted Documents</h3>
-<pre>
-    perlboot            
-    perlbot             
+</pre> <h3>Stubs for Deleted Documents</h3>
+<pre>    perlboot
+    perlbot
     perlrepository
     perltodo
-    perltooc            
+    perltooc
     perltoot
 </pre>
-<p> On a Unix-like system, these documentation files will usually also be available as manpages for use with the <i>man</i> program. </p>
-<p> Some documentation is not available as man pages, so if a cross-reference is not found by man, try it with perldoc. Perldoc can also take you directly to documentation for functions (with the <code>-f</code> switch). See <tt>&quot;perldoc --help&quot;</tt> (or <tt>&quot;perldoc perldoc&quot;</tt> or <tt>&quot;man perldoc&quot;</tt>) for other helpful options perldoc has to offer. </p>
-<p> In general, if something strange has gone wrong with your program and you&#8217;re not sure where you should look for help, try making your code comply with <code>use strict</code> and <code>use warnings</code>. These will often point out exactly where the trouble is.</p>
-<h2>DESCRIPTION</h2>
-<p> Perl officially stands for Practical Extraction and Report Language, except when it doesn&#8217;t. </p>
-<p> Perl was originally a language optimized for scanning arbitrary text files, extracting information from those text files, and printing reports based on that information. It quickly became a good language for many system management tasks. Over the years, Perl has grown into a general-purpose programming language. It&#8217;s widely used for everything from quick &#8220;one-liners&#8221; to full-scale application development. </p>
-<p> The language is intended to be practical (easy to use, efficient, complete) rather than beautiful (tiny, elegant, minimal). It combines (in the author&#8217;s opinion, anyway) some of the best features of <code>sed</code>, <code>awk</code>, and <code>sh</code>, making it familiar and easy to use for Unix users to whip up quick solutions to annoying problems. Its general-purpose programming facilities support procedural, functional, and object-oriented programming paradigms, making Perl a comfortable language for the long haul on major projects, whatever your bent. </p>
-<p> Perl&#8217;s roots in text processing haven&#8217;t been forgotten over the years. It still boasts some of the most powerful regular expressions to be found anywhere, and its support for Unicode text is world-class. It handles all kinds of structured text, too, through an extensive collection of extensions. Those libraries, collected in the CPAN, provide ready-made solutions to an astounding array of problems. When they haven&#8217;t set the standard themselves, they steal from the best &#8212; just like Perl itself.</p>
-<h2>AVAILABILITY</h2>
-<p> Perl is available for most operating systems, including virtually all Unix-like platforms. See &#8220;Supported Platforms&#8221; in perlport for a listing.</p>
-<h2>ENVIRONMENT</h2>
-<p> See perlrun.</p>
-<h2>AUTHOR</h2>
-<p> Larry Wall &lt;larry [at] wall.org&gt;, with the help of oodles of other folks. </p>
-<p> If your Perl success stories and testimonials may be of help to others who wish to advocate the use of Perl in their applications, or if you wish to simply express your gratitude to Larry and the Perl developers, please write to perl-thanks [at] perl.org .</p>
-<h2>FILES</h2>
-<pre>
- &quot;@INC&quot;                 locations of perl libraries
+<p>On Debian systems, you need to install the <b>perl-doc</b> package which contains the majority of the standard Perl documentation and the <i>perldoc</i> program.</p>
+<p>Extensive additional documentation for Perl modules is available, both those distributed with Perl and third-party modules which are packaged or locally installed.</p>
+<p>You should be able to view Perl's documentation with your <b><a href="/docs/linux/man/1-man/">man</a></b>(1) program or <b><a href="/docs/linux/man/1-perldoc/">perldoc</a></b>(1).</p>
+<p>Some documentation is not available as man pages, so if a cross-reference is not found by man, try it with perldoc. Perldoc can also take you directly to documentation for functions (with the <b>-f</b> switch). See &quot;perldoc --help&quot; (or &quot;perldoc perldoc&quot; or &quot;man perldoc&quot;) for other helpful options perldoc has to offer.</p>
+<p>In general, if something strange has gone wrong with your program and you're not sure where you should look for help, try making your code comply with <b>use strict</b> and <b>use warnings</b>. These will often point out exactly where the trouble is.</p> <h2>DESCRIPTION</h2>
+<p>Perl officially stands for Practical Extraction and Report Language, except when it doesn't.</p>
+<p>Perl was originally a language optimized for scanning arbitrary text files, extracting information from those text files, and printing reports based on that information. It quickly became a good language for many system management tasks. Over the years, Perl has grown into a general-purpose programming language. It's widely used for everything from quick &quot;one-liners&quot; to full-scale application development.</p>
+<p>The language is intended to be practical (easy to use, efficient, complete) rather than beautiful (tiny, elegant, minimal). It combines (in the author's opinion, anyway) some of the best features of <b>sed</b>, <b>awk</b>, and <b>sh</b>, making it familiar and easy to use for Unix users to whip up quick solutions to annoying problems. Its general-purpose programming facilities support procedural, functional, and object-oriented programming paradigms, making Perl a comfortable language for the long haul on major projects, whatever your bent.</p>
+<p>Perl's roots in text processing haven't been forgotten over the years. It still boasts some of the most powerful regular expressions to be found anywhere, and its support for Unicode text is world-class. It handles all kinds of structured text, too, through an extensive collection of extensions. Those libraries, collected in the CPAN, provide ready-made solutions to an astounding array of problems. When they haven't set the standard themselves, they steal from the best -- just like Perl itself.</p> <h2>AVAILABILITY</h2>
+<p>Perl is available for most operating systems, including virtually all Unix-like platforms. See &quot;Supported Platforms&quot; in perlport for a listing.</p> <h2>ENVIRONMENT</h2>
+<p>See &quot;ENVIRONMENT&quot; in perlrun.</p> <h2>AUTHOR</h2>
+<p>Larry Wall &lt;larry@wall.org&gt;, with the help of oodles of other folks.</p>
+<p>If your Perl success stories and testimonials may be of help to others who wish to advocate the use of Perl in their applications, or if you wish to simply express your gratitude to Larry and the Perl developers, please write to perl-thanks@perl.org .</p> <h2>FILES</h2>
+<pre> &quot;@INC&quot;                 locations of perl libraries
 </pre>
-<h2>SEE ALSO</h2>
-<pre>
- <a rel="nofollow" href="http://www.perl.org/">http://www.perl.org/</a>       the Perl homepage
- <a rel="nofollow" href="http://www.perl.com/">http://www.perl.com/</a>       Perl articles (O'Reilly)
- <a rel="nofollow" href="http://www.cpan.org/">http://www.cpan.org/</a>       the Comprehensive Perl Archive
- <a rel="nofollow" href="http://www.pm.org/">http://www.pm.org/</a>         the Perl Mongers
-</pre>
-<h2>DIAGNOSTICS</h2>
-<p> Using the <tt>&quot;use strict&quot;</tt> pragma ensures that all variables are properly declared and prevents other misuses of legacy Perl features. </p>
-<p> The <tt>&quot;use warnings&quot;</tt> pragma produces some lovely diagnostics. One can also use the <code>-w</code> flag, but its use is normally discouraged, because it gets applied to all executed Perl code, including that not under your control. </p>
-<p> See perldiag for explanations of all Perl&#8217;s diagnostics. The <tt>&quot;use diagnostics&quot;</tt> pragma automatically turns Perl&#8217;s normally terse warnings and errors into these longer forms. </p>
-<p> Compilation errors will tell you the line number of the error, with an indication of the next token or token type that was to be examined. (In a script passed to Perl via <code>-e</code> switches, each <code>-e</code> is counted as one line.) </p>
-<p> Setuid scripts have additional constraints that can produce error messages such as &#8220;Insecure dependency&#8221;. See perlsec. </p>
-<p> Did we mention that you should definitely consider using the <code>use warnings</code> pragma?</p>
-<h2>BUGS</h2>
-<p> The behavior implied by the <code>use warnings</code> pragma is not mandatory. </p>
-<p> Perl is at the mercy of your machine&#8217;s definitions of various operations such as type casting, <i>atof()</i>, and floating-point output with <i>sprintf()</i>. </p>
-<p> If your stdio requires a seek or eof between reads and writes on a particular stream, so does Perl. (This doesn&#8217;t apply to <i>sysread()</i> and <i>syswrite()</i>.) </p>
-<p> While none of the built-in data types have any arbitrary size limits (apart from memory size), there are still a few arbitrary limits: a given variable name may not be longer than 251 characters. Line numbers displayed by diagnostics are internally stored as short integers, so they are limited to a maximum of 65535 (higher numbers usually being affected by wraparound). </p>
-<p> You may mail your bug reports (be sure to include full configuration information as output by the myconfig program in the perl source tree, or by <tt>&quot;perl -V&quot;</tt>) to perlbug [at] perl.org . If you&#8217;ve succeeded in compiling perl, the perlbug script in the <i>utils/</i> subdirectory can be used to help mail in a bug report. </p>
-<p> Perl actually stands for Pathologically Eclectic Rubbish Lister, but don&#8217;t tell anyone I said that.</p>
-<h2>NOTES</h2>
-<p> The Perl motto is &#8220;There&#8217;s more than one way to do it.&#8221; Divining how many more is left as an exercise to the reader. </p>
-<p> The three principal virtues of a programmer are Laziness, Impatience, and Hubris. See the Camel Book for why. </p>
+<p>&quot;@INC&quot; above is a reference to the built-in variable of the same name; see perlvar for more information.</p> <h2>SEE ALSO</h2>
+<dl> 
+<dt>&lt;https://www.perl.org/&gt;</dt> 
+<dd>the Perl homepage</dd> 
+<dt>&lt;https://www.perl.com/&gt;</dt> 
+<dd>Perl articles</dd> 
+<dt>&lt;https://www.cpan.org/&gt;</dt> 
+<dd>the Comprehensive Perl Archive</dd> 
+<dt>&lt;https://www.pm.org/&gt;</dt> 
+<dd>the Perl Mongers</dd>
+</dl> <h2>DIAGNOSTICS</h2>
+<p>Using the &quot;use strict&quot; pragma ensures that all variables are properly declared and prevents other misuses of legacy Perl features. These are enabled by default within the scope of &quot;use v5.12&quot; (or higher).</p>
+<p>The &quot;use warnings&quot; pragma produces some lovely diagnostics. It is enabled by default when you say &quot;use v5.35&quot; (or higher). One can also use the <b>-w</b> flag, but its use is normally discouraged, because it gets applied to all executed Perl code, including that not under your control.</p>
+<p>See perldiag for explanations of all Perl's diagnostics. The &quot;use diagnostics&quot; pragma automatically turns Perl's normally terse warnings and errors into these longer forms.</p>
+<p>Compilation errors will tell you the line number of the error, with an indication of the next token or token type that was to be examined. (In a script passed to Perl via <b>-e</b> switches, each <b>-e</b> is counted as one line.)</p>
+<p>Setuid scripts have additional constraints that can produce error messages such as &quot;Insecure dependency&quot;. See perlsec.</p>
+<p>Did we mention that you should definitely consider using the <b>use warnings</b> pragma?</p> <h2>BUGS</h2>
+<p>The behavior implied by the <b>use warnings</b> pragma is not mandatory.</p>
+<p>Perl is at the mercy of your machine's definitions of various operations such as type casting, <b>atof()</b>, and floating-point output with <b>sprintf()</b>.</p>
+<p>If your stdio requires a seek or eof between reads and writes on a particular stream, so does Perl. (This doesn't apply to <b>sysread()</b> and <b>syswrite()</b>.)</p>
+<p>While none of the built-in data types have any arbitrary size limits (apart from memory size), there are still a few arbitrary limits: a given variable name may not be longer than 251 characters. Line numbers displayed by diagnostics are internally stored as short integers, so they are limited to a maximum of 65535 (higher numbers usually being affected by wraparound).</p>
+<p>You may submit your bug reports (be sure to include full configuration information as output by the myconfig program in the perl source tree, or by &quot;perl -V&quot;) to &lt;https://github.com/Perl/perl5/issues&gt;.</p>
+<p>Perl actually stands for Pathologically Eclectic Rubbish Lister, but don't tell anyone I said that.</p> <h2>NOTES</h2>
+<p>The Perl motto is &quot;There's more than one way to do it.&quot; Divining how many more is left as an exercise to the reader.</p>
+<p>The three principal virtues of a programmer are Laziness, Impatience, and Hubris. See the Camel Book for why.</p>
