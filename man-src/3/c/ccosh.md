@@ -8,24 +8,17 @@ url: "/docs/linux/man/3-ccosh/"
 description: "ccosh, ccoshf, ccoshl – complex hyperbolic cosine"
 ---
 
-<p> ccosh, ccoshf, ccoshl &#8211; complex hyperbolic cosine </p>
-<h2>SYNOPSIS</h2>
-<p> <code>#include &lt;complex.h&gt;</code> </p>
-<p> <code>double complex ccosh(double complex </code><i>z</i><code>);</code><br/>
- <code>float complex ccoshf(float complex </code><i>z</i><code>);</code><br/>
- <code>long double complex ccoshl(long double complex </code><i>z</i><code>);</code> </p>
-<p> Link with <i>-lm</i>.</p>
-<h2>DESCRIPTION</h2>
-<p> These functions calculate the complex hyperbolic cosine of <i>z</i>. </p>
-<p> The complex hyperbolic cosine function is defined as: </p>
-<pre>
-    ccosh(z) = (exp(z)+exp(-z))/2
-</pre>
-<h2>VERSIONS</h2>
-<p> These functions first appeared in glibc in version 2.1.</p>
-<h2>CONFORMING TO</h2>
-<p> C99, POSIX.1-2001, POSIX.1-2008.</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/3-cabs/">cabs</a></code>(3), <code><a href="/docs/linux/man/3-cacosh/">cacosh</a></code>(3), <code><a href="/docs/linux/man/3-csinh/">csinh</a></code>(3), <code><a href="/docs/linux/man/3-ctanh/">ctanh</a></code>(3), <code><a href="/docs/linux/man/7-complex/">complex</a></code>(7)</p>
-<h2>COLOPHON</h2>
-<p> This page is part of release 5.10 of the Linux <i>man-pages</i> project. A description of the project, information about reporting bugs, and the latest version of this page, can be found at <a rel="nofollow" href="https://www.kernel.org/doc/man-pages/.">https://www.kernel.org/doc/man-pages/.</a> </p>
+<p>ccosh, ccoshf, ccoshl – complex hyperbolic cosine</p> <h2>LIBRARY</h2>
+<p>Math library (<i>libm</i>, <i>-lm</i>)</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;complex.h&gt;
+double complex ccosh(double complex z);
+float complex ccoshf(float complex z);
+long double complex ccoshl(long double complex z);</code></pre><h2>DESCRIPTION</h2>
+<p>These functions calculate the complex hyperbolic cosine of <i>z</i>.</p>
+<p>The complex hyperbolic cosine function is defined as:</p>
+
+<pre>ccosh(z) = (exp(z)+exp(-z))/2
+</pre><h2>STANDARDS</h2>
+<p>C11, POSIX.1-2008.</p> <h2>HISTORY</h2>
+<p>glibc 2.1. C99, POSIX.1-2001.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/3-cabs/">cabs</a></b>(3), <b><a href="/docs/linux/man/3-cacosh/">cacosh</a></b>(3), <b><a href="/docs/linux/man/3-csinh/">csinh</a></b>(3), <b><a href="/docs/linux/man/3-ctanh/">ctanh</a></b>(3), <b><a href="/docs/linux/man/7-complex/">complex</a></b>(7)</p>

@@ -8,58 +8,40 @@ url: "/docs/linux/man/3-cacoshf/"
 description: "cacosh, cacoshf, cacoshl – complex arc hyperbolic cosine"
 ---
 
-<p> cacosh, cacoshf, cacoshl &#8211; complex arc hyperbolic cosine </p>
-<h2>SYNOPSIS</h2>
-<p> <code>#include &lt;complex.h&gt;</code> </p>
-<p> <code>double complex cacosh(double complex </code><i>z</i><code>);</code><br/>
- <code>float complex cacoshf(float complex </code><i>z</i><code>);</code><br/>
- <code>long double complex cacoshl(long double complex </code><i>z</i><code>);</code> </p>
-<p> Link with <i>-lm</i>.</p>
-<h2>DESCRIPTION</h2>
-<p> These functions calculate the complex arc hyperbolic cosine of <i>z</i>. If <i>y&nbsp;=&nbsp;cacosh(z)</i>, then <i>z&nbsp;=&nbsp;ccosh(y)</i>. The imaginary part of <i>y</i> is chosen in the interval [-pi,pi]. The real part of <i>y</i> is chosen nonnegative. </p>
-<p> One has: </p>
-<pre>
-    cacosh(z) = 2 * clog(csqrt((z + 1) / 2) + csqrt((z - 1) / 2))
-</pre>
-<h2>VERSIONS</h2>
-<p> These functions first appeared in glibc in version 2.1.</p>
-<h2>ATTRIBUTES</h2>
-<p> For an explanation of the terms used in this section, see <code><a href="/docs/linux/man/7-attributes/">attributes</a></code>(7). </p>
-<table BORDER>
-<tr VALIGN=top>
-<td><code>Interface</code></td>
-<td><code>Attribute</code></td>
-<td><code>Value</code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td> <code>cacosh</code>(), <code>cacoshf</code>(), <code>cacoshl</code>() </td>
-<td>Thread safety</td>
-<td>MT-Safe
-</td>
-</tr>
-</table>
-<h2>CONFORMING TO</h2>
-<p> C99, POSIX.1-2001, POSIX.1-2008.</p>
-<h2>EXAMPLES</h2>
-<p> /* Link with &quot;-lm&quot; */ </p>
-<p> #include &lt;complex.h&gt; #include &lt;stdlib.h&gt; #include &lt;unistd.h&gt; #include &lt;stdio.h&gt; </p>
-<p> int main(int argc, char *argv[]) {<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;double complex z, c, f; </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(argc&nbsp;!=&nbsp;3)&nbsp;{<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fprintf(stderr,&nbsp;&quot;Usage:&nbsp;%s&nbsp;&lt;real&gt;&nbsp;&lt;imag&gt;
-&quot;, argv[0]);<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_FAILURE);<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;} </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;z&nbsp;=&nbsp;atof(argv[1])&nbsp;+&nbsp;atof(argv[2])&nbsp;*&nbsp;I; </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;c&nbsp;=&nbsp;cacosh(z);<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;cacosh()&nbsp;=&nbsp;%6.3f&nbsp;%6.3f*i
-&quot;, creal(c), cimag(c)); </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;f&nbsp;=&nbsp;2&nbsp;*&nbsp;clog(csqrt((z&nbsp;+&nbsp;1)/2)&nbsp;+&nbsp;csqrt((z &#8211; 1)/2));<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;formula&nbsp;&nbsp;=&nbsp;%6.3f&nbsp;%6.3f*i
-&quot;, creal(f2), cimag(f2)); </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_SUCCESS); }</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/3-acosh/">acosh</a></code>(3), <code><a href="/docs/linux/man/3-cabs/">cabs</a></code>(3), <code><a href="/docs/linux/man/3-ccosh/">ccosh</a></code>(3), <code><a href="/docs/linux/man/3-cimag/">cimag</a></code>(3), <code><a href="/docs/linux/man/7-complex/">complex</a></code>(7)</p>
-<h2>COLOPHON</h2>
-<p> This page is part of release 5.10 of the Linux <i>man-pages</i> project. A description of the project, information about reporting bugs, and the latest version of this page, can be found at <a rel="nofollow" href="https://www.kernel.org/doc/man-pages/.">https://www.kernel.org/doc/man-pages/.</a> </p>
+<p>cacosh, cacoshf, cacoshl – complex arc hyperbolic cosine</p> <h2>LIBRARY</h2>
+<p>Math library (<i>libm</i>, <i>-lm</i>)</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;complex.h&gt;
+double complex cacosh(double complex z);
+float complex cacoshf(float complex z);
+long double complex cacoshl(long double complex z);</code></pre><h2>DESCRIPTION</h2>
+<p>These functions calculate the complex arc hyperbolic cosine of <i>z</i>. If <i>y = cacosh(z)</i>, then <i>z = ccosh(y)</i>. The imaginary part of <i>y</i> is chosen in the interval [-pi,pi]. The real part of <i>y</i> is chosen nonnegative.</p>
+<p>One has:</p>
+
+<pre>    cacosh(z) = 2 * clog(csqrt((z + 1) / 2) + csqrt((z - 1) / 2))</pre> <h2>ATTRIBUTES</h2>
+<p>For an explanation of the terms used in this section, see <b><a href="/docs/linux/man/7-attributes/">attributes</a></b>(7).</p>
+<table border="1" style="border-style: solid;"> <tr> <td><b>Interface</b></td> <td><b>Attribute</b></td> <td><b>Value</b></td> </tr> <tr> <td>cacosh (), cacoshf (), cacoshl ()</td> <td>Thread safety</td> <td>MT-Safe</td> </tr>
+</table> <h2>STANDARDS</h2>
+<p>C11, POSIX.1-2008.</p> <h2>HISTORY</h2>
+<p>C99, POSIX.1-2001. glibc 2.1.</p> <h2>EXAMPLES</h2>
+<pre>/* Link with &quot;-lm&quot; */
+#include &lt;complex.h&gt;
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;unistd.h&gt;
+int
+main(int argc, char *argv[])
+{
+    double complex z, c, f;
+    if (argc != 3) {
+        fprintf(stderr, &quot;Usage: %s &lt;real&gt; &lt;imag&gt;\n&quot;, argv[0]);
+        exit(EXIT_FAILURE);
+    }
+    z = atof(argv[1]) + atof(argv[2]) * I;
+    c = cacosh(z);
+    printf(&quot;cacosh() = %6.3f %6.3f*i\n&quot;, creal(c), cimag(c));
+    f = 2 * clog(csqrt((z + 1)/2) + csqrt((z - 1)/2));
+    printf(&quot;formula  = %6.3f %6.3f*i\n&quot;, creal(f), cimag(f));
+    exit(EXIT_SUCCESS);
+}
+</pre> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/3-acosh/">acosh</a></b>(3), <b><a href="/docs/linux/man/3-cabs/">cabs</a></b>(3), <b><a href="/docs/linux/man/3-ccosh/">ccosh</a></b>(3), <b><a href="/docs/linux/man/3-cimag/">cimag</a></b>(3), <b><a href="/docs/linux/man/7-complex/">complex</a></b>(7)</p>

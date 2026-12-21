@@ -8,160 +8,167 @@ url: "/docs/linux/man/3-dl_iterate_phdr/"
 description: "dl_iterate_phdr – walk through list of shared objects"
 ---
 
-<p> dl_iterate_phdr &#8211; walk through list of shared objects </p>
-<h2>SYNOPSIS</h2>
-<pre><code>
-#define _GNU_SOURCE /* See feature_test_macros(7) */
+<p>dl_iterate_phdr – walk through list of shared objects</p> <h2>LIBRARY</h2>
+<p>Standard C library (<i>libc</i>, <i>-lc</i>)</p> <h2>SYNOPSIS</h2>
+<pre><code>#define _GNU_SOURCE         /* See feature_test_macros(7) */
 #include &lt;link.h&gt;
 int dl_iterate_phdr(
-    int (*callback)(struct dl_phdr_info *info,
-                    size_t size, void *data),
-    void *data);
-</code></pre>
-<h2>DESCRIPTION</h2>
-<p> The <code>dl_iterate_phdr</code>() function allows an application to inquire at run time to find out which shared objects it has loaded, and the order in which they were loaded. </p>
-<p> The <code>dl_iterate_phdr</code>() function walks through the list of an application&#8217;s shared objects and calls the function <i>callback</i> once for each object, until either all shared objects have been processed or <i>callback</i> returns a nonzero value. </p>
-<p> Each call to <i>callback</i> receives three arguments: <i>info</i>, which is a pointer to a structure containing information about the shared object; <i>size</i>, which is the size of the structure pointed to by <i>info</i>; and <i>data</i>, which is a copy of whatever value was passed by the calling program as the second argument (also named <i>data</i>) in the call to <code>dl_iterate_phdr</code>(). </p>
-<p> The <i>info</i> argument is a structure of the following type: </p>
-<p> struct dl_phdr_info {<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;ElfW(Addr)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;dlpi_addr;&nbsp;&nbsp;/*&nbsp;Base address of object&nbsp;*/<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;const char&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*dlpi_name;&nbsp;&nbsp;/*&nbsp;(Null-terminated)&nbsp;name of<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;object&nbsp;*/<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;const ElfW(Phdr)&nbsp;*dlpi_phdr;&nbsp;&nbsp;/*&nbsp;Pointer to array of<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ELF program headers<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for this object&nbsp;*/<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;ElfW(Half)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;dlpi_phnum;&nbsp;/*&nbsp;#&nbsp;of items in&nbsp;<i>dlpi_phdr</i>&nbsp;*/ </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;The following fields were added in glibc 2.4, after the first<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;version of this structure was available.&nbsp;&nbsp;Check the&nbsp;<i>size</i><br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;argument passed to the dl_iterate_phdr callback to determine<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;whether or not each later member is available.&nbsp;&nbsp;*/ </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;unsigned long long dlpi_adds;<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Incremented when a new object may<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;have been added&nbsp;*/<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;unsigned long long dlpi_subs;<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Incremented when an object may<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;have been removed&nbsp;*/<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;size_t dlpi_tls_modid;<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;If there is a PT_TLS segment, its module<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ID as used in TLS relocations, else zero&nbsp;*/<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;void&nbsp;&nbsp;*dlpi_tls_data;<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;The address of the calling thread&#8217;s instance<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;of this module&#8217;s PT_TLS segment, if it has<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;one and it has been allocated in the calling<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;thread, otherwise a null pointer&nbsp;*/ }; </p>
-<p> (The <i>ElfW</i>() macro definition turns its argument into the name of an ELF data type suitable for the hardware architecture. For example, on a 32-bit platform, <i>ElfW(Addr)</i> yields the data type name <i>Elf32_Addr</i>. Further information on these types can be found in the <i>&lt;elf.h&gt;</i> and <i>&lt;link.h&gt;</i> header files.) </p>
-<p> The <i>dlpi_addr</i> field indicates the base address of the shared object (i.e., the difference between the virtual memory address of the shared object and the offset of that object in the file from which it was loaded). The <i>dlpi_name</i> field is a null-terminated string giving the pathname from which the shared object was loaded. </p>
-<p> To understand the meaning of the <i>dlpi_phdr</i> and <i>dlpi_phnum</i> fields, we need to be aware that an ELF shared object consists of a number of segments, each of which has a corresponding program header describing the segment. The <i>dlpi_phdr</i> field is a pointer to an array of the program headers for this shared object. The <i>dlpi_phnum</i> field indicates the size of this array. </p>
-<p> These program headers are structures of the following form: </p>
-<p> typedef struct {<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;Elf32_Word&nbsp;&nbsp;p_type;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Segment type&nbsp;*/<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;Elf32_Off&nbsp;&nbsp;&nbsp;p_offset;&nbsp;&nbsp;/*&nbsp;Segment file offset&nbsp;*/<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;Elf32_Addr&nbsp;&nbsp;p_vaddr;&nbsp;&nbsp;&nbsp;/*&nbsp;Segment virtual address&nbsp;*/<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;Elf32_Addr&nbsp;&nbsp;p_paddr;&nbsp;&nbsp;&nbsp;/*&nbsp;Segment physical address&nbsp;*/<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;Elf32_Word&nbsp;&nbsp;p_filesz;&nbsp;&nbsp;/*&nbsp;Segment size in file&nbsp;*/<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;Elf32_Word&nbsp;&nbsp;p_memsz;&nbsp;&nbsp;&nbsp;/*&nbsp;Segment size in memory&nbsp;*/<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;Elf32_Word&nbsp;&nbsp;p_flags;&nbsp;&nbsp;&nbsp;/*&nbsp;Segment flags&nbsp;*/<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;Elf32_Word&nbsp;&nbsp;p_align;&nbsp;&nbsp;&nbsp;/*&nbsp;Segment alignment&nbsp;*/ } Elf32_Phdr; </p>
-<p> Note that we can calculate the location of a particular program header, <i>x</i>, in virtual memory using the formula: </p>
-<p> addr == info-&gt;dlpi_addr + info-&gt;dlpi_phdr[x].p_vaddr; </p>
-<p> Possible values for <i>p_type</i> include the following (see <i>&lt;elf.h&gt;</i> for further details): </p>
-<p> #define PT_LOAD 1 /* Loadable program segment */ #define PT_DYNAMIC 2 /* Dynamic linking information */ #define PT_INTERP 3 /* Program interpreter */ #define PT_NOTE 4 /* Auxiliary information */ #define PT_SHLIB 5 /* Reserved */ #define PT_PHDR 6 /* Entry for header table itself */ #define PT_TLS 7 /* Thread-local storage segment */ #define PT_GNU_EH_FRAME 0x6474e550 /* GCC .eh_frame_hdr segment */ #define PT_GNU_STACK 0x6474e551 /* Indicates stack executability */ #define PT_GNU_RELRO 0x6474e552 /* Read-only after relocation */</p>
-<h2>RETURN VALUE</h2>
-<p> The <code>dl_iterate_phdr</code>() function returns whatever value was returned by the last call to <i>callback</i>.</p>
-<h2>VERSIONS</h2>
-<p> <code>dl_iterate_phdr</code>() has been supported in glibc since version 2.2.4.</p>
-<h2>ATTRIBUTES</h2>
-<p> For an explanation of the terms used in this section, see <code><a href="/docs/linux/man/7-attributes/">attributes</a></code>(7). </p>
-<table BORDER>
-<tr VALIGN=top>
-<td><code>Interface</code></td>
-<td><code>Attribute</code></td>
-<td><code>Value</code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td> <code>dl_iterate_phdr</code>() </td>
-<td>Thread safety</td>
-<td>MT-Safe
-</td>
-</tr>
-</table>
-<h2>CONFORMING TO</h2>
-<p> The <code>dl_iterate_phdr</code>() function is not specified in any standard. Various other systems provide a version of this function, although details of the returned <i>dl_phdr_info</i> structure differ. On the BSDs and Solaris, the structure includes the fields <i>dlpi_addr</i>, <i>dlpi_name</i>, <i>dlpi_phdr</i>, and <i>dlpi_phnum</i> in addition to other implementation-specific fields.</p>
-<h2>NOTES</h2>
-<p> Future versions of the C library may add further fields to the <i>dl_phdr_info</i> structure; in that event, the <i>size</i> argument provides a mechanism for the callback function to discover whether it is running on a system with added fields. </p>
-<p> The first object visited by <i>callback</i> is the main program. For the main program, the <i>dlpi_name</i> field will be an empty string.</p>
-<h2>EXAMPLES</h2>
-<p> The following program displays a list of pathnames of the shared objects it has loaded. For each shared object, the program lists some information (virtual address, size, flags, and type) for each of the objects ELF segments. </p>
-<p> The following shell session demonstrates the output produced by the program on an x86-64 system. The first shared object for which output is displayed (where the name is an empty string) is the main program. </p>
-<p> $ <code>./a.out</code> Name: &quot;&quot; (9 segments)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0:&nbsp;[&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0x400040;&nbsp;memsz:&nbsp;&nbsp;&nbsp;&nbsp;1f8]&nbsp;flags: 0x5;&nbsp;PT_PHDR<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1:&nbsp;[&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0x400238;&nbsp;memsz:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1c]&nbsp;flags: 0x4;&nbsp;PT_INTERP<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2:&nbsp;[&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0x400000;&nbsp;memsz:&nbsp;&nbsp;&nbsp;&nbsp;ac4]&nbsp;flags: 0x5;&nbsp;PT_LOAD<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3:&nbsp;[&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0x600e10;&nbsp;memsz:&nbsp;&nbsp;&nbsp;&nbsp;240]&nbsp;flags: 0x6;&nbsp;PT_LOAD<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;4:&nbsp;[&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0x600e28;&nbsp;memsz:&nbsp;&nbsp;&nbsp;&nbsp;1d0]&nbsp;flags: 0x6;&nbsp;PT_DYNAMIC<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;5:&nbsp;[&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0x400254;&nbsp;memsz:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;44]&nbsp;flags: 0x4;&nbsp;PT_NOTE<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;6:&nbsp;[&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0x400970;&nbsp;memsz:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3c]&nbsp;flags: 0x4;&nbsp;PT_GNU_EH_FRAME<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7:&nbsp;[&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(nil);&nbsp;memsz:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0]&nbsp;flags: 0x6;&nbsp;PT_GNU_STACK<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;8:&nbsp;[&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0x600e10;&nbsp;memsz:&nbsp;&nbsp;&nbsp;&nbsp;1f0]&nbsp;flags: 0x4;&nbsp;PT_GNU_RELRO Name: &quot;linux-vdso.so.1&quot; (4 segments)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0:&nbsp;[0x7ffc6edd1000;&nbsp;memsz:&nbsp;&nbsp;&nbsp;&nbsp;e89]&nbsp;flags: 0x5;&nbsp;PT_LOAD<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1:&nbsp;[0x7ffc6edd1360;&nbsp;memsz:&nbsp;&nbsp;&nbsp;&nbsp;110]&nbsp;flags: 0x4;&nbsp;PT_DYNAMIC<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2:&nbsp;[0x7ffc6edd17b0;&nbsp;memsz:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3c]&nbsp;flags: 0x4;&nbsp;PT_NOTE<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3:&nbsp;[0x7ffc6edd17ec;&nbsp;memsz:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3c]&nbsp;flags: 0x4;&nbsp;PT_GNU_EH_FRAME Name: &quot;/lib64/libc.so.6&quot; (10 segments)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0:&nbsp;[0x7f55712ce040;&nbsp;memsz:&nbsp;&nbsp;&nbsp;&nbsp;230]&nbsp;flags: 0x5;&nbsp;PT_PHDR<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1:&nbsp;[0x7f557145b980;&nbsp;memsz:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1c]&nbsp;flags: 0x4;&nbsp;PT_INTERP<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2:&nbsp;[0x7f55712ce000;&nbsp;memsz: 1b6a5c]&nbsp;flags: 0x5;&nbsp;PT_LOAD<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3:&nbsp;[0x7f55716857a0;&nbsp;memsz:&nbsp;&nbsp;&nbsp;9240]&nbsp;flags: 0x6;&nbsp;PT_LOAD<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;4:&nbsp;[0x7f5571688b80;&nbsp;memsz:&nbsp;&nbsp;&nbsp;&nbsp;1f0]&nbsp;flags: 0x6;&nbsp;PT_DYNAMIC<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;5:&nbsp;[0x7f55712ce270;&nbsp;memsz:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;44]&nbsp;flags: 0x4;&nbsp;PT_NOTE<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;6:&nbsp;[0x7f55716857a0;&nbsp;memsz:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;78]&nbsp;flags: 0x4;&nbsp;PT_TLS<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7:&nbsp;[0x7f557145b99c;&nbsp;memsz:&nbsp;&nbsp;&nbsp;544c]&nbsp;flags: 0x4;&nbsp;PT_GNU_EH_FRAME<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;8:&nbsp;[0x7f55712ce000;&nbsp;memsz:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0]&nbsp;flags: 0x6;&nbsp;PT_GNU_STACK<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;9:&nbsp;[0x7f55716857a0;&nbsp;memsz:&nbsp;&nbsp;&nbsp;3860]&nbsp;flags: 0x4;&nbsp;PT_GNU_RELRO Name: &quot;/lib64/ld-linux-x86-64.so.2&quot; (7 segments)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0:&nbsp;[0x7f557168f000;&nbsp;memsz:&nbsp;&nbsp;20828]&nbsp;flags: 0x5;&nbsp;PT_LOAD<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1:&nbsp;[0x7f55718afba0;&nbsp;memsz:&nbsp;&nbsp;&nbsp;15a8]&nbsp;flags: 0x6;&nbsp;PT_LOAD<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2:&nbsp;[0x7f55718afe10;&nbsp;memsz:&nbsp;&nbsp;&nbsp;&nbsp;190]&nbsp;flags: 0x6;&nbsp;PT_DYNAMIC<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3:&nbsp;[0x7f557168f1c8;&nbsp;memsz:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;24]&nbsp;flags: 0x4;&nbsp;PT_NOTE<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;4:&nbsp;[0x7f55716acec4;&nbsp;memsz:&nbsp;&nbsp;&nbsp;&nbsp;604]&nbsp;flags: 0x4;&nbsp;PT_GNU_EH_FRAME<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;5:&nbsp;[0x7f557168f000;&nbsp;memsz:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0]&nbsp;flags: 0x6;&nbsp;PT_GNU_STACK<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;6:&nbsp;[0x7f55718afba0;&nbsp;memsz:&nbsp;&nbsp;&nbsp;&nbsp;460]&nbsp;flags: 0x4;&nbsp;PT_GNU_RELRO</p>
-<h3>Program source</h3>
-<p> #define _GNU_SOURCE #include &lt;link.h&gt; #include &lt;stdlib.h&gt; #include &lt;stdio.h&gt; #include &lt;stdint.h&gt; </p>
-<p> static int callback(struct dl_phdr_info *info, size_t size, void *data) {<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;char&nbsp;*type;<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;int p_type; </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;Name:&nbsp;\&quot;%s\&quot;&nbsp;(%d segments)
-&quot;, info-&gt;dlpi_name,<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;info-&gt;dlpi_phnum); </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;for&nbsp;(int j&nbsp;=&nbsp;0;&nbsp;j&nbsp;&lt;&nbsp;info-&gt;dlpi_phnum;&nbsp;j++)&nbsp;{<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;p_type&nbsp;=&nbsp;info-&gt;dlpi_phdr[j].p_type;<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;type&nbsp;=&nbsp;&nbsp;(p_type&nbsp;==&nbsp;PT_LOAD)&nbsp;?&nbsp;&quot;PT_LOAD&quot;&nbsp;:<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(p_type&nbsp;==&nbsp;PT_DYNAMIC)&nbsp;?&nbsp;&quot;PT_DYNAMIC&quot;&nbsp;:<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(p_type&nbsp;==&nbsp;PT_INTERP)&nbsp;?&nbsp;&quot;PT_INTERP&quot;&nbsp;:<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(p_type&nbsp;==&nbsp;PT_NOTE)&nbsp;?&nbsp;&quot;PT_NOTE&quot;&nbsp;:<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(p_type&nbsp;==&nbsp;PT_INTERP)&nbsp;?&nbsp;&quot;PT_INTERP&quot;&nbsp;:<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(p_type&nbsp;==&nbsp;PT_PHDR)&nbsp;?&nbsp;&quot;PT_PHDR&quot;&nbsp;:<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(p_type&nbsp;==&nbsp;PT_TLS)&nbsp;?&nbsp;&quot;PT_TLS&quot;&nbsp;:<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(p_type&nbsp;==&nbsp;PT_GNU_EH_FRAME)&nbsp;?&nbsp;&quot;PT_GNU_EH_FRAME&quot;&nbsp;:<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(p_type&nbsp;==&nbsp;PT_GNU_STACK)&nbsp;?&nbsp;&quot;PT_GNU_STACK&quot;&nbsp;:<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(p_type&nbsp;==&nbsp;PT_GNU_RELRO)&nbsp;?&nbsp;&quot;PT_GNU_RELRO&quot;&nbsp;: NULL; </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;&nbsp;&nbsp;&nbsp;&nbsp;%2d:&nbsp;[%14p;&nbsp;memsz:%7jx]&nbsp;flags:&nbsp;%#jx;&nbsp;&quot;, j,<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(void&nbsp;*)&nbsp;(info-&gt;dlpi_addr&nbsp;+&nbsp;info-&gt;dlpi_phdr[j].p_vaddr),<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(uintmax_t)&nbsp;info-&gt;dlpi_phdr[j].p_memsz,<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(uintmax_t)&nbsp;info-&gt;dlpi_phdr[j].p_flags);<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(type&nbsp;!=&nbsp;NULL)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;%s
-&quot;, type);<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;else<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;[other&nbsp;(%#x)]
-&quot;, p_type);<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;} </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;return 0; } </p>
-<p> int main(int argc, char *argv[]) {<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;dl_iterate_phdr(callback, NULL); </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_SUCCESS); }</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-ldd/">ldd</a></code>(1), <code><a href="/docs/linux/man/1-objdump/">objdump</a></code>(1), <code><a href="/docs/linux/man/1-readelf/">readelf</a></code>(1), <code><a href="/docs/linux/man/3-dladdr/">dladdr</a></code>(3), <code><a href="/docs/linux/man/3-dlopen/">dlopen</a></code>(3), <code><a href="/docs/linux/man/5-elf/">elf</a></code>(5), <code><a href="/docs/linux/man/8-ld-so/">ld.so</a></code>(8) </p>
-<p> <i>Executable and Linking Format Specification</i>, available at various locations online.</p>
-<h2>COLOPHON</h2>
-<p> This page is part of release 5.10 of the Linux <i>man-pages</i> project. A description of the project, information about reporting bugs, and the latest version of this page, can be found at <a rel="nofollow" href="https://www.kernel.org/doc/man-pages/.">https://www.kernel.org/doc/man-pages/.</a> </p>
+         typeof(int (struct dl_phdr_info *info, size_t size, void *data))
+             *callback,
+         void *data);</code></pre><h2>DESCRIPTION</h2>
+<p>The <b>dl_iterate_phdr</b>() function allows an application to inquire at run time to find out which shared objects it has loaded, and the order in which they were loaded.</p>
+<p>The <b>dl_iterate_phdr</b>() function walks through the list of an application's shared objects and calls the function <i>callback</i> once for each object, until either all shared objects have been processed or <i>callback</i> returns a nonzero value.</p>
+<p>Each call to <i>callback</i> receives three arguments: <i>info</i>, which is a pointer to a structure containing information about the shared object; <i>size</i>, which is the size of the structure pointed to by <i>info</i>; and <i>data</i>, which is a copy of whatever value was passed by the calling program as the second argument (also named <i>data</i>) in the call to <b>dl_iterate_phdr</b>().</p>
+<p>The <i>info</i> argument is a structure of the following type:</p>
+
+<pre>struct dl_phdr_info {
+    ElfW(Addr)        dlpi_addr;  /* Base address of object */
+    const char       *dlpi_name;  /* (Null-terminated) name of
+                                     object */
+    const ElfW(Phdr) *dlpi_phdr;  /* Pointer to array of
+                                     ELF program headers
+                                     for this object */
+    ElfW(Half)        dlpi_phnum; /* # of items in <i>dlpi_phdr</i> */
+    /* The following fields were added in glibc 2.4, after the first
+       version of this structure was available.  Check the <i>size</i>
+       argument passed to the dl_iterate_phdr callback to determine
+       whether or not each later member is available.  */
+    unsigned long long dlpi_adds;
+                    /* Incremented when a new object may
+                       have been added */
+    unsigned long long dlpi_subs;
+                    /* Incremented when an object may
+                       have been removed */
+    size_t dlpi_tls_modid;
+                    /* If there is a PT_TLS segment, its module
+                       ID as used in TLS relocations, else zero */
+    void  *dlpi_tls_data;
+                    /* The address of the calling thread's instance
+                       of this module's PT_TLS segment, if it has
+                       one and it has been allocated in the calling
+                       thread, otherwise a null pointer */
+};
+</pre><p>(The <i>ElfW</i>() macro definition turns its argument into the name of an ELF data type suitable for the hardware architecture. For example, on a 32-bit platform, <i>ElfW(Addr)</i> yields the data type name <i>Elf32_Addr</i>. Further information on these types can be found in the <i>&lt;elf.h&gt;</i> and <i>&lt;link.h&gt;</i> header files.)</p>
+<p>The <i>dlpi_addr</i> field indicates the base address of the shared object (i.e., the difference between the virtual memory address of the shared object and the offset of that object in the file from which it was loaded). The <i>dlpi_name</i> field is a null-terminated string giving the pathname from which the shared object was loaded.</p>
+<p>To understand the meaning of the <i>dlpi_phdr</i> and <i>dlpi_phnum</i> fields, we need to be aware that an ELF shared object consists of a number of segments, each of which has a corresponding program header describing the segment. The <i>dlpi_phdr</i> field is a pointer to an array of the program headers for this shared object. The <i>dlpi_phnum</i> field indicates the size of this array.</p>
+<p>These program headers are structures of the following form:</p>
+
+<pre>typedef struct {
+    Elf32_Word  p_type;    /* Segment type */
+    Elf32_Off   p_offset;  /* Segment file offset */
+    Elf32_Addr  p_vaddr;   /* Segment virtual address */
+    Elf32_Addr  p_paddr;   /* Segment physical address */
+    Elf32_Word  p_filesz;  /* Segment size in file */
+    Elf32_Word  p_memsz;   /* Segment size in memory */
+    Elf32_Word  p_flags;   /* Segment flags */
+    Elf32_Word  p_align;   /* Segment alignment */
+} Elf32_Phdr;
+</pre><p>Note that we can calculate the location of a particular program header, <i>x</i>, in virtual memory using the formula:</p>
+
+<pre>addr == info-&gt;dlpi_addr + info-&gt;dlpi_phdr[x].p_vaddr;
+</pre><p>Possible values for <i>p_type</i> include the following (see <i>&lt;elf.h&gt;</i> for further details):</p>
+
+<pre>#define PT_LOAD         1    /* Loadable program segment */
+#define PT_DYNAMIC      2    /* Dynamic linking information */
+#define PT_INTERP       3    /* Program interpreter */
+#define PT_NOTE         4    /* Auxiliary information */
+#define PT_SHLIB        5    /* Reserved */
+#define PT_PHDR         6    /* Entry for header table itself */
+#define PT_TLS          7    /* Thread-local storage segment */
+#define PT_GNU_EH_FRAME 0x6474e550 /* GCC .eh_frame_hdr segment */
+#define PT_GNU_STACK  0x6474e551 /* Indicates stack executability */
+#define PT_GNU_RELRO  0x6474e552 /* Read-only after relocation */
+</pre><h2>RETURN VALUE</h2>
+<p>The <b>dl_iterate_phdr</b>() function returns whatever value was returned by the last call to <i>callback</i>.</p> <h2>ATTRIBUTES</h2>
+<p>For an explanation of the terms used in this section, see <b><a href="/docs/linux/man/7-attributes/">attributes</a></b>(7).</p>
+<table border="1" style="border-style: solid;"> <tr> <td><b>Interface</b></td> <td><b>Attribute</b></td> <td><b>Value</b></td> </tr> <tr> <td>dl_iterate_phdr ()</td> <td>Thread safety</td> <td>MT-Safe</td> </tr>
+</table> <h2>VERSIONS</h2>
+<p>Various other systems provide a version of this function, although details of the returned <i>dl_phdr_info</i> structure differ. On the BSDs and Solaris, the structure includes the fields <i>dlpi_addr</i>, <i>dlpi_name</i>, <i>dlpi_phdr</i>, and <i>dlpi_phnum</i> in addition to other implementation-specific fields.</p>
+<p>Future versions of the C library may add further fields to the <i>dl_phdr_info</i> structure; in that event, the <i>size</i> argument provides a mechanism for the callback function to discover whether it is running on a system with added fields.</p> <h2>STANDARDS</h2>
+<p>None.</p> <h2>HISTORY</h2>
+<p>glibc 2.2.4.</p> <h2>NOTES</h2>
+<p>The first object visited by <i>callback</i> is the main program. For the main program, the <i>dlpi_name</i> field will be an empty string.</p> <h2>EXAMPLES</h2>
+<p>The following program displays a list of pathnames of the shared objects it has loaded. For each shared object, the program lists some information (virtual address, size, flags, and type) for each of the objects ELF segments.</p>
+<p>The following shell session demonstrates the output produced by the program on an x86-64 system. The first shared object for which output is displayed (where the name is an empty string) is the main program.</p>
+
+<pre>$<b> ./a.out</b>;
+Name: &quot;&quot; (9 segments)
+     0: [      0x400040; memsz:    1f8] flags: 0x5; PT_PHDR
+     1: [      0x400238; memsz:     1c] flags: 0x4; PT_INTERP
+     2: [      0x400000; memsz:    ac4] flags: 0x5; PT_LOAD
+     3: [      0x600e10; memsz:    240] flags: 0x6; PT_LOAD
+     4: [      0x600e28; memsz:    1d0] flags: 0x6; PT_DYNAMIC
+     5: [      0x400254; memsz:     44] flags: 0x4; PT_NOTE
+     6: [      0x400970; memsz:     3c] flags: 0x4; PT_GNU_EH_FRAME
+     7: [         (nil); memsz:      0] flags: 0x6; PT_GNU_STACK
+     8: [      0x600e10; memsz:    1f0] flags: 0x4; PT_GNU_RELRO
+Name: &quot;linux-vdso.so.1&quot; (4 segments)
+     0: [0x7ffc6edd1000; memsz:    e89] flags: 0x5; PT_LOAD
+     1: [0x7ffc6edd1360; memsz:    110] flags: 0x4; PT_DYNAMIC
+     2: [0x7ffc6edd17b0; memsz:     3c] flags: 0x4; PT_NOTE
+     3: [0x7ffc6edd17ec; memsz:     3c] flags: 0x4; PT_GNU_EH_FRAME
+Name: &quot;/lib64/libc.so.6&quot; (10 segments)
+     0: [0x7f55712ce040; memsz:    230] flags: 0x5; PT_PHDR
+     1: [0x7f557145b980; memsz:     1c] flags: 0x4; PT_INTERP
+     2: [0x7f55712ce000; memsz: 1b6a5c] flags: 0x5; PT_LOAD
+     3: [0x7f55716857a0; memsz:   9240] flags: 0x6; PT_LOAD
+     4: [0x7f5571688b80; memsz:    1f0] flags: 0x6; PT_DYNAMIC
+     5: [0x7f55712ce270; memsz:     44] flags: 0x4; PT_NOTE
+     6: [0x7f55716857a0; memsz:     78] flags: 0x4; PT_TLS
+     7: [0x7f557145b99c; memsz:   544c] flags: 0x4; PT_GNU_EH_FRAME
+     8: [0x7f55712ce000; memsz:      0] flags: 0x6; PT_GNU_STACK
+     9: [0x7f55716857a0; memsz:   3860] flags: 0x4; PT_GNU_RELRO
+Name: &quot;/lib64/ld-linux-x86-64.so.2&quot; (7 segments)
+     0: [0x7f557168f000; memsz:  20828] flags: 0x5; PT_LOAD
+     1: [0x7f55718afba0; memsz:   15a8] flags: 0x6; PT_LOAD
+     2: [0x7f55718afe10; memsz:    190] flags: 0x6; PT_DYNAMIC
+     3: [0x7f557168f1c8; memsz:     24] flags: 0x4; PT_NOTE
+     4: [0x7f55716acec4; memsz:    604] flags: 0x4; PT_GNU_EH_FRAME
+     5: [0x7f557168f000; memsz:      0] flags: 0x6; PT_GNU_STACK
+     6: [0x7f55718afba0; memsz:    460] flags: 0x4; PT_GNU_RELRO
+</pre><h3>Program source</h3>
+
+<pre>#define _GNU_SOURCE
+#include &lt;link.h&gt;
+#include &lt;stdint.h&gt;
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+static int
+callback(struct dl_phdr_info *info, size_t size, void *data)
+{
+    char *type;
+    int p_type;
+    printf(&quot;Name: \&quot;%s\&quot; (%d segments)\n&quot;, info-&gt;dlpi_name,
+           info-&gt;dlpi_phnum);
+    for (size_t j = 0; j &lt; info-&gt;dlpi_phnum; j++) {
+        p_type = info-&gt;dlpi_phdr[j].p_type;
+        type = (p_type == PT_LOAD) ? &quot;PT_LOAD&quot; :
+               (p_type == PT_DYNAMIC) ? &quot;PT_DYNAMIC&quot; :
+               (p_type == PT_INTERP) ? &quot;PT_INTERP&quot; :
+               (p_type == PT_NOTE) ? &quot;PT_NOTE&quot; :
+               (p_type == PT_INTERP) ? &quot;PT_INTERP&quot; :
+               (p_type == PT_PHDR) ? &quot;PT_PHDR&quot; :
+               (p_type == PT_TLS) ? &quot;PT_TLS&quot; :
+               (p_type == PT_GNU_EH_FRAME) ? &quot;PT_GNU_EH_FRAME&quot; :
+               (p_type == PT_GNU_STACK) ? &quot;PT_GNU_STACK&quot; :
+               (p_type == PT_GNU_RELRO) ? &quot;PT_GNU_RELRO&quot; : NULL;
+        printf(&quot;    %2zu: [%14p; memsz:%7jx] flags: %#jx; &quot;, j,
+               (void *) (info-&gt;dlpi_addr + info-&gt;dlpi_phdr[j].p_vaddr),
+               (uintmax_t) info-&gt;dlpi_phdr[j].p_memsz,
+               (uintmax_t) info-&gt;dlpi_phdr[j].p_flags);
+        if (type != NULL)
+            printf(&quot;%s\n&quot;, type);
+        else
+            printf(&quot;[other (%#x)]\n&quot;, p_type);
+    }
+    return 0;
+}
+int
+main(void)
+{
+    dl_iterate_phdr(callback, NULL);
+    exit(EXIT_SUCCESS);
+}
+</pre> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-ldd/">ldd</a></b>(1), <b><a href="/docs/linux/man/1-objdump/">objdump</a></b>(1), <b><a href="/docs/linux/man/1-readelf/">readelf</a></b>(1), <b><a href="/docs/linux/man/3-dladdr/">dladdr</a></b>(3), <b><a href="/docs/linux/man/3-dlopen/">dlopen</a></b>(3), <b><a href="/docs/linux/man/5-elf/">elf</a></b>(5), <b>ld.so</b>(8)</p>
+<p><i>Executable and Linking Format Specification</i>, available at various locations online.</p>
