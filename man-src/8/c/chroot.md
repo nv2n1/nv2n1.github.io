@@ -7,33 +7,35 @@ url: "/docs/linux/man/8-chroot/"
 description: "chroot – run command or interactive shell with special root directory"
 ---
 
-<p>chroot &#8211; run command or interactive shell with special root directory</p>
-<h2>Synopsis</h2>
-<p><code>chroot</code> [<i>OPTION</i>] <i>NEWROOT </i>[<i>COMMAND </i>[<i>ARG</i>]&#8230;]<br/>
- <code>chroot</code> <i>OPTION</i></p>
-<h2>Description</h2>
+<p>chroot – run command or interactive shell with special root directory</p> <h2>SYNOPSIS</h2>
+<pre><code>chroot [OPTION]... NEWROOT [COMMAND
+    [ARG]...]</code></pre><h2>DESCRIPTION</h2>
 <p>Run COMMAND with root directory set to NEWROOT.</p>
-<dl>
-<dt><code>--groups</code>=<i>G_LIST</i></dt>
-<dd>specify supplementary groups as g1,g2,..,gN</dd>
-<dt><code>--userspec</code>=<i>USER</i>:GROUP</dt>
-<dd>specify user and group (ID or name) to use</dd>
-<dt><code>--skip-chdir</code></dt>
-<dd>do not change working directory to &#8216;/&#8217;</dd>
-<dt><code>--help</code></dt>
-<dd>display this help and exit</dd>
-<dt><code>--version</code></dt>
-<dd>output version information and exit</dd></dl>
-<p> If no command is given, run &#8216;&quot;$SHELL&quot; <code>-i</code>&#8216; (default: &#8216;/bin/sh <code>-i</code>&#8216;).</p>
-<h2>Author</h2>
-<p>Written by Roland McGrath.</p>
-<h2>Reporting Bugs</h2>
-<p>GNU coreutils online help: &lt;<a rel="nofollow" href="https://www.gnu.org/software/coreutils/">https://www.gnu.org/software/coreutils/</a>&gt;<br/>
- Report any translation bugs to &lt;<a rel="nofollow" href="https://translationproject.org/team/">https://translationproject.org/team/</a>&gt;</p>
-<h2>Copyright</h2>
-<p>Copyright &#169; 2020 Free Software Foundation, Inc. License GPLv3+: GNU GPL version 3 or later &lt;<a rel="nofollow" href="https://gnu.org/licenses/gpl.html">https://gnu.org/licenses/gpl.html</a>&gt;.<br/>
- This is free software: you are free to change and redistribute it. There is NO WARRANTY, to the extent permitted by law.</p>
-<h2>See Also</h2>
-<p><a href="/docs/linux/man/2-chroot/">chroot</a>(2)<br/>
- Full documentation &lt;<a rel="nofollow" href="https://www.gnu.org/software/coreutils/chroot">https://www.gnu.org/software/coreutils/chroot</a>&gt;<br/>
- or available locally via: info &#8216;(coreutils) chroot invocation&#8217; </p>
+<dl> 
+<dt><b>--groups=G_LIST</b></dt> 
+<dd>specify supplementary groups as g1,g2,..,gN</dd> 
+<dt><b>--userspec=USER:GROUP</b></dt> 
+<dd>specify user and group (ID or name) to use</dd> 
+<dt><b>--skip-chdir</b></dt> 
+<dd>do not change working directory to '/'</dd> 
+<dt><b>--help</b></dt> 
+<dd>display this help and exit</dd> 
+<dt><b>--version</b></dt> 
+<dd>output version information and exit</dd>
+</dl>
+<p>If no command is given, run '&quot;$SHELL&quot; <b>-i</b>' (default: '/bin/sh <b>-i</b>').</p> <h3>Exit status:</h3>
+<dl> 
+<dt>125</dt> 
+<dd>if the chroot command itself fails</dd> 
+<dt>126</dt> 
+<dd>if COMMAND is found but cannot be invoked</dd> 
+<dt>127</dt> 
+<dd>if COMMAND cannot be found</dd> 
+<dt>-</dt> 
+<dd>the exit status of COMMAND otherwise</dd>
+</dl> <h2>AUTHOR</h2>
+<p>Written by Roland McGrath.</p> <h2>REPORTING BUGS</h2>
+<p>Report bugs to: bug-coreutils@gnu.org <br/> GNU coreutils home page: &lt;https://www.gnu.org/software/coreutils/&gt; <br/> General help using GNU software: &lt;https://www.gnu.org/gethelp/&gt; <br/> Report any translation bugs to &lt;https://translationproject.org/team/&gt;</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/2-chroot/">chroot</a></b>(2)</p>
+<p>Full documentation &lt;https://www.gnu.org/software/coreutils/chroot&gt; <br/> or available locally via: info '(coreutils) chroot invocation'</p>
+<p>Copyright © 2026 Free Software Foundation, Inc. <br/> License GPLv3+: GNU GPL version 3 or later &lt;https://gnu.org/licenses/gpl.html&gt;. <br/> This is free software: you are free to change and redistribute it. <br/> There is NO WARRANTY, to the extent permitted by law.</p>
