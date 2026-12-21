@@ -1,61 +1,31 @@
 ---
-
 title: "fc-scan(1)"
 name: "fc-scan"
 section: "1"
 letter: "f"
 url: "/docs/linux/man/1-fc-scan/"
-description: "fc-scan - scan font files or directories"
+description: "fc-scan – scan font files or directories"
 ---
 
-fc-scan - scan font files or directories 
-
-<h2>SYNOPSIS</h2>
-
- 
-
- <b>fc-scan</b> [ <b>-Vh</b> ] 
-
- 
-&nbsp;[&nbsp;<b>&nbsp;[&nbsp;-f&nbsp;</b><i>format</i><b>&nbsp;]&nbsp;&nbsp;[&nbsp;--format&nbsp;</b><i>format</i><b>&nbsp;]&nbsp;</b>&nbsp;]&nbsp;&nbsp;[&nbsp;<b>--version</b>&nbsp;]&nbsp;&nbsp;[&nbsp;<b>--help</b>&nbsp;]&nbsp;&nbsp;<i>file</i><i>...</i>
-
-<h2>DESCRIPTION</h2>
-
- 
-
- <b>fc-scan</b> scans <i>file</i>(s) recursively and prints out font pattern for each face found.
-
-<h2>OPTIONS</h2>
-
- 
-
- This program follows the usual GNU command line syntax, with long options starting with two dashes (`-'). A summary of options is included below.
-<dl>
-<dt><b>-f</b>
-</dt><dd> Format output according to the format specifier <i>format</i>.
-</dd><dt><b>-V</b>
-</dt><dd> Show version of the program and exit.
-</dd><dt><b>-h</b>
-</dt><dd> Show summary of options.
-</dd><dt><i>file</i>
-</dt><dd> Scan <i>file</i> recursively for font faces.</dd></dl>
-
-<h2>RETURN CODES</h2>
-
- 
-
- <b>fc-scan</b> returns error code 0 if at least one font was found or 1 otherwise.
-
-<h2>SEE ALSO</h2>
-
- 
-
- <b><a HREF="/docs/linux/man/1-fc-query/">fc-query</a></b>(1) <b><a HREF="/docs/linux/man/3-fcfilescan/">FcFileScan</a></b>(3) <b><a HREF="/docs/linux/man/3-fcdirscan/">FcDirScan</a></b>(3) <b><a HREF="/docs/linux/man/3-fcpatternformat/">FcPatternFormat</a></b>(3) <b><a HREF="/docs/linux/man/1-fc-cat/">fc-cat</a></b>(1) <b><a HREF="/docs/linux/man/1-fc-cache/">fc-cache</a></b>(1) <b><a HREF="/docs/linux/man/1-fc-list/">fc-list</a></b>(1) <b><a HREF="/docs/linux/man/1-fc-match/">fc-match</a></b>(1) <b><a HREF="/docs/linux/man/1-fc-pattern/">fc-pattern</a></b>(1) 
-
- The fontconfig user's guide, in HTML format: <i>/usr/share/doc/fontconfig/fontconfig-user.html</i>.
-
-<h2>AUTHOR</h2>
-
- 
-
- This manual page was updated by Behdad Esfahbod &lt;behdad [at] behdad.org&gt;.
+<p>fc-scan – scan font files or directories</p> <h2>SYNOPSIS</h2>
+<pre><code>fc-scan [ -Vh ]
+  
+   [ -f format | --format format ] [
+    --version ] [ --help ] file
+  ...</code></pre><h2>DESCRIPTION</h2>
+<p><b>fc-scan</b> scans <i>file</i>(s) recursively and prints out font pattern for each face found.</p> <h2>OPTIONS</h2>
+<p>This program follows the usual GNU command line syntax, with long options starting with two dashes (`-'). A summary of options is included below.</p>
+<dl> 
+<dt><b>-f --format </b><i>format</i><b> </b></dt> 
+<dd>Format output according to the format specifier <i>format</i>.</dd> 
+<dt><b>-V --version </b></dt> 
+<dd>Show version of the program and exit.</dd> 
+<dt><b>-h --help </b></dt> 
+<dd>Show summary of options.</dd> 
+<dt><b></b><i>file</i><b> </b></dt> 
+<dd>Scan <i>file</i> recursively for font faces.</dd>
+</dl> <h2>RETURN CODES</h2>
+<p><b>fc-scan</b> returns error code 0 if at least one font was found or 1 otherwise.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-fc-query/">fc-query</a></b>(1) <b><a href="/docs/linux/man/3-fcfilescan/">FcFileScan</a></b>(3) <b><a href="/docs/linux/man/3-fcdirscan/">FcDirScan</a></b>(3) <b><a href="/docs/linux/man/3-fcpatternformat/">FcPatternFormat</a></b>(3) <b><a href="/docs/linux/man/1-fc-cat/">fc-cat</a></b>(1) <b><a href="/docs/linux/man/1-fc-cache/">fc-cache</a></b>(1) <b><a href="/docs/linux/man/1-fc-list/">fc-list</a></b>(1) <b><a href="/docs/linux/man/1-fc-match/">fc-match</a></b>(1) <b><a href="/docs/linux/man/1-fc-pattern/">fc-pattern</a></b>(1)</p>
+<p>The fontconfig user's guide &lt;URL:https://fontconfig.pages.freedesktop.org/fontconfig/fontconfig-user.html&gt;</p> <h2>AUTHOR</h2>
+<p>This manual page was updated by Behdad Esfahbod &lt;behdad@behdad.org&gt;.</p>

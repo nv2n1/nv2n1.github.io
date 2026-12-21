@@ -1,36 +1,26 @@
 ---
-
 title: "corelist(1)"
 name: "corelist"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-corelist/"
-description: "corelist - a commandline frontend to Module::CoreList"
+description: "corelist – a commandline frontend to Module::CoreList"
 ---
 
-corelist - a commandline frontend to Module::CoreList 
-
-<h2>DESCRIPTION</h2>
-
- See Module::CoreList for one.
-
-<h2>SYNOPSIS</h2>
-
- <pre><code>
-corelist - v
-               corelist[-a | -d]&lt;ModuleName&gt; |
-    / &lt;ModuleRegex&gt; / [&lt;ModuleVersion&gt;]... corelist[-v&lt;PerlVersion&gt;][&lt;ModuleName&gt; | / &lt;ModuleRegex&gt; / ]... corelist[-r&lt;PerlVersion&gt;]... corelist-- utils[-d]&lt;UtilityName&gt;[&lt;UtilityName&gt;]... corelist-- utils - v&lt;PerlVersion&gt;
-                                                                                                                                                                                                                   corelist-- feature&lt;FeatureName&gt;[&lt;FeatureName&gt;]... corelist-- diff PerlVersion PerlVersion
-                                                                                                                                                                                                                       corelist-- upstream&lt;ModuleName&gt;
-</code></pre>
-
-<h2>OPTIONS</h2>
-
-<dl>
-<dt>-a
-</dt><dd> lists all versions of the given module (or the matching modules, in case you used a module regexp) in the perls Module::CoreList knows about. 
- <pre>
-    corelist -a Unicode
+<p>corelist – a commandline frontend to Module::CoreList</p> <h2>DESCRIPTION</h2>
+<p>See Module::CoreList for one.</p> <h2>SYNOPSIS</h2>
+<pre><code>   corelist -v
+   corelist [-a|-d] &lt;ModuleName&gt; | /&lt;ModuleRegex&gt;/ [&lt;ModuleVersion&gt;] ...
+   corelist [-v &lt;PerlVersion&gt;] [ &lt;ModuleName&gt; | /&lt;ModuleRegex&gt;/ ] ...
+   corelist [-r &lt;PerlVersion&gt;] ...
+   corelist --utils [-d] &lt;UtilityName&gt; [&lt;UtilityName&gt;] ...
+   corelist --utils -v &lt;PerlVersion&gt;
+   corelist --feature &lt;FeatureName&gt; [&lt;FeatureName&gt;] ...
+   corelist --diff PerlVersion PerlVersion
+   corelist --upstream &lt;ModuleName&gt;</code></pre><h2>OPTIONS</h2>
+<dl> 
+<dt>-a</dt> 
+<dd>lists all versions of the given module (or the matching modules, in case you used a module regexp) in the perls Module::CoreList knows about.  <pre>    corelist -a Unicode
     Unicode was first released with perl v5.6.2
       v5.6.2     3.0.1
       v5.8.0     3.2.0
@@ -77,38 +67,28 @@ corelist - v
       v5.14.0    6.0.0
       v5.14.1    6.0.0
       v5.15.0    6.0.0
-</pre>
-</dd><dt>-d
-</dt><dd> finds the first perl version where a module has been released by date, and not by version number (as is the default).
-</dd><dt>--diff
-</dt><dd> Given two versions of perl, this prints a human-readable table of all module changes between the two. The output format may change in the future, and is meant for <i>humans</i>, not programs. For programs, use the Module::CoreList API.
-</dd><dt>-? or -help
-</dt><dd> help! help! help! to see more help, try --man.
-</dd><dt>-man
-</dt><dd> all of the help
-</dd><dt>-v
-</dt><dd> lists all of the perl release versions we got the CoreList for. 
- If you pass a version argument (value of <tt>$]</tt>, like <tt>5.00503</tt> or <tt>5.008008</tt>), you get a list of all the modules and their respective versions. (If you have the <tt>&quot;version&quot;</tt> module, you can also use new-style version numbers, like <tt>5.8.8</tt>.) 
- In module filtering context, it can be used as Perl version filter.
-</dd><dt>-r
-</dt><dd> lists all of the perl releases and when they were released 
- If you pass a perl version you get the release date for that version only.
-</dd><dt>--utils
-</dt><dd> lists the first version of perl each named utility program was released with 
- May be used with -d to modify the first release criteria. 
- If used with -v &lt;version&gt; then all utilities released with that version of perl are listed, and any utility programs named on the command line are ignored.
-</dd><dt>--feature, -f
-</dt><dd> lists the first version bundle of each named feature given
-</dd><dt>--upstream, -u
-</dt><dd> Shows if the given module is primarily maintained in perl core or on CPAN and bug tracker URL.</dd></dl>
- 
-
- As a special case, if you specify the module name <tt>&quot;Unicode&quot;</tt>, you'll get the version number of the Unicode Character Database bundled with the requested perl versions.
-
-<h2>EXAMPLES</h2>
-
- <pre>
-    $ corelist File::Spec
+    </pre> </dd> 
+<dt>-d</dt> 
+<dd>finds the first perl version where a module has been released by date, and not by version number (as is the default).</dd> 
+<dt>--diff</dt> 
+<dd>Given two versions of perl, this prints a human-readable table of all module changes between the two. The output format may change in the future, and is meant for <i>humans</i>, not programs. For programs, use the Module::CoreList API.</dd> 
+<dt>-? or -help</dt> 
+<dd>help! help! help! to see more help, try --man.</dd> 
+<dt>-man</dt> 
+<dd>all of the help</dd> 
+<dt>-v</dt> 
+<dd>lists all of the perl release versions we got the CoreList for. <p>If you pass a version argument (value of $], like 5.00503 or 5.008008), you get a list of all the modules and their respective versions. (If you have the &quot;version&quot; module, you can also use new-style version numbers, like 5.8.8.)</p> <p>In module filtering context, it can be used as Perl version filter.</p> </dd> 
+<dt>-r</dt> 
+<dd>lists all of the perl releases and when they were released <p>If you pass a perl version you get the release date for that version only.</p> </dd> 
+<dt>--utils</dt> 
+<dd>lists the first version of perl each named utility program was released with <p>May be used with -d to modify the first release criteria.</p> <p>If used with -v &lt;version&gt; then all utilities released with that version of perl are listed, and any utility programs named on the command line are ignored.</p> </dd> 
+<dt>--feature, -f</dt> 
+<dd>lists the first version bundle of each named feature given</dd> 
+<dt>--upstream, -u</dt> 
+<dd>Shows if the given module is primarily maintained in perl core or on CPAN and bug tracker URL.</dd>
+</dl>
+<p>As a special case, if you specify the module name &quot;Unicode&quot;, you'll get the version number of the Unicode Character Database bundled with the requested perl versions.</p> <h2>EXAMPLES</h2>
+<pre>    $ corelist File::Spec
     File::Spec was first released with perl 5.005
     $ corelist File::Spec 0.83
     File::Spec 0.83 was released with perl 5.007003
@@ -143,12 +123,7 @@ corelist - v
     B::Stash                 1.00
     B::Terse                 1.03_01
     B::Xref                  1.01
-</pre>
-
-<h2>COPYRIGHT</h2>
-
- Copyright (c) 2002-2007 by D.H. aka PodMaster 
-
- Currently maintained by the perl 5 porters &lt;perl5-porters [at] perl.org&gt;. 
-
- This program is distributed under the same terms as perl itself. See <a rel="nofollow" HREF="http://perl.org/">http://perl.org/</a> or <a rel="nofollow" HREF="http://cpan.org/">http://cpan.org/</a> for more info on that.
+</pre> <h2>COPYRIGHT</h2>
+<p>Copyright (c) 2002-2007 by D.H. aka PodMaster</p>
+<p>Currently maintained by the perl 5 porters &lt;perl5-porters@perl.org&gt;.</p>
+<p>This program is distributed under the same terms as perl itself. See http://perl.org/ or http://cpan.org/ for more info on that.</p>

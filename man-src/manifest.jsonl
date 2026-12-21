@@ -1303,7 +1303,7 @@
 {"id": 292310, "section": "1", "name": "cinnamon", "url": "/docs/linux/man/1-cinnamon/", "title": "cinnamon(1)", "description": "cinnamon – desktop"}
 {"id": 292311, "section": "1", "name": "cinnamon2d", "url": "/docs/linux/man/1-cinnamon2d/", "title": "cinnamon2d(1)", "description": "cinnamon – desktop"}
 {"id": 292312, "section": "1", "name": "ciptool", "url": "/docs/linux/man/1-ciptool/", "title": "ciptool(1)", "description": "ciptool – Bluetooth Common ISDN Access Profile (CIP)"}
-{"id": 292313, "section": "1", "name": "circo", "url": "/docs/linux/man/1-circo/", "title": "circo(1)", "description": "dot – filter for drawing directed graphs neato – filter for drawing undirected graphs twopi – filter for radial layouts of graphs circo – filter for circular layout of graphs fdp – filter for drawi..."}
+{"id": 292313, "section": "1", "name": "circo", "url": "/docs/linux/man/1-circo/", "title": "circo(1)", "description": "dot – filter for drawing directed graphs neato – filter for drawing undirected graphs twopi - filter for radial layouts of graphs circo - filter for circular layout of graphs fdp - filter for drawing undirected graphs sfdp - filter for drawing large undirected graphs patchwork - filter for squarified tree maps osage - filter for array-based layouts"}
 {"id": 292314, "section": "1", "name": "cisco-decrypt", "url": "/docs/linux/man/1-cisco-decrypt/", "title": "cisco-decrypt(1)", "description": "cisco-decrypt – decrypts an obfuscated Cisco vpn client pre-shared key"}
 {"id": 292315, "section": "1", "name": "cistopbm", "url": "/docs/linux/man/1-cistopbm/", "title": "cistopbm(1)", "description": "cistopbm – convert Compuserve RLE image to PBM"}
 {"id": 292316, "section": "1", "name": "citeproc", "url": "/docs/linux/man/1-citeproc/", "title": "citeproc(1)", "description": "citeproc – make CSL citations and bibliography for LaTeX"}
@@ -1554,7 +1554,7 @@
 {"id": 292561, "section": "1", "name": "copr", "url": "/docs/linux/man/1-copr/", "title": "copr(1)", "description": ""}
 {"id": 292562, "section": "1", "name": "copydatabase", "url": "/docs/linux/man/1-copydatabase/", "title": "copydatabase(1)", "description": "copydatabase – Perform a document-by-document copy of one or more Xapian databases"}
 {"id": 292563, "section": "1", "name": "coredumpctl", "url": "/docs/linux/man/1-coredumpctl/", "title": "coredumpctl(1)", "description": "coredumpctl – Retrieve coredumps from the journal"}
-{"id": 292564, "section": "1", "name": "corelist", "url": "/docs/linux/man/1-corelist/", "title": "corelist(1)", "description": ""}
+{"id": 292564, "section": "1", "name": "corelist", "url": "/docs/linux/man/1-corelist/", "title": "corelist(1)", "description": "corelist – a commandline frontend to Module::CoreList"}
 {"id": 292565, "section": "1", "name": "cover", "url": "/docs/linux/man/1-cover/", "title": "cover(1)", "description": ""}
 {"id": 292566, "section": "1", "name": "coverpg", "url": "/docs/linux/man/1-coverpg/", "title": "coverpg(1)", "description": "make.coverpg – create a fax coverpg on stdout"}
 {"id": 292567, "section": "1", "name": "cowsay", "url": "/docs/linux/man/1-cowsay/", "title": "cowsay(1)", "description": "cowsay/cowthink – configurable speaking/thinking cow (and a bit more)"}
@@ -2685,7 +2685,7 @@
 {"id": 293692, "section": "1", "name": "edit", "url": "/docs/linux/man/1-edit/", "title": "edit(1)", "description": "run-mailcap, view, see, edit, compose, print – execute programs via entries in the mailcap file"}
 {"id": 293693, "section": "1", "name": "editcap", "url": "/docs/linux/man/1-editcap/", "title": "editcap(1)", "description": "editcap – Edit and/or translate the format of capture files"}
 {"id": 293694, "section": "1", "name": "editdiff", "url": "/docs/linux/man/1-editdiff/", "title": "editdiff(1)", "description": "rediff, editdiff – fix offsets and counts of a hand-edited diff"}
-{"id": 293695, "section": "1", "name": "editor", "url": "/docs/linux/man/1-editor/", "title": "editor(1)", "description": "nano – Nano's ANOther editor, inspired by Pico"}
+{"id": 293695, "section": "1", "name": "editor", "url": "/docs/linux/man/1-editor/", "title": "editor(1)", "description": "vim – Vi IMproved, a programmer's text editor"}
 {"id": 293696, "section": "1", "name": "editres", "url": "/docs/linux/man/1-editres/", "title": "editres(1)", "description": "editres – a dynamic resource editor for X Toolkit applications"}
 {"id": 293697, "section": "1", "name": "edsadmin", "url": "/docs/linux/man/1-edsadmin/", "title": "edsadmin(1)", "description": "EDSAdmin – the Erudite Directory Service Admin tool"}
 {"id": 293698, "section": "1", "name": "ef", "url": "/docs/linux/man/1-ef/", "title": "ef(1)", "description": "ef – Utility to run a program under the Electric Fence memory debugger"}
@@ -2726,12 +2726,12 @@
 {"id": 293733, "section": "1", "name": "empathy", "url": "/docs/linux/man/1-empathy/", "title": "empathy(1)", "description": "empathy – GNOME multi-protocol chat and call client"}
 {"id": 293734, "section": "1", "name": "enable", "url": "/docs/linux/man/1-enable/", "title": "enable(1)", "description": "bash, :, ., [, alias, bg, bind, break, builtin, caller, cd, command, compgen, complete, compopt, continue, declare, dirs, disown, echo, enable, eval, exec, exit, export, false, fc, fg, getopts, has..."}
 {"id": 293735, "section": "1", "name": "enblend", "url": "/docs/linux/man/1-enblend/", "title": "enblend(1)", "description": "enblend – manual page for enblend 4.1.1"}
-{"id": 293736, "section": "1", "name": "enc2xs", "url": "/docs/linux/man/1-enc2xs/", "title": "enc2xs(1)", "description": "enc2xs — Perl Encode Module Generator"}
+{"id": 293736, "section": "1", "name": "enc2xs", "url": "/docs/linux/man/1-enc2xs/", "title": "enc2xs(1)", "description": "enc2xs – - Perl Encode Module Generator"}
 {"id": 293737, "section": "1", "name": "enca", "url": "/docs/linux/man/1-enca/", "title": "enca(1)", "description": "enca — detect and convert encoding of text files"}
 {"id": 293738, "section": "1", "name": "encfs", "url": "/docs/linux/man/1-encfs/", "title": "encfs(1)", "description": "encfs – mounts or creates an encrypted virtual filesystem"}
 {"id": 293739, "section": "1", "name": "encfsctl", "url": "/docs/linux/man/1-encfsctl/", "title": "encfsctl(1)", "description": "encfsctl – administrative tool for working with EncFS filesystems"}
 {"id": 293740, "section": "1", "name": "encfssh", "url": "/docs/linux/man/1-encfssh/", "title": "encfssh(1)", "description": "encfssh – mount encrypted virtual filesystem and start shell"}
-{"id": 293741, "section": "1", "name": "encguess", "url": "/docs/linux/man/1-encguess/", "title": "encguess(1)", "description": ""}
+{"id": 293741, "section": "1", "name": "encguess", "url": "/docs/linux/man/1-encguess/", "title": "encguess(1)", "description": "encguess – guess character encodings of files"}
 {"id": 293742, "section": "1", "name": "enchant-2", "url": "/docs/linux/man/1-enchant-2/", "title": "enchant-2(1)", "description": "Enchant – a spellchecker"}
 {"id": 293743, "section": "1", "name": "enchant-lsmod-2", "url": "/docs/linux/man/1-enchant-lsmod-2/", "title": "enchant-lsmod-2(1)", "description": "Enchant – list provider and dictionary information"}
 {"id": 293744, "section": "1", "name": "enchant-lsmod", "url": "/docs/linux/man/1-enchant-lsmod/", "title": "enchant-lsmod(1)", "description": "enchant-lsmod – Show information about available spell-checking modules and dictionaries."}
@@ -3266,12 +3266,12 @@
 {"id": 294277, "section": "1", "name": "fbtv", "url": "/docs/linux/man/1-fbtv/", "title": "fbtv(1)", "description": "fbtv – a console program for watching TV"}
 {"id": 294278, "section": "1", "name": "fc-cache", "url": "/docs/linux/man/1-fc-cache/", "title": "fc-cache(1)", "description": "fc-cache – build font information cache files"}
 {"id": 294279, "section": "1", "name": "fc-cat", "url": "/docs/linux/man/1-fc-cat/", "title": "fc-cat(1)", "description": "fc-cat – read font information cache files"}
-{"id": 294280, "section": "1", "name": "fc-conflist", "url": "/docs/linux/man/1-fc-conflist/", "title": "fc-conflist(1)", "description": "fc-conflist – Show the ruleset files information on the system"}
+{"id": 294280, "section": "1", "name": "fc-conflist", "url": "/docs/linux/man/1-fc-conflist/", "title": "fc-conflist(1)", "description": "fc-conflist – list the configuration files processed by Fontconfig"}
 {"id": 294281, "section": "1", "name": "fc-list", "url": "/docs/linux/man/1-fc-list/", "title": "fc-list(1)", "description": "fc-list – list available fonts"}
 {"id": 294282, "section": "1", "name": "fc-match", "url": "/docs/linux/man/1-fc-match/", "title": "fc-match(1)", "description": "fc-match – match available fonts"}
 {"id": 294283, "section": "1", "name": "fc-pattern", "url": "/docs/linux/man/1-fc-pattern/", "title": "fc-pattern(1)", "description": "fc-pattern – parse and show pattern"}
-{"id": 294284, "section": "1", "name": "fc-query", "url": "/docs/linux/man/1-fc-query/", "title": "fc-query(1)", "description": ""}
-{"id": 294285, "section": "1", "name": "fc-scan", "url": "/docs/linux/man/1-fc-scan/", "title": "fc-scan(1)", "description": ""}
+{"id": 294284, "section": "1", "name": "fc-query", "url": "/docs/linux/man/1-fc-query/", "title": "fc-query(1)", "description": "fc-query – query font files"}
+{"id": 294285, "section": "1", "name": "fc-scan", "url": "/docs/linux/man/1-fc-scan/", "title": "fc-scan(1)", "description": "fc-scan – scan font files or directories"}
 {"id": 294286, "section": "1", "name": "fc-validate", "url": "/docs/linux/man/1-fc-validate/", "title": "fc-validate(1)", "description": "fc-validate – validate font files"}
 {"id": 294287, "section": "1", "name": "fc", "url": "/docs/linux/man/1-fc/", "title": "fc(1)", "description": "bash, :, ., [, alias, bg, bind, break, builtin, caller, cd, command, compgen, complete, compopt, continue, declare, dirs, disown, echo, enable, eval, exec, exit, export, false, fc, fg, getopts, has..."}
 {"id": 294288, "section": "1", "name": "fcaps", "url": "/docs/linux/man/1-fcaps/", "title": "fcaps(1)", "description": "fcaps – report available fontcaps"}
@@ -3290,7 +3290,7 @@
 {"id": 294301, "section": "1", "name": "fdebuginfo", "url": "/docs/linux/man/1-fdebuginfo/", "title": "fdebuginfo(1)", "description": "fdebuginfo – display the debug-info paths for a process and its shared modules"}
 {"id": 294302, "section": "1", "name": "fdebugrpm", "url": "/docs/linux/man/1-fdebugrpm/", "title": "fdebugrpm(1)", "description": "fdebugrpm – install missing debuginfo packages"}
 {"id": 294303, "section": "1", "name": "fdesign", "url": "/docs/linux/man/1-fdesign/", "title": "fdesign(1)", "description": "fdesign – Forms Library User Interface Designer"}
-{"id": 294304, "section": "1", "name": "fdp", "url": "/docs/linux/man/1-fdp/", "title": "fdp(1)", "description": "dot – filter for drawing directed graphs neato – filter for drawing undirected graphs twopi – filter for radial layouts of graphs circo – filter for circular layout of graphs fdp – filter for drawi..."}
+{"id": 294304, "section": "1", "name": "fdp", "url": "/docs/linux/man/1-fdp/", "title": "fdp(1)", "description": "dot – filter for drawing directed graphs neato – filter for drawing undirected graphs twopi - filter for radial layouts of graphs circo - filter for circular layout of graphs fdp - filter for drawing undirected graphs sfdp - filter for drawing large undirected graphs patchwork - filter for squarified tree maps osage - filter for array-based layouts"}
 {"id": 294305, "section": "1", "name": "fdupes", "url": "/docs/linux/man/1-fdupes/", "title": "fdupes(1)", "description": ""}
 {"id": 294306, "section": "1", "name": "feathers", "url": "/docs/linux/man/1-feathers/", "title": "feathers(1)", "description": "feathers – a simple source-level debugger for CHICKEN Scheme"}
 {"id": 294307, "section": "1", "name": "features-matching", "url": "/docs/linux/man/1-features-matching/", "title": "features-matching(1)", "description": "features-matching – Demonstration of image feature matching"}
@@ -5290,7 +5290,7 @@
 {"id": 296333, "section": "1", "name": "help", "url": "/docs/linux/man/1-help/", "title": "help(1)", "description": "bash, :, ., [, alias, bg, bind, break, builtin, caller, cd, command, compgen, complete, compopt, continue, declare, dirs, disown, echo, enable, eval, exec, exit, export, false, fc, fg, getopts, has..."}
 {"id": 296334, "section": "1", "name": "help2man", "url": "/docs/linux/man/1-help2man/", "title": "help2man(1)", "description": "help2man – generate a simple manual page"}
 {"id": 296335, "section": "1", "name": "helptext", "url": "/docs/linux/man/1-helptext/", "title": "helptext(1)", "description": ""}
-{"id": 296336, "section": "1", "name": "helpztags", "url": "/docs/linux/man/1-helpztags/", "title": "helpztags(1)", "description": ""}
+{"id": 296336, "section": "1", "name": "helpztags", "url": "/docs/linux/man/1-helpztags/", "title": "helpztags(1)", "description": "helpztags – generate the help tags file for directory"}
 {"id": 296337, "section": "1", "name": "hercules", "url": "/docs/linux/man/1-hercules/", "title": "hercules(1)", "description": "Hercules – IBM System/370, ESA/390, and z/Architecture Emulator"}
 {"id": 296338, "section": "1", "name": "hesinfo", "url": "/docs/linux/man/1-hesinfo/", "title": "hesinfo(1)", "description": "hesinfo – find out what is stored in the Hesiod database"}
 {"id": 296339, "section": "1", "name": "hex2hcd", "url": "/docs/linux/man/1-hex2hcd/", "title": "hex2hcd(1)", "description": "hex2hcd – Broadcom Bluetooth firmware converter"}
@@ -6182,7 +6182,7 @@
 {"id": 297225, "section": "1", "name": "json-glib-format", "url": "/docs/linux/man/1-json-glib-format/", "title": "json-glib-format(1)", "description": "json-glib-format – JSON-GLib formatting tool"}
 {"id": 297226, "section": "1", "name": "json-glib-validate", "url": "/docs/linux/man/1-json-glib-validate/", "title": "json-glib-validate(1)", "description": "json-glib-validate – JSON-GLib validation tool"}
 {"id": 297227, "section": "1", "name": "json2po", "url": "/docs/linux/man/1-json2po/", "title": "json2po(1)", "description": "json2po – Convert JSON files to Gettext PO localization files."}
-{"id": 297228, "section": "1", "name": "json_pp", "url": "/docs/linux/man/1-json_pp/", "title": "json_pp(1)", "description": ""}
+{"id": 297228, "section": "1", "name": "json_pp", "url": "/docs/linux/man/1-json_pp/", "title": "json_pp(1)", "description": "json_pp – JSON::PP command utility"}
 {"id": 297229, "section": "1", "name": "json_xs", "url": "/docs/linux/man/1-json_xs/", "title": "json_xs(1)", "description": ""}
 {"id": 297230, "section": "1", "name": "jstack-java-1-6-0-openjdk", "url": "/docs/linux/man/1-jstack-java-1-6-0-openjdk/", "title": "jstack-java-1-6-0-openjdk(1)", "description": "jstack – Stack Trace"}
 {"id": 297231, "section": "1", "name": "jstack-java-1-7-0-openjdk-1-7-0-131-2-6-9-0-el7_3-x86_64", "url": "/docs/linux/man/1-jstack-java-1-7-0-openjdk-1-7-0-131-2-6-9-0-el7_3-x86_64/", "title": "jstack-java-1-7-0-openjdk-1-7-0-131-2-6-9-0-el7_3-x86_64(1)", "description": "jstack – Stack Trace"}
@@ -6562,7 +6562,7 @@
 {"id": 297607, "section": "1", "name": "libinput-record", "url": "/docs/linux/man/1-libinput-record/", "title": "libinput-record(1)", "description": "libinput-record – record kernel events"}
 {"id": 297608, "section": "1", "name": "libinput-replay", "url": "/docs/linux/man/1-libinput-replay/", "title": "libinput-replay(1)", "description": "libinput-replay – replay kernel events from a recording"}
 {"id": 297609, "section": "1", "name": "libinput", "url": "/docs/linux/man/1-libinput/", "title": "libinput(1)", "description": "libinput – tool to interface with libinput"}
-{"id": 297610, "section": "1", "name": "libnetcfg", "url": "/docs/linux/man/1-libnetcfg/", "title": "libnetcfg(1)", "description": ""}
+{"id": 297610, "section": "1", "name": "libnetcfg", "url": "/docs/linux/man/1-libnetcfg/", "title": "libnetcfg(1)", "description": "libnetcfg – configure libnet"}
 {"id": 297611, "section": "1", "name": "libnpx", "url": "/docs/linux/man/1-libnpx/", "title": "libnpx(1)", "description": "npx – execute npm package binaries"}
 {"id": 297612, "section": "1", "name": "libpinyin", "url": "/docs/linux/man/1-libpinyin/", "title": "libpinyin(1)", "description": "libpinyin – Library to deal with pinyin"}
 {"id": 297613, "section": "1", "name": "libpng-config", "url": "/docs/linux/man/1-libpng-config/", "title": "libpng-config(1)", "description": "libpng16-config – get information about installed libpng library"}
@@ -6818,8 +6818,8 @@
 {"id": 297866, "section": "1", "name": "lv2ls", "url": "/docs/linux/man/1-lv2ls/", "title": "lv2ls(1)", "description": "lv2ls – List all installed LV2 plugins."}
 {"id": 297867, "section": "1", "name": "lwp-download", "url": "/docs/linux/man/1-lwp-download/", "title": "lwp-download(1)", "description": "lwp-download – Fetch large files from the web"}
 {"id": 297868, "section": "1", "name": "lwp-dump", "url": "/docs/linux/man/1-lwp-dump/", "title": "lwp-dump(1)", "description": "lwp-dump – See what headers and content is returned for a URL"}
-{"id": 297869, "section": "1", "name": "lwp-mirror", "url": "/docs/linux/man/1-lwp-mirror/", "title": "lwp-mirror(1)", "description": ""}
-{"id": 297870, "section": "1", "name": "lwp-request", "url": "/docs/linux/man/1-lwp-request/", "title": "lwp-request(1)", "description": "lwp-request, GET, POST, HEAD – Simple command line user agent"}
+{"id": 297869, "section": "1", "name": "lwp-mirror", "url": "/docs/linux/man/1-lwp-mirror/", "title": "lwp-mirror(1)", "description": "lwp-mirror – Simple mirror utility"}
+{"id": 297870, "section": "1", "name": "lwp-request", "url": "/docs/linux/man/1-lwp-request/", "title": "lwp-request(1)", "description": "lwp-request – Simple command line user agent"}
 {"id": 297871, "section": "1", "name": "lwp-rget", "url": "/docs/linux/man/1-lwp-rget/", "title": "lwp-rget(1)", "description": ""}
 {"id": 297872, "section": "1", "name": "lxappearance", "url": "/docs/linux/man/1-lxappearance/", "title": "lxappearance(1)", "description": "lxappearance – GTK+ theme switcher"}
 {"id": 297873, "section": "1", "name": "lxc-attach", "url": "/docs/linux/man/1-lxc-attach/", "title": "lxc-attach(1)", "description": "lxc-attach – start a process inside a running container."}
@@ -7890,7 +7890,7 @@
 {"id": 298940, "section": "1", "name": "ndrdump", "url": "/docs/linux/man/1-ndrdump/", "title": "ndrdump(1)", "description": "ndrdump – DCE/RPC Packet Parser and Dumper"}
 {"id": 298941, "section": "1", "name": "nearblack", "url": "/docs/linux/man/1-nearblack/", "title": "nearblack(1)", "description": "nearblack – nearblack convert nearly black/white borders to black"}
 {"id": 298942, "section": "1", "name": "nearneighbor", "url": "/docs/linux/man/1-nearneighbor/", "title": "nearneighbor(1)", "description": "nearneighbor – \"Grid table data using a \"\"Nearest neighbor\"\" algorithm\""}
-{"id": 298943, "section": "1", "name": "neato", "url": "/docs/linux/man/1-neato/", "title": "neato(1)", "description": "dot – filter for drawing directed graphs neato – filter for drawing undirected graphs twopi – filter for radial layouts of graphs circo – filter for circular layout of graphs fdp – filter for drawi..."}
+{"id": 298943, "section": "1", "name": "neato", "url": "/docs/linux/man/1-neato/", "title": "neato(1)", "description": "dot – filter for drawing directed graphs neato – filter for drawing undirected graphs twopi - filter for radial layouts of graphs circo - filter for circular layout of graphs fdp - filter for drawing undirected graphs sfdp - filter for drawing large undirected graphs patchwork - filter for squarified tree maps osage - filter for array-based layouts"}
 {"id": 298944, "section": "1", "name": "needs-restarting", "url": "/docs/linux/man/1-needs-restarting/", "title": "needs-restarting(1)", "description": "needs-restarting – report running processes that have been updated"}
 {"id": 298945, "section": "1", "name": "nemiver", "url": "/docs/linux/man/1-nemiver/", "title": "nemiver(1)", "description": "nemiver – graphical debugger for GNOME"}
 {"id": 298946, "section": "1", "name": "nemo-connect-server", "url": "/docs/linux/man/1-nemo-connect-server/", "title": "nemo-connect-server(1)", "description": "nemo-connect-server – To Access a remote server"}
@@ -9081,7 +9081,7 @@
 {"id": 300134, "section": "1", "name": "perliol", "url": "/docs/linux/man/1-perliol/", "title": "perliol(1)", "description": ""}
 {"id": 300135, "section": "1", "name": "perlipc", "url": "/docs/linux/man/1-perlipc/", "title": "perlipc(1)", "description": ""}
 {"id": 300136, "section": "1", "name": "perlirix", "url": "/docs/linux/man/1-perlirix/", "title": "perlirix(1)", "description": ""}
-{"id": 300137, "section": "1", "name": "perlivp", "url": "/docs/linux/man/1-perlivp/", "title": "perlivp(1)", "description": ""}
+{"id": 300137, "section": "1", "name": "perlivp", "url": "/docs/linux/man/1-perlivp/", "title": "perlivp(1)", "description": "perlivp – Perl Installation Verification Procedure"}
 {"id": 300138, "section": "1", "name": "perllexwarn", "url": "/docs/linux/man/1-perllexwarn/", "title": "perllexwarn(1)", "description": ""}
 {"id": 300139, "section": "1", "name": "perllinux", "url": "/docs/linux/man/1-perllinux/", "title": "perllinux(1)", "description": ""}
 {"id": 300140, "section": "1", "name": "perllocale", "url": "/docs/linux/man/1-perllocale/", "title": "perllocale(1)", "description": ""}
@@ -9265,7 +9265,7 @@
 {"id": 300318, "section": "1", "name": "pick", "url": "/docs/linux/man/1-pick/", "title": "pick(1)", "description": "pick – search for messages by content"}
 {"id": 300319, "section": "1", "name": "pico", "url": "/docs/linux/man/1-pico/", "title": "pico(1)", "description": "nano – Nano's ANOther editor, inspired by Pico"}
 {"id": 300320, "section": "1", "name": "picomus", "url": "/docs/linux/man/1-picomus/", "title": "picomus(1)", "description": "picomus – Minimal Unsatisfiable Core (MUS) generator"}
-{"id": 300321, "section": "1", "name": "piconv", "url": "/docs/linux/man/1-piconv/", "title": "piconv(1)", "description": "piconv —"}
+{"id": 300321, "section": "1", "name": "piconv", "url": "/docs/linux/man/1-piconv/", "title": "piconv(1)", "description": "piconv – - iconv(1), reinvented in perl"}
 {"id": 300322, "section": "1", "name": "picosat", "url": "/docs/linux/man/1-picosat/", "title": "picosat(1)", "description": "picosat – Satisfiability (SAT) solver with proof and core support"}
 {"id": 300323, "section": "1", "name": "pidgin", "url": "/docs/linux/man/1-pidgin/", "title": "pidgin(1)", "description": "pidgin – Instant Messaging client"}
 {"id": 300324, "section": "1", "name": "pidl", "url": "/docs/linux/man/1-pidl/", "title": "pidl(1)", "description": ""}
@@ -9656,7 +9656,7 @@
 {"id": 300709, "section": "1", "name": "poclean", "url": "/docs/linux/man/1-poclean/", "title": "poclean(1)", "description": "poclean – Produces a clean file from an unclean file (Trados/Wordfast) by stripping out the tw4win indicators."}
 {"id": 300710, "section": "1", "name": "pocompile", "url": "/docs/linux/man/1-pocompile/", "title": "pocompile(1)", "description": "pocompile – Compile XLIFF and Gettext PO localization files into Gettext MO (Machine Object) files."}
 {"id": 300711, "section": "1", "name": "poconflicts", "url": "/docs/linux/man/1-poconflicts/", "title": "poconflicts(1)", "description": "poconflicts – Conflict finder for Gettext PO localization files."}
-{"id": 300712, "section": "1", "name": "pod2html", "url": "/docs/linux/man/1-pod2html/", "title": "pod2html(1)", "description": ""}
+{"id": 300712, "section": "1", "name": "pod2html", "url": "/docs/linux/man/1-pod2html/", "title": "pod2html(1)", "description": "pod2html – convert .pod files to .html files"}
 {"id": 300713, "section": "1", "name": "pod2latex", "url": "/docs/linux/man/1-pod2latex/", "title": "pod2latex(1)", "description": "pod2latex – convert pod documentation to latex format"}
 {"id": 300714, "section": "1", "name": "pod2man", "url": "/docs/linux/man/1-pod2man/", "title": "pod2man(1)", "description": "pod2man – Convert POD data to formatted *roff input"}
 {"id": 300715, "section": "1", "name": "pod2markdown", "url": "/docs/linux/man/1-pod2markdown/", "title": "pod2markdown(1)", "description": ""}
@@ -9913,7 +9913,7 @@
 {"id": 300968, "section": "1", "name": "protoc-gen-go", "url": "/docs/linux/man/1-protoc-gen-go/", "title": "protoc-gen-go(1)", "description": "protoc-gen-go – Go compiler output filter for the protocol buffer compiler"}
 {"id": 300969, "section": "1", "name": "protoc", "url": "/docs/linux/man/1-protoc/", "title": "protoc(1)", "description": "protoc – compile protocol buffer description files"}
 {"id": 300970, "section": "1", "name": "protoize", "url": "/docs/linux/man/1-protoize/", "title": "protoize(1)", "description": "protoize, unprotoize – automatically add or remove function prototypes"}
-{"id": 300971, "section": "1", "name": "prove", "url": "/docs/linux/man/1-prove/", "title": "prove(1)", "description": ""}
+{"id": 300971, "section": "1", "name": "prove", "url": "/docs/linux/man/1-prove/", "title": "prove(1)", "description": "prove – Run tests through a TAP harness."}
 {"id": 300972, "section": "1", "name": "prover9-interpformat", "url": "/docs/linux/man/1-prover9-interpformat/", "title": "prover9-interpformat(1)", "description": "interpformat – tool for transforming mace4(1) models"}
 {"id": 300973, "section": "1", "name": "prover9-isofilter", "url": "/docs/linux/man/1-prover9-isofilter/", "title": "prover9-isofilter(1)", "description": "isofilter – removes isomorphic structures from mace4(1) models"}
 {"id": 300974, "section": "1", "name": "prover9-isofilter0", "url": "/docs/linux/man/1-prover9-isofilter0/", "title": "prover9-isofilter0(1)", "description": "isofilter – removes isomorphic structures from mace4(1) models"}
@@ -10954,7 +10954,7 @@
 {"id": 302012, "section": "1", "name": "sfconv", "url": "/docs/linux/man/1-sfconv/", "title": "sfconv(1)", "description": "sfconv – A tool for converting the encoding of Standard Format (SF) files"}
 {"id": 302013, "section": "1", "name": "sfconvert", "url": "/docs/linux/man/1-sfconvert/", "title": "sfconvert(1)", "description": "sfconvert – convert audio files"}
 {"id": 302014, "section": "1", "name": "sfddiff", "url": "/docs/linux/man/1-sfddiff/", "title": "sfddiff(1)", "description": "sfddiff – compare two font files"}
-{"id": 302015, "section": "1", "name": "sfdp", "url": "/docs/linux/man/1-sfdp/", "title": "sfdp(1)", "description": "dot – filter for drawing directed graphs neato – filter for drawing undirected graphs twopi – filter for radial layouts of graphs circo – filter for circular layout of graphs fdp – filter for drawi..."}
+{"id": 302015, "section": "1", "name": "sfdp", "url": "/docs/linux/man/1-sfdp/", "title": "sfdp(1)", "description": "dot – filter for drawing directed graphs neato – filter for drawing undirected graphs twopi - filter for radial layouts of graphs circo - filter for circular layout of graphs fdp - filter for drawing undirected graphs sfdp - filter for drawing large undirected graphs patchwork - filter for squarified tree maps osage - filter for array-based layouts"}
 {"id": 302016, "section": "1", "name": "sff2g3", "url": "/docs/linux/man/1-sff2g3/", "title": "sff2g3(1)", "description": "sff2g3 – convert CAPI SFF fax files into G3 fax files"}
 {"id": 302017, "section": "1", "name": "sfinfo", "url": "/docs/linux/man/1-sfinfo/", "title": "sfinfo(1)", "description": "sfinfo – display information about audio files"}
 {"id": 302018, "section": "1", "name": "sfparse", "url": "/docs/linux/man/1-sfparse/", "title": "sfparse(1)", "description": "sfparse – string file parse"}
@@ -10995,7 +10995,7 @@
 {"id": 302053, "section": "1", "name": "shapeclustering", "url": "/docs/linux/man/1-shapeclustering/", "title": "shapeclustering(1)", "description": "shapeclustering – shape clustering training for Tesseract"}
 {"id": 302054, "section": "1", "name": "shares-admin", "url": "/docs/linux/man/1-shares-admin/", "title": "shares-admin(1)", "description": "shares-admin – Shared Folders Administration Tool"}
 {"id": 302055, "section": "1", "name": "sharesec", "url": "/docs/linux/man/1-sharesec/", "title": "sharesec(1)", "description": "sharesec – Set or get share ACLs"}
-{"id": 302056, "section": "1", "name": "shasum", "url": "/docs/linux/man/1-shasum/", "title": "shasum(1)", "description": ""}
+{"id": 302056, "section": "1", "name": "shasum", "url": "/docs/linux/man/1-shasum/", "title": "shasum(1)", "description": "shasum – Print or Check SHA Checksums"}
 {"id": 302057, "section": "1", "name": "shell-quote", "url": "/docs/linux/man/1-shell-quote/", "title": "shell-quote(1)", "description": "shell-quote – quote arguments for safe use, unmodified in a shell command"}
 {"id": 302058, "section": "1", "name": "shell", "url": "/docs/linux/man/1-shell/", "title": "shell(1)", "description": "shell – Print the message of the day and launch a shell"}
 {"id": 302059, "section": "1", "name": "shellcheck", "url": "/docs/linux/man/1-shellcheck/", "title": "shellcheck(1)", "description": ""}
@@ -11394,7 +11394,7 @@
 {"id": 302452, "section": "1", "name": "stream-im6-q16", "url": "/docs/linux/man/1-stream-im6-q16/", "title": "stream-im6-q16(1)", "description": "stream – a lightweight tool to stream one or more pixel components of the image or portion of the image to your choice of storage formats."}
 {"id": 302453, "section": "1", "name": "stream", "url": "/docs/linux/man/1-stream/", "title": "stream(1)", "description": "stream – a lightweight tool to stream one or more pixel components of the image or portion of the image to your choice of storage formats."}
 {"id": 302454, "section": "1", "name": "streamer", "url": "/docs/linux/man/1-streamer/", "title": "streamer(1)", "description": "streamer – record audio and/or video"}
-{"id": 302455, "section": "1", "name": "streamzip", "url": "/docs/linux/man/1-streamzip/", "title": "streamzip(1)", "description": ""}
+{"id": 302455, "section": "1", "name": "streamzip", "url": "/docs/linux/man/1-streamzip/", "title": "streamzip(1)", "description": "streamzip – create a zip file from stdin"}
 {"id": 302456, "section": "1", "name": "strfile", "url": "/docs/linux/man/1-strfile/", "title": "strfile(1)", "description": "strfile – create a random access file for storing strings unstr – dump strings in pointer order"}
 {"id": 302457, "section": "1", "name": "strings", "url": "/docs/linux/man/1-strings/", "title": "strings(1)", "description": "strings – print the sequences of printable characters in files"}
 {"id": 302458, "section": "1", "name": "strip", "url": "/docs/linux/man/1-strip/", "title": "strip(1)", "description": "strip – discard symbols and other data from object files"}
@@ -11992,7 +11992,7 @@
 {"id": 303051, "section": "1", "name": "twistd3", "url": "/docs/linux/man/1-twistd3/", "title": "twistd3(1)", "description": "twistd – run Twisted applications (TACs, TAPs)"}
 {"id": 303052, "section": "1", "name": "twm", "url": "/docs/linux/man/1-twm/", "title": "twm(1)", "description": "twm – Tab Window Manager for the X Window System"}
 {"id": 303053, "section": "1", "name": "twolame", "url": "/docs/linux/man/1-twolame/", "title": "twolame(1)", "description": "twolame – an optimised MPEG Audio Layer 2 (MP2) encoder"}
-{"id": 303054, "section": "1", "name": "twopi", "url": "/docs/linux/man/1-twopi/", "title": "twopi(1)", "description": "dot – filter for drawing directed graphs neato – filter for drawing undirected graphs twopi – filter for radial layouts of graphs circo – filter for circular layout of graphs fdp – filter for drawi..."}
+{"id": 303054, "section": "1", "name": "twopi", "url": "/docs/linux/man/1-twopi/", "title": "twopi(1)", "description": "dot – filter for drawing directed graphs neato – filter for drawing undirected graphs twopi - filter for radial layouts of graphs circo - filter for circular layout of graphs fdp - filter for drawing undirected graphs sfdp - filter for drawing large undirected graphs patchwork - filter for squarified tree maps osage - filter for array-based layouts"}
 {"id": 303055, "section": "1", "name": "txt2man", "url": "/docs/linux/man/1-txt2man/", "title": "txt2man(1)", "description": "txt2man – convert flat ASCII text to man page format"}
 {"id": 303056, "section": "1", "name": "txt2mb", "url": "/docs/linux/man/1-txt2mb/", "title": "txt2mb(1)", "description": "mb2txt, txt2mb – fcitx table related tools"}
 {"id": 303057, "section": "1", "name": "txt2po", "url": "/docs/linux/man/1-txt2po/", "title": "txt2po(1)", "description": "txt2po – Convert plain text (.txt) files to Gettext PO localization files."}
@@ -13099,7 +13099,7 @@
 {"id": 304163, "section": "1", "name": "xwdtopnm", "url": "/docs/linux/man/1-xwdtopnm/", "title": "xwdtopnm(1)", "description": "xwdtopnm – convert a X11 or X10 window dump file into a portable anymap"}
 {"id": 304164, "section": "1", "name": "xwininfo", "url": "/docs/linux/man/1-xwininfo/", "title": "xwininfo(1)", "description": "xwininfo – window information utility for X"}
 {"id": 304165, "section": "1", "name": "xwud", "url": "/docs/linux/man/1-xwud/", "title": "xwud(1)", "description": "xwud – image displayer for X"}
-{"id": 304166, "section": "1", "name": "xxd", "url": "/docs/linux/man/1-xxd/", "title": "xxd(1)", "description": "xxd – make a hexdump or do the reverse."}
+{"id": 304166, "section": "1", "name": "xxd", "url": "/docs/linux/man/1-xxd/", "title": "xxd(1)", "description": "xxd – make a hex dump or do the reverse."}
 {"id": 304167, "section": "1", "name": "xy2sky", "url": "/docs/linux/man/1-xy2sky/", "title": "xy2sky(1)", "description": "xy2sky – Compute RA Dec from X Y using WCS in FITS and IRAF image files"}
 {"id": 304168, "section": "1", "name": "xycpt", "url": "/docs/linux/man/1-xycpt/", "title": "xycpt(1)", "description": "xycpt – generate GMT colour palette table (cpt) files from column data."}
 {"id": 304169, "section": "1", "name": "xyz2grd", "url": "/docs/linux/man/1-xyz2grd/", "title": "xyz2grd(1)", "description": "xyz2grd – Convert data table to a grid file"}
@@ -13218,7 +13218,7 @@
 {"id": 304282, "section": "1", "name": "zip", "url": "/docs/linux/man/1-zip/", "title": "zip(1)", "description": "zip – package and compress (archive) files"}
 {"id": 304283, "section": "1", "name": "zipcloak", "url": "/docs/linux/man/1-zipcloak/", "title": "zipcloak(1)", "description": "zipcloak – encrypt entries in a zipfile"}
 {"id": 304284, "section": "1", "name": "zipcmp", "url": "/docs/linux/man/1-zipcmp/", "title": "zipcmp(1)", "description": "zipcmp – compare contents of zip archives"}
-{"id": 304285, "section": "1", "name": "zipdetails", "url": "/docs/linux/man/1-zipdetails/", "title": "zipdetails(1)", "description": ""}
+{"id": 304285, "section": "1", "name": "zipdetails", "url": "/docs/linux/man/1-zipdetails/", "title": "zipdetails(1)", "description": "zipdetails – display the internal structure of zip files"}
 {"id": 304286, "section": "1", "name": "zipgrep", "url": "/docs/linux/man/1-zipgrep/", "title": "zipgrep(1)", "description": "zipgrep – search files in a ZIP archive for lines matching a pattern"}
 {"id": 304287, "section": "1", "name": "zipinfo", "url": "/docs/linux/man/1-zipinfo/", "title": "zipinfo(1)", "description": "zipinfo – list detailed information about a ZIP archive"}
 {"id": 304288, "section": "1", "name": "zipmerge", "url": "/docs/linux/man/1-zipmerge/", "title": "zipmerge(1)", "description": "zipmerge – merge zip archives"}
@@ -56855,3 +56855,36 @@
 {"id": 351765, "section": "3", "name": "std-codecvt-10", "url": "/docs/linux/man/3-std-codecvt-10/", "title": "std-codecvt-10(3)", "description": "std::wstring_convert<Codecvt,Elem,Wide_alloc,Byte_alloc>::from_bytes – std::wstring_convert<Codecvt,Elem,Wide_alloc,Byte_alloc>::from_bytes"}
 {"id": 352040, "section": "7", "name": "salt", "url": "/docs/linux/man/7-salt/", "title": "salt(7)", "description": "salt – Salt Documentation"}
 {"id": 352041, "section": "2", "name": "close_range", "url": "/docs/linux/man/2-close_range/", "title": "close_range(2)", "description": "close_range – close all file descriptors in a given range"}
+{"id": 352042, "section": "1", "name": "cpan5-42-aarch64-linux-gnu", "url": "/docs/linux/man/1-cpan5-42-aarch64-linux-gnu/", "title": "cpan5.42-aarch64-linux-gnu(1)", "description": "cpan – easily interact with CPAN from the command line"}
+{"id": 352043, "section": "1", "name": "htmltree", "url": "/docs/linux/man/1-htmltree/", "title": "htmltree(1)", "description": "htmltree – Parse the given HTML file(s) and dump the parse tree"}
+{"id": 352044, "section": "1", "name": "perl5-42-aarch64-linux-gnu", "url": "/docs/linux/man/1-perl5-42-aarch64-linux-gnu/", "title": "perl5.42-aarch64-linux-gnu(1)", "description": "perl – The Perl 5 language interpreter"}
+{"id": 352045, "section": "1", "name": "perl5-42-3", "url": "/docs/linux/man/1-perl5-42-3/", "title": "perl5.42.3(1)", "description": "perl – The Perl 5 language interpreter"}
+{"id": 352046, "section": "3", "name": "authen-sasl", "url": "/docs/linux/man/3-authen-sasl/", "title": "Authen::SASL(3)", "description": "Authen::SASL – SASL Authentication framework"}
+{"id": 352047, "section": "3", "name": "authen-sasl-perl", "url": "/docs/linux/man/3-authen-sasl-perl/", "title": "Authen::SASL::Perl(3)", "description": "Authen::SASL::Perl – - Perl implementation of the SASL Authentication framework"}
+{"id": 352048, "section": "3", "name": "authen-sasl-perl-anonymous", "url": "/docs/linux/man/3-authen-sasl-perl-anonymous/", "title": "Authen::SASL::Perl::ANONYMOUS(3)", "description": "Authen::SASL::Perl::ANONYMOUS – Anonymous Authentication class"}
+{"id": 352049, "section": "3", "name": "authen-sasl-perl-cram_md5", "url": "/docs/linux/man/3-authen-sasl-perl-cram_md5/", "title": "Authen::SASL::Perl::CRAM_MD5(3)", "description": "Authen::SASL::Perl::CRAM_MD5 – (DEPRECATED) CRAM MD5 Authentication class"}
+{"id": 352050, "section": "3", "name": "authen-sasl-perl-digest_md5", "url": "/docs/linux/man/3-authen-sasl-perl-digest_md5/", "title": "Authen::SASL::Perl::DIGEST_MD5(3)", "description": "Authen::SASL::Perl::DIGEST_MD5 – (DEPRECATED) Digest MD5 Authentication class"}
+{"id": 352051, "section": "3", "name": "authen-sasl-perl-external", "url": "/docs/linux/man/3-authen-sasl-perl-external/", "title": "Authen::SASL::Perl::EXTERNAL(3)", "description": "Authen::SASL::Perl::EXTERNAL – External Authentication class"}
+{"id": 352052, "section": "3", "name": "authen-sasl-perl-gssapi", "url": "/docs/linux/man/3-authen-sasl-perl-gssapi/", "title": "Authen::SASL::Perl::GSSAPI(3)", "description": "Authen::SASL::Perl::GSSAPI – GSSAPI (Kerberosv5) Authentication class"}
+{"id": 352053, "section": "3", "name": "authen-sasl-perl-login", "url": "/docs/linux/man/3-authen-sasl-perl-login/", "title": "Authen::SASL::Perl::LOGIN(3)", "description": "Authen::SASL::Perl::LOGIN – Login Authentication class"}
+{"id": 352054, "section": "3", "name": "authen-sasl-perl-oauthbearer", "url": "/docs/linux/man/3-authen-sasl-perl-oauthbearer/", "title": "Authen::SASL::Perl::OAUTHBEARER(3)", "description": "Authen::SASL::Perl::OAUTHBEARER – OAUTHBEARER Authentication class"}
+{"id": 352055, "section": "3", "name": "authen-sasl-perl-plain", "url": "/docs/linux/man/3-authen-sasl-perl-plain/", "title": "Authen::SASL::Perl::PLAIN(3)", "description": "Authen::SASL::Perl::PLAIN – Plain Login Authentication class"}
+{"id": 352056, "section": "3", "name": "authen-sasl-perl-xoauth2", "url": "/docs/linux/man/3-authen-sasl-perl-xoauth2/", "title": "Authen::SASL::Perl::XOAUTH2(3)", "description": "Authen::SASL::Perl::XOAUTH2 – XOAUTH2 Authentication class"}
+{"id": 352057, "section": "3", "name": "crypt-urandom", "url": "/docs/linux/man/3-crypt-urandom/", "title": "Crypt::URandom(3)", "description": "Crypt::URandom – Provide non blocking randomness"}
+{"id": 352058, "section": "3", "name": "data-dump", "url": "/docs/linux/man/3-data-dump/", "title": "Data::Dump(3)", "description": "Data::Dump – Pretty printing of data structures"}
+{"id": 352059, "section": "3", "name": "data-dump-filtered", "url": "/docs/linux/man/3-data-dump-filtered/", "title": "Data::Dump::Filtered(3)", "description": "Data::Dump::Filtered – Pretty printing with filtering"}
+{"id": 352060, "section": "3", "name": "data-dump-trace", "url": "/docs/linux/man/3-data-dump-trace/", "title": "Data::Dump::Trace(3)", "description": "Data::Dump::Trace – Helpers to trace function and method calls"}
+{"id": 352061, "section": "3", "name": "date-format", "url": "/docs/linux/man/3-date-format/", "title": "Date::Format(3)", "description": "Date::Format – Date formatting subroutines"}
+{"id": 352062, "section": "3", "name": "date-format-generic", "url": "/docs/linux/man/3-date-format-generic/", "title": "Date::Format::Generic(3)", "description": "Date::Format::Generic – Date formatting subroutines"}
+{"id": 352063, "section": "3", "name": "date-language", "url": "/docs/linux/man/3-date-language/", "title": "Date::Language(3)", "description": "Date::Language – Language specific date formatting and parsing"}
+{"id": 352064, "section": "3", "name": "date-language-afar", "url": "/docs/linux/man/3-date-language-afar/", "title": "Date::Language::Afar(3)", "description": "Date::Language::Afar – Afar localization for Date::Format"}
+{"id": 352065, "section": "3", "name": "date-language-amharic", "url": "/docs/linux/man/3-date-language-amharic/", "title": "Date::Language::Amharic(3)", "description": "Date::Language::Amharic – Amharic localization for Date::Format"}
+{"id": 352066, "section": "3", "name": "date-language-arabic", "url": "/docs/linux/man/3-date-language-arabic/", "title": "Date::Language::Arabic(3)", "description": "Date::Language::Arabic – Arabic localization for Date::Format"}
+{"id": 352067, "section": "3", "name": "date-language-austrian", "url": "/docs/linux/man/3-date-language-austrian/", "title": "Date::Language::Austrian(3)", "description": "Date::Language::Austrian – Austrian localization for Date::Format"}
+{"id": 352068, "section": "3", "name": "date-language-brazilian", "url": "/docs/linux/man/3-date-language-brazilian/", "title": "Date::Language::Brazilian(3)", "description": "Date::Language::Brazilian – Brazilian localization for Date::Format"}
+{"id": 352069, "section": "3", "name": "date-language-bulgarian", "url": "/docs/linux/man/3-date-language-bulgarian/", "title": "Date::Language::Bulgarian(3)", "description": "Date::Language::Bulgarian – localization for Date::Format"}
+{"id": 352070, "section": "3", "name": "date-language-chinese", "url": "/docs/linux/man/3-date-language-chinese/", "title": "Date::Language::Chinese(3)", "description": "Date::Language::Chinese – Chinese localization for Date::Format"}
+{"id": 352071, "section": "3", "name": "date-language-chinese_gb", "url": "/docs/linux/man/3-date-language-chinese_gb/", "title": "Date::Language::Chinese_GB(3)", "description": "Date::Language::Chinese_GB – Chinese localization for Date::Format (GB2312)"}
+{"id": 352072, "section": "3", "name": "date-language-czech", "url": "/docs/linux/man/3-date-language-czech/", "title": "Date::Language::Czech(3)", "description": "Date::Language::Czech – Czech localization for Date::Format"}
+{"id": 352073, "section": "3", "name": "date-language-danish", "url": "/docs/linux/man/3-date-language-danish/", "title": "Date::Language::Danish(3)", "description": "Date::Language::Danish – Danish localization for Date::Format"}
+{"id": 352074, "section": "3", "name": "date-language-dutch", "url": "/docs/linux/man/3-date-language-dutch/", "title": "Date::Language::Dutch(3)", "description": "Date::Language::Dutch – Dutch localization for Date::Format"}
