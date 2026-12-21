@@ -7,140 +7,78 @@ url: "/docs/linux/man/8-blkid/"
 description: "blkid – locate/print block device attributes"
 ---
 
-<p>blkid &#8211; locate/print block device attributes</p>
-<h2>Synopsis</h2>
-<p><code>blkid</code> <code>--label</code> <i>label</i> | <code>--uuid</code> <i>uuid</i> </p>
-<p> <code>blkid</code> [<code>--no-encoding</code> <code>--garbage-collect</code> <code>--list-one</code> <code>--cache-file</code> <i>file</i>] [<code>--output</code> <i>format</i>] [<code>--match-tag</code> <i>tag</i>] [<code>--match-token</code> <i>NAME=value</i>] [<i>device</i>&#8230;] </p>
-<p> <code>blkid</code> <code>--probe</code> [<code>--offset</code> <i>offset</i>] [<code>--output</code> <i>format</i>] [<code>--size</code> <i>size</i>] [<code>--match-tag</code> <i>tag</i>] [<code>--match-types</code> <i>list</i>] [<code>--usages</code> <i>list</i>] [<code>--no-part-details</code>] <i>device</i>&#8230; </p>
-<p> <code>blkid</code> <code>--info</code> [<code>--output format</code>] [<code>--match-tag</code> <i>tag</i>] <i>device</i>&#8230;</p>
-<h2>Description</h2>
-<p>The <code>blkid</code> program is the command-line interface to working with the <code><a href="/docs/linux/man/3-libblkid/">libblkid</a></code>(3) library. It can determine the type of content (e.g., filesystem or swap) that a block device holds, and also the attributes (tokens, NAME=value pairs) from the content metadata (e.g., LABEL or UUID fields). </p>
-<p> <code>It is recommended to use</code> <code><a href="/docs/linux/man/8-lsblk/">lsblk</a></code>(8) <code>command to get information about block devices, or lsblk --fs to get an overview of filesystems, or</code> <code><a href="/docs/linux/man/8-findmnt/">findmnt</a></code>(8) <code>to search in already mounted filesystems.</code></p>
-<dl>
-<dd><code><a href="/docs/linux/man/8-lsblk/">lsblk</a></code>(8) provides more information, better control on output formatting, easy to use in scripts and it does not require root permissions to get actual information. <code>blkid</code> reads information directly from devices and for non-root users it returns cached unverified information. <code>blkid</code> is mostly designed for system services and to test <code><a href="/docs/linux/man/3-libblkid/">libblkid</a></code>(3) functionality.
-</dd></dl>
-<p> When <i>device</i> is specified, tokens from only this device are displayed. It is possible to specify multiple <i>device</i> arguments on the command line. If none is given, all partitions or unpartitioned devices which appear in <i>/proc/partitions</i> are shown, if they are recognized. </p>
-<p> <code>blkid</code> has two main forms of operation: either searching for a device with a specific NAME=value pair, or displaying NAME=value pairs for one or more specified devices. </p>
-<p> For security reasons <code>blkid</code> silently ignores all devices where the probing result is ambivalent (multiple colliding filesystems are detected). The low-level probing mode (<code>-p</code>) provides more information and extra exit status in this case. It&#8217;s recommended to use <code><a href="/docs/linux/man/8-wipefs/">wipefs</a></code>(8) to get a detailed overview and to erase obsolete stuff (magic strings) from the device.</p>
-<h2>Options</h2>
-<p>The <i>size</i> and <i>offset</i> arguments may be followed by the multiplicative suffixes like KiB (=1024), MiB (=1024*1024), and so on for GiB, TiB, PiB, EiB, ZiB and YiB (the &quot;iB&quot; is optional, e.g., &quot;K&quot; has the same meaning as &quot;KiB&quot;), or the suffixes KB (=1000), MB (=1000*1000), and so on for GB, TB, PB, EB, ZB and YB. </p>
-<p> <code>-c</code>, <code>--cache-file</code> <i>cachefile</i></p>
-<dl>
-<dd>Read from <i>cachefile</i> instead of reading from the default cache file (see the CONFIGURATION FILE section for more details). If you want to start with a clean cache (i.e., don&#8217;t report devices previously scanned but not necessarily available at this time), specify <i>/dev/null</i>.</dd></dl>
-<p> <code>-d</code>, <code>--no-encoding</code></p>
-<dl>
-<dd>Don&#8217;t encode non-printing characters. The non-printing characters are encoded by ^ and M- notation by default. Note that the <code>--output udev</code> output format uses a different encoding which cannot be disabled.</dd></dl>
-<p> <code>-D</code>, <code>--no-part-details</code></p>
-<dl>
-<dd>Don&#8217;t print information (PART_ENTRY_* tags) from partition table in low-level probing mode.</dd></dl>
-<p> <code>-g</code>, <code>--garbage-collect</code></p>
-<dl>
-<dd>Perform a garbage collection pass on the blkid cache to remove devices which no longer exist.</dd></dl>
-<p> <code>-h</code>, <code>--help</code></p>
-<dl>
-<dd>Display a usage message and exit.</dd></dl>
-<p> <code>-H</code>, <code>--hint</code> <i>setting</i></p>
-<dl>
-<dd>Set probing hint. The hints are optional way how to force probing functions to check for example another location. The currently supported is &quot;session_offset=<i>number</i>&quot; to set session offset on multi-session UDF.</dd></dl>
-<p> <code>-i</code>, <code>--info</code></p>
-<dl>
-<dd>Display information about I/O Limits (aka I/O topology). The &#8216;export&#8217; output format is automatically enabled. This option can be used together with the <code>--probe</code> option.</dd></dl>
-<p> <code>-k</code>, <code>--list-filesystems</code></p>
-<dl>
-<dd>List all known filesystems and RAIDs and exit.</dd></dl>
-<p> <code>-l</code>, <code>--list-one</code></p>
-<dl>
-<dd>Look up only one device that matches the search parameter specified with the <code>--match-token</code> option. If there are multiple devices that match the specified search parameter, then the device with the highest priority is returned, and/or the first device found at a given priority (but see below note about udev). Device types in order of decreasing priority are: Device Mapper, EVMS, LVM, MD, and finally regular block devices. If this option is not specified, <code>blkid</code> will print all of the devices that match the search parameter. </dd>
-<p> This option forces <code>blkid</code> to use udev when used for LABEL or UUID tokens in <code>--match-token</code>. The goal is to provide output consistent with other utils (like <code><a href="/docs/linux/man/8-mount/">mount</a></code>(8), etc.) on systems where the same tag is used for multiple devices.</dl>
-<p> <code>-L</code>, <code>--label</code> <i>label</i></p>
-<dl>
-<dd>Look up the device that uses this filesystem <i>label</i>; this is equal to <code>--list-one --output device --match-token LABEL=</code><i>label</i>. This lookup method is able to reliably use /dev/disk/by-label udev symlinks (dependent on a setting in <i>/etc/blkid.conf</i>). Avoid using the symlinks directly; it is not reliable to use the symlinks without verification. The <code>--label</code> option works on systems with and without udev. </dd>
-<p> Unfortunately, the original <code><a href="/docs/linux/man/8-blkid/">blkid</a></code>(8) from e2fsprogs uses the <code>-L</code> option as a synonym for <code>-o list</code>. For better portability, use <code>-l -o device -t LABEL=</code><i>label</i> and <code>-o list</code> in your scripts rather than the <code>-L</code> option.</dl>
-<p> <code>-n</code>, <code>--match-types</code> <i>list</i></p>
-<dl>
-<dd>Restrict the probing functions to the specified (comma-separated) <i>list</i> of superblock types (names). The list items may be prefixed with &quot;no&quot; to specify the types which should be ignored. For example: </dd>
-<p> <code>blkid --probe --match-types vfat,ext3,ext4 /dev/sda1</code> </p>
-<p> probes for vfat, ext3 and ext4 filesystems, and </p>
-<p> <code>blkid --probe --match-types nominix /dev/sda1</code> </p>
-<p> probes for all supported formats except minix filesystems. This option is only useful together with <code>--probe</code>.</dl>
-<p> <code>-o</code>, <code>--output</code> <i>format</i></p>
-<dl>
-<dd>Use the specified output format. Note that the order of variables and devices is not fixed. See also option <code>-s</code>. The <i>format</i> parameter may be: </dd>
-<p> <code>full</code></p>
-<dl>
-<dd>print all tags (the default)</dd></dl>
-<p> <code>value</code></p>
-<dl>
-<dd>print the value of the tags</dd></dl>
-<p> <code>list</code></p>
-<dl>
-<dd>print the devices in a user-friendly format; this output format is unsupported for low-level probing (<code>--probe</code> or <code>--info</code>). </dd>
-<p> This output format is <code>DEPRECATED</code> in favour of the <code><a href="/docs/linux/man/8-lsblk/">lsblk</a></code>(8) command.</dl>
-<p> <code>device</code></p>
-<dl>
-<dd>print the device name only; this output format is always enabled for the <code>--label</code> and <code>--uuid</code> options</dd></dl>
-<p> <code>udev</code></p>
-<dl>
-<dd>print key=&quot;value&quot; pairs for easy import into the udev environment; the keys are prefixed by ID_FS_ or ID_PART_ prefixes. The value may be modified to be safe for udev environment; allowed is plain ASCII, hex-escaping and valid UTF-8, everything else (including whitespaces) is replaced with &#8216;_&#8217;. The keys with <i>_ENC</i> postfix use hex-escaping for unsafe chars. </dd>
-<p> The udev output returns the ID_FS_AMBIVALENT tag if more superblocks are detected, and ID_PART_ENTRY_* tags are always returned for all partitions including empty partitions. </p>
-<p> This output format is <code>DEPRECATED</code>.</dl>
-<p> <code>export</code></p>
-<dl>
-<dd>print key=value pairs for easy import into the environment; this output format is automatically enabled when I/O Limits (<code>--info</code> option) are requested. </dd>
-<p> The non-printing characters are encoded by ^ and M- notation and all potentially unsafe characters are escaped.</dl>
-</dl>
-<p> <code>-O</code>, <code>--offset</code> <i>offset</i></p>
-<dl>
-<dd>Probe at the given <i>offset</i> (only useful with <code>--probe</code>). This option can be used together with the <code>--info</code> option.</dd></dl>
-<p> <code>-p</code>, <code>--probe</code></p>
-<dl>
-<dd>Switch to low-level superblock probing mode (bypassing the cache). </dd>
-<p> Note that low-level probing also returns information about partition table type (PTTYPE tag) and partitions (PART_ENTRY_* tags). The tag names produced by low-level probing are based on names used internally by libblkid and it may be different than when executed without <code>--probe</code> (for example PART_ENTRY_UUID= vs PARTUUID=). See also <code>--no-part-details</code>.</dl>
-<p> <code>-s</code>, <code>--match-tag</code> <i>tag</i></p>
-<dl>
-<dd>For each (specified) device, show only the tags that match <i>tag</i>. It is possible to specify multiple <code>--match-tag</code> options. If no tag is specified, then all tokens are shown for all (specified) devices. In order to just refresh the cache without showing any tokens, use <code>--match-tag none</code> with no other options.</dd></dl>
-<p> <code>-S</code>, <code>--size</code> <i>size</i></p>
-<dl>
-<dd>Override the size of device/file (only useful with <code>--probe</code>).</dd></dl>
-<p> <code>-t</code>, <code>--match-token</code> <i>NAME=value</i></p>
-<dl>
-<dd>Search for block devices with tokens named <i>NAME</i> that have the value <i>value</i>, and display any devices which are found. Common values for <i>NAME</i> include <code>TYPE</code>, <code>LABEL</code>, and <code>UUID</code>. If there are no devices specified on the command line, all block devices will be searched; otherwise only the specified devices are searched.</dd></dl>
-<p> <code>-u</code>, <code>--usages</code> <i>list</i></p>
-<dl>
-<dd>Restrict the probing functions to the specified (comma-separated) <i>list</i> of &quot;usage&quot; types. Supported usage types are: filesystem, raid, crypto and other. The list items may be prefixed with &quot;no&quot; to specify the usage types which should be ignored. For example: </dd>
-<p> <code>blkid --probe --usages filesystem,other /dev/sda1</code> </p>
-<p> probes for all filesystem and other (e.g., swap) formats, and </p>
-<p> <code>blkid --probe --usages noraid /dev/sda1</code> </p>
-<p> probes for all supported formats except RAIDs. This option is only useful together with <code>--probe</code>.</dl>
-<p> <code>-U</code>, <code>--uuid</code> <i>uuid</i></p>
-<dl>
-<dd>Look up the device that uses this filesystem <i>uuid</i>. For more details see the <code>--label</code> option.</dd></dl>
-<p> <code>-V</code>, <code>--version</code></p>
-<dl>
-<dd>Display version number and exit.</dd></dl>
-<h2>Exit Status</h2>
-<p>If the specified device or device addressed by specified token (option <code>--match-token</code>) was found and it&#8217;s possible to gather any information about the device, an exit status 0 is returned. Note the option <code>--match-tag</code> filters output tags, but it does not affect exit status. </p>
-<p> If the specified token was not found, or no (specified) devices could be identified, or it is impossible to gather any information about the device identifiers or device content an exit status of 2 is returned. </p>
-<p> For usage or other errors, an exit status of 4 is returned. </p>
-<p> If an ambivalent probing result was detected by low-level probing mode (<code>-p</code>), an exit status of 8 is returned.</p>
-<h2>Configuration File</h2>
-<p>The standard location of the <i>/etc/blkid.conf</i> config file can be overridden by the environment variable BLKID_CONF. The following options control the libblkid library: </p>
-<p> <i>SEND_UEVENT=&lt;yes|not&gt;</i></p>
-<dl>
-<dd>Sends uevent when <i>/dev/disk/by-{label,uuid,partuuid,partlabel}/</i> symlink does not match with LABEL, UUID, PARTUUID or PARTLABEL on the device. Default is &quot;yes&quot;.</dd></dl>
-<p> <i>CACHE_FILE=&lt;path&gt;</i></p>
-<dl>
-<dd>Overrides the standard location of the cache file. This setting can be overridden by the environment variable <code>BLKID_FILE</code>. Default is <i>/run/blkid/blkid.tab</i>, or <i>/etc/blkid.tab</i> on systems without a <i>/run</i> directory.</dd></dl>
-<p> <i>EVALUATE=&lt;methods&gt;</i></p>
-<dl>
-<dd>Defines LABEL and UUID evaluation method(s). Currently, the libblkid library supports the &quot;udev&quot; and &quot;scan&quot; methods. More than one method may be specified in a comma-separated list. Default is &quot;udev,scan&quot;. The &quot;udev&quot; method uses udev <i>/dev/disk/by-*</i> symlinks and the &quot;scan&quot; method scans all block devices from the <i>/proc/partitions</i> file.</dd></dl>
-<h2>Environment</h2>
-<p>Setting <i>LIBBLKID_DEBUG=all</i> enables debug output.</p>
-<h2>Authors</h2>
-<p><code>blkid</code> was written by Andreas Dilger for libblkid and improved by Theodore Ts&#8217;o and Karel Zak.</p>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/3-libblkid/">libblkid</a></code>(3), <code><a href="/docs/linux/man/8-findfs/">findfs</a></code>(8), <code><a href="/docs/linux/man/8-lsblk/">lsblk</a></code>(8), <code><a href="/docs/linux/man/8-wipefs/">wipefs</a></code>(8)</p>
-<h2>Reporting Bugs</h2>
-<p>For bug reports, use the issue tracker at <i></i> &lt;<a rel="nofollow" href="https://github.com/karelzak/util-linux/issues">https://github.com/karelzak/util-linux/issues</a>&gt;.</p>
-<h2>Availability</h2>
-<p>The <code>blkid</code> command is part of the util-linux package which can be downloaded from <i>Linux Kernel Archive</i> &lt;<a rel="nofollow" href="https://www.kernel.org/pub/linux/utils/util-linux/">https://www.kernel.org/pub/linux/utils/util-linux/</a>&gt;.</p>
+<p>blkid – locate/print block device attributes</p> <h2>SYNOPSIS</h2>
+<p>blkid --label label | --uuid uuid</p><p>blkid [--no-encoding --garbage-collect --list-one --cache-file file] [--output format] [--match-tag tag] [--match-token NAME=value] [device...]</p><p>blkid --probe [--offset offset] [--output format] [--size size] [--match-tag tag] [--match-types list] [--usages list] [--no-part-details] device...</p><p>blkid --info [--output format] [--match-tag tag] device...</p><h2>DESCRIPTION</h2>
+<p>The <b>blkid</b> program is the command-line interface to working with the <b><a href="/docs/linux/man/3-libblkid/">libblkid</a></b>(3) library. It can determine the type of content (e.g., filesystem or swap) that a block device holds, and also the attributes (tokens, NAME=value pairs) from the content metadata (e.g., LABEL or UUID fields).</p>
+<p><b>It is recommended to use</b> <b><a href="/docs/linux/man/8-lsblk/">lsblk</a></b>(8) <b>command to get information about block devices, or lsblk --fs to get an overview of filesystems, or</b> <b><a href="/docs/linux/man/8-findmnt/">findmnt</a></b>(8) <b>to search in already mounted filesystems.</b></p> <p><b><a href="/docs/linux/man/8-lsblk/">lsblk</a></b>(8) provides more information, better control on output formatting, easy to use in scripts and it does not require root permissions to get actual information. <b>blkid</b> reads information directly from devices and for non-root users it returns cached unverified information. <b>blkid</b> is mostly designed for system services and to test <b><a href="/docs/linux/man/3-libblkid/">libblkid</a></b>(3) functionality. <br/>
+</p> <p>When <i>device</i> is specified, tokens from only this device are displayed. It is possible to specify multiple <i>device</i> arguments on the command line. If none is given, all partitions or unpartitioned devices which appear in <i>/proc/partitions</i> are shown, if they are recognized.</p>
+<p><b>blkid</b> has two main forms of operation: either searching for a device with a specific NAME=value pair, or displaying NAME=value pairs for one or more specified devices.</p>
+<p>For security reasons <b>blkid</b> silently ignores all devices where the probing result is ambivalent (multiple colliding filesystems are detected). The low-level probing mode (<b>-p</b>) provides more information and extra exit status in this case. It’s recommended to use <b><a href="/docs/linux/man/8-wipefs/">wipefs</a></b>(8) to get a detailed overview and to erase obsolete stuff (magic strings) from the device.</p> <h2>OPTIONS</h2>
+<p>The <i>size</i> and <i>offset</i> arguments may be followed by the multiplicative suffixes like KiB (=1024), MiB (=1024*1024), and so on for GiB, TiB, PiB, EiB, ZiB and YiB (the &quot;iB&quot; is optional, e.g., &quot;K&quot; has the same meaning as &quot;KiB&quot;), or the suffixes KB (=1000), MB (=1000*1000), and so on for GB, TB, PB, EB, ZB and YB.</p>
+<p><b>-c</b>, <b>--cache-file</b> <i>cachefile</i></p>
+<p>Read from <i>cachefile</i> instead of reading from the default cache file (see the <b>CONFIGURATION FILE</b> section for more details). If you want to start with a clean cache (i.e., don’t report devices previously scanned but not necessarily available at this time), specify <i>/dev/null</i>.</p>
+<p><b>-d</b>, <b>--no-encoding</b></p>
+<p>Don’t encode non-printing characters. The non-printing characters are encoded by ^ and M- notation by default. Note that the <b>--output udev</b> output format uses a different encoding which cannot be disabled.</p>
+<p><b>-D</b>, <b>--no-part-details</b></p>
+<p>Don’t print information (PART_ENTRY_* tags) from partition table in low-level probing mode.</p>
+<p><b>-g</b>, <b>--garbage-collect</b></p>
+<p>Perform a garbage collection pass on the blkid cache to remove devices which no longer exist.</p>
+<p><b>-H</b>, <b>--hint</b> <i>setting</i></p>
+<p>Set probing hint. The hints are an optional way to force probing functions to check, for example, another location. The currently supported is &quot;session_offset=<i>number</i>&quot; to set session offset on multi-session UDF.</p>
+<p><b>-i</b>, <b>--info</b></p>
+<p>Display information about I/O Limits (aka I/O topology). The 'export' output format is automatically enabled. This option can be used together with the <b>--probe</b> option.</p>
+<p><b>-k</b>, <b>--list-filesystems</b></p>
+<p>List all known filesystems and RAIDs and exit.</p>
+<p><b>-l</b>, <b>--list-one</b></p>
+<p>Look up only one device that matches the search parameter specified with the <b>--match-token</b> option. If there are multiple devices that match the specified search parameter, then the device with the highest priority is returned, and/or the first device found at a given priority (but see below note about udev). Device types in order of decreasing priority are: Device Mapper, EVMS, LVM, MD, and finally regular block devices. If this option is not specified, <b>blkid</b> will print all of the devices that match the search parameter.</p><p>This option forces <b>blkid</b> to use udev when used for LABEL or UUID tokens in <b>--match-token</b>. The goal is to provide output consistent with other utils (like <b><a href="/docs/linux/man/8-mount/">mount</a></b>(8), etc.) on systems where the same tag is used for multiple devices.</p> <p><b>-L</b>, <b>--label</b> <i>label</i></p>
+<p>Look up the device that uses this filesystem <i>label</i>; this is equal to <b>--list-one --output device --match-token LABEL=</b><i>label</i>. This lookup method is able to reliably use /dev/disk/by-label udev symlinks (dependent on a setting in <i>/etc/blkid.conf</i>). Avoid using the symlinks directly; it is not reliable to use the symlinks without verification. The <b>--label</b> option works on systems with and without udev.</p><p>Unfortunately, the original <b><a href="/docs/linux/man/8-blkid/">blkid</a></b>(8) from e2fsprogs uses the <b>-L</b> option as a synonym for <b>-o list</b>. For better portability, use <b>-l -o device -t LABEL=</b><i>label</i> and <b>-o list</b> in your scripts rather than the <b>-L</b> option.</p> <p><b>-n</b>, <b>--match-types</b> <i>list</i></p>
+<p>Restrict the probing functions to the specified (comma-separated) <i>list</i> of superblock types (names). The list items may be prefixed with &quot;no&quot; to specify the types which should be ignored. For example:</p><p><b>blkid --probe --match-types vfat,ext3,ext4 /dev/sda1</b></p>
+<p>probes for vfat, ext3 and ext4 filesystems, and</p>
+<p><b>blkid --probe --match-types nominix /dev/sda1</b></p>
+<p>probes for all supported formats except minix filesystems. This option is only useful together with <b>--probe</b>.</p> <p><b>-o</b>, <b>--output</b> <i>format</i></p>
+<p>Use the specified output format. Note that the order of variables and devices is not fixed. See also option <b>-s</b>. The <i>format</i> parameter may be:</p><p><b>full</b></p>
+<p>print all tags (the default)</p>
+<p><b>value</b></p>
+<p>print the value of the tags</p>
+<p><b>list</b></p>
+<p>print the devices in a user-friendly format; this output format is unsupported for low-level probing (<b>--probe</b> or <b>--info</b>).</p><p>This output format is <b>DEPRECATED</b> in favour of the <b><a href="/docs/linux/man/8-lsblk/">lsblk</a></b>(8) command.</p> <p><b>device</b></p>
+<p>print the device name only; this output format is always enabled for the <b>--label</b> and <b>--uuid</b> options</p>
+<p><b>udev</b></p>
+<p>print key=&quot;value&quot; pairs for easy import into the udev environment; the keys are prefixed by ID_FS_ or ID_PART_ prefixes. The value may be modified to be safe for udev environment; allowed is plain ASCII, hex-escaping and valid UTF-8, everything else (including whitespaces) is replaced with '_'. The keys with <i>_ENC</i> postfix use hex-escaping for unsafe chars.</p><p>The udev output returns the ID_FS_AMBIVALENT tag if more superblocks are detected, and ID_PART_ENTRY_* tags are always returned for all partitions including empty partitions.</p>
+<p>This output format is <b>DEPRECATED</b>.</p> <p><b>export</b></p>
+<p>print key=value pairs for easy import into the environment; this output format is automatically enabled when I/O Limits (<b>--info</b> option) are requested.</p><p>The non-printing characters are encoded by ^ and M- notation and all potentially unsafe characters are escaped.</p> <p><b>json</b></p>
+<p>Print the tags entries in JSON objects.</p> <p><b>-O</b>, <b>--offset</b> <i>offset</i></p>
+<p>Probe at the given <i>offset</i> (only useful with <b>--probe</b>). This option can be used together with the <b>--info</b> option.</p>
+<p><b>-p</b>, <b>--probe</b></p>
+<p>Switch to low-level superblock probing mode (bypassing the cache).</p><p>Note that low-level probing also returns information about partition table type (PTTYPE tag) and partitions (PART_ENTRY_* tags). The tag names produced by low-level probing are based on names used internally by libblkid and it may be different than when executed without <b>--probe</b> (for example PART_ENTRY_UUID= vs PARTUUID=). See also <b>--no-part-details</b>.</p> <p><b>-s</b>, <b>--match-tag</b> <i>tag</i></p>
+<p>For each (specified) device, show only the tags that match <i>tag</i>. It is possible to specify multiple <b>--match-tag</b> options. If no tag is specified, then all tokens are shown for all (specified) devices. In order to just refresh the cache without showing any tokens, use <b>--match-tag none</b> with no other options.</p>
+<p><b>-S</b>, <b>--size</b> <i>size</i></p>
+<p>Override the size of device/file (only useful with <b>--probe</b>).</p>
+<p><b>-t</b>, <b>--match-token</b> <i>NAME=value</i></p>
+<p>Search for block devices with tokens named <i>NAME</i> that have the value <i>value</i>, and display any devices which are found. Common values for <i>NAME</i> include <b>TYPE</b>, <b>LABEL</b>, and <b>UUID</b>. If there are no devices specified on the command line, all block devices will be searched; otherwise only the specified devices are searched.</p>
+<p><b>-u</b>, <b>--usages</b> <i>list</i></p>
+<p>Restrict the probing functions to the specified (comma-separated) <i>list</i> of &quot;usage&quot; types. Supported usage types are: filesystem, raid, crypto and other. The list items may be prefixed with &quot;no&quot; to specify the usage types which should be ignored. For example:</p><p><b>blkid --probe --usages filesystem,other /dev/sda1</b></p>
+<p>probes for all filesystem and other (e.g., swap) formats, and</p>
+<p><b>blkid --probe --usages noraid /dev/sda1</b></p>
+<p>probes for all supported formats except RAIDs. This option is only useful together with <b>--probe</b>.</p> <p><b>-U</b>, <b>--uuid</b> <i>uuid</i></p>
+<p>Look up the device that uses this filesystem <i>uuid</i>. For more details see the <b>--label</b> option.</p>
+<p><b>-h</b>, <b>--help</b></p>
+<p>Display help text and exit.</p>
+<p><b>-V</b>, <b>--version</b></p>
+<p>Display version and exit.</p> <h2>EXIT STATUS</h2>
+<p>If the specified device or device addressed by specified token (option <b>--match-token</b>) was found and it’s possible to gather any information about the device, an exit status 0 is returned. Note the option <b>--match-tag</b> filters output tags, but it does not affect exit status.</p>
+<p>If the specified token was not found, or no (specified) devices could be identified, or it is impossible to gather any information about the device identifiers or device content an exit status of 2 is returned.</p>
+<p>For usage or other errors, an exit status of 4 is returned.</p>
+<p>If an ambivalent probing result was detected by low-level probing mode (<b>-p</b>), an exit status of 8 is returned.</p> <h2>CONFIGURATION FILE</h2>
+<p>The standard location of the <i>/etc/blkid.conf</i> config file can be overridden by the environment variable <b>BLKID_CONF</b>. The following options control the libblkid library:</p>
+<p><i>SEND_UEVENT=&lt;yes|not&gt;</i></p>
+<p>Sends uevent when <i>/dev/disk/by-{label,uuid,partuuid,partlabel}/</i> symlink does not match with LABEL, UUID, PARTUUID or PARTLABEL on the device. Default is &quot;yes&quot;.</p>
+<p><i>CACHE_FILE=&lt;path&gt;</i></p>
+<p>Overrides the standard location of the cache file. This setting can be overridden by the environment variable <b>BLKID_FILE</b>. Default is <i>/run/blkid/blkid.tab</i>, or <i>/etc/blkid.tab</i> on systems without a <i>/run</i> directory.</p>
+<p><i>EVALUATE=&lt;methods&gt;</i></p>
+<p>Defines LABEL and UUID evaluation method(s). Currently, the libblkid library supports the &quot;udev&quot; and &quot;scan&quot; methods. More than one method may be specified in a comma-separated list. Default is &quot;udev,scan&quot;. The &quot;udev&quot; method uses udev <i>/dev/disk/by-*</i> symlinks and the &quot;scan&quot; method scans all block devices from the <i>/proc/partitions</i> file.</p> <h2>ENVIRONMENT</h2>
+<p>Setting <i>LIBBLKID_DEBUG=all</i> enables debug output.</p> <h2>AUTHORS</h2>
+<p><b>blkid</b> was written by Andreas Dilger for libblkid and improved by Theodore Ts’o and Karel Zak.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/3-libblkid/">libblkid</a></b>(3), <b><a href="/docs/linux/man/8-findfs/">findfs</a></b>(8), <b><a href="/docs/linux/man/8-lsblk/">lsblk</a></b>(8), <b><a href="/docs/linux/man/8-wipefs/">wipefs</a></b>(8)</p> <h2>REPORTING BUGS</h2>
+<p>For bug reports, use the <i>issue tracker</i> &lt;https://github.com/util-linux/util-linux/issues&gt;.</p> <h2>AVAILABILITY</h2>
+<p>The <b>blkid</b> command is part of the util-linux package which can be downloaded from <i>Linux Kernel Archive</i> &lt;https://www.kernel.org/pub/linux/utils/util-linux/&gt;.</p>

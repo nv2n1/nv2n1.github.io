@@ -7,306 +7,463 @@ url: "/docs/linux/man/8-bridge/"
 description: "bridge – show / manipulate bridge addresses and devices"
 ---
 
-<p>bridge &#8211; show / manipulate bridge addresses and devices</p>
-<h2>Synopsis</h2>
-<pre><code>bridge
-[ OPTIONS ] OBJECT { COMMAND |
-    help }
-OBJECT := {
-    link | fdb | mdb | vlan | monitor }
-OPTIONS := {
-    -V[ersion] |
-    -s[tatistics] |
-    -n[etns] name |
-    -b[atch] filename |
-    -c[olor] |
-    -p[retty] |
-    -j[son] |
-    -o[neline] }</code></pre>
-<p> <code>bridge link set</code> <code>dev</code> <i>DEV</i> [ <code>cost</code> <i>COST</i> ] [ <code>priority</code> <i>PRIO</i> ] [ <code>state</code> <i>STATE</i> ] [ <code>guard</code> { <code>on</code> | <code>off</code> } ] [ <code>hairpin</code> { <code>on</code> | <code>off</code> } ] [ <code>fastleave</code> { <code>on</code> | <code>off</code> } ] [ <code>root_block</code> { <code>on</code> | <code>off</code> } ] [ <code>learning</code> { <code>on</code> | <code>off</code> } ] [ <code>learning_sync</code> { <code>on</code> | <code>off</code> } ] [ <code>flood</code> { <code>on</code> | <code>off</code> } ] [ <code>hwmode</code> { <code>vepa</code> | <code>veb</code> } ] [ <code>mcast_flood</code> { <code>on</code> | <code>off</code> } ] [ <code>mcast_to_unicast</code> { <code>on</code> | <code>off</code> } ] [ <code>neigh_suppress</code> { <code>on</code> | <code>off</code> } ] [ <code>vlan_tunnel</code> { <code>on</code> | <code>off</code> } ] [ <code>isolated</code> { <code>on</code> | <code>off</code> } ] [ <code>backup_port</code> <i>DEVICE</i> ] [ <code>nobackup_port</code> ] [ <code>self</code> ] [ <code>master</code> ]<br/>
- <code>bridge link</code> [ <code>show</code> ] [ <code>dev</code> <i>DEV</i> ] </p>
-<pre><code>bridge fdb { add | append | del | replace }
-LLADDR
-dev
-DEV {
-    local | static | dynamic } [
-self ] [ master ] [ router ] [ use ] [ extern_learn ] [ sticky ] [
-src_vni
-VNI ] { [
-    dst
-    IPADDR ] [
-    vni
-    VNI ] [
-    port
-    PORT ] [
-    via
-    DEVICE ] |
-    nhid
-    NHID }</code></pre>
-<p> <code>bridge fdb</code> [ [ <code>show</code> ] [ <code>br</code> <i>BRDEV</i> ] [ <code>brport</code> <i>DEV</i> ] [ <code>vlan</code> <i>VID</i> ] [ <code>state</code> <i>STATE</i> ] [ <code>dynamic</code> <i>] ]</i><br/>
- <code>bridge fdb get</code> [ <code>to</code> <i>]</i> <i>LLADDR [ </i> <code>br</code> <i>BRDEV</i> ] <code>{ brport | dev }</code> <i>DEV</i> [ <code>vlan</code> <i>VID</i> ] [ <code>vni</code> <i>VNI</i> ] [ <code>self</code> ] [ <code>master</code> ] [ <code>dynamic</code> ]<br/>
- <code>bridge mdb</code> { <code>add</code> | <code>del</code> } <code>dev</code> <i>DEV</i> <code>port</code> <i>PORT</i> <code>grp</code> <i>GROUP</i> [ <code>src</code> <i>SOURCE</i> ] [ <code>permanent</code> | <code>temp</code> ] [ <code>vid</code> <i>VID</i> ]<br/>
- <code>bridge mdb show </code>[ <code>dev</code> <i>DEV</i> ]<br/>
- <code>bridge vlan</code> { <code>add</code> | <code>del</code> } <code>dev</code> <i>DEV</i> <code>vid</code> <i>VID</i> [ <code>tunnel_info</code> <i>TUNNEL_ID</i> ] [ <code>pvid</code> ] [ <code>untagged</code> ] [ <code>self</code> ] [ <code>master</code> ]<br/>
- <code>bridge vlan set</code> <code>dev</code> <i>DEV</i> <code>vid</code> <i>VID</i> [ <code>state</code> <i>STP_STATE</i> ]<br/>
- <code>bridge vlan</code> [ <code>show</code> | <code>tunnelshow</code> ] [ <code>dev</code> <i>DEV</i> ]<br/>
- <code>bridge monitor</code> [ <code>all</code> | <code>neigh</code> | <code>link</code> | <code>mdb</code> | <code>vlan</code> ] </p>
-<h2>Options</h2>
-<dl>
-<dt><code>-V</code>,<code> -Version</code></dt>
-<dd>print the version of the <code>bridge</code> utility and exit. </dd>
-<dt><code>-s</code>,<code> -stats,</code> -statistics</dt>
-<dd>output more information. If this option is given multiple times, the amount of information increases. As a rule, the information is statistics or some time values. </dd>
-<dt><code>-d</code>,<code> -details</code></dt>
-<dd>print detailed information about bridge vlan filter entries or MDB router ports. </dd>
-<dt><code>-n</code>,<code> -net</code>,<code> -netns </code>&lt;NETNS&gt;</dt>
-<dd>switches <code>bridge</code> to the specified network namespace <i>NETNS</i>. Actually it just simplifies executing of: </dd>
-<p> <code>ip netns exec</code> <i>NETNS</i> <code>bridge</code> [ <i>OPTIONS</i> ] <i>OBJECT</i> { <i>COMMAND</i> | <code>help</code> } </p>
-<p> to </p>
-<p> <code>bridge</code> -n[etns] <i>NETNS</i> [ <i>OPTIONS</i> ] <i>OBJECT</i> { <i>COMMAND</i> | <code>help</code> } </p>
-<dt><code>-b,</code> -batch <code>&lt;FILENAME&gt;</code></dt>
-<dd>Read commands from provided file or standard input and invoke them. First failure will cause termination of bridge command. </dd>
-<dt><code>-force</code></dt>
-<dd>Don&#8217;t terminate bridge command on errors in batch mode. If there were any errors during execution of the commands, the application return code will be non zero. </dd>
-<dt><code>-c</code>[<code>color</code>][<code>=</code>{<code>always</code>|<code>auto</code>|<code>never</code>}</dt>
-<dd>Configure color output. If parameter is omitted or <code>always</code>, color output is enabled regardless of stdout state. If parameter is <code>auto</code>, stdout is checked to be a terminal before enabling color output. If parameter is <code>never</code>, color output is disabled. If specified multiple times, the last one takes precedence. This flag is ignored if <code>-json</code> is also given. </dd>
-<dt><code>-j,</code> -json</dt>
-<dd>Output results in JavaScript Object Notation (JSON). </dd>
-<dt><code>-p,</code> -pretty</dt>
-<dd>When combined with -j generate a pretty JSON output. </dd>
-<dt><code>-o,</code> -oneline</dt>
-<dd>output each record on a single line, replacing line feeds with the <code>&#8216;\&#8217;</code> character. This is convenient when you want to count records with <code><a href="/docs/linux/man/1-wc/">wc</a></code>(1) or to <code><a href="/docs/linux/man/1-grep/">grep</a></code>(1) the output. </dd>
+<p>bridge – show / manipulate bridge addresses and devices</p> <h2>SYNOPSIS</h2>
+<p>bridge [ OPTIONS ] OBJECT { COMMAND | help }</p><p>OBJECT := { link | fdb | mdb | vlan | vni | monitor }</p><p>OPTIONS := { -V[ersion] | -s[tatistics] | -n[etns] name | -b[atch] filename | -com[pressvlans] | -c[olor] | -p[retty] | -j[son] | -o[neline] }</p><p>bridge link set dev DEV [ cost COST ] [ priority PRIO ] [ state STATE ] [ guard { on | off } ] [ hairpin { on | off } ] [ fastleave { on | off } ] [ root_block { on | off } ] [ learning { on | off } ] [ learning_sync { on | off } ] [ flood { on | off } ] [ hwmode { vepa | veb } ] [ bcast_flood { on | off } ] [ mcast_flood { on | off } ] [ mcast_max_groups MAX_GROUPS ] [ mcast_router MULTICAST_ROUTER ] [ mcast_to_unicast { on | off } ] [ neigh_suppress { on | off } ] [ neigh_vlan_suppress { on | off } ] [ neigh_forward_grat { on | off } ] [ vlan_tunnel { on | off } ] [ isolated { on | off } ] [ locked { on | off } ] [ mab { on | off } ] [ backup_port DEVICE ] [ nobackup_port ] [ backup_nhid NHID ] [ self ] [ master ]</p><p>bridge link [ show ] [ dev DEV ] [ master DEVICE ]</p><p>bridge fdb { add | append | del | replace } LLADDR dev DEV { local | static | dynamic } [ self ] [ master ] [ router ] [ use ] [ extern_learn ] [ sticky ] [ src_vni VNI ] { [ dst IPADDR ] [ vni VNI ] [ port PORT ] [ via DEVICE ] | nhid NHID } [ activity_notify ] [ inactive ] [ norefresh ]</p><p>bridge fdb [ [ show ] [ br BRDEV ] [ brport DEV ] [ vlan VID ] [ state STATE ] [ dynamic ] ]</p><p>bridge fdb get [ to ] LLADDR [ br BRDEV ] { brport | dev } DEV [ vlan VID ] [ vni VNI ] [ self ] [ master ] [ dynamic ]</p><p>bridge fdb flush dev DEV [ brport DEV ] [ vlan VID ] [ src_vni VNI ] [ nhid NHID ] [ vni VNI ] [ port PORT ] [ dst IPADDR ] [ self ] [ master ] [ [no]permanent | [no]static | [no]dynamic ] [ [no]added_by_user ] [ [no]extern_learn ] [ [no]sticky ] [ [no]offloaded ] [ [no]router ]</p><p>bridge mdb { add | del | replace } dev DEV port PORT grp GROUP [ src SOURCE ] [ permanent | temp ] [ vid VID ] [ filter_mode { include | exclude } ] [ source_list SOURCE_LIST ] [ proto PROTO ] [ dst IPADDR ] [ dst_port DST_PORT ] [ vni VNI ] [ src_vni SRC_VNI ] [ via DEV ]</p><p>bridge mdb show [ dev DEV ]</p><p>bridge mdb get dev DEV grp GROUP [ src SOURCE ] [ vid VID ] [ src_vni SRC_VNI ]</p><p>bridge mdb flush dev DEV [ port PORT ] [ vid VID ] [ src_vni SRC_VNI ] [ proto PROTO ] [ [no]permanent ] [ dst IPADDR ] [ dst_port DST_PORT ] [ vni VNI ]</p><p>bridge mst set dev DEV msti MSTI state STP_STATE</p><p>bridge mst [ [ show ] [ dev DEV ] ]</p><p>bridge vlan { add | del } dev DEV vid VID [ tunnel_info TUNNEL_ID ] [ pvid ] [ untagged ] [ self ] [ master ]</p><p>bridge vlan set dev DEV vid VID [ state STP_STATE ] [ mcast_max_groups MAX_GROUPS ] [ mcast_router MULTICAST_ROUTER ] [ neigh_suppress { on | off } ] [ neigh_forward_grat { on | off } ]</p><p>bridge vlan [ show | tunnelshow ] [ dev DEV ]</p><p>bridge vlan global set dev DEV vid VID [ mcast_snooping MULTICAST_SNOOPING ] [ mcast_querier MULTICAST_QUERIER ] [ mcast_igmp_version IGMP_VERSION ] [ mcast_mld_version MLD_VERSION ] [ mcast_last_member_count LAST_MEMBER_COUNT ] [ mcast_last_member_interval LAST_MEMBER_INTERVAL ] [ mcast_startup_query_count STARTUP_QUERY_COUNT ] [ mcast_startup_query_interval STARTUP_QUERY_INTERVAL ] [ mcast_membership_interval MEMBERSHIP_INTERVAL ] [ mcast_querier_interval QUERIER_INTERVAL ] [ mcast_query_interval QUERY_INTERVAL ] [ mcast_query_response_interval QUERY_RESPONSE_INTERVAL ] [ msti MSTI ]</p><p>bridge vlan global [ show ] [ dev DEV ] [ vid VID ]</p><p>bridge vlan show [ dev DEV ]</p><p>bridge vni { add | del } dev DEV vni VNI [ { group | remote } IPADDR ]</p><p>bridge vni show [ dev DEV ]</p><p>bridge monitor [ all | neigh | link | mdb | vlan ]</p><h2>OPTIONS</h2>
+<dl> 
+<dt><b>-V</b>,<b> -Version</b></dt> 
+<dd>print the version of the <b>bridge</b> utility and exit.  </dd> 
+<dt><b>-s</b>,<b> -stats</b>,<b> -statistics</b></dt> 
+<dd>output more information. If this option is given multiple times, the amount of information increases. As a rule, the information is statistics or some time values.  </dd> 
+<dt><b>-d</b>,<b> -details</b></dt> 
+<dd>print detailed information about bridge vlan filter entries or MDB router ports.  </dd> 
+<dt><b>-n</b>,<b> -net</b>,<b> -netns </b>&lt;NETNS&gt;</dt> 
+<dd>switches <b>bridge</b> to the specified network namespace <i>NETNS</i>. Actually it just simplifies executing of: <p><b>ip netns exec</b> <i>NETNS</i> <b>bridge</b> [ <i>OPTIONS</i> ] <i>OBJECT</i> { <i>COMMAND</i> | <b>help</b> }</p> <p>to</p> <p><b>bridge</b> -n[etns] <i>NETNS</i> [ <i>OPTIONS</i> ] <i>OBJECT</i> { <i>COMMAND</i> | <b>help</b> }</p>  </dd> 
+<dt><b>-b</b>,<b> -batch </b>&lt;FILENAME&gt;</dt> 
+<dd>Read commands from provided file or standard input and invoke them. First failure will cause termination of bridge command.  </dd> 
+<dt><b>-force</b></dt> 
+<dd>Don't terminate bridge command on errors in batch mode. If there were any errors during execution of the commands, the application return code will be non zero.  </dd> 
+<dt><b>-com</b>,<b> -compressvlans</b></dt> 
+<dd>Show compressed VLAN list. It will show continuous VLANs with the range instead of separated VLANs. Default is off.  </dd> 
+<dt><b>-c</b>[<b>color</b>][<b>=</b>{<b>always</b>|<b>auto</b>|<b>never</b>}</dt> 
+<dd>Configure color output. If parameter is omitted or <b>always</b>, color output is enabled regardless of stdout state. If parameter is <b>auto</b>, stdout is checked to be a terminal before enabling color output. If parameter is <b>never</b>, color output is disabled. If specified multiple times, the last one takes precedence. This flag is ignored if <b>-json</b> is also given.  </dd> 
+<dt><b>-j</b>,<b> -json</b></dt> 
+<dd>Output results in JavaScript Object Notation (JSON).  </dd> 
+<dt><b>-p</b>,<b> -pretty</b></dt> 
+<dd>When combined with -j generate a pretty JSON output.  </dd> 
+<dt><b>-o</b>,<b> -oneline</b></dt> 
+<dd>output each record on a single line, replacing line feeds with the <b>'\'</b> character. This is convenient when you want to count records with <b><a href="/docs/linux/man/1-wc/">wc</a></b>(1) or to <b><a href="/docs/linux/man/1-grep/">grep</a></b>(1) the output.   </dd>
+</dl> <h2>BRIDGE - COMMAND SYNTAX</h2> <h3><i>OBJECT</i></h3>
+<dl> 
+<dt><b>link</b></dt> 
+<dd>- Bridge port.  </dd> 
+<dt><b>fdb</b></dt> 
+<dd>- Forwarding Database entry.  </dd> 
+<dt><b>mdb</b></dt> 
+<dd>- Multicast group database entry.  </dd> 
+<dt><b>vlan</b></dt> 
+<dd>- VLAN filter list.  </dd> 
+<dt><b>vni</b></dt> 
+<dd>- VNI filter list.  </dd>
+</dl> <h3><i>COMMAND</i></h3>
+<p>Specifies the action to perform on the object. The set of possible actions depends on the object type. As a rule, it is possible to <b>add</b>,<b> delete</b> and <b>show</b> (or <b>list</b> ) objects, but some objects do not allow all of these operations or have some additional commands. The <b>help</b> command is available for all objects. It prints out a list of available commands and argument syntax conventions.</p>
+<p>If no command is given, some default command is assumed. Usually it is <b>list</b> or, if the objects of this class cannot be listed, <b>help</b>.</p>
+ <h2>bridge link - bridge port</h2>
+<p><b>link</b> objects correspond to the port devices of the bridge.</p>
+
+<p>The corresponding commands set and display port status and bridge specific attributes.</p>
+ <h3>bridge link set - set bridge specific attributes on a port</h3>
+<dl> 
+<dt><b>dev</b><i> NAME </i></dt> 
+<dd>interface name of the bridge port  </dd> 
+<dt><b>cost</b><i> COST </i></dt> 
+<dd>the STP path cost of the specified port.  </dd> 
+<dt><b>priority</b><i> PRIO </i></dt> 
+<dd>the STP port priority. The priority value is an unsigned 8-bit quantity (number between 0 and 255). This metric is used in the designated port an droot port selection algorithms.  </dd> 
+<dt><b>state</b><i> STATE </i></dt> 
+<dd>the operation state of the port. Except state 0 (disable STP or BPDU filter feature), this is primarily used by user space STP/RSTP implementation. One may enter port state name (case insensitive), or one of the numbers below. Negative inputs are ignored, and unrecognized names return an error. <p><b>0</b> - port is in STP <b>DISABLED</b> state. Make this port completely inactive for STP. This is also called BPDU filter and could be used to disable STP on an untrusted port, like a leaf virtual devices.</p>  <p><b>1</b> - port is in STP <b>LISTENING</b> state. Only valid if STP is enabled on the bridge. In this state the port listens for STP BPDUs and drops all other traffic frames.</p>  <p><b>2</b> - port is in STP <b>LEARNING</b> state. Only valid if STP is enabled on the bridge. In this state the port will accept traffic only for the purpose of updating MAC address tables.</p>  <p><b>3</b> - port is in STP <b>FORWARDING</b> state. Port is fully active.</p>  <p><b>4</b> - port is in STP <b>BLOCKING</b> state. Only valid if STP is enabled on the bridge. This state is used during the STP election process. In this state, port will only process STP BPDUs.</p>   </dd> 
+<dt><b>guard on </b>or<b> guard off </b></dt> 
+<dd>Controls whether STP BPDUs will be processed by the bridge port. By default, the flag is turned off allowed BPDU processing. Turning this flag on will disables the bridge port if a STP BPDU packet is received. <p>If running Spanning Tree on bridge, hostile devices on the network may send BPDU on a port and cause network failure. Setting <b>guard on</b> will detect and stop this by disabling the port. The port will be restarted if link is brought down, or removed and reattached. For example if guard is enable on eth0:</p> <p><b>ip link set dev eth0 down; ip link set dev eth0 up</b></p>  </dd> 
+<dt><b>hairpin on </b>or<b> hairpin off </b></dt> 
+<dd>Controls whether traffic may be send back out of the port on which it was received. This option is also called reflective relay mode, and is used to support basic VEPA (Virtual Ethernet Port Aggregator) capabilities. By default, this flag is turned off and the bridge will not forward traffic back out of the receiving port.  </dd> 
+<dt><b>fastleave on </b>or<b> fastleave off </b></dt> 
+<dd>This flag allows the bridge to immediately stop multicast traffic on a port that receives IGMP Leave message. It is only used with IGMP snooping is enabled on the bridge. By default the flag is off.  </dd> 
+<dt><b>root_block on </b>or<b> root_block off </b></dt> 
+<dd>Controls whether a given port is allowed to become root port or not. Only used when STP is enabled on the bridge. By default the flag is off. <p>This feature is also called root port guard. If BPDU is received from a leaf (edge) port, it should not be elected as root port. This could be used if using STP on a bridge and the downstream bridges are not fully trusted; this prevents a hostile guest from rerouting traffic.</p>  </dd> 
+<dt><b>learning on </b>or<b> learning off </b></dt> 
+<dd>Controls whether a given port will learn MAC addresses from received traffic or not. If learning if off, the bridge will end up flooding any traffic for which it has no FDB entry. By default this flag is on.  </dd> 
+<dt><b>learning_sync on </b>or<b> learning_sync off </b></dt> 
+<dd>Controls whether a given port will sync MAC addresses learned on device port to bridge FDB.  </dd> 
+<dt><b>flood on </b>or<b> flood off </b></dt> 
+<dd>Controls whether unicast traffic for which there is no FDB entry will be flooded towards this given port. By default this flag is on.  </dd> 
+<dt><b>hwmode</b></dt> 
+<dd>Some network interface cards support HW bridge functionality and they may be configured in different modes. Currently support modes are: <p><b>vepa</b> - Data sent between HW ports is sent on the wire to the external switch.</p> <p><b>veb</b> - bridging happens in hardware.</p>  </dd> 
+<dt><b>bcast_flood on </b>or<b> bcast_flood off </b></dt> 
+<dd>Controls flooding of broadcast traffic on the given port. By default this flag is on.  </dd> 
+<dt><b>mcast_flood on </b>or<b> mcast_flood off </b></dt> 
+<dd>Controls whether multicast traffic for which there is no MDB entry will be flooded towards this given port. By default this flag is on.  </dd> 
+<dt><b>mcast_max_groups</b><i> MAX_GROUPS </i></dt> 
+<dd>Sets the maximum number of MDB entries that can be registered for a given port. Attempts to register more MDB entries at the port than this limit allows will be rejected, whether they are done through netlink (e.g. the <b>bridge</b> tool), or IGMP or MLD membership reports. Setting a limit to 0 has the effect of disabling the limit. The default value is 0. See also the <b>ip link</b> option <b>mcast_hash_max</b>.  </dd> 
+<dt><b>mcast_router</b><i> MULTICAST_ROUTER </i></dt> 
+<dd>This flag is almost the same as the per-VLAN flag, see below, except its value can only be set in the range 0-2. The default is <b>1</b> where the bridge figures out automatically where an IGMP/MLD querier, MRDISC capable device, or PIM router, is located. Setting this flag to <b>2</b> is useful in cases where the multicast router does not indicate its presence in any meaningful way (e.g. older versions of SMCRoute, or mrouted), or when there is a need for forwarding both known and unknown IP multicast to a secondary/backup router.  </dd> 
+<dt><b>mcast_to_unicast on </b>or<b> mcast_to_unicast off </b></dt> 
+<dd>Controls whether a given port will replicate packets using unicast instead of multicast. By default this flag is off. <p>This is done by copying the packet per host and changing the multicast destination MAC to a unicast one accordingly.</p> <p><b>mcast_to_unicast</b> works on top of the multicast snooping feature of the bridge. Which means unicast copies are only delivered to hosts which are interested in it and signalized this via IGMP/MLD reports previously.</p> <p>This feature is intended for interface types which have a more reliable and/or efficient way to deliver unicast packets than broadcast ones (e.g. WiFi).</p> <p>However, it should only be enabled on interfaces where no IGMPv2/MLDv1 report suppression takes place. IGMP/MLD report suppression issue is usually overcome by the network daemon (supplicant) enabling AP isolation and by that separating all STAs.</p> <p>Delivery of STA-to-STA IP multicast is made possible again by enabling and utilizing the bridge hairpin mode, which considers the incoming port as a potential outgoing port, too (see <b>hairpin</b> option). Hairpin mode is performed after multicast snooping, therefore leading to only deliver reports to STAs running a multicast router.</p>  </dd> 
+<dt><b>neigh_suppress on </b>or<b> neigh_suppress off </b></dt> 
+<dd>Controls whether neigh discovery (arp and nd) proxy and suppression is enabled on the port. By default this flag is off.  </dd> 
+<dt><b>neigh_vlan_suppress on </b>or<b> neigh_vlan_suppress off </b></dt> 
+<dd>Controls whether per-VLAN neigh discovery (arp and nd) proxy and suppression is enabled on the port. When on, the <b>bridge link</b> option <b>neigh_suppress</b> has no effect and the per-VLAN state is set using the <b>bridge vlan</b> option <b>neigh_suppress</b>. By default this flag is off.  </dd> 
+<dt><b>neigh_forward_grat on </b>or<b> neigh_forward_grat off </b></dt> 
+<dd>Controls whether gratuitous ARP packets and unsolicited Neighbor Advertisement packets are forwarded when neighbor suppression is enabled on the port. By default this flag is off, meaning gratuitous ARP and unsolicited NA packets will be suppressed when neighbor suppression is enabled. Setting this flag to on allows these packets to be forwarded even when neighbor suppression is enabled.  </dd> 
+<dt><b>vlan_tunnel on </b>or<b> vlan_tunnel off </b></dt> 
+<dd>Controls whether vlan to tunnel mapping is enabled on the port. By default this flag is off.  </dd> 
+<dt><b>isolated on </b>or<b> isolated off </b></dt> 
+<dd>Controls whether a given port will be isolated, which means it will be able to communicate with non-isolated ports only. By default this flag is off.  </dd> 
+<dt><b>locked on </b>or<b> locked off </b></dt> 
+<dd>Controls whether a port is locked or not. When locked, non-link-local frames received through the port are dropped unless an FDB entry with the MAC source address points to the port. The common use case is IEEE 802.1X where hosts can authenticate themselves by exchanging EAPOL frames with an authenticator. After authentication is complete, the user space control plane can install a matching FDB entry to allow traffic from the host to be forwarded by the bridge. When learning is enabled on a locked port, the <b>no_linklocal_learn</b> bridge option needs to be on to prevent the bridge from learning from received EAPOL frames. By default this flag is off.  </dd> 
+<dt><b>mab on </b>or<b> mab off </b></dt> 
+<dd>Controls whether MAC Authentication Bypass (MAB) is enabled on the port or not. MAB can only be enabled on a locked port that has learning enabled. When enabled, FDB entries are learned from received traffic and have the &quot;locked&quot; FDB flag set. The flag can only be set by the kernel and it indicates that the FDB entry cannot be used to authenticate the corresponding host. User space can decide to authenticate the host by replacing the FDB entry and clearing the &quot;locked&quot; FDB flag. Locked FDB entries can roam to unlocked (authorized) ports in which case the &quot;locked&quot; flag is cleared. FDB entries cannot roam to locked ports regardless of MAB being enabled or not. Therefore, locked FDB entries are only created if an FDB entry with the given {MAC, VID} does not already exist. This behavior prevents unauthenticated hosts from disrupting traffic destined to already authenticated hosts. Locked FDB entries act like regular dynamic entries with respect to forwarding and aging. By default this flag is off.  </dd> 
+<dt><b>backup_port</b><i> DEVICE</i></dt> 
+<dd>If the port loses carrier all traffic will be redirected to the configured backup port  </dd> 
+<dt><b>nobackup_port</b></dt> 
+<dd>Removes the currently configured backup port  </dd> 
+<dt><b>backup_nhid</b><i> NHID</i></dt> 
+<dd>The FDB nexthop object ID (see <b><a href="/docs/linux/man/8-ip-nexthop/">ip-nexthop</a></b>(8)) to attach to packets being redirected to a backup port that has VLAN tunnel mapping enabled (via the <b>vlan_tunnel</b> option). Setting a value of 0 (default) has the effect of not attaching any ID.  </dd> 
+<dt><b>self</b></dt> 
+<dd>link setting is configured on specified physical device  </dd> 
+<dt><b>master</b></dt> 
+<dd>link setting is configured on the software bridge (default)  </dd> 
+<dt><b>-t</b>,<b> -timestamp</b></dt> 
+<dd>display current time when using monitor option.  </dd>
+</dl> <h3>bridge link show - list ports configuration for all bridges.</h3>
+<p>This command displays ports configuration and flags for all bridges by default.</p>
+
+<dl> 
+<dt><b>dev</b><i> DEV</i></dt> 
+<dd>only display the specific bridge port named DEV.  </dd> 
+<dt><b>master</b><i> DEVICE</i></dt> 
+<dd>only display ports of the bridge named DEVICE. This is similar to &quot;ip link show master &lt;bridge_device&gt;&quot; command.  </dd>
+</dl> <h2>bridge fdb - forwarding database management</h2>
+<p><b>fdb</b> objects contain known Ethernet addresses on a link.</p>
+
+<p>The corresponding commands display fdb entries, add new entries, append entries, and delete old ones.</p>
+ <h3>bridge fdb add - add a new fdb entry</h3>
+<p>This command creates a new fdb entry.</p>
+
+<dl> 
+<dt><b>LLADDR</b></dt> 
+<dd>the Ethernet MAC address.  </dd> 
+<dt><b>dev</b><i> DEV</i></dt> 
+<dd>the interface to which this address is associated. <p><b>local</b> - is a local permanent fdb entry, which means that the bridge will not forward frames with this destination MAC address and VLAN ID, but terminate them locally. This flag is default unless &quot;static&quot; or &quot;dynamic&quot; are explicitly specified.</p>  <p><b>permanent</b> - this is a synonym for &quot;local&quot;</p>  <p><b>static</b> - is a static (no arp) fdb entry</p>  <p><b>dynamic</b> - is a dynamic reachable age-able fdb entry</p>  <p><b>self</b> - the operation is fulfilled directly by the driver for the specified network device. If the network device belongs to a master like a bridge, then the bridge is bypassed and not notified of this operation (and if the device does notify the bridge, it is driver-specific behavior and not mandated by this flag, check the driver for more details). The &quot;bridge fdb add&quot; command can also be used on the bridge device itself, and in this case, the added fdb entries will be locally terminated (not forwarded). In the latter case, the &quot;self&quot; flag is mandatory. The flag is set by default if &quot;master&quot; is not specified.</p>  <p><b>master</b> - if the specified network device is a port that belongs to a master device such as a bridge, the operation is fulfilled by the master device's driver, which may in turn notify the port driver too of the address. If the specified device is a master itself, such as a bridge, this flag is invalid.</p>  <p><b>router</b> - the destination address is associated with a router. Valid if the referenced device is a VXLAN type device and has route short circuit enabled.</p>  <p><b>use</b> - the address is in use. User space can use this option to indicate to the kernel that the fdb entry is in use.</p>  <p><b>extern_learn</b> - this entry was learned externally. This option can be used to indicate to the kernel that an entry was hardware or user-space controller learnt dynamic entry. Kernel will not age such an entry.</p>  <p><b>sticky</b> - this entry will not change its port due to learning.</p>  <p> <br/> The next command line parameters apply only when the specified device <i>DEV</i> is of type VXLAN.</p> </dd> 
+<dt><b>dst</b><i> IPADDR</i></dt> 
+<dd>the IP address of the destination VXLAN tunnel endpoint where the Ethernet MAC ADDRESS resides.  </dd> 
+<dt><b>src_vni</b><i> VNI</i></dt> 
+<dd>the src VNI Network Identifier (or VXLAN Segment ID) this entry belongs to. Used only when the vxlan device is in external or collect metadata mode. If omitted the value specified at vxlan device creation will be used.  </dd> 
+<dt><b>vni</b><i> VNI</i></dt> 
+<dd>the VXLAN VNI Network Identifier (or VXLAN Segment ID) to use to connect to the remote VXLAN tunnel endpoint. If omitted the value specified at vxlan device creation will be used.  </dd> 
+<dt><b>port</b><i> PORT</i></dt> 
+<dd>the UDP destination PORT number to use to connect to the remote VXLAN tunnel endpoint. If omitted the default value is used.  </dd> 
+<dt><b>via</b><i> DEVICE</i></dt> 
+<dd>device name of the outgoing interface for the VXLAN device driver to reach the remote VXLAN tunnel endpoint.  </dd> 
+<dt><b>nhid</b><i> NHID </i></dt> 
+<dd>ecmp nexthop group for the VXLAN device driver to reach remote VXLAN tunnel endpoints.  </dd> 
+<dt><b>activity_notify</b></dt> 
+<dd>enable activity notifications on an existing or a new FDB entry. This keyword only makes sense for non-dynamic entries as dynamic entries are deleted upon inactivity. An entry is assumed to be active unless the <b>inactive</b> keyword is specified.  </dd> 
+<dt><b>inactive</b></dt> 
+<dd>mark an FDB entry as inactive. This keyword only makes sense in conjunction with the <b>activity_notify</b> keyword and usually only when adding a new FDB entry as opposed to replacing an existing one.  </dd> 
+<dt><b>norefresh</b></dt> 
+<dd>avoid resetting an FDB entry's activity (i.e., its last updated time). This can be useful, for example, when one wants to enable activity notifications on an existing entry without modifying its last updated time.  </dd>
+</dl> <h3>bridge fdb append - append a forwarding database entry</h3>
+<p>This command adds a new fdb entry with an already known <i>LLADDR</i>. Valid only for multicast link layer addresses. The command adds support for broadcast and multicast Ethernet MAC addresses. The Ethernet MAC address is added multiple times into the forwarding database and the vxlan device driver sends a copy of the data packet to each entry found.</p>
+
+<p>The arguments are the same as with <b>bridge fdb add</b>.</p>
+ <h3>bridge fdb delete - delete a forwarding database entry</h3>
+<p>This command removes an existing fdb entry.</p>
+
+<p>The arguments are the same as with <b>bridge fdb add</b>.</p>
+ <h3>bridge fdb replace - replace a forwarding database entry</h3>
+<p>If no matching entry is found, a new one will be created instead.</p>
+
+<p>The arguments are the same as with <b>bridge fdb add</b>.</p>
+ <h3>bridge fdb show - list forwarding entries.</h3>
+<p>This command displays the current forwarding table.</p>
+
+<p>With the <b>-statistics</b> option, the command becomes verbose. It prints out the last updated and last used time for each entry.</p>
+ <h3>bridge fdb get - get bridge forwarding entry.</h3>
+<p>lookup a bridge forwarding table entry.</p>
+
+<dl> 
+<dt><b>LLADDR</b></dt> 
+<dd>the Ethernet MAC address.  </dd> 
+<dt><b>dev</b><i> DEV</i></dt> 
+<dd>the interface to which this address is associated.  </dd> 
+<dt><b>brport</b><i> DEV</i></dt> 
+<dd>the bridge port to which this address is associated. same as dev above.  </dd> 
+<dt><b>br</b><i> DEV</i></dt> 
+<dd>the bridge to which this address is associated.  </dd> 
+<dt><b>self</b></dt> 
+<dd>- the address is associated with the port drivers fdb. Usually hardware.  </dd> 
+<dt><b>master</b></dt> 
+<dd>- the address is associated with master devices fdb. Usually software (default).  </dd>
+</dl> <h3>bridge fdb flush - flush bridge forwarding table entries.</h3>
+<p>flush the matching bridge forwarding table entries. Some options below have a negated form when &quot;no&quot; is prepended to them (e.g. permanent and nopermanent).</p>
+
+<dl> 
+<dt><b>dev</b><i> DEV</i></dt> 
+<dd>the target device for the operation. If the device is a bridge port and &quot;master&quot; is set then the operation will be fulfilled by its master device's driver and all entries pointing to that port will be deleted.  </dd> 
+<dt><b>brport</b><i> DEV</i></dt> 
+<dd>the target bridge port for the operation. If the bridge device is specified then only entries pointing to the bridge itself will be deleted. Note that the target device specified by this option will override the one specified by dev above.  </dd> 
+<dt><b>vlan</b><i> VID</i></dt> 
+<dd>the target VLAN ID for the operation. Match forwarding table entries only with the specified VLAN ID.  </dd> 
+<dt><b>src_vni</b><i> VNI</i></dt> 
+<dd>the src VNI Network Identifier (or VXLAN Segment ID) for the operation. Match forwarding table entries only with the specified VNI. Valid if the referenced device is a VXLAN type device.  </dd> 
+<dt><b>nhid</b><i> NHID</i></dt> 
+<dd>the ECMP nexthop group for the operation. Match forwarding table entries only with the specified NHID. Valid if the referenced device is a VXLAN type device.  </dd> 
+<dt><b>vni</b><i> VNI</i></dt> 
+<dd>the VXLAN VNI Network Identifier (or VXLAN Segment ID) for the operation. Match forwarding table entries only with the specified VNI. Valid if the referenced device is a VXLAN type device.  </dd> 
+<dt><b>port</b><i> PORT</i></dt> 
+<dd>the UDP destination PORT number for the operation. Match forwarding table entries only with the specified PORT. Valid if the referenced device is a VXLAN type device.  </dd> 
+<dt><b>dst</b><i> IPADDR</i></dt> 
+<dd>the IP address of the destination VXLAN tunnel endpoint for the operation. Match forwarding table entries only with the specified IPADDR. Valid if the referenced device is a VXLAN type device.  </dd> 
+<dt><b>self</b></dt> 
+<dd>the operation is fulfilled directly by the driver for the specified network device. If the network device belongs to a master like a bridge, then the bridge is bypassed and not notified of this operation. The &quot;bridge fdb flush&quot; command can also be used on the bridge device itself. The flag is set by default if &quot;master&quot; is not specified.  </dd> 
+<dt><b>master</b></dt> 
+<dd>if the specified network device is a port that belongs to a master device such as a bridge, the operation is fulfilled by the master device's driver. Flush with both 'master' and 'self' is not recommended with attributes that are not supported by all devices (e.g., vlan, vni). Such command will be handled by bridge or VXLAN driver, but will return an error from the driver that does not support the attribute. Instead, run flush twice - once with 'self' and once with 'master', and each one with the supported attributes.  </dd> 
+<dt><b>[no]permanent</b></dt> 
+<dd>if specified then only permanent entries will be deleted or respectively if &quot;no&quot; is prepended then only non-permanent entries will be deleted.  </dd> 
+<dt><b>[no]static</b></dt> 
+<dd>if specified then only static entries will be deleted or respectively if &quot;no&quot; is prepended then only non-static entries will be deleted.  </dd> 
+<dt><b>[no]dynamic</b></dt> 
+<dd>if specified then only dynamic entries will be deleted or respectively if &quot;no&quot; is prepended then only non-dynamic (static or permanent) entries will be deleted.  </dd> 
+<dt><b>[no]added_by_user</b></dt> 
+<dd>if specified then only entries with added_by_user flag will be deleted or respectively if &quot;no&quot; is prepended then only entries without added_by_user flag will be deleted.  </dd> 
+<dt><b>[no]extern_learn</b></dt> 
+<dd>if specified then only entries with extern_learn flag will be deleted or respectively if &quot;no&quot; is prepended then only entries without extern_learn flag will be deleted.  </dd> 
+<dt><b>[no]sticky</b></dt> 
+<dd>if specified then only entries with sticky flag will be deleted or respectively if &quot;no&quot; is prepended then only entries without sticky flag will be deleted.  </dd> 
+<dt><b>[no]offloaded</b></dt> 
+<dd>if specified then only entries with offloaded flag will be deleted or respectively if &quot;no&quot; is prepended then only entries without offloaded flag will be deleted.   </dd> 
+<dt><b>[no]router</b></dt> 
+<dd>if specified then only entries with router flag will be deleted or respectively if &quot;no&quot; is prepended then only entries without router flag will be deleted. Valid if the referenced device is a VXLAN type device.   </dd>
+</dl> <h2>bridge mdb - multicast group database management</h2>
+<p><b>mdb</b> objects contain known IP or L2 multicast group addresses on a link.</p>
+
+<p>The corresponding commands display mdb entries, add new entries, replace entries and delete old ones.</p>
+ <h3>bridge mdb add - add a new multicast group database entry</h3>
+<p>This command creates a new mdb entry.</p>
+
+<dl> 
+<dt><b>dev</b><i> DEV</i></dt> 
+<dd>the interface where this group address is associated.  </dd> 
+<dt><b>port</b><i> PORT</i></dt> 
+<dd>the port whose link is known to have members of this multicast group.  </dd> 
+<dt><b>grp</b><i> GROUP</i></dt> 
+<dd>the multicast group address (IPv4, IPv6 or L2 multicast) whose members reside on the link connected to the port. <p><b>permanent</b> - the mdb entry is permanent. Optional for IPv4 and IPv6, mandatory for L2.</p>  <p><b>temp</b> - the mdb entry is temporary (default)</p>   </dd> 
+<dt><b>src</b><i> SOURCE</i></dt> 
+<dd>optional source IP address of a sender for this multicast group. If IGMPv3 for IPv4, or MLDv2 for IPv6 respectively, are enabled it will be included in the lookup when forwarding multicast traffic.  </dd> 
+<dt><b>vid</b><i> VID</i></dt> 
+<dd>the VLAN ID which is known to have members of this multicast group.  </dd> 
+<dt><b>filter_mode include </b>or<b> filter_mode exclude </b></dt> 
+<dd>controls whether the sources in the entry's source list are in INCLUDE or EXCLUDE mode. Can only be set for (*, G) entries.  </dd> 
+<dt><b>source_list</b><i> SOURCE_LIST</i></dt> 
+<dd>optional list of source IP addresses of senders for this multicast group, separated by a ','. Whether the entry forwards packets from these senders or not is determined by the entry's filter mode, which becomes a mandatory argument. Can only be set for (*, G) entries.  </dd> 
+<dt><b>proto</b><i> PROTO</i></dt> 
+<dd>the routing protocol identifier of this mdb entry. Can be a number or a string from the file /etc/iproute2/rt_protos. If the routing protocol is not given, then <b>static</b> is assumed. <p> <br/> The next command line parameters apply only when the specified device <i>DEV</i> is of type VXLAN.</p>  </dd> 
+<dt><b>dst</b><i> IPADDR</i></dt> 
+<dd>the IP address of the destination VXLAN tunnel endpoint where the multicast receivers reside.  </dd> 
+<dt><b>dst_port</b><i> DST_PORT</i></dt> 
+<dd>the UDP destination port number to use to connect to the remote VXLAN tunnel endpoint. If omitted, the value specified at VXLAN device creation will be used.  </dd> 
+<dt><b>vni</b><i> VNI</i></dt> 
+<dd>the VXLAN VNI Network Identifier to use to connect to the remote VXLAN tunnel endpoint. If omitted, the value specified at VXLAN device creation will be used or the source VNI when the VXLAN device is in external mode.  </dd> 
+<dt><b>src_vni</b><i> SRC_VNI</i></dt> 
+<dd>the source VNI Network Identifier this entry belongs to. Used only when the VXLAN device is in external mode. If omitted, the value specified at VXLAN device creation will be used.  </dd> 
+<dt><b>via</b><i> DEV</i></dt> 
+<dd>device name of the outgoing interface for the VXLAN device to reach the remote VXLAN tunnel endpoint. <p> <br/> The 0.0.0.0 and :: MDB entries are special catchall entries used to flood IPv4 and IPv6 unregistered multicast packets, respectively. Therefore, when these entries are programmed, the catchall 00:00:00:00:00:00 FDB entry will only flood broadcast, unknown unicast and link-local multicast.</p>  </dd>
+</dl> <h3>bridge mdb delete - delete a multicast group database entry</h3>
+<p>This command removes an existing mdb entry.</p>
+
+<p>The arguments are the same as with <b>bridge mdb add</b>.</p>
+ <h3>bridge mdb replace - replace a multicast group database entry</h3>
+<p>If no matching entry is found, a new one will be created instead.</p>
+
+<p>The arguments are the same as with <b>bridge mdb add</b>.</p>
+ <h3>bridge mdb show - list multicast group database entries</h3>
+<p>This command displays the current multicast group membership table. The table is populated by IGMP and MLD snooping in the bridge driver automatically. It can be altered by <b>bridge mdb add</b> and <b>bridge mdb del</b> commands manually too.</p>
+
+<dl> 
+<dt><b>dev</b><i> DEV</i></dt> 
+<dd>the interface only whose entries should be listed. Default is to list all bridge interfaces.  </dd>
 </dl>
-<h2>Bridge &#8211; Command Syntax</h2>
-<h3><i>OBJECT</i></h3>
-<dl>
-<dt><code>link</code></dt>
-<dd>&#8211; Bridge port. </dd>
-<dt><code>fdb</code></dt>
-<dd>&#8211; Forwarding Database entry. </dd>
-<dt><code>mdb</code></dt>
-<dd>&#8211; Multicast group database entry. </dd>
-<dt><code>vlan</code></dt>
-<dd>&#8211; VLAN filter list. </dd>
-</dl>
-<h3><i>COMMAND</i></h3>
-<p>Specifies the action to perform on the object. The set of possible actions depends on the object type. As a rule, it is possible to <code>add</code>,<code> delete</code> and <code>show</code> (or <code>list</code> ) objects, but some objects do not allow all of these operations or have some additional commands. The <code>help</code> command is available for all objects. It prints out a list of available commands and argument syntax conventions. </p>
-<p> If no command is given, some default command is assumed. Usually it is <code>list</code> or, if the objects of this class cannot be listed, <code>help</code>.</p>
-<h2>bridge link &#8211; bridge port</h2>
-<p><code>link</code> objects correspond to the port devices of the bridge. </p>
-<p> The corresponding commands set and display port status and bridge specific attributes.</p>
-<h3>bridge link set &#8211; set bridge specific attributes on a port</h3>
-<dl>
-<dt><code>dev</code><i> NAME </i></dt>
-<dd>interface name of the bridge port </dd>
-<dt><code>cost</code><i> COST </i></dt>
-<dd>the STP path cost of the specified port. </dd>
-<dt><code>priority</code><i> PRIO </i></dt>
-<dd>the STP port priority. The priority value is an unsigned 8-bit quantity (number between 0 and 255). This metric is used in the designated port an droot port selection algorithms. </dd>
-<dt><code>state</code><i> STATE </i></dt>
-<dd>the operation state of the port. Except state 0 (disable STP or BPDU filter feature), this is primarily used by user space STP/RSTP implementation. One may enter port state name (case insensitive), or one of the numbers below. Negative inputs are ignored, and unrecognized names return an error. </dd>
-<p> <code>0</code> &#8211; port is in STP <code>DISABLED</code> state. Make this port completely inactive for STP. This is also called BPDU filter and could be used to disable STP on an untrusted port, like a leaf virtual devices. </p>
-<p> <code>1</code> &#8211; port is in STP <code>LISTENING</code> state. Only valid if STP is enabled on the bridge. In this state the port listens for STP BPDUs and drops all other traffic frames. </p>
-<p> <code>2</code> &#8211; port is in STP <code>LEARNING</code> state. Only valid if STP is enabled on the bridge. In this state the port will accept traffic only for the purpose of updating MAC address tables. </p>
-<p> <code>3</code> &#8211; port is in STP <code>FORWARDING</code> state. Port is fully active. </p>
-<p> <code>4</code> &#8211; port is in STP <code>BLOCKING</code> state. Only valid if STP is enabled on the bridge. This state is used during the STP election process. In this state, port will only process STP BPDUs. </p>
-<dt><code>guard on </code>or<code> guard off </code></dt>
-<dd>Controls whether STP BPDUs will be processed by the bridge port. By default, the flag is turned off allowed BPDU processing. Turning this flag on will disables the bridge port if a STP BPDU packet is received. </dd>
-<p> If running Spanning Tree on bridge, hostile devices on the network may send BPDU on a port and cause network failure. Setting <code>guard on</code> will detect and stop this by disabling the port. The port will be restarted if link is brought down, or removed and reattached. For example if guard is enable on eth0: </p>
-<p> <code>ip link set dev eth0 down; ip link set dev eth0 up</code> </p>
-<dt><code>hairpin on </code>or<code> hairpin off </code></dt>
-<dd>Controls whether traffic may be send back out of the port on which it was received. This option is also called reflective relay mode, and is used to support basic VEPA (Virtual Ethernet Port Aggregator) capabilities. By default, this flag is turned off and the bridge will not forward traffic back out of the receiving port. </dd>
-<dt><code>fastleave on </code>or<code> fastleave off </code></dt>
-<dd>This flag allows the bridge to immediately stop multicast traffic on a port that receives IGMP Leave message. It is only used with IGMP snooping is enabled on the bridge. By default the flag is off. </dd>
-<dt><code>root_block on </code>or<code> root_block off </code></dt>
-<dd>Controls whether a given port is allowed to become root port or not. Only used when STP is enabled on the bridge. By default the flag is off. </dd>
-<p> This feature is also called root port guard. If BPDU is received from a leaf (edge) port, it should not be elected as root port. This could be used if using STP on a bridge and the downstream bridges are not fully trusted; this prevents a hostile guest from rerouting traffic. </p>
-<dt><code>learning on </code>or<code> learning off </code></dt>
-<dd>Controls whether a given port will learn MAC addresses from received traffic or not. If learning if off, the bridge will end up flooding any traffic for which it has no FDB entry. By default this flag is on. </dd>
-<dt><code>learning_sync on </code>or<code> learning_sync off </code></dt>
-<dd>Controls whether a given port will sync MAC addresses learned on device port to bridge FDB. </dd>
-<dt><code>flood on </code>or<code> flood off </code></dt>
-<dd>Controls whether unicast traffic for which there is no FDB entry will be flooded towards this given port. By default this flag is on. </dd>
-<dt><code>hwmode</code></dt>
-<dd>Some network interface cards support HW bridge functionality and they may be configured in different modes. Currently support modes are: </dd>
-<p> <code>vepa</code> &#8211; Data sent between HW ports is sent on the wire to the external switch. </p>
-<p> <code>veb</code> &#8211; bridging happens in hardware. </p>
-<dt><code>mcast_flood on </code>or<code> mcast_flood off </code></dt>
-<dd>Controls whether multicast traffic for which there is no MDB entry will be flooded towards this given port. By default this flag is on. </dd>
-<dt><code>mcast_to_unicast on </code>or<code> mcast_to_unicast off </code></dt>
-<dd>Controls whether a given port will replicate packets using unicast instead of multicast. By default this flag is off. </dd>
-<p> This is done by copying the packet per host and changing the multicast destination MAC to a unicast one accordingly. </p>
-<p> <code>mcast_to_unicast</code> works on top of the multicast snooping feature of the bridge. Which means unicast copies are only delivered to hosts which are interested in it and signalized this via IGMP/MLD reports previously. </p>
-<p> This feature is intended for interface types which have a more reliable and/or efficient way to deliver unicast packets than broadcast ones (e.g. WiFi). </p>
-<p> However, it should only be enabled on interfaces where no IGMPv2/MLDv1 report suppression takes place. IGMP/MLD report suppression issue is usually overcome by the network daemon (supplicant) enabling AP isolation and by that separating all STAs. </p>
-<p> Delivery of STA-to-STA IP multicast is made possible again by enabling and utilizing the bridge hairpin mode, which considers the incoming port as a potential outgoing port, too (see <code>hairpin</code> option). Hairpin mode is performed after multicast snooping, therefore leading to only deliver reports to STAs running a multicast router. </p>
-<dt><code>neigh_suppress on </code>or<code> neigh_suppress off </code></dt>
-<dd>Controls whether neigh discovery (arp and nd) proxy and suppression is enabled on the port. By default this flag is off. </dd>
-<dt><code>vlan_tunnel on </code>or<code> vlan_tunnel off </code></dt>
-<dd>Controls whether vlan to tunnel mapping is enabled on the port. By default this flag is off. </dd>
-<dt><code>isolated on </code>or<code> isolated off </code></dt>
-<dd>Controls whether a given port will be isolated, which means it will be able to communicate with non-isolated ports only. By default this flag is off. </dd>
-<dt><code>backup_port</code><i> DEVICE</i></dt>
-<dd>If the port loses carrier all traffic will be redirected to the configured backup port </dd>
-<dt><code>nobackup_port</code></dt>
-<dd>Removes the currently configured backup port </dd>
-<dt><code>self</code></dt>
-<dd>link setting is configured on specified physical device </dd>
-<dt><code>master</code></dt>
-<dd>link setting is configured on the software bridge (default) </dd>
-<dt><code>-t</code>,<code> -timestamp</code></dt>
-<dd>display current time when using monitor option. </dd>
-</dl>
-<h3>bridge link show &#8211; list ports configuration for all bridges.</h3>
-<p>This command displays port configuration and flags for all bridges. </p>
-<p> To display port configuration and flags for a specific bridge, use the &quot;ip link show master &lt;bridge_device&gt;&quot; command.</p>
-<h2>bridge fdb &#8211; forwarding database management</h2>
-<p><code>fdb</code> objects contain known Ethernet addresses on a link. </p>
-<p> The corresponding commands display fdb entries, add new entries, append entries, and delete old ones.</p>
-<h3>bridge fdb add &#8211; add a new fdb entry</h3>
-<p>This command creates a new fdb entry. </p>
-<dl>
-<dt><code>LLADDR</code></dt>
-<dd>the Ethernet MAC address. </dd>
-<dt><code>dev</code><i> DEV</i></dt>
-<dd>the interface to which this address is associated. </dd>
-<p> <code>local</code> &#8211; is a local permanent fdb entry, which means that the bridge will not forward frames with this destination MAC address and VLAN ID, but terminate them locally. This flag is default unless &quot;static&quot; or &quot;dynamic&quot; are explicitly specified. </p>
-<p> <code>permanent</code> &#8211; this is a synonym for &quot;local&quot; </p>
-<p> <code>static</code> &#8211; is a static (no arp) fdb entry </p>
-<p> <code>dynamic</code> &#8211; is a dynamic reachable age-able fdb entry </p>
-<p> <code>self</code> &#8211; the operation is fulfilled directly by the driver for the specified network device. If the network device belongs to a master like a bridge, then the bridge is bypassed and not notified of this operation (and if the device does notify the bridge, it is driver-specific behavior and not mandated by this flag, check the driver for more details). The &quot;bridge fdb add&quot; command can also be used on the bridge device itself, and in this case, the added fdb entries will be locally terminated (not forwarded). In the latter case, the &quot;self&quot; flag is mandatory. The flag is set by default if &quot;master&quot; is not specified. </p>
-<p> <code>master</code> &#8211; if the specified network device is a port that belongs to a master device such as a bridge, the operation is fulfilled by the master device&#8217;s driver, which may in turn notify the port driver too of the address. If the specified device is a master itself, such as a bridge, this flag is invalid. </p>
-<p> <code>router</code> &#8211; the destination address is associated with a router. Valid if the referenced device is a VXLAN type device and has route short circuit enabled. </p>
-<p> <code>use</code> &#8211; the address is in use. User space can use this option to indicate to the kernel that the fdb entry is in use. </p>
-<p> <code>extern_learn</code> &#8211; this entry was learned externally. This option can be used to indicate to the kernel that an entry was hardware or user-space controller learnt dynamic entry. Kernel will not age such an entry. </p>
-<p> <code>sticky</code> &#8211; this entry will not change its port due to learning. </p>
-<p> The next command line parameters apply only when the specified device <i>DEV</i> is of type VXLAN.</p>
-<dt><code>dst</code><i> IPADDR</i></dt>
-<dd>the IP address of the destination VXLAN tunnel endpoint where the Ethernet MAC ADDRESS resides. </dd>
-<dt><code>src_vni</code><i> VNI</i></dt>
-<dd>the src VNI Network Identifier (or VXLAN Segment ID) this entry belongs to. Used only when the vxlan device is in external or collect metadata mode. If omitted the value specified at vxlan device creation will be used. </dd>
-<dt><code>vni</code><i> VNI</i></dt>
-<dd>the VXLAN VNI Network Identifier (or VXLAN Segment ID) to use to connect to the remote VXLAN tunnel endpoint. If omitted the value specified at vxlan device creation will be used. </dd>
-<dt><code>port</code><i> PORT</i></dt>
-<dd>the UDP destination PORT number to use to connect to the remote VXLAN tunnel endpoint. If omitted the default value is used. </dd>
-<dt><code>via</code><i> DEVICE</i></dt>
-<dd>device name of the outgoing interface for the VXLAN device driver to reach the remote VXLAN tunnel endpoint. </dd>
-<dt><code>nhid</code><i> NHID </i></dt>
-<dd>ecmp nexthop group for the VXLAN device driver to reach remote VXLAN tunnel endpoints. </dd>
-</dl>
-<h3>bridge fdb append &#8211; append a forwarding database entry</h3>
-<p>This command adds a new fdb entry with an already known <i>LLADDR</i>. Valid only for multicast link layer addresses. The command adds support for broadcast and multicast Ethernet MAC addresses. The Ethernet MAC address is added multiple times into the forwarding database and the vxlan device driver sends a copy of the data packet to each entry found. </p>
-<p> The arguments are the same as with <code>bridge fdb add</code>.</p>
-<h3>bridge fdb delete &#8211; delete a forwarding database entry</h3>
-<p>This command removes an existing fdb entry. </p>
-<p> The arguments are the same as with <code>bridge fdb add</code>.</p>
-<h3>bridge fdb replace &#8211; replace a forwarding database entry</h3>
-<p>If no matching entry is found, a new one will be created instead. </p>
-<p> The arguments are the same as with <code>bridge fdb add</code>.</p>
-<h3>bridge fdb show &#8211; list forwarding entries.</h3>
-<p>This command displays the current forwarding table. </p>
-<p> With the <code>-statistics</code> option, the command becomes verbose. It prints out the last updated and last used time for each entry.</p>
-<h3>bridge fdb get &#8211; get bridge forwarding entry.</h3>
-<p>lookup a bridge forwarding table entry. </p>
-<dl>
-<dt><code>LLADDR</code></dt>
-<dd>the Ethernet MAC address. </dd>
-<dt><code>dev</code><i> DEV</i></dt>
-<dd>the interface to which this address is associated. </dd>
-<dt><code>brport</code><i> DEV</i></dt>
-<dd>the bridge port to which this address is associated. same as dev above. </dd>
-<dt><code>br</code><i> DEV</i></dt>
-<dd>the bridge to which this address is associated. </dd>
-<dt><code>self</code></dt>
-<dd>&#8211; the address is associated with the port drivers fdb. Usually hardware. </dd>
-<dt><code>master</code></dt>
-<dd>&#8211; the address is associated with master devices fdb. Usually software (default). </dd>
-</dl>
-<h2>bridge mdb &#8211; multicast group database management</h2>
-<p><code>mdb</code> objects contain known IP or L2 multicast group addresses on a link. </p>
-<p> The corresponding commands display mdb entries, add new entries, and delete old ones.</p>
-<h3>bridge mdb add &#8211; add a new multicast group database entry</h3>
-<p>This command creates a new mdb entry. </p>
-<dl>
-<dt><code>dev</code><i> DEV</i></dt>
-<dd>the interface where this group address is associated. </dd>
-<dt><code>port</code><i> PORT</i></dt>
-<dd>the port whose link is known to have members of this multicast group. </dd>
-<dt><code>grp</code><i> GROUP</i></dt>
-<dd>the multicast group address (IPv4, IPv6 or L2 multicast) whose members reside on the link connected to the port. </dd>
-<p> <code>permanent</code> &#8211; the mdb entry is permanent. Optional for IPv4 and IPv6, mandatory for L2. </p>
-<p> <code>temp</code> &#8211; the mdb entry is temporary (default) </p>
-<dt><code>src</code><i> SOURCE</i></dt>
-<dd>optional source IP address of a sender for this multicast group. If IGMPv3 for IPv4, or MLDv2 for IPv6 respectively, are enabled it will be included in the lookup when forwarding multicast traffic. </dd>
-<dt><code>vid</code><i> VID</i></dt>
-<dd>the VLAN ID which is known to have members of this multicast group. </dd>
-</dl>
-<h3>bridge mdb delete &#8211; delete a multicast group database entry</h3>
-<p>This command removes an existing mdb entry. </p>
-<p> The arguments are the same as with <code>bridge mdb add</code>.</p>
-<h3>bridge mdb show &#8211; list multicast group database entries</h3>
-<p>This command displays the current multicast group membership table. The table is populated by IGMP and MLD snooping in the bridge driver automatically. It can be altered by <code>bridge mdb add</code> and <code>bridge mdb del</code> commands manually too. </p>
-<dl>
-<dt><code>dev</code><i> DEV</i></dt>
-<dd>the interface only whose entries should be listed. Default is to list all bridge interfaces. </dd>
-</dl>
-<p> With the <code>-details</code> option, the command becomes verbose. It prints out the ports known to have a connected router. </p>
-<p> With the <code>-statistics</code> option, the command displays timer values for mdb and router port entries.</p>
-<h2>bridge vlan &#8211; VLAN filter list</h2>
-<p><code>vlan</code> objects contain known VLAN IDs for a link. </p>
-<p> The corresponding commands display vlan filter entries, add new entries, and delete old ones.</p>
-<h3>bridge vlan add &#8211; add a new vlan filter entry</h3>
-<p>This command creates a new vlan filter entry. </p>
-<dl>
-<dt><code>dev</code><i> NAME</i></dt>
-<dd>the interface with which this vlan is associated. </dd>
-<dt><code>vid</code><i> VID</i></dt>
-<dd>the VLAN ID that identifies the vlan. </dd>
-<dt><code>tunnel_info</code><i> TUNNEL_ID</i></dt>
-<dd>the TUNNEL ID that maps to this vlan. The tunnel id is set in dst_metadata for every packet that belongs to this vlan (applicable to bridge ports with vlan_tunnel flag set). </dd>
-<dt><code>pvid</code></dt>
-<dd>the vlan specified is to be considered a PVID at ingress. Any untagged frames will be assigned to this VLAN. </dd>
-<dt><code>untagged</code></dt>
-<dd>the vlan specified is to be treated as untagged on egress. </dd>
-<dt><code>self</code></dt>
-<dd>the vlan is configured on the specified physical device. Required if the device is the bridge device. </dd>
-<dt><code>master</code></dt>
-<dd>the vlan is configured on the software bridge (default). </dd>
-</dl>
-<h3>bridge vlan delete &#8211; delete a vlan filter entry</h3>
-<p>This command removes an existing vlan filter entry. </p>
-<p> The arguments are the same as with <code>bridge vlan add.</code> The <code>pvid </code>and<code> untagged</code> flags are ignored.</p>
-<h3>bridge vlan set &#8211; change vlan filter entry&#8217;s options</h3>
-<p>This command changes vlan filter entry&#8217;s options. </p>
-<dl>
-<dt><code>dev</code><i> NAME</i></dt>
-<dd>the interface with which this vlan is associated. </dd>
-<dt><code>vid</code><i> VID</i></dt>
-<dd>the VLAN ID that identifies the vlan. </dd>
-<dt><code>state</code><i> STP_STATE </i></dt>
-<dd>the operation state of the vlan. One may enter STP state name (case insensitive), or one of the numbers below. Negative inputs are ignored, and unrecognized names return an error. Note that the state is set only for the vlan of the specified device, e.g. if it is a bridge port then the state will be set only for the vlan of the port. </dd>
-<p> <code>0</code> &#8211; vlan is in STP <code>DISABLED</code> state. Make this vlan completely inactive for STP. This is also called BPDU filter and could be used to disable STP on an untrusted vlan. </p>
-<p> <code>1</code> &#8211; vlan is in STP <code>LISTENING</code> state. Only valid if STP is enabled on the bridge. In this state the vlan listens for STP BPDUs and drops all other traffic frames. </p>
-<p> <code>2</code> &#8211; vlan is in STP <code>LEARNING</code> state. Only valid if STP is enabled on the bridge. In this state the vlan will accept traffic only for the purpose of updating MAC address tables. </p>
-<p> <code>3</code> &#8211; vlan is in STP <code>FORWARDING</code> state. This is the default vlan state. </p>
-<p> <code>4</code> &#8211; vlan is in STP <code>BLOCKING</code> state. Only valid if STP is enabled on the bridge. This state is used during the STP election process. In this state, the vlan will only process STP BPDUs. </p>
-</dl>
-<h3>bridge vlan show &#8211; list vlan configuration.</h3>
-<p>This command displays the current VLAN filter table. </p>
-<p> With the <code>-details</code> option, the command becomes verbose. It displays the per-vlan options. </p>
-<p> With the <code>-statistics</code> option, the command displays per-vlan traffic statistics.</p>
-<h3>bridge vlan tunnelshow &#8211; list vlan tunnel mapping.</h3>
+<p>With the <b>-details</b> option, the command becomes verbose. It prints out the ports known to have a connected router.</p>
+
+<p>With the <b>-statistics</b> option, the command displays timer values for mdb and router port entries.</p>
+ <h3>bridge mdb get - get multicast group database entry.</h3>
+<p>This command retrieves a multicast group database entry based on its key.</p>
+
+<dl> 
+<dt><b>dev</b><i> DEV</i></dt> 
+<dd>the interface where this group address is associated.  </dd> 
+<dt><b>grp</b><i> GROUP</i></dt> 
+<dd>the multicast group address (IPv4, IPv6 or L2 multicast).  </dd> 
+<dt><b>src</b><i> SOURCE</i></dt> 
+<dd>the source IP address. Only relevant when retrieving an (S, G) entry.  </dd> 
+<dt><b>vid</b><i> VID</i></dt> 
+<dd>the VLAN ID. Only relevant when the bridge is VLAN-aware.  </dd> 
+<dt><b>src_vni</b><i> SRC_VNI</i></dt> 
+<dd>the source VNI Network Identifier. Only relevant when the VXLAN device is in external mode.  </dd>
+</dl> <h3>bridge mdb flush - flush multicast group database entries.</h3>
+<p>This command flushes the matching multicast group database entries.</p>
+
+<dl> 
+<dt><b>dev</b><i> DEV</i></dt> 
+<dd>the interface where this group address is associated.  </dd> 
+<dt><b>port</b><i> PORT</i></dt> 
+<dd>the target port for the operation. If the bridge device is specified then only entries pointing to the bridge itself will be deleted.  </dd> 
+<dt><b>vid</b><i> VID</i></dt> 
+<dd>the VLAN ID for the operation. Match entries only with the specified VLAN ID.  </dd> 
+<dt><b>src_vni</b><i> SRC_VNI</i></dt> 
+<dd>the source VNI Network Identifier for the operation. Match entries only with the specified source VNI.  </dd> 
+<dt><b>proto</b><i> PROTO</i></dt> 
+<dd>the routing protocol identifier for the operation. Match entries only with the specified routing protocol. Can be a number or a string from the file /etc/iproute2/rt_protos.  </dd> 
+<dt><b>[no]permanent</b></dt> 
+<dd>if specified then only permanent entries will be deleted or respectively if &quot;no&quot; is prepended then only non-permanent (temp) entries will be deleted.  </dd> 
+<dt><b>dst</b><i> IPADDR</i></dt> 
+<dd>the IP address of the destination VXLAN tunnel endpoint where the multicast receivers reside. Match entries only with the specified destination IP.  </dd> 
+<dt><b>dst_port</b><i> DST_PORT</i></dt> 
+<dd>the UDP destination port number to use to connect to the remote VXLAN tunnel endpoint. Match entries only with the specified destination port number.  </dd> 
+<dt><b>vni</b><i> VNI</i></dt> 
+<dd>the VXLAN VNI Network Identifier to use to connect to the remote VXLAN tunnel endpoint. Match entries only with the specified destination VNI.  </dd>
+</dl> <h2>bridge mst - multiple spanning tree port states</h2>
+<p>In the multiple spanning tree (MST) model, the active paths through a network can be different for different VLANs. In other words, a bridge port can simultaneously forward one subset of VLANs, while blocking another.</p>
+<p>Provided that the <b>mst_enable</b> bridge option is enabled, a group of VLANs can be forwarded along the same spanning tree by associating them with the same instance (MSTI) using <b>bridge vlan global set</b>.</p>
+ <h3>bridge mst set - set multiple spanning tree state</h3>
+<p>Set the spanning tree state for <i>DEV</i>, in the multiple spanning tree instance <i>MSTI</i>, to <i>STP_STATE</i>.</p>
+
+<dl> 
+<dt><b>dev</b><i> DEV</i></dt> 
+<dd>Interface name of the bridge port.  </dd> 
+<dt><b>msti</b><i> MSTI</i></dt> 
+<dd>The multiple spanning tree instance.  </dd> 
+<dt><b>state</b><i> STP_STATE</i></dt> 
+<dd>The spanning tree state, see the <b>state</b> option of <b>bridge link set</b> for supported states.  </dd>
+</dl> <h3>bridge mst show - list MST states</h3>
+<p>List current MST port states in every MSTI.</p>
+
+<dl> 
+<dt><b>dev</b><i> DEV</i></dt> 
+<dd>If specified, only display states of the bridge port with this interface name.  </dd>
+</dl> <h2>bridge vlan - VLAN filter list</h2>
+<p><b>vlan</b> objects contain known VLAN IDs for a link.</p>
+
+<p>The corresponding commands display vlan filter entries, add new entries, and delete old ones.</p>
+ <h3>bridge vlan add - add a new vlan filter entry</h3>
+<p>This command creates a new vlan filter entry.</p>
+
+<dl> 
+<dt><b>dev</b><i> NAME</i></dt> 
+<dd>the interface with which this vlan is associated.  </dd> 
+<dt><b>vid</b><i> VID</i></dt> 
+<dd>the VLAN ID that identifies the vlan.  </dd> 
+<dt><b>tunnel_info</b><i> TUNNEL_ID</i></dt> 
+<dd>the TUNNEL ID that maps to this vlan. The tunnel id is set in dst_metadata for every packet that belongs to this vlan (applicable to bridge ports with vlan_tunnel flag set).  </dd> 
+<dt><b>pvid</b></dt> 
+<dd>the vlan specified is to be considered a PVID at ingress. Any untagged frames will be assigned to this VLAN.  </dd> 
+<dt><b>untagged</b></dt> 
+<dd>the vlan specified is to be treated as untagged on egress.  </dd> 
+<dt><b>self</b></dt> 
+<dd>the vlan is configured on the specified physical device. Required if the device is the bridge device.  </dd> 
+<dt><b>master</b></dt> 
+<dd>the vlan is configured on the software bridge (default).  </dd>
+</dl> <h3>bridge vlan delete - delete a vlan filter entry</h3>
+<p>This command removes an existing vlan filter entry.</p>
+
+<p>The arguments are the same as with <b>bridge vlan add</b>. The <b>pvid </b>and<b> untagged</b> flags are ignored.</p>
+ <h3>bridge vlan set - change vlan filter entry's options</h3>
+<p>This command changes vlan filter entry's options.</p>
+
+<dl> 
+<dt><b>dev</b><i> NAME</i></dt> 
+<dd>the interface with which this vlan is associated.  </dd> 
+<dt><b>vid</b><i> VID</i></dt> 
+<dd>the VLAN ID that identifies the vlan.  </dd> 
+<dt><b>state</b><i> STP_STATE </i></dt> 
+<dd>the operation state of the vlan. One may enter STP state name (case insensitive), or one of the numbers below. Negative inputs are ignored, and unrecognized names return an error. Note that the state is set only for the vlan of the specified device, e.g. if it is a bridge port then the state will be set only for the vlan of the port. <p><b>0</b> - vlan is in STP <b>DISABLED</b> state. Make this vlan completely inactive for STP. This is also called BPDU filter and could be used to disable STP on an untrusted vlan.</p>  <p><b>1</b> - vlan is in STP <b>LISTENING</b> state. Only valid if STP is enabled on the bridge. In this state the vlan listens for STP BPDUs and drops all other traffic frames.</p>  <p><b>2</b> - vlan is in STP <b>LEARNING</b> state. Only valid if STP is enabled on the bridge. In this state the vlan will accept traffic only for the purpose of updating MAC address tables.</p>  <p><b>3</b> - vlan is in STP <b>FORWARDING</b> state. This is the default vlan state.</p>  <p><b>4</b> - vlan is in STP <b>BLOCKING</b> state. Only valid if STP is enabled on the bridge. This state is used during the STP election process. In this state, the vlan will only process STP BPDUs.</p>   </dd> 
+<dt><b>mcast_max_groups</b><i> MAX_GROUPS </i></dt> 
+<dd>Sets the maximum number of MDB entries that can be registered for a given VLAN on a given port. A VLAN-specific equivalent of the per-port option of the same name, see above for details. <p>Note that this option is only available when <b>ip link</b> option <b>mcast_vlan_snooping</b> is enabled.</p>  </dd> 
+<dt><b>mcast_router</b><i> MULTICAST_ROUTER </i></dt> 
+<dd>configure this vlan and interface's multicast router mode, note that only modes 0 - 2 are available for bridge devices. A vlan and interface with a multicast router will receive all multicast traffic. <i>MULTICAST_ROUTER</i> may be either <p><b>0</b> - to disable multicast router.</p>  <p><b>1</b> - to let the system detect the presence of routers (default).</p>  <p><b>2</b> - to permanently enable multicast traffic forwarding on this vlan and interface.</p>  <p><b>3</b> - to temporarily mark this vlan and port as having a multicast router, i.e. enable multicast traffic forwarding. This mode is available only for ports.</p>   </dd> 
+<dt><b>neigh_suppress on </b>or<b> neigh_suppress off </b></dt> 
+<dd>Controls whether neigh discovery (arp and nd) proxy and suppression is enabled for a given VLAN on a given port. By default this flag is off. <p>Note that this option only takes effect when <b>bridge link</b> option <b>neigh_vlan_suppress</b> is enabled for a given port.</p>  </dd> 
+<dt><b>neigh_forward_grat on </b>or<b> neigh_forward_grat off </b></dt> 
+<dd>Controls whether gratuitous ARP packets and unsolicited Neighbor Advertisement packets are forwarded when neighbor suppression is enabled for a given VLAN on a given port. By default this flag is off, meaning gratuitous ARP and unsolicited NA packets will be suppressed when neighbor suppression is enabled. Setting this flag to on allows these packets to be forwarded even when neighbor suppression is enabled. <p>Note that this option only takes effect when <b>bridge link</b> option <b>neigh_vlan_suppress</b> is enabled for a given port.</p>  </dd>
+</dl> <h3>bridge vlan show - list vlan configuration.</h3>
+<p>This command displays the current VLAN filter table.</p>
+
+<p>With the <b>-details</b> option, the command becomes verbose. It displays the per-vlan options.</p>
+
+<p>With the <b>-statistics</b> option, the command displays per-vlan traffic statistics.</p>
+ <h3>bridge vlan tunnelshow - list vlan tunnel mapping.</h3>
 <p>This command displays the current vlan tunnel info mapping.</p>
-<h2>bridge monitor &#8211; state monitoring</h2>
-<p>The <code>bridge</code> utility can monitor the state of devices and addresses continuously. This option has a slightly different format. Namely, the <code>monitor</code> command is the first in the command line and then the object list follows: </p>
-<p> <code>bridge monitor</code> [ <code>all</code> | <i>OBJECT-LIST</i> ] </p>
-<p> <i>OBJECT-LIST</i> is the list of object types that we want to monitor. It may contain <code>link</code>, <code>fdb</code>, <code>vlan</code> and <code>mdb</code>. If no <code>file</code> argument is given, <code>bridge</code> opens RTNETLINK, listens on it and dumps state changes in the format described in previous sections. </p>
-<p> If a file name is given, it does not listen on RTNETLINK, but opens the file containing RTNETLINK messages saved in binary format and dumps them.</p>
-<h2>Notes</h2>
-<p>This command uses facilities added in Linux 3.0. Although the forwarding table is maintained on a per-bridge device basis the bridge device is not part of the syntax. This is a limitation of the underlying netlink neighbour message protocol. When displaying the forwarding table, entries for all bridges are displayed. Add/delete/modify commands determine the underlying bridge device based on the bridge to which the corresponding ethernet device is attached. </p>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/8-ip/">ip</a></code>(8)</p>
-<h2>Bugs</h2>
-<p>Please direct bugreports and patches to: <code>&lt;netdev [at] vger.kernel.org&gt;</code> </p>
-<h2>Author</h2>
+ <h3>bridge vlan global set - change vlan filter entry's global options</h3>
+<p>This command changes vlan filter entry's global options.</p>
+
+<dl> 
+<dt><b>dev</b><i> NAME</i></dt> 
+<dd>the interface with which this vlan is associated. Only bridge devices are supported for global options.  </dd> 
+<dt><b>vid</b><i> VID</i></dt> 
+<dd>the VLAN ID that identifies the vlan.  </dd> 
+<dt><b>mcast_snooping</b><i> MULTICAST_SNOOPING </i></dt> 
+<dd>turn multicast snooping for VLAN entry with VLAN ID on (<i>MULTICAST_SNOOPING</i> &gt; 0) or off (<i>MULTICAST_SNOOPING</i> == 0). Default is on.  </dd> 
+<dt><b>mcast_querier</b><i> MULTICAST_QUERIER </i></dt> 
+<dd>enable (<i>MULTICAST_QUERIER</i> &gt; 0) or disable (<i>MULTICAST_QUERIER</i> == 0) IGMP/MLD querier, ie sending of multicast queries by the bridge. Default is disabled.  </dd> 
+<dt><b>mcast_igmp_version</b><i> IGMP_VERSION </i></dt> 
+<dd>set the IGMP version. Default is 2.  </dd> 
+<dt><b>mcast_mld_version</b><i> MLD_VERSION </i></dt> 
+<dd>set the MLD version. Default is 1.  </dd> 
+<dt><b>mcast_last_member_count</b><i> LAST_MEMBER_COUNT </i></dt> 
+<dd>set multicast last member count, ie the number of queries the bridge will send before stopping forwarding a multicast group after a &quot;leave&quot; message has been received. Default is 2.  </dd> 
+<dt><b>mcast_last_member_interval</b><i> LAST_MEMBER_INTERVAL </i></dt> 
+<dd>interval between queries to find remaining members of a group, after a &quot;leave&quot; message is received.  </dd> 
+<dt><b>mcast_startup_query_count</b><i> STARTUP_QUERY_COUNT </i></dt> 
+<dd>set the number of queries to send during startup phase. Default is 2.  </dd> 
+<dt><b>mcast_startup_query_interval</b><i> STARTUP_QUERY_INTERVAL </i></dt> 
+<dd>interval between queries in the startup phase.  </dd> 
+<dt><b>mcast_membership_interval</b><i> MEMBERSHIP_INTERVAL </i></dt> 
+<dd>delay after which the bridge will leave a group, if no membership reports for this group are received.  </dd> 
+<dt><b>mcast_querier_interval</b><i> QUERIER_INTERVAL </i></dt> 
+<dd>interval between queries sent by other routers. If no queries are seen after this delay has passed, the bridge will start to send its own queries (as if <b>mcast_querier</b> was enabled).  </dd> 
+<dt><b>mcast_query_interval</b><i> QUERY_INTERVAL </i></dt> 
+<dd>interval between queries sent by the bridge after the end of the startup phase.  </dd> 
+<dt><b>mcast_query_response_interval</b><i> QUERY_RESPONSE_INTERVAL </i></dt> 
+<dd>set the Max Response Time/Maximum Response Delay for IGMP/MLD queries sent by the bridge.  </dd> 
+<dt><b>msti</b><i> MSTI </i></dt> 
+<dd>associate the VLAN with the specified multiple spanning tree instance (MSTI).  </dd>
+</dl> <h3>bridge vlan global show - list global vlan options.</h3>
+<p>This command displays the global VLAN options for each VLAN entry.</p>
+
+<dl> 
+<dt><b>dev</b><i> DEV</i></dt> 
+<dd>the interface only whose VLAN global options should be listed. Default is to list all bridge interfaces.  </dd> 
+<dt><b>vid</b><i> VID</i></dt> 
+<dd>the VLAN ID only whose global options should be listed. Default is to list all vlans.  </dd>
+</dl> <h2>bridge vni - VNI filter list</h2>
+<p><b>vni</b> objects contain known VNI IDs for a dst metadata vxlan link.</p>
+
+<p>The corresponding commands display vni filter entries, add new entries, and delete old ones.</p>
+ <h3>bridge vni add - add a new vni filter entry</h3>
+<p>This command creates a new vni filter entry.</p>
+
+<dl> 
+<dt><b>dev</b><i> NAME</i></dt> 
+<dd>the interface with which this vni is associated.  </dd> 
+<dt><b>vni</b><i> VNI</i></dt> 
+<dd>the VNI ID that identifies the vni.  </dd> 
+<dt><b>remote</b><i> IPADDR</i></dt> 
+<dd>specifies the unicast destination IP address to use in outgoing packets when the destination link layer address is not known in the VXLAN device forwarding database. This parameter cannot be specified with the group.  </dd> 
+<dt><b>group</b><i> IPADDR</i></dt> 
+<dd>specifies the multicast IP address to join for this VNI  </dd>
+</dl> <h3>bridge vni del - delete a new vni filter entry</h3>
+<p>This command removes an existing vni filter entry.</p>
+
+<p>The arguments are the same as with <b>bridge vni add</b>.</p>
+ <h3>bridge vni show - list vni filtering configuration.</h3>
+<p>This command displays the current vni filter table.</p>
+
+<p>With the <b>-statistics</b> option, the command displays per-vni traffic statistics.</p>
+
+<dl> 
+<dt><b>dev</b><i> NAME</i></dt> 
+<dd>shows vni filtering table associated with the vxlan device  </dd>
+</dl> <h2>bridge monitor - state monitoring</h2>
+<p>The <b>bridge</b> utility can monitor the state of devices and addresses continuously. This option has a slightly different format. Namely, the <b>monitor</b> command is the first in the command line and then the object list follows:</p>
+<p><b>bridge monitor</b> [ <b>all</b> | <i>OBJECT-LIST</i> ]</p>
+<p><i>OBJECT-LIST</i> is the list of object types that we want to monitor. It may contain <b>link</b>, <b>fdb</b>, <b>vlan</b> and <b>mdb</b>. If no <b>file</b> argument is given, <b>bridge</b> opens RTNETLINK, listens on it and dumps state changes in the format described in previous sections.</p>
+
+<p>If a file name is given, it does not listen on RTNETLINK, but opens the file containing RTNETLINK messages saved in binary format and dumps them.</p>
+ <h2>NOTES</h2>
+<p>This command uses facilities added in Linux 3.0.</p>
+<p>Although the forwarding table is maintained on a per-bridge device basis the bridge device is not part of the syntax. This is a limitation of the underlying netlink neighbour message protocol. When displaying the forwarding table, entries for all bridges are displayed. Add/delete/modify commands determine the underlying bridge device based on the bridge to which the corresponding ethernet device is attached.</p>
+
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/8-ip/">ip</a></b>(8)</p> <h2>BUGS</h2>
+<p>Please direct bugreports and patches to: <b>&lt;netdev@vger.kernel.org&gt;</b></p>
+ <h2>AUTHOR</h2>
 <p>Original Manpage by Stephen Hemminger</p>

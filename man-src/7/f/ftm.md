@@ -7,217 +7,245 @@ url: "/docs/linux/man/7-ftm/"
 description: "feature_test_macros – feature test macros"
 ---
 
-<p>feature_test_macros &#8211; feature test macros</p>
-<h2>Description</h2>
-<p>Feature test macros allow the programmer to control the definitions that are exposed by system header files when a program is compiled. <code>NOTE:</code> In order to be effective, a feature test macro <i>must be defined before including any header files</i>. This can be done either in the compilation command (<i>cc -DMACRO=value</i>) or by defining the macro within the source code before including any headers. The requirement that the macro must be defined before including any header file exists because header files may freely include one another. Thus, for example, in the following lines, defining the <code>_GNU_SOURCE</code> macro may have no effect because the header <i>&lt;abc.h&gt;</i> itself includes <i>&lt;xyz.h&gt;</i> (POSIX explicitly allows this): </p>
-<pre><code>#include &lt;abc.h&gt;
+<p>feature_test_macros – feature test macros</p> <h2>DESCRIPTION</h2>
+<p>Feature test macros allow the programmer to control the definitions that are exposed by system header files when a program is compiled.</p>
+<p><b>NOTE:</b> In order to be effective, a feature test macro <i>must be defined before including any header files</i>. This can be done either in the compilation command (<i>cc -DMACRO=value</i>) or by defining the macro within the source code before including any headers. The requirement that the macro must be defined before including any header file exists because header files may freely include one another. Thus, for example, in the following lines, defining the <b>_GNU_SOURCE</b> macro may have no effect because the header <i>&lt;abc.h&gt;</i> itself includes <i>&lt;xyz.h&gt;</i> (POSIX explicitly allows this):</p>
+
+<pre>#include &lt;abc.h&gt;
 #define _GNU_SOURCE
-#include &lt;xyz.h&gt;</code></pre>
-<p> Some feature test macros are useful for creating portable applications, by preventing nonstandard definitions from being exposed. Other macros can be used to expose nonstandard definitions that are not exposed by default. The precise effects of each of the feature test macros described below can be ascertained by inspecting the <i>&lt;features.h&gt;</i> header file. <code>Note</code>: applications do <i>not</i> need to directly include <i>&lt;features.h&gt;</i>; indeed, doing so is actively discouraged. See NOTES.</p>
-<h3>Specification of feature test macro requirements in manual pages</h3>
-<p>When a function requires that a feature test macro is defined, the manual page SYNOPSIS typically includes a note of the following form (this example from the <code><a href="/docs/linux/man/2-acct/">acct</a></code>(2) manual page): #include &lt;unistd.h&gt;<br/>
-int acct(const char *filename);</dl>
-<p> Feature Test Macro Requirements for glibc (see <code><a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a></code>(7)): <code>acct</code>(): _BSD_SOURCE || (_XOPEN_SOURCE &amp;&amp; _XOPEN_SOURCE&nbsp;&lt;&nbsp;500) The <code>||</code> means that in order to obtain the declaration of <code><a href="/docs/linux/man/2-acct/">acct</a></code>(2) from <i>&lt;unistd.h&gt;</i>, <i>either</i> of the following macro definitions must be made before including any header files: #define _BSD_SOURCE<br/>
-#define _XOPEN_SOURCE        /* or any value &lt; 500 */ Alternatively, equivalent definitions can be included in the compilation command: cc -D_BSD_SOURCE cc -D_XOPEN_SOURCE # Or any value &lt; 500 Note that, as described below, <code>some feature test macros are defined by default</code>, so that it may not always be necessary to explicitly specify the feature test macro(s) shown in the SYNOPSIS. In a few cases, manual pages use a shorthand for expressing the feature test macro requirements (this example from <code><a href="/docs/linux/man/2-readahead/">readahead</a></code>(2)): #define _GNU_SOURCE</p>
-<p>#include &lt;fcntl.h&gt; <code>ssize_t readahead(int </code><i>fd</i><code>, off64_t *</code><i>offset</i><code>, size_t </code><i>count</i><code>);</code></dl>
-<p> This format is employed in cases where only a single feature test macro can be used to expose the function declaration, and that macro is not defined by default.</p>
-<h3>Feature test macros understood by glibc</h3>
-<p>The paragraphs below explain how feature test macros are handled in Linux glibc 2.<i>x</i>, <i>x</i> &gt; 0. First, though a summary of a few details for the impatient:</p>
-<dl>
-<dt>*</dt>
-<dd>The macros that you most likely need to use in modern source code are <code>_POSIX_C_SOURCE</code> (for definitions from various versions of POSIX.1), <code>_XOPEN_SOURCE</code> (for definitions from various versions of SUS), <code>_GNU_SOURCE</code> (for GNU and/or Linux specific stuff), and <code>_DEFAULT_SOURCE</code> (to get definitions that would normally be provided by default).</dd>
-<dt>*</dt>
+#include &lt;xyz.h&gt;
+</pre><p>Some feature test macros are useful for creating portable applications, by preventing nonstandard definitions from being exposed. Other macros can be used to expose nonstandard definitions that are not exposed by default.</p>
+<p>The precise effects of each of the feature test macros described below can be ascertained by inspecting the <i>&lt;features.h&gt;</i> header file. <b>Note</b>: applications do <i>not</i> need to directly include <i>&lt;features.h&gt;</i>; indeed, doing so is actively discouraged. See NOTES.</p> <h3>Specification of feature test macro requirements in manual pages</h3>
+<p>When a function requires that a feature test macro is defined, the manual page SYNOPSIS typically includes a note of the following form (this example from the <b><a href="/docs/linux/man/2-acct/">acct</a></b>(2) manual page):</p>
+
+<p><b>#include &lt;unistd.h&gt;</b></p><p><b>int acct(const char *</b><i>filename</i><b>);</b></p>
+ <pre>Feature Test Macro Requirements for glibc (see
+<b>feature_test_macros</b>(7)):
+</pre> <p><b>acct</b>(): _BSD_SOURCE || (_XOPEN_SOURCE &amp;&amp; _XOPEN_SOURCE &lt; 500)</p> <p>The <b>||</b> means that in order to obtain the declaration of <b><a href="/docs/linux/man/2-acct/">acct</a></b>(2) from <i>&lt;unistd.h&gt;</i>, <i>either</i> of the following macro definitions must be made before including any header files:</p>
+
+<pre>#define _BSD_SOURCE
+#define _XOPEN_SOURCE        /* or any value &lt; 500 */
+</pre><p>Alternatively, equivalent definitions can be included in the compilation command:</p>
+
+<pre>cc -D_BSD_SOURCE
+cc -D_XOPEN_SOURCE           # Or any value &lt; 500
+</pre><p>Note that, as described below, <b>some feature test macros are defined by default</b>, so that it may not always be necessary to explicitly specify the feature test macro(s) shown in the SYNOPSIS.</p>
+<p>In a few cases, manual pages use a shorthand for expressing the feature test macro requirements (this example from <b><a href="/docs/linux/man/2-readahead/">readahead</a></b>(2)):</p>
+ <pre><b>#define _GNU_SOURCE</b>
+<b>#define _FILE_OFFSET_BITS 64</b>
+<b>#include &lt;fcntl.h&gt;</b></pre>
+<pre><b>ssize_t readahead(int </b><i>fd</i><b>, off_t *</b><i>offset</i><b>, size_t </b><i>count</i><b>);</b>
+</pre> <p>This format is employed when the feature test macros ensure that the proper function declarations are visible, and the macros are not defined by default.</p> <h3>Feature test macros understood by glibc</h3>
+<p>The paragraphs below explain how feature test macros are handled in glibc 2.<i>x</i>, <i>x</i> &gt; 0.</p>
+<p>First, though, a summary of a few details for the impatient:</p>
+<dl> 
+<dt>•</dt> 
+<dd>The macros that you most likely need to use in modern source code are <b>_POSIX_C_SOURCE</b> (for definitions from various versions of POSIX.1), <b>_XOPEN_SOURCE</b> (for definitions from various versions of SUS), <b>_GNU_SOURCE</b> (for GNU and/or Linux specific stuff), and <b>_DEFAULT_SOURCE</b> (to get definitions that would normally be provided by default).</dd> 
+<dt>•</dt> 
 <dd>Certain macros are defined with default values. Thus, although one or more macros may be indicated as being required in the SYNOPSIS of a man page, it may not be necessary to define them explicitly. Full details of the defaults are given later in this man page.</dd>
-<dt>*</dt>
-<dd>Defining <code>_XOPEN_SOURCE</code> with a value of 600 or greater produces the same effects as defining <code>_POSIX_C_SOURCE</code> with a value of 200112L or greater. Where one sees</dd>
-<dd>_POSIX_C_SOURCE &gt;= 200112L</dd>
-<dd>in the feature test macro requirements in the SYNOPSIS of a man page, it is implicit that the following has the same effect:</dd>
-<dd>_XOPEN_SOURCE &gt;= 600</dd>
-<dt>*</dt>
-<dd>Defining <code>_XOPEN_SOURCE</code> with a value of 700 or greater produces the same effects as defining <code>_POSIX_C_SOURCE</code> with a value of 200809L or greater. Where one sees</dd>
-<dd>_POSIX_C_SOURCE &gt;= 200809L</dd>
-<dd>in the feature test macro requirements in the SYNOPSIS of a man page, it is implicit that the following has the same effect:</dd>
-<dd>_XOPEN_SOURCE &gt;= 700</dd></dl>
-<p> Linux glibc understands the following feature test macros:</p>
-<dl>
-<dt><code>__STRICT_ANSI__</code></dt>
-<dd>ISO Standard C. This macro is implicitly defined by <code><a href="/docs/linux/man/1-gcc/">gcc</a></code>(1) when invoked with, for example, the <i>-std=c99</i> or <i>-ansi</i> flag.</dd>
-<dt><code>_POSIX_C_SOURCE</code></dt>
-<dd>Defining this macro causes header files to expose definitions as follows:</dd>
-<dl>
-<dl>
-<dt>&bull;</dt>
-<dd>The value 1 exposes definitions conforming to POSIX.1-1990 and ISO C (1990).</dd>
-<dt>&bull;</dt>
-<dd>The value 2 or greater additionally exposes definitions for POSIX.2-1992.</dd>
-<dt>&bull;</dt>
-<dd>The value 199309L or greater additionally exposes definitions for POSIX.1b (real-time extensions).</dd>
-<dt>&bull;</dt>
-<dd>The value 199506L or greater additionally exposes definitions for POSIX.1c (threads).</dd>
-<dt>&bull;</dt>
-<dd>(Since glibc 2.3.3) The value 200112L or greater additionally exposes definitions corresponding to the POSIX.1-2001 base specification (excluding the XSI extension). This value also causes C95 (since glibc 2.12) and C99 (since glibc 2.10) features to be exposed (in other words, the equivalent of defining <code>_ISOC99_SOURCE</code>).</dd>
-<dt>&bull;</dt>
-<dd>(Since glibc 2.10) The value 200809L or greater additionally exposes definitions corresponding to the POSIX.1-2008 base specification (excluding the XSI extension).</dd></dl>
 </dl>
-<dt><code>_POSIX_SOURCE</code></dt>
-<dd>Defining this obsolete macro with any value is equivalent to defining <code>_POSIX_C_SOURCE</code> with the value 1.</dd>
-<dd>Since this macro is obsolete, its usage is generally not documented when discussing feature test macro requirements in the man pages.</dd>
-<dt><code>_XOPEN_SOURCE</code></dt>
-<dd>Defining this macro causes header files to expose definitions as follows:</dd>
-<dl>
-<dl>
-<dt>&bull;</dt>
-<dd>Defining with any value exposes definitions conforming to POSIX.1, POSIX.2, and XPG4.</dd>
-<dt>&bull;</dt>
-<dd>The value 500 or greater additionally exposes definitions for SUSv2 (UNIX 98).</dd>
-<dt>&bull;</dt>
-<dd>(Since glibc 2.2) The value 600 or greater additionally exposes definitions for SUSv3 (UNIX 03; i.e., the POSIX.1-2001 base specification plus the XSI extension) and C99 definitions.</dd>
-<dt>&bull;</dt>
-<dd>(Since glibc 2.10) The value 700 or greater additionally exposes definitions for SUSv4 (i.e., the POSIX.1-2008 base specification plus the XSI extension).</dd></dl>
-</dl>
-<dd>If <code>__STRICT_ANSI__</code> is not defined, or <code>_XOPEN_SOURCE</code> is defined with a value greater than or equal to 500 <i>and</i> neither <code>_POSIX_SOURCE</code> nor <code>_POSIX_C_SOURCE</code> is explicitly defined, then the following macros are implicitly defined:</dd>
-<dl>
-<dl>
-<dt>&bull;</dt>
-<dd><code>_POSIX_SOURCE</code> is defined with the value 1.</dd>
-<dt>&bull;</dt>
-<dd><code>_POSIX_C_SOURCE</code> is defined, according to the value of <code>_XOPEN_SOURCE</code>:</dd>
-<dl>
-<dl>
-<dt><code>_XOPEN_SOURCE</code> &lt; 500</dt>
-<dd><code>_POSIX_C_SOURCE</code> is defined with the value 2.</dd>
-<dt>500 &lt;= <code>_XOPEN_SOURCE</code> &lt; 600</dt>
-<dd><code>_POSIX_C_SOURCE</code> is defined with the value 199506L.</dd>
-<dt>600 &lt;= <code>_XOPEN_SOURCE</code> &lt; 700</dt>
-<dd><code>_POSIX_C_SOURCE</code> is defined with the value 200112L.</dd>
-<dt>700 &lt;= <code>_XOPEN_SOURCE</code> (since glibc 2.10)</dt>
-<dd><code>_POSIX_C_SOURCE</code> is defined with the value 200809L.</dd></dl>
-</dl>
-</dl>
-</dl>
-<dd>In addition, defining <code>_XOPEN_SOURCE</code> with a value of 500 or greater produces the same effects as defining <code>_XOPEN_SOURCE_EXTENDED</code>.</dd>
-<dt><code>_XOPEN_SOURCE_EXTENDED</code></dt>
-<dd>If this macro is defined, <i>and</i> <code>_XOPEN_SOURCE</code> is defined, then expose definitions corresponding to the XPG4v2 (SUSv1) UNIX extensions (UNIX 95). Defining <code>_XOPEN_SOURCE</code> with a value of 500 or more also produces the same effect as defining <code>_XOPEN_SOURCE_EXTENDED</code>. Use of <code>_XOPEN_SOURCE_EXTENDED</code> in new source code should be avoided.</dd>
-<dd>Since defining <code>_XOPEN_SOURCE</code> with a value of 500 or more has the same effect as defining <code>_XOPEN_SOURCE_EXTENDED</code>, the latter (obsolete) feature test macro is generally not described in the SYNOPSIS in man pages.</dd>
-<dt><code>_ISOC99_SOURCE</code> (since glibc 2.1.3)</dt>
-<dd>Exposes declarations consistent with the ISO C99 standard.</dd>
-<dd>Earlier glibc 2.1.x versions recognized an equivalent macro named <code>_ISOC9X_SOURCE</code> (because the C99 standard had not then been finalized). Although the use of this macro is obsolete, glibc continues to recognize it for backward compatibility.</dd>
-<dd>Defining <code>_ISOC99_SOURCE</code> also exposes ISO C (1990) Amendment 1 (&quot;C95&quot;) definitions. (The primary change in C95 was support for international character sets.)</dd>
-<dd>Invoking the C compiler with the option <i>-std=c99</i> produces the same effects as defining this macro.</dd>
-<dt><code>_ISOC11_SOURCE</code> (since glibc 2.16)</dt>
-<dd>Exposes declarations consistent with the ISO C11 standard. Defining this macro also enables C99 and C95 features (like <code>_ISOC99_SOURCE</code>).</dd>
-<dd>Invoking the C compiler with the option <i>-std=c11</i> produces the same effects as defining this macro.</dd>
-<dt><code>_LARGEFILE64_SOURCE</code></dt>
-<dd>Expose definitions for the alternative API specified by the LFS (Large File Summit) as a &quot;transitional extension&quot; to the Single UNIX Specification. (See The alternative API consists of a set of new objects (i.e., functions and types) whose names are suffixed with &quot;64&quot; (e.g., <i>off64_t</i> versus <i>off_t</i>, <code>lseek64</code>() versus <code>lseek</code>(), etc.). New programs should not employ this macro; instead <i>_FILE_OFFSET_BITS=64</i> should be employed.</dd>
-<dt><code>_LARGEFILE_SOURCE</code></dt>
-<dd>This macro was historically used to expose certain functions (specifically <code><a href="/docs/linux/man/3-fseeko/">fseeko</a></code>(3) and <code><a href="/docs/linux/man/3-ftello/">ftello</a></code>(3)) that address limitations of earlier APIs (<code><a href="/docs/linux/man/3-fseek/">fseek</a></code>(3) and <code><a href="/docs/linux/man/3-ftell/">ftell</a></code>(3)) that use <i>long</i> for file offsets. This macro is implicitly defined if <code>_XOPEN_SOURCE</code> is defined with a value greater than or equal to 500. New programs should not employ this macro; defining <code>_XOPEN_SOURCE</code> as just described or defining <code>_FILE_OFFSET_BITS</code> with the value 64 is the preferred mechanism to achieve the same result.</dd>
-<dt><code>_FILE_OFFSET_BITS</code></dt>
-<dd>Defining this macro with the value 64 automatically converts references to 32-bit functions and data types related to file I/O and filesystem operations into references to their 64-bit counterparts. This is useful for performing I/O on large files (&gt; 2 Gigabytes) on 32-bit systems. (Defining this macro permits correctly written programs to use large files with only a recompilation being required.)</dd>
-<dd>64-bit systems naturally permit file sizes greater than 2 Gigabytes, and on those systems this macro has no effect.</dd>
-<dt><code>_BSD_SOURCE</code> (deprecated since glibc 2.20)</dt>
+<p>glibc understands the following feature test macros:</p>
+<dl> 
+<dt><b>__STRICT_ANSI__</b></dt> 
+<dd>ISO Standard C. This macro is implicitly defined by <b><a href="/docs/linux/man/1-gcc/">gcc</a></b>(1) when invoked with, for example, the <i>-std=c99</i> or <i>-ansi</i> flag.</dd> 
+<dt><b>_POSIX_C_SOURCE</b></dt> 
+<dd>Defining this macro causes header files to expose definitions conforming to the following standards, depending on the value.</dd>
+</dl> <dl> 
+<dt>&gt;= <b>1</b></dt> 
+<dd>POSIX.1-1990. POSIX.1-1990 implies ISO C90.</dd> 
+<dt>&gt;= <b>2</b></dt> 
+<dd>POSIX.2-1992.</dd> 
+<dt>&gt;= <b>199309L</b></dt> 
+<dd>POSIX.1b (real-time extensions).</dd> 
+<dt><b>199506L</b> (since glibc 2.1)</dt> 
+<dd>POSIX.1c (threads).</dd> 
+<dt><b>200112L</b> (since glibc 2.3.3)</dt> 
+<dd>POSIX.1-2001 (excluding the XSI extension). POSIX.1-2001 implies ISO C99.</dd> 
+<dt><b>200809L</b> (since glibc 2.10)</dt> 
+<dd>POSIX.1-2008 (excluding the XSI extension). POSIX.1-2008 implies ISO C99.</dd>
+</dl> <dl> 
+<dt><b>_POSIX_SOURCE</b> [[deprecated]]</dt> 
+<dd>Equivalent to <i>-D_POSIX_C_SOURCE=1</i>.</dd> 
+<dt><b>_XOPEN_SOURCE</b></dt> 
+<dd>Defining this macro causes header files to expose definitions conforming to the following standards, depending on the value.</dd>
+</dl> <dl> 
+<dt><b>1</b></dt> 
+<dd>POSIX.1, POSIX.2, XPG4.</dd> 
+<dt><b>500</b></dt> 
+<dd>SUSv2 (Issue 5).</dd> 
+<dt><b>600</b> (since glibc 2.2)</dt> 
+<dd>SUSv3 (Issue 6). SUSv3 is POSIX.1-2001 plus the XSI extension.</dd> 
+<dt><b>700</b> (since glibc 2.10)</dt> 
+<dd>SUSv4 (Issue 7). SUSv4 is POSIX.1-2008 plus the XSI extension.</dd>
+</dl> <dl> 
+<dt><b>_XOPEN_SOURCE_EXTENDED</b> [[deprecated]]</dt> 
+<dd>Defining this macro causes header files to expose definitions conforming to SUSv1.</dd> 
+<dt><b>_ISOC</b><i>xx</i><b>_SOURCE</b></dt> 
+<dd>Defining one of these macros causes header files to expose definitions conforming to corresponding version of the ISO C standard.</dd>
+<dd>They should not be defined by programmers. Instead, the language version should be specified with the corresponding compiler flag.</dd></dl> <dl> 
+<dt><b>_ISOC99_SOURCE</b> (since glibc 2.1.3)</dt> 
+<dd>C99. Use <i>-std=c99</i> or <i>-std=gnu99</i> instead.</dd> 
+<dt><b>_ISOC11_SOURCE</b> (since glibc 2.16)</dt> 
+<dd>C11. Use <i>-std=c11</i> or <i>-std=gnu11</i> instead.</dd> 
+<dt><b>_ISOC23_SOURCE</b> (since glibc 2.40)</dt> 
+ 
+<dt><b>_ISOC2X_SOURCE</b> (since glibc 2.31) [[deprecated]]</dt> 
+<dd>C23. Use <i>-std=c23</i> or <i>-std=gnu23</i> instead. Exposes declarations consistent with the ISO C23 standard.</dd>
+</dl> <dl> 
+<dt><b>_LARGEFILE64_SOURCE</b> [[deprecated]]</dt> 
+<dd>Expose definitions for the alternative API specified by the LFS (Large File Summit) as a &quot;transitional extension&quot; to the Single UNIX Specification. (See <a href="http://opengroup.org/platform/lfs.html">http://opengroup.org/platform/lfs.html</a>.) The alternative API consists of a set of new objects (i.e., functions and types) whose names are suffixed with &quot;64&quot; (e.g., <i>off64_t</i> versus <i>off_t</i>, <b>lseek64</b>() versus <b>lseek</b>(), etc.). New programs should not employ this macro; instead <i>_FILE_OFFSET_BITS=64</i> should be employed.</dd> 
+<dt><b>_LARGEFILE_SOURCE</b> [[deprecated]]</dt> 
+<dd>This macro was historically used to expose certain functions (specifically, <b><a href="/docs/linux/man/3-fseeko/">fseeko</a></b>(3) and <b><a href="/docs/linux/man/3-ftello/">ftello</a></b>(3)) that address limitations of earlier APIs (<b><a href="/docs/linux/man/3-fseek/">fseek</a></b>(3) and <b><a href="/docs/linux/man/3-ftell/">ftell</a></b>(3)) that use <i>long</i> for file offsets. These functions are now part of SUSv2; use <b>_XOPEN_SOURCE</b> instead. Alternatively, defining <b>_FILE_OFFSET_BITS</b> with the value 64 also serves for this.</dd> 
+<dt><b>_FILE_OFFSET_BITS</b></dt> 
+<dd>Defining this macro with the value 64 automatically converts references to 32-bit functions and data types related to file I/O and filesystem operations into references to their 64-bit counterparts. This is useful for performing I/O on large files (&gt; 2 Gigabytes) on 32-bit systems. It is also useful when calling functions like <b><a href="/docs/linux/man/2-copy_file_range/">copy_file_range</a></b>(2) that were added more recently and that come only in 64-bit flavors. (Defining this macro permits correctly written programs to use large files with only a recompilation being required.)</dd>
+<dd>64-bit systems naturally permit file sizes greater than 2 Gigabytes, and on those systems this macro has no effect.</dd></dl>
+<dl> 
+<dt><b>_TIME_BITS</b></dt> 
+<dd>Defining this macro with the value 64 changes the width of <b><a href="/docs/linux/man/3-time_t/">time_t</a></b>(3type) to 64-bit which allows handling of timestamps beyond 2038. It is closely related to <b>_FILE_OFFSET_BITS</b> and depending on implementation, may require it set. This macro is available as of glibc 2.34.</dd> 
+<dt><b>_BSD_SOURCE</b> [[deprecated]]</dt> 
 <dd>Defining this macro with any value causes header files to expose BSD-derived definitions.</dd>
-<dd>In glibc versions up to and including 2.18, defining this macro also causes BSD definitions to be preferred in some situations where standards conflict, unless one or more of <code>_SVID_SOURCE</code>, <code>_POSIX_SOURCE</code>, <code>_POSIX_C_SOURCE</code>, <code>_XOPEN_SOURCE</code>, <code>_XOPEN_SOURCE_EXTENDED</code>, or <code>_GNU_SOURCE</code> is defined, in which case BSD definitions are disfavored. Since glibc 2.19, <code>_BSD_SOURCE</code> no longer causes BSD definitions to be preferred in case of conflicts.</dd>
-<dd>Since glibc 2.20, this macro is deprecated. It now has the same effect as defining <code>_DEFAULT_SOURCE</code>, but generates a compile-time warning (unless <code>_DEFAULT_SOURCE</code> is also defined). Use <code>_DEFAULT_SOURCE</code> instead. To allow code that requires <code>_BSD_SOURCE</code> in glibc 2.19 and earlier and <code>_DEFAULT_SOURCE</code> in glibc 2.20 and later to compile without warnings, define <i>both</i> <code>_BSD_SOURCE</code> and <code>_DEFAULT_SOURCE</code>.</dd>
-<dt><code>_SVID_SOURCE</code> (deprecated since glibc 2.20)</dt>
-<dd>Defining this macro with any value causes header files to expose System V-derived definitions. (SVID == System V Interface Definition; see <code><a href="/docs/linux/man/7-standards/">standards</a></code>(7).)</dd>
-<dd>Since glibc 2.20, this macro is deprecated in the same fashion as <code>_BSD_SOURCE</code>.</dd>
-<dt><code>_DEFAULT_SOURCE</code> (since glibc 2.19)</dt>
-<dd>This macro can be defined to ensure that the &quot;default&quot; definitions are provided even when the defaults would otherwise be disabled, as happens when individual macros are explicitly defined, or the compiler is invoked in one of its &quot;standard&quot; modes (e.g., <i>cc -std=c99</i>). Defining <code>_DEFAULT_SOURCE</code> without defining other individual macros or invoking the compiler in one of its &quot;standard&quot; modes has no effect.</dd>
-<dd>The &quot;default&quot; definitions comprise those required by POSIX.1-2008 and ISO C99, as well as various definitions originally derived from BSD and System V. On glibc 2.19 and earlier, these defaults were approximately equivalent to explicitly defining the following:</dd>
-<dd>&nbsp;&nbsp;&nbsp;&nbsp;cc -D_BSD_SOURCE -D_SVID_SOURCE -D_POSIX_C_SOURCE=200809</dd>
-<dt><code>_ATFILE_SOURCE</code> (since glibc 2.4)</dt>
-<dd>Defining this macro with any value causes header files to expose declarations of a range of functions with the suffix &quot;at&quot;; see <code><a href="/docs/linux/man/2-openat/">openat</a></code>(2). Since glibc 2.10, this macro is also implicitly defined if <code>_POSIX_C_SOURCE</code> is defined with a value greater than or equal to 200809L.</dd>
-<dt><code>_GNU_SOURCE</code></dt>
-<dd>Defining this macro (with any value) implicitly defines <code>_ATFILE_SOURCE</code>, <code>_LARGEFILE64_SOURCE</code>, <code>_ISOC99_SOURCE</code>, <code>_XOPEN_SOURCE_EXTENDED</code>, <code>_POSIX_SOURCE</code>, <code>_POSIX_C_SOURCE</code> with the value 200809L (200112L in glibc versions before 2.10; 199506L in glibc versions before 2.5; 199309L in glibc versions before 2.1) and <code>_XOPEN_SOURCE</code> with the value 700 (600 in glibc versions before 2.10; 500 in glibc versions before 2.2). In addition, various GNU-specific extensions are also exposed.</dd>
-<dd>Since glibc 2.19, defining <code>_GNU_SOURCE</code> also has the effect of implicitly defining <code>_DEFAULT_SOURCE</code>. In glibc versions before 2.20, defining <code>_GNU_SOURCE</code> also had the effect of implicitly defining <code>_BSD_SOURCE</code> and <code>_SVID_SOURCE</code>.</dd>
-<dt><code>_REENTRANT</code></dt>
+<dd>In glibc versions up to and including 2.18, defining this macro also causes BSD definitions to be preferred in some situations where standards conflict, unless one or more of <b>_SVID_SOURCE</b>, <b>_POSIX_SOURCE</b>, <b>_POSIX_C_SOURCE</b>, <b>_XOPEN_SOURCE</b>, <b>_XOPEN_SOURCE_EXTENDED</b>, or <b>_GNU_SOURCE</b> is defined, in which case BSD definitions are disfavored. Since glibc 2.19, <b>_BSD_SOURCE</b> no longer causes BSD definitions to be preferred in case of conflicts.</dd> 
+ 
+<dd>Since glibc 2.20, this macro is deprecated. It now has the same effect as defining <b>_DEFAULT_SOURCE</b>, but generates a compile-time warning (unless <b>_DEFAULT_SOURCE</b> is also defined). Use <b>_DEFAULT_SOURCE</b> instead. To allow code that requires <b>_BSD_SOURCE</b> in glibc 2.19 and earlier and <b>_DEFAULT_SOURCE</b> in glibc 2.20 and later to compile without warnings, define <i>both</i> <b>_BSD_SOURCE</b> and <b>_DEFAULT_SOURCE</b>.</dd></dl>
+<dl> 
+<dt><b>_SVID_SOURCE</b> [[deprecated]]</dt> 
+<dd>Defining this macro with any value causes header files to expose System V-derived definitions. (SVID == System V Interface Definition; see <b><a href="/docs/linux/man/7-standards/">standards</a></b>(7).)</dd>
+<dd>Since glibc 2.20, this macro is deprecated in the same fashion as <b>_BSD_SOURCE</b>.</dd></dl>
+<dl> 
+<dt><b>_DEFAULT_SOURCE</b> (since glibc 2.19)</dt> 
+<dd>This macro can be defined to ensure that the &quot;default&quot; definitions are provided even when the defaults would otherwise be disabled, as happens when individual macros are explicitly defined, or the compiler is invoked in one of its &quot;standard&quot; modes (e.g., <i>cc -std=c99</i>). Defining <b>_DEFAULT_SOURCE</b> without defining other individual macros or invoking the compiler in one of its &quot;standard&quot; modes has no effect.</dd>
+<dd>The &quot;default&quot; definitions comprise those required by POSIX.1-2008 and ISO C99, as well as various definitions originally derived from BSD and System V. On glibc 2.19 and earlier, these defaults were approximately equivalent to explicitly defining the following:</dd> 
+ 
+<dd><pre>cc -D_BSD_SOURCE -D_SVID_SOURCE -D_POSIX_C_SOURCE=200809
+    </pre> </dd></dl>
+<dl> 
+<dt><b>_ATFILE_SOURCE</b> (since glibc 2.4)</dt> 
+<dd>Defining this macro with any value causes header files to expose declarations of a range of functions with the suffix &quot;at&quot;; see <b><a href="/docs/linux/man/2-openat/">openat</a></b>(2). Since glibc 2.10, this macro is also implicitly defined if <b>_POSIX_C_SOURCE</b> is defined with a value greater than or equal to 200809L.</dd> 
+<dt><b>_GNU_SOURCE</b></dt> 
+<dd>Defining this macro (with any value) implicitly defines <b>_ATFILE_SOURCE</b>, <b>_LARGEFILE64_SOURCE</b>, <b>_ISOC99_SOURCE</b>, <b>_XOPEN_SOURCE_EXTENDED</b>, <b>_POSIX_SOURCE</b>, <b>_POSIX_C_SOURCE</b> with the value 200809L (200112L before glibc 2.10; 199506L before glibc 2.5; 199309L before glibc 2.1) and <b>_XOPEN_SOURCE</b> with the value 700 (600 before glibc 2.10; 500 before glibc 2.2). In addition, various GNU-specific extensions are also exposed.</dd>
+<dd>Since glibc 2.19, defining <b>_GNU_SOURCE</b> also has the effect of implicitly defining <b>_DEFAULT_SOURCE</b>. Before glibc 2.20, defining <b>_GNU_SOURCE</b> also had the effect of implicitly defining <b>_BSD_SOURCE</b> and <b>_SVID_SOURCE</b>.</dd></dl>
+<dl> 
+<dt><b>_REENTRANT</b> [[deprecated]]</dt> 
 <dd>Historically, on various C libraries it was necessary to define this macro in all multithreaded code. (Some C libraries may still require this.) In glibc, this macro also exposed definitions of certain reentrant functions.</dd>
-<dd>However, glibc has been thread-safe by default for many years; since glibc 2.3, the only effect of defining <code>_REENTRANT</code> has been to enable one or two of the same declarations that are also enabled by defining <code>_POSIX_C_SOURCE</code> with a value of 199606L or greater.</dd>
-<dd><code>_REENTRANT</code> is now obsolete. In glibc 2.25 and later, defining <code>_REENTRANT</code> is equivalent to defining <code>_POSIX_C_SOURCE</code> with the value 199606L. If a higher POSIX conformance level is selected by any other means (such as <code>_POSIX_C_SOURCE</code> itself, <code>_XOPEN_SOURCE</code>, <code>_DEFAULT_SOURCE</code>, or <code>_GNU_SOURCE</code>), then defining <code>_REENTRANT</code> has no effect.</dd>
-<dd>This macro is automatically defined if one compiles with <i>cc -pthread</i>.</dd>
-<dt><code>_THREAD_SAFE</code></dt>
-<dd>Synonym for the (deprecated) <code>_REENTRANT</code>, provided for compatibility with some other implementations.</dd>
-<dt><code>_FORTIFY_SOURCE</code> (since glibc 2.3.4)</dt>
-<dd>Defining this macro causes some lightweight checks to be performed to detect some buffer overflow errors when employing various string and memory manipulation functions (for example, <code><a href="/docs/linux/man/3-memcpy/">memcpy</a></code>(3), <code><a href="/docs/linux/man/3-memset/">memset</a></code>(3), <code><a href="/docs/linux/man/3-stpcpy/">stpcpy</a></code>(3), <code><a href="/docs/linux/man/3-strcpy/">strcpy</a></code>(3), <code><a href="/docs/linux/man/3-strncpy/">strncpy</a></code>(3), <code><a href="/docs/linux/man/3-strcat/">strcat</a></code>(3), <code><a href="/docs/linux/man/3-strncat/">strncat</a></code>(3), <code><a href="/docs/linux/man/3-sprintf/">sprintf</a></code>(3), <code><a href="/docs/linux/man/3-snprintf/">snprintf</a></code>(3), <code><a href="/docs/linux/man/3-vsprintf/">vsprintf</a></code>(3), <code><a href="/docs/linux/man/3-vsnprintf/">vsnprintf</a></code>(3), <code><a href="/docs/linux/man/3-gets/">gets</a></code>(3), and wide character variants thereof). For some functions, argument consistency is checked; for example, a check is made that <code><a href="/docs/linux/man/2-open/">open</a></code>(2) has been supplied with a <i>mode</i> argument when the specified flags include <code>O_CREAT</code>. Not all problems are detected, just some common cases.</dd>
-<dd>If <code>_FORTIFY_SOURCE</code> is set to 1, with compiler optimization level 1 (<i>gcc -O1</i>) and above, checks that shouldn&#8217;t change the behavior of conforming programs are performed. With <code>_FORTIFY_SOURCE</code> set to 2, some more checking is added, but some conforming programs might fail.</dd>
-<dd>Some of the checks can be performed at compile time (via macros logic implemented in header files), and result in compiler warnings; other checks take place at run time, and result in a run-time error if the check fails.</dd>
-<dd>Use of this macro requires compiler support, available with <code><a href="/docs/linux/man/1-gcc/">gcc</a></code>(1) since version 4.0.</dd></dl>
-<h3>Default definitions, implicit definitions, and combining definitions</h3>
-<p>If no feature test macros are explicitly defined, then the following feature test macros are defined by default: <code>_BSD_SOURCE</code> (in glibc 2.19 and earlier), <code>_SVID_SOURCE</code> (in glibc 2.19 and earlier), <code>_DEFAULT_SOURCE</code> (since glibc 2.19), <code>_POSIX_SOURCE</code>, and <code>_POSIX_C_SOURCE</code>=200809L (200112L in glibc versions before 2.10; 199506L in glibc versions before 2.4; 199309L in glibc versions before 2.1). If any of <code>__STRICT_ANSI__</code>, <code>_ISOC99_SOURCE</code>, <code>_ISOC11_SOURCE</code> (since glibc 2.18), <code>_POSIX_SOURCE</code>, <code>_POSIX_C_SOURCE</code>, <code>_XOPEN_SOURCE</code>, <code>_XOPEN_SOURCE_EXTENDED</code> (in glibc 2.11 and earlier), <code>_BSD_SOURCE</code> (in glibc 2.19 and earlier), or <code>_SVID_SOURCE</code> (in glibc 2.19 and earlier) is explicitly defined, then <code>_BSD_SOURCE</code>, <code>_SVID_SOURCE</code>, and <code>_DEFAULT_SOURCE</code> are not defined by default. If <code>_POSIX_SOURCE</code> and <code>_POSIX_C_SOURCE</code> are not explicitly defined, and either <code>__STRICT_ANSI__</code> is not defined or <code>_XOPEN_SOURCE</code> is defined with a value of 500 or more, then</p>
-<dl>
-<dt>*</dt>
-<dd><code>_POSIX_SOURCE</code> is defined with the value 1; and</dd>
-<dt>*</dt>
-<dd><code>_POSIX_C_SOURCE</code> is defined with one of the following values:</dd>
-<dl>
-<dl>
-<dt>&bull;</dt>
-<dd>2, if <code>_XOPEN_SOURCE</code> is defined with a value less than 500;</dd>
-<dt>&bull;</dt>
-<dd>199506L, if <code>_XOPEN_SOURCE</code> is defined with a value greater than or equal to 500 and less than 600; or</dd>
-<dt>&bull;</dt>
-<dd>(since glibc 2.4) 200112L, if <code>_XOPEN_SOURCE</code> is defined with a value greater than or equal to 600 and less than 700.</dd>
-<dt>&bull;</dt>
-<dd>(Since glibc 2.10) 200809L, if <code>_XOPEN_SOURCE</code> is defined with a value greater than or equal to 700.</dd>
-<dt>&bull;</dt>
-<dd>Older versions of glibc do not know about the values 200112L and 200809L for <code>_POSIX_C_SOURCE</code>, and the setting of this macro will depend on the glibc version.</dd>
-<dt>&bull;</dt>
-<dd>If <code>_XOPEN_SOURCE</code> is undefined, then the setting of <code>_POSIX_C_SOURCE</code> depends on the glibc version: 199506L, in glibc versions before 2.4; 200112L, in glibc 2.4 to 2.9; and 200809L, since glibc 2.10.</dd></dl>
-</dl>
-</dl>
-<p> Multiple macros can be defined; the results are additive.</p>
-<h2>Conforming To</h2>
-<p>POSIX.1 specifies <code>_POSIX_C_SOURCE</code>, <code>_POSIX_SOURCE</code>, and <code>_XOPEN_SOURCE</code>. </p>
-<p> <code>_XOPEN_SOURCE_EXTENDED</code> was specified by XPG4v2 (aka SUSv1), but is not present in SUSv2 and later. <code>_FILE_OFFSET_BITS</code> is not specified by any standard, but is employed on some other implementations. </p>
-<p> <code>_BSD_SOURCE</code>, <code>_SVID_SOURCE</code>, <code>_DEFAULT_SOURCE</code>, <code>_ATFILE_SOURCE</code>, <code>_GNU_SOURCE</code>, <code>_FORTIFY_SOURCE</code>, <code>_REENTRANT</code>, and <code>_THREAD_SAFE</code> are specific to Linux (glibc).</p>
-<h2>Notes</h2>
-<p><i>&lt;features.h&gt;</i> is a Linux/glibc-specific header file. Other systems have an analogous file, but typically with a different name. This header file is automatically included by other header files as required: it is not necessary to explicitly include it in order to employ feature test macros. </p>
-<p> According to which of the above feature test macros are defined, <i>&lt;features.h&gt;</i> internally defines various other macros that are checked by other glibc header files. These macros have names prefixed by two underscores (e.g., <code>__USE_MISC</code>). Programs should <i>never</i> define these macros directly: instead, the appropriate feature test macro(s) from the list above should be employed.</p>
-<h2>Examples</h2>
-<p>The program below can be used to explore how the various feature test macros are set depending on the glibc version and what feature test macros are explicitly set. The following shell session, on a system with glibc 2.10, shows some examples of what we would see: $ <code>cc ftm.c</code> $ <code>./a.out</code> _POSIX_SOURCE defined _POSIX_C_SOURCE defined: 200809L _BSD_SOURCE defined _SVID_SOURCE defined _ATFILE_SOURCE defined $ <code>cc -D_XOPEN_SOURCE=500 ftm.c</code> $ <code>./a.out</code> _POSIX_SOURCE defined _POSIX_C_SOURCE defined: 199506L _XOPEN_SOURCE defined: 500 $ <code>cc -D_GNU_SOURCE ftm.c</code> $ <code>./a.out</code> _POSIX_SOURCE defined _POSIX_C_SOURCE defined: 200809L _ISOC99_SOURCE defined _XOPEN_SOURCE defined: 700 _XOPEN_SOURCE_EXTENDED defined _LARGEFILE64_SOURCE defined _BSD_SOURCE defined _SVID_SOURCE defined _ATFILE_SOURCE defined _GNU_SOURCE defined</p>
-<h3>Program source</h3>
-<p>/* ftm.c */ #include &lt;stdint.h&gt;<br/>
-#include &lt;stdio.h&gt;<br/>
-#include &lt;unistd.h&gt;<br/>
-#include &lt;stdlib.h&gt; int main(int argc, char *argv[]) { #ifdef _POSIX_SOURCE<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;_POSIX_SOURCE defined
-&quot;); #endif #ifdef _POSIX_C_SOURCE<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;_POSIX_C_SOURCE defined:&nbsp;%jdL
-&quot;,<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(intmax_t)&nbsp;_POSIX_C_SOURCE); #endif #ifdef _ISOC99_SOURCE<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;_ISOC99_SOURCE defined
-&quot;); #endif #ifdef _ISOC11_SOURCE<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;_ISOC11_SOURCE defined
-&quot;); #endif #ifdef _XOPEN_SOURCE<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;_XOPEN_SOURCE defined:&nbsp;%d
-&quot;,&nbsp;_XOPEN_SOURCE); #endif #ifdef _XOPEN_SOURCE_EXTENDED<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;_XOPEN_SOURCE_EXTENDED defined
-&quot;); #endif #ifdef _LARGEFILE64_SOURCE<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;_LARGEFILE64_SOURCE defined
-&quot;); #endif #ifdef _FILE_OFFSET_BITS<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;_FILE_OFFSET_BITS defined:&nbsp;%d
-&quot;,&nbsp;_FILE_OFFSET_BITS); #endif #ifdef _BSD_SOURCE<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;_BSD_SOURCE defined
-&quot;); #endif #ifdef _SVID_SOURCE<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;_SVID_SOURCE defined
-&quot;); #endif #ifdef _DEFAULT_SOURCE<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;_DEFAULT_SOURCE defined
-&quot;); #endif #ifdef _ATFILE_SOURCE<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;_ATFILE_SOURCE defined
-&quot;); #endif #ifdef _GNU_SOURCE<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;_GNU_SOURCE defined
-&quot;); #endif #ifdef _REENTRANT<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;_REENTRANT defined
-&quot;); #endif #ifdef _THREAD_SAFE<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;_THREAD_SAFE defined
-&quot;); #endif #ifdef _FORTIFY_SOURCE<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;_FORTIFY_SOURCE defined
-&quot;); #endif </p>
-<pre><code>exit(EXIT_SUCCESS);
-}</code></pre>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/7-libc/">libc</a></code>(7), <code><a href="/docs/linux/man/7-standards/">standards</a></code>(7), <code><a href="/docs/linux/man/7-system_data_types/">system_data_types</a></code>(7) </p>
-<p> The section &quot;Feature Test Macros&quot; under <i>info libc</i>. </p>
-<p> <i>/usr/include/features.h</i></p>
-<h2>Colophon</h2>
-<p>This page is part of release 5.10 of the Linux <i>man-pages</i> project. A description of the project, information about reporting bugs, and the latest version of this page, can be found at <a rel="nofollow" href="https://www.kernel.org/doc/man-pages/.">https://www.kernel.org/doc/man-pages/.</a> </p>
+<dd>However, glibc has been thread-safe by default for many years; since glibc 2.3, the only effect of defining <b>_REENTRANT</b> has been to enable one or two of the same declarations that are also enabled by defining <b>_POSIX_C_SOURCE</b> with a value of 199506L or greater.</dd> 
+ 
+<dd><b>_REENTRANT</b> is now obsolete. In glibc 2.25 and later, defining <b>_REENTRANT</b> is equivalent to defining <b>_POSIX_C_SOURCE</b> with the value 199506L. If a higher POSIX conformance level is selected by any other means (such as <b>_POSIX_C_SOURCE</b> itself, <b>_XOPEN_SOURCE</b>, <b>_DEFAULT_SOURCE</b>, or <b>_GNU_SOURCE</b>), then defining <b>_REENTRANT</b> has no effect.</dd> 
+ 
+<dd>This macro is automatically defined if one compiles with <i>cc -pthread</i>.</dd></dl>
+<dl> 
+<dt><b>_THREAD_SAFE</b> [[deprecated]]</dt> 
+<dd>Synonym for <b>_REENTRANT</b>, provided for compatibility with some other implementations.</dd> 
+<dt><b>_FORTIFY_SOURCE</b> (since glibc 2.3.4)</dt> 
+<dd>Defining this macro causes some lightweight checks to be performed to detect some buffer overflow errors when employing various string and memory manipulation functions (for example, <b><a href="/docs/linux/man/3-memcpy/">memcpy</a></b>(3), <b><a href="/docs/linux/man/3-memset/">memset</a></b>(3), <b><a href="/docs/linux/man/3-stpcpy/">stpcpy</a></b>(3), <b><a href="/docs/linux/man/3-strcpy/">strcpy</a></b>(3), <b><a href="/docs/linux/man/3-strncpy/">strncpy</a></b>(3), <b><a href="/docs/linux/man/3-strcat/">strcat</a></b>(3), <b><a href="/docs/linux/man/3-strncat/">strncat</a></b>(3), <b><a href="/docs/linux/man/3-sprintf/">sprintf</a></b>(3), <b><a href="/docs/linux/man/3-snprintf/">snprintf</a></b>(3), <b><a href="/docs/linux/man/3-vsprintf/">vsprintf</a></b>(3), <b><a href="/docs/linux/man/3-vsnprintf/">vsnprintf</a></b>(3), <b><a href="/docs/linux/man/3-gets/">gets</a></b>(3), and wide character variants thereof). For some functions, argument consistency is checked; for example, a check is made that <b><a href="/docs/linux/man/2-open/">open</a></b>(2) has been supplied with a <i>mode</i> argument when the specified flags include <b>O_CREAT</b>. Not all problems are detected, just some common cases.</dd>
+<dd>If <b>_FORTIFY_SOURCE</b> is set to 1, with compiler optimization level 1 (<i>gcc -O1</i>) and above, checks that shouldn't change the behavior of conforming programs are performed. With <b>_FORTIFY_SOURCE</b> set to 2, some more checking is added, but some conforming programs might fail.</dd> 
+ 
+<dd>Some of the checks can be performed at compile time (via macros logic implemented in header files), and result in compiler warnings; other checks take place at run time, and result in a run-time error if the check fails.</dd> 
+ 
+<dd>With <b>_FORTIFY_SOURCE</b> set to 3, additional checking is added to intercept some function calls used with an argument of variable size where the compiler can deduce an upper bound for its value. For example, a program where <b><a href="/docs/linux/man/3-malloc/">malloc</a></b>(3)'s size argument is variable can now be fortified.</dd> 
+ 
+<dd>Use of this macro requires compiler support, available since gcc 4.0 and clang 2.6. Use of <b>_FORTIFY_SOURCE</b> set to 3 requires gcc 12.0 or later, or clang 9.0 or later, in conjunction with glibc 2.33 or later.</dd></dl> <h3>Default definitions, implicit definitions, and combining definitions</h3>
+<p>If no feature test macros are explicitly defined, then the following feature test macros are defined by default: <b>_BSD_SOURCE</b> (in glibc 2.19 and earlier), <b>_SVID_SOURCE</b> (in glibc 2.19 and earlier), <b>_DEFAULT_SOURCE</b> (since glibc 2.19), <b>_POSIX_SOURCE</b>, and <b>_POSIX_C_SOURCE</b>=200809L (200112L before glibc 2.10; 199506L before glibc 2.4; 199309L before glibc 2.1).</p>
+<p>If any of <b>__STRICT_ANSI__</b>, <b>_ISOC99_SOURCE</b>, <b>_ISOC11_SOURCE</b> (since glibc 2.18), <b>_ISOC23_SOURCE</b> (since glibc 2.40), <b>_POSIX_SOURCE</b>, <b>_POSIX_C_SOURCE</b>, <b>_XOPEN_SOURCE</b>, <b>_XOPEN_SOURCE_EXTENDED</b> (in glibc 2.11 and earlier), <b>_BSD_SOURCE</b> (in glibc 2.19 and earlier), or <b>_SVID_SOURCE</b> (in glibc 2.19 and earlier) is explicitly defined, then <b>_BSD_SOURCE</b>, <b>_SVID_SOURCE</b>, and <b>_DEFAULT_SOURCE</b> are not defined by default.</p> <h2>STANDARDS</h2>
+<p>POSIX.1 specifies <b>_POSIX_C_SOURCE</b>, <b>_POSIX_SOURCE</b>, and <b>_XOPEN_SOURCE</b>.</p>
+<p><b>_FILE_OFFSET_BITS</b> is not specified by any standard, but is employed on some other implementations.</p>
+<p><b>_BSD_SOURCE</b>, <b>_SVID_SOURCE</b>, <b>_DEFAULT_SOURCE</b>, <b>_ATFILE_SOURCE</b>, <b>_GNU_SOURCE</b>, <b>_FORTIFY_SOURCE</b>, <b>_REENTRANT</b>, and <b>_THREAD_SAFE</b> are specific to glibc.</p> <h2>HISTORY</h2>
+<p><b>_XOPEN_SOURCE_EXTENDED</b> was specified by XPG4v2 (aka SUSv1), but is not present in SUSv2 and later.</p> <h2>NOTES</h2>
+<p><i>&lt;features.h&gt;</i> is a Linux/glibc-specific header file. Other systems have an analogous file, but typically with a different name. This header file is automatically included by other header files as required: it is not necessary to explicitly include it in order to employ feature test macros.</p>
+<p>According to which of the above feature test macros are defined, <i>&lt;features.h&gt;</i> internally defines various other macros that are checked by other glibc header files. These macros have names prefixed by two underscores (e.g., <b>__USE_MISC</b>). Programs should <i>never</i> define these macros directly: instead, the appropriate feature test macro(s) from the list above should be employed.</p> <h2>EXAMPLES</h2>
+<p>The program below can be used to explore how the various feature test macros are set depending on the glibc version and what feature test macros are explicitly set. The following shell session, on a system with glibc 2.10, shows some examples of what we would see:</p>
+
+<pre>$<b> cc ftm.c</b>
+$<b> ./a.out</b>
+_POSIX_SOURCE defined
+_POSIX_C_SOURCE defined: 200809L
+_BSD_SOURCE defined
+_SVID_SOURCE defined
+_ATFILE_SOURCE defined
+$<b> cc -D_XOPEN_SOURCE=500 ftm.c</b>
+$<b> ./a.out</b>
+_POSIX_SOURCE defined
+_POSIX_C_SOURCE defined: 199506L
+_XOPEN_SOURCE defined: 500
+$<b> cc -D_GNU_SOURCE ftm.c</b>
+$<b> ./a.out</b>
+_POSIX_SOURCE defined
+_POSIX_C_SOURCE defined: 200809L
+_ISOC99_SOURCE defined
+_XOPEN_SOURCE defined: 700
+_XOPEN_SOURCE_EXTENDED defined
+_LARGEFILE64_SOURCE defined
+_BSD_SOURCE defined
+_SVID_SOURCE defined
+_ATFILE_SOURCE defined
+_GNU_SOURCE defined
+</pre><h3>Program source</h3>
+
+<pre>/* ftm.c */
+#include &lt;stdint.h&gt;
+#include &lt;stdio.h&gt;
+#include &lt;unistd.h&gt;
+#include &lt;stdlib.h&gt;
+int
+main(int argc, char *argv[])
+{
+#ifdef _POSIX_SOURCE
+    printf(&quot;_POSIX_SOURCE defined\n&quot;);
+#endif
+#ifdef _POSIX_C_SOURCE
+    printf(&quot;_POSIX_C_SOURCE defined: %jdL\n&quot;,
+            (intmax_t) _POSIX_C_SOURCE);
+#endif
+#ifdef _ISOC99_SOURCE
+    printf(&quot;_ISOC99_SOURCE defined\n&quot;);
+#endif
+#ifdef _ISOC11_SOURCE
+    printf(&quot;_ISOC11_SOURCE defined\n&quot;);
+#endif
+#ifdef _ISOC23_SOURCE
+    printf(&quot;_ISOC23_SOURCE defined\n&quot;);
+#endif
+#ifdef _XOPEN_SOURCE
+    printf(&quot;_XOPEN_SOURCE defined: %d\n&quot;, _XOPEN_SOURCE);
+#endif
+#ifdef _XOPEN_SOURCE_EXTENDED
+    printf(&quot;_XOPEN_SOURCE_EXTENDED defined\n&quot;);
+#endif
+#ifdef _LARGEFILE64_SOURCE
+    printf(&quot;_LARGEFILE64_SOURCE defined\n&quot;);
+#endif
+#ifdef _FILE_OFFSET_BITS
+    printf(&quot;_FILE_OFFSET_BITS defined: %d\n&quot;, _FILE_OFFSET_BITS);
+#endif
+#ifdef _TIME_BITS
+    printf(&quot;_TIME_BITS defined: %d\n&quot;, _TIME_BITS);
+#endif
+#ifdef _BSD_SOURCE
+    printf(&quot;_BSD_SOURCE defined\n&quot;);
+#endif
+#ifdef _SVID_SOURCE
+    printf(&quot;_SVID_SOURCE defined\n&quot;);
+#endif
+#ifdef _DEFAULT_SOURCE
+    printf(&quot;_DEFAULT_SOURCE defined\n&quot;);
+#endif
+#ifdef _ATFILE_SOURCE
+    printf(&quot;_ATFILE_SOURCE defined\n&quot;);
+#endif
+#ifdef _GNU_SOURCE
+    printf(&quot;_GNU_SOURCE defined\n&quot;);
+#endif
+#ifdef _REENTRANT
+    printf(&quot;_REENTRANT defined\n&quot;);
+#endif
+#ifdef _THREAD_SAFE
+    printf(&quot;_THREAD_SAFE defined\n&quot;);
+#endif
+#ifdef _FORTIFY_SOURCE
+    printf(&quot;_FORTIFY_SOURCE defined\n&quot;);
+#endif
+    exit(EXIT_SUCCESS);
+}
+</pre> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/7-libc/">libc</a></b>(7), <b><a href="/docs/linux/man/7-standards/">standards</a></b>(7), <b><a href="/docs/linux/man/7-system_data_types/">system_data_types</a></b>(7)</p>
+<p>The section &quot;Feature Test Macros&quot; under <i>info libc</i>.</p>
+<p><i>/usr/include/features.h</i></p>

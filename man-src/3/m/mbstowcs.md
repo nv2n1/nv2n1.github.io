@@ -8,138 +8,109 @@ url: "/docs/linux/man/3-mbstowcs/"
 description: "mbstowcs – convert a multibyte string to a wide-character string"
 ---
 
-<p> mbstowcs - convert a multibyte string to a wide-character string </p>
-<h2>SYNOPSIS</h2>
-<pre><code>
- #include &lt;stdlib.h&gt; 
- size_t mbstowcs(wchar_t *  dest  , const char *  src  , size_t  n  ); 
-</code></pre>
-<h2>DESCRIPTION</h2>
-<p> If <i>dest</i> is not NULL, the <code>mbstowcs</code>() function converts the multibyte string <i>src</i> to a wide-character string starting at <i>dest</i>. At most <i>n</i> wide characters are written to <i>dest</i>. The sequence of characters in the string <i>src</i> shall begin in the initial shift state. The conversion can stop for three reasons: </p>
-<dl>
-<dt>1.</dt>
-<dd> <p> An invalid multibyte sequence has been encountered. In this case, <i>(size_t)&nbsp;-1</i> is returned. </p>
- </dd>
-<dt>2.</dt>
-<dd> <p> <i>n</i> non-L&#8217;\0&#8217; wide characters have been stored at <i>dest</i>. In this case, the number of wide characters written to <i>dest</i> is returned, but the shift state at this point is lost. </p>
- </dd>
-<dt>3.</dt>
-<dd> <p> The multibyte string has been completely converted, including the terminating null character (&#8216;\0&#8217;). In this case, the number of wide characters written to <i>dest</i>, excluding the terminating null wide character, is returned. </p>
- </dd></dl>
-<p> The programmer must ensure that there is room for at least <i>n</i> wide characters at <i>dest</i>. </p>
-<p> If <i>dest</i> is NULL, <i>n</i> is ignored, and the conversion proceeds as above, except that the converted wide characters are not written out to memory, and that no length limit exists. </p>
-<p> In order to avoid the case 2 above, the programmer should make sure <i>n</i> is greater than or equal to <i>mbstowcs(NULL,src,0)+1</i>.  </p>
-<h2>RETURN VALUE</h2>
-<p> The <code>mbstowcs</code>() function returns the number of wide characters that make up the converted part of the wide-character string, not including the terminating null wide character. If an invalid multibyte sequence was encountered, <i>(size_t)&nbsp;-1</i> is returned.  </p>
-<h2>ATTRIBUTES</h2>
-<p> For an explanation of the terms used in this section, see <code><a href="/docs/linux/man/7-attributes/">attributes</a></code>(7). </p>
-<table BORDER>
-<tr VALIGN=top>
-<td><code>Interface</code></td>
-<td><code>Attribute</code></td>
-<td><code>Value</code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td> <code>mbstowcs</code>() </td>
-<td>Thread safety</td>
-<td>MT-Safe
-</td>
-</tr>
-</table>
-<h2>CONFORMING TO</h2>
-<p> POSIX.1-2001, POSIX.1-2008, C99.  </p>
-<h2>NOTES</h2>
-<p> The behavior of <code>mbstowcs</code>() depends on the <code>LC_CTYPE</code> category of the current locale. </p>
-<p> The function <code><a href="/docs/linux/man/3-mbsrtowcs/">mbsrtowcs</a></code>(3) provides a better interface to the same functionality.  </p>
-<h2>EXAMPLES</h2>
-<p> The program below illustrates the use of <code>mbstowcs</code>(), as well as some of the wide character classification functions. An example run is the following: </p>
-<p> $ ./t_mbstowcs de_DE.UTF-8 Grüße! Length of source string (excluding terminator): <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;8 bytes <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;6 multibyte characters </p>
-<p> Wide character string is: Grüße! (6 characters) <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;G alpha upper <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;r alpha lower <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;ü&nbsp;alpha lower <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;ß&nbsp;alpha lower <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;e alpha lower <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;!&nbsp;!alpha  </p>
-<h3>Program source</h3>
-<p> #include &lt;wctype.h&gt; #include &lt;locale.h&gt; #include &lt;wchar.h&gt; #include &lt;stdio.h&gt; #include &lt;string.h&gt; #include &lt;stdlib.h&gt; </p>
-<p> int main(int argc, char *argv[]) { <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;size_t mbslen;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Number of multibyte characters in source&nbsp;*/ <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;wchar_t&nbsp;*wcs;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Pointer to converted wide character string&nbsp;*/ </p>
-<p> <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(argc&nbsp;&lt;&nbsp;3)&nbsp;{ <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fprintf(stderr,&nbsp;&quot;Usage:&nbsp;%s&nbsp;&lt;locale&gt;&nbsp;&lt;string&gt;\n&quot;, argv[0]); <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_FAILURE); <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;} </p>
-<p> <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Apply the specified locale&nbsp;*/ </p>
-<p> <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(setlocale(LC_ALL, argv[1])&nbsp;==&nbsp;NULL)&nbsp;{ <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;perror(&quot;setlocale&quot;); <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_FAILURE); <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;} </p>
-<p> <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Calculate the length required to hold argv[2]&nbsp;converted to <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a wide character string&nbsp;*/ </p>
-<p> <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;mbslen&nbsp;=&nbsp;mbstowcs(NULL, argv[2], 0); <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(mbslen&nbsp;==&nbsp;(size_t)&nbsp;-1)&nbsp;{ <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;perror(&quot;mbstowcs&quot;); <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_FAILURE); <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;} </p>
-<p> <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Describe the source string to the user&nbsp;*/ </p>
-<p> <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;Length of source string&nbsp;(excluding terminator):\n&quot;); <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;&nbsp;&nbsp;&nbsp;&nbsp;%zu bytes\n&quot;, strlen(argv[2])); <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;&nbsp;&nbsp;&nbsp;&nbsp;%zu multibyte characters\n\n&quot;, mbslen); </p>
-<p> <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Allocate wide character string of the desired size.&nbsp;&nbsp;Add 1 <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;to allow for terminating null wide character&nbsp;(L&#8217;\0&#8217;).&nbsp;*/ </p>
-<p> <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;wcs&nbsp;=&nbsp;calloc(mbslen&nbsp;+&nbsp;1, sizeof(*wcs)); <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(wcs&nbsp;==&nbsp;NULL)&nbsp;{ <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;perror(&quot;calloc&quot;); <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_FAILURE); <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;} </p>
-<p> <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Convert the multibyte character string in argv[2]&nbsp;to a <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wide character string&nbsp;*/ </p>
-<p> <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(mbstowcs(wcs, argv[2], mbslen&nbsp;+&nbsp;1)&nbsp;==&nbsp;(size_t)&nbsp;-1)&nbsp;{ <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;perror(&quot;mbstowcs&quot;); <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_FAILURE); <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;} </p>
-<p> <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;Wide character string is:&nbsp;%ls&nbsp;(%zu characters)\n&quot;, <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wcs, mbslen); </p>
-<p> <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Now do some inspection of the classes of the characters in <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;the wide character string&nbsp;*/ </p>
-<p> <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;for&nbsp;(wchar_t&nbsp;*wp&nbsp;=&nbsp;wcs;&nbsp;*wp&nbsp;!=&nbsp;0;&nbsp;wp++)&nbsp;{ <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;&nbsp;&nbsp;&nbsp;&nbsp;%lc&nbsp;&quot;,&nbsp;(wint_t)&nbsp;*wp); </p>
-<p> <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(!iswalpha(*wp)) <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;!&quot;); <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;alpha&nbsp;&quot;); </p>
-<p> <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(iswalpha(*wp))&nbsp;{ <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(iswupper(*wp)) <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;upper&nbsp;&quot;); </p>
-<p> <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(iswlower(*wp)) <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;lower&nbsp;&quot;); <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;} </p>
-<p> <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;putchar(&#8216;\n&#8217;); <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;} </p>
-<p> <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_SUCCESS); }  </p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/3-mblen/">mblen</a></code>(3), <code><a href="/docs/linux/man/3-mbsrtowcs/">mbsrtowcs</a></code>(3), <code><a href="/docs/linux/man/3-mbtowc/">mbtowc</a></code>(3), <code><a href="/docs/linux/man/3-wcstombs/">wcstombs</a></code>(3), <code><a href="/docs/linux/man/3-wctomb/">wctomb</a></code>(3)  </p>
-<h2>COLOPHON</h2>
-<p> This page is part of release 5.10 of the Linux <i>man-pages</i> project. A description of the project, information about reporting bugs, and the latest version of this page, can be found at <a rel="nofollow" href="https://www.kernel.org/doc/man-pages/.">https://www.kernel.org/doc/man-pages/.</a> </p>
+<p>mbstowcs – convert a multibyte string to a wide-character string</p> <h2>LIBRARY</h2>
+<p>Standard C library (<i>libc</i>, <i>-lc</i>)</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;stdlib.h&gt;
+size_t mbstowcs(size_t dsize;
+                wchar_t dest[restrict dsize], const char *restrict src,
+                size_t dsize);</code></pre><h2>DESCRIPTION</h2>
+<p>If <i>dest</i> is not NULL, convert the multibyte string <i>src</i> to a wide-character string starting at <i>dest</i>. At most <i>dsize</i> wide characters are written to <i>dest</i>. The sequence of characters in the string <i>src</i> shall begin in the initial shift state. The conversion can stop for three reasons:</p>
+<dl> 
+<dt>•</dt> 
+<dd>An invalid multibyte sequence has been encountered. In this case, <i>(size_t) -1</i> is returned.</dd> 
+<dt>•</dt> 
+<dd><i>dsize</i> non-L'\0' wide characters have been stored at <i>dest</i>. In this case, the number of wide characters written to <i>dest</i> is returned, but the shift state at this point is lost.</dd> 
+<dt>•</dt> 
+<dd>The multibyte string has been completely converted, including the terminating null character ('\0'). In this case, the number of wide characters written to <i>dest</i>, excluding the terminating null wide character, is returned.</dd>
+</dl>
+<p>If <i>dest</i> is NULL, <i>dsize</i> is ignored, and the conversion proceeds as above, except that the converted wide characters are not written out to memory, and that no length limit exists.</p>
+<p>In order to avoid the case 2 above, the programmer should make sure <i>dsize</i> is greater than or equal to <i>mbstowcs(NULL,src,0)+1</i>.</p>
+<p>The programmer must ensure that there is room for at least <i>dsize</i> wide characters at <i>dest</i>.</p> <h2>RETURN VALUE</h2>
+<p>The number of wide characters that make up the converted part of the wide-character string, not including the terminating null wide character. If an invalid multibyte sequence was encountered, <i>(size_t) -1</i> is returned.</p> <h2>ATTRIBUTES</h2>
+<p>For an explanation of the terms used in this section, see <b><a href="/docs/linux/man/7-attributes/">attributes</a></b>(7).</p>
+<table border="1" style="border-style: solid;"> <tr> <td><b>Interface</b></td> <td><b>Attribute</b></td> <td><b>Value</b></td> </tr> <tr> <td>mbstowcs ()</td> <td>Thread safety</td> <td>MT-Safe</td> </tr>
+</table> <h2>VERSIONS</h2>
+<p>The function <b><a href="/docs/linux/man/3-mbsrtowcs/">mbsrtowcs</a></b>(3) provides a better interface to the same functionality.</p> <h2>STANDARDS</h2>
+<p>C11, POSIX.1-2008.</p> <h2>HISTORY</h2>
+<p>POSIX.1-2001, C99.</p> <h2>NOTES</h2>
+<p>The behavior of <b>mbstowcs</b>() depends on the <b>LC_CTYPE</b> category of the current locale.</p> <h2>EXAMPLES</h2>
+<p>The program below illustrates the use of <b>mbstowcs</b>(), as well as some of the wide character classification functions. An example run is the following:</p>
+
+<pre>$ ./t_mbstowcs de_DE.UTF-8 Grüße!
+Length of source string (excluding terminator):
+    8 bytes
+    6 multibyte characters
+Wide character string is: Grüße! (6 characters)
+    G alpha upper
+    r alpha lower
+    ü alpha lower
+    ß alpha lower
+    e alpha lower
+    ! !alpha
+</pre><h3>Program source</h3>
+
+<pre>#include &lt;locale.h&gt;
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;string.h&gt;
+#include &lt;wchar.h&gt;
+#include &lt;wctype.h&gt;
+int
+main(int argc, char *argv[])
+{
+    size_t mbslen;      /* Number of multibyte characters in source */
+    wchar_t *wcs;       /* Pointer to converted wide character string */
+    if (argc &lt; 3) {
+        fprintf(stderr, &quot;Usage: %s &lt;locale&gt; &lt;string&gt;\n&quot;, argv[0]);
+        exit(EXIT_FAILURE);
+    }
+    /* Apply the specified locale.  */
+    if (setlocale(LC_ALL, argv[1]) == NULL) {
+        perror(&quot;setlocale&quot;);
+        exit(EXIT_FAILURE);
+    }
+    /* Calculate the length required to hold argv[2] converted to
+       a wide character string.  */
+    mbslen = mbstowcs(NULL, argv[2], 0);
+    if (mbslen == (size_t) -1) {
+        perror(&quot;mbstowcs&quot;);
+        exit(EXIT_FAILURE);
+    }
+    /* Describe the source string to the user.  */
+    printf(&quot;Length of source string (excluding terminator):\n&quot;);
+    printf(&quot;    %zu bytes\n&quot;, strlen(argv[2]));
+    printf(&quot;    %zu multibyte characters\n\n&quot;, mbslen);
+    /* Allocate wide character string of the desired size.  Add 1
+       to allow for terminating null wide character (L'\0').  */
+    wcs = calloc(mbslen + 1, sizeof(*wcs));
+    if (wcs == NULL) {
+        perror(&quot;calloc&quot;);
+        exit(EXIT_FAILURE);
+    }
+    /* Convert the multibyte character string in argv[2] to a
+       wide character string.  */
+    if (mbstowcs(wcs, argv[2], mbslen + 1) == (size_t) -1) {
+        perror(&quot;mbstowcs&quot;);
+        exit(EXIT_FAILURE);
+    }
+    printf(&quot;Wide character string is: %ls (%zu characters)\n&quot;,
+           wcs, mbslen);
+    /* Now do some inspection of the classes of the characters in
+       the wide character string.  */
+    for (wchar_t *wp = wcs; *wp != 0; wp++) {
+        printf(&quot;    %lc &quot;, (wint_t) *wp);
+        if (!iswalpha(*wp))
+            printf(&quot;!&quot;);
+        printf(&quot;alpha &quot;);
+        if (iswalpha(*wp)) {
+            if (iswupper(*wp))
+                printf(&quot;upper &quot;);
+            if (iswlower(*wp))
+                printf(&quot;lower &quot;);
+        }
+        putchar('\n');
+    }
+    exit(EXIT_SUCCESS);
+}
+</pre> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/3-mblen/">mblen</a></b>(3), <b><a href="/docs/linux/man/3-mbsrtowcs/">mbsrtowcs</a></b>(3), <b><a href="/docs/linux/man/3-mbtowc/">mbtowc</a></b>(3), <b><a href="/docs/linux/man/3-wcstombs/">wcstombs</a></b>(3), <b><a href="/docs/linux/man/3-wctomb/">wctomb</a></b>(3)</p>
