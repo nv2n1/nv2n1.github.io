@@ -1,0 +1,13 @@
+{"id": 352424, "section": "3", "name": "__setfpucw", "url": "/docs/linux/man/3-__setfpucw/", "title": "__setfpucw(3)", "description": "__setfpucw – set FPU control word on i386 architecture (obsolete)"}
+{"id": 352425, "section": "3", "name": "_flushlbf", "url": "/docs/linux/man/3-_flushlbf/", "title": "_flushlbf(3)", "description": "__fbufsize, __flbf, __fpending, __fpurge, __freadable, __freading, __fsetlocking, __fwritable, __fwriting, _flushlbf – interfaces to stdio FILE structure"}
+{"id": 352426, "section": "3", "name": "_longjmp", "url": "/docs/linux/man/3-_longjmp/", "title": "_longjmp(3)", "description": "_longjmp, _setjmp – non-local goto"}
+{"id": 352427, "section": "3", "name": "_tolower", "url": "/docs/linux/man/3-_tolower/", "title": "_tolower(3)", "description": "_tolower – transliterate uppercase characters to lowercase"}
+{"id": 352428, "section": "3", "name": "_toupper", "url": "/docs/linux/man/3-_toupper/", "title": "_toupper(3)", "description": "_toupper – transliterate lowercase characters to uppercase"}
+{"id": 352429, "section": "3", "name": "access", "url": "/docs/linux/man/3-access/", "title": "access(3)", "description": "access, faccessat – determine accessibility of a file descriptor"}
+{"id": 352430, "section": "3", "name": "alarm", "url": "/docs/linux/man/3-alarm/", "title": "alarm(3)", "description": "alarm – schedule an alarm signal"}
+{"id": 352431, "section": "3", "name": "aprintf", "url": "/docs/linux/man/3-aprintf/", "title": "aprintf(3)", "description": "aprintf, vaprintf – allocate and print formatted string"}
+{"id": 352432, "section": "3", "name": "bind", "url": "/docs/linux/man/3-bind/", "title": "bind(3)", "description": "bind – bind a name to a socket"}
+{"id": 352433, "section": "3", "name": "blkcnt_t", "url": "/docs/linux/man/3-blkcnt_t/", "title": "blkcnt_t(3)", "description": "blkcnt_t – file block counts"}
+{"id": 352434, "section": "3", "name": "blksize_t", "url": "/docs/linux/man/3-blksize_t/", "title": "blksize_t(3)", "description": "blksize_t – file block sizes"}
+{"id": 352435, "section": "3", "name": "cc_t", "url": "/docs/linux/man/3-cc_t/", "title": "cc_t(3)", "description": "cc_t, speed_t, tcflag_t – terminal special characters, baud rates, modes"}
+{"id": 352436, "section": "3", "name": "countof", "url": "/docs/linux/man/3-countof/", "title": "countof(3)", "description": "countof, _Countof – count the number of elements in an array"}
