@@ -8,18 +8,13 @@ url: "/docs/linux/man/1-msxlint/"
 description: "msxlint – detects incorrectly formatted notes lines in a MusiXTeX source file."
 ---
 
-<p> msxlint &#8211; detects incorrectly formatted notes lines in a MusiXTeX source file.</p>
-<h2>SYNOPSIS</h2>
-<p> <code>msxlint</code> [<code>-v | --version | -h | --help</code>] </p>
-<p> <code>msxlint</code> [<code>-d&nbsp;</code>|<code>&nbsp;--debug</code>]&#8230; [<i>infile</i>[<i></i><code>.tex</code>]&#8230;] </p>
-<p> If no <i>infiles</i> are specifed, standard input is used. </p>
-<h2>USAGE</h2>
-<p> The format that notes commands are expected to match is determined by \instrumentnumber and \setstaffs commands, or uses of the \TransformNotes macro defined in musixtnt.tex (see musixdoc.pdf), or re-definitions of the notes macro. Output consists of messages about format errors, with listings of the ill-formatted lines. </p>
-<h2>LIMITATIONS</h2>
-<p> User-defined macros are not processed or expanded. Notes commands (
-otes, \Notes, etc.) can have line breaks, but other commands must fit on one line.</p>
-<h2>SEE ALSO</h2>
-<p> <code>fixmsxpart</code>(1) </p>
-<p> musixdoc.pdf </p>
-<h2>AUTHOR</h2>
-<p> This program and manual page were written by Bob Tennent &lt;rdt [at] cs.queensu.ca&gt;. </p>
+<p>msxlint – detects incorrectly formatted notes lines in a MusiXTeX source file.</p>
+ <h2>SYNOPSIS</h2>
+<p>msxlint [-v | --version | -h | --help]</p><p>msxlint [-d | --debug]... [infile[.tex]...]</p><p>If no infiles are specified, standard input is used.</p><h2>USAGE</h2>
+<p>The format that notes commands are expected to match is determined by \instrumentnumber and \setstaffs commands, or uses of the \TransformNotes macro defined in musixtnt.tex (see musixdoc.pdf), or re-definitions of the \vnotes macro. Output consists of messages about format errors, with listings of the ill-formatted lines.</p>
+ <h2>LIMITATIONS</h2>
+<p>User-defined macros are not processed or expanded. Notes commands (\notes, \Notes, etc.) can have line breaks, but other commands must fit on one line.</p> <h2>SEE ALSO</h2>
+<p><b>fixmsxpart</b>(1)</p>
+<p>musixdoc.pdf</p>
+ <h2>AUTHOR</h2>
+<p>This program and manual page were written by Bob Tennent &lt;rdt@cs.queensu.ca&gt;.</p>
