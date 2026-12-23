@@ -30,7 +30,7 @@ int fstatat(int dirfd, const char *restrict path,
 <p><b>stat</b>() and <b>fstatat</b>() retrieve information about the file pointed to by <i>path</i>; the differences for <b>fstatat</b>() are described below.</p>
 <p><b>lstat</b>() is identical to <b>stat</b>(), except that if <i>path</i> is a symbolic link, then it returns information about the link itself, not the file that the link refers to.</p>
 <p><b>fstat</b>() is identical to <b>stat</b>(), except that the file about which information is to be retrieved is specified by the file descriptor <i>fd</i>.</p> <h3>The stat structure</h3>
-<p>All of these system calls return a <i>stat</i> structure (see <b>stat</b>(3type)).</p>
+<p>All of these system calls return a <i>stat</i> structure (see <b><a href="/docs/linux/man/3-stat/">stat</a></b>(3type)).</p>
 <p><i>Note</i>: for performance and simplicity reasons, different fields in the <i>stat</i> structure may contain state information from different moments during the execution of the system call. For example, if <i>st_mode</i> or <i>st_uid</i> is changed by another process by calling <b><a href="/docs/linux/man/2-chmod/">chmod</a></b>(2) or <b><a href="/docs/linux/man/2-chown/">chown</a></b>(2), <b>stat</b>() might return the old <i>st_mode</i> together with the new <i>st_uid</i>, or the old <i>st_uid</i> together with the new <i>st_mode</i>.</p> <h3>fstatat()</h3>
 <p>The <b>fstatat</b>() system call is a more general interface for accessing file information which can still provide exactly the behavior of each of <b>stat</b>(), <b>lstat</b>(), and <b>fstat</b>().</p>
 <p>If <i>path</i> is relative, then it is interpreted relative to the directory referred to by the file descriptor <i>dirfd</i> (rather than relative to the current working directory of the calling process, as is done by <b>stat</b>() and <b>lstat</b>() for a relative pathname).</p>
@@ -78,9 +78,9 @@ int fstatat(int dirfd, const char *restrict path,
 <p>POSIX.1-2024.</p> <h2>HISTORY</h2>
 <dl> 
 <dt><b>stat</b>()</dt> 
-<dd></dd> 
+ 
 <dt><b>fstat</b>()</dt> 
-<dd></dd> 
+ 
 <dt><b>lstat</b>()</dt> 
 <dd>SVr4, 4.3BSD, POSIX.1-2001.</dd> 
 <dt><b>fstatat</b>()</dt> 
@@ -153,4 +153,4 @@ main(int argc, char *argv[])
     exit(EXIT_SUCCESS);
 }
 </pre> <h2>SEE ALSO</h2>
-<p><b><a href="/docs/linux/man/1-ls/">ls</a></b>(1), <b><a href="/docs/linux/man/1-stat/">stat</a></b>(1), <b><a href="/docs/linux/man/2-access/">access</a></b>(2), <b><a href="/docs/linux/man/2-chmod/">chmod</a></b>(2), <b><a href="/docs/linux/man/2-chown/">chown</a></b>(2), <b><a href="/docs/linux/man/2-readlink/">readlink</a></b>(2), <b><a href="/docs/linux/man/2-statx/">statx</a></b>(2), <b><a href="/docs/linux/man/2-utime/">utime</a></b>(2), <b>stat</b>(3type), <b><a href="/docs/linux/man/7-capabilities/">capabilities</a></b>(7), <b><a href="/docs/linux/man/7-inode/">inode</a></b>(7), <b><a href="/docs/linux/man/7-symlink/">symlink</a></b>(7)</p>
+<p><b><a href="/docs/linux/man/1-ls/">ls</a></b>(1), <b><a href="/docs/linux/man/1-stat/">stat</a></b>(1), <b><a href="/docs/linux/man/2-access/">access</a></b>(2), <b><a href="/docs/linux/man/2-chmod/">chmod</a></b>(2), <b><a href="/docs/linux/man/2-chown/">chown</a></b>(2), <b><a href="/docs/linux/man/2-readlink/">readlink</a></b>(2), <b><a href="/docs/linux/man/2-statx/">statx</a></b>(2), <b><a href="/docs/linux/man/2-utime/">utime</a></b>(2), <b><a href="/docs/linux/man/3-stat/">stat</a></b>(3type), <b><a href="/docs/linux/man/7-capabilities/">capabilities</a></b>(7), <b><a href="/docs/linux/man/7-inode/">inode</a></b>(7), <b><a href="/docs/linux/man/7-symlink/">symlink</a></b>(7)</p>

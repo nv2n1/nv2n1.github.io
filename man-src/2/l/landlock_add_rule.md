@@ -16,7 +16,7 @@ int syscall(SYS_landlock_add_rule, int ruleset_fd,
             const void *rule_attr, uint32_t flags);</code></pre><h2>DESCRIPTION</h2>
 <p>A Landlock rule describes an action on an object which the process intends to perform. A set of rules is aggregated in a ruleset, which can then restrict the thread enforcing it, and its future children.</p>
 <p>The <b>landlock_add_rule</b>() system call adds a new Landlock rule to an existing ruleset. See <b>landlock</b>(7) for a global overview.</p>
-<p><i>ruleset_fd</i> is a Landlock ruleset file descriptor obtained with <b>landlock_create_ruleset</b>(2).</p>
+<p><i>ruleset_fd</i> is a Landlock ruleset file descriptor obtained with <b><a href="/docs/linux/man/2-landlock_create_ruleset/">landlock_create_ruleset</a></b>(2).</p>
 <p><i>rule_type</i> identifies the structure type pointed to by <i>rule_attr</i>. Currently, Linux supports the following <i>rule_type</i> values:</p>
 <dl> 
 <dt><b>LANDLOCK_RULE_PATH_BENEATH</b></dt> 
@@ -80,4 +80,4 @@ int syscall(SYS_landlock_add_rule, int ruleset_fd,
 <p>Linux.</p> <h2>HISTORY</h2>
 <p>Linux 5.13.</p> <h2>EXAMPLES</h2>
 <p>See <b>landlock</b>(7).</p> <h2>SEE ALSO</h2>
-<p><b>landlock_create_ruleset</b>(2), <b>landlock_restrict_self</b>(2), <b>landlock</b>(7)</p>
+<p><b><a href="/docs/linux/man/2-landlock_create_ruleset/">landlock_create_ruleset</a></b>(2), <b><a href="/docs/linux/man/2-landlock_restrict_self/">landlock_restrict_self</a></b>(2), <b>landlock</b>(7)</p>

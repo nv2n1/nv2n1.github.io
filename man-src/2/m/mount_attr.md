@@ -17,7 +17,7 @@ struct mount_attr {
     u64 userns_fd;    /* User namespace file descriptor */
     /* ... */
 };</code></pre><h2>DESCRIPTION</h2>
-<p>Specifies which mount properties should be changed with <b>mount_setattr</b>(2).</p>
+<p>Specifies which mount properties should be changed with <b><a href="/docs/linux/man/2-mount_setattr/">mount_setattr</a></b>(2).</p>
 <p>The fields are as follows:</p>
 <dl> 
 <dt><i>.attr_set</i></dt> 
@@ -32,4 +32,4 @@ struct mount_attr {
 <p>Linux.</p> <h2>HISTORY</h2>
 <p>Linux 5.12. glibc 2.36.</p>
 <p>Extra fields may be appended to the structure, with a zero value in a new field resulting in the kernel behaving as though that extension field was not present. Therefore, a user <i>must</i> zero-fill this structure on initialization.</p> <h2>SEE ALSO</h2>
-<p><b>mount_setattr</b>(2)</p>
+<p><b><a href="/docs/linux/man/2-mount_setattr/">mount_setattr</a></b>(2)</p>

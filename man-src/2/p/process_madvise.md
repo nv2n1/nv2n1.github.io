@@ -15,7 +15,7 @@ ssize_t process_madvise(size_t n;
                         size_t n, int advice, unsigned int flags);</code></pre><h2>DESCRIPTION</h2>
 <p>The <b>process_madvise</b>() system call is used to give advice or directions to the kernel about the address ranges of another process or of the calling process. It provides the advice for the address ranges described by <i>iovec</i> and <i>n</i>. The goal of such advice is to improve system or application performance.</p>
 <p>The <i>pidfd</i> argument is a PID file descriptor (see <b><a href="/docs/linux/man/2-pidfd_open/">pidfd_open</a></b>(2)) that specifies the process to which the advice is to be applied.</p>
-<p>The pointer <i>iovec</i> points to an array of <i>iovec</i> structures, described in <b>iovec</b>(3type).</p>
+<p>The pointer <i>iovec</i> points to an array of <i>iovec</i> structures, described in <b><a href="/docs/linux/man/3-iovec/">iovec</a></b>(3type).</p>
 <p><i>n</i> specifies the number of elements in the array of <i>iovec</i> structures. This value must be less than or equal to <b>IOV_MAX</b> (defined in <i>&lt;limits.h&gt;</i> or accessible via the call <i>sysconf(_SC_IOV_MAX)</i>).</p>
 <p>If manipulating another process, or before Linux 6.13, the <i>advice</i> argument is one of the following values:</p>
 <dl> 

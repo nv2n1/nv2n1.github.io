@@ -4,7 +4,7 @@ name: "pr_get_seccomp"
 section: "2"
 letter: "p"
 url: "/docs/linux/man/2-pr_get_seccomp/"
-description: "PR_GET_SECCOMP – get the secure computing mode"
+description: "pr_get_seccomp – get the secure computing mode"
 ---
 
 <p>PR_GET_SECCOMP – get the secure computing mode</p> <h2>LIBRARY</h2>
@@ -30,4 +30,4 @@ int prctl(PR_GET_SECCOMP);</code></pre><h2>DESCRIPTION</h2>
 </dl> <h2>STANDARDS</h2>
 <p>Linux.</p> <h2>HISTORY</h2>
 <p>Linux 2.6.23.</p> <h2>SEE ALSO</h2>
-<p><b><a href="/docs/linux/man/2-prctl/">prctl</a></b>(2), <b>PR_SET_SECCOMP</b>(2const), <b><a href="/docs/linux/man/2-seccomp/">seccomp</a></b>(2)</p>
+<p><b><a href="/docs/linux/man/2-prctl/">prctl</a></b>(2), <b><a href="/docs/linux/man/2-pr_set_seccomp/">PR_SET_SECCOMP</a></b>(2const), <b><a href="/docs/linux/man/2-seccomp/">seccomp</a></b>(2)</p>

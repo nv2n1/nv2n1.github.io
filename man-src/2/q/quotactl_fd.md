@@ -27,46 +27,46 @@ int syscall(SYS_quotactl_fd, int fd, int op, int id, caddr_t addr);</code></pre>
 <p>The <i>addr</i> argument is the address of an optional, operation-specific, data structure that is copied in or out of the system. The interpretation of <i>addr</i> is given with each operation below.</p>
 <p>The <i>subop</i> value is one of the following operations:</p>
 <dl> 
-<dt><b>Q_QUOTAON</b>(2const)</dt> 
+<dt><b><a href="/docs/linux/man/2-q_quotaon/">Q_QUOTAON</a></b>(2const)</dt> 
  
-<dt><b>Q_QUOTAOFF</b>(2const)</dt> 
+<dt><b><a href="/docs/linux/man/2-q_quotaoff/">Q_QUOTAOFF</a></b>(2const)</dt> 
  
-<dt><b>Q_GETQUOTA</b>(2const)</dt> 
+<dt><b><a href="/docs/linux/man/2-q_getquota/">Q_GETQUOTA</a></b>(2const)</dt> 
  
-<dt><b>Q_GETNEXTQUOTA</b>(2const)</dt> 
+<dt><b><a href="/docs/linux/man/2-q_getnextquota/">Q_GETNEXTQUOTA</a></b>(2const)</dt> 
  
-<dt><b>Q_SETQUOTA</b>(2const)</dt> 
+<dt><b><a href="/docs/linux/man/2-q_setquota/">Q_SETQUOTA</a></b>(2const)</dt> 
  
-<dt><b>Q_GETINFO</b>(2const)</dt> 
+<dt><b><a href="/docs/linux/man/2-q_getinfo/">Q_GETINFO</a></b>(2const)</dt> 
  
-<dt><b>Q_SETINFO</b>(2const)</dt> 
+<dt><b><a href="/docs/linux/man/2-q_setinfo/">Q_SETINFO</a></b>(2const)</dt> 
  
-<dt><b>Q_GETFMT</b>(2const)</dt> 
+<dt><b><a href="/docs/linux/man/2-q_getfmt/">Q_GETFMT</a></b>(2const)</dt> 
  
-<dt><b>Q_SYNC</b>(2const)</dt> 
+<dt><b><a href="/docs/linux/man/2-q_sync/">Q_SYNC</a></b>(2const)</dt> 
  
-<dt><b>Q_GETSTATS</b>(2const)</dt> 
+<dt><b><a href="/docs/linux/man/2-q_getstats/">Q_GETSTATS</a></b>(2const)</dt> 
 
 </dl>
 <p>For XFS filesystems making use of the XFS Quota Manager (XQM), the above operations are bypassed and the following operations are used:</p>
 <dl> 
-<dt><b>Q_XQUOTAON</b>(2const)</dt> 
+<dt><b><a href="/docs/linux/man/2-q_xquotaon/">Q_XQUOTAON</a></b>(2const)</dt> 
  
-<dt><b>Q_XQUOTAOFF</b>(2const)</dt> 
+<dt><b><a href="/docs/linux/man/2-q_xquotaoff/">Q_XQUOTAOFF</a></b>(2const)</dt> 
  
-<dt><b>Q_XGETQUOTA</b>(2const)</dt> 
+<dt><b><a href="/docs/linux/man/2-q_xgetquota/">Q_XGETQUOTA</a></b>(2const)</dt> 
  
-<dt><b>Q_XGETNEXTQUOTA</b>(2const)</dt> 
+<dt><b><a href="/docs/linux/man/2-q_xgetnextquota/">Q_XGETNEXTQUOTA</a></b>(2const)</dt> 
  
-<dt><b>Q_XSETQLIM</b>(2const)</dt> 
+<dt><b><a href="/docs/linux/man/2-q_xsetqlim/">Q_XSETQLIM</a></b>(2const)</dt> 
  
-<dt><b>Q_XGETQSTAT</b>(2const)</dt> 
+<dt><b><a href="/docs/linux/man/2-q_xgetqstat/">Q_XGETQSTAT</a></b>(2const)</dt> 
  
-<dt><b>Q_XGETQSTATV</b>(2const)</dt> 
+<dt><b><a href="/docs/linux/man/2-q_xgetqstatv/">Q_XGETQSTATV</a></b>(2const)</dt> 
  
-<dt><b>Q_XQUOTARM</b>(2const)</dt> 
+<dt><b><a href="/docs/linux/man/2-q_xquotarm/">Q_XQUOTARM</a></b>(2const)</dt> 
  
-<dt><b>Q_XQUOTASYNC</b>(2const)</dt> 
+<dt><b><a href="/docs/linux/man/2-q_xquotasync/">Q_XQUOTASYNC</a></b>(2const)</dt> 
 
 </dl> <h2>RETURN VALUE</h2>
 <p>On success, 0 is returned; on error, -1 is returned, and <i>errno</i> is set to indicate the error.</p> <h2>ERRORS</h2>

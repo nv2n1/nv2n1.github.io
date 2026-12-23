@@ -15,7 +15,7 @@ int move_mount(int from_dirfd, const char *from_path,
                int to_dirfd, const char *to_path,
                unsigned int flags);</code></pre><h2>DESCRIPTION</h2>
 <p>The <b>move_mount</b>() system call is part of the suite of file-descriptor-based mount facilities in Linux.</p>
-<p><b>move_mount</b>() moves the mount object indicated by <i>from_dirfd</i> and <i>from_path</i> to the path indicated by <i>to_dirfd</i> and <i>to_path</i>. The mount object being moved can be an existing mount point in the current mount namespace, or a detached mount object created by <b>fsmount</b>(2) or <b>open_tree</b>(2) with <b>OPEN_TREE_CLONE</b>.</p>
+<p><b>move_mount</b>() moves the mount object indicated by <i>from_dirfd</i> and <i>from_path</i> to the path indicated by <i>to_dirfd</i> and <i>to_path</i>. The mount object being moved can be an existing mount point in the current mount namespace, or a detached mount object created by <b><a href="/docs/linux/man/2-fsmount/">fsmount</a></b>(2) or <b><a href="/docs/linux/man/2-open_tree/">open_tree</a></b>(2) with <b>OPEN_TREE_CLONE</b>.</p>
 <p>To access the source mount object or the destination mount point, no permissions are required on the object itself, but if either pathname is supplied, execute (search) permission is required on all of the directories specified in <i>from_path</i> or <i>to_path</i>.</p>
 <p>The calling process must have the <b>CAP_SYS_ADMIN</b> capability in order to move or attach a mount object.</p>
 <p>As with &quot;*at()&quot; system calls, <b>move_mount</b>() uses the <i>from_dirfd</i> and <i>to_dirfd</i> arguments in conjunction with the <i>from_path</i> and <i>to_path</i> arguments to determine the source and destination objects to operate on (respectively), as follows:</p>
@@ -32,8 +32,8 @@ int move_mount(int from_dirfd, const char *from_path,
 <p>See <b><a href="/docs/linux/man/2-openat/">openat</a></b>(2) for an explanation of why the *<i>_dirfd</i> arguments are useful.</p>
 <p><i>flags</i> can be used to control aspects of the path lookup for both the source and destination objects, as well as other properties of the mount operation. A value for <i>flags</i> is constructed by bitwise ORing zero or more of the following constants:</p> <dl> 
 <dt><b>MOVE_MOUNT_F_EMPTY_PATH</b></dt> 
-<dd>If <i>from_path</i> is an empty string, operate on the file referred to by <i>from_dirfd</i> (which may have been obtained from <b><a href="/docs/linux/man/2-open/">open</a></b>(2), <b>fsmount</b>(2), or <b>open_tree</b>(2)). In this case, <i>from_dirfd</i> may refer to any type of file, not just a directory. If <i>from_dirfd</i> is <b>AT_FDCWD</b>, <b>move_mount</b>() will operate on the current working directory of the calling process.</dd>
-<dd>This is the most common mechanism used to attach detached mount objects produced by <b>fsmount</b>(2) and <b>open_tree</b>(2) to a mount point.</dd></dl>
+<dd>If <i>from_path</i> is an empty string, operate on the file referred to by <i>from_dirfd</i> (which may have been obtained from <b><a href="/docs/linux/man/2-open/">open</a></b>(2), <b><a href="/docs/linux/man/2-fsmount/">fsmount</a></b>(2), or <b><a href="/docs/linux/man/2-open_tree/">open_tree</a></b>(2)). In this case, <i>from_dirfd</i> may refer to any type of file, not just a directory. If <i>from_dirfd</i> is <b>AT_FDCWD</b>, <b>move_mount</b>() will operate on the current working directory of the calling process.</dd>
+<dd>This is the most common mechanism used to attach detached mount objects produced by <b><a href="/docs/linux/man/2-fsmount/">fsmount</a></b>(2) and <b><a href="/docs/linux/man/2-open_tree/">open_tree</a></b>(2) to a mount point.</dd></dl>
 <dl> 
 <dt><b>MOVE_MOUNT_T_EMPTY_PATH</b></dt> 
 <dd>As with <b>MOVE_MOUNT_F_EMPTY_PATH</b>, except operating on <i>to_dirfd</i> and <i>to_path</i>.</dd> 
@@ -59,7 +59,7 @@ int move_mount(int from_dirfd, const char *from_path,
 <dt>•</dt> 
 <dd>Mount objects cannot be attached beneath the filesystem root, including cases where the filesystem root was configured by <b><a href="/docs/linux/man/2-chroot/">chroot</a></b>(2) or <b><a href="/docs/linux/man/2-pivot_root/">pivot_root</a></b>(2). To mount beneath the filesystem root, <b><a href="/docs/linux/man/2-pivot_root/">pivot_root</a></b>(2) must be used.</dd> 
 <dt>•</dt> 
-<dd>The target path indicated by <i>to_dirfd</i> and <i>to_path</i> must not be a detached mount object, such as those produced by <b>open_tree</b>(2) with <b>OPEN_TREE_CLONE</b> or <b>fsmount</b>(2).</dd> 
+<dd>The target path indicated by <i>to_dirfd</i> and <i>to_path</i> must not be a detached mount object, such as those produced by <b><a href="/docs/linux/man/2-open_tree/">open_tree</a></b>(2) with <b>OPEN_TREE_CLONE</b> or <b><a href="/docs/linux/man/2-fsmount/">fsmount</a></b>(2).</dd> 
 <dt>•</dt> 
 <dd>The current top mount of the target path's mount stack and its parent mount must be in the calling process's mount namespace.</dd> 
 <dt>•</dt> 
@@ -74,7 +74,7 @@ int move_mount(int from_dirfd, const char *from_path,
 <dd>It is not possible to move a mount beneath a top mount if the parent mount of the current top mount propagates to the top mount itself. Otherwise, <b>MOVE_MOUNT_BENEATH</b> would cause the mount object to be propagated to the top mount from the parent mount, defeating the purpose of using <b>MOVE_MOUNT_BENEATH</b>.</dd> 
 <dt>•</dt> 
 <dd>It is not possible to move a mount beneath a top mount if the parent mount of the current top mount propagates to the mount object being mounted beneath. Otherwise, this would cause a similar propagation issue to the previous point, also defeating the purpose of using <b>MOVE_MOUNT_BENEATH</b>.</dd>
-</dl> <p>If <i>from_dirfd</i> is a mount object file descriptor and <b>move_mount</b>() is operating on it directly, <i>from_dirfd</i> will remain associated with the mount object after <b>move_mount</b>() succeeds, so you may repeatedly use <i>from_dirfd</i> with <b>move_mount</b>(2) and/or &quot;*at()&quot; system calls as many times as necessary.</p> <h2>RETURN VALUE</h2>
+</dl> <p>If <i>from_dirfd</i> is a mount object file descriptor and <b>move_mount</b>() is operating on it directly, <i>from_dirfd</i> will remain associated with the mount object after <b>move_mount</b>() succeeds, so you may repeatedly use <i>from_dirfd</i> with <b><a href="/docs/linux/man/2-move_mount/">move_mount</a></b>(2) and/or &quot;*at()&quot; system calls as many times as necessary.</p> <h2>RETURN VALUE</h2>
 <p>On success, <b>move_mount</b>() returns 0. On error, -1 is returned, and <i>errno</i> is set to indicate the error.</p> <h2>ERRORS</h2>
 <dl> 
 <dt><b>EACCES</b></dt> 
@@ -120,7 +120,7 @@ int move_mount(int from_dirfd, const char *from_path,
 </pre><p>This would move the mount object mounted on <i>/a</i> to <i>/b</i>. The above procedure is functionally equivalent to the following mount operation using <b><a href="/docs/linux/man/2-mount/">mount</a></b>(2):</p>
 
 <pre>mount(&quot;/a&quot;, &quot;/b&quot;, NULL, MS_MOVE, NULL);
-</pre><p><b>move_mount</b>() can also be used in conjunction with file descriptors returned from <b>open_tree</b>(2) or <b><a href="/docs/linux/man/2-open/">open</a></b>(2):</p>
+</pre><p><b>move_mount</b>() can also be used in conjunction with file descriptors returned from <b><a href="/docs/linux/man/2-open_tree/">open_tree</a></b>(2) or <b><a href="/docs/linux/man/2-open/">open</a></b>(2):</p>
 
 <pre>int fd = open_tree(AT_FDCWD, &quot;/mnt&quot;, 0); /* open(&quot;/mnt&quot;, O_PATH); */
 move_mount(fd, &quot;&quot;, AT_FDCWD, &quot;/mnt2&quot;, MOVE_MOUNT_F_EMPTY_PATH);
@@ -139,7 +139,7 @@ move_mount(mntfd, &quot;&quot;, AT_FDCWD, &quot;/home&quot;, MOVE_MOUNT_F_EMPTY_
 </pre><p>This would create a new filesystem configuration context for ext4, configure it, create a detached mount object, and then attach it to <i>/home</i>. The above procedure is functionally equivalent to the following mount operation using <b><a href="/docs/linux/man/2-mount/">mount</a></b>(2):</p>
 
 <pre>mount(&quot;/dev/sda1&quot;, &quot;/home&quot;, &quot;ext4&quot;, MS_NODEV, &quot;user_xattr&quot;);
-</pre><p>The same operation also works with detached bind-mounts created with <b>open_tree</b>(2) with <b>OPEN_TREE_CLONE</b>:</p>
+</pre><p>The same operation also works with detached bind-mounts created with <b><a href="/docs/linux/man/2-open_tree/">open_tree</a></b>(2) with <b>OPEN_TREE_CLONE</b>:</p>
 
 <pre>int mntfd = open_tree(AT_FDCWD, &quot;/home/cyphar&quot;, OPEN_TREE_CLONE);
 move_mount(mntfd, &quot;&quot;, AT_FDCWD, &quot;/root&quot;, MOVE_MOUNT_F_EMPTY_PATH);
@@ -147,4 +147,4 @@ move_mount(mntfd, &quot;&quot;, AT_FDCWD, &quot;/root&quot;, MOVE_MOUNT_F_EMPTY_
 
 <pre>mount(&quot;/home/cyphar&quot;, &quot;/root&quot;, NULL, MS_BIND, NULL);
 </pre><h2>SEE ALSO</h2>
-<p><b>fsconfig</b>(2), <b>fsmount</b>(2), <b>fsopen</b>(2), <b>fspick</b>(2), <b><a href="/docs/linux/man/2-mount/">mount</a></b>(2), <b>mount_setattr</b>(2), <b>open_tree</b>(2), <b><a href="/docs/linux/man/7-mount_namespaces/">mount_namespaces</a></b>(7)</p>
+<p><b><a href="/docs/linux/man/2-fsconfig/">fsconfig</a></b>(2), <b><a href="/docs/linux/man/2-fsmount/">fsmount</a></b>(2), <b><a href="/docs/linux/man/2-fsopen/">fsopen</a></b>(2), <b><a href="/docs/linux/man/2-fspick/">fspick</a></b>(2), <b><a href="/docs/linux/man/2-mount/">mount</a></b>(2), <b><a href="/docs/linux/man/2-mount_setattr/">mount_setattr</a></b>(2), <b><a href="/docs/linux/man/2-open_tree/">open_tree</a></b>(2), <b><a href="/docs/linux/man/7-mount_namespaces/">mount_namespaces</a></b>(7)</p>

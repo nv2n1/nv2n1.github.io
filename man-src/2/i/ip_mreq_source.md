@@ -15,7 +15,7 @@ struct ip_mreq_source {
     struct in_addr  imr_interface;   /* IP address of local interface */
     struct in_addr  imr_sourceaddr;  /* IP address of multicast source */
 };</code></pre><h2>DESCRIPTION</h2>
-<p>The <i>ip_mreq_source</i> structure is similar to the <b>ip_mreqn</b>(2type) structure.</p>
+<p>The <i>ip_mreq_source</i> structure is similar to the <b><a href="/docs/linux/man/2-ip_mreqn/">ip_mreqn</a></b>(2type) structure.</p>
 <dl> 
 <dt><i>.imr_multiaddr</i></dt> 
 <dd>The address of the multicast group the application wants to join or leave.</dd> 
@@ -25,4 +25,4 @@ struct ip_mreq_source {
 <dd>The address of the source the application wants to receive data from.</dd>
 </dl> <h2>HISTORY</h2>
 <p>Linux 2.4.22, Linux 2.5.68.</p> <h2>SEE ALSO</h2>
-<p><b>IP_ADD_SOURCE_MEMBERSHIP</b>(2const), <b>IP_BLOCK_SOURCE</b>(2const), <b>IP_DROP_SOURCE_MEMBERSHIP</b>(2const), <b>IP_UNBLOCK_SOURCE</b>(2const), <b><a href="/docs/linux/man/7-ip/">ip</a></b>(7).</p>
+<p><b><a href="/docs/linux/man/2-ip_add_source_membership/">IP_ADD_SOURCE_MEMBERSHIP</a></b>(2const), <b><a href="/docs/linux/man/2-ip_block_source/">IP_BLOCK_SOURCE</a></b>(2const), <b><a href="/docs/linux/man/2-ip_drop_source_membership/">IP_DROP_SOURCE_MEMBERSHIP</a></b>(2const), <b><a href="/docs/linux/man/2-ip_unblock_source/">IP_UNBLOCK_SOURCE</a></b>(2const), <b><a href="/docs/linux/man/7-ip/">ip</a></b>(7).</p>
