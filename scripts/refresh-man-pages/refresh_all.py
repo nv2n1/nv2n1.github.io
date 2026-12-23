@@ -29,6 +29,7 @@ Examples:
         --batch-file /tmp/man-refresh-work/failures.batch
 """
 import argparse
+import difflib
 from collections import Counter
 import json
 import os
@@ -140,10 +141,14 @@ def load_manifest(manifest_path):
     return entries, max_id
 
 
-def sync_manifest(manifest_path, desc_updates, new_entries):
+def sync_manifest(manifest_path, desc_updates, new_entries, additions_path=None):
     """Atomically update descriptions and append new entries in manifest.jsonl.
 
-    Untouched lines (including legacy malformed lines) are preserved
+    Description updates land in manifest.jsonl (line-disjoint between
+    parallel PRs, so merges stay conflict-free). New-page entries go to
+    additions_path (a per-run file) when given, so parallel PRs never
+    append to the same EOF region of manifest.jsonl and never collide on
+    ids. Untouched lines (including legacy malformed lines) are preserved
     byte-for-byte. Returns (updated_count, added_count).
     """
     if not desc_updates and not new_entries:
@@ -168,6 +173,7 @@ def sync_manifest(manifest_path, desc_updates, new_entries):
                 out_lines.append(raw_line)
 
     added = 0
+    add_lines = []
     for item in new_entries:
         max_id += 1
         rec = {
@@ -178,8 +184,19 @@ def sync_manifest(manifest_path, desc_updates, new_entries):
             "title": item["title"],
             "description": item["description"],
         }
-        out_lines.append(json.dumps(rec, ensure_ascii=False) + "\n")
+        add_lines.append(json.dumps(rec, ensure_ascii=False) + "\n")
         added += 1
+    if additions_path is not None:
+        if add_lines:
+            mode = "a" if os.path.isfile(additions_path) else "w"
+            parent = os.path.dirname(os.path.abspath(additions_path))
+            os.makedirs(parent, exist_ok=True)
+            with open(additions_path, mode, encoding="utf-8") as af:
+                af.writelines(add_lines)
+        if updated == 0:
+            return 0, added
+    else:
+        out_lines.extend(add_lines)
 
     if updated == 0 and added == 0:
         return 0, 0
@@ -272,8 +289,13 @@ def append_state(state_file, specs):
 
 def build_specs(manifest_entries, installed_by_sec, sections=None,
                 add_new=False, batch_file=None, completed=None,
-                offset=0, limit=None):
-    """Build the ordered list of (sec, name, mode) tuples to process."""
+                offset=0, limit=None, existing_targets=None):
+    """Build the ordered list of (sec, name, mode) tuples to process.
+
+    existing_targets is the set of "<sec>/<letter>/<name>" page files
+    already in man-src: add-mode never touches those (registry drift pages
+    stay as-is instead of colliding).
+    """
     sec_filter = set(sections) if sections else None
     completed = completed or set()
 
@@ -300,6 +322,7 @@ def build_specs(manifest_entries, installed_by_sec, sections=None,
                 specs.append((sec, name, "update"))
 
         if add_new:
+            existing_targets = existing_targets or set()
             for sec in sorted(installed_by_sec.keys()):
                 if sec_filter and sec not in sec_filter:
                     continue
@@ -311,6 +334,9 @@ def build_specs(manifest_entries, installed_by_sec, sections=None,
                         continue
                     if is_artifact_add(sec, name, installed_by_sec):
                         continue
+                    letter = low[0]
+                    if f"{sec}/{letter}/{low}.md" in existing_targets:
+                        continue  # registry drift: file exists, keep as-is
                     specs.append((sec, name, "add"))
                     seen_new.add(low)
 
@@ -399,11 +425,25 @@ def run_chunk_docker(container, chunk_specs, chunk_dir, man_root, workers):
     return outdir
 
 
-def apply_chunk_results(rendered_dir, repo_root, dry_run=False, max_changed=None):
+def changed_line_count(old_text, new_text):
+    """Number of changed lines between two page versions (unified diff
+    length), used for the per-PR changed-line budget."""
+    if old_text is None:
+        return len(new_text.splitlines())
+    if old_text == new_text:
+        return 0
+    diff = difflib.unified_diff(old_text.splitlines(), new_text.splitlines(),
+                                lineterm="")
+    return sum(1 for _ in diff)
+
+
+def apply_chunk_results(rendered_dir, repo_root, dry_run=False, max_changed=None,
+                        max_lines=None, max_pages=50):
     """Validate and apply one chunk's rendered pages into man-src/.
 
-    If max_changed is set, stops applying once updated + added reaches it so
-    unprocessed specs remain uncheckpointed for the next PR/run.
+    Caps: stop at max_lines changed lines or max_pages applied pages
+    (whichever comes first) so unprocessed specs remain uncheckpointed for
+    the next PR/run.
     """
     report_path = os.path.join(rendered_dir, "report.jsonl")
     man_src = os.path.join(repo_root, "man-src")
@@ -422,6 +462,8 @@ def apply_chunk_results(rendered_dir, repo_root, dry_run=False, max_changed=None
         "written_files": [],
         "completed_specs": [],
         "stopped_early": False,
+        "lines_used": 0,
+        "pages_applied": 0,
     }
 
     with open(report_path, encoding="utf-8") as f:
@@ -430,6 +472,10 @@ def apply_chunk_results(rendered_dir, repo_root, dry_run=False, max_changed=None
             if not line:
                 continue
             if max_changed is not None and (stats["updated"] + stats["added"]) >= max_changed:
+                stats["stopped_early"] = True
+                break
+            if (max_lines is not None and stats["lines_used"] >= max_lines) or \
+                    stats["pages_applied"] >= max_pages:
                 stats["stopped_early"] = True
                 break
 
@@ -487,14 +533,24 @@ def apply_chunk_results(rendered_dir, repo_root, dry_run=False, max_changed=None
                 status == "update" and os.path.isfile(target_path)
             ) else None
             errs = validate.validate_file(local_rendered, existing_path=existing_for_check)
-            if errs:
+            # naming-convention drift (e.g. title case) heals from the
+            # existing page instead of quarantining the update
+            drift_keys = set()
+            real_errs = []
+            for code, detail in errs:
+                m = re.match(r"(\w+) changed:", detail) if code == "front_matter_drift" else None
+                if m:
+                    drift_keys.add(m.group(1))
+                else:
+                    real_errs.append((code, detail))
+            if real_errs:
                 stats["failed"] += 1
                 stats["failures"].append({
                     "spec": spec,
                     "mode": status,
                     "src": rec.get("src"),
                     "rendered_path": local_rendered,
-                    "errors": [{"code": c, "detail": d} for c, d in errs],
+                    "errors": [{"code": c, "detail": d} for c, d in real_errs],
                 })
                 continue
 
@@ -516,12 +572,27 @@ def apply_chunk_results(rendered_dir, repo_root, dry_run=False, max_changed=None
                 elif not old_blank and new_blank:
                     new_text = new_text.replace("---\n\n", "---\n", 1)
 
+            if drift_keys and old_text_for_style:
+                old_fm, _ = validate.parse_front_matter(old_text_for_style)
+                for key in drift_keys:
+                    if key in old_fm:
+                        new_text = re.sub(
+                            rf"(?m)^{key}: .*$",
+                            lambda mm, k=key, v=old_fm[key]: f"{k}: "
+                            + json.dumps(v, ensure_ascii=False),
+                            new_text, count=1)
+                stats["drift_healed"] = stats.get("drift_healed", 0) + len(drift_keys)
+
             fm, _ = validate.parse_front_matter(new_text)
 
             old_text = None
             if os.path.isfile(target_path):
                 with open(target_path, encoding="utf-8") as of:
                     old_text = of.read()
+
+            est = changed_line_count(old_text, new_text)
+            stats["lines_used"] += est
+            stats["pages_applied"] += 1
 
             stats["completed_specs"].append(spec)
             if old_text == new_text:
@@ -659,7 +730,7 @@ def cmd_run(args):
     """Run the chunked convert -> validate -> apply -> manifest pipeline."""
     t0 = time.monotonic()
     repo_root = find_repo_root(args.repo)
-    manifest_path = os.path.join(repo_root, "man-src", "manifest.jsonl")
+    manifest_path = args.manifest or os.path.join(repo_root, "man-src", "manifest.jsonl")
     manifest_entries, _ = load_manifest(manifest_path)
 
     sections = (
@@ -677,6 +748,14 @@ def cmd_run(args):
             else discover_installed_docker(args.container, args.man_root)
         )
 
+    existing_targets = set()
+    man_src_dir = os.path.join(repo_root, "man-src")
+    for root, _, files in os.walk(man_src_dir):
+        for fn in files:
+            if fn.endswith(".md"):
+                existing_targets.add(os.path.relpath(
+                    os.path.join(root, fn), man_src_dir).replace(os.sep, "/"))
+
     specs = build_specs(
         manifest_entries,
         installed,
@@ -686,6 +765,7 @@ def cmd_run(args):
         completed=completed,
         offset=args.offset,
         limit=args.limit,
+        existing_targets=existing_targets,
     )
 
     os.makedirs(args.workdir, exist_ok=True)
@@ -697,6 +777,7 @@ def cmd_run(args):
         "added": 0,
         "missing": 0,
         "validation_failed": 0,
+        "lines_changed": 0,
         "manifest_updated": 0,
         "manifest_added": 0,
         "dry_run": args.dry_run,
@@ -719,6 +800,12 @@ def cmd_run(args):
             if remaining_budget <= 0:
                 totals["stopped_early"] = True
                 break
+        remaining_lines = None
+        if args.max_lines is not None:
+            remaining_lines = args.max_lines - totals["lines_changed"]
+            if remaining_lines <= 0:
+                totals["stopped_early"] = True
+                break
 
         chunk = specs[idx * chunk_size:(idx + 1) * chunk_size]
         chunk_dir = os.path.join(args.workdir, f"chunk_{idx:04d}")
@@ -735,7 +822,8 @@ def cmd_run(args):
 
         res = apply_chunk_results(
             rendered_dir, repo_root, dry_run=args.dry_run,
-            max_changed=remaining_budget,
+            max_changed=remaining_budget, max_lines=remaining_lines,
+            max_pages=getattr(args, "max_pages", 50),
         )
         totals["converted"] += res["converted"]
         totals["updated"] += res["updated"]
@@ -743,6 +831,7 @@ def cmd_run(args):
         totals["added"] += res["added"]
         totals["missing"] += res["missing"]
         totals["validation_failed"] += res["failed"]
+        totals["lines_changed"] += res["lines_used"]
         all_failures.extend(res["failures"])
         all_missing_specs.extend(res["missing_specs"])
         all_written_files.extend(res["written_files"])
@@ -751,7 +840,8 @@ def cmd_run(args):
             # Sync manifest per chunk BEFORE checkpointing state so a crash or
             # interruption never leaves manifest.jsonl out of sync with man-src/.
             m_upd, m_add = sync_manifest(
-                manifest_path, res["desc_updates"], res["new_entries"]
+                manifest_path, res["desc_updates"], res["new_entries"],
+                additions_path=args.additions_file,
             )
             totals["manifest_updated"] += m_upd
             totals["manifest_added"] += m_add
@@ -813,6 +903,9 @@ def cmd_run(args):
     if all_missing_specs:
         totals["missing_specs"] = all_missing_specs[:20]
         totals["missing_batch"] = missing_batch
+    if totals["stopped_early"] and not args.dry_run:
+        totals["note"] = ("run stopped at the line/page cap; rerun with "
+                          "--resume to continue")
     totals["changed_files_txt"] = changed_files_path
 
     summary_path = os.path.join(args.workdir, "summary.json")
@@ -884,6 +977,9 @@ def main():
         help="Convert, validate, and apply man pages in parallel chunks",
     )
     p_run.add_argument("--repo", default=None)
+    p_run.add_argument("--manifest", default=None,
+                       help="Override the manifest path (defaults to <repo>/man-src/manifest.jsonl); "
+                            "desc updates and known-pages lookups use this copy")
     p_run.add_argument("--container", default="ubuntu-man")
     p_run.add_argument("--local", action="store_true",
                        help="Run convert.py locally instead of inside Docker")
@@ -898,6 +994,15 @@ def main():
     p_run.add_argument("--limit", type=int, default=None)
     p_run.add_argument("--max-changed", type=int, default=None,
                        help="Stop once this many pages have been updated/added (PR-size cap)")
+    p_run.add_argument("--additions-file", default=None,
+                       help="Write new-page manifest entries to this per-run file "
+                            "instead of manifest.jsonl (keeps parallel PRs conflict-free)")
+    p_run.add_argument("--max-pages", type=int, default=50,
+                       help="Hard cap on applied pages per run (fallback bound "
+                            "when the changed-line budget would be exceeded)")
+    p_run.add_argument("--max-lines", type=int, default=None,
+                       help="Stop once this many changed lines have been written (PR-size cap); "
+                            "pages whose diff exceeds the whole remaining budget are skipped")
     p_run.add_argument("--chunk-size", type=int, default=500,
                        help="Pages per conversion/checkpoint chunk (default: 500)")
     p_run.add_argument("--workers", type=int, default=8,
