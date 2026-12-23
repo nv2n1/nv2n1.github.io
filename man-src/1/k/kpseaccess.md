@@ -8,18 +8,15 @@ url: "/docs/linux/man/1-kpseaccess/"
 description: "kpseaccess – determine whether a file can be accessed"
 ---
 
-<p> kpseaccess &#8211; determine whether a file can be accessed </p>
-<h2>SYNOPSIS</h2>
-<p> <code>kpseaccess</code> <i>mode</i> <i>file</i></p>
-<h2>DESCRIPTION</h2>
-<p> Exit successfully if <i>file</i> can be accessed with the specified <i>mode</i>. The <i>mode</i> is an optional dash (`<code>--</code>&#8216;) followed by zero or more letters of <code>rwx</code>, where <code>r</code> is for readable, <code>w</code> is for writable, and <code>x</code> is for executable. </p>
-<p> The difference between <code>kpseaccess</code> and <code>test</code> is that the latter looks at the permission bits, while the former checks using the <code><a href="/docs/linux/man/2-access/">access</a></code>(2) system call. This makes a difference when file systems have been mounted read-only.</p>
-<h2>OPTIONS</h2>
-<p> <code>kpseaccess</code> accepts the following options:</p>
-<dl>
-<dt><code>--help</code></dt>
-<dd> Print help message and exit.</dd>
-<dt><code>--version</code></dt>
-<dd> Print version information and exit.</dd></dl>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/2-access/">access</a></code>(2) </p>
+<p>kpseaccess – determine whether a file can be accessed</p> <h2>SYNOPSIS</h2>
+<pre><code>kpseaccess mode file</code></pre><h2>DESCRIPTION</h2>
+<p>Exit successfully if <i>file</i> can be accessed with the specified <i>mode</i>. The <i>mode</i> is an optional dash (`<b>-</b>') followed by zero or more letters of <b>rwx</b>, where <b>r</b> is for readable, <b>w</b> is for writable, and <b>x</b> is for executable.</p>
+<p>The difference between <b>kpseaccess</b> and <b>test</b> is that the latter looks at the permission bits, while the former checks using the <b><a href="/docs/linux/man/2-access/">access</a></b>(2) system call. This makes a difference when file systems have been mounted read-only.</p> <h2>OPTIONS</h2>
+<p><b>kpseaccess</b> accepts the following options:</p>
+<dl> 
+<dt><b>--help</b></dt> 
+<dd>Print help message and exit.</dd> 
+<dt><b>--version</b></dt> 
+<dd>Print version information and exit.</dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/2-access/">access</a></b>(2)</p>
