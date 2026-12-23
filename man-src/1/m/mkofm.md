@@ -8,15 +8,10 @@ url: "/docs/linux/man/1-mkofm/"
 description: "mkofm – front end to mktextfm(1)"
 ---
 
-<p> mkofm &#8211; front end to <code><a href="/docs/linux/man/1-mktextfm/">mktextfm</a></code>(1)</p>
-<h2>SYNOPSIS</h2>
-<p> <code>mkofm</code> <i>ARGS</i></p>
-<h2>DESCRIPTION</h2>
-<p> <code>mkofm</code> takes all <i>ARGS</i> and passes them to <code><a href="/docs/linux/man/1-mktextfm/">mktextfm</a></code>(1). For more information about appropriate arguments, see <code><a href="/docs/linux/man/1-mktextfm/">mktextfm</a></code>(1). </p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-mktextfm/">mktextfm</a></code>(1) </p>
-<h2>BUGS</h2>
-<p> None known. </p>
-<h2>AUTHOR</h2>
-<p> Author unknown. </p>
-<p> This manual page was written by C.M. Connelly &lt;cmc [at] debian.org&gt;, for the Debian GNU/Linux system. It may be used by other distributions without contacting the author. Any mistakes or omissions in the manual page are my fault; inquiries about or corrections to this manual page should be directed to me (and not to the primary author). </p>
+<p>mkofm – front end to <b><a href="/docs/linux/man/1-mktextfm/">mktextfm</a></b>(1)</p> <h2>SYNOPSIS</h2>
+<pre><code>mkofm ARGS</code></pre><h2>DESCRIPTION</h2>
+<p><b>mkofm</b> takes all <i>ARGS</i> and passes them to <b><a href="/docs/linux/man/1-mktextfm/">mktextfm</a></b>(1). For more information about appropriate arguments, see <b><a href="/docs/linux/man/1-mktextfm/">mktextfm</a></b>(1).</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-mktextfm/">mktextfm</a></b>(1) &lt;https://ctan.org/pkg/omega&gt;</p> <h2>BUGS</h2>
+<p>Email bug reports to &lt;https://lists.tug.org/tex-k&gt; (public mailing list).</p> <h2>AUTHOR</h2>
+<p><b>mkofm</b> is part of Omega. The primary authors of Omega are John Plaice and Yannis Haralambous.</p>
+<p>This manual page was written by C.M. Connelly for the Debian GNU/Linux system. It is now maintained as part of TeX Live.</p>

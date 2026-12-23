@@ -8,22 +8,16 @@ url: "/docs/linux/man/1-mkindex/"
 description: "mkindex – script to process LaTeX index and glossary files"
 ---
 
-<p> mkindex &#8211; script to process LaTeX index and glossary files </p>
-<h2>SYNOPSIS</h2>
-<p> <code>mkindex</code> <i>BASENAME</i>[.idx] &#8230; </p>
-<h2>DESCRIPTION</h2>
-<p> <code>mkindex</code> runs <code><a href="/docs/linux/man/1-makeindex/">makeindex</a></code>(1) on any index (<tt>.idx</tt>) or glossary (<tt>.glo</tt>) files created by TeXing the file <i>BASENAME</i>.tex. </p>
-<h2>FILES</h2>
-<dl>
-<dt><i>gind.ist</i></dt>
-<dd> MakeIndex index style file</dd>
-<dt><i>gglo.ist</i></dt>
-<dd> MakeIndex glossary style file</dd>
-</dl>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-makeindex/">makeindex</a></code>(1) </p>
-<h2>BUGS</h2>
-<p> None known, but report any bugs found to &lt;tetex [at] informatik.uni-hannover.de&gt; (mailing list). </p>
-<h2>AUTHOR</h2>
-<p> Written by Thomas Esser &lt;te [at] informatik.uni-hannover.de&gt;. </p>
-<p> This manual page was written by C.M. Connelly &lt;c@eskimo.com&gt;, for the Debian GNU/Linux system. It may be used by other distributions without contacting the author. Any mistakes or omissions in the manual page are my fault; inquiries about or corrections to this manual page should be directed to me (and not to the primary author). </p>
+<p>mkindex – script to process LaTeX index and glossary files</p> <h2>SYNOPSIS</h2>
+<pre><code>mkindex BASENAME[.idx] ...</code></pre><h2>DESCRIPTION</h2>
+<p><b>mkindex</b> runs <b><a href="/docs/linux/man/1-makeindex/">makeindex</a></b>(1) on any index (.idx) or glossary (.glo) files created by TeXing the file <i></i><i>BASENAME</i><i>.tex</i><i>.</i></p> <h2>FILES</h2>
+<dl> 
+<dt><i>gind.ist</i></dt> 
+<dd>MakeIndex index style file</dd> 
+<dt><i>gglo.ist</i></dt> 
+<dd>MakeIndex glossary style file</dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-makeindex/">makeindex</a></b>(1)</p> <h2>BUGS</h2>
+<p>Email bug reports to &lt;https://lists.tug.org/tex-k&gt; (public mailing list).</p> <h2>AUTHOR</h2>
+<p>Written by Thomas Esser.</p>
+<p>This manual page was written by C.M. Connelly for the Debian GNU/Linux system. It is now maintained as part of TeX Live.</p>
