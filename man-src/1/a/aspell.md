@@ -8,175 +8,177 @@ url: "/docs/linux/man/1-aspell/"
 description: "aspell – interactive spell checker"
 ---
 
-<p> aspell &#8211; interactive spell checker </p>
-<h2>SYNOPSIS</h2>
-<p> <code>aspell</code> <i>[options] &lt;command&gt;</i> </p>
-<h2>DESCRIPTION</h2>
-<p> <code>aspell</code> is a utility program that connects to the Aspell library so that it can function as an <code>ispell -a</code> replacement, as an independent spell checker, as a test utility to test out Aspell library features, and as a utility for managing dictionaries used by the library. </p>
-<p> The Aspell library contains an interface allowing other programs direct access to its functions and therefore reducing the complex task of spell checking to simple library calls. The default library does not contain dictionary word lists. To add language dictionaries, please check your distro first for modified dictionaries, otherwise look here for base language dictionaries &lt;<a rel="nofollow" href="http://aspell.net">http://aspell.net</a>&gt;. </p>
-<p> The following information describes the commands and options used by the Aspell Utility. </p>
-<p> This manual page is maintained separately from the official documentation so it may be out of date or incomplete. The official documentation is maintained as a Texinfo manual. See the `<code>aspell</code>&#8216; entry in <code>info</code> for more complete documentation.</p>
-<h2>COMMANDS</h2>
-<p> <i>&lt;command&gt;</i> is one of:</p>
-<dl>
-<dt><code>usage</code>, <code>-?</code></dt>
-<dd> Send a brief Aspell Utility usage message to standard output. This is a short summary listing more common spell-check commands and options.</dd>
-<dt><code>help</code></dt>
-<dd> Send a detailed Aspell Utility help message to standard output. This is a complete list showing all commands, options, filters and dictionaries.</dd>
-<dt><code>version</code>, <code>-v</code></dt>
-<dd> Print version number of Aspell Library and Utility to standard output.</dd>
-<dt><code>check</code> <i>&lt;file&gt;</i>, <code>-c</code> <i>&lt;file&gt;</i></dt>
-<dd> Spell-check a single file.</dd>
-<dt><code>pipe</code>, <code>-a</code></dt>
-<dd> Run Aspell in <i>ispell -a</i> compatibility mode.</dd>
-<dt><code>list</code></dt>
-<dd> Produce a list of misspelled words from standard input.</dd>
-<dt>[<code>dump</code>] <code>config</code></dt>
-<dd> Dump all current configuration options to standard output.</dd>
-<dt><code>config </code><i>&lt;key&gt;</i></dt>
-<dd> Send the current value of <i>&lt;key&gt;</i> to standard output.</dd>
-<dt><code>soundslike</code></dt>
-<dd> Output the soundslike equivalent of each word entered.</dd>
-<dt><code>munch</code></dt>
-<dd> Generate possible root words and affixes from an input list of words.</dd>
-<dt><code>expand</code> [<code>1-4</code>]</dt>
-<dd> Expands the affix flags of each affix compressed word entered.</dd>
-<dt><code>clean</code> [<code>strict</code>]</dt>
-<dd> Cleans an input word list so that every line is a valid word.</dd>
-<dt><code>munch-list</code> [<code>simple</code>] [<code>single</code>|<code>multi</code>] [<code>keep</code>]</dt>
-<dd> Reduce the size of a word list via affix compression.</dd>
-<dt><code>conv</code> <i>&lt;from&gt; &lt;to&gt;</i> [<i>&lt;norm-form&gt;</i>]</dt>
-<dd> Converts <i>&lt;from&gt;</i> one encoding <i>&lt;to&gt;</i> another.</dd>
-<dt><code>norm</code> (<i>&lt;norm-map&gt;</i>|<i>&lt;from&gt; &lt;norm-map&gt; &lt;to&gt;</i>) [<i>&lt;norm-form&gt;</i>]</dt>
-<dd> Perform Unicode normalization.</dd>
-<dt>[<code>dump</code>] <code>dicts</code>|<code>filters</code>|<code>modes</code></dt>
-<dd> Lists available dictionaries, filters, or modes.</dd>
-<dt><code>dump</code>|<code>create</code>|<code>merge master</code>|<code>personal</code>|<code>repl</code> <i>&lt;wordlist&gt;</i></dt>
-<dd> dump, create, or merge a master, personal, or replacement word list.</dd></dl>
-<h2>DICTIONARY OPTIONS</h2>
-<p> The following options may be used to control which dictionaries to use and how they behave.</p>
-<dl>
-<dt><code>--master=</code><i>&lt;name&gt;</i>, <code>-d</code> <i>&lt;name&gt;</i></dt>
-<dd> Base name of the dictionary to use. If this option is specified then Aspell will either use this dictionary or die.</dd>
-<dt><code>--dict-dir=</code><i>&lt;directory&gt;</i></dt>
-<dd> Location of the main dictionary word list.</dd>
-<dt><code>--lang=</code><i>&lt;string&gt;</i>, <code>-l</code> <i>&lt;string&gt;</i></dt>
-<dd> Language to use. It follows the same format of the LANG environmental variable on most systems. It consists of the two letter ISO 639 language code and an optional two letter ISO 3166 country code after a dash or underscore. The default value is based on the value of the LC_MESSAGES locale.</dd>
-<dt><code>--size=</code><i>&lt;string&gt;</i></dt>
-<dd> The preferred size of the dictionary word list. This consists of a two char digit code describing the size of the list, with typical values of: 10=tiny, 20=really small, 30=small, 40=med-small, 50=med, 60=med-large, 70=large, 80=huge, 90=insane.</dd>
-<dt><code>--variety=</code><i>&lt;string&gt;</i></dt>
-<dd> Any extra information to distinguish this variety of dictionary from other dictionaries which may have the same <i>lang</i> and <i>size</i>.</dd>
-<dt><code>--jargon=</code><i>&lt;string&gt;</i></dt>
-<dd> Please use the <i>variety</i> option since it replaces <i>jargon</i> as a better choice. <i>jargon</i> will be removed in the future.</dd>
-<dt><code>--word-list-path=</code><i>&lt;list of directories&gt;</i></dt>
-<dd> Search path for word list information files.</dd>
-<dt><code>--personal=</code><i>&lt;file&gt;</i>, <code>-p</code> <i>&lt;file&gt;</i></dt>
-<dd> Personal word list file name.</dd>
-<dt><code>--repl=</code><i>&lt;file&gt;</i></dt>
-<dd> Replacements list file name.</dd>
-<dt><code>--extra-dicts=</code><i>&lt;list&gt;</i></dt>
-<dd> Extra dictionaries to use.</dd>
-<dt><code>--ignore-accents</code></dt>
-<dd> This option is not yet implemented.</dd></dl>
-<h2>CHECKER OPTIONS</h2>
-<p> These options control the behavior of Aspell when checking documents.</p>
-<dl>
-<dt><code>--ignore=</code><i>&lt;integer&gt;</i>, <code>-W</code> <i>&lt;integer&gt;</i></dt>
-<dd> Ignore words &lt;= <i>&lt;integer&gt;</i> characters in length.</dd>
-<dt><code>--ignore-case</code>, <code>--dont-ignore-case</code></dt>
-<dd> Ignore case when checking words.</dd>
-<dt><code>--ignore-repl</code>, <code>--dont-ignore-repl</code></dt>
-<dd> Ignore commands to store replacement pairs.</dd>
-<dt><code>--save-repl</code>, <code>--dont-save-repl</code></dt>
-<dd> Save the replacement word list on save all.</dd>
-<dt><code>--sug-mode=</code><i>&lt;mode&gt;</i></dt>
-<dd> Suggestion <i>&lt;mode&gt;</i> = <code>ultra</code>|<code>fast</code>|<code>normal</code>|<code>bad-spellers</code></dd></dl>
-<h2>FILTER OPTIONS</h2>
-<p> These options modify the behavior of the various filters.</p>
-<dl>
-<dt><code>--add-filter=</code><i>&lt;list&gt;</i>, <code>--rem-filter=</code><i>&lt;list&gt;</i></dt>
-<dd> Add or remove a filter.</dd>
-<dt><code>--add-filter-path=</code><i>&lt;paths&gt;</i>, <code>--rem-filter-path=</code><i>&lt;paths&gt;</i></dt>
-<dd> Add or remove paths searched for filters.</dd>
-<dt><code>--mode=</code><i>&lt;string&gt;</i>, <code>-e</code>, <code>-H</code>, <code>-t</code>, <code>-n</code></dt>
-<dd> Sets the filter mode. <i>Mode</i> is one of none, url, email, html, tex or nroff. The alternative shortcut options are &#8216;-e&#8217; for email, &#8216;-H&#8217; for Html/Sgml, &#8216;-t&#8217; for Tex or &#8216;-n&#8217; for Nroff.</dd>
-<dt><code>--encoding=</code><i>&lt;string&gt;</i></dt>
-<dd> encoding the document is expected to be in. The default depends on the current locale.</dd>
-<dt><code>--add-email-quote=</code><i>&lt;list&gt;</i>, <code>--rem-email-quote=</code><i>&lt;list&gt;</i></dt>
-<dd> Add or Remove a list of email quote characters.</dd>
-<dt><code>--email-margin=</code><i>&lt;integer&gt;</i></dt>
-<dd> Number of chars that can appear before the quote char.</dd>
-<dt><code>--add-html-check=</code><i>&lt;list&gt;</i>, <code>--rem-html-check=</code><i>&lt;list&gt;</i></dt>
-<dd> Add or remove a list of HTML attributes to always check. For example, look inside alt= tags.</dd>
-<dt><code>--add-html-skip=</code><i>&lt;list&gt;</i>, <code>--rem-html-skip=</code><i>&lt;list&gt;</i></dt>
-<dd> Add or remove a list of HTML attributes to always skip while spell checking.</dd>
-<dt><code>--add-sgml-check=</code><i>&lt;list&gt;</i>, <code>--rem-sgml-check=</code><i>&lt;list&gt;</i></dt>
-<dd> Add or remove a list of SGML attributes to always check for spelling.</dd>
-<dt><code>--add-sgml-skip=</code><i>&lt;list&gt;</i>, <code>--rem-sgml-skip=</code><i>&lt;list&gt;</i></dt>
-<dd> Add or remove a list of SGML attributes to always skip while spell checking.</dd>
-<dt><code>--sgml-extension=</code><i>&lt;list&gt;</i></dt>
-<dd> SGML file extensions.</dd>
-<dt><code>--tex-check-comments</code>, <code>--dont-tex-check-comments</code></dt>
-<dd> Check TeX comments.</dd>
-<dt><code>--add-tex-command=</code><i>&lt;list&gt;</i>, <code>--rem-tex-command=</code><i>&lt;list&gt;</i></dt>
-<dd> Add or Remove a list of TeX commands.</dd></dl>
-<h2>RUN-TOGETHER WORD OPTIONS</h2>
-<p> These may be used to control the behavior of run-together words.</p>
-<dl>
-<dt><code>--run-together</code>, <code>--dont-run-together</code>, <code>-C</code>, <code>-B</code></dt>
-<dd> Consider run-together words valid.</dd>
-<dt><code>--run-together-limit=</code><i>&lt;integer&gt;</i></dt>
-<dd> Maximum number of words that can be strung together.</dd>
-<dt><code>--run-together-min=</code><i>&lt;integer&gt;</i></dt>
-<dd> Minimal length of interior words.</dd></dl>
-<h2>MISC OPTIONS</h2>
-<p> Miscellaneous options that don&#8217;t fall under any other category.</p>
-<dl>
-<dt><code>--conf=</code><i>&lt;file name&gt;</i></dt>
-<dd> Main configuration file. This file overrides Aspell&#8217;s global defaults.</dd>
-<dt><code>--conf-dir=</code><i>&lt;directory&gt;</i></dt>
-<dd> Location of main configuration file.</dd>
-<dt><code>--data-dir=</code><i>&lt;directory&gt;</i></dt>
-<dd> Location of language data files.</dd>
-<dt><code>--keyboard=</code><i>&lt;keyboard&gt;</i></dt>
-<dd> Use this keyboard layout for suggesting possible words. These spelling errors happen if a user accidentally presses a key next to the intended correct key.</dd>
-<dt><code>--local-data-dir=</code><i>&lt;directory&gt;</i></dt>
-<dd> Alternative location of language data files. This directory is searched before data-dir.</dd>
-<dt><code>--home-dir=</code><i>&lt;directory&gt;</i></dt>
-<dd> Directory Location for personal wordlist files.</dd>
-<dt><code>--per-conf=</code><i>&lt;file name&gt;</i></dt>
-<dd> Personal configuration file. This file overrides options found in the global config file.</dd></dl>
-<h2>ASPELL UTILITY OPTIONS</h2>
-<p> These options are part of the <i>aspell</i> Utility and work independently of the library.</p>
-<dl>
-<dt><code>--backup</code>, <code>--dont-backup</code>, <code>-b</code>, <code>-x</code></dt>
-<dd> The aspell utility creates a backup file by making a copy and appending <i>.bak</i> to file name. This only applies when the command is <i>check &lt;file&gt;</i> and the backup file is only created if any spelling modifications take place.</dd>
-<dt><code>--byte-offsets</code>, <code>--dont-byte-offsets</code></dt>
-<dd> Use byte offsets instead of character offsets.</dd>
-<dt><code>--guess</code>, <code>--dont-guess</code>, <code>-m</code>, <code>-P</code></dt>
-<dd> Create missing root/affix combinations not in the dictionary in <code>pipe</code> mode.</dd>
-<dt><code>--keymapping=aspell</code>, <code>--keymapping=ispell</code></dt>
-<dd> The keymapping to use, either <i>aspell</i> for the default mapping or <i>ispell</i> to use the same mapping that the Ispell utility uses.</dd>
-<dt><code>--reverse</code>, <code>--dont-reverse</code></dt>
-<dd> Reverse the order of the suggestions list in pipe mode.</dd>
-<dt><code>--suggest</code>, <code>--dont-suggest</code></dt>
-<dd> Suggest possible replacements in pipe mode. If false, Aspell will simply report the misspelling and make no attempt at suggestions or possible corrections.</dd>
-<dt><code>--time</code>, <code>--dont-time</code></dt>
-<dd> Time the load time and suggest a time in pipe mode.</dd></dl>
-<p> In addition Aspell will try to make sense out of Ispell&#8217;s command line options so that it can function as a drop in replacement for Ispell. If Aspell is run without any command line options it will display a brief help screen and quit.</p>
-<h2>CONFIGURATION</h2>
-<p> Aspell can accept options via global or personal configuration files so that you do not need to specify them each time at the command line. The default global configuration file is <i>/etc/aspell.conf</i> or another file specified by option <i>--conf</i> and is checked first. The default per user configuration file <i>~/.aspell.conf</i> located in the <code>$HOME</code> directory (or another file specified by option <i>--per-conf</i>) is checked next and overrides options set in the global config file. Options specified at either the command line or via an environmental variable override those specified by either configuration file. </p>
-<p> Each line of the configuration file has the format: </p>
-<dl>
-<dd> <code>option</code> <i>[value]</i></dd></dl>
-<p> where <code>option</code> is any one of the standard library options above without the leading dashes. For example the following line will set the default language to Swiss German: </p>
-<dl>
-<dd> <code>lang de_CH</code></dd></dl>
-<p> There may be any number of spaces between the option and the value, however it can only be spaces, i.e. there is no &#8216;=&#8217; between the option name and the value. Comments may also be included by preceding them with a &#8216;#&#8217; as anything from a &#8216;#&#8217; to a newline is ignored. Blank lines are also allowed. The <i>/etc/aspell.conf</i> file is a good example of how to set these options and the Aspell Manual has more detailed info.</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-aspell-import/">aspell-import</a></code>(1), <code><a href="/docs/linux/man/1-prezip-bin/">prezip-bin</a></code>(1), <code><a href="/docs/linux/man/1-run-with-aspell/">run-with-aspell</a></code>(1), <code><a href="/docs/linux/man/1-word-list-compress/">word-list-compress</a></code>(1) </p>
-<p> Aspell is fully documented in its Texinfo manual. See the `<code>aspell</code>&#8216; entry in <code>info</code> for more complete documentation.</p>
-<h2>SUPPORT</h2>
-<p> Support for Aspell can be found on the Aspell mailing lists. Instructions for joining the various mailing lists (and an archive of them) can be found off the Aspell home page at &lt;<a rel="nofollow" href="http://aspell.net">http://aspell.net</a>&gt;. Bug reports should be submitted via GitHub Issues rather than being posted to the mailing lists.</p>
-<h2>AUTHOR</h2>
-<p> This manual page was written by Brian Nelson &lt;pyro [at] debian.org&gt; based on the Aspell User&#8217;s Manual, Copyright &#169; 2002 Kevin Atkinson. Updated Nov 2006 by Jose Da Silva &lt;digital [at] joescat.com&gt;, and Dec 2006 by Kevin Atkinson &lt;kevina [at] gnu.org&gt;. </p>
+<p>aspell – interactive spell checker</p> <h2>SYNOPSIS</h2>
+<pre><code>aspell [options] &lt;command&gt;</code></pre><h2>DESCRIPTION</h2>
+<p><b>aspell</b> is a utility program that connects to the Aspell library so that it can function as an <b>ispell -a</b> replacement, as an independent spell checker, as a test utility to test out Aspell library features, and as a utility for managing dictionaries used by the library.</p>
+<p>The Aspell library contains an interface allowing other programs direct access to its functions and therefore reducing the complex task of spell checking to simple library calls. The default library does not contain dictionary word lists. To add language dictionaries, please check your distro first for modified dictionaries, otherwise look here for base language dictionaries &lt;http://aspell.net&gt;.</p>
+<p>The following information describes the commands and options used by the Aspell Utility.</p>
+<p>This manual page is maintained separately from the official documentation so it may be out of date or incomplete. The official documentation is maintained as a Texinfo manual. See the `<b>aspell</b>' entry in <b>info</b> for more complete documentation.</p> <h2>COMMANDS</h2>
+<p><i>&lt;command&gt;</i> is one of:</p>
+<dl> 
+<dt><b>usage</b>, <b>-?</b></dt> 
+<dd>Send a brief Aspell Utility usage message to standard output. This is a short summary listing more common spell-check commands and options.</dd> 
+<dt><b>help</b></dt> 
+<dd>Send a detailed Aspell Utility help message to standard output. This is a complete list showing all commands, options, filters and dictionaries.</dd> 
+<dt><b>version</b>, <b>-v</b></dt> 
+<dd>Print version number of Aspell Library and Utility to standard output.</dd> 
+<dt><b>check</b> <i>&lt;file&gt;</i>, <b>-c</b> <i>&lt;file&gt;</i></dt> 
+<dd>Spell-check a single file.</dd> 
+<dt><b>pipe</b>, <b>-a</b></dt> 
+<dd>Run Aspell in <i>ispell -a</i> compatibility mode.</dd> 
+<dt><b>list</b></dt> 
+<dd>Produce a list of misspelled words from standard input.</dd> 
+<dt>[<b>dump</b>] <b>config</b></dt> 
+<dd>Dump all current configuration options to standard output.</dd> 
+<dt><b>config </b><i>&lt;key&gt;</i></dt> 
+<dd>Send the current value of <i>&lt;key&gt;</i> to standard output.</dd> 
+<dt><b>soundslike</b></dt> 
+<dd>Output the soundslike equivalent of each word entered.</dd> 
+<dt><b>munch</b></dt> 
+<dd>Generate possible root words and affixes from an input list of words.</dd> 
+<dt><b>expand</b> [<b>1–4</b>]</dt> 
+<dd>Expands the affix flags of each affix compressed word entered.</dd> 
+<dt><b>clean</b> [<b>strict</b>]</dt> 
+<dd>Cleans an input word list so that every line is a valid word.</dd> 
+<dt><b>munch-list</b> [<b>simple</b>] [<b>single</b>|<b>multi</b>] [<b>keep</b>]</dt> 
+<dd>Reduce the size of a word list via affix compression.</dd> 
+<dt><b>conv</b> <i>&lt;from&gt; &lt;to&gt;</i> [<i>&lt;norm-form&gt;</i>]</dt> 
+<dd>Converts <i>&lt;from&gt;</i> one encoding <i>&lt;to&gt;</i> another.</dd> 
+<dt><b>norm</b> (<i>&lt;norm-map&gt;</i>|<i>&lt;from&gt; &lt;norm-map&gt; &lt;to&gt;</i>) [<i>&lt;norm-form&gt;</i>]</dt> 
+<dd>Perform Unicode normalization.</dd> 
+<dt>[<b>dump</b>] <b>dicts</b>|<b>filters</b>|<b>modes</b></dt> 
+<dd>Lists available dictionaries, filters, or modes.</dd> 
+<dt><b>dump</b>|<b>create</b>|<b>merge master</b>|<b>personal</b>|<b>repl</b> <i>&lt;wordlist&gt;</i></dt> 
+<dd>dump, create, or merge a master, personal, or replacement word list.</dd>
+</dl> <h2>DICTIONARY OPTIONS</h2>
+<p>The following options may be used to control which dictionaries to use and how they behave.</p>
+<dl> 
+<dt><b>--master=</b><i>&lt;name&gt;</i>, <b>-d</b> <i>&lt;name&gt;</i></dt> 
+<dd>Base name of the dictionary to use. If this option is specified then Aspell will either use this dictionary or die.</dd> 
+<dt><b>--dict-dir=</b><i>&lt;directory&gt;</i></dt> 
+<dd>Location of the main dictionary word list.</dd> 
+<dt><b>--lang=</b><i>&lt;string&gt;</i>, <b>-l</b> <i>&lt;string&gt;</i></dt> 
+<dd>Language to use. It follows the same format of the LANG environmental variable on most systems. It consists of the two letter ISO 639 language code and an optional two letter ISO 3166 country code after a dash or underscore. The default value is based on the value of the LC_MESSAGES locale.</dd> 
+<dt><b>--size=</b><i>&lt;string&gt;</i></dt> 
+<dd>The preferred size of the dictionary word list. This consists of a two char digit code describing the size of the list, with typical values of: 10=tiny, 20=really small, 30=small, 40=med-small, 50=med, 60=med-large, 70=large, 80=huge, 90=insane.</dd> 
+<dt><b>--variety=</b><i>&lt;string&gt;</i></dt> 
+<dd>Any extra information to distinguish this variety of dictionary from other dictionaries which may have the same <i>lang</i> and <i>size</i>.</dd> 
+<dt><b>--jargon=</b><i>&lt;string&gt;</i></dt> 
+<dd>Please use the <i>variety</i> option since it replaces <i>jargon</i> as a better choice. <i>jargon</i> will be removed in the future.</dd> 
+<dt><b>--word-list-path=</b><i>&lt;list of directories&gt;</i></dt> 
+<dd>Search path for word list information files.</dd> 
+<dt><b>--personal=</b><i>&lt;file&gt;</i>, <b>-p</b> <i>&lt;file&gt;</i></dt> 
+<dd>Personal word list file name.</dd> 
+<dt><b>--repl=</b><i>&lt;file&gt;</i></dt> 
+<dd>Replacements list file name.</dd> 
+<dt><b>--extra-dicts=</b><i>&lt;list&gt;</i></dt> 
+<dd>Extra dictionaries to use.</dd> 
+<dt><b>--ignore-accents</b></dt> 
+<dd>This option is not yet implemented.</dd>
+</dl> <h2>CHECKER OPTIONS</h2>
+<p>These options control the behavior of Aspell when checking documents.</p>
+<dl> 
+<dt><b>--ignore=</b><i>&lt;integer&gt;</i>, <b>-W</b> <i>&lt;integer&gt;</i></dt> 
+<dd>Ignore words &lt;= <i>&lt;integer&gt;</i> characters in length.</dd> 
+<dt><b>--ignore-case</b>, <b>--dont-ignore-case</b></dt> 
+<dd>Ignore case when checking words.</dd> 
+<dt><b>--ignore-repl</b>, <b>--dont-ignore-repl</b></dt> 
+<dd>Ignore commands to store replacement pairs.</dd> 
+<dt><b>--save-repl</b>, <b>--dont-save-repl</b></dt> 
+<dd>Save the replacement word list on save all.</dd> 
+<dt><b>--sug-mode=</b><i>&lt;mode&gt;</i></dt> 
+<dd>Suggestion <i>&lt;mode&gt;</i> = <b>ultra</b>|<b>fast</b>|<b>normal</b>|<b>bad-spellers</b></dd>
+</dl> <h2>FILTER OPTIONS</h2>
+<p>These options modify the behavior of the various filters.</p>
+<dl> 
+<dt><b>--add-filter=</b><i>&lt;list&gt;</i>, <b>--rem-filter=</b><i>&lt;list&gt;</i></dt> 
+<dd>Add or remove a filter.</dd> 
+<dt><b>--add-filter-path=</b><i>&lt;paths&gt;</i>, <b>--rem-filter-path=</b><i>&lt;paths&gt;</i></dt> 
+<dd>Add or remove paths searched for filters.</dd> 
+<dt><b>--mode=</b><i>&lt;string&gt;</i>, <b>-e</b>, <b>-H</b>, <b>-t</b>, <b>-n</b></dt> 
+<dd>Sets the filter mode. <i>Mode</i> is one of none, url, email, html, tex or nroff. The alternative shortcut options are '-e' for email, '-H' for Html/Sgml, '-t' for Tex or '-n' for Nroff.</dd> 
+<dt><b>--encoding=</b><i>&lt;string&gt;</i></dt> 
+<dd>encoding the document is expected to be in. The default depends on the current locale.</dd> 
+<dt><b>--add-email-quote=</b><i>&lt;list&gt;</i>, <b>--rem-email-quote=</b><i>&lt;list&gt;</i></dt> 
+<dd>Add or remove a list of email quote characters.</dd> 
+<dt><b>--email-margin=</b><i>&lt;integer&gt;</i></dt> 
+<dd>Number of chars that can appear before the quote char.</dd> 
+<dt><b>--add-html-check=</b><i>&lt;list&gt;</i>, <b>--rem-html-check=</b><i>&lt;list&gt;</i></dt> 
+<dd>Add or remove a list of HTML attributes to always check. For example, look inside alt= attributes.</dd> 
+<dt><b>--add-html-skip=</b><i>&lt;list&gt;</i>, <b>--rem-html-skip=</b><i>&lt;list&gt;</i></dt> 
+<dd>Add or remove a list of HTML tags to always skip while spell checking.</dd> 
+<dt><b>--add-sgml-check=</b><i>&lt;list&gt;</i>, <b>--rem-sgml-check=</b><i>&lt;list&gt;</i></dt> 
+<dd>Add or remove a list of SGML attributes to always check for spelling.</dd> 
+<dt><b>--add-sgml-skip=</b><i>&lt;list&gt;</i>, <b>--rem-sgml-skip=</b><i>&lt;list&gt;</i></dt> 
+<dd>Add or remove a list of SGML tags to always skip while spell checking.</dd> 
+<dt><b>--sgml-extension=</b><i>&lt;list&gt;</i></dt> 
+<dd>SGML file extensions.</dd> 
+<dt><b>--tex-check-comments</b>, <b>--dont-tex-check-comments</b></dt> 
+<dd>Check TeX comments.</dd> 
+<dt><b>--add-tex-command=</b><i>&lt;list&gt;</i>, <b>--rem-tex-command=</b><i>&lt;list&gt;</i></dt> 
+<dd>Add or remove a list of TeX commands.</dd> 
+<dt><b>--add-texinfo-ignore=</b><i>&lt;list&gt;</i>, <b>--rem-texinfo-ignore=</b><i>&lt;list&gt;</i></dt> 
+<dd>Add or remove a list of Texinfo commands.</dd> 
+<dt><b>--add-texinfo-ignore-env=</b><i>&lt;list&gt;</i>, <b>--rem-texinfo-ignore-env=</b><i>&lt;list&gt;</i></dt> 
+<dd>Add or remove a list of Texinfo environments to ignore.</dd> 
+<dt><b>--context-visible-first, </b><b>--dont-context-visible-first</b></dt> 
+<dd>Switch the context which should be visible to Aspell.</dd> 
+<dt><b>--add-context-delimiters=</b><i>&lt;list&gt;</i>, <b>--rem-context-delimiters=</b><i>&lt;list&gt;</i></dt> 
+<dd>Add or remove pairs of delimiters.</dd>
+</dl> <h2>RUN-TOGETHER WORD OPTIONS</h2>
+<p>These may be used to control the behavior of run-together words.</p>
+<dl> 
+<dt><b>--run-together</b>, <b>--dont-run-together</b>, <b>-C</b>, <b>-B</b></dt> 
+<dd>Consider run-together words valid.</dd> 
+<dt><b>--run-together-limit=</b><i>&lt;integer&gt;</i></dt> 
+<dd>Maximum number of words that can be strung together.</dd> 
+<dt><b>--run-together-min=</b><i>&lt;integer&gt;</i></dt> 
+<dd>Minimal length of interior words.</dd>
+</dl> <h2>MISC OPTIONS</h2>
+<p>Miscellaneous options that don't fall under any other category.</p>
+<dl> 
+<dt><b>--conf=</b><i>&lt;file name&gt;</i></dt> 
+<dd>Main configuration file. This file overrides Aspell's global defaults.</dd> 
+<dt><b>--conf-dir=</b><i>&lt;directory&gt;</i></dt> 
+<dd>Location of main configuration file.</dd> 
+<dt><b>--data-dir=</b><i>&lt;directory&gt;</i></dt> 
+<dd>Location of language data files.</dd> 
+<dt><b>--keyboard=</b><i>&lt;keyboard&gt;</i></dt> 
+<dd>Use this keyboard layout for suggesting possible words. These spelling errors happen if a user accidentally presses a key next to the intended correct key.</dd> 
+<dt><b>--local-data-dir=</b><i>&lt;directory&gt;</i></dt> 
+<dd>Alternative location of language data files. This directory is searched before data-dir.</dd> 
+<dt><b>--home-dir=</b><i>&lt;directory&gt;</i></dt> 
+<dd>Directory Location for personal wordlist files.</dd> 
+<dt><b>--per-conf=</b><i>&lt;file name&gt;</i></dt> 
+<dd>Personal configuration file. This file overrides options found in the global config file.</dd>
+</dl> <h2>ASPELL UTILITY OPTIONS</h2>
+<p>These options are part of the <i>aspell</i> Utility and work independently of the library.</p>
+<dl> 
+<dt><b>--backup</b>, <b>--dont-backup</b>, <b>-b</b>, <b>-x</b></dt> 
+<dd>The aspell utility creates a backup file by making a copy and appending <i>.bak</i> to file name. This only applies when the command is <i>check &lt;file&gt;</i> and the backup file is only created if any spelling modifications take place.</dd> 
+<dt><b>--byte-offsets</b>, <b>--dont-byte-offsets</b></dt> 
+<dd>Use byte offsets instead of character offsets.</dd> 
+<dt><b>--guess</b>, <b>--dont-guess</b>, <b>-m</b>, <b>-P</b></dt> 
+<dd>Create missing root/affix combinations not in the dictionary in <b>pipe</b> mode.</dd> 
+<dt><b>--keymapping=aspell</b>, <b>--keymapping=ispell</b></dt> 
+<dd>The keymapping to use, either <i>aspell</i> for the default mapping or <i>ispell</i> to use the same mapping that the Ispell utility uses.</dd> 
+<dt><b>--reverse</b>, <b>--dont-reverse</b></dt> 
+<dd>Reverse the order of the suggestions list in pipe mode.</dd> 
+<dt><b>--suggest</b>, <b>--dont-suggest</b></dt> 
+<dd>Suggest possible replacements in pipe mode. If false, Aspell will simply report the misspelling and make no attempt at suggestions or possible corrections.</dd> 
+<dt><b>--time</b>, <b>--dont-time</b></dt> 
+<dd>Time the load time and suggest a time in pipe mode.</dd>
+</dl>
+<p>In addition Aspell will try to make sense out of Ispell's command line options so that it can function as a drop in replacement for Ispell. If Aspell is run without any command line options it will display a brief help screen and quit.</p> <h2>CONFIGURATION</h2>
+<p>Aspell can accept options via global or personal configuration files so that you do not need to specify them each time at the command line. The default global configuration file is <i>/etc/aspell.conf</i> or another file specified by option <i>--conf</i> and is checked first. The default per user configuration file <i>~/.aspell.conf</i> located in the <b>$HOME</b> directory (or another file specified by option <i>--per-conf</i>) is checked next and overrides options set in the global config file. Options specified at either the command line or via an environmental variable override those specified by either configuration file.</p>
+<p>Each line of the configuration file has the format:</p>
+
+<p><b>option</b> [<i>value</i>]</p>
+<p>where <b>option</b> is any one of the standard library options above without the leading dashes. For example the following line will set the default language to Swiss German:</p>
+
+<p><b>lang de_CH</b></p>
+<p>There may be any number of spaces between the option and the value, however it can only be spaces, i.e. there is no '=' between the option name and the value. Comments may also be included by preceding them with a '#' as anything from a '#' to a newline is ignored. Blank lines are also allowed. The <i>/etc/aspell.conf</i> file is a good example of how to set these options and the Aspell Manual has more detailed info.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-aspell-import/">aspell-import</a></b>(1), <b><a href="/docs/linux/man/1-prezip-bin/">prezip-bin</a></b>(1), <b><a href="/docs/linux/man/1-run-with-aspell/">run-with-aspell</a></b>(1), <b><a href="/docs/linux/man/1-word-list-compress/">word-list-compress</a></b>(1)</p>
+<p>Aspell is fully documented in its Texinfo manual. See the `<b>aspell</b>' entry in <b>info</b> for more complete documentation.</p> <h2>SUPPORT</h2>
+<p>Support for Aspell can be found on the Aspell mailing lists. Instructions for joining the various mailing lists (and an archive of them) can be found off the Aspell home page at &lt;http://aspell.net&gt;. Bug reports should be submitted via GitHub Issues rather than being posted to the mailing lists.</p> <h2>AUTHOR</h2>
+<p>This manual page was written by Brian Nelson &lt;pyro@debian.org&gt; based on the Aspell User's Manual, Copyright © 2002 Kevin Atkinson. Updated Nov 2006 by Jose Da Silva &lt;digital@joescat.com&gt;, and Dec 2006 by Kevin Atkinson &lt;kevina@gnu.org&gt;.</p>

@@ -5,171 +5,49 @@ name: "ctwill"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-ctwill/"
-description: "ctwill, ctwill-refsort, ctwill-twinx - translate CWEB to TeX with mini-indexes"
+description: "ctwill, ctwill-proofsort, ctwill-refsort, ctwill-twinx – translate CWEB to TeX with mini-indexes"
 ---
 
-ctwill, ctwill-refsort, ctwill-twinx - translate CWEB to TeX with mini-indexes 
-
-<h2>SYNOPSIS</h2>
-
- 
-
- ctwill [options] webfile[.w] [{changefile[.ch]|-} [outfile[.tex]]] 
-
- ctwill-refsort &lt; indexfile.ref &gt; indexfile.sref 
-
- ctwill-twinx outfile.tex [outfile.tex ...] &gt; index.tex
-
-<h2>DESCRIPTION</h2>
-
- 
-
- The ctwill program converts a CWEB source document into a TeX file that may be formatted and printed in the usual way. It takes appropriate care of typographic details like page layout and the use of indentation, italics, boldface, etc., and it supplies extensive cross-index information that it gathers automatically. 
-
- CWEB allows you to prepare a single document containing all the information that is needed both to produce a compilable C/C++&nbsp;program and to produce a well-formatted document describing the program in as much detail as the writer may desire. The user of CWEB ought to be familiar with TeX as well as C/C++.
-
-<h2>USAGE</h2>
-
- 
-
- The command line should have one, two, or three names on it. The first is taken as the CWEB input file (and .w is added if there is no extension). If there is a second name, it is a change file (and .ch is added if there is no extension). The change file overrides parts of the CWEB file, as described in the documentation. If there is a third name, it overrides the default name of the output file, which is ordinarily the same as the name of the input file (but on the current directory) with the extension .tex. If you just want to change the output file name, but don't have a change file to apply, you can use `-' as the second argument. 
-
- ctwill is exactly like cweave except that it produces much better documentation, for which you must work much harder. You should run ctwill twice, once to prime the pump and once to get decent answers. Moreover, you must run the output twice through TeX. 
-
- After tex foo you will have output that looks like final pages except that the entries of mini-indexes won't be alphabetized. The first run produces a weird file called foo.ref. Say ctwill-refsort &lt; foo.ref &gt; foo.sref and then another tex foo will produce alphabetized output. 
-
- The ctwill-twinx program compiles a master index for a set of related programs that have been processed by ctwill (not by cweave, mind you!). The individual programs should define their names with a line of the form \def\title{NAME}. For your convenience, ctwill-twinx grabs the first "word" in \title and turns it into uppercase form. You should adapt file twinx-startup.tex for the first page of the master index. 
-
- The mini-indexes list identifiers that are used but not defined on each two-page spread. At the end of each section, ctwill gives TeX a list of identifiers used in that section and information about where they are defined. 
-
- The current meaning of every identifier is initially \uninitialized. Then ctwill reads the .aux file for your job, if any. 
-
- Before reading the .aux file, ctwill actually looks for a file called system.bux, which will be read if present. And after foo.aux, a third possibility is foo.bux. The general convention is to put definitions of system procedures such as printf into system.bux, and to put definitions found in specifically foo-ish header files into foo.bux. Like the .aux files, .bux files should contain only @$ specifications. 
-
- The meaning specified by @$...@&gt; generally has four components: an identifier (followed by space), a program name (enclosed in braces), a section number (followed by space), and a TeX part. 
-
- A special proofmode is provided so that you can check ctwill's conclusions about cross-references. Run ctwill with the flag +P, and TeX will produce a specially formatted document (without mini-indexes) in which you can check that your specifications are correct. 
-
- More details how to use ctwill can be found in the first sections of its source code, respectively the change file cweav-twill.ch applicable to the cweave.w source. A complete example with all bells and whistles is described in Mini-Indexes for Literate Programs, pages 225-245 of Knuth's Digital Typography.
-
-<h2>DIFFERENCES TO ORIGINAL CTWILL</h2>
-
- 
-
- The present incarnation of ctwill and its utilities tries hard to be a drop-in replacement for the original package. There are, however, a few differences worth noting:
-<dl>
-<dt>&bull;
-</dt><dd> This version is based on the most recent version of CWEB (4.4).
-</dd><dt>&bull;
-</dt><dd> In TeX Live the utility programs are prefixed with ctwill- and the macro files with ct for technical reasons.
-</dd><dt>&bull;
-</dt><dd> Options --help, --quiet, --verbose, --version, and flags -c, -i, -o, and +lX are new in CWEBbin and TeX Live.
-</dd><dt>&bull;
-</dt><dd> Option +lX is accompanied by example wrapper files for ctwimac.tex and ctproofmac.tex with translated captions for German (+ld).
-</dd><dt>&bull;
-</dt><dd> Option +lX is also accompanied by an extended pdfctwimac.tex for production of PDF output with active hyperlinks (+lpdf).
-</dd><dt>&bull;
-</dt><dd> ctwill in TeX Live operates silently by default; use the --verbose option to get the original behavior.
-</dd><dt>&bull;
-</dt><dd> File lookup with the environment variable CWEBINPUTS is extended to permit several, colon-separated, paths; see ENVIRONMENT below.
-</dd><dt>&bull;
-</dt><dd> If properly configured, the main program ctwill is localized with the "GNU gettext utilities".</dd></dl>
-
-<h2>OPTIONS</h2>
-
- 
-
- Options on the command line may be either turned off with `-' (if they are on by default) or turned on with `+' (if they are off by default). In fact, the options are processed from left to right, so a sequence like --verbose -h will only show the banner line (+b) and the progress report (+p), but leave out the happy message (-h).
-<dl>
-<dt>&bull;
-</dt><dd> +b: print banner line on terminal
-</dd><dt>&bull;
-</dt><dd> +h: print success message on completion
-</dd><dt>&bull;
-</dt><dd> +p: print progress report messages
-</dd><dt>&bull;
-</dt><dd> +q/-q: shortcut for -bhp; also --quiet (default)
-</dd><dt>&bull;
-</dt><dd> +v/-v: shortcut for +bhp; also --verbose
-</dd><dt>&bull;
-</dt><dd> -c: ignore temporary output irrespective of changes
-</dd><dt>&bull;
-</dt><dd> -e: do not enclose C/C++&nbsp;material in \PB{...}
-</dd><dt>&bull;
-</dt><dd> -f: do not force a newline after every C/C++&nbsp;statement in output
-</dd><dt>&bull;
-</dt><dd> -i: suppress indentation of parameter declarations
-</dd><dt>&bull;
-</dt><dd> -o: suppress separation of declarations and statements
-</dd><dt>&bull;
-</dt><dd> -x: omit indices, section names, table of contents
-</dd><dt>&bull;
-</dt><dd> +P: \input ctproofmac.tex instead of ctwimac.tex
-</dd><dt>&bull;
-</dt><dd> +lX/-lX: use macros for language X as of X{ctwimac|ctproofmac}.tex
-</dd><dt>&bull;
-</dt><dd> +s: print usage statistics
-</dd><dt>&bull;
-</dt><dd> +t: treat typename in a template like typedef
-</dd><dt>&bull;
-</dt><dd> --help: display help message and exit
-</dd><dt>&bull;
-</dt><dd> --version: output version information and exit</dd></dl>
-
-<h2>ENVIRONMENT</h2>
-
- 
-
- The environment variable CWEBINPUTS is used to search for the input files, or the system default if CWEBINPUTS is not set. See <a HREF="/docs/linux/man/1-tex/">tex</a>(1) for the details of the searching. To avoid conflicts with other programs that also use the CWEBINPUTS environment, you can be more specific and use CWEBINPUTS_cweb for special requirements in CWEB. 
-
- If prepared for NLS support, ctwill like ctangle and cweave uses the environment variable TEXMFLOCALEDIR to configure the parent directory where the "GNU gettext utilities" search for translation catalogs. 
-
- These variables are preconfigured in TeX Live's texmf.cnf.
-
-<h2>FILES</h2>
-
- 
-
- The location of the files mentioned below varies from system to system. Use the kpsewhich utility to find their locations.
-<dl>
-<dt>&bull;
-</dt><dd> ctwimac.tex: The default TeX macros \input in the first line of the output file.
-</dd><dt>&bull;
-</dt><dd> ctproofmac.tex: If ctwill is invoked with the +P option, it will change the first line of the output file to \input ctproofmac.tex.</dd></dl>
- 
-
- In both cases you can request some prefix X with the +lX option, e.g., +ld will \input dctwimac.tex and +Pld will \input dctproofmac.tex. A special application is the use of option +lpdf that will \input pdfctwimac.tex for production of PDF output with active hyperlinks.
-<dl>
-<dt>&bull;
-</dt><dd> webfile.bux: Reference definitions to resolve from other modules.
-</dd><dt>&bull;
-</dt><dd> system.bux: Reference definitions to resolve from C/C++&nbsp;standard library header files like &lt;stdio.h&gt;.</dd></dl>
- 
-
- Other auxiliary files with references are created automatically by ctwill and the actual index files are created by TeX.
-<dl>
-<dt>&bull;
-</dt><dd> cwebman.tex: The CWEB user manual, available in PDF from CTAN (<a rel="nofollow" HREF="https://ctan.org/pkg/cweb">https://ctan.org/pkg/cweb</a>).</dd></dl>
-
-<h2>SEE ALSO</h2>
-
-<dl>
-<dt>&bull;
-</dt><dd> The CWEB System of Structured Documentation: by Donald E. Knuth and Silvio Levy (hardcopy version of cwebman.tex and the source code listings of common.w, ctangle.w, and cweave.w).
-</dd><dt>&bull;
-</dt><dd> Digital Typography: by D. E. Knuth.
-</dd><dt>&bull;
-</dt><dd> Literate Programming: by D. E. Knuth.
-</dd><dt>&bull;
-</dt><dd> Weaving a Program: by Wayne Sewell.</dd></dl>
- 
-
- <a HREF="/docs/linux/man/1-cweb/">cweb</a>(1), <a HREF="/docs/linux/man/1-tex/">tex</a>(1), <a HREF="/docs/linux/man/1-cc/">cc</a>(1)
-
-<h2>AUTHORS</h2>
-
- 
-
- Don Knuth wrote ctwill based on cweave by Silvio Levy and Knuth. 
-
- Contemporary development on <a rel="nofollow" HREF="https://github.com/ascherer/cwebbin.">https://github.com/ascherer/cwebbin.</a>
+<p>ctwill, ctwill-proofsort, ctwill-refsort, ctwill-twinx – translate CWEB to TeX with mini-indexes</p> <h2>SYNOPSIS</h2>
+<p>ctwill [options] webfile[.w] [{changefile[.ch]|-} [outfile[.tex]]]</p><p>( ctwill-proofsort &lt; texfile.tex ) 1&lt;&gt; texfile.tex</p><p>ctwill-refsort &lt; indexfile.ref &gt; indexfile.sref</p><p>ctwill-twinx outfile.tex [outfile.tex ...] &gt; index.tex</p><h2>DESCRIPTION</h2>
+<p>The <b>ctwill</b> program converts a CWEB source document into a TeX file that may be formatted and printed in the usual way. It takes appropriate care of typographic details like page layout and the use of indentation, <i>italics</i>, <b>boldface</b>, etc., and it supplies extensive cross-index information that it gathers automatically.</p>
+<p>CWEB allows you to prepare a single document containing all the information that is needed both to produce a compilable C/C++ program and to produce a well-formatted document describing the program in as much detail as the writer may desire. The user of CWEB ought to be familiar with TeX as well as C/C++.</p> <h2>USAGE</h2>
+<p>The command line should have one, two, or three names on it. The first is taken as the CWEB input file (and <b>.w</b> is added if there is no extension). If there is a second name, it is a change file (and <b>.ch</b> is added if there is no extension). The change file overrides parts of the CWEB file, as described in the documentation. If there is a third name, it overrides the default name of the output file, which is ordinarily the same as the name of the input file (but on the current directory) with the extension <b>.tex</b>. If you just want to change the output file name, but don’t have a change file to apply, you can use `<b>-</b>' as the second argument.</p>
+<p><b>ctwill</b> is exactly like <b>cweave</b> except that it produces much better documentation, for which you must work much harder. You should run <b>ctwill</b> twice, once to prime the pump and once to get decent answers. Moreover, you must run the output twice through TeX.</p>
+<p>After <b>tex foo</b> you will have output that looks like final pages except that the entries of mini-indexes won’t be alphabetized. The first run produces a weird file called <b>foo.ref</b>. Say <b>ctwill-refsort &lt; foo.ref &gt; foo.sref</b> and then another <b>tex</b> <b>foo</b> will produce alphabetized output.</p>
+<p>The <b>ctwill-twinx</b> program compiles a master index for a set of related programs that have been processed by <b>ctwill</b> (<i>not</i> by <b>cweave</b>, mind you!). The individual programs should define their names with a line of the form <b>\def\title{NAME}</b>. For your convenience, <b>ctwill-twinx</b> grabs the first “word” in <b>\title</b> and turns it into uppercase form. You should adapt file <b>twinx-startup.tex</b> for the first page of the master index.</p>
+<p>The mini-indexes list identifiers that are used but not defined on each two-page spread. At the end of each section, <b>ctwill</b> gives TeX a list of identifiers used in that section and information about where they are defined.</p>
+<p>The current meaning of every identifier is initially <b>\uninitialized</b>. Then <b>ctwill</b> reads the <b>.aux</b> file for your job, if any.</p>
+<p>Before reading the <b>.aux</b> file, <b>ctwill</b> actually looks for a file called <b>system.bux</b>, which will be read if present. And after <b>foo.aux</b>, a third possibility is <b>foo.bux</b>. The general convention is to put definitions of system procedures such as <i>printf</i> into <b>system.bux</b>, and to put definitions found in specifically foo-ish header files into <b>foo.bux</b>. Like the <b>.aux</b> files, <b>.bux</b> files should contain only <b>@$</b> specifications.</p>
+<p>The meaning specified by <b>@$...@&gt;</b> generally has four components: an identifier (followed by space), a program name (enclosed in braces), a section number (followed by space), and a TeX part.</p>
+<p>A special <i>proofmode</i> is provided so that you can check <b>ctwill</b>’s conclusions about cross-references. Run <b>ctwill</b> with the flag <b>+P</b>, and TeX will produce a specially formatted document with mini-indexes for each section, so that you can check that your specifications are correct.</p>
+<p>This <i>proofmode</i> format is used in conjunction with <b>pdfctproofmac.tex</b> that creates active hyperlinks in PDF and HINT output. You can use <b>ctwill-proofsort</b> to get the index entries in alphabetical order; just invoke</p>
+<p>( <b>ctwill-proofsort</b> &lt; <i>texfile</i>.tex ) 1&lt;&gt; <i>texfile</i>.tex</p>
+<p>after invoking <b>ctwill</b> (twice), but before invoking TeX (once).</p>
+<p>More details how to use <b>ctwill</b> can be found in the first sections of its source code, respectively the change file <b>cweav-twill.ch</b> applicable to the <b>cweave.w</b> source. A complete example with all bells and whistles is described in <b>Mini-Indexes for Literate Programs</b>, pages 225–245 of Knuth’s <b>Digital Typography</b> (<i>CSLI</i>, 1999).</p> <h2>DIFFERENCES TO ORIGINAL CTWILL</h2>
+<p>The present incarnation of <b>ctwill</b> and its utilities tries hard to be a drop-in replacement for the original package. There are, however, a few differences worth noting:</p>
+<ul> <li>This version is based on the most recent version of CWEB (4.12.2).</li> <li>In TeX Live the utility programs are prefixed with <b>ctwill-</b> and the macro files with <b>ct</b> for technical reasons.</li> <li>Options <b>--help</b>, <b>--quiet</b>, <b>--verbose</b>, <b>--version</b>, and flags <b>+c</b>, <b>-i</b>, <b>-o</b>, and <b>+lX</b> are new in CWEBbin and TeX Live.</li> <li>Option <b>+lX</b> is accompanied by example wrapper files for <b>ctwimac.tex</b> and <b>ctproofmac.tex</b> with translated captions for German (<b>+ld</b>).</li> <li>Option <b>+lX</b> is also accompanied by an extended <b>pdfctwimac.tex</b> for production of PDF and HINT output with active hyperlinks (<b>+lpdf</b>).</li> <li>File lookup with the environment variable CWEBINPUTS is extended to permit several, colon-separated, paths; see ENVIRONMENT below.</li> <li>If properly configured, the main program <b>ctwill</b> is localized with the “GNU gettext utilities”.</li>
+</ul> <h2>OPTIONS</h2>
+<p>Options on the command line may be either turned off with `<b>-</b>' (if they are on by default) or turned on with `<b>+</b>' (if they are off by default). In fact, the options are processed from left to right, so a sequence like <b>--verbose -h</b> will only show the <b>banner line</b> (<b>+b</b>) and the <b>progress report</b> (<b>+p</b>), but leave out the <b>happy message</b> (<b>-h</b>).</p>
+<ul> <li><b>+b</b>: print banner line on terminal</li> <li><b>+h</b>: print success message on completion</li> <li><b>+p</b>: print progress report messages</li> <li><b>+q</b>/<b>-q</b>: shortcut for <b>-bhp</b>; also <b>--quiet</b></li> <li><b>+v</b>/<b>-v</b>: shortcut for <b>+bhp</b>; also <b>--verbose</b> (default)</li> <li><b>+c</b>: check temporary output for changes</li> <li><b>-e</b>: do not enclose C/C++ material in <b>\PB{...}</b></li> <li><b>-f</b>: do not force a newline after every C/C++ statement in output</li> <li><b>-F</b>: do not force a compound statement to start on a new line</li> <li><b>-i</b>: suppress indentation of parameter declarations</li> <li><b>-o</b>: suppress separation of declarations and statements</li> <li><b>-x</b>: omit indices, section names, table of contents</li> <li><b>+P</b>: <b>\input ctproofmac.tex</b> instead of <b>ctwimac.tex</b></li> <li><b>+lX</b>/<b>-lX</b>: use macros for language <i>X</i> as of <i>X</i>{<b>ctwimac</b>|<b>ctproofmac</b>}<b>.tex</b></li> <li><b>+s</b>: print usage statistics</li> <li><b>+t</b>: treat <b>typename</b> in a template like <b>typedef</b></li> <li><b>--help</b>: display help message and exit</li> <li><b>--version</b>: output version information and exit</li>
+</ul> <h2>ENVIRONMENT</h2>
+<p>The environment variable CWEBINPUTS is used to search for the input files, or the system default if CWEBINPUTS is not set. See <a href="/docs/linux/man/1-tex/">tex</a>(1) for the details of the searching. To avoid conflicts with other programs that also use the CWEBINPUTS environment, you can be more specific and use CWEBINPUTS_cweb for special requirements in CWEB.</p>
+<p>If prepared for NLS support, <b>ctwill</b> like <b>ctangle</b> and <b>cweave</b> uses the environment variable TEXMFLOCALEDIR to configure the parent directory where the “GNU gettext utilities” search for translation catalogs.</p>
+<p>These variables are preconfigured in TeX Live’s <b>texmf.cnf</b>.</p> <h2>FILES</h2>
+<p>The location of the files mentioned below varies from system to system. Use the <b>kpsewhich</b> utility to find their locations.</p>
+<ul> <li><b>ctwimac.tex</b>: The default TeX macros <b>\input</b> in the first line of the output file.</li> <li><b>ctproofmac.tex</b>: If <b>ctwill</b> is invoked with the <b>+P</b> option, it will change the first line of the output file to <b>\input ctproofmac.tex</b>.</li>
+</ul>
+<p>In both cases you can request some prefix <i>X</i> with the <b>+lX</b> option, e.g., <b>+ld</b> will <b>\input</b> <b>dctwimac.tex</b> and <b>+Pld</b> will <b>\input</b> <b>dctproofmac.tex</b>. A special application is the use of option <b>+lpdf</b> that will <b>\input pdfctwimac.tex</b> or <b>\input</b> <b>pdfctproofmac.tex</b> for production of PDF and HINT output with active hyperlinks.</p>
+<ul> <li><i>webfile</i><b>.bux</b>: Reference definitions to resolve from other modules.</li> <li><b>system.bux</b>: Reference definitions to resolve from C/C++ standard library header files like <b>&lt;stdio.h&gt;</b>.</li>
+</ul>
+<p>Other <b>aux</b>iliary files with references are created automatically by <b>ctwill</b> and the actual index files are created by TeX.</p>
+<dl> 
+<dt>•</dt> 
+<dd><b>cwebman.tex</b>: The CWEB user manual, available in PDF from <a href="https://ctan.org/pkg/cweb">CTAN</a>.</dd>
+</dl> <h2>SEE ALSO</h2>
+<ul> <li>The CWEB System of Structured Documentation: by Donald E. Knuth and Silvio Levy (hardcopy version of <b>cwebman.tex</b> and the source code listings of <b>common.w</b>, <b>ctangle.w</b>, and <b>cweave.w</b>).</li> <li>CTWILL program source, section 287:</li>
+</ul> <p>https://mirror.ctan.org/info/knuth-pdf/cweb/ctwill.pdf</p> <ul> <li>Digital Typography: by D. E. Knuth (<i>CSLI</i>, 1999).</li> <li>Literate Programming: by D. E. Knuth (<i>CSLI</i>, 1992).</li> <li>Weaving a Program: by Wayne Sewell.</li>
+</ul>
+<p>cweb(1), <a href="/docs/linux/man/1-tex/">tex</a>(1), <a href="/docs/linux/man/1-cc/">cc</a>(1)</p> <h2>AUTHORS</h2>
+<p>Don Knuth wrote <b>ctwill</b> based on <b>cweave</b> by Silvio Levy and Knuth.</p>
+<p>Contemporary development on https://github.com/ascherer/cwebbin.</p>

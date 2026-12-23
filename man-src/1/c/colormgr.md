@@ -8,103 +8,68 @@ url: "/docs/linux/man/1-colormgr/"
 description: "colormgr – Color Manager Testing Tool"
 ---
 
-<p> colormgr &#8211; Color Manager Testing Tool </p>
-<h2>SYNOPSIS</h2>
-<dl>
-<dt> <code>colormgr</code> [<code>--verbose</code>] [<code>--version</code>]</dt></dl>
-<h2>DESCRIPTION</h2>
-<dd>This manual page documents briefly the <code>colormgr</code> command. </dd>
-<p> <code>colormgr</code> allows an administrator to view and change color profile to device mappings.</p>
-<h2>OPTIONS</h2>
-<p> This program follows the usual GNU command line syntax, with long options starting with two dashes (&#8216;-&#8216;). A summary of options is included below. </p>
-<p> <code>--help</code></p>
-<dl>
-<dd> Show summary of options.</dd></dl>
-<h2>COMMANDS</h2>
-<p> This program takes commands with a variable number of arguments. </p>
-<p> <code>create-device</code> <i>device_id</i> <i>scope</i></p>
-<dl>
-<dd> Create a device</dd></dl>
-<p> <code>create-profile</code> <i>profile_id</i> <i>scope</i></p>
-<dl>
-<dd> Create a profile</dd></dl>
-<p> <code>delete-device</code> <i>device</i></p>
-<dl>
-<dd> Deletes a device</dd></dl>
-<p> <code>delete-profile</code> <i>profile</i></p>
-<dl>
-<dd> Deletes a profile</dd></dl>
-<p> <code>device-add-profile</code> <i>device</i> <i>profile</i></p>
-<dl>
-<dd> Add a profile to a device that already exists</dd></dl>
-<p> <code>device-get-default-profile</code> <i>device</i></p>
-<dl>
-<dd> Gets the default profile for a device</dd></dl>
-<p> <code>device-get-profile-for-qualifier</code> <i>device</i> <i>qualifier</i></p>
-<dl>
-<dd> Returns all the profiles that match a qualifier</dd></dl>
-<p> <code>device-inhibit</code> <i>device</i> <i>timeout</i></p>
-<dl>
-<dd> Inhibits colour profiles for this device</dd></dl>
-<p> <code>device-make-profile-default</code> <i>device</i> <i>profile</i></p>
-<dl>
-<dd> Makes a profile default for a device</dd></dl>
-<p> <code>device-set-enabled</code></p>
-<dl>
-<dd> Enables or disables the device</dd></dl>
-<p> <code>device-set-kind</code> <i>device</i> <i>kind</i></p>
-<dl>
-<dd> Sets the device kind</dd></dl>
-<p> <code>device-set-model</code> <i>device</i> <i>model</i></p>
-<dl>
-<dd> Sets the device model</dd></dl>
-<p> <code>device-set-serial</code> <i>device</i> <i>serial</i></p>
-<dl>
-<dd> Sets the device serial</dd></dl>
-<p> <code>device-set-vendor</code> <i>device</i> <i>vendor</i></p>
-<dl>
-<dd> Sets the device vendor</dd></dl>
-<p> <code>find-device</code> <i>device_id</i></p>
-<dl>
-<dd> Find a device from the device ID</dd></dl>
-<p> <code>find-device-by-property</code> <i>key</i> <i>value</i></p>
-<dl>
-<dd> Find a device with a given property value</dd></dl>
-<p> <code>find-profile</code> <i>profile_id</i></p>
-<dl>
-<dd> Find a profile from the profile ID</dd></dl>
-<p> <code>find-profile-by-filename</code> <i>filename</i></p>
-<dl>
-<dd> Find a profile by filename</dd></dl>
-<p> <code>get-devices</code></p>
-<dl>
-<dd> Gets all the color managed devices</dd></dl>
-<p> <code>get-devices-by-kind</code> <i>kind</i></p>
-<dl>
-<dd> Gets all the color managed devices of a specific kind</dd></dl>
-<p> <code>get-profiles</code></p>
-<dl>
-<dd> Gets all the available color profiles</dd></dl>
-<p> <code>get-sensor-reading</code> <i>display_type</i></p>
-<dl>
-<dd> Gets a reading from a sensor</dd></dl>
-<p> <code>get-sensors</code></p>
-<dl>
-<dd> Gets all the available colour sensors</dd></dl>
-<p> <code>get-standard-space</code> <i>standard_space</i></p>
-<dl>
-<dd> Get a standard colourspace</dd></dl>
-<p> <code>import-profile</code> <i>filename</i></p>
-<dl>
-<dd> Copies an .icc file into the correct per-user directory and shows information about the imported profile.</dd></dl>
-<p> <code>profile-set-property</code> <i>profile</i> <i>name</i> <i>value</i></p>
-<dl>
-<dd> Sets extra properties on the profile</dd></dl>
-<p> <code>sensor-lock</code></p>
-<dl>
-<dd> Locks the colour sensor</dd></dl>
-<p> <code>sensor-set-options</code> <i>name</i> <i>value</i></p>
-<dl>
-<dd> Sets one or more sensor options</dd></dl>
-<h2>AUTHOR</h2>
-<p> This manual page was written by Richard Hughes &lt;richard [at] hughsie.com&gt;. </p>
+<p>colormgr – Color Manager Testing Tool</p> <h2>SYNOPSIS</h2>
+<pre><code>colormgr [--verbose] [--version]</code></pre><h2>DESCRIPTION</h2>
+<p>This manual page documents briefly the <b>colormgr</b> command.</p>
+<p><b>colormgr</b> allows an administrator to view and change color profile to device mappings.</p> <h2>OPTIONS</h2>
+<p>This program follows the usual GNU command line syntax, with long options starting with two dashes (‘-’). A summary of options is included below.</p>
+<p><b>--help</b></p>
+<p>Show summary of options.</p> <h2>COMMANDS</h2>
+<p>This program takes commands with a variable number of arguments.</p>
+<p><b>create-device</b> <i>device_id</i> <i>scope</i></p>
+<p>Create a device</p>
+<p><b>create-profile</b> <i>profile_id</i> <i>scope</i></p>
+<p>Create a profile</p>
+<p><b>delete-device</b> <i>device</i></p>
+<p>Deletes a device</p>
+<p><b>delete-profile</b> <i>profile</i></p>
+<p>Deletes a profile</p>
+<p><b>device-add-profile</b> <i>device</i> <i>profile</i></p>
+<p>Add a profile to a device that already exists</p>
+<p><b>device-get-default-profile</b> <i>device</i></p>
+<p>Gets the default profile for a device</p>
+<p><b>device-get-profile-for-qualifier</b> <i>device</i> <i>qualifier</i></p>
+<p>Returns all the profiles that match a qualifier</p>
+<p><b>device-inhibit</b> <i>device</i> <i>timeout</i></p>
+<p>Inhibits colour profiles for this device</p>
+<p><b>device-make-profile-default</b> <i>device</i> <i>profile</i></p>
+<p>Makes a profile default for a device</p>
+<p><b>device-set-enabled</b></p>
+<p>Enables or disables the device</p>
+<p><b>device-set-kind</b> <i>device</i> <i>kind</i></p>
+<p>Sets the device kind</p>
+<p><b>device-set-model</b> <i>device</i> <i>model</i></p>
+<p>Sets the device model</p>
+<p><b>device-set-serial</b> <i>device</i> <i>serial</i></p>
+<p>Sets the device serial</p>
+<p><b>device-set-vendor</b> <i>device</i> <i>vendor</i></p>
+<p>Sets the device vendor</p>
+<p><b>find-device</b> <i>device_id</i></p>
+<p>Find a device from the device ID</p>
+<p><b>find-device-by-property</b> <i>key</i> <i>value</i></p>
+<p>Find a device with a given property value</p>
+<p><b>find-profile</b> <i>profile_id</i></p>
+<p>Find a profile from the profile ID</p>
+<p><b>find-profile-by-filename</b> <i>filename</i></p>
+<p>Find a profile by filename</p>
+<p><b>get-devices</b></p>
+<p>Gets all the color managed devices</p>
+<p><b>get-devices-by-kind</b> <i>kind</i></p>
+<p>Gets all the color managed devices of a specific kind</p>
+<p><b>get-profiles</b></p>
+<p>Gets all the available color profiles</p>
+<p><b>get-sensor-reading</b> <i>display_type</i></p>
+<p>Gets a reading from a sensor</p>
+<p><b>get-sensors</b></p>
+<p>Gets all the available colour sensors</p>
+<p><b>get-standard-space</b> <i>standard_space</i></p>
+<p>Get a standard colourspace</p>
+<p><b>import-profile</b> <i>filename</i></p>
+<p>Copies an .icc file into the correct per-user directory and shows information about the imported profile.</p>
+<p><b>profile-set-property</b> <i>profile</i> <i>name</i> <i>value</i></p>
+<p>Sets extra properties on the profile</p>
+<p><b>sensor-lock</b></p>
+<p>Locks the colour sensor</p>
+<p><b>sensor-set-options</b> <i>name</i> <i>value</i></p>
+<p>Sets one or more sensor options</p> <h2>AUTHOR</h2>
+<p>This manual page was written by Richard Hughes &lt;richard@hughsie.com&gt;.</p>
