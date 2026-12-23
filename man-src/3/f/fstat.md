@@ -1,0 +1,53 @@
+---
+title: "fstat(3)"
+name: "fstat"
+section: "3"
+letter: "f"
+url: "/docs/linux/man/3-fstat/"
+description: "fstat – get file status"
+---
+
+<h2>PROLOG</h2>
+<p>This manual page is part of the POSIX Programmer's Manual. The Linux implementation of this interface may differ (consult the corresponding Linux manual page for details of Linux behavior), or the interface may not be implemented on Linux.</p> <h2>NAME</h2>
+<p>fstat – get file status</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;sys/stat.h&gt;
+int fstat(int fildes, struct stat *buf);</code></pre><h2>DESCRIPTION</h2>
+<p>The <i>fstat</i>() function shall obtain information about an open file associated with the file descriptor <i>fildes</i>, and shall write it to the area pointed to by <i>buf</i>.</p>
+<p>If <i>fildes</i> references a shared memory object, the implementation shall update in the <b>stat</b> structure pointed to by the <i>buf</i> argument the <i>st_uid</i>, <i>st_gid</i>, <i>st_size</i>, and <i>st_mode</i> fields, and only the S_IRUSR, S_IWUSR, S_IRGRP, S_IWGRP, S_IROTH, and S_IWOTH file permission bits need be valid. The implementation may update other fields and flags.</p>
+<p>If <i>fildes</i> references a typed memory object, the implementation shall update in the <b>stat</b> structure pointed to by the <i>buf</i> argument the <i>st_uid</i>, <i>st_gid</i>, <i>st_size</i>, and <i>st_mode</i> fields, and only the S_IRUSR, S_IWUSR, S_IRGRP, S_IWGRP, S_IROTH, and S_IWOTH file permission bits need be valid. The implementation may update other fields and flags.</p>
+<p>The <i>buf</i> argument is a pointer to a <b>stat</b> structure, as defined in <i>&lt;sys/stat.h&gt;</i>, into which information is placed concerning the file.</p>
+<p>For all other file types defined in this volume of POSIX.1‐2017, the structure members <i>st_mode</i>, <i>st_ino</i>, <i>st_dev</i>, <i>st_uid</i>, <i>st_gid</i>, <i>st_atim</i>, <i>st_ctim</i>, and <i>st_mtim</i> shall have meaningful values and the value of the <i>st_nlink</i> member shall be set to the number of links to the file.</p>
+<p>An implementation that provides additional or alternative file access control mechanisms may, under implementation-defined conditions, cause <i>fstat</i>() to fail.</p>
+<p>The <i>fstat</i>() function shall update any time-related fields (as described in the Base Definitions volume of POSIX.1‐2017, <i>Section 4.9</i>, <i>File Times Update</i>), before writing into the <b>stat</b> structure.</p> <h2>RETURN VALUE</h2>
+<p>Upon successful completion, 0 shall be returned. Otherwise, -1 shall be returned and <i>errno</i> set to indicate the error.</p> <h2>ERRORS</h2>
+<p>The <i>fstat</i>() function shall fail if:</p>
+<dl> 
+<dt><b>EBADF</b></dt> 
+<dd>The <i>fildes</i> argument is not a valid file descriptor.</dd> 
+<dt><b>EIO</b></dt> 
+<dd>An I/O error occurred while reading from the file system.</dd> 
+<dt><b>EOVERFLOW</b></dt> 
+<dd>The file size in bytes or the number of blocks allocated to the file or the file serial number cannot be represented correctly in the structure pointed to by <i>buf</i>.</dd>
+</dl>
+<p>The <i>fstat</i>() function may fail if:</p>
+<dl> 
+<dt><b>EOVERFLOW</b></dt> 
+<dd>One of the values is too large to store into the structure pointed to by the <i>buf</i> argument.</dd>
+</dl>
+<p><i>The following sections are informative.</i></p> <h2>EXAMPLES</h2> <h3>Obtaining File Status Information</h3>
+<p>The following example shows how to obtain file status information for a file named <b>/home/cnd/mod1</b>. The structure variable <i>buffer</i> is defined for the <b>stat</b> structure. The <b>/home/cnd/mod1</b> file is opened with read/write privileges and is passed to the open file descriptor <i>fildes</i>.</p>
+ <pre>#include &lt;sys/types.h&gt;
+#include &lt;sys/stat.h&gt;
+#include &lt;fcntl.h&gt;</pre>
+<pre>struct stat buffer;
+int         status;
+...
+fildes = open(&quot;/home/cnd/mod1&quot;, O_RDWR);
+status = fstat(fildes, &amp;buffer);</pre> <h2>APPLICATION USAGE</h2>
+<p>None.</p> <h2>RATIONALE</h2>
+<p>None.</p> <h2>FUTURE DIRECTIONS</h2>
+<p>None.</p> <h2>SEE ALSO</h2>
+<p><i><i>fstatat</i>()</i></p>
+<p>The Base Definitions volume of POSIX.1‐2017, <i>Section 4.9</i>, <i>File Times Update</i>, <i><b>&lt;sys_stat.h&gt;</b></i>, <i><b>&lt;sys_types.h&gt;</b></i></p> <h2>COPYRIGHT</h2>
+<p>Portions of this text are reprinted and reproduced in electronic form from IEEE Std 1003.1-2017, Standard for Information Technology -- Portable Operating System Interface (POSIX), The Open Group Base Specifications Issue 7, 2018 Edition, Copyright (C) 2018 by the Institute of Electrical and Electronics Engineers, Inc and The Open Group. In the event of any discrepancy between this version and the original IEEE and The Open Group Standard, the original IEEE and The Open Group Standard is the referee document. The original Standard can be obtained online at http://www.opengroup.org/unix/online.html .</p>
+<p>Any typographical or formatting errors that appear in this page are most likely to have been introduced during the conversion of the source files to man page format. To report such errors, see https://www.kernel.org/doc/man-pages/reporting_bugs.html .</p>
