@@ -1,0 +1,50 @@
+{"id": 352625, "section": "5", "name": "proc_devices", "url": "/docs/linux/man/5-proc_devices/", "title": "proc_devices(5)", "description": "/proc/devices – major numbers and device groups"}
+{"id": 352626, "section": "5", "name": "proc_diskstats", "url": "/docs/linux/man/5-proc_diskstats/", "title": "proc_diskstats(5)", "description": "/proc/diskstats – disk I/O statistics"}
+{"id": 352627, "section": "5", "name": "proc_dma", "url": "/docs/linux/man/5-proc_dma/", "title": "proc_dma(5)", "description": "/proc/dma – ISA DMA channels"}
+{"id": 352628, "section": "5", "name": "proc_driver", "url": "/docs/linux/man/5-proc_driver/", "title": "proc_driver(5)", "description": "/proc/driver/ – empty dir"}
+{"id": 352629, "section": "5", "name": "proc_execdomains", "url": "/docs/linux/man/5-proc_execdomains/", "title": "proc_execdomains(5)", "description": "/proc/execdomains – ABI personalities (obsolete)"}
+{"id": 352630, "section": "5", "name": "proc_fb", "url": "/docs/linux/man/5-proc_fb/", "title": "proc_fb(5)", "description": "/proc/fb – frame buffer"}
+{"id": 352631, "section": "5", "name": "proc_filesystems", "url": "/docs/linux/man/5-proc_filesystems/", "title": "proc_filesystems(5)", "description": "/proc/filesystems – supported filesystems"}
+{"id": 352632, "section": "5", "name": "proc_fs", "url": "/docs/linux/man/5-proc_fs/", "title": "proc_fs(5)", "description": "/proc/fs/ – mounted filesystems"}
+{"id": 352633, "section": "5", "name": "proc_ide", "url": "/docs/linux/man/5-proc_ide/", "title": "proc_ide(5)", "description": "/proc/ide/ – IDE channels and attached devices"}
+{"id": 352634, "section": "5", "name": "proc_interrupts", "url": "/docs/linux/man/5-proc_interrupts/", "title": "proc_interrupts(5)", "description": "/proc/interrupts – number of interrupts"}
+{"id": 352635, "section": "5", "name": "proc_iomem", "url": "/docs/linux/man/5-proc_iomem/", "title": "proc_iomem(5)", "description": "/proc/iomem – I/O memory map"}
+{"id": 352636, "section": "5", "name": "proc_ioports", "url": "/docs/linux/man/5-proc_ioports/", "title": "proc_ioports(5)", "description": "/proc/ioports – I/O port regions"}
+{"id": 352637, "section": "5", "name": "proc_kallsyms", "url": "/docs/linux/man/5-proc_kallsyms/", "title": "proc_kallsyms(5)", "description": "/proc/kallsyms – kernel exported symbols"}
+{"id": 352638, "section": "5", "name": "proc_kcore", "url": "/docs/linux/man/5-proc_kcore/", "title": "proc_kcore(5)", "description": "/proc/kcore – physical memory"}
+{"id": 352639, "section": "5", "name": "proc_key-users", "url": "/docs/linux/man/5-proc_key-users/", "title": "proc_key-users(5)", "description": "/proc/keys, /proc/key-users – in-kernel key management"}
+{"id": 352640, "section": "5", "name": "proc_keys", "url": "/docs/linux/man/5-proc_keys/", "title": "proc_keys(5)", "description": "/proc/keys, /proc/key-users – in-kernel key management"}
+{"id": 352641, "section": "5", "name": "proc_kmsg", "url": "/docs/linux/man/5-proc_kmsg/", "title": "proc_kmsg(5)", "description": "/proc/kmsg – kernel messages"}
+{"id": 352642, "section": "5", "name": "proc_kpagecgroup", "url": "/docs/linux/man/5-proc_kpagecgroup/", "title": "proc_kpagecgroup(5)", "description": "/proc/kpagecgroup – memory cgroups"}
+{"id": 352643, "section": "5", "name": "proc_kpagecount", "url": "/docs/linux/man/5-proc_kpagecount/", "title": "proc_kpagecount(5)", "description": "/proc/kpagecount – count of mappings of physical pages"}
+{"id": 352644, "section": "5", "name": "proc_kpageflags", "url": "/docs/linux/man/5-proc_kpageflags/", "title": "proc_kpageflags(5)", "description": "/proc/kpageflags – physical pages frame masks"}
+{"id": 352645, "section": "5", "name": "proc_ksyms", "url": "/docs/linux/man/5-proc_ksyms/", "title": "proc_ksyms(5)", "description": "/proc/kallsyms – kernel exported symbols"}
+{"id": 352646, "section": "5", "name": "proc_loadavg", "url": "/docs/linux/man/5-proc_loadavg/", "title": "proc_loadavg(5)", "description": "/proc/loadavg – load average"}
+{"id": 352647, "section": "5", "name": "proc_locks", "url": "/docs/linux/man/5-proc_locks/", "title": "proc_locks(5)", "description": "/proc/locks – current file locks and leases"}
+{"id": 352648, "section": "5", "name": "proc_malloc", "url": "/docs/linux/man/5-proc_malloc/", "title": "proc_malloc(5)", "description": "/proc/malloc – debug malloc (obsolete)"}
+{"id": 352649, "section": "5", "name": "proc_meminfo", "url": "/docs/linux/man/5-proc_meminfo/", "title": "proc_meminfo(5)", "description": "/proc/meminfo – memory usage"}
+{"id": 352650, "section": "5", "name": "proc_modules", "url": "/docs/linux/man/5-proc_modules/", "title": "proc_modules(5)", "description": "/proc/modules – loaded modules"}
+{"id": 352651, "section": "5", "name": "proc_mounts", "url": "/docs/linux/man/5-proc_mounts/", "title": "proc_mounts(5)", "description": "/proc/pid/mounts – mounted filesystems"}
+{"id": 352652, "section": "5", "name": "proc_mtrr", "url": "/docs/linux/man/5-proc_mtrr/", "title": "proc_mtrr(5)", "description": "/proc/mtrr – memory type range registers"}
+{"id": 352653, "section": "5", "name": "proc_net", "url": "/docs/linux/man/5-proc_net/", "title": "proc_net(5)", "description": "/proc/pid/net/, /proc/net/ – network layer information"}
+{"id": 352654, "section": "5", "name": "proc_partitions", "url": "/docs/linux/man/5-proc_partitions/", "title": "proc_partitions(5)", "description": "/proc/partitions – major and minor numbers of partitions"}
+{"id": 352655, "section": "5", "name": "proc_pci", "url": "/docs/linux/man/5-proc_pci/", "title": "proc_pci(5)", "description": "/proc/pci – PCI devices"}
+{"id": 352656, "section": "5", "name": "proc_pid", "url": "/docs/linux/man/5-proc_pid/", "title": "proc_pid(5)", "description": "/proc/pid/, /proc/self/ – process information"}
+{"id": 352657, "section": "5", "name": "proc_pid_attr", "url": "/docs/linux/man/5-proc_pid_attr/", "title": "proc_pid_attr(5)", "description": "/proc/pid/attr/ – security-related attributes"}
+{"id": 352658, "section": "5", "name": "proc_pid_autogroup", "url": "/docs/linux/man/5-proc_pid_autogroup/", "title": "proc_pid_autogroup(5)", "description": "proc_pid_autogroup – group tasks for the scheduler"}
+{"id": 352659, "section": "5", "name": "proc_pid_auxv", "url": "/docs/linux/man/5-proc_pid_auxv/", "title": "proc_pid_auxv(5)", "description": "/proc/pid/auxv – exec(3) information"}
+{"id": 352660, "section": "5", "name": "proc_pid_cgroup", "url": "/docs/linux/man/5-proc_pid_cgroup/", "title": "proc_pid_cgroup(5)", "description": "/proc/pid/cgroup – control group"}
+{"id": 352661, "section": "5", "name": "proc_pid_clear_refs", "url": "/docs/linux/man/5-proc_pid_clear_refs/", "title": "proc_pid_clear_refs(5)", "description": "/proc/pid/clear_refs – reset the PG_Referenced and ACCESSED/YOUNG bits"}
+{"id": 352662, "section": "5", "name": "proc_pid_cmdline", "url": "/docs/linux/man/5-proc_pid_cmdline/", "title": "proc_pid_cmdline(5)", "description": "/proc/pid/cmdline – command line"}
+{"id": 352663, "section": "5", "name": "proc_pid_comm", "url": "/docs/linux/man/5-proc_pid_comm/", "title": "proc_pid_comm(5)", "description": "/proc/pid/comm – command name"}
+{"id": 352664, "section": "5", "name": "proc_pid_coredump_filter", "url": "/docs/linux/man/5-proc_pid_coredump_filter/", "title": "proc_pid_coredump_filter(5)", "description": "/proc/pid/coredump_filter – core dump filter"}
+{"id": 352665, "section": "5", "name": "proc_pid_cpuset", "url": "/docs/linux/man/5-proc_pid_cpuset/", "title": "proc_pid_cpuset(5)", "description": "/proc/pid/cpuset – CPU affinity sets"}
+{"id": 352666, "section": "5", "name": "proc_pid_cwd", "url": "/docs/linux/man/5-proc_pid_cwd/", "title": "proc_pid_cwd(5)", "description": "/proc/pid/cwd – symbolic link to current working directory"}
+{"id": 352667, "section": "5", "name": "proc_pid_environ", "url": "/docs/linux/man/5-proc_pid_environ/", "title": "proc_pid_environ(5)", "description": "/proc/pid/environ – initial environment"}
+{"id": 352668, "section": "5", "name": "proc_pid_exe", "url": "/docs/linux/man/5-proc_pid_exe/", "title": "proc_pid_exe(5)", "description": "/proc/pid/exe – symbolic link to program pathname"}
+{"id": 352669, "section": "5", "name": "proc_pid_fd", "url": "/docs/linux/man/5-proc_pid_fd/", "title": "proc_pid_fd(5)", "description": "/proc/pid/fd/ – file descriptors"}
+{"id": 352670, "section": "5", "name": "proc_pid_fdinfo", "url": "/docs/linux/man/5-proc_pid_fdinfo/", "title": "proc_pid_fdinfo(5)", "description": "/proc/pid/fdinfo/ – information about file descriptors"}
+{"id": 352671, "section": "5", "name": "proc_pid_gid_map", "url": "/docs/linux/man/5-proc_pid_gid_map/", "title": "proc_pid_gid_map(5)", "description": "/proc/pid/gid_map, /proc/pid/uid_map – user and group ID mappings"}
+{"id": 352672, "section": "5", "name": "proc_pid_io", "url": "/docs/linux/man/5-proc_pid_io/", "title": "proc_pid_io(5)", "description": "/proc/pid/io – I/O statistics"}
+{"id": 352673, "section": "5", "name": "proc_pid_limits", "url": "/docs/linux/man/5-proc_pid_limits/", "title": "proc_pid_limits(5)", "description": "/proc/pid/limits – resource limits"}
+{"id": 352674, "section": "5", "name": "proc_pid_map_files", "url": "/docs/linux/man/5-proc_pid_map_files/", "title": "proc_pid_map_files(5)", "description": "/proc/pid/map_files/ – memory-mapped files"}
