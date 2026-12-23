@@ -4,7 +4,7 @@ name: "_generic"
 section: "3"
 letter: "_"
 url: "/docs/linux/man/3-_generic/"
-description: "_Generic – type-generic selection"
+description: "_generic – type-generic selection"
 ---
 
 <p>_Generic – type-generic selection</p> <h2>SYNOPSIS</h2>
@@ -15,9 +15,7 @@ description: "_Generic – type-generic selection"
 <p>C11.</p> <h2>HISTORY</h2>
 <p>C11.</p> <h2>EXAMPLES</h2>
 <p>The following program demonstrates how to write a replacement for the standard <b><a href="/docs/linux/man/3-imaxabs/">imaxabs</a></b>(3) function, which being a function can't really provide what it promises: seamlessly upgrading to the widest available type.</p>
-<dl> 
- 
-<dd> <pre>#include &lt;stdint.h&gt;
+<div><pre>#include &lt;stdint.h&gt;
 #include &lt;stdio.h&gt;
 #include &lt;stdlib.h&gt;
 #define my_imaxabs  _Generic(INTMAX_C(0),  \
@@ -36,5 +34,4 @@ main(void)
     printf(&quot;&amp;llabs   == %p\n&quot;, &amp;llabs);
     exit(EXIT_SUCCESS);
 }
-    </pre> </dd>
-</dl>
+    </pre></div>
