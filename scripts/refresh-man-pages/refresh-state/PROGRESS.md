@@ -56,3 +56,4 @@ Each bulk batch refreshes up to 100 already-installed pages via
 | 37 | [#226](https://github.com/nv2n1/nv2n1.github.io/pull/226) | 100 | F_ADD_SEALS(2) | IPV6_V6ONLY(2) | 2026-12-21 | [bulk-033.state](bulk-033.state) |
 | 38 | [#227](https://github.com/nv2n1/nv2n1.github.io/pull/227) | 100 | IP_ROUTER_ALERT(2) | PR_GET_TSC(2) | 2026-12-21 | [bulk-034.state](bulk-034.state) |
 | 39 | [#228](https://github.com/nv2n1/nv2n1.github.io/pull/228) | 100 | PR_GET_UNALIGN(2) | TIOCGPTPEER(2) | 2026-12-21 | [bulk-035.state](bulk-035.state) |
+| 48 | [#243](https://github.com/nv2n1/nv2n1.github.io/pull/243) | 95 | cachestat(2) | Data::Dump(3) | 2026-12-21 | [bulk-048.state](bulk-048.state) |
