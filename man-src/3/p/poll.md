@@ -1,0 +1,123 @@
+---
+title: "poll(3)"
+name: "poll"
+section: "3"
+letter: "p"
+url: "/docs/linux/man/3-poll/"
+description: "poll – input/output multiplexing"
+---
+
+<h2>PROLOG</h2>
+<p>This manual page is part of the POSIX Programmer's Manual. The Linux implementation of this interface may differ (consult the corresponding Linux manual page for details of Linux behavior), or the interface may not be implemented on Linux.</p> <h2>NAME</h2>
+<p>poll – input/output multiplexing</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;poll.h&gt;
+int poll(struct pollfd fds[], nfds_t nfds, int timeout);</code></pre><h2>DESCRIPTION</h2>
+<p>The <i>poll</i>() function provides applications with a mechanism for multiplexing input/output over a set of file descriptors. For each member of the array pointed to by <i>fds</i>, <i>poll</i>() shall examine the given file descriptor for the event(s) specified in <i>events</i>. The number of <b>pollfd</b> structures in the <i>fds</i> array is specified by <i>nfds</i>. The <i>poll</i>() function shall identify those file descriptors on which an application can read or write data, or on which certain events have occurred.</p>
+<p>The <i>fds</i> argument specifies the file descriptors to be examined and the events of interest for each file descriptor. It is a pointer to an array with one member for each open file descriptor of interest. The array's members are <b>pollfd</b> structures within which <i>fd</i> specifies an open file descriptor and <i>events</i> and <i>revents</i> are bitmasks constructed by OR'ing a combination of the following event flags:</p>
+<dl> 
+<dt>POLLIN</dt> 
+<dd>Data other than high-priority data may be read without blocking.</dd>
+</dl> <p>For STREAMS, this flag is set in <i>revents</i> even if the message is of zero length. This flag shall be equivalent to POLLRDNORM | POLLRDBAND.</p> <dl> 
+<dt>POLLRDNORM</dt> 
+<dd>Normal data may be read without blocking.</dd>
+</dl> <p>For STREAMS, data on priority band 0 may be read without blocking. This flag is set in <i>revents</i> even if the message is of zero length.</p> <dl> 
+<dt>POLLRDBAND</dt> 
+<dd>Priority data may be read without blocking.</dd>
+</dl> <p>For STREAMS, data on priority bands greater than 0 may be read without blocking. This flag is set in <i>revents</i> even if the message is of zero length.</p> <dl> 
+<dt>POLLPRI</dt> 
+<dd>High-priority data may be read without blocking.</dd>
+</dl> <p>For STREAMS, this flag is set in <i>revents</i> even if the message is of zero length.</p> <dl> 
+<dt>POLLOUT</dt> 
+<dd>Normal data may be written without blocking.</dd>
+</dl> <p>For STREAMS, data on priority band 0 may be written without blocking.</p> <dl> 
+<dt>POLLWRNORM</dt> 
+<dd>Equivalent to POLLOUT.</dd> 
+<dt>POLLWRBAND</dt> 
+<dd>Priority data may be written.</dd>
+</dl> <p>For STREAMS, data on priority bands greater than 0 may be written without blocking. If any priority band has been written to on this STREAM, this event only examines bands that have been written to at least once.</p> <dl> 
+<dt>POLLERR</dt> 
+<dd>An error has occurred on the device or stream. This flag is only valid in the <i>revents</i> bitmask; it shall be ignored in the <i>events</i> member.</dd> 
+<dt>POLLHUP</dt> 
+<dd>A device has been disconnected, or a pipe or FIFO has been closed by the last process that had it open for writing. Once set, the hangup state of a FIFO shall persist until some process opens the FIFO for writing or until all read-only file descriptors for the FIFO are closed. This event and POLLOUT are mutually-exclusive; a stream can never be writable if a hangup has occurred. However, this event and POLLIN, POLLRDNORM, POLLRDBAND, or POLLPRI are not mutually-exclusive. This flag is only valid in the <i>revents</i> bitmask; it shall be ignored in the <i>events</i> member.</dd> 
+<dt>POLLNVAL</dt> 
+<dd>The specified <i>fd</i> value is invalid. This flag is only valid in the <i>revents</i> member; it shall ignored in the <i>events</i> member.</dd>
+</dl>
+<p>The significance and semantics of normal, priority, and high-priority data are file and device-specific.</p>
+<p>If the value of <i>fd</i> is less than 0, <i>events</i> shall be ignored, and <i>revents</i> shall be set to 0 in that entry on return from <i>poll</i>().</p>
+<p>In each <b>pollfd</b> structure, <i>poll</i>() shall clear the <i>revents</i> member, except that where the application requested a report on a condition by setting one of the bits of <i>events</i> listed above, <i>poll</i>() shall set the corresponding bit in <i>revents</i> if the requested condition is true. In addition, <i>poll</i>() shall set the POLLHUP, POLLERR, and POLLNVAL flag in <i>revents</i> if the condition is true, even if the application did not set the corresponding bit in <i>events</i>.</p>
+<p>If none of the defined events have occurred on any selected file descriptor, <i>poll</i>() shall wait at least <i>timeout</i> milliseconds for an event to occur on any of the selected file descriptors. If the value of <i>timeout</i> is 0, <i>poll</i>() shall return immediately. If the value of <i>timeout</i> is -1, <i>poll</i>() shall block until a requested event occurs or until the call is interrupted.</p>
+<p>Implementations may place limitations on the granularity of timeout intervals. If the requested timeout interval requires a finer granularity than the implementation supports, the actual timeout interval shall be rounded up to the next supported value.</p>
+<p>The <i>poll</i>() function shall not be affected by the O_NONBLOCK flag.</p>
+<p>The <i>poll</i>() function shall support regular files, terminal and pseudo-terminal devices, FIFOs, pipes, sockets and STREAMS-based files. The behavior of <i>poll</i>() on elements of <i>fds</i> that refer to other types of file is unspecified.</p>
+<p>Regular files shall always poll TRUE for reading and writing.</p>
+<p>A file descriptor for a socket that is listening for connections shall indicate that it is ready for reading, once connections are available. A file descriptor for a socket that is connecting asynchronously shall indicate that it is ready for writing, once a connection has been established.</p>
+<p>Provided the application does not perform any action that results in unspecified or undefined behavior, the value of the <i>fd</i> and <i>events</i> members of each element of <i>fds</i> shall not be modified by <i>poll</i>().</p> <h2>RETURN VALUE</h2>
+<p>Upon successful completion, <i>poll</i>() shall return a non-negative value. A positive value indicates the total number of <b>pollfd</b> structures that have selected events (that is, those for which the <i>revents</i> member is non-zero). A value of 0 indicates that the call timed out and no file descriptors have been selected. Upon failure, <i>poll</i>() shall return -1 and set <i>errno</i> to indicate the error.</p> <h2>ERRORS</h2>
+<p>The <i>poll</i>() function shall fail if:</p>
+<dl> 
+<dt><b>EAGAIN</b></dt> 
+<dd>The allocation of internal data structures failed but a subsequent request may succeed.</dd> 
+<dt><b>EINTR</b></dt> 
+<dd>A signal was caught during <i>poll</i>().</dd> 
+<dt><b>EINVAL</b></dt> 
+<dd>The <i>nfds</i> argument is greater than {OPEN_MAX}, or one of the <i>fd</i> members refers to a STREAM or multiplexer that is linked (directly or indirectly) downstream from a multiplexer.</dd>
+</dl>
+<p><i>The following sections are informative.</i></p> <h2>EXAMPLES</h2> <h3>Checking for Events on a Stream</h3>
+<p>The following example opens a pair of STREAMS devices and then waits for either one to become writable. This example proceeds as follows:</p>
+<dl> 
+<dt> 1.</dt> 
+<dd>Sets the <i>timeout</i> parameter to 500 milliseconds.</dd> 
+<dt> 2.</dt> 
+<dd>Opens the STREAMS devices <b>/dev/dev0</b> and <b>/dev/dev1</b>, and then polls them, specifying POLLOUT and POLLWRBAND as the events of interest.</dd>
+</dl> <p>The STREAMS device names <b>/dev/dev0</b> and <b>/dev/dev1</b> are only examples of how STREAMS devices can be named; STREAMS naming conventions may vary among systems conforming to the POSIX.1‐2008.</p> <dl> 
+<dt> 3.</dt> 
+<dd>Uses the <i>ret</i> variable to determine whether an event has occurred on either of the two STREAMS. The <i>poll</i>() function is given 500 milliseconds to wait for an event to occur (if it has not occurred prior to the <i>poll</i>() call).</dd> 
+<dt> 4.</dt> 
+<dd>Checks the returned value of <i>ret</i>. If a positive value is returned, one of the following can be done:</dd>
+</dl> <dl> 
+<dt> a.</dt> 
+<dd>Priority data can be written to the open STREAM on priority bands greater than 0, because the POLLWRBAND event occurred on the open STREAM (<i>fds</i>[0] or <i>fds</i>[1]).</dd> 
+<dt> b.</dt> 
+<dd>Data can be written to the open STREAM on priority-band 0, because the POLLOUT event occurred on the open STREAM (<i>fds</i>[0] or <i>fds</i>[1]).</dd>
+</dl> <dl> 
+<dt> 5.</dt> 
+<dd>If the returned value is not a positive value, permission to write data to the open STREAM (on any priority band) is denied.</dd> 
+<dt> 6.</dt> 
+<dd>If the POLLHUP event occurs on the open STREAM (<i>fds</i>[0] or <i>fds</i>[1]), the device on the open STREAM has disconnected.  </dd>
+</dl> <pre>#include &lt;stropts.h&gt;
+#include &lt;poll.h&gt;
+...
+struct pollfd fds[2];
+int timeout_msecs = 500;
+int ret;
+    int i;</pre>
+<pre>/* Open STREAMS device. */
+fds[0].fd = open(&quot;/dev/dev0&quot;, ...);
+fds[1].fd = open(&quot;/dev/dev1&quot;, ...);
+fds[0].events = POLLOUT | POLLWRBAND;
+fds[1].events = POLLOUT | POLLWRBAND;</pre>
+<pre>ret = poll(fds, 2, timeout_msecs);</pre>
+<pre>if (ret &gt; 0) {
+    /* An event on one of the fds has occurred. */
+    for (i=0; i&lt;2; i++) {
+        if (fds[i].revents &amp; POLLWRBAND) {
+        /* Priority data may be written on device number i. */
+...
+        }
+        if (fds[i].revents &amp; POLLOUT) {
+        /* Data may be written on device number i. */
+...
+        }
+        if (fds[i].revents &amp; POLLHUP) {
+        /* A hangup has occurred on device number i. */
+...
+        }
+    }
+}</pre> <h2>APPLICATION USAGE</h2>
+<p>None.</p> <h2>RATIONALE</h2>
+<p>The POLLHUP event does not occur for FIFOs just because the FIFO is not open for writing. It only occurs when the FIFO is closed by the last writer and persists until some process opens the FIFO for writing or until all read-only file descriptors for the FIFO are closed.</p> <h2>FUTURE DIRECTIONS</h2>
+<p>None.</p> <h2>SEE ALSO</h2>
+<p><i>Section 2.6</i>, <i>STREAMS</i>, <i><i>getmsg</i>()</i>, <i><i>pselect</i>()</i>, <i><i>putmsg</i>()</i>, <i><i>read</i>()</i>, <i><i>write</i>()</i></p>
+<p>The Base Definitions volume of POSIX.1‐2017, <i><b>&lt;poll.h&gt;</b></i>, <i><b>&lt;stropts.h&gt;</b></i></p> <h2>COPYRIGHT</h2>
+<p>Portions of this text are reprinted and reproduced in electronic form from IEEE Std 1003.1-2017, Standard for Information Technology -- Portable Operating System Interface (POSIX), The Open Group Base Specifications Issue 7, 2018 Edition, Copyright (C) 2018 by the Institute of Electrical and Electronics Engineers, Inc and The Open Group. In the event of any discrepancy between this version and the original IEEE and The Open Group Standard, the original IEEE and The Open Group Standard is the referee document. The original Standard can be obtained online at http://www.opengroup.org/unix/online.html .</p>
+<p>Any typographical or formatting errors that appear in this page are most likely to have been introduced during the conversion of the source files to man page format. To report such errors, see https://www.kernel.org/doc/man-pages/reporting_bugs.html .</p>
