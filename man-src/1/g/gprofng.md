@@ -70,7 +70,7 @@ description: "gprofng – The next generation GNU application profiling tool"
 </dl>
 <p>It is also possible to invoke the lower level commands directly, but since these are subject to change, in particular the options, we recommend to use the driver.</p>
 <p>The <i>gprofng GUI</i> is an optional tool that provides a graphical interface for &quot;gprofng&quot;. It is easy to use and supports many views into the performance data. For those interested in this GUI, we recommend to search for &quot;gprofng-gui&quot; how to obtain, install and use it.</p> <h2>SEE ALSO</h2>
-<p><b>gprofng-archive</b>(1), <b>gprofng-collect-app</b>(1), <b>gprofng-display-html</b>(1), <b>gprofng-display-src</b>(1), <b>gprofng-display-text</b>(1) <b>gprofng-display-gmon</b>(1)</p>
+<p><b><a href="/docs/linux/man/1-gprofng-archive/">gprofng-archive</a></b>(1), <b><a href="/docs/linux/man/1-gprofng-collect-app/">gprofng-collect-app</a></b>(1), <b><a href="/docs/linux/man/1-gprofng-display-html/">gprofng-display-html</a></b>(1), <b><a href="/docs/linux/man/1-gprofng-display-src/">gprofng-display-src</a></b>(1), <b><a href="/docs/linux/man/1-gprofng-display-text/">gprofng-display-text</a></b>(1) <b><a href="/docs/linux/man/1-gprofng-display-gmon/">gprofng-display-gmon</a></b>(1)</p>
 <p>Each gprofng command also supports the <b>--help</b> option. This lists the options and a short description for each option.</p>
 <p>For example this displays the options supported on the <b>gprofng collect app</b> command:</p>
 

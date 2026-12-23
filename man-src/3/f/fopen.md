@@ -60,7 +60,7 @@ FILE *freopen(const char *restrict path, const char *restrict mode,
 </table> <h2>STANDARDS</h2>
 <dl> 
 <dt><b>fopen</b>()</dt> 
-<dd></dd> 
+ 
 <dt><b>freopen</b>()</dt> 
 <dd>C11, POSIX.1-2008.</dd> 
 <dt><b>fdopen</b>()</dt> 
@@ -68,7 +68,7 @@ FILE *freopen(const char *restrict path, const char *restrict mode,
 </dl> <h2>HISTORY</h2>
 <dl> 
 <dt><b>fopen</b>()</dt> 
-<dd></dd> 
+ 
 <dt><b>freopen</b>()</dt> 
 <dd>POSIX.1-2001, C89.</dd> 
 <dt><b>fdopen</b>()</dt> 

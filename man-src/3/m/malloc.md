@@ -47,11 +47,11 @@ void *reallocarray(void *_Nullable p, size_t n, size_t size);</code></pre><p>Fea
 </table> <h2>STANDARDS</h2>
 <dl> 
 <dt><b>malloc</b>()</dt> 
-<dd></dd> 
+ 
 <dt><b>free</b>()</dt> 
-<dd></dd> 
+ 
 <dt><b>calloc</b>()</dt> 
-<dd></dd> 
+ 
 <dt><b>realloc</b>()</dt> 
 <dd>C23, POSIX.1-2024.</dd> 
 <dt><b>reallocarray</b>()</dt> 
@@ -64,11 +64,11 @@ void *reallocarray(void *_Nullable p, size_t n, size_t size);</code></pre><p>Fea
 <p>There's a proposal to standardize the BSD behavior: <a href="https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3621.txt">https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3621.txt</a>.</p> <h2>HISTORY</h2>
 <dl> 
 <dt><b>malloc</b>()</dt> 
-<dd></dd> 
+ 
 <dt><b>free</b>()</dt> 
-<dd></dd> 
+ 
 <dt><b>calloc</b>()</dt> 
-<dd></dd> 
+ 
 <dt><b>realloc</b>()</dt> 
 <dd>POSIX.1-2001, C89.</dd> 
 <dt><b>reallocarray</b>()</dt> 

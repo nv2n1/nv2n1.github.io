@@ -47,11 +47,11 @@ char *strerror_l(int errnum, locale_t locale);</code></pre><p>Feature Test Macro
 <dt><b>strerror</b>()</dt> 
 <dd>C11, POSIX.1-2008.</dd> 
 <dt><b>strerror_r</b>()</dt> 
-<dd></dd> 
+ 
 <dt><b>strerror_l</b>()</dt> 
 <dd>POSIX.1-2008.</dd> 
 <dt><b>strerrorname_np</b>()</dt> 
-<dd></dd> 
+ 
 <dt><b>strerrordesc_np</b>()</dt> 
 <dd>GNU.</dd>
 </dl>
@@ -64,7 +64,7 @@ char *strerror_l(int errnum, locale_t locale);</code></pre><p>Feature Test Macro
 <dt><b>strerror_l</b>()</dt> 
 <dd>glibc 2.6. POSIX.1-2008.</dd> 
 <dt><b>strerrorname_np</b>()</dt> 
-<dd></dd> 
+ 
 <dt><b>strerrordesc_np</b>()</dt> 
 <dd>glibc 2.32.</dd>
 </dl> <h2>NOTES</h2>

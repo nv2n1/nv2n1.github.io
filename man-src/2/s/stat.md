@@ -78,9 +78,9 @@ int fstatat(int dirfd, const char *restrict path,
 <p>POSIX.1-2024.</p> <h2>HISTORY</h2>
 <dl> 
 <dt><b>stat</b>()</dt> 
-<dd></dd> 
+ 
 <dt><b>fstat</b>()</dt> 
-<dd></dd> 
+ 
 <dt><b>lstat</b>()</dt> 
 <dd>SVr4, 4.3BSD, POSIX.1-2001.</dd> 
 <dt><b>fstatat</b>()</dt> 

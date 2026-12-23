@@ -114,7 +114,7 @@ netlink_socket = socket(AF_NETLINK, socket_type, netlink_family);</code></pre><h
 <dt><b>NETLINK_PKTINFO</b> (since Linux 2.6.14)</dt> 
 <dd>Enable <b>nl_pktinfo</b> control messages for received packets to get the extended destination group number.</dd> 
 <dt><b>NETLINK_ADD_MEMBERSHIP</b></dt> 
-<dd></dd> 
+ 
 <dt><b>NETLINK_DROP_MEMBERSHIP</b> (since Linux 2.6.14)</dt> 
 <dd>Join/leave a group specified by <i>optval</i>.</dd> 
 <dt><b>NETLINK_LIST_MEMBERSHIPS</b> (since Linux 4.2)</dt> 

@@ -26,5 +26,5 @@ description: "soelim – interpret .so requests in manpages"
 </dl>
 <p>The files are always searched first in the current directory.</p>
 <p>A file specified with an absolute path will be opened directly without performing a search.</p> <h2>SEE ALSO</h2>
-<p>mandoc(1)</p> <h2>AUTHORS</h2>
+<p><a href="/docs/linux/man/1-mandoc/">mandoc</a>(1)</p> <h2>AUTHORS</h2>
 <p>This version of the <code>soelim</code> utility was written by Baptiste Daroussin &lt;<a href="mailto:bapt@freebsd.org">bapt@freebsd.org</a>&gt;.</p>

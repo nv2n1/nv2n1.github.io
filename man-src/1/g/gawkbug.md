@@ -23,7 +23,7 @@ description: "gawkbug – report a bug in gawk"
 </dl> <h2>SEE ALSO</h2>
 <dl> 
 <dt><i><a href="/docs/linux/man/1-gawk/">gawk</a></i>(1)</dt> 
-<dd></dd>
+
 </dl> <h2>AUTHORS</h2>
 <p>Brian Fox, Free Software Foundation <br/> bfox@gnu.org</p>
 <p>Chet Ramey, Case Western Reserve University <br/> chet@po.cwru.edu</p>
