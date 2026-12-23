@@ -8,84 +8,78 @@ url: "/docs/linux/man/1-gsftopk/"
 description: "gsftopk – render a ghostscript font in TeX pk form"
 ---
 
-<p> gsftopk &#8211; render a ghostscript font in TeX pk form </p>
-<h2>SYNOPSIS</h2>
-<p> <code>gsftopk</code> [-i <i>path</i>] [-q] [-t] [--debug=<i>n</i>] [--dosnames] [--interpreter=<i>path</i>] [--mapline=<i>line</i>] [--mapfile=<i>file</i>] [--quiet] [--test] [--help] [--version] <i>font</i> <i>dpi</i></p>
-<h2>ARGUMENTS</h2>
-<dl>
-<dt><i>font</i></dt>
-<dd> Name of the font to be created.</dd>
-<dt><i>dpi</i></dt>
-<dd> Desired resolution of the font to be created, in dots per inch. This may be a real number.</dd></dl>
-<h2>DESCRIPTION</h2>
-<p> <code>gsftopk</code> is a program which calls up the ghostscript program <code><a href="/docs/linux/man/1-gs/">gs</a></code>(1) to render a given font at a given resolution. It packs the resulting characters into the <code>pk</code> file format and writes them to a file whose name is formed from the font name and the resolution (rounded to the nearest integer). The font may be in any format acceptable to Ghostscript, including .<i>pfa</i>, .<i>pfb</i>, .<i>gsf</i>, and .<i>ttf</i> files. </p>
-<p> This program should normally be called by a script, such as <code>mktexpk</code>, to create fonts on demand. </p>
-<p> <code>gsftopk</code> obtains the character widths from the .<i>tfm</i> file, which must exist in the standard search path. It also must be able to find the font in a map file (such as <code>psfonts.map</code>), formatted as in <code><a href="/docs/linux/man/1-dvips/">dvips</a></code>(1)), unless the <code>--mapline</code> option is used. The set of map files is given by the <code>--mapfile</code> option, or in the files <code>config.ps</code>, <code>$HOME/.dvipsrc</code>, and <code>config.gsftopk</code> (as would be used by <code>dvips -Pgsftopk</code>). </p>
-<p> The following <code>pk</code> &quot;specials&quot; are added at the end of the output file, to provide an internal check on the contents of the file: &quot;<code>jobname=</code><i>font</i>&quot;, &quot;<code>mag=1</code>&quot;, &quot;<code>mode=modeless</code>&quot;, and &quot;<code>pixels_per_inch=</code><i>dpi</i>&quot;. This is in accordance with the TeX Directory Standard (TDS).</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>--debug=</code><i>n</i></dt>
-<dd> Set the <code>Kpathsea</code> debug flags according to the integer <i>n</i>.</dd>
-<dt><code>--dosnames</code></dt>
-<dd> Use a name of the form <i>font</i><code>.pk</code> instead of <i>font</i><code>.</code><i>dpi</i><code>pk</code>.</dd>
-<dt><code>-h</code>, --help</dt>
-<dd> Print a brief help synopsis and exit.</dd>
-<dt><code>-i </code><i>path</i>, --interpreter=<i>path</i></dt>
-<dd> Use <i>path</i> as the Ghostscript interpreter.</dd>
-<dt><code>--mapfile=</code><i>file</i></dt>
-<dd> Use <i>file</i> to look for the map information for <i>font</i>. This should be the full name of the file (in other words, no path searching algorithms are applied).</dd>
-<dt><code>--mapline=</code><i>line</i></dt>
-<dd> Use <i>line</i> instead of looking for an entry in a map file. The first word of <i>line</i> must match <i>font</i>.</dd>
-<dt><code>-q</code>, --quiet</dt>
-<dd> Operate quietly; i.e., without writing any messages to the standard output.</dd>
-<dt><code>-t</code>, --test</dt>
-<dd> Test run: return zero status if the font can be found in the map file(s), and nonzero status if it cannot. If this option is specified, then the <i>dpi</i> argument is optional (since the font will not be generated).</dd>
-<dt><code>-v</code>, --version</dt>
-<dd> Print the version number and exit.</dd></dl>
-<h2>ENVIRONMENT VARIABLES</h2>
-<dl>
-<dt><code>DVIPSRC</code></dt>
-<dd> Name of file to read instead of <code>$HOME/.dvipsrc</code>. This should be the full name of the file (in other words, no path searching algorithms are applied).</dd>
-<dt><code>GSFTOPKFONTS</code></dt>
-<dd> See <code>TFMFONTS. </code></dd>
-<dt><code>GSFTOPKHEADERS</code></dt>
-<dd> See <code>TEXPSHEADERS. </code></dd>
-<dt><code>PSHEADERS</code></dt>
-<dd> See <code>TEXPSHEADERS. </code></dd>
-<dt><code>TEXCONFIG</code></dt>
-<dd> Colon-separated list of paths to search for map files. An extra colon in the list will include the compiled-in default paths at that point. A double slash will enable recursive subdirectory searching at that point in the path.</dd>
-<dt><code>TFMFONTS</code></dt>
-<dd> Colon-separated list of paths to search for the .<i>tfm</i> file associated with the font. Double slashes and extra colons behave as with <code>TEXCONFIG. </code> This information may also be supplied by using the environment variables <code>TFMFONTS </code> or <code>GSFTOPKFONTS. </code> These environment variables are checked in the order <code>GSFTOPKFONTS, </code> <code>TFMFONTS, </code> <code>TFMFONTS; </code> the first one (if any) having a value is used.</dd>
-<dt><code>TEXPSHEADERS</code></dt>
-<dd> Colon-separated list of paths to search for the Ghostscript driver file <code>render.ps</code> and for any PostScript header or font files (.<i>enc</i>, .<i>pfa</i>, .<i>pfb</i>, .<i>gsf</i>, or .<i>ttf</i> files). Double slashes and extra colons behave as with <code>TEXCONFIG. </code> This information may also be supplied by using the environment variables <code>PSHEADERS </code> or <code>GSFTOPKHEADERS. </code> These environment variables are checked in the order <code>GSFTOPKHEADERS, </code> <code>TEXPSHEADERS, </code> <code>PSHEADERS; </code> the first one (if any) having a value is used.</dd>
-<dt><code>TFMFONTS</code></dt>
-<dd> See <code>TFMFONTS. </code></dd></dl>
-<h2>CONFIGURATION</h2>
-<p> In order to determine the set of map files to be used and the path for finding PostScript files, <code>gsftopk</code> reads, in order, the files <code>config.ps</code>, <code>.dvipsrc</code>, and <code>config.gsftopk</code>. The files <code>config.ps</code> and <code>config.gsftopk</code> are searched for using the environment variable <code>TEXCONFIG, </code> the <code>Kpathsea</code> configuration file, or the compiled-in default paths. The file <code>.dvipsrc</code> is searched for in the user&#8217;s home directory. </p>
-<p> These files are in the same format as for <code>dvips</code> (as well as being in the same locations). The entries used by <code>gsftopk</code> are as follows.</p>
-<dl>
-<dt>H <i>path</i></dt>
-<dd> Indicates that the Ghostscript driver file <code>render.ps</code> and the PostScript header and font files are to be searched for using <i>path</i>.</dd>
-<dt>p <i>file</i></dt>
-<dd> Indicates that the list of map files is to be erased and replaced by <i>file</i>.</dd>
-<dt>p +<i>file</i></dt>
-<dd> Indicates that <i>file</i> is to be added to the list of map files.</dd></dl>
-<p> All other entries are ignored. </p>
-<p> This is similar to the handling of these options when running <code>dvips -Pgsftopk</code>. For more details, see the <code>Kpathsea</code> manual.</p>
-<h2>BUGS</h2>
-<p> <code>gsftopk</code> sometimes has trouble with fonts with very complicated characters (such as the Seal of the University of California). This is because <code>gsftopk</code> uses the <code>charpath</code> operator to determine the bounding box of each character. If the character is too complicated, then old versions of Ghostscript fail, causing <code>gsftopk</code> to terminate with an error message</p>
-<dl>
-<dd> <code>Call to gs stopped by signal 10</code></dd></dl>
-<p> (The number may vary from system to system; it corresponds to a bus error or a segmentation fault.) The best way to fix this bug is to install a current version of ghostscript. As an alternative, <code>gsftopk</code> can be instructed to use the bounding box provided with the font (if one exists) instead of finding a bounding box for each character. To do this, include the string</p>
-<dl>
-<dd> <code>/usefontbbox true def</code></dd></dl>
-<p> in the font map file; <i>e.g.</i>,</p>
-<dl>
-<dd> <code>ucseal /usefontbbox true def</code></dd></dl>
-<p> This will not affect use of the font by <code>dvips</code>.</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-gs/">gs</a></code>(1), <code><a href="/docs/linux/man/1-gftopk/">gftopk</a></code>(1), <code><a href="/docs/linux/man/1-tex/">tex</a></code>(1), <code><a href="/docs/linux/man/1-xdvi/">xdvi</a></code>(1), <code><a href="/docs/linux/man/1-dvips/">dvips</a></code>(1)</p>
-<h2>AUTHOR</h2>
-<p> Written by Paul Vojta. This program was inspired by Karl Berry&#8217;s <code>gsrenderfont</code>.</p>
-<h2>MODIFICATIONS</h2>
-<p> Modified by Yves Arrouye to use Karl Berry&#8217;s <code>Kpathsea</code> library. </p>
+<p>gsftopk – render a ghostscript font in TeX pk form</p> <h2>SYNOPSIS</h2>
+<pre><code>gsftopk [-i path] [-q] [-t] [--debug=n]
+    [--dosnames] [--interpreter=path] [--mapline=line]
+    [--mapfile=file] [--quiet] [--test] [--help] [--version] font
+    dpi</code></pre><h2>ARGUMENTS</h2>
+<dl> 
+<dt><i>font</i></dt> 
+<dd>Name of the font to be created.</dd> 
+<dt><i>dpi</i></dt> 
+<dd>Desired resolution of the font to be created, in dots per inch. This may be a real number.</dd>
+</dl> <h2>DESCRIPTION</h2>
+<p><b>gsftopk</b> is a program which calls up the ghostscript program <b><a href="/docs/linux/man/1-gs/">gs</a></b>(1) to render a given font at a given resolution. It packs the resulting characters into the <b>pk</b> file format and writes them to a file whose name is formed from the font name and the resolution (rounded to the nearest integer). The font may be in any format acceptable to Ghostscript, including .<i>pfa</i>, .<i>pfb</i>, .<i>gsf</i>, and .<i>ttf</i> files.</p>
+<p>This program should normally be called by a script, such as <b>mktexpk</b>, to create fonts on demand.</p>
+<p><b>gsftopk</b> obtains the character widths from the .<i>tfm</i> file, which must exist in the standard search path. It also must be able to find the font in a map file (such as <b>psfonts.map</b>), formatted as in <b><a href="/docs/linux/man/1-dvips/">dvips</a></b>(1)), unless the <b>--mapline</b> option is used. The set of map files is given by the <b>--mapfile</b> option, or in the files <b>config.ps</b>, <b>$HOME/.dvipsrc</b>, and <b>config.gsftopk</b> (as would be used by <b>dvips -Pgsftopk</b>).</p>
+<p>The following <b>pk</b> &quot;specials&quot; are added at the end of the output file, to provide an internal check on the contents of the file: &quot;<b>jobname=</b><i>font</i>&quot;, &quot;<b>mag=1</b>&quot;, &quot;<b>mode=modeless</b>&quot;, and &quot;<b>pixels_per_inch=</b><i>dpi</i>&quot;. This is in accordance with the TeX Directory Standard (TDS).</p> <h2>OPTIONS</h2>
+<dl> 
+<dt><b>--debug=<i>n</i></b></dt> 
+<dd>Set the <b>Kpathsea</b> debug flags according to the integer <i>n</i>.</dd> 
+<dt><b>--dosnames</b></dt> 
+<dd>Use a name of the form <i>font</i><b>.pk</b> instead of <i>font</i><b>.</b><i>dpi</i><b>pk.</b></dd> 
+<dt><b>-h, --help</b></dt> 
+<dd>Print a brief help synopsis and exit.</dd> 
+<dt><b>-i <i>path</i>, --interpreter=<i>path</i></b></dt> 
+<dd>Use <i>path</i> as the Ghostscript interpreter.</dd> 
+<dt><b>--mapfile=<i>file</i></b></dt> 
+<dd>Use <i>file</i> to look for the map information for <i>font</i>. This should be the full name of the file (in other words, no path searching algorithms are applied).</dd> 
+<dt><b>--mapline=<i>line</i></b></dt> 
+<dd>Use <i>line</i> instead of looking for an entry in a map file. The first word of <i>line</i> must match <i>font</i>.</dd> 
+<dt><b>-q, --quiet</b></dt> 
+<dd>Operate quietly; i.e., without writing any messages to the standard output.</dd> 
+<dt><b>-t, --test</b></dt> 
+<dd>Test run: return zero status if the font can be found in the map file(s), and nonzero status if it cannot. If this option is specified, then the <i>dpi</i> argument is optional (since the font will not be generated).</dd> 
+<dt><b>-v, --version</b></dt> 
+<dd>Print the version number and exit.</dd>
+</dl> <h2>ENVIRONMENT VARIABLES</h2>
+<dl> 
+<dt><b>DVIPSRC</b></dt> 
+<dd>Name of file to read instead of <b>$HOME/.dvipsrc</b>. This should be the full name of the file (in other words, no path searching algorithms are applied).</dd> 
+<dt><b>GSFTOPKFONTS</b></dt> 
+<dd>See <small><b>TFMFONTS.</b></small></dd> 
+<dt><b>GSFTOPKHEADERS</b></dt> 
+<dd>See <small><b>TEXPSHEADERS.</b></small></dd> 
+<dt><b>PSHEADERS</b></dt> 
+<dd>See <small><b>TEXPSHEADERS.</b></small></dd> 
+<dt><b>TEXCONFIG</b></dt> 
+<dd>Colon-separated list of paths to search for map files. An extra colon in the list will include the compiled-in default paths at that point. A double slash will enable recursive subdirectory searching at that point in the path.</dd> 
+<dt><b>TFMFONTS</b></dt> 
+<dd>Colon-separated list of paths to search for the .<i>tfm</i> file associated with the font. Double slashes and extra colons behave as with <small><b>TEXCONFIG.</b></small> This information may also be supplied by using the environment variables <small><b>TFMFONTS</b></small> or <small><b>GSFTOPKFONTS.</b></small> These environment variables are checked in the order <small><b>GSFTOPKFONTS,</b></small> <small><b>TFMFONTS,</b></small> <small><b>TFMFONTS;</b></small> the first one (if any) having a value is used.</dd> 
+<dt><b>TEXPSHEADERS</b></dt> 
+<dd>Colon-separated list of paths to search for the Ghostscript driver file <b>render.ps</b> and for any PostScript header or font files (.<i>enc</i>, .<i>pfa</i>, .<i>pfb</i>, .<i>gsf</i>, or .<i>ttf</i> files). Double slashes and extra colons behave as with <small><b>TEXCONFIG.</b></small> This information may also be supplied by using the environment variables <small><b>PSHEADERS</b></small> or <small><b>GSFTOPKHEADERS.</b></small> These environment variables are checked in the order <small><b>GSFTOPKHEADERS,</b></small> <small><b>TEXPSHEADERS,</b></small> <small><b>PSHEADERS;</b></small> the first one (if any) having a value is used.</dd> 
+<dt><b>TFMFONTS</b></dt> 
+<dd>See <small><b>TFMFONTS.</b></small></dd>
+</dl> <h2>CONFIGURATION</h2>
+<p>In order to determine the set of map files to be used and the path for finding PostScript files, <b>gsftopk</b> reads, in order, the files <b>config.ps</b>, <b>.dvipsrc</b>, and <b>config.gsftopk</b>. The files <b>config.ps</b> and <b>config.gsftopk</b> are searched for using the environment variable <small><b>TEXCONFIG,</b></small> the <b>Kpathsea</b> configuration file, or the compiled-in default paths. The file <b>.dvipsrc</b> is searched for in the user's home directory.</p>
+<p>These files are in the same format as for <b>dvips</b> (as well as being in the same locations). The entries used by <b>gsftopk</b> are as follows.</p>
+<dl> 
+<dt>H <i>path</i></dt> 
+<dd>Indicates that the Ghostscript driver file <b>render.ps</b> and the PostScript header and font files are to be searched for using <i>path</i>.</dd> 
+<dt>p <i>file</i></dt> 
+<dd>Indicates that the list of map files is to be erased and replaced by <i>file</i>.</dd> 
+<dt>p +<i>file</i></dt> 
+<dd>Indicates that <i>file</i> is to be added to the list of map files.</dd>
+</dl>
+<p>All other entries are ignored.</p>
+<p>This is similar to the handling of these options when running <b>dvips -Pgsftopk</b>. For more details, see the <b>Kpathsea</b> manual.</p> <h2>BUGS</h2>
+<p><b>gsftopk</b> sometimes has trouble with fonts with very complicated characters (such as the Seal of the University of California). This is because <b>gsftopk</b> uses the <b>charpath</b> operator to determine the bounding box of each character. If the character is too complicated, then old versions of Ghostscript fail, causing <b>gsftopk</b> to terminate with an error message</p>
+<div><b>Call to gs stopped by signal 10</b></div>
+<p>(The number may vary from system to system; it corresponds to a bus error or a segmentation fault.) The best way to fix this bug is to install a current version of ghostscript. As an alternative, <b>gsftopk</b> can be instructed to use the bounding box provided with the font (if one exists) instead of finding a bounding box for each character. To do this, include the string</p>
+<div><b>/usefontbbox true def</b></div>
+<p>in the font map file; <i>e.g.</i>,</p>
+<div><b>ucseal &quot;/usefontbbox true def&quot;</b></div>
+<p>This will not affect use of the font by <b>dvips</b>.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-gs/">gs</a></b>(1), <b><a href="/docs/linux/man/1-gftopk/">gftopk</a></b>(1), <b><a href="/docs/linux/man/1-tex/">tex</a></b>(1), <b><a href="/docs/linux/man/1-xdvi/">xdvi</a></b>(1), <b><a href="/docs/linux/man/1-dvips/">dvips</a></b>(1)</p> <h2>AUTHOR</h2>
+<p>Written by Paul Vojta. This program was inspired by Karl Berry's <b>gsrenderfont</b>.</p> <h2>MODIFICATIONS</h2>
+<p>Modified by Yves Arrouye to use Karl Berry's <b>Kpathsea</b> library.</p>

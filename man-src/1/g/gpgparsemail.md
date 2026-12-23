@@ -8,8 +8,6 @@ url: "/docs/linux/man/1-gpgparsemail/"
 description: "gpgparsemail – Parse a mail message into an annotated format"
 ---
 
-<p> <code>gpgparsemail</code> &#8211; Parse a mail message into an annotated format </p>
-<h2>SYNOPSIS</h2>
-<p> <code>gpgparsemail</code> [<i>options</i>] [<i>file</i>] </p>
-<h2>DESCRIPTION</h2>
-<p> The <code>gpgparsemail</code> is a utility currently only useful for debugging. Run it with <code>--help</code> for usage information. </p>
+<p><b>gpgparsemail</b> - Parse a mail message into an annotated format</p> <h2>SYNOPSIS</h2>
+<pre><code>gpgparsemail [options] [file]</code></pre><h2>DESCRIPTION</h2>
+<p>The <b>gpgparsemail</b> is a utility currently only useful for debugging. Run it with <b>--help</b> for usage information.</p>
