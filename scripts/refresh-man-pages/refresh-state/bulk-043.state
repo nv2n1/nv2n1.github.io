@@ -1,0 +1,22 @@
+# bulk batch 43 (PR #238, 21 pages)
+3:sigaction
+3:sigaltstack
+3:sigevent
+3:signal
+3:sigpending
+3:sigprocmask
+3:sigsuspend
+3:sigtimedwait
+3:sigwaitinfo
+3:simpleq
+3:sockaddr
+3:sockaddr_in
+3:sockaddr_in6
+3:sockaddr_storage
+3:sockaddr_un
+3:socket
+3:socketpair
+3:socklen_t
+3:speed_t
+3:stat
+3:static_assert
