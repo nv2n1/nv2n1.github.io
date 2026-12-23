@@ -24,6 +24,9 @@ LEADING_REDUNDANT_H2_RE = re.compile(
     r"^\s*<h2[^>]*>\s*(NAME|INTRO|INTRODUCTION|DESCRIPTION|SYNOPSIS)\s*</h2>",
     re.IGNORECASE,
 )
+UNRESOLVED_SO_RE = re.compile(
+    r"<p>\s*See the file (?:(?:[^\s<]*/)?man[0-9a-zA-Z]+/[^\s<]+|[^\s/<]+\.[0-9][a-zA-Z0-9]*)\.\s*</p>"
+)
 
 
 def parse_front_matter(text):
@@ -165,6 +168,9 @@ def validate_content(text, existing_text=None):
 
     if "Packaged by Ubuntu (" in body:
         errors.append(("ubuntu_pkg_line", "Ubuntu packaging line leaked"))
+
+    if UNRESOLVED_SO_RE.search(body):
+        errors.append(("unresolved_so", "unresolved .so include stub"))
 
     parser = _ManHTMLValidator()
     parser.feed(body)

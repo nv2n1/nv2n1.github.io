@@ -4,6 +4,7 @@
 Run: python3 scripts/refresh-man-pages/test_convert.py
 """
 import importlib.util
+import gzip
 import json
 import os
 import subprocess
@@ -246,6 +247,98 @@ class RunBatch(unittest.TestCase):
                 recs = [json.loads(l) for l in f]
             self.assertEqual([r["spec"] for r in recs], ["1:missing_a", "2:missing_b"])
             self.assertTrue(all(r["status"] == "missing" for r in recs))
+
+class ReadSourceSoInclude(unittest.TestCase):
+    def test_follows_so_include_to_gz_target(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            man1 = os.path.join(tmp, "man1")
+            os.makedirs(man1)
+            target = os.path.join(man1, "pdftex.1.gz")
+            with gzip.open(target, "wb") as f:
+                f.write(b".TH PDFTEX 1\n.SH NAME\npdftex \\- PDF output from TeX\n")
+            stub = os.path.join(man1, "pdflatex.1")
+            with open(stub, "w", encoding="utf-8") as f:
+                f.write(".so man1/pdftex.1\n")
+            orig = convert.MAN_ROOT
+            convert.MAN_ROOT = tmp
+            try:
+                content = convert.read_source(stub)
+            finally:
+                convert.MAN_ROOT = orig
+            self.assertIn("PDF output from TeX", content)
+
+    def test_so_cycle_does_not_infinite_loop(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            man1 = os.path.join(tmp, "man1")
+            os.makedirs(man1)
+            a = os.path.join(man1, "a.1")
+            b = os.path.join(man1, "b.1")
+            with open(a, "w", encoding="utf-8") as f:
+                f.write(".so man1/b.1\n")
+            with open(b, "w", encoding="utf-8") as f:
+                f.write(".so man1/a.1\n")
+            orig = convert.MAN_ROOT
+            convert.MAN_ROOT = tmp
+            try:
+                content = convert.read_source(a)
+            finally:
+                convert.MAN_ROOT = orig
+            self.assertIn(".so ", content)
+
+    def test_follows_sibling_so_with_comments(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            man1 = os.path.join(tmp, "man1")
+            os.makedirs(man1)
+            with open(os.path.join(man1, "pdftex.1"), "w", encoding="utf-8") as f:
+                f.write(".TH PDFTEX 1\n.SH NAME\npdftex \\- PDF output from TeX\n")
+            stub = os.path.join(man1, "pdflatex.1")
+            with open(stub, "w", encoding="utf-8") as f:
+                f.write('\\" -*- nroff -*-\n. so pdftex.1 \\" alias\n')
+            orig = convert.MAN_ROOT
+            convert.MAN_ROOT = tmp
+            try:
+                content = convert.read_source(stub)
+            finally:
+                convert.MAN_ROOT = orig
+            self.assertIn("PDF output from TeX", content)
+
+    def test_rejects_path_traversal_and_absolute_so_targets(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            man_root = os.path.join(tmp, "man")
+            man1 = os.path.join(man_root, "man1")
+            os.makedirs(man1)
+            secret = os.path.join(tmp, "secret.txt")
+            with open(secret, "w", encoding="utf-8") as f:
+                f.write("TOP_SECRET\n")
+            rel_stub = os.path.join(man1, "rel.1")
+            abs_stub = os.path.join(man1, "abs.1")
+            with open(rel_stub, "w", encoding="utf-8") as f:
+                f.write(".so ../../secret.txt\n")
+            with open(abs_stub, "w", encoding="utf-8") as f:
+                f.write(f".so {secret}\n")
+            orig = convert.MAN_ROOT
+            convert.MAN_ROOT = man_root
+            try:
+                self.assertNotIn("TOP_SECRET", convert.read_source(rel_stub))
+                self.assertNotIn("TOP_SECRET", convert.read_source(abs_stub))
+            finally:
+                convert.MAN_ROOT = orig
+
+    def test_missing_so_target_returns_original_stub(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            man1 = os.path.join(tmp, "man1")
+            os.makedirs(man1)
+            stub = os.path.join(man1, "dangling.1")
+            with open(stub, "w", encoding="utf-8") as f:
+                f.write(".so man1/nonexistent.1\n")
+            orig = convert.MAN_ROOT
+            convert.MAN_ROOT = tmp
+            try:
+                content = convert.read_source(stub)
+            finally:
+                convert.MAN_ROOT = orig
+            self.assertEqual(content, ".so man1/nonexistent.1\n")
+
 
 if __name__ == "__main__":
     unittest.main()
