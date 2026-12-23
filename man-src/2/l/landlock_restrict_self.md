@@ -14,14 +14,11 @@ description: "landlock_restrict_self – enforce a Landlock ruleset"
 int syscall(SYS_landlock_restrict_self, int ruleset_fd,
             uint32_t flags);</code></pre><h2>DESCRIPTION</h2>
 <p>Once a Landlock ruleset is populated with the desired rules, the <b>landlock_restrict_self</b>() system call enforces this ruleset on the calling thread. See <b>landlock</b>(7) for a global overview.</p>
-<p>A thread can be restricted with multiple rulesets that are then composed together to form the thread's Landlock domain. This can be seen as a stack of rulesets but it is implemented in a more efficient way. A domain can only be updated in such a way that the constraints of each past and future composed rulesets will restrict the thread and its future children for their entire life. It is then possible to gradually enforce tailored access control policies with multiple independent rulesets coming from different sources (e.g., init system configuration, user session policy, built-in application policy). However, most applications should only need one call to <b>landlock_restrict_self</b>() and they should avoid arbitrary numbers of such calls because of the composed rulesets limit. Instead, developers are encouraged to build a single tailored ruleset with multiple calls to <b>landlock_add_rule</b>(2).</p>
+<p>A thread can be restricted with multiple rulesets that are then composed together to form the thread's Landlock domain. This can be seen as a stack of rulesets but it is implemented in a more efficient way. A domain can only be updated in such a way that the constraints of each past and future composed rulesets will restrict the thread and its future children for their entire life. It is then possible to gradually enforce tailored access control policies with multiple independent rulesets coming from different sources (e.g., init system configuration, user session policy, built-in application policy). However, most applications should only need one call to <b>landlock_restrict_self</b>() and they should avoid arbitrary numbers of such calls because of the composed rulesets limit. Instead, developers are encouraged to build a single tailored ruleset with multiple calls to <b><a href="/docs/linux/man/2-landlock_add_rule/">landlock_add_rule</a></b>(2).</p>
 <p>In order to enforce a ruleset, either the caller must have the <b>CAP_SYS_ADMIN</b> capability in its user namespace, or the thread must already have the <i>no_new_privs</i> bit set. As for <b><a href="/docs/linux/man/2-seccomp/">seccomp</a></b>(2), this avoids scenarios where unprivileged processes can affect the behavior of privileged children (e.g., because of set-user-ID binaries). If that bit was not already set by an ancestor of this thread, the thread must make the following call:</p>
-<dl> 
- 
-<dd> <pre>prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0);
-    </pre> </dd>
-</dl>
-<p><i>ruleset_fd</i> is a Landlock ruleset file descriptor obtained with <b>landlock_create_ruleset</b>(2) and fully populated with a set of calls to <b>landlock_add_rule</b>(2).</p>
+<div><pre>prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0);
+    </pre></div>
+<p><i>ruleset_fd</i> is a Landlock ruleset file descriptor obtained with <b><a href="/docs/linux/man/2-landlock_create_ruleset/">landlock_create_ruleset</a></b>(2) and fully populated with a set of calls to <b><a href="/docs/linux/man/2-landlock_add_rule/">landlock_add_rule</a></b>(2).</p>
 <p>By default, denied accesses originating from programs that sandbox themselves are logged via the audit subsystem. Such events typically indicate unexpected behavior, such as bugs or exploitation attempts. However, to avoid excessive logging, access requests denied by a domain not created by the originating program are not logged by default. The rationale is that programs should know their own behavior, but not necessarily the behavior of other programs. This default configuration is suitable for most programs that sandbox themselves. For specific use cases, the following flags allow programs to modify this default logging behavior.</p>
 <p>The <b>LANDLOCK_RESTRICT_SELF_LOG_SAME_EXEC_OFF</b> and <b>LANDLOCK_RESTRICT_SELF_LOG_NEW_EXEC_ON</b> flags apply to the newly created Landlock domain.</p>
 <dl> 
@@ -56,4 +53,4 @@ int syscall(SYS_landlock_restrict_self, int ruleset_fd,
 <p>Linux.</p> <h2>HISTORY</h2>
 <p>Linux 5.13.</p> <h2>EXAMPLES</h2>
 <p>See <b>landlock</b>(7).</p> <h2>SEE ALSO</h2>
-<p><b>landlock_create_ruleset</b>(2), <b>landlock_add_rule</b>(2), <b>landlock</b>(7)</p>
+<p><b><a href="/docs/linux/man/2-landlock_create_ruleset/">landlock_create_ruleset</a></b>(2), <b><a href="/docs/linux/man/2-landlock_add_rule/">landlock_add_rule</a></b>(2), <b>landlock</b>(7)</p>

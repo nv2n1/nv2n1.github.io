@@ -1,0 +1,26 @@
+# bulk batch 104 - 25 pages - fsopen .. statmount - 2026-12-23
+2:fsopen
+2:fspick
+2:futex_waitv
+2:in_pktinfo
+2:ioctl_fs
+2:ioctl_nsfs
+2:ip_mreq
+2:ip_mreq_source
+2:ip_mreqn
+2:landlock_add_rule
+2:landlock_create_ruleset
+2:landlock_restrict_self
+2:listmount
+2:memfd_secret
+2:mount_attr
+2:mount_setattr
+2:move_mount
+2:open_tree
+2:open_tree_attr
+2:pr_get_seccomp
+2:process_madvise
+2:quotactl_fd
+2:socket
+2:stat
+2:statmount

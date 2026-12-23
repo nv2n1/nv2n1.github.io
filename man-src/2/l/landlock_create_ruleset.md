@@ -15,31 +15,28 @@ description: "landlock_create_ruleset – create a new Landlock ruleset"
 int syscall(SYS_landlock_create_ruleset,
             const struct landlock_ruleset_attr *attr,
             size_t size , uint32_t flags);</code></pre><h2>DESCRIPTION</h2>
-<p>A Landlock ruleset identifies a set of rules (i.e., actions on objects). This <b>landlock_create_ruleset</b>() system call creates a new file descriptor which identifies a ruleset. This file descriptor can then be used by <b>landlock_add_rule</b>(2) and <b>landlock_restrict_self</b>(2). See <b>landlock</b>(7) for a global overview.</p>
+<p>A Landlock ruleset identifies a set of rules (i.e., actions on objects). This <b>landlock_create_ruleset</b>() system call creates a new file descriptor which identifies a ruleset. This file descriptor can then be used by <b><a href="/docs/linux/man/2-landlock_add_rule/">landlock_add_rule</a></b>(2) and <b><a href="/docs/linux/man/2-landlock_restrict_self/">landlock_restrict_self</a></b>(2). See <b>landlock</b>(7) for a global overview.</p>
 <p><i>attr</i> specifies the properties of the new ruleset. It points to the following structure:</p>
-<dl> 
- 
-<dd><pre>struct landlock_ruleset_attr {
+<div><pre>struct landlock_ruleset_attr {
     __u64 handled_access_fs;
     __u64 handled_access_net;
     __u64 scoped;
 };
-    </pre> </dd> 
+    </pre>  
  
-<dd><i>handled_access_fs</i> is a bitmask of handled filesystem actions (see <b>Filesystem actions</b> in <b>landlock</b>(7)).</dd> 
+<i>handled_access_fs</i> is a bitmask of handled filesystem actions (see <b>Filesystem actions</b> in <b>landlock</b>(7)). 
  
-<dd><i>handled_access_net</i> is a bitmask of handled network actions (see <b>Network actions</b> in <b>landlock</b>(7)).</dd> 
+<i>handled_access_net</i> is a bitmask of handled network actions (see <b>Network actions</b> in <b>landlock</b>(7)). 
  
-<dd><i>scoped</i> is a bitmask of scope flags (see <b>Scope flags</b> in <b>landlock</b>(7)).</dd> 
+<i>scoped</i> is a bitmask of scope flags (see <b>Scope flags</b> in <b>landlock</b>(7)). 
  
-<dd>This structure defines a set of <i>handled access rights</i>, a set of actions on different object types, which should be denied by default when the ruleset is enacted. Vice versa, access rights that are not specifically listed here are not going to be denied by this ruleset when it is enacted.</dd> 
+This structure defines a set of <i>handled access rights</i>, a set of actions on different object types, which should be denied by default when the ruleset is enacted. Vice versa, access rights that are not specifically listed here are not going to be denied by this ruleset when it is enacted. 
  
-<dd>For historical reasons, the <b>LANDLOCK_ACCESS_FS_REFER</b> right is always denied by default, even when its bit is not set in <i>handled_access_fs</i>. In order to add new rules with this access right, the bit must still be set explicitly (see <b>Filesystem actions</b> in <b>landlock</b>(7)).</dd> 
+For historical reasons, the <b>LANDLOCK_ACCESS_FS_REFER</b> right is always denied by default, even when its bit is not set in <i>handled_access_fs</i>. In order to add new rules with this access right, the bit must still be set explicitly (see <b>Filesystem actions</b> in <b>landlock</b>(7)). 
  
-<dd>The explicit listing of <i>handled access rights</i> is required for backwards compatibility reasons. In most use cases, processes that use Landlock will <i>handle</i> a wide range or all access rights that they know about at build time (and that they have tested with a kernel that supported them all).</dd> 
+The explicit listing of <i>handled access rights</i> is required for backwards compatibility reasons. In most use cases, processes that use Landlock will <i>handle</i> a wide range or all access rights that they know about at build time (and that they have tested with a kernel that supported them all). 
  
-<dd>This structure can grow in future Landlock versions.</dd>
-</dl>
+This structure can grow in future Landlock versions.</div>
 <p><i>size</i> must be specified as <i>sizeof(struct landlock_ruleset_attr)</i> for compatibility reasons.</p>
 <p><i>flags</i> must be 0 if <i>attr</i> is used. Otherwise, <i>flags</i> can be set to:</p>
 <dl> 
@@ -77,4 +74,4 @@ int syscall(SYS_landlock_create_ruleset,
 <p>Linux.</p> <h2>HISTORY</h2>
 <p>Linux 5.13.</p> <h2>EXAMPLES</h2>
 <p>See <b>landlock</b>(7).</p> <h2>SEE ALSO</h2>
-<p><b>landlock_add_rule</b>(2), <b>landlock_restrict_self</b>(2), <b>landlock</b>(7)</p>
+<p><b><a href="/docs/linux/man/2-landlock_add_rule/">landlock_add_rule</a></b>(2), <b><a href="/docs/linux/man/2-landlock_restrict_self/">landlock_restrict_self</a></b>(2), <b>landlock</b>(7)</p>

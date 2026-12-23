@@ -22,10 +22,10 @@ struct mnt_id_req {
     __u64  param;   /* The next mnt_id we want to find */
 };</code></pre><p>Note: glibc provides no wrapper for listmount(), necessitating the use of <a href="/docs/linux/man/2-syscall/">syscall</a>(2).</p><h2>DESCRIPTION</h2>
 <p>To access the mounts in your namespace, you must have CAP_SYS_ADMIN in the user namespace.</p>
-<p>This function returns a list of mount IDs under the <b>req.mnt_id</b>. This is meant to be used in conjuction with <b>statmount</b>(2) in order to provide a way to iterate and discover mounted file systems.</p> <h3>The mnt_id_req structure</h3>
+<p>This function returns a list of mount IDs under the <b>req.mnt_id</b>. This is meant to be used in conjuction with <b><a href="/docs/linux/man/2-statmount/">statmount</a></b>(2) in order to provide a way to iterate and discover mounted file systems.</p> <h3>The mnt_id_req structure</h3>
 <p><i>req.size</i> is used by the kernel to determine which struct <i>mnt_id_req</i> is being passed in, it should always be set to <i>sizeof(struct mnt_id_req)</i>.</p>
-<p><i>req.mnt_id</i> is the parent mnt_id that we will list from, which can either be <b>LSMT_ROOT</b> which means the root mount of the current mount namespace, or a mount ID obtained from either <b><a href="/docs/linux/man/2-statx/">statx</a></b>(2) using <b>STATX_MNT_ID_UNIQUE</b> or from <b>listmount</b>(2)<b>.</b></p>
-<p><i>req.param</i> is used to tell the kernel what mount ID to start the list from. This is useful if multiple calls to <b>listmount</b>(2) are required. This can be set to the last mount ID returned in order to resume from a previous spot in the list.</p> <h2>RETURN VALUE</h2>
+<p><i>req.mnt_id</i> is the parent mnt_id that we will list from, which can either be <b>LSMT_ROOT</b> which means the root mount of the current mount namespace, or a mount ID obtained from either <b><a href="/docs/linux/man/2-statx/">statx</a></b>(2) using <b>STATX_MNT_ID_UNIQUE</b> or from <b><a href="/docs/linux/man/2-listmount/">listmount</a></b>(2)<b>.</b></p>
+<p><i>req.param</i> is used to tell the kernel what mount ID to start the list from. This is useful if multiple calls to <b><a href="/docs/linux/man/2-listmount/">listmount</a></b>(2) are required. This can be set to the last mount ID returned in order to resume from a previous spot in the list.</p> <h2>RETURN VALUE</h2>
 <p>On success, the number of entries filled into <i>mnt_ids</i> is returned; 0 if there are no more mounts left. On error, -1 is returned, and <i>errno</i> is set to indicate the error.</p> <h2>ERRORS</h2>
 <dl> 
 <dt><b>EPERM</b></dt> 
@@ -44,4 +44,4 @@ struct mnt_id_req {
 <dd>Out of memory (i.e., kernel memory).</dd>
 </dl> <h2>STANDARDS</h2>
 <p>Linux.</p> <h2>SEE ALSO</h2>
-<p><b>statmount</b>(2), <b><a href="/docs/linux/man/2-statx/">statx</a></b>(2)</p>
+<p><b><a href="/docs/linux/man/2-statmount/">statmount</a></b>(2), <b><a href="/docs/linux/man/2-statx/">statx</a></b>(2)</p>

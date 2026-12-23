@@ -75,7 +75,7 @@ int socket(int domain, int type, int protocol);</code></pre><h2>DESCRIPTION</h2>
 <p>The manifest constants used under 4.x BSD for protocol families are <b>PF_UNIX</b>, <b>PF_INET</b>, and so on, while <b>AF_UNIX</b>, <b>AF_INET</b>, and so on are used for address families. However, already the BSD man page promises: &quot;The protocol family generally is the same as the address family&quot;, and subsequent standards use AF_* everywhere.</p>
 <dl> 
 <dt><b>SOCK_NONBLOCK</b></dt> 
-<dd></dd> 
+ 
 <dt><b>SOCK_CLOEXEC</b></dt> 
 <dd>POSIX.1-2024.</dd>
 </dl> <h2>EXAMPLES</h2>

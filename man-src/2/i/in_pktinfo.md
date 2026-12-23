@@ -24,4 +24,4 @@ struct in_pktinfo {
 <p><i>.ipi_addr</i> is ignored.</p> <h2>STANDARDS</h2>
 <p>Linux.</p> <h2>HISTORY</h2>
 <p>Linux 2.2.</p> <h2>SEE ALSO</h2>
-<p><b>IP_PKTINFO</b>(2const), <b><a href="/docs/linux/man/2-setsockopt/">setsockopt</a></b>(2), <b><a href="/docs/linux/man/7-ip/">ip</a></b>(7)</p>
+<p><b><a href="/docs/linux/man/2-ip_pktinfo/">IP_PKTINFO</a></b>(2const), <b><a href="/docs/linux/man/2-setsockopt/">setsockopt</a></b>(2), <b><a href="/docs/linux/man/7-ip/">ip</a></b>(7)</p>

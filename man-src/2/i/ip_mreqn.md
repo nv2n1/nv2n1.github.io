@@ -33,4 +33,4 @@ struct ip_mreq {
 <dt><i>ip_mreq</i></dt> 
 <dd>Linux 1.2.</dd>
 </dl> <h2>SEE ALSO</h2>
-<p><b>IP_ADD_MEMBERSHIP</b>(2const), <b>IP_DROP_MEMBERSHIP</b>(2const), <b>IP_MULTICAST_IF</b>(2const), <b><a href="/docs/linux/man/7-ip/">ip</a></b>(7)</p>
+<p><b><a href="/docs/linux/man/2-ip_add_membership/">IP_ADD_MEMBERSHIP</a></b>(2const), <b><a href="/docs/linux/man/2-ip_drop_membership/">IP_DROP_MEMBERSHIP</a></b>(2const), <b><a href="/docs/linux/man/2-ip_multicast_if/">IP_MULTICAST_IF</a></b>(2const), <b><a href="/docs/linux/man/7-ip/">ip</a></b>(7)</p>

@@ -24,8 +24,8 @@ struct futex_waitv {
 	u32  flags;       /* Flags for this waiter */
 	u32  __reserved;  /* Align to u64 */
 };</code></pre><h2>DESCRIPTION</h2>
-<p>Implements the FUTEX_WAIT_MULTIPLE operation, analogous to a synchronous atomic parallel <b>FUTEX_WAIT</b>(2const) or <b>FUTEX_WAIT_PRIVATE</b> on up to <b>FUTEX_WAITV_MAX</b> futex words. For an overview of futexes, see <b><a href="/docs/linux/man/7-futex/">futex</a></b>(7); for a description of the general interface, see <b><a href="/docs/linux/man/2-futex/">futex</a></b>(2); for general minutiae of futex waiting, see the page above.</p>
-<p>This operation tests that the values at the futex words <i>waiters</i>[].<i>uaddr[0]</i> still contain respective expected values <i>waiters</i>[].<i>val</i>, and if so, sleeps waiting for a <b>FUTEX_WAKE</b>(2const) operation on any of the futex words, and returns the index of <i>a</i> waiter whose futex was woken.</p>
+<p>Implements the FUTEX_WAIT_MULTIPLE operation, analogous to a synchronous atomic parallel <b><a href="/docs/linux/man/2-futex_wait/">FUTEX_WAIT</a></b>(2const) or <b>FUTEX_WAIT_PRIVATE</b> on up to <b>FUTEX_WAITV_MAX</b> futex words. For an overview of futexes, see <b><a href="/docs/linux/man/7-futex/">futex</a></b>(7); for a description of the general interface, see <b><a href="/docs/linux/man/2-futex/">futex</a></b>(2); for general minutiae of futex waiting, see the page above.</p>
+<p>This operation tests that the values at the futex words <i>waiters</i>[].<i>uaddr[0]</i> still contain respective expected values <i>waiters</i>[].<i>val</i>, and if so, sleeps waiting for a <b><a href="/docs/linux/man/2-futex_wake/">FUTEX_WAKE</a></b>(2const) operation on any of the futex words, and returns the index of <i>a</i> waiter whose futex was woken.</p>
 <p>If the thread starts to sleep, it is considered a waiter on all given futex words. If any of the futex values do not match their respective <i>waiters</i>[].<i>val</i>, the call fails immediately with the error <b>EAGAIN</b>.</p>
 <p>If <i>timeout</i> is NULL, the call blocks indefinitely. Otherwise, <i>*timeout</i> specifies a deadline measured against clock <i>clockid</i>. This interval will be rounded up to the system clock granularity, and is guaranteed not to expire early.</p>
 <p>The following clocks are supported:</p>
@@ -35,7 +35,7 @@ struct futex_waitv {
 <dt><b>CLOCK_REALTIME</b></dt> 
 
 </dl>
-<p>Futex words to monitor are given by <i>struct futex_waitv</i>, whose fields are analogous to <b>FUTEX_WAIT</b>(2const) parameters, except <i>.__reserved</i> must be 0 and <i>.flags</i> must contain exactly one size flag, ORed with some other flags.</p>
+<p>Futex words to monitor are given by <i>struct futex_waitv</i>, whose fields are analogous to <b><a href="/docs/linux/man/2-futex_wait/">FUTEX_WAIT</a></b>(2const) parameters, except <i>.__reserved</i> must be 0 and <i>.flags</i> must contain exactly one size flag, ORed with some other flags.</p>
 <dl> 
 <dt><b>FUTEX2_SIZE_U32</b></dt> 
 <dd><i>.val</i> and <i>.uaddr[]</i> are 32-bit unsigned integers.</dd> 
@@ -52,7 +52,7 @@ struct futex_waitv {
 <dd>Futexes are placed on the NUMA node given by the NUMA word. Futexes without this flag are placed on a random node.</dd></dl>
 <dl> 
 <dt><b>FUTEX2_PRIVATE</b></dt> 
-<dd>By default, the futex is shared (like <b>FUTEX_WAIT</b>(2const)), and can be accessed by multiple processes; this flag waits on a private futex word, where all users must use the same virtual memory map (like <b>FUTEX_WAIT_PRIVATE</b>; this most often means they are part of the same process). Private futexes are faster than shared ones.</dd>
+<dd>By default, the futex is shared (like <b><a href="/docs/linux/man/2-futex_wait/">FUTEX_WAIT</a></b>(2const)), and can be accessed by multiple processes; this flag waits on a private futex word, where all users must use the same virtual memory map (like <b>FUTEX_WAIT_PRIVATE</b>; this most often means they are part of the same process). Private futexes are faster than shared ones.</dd>
 </dl>
 <p>Programs should assign to <i>.uaddr</i> by casting a pointer to <i>uintptr_t</i>.</p> <h2>RETURN VALUE</h2>
 <p>Returns an index to an arbitrary entry in <i>waiters</i> corresponding to some woken-up futex. This implies no information about other waiters.</p>
@@ -185,5 +185,5 @@ main(void)
 	}
 }
 </pre> <h2>SEE ALSO</h2>
-<p><b><a href="/docs/linux/man/2-futex/">futex</a></b>(2), <b>FUTEX_WAIT</b>(2const), <b>FUTEX_WAKE</b>(2const), <b><a href="/docs/linux/man/7-futex/">futex</a></b>(7)</p>
+<p><b><a href="/docs/linux/man/2-futex/">futex</a></b>(2), <b><a href="/docs/linux/man/2-futex_wait/">FUTEX_WAIT</a></b>(2const), <b><a href="/docs/linux/man/2-futex_wake/">FUTEX_WAKE</a></b>(2const), <b><a href="/docs/linux/man/7-futex/">futex</a></b>(7)</p>
 <p>Kernel source file <i>Documentation/userspace-api/futex2.rst</i></p>

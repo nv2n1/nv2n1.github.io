@@ -12,17 +12,17 @@ description: "ioctl_nsfs – ioctl() operations for Linux namespaces"
 #include &lt;sys/ioctl.h&gt;
 int ioctl(int fd, unsigned long op, ...);</code></pre><h2>DESCRIPTION</h2> <h3>Discovering namespace relationships</h3>
 <dl> 
-<dt><b>NS_GET_USERNS</b>(2const)</dt> 
+<dt><b><a href="/docs/linux/man/2-ns_get_userns/">NS_GET_USERNS</a></b>(2const)</dt> 
  
-<dt><b>NS_GET_PARENT</b>(2const)</dt> 
+<dt><b><a href="/docs/linux/man/2-ns_get_parent/">NS_GET_PARENT</a></b>(2const)</dt> 
 
 </dl> <h3>Discovering the namespace type</h3>
 <dl> 
-<dt><b>NS_GET_NSTYPE</b>(2const)</dt> 
+<dt><b><a href="/docs/linux/man/2-ns_get_nstype/">NS_GET_NSTYPE</a></b>(2const)</dt> 
 
 </dl> <h3>Discovering the owner of a user namespace</h3>
 <dl> 
-<dt><b>NS_GET_OWNER_UID</b>(2const)</dt> 
+<dt><b><a href="/docs/linux/man/2-ns_get_owner_uid/">NS_GET_OWNER_UID</a></b>(2const)</dt> 
 
 </dl> <h2>ERRORS</h2>
 <dl> 
