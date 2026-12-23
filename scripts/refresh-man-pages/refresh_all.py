@@ -65,10 +65,10 @@ def is_artifact_add(sec, name, installed_by_sec):
         return name[3:] in installed_by_sec.get(sec, set())
     if "linux-gnu" in name:
         return True
-    m = re.match(r"^(.+)-\d+$", name)
+    m = re.match(r"^(.+?)[.-]?\d+(?:[.-]\d+)*$", name)
     if m:
-        # version-pinned duplicate (gcc-15, gcov-dump-15, ...) when the
-        # unpinned page is also installed
+        # version-pinned duplicate (gcc-15, gcov-dump-15, perl5.42.3, ...)
+        # when the unversioned page is also installed
         return m.group(1) in installed_by_sec.get(sec, set())
     return False
 
@@ -187,16 +187,16 @@ def sync_manifest(manifest_path, desc_updates, new_entries, additions_path=None)
         add_lines.append(json.dumps(rec, ensure_ascii=False) + "\n")
         added += 1
     if additions_path is not None:
-        if add_lines:
-            mode = "a" if os.path.isfile(additions_path) else "w"
-            parent = os.path.dirname(os.path.abspath(additions_path))
-            os.makedirs(parent, exist_ok=True)
-            with open(additions_path, mode, encoding="utf-8") as af:
-                af.writelines(add_lines)
-        if updated == 0:
-            return 0, added
+        mode = "a" if os.path.isfile(additions_path) else "w"
+        parent = os.path.dirname(os.path.abspath(additions_path))
+        os.makedirs(parent, exist_ok=True)
+        with open(additions_path, mode, encoding="utf-8") as af:
+            af.writelines(add_lines)
     else:
         out_lines.extend(add_lines)
+
+    if updated == 0 and added == 0:
+        return 0, 0
 
     if updated == 0 and added == 0:
         return 0, 0
@@ -303,6 +303,10 @@ def build_specs(manifest_entries, installed_by_sec, sections=None,
         specs = load_batch_file(batch_file)
         if sec_filter:
             specs = [s for s in specs if s[0] in sec_filter]
+        existing_targets = existing_targets or set()
+        specs = [s for s in specs
+                 if s[2] != "add"
+                 or f"{s[0]}/{s[1][0].lower()}/{s[1].lower()}.md" not in existing_targets]
     else:
         specs = []
         installed_lower = {
@@ -823,7 +827,7 @@ def cmd_run(args):
         res = apply_chunk_results(
             rendered_dir, repo_root, dry_run=args.dry_run,
             max_changed=remaining_budget, max_lines=remaining_lines,
-            max_pages=getattr(args, "max_pages", 50),
+            max_pages=args.max_pages,
         )
         totals["converted"] += res["converted"]
         totals["updated"] += res["updated"]

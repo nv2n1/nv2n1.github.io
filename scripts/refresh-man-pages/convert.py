@@ -406,6 +406,20 @@ def render(sec, name, known, mode="update"):
         if merged == body:
             break
         body = merged
+    # remaining dt-less lists (not adjacent to a preceding list): unwrap to
+    # plain flow content so no dt-less <dl> reaches the rendered pages
+    dtless_left = re.compile(r"<dl>((?:(?!</?dl)(?!<dt).)*)</dl>", re.S)
+
+    def unwrap_dtless(m):
+        inner = m.group(1).replace("<dd>", "").replace("</dd>", "")
+        return f"<div>{inner.strip()}</div>"
+
+    while True:
+        prev = body
+        body = re.sub(r"<dl>((?:(?!</?dl)(?!<dt).)*)</dl>",
+                      unwrap_dtless, body, flags=re.S)
+        if body == prev:
+            break
     body = re.sub(r"\n{3,}", "\n\n", body).strip()
     # en dash in the leading NAME line, like the existing pages; drop a
     # dangling list comma before the dash (upstream typos)

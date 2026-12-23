@@ -401,3 +401,16 @@ class SyncManifestAdditionsTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ArtifactAddTests(unittest.TestCase):
+    def test_version_pinned_names(self):
+        installed = {"perl", "gcc", "gcov-dump", "ctags", "utf", "base"}
+        cases = {"perl5.42.3": True, "gcc-15": True, "gcov-dump-15": True,
+                 "ctags-universal": False, "sha1sum": False, "b2sum": False,
+                 "utf8": True, "7z": False, "2to3": False, "md5sum": False,
+                 "dvilj4": False, "ps2pdf14": False, "bibtex8": False,
+                 "gsdj500": False}
+        for name, exp in cases.items():
+            self.assertEqual(refresh_all.is_artifact_add(1, name, {1: installed}), exp,
+                             f"unexpected artifact verdict for {name}")
