@@ -87,4 +87,4 @@ struct fs_disk_quota {
 </dl> <h2>STANDARDS</h2>
 <p>Linux.</p> <h2>HISTORY</h2>
 <p>Linux.</p> <h2>SEE ALSO</h2>
-<p><b>Q_XGETQUOTA</b>(2const), <b>Q_XGETNEXTQUOTA</b>(2const), <b>Q_XSETQLIM</b>(2const)</p>
+<p><b><a href="/docs/linux/man/2-q_xgetquota/">Q_XGETQUOTA</a></b>(2const), <b><a href="/docs/linux/man/2-q_xgetnextquota/">Q_XGETNEXTQUOTA</a></b>(2const), <b><a href="/docs/linux/man/2-q_xsetqlim/">Q_XSETQLIM</a></b>(2const)</p>

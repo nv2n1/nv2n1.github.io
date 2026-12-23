@@ -53,4 +53,4 @@ struct dqblk {
 </dl> <h2>STANDARDS</h2>
 <p>Linux.</p> <h2>HISTORY</h2>
 <p>Linux 2.4.22.</p> <h2>SEE ALSO</h2>
-<p><b>Q_GETQUOTA</b>(2const), <b>Q_SETQUOTA</b>(2const), <b>nextdqblk</b>(2type)</p>
+<p><b><a href="/docs/linux/man/2-q_getquota/">Q_GETQUOTA</a></b>(2const), <b><a href="/docs/linux/man/2-q_setquota/">Q_SETQUOTA</a></b>(2const), <b>nextdqblk</b>(2type)</p>

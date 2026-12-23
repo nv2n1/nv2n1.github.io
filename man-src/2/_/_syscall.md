@@ -15,18 +15,15 @@ desired system call</code></pre><h2>DESCRIPTION</h2>
 
 <pre>_syscall<i>X</i>(<i>type</i>,<i>name</i>,<i>type1</i>,<i>arg1</i>,<i>type2</i>,<i>arg2</i>,...)
 </pre><p>where</p>
-<dl> 
+<div><i>X</i> is 0–6, which are the number of arguments taken by the system call 
  
-<dd><i>X</i> is 0–6, which are the number of arguments taken by the system call</dd> 
+<i>type</i> is the return type of the system call 
  
-<dd><i>type</i> is the return type of the system call</dd> 
+<i>name</i> is the name of the system call 
  
-<dd><i>name</i> is the name of the system call</dd> 
+<i>typeN</i> is the Nth argument's type 
  
-<dd><i>typeN</i> is the Nth argument's type</dd> 
- 
-<dd><i>argN</i> is the name of the Nth argument</dd>
-</dl>
+<i>argN</i> is the name of the Nth argument</div>
 <p>These macros create a function called <i>name</i> with the arguments you specify. Once you include the _syscall() in your source file, you call the system call by <i>name</i>.</p> <h2>FILES</h2>
 <p><i>/usr/include/linux/unistd.h</i></p> <h2>STANDARDS</h2>
 <p>Linux.</p> <h2>HISTORY</h2>

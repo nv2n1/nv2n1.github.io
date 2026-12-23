@@ -8,30 +8,29 @@ url: "/docs/linux/man/1-xetex/"
 description: "xetex – extended TeX with native support for Unicode, OpenType, system fonts"
 ---
 
-<p> xetex &#8211; extended TeX with native support for Unicode, OpenType, system fonts </p>
-<h2>SYNOPSIS</h2>
-<p> <code>xetex</code> [<i>options</i>] [<i></i><code>&amp;</code>format] [<i>file</i>|<i></i><code>\</code>commands]</p>
-<h2>DESCRIPTION</h2>
-<p> XeTeX (<code>xetex</code>) is a TeX engine with native support for Unicode, OpenType, and system-installed fonts, using third-party libraries (such as ICU, HarfBuzz, and Freetype). It was developed by Jonathan Kew for SIL. </p>
-<p> XeTeX includes the e-TeX extensions and many extensions from pdfTeX, sometimes with different primitive names. </p>
-<p> XeTeX is now released as part of TeX Live &lt;<a rel="nofollow" href="https://tug.org/texlive">https://tug.org/texlive</a>&gt;.</p>
-<h2>OPTIONS</h2>
-<p> XeTeX&#8217;s handling of its command-line arguments is similar to that of the other TeX programs in the Web2C implementation. Here we list only additions/deletions of command line options which are specific to XeTeX; see <a href="/docs/linux/man/1-etex/">etex</a>(1) for common options. Additions:</p>
-<dl>
-<dt><code>-no-pdf</code></dt>
-<dd> Generate XeTeX&#8217;s extended DVI (.xdv) output instead of pdf.</dd>
-<dt><code>-output-driver</code><i>&nbsp;cmd</i></dt>
-<dd> Run <i>cmd</i> instead of xdvipdfmx to translate xdv to pdf.</dd>
-<dt><code>-papersize</code><i>&nbsp;string</i></dt>
-<dd> Set pdf media size to <i>string</i>.</dd></dl>
-<p> Removals: <code>-draftmode</code>, <code>-enc</code>, <code>-ipc</code>, <code>-ipc-start</code>, <code>-translate-file</code>.</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-tex/">tex</a></code>(1), <code><a href="/docs/linux/man/1-etex/">etex</a></code>(1), <code><a href="/docs/linux/man/1-latex/">latex</a></code>(1).<br/>
- Home page: &lt;<a rel="nofollow" href="https://tug.org/xetex">https://tug.org/xetex</a>&gt;<br/>
- CTAN page: &lt;<a rel="nofollow" href="https://ctan.org/pkg/xetex">https://ctan.org/pkg/xetex</a>&gt;<br/>
- Reference manual: &lt;<a rel="nofollow" href="https://ctan.org/pkg/xetexref">https://ctan.org/pkg/xetexref</a>&gt;</p>
-<h2>AUTHORS</h2>
-<p> XeTeX is maintained by Jonathan Kew and others.<br/>
- Public discussion list: &lt;<a rel="nofollow" href="http://lists.tug.org/xetex">http://lists.tug.org/xetex</a>&gt;<br/>
- Bug reports: &lt;<a rel="nofollow" href="http://sourceforge.net/p/xetex/bugs/">http://sourceforge.net/p/xetex/bugs/</a>&gt; </p>
-<p> This manual page was written by Karl Berry. It is released to the public domain. </p>
+<p>xetex – extended TeX with native support for Unicode, OpenType, system fonts</p> <h2>SYNOPSIS</h2>
+<pre><code>xetex [options] [&amp;format]
+    [file|\commands]</code></pre><h2>DESCRIPTION</h2>
+<p>XeTeX (<b>xetex</b>) is a TeX engine with native support for Unicode, OpenType, and system-installed fonts, using third-party libraries such as ICU, HarfBuzz, and FreeType. It outputs an extended dvi format (xdv), which by default is translated to pdf by <b><a href="/docs/linux/man/1-xdvipdfmx/">xdvipdfmx</a></b>(1).</p>
+<p>XeTeX includes the e-TeX extensions and many extensions from pdfTeX, sometimes using different primitive names.</p> <h2>OPTIONS</h2>
+<p>For the common TeX command-line options and handling, see <b><a href="/docs/linux/man/1-tex/">tex</a></b>(1). The following XeTeX-specific options are also supported:</p>
+<dl> 
+<dt><b>-no-pdf</b></dt> 
+<dd>Generate XeTeX's extended DVI (.xdv) output instead of pdf.</dd> 
+<dt><b>-output-driver</b><i> cmd</i></dt> 
+<dd>Run <i>cmd</i> instead of xdvipdfmx to translate xdv to pdf.</dd> 
+<dt><b>-papersize</b><i> string</i></dt> 
+<dd>Set pdf media size to <i>string</i>.</dd>
+</dl>
+<p>Options removed: <b>-draftmode</b>, <b>-enc</b>, <b>-ipc</b>, <b>-ipc-start</b>, <b>-translate-file</b>.</p> <h2>ENVIRONMENT</h2>
+<p>See <b><a href="/docs/linux/man/1-tex/">tex</a></b>(1) and <b><a href="/docs/linux/man/1-pdftex/">pdftex</a></b>(1).</p> <h2>FILES</h2>
+<p>See <b><a href="/docs/linux/man/1-tex/">tex</a></b>(1). Also:</p>
+<dl> 
+<dt><i>$TEXMFMAIN/tex/generic/tex-ini-files/xetex.ini</i></dt> 
+<dd>The driver file that builds the plain format file for XeTeX, <i>xetex.fmt</i>, in TeX Live.</dd>
+</dl> <h2>BUGS</h2>
+<p>See <b><a href="/docs/linux/man/1-tex/">tex</a></b>(1).</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-tex/">tex</a></b>(1), <b><a href="/docs/linux/man/1-dvipdfmx/">dvipdfmx</a></b>(1), <b><a href="/docs/linux/man/1-etex/">etex</a></b>(1), <b><a href="/docs/linux/man/1-latex/">latex</a></b>(1), <b><a href="/docs/linux/man/1-luatex/">luatex</a></b>(1), <b><a href="/docs/linux/man/1-pdftex/">pdftex</a></b>(1).</p>
+<p><i>TUGboat</i> articles by Jonathan Kew: https://tug.org/TUGboat/listauthor.html#Kew,Jonathan <br/> Home page: https://tug.org/xetex <br/> XeTeX package page on CTAN: https://ctan.org/pkg/xetex <br/> XeTeX reference manual: https://ctan.org/pkg/xetexref <br/> Web2c manual: https://tug.org/web2c <br/> Kpathsea manual: https://tug.org/kpathsea <br/> Sources for the TeX-world literate programs, as pdf, including XeTeX: https://ctan.org/pkg/knuth-pdf</p> <h2>AUTHORS</h2>
+<p>XeTeX was created and is maintained by Jonathan Kew and others. It is released as part of TeX Live. This manual page was written by Karl Berry. It is released to the public domain.</p>
+<p>Bug reports: https://sourceforge.net/p/xetex/bugs/ <br/> Public discussion list for pdfTeX-specific issues: https://lists.tug.org/pdftex <br/> Public discussion list for TeX Live: https://lists.tug.org/tex-live <br/> Public discussion list for all things TeX: https://lists.tug.org/texhax</p>

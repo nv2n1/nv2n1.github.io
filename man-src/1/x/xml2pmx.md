@@ -5,24 +5,23 @@ name: "xml2pmx"
 section: "1"
 letter: "x"
 url: "/docs/linux/man/1-xml2pmx/"
-description: "xml2pmx translates MusicXML files to input suitable for PMX processing"
+description: "xml2pmx – translates MusicXML files to input suitable for PMX processing"
 ---
 
-<p> xml2pmx translates MusicXML files to input suitable for PMX processing </p>
-<h2>SYNOPSIS</h2>
-<p> <code>xml2pmx </code> [<code>-v | --version | -h | --help</code>] </p>
-<p> <code>xml2pmx </code> <i>input</i>.xml <i>output</i>.pmx [ p | d | v | s | l ] .. </p>
-<p> The <code>musixtex.lua</code> script from version 0.23 supports <code>xml2pmx</code> as a pre-preprocessor for MusicXML files. </p>
-<h2>OPTIONS</h2>
-<p> The meanings of the letter options are as follows: </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;p&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XML parser output;&nbsp;not recommended unless the terminal window process has enough storage </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;d&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;information on&nbsp;&quot;directions&quot;&nbsp;(dynamical marks etc)&nbsp;&nbsp; </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;v&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;distribution of voices over instruments and measures&nbsp; </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;s&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;statistics of MusicXML tags like&nbsp;&lt;note&gt;,&nbsp;&lt;measure&gt;&nbsp;etc&nbsp; </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for extracting lyrics in a separate file&nbsp;&nbsp; </p>
-<h2>BUGS</h2>
-<p> <code>xml2pmx </code> processes input in UTF-8 encoding only. MusicXML files in UTF-16 encoding should be converted using, for example, <code>recode</code> (in Unix-like systems) or by importing into an editor like <code>notepad</code> and saving in UTF-8 encoding. </p>
-<h2>SEE ALSO</h2>
-<p> <code>pmx</code>(1) <code>obc</code>(1) <code><a href="/docs/linux/man/1-musixtex/">musixtex</a></code>(1) <code><a href="/docs/linux/man/1-recode/">recode</a></code>(1) </p>
-<h2>AUTHORS</h2>
-<p> This man page was written by Bob Tennent &lt;rdt [at] cs.queensu.ca&gt;. <code>xml2pmx</code> was written by Dieter Gloetzel &lt;d.gloetzel [at] web.de&gt; and adapted for compilation by obc (the Oxford Oberon Compiler) by Mike Spivey &lt;mike [at] cs.ox.ac.uk&gt;. </p>
+<p>xml2pmx – translates MusicXML files to input suitable for PMX processing</p>
+ <h2>SYNOPSIS</h2>
+<p>xml2pmx [-v | --version | -h | --help]</p><p>xml2pmx input.xml output.pmx [ p | d | v | s | l ] ..</p><h2>DESCRIPTION</h2>
+<p>The <b>musixtex.lua</b> script from version 0.23 supports <b>xml2pmx</b> as a pre-preprocessor for MusicXML files.</p>
+ <h2>OPTIONS</h2>
+<p>The meanings of the letter options are as follows:</p>
+<p> <br/> p XML parser output; not recommended unless the terminal window process has enough storage</p>
+<p> <br/> d information on &quot;directions&quot; (dynamical marks etc)</p>
+<p> <br/> v distribution of voices over instruments and measures</p>
+<p> <br/> s statistics of MusicXML tags like &lt;note&gt;, &lt;measure&gt; etc</p>
+<p> <br/> l for extracting lyrics in a separate file</p>
+ <h2>BUGS</h2>
+<p><b>xml2pmx</b> processes input in UTF-8 encoding only. MusicXML files in UTF-16 encoding should be converted using, for example, <b>recode</b> (in Unix-like systems) or by importing into an editor like <b>notepad</b> and saving in UTF-8 encoding.</p>
+ <h2>SEE ALSO</h2>
+<p><b>pmx</b>(1) <b>obc</b>(1) <b><a href="/docs/linux/man/1-musixtex/">musixtex</a></b>(1) <b><a href="/docs/linux/man/1-recode/">recode</a></b>(1)</p>
+ <h2>AUTHORS</h2>
+<p>This man page was written by Bob Tennent &lt;rdt@cs.queensu.ca&gt;. <b>xml2pmx</b> was written by Dieter Gloetzel &lt;d.gloetzel@web.de&gt; and adapted for compilation by obc (the Oxford Oberon Compiler) by Mike Spivey &lt;mike@cs.ox.ac.uk&gt;.</p>

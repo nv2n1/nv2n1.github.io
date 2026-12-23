@@ -33,7 +33,7 @@ int epoll_pwait2(int n;
 <dd>the timeout expires.</dd>
 </dl>
 <p>Note that the <i>timeout</i> interval will be rounded up to the system clock granularity, and kernel scheduling delays mean that the blocking interval may overrun by a small amount. Specifying a <i>timeout</i> of -1 causes <b>epoll_wait</b>() to block indefinitely, while specifying a <i>timeout</i> equal to zero causes <b>epoll_wait</b>() to return immediately, even if no events are available.</p>
-<p>The <i>struct epoll_event</i> is described in <b>epoll_event</b>(3type).</p>
+<p>The <i>struct epoll_event</i> is described in <b><a href="/docs/linux/man/3-epoll_event/">epoll_event</a></b>(3type).</p>
 <p>The <i>data</i> field of each returned <i>epoll_event</i> structure contains the same data as was specified in the most recent call to <b><a href="/docs/linux/man/2-epoll_ctl/">epoll_ctl</a></b>(2) (<b>EPOLL_CTL_ADD</b>, <b>EPOLL_CTL_MOD</b>) for the corresponding open file descriptor.</p>
 <p>The <i>events</i> field is a bit mask that indicates the events that have occurred for the corresponding open file description. See <b><a href="/docs/linux/man/2-epoll_ctl/">epoll_ctl</a></b>(2) for a list of the bits that may appear in this mask.</p> <h3>epoll_pwait()</h3>
 <p>The relationship between <b>epoll_wait</b>() and <b>epoll_pwait</b>() is analogous to the relationship between <b><a href="/docs/linux/man/2-select/">select</a></b>(2) and <b><a href="/docs/linux/man/2-pselect/">pselect</a></b>(2): like <b><a href="/docs/linux/man/2-pselect/">pselect</a></b>(2), <b>epoll_pwait</b>() allows an application to safely wait until either a file descriptor becomes ready or until a signal is caught.</p>

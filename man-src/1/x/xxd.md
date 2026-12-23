@@ -14,7 +14,7 @@ description: "xxd – make a hex dump or do the reverse."
   xxd [options] [infile [outfile]]
   
   xxd -r[evert] [options] [infile [outfile]]</code></pre><h2>DESCRIPTION</h2>
-<p><i>xxd</i> creates a hex dump of a given file or standard input. It can also convert a hex dump back to its original binary form. Like <b>uuencode</b>(1) and <b>uudecode</b>(1) it allows the transmission of binary data in a `mail-safe' ASCII representation, but has the advantage of decoding to standard output. Moreover, it can be used to perform binary file patching.</p> <h2>OPTIONS</h2>
+<p><i>xxd</i> creates a hex dump of a given file or standard input. It can also convert a hex dump back to its original binary form. Like <b><a href="/docs/linux/man/1-uuencode/">uuencode</a></b>(1) and <b><a href="/docs/linux/man/1-uudecode/">uudecode</a></b>(1) it allows the transmission of binary data in a `mail-safe' ASCII representation, but has the advantage of decoding to standard output. Moreover, it can be used to perform binary file patching.</p> <h2>OPTIONS</h2>
 <p>If no <i>infile</i> is given, standard input is read. If <i>infile</i> is specified as a `<b>-</b>' character, then input is taken from standard input. If no <i>outfile</i> is given (or a `<b>-</b>' character is in its place), results are sent to standard output.</p>
 <p>Note that a &quot;lazy&quot; parser is used which does not check for more than the first option letter, unless the option is followed by a parameter. Spaces between a single option letter and its parameter are optional. Parameters to options can be specified in decimal, hexadecimal or octal notation. Thus <b>-c8</b>, <b>-c 8</b>, <b>-c 010</b> and <b>-cols 8</b> are all equivalent.</p>
 <dl> 
@@ -101,7 +101,7 @@ description: "xxd – make a hex dump or do the reverse."
 <dt>4,5</dt> 
 <dd>desired seek position is unreachable.</dd>
 </dl> <h2>SEE ALSO</h2>
-<p>uuencode(1), uudecode(1), <a href="/docs/linux/man/1-patch/">patch</a>(1)</p> <h2>WARNINGS</h2>
+<p>uuencode(1), <a href="/docs/linux/man/1-uudecode/">uudecode</a>(1), <a href="/docs/linux/man/1-patch/">patch</a>(1)</p> <h2>WARNINGS</h2>
 <p>The tool's weirdness matches its creator's brain. Use entirely at your own risk. Copy files. Trace it. Become a wizard.</p> <h2>VERSION</h2>
 <p>This manual page documents xxd version 1.7 from 2024-05.</p> <h2>AUTHOR</h2>
 <p>(c) 1990-1997 by Juergen Weigert <br/> &lt;jnweiger@informatik.uni-erlangen.de&gt;</p>
