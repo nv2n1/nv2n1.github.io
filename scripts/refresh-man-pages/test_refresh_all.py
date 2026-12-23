@@ -461,11 +461,16 @@ class RunnerGuardTests(unittest.TestCase):
             {"name": "exec", "description": "bash, :, ., [, alias – bash built-in commands"},
             {"name": "exec", "description": "exec – execute commands and open descriptors"},
         ))
-        # Singular/plural stem folding allows legitimate same-topic POSIX update
+        # Singular/plural stem folding allows legitimate same-topic POSIX updates
         self.assertFalse(refresh_all._is_posix_topic_drift(
             "/usr/share/man/man1/ctags.1posix.gz",
             {"name": "ctags", "description": "ctags – generate tag files for source code"},
             {"name": "ctags", "description": "ctags – create a tags file"},
+        ))
+        self.assertFalse(refresh_all._is_posix_topic_drift(
+            "/usr/share/man/man1/pax.1posix.gz",
+            {"name": "pax", "description": "pax – read and write file archives and copy directory hierarchies"},
+            {"name": "pax", "description": "pax – portable archive interchange"},
         ))
         # Hyphenated/underscored unrelated POSIX overwrite is caught
         self.assertTrue(refresh_all._is_posix_topic_drift(
@@ -568,8 +573,9 @@ class RunnerGuardTests(unittest.TestCase):
                 with open(p2, "w", encoding="utf-8") as f:
                     f.write(_make_md("<p>brand new</p>", name="newpage", sec="2", desc="newpage – d"))
                 with open(os.path.join(out, "report.jsonl"), "w") as f:
-                    f.write(json.dumps({"spec": "1:alpha", "status": "update", "path": p1}) + "\n")
-                    f.write(json.dumps({"spec": "2:newpage", "status": "add", "path": p2}) + "\n")
+                    for sec, name, mode in chunk:
+                        p = p1 if name == "alpha" else p2
+                        f.write(json.dumps({"spec": f"{sec}:{name}", "status": mode, "path": p}) + "\n")
                 return out
 
             # 1) dry_run=True must not write batch_state_out or additions_file
@@ -608,6 +614,20 @@ class RunnerGuardTests(unittest.TestCase):
             self.assertIn("scripts/refresh-man-pages/refresh-state/bulk-099.additions.jsonl", changed_files)
             self.assertFalse(any(p.startswith("..") for p in changed_files))
             self.assertNotIn("man-src/manifest.jsonl", changed_files)
+
+            # 3) 0-changed run unlinks any stale batch_state_out and omits it
+            batch_unchanged = os.path.join(tmp, "batch_unchanged.txt")
+            with open(batch_unchanged, "w") as f:
+                f.write("1:alpha\n")
+            dry_args.batch_file = batch_unchanged
+            with mock.patch.object(refresh_all, "run_chunk_local", side_effect=fake_run_chunk), \
+                 mock.patch("builtins.print"), \
+                 self.assertRaises(SystemExit) as cm:
+                refresh_all.cmd_run(dry_args)
+            self.assertEqual(cm.exception.code, 0)
+            self.assertFalse(os.path.exists(batch_state))
+            with open(os.path.join(workdir, "changed_files.txt"), encoding="utf-8") as f:
+                self.assertEqual(f.read().strip(), "")
 
 
 if __name__ == "__main__":

@@ -92,17 +92,22 @@ _DRIFT_STOPWORDS = frozenset({
 })
 
 
-def _stem_token(tok):
+def _stem_variants(tok):
     """Light suffix folding for topic-overlap checks (singular/plural/agent)."""
+    out = {tok}
     if len(tok) > 5 and tok.endswith("ing"):
-        return tok[:-3]
-    if len(tok) > 4 and tok.endswith("es"):
-        return tok[:-2]
-    if len(tok) > 4 and tok.endswith(("er", "ed")):
-        return tok[:-2]
-    if len(tok) > 3 and tok.endswith("s"):
-        return tok[:-1]
-    return tok
+        out.add(tok[:-3])
+        out.add(tok[:-3] + "e")
+    elif len(tok) > 4 and tok.endswith("ies"):
+        out.add(tok[:-3] + "y")
+    elif len(tok) > 4 and tok.endswith(("ches", "shes", "sses", "xes", "zes")):
+        out.add(tok[:-2])
+    elif len(tok) > 4 and tok.endswith(("er", "ed")):
+        out.add(tok[:-2])
+        out.add(tok[:-1])
+    elif len(tok) > 3 and tok.endswith("s") and not tok.endswith("ss"):
+        out.add(tok[:-1])
+    return out
 
 
 def _desc_tokens(desc, name_parts):
@@ -114,8 +119,7 @@ def _desc_tokens(desc, name_parts):
     for t in re.findall(r"[a-z]{3,}", summary.lower()):
         if t in _DRIFT_STOPWORDS or t in name_parts:
             continue
-        toks.add(t)
-        toks.add(_stem_token(t))
+        toks.update(_stem_variants(t))
     return toks
 
 

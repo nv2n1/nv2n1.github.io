@@ -25,7 +25,7 @@ LEADING_REDUNDANT_H2_RE = re.compile(
     re.IGNORECASE,
 )
 UNRESOLVED_SO_RE = re.compile(
-    r"<p>\s*See the file (?:(?:\S*/)?man[0-9a-zA-Z]+/[^\s<]+|[^\s/<]+\.[0-9][a-zA-Z0-9]*)\.\s*</p>"
+    r"<p>\s*See the file (?:(?:[^\s<]*/)?man[0-9a-zA-Z]+/[^\s<]+|[^\s/<]+\.[0-9][a-zA-Z0-9]*)\.\s*</p>"
 )
 
 

@@ -110,7 +110,7 @@ def _read_raw(path):
     with open(path, encoding="utf-8", errors="replace") as f:
         return f.read()
 
-_SO_DIRECTIVE_RE = re.compile(r"^\s*[.'][ \t]*so[ \t]+(\S+)(?:[ \t]+(?:\\[\"']).*)?\s*$")
+_SO_DIRECTIVE_RE = re.compile(r"^\s*[.'][ \t]*so[ \t]+(\S+)(?:[ \t]+\\[\"#].*)?\s*$")
 _ROFF_COMMENT_PREFIXES = ('.\\"', "'\\\"", '\\"', ".\\#", "\\#")
 
 def _is_within_root(cand, root_real):
