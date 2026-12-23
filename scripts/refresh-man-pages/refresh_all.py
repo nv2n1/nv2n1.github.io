@@ -61,16 +61,46 @@ ALL_SECTIONS = ("1", "2", "3", "4", "5", "6", "7", "8")
 # installed), cross-toolchain duplicates (aarch64-linux-gnu-*), and
 # version-pinned compiler pages (gcc-15, gcov-15, ...).
 def is_artifact_add(sec, name, installed_by_sec):
+    installed = installed_by_sec.get(sec, set())
     if name.startswith("gnu") and name != "gnu":
-        return name[3:] in installed_by_sec.get(sec, set())
+        return name[3:] in installed
     if "linux-gnu" in name:
         return True
     m = re.match(r"^(.+)-\d+$", name)
     if m:
         # version-pinned duplicate (gcc-15, gcov-dump-15, ...) when the
         # unpinned page is also installed
-        return m.group(1) in installed_by_sec.get(sec, set())
+        return m.group(1) in installed
+    m = re.match(r"^([A-Za-z][A-Za-z0-9_-]*?)\d+(?:\.\d+)+$", name)
+    if m:
+        # dotted version-pinned duplicate (perl5.42.3, python3.14, ...)
+        # when the unpinned page (perl, python3) is also installed
+        base = m.group(1)
+        if base in installed or re.sub(r"\d+$", "", base) in installed:
+            return True
     return False
+
+
+def _is_posix_topic_drift(src, old_fm, new_fm):
+    """Detect when a *posix* fallback source would overwrite an unrelated
+    non-POSIX page (e.g. lwp-request GET -> POSIX SCCS get(1p), or Graphviz
+    dot(1) -> POSIX shell builtin dot(1p))."""
+    if not src or "posix" not in os.path.basename(src).lower():
+        return False
+    old_desc = (old_fm.get("description") or "").strip()
+    new_desc = (new_fm.get("description") or "").strip()
+    if not old_desc or not new_desc:
+        return False
+    # Replacing the mega bash-builtins page or QuantLib/system_data_types
+    # collisions with dedicated POSIX pages is intentional.
+    if old_desc.startswith(("bash, :, ., [", "system_data_types", "QuantLib::")):
+        return False
+    name = (old_fm.get("name") or "").lower()
+    stop = {"the", "and", "for", "from", "with", "into", "file", "files",
+            "command", "commands", "line", "user", "standard", name}
+    old_toks = {t for t in re.findall(r"[a-z]{3,}", old_desc.lower()) if t not in stop}
+    new_toks = {t for t in re.findall(r"[a-z]{3,}", new_desc.lower()) if t not in stop}
+    return bool(old_toks and new_toks and not (old_toks & new_toks))
 
 _IMPL_SFX_ALT = "|".join(re.escape(s) for s in convert.IMPL_SUFFIXES)
 
@@ -303,6 +333,12 @@ def build_specs(manifest_entries, installed_by_sec, sections=None,
         specs = load_batch_file(batch_file)
         if sec_filter:
             specs = [s for s in specs if s[0] in sec_filter]
+        existing_targets = existing_targets or set()
+        specs = [
+            s for s in specs
+            if s[2] != "add"
+            or f"{s[0]}/{s[1][0].lower()}/{s[1].lower()}.md" not in existing_targets
+        ]
     else:
         specs = []
         installed_lower = {
@@ -590,6 +626,29 @@ def apply_chunk_results(rendered_dir, repo_root, dry_run=False, max_changed=None
                 with open(target_path, encoding="utf-8") as of:
                     old_text = of.read()
 
+            if status == "update" and old_text is not None:
+                try:
+                    old_fm, _ = validate.parse_front_matter(old_text)
+                except ValueError:
+                    old_fm = None
+                if old_fm and _is_posix_topic_drift(rec.get("src"), old_fm, fm):
+                    stats["failed"] += 1
+                    stats["failures"].append({
+                        "spec": spec,
+                        "mode": status,
+                        "src": rec.get("src"),
+                        "rendered_path": local_rendered,
+                        "errors": [{
+                            "code": "posix_topic_drift",
+                            "detail": (
+                                f"refusing POSIX fallback overwrite: "
+                                f"{old_fm.get('description', '')[:60]!r} -> "
+                                f"{fm.get('description', '')[:60]!r}"
+                            ),
+                        }],
+                    })
+                    continue
+
             est = changed_line_count(old_text, new_text)
             stats["lines_used"] += est
             stats["pages_applied"] += 1
@@ -786,6 +845,7 @@ def cmd_run(args):
     all_failures = []
     all_missing_specs = []
     all_written_files = []
+    all_completed_specs = []
 
     if specs and not args.local:
         _docker_stage_static(args.container, manifest_path)
@@ -835,6 +895,7 @@ def cmd_run(args):
         all_failures.extend(res["failures"])
         all_missing_specs.extend(res["missing_specs"])
         all_written_files.extend(res["written_files"])
+        all_completed_specs.extend(res["completed_specs"])
 
         if not args.dry_run:
             # Sync manifest per chunk BEFORE checkpointing state so a crash or
@@ -876,11 +937,34 @@ def cmd_run(args):
     elif os.path.exists(missing_batch):
         os.unlink(missing_batch)
 
+    # Write per-batch state file when requested and pages were actually changed.
+    batch_state_out = getattr(args, "batch_state_out", None)
+    wrote_batch_state = False
+    if not args.dry_run and batch_state_out and (totals["updated"] + totals["added"]) > 0:
+        parent = os.path.dirname(os.path.abspath(batch_state_out))
+        if parent:
+            os.makedirs(parent, exist_ok=True)
+        n_changed = totals["updated"] + totals["added"]
+        with open(batch_state_out, "w", encoding="utf-8") as bsf:
+            bsf.write(
+                f"# {os.path.basename(batch_state_out)} - {n_changed} changed "
+                f"({totals['updated']} updated, {totals['added']} added, "
+                f"{totals['lines_changed']} lines)\n"
+            )
+            for spec in all_completed_specs:
+                bsf.write(spec + "\n")
+        wrote_batch_state = True
+
     # Write changed_files.txt so an agent can easily stage/review PR slices.
     changed_files_path = os.path.join(args.workdir, "changed_files.txt")
     rel_changed = [os.path.relpath(p, repo_root) for p in all_written_files]
-    if not args.dry_run and (totals["manifest_updated"] or totals["manifest_added"]):
-        rel_changed.append(os.path.relpath(manifest_path, repo_root))
+    if not args.dry_run:
+        if totals["manifest_updated"] or (totals["manifest_added"] and not args.additions_file):
+            rel_changed.append(os.path.relpath(manifest_path, repo_root))
+        if args.additions_file and totals["manifest_added"] > 0:
+            rel_changed.append(os.path.relpath(args.additions_file, repo_root))
+        if wrote_batch_state:
+            rel_changed.append(os.path.relpath(batch_state_out, repo_root))
     with open(changed_files_path, "w", encoding="utf-8") as cf:
         for rel in rel_changed:
             cf.write(rel + "\n")
@@ -888,6 +972,7 @@ def cmd_run(args):
     error_counts = Counter(
         err["code"] for item in all_failures for err in item["errors"]
     )
+    totals["changed"] = totals["updated"] + totals["added"]
     totals["elapsed_s"] = round(time.monotonic() - t0, 2)
     totals["failure_codes"] = dict(error_counts)
     totals["sample_failures"] = [
@@ -1011,6 +1096,9 @@ def main():
                        help="Temp directory for chunks, failures, and summary.json")
     p_run.add_argument("--state-file", default=None,
                        help="Checkpoint file of completed '<sec>:<name>' specs")
+    p_run.add_argument("--batch-state-out", default=None,
+                       help="Write this run's completed specs to a per-batch state file "
+                            "(e.g. scripts/refresh-man-pages/refresh-state/bulk-NNN.state)")
     p_run.add_argument("--resume", action="store_true",
                        help="Skip specs already recorded in --state-file")
     p_run.add_argument("--dry-run", action="store_true",

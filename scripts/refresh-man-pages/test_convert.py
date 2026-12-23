@@ -4,6 +4,7 @@
 Run: python3 scripts/refresh-man-pages/test_convert.py
 """
 import importlib.util
+import gzip
 import json
 import os
 import subprocess
@@ -246,6 +247,44 @@ class RunBatch(unittest.TestCase):
                 recs = [json.loads(l) for l in f]
             self.assertEqual([r["spec"] for r in recs], ["1:missing_a", "2:missing_b"])
             self.assertTrue(all(r["status"] == "missing" for r in recs))
+
+class ReadSourceSoInclude(unittest.TestCase):
+    def test_follows_so_include_to_gz_target(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            man1 = os.path.join(tmp, "man1")
+            os.makedirs(man1)
+            target = os.path.join(man1, "pdftex.1.gz")
+            with gzip.open(target, "wb") as f:
+                f.write(b".TH PDFTEX 1\n.SH NAME\npdftex \\- PDF output from TeX\n")
+            stub = os.path.join(man1, "pdflatex.1")
+            with open(stub, "w", encoding="utf-8") as f:
+                f.write(".so man1/pdftex.1\n")
+            orig = convert.MAN_ROOT
+            convert.MAN_ROOT = tmp
+            try:
+                content = convert.read_source(stub)
+            finally:
+                convert.MAN_ROOT = orig
+            self.assertIn("PDF output from TeX", content)
+
+    def test_so_cycle_does_not_infinite_loop(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            man1 = os.path.join(tmp, "man1")
+            os.makedirs(man1)
+            a = os.path.join(man1, "a.1")
+            b = os.path.join(man1, "b.1")
+            with open(a, "w", encoding="utf-8") as f:
+                f.write(".so man1/b.1\n")
+            with open(b, "w", encoding="utf-8") as f:
+                f.write(".so man1/a.1\n")
+            orig = convert.MAN_ROOT
+            convert.MAN_ROOT = tmp
+            try:
+                content = convert.read_source(a)
+            finally:
+                convert.MAN_ROOT = orig
+            self.assertIn(".so ", content)
+
 
 if __name__ == "__main__":
     unittest.main()

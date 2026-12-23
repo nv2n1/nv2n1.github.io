@@ -103,12 +103,40 @@ def find_source(sec, name):
                 return h, sec
     return None, sec
 
-def read_source(path):
+def _read_raw(path):
     if path.endswith(".gz"):
         with gzip.open(path, "rb") as f:
             return f.read().decode("utf-8", "replace")
     with open(path, encoding="utf-8", errors="replace") as f:
         return f.read()
+
+_SO_DIRECTIVE_RE = re.compile(r"^\s*\.so\s+(\S+)\s*$")
+
+def read_source(path, _depth=0):
+    """Read roff source, following single-line `.so <target>` includes under
+    MAN_ROOT so mandoc (which receives stdin) renders the target page instead
+    of a 1-line 'See the file manN/foo.N.' stub."""
+    text = _read_raw(path)
+    if _depth >= 5:
+        return text
+    non_comment = [
+        line for line in text.splitlines()
+        if line.strip() and not line.lstrip().startswith(('.\\"', "'\\\""))
+    ]
+    if len(non_comment) == 1:
+        m = _SO_DIRECTIVE_RE.match(non_comment[0])
+        if m:
+            target = m.group(1).strip('"')
+            candidates = [
+                os.path.join(MAN_ROOT, target),
+                os.path.join(MAN_ROOT, target + ".gz"),
+                os.path.join(os.path.dirname(path), target),
+                os.path.join(os.path.dirname(path), target + ".gz"),
+            ]
+            for cand in candidates:
+                if os.path.isfile(cand):
+                    return read_source(cand, _depth=_depth + 1)
+    return text
 
 def run_mandoc(roff):
     p = subprocess.run(["mandoc", "-Thtml"], input=roff,

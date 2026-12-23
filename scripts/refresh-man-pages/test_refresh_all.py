@@ -398,6 +398,124 @@ class SyncManifestAdditionsTests(unittest.TestCase):
             self.assertIn("new alpha", manifest_text)
             self.assertIn("f_setfl", add_text)
 
+    def test_empty_new_entries_does_not_create_zero_byte_additions_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            mpath = os.path.join(tmp, "manifest.jsonl")
+            with open(mpath, "w", encoding="utf-8") as f:
+                f.write(json.dumps({"id": 1, "section": "1", "name": "alpha",
+                                    "url": "/docs/linux/man/1-alpha/",
+                                    "title": "alpha(1)",
+                                    "description": "old"}) + "\n")
+            add_path = os.path.join(tmp, "bulk-056.additions.jsonl")
+            upd_n, add_n = refresh_all.sync_manifest(
+                mpath, {("1", "alpha"): "new"}, [], additions_path=add_path)
+            self.assertEqual((upd_n, add_n), (1, 0))
+            self.assertFalse(os.path.exists(add_path))
+
+
+class RunnerGuardTests(unittest.TestCase):
+    def test_validate_catches_unresolved_so_stub(self):
+        md = _make_md("<p>See the file man1/pdftex.1.</p>", name="pdflatex", sec="1")
+        codes = [c for c, _ in validate.validate_content(md)]
+        self.assertIn("unresolved_so", codes)
+
+    def test_is_artifact_add_catches_dotted_versions_only(self):
+        installed = {"1": {"perl", "perl5.42.3", "gcc", "gcc-15"},
+                     "7": {"smbios-type-11"}}
+        self.assertTrue(refresh_all.is_artifact_add("1", "perl5.42.3", installed))
+        self.assertTrue(refresh_all.is_artifact_add("1", "gcc-15", installed))
+        self.assertFalse(refresh_all.is_artifact_add("7", "smbios-type-11", installed))
+
+    def test_posix_topic_drift_quarantines_wrong_tool_overwrite(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = os.path.join(tmp, "repo")
+            existing = os.path.join(repo, "man-src", "1", "g", "get.md")
+            os.makedirs(os.path.dirname(existing), exist_ok=True)
+            with open(existing, "w", encoding="utf-8") as f:
+                f.write(_make_md(
+                    "<p>lwp-request, GET, POST, HEAD – Simple command line user agent</p>",
+                    name="get", sec="1",
+                    desc="lwp-request, GET, POST, HEAD – Simple command line user agent",
+                ))
+            rendered = os.path.join(tmp, "rendered")
+            rpath = os.path.join(rendered, "1", "g", "get.md")
+            os.makedirs(os.path.dirname(rpath), exist_ok=True)
+            with open(rpath, "w", encoding="utf-8") as f:
+                f.write(_make_md(
+                    "<p>get – get a version of an SCCS file (DEVELOPMENT)</p>",
+                    name="get", sec="1",
+                    desc="get – get a version of an SCCS file (DEVELOPMENT)",
+                ))
+            with open(os.path.join(rendered, "report.jsonl"), "w", encoding="utf-8") as f:
+                f.write(json.dumps({
+                    "spec": "1:get", "status": "update",
+                    "src": "/usr/share/man/man1/get.1posix.gz",
+                    "path": rpath,
+                }) + "\n")
+            res = refresh_all.apply_chunk_results(rendered, repo)
+            self.assertEqual(res["updated"], 0)
+            self.assertEqual(res["failed"], 1)
+            self.assertEqual(res["failures"][0]["errors"][0]["code"], "posix_topic_drift")
+
+    def test_batch_state_out_and_changed_summary(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = os.path.join(tmp, "repo")
+            os.makedirs(os.path.join(repo, "man-src", "1", "a"), exist_ok=True)
+            mpath = os.path.join(repo, "man-src", "manifest.jsonl")
+            with open(mpath, "w", encoding="utf-8") as f:
+                f.write(json.dumps({
+                    "id": 1, "section": "1", "name": "alpha",
+                    "url": "/docs/linux/man/1-alpha/",
+                    "title": "alpha(1)", "description": "alpha – old",
+                }) + "\n")
+            with open(os.path.join(repo, "man-src", "1", "a", "alpha.md"), "w") as f:
+                f.write(_make_md("<p>old</p>", name="alpha", sec="1", desc="alpha – old"))
+            batch_file = os.path.join(tmp, "batch.txt")
+            with open(batch_file, "w") as f:
+                f.write("1:alpha\n")
+            workdir = os.path.join(tmp, "work")
+            batch_state = os.path.join(repo, "scripts", "refresh-man-pages",
+                                       "refresh-state", "bulk-099.state")
+            add_path = os.path.join(repo, "scripts", "refresh-man-pages",
+                                    "refresh-state", "bulk-099.additions.jsonl")
+
+            def fake_run_chunk(chunk, chunk_dir, manifest_path, man_root, workers):
+                out = os.path.join(chunk_dir, "out")
+                p = os.path.join(out, "1", "a", "alpha.md")
+                os.makedirs(os.path.dirname(p), exist_ok=True)
+                with open(p, "w", encoding="utf-8") as f:
+                    f.write(_make_md("<p>new</p>", name="alpha", sec="1", desc="alpha – new"))
+                with open(os.path.join(out, "report.jsonl"), "w") as f:
+                    f.write(json.dumps({"spec": "1:alpha", "status": "update", "path": p}) + "\n")
+                return out
+
+            args = argparse.Namespace(
+                repo=repo, container="ubuntu-man", local=True, man_root=tmp,
+                sections=None, batch_file=batch_file, add_new=False,
+                offset=0, limit=None, max_changed=None, max_lines=None, max_pages=50,
+                additions_file=add_path, manifest=None, chunk_size=10,
+                workers=1, workdir=workdir, state_file=None,
+                batch_state_out=batch_state, resume=False, dry_run=False,
+                allow_failures=False, json=True,
+            )
+            with mock.patch.object(refresh_all, "run_chunk_local", side_effect=fake_run_chunk), \
+                 mock.patch("builtins.print"), \
+                 self.assertRaises(SystemExit) as cm:
+                refresh_all.cmd_run(args)
+            self.assertEqual(cm.exception.code, 0)
+            self.assertTrue(os.path.isfile(batch_state))
+            self.assertFalse(os.path.exists(add_path))
+            with open(batch_state, encoding="utf-8") as f:
+                lines = [l.strip() for l in f if l.strip()]
+            self.assertIn("1:alpha", lines)
+            with open(os.path.join(workdir, "summary.json"), encoding="utf-8") as f:
+                summary = json.load(f)
+            self.assertEqual(summary["changed"], 1)
+            with open(os.path.join(workdir, "changed_files.txt"), encoding="utf-8") as f:
+                changed_files = [l.strip() for l in f if l.strip()]
+            self.assertIn("scripts/refresh-man-pages/refresh-state/bulk-099.state", changed_files)
+            self.assertNotIn("scripts/refresh-man-pages/refresh-state/bulk-099.additions.jsonl", changed_files)
+
 
 if __name__ == "__main__":
     unittest.main()
