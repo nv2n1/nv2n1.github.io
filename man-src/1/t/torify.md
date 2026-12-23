@@ -8,17 +8,14 @@ url: "/docs/linux/man/1-torify/"
 description: "torify – wrapper for torsocks and tor"
 ---
 
-<p> torify &#8211; wrapper for torsocks and tor </p>
-<h2>SYNOPSIS</h2>
-<p> <code>torify</code> <i>application</i> [<i>application&#8217;s</i> <i>arguments</i>]</p>
-<h2>DESCRIPTION</h2>
-<p> <code>torify</code> is a simple wrapper that attempts to find the best underlying Tor wrapper available on a system. It calls torsocks with a tor specific configuration file. </p>
-<p> torsocks is an improved wrapper that explicitly rejects UDP, safely resolves DNS lookups and properly socksifies your TCP connections. </p>
-<p> Please note that since both method use LD_PRELOAD, torify cannot be applied to suid binaries.</p>
-<h2>WARNING</h2>
-<p> When used with torsocks, torify should not leak DNS requests or UDP data. </p>
-<p> Both will leak ICMP data.</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-tor/">tor</a></code>(1), <code><a href="/docs/linux/man/1-tor-resolve/">tor-resolve</a></code>(1), <code><a href="/docs/linux/man/1-torsocks/">torsocks</a></code>(1)</p>
-<h2>AUTHORS</h2>
-<p> Peter Palfrader and Jacob Appelbaum wrote this manual. </p>
+<p>torify – wrapper for torsocks and tor</p> <h2>SYNOPSIS</h2>
+<pre><code>torify application [application’s
+    arguments]</code></pre><h2>DESCRIPTION</h2>
+<p><b>torify</b> is a simple wrapper that calls torsocks with a tor-specific configuration file.</p>
+<p>It is provided for backward compatibility; instead you should use torsocks.</p> <h2>WARNING</h2>
+<p>When used with torsocks, torify should not leak DNS requests or UDP data.</p>
+<p>torify can leak ICMP data.</p>
+<p>torify will not ensure that different requests are processed on different circuits.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-tor/">tor</a></b>(1), <b><a href="/docs/linux/man/1-torsocks/">torsocks</a></b>(1)</p> <h2>AUTHOR</h2>
+<p><b>Tor Project, Inc.</b></p>
+<p>Author.</p>
