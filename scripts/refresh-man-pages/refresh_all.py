@@ -187,16 +187,16 @@ def sync_manifest(manifest_path, desc_updates, new_entries, additions_path=None)
         add_lines.append(json.dumps(rec, ensure_ascii=False) + "\n")
         added += 1
     if additions_path is not None:
-        mode = "a" if os.path.isfile(additions_path) else "w"
-        parent = os.path.dirname(os.path.abspath(additions_path))
-        os.makedirs(parent, exist_ok=True)
-        with open(additions_path, mode, encoding="utf-8") as af:
-            af.writelines(add_lines)
+        if add_lines:
+            mode = "a" if os.path.isfile(additions_path) else "w"
+            parent = os.path.dirname(os.path.abspath(additions_path))
+            os.makedirs(parent, exist_ok=True)
+            with open(additions_path, mode, encoding="utf-8") as af:
+                af.writelines(add_lines)
+        if updated == 0:
+            return 0, added
     else:
         out_lines.extend(add_lines)
-
-    if updated == 0 and added == 0:
-        return 0, 0
 
     if updated == 0 and added == 0:
         return 0, 0
@@ -823,7 +823,7 @@ def cmd_run(args):
         res = apply_chunk_results(
             rendered_dir, repo_root, dry_run=args.dry_run,
             max_changed=remaining_budget, max_lines=remaining_lines,
-            max_pages=args.max_pages,
+            max_pages=getattr(args, "max_pages", 50),
         )
         totals["converted"] += res["converted"]
         totals["updated"] += res["updated"]

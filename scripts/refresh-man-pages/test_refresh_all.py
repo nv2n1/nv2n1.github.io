@@ -321,7 +321,7 @@ class ApplyChunkTests(unittest.TestCase):
             args = argparse.Namespace(
                 repo=repo, container="ubuntu-man", local=True, man_root=tmp,
                 sections=None, batch_file=batch_file, add_new=False,
-                offset=0, limit=None, max_changed=None, max_lines=None, additions_file=None, manifest=None,
+                offset=0, limit=None, max_changed=None, max_lines=None, max_pages=50, additions_file=None, manifest=None,
                 repo_root=repo, chunk_size=1,
                 workers=1, workdir=workdir, state_file=state_file,
                 resume=False, dry_run=False, allow_failures=False, json=True,
@@ -337,10 +337,6 @@ class ApplyChunkTests(unittest.TestCase):
             self.assertEqual(refresh_all.load_state(state_file), {"1:alpha"})
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class MaxLinesBudgetTests(unittest.TestCase):
     def _make(self, rendered, sec, letter, name, body_lines):
         os.makedirs(os.path.join(rendered, sec, letter), exist_ok=True)
@@ -350,7 +346,7 @@ class MaxLinesBudgetTests(unittest.TestCase):
             f.write(_make_md(body, name=name, sec=sec))
         return path
 
-    def test_budget_stops_and_skips_oversized(self):
+    def test_budget_stops_after_crossing_max_lines(self):
         with tempfile.TemporaryDirectory() as tmp:
             repo = os.path.join(tmp, "repo")
             rendered = os.path.join(tmp, "rendered")
@@ -366,13 +362,15 @@ class MaxLinesBudgetTests(unittest.TestCase):
                                         "path": os.path.join(
                                             rendered, "1", letter, name + ".md")}) + "\n")
             res = refresh_all.apply_chunk_results(rendered, repo, max_lines=100)
-            self.assertEqual(res["lines_used"], 70)  # 30 + 40, huge skipped
-            self.assertEqual(res["oversized"], [{"spec": "1:huge", "lines": 5004}])
-            self.assertEqual(res["completed_specs"], ["1:small1", "1:small2"])
-            self.assertFalse(os.path.isfile(
-                os.path.join(repo, "man-src", "1", "b", "huge.md")))
+            self.assertEqual(res["lines_used"], 5048)  # (30+9) + (5000+9), then stops
+            self.assertTrue(res["stopped_early"])
+            self.assertEqual(res["completed_specs"], ["1:small1", "1:huge"])
             self.assertTrue(os.path.isfile(
                 os.path.join(repo, "man-src", "1", "a", "small1.md")))
+            self.assertTrue(os.path.isfile(
+                os.path.join(repo, "man-src", "1", "b", "huge.md")))
+            self.assertFalse(os.path.isfile(
+                os.path.join(repo, "man-src", "1", "c", "small2.md")))
 
 
 class SyncManifestAdditionsTests(unittest.TestCase):
@@ -392,7 +390,14 @@ class SyncManifestAdditionsTests(unittest.TestCase):
             upd_n, add_n = refresh_all.sync_manifest(
                 mpath, upd, new_entries, additions_path=add_path)
             self.assertEqual((upd_n, add_n), (1, 1))
-            manifest_text = open(mpath, encoding="utf-8").read()
+            with open(mpath, encoding="utf-8") as mf:
+                manifest_text = mf.read()
+            with open(add_path, encoding="utf-8") as af:
+                add_text = af.read()
             self.assertNotIn("f_setfl", manifest_text)
             self.assertIn("new alpha", manifest_text)
-            self.assertIn("f_setfl", open(add_path, encoding="utf-8").read())
+            self.assertIn("f_setfl", add_text)
+
+
+if __name__ == "__main__":
+    unittest.main()
