@@ -61,3 +61,6 @@ Each bulk batch refreshes up to 100 already-installed pages via
 | 42 | [#231](https://github.com/nv2n1/nv2n1.github.io/pull/231) | 100 | Date::Language::English(3) | Mail::Send(3) | 2026-12-21 | [bulk-038.state](bulk-038.state) |
 | 43 | [#232](https://github.com/nv2n1/nv2n1.github.io/pull/232) | 100 | __after_morecore_hook(3) | WWW::RobotRules(3) | 2026-12-21 | [bulk-039.state](bulk-039.state) |
 | 44 | [#233](https://github.com/nv2n1/nv2n1.github.io/pull/233) | 100 | __setfpucw(3) | mknod(3) | 2026-12-23 | [bulk-040.state](bulk-040.state) |
+| 45 | [#235](https://github.com/nv2n1/nv2n1.github.io/pull/235) | 100 | mlockall(3) | pthread_barrierattr_setpshared(3) | 2026-12-23 | [bulk-041.state](bulk-041.state) |
+| 46 | [#236](https://github.com/nv2n1/nv2n1.github.io/pull/236) | 100 | pthread_cond_broadcast(3) | shutdown(3) | 2026-12-23 | [bulk-042.state](bulk-042.state) |
+| 47 | [#238](https://github.com/nv2n1/nv2n1.github.io/pull/238) | 21 | sigaction(3) | static_assert(3) | 2026-12-23 | [bulk-043.state](bulk-043.state) |
