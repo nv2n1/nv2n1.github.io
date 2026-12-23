@@ -57865,3 +57865,24 @@
 {"id": 353051, "section": "3", "name": "shmdt", "url": "/docs/linux/man/3-shmdt/", "title": "shmdt(3)", "description": "shmdt – XSI shared memory detach operation"}
 {"id": 353052, "section": "3", "name": "shmget", "url": "/docs/linux/man/3-shmget/", "title": "shmget(3)", "description": "shmget – get an XSI shared memory segment"}
 {"id": 353053, "section": "3", "name": "shutdown", "url": "/docs/linux/man/3-shutdown/", "title": "shutdown(3)", "description": "shutdown – shut down socket send and receive operations"}
+{"id": 353054, "section": "3", "name": "sigaction", "url": "/docs/linux/man/3-sigaction/", "title": "sigaction(3)", "description": "sigaction – examine and change a signal action"}
+{"id": 353055, "section": "3", "name": "sigaltstack", "url": "/docs/linux/man/3-sigaltstack/", "title": "sigaltstack(3)", "description": "sigaltstack – set and get signal alternate stack context"}
+{"id": 353056, "section": "3", "name": "sigevent", "url": "/docs/linux/man/3-sigevent/", "title": "sigevent(3)", "description": "sigevent, sigval – structure for notification from asynchronous routines"}
+{"id": 353057, "section": "3", "name": "signal", "url": "/docs/linux/man/3-signal/", "title": "signal(3)", "description": "signal – signal management"}
+{"id": 353058, "section": "3", "name": "sigpending", "url": "/docs/linux/man/3-sigpending/", "title": "sigpending(3)", "description": "sigpending – examine pending signals"}
+{"id": 353059, "section": "3", "name": "sigprocmask", "url": "/docs/linux/man/3-sigprocmask/", "title": "sigprocmask(3)", "description": "sigprocmask – examine and change blocked signals"}
+{"id": 353060, "section": "3", "name": "sigsuspend", "url": "/docs/linux/man/3-sigsuspend/", "title": "sigsuspend(3)", "description": "sigsuspend – wait for a signal"}
+{"id": 353061, "section": "3", "name": "sigtimedwait", "url": "/docs/linux/man/3-sigtimedwait/", "title": "sigtimedwait(3)", "description": "sigtimedwait, sigwaitinfo – wait for queued signals"}
+{"id": 353062, "section": "3", "name": "sigwaitinfo", "url": "/docs/linux/man/3-sigwaitinfo/", "title": "sigwaitinfo(3)", "description": "sigwaitinfo – wait for queued signals"}
+{"id": 353063, "section": "3", "name": "simpleq", "url": "/docs/linux/man/3-simpleq/", "title": "simpleq(3)", "description": "SIMPLEQ_EMPTY, SIMPLEQ_ENTRY, SIMPLEQ_FIRST, SIMPLEQ_FOREACH, SIMPLEQ_HEAD, SIMPLEQ_HEAD_INITIALIZER, SIMPLEQ_INIT, SIMPLEQ_INSERT_AFTER, SIMPLEQ_INSERT_HEAD, SIMPLEQ_INSERT_TAIL, SIMPLEQ_NEXT, SIMPLEQ_REMOVE, SIMPLEQ_REMOVE_HEAD, STAILQ_CONCAT, STAILQ_EMPTY, STAILQ_ENTRY, STAILQ_FIRST, STAILQ_FOREACH, STAILQ_HEAD, STAILQ_HEAD_INITIALIZER, STAILQ_INIT, STAILQ_INSERT_AFTER, STAILQ_INSERT_HEAD, STAILQ_INSERT_TAIL, STAILQ_NEXT, STAILQ_REMOVE, STAILQ_REMOVE_HEAD – implementation of a singly linked tail queue"}
+{"id": 353064, "section": "3", "name": "sockaddr", "url": "/docs/linux/man/3-sockaddr/", "title": "sockaddr(3)", "description": "sockaddr, sockaddr_storage, socklen_t – socket address"}
+{"id": 353065, "section": "3", "name": "sockaddr_in", "url": "/docs/linux/man/3-sockaddr_in/", "title": "sockaddr_in(3)", "description": "sockaddr_in, in_addr, in_addr_t, in_port_t – IPv4 socket address"}
+{"id": 353066, "section": "3", "name": "sockaddr_in6", "url": "/docs/linux/man/3-sockaddr_in6/", "title": "sockaddr_in6(3)", "description": "sockaddr_in6, in6_addr – IPv6 socket address"}
+{"id": 353067, "section": "3", "name": "sockaddr_storage", "url": "/docs/linux/man/3-sockaddr_storage/", "title": "sockaddr_storage(3)", "description": "sockaddr, sockaddr_storage, socklen_t – socket address"}
+{"id": 353068, "section": "3", "name": "sockaddr_un", "url": "/docs/linux/man/3-sockaddr_un/", "title": "sockaddr_un(3)", "description": "sockaddr_un – UNIX domain socket address"}
+{"id": 353069, "section": "3", "name": "socket", "url": "/docs/linux/man/3-socket/", "title": "socket(3)", "description": "socket – create an endpoint for communication"}
+{"id": 353070, "section": "3", "name": "socketpair", "url": "/docs/linux/man/3-socketpair/", "title": "socketpair(3)", "description": "socketpair – create a pair of connected sockets"}
+{"id": 353071, "section": "3", "name": "socklen_t", "url": "/docs/linux/man/3-socklen_t/", "title": "socklen_t(3)", "description": "sockaddr, sockaddr_storage, socklen_t – socket address"}
+{"id": 353072, "section": "3", "name": "speed_t", "url": "/docs/linux/man/3-speed_t/", "title": "speed_t(3)", "description": "cc_t, speed_t, tcflag_t – terminal special characters, baud rates, modes"}
+{"id": 353073, "section": "3", "name": "stat", "url": "/docs/linux/man/3-stat/", "title": "stat(3)", "description": "stat – get file status"}
+{"id": 353074, "section": "3", "name": "static_assert", "url": "/docs/linux/man/3-static_assert/", "title": "static_assert(3)", "description": "static_assert, _Static_assert – fail compilation if assertion is false"}
