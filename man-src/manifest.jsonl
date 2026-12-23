@@ -57565,3 +57565,103 @@
 {"id": 352751, "section": "3", "name": "www-robotrules-anydbm_file", "url": "/docs/linux/man/3-www-robotrules-anydbm_file/", "title": "WWW::RobotRules::AnyDBM_File(3)", "description": "WWW::RobotRules::AnyDBM_File – Persistent RobotRules"}
 {"id": 352752, "section": "3", "name": "www-robotrules-db_file", "url": "/docs/linux/man/3-www-robotrules-db_file/", "title": "WWW::RobotRules::DB_File(3)", "description": "WWW::RobotRules::DB_File – Parse robots.txt files using a disk cache"}
 {"id": 352753, "section": "3", "name": "www-robotrules", "url": "/docs/linux/man/3-www-robotrules/", "title": "WWW::RobotRules(3)", "description": "WWW::RobotRules – database of robots.txt-derived permissions"}
+{"id": 352754, "section": "3", "name": "__setfpucw", "url": "/docs/linux/man/3-__setfpucw/", "title": "__setfpucw(3)", "description": "__setfpucw – set FPU control word on i386 architecture (obsolete)"}
+{"id": 352755, "section": "3", "name": "_flushlbf", "url": "/docs/linux/man/3-_flushlbf/", "title": "_flushlbf(3)", "description": "__fbufsize, __flbf, __fpending, __fpurge, __freadable, __freading, __fsetlocking, __fwritable, __fwriting, _flushlbf – interfaces to stdio FILE structure"}
+{"id": 352756, "section": "3", "name": "_longjmp", "url": "/docs/linux/man/3-_longjmp/", "title": "_longjmp(3)", "description": "_longjmp, _setjmp – non-local goto"}
+{"id": 352757, "section": "3", "name": "_tolower", "url": "/docs/linux/man/3-_tolower/", "title": "_tolower(3)", "description": "_tolower – transliterate uppercase characters to lowercase"}
+{"id": 352758, "section": "3", "name": "_toupper", "url": "/docs/linux/man/3-_toupper/", "title": "_toupper(3)", "description": "_toupper – transliterate lowercase characters to uppercase"}
+{"id": 352759, "section": "3", "name": "access", "url": "/docs/linux/man/3-access/", "title": "access(3)", "description": "access, faccessat – determine accessibility of a file descriptor"}
+{"id": 352760, "section": "3", "name": "alarm", "url": "/docs/linux/man/3-alarm/", "title": "alarm(3)", "description": "alarm – schedule an alarm signal"}
+{"id": 352761, "section": "3", "name": "aprintf", "url": "/docs/linux/man/3-aprintf/", "title": "aprintf(3)", "description": "aprintf, vaprintf – allocate and print formatted string"}
+{"id": 352762, "section": "3", "name": "bind", "url": "/docs/linux/man/3-bind/", "title": "bind(3)", "description": "bind – bind a name to a socket"}
+{"id": 352763, "section": "3", "name": "blkcnt_t", "url": "/docs/linux/man/3-blkcnt_t/", "title": "blkcnt_t(3)", "description": "blkcnt_t – file block counts"}
+{"id": 352764, "section": "3", "name": "blksize_t", "url": "/docs/linux/man/3-blksize_t/", "title": "blksize_t(3)", "description": "blksize_t – file block sizes"}
+{"id": 352765, "section": "3", "name": "cc_t", "url": "/docs/linux/man/3-cc_t/", "title": "cc_t(3)", "description": "cc_t, speed_t, tcflag_t – terminal special characters, baud rates, modes"}
+{"id": 352766, "section": "3", "name": "chdir", "url": "/docs/linux/man/3-chdir/", "title": "chdir(3)", "description": "chdir – change working directory"}
+{"id": 352767, "section": "3", "name": "chmod", "url": "/docs/linux/man/3-chmod/", "title": "chmod(3)", "description": "chmod, fchmodat – change mode of a file"}
+{"id": 352768, "section": "3", "name": "chown", "url": "/docs/linux/man/3-chown/", "title": "chown(3)", "description": "chown, fchownat – change owner and group of a file"}
+{"id": 352769, "section": "3", "name": "clock_nanosleep", "url": "/docs/linux/man/3-clock_nanosleep/", "title": "clock_nanosleep(3)", "description": "clock_nanosleep – high resolution sleep with specifiable clock"}
+{"id": 352770, "section": "3", "name": "confstr", "url": "/docs/linux/man/3-confstr/", "title": "confstr(3)", "description": "confstr – get configuration dependent string variables"}
+{"id": 352771, "section": "3", "name": "conj", "url": "/docs/linux/man/3-conj/", "title": "conj(3)", "description": "conj, conjf, conjl – calculate the complex conjugate"}
+{"id": 352772, "section": "3", "name": "conjf", "url": "/docs/linux/man/3-conjf/", "title": "conjf(3)", "description": "conj, conjf, conjl – calculate the complex conjugate"}
+{"id": 352773, "section": "3", "name": "conjl", "url": "/docs/linux/man/3-conjl/", "title": "conjl(3)", "description": "conj, conjf, conjl – calculate the complex conjugate"}
+{"id": 352774, "section": "3", "name": "connect", "url": "/docs/linux/man/3-connect/", "title": "connect(3)", "description": "connect – connect a socket"}
+{"id": 352775, "section": "3", "name": "countof", "url": "/docs/linux/man/3-countof/", "title": "countof(3)", "description": "countof, _Countof – count the number of elements in an array"}
+{"id": 352776, "section": "3", "name": "creat", "url": "/docs/linux/man/3-creat/", "title": "creat(3)", "description": "creat – create a new file or rewrite an existing one"}
+{"id": 352777, "section": "3", "name": "dbm_clearerr", "url": "/docs/linux/man/3-dbm_clearerr/", "title": "dbm_clearerr(3)", "description": "dbm_clearerr, dbm_close, dbm_delete, dbm_error, dbm_fetch, dbm_firstkey, dbm_nextkey, dbm_open, dbm_store – database functions"}
+{"id": 352778, "section": "3", "name": "dup", "url": "/docs/linux/man/3-dup/", "title": "dup(3)", "description": "dup, dup2 – duplicate an open file descriptor"}
+{"id": 352779, "section": "3", "name": "environ", "url": "/docs/linux/man/3-environ/", "title": "environ(3)", "description": "environ – array of character pointers to the environment strings"}
+{"id": 352780, "section": "3", "name": "epoll_data", "url": "/docs/linux/man/3-epoll_data/", "title": "epoll_data(3)", "description": "epoll_event, epoll_data, epoll_data_t – epoll event"}
+{"id": 352781, "section": "3", "name": "epoll_data_t", "url": "/docs/linux/man/3-epoll_data_t/", "title": "epoll_data_t(3)", "description": "epoll_event, epoll_data, epoll_data_t – epoll event"}
+{"id": 352782, "section": "3", "name": "epoll_event", "url": "/docs/linux/man/3-epoll_event/", "title": "epoll_event(3)", "description": "epoll_event, epoll_data, epoll_data_t – epoll event"}
+{"id": 352783, "section": "3", "name": "faccessat", "url": "/docs/linux/man/3-faccessat/", "title": "faccessat(3)", "description": "faccessat – determine accessibility of a file relative to directory file descriptor"}
+{"id": 352784, "section": "3", "name": "fattach", "url": "/docs/linux/man/3-fattach/", "title": "fattach(3)", "description": "fattach – attach a STREAMS-based file descriptor to a file in the file system name space (STREAMS)"}
+{"id": 352785, "section": "3", "name": "fchdir", "url": "/docs/linux/man/3-fchdir/", "title": "fchdir(3)", "description": "fchdir – change working directory"}
+{"id": 352786, "section": "3", "name": "fchmod", "url": "/docs/linux/man/3-fchmod/", "title": "fchmod(3)", "description": "fchmod – change mode of a file"}
+{"id": 352787, "section": "3", "name": "fchmodat", "url": "/docs/linux/man/3-fchmodat/", "title": "fchmodat(3)", "description": "fchmodat – change mode of a file relative to directory file descriptor"}
+{"id": 352788, "section": "3", "name": "fchown", "url": "/docs/linux/man/3-fchown/", "title": "fchown(3)", "description": "fchown – change owner and group of a file"}
+{"id": 352789, "section": "3", "name": "fchownat", "url": "/docs/linux/man/3-fchownat/", "title": "fchownat(3)", "description": "fchownat – change owner and group of a file relative to directory file descriptor"}
+{"id": 352790, "section": "3", "name": "fcntl", "url": "/docs/linux/man/3-fcntl/", "title": "fcntl(3)", "description": "fcntl – file control"}
+{"id": 352791, "section": "3", "name": "fdatasync", "url": "/docs/linux/man/3-fdatasync/", "title": "fdatasync(3)", "description": "fdatasync – synchronize the data of a file (REALTIME)"}
+{"id": 352792, "section": "3", "name": "fdetach", "url": "/docs/linux/man/3-fdetach/", "title": "fdetach(3)", "description": "fdetach – detach a name from a STREAMS-based file descriptor (STREAMS)"}
+{"id": 352793, "section": "3", "name": "filefuncs", "url": "/docs/linux/man/3-filefuncs/", "title": "filefuncs(3)", "description": "filefuncs – provide some file related functionality to gawk"}
+{"id": 352794, "section": "3", "name": "fork", "url": "/docs/linux/man/3-fork/", "title": "fork(3)", "description": "fork – create a new process"}
+{"id": 352795, "section": "3", "name": "fstat", "url": "/docs/linux/man/3-fstat/", "title": "fstat(3)", "description": "fstat – get file status"}
+{"id": 352796, "section": "3", "name": "fstatat", "url": "/docs/linux/man/3-fstatat/", "title": "fstatat(3)", "description": "fstatat, lstat, stat – get file status"}
+{"id": 352797, "section": "3", "name": "fsync", "url": "/docs/linux/man/3-fsync/", "title": "fsync(3)", "description": "fsync – synchronize changes to a file"}
+{"id": 352798, "section": "3", "name": "ftruncate", "url": "/docs/linux/man/3-ftruncate/", "title": "ftruncate(3)", "description": "ftruncate – truncate a file to a specified length"}
+{"id": 352799, "section": "3", "name": "fwscanf", "url": "/docs/linux/man/3-fwscanf/", "title": "fwscanf(3)", "description": "fwscanf, swscanf, wscanf – convert formatted wide-character input"}
+{"id": 352800, "section": "3", "name": "getegid", "url": "/docs/linux/man/3-getegid/", "title": "getegid(3)", "description": "getegid – get the effective group ID"}
+{"id": 352801, "section": "3", "name": "geteuid", "url": "/docs/linux/man/3-geteuid/", "title": "geteuid(3)", "description": "geteuid – get the effective user ID"}
+{"id": 352802, "section": "3", "name": "getgid", "url": "/docs/linux/man/3-getgid/", "title": "getgid(3)", "description": "getgid – get the real group ID"}
+{"id": 352803, "section": "3", "name": "getgroups", "url": "/docs/linux/man/3-getgroups/", "title": "getgroups(3)", "description": "getgroups – get supplementary group IDs"}
+{"id": 352804, "section": "3", "name": "gethostname", "url": "/docs/linux/man/3-gethostname/", "title": "gethostname(3)", "description": "gethostname – get name of current host"}
+{"id": 352805, "section": "3", "name": "getitimer", "url": "/docs/linux/man/3-getitimer/", "title": "getitimer(3)", "description": "getitimer, setitimer – get and set value of interval timer"}
+{"id": 352806, "section": "3", "name": "getmsg", "url": "/docs/linux/man/3-getmsg/", "title": "getmsg(3)", "description": "getmsg, getpmsg – receive next message from a STREAMS file (STREAMS)"}
+{"id": 352807, "section": "3", "name": "getpeername", "url": "/docs/linux/man/3-getpeername/", "title": "getpeername(3)", "description": "getpeername – get the name of the peer socket"}
+{"id": 352808, "section": "3", "name": "getpgid", "url": "/docs/linux/man/3-getpgid/", "title": "getpgid(3)", "description": "getpgid – get the process group ID for a process"}
+{"id": 352809, "section": "3", "name": "getpgrp", "url": "/docs/linux/man/3-getpgrp/", "title": "getpgrp(3)", "description": "getpgrp – get the process group ID of the calling process"}
+{"id": 352810, "section": "3", "name": "getpid", "url": "/docs/linux/man/3-getpid/", "title": "getpid(3)", "description": "getpid – get the process ID"}
+{"id": 352811, "section": "3", "name": "getpmsg", "url": "/docs/linux/man/3-getpmsg/", "title": "getpmsg(3)", "description": "getpmsg – receive next message from a STREAMS file"}
+{"id": 352812, "section": "3", "name": "getppid", "url": "/docs/linux/man/3-getppid/", "title": "getppid(3)", "description": "getppid – get the parent process ID"}
+{"id": 352813, "section": "3", "name": "getpriority", "url": "/docs/linux/man/3-getpriority/", "title": "getpriority(3)", "description": "getpriority, setpriority – get and set the nice value"}
+{"id": 352814, "section": "3", "name": "getrlimit", "url": "/docs/linux/man/3-getrlimit/", "title": "getrlimit(3)", "description": "getrlimit, setrlimit – control maximum resource consumption"}
+{"id": 352815, "section": "3", "name": "getrusage", "url": "/docs/linux/man/3-getrusage/", "title": "getrusage(3)", "description": "getrusage – get information about resource utilization"}
+{"id": 352816, "section": "3", "name": "getsid", "url": "/docs/linux/man/3-getsid/", "title": "getsid(3)", "description": "getsid – get the process group ID of a session leader"}
+{"id": 352817, "section": "3", "name": "getsockname", "url": "/docs/linux/man/3-getsockname/", "title": "getsockname(3)", "description": "getsockname – get the socket name"}
+{"id": 352818, "section": "3", "name": "getsockopt", "url": "/docs/linux/man/3-getsockopt/", "title": "getsockopt(3)", "description": "getsockopt – get the socket options"}
+{"id": 352819, "section": "3", "name": "gettimeofday", "url": "/docs/linux/man/3-gettimeofday/", "title": "gettimeofday(3)", "description": "gettimeofday – get the date and time"}
+{"id": 352820, "section": "3", "name": "getuid", "url": "/docs/linux/man/3-getuid/", "title": "getuid(3)", "description": "getuid – get a real user ID"}
+{"id": 352821, "section": "3", "name": "gnu-aligned", "url": "/docs/linux/man/3-gnu-aligned/", "title": "gnu::aligned(3)", "description": "gnu::aligned – set alignment of an object"}
+{"id": 352822, "section": "3", "name": "gnu-format", "url": "/docs/linux/man/3-gnu-format/", "title": "gnu::format(3)", "description": "gnu::format – specify the style of format string"}
+{"id": 352823, "section": "3", "name": "gnu-warning", "url": "/docs/linux/man/3-gnu-warning/", "title": "gnu::warning(3)", "description": "gnu::warning, gnu::error – diagnose function calls not removed by optimizations"}
+{"id": 352824, "section": "3", "name": "gvpr", "url": "/docs/linux/man/3-gvpr/", "title": "gvpr(3)", "description": "libgvpr – library for graph filtering"}
+{"id": 352825, "section": "3", "name": "in6_addr", "url": "/docs/linux/man/3-in6_addr/", "title": "in6_addr(3)", "description": "sockaddr, sockaddr_storage, socklen_t – socket address"}
+{"id": 352826, "section": "3", "name": "in_addr", "url": "/docs/linux/man/3-in_addr/", "title": "in_addr(3)", "description": "sockaddr, sockaddr_storage, socklen_t – socket address"}
+{"id": 352827, "section": "3", "name": "in_addr_t", "url": "/docs/linux/man/3-in_addr_t/", "title": "in_addr_t(3)", "description": "sockaddr, sockaddr_storage, socklen_t – socket address"}
+{"id": 352828, "section": "3", "name": "in_port_t", "url": "/docs/linux/man/3-in_port_t/", "title": "in_port_t(3)", "description": "sockaddr, sockaddr_storage, socklen_t – socket address"}
+{"id": 352829, "section": "3", "name": "inplace", "url": "/docs/linux/man/3-inplace/", "title": "inplace(3)", "description": "inplace – emulate sed/perl/ruby in-place editing"}
+{"id": 352830, "section": "3", "name": "io_destroy", "url": "/docs/linux/man/3-io_destroy/", "title": "io_destroy(3)", "description": "io_destroy – destroy an asynchronous I/O context"}
+{"id": 352831, "section": "3", "name": "io_setup", "url": "/docs/linux/man/3-io_setup/", "title": "io_setup(3)", "description": "io_setup – create an asynchronous I/O context"}
+{"id": 352832, "section": "3", "name": "ioctl", "url": "/docs/linux/man/3-ioctl/", "title": "ioctl(3)", "description": "ioctl – control a STREAMS device (STREAMS)"}
+{"id": 352833, "section": "3", "name": "iovec", "url": "/docs/linux/man/3-iovec/", "title": "iovec(3)", "description": "iovec – Vector I/O data structure"}
+{"id": 352834, "section": "3", "name": "isastream", "url": "/docs/linux/man/3-isastream/", "title": "isastream(3)", "description": "isastream – test a file descriptor (STREAMS)"}
+{"id": 352835, "section": "3", "name": "itimerspec", "url": "/docs/linux/man/3-itimerspec/", "title": "itimerspec(3)", "description": "itimerspec – interval for a timer with nanosecond precision"}
+{"id": 352836, "section": "3", "name": "kill", "url": "/docs/linux/man/3-kill/", "title": "kill(3)", "description": "kill – send a signal to a process or a group of processes"}
+{"id": 352837, "section": "3", "name": "lchown", "url": "/docs/linux/man/3-lchown/", "title": "lchown(3)", "description": "lchown – change the owner and group of a symbolic link"}
+{"id": 352838, "section": "3", "name": "link", "url": "/docs/linux/man/3-link/", "title": "link(3)", "description": "link, linkat – link one file to another file"}
+{"id": 352839, "section": "3", "name": "listen", "url": "/docs/linux/man/3-listen/", "title": "listen(3)", "description": "listen – listen for socket connections and limit the queue of incoming connections"}
+{"id": 352840, "section": "3", "name": "llseek", "url": "/docs/linux/man/3-llseek/", "title": "llseek(3)", "description": "llseek – reposition read/write file offset"}
+{"id": 352841, "section": "3", "name": "locale_t", "url": "/docs/linux/man/3-locale_t/", "title": "locale_t(3)", "description": "locale_t – locale object"}
+{"id": 352842, "section": "3", "name": "loff_t", "url": "/docs/linux/man/3-loff_t/", "title": "loff_t(3)", "description": "off_t, off64_t, loff_t – file sizes"}
+{"id": 352843, "section": "3", "name": "lseek", "url": "/docs/linux/man/3-lseek/", "title": "lseek(3)", "description": "lseek – move the read/write file offset"}
+{"id": 352844, "section": "3", "name": "lstat", "url": "/docs/linux/man/3-lstat/", "title": "lstat(3)", "description": "lstat – get file status"}
+{"id": 352845, "section": "3", "name": "lwpcook", "url": "/docs/linux/man/3-lwpcook/", "title": "lwpcook(3)", "description": "lwpcook – The libwww-perl cookbook"}
+{"id": 352846, "section": "3", "name": "lwptut", "url": "/docs/linux/man/3-lwptut/", "title": "lwptut(3)", "description": "lwptut – - An LWP Tutorial"}
+{"id": 352847, "section": "3", "name": "mallinfo2", "url": "/docs/linux/man/3-mallinfo2/", "title": "mallinfo2(3)", "description": "mallinfo, mallinfo2 – obtain memory allocation information"}
+{"id": 352848, "section": "3", "name": "mbstate_t", "url": "/docs/linux/man/3-mbstate_t/", "title": "mbstate_t(3)", "description": "mbstate_t – multi-byte-character conversion state"}
+{"id": 352849, "section": "3", "name": "memeq", "url": "/docs/linux/man/3-memeq/", "title": "memeq(3)", "description": "memeq – memory equal"}
+{"id": 352850, "section": "3", "name": "memory-h", "url": "/docs/linux/man/3-memory-h/", "title": "memory.h(3)", "description": "memory.h – memory operations"}
+{"id": 352851, "section": "3", "name": "memset_explicit", "url": "/docs/linux/man/3-memset_explicit/", "title": "memset_explicit(3)", "description": "memset_explicit – memory set explicit"}
+{"id": 352852, "section": "3", "name": "mkdir", "url": "/docs/linux/man/3-mkdir/", "title": "mkdir(3)", "description": "mkdir, mkdirat – make a directory"}
+{"id": 352853, "section": "3", "name": "mknod", "url": "/docs/linux/man/3-mknod/", "title": "mknod(3)", "description": "mknod, mknodat – make directory, special file, or regular file"}
