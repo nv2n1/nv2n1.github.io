@@ -1,0 +1,50 @@
+{"id": 352675, "section": "5", "name": "proc_pid_maps", "url": "/docs/linux/man/5-proc_pid_maps/", "title": "proc_pid_maps(5)", "description": "/proc/pid/maps – mapped memory regions"}
+{"id": 352676, "section": "5", "name": "proc_pid_mem", "url": "/docs/linux/man/5-proc_pid_mem/", "title": "proc_pid_mem(5)", "description": "/proc/pid/mem – memory"}
+{"id": 352677, "section": "5", "name": "proc_pid_mountinfo", "url": "/docs/linux/man/5-proc_pid_mountinfo/", "title": "proc_pid_mountinfo(5)", "description": "/proc/pid/mountinfo – mount information"}
+{"id": 352678, "section": "5", "name": "proc_pid_mounts", "url": "/docs/linux/man/5-proc_pid_mounts/", "title": "proc_pid_mounts(5)", "description": "/proc/pid/mounts – mounted filesystems"}
+{"id": 352679, "section": "5", "name": "proc_pid_mountstats", "url": "/docs/linux/man/5-proc_pid_mountstats/", "title": "proc_pid_mountstats(5)", "description": "/proc/pid/mountstats – mount statistics"}
+{"id": 352680, "section": "5", "name": "proc_pid_net", "url": "/docs/linux/man/5-proc_pid_net/", "title": "proc_pid_net(5)", "description": "/proc/pid/net/, /proc/net/ – network layer information"}
+{"id": 352681, "section": "5", "name": "proc_pid_ns", "url": "/docs/linux/man/5-proc_pid_ns/", "title": "proc_pid_ns(5)", "description": "/proc/pid/ns/ – namespaces"}
+{"id": 352682, "section": "5", "name": "proc_pid_numa_maps", "url": "/docs/linux/man/5-proc_pid_numa_maps/", "title": "proc_pid_numa_maps(5)", "description": "/proc/pid/numa_maps – NUMA memory policy and allocation"}
+{"id": 352683, "section": "5", "name": "proc_pid_oom_adj", "url": "/docs/linux/man/5-proc_pid_oom_adj/", "title": "proc_pid_oom_adj(5)", "description": "/proc/pid/oom_score_adj – OOM-killer score adjustment"}
+{"id": 352684, "section": "5", "name": "proc_pid_oom_score", "url": "/docs/linux/man/5-proc_pid_oom_score/", "title": "proc_pid_oom_score(5)", "description": "/proc/pid/oom_score – OOM-killer score"}
+{"id": 352685, "section": "5", "name": "proc_pid_oom_score_adj", "url": "/docs/linux/man/5-proc_pid_oom_score_adj/", "title": "proc_pid_oom_score_adj(5)", "description": "/proc/pid/oom_score_adj – OOM-killer score adjustment"}
+{"id": 352686, "section": "5", "name": "proc_pid_pagemap", "url": "/docs/linux/man/5-proc_pid_pagemap/", "title": "proc_pid_pagemap(5)", "description": "/proc/pid/pagemap – mapping of virtual pages"}
+{"id": 352687, "section": "5", "name": "proc_pid_personality", "url": "/docs/linux/man/5-proc_pid_personality/", "title": "proc_pid_personality(5)", "description": "/proc/pid/personality – execution domain"}
+{"id": 352688, "section": "5", "name": "proc_pid_projid_map", "url": "/docs/linux/man/5-proc_pid_projid_map/", "title": "proc_pid_projid_map(5)", "description": "/proc/pid/projid_map – project ID mappings"}
+{"id": 352689, "section": "5", "name": "proc_pid_root", "url": "/docs/linux/man/5-proc_pid_root/", "title": "proc_pid_root(5)", "description": "/proc/pid/root/ – symbolic link to root directory"}
+{"id": 352690, "section": "5", "name": "proc_pid_seccomp", "url": "/docs/linux/man/5-proc_pid_seccomp/", "title": "proc_pid_seccomp(5)", "description": "/proc/pid/seccomp – secure computing mode"}
+{"id": 352691, "section": "5", "name": "proc_pid_setgroups", "url": "/docs/linux/man/5-proc_pid_setgroups/", "title": "proc_pid_setgroups(5)", "description": "/proc/pid/setgroups – allow or deny setting groups"}
+{"id": 352692, "section": "5", "name": "proc_pid_smaps", "url": "/docs/linux/man/5-proc_pid_smaps/", "title": "proc_pid_smaps(5)", "description": "/proc/pid/smaps – XXX: What does 's' in \"smaps\" stand for?"}
+{"id": 352693, "section": "5", "name": "proc_pid_stack", "url": "/docs/linux/man/5-proc_pid_stack/", "title": "proc_pid_stack(5)", "description": "/proc/pid/stack – kernel stack"}
+{"id": 352694, "section": "5", "name": "proc_pid_stat", "url": "/docs/linux/man/5-proc_pid_stat/", "title": "proc_pid_stat(5)", "description": "/proc/pid/stat – status information"}
+{"id": 352695, "section": "5", "name": "proc_pid_statm", "url": "/docs/linux/man/5-proc_pid_statm/", "title": "proc_pid_statm(5)", "description": "/proc/pid/statm – memory usage information"}
+{"id": 352696, "section": "5", "name": "proc_pid_status", "url": "/docs/linux/man/5-proc_pid_status/", "title": "proc_pid_status(5)", "description": "/proc/pid/status – memory usage and status information"}
+{"id": 352697, "section": "5", "name": "proc_pid_syscall", "url": "/docs/linux/man/5-proc_pid_syscall/", "title": "proc_pid_syscall(5)", "description": "/proc/pid/syscall – currently executed system call"}
+{"id": 352698, "section": "5", "name": "proc_pid_task", "url": "/docs/linux/man/5-proc_pid_task/", "title": "proc_pid_task(5)", "description": "/proc/pid/task/, /proc/tid/, /proc/thread-self/ – thread information"}
+{"id": 352699, "section": "5", "name": "proc_pid_timers", "url": "/docs/linux/man/5-proc_pid_timers/", "title": "proc_pid_timers(5)", "description": "/proc/pid/timers – POSIX timers"}
+{"id": 352700, "section": "5", "name": "proc_pid_timerslack_ns", "url": "/docs/linux/man/5-proc_pid_timerslack_ns/", "title": "proc_pid_timerslack_ns(5)", "description": "/proc/pid/timerslack_ns – timer slack in nanoseconds"}
+{"id": 352701, "section": "5", "name": "proc_pid_uid_map", "url": "/docs/linux/man/5-proc_pid_uid_map/", "title": "proc_pid_uid_map(5)", "description": "/proc/pid/gid_map, /proc/pid/uid_map – user and group ID mappings"}
+{"id": 352702, "section": "5", "name": "proc_pid_wchan", "url": "/docs/linux/man/5-proc_pid_wchan/", "title": "proc_pid_wchan(5)", "description": "/proc/pid/wchan – wait channel"}
+{"id": 352703, "section": "5", "name": "proc_profile", "url": "/docs/linux/man/5-proc_profile/", "title": "proc_profile(5)", "description": "/proc/profile – kernel profiling"}
+{"id": 352704, "section": "5", "name": "proc_scsi", "url": "/docs/linux/man/5-proc_scsi/", "title": "proc_scsi(5)", "description": "/proc/scsi/ – SCSI"}
+{"id": 352705, "section": "5", "name": "proc_self", "url": "/docs/linux/man/5-proc_self/", "title": "proc_self(5)", "description": "/proc/pid/, /proc/self/ – process information"}
+{"id": 352706, "section": "5", "name": "proc_slabinfo", "url": "/docs/linux/man/5-proc_slabinfo/", "title": "proc_slabinfo(5)", "description": "/proc/slabinfo – kernel caches"}
+{"id": 352707, "section": "5", "name": "proc_stat", "url": "/docs/linux/man/5-proc_stat/", "title": "proc_stat(5)", "description": "/proc/stat – kernel system statistics"}
+{"id": 352708, "section": "5", "name": "proc_swaps", "url": "/docs/linux/man/5-proc_swaps/", "title": "proc_swaps(5)", "description": "/proc/swaps – swap areas"}
+{"id": 352709, "section": "5", "name": "proc_sys", "url": "/docs/linux/man/5-proc_sys/", "title": "proc_sys(5)", "description": "/proc/sys/ – system information, and sysctl pseudo-filesystem"}
+{"id": 352710, "section": "5", "name": "proc_sys_abi", "url": "/docs/linux/man/5-proc_sys_abi/", "title": "proc_sys_abi(5)", "description": "/proc/sys/abi/ – application binary information"}
+{"id": 352711, "section": "5", "name": "proc_sys_debug", "url": "/docs/linux/man/5-proc_sys_debug/", "title": "proc_sys_debug(5)", "description": "/proc/sys/debug/ – debug"}
+{"id": 352712, "section": "5", "name": "proc_sys_dev", "url": "/docs/linux/man/5-proc_sys_dev/", "title": "proc_sys_dev(5)", "description": "/proc/sys/dev/ – device-specific information"}
+{"id": 352713, "section": "5", "name": "proc_sys_fs", "url": "/docs/linux/man/5-proc_sys_fs/", "title": "proc_sys_fs(5)", "description": "/proc/sys/fs/ – kernel variables related to filesystems"}
+{"id": 352714, "section": "5", "name": "proc_sys_kernel", "url": "/docs/linux/man/5-proc_sys_kernel/", "title": "proc_sys_kernel(5)", "description": "/proc/sys/kernel/ – control a range of kernel parameters"}
+{"id": 352715, "section": "5", "name": "proc_sys_net", "url": "/docs/linux/man/5-proc_sys_net/", "title": "proc_sys_net(5)", "description": "/proc/sys/net/ – networking"}
+{"id": 352716, "section": "5", "name": "proc_sys_net_ipv4", "url": "/docs/linux/man/5-proc_sys_net_ipv4/", "title": "proc_sys_net_ipv4(5)", "description": "/proc/sys/net/ipv4/ – IPv4"}
+{"id": 352717, "section": "5", "name": "proc_sys_proc", "url": "/docs/linux/man/5-proc_sys_proc/", "title": "proc_sys_proc(5)", "description": "/proc/sys/proc/ – ???"}
+{"id": 352718, "section": "5", "name": "proc_sys_sunrpc", "url": "/docs/linux/man/5-proc_sys_sunrpc/", "title": "proc_sys_sunrpc(5)", "description": "/proc/sys/sunrpc/ – Sun remote procedure call for NFS"}
+{"id": 352719, "section": "5", "name": "proc_sys_user", "url": "/docs/linux/man/5-proc_sys_user/", "title": "proc_sys_user(5)", "description": "/proc/sys/user/ – limits on the number of namespaces of various types"}
+{"id": 352720, "section": "5", "name": "proc_sys_vm", "url": "/docs/linux/man/5-proc_sys_vm/", "title": "proc_sys_vm(5)", "description": "/proc/sys/vm/ – virtual memory subsystem"}
+{"id": 352721, "section": "5", "name": "proc_sysrq-trigger", "url": "/docs/linux/man/5-proc_sysrq-trigger/", "title": "proc_sysrq-trigger(5)", "description": "/proc/sysrq-trigger – SysRq function"}
+{"id": 352722, "section": "5", "name": "proc_sysvipc", "url": "/docs/linux/man/5-proc_sysvipc/", "title": "proc_sysvipc(5)", "description": "/proc/sysvipc/ – System V IPC"}
+{"id": 352723, "section": "5", "name": "proc_thread-self", "url": "/docs/linux/man/5-proc_thread-self/", "title": "proc_thread-self(5)", "description": "/proc/pid/task/, /proc/tid/, /proc/thread-self/ – thread information"}
+{"id": 352724, "section": "5", "name": "proc_tid", "url": "/docs/linux/man/5-proc_tid/", "title": "proc_tid(5)", "description": "/proc/pid/task/, /proc/tid/, /proc/thread-self/ – thread information"}
