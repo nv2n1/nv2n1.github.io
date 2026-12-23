@@ -44,20 +44,17 @@ description: "gvpr – graph pattern scanning and processing language"
 <dd>Names of files containing 1 or more graphs in the dot language. If no <b>-f</b> option is given, the first name is removed from the list and used as the input program. If the list of files is empty, <b>stdin</b> will be used.</dd>
 </dl> <h2>PROGRAMS</h2>
 <p>A <b>gvpr</b> program consists of a list of predicate‐action clauses, having one of the forms:</p>
-<dl> 
+<div><b>BEGIN { </b><i>action</i><b> }</b> 
  
-<dd><b>BEGIN { </b><i>action</i><b> }</b></dd> 
+<b>BEG_G { </b><i>action</i><b> }</b> 
  
-<dd><b>BEG_G { </b><i>action</i><b> }</b></dd> 
+<b>N [ </b><i>predicate</i><b> ] { </b><i>action</i><b> }</b> 
  
-<dd><b>N [ </b><i>predicate</i><b> ] { </b><i>action</i><b> }</b></dd> 
+<b>E [ </b><i>predicate</i><b> ] { </b><i>action</i><b> }</b> 
  
-<dd><b>E [ </b><i>predicate</i><b> ] { </b><i>action</i><b> }</b></dd> 
+<b>END_G { </b><i>action</i><b> }</b> 
  
-<dd><b>END_G { </b><i>action</i><b> }</b></dd> 
- 
-<dd><b>END { </b><i>action</i><b> }</b></dd>
-</dl>
+<b>END { </b><i>action</i><b> }</b></div>
 <p>A program can contain at most one of each of the <b>BEGIN</b>, <b>END_G</b> and <b>END</b> clauses. There can be any number of <b>BEG_G</b>, <b>N</b> and <b>E</b> statements, the first applied to graphs, the second to nodes, the third to edges. These are separated into blocks, a block consisting of an optional <b>BEG_G</b> statement and all <b>N</b> and <b>E</b> statements up to the next <b>BEG_G</b> statement, if any. The top‐level semantics of a <b>gvpr</b> program are:</p>
  <pre>Evaluate the <b>BEGIN</b> clause, if any.
 For each input graph <i>G</i> {

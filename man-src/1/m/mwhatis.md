@@ -16,7 +16,7 @@ description: "apropos, whatis – search manual page databases"
 <p>The options are as follows:</p>
 <dl> 
 <dt><code>-a</code></dt> 
-<dd>Instead of showing only the title lines, show the complete manual pages, just like <a href="/docs/linux/man/1-man/">man</a>(1) <code>-a</code> would. If the standard output is a terminal device and <code>-c</code> is not specified, use <a href="/docs/linux/man/1-less/">less</a>(1) to paginate them. In <code>-a</code> mode, the options <code>-IKOTW</code> described in the mandoc(1) manual are also available.</dd> 
+<dd>Instead of showing only the title lines, show the complete manual pages, just like <a href="/docs/linux/man/1-man/">man</a>(1) <code>-a</code> would. If the standard output is a terminal device and <code>-c</code> is not specified, use <a href="/docs/linux/man/1-less/">less</a>(1) to paginate them. In <code>-a</code> mode, the options <code>-IKOTW</code> described in the <a href="/docs/linux/man/1-mandoc/">mandoc</a>(1) manual are also available.</dd> 
 <dt><code>-C</code> <var>file</var></dt> 
 <dd>Specify an alternative configuration <var>file</var> in man.conf(5) format.</dd> 
 <dt><code>-f</code></dt> 
