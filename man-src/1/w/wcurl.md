@@ -15,19 +15,19 @@ description: "wcurl – a simple wrapper around curl to easily download files."
 <p>By default, <b>wcurl</b> does:</p>
 <dl> 
 <dt>* Percent-encode whitespace in URLs;</dt> 
-<dd></dd> 
+ 
 <dt>* Download multiple URLs in parallel</dt> 
 <dd> <pre>if the installed curl's version is &gt;= 7.66.0 (--parallel);</pre> </dd> 
 <dt>* Use a total number of 5 parallel connections to the same protocol + hostname + port number target</dt> 
 <dd> <pre>if the installed curl's version is &gt;= 8.16.0 (--parallel-max-host);</pre> </dd> 
 <dt>* Follow redirects;</dt> 
-<dd></dd> 
+ 
 <dt>* Automatically choose a filename as output;</dt> 
-<dd></dd> 
+ 
 <dt>* Avoid overwriting files</dt> 
 <dd> <pre>if the installed curl's version is &gt;= 7.83.0 (--no-clobber);</pre> </dd> 
 <dt>* Perform retries;</dt> 
-<dd></dd> 
+ 
 <dt>* Set the downloaded file timestamp</dt> 
 <dd> <pre>to the value provided by the server, if available;</pre> </dd> 
 <dt>* Default to https</dt> 
@@ -35,7 +35,7 @@ description: "wcurl – a simple wrapper around curl to easily download files."
 <dt>* Disable curl's URL globbing parser</dt> 
 <dd> <pre>so {} and [] characters in URLs are not treated specially;</pre> </dd> 
 <dt>* Percent-decode the resulting filename;</dt> 
-<dd></dd> 
+ 
 <dt>* Use 'index.html' as the default filename</dt> 
 <dd> <pre>if there is none in the URL.</pre> </dd>
 </dl> <h2>OPTIONS</h2>

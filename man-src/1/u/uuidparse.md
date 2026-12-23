@@ -8,118 +8,34 @@ url: "/docs/linux/man/1-uuidparse/"
 description: "uuidparse – a utility to parse unique identifiers"
 ---
 
-<p> uuidparse &#8211; a utility to parse unique identifiers </p>
-<h2>SYNOPSIS</h2>
-<p> <code>uuidparse</code> [options] <i>uuid</i></p>
-<h2>DESCRIPTION</h2>
-<p> This command will parse unique identifier inputs from either command line arguments or standard input. The inputs are white-space separated.</p>
-<h2>OUTPUT</h2>
-<h3>Variants</h3>
-<table BORDER>
-<tr VALIGN=top>
-<td>
-<p> NCS </td>
-<td>
-<p> Network Computing System identifier. These were the original UUIDs.
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<p> DCE </td>
-<td>
-<p> The Open Software Foundation&#8217;s (OSF) Distributed Computing Environment UUIDs.
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<p> Microsoft </td>
-<td>
-<p> Microsoft Windows platform globally unique identifier (GUID).
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<p> other </td>
-<td>
-<p> Unknown variant. Usually invalid input data.
-</td>
-</tr>
+<p>uuidparse – a utility to parse unique identifiers</p> <h2>SYNOPSIS</h2>
+<pre><code>uuidparse [options] uuid</code></pre><h2>DESCRIPTION</h2>
+<p>This command will parse unique identifier inputs from either command line arguments or standard input. The inputs are white-space separated.</p> <h2>OUTPUT</h2> <h3>Variants</h3>
+<table border="1" style="border-style: solid;"> <tr> <td style="vertical-align: top;">NCS</td> <td style="vertical-align: top;">Network Computing System identifier. These were the original UUIDs.</td> </tr> <tr> <td style="vertical-align: top;">DCE</td> <td style="vertical-align: top;">The Open Software Foundation’s (OSF) Distributed Computing Environment UUIDs.</td> </tr> <tr> <td style="vertical-align: top;">Microsoft</td> <td style="vertical-align: top;">Microsoft Windows platform globally unique identifier (GUID).</td> </tr> <tr> <td style="vertical-align: top;">other</td> <td style="vertical-align: top;">Unknown variant. Usually invalid input data.</td> </tr>
 </table>
-<h3>Types</h3>
-<table BORDER>
-<tr VALIGN=top>
-<td>
-<p> nil </td>
-<td>
-<p> Special type for zero in type file.
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<p> time-based </td>
-<td>
-<p> The DCE time based.
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<p> DCE </td>
-<td>
-<p> The DCE time and MAC Address.
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<p> name-based </td>
-<td>
-<p> RFC 4122 md5sum hash.
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<p> random </td>
-<td>
-<p> RFC 4122 random.
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<p> sha1-based </td>
-<td>
-<p> RFC 4122 sha-1 hash.
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<p> unknown </td>
-<td>
-<p> Unknown type. Usually invalid input data.
-</td>
-</tr>
+ <h3>Types</h3>
+<table border="1" style="border-style: solid;"> <tr> <td style="vertical-align: top;">nil</td> <td style="vertical-align: top;">Special type for zero in type file.</td> </tr> <tr> <td style="vertical-align: top;">time-based</td> <td style="vertical-align: top;">The DCE time based.</td> </tr> <tr> <td style="vertical-align: top;">DCE</td> <td style="vertical-align: top;">The DCE time and MAC Address.</td> </tr> <tr> <td style="vertical-align: top;">name-based</td> <td style="vertical-align: top;">RFC 4122 md5sum hash.</td> </tr> <tr> <td style="vertical-align: top;">random</td> <td style="vertical-align: top;">RFC 4122 random.</td> </tr> <tr> <td style="vertical-align: top;">sha1-based</td> <td style="vertical-align: top;">RFC 4122 sha-1 hash.</td> </tr> <tr> <td style="vertical-align: top;">unknown</td> <td style="vertical-align: top;">Unknown type. Usually invalid input data.</td> </tr>
 </table>
-<h2>OPTIONS</h2>
-<p> <code>-J</code>, <code>--json</code></p>
-<dl>
-<dd> Use JSON output format.</dd></dl>
-<p> <code>-n</code>, <code>--noheadings</code></p>
-<dl>
-<dd> Do not print a header line.</dd></dl>
-<p> <code>-o</code>, <code>--output</code></p>
-<dl>
-<dd> Specify which output columns to print. Use <code>--help</code> to get a list of all supported columns.</dd></dl>
-<p> <code>-r</code>, <code>--raw</code></p>
-<dl>
-<dd> Use the raw output format.</dd></dl>
-<p> <code>-V</code>, <code>--version</code></p>
-<dl>
-<dd> Display version information and exit.</dd></dl>
-<p> <code>-h</code>, <code>--help</code></p>
-<dl>
-<dd> Display help text and exit.</dd></dl>
-<h2>AUTHORS</h2>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-uuidgen/">uuidgen</a></code>(1), <code>libuuid</code>(3), <i>RFC 4122</i> &lt;<a rel="nofollow" href="https://tools.ietf.org/html/rfc4122">https://tools.ietf.org/html/rfc4122</a>&gt;</p>
-<h2>REPORTING BUGS</h2>
-<p> For bug reports, use the issue tracker at <i></i> &lt;<a rel="nofollow" href="https://github.com/karelzak/util-linux/issues">https://github.com/karelzak/util-linux/issues</a>&gt;.</p>
-<h2>AVAILABILITY</h2>
-<p> The <code>uuidparse</code> command is part of the util-linux package which can be downloaded from <i>Linux Kernel Archive</i> &lt;<a rel="nofollow" href="https://www.kernel.org/pub/linux/utils/util-linux/">https://www.kernel.org/pub/linux/utils/util-linux/</a>&gt;. </p>
+ <h2>OPTIONS</h2>
+<p><b>-J</b>, <b>--json</b></p>
+<p>Use JSON output format.</p>
+<p><b>-n</b>, <b>--noheadings</b></p>
+<p>Do not print a header line.</p>
+<p><b>-o</b>, <b>--output</b></p>
+<p>Specify which output columns to print. Use <b>--help</b> to get a list of all supported columns.</p>
+<p><b>-r</b>, <b>--raw</b></p>
+<p>Use the raw output format.</p>
+<p><b>-h</b>, <b>--help</b></p>
+<p>Display help text and exit.</p>
+<p><b>-V</b>, <b>--version</b></p>
+<p>Display version and exit.</p> <h2>ENVIRONMENT</h2>
+<p><b>LIBSMARTCOLS_DEBUG</b>=all</p>
+<p>enables libsmartcols debug output.</p>
+<p><b>LIBSMARTCOLS_DEBUG_PADDING</b>=on</p>
+<p>use visible padding characters.</p>
+<p><b>LIBSMARTCOLS_JSON</b>=compact|lines</p>
+<p>Controls JSON output format when using <b>--json</b>. Supported values are <b>compact</b> for JSON output with minimal whitespace, and <b>lines</b> for JSON Lines format (one JSON object per line). If unset or set to any other value, pretty-printed JSON is used.</p> <h2>AUTHORS</h2>
+<p><i>Sami Kerola</i> &lt;kerolasa@iki.fi&gt;</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-uuidgen/">uuidgen</a></b>(1), <b>libuuid</b>(3), <i>RFC 4122</i> &lt;https://tools.ietf.org/html/rfc4122&gt;</p> <h2>REPORTING BUGS</h2>
+<p>For bug reports, use the <i>issue tracker</i> &lt;https://github.com/util-linux/util-linux/issues&gt;.</p> <h2>AVAILABILITY</h2>
+<p>The <b>uuidparse</b> command is part of the util-linux package which can be downloaded from <i>Linux Kernel Archive</i> &lt;https://www.kernel.org/pub/linux/utils/util-linux/&gt;.</p>
