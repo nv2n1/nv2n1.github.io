@@ -13099,7 +13099,7 @@
 {"id": 304163, "section": "1", "name": "xwdtopnm", "url": "/docs/linux/man/1-xwdtopnm/", "title": "xwdtopnm(1)", "description": "xwdtopnm – convert a X11 or X10 window dump file into a portable anymap"}
 {"id": 304164, "section": "1", "name": "xwininfo", "url": "/docs/linux/man/1-xwininfo/", "title": "xwininfo(1)", "description": "xwininfo – window information utility for X"}
 {"id": 304165, "section": "1", "name": "xwud", "url": "/docs/linux/man/1-xwud/", "title": "xwud(1)", "description": "xwud – image displayer for X"}
-{"id": 304166, "section": "1", "name": "xxd", "url": "/docs/linux/man/1-xxd/", "title": "xxd(1)", "description": "xxd – make a hex dump or do the reverse."}
+{"id": 304166, "section": "1", "name": "xxd", "url": "/docs/linux/man/1-xxd/", "title": "xxd(1)", "description": "xxd – make a hexdump or do the reverse."}
 {"id": 304167, "section": "1", "name": "xy2sky", "url": "/docs/linux/man/1-xy2sky/", "title": "xy2sky(1)", "description": "xy2sky – Compute RA Dec from X Y using WCS in FITS and IRAF image files"}
 {"id": 304168, "section": "1", "name": "xycpt", "url": "/docs/linux/man/1-xycpt/", "title": "xycpt(1)", "description": "xycpt – generate GMT colour palette table (cpt) files from column data."}
 {"id": 304169, "section": "1", "name": "xyz2grd", "url": "/docs/linux/man/1-xyz2grd/", "title": "xyz2grd(1)", "description": "xyz2grd – Convert data table to a grid file"}

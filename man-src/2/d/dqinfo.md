@@ -43,4 +43,4 @@ struct dqinfo {
 <p>Linux.</p> <h2>HISTORY</h2>
 <p>Linux 2.4.22.</p>
 <p>Before Linux 4.0, <b>DQF_ROOT_SQUASH</b> had been defined privately as <b>V1_DQF_RSQUASH</b>.</p> <h2>SEE ALSO</h2>
-<p><b>Q_GETINFO</b>(2const), <b>Q_SETINFO</b>(2const)</p>
+<p><b><a href="/docs/linux/man/2-q_getinfo/">Q_GETINFO</a></b>(2const), <b><a href="/docs/linux/man/2-q_setinfo/">Q_SETINFO</a></b>(2const)</p>
