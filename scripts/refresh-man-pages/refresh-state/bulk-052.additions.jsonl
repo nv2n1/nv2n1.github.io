@@ -1,0 +1,70 @@
+{"id": 353075, "section": "1", "name": "perl5-42-3", "url": "/docs/linux/man/1-perl5-42-3/", "title": "perl5.42.3(1)", "description": "perl – The Perl 5 language interpreter"}
+{"id": 353076, "section": "3", "name": "streq", "url": "/docs/linux/man/3-streq/", "title": "streq(3)", "description": "streq – strings equal"}
+{"id": 353077, "section": "3", "name": "strftime_l", "url": "/docs/linux/man/3-strftime_l/", "title": "strftime_l(3)", "description": "strftime – string format date and time"}
+{"id": 353078, "section": "3", "name": "strnul", "url": "/docs/linux/man/3-strnul/", "title": "strnul(3)", "description": "strnul – string search NUL"}
+{"id": 353079, "section": "3", "name": "swscanf", "url": "/docs/linux/man/3-swscanf/", "title": "swscanf(3)", "description": "swscanf – convert formatted wide-character input"}
+{"id": 353080, "section": "3", "name": "symlink", "url": "/docs/linux/man/3-symlink/", "title": "symlink(3)", "description": "symlink, symlinkat – make a symbolic link"}
+{"id": 353081, "section": "3", "name": "sync", "url": "/docs/linux/man/3-sync/", "title": "sync(3)", "description": "sync – schedule file system updates"}
+{"id": 353082, "section": "3", "name": "sysexits-h", "url": "/docs/linux/man/3-sysexits-h/", "title": "sysexits.h(3)", "description": "sysexits.h – exit codes for programs"}
+{"id": 353083, "section": "3", "name": "tcflag_t", "url": "/docs/linux/man/3-tcflag_t/", "title": "tcflag_t(3)", "description": "cc_t, speed_t, tcflag_t – terminal special characters, baud rates, modes"}
+{"id": 353084, "section": "3", "name": "timer_create", "url": "/docs/linux/man/3-timer_create/", "title": "timer_create(3)", "description": "timer_create – create a per-process timer"}
+{"id": 353085, "section": "3", "name": "timer_delete", "url": "/docs/linux/man/3-timer_delete/", "title": "timer_delete(3)", "description": "timer_delete – delete a per-process timer"}
+{"id": 353086, "section": "3", "name": "timer_getoverrun", "url": "/docs/linux/man/3-timer_getoverrun/", "title": "timer_getoverrun(3)", "description": "timer_getoverrun, timer_gettime, timer_settime – per-process timers"}
+{"id": 353087, "section": "3", "name": "timespec_get", "url": "/docs/linux/man/3-timespec_get/", "title": "timespec_get(3)", "description": "timespec_get, timespec_getres – ISO C interface to clock and time functions"}
+{"id": 353088, "section": "3", "name": "timespec_getres", "url": "/docs/linux/man/3-timespec_getres/", "title": "timespec_getres(3)", "description": "timespec_get, timespec_getres – ISO C interface to clock and time functions"}
+{"id": 353089, "section": "3", "name": "truncate", "url": "/docs/linux/man/3-truncate/", "title": "truncate(3)", "description": "truncate – truncate a file to a specified length"}
+{"id": 353090, "section": "3", "name": "uabs", "url": "/docs/linux/man/3-uabs/", "title": "uabs(3)", "description": "abs, labs, llabs, imaxabs, uabs, ulabs, ullabs, umaxabs – compute the absolute value of an integer"}
+{"id": 353091, "section": "3", "name": "uimaxabs", "url": "/docs/linux/man/3-uimaxabs/", "title": "uimaxabs(3)", "description": "abs, labs, llabs, imaxabs, uabs, ulabs, ullabs, umaxabs – compute the absolute value of an integer"}
+{"id": 353092, "section": "3", "name": "ulabs", "url": "/docs/linux/man/3-ulabs/", "title": "ulabs(3)", "description": "abs, labs, llabs, imaxabs, uabs, ulabs, ullabs, umaxabs – compute the absolute value of an integer"}
+{"id": 353093, "section": "3", "name": "ullabs", "url": "/docs/linux/man/3-ullabs/", "title": "ullabs(3)", "description": "abs, labs, llabs, imaxabs, uabs, ulabs, ullabs, umaxabs – compute the absolute value of an integer"}
+{"id": 353094, "section": "3", "name": "umask", "url": "/docs/linux/man/3-umask/", "title": "umask(3)", "description": "umask – set and get the file mode creation mask"}
+{"id": 353095, "section": "3", "name": "umaxabs", "url": "/docs/linux/man/3-umaxabs/", "title": "umaxabs(3)", "description": "abs, labs, llabs, imaxabs, uabs, ulabs, ullabs, umaxabs – compute the absolute value of an integer"}
+{"id": 353096, "section": "3", "name": "uname", "url": "/docs/linux/man/3-uname/", "title": "uname(3)", "description": "uname – get the name of the current system"}
+{"id": 353097, "section": "3", "name": "unlink", "url": "/docs/linux/man/3-unlink/", "title": "unlink(3)", "description": "unlink, unlinkat – remove a directory entry"}
+{"id": 353098, "section": "3", "name": "useconds_t", "url": "/docs/linux/man/3-useconds_t/", "title": "useconds_t(3)", "description": "time_t, suseconds_t, useconds_t – integer time"}
+{"id": 353099, "section": "3", "name": "utime", "url": "/docs/linux/man/3-utime/", "title": "utime(3)", "description": "utime – set file access and modification times"}
+{"id": 353100, "section": "3", "name": "utimensat", "url": "/docs/linux/man/3-utimensat/", "title": "utimensat(3)", "description": "utimensat, utimes – set file access and modification times"}
+{"id": 353101, "section": "3", "name": "vaprintf", "url": "/docs/linux/man/3-vaprintf/", "title": "vaprintf(3)", "description": "aprintf, vaprintf – allocate and print formatted string"}
+{"id": 353102, "section": "3", "name": "vfwscanf", "url": "/docs/linux/man/3-vfwscanf/", "title": "vfwscanf(3)", "description": "vfwscanf, vswscanf, vwscanf – wide-character formatted input of a stdarg argument list"}
+{"id": 353103, "section": "3", "name": "vswscanf", "url": "/docs/linux/man/3-vswscanf/", "title": "vswscanf(3)", "description": "vswscanf – wide-character formatted input of a stdarg argument list"}
+{"id": 353104, "section": "3", "name": "vwscanf", "url": "/docs/linux/man/3-vwscanf/", "title": "vwscanf(3)", "description": "vwscanf – wide-character formatted input of a stdarg argument list"}
+{"id": 353105, "section": "3", "name": "wait", "url": "/docs/linux/man/3-wait/", "title": "wait(3)", "description": "wait, waitpid – wait for a child process to stop or terminate"}
+{"id": 353106, "section": "3", "name": "waitid", "url": "/docs/linux/man/3-waitid/", "title": "waitid(3)", "description": "waitid – wait for a child process to change state"}
+{"id": 353107, "section": "3", "name": "waitpid", "url": "/docs/linux/man/3-waitpid/", "title": "waitpid(3)", "description": "waitpid – wait for a child process to stop or terminate"}
+{"id": 353108, "section": "3", "name": "wchar_t", "url": "/docs/linux/man/3-wchar_t/", "title": "wchar_t(3)", "description": "wchar_t – wide-character type"}
+{"id": 353109, "section": "3", "name": "wcscoll", "url": "/docs/linux/man/3-wcscoll/", "title": "wcscoll(3)", "description": "wcscoll, wcscoll_l – wide-character string comparison using collating information"}
+{"id": 353110, "section": "3", "name": "wcsftime", "url": "/docs/linux/man/3-wcsftime/", "title": "wcsftime(3)", "description": "wcsftime – convert date and time to a wide-character string"}
+{"id": 353111, "section": "3", "name": "wcstod", "url": "/docs/linux/man/3-wcstod/", "title": "wcstod(3)", "description": "wcstod, wcstof, wcstold – convert a wide-character string to a double-precision number"}
+{"id": 353112, "section": "3", "name": "wcstol", "url": "/docs/linux/man/3-wcstol/", "title": "wcstol(3)", "description": "wcstol, wcstoll – convert a wide-character string to a long integer"}
+{"id": 353113, "section": "3", "name": "wcstold", "url": "/docs/linux/man/3-wcstold/", "title": "wcstold(3)", "description": "wcstold – convert a wide-character string to a double-precision number"}
+{"id": 353114, "section": "3", "name": "wcstoll", "url": "/docs/linux/man/3-wcstoll/", "title": "wcstoll(3)", "description": "wcstoll – convert a wide-character string to a long integer"}
+{"id": 353115, "section": "3", "name": "wcstoul", "url": "/docs/linux/man/3-wcstoul/", "title": "wcstoul(3)", "description": "wcstoul, wcstoull – convert a wide-character string to an unsigned long"}
+{"id": 353116, "section": "3", "name": "wcsxfrm", "url": "/docs/linux/man/3-wcsxfrm/", "title": "wcsxfrm(3)", "description": "wcsxfrm, wcsxfrm_l – wide-character string transformation"}
+{"id": 353117, "section": "3", "name": "wint_t", "url": "/docs/linux/man/3-wint_t/", "title": "wint_t(3)", "description": "wint_t, WEOF – integer type capable of storing any wchar_t or WEOF"}
+{"id": 353118, "section": "3", "name": "write", "url": "/docs/linux/man/3-write/", "title": "write(3)", "description": "pwrite, write – write on a file"}
+{"id": 353119, "section": "3", "name": "writev", "url": "/docs/linux/man/3-writev/", "title": "writev(3)", "description": "writev – write a vector"}
+{"id": 353120, "section": "3", "name": "wscanf", "url": "/docs/linux/man/3-wscanf/", "title": "wscanf(3)", "description": "wscanf – convert formatted wide-character input"}
+{"id": 353121, "section": "5", "name": "at-deny", "url": "/docs/linux/man/5-at-deny/", "title": "at.deny(5)", "description": "at.allow, at.deny – determine who can submit jobs via at or batch"}
+{"id": 353122, "section": "5", "name": "capsule-service", "url": "/docs/linux/man/5-capsule-service/", "title": "capsule@.service(5)", "description": "capsule@.service – System unit for the capsule service manager"}
+{"id": 353123, "section": "5", "name": "confext-conf", "url": "/docs/linux/man/5-confext-conf/", "title": "confext.conf(5)", "description": "sysext.conf, confext.conf, sysext.conf.d, confext.conf.d – Configuration files for systemd-sysext"}
+{"id": 353124, "section": "5", "name": "confext-conf-d", "url": "/docs/linux/man/5-confext-conf-d/", "title": "confext.conf.d(5)", "description": "sysext.conf, confext.conf, sysext.conf.d, confext.conf.d – Configuration files for systemd-sysext"}
+{"id": 353125, "section": "5", "name": "ctags-universal-json-output", "url": "/docs/linux/man/5-ctags-universal-json-output/", "title": "ctags-universal-json-output(5)", "description": "ctags-json-output – JSON based ctags output"}
+{"id": 353126, "section": "5", "name": "erofs", "url": "/docs/linux/man/5-erofs/", "title": "erofs(5)", "description": "erofs – the Enhanced Read-Only File System"}
+{"id": 353127, "section": "5", "name": "extension-release", "url": "/docs/linux/man/5-extension-release/", "title": "extension-release(5)", "description": "os-release, initrd-release, extension-release – Operating system identification"}
+{"id": 353128, "section": "5", "name": "iocost-conf", "url": "/docs/linux/man/5-iocost-conf/", "title": "iocost.conf(5)", "description": "iocost.conf – Configuration files for the iocost solution manager"}
+{"id": 353129, "section": "5", "name": "ld-so-conf", "url": "/docs/linux/man/5-ld-so-conf/", "title": "ld.so.conf(5)", "description": "ld.so.conf – ld.so configuration file"}
+{"id": 353130, "section": "5", "name": "libsasl", "url": "/docs/linux/man/5-libsasl/", "title": "libsasl(5)", "description": "libsasl – authentication library"}
+{"id": 353131, "section": "5", "name": "man-conf", "url": "/docs/linux/man/5-man-conf/", "title": "man.conf(5)", "description": "man.conf – configuration file for man"}
+{"id": 353132, "section": "5", "name": "mandoc-db", "url": "/docs/linux/man/5-mandoc-db/", "title": "mandoc.db(5)", "description": "mandoc.db – manual page database"}
+{"id": 353133, "section": "5", "name": "org-freedesktop-network1", "url": "/docs/linux/man/5-org-freedesktop-network1/", "title": "org.freedesktop.network1(5)", "description": "org.freedesktop.network1 – The D-Bus interface of systemd-networkd"}
+{"id": 353134, "section": "5", "name": "proc_apm", "url": "/docs/linux/man/5-proc_apm/", "title": "proc_apm(5)", "description": "/proc/apm – advanced power management"}
+{"id": 353135, "section": "5", "name": "proc_buddyinfo", "url": "/docs/linux/man/5-proc_buddyinfo/", "title": "proc_buddyinfo(5)", "description": "/proc/buddyinfo – memory fragmentation"}
+{"id": 353136, "section": "5", "name": "proc_bus", "url": "/docs/linux/man/5-proc_bus/", "title": "proc_bus(5)", "description": "/proc/bus/ – installed buses"}
+{"id": 353137, "section": "5", "name": "proc_cgroups", "url": "/docs/linux/man/5-proc_cgroups/", "title": "proc_cgroups(5)", "description": "/proc/cgroups – control groups"}
+{"id": 353138, "section": "5", "name": "proc_cmdline", "url": "/docs/linux/man/5-proc_cmdline/", "title": "proc_cmdline(5)", "description": "/proc/cmdline – kernel boot arguments"}
+{"id": 353139, "section": "5", "name": "proc_config-gz", "url": "/docs/linux/man/5-proc_config-gz/", "title": "proc_config.gz(5)", "description": "/proc/config.gz – kernel build configuration"}
+{"id": 353140, "section": "5", "name": "proc_cpuinfo", "url": "/docs/linux/man/5-proc_cpuinfo/", "title": "proc_cpuinfo(5)", "description": "/proc/cpuinfo – CPU and system architecture information"}
+{"id": 353141, "section": "5", "name": "proc_crypto", "url": "/docs/linux/man/5-proc_crypto/", "title": "proc_crypto(5)", "description": "/proc/crypto – ciphers provided by kernel crypto API"}
+{"id": 353142, "section": "5", "name": "proc_devices", "url": "/docs/linux/man/5-proc_devices/", "title": "proc_devices(5)", "description": "/proc/devices – major numbers and device groups"}
+{"id": 353143, "section": "5", "name": "proc_diskstats", "url": "/docs/linux/man/5-proc_diskstats/", "title": "proc_diskstats(5)", "description": "/proc/diskstats – disk I/O statistics"}
+{"id": 353144, "section": "5", "name": "proc_dma", "url": "/docs/linux/man/5-proc_dma/", "title": "proc_dma(5)", "description": "/proc/dma – ISA DMA channels"}

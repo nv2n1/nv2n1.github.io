@@ -1,0 +1,39 @@
+---
+title: "wcsxfrm(3)"
+name: "wcsxfrm"
+section: "3"
+letter: "w"
+url: "/docs/linux/man/3-wcsxfrm/"
+description: "wcsxfrm, wcsxfrm_l – wide-character string transformation"
+---
+
+<h2>PROLOG</h2>
+<p>This manual page is part of the POSIX Programmer's Manual. The Linux implementation of this interface may differ (consult the corresponding Linux manual page for details of Linux behavior), or the interface may not be implemented on Linux.</p> <h2>NAME</h2>
+<p>wcsxfrm, wcsxfrm_l – wide-character string transformation</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;wchar.h&gt;
+size_t wcsxfrm(wchar_t *restrict ws1, const wchar_t *restrict ws2,
+    size_t n);
+size_t wcsxfrm_l(wchar_t *restrict ws1, const wchar_t *restrict ws2,
+    size_t n, locale_t locale);</code></pre><h2>DESCRIPTION</h2>
+<p>For <i>wcsxfrm</i>(): The functionality described on this reference page is aligned with the ISO C standard. Any conflict between the requirements described here and the ISO C standard is unintentional. This volume of POSIX.1‐2017 defers to the ISO C standard.</p>
+<p>The <i>wcsxfrm</i>() and <i>wcsxfrm_l</i>() functions shall transform the wide-character string pointed to by <i>ws2</i> and place the resulting wide-character string into the array pointed to by <i>ws1</i>. The transformation shall be such that if <i>wcscmp</i>() is applied to two transformed wide strings, it shall return a value greater than, equal to, or less than 0, corresponding to the result of <i>wcscoll</i>() and <i>wcscoll_l</i>() applied to the same two original wide-character strings, and the same <i>LC_COLLATE</i> category of the current locale or the locale object <i>locale</i>, respectively. No more than <i>n</i> wide-character codes shall be placed into the resulting array pointed to by <i>ws1</i>, including the terminating null wide-character code. If <i>n</i> is 0, <i>ws1</i> is permitted to be a null pointer. If copying takes place between objects that overlap, the behavior is undefined.</p>
+<p>The <i>wcsxfrm</i>() and <i>wcsxfrm_l</i>() functions shall not change the setting of <i>errno</i> if successful.</p>
+<p>Since no return value is reserved to indicate an error, an application wishing to check for error situations should set <i>errno</i> to 0, then call <i>wcsxfrm</i>() or <i>wcsxfrm_l</i>(), then check <i>errno</i>.</p>
+<p>The behavior is undefined if the <i>locale</i> argument to <i>wcsxfrm_l</i>() is the special locale object LC_GLOBAL_LOCALE or is not a valid locale object handle.</p> <h2>RETURN VALUE</h2>
+<p>The <i>wcsxfrm</i>() and <i>wcsxfrm_l</i>() functions shall return the length of the transformed wide-character string (not including the terminating null wide-character code). If the value returned is <i>n</i> or more, the contents of the array pointed to by <i>ws1</i> are unspecified.</p>
+<p>On error, the <i>wcsxfrm</i>() and <i>wcsxfrm_l</i>() functions may set <i>errno</i>, but no return value is reserved to indicate an error.</p> <h2>ERRORS</h2>
+<p>These functions may fail if:</p>
+<dl> 
+<dt><b>EINVAL</b></dt> 
+<dd>The wide-character string pointed to by <i>ws2</i> contains wide-character codes outside the domain of the collating sequence.</dd>
+</dl>
+<p><i>The following sections are informative.</i></p> <h2>EXAMPLES</h2>
+<p>None.</p> <h2>APPLICATION USAGE</h2>
+<p>The transformation function is such that two transformed wide-character strings can be ordered by <i>wcscmp</i>() as appropriate to collating sequence information in the current locale (category <i>LC_COLLATE</i>).</p>
+<p>The fact that when <i>n</i> is 0 <i>ws1</i> is permitted to be a null pointer is useful to determine the size of the <i>ws1</i> array prior to making the transformation.</p> <h2>RATIONALE</h2>
+<p>None.</p> <h2>FUTURE DIRECTIONS</h2>
+<p>None.</p> <h2>SEE ALSO</h2>
+<p><i><i>wcscmp</i>()</i>, <i><i>wcscoll</i>()</i></p>
+<p>The Base Definitions volume of POSIX.1‐2017, <i><b>&lt;wchar.h&gt;</b></i></p> <h2>COPYRIGHT</h2>
+<p>Portions of this text are reprinted and reproduced in electronic form from IEEE Std 1003.1-2017, Standard for Information Technology -- Portable Operating System Interface (POSIX), The Open Group Base Specifications Issue 7, 2018 Edition, Copyright (C) 2018 by the Institute of Electrical and Electronics Engineers, Inc and The Open Group. In the event of any discrepancy between this version and the original IEEE and The Open Group Standard, the original IEEE and The Open Group Standard is the referee document. The original Standard can be obtained online at http://www.opengroup.org/unix/online.html .</p>
+<p>Any typographical or formatting errors that appear in this page are most likely to have been introduced during the conversion of the source files to man page format. To report such errors, see https://www.kernel.org/doc/man-pages/reporting_bugs.html .</p>
