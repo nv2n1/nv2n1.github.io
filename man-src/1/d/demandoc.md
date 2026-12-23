@@ -32,6 +32,6 @@ description: "demandoc – emit only text of UNIX manuals"
 <p>The traditional usage of <code>demandoc</code> is for spell-checking manuals on BSD. This is accomplished as follows (assuming British spelling):</p>
 
 <p><code>$ demandoc -w file.1 | spell -b</code></p> <h2>SEE ALSO</h2>
-<p>mandoc(1), <a href="/docs/linux/man/7-man/">man</a>(7), <a href="/docs/linux/man/7-mdoc/">mdoc</a>(7)</p> <h2>HISTORY</h2>
+<p><a href="/docs/linux/man/1-mandoc/">mandoc</a>(1), <a href="/docs/linux/man/7-man/">man</a>(7), <a href="/docs/linux/man/7-mdoc/">mdoc</a>(7)</p> <h2>HISTORY</h2>
 <p><code>demandoc</code> replaces the historical deroff utility for handling modern <a href="/docs/linux/man/7-man/">man</a>(7) and <a href="/docs/linux/man/7-mdoc/">mdoc</a>(7) documents.</p> <h2>AUTHORS</h2>
 <p>The <code>demandoc</code> utility was written by Kristaps Dzonsons &lt;<a href="mailto:kristaps@bsd.lv">kristaps@bsd.lv</a>&gt;.</p>

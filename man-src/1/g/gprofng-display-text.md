@@ -87,7 +87,7 @@ description: "gprofng-display-text – Display the performance data in plain tex
 <dt>&quot;machine&quot;</dt> 
 <dd>Show the actual native call stacks for all threads. This is the view mode for C, C++, and Fortran.</dd>
 </dl>  <h2>SEE ALSO</h2>
-<p><b>gprofng</b>(1), <b>gprofng-archive</b>(1), <b>gprofng-collect-app</b>(1), <b>gprofng-display-html</b>(1), <b>gprofng-display-src</b>(1)</p>
+<p><b><a href="/docs/linux/man/1-gprofng/">gprofng</a></b>(1), <b><a href="/docs/linux/man/1-gprofng-archive/">gprofng-archive</a></b>(1), <b><a href="/docs/linux/man/1-gprofng-collect-app/">gprofng-collect-app</a></b>(1), <b><a href="/docs/linux/man/1-gprofng-display-html/">gprofng-display-html</a></b>(1), <b><a href="/docs/linux/man/1-gprofng-display-src/">gprofng-display-src</a></b>(1)</p>
 <p>The user guide for gprofng is maintained as a Texinfo manual. If the <b>info</b> and <b>gprofng</b> programs are correctly installed, the command <b>info gprofng</b> should give access to this document.</p> <h2>COPYRIGHT</h2>
 <p>Copyright (c) 2022-2026 Free Software Foundation, Inc.</p>
 <p>Permission is granted to copy, distribute and/or modify this document under the terms of the GNU Free Documentation License, Version 1.3 or any later version published by the Free Software Foundation; with no Invariant Sections, with no Front-Cover Texts, and with no Back-Cover Texts. A copy of the license is included in the section entitled &quot;GNU Free Documentation License&quot;.</p>
