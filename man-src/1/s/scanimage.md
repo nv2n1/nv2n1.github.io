@@ -8,131 +8,118 @@ url: "/docs/linux/man/1-scanimage/"
 description: "scanimage – scan an image"
 ---
 
-<p> scanimage &#8211; scan an image </p>
-<h2>SYNOPSIS</h2>
-<p> <code>scanimage</code> [<code>-d</code>|<code>--device-name</code> <i>dev</i>] [<code>--format</code> <i>format</i>] [<code>-i</code>|<code>--icc-profile</code> <i>profile</i>] [<code>-L</code>|<code>--list-devices</code>] [<code>-f</code>|<code>--formatted-device-list</code> <i>format</i>] [<code>-b</code>|<code>--batch</code> [<i>format</i>]] [<code>--batch-start</code> <i>start</i>] [<code>--batch-count</code> <i>count</i>] [<code>--batch-increment</code> <i>increment</i>] [<code>--batch-double</code>] [<code>--accept-md5-only</code>] [<code>-p</code>|<code>--progress</code>] [<code>-o</code>|<code>--output-file</code> <i>path</i>] [<code>-n</code>|<code>--dont-scan</code>] [<code>-T</code>|<code>--test</code>] [<code>-A</code>|<code>--all-options</code>] [<code>-h</code>|<code>--help</code>] [<code>-v</code>|<code>--verbose</code>] [<code>-B</code>|<code>--buffer-size</code> [=<i>size</i>]] [<code>-V</code>|<code>--version</code>] [<i>device-specific-options</i>]</p>
-<h2>DESCRIPTION</h2>
-<p> <code>scanimage</code> is a command-line interface to control image acquisition devices such as flatbed scanners or cameras. The device is controlled via command-line options. After command-line processing, <code>scanimage</code> normally proceeds to acquire an image. The image data is written to standard output in one of the PNM (portable aNyMaP) formats (PBM for black-and-white images, PGM for grayscale images, and PPM for color images), TIFF format (black-and-white, grayscale or color), PNG format, or JPEG format (compression level 75). <code>scanimage</code> accesses image acquisition devices through the <code>SANE</code> (Scanner Access Now Easy) interface and can thus support any device for which there exists a <code>SANE</code> backend (try <code>apropos</code> <i>sane-</i> to get a list of available backends). </p>
-<h2>EXAMPLES</h2>
-<p> To get a list of devices: </p>
-<p>&nbsp;&nbsp;scanimage -L </p>
-<p> To scan with default settings to the file image.pnm: </p>
-<p>&nbsp;&nbsp;scanimage&nbsp;&gt;image.pnm </p>
-<p> To scan 100&#215;100 mm to the file image.tiff (-x and -y may not be available with all devices): </p>
-<p>&nbsp;&nbsp;scanimage -x 100 -y 100 --format=tiff&nbsp;&gt;image.tiff </p>
-<p> To print all available options: </p>
-<p>&nbsp;&nbsp;scanimage -h </p>
-<h2>OPTIONS</h2>
-<p> There are two sets of options available when running <code>scanimage</code>. </p>
-<p> The options that are provided by <code>scanimage</code> itself are listed below. In addition, each backend offers its own set of options and these can also be specified. Note that the options available from the backend may vary depending on the scanning device that is selected. </p>
-<p> Often options that are similar in function may be implemented differently across backends. An example of this difference is <i>--mode Gray</i> and <i>--mode Grayscale</i>. This may be due to differing backend author preferences. At other times, options are defined by the scanning device itself and therefore out of the control of the backend code. </p>
-<p> Parameters are separated by a blank from single-character options (e.g. <code>-d </code><i>epson</i><code>)</code> and by a &quot;=&quot; from multi-character options (e.g. <code>--device-name</code>=<i>epsonFR</i><code>).</code> </p>
-<dl>
-<dt><code>-d</code><i> dev</i>, <code>--device-name</code>=<i>dev</i></dt>
-<dd> specifies the device to access and must be followed by a SANE device-name like `<i>epson:/dev/sg0</i>&#8216; or `<i>hp:/dev/usbscanner0</i>&#8216;. A (partial) list of available devices can be obtained with the <code>--list-devices</code> option (see below). If no device-name is specified explicitly, <code>scanimage</code> reads a device-name from the environment variable <code>SANE_DEFAULT_DEVICE</code>. If this variable is not set, <code>scanimage</code> will attempt to open the first available device. </dd>
-<dt><code>--format</code>=<i>format</i></dt>
-<dd> selects how image data is written to standard output or the file specified by the <code>--output-file</code> option. <i>format</i> can be <code>pnm</code>, <code>tiff</code>, <code>png</code>, or <code>jpeg</code>. If <code>--format</code> is not specified, PNM is written by default. </dd>
-<dt><code>-i</code><i> profile</i>, <code>--icc-profile</code>=<i>profile</i></dt>
-<dd> is used to include an ICC profile into a TIFF file. </dd>
-<dt><code>-L</code>, <code>--list-devices</code></dt>
-<dd> requests a (partial) list of devices that are available. The list may not be complete since some devices may be available, but are not listed in any of the configuration files (which are typically stored in directory <i>/etc/sane.d</i>). This is particularly the case when accessing scanners through the network. If a device is not listed in a configuration file, the only way to access it is by its full device name. You may need to consult your system administrator to find out the names of such devices. </dd>
-<dt><code>-f</code><i> format</i>, <code>--formatted-device-list</code>=<i>format</i></dt>
-<dd> works similar to <code>--list-devices</code>, but requires a format string. <code>scanimage</code> replaces the placeholders <code>%d %v %m %t %i %n</code> with the device name, vendor name, model name, scanner type, an index number and newline respectively. The command</dd></dl>
-<dl>
-<dd> <code>scanimage -f</code> <i>&#8220; scanner number %i device %d is a %t, model %m, produced by %v &#8221;</i> </dd>
-<p> will produce something like: </p>
-<dl>
-<dd> scanner number 0 device sharp:/dev/sg1 is a flatbed scanner, model JX250 SCSI, produced by SHARP</dd></dl>
+<p>scanimage – scan an image</p> <h2>SYNOPSIS</h2>
+<pre><code>scanimage [-d dev]
+    [--format=output-format] [-i profile]
+    [-L] [-f device-format] [-b [format]]
+    [--batch-start=start]
+    [--batch-count=count]
+    [--batch-increment=increment] [--batch-double]
+    [--accept-md5-only] [-p] [-o path] [-n]
+    [-T] [-A] [-h] [-v] [-B size]
+    [-V] [device-specific-options]</code></pre><h2>DESCRIPTION</h2>
+<p><b>scanimage</b> is a command-line interface to control image acquisition devices such as flatbed scanners or cameras. The device is controlled via command-line options. After command-line processing, <b>scanimage</b> normally proceeds to acquire an image. The image data is written to standard output in one of the PNM (portable aNyMaP) formats (PBM for black-and-white images, PGM for grayscale images, and PPM for color images), TIFF format (black-and-white, grayscale or color), PNG format, or JPEG format (compression level 75). <b>scanimage</b> accesses image acquisition devices through the <b>SANE</b> (Scanner Access Now Easy) interface and can thus support any device for which there exists a <b>SANE</b> backend (try <b>apropos</b> <i>sane-</i> to get a list of available backends).</p>
+ <h2>EXAMPLES</h2>
+<p>To get a list of devices:</p>
+<p> <br/> scanimage -L</p>
+<p>To scan with default settings to the file image.pnm:</p>
+<p> <br/> scanimage &gt;image.pnm</p>
+<p>To scan 100x100 mm to the file image.tiff (-x and -y may not be available with all devices):</p>
+<p> <br/> scanimage -x 100 -y 100 --format=tiff &gt;image.tiff</p>
+<p>To print all available options:</p>
+<p> <br/> scanimage -h</p>
+ <h2>OPTIONS</h2>
+<p>There are two sets of options available when running <b>scanimage</b>.</p>
+<p>The options that are provided by <b>scanimage</b> itself are listed below. In addition, each backend offers its own set of options and these can also be specified. Note that the options available from the backend may vary depending on the scanning device that is selected.</p>
+<p>Often options that are similar in function may be implemented differently across backends. An example of this difference is <i>--mode Gray</i> and <i>--mode Grayscale</i>. This may be due to differing backend author preferences. At other times, options are defined by the scanning device itself and therefore out of the control of the backend code.</p>
+
+<p>Parameters are separated by a blank from single-character options (e.g. <b>-d </b><i>epson</i><b>)</b> and by a &quot;=&quot; from multi-character options (e.g. <b>--device-name</b>=<i>epson</i><b><i></i>).</b></p>
+
+<dl> 
+<dt><b>-d</b><i> dev</i>, <b>--device-name</b>=<i>dev</i></dt> 
+<dd>specifies the device to access and must be followed by a SANE device-name like `<i>epson:/dev/sg0</i>' or `<i>hp:/dev/usbscanner0</i>'. A (partial) list of available devices can be obtained with the <b>--list-devices</b> option (see below). If no device-name is specified explicitly, <b>scanimage</b> reads a device-name from the environment variable <b>SANE_DEFAULT_DEVICE</b>. If this variable is not set, <b>scanimage</b> will attempt to open the first available device.  </dd> 
+<dt><b>--format</b>=<i>output-format</i></dt> 
+<dd>selects how image data is written to standard output or the file specified by the <b>--output-file</b> option. <i>output-format</i> can be <b>pnm</b>, <b>tiff</b>, <b>png</b>, or <b>jpeg</b>. If <b>--format</b> is not specified, PNM is written by default.  </dd> 
+<dt><b>-i</b><i> profile</i>, <b>--icc-profile</b>=<i>profile</i></dt> 
+<dd>is used to include an ICC profile into a TIFF file.  </dd> 
+<dt><b>-L</b>, <b>--list-devices</b></dt> 
+<dd>requests a (partial) list of devices that are available. The list may not be complete since some devices may be available, but are not listed in any of the configuration files (which are typically stored in directory <i>/etc/sane.d</i>). This is particularly the case when accessing scanners through the network. If a device is not listed in a configuration file, the only way to access it is by its full device name. You may need to consult your system administrator to find out the names of such devices.  </dd> 
+<dt><b>-f</b><i> format</i>, <b>--formatted-device-list</b>=<i>device-format</i></dt> 
+<dd>works similarly to <b>--list-devices</b>, but requires a format string. <b>scanimage</b> replaces the placeholders <b>%d %v %m %t %i %n</b> with the device name, vendor name, model name, scanner type, an index number and newline respectively. The command</dd>
 </dl>
-<p> The <code>--batch*</code> options provide features for scanning documents using document feeders. </p>
-<dl>
-<dl>
-<dt><code>-b</code> [<i>format</i>], <code>--batch</code>=[<i>format</i>]</dt>
-<dd> is used to specify the format of the filename that each page will be written to. Each page is written out to a single file. If <i>format</i> is not specified, the default of <i>out%d.pnm</i> (or <i>out%d.tif</i> for <code>--format tiff</code>, <i>out%d.png</i> for <code>--format png</code> or <i>out%d.jpg</i> for <code>--format jpeg</code>) will be used. This option is incompatible with the <code>--output-path</code> option. <i>format</i> is given as a printf style string with one integer parameter. </dd>
-<dt><code>--batch-start</code>=<i>start</i></dt>
-<dd> selects the page number to start naming files with. If this option is not given, the counter will start at 1. </dd>
-<dt><code>--batch-count</code>=<i>count</i></dt>
-<dd> specifies the number of pages to attempt to scan. If not given, <code>scanimage</code> will continue scanning until the scanner returns a state other than OK. Not all scanners with document feeders signal when the ADF is empty. Use this option to work around them. </dd>
-<dt><code>--batch-increment</code>=<i>increment</i></dt>
-<dd> sets the amount that the number in the filename is incremented by. Generally this is used when you are scanning double-sided documents on a single-sided document feeder. <code>--batch-double</code> is a specific command provided to aid this. </dd>
-<dt><code>--batch-double</code></dt>
-<dd> will automatically set the increment to 2. Equivalent to <code>--batch-increment</code>=2 </dd>
-<dt><code>--batch-prompt</code></dt>
-<dd> will ask for pressing RETURN before scanning a page. This can be used for scanning multiple pages without an automatic document feeder.</dd></dl>
+
+<p><b>scanimage -f</b> <i>“ scanner number %i device %d is a %t, model %m, produced by %v ”</i></p><p>will produce something like:</p>
+
+<p>scanner number 0 device sharp:/dev/sg1 is a flatbed scanner, model JX250 SCSI, produced by SHARP</p> 
+<p>The <b>--batch*</b> options provide features for scanning documents using document feeders.</p>
+ 
+<dl> 
+<dt><b>-b</b> [<i>format</i>], <b>--batch</b>=[<i>format</i>]</dt> 
+<dd>is used to specify the format of the filename that each page will be written to. Each page is written out to a single file. If <i>format</i> is not specified, the default of <i>out%d.pnm</i> (or <i>out%d.tif</i> for <b>--format tiff</b>, <i>out%d.png</i> for <b>--format png</b> or <i>out%d.jpg</i> for <b>--format jpeg</b>) will be used. This option is incompatible with the <b>--output-path</b> option. <i>format</i> is given as a printf style string with one integer parameter.   </dd> 
+<dt><b>--batch-start</b>=<i>start</i></dt> 
+<dd>selects the page number to start naming files with. If this option is not given, the counter will start at 1.  </dd> 
+<dt><b>--batch-count</b>=<i>count</i></dt> 
+<dd>specifies the number of pages to attempt to scan. If not given, <b>scanimage</b> will continue scanning until the scanner returns a state other than OK. Not all scanners with document feeders signal when the ADF is empty. Use this option to work around them.  </dd> 
+<dt><b>--batch-increment</b>=<i>increment</i></dt> 
+<dd>sets the amount that the number in the filename is incremented by. Generally this is used when you are scanning double-sided documents on a single-sided document feeder. <b>--batch-double</b> is a specific command provided to aid this.  </dd> 
+<dt><b>--batch-double</b></dt> 
+<dd>will automatically set the increment to 2. Equivalent to <b>--batch-increment</b>=2.  </dd> 
+<dt><b>--batch-prompt</b></dt> 
+<dd>will ask for pressing RETURN before scanning a page. This can be used for scanning multiple pages without an automatic document feeder.</dd>
+</dl> 
+<dl> 
+<dt><b>--accept-md5-only</b></dt> 
+<dd>only accepts user authorization requests that support MD5 security. The <b>SANE</b> network daemon <b><a href="/docs/linux/man/8-saned/">saned</a></b>(8) is capable of doing such requests.  </dd> 
+<dt><b>-p</b>, <b>--progress</b></dt> 
+<dd>requests that <b>scanimage</b> prints a progress counter. It shows how much image data of the current image has already been received (in percent).  </dd> 
+<dt><b>-o</b><i> path</i>, <b>--output-file</b>=<i>path</i></dt> 
+<dd>requests that <b>scanimage</b> saves the scanning output to the given <i>path</i>. This option is incompatible with the <b>--batch</b> option. The program will try to guess <b>--format</b> from the file name. If that is not possible, it will print an error message and exit.  </dd> 
+<dt><b>-n</b>, <b>--dont-scan</b></dt> 
+<dd>requests that <b>scanimage</b> only sets the options provided by the user but doesn't actually perform a scan. This option can be used to e.g. turn off the scanner's lamp (if supported by the backend).  </dd> 
+<dt><b>-T</b>, <b>--test</b></dt> 
+<dd>requests that <b>scanimage</b> performs a few simple sanity tests to make sure the backend works as defined by the <b>SANE</b> API. In particular the <b>sane_read</b>() function is exercised by this test.  </dd> 
+<dt><b>-A</b>, <b>--all-options</b></dt> 
+<dd>requests that <b>scanimage</b> lists all available options exposed by the backend, including button options. The information is printed on standard output and no scan will be performed.  </dd> 
+<dt><b>-h</b>, <b>--help</b></dt> 
+<dd>requests help information. The information is printed on standard output and no scan will be performed.  </dd> 
+<dt><b>-v</b>, <b>--verbose</b></dt> 
+<dd>increases the verbosity of the output of <b>scanimage</b>. The option may be specified repeatedly, each time increasing the verbosity level.  </dd> 
+<dt><b>-B</b> [<i>size</i>], <b>--buffer-size</b>=<i>size</i></dt> 
+<dd>changes input buffer size from the default of 1MB to <i>size</i> KB.  </dd> 
+<dt><b>-V</b>, <b>--version</b></dt> 
+<dd>requests that <b>scanimage</b> prints the program and package name, the version number of the <b>SANE</b> distribution that it came with and the version of the backend that it loads. If more information about the version numbers of the backends are necessary, the <b>DEBUG</b> variable for the dll layer can be used. Example: <i>SANE_DEBUG_DLL=3 scanimage -L</i>.</dd>
 </dl>
-<dl>
-<dt><code>--accept-md5-only</code></dt>
-<dd> only accepts user authorization requests that support MD5 security. The <code>SANE</code> network daemon <code><a href="/docs/linux/man/8-saned/">saned</a></code>(8) is capable of doing such requests. </dd>
-<dt><code>-p</code>, <code>--progress</code></dt>
-<dd> requests that <code>scanimage</code> prints a progress counter. It shows how much image data of the current image has already been received (in percent). </dd>
-<dt><code>-o</code><i> path</i>, <code>--output-file</code>=<i>path</i></dt>
-<dd> requests that <code>scanimage</code> saves the scanning output to the given <i>path</i>. This option is incompatible with the <code>--batch</code> option. The program will try to guess <code>--format</code> from the file name. If that is not possible, it will print an error message and exit. </dd>
-<dt><code>-n</code>, <code>--dont-scan</code></dt>
-<dd> requests that <code>scanimage</code> only sets the options provided by the user but doesn&#8217;t actually perform a scan. This option can be used to e.g. turn off the scanner&#8217;s lamp (if supported by the backend). </dd>
-<dt><code>-T</code>, <code>--test</code></dt>
-<dd> requests that <code>scanimage</code> performs a few simple sanity tests to make sure the backend works as defined by the <code>SANE</code> API. In particular the <code>sane_read</code>() function is exercised by this test. </dd>
-<dt><code>-A</code>, <code>--all-options</code></dt>
-<dd> requests that <code>scanimage</code> lists all available options exposed by the backend, including button options. The information is printed on standard output and no scan will be performed. </dd>
-<dt><code>-h</code>, <code>--help</code></dt>
-<dd> requests help information. The information is printed on standard output and no scan will be performed. </dd>
-<dt><code>-v</code>, <code>--verbose</code></dt>
-<dd> increases the verbosity of the output of <code>scanimage.</code> The option may be specified repeatedly, each time increasing the verbosity level. </dd>
-<dt><code>-B</code> [<i>size</i>], <code>--buffer-size</code>=[<i>size</i>]</dt>
-<dd> changes input buffer size from the default of 32KB to <i>size</i> KB. If <i>size</i> is not specified then the buffer is set to 1 MB. </dd>
-<dt><code>-V</code>, <code>--version</code></dt>
-<dd> requests that <code>scanimage</code> prints the program and package name, the version number of the <code>SANE</code> distribution that it came with and the version of the backend that it loads. If more information about the version numbers of the backends are necessary, the <code>DEBUG</code> variable for the dll layer can be used. Example: <i>SANE_DEBUG_DLL=3 scanimage -L .</i></dd></dl>
-<p> As you might imagine, much of the power of <code>scanimage</code> comes from the fact that it can control any <code>SANE</code> backend. Thus, the exact set of command-line options depends on the capabilities of the selected device. To see the options for a device named <i>dev</i>, invoke <code>scanimage</code> via a command-line of the form: </p>
-<dl>
-<dd> scanimage --help --device-name <i>dev</i></dd></dl>
-<p> The documentation for the device-specific options printed by <code>--help</code> is best explained with a few examples: </p>
-<p> <code>-l 0..218mm [0]</code></p>
-<dl>
-<dd> Top-left x position of scan area. </dd>
-<p> The description above shows that option <code>-l</code> expects an option value in the range from 0 to 218 mm. The value in square brackets indicates that the current option value is 0 mm. Most backends provide similar geometry options for top-left y position (<code>-t</code>), width (<code>-x</code>) and height of scan-area (-y<code>).</code></dl>
-<p> <code>--brightness -100..100% [0]</code></p>
-<dl>
-<dd> Controls the brightness of the acquired image. </dd>
-<p> The description above shows that option <code>--brightness</code> expects an option value in the range from -100 to 100 percent. The value in square brackets indicates that the current option value is 0 percent.</dl>
-<p> <code>--default-enhancements</code></p>
-<dl>
-<dd> Set default values for enhancement controls. </dd>
-<p> The description above shows that option <code>--default-enhancements</code> has no option value. It should be thought of as having an immediate effect at the point of the command-line at which it appears. For example, since this option resets the <code>--brightness</code> option, the option-pair <code>--brightness 50 --default-enhancements</code> would effectively be a no-op.</dl>
-<p> <code>--mode Lineart|Gray|Color [Gray]</code></p>
-<dl>
-<dd> Selects the scan mode (e.g., lineart or color). </dd>
-<p> The description above shows that option <code>--mode</code> accepts an argument that must be one of the strings <code>Lineart</code>, <code>Gray</code>, or <code>Color</code>. The value in the square bracket indicates that the option is currently set to <code>Gray</code>. For convenience, it is legal to abbreviate the string values as long as they remain unique. Also, the case of the spelling doesn&#8217;t matter. For example, option setting <code>--mode col</code> is identical to <code>--mode Color</code>.</dl>
-<p> <code>--custom-gamma[=(yes|no)] [inactive]</code></p>
-<dl>
-<dd> Determines whether a builtin or a custom gamma-table should be used. </dd>
-<p> The description above shows that option <code>--custom-gamma</code> expects either no option value, a &quot;yes&quot; string, or a &quot;no&quot; string. Specifying the option with no value is equivalent to specifying &quot;yes&quot;. The value in square-brackets indicates that the option is not currently active. That is, attempting to set the option would result in an error message. The set of available options typically depends on the settings of other options. For example, the <code>--custom-gamma</code> table might be active only when a grayscale or color scan-mode has been requested. </p>
-<p> Note that the <code>--help</code> option is processed only after all other options have been processed. This makes it possible to see the option settings for a particular mode by specifying the appropriate mode-options along with the <code>--help</code> option. For example, the command-line: </p>
-<p> <code>scanimage --help --mode</code> <i>color</i> </p>
-<p> would print the option settings that are in effect when the color-mode is selected.</dl>
-<p> <code>--gamma-table 0..255,&#8230;</code></p>
-<dl>
-<dd> Gamma-correction table. In color mode this option equally affects the red, green, and blue channels simultaneously (i.e., it is an intensity gamma table). </dd>
-<p> The description above shows that option <code>--gamma-table</code> expects zero or more values in the range 0 to 255. For example, a legal value for this option would be &quot;3,4,5,6,7,8,9,10,11,12&quot;. Since it&#8217;s cumbersome to specify long vectors in this form, the same can be expressed by the abbreviated form &quot;[0]3-[9]12&quot;. What this means is that the first vector element is set to 3, the 9-th element is set to 12 and the values in between are interpolated linearly. Of course, it is possible to specify multiple such linear segments. For example, &quot;[0]3-[2]3-[6]7,[7]10-[9]6&quot; is equivalent to &quot;3,3,3,4,5,6,7,10,8,6&quot;. The program <code>gamma4scanimage</code> can be used to generate such gamma tables (see <code><a href="/docs/linux/man/1-gamma4scanimage/">gamma4scanimage</a></code>(1) for details).</dl>
-<p> <code>--filename &lt;string&gt; [/tmp/input.ppm]</code></p>
-<dl>
-<dd> The filename of the image to be loaded. </dd>
-<p> The description above is an example of an option that takes an arbitrary string value (which happens to be a filename). Again, the value in brackets show that the option is current set to the filename <i>/tmp/input.ppm</i>.</dl>
-<h2>ENVIRONMENT</h2>
-<dl>
-<dt><code>SANE_DEFAULT_DEVICE</code></dt>
-<dd> The default device-name.</dd></dl>
-<h2>FILES</h2>
-<dl>
-<dt><i>/etc/sane.d</i></dt>
-<dd> This directory holds various configuration files. For details, please refer to the manual pages listed below.</dd>
-<dt><i>~/.sane/pass</i></dt>
-<dd> This file contains lines of the form</dd></dl>
-<dl>
-<dd> user:password:resource </dd>
-<p> <code>scanimage</code> uses this information to answer user authorization requests automatically. The file must have 0600 permissions or stricter. You should use this file in conjunction with the <code>--accept-md5-only</code> option to avoid server-side attacks. The resource may contain any character but is limited to 127 characters. </p>
+<p>As you might imagine, much of the power of <b>scanimage</b> comes from the fact that it can control any <b>SANE</b> backend. Thus, the exact set of command-line options depends on the capabilities of the selected device. To see the options for a device named <i>dev</i>, invoke <b>scanimage</b> via a command-line of the form:</p>
+
+<p>scanimage --help --device-name <i>dev</i></p>
+<p>The documentation for the device-specific options printed by <b>--help</b> is best explained with a few examples:</p>
+<p><b>-l 0..218mm [0]</b></p>
+<p>Top-left x position of scan area.</p><p>The description above shows that option <b>-l</b> expects an option value in the range from 0 to 218 mm. The value in square brackets indicates that the current option value is 0 mm. Most backends provide similar geometry options for top-left y position (<b>-t</b>), width (<b>-x</b>) and height of scan-area (-y<b>).</b></p> 
+<p><b>--brightness -100..100% [0]</b></p>
+<p>Controls the brightness of the acquired image.</p><p>The description above shows that option <b>--brightness</b> expects an option value in the range from -100 to 100 percent. The value in square brackets indicates that the current option value is 0 percent.</p> <p><b>--default-enhancements</b></p>
+<p>Set default values for enhancement controls.</p><p>The description above shows that option <b>--default-enhancements</b> has no option value. It should be thought of as having an immediate effect at the point of the command-line at which it appears. For example, since this option resets the <b>--brightness</b> option, the option-pair <b>--brightness 50 --default-enhancements</b> would effectively be a no-op.</p> <p><b>--mode Lineart|Gray|Color [Gray]</b></p>
+<p>Selects the scan mode (e.g., lineart or color).</p><p>The description above shows that option <b>--mode</b> accepts an argument that must be one of the strings <b>Lineart</b>, <b>Gray</b>, or <b>Color</b>. The value in the square bracket indicates that the option is currently set to <b>Gray</b>. For convenience, it is legal to abbreviate the string values as long as they remain unique. Also, the case of the spelling doesn't matter. For example, option setting <b>--mode col</b> is identical to <b>--mode Color</b>.</p> <p><b>--custom-gamma[=(yes|no)] [inactive]</b></p>
+<p>Determines whether a builtin or a custom gamma-table should be used.</p><p>The description above shows that option <b>--custom-gamma</b> expects either no option value, a &quot;yes&quot; string, or a &quot;no&quot; string. Specifying the option with no value is equivalent to specifying &quot;yes&quot;. The value in square-brackets indicates that the option is not currently active. That is, attempting to set the option would result in an error message. The set of available options typically depends on the settings of other options. For example, the <b>--custom-gamma</b> table might be active only when a grayscale or color scan-mode has been requested.</p>
+<p>Note that the <b>--help</b> option is processed only after all other options have been processed. This makes it possible to see the option settings for a particular mode by specifying the appropriate mode-options along with the <b>--help</b> option. For example, the command-line:</p>
+<p><b>scanimage --help --mode</b> <i>color</i></p>
+<p>would print the option settings that are in effect when the color-mode is selected.</p> <p><b>--gamma-table 0..255,...</b></p>
+<p>Gamma-correction table. In color mode this option equally affects the red, green, and blue channels simultaneously (i.e., it is an intensity gamma table).</p><p>The description above shows that option <b>--gamma-table</b> expects zero or more values in the range 0 to 255. For example, a legal value for this option would be &quot;3,4,5,6,7,8,9,10,11,12&quot;. Since it's cumbersome to specify long vectors in this form, the same can be expressed by the abbreviated form &quot;[0]3-[9]12&quot;. What this means is that the first vector element is set to 3, the 9-th element is set to 12 and the values in between are interpolated linearly. Of course, it is possible to specify multiple such linear segments. For example, &quot;[0]3-[2]3-[6]7,[7]10-[9]6&quot; is equivalent to &quot;3,3,3,4,5,6,7,10,8,6&quot;. The program <b>gamma4scanimage</b> can be used to generate such gamma tables (see <b><a href="/docs/linux/man/1-gamma4scanimage/">gamma4scanimage</a></b>(1) for details).</p> <p><b>--filename &lt;string&gt; [/tmp/input.ppm]</b></p>
+<p>The filename of the image to be loaded.</p><p>The description above is an example of an option that takes an arbitrary string value (which happens to be a filename). Again, the value in brackets show that the option is current set to the filename <i>/tmp/input.ppm</i>.</p>  <h2>ENVIRONMENT</h2>
+<dl> 
+<dt><b>SANE_DEFAULT_DEVICE</b></dt> 
+<dd>The default device-name.</dd>
+</dl> <h2>FILES</h2>
+<dl> 
+<dt><i>/etc/sane.d</i></dt> 
+<dd>This directory holds various configuration files. For details, please refer to the manual pages listed below.</dd> 
+<dt><i>~/.sane/pass</i></dt> 
+<dd>This file contains lines of the form</dd>
 </dl>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/7-sane/">sane</a></code>(7), <code><a href="/docs/linux/man/1-gamma4scanimage/">gamma4scanimage</a></code>(1), <code>xscanimage</code>(1), <code><a href="/docs/linux/man/1-xcam/">xcam</a></code>(1)<code>,</code> <code><a href="/docs/linux/man/1-xsane/">xsane</a></code>(1)<code>,</code> <code><a href="/docs/linux/man/1-scanadf/">scanadf</a></code>(1), <code><a href="/docs/linux/man/5-sane-dll/">sane-dll</a></code>(5), <code><a href="/docs/linux/man/5-sane-net/">sane-net</a></code>(5), <code>sane-backendname</code>(5) </p>
-<h2>AUTHOR</h2>
-<p> David Mosberger, Andreas Beck, Gordon Matzigkeit, Caskey Dickson, and many others. For questions and comments contact the sane-devel mailinglist (see <i><a rel="nofollow" href="http://www.sane-project.org/mailing-lists.html">http://www.sane-project.org/mailing-lists.html</a></i>). </p>
-<h2>BUGS</h2>
-<p> For vector options, the help output currently has no indication as to how many elements a vector-value should have. </p>
+
+<p>user:password:resource</p><p><b>scanimage</b> uses this information to answer user authorization requests automatically. The file must have 0600 permissions or stricter. You should use this file in conjunction with the <b>--accept-md5-only</b> option to avoid server-side attacks. The resource may contain any character but is limited to 127 characters.</p>
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/7-sane/">sane</a></b>(7), <b><a href="/docs/linux/man/1-gamma4scanimage/">gamma4scanimage</a></b>(1), <b>xscanimage</b>(1), <b><a href="/docs/linux/man/1-xcam/">xcam</a></b>(1), <b><a href="/docs/linux/man/1-xsane/">xsane</a></b>(1), <b><a href="/docs/linux/man/1-scanadf/">scanadf</a></b>(1), <b><a href="/docs/linux/man/5-sane-dll/">sane-dll</a></b>(5), <b><a href="/docs/linux/man/5-sane-net/">sane-net</a></b>(5), <b>sane-&quot;backendname&quot;</b>(5)</p>
+ <h2>AUTHOR</h2>
+<p>David Mosberger, Andreas Beck, Gordon Matzigkeit, Caskey Dickson, and many others. For questions and comments contact the sane-devel mailinglist (see <i>http://www.sane-project.org/mailing-lists.html</i>).</p>
+ <h2>BUGS</h2>
+<p>For vector options, the help output currently has no indication as to how many elements a vector-value should have.</p>
