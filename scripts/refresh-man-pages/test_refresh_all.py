@@ -6,6 +6,7 @@ Run: python3 scripts/refresh-man-pages/test_refresh_all.py
 import argparse
 import json
 import os
+import shutil
 import sys
 import tempfile
 import unittest
@@ -414,19 +415,66 @@ class SyncManifestAdditionsTests(unittest.TestCase):
 
 
 class RunnerGuardTests(unittest.TestCase):
-    def test_validate_catches_unresolved_so_stub(self):
-        md = _make_md("<p>See the file man1/pdftex.1.</p>", name="pdflatex", sec="1")
-        codes = [c for c, _ in validate.validate_content(md)]
-        self.assertIn("unresolved_so", codes)
+    def test_validate_catches_unresolved_so_stub_variants_and_allows_prose(self):
+        for body in (
+            "<p>See the file man1/pdftex.1.</p>",
+            "<p>See the file pdftex.1.</p>",
+            "<p>See the file ../man1/pdftex.1.</p>",
+            "<p>See the file man1p/foo.1p.</p>",
+            "<p>See the file /usr/share/man/man1/pdftex.1.</p>",
+        ):
+            md = _make_md(body, name="pdflatex", sec="1")
+            codes = [c for c, _ in validate.validate_content(md)]
+            self.assertIn("unresolved_so", codes, f"missed: {body}")
+        prose = _make_md(
+            "<p>For details, See the file man1/pdftex.1 in the source tree.</p>",
+            name="pdflatex", sec="1",
+        )
+        codes = [c for c, _ in validate.validate_content(prose)]
+        self.assertNotIn("unresolved_so", codes)
 
-    def test_is_artifact_add_catches_dotted_versions_only(self):
-        installed = {"1": {"perl", "perl5.42.3", "gcc", "gcc-15"},
-                     "7": {"smbios-type-11"}}
+    def test_is_artifact_add_catches_dotted_versions_and_keeps_legit(self):
+        installed = {
+            "1": {"perl", "perl5.42.3", "python3", "python3.14",
+                  "ruby", "ruby-3.3", "2to3", "2to3-3.14", "gcc", "gcc-15",
+                  "solo3.14"},
+            "7": {"smbios-type-11"},
+        }
         self.assertTrue(refresh_all.is_artifact_add("1", "perl5.42.3", installed))
+        self.assertTrue(refresh_all.is_artifact_add("1", "python3.14", installed))
+        self.assertTrue(refresh_all.is_artifact_add("1", "ruby-3.3", installed))
+        self.assertTrue(refresh_all.is_artifact_add("1", "2to3-3.14", installed))
         self.assertTrue(refresh_all.is_artifact_add("1", "gcc-15", installed))
+        self.assertFalse(refresh_all.is_artifact_add("1", "solo3.14", installed))
         self.assertFalse(refresh_all.is_artifact_add("7", "smbios-type-11", installed))
 
-    def test_posix_topic_drift_quarantines_wrong_tool_overwrite(self):
+    def test_posix_topic_drift_guards_and_negatives(self):
+        # Non-POSIX-fallback page whose own name contains "posix" must pass
+        self.assertFalse(refresh_all._is_posix_topic_drift(
+            "/usr/share/man/man3/posix_openpt.3.gz",
+            {"name": "posix_openpt", "description": "posix_openpt – open a pseudoterminal device"},
+            {"name": "posix_openpt", "description": "posix_openpt – allocate pty master"},
+        ))
+        # Allowlisted legacy collisions (bash-builtins, QuantLib, system_data_types) pass
+        self.assertFalse(refresh_all._is_posix_topic_drift(
+            "/usr/share/man/man1/exec.1posix.gz",
+            {"name": "exec", "description": "bash, :, ., [, alias – bash built-in commands"},
+            {"name": "exec", "description": "exec – execute commands and open descriptors"},
+        ))
+        # Singular/plural stem folding allows legitimate same-topic POSIX update
+        self.assertFalse(refresh_all._is_posix_topic_drift(
+            "/usr/share/man/man1/ctags.1posix.gz",
+            {"name": "ctags", "description": "ctags – generate tag files for source code"},
+            {"name": "ctags", "description": "ctags – create a tags file"},
+        ))
+        # Hyphenated/underscored unrelated POSIX overwrite is caught
+        self.assertTrue(refresh_all._is_posix_topic_drift(
+            "/usr/share/man/man1/foo_bar.1posix.gz",
+            {"name": "foo_bar", "description": "foo_bar – draw directed graphs"},
+            {"name": "foo_bar", "description": "foo_bar – compile sccs deltas"},
+        ))
+
+    def test_posix_topic_drift_quarantines_without_inflating_drift_healed(self):
         with tempfile.TemporaryDirectory() as tmp:
             repo = os.path.join(tmp, "repo")
             existing = os.path.join(repo, "man-src", "1", "g", "get.md")
@@ -445,7 +493,7 @@ class RunnerGuardTests(unittest.TestCase):
                     "<p>get – get a version of an SCCS file (DEVELOPMENT)</p>",
                     name="get", sec="1",
                     desc="get – get a version of an SCCS file (DEVELOPMENT)",
-                ))
+                ).replace('title: "get(1)"', 'title: "GET(1)"'))
             with open(os.path.join(rendered, "report.jsonl"), "w", encoding="utf-8") as f:
                 f.write(json.dumps({
                     "spec": "1:get", "status": "update",
@@ -455,9 +503,37 @@ class RunnerGuardTests(unittest.TestCase):
             res = refresh_all.apply_chunk_results(rendered, repo)
             self.assertEqual(res["updated"], 0)
             self.assertEqual(res["failed"], 1)
+            self.assertEqual(res.get("drift_healed", 0), 0)
             self.assertEqual(res["failures"][0]["errors"][0]["code"], "posix_topic_drift")
 
-    def test_batch_state_out_and_changed_summary(self):
+    def test_build_specs_batch_file_existing_targets_url_name(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            batch = os.path.join(tmp, "batch.txt")
+            with open(batch, "w", encoding="utf-8") as f:
+                f.write(
+                    "5:systemd.unit add\n"
+                    "8:mkfs.ext4 add\n"
+                    "3:File::Find add\n"
+                    "4:ttyS add\n"
+                    "1:[ add\n"
+                    "5:systemd.unit update\n"
+                    "1:brand_new add\n"
+                )
+            existing = {
+                "5/s/systemd-unit.md",
+                "8/m/mkfs-ext4.md",
+                "3/f/file-find.md",
+                "4/t/ttys.md",
+            }
+            specs = refresh_all.build_specs(
+                {}, {}, batch_file=batch, existing_targets=existing,
+            )
+            self.assertEqual(
+                specs,
+                [("5", "systemd.unit", "update"), ("1", "brand_new", "add")],
+            )
+
+    def test_batch_state_out_changed_summary_and_out_of_repo_paths(self):
         with tempfile.TemporaryDirectory() as tmp:
             repo = os.path.join(tmp, "repo")
             os.makedirs(os.path.join(repo, "man-src", "1", "a"), exist_ok=True)
@@ -472,49 +548,66 @@ class RunnerGuardTests(unittest.TestCase):
                 f.write(_make_md("<p>old</p>", name="alpha", sec="1", desc="alpha – old"))
             batch_file = os.path.join(tmp, "batch.txt")
             with open(batch_file, "w") as f:
-                f.write("1:alpha\n")
+                f.write("1:alpha\n2:newpage add\n")
             workdir = os.path.join(tmp, "work")
             batch_state = os.path.join(repo, "scripts", "refresh-man-pages",
                                        "refresh-state", "bulk-099.state")
             add_path = os.path.join(repo, "scripts", "refresh-man-pages",
                                     "refresh-state", "bulk-099.additions.jsonl")
+            out_of_repo_manifest = os.path.join(tmp, "external-manifest.jsonl")
+            shutil.copyfile(mpath, out_of_repo_manifest)
 
             def fake_run_chunk(chunk, chunk_dir, manifest_path, man_root, workers):
                 out = os.path.join(chunk_dir, "out")
-                p = os.path.join(out, "1", "a", "alpha.md")
-                os.makedirs(os.path.dirname(p), exist_ok=True)
-                with open(p, "w", encoding="utf-8") as f:
-                    f.write(_make_md("<p>new</p>", name="alpha", sec="1", desc="alpha – new"))
+                p1 = os.path.join(out, "1", "a", "alpha.md")
+                p2 = os.path.join(out, "2", "n", "newpage.md")
+                os.makedirs(os.path.dirname(p1), exist_ok=True)
+                os.makedirs(os.path.dirname(p2), exist_ok=True)
+                with open(p1, "w", encoding="utf-8") as f:
+                    f.write(_make_md("<p>old</p>", name="alpha", sec="1", desc="alpha – old"))
+                with open(p2, "w", encoding="utf-8") as f:
+                    f.write(_make_md("<p>brand new</p>", name="newpage", sec="2", desc="newpage – d"))
                 with open(os.path.join(out, "report.jsonl"), "w") as f:
-                    f.write(json.dumps({"spec": "1:alpha", "status": "update", "path": p}) + "\n")
+                    f.write(json.dumps({"spec": "1:alpha", "status": "update", "path": p1}) + "\n")
+                    f.write(json.dumps({"spec": "2:newpage", "status": "add", "path": p2}) + "\n")
                 return out
 
-            args = argparse.Namespace(
+            # 1) dry_run=True must not write batch_state_out or additions_file
+            dry_args = argparse.Namespace(
                 repo=repo, container="ubuntu-man", local=True, man_root=tmp,
                 sections=None, batch_file=batch_file, add_new=False,
                 offset=0, limit=None, max_changed=None, max_lines=None, max_pages=50,
-                additions_file=add_path, manifest=None, chunk_size=10,
+                additions_file=add_path, manifest=out_of_repo_manifest, chunk_size=10,
                 workers=1, workdir=workdir, state_file=None,
-                batch_state_out=batch_state, resume=False, dry_run=False,
+                batch_state_out=batch_state, resume=False, dry_run=True,
                 allow_failures=False, json=True,
             )
             with mock.patch.object(refresh_all, "run_chunk_local", side_effect=fake_run_chunk), \
                  mock.patch("builtins.print"), \
                  self.assertRaises(SystemExit) as cm:
-                refresh_all.cmd_run(args)
+                refresh_all.cmd_run(dry_args)
+            self.assertEqual(cm.exception.code, 0)
+            self.assertFalse(os.path.exists(batch_state))
+            self.assertFalse(os.path.exists(add_path))
+
+            # 2) real run: manifest_added=1, manifest_updated=0, out-of-repo manifest excluded
+            dry_args.dry_run = False
+            with mock.patch.object(refresh_all, "run_chunk_local", side_effect=fake_run_chunk), \
+                 mock.patch("builtins.print"), \
+                 self.assertRaises(SystemExit) as cm:
+                refresh_all.cmd_run(dry_args)
             self.assertEqual(cm.exception.code, 0)
             self.assertTrue(os.path.isfile(batch_state))
-            self.assertFalse(os.path.exists(add_path))
-            with open(batch_state, encoding="utf-8") as f:
-                lines = [l.strip() for l in f if l.strip()]
-            self.assertIn("1:alpha", lines)
+            self.assertTrue(os.path.isfile(add_path))
             with open(os.path.join(workdir, "summary.json"), encoding="utf-8") as f:
                 summary = json.load(f)
             self.assertEqual(summary["changed"], 1)
             with open(os.path.join(workdir, "changed_files.txt"), encoding="utf-8") as f:
                 changed_files = [l.strip() for l in f if l.strip()]
             self.assertIn("scripts/refresh-man-pages/refresh-state/bulk-099.state", changed_files)
-            self.assertNotIn("scripts/refresh-man-pages/refresh-state/bulk-099.additions.jsonl", changed_files)
+            self.assertIn("scripts/refresh-man-pages/refresh-state/bulk-099.additions.jsonl", changed_files)
+            self.assertFalse(any(p.startswith("..") for p in changed_files))
+            self.assertNotIn("man-src/manifest.jsonl", changed_files)
 
 
 if __name__ == "__main__":

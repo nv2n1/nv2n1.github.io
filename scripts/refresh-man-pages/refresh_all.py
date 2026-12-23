@@ -71,21 +71,59 @@ def is_artifact_add(sec, name, installed_by_sec):
         # version-pinned duplicate (gcc-15, gcov-dump-15, ...) when the
         # unpinned page is also installed
         return m.group(1) in installed
-    m = re.match(r"^([A-Za-z][A-Za-z0-9_-]*?)\d+(?:\.\d+)+$", name)
-    if m:
-        # dotted version-pinned duplicate (perl5.42.3, python3.14, ...)
-        # when the unpinned page (perl, python3) is also installed
-        base = m.group(1)
-        if base in installed or re.sub(r"\d+$", "", base) in installed:
+    m = re.match(r"^(.+?)(\d+)(?:\.\d+)+$", name)
+    if m and any(c.isalpha() for c in m.group(1)):
+        # dotted version-pinned duplicate (perl5.42.3, python3.14, ruby-3.3,
+        # 2to3-3.14, g++-15.2, ...) when an unpinned page is also installed
+        prefix, major = m.group(1), m.group(2)
+        candidates = {prefix + major, prefix, prefix.rstrip("-_")}
+        candidates.discard("")
+        if candidates & installed:
             return True
     return False
+
+
+_POSIX_SUFFIX_RE = re.compile(r"\.\d+posix(?:\.gz)?$", re.IGNORECASE)
+_DRIFT_STOPWORDS = frozenset({
+    "the", "and", "for", "from", "with", "into", "file", "files",
+    "command", "commands", "line", "user", "standard", "that", "this",
+    "are", "not", "one", "all", "use", "used", "using", "make", "get",
+    "set", "out", "can", "has", "via", "its", "any", "new", "more",
+})
+
+
+def _stem_token(tok):
+    """Light suffix folding for topic-overlap checks (singular/plural/agent)."""
+    if len(tok) > 5 and tok.endswith("ing"):
+        return tok[:-3]
+    if len(tok) > 4 and tok.endswith("es"):
+        return tok[:-2]
+    if len(tok) > 4 and tok.endswith(("er", "ed")):
+        return tok[:-2]
+    if len(tok) > 3 and tok.endswith("s"):
+        return tok[:-1]
+    return tok
+
+
+def _desc_tokens(desc, name_parts):
+    # Strip the leading "<names> – " prefix when present so shared command
+    # names don't create false overlap between unrelated tools.
+    parts = re.split(r"\s+[-\u2013\u2014]\s+", desc, maxsplit=1)
+    summary = parts[1] if len(parts) == 2 else desc
+    toks = set()
+    for t in re.findall(r"[a-z]{3,}", summary.lower()):
+        if t in _DRIFT_STOPWORDS or t in name_parts:
+            continue
+        toks.add(t)
+        toks.add(_stem_token(t))
+    return toks
 
 
 def _is_posix_topic_drift(src, old_fm, new_fm):
     """Detect when a *posix* fallback source would overwrite an unrelated
     non-POSIX page (e.g. lwp-request GET -> POSIX SCCS get(1p), or Graphviz
     dot(1) -> POSIX shell builtin dot(1p))."""
-    if not src or "posix" not in os.path.basename(src).lower():
+    if not src or not _POSIX_SUFFIX_RE.search(os.path.basename(src)):
         return False
     old_desc = (old_fm.get("description") or "").strip()
     new_desc = (new_fm.get("description") or "").strip()
@@ -96,11 +134,31 @@ def _is_posix_topic_drift(src, old_fm, new_fm):
     if old_desc.startswith(("bash, :, ., [", "system_data_types", "QuantLib::")):
         return False
     name = (old_fm.get("name") or "").lower()
-    stop = {"the", "and", "for", "from", "with", "into", "file", "files",
-            "command", "commands", "line", "user", "standard", name}
-    old_toks = {t for t in re.findall(r"[a-z]{3,}", old_desc.lower()) if t not in stop}
-    new_toks = {t for t in re.findall(r"[a-z]{3,}", new_desc.lower()) if t not in stop}
+    name_parts = set(re.findall(r"[a-z]{3,}", name)) | ({name} if name else set())
+    old_toks = _desc_tokens(old_desc, name_parts)
+    new_toks = _desc_tokens(new_desc, name_parts)
     return bool(old_toks and new_toks and not (old_toks & new_toks))
+
+
+def _target_rel_path(sec, name):
+    """Canonical lowercase '<sec>/<letter>/<url_name>.md' path matching
+    convert.py's add-mode output, or None if name has no URL-safe chars."""
+    uname = convert.url_name(name).lower()
+    if not uname:
+        return None
+    return f"{sec}/{uname[0]}/{uname}.md"
+
+
+def _rel_if_in_repo(path, repo_root):
+    """Return repo-relative path if path resides inside repo_root, else None."""
+    root_real = os.path.realpath(repo_root)
+    path_real = os.path.realpath(path)
+    try:
+        if os.path.commonpath([root_real, path_real]) != root_real:
+            return None
+    except ValueError:
+        return None
+    return os.path.relpath(path_real, root_real)
 
 _IMPL_SFX_ALT = "|".join(re.escape(s) for s in convert.IMPL_SUFFIXES)
 
@@ -329,16 +387,20 @@ def build_specs(manifest_entries, installed_by_sec, sections=None,
     sec_filter = set(sections) if sections else None
     completed = completed or set()
 
+    existing_lower = {p.lower() for p in (existing_targets or ())}
+
     if batch_file:
         specs = load_batch_file(batch_file)
         if sec_filter:
             specs = [s for s in specs if s[0] in sec_filter]
-        existing_targets = existing_targets or set()
-        specs = [
-            s for s in specs
-            if s[2] != "add"
-            or f"{s[0]}/{s[1][0].lower()}/{s[1].lower()}.md" not in existing_targets
-        ]
+        filtered = []
+        for s in specs:
+            if s[2] == "add":
+                rel = _target_rel_path(s[0], s[1])
+                if rel is None or rel in existing_lower:
+                    continue
+            filtered.append(s)
+        specs = filtered
     else:
         specs = []
         installed_lower = {
@@ -358,7 +420,6 @@ def build_specs(manifest_entries, installed_by_sec, sections=None,
                 specs.append((sec, name, "update"))
 
         if add_new:
-            existing_targets = existing_targets or set()
             for sec in sorted(installed_by_sec.keys()):
                 if sec_filter and sec not in sec_filter:
                     continue
@@ -370,9 +431,9 @@ def build_specs(manifest_entries, installed_by_sec, sections=None,
                         continue
                     if is_artifact_add(sec, name, installed_by_sec):
                         continue
-                    letter = low[0]
-                    if f"{sec}/{letter}/{low}.md" in existing_targets:
-                        continue  # registry drift: file exists, keep as-is
+                    rel = _target_rel_path(sec, name)
+                    if rel is None or rel in existing_lower:
+                        continue  # registry drift or non-URL-safe name
                     specs.append((sec, name, "add"))
                     seen_new.add(low)
 
@@ -590,26 +651,30 @@ def apply_chunk_results(rendered_dir, repo_root, dry_run=False, max_changed=None
                 })
                 continue
 
-            old_text_for_style = None
+            old_text = None
+            old_fm = None
             if os.path.isfile(target_path):
                 with open(target_path, encoding="utf-8") as of:
-                    old_text_for_style = of.read()
+                    old_text = of.read()
+                try:
+                    old_fm, _ = validate.parse_front_matter(old_text)
+                except ValueError:
+                    old_fm = None
 
             with open(local_rendered, encoding="utf-8") as rf:
                 new_text = rf.read()
 
             # match the existing file's front-matter style (blank line after
             # the opening ---) so style-only diffs never mark a page changed
-            if old_text_for_style is not None:
-                old_blank = old_text_for_style.startswith("---\n\n")
+            if old_text is not None:
+                old_blank = old_text.startswith("---\n\n")
                 new_blank = new_text.startswith("---\n\n")
                 if old_blank and not new_blank:
                     new_text = new_text.replace("---\n", "---\n\n", 1)
                 elif not old_blank and new_blank:
                     new_text = new_text.replace("---\n\n", "---\n", 1)
 
-            if drift_keys and old_text_for_style:
-                old_fm, _ = validate.parse_front_matter(old_text_for_style)
+            if drift_keys and old_fm is not None:
                 for key in drift_keys:
                     if key in old_fm:
                         new_text = re.sub(
@@ -617,21 +682,11 @@ def apply_chunk_results(rendered_dir, repo_root, dry_run=False, max_changed=None
                             lambda mm, k=key, v=old_fm[key]: f"{k}: "
                             + json.dumps(v, ensure_ascii=False),
                             new_text, count=1)
-                stats["drift_healed"] = stats.get("drift_healed", 0) + len(drift_keys)
 
             fm, _ = validate.parse_front_matter(new_text)
 
-            old_text = None
-            if os.path.isfile(target_path):
-                with open(target_path, encoding="utf-8") as of:
-                    old_text = of.read()
-
-            if status == "update" and old_text is not None:
-                try:
-                    old_fm, _ = validate.parse_front_matter(old_text)
-                except ValueError:
-                    old_fm = None
-                if old_fm and _is_posix_topic_drift(rec.get("src"), old_fm, fm):
+            if status == "update" and old_fm is not None:
+                if _is_posix_topic_drift(rec.get("src"), old_fm, fm):
                     stats["failed"] += 1
                     stats["failures"].append({
                         "spec": spec,
@@ -648,6 +703,9 @@ def apply_chunk_results(rendered_dir, repo_root, dry_run=False, max_changed=None
                         }],
                     })
                     continue
+
+            if drift_keys and old_fm is not None:
+                stats["drift_healed"] = stats.get("drift_healed", 0) + len(drift_keys)
 
             est = changed_line_count(old_text, new_text)
             stats["lines_used"] += est
@@ -937,34 +995,48 @@ def cmd_run(args):
     elif os.path.exists(missing_batch):
         os.unlink(missing_batch)
 
-    # Write per-batch state file when requested and pages were actually changed.
+    # Write per-batch state file when requested and pages were actually changed;
+    # remove any stale file at that path when 0 pages changed.
     batch_state_out = getattr(args, "batch_state_out", None)
     wrote_batch_state = False
-    if not args.dry_run and batch_state_out and (totals["updated"] + totals["added"]) > 0:
-        parent = os.path.dirname(os.path.abspath(batch_state_out))
-        if parent:
-            os.makedirs(parent, exist_ok=True)
+    if not args.dry_run and batch_state_out:
         n_changed = totals["updated"] + totals["added"]
-        with open(batch_state_out, "w", encoding="utf-8") as bsf:
-            bsf.write(
-                f"# {os.path.basename(batch_state_out)} - {n_changed} changed "
-                f"({totals['updated']} updated, {totals['added']} added, "
-                f"{totals['lines_changed']} lines)\n"
-            )
-            for spec in all_completed_specs:
-                bsf.write(spec + "\n")
-        wrote_batch_state = True
+        if n_changed > 0:
+            parent = os.path.dirname(os.path.abspath(batch_state_out))
+            if parent:
+                os.makedirs(parent, exist_ok=True)
+            dedup_specs = list(dict.fromkeys(all_completed_specs))
+            with open(batch_state_out, "w", encoding="utf-8") as bsf:
+                bsf.write(
+                    f"# {os.path.basename(batch_state_out)} - {n_changed} changed "
+                    f"({totals['updated']} updated, {totals['added']} added, "
+                    f"{totals['lines_changed']} lines)\n"
+                )
+                for spec in dedup_specs:
+                    bsf.write(spec + "\n")
+            wrote_batch_state = True
+        elif os.path.exists(batch_state_out):
+            os.unlink(batch_state_out)
 
     # Write changed_files.txt so an agent can easily stage/review PR slices.
+    # Only include paths inside repo_root (out-of-repo --manifest/--additions-file/
+    # --batch-state-out paths are excluded so git consumers never see '../...').
     changed_files_path = os.path.join(args.workdir, "changed_files.txt")
-    rel_changed = [os.path.relpath(p, repo_root) for p in all_written_files]
+    raw_changed = list(all_written_files)
     if not args.dry_run:
         if totals["manifest_updated"] or (totals["manifest_added"] and not args.additions_file):
-            rel_changed.append(os.path.relpath(manifest_path, repo_root))
+            raw_changed.append(manifest_path)
         if args.additions_file and totals["manifest_added"] > 0:
-            rel_changed.append(os.path.relpath(args.additions_file, repo_root))
+            raw_changed.append(args.additions_file)
         if wrote_batch_state:
-            rel_changed.append(os.path.relpath(batch_state_out, repo_root))
+            raw_changed.append(batch_state_out)
+    rel_changed = []
+    seen_rel = set()
+    for p in raw_changed:
+        rel = _rel_if_in_repo(p, repo_root)
+        if rel and rel not in seen_rel:
+            seen_rel.add(rel)
+            rel_changed.append(rel)
     with open(changed_files_path, "w", encoding="utf-8") as cf:
         for rel in rel_changed:
             cf.write(rel + "\n")

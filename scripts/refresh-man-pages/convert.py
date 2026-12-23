@@ -110,23 +110,39 @@ def _read_raw(path):
     with open(path, encoding="utf-8", errors="replace") as f:
         return f.read()
 
-_SO_DIRECTIVE_RE = re.compile(r"^\s*\.so\s+(\S+)\s*$")
+_SO_DIRECTIVE_RE = re.compile(r"^\s*[.'][ \t]*so[ \t]+(\S+)(?:[ \t]+(?:\\[\"']).*)?\s*$")
+_ROFF_COMMENT_PREFIXES = ('.\\"', "'\\\"", '\\"', ".\\#", "\\#")
 
-def read_source(path, _depth=0):
-    """Read roff source, following single-line `.so <target>` includes under
-    MAN_ROOT so mandoc (which receives stdin) renders the target page instead
-    of a 1-line 'See the file manN/foo.N.' stub."""
+def _is_within_root(cand, root_real):
+    try:
+        return os.path.commonpath([root_real, os.path.realpath(cand)]) == root_real
+    except ValueError:
+        return False
+
+def read_source(path, _depth=0, _seen=None):
+    """Read roff source, following single-line `.so <target>` includes strictly
+    within MAN_ROOT so mandoc (which receives stdin) renders the target page
+    instead of a 1-line 'See the file manN/foo.N.' stub."""
     text = _read_raw(path)
     if _depth >= 5:
         return text
+    seen = set(_seen) if _seen is not None else set()
+    real_path = os.path.realpath(path)
+    if real_path in seen:
+        return text
+    seen.add(real_path)
+
     non_comment = [
         line for line in text.splitlines()
-        if line.strip() and not line.lstrip().startswith(('.\\"', "'\\\""))
+        if line.strip() and not line.lstrip().startswith(_ROFF_COMMENT_PREFIXES)
     ]
     if len(non_comment) == 1:
         m = _SO_DIRECTIVE_RE.match(non_comment[0])
         if m:
             target = m.group(1).strip('"')
+            if not target or os.path.isabs(target):
+                return text
+            root_real = os.path.realpath(MAN_ROOT)
             candidates = [
                 os.path.join(MAN_ROOT, target),
                 os.path.join(MAN_ROOT, target + ".gz"),
@@ -134,8 +150,10 @@ def read_source(path, _depth=0):
                 os.path.join(os.path.dirname(path), target + ".gz"),
             ]
             for cand in candidates:
-                if os.path.isfile(cand):
-                    return read_source(cand, _depth=_depth + 1)
+                if os.path.isfile(cand) and _is_within_root(cand, root_real):
+                    if os.path.realpath(cand) in seen:
+                        return text
+                    return read_source(cand, _depth=_depth + 1, _seen=seen)
     return text
 
 def run_mandoc(roff):
