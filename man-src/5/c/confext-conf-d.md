@@ -1,0 +1,25 @@
+---
+title: "confext.conf.d(5)"
+name: "confext-conf-d"
+section: "5"
+letter: "c"
+url: "/docs/linux/man/5-confext-conf-d/"
+description: "sysext.conf, confext.conf, sysext.conf.d, confext.conf.d – Configuration files for systemd-sysext"
+---
+
+<p>sysext.conf, confext.conf, sysext.conf.d, confext.conf.d – Configuration files for systemd-sysext</p> <h2>SYNOPSIS</h2>
+<p>/etc/systemd/sysext.conf</p><p>/etc/systemd/sysext.conf.d/*.conf</p><p>/run/systemd/sysext.conf</p><p>/run/systemd/sysext.conf.d/*.conf</p><p>/usr/lib/systemd/sysext.conf</p><p>/usr/lib/systemd/sysext.conf.d/*.conf</p><p>/etc/systemd/confext.conf</p><p>/etc/systemd/confext.conf.d/*.conf</p><p>/run/systemd/confext.conf</p><p>/run/systemd/confext.conf.d/*.conf</p><p>/usr/lib/systemd/confext.conf</p><p>/usr/lib/systemd/confext.conf.d/*.conf</p><h2>DESCRIPTION</h2>
+<p>These configuration files control the behavior of <b><a href="/docs/linux/man/8-systemd-sysext/">systemd-sysext</a></b>(8) and <b>systemd-confext</b>(8). They are especially useful when needing to customize the behavior of the respective extension service units.</p> <h2>CONFIGURATION DIRECTORIES AND PRECEDENCE</h2>
+<p>The default configuration is set during compilation, so configuration is only needed when it is necessary to deviate from those defaults. The main configuration file is loaded from one of the listed directories in order of priority, only the first file found is used: /etc/systemd/, /run/systemd/, /usr/local/lib/systemd/ [1], /usr/lib/systemd/. The vendor version of the file contains commented out entries showing the defaults as a guide to the administrator. Local overrides can also be created by creating drop-ins, as described below. The main configuration file can also be edited for this purpose (or a copy in /etc/ if it is shipped under /usr/), however using drop-ins for local configuration is recommended over modifications to the main configuration file.</p>
+<p>In addition to the main configuration file, drop-in configuration snippets are read from /usr/lib/systemd/*.conf.d/, /usr/local/lib/systemd/*.conf.d/, and /etc/systemd/*.conf.d/. Those drop-ins have higher precedence and override the main configuration file. Files in the *.conf.d/ configuration subdirectories are sorted by their filename in lexicographic order, regardless of in which of the subdirectories they reside. When multiple files specify the same option, for options which accept just a single value, the entry in the file sorted last takes precedence, and for options which accept a list of values, entries are collected as they occur in the sorted files.</p>
+<p>When packages need to customize the configuration, they can install drop-ins under /usr/. Files in /etc/ are reserved for the local administrator, who may use this logic to override the configuration files installed by vendor packages. Drop-ins have to be used to override package drop-ins, since the main configuration file has lower precedence. It is recommended to prefix all filenames in those subdirectories with a two-digit number and a dash, to simplify the ordering. This also defines a concept of drop-in priorities to allow OS vendors to ship drop-ins within a specific range lower than the range used by users. This should lower the risk of package drop-ins overriding accidentally drop-ins defined by users. It is recommended to use the range 10-40 for drop-ins in /usr/ and the range 60-90 for drop-ins in /etc/ and /run/, to make sure that local and transient drop-ins take priority over drop-ins shipped by the OS vendor.</p>
+<p>To disable a configuration file supplied by the vendor, the recommended way is to place a symlink to /dev/null in the configuration directory in /etc/, with the same filename as the vendor configuration file.</p> <h2>OPTIONS</h2>
+<p>The following options are understood in both the &quot;[SysExt]&quot; and &quot;[ConfExt]&quot; sections:</p> <h3>Section Options</h3>
+<p><i>Mutable=</i></p>
+<p>Set the mutable mode for system extensions. Takes one of &quot;no&quot;, &quot;yes&quot;, &quot;auto&quot;, &quot;import&quot;, &quot;ephemeral&quot;, or &quot;ephemeral-import&quot;. For details about the modes, see the <b>--mutable=</b> option in <b><a href="/docs/linux/man/8-systemd-sysext/">systemd-sysext</a></b>(8). Defaults to &quot;no&quot;.</p><p>Added in version 259.</p> <p><i>ImagePolicy=</i></p>
+<p>Set the image policy. Takes an image policy string as argument, as per <b>systemd.image-policy</b>(7). For details, see the <b>--image-policy=</b> option in <b><a href="/docs/linux/man/8-systemd-sysext/">systemd-sysext</a></b>(8).</p><p>Added in version 259.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-systemd/">systemd</a></b>(1), <b><a href="/docs/linux/man/8-systemd-sysext/">systemd-sysext</a></b>(8), <b>systemd.syntax</b>(7)</p> <h2>NOTES</h2>
+<dl> 
+<dt> 1.</dt> 
+<dd>💣💥🧨💥💥💣 Please note that those configuration files must be available at all times. If /usr/local/ is a separate partition, it may not be available during early boot, and must not be used for configuration.  </dd>
+</dl>

@@ -1,0 +1,38 @@
+{"id": 352587, "section": "3", "name": "sigaltstack", "url": "/docs/linux/man/3-sigaltstack/", "title": "sigaltstack(3)", "description": "sigaltstack – set and get signal alternate stack context"}
+{"id": 352588, "section": "3", "name": "sigevent", "url": "/docs/linux/man/3-sigevent/", "title": "sigevent(3)", "description": "sigevent, sigval – structure for notification from asynchronous routines"}
+{"id": 352589, "section": "3", "name": "signal", "url": "/docs/linux/man/3-signal/", "title": "signal(3)", "description": "signal – signal management"}
+{"id": 352590, "section": "3", "name": "sigpending", "url": "/docs/linux/man/3-sigpending/", "title": "sigpending(3)", "description": "sigpending – examine pending signals"}
+{"id": 352591, "section": "3", "name": "sigprocmask", "url": "/docs/linux/man/3-sigprocmask/", "title": "sigprocmask(3)", "description": "sigprocmask – examine and change blocked signals"}
+{"id": 352592, "section": "3", "name": "sigsuspend", "url": "/docs/linux/man/3-sigsuspend/", "title": "sigsuspend(3)", "description": "sigsuspend – wait for a signal"}
+{"id": 352593, "section": "3", "name": "sigtimedwait", "url": "/docs/linux/man/3-sigtimedwait/", "title": "sigtimedwait(3)", "description": "sigtimedwait, sigwaitinfo – wait for queued signals"}
+{"id": 352594, "section": "3", "name": "sigwaitinfo", "url": "/docs/linux/man/3-sigwaitinfo/", "title": "sigwaitinfo(3)", "description": "sigwaitinfo – wait for queued signals"}
+{"id": 352595, "section": "3", "name": "simpleq", "url": "/docs/linux/man/3-simpleq/", "title": "simpleq(3)", "description": "SIMPLEQ_EMPTY, SIMPLEQ_ENTRY, SIMPLEQ_FIRST, SIMPLEQ_FOREACH, SIMPLEQ_HEAD, SIMPLEQ_HEAD_INITIALIZER, SIMPLEQ_INIT, SIMPLEQ_INSERT_AFTER, SIMPLEQ_INSERT_HEAD, SIMPLEQ_INSERT_TAIL, SIMPLEQ_NEXT, SIMPLEQ_REMOVE, SIMPLEQ_REMOVE_HEAD, STAILQ_CONCAT, STAILQ_EMPTY, STAILQ_ENTRY, STAILQ_FIRST, STAILQ_FOREACH, STAILQ_HEAD, STAILQ_HEAD_INITIALIZER, STAILQ_INIT, STAILQ_INSERT_AFTER, STAILQ_INSERT_HEAD, STAILQ_INSERT_TAIL, STAILQ_NEXT, STAILQ_REMOVE, STAILQ_REMOVE_HEAD – implementation of a singly linked tail queue"}
+{"id": 352596, "section": "3", "name": "sockaddr", "url": "/docs/linux/man/3-sockaddr/", "title": "sockaddr(3)", "description": "sockaddr, sockaddr_storage, socklen_t – socket address"}
+{"id": 352597, "section": "3", "name": "sockaddr_in", "url": "/docs/linux/man/3-sockaddr_in/", "title": "sockaddr_in(3)", "description": "sockaddr_in, in_addr, in_addr_t, in_port_t – IPv4 socket address"}
+{"id": 352598, "section": "3", "name": "sockaddr_in6", "url": "/docs/linux/man/3-sockaddr_in6/", "title": "sockaddr_in6(3)", "description": "sockaddr_in6, in6_addr – IPv6 socket address"}
+{"id": 352599, "section": "3", "name": "sysexits-h", "url": "/docs/linux/man/3-sysexits-h/", "title": "sysexits.h(3)", "description": "sysexits.h – exit codes for programs"}
+{"id": 352600, "section": "3", "name": "wint_t", "url": "/docs/linux/man/3-wint_t/", "title": "wint_t(3)", "description": "wint_t, WEOF – integer type capable of storing any wchar_t or WEOF"}
+{"id": 352601, "section": "3", "name": "write", "url": "/docs/linux/man/3-write/", "title": "write(3)", "description": "pwrite, write – write on a file"}
+{"id": 352602, "section": "3", "name": "writev", "url": "/docs/linux/man/3-writev/", "title": "writev(3)", "description": "writev – write a vector"}
+{"id": 352603, "section": "3", "name": "wscanf", "url": "/docs/linux/man/3-wscanf/", "title": "wscanf(3)", "description": "wscanf – convert formatted wide-character input"}
+{"id": 352604, "section": "5", "name": "at-deny", "url": "/docs/linux/man/5-at-deny/", "title": "at.deny(5)", "description": "at.allow, at.deny – determine who can submit jobs via at or batch"}
+{"id": 352605, "section": "5", "name": "capsule-service", "url": "/docs/linux/man/5-capsule-service/", "title": "capsule@.service(5)", "description": "capsule@.service – System unit for the capsule service manager"}
+{"id": 352606, "section": "5", "name": "confext-conf", "url": "/docs/linux/man/5-confext-conf/", "title": "confext.conf(5)", "description": "sysext.conf, confext.conf, sysext.conf.d, confext.conf.d – Configuration files for systemd-sysext"}
+{"id": 352607, "section": "5", "name": "confext-conf-d", "url": "/docs/linux/man/5-confext-conf-d/", "title": "confext.conf.d(5)", "description": "sysext.conf, confext.conf, sysext.conf.d, confext.conf.d – Configuration files for systemd-sysext"}
+{"id": 352608, "section": "5", "name": "ctags-universal-json-output", "url": "/docs/linux/man/5-ctags-universal-json-output/", "title": "ctags-universal-json-output(5)", "description": "ctags-json-output – JSON based ctags output"}
+{"id": 352609, "section": "5", "name": "erofs", "url": "/docs/linux/man/5-erofs/", "title": "erofs(5)", "description": "erofs – the Enhanced Read-Only File System"}
+{"id": 352610, "section": "5", "name": "extension-release", "url": "/docs/linux/man/5-extension-release/", "title": "extension-release(5)", "description": "os-release, initrd-release, extension-release – Operating system identification"}
+{"id": 352611, "section": "5", "name": "iocost-conf", "url": "/docs/linux/man/5-iocost-conf/", "title": "iocost.conf(5)", "description": "iocost.conf – Configuration files for the iocost solution manager"}
+{"id": 352612, "section": "5", "name": "ld-so-conf", "url": "/docs/linux/man/5-ld-so-conf/", "title": "ld.so.conf(5)", "description": "ld.so.conf – ld.so configuration file"}
+{"id": 352613, "section": "5", "name": "libsasl", "url": "/docs/linux/man/5-libsasl/", "title": "libsasl(5)", "description": "libsasl – authentication library"}
+{"id": 352614, "section": "5", "name": "man-conf", "url": "/docs/linux/man/5-man-conf/", "title": "man.conf(5)", "description": "man.conf – configuration file for man"}
+{"id": 352615, "section": "5", "name": "mandoc-db", "url": "/docs/linux/man/5-mandoc-db/", "title": "mandoc.db(5)", "description": "mandoc.db – manual page database"}
+{"id": 352616, "section": "5", "name": "org-freedesktop-network1", "url": "/docs/linux/man/5-org-freedesktop-network1/", "title": "org.freedesktop.network1(5)", "description": "org.freedesktop.network1 – The D-Bus interface of systemd-networkd"}
+{"id": 352617, "section": "5", "name": "proc_apm", "url": "/docs/linux/man/5-proc_apm/", "title": "proc_apm(5)", "description": "/proc/apm – advanced power management"}
+{"id": 352618, "section": "5", "name": "proc_buddyinfo", "url": "/docs/linux/man/5-proc_buddyinfo/", "title": "proc_buddyinfo(5)", "description": "/proc/buddyinfo – memory fragmentation"}
+{"id": 352619, "section": "5", "name": "proc_bus", "url": "/docs/linux/man/5-proc_bus/", "title": "proc_bus(5)", "description": "/proc/bus/ – installed buses"}
+{"id": 352620, "section": "5", "name": "proc_cgroups", "url": "/docs/linux/man/5-proc_cgroups/", "title": "proc_cgroups(5)", "description": "/proc/cgroups – control groups"}
+{"id": 352621, "section": "5", "name": "proc_cmdline", "url": "/docs/linux/man/5-proc_cmdline/", "title": "proc_cmdline(5)", "description": "/proc/cmdline – kernel boot arguments"}
+{"id": 352622, "section": "5", "name": "proc_config-gz", "url": "/docs/linux/man/5-proc_config-gz/", "title": "proc_config.gz(5)", "description": "/proc/config.gz – kernel build configuration"}
+{"id": 352623, "section": "5", "name": "proc_cpuinfo", "url": "/docs/linux/man/5-proc_cpuinfo/", "title": "proc_cpuinfo(5)", "description": "/proc/cpuinfo – CPU and system architecture information"}
+{"id": 352624, "section": "5", "name": "proc_crypto", "url": "/docs/linux/man/5-proc_crypto/", "title": "proc_crypto(5)", "description": "/proc/crypto – ciphers provided by kernel crypto API"}
