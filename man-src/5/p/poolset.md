@@ -4,175 +4,134 @@ name: "poolset"
 section: "5"
 letter: "p"
 url: "/docs/linux/man/5-poolset/"
-description: "poolset - persistent memory pool configuration file format"
+description: "poolset – persistent memory pool configuration file format"
 ---
 
-poolset - persistent memory pool configuration file format
-
-<h2>Synopsis</h2>
-
-<dl><dd><pre>mypool.set</pre></dd></dl>
-
-<h2>Description</h2>
-
-Depending on the configuration of the system, the available non-volatile memory space may be divided into multiple memory devices. In such case, the maximum size of the transactional object store could be limited by the capacity of a single memory device. Therefore, libpmemobj(7), libpmemblk(7) and libpmemlog(7) allow building object stores spanning multiple memory devices by creation of persistent memory pools consisting of multiple files, where each part of such a pool set may be stored on a different pmem-aware filesystem. 
-
- To improve reliability and eliminate single point of failure, libpmemobj(7) also allows all the data written to a persistent memory pool to be copied to local or remote pool replicas, thereby providing backup for the persistent memory pool by producing a mirrored pool set. In practice, the pool replicas may be considered as binary copies of the "master" pool set. Data replication is not supported in libpmemblk(7) and libpmemlog(7). 
-
- The set file for each type of pool is a plain text file. Lines in the file are formatted as follows:
-<dl><dt>&bull;
-</dt><dd>The first line of the file must be the literal string "PMEMPOOLSET"
-</dd><dt>&bull;
-</dt><dd>The pool parts are specified, one per line, in the format:
-</dd><dl><dd>size pathname</dd></dl><dt>&bull;
-</dt><dd>Replica sections, if any, start with the literal string "REPLICA". See REPLICAS, below, for further details.
-</dd><dt>&bull;
-</dt><dd>Pool set options, if any, start with literal string OPTION. See POOL SET OPTIONS below for details.
-</dd><dt>&bull;
-</dt><dd>Lines starting with "#" are considered comments and are ignored.</dd></dl>
+<p>poolset – persistent memory pool configuration file format</p> <h2>SYNOPSIS</h2>
+<dl> 
  
-
- The size must be compliant with the format specified in IEC 80000-13, IEEE 1541 or the Metric Interchange Format. These standards accept SI units with obligatory B - kB, MB, GB, ... (multiplier by 1000) suffixes, and IEC units with optional "iB" - KiB, MiB, GiB, ..., K, M, G, ... - (multiplier by 1024) suffixes. 
-
- pathname must be an absolute pathname. 
-
- The pathname of a part can point to a Device DAX. Device DAX is the device-centric analogue of Filesystem DAX. It allows memory ranges to be allocated and mapped without need of an intervening file system. 
-
- Pools created on Device DAX have additional options and restrictions:
-<dl><dt>&bull;
-</dt><dd>The size may be set to "AUTO", in which case the size of the device will be automatically resolved at pool creation time.
-</dd><dt>&bull;
-</dt><dd>To concatenate more than one Device DAX device into a single pool set, the configured internal alignment of the devices must be 4KiB, unless the SINGLEHDR or NOHDRS option is used in the pool set file. See POOL SET OPTIONS below for details.</dd></dl>
+<dd> <pre>mypool.set
+    </pre> </dd>
+</dl><h2>DESCRIPTION</h2>
+<p>Depending on the configuration of the system, the available non-volatile memory space may be divided into multiple memory devices. In such case, the maximum size of the transactional object store could be limited by the capacity of a single memory device. Therefore, <b>libpmemobj</b>(7), <b>libpmemblk</b>(7) and <b>libpmemlog</b>(7) allow building object stores spanning multiple memory devices by creation of persistent memory pools consisting of multiple files, where each part of such a <i>pool set</i> may be stored on a different pmem-aware filesystem.</p>
+<p>To improve reliability and eliminate single point of failure, <b>libpmemobj</b>(7) also allows all the data written to a persistent memory pool to be copied to local pool <i>replicas</i>, thereby providing backup for the persistent memory pool by producing a <i>mirrored pool set</i>. In practice, the pool replicas may be considered as binary copies of the “master” pool set. Data replication is not supported in <b>libpmemblk</b>(7) and <b>libpmemlog</b>(7).</p>
+<p>The <i>set</i> file for each type of pool is a plain text file. Lines in the file are formatted as follows:</p>
+<dl> 
+<dt>•</dt> 
+<dd>The first line of the file must be the literal string “PMEMPOOLSET”</dd> 
+<dt>•</dt> 
+<dd>The pool parts are specified, one per line, in the format:</dd>
+</dl> <p><i>size</i> <i>pathname</i></p> <dl> 
+<dt>•</dt> 
+<dd><i>Replica</i> sections, if any, start with the literal string “REPLICA”. See <b>REPLICAS</b>, below, for further details.</dd> 
+<dt>•</dt> 
+<dd>Pool set options, if any, start with literal string <i>OPTION</i>. See <b>POOL SET OPTIONS</b> below for details.</dd> 
+<dt>•</dt> 
+<dd>Lines starting with “#” are considered comments and are ignored.</dd>
+</dl>
+<p>The <i>size</i> must be compliant with the format specified in IEC 80000-13, IEEE 1541 or the Metric Interchange Format. These standards accept SI units with obligatory B - kB, MB, GB, ... (multiplier by 1000) suffixes, and IEC units with optional “iB” - KiB, MiB, GiB, ..., K, M, G, ... - (multiplier by 1024) suffixes.</p>
+<p><i>pathname</i> must be an absolute pathname.</p>
+<p>The <i>pathname</i> of a part can point to a Device DAX. Device DAX is the device-centric analogue of Filesystem DAX. It allows memory ranges to be allocated and mapped without need of an intervening file system.</p>
+<p>Pools created on Device DAX have additional options and restrictions:</p>
+<dl> 
+<dt>•</dt> 
+<dd>The <i>size</i> may be set to “AUTO”, in which case the size of the device will be automatically resolved at pool creation time.</dd> 
+<dt>•</dt> 
+<dd>To concatenate more than one Device DAX device into a single pool set, the configured internal alignment of the devices must be 4KiB, unless the <i>SINGLEHDR</i> or <i>NOHDRS</i> option is used in the pool set file. See <b>POOL SET OPTIONS</b> below for details.</dd>
+</dl>
+<p>Please see <b><a href="/docs/linux/man/1-ndctl-create-namespace/">ndctl-create-namespace</a></b>(1) for more information on Device DAX, including how to configure desired alignment.</p>
+<p>The minimum file size of each part of the pool set is defined as follows:</p>
+<dl> 
+<dt>•</dt> 
+<dd>For block pools, as <b>PMEMBLK_MIN_PART</b> in <b>&lt;libpmemblk.h&gt;</b></dd> 
+<dt>•</dt> 
+<dd>For object pools, as <b>PMEMOBJ_MIN_PART</b> in <b>&lt;libpmemobj.h&gt;</b></dd> 
+<dt>•</dt> 
+<dd>For log pools, as <b>PMEMLOG_MIN_PART</b> in <b>&lt;libpmemlog.h&gt;</b></dd>
+</dl>
+<p>The net pool size of the pool set is equal to:</p>
+<dl> 
  
-
- Please see <a HREF="/docs/linux/man/1-ndctl-create-namespace/">ndctl-create-namespace</a>(1) for more information on Device DAX, including how to configure desired alignment. 
-
- The minimum file size of each part of the pool set is defined as follows:
-<dl><dt>&bull;
-</dt><dd>For block pools, as PMEMBLK_MIN_PART in &lt;libpmemblk.h&gt;
-</dd><dt>&bull;
-</dt><dd>For object pools, as PMEMOBJ_MIN_PART in &lt;libpmemobj.h&gt;
-</dd><dt>&bull;
-</dt><dd>For log pools, as PMEMLOG_MIN_PART in &lt;libpmemlog.h&gt;</dd></dl>
+<dd> <pre>net_pool_size = sum_over_all_parts(page_aligned_part_size - 4KiB) + 4KiB
+    </pre> </dd>
+</dl>
+<p>where</p>
+<dl> 
  
-
- The net pool size of the pool set is equal to:
-<dl><dd><pre>net_pool_size&nbsp;=&nbsp;sum_over_all_parts(page_aligned_part_size - 4KiB)&nbsp;+&nbsp;4KiB</pre></dd></dl>
+<dd> <pre>page_aligned_part_size = part_size &amp; ~(page_size - 1)
+    </pre> </dd>
+</dl>
+<p>Note that page size is OS specific. For more information please see <b><a href="/docs/linux/man/3-sysconf/">sysconf</a></b>(3).</p>
+<p>The minimum net pool size of a pool set is defined as follows:</p>
+<dl> 
+<dt>•</dt> 
+<dd>For block pools, as <b>PMEMBLK_MIN_POOL</b> in <b>&lt;libpmemblk.h&gt;</b></dd> 
+<dt>•</dt> 
+<dd>For object pools, as <b>PMEMOBJ_MIN_POOL</b> in <b>&lt;libpmemobj.h&gt;</b></dd> 
+<dt>•</dt> 
+<dd>For log pools, as <b>PMEMLOG_MIN_POOL</b> in <b>&lt;libpmemlog.h&gt;</b></dd>
+</dl>
+<p>Here is an example “mypool.set” file:</p>
+<dl> 
  
-
- where
-<dl><dd><pre>page_aligned_part_size&nbsp;=&nbsp;part_size&nbsp;&amp;&nbsp;~(page_size - 1)</pre></dd></dl>
- 
-
- Note that page size is OS specific. For more information please see <a HREF="/docs/linux/man/3-sysconf/">sysconf</a>(3). 
-
- The minimum net pool size of a pool set is defined as follows:
-<dl><dt>&bull;
-</dt><dd>For block pools, as PMEMBLK_MIN_POOL in &lt;libpmemblk.h&gt;
-</dd><dt>&bull;
-</dt><dd>For object pools, as PMEMOBJ_MIN_POOL in &lt;libpmemobj.h&gt;
-</dd><dt>&bull;
-</dt><dd>For log pools, as PMEMLOG_MIN_POOL in &lt;libpmemlog.h&gt;</dd></dl>
- 
-
- Here is an example "mypool.set" file:
-<dl><dd><pre>PMEMPOOLSET
+<dd> <pre>PMEMPOOLSET
 OPTION NOHDRS
-100G&nbsp;/mountpoint0/myfile.part0
-200G&nbsp;/mountpoint1/myfile.part1
-400G&nbsp;/mountpoint2/myfile.part2</pre></dd></dl>
+100G /mountpoint0/myfile.part0
+200G /mountpoint1/myfile.part1
+400G /mountpoint2/myfile.part2
+    </pre> </dd>
+</dl>
+<p>The files in the set may be created by running one of the following commands. To create a block pool:</p>
+<dl> 
  
-
- The files in the set may be created by running one of the following commands. To create a block pool:
-<dl><dd><pre>$&nbsp;pmempool create blk&nbsp;&lt;bsize&gt;&nbsp;mypool.set</pre></dd></dl>
+<dd> <pre>$ pmempool create blk &lt;bsize&gt; mypool.set
+    </pre> </dd>
+</dl>
+<p>To create a log pool:</p>
+<dl> 
  
-
- To create a log pool:
-<dl><dd><pre>$&nbsp;pmempool create log mypool.set</pre></dd></dl>
-
-<h2>Replicas</h2>
-
-Sections defining replica sets are optional. There may be multiple replica sections. 
-
- Local replica sections begin with a line containing only the literal string "REPLICA", followed by one or more pool part lines as described above. 
-
- Remote replica sections consist of the REPLICA keyword, followed on the same line by the address of a remote host and a relative path to a remote pool set file:
-<dl><dd><pre>REPLICA&nbsp;[&lt;user&gt;@]&lt;hostname&gt;&nbsp;[&lt;relative-path&gt;/]&lt;remote-pool-set-file&gt;</pre></dd><dt>&bull;
-</dt><dd>hostname must be in the format recognized by the <a HREF="/docs/linux/man/1-ssh/">ssh</a>(1) remote login client
-</dd><dt>&bull;
-</dt><dd>pathname is relative to the root config directory on the target node - see librpmem(7)</dd></dl>
+<dd> <pre>$ pmempool create log mypool.set
+    </pre> </dd>
+</dl> <h2>REPLICAS</h2>
+<p>Sections defining replica sets are optional. There may be multiple replica sections.</p>
+<p>Replica sections begin with a line containing only the literal string “REPLICA”, followed by one or more pool part lines as described above.</p>
+<p>Here is an example “myobjpool.set” file with replicas:</p>
+<dl> 
  
-
- There are no other lines in the remote replica section - the REPLICA line defines a remote replica entirely. 
-
- Here is an example "myobjpool.set" file with replicas:
-<dl><dd><pre>PMEMPOOLSET
-100G&nbsp;/mountpoint0/myfile.part0
-200G&nbsp;/mountpoint1/myfile.part1
-400G&nbsp;/mountpoint2/myfile.part2
-#&nbsp;local replica
+<dd> <pre>PMEMPOOLSET
+100G /mountpoint0/myfile.part0
+200G /mountpoint1/myfile.part1
+400G /mountpoint2/myfile.part2
+# local replica
 REPLICA
-500G&nbsp;/mountpoint3/mymirror.part0
-200G&nbsp;/mountpoint4/mymirror.part1&nbsp;
-#&nbsp;remote replica
-REPLICA user [at] example.com remote-objpool.set</pre></dd></dl>
+500G /mountpoint3/mymirror.part0
+200G /mountpoint4/mymirror.part1
+    </pre> </dd>
+</dl>
+<p>The files in the object pool set may be created by running the following command:</p>
+<dl> 
  
-
- The files in the object pool set may be created by running the following command:
-<dl><dd><pre>$&nbsp;pmempool create --layout=&quot;mylayout&quot;&nbsp;obj myobjpool.set</pre></dd></dl>
- 
-
- Remote replica cannot have replicas, i.e. a remote pool set file cannot define any replicas.
-
-<h2>Pool Set Options</h2>
-
-Pool set options can appear anywhere after the line with PMEMPOOLSET string. Pool set file can contain several pool set options. The following options are supported:
-<dl><dt>&bull;
-</dt><dd>SINGLEHDR
-</dd><dt>&bull;
-</dt><dd>NOHDRS</dd></dl>
- 
-
- If the SINGLEHDR option is used, only the first part in each replica contains the pool part internal metadata. In that case the effective size of a replica is the sum of sizes of all its part files decreased once by 4096 bytes. 
-
- The NOHDRS option can appear only in the remote pool set file, when librpmem does not serve as a means of replication for libpmemobj pool. In that case none of the pool parts contains internal metadata. The effective size of such a replica is the sum of sizes of all its part files. 
-
- Options SINGLEHDR and NOHDRS are mutually exclusive. If both are specified in a pool set file, creating or opening the pool will fail with an error. 
-
- When using the SINGLEHDR or NOHDRS option, one can concatenate more than one Device DAX devices with any internal alignments in one replica. 
-
- The SINGLEHDR option concerns only replicas that are local to the pool set file. That is if one wants to create a pool set with the SINGLEHDR option and with remote replicas, one has to add this option to the local pool set file as well as to every single remote pool set file. 
-
- Using the SINGLEHDR and NOHDRS options has important implications for data integrity checking and recoverability in case of a pool set damage. See pmempool_sync() API for more information about pool set recovery.
-
-<h2>Directories</h2>
-
-Providing a directory as a part's pathname allows the pool to dynamically create files and consequently removes the user-imposed limit on the size of the pool. 
-
- The size argument of a part in a directory poolset becomes the size of the address space reservation required for the pool. In other words, the size argument is the maximum theoretical size of the mapping. This value can be freely increased between instances of the application, but decreasing it below the real required space will result in an error when attempting to open the pool. 
-
- The directory must NOT contain user created files with extension .pmem, otherwise the behavior is undefined. If a file created by the library within the directory is in any way altered (resized, renamed) the behavior is undefined. 
-
- A directory poolset must exclusively use directories to specify paths - combining files and directories will result in an error. A single replica can consist of one or more directories. If there are multiple directories, the address space reservation is equal to the sum of the sizes. 
-
- The order in which the files are created is unspecified, but the library will try to maintain equal usage of the directories. 
-
- By default pools grow in 128 megabyte increments. 
-
- Only poolsets with the SINGLEHDR option can safely use directories.
-
-<h2>Notes</h2>
-
-Creation of all the parts of the pool set and the associated replica sets can be done with the pmemobj_create(3), pmemblk_create(3) or pmemlog_create(3) function, or by using the <a HREF="/docs/linux/man/1-pmempool/">pmempool</a>(1) utility. 
-
- Restoring data from a local or remote replica can be done by using the pmempool-sync(1) command or the pmempool_sync() API from the libpmempool(7) library. 
-
- Modifications of a pool set file configuration can be done by using the pmempool-transform(1) command or the pmempool_transform() API from the libpmempool(7) library. 
-
- When creating a pool set consisting of multiple files, or when creating a replicated pool set, the path argument passed to pmemobj_create(3), pmemblk_create(3) or pmemlog_create(3) must point to the special set file that defines the pool layout and the location of all the parts of the pool set. 
-
- When opening a pool set consisting of multiple files, or when opening a replicated pool set, the path argument passed to pmemobj_open(3), pmemblk_open(3) or pmemlog_open(3) must point to the same set file that was used for pool set creation.
-
-<h2>See Also</h2>
-
-<a HREF="/docs/linux/man/1-ndctl-create-namespace/">ndctl-create-namespace</a>(1), pmemblk_create(3), pmemlog_create(3), pmemobj_create(3), <a HREF="/docs/linux/man/3-sysconf/">sysconf</a>(3), libpmemblk(7), libpmemlog(7), libpmemobj(7) and &lt;<a rel="nofollow" HREF="https://pmem.io">https://pmem.io</a>&gt; 
+<dd> <pre>$ pmempool create --layout=&quot;mylayout&quot; obj myobjpool.set
+    </pre> </dd>
+</dl> <h2>POOL SET OPTIONS</h2>
+<p>Pool set options can appear anywhere after the line with <i>PMEMPOOLSET</i> string. Pool set file can contain several pool set options. The following options are supported:</p>
+<dl> 
+<dt>•</dt> 
+<dd><i>SINGLEHDR</i></dd>
+</dl>
+<p>If the <i>SINGLEHDR</i> option is used, only the first part in each replica contains the pool part internal metadata. In that case the effective size of a replica is the sum of sizes of all its part files decreased once by 4096 bytes.</p>
+<p>When using the <i>SINGLEHDR</i> option, one can concatenate more than one Device DAX devices with any internal alignments in one replica.</p>
+<p>Using the <i>SINGLEHDR</i> option has important implications for data integrity checking and recoverability in case of a pool set damage. See <b>pmempool_sync</b>() API for more information about pool set recovery.</p> <h2>DIRECTORIES</h2>
+<p>Providing a directory as a part’s <i>pathname</i> allows the pool to dynamically create files and consequently removes the user-imposed limit on the size of the pool.</p>
+<p>The <i>size</i> argument of a part in a directory poolset becomes the size of the address space reservation required for the pool. In other words, the size argument is the maximum theoretical size of the mapping. This value can be freely increased between instances of the application, but decreasing it below the real required space will result in an error when attempting to open the pool.</p>
+<p>The directory must NOT contain user created files with extension <i>.pmem</i>, otherwise the behavior is undefined. If a file created by the library within the directory is in any way altered (resized, renamed) the behavior is undefined.</p>
+<p>A directory poolset must exclusively use directories to specify paths - combining files and directories will result in an error. A single replica can consist of one or more directories. If there are multiple directories, the address space reservation is equal to the sum of the sizes.</p>
+<p>The order in which the files are created is unspecified, but the library will try to maintain equal usage of the directories.</p>
+<p>By default pools grow in 128 megabyte increments.</p>
+<p>Only poolsets with the <i>SINGLEHDR</i> option can safely use directories.</p> <h2>NOTES</h2>
+<p>Creation of all the parts of the pool set and the associated replica sets can be done with the <b>pmemobj_create</b>(3), <b>pmemblk_create</b>(3) or <b>pmemlog_create</b>(3) function, or by using the <b><a href="/docs/linux/man/1-pmempool/">pmempool</a></b>(1) utility.</p>
+<p>Restoring data from a replica can be done by using the <b>pmempool-sync</b>(1) command or the <b>pmempool_sync</b>() API from the <b>libpmempool</b>(7) library.</p>
+<p>Modifications of a pool set file configuration can be done by using the <b>pmempool-transform</b>(1) command or the <b>pmempool_transform</b>() API from the <b>libpmempool</b>(7) library.</p>
+<p>When creating a pool set consisting of multiple files, or when creating a replicated pool set, the <i>path</i> argument passed to <b>pmemobj_create</b>(3), <b>pmemblk_create</b>(3) or <b>pmemlog_create</b>(3) must point to the special <i>set</i> file that defines the pool layout and the location of all the parts of the pool set.</p>
+<p>When opening a pool set consisting of multiple files, or when opening a replicated pool set, the <i>path</i> argument passed to <b>pmemobj_open</b>(3), <b>pmemblk_open</b>(3) or <b>pmemlog_open</b>(3) must point to the same <i>set</i> file that was used for pool set creation.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-ndctl-create-namespace/">ndctl-create-namespace</a></b>(1), <b>pmemblk_create</b>(3), <b>pmemlog_create</b>(3), <b>pmemobj_create</b>(3), <b><a href="/docs/linux/man/3-sysconf/">sysconf</a></b>(3), <b>libpmemblk</b>(7), <b>libpmemlog</b>(7), <b>libpmemobj</b>(7) and <b>&lt;https://pmem.io&gt;</b></p>
