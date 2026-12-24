@@ -2603,7 +2603,7 @@
 {"id": 293610, "section": "1", "name": "dvilj6", "url": "/docs/linux/man/1-dvilj6/", "title": "dvilj6(1)", "description": "dvilj4, dvilj4l, dvilj2p, dvilj – convert a TeX DVI file to PCL, for HP LaserJet printers"}
 {"id": 293611, "section": "1", "name": "dvilualatex-dev", "url": "/docs/linux/man/1-dvilualatex-dev/", "title": "dvilualatex-dev(1)", "description": "latex-dev, pdflatex-dev, xelatex-dev, lualatex-dev, dvilualatex-dev, platex-dev, uplatex-dev – release candidate LaTeX testing"}
 {"id": 293612, "section": "1", "name": "dvilualatex", "url": "/docs/linux/man/1-dvilualatex/", "title": "dvilualatex(1)", "description": "latex, pdflatex, xelatex, lualatex, dvilualatex, cslatex, pdfcslatex, platex, uplatex, lamed – structured text formatting and typesetting"}
-{"id": 293613, "section": "1", "name": "dviluatex", "url": "/docs/linux/man/1-dviluatex/", "title": "dviluatex(1)", "description": "luatex, dviluatex, luahbtex, luajittex, texlua, texluac – An extended version of TeX using Lua as an embedded scripting language"}
+{"id": 293613, "section": "1", "name": "dviluatex", "url": "/docs/linux/man/1-dviluatex/", "title": "dviluatex(1)", "description": "luatex, dviluatex, luahbtex, luajithbtex, luajittex, texlua, texluac, texluajit, texluajitc – TeX extended with Lua as an embedded scripting language"}
 {"id": 293614, "section": "1", "name": "dvipdf", "url": "/docs/linux/man/1-dvipdf/", "title": "dvipdf(1)", "description": "dvipdf – Convert TeX DVI file to PDF using ghostscript and dvips"}
 {"id": 293615, "section": "1", "name": "dvipdfm", "url": "/docs/linux/man/1-dvipdfm/", "title": "dvipdfm(1)", "description": "dvipdfmx, xdvipdfmx, dvipdfm – produce PDF files directly from DVI files"}
 {"id": 293616, "section": "1", "name": "dvipdfmx", "url": "/docs/linux/man/1-dvipdfmx/", "title": "dvipdfmx(1)", "description": "dvipdfmx, xdvipdfmx, dvipdfm – produce PDF files directly from DVI files"}
@@ -8842,7 +8842,7 @@
 {"id": 299895, "section": "1", "name": "pdfjadetex", "url": "/docs/linux/man/1-pdfjadetex/", "title": "pdfjadetex(1)", "description": "pdfjadetex – PDF output from JadeTeX"}
 {"id": 299896, "section": "1", "name": "pdfjam", "url": "/docs/linux/man/1-pdfjam/", "title": "pdfjam(1)", "description": ""}
 {"id": 299897, "section": "1", "name": "pdflatex-dev", "url": "/docs/linux/man/1-pdflatex-dev/", "title": "pdflatex-dev(1)", "description": "latex-dev, pdflatex-dev, xelatex-dev, lualatex-dev, dvilualatex-dev, platex-dev, uplatex-dev – release candidate LaTeX testing"}
-{"id": 299898, "section": "1", "name": "pdflatex", "url": "/docs/linux/man/1-pdflatex/", "title": "pdflatex(1)", "description": "pdftex – PDF output from TeX"}
+{"id": 299898, "section": "1", "name": "pdflatex", "url": "/docs/linux/man/1-pdflatex/", "title": "pdflatex(1)", "description": "pdftex, pdfetex – PDF output from TeX"}
 {"id": 299899, "section": "1", "name": "pdfmex", "url": "/docs/linux/man/1-pdfmex/", "title": "pdfmex(1)", "description": "pdftex – PDF output from TeX"}
 {"id": 299900, "section": "1", "name": "pdfmom", "url": "/docs/linux/man/1-pdfmom/", "title": "pdfmom(1)", "description": "pdfmom – produce PDF documents using the mom macro package for groff"}
 {"id": 299901, "section": "1", "name": "pdfopen", "url": "/docs/linux/man/1-pdfopen/", "title": "pdfopen(1)", "description": "pdfopen, pdfclose – open or close a PDF file viewer"}
@@ -35487,7 +35487,7 @@
 {"id": 328437, "section": "3", "name": "nextup", "url": "/docs/linux/man/3-nextup/", "title": "nextup(3)", "description": "nextup, nextupf, nextupl, nextdown, nextdownf, nextdownl – return next floating-point number toward positive/negative infinity"}
 {"id": 328438, "section": "3", "name": "nextupf", "url": "/docs/linux/man/3-nextupf/", "title": "nextupf(3)", "description": "nextup, nextupf, nextupl, nextdown, nextdownf, nextdownl – return next floating-point number toward positive/negative infinity"}
 {"id": 328439, "section": "3", "name": "nextupl", "url": "/docs/linux/man/3-nextupl/", "title": "nextupl(3)", "description": "nextup, nextupf, nextupl, nextdown, nextdownf, nextdownl – return next floating-point number toward positive/negative infinity"}
-{"id": 328440, "section": "3", "name": "nfs4_uid_to_name", "url": "/docs/linux/man/3-nfs4_uid_to_name/", "title": "nfs4_uid_to_name(3)", "description": "nfs4_uid_to_name, nfs4_gid_to_name, nfs4_name_to_uid, nfs4_name_to_gid, nfs4_init_name_mapping, nfs4_get_default_domain, nfs4_gss_princ_to_ids, nfs4_gss_princ_to_grouplist, nfs4_gss_princ_to_ids_ex..."}
+{"id": 328440, "section": "3", "name": "nfs4_uid_to_name", "url": "/docs/linux/man/3-nfs4_uid_to_name/", "title": "nfs4_uid_to_name(3)", "description": "nfs4_uid_to_name, nfs4_gid_to_name, nfs4_name_to_uid, nfs4_name_to_gid, nfs4_init_name_mapping, nfs4_get_default_domain, nfs4_gss_princ_to_ids, nfs4_gss_princ_to_grouplist, nfs4_gss_princ_to_ids_ex, nfs4_gss_princ_to_grouplist_ex, nfs4_set_debug – ID mapping routines used for NFSv4"}
 {"id": 328441, "section": "3", "name": "nfstest-file_io", "url": "/docs/linux/man/3-nfstest-file_io/", "title": "nfstest-file_io(3)", "description": "nfstest.file_io – File I/O module"}
 {"id": 328442, "section": "3", "name": "nfstest-host", "url": "/docs/linux/man/3-nfstest-host/", "title": "nfstest-host(3)", "description": "nfstest.host – Host module"}
 {"id": 328443, "section": "3", "name": "nfstest-nfs_util", "url": "/docs/linux/man/3-nfstest-nfs_util/", "title": "nfstest-nfs_util(3)", "description": "nfstest.nfs_util – NFS utilities module"}
@@ -47307,7 +47307,7 @@
 {"id": 342063, "section": "5", "name": "png12", "url": "/docs/linux/man/5-png12/", "title": "png12(5)", "description": ""}
 {"id": 342064, "section": "5", "name": "pnm", "url": "/docs/linux/man/5-pnm/", "title": "pnm(5)", "description": ""}
 {"id": 342065, "section": "5", "name": "po4a-build-conf", "url": "/docs/linux/man/5-po4a-build-conf/", "title": "po4a-build-conf(5)", "description": ""}
-{"id": 342066, "section": "5", "name": "poolset", "url": "/docs/linux/man/5-poolset/", "title": "poolset(5)", "description": ""}
+{"id": 342066, "section": "5", "name": "poolset", "url": "/docs/linux/man/5-poolset/", "title": "poolset(5)", "description": "poolset – persistent memory pool configuration file format"}
 {"id": 342067, "section": "5", "name": "postconf", "url": "/docs/linux/man/5-postconf/", "title": "postconf(5)", "description": "postconf – Postfix configuration parameters"}
 {"id": 342068, "section": "5", "name": "postfix-wrapper", "url": "/docs/linux/man/5-postfix-wrapper/", "title": "postfix-wrapper(5)", "description": "postfix-wrapper – Postfix multi-instance API"}
 {"id": 342069, "section": "5", "name": "postlogin-ac", "url": "/docs/linux/man/5-postlogin-ac/", "title": "postlogin-ac(5)", "description": "system-auth-ac, password-auth-ac, smartcard-auth-ac, fingerprint-auth-ac, postlogin-ac – Common configuration files for PAMified services written by authconfig(8)"}

@@ -1,0 +1,25 @@
+# bulk-105.state - 24 changed (24 updated, 0 added, 7274 lines)
+1:dviluatex
+1:pdflatex
+3:libnftables
+3:nfs4_uid_to_name
+5:cupsd-logs
+5:ipptoolfile
+5:libnftables-json
+5:lmhosts
+5:nfs
+5:poolset
+5:ppdcfile
+5:projects
+5:projid
+5:sane-abaton
+5:sane-agfafocus
+5:sane-airscan
+5:sane-apple
+5:sane-artec
+5:sane-artec_eplus48u
+5:sane-as6e
+5:sane-avision
+5:sane-bh
+5:sane-canon
+5:sane-canon630u
