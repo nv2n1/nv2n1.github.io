@@ -7,1303 +7,1860 @@ url: "/docs/linux/man/7-cmake-policies/"
 description: "cmake-policies – CMake Policies Reference"
 ---
 
-<p>cmake-policies &#8211; CMake Policies Reference</p>
-<h2>Introduction</h2>
-<p>Policies in CMake are used to preserve backward compatible behavior across multiple releases. When a new policy is introduced, newer CMake versions will begin to warn about the backward compatible behavior. It is possible to disable the warning by explicitly requesting the OLD, or backward compatible behavior using the <code>cmake_policy()</code> command. It is also possible to request <code>NEW</code>, or non-backward compatible behavior for a policy, also avoiding the warning. Each policy can also be set to either <code>NEW</code> or <code>OLD</code> behavior explicitly on the command line with the <code>CMAKE_POLICY_DEFAULT_CMP&lt;NNNN&gt;</code> variable. </p>
-<p> A policy is a deprecation mechanism and not a reliable feature toggle. A policy should almost never be set to <code>OLD</code>, except to silence warnings in an otherwise frozen or stable codebase, or temporarily as part of a larger migration path. The <code>OLD</code> behavior of each policy is undesirable and will be replaced with an error condition in a future release. </p>
-<p> The <code>cmake_minimum_required()</code> command does more than report an error if a too-old version of CMake is used to build a project. It also sets all policies introduced in that CMake version or earlier to <code>NEW</code> behavior. To manage policies without increasing the minimum required CMake version, the <code>if(POLICY)</code> command may be used: </p>
+<p>cmake-policies – CMake Policies Reference</p> <h2>INTRODUCTION</h2>
+<p>CMake policies introduce behavior changes while preserving compatibility for existing project releases. Policies are deprecation mechanisms, not feature toggles. Each policy documents a deprecated <b>OLD</b> behavior and a preferred <b>NEW</b> behavior. Projects must be updated over time to use the <b>NEW</b> behavior, but their existing releases will continue to work with the <b>OLD</b> behavior.</p> <h3>Updating Projects</h3>
+<p>When policies are newly introduced by a version of CMake, their <b>OLD</b> behaviors are immediately deprecated by that version of CMake and later. Projects should be updated to use the <b>NEW</b> behaviors of the policies as soon as possible.</p>
+<p>Use the <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt; command to record the latest version of CMake for which a project has been updated. For example:</p> 
+<pre>cmake_minimum_required(VERSION 3.10...4.2)
+</pre>
+<p>This uses the <b>&lt;min&gt;...&lt;policy_max&gt;</b> syntax to enable the <b>NEW</b> behaviors of policies introduced in CMake 4.2 and earlier while only requiring a minimum version of CMake 3.10. The project is expected to work with both the <b>OLD</b> and <b>NEW</b> behaviors of policies introduced between those versions.</p> <h3>Transition Schedule</h3>
+<p>To help projects port to the <b>NEW</b> behaviors of policies on their own schedule, CMake offers a transition period:</p> <dl> 
+<dt>•</dt> 
+<dd>If a policy is not set by a project, CMake uses its <b>OLD</b> behavior, but may warn that the policy has not been set.</dd>
+</dl> <dl> 
+<dt>•</dt> 
+<dd>Users running CMake may silence the warning without modifying a project by setting the <b>CMAKE_POLICY_DEFAULT_CMP&lt;NNNN&gt;</b> &lt;#variable:CMAKE_POLICY_DEFAULT_CMP&lt;NNNN&gt;&gt; variable as a cache entry on the <b><a href="/docs/linux/man/1-cmake/">cmake</a>(1)</b> &lt;#manual:<a href="/docs/linux/man/1-cmake/">cmake</a>(1)&gt; command line:</dd>
+</dl> 
+<pre>cmake -DCMAKE_POLICY_DEFAULT_CMP0990=OLD ...
+</pre>
+<dl> 
+<dt>•</dt> 
+<dd>Projects may silence the warning by using the <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; command to explicitly set the policy to <b>OLD</b> or <b>NEW</b> behavior:</dd>
+</dl> 
 <pre>if(POLICY CMP0990)
- cmake_policy(SET CMP0990 NEW)
-endif()</pre>
-<p>This has the effect of using the <code>NEW</code> behavior with newer CMake releases which users may be using and not issuing a compatibility warning. </p>
-<p> The setting of a policy is confined in some cases to not propagate to the parent scope. For example, if the files read by the <code>include()</code> command or the <code>find_package()</code> command contain a use of <code>cmake_policy()</code>, that policy setting will not affect the caller by default. Both commands accept an optional <code>NO_POLICY_SCOPE</code> keyword to control this behavior. </p>
-<p> The <code>CMAKE_MINIMUM_REQUIRED_VERSION</code> variable may also be used to determine whether to report an error on use of deprecated macros or functions.</p>
-<h2>Policies Introduced By Cmake 3.22</h2>
-<h3>Cmp0128</h3>
-<p>New in version 3.22. </p>
-<p> When this policy is set to <code>NEW</code>:</p>
-<dl>
-<dt>&bull;</dt>
-<dd><code>&lt;LANG&gt;_EXTENSIONS</code> is initialized to <code>CMAKE_&lt;LANG&gt;_EXTENSIONS</code> if set, otherwise falling back to <code>CMAKE_&lt;LANG&gt;_EXTENSIONS_DEFAULT</code>.</dd>
-<dt>&bull;</dt>
-<dd>Extensions are correctly enabled/disabled if <code>&lt;LANG&gt;_STANDARD</code> is unset or satisfied by the default.</dd>
-<dt>&bull;</dt>
-<dd>Standard mode-affecting flags aren&#8217;t added unless necessary to achieve the specified mode. </dd>
-<p> The <code>OLD</code> behavior:</p>
-<dt>&bull;</dt>
-<dd>Initializes <code>&lt;LANG&gt;_EXTENSIONS</code> to <code>CMAKE_&lt;LANG&gt;_EXTENSIONS</code> if set, otherwise falling back to <code>ON</code>.</dd>
-<dt>&bull;</dt>
-<dd>Always adds a flag if <code>&lt;LANG&gt;_STANDARD</code> is set and <code>&lt;LANG&gt;_STANDARD_REQUIRED</code> is <code>OFF</code>.</dd>
-<dt>&bull;</dt>
-<dd>If <code>&lt;LANG&gt;_STANDARD</code> is unset:</dd>
-<dt>&bull;</dt>
-<dd>Doesn&#8217;t disable extensions even if <code>&lt;LANG&gt;_EXTENSIONS</code> is <code>OFF</code>.</dd>
-<dt>&bull;</dt>
-<dd>Fails to enable extensions if <code>&lt;LANG&gt;_EXTENSIONS</code> is <code>ON</code> except for the <code>IAR</code> compiler. </dd>
-<p> Code may need to be updated for the <code>NEW</code> behavior in the following cases:</p>
-<dt>&bull;</dt>
-<dd>If a standard mode flag previously overridden by CMake&#8217;s and not used during compiler detection now takes effect due to CMake no longer adding one as the default detected is appropriate. </dd>
-<p> Such code should be converted to either:</p>
-<dt>&bull;</dt>
-<dd>Use <code>&lt;LANG&gt;_STANDARD</code> and <code>&lt;LANG&gt;_EXTENSIONS</code> instead of manually adding flags.</dd>
-<dt>&bull;</dt>
-<dd>Or ensure the manually-specified flags are used during compiler detection.</dd>
-<dt>&bull;</dt>
-<dd>If extensions were disabled without <code>&lt;LANG&gt;_STANDARD</code> being set CMake previously wouldn&#8217;t actually disable extensions. </dd>
-<p> Such code should be updated to not disable extensions if they are required.</p>
-<dt>&bull;</dt>
-<dd>If extensions were enabled/disabled when <code>&lt;LANG&gt;_STANDARD</code> was satisfied by the compiler&#8217;s default CMake previously wouldn&#8217;t actually enable/disable extensions. </dd>
-<p> Such code should be updated to set the correct extensions mode. </p>
-<p> If compiler flags affecting the standard mode are used during compiler detection (for example in <code>a toolchain file</code> using <code>CMAKE_&lt;LANG&gt;_FLAGS_INIT</code>) then they will affect the detected default <code>standard</code> and <code>extensions</code>. </p>
-<p> Unlike many policies, CMake version 3.22.1 does <i>not</i> warn when the policy is not set and simply uses the <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. See documentation of the <code>CMAKE_POLICY_WARNING_CMP0128</code> variable to control the warning. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</dl>
-<h3>Cmp0127</h3>
-<p>New in version 3.22. </p>
-<p> <code>cmake_dependent_option()</code> supports full Condition Syntax. </p>
-<p> The <code>&lt;depends&gt;</code> parameter accepts a semicolon-separated list of conditions. CMake 3.21 and lower evaluates each <code>condition</code> as <code>if(${condition})</code>, which does not properly handle conditions with nested paren groups. CMake 3.22 and above instead prefer to evaluate each <code>condition</code> as <code>if(&lt;condition&gt;)</code>, where <code>&lt;condition&gt;</code> is re-parsed as if literally written in a call to <code>if()</code>. This allows expressions like: </p>
-<pre>&quot;A AND (B OR C)&quot;</pre>
-<p>but requires expressions like: </p>
-<pre>&quot;FOO MATCHES (UPPER|lower)&quot;</pre>
-<p>to be re-written as: </p>
-<pre>&quot;FOO MATCHES \&quot;(UPPER|lower)\&quot;&quot;</pre>
-<p>Policy <code>CMP0127</code> provides compatibility for projects that have not been updated to expect the new behavior. </p>
-<p> This policy was introduced in CMake version 3.22. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h2>Policies Introduced By Cmake 3.21</h2>
-<h3>Cmp0126</h3>
-<p>New in version 3.21. </p>
-<p> When this policy is set to <code>NEW</code>, the <code>set(CACHE)</code> command does not remove any normal variable of the same name from the current scope. The <code>OLD</code> behavior removes any normal variable of the same name from the current scope in the following situations:</p>
-<dl>
-<dt>&bull;</dt>
-<dd>No cache variable of that name existed previously.</dd>
-<dt>&bull;</dt>
-<dd>A cache variable of that name existed previously, but it had no type. This can occur when the variable was set on the command line using a form like <code>cmake -DMYVAR=blah</code> instead of <code>cmake -DMYVAR:STRING=blah</code>. </dd>
-<p> Note that the <code>NEW</code> behavior has an important difference to the similar <code>NEW</code> behavior of policy <code>CMP0077</code>. The <code>set(CACHE)</code> command always sets the cache variable if it did not exist previously, regardless of the <code>CMP0126</code> policy setting. The <code>option()</code> command will <i>not</i> set the cache variable if a non-cache variable of the same name already exists and <code>CMP0077</code> is set to <code>NEW</code>. </p>
-<p> Policy <code>CMP0126</code> was introduced in CMake version 3.21. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly within a project. Use the <code>CMAKE_POLICY_DEFAULT_CMP0126</code> variable to set the policy for a third-party project in a subdirectory without modifying it. Unlike many policies, CMake version 3.22.1 does <i>not</i> warn when the policy is not set and simply uses <code>OLD</code> behavior. See documentation of the <code>CMAKE_POLICY_WARNING_CMP0126</code> variable to control the warning. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</dl>
-<h3>Cmp0125</h3>
-<p>New in version 3.21. </p>
-<p> The <code>find_file()</code>, <code>find_path()</code>, <code>find_library()</code> and <code>find_program()</code> commands cache their result in the variable specified by their first argument. Prior to CMake 3.21, if a cache variable of that name already existed before the call but the cache variable had no type, any non-cache variable of the same name would be discarded and the cache variable was always used (see also <code>CMP0126</code> for a different but similar behavior). This contradicts the convention that a non-cache variable should take precedence over a cache variable of the same name. Such a situation can arise if a user sets a cache variable on the command line without specifying a type, such as <code>cmake -DMYVAR=blah &#8230;</code> instead of <code>cmake -DMYVAR:FILEPATH=blah</code>. </p>
-<p> Related to the above, if a cache variable of the specified name already exists and it <i>does</i> have a type, the various <code>find_&#8230;()</code> commands would return that value unchanged. In particular, if it contained a relative path, it would not be converted to an absolute path in this situation. </p>
-<p> When policy <code>CMP0125</code> is set to <code>OLD</code> or is unset, the behavior is as described above. When it is set to <code>NEW</code>, the behavior is as follows:</p>
-<dl>
-<dt>&bull;</dt>
-<dd>If a non-cache variable of the specified name exists when the <code>find_&#8230;()</code> command is called, its value will be used regardless of whether a cache variable of the same name already exists or not. A cache variable will not be created in this case if no such cache variable existed before. If a cache variable of the specified name did already exist, the cache will be updated to match the non-cache variable.</dd>
-<dt>&bull;</dt>
-<dd>The various <code>find&#8230;()</code> commands will always provide an absolute path in the result variable, except where a relative path provided by a cache or non-cache variable cannot be resolved to an existing path. </dd>
-<p> This policy was introduced in CMake version 3.21. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. Unlike many policies, CMake version 3.22.1 does <i>not</i> warn when the policy is not set and simply uses <code>OLD</code> behavior. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</dl>
-<h3>Cmp0124</h3>
-<p>New in version 3.21. </p>
-<p> When this policy is set to <code>NEW</code>, the scope of loop variables defined by the <code>foreach()</code> command is restricted to the loop only. They will be unset at the end of the loop. </p>
-<p> The <code>OLD</code> behavior for this policy still clears the loop variables at the end of the loop, but does not unset them. This leaves them as defined, but empty. </p>
-<p> This policy was introduced in CMake version 3.21. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. Unlike many policies, CMake version 3.22.1 does <i>not</i> warn when the policy is not set and simply uses <code>OLD</code> behavior. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0123</h3>
-<p>New in version 3.21. </p>
-<p> <code>ARMClang</code> cpu/arch compile and link flags must be set explicitly. </p>
-<p> CMake 3.20 and lower automatically maps the <code>CMAKE_SYSTEM_PROCESSOR</code> variable and an undocumented <code>CMAKE_SYSTEM_ARCH</code> to compile and link options for <code>ARMClang</code>. For example, the <code>-mcpu=cortex-m33</code> flag is added when <code>CMAKE_SYSTEM_PROCESSOR</code> equals <code>cortex-m33</code>. CMake requires projects to set either variable or it raises a fatal error. However, the project may need to additionally specify CPU features using e.g. <code>-mcpu=cortex-m33+nodsp</code>, conflicting with the <code>-mcpu=cortex-m33</code> added by CMake. This results in either link errors or unusable binaries. </p>
-<p> CMake 3.21 and above prefer instead to not add any cpu/arch compile and link flags automatically. Instead, projects must specify them explicitly. This policy provides compatibility for projects that have not been updated. </p>
-<p> The <code>OLD</code> behavior of this policy requires projects that use <code>ARMClang</code> to set either <code>CMAKE_SYSTEM_PROCESSOR</code> or <code>CMAKE_SYSTEM_ARCH</code> and it automatically adds a compile option <code>-mcpu=</code> or <code>-march=</code> and a link option <code>--cpu=</code> based on those variables. The <code>NEW</code> behavior does not add compile or link options, and projects are responsible for setting correct options. </p>
-<p> This policy was introduced in CMake version 3.21. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0122</h3>
-<p>New in version 3.21. </p>
-<p> <code>UseSWIG</code> use library name conventions for <code>CSharp</code> language. </p>
-<p> Starting with CMake 3.21, <code>UseSWIG</code> generates now a library using default naming conventions. This policy provides compatibility with projects that expect the legacy behavior. </p>
-<p> This policy was introduced in CMake version 3.21. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0121</h3>
-<p>New in version 3.21. </p>
-<p> The <code>list()</code> command now detects invalid indices. </p>
-<p> Prior to CMake version 3.21, the <code>list()</code> command&#8217;s <code>GET</code>, <code>INSERT</code>, <code>SUBLIST</code>, and <code>REMOVE_AT</code> subcommands did not detect invalid index arguments. </p>
-<p> The <code>OLD</code> behavior of this policy is for invalid indices to be treated as their integer value (if any) at the start of the string. For example, <code>2good4you</code> is a <code>2</code> and <code>not_an_integer</code> is a <code>0</code>. The <code>NEW</code> behavior is for invalid indices to trigger an error. </p>
-<p> This policy was introduced in CMake version 3.21. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h2>Policies Introduced By Cmake 3.20</h2>
-<h3>Cmp0120</h3>
-<p>New in version 3.20. </p>
-<p> The <code>WriteCompilerDetectionHeader</code> module is removed. </p>
-<p> CMake versions 3.1 through 3.19 provide this module to generate a C++ compatibility layer by re-using information from CMake&#8217;s table of preprocessor checks for <code><a href="/docs/linux/man/7-cmake-compile-features/">cmake-compile-features</a>(7)</code>. However:</p>
-<dl>
-<dt>&bull;</dt>
-<dd>Those granular features have been superseded by meta-features for Requiring Language Standards such as <code>cxx_std_11</code>. Therefore no new granular feature checks will be added and projects will need to use other means to conditionally use new C++ features.</dd>
-<dt>&bull;</dt>
-<dd>The module exposes some of CMake&#8217;s implementation details directly to C++ translation units.</dd>
-<dt>&bull;</dt>
-<dd>The module&#8217;s approach effectively provides a header file with CMake, thus tying the version of the header to the version of CMake. Many projects found that the <code>WriteCompilerDetectionHeader</code> was best used by manually generating its header locally with a recent version of CMake and then bundling it with the project source so that it could be used with older CMake versions. </dd>
-<p> For reasons including the above, CMake 3.20 and above prefer to not provide the <code>WriteCompilerDetectionHeader</code> module. This policy provides compatibility for projects that have not been ported away from it. Projects using the module should be updated to stop using it. Alternatives include:</p>
-<dt>&bull;</dt>
-<dd>Bundle a copy of the generated header in the project&#8217;s source.</dd>
-<dt>&bull;</dt>
-<dd>Use a third-party alternative, such as the CC0-licensed <i>Hedley</i>.</dd>
-<dt>&bull;</dt>
-<dd>Drop support for compilers too old to provide the features natively. </dd>
-<p> The <code>OLD</code> behavior of this policy is for inclusion of the deprecated <code>WriteCompilerDetectionHeader</code> module to work. The <code>NEW</code> behavior is for inclusion of the module to fail as if it does not exist. </p>
-<p> This policy was introduced in CMake version 3.20. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</dl>
-<h3>Cmp0119</h3>
-<p>New in version 3.20. </p>
-<p> <code>LANGUAGE</code> source file property explicitly compiles as specified language. </p>
-<p> The <code>LANGUAGE</code> source file property is documented to mean that the source file is written in the specified language. In CMake 3.19 and below, setting this property causes CMake to compile the source file using the compiler for the specified language. However, it only passes an explicit flag to tell the compiler to treat the source as the specified language for MSVC-like, XL, and Embarcadero compilers for the <code>CXX</code> language. CMake 3.20 and above prefer to also explicitly tell the compiler to use the specified language using a flag such as <code>-x c</code> on all compilers for which such flags are known. </p>
-<p> This policy provides compatibility for projects that have not been updated to expect this behavior. For example, some projects were setting the <code>LANGUAGE</code> property to <code>C</code> on assembly-language <code>.S</code> source files in order to compile them using the C compiler. Such projects should be updated to use <code>enable_language(ASM)</code>, for which CMake will often choose the C compiler as the assembler on relevant platforms anyway. </p>
-<p> The <code>OLD</code> behavior for this policy is to interpret the <code>LANGUAGE &lt;LANG&gt;</code> property using its undocumented meaning to &quot;use the <code>&lt;LANG&gt;</code> compiler&quot;. The <code>NEW</code> behavior for this policy is to interpret the <code>LANGUAGE &lt;LANG&gt;</code> property using its documented meaning to &quot;compile as a <code>&lt;LANG&gt;</code> source&quot;. </p>
-<p> This policy was introduced in CMake version 3.20. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. Unlike many policies, CMake version 3.22.1 does <i>not</i> warn when this policy is not set and simply uses <code>OLD</code> behavior. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0118</h3>
-<p>New in version 3.20. </p>
-<p> The <code>GENERATED</code> source file property is now visible in all directories. </p>
-<p> Whether or not a source file is generated is an all-or-nothing global property of the source. Consequently, the associated <code>GENERATED</code> property is now visible from any directory scope, not only from the scope for which it was set. </p>
-<p> Additionally, the <code>GENERATED</code> property may now be set only to boolean values, and may not be turned off once turned on. </p>
-<p> The <code>OLD</code> behavior of this policy is to only allow <code>GENERATED</code> to be visible from the directory scope for which it was set. The <code>NEW</code> behavior on the other hand allows it to be visible from any scope. </p>
-<p> This policy was introduced in CMake version 3.20. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. Unlike many policies, CMake version 3.22.1 does <i>not</i> warn when this policy is not set and simply uses <code>OLD</code> behavior with regard to visibility of the <code>GENERATED</code> property. However, CMake does warn about setting the <code>GENERATED</code> property to a non-boolean value.</p>
-<h3>Cmp0117</h3>
-<p>New in version 3.20. </p>
-<p> MSVC RTTI flag <code>/GR</code> is not added to <code>CMAKE_CXX_FLAGS</code> by default. </p>
-<p> When using MSVC-like compilers in CMake 3.19 and below, the RTTI flag <code>/GR</code> is added to <code>CMAKE_CXX_FLAGS</code> by default. This behavior is left from support for MSVC versions from Visual Studio 2003 and below that did not enable RTTI by default. It is no longer necessary. Furthermore, it is problematic for projects that want to change to <code>/GR-</code> programmatically. In particular, it requires string editing of the <code>CMAKE_CXX_FLAGS</code> variable with knowledge of the CMake builtin default so it can be replaced. </p>
-<p> CMake 3.20 and above prefer to leave out <code>/GR</code> from the value of <code>CMAKE_CXX_FLAGS</code> by default. </p>
-<p> This policy provides compatibility with projects that have not been updated to expect the lack of the <code>/GR</code> flag. The policy setting takes effect as of the first <code>project()</code> or <code>enable_language()</code> command that initializes <code>CMAKE_CXX_FLAGS</code>. </p>
-<p> <code>NOTE:</code> Once the policy has taken effect at the top of a project for a given language, that choice must be used throughout the tree for that language. In projects that have nested projects in subdirectories, be sure to convert everything together. </p>
-<p> The <code>OLD</code> behavior for this policy is to place the MSVC <code>/GR</code> flag in the default <code>CMAKE_CXX_FLAGS</code> cache entry. The <code>NEW</code> behavior for this policy is to <i>not</i> place the MSVC <code>/GR</code> flag in the default cache entry. </p>
-<p> This policy was introduced in CMake version 3.20. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. Unlike many policies, CMake version 3.22.1 does <i>not</i> warn when this policy is not set and simply uses <code>OLD</code> behavior. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0116</h3>
-<p>New in version 3.20. </p>
-<p> Ninja generators transform <code>DEPFILE</code> s from <code>add_custom_command()</code>. </p>
-<p> In CMake 3.19 and below, files given to the <code>DEPFILE</code> argument of <code>add_custom_command()</code> were passed directly to Ninja&#8217;s <code>depfile</code> variable without any path resolution. This meant that if <code>add_custom_command()</code> was called from a subdirectory (created by <code>add_subdirectory()</code>), the <code>DEPFILE</code> argument would have to be either an absolute path or a path relative to <code>CMAKE_BINARY_DIR</code>, rather than <code>CMAKE_CURRENT_BINARY_DIR</code>. In addition, no transformation was done on the file listed in <code>DEPFILE</code>, which meant that the paths within the <code>DEPFILE</code> had the same restrictions. </p>
-<p> Starting with CMake 3.20, the <code>DEPFILE</code> argument is relative to <code>CMAKE_CURRENT_BINARY_DIR</code> (unless it is absolute), and the paths in the <code>DEPFILE</code> are also relative to <code>CMAKE_CURRENT_BINARY_DIR</code>. CMake automatically transforms the paths in the <code>DEPFILE</code> (unless they are absolute) after the custom command is run. The file listed in <code>DEPFILE</code> is not modified in any way. Instead, CMake writes the transformation to its own internal file, and passes this internal file to Ninja&#8217;s <code>depfile</code> variable. This transformation happens regardless of whether or not <code>DEPFILE</code> is relative, and regardless of whether or not <code>add_custom_command()</code> is called from a subdirectory. </p>
-<p> The <code>OLD</code> behavior for this policy is to pass the <code>DEPFILE</code> to Ninja unaltered. The <code>NEW</code> behavior for this policy is to transform the <code>DEPFILE</code> after running the custom command. The status of <code>CMP0116</code> is recorded at the time of the custom command&#8217;s creation, and you can have custom commands in the same directory with different values for <code>CMP0116</code> by setting the policy before each custom command. </p>
-<p> This policy was introduced in CMake version 3.20. Unlike most policies, CMake version 3.22.1 does <i>not</i> warn by default when this policy is not set (unless <code>DEPFILE</code> is used in a subdirectory) and simply uses <code>OLD</code> behavior. See documentation of the <code>CMAKE_POLICY_WARNING_CMP0116</code> variable to control the warning.</p>
-<h3>Cmp0115</h3>
-<p>New in version 3.20. </p>
-<p> Source file extensions must be explicit. </p>
-<p> In CMake 3.19 and below, if a source file could not be found by the name specified, it would append a list of known extensions to the name to see if the file with the extension could be found. For example, this would allow the user to run: </p>
-<pre>add_executable(exe main)</pre>
-<p>and put <code>main.c</code> in the executable without specifying the extension. </p>
-<p> Starting in CMake 3.20, CMake prefers all source files to have their extensions explicitly listed: </p>
-<pre>add_executable(exe main.c)</pre>
-<p>The <code>OLD</code> behavior for this policy is to implicitly append known extensions to source files if they can&#8217;t be found. The <code>NEW</code> behavior of this policy is to not append known extensions and require them to be explicit. </p>
-<p> This policy was introduced in CMake version 3.20. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h2>Policies Introduced By Cmake 3.19</h2>
-<h3>Cmp0114</h3>
-<p>New in version 3.19. </p>
-<p> <code>ExternalProject</code> step targets fully adopt their steps. </p>
-<p> The <code>ExternalProject_Add()</code> <code>STEP_TARGETS</code> option, and the <code>ExternalProject_Add_StepTargets()</code> function, can be used to create build targets for individual steps of an external project. </p>
-<p> In CMake 3.18 and below, step targets have some limitations:</p>
-<dl>
-<dt>&bull;</dt>
-<dd>Step targets always depend on targets named by the <code>ExternalProject_Add()</code> <code>DEPENDS</code> option even though not all steps need them. In order to allow step targets to be created without those dependencies, the <code>ExternalProject_Add()</code> <code>INDEPENDENT_STEP_TARGETS</code> option or the <code>ExternalProject_Add_StepTargets()</code> <code>NO_DEPENDS</code> option may be used. However, adding such &quot;independent&quot; step targets makes sense only for specific steps such as <code>download</code>, <code>update</code>, and <code>patch</code> because they do not need any of the external project&#8217;s build dependencies. Furthermore, it does not make sense to create independent step targets for steps that depend on non-independent steps. Such rules are not enforced, and projects that do not follow them can generate build systems with confusing and generator-specific behavior.</dd>
-<dt>&bull;</dt>
-<dd>Step targets hold copies of the custom commands implementing their steps that are separate from the copies in the primary target created by <code>ExternalProject_Add()</code>, and the primary target does not depend on the step targets. In parallel builds that drive the primary target and step targets concurrently, multiple copies of the steps&#8217; commands may run concurrently and race each other. </dd>
-<p> Also, prior to policy <code>CMP0113</code>, the step targets generated by Makefile Generators also contain all the custom commands on which their step depends. This can lead to repeated execution of those steps even in serial builds. </p>
-<p> In CMake 3.19 and above, the <code>ExternalProject</code> module prefers a revised design to address these problems:</p>
-<dt>&bull;</dt>
-<dd>Each step is classified as &quot;independent&quot; if it does not depend on other targets named by the <code>ExternalProject_Add()</code> <code>DEPENDS</code>. The predefined steps are automatically classified by default:</dd>
-<dt>&bull;</dt>
-<dd>The <code>download</code>, <code>update</code>, and <code>patch</code> steps are independent.</dd>
-<dt>&bull;</dt>
-<dd>The <code>configure</code>, <code>build</code>, <code>test</code>, and <code>install</code> steps are not. </dd>
-<p> For custom steps, the <code>ExternalProject_Add_Step()</code> command provides an <code>INDEPENDENT</code> option to mark them as independent. It is an error to mark a step as independent if it depends on other steps that are not. Note that this use of the term &quot;independent&quot; refers only to independence from external targets and is orthogonal to a step&#8217;s dependencies on other steps.</p>
-<dt>&bull;</dt>
-<dd>Step targets created by the <code>ExternalProject_Add()</code> <code>STEP_TARGETS</code> option or the <code>ExternalProject_Add_Step()</code> function are now independent if and only if their steps are marked as independent. The <code>ExternalProject_Add()</code> <code>INDEPENDENT_STEP_TARGETS</code> option and <code>ExternalProject_Add_StepTargets()</code> <code>NO_DEPENDS</code> option are no longer allowed.</dd>
-<dt>&bull;</dt>
-<dd>Step targets, when created, are fully responsible for holding the custom commands implementing their steps. The primary target created by <code>ExternalProject_Add()</code> depends on the step targets, and the step targets depend on each other. The target-level dependencies match the file-level dependencies used by the custom commands for each step. </dd>
-<p> When the <code>ExternalProject_Add()</code> <code>UPDATE_DISCONNECTED</code> or <code>TEST_EXCLUDE_FROM_MAIN</code> option is used, or the <code>ExternalProject_Add_Step()</code> <code>EXCLUDE_FROM_MAIN</code> option is used for a custom step, some step targets may be created automatically. These are needed to hold the steps commonly depended upon by the primary target and the disconnected step targets. </p>
-<p> Policy <code>CMP0114</code> provides compatibility for projects that have not been updated to expect the new behavior. The <code>OLD</code> behavior for this policy is to use the above-documented behavior from 3.18 and below. The <code>NEW</code> behavior for this policy is to use the above-documented behavior preferred by 3.19 and above. </p>
-<p> This policy was introduced in CMake version 3.19. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly.</dl>
-<h3>Cmp0113</h3>
-<p>New in version 3.19. </p>
-<p> Makefile Generators do not repeat custom commands from target dependencies. </p>
-<p> Consider a chain of custom commands split across two dependent targets: </p>
+  cmake_policy(SET CMP0990 NEW)
+endif()
+</pre>
+<p><b>Note:</b></p> <p>A policy should almost never be set to <b>OLD</b>, except to silence warnings in an otherwise frozen or stable codebase, or temporarily as part of a larger migration path.</p><ul> <li>If a policy is set to <b>OLD</b> by a project, CMake versions released at least 2 years after the version that introduced a policy may issue a warning that the policy's <b>OLD</b> behavior will be removed from a future version of CMake.</li> <li>If a policy is not set to <b>NEW</b> by a project, CMake versions released at least 6 years after the version that introduced a policy, and whose major version number is higher, may issue an error that the policy's <b>OLD</b> behavior has been removed.</li>
+</ul><h2>SUPPORTED POLICIES</h2>
+<p>The following policies are supported.</p> <h3>Policies Introduced by CMake 4.3</h3> <h3>CMP0210</h3>
+<p>Added in version 4.3.</p>
+
+<p><b>CMAKE_&lt;LANG&gt;_LINK_FLAGS</b> &lt;#variable:CMAKE_&lt;LANG&gt;_LINK_FLAGS&gt; adds link flags to all target types.</p>
+<p>In CMake 4.2 and below, <b>CMAKE_&lt;LANG&gt;_LINK_FLAGS</b> &lt;#variable:CMAKE_&lt;LANG&gt;_LINK_FLAGS&gt; held flags relevant to target creation and applied when linking executables only. It was undocumented and originally intended for internal use only, but still available for projects and users to set in order to control linking behavior.</p>
+<p>CMake 4.3 and above repurpose this variable to add per-language link flags for all target types that link (executables, shared libraries, and module libraries).</p>
+<p>This policy provides compatibility with projects that relied on this variable and have not been updated to be aware of the change.</p>
+<p>The <b>OLD</b> behavior for this policy is to apply <b>CMAKE_&lt;LANG&gt;_LINK_FLAGS</b> &lt;#variable:CMAKE_&lt;LANG&gt;_LINK_FLAGS&gt; to invocations of the compiler which drive linking for executables only. The <b>NEW</b> behavior is to apply the flags to all target types.</p>
+<p>This policy was introduced in CMake version 4.3. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake warns when <b>CMAKE_&lt;LANG&gt;_LINK_FLAGS</b> &lt;#variable:CMAKE_&lt;LANG&gt;_LINK_FLAGS&gt; is set, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0209</h3>
+<p>Added in version 4.3.</p>
+
+<p>Verify interface header sets checks executables without exports.</p>
+<p>When <b>VERIFY_INTERFACE_HEADER_SETS</b> &lt;#prop_tgt:VERIFY_INTERFACE_HEADER_SETS&gt; is set to true on an executable target, CMake 4.2 and below would only perform those checks if the target's <b>ENABLE_EXPORTS</b> &lt;#prop_tgt:ENABLE_EXPORTS&gt; property was true. The reasoning behind this exclusion was that no other target could consume the headers of an executable target if that executable target didn't export symbols. Since then, other use cases have emerged for verifying header file sets where exporting symbols is no longer a requirement. Therefore, CMake 4.3 and above prefer to verify interface file sets of executable targets regardless of whether they export symbols or not.</p>
+<p>The <b>OLD</b> behavior of this policy only verifies interface file sets of an executable target if its <b>ENABLE_EXPORTS</b> &lt;#prop_tgt:ENABLE_EXPORTS&gt; property is set to true. The <b>NEW</b> behavior always verifies interface file sets of an executable target when <b>VERIFY_INTERFACE_HEADER_SETS</b> &lt;#prop_tgt:VERIFY_INTERFACE_HEADER_SETS&gt; is set to true.</p>
+<p>This policy was introduced in CMake version 4.3. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake warns, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0208</h3>
+<p>Added in version 4.3.</p>
+
+<p><b>export(EXPORT)</b> &lt;#command:export&gt; does not allow empty arguments.</p>
+<p>In CMake 4.2 and below, the <b>export(EXPORT)</b> &lt;#command:export&gt; command silently accepted <b>NAMESPACE</b>, <b>FILE</b> or <b>CXX_MODULES_DIRECTORY</b> arguments with empty or missing values.</p>
+<p>CMake 4.3 and above issue a diagnostic if any of these keywords are present without an associated value, or of the value given to <b>FILE</b> or <b>CXX_MODULES_DIRECTORY</b> is empty. (<b>NAMESPACE</b> is allowed to have an empty value, but an empty value must be quoted.) A diagnostic is also issued immediately if the value of <b>EXPORT</b> is missing or empty. (Previously, this would result in an error at generate-time because no export set whose name is empty can exist.)</p>
+<p>This policy provides compatibility with projects which may have relied on the previous lack of enforcement. The <b>OLD</b> behavior for this policy permits these keywords to be present without an accompanying value, or to be given an empty value. The <b>NEW</b> behavior requires that a value be given, and that the value (except for <b>NAMESPACE</b>) is non-empty.</p>
+<p>This policy was introduced in CMake version 4.3. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake warns, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0207</h3>
+<p>Added in version 4.3.</p>
+
+<p><b>file(GET_RUNTIME_DEPENDENCIES)</b> &lt;#get-runtime-dependencies&gt; normalizes paths before matching.</p>
+<p>The <b>file(GET_RUNTIME_DEPENDENCIES)</b> &lt;#get-runtime-dependencies&gt; and <b>install(RUNTIME_DEPENDENCY_SET)</b> &lt;#runtime-dependency-set&gt; commands support filtering resolved dependencies using regular expressions matching their paths. In CMake 4.2 and below, callers were responsible for matching both forward and backward slashes as path separators on Windows, e.g., via <b>[\/]</b>. CMake 4.3 and above prefer to normalize paths to use forward slashes before matching. This policy provides compaitiblity for projects that may have been relying on matching backslashes only.</p>
+<p>The <b>OLD</b> behavior for this policy matches filters against paths that may contain any combination of forward and backward slashes on Windows. The <b>NEW</b> behavior for this policy to convert all paths to forward slashes before matching filters.</p>
+<p>This policy was introduced in CMake version 4.3. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake warns, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0206</h3>
+<p>Added in version 4.3.</p>
+
+<p>The <b>CPack Archive Generator</b> &lt;#cpack_gen:CPack Archive Generator&gt; defaults to UID 0 and GID 0.</p>
+<p>In CMake 4.2 and below, the <b>CPack Archive Generator</b> &lt;#cpack_gen:CPack Archive Generator&gt; always used the current user's UID/GID in archive entries. CMake 4.3 added the <b>CPACK_ARCHIVE_UID</b> &lt;#variable:CPACK_ARCHIVE_UID&gt; and <b>CPACK_ARCHIVE_GID</b> &lt;#variable:CPACK_ARCHIVE_GID&gt; variables to control them. If either is set, the default for the other is <b>0</b>. If neither is set, CMake 4.3 and above prefer to default both UID and GID to <b>0</b> so that unpacking by <b>root</b> produces paths owned by <b>root</b>. This policy provides compatibility with projects that have not been updated to expect the new behavior.</p>
+<p>The <b>OLD</b> behavior for this policy is to produce archive entries with the current user's UID/GID by default. The <b>NEW</b> behavior for this policy is to produce archive entries with the UID/GID set to 0/0 by default.</p>
+<p>This policy was introduced in CMake version 4.3. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn, and uses <b>OLD</b> behavior.</p>
+<p>See documentation of the <b>CMAKE_POLICY_WARNING_CMP0206</b> &lt;#variable:CMAKE_POLICY_WARNING_CMP&lt;NNNN&gt;&gt; variable to control the warning.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0205</h3>
+<p>Added in version 4.3.</p>
+
+<p><b>file(CREATE_LINK)</b> &lt;#create-link&gt; with <b>COPY_ON_ERROR</b> copies directory content.</p>
+<p>The <b>file(CREATE_LINK)</b> &lt;#create-link&gt; command's <b>COPY_ON_ERROR</b> option copies the source file to the destination as a fallback if linking it fails. If the source is a directory, CMake 4.2 and below create the destination directory but do not copy its contents. CMake 4.3 and above prefer to copy the directory contents too. This policy provides compatibility with projects that have not been updated to expect the contents to be copied.</p>
+<p>The <b>OLD</b> behavior for this policy is to create the destination directory without copying contents. The <b>NEW</b> behavior for this policy to create the destination directory and copy contents from the source directory.</p>
+<p>This policy was introduced in CMake version 4.3. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake warns, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>Policies Introduced by CMake 4.2</h3> <h3>CMP0204</h3>
+<p>Added in version 4.2.</p>
+
+<p>A character set is always defined when targeting the MSVC ABI.</p>
+<p>In CMake 4.1 and below, Visual Studio Generators &lt;#visual-studio-generators&gt; compile sources in with <b>_MBCS</b>, <b>_UNICODE</b> or <b>_SBCS</b> defined due to behavior of Visual Studio itself. The preprocessor definition is not modeled by CMake and is therefore not added by other generators, such as <b>Ninja</b> &lt;#generator:Ninja&gt;.</p>
+<p>CMake 4.2 and above, when targeting the MSVC ABI, prefer to compile sources with <b>_MBCS</b> defined by all generators unless another charset preprocessor definition is found (<b>_UNICODE</b> or <b>_SBCS</b>). This policy provides compatibility with projects that have not been updated to be aware of the definition. Its setting is recorded by each target as it is created, and affects compilation of sources in that target.</p>
+<p>The <b>OLD</b> behavior for this policy does not model the <b>_MBCS</b> preprocessor definition in CMake itself. The <b>NEW</b> behavior for this policy adds the <b>_MBCS</b> preprocessor definition to sources as a default encoding when targeting the MSVC ABI.</p>
+<p>This policy was introduced in CMake version 4.2. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0203</h3>
+<p>Added in version 4.2.</p>
+
+<p><b>_WINDLL</b> is defined for shared libraries targeting the MSVC ABI.</p>
+<p>In CMake 4.1 and below, Visual Studio Generators &lt;#visual-studio-generators&gt; compile sources in shared libraries with <b>_WINDLL</b> defined due to behavior of Visual Studio itself. The preprocessor definition is not modeled by CMake and is therefore not added by other generators, such as <b>Ninja</b> &lt;#generator:Ninja&gt;.</p>
+<p>CMake 4.2 and above, when targeting the MSVC ABI, prefer to compile sources in shared libraries with <b>_WINDLL</b> defined by all generators. This policy provides compatibility with projects that have not been updated to be aware of the definition. Its setting is recorded by each target as it is created, and affects compilation of sources in that target.</p>
+<p>The <b>OLD</b> behavior for this policy does not model the <b>_WINDLL</b> preprocessor definition in CMake itself. The <b>NEW</b> behavior for this policy adds the <b>_WINDLL</b> preprocessor definition to sources in shared libraries when targeting the MSVC ABI.</p>
+<p>This policy was introduced in CMake version 4.2. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0202</h3>
+<p>Added in version 4.2.</p>
+
+<p>PDB file names always include their target's per-config POSTFIX.</p>
+<p>Program database files (<b>.pdb</b>) are always named with their target's <b>DEBUG_POSTFIX</b> &lt;#prop_tgt:DEBUG_POSTFIX&gt; or <b>&lt;CONFIG&gt;_POSTFIX</b> &lt;#prop_tgt:&lt;CONFIG&gt;_POSTFIX&gt; target property value.</p>
+<p>If the <b>PDB_NAME</b> &lt;#prop_tgt:PDB_NAME&gt; target property is defined, CMake 4.1 and below exclude the target's per-config postfix from the program data base file name. Otherwise, the per-config postfix is included. This is inconsistent. CMake 4.2 and above prefer to always name the program database file with the per-config postfix regardless how the name is computed, i.e., using <b>OUTPUT_NAME</b> &lt;#prop_tgt:OUTPUT_NAME&gt;, or <b>PDB_NAME</b> &lt;#prop_tgt:PDB_NAME&gt;, or neither. This policy provides compatibility with projects that have not been updated to account for the new behavior.</p>
+<p>The <b>OLD</b> behavior for this policy does not use the per-config postfix in <b>.pdb</b> file names if the <b>PDB_NAME</b> &lt;#prop_tgt:PDB_NAME&gt; target property is defined. The <b>NEW</b> behavior always uses the per-config postfix in <b>.pdb</b> file names.</p>
+<p>This policy was introduced in CMake version 4.2. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0201</h3>
+<p>Added in version 4.2.</p>
+
+<p><b>Python::NumPy</b> does not depend on <b>Python::Development.Module</b>.</p>
+<p><b>FindPython3</b> &lt;#module:FindPython3&gt;, <b>FindPython2</b> &lt;#module:FindPython2&gt;, and <b>FindPython</b> &lt;#module:FindPython&gt; provide <b>Python{3,2,}::NumPy</b> and <b>Python{3,2,}::Development.Module</b> targets when the corresponding components are requested.</p>
+<p>In CMake 4.1 and below, requesting the <b>NumPy</b> component implies the <b>Development.Module</b> component, and the provided <b>Python{3,2,}::NumPy</b> targets depend on the provided <b>Python{3,2,}::Development.Module</b> targets. This dependency is not necessary. In CMake 4.2 and above, requesting the <b>NumPy</b> component does not imply the <b>Development.Module</b> component, and the provided <b>Python{3,2,}::NumPy</b> targets do not depend on the provided <b>Python{3,2,}::Development.Module</b> targets. This policy provides compatibility with projects that expect the legacy behavior.</p>
+<p>The <b>OLD</b> behavior for this policy makes <b>NumPy</b> depend on <b>Development.Module</b>. The <b>NEW</b> behavior for this policy does not.</p>
+<p>This policy was introduced in CMake version 4.2. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0200</h3>
+<p>Added in version 4.2.</p>
+
+<p>Location and configuration selection for imported targets is more consistent.</p>
+<p>The way CMake historically selected the configuration to use for imported targets prioritized selection based on location properties for a candidate configuration and only considered <b>IMPORTED_CONFIGURATIONS</b> &lt;#prop_tgt:IMPORTED_CONFIGURATIONS&gt; as a fallback. This could result in incorrect configuration selection especially for <b>INTERFACE</b> libraries.</p>
+<p>CMake 4.2 and above consider <b>IMPORTED_CONFIGURATIONS</b> &lt;#prop_tgt:IMPORTED_CONFIGURATIONS&gt; to be a definitive list of available configurations, regardless of whether a configuration specific location is provided for the library. Additionally, CMake will respect non-configuration-specific locations when a configuration specific location is not specified.</p>
+<p>This policy provides compatibility with projects that rely on the historical behavior. The policy setting applies to targets and is recorded at the point an imported target is created. Accordingly, imported packages may override the policy set by the consumer for targets they create. In particular, targets imported from Common Package Specification packages always use the <b>NEW</b> behavior.</p>
+<p>The <b>OLD</b> behavior for this policy is to retain the historic behavior. The <b>NEW</b> behavior prioritizes selection based on the advertised list of available configurations. Both behaviors are described in detail below.</p>
+<p>This policy was introduced in CMake version 4.2. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake warns, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>Mapped configuration selection</h3>
+<p>If <b>MAP_IMPORTED_CONFIG_&lt;CONFIG&gt;</b> &lt;#prop_tgt:MAP_IMPORTED_CONFIG_&lt;CONFIG&gt;&gt; (where <b>&lt;CONFIG&gt;</b> is the configuration of the consuming target) is set on an imported target, CMake would historically select from that list the first configuration which provides a configuration-specific location. If no such configuration exists, CMake would selects the consuming target's configuration, if the imported target is an <b>INTERFACE</b> library. Otherwise, CMake considers the target as not having a suitable configuration.</p>
+<p>For <b>INTERFACE</b> libraries which do not provide a location, this results in CMake always selecting the consuming target's configuration and effectively ignoring <b>MAP_IMPORTED_CONFIG_&lt;CONFIG&gt;</b> &lt;#prop_tgt:MAP_IMPORTED_CONFIG_&lt;CONFIG&gt;&gt;. This behavior is not consistent with configuration selection for imported targets which provide a location.</p>
+<p>Under the <b>NEW</b> behavior, CMake selects the first configuration from the mapping which appears in <b>IMPORTED_CONFIGURATIONS</b> &lt;#prop_tgt:IMPORTED_CONFIGURATIONS&gt;. If <b>IMPORTED_CONFIGURATIONS</b> &lt;#prop_tgt:IMPORTED_CONFIGURATIONS&gt; is not set, CMake selects the first configuration from the mapping which is &quot;usable&quot;. For non-<b>INTERFACE</b> libraries, &quot;usable&quot; means that a location (either configuration-specific or configuration-agnostic) is available. <b>INTERFACE</b> libraries are always considered &quot;usable&quot;.</p>
+<p>If no match is found, CMake considers the target as not having a suitable configuration.</p> <h3>Non-mapped configuration selection</h3>
+<p>If <b>MAP_IMPORTED_CONFIG_&lt;CONFIG&gt;</b> &lt;#prop_tgt:MAP_IMPORTED_CONFIG_&lt;CONFIG&gt;&gt; is <i>not</i> set, CMake would historically select the first configuration which provides a location out of the following:</p> <ul> <li>The consuming target's configuration, or</li> <li>The empty configuration, or</li> <li>The list of configurations in <b>IMPORTED_CONFIGURATIONS</b> &lt;#prop_tgt:IMPORTED_CONFIGURATIONS&gt;.</li>
+</ul><p>As an implementation artifact, this results in CMake selecting the <i>last</i> configuration in <b>IMPORTED_CONFIGURATIONS</b> &lt;#prop_tgt:IMPORTED_CONFIGURATIONS&gt; for <b>INTERFACE</b> libraries which do not provide a location. Again, this behavior is not consistent with configuration selection for imported targets which provide a location.</p>
+<p>Under the <b>NEW</b> behavior, if <b>IMPORTED_CONFIGURATIONS</b> &lt;#prop_tgt:IMPORTED_CONFIGURATIONS&gt; is set, CMake will select the consuming target's configuration if present therein, otherwise CMake will select the first imported configuration. If <b>IMPORTED_CONFIGURATIONS</b> &lt;#prop_tgt:IMPORTED_CONFIGURATIONS&gt; is <i>not</i> set, CMake will select the consuming target's configuration if it is &quot;usable&quot; (as defined in the previous section); otherwise, CMake considers the target as not having a suitable configuration.</p> <h3>Examples</h3>
+<p>Consider the following imported library:</p> 
+<pre>add_library(test INTERFACE IMPORTED)
+set_target_properties(test PROPERTIES
+  IMPORTED_CONFIGURATIONS &quot;RELEASE;DEBUG&quot;
+  INTERFACE_COMPILE_DEFINITIONS &quot;$&lt;$&lt;CONFIG:debug&gt;:DEBUG&gt;&quot;
+)
+</pre>
+<p>Under the <b>OLD</b> policy, CMake will select the <b>DEBUG</b> configuration of <b>test</b> (and thus define the symbol <b>DEBUG</b>) for any target linking to <b>test</b>, because CMake does not consider any configuration &quot;valid&quot;, and, as an implementation artifact, the last configuration considered is accepted.</p>
+<p>Under the <b>NEW</b> policy, the <b>RELEASE</b> configuration will be selected if the consuming project is built in any configuration other than <b>Debug</b> (keeping in mind that configuration matching is case-insensitive). This is because <b>DEBUG</b> will be preferred if the consumer's configuration is also <b>DEBUG</b>, but <b>RELEASE</b> will be preferred otherwise because it appears first in <b>IMPORTED_CONFIGURATIONS</b> &lt;#prop_tgt:IMPORTED_CONFIGURATIONS&gt;, and its appearance therein makes it a &quot;valid&quot; configuration for an <b>INTERFACE</b> library.</p> <h3>CMP0199</h3>
+<p>Added in version 4.2.</p>
+
+<p><b>$&lt;CONFIG:cfgs&gt;</b> &lt;#genex:CONFIG&gt; does not match mapped configurations that are not selected.</p>
+<p>Historically, when a <b>$&lt;CONFIG:cfgs&gt;</b> &lt;#genex:CONFIG&gt; generator expression appeared in the properties of an imported target, it would match (that is, evaluate to <b>1</b>) if any of the <b>cfgs</b> matched <i>any</i> of the following:</p> <dl> 
+<dt>1.</dt> 
+<dd>The selected configuration of the imported target being consumed.</dd> 
+<dt>2.</dt> 
+<dd>The configuration of the consuming target.</dd> 
+<dt>3.</dt> 
+<dd><i>Any</i> of the configurations in the <b>MAP_IMPORTED_CONFIG_&lt;CONFIG&gt;</b> &lt;#prop_tgt:MAP_IMPORTED_CONFIG_&lt;CONFIG&gt;&gt; of the imported target being consumed (where <b>&lt;CONFIG&gt;</b> is the configuration of the consuming target), <i>whether or not such configurations are valid for the imported target</i>.</dd>
+</dl><p>This can result in expressions which are intended to be mutually exclusive being concurrently evaluated. This can be especially problematic if the value of a compile definition is intended to be determined by the configuration, as this lack of exclusivity could result in redefinition.</p>
+<p>CMake 4.2 and above prefer to consider <i>only</i> the configuration of the consuming target and (when applicable) the selected configuration of the imported target; that is, (2) and (1) in the above list. Unfortunately, because users rely on both of these, this policy is not able to fully prevent multiple unique <b>$&lt;CONFIG:cfg&gt;</b> expressions from matching concurrently.</p>
+<p>This policy provides compatibility with projects that rely on the historical behavior. The <b>OLD</b> behavior for this policy is to retain the historic behavior as described above. The <b>NEW</b> behavior is to consider only the configurations of the consuming and consumed targets.</p>
+<p><b>Note:</b></p> <p>This policy only applies to generator expressions being evaluated as part of the usage requirements of imported targets which are not imported from Common Package Specification packages.</p><p>For non-imported targets, both the historic and ongoing behavior is to consider only the configuration of the consuming target. (The selected configuration of a non-imported target is always the active build configuration, which is necessarily the same as the consuming target's configuration.)</p>
+<p>For targets imported from Common Package Specification packages, <b>only</b> the configuration of the consumed imported target is considered, regardless of the policy setting.</p>
+<p>This policy was introduced in CMake version 4.2. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake warns, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>Examples</h3>
+<p>Consider the following imported libraries:</p> 
+<pre>add_library(test1 INTERFACE IMPORTED)
+set_target_properties(test1 PROPERTIES
+  IMPORTED_CONFIGURATIONS &quot;DEBUG&quot;
+  INTERFACE_COMPILE_DEFINITIONS
+    &quot;$&lt;$&lt;CONFIG:debug&gt;:DEBUG&gt;;$&lt;$&lt;CONFIG:release&gt;:RELEASE&gt;&quot;
+)
+add_library(test2 INTERFACE IMPORTED)
+set_target_properties(test2 PROPERTIES
+  IMPORTED_CONFIGURATIONS &quot;TEST&quot;
+  INTERFACE_COMPILE_DEFINITIONS
+    &quot;$&lt;$&lt;CONFIG:debug&gt;:DEBUG&gt;;$&lt;$&lt;CONFIG:example&gt;:EXAMPLE&gt;;$&lt;$&lt;CONFIG:test&gt;:TEST&gt;&quot;
+  MAP_IMPORTED_CONFIG_RELEASE &quot;DEBUG;EXAMPLE;TEST&quot;
+)
+</pre>
+<p>Assume that the consuming project is built in the <b>Release</b> configuration. A consumer of <b>test1</b> will see both <b>DEBUG</b> and <b>RELEASE</b> defined, regardless of the policy setting; <b>$&lt;CONFIG:debug&gt;</b> evaluates to <b>1</b> because the selected configuration of <b>test1</b> is <b>DEBUG</b>, and <b>$&lt;CONFIG:release&gt;</b> evaluates to <b>1</b> because the consumer's configuration is <b>Release</b> (keeping in mind that configuration matching is case-insensitive).</p>
+<p>Under the <b>OLD</b> policy, a consumer of <b>test2</b> would see all of <b>DEBUG</b>, <b>EXAMPLE</b> and <b>TEST</b> defined; <b>$&lt;CONFIG:debug&gt;</b>, <b>$&lt;CONFIG:example&gt;</b> and <b>$&lt;CONFIG:test&gt;</b> all evaluate to <b>1</b> because all of these configurations appear in <b>MAP_IMPORTED_CONFIG_RELEASE</b>.</p>
+<p>Under the <b>NEW</b> policy, a consumer of <b>test2</b> will see only <b>TEST</b> defined.</p> <h3>CMP0198</h3>
+<p>Added in version 4.2.</p>
+
+<p><b>CMAKE_PARENT_LIST_FILE</b> &lt;#variable:CMAKE_PARENT_LIST_FILE&gt; is not defined in <b>CMakeLists.txt</b>.</p>
+<p>CMake 4.1 and below defined <b>CMAKE_PARENT_LIST_FILE</b> when processing a <b>CMakeLists.txt</b> even though there is no parent file. CMake 4.2 and above prefer to not define <b>CMAKE_PARENT_LIST_FILE</b>. This policy provides compatibility for projects that accidentally relied on the old behavior.</p>
+<p>The <b>OLD</b> behavior for this policy is to set <b>CMAKE_PARENT_LIST_FILE</b> &lt;#variable:CMAKE_PARENT_LIST_FILE&gt; to <b>CMAKE_CURRENT_LIST_FILE</b> &lt;#variable:CMAKE_CURRENT_LIST_FILE&gt; when processing a <b>CMakeLists.txt</b>. The <b>NEW</b> behavior for this policy is to not set <b>CMAKE_PARENT_LIST_FILE</b> &lt;#variable:CMAKE_PARENT_LIST_FILE&gt;.</p>
+<p>This policy was introduced in CMake version 4.2. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>Policies Introduced by CMake 4.1</h3> <h3>CMP0197</h3>
+<p>Added in version 4.1.</p>
+
+<p>MSVC link <b>-machine:</b> flag is not in <b>CMAKE_*_LINKER_FLAGS</b>.</p>
+<p>When using MSVC-like compilers in CMake 4.0 and below, the linker's <b>-machine:</b> flag is added via language-agnostic linker flag variables:</p> <ul> <li><b>CMAKE_EXE_LINKER_FLAGS</b> &lt;#variable:CMAKE_EXE_LINKER_FLAGS&gt;</li> <li><b>CMAKE_SHARED_LINKER_FLAGS</b> &lt;#variable:CMAKE_SHARED_LINKER_FLAGS&gt;</li> <li><b>CMAKE_MODULE_LINKER_FLAGS</b> &lt;#variable:CMAKE_MODULE_LINKER_FLAGS&gt;</li> <li><b>CMAKE_STATIC_LINKER_FLAGS</b> &lt;#variable:CMAKE_STATIC_LINKER_FLAGS&gt;</li>
+</ul><p>This is problematic when multiple languages' toolchains disagree about if/how to pass the flag through a compiler driver to the linker. Furthermore, carrying the flag in public-facing variables allows projects or users to change it even though it is required.</p>
+<p>CMake 4.1 and above prefer to leave the <b>-machine:</b> flag out of <b>CMAKE_*_LINKER_FLAGS</b> variables, and instead generate the link flag automatically where needed.</p>
+<p>This policy provides compatibility with projects that have not been updated to expect the lack of the <b>-machine:</b> flags. The policy setting takes effect as of the first <b>project()</b> &lt;#command:project&gt; or <b>enable_language()</b> &lt;#command:enable_language&gt; command that initializes the above-listed <b>CMAKE_*_LINKER_FLAGS</b> variables.</p>
+<p><b>Note:</b></p> <p>Once the policy has taken effect at the top of a project for a given language, that choice must be used throughout the tree for that language. In projects that have nested projects in subdirectories, be sure to convert everything together.</p><p>The <b>OLD</b> behavior for this policy is to place the MSVC <b>-machine:</b> flag in <b>CMAKE_*_LINKER_FLAGS</b>. The <b>NEW</b> behavior for this policy is to <i>not</i> place the MSVC <b>-machine:</b> flag in <b>CMAKE_*_LINKER_FLAGS</b>.</p>
+<p>This policy was introduced in CMake version 4.1. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0196</h3>
+<p>Added in version 4.1.</p>
+
+<p>The <b>CMakeDetermineVSServicePack</b> &lt;#module:CMakeDetermineVSServicePack&gt; module is removed.</p>
+<p>The <b>CMakeDetermineVSServicePack</b> module has long been superseded by the <b>CMAKE_&lt;LANG&gt;_COMPILER_VERSION</b> &lt;#variable:CMAKE_&lt;LANG&gt;_COMPILER_VERSION&gt; variable, and the module has been documented as deprecated since CMake 3.0. CMake 4.1 and above prefer to not provide the module. This policy provides compatibility for projects that have not been ported away from it.</p>
+<p>The <b>OLD</b> behavior of this policy is for <b>include(CMakeDetermineVSServicePack)</b> to load the deprecated module. The <b>NEW</b> behavior halts with a fatal error if anything tries to include the module.</p>
+<p>This policy was introduced in CMake version 4.1. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake warns, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0195</h3>
+<p>Added in version 4.1.</p>
+
+<p>Swift modules in build trees use the Swift module directory structure.</p>
+<p>The Swift compiler emits several supplementary files that make up the interface to a Swift library. It accepts finding these files separately or in a single swiftmodule directory. The single file keeps things better organized and makes it easier to install the resulting products.</p>
+<p>CMake versions 4.1 and above prefer to generate the modules in the directory structure when working with a new enough Swift compiler. This policy provides compatibility for projects that have not been updated to expect the new behavior.</p>
+<p>The <b>OLD</b> behavior for this policy is to emit the interface files directly into the current binary directory. The <b>NEW</b> behavior for this policy is to gather the binary swiftmodule and other supplemental compiler outputs in a single Swift module directory.</p>
+<p>This policy was introduced in CMake version 4.1. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0194</h3>
+<p>Added in version 4.1.</p>
+
+<p>MSVC is not an assembler for language ASM.</p>
+<p>When enabling the <b>ASM</b> language, CMake considers C compiler drivers as assembler candidates. CMake 4.0 and below accidentally selected MSVC's <b>cl</b> compiler as the <b>CMAKE_ASM_COMPILER</b>, allowing the <b>ASM</b> language to be enabled on Windows even though <b>cl</b> does not support assembler sources. CMake 4.1 and above prefer to reject <b>cl</b> as an assembler candidate, but some existing projects unconditionally enable <b>ASM</b> on Windows even though they add no assembler sources. This policy provides compatibility for such projects to allow them to configure as before.</p>
+<p>The <b>OLD</b> behavior for this policy is to successfully enable <b>ASM</b> even if <b>cl</b> is the only available candidate. The <b>NEW</b> behavior for this policy is to not consider <b>cl</b> as a candidate assembler for the <b>ASM</b> language.</p>
+<p>This policy was introduced in CMake version 4.1. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake warns, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0193</h3>
+<p>Added in version 4.1.</p>
+
+<p><b>GNUInstallDirs</b> &lt;#module:GNUInstallDirs&gt; caches <b>CMAKE_INSTALL_*</b> with leading <b>usr/</b> for install prefix <b>/</b>.</p>
+<p>When <b>CMAKE_INSTALL_PREFIX</b> &lt;#variable:CMAKE_INSTALL_PREFIX&gt; is <b>/</b>, the <b>CMAKE_INSTALL_&lt;dir&gt;</b> variables, for <b>&lt;dir&gt;</b> equal to <b>BINDIR</b>, <b>SBINDIR</b>, <b>LIBEXECDIR</b>, <b>SHAREDSTATEDIR</b>, <b>INCLUDEDIR</b>, <b>OLDINCLUDEDIR</b>, <b>DATAROOTDIR</b>, and <b>LIBDIR</b>, are prepended with a leading <b>usr/</b> as documented among the special cases &lt;#gnuinstalldirs-special-cases&gt;. In CMake 4.0 and below, these <b>CMAKE_INSTALL_&lt;dir&gt;</b> variables were cached without their leading <b>usr/</b>, and it was prepended in normal variables that shadow their cache entries. CMake 4.1 and above prefer to cache <b>CMAKE_INSTALL_&lt;dir&gt;</b> with their leading <b>usr/</b>. Consequently, the <b>GNUInstallDirs_get_absolute_install_dir()</b> &lt;#command:gnuinstalldirs_get_absolute_install_dir&gt; command no longer alters the relative input variable argument <b>&lt;input-var&gt;</b>. This policy provides compatibility for projects that have not been updated to expect the new behavior.</p>
+<p>The <b>OLD</b> behavior for this policy is to cache <b>CMAKE_INSTALL_&lt;dir&gt;</b> variables without the leading <b>usr/</b>. The <b>NEW</b> behavior for this policy is to cache <b>CMAKE_INSTALL_&lt;dir&gt;</b> variables with the leading <b>usr/</b>.</p>
+<p>This policy was introduced in CMake version 4.1. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0192</h3>
+<p>Added in version 4.1.</p>
+
+<p><b>GNUInstallDirs</b> &lt;#module:GNUInstallDirs&gt; uses absolute <b>SYSCONFDIR</b>, <b>LOCALSTATEDIR</b>, and <b>RUNSTATEDIR</b> in special prefixes.</p>
+<p>The <b>GNUInstallDirs</b> &lt;#module:GNUInstallDirs&gt; module documents special cases &lt;#gnuinstalldirs-special-cases&gt; for <b>SYSCONFDIR</b>, <b>LOCALSTATEDIR</b>, and <b>RUNSTATEDIR</b>. When <b>CMAKE_INSTALL_PREFIX</b> &lt;#variable:CMAKE_INSTALL_PREFIX&gt; is a special prefix, e.g., <b>/usr</b>, the absolute paths for these directories may be outside the prefix, e.g., <b>/etc</b>, <b>/var</b>, and <b>/var/run</b>.</p>
+<p>In CMake 4.0 and below, the default values for the <b>CMAKE_INSTALL_&lt;dir&gt;</b> variables, for <b>&lt;dir&gt;</b> equal to <b>SYSCONFDIR</b>, <b>LOCALSTATEDIR</b>, and <b>RUNSTATEDIR</b>, always used relative paths (<b>etc</b>, <b>var</b>, <b>var/run</b>), and the special cases were implemented only when computing absolute paths for the <b>CMAKE_INSTALL_FULL_&lt;dir&gt;</b> variables. CMake 4.1 and above prefer to default <b>CMAKE_INSTALL_&lt;dir&gt;</b> variables to absolute paths, for <b>&lt;dir&gt;</b> equal to <b>SYSCONFDIR</b>, <b>LOCALSTATEDIR</b>, and <b>RUNSTATEDIR</b>, when <b>CMAKE_INSTALL_PREFIX</b> &lt;#variable:CMAKE_INSTALL_PREFIX&gt; is a special prefix. This policy provides compatibility for projects that have not been updated to expect this behavior.</p>
+<p>The <b>OLD</b> behavior for this policy is to default <b>CMAKE_INSTALL_&lt;dir&gt;</b> variables to relative paths. The <b>NEW</b> behavior for this policy is to default <b>CMAKE_INSTALL_&lt;dir&gt;</b> variables to absolute paths, for <b>&lt;dir&gt;</b> equal to <b>SYSCONFDIR</b>, <b>LOCALSTATEDIR</b>, and <b>RUNSTATEDIR</b>, when <b>CMAKE_INSTALL_PREFIX</b> &lt;#variable:CMAKE_INSTALL_PREFIX&gt; is a special prefix.</p>
+<p>This policy takes effect at the first call of <b>include(GNUInstallDirs)</b>. Subsequent calls of <b>include(GNUInstallDirs)</b> reuse cached <b>CMAKE_INSTALL_&lt;dir&gt;</b> values from the first call.</p>
+<p>This policy was introduced in CMake version 4.1. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0191</h3>
+<p>Added in version 4.1.</p>
+
+<p>The <b>FindCABLE</b> &lt;#module:FindCABLE&gt; module is removed.</p>
+<p>CMake 4.0 and below provide the <b>FindCABLE</b> &lt;#module:FindCABLE&gt; module, but the CABLE tool is no longer maintained. CMake 4.1 and above prefer to not provide the <b>FindCABLE</b> &lt;#module:FindCABLE&gt; module. This policy provides compatibility for projects that have not been ported away from it.</p>
+<p>The <b>OLD</b> behavior of this policy is for <b>find_package(CABLE)</b> to load the deprecated module. The <b>NEW</b> behavior is for <b>find_package(CABLE)</b> to fail as if the module does not exist.</p>
+<p>This policy was introduced in CMake version 4.1. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake warns, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0190</h3>
+<p>Added in version 4.1.</p>
+
+<p>Modules <b>FindPython3</b> &lt;#module:FindPython3&gt;, <b>FindPython2</b> &lt;#module:FindPython2&gt; and <b>FindPython</b> &lt;#module:FindPython&gt; enforce consistency of artifacts in cross-compiling mode.</p>
+<p>Starting with CMake 4.1, Modules <b>FindPython3</b> &lt;#module:FindPython3&gt;, <b>FindPython2</b> &lt;#module:FindPython2&gt; and <b>FindPython</b> &lt;#module:FindPython&gt; apply, in cross-compiling mode (i.e. the <b>CMAKE_CROSSCOMPILING</b> &lt;#variable:CMAKE_CROSSCOMPILING&gt; variable is set to true), the following constraints to the requested components:</p> <ul> <li><b>Interpreter</b> or <b>Compiler</b> alone: the host artifacts will be searched.</li> <li><b>Interpreter</b> or <b>Compiler</b> with <b>Development</b> or any sub-component: The target artifacts will be searched. In this case, the <b>CMAKE_CROSSCOMPILING_EMULATOR</b> &lt;#variable:CMAKE_CROSSCOMPILING_EMULATOR&gt; variable must be defined and will be used to execute the interpreter or the compiler.</li>
+</ul><p>This policy provides compatibility with projects that expect the legacy behavior.</p>
+<p>The <b>OLD</b> behavior for this policy does not enforce consistency in cross-compiling mode and will, potentially, returns a mix of artifacts (i.e. host and target artifacts).</p>
+<p>This policy was introduced in CMake version 4.1. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0189</h3>
+<p>Added in version 4.1.</p>
+
+<p><b>TARGET_PROPERTY</b> &lt;#genex:TARGET_PROPERTY&gt; evaluates <b>LINK_LIBRARIES</b> properties transitively.</p>
+<p>The <b>LINK_LIBRARIES</b> &lt;#prop_tgt:LINK_LIBRARIES&gt; and <b>INTERFACE_LINK_LIBRARIES</b> &lt;#prop_tgt:INTERFACE_LINK_LIBRARIES&gt; target properties record link dependencies through which the <b>TARGET_PROPERTY</b> &lt;#genex:TARGET_PROPERTY&gt; generator expression evaluates transitive properties. However, in CMake 4.0 and below, the properties themselves were not evaluated transitively. CMake 4.1 and above prefer to evaluate the <b>LINK_LIBRARIES</b> &lt;#prop_tgt:LINK_LIBRARIES&gt; and <b>INTERFACE_LINK_LIBRARIES</b> &lt;#prop_tgt:INTERFACE_LINK_LIBRARIES&gt; target properties transitively because they are among the build specification &lt;#target-build-specification&gt; and usage requirement &lt;#target-usage-requirements&gt; properties, respectively.</p>
+<p>This policy provides compatibility for projects that have not been updated to expect the new behavior. It takes effect during buildsystem generation. Generator expressions are evaluated in each directory using the policy setting as of the end of its <b>CMakeLists.txt</b>. As an exception, generator expressions evaluated by the <b>file(GENERATE)</b> &lt;#generate&gt; command use the policy setting as of its call site.</p>
+<p>The <b>OLD</b> behavior of this policy is for <b>TARGET_PROPERTY</b> &lt;#genex:TARGET_PROPERTY&gt; to not evaluate <b>LINK_LIBRARIES</b> &lt;#prop_tgt:LINK_LIBRARIES&gt; and <b>INTERFACE_LINK_LIBRARIES</b> &lt;#prop_tgt:INTERFACE_LINK_LIBRARIES&gt; transitively. The <b>NEW</b> behavior is for <b>TARGET_PROPERTY</b> &lt;#genex:TARGET_PROPERTY&gt; to evaluate <b>LINK_LIBRARIES</b> &lt;#prop_tgt:LINK_LIBRARIES&gt; and <b>INTERFACE_LINK_LIBRARIES</b> &lt;#prop_tgt:INTERFACE_LINK_LIBRARIES&gt; transitively.</p>
+<p>This policy was introduced in CMake version 4.1. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0188</h3>
+<p>Added in version 4.1.</p>
+
+<p>The <b>FindGCCXML</b> &lt;#module:FindGCCXML&gt; module is removed.</p>
+<p>CMake 4.0 and below provide the <b>FindGCCXML</b> &lt;#module:FindGCCXML&gt; module, but the GCC-XML tool has long been superseded by CastXML. CMake 4.1 and above prefer to not provide the <b>FindGCCXML</b> &lt;#module:FindGCCXML&gt; module. This policy provides compatibility for projects that have not been ported away from it.</p>
+<p>The <b>OLD</b> behavior of this policy is for <b>find_package(GCCXML)</b> to load the deprecated module. The <b>NEW</b> behavior is for <b>find_package(GCCXML)</b> to fail as if the module does not exist.</p>
+<p>This policy was introduced in CMake version 4.1. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake warns, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0187</h3>
+<p>Added in version 4.1.</p>
+
+<p>Include source file without an extension after the same name with an extension.</p>
+<p>In CMake 4.0 and below, if two source files have the same filename and only one file has a file extension and the file with the extension is listed first, the file without the extension is omitted from the target.</p>
+<p>For example, the following library target only include <b>hello.c</b> in the target, but omits the file <b>hello</b>.</p> 
+<pre>add_library(library hello.c hello)
+</pre>
+<p>If the file without the extension is listed before the file with the extension, both files are included in the target.</p>
+<p>Starting in CMake 4.1, CMake includes both files in the library target.</p>
+<p>This policy has no effect if <b>CMP0115</b> &lt;#policy:CMP0115&gt; uses the <b>OLD</b> behavior.</p>
+<p>The <b>OLD</b> behavior for this policy is to omit the file without the extension. The <b>NEW</b> behavior for this policy is to include it.</p>
+<p>This policy was introduced in CMake version 4.1. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0186</h3>
+<p>Added in version 4.1.</p>
+
+<p>Regular expressions match <b>^</b> at most once in repeated searches.</p>
+<p>This policy affects commands that perform multiple regular expression searches:</p> <ul> <li><b>string(REGEX MATCHALL)</b> &lt;#regex-matchall&gt;</li> <li><b>string(REGEX REPLACE)</b> &lt;#regex-replace&gt;</li> <li><b>list(TRANSFORM REPLACE)</b> &lt;#command:list&gt;</li>
+</ul><p>and the generator expression <b>$&lt;LIST:TRANSFORM,list,REPLACE&gt;</b> &lt;#genex:LIST&gt;.</p>
+<p>CMake 4.0 and below match the <b>^</b> anchor at the start of every successive search, leading to multiple matches:</p> 
+<pre>string(REGEX REPLACE &quot;^a&quot; &quot;b&quot; result &quot;aaaa&quot;) # result=&quot;bbbb&quot;
+string(REGEX MATCHALL &quot;^a&quot; result &quot;aaaa&quot;)    # result=&quot;a;a;a;a&quot;
+</pre>
+<p>CMake 4.1 and above prefer to match the <b>^</b> anchor at most once, at the start of the input string:</p> 
+<pre>string(REGEX REPLACE &quot;^a&quot; &quot;b&quot; result &quot;aaaa&quot;) # result=&quot;baaa&quot;
+string(REGEX MATCHALL &quot;^a&quot; result &quot;aaaa&quot;)    # result=&quot;a&quot;
+</pre>
+<p>This policy provides compatibility for projects that have not been updated.</p>
+<p>The <b>OLD</b> behavior for this policy is to match <b>^</b> multiple times, at the start of each search. The <b>NEW</b> behavior for this policy is to match <b>^</b> at most once, at the start of the input string.</p>
+<p>This policy was introduced in CMake version 4.1. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>Policies Introduced by CMake 4.0</h3> <h3>CMP0185</h3>
+<p>Added in version 4.0.</p>
+
+<p><b>FindRuby</b> &lt;#module:FindRuby&gt; no longer provides upper-case <b>RUBY_*</b> variables.</p>
+<p><b>FindRuby</b> &lt;#module:FindRuby&gt; in CMake 3.31 and below provided result variables named with an upper-case <b>RUBY_</b> prefix. CMake 3.18 renamed them with a <b>Ruby_</b> prefix to match the name of the package, but continued to provide the upper-case <b>RUBY_</b> variables for compatibility.</p>
+<p>CMake 4.0 and above prefer to provide only <b>Ruby_</b> variables and no longer provide <b>RUBY_</b> variables. This policy provides compatibility with projects that have not been updated.</p>
+<p>The <b>OLD</b> behavior for this policy is to provide both <b>Ruby_</b> and <b>RUBY_</b> variables. The <b>NEW</b> behavior for this policy is to provide only <b>Ruby_</b> variables and not <b>RUBY_</b> variables.</p>
+<p>This policy was introduced in CMake version 4.0. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0184</h3>
+<p>Added in version 4.0.</p>
+
+<p>MSVC runtime checks flags are selected by an abstraction.</p>
+<p>Compilers targeting the MSVC ABI have flags to select the runtime checks. Runtime checks selection typically varies with build configuration.</p>
+<p>In CMake 3.31 and below, runtime checks flags are added to the default <b>CMAKE_&lt;LANG&gt;_FLAGS_&lt;CONFIG&gt;</b> &lt;#variable:CMAKE_&lt;LANG&gt;_FLAGS_&lt;CONFIG&gt;&gt; cache entries by CMake automatically. This allows users to edit their cache entries to adjust the flags. However, the presence of such default flags is problematic for projects that want to choose different runtime checks programmatically. In particular, it requires string editing of the <b>CMAKE_&lt;LANG&gt;_FLAGS_&lt;CONFIG&gt;</b> &lt;#variable:CMAKE_&lt;LANG&gt;_FLAGS_&lt;CONFIG&gt;&gt; variables with knowledge of the CMake builtin defaults so they can be replaced.</p>
+<p>CMake 4.0 and above prefer to leave the runtime checks flags out of the default <b>CMAKE_&lt;LANG&gt;_FLAGS_&lt;CONFIG&gt;</b> &lt;#variable:CMAKE_&lt;LANG&gt;_FLAGS_&lt;CONFIG&gt;&gt; values and instead offer a first-class abstraction. The <b>CMAKE_MSVC_RUNTIME_CHECKS</b> &lt;#variable:CMAKE_MSVC_RUNTIME_CHECKS&gt; variable and <b>MSVC_RUNTIME_CHECKS</b> &lt;#prop_tgt:MSVC_RUNTIME_CHECKS&gt; target property may be set to select the MSVC runtime checks. If they are not set, CMake enables runtime checks for the <b>Debug</b> configuration only using the default value <b>$&lt;$&lt;CONFIG:Debug&gt;:StackFrameErrorCheck;UninitializedVariable&gt;</b>, if supported by the compiler, or an empty value otherwise.</p>
+<p>This policy provides compatibility with projects that have not been updated to be aware of the abstraction. The policy setting takes effect as of the first <b>project()</b> &lt;#command:project&gt; or <b>enable_language()</b> &lt;#command:enable_language&gt; command that enables a language whose compiler targets the MSVC ABI.</p>
+<p><b>Note:</b></p> <p>Once the policy has taken effect at the top of a project, that choice will be used throughout the tree. In projects that have nested projects in subdirectories, be sure to confirm if everything is working with the selected policy behavior.</p><p>The <b>OLD</b> behavior for this policy is to place MSVC runtimes checks flags in the default <b>CMAKE_&lt;LANG&gt;_FLAGS_&lt;CONFIG&gt;</b> &lt;#variable:CMAKE_&lt;LANG&gt;_FLAGS_&lt;CONFIG&gt;&gt; cache entries and ignore the <b>CMAKE_MSVC_RUNTIME_CHECKS</b> &lt;#variable:CMAKE_MSVC_RUNTIME_CHECKS&gt; abstraction. The <b>NEW</b> behavior for this policy is to <i>not</i> place MSVC runtime checks flags in the default cache entries and use the abstraction instead.</p>
+<p>This policy was introduced in CMake version 4.0. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0183</h3>
+<p>Added in version 4.0.</p>
+
+<p><b>add_feature_info()</b> &lt;#command:add_feature_info&gt; supports full Condition Syntax &lt;#condition-syntax&gt;.</p>
+<p>The <b>&lt;condition&gt;</b> parameter accepts a semicolon-separated list &lt;#cmake-language-lists&gt; of conditions. CMake 3.31 and lower evaluate each <b>condition</b> as <b>if(${condition})</b>, which does not properly handle conditions with nested paren groups. CMake 4.0 and above instead prefer to evaluate each <b>condition</b> as <b>if(&lt;condition&gt;)</b>, where <b>&lt;condition&gt;</b> is re-parsed as if literally written in a call to <b>if()</b> &lt;#command:if&gt;. This allows expressions like:</p> 
+<pre>&quot;A AND (B OR C)&quot;
+</pre>
+<p>but requires expressions like:</p> 
+<pre>&quot;FOO MATCHES (UPPER|lower)&quot;
+</pre>
+<p>to be re-written as:</p> 
+<pre>&quot;FOO MATCHES \&quot;(UPPER|lower)\&quot;&quot;
+</pre>
+<p>Policy <b>CMP0183</b> provides compatibility for projects that have not been updated to expect the new behavior.</p>
+<p>This policy was introduced in CMake version 4.0. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake warns, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0182</h3>
+<p>Added in version 4.0.</p>
+
+<p>Create shared library archives by default on AIX.</p>
+<p>CMake 3.30 and below always represented <b>SHARED</b> library targets as plain shared object <b>.so</b> files. This is consistent with other UNIX platforms, but is not the preferred convention on AIX. CMake 3.31 added the <b>AIX_SHARED_LIBRARY_ARCHIVE</b> &lt;#prop_tgt:AIX_SHARED_LIBRARY_ARCHIVE&gt; target property to create a shared library archive: the shared object <b>.so</b> file is placed inside an archive <b>.a</b> file. However, the behavior was disabled by default for compatibility with existing projects that do not set <b>AIX_SHARED_LIBRARY_ARCHIVE</b> &lt;#prop_tgt:AIX_SHARED_LIBRARY_ARCHIVE&gt;.</p>
+<p>CMake 4.0 and above prefer, when <b>AIX_SHARED_LIBRARY_ARCHIVE</b> &lt;#prop_tgt:AIX_SHARED_LIBRARY_ARCHIVE&gt; is not set, to enable creation of shared library archives by default because it is the preferred convention on AIX. This policy provides compatibility for projects that have not been updated.</p>
+<p>The <b>OLD</b> behavior for this policy is to disable shared library archives when <b>AIX_SHARED_LIBRARY_ARCHIVE</b> &lt;#prop_tgt:AIX_SHARED_LIBRARY_ARCHIVE&gt; is not set. The <b>NEW</b> behavior for this policy is to enable shared library archives when <b>AIX_SHARED_LIBRARY_ARCHIVE</b> &lt;#prop_tgt:AIX_SHARED_LIBRARY_ARCHIVE&gt; is not set.</p>
+<p>This policy was introduced in CMake version 4.0. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0181</h3>
+<p>Added in version 4.0.</p>
+
+<p>The <b>CMAKE_EXE_LINKER_FLAGS</b> &lt;#variable:CMAKE_EXE_LINKER_FLAGS&gt;, <b>CMAKE_EXE_LINKER_FLAGS_&lt;CONFIG&gt;</b> &lt;#variable:CMAKE_EXE_LINKER_FLAGS_&lt;CONFIG&gt;&gt;, <b>CMAKE_SHARED_LINKER_FLAGS</b> &lt;#variable:CMAKE_SHARED_LINKER_FLAGS&gt;, <b>CMAKE_SHARED_LINKER_FLAGS_&lt;CONFIG&gt;</b> &lt;#variable:CMAKE_SHARED_LINKER_FLAGS_&lt;CONFIG&gt;&gt;, <b>CMAKE_MODULE_LINKER_FLAGS</b> &lt;#variable:CMAKE_MODULE_LINKER_FLAGS&gt;, and <b>CMAKE_MODULE_LINKER_FLAGS_&lt;CONFIG&gt;</b> &lt;#variable:CMAKE_MODULE_LINKER_FLAGS_&lt;CONFIG&gt;&gt; variables are parsed and re-quoted and support the <b>LINKER:</b> prefix.</p>
+<p>CMake 3.31 and below use the content of these variables as is.</p>
+<p>CMake 4.0 and above parse the content of these variables and manage the escaping of special characters. Moreover, the <b>LINKER:</b> prefix is now recognized and expanded.</p>
+<p>The <b>OLD</b> behavior of this policy is to consume the content of the <b>CMAKE_EXE_LINKER_FLAGS</b> &lt;#variable:CMAKE_EXE_LINKER_FLAGS&gt;, <b>CMAKE_EXE_LINKER_FLAGS_&lt;CONFIG&gt;</b> &lt;#variable:CMAKE_EXE_LINKER_FLAGS_&lt;CONFIG&gt;&gt;, <b>CMAKE_SHARED_LINKER_FLAGS</b> &lt;#variable:CMAKE_SHARED_LINKER_FLAGS&gt;, <b>CMAKE_SHARED_LINKER_FLAGS_&lt;CONFIG&gt;</b> &lt;#variable:CMAKE_SHARED_LINKER_FLAGS_&lt;CONFIG&gt;&gt;, <b>CMAKE_MODULE_LINKER_FLAGS</b> &lt;#variable:CMAKE_MODULE_LINKER_FLAGS&gt;, and <b>CMAKE_MODULE_LINKER_FLAGS_&lt;CONFIG&gt;</b> &lt;#variable:CMAKE_MODULE_LINKER_FLAGS_&lt;CONFIG&gt;&gt; variables as is.</p>
+<p>The <b>NEW</b> behavior of this policy is to parse and re-quote the content of the <b>CMAKE_EXE_LINKER_FLAGS</b> &lt;#variable:CMAKE_EXE_LINKER_FLAGS&gt;, <b>CMAKE_EXE_LINKER_FLAGS_&lt;CONFIG&gt;</b> &lt;#variable:CMAKE_EXE_LINKER_FLAGS_&lt;CONFIG&gt;&gt;, <b>CMAKE_SHARED_LINKER_FLAGS</b> &lt;#variable:CMAKE_SHARED_LINKER_FLAGS&gt;, <b>CMAKE_SHARED_LINKER_FLAGS_&lt;CONFIG&gt;</b> &lt;#variable:CMAKE_SHARED_LINKER_FLAGS_&lt;CONFIG&gt;&gt;, <b>CMAKE_MODULE_LINKER_FLAGS</b> &lt;#variable:CMAKE_MODULE_LINKER_FLAGS&gt;, and <b>CMAKE_MODULE_LINKER_FLAGS_&lt;CONFIG&gt;</b> &lt;#variable:CMAKE_MODULE_LINKER_FLAGS_&lt;CONFIG&gt;&gt; variables as well as to expand the <b>LINKER:</b> prefix.</p>
+<p>This policy was introduced in CMake version 4.0. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>Policies Introduced by CMake 3.31</h3> <h3>CMP0180</h3>
+<p>Added in version 3.31.</p>
+
+<p><b>project()</b> &lt;#command:project&gt; always sets <b>&lt;PROJECT-NAME&gt;_*</b> as normal variables.</p>
+<p>In CMake 3.29 and below, the <b>project()</b> &lt;#command:project&gt; command set <b>&lt;PROJECT-NAME&gt;_SOURCE_DIR</b> &lt;#variable:&lt;PROJECT-NAME&gt;_SOURCE_DIR&gt;, <b>&lt;PROJECT-NAME&gt;_BINARY_DIR</b> &lt;#variable:&lt;PROJECT-NAME&gt;_BINARY_DIR&gt;, and <b>&lt;PROJECT-NAME&gt;_IS_TOP_LEVEL</b> &lt;#variable:&lt;PROJECT-NAME&gt;_IS_TOP_LEVEL&gt; as cache entries, but not as normal variables. CMake 3.30 started setting them as normal variables, but only if they are already set as normal variables. This was needed to preserve support for some <b>FetchContent</b> &lt;#module:FetchContent&gt; use cases under policy <b>CMP0169</b> &lt;#policy:CMP0169&gt;'s NEW behavior, while also preserving behavior of nested directories that call <b>project()</b> &lt;#command:project&gt; with the same project name. See release notes for 3.30.3, 3.30.4, and 3.30.5 for details.</p>
+<p>CMake 3.31 and later prefer to always set <b>&lt;PROJECT-NAME&gt;_SOURCE_DIR</b>, <b>&lt;PROJECT-NAME&gt;_BINARY_DIR</b>, and <b>&lt;PROJECT-NAME&gt;_IS_TOP_LEVEL</b>, as both cache entries and normal variables, regardless of what cache or normal variables already exist. This policy provides compatibility for projects that have not been updated to expect this behavior.</p>
+<p>The <b>OLD</b> behavior for this policy will only set normal variables for <b>&lt;PROJECT-NAME&gt;_SOURCE_DIR</b>, <b>&lt;PROJECT-NAME&gt;_BINARY_DIR</b>, and <b>&lt;PROJECT-NAME&gt;_IS_TOP_LEVEL</b> if there is already a normal variable by that name when <b>project()</b> &lt;#command:project&gt; is called. The <b>NEW</b> behavior for this policy will always set normal variables for <b>&lt;PROJECT-NAME&gt;_SOURCE_DIR</b>, <b>&lt;PROJECT-NAME&gt;_BINARY_DIR</b>, and <b>&lt;PROJECT-NAME&gt;_IS_TOP_LEVEL</b> when <b>project()</b> &lt;#command:project&gt; is called.</p>
+<p>This policy was introduced in CMake version 3.31. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0179</h3>
+<p>Added in version 3.31.</p>
+
+<p>De-duplication of static libraries on link lines keeps first occurrence. This policy is only relevant when policy <b>CMP0156</b> &lt;#policy:CMP0156&gt; is set to <b>NEW</b>.</p>
+<p>Based on the linker capabilities, the static libraries can be de-duplicated. See policy <b>CMP0156</b> &lt;#policy:CMP0156&gt; for more information.</p>
+<p>CMake 3.30 and below may choose to keep, on some platforms, the last occurrence of the static libraries rather than the fist occurrence when they are de-duplicated.</p>
+<p>CMake 3.31 and above prefer to keep, on all platforms, the first occurrence of the static libraries when they are de-duplicated.</p>
+<p>The <b>OLD</b> behavior for this policy is to keep, on some platforms, the last occurrence of the static libraries when they are de-duplicated. The <b>NEW</b> behavior for this policy is to keep the first occurrence of the static libraries when they are de-duplicated, regardless of the platform.</p>
+<p>This policy was introduced in CMake version 3.31. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0178</h3>
+<p>Added in version 3.31.</p>
+
+<p>Test command lines preserve empty arguments.</p>
+<p>Empty values in the <b>TEST_LAUNCHER</b> &lt;#prop_tgt:TEST_LAUNCHER&gt; and <b>CROSSCOMPILING_EMULATOR</b> &lt;#prop_tgt:CROSSCOMPILING_EMULATOR&gt; target properties are now preserved for tests added by the following:</p> <ul> <li>The <b>add_test()</b> &lt;#command:add_test&gt; command.</li> <li>The <b>ExternalData_Add_Test()</b> &lt;#command:externaldata_add_test&gt; command from the <b>ExternalData</b> &lt;#module:ExternalData&gt; module.</li> <li>The <b>gtest_add_tests()</b> &lt;#command:gtest_add_tests&gt; or <b>gtest_discover_tests()</b> &lt;#command:gtest_discover_tests&gt; commands from the <b>GoogleTest</b> &lt;#module:GoogleTest&gt; module.</li>
+</ul><p>For the <b>gtest_add_tests()</b> &lt;#command:gtest_add_tests&gt; and <b>gtest_discover_tests()</b> &lt;#command:gtest_discover_tests&gt; commands, empty elements in the values passed after the <b>EXTRA_ARGS</b> keyword are also now preserved.</p>
+<p>The <b>OLD</b> behavior of this policy silently discards empty list items from the <b>TEST_LAUNCHER</b> &lt;#prop_tgt:TEST_LAUNCHER&gt; and <b>CROSSCOMPILING_EMULATOR</b> &lt;#prop_tgt:CROSSCOMPILING_EMULATOR&gt; target properties in the above-mentioned cases. It also silently discards empty items from the values given after <b>EXTRA_ARGS</b> for the <b>gtest_add_tests()</b> &lt;#command:gtest_add_tests&gt; and <b>gtest_discover_tests()</b> &lt;#command:gtest_discover_tests&gt; commands.</p>
+<p>The <b>NEW</b> behavior of this policy preserves empty list items in the <b>TEST_LAUNCHER</b> &lt;#prop_tgt:TEST_LAUNCHER&gt; and <b>CROSSCOMPILING_EMULATOR</b> &lt;#prop_tgt:CROSSCOMPILING_EMULATOR&gt; target properties, and in values given after <b>EXTRA_ARGS</b> for <b>gtest_add_tests()</b> &lt;#command:gtest_add_tests&gt; and <b>gtest_discover_tests()</b> &lt;#command:gtest_discover_tests&gt;.</p>
+<p>This policy was introduced in CMake version 3.31. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake warns, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0177</h3>
+<p>Added in version 3.31.</p>
+
+<p><b>install()</b> &lt;#command:install&gt; <b>DESTINATION</b> paths are normalized.</p>
+<p>The <b>install()</b> &lt;#command:install&gt; command has a number of different forms, and most of them take a <b>DESTINATION</b> keyword, some in more than one place. CMake 3.30 and earlier used the value given after the <b>DESTINATION</b> keyword as provided with no transformations. The <b>install(EXPORT)</b> &lt;#export&gt; form assumes the path contains no <b>..</b> or <b>.</b> path components when computing a path relative to the <b>DESTINATION</b>, and if the project provided a path that violated that assumption, the computed path would be incorrect.</p>
+<p>CMake 3.31 normalizes all <b>DESTINATION</b> values given in any form of the <b>install()</b> &lt;#command:install&gt; command, except for the <b>INCLUDES DESTINATION</b> of the <b>install(TARGETS)</b> &lt;#targets&gt; form. The normalization performed is the same as for the <b>cmake_path()</b> &lt;#command:cmake_path&gt; command (see Normalization &lt;#normalization&gt;).</p>
+<p>The <b>OLD</b> behavior of this policy performs no translation on the <b>DESTINATION</b> values of any <b>install()</b> &lt;#command:install&gt; command. They are used exactly as provided. If a destination path contains <b>..</b> or <b>.</b> path components, <b>install(EXPORT)</b> &lt;#export&gt; will use the same wrong paths as CMake 3.30 and earlier.</p>
+<p>The <b>NEW</b> behavior will normalize all <b>DESTINATION</b> values except for <b>INCLUDES DESTINATION</b>. If a destination path contains a generator expression, it will be wrapped in a <b>$&lt;PATH:CMAKE_PATH,NORMALIZE,...&gt;</b> generator expression.</p>
+<p>This policy was introduced in CMake version 3.31. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake will warn if it detects a path that would be different if normalized, and uses <b>OLD</b> behavior. If a destination path contains a generator expression, no such warning will be issued regardless of the value.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0176</h3>
+<p>Added in version 3.31.</p>
+
+<p><b>execute_process()</b> &lt;#command:execute_process&gt; <b>ENCODING</b> is <b>UTF-8</b> by default.</p>
+<p>The <b>ENCODING</b> option is meaningful only on Windows. It specifies the character encoding expected in the process's output on stdout and stderr. In CMake 3.14 and below the default encoding was <b>NONE</b>, which corresponds to CMake's internal UTF-8 encoding. In CMake 3.15 through CMake 3.30 the default encoding was accidentally changed to <b>AUTO</b>, but the change went unnoticed and was not documented.</p>
+<p>CMake 3.31 and above prefer the <b>ENCODING</b> default to be <b>UTF-8</b>. This policy provides compatibility with projects that may have been relying on the default being <b>AUTO</b>.</p>
+<p>The <b>OLD</b> behavior of this policy is for <b>execute_process()</b> &lt;#command:execute_process&gt; to use <b>AUTO</b> by default if no <b>ENCODING</b> is specified. The <b>NEW</b> behavior for this policy is to use <b>UTF-8</b> as the default <b>ENCODING</b>.</p>
+<p>This policy was introduced in CMake version 3.31. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0175</h3>
+<p>Added in version 3.31.</p>
+
+<p><b>add_custom_command()</b> &lt;#command:add_custom_command&gt; rejects invalid arguments.</p>
+<p>CMake 3.30 and earlier silently ignored unsupported keywords and missing or invalid arguments for the different forms of the <b>add_custom_command()</b> &lt;#command:add_custom_command&gt; command. CMake 3.31 implements more rigorous argument checking and will flag invalid or missing arguments as errors.</p>
+<p>The <b>OLD</b> behavior of this policy will accept the same invalid keywords or arguments as CMake 3.30 and earlier. The <b>NEW</b> behavior will flag the following as errors that previously went unreported:</p> <ul> <li>The <b>OUTPUT</b> form does not accept <b>PRE_BUILD</b>, <b>PRE_LINK</b>, or <b>POST_BUILD</b> keywords.</li> <li>When the <b>APPEND</b> keyword is given, the <b>OUTPUT</b> form also does not accept <b>BYPRODUCTS</b>, <b>COMMAND_EXPAND_LISTS</b>, <b>DEPENDS_EXPLICIT_ONLY</b>, <b>DEPFILE</b>, <b>JOB_POOL</b>, <b>JOB_SERVER_AWARE</b>, <b>USES_TERMINAL</b>, or <b>VERBATIM</b> keywords.</li> <li>The <b>TARGET</b> form requires exactly one of <b>PRE_BUILD</b>, <b>PRE_LINK</b>, or <b>POST_BUILD</b> to be given. Previously, if none were given, <b>POST_BUILD</b> was assumed, or if multiple keywords were given, the last one was used.</li> <li>The <b>TARGET</b> form does not accept <b>DEPENDS</b>, <b>DEPENDS_EXPLICIT_ONLY</b>, <b>DEPFILE</b>, <b>IMPLICIT_DEPENDS</b>, <b>MAIN_DEPENDENCY</b>, <b>JOB_POOL</b>, or <b>JOB_SERVER_AWARE</b> keywords.</li> <li>The <b>TARGET</b> form now requires at least one <b>COMMAND</b> to be given.</li> <li>If a keyword expects a value to be given after it, but no value is provided, that was previously treated as though the keyword was not given at all.</li> <li>The <b>COMMENT</b> keyword expects exactly one value after it. If multiple values are given, or if the <b>COMMENT</b> keyword is given more than once, this is an error.</li>
+</ul><p>This policy was introduced in CMake version 3.31. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake warns, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0174</h3>
+<p>Added in version 3.31.</p>
+
+<p><b>cmake_parse_arguments(PARSE_ARGV)</b> &lt;#command:cmake_parse_arguments&gt; defines a variable for an empty string after a single-value keyword.</p>
+<p>One of the main reasons for using the <b>PARSE_ARGV</b> form of the <b>cmake_parse_arguments()</b> &lt;#command:cmake_parse_arguments&gt; command is to more robustly handle corner cases related to empty values. The non-<b>PARSE_ARGV</b> form doesn't preserve empty arguments, but the <b>PARSE_ARGV</b> form does. For each single-value keyword given, a variable should be defined if the keyword is present, even if it is followed by an empty string.</p>
+<p>Prior to CMake 3.31, no variable would be defined if the value given after a single-value keyword was an empty string. This meant the code could not detect the difference between the keyword not being given, and it being given but with an empty value, except by iterating over all the arguments and checking if the keyword is present.</p>
+<p>For the <b>OLD</b> behavior of this policy, <b>cmake_parse_arguments(PARSE_ARGV)</b> &lt;#command:cmake_parse_arguments&gt; does not define a variable for a single-value keyword followed by an empty string, or followed by no value at all.</p>
+<p>For the <b>NEW</b> behavior, <b>cmake_parse_arguments(PARSE_ARGV)</b> &lt;#command:cmake_parse_arguments&gt; always defines a variable for each keyword given in the arguments, even a single-value keyword with an empty string as its value or no value at all. With the <b>NEW</b> behavior, the code can robustly check if a single-value keyword was given using just <b>if(DEFINED &lt;prefix&gt;_&lt;keyword&gt;)</b>.</p>
+<p>This policy was introduced in CMake version 3.31. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake warns, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0173</h3>
+<p>Added in version 3.31.</p>
+
+<p>The <b>CMakeFindFrameworks</b> &lt;#module:CMakeFindFrameworks&gt; module is removed.</p>
+<p>CMake's framework handling has evolved well beyond what the <b>CMakeFindFrameworks</b> module supports. The module lacks any handling of XCFrameworks, it never documented the one command it provides, and <b>find_library()</b> &lt;#command:find_library&gt; provides superior capabilities in all respects.</p>
+<p>The <b>OLD</b> behavior of this policy is for <b>CMakeFindFrameworks</b> &lt;#module:CMakeFindFrameworks&gt; to continue to provide the undocumented <b>cmake_find_frameworks()</b> command. The <b>NEW</b> behavior halts with a fatal error if anything tries to include the module.</p>
+<p>This policy was introduced in CMake version 3.31. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake warns, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0172</h3>
+<p>Added in version 3.31.</p>
+
+<p>The <b>CPack</b> &lt;#module:CPack&gt; module enables per-machine installation by default in the <b>CPack WIX Generator</b> &lt;#cpack_gen:CPack WIX Generator&gt;.</p>
+<p>The <b>CPack WIX Generator</b> &lt;#cpack_gen:CPack WIX Generator&gt;'s <b>CPACK_WIX_INSTALL_SCOPE</b> &lt;#variable:CPACK_WIX_INSTALL_SCOPE&gt; option controls the scope of the generated Windows Installer package. When <b>CPACK_WIX_VERSION</b> &lt;#variable:CPACK_WIX_VERSION&gt; is set to 4 or higher, the default scope is <b>perMachine</b>. However, when using WIX 3 the default scope is <b>NONE</b>, and CPack does not set any <b>InstallScope</b> in the package specification. The resulting installer requires administrative privileges and installs into the system-wide <b>ProgramFiles</b> directory, but the start menu entry and uninstaller registration are created only for the current user.</p>
+<p>The <b>CPack</b> &lt;#module:CPack&gt; module in CMake 3.30 and older does not specify any <b>CPACK_WIX_INSTALL_SCOPE</b> &lt;#variable:CPACK_WIX_INSTALL_SCOPE&gt; value by default, so CPack uses no installation scope by default with WIX 3. CMake 3.31 and newer instead prefer to set <b>CPACK_WIX_INSTALL_SCOPE</b> &lt;#variable:CPACK_WIX_INSTALL_SCOPE&gt; to <b>perMachine</b> by default to make the behavior consistent across all WIX versions. This policy provides compatibility for projects that have not been updated to expect <b>perMachine</b> behavior.</p>
+<p>The <b>OLD</b> behavior for this policy is to not set <b>CPACK_WIX_INSTALL_SCOPE</b> &lt;#variable:CPACK_WIX_INSTALL_SCOPE&gt; by default. The <b>NEW</b> behavior for this policy is to set <b>CPACK_WIX_INSTALL_SCOPE</b> &lt;#variable:CPACK_WIX_INSTALL_SCOPE&gt; to <b>perMachine</b> by default.</p>
+<p>This policy was introduced in CMake version 3.31. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn by default, and uses <b>OLD</b> behavior.</p>
+<p>See documentation of the <b>CMAKE_POLICY_WARNING_CMP0172</b> &lt;#variable:CMAKE_POLICY_WARNING_CMP&lt;NNNN&gt;&gt; variable to control the warning.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0171</h3>
+<p>Added in version 3.31.</p>
+
+<p><b>codegen</b> is a reserved target name.</p>
+<p>CMake 3.30 and earlier did not reserve <b>codegen</b> as a builtin target name, leaving projects free to create their own target with that name. CMake 3.31 and later prefer to reserve <b>codegen</b> as a builtin target name to drive custom commands created with the <b>CODEGEN</b> option to <b>add_custom_command()</b> &lt;#command:add_custom_command&gt;. In order to support building the <b>codegen</b> target in scripted environments, e.g., <b>cmake --build . --target codegen</b>, the <b>codegen</b> target needs to be generated even if no custom commands use the <b>CODEGEN</b> option. This policy provides compatibility for projects that have not been updated to avoid creating a target named <b>codegen</b>.</p>
+<p>The <b>OLD</b> behavior of this policy allows projects to create a target with the name <b>codegen</b>. The <b>NEW</b> behavior halts with a fatal error if a target with the name <b>codegen</b> is created.</p>
+<p>This policy was introduced in CMake version 3.31. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake warns, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>Policies Introduced by CMake 3.30</h3> <h3>CMP0170</h3>
+<p>Added in version 3.30.</p>
+
+<p>When <b>FETCHCONTENT_FULLY_DISCONNECTED</b> is set to true, <b>FetchContent_MakeAvailable()</b> &lt;#command:fetchcontent_makeavailable&gt; and <b>FetchContent_Populate()</b> &lt;#command:fetchcontent_populate&gt; enforce the constraint that their source directory must already be populated. The requirement has always been documented, but it was not checked or enforced with CMake 3.29 or older. This sometimes led to hard-to-trace errors when a project expected a dependency to have been populated, but its population was silently skipped.</p>
+<p>CMake 3.30 and above prefers to check and enforce the constraint. This policy provides compatibility for situations where the user cannot easily prevent <b>FETCHCONTENT_FULLY_DISCONNECTED</b> from being inappropriately set to true.</p>
+<p>The <b>OLD</b> behavior of this policy allows <b>FETCHCONTENT_FULLY_DISCONNECTED</b> to be set to true even if a dependency's source directory has not been populated. The <b>NEW</b> behavior halts with a fatal error if <b>FETCHCONTENT_FULLY_DISCONNECTED</b> is set to true and a dependency population would be skipped, but that dependency's source directory doesn't exist.</p>
+<p>This policy was introduced in CMake version 3.30. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake warns, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0169</h3>
+<p>Added in version 3.30.</p>
+
+<p>Calling <b>FetchContent_Populate()</b> &lt;#command:fetchcontent_populate&gt; with a single argument (the name of a declared dependency) is deprecated.</p>
+<p>Prior to the introduction of <b>FetchContent_MakeAvailable()</b> &lt;#command:fetchcontent_makeavailable&gt;, projects populated previously declared content (with <b>FetchContent_Declare()</b> &lt;#command:fetchcontent_declare&gt;) using the following pattern:</p> 
+<pre>FetchContent_GetProperties(depname)
+if(NOT depname_POPULATED)
+  FetchContent_Populate(depname)
+  add_subdirectory(${depname_SOURCE_DIR} ${depname_BINARY_DIR})
+endif()
+</pre>
+<p>The above pattern does not support a number of features that have been added to <b>FetchContent</b> &lt;#module:FetchContent&gt; over time. It ignores options like <b>SYSTEM</b> and <b>EXCLUDE_FROM_ALL</b> which may be given to <b>FetchContent_Declare()</b> &lt;#command:fetchcontent_declare&gt;, but can't be made known to the above project code. It also does not support dependency providers &lt;#dependency-providers-overview&gt;. Projects should call <b>FetchContent_MakeAvailable()</b> &lt;#command:fetchcontent_makeavailable&gt; instead of using the above pattern.</p>
+<p>CMake 3.30 and above prefers to reject calls to <b>FetchContent_Populate()</b> &lt;#command:fetchcontent_populate&gt; with the name of a declared dependency. This policy provides compatibility for projects that have not been updated to call <b>FetchContent_MakeAvailable()</b> &lt;#command:fetchcontent_makeavailable&gt; instead.</p>
+<p>The <b>OLD</b> behavior of this policy allows <b>FetchContent_Populate()</b> &lt;#command:fetchcontent_populate&gt; to be called with the name of a declared dependency. The <b>NEW</b> behavior halts with a fatal error in such cases.</p>
+<p><b>Note:</b></p> <p>Calling <b>FetchContent_Populate()</b> &lt;#command:fetchcontent_populate&gt; with the full population details as command arguments rather than just a dependency name remains fully supported. Only the form calling <b>FetchContent_Populate()</b> &lt;#command:fetchcontent_populate&gt; with a single argument (the name of a previously declared dependency) is deprecated with this policy.</p><p>This policy was introduced in CMake version 3.30. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake warns, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0168</h3>
+<p>Added in version 3.30.</p>
+
+<p>The <b>FetchContent</b> &lt;#module:FetchContent&gt; module implements steps directly instead of through a sub-build.</p>
+<p>CMake 3.29 and below implement FetchContent as a separate sub-build. This required configuring that separate project and using a build tool. This approach can be very slow with some generators and operating systems. CMake 3.30 and above prefer to implement the download, update, and patch steps directly as part of the main project.</p>
+<p>The <b>NEW</b> behavior has the following characteristics:</p> <ul> <li>No sub-build is used. All operations are implemented directly from the main project's CMake configure step. When running in CMake script mode, no build tool needs to be available.</li> <li>Generator expressions and GNU Make variables of the form <b>$(SOMEVAR)</b> are not supported. They should not be used in any argument to <b>FetchContent_Declare()</b> &lt;#command:fetchcontent_declare&gt; or <b>FetchContent_Populate()</b> &lt;#command:fetchcontent_populate&gt;.</li> <li>All <b>LOG_...</b> and <b>USES_TERMINAL_...</b> options, the <b>QUIET</b> option, and the <b>FETCHCONTENT_QUIET</b> &lt;#variable:FETCHCONTENT_QUIET&gt; variable are ignored. <b>FetchContent</b> &lt;#module:FetchContent&gt; output is always part of the main project's configure output. This also means it now respects the message logging level (see <b>CMAKE_MESSAGE_LOG_LEVEL</b> &lt;#variable:CMAKE_MESSAGE_LOG_LEVEL&gt; and <b>--log-level</b> &lt;#cmdoption-cmake-log-level&gt;). The default message log level should be comparable to using <b>QUIET</b> with the <b>OLD</b> policy setting, except that warnings will now be shown.</li> <li>The <b>PREFIX</b>, <b>TMP_DIR</b>, <b>STAMP_DIR</b>, <b>LOG_DIR</b>, and <b>DOWNLOAD_DIR</b> options and their associated directory properties are ignored. The <b>FetchContent</b> &lt;#module:FetchContent&gt; module controls those locations internally.</li> <li><b>cmake --fresh</b> &lt;#cmdoption-cmake-fresh&gt; will remove the stamp and script files used for tracking and populating the dependency. This will force the dependency's download, update, and patch steps to be re-executed. The directory used for downloads is not affected by <b>cmake --fresh</b> &lt;#cmdoption-cmake-fresh&gt;, so any previously downloaded files for the <b>URL</b> download method can still be reused.</li>
+</ul><p>The <b>OLD</b> behavior has the following characteristics:</p> <ul> <li>A sub-build is always used to implement the download, update, and patch steps. A build tool must be available, even when using <b>FetchContent_Populate()</b> &lt;#command:fetchcontent_populate&gt; in CMake script mode.</li> <li>Generator expressions and GNU Make variables of the form <b>$(SOMEVAR)</b> can be used, although such use is almost always inappropriate. They are evaluated in the sub-build, so they do not see any information from the main build.</li> <li>All logging, terminal control, and directory options related to the download, update, or patch steps are supported.</li> <li>If the <b>QUIET</b> option is used, or the <b>FETCHCONTENT_QUIET</b> &lt;#variable:FETCHCONTENT_QUIET&gt; variable is set to true, warnings will not be shown in the output.</li> <li><b>cmake --fresh</b> &lt;#cmdoption-cmake-fresh&gt; has no effect on the dependency's stamp or script files. Previously executed steps will only re-run if details about the dependency have changed.</li>
+</ul><p>There's a reasonably good chance that users can set the <b>CMAKE_POLICY_DEFAULT_CMP0168</b> &lt;#variable:CMAKE_POLICY_DEFAULT_CMP&lt;NNNN&gt;&gt; variable to <b>NEW</b> to globally switch to the <b>NEW</b> behavior while waiting for the project and its dependencies to be updated use the <b>NEW</b> policy setting by default. Projects don't typically make use of the features that the <b>NEW</b> behavior no longer supports, and even those projects that do will often still work fine when those options are ignored. Before setting this behavior globally, check whether any <b>FetchContent_Declare()</b> &lt;#command:fetchcontent_declare&gt; or <b>FetchContent_Populate()</b> &lt;#command:fetchcontent_populate&gt; calls use the ignored options in a way that would change observable behavior, other than putting temporary or internally-generated files in different locations.</p>
+<p>This policy was introduced in CMake version 3.30. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0167</h3>
+<p>Added in version 3.30.</p>
+
+<p>The <b>FindBoost</b> &lt;#module:FindBoost&gt; module is removed.</p>
+<p>CMake 3.29 and below provide a <b>FindBoost</b> module, but it needs constant updates to keep up with upstream Boost releases. Upstream Boost 1.70 and above provide a <b>BoostConfig.cmake</b> package configuration file. <b>find_package(Boost CONFIG)</b> finds the upstream package directly, without the find module.</p>
+<p>CMake 3.30 and above prefer to not provide the <b>FindBoost</b> module so that <b>find_package(Boost)</b> calls, without the <b>CONFIG</b> or <b>NO_MODULE</b> options, find the upstream <b>BoostConfig.cmake</b> directly. This policy provides compatibility for projects that have not been ported to use the upstream Boost package.</p>
+<p>The <b>OLD</b> behavior of this policy is for <b>find_package(Boost)</b> to load CMake's <b>FindBoost</b> &lt;#module:FindBoost&gt; module. The <b>NEW</b> behavior is for <b>find_package(Boost)</b> to search for the upstream <b>BoostConfig.cmake</b>.</p>
+<p>This policy was introduced in CMake version 3.30. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake warns, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0166</h3>
+<p>Added in version 3.30.</p>
+
+<p><b>TARGET_PROPERTY</b> &lt;#genex:TARGET_PROPERTY&gt; evaluates link properties transitively over private dependencies of static libraries.</p>
+<p>In CMake 3.29 and below, the <b>TARGET_PROPERTY</b> &lt;#genex:TARGET_PROPERTY&gt; generator expression evaluates properties <b>INTERFACE_LINK_OPTIONS</b> &lt;#prop_tgt:INTERFACE_LINK_OPTIONS&gt;, <b>INTERFACE_LINK_DIRECTORIES</b> &lt;#prop_tgt:INTERFACE_LINK_DIRECTORIES&gt;, and <b>INTERFACE_LINK_DEPENDS</b> &lt;#prop_tgt:INTERFACE_LINK_DEPENDS&gt; as if they were Transitive Compile Properties &lt;#transitive-compile-properties&gt; rather than Transitive Link Properties &lt;#transitive-link-properties&gt;, even when policy <b>CMP0099</b> &lt;#policy:CMP0099&gt; is set to <b>NEW</b>. Private dependencies of static libraries, which appear in their <b>INTERFACE_LINK_LIBRARIES</b> &lt;#prop_tgt:INTERFACE_LINK_LIBRARIES&gt; guarded by <b>LINK_ONLY</b> &lt;#genex:LINK_ONLY&gt; generator expressions, are not followed. This is inconsistent with evaluation of the same target properties during buildsystem generation.</p>
+<p>CMake 3.30 and above prefer that <b>TARGET_PROPERTY</b> &lt;#genex:TARGET_PROPERTY&gt; evaluates properties <b>INTERFACE_LINK_OPTIONS</b> &lt;#prop_tgt:INTERFACE_LINK_OPTIONS&gt;, <b>INTERFACE_LINK_DIRECTORIES</b> &lt;#prop_tgt:INTERFACE_LINK_DIRECTORIES&gt;, and <b>INTERFACE_LINK_DEPENDS</b> &lt;#prop_tgt:INTERFACE_LINK_DEPENDS&gt; as Transitive Link Properties &lt;#transitive-link-properties&gt; such that private dependencies of static libraries, which appear in their <b>INTERFACE_LINK_LIBRARIES</b> &lt;#prop_tgt:INTERFACE_LINK_LIBRARIES&gt; guarded by <b>LINK_ONLY</b> &lt;#genex:LINK_ONLY&gt; generator expressions, are followed. This policy provides compatibility for projects that have not been updated to expect the new behavior.</p>
+<p>The <b>OLD</b> behavior for this policy is for <b>TARGET_PROPERTY</b> &lt;#genex:TARGET_PROPERTY&gt; to evaluate properties <b>INTERFACE_LINK_OPTIONS</b> &lt;#prop_tgt:INTERFACE_LINK_OPTIONS&gt;, <b>INTERFACE_LINK_DIRECTORIES</b> &lt;#prop_tgt:INTERFACE_LINK_DIRECTORIES&gt;, and <b>INTERFACE_LINK_DEPENDS</b> &lt;#prop_tgt:INTERFACE_LINK_DEPENDS&gt; as if they were Transitive Compile Properties &lt;#transitive-compile-properties&gt; by not following private dependencies of static libraries. The <b>NEW</b> behavior for this policy is to evaluate them as Transitive Link Properties &lt;#transitive-link-properties&gt; by following private dependencies of static libraries.</p>
+<p>This policy was introduced in CMake version 3.30. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0165</h3>
+<p>Added in version 3.30.</p>
+
+<p><b>enable_language()</b> &lt;#command:enable_language&gt; must not be called before <b>project()</b> &lt;#command:project&gt;.</p>
+<p>In CMake 3.29 and below, if a project called <b>enable_language()</b> &lt;#command:enable_language&gt; before the first call to <b>project()</b> &lt;#command:project&gt;, the language would be enabled but possibly using unset details that were expected to be set. In CMake 3.30 and above, <b>enable_language()</b> &lt;#command:enable_language&gt; prefers to reject this case and stop with a fatal error instead if it detects that <b>project()</b> &lt;#command:project&gt; has not yet been called. This policy provides compatibility for projects that happened to work when <b>enable_language()</b> &lt;#command:enable_language&gt; was called before <b>project()</b> &lt;#command:project&gt; and have not been updated to call these commands in the required order.</p>
+<p>The <b>OLD</b> behavior for this policy is to allow <b>enable_language()</b> &lt;#command:enable_language&gt; to be called before <b>project()</b> &lt;#command:project&gt;. The <b>NEW</b> behavior for this policy is to fail with a fatal error in such cases.</p>
+<p>This policy was introduced in CMake version 3.30. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake warns, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0164</h3>
+<p>Added in version 3.30.</p>
+
+<p><b>add_library()</b> &lt;#command:add_library&gt; rejects <b>SHARED</b> libraries when not supported by the platform.</p>
+<p>In CMake 3.29 and below, on platforms that do not support shared libraries (<b>TARGET_SUPPORTS_SHARED_LIBS</b> &lt;#prop_gbl:TARGET_SUPPORTS_SHARED_LIBS&gt; is false), the <b>add_library()</b> &lt;#command:add_library&gt; command automatically converts <b>SHARED</b> libraries to <b>STATIC</b> libraries to help users build projects on such platforms. However, the semantics of shared and static libraries are different enough that such automatic conversion cannot work in general. Projects using shared libraries need to be ported to such platforms on a case-by-case basis.</p>
+<p>In CMake 3.30 and above, <b>add_library()</b> &lt;#command:add_library&gt; prefers to reject creation of shared libraries on platforms that do not support them, and fail with a fatal error message. This policy provides compatibility for projects that happened to work with the automatic conversion to static libraries and have not been updated with an explicit port.</p>
+<p>The <b>OLD</b> behavior for this policy is to implicitly create a static library with a developer warning. The <b>NEW</b> behavior for this policy is to fail.</p>
+<p>This policy was introduced in CMake version 3.30. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn about the behavior change, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0163</h3>
+<p>Added in version 3.30.</p>
+
+<p>The <b>GENERATED</b> &lt;#prop_sf:GENERATED&gt; source file property is now visible in all directories.</p>
+<p>In CMake 3.29 and below, the <b>GENERATED</b> &lt;#prop_sf:GENERATED&gt; source file property, like other source file properties, was scoped in every directory separately. Although policy <b>CMP0118</b> &lt;#policy:CMP0118&gt; allowed sources marked <b>GENERATED</b> in one directory to be used in other directories without manually marking them as <b>GENERATED</b> again, the <b>GENERATED</b> property was still not visible to <b>get_property()</b> &lt;#command:get_property&gt; and <b>get_source_file_property()</b> &lt;#command:get_source_file_property&gt; calls.</p>
+<p>Whether or not a source file is generated is an all-or-nothing global property of the source: a source is either generated or it is not. CMake 3.30 and above prefer to treat the <b>GENERATED</b> &lt;#prop_sf:GENERATED&gt; source file property as globally scoped. Once it is set in one directory, it is immediately visible to <b>get_property()</b> &lt;#command:get_property&gt; and <b>get_source_file_property()</b> &lt;#command:get_source_file_property&gt; calls in other directories. This policy provides compatibility for projects that have not been updated for this behavior.</p>
+<p>The <b>OLD</b> behavior of this policy is for the <b>GENERATED</b> source file property to be visible only in the directories in which it is set. The <b>NEW</b> behavior of this policy is to allow the <b>GENERATED</b> source file property to be visible in all directories once set in any directory. Furthermore, the <b>NEW</b> behavior of this policy implies the <b>NEW</b> behavior of policy <b>CMP0118</b> &lt;#policy:CMP0118&gt;: the <b>GENERATED</b> property may be set only to boolean values, and may not be turned off once turned on.</p>
+<p>This policy was introduced in CMake version 3.30. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0162</h3>
+<p>Added in version 3.30.</p>
+
+<p>Visual Studio Generators &lt;#visual-studio-generators&gt; add <b>UseDebugLibraries</b> indicators by default.</p>
+<p>The &quot;Use Debug Libraries&quot; setting in Visual Studio projects indicates what configurations are considered debug configurations. In standalone projects, this may affect MSBuild's default selection of MSVC runtime library, optimization flags, runtime checks, and similar settings. CMake typically generates all those settings explicitly based on the project's specification, so CMake 3.29 and below do not write any <b>UseDebugLibraries</b> indicators to <b>.vcxproj</b> files.</p>
+<p>CMake 3.30 and above prefer to write <b>UseDebugLibraries</b> indicators because they are useful for reference by both humans and tools, and may also affect the behavior of platform-specific SDKs. The indicator for each configuration of a target is determined as follows:</p> <ul> <li>If the target compiles sources for a known MSVC runtime library (such as that specified by <b>MSVC_RUNTIME_LIBRARY</b> &lt;#prop_tgt:MSVC_RUNTIME_LIBRARY&gt;), then <b>UseDebugLibraries</b> is <b>true</b> for configurations that compile for a &quot;Debug&quot; runtime library, and <b>false</b> for others.</li> <li>Otherwise, such as in targets created by <b>add_custom_target()</b> &lt;#command:add_custom_target&gt;, <b>UseDebugLibraries</b> is <b>true</b> for the <b>Debug</b> configuration, and <b>false</b> for others.</li>
+</ul><p>This policy provides compatibility for projects that have not been updated to expect the indicators. The policy setting is recorded by each target as it is created and used to determine the default behavior for that target's <b>.vcxproj</b> file.</p>
+<p>The <b>OLD</b> behavior for this policy is to not generate <b>UseDebugLibraries</b> indicators by default. The <b>NEW</b> behavior for this policy is to generate <b>UseDebugLibraries</b> indicators by default.</p>
+<p>If the <b>CMAKE_VS_USE_DEBUG_LIBRARIES</b> &lt;#variable:CMAKE_VS_USE_DEBUG_LIBRARIES&gt; variable and/or <b>VS_USE_DEBUG_LIBRARIES</b> &lt;#prop_tgt:VS_USE_DEBUG_LIBRARIES&gt; target property is set, it explicitly controls <b>UseDebugLibraries</b> generation regardless of this policy.</p>
+<p>This policy was introduced in CMake version 3.30. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>Policies Introduced by CMake 3.29</h3> <h3>CMP0161</h3>
+<p>Added in version 3.29.</p>
+
+<p>The <b>CPACK_PRODUCTBUILD_DOMAINS</b> &lt;#variable:CPACK_PRODUCTBUILD_DOMAINS&gt; variable defaults to true.</p>
+<p>Before CMake 3.29, the <b>CPACK_PRODUCTBUILD_DOMAINS</b> &lt;#variable:CPACK_PRODUCTBUILD_DOMAINS&gt; variable is unset by default. When using the <b>CPack productbuild Generator</b> &lt;#cpack_gen:CPack productbuild Generator&gt;, this disables the use of the <b>domains</b> attribute in the productbuild Distribution XML, and falls back to the <b>auth</b> attribute instead. These attributes control where a productbuild package is allowed to be installed. But the <b>auth</b> attribute has been deprecated by Apple, so projects should migrate to using <b>domains</b> instead.</p>
+<p>CMake 3.29 and above prefer to use a default value of true for <b>CPACK_PRODUCTBUILD_DOMAINS</b> &lt;#variable:CPACK_PRODUCTBUILD_DOMAINS&gt;, which means <b>domains</b> will be used by default unless the project explicitly sets <b>CPACK_PRODUCTBUILD_DOMAINS</b> &lt;#variable:CPACK_PRODUCTBUILD_DOMAINS&gt; to false. This policy provides compatibility with projects that enabled the <b>CPack productbuild Generator</b> &lt;#cpack_gen:CPack productbuild Generator&gt;, but did not explicitly set <b>CPACK_PRODUCTBUILD_DOMAINS</b> &lt;#variable:CPACK_PRODUCTBUILD_DOMAINS&gt;.</p>
+<p>The <b>OLD</b> behavior for this policy is to leave <b>CPACK_PRODUCTBUILD_DOMAINS</b> &lt;#variable:CPACK_PRODUCTBUILD_DOMAINS&gt; unset if it hasn't been set. The <b>NEW</b> behavior for this policy is to use a default value of true for <b>CPACK_PRODUCTBUILD_DOMAINS</b> &lt;#variable:CPACK_PRODUCTBUILD_DOMAINS&gt;.</p>
+<p>This policy was introduced in CMake version 3.29. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake warns, and uses <b>OLD</b> behavior.</p>
+<p>Note that a warning will only be emitted if the <b>CPACK_BINARY_PRODUCTBUILD</b> &lt;#variable:CPACK_BINARY_&lt;GENNAME&gt;&gt; variable is set to true and the project is being built for an Apple platform.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0160</h3>
+<p>Added in version 3.29.</p>
+
+<p>More read-only target properties now error when trying to set them.</p>
+<p>The <b>set_target_properties()</b> &lt;#command:set_target_properties&gt; and <b>set_property()</b> &lt;#command:set_property&gt; commands are intended to error out on all read-only properties. However, CMake 3.28 and below only did this for the following properties:</p> <ul> <li><b>HEADER_SETS</b> &lt;#prop_tgt:HEADER_SETS&gt;</li> <li><b>INTERFACE_HEADER_SETS</b> &lt;#prop_tgt:INTERFACE_HEADER_SETS&gt;</li> <li><b>IMPORTED_GLOBAL</b> &lt;#prop_tgt:IMPORTED_GLOBAL&gt;</li> <li><b>MANUALLY_ADDED_DEPENDENCIES</b> &lt;#prop_tgt:MANUALLY_ADDED_DEPENDENCIES&gt;</li> <li><b>NAME</b> &lt;#prop_tgt:NAME&gt;</li> <li><b>TYPE</b> &lt;#prop_tgt:TYPE&gt;</li>
+</ul><p>This policy enforces the read-only nature of the following target properties:</p> <ul> <li><b>ALIAS_GLOBAL</b> &lt;#prop_tgt:ALIAS_GLOBAL&gt;</li> <li><b>BINARY_DIR</b> &lt;#prop_tgt:BINARY_DIR&gt;</li> <li><b>CXX_MODULE_SETS</b> &lt;#prop_tgt:CXX_MODULE_SETS&gt;</li> <li><b>IMPORTED</b> &lt;#prop_tgt:IMPORTED&gt;</li> <li><b>INTERFACE_CXX_MODULE_SETS</b> &lt;#prop_tgt:INTERFACE_CXX_MODULE_SETS&gt;</li> <li><b>LOCATION</b> &lt;#prop_tgt:LOCATION&gt;</li> <li><b>LOCATION_&lt;CONFIG&gt;</b> &lt;#prop_tgt:LOCATION_&lt;CONFIG&gt;&gt;</li> <li><b>SOURCE_DIR</b> &lt;#prop_tgt:SOURCE_DIR&gt;</li>
+</ul><p>The <b>OLD</b> behavior for this policy is to only error out for the properties <b>MANUALLY_ADDED_DEPENDENCIES</b> &lt;#prop_tgt:MANUALLY_ADDED_DEPENDENCIES&gt;, <b>NAME</b> &lt;#prop_tgt:NAME&gt;, and <b>TYPE</b> &lt;#prop_tgt:TYPE&gt;. The <b>NEW</b> behavior for this policy is to error out on all target properties that are documented as read-only.</p>
+<p>This policy was introduced in CMake version 3.29. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake warns, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0159</h3>
+<p>Added in version 3.29.</p>
+
+<p><b>file(STRINGS)</b> &lt;#strings&gt; with <b>REGEX</b> updates <b>CMAKE_MATCH_&lt;n&gt;</b> &lt;#variable:CMAKE_MATCH_&lt;n&gt;&gt;.</p>
+<p>In CMake 3.28 and below the <b>file(STRINGS)</b> &lt;#strings&gt; command's <b>REGEX</b> option does not affect <b>CMAKE_MATCH_&lt;n&gt;</b> &lt;#variable:CMAKE_MATCH_&lt;n&gt;&gt; variables. CMake 3.29 and above prefer to update the <b>CMAKE_MATCH_&lt;n&gt;</b> &lt;#variable:CMAKE_MATCH_&lt;n&gt;&gt; variables using captures from the last match in the file, similar to the <b>string(REGEX MATCHALL)</b> &lt;#regex-matchall&gt; command. This policy provides compatibility for projects that have not been updated to expect the behavior.</p>
+<p>The <b>OLD</b> behavior for this policy is for <b>file(STRINGS)</b> &lt;#strings&gt; with <b>REGEX</b> to not store capture groups in <b>CMAKE_MATCH_&lt;n&gt;</b> &lt;#variable:CMAKE_MATCH_&lt;n&gt;&gt; variables. The <b>NEW</b> behavior is to store the capture groups.</p>
+<p>This policy was introduced in CMake version 3.29. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0158</h3>
+<p>Added in version 3.29.</p>
+
+<p><b>add_test()</b> &lt;#command:add_test&gt; honors <b>CMAKE_CROSSCOMPILING_EMULATOR</b> &lt;#variable:CMAKE_CROSSCOMPILING_EMULATOR&gt; only when <b>cross-compiling</b> &lt;#variable:CMAKE_CROSSCOMPILING&gt;.</p>
+<p>In CMake 3.28 and below, <b>add_test()</b> &lt;#command:add_test&gt; unconditionally used the <b>CROSSCOMPILING_EMULATOR</b> &lt;#prop_tgt:CROSSCOMPILING_EMULATOR&gt; target property (initialized by the <b>CMAKE_CROSSCOMPILING_EMULATOR</b> &lt;#variable:CMAKE_CROSSCOMPILING_EMULATOR&gt; variable) to run test commands naming executable targets. CMake 3.29 and above prefer to use the emulator only when the <b>CMAKE_CROSSCOMPILING</b> &lt;#variable:CMAKE_CROSSCOMPILING&gt; variable is enabled. The <b>CMAKE_TEST_LAUNCHER</b> &lt;#variable:CMAKE_TEST_LAUNCHER&gt; variable may be used instead when not cross-compiling. This policy provides compatibility for projects that have not been updated.</p>
+<p>The <b>OLD</b> behavior for this policy is for <b>add_test()</b> &lt;#command:add_test&gt; to use the <b>CROSSCOMPILING_EMULATOR</b> &lt;#prop_tgt:CROSSCOMPILING_EMULATOR&gt; target property unconditionally. The <b>NEW</b> behavior for this policy is for <b>add_test()</b> &lt;#command:add_test&gt; to use the <b>CROSSCOMPILING_EMULATOR</b> &lt;#prop_tgt:CROSSCOMPILING_EMULATOR&gt; target property only when <b>cross-compiling</b> &lt;#variable:CMAKE_CROSSCOMPILING&gt;.</p>
+<p>This policy was introduced in CMake version 3.29. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0157</h3>
+<p>Added in version 3.29.</p>
+
+<p>Swift compilation mode is selected by an abstraction.</p>
+<p>The Swift compiler can compile modules in different modes. The desired build mode depends whether the developer is iterating and wants to incrementally make changes, or if they are building a release for distribution and want more optimizations applied to the resulting binary.</p>
+<p>CMake versions 3.26 through 3.28 build Swift binaries with whole-module optimizations enabled when configured in a non-debug build type. For CMake versions earlier than 3.26, the developer needs to specify the necessary flag manually for the Ninja Generators &lt;#ninja-generators&gt;, and cannot not specify whole-module optimizations to the <b>Xcode</b> &lt;#generator:Xcode&gt; generator.</p>
+<p>CMake versions 3.29 and above prefer to set the compilation mode using the <b>Swift_COMPILATION_MODE</b> &lt;#prop_tgt:Swift_COMPILATION_MODE&gt; target property, which can be initialized by the <b>CMAKE_Swift_COMPILATION_MODE</b> &lt;#variable:CMAKE_Swift_COMPILATION_MODE&gt; variable.</p>
+<p>This policy provides compatibility for projects that have not been updated. The policy setting takes effect as of the first <b>project()</b> &lt;#command:project&gt; or <b>enable_language()</b> &lt;#command:enable_language&gt; command that enables the <b>Swift</b> language.</p>
+<p><b>Note:</b></p> <p>Once the policy has taken effect at the top of a project, that choice must be used throughout the tree. In projects that have nested projects in subdirectories, be sure to convert everything together.</p><p>The <b>OLD</b> behavior for this policy builds all Swift targets in <b>wholemodule</b> mode for non-debug configurations. Ninja Generators &lt;#ninja-generators&gt; prepend the <b>-wmo</b> flag to the default set of Swift flags. The <b>Xcode</b> &lt;#generator:Xcode&gt; generator sets the <b>SWIFT_COMPILATION_MODE</b> attribute to <b>wholemodule</b> in the generated Xcode project file.</p>
+<p>The <b>NEW</b> behavior for this policy is to apply the compilation mode specified in the <b>Swift_COMPILATION_MODE</b> &lt;#prop_tgt:Swift_COMPILATION_MODE&gt; target property, initialized as each target is created by the <b>CMAKE_Swift_COMPILATION_MODE</b> &lt;#variable:CMAKE_Swift_COMPILATION_MODE&gt; variable.</p>
+<p>This policy was introduced in CMake version 3.29. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0156</h3>
+<p>Added in version 3.29.</p>
+
+<p>De-duplicate libraries on link lines based on linker capabilities.</p>
+<p>Traditional linkers maintain a set of undefined symbols during linking. The linker processes each file in the order in which it appears on the command line, until the set of undefined symbols becomes empty. An object file is linked into the output object when it is encountered, with its undefined symbols added to the set. Upon encountering an archive file a traditional linker searches the objects contained therein, and processes those that satisfy symbols in the unresolved set.</p>
+<p>Handling mutually dependent archives may be awkward when using a traditional linker. Archive files may have to be specified multiple times.</p>
+<p>Some linkers (for instance Apple or Windows linkers, as well as <b>LLVM LLD</b>) record all symbols found in objects and archives as they iterate over command line arguments. When one of these linkers encounters an undefined symbol that can be resolved by an object file contained in a previously processed archive file, it immediately extracts and links it into the output object.</p>
+<p>CMake 3.28 and below may generate link lines that repeat static libraries as a traditional linker would need, even when using a linker that does not need it. They may also de-duplicate shared libraries by keeping their last occurrence, which on Windows platforms can change DLL load order.</p>
+<p>CMake 3.29 and above prefer to apply different strategies based on linker capabilities. So, when targeting Apple and Windows platforms, all libraries are de-duplicated. Moreover, on Windows platforms, libraries are de-duplicated by keeping their first occurrence, thus respecting the project-specified order. This policy provides compatibility with projects that have not been updated to expect the latter behavior.</p>
+<p><b>Note:</b></p> <p>When this policy is set to <b>NEW</b>, the policy <b>CMP0179</b> &lt;#policy:CMP0179&gt; controls which occurrence of the static libraries is kept when they are de-duplicated.</p><p>The <b>OLD</b> behavior for this policy is to always repeat static libraries as if using a traditional linker, and always de-duplicate shared libraries by keeping the last occurrence of each. The <b>NEW</b> behavior for this policy is to apply different strategies based on linker capabilities.</p>
+<p>This policy was introduced in CMake version 3.29. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>Policies Introduced by CMake 3.28</h3> <h3>CMP0155</h3>
+<p>Added in version 3.28.</p>
+
+<p>C++ sources in targets with at least C++20 are scanned for imports when supported.</p>
+<p>CMake 3.27 and below assume that C++ sources do not <b>import</b> modules. CMake 3.28 and above prefer to assume that C++ sources in targets using C++20 or higher might <b>import</b> modules, and must be scanned before compiling, unless explicitly disabled. This policy provides compatibility for projects that use C++20 or higher, without modules, that have not been updated to turn off scanning, e.g., via the <b>CMAKE_CXX_SCAN_FOR_MODULES</b> &lt;#variable:CMAKE_CXX_SCAN_FOR_MODULES&gt; variable. See the <b>cmake-cxxmodules(7)</b> &lt;#manual:cmake-cxxmodules(7)&gt; manual for more details on C++ module support.</p>
+<p>The <b>OLD</b> behavior for this policy is to assume that C++ 20 and newer sources do not import modules. The <b>NEW</b> behavior for this policy is to assume that C++ 20 and newer files may import modules if the compiler understands how to scan for their dependencies, and need to be scanned.</p>
+<p>This policy was introduced in CMake version 3.28. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0154</h3>
+<p>Added in version 3.28.</p>
+
+<p>Generated files are private by default in targets using File Sets &lt;#file-sets&gt;.</p>
+<p>CMake 3.27 and below assume that any file generated as an output or byproduct of <b>add_custom_command()</b> &lt;#command:add_custom_command&gt; or <b>add_custom_target()</b> &lt;#command:add_custom_target&gt; may be a public header file meant for inclusion by dependents' source files. This requires Ninja Generators &lt;#ninja-generators&gt; to add conservative order-only dependencies that prevent a target's source files from compiling before custom commands from the target's dependencies are finished, even if those custom commands only produce sources private to their own target.</p>
+<p>File Sets &lt;#file-sets&gt;, introduced by CMake 3.23, provide a way to express the visibility of generated header files. CMake 3.28 and above prefer to assume that, in targets using file sets, generated files are private to their own target by default. Generated public headers must be specified as members of a <b>PUBLIC</b> (or <b>INTERFACE</b>) <b>FILE_SET</b>, typically of type <b>HEADERS</b>. With this information, Ninja Generators &lt;#ninja-generators&gt; may omit the above-mentioned conservative dependencies and produce more efficient build graphs. Dependents to such targets may also prune dependencies to such targets when using the <b>OPTIMIZE_DEPENDENCIES</b> &lt;#prop_tgt:OPTIMIZE_DEPENDENCIES&gt; target property.</p>
+<p>Additionally, if the custom command's output is a member of a file set of type <b>CXX_MODULES</b>, it will additionally not be required to exist before compiling other sources in the same target. Since these files should not be included at compile time directly, they may not be implicitly required to exist for other compilation rules.</p>
+<p>This policy provides compatibility for projects using file sets in targets with generated header files that have not been updated. Such projects should be updated to express generated public headers in a file set. For example:</p> 
+<pre>add_custom_command(
+  OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/foo.h
+  ...
+)
+target_sources(foo
+  PUBLIC FILE_SET HEADERS
+    BASE_DIRS ${CMAKE_CURRENT_BINARY_DIR}
+    FILES     ${CMAKE_CURRENT_BINARY_DIR}/foo.h
+)
+</pre>
+<p>The <b>OLD</b> behavior for this policy is to assume generated files are public, even in targets using file sets, and for Ninja Generators &lt;#ninja-generators&gt; to produce conservative build graphs. The <b>NEW</b> behavior for this policy is to assume generated files are private in targets using file sets, and for Ninja Generators &lt;#ninja-generators&gt; to produce more efficient build graphs.</p>
+<p>This policy was introduced in CMake version 3.28. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0153</h3>
+<p>Added in version 3.28.</p>
+
+<p>The <b>exec_program()</b> &lt;#command:exec_program&gt; command should not be called.</p>
+<p>This command has long been superseded by the <b>execute_process()</b> &lt;#command:execute_process&gt; command and has been deprecated since CMake 3.0.</p>
+<p>CMake &gt;= 3.28 prefer that this command never be called. The <b>OLD</b> behavior for this policy is to allow the command to be called. The <b>NEW</b> behavior for this policy is to issue a <b>FATAL_ERROR</b> when the command is called.</p>
+<p>This policy was introduced in CMake version 3.28. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake warns, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0152</h3>
+<p>Added in version 3.28.</p>
+
+<p><b>file(REAL_PATH)</b> &lt;#real-path&gt; resolves symlinks before collapsing ../ components.</p>
+<p>In CMake 3.27 and below, <b>file(REAL_PATH)</b> &lt;#real-path&gt; collapsed any <b>../</b> components in a path before resolving symlinks. This produced incorrect results when the <b>../</b> collapsed away a symlink.</p>
+<p>The <b>OLD</b> behavior for this policy is to collapse <b>../</b> components before resolving symlinks. The <b>NEW</b> behavior for this policy is to resolve all symlinks before collapsing <b>../</b> components.</p>
+<p>This policy was introduced in CMake version 3.28. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake warns, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>Policies Introduced by CMake 3.27</h3> <h3>CMP0151</h3>
+<p>Added in version 3.27.</p>
+
+<p>AUTOMOC include directory is a system include directory by default.</p>
+<p>Headers generated for AUTOMOC &lt;#qt-automoc&gt; are placed in target-specific include directories. CMake 3.26 and older added these as normal include directories. CMake 3.27 and newer prefer to add them as system include directories. This policy provides compatibility for projects that have not been updated to expect this.</p>
+<p>If the <b>AUTOGEN_USE_SYSTEM_INCLUDE</b> &lt;#prop_tgt:AUTOGEN_USE_SYSTEM_INCLUDE&gt; target property is set, perhaps via the <b>CMAKE_AUTOGEN_USE_SYSTEM_INCLUDE</b> &lt;#variable:CMAKE_AUTOGEN_USE_SYSTEM_INCLUDE&gt; variable, then its value is used regardless of the setting of this policy.</p>
+<p>The <b>OLD</b> behavior for this policy is to add autogen include directory to the target's include directories. The <b>NEW</b> behavior for this policy is to add autogen include directory to the target's system include directories.</p>
+<p>This policy was introduced in CMake version 3.27. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0150</h3>
+<p>Added in version 3.27.</p>
+
+<p><b>ExternalProject_Add()</b> &lt;#command:externalproject_add&gt; and <b>FetchContent_Declare()</b> &lt;#command:fetchcontent_declare&gt; commands treat relative <b>GIT_REPOSITORY</b> paths as being relative to the parent project's remote.</p>
+<p>Earlier versions of these commands always treated relative paths in <b>GIT_REPOSITORY</b> as local paths, but the base directory it was treated as relative to was both undocumented and unintuitive. The <b>OLD</b> behavior for this policy is to interpret relative paths used for <b>GIT_REPOSITORY</b> as local paths relative to the following:</p> <ul> <li>The parent directory of <b>SOURCE_DIR</b> for <b>ExternalProject_Add()</b> &lt;#command:externalproject_add&gt;.</li> <li><b>FETCHCONTENT_BASE_DIR</b> for <b>FetchContent_Declare()</b> &lt;#command:fetchcontent_declare&gt;.</li>
+</ul><p>The <b>NEW</b> behavior is to determine the remote from the parent project and interpret the path relative to that remote. The value of <b>CMAKE_CURRENT_SOURCE_DIR</b> &lt;#variable:CMAKE_CURRENT_SOURCE_DIR&gt; when <b>ExternalProject_Add()</b> &lt;#command:externalproject_add&gt; or <b>FetchContent_Declare()</b> &lt;#command:fetchcontent_declare&gt; is called determines the parent project. The remote is selected according to the following (the first match is used):</p> <ul> <li>If the parent project is checked out on a branch with an upstream remote defined, use that remote.</li> <li>If only one remote is defined, use that remote.</li> <li>If multiple remotes are defined and one of them is named <b>origin</b>, use <b>origin</b>'s remote but also issue a warning.</li>
+</ul><p>If an appropriate remote cannot be determined from the above, a fatal error will be raised.</p>
+<p>This policy was introduced in CMake version 3.27. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake warns when a relative path is encountered, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0149</h3>
+<p>Added in version 3.27.</p>
+
+<p>Visual Studio Generators &lt;#visual-studio-generators&gt; select latest Windows SDK by default.</p>
+<p>Visual Studio Generators select a Windows SDK version to put in the <b>WindowsTargetPlatformVersion</b> setting in <b>.vcxproj</b> files. CMake sets the <b>CMAKE_VS_WINDOWS_TARGET_PLATFORM_VERSION</b> &lt;#variable:CMAKE_VS_WINDOWS_TARGET_PLATFORM_VERSION&gt; variable to the selected SDK version.</p>
+<p>Prior to CMake 3.27, the SDK version was always selected by the value of the <b>CMAKE_SYSTEM_VERSION</b> &lt;#variable:CMAKE_SYSTEM_VERSION&gt; variable. Users or toolchain files could set that variable to one of the exact Windows SDK versions available on the host system. Since <b>CMAKE_SYSTEM_VERSION</b> &lt;#variable:CMAKE_SYSTEM_VERSION&gt; defaults to <b>CMAKE_HOST_SYSTEM_VERSION</b> &lt;#variable:CMAKE_HOST_SYSTEM_VERSION&gt;, and it is not guaranteed that a matching Windows SDK version is available, CMake had to fall back to using the latest Windows SDK version if no exact match was available. This approach was problematic:</p> <ul> <li>The latest Windows SDK might or might not be selected based on whether the host version of Windows happens to match an available SDK version.</li> <li>An old Windows SDK version might be selected that has not been updated for newer language standards such as C11.</li>
+</ul><p>CMake 3.27 and higher prefer to ignore the exact value of <b>CMAKE_SYSTEM_VERSION</b> &lt;#variable:CMAKE_SYSTEM_VERSION&gt; and by default select the latest SDK version available. An exact SDK version may be specified explicitly using a <b>version=</b> field in the <b>CMAKE_GENERATOR_PLATFORM</b> &lt;#variable:CMAKE_GENERATOR_PLATFORM&gt; variable. See Visual Studio Platform Selection &lt;#visual-studio-platform-selection&gt;.</p>
+<p>This policy provides compatibility for projects, toolchain files, and build scripts that have not been ported away from using <b>CMAKE_SYSTEM_VERSION</b> &lt;#variable:CMAKE_SYSTEM_VERSION&gt; to specify an exact SDK version.</p>
+<p><b>Note:</b></p> <p>This policy must be set before the first <b>project()</b> &lt;#command:project&gt; or <b>enable_language()</b> &lt;#command:enable_language&gt; command invocation at the top of the project. That is when Visual Studio Generators &lt;#visual-studio-generators&gt; select a Windows SDK.</p><p>The <b>OLD</b> behavior for this policy is to use the exact value of <b>CMAKE_SYSTEM_VERSION</b> &lt;#variable:CMAKE_SYSTEM_VERSION&gt; if possible. The <b>NEW</b> behavior for this policy is to ignore it.</p>
+<p>This policy was introduced in CMake version 3.27. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0148</h3>
+<p>Added in version 3.27.</p>
+
+<p>The <b>FindPythonInterp</b> &lt;#module:FindPythonInterp&gt; and <b>FindPythonLibs</b> &lt;#module:FindPythonLibs&gt; modules are removed.</p>
+<p>These modules have been deprecated since CMake 3.12. CMake 3.27 and above prefer to not provide the modules. This policy provides compatibility for projects that have not been ported away from them.</p>
+<p>Projects using the <b>FindPythonInterp</b> &lt;#module:FindPythonInterp&gt; and/or <b>FindPythonLibs</b> &lt;#module:FindPythonLibs&gt; modules should be updated to use one of their replacements:</p> <ul> <li><b>FindPython3</b> &lt;#module:FindPython3&gt;</li> <li><b>FindPython2</b> &lt;#module:FindPython2&gt;</li> <li><b>FindPython</b> &lt;#module:FindPython&gt;</li>
+</ul><p>The <b>OLD</b> behavior of this policy is for <b>find_package(PythonInterp)</b> and <b>find_package(PythonLibs)</b> to load the deprecated modules. The <b>NEW</b> behavior is for uses of the modules to fail as if they do not exist.</p>
+<p>This policy was introduced in CMake version 3.27. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake warns, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0147</h3>
+<p>Added in version 3.27.</p>
+
+<p>Visual Studio Generators &lt;#visual-studio-generators&gt; build custom commands in parallel.</p>
+<p>Visual Studio 15.8 (2017) and newer support building custom commands in parallel. CMake 3.27 and above prefer to enable this behavior by adding a <b>BuildInParallel</b> setting to custom commands in <b>.vcxproj</b> files. This policy provides compatibility for projects that have not been updated to expect this, e.g., because their custom commands were accidentally relying on serial execution by MSBuild. To control this behavior in a more precise way, refer to <b>VS_CUSTOM_COMMAND_DISABLE_PARALLEL_BUILD</b> &lt;#prop_sf:VS_CUSTOM_COMMAND_DISABLE_PARALLEL_BUILD&gt;.</p>
+<p>The <b>OLD</b> behavior for this policy is to not add <b>BuildInParallel</b>. The <b>NEW</b> behavior for this policy is to add <b>BuildInParallel</b> for VS 15.8 and newer.</p>
+<p>This policy was introduced in CMake version 3.27. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0146</h3>
+<p>Added in version 3.27.</p>
+
+<p>The <b>FindCUDA</b> &lt;#module:FindCUDA&gt; module is removed.</p>
+<p>The <b>FindCUDA</b> &lt;#module:FindCUDA&gt; module has been deprecated since CMake 3.10. CMake 3.27 and above prefer to not provide the module. This policy provides compatibility for projects that have not been ported away from it.</p>
+<p>Projects using the <b>FindCUDA</b> &lt;#module:FindCUDA&gt; module should be updated to use CMake's first-class <b>CUDA</b> language support. List <b>CUDA</b> among the languages named in the top-level call to the <b>project()</b> &lt;#command:project&gt; command, or call the <b>enable_language()</b> &lt;#command:enable_language&gt; command with <b>CUDA</b>. Then one can add CUDA (<b>.cu</b>) sources directly to targets, similar to other languages.</p>
+<p>The <b>OLD</b> behavior of this policy is for <b>find_package(CUDA)</b> to load the deprecated module. The <b>NEW</b> behavior is for uses of the module to fail as if it does not exist.</p>
+<p>This policy was introduced in CMake version 3.27. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake warns, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0145</h3>
+<p>Added in version 3.27.</p>
+
+<p>The <b>Dart</b> &lt;#module:Dart&gt; and <b>FindDart</b> &lt;#module:FindDart&gt; modules are removed.</p>
+<p>These modules were added very early in CMake's development to support driving tests with a &quot;DART&quot; tool, but DART has not been distributed or maintained for many years. Projects would <b>include(Dart)</b> to use it, and the <b>Dart</b> module would run <b>find_package(Dart)</b> internally. Since <b><a href="/docs/linux/man/1-ctest/">ctest</a>(1)</b> &lt;#manual:<a href="/docs/linux/man/1-ctest/">ctest</a>(1)&gt; was created, the <b>Dart</b> module has just been a compatibility shim that finds <b>Dart</b> to support some legacy functionality and then forwards to the <b>CTest</b> &lt;#module:CTest&gt; module.</p>
+<p>CMake 3.27 and above prefer to not provide the <b>Dart</b> &lt;#module:Dart&gt; or <b>FindDart</b> &lt;#module:FindDart&gt; modules. This policy provides compatibility for projects that have not been ported away from them. Projects using the <b>Dart</b> module should be updated to use the <b>CTest</b> &lt;#module:CTest&gt; module directly.</p>
+<p>The <b>OLD</b> behavior of this policy is for <b>include(Dart)</b> and <b>find_package(Dart)</b> to load the deprecated modules. The <b>NEW</b> behavior is for uses of the modules to fail as if they do not exist.</p>
+<p>This policy was introduced in CMake version 3.27. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake warns, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0144</h3>
+<p>Added in version 3.27.</p>
+
+<p><b>find_package()</b> &lt;#command:find_package&gt; uses upper-case <b>&lt;PACKAGENAME&gt;_ROOT</b> variables.</p>
+<p>In CMake 3.27 and above the <b>find_package(&lt;PackageName&gt;)</b> &lt;#command:find_package&gt; command now searches prefixes specified by the upper-case <b>&lt;PACKAGENAME&gt;_ROOT</b> &lt;#variable:&lt;PACKAGENAME&gt;_ROOT&gt; CMake variable and the <b>&lt;PACKAGENAME&gt;_ROOT</b> &lt;#envvar:&lt;PACKAGENAME&gt;_ROOT&gt; environment variable in addition to the case-preserved <b>&lt;PackageName&gt;_ROOT</b> &lt;#variable:&lt;PackageName&gt;_ROOT&gt; and <b>&lt;PackageName&gt;_ROOT</b> &lt;#envvar:&lt;PackageName&gt;_ROOT&gt; variables used since policy <b>CMP0074</b> &lt;#policy:CMP0074&gt;. This policy provides compatibility with projects that have not been updated to avoid using <b>&lt;PACKAGENAME&gt;_ROOT</b> variables for other purposes.</p>
+<p>The <b>OLD</b> behavior for this policy is to ignore <b>&lt;PACKAGENAME&gt;_ROOT</b> variables if the original <b>&lt;PackageName&gt;</b> has lower-case characters. The <b>NEW</b> behavior for this policy is to use <b>&lt;PACKAGENAME&gt;_ROOT</b> variables.</p>
+<p>This policy was introduced in CMake version 3.27. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake warns, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>Policies Introduced by CMake 3.26</h3> <h3>CMP0143</h3>
+<p>Added in version 3.26.</p>
+
+<p><b>USE_FOLDERS</b> &lt;#prop_gbl:USE_FOLDERS&gt; global property is treated as <b>ON</b> by default.</p>
+<p>When using CMake 3.25 or earlier, <b>USE_FOLDERS</b> &lt;#prop_gbl:USE_FOLDERS&gt; is treated as <b>OFF</b> by default unless projects enable the feature. For example:</p> 
+<pre>cmake_minimum_required(VERSION 3.25)
+project(foobar LANGUAGES CXX)
+set_property(GLOBAL PROPERTY USE_FOLDERS ON)
+</pre>
+<p>CMake 3.26 and later prefer to enable the feature by default.</p>
+<p>Note that it is the policy setting at the <b>end</b> of the top level <b>CMakeLists.txt</b> file that matters. The policy setting applies globally to the whole project.</p>
+<p>This policy provides compatibility with projects that have not been updated to expect enabling of folders. Enabling folders causes projects to appear differently in IDEs.</p>
+<p>This policy was introduced in CMake version 3.26. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>Policies Introduced by CMake 3.25</h3> <h3>CMP0142</h3>
+<p>Added in version 3.25.</p>
+
+<p>The <b>Xcode</b> &lt;#generator:Xcode&gt; generator does not append per-config suffixes to library search paths.</p>
+<p>In CMake 3.24 and below, the <b>Xcode</b> &lt;#generator:Xcode&gt; generator preceded each entry of a library search path with a copy of itself appended with <b>$(CONFIGURATION)$(EFFECTIVE_PLATFORM_NAME)</b>. This was left from very early versions of CMake in which per-config directories were not well modeled. Such paths often do not exist, resulting in warnings from the toolchain. CMake 3.25 and above prefer to not add such library search paths. This policy provides compatibility for projects that may have been accidentally relying on the old behavior.</p>
+<p>The <b>OLD</b> behavior for this policy is to append <b>$(CONFIGURATION)$(EFFECTIVE_PLATFORM_NAME)</b> to all library search paths. The <b>NEW</b> behavior is to not modify library search paths.</p>
+<p>This policy was introduced in CMake version 3.25. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0141</h3>
+<p>Added in version 3.25.</p>
+
+<p>MSVC debug information format flags are selected by an abstraction.</p>
+<p>Compilers targeting the MSVC ABI have flags to select the debug information format. Debug information format selection typically varies with build configuration.</p>
+<p>In CMake 3.24 and below, debug information format flags are added to the default <b>CMAKE_&lt;LANG&gt;_FLAGS_&lt;CONFIG&gt;</b> &lt;#variable:CMAKE_&lt;LANG&gt;_FLAGS_&lt;CONFIG&gt;&gt; cache entries by CMake automatically. This allows users to edit their cache entries to adjust the flags. However, the presence of such default flags is problematic for projects that want to choose a different debug information format programmatically. In particular, it requires string editing of the <b>CMAKE_&lt;LANG&gt;_FLAGS_&lt;CONFIG&gt;</b> &lt;#variable:CMAKE_&lt;LANG&gt;_FLAGS_&lt;CONFIG&gt;&gt; variables with knowledge of the CMake builtin defaults so they can be replaced.</p>
+<p>CMake 3.25 and above prefer to leave the debug information format flags out of the default <b>CMAKE_&lt;LANG&gt;_FLAGS_&lt;CONFIG&gt;</b> &lt;#variable:CMAKE_&lt;LANG&gt;_FLAGS_&lt;CONFIG&gt;&gt; values and instead offer a first-class abstraction. The <b>CMAKE_MSVC_DEBUG_INFORMATION_FORMAT</b> &lt;#variable:CMAKE_MSVC_DEBUG_INFORMATION_FORMAT&gt; variable and <b>MSVC_DEBUG_INFORMATION_FORMAT</b> &lt;#prop_tgt:MSVC_DEBUG_INFORMATION_FORMAT&gt; target property may be set to select the MSVC debug information format. If they are not set, CMake enables debug information in debug configurations using the default value <b>$&lt;$&lt;CONFIG:Debug,RelWithDebInfo&gt;:ProgramDatabase&gt;</b>, if supported by the compiler, and otherwise <b>$&lt;$&lt;CONFIG:Debug,RelWithDebInfo&gt;:Embedded&gt;</b>.</p>
+<p>This policy provides compatibility with projects that have not been updated to be aware of the abstraction. The policy setting takes effect as of the first <b>project()</b> &lt;#command:project&gt; or <b>enable_language()</b> &lt;#command:enable_language&gt; command that enables a language whose compiler targets the MSVC ABI.</p>
+<p><b>Note:</b></p> <p>Once the policy has taken effect at the top of a project, that choice will be used throughout the tree. In projects that have nested projects in subdirectories, be sure to confirm if everything is working with the selected policy behavior.</p><p>The <b>OLD</b> behavior for this policy is to place MSVC debug information format flags in the default <b>CMAKE_&lt;LANG&gt;_FLAGS_&lt;CONFIG&gt;</b> &lt;#variable:CMAKE_&lt;LANG&gt;_FLAGS_&lt;CONFIG&gt;&gt; cache entries and ignore the <b>CMAKE_MSVC_DEBUG_INFORMATION_FORMAT</b> &lt;#variable:CMAKE_MSVC_DEBUG_INFORMATION_FORMAT&gt; abstraction. The <b>NEW</b> behavior for this policy is to <i>not</i> place MSVC debug information format flags in the default cache entries and use the abstraction instead.</p>
+<p>This policy was introduced in CMake version 3.25. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0140</h3>
+<p>Added in version 3.25.</p>
+
+<p>The <b>return()</b> &lt;#command:return&gt; command checks its parameters.</p>
+<p>The <b>OLD</b> behavior for this policy is to ignore any parameters given to the command. The <b>NEW</b> behavior is to check the validity of the parameters.</p>
+<p>This policy was introduced in CMake version 3.25. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake warns, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>Policies Introduced by CMake 3.24</h3> <h3>CMP0139</h3>
+<p>Added in version 3.24.</p>
+
+<p>The <b>if()</b> &lt;#command:if&gt; command supports path comparisons using <b>PATH_EQUAL</b> operator.</p>
+<p>The <b>OLD</b> behavior for this policy is to ignore the <b>PATH_EQUAL</b> operator. The <b>NEW</b> behavior is to interpret the <b>PATH_EQUAL</b> operator.</p>
+<p>This policy was introduced in CMake version 3.24. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake warns, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0138</h3>
+<p>Added in version 3.24.</p>
+
+<p><b>CheckIPOSupported</b> &lt;#module:CheckIPOSupported&gt; uses flags from calling project.</p>
+<p>The <b>CheckIPOSupported</b> &lt;#module:CheckIPOSupported&gt; module <b>check_ipo_supported()</b> &lt;#command:check_ipo_supported&gt; command compiles a test project to determine whether the toolchain supports <b>INTERPROCEDURAL_OPTIMIZATION</b> &lt;#prop_tgt:INTERPROCEDURAL_OPTIMIZATION&gt;. CMake 3.23 and below run the check with the default values of the <b>CMAKE_&lt;LANG&gt;_FLAGS</b> &lt;#variable:CMAKE_&lt;LANG&gt;_FLAGS&gt; and <b>CMAKE_&lt;LANG&gt;_FLAGS_&lt;CONFIG&gt;</b> &lt;#variable:CMAKE_&lt;LANG&gt;_FLAGS_&lt;CONFIG&gt;&gt; variables for the current environment and toolchain settings. However, some projects may modify these flag variables to add flags that affect availability of the toolchain's IPO features. CMake 3.24 and above prefer to honor the calling project's values for these variables. This policy provides compatibility for projects that have not been updated to expect this behavior.</p>
+<p>The <b>OLD</b> behavior for this policy is to ignore the calling project's values of <b>CMAKE_&lt;LANG&gt;_FLAGS</b> &lt;#variable:CMAKE_&lt;LANG&gt;_FLAGS&gt; and <b>CMAKE_&lt;LANG&gt;_FLAGS_&lt;CONFIG&gt;</b> &lt;#variable:CMAKE_&lt;LANG&gt;_FLAGS_&lt;CONFIG&gt;&gt;. The <b>NEW</b> behavior for this policy is to use the values of those variables as compiler flags in the test project.</p>
+<p>This policy was introduced in CMake version 3.24. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0137</h3>
+<p>Added in version 3.24.</p>
+
+<p><b>try_compile()</b> &lt;#command:try_compile&gt; passes platform variables in project mode.</p>
+<p>The <b>try_compile()</b> &lt;#command:try_compile&gt; command source file &lt;#try-compiling-source-files&gt; signature propagates CMake variables containing platform settings, and those specified by the <b>CMAKE_TRY_COMPILE_PLATFORM_VARIABLES</b> &lt;#variable:CMAKE_TRY_COMPILE_PLATFORM_VARIABLES&gt; variable, into the generated test project. This helps the test project drive the toolchain the same way the calling project will. In CMake 3.23 and below, the whole-project &lt;#try-compiling-whole-projects&gt; signature does not propagate platform variables automatically. CMake 3.24 and above prefer to propagate platform variables in the whole-project &lt;#try-compiling-whole-projects&gt; signature. This policy provides compatibility with projects that have not been updated to expect the behavior.</p>
+<p>The <b>OLD</b> behavior for this policy is to not pass any additional variables to the whole-project &lt;#try-compiling-whole-projects&gt; signature. The <b>NEW</b> behavior for this policy is to pass the same variables that the source file &lt;#try-compiling-source-files&gt; signature does.</p>
+<p>Regardless of the policy setting, the <b>CMAKE_TRY_COMPILE_NO_PLATFORM_VARIABLES</b> &lt;#variable:CMAKE_TRY_COMPILE_NO_PLATFORM_VARIABLES&gt; variable may be set to suppress passing the platform variables through either signature.</p>
+<p>This policy was introduced in CMake version 3.24. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0136</h3>
+<p>Added in version 3.24.</p>
+
+<p>Watcom runtime library flags are selected by an abstraction.</p>
+<p>Compilers targeting the Watcom ABI have flags to select the Watcom runtime library.</p>
+<p>In CMake 3.23 and below, Watcom runtime library selection flags are added to the default <b>CMAKE_&lt;LANG&gt;_FLAGS_&lt;CONFIG&gt;</b> &lt;#variable:CMAKE_&lt;LANG&gt;_FLAGS_&lt;CONFIG&gt;&gt; cache entries by CMake automatically. This allows users to edit their cache entries to adjust the flags. However, the presence of such default flags is problematic for projects that want to choose a different runtime library programmatically. In particular, it requires string editing of the <b>CMAKE_&lt;LANG&gt;_FLAGS_&lt;CONFIG&gt;</b> &lt;#variable:CMAKE_&lt;LANG&gt;_FLAGS_&lt;CONFIG&gt;&gt; variables with knowledge of the CMake builtin defaults so they can be replaced.</p>
+<p>CMake 3.24 and above prefer to leave the Watcom runtime library selection flags out of the default <b>CMAKE_&lt;LANG&gt;_FLAGS_&lt;CONFIG&gt;</b> &lt;#variable:CMAKE_&lt;LANG&gt;_FLAGS_&lt;CONFIG&gt;&gt; values and instead offer a first-class abstraction. The <b>CMAKE_WATCOM_RUNTIME_LIBRARY</b> &lt;#variable:CMAKE_WATCOM_RUNTIME_LIBRARY&gt; variable and <b>WATCOM_RUNTIME_LIBRARY</b> &lt;#prop_tgt:WATCOM_RUNTIME_LIBRARY&gt; target property may be set to select the Watcom runtime library. If they are not set then CMake uses the default value <b>MultiThreadedDLL</b> on Windows and <b>SingleThreaded</b> on other platforms, which is equivalent to the original flags.</p>
+<p>This policy provides compatibility with projects that have not been updated to be aware of the abstraction. The policy setting takes effect as of the first <b>project()</b> &lt;#command:project&gt; or <b>enable_language()</b> &lt;#command:enable_language&gt; command that enables a language whose compiler targets the Watcom ABI.</p>
+<p><b>Note:</b></p> <p>Once the policy has taken effect at the top of a project, that choice must be used throughout the tree. In projects that have nested projects in subdirectories, be sure to convert everything together.</p><p>The <b>OLD</b> behavior for this policy is to place Watcom runtime library flags in the default <b>CMAKE_&lt;LANG&gt;_FLAGS_&lt;CONFIG&gt;</b> &lt;#variable:CMAKE_&lt;LANG&gt;_FLAGS_&lt;CONFIG&gt;&gt; cache entries and ignore the <b>CMAKE_WATCOM_RUNTIME_LIBRARY</b> &lt;#variable:CMAKE_WATCOM_RUNTIME_LIBRARY&gt; abstraction. The <b>NEW</b> behavior for this policy is to <i>not</i> place Watcom runtime library flags in the default cache entries and use the abstraction instead.</p>
+<p>This policy was introduced in CMake version 3.24. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0135</h3>
+<p>Added in version 3.24.</p>
+
+<p>When using the <b>URL</b> download method with the <b>ExternalProject_Add()</b> &lt;#command:externalproject_add&gt; or <b>FetchContent_Declare()</b> &lt;#command:fetchcontent_declare&gt; commands, CMake 3.23 and below sets the timestamps of the extracted contents to the same as the timestamps in the archive. When the <b>URL</b> changes, the new archive is downloaded and extracted, but the timestamps of the extracted contents might not be newer than the previous contents. Anything that depends on the extracted contents might not be rebuilt, even though the contents may change.</p>
+<p>CMake 3.24 and above prefers to set the timestamps of all extracted contents to the time of the extraction. This ensures that anything that depends on the extracted contents will be rebuilt whenever the <b>URL</b> changes.</p>
+<p>The <b>DOWNLOAD_EXTRACT_TIMESTAMP</b> option to the <b>ExternalProject_Add()</b> &lt;#command:externalproject_add&gt; and <b>FetchContent_Declare()</b> &lt;#command:fetchcontent_declare&gt; commands can be used to explicitly specify how timestamps should be handled. When <b>DOWNLOAD_EXTRACT_TIMESTAMP</b> is not given, this policy controls the default behavior. The <b>OLD</b> behavior for this policy is to restore the timestamps from the archive. The <b>NEW</b> behavior sets the timestamps of extracted contents to the time of extraction.</p>
+<p>This policy was introduced in CMake version 3.24. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake warns, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0134</h3>
+<p>Added in version 3.24.</p>
+
+<p>The default registry view is <b>TARGET</b> for the <b>find_file()</b> &lt;#command:find_file&gt;, <b>find_path()</b> &lt;#command:find_path&gt;, <b>find_library()</b> &lt;#command:find_library&gt;, and <b>find_package()</b> &lt;#command:find_package&gt; commands and <b>BOTH</b> for the <b>find_program()</b> &lt;#command:find_program&gt; command.</p>
+<p>The default registry views in CMake 3.23 and below are selected using the following rules:</p> <dl> 
+<dt>•</dt> 
+<dd>if <b>CMAKE_SIZEOF_VOID_P</b> &lt;#variable:CMAKE_SIZEOF_VOID_P&gt; has value <b>8</b>:</dd>
+</dl> <ul> <li>Use view <b>64</b> for all <b>find_*</b> commands except <b>find_program()</b> &lt;#command:find_program&gt; command.</li> <li>Use view <b>64_32</b> for <b>find_program()</b> &lt;#command:find_program&gt; command.</li>
+</ul>
+<dl> 
+<dt>•</dt> 
+<dd>if <b>CMAKE_SIZEOF_VOID_P</b> &lt;#variable:CMAKE_SIZEOF_VOID_P&gt; has value <b>4</b> or is undefined:</dd>
+</dl> <ul> <li>Use view <b>32</b> for all <b>find_*</b> commands except <b>find_program()</b> &lt;#command:find_program&gt; command.</li> <li>Use view <b>32_64</b> for <b>find_program()</b> &lt;#command:find_program&gt; command.</li>
+</ul>
+<p>The <b>OLD</b> behavior for this policy is to use registry views <b>64</b> and <b>64_32</b> or <b>32_64</b> and <b>32</b> as default, depending of <b>CMAKE_SIZEOF_VOID_P</b> &lt;#variable:CMAKE_SIZEOF_VOID_P&gt; variable value. The <b>NEW</b> behavior for this policy is to use registry views <b>TARGET</b> and <b>BOTH</b> as default.</p>
+<p>This policy was introduced in CMake version 3.24. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0133</h3>
+<p>Added in version 3.24.</p>
+
+<p>The <b>CPack</b> &lt;#module:CPack&gt; module disables SLA by default in the <b>CPack DragNDrop Generator</b> &lt;#cpack_gen:CPack DragNDrop Generator&gt;.</p>
+<p>The <b>CPack DragNDrop Generator</b> &lt;#cpack_gen:CPack DragNDrop Generator&gt; in CMake 3.22 and below attach a Software License Agreement (SLA) to <b>.dmg</b> files using the file specified by <b>CPACK_RESOURCE_FILE_LICENSE</b> &lt;#variable:CPACK_RESOURCE_FILE_LICENSE&gt;, if set to a non-default value. macOS 12.0 deprecated the tools used to do this, so CMake 3.23 added the <b>CPACK_DMG_SLA_USE_RESOURCE_FILE_LICENSE</b> &lt;#variable:CPACK_DMG_SLA_USE_RESOURCE_FILE_LICENSE&gt; option to control the behavior. CMake 3.23 enables that option by default for compatibility with older versions. CMake 3.24 and above prefer to <i>not</i> enable the <b>CPACK_DMG_SLA_USE_RESOURCE_FILE_LICENSE</b> &lt;#variable:CPACK_DMG_SLA_USE_RESOURCE_FILE_LICENSE&gt; option by default. This policy provides compatibility with projects that have not been updated to account for the lack of a SLA in their <b>.dmg</b> packages.</p>
+<p>The <b>OLD</b> behavior for this policy is to enable <b>CPACK_DMG_SLA_USE_RESOURCE_FILE_LICENSE</b> &lt;#variable:CPACK_DMG_SLA_USE_RESOURCE_FILE_LICENSE&gt; by default. The <b>NEW</b> behavior for this policy is to not enable it by default.</p>
+<p>This policy was introduced in CMake version 3.24. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn by default, and uses <b>OLD</b> behavior.</p>
+<p>See documentation of the <b>CMAKE_POLICY_WARNING_CMP0133</b> &lt;#variable:CMAKE_POLICY_WARNING_CMP&lt;NNNN&gt;&gt; variable to control the warning.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0132</h3>
+<p>Added in version 3.24.</p>
+
+<p>Do not set compiler environment variables on first run.</p>
+<p>Apart from when using the <b>Xcode</b> &lt;#generator:Xcode&gt; generator and some Visual Studio Generators &lt;#visual-studio-generators&gt;, CMake 3.23 and below will set environment variables like <b>CC</b> &lt;#envvar:CC&gt;, <b>CXX</b> &lt;#envvar:CXX&gt;, etc. when the corresponding language is enabled. This only occurs on the very first time CMake is run in a build directory, and the environment variables are only defined at configure time, not build time. On subsequent CMake runs, these environment variables are not set, opening up the opportunity for different behavior between the first and subsequent CMake runs. CMake 3.24 and above prefer to not set these environment variables when a language is enabled, even on the first run in a build directory.</p>
+<p>The <b>OLD</b> behavior for this policy sets the relevant environment variable on the first run when a language is enabled. The <b>NEW</b> behavior for this policy does not set any such environment variables.</p>
+<p>This policy was introduced in CMake version 3.24. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0131</h3>
+<p>Added in version 3.24.</p>
+
+<p><b>LINK_LIBRARIES</b> &lt;#prop_tgt:LINK_LIBRARIES&gt; supports the <b>$&lt;LINK_ONLY:...&gt;</b> &lt;#genex:LINK_ONLY&gt; generator expression.</p>
+<p>CMake 3.23 and below documented the <b>$&lt;LINK_ONLY:...&gt;</b> &lt;#genex:LINK_ONLY&gt; generator expression only for use in <b>INTERFACE_LINK_LIBRARIES</b> &lt;#prop_tgt:INTERFACE_LINK_LIBRARIES&gt;. When used in <b>LINK_LIBRARIES</b> &lt;#prop_tgt:LINK_LIBRARIES&gt;, the content guarded inside <b>$&lt;LINK_ONLY:...&gt;</b> &lt;#genex:LINK_ONLY&gt; was always used, even when collecting non-linking usage requirements such as <b>INTERFACE_COMPILE_DEFINITIONS</b> &lt;#prop_tgt:INTERFACE_COMPILE_DEFINITIONS&gt;.</p>
+<p>CMake 3.24 and above prefer to support <b>$&lt;LINK_ONLY:...&gt;</b> &lt;#genex:LINK_ONLY&gt;, when used in <b>LINK_LIBRARIES</b> &lt;#prop_tgt:LINK_LIBRARIES&gt;, by using the guarded content only for link dependencies and not other usage requirements. This policy provides compatibility for projects that have not been updated to account for this change.</p>
+<p>The <b>OLD</b> behavior for this policy is to use <b>LINK_LIBRARIES</b> &lt;#prop_tgt:LINK_LIBRARIES&gt; content guarded by <b>$&lt;LINK_ONLY:...&gt;</b> &lt;#genex:LINK_ONLY&gt; even for non-linking usage requirements. The <b>NEW</b> behavior for this policy is to use the guarded content only for link dependencies.</p>
+<p>This policy was introduced in CMake version 3.24. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0130</h3>
+<p>Added in version 3.24.</p>
+
+<p><b>while()</b> &lt;#command:while&gt; diagnoses condition evaluation errors.</p>
+<p>CMake 3.23 and below accidentally tolerated errors encountered while evaluating the condition passed to the <b>while()</b> &lt;#command:while&gt; command (but not the <b>if()</b> &lt;#command:if&gt; command). For example, the code</p> 
+<pre>set(paren &quot;(&quot;)
+while(${paren})
+endwhile()
+</pre>
+<p>creates an unbalanced parenthesis during condition evaluation.</p>
+<p>CMake 3.24 and above prefer to diagnose such errors. This policy provides compatibility for projects that have not been updated to fix their condition errors.</p>
+<p>The <b>OLD</b> behavior for this policy is to ignore errors in <b>while()</b> &lt;#command:while&gt; conditions. The <b>NEW</b> behavior for this policy is to diagnose errors in <b>while()</b> &lt;#command:while&gt; conditions.</p>
+<p>This policy was introduced in CMake version 3.24. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake warns, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>Policies Introduced by CMake 3.23</h3> <h3>CMP0129</h3>
+<p>Added in version 3.23.</p>
+
+<p>Compiler id for MCST LCC compilers is now <b>LCC</b>, not <b>GNU</b>.</p>
+<p>CMake 3.23 and above recognize MCST LCC compiler as a different from <b>GNU</b>, with its own command line and set of capabilities. CMake now prefers to present this to projects by setting the <b>CMAKE_&lt;LANG&gt;_COMPILER_ID</b> &lt;#variable:CMAKE_&lt;LANG&gt;_COMPILER_ID&gt; variable to <b>LCC</b> instead of <b>GNU</b>. However, existing projects may assume the compiler id for LCC is <b>GNU</b> as it was in CMake versions prior to 3.23. Therefore this policy determines for MCST LCC compiler which compiler id to report in the <b>CMAKE_&lt;LANG&gt;_COMPILER_ID</b> &lt;#variable:CMAKE_&lt;LANG&gt;_COMPILER_ID&gt; variable after language <b>&lt;LANG&gt;</b> is enabled by the <b>project()</b> &lt;#command:project&gt; or <b>enable_language()</b> &lt;#command:enable_language&gt; command. The policy must be set prior to the invocation of either command.</p>
+<p>The <b>OLD</b> behavior for this policy is to use compiler id <b>GNU</b> (and set <b>CMAKE_&lt;LANG&gt;_COMPILER_VERSION</b> &lt;#variable:CMAKE_&lt;LANG&gt;_COMPILER_VERSION&gt; to the supported GNU compiler version.) <b>NEW</b> behavior for this policy is to use compiler id <b>LCC</b>, and set <b>CMAKE_&lt;LANG&gt;_SIMULATE_ID</b> &lt;#variable:CMAKE_&lt;LANG&gt;_SIMULATE_ID&gt; to <b>GNU</b>, and <b>CMAKE_&lt;LANG&gt;_SIMULATE_VERSION</b> &lt;#variable:CMAKE_&lt;LANG&gt;_SIMULATE_VERSION&gt; to the supported GNU compiler version.</p>
+<p>This policy was introduced in CMake version 3.23. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn by default, and uses <b>OLD</b> behavior.</p>
+<p>See documentation of the <b>CMAKE_POLICY_WARNING_CMP0129</b> &lt;#variable:CMAKE_POLICY_WARNING_CMP&lt;NNNN&gt;&gt; variable to control the warning.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>Policies Introduced by CMake 3.22</h3> <h3>CMP0128</h3>
+<p>Added in version 3.22.</p>
+
+<p>When this policy is set to <b>NEW</b>:</p> <ul> <li><b>&lt;LANG&gt;_EXTENSIONS</b> &lt;#prop_tgt:&lt;LANG&gt;_EXTENSIONS&gt; is initialized to <b>CMAKE_&lt;LANG&gt;_EXTENSIONS</b> &lt;#variable:CMAKE_&lt;LANG&gt;_EXTENSIONS&gt; if set, otherwise falling back to <b>CMAKE_&lt;LANG&gt;_EXTENSIONS_DEFAULT</b> &lt;#variable:CMAKE_&lt;LANG&gt;_EXTENSIONS_DEFAULT&gt;.</li> <li>Extensions are correctly enabled/disabled if <b>&lt;LANG&gt;_STANDARD</b> &lt;#prop_tgt:&lt;LANG&gt;_STANDARD&gt; is unset or satisfied by the default.</li> <li>Standard mode-affecting flags aren't added unless necessary to achieve the specified mode.</li>
+</ul><p>The <b>OLD</b> behavior:</p> <ul> <li>Initializes <b>&lt;LANG&gt;_EXTENSIONS</b> &lt;#prop_tgt:&lt;LANG&gt;_EXTENSIONS&gt; to <b>CMAKE_&lt;LANG&gt;_EXTENSIONS</b> &lt;#variable:CMAKE_&lt;LANG&gt;_EXTENSIONS&gt; if set, otherwise falling back to <b>ON</b>.</li> <li>Always adds a flag if <b>&lt;LANG&gt;_STANDARD</b> &lt;#prop_tgt:&lt;LANG&gt;_STANDARD&gt; is set and <b>&lt;LANG&gt;_STANDARD_REQUIRED</b> &lt;#prop_tgt:&lt;LANG&gt;_STANDARD_REQUIRED&gt; is <b>OFF</b>.</li> <li>If <b>&lt;LANG&gt;_STANDARD</b> &lt;#prop_tgt:&lt;LANG&gt;_STANDARD&gt; is unset:</li>
+</ul> <ul> <li>Doesn't disable extensions even if <b>&lt;LANG&gt;_EXTENSIONS</b> &lt;#prop_tgt:&lt;LANG&gt;_EXTENSIONS&gt; is <b>OFF</b>.</li> <li>Fails to enable extensions if <b>&lt;LANG&gt;_EXTENSIONS</b> &lt;#prop_tgt:&lt;LANG&gt;_EXTENSIONS&gt; is <b>ON</b> except for the <b>IAR</b> compiler.</li>
+</ul>
+<p>Code may need to be updated for the <b>NEW</b> behavior in the following cases:</p> <dl> 
+<dt>•</dt> 
+<dd>If a standard mode flag previously overridden by CMake's and not used during compiler detection now takes effect due to CMake no longer adding one as the default detected is appropriate. <p>Such code should be converted to either:</p> </dd>
+</dl> <ul> <li>Use <b>&lt;LANG&gt;_STANDARD</b> &lt;#prop_tgt:&lt;LANG&gt;_STANDARD&gt; and <b>&lt;LANG&gt;_EXTENSIONS</b> &lt;#prop_tgt:&lt;LANG&gt;_EXTENSIONS&gt; instead of manually adding flags.</li> <li>Or ensure the manually-specified flags are used during compiler detection.</li>
+</ul>
+<ul> <li>If extensions were disabled without <b>&lt;LANG&gt;_STANDARD</b> &lt;#prop_tgt:&lt;LANG&gt;_STANDARD&gt; being set CMake previously wouldn't actually disable extensions. <p>Such code should be updated to not disable extensions if they are required.</p> </li> <li>If extensions were enabled/disabled when <b>&lt;LANG&gt;_STANDARD</b> &lt;#prop_tgt:&lt;LANG&gt;_STANDARD&gt; was satisfied by the compiler's default CMake previously wouldn't actually enable/disable extensions. <p>Such code should be updated to set the correct extensions mode.</p> </li>
+</ul><p>If compiler flags affecting the standard mode are used during compiler detection (for example in <b>a toolchain file</b> &lt;#manual:<a href="/docs/linux/man/7-cmake-toolchains/">cmake-toolchains</a>(7)&gt; using <b>CMAKE_&lt;LANG&gt;_FLAGS_INIT</b> &lt;#variable:CMAKE_&lt;LANG&gt;_FLAGS_INIT&gt;) then they will affect the detected default <b>standard</b> &lt;#variable:CMAKE_&lt;LANG&gt;_STANDARD_DEFAULT&gt; and <b>extensions</b> &lt;#variable:CMAKE_&lt;LANG&gt;_EXTENSIONS_DEFAULT&gt;.</p>
+<p>This policy was introduced in CMake version 3.22. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn by default, and uses <b>OLD</b> behavior.</p>
+<p>See documentation of the <b>CMAKE_POLICY_WARNING_CMP0128</b> &lt;#variable:CMAKE_POLICY_WARNING_CMP&lt;NNNN&gt;&gt; variable to control the warning.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0127</h3>
+<p>Added in version 3.22.</p>
+
+<p><b>cmake_dependent_option()</b> &lt;#command:cmake_dependent_option&gt; supports full Condition Syntax &lt;#condition-syntax&gt;.</p>
+<p>The <b>&lt;condition&gt;</b> parameter accepts a semicolon-separated list &lt;#cmake-language-lists&gt; of conditions. CMake 3.21 and lower evaluates each <b>condition</b> as <b>if(${condition})</b>, which does not properly handle conditions with nested paren groups. CMake 3.22 and above instead prefer to evaluate each <b>condition</b> as <b>if(&lt;condition&gt;)</b>, where <b>&lt;condition&gt;</b> is re-parsed as if literally written in a call to <b>if()</b> &lt;#command:if&gt;. This allows expressions like:</p> 
+<pre>&quot;A AND (B OR C)&quot;
+</pre>
+<p>but requires expressions like:</p> 
+<pre>&quot;FOO MATCHES (UPPER|lower)&quot;
+</pre>
+<p>to be re-written as:</p> 
+<pre>&quot;FOO MATCHES \&quot;(UPPER|lower)\&quot;&quot;
+</pre>
+<p>Policy <b>CMP0127</b> provides compatibility for projects that have not been updated to expect the new behavior.</p>
+<p>This policy was introduced in CMake version 3.22. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake warns, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>Policies Introduced by CMake 3.21</h3> <h3>CMP0126</h3>
+<p>Added in version 3.21.</p>
+
+<p>When this policy is set to <b>NEW</b>, the <b>set(CACHE)</b> &lt;#cache&gt; command does not remove any normal variable of the same name from the current scope. The <b>OLD</b> behavior removes any normal variable of the same name from the current scope in the following situations:</p> <ul> <li>No cache variable of that name existed previously.</li> <li>A cache variable of that name existed previously, but it had no type. This can occur when the variable was set on the command line using a form like <b>cmake -DMYVAR=blah</b> instead of <b>cmake -DMYVAR:STRING=blah</b>.</li> <li>The <b>FORCE</b> or <b>INTERNAL</b> keywords were used when setting the cache variable.</li>
+</ul><p>Note that the <b>NEW</b> behavior has an important difference to the similar <b>NEW</b> behavior of policy <b>CMP0077</b> &lt;#policy:CMP0077&gt;. The <b>set(CACHE)</b> &lt;#cache&gt; command always sets the cache variable if it did not exist previously, regardless of the <b>CMP0126</b> policy setting. The <b>option()</b> &lt;#command:option&gt; command will <i>not</i> set the cache variable if a non-cache variable of the same name already exists and <b>CMP0077</b> &lt;#policy:CMP0077&gt; is set to <b>NEW</b>.</p>
+<p>This policy was introduced in CMake version 3.21. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn by default, and uses <b>OLD</b> behavior.</p>
+<p>See documentation of the <b>CMAKE_POLICY_WARNING_CMP0126</b> &lt;#variable:CMAKE_POLICY_WARNING_CMP&lt;NNNN&gt;&gt; variable to control the warning.</p>
+<p>The <b>CMAKE_POLICY_DEFAULT_CMP0126</b> &lt;#variable:CMAKE_POLICY_DEFAULT_CMP&lt;NNNN&gt;&gt; variable may be used to set the policy for a third-party project in a subdirectory without modifying it.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0125</h3>
+<p>Added in version 3.21.</p>
+
+<p>The <b>find_file()</b> &lt;#command:find_file&gt;, <b>find_path()</b> &lt;#command:find_path&gt;, <b>find_library()</b> &lt;#command:find_library&gt; and <b>find_program()</b> &lt;#command:find_program&gt; commands cache their result in the variable specified by their first argument. Prior to CMake 3.21, if a cache variable of that name already existed before the call but the cache variable had no type, any non-cache variable of the same name would be discarded and the cache variable was always used (see also <b>CMP0126</b> &lt;#policy:CMP0126&gt; for a different but similar behavior). This contradicts the convention that a non-cache variable should take precedence over a cache variable of the same name. Such a situation can arise if a user sets a cache variable on the command line without specifying a type, such as <b>cmake -DMYVAR=blah ...</b> instead of <b>cmake -DMYVAR:FILEPATH=blah</b>.</p>
+<p>Related to the above, if a cache variable of the specified name already exists and it <i>does</i> have a type, the various <b>find_...()</b> commands would return that value unchanged. In particular, if it contained a relative path, it would not be converted to an absolute path in this situation.</p>
+<p>When policy <b>CMP0125</b> is set to <b>OLD</b> or is unset, the behavior is as described above. When it is set to <b>NEW</b>, the behavior is as follows:</p> <ul> <li>If a non-cache variable of the specified name exists when the <b>find_...()</b> command is called, its value will be used regardless of whether a cache variable of the same name already exists or not. A cache variable will not be created in this case if no such cache variable existed before. If a cache variable of the specified name did already exist, the cache will be updated to match the non-cache variable.</li> <li>The various <b>find...()</b> commands will always provide an absolute path in the result variable, except where a relative path provided by a cache or non-cache variable cannot be resolved to an existing path.</li>
+</ul><p>This policy was introduced in CMake version 3.21. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0124</h3>
+<p>Added in version 3.21.</p>
+
+<p><b>foreach()</b> &lt;#command:foreach&gt; loop variables are only available in the loop scope.</p>
+<p>CMake 3.20 and below always leave the loop variable set at the end of the loop, either to the value it had before the loop, if any, or to the empty string. CMake 3.21 and above prefer to leave the loop variable in the state it had before the loop started, either set or unset. This policy provides compatibility for projects that expect the loop variable to always be left set.</p>
+<p>The <b>OLD</b> behavior for this policy is to set the loop variable at the end of the loop, either to its original value, or to an empty value. The <b>NEW</b> behavior for this policy is to restore the loop variable to the state it had before the loop started, either set or unset.</p>
+<p>For example:</p> 
+<pre>set(items a b c)
+set(var1 &quot;value&quot;)
+unset(var2)
+foreach(var1 IN LISTS items)
+endforeach()
+foreach(var2 IN LISTS items)
+endforeach()
+if(DEFINED var1)
+  message(&quot;var1: ${var1}&quot;)
+endif()
+if(DEFINED var2)
+  message(&quot;var2: ${var2}&quot;)
+endif()
+</pre>
+<p>Under the <b>OLD</b> behavior, this code prints <b>var1: value</b> and <b>var2:</b>. Under the <b>NEW</b> behavior, this code prints only <b>var1: value</b>.</p>
+<p>This policy was introduced in CMake version 3.21. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0123</h3>
+<p>Added in version 3.21.</p>
+
+<p><b>ARMClang</b> cpu/arch compile and link flags must be set explicitly.</p>
+<p>CMake 3.20 and lower automatically maps the <b>CMAKE_SYSTEM_PROCESSOR</b> &lt;#variable:CMAKE_SYSTEM_PROCESSOR&gt; variable and an undocumented <b>CMAKE_SYSTEM_ARCH</b> to compile and link options for <b>ARMClang</b>. For example, the <b>-mcpu=cortex-m33</b> flag is added when <b>CMAKE_SYSTEM_PROCESSOR</b> &lt;#variable:CMAKE_SYSTEM_PROCESSOR&gt; equals <b>cortex-m33</b>. CMake requires projects to set either variable or it raises a fatal error. However, the project may need to additionally specify CPU features using e.g. <b>-mcpu=cortex-m33+nodsp</b>, conflicting with the <b>-mcpu=cortex-m33</b> added by CMake. This results in either link errors or unusable binaries.</p>
+<p>CMake 3.21 and above prefer instead to not add any cpu/arch compile and link flags automatically. Instead, projects must specify them explicitly. This policy provides compatibility for projects that have not been updated.</p>
+<p>The <b>OLD</b> behavior of this policy requires projects that use <b>ARMClang</b> to set either <b>CMAKE_SYSTEM_PROCESSOR</b> &lt;#variable:CMAKE_SYSTEM_PROCESSOR&gt; or <b>CMAKE_SYSTEM_ARCH</b> and it automatically adds a compile option <b>-mcpu=</b> or <b>-march=</b> and a link option <b>--cpu=</b> based on those variables. The <b>NEW</b> behavior does not add compile or link options, and projects are responsible for setting correct options.</p>
+<p>This policy was introduced in CMake version 3.21. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake warns, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0122</h3>
+<p>Added in version 3.21.</p>
+
+<p><b>UseSWIG</b> &lt;#module:UseSWIG&gt; use library name conventions for <b>CSharp</b> language.</p>
+<p>Starting with CMake 3.21, <b>UseSWIG</b> &lt;#module:UseSWIG&gt; generates now a library using default naming conventions. This policy provides compatibility with projects that expect the legacy behavior.</p>
+<p>This policy was introduced in CMake version 3.21. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake warns, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0121</h3>
+<p>Added in version 3.21.</p>
+
+<p>The <b>list()</b> &lt;#command:list&gt; command now detects invalid indices.</p>
+<p>Prior to CMake version 3.21, the <b>list()</b> &lt;#command:list&gt; command's <b>GET</b>, <b>INSERT</b>, <b>SUBLIST</b>, and <b>REMOVE_AT</b> subcommands did not detect invalid index arguments.</p>
+<p>The <b>OLD</b> behavior of this policy is for invalid indices to be treated as their integer value (if any) at the start of the string. For example, <b>2good4you</b> is a <b>2</b> and <b>not_an_integer</b> is a <b>0</b>. The <b>NEW</b> behavior is for invalid indices to trigger an error.</p>
+<p>This policy was introduced in CMake version 3.21. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake warns, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>Policies Introduced by CMake 3.20</h3> <h3>CMP0120</h3>
+<p>Added in version 3.20.</p>
+
+<p>The <b>WriteCompilerDetectionHeader</b> &lt;#module:WriteCompilerDetectionHeader&gt; module is removed.</p>
+<p>CMake versions 3.1 through 3.19 provide this module to generate a C++ compatibility layer by reusing information from CMake's table of preprocessor checks for <b><a href="/docs/linux/man/7-cmake-compile-features/">cmake-compile-features</a>(7)</b> &lt;#manual:<a href="/docs/linux/man/7-cmake-compile-features/">cmake-compile-features</a>(7)&gt;. However:</p> <ul> <li>Those granular features have been superseded by meta-features for Requiring Language Standards &lt;#requiring-language-standards&gt; such as <b>cxx_std_11</b>. Therefore no new granular feature checks will be added and projects will need to use other means to conditionally use new C++ features.</li> <li>The module exposes some of CMake's implementation details directly to C++ translation units.</li> <li>The module's approach effectively provides a header file with CMake, thus tying the version of the header to the version of CMake. Many projects found that the <b>WriteCompilerDetectionHeader</b> &lt;#module:WriteCompilerDetectionHeader&gt; was best used by manually generating its header locally with a recent version of CMake and then bundling it with the project source so that it could be used with older CMake versions.</li>
+</ul><p>For reasons including the above, CMake 3.20 and above prefer to not provide the <b>WriteCompilerDetectionHeader</b> &lt;#module:WriteCompilerDetectionHeader&gt; module. This policy provides compatibility for projects that have not been ported away from it. Projects using the module should be updated to stop using it. Alternatives include:</p> <ul> <li>Bundle a copy of the generated header in the project's source.</li> <li>Use a third-party alternative, such as the CC0-licensed Hedley &lt;https://nemequ.github.io/hedley/&gt;.</li> <li>Drop support for compilers too old to provide the features natively.</li>
+</ul><p>The <b>OLD</b> behavior of this policy is for inclusion of the deprecated <b>WriteCompilerDetectionHeader</b> &lt;#module:WriteCompilerDetectionHeader&gt; module to work. The <b>NEW</b> behavior is for inclusion of the module to fail as if it does not exist.</p>
+<p>This policy was introduced in CMake version 3.20. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake warns, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0119</h3>
+<p>Added in version 3.20.</p>
+
+<p><b>LANGUAGE</b> &lt;#prop_sf:LANGUAGE&gt; source file property explicitly compiles as specified language.</p>
+<p>The <b>LANGUAGE</b> &lt;#prop_sf:LANGUAGE&gt; source file property is documented to mean that the source file is written in the specified language. In CMake 3.19 and below, setting this property causes CMake to compile the source file using the compiler for the specified language. However, it only passes an explicit flag to tell the compiler to treat the source as the specified language for MSVC-like, XL, and Embarcadero compilers for the <b>CXX</b> language. CMake 3.20 and above prefer to also explicitly tell the compiler to use the specified language using a flag such as <b>-x c</b> on all compilers for which such flags are known.</p>
+<p>This policy provides compatibility for projects that have not been updated to expect this behavior. For example, some projects were setting the <b>LANGUAGE</b> property to <b>C</b> on assembly-language <b>.S</b> source files in order to compile them using the C compiler. Such projects should be updated to use <b>enable_language(ASM)</b>, for which CMake will often choose the C compiler as the assembler on relevant platforms anyway.</p>
+<p>The <b>OLD</b> behavior for this policy is to interpret the <b>LANGUAGE &lt;LANG&gt;</b> property using its undocumented meaning to &quot;use the <b>&lt;LANG&gt;</b> compiler&quot;. The <b>NEW</b> behavior for this policy is to interpret the <b>LANGUAGE &lt;LANG&gt;</b> property using its documented meaning to &quot;compile as a <b>&lt;LANG&gt;</b> source&quot;.</p>
+<p>This policy was introduced in CMake version 3.20. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0118</h3>
+<p>Added in version 3.20.</p>
+
+<p><b>GENERATED</b> &lt;#prop_sf:GENERATED&gt; sources may be used across directories without manual marking.</p>
+<p>In CMake 3.19 and below, the <b>GENERATED</b> &lt;#prop_sf:GENERATED&gt; source file property, like other source file properties, was scoped in every directory separately. If a source file was generated in one directory, projects had to manually set the <b>GENERATED</b> property in another directory in order to use the file.</p>
+<p>Whether or not a source file is generated is an all-or-nothing global property of the source: a source is either generated or it is not. CMake 3.20 and above prefer to allow source files generated in one directory to be used in other directories without manually marking them as <b>GENERATED</b>. Additionally, the <b>GENERATED</b> property may now be set only to boolean values, and may not be turned off once turned on. This policy provides compatibility for projects that have not been updated for this behavior.</p>
+<p>The <b>OLD</b> behavior of this policy is to allow generated files to be used only in directories in which their <b>GENERATED</b> property has been turned on. The <b>NEW</b> behavior of this policy is to allow generated files to be used in other directories without explicitly turning on the <b>GENERATED</b> property for those directories.</p>
+<p>Added in version 3.30: Policy <b>CMP0163</b> &lt;#policy:CMP0163&gt; additionally makes the <b>GENERATED</b> &lt;#prop_sf:GENERATED&gt; source file property visible to <b>get_property()</b> &lt;#command:get_property&gt; and <b>get_source_file_property()</b> &lt;#command:get_source_file_property&gt; calls in other directories.</p>
+
+<p>This policy was introduced in CMake version 3.20. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake warns about setting the <b>GENERATED</b> property to a non-boolean value, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0117</h3>
+<p>Added in version 3.20.</p>
+
+<p>MSVC RTTI flag <b>/GR</b> is not added to <b>CMAKE_CXX_FLAGS</b> &lt;#variable:CMAKE_&lt;LANG&gt;_FLAGS&gt; by default.</p>
+<p>When using MSVC-like compilers in CMake 3.19 and below, the RTTI flag <b>/GR</b> is added to <b>CMAKE_CXX_FLAGS</b> &lt;#variable:CMAKE_&lt;LANG&gt;_FLAGS&gt; by default. This behavior is left from support for MSVC versions from Visual Studio 2003 and below that did not enable RTTI by default. It is no longer necessary. Furthermore, it is problematic for projects that want to change to <b>/GR-</b> programmatically. In particular, it requires string editing of the <b>CMAKE_CXX_FLAGS</b> &lt;#variable:CMAKE_&lt;LANG&gt;_FLAGS&gt; variable with knowledge of the CMake builtin default so it can be replaced.</p>
+<p>CMake 3.20 and above prefer to leave out <b>/GR</b> from the value of <b>CMAKE_CXX_FLAGS</b> &lt;#variable:CMAKE_&lt;LANG&gt;_FLAGS&gt; by default.</p>
+<p>This policy provides compatibility with projects that have not been updated to expect the lack of the <b>/GR</b> flag. The policy setting takes effect as of the first <b>project()</b> &lt;#command:project&gt; or <b>enable_language()</b> &lt;#command:enable_language&gt; command that initializes <b>CMAKE_CXX_FLAGS</b> &lt;#variable:CMAKE_&lt;LANG&gt;_FLAGS&gt;.</p>
+<p><b>Note:</b></p> <p>Once the policy has taken effect at the top of a project for a given language, that choice must be used throughout the tree for that language. In projects that have nested projects in subdirectories, be sure to convert everything together.</p><p>The <b>OLD</b> behavior for this policy is to place the MSVC <b>/GR</b> flag in the default <b>CMAKE_CXX_FLAGS</b> &lt;#variable:CMAKE_&lt;LANG&gt;_FLAGS&gt; cache entry. The <b>NEW</b> behavior for this policy is to <i>not</i> place the MSVC <b>/GR</b> flag in the default cache entry.</p>
+<p>This policy was introduced in CMake version 3.20. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0116</h3>
+<p>Added in version 3.20.</p>
+
+<p>Ninja generators transform <b>DEPFILE</b> s from <b>add_custom_command()</b> &lt;#command:add_custom_command&gt;.</p>
+<p>In CMake 3.19 and below, files given to the <b>DEPFILE</b> argument of <b>add_custom_command()</b> &lt;#command:add_custom_command&gt; were passed directly to Ninja's <b>depfile</b> variable without any path resolution. This meant that if <b>add_custom_command()</b> &lt;#command:add_custom_command&gt; was called from a subdirectory (created by <b>add_subdirectory()</b> &lt;#command:add_subdirectory&gt;), the <b>DEPFILE</b> argument would have to be either an absolute path or a path relative to <b>CMAKE_BINARY_DIR</b> &lt;#variable:CMAKE_BINARY_DIR&gt;, rather than <b>CMAKE_CURRENT_BINARY_DIR</b> &lt;#variable:CMAKE_CURRENT_BINARY_DIR&gt;. In addition, no transformation was done on the file listed in <b>DEPFILE</b>, which meant that the paths within the <b>DEPFILE</b> had the same restrictions.</p>
+<p>Starting with CMake 3.20, the <b>DEPFILE</b> argument is relative to <b>CMAKE_CURRENT_BINARY_DIR</b> &lt;#variable:CMAKE_CURRENT_BINARY_DIR&gt; (unless it is absolute), and the paths in the <b>DEPFILE</b> are also relative to <b>CMAKE_CURRENT_BINARY_DIR</b> &lt;#variable:CMAKE_CURRENT_BINARY_DIR&gt;. CMake automatically transforms the paths in the <b>DEPFILE</b> (unless they are absolute) after the custom command is run. The file listed in <b>DEPFILE</b> is not modified in any way. Instead, CMake writes the transformation to its own internal file, and passes this internal file to Ninja's <b>depfile</b> variable. This transformation happens regardless of whether or not <b>DEPFILE</b> is relative, and regardless of whether or not <b>add_custom_command()</b> &lt;#command:add_custom_command&gt; is called from a subdirectory.</p>
+<p>The <b>OLD</b> behavior for this policy is to pass the <b>DEPFILE</b> to Ninja unaltered. The <b>NEW</b> behavior for this policy is to transform the <b>DEPFILE</b> after running the custom command. The status of <b>CMP0116</b> is recorded at the time of the custom command's creation, and you can have custom commands in the same directory with different values for <b>CMP0116</b> by setting the policy before each custom command.</p>
+<p>This policy was introduced in CMake version 3.20. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn by default (unless <b>DEPFILE</b> is used in a subdirectory), and uses <b>OLD</b> behavior.</p>
+<p>See documentation of the <b>CMAKE_POLICY_WARNING_CMP0116</b> &lt;#variable:CMAKE_POLICY_WARNING_CMP&lt;NNNN&gt;&gt; variable to control the warning.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0115</h3>
+<p>Added in version 3.20.</p>
+
+<p>Source file extensions must be explicit.</p>
+<p>In CMake 3.19 and below, if a source file could not be found by the name specified, it would append a list of known extensions to the name to see if the file with the extension could be found. For example, this would allow the user to run:</p> 
+<pre>add_executable(exe main)
+</pre>
+<p>and put <b>main.c</b> in the executable without specifying the extension.</p>
+<p>Starting in CMake 3.20, CMake prefers all source files to have their extensions explicitly listed:</p> 
+<pre>add_executable(exe main.c)
+</pre>
+<p>The <b>OLD</b> behavior for this policy is to implicitly append known extensions to source files if they can't be found. The <b>NEW</b> behavior of this policy is to not append known extensions and require them to be explicit.</p>
+<p>This policy was introduced in CMake version 3.20. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake warns, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>Policies Introduced by CMake 3.19</h3> <h3>CMP0114</h3>
+<p>Added in version 3.19.</p>
+
+<p><b>ExternalProject</b> &lt;#module:ExternalProject&gt; step targets fully adopt their steps.</p>
+<p>The <b>ExternalProject_Add()</b> &lt;#command:externalproject_add&gt; <b>STEP_TARGETS</b> option, and the <b>ExternalProject_Add_StepTargets()</b> &lt;#command:externalproject_add_steptargets&gt; function, can be used to create build targets for individual steps of an external project.</p>
+<p>In CMake 3.18 and below, step targets have some limitations:</p> <ul> <li>Step targets always depend on targets named by the <b>ExternalProject_Add()</b> &lt;#command:externalproject_add&gt; <b>DEPENDS</b> option even though not all steps need them. In order to allow step targets to be created without those dependencies, the <b>ExternalProject_Add()</b> &lt;#command:externalproject_add&gt; <b>INDEPENDENT_STEP_TARGETS</b> option or the <b>ExternalProject_Add_StepTargets()</b> &lt;#command:externalproject_add_steptargets&gt; <b>NO_DEPENDS</b> option may be used. However, adding such &quot;independent&quot; step targets makes sense only for specific steps such as <b>download</b>, <b>update</b>, and <b>patch</b> because they do not need any of the external project's build dependencies. Furthermore, it does not make sense to create independent step targets for steps that depend on non-independent steps. Such rules are not enforced, and projects that do not follow them can generate build systems with confusing and generator-specific behavior.</li> <li>Step targets hold copies of the custom commands implementing their steps that are separate from the copies in the primary target created by <b>ExternalProject_Add()</b> &lt;#command:externalproject_add&gt;, and the primary target does not depend on the step targets. In parallel builds that drive the primary target and step targets concurrently, multiple copies of the steps' commands may run concurrently and race each other. <p>Also, prior to policy <b>CMP0113</b> &lt;#policy:CMP0113&gt;, the step targets generated by Makefile Generators &lt;#makefile-generators&gt; also contain all the custom commands on which their step depends. This can lead to repeated execution of those steps even in serial builds.</p> </li>
+</ul><p>In CMake 3.19 and above, the <b>ExternalProject</b> &lt;#module:ExternalProject&gt; module prefers a revised design to address these problems:</p> <dl> 
+<dt>•</dt> 
+<dd>Each step is classified as &quot;independent&quot; if it does not depend on other targets named by the <b>ExternalProject_Add()</b> &lt;#command:externalproject_add&gt; <b>DEPENDS</b>. The predefined steps are automatically classified by default:</dd>
+</dl> <ul> <li>The <b>download</b>, <b>update</b>, and <b>patch</b> steps are independent.</li> <li>The <b>configure</b>, <b>build</b>, <b>test</b>, and <b>install</b> steps are not.</li>
+</ul>
+<p>For custom steps, the <b>ExternalProject_Add_Step()</b> &lt;#command:externalproject_add_step&gt; command provides an <b>INDEPENDENT</b> option to mark them as independent. It is an error to mark a step as independent if it depends on other steps that are not. Note that this use of the term &quot;independent&quot; refers only to independence from external targets and is orthogonal to a step's dependencies on other steps.</p>
+<ul> <li>Step targets created by the <b>ExternalProject_Add()</b> &lt;#command:externalproject_add&gt; <b>STEP_TARGETS</b> option or the <b>ExternalProject_Add_Step()</b> &lt;#command:externalproject_add_step&gt; function are now independent if and only if their steps are marked as independent. The <b>ExternalProject_Add()</b> &lt;#command:externalproject_add&gt; <b>INDEPENDENT_STEP_TARGETS</b> option and <b>ExternalProject_Add_StepTargets()</b> &lt;#command:externalproject_add_steptargets&gt; <b>NO_DEPENDS</b> option are no longer allowed.</li> <li>Step targets, when created, are fully responsible for holding the custom commands implementing their steps. The primary target created by <b>ExternalProject_Add()</b> &lt;#command:externalproject_add&gt; depends on the step targets, and the step targets depend on each other. The target-level dependencies match the file-level dependencies used by the custom commands for each step. <p>When the <b>ExternalProject_Add()</b> &lt;#command:externalproject_add&gt; <b>UPDATE_DISCONNECTED</b> or <b>TEST_EXCLUDE_FROM_MAIN</b> option is used, or the <b>ExternalProject_Add_Step()</b> &lt;#command:externalproject_add_step&gt; <b>EXCLUDE_FROM_MAIN</b> option is used for a custom step, some step targets may be created automatically. These are needed to hold the steps commonly depended upon by the primary target and the disconnected step targets.</p> </li>
+</ul><p>Policy <b>CMP0114</b> provides compatibility for projects that have not been updated to expect the new behavior. The <b>OLD</b> behavior for this policy is to use the above-documented behavior from 3.18 and below. The <b>NEW</b> behavior for this policy is to use the above-documented behavior preferred by 3.19 and above.</p>
+<p>This policy was introduced in CMake version 3.19. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake warns, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0113</h3>
+<p>Added in version 3.19.</p>
+
+<p>Makefile Generators &lt;#makefile-generators&gt; do not repeat custom commands from target dependencies.</p>
+<p>Consider a chain of custom commands split across two dependent targets:</p> 
 <pre>add_custom_command(OUTPUT output-not-created
- COMMAND ... DEPENDS ...)
+  COMMAND ... DEPENDS ...)
 set_property(SOURCE output-not-created PROPERTY SYMBOLIC 1)
 add_custom_command(OUTPUT output-created
- COMMAND ... DEPENDS ${CMAKE_CURRENT_BINARY_DIR}/output-not-created)
+  COMMAND ... DEPENDS ${CMAKE_CURRENT_BINARY_DIR}/output-not-created)
 add_custom_target(first DEPENDS output-not-created)
 add_custom_target(second DEPENDS output-created)
-add_dependencies(second first)</pre>
-<p>In CMake 3.18 and lower, the Makefile generators put a copy of both custom commands in the Makefile for target <code>second</code> even though its dependency on target <code>first</code> ensures that the first custom command runs before the second. Running <code>make second</code> would cause the first custom command to run once in the <code>first</code> target and then again in the <code>second</code> target. </p>
-<p> CMake 3.19 and above prefer to not duplicate custom commands in a target that are already generated in other targets on which the target depends (directly or indirectly). This policy provides compatibility for projects that have not been updated to expect the new behavior. In particular, projects that relied on the duplicate execution or that did not properly set the <code>SYMBOLIC</code> source file property may be affected. </p>
-<p> The <code>OLD</code> behavior for this policy is to duplicate custom commands in dependent targets. The <code>NEW</code> behavior of this policy is to not duplicate custom commands in dependent targets. </p>
-<p> This policy was introduced in CMake version 3.19. Unlike many policies, CMake version 3.22.1 does <i>not</i> warn when this policy is not set and simply uses <code>OLD</code> behavior. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0112</h3>
-<p>New in version 3.19. </p>
-<p> Target file component generator expressions do not add target dependencies. </p>
-<p> The following target-based generator expressions that query for directory or file name components no longer add a dependency on the evaluated target.</p>
-<dl>
-<dt>&bull;</dt>
-<dd><code>TARGET_FILE_NAME</code></dd>
-<dt>&bull;</dt>
-<dd><code>TARGET_FILE_DIR</code></dd>
-<dt>&bull;</dt>
-<dd><code>TARGET_LINKER_FILE_BASE_NAME</code></dd>
-<dt>&bull;</dt>
-<dd><code>TARGET_LINKER_FILE_NAME</code></dd>
-<dt>&bull;</dt>
-<dd><code>TARGET_LINKER_FILE_DIR</code></dd>
-<dt>&bull;</dt>
-<dd><code>TARGET_SONAME_FILE_NAME</code></dd>
-<dt>&bull;</dt>
-<dd><code>TARGET_SONAME_FILE_DIR</code></dd>
-<dt>&bull;</dt>
-<dd><code>TARGET_PDB_FILE_NAME</code></dd>
-<dt>&bull;</dt>
-<dd><code>TARGET_PDB_FILE_DIR</code></dd>
-<dt>&bull;</dt>
-<dd><code>TARGET_BUNDLE_DIR</code></dd>
-<dt>&bull;</dt>
-<dd><code>TARGET_BUNDLE_CONTENT_DIR</code> </dd>
-<p> In CMake 3.18 and lower a dependency on the evaluated target of the above generator expressions would always be added. CMake 3.19 and above prefer to not add this dependency. This policy provides compatibility for projects that have not been updated to expect the new behavior. </p>
-<p> The <code>OLD</code> behavior for this policy is to add a dependency on the evaluated target for the above generator expressions. The <code>NEW</code> behavior of this policy is to not add a dependency on the evaluated target for the above generator expressions. </p>
-<p> This policy was introduced in CMake version 3.19. Unlike many policies, CMake version 3.22.1 does <i>not</i> warn by default when this policy is not set and simply uses <code>OLD</code> behavior. See documentation of the <code>CMAKE_POLICY_WARNING_CMP0112</code> variable to control the warning. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</dl>
-<h3>Cmp0111</h3>
-<p>New in version 3.19. </p>
-<p> An imported target missing its location property fails during generation. </p>
-<p> Imported Targets for library files and executables require that their location on disk is specified in a target property such as <code>IMPORTED_LOCATION</code>, <code>IMPORTED_IMPLIB</code>, or a per-configuration equivalent. If a needed location property is not set, CMake 3.18 and below generate the string <code>&lt;TARGET_NAME&gt;-NOTFOUND</code> in its place, which results in failures of the corresponding rules at build time. CMake 3.19 and above prefer instead to raise an error during generation. This policy provides compatibility for projects that have not been updated to expect the new behavior. </p>
-<p> The <code>OLD</code> behavior of this policy is to generate the location of an imported unknown, static or shared library target as <code>&lt;TARGET_NAME&gt;-NOTFOUND</code> if not set. The <code>NEW</code> behavior is to raise an error. </p>
-<p> This policy was introduced in CMake version 3.19. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0110</h3>
-<p>New in version 3.19. </p>
-<p> <code>add_test()</code> supports arbitrary characters in test names. </p>
-<p> <code>add_test()</code> can now (officially) create tests with whitespace and other special characters in its name. Before CMake version 3.19 that was not allowed, however, it was possible to work around this limitation by explicitly putting escaped quotes around the test&#8217;s name in the <code>add_test</code> command. </p>
-<p> Although never officially supported several projects in the wild found and implemented this workaround. However, the new change which officially allows the <code>add_test</code> command to support whitespace and other special characters in test names now breaks that workaround. In order for these projects to work smoothly with newer CMake versions, this policy was introduced. </p>
-<p> The <code>OLD</code> behavior of this policy is to still prevent <code>add_test</code> from handling whitespace and special characters properly (if not using the mentioned workaround). The <code>NEW</code> behavior on the other hand allows names with whitespace and special characters for tests created by <code>add_test</code>. </p>
-<p> This policy was introduced in CMake version 3.19. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly.</p>
-<h3>Cmp0109</h3>
-<p>New in version 3.19. </p>
-<p> <code>find_program()</code> requires permission to execute but not to read. </p>
-<p> In CMake 3.18 and below, the <code>find_program()</code> command on UNIX would find files that are readable without requiring execute permission, and would not find files that are executable without read permission. In CMake 3.19 and above, <code>find_program</code> now prefers to require execute permission but not read permission. This policy provides compatibility with projects that have not been updated to expect the new behavior. </p>
-<p> The <code>OLD</code> behavior for this policy is for <code>find_program</code> to require read permission but not execute permission. The <code>NEW</code> behavior for this policy is for <code>find_program</code> to require execute permission but not read permission. </p>
-<p> This policy was introduced in CMake version 3.19. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h2>Policies Introduced By Cmake 3.18</h2>
-<h3>Cmp0108</h3>
-<p>New in version 3.18. </p>
-<p> A target is not allowed to link to itself even through an <code>ALIAS</code> target. </p>
-<p> In CMake 3.17 and below, a target can link to a target aliased to itself. </p>
-<p> The <code>OLD</code> behavior for this policy is to allow a target to link to a target aliased to itself. </p>
-<p> The <code>NEW</code> behavior of this policy is to prevent a target to link to itself through an <code>ALIAS</code> target. </p>
-<p> This policy was introduced in CMake version 3.17. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. Unlike many policies, CMake version 3.22.1 does <i>not</i> warn when this policy is not set and simply uses <code>OLD</code> behavior. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0107</h3>
-<p>New in version 3.18. </p>
-<p> It is not allowed to create an <code>ALIAS</code> target with the same name as an another target. </p>
-<p> In CMake 3.17 and below, an <code>ALIAS</code> target can overwrite silently an existing target with the same name. </p>
-<p> The <code>OLD</code> behavior for this policy is to allow target overwrite. </p>
-<p> The <code>NEW</code> behavior of this policy is to prevent target overwriting. </p>
-<p> This policy was introduced in CMake version 3.17. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. Unlike many policies, CMake version 3.22.1 does <i>not</i> warn when this policy is not set and simply uses <code>OLD</code> behavior. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0106</h3>
-<p>New in version 3.18. </p>
-<p> The <code>Documentation</code> module is removed. </p>
-<p> The <code>Documentation</code> was added as a support mechanism for the VTK project and was tuned for that project. Instead of CMake providing this module with (now old) VTK patterns for cache variables and required packages, the module is now deprecated by CMake itself. </p>
-<p> The <code>OLD</code> behavior of this policy is for <code>Documentation</code> to add cache variables and find VTK documentation dependent packages. The <code>NEW</code> behavior is to act as an empty module. </p>
-<p> This policy was introduced in CMake version 3.18. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0105</h3>
-<p>New in version 3.18. </p>
-<p> <code>LINK_OPTIONS</code> and <code>INTERFACE_LINK_OPTIONS</code> target properties are now used for the device link step. </p>
-<p> In CMake 3.17 and below, link options are not used by the device link step. </p>
-<p> The <code>OLD</code> behavior for this policy is to ignore the link options. </p>
-<p> The <code>NEW</code> behavior of this policy is to use the link options during the device link step. </p>
-<p> This policy was introduced in CMake version 3.17. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. Unlike many policies, CMake version 3.22.1 does <i>not</i> warn when this policy is not set and simply uses <code>OLD</code> behavior. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0104</h3>
-<p>New in version 3.18. </p>
-<p> Initialize <code>CMAKE_CUDA_ARCHITECTURES</code> when <code>CMAKE_CUDA_COMPILER_ID</code> is <code>NVIDIA</code>. Raise an error if <code>CUDA_ARCHITECTURES</code> is empty. </p>
-<p> <code>CMAKE_CUDA_ARCHITECTURES</code> introduced in CMake 3.18 is used to initialize <code>CUDA_ARCHITECTURES</code>, which passes correct code generation flags to the CUDA compiler. </p>
-<p> Previous to this users had to manually specify the code generation flags. This policy is for backwards compatibility with manually specifying code generation flags. </p>
-<p> The <code>OLD</code> behavior for this policy is to not initialize <code>CMAKE_CUDA_ARCHITECTURES</code> when <code>CMAKE_CUDA_COMPILER_ID</code> is <code>NVIDIA</code>. Empty <code>CUDA_ARCHITECTURES</code> is allowed. </p>
-<p> The <code>NEW</code> behavior of this policy is to initialize <code>CMAKE_CUDA_ARCHITECTURES</code> when <code>CMAKE_CUDA_COMPILER_ID</code> is <code>NVIDIA</code> and raise an error if <code>CUDA_ARCHITECTURES</code> is empty during generation. </p>
-<p> If <code>CUDA_ARCHITECTURES</code> is set to a false value no architectures flags are passed to the compiler. This is intended to support packagers and the rare cases where full control over the passed flags is required. </p>
-<p> This policy was introduced in CMake version 3.18. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Examples</h3>
-<pre>set_target_properties(tgt PROPERTIES CUDA_ARCHITECTURES &quot;35;50;72&quot;)</pre>
-<p>Generates code for real and virtual architectures <code>30</code>, <code>50</code> and <code>72</code>. </p>
-<pre>set_property(TARGET tgt PROPERTY CUDA_ARCHITECTURES 70-real 72-virtual)</pre>
-<p>Generates code for real architecture <code>70</code> and virtual architecture <code>72</code>. </p>
-<pre>set_property(TARGET tgt PROPERTY CUDA_ARCHITECTURES OFF)</pre>
-<p>CMake will not pass any architecture flags to the compiler.</p>
-<h3>Cmp0103</h3>
-<p>New in version 3.18. </p>
-<p> Multiple calls to <code>export()</code> command with same <code>FILE</code> without <code>APPEND</code> is no longer allowed. </p>
-<p> In CMake 3.17 and below, multiple calls to <code>export()</code> command with the same <code>FILE</code> without <code>APPEND</code> are accepted silently but only the last occurrence is taken into account during the generation.</p>
-<dl>
-<dt><code>The OLD</code> behavior for this policy is to ignore the multiple occurrences of</dt>
-<dd><code>export()</code> command except the last one. </dd>
-<p> The <code>NEW</code> behavior of this policy is to raise an error on second call to <code>export()</code> command with same <code>FILE</code> without <code>APPEND</code>. </p>
-<p> This policy was introduced in CMake version 3.18. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</dl>
-<h2>Policies Introduced By Cmake 3.17</h2>
-<h3>Cmp0102</h3>
-<p>New in version 3.17. </p>
-<p> The <code>mark_as_advanced()</code> command no longer creates a cache entry if one does not already exist. </p>
-<p> In CMake 3.16 and below, if a variable was not defined at all or just defined locally, the <code>mark_as_advanced()</code> command would create a new cache entry with an <code>UNINITIALIZED</code> type and no value. When a <code>find_path()</code> (or other similar <code>find_</code> command) would next run, it would find this undefined cache entry and set it up with an empty string value. This process would end up deleting the local variable in the process (due to the way the cache works), effectively clearing any stored <code>find_</code> results that were only available in the local scope. </p>
-<p> The <code>OLD</code> behavior for this policy is to create the empty cache definition. The <code>NEW</code> behavior of this policy is to ignore variables which do not already exist in the cache. </p>
-<p> This policy was introduced in CMake version 3.17. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. Unlike many policies, CMake version 3.22.1 does <i>not</i> warn when this policy is not set and simply uses <code>OLD</code> behavior. See documentation of the <code>CMAKE_POLICY_WARNING_CMP0102</code> variable to control the warning. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0101</h3>
-<p>New in version 3.17. </p>
-<p> <code>target_compile_options()</code> now honors <code>BEFORE</code> keyword in all scopes. </p>
-<p> In CMake 3.16 and below the <code>target_compile_options()</code> ignores the <code>BEFORE</code> keyword in private scope. CMake 3.17 and later honors <code>BEFORE</code> keyword in all scopes. This policy provides compatibility for projects that have not been updated to expect the new behavior. </p>
-<p> The <code>OLD</code> behavior for this policy is to not honor <code>BEFORE</code> keyword in private scope. The <code>NEW</code> behavior of this policy is to honor <code>BEFORE</code> keyword in all scopes. </p>
-<p> This policy was introduced in CMake version 3.17. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. Unlike many policies, CMake version 3.22.1 does <i>not</i> warn when this policy is not set and simply uses <code>OLD</code> behavior. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0100</h3>
-<p>New in version 3.17. </p>
-<p> Let <code>AUTOMOC</code> and <code>AUTOUIC</code> process header files that end with a <code>.hh</code> extension. </p>
-<p> Since version 3.17, CMake processes header files that end with a <code>.hh</code> extension in <code>AUTOMOC</code> and <code>AUTOUIC</code>. In earlier CMake versions, these header files were ignored by <code>AUTOMOC</code> and <code>AUTOUIC</code>. </p>
-<p> This policy affects how header files that end with a <code>.hh</code> extension get treated in <code>AUTOMOC</code> and <code>AUTOUIC</code>. </p>
-<p> The <code>OLD</code> behavior for this policy is to ignore <code>.hh</code> header files in <code>AUTOMOC</code> and <code>AUTOUIC</code>. </p>
-<p> The <code>NEW</code> behavior for this policy is to process <code>.hh</code> header files in <code>AUTOMOC</code> and <code>AUTOUIC</code> just like other header files. </p>
-<p> <code>NOTE:</code> To silence the <code>CMP0100</code> warning source files can be excluded from <code>AUTOMOC</code> and <code>AUTOUIC</code> processing by setting the source file properties <code>SKIP_AUTOMOC</code>, <code>SKIP_AUTOUIC</code> or <code>SKIP_AUTOGEN</code>. </p>
+add_dependencies(second first)
+</pre>
+<p>In CMake 3.18 and lower, the Makefile generators put a copy of both custom commands in the Makefile for target <b>second</b> even though its dependency on target <b>first</b> ensures that the first custom command runs before the second. Running <b>make second</b> would cause the first custom command to run once in the <b>first</b> target and then again in the <b>second</b> target.</p>
+<p>CMake 3.19 and above prefer to not duplicate custom commands in a target that are already generated in other targets on which the target depends (directly or indirectly). This policy provides compatibility for projects that have not been updated to expect the new behavior. In particular, projects that relied on the duplicate execution or that did not properly set the <b>SYMBOLIC</b> &lt;#prop_sf:SYMBOLIC&gt; source file property may be affected.</p>
+<p>The <b>OLD</b> behavior for this policy is to duplicate custom commands in dependent targets. The <b>NEW</b> behavior of this policy is to not duplicate custom commands in dependent targets.</p>
+<p>This policy was introduced in CMake version 3.19. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0112</h3>
+<p>Added in version 3.19.</p>
+
+<p>Target file component generator expressions do not add target dependencies.</p>
+<p>The following target-based generator expressions that query for directory or file name components no longer add a dependency on the evaluated target.</p> <ul> <li><b>TARGET_FILE_NAME</b></li> <li><b>TARGET_FILE_DIR</b></li> <li><b>TARGET_LINKER_FILE_BASE_NAME</b></li> <li><b>TARGET_LINKER_FILE_NAME</b></li> <li><b>TARGET_LINKER_FILE_DIR</b></li> <li><b>TARGET_SONAME_FILE_NAME</b></li> <li><b>TARGET_SONAME_FILE_DIR</b></li> <li><b>TARGET_PDB_FILE_NAME</b></li> <li><b>TARGET_PDB_FILE_DIR</b></li> <li><b>TARGET_BUNDLE_DIR</b></li> <li><b>TARGET_BUNDLE_DIR_NAME</b></li> <li><b>TARGET_BUNDLE_CONTENT_DIR</b></li>
+</ul><p>In CMake 3.18 and lower a dependency on the evaluated target of the above generator expressions would always be added. CMake 3.19 and above prefer to not add this dependency. This policy provides compatibility for projects that have not been updated to expect the new behavior. The policy setting is recorded on each target when it is created, and decides whether generator expressions referencing that target imply a dependency on it.</p>
+<p>The <b>OLD</b> behavior for this policy is to add a dependency on the evaluated target for the above generator expressions. The <b>NEW</b> behavior of this policy is to not add a dependency on the evaluated target for the above generator expressions.</p>
+<p>This policy was introduced in CMake version 3.19. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn by default, and uses <b>OLD</b> behavior.</p>
+<p>See documentation of the <b>CMAKE_POLICY_WARNING_CMP0112</b> &lt;#variable:CMAKE_POLICY_WARNING_CMP&lt;NNNN&gt;&gt; variable to control the warning.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0111</h3>
+<p>Added in version 3.19.</p>
+
+<p>An imported target missing its location property fails during generation.</p>
+<p>Imported Targets &lt;#imported-targets&gt; for library files and executables require that their location on disk is specified in a target property such as <b>IMPORTED_LOCATION</b> &lt;#prop_tgt:IMPORTED_LOCATION&gt;, <b>IMPORTED_IMPLIB</b> &lt;#prop_tgt:IMPORTED_IMPLIB&gt;, or a per-configuration equivalent. If a needed location property is not set, CMake 3.18 and below generate the string <b>&lt;TARGET_NAME&gt;-NOTFOUND</b> in its place, which results in failures of the corresponding rules at build time. CMake 3.19 and above prefer instead to raise an error during generation. This policy provides compatibility for projects that have not been updated to expect the new behavior.</p>
+<p>The <b>OLD</b> behavior of this policy is to generate the location of an imported unknown, static or shared library target as <b>&lt;TARGET_NAME&gt;-NOTFOUND</b> if not set. The <b>NEW</b> behavior is to raise an error.</p>
+<p>This policy was introduced in CMake version 3.19. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake warns, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0110</h3>
+<p>Added in version 3.19.</p>
+
+<p><b>add_test()</b> &lt;#command:add_test&gt; supports arbitrary characters in test names.</p>
+<p><b>add_test()</b> &lt;#command:add_test&gt; can now (officially) create tests with whitespace and other special characters in its name. Before CMake version 3.19 that was not allowed, however, it was possible to work around this limitation by explicitly putting escaped quotes around the test's name in the <b>add_test</b> command.</p>
+<p>Although never officially supported several projects in the wild found and implemented this workaround. However, the new change which officially allows the <b>add_test</b> command to support whitespace and other special characters in test names now breaks that workaround. In order for these projects to work smoothly with newer CMake versions, this policy was introduced.</p>
+<p>The <b>OLD</b> behavior of this policy is to still prevent <b>add_test</b> from handling whitespace and special characters properly (if not using the mentioned workaround). The <b>NEW</b> behavior on the other hand allows names with whitespace and special characters for tests created by <b>add_test</b>.</p>
+<p>This policy was introduced in CMake version 3.19. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake warns, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0109</h3>
+<p>Added in version 3.19.</p>
+
+<p><b>find_program()</b> &lt;#command:find_program&gt; requires permission to execute but not to read.</p>
+<p>In CMake 3.18 and below, the <b>find_program()</b> &lt;#command:find_program&gt; command on UNIX would find files that are readable without requiring execute permission, and would not find files that are executable without read permission. In CMake 3.19 and above, <b>find_program</b> now prefers to require execute permission but not read permission. This policy provides compatibility with projects that have not been updated to expect the new behavior.</p>
+<p>The <b>OLD</b> behavior for this policy is for <b>find_program</b> to require read permission but not execute permission. The <b>NEW</b> behavior for this policy is for <b>find_program</b> to require execute permission but not read permission.</p>
+<p>This policy was introduced in CMake version 3.19. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake warns, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>Policies Introduced by CMake 3.18</h3> <h3>CMP0108</h3>
+<p>Added in version 3.18.</p>
+
+<p>A target is not allowed to link to itself even through an <b>ALIAS</b> target.</p>
+<p>In CMake 3.17 and below, a target can link to a target aliased to itself.</p>
+<p>The <b>OLD</b> behavior for this policy is to allow a target to link to a target aliased to itself.</p>
+<p>The <b>NEW</b> behavior of this policy is to prevent a target to link to itself through an <b>ALIAS</b> target.</p>
+<p>This policy was introduced in CMake version 3.17. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0107</h3>
+<p>Added in version 3.18.</p>
+
+<p>It is not allowed to create an <b>ALIAS</b> target with the same name as an another target.</p>
+<p>In CMake 3.17 and below, an <b>ALIAS</b> target can overwrite silently an existing target with the same name.</p>
+<p>The <b>OLD</b> behavior for this policy is to allow target overwrite.</p>
+<p>The <b>NEW</b> behavior of this policy is to prevent target overwriting.</p>
+<p>This policy was introduced in CMake version 3.17. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0106</h3>
+<p>Added in version 3.18.</p>
+
+<p>The <b>Documentation</b> &lt;#module:Documentation&gt; module is removed.</p>
+<p>The <b>Documentation</b> &lt;#module:Documentation&gt; was added as a support mechanism for the VTK project and was tuned for that project. Instead of CMake providing this module with (now old) VTK patterns for cache variables and required packages, the module is now deprecated by CMake itself.</p>
+<p>The <b>OLD</b> behavior of this policy is for <b>Documentation</b> &lt;#module:Documentation&gt; to add cache variables and find VTK documentation dependent packages. The <b>NEW</b> behavior is to act as an empty module.</p>
+<p>This policy was introduced in CMake version 3.18. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake warns, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0105</h3>
+<p>Added in version 3.18.</p>
+
+<p><b>LINK_OPTIONS</b> &lt;#prop_tgt:LINK_OPTIONS&gt; and <b>INTERFACE_LINK_OPTIONS</b> &lt;#prop_tgt:INTERFACE_LINK_OPTIONS&gt; target properties are now used for the device link step.</p>
+<p>In CMake 3.17 and below, link options are not used by the device link step.</p>
+<p>The <b>OLD</b> behavior for this policy is to ignore the link options during the device link step.</p>
+<p>The <b>NEW</b> behavior of this policy is to use the link options during the device link step.</p>
+<p>This policy was introduced in CMake version 3.18. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0104</h3>
+<p>Added in version 3.18.</p>
+
+<p>Initialize <b>CMAKE_CUDA_ARCHITECTURES</b> &lt;#variable:CMAKE_CUDA_ARCHITECTURES&gt; when <b>CMAKE_CUDA_COMPILER_ID</b> &lt;#variable:CMAKE_&lt;LANG&gt;_COMPILER_ID&gt; is <b>NVIDIA</b>. Raise an error if <b>CUDA_ARCHITECTURES</b> &lt;#prop_tgt:CUDA_ARCHITECTURES&gt; is empty.</p>
+<p><b>CMAKE_CUDA_ARCHITECTURES</b> &lt;#variable:CMAKE_CUDA_ARCHITECTURES&gt; introduced in CMake 3.18 is used to initialize <b>CUDA_ARCHITECTURES</b> &lt;#prop_tgt:CUDA_ARCHITECTURES&gt;, which passes correct code generation flags to the CUDA compiler.</p>
+<p>Previous to this users had to manually specify the code generation flags. This policy is for backwards compatibility with manually specifying code generation flags.</p>
+<p>The <b>OLD</b> behavior for this policy is to not initialize <b>CMAKE_CUDA_ARCHITECTURES</b> &lt;#variable:CMAKE_CUDA_ARCHITECTURES&gt; when <b>CMAKE_CUDA_COMPILER_ID</b> &lt;#variable:CMAKE_&lt;LANG&gt;_COMPILER_ID&gt; is <b>NVIDIA</b>. Empty <b>CUDA_ARCHITECTURES</b> &lt;#prop_tgt:CUDA_ARCHITECTURES&gt; is allowed.</p>
+<p>The <b>NEW</b> behavior of this policy is to initialize <b>CMAKE_CUDA_ARCHITECTURES</b> &lt;#variable:CMAKE_CUDA_ARCHITECTURES&gt; when <b>CMAKE_CUDA_COMPILER_ID</b> &lt;#variable:CMAKE_&lt;LANG&gt;_COMPILER_ID&gt; is <b>NVIDIA</b> and raise an error if <b>CUDA_ARCHITECTURES</b> &lt;#prop_tgt:CUDA_ARCHITECTURES&gt; is empty during generation.</p>
+<p>If <b>CUDA_ARCHITECTURES</b> &lt;#prop_tgt:CUDA_ARCHITECTURES&gt; is set to a false value no architectures flags are passed to the compiler. This is intended to support packagers and the rare cases where full control over the passed flags is required.</p>
+<p>This policy was introduced in CMake version 3.18. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake warns, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>Examples</h3> 
+<pre>set_target_properties(tgt PROPERTIES CUDA_ARCHITECTURES &quot;35;50;72&quot;)
+</pre>
+<p>Generates code for real and virtual architectures <b>30</b>, <b>50</b> and <b>72</b>.</p> 
+<pre>set_property(TARGET tgt PROPERTY CUDA_ARCHITECTURES 70-real 72-virtual)
+</pre>
+<p>Generates code for real architecture <b>70</b> and virtual architecture <b>72</b>.</p> 
+<pre>set_property(TARGET tgt PROPERTY CUDA_ARCHITECTURES OFF)
+</pre>
+<p>CMake will not pass any architecture flags to the compiler.</p> <h3>CMP0103</h3>
+<p>Added in version 3.18.</p>
+
+<p>Multiple calls to <b>export()</b> &lt;#command:export&gt; command with same <b>FILE</b> without <b>APPEND</b> is no longer allowed.</p>
+<p>In CMake 3.17 and below, multiple calls to <b>export()</b> &lt;#command:export&gt; command with the same <b>FILE</b> without <b>APPEND</b> are accepted silently but only the last occurrence is taken into account during the generation.</p> <dl> 
+<dt><b>The <b>OLD</b> behavior for this policy is to ignore the multiple occurrences of</b></dt> 
+<dd><b>export()</b> &lt;#command:export&gt; command except the last one.</dd>
+</dl><p>The <b>NEW</b> behavior of this policy is to raise an error on second call to <b>export()</b> &lt;#command:export&gt; command with same <b>FILE</b> without <b>APPEND</b>.</p>
+<p>This policy was introduced in CMake version 3.18. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake warns, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>Policies Introduced by CMake 3.17</h3> <h3>CMP0102</h3>
+<p>Added in version 3.17.</p>
+
+<p>The <b>mark_as_advanced()</b> &lt;#command:mark_as_advanced&gt; command no longer creates a cache entry if one does not already exist.</p>
+<p>In CMake 3.16 and below, if a variable was not defined at all or just defined locally, the <b>mark_as_advanced()</b> &lt;#command:mark_as_advanced&gt; command would create a new cache entry with an <b>UNINITIALIZED</b> type and no value. When a <b>find_path()</b> &lt;#command:find_path&gt; (or other similar <b>find_</b> command) would next run, it would find this undefined cache entry and set it up with an empty string value. This process would end up deleting the local variable in the process (due to the way the cache works), effectively clearing any stored <b>find_</b> results that were only available in the local scope.</p>
+<p>The <b>OLD</b> behavior for this policy is to create the empty cache definition. The <b>NEW</b> behavior of this policy is to ignore variables which do not already exist in the cache.</p>
+<p>This policy was introduced in CMake version 3.17. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn by default, and uses <b>OLD</b> behavior.</p>
+<p>See documentation of the <b>CMAKE_POLICY_WARNING_CMP0102</b> &lt;#variable:CMAKE_POLICY_WARNING_CMP&lt;NNNN&gt;&gt; variable to control the warning.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0101</h3>
+<p>Added in version 3.17.</p>
+
+<p><b>target_compile_options()</b> &lt;#command:target_compile_options&gt; now always honors the <b>BEFORE</b> keyword.</p>
+<p>In CMake 3.16 and below, the <b>target_compile_options()</b> &lt;#command:target_compile_options&gt; command ignores the <b>BEFORE</b> keyword when inserting items into the <b>COMPILE_OPTIONS</b> &lt;#prop_tgt:COMPILE_OPTIONS&gt; target property (<b>PRIVATE</b> and <b>PUBLIC</b> items). CMake 3.17 and later honors the <b>BEFORE</b> keyword in all cases. This policy provides compatibility for projects that have not been updated to expect the new behavior.</p>
+<p>The behavior of inserting items into the <b>INTERFACE_COMPILE_OPTIONS</b> &lt;#prop_tgt:INTERFACE_COMPILE_OPTIONS&gt; target property (<b>PUBLIC</b> and <b>INTERFACE</b> items) is not affected by this policy. The <b>BEFORE</b> keyword has always been honored when adding items to <b>INTERFACE_COMPILE_OPTIONS</b> &lt;#prop_tgt:INTERFACE_COMPILE_OPTIONS&gt;.</p>
+<p>The <b>OLD</b> behavior for this policy is to not honor the <b>BEFORE</b> keyword when inserting into the <b>COMPILE_OPTIONS</b> &lt;#prop_tgt:COMPILE_OPTIONS&gt; property. The <b>NEW</b> behavior for this policy is to honor the <b>BEFORE</b> keyword in all cases.</p>
+<p>This policy was introduced in CMake version 3.17. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0100</h3>
+<p>Added in version 3.17.</p>
+
+<p>Let <b>AUTOMOC</b> &lt;#prop_tgt:AUTOMOC&gt; and <b>AUTOUIC</b> &lt;#prop_tgt:AUTOUIC&gt; process header files that end with a <b>.hh</b> extension.</p>
+<p>Since version 3.17, CMake processes header files that end with a <b>.hh</b> extension in <b>AUTOMOC</b> &lt;#prop_tgt:AUTOMOC&gt; and <b>AUTOUIC</b> &lt;#prop_tgt:AUTOUIC&gt;. In earlier CMake versions, these header files were ignored by <b>AUTOMOC</b> &lt;#prop_tgt:AUTOMOC&gt; and <b>AUTOUIC</b> &lt;#prop_tgt:AUTOUIC&gt;.</p>
+<p>This policy affects how header files that end with a <b>.hh</b> extension get treated in <b>AUTOMOC</b> &lt;#prop_tgt:AUTOMOC&gt; and <b>AUTOUIC</b> &lt;#prop_tgt:AUTOUIC&gt;.</p>
+<p>The <b>OLD</b> behavior for this policy is to ignore <b>.hh</b> header files in <b>AUTOMOC</b> &lt;#prop_tgt:AUTOMOC&gt; and <b>AUTOUIC</b> &lt;#prop_tgt:AUTOUIC&gt;.</p>
+<p>The <b>NEW</b> behavior for this policy is to process <b>.hh</b> header files in <b>AUTOMOC</b> &lt;#prop_tgt:AUTOMOC&gt; and <b>AUTOUIC</b> &lt;#prop_tgt:AUTOUIC&gt; just like other header files.</p>
+<p><b>Note:</b></p> <p>To silence the <b>CMP0100</b> warning source files can be excluded from <b>AUTOMOC</b> &lt;#prop_tgt:AUTOMOC&gt; and <b>AUTOUIC</b> &lt;#prop_tgt:AUTOUIC&gt; processing by setting the source file properties <b>SKIP_AUTOMOC</b> &lt;#prop_sf:SKIP_AUTOMOC&gt;, <b>SKIP_AUTOUIC</b> &lt;#prop_sf:SKIP_AUTOUIC&gt; or <b>SKIP_AUTOGEN</b> &lt;#prop_sf:SKIP_AUTOGEN&gt;.</p> 
 <pre># Source skip example:
 set_property(SOURCE /path/to/file1.hh PROPERTY SKIP_AUTOMOC ON)
 set_property(SOURCE /path/to/file2.hh PROPERTY SKIP_AUTOUIC ON)
-set_property(SOURCE /path/to/file3.hh PROPERTY SKIP_AUTOGEN ON)</pre>
-<p>This policy was introduced in CMake version 3.17.0. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0099</h3>
-<p>New in version 3.17. </p>
-<p> Target link properties <code>INTERFACE_LINK_OPTIONS</code>, <code>INTERFACE_LINK_DIRECTORIES</code> and <code>INTERFACE_LINK_DEPENDS</code> are now transitive over private dependencies of static libraries. </p>
-<p> In CMake 3.16 and below the interface link properties attached to libraries are not propagated for private dependencies of static libraries. Only the libraries themselves are propagated to link the dependent binary. CMake 3.17 and later prefer to propagate all interface link properties. This policy provides compatibility for projects that have not been updated to expect the new behavior. </p>
-<p> The <code>OLD</code> behavior for this policy is to not propagate interface link properties. The <code>NEW</code> behavior of this policy is to propagate interface link properties. </p>
-<p> This policy was introduced in CMake version 3.17. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. Unlike many policies, CMake version 3.22.1 does <i>not</i> warn when this policy is not set and simply uses <code>OLD</code> behavior. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0098</h3>
-<p>New in version 3.17. </p>
-<p> <code>FindFLEX</code> runs <code>flex</code> in directory <code>CMAKE_CURRENT_BINARY_DIR</code> when executing. </p>
-<p> The module provides a <code>FLEX_TARGET</code> macro which generates FLEX output. In CMake 3.16 and below the macro would generate a custom command that runs <code>flex</code> in the current source directory. CMake 3.17 and later prefer to run it in the build directory and use <code>CMAKE_CURRENT_BINARY_DIR</code> as the <code>WORKING_DIRECTORY</code> of its <code>add_custom_command()</code> invocation. This ensures that any implicitly generated file is written relative to the build tree rather than the source tree, unless the generated file is provided as absolute path. </p>
-<p> This policy provides compatibility for projects that have not been updated to expect the new behavior. </p>
-<p> The <code>OLD</code> behavior for this policy is for <code>FLEX_TARGET</code> to use the current source directory for the <code>WORKING_DIRECTORY</code> and where to generate implicit files. The <code>NEW</code> behavior of this policy is to use the current binary directory for the <code>WORKING_DIRECTORY</code> relative to which implicit files are generated unless provided as absolute path. </p>
-<p> This policy was introduced in CMake version 3.17. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. Unlike many policies, CMake version 3.22.1 does <i>not</i> warn when this policy is not set and simply uses <code>OLD</code> behavior. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h2>Policies Introduced By Cmake 3.16</h2>
-<h3>Cmp0097</h3>
-<p>New in version 3.16. </p>
-<p> <code>ExternalProject_Add()</code> with <code>GIT_SUBMODULES &quot;&quot;</code> initializes no submodules. </p>
-<p> The module provides a <code>GIT_SUBMODULES</code> option which controls what submodules to initialize and update. Starting with CMake 3.16, explicitly setting <code>GIT_SUBMODULES</code> to an empty string means no submodules will be initialized or updated. </p>
-<p> This policy provides compatibility for projects that have not been updated to expect the new behavior. </p>
-<p> The <code>OLD</code> behavior for this policy is for <code>GIT_SUBMODULES</code> when set to an empty string to initialize and update all git submodules. The <code>NEW</code> behavior for this policy is for <code>GIT_SUBMODULES</code> when set to an empty string to initialize and update no git submodules. </p>
-<p> This policy was introduced in CMake version 3.16. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. Unlike most policies, CMake version 3.22.1 does <i>not</i> warn when this policy is not set and simply uses <code>OLD</code> behavior.</p>
-<h3>Cmp0096</h3>
-<p>New in version 3.16. </p>
-<p> The <code>project()</code> command preserves leading zeros in version components. </p>
-<p> When a <code>VERSION &lt;major&gt;[.&lt;minor&gt;[.&lt;patch&gt;[.&lt;tweak&gt;]]]]</code> argument is given to the <code>project()</code> command, it stores the version string in the <code>PROJECT_VERSION</code> variable and stores individual integer version components in <code>PROJECT_VERSION_{MAJOR,MINOR,PATCH,TWEAK}</code> variables (see policy <code>CMP0048</code>). CMake 3.15 and below dropped leading zeros from each component. CMake 3.16 and higher prefer to preserve leading zeros. This policy provides compatibility for projects that have not been updated to expect the new behavior. </p>
-<p> The <code>OLD</code> behavior of this policy drops leading zeros in all components, e.g. such that version <code>1.07.06</code> becomes <code>1.7.6</code>. The <code>NEW</code> behavior of this policy preserves the leading zeros in all components, such that version <code>1.07.06</code> remains unchanged. </p>
-<p> This policy was introduced in CMake version 3.16. Unlike many policies, CMake version 3.22.1 does <i>not</i> warn when this policy is not set and simply uses the <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0095</h3>
-<p>New in version 3.16. </p>
-<p> <code>RPATH</code> entries are properly escaped in the intermediary CMake install script. </p>
-<p> In CMake 3.15 and earlier, <code>RPATH</code> entries set via <code>CMAKE_INSTALL_RPATH</code> or via <code>INSTALL_RPATH</code> have not been escaped before being inserted into the <code>cmake_install.cmake</code> script. Dynamic linkers on ELF-based systems (e.g. Linux and FreeBSD) allow certain keywords in <code>RPATH</code> entries, such as <code>${ORIGIN}</code> (More details are available in the <code>ld.so</code> man pages on those systems). The syntax of these keywords can match CMake&#8217;s variable syntax. In order to not be substituted (usually to an empty string) already by the intermediary <code>cmake_install.cmake</code> script, the user had to double-escape such <code>RPATH</code> keywords, e.g. <code>set(CMAKE_INSTALL_RPATH &quot;\\${ORIGIN}/../lib&quot;)</code>. Since the intermediary <code>cmake_install.cmake</code> script is an implementation detail of CMake, CMake 3.16 and later will make sure <code>RPATH</code> entries are inserted literally by escaping any coincidental CMake syntax. </p>
-<p> The <code>OLD</code> behavior of this policy is to not escape <code>RPATH</code> entries in the intermediary <code>cmake_install.cmake</code> script. The <code>NEW</code> behavior is to properly escape coincidental CMake syntax in <code>RPATH</code> entries when generating the intermediary <code>cmake_install.cmake</code> script. </p>
-<p> This policy was introduced in CMake version 3.16. CMake version 3.22.1 warns when the policy is not set and detected usage of CMake-like syntax and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h2>Policies Introduced By Cmake 3.15</h2>
-<h3>Cmp0094</h3>
-<p>New in version 3.15. </p>
-<p> Modules <code>FindPython3</code>, <code>FindPython2</code> and <code>FindPython</code> use <code>LOCATION</code> for lookup strategy. </p>
-<p> Starting with CMake 3.15, Modules <code>FindPython3</code>, <code>FindPython2</code> and <code>FindPython</code> set value <code>LOCATION</code> for, respectively, variables <code>Python3_FIND_STRATEGY</code>, <code>Python2_FIND_STRATEGY</code> and <code>Python_FIND_STRATEGY</code>. This policy provides compatibility with projects that expect the legacy behavior. </p>
-<p> The <code>OLD</code> behavior for this policy set value <code>VERSION</code> for variables <code>Python3_FIND_STRATEGY</code>, <code>Python2_FIND_STRATEGY</code> and <code>Python_FIND_STRATEGY</code>. </p>
-<p> This policy was introduced in CMake version 3.15. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. Unlike many policies, CMake version 3.22.1 does <i>not</i> warn when this policy is not set and simply uses the <code>OLD</code> behavior. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0093</h3>
-<p>New in version 3.15. </p>
-<p> <code>FindBoost</code> reports <code>Boost_VERSION</code> in <code>x.y.z</code> format. </p>
-<p> In CMake 3.14 and below the module would report the Boost version number as specified in the preprocessor definition <code>BOOST_VERSION</code> in the <code>boost/version.hpp</code> file. In CMake 3.15 and later it is preferred that the reported version number matches the <code>x.y.z</code> format reported by the CMake package shipped with Boost <code>1.70.0</code> and later. The macro value is still reported in the <code>Boost_VERSION_MACRO</code> variable. </p>
-<p> The <code>OLD</code> behavior for this policy is for <code>FindBoost</code> to report <code>Boost_VERSION</code> as specified in the preprocessor definition <code>BOOST_VERSION</code> in <code>boost/version.hpp</code>. The <code>NEW</code> behavior for this policy is for <code>FindBoost</code> to report <code>Boost_VERSION</code> in <code>x.y.z</code> format. </p>
-<p> This policy was introduced in CMake version 3.15. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. Unlike many policies, CMake version 3.22.1 does <i>not</i> warn when this policy is not set and simply uses the <code>OLD</code> behavior. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0092</h3>
-<p>New in version 3.15. </p>
-<p> MSVC warning flags are not in <code>CMAKE_&lt;LANG&gt;_FLAGS</code> by default. </p>
-<p> When using MSVC-like compilers in CMake 3.14 and below, warning flags like <code>/W3</code> are added to <code>CMAKE_&lt;LANG&gt;_FLAGS</code> by default. This is problematic for projects that want to choose a different warning level programmatically. In particular, it requires string editing of the <code>CMAKE_&lt;LANG&gt;_FLAGS</code> variables with knowledge of the CMake builtin defaults so they can be replaced. </p>
-<p> CMake 3.15 and above prefer to leave out warning flags from the value of <code>CMAKE_&lt;LANG&gt;_FLAGS</code> by default. </p>
-<p> This policy provides compatibility with projects that have not been updated to expect the lack of warning flags. The policy setting takes effect as of the first <code>project()</code> or <code>enable_language()</code> command that initializes <code>CMAKE_&lt;LANG&gt;_FLAGS</code> for a given language <code>&lt;LANG&gt;</code>. </p>
-<p> <code>NOTE:</code> Once the policy has taken effect at the top of a project for a given language, that choice must be used throughout the tree for that language. In projects that have nested projects in subdirectories, be sure to convert everything together. </p>
-<p> The <code>OLD</code> behavior for this policy is to place MSVC warning flags in the default <code>CMAKE_&lt;LANG&gt;_FLAGS</code> cache entries. The <code>NEW</code> behavior for this policy is to <i>not</i> place MSVC warning flags in the default cache entries. </p>
-<p> This policy was introduced in CMake version 3.15. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. Unlike many policies, CMake version 3.22.1 does <i>not</i> warn when this policy is not set and simply uses <code>OLD</code> behavior. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0091</h3>
-<p>New in version 3.15. </p>
-<p> MSVC runtime library flags are selected by an abstraction. </p>
-<p> Compilers targeting the MSVC ABI have flags to select the MSVC runtime library. Runtime library selection typically varies with build configuration because there is a separate runtime library for Debug builds. </p>
-<p> In CMake 3.14 and below, MSVC runtime library selection flags are added to the default <code>CMAKE_&lt;LANG&gt;_FLAGS_&lt;CONFIG&gt;</code> cache entries by CMake automatically. This allows users to edit their cache entries to adjust the flags. However, the presence of such default flags is problematic for projects that want to choose a different runtime library programmatically. In particular, it requires string editing of the <code>CMAKE_&lt;LANG&gt;_FLAGS_&lt;CONFIG&gt;</code> variables with knowledge of the CMake builtin defaults so they can be replaced. </p>
-<p> CMake 3.15 and above prefer to leave the MSVC runtime library selection flags out of the default <code>CMAKE_&lt;LANG&gt;_FLAGS_&lt;CONFIG&gt;</code> values and instead offer a first-class abstraction. The <code>CMAKE_MSVC_RUNTIME_LIBRARY</code> variable and <code>MSVC_RUNTIME_LIBRARY</code> target property may be set to select the MSVC runtime library. If they are not set then CMake uses the default value <code>MultiThreaded$&lt;$&lt;CONFIG:Debug&gt;:Debug&gt;DLL</code> which is equivalent to the original flags. </p>
-<p> This policy provides compatibility with projects that have not been updated to be aware of the abstraction. The policy setting takes effect as of the first <code>project()</code> or <code>enable_language()</code> command that enables a language whose compiler targets the MSVC ABI. </p>
-<p> <code>NOTE:</code> Once the policy has taken effect at the top of a project, that choice must be used throughout the tree. In projects that have nested projects in subdirectories, be sure to convert everything together. </p>
-<p> The <code>OLD</code> behavior for this policy is to place MSVC runtime library flags in the default <code>CMAKE_&lt;LANG&gt;_FLAGS_&lt;CONFIG&gt;</code> cache entries and ignore the <code>CMAKE_MSVC_RUNTIME_LIBRARY</code> abstraction. The <code>NEW</code> behavior for this policy is to <i>not</i> place MSVC runtime library flags in the default cache entries and use the abstraction instead. </p>
-<p> This policy was introduced in CMake version 3.15. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. Unlike many policies, CMake version 3.22.1 does <i>not</i> warn when this policy is not set and simply uses <code>OLD</code> behavior. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0090</h3>
-<p>New in version 3.15. </p>
-<p> <code>export(PACKAGE)</code> does not populate package registry by default. </p>
-<p> In CMake 3.14 and below the <code>export(PACKAGE)</code> command populated the user package registry by default and users needed to set the <code>CMAKE_EXPORT_NO_PACKAGE_REGISTRY</code> to disable it, e.g. in automated build and packaging environments. Since the user package registry is stored outside the build tree, this side effect should not be enabled by default. Therefore CMake 3.15 and above prefer that <code>export(PACKAGE)</code> does nothing unless an explicit <code>CMAKE_EXPORT_PACKAGE_REGISTRY</code> variable is set to enable it. This policy provides compatibility with projects that have not been updated. </p>
-<p> The <code>OLD</code> behavior for this policy is for <code>export(PACKAGE)</code> command to populate the user package registry unless <code>CMAKE_EXPORT_NO_PACKAGE_REGISTRY</code> is enabled. The <code>NEW</code> behavior is for <code>export(PACKAGE)</code> command to do nothing unless the <code>CMAKE_EXPORT_PACKAGE_REGISTRY</code> is enabled. </p>
-<p> This policy was introduced in CMake version 3.15. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. Unlike most policies, CMake version 3.22.1 does <i>not</i> warn when this policy is not set and simply uses <code>OLD</code> behavior. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0089</h3>
-<p>New in version 3.15. </p>
-<p> Compiler id for IBM Clang-based XL compilers is now <code>XLClang</code>. </p>
-<p> CMake 3.15 and above recognize that IBM&#8217;s Clang-based XL compilers that define <code>__ibmxl__</code> are a new front-end distinct from <code>xlc</code> with a different command line and set of capabilities. CMake now prefers to present this to projects by setting the <code>CMAKE_&lt;LANG&gt;_COMPILER_ID</code> variable to <code>XLClang</code> instead of <code>XL</code>. However, existing projects may assume the compiler id for Clang-based XL is just <code>XL</code> as it was in CMake versions prior to 3.15. Therefore this policy determines for Clang-based XL compilers which compiler id to report in the <code>CMAKE_&lt;LANG&gt;_COMPILER_ID</code> variable after language <code>&lt;LANG&gt;</code> is enabled by the <code>project()</code> or <code>enable_language()</code> command. The policy must be set prior to the invocation of either command. </p>
-<p> The <code>OLD</code> behavior for this policy is to use compiler id <code>XL</code>. The <code>NEW</code> behavior for this policy is to use compiler id <code>XLClang</code>. </p>
-<p> This policy was introduced in CMake version 3.15. Use the <code>cmake_policy()</code> command to set this policy to <code>OLD</code> or <code>NEW</code> explicitly. Unlike most policies, CMake version 3.22.1 does <i>not</i> warn by default when this policy is not set and simply uses <code>OLD</code> behavior. See documentation of the <code>CMAKE_POLICY_WARNING_CMP0089</code> variable to control the warning. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h2>Policies Introduced By Cmake 3.14</h2>
-<h3>Cmp0088</h3>
-<p>New in version 3.14. </p>
-<p> <code>FindBISON</code> runs bison in <code>CMAKE_CURRENT_BINARY_DIR</code> when executing. </p>
-<p> The module provides a <code>BISON_TARGET</code> macro which generates BISON output. In CMake 3.13 and below the macro would generate a custom command that runs <code>bison</code> in the source directory. CMake 3.14 and later prefer to run it in the build directory and use <code>CMAKE_CURRENT_BINARY_DIR</code> as the <code>WORKING_DIRECTORY</code> of its <code>add_custom_command()</code> invocation. This ensures that any implicitly generated file is written to the build tree rather than the source. </p>
-<p> This policy provides compatibility for projects that have not been updated to expect the new behavior. </p>
-<p> The <code>OLD</code> behavior for this policy is for <code>BISON_TARGET</code> to use the current source directory for the <code>WORKING_DIRECTORY</code> and where to generate implicit files. The <code>NEW</code> behavior of this policy is to use the current binary directory for the <code>WORKING_DIRECTORY</code> and where to generate implicit files. </p>
-<p> This policy was introduced in CMake version 3.14. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. Unlike most policies, CMake version 3.22.1 does <i>not</i> warn when this policy is not set and simply uses <code>OLD</code> behavior. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0087</h3>
-<p>New in version 3.14. </p>
-<p> <code>install(CODE)</code> and <code>install(SCRIPT)</code> support generator expressions. </p>
-<p> In CMake 3.13 and earlier, <code>install(CODE)</code> and <code>install(SCRIPT)</code> did not evaluate generator expressions. CMake 3.14 and later will evaluate generator expressions for <code>install(CODE)</code> and <code>install(SCRIPT)</code>. </p>
-<p> The <code>OLD</code> behavior of this policy is for <code>install(CODE)</code> and <code>install(SCRIPT)</code> to not evaluate generator expressions. The <code>NEW</code> behavior is to evaluate generator expressions for <code>install(CODE)</code> and <code>install(SCRIPT)</code>. </p>
-<p> Note that it is the value of this policy setting at the end of the directory scope that is important, not its setting at the time of the call to <code>install(CODE)</code> or <code>install(SCRIPT)</code>. This has implications for calling these commands from places that have their own policy scope but not their own directory scope (e.g. from files brought in via <code>include()</code> rather than <code>add_subdirectory()</code>). </p>
-<p> This policy was introduced in CMake version 3.14. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0086</h3>
-<p>New in version 3.14. </p>
-<p> <code>UseSWIG</code> honors <code>SWIG_MODULE_NAME</code> via <code>-module</code> flag. </p>
-<p> Starting with CMake 3.14, <code>UseSWIG</code> passes option <code>-module &lt;module_name&gt;</code> to <code>SWIG</code> compiler if the file property <code>SWIG_MODULE_NAME</code> is specified. This policy provides compatibility with projects that expect the legacy behavior. </p>
-<p> The <code>OLD</code> behavior for this policy is to never pass <code>-module</code> option. The <code>NEW</code> behavior is to pass <code>-module</code> option to <code>SWIG</code> compiler if <code>SWIG_MODULE_NAME</code> is specified. </p>
-<p> This policy was introduced in CMake version 3.14. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0085</h3>
-<p>New in version 3.14. </p>
-<p> <code>$&lt;IN_LIST:&#8230;&gt;</code> handles empty list items. </p>
-<p> In CMake 3.13 and lower, the <code>$&lt;IN_LIST:&#8230;&gt;</code> generator expression always returned <code>0</code> if the first argument was empty, even if the list contained an empty item. This behavior is inconsistent with the <code>IN_LIST</code> behavior of <code>if()</code>, which this generator expression is meant to emulate. CMake 3.14 and later handles this case correctly. </p>
-<p> The <code>OLD</code> behavior of this policy is for <code>$&lt;IN_LIST:&#8230;&gt;</code> to always return <code>0</code> if the first argument is empty. The <code>NEW</code> behavior is to return <code>1</code> if the first argument is empty and the list contains an empty item. </p>
-<p> This policy was introduced in CMake version 3.14. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0084</h3>
-<p>New in version 3.14. </p>
-<p> The <code>FindQt</code> module does not exist for <code>find_package()</code>. </p>
-<p> The existence of <code>FindQt</code> means that for Qt upstream to provide package config files that can be found by <code>find_package(Qt)</code>, the consuming project has to explicitly specify <code>find_package(Qt CONFIG)</code>. Removing this module gives Qt a path forward for exporting its own config files which can easily be found by consuming projects. </p>
-<p> This policy pretends that CMake&#8217;s internal <code>FindQt</code> module does not exist for <code>find_package()</code>. If a project really wants to use Qt 3 or 4, it can call <code>find_package(Qt[34])</code>, <code>include(FindQt)</code>, or add <code>FindQt</code> to their <code>CMAKE_MODULE_PATH</code>. </p>
-<p> The <code>OLD</code> behavior of this policy is for <code>FindQt</code> to exist for <code>find_package()</code>. The <code>NEW</code> behavior is to pretend that it doesn&#8217;t exist for <code>find_package()</code>. </p>
-<p> This policy was introduced in CMake version 3.14. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0083</h3>
-<p>New in version 3.14. </p>
-<p> To control generation of Position Independent Executable (<code>PIE</code>) or not, some flags are required at link time. </p>
-<p> CMake 3.13 and lower did not add these link flags when <code>POSITION_INDEPENDENT_CODE</code> is set. </p>
-<p> The <code>OLD</code> behavior for this policy is to not manage <code>PIE</code> link flags. The <code>NEW</code> behavior is to add link flags if <code>POSITION_INDEPENDENT_CODE</code> is set:</p>
-<dl>
-<dt>&bull;</dt>
-<dd>Set to <code>TRUE</code>: flags to produce a position independent executable are passed to the linker step. For example <code>-pie</code> for <code>GCC</code>.</dd>
-<dt>&bull;</dt>
-<dd>Set to <code>FALSE</code>: flags not to produce a position independent executable are passed to the linker step. For example <code>-no-pie</code> for <code>GCC</code>.</dd>
-<dt>&bull;</dt>
-<dd>Not set: no flags are passed to the linker step. </dd>
-<p> Since a given linker may not support <code>PIE</code> flags in all environments in which it is used, it is the project&#8217;s responsibility to use the <code>CheckPIESupported</code> module to check for support to ensure that the <code>POSITION_INDEPENDENT_CODE</code> target property for executables will be honored at link time. </p>
-<p> This policy was introduced in CMake version 3.14. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. Unlike most policies, CMake version 3.22.1 does not warn when this policy is not set and simply uses <code>OLD</code> behavior. </p>
-<p> <code>NOTE:</code> Android platform has a special handling of <code>PIE</code> so it is not required to use the <code>CheckPIESupported</code> module to ensure flags are passed to the linker. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</dl>
-<h3>Examples</h3>
-<p>Behave like CMake 3.13 and do not apply any <code>PIE</code> flags at link stage. </p>
+set_property(SOURCE /path/to/file3.hh PROPERTY SKIP_AUTOGEN ON)
+</pre>
+<p>This policy was introduced in CMake version 3.17.0. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake warns, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0099</h3>
+<p>Added in version 3.17.</p>
+
+<p>Link properties are transitive over private dependencies of static libraries.</p>
+<p>In CMake 3.16 and below, evaluation of target properties <b>INTERFACE_LINK_OPTIONS</b> &lt;#prop_tgt:INTERFACE_LINK_OPTIONS&gt;, <b>INTERFACE_LINK_DIRECTORIES</b> &lt;#prop_tgt:INTERFACE_LINK_DIRECTORIES&gt;, and <b>INTERFACE_LINK_DEPENDS</b> &lt;#prop_tgt:INTERFACE_LINK_DEPENDS&gt; during buildsystem generation does not follow private dependencies of static libraries, which appear in their <b>INTERFACE_LINK_LIBRARIES</b> &lt;#prop_tgt:INTERFACE_LINK_LIBRARIES&gt; guarded by <b>LINK_ONLY</b> &lt;#genex:LINK_ONLY&gt; generator expressions. Only the libraries themselves are propagated to link the dependent binary.</p>
+<p>CMake 3.17 and later prefer to propagate all interface link properties. This policy provides compatibility for projects that have not been updated to expect the new behavior.</p>
+<p>The <b>OLD</b> behavior for this policy is to not propagate interface link properties. The <b>NEW</b> behavior of this policy is to propagate interface link properties.</p>
+<p>Added in version 3.30: Policy <b>CMP0166</b> &lt;#policy:CMP0166&gt; makes <b>TARGET_PROPERTY</b> &lt;#genex:TARGET_PROPERTY&gt; evaluation of these three transitive link properties follow private dependencies of static libraries too.</p>
+
+<p>This policy was introduced in CMake version 3.17. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0098</h3>
+<p>Added in version 3.17.</p>
+
+<p><b>FindFLEX</b> &lt;#module:FindFLEX&gt; runs <b>flex</b> in directory <b>CMAKE_CURRENT_BINARY_DIR</b> &lt;#variable:CMAKE_CURRENT_BINARY_DIR&gt; when executing.</p>
+<p>The module provides a <b>flex_target()</b> command which generates FLEX output. In CMake 3.16 and below the command would generate a custom build rule that runs <b>flex</b> in the current source directory. CMake 3.17 and later prefer to run it in the build directory and use <b>CMAKE_CURRENT_BINARY_DIR</b> &lt;#variable:CMAKE_CURRENT_BINARY_DIR&gt; as the <b>WORKING_DIRECTORY</b> of its <b>add_custom_command()</b> &lt;#command:add_custom_command&gt; invocation. This ensures that any implicitly generated file is written relative to the build tree rather than the source tree, unless the generated file is provided as absolute path.</p>
+<p>This policy provides compatibility for projects that have not been updated to expect the new behavior.</p>
+<p>The <b>OLD</b> behavior for this policy is for <b>flex_target()</b> to use the current source directory for the <b>WORKING_DIRECTORY</b> and where to generate implicit files. The <b>NEW</b> behavior of this policy is to use the current binary directory for the <b>WORKING_DIRECTORY</b> relative to which implicit files are generated unless provided as absolute path.</p>
+<p>This policy was introduced in CMake version 3.17. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>Policies Introduced by CMake 3.16</h3> <h3>CMP0097</h3>
+<p>Added in version 3.16.</p>
+
+<p><b>ExternalProject_Add()</b> &lt;#command:externalproject_add&gt; with <b>GIT_SUBMODULES &quot;&quot;</b> initializes no submodules.</p>
+<p>The commands provide a <b>GIT_SUBMODULES</b> option which controls what submodules to initialize and update. Starting with CMake 3.16, explicitly setting <b>GIT_SUBMODULES</b> to an empty string means no submodules will be initialized or updated.</p>
+<p>This policy provides compatibility for projects that have not been updated to expect the new behavior.</p>
+<p>The <b>OLD</b> behavior for this policy is for <b>GIT_SUBMODULES</b> when set to an empty string to initialize and update all git submodules. The <b>NEW</b> behavior for this policy is for <b>GIT_SUBMODULES</b> when set to an empty string to initialize and update no git submodules.</p>
+<p>This policy was introduced in CMake version 3.16. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>This policy also applies to <b>FetchContent_Declare()</b> &lt;#command:fetchcontent_declare&gt;, which uses the same download and update features as <b>ExternalProject_Add()</b> &lt;#command:externalproject_add&gt;. However, due to an implementation deficiency present since the policy was first introduced, CMake 3.16 and later always uses the <b>NEW</b> behavior for <b>FetchContent_Declare()</b> &lt;#command:fetchcontent_declare&gt;, regardless of the policy setting. Formally, this forcing of <b>NEW</b> behavior for <b>FetchContent_Declare()</b> &lt;#command:fetchcontent_declare&gt; will continue to apply in future CMake releases.</p><p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0096</h3>
+<p>Added in version 3.16.</p>
+
+<p>The <b>project()</b> &lt;#command:project&gt; command preserves leading zeros in version components.</p>
+<p>When a <b>VERSION &lt;major&gt;[.&lt;minor&gt;[.&lt;patch&gt;[.&lt;tweak&gt;]]]]</b> argument is given to the <b>project()</b> &lt;#command:project&gt; command, it stores the version string in the <b>PROJECT_VERSION</b> variable and stores individual integer version components in <b>PROJECT_VERSION_{MAJOR,MINOR,PATCH,TWEAK}</b> variables (see policy <b>CMP0048</b> &lt;#policy:CMP0048&gt;). CMake 3.15 and below dropped leading zeros from each component. CMake 3.16 and higher prefer to preserve leading zeros. This policy provides compatibility for projects that have not been updated to expect the new behavior.</p>
+<p>The <b>OLD</b> behavior of this policy drops leading zeros in all components, e.g. such that version <b>1.07.06</b> becomes <b>1.7.6</b>. The <b>NEW</b> behavior of this policy preserves the leading zeros in all components, such that version <b>1.07.06</b> remains unchanged.</p>
+<p>This policy was introduced in CMake version 3.16. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0095</h3>
+<p>Added in version 3.16.</p>
+
+<p><b>RPATH</b> entries are properly escaped in the intermediary CMake install script.</p>
+<p>In CMake 3.15 and earlier, <b>RPATH</b> entries set via <b>CMAKE_INSTALL_RPATH</b> &lt;#variable:CMAKE_INSTALL_RPATH&gt; or via <b>INSTALL_RPATH</b> &lt;#prop_tgt:INSTALL_RPATH&gt; have not been escaped before being inserted into the <b>cmake_install.cmake</b> script. Dynamic linkers on ELF-based systems (e.g. Linux and FreeBSD) allow certain keywords in <b>RPATH</b> entries, such as <b>${ORIGIN}</b> (More details are available in the <b>ld.so</b> man pages on those systems). The syntax of these keywords can match CMake's variable syntax. In order to not be substituted (usually to an empty string) already by the intermediary <b>cmake_install.cmake</b> script, the user had to double-escape such <b>RPATH</b> keywords, e.g. <b>set(CMAKE_INSTALL_RPATH &quot;\\\${ORIGIN}/../lib&quot;)</b>. Since the intermediary <b>cmake_install.cmake</b> script is an implementation detail of CMake, CMake 3.16 and later will make sure <b>RPATH</b> entries are inserted literally by escaping any coincidental CMake syntax.</p>
+<p>The <b>OLD</b> behavior of this policy is to not escape <b>RPATH</b> entries in the intermediary <b>cmake_install.cmake</b> script. The <b>NEW</b> behavior is to properly escape coincidental CMake syntax in <b>RPATH</b> entries when generating the intermediary <b>cmake_install.cmake</b> script.</p>
+<p>This policy was introduced in CMake version 3.16. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake warns when it detects use of CMake-like syntax, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>Policies Introduced by CMake 3.15</h3> <h3>CMP0094</h3>
+<p>Added in version 3.15.</p>
+
+<p>Modules <b>FindPython3</b> &lt;#module:FindPython3&gt;, <b>FindPython2</b> &lt;#module:FindPython2&gt; and <b>FindPython</b> &lt;#module:FindPython&gt; use <b>LOCATION</b> for lookup strategy.</p>
+<p>Starting with CMake 3.15, Modules <b>FindPython3</b> &lt;#module:FindPython3&gt;, <b>FindPython2</b> &lt;#module:FindPython2&gt; and <b>FindPython</b> &lt;#module:FindPython&gt; set value <b>LOCATION</b> for, respectively, variables <b>Python3_FIND_STRATEGY</b>, <b>Python2_FIND_STRATEGY</b> and <b>Python_FIND_STRATEGY</b>. This policy provides compatibility with projects that expect the legacy behavior.</p>
+<p>The <b>OLD</b> behavior for this policy set value <b>VERSION</b> for variables <b>Python3_FIND_STRATEGY</b>, <b>Python2_FIND_STRATEGY</b> and <b>Python_FIND_STRATEGY</b>.</p>
+<p>This policy was introduced in CMake version 3.15. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0093</h3>
+<p>Added in version 3.15.</p>
+
+<p><b>FindBoost</b> &lt;#module:FindBoost&gt; reports <b>Boost_VERSION</b> in <b>x.y.z</b> format.</p>
+<p>In CMake 3.14 and below the module would report the Boost version number as specified in the preprocessor definition <b>BOOST_VERSION</b> in the <b>boost/version.hpp</b> file. In CMake 3.15 and later it is preferred that the reported version number matches the <b>x.y.z</b> format reported by the CMake package shipped with Boost <b>1.70.0</b> and later. The macro value is still reported in the <b>Boost_VERSION_MACRO</b> variable.</p>
+<p>The <b>OLD</b> behavior for this policy is for <b>FindBoost</b> &lt;#module:FindBoost&gt; to report <b>Boost_VERSION</b> as specified in the preprocessor definition <b>BOOST_VERSION</b> in <b>boost/version.hpp</b>. The <b>NEW</b> behavior for this policy is for <b>FindBoost</b> &lt;#module:FindBoost&gt; to report <b>Boost_VERSION</b> in <b>x.y.z</b> format.</p>
+<p>This policy was introduced in CMake version 3.15. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0092</h3>
+<p>Added in version 3.15.</p>
+
+<p>MSVC warning flags are not in <b>CMAKE_&lt;LANG&gt;_FLAGS</b> &lt;#variable:CMAKE_&lt;LANG&gt;_FLAGS&gt; by default.</p>
+<p>When using MSVC-like compilers in CMake 3.14 and below, warning flags like <b>/W3</b> are added to <b>CMAKE_&lt;LANG&gt;_FLAGS</b> &lt;#variable:CMAKE_&lt;LANG&gt;_FLAGS&gt; by default. This is problematic for projects that want to choose a different warning level programmatically. In particular, it requires string editing of the <b>CMAKE_&lt;LANG&gt;_FLAGS</b> &lt;#variable:CMAKE_&lt;LANG&gt;_FLAGS&gt; variables with knowledge of the CMake builtin defaults so they can be replaced.</p>
+<p>CMake 3.15 and above prefer to leave out warning flags from the value of <b>CMAKE_&lt;LANG&gt;_FLAGS</b> &lt;#variable:CMAKE_&lt;LANG&gt;_FLAGS&gt; by default.</p>
+<p>This policy provides compatibility with projects that have not been updated to expect the lack of warning flags. The policy setting takes effect as of the first <b>project()</b> &lt;#command:project&gt; or <b>enable_language()</b> &lt;#command:enable_language&gt; command that initializes <b>CMAKE_&lt;LANG&gt;_FLAGS</b> &lt;#variable:CMAKE_&lt;LANG&gt;_FLAGS&gt; for a given language <b>&lt;LANG&gt;</b>.</p>
+<p><b>Note:</b></p> <p>Once the policy has taken effect at the top of a project for a given language, that choice must be used throughout the tree for that language. In projects that have nested projects in subdirectories, be sure to convert everything together.</p><p>The <b>OLD</b> behavior for this policy is to place MSVC warning flags in the default <b>CMAKE_&lt;LANG&gt;_FLAGS</b> &lt;#variable:CMAKE_&lt;LANG&gt;_FLAGS&gt; cache entries. The <b>NEW</b> behavior for this policy is to <i>not</i> place MSVC warning flags in the default cache entries.</p>
+<p>This policy was introduced in CMake version 3.15. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0091</h3>
+<p>Added in version 3.15.</p>
+
+<p>MSVC runtime library flags are selected by an abstraction.</p>
+<p>Compilers targeting the MSVC ABI have flags to select the MSVC runtime library. Runtime library selection typically varies with build configuration because there is a separate runtime library for Debug builds.</p>
+<p>In CMake 3.14 and below, MSVC runtime library selection flags are added to the default <b>CMAKE_&lt;LANG&gt;_FLAGS_&lt;CONFIG&gt;</b> &lt;#variable:CMAKE_&lt;LANG&gt;_FLAGS_&lt;CONFIG&gt;&gt; cache entries by CMake automatically. This allows users to edit their cache entries to adjust the flags. However, the presence of such default flags is problematic for projects that want to choose a different runtime library programmatically. In particular, it requires string editing of the <b>CMAKE_&lt;LANG&gt;_FLAGS_&lt;CONFIG&gt;</b> &lt;#variable:CMAKE_&lt;LANG&gt;_FLAGS_&lt;CONFIG&gt;&gt; variables with knowledge of the CMake builtin defaults so they can be replaced.</p>
+<p>CMake 3.15 and above prefer to leave the MSVC runtime library selection flags out of the default <b>CMAKE_&lt;LANG&gt;_FLAGS_&lt;CONFIG&gt;</b> &lt;#variable:CMAKE_&lt;LANG&gt;_FLAGS_&lt;CONFIG&gt;&gt; values and instead offer a first-class abstraction. The <b>CMAKE_MSVC_RUNTIME_LIBRARY</b> &lt;#variable:CMAKE_MSVC_RUNTIME_LIBRARY&gt; variable and <b>MSVC_RUNTIME_LIBRARY</b> &lt;#prop_tgt:MSVC_RUNTIME_LIBRARY&gt; target property may be set to select the MSVC runtime library. If they are not set then CMake uses the default value <b>MultiThreaded$&lt;$&lt;CONFIG:Debug&gt;:Debug&gt;DLL</b> which is equivalent to the original flags.</p>
+<p>This policy provides compatibility with projects that have not been updated to be aware of the abstraction. The policy setting takes effect as of the first <b>project()</b> &lt;#command:project&gt; or <b>enable_language()</b> &lt;#command:enable_language&gt; command that enables a language whose compiler targets the MSVC ABI.</p>
+<p><b>Note:</b></p> <p>Once the policy has taken effect at the top of a project, that choice must be used throughout the tree. In projects that have nested projects in subdirectories, be sure to convert everything together.</p><p>The <b>OLD</b> behavior for this policy is to place MSVC runtime library flags in the default <b>CMAKE_&lt;LANG&gt;_FLAGS_&lt;CONFIG&gt;</b> &lt;#variable:CMAKE_&lt;LANG&gt;_FLAGS_&lt;CONFIG&gt;&gt; cache entries and ignore the <b>CMAKE_MSVC_RUNTIME_LIBRARY</b> &lt;#variable:CMAKE_MSVC_RUNTIME_LIBRARY&gt; abstraction. The <b>NEW</b> behavior for this policy is to <i>not</i> place MSVC runtime library flags in the default cache entries and use the abstraction instead.</p>
+<p>This policy was introduced in CMake version 3.15. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0090</h3>
+<p>Added in version 3.15.</p>
+
+<p><b>export(PACKAGE)</b> &lt;#package&gt; does not populate package registry by default.</p>
+<p>In CMake 3.14 and below the <b>export(PACKAGE)</b> &lt;#package&gt; command populated the user package registry by default and users needed to set the <b>CMAKE_EXPORT_NO_PACKAGE_REGISTRY</b> &lt;#variable:CMAKE_EXPORT_NO_PACKAGE_REGISTRY&gt; to disable it, e.g. in automated build and packaging environments. Since the user package registry is stored outside the build tree, this side effect should not be enabled by default. Therefore CMake 3.15 and above prefer that <b>export(PACKAGE)</b> &lt;#package&gt; does nothing unless an explicit <b>CMAKE_EXPORT_PACKAGE_REGISTRY</b> &lt;#variable:CMAKE_EXPORT_PACKAGE_REGISTRY&gt; variable is set to enable it. This policy provides compatibility with projects that have not been updated.</p>
+<p>The <b>OLD</b> behavior for this policy is for <b>export(PACKAGE)</b> &lt;#package&gt; command to populate the user package registry unless <b>CMAKE_EXPORT_NO_PACKAGE_REGISTRY</b> &lt;#variable:CMAKE_EXPORT_NO_PACKAGE_REGISTRY&gt; is enabled. The <b>NEW</b> behavior is for <b>export(PACKAGE)</b> &lt;#package&gt; command to do nothing unless the <b>CMAKE_EXPORT_PACKAGE_REGISTRY</b> &lt;#variable:CMAKE_EXPORT_PACKAGE_REGISTRY&gt; is enabled.</p>
+<p>This policy was introduced in CMake version 3.15. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0089</h3>
+<p>Added in version 3.15.</p>
+
+<p>Compiler id for IBM Clang-based XL compilers is now <b>XLClang</b>.</p>
+<p>CMake 3.15 and above recognize that IBM's Clang-based XL compilers that define <b>__ibmxl__</b> are a new front-end distinct from <b>xlc</b> with a different command line and set of capabilities. CMake now prefers to present this to projects by setting the <b>CMAKE_&lt;LANG&gt;_COMPILER_ID</b> &lt;#variable:CMAKE_&lt;LANG&gt;_COMPILER_ID&gt; variable to <b>XLClang</b> instead of <b>XL</b>. However, existing projects may assume the compiler id for Clang-based XL is just <b>XL</b> as it was in CMake versions prior to 3.15. Therefore this policy determines for Clang-based XL compilers which compiler id to report in the <b>CMAKE_&lt;LANG&gt;_COMPILER_ID</b> &lt;#variable:CMAKE_&lt;LANG&gt;_COMPILER_ID&gt; variable after language <b>&lt;LANG&gt;</b> is enabled by the <b>project()</b> &lt;#command:project&gt; or <b>enable_language()</b> &lt;#command:enable_language&gt; command. The policy must be set prior to the invocation of either command.</p>
+<p>The <b>OLD</b> behavior for this policy is to use compiler id <b>XL</b>. The <b>NEW</b> behavior for this policy is to use compiler id <b>XLClang</b>.</p>
+<p>This policy was introduced in CMake version 3.15. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn by default, and uses <b>OLD</b> behavior.</p>
+<p>See documentation of the <b>CMAKE_POLICY_WARNING_CMP0089</b> &lt;#variable:CMAKE_POLICY_WARNING_CMP&lt;NNNN&gt;&gt; variable to control the warning.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>Policies Introduced by CMake 3.14</h3> <h3>CMP0088</h3>
+<p>Added in version 3.14.</p>
+
+<p><b>FindBISON</b> &lt;#module:FindBISON&gt; runs bison in <b>CMAKE_CURRENT_BINARY_DIR</b> &lt;#variable:CMAKE_CURRENT_BINARY_DIR&gt; when executing.</p>
+<p>The module provides a <b>bison_target()</b> command which generates BISON output. In CMake 3.13 and below the command would generate a custom build rule that runs <b>bison</b> in the source directory. CMake 3.14 and later prefer to run it in the build directory and use <b>CMAKE_CURRENT_BINARY_DIR</b> &lt;#variable:CMAKE_CURRENT_BINARY_DIR&gt; as the <b>WORKING_DIRECTORY</b> of its <b>add_custom_command()</b> &lt;#command:add_custom_command&gt; invocation. This ensures that any implicitly generated file is written to the build tree rather than the source.</p>
+<p>This policy provides compatibility for projects that have not been updated to expect the new behavior.</p>
+<p>The <b>OLD</b> behavior for this policy is for <b>bison_target()</b> to use the current source directory for the <b>WORKING_DIRECTORY</b> and where to generate implicit files. The <b>NEW</b> behavior of this policy is to use the current binary directory for the <b>WORKING_DIRECTORY</b> and where to generate implicit files.</p>
+<p>This policy was introduced in CMake version 3.14. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0087</h3>
+<p>Added in version 3.14.</p>
+
+<p><b>install(CODE)</b> &lt;#code&gt; and <b>install(SCRIPT)</b> &lt;#script&gt; support generator expressions.</p>
+<p>In CMake 3.13 and earlier, <b>install(CODE)</b> &lt;#code&gt; and <b>install(SCRIPT)</b> &lt;#script&gt; did not evaluate generator expressions. CMake 3.14 and later will evaluate generator expressions for <b>install(CODE)</b> &lt;#code&gt; and <b>install(SCRIPT)</b> &lt;#script&gt;.</p>
+<p>The <b>OLD</b> behavior of this policy is for <b>install(CODE)</b> &lt;#code&gt; and <b>install(SCRIPT)</b> &lt;#script&gt; to not evaluate generator expressions. The <b>NEW</b> behavior is to evaluate generator expressions for <b>install(CODE)</b> &lt;#code&gt; and <b>install(SCRIPT)</b> &lt;#script&gt;.</p>
+<p>Note that it is the value of this policy setting at the end of the directory scope that is important, not its setting at the time of the call to <b>install(CODE)</b> &lt;#code&gt; or <b>install(SCRIPT)</b> &lt;#script&gt;. This has implications for calling these commands from places that have their own policy scope but not their own directory scope (e.g. from files brought in via <b>include()</b> &lt;#command:include&gt; rather than <b>add_subdirectory()</b> &lt;#command:add_subdirectory&gt;).</p>
+<p>This policy was introduced in CMake version 3.14. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake warns, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0086</h3>
+<p>Added in version 3.14.</p>
+
+<p><b>UseSWIG</b> &lt;#module:UseSWIG&gt; honors <b>SWIG_MODULE_NAME</b> via <b>-module</b> flag.</p>
+<p>Starting with CMake 3.14, <b>UseSWIG</b> &lt;#module:UseSWIG&gt; passes option <b>-module &lt;module_name&gt;</b> to <b>SWIG</b> compiler if the file property <b>SWIG_MODULE_NAME</b> is specified. This policy provides compatibility with projects that expect the legacy behavior.</p>
+<p>The <b>OLD</b> behavior for this policy is to never pass <b>-module</b> option. The <b>NEW</b> behavior is to pass <b>-module</b> option to <b>SWIG</b> compiler if <b>SWIG_MODULE_NAME</b> is specified.</p>
+<p>This policy was introduced in CMake version 3.14. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake warns, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0085</h3>
+<p>Added in version 3.14.</p>
+
+<p><b>$&lt;IN_LIST:...&gt;</b> handles empty list items.</p>
+<p>In CMake 3.13 and lower, the <b>$&lt;IN_LIST:...&gt;</b> generator expression always returned <b>0</b> if the first argument was empty, even if the list contained an empty item. This behavior is inconsistent with the <b>IN_LIST</b> behavior of <b>if()</b> &lt;#command:if&gt;, which this generator expression is meant to emulate. CMake 3.14 and later handles this case correctly.</p>
+<p>The <b>OLD</b> behavior of this policy is for <b>$&lt;IN_LIST:...&gt;</b> to always return <b>0</b> if the first argument is empty. The <b>NEW</b> behavior is to return <b>1</b> if the first argument is empty and the list contains an empty item.</p>
+<p>This policy was introduced in CMake version 3.14. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake warns, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0084</h3>
+<p>Added in version 3.14.</p>
+
+<p>The <b>FindQt</b> &lt;#module:FindQt&gt; module does not exist for <b>find_package()</b> &lt;#command:find_package&gt;.</p>
+<p>The existence of <b>FindQt</b> &lt;#module:FindQt&gt; means that for Qt upstream to provide package config files that can be found by <b>find_package(Qt)</b>, the consuming project has to explicitly specify <b>find_package(Qt CONFIG)</b>. Removing this module gives Qt a path forward for exporting its own config files which can easily be found by consuming projects.</p>
+<p>This policy pretends that CMake's internal <b>FindQt</b> &lt;#module:FindQt&gt; module does not exist for <b>find_package()</b> &lt;#command:find_package&gt;. If a project really wants to use Qt 3 or 4, it can call <b>find_package(Qt[34])</b>, <b>include(FindQt)</b>, or add <b>FindQt</b> &lt;#module:FindQt&gt; to their <b>CMAKE_MODULE_PATH</b> &lt;#variable:CMAKE_MODULE_PATH&gt;.</p>
+<p>The <b>OLD</b> behavior of this policy is for <b>FindQt</b> &lt;#module:FindQt&gt; to exist for <b>find_package()</b> &lt;#command:find_package&gt;. The <b>NEW</b> behavior is to pretend that it doesn't exist for <b>find_package()</b> &lt;#command:find_package&gt;.</p>
+<p>This policy was introduced in CMake version 3.14. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake warns, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0083</h3>
+<p>Added in version 3.14.</p>
+
+<p>To control generation of Position Independent Executable (<b>PIE</b>) or not, some flags are required at link time.</p>
+<p>CMake 3.13 and lower did not add these link flags when <b>POSITION_INDEPENDENT_CODE</b> &lt;#prop_tgt:POSITION_INDEPENDENT_CODE&gt; is set.</p>
+<p>The <b>OLD</b> behavior for this policy is to not manage <b>PIE</b> link flags. The <b>NEW</b> behavior is to add link flags if <b>POSITION_INDEPENDENT_CODE</b> &lt;#prop_tgt:POSITION_INDEPENDENT_CODE&gt; is set:</p> <ul> <li>Set to <b>TRUE</b>: flags to produce a position independent executable are passed to the linker step. For example <b>-pie</b> for <b>GCC</b>.</li> <li>Set to <b>FALSE</b>: flags not to produce a position independent executable are passed to the linker step. For example <b>-no-pie</b> for <b>GCC</b>.</li> <li>Not set: no flags are passed to the linker step.</li>
+</ul><p>Since a given linker may not support <b>PIE</b> flags in all environments in which it is used, it is the project's responsibility to use the <b>CheckPIESupported</b> &lt;#module:CheckPIESupported&gt; module to check for support to ensure that the <b>POSITION_INDEPENDENT_CODE</b> &lt;#prop_tgt:POSITION_INDEPENDENT_CODE&gt; target property for executables will be honored at link time.</p>
+<p>This policy was introduced in CMake version 3.14. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>Android platform has a special handling of <b>PIE</b> so it is not required to use the <b>CheckPIESupported</b> &lt;#module:CheckPIESupported&gt; module to ensure flags are passed to the linker.</p><p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>Examples</h3>
+<p>Behave like CMake 3.13 and do not apply any <b>PIE</b> flags at link stage.</p> 
 <pre>cmake_minimum_required(VERSION 3.13)
 project(foo)
 # ...
 add_executable(foo ...)
-set_property(TARGET foo PROPERTY POSITION_INDEPENDENT_CODE TRUE)</pre>
-<p>Use the <code>CheckPIESupported</code> module to detect whether <code>PIE</code> is supported by the current linker and environment. Apply <code>PIE</code> flags only if the linker supports them. </p>
+set_property(TARGET foo PROPERTY POSITION_INDEPENDENT_CODE TRUE)
+</pre>
+<p>Use the <b>CheckPIESupported</b> &lt;#module:CheckPIESupported&gt; module to detect whether <b>PIE</b> is supported by the current linker and environment. Apply <b>PIE</b> flags only if the linker supports them.</p> 
 <pre>cmake_minimum_required(VERSION 3.14) # CMP0083 NEW
 project(foo)
 include(CheckPIESupported)
 check_pie_supported()
 # ...
 add_executable(foo ...)
-set_property(TARGET foo PROPERTY POSITION_INDEPENDENT_CODE TRUE)</pre>
-<h3>Cmp0082</h3>
-<p>New in version 3.14. </p>
-<p> Install rules from <code>add_subdirectory()</code> calls are interleaved with those in caller. </p>
-<p> CMake 3.13 and lower ran the install rules from <code>add_subdirectory()</code> after all other install rules, even if <code>add_subdirectory()</code> was called before the other install rules. CMake 3.14 and above prefer to interleave these <code>add_subdirectory()</code> install rules with the others so that they are run in the order they are declared. This policy provides compatibility for projects that have not been updated to expect the new behavior. </p>
-<p> The <code>OLD</code> behavior for this policy is to run the install rules from <code>add_subdirectory()</code> after the other install rules. The <code>NEW</code> behavior for this policy is to run all install rules in the order they are declared. </p>
-<p> This policy was introduced in CMake version 3.14. Unlike most policies, CMake version 3.22.1 does <i>not</i> warn by default when this policy is not set and simply uses <code>OLD</code> behavior. See documentation of the <code>CMAKE_POLICY_WARNING_CMP0082</code> variable to control the warning. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h2>Policies Introduced By Cmake 3.13</h2>
-<h3>Cmp0081</h3>
-<p>New in version 3.13. </p>
-<p> Relative paths not allowed in <code>LINK_DIRECTORIES</code> target property. </p>
-<p> CMake 3.12 and lower allowed the <code>LINK_DIRECTORIES</code> directory property to contain relative paths. The base path for such relative entries is not well defined. CMake 3.13 and later will issue a <code>FATAL_ERROR</code> if the <code>LINK_DIRECTORIES</code> target property (which is initialized by the <code>LINK_DIRECTORIES</code> directory property) contains a relative path. </p>
-<p> The <code>OLD</code> behavior for this policy is not to warn about relative paths in the <code>LINK_DIRECTORIES</code> target property. The <code>NEW</code> behavior for this policy is to issue a <code>FATAL_ERROR</code> if <code>LINK_DIRECTORIES</code> contains a relative path. </p>
-<p> This policy was introduced in CMake version 3.13. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0080</h3>
-<p>New in version 3.13. </p>
-<p> <code>BundleUtilities</code> cannot be included at configure time. </p>
-<p> The macros provided by <code>BundleUtilities</code> are intended to be invoked at install time rather than at configure time, because they depend on the listed targets already existing at the time they are invoked. If they are invoked at configure time, the targets haven&#8217;t been built yet, and the commands will fail. </p>
-<p> This policy restricts the inclusion of <code>BundleUtilities</code> to <code>cmake -P</code> style scripts and install rules. Specifically, it looks for the presence of <code>CMAKE_GENERATOR</code> and throws a fatal error if it exists. </p>
-<p> The <code>OLD</code> behavior of this policy is to allow <code>BundleUtilities</code> to be included at configure time. The <code>NEW</code> behavior of this policy is to disallow such inclusion. </p>
-<p> This policy was introduced in CMake version 3.13. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0079</h3>
-<p>New in version 3.13. </p>
-<p> <code>target_link_libraries()</code> allows use with targets in other directories. </p>
-<p> Prior to CMake 3.13 the <code>target_link_libraries()</code> command did not accept targets not created in the calling directory as its first argument for calls that update the <code>LINK_LIBRARIES</code> of the target itself. It did accidentally accept targets from other directories on calls that only update the <code>INTERFACE_LINK_LIBRARIES</code>, but would simply add entries to the property as if the call were made in the original directory. Thus link interface libraries specified this way were always looked up by generators in the scope of the original target rather than in the scope that called <code>target_link_libraries()</code>. </p>
-<p> CMake 3.13 now allows the <code>target_link_libraries()</code> command to be called from any directory to add link dependencies and link interface libraries to targets created in other directories. The entries are added to <code>LINK_LIBRARIES</code> and <code>INTERFACE_LINK_LIBRARIES</code> using a special (internal) suffix to tell the generators to look up the names in the calling scope rather than the scope that created the target. </p>
-<p> This policy provides compatibility with projects that already use <code>target_link_libraries()</code> with the <code>INTERFACE</code> keyword on a target in another directory to add <code>INTERFACE_LINK_LIBRARIES</code> entries to be looked up in the target&#8217;s directory. Such projects should be updated to be aware of the new scoping rules in that case. </p>
-<p> The <code>OLD</code> behavior of this policy is to disallow <code>target_link_libraries()</code> calls naming targets from another directory except in the previously accidentally allowed case of using the <code>INTERFACE</code> keyword only. The <code>NEW</code> behavior of this policy is to allow all such calls but use the new scoping rules. </p>
-<p> This policy was introduced in CMake version 3.13. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0078</h3>
-<p>New in version 3.13. </p>
-<p> <code>UseSWIG</code> generates standard target names. </p>
-<p> Starting with CMake 3.13, <code>UseSWIG</code> generates now standard target names. This policy provides compatibility with projects that expect the legacy behavior. </p>
-<p> The <code>OLD</code> behavior for this policy relies on <code>UseSWIG_TARGET_NAME_PREFERENCE</code> variable that can be used to specify an explicit preference. The value may be one of:</p>
-<dl>
-<dt>&bull;</dt>
-<dd><code>LEGACY</code>: legacy strategy is applied. Variable <code>SWIG_MODULE_&lt;name&gt;_REAL_NAME</code> must be used to get real target name. This is the default if not specified.</dd>
-<dt>&bull;</dt>
-<dd><code>STANDARD</code>: target name matches specified name. </dd>
-<p> This policy was introduced in CMake version 3.13. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</dl>
-<h3>Cmp0077</h3>
-<p>New in version 3.13. </p>
-<p> <code>option()</code> honors normal variables. </p>
-<p> The <code>option()</code> command is typically used to create a cache entry to allow users to set the option. However, there are cases in which a normal (non-cached) variable of the same name as the option may be defined by the project prior to calling the <code>option()</code> command. For example, a project that embeds another project as a subdirectory may want to hard-code options of the subproject to build the way it needs. </p>
-<p> For historical reasons in CMake 3.12 and below the <code>option()</code> command <i>removes</i> a normal (non-cached) variable of the same name when:</p>
-<dl>
-<dt>&bull;</dt>
-<dd>a cache entry of the specified name does not exist at all, or</dd>
-<dt>&bull;</dt>
-<dd>a cache entry of the specified name exists but has not been given a type (e.g. via <code>-D&lt;name&gt;=ON</code> on the command line). </dd>
-<p> In both of these cases (typically on the first run in a new build tree), the <code>option()</code> command gives the cache entry type <code>BOOL</code> and removes any normal (non-cached) variable of the same name. In the remaining case that the cache entry of the specified name already exists and has a type (typically on later runs in a build tree), the <code>option()</code> command changes nothing and any normal variable of the same name remains set. </p>
-<p> In CMake 3.13 and above the <code>option()</code> command prefers to do nothing when a normal variable of the given name already exists. It does not create or update a cache entry or remove the normal variable. The new behavior is consistent between the first and later runs in a build tree. This policy provides compatibility with projects that have not been updated to expect the new behavior. </p>
-<p> When the <code>option()</code> command sees a normal variable of the given name:</p>
-<dt>&bull;</dt>
-<dd>The <code>OLD</code> behavior for this policy is to proceed even when a normal variable of the same name exists. If the cache entry does not already exist and have a type then it is created and/or given a type and the normal variable is removed.</dd>
-<dt>&bull;</dt>
-<dd>The <code>NEW</code> behavior for this policy is to do nothing when a normal variable of the same name exists. The normal variable is not removed. The cache entry is not created or updated and is ignored if it exists. </dd>
-<p> See <code>CMP0126</code> for a similar policy for the <code>set(CACHE)</code> command, but note that there are some differences in <code>NEW</code> behavior between the two policies. </p>
-<p> This policy was introduced in CMake version 3.13. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly within a project. Use the <code>CMAKE_POLICY_DEFAULT_CMP0077</code> variable to set the policy for a third-party project in a subdirectory without modifying it. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</dl>
-<h3>Cmp0076</h3>
-<p>New in version 3.13. </p>
-<p> The <code>target_sources()</code> command converts relative paths to absolute. </p>
-<p> In CMake 3.13 and above, the <code>target_sources()</code> command now converts relative source file paths to absolute paths in the following cases:</p>
-<dl>
-<dt>&bull;</dt>
-<dd>Source files are added to the target&#8217;s <code>INTERFACE_SOURCES</code> property.</dd>
-<dt>&bull;</dt>
-<dd>The target&#8217;s <code>SOURCE_DIR</code> property differs from <code>CMAKE_CURRENT_SOURCE_DIR</code>. </dd>
-<p> A path that begins with a generator expression is always left unmodified. </p>
-<p> This policy provides compatibility with projects that have not been updated to expect this behavior. The <code>OLD</code> behavior for this policy is to leave all relative source file paths unmodified. The <code>NEW</code> behavior of this policy is to convert relative paths to absolute according to above rules. </p>
-<p> This policy was introduced in CMake version 3.13. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</dl>
-<h2>Policies Introduced By Cmake 3.12</h2>
-<h3>Cmp0075</h3>
-<p>New in version 3.12. </p>
-<p> Include file check macros honor <code>CMAKE_REQUIRED_LIBRARIES</code>. </p>
-<p> In CMake 3.12 and above, the</p>
-<dl>
-<dt>&bull;</dt>
-<dd><code>check_include_file</code> macro in the <code>CheckIncludeFile</code> module, the</dd>
-<dt>&bull;</dt>
-<dd><code>check_include_file_cxx</code> macro in the <code>CheckIncludeFileCXX</code> module, and the</dd>
-<dt>&bull;</dt>
-<dd><code>check_include_files</code> macro in the <code>CheckIncludeFiles</code> module </dd>
-<p> now prefer to link the check executable to the libraries listed in the <code>CMAKE_REQUIRED_LIBRARIES</code> variable. This policy provides compatibility with projects that have not been updated to expect this behavior. </p>
-<p> The <code>OLD</code> behavior for this policy is to ignore <code>CMAKE_REQUIRED_LIBRARIES</code> in the include file check macros. The <code>NEW</code> behavior of this policy is to honor <code>CMAKE_REQUIRED_LIBRARIES</code> in the include file check macros. </p>
-<p> This policy was introduced in CMake version 3.12. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</dl>
-<h3>Cmp0074</h3>
-<p>New in version 3.12. </p>
-<p> <code>find_package()</code> uses <code>&lt;PackageName&gt;_ROOT</code> variables. </p>
-<p> In CMake 3.12 and above the <code>find_package(&lt;PackageName&gt;)</code> command now searches prefixes specified by the <code>&lt;PackageName&gt;_ROOT</code> CMake variable and the <code>&lt;PackageName&gt;_ROOT</code> environment variable. Package roots are maintained as a stack so nested calls to all <code>find_*</code> commands inside find modules and config packages also search the roots as prefixes. This policy provides compatibility with projects that have not been updated to avoid using <code>&lt;PackageName&gt;_ROOT</code> variables for other purposes. </p>
-<p> The <code>OLD</code> behavior for this policy is to ignore <code>&lt;PackageName&gt;_ROOT</code> variables. The <code>NEW</code> behavior for this policy is to use <code>&lt;PackageName&gt;_ROOT</code> variables. </p>
-<p> This policy was introduced in CMake version 3.12. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0073</h3>
-<p>New in version 3.12. </p>
-<p> Do not produce legacy <code>_LIB_DEPENDS</code> cache entries. </p>
-<p> Ancient CMake versions once used <code>&lt;tgt&gt;_LIB_DEPENDS</code> cache entries to propagate library link dependencies. This has long been done by other means, leaving the <code>export_library_dependencies()</code> command as the only user of these values. That command has long been disallowed by policy <code>CMP0033</code>, but the <code>&lt;tgt&gt;_LIB_DEPENDS</code> cache entries were left for compatibility with possible non-standard uses by projects. </p>
-<p> CMake 3.12 and above now prefer to not produce these cache entries at all. This policy provides compatibility with projects that have not been updated to avoid using them. </p>
-<p> The <code>OLD</code> behavior for this policy is to set <code>&lt;tgt&gt;_LIB_DEPENDS</code> cache entries. The <code>NEW</code> behavior for this policy is to not set them. </p>
-<p> This policy was introduced in CMake version 3.12. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. Unlike most policies, CMake version 3.22.1 does <i>not</i> warn when this policy is not set and simply uses <code>OLD</code> behavior. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h2>Policies Introduced By Cmake 3.11</h2>
-<h3>Cmp0072</h3>
-<p>New in version 3.11. </p>
-<p> <code>FindOpenGL</code> prefers GLVND by default when available. </p>
-<p> The <code>FindOpenGL</code> module provides an <code>OpenGL::GL</code> target and an <code>OPENGL_LIBRARIES</code> variable for projects to use for legacy GL interfaces. When both a legacy GL library (e.g. <code>libGL.so</code>) and GLVND libraries for OpenGL and GLX (e.g. <code>libOpenGL.so</code> and <code>libGLX.so</code>) are available, the module must choose between them. It documents an <code>OpenGL_GL_PREFERENCE</code> variable that can be used to specify an explicit preference. When no such preference is set, the module must choose a default preference. </p>
-<p> CMake 3.11 and above prefer to choose GLVND libraries. This policy provides compatibility with projects that expect the legacy GL library to be used. </p>
-<p> The <code>OLD</code> behavior for this policy is to set <code>OpenGL_GL_PREFERENCE</code> to <code>LEGACY</code>. The <code>NEW</code> behavior for this policy is to set <code>OpenGL_GL_PREFERENCE</code> to <code>GLVND</code>. </p>
-<p> This policy was introduced in CMake version 3.11. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h2>Policies Introduced By Cmake 3.10</h2>
-<h3>Cmp0071</h3>
-<p>New in version 3.10. </p>
-<p> Let <code>AUTOMOC</code> and <code>AUTOUIC</code> process <code>GENERATED</code> files. </p>
-<p> Since version 3.10, CMake processes <code>regular</code> and <code>GENERATED</code> source files in <code>AUTOMOC</code> and <code>AUTOUIC</code>. In earlier CMake versions, only <code>regular</code> source files were processed. <code>GENERATED</code> source files were ignored silently. </p>
-<p> This policy affects how source files that are <code>GENERATED</code> get treated in <code>AUTOMOC</code> and <code>AUTOUIC</code>. </p>
-<p> The <code>OLD</code> behavior for this policy is to ignore <code>GENERATED</code> source files in <code>AUTOMOC</code> and <code>AUTOUIC</code>. </p>
-<p> The <code>NEW</code> behavior for this policy is to process <code>GENERATED</code> source files in <code>AUTOMOC</code> and <code>AUTOUIC</code> just like regular source files. </p>
-<p> <code>NOTE:</code> To silence the <code>CMP0071</code> warning source files can be excluded from <code>AUTOMOC</code> and <code>AUTOUIC</code> processing by setting the source file properties <code>SKIP_AUTOMOC</code>, <code>SKIP_AUTOUIC</code> or <code>SKIP_AUTOGEN</code>. </p>
-<p> Source skip example: </p>
+set_property(TARGET foo PROPERTY POSITION_INDEPENDENT_CODE TRUE)
+</pre>
+<h3>CMP0082</h3>
+<p>Added in version 3.14.</p>
+
+<p>Install rules from <b>add_subdirectory()</b> &lt;#command:add_subdirectory&gt; calls are interleaved with those in caller.</p>
+<p>CMake 3.13 and lower ran the install rules from <b>add_subdirectory()</b> &lt;#command:add_subdirectory&gt; after all other install rules, even if <b>add_subdirectory()</b> &lt;#command:add_subdirectory&gt; was called before the other install rules. CMake 3.14 and above prefer to interleave these <b>add_subdirectory()</b> &lt;#command:add_subdirectory&gt; install rules with the others so that they are run in the order they are declared. This policy provides compatibility for projects that have not been updated to expect the new behavior.</p>
+<p>The <b>OLD</b> behavior for this policy is to run the install rules from <b>add_subdirectory()</b> &lt;#command:add_subdirectory&gt; after the other install rules. The <b>NEW</b> behavior for this policy is to run all install rules in the order they are declared.</p>
+<p>This policy was introduced in CMake version 3.14. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn by default, and uses <b>OLD</b> behavior.</p>
+<p>See documentation of the <b>CMAKE_POLICY_WARNING_CMP0082</b> &lt;#variable:CMAKE_POLICY_WARNING_CMP&lt;NNNN&gt;&gt; variable to control the warning.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>Policies Introduced by CMake 3.13</h3> <h3>CMP0081</h3>
+<p>Added in version 3.13.</p>
+
+<p>Relative paths not allowed in <b>LINK_DIRECTORIES</b> &lt;#prop_tgt:LINK_DIRECTORIES&gt; target property.</p>
+<p>CMake 3.12 and lower allowed the <b>LINK_DIRECTORIES</b> &lt;#prop_dir:LINK_DIRECTORIES&gt; directory property to contain relative paths. The base path for such relative entries is not well defined. CMake 3.13 and later will issue a <b>FATAL_ERROR</b> if the <b>LINK_DIRECTORIES</b> &lt;#prop_tgt:LINK_DIRECTORIES&gt; target property (which is initialized by the <b>LINK_DIRECTORIES</b> &lt;#prop_dir:LINK_DIRECTORIES&gt; directory property) contains a relative path.</p>
+<p>The <b>OLD</b> behavior for this policy is not to warn about relative paths in the <b>LINK_DIRECTORIES</b> &lt;#prop_tgt:LINK_DIRECTORIES&gt; target property. The <b>NEW</b> behavior for this policy is to issue a <b>FATAL_ERROR</b> if <b>LINK_DIRECTORIES</b> &lt;#prop_tgt:LINK_DIRECTORIES&gt; contains a relative path.</p>
+<p>This policy was introduced in CMake version 3.13. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake warns, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0080</h3>
+<p>Added in version 3.13.</p>
+
+<p><b>BundleUtilities</b> &lt;#module:BundleUtilities&gt; cannot be included at configure time.</p>
+<p>The macros provided by <b>BundleUtilities</b> &lt;#module:BundleUtilities&gt; are intended to be invoked at install time rather than at configure time, because they depend on the listed targets already existing at the time they are invoked. If they are invoked at configure time, the targets haven't been built yet, and the commands will fail.</p>
+<p>This policy restricts the inclusion of <b>BundleUtilities</b> &lt;#module:BundleUtilities&gt; to <b>cmake -P</b> style scripts and install rules. Specifically, it looks for the presence of <b>CMAKE_GENERATOR</b> &lt;#variable:CMAKE_GENERATOR&gt; and throws a fatal error if it exists.</p>
+<p>The <b>OLD</b> behavior of this policy is to allow <b>BundleUtilities</b> &lt;#module:BundleUtilities&gt; to be included at configure time. The <b>NEW</b> behavior of this policy is to disallow such inclusion.</p>
+<p>This policy was introduced in CMake version 3.13. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake warns, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0079</h3>
+<p>Added in version 3.13.</p>
+
+<p><b>target_link_libraries()</b> &lt;#command:target_link_libraries&gt; allows use with targets in other directories.</p>
+<p>Prior to CMake 3.13 the <b>target_link_libraries()</b> &lt;#command:target_link_libraries&gt; command did not accept targets not created in the calling directory as its first argument for calls that update the <b>LINK_LIBRARIES</b> &lt;#prop_tgt:LINK_LIBRARIES&gt; of the target itself. It did accidentally accept targets from other directories on calls that only update the <b>INTERFACE_LINK_LIBRARIES</b> &lt;#prop_tgt:INTERFACE_LINK_LIBRARIES&gt;, but would simply add entries to the property as if the call were made in the original directory. Thus link interface libraries specified this way were always looked up by generators in the scope of the original target rather than in the scope that called <b>target_link_libraries()</b> &lt;#command:target_link_libraries&gt;.</p>
+<p>CMake 3.13 now allows the <b>target_link_libraries()</b> &lt;#command:target_link_libraries&gt; command to be called from any directory to add link dependencies and link interface libraries to targets created in other directories. The entries are added to <b>LINK_LIBRARIES</b> &lt;#prop_tgt:LINK_LIBRARIES&gt; and <b>INTERFACE_LINK_LIBRARIES</b> &lt;#prop_tgt:INTERFACE_LINK_LIBRARIES&gt; using a special (internal) suffix to tell the generators to look up the names in the calling scope rather than the scope that created the target.</p>
+<p>This policy provides compatibility with projects that already use <b>target_link_libraries()</b> &lt;#command:target_link_libraries&gt; with the <b>INTERFACE</b> keyword on a target in another directory to add <b>INTERFACE_LINK_LIBRARIES</b> &lt;#prop_tgt:INTERFACE_LINK_LIBRARIES&gt; entries to be looked up in the target's directory. Such projects should be updated to be aware of the new scoping rules in that case.</p>
+<p>The <b>OLD</b> behavior of this policy is to disallow <b>target_link_libraries()</b> &lt;#command:target_link_libraries&gt; calls naming targets from another directory except in the previously accidentally allowed case of using the <b>INTERFACE</b> keyword only. The <b>NEW</b> behavior of this policy is to allow all such calls but use the new scoping rules.</p>
+<p>This policy was introduced in CMake version 3.13. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake warns, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0078</h3>
+<p>Added in version 3.13.</p>
+
+<p><b>UseSWIG</b> &lt;#module:UseSWIG&gt; generates standard target names.</p>
+<p>Starting with CMake 3.13, <b>UseSWIG</b> &lt;#module:UseSWIG&gt; generates now standard target names. This policy provides compatibility with projects that expect the legacy behavior.</p>
+<p>The <b>OLD</b> behavior for this policy relies on <b>UseSWIG_TARGET_NAME_PREFERENCE</b> variable that can be used to specify an explicit preference. The value may be one of:</p> <ul> <li><b>LEGACY</b>: legacy strategy is applied. Variable <b>SWIG_MODULE_&lt;name&gt;_REAL_NAME</b> must be used to get real target name. This is the default if not specified.</li> <li><b>STANDARD</b>: target name matches specified name.</li>
+</ul><p>This policy was introduced in CMake version 3.13. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake warns, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0077</h3>
+<p>Added in version 3.13.</p>
+
+<p><b>option()</b> &lt;#command:option&gt; honors normal variables.</p>
+<p>The <b>option()</b> &lt;#command:option&gt; command is typically used to create a cache entry to allow users to set the option. However, there are cases in which a normal (non-cached) variable of the same name as the option may be defined by the project prior to calling the <b>option()</b> &lt;#command:option&gt; command. For example, a project that embeds another project as a subdirectory may want to hard-code options of the subproject to build the way it needs.</p>
+<p>For historical reasons in CMake 3.12 and below the <b>option()</b> &lt;#command:option&gt; command <i>removes</i> a normal (non-cached) variable of the same name when:</p> <ul> <li>a cache entry of the specified name does not exist at all, or</li> <li>a cache entry of the specified name exists but has not been given a type (e.g. via <b>-D&lt;name&gt;=ON</b> on the command line).</li>
+</ul><p>In both of these cases (typically on the first run in a new build tree), the <b>option()</b> &lt;#command:option&gt; command gives the cache entry type <b>BOOL</b> and removes any normal (non-cached) variable of the same name. In the remaining case that the cache entry of the specified name already exists and has a type (typically on later runs in a build tree), the <b>option()</b> &lt;#command:option&gt; command changes nothing and any normal variable of the same name remains set.</p>
+<p>In CMake 3.13 and above the <b>option()</b> &lt;#command:option&gt; command prefers to do nothing when a normal variable of the given name already exists. It does not create or update a cache entry or remove the normal variable. The new behavior is consistent between the first and later runs in a build tree. This policy provides compatibility with projects that have not been updated to expect the new behavior.</p>
+<p>When the <b>option()</b> &lt;#command:option&gt; command sees a normal variable of the given name:</p> <ul> <li>The <b>OLD</b> behavior for this policy is to proceed even when a normal variable of the same name exists. If the cache entry does not already exist and have a type then it is created and/or given a type and the normal variable is removed.</li> <li>The <b>NEW</b> behavior for this policy is to do nothing when a normal variable of the same name exists. The normal variable is not removed. The cache entry is not created or updated and is ignored if it exists.</li>
+</ul><p>See <b>CMP0126</b> &lt;#policy:CMP0126&gt; for a similar policy for the <b>set(CACHE)</b> &lt;#cache&gt; command, but note that there are some differences in <b>NEW</b> behavior between the two policies.</p>
+<p>This policy was introduced in CMake version 3.13. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake warns, and uses <b>OLD</b> behavior.</p>
+<p>Use the <b>CMAKE_POLICY_DEFAULT_CMP0077</b> &lt;#variable:CMAKE_POLICY_DEFAULT_CMP&lt;NNNN&gt;&gt; variable to set the policy for a third-party project in a subdirectory without modifying it.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0076</h3>
+<p>Added in version 3.13.</p>
+
+<p>The <b>target_sources()</b> &lt;#command:target_sources&gt; command converts relative paths to absolute.</p>
+<p>In CMake 3.13 and above, the <b>target_sources()</b> &lt;#command:target_sources&gt; command now converts relative source file paths to absolute paths in the following cases:</p> <ul> <li>Source files are added to the target's <b>INTERFACE_SOURCES</b> &lt;#prop_tgt:INTERFACE_SOURCES&gt; property.</li> <li>The target's <b>SOURCE_DIR</b> &lt;#prop_tgt:SOURCE_DIR&gt; property differs from <b>CMAKE_CURRENT_SOURCE_DIR</b> &lt;#variable:CMAKE_CURRENT_SOURCE_DIR&gt;.</li>
+</ul><p>A path that begins with a generator expression is always left unmodified.</p>
+<p>This policy provides compatibility with projects that have not been updated to expect this behavior. The <b>OLD</b> behavior for this policy is to leave all relative source file paths unmodified. The <b>NEW</b> behavior of this policy is to convert relative paths to absolute according to above rules.</p>
+<p>This policy was introduced in CMake version 3.13. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake warns, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>Policies Introduced by CMake 3.12</h3> <h3>CMP0075</h3>
+<p>Added in version 3.12.</p>
+
+<p>Include file check macros honor <b>CMAKE_REQUIRED_LIBRARIES</b>.</p>
+<p>In CMake 3.12 and above, the</p> <ul> <li><b>check_include_file()</b> command in the <b>CheckIncludeFile</b> &lt;#module:CheckIncludeFile&gt; module, the</li> <li><b>check_include_file_cxx()</b> command in the <b>CheckIncludeFileCXX</b> &lt;#module:CheckIncludeFileCXX&gt; module, and the</li> <li><b>check_include_files()</b> command in the <b>CheckIncludeFiles</b> &lt;#module:CheckIncludeFiles&gt; module</li>
+</ul><p>now prefer to link the check executable to the libraries listed in the <b>CMAKE_REQUIRED_LIBRARIES</b> variable. This policy provides compatibility with projects that have not been updated to expect this behavior.</p>
+<p>The <b>OLD</b> behavior for this policy is to ignore <b>CMAKE_REQUIRED_LIBRARIES</b> in the include file check commands. The <b>NEW</b> behavior of this policy is to honor <b>CMAKE_REQUIRED_LIBRARIES</b> in the include file check commands.</p>
+<p>This policy was introduced in CMake version 3.12. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake warns, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0074</h3>
+<p>Added in version 3.12.</p>
+
+<p><b>find_package()</b> &lt;#command:find_package&gt; uses <b>&lt;PackageName&gt;_ROOT</b> variables.</p>
+<p>In CMake 3.12 and above the <b>find_package(&lt;PackageName&gt;)</b> &lt;#command:find_package&gt; command now searches prefixes specified by the <b>&lt;PackageName&gt;_ROOT</b> &lt;#variable:&lt;PackageName&gt;_ROOT&gt; CMake variable and the <b>&lt;PackageName&gt;_ROOT</b> &lt;#envvar:&lt;PackageName&gt;_ROOT&gt; environment variable. Package roots are maintained as a stack so nested calls to all <b>find_*</b> commands inside find modules and config packages also search the roots as prefixes. This policy provides compatibility with projects that have not been updated to avoid using <b>&lt;PackageName&gt;_ROOT</b> variables for other purposes.</p>
+<p>The <b>OLD</b> behavior for this policy is to ignore <b>&lt;PackageName&gt;_ROOT</b> variables. The <b>NEW</b> behavior for this policy is to use <b>&lt;PackageName&gt;_ROOT</b> variables.</p>
+<p>This policy was introduced in CMake version 3.12. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake warns, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0073</h3>
+<p>Added in version 3.12.</p>
+
+<p>Do not produce legacy <b>_LIB_DEPENDS</b> cache entries.</p>
+<p>Ancient CMake versions once used <b>&lt;tgt&gt;_LIB_DEPENDS</b> cache entries to propagate library link dependencies. This has long been done by other means, leaving the <b>export_library_dependencies()</b> &lt;#command:export_library_dependencies&gt; command as the only user of these values. That command has long been disallowed by policy <b>CMP0033</b> &lt;#policy:CMP0033&gt;, but the <b>&lt;tgt&gt;_LIB_DEPENDS</b> cache entries were left for compatibility with possible non-standard uses by projects.</p>
+<p>CMake 3.12 and above now prefer to not produce these cache entries at all. This policy provides compatibility with projects that have not been updated to avoid using them.</p>
+<p>The <b>OLD</b> behavior for this policy is to set <b>&lt;tgt&gt;_LIB_DEPENDS</b> cache entries. The <b>NEW</b> behavior for this policy is to not set them.</p>
+<p>This policy was introduced in CMake version 3.12. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>Policies Introduced by CMake 3.11</h3> <h3>CMP0072</h3>
+<p>Added in version 3.11.</p>
+
+<p><b>FindOpenGL</b> &lt;#module:FindOpenGL&gt; prefers GLVND by default when available.</p>
+<p>The <b>FindOpenGL</b> &lt;#module:FindOpenGL&gt; module provides an <b>OpenGL::GL</b> target and an <b>OPENGL_LIBRARIES</b> variable for projects to use for legacy GL interfaces. When both a legacy GL library (e.g. <b>libGL.so</b>) and GLVND libraries for OpenGL and GLX (e.g. <b>libOpenGL.so</b> and <b>libGLX.so</b>) are available, the module must choose between them. It documents an <b>OpenGL_GL_PREFERENCE</b> variable that can be used to specify an explicit preference. When no such preference is set, the module must choose a default preference.</p>
+<p>CMake 3.11 and above prefer to choose GLVND libraries. This policy provides compatibility with projects that expect the legacy GL library to be used.</p>
+<p>The <b>OLD</b> behavior for this policy is to set <b>OpenGL_GL_PREFERENCE</b> to <b>LEGACY</b>. The <b>NEW</b> behavior for this policy is to set <b>OpenGL_GL_PREFERENCE</b> to <b>GLVND</b>.</p>
+<p>This policy was introduced in CMake version 3.11. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake warns, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>Policies Introduced by CMake 3.10</h3> <h3>CMP0071</h3>
+<p>Added in version 3.10.</p>
+
+<p>Let <b>AUTOMOC</b> &lt;#prop_tgt:AUTOMOC&gt; and <b>AUTOUIC</b> &lt;#prop_tgt:AUTOUIC&gt; process <b>GENERATED</b> &lt;#prop_sf:GENERATED&gt; files.</p>
+<p>Since version 3.10, CMake processes <b>regular</b> and <b>GENERATED</b> &lt;#prop_sf:GENERATED&gt; source files in <b>AUTOMOC</b> &lt;#prop_tgt:AUTOMOC&gt; and <b>AUTOUIC</b> &lt;#prop_tgt:AUTOUIC&gt;. In earlier CMake versions, only <b>regular</b> source files were processed. <b>GENERATED</b> &lt;#prop_sf:GENERATED&gt; source files were ignored silently.</p>
+<p>This policy affects how source files that are <b>GENERATED</b> &lt;#prop_sf:GENERATED&gt; get treated in <b>AUTOMOC</b> &lt;#prop_tgt:AUTOMOC&gt; and <b>AUTOUIC</b> &lt;#prop_tgt:AUTOUIC&gt;.</p>
+<p>The <b>OLD</b> behavior for this policy is to ignore <b>GENERATED</b> &lt;#prop_sf:GENERATED&gt; source files in <b>AUTOMOC</b> &lt;#prop_tgt:AUTOMOC&gt; and <b>AUTOUIC</b> &lt;#prop_tgt:AUTOUIC&gt;.</p>
+<p>The <b>NEW</b> behavior for this policy is to process <b>GENERATED</b> &lt;#prop_sf:GENERATED&gt; source files in <b>AUTOMOC</b> &lt;#prop_tgt:AUTOMOC&gt; and <b>AUTOUIC</b> &lt;#prop_tgt:AUTOUIC&gt; just like regular source files.</p>
+<p><b>Note:</b></p> <p>To silence the <b>CMP0071</b> warning source files can be excluded from <b>AUTOMOC</b> &lt;#prop_tgt:AUTOMOC&gt; and <b>AUTOUIC</b> &lt;#prop_tgt:AUTOUIC&gt; processing by setting the source file properties <b>SKIP_AUTOMOC</b> &lt;#prop_sf:SKIP_AUTOMOC&gt;, <b>SKIP_AUTOUIC</b> &lt;#prop_sf:SKIP_AUTOUIC&gt; or <b>SKIP_AUTOGEN</b> &lt;#prop_sf:SKIP_AUTOGEN&gt;.</p><p>Source skip example:</p> 
 <pre># ...
 set_property(SOURCE /path/to/file1.h PROPERTY SKIP_AUTOMOC ON)
 set_property(SOURCE /path/to/file2.h PROPERTY SKIP_AUTOUIC ON)
 set_property(SOURCE /path/to/file3.h PROPERTY SKIP_AUTOGEN ON)
-# ...</pre>
-<p>This policy was introduced in CMake version 3.10. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0070</h3>
-<p>New in version 3.10. </p>
-<p> Define <code>file(GENERATE)</code> behavior for relative paths. </p>
-<p> CMake 3.10 and newer define that relative paths given to <code>INPUT</code> and <code>OUTPUT</code> arguments of <code>file(GENERATE)</code> are interpreted relative to the current source and binary directories, respectively. CMake 3.9 and lower did not define any behavior for relative paths but did not diagnose them either and accidentally treated them relative to the process working directory. Policy <code>CMP0070</code> provides compatibility with projects that used the old undefined behavior. </p>
-<p> This policy affects behavior of relative paths given to <code>file(GENERATE)</code>. The <code>OLD</code> behavior for this policy is to treat the paths relative to the working directory of CMake. The <code>NEW</code> behavior for this policy is to interpret relative paths with respect to the current source or binary directory of the caller. </p>
-<p> This policy was introduced in CMake version 3.10. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h2>Policies Introduced By Cmake 3.9</h2>
-<h3>Cmp0069</h3>
-<p>New in version 3.9. </p>
-<p> <code>INTERPROCEDURAL_OPTIMIZATION</code> is enforced when enabled. </p>
-<p> CMake 3.9 and newer prefer to add IPO flags whenever the <code>INTERPROCEDURAL_OPTIMIZATION</code> target property is enabled and produce an error if flags are not known to CMake for the current compiler. Since a given compiler may not support IPO flags in all environments in which it is used, it is now the project&#8217;s responsibility to use the <code>CheckIPOSupported</code> module to check for support before enabling the <code>INTERPROCEDURAL_OPTIMIZATION</code> target property. This approach allows a project to conditionally activate IPO when supported. It also allows an end user to set the <code>CMAKE_INTERPROCEDURAL_OPTIMIZATION</code> variable in an environment known to support IPO even if the project does not enable the property. </p>
-<p> Since CMake 3.8 and lower only honored <code>INTERPROCEDURAL_OPTIMIZATION</code> for the Intel compiler on Linux, some projects may unconditionally enable the target property. Policy <code>CMP0069</code> provides compatibility with such projects. </p>
-<p> This policy takes effect whenever the IPO property is enabled. The <code>OLD</code> behavior for this policy is to add IPO flags only for Intel compiler on Linux. The <code>NEW</code> behavior for this policy is to add IPO flags for the current compiler or produce an error if CMake does not know the flags. </p>
-<p> This policy was introduced in CMake version 3.9. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Examples</h3>
-<p>Behave like CMake 3.8 and do not apply any IPO flags except for Intel compiler on Linux: </p>
+# ...
+</pre>
+<p>This policy was introduced in CMake version 3.10. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake warns, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>CMP0070</h3>
+<p>Added in version 3.10.</p>
+
+<p>Define <b>file(GENERATE)</b> &lt;#generate&gt; behavior for relative paths.</p>
+<p>CMake 3.10 and newer define that relative paths given to <b>INPUT</b> and <b>OUTPUT</b> arguments of <b>file(GENERATE)</b> are interpreted relative to the current source and binary directories, respectively. CMake 3.9 and lower did not define any behavior for relative paths but did not diagnose them either and accidentally treated them relative to the process working directory. Policy <b>CMP0070</b> provides compatibility with projects that used the old undefined behavior.</p>
+<p>This policy affects behavior of relative paths given to <b>file(GENERATE)</b>. The <b>OLD</b> behavior for this policy is to treat the paths relative to the working directory of CMake. The <b>NEW</b> behavior for this policy is to interpret relative paths with respect to the current source or binary directory of the caller.</p>
+<p>This policy was introduced in CMake version 3.10. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake warns, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>Policies Introduced by CMake 3.9</h3> <h3>CMP0069</h3>
+<p>Added in version 3.9.</p>
+
+<p><b>INTERPROCEDURAL_OPTIMIZATION</b> &lt;#prop_tgt:INTERPROCEDURAL_OPTIMIZATION&gt; is enforced when enabled.</p>
+<p>CMake 3.9 and newer prefer to add IPO flags whenever the <b>INTERPROCEDURAL_OPTIMIZATION</b> &lt;#prop_tgt:INTERPROCEDURAL_OPTIMIZATION&gt; target property is enabled and produce an error if flags are not known to CMake for the current compiler. Since a given compiler may not support IPO flags in all environments in which it is used, it is now the project's responsibility to use the <b>CheckIPOSupported</b> &lt;#module:CheckIPOSupported&gt; module to check for support before enabling the <b>INTERPROCEDURAL_OPTIMIZATION</b> &lt;#prop_tgt:INTERPROCEDURAL_OPTIMIZATION&gt; target property. This approach allows a project to conditionally activate IPO when supported. It also allows an end user to set the <b>CMAKE_INTERPROCEDURAL_OPTIMIZATION</b> &lt;#variable:CMAKE_INTERPROCEDURAL_OPTIMIZATION&gt; variable in an environment known to support IPO even if the project does not enable the property.</p>
+<p>Since CMake 3.8 and lower only honored <b>INTERPROCEDURAL_OPTIMIZATION</b> &lt;#prop_tgt:INTERPROCEDURAL_OPTIMIZATION&gt; for the Intel compiler on Linux, some projects may unconditionally enable the target property. Policy <b>CMP0069</b> provides compatibility with such projects.</p>
+<p>This policy takes effect whenever the IPO property is enabled. The <b>OLD</b> behavior for this policy is to add IPO flags only for Intel compiler on Linux. The <b>NEW</b> behavior for this policy is to add IPO flags for the current compiler or produce an error if CMake does not know the flags.</p>
+<p>This policy was introduced in CMake version 3.9. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake warns, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>Examples</h3>
+<p>Behave like CMake 3.8 and do not apply any IPO flags except for Intel compiler on Linux:</p> 
 <pre>cmake_minimum_required(VERSION 3.8)
 project(foo)
 # ...
-set_property(TARGET ... PROPERTY INTERPROCEDURAL_OPTIMIZATION TRUE)</pre>
-<p>Use the <code>CheckIPOSupported</code> module to detect whether IPO is supported by the current compiler, environment, and CMake version. Produce a fatal error if support is not available: </p>
+set_property(TARGET ... PROPERTY INTERPROCEDURAL_OPTIMIZATION TRUE)
+</pre>
+<p>Use the <b>CheckIPOSupported</b> &lt;#module:CheckIPOSupported&gt; module to detect whether IPO is supported by the current compiler, environment, and CMake version. Produce a fatal error if support is not available:</p> 
 <pre>cmake_minimum_required(VERSION 3.9) # CMP0069 NEW
 project(foo)
 include(CheckIPOSupported)
 check_ipo_supported()
 # ...
-set_property(TARGET ... PROPERTY INTERPROCEDURAL_OPTIMIZATION TRUE)</pre>
-<p>Apply IPO flags only if compiler supports it: </p>
+set_property(TARGET ... PROPERTY INTERPROCEDURAL_OPTIMIZATION TRUE)
+</pre>
+<p>Apply IPO flags only if compiler supports it:</p> 
 <pre>cmake_minimum_required(VERSION 3.9) # CMP0069 NEW
 project(foo)
 include(CheckIPOSupported)
 # ...
 check_ipo_supported(RESULT result)
 if(result)
- set_property(TARGET ... PROPERTY INTERPROCEDURAL_OPTIMIZATION TRUE)
-endif()</pre>
-<p>Apply IPO flags without any checks. This may lead to build errors if IPO is not supported by the compiler in the current environment. Produce an error if CMake does not know IPO flags for the current compiler: </p>
+  set_property(TARGET ... PROPERTY INTERPROCEDURAL_OPTIMIZATION TRUE)
+endif()
+</pre>
+<p>Apply IPO flags without any checks. This may lead to build errors if IPO is not supported by the compiler in the current environment. Produce an error if CMake does not know IPO flags for the current compiler:</p> 
 <pre>cmake_minimum_required(VERSION 3.9) # CMP0069 NEW
 project(foo)
 # ...
-set_property(TARGET ... PROPERTY INTERPROCEDURAL_OPTIMIZATION TRUE)</pre>
-<h3>Cmp0068</h3>
-<p>New in version 3.9. </p>
-<p> <code>RPATH</code> settings on macOS do not affect <code>install_name</code>. </p>
-<p> CMake 3.9 and newer remove any effect the following settings may have on the <code>install_name</code> of a target on macOS:</p>
-<dl>
-<dt>&bull;</dt>
-<dd><code>BUILD_WITH_INSTALL_RPATH</code> target property</dd>
-<dt>&bull;</dt>
-<dd><code>SKIP_BUILD_RPATH</code> target property</dd>
-<dt>&bull;</dt>
-<dd><code>CMAKE_SKIP_RPATH</code> variable</dd>
-<dt>&bull;</dt>
-<dd><code>CMAKE_SKIP_INSTALL_RPATH</code> variable </dd>
-<p> Previously, setting <code>BUILD_WITH_INSTALL_RPATH</code> had the effect of setting both the <code>install_name</code> of a target to <code>INSTALL_NAME_DIR</code> and the <code>RPATH</code> to <code>INSTALL_RPATH</code>. In CMake 3.9, it only affects setting of <code>RPATH</code>. However, if one wants <code>INSTALL_NAME_DIR</code> to apply to the target in the build tree, one may set <code>BUILD_WITH_INSTALL_NAME_DIR</code>. </p>
-<p> If <code>SKIP_BUILD_RPATH</code>, <code>CMAKE_SKIP_RPATH</code> or <code>CMAKE_SKIP_INSTALL_RPATH</code> were used to strip the directory portion of the <code>install_name</code> of a target, one may set <code>INSTALL_NAME_DIR=&quot;&quot;</code> instead. </p>
-<p> The <code>OLD</code> behavior of this policy is to use the <code>RPATH</code> settings for <code>install_name</code> on macOS. The <code>NEW</code> behavior of this policy is to ignore the <code>RPATH</code> settings for <code>install_name</code> on macOS. </p>
-<p> This policy was introduced in CMake version 3.9. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</dl>
-<h2>Policies Introduced By Cmake 3.8</h2>
-<h3>Cmp0067</h3>
-<p>New in version 3.8. </p>
-<p> Honor language standard in <code>try_compile()</code> source-file signature. </p>
-<p> The <code>try_compile()</code> source file signature is intended to allow callers to check whether they will be able to compile a given source file with the current toolchain. In order to match compiler behavior, any language standard mode should match. However, CMake 3.7 and below did not do this. CMake 3.8 and above prefer to honor the language standard settings for <code>C</code>, <code>CXX</code> (C++), and <code>CUDA</code> using the values of the variables:</p>
-<dl>
-<dt>&bull;</dt>
-<dd><code>CMAKE_C_STANDARD</code></dd>
-<dt>&bull;</dt>
-<dd><code>CMAKE_C_STANDARD_REQUIRED</code></dd>
-<dt>&bull;</dt>
-<dd><code>CMAKE_C_EXTENSIONS</code></dd>
-<dt>&bull;</dt>
-<dd><code>CMAKE_CXX_STANDARD</code></dd>
-<dt>&bull;</dt>
-<dd><code>CMAKE_CXX_STANDARD_REQUIRED</code></dd>
-<dt>&bull;</dt>
-<dd><code>CMAKE_CXX_EXTENSIONS</code></dd>
-<dt>&bull;</dt>
-<dd><code>CMAKE_CUDA_STANDARD</code></dd>
-<dt>&bull;</dt>
-<dd><code>CMAKE_CUDA_STANDARD_REQUIRED</code></dd>
-<dt>&bull;</dt>
-<dd><code>CMAKE_CUDA_EXTENSIONS</code> </dd>
-<p> This policy provides compatibility for projects that do not expect the language standard settings to be used automatically. </p>
-<p> The <code>OLD</code> behavior of this policy is to ignore language standard setting variables when generating the <code>try_compile</code> test project. The <code>NEW</code> behavior of this policy is to honor language standard setting variables. </p>
-<p> This policy was introduced in CMake version 3.8. Unlike most policies, CMake version 3.22.1 does <i>not</i> warn by default when this policy is not set and simply uses <code>OLD</code> behavior. See documentation of the <code>CMAKE_POLICY_WARNING_CMP0067</code> variable to control the warning. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</dl>
-<h2>Policies Introduced By Cmake 3.7</h2>
-<h3>Cmp0066</h3>
-<p>New in version 3.7. </p>
-<p> Honor per-config flags in <code>try_compile()</code> source-file signature. </p>
-<p> The source file signature of the <code>try_compile()</code> command uses the value of the <code>CMAKE_&lt;LANG&gt;_FLAGS</code> variable in the test project so that the test compilation works as it would in the main project. However, CMake 3.6 and below do not also honor config-specific compiler flags such as those in the <code>CMAKE_&lt;LANG&gt;_FLAGS_DEBUG</code> variable. CMake 3.7 and above prefer to honor config-specific compiler flags too. This policy provides compatibility for projects that do not expect config-specific compiler flags to be used. </p>
-<p> The <code>OLD</code> behavior of this policy is to ignore config-specific flag variables like <code>CMAKE_&lt;LANG&gt;_FLAGS_DEBUG</code> and only use CMake&#8217;s built-in defaults for the current compiler and platform. </p>
-<p> The <code>NEW</code> behavior of this policy is to honor config-specific flag variabldes like <code>CMAKE_&lt;LANG&gt;_FLAGS_DEBUG</code>. </p>
-<p> This policy was introduced in CMake version 3.7. Unlike most policies, CMake version 3.22.1 does <i>not</i> warn by default when this policy is not set and simply uses <code>OLD</code> behavior. See documentation of the <code>CMAKE_POLICY_WARNING_CMP0066</code> variable to control the warning. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h2>Policies Introduced By Cmake 3.4</h2>
-<h3>Cmp0065</h3>
-<p>New in version 3.4. </p>
-<p> Do not add flags to export symbols from executables without the <code>ENABLE_EXPORTS</code> target property. </p>
-<p> CMake 3.3 and below, for historical reasons, always linked executables on some platforms with flags like <code>-rdynamic</code> to export symbols from the executables for use by any plugins they may load via <code>dlopen</code>. CMake 3.4 and above prefer to do this only for executables that are explicitly marked with the <code>ENABLE_EXPORTS</code> target property. </p>
-<p> The <code>OLD</code> behavior of this policy is to always use the additional link flags when linking executables regardless of the value of the <code>ENABLE_EXPORTS</code> target property. </p>
-<p> The <code>NEW</code> behavior of this policy is to only use the additional link flags when linking executables if the <code>ENABLE_EXPORTS</code> target property is set to <code>True</code>. </p>
-<p> This policy was introduced in CMake version 3.4. Unlike most policies, CMake version 3.22.1 does <i>not</i> warn by default when this policy is not set and simply uses <code>OLD</code> behavior. See documentation of the <code>CMAKE_POLICY_WARNING_CMP0065</code> variable to control the warning. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0064</h3>
-<p>New in version 3.4. </p>
-<p> Recognize <code>TEST</code> as a operator for the <code>if()</code> command. </p>
-<p> The <code>TEST</code> operator was added to the <code>if()</code> command to determine if a given test name was created by the <code>add_test()</code> command. </p>
-<p> The <code>OLD</code> behavior for this policy is to ignore the <code>TEST</code> operator. The <code>NEW</code> behavior is to interpret the <code>TEST</code> operator. </p>
-<p> This policy was introduced in CMake version 3.4. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h2>Policies Introduced By Cmake 3.3</h2>
-<h3>Cmp0063</h3>
-<p>New in version 3.3. </p>
-<p> Honor visibility properties for all target types. </p>
-<p> The <code>&lt;LANG&gt;_VISIBILITY_PRESET</code> and <code>VISIBILITY_INLINES_HIDDEN</code> target properties affect visibility of symbols during dynamic linking. When first introduced these properties affected compilation of sources only in shared libraries, module libraries, and executables with the <code>ENABLE_EXPORTS</code> property set. This was sufficient for the basic use cases of shared libraries and executables with plugins. However, some sources may be compiled as part of static libraries or object libraries and then linked into a shared library later. CMake 3.3 and above prefer to honor these properties for sources compiled in all target types. This policy preserves compatibility for projects expecting the properties to work only for some target types. </p>
-<p> The <code>OLD</code> behavior for this policy is to ignore the visibility properties for static libraries, object libraries, and executables without exports. The <code>NEW</code> behavior for this policy is to honor the visibility properties for all target types. </p>
-<p> This policy was introduced in CMake version 3.3. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0062</h3>
-<p>New in version 3.3. </p>
-<p> Disallow <code>install()</code> of <code>export()</code> result. </p>
-<p> The <code>export()</code> command generates a file containing Imported Targets, which is suitable for use from the build directory. It is not suitable for installation because it contains absolute paths to buildsystem locations, and is particular to a single build configuration. </p>
-<p> The <code>install(EXPORT)</code> generates and installs files which contain Imported Targets. These files are generated with relative paths (unless the user specifies absolute paths), and are designed for multi-configuration use. See Creating Packages for more. </p>
-<p> CMake 3.3 no longer allows the use of the <code>install(FILES)</code> command with the result of the <code>export()</code> command. </p>
-<p> The <code>OLD</code> behavior for this policy is to allow installing the result of an <code>export()</code> command. The <code>NEW</code> behavior for this policy is not to allow installing the result of an <code>export()</code> command. </p>
-<p> This policy was introduced in CMake version 3.3. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0061</h3>
-<p>New in version 3.3. </p>
-<p> CTest does not by default tell <code>make</code> to ignore errors (<code>-i</code>). </p>
-<p> The <code>ctest_build()</code> and <code>build_command()</code> commands no longer generate build commands for Makefile Generators with the <code>-i</code> option. Previously this was done to help build as much of tested projects as possible. However, this behavior is not consistent with other generators and also causes the return code of the <code>make</code> tool to be meaningless. </p>
-<p> Of course users may still add this option manually by setting <code>CTEST_BUILD_COMMAND</code> or the <code>MAKECOMMAND</code> cache entry. See the CTest Build Step <code>MakeCommand</code> setting documentation for their effects. </p>
-<p> The <code>OLD</code> behavior for this policy is to add <code>-i</code> to <code>make</code> calls in CTest. The <code>NEW</code> behavior for this policy is to not add <code>-i</code>. </p>
-<p> This policy was introduced in CMake version 3.3. Unlike most policies, CMake version 3.22.1 does <i>not</i> warn when this policy is not set and simply uses <code>OLD</code> behavior. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0060</h3>
-<p>New in version 3.3. </p>
-<p> Link libraries by full path even in implicit directories. </p>
-<p> Policy <code>CMP0003</code> was introduced with the intention of always linking library files by full path when a full path is given to the <code>target_link_libraries()</code> command. However, on some platforms (e.g. HP-UX) the compiler front-end adds alternative library search paths for the current architecture (e.g. <code>/usr/lib/&lt;arch&gt;</code> has alternatives to libraries in <code>/usr/lib</code> for the current architecture). On such platforms the <code>find_library()</code> may find a library such as <code>/usr/lib/libfoo.so</code> that does not belong to the current architecture. </p>
-<p> Prior to policy <code>CMP0003</code> projects would still build in such cases because the incorrect library path would be converted to <code>-lfoo</code> on the link line and the linker would find the proper library in the arch-specific search path provided by the compiler front-end implicitly. At the time we chose to remain compatible with such projects by always converting library files found in implicit link directories to <code>-lfoo</code> flags to ask the linker to search for them. This approach allowed existing projects to continue to build while still linking to libraries outside implicit link directories via full path (such as those in the build tree). </p>
-<p> CMake does allow projects to override this behavior by using an IMPORTED library target with its <code>IMPORTED_LOCATION</code> property set to the desired full path to a library file. In fact, many Find Modules are learning to provide Imported Targets instead of just the traditional <code>Foo_LIBRARIES</code> variable listing library files. However, this makes the link line generated for a library found by a Find Module depend on whether it is linked through an imported target or not, which is inconsistent. Furthermore, this behavior has been a source of confusion because the generated link line for a library file depends on its location. It is also problematic for projects trying to link statically because flags like <code>-Wl,-Bstatic -lfoo -Wl,-Bdynamic</code> may be used to help the linker select <code>libfoo.a</code> instead of <code>libfoo.so</code> but then leak dynamic linking to following libraries. (See the <code>LINK_SEARCH_END_STATIC</code> target property for a solution typically used for that problem.) </p>
-<p> When the special case for libraries in implicit link directories was first introduced the list of implicit link directories was simply hard-coded (e.g. <code>/lib</code>, <code>/usr/lib</code>, and a few others). Since that time, CMake has learned to detect the implicit link directories used by the compiler front-end. If necessary, the <code>find_library()</code> command could be taught to use this information to help find libraries of the proper architecture. </p>
-<p> For these reasons, CMake 3.3 and above prefer to drop the special case and link libraries by full path even when they are in implicit link directories. Policy <code>CMP0060</code> provides compatibility for existing projects. </p>
-<p> The <code>OLD</code> behavior for this policy is to ask the linker to search for libraries whose full paths are known to be in implicit link directories. The <code>NEW</code> behavior for this policy is to link libraries by full path even if they are in implicit link directories. </p>
-<p> This policy was introduced in CMake version 3.3. Unlike most policies, CMake version 3.22.1 does <i>not</i> warn by default when this policy is not set and simply uses <code>OLD</code> behavior. See documentation of the <code>CMAKE_POLICY_WARNING_CMP0060</code> variable to control the warning. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0059</h3>
-<p>New in version 3.3. </p>
-<p> Do not treat <code>DEFINITIONS</code> as a built-in directory property. </p>
-<p> CMake 3.3 and above no longer make a list of definitions available through the <code>DEFINITIONS</code> directory property. The <code>COMPILE_DEFINITIONS</code> directory property may be used instead. </p>
-<p> The <code>OLD</code> behavior for this policy is to provide the list of flags given so far to the <code>add_definitions()</code> command. The <code>NEW</code> behavior is to behave as a normal user-defined directory property. </p>
-<p> This policy was introduced in CMake version 3.3. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0058</h3>
-<p>New in version 3.3. </p>
-<p> Ninja requires custom command byproducts to be explicit. </p>
-<p> When an intermediate file generated during the build is consumed by an expensive operation or a large tree of dependents, one may reduce the work needed for an incremental rebuild by updating the file timestamp only when its content changes. With this approach the generation rule must have a separate output file that is always updated with a new timestamp that is newer than any dependencies of the rule so that the build tool re-runs the rule only when the input changes. We refer to the separate output file as a rule&#8217;s <i>witness</i> and the generated file as a rule&#8217;s <i>byproduct</i>. </p>
-<p> Byproducts may not be listed as outputs because their timestamps are allowed to be older than the inputs. No build tools (like <code>make</code>) that existed when CMake was designed have a way to express byproducts. Therefore CMake versions prior to 3.2 had no way to specify them. Projects typically left byproducts undeclared in the rules that generate them. For example: </p>
+set_property(TARGET ... PROPERTY INTERPROCEDURAL_OPTIMIZATION TRUE)
+</pre>
+<h3>CMP0068</h3>
+<p>Added in version 3.9.</p>
+
+<p><b>RPATH</b> settings on macOS do not affect <b>install_name</b>.</p>
+<p>CMake 3.9 and newer remove any effect the following settings may have on the <b>install_name</b> of a target on macOS:</p> <ul> <li><b>BUILD_WITH_INSTALL_RPATH</b> &lt;#prop_tgt:BUILD_WITH_INSTALL_RPATH&gt; target property</li> <li><b>SKIP_BUILD_RPATH</b> &lt;#prop_tgt:SKIP_BUILD_RPATH&gt; target property</li> <li><b>CMAKE_SKIP_RPATH</b> &lt;#variable:CMAKE_SKIP_RPATH&gt; variable</li> <li><b>CMAKE_SKIP_INSTALL_RPATH</b> &lt;#variable:CMAKE_SKIP_INSTALL_RPATH&gt; variable</li>
+</ul><p>Previously, setting <b>BUILD_WITH_INSTALL_RPATH</b> &lt;#prop_tgt:BUILD_WITH_INSTALL_RPATH&gt; had the effect of setting both the <b>install_name</b> of a target to <b>INSTALL_NAME_DIR</b> &lt;#prop_tgt:INSTALL_NAME_DIR&gt; and the <b>RPATH</b> to <b>INSTALL_RPATH</b> &lt;#prop_tgt:INSTALL_RPATH&gt;. In CMake 3.9, it only affects setting of <b>RPATH</b>. However, if one wants <b>INSTALL_NAME_DIR</b> &lt;#prop_tgt:INSTALL_NAME_DIR&gt; to apply to the target in the build tree, one may set <b>BUILD_WITH_INSTALL_NAME_DIR</b> &lt;#prop_tgt:BUILD_WITH_INSTALL_NAME_DIR&gt;.</p>
+<p>If <b>SKIP_BUILD_RPATH</b> &lt;#prop_tgt:SKIP_BUILD_RPATH&gt;, <b>CMAKE_SKIP_RPATH</b> &lt;#variable:CMAKE_SKIP_RPATH&gt; or <b>CMAKE_SKIP_INSTALL_RPATH</b> &lt;#variable:CMAKE_SKIP_INSTALL_RPATH&gt; were used to strip the directory portion of the <b>install_name</b> of a target, one may set <b>INSTALL_NAME_DIR=&quot;&quot;</b> instead.</p>
+<p>The <b>OLD</b> behavior of this policy is to use the <b>RPATH</b> settings for <b>install_name</b> on macOS. The <b>NEW</b> behavior of this policy is to ignore the <b>RPATH</b> settings for <b>install_name</b> on macOS.</p>
+<p>This policy was introduced in CMake version 3.9. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake warns, and uses <b>OLD</b> behavior.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>Policies Introduced by CMake 3.8</h3> <h3>CMP0067</h3>
+<p>Added in version 3.8.</p>
+
+<p>Honor language standard in <b>try_compile()</b> &lt;#command:try_compile&gt; source-file signature.</p>
+<p>The <b>try_compile()</b> &lt;#command:try_compile&gt; source file signature is intended to allow callers to check whether they will be able to compile a given source file with the current toolchain. In order to match compiler behavior, any language standard mode should match. However, CMake 3.7 and below did not do this. CMake 3.8 and above prefer to honor the language standard settings for <b>C</b>, <b>CXX</b> (C++), and <b>CUDA</b> using the values of the variables:</p> <ul> <li><b>CMAKE_C_STANDARD</b> &lt;#variable:CMAKE_C_STANDARD&gt;</li> <li><b>CMAKE_C_STANDARD_REQUIRED</b> &lt;#variable:CMAKE_C_STANDARD_REQUIRED&gt;</li> <li><b>CMAKE_C_EXTENSIONS</b> &lt;#variable:CMAKE_C_EXTENSIONS&gt;</li> <li><b>CMAKE_CXX_STANDARD</b> &lt;#variable:CMAKE_CXX_STANDARD&gt;</li> <li><b>CMAKE_CXX_STANDARD_REQUIRED</b> &lt;#variable:CMAKE_CXX_STANDARD_REQUIRED&gt;</li> <li><b>CMAKE_CXX_EXTENSIONS</b> &lt;#variable:CMAKE_CXX_EXTENSIONS&gt;</li> <li><b>CMAKE_CUDA_STANDARD</b> &lt;#variable:CMAKE_CUDA_STANDARD&gt;</li> <li><b>CMAKE_CUDA_STANDARD_REQUIRED</b> &lt;#variable:CMAKE_CUDA_STANDARD_REQUIRED&gt;</li> <li><b>CMAKE_CUDA_EXTENSIONS</b> &lt;#variable:CMAKE_CUDA_EXTENSIONS&gt;</li>
+</ul><p>This policy provides compatibility for projects that do not expect the language standard settings to be used automatically.</p>
+<p>The <b>OLD</b> behavior of this policy is to ignore language standard setting variables when generating the <b>try_compile</b> test project. The <b>NEW</b> behavior of this policy is to honor language standard setting variables.</p>
+<p>This policy was introduced in CMake version 3.8. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn by default, and uses <b>OLD</b> behavior.</p>
+<p>See documentation of the <b>CMAKE_POLICY_WARNING_CMP0067</b> &lt;#variable:CMAKE_POLICY_WARNING_CMP&lt;NNNN&gt;&gt; variable to control the warning.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h3>Policies Introduced by CMake 3.7</h3> <h3>CMP0066</h3>
+<p>Added in version 3.7.</p>
+
+<p>Honor per-config flags in <b>try_compile()</b> &lt;#command:try_compile&gt; source-file signature.</p>
+<p>The source file signature of the <b>try_compile()</b> &lt;#command:try_compile&gt; command uses the value of the <b>CMAKE_&lt;LANG&gt;_FLAGS</b> &lt;#variable:CMAKE_&lt;LANG&gt;_FLAGS&gt; variable in the test project so that the test compilation works as it would in the main project. However, CMake 3.6 and below do not also honor config-specific compiler flags such as those in the <b>CMAKE_&lt;LANG&gt;_FLAGS_DEBUG</b> &lt;#variable:CMAKE_&lt;LANG&gt;_FLAGS_DEBUG&gt; variable. CMake 3.7 and above prefer to honor config-specific compiler flags too. This policy provides compatibility for projects that do not expect config-specific compiler flags to be used.</p>
+<p>The <b>OLD</b> behavior of this policy is to ignore config-specific flag variables like <b>CMAKE_&lt;LANG&gt;_FLAGS_DEBUG</b> &lt;#variable:CMAKE_&lt;LANG&gt;_FLAGS_DEBUG&gt; and only use CMake's built-in defaults for the current compiler and platform.</p>
+<p>The <b>NEW</b> behavior of this policy is to honor config-specific flag variables like <b>CMAKE_&lt;LANG&gt;_FLAGS_DEBUG</b> &lt;#variable:CMAKE_&lt;LANG&gt;_FLAGS_DEBUG&gt;.</p>
+<p>This policy was introduced in CMake version 3.7. It may be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it is not set, CMake does <i>not</i> warn by default, and uses <b>OLD</b> behavior.</p>
+<p>See documentation of the <b>CMAKE_POLICY_WARNING_CMP0066</b> &lt;#variable:CMAKE_POLICY_WARNING_CMP&lt;NNNN&gt;&gt; variable to control the warning.</p>
+<p><b>Note:</b></p> <p>The <b>OLD</b> behavior of a policy is deprecated by definition &lt;#cmake-policies-intro&gt; and may be removed in a future version of CMake.</p><h2>UNSUPPORTED POLICIES</h2>
+<p>The following policies are no longer supported. Projects' calls to <b>cmake_minimum_required(VERSION)</b> &lt;#command:cmake_minimum_required&gt; or <b>cmake_policy(VERSION)</b> &lt;#version&gt; must set them to <b>NEW</b>. Their <b>OLD</b> behaviors have been removed from CMake.</p> <h3>Policies Introduced by CMake 3.4, Removed by CMake 4.0</h3> <h3>CMP0065</h3>
+<p><b>Warning:</b></p> <p>The <b>OLD</b> behavior of this policy was removed in CMake version 4.0. This policy must be set to <b>NEW</b> by a call to <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt; or <b>cmake_policy()</b> &lt;#command:cmake_policy&gt;.</p><p>Added in version 3.4.</p>
+
+<p>Do not add flags to export symbols from executables without the <b>ENABLE_EXPORTS</b> &lt;#prop_tgt:ENABLE_EXPORTS&gt; target property.</p>
+<p>CMake 3.3 and below, for historical reasons, always linked executables on some platforms with flags like <b>-rdynamic</b> to export symbols from the executables for use by any plugins they may load via <b>dlopen</b>. CMake 3.4 and above prefer to do this only for executables that are explicitly marked with the <b>ENABLE_EXPORTS</b> &lt;#prop_tgt:ENABLE_EXPORTS&gt; target property.</p>
+<p>The <b>OLD</b> behavior of this policy is to always use the additional link flags when linking executables regardless of the value of the <b>ENABLE_EXPORTS</b> &lt;#prop_tgt:ENABLE_EXPORTS&gt; target property.</p>
+<p>The <b>NEW</b> behavior of this policy is to only use the additional link flags when linking executables if the <b>ENABLE_EXPORTS</b> &lt;#prop_tgt:ENABLE_EXPORTS&gt; target property is set to <b>True</b>.</p>
+<p>This policy was introduced in CMake version 3.4. Prior to removal in CMake version 4.0, it could be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it was not set, CMake did <i>not</i> warn by default, and used <b>OLD</b> behavior.</p>
+<p>See documentation of the <b>CMAKE_POLICY_WARNING_CMP0065</b> &lt;#variable:CMAKE_POLICY_WARNING_CMP&lt;NNNN&gt;&gt; variable to control the warning in CMake versions before 4.0.</p> <h3>CMP0064</h3>
+<p><b>Warning:</b></p> <p>The <b>OLD</b> behavior of this policy was removed in CMake version 4.0. This policy must be set to <b>NEW</b> by a call to <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt; or <b>cmake_policy()</b> &lt;#command:cmake_policy&gt;.</p><p>Added in version 3.4.</p>
+
+<p>Recognize <b>TEST</b> as a operator for the <b>if()</b> &lt;#command:if&gt; command.</p>
+<p>The <b>TEST</b> operator was added to the <b>if()</b> &lt;#command:if&gt; command to determine if a given test name was created by the <b>add_test()</b> &lt;#command:add_test&gt; command.</p>
+<p>The <b>OLD</b> behavior for this policy is to ignore the <b>TEST</b> operator. The <b>NEW</b> behavior is to interpret the <b>TEST</b> operator.</p>
+<p>This policy was introduced in CMake version 3.4. Prior to removal in CMake version 4.0, it could be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it was not set, CMake warned, and used <b>OLD</b> behavior.</p> <h3>Policies Introduced by CMake 3.3, Removed by CMake 4.0</h3> <h3>CMP0063</h3>
+<p><b>Warning:</b></p> <p>The <b>OLD</b> behavior of this policy was removed in CMake version 4.0. This policy must be set to <b>NEW</b> by a call to <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt; or <b>cmake_policy()</b> &lt;#command:cmake_policy&gt;.</p><p>Added in version 3.3.</p>
+
+<p>Honor visibility properties for all target types.</p>
+<p>The <b>&lt;LANG&gt;_VISIBILITY_PRESET</b> &lt;#prop_tgt:&lt;LANG&gt;_VISIBILITY_PRESET&gt; and <b>VISIBILITY_INLINES_HIDDEN</b> &lt;#prop_tgt:VISIBILITY_INLINES_HIDDEN&gt; target properties affect visibility of symbols during dynamic linking. When first introduced these properties affected compilation of sources only in shared libraries, module libraries, and executables with the <b>ENABLE_EXPORTS</b> &lt;#prop_tgt:ENABLE_EXPORTS&gt; property set. This was sufficient for the basic use cases of shared libraries and executables with plugins. However, some sources may be compiled as part of static libraries or object libraries and then linked into a shared library later. CMake 3.3 and above prefer to honor these properties for sources compiled in all target types. This policy preserves compatibility for projects expecting the properties to work only for some target types.</p>
+<p>The <b>OLD</b> behavior for this policy is to ignore the visibility properties for static libraries, object libraries, and executables without exports. The <b>NEW</b> behavior for this policy is to honor the visibility properties for all target types.</p>
+<p>This policy was introduced in CMake version 3.3. Prior to removal in CMake version 4.0, it could be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it was not set, CMake warned, and used <b>OLD</b> behavior.</p> <h3>CMP0062</h3>
+<p><b>Warning:</b></p> <p>The <b>OLD</b> behavior of this policy was removed in CMake version 4.0. This policy must be set to <b>NEW</b> by a call to <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt; or <b>cmake_policy()</b> &lt;#command:cmake_policy&gt;.</p><p>Added in version 3.3.</p>
+
+<p>Disallow <b>install()</b> &lt;#command:install&gt; of <b>export()</b> &lt;#command:export&gt; result.</p>
+<p>The <b>export()</b> &lt;#command:export&gt; command generates a file containing Imported Targets &lt;#imported-targets&gt;, which is suitable for use from the build directory. It is not suitable for installation because it contains absolute paths to buildsystem locations, and is particular to a single build configuration.</p>
+<p>The <b>install(EXPORT)</b> &lt;#export&gt; generates and installs files which contain Imported Targets &lt;#imported-targets&gt;. These files are generated with relative paths (unless the user specifies absolute paths), and are designed for multi-configuration use. See Creating Packages &lt;#creating-packages&gt; for more.</p>
+<p>CMake 3.3 no longer allows the use of the <b>install(FILES)</b> &lt;#files&gt; command with the result of the <b>export()</b> &lt;#command:export&gt; command.</p>
+<p>The <b>OLD</b> behavior for this policy is to allow installing the result of an <b>export()</b> &lt;#command:export&gt; command. The <b>NEW</b> behavior for this policy is not to allow installing the result of an <b>export()</b> &lt;#command:export&gt; command.</p>
+<p>This policy was introduced in CMake version 3.3. Prior to removal in CMake version 4.0, it could be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it was not set, CMake warned, and used <b>OLD</b> behavior.</p> <h3>CMP0061</h3>
+<p><b>Warning:</b></p> <p>The <b>OLD</b> behavior of this policy was removed in CMake version 4.0. This policy must be set to <b>NEW</b> by a call to <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt; or <b>cmake_policy()</b> &lt;#command:cmake_policy&gt;.</p><p>Added in version 3.3.</p>
+
+<p>CTest does not by default tell <b>make</b> to ignore errors (<b>-i</b>).</p>
+<p>The <b>ctest_build()</b> &lt;#command:ctest_build&gt; and <b>build_command()</b> &lt;#command:build_command&gt; commands no longer generate build commands for Makefile Generators &lt;#makefile-generators&gt; with the <b>-i</b> option. Previously this was done to help build as much of tested projects as possible. However, this behavior is not consistent with other generators and also causes the return code of the <b>make</b> tool to be meaningless.</p>
+<p>Of course users may still add this option manually by setting <b>CTEST_BUILD_COMMAND</b> &lt;#variable:CTEST_BUILD_COMMAND&gt; or the <b>MAKECOMMAND</b> cache entry. See the CTest Build Step &lt;#ctest-build-step&gt; <b>MakeCommand</b> setting documentation for their effects.</p>
+<p>The <b>OLD</b> behavior for this policy is to add <b>-i</b> to <b>make</b> calls in CTest. The <b>NEW</b> behavior for this policy is to not add <b>-i</b>.</p>
+<p>This policy was introduced in CMake version 3.3. Prior to removal in CMake version 4.0, it could be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it was not set, CMake did <i>not</i> warn, and used <b>OLD</b> behavior.</p> <h3>CMP0060</h3>
+<p><b>Warning:</b></p> <p>The <b>OLD</b> behavior of this policy was removed in CMake version 4.0. This policy must be set to <b>NEW</b> by a call to <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt; or <b>cmake_policy()</b> &lt;#command:cmake_policy&gt;.</p><p>Added in version 3.3.</p>
+
+<p>Link libraries by full path even in implicit directories.</p>
+<p>Policy <b>CMP0003</b> &lt;#policy:CMP0003&gt; was introduced with the intention of always linking library files by full path when a full path is given to the <b>target_link_libraries()</b> &lt;#command:target_link_libraries&gt; command. However, on some platforms (e.g. HP-UX) the compiler front-end adds alternative library search paths for the current architecture (e.g. <b>/usr/lib/&lt;arch&gt;</b> has alternatives to libraries in <b>/usr/lib</b> for the current architecture). On such platforms the <b>find_library()</b> &lt;#command:find_library&gt; may find a library such as <b>/usr/lib/libfoo.so</b> that does not belong to the current architecture.</p>
+<p>Prior to policy <b>CMP0003</b> &lt;#policy:CMP0003&gt; projects would still build in such cases because the incorrect library path would be converted to <b>-lfoo</b> on the link line and the linker would find the proper library in the arch-specific search path provided by the compiler front-end implicitly. At the time we chose to remain compatible with such projects by always converting library files found in implicit link directories to <b>-lfoo</b> flags to ask the linker to search for them. This approach allowed existing projects to continue to build while still linking to libraries outside implicit link directories via full path (such as those in the build tree).</p>
+<p>CMake does allow projects to override this behavior by using an IMPORTED library target &lt;#imported-targets&gt; with its <b>IMPORTED_LOCATION</b> &lt;#prop_tgt:IMPORTED_LOCATION&gt; property set to the desired full path to a library file. In fact, many Find Modules &lt;#find-modules&gt; are learning to provide Imported Targets &lt;#imported-targets&gt; instead of just the traditional <b>Foo_LIBRARIES</b> variable listing library files. However, this makes the link line generated for a library found by a Find Module depend on whether it is linked through an imported target or not, which is inconsistent. Furthermore, this behavior has been a source of confusion because the generated link line for a library file depends on its location. It is also problematic for projects trying to link statically because flags like <b>-Wl,-Bstatic -lfoo -Wl,-Bdynamic</b> may be used to help the linker select <b>libfoo.a</b> instead of <b>libfoo.so</b> but then leak dynamic linking to following libraries. (See the <b>LINK_SEARCH_END_STATIC</b> &lt;#prop_tgt:LINK_SEARCH_END_STATIC&gt; target property for a solution typically used for that problem.)</p>
+<p>When the special case for libraries in implicit link directories was first introduced the list of implicit link directories was simply hard-coded (e.g. <b>/lib</b>, <b>/usr/lib</b>, and a few others). Since that time, CMake has learned to detect the implicit link directories used by the compiler front-end. If necessary, the <b>find_library()</b> &lt;#command:find_library&gt; command could be taught to use this information to help find libraries of the proper architecture.</p>
+<p>For these reasons, CMake 3.3 and above prefer to drop the special case and link libraries by full path even when they are in implicit link directories. Policy <b>CMP0060</b> provides compatibility for existing projects.</p>
+<p>The <b>OLD</b> behavior for this policy is to ask the linker to search for libraries whose full paths are known to be in implicit link directories. The <b>NEW</b> behavior for this policy is to link libraries by full path even if they are in implicit link directories.</p>
+<p>This policy was introduced in CMake version 3.3. Prior to removal in CMake version 4.0, it could be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it was not set, CMake did <i>not</i> warn by default, and used <b>OLD</b> behavior.</p>
+<p>See documentation of the <b>CMAKE_POLICY_WARNING_CMP0060</b> &lt;#variable:CMAKE_POLICY_WARNING_CMP&lt;NNNN&gt;&gt; variable to control the warning in CMake versions before 4.0.</p> <h3>CMP0059</h3>
+<p><b>Warning:</b></p> <p>The <b>OLD</b> behavior of this policy was removed in CMake version 4.0. This policy must be set to <b>NEW</b> by a call to <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt; or <b>cmake_policy()</b> &lt;#command:cmake_policy&gt;.</p><p>Added in version 3.3.</p>
+
+<p>Do not treat <b>DEFINITIONS</b> as a built-in directory property.</p>
+<p>CMake 3.3 and above no longer make a list of definitions available through the <b>DEFINITIONS</b> &lt;#prop_dir:DEFINITIONS&gt; directory property. The <b>COMPILE_DEFINITIONS</b> &lt;#prop_dir:COMPILE_DEFINITIONS&gt; directory property may be used instead.</p>
+<p>The <b>OLD</b> behavior for this policy is to provide the list of flags given so far to the <b>add_definitions()</b> &lt;#command:add_definitions&gt; command. The <b>NEW</b> behavior is to behave as a normal user-defined directory property.</p>
+<p>This policy was introduced in CMake version 3.3. Prior to removal in CMake version 4.0, it could be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it was not set, CMake warned, and used <b>OLD</b> behavior.</p> <h3>CMP0058</h3>
+<p><b>Warning:</b></p> <p>The <b>OLD</b> behavior of this policy was removed in CMake version 4.0. This policy must be set to <b>NEW</b> by a call to <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt; or <b>cmake_policy()</b> &lt;#command:cmake_policy&gt;.</p><p>Added in version 3.3.</p>
+
+<p>Ninja requires custom command byproducts to be explicit.</p>
+<p>When an intermediate file generated during the build is consumed by an expensive operation or a large tree of dependents, one may reduce the work needed for an incremental rebuild by updating the file timestamp only when its content changes. With this approach the generation rule must have a separate output file that is always updated with a new timestamp that is newer than any dependencies of the rule so that the build tool re-runs the rule only when the input changes. We refer to the separate output file as a rule's <i>witness</i> and the generated file as a rule's <i>byproduct</i>.</p>
+<p>Byproducts may not be listed as outputs because their timestamps are allowed to be older than the inputs. No build tools (like <b>make</b>) that existed when CMake was designed have a way to express byproducts. Therefore CMake versions prior to 3.2 had no way to specify them. Projects typically left byproducts undeclared in the rules that generate them. For example:</p> 
 <pre>add_custom_command(
- OUTPUT witness.txt
- COMMAND ${CMAKE_COMMAND} -E copy_if_different
- ${CMAKE_CURRENT_SOURCE_DIR}/input.txt
- byproduct.txt # timestamp may not change
- COMMAND ${CMAKE_COMMAND} -E touch witness.txt
- DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/input.txt
- )
+  OUTPUT witness.txt
+  COMMAND ${CMAKE_COMMAND} -E copy_if_different
+          ${CMAKE_CURRENT_SOURCE_DIR}/input.txt
+          byproduct.txt # timestamp may not change
+  COMMAND ${CMAKE_COMMAND} -E touch witness.txt
+  DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/input.txt
+  )
 add_custom_target(Provider DEPENDS witness.txt)
 add_custom_command(
- OUTPUT generated.c
- COMMAND expensive-task -i byproduct.txt -o generated.c
- DEPENDS ${CMAKE_CURRENT_BINARY_DIR}/byproduct.txt
- )
+  OUTPUT generated.c
+  COMMAND expensive-task -i byproduct.txt -o generated.c
+  DEPENDS ${CMAKE_CURRENT_BINARY_DIR}/byproduct.txt
+  )
 add_library(Consumer generated.c)
-add_dependencies(Consumer Provider)</pre>
-<p>This works well for all generators except <code>Ninja</code>. The Ninja build tool sees a rule listing <code>byproduct.txt</code> as a dependency and no rule listing it as an output. Ninja then complains that there is no way to satisfy the dependency and stops building even though there are order-only dependencies that ensure <code>byproduct.txt</code> will exist before its consumers need it. See discussion of this problem in <i>Ninja Issue 760</i> for further details on why Ninja works this way. </p>
-<p> Instead of leaving byproducts undeclared in the rules that generate them, Ninja expects byproducts to be listed along with other outputs. Such rules may be marked with a <code>restat</code> option that tells Ninja to check the timestamps of outputs after the rules run. This prevents byproducts whose timestamps do not change from causing their dependents to re-build unnecessarily. </p>
-<p> Since the above approach does not tell CMake what custom command generates <code>byproduct.txt</code>, the Ninja generator does not have enough information to add the byproduct as an output of any rule. CMake 2.8.12 and above work around this problem and allow projects using the above approach to build by generating <code>phony</code> build rules to tell Ninja to tolerate such missing files. However, this workaround prevents Ninja from diagnosing a dependency that is really missing. It also works poorly in in-source builds where every custom command dependency, even on source files, needs to be treated this way because CMake does not have enough information to know which files are generated as byproducts of custom commands. </p>
-<p> CMake 3.2 introduced the <code>BYPRODUCTS</code> option to the <code>add_custom_command()</code> and <code>add_custom_target()</code> commands. This option allows byproducts to be specified explicitly: </p>
+add_dependencies(Consumer Provider)
+</pre>
+<p>This works well for all generators except <b>Ninja</b> &lt;#generator:Ninja&gt;. The Ninja build tool sees a rule listing <b>byproduct.txt</b> as a dependency and no rule listing it as an output. Ninja then complains that there is no way to satisfy the dependency and stops building even though there are order-only dependencies that ensure <b>byproduct.txt</b> will exist before its consumers need it. See discussion of this problem in Ninja Issue 760 &lt;https://github.com/ninja-build/ninja/issues/760&gt; for further details on why Ninja works this way.</p>
+<p>Instead of leaving byproducts undeclared in the rules that generate them, Ninja expects byproducts to be listed along with other outputs. Such rules may be marked with a <b>restat</b> option that tells Ninja to check the timestamps of outputs after the rules run. This prevents byproducts whose timestamps do not change from causing their dependents to re-build unnecessarily.</p>
+<p>Since the above approach does not tell CMake what custom command generates <b>byproduct.txt</b>, the Ninja generator does not have enough information to add the byproduct as an output of any rule. CMake 2.8.12 and above work around this problem and allow projects using the above approach to build by generating <b>phony</b> build rules to tell Ninja to tolerate such missing files. However, this workaround prevents Ninja from diagnosing a dependency that is really missing. It also works poorly in in-source builds where every custom command dependency, even on source files, needs to be treated this way because CMake does not have enough information to know which files are generated as byproducts of custom commands.</p> <h3>Introducing Byproducts</h3>
+<p>CMake 3.2 introduced the <b>BYPRODUCTS</b> option to the <b>add_custom_command()</b> &lt;#command:add_custom_command&gt; and <b>add_custom_target()</b> &lt;#command:add_custom_target&gt; commands. This option allows byproducts to be specified explicitly:</p> 
 <pre>add_custom_command(
- OUTPUT witness.txt
- BYPRODUCTS byproduct.txt # explicit byproduct specification
- COMMAND ${CMAKE_COMMAND} -E copy_if_different
- ${CMAKE_CURRENT_SOURCE_DIR}/input.txt
- byproduct.txt # timestamp may not change
-...</pre>
-<p>The <code>BYPRODUCTS</code> option is used by the <code>Ninja</code> generator to list byproducts among the outputs of the custom commands that generate them, and is ignored by other generators. </p>
-<p> CMake 3.3 and above prefer to require projects to specify custom command byproducts explicitly so that it can avoid using the <code>phony</code> rule workaround altogether. Policy <code>CMP0058</code> was introduced to provide compatibility with existing projects that still need the workaround. </p>
-<p> This policy has no effect on generators other than <code>Ninja</code>. The <code>OLD</code> behavior for this policy is to generate Ninja <code>phony</code> rules for unknown dependencies in the build tree. The <code>NEW</code> behavior for this policy is to not generate these and instead require projects to specify custom command <code>BYPRODUCTS</code> explicitly. </p>
-<p> This policy was introduced in CMake version 3.3. CMake version 3.22.1 warns when it sees unknown dependencies in out-of-source build trees if the policy is not set and then uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set the policy to <code>OLD</code> or <code>NEW</code> explicitly. The policy setting must be in scope at the end of the top-level <code>CMakeLists.txt</code> file of the project and has global effect. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0057</h3>
-<p>New in version 3.3. </p>
-<p> Support new <code>if()</code> IN_LIST operator. </p>
-<p> CMake 3.3 adds support for the new IN_LIST operator. </p>
-<p> The <code>OLD</code> behavior for this policy is to ignore the IN_LIST operator. The <code>NEW</code> behavior is to interpret the IN_LIST operator. </p>
-<p> This policy was introduced in CMake version 3.3. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h2>Policies Introduced By Cmake 3.2</h2>
-<h3>Cmp0056</h3>
-<p>New in version 3.2. </p>
-<p> Honor link flags in <code>try_compile()</code> source-file signature. </p>
-<p> The <code>try_compile()</code> command source-file signature generates a <code>CMakeLists.txt</code> file to build the source file into an executable. In order to compile the source the same way as it might be compiled by the calling project, the generated project sets the value of the <code>CMAKE_&lt;LANG&gt;_FLAGS</code> variable to that in the calling project. The value of the <code>CMAKE_EXE_LINKER_FLAGS</code> variable may be needed in some cases too, but CMake 3.1 and lower did not set it in the generated project. CMake 3.2 and above prefer to set it so that linker flags are honored as well as compiler flags. This policy provides compatibility with the pre-3.2 behavior. </p>
-<p> The <code>OLD</code> behavior for this policy is to not set the value of the <code>CMAKE_EXE_LINKER_FLAGS</code> variable in the generated test project. The <code>NEW</code> behavior for this policy is to set the value of the <code>CMAKE_EXE_LINKER_FLAGS</code> variable in the test project to the same as it is in the calling project. </p>
-<p> If the project code does not set the policy explicitly, users may set it on the command line by defining the <code>CMAKE_POLICY_DEFAULT_CMP0056</code> variable in the cache. </p>
-<p> This policy was introduced in CMake version 3.2. Unlike most policies, CMake version 3.22.1 does <i>not</i> warn by default when this policy is not set and simply uses <code>OLD</code> behavior. See documentation of the <code>CMAKE_POLICY_WARNING_CMP0056</code> variable to control the warning. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0055</h3>
-<p>New in version 3.2. </p>
-<p> Strict checking for the <code>break()</code> command. </p>
-<p> CMake 3.1 and lower allowed calls to the <code>break()</code> command outside of a loop context and also ignored any given arguments. This was undefined behavior. </p>
-<p> The <code>OLD</code> behavior for this policy is to allow <code>break()</code> to be placed outside of loop contexts and ignores any arguments. The <code>NEW</code> behavior for this policy is to issue an error if a misplaced break or any arguments are found. </p>
-<p> This policy was introduced in CMake version 3.2. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h2>Policies Introduced By Cmake 3.1</h2>
-<h3>Cmp0054</h3>
-<p>New in version 3.1. </p>
-<p> Only interpret <code>if()</code> arguments as variables or keywords when unquoted. </p>
-<p> CMake 3.1 and above no longer implicitly dereference variables or interpret keywords in an <code>if()</code> command argument when it is a Quoted Argument or a Bracket Argument. </p>
-<p> The <code>OLD</code> behavior for this policy is to dereference variables and interpret keywords even if they are quoted or bracketed. The <code>NEW</code> behavior is to not dereference variables or interpret keywords that have been quoted or bracketed. </p>
-<p> Given the following partial example: </p>
+  OUTPUT witness.txt
+  BYPRODUCTS byproduct.txt # explicit byproduct specification
+  COMMAND ${CMAKE_COMMAND} -E copy_if_different
+          ${CMAKE_CURRENT_SOURCE_DIR}/input.txt
+          byproduct.txt # timestamp may not change
+...
+</pre>
+<p>The <b>BYPRODUCTS</b> option is used by the <b>Ninja</b> &lt;#generator:Ninja&gt; generator to list byproducts among the outputs of the custom commands that generate them, and is ignored by other generators.</p>
+<p>CMake 3.3 and above prefer to require projects to specify custom command byproducts explicitly so that it can avoid using the <b>phony</b> rule workaround altogether. Policy <b>CMP0058</b> was introduced to provide compatibility with existing projects that still need the workaround.</p>
+<p>This policy has no effect on generators other than <b>Ninja</b> &lt;#generator:Ninja&gt;. The <b>OLD</b> behavior for this policy is to generate Ninja <b>phony</b> rules for unknown dependencies in the build tree. The <b>NEW</b> behavior for this policy is to not generate these and instead require projects to specify custom command <b>BYPRODUCTS</b> explicitly.</p>
+<p>The policy setting must be in scope at the end of the top-level <b>CMakeLists.txt</b> file of the project and has global effect.</p>
+<p>This policy was introduced in CMake version 3.3. Prior to removal in CMake version 4.0, it could be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it was not set, CMake warned when it saw unknown dependencies in out-of-source build trees, and used <b>OLD</b> behavior.</p> <h3>CMP0057</h3>
+<p><b>Warning:</b></p> <p>The <b>OLD</b> behavior of this policy was removed in CMake version 4.0. This policy must be set to <b>NEW</b> by a call to <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt; or <b>cmake_policy()</b> &lt;#command:cmake_policy&gt;.</p><p>Added in version 3.3.</p>
+
+<p>Support new <b>if()</b> &lt;#command:if&gt; IN_LIST operator.</p>
+<p>CMake 3.3 adds support for the new IN_LIST operator.</p>
+<p>The <b>OLD</b> behavior for this policy is to ignore the IN_LIST operator. The <b>NEW</b> behavior is to interpret the IN_LIST operator.</p>
+<p>This policy was introduced in CMake version 3.3. Prior to removal in CMake version 4.0, it could be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it was not set, CMake warned, and used <b>OLD</b> behavior.</p> <h3>Policies Introduced by CMake 3.2, Removed by CMake 4.0</h3> <h3>CMP0056</h3>
+<p><b>Warning:</b></p> <p>The <b>OLD</b> behavior of this policy was removed in CMake version 4.0. This policy must be set to <b>NEW</b> by a call to <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt; or <b>cmake_policy()</b> &lt;#command:cmake_policy&gt;.</p><p>Added in version 3.2.</p>
+
+<p>Honor link flags in <b>try_compile()</b> &lt;#command:try_compile&gt; source-file signature.</p>
+<p>The <b>try_compile()</b> &lt;#command:try_compile&gt; command source-file signature generates a <b>CMakeLists.txt</b> file to build the source file into an executable. In order to compile the source the same way as it might be compiled by the calling project, the generated project sets the value of the <b>CMAKE_&lt;LANG&gt;_FLAGS</b> &lt;#variable:CMAKE_&lt;LANG&gt;_FLAGS&gt; variable to that in the calling project. The value of the <b>CMAKE_EXE_LINKER_FLAGS</b> &lt;#variable:CMAKE_EXE_LINKER_FLAGS&gt; variable may be needed in some cases too, but CMake 3.1 and lower did not set it in the generated project. CMake 3.2 and above prefer to set it so that linker flags are honored as well as compiler flags. This policy provides compatibility with the pre-3.2 behavior.</p>
+<p>The <b>OLD</b> behavior for this policy is to not set the value of the <b>CMAKE_EXE_LINKER_FLAGS</b> &lt;#variable:CMAKE_EXE_LINKER_FLAGS&gt; variable in the generated test project. The <b>NEW</b> behavior for this policy is to set the value of the <b>CMAKE_EXE_LINKER_FLAGS</b> &lt;#variable:CMAKE_EXE_LINKER_FLAGS&gt; variable in the test project to the same as it is in the calling project.</p>
+<p>If the project code does not set the policy explicitly, users may set it on the command line by defining the <b>CMAKE_POLICY_DEFAULT_CMP0056</b> &lt;#variable:CMAKE_POLICY_DEFAULT_CMP&lt;NNNN&gt;&gt; variable in the cache.</p>
+<p>This policy was introduced in CMake version 3.2. Prior to removal in CMake version 4.0, it could be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it was not set, CMake did <i>not</i> warn by default, and used <b>OLD</b> behavior.</p>
+<p>See documentation of the <b>CMAKE_POLICY_WARNING_CMP0056</b> &lt;#variable:CMAKE_POLICY_WARNING_CMP&lt;NNNN&gt;&gt; variable to control the warning in CMake versions before 4.0.</p> <h3>CMP0055</h3>
+<p><b>Warning:</b></p> <p>The <b>OLD</b> behavior of this policy was removed in CMake version 4.0. This policy must be set to <b>NEW</b> by a call to <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt; or <b>cmake_policy()</b> &lt;#command:cmake_policy&gt;.</p><p>Added in version 3.2.</p>
+
+<p>Strict checking for the <b>break()</b> &lt;#command:break&gt; command.</p>
+<p>CMake 3.1 and lower allowed calls to the <b>break()</b> &lt;#command:break&gt; command outside of a loop context and also ignored any given arguments. This was undefined behavior.</p>
+<p>The <b>OLD</b> behavior for this policy is to allow <b>break()</b> &lt;#command:break&gt; to be placed outside of loop contexts and ignores any arguments. The <b>NEW</b> behavior for this policy is to issue an error if a misplaced break or any arguments are found.</p>
+<p>This policy was introduced in CMake version 3.2. Prior to removal in CMake version 4.0, it could be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it was not set, CMake warned, and used <b>OLD</b> behavior.</p> <h3>Policies Introduced by CMake 3.1, Removed by CMake 4.0</h3> <h3>CMP0054</h3>
+<p><b>Warning:</b></p> <p>The <b>OLD</b> behavior of this policy was removed in CMake version 4.0. This policy must be set to <b>NEW</b> by a call to <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt; or <b>cmake_policy()</b> &lt;#command:cmake_policy&gt;.</p><p>Added in version 3.1.</p>
+
+<p>Only interpret <b>if()</b> &lt;#command:if&gt; arguments as variables or keywords when unquoted.</p>
+<p>CMake 3.1 and above no longer implicitly dereference variables or interpret keywords in an <b>if()</b> &lt;#command:if&gt; command argument when it is a Quoted Argument &lt;#quoted-argument&gt; or a Bracket Argument &lt;#bracket-argument&gt;.</p>
+<p>The <b>OLD</b> behavior for this policy is to dereference variables and interpret keywords even if they are quoted or bracketed. The <b>NEW</b> behavior is to not dereference variables or interpret keywords that have been quoted or bracketed.</p>
+<p>Given the following partial example:</p> 
 <pre>set(A E)
 set(E &quot;&quot;)
 if(&quot;${A}&quot; STREQUAL &quot;&quot;)
- message(&quot;Result is TRUE before CMake 3.1 or when CMP0054 is OLD&quot;)
+  message(&quot;Result is TRUE before CMake 3.1 or when CMP0054 is OLD&quot;)
 else()
- message(&quot;Result is FALSE in CMake 3.1 and above if CMP0054 is NEW&quot;)
-endif()</pre>
-<p>After explicit expansion of variables this gives: </p>
-<pre>if(&quot;E&quot; STREQUAL &quot;&quot;)</pre>
-<p>With the policy set to <code>OLD</code> implicit expansion reduces this semantically to: </p>
-<pre>if(&quot;&quot; STREQUAL &quot;&quot;)</pre>
-<p>With the policy set to <code>NEW</code> the quoted arguments will not be further dereferenced: </p>
-<pre>if(&quot;E&quot; STREQUAL &quot;&quot;)</pre>
-<p>This policy was introduced in CMake version 3.1. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0053</h3>
-<p>New in version 3.1. </p>
-<p> Simplify variable reference and escape sequence evaluation. </p>
-<p> CMake 3.1 introduced a much faster implementation of evaluation of the Variable References and Escape Sequences documented in the <code><a href="/docs/linux/man/7-cmake-language/">cmake-language</a>(7)</code> manual. While the behavior is identical to the legacy implementation in most cases, some corner cases were cleaned up to simplify the behavior. Specifically:</p>
-<dl>
-<dt>&bull;</dt>
-<dd>Expansion of <code>@VAR@</code> reference syntax defined by the <code>configure_file()</code> and <code>string(CONFIGURE)</code> commands is no longer performed in other contexts.</dd>
-<dt>&bull;</dt>
-<dd>Literal <code>${VAR}</code> reference syntax may contain only alphanumeric characters (<code>A-Z</code>, <code>a-z</code>, <code>0-9</code>) and the characters <code>_</code>, <code>.</code>, <code>/</code>, <code>--</code>, and <code>+</code>. Note that <code>$</code> is technically allowed in the <code>NEW</code> behavior, but is invalid for <code>OLD</code> behavior. This is due to an oversight during the implementation of <i>CMP0053</i> and its use as a literal variable reference is discouraged for this reason. Variables with other characters in their name may still be referenced indirectly, e.g. </dd>
+  message(&quot;Result is FALSE in CMake 3.1 and above if CMP0054 is NEW&quot;)
+endif()
+</pre>
+<p>After explicit expansion of variables this gives:</p> 
+<pre>if(&quot;E&quot; STREQUAL &quot;&quot;)
+</pre>
+<p>With the policy set to <b>OLD</b> implicit expansion reduces this semantically to:</p> 
+<pre>if(&quot;&quot; STREQUAL &quot;&quot;)
+</pre>
+<p>With the policy set to <b>NEW</b> the quoted arguments will not be further dereferenced:</p> 
+<pre>if(&quot;E&quot; STREQUAL &quot;&quot;)
+</pre>
+<p>This policy was introduced in CMake version 3.1. Prior to removal in CMake version 4.0, it could be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it was not set, CMake warned, and used <b>OLD</b> behavior.</p> <h3>CMP0053</h3>
+<p><b>Warning:</b></p> <p>The <b>OLD</b> behavior of this policy was removed in CMake version 4.0. This policy must be set to <b>NEW</b> by a call to <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt; or <b>cmake_policy()</b> &lt;#command:cmake_policy&gt;.</p><p>Added in version 3.1.</p>
+
+<p>Simplify variable reference and escape sequence evaluation.</p>
+<p>CMake 3.1 introduced a much faster implementation of evaluation of the Variable References &lt;#variable-references&gt; and Escape Sequences &lt;#escape-sequences&gt; documented in the <b><a href="/docs/linux/man/7-cmake-language/">cmake-language</a>(7)</b> &lt;#manual:<a href="/docs/linux/man/7-cmake-language/">cmake-language</a>(7)&gt; manual. While the behavior is identical to the legacy implementation in most cases, some corner cases were cleaned up to simplify the behavior. Specifically:</p> <ul> <li>Expansion of <b>@VAR@</b> reference syntax defined by the <b>configure_file()</b> &lt;#command:configure_file&gt; and <b>string(CONFIGURE)</b> &lt;#configure&gt; commands is no longer performed in other contexts.</li> <li>Literal <b>${VAR}</b> reference syntax may contain only alphanumeric characters (<b>A-Z</b>, <b>a-z</b>, <b>0-9</b>) and the characters <b>_</b>, <b>.</b>, <b>/</b>, <b>-</b>, and <b>+</b>. Note that <b>$</b> is technically allowed in the <b>NEW</b> behavior, but is invalid for <b>OLD</b> behavior. This is due to an oversight during the implementation of <b>CMP0053</b> and its use as a literal variable reference is discouraged for this reason. Variables with other characters in their name may still be referenced indirectly, e.g.</li>
+</ul> 
 <pre>set(varname &quot;otherwise &amp; disallowed $ characters&quot;)
-message(&quot;${${varname}}&quot;)</pre>
-<dt>&bull;</dt>
-<dd>The setting of policy <code>CMP0010</code> is not considered, so improper variable reference syntax is always an error.</dd>
-<dt>&bull;</dt>
-<dd>More characters are allowed to be escaped in variable names. Previously, only <code>()#&quot; \@^</code> were valid characters to escape. Now any non-alphanumeric, non-semicolon, non-NUL character may be escaped following the <code>escape_identity</code> production in the Escape Sequences section of the <code><a href="/docs/linux/man/7-cmake-language/">cmake-language</a>(7)</code> manual. </dd>
-<p> The <code>OLD</code> behavior for this policy is to honor the legacy behavior for variable references and escape sequences. The <code>NEW</code> behavior is to use the simpler variable expansion and escape sequence evaluation rules. </p>
-<p> This policy was introduced in CMake version 3.1. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</dl>
-<h3>Cmp0052</h3>
-<p>New in version 3.1. </p>
-<p> Reject source and build dirs in installed <code>INTERFACE_INCLUDE_DIRECTORIES</code>. </p>
-<p> CMake 3.0 and lower allowed subdirectories of the source directory or build directory to be in the <code>INTERFACE_INCLUDE_DIRECTORIES</code> of installed and exported targets, if the directory was also a subdirectory of the installation prefix. This makes the installation depend on the existence of the source dir or binary dir, and the installation will be broken if either are removed after installation. </p>
-<p> See Include Directories and Usage Requirements for more on specifying include directories for targets. </p>
-<p> The <code>OLD</code> behavior for this policy is to export the content of the <code>INTERFACE_INCLUDE_DIRECTORIES</code> with the source or binary directory. The <code>NEW</code> behavior for this policy is to issue an error if such a directory is used. </p>
-<p> This policy was introduced in CMake version 3.1. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0051</h3>
-<p>New in version 3.1. </p>
-<p> List <code>TARGET_OBJECTS</code> in SOURCES target property. </p>
-<p> CMake 3.0 and lower did not include the <code>TARGET_OBJECTS</code> <code>generator expression</code> when returning the <code>SOURCES</code> target property. </p>
-<p> Configure-time CMake code is not able to handle generator expressions. If using the <code>SOURCES</code> target property at configure time, it may be necessary to first remove generator expressions using the <code>string(GENEX_STRIP)</code> command. Generate-time CMake code such as <code>file(GENERATE)</code> can handle the content without stripping. </p>
-<p> The <code>OLD</code> behavior for this policy is to omit <code>TARGET_OBJECTS</code> expressions from the <code>SOURCES</code> target property. The <code>NEW</code> behavior for this policy is to include <code>TARGET_OBJECTS</code> expressions in the output. </p>
-<p> This policy was introduced in CMake version 3.1. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h2>Policies Introduced By Cmake 3.0</h2>
-<h3>Cmp0050</h3>
-<p>Disallow add_custom_command SOURCE signatures. </p>
-<p> CMake 2.8.12 and lower allowed a signature for <code>add_custom_command()</code> which specified an input to a command. This was undocumented behavior. Modern use of CMake associates custom commands with their output, rather than their input. </p>
-<p> The <code>OLD</code> behavior for this policy is to allow the use of <code>add_custom_command()</code> SOURCE signatures. The <code>NEW</code> behavior for this policy is to issue an error if such a signature is used. </p>
-<p> This policy was introduced in CMake version 3.0. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0049</h3>
-<p>Do not expand variables in target source entries. </p>
-<p> CMake 2.8.12 and lower performed an extra layer of variable expansion when evaluating source file names: </p>
+message(&quot;${${varname}}&quot;)
+</pre>
+<ul> <li>The setting of policy <b>CMP0010</b> &lt;#policy:CMP0010&gt; is not considered, so improper variable reference syntax is always an error.</li> <li>More characters are allowed to be escaped in variable names. Previously, only <b>()#&quot; \@^</b> were valid characters to escape. Now any non-alphanumeric, non-semicolon, non-NUL character may be escaped following the <b>escape_identity</b> production in the Escape Sequences &lt;#escape-sequences&gt; section of the <b><a href="/docs/linux/man/7-cmake-language/">cmake-language</a>(7)</b> &lt;#manual:<a href="/docs/linux/man/7-cmake-language/">cmake-language</a>(7)&gt; manual.</li>
+</ul><p>The <b>OLD</b> behavior for this policy is to honor the legacy behavior for variable references and escape sequences. The <b>NEW</b> behavior is to use the simpler variable expansion and escape sequence evaluation rules.</p>
+<p>This policy was introduced in CMake version 3.1. Prior to removal in CMake version 4.0, it could be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it was not set, CMake warned, and used <b>OLD</b> behavior.</p> <h3>CMP0052</h3>
+<p><b>Warning:</b></p> <p>The <b>OLD</b> behavior of this policy was removed in CMake version 4.0. This policy must be set to <b>NEW</b> by a call to <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt; or <b>cmake_policy()</b> &lt;#command:cmake_policy&gt;.</p><p>Added in version 3.1.</p>
+
+<p>Reject source and build dirs in installed <b>INTERFACE_INCLUDE_DIRECTORIES</b> &lt;#prop_tgt:INTERFACE_INCLUDE_DIRECTORIES&gt;.</p>
+<p>CMake 3.0 and lower allowed subdirectories of the source directory or build directory to be in the <b>INTERFACE_INCLUDE_DIRECTORIES</b> &lt;#prop_tgt:INTERFACE_INCLUDE_DIRECTORIES&gt; of installed and exported targets, if the directory was also a subdirectory of the installation prefix. This makes the installation depend on the existence of the source dir or binary dir, and the installation will be broken if either are removed after installation.</p>
+<p>See Include Directories and Usage Requirements &lt;#include-directories-and-usage-requirements&gt; for more on specifying include directories for targets.</p>
+<p>The <b>OLD</b> behavior for this policy is to export the content of the <b>INTERFACE_INCLUDE_DIRECTORIES</b> &lt;#prop_tgt:INTERFACE_INCLUDE_DIRECTORIES&gt; with the source or binary directory. The <b>NEW</b> behavior for this policy is to issue an error if such a directory is used.</p>
+<p>This policy was introduced in CMake version 3.1. Prior to removal in CMake version 4.0, it could be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it was not set, CMake warned, and used <b>OLD</b> behavior.</p> <h3>CMP0051</h3>
+<p><b>Warning:</b></p> <p>The <b>OLD</b> behavior of this policy was removed in CMake version 4.0. This policy must be set to <b>NEW</b> by a call to <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt; or <b>cmake_policy()</b> &lt;#command:cmake_policy&gt;.</p><p>Added in version 3.1.</p>
+
+<p>List <b>TARGET_OBJECTS</b> &lt;#genex:TARGET_OBJECTS&gt; in SOURCES target property.</p>
+<p>CMake 3.0 and lower did not include the <b>TARGET_OBJECTS</b> <b>generator expression</b> &lt;#manual:<a href="/docs/linux/man/7-cmake-generator-expressions/">cmake-generator-expressions</a>(7)&gt; when returning the <b>SOURCES</b> &lt;#prop_tgt:SOURCES&gt; target property.</p>
+<p>Configure-time CMake code is not able to handle generator expressions. If using the <b>SOURCES</b> &lt;#prop_tgt:SOURCES&gt; target property at configure time, it may be necessary to first remove generator expressions using the <b>string(GENEX_STRIP)</b> &lt;#genex-strip&gt; command. Generate-time CMake code such as <b>file(GENERATE)</b> &lt;#generate&gt; can handle the content without stripping.</p>
+<p>The <b>OLD</b> behavior for this policy is to omit <b>TARGET_OBJECTS</b> expressions from the <b>SOURCES</b> &lt;#prop_tgt:SOURCES&gt; target property. The <b>NEW</b> behavior for this policy is to include <b>TARGET_OBJECTS</b> expressions in the output.</p>
+<p>This policy was introduced in CMake version 3.1. Prior to removal in CMake version 4.0, it could be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it was not set, CMake warned, and used <b>OLD</b> behavior.</p> <h3>Policies Introduced by CMake 3.0, Removed by CMake 4.0</h3> <h3>CMP0050</h3>
+<p><b>Warning:</b></p> <p>The <b>OLD</b> behavior of this policy was removed in CMake version 4.0. This policy must be set to <b>NEW</b> by a call to <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt; or <b>cmake_policy()</b> &lt;#command:cmake_policy&gt;.</p><p>Disallow add_custom_command SOURCE signatures.</p>
+<p>CMake 2.8.12 and lower allowed a signature for <b>add_custom_command()</b> &lt;#command:add_custom_command&gt; which specified an input to a command. This was undocumented behavior. Modern use of CMake associates custom commands with their output, rather than their input.</p>
+<p>The <b>OLD</b> behavior for this policy is to allow the use of <b>add_custom_command()</b> &lt;#command:add_custom_command&gt; SOURCE signatures. The <b>NEW</b> behavior for this policy is to issue an error if such a signature is used.</p>
+<p>This policy was introduced in CMake version 3.0. Prior to removal in CMake version 4.0, it could be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it was not set, CMake warned, and used <b>OLD</b> behavior.</p> <h3>CMP0049</h3>
+<p><b>Warning:</b></p> <p>The <b>OLD</b> behavior of this policy was removed in CMake version 4.0. This policy must be set to <b>NEW</b> by a call to <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt; or <b>cmake_policy()</b> &lt;#command:cmake_policy&gt;.</p><p>Do not expand variables in target source entries.</p>
+<p>CMake 2.8.12 and lower performed an extra layer of variable expansion when evaluating source file names:</p> 
 <pre>set(a_source foo.c)
-add_executable(foo \${a_source})</pre>
-<p>This was undocumented behavior. </p>
-<p> The <code>OLD</code> behavior for this policy is to expand such variables when processing the target sources. The <code>NEW</code> behavior for this policy is to issue an error if such variables need to be expanded. </p>
-<p> This policy was introduced in CMake version 3.0. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0048</h3>
-<p>The <code>project()</code> command manages <code>VERSION</code> variables. </p>
-<p> CMake version 3.0 introduced the <code>VERSION</code> option of the <code>project()</code> command to specify a project version as well as the name. In order to keep <code>PROJECT_VERSION</code> and related variables consistent with variable <code>PROJECT_NAME</code> it is necessary to set the <code>VERSION</code> variables to the empty string when no <code>VERSION</code> is given to <code>project()</code>. However, this can change behavior for existing projects that set <code>VERSION</code> variables themselves since <code>project()</code> may now clear them. This policy controls the behavior for compatibility with such projects. </p>
-<p> The <code>OLD</code> behavior for this policy is to leave <code>VERSION</code> variables untouched. The <code>NEW</code> behavior for this policy is to set <code>VERSION</code> as documented by the <code>project()</code> command. </p>
-<p> This policy was introduced in CMake version 3.0. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0047</h3>
-<p>Use <code>QCC</code> compiler id for the qcc drivers on QNX. </p>
-<p> CMake 3.0 and above recognize that the QNX qcc compiler driver is different from the GNU compiler. CMake now prefers to present this to projects by setting the <code>CMAKE_&lt;LANG&gt;_COMPILER_ID</code> variable to <code>QCC</code> instead of <code>GNU</code>. However, existing projects may assume the compiler id for QNX qcc is just <code>GNU</code> as it was in CMake versions prior to 3.0. Therefore this policy determines for QNX qcc which compiler id to report in the <code>CMAKE_&lt;LANG&gt;_COMPILER_ID</code> variable after language <code>&lt;LANG&gt;</code> is enabled by the <code>project()</code> or <code>enable_language()</code> command. The policy must be set prior to the invocation of either command. </p>
-<p> The <code>OLD</code> behavior for this policy is to use the <code>GNU</code> compiler id for the qcc and QCC compiler drivers. The <code>NEW</code> behavior for this policy is to use the <code>QCC</code> compiler id for those drivers. </p>
-<p> This policy was introduced in CMake version 3.0. Use the <code>cmake_policy()</code> command to set this policy to <code>OLD</code> or <code>NEW</code> explicitly. Unlike most policies, CMake version 3.22.1 does <i>not</i> warn by default when this policy is not set and simply uses <code>OLD</code> behavior. See documentation of the <code>CMAKE_POLICY_WARNING_CMP0047</code> variable to control the warning. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0046</h3>
-<p>Error on non-existent dependency in add_dependencies. </p>
-<p> CMake 2.8.12 and lower silently ignored non-existent dependencies listed in the <code>add_dependencies()</code> command. </p>
-<p> The <code>OLD</code> behavior for this policy is to silently ignore non-existent dependencies. The <code>NEW</code> behavior for this policy is to report an error if non-existent dependencies are listed in the <code>add_dependencies()</code> command. </p>
-<p> This policy was introduced in CMake version 3.0. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0045</h3>
-<p>Error on non-existent target in get_target_property. </p>
-<p> In CMake 2.8.12 and lower, the <code>get_target_property()</code> command accepted a non-existent target argument without issuing any error or warning. The result variable is set to a <code>-NOTFOUND</code> value. </p>
-<p> The <code>OLD</code> behavior for this policy is to issue no warning and set the result variable to a <code>-NOTFOUND</code> value. The <code>NEW</code> behavior for this policy is to issue a <code>FATAL_ERROR</code> if the command is called with a non-existent target. </p>
-<p> This policy was introduced in CMake version 3.0. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0044</h3>
-<p>Case sensitive <code>&lt;LANG&gt;_COMPILER_ID</code> generator expressions </p>
-<p> CMake 2.8.12 introduced the <code>&lt;LANG&gt;_COMPILER_ID</code> <code>generator expressions</code> to allow comparison of the <code>CMAKE_&lt;LANG&gt;_COMPILER_ID</code> with a test value. The possible valid values are lowercase, but the comparison with the test value was performed case-insensitively. </p>
-<p> The <code>OLD</code> behavior for this policy is to perform a case-insensitive comparison with the value in the <code>&lt;LANG&gt;_COMPILER_ID</code> expression. The <code>NEW</code> behavior for this policy is to perform a case-sensitive comparison with the value in the <code>&lt;LANG&gt;_COMPILER_ID</code> expression. </p>
-<p> This policy was introduced in CMake version 3.0. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0043</h3>
-<p>Ignore COMPILE_DEFINITIONS_&lt;Config&gt; properties </p>
-<p> CMake 2.8.12 and lower allowed setting the <code>COMPILE_DEFINITIONS_&lt;CONFIG&gt;</code> target property and <code>COMPILE_DEFINITIONS_&lt;CONFIG&gt;</code> directory property to apply configuration-specific compile definitions. </p>
-<p> Since CMake 2.8.10, the <code>COMPILE_DEFINITIONS</code> property has supported <code>generator expressions</code> for setting configuration-dependent content. The continued existence of the suffixed variables is redundant, and causes a maintenance burden. Population of the <code>COMPILE_DEFINITIONS_DEBUG</code> property may be replaced with a population of <code>COMPILE_DEFINITIONS</code> directly or via <code>target_compile_definitions()</code>: </p>
+add_executable(foo \${a_source})
+</pre>
+<p>This was undocumented behavior.</p>
+<p>The <b>OLD</b> behavior for this policy is to expand such variables when processing the target sources. The <b>NEW</b> behavior for this policy is to issue an error if such variables need to be expanded.</p>
+<p>This policy was introduced in CMake version 3.0. Prior to removal in CMake version 4.0, it could be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it was not set, CMake warned, and used <b>OLD</b> behavior.</p> <h3>CMP0048</h3>
+<p><b>Warning:</b></p> <p>The <b>OLD</b> behavior of this policy was removed in CMake version 4.0. This policy must be set to <b>NEW</b> by a call to <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt; or <b>cmake_policy()</b> &lt;#command:cmake_policy&gt;.</p><p>The <b>project()</b> &lt;#command:project&gt; command manages <b>VERSION</b> variables.</p>
+<p>CMake version 3.0 introduced the <b>VERSION</b> option of the <b>project()</b> &lt;#command:project&gt; command to specify a project version as well as the name. In order to keep <b>PROJECT_VERSION</b> &lt;#variable:PROJECT_VERSION&gt; and related variables consistent with variable <b>PROJECT_NAME</b> &lt;#variable:PROJECT_NAME&gt; it is necessary to set the <b>VERSION</b> variables to the empty string when no <b>VERSION</b> is given to <b>project()</b> &lt;#command:project&gt;. However, this can change behavior for existing projects that set <b>VERSION</b> variables themselves since <b>project()</b> &lt;#command:project&gt; may now clear them. This policy controls the behavior for compatibility with such projects.</p>
+<p>The <b>OLD</b> behavior for this policy is to leave <b>VERSION</b> variables untouched. The <b>NEW</b> behavior for this policy is to set <b>VERSION</b> as documented by the <b>project()</b> &lt;#command:project&gt; command.</p>
+<p>This policy was introduced in CMake version 3.0. Prior to removal in CMake version 4.0, it could be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it was not set, CMake warned, and used <b>OLD</b> behavior.</p> <h3>CMP0047</h3>
+<p><b>Warning:</b></p> <p>The <b>OLD</b> behavior of this policy was removed in CMake version 4.0. This policy must be set to <b>NEW</b> by a call to <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt; or <b>cmake_policy()</b> &lt;#command:cmake_policy&gt;.</p><p>Use <b>QCC</b> compiler id for the qcc drivers on QNX.</p>
+<p>CMake 3.0 and above recognize that the QNX qcc compiler driver is different from the GNU compiler. CMake now prefers to present this to projects by setting the <b>CMAKE_&lt;LANG&gt;_COMPILER_ID</b> &lt;#variable:CMAKE_&lt;LANG&gt;_COMPILER_ID&gt; variable to <b>QCC</b> instead of <b>GNU</b>. However, existing projects may assume the compiler id for QNX qcc is just <b>GNU</b> as it was in CMake versions prior to 3.0. Therefore this policy determines for QNX qcc which compiler id to report in the <b>CMAKE_&lt;LANG&gt;_COMPILER_ID</b> &lt;#variable:CMAKE_&lt;LANG&gt;_COMPILER_ID&gt; variable after language <b>&lt;LANG&gt;</b> is enabled by the <b>project()</b> &lt;#command:project&gt; or <b>enable_language()</b> &lt;#command:enable_language&gt; command. The policy must be set prior to the invocation of either command.</p>
+<p>The <b>OLD</b> behavior for this policy is to use the <b>GNU</b> compiler id for the qcc and QCC compiler drivers. The <b>NEW</b> behavior for this policy is to use the <b>QCC</b> compiler id for those drivers.</p>
+<p>This policy was introduced in CMake version 3.0. Prior to removal in CMake version 4.0, it could be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it was not set, CMake did <i>not</i> warn by default, and used <b>OLD</b> behavior.</p>
+<p>See documentation of the <b>CMAKE_POLICY_WARNING_CMP0047</b> &lt;#variable:CMAKE_POLICY_WARNING_CMP&lt;NNNN&gt;&gt; variable to control the warning in CMake versions before 4.0.</p> <h3>CMP0046</h3>
+<p><b>Warning:</b></p> <p>The <b>OLD</b> behavior of this policy was removed in CMake version 4.0. This policy must be set to <b>NEW</b> by a call to <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt; or <b>cmake_policy()</b> &lt;#command:cmake_policy&gt;.</p><p>Error on non-existent dependency in add_dependencies.</p>
+<p>CMake 2.8.12 and lower silently ignored non-existent dependencies listed in the <b>add_dependencies()</b> &lt;#command:add_dependencies&gt; command.</p>
+<p>The <b>OLD</b> behavior for this policy is to silently ignore non-existent dependencies. The <b>NEW</b> behavior for this policy is to report an error if non-existent dependencies are listed in the <b>add_dependencies()</b> &lt;#command:add_dependencies&gt; command.</p>
+<p>This policy was introduced in CMake version 3.0. Prior to removal in CMake version 4.0, it could be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it was not set, CMake warned, and used <b>OLD</b> behavior.</p> <h3>CMP0045</h3>
+<p><b>Warning:</b></p> <p>The <b>OLD</b> behavior of this policy was removed in CMake version 4.0. This policy must be set to <b>NEW</b> by a call to <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt; or <b>cmake_policy()</b> &lt;#command:cmake_policy&gt;.</p><p>Error on non-existent target in get_target_property.</p>
+<p>In CMake 2.8.12 and lower, the <b>get_target_property()</b> &lt;#command:get_target_property&gt; command accepted a non-existent target argument without issuing any error or warning. The result variable is set to a <b>-NOTFOUND</b> value.</p>
+<p>The <b>OLD</b> behavior for this policy is to issue no warning and set the result variable to a <b>-NOTFOUND</b> value. The <b>NEW</b> behavior for this policy is to issue a <b>FATAL_ERROR</b> if the command is called with a non-existent target.</p>
+<p>This policy was introduced in CMake version 3.0. Prior to removal in CMake version 4.0, it could be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it was not set, CMake warned, and used <b>OLD</b> behavior.</p> <h3>CMP0044</h3>
+<p><b>Warning:</b></p> <p>The <b>OLD</b> behavior of this policy was removed in CMake version 4.0. This policy must be set to <b>NEW</b> by a call to <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt; or <b>cmake_policy()</b> &lt;#command:cmake_policy&gt;.</p><p>Case sensitive <b>&lt;LANG&gt;_COMPILER_ID</b> generator expressions</p>
+<p>CMake 2.8.12 introduced the <b>&lt;LANG&gt;_COMPILER_ID</b> <b>generator expressions</b> &lt;#manual:<a href="/docs/linux/man/7-cmake-generator-expressions/">cmake-generator-expressions</a>(7)&gt; to allow comparison of the <b>CMAKE_&lt;LANG&gt;_COMPILER_ID</b> &lt;#variable:CMAKE_&lt;LANG&gt;_COMPILER_ID&gt; with a test value. The possible valid values are lowercase, but the comparison with the test value was performed case-insensitively.</p>
+<p>The <b>OLD</b> behavior for this policy is to perform a case-insensitive comparison with the value in the <b>&lt;LANG&gt;_COMPILER_ID</b> expression. The <b>NEW</b> behavior for this policy is to perform a case-sensitive comparison with the value in the <b>&lt;LANG&gt;_COMPILER_ID</b> expression.</p>
+<p>This policy was introduced in CMake version 3.0. Prior to removal in CMake version 4.0, it could be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it was not set, CMake warned, and used <b>OLD</b> behavior.</p> <h3>CMP0043</h3>
+<p><b>Warning:</b></p> <p>The <b>OLD</b> behavior of this policy was removed in CMake version 4.0. This policy must be set to <b>NEW</b> by a call to <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt; or <b>cmake_policy()</b> &lt;#command:cmake_policy&gt;.</p><p>Ignore COMPILE_DEFINITIONS_&lt;Config&gt; properties</p>
+<p>CMake 2.8.12 and lower allowed setting the <b>COMPILE_DEFINITIONS_&lt;CONFIG&gt;</b> &lt;#prop_tgt:COMPILE_DEFINITIONS_&lt;CONFIG&gt;&gt; target property and <b>COMPILE_DEFINITIONS_&lt;CONFIG&gt;</b> &lt;#prop_dir:COMPILE_DEFINITIONS_&lt;CONFIG&gt;&gt; directory property to apply configuration-specific compile definitions.</p>
+<p>Since CMake 2.8.10, the <b>COMPILE_DEFINITIONS</b> &lt;#prop_tgt:COMPILE_DEFINITIONS&gt; property has supported <b>generator expressions</b> &lt;#manual:<a href="/docs/linux/man/7-cmake-generator-expressions/">cmake-generator-expressions</a>(7)&gt; for setting configuration-dependent content. The continued existence of the suffixed variables is redundant, and causes a maintenance burden. Population of the <b>COMPILE_DEFINITIONS_DEBUG</b> &lt;#prop_tgt:COMPILE_DEFINITIONS_&lt;CONFIG&gt;&gt; property may be replaced with a population of <b>COMPILE_DEFINITIONS</b> &lt;#prop_tgt:COMPILE_DEFINITIONS&gt; directly or via <b>target_compile_definitions()</b> &lt;#command:target_compile_definitions&gt;:</p> 
 <pre># Old Interfaces:
 set_property(TARGET tgt APPEND PROPERTY
- COMPILE_DEFINITIONS_DEBUG DEBUG_MODE
+  COMPILE_DEFINITIONS_DEBUG DEBUG_MODE
 )
 set_property(DIRECTORY APPEND PROPERTY
- COMPILE_DEFINITIONS_DEBUG DIR_DEBUG_MODE
+  COMPILE_DEFINITIONS_DEBUG DIR_DEBUG_MODE
 )
 # New Interfaces:
 set_property(TARGET tgt APPEND PROPERTY
- COMPILE_DEFINITIONS $&lt;$&lt;CONFIG:Debug&gt;:DEBUG_MODE&gt;
+  COMPILE_DEFINITIONS $&lt;$&lt;CONFIG:Debug&gt;:DEBUG_MODE&gt;
 )
 target_compile_definitions(tgt PRIVATE $&lt;$&lt;CONFIG:Debug&gt;:DEBUG_MODE&gt;)
 set_property(DIRECTORY APPEND PROPERTY
- COMPILE_DEFINITIONS $&lt;$&lt;CONFIG:Debug&gt;:DIR_DEBUG_MODE&gt;
-)</pre>
-<p>The <code>OLD</code> behavior for this policy is to consume the content of the suffixed <code>COMPILE_DEFINITIONS_&lt;CONFIG&gt;</code> target property when generating the compilation command. The <code>NEW</code> behavior for this policy is to ignore the content of the <code>COMPILE_DEFINITIONS_&lt;CONFIG&gt;</code> target property . </p>
-<p> This policy was introduced in CMake version 3.0. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0042</h3>
-<p><code>MACOSX_RPATH</code> is enabled by default. </p>
-<p> CMake 2.8.12 and newer has support for using <code>@rpath</code> in a target&#8217;s install name. This was enabled by setting the target property <code>MACOSX_RPATH</code>. The <code>@rpath</code> in an install name is a more flexible and powerful mechanism than <code>@executable_path</code> or <code>@loader_path</code> for locating shared libraries. </p>
-<p> CMake 3.0 and later prefer this property to be ON by default. Projects wanting <code>@rpath</code> in a target&#8217;s install name may remove any setting of the <code>INSTALL_NAME_DIR</code> and <code>CMAKE_INSTALL_NAME_DIR</code> variables. </p>
-<p> This policy was introduced in CMake version 3.0. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0041</h3>
-<p>Error on relative include with generator expression. </p>
-<p> Diagnostics in CMake 2.8.12 and lower silently ignored an entry in the <code>INTERFACE_INCLUDE_DIRECTORIES</code> of a target if it contained a generator expression at any position. </p>
-<p> The path entries in that target property should not be relative. High-level API should ensure that by adding either a source directory or a install directory prefix, as appropriate. </p>
-<p> As an additional diagnostic, the <code>INTERFACE_INCLUDE_DIRECTORIES</code> generated on an <code>IMPORTED</code> target for the install location should not contain paths in the source directory or the build directory. </p>
-<p> The <code>OLD</code> behavior for this policy is to ignore relative path entries if they contain a generator expression. The <code>NEW</code> behavior for this policy is to report an error if a generator expression appears in another location and the path is relative. </p>
-<p> This policy was introduced in CMake version 3.0. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0040</h3>
-<p>The target in the <code>TARGET</code> signature of <code>add_custom_command()</code> must exist and must be defined in the current directory. </p>
-<p> CMake 2.8.12 and lower silently ignored a custom command created with the <code>TARGET</code> signature of <code>add_custom_command()</code> if the target is unknown or was defined outside the current directory. </p>
-<p> The <code>OLD</code> behavior for this policy is to ignore custom commands for unknown targets. The <code>NEW</code> behavior for this policy is to report an error if the target referenced in <code>add_custom_command()</code> is unknown or was defined outside the current directory. </p>
-<p> This policy was introduced in CMake version 3.0. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0039</h3>
-<p>Utility targets may not have link dependencies. </p>
-<p> CMake 2.8.12 and lower allowed using utility targets in the left hand side position of the <code>target_link_libraries()</code> command. This is an indicator of a bug in user code. </p>
-<p> The <code>OLD</code> behavior for this policy is to ignore attempts to set the link libraries of utility targets. The <code>NEW</code> behavior for this policy is to report an error if an attempt is made to set the link libraries of a utility target. </p>
-<p> This policy was introduced in CMake version 3.0. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0038</h3>
-<p>Targets may not link directly to themselves. </p>
-<p> CMake 2.8.12 and lower allowed a build target to link to itself directly with a <code>target_link_libraries()</code> call. This is an indicator of a bug in user code. </p>
-<p> The <code>OLD</code> behavior for this policy is to ignore targets which list themselves in their own link implementation. The <code>NEW</code> behavior for this policy is to report an error if a target attempts to link to itself. </p>
-<p> This policy was introduced in CMake version 3.0. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0037</h3>
-<p>Target names should not be reserved and should match a validity pattern. </p>
-<p> CMake 2.8.12 and lower allowed creating targets using <code>add_library()</code>, <code>add_executable()</code> and <code>add_custom_target()</code> with unrestricted choice for the target name. Newer cmake features such as <code><a href="/docs/linux/man/7-cmake-generator-expressions/">cmake-generator-expressions</a>(7)</code> and some diagnostics expect target names to match a restricted pattern. </p>
-<p> Target names may contain upper and lower case letters, numbers, the underscore character (<code>_</code>), dot(<code>.</code>), plus(<code>+</code>) and minus(<code>--</code>). As a special case, <code>ALIAS</code> and <code>IMPORTED</code> targets may contain two consecutive colons. </p>
-<p> Target names reserved by one or more CMake generators are not allowed. Among others these include <code>all</code>, <code>clean</code>, <code>help</code>, and <code>install</code>. </p>
-<p> Target names associated with optional features, such as <code>test</code> and <code>package</code>, may also be reserved. CMake 3.10 and below always reserve them. CMake 3.11 and above reserve them only when the corresponding feature is enabled (e.g. by including the <code>CTest</code> or <code>CPack</code> modules). </p>
-<p> The <code>OLD</code> behavior for this policy is to allow creating targets with reserved names or which do not match the validity pattern. The <code>NEW</code> behavior for this policy is to report an error if an add_* command is used with an invalid target name. </p>
-<p> This policy was introduced in CMake version 3.0. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0036</h3>
-<p>The <code>build_name()</code> command should not be called. </p>
-<p> This command was added in May 2001 to compute a name for the current operating system and compiler combination. The command has long been documented as discouraged and replaced by the <code>CMAKE_SYSTEM</code> and <code>CMAKE_&lt;LANG&gt;_COMPILER</code> variables. </p>
-<p> CMake &gt;= 3.0 prefer that this command never be called. The <code>OLD</code> behavior for this policy is to allow the command to be called. The <code>NEW</code> behavior for this policy is to issue a <code>FATAL_ERROR</code> when the command is called. </p>
-<p> This policy was introduced in CMake version 3.0. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0035</h3>
-<p>The <code>variable_requires()</code> command should not be called. </p>
-<p> This command was introduced in November 2001 to perform some conditional logic. It has long been replaced by the <code>if()</code> command. </p>
-<p> CMake &gt;= 3.0 prefer that this command never be called. The <code>OLD</code> behavior for this policy is to allow the command to be called. The <code>NEW</code> behavior for this policy is to issue a <code>FATAL_ERROR</code> when the command is called. </p>
-<p> This policy was introduced in CMake version 3.0. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0034</h3>
-<p>The <code>utility_source()</code> command should not be called. </p>
-<p> This command was introduced in March 2001 to help build executables used to generate other files. This approach has long been replaced by <code>add_executable()</code> combined with <code>add_custom_command()</code>. </p>
-<p> CMake &gt;= 3.0 prefer that this command never be called. The <code>OLD</code> behavior for this policy is to allow the command to be called. The <code>NEW</code> behavior for this policy is to issue a <code>FATAL_ERROR</code> when the command is called. </p>
-<p> This policy was introduced in CMake version 3.0. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0033</h3>
-<p>The <code>export_library_dependencies()</code> command should not be called. </p>
-<p> This command was added in January 2003 to export <code>&lt;tgt&gt;_LIB_DEPENDS</code> internal CMake cache entries to a file for installation with a project. This was used at the time to allow transitive link dependencies to work for applications outside of the original build tree of a project. The functionality has been superseded by the <code>export()</code> and <code>install(EXPORT)</code> commands. </p>
-<p> CMake &gt;= 3.0 prefer that this command never be called. The <code>OLD</code> behavior for this policy is to allow the command to be called. The <code>NEW</code> behavior for this policy is to issue a <code>FATAL_ERROR</code> when the command is called. </p>
-<p> This policy was introduced in CMake version 3.0. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0032</h3>
-<p>The <code>output_required_files()</code> command should not be called. </p>
-<p> This command was added in June 2001 to expose the then-current CMake implicit dependency scanner. CMake&#8217;s real implicit dependency scanner has evolved since then but is not exposed through this command. The scanning capabilities of this command are very limited and this functionality is better achieved through dedicated outside tools. </p>
-<p> CMake &gt;= 3.0 prefer that this command never be called. The <code>OLD</code> behavior for this policy is to allow the command to be called. The <code>NEW</code> behavior for this policy is to issue a <code>FATAL_ERROR</code> when the command is called. </p>
-<p> This policy was introduced in CMake version 3.0. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0031</h3>
-<p>The <code>load_command()</code> command should not be called. </p>
-<p> This command was added in August 2002 to allow projects to add arbitrary commands implemented in C or C++. However, it does not work when the toolchain in use does not match the ABI of the CMake process. It has been mostly superseded by the <code>macro()</code> and <code>function()</code> commands. </p>
-<p> CMake &gt;= 3.0 prefer that this command never be called. The <code>OLD</code> behavior for this policy is to allow the command to be called. The <code>NEW</code> behavior for this policy is to issue a <code>FATAL_ERROR</code> when the command is called. </p>
-<p> This policy was introduced in CMake version 3.0. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0030</h3>
-<p>The <code>use_mangled_mesa()</code> command should not be called. </p>
-<p> This command was created in September 2001 to support VTK before modern CMake language and custom command capabilities. VTK has not used it in years. </p>
-<p> CMake &gt;= 3.0 prefer that this command never be called. The <code>OLD</code> behavior for this policy is to allow the command to be called. The <code>NEW</code> behavior for this policy is to issue a <code>FATAL_ERROR</code> when the command is called. </p>
-<p> This policy was introduced in CMake version 3.0. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0029</h3>
-<p>The <code>subdir_depends()</code> command should not be called. </p>
-<p> The implementation of this command has been empty since December 2001 but was kept in CMake for compatibility for a long time. </p>
-<p> CMake &gt;= 3.0 prefer that this command never be called. The <code>OLD</code> behavior for this policy is to allow the command to be called. The <code>NEW</code> behavior for this policy is to issue a <code>FATAL_ERROR</code> when the command is called. </p>
-<p> This policy was introduced in CMake version 3.0. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0028</h3>
-<p>Double colon in target name means <code>ALIAS</code> or <code>IMPORTED</code> target. </p>
-<p> CMake 2.8.12 and lower allowed the use of targets and files with double colons in <code>target_link_libraries()</code>, with some buildsystem generators. </p>
-<p> The use of double-colons is a common pattern used to namespace <code>IMPORTED</code> targets and <code>ALIAS</code> targets. When computing the link dependencies of a target, the name of each dependency could either be a target, or a file on disk. Previously, if a target was not found with a matching name, the name was considered to refer to a file on disk. This can lead to confusing error messages if there is a typo in what should be a target name. </p>
-<p> The <code>OLD</code> behavior for this policy is to search for targets, then files on disk, even if the search term contains double-colons. The <code>NEW</code> behavior for this policy is to issue a <code>FATAL_ERROR</code> if a link dependency contains double-colons but is not an <code>IMPORTED</code> target or an <code>ALIAS</code> target. </p>
-<p> This policy was introduced in CMake version 3.0. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0027</h3>
-<p>Conditionally linked imported targets with missing include directories. </p>
-<p> CMake 2.8.11 introduced introduced the concept of <code>INTERFACE_INCLUDE_DIRECTORIES</code>, and a check at cmake time that the entries in the <code>INTERFACE_INCLUDE_DIRECTORIES</code> of an <code>IMPORTED</code> target actually exist. CMake 2.8.11 also introduced generator expression support in the <code>target_link_libraries()</code> command. However, if an imported target is linked as a result of a generator expression evaluation, the entries in the <code>INTERFACE_INCLUDE_DIRECTORIES</code> of that target were not checked for existence as they should be. </p>
-<p> The <code>OLD</code> behavior of this policy is to report a warning if an entry in the <code>INTERFACE_INCLUDE_DIRECTORIES</code> of a generator-expression conditionally linked <code>IMPORTED</code> target does not exist. </p>
-<p> The <code>NEW</code> behavior of this policy is to report an error if an entry in the <code>INTERFACE_INCLUDE_DIRECTORIES</code> of a generator-expression conditionally linked <code>IMPORTED</code> target does not exist. </p>
-<p> This policy was introduced in CMake version 3.0. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0026</h3>
-<p>Disallow use of the LOCATION property for build targets. </p>
-<p> CMake 2.8.12 and lower allowed reading the <code>LOCATION</code> target property (and configuration-specific variants) to determine the eventual location of build targets. This relies on the assumption that all necessary information is available at configure-time to determine the final location and filename of the target. However, this property is not fully determined until later at generate-time. At generate time, the <code>$&lt;TARGET_FILE&gt;</code> generator expression can be used to determine the eventual <code>LOCATION</code> of a target output. </p>
-<p> Code which reads the <code>LOCATION</code> target property can be ported to use the <code>$&lt;TARGET_FILE&gt;</code> generator expression together with the <code>file(GENERATE)</code> subcommand to generate a file containing the target location. </p>
-<p> The <code>OLD</code> behavior for this policy is to allow reading the <code>LOCATION</code> properties from build-targets. The <code>NEW</code> behavior for this policy is to not to allow reading the <code>LOCATION</code> properties from build-targets. </p>
-<p> This policy was introduced in CMake version 3.0. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0025</h3>
-<p>Compiler id for Apple Clang is now <code>AppleClang</code>. </p>
-<p> CMake 3.0 and above recognize that Apple Clang is a different compiler than upstream Clang and that they have different version numbers. CMake now prefers to present this to projects by setting the <code>CMAKE_&lt;LANG&gt;_COMPILER_ID</code> variable to <code>AppleClang</code> instead of <code>Clang</code>. However, existing projects may assume the compiler id for Apple Clang is just <code>Clang</code> as it was in CMake versions prior to 3.0. Therefore this policy determines for Apple Clang which compiler id to report in the <code>CMAKE_&lt;LANG&gt;_COMPILER_ID</code> variable after language <code>&lt;LANG&gt;</code> is enabled by the <code>project()</code> or <code>enable_language()</code> command. The policy must be set prior to the invocation of either command. </p>
-<p> The <code>OLD</code> behavior for this policy is to use compiler id <code>Clang</code>. The <code>NEW</code> behavior for this policy is to use compiler id <code>AppleClang</code>. </p>
-<p> This policy was introduced in CMake version 3.0. Use the <code>cmake_policy()</code> command to set this policy to <code>OLD</code> or <code>NEW</code> explicitly. Unlike most policies, CMake version 3.22.1 does <i>not</i> warn by default when this policy is not set and simply uses <code>OLD</code> behavior. See documentation of the <code>CMAKE_POLICY_WARNING_CMP0025</code> variable to control the warning. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0024</h3>
-<p>Disallow include export result. </p>
-<p> CMake 2.8.12 and lower allowed use of the <code>include()</code> command with the result of the <code>export()</code> command. This relies on the assumption that the <code>export()</code> command has an immediate effect at configure-time during a cmake run. Certain properties of targets are not fully determined until later at generate-time, such as the link language and complete list of link libraries. Future refactoring will change the effect of the <code>export()</code> command to be executed at generate-time. Use <code>ALIAS</code> targets instead in cases where the goal is to refer to targets by another name. </p>
-<p> The <code>OLD</code> behavior for this policy is to allow including the result of an <code>export()</code> command. The <code>NEW</code> behavior for this policy is not to allow including the result of an <code>export()</code> command. </p>
-<p> This policy was introduced in CMake version 3.0. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h2>Policies Introduced By Cmake 2.8</h2>
-<h3>Cmp0023</h3>
-<p>Plain and keyword <code>target_link_libraries()</code> signatures cannot be mixed. </p>
-<p> CMake 2.8.12 introduced the <code>target_link_libraries()</code> signature using the <code>PUBLIC</code>, <code>PRIVATE</code>, and <code>INTERFACE</code> keywords to generalize the <code>LINK_PUBLIC</code> and <code>LINK_PRIVATE</code> keywords introduced in CMake 2.8.7. Use of signatures with any of these keywords sets the link interface of a target explicitly, even if empty. This produces confusing behavior when used in combination with the historical behavior of the plain <code>target_link_libraries()</code> signature. For example, consider the code: </p>
+  COMPILE_DEFINITIONS $&lt;$&lt;CONFIG:Debug&gt;:DIR_DEBUG_MODE&gt;
+)
+</pre>
+<p>The <b>OLD</b> behavior for this policy is to consume the content of the suffixed <b>COMPILE_DEFINITIONS_&lt;CONFIG&gt;</b> &lt;#prop_tgt:COMPILE_DEFINITIONS_&lt;CONFIG&gt;&gt; target property when generating the compilation command. The <b>NEW</b> behavior for this policy is to ignore the content of the <b>COMPILE_DEFINITIONS_&lt;CONFIG&gt;</b> &lt;#prop_tgt:COMPILE_DEFINITIONS_&lt;CONFIG&gt;&gt; target property .</p>
+<p>This policy was introduced in CMake version 3.0. Prior to removal in CMake version 4.0, it could be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it was not set, CMake warned, and used <b>OLD</b> behavior.</p> <h3>CMP0042</h3>
+<p><b>Warning:</b></p> <p>The <b>OLD</b> behavior of this policy was removed in CMake version 4.0. This policy must be set to <b>NEW</b> by a call to <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt; or <b>cmake_policy()</b> &lt;#command:cmake_policy&gt;.</p><p><b>MACOSX_RPATH</b> &lt;#prop_tgt:MACOSX_RPATH&gt; is enabled by default.</p>
+<p>CMake 2.8.12 and newer has support for using <b>@rpath</b> in a target's install name. This was enabled by setting the target property <b>MACOSX_RPATH</b> &lt;#prop_tgt:MACOSX_RPATH&gt;. The <b>@rpath</b> in an install name is a more flexible and powerful mechanism than <b>@executable_path</b> or <b>@loader_path</b> for locating shared libraries.</p>
+<p>CMake 3.0 and later prefer this property to be ON by default. Projects wanting <b>@rpath</b> in a target's install name may remove any setting of the <b>INSTALL_NAME_DIR</b> &lt;#prop_tgt:INSTALL_NAME_DIR&gt; and <b>CMAKE_INSTALL_NAME_DIR</b> &lt;#variable:CMAKE_INSTALL_NAME_DIR&gt; variables.</p>
+<p>This policy was introduced in CMake version 3.0. Prior to removal in CMake version 4.0, it could be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it was not set, CMake warned, and used <b>OLD</b> behavior.</p> <h3>CMP0041</h3>
+<p><b>Warning:</b></p> <p>The <b>OLD</b> behavior of this policy was removed in CMake version 4.0. This policy must be set to <b>NEW</b> by a call to <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt; or <b>cmake_policy()</b> &lt;#command:cmake_policy&gt;.</p><p>Error on relative include with generator expression.</p>
+<p>Diagnostics in CMake 2.8.12 and lower silently ignored an entry in the <b>INTERFACE_INCLUDE_DIRECTORIES</b> &lt;#prop_tgt:INTERFACE_INCLUDE_DIRECTORIES&gt; of a target if it contained a generator expression at any position.</p>
+<p>The path entries in that target property should not be relative. High-level API should ensure that by adding either a source directory or a install directory prefix, as appropriate.</p>
+<p>As an additional diagnostic, the <b>INTERFACE_INCLUDE_DIRECTORIES</b> &lt;#prop_tgt:INTERFACE_INCLUDE_DIRECTORIES&gt; generated on an <b>IMPORTED</b> &lt;#prop_tgt:IMPORTED&gt; target for the install location should not contain paths in the source directory or the build directory.</p>
+<p>The <b>OLD</b> behavior for this policy is to ignore relative path entries if they contain a generator expression. The <b>NEW</b> behavior for this policy is to report an error if a generator expression appears in another location and the path is relative.</p>
+<p>This policy was introduced in CMake version 3.0. Prior to removal in CMake version 4.0, it could be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it was not set, CMake warned, and used <b>OLD</b> behavior.</p> <h3>CMP0040</h3>
+<p><b>Warning:</b></p> <p>The <b>OLD</b> behavior of this policy was removed in CMake version 4.0. This policy must be set to <b>NEW</b> by a call to <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt; or <b>cmake_policy()</b> &lt;#command:cmake_policy&gt;.</p><p>The target in the <b>TARGET</b> signature of <b>add_custom_command()</b> &lt;#command:add_custom_command&gt; must exist and must be defined in the current directory.</p>
+<p>CMake 2.8.12 and lower silently ignored a custom command created with the <b>TARGET</b> signature of <b>add_custom_command()</b> &lt;#command:add_custom_command&gt; if the target is unknown or was defined outside the current directory.</p>
+<p>The <b>OLD</b> behavior for this policy is to ignore custom commands for unknown targets. The <b>NEW</b> behavior for this policy is to report an error if the target referenced in <b>add_custom_command()</b> &lt;#command:add_custom_command&gt; is unknown or was defined outside the current directory.</p>
+<p>This policy was introduced in CMake version 3.0. Prior to removal in CMake version 4.0, it could be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it was not set, CMake warned, and used <b>OLD</b> behavior.</p> <h3>CMP0039</h3>
+<p><b>Warning:</b></p> <p>The <b>OLD</b> behavior of this policy was removed in CMake version 4.0. This policy must be set to <b>NEW</b> by a call to <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt; or <b>cmake_policy()</b> &lt;#command:cmake_policy&gt;.</p><p>Utility targets may not have link dependencies.</p>
+<p>CMake 2.8.12 and lower allowed using utility targets in the left hand side position of the <b>target_link_libraries()</b> &lt;#command:target_link_libraries&gt; command. This is an indicator of a bug in user code.</p>
+<p>The <b>OLD</b> behavior for this policy is to ignore attempts to set the link libraries of utility targets. The <b>NEW</b> behavior for this policy is to report an error if an attempt is made to set the link libraries of a utility target.</p>
+<p>This policy was introduced in CMake version 3.0. Prior to removal in CMake version 4.0, it could be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it was not set, CMake warned, and used <b>OLD</b> behavior.</p> <h3>CMP0038</h3>
+<p><b>Warning:</b></p> <p>The <b>OLD</b> behavior of this policy was removed in CMake version 4.0. This policy must be set to <b>NEW</b> by a call to <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt; or <b>cmake_policy()</b> &lt;#command:cmake_policy&gt;.</p><p>Targets may not link directly to themselves.</p>
+<p>CMake 2.8.12 and lower allowed a build target to link to itself directly with a <b>target_link_libraries()</b> &lt;#command:target_link_libraries&gt; call. This is an indicator of a bug in user code.</p>
+<p>The <b>OLD</b> behavior for this policy is to ignore targets which list themselves in their own link implementation. The <b>NEW</b> behavior for this policy is to report an error if a target attempts to link to itself.</p>
+<p>This policy was introduced in CMake version 3.0. Prior to removal in CMake version 4.0, it could be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it was not set, CMake warned, and used <b>OLD</b> behavior.</p> <h3>CMP0037</h3>
+<p><b>Warning:</b></p> <p>The <b>OLD</b> behavior of this policy was removed in CMake version 4.0. This policy must be set to <b>NEW</b> by a call to <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt; or <b>cmake_policy()</b> &lt;#command:cmake_policy&gt;.</p><p>Target names should not be reserved and should match a validity pattern.</p>
+<p>CMake 2.8.12 and lower allowed creating targets using <b>add_library()</b> &lt;#command:add_library&gt;, <b>add_executable()</b> &lt;#command:add_executable&gt; and <b>add_custom_target()</b> &lt;#command:add_custom_target&gt; with unrestricted choice for the target name. Newer cmake features such as <b><a href="/docs/linux/man/7-cmake-generator-expressions/">cmake-generator-expressions</a>(7)</b> &lt;#manual:<a href="/docs/linux/man/7-cmake-generator-expressions/">cmake-generator-expressions</a>(7)&gt; and some diagnostics expect target names to match a restricted pattern.</p>
+<p>Target names may contain upper and lower case letters, numbers, the underscore character (<b>_</b>), dot(<b>.</b>), plus(<b>+</b>) and minus(<b>-</b>). As a special case, <b>ALIAS</b> and <b>IMPORTED</b> targets may contain two consecutive colons.</p>
+<p>Target names reserved by one or more CMake generators are not allowed. Among others these include <b>all</b>, <b>clean</b>, <b>help</b>, and <b>install</b>.</p>
+<p>Target names associated with optional features, such as <b>test</b> and <b>package</b>, may also be reserved. CMake 3.10 and below always reserve them. CMake 3.11 and above reserve them only when the corresponding feature is enabled (e.g. by including the <b>CTest</b> &lt;#module:CTest&gt; or <b>CPack</b> &lt;#module:CPack&gt; modules).</p>
+<p>The <b>OLD</b> behavior for this policy is to allow creating targets with reserved names or which do not match the validity pattern. The <b>NEW</b> behavior for this policy is to report an error if an add_* command is used with an invalid target name.</p>
+<p>This policy was introduced in CMake version 3.0. Prior to removal in CMake version 4.0, it could be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it was not set, CMake warned, and used <b>OLD</b> behavior.</p> <h3>CMP0036</h3>
+<p><b>Warning:</b></p> <p>The <b>OLD</b> behavior of this policy was removed in CMake version 4.0. This policy must be set to <b>NEW</b> by a call to <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt; or <b>cmake_policy()</b> &lt;#command:cmake_policy&gt;.</p><p>The <b>build_name()</b> &lt;#command:build_name&gt; command should not be called.</p>
+<p>This command was added in May 2001 to compute a name for the current operating system and compiler combination. The command has long been documented as discouraged and replaced by the <b>CMAKE_SYSTEM</b> &lt;#variable:CMAKE_SYSTEM&gt; and <b>CMAKE_&lt;LANG&gt;_COMPILER</b> &lt;#variable:CMAKE_&lt;LANG&gt;_COMPILER&gt; variables.</p>
+<p>CMake &gt;= 3.0 prefer that this command never be called. The <b>OLD</b> behavior for this policy is to allow the command to be called. The <b>NEW</b> behavior for this policy is to issue a <b>FATAL_ERROR</b> when the command is called.</p>
+<p>This policy was introduced in CMake version 3.0. Prior to removal in CMake version 4.0, it could be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it was not set, CMake warned, and used <b>OLD</b> behavior.</p> <h3>CMP0035</h3>
+<p><b>Warning:</b></p> <p>The <b>OLD</b> behavior of this policy was removed in CMake version 4.0. This policy must be set to <b>NEW</b> by a call to <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt; or <b>cmake_policy()</b> &lt;#command:cmake_policy&gt;.</p><p>The <b>variable_requires()</b> &lt;#command:variable_requires&gt; command should not be called.</p>
+<p>This command was introduced in November 2001 to perform some conditional logic. It has long been replaced by the <b>if()</b> &lt;#command:if&gt; command.</p>
+<p>CMake &gt;= 3.0 prefer that this command never be called. The <b>OLD</b> behavior for this policy is to allow the command to be called. The <b>NEW</b> behavior for this policy is to issue a <b>FATAL_ERROR</b> when the command is called.</p>
+<p>This policy was introduced in CMake version 3.0. Prior to removal in CMake version 4.0, it could be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it was not set, CMake warned, and used <b>OLD</b> behavior.</p> <h3>CMP0034</h3>
+<p><b>Warning:</b></p> <p>The <b>OLD</b> behavior of this policy was removed in CMake version 4.0. This policy must be set to <b>NEW</b> by a call to <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt; or <b>cmake_policy()</b> &lt;#command:cmake_policy&gt;.</p><p>The <b>utility_source()</b> &lt;#command:utility_source&gt; command should not be called.</p>
+<p>This command was introduced in March 2001 to help build executables used to generate other files. This approach has long been replaced by <b>add_executable()</b> &lt;#command:add_executable&gt; combined with <b>add_custom_command()</b> &lt;#command:add_custom_command&gt;.</p>
+<p>CMake &gt;= 3.0 prefer that this command never be called. The <b>OLD</b> behavior for this policy is to allow the command to be called. The <b>NEW</b> behavior for this policy is to issue a <b>FATAL_ERROR</b> when the command is called.</p>
+<p>This policy was introduced in CMake version 3.0. Prior to removal in CMake version 4.0, it could be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it was not set, CMake warned, and used <b>OLD</b> behavior.</p> <h3>CMP0033</h3>
+<p><b>Warning:</b></p> <p>The <b>OLD</b> behavior of this policy was removed in CMake version 4.0. This policy must be set to <b>NEW</b> by a call to <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt; or <b>cmake_policy()</b> &lt;#command:cmake_policy&gt;.</p><p>The <b>export_library_dependencies()</b> &lt;#command:export_library_dependencies&gt; command should not be called.</p>
+<p>This command was added in January 2003 to export <b>&lt;tgt&gt;_LIB_DEPENDS</b> internal CMake cache entries to a file for installation with a project. This was used at the time to allow transitive link dependencies to work for applications outside of the original build tree of a project. The functionality has been superseded by the <b>export()</b> &lt;#command:export&gt; and <b>install(EXPORT)</b> &lt;#export&gt; commands.</p>
+<p>CMake &gt;= 3.0 prefer that this command never be called. The <b>OLD</b> behavior for this policy is to allow the command to be called. The <b>NEW</b> behavior for this policy is to issue a <b>FATAL_ERROR</b> when the command is called.</p>
+<p>This policy was introduced in CMake version 3.0. Prior to removal in CMake version 4.0, it could be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it was not set, CMake warned, and used <b>OLD</b> behavior.</p> <h3>CMP0032</h3>
+<p><b>Warning:</b></p> <p>The <b>OLD</b> behavior of this policy was removed in CMake version 4.0. This policy must be set to <b>NEW</b> by a call to <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt; or <b>cmake_policy()</b> &lt;#command:cmake_policy&gt;.</p><p>The <b>output_required_files()</b> &lt;#command:output_required_files&gt; command should not be called.</p>
+<p>This command was added in June 2001 to expose the then-current CMake implicit dependency scanner. CMake's real implicit dependency scanner has evolved since then but is not exposed through this command. The scanning capabilities of this command are very limited and this functionality is better achieved through dedicated outside tools.</p>
+<p>CMake &gt;= 3.0 prefer that this command never be called. The <b>OLD</b> behavior for this policy is to allow the command to be called. The <b>NEW</b> behavior for this policy is to issue a <b>FATAL_ERROR</b> when the command is called.</p>
+<p>This policy was introduced in CMake version 3.0. Prior to removal in CMake version 4.0, it could be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it was not set, CMake warned, and used <b>OLD</b> behavior.</p> <h3>CMP0031</h3>
+<p><b>Warning:</b></p> <p>The <b>OLD</b> behavior of this policy was removed in CMake version 4.0. This policy must be set to <b>NEW</b> by a call to <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt; or <b>cmake_policy()</b> &lt;#command:cmake_policy&gt;.</p><p>The <b>load_command()</b> &lt;#command:load_command&gt; command should not be called.</p>
+<p>This command was added in August 2002 to allow projects to add arbitrary commands implemented in C or C++. However, it does not work when the toolchain in use does not match the ABI of the CMake process. It has been mostly superseded by the <b>macro()</b> &lt;#command:macro&gt; and <b>function()</b> &lt;#command:function&gt; commands.</p>
+<p>CMake &gt;= 3.0 prefer that this command never be called. The <b>OLD</b> behavior for this policy is to allow the command to be called. The <b>NEW</b> behavior for this policy is to issue a <b>FATAL_ERROR</b> when the command is called.</p>
+<p>This policy was introduced in CMake version 3.0. Prior to removal in CMake version 4.0, it could be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it was not set, CMake warned, and used <b>OLD</b> behavior.</p> <h3>CMP0030</h3>
+<p><b>Warning:</b></p> <p>The <b>OLD</b> behavior of this policy was removed in CMake version 4.0. This policy must be set to <b>NEW</b> by a call to <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt; or <b>cmake_policy()</b> &lt;#command:cmake_policy&gt;.</p><p>The <b>use_mangled_mesa()</b> &lt;#command:use_mangled_mesa&gt; command should not be called.</p>
+<p>This command was created in September 2001 to support VTK before modern CMake language and custom command capabilities. VTK has not used it in years.</p>
+<p>CMake &gt;= 3.0 prefer that this command never be called. The <b>OLD</b> behavior for this policy is to allow the command to be called. The <b>NEW</b> behavior for this policy is to issue a <b>FATAL_ERROR</b> when the command is called.</p>
+<p>This policy was introduced in CMake version 3.0. Prior to removal in CMake version 4.0, it could be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it was not set, CMake warned, and used <b>OLD</b> behavior.</p> <h3>CMP0029</h3>
+<p><b>Warning:</b></p> <p>The <b>OLD</b> behavior of this policy was removed in CMake version 4.0. This policy must be set to <b>NEW</b> by a call to <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt; or <b>cmake_policy()</b> &lt;#command:cmake_policy&gt;.</p><p>The <b>subdir_depends()</b> &lt;#command:subdir_depends&gt; command should not be called.</p>
+<p>The implementation of this command has been empty since December 2001 but was kept in CMake for compatibility for a long time.</p>
+<p>CMake &gt;= 3.0 prefer that this command never be called. The <b>OLD</b> behavior for this policy is to allow the command to be called. The <b>NEW</b> behavior for this policy is to issue a <b>FATAL_ERROR</b> when the command is called.</p>
+<p>This policy was introduced in CMake version 3.0. Prior to removal in CMake version 4.0, it could be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it was not set, CMake warned, and used <b>OLD</b> behavior.</p> <h3>CMP0028</h3>
+<p><b>Warning:</b></p> <p>The <b>OLD</b> behavior of this policy was removed in CMake version 4.0. This policy must be set to <b>NEW</b> by a call to <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt; or <b>cmake_policy()</b> &lt;#command:cmake_policy&gt;.</p><p>Double colon in target name means <b>ALIAS</b> or <b>IMPORTED</b> target.</p>
+<p>CMake 2.8.12 and lower allowed the use of targets and files with double colons in <b>target_link_libraries()</b> &lt;#command:target_link_libraries&gt;, with some buildsystem generators.</p>
+<p>The use of double-colons is a common pattern used to namespace <b>IMPORTED</b> targets and <b>ALIAS</b> targets. When computing the link dependencies of a target, the name of each dependency could either be a target, or a file on disk. Previously, if a target was not found with a matching name, the name was considered to refer to a file on disk. This can lead to confusing error messages if there is a typo in what should be a target name.</p>
+<p>See also the <b>LINK_LIBRARIES_ONLY_TARGETS</b> &lt;#prop_tgt:LINK_LIBRARIES_ONLY_TARGETS&gt; target property.</p>
+<p>The <b>OLD</b> behavior for this policy is to search for targets, then files on disk, even if the search term contains double-colons. The <b>NEW</b> behavior for this policy is to issue a <b>FATAL_ERROR</b> if a link dependency contains double-colons but is not an <b>IMPORTED</b> target or an <b>ALIAS</b> target.</p>
+<p>This policy was introduced in CMake version 3.0. Prior to removal in CMake version 4.0, it could be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it was not set, CMake warned, and used <b>OLD</b> behavior.</p> <h3>CMP0027</h3>
+<p><b>Warning:</b></p> <p>The <b>OLD</b> behavior of this policy was removed in CMake version 4.0. This policy must be set to <b>NEW</b> by a call to <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt; or <b>cmake_policy()</b> &lt;#command:cmake_policy&gt;.</p><p>Conditionally linked imported targets with missing include directories.</p>
+<p>CMake 2.8.11 introduced introduced the concept of <b>INTERFACE_INCLUDE_DIRECTORIES</b> &lt;#prop_tgt:INTERFACE_INCLUDE_DIRECTORIES&gt;, and a check at cmake time that the entries in the <b>INTERFACE_INCLUDE_DIRECTORIES</b> &lt;#prop_tgt:INTERFACE_INCLUDE_DIRECTORIES&gt; of an <b>IMPORTED</b> target actually exist. CMake 2.8.11 also introduced generator expression support in the <b>target_link_libraries()</b> &lt;#command:target_link_libraries&gt; command. However, if an imported target is linked as a result of a generator expression evaluation, the entries in the <b>INTERFACE_INCLUDE_DIRECTORIES</b> &lt;#prop_tgt:INTERFACE_INCLUDE_DIRECTORIES&gt; of that target were not checked for existence as they should be.</p>
+<p>The <b>OLD</b> behavior of this policy is to report a warning if an entry in the <b>INTERFACE_INCLUDE_DIRECTORIES</b> &lt;#prop_tgt:INTERFACE_INCLUDE_DIRECTORIES&gt; of a generator-expression conditionally linked <b>IMPORTED</b> target does not exist.</p>
+<p>The <b>NEW</b> behavior of this policy is to report an error if an entry in the <b>INTERFACE_INCLUDE_DIRECTORIES</b> &lt;#prop_tgt:INTERFACE_INCLUDE_DIRECTORIES&gt; of a generator-expression conditionally linked <b>IMPORTED</b> target does not exist.</p>
+<p>This policy was introduced in CMake version 3.0. Prior to removal in CMake version 4.0, it could be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it was not set, CMake warned, and used <b>OLD</b> behavior.</p> <h3>CMP0026</h3>
+<p><b>Warning:</b></p> <p>The <b>OLD</b> behavior of this policy was removed in CMake version 4.0. This policy must be set to <b>NEW</b> by a call to <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt; or <b>cmake_policy()</b> &lt;#command:cmake_policy&gt;.</p><p>Disallow use of the LOCATION property for build targets.</p>
+<p>CMake 2.8.12 and lower allowed reading the <b>LOCATION</b> &lt;#prop_tgt:LOCATION&gt; target property (and configuration-specific variants) to determine the eventual location of build targets. This relies on the assumption that all necessary information is available at configure-time to determine the final location and filename of the target. However, this property is not fully determined until later at generate-time. At generate time, the <b>$&lt;TARGET_FILE&gt;</b> &lt;#genex:TARGET_FILE&gt; generator expression can be used to determine the eventual <b>LOCATION</b> &lt;#prop_tgt:LOCATION&gt; of a target output.</p>
+<p>Code which reads the <b>LOCATION</b> &lt;#prop_tgt:LOCATION&gt; target property can be ported to use the <b>$&lt;TARGET_FILE&gt;</b> &lt;#genex:TARGET_FILE&gt; generator expression together with the <b>file(GENERATE)</b> &lt;#generate&gt; subcommand to generate a file containing the target location.</p>
+<p>The <b>OLD</b> behavior for this policy is to allow reading the <b>LOCATION</b> &lt;#prop_tgt:LOCATION&gt; properties from build-targets. The <b>NEW</b> behavior for this policy is to not to allow reading the <b>LOCATION</b> &lt;#prop_tgt:LOCATION&gt; properties from build-targets.</p>
+<p>This policy was introduced in CMake version 3.0. Prior to removal in CMake version 4.0, it could be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it was not set, CMake warned, and used <b>OLD</b> behavior.</p> <h3>CMP0025</h3>
+<p><b>Warning:</b></p> <p>The <b>OLD</b> behavior of this policy was removed in CMake version 4.0. This policy must be set to <b>NEW</b> by a call to <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt; or <b>cmake_policy()</b> &lt;#command:cmake_policy&gt;.</p><p>Compiler id for Apple Clang is now <b>AppleClang</b>.</p>
+<p>CMake 3.0 and above recognize that Apple Clang is a different compiler than upstream Clang and that they have different version numbers. CMake now prefers to present this to projects by setting the <b>CMAKE_&lt;LANG&gt;_COMPILER_ID</b> &lt;#variable:CMAKE_&lt;LANG&gt;_COMPILER_ID&gt; variable to <b>AppleClang</b> instead of <b>Clang</b>. However, existing projects may assume the compiler id for Apple Clang is just <b>Clang</b> as it was in CMake versions prior to 3.0. Therefore this policy determines for Apple Clang which compiler id to report in the <b>CMAKE_&lt;LANG&gt;_COMPILER_ID</b> &lt;#variable:CMAKE_&lt;LANG&gt;_COMPILER_ID&gt; variable after language <b>&lt;LANG&gt;</b> is enabled by the <b>project()</b> &lt;#command:project&gt; or <b>enable_language()</b> &lt;#command:enable_language&gt; command. The policy must be set prior to the invocation of either command.</p>
+<p>The <b>OLD</b> behavior for this policy is to use compiler id <b>Clang</b>. The <b>NEW</b> behavior for this policy is to use compiler id <b>AppleClang</b>.</p>
+<p>This policy was introduced in CMake version 3.0. Prior to removal in CMake version 4.0, it could be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it was not set, CMake did <i>not</i> warn by default, and used <b>OLD</b> behavior.</p>
+<p>See documentation of the <b>CMAKE_POLICY_WARNING_CMP0025</b> &lt;#variable:CMAKE_POLICY_WARNING_CMP&lt;NNNN&gt;&gt; variable to control the warning in CMake versions before 4.0.</p> <h3>CMP0024</h3>
+<p><b>Warning:</b></p> <p>The <b>OLD</b> behavior of this policy was removed in CMake version 4.0. This policy must be set to <b>NEW</b> by a call to <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt; or <b>cmake_policy()</b> &lt;#command:cmake_policy&gt;.</p><p>Disallow include export result.</p>
+<p>CMake 2.8.12 and lower allowed use of the <b>include()</b> &lt;#command:include&gt; command with the result of the <b>export()</b> &lt;#command:export&gt; command. This relies on the assumption that the <b>export()</b> &lt;#command:export&gt; command has an immediate effect at configure-time during a cmake run. Certain properties of targets are not fully determined until later at generate-time, such as the link language and complete list of link libraries. Future refactoring will change the effect of the <b>export()</b> &lt;#command:export&gt; command to be executed at generate-time. Use <b>ALIAS</b> targets instead in cases where the goal is to refer to targets by another name.</p>
+<p>The <b>OLD</b> behavior for this policy is to allow including the result of an <b>export()</b> &lt;#command:export&gt; command. The <b>NEW</b> behavior for this policy is not to allow including the result of an <b>export()</b> &lt;#command:export&gt; command.</p>
+<p>This policy was introduced in CMake version 3.0. Prior to removal in CMake version 4.0, it could be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it was not set, CMake warned, and used <b>OLD</b> behavior.</p> <h3>Policies Introduced by CMake 2.8, Removed by CMake 4.0</h3> <h3>CMP0023</h3>
+<p><b>Warning:</b></p> <p>The <b>OLD</b> behavior of this policy was removed in CMake version 4.0. This policy must be set to <b>NEW</b> by a call to <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt; or <b>cmake_policy()</b> &lt;#command:cmake_policy&gt;.</p><p>Plain and keyword <b>target_link_libraries()</b> &lt;#command:target_link_libraries&gt; signatures cannot be mixed.</p>
+<p>CMake 2.8.12 introduced the <b>target_link_libraries()</b> &lt;#command:target_link_libraries&gt; signature using the <b>PUBLIC</b>, <b>PRIVATE</b>, and <b>INTERFACE</b> keywords to generalize the <b>LINK_PUBLIC</b> and <b>LINK_PRIVATE</b> keywords introduced in CMake 2.8.7. Use of signatures with any of these keywords sets the link interface of a target explicitly, even if empty. This produces confusing behavior when used in combination with the historical behavior of the plain <b>target_link_libraries()</b> &lt;#command:target_link_libraries&gt; signature. For example, consider the code:</p> 
 <pre>target_link_libraries(mylib A)
-target_link_libraries(mylib PRIVATE B)</pre>
-<p>After the first line the link interface has not been set explicitly so CMake would use the link implementation, A, as the link interface. However, the second line sets the link interface to empty. In order to avoid this subtle behavior CMake now prefers to disallow mixing the plain and keyword signatures of <code>target_link_libraries()</code> for a single target. </p>
-<p> The <code>OLD</code> behavior for this policy is to allow keyword and plain <code>target_link_libraries()</code> signatures to be mixed. The <code>NEW</code> behavior for this policy is to not to allow mixing of the keyword and plain signatures. </p>
-<p> This policy was introduced in CMake version 2.8.12. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0022</h3>
-<p><code>INTERFACE_LINK_LIBRARIES</code> defines the link interface. </p>
-<p> CMake 2.8.11 constructed the &#8216;link interface&#8217; of a target from properties matching <code>(IMPORTED_)?LINK_INTERFACE_LIBRARIES(_&lt;CONFIG&gt;)?</code>. The modern way to specify config-sensitive content is to use generator expressions and the <code>IMPORTED_</code> prefix makes uniform processing of the link interface with generator expressions impossible. The <code>INTERFACE_LINK_LIBRARIES</code> target property was introduced as a replacement in CMake 2.8.12. This new property is named consistently with the <code>INTERFACE_COMPILE_DEFINITIONS</code>, <code>INTERFACE_INCLUDE_DIRECTORIES</code> and <code>INTERFACE_COMPILE_OPTIONS</code> properties. For in-build targets, CMake will use the INTERFACE_LINK_LIBRARIES property as the source of the link interface only if policy <code>CMP0022</code> is <code>NEW</code>. When exporting a target which has this policy set to <code>NEW</code>, only the <code>INTERFACE_LINK_LIBRARIES</code> property will be processed and generated for the <code>IMPORTED</code> target by default. A new option to the <code>install(EXPORT)</code> and export commands allows export of the old-style properties for compatibility with downstream users of CMake versions older than 2.8.12. The <code>target_link_libraries()</code> command will no longer populate the properties matching <code>LINK_INTERFACE_LIBRARIES(_&lt;CONFIG&gt;)?</code> if this policy is <code>NEW</code>. </p>
-<p> Warning-free future-compatible code which works with CMake 2.8.7 onwards can be written by using the <code>LINK_PRIVATE</code> and <code>LINK_PUBLIC</code> keywords of <code>target_link_libraries()</code>. </p>
-<p> The <code>OLD</code> behavior for this policy is to ignore the <code>INTERFACE_LINK_LIBRARIES</code> property for in-build targets. The <code>NEW</code> behavior for this policy is to use the <code>INTERFACE_LINK_LIBRARIES</code> property for in-build targets, and ignore the old properties matching <code>(IMPORTED_)?LINK_INTERFACE_LIBRARIES(_&lt;CONFIG&gt;)?</code>. </p>
-<p> This policy was introduced in CMake version 2.8.12. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0021</h3>
-<p>Fatal error on relative paths in <code>INCLUDE_DIRECTORIES</code> target property. </p>
-<p> CMake 2.8.10.2 and lower allowed the <code>INCLUDE_DIRECTORIES</code> target property to contain relative paths. The base path for such relative entries is not well defined. CMake 2.8.12 issues a <code>FATAL_ERROR</code> if the <code>INCLUDE_DIRECTORIES</code> property contains a relative path. </p>
-<p> The <code>OLD</code> behavior for this policy is not to warn about relative paths in the <code>INCLUDE_DIRECTORIES</code> target property. The <code>NEW</code> behavior for this policy is to issue a <code>FATAL_ERROR</code> if <code>INCLUDE_DIRECTORIES</code> contains a relative path. </p>
-<p> This policy was introduced in CMake version 2.8.12. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0020</h3>
-<p>Automatically link Qt executables to <code>qtmain</code> target on Windows. </p>
-<p> CMake 2.8.10 and lower required users of Qt to always specify a link dependency to the <code>qtmain.lib</code> static library manually on Windows. CMake 2.8.11 gained the ability to evaluate generator expressions while determining the link dependencies from <code>IMPORTED</code> targets. This allows CMake itself to automatically link executables which link to Qt to the <code>qtmain.lib</code> library when using <code>IMPORTED</code> Qt targets. For applications already linking to <code>qtmain.lib</code>, this should have little impact. For applications which supply their own alternative WinMain implementation and for applications which use the QAxServer library, this automatic linking will need to be disabled as per the documentation. </p>
-<p> The <code>OLD</code> behavior for this policy is not to link executables to <code>qtmain.lib</code> automatically when they link to the QtCore <code>IMPORTED</code> target. The <code>NEW</code> behavior for this policy is to link executables to <code>qtmain.lib</code> automatically when they link to QtCore <code>IMPORTED</code> target. </p>
-<p> This policy was introduced in CMake version 2.8.11. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0019</h3>
-<p>Do not re-expand variables in include and link information. </p>
-<p> CMake 2.8.10 and lower re-evaluated values given to the include_directories, link_directories, and link_libraries commands to expand any leftover variable references at the end of the configuration step. This was for strict compatibility with VERY early CMake versions because all variable references are now normally evaluated during CMake language processing. CMake 2.8.11 and higher prefer to skip the extra evaluation. </p>
-<p> The <code>OLD</code> behavior for this policy is to re-evaluate the values for strict compatibility. The <code>NEW</code> behavior for this policy is to leave the values untouched. </p>
-<p> This policy was introduced in CMake version 2.8.11. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0018</h3>
-<p>Ignore <code>CMAKE_SHARED_LIBRARY_&lt;Lang&gt;_FLAGS</code> variable. </p>
-<p> CMake 2.8.8 and lower compiled sources in <code>SHARED</code> and <code>MODULE</code> libraries using the value of the undocumented <code>CMAKE_SHARED_LIBRARY_&lt;Lang&gt;_FLAGS</code> platform variable. The variable contained platform-specific flags needed to compile objects for shared libraries. Typically it included a flag such as <code>-fPIC</code> for position independent code but also included other flags needed on certain platforms. CMake 2.8.9 and higher prefer instead to use the <code>POSITION_INDEPENDENT_CODE</code> target property to determine what targets should be position independent, and new undocumented platform variables to select flags while ignoring <code>CMAKE_SHARED_LIBRARY_&lt;Lang&gt;_FLAGS</code> completely. </p>
-<p> The default for either approach produces identical compilation flags, but if a project modifies <code>CMAKE_SHARED_LIBRARY_&lt;Lang&gt;_FLAGS</code> from its original value this policy determines which approach to use. </p>
-<p> The <code>OLD</code> behavior for this policy is to ignore the <code>POSITION_INDEPENDENT_CODE</code> property for all targets and use the modified value of <code>CMAKE_SHARED_LIBRARY_&lt;Lang&gt;_FLAGS</code> for <code>SHARED</code> and <code>MODULE</code> libraries. </p>
-<p> The <code>NEW</code> behavior for this policy is to ignore <code>CMAKE_SHARED_LIBRARY_&lt;Lang&gt;_FLAGS</code> whether it is modified or not and honor the <code>POSITION_INDEPENDENT_CODE</code> target property. </p>
-<p> This policy was introduced in CMake version 2.8.9. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0017</h3>
-<p>Prefer files from the CMake module directory when including from there. </p>
-<p> Starting with CMake 2.8.4, if a cmake-module shipped with CMake (i.e. located in the CMake module directory) calls <code>include()</code> or <code>find_package()</code>, the files located in the CMake module directory are preferred over the files in <code>CMAKE_MODULE_PATH</code>. This makes sure that the modules belonging to CMake always get those files included which they expect, and against which they were developed and tested. In all other cases, the files found in <code>CMAKE_MODULE_PATH</code> still take precedence over the ones in the CMake module directory. The <code>OLD</code> behavior is to always prefer files from CMAKE_MODULE_PATH over files from the CMake modules directory. </p>
-<p> This policy was introduced in CMake version 2.8.4. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0016</h3>
-<p><code>target_link_libraries()</code> reports error if its only argument is not a target. </p>
-<p> In CMake 2.8.2 and lower the <code>target_link_libraries()</code> command silently ignored if it was called with only one argument, and this argument wasn&#8217;t a valid target. In CMake 2.8.3 and above it reports an error in this case. </p>
-<p> This policy was introduced in CMake version 2.8.3. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0015</h3>
-<p><code>link_directories()</code> treats paths relative to the source dir. </p>
-<p> In CMake 2.8.0 and lower the <code>link_directories()</code> command passed relative paths unchanged to the linker. In CMake 2.8.1 and above the <code>link_directories()</code> command prefers to interpret relative paths with respect to <code>CMAKE_CURRENT_SOURCE_DIR</code>, which is consistent with <code>include_directories()</code> and other commands. The <code>OLD</code> behavior for this policy is to use relative paths verbatim in the linker command. The <code>NEW</code> behavior for this policy is to convert relative paths to absolute paths by appending the relative path to <code>CMAKE_CURRENT_SOURCE_DIR</code>. </p>
-<p> This policy was introduced in CMake version 2.8.1. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0014</h3>
-<p>Input directories must have <code>CMakeLists.txt</code>. </p>
-<p> CMake versions before 2.8 silently ignored missing <code>CMakeLists.txt</code> files in directories referenced by <code>add_subdirectory()</code> or <code>subdirs()</code>, treating them as if present but empty. In CMake 2.8.0 and above this <code>cmake_policy()</code> determines whether or not the case is an error. The <code>OLD</code> behavior for this policy is to silently ignore the problem. The <code>NEW</code> behavior for this policy is to report an error. </p>
-<p> This policy was introduced in CMake version 2.8.0. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0013</h3>
-<p>Duplicate binary directories are not allowed. </p>
-<p> CMake 2.6.3 and below silently permitted add_subdirectory() calls to create the same binary directory multiple times. During build system generation files would be written and then overwritten in the build tree and could lead to strange behavior. CMake 2.6.4 and above explicitly detect duplicate binary directories. CMake 2.6.4 always considers this case an error. In CMake 2.8.0 and above this policy determines whether or not the case is an error. The <code>OLD</code> behavior for this policy is to allow duplicate binary directories. The NEW behavior for this policy is to disallow duplicate binary directories with an error. </p>
-<p> This policy was introduced in CMake version 2.8.0. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0012</h3>
-<p><code>if()</code> recognizes numbers and boolean constants. </p>
-<p> In CMake versions 2.6.4 and lower the <code>if()</code> command implicitly dereferenced arguments corresponding to variables, even those named like numbers or boolean constants, except for <code>0</code> and <code>1</code>. Numbers and boolean constants such as <code>true</code>, <code>false</code>, <code>yes</code>, <code>no</code>, <code>on</code>, <code>off</code>, <code>y</code>, <code>n</code>, <code>notfound</code>, <code>ignore</code> (all case insensitive) were recognized in some cases but not all. For example, the code <code>if(TRUE)</code> might have evaluated as <code>false</code>. Numbers such as 2 were recognized only in boolean expressions like <code>if(NOT 2)</code> (leading to <code>false</code>) but not as a single-argument like <code>if(2)</code> (also leading to <code>false</code>). Later versions of CMake prefer to treat numbers and boolean constants literally, so they should not be used as variable names. </p>
-<p> The <code>OLD</code> behavior for this policy is to implicitly dereference variables named like numbers and boolean constants. The <code>NEW</code> behavior for this policy is to recognize numbers and boolean constants without dereferencing variables with such names. </p>
-<p> This policy was introduced in CMake version 2.8.0. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h2>Policies Introduced By Cmake 2.6</h2>
-<h3>Cmp0011</h3>
-<p>Included scripts do automatic <code>cmake_policy()</code> PUSH and POP. </p>
-<p> In CMake 2.6.2 and below, CMake Policy settings in scripts loaded by the <code>include()</code> and <code>find_package()</code> commands would affect the includer. Explicit invocations of <code>cmake_policy(PUSH)</code> and <code>cmake_policy(POP)</code> were required to isolate policy changes and protect the includer. While some scripts intend to affect the policies of their includer, most do not. In CMake 2.6.3 and above, <code>include()</code> and <code>find_package()</code> by default <code>PUSH</code> and <code>POP</code> an entry on the policy stack around an included script, but provide a <code>NO_POLICY_SCOPE</code> option to disable it. This policy determines whether or not to imply <code>NO_POLICY_SCOPE</code> for compatibility. The <code>OLD</code> behavior for this policy is to imply <code>NO_POLICY_SCOPE</code> for <code>include()</code> and <code>find_package()</code> commands. The <code>NEW</code> behavior for this policy is to allow the commands to do their default cmake_policy <code>PUSH</code> and <code>POP</code>. </p>
-<p> This policy was introduced in CMake version 2.6.3. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0010</h3>
-<p>Bad variable reference syntax is an error. </p>
-<p> In CMake 2.6.2 and below, incorrect variable reference syntax such as a missing close-brace (<code>${FOO</code>) was reported but did not stop processing of CMake code. This policy determines whether a bad variable reference is an error. The <code>OLD</code> behavior for this policy is to warn about the error, leave the string untouched, and continue. The <code>NEW</code> behavior for this policy is to report an error. </p>
-<p> If <code>CMP0053</code> is set to <code>NEW</code>, this policy has no effect and is treated as always being <code>NEW</code>. </p>
-<p> This policy was introduced in CMake version 2.6.3. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0009</h3>
-<p>FILE GLOB_RECURSE calls should not follow symlinks by default. </p>
-<p> In CMake 2.6.1 and below, <code>file(GLOB_RECURSE)</code> calls would follow through symlinks, sometimes coming up with unexpectedly large result sets because of symlinks to top level directories that contain hundreds of thousands of files. </p>
-<p> This policy determines whether or not to follow symlinks encountered during a <code>file(GLOB_RECURSE)</code> call. The <code>OLD</code> behavior for this policy is to follow the symlinks. The <code>NEW</code> behavior for this policy is not to follow the symlinks by default, but only if <code>FOLLOW_SYMLINKS</code> is given as an additional argument to the <code>FILE</code> command. </p>
-<p> This policy was introduced in CMake version 2.6.2. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0008</h3>
-<p>Libraries linked by full-path must have a valid library file name. </p>
-<p> In CMake 2.4 and below it is possible to write code like </p>
-<pre>target_link_libraries(myexe /full/path/to/somelib)</pre>
-<p>where <code>somelib</code> is supposed to be a valid library file name such as <code>libsomelib.a</code> or <code>somelib.lib</code>. For Makefile generators this produces an error at build time because the dependency on the full path cannot be found. For Visual Studio Generators IDE and <code>Xcode</code> generators this used to work by accident because CMake would always split off the library directory and ask the linker to search for the library by name (<code>-lsomelib</code> or <code>somelib.lib</code>). Despite the failure with Makefiles, some projects have code like this and build only with Visual Studio and/or Xcode. This version of CMake prefers to pass the full path directly to the native build tool, which will fail in this case because it does not name a valid library file. </p>
-<p> This policy determines what to do with full paths that do not appear to name a valid library file. The <code>OLD</code> behavior for this policy is to split the library name from the path and ask the linker to search for it. The <code>NEW</code> behavior for this policy is to trust the given path and pass it directly to the native build tool unchanged. </p>
-<p> This policy was introduced in CMake version 2.6.1. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0007</h3>
-<p>list command no longer ignores empty elements. </p>
-<p> This policy determines whether the list command will ignore empty elements in the list. CMake 2.4 and below list commands ignored all empty elements in the list. For example, <code>a;b;;c</code> would have length 3 and not 4. The <code>OLD</code> behavior for this policy is to ignore empty list elements. The <code>NEW</code> behavior for this policy is to correctly count empty elements in a list. </p>
-<p> This policy was introduced in CMake version 2.6.0. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0006</h3>
-<p>Installing <code>MACOSX_BUNDLE</code> targets requires a <code>BUNDLE DESTINATION</code>. </p>
-<p> This policy determines whether the <code>install(TARGETS)</code> command must be given a <code>BUNDLE DESTINATION</code> when asked to install a target with the <code>MACOSX_BUNDLE</code> property set. CMake 2.4 and below did not distinguish application bundles from normal executables when installing targets. CMake 2.6 provides a <code>BUNDLE</code> option to the <code>install(TARGETS)</code> command that specifies rules specific to application bundles on the Mac. Projects should use this option when installing a target with the <code>MACOSX_BUNDLE</code> property set. </p>
-<p> The <code>OLD</code> behavior for this policy is to fall back to the <code>RUNTIME DESTINATION</code> if a <code>BUNDLE DESTINATION</code> is not given. The <code>NEW</code> behavior for this policy is to produce an error if a bundle target is installed without a <code>BUNDLE DESTINATION</code>. </p>
-<p> This policy was introduced in CMake version 2.6.0. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0005</h3>
-<p>Preprocessor definition values are now escaped automatically. </p>
-<p> This policy determines whether or not CMake should generate escaped preprocessor definition values added via add_definitions. CMake versions 2.4 and below assumed that only trivial values would be given for macros in add_definitions calls. It did not attempt to escape non-trivial values such as string literals in generated build rules. CMake versions 2.6 and above support escaping of most values, but cannot assume the user has not added escapes already in an attempt to work around limitations in earlier versions. </p>
-<p> The <code>OLD</code> behavior for this policy is to place definition values given to add_definitions directly in the generated build rules without attempting to escape anything. The <code>NEW</code> behavior for this policy is to generate correct escapes for all native build tools automatically. See documentation of the <code>COMPILE_DEFINITIONS</code> target property for limitations of the escaping implementation. </p>
-<p> This policy was introduced in CMake version 2.6.0. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0004</h3>
-<p>Libraries linked may not have leading or trailing whitespace. </p>
-<p> CMake versions 2.4 and below silently removed leading and trailing whitespace from libraries linked with code like </p>
-<pre>target_link_libraries(myexe &quot; A &quot;)</pre>
-<p>This could lead to subtle errors in user projects. </p>
-<p> The <code>OLD</code> behavior for this policy is to silently remove leading and trailing whitespace. The <code>NEW</code> behavior for this policy is to diagnose the existence of such whitespace as an error. The setting for this policy used when checking the library names is that in effect when the target is created by an <code>add_executable()</code> or <code>add_library()</code> command. </p>
-<p> This policy was introduced in CMake version 2.6.0. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0003</h3>
-<p>Libraries linked via full path no longer produce linker search paths. </p>
-<p> This policy affects how libraries whose full paths are NOT known are found at link time, but was created due to a change in how CMake deals with libraries whose full paths are known. Consider the code </p>
-<pre>target_link_libraries(myexe /path/to/libA.so)</pre>
-<p>CMake 2.4 and below implemented linking to libraries whose full paths are known by splitting them on the link line into separate components consisting of the linker search path and the library name. The example code might have produced something like </p>
-<pre>... -L/path/to -lA ...</pre>
-<p>in order to link to library A. An analysis was performed to order multiple link directories such that the linker would find library A in the desired location, but there are cases in which this does not work. CMake versions 2.6 and above use the more reliable approach of passing the full path to libraries directly to the linker in most cases. The example code now produces something like </p>
-<pre>... /path/to/libA.so ....</pre>
-<p>Unfortunately this change can break code like </p>
-<pre>target_link_libraries(myexe /path/to/libA.so B)</pre>
-<p>where <code>B</code> is meant to find <code>/path/to/libB.so</code>. This code is wrong because the user is asking the linker to find library B but has not provided a linker search path (which may be added with the link_directories command). However, with the old linking implementation the code would work accidentally because the linker search path added for library A allowed library B to be found. </p>
-<p> In order to support projects depending on linker search paths added by linking to libraries with known full paths, the <code>OLD</code> behavior for this policy will add the linker search paths even though they are not needed for their own libraries. When this policy is set to <code>OLD</code>, CMake will produce a link line such as </p>
-<pre>... -L/path/to /path/to/libA.so -lB ...</pre>
-<p>which will allow library B to be found as it was previously. When this policy is set to NEW, CMake will produce a link line such as </p>
-<pre>... /path/to/libA.so -lB ...</pre>
-<p>which more accurately matches what the project specified. </p>
-<p> The setting for this policy used when generating the link line is that in effect when the target is created by an add_executable or add_library command. For the example described above, the code </p>
+target_link_libraries(mylib PRIVATE B)
+</pre>
+<p>After the first line the link interface has not been set explicitly so CMake would use the link implementation, A, as the link interface. However, the second line sets the link interface to empty. In order to avoid this subtle behavior CMake now prefers to disallow mixing the plain and keyword signatures of <b>target_link_libraries()</b> &lt;#command:target_link_libraries&gt; for a single target.</p>
+<p>The <b>OLD</b> behavior for this policy is to allow keyword and plain <b>target_link_libraries()</b> &lt;#command:target_link_libraries&gt; signatures to be mixed. The <b>NEW</b> behavior for this policy is to not to allow mixing of the keyword and plain signatures.</p>
+<p>This policy was introduced in CMake version 2.8.12. Prior to removal in CMake version 4.0, it could be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it was not set, CMake warned, and used <b>OLD</b> behavior.</p> <h3>CMP0022</h3>
+<p><b>Warning:</b></p> <p>The <b>OLD</b> behavior of this policy was removed in CMake version 4.0. This policy must be set to <b>NEW</b> by a call to <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt; or <b>cmake_policy()</b> &lt;#command:cmake_policy&gt;.</p><p><b>INTERFACE_LINK_LIBRARIES</b> &lt;#prop_tgt:INTERFACE_LINK_LIBRARIES&gt; defines the link interface.</p>
+<p>CMake 2.8.11 constructed the 'link interface' of a target from properties matching <b>(IMPORTED_)?LINK_INTERFACE_LIBRARIES(_&lt;CONFIG&gt;)?</b>. The modern way to specify config-sensitive content is to use generator expressions and the <b>IMPORTED_</b> prefix makes uniform processing of the link interface with generator expressions impossible. The <b>INTERFACE_LINK_LIBRARIES</b> &lt;#prop_tgt:INTERFACE_LINK_LIBRARIES&gt; target property was introduced as a replacement in CMake 2.8.12. This new property is named consistently with the <b>INTERFACE_COMPILE_DEFINITIONS</b>, <b>INTERFACE_INCLUDE_DIRECTORIES</b> and <b>INTERFACE_COMPILE_OPTIONS</b> properties. For in-build targets, CMake will use the INTERFACE_LINK_LIBRARIES property as the source of the link interface only if policy <b>CMP0022</b> is <b>NEW</b>. When exporting a target which has this policy set to <b>NEW</b>, only the <b>INTERFACE_LINK_LIBRARIES</b> &lt;#prop_tgt:INTERFACE_LINK_LIBRARIES&gt; property will be processed and generated for the <b>IMPORTED</b> target by default. A new option to the <b>install(EXPORT)</b> &lt;#export&gt; and export commands allows export of the old-style properties for compatibility with downstream users of CMake versions older than 2.8.12. The <b>target_link_libraries()</b> &lt;#command:target_link_libraries&gt; command will no longer populate the properties matching <b>LINK_INTERFACE_LIBRARIES(_&lt;CONFIG&gt;)?</b> if this policy is <b>NEW</b>.</p>
+<p>Warning-free future-compatible code which works with CMake 2.8.7 onwards can be written by using the <b>LINK_PRIVATE</b> and <b>LINK_PUBLIC</b> keywords of <b>target_link_libraries()</b> &lt;#command:target_link_libraries&gt;.</p>
+<p>The <b>OLD</b> behavior for this policy is to ignore the <b>INTERFACE_LINK_LIBRARIES</b> &lt;#prop_tgt:INTERFACE_LINK_LIBRARIES&gt; property for in-build targets. The <b>NEW</b> behavior for this policy is to use the <b>INTERFACE_LINK_LIBRARIES</b> property for in-build targets, and ignore the old properties matching <b>(IMPORTED_)?LINK_INTERFACE_LIBRARIES(_&lt;CONFIG&gt;)?</b>.</p>
+<p>This policy was introduced in CMake version 2.8.12. Prior to removal in CMake version 4.0, it could be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it was not set, CMake warned, and used <b>OLD</b> behavior.</p> <h3>CMP0021</h3>
+<p><b>Warning:</b></p> <p>The <b>OLD</b> behavior of this policy was removed in CMake version 4.0. This policy must be set to <b>NEW</b> by a call to <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt; or <b>cmake_policy()</b> &lt;#command:cmake_policy&gt;.</p><p>Fatal error on relative paths in <b>INCLUDE_DIRECTORIES</b> &lt;#prop_tgt:INCLUDE_DIRECTORIES&gt; target property.</p>
+<p>CMake 2.8.10.2 and lower allowed the <b>INCLUDE_DIRECTORIES</b> &lt;#prop_tgt:INCLUDE_DIRECTORIES&gt; target property to contain relative paths. The base path for such relative entries is not well defined. CMake 2.8.12 issues a <b>FATAL_ERROR</b> if the <b>INCLUDE_DIRECTORIES</b> &lt;#prop_tgt:INCLUDE_DIRECTORIES&gt; property contains a relative path.</p>
+<p>The <b>OLD</b> behavior for this policy is not to warn about relative paths in the <b>INCLUDE_DIRECTORIES</b> target property. The <b>NEW</b> behavior for this policy is to issue a <b>FATAL_ERROR</b> if <b>INCLUDE_DIRECTORIES</b> contains a relative path.</p>
+<p>This policy was introduced in CMake version 2.8.12. Prior to removal in CMake version 4.0, it could be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it was not set, CMake warned, and used <b>OLD</b> behavior.</p> <h3>CMP0020</h3>
+<p><b>Warning:</b></p> <p>The <b>OLD</b> behavior of this policy was removed in CMake version 4.0. This policy must be set to <b>NEW</b> by a call to <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt; or <b>cmake_policy()</b> &lt;#command:cmake_policy&gt;.</p><p>Automatically link Qt executables to <b>qtmain</b> target on Windows.</p>
+<p>CMake 2.8.10 and lower required users of Qt to always specify a link dependency to the <b>qtmain.lib</b> static library manually on Windows. CMake 2.8.11 gained the ability to evaluate generator expressions while determining the link dependencies from <b>IMPORTED</b> targets. This allows CMake itself to automatically link executables which link to Qt to the <b>qtmain.lib</b> library when using <b>IMPORTED</b> Qt targets. For applications already linking to <b>qtmain.lib</b>, this should have little impact. For applications which supply their own alternative WinMain implementation and for applications which use the QAxServer library, this automatic linking will need to be disabled as per the documentation.</p>
+<p>The <b>OLD</b> behavior for this policy is not to link executables to <b>qtmain.lib</b> automatically when they link to the QtCore <b>IMPORTED</b> target. The <b>NEW</b> behavior for this policy is to link executables to <b>qtmain.lib</b> automatically when they link to QtCore <b>IMPORTED</b> target.</p>
+<p>This policy was introduced in CMake version 2.8.11. Prior to removal in CMake version 4.0, it could be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it was not set, CMake warned, and used <b>OLD</b> behavior.</p> <h3>CMP0019</h3>
+<p><b>Warning:</b></p> <p>The <b>OLD</b> behavior of this policy was removed in CMake version 4.0. This policy must be set to <b>NEW</b> by a call to <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt; or <b>cmake_policy()</b> &lt;#command:cmake_policy&gt;.</p><p>Do not re-expand variables in include and link information.</p>
+<p>CMake 2.8.10 and lower re-evaluated values given to the include_directories, link_directories, and link_libraries commands to expand any leftover variable references at the end of the configuration step. This was for strict compatibility with VERY early CMake versions because all variable references are now normally evaluated during CMake language processing. CMake 2.8.11 and higher prefer to skip the extra evaluation.</p>
+<p>The <b>OLD</b> behavior for this policy is to re-evaluate the values for strict compatibility. The <b>NEW</b> behavior for this policy is to leave the values untouched.</p>
+<p>This policy was introduced in CMake version 2.8.11. Prior to removal in CMake version 4.0, it could be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it was not set, CMake warned, and used <b>OLD</b> behavior.</p> <h3>CMP0018</h3>
+<p><b>Warning:</b></p> <p>The <b>OLD</b> behavior of this policy was removed in CMake version 4.0. This policy must be set to <b>NEW</b> by a call to <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt; or <b>cmake_policy()</b> &lt;#command:cmake_policy&gt;.</p><p>Ignore <b>CMAKE_SHARED_LIBRARY_&lt;Lang&gt;_FLAGS</b> variable.</p>
+<p>CMake 2.8.8 and lower compiled sources in <b>SHARED</b> and <b>MODULE</b> libraries using the value of the undocumented <b>CMAKE_SHARED_LIBRARY_&lt;Lang&gt;_FLAGS</b> platform variable. The variable contained platform-specific flags needed to compile objects for shared libraries. Typically it included a flag such as <b>-fPIC</b> for position independent code but also included other flags needed on certain platforms. CMake 2.8.9 and higher prefer instead to use the <b>POSITION_INDEPENDENT_CODE</b> &lt;#prop_tgt:POSITION_INDEPENDENT_CODE&gt; target property to determine what targets should be position independent, and new undocumented platform variables to select flags while ignoring <b>CMAKE_SHARED_LIBRARY_&lt;Lang&gt;_FLAGS</b> completely.</p>
+<p>The default for either approach produces identical compilation flags, but if a project modifies <b>CMAKE_SHARED_LIBRARY_&lt;Lang&gt;_FLAGS</b> from its original value this policy determines which approach to use.</p>
+<p>The <b>OLD</b> behavior for this policy is to ignore the <b>POSITION_INDEPENDENT_CODE</b> &lt;#prop_tgt:POSITION_INDEPENDENT_CODE&gt; property for all targets and use the modified value of <b>CMAKE_SHARED_LIBRARY_&lt;Lang&gt;_FLAGS</b> for <b>SHARED</b> and <b>MODULE</b> libraries.</p>
+<p>The <b>NEW</b> behavior for this policy is to ignore <b>CMAKE_SHARED_LIBRARY_&lt;Lang&gt;_FLAGS</b> whether it is modified or not and honor the <b>POSITION_INDEPENDENT_CODE</b> &lt;#prop_tgt:POSITION_INDEPENDENT_CODE&gt; target property.</p>
+<p>This policy was introduced in CMake version 2.8.9. Prior to removal in CMake version 4.0, it could be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it was not set, CMake warned, and used <b>OLD</b> behavior.</p> <h3>CMP0017</h3>
+<p><b>Warning:</b></p> <p>The <b>OLD</b> behavior of this policy was removed in CMake version 4.0. This policy must be set to <b>NEW</b> by a call to <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt; or <b>cmake_policy()</b> &lt;#command:cmake_policy&gt;.</p><p>Prefer files from the CMake module directory when including from there.</p>
+<p>Starting with CMake 2.8.4, if a cmake-module shipped with CMake (i.e. located in the CMake module directory) calls <b>include()</b> &lt;#command:include&gt; or <b>find_package()</b> &lt;#command:find_package&gt;, the files located in the CMake module directory are preferred over the files in <b>CMAKE_MODULE_PATH</b> &lt;#variable:CMAKE_MODULE_PATH&gt;. This makes sure that the modules belonging to CMake always get those files included which they expect, and against which they were developed and tested. In all other cases, the files found in <b>CMAKE_MODULE_PATH</b> &lt;#variable:CMAKE_MODULE_PATH&gt; still take precedence over the ones in the CMake module directory. The <b>OLD</b> behavior is to always prefer files from CMAKE_MODULE_PATH over files from the CMake modules directory.</p>
+<p>This policy was introduced in CMake version 2.8.4. Prior to removal in CMake version 4.0, it could be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it was not set, CMake warned, and used <b>OLD</b> behavior.</p> <h3>CMP0016</h3>
+<p><b>Warning:</b></p> <p>The <b>OLD</b> behavior of this policy was removed in CMake version 4.0. This policy must be set to <b>NEW</b> by a call to <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt; or <b>cmake_policy()</b> &lt;#command:cmake_policy&gt;.</p><p><b>target_link_libraries()</b> &lt;#command:target_link_libraries&gt; reports error if its only argument is not a target.</p>
+<p>In CMake 2.8.2 and lower the <b>target_link_libraries()</b> &lt;#command:target_link_libraries&gt; command silently ignored if it was called with only one argument, and this argument wasn't a valid target. In CMake 2.8.3 and above it reports an error in this case.</p>
+<p>This policy was introduced in CMake version 2.8.3. Prior to removal in CMake version 4.0, it could be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it was not set, CMake warned, and used <b>OLD</b> behavior.</p> <h3>CMP0015</h3>
+<p><b>Warning:</b></p> <p>The <b>OLD</b> behavior of this policy was removed in CMake version 4.0. This policy must be set to <b>NEW</b> by a call to <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt; or <b>cmake_policy()</b> &lt;#command:cmake_policy&gt;.</p><p><b>link_directories()</b> &lt;#command:link_directories&gt; treats paths relative to the source dir.</p>
+<p>In CMake 2.8.0 and lower the <b>link_directories()</b> &lt;#command:link_directories&gt; command passed relative paths unchanged to the linker. In CMake 2.8.1 and above the <b>link_directories()</b> &lt;#command:link_directories&gt; command prefers to interpret relative paths with respect to <b>CMAKE_CURRENT_SOURCE_DIR</b>, which is consistent with <b>include_directories()</b> &lt;#command:include_directories&gt; and other commands. The <b>OLD</b> behavior for this policy is to use relative paths verbatim in the linker command. The <b>NEW</b> behavior for this policy is to convert relative paths to absolute paths by appending the relative path to <b>CMAKE_CURRENT_SOURCE_DIR</b>.</p>
+<p>This policy was introduced in CMake version 2.8.1. Prior to removal in CMake version 4.0, it could be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it was not set, CMake warned, and used <b>OLD</b> behavior.</p> <h3>CMP0014</h3>
+<p><b>Warning:</b></p> <p>The <b>OLD</b> behavior of this policy was removed in CMake version 4.0. This policy must be set to <b>NEW</b> by a call to <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt; or <b>cmake_policy()</b> &lt;#command:cmake_policy&gt;.</p><p>Input directories must have <b>CMakeLists.txt</b>.</p>
+<p>CMake versions before 2.8 silently ignored missing <b>CMakeLists.txt</b> files in directories referenced by <b>add_subdirectory()</b> &lt;#command:add_subdirectory&gt; or <b>subdirs()</b> &lt;#command:subdirs&gt;, treating them as if present but empty. In CMake 2.8.0 and above this <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; determines whether or not the case is an error. The <b>OLD</b> behavior for this policy is to silently ignore the problem. The <b>NEW</b> behavior for this policy is to report an error.</p>
+<p>This policy was introduced in CMake version 2.8.0. Prior to removal in CMake version 4.0, it could be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it was not set, CMake warned, and used <b>OLD</b> behavior.</p> <h3>CMP0013</h3>
+<p><b>Warning:</b></p> <p>The <b>OLD</b> behavior of this policy was removed in CMake version 4.0. This policy must be set to <b>NEW</b> by a call to <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt; or <b>cmake_policy()</b> &lt;#command:cmake_policy&gt;.</p><p>Duplicate binary directories are not allowed.</p>
+<p>CMake 2.6.3 and below silently permitted add_subdirectory() calls to create the same binary directory multiple times. During build system generation files would be written and then overwritten in the build tree and could lead to strange behavior. CMake 2.6.4 and above explicitly detect duplicate binary directories. CMake 2.6.4 always considers this case an error. In CMake 2.8.0 and above this policy determines whether or not the case is an error. The <b>OLD</b> behavior for this policy is to allow duplicate binary directories. The NEW behavior for this policy is to disallow duplicate binary directories with an error.</p>
+<p>This policy was introduced in CMake version 2.8.0. Prior to removal in CMake version 4.0, it could be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it was not set, CMake warned, and used <b>OLD</b> behavior.</p> <h3>CMP0012</h3>
+<p><b>Warning:</b></p> <p>The <b>OLD</b> behavior of this policy was removed in CMake version 4.0. This policy must be set to <b>NEW</b> by a call to <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt; or <b>cmake_policy()</b> &lt;#command:cmake_policy&gt;.</p><p><b>if()</b> &lt;#command:if&gt; recognizes numbers and boolean constants.</p>
+<p>In CMake versions 2.6.4 and lower the <b>if()</b> &lt;#command:if&gt; command implicitly dereferenced arguments corresponding to variables, even those named like numbers or boolean constants, except for <b>0</b> and <b>1</b>. Numbers and boolean constants such as <b>true</b>, <b>false</b>, <b>yes</b>, <b>no</b>, <b>on</b>, <b>off</b>, <b>y</b>, <b>n</b>, <b>notfound</b>, <b>ignore</b> (all case insensitive) were recognized in some cases but not all. For example, the code <b>if(TRUE)</b> might have evaluated as <b>false</b>. Numbers such as 2 were recognized only in boolean expressions like <b>if(NOT 2)</b> (leading to <b>false</b>) but not as a single-argument like <b>if(2)</b> (also leading to <b>false</b>). Later versions of CMake prefer to treat numbers and boolean constants literally, so they should not be used as variable names.</p>
+<p>The <b>OLD</b> behavior for this policy is to implicitly dereference variables named like numbers and boolean constants. The <b>NEW</b> behavior for this policy is to recognize numbers and boolean constants without dereferencing variables with such names.</p>
+<p>This policy was introduced in CMake version 2.8.0. Prior to removal in CMake version 4.0, it could be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it was not set, CMake warned, and used <b>OLD</b> behavior.</p> <h3>Policies Introduced by CMake 2.6, Removed by CMake 4.0</h3> <h3>CMP0011</h3>
+<p><b>Warning:</b></p> <p>The <b>OLD</b> behavior of this policy was removed in CMake version 4.0. This policy must be set to <b>NEW</b> by a call to <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt; or <b>cmake_policy()</b> &lt;#command:cmake_policy&gt;.</p><p>Included scripts do automatic <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; PUSH and POP.</p>
+<p>In CMake 2.6.2 and below, CMake Policy settings in scripts loaded by the <b>include()</b> &lt;#command:include&gt; and <b>find_package()</b> &lt;#command:find_package&gt; commands would affect the includer. Explicit invocations of <b>cmake_policy(PUSH)</b> and <b>cmake_policy(POP)</b> were required to isolate policy changes and protect the includer. While some scripts intend to affect the policies of their includer, most do not. In CMake 2.6.3 and above, <b>include()</b> &lt;#command:include&gt; and <b>find_package()</b> &lt;#command:find_package&gt; by default <b>PUSH</b> and <b>POP</b> an entry on the policy stack around an included script, but provide a <b>NO_POLICY_SCOPE</b> option to disable it. This policy determines whether or not to imply <b>NO_POLICY_SCOPE</b> for compatibility. The <b>OLD</b> behavior for this policy is to imply <b>NO_POLICY_SCOPE</b> for <b>include()</b> &lt;#command:include&gt; and <b>find_package()</b> &lt;#command:find_package&gt; commands. The <b>NEW</b> behavior for this policy is to allow the commands to do their default cmake_policy <b>PUSH</b> and <b>POP</b>.</p>
+<p>This policy was introduced in CMake version 2.6.3. Prior to removal in CMake version 4.0, it could be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it was not set, CMake warned, and used <b>OLD</b> behavior.</p> <h3>CMP0010</h3>
+<p><b>Warning:</b></p> <p>The <b>OLD</b> behavior of this policy was removed in CMake version 4.0. This policy must be set to <b>NEW</b> by a call to <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt; or <b>cmake_policy()</b> &lt;#command:cmake_policy&gt;.</p><p>Bad variable reference syntax is an error.</p>
+<p>In CMake 2.6.2 and below, incorrect variable reference syntax such as a missing close-brace (<b>${FOO</b>) was reported but did not stop processing of CMake code. This policy determines whether a bad variable reference is an error. The <b>OLD</b> behavior for this policy is to warn about the error, leave the string untouched, and continue. The <b>NEW</b> behavior for this policy is to report an error.</p>
+<p>If <b>CMP0053</b> &lt;#policy:CMP0053&gt; is set to <b>NEW</b>, this policy has no effect and is treated as always being <b>NEW</b>.</p>
+<p>This policy was introduced in CMake version 2.6.3. Prior to removal in CMake version 4.0, it could be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it was not set, CMake warned, and used <b>OLD</b> behavior.</p> <h3>CMP0009</h3>
+<p><b>Warning:</b></p> <p>The <b>OLD</b> behavior of this policy was removed in CMake version 4.0. This policy must be set to <b>NEW</b> by a call to <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt; or <b>cmake_policy()</b> &lt;#command:cmake_policy&gt;.</p><p>FILE GLOB_RECURSE calls should not follow symlinks by default.</p>
+<p>In CMake 2.6.1 and below, <b>file(GLOB_RECURSE)</b> &lt;#glob-recurse&gt; calls would follow through symlinks, sometimes coming up with unexpectedly large result sets because of symlinks to top level directories that contain hundreds of thousands of files.</p>
+<p>This policy determines whether or not to follow symlinks encountered during a <b>file(GLOB_RECURSE)</b> &lt;#glob-recurse&gt; call. The <b>OLD</b> behavior for this policy is to follow the symlinks. The <b>NEW</b> behavior for this policy is not to follow the symlinks by default, but only if <b>FOLLOW_SYMLINKS</b> is given as an additional argument to the <b>FILE</b> command.</p>
+<p>This policy was introduced in CMake version 2.6.2. Prior to removal in CMake version 4.0, it could be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it was not set, CMake warned, and used <b>OLD</b> behavior.</p> <h3>CMP0008</h3>
+<p><b>Warning:</b></p> <p>The <b>OLD</b> behavior of this policy was removed in CMake version 4.0. This policy must be set to <b>NEW</b> by a call to <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt; or <b>cmake_policy()</b> &lt;#command:cmake_policy&gt;.</p><p>Libraries linked by full-path must have a valid library file name.</p>
+<p>In CMake 2.4 and below it is possible to write code like</p> 
+<pre>target_link_libraries(myexe /full/path/to/somelib)
+</pre>
+<p>where <b>somelib</b> is supposed to be a valid library file name such as <b>libsomelib.a</b> or <b>somelib.lib</b>. For Makefile generators this produces an error at build time because the dependency on the full path cannot be found. For Visual Studio Generators &lt;#visual-studio-generators&gt; IDE and <b>Xcode</b> &lt;#generator:Xcode&gt; generators this used to work by accident because CMake would always split off the library directory and ask the linker to search for the library by name (<b>-lsomelib</b> or <b>somelib.lib</b>). Despite the failure with Makefiles, some projects have code like this and build only with Visual Studio and/or Xcode. This version of CMake prefers to pass the full path directly to the native build tool, which will fail in this case because it does not name a valid library file.</p>
+<p>This policy determines what to do with full paths that do not appear to name a valid library file. The <b>OLD</b> behavior for this policy is to split the library name from the path and ask the linker to search for it. The <b>NEW</b> behavior for this policy is to trust the given path and pass it directly to the native build tool unchanged.</p>
+<p>This policy was introduced in CMake version 2.6.1. Prior to removal in CMake version 4.0, it could be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it was not set, CMake warned, and used <b>OLD</b> behavior.</p> <h3>CMP0007</h3>
+<p><b>Warning:</b></p> <p>The <b>OLD</b> behavior of this policy was removed in CMake version 4.0. This policy must be set to <b>NEW</b> by a call to <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt; or <b>cmake_policy()</b> &lt;#command:cmake_policy&gt;.</p><p>list command no longer ignores empty elements.</p>
+<p>This policy determines whether the list command will ignore empty elements in the list. CMake 2.4 and below list commands ignored all empty elements in the list. For example, <b>a;b;;c</b> would have length 3 and not 4. The <b>OLD</b> behavior for this policy is to ignore empty list elements. The <b>NEW</b> behavior for this policy is to correctly count empty elements in a list.</p>
+<p>This policy was introduced in CMake version 2.6.0. Prior to removal in CMake version 4.0, it could be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it was not set, CMake warned, and used <b>OLD</b> behavior.</p> <h3>CMP0006</h3>
+<p><b>Warning:</b></p> <p>The <b>OLD</b> behavior of this policy was removed in CMake version 4.0. This policy must be set to <b>NEW</b> by a call to <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt; or <b>cmake_policy()</b> &lt;#command:cmake_policy&gt;.</p><p>Installing <b>MACOSX_BUNDLE</b> &lt;#prop_tgt:MACOSX_BUNDLE&gt; targets requires a <b>BUNDLE DESTINATION</b>.</p>
+<p>This policy determines whether the <b>install(TARGETS)</b> &lt;#targets&gt; command must be given a <b>BUNDLE DESTINATION</b> when asked to install a target with the <b>MACOSX_BUNDLE</b> &lt;#prop_tgt:MACOSX_BUNDLE&gt; property set. CMake 2.4 and below did not distinguish application bundles from normal executables when installing targets. CMake 2.6 provides a <b>BUNDLE</b> option to the <b>install(TARGETS)</b> &lt;#targets&gt; command that specifies rules specific to application bundles on the Mac. Projects should use this option when installing a target with the <b>MACOSX_BUNDLE</b> &lt;#prop_tgt:MACOSX_BUNDLE&gt; property set.</p>
+<p>The <b>OLD</b> behavior for this policy is to fall back to the <b>RUNTIME DESTINATION</b> if a <b>BUNDLE DESTINATION</b> is not given. The <b>NEW</b> behavior for this policy is to produce an error if a bundle target is installed without a <b>BUNDLE DESTINATION</b>.</p>
+<p>This policy was introduced in CMake version 2.6.0. Prior to removal in CMake version 4.0, it could be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it was not set, CMake warned, and used <b>OLD</b> behavior.</p> <h3>CMP0005</h3>
+<p><b>Warning:</b></p> <p>The <b>OLD</b> behavior of this policy was removed in CMake version 4.0. This policy must be set to <b>NEW</b> by a call to <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt; or <b>cmake_policy()</b> &lt;#command:cmake_policy&gt;.</p><p>Preprocessor definition values are now escaped automatically.</p>
+<p>This policy determines whether or not CMake should generate escaped preprocessor definition values added via add_definitions. CMake versions 2.4 and below assumed that only trivial values would be given for macros in add_definitions calls. It did not attempt to escape non-trivial values such as string literals in generated build rules. CMake versions 2.6 and above support escaping of most values, but cannot assume the user has not added escapes already in an attempt to work around limitations in earlier versions.</p>
+<p>The <b>OLD</b> behavior for this policy is to place definition values given to add_definitions directly in the generated build rules without attempting to escape anything. The <b>NEW</b> behavior for this policy is to generate correct escapes for all native build tools automatically. See documentation of the <b>COMPILE_DEFINITIONS</b> target property for limitations of the escaping implementation.</p>
+<p>This policy was introduced in CMake version 2.6.0. Prior to removal in CMake version 4.0, it could be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it was not set, CMake warned, and used <b>OLD</b> behavior.</p> <h3>CMP0004</h3>
+<p><b>Warning:</b></p> <p>The <b>OLD</b> behavior of this policy was removed in CMake version 4.0. This policy must be set to <b>NEW</b> by a call to <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt; or <b>cmake_policy()</b> &lt;#command:cmake_policy&gt;.</p><p>Libraries linked may not have leading or trailing whitespace.</p>
+<p>CMake versions 2.4 and below silently removed leading and trailing whitespace from libraries linked with code like</p> 
+<pre>target_link_libraries(myexe &quot; A &quot;)
+</pre>
+<p>This could lead to subtle errors in user projects.</p>
+<p>The <b>OLD</b> behavior for this policy is to silently remove leading and trailing whitespace. The <b>NEW</b> behavior for this policy is to diagnose the existence of such whitespace as an error. The setting for this policy used when checking the library names is that in effect when the target is created by an <b>add_executable()</b> &lt;#command:add_executable&gt; or <b>add_library()</b> &lt;#command:add_library&gt; command.</p>
+<p>This policy was introduced in CMake version 2.6.0. Prior to removal in CMake version 4.0, it could be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it was not set, CMake warned, and used <b>OLD</b> behavior.</p> <h3>CMP0003</h3>
+<p><b>Warning:</b></p> <p>The <b>OLD</b> behavior of this policy was removed in CMake version 4.0. This policy must be set to <b>NEW</b> by a call to <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt; or <b>cmake_policy()</b> &lt;#command:cmake_policy&gt;.</p><p>Libraries linked via full path no longer produce linker search paths.</p>
+<p>This policy affects how libraries whose full paths are NOT known are found at link time, but was created due to a change in how CMake deals with libraries whose full paths are known. Consider the code</p> 
+<pre>target_link_libraries(myexe /path/to/libA.so)
+</pre>
+<p>CMake 2.4 and below implemented linking to libraries whose full paths are known by splitting them on the link line into separate components consisting of the linker search path and the library name. The example code might have produced something like</p> 
+<pre>... -L/path/to -lA ...
+</pre>
+<p>in order to link to library A. An analysis was performed to order multiple link directories such that the linker would find library A in the desired location, but there are cases in which this does not work. CMake versions 2.6 and above use the more reliable approach of passing the full path to libraries directly to the linker in most cases. The example code now produces something like</p> 
+<pre>... /path/to/libA.so ....
+</pre>
+<p>Unfortunately this change can break code like</p> 
+<pre>target_link_libraries(myexe /path/to/libA.so B)
+</pre>
+<p>where <b>B</b> is meant to find <b>/path/to/libB.so</b>. This code is wrong because the user is asking the linker to find library B but has not provided a linker search path (which may be added with the link_directories command). However, with the old linking implementation the code would work accidentally because the linker search path added for library A allowed library B to be found.</p>
+<p>In order to support projects depending on linker search paths added by linking to libraries with known full paths, the <b>OLD</b> behavior for this policy will add the linker search paths even though they are not needed for their own libraries. When this policy is set to <b>OLD</b>, CMake will produce a link line such as</p> 
+<pre>... -L/path/to /path/to/libA.so -lB ...
+</pre>
+<p>which will allow library B to be found as it was previously. When this policy is set to NEW, CMake will produce a link line such as</p> 
+<pre>... /path/to/libA.so -lB ...
+</pre>
+<p>which more accurately matches what the project specified.</p>
+<p>The setting for this policy used when generating the link line is that in effect when the target is created by an add_executable or add_library command. For the example described above, the code</p> 
 <pre>cmake_policy(SET CMP0003 OLD) # or cmake_policy(VERSION 2.4)
 add_executable(myexe myexe.c)
-target_link_libraries(myexe /path/to/libA.so B)</pre>
-<p>will work and suppress the warning for this policy. It may also be updated to work with the corrected linking approach: </p>
+target_link_libraries(myexe /path/to/libA.so B)
+</pre>
+<p>will work and suppress the warning for this policy. It may also be updated to work with the corrected linking approach:</p> 
 <pre>cmake_policy(SET CMP0003 NEW) # or cmake_policy(VERSION 2.6)
 link_directories(/path/to) # needed to find library B
 add_executable(myexe myexe.c)
-target_link_libraries(myexe /path/to/libA.so B)</pre>
-<p>Even better, library B may be specified with a full path: </p>
+target_link_libraries(myexe /path/to/libA.so B)
+</pre>
+<p>Even better, library B may be specified with a full path:</p> 
 <pre>add_executable(myexe myexe.c)
-target_link_libraries(myexe /path/to/libA.so /path/to/libB.so)</pre>
-<p>When all items on the link line have known paths CMake does not check this policy so it has no effect. </p>
-<p> Note that the warning for this policy will be issued for at most one target. This avoids flooding users with messages for every target when setting the policy once will probably fix all targets. </p>
-<p> This policy was introduced in CMake version 2.6.0. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0002</h3>
-<p>Logical target names must be globally unique. </p>
-<p> Targets names created with <code>add_executable()</code>, <code>add_library()</code>, or <code>add_custom_target()</code> are logical build target names. Logical target names must be globally unique because: </p>
-<pre>- Unique names may be referenced unambiguously both in CMake
- code and on make tool command lines.
-- Logical names are used by Xcode and VS IDE generators
- to produce meaningful project names for the targets.</pre>
-<p>The logical name of executable and library targets does not have to correspond to the physical file names built. Consider using the <code>OUTPUT_NAME</code> target property to create two targets with the same physical name while keeping logical names distinct. Custom targets must simply have globally unique names (unless one uses the global property <code>ALLOW_DUPLICATE_CUSTOM_TARGETS</code> with a Makefiles generator). </p>
-<p> This policy was introduced in CMake version 2.6.0. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0001</h3>
-<p><code>CMAKE_BACKWARDS_COMPATIBILITY</code> should no longer be used. </p>
-<p> The behavior is to check <code>CMAKE_BACKWARDS_COMPATIBILITY</code> and present it to the user. The <code>NEW</code> behavior is to ignore CMAKE_BACKWARDS_COMPATIBILITY completely. </p>
-<p> In CMake 2.4 and below the variable <code>CMAKE_BACKWARDS_COMPATIBILITY</code> was used to request compatibility with earlier versions of CMake. In CMake 2.6 and above all compatibility issues are handled by policies and the <code>cmake_policy()</code> command. However, CMake must still check <code>CMAKE_BACKWARDS_COMPATIBILITY</code> for projects written for CMake 2.4 and below. </p>
-<p> This policy was introduced in CMake version 2.6.0. CMake version 3.22.1 warns when the policy is not set and uses <code>OLD</code> behavior. Use the <code>cmake_policy()</code> command to set it to <code>OLD</code> or <code>NEW</code> explicitly. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h3>Cmp0000</h3>
-<p>A minimum required CMake version must be specified. </p>
-<p> CMake requires that projects specify the version of CMake to which they have been written. This policy has been put in place so users trying to build the project may be told when they need to update their CMake. Specifying a version also helps the project build with CMake versions newer than that specified. Use the <code>cmake_minimum_required()</code> command at the top of your main <code>CMakeLists.txt</code> file: </p>
-<pre>cmake_minimum_required(VERSION &lt;major&gt;.&lt;minor&gt;)</pre>
-<p>where <code>&lt;major&gt;.&lt;minor&gt;</code> is the version of CMake you want to support (such as <code>3.14</code>). The command will ensure that at least the given version of CMake is running and help newer versions be compatible with the project. See documentation of <code>cmake_minimum_required()</code> for details. </p>
-<p> Note that the command invocation must appear in the <code>CMakeLists.txt</code> file itself; a call in an included file is not sufficient. However, the <code>cmake_policy()</code> command may be called to set policy <code>CMP0000</code> to <code>OLD</code> or <code>NEW</code> behavior explicitly. The <code>OLD</code> behavior is to silently ignore the missing invocation. The <code>NEW</code> behavior is to issue an error instead of a warning. An included file may set <code>CMP0000</code> explicitly to affect how this policy is enforced for the main <code>CMakeLists.txt</code> file. </p>
-<p> This policy was introduced in CMake version 2.6.0. </p>
-<p> <code>NOTE:</code> The <code>OLD</code> behavior of a policy is <code>deprecated by definition</code> and may be removed in a future version of CMake.</p>
-<h2>Copyright</h2>
-<p>2000-2022 Kitware, Inc. and Contributors</p>
-</p>
+target_link_libraries(myexe /path/to/libA.so /path/to/libB.so)
+</pre>
+<p>When all items on the link line have known paths CMake does not check this policy so it has no effect.</p>
+<p>Note that the warning for this policy will be issued for at most one target. This avoids flooding users with messages for every target when setting the policy once will probably fix all targets.</p>
+<p>This policy was introduced in CMake version 2.6.0. Prior to removal in CMake version 4.0, it could be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it was not set, CMake warned, and used <b>OLD</b> behavior.</p> <h3>CMP0002</h3>
+<p><b>Warning:</b></p> <p>The <b>OLD</b> behavior of this policy was removed in CMake version 4.0. This policy must be set to <b>NEW</b> by a call to <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt; or <b>cmake_policy()</b> &lt;#command:cmake_policy&gt;.</p><p>Logical target names must be globally unique.</p>
+<p>Targets names created with <b>add_executable()</b> &lt;#command:add_executable&gt;, <b>add_library()</b> &lt;#command:add_library&gt;, or <b>add_custom_target()</b> &lt;#command:add_custom_target&gt; are logical build target names. Logical target names must be globally unique because:</p> <ul> <li>Unique names may be referenced unambiguously both in CMake code and on make tool command lines.</li> <li>Logical names are used by <b>Xcode</b> &lt;#generator:Xcode&gt; and Visual Studio &lt;#visual-studio-generators&gt; IDE generators to produce meaningful project names for the targets.</li>
+</ul><p>The logical name of executable and library targets does not have to correspond to the physical file names built. Consider using the <b>OUTPUT_NAME</b> &lt;#prop_tgt:OUTPUT_NAME&gt; target property to create two targets with the same physical name while keeping logical names distinct. Custom targets must simply have globally unique names (unless one uses the global property <b>ALLOW_DUPLICATE_CUSTOM_TARGETS</b> &lt;#prop_gbl:ALLOW_DUPLICATE_CUSTOM_TARGETS&gt; with a Makefiles generator).</p>
+<p>This policy was introduced in CMake version 2.6.0. Prior to removal in CMake version 4.0, it could be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it was not set, CMake warned, and used <b>OLD</b> behavior.</p> <h3>CMP0001</h3>
+<p><b>Warning:</b></p> <p>The <b>OLD</b> behavior of this policy was removed in CMake version 4.0. This policy must be set to <b>NEW</b> by a call to <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt; or <b>cmake_policy()</b> &lt;#command:cmake_policy&gt;.</p><p><b>CMAKE_BACKWARDS_COMPATIBILITY</b> should no longer be used.</p>
+<p>The behavior is to check <b>CMAKE_BACKWARDS_COMPATIBILITY</b> and present it to the user. The <b>NEW</b> behavior is to ignore <b>CMAKE_BACKWARDS_COMPATIBILITY</b> completely.</p>
+<p>In CMake 2.4 and below the variable <b>CMAKE_BACKWARDS_COMPATIBILITY</b> was used to request compatibility with earlier versions of CMake. In CMake 2.6 and above all compatibility issues are handled by policies and the <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; command. However, CMake must still check <b>CMAKE_BACKWARDS_COMPATIBILITY</b> for projects written for CMake 2.4 and below.</p>
+<p>This policy was introduced in CMake version 2.6.0. Prior to removal in CMake version 4.0, it could be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it was not set, CMake warned, and used <b>OLD</b> behavior.</p> <h3>CMP0000</h3>
+<p><b>Warning:</b></p> <p>The <b>OLD</b> behavior of this policy was removed in CMake version 4.0. This policy must be set to <b>NEW</b> by a call to <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt; or <b>cmake_policy()</b> &lt;#command:cmake_policy&gt;.</p><p>A minimum required CMake version must be specified.</p>
+<p>CMake requires that projects specify the version of CMake to which they have been written. This policy has been put in place so users trying to build the project may be told when they need to update their CMake. Specifying a version also helps the project build with CMake versions newer than that specified. Use the <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt; command at the top of your main <b>CMakeLists.txt</b> file:</p> 
+<pre>cmake_minimum_required(VERSION &lt;major&gt;.&lt;minor&gt;)
+</pre>
+<p>where <b>&lt;major&gt;.&lt;minor&gt;</b> is the version of CMake you want to support (such as <b>3.14</b>). The command will ensure that at least the given version of CMake is running and help newer versions be compatible with the project. See documentation of <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt; for details.</p>
+<p>Note that the command invocation must appear in the <b>CMakeLists.txt</b> file itself; a call in an included file is not sufficient. The <b>OLD</b> behavior was to silently ignore the missing invocation. The <b>NEW</b> behavior is to issue an error instead of a warning.</p>
+<p>This policy was introduced in CMake version 2.6.0. Prior to removal in CMake version 4.0, it could be set by <b>cmake_policy()</b> &lt;#command:cmake_policy&gt; or <b>cmake_minimum_required()</b> &lt;#command:cmake_minimum_required&gt;. If it was not set, CMake warned, and used <b>OLD</b> behavior.</p> <h2>Copyright</h2>
+<p>2000-2026 Kitware, Inc. and Contributors</p>
