@@ -58,4 +58,4 @@ description: "btrfs-restore – try to restore files from a damaged filesystem i
 </dl><h2>EXIT STATUS</h2>
 <p><b>btrfs restore</b> returns a zero exit status if it succeeds. Non zero is returned in case of failure.</p> <h2>AVAILABILITY</h2>
 <p><b>btrfs</b> is part of btrfs-progs. Please refer to the documentation at &lt;https://btrfs.readthedocs.io&gt;.</p> <h2>SEE ALSO</h2>
-<p>btrfs-check(8) &lt;&gt;, <a href="/docs/linux/man/8-btrfs-rescue/">btrfs-rescue</a>(8) &lt;&gt;, <a href="/docs/linux/man/8-mkfs-btrfs/">mkfs.btrfs</a>(8) &lt;&gt;</p>
+<p><a href="/docs/linux/man/8-btrfs-check/">btrfs-check</a>(8) &lt;&gt;, <a href="/docs/linux/man/8-btrfs-rescue/">btrfs-rescue</a>(8) &lt;&gt;, <a href="/docs/linux/man/8-mkfs-btrfs/">mkfs.btrfs</a>(8) &lt;&gt;</p>

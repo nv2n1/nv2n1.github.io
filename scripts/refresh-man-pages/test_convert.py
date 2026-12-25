@@ -373,6 +373,17 @@ class ReadSourceSoInclude(unittest.TestCase):
                 convert.MAN_ROOT = orig
             self.assertEqual(content, ".so man1/nonexistent.1\n")
 
+    def test_linkify_after_p_tag_and_no_partial_suffix_match(self):
+        known = {
+            "8": {"mkfs-btrfs", "btrfs", "btrfs-quota", "quota"},
+        }
+        html = "<p>mkfs.btrfs(8), btrfs-quota(8), foo.btrfs(8), bar-quota(8)</p>"
+        out = convert.linkify(html, known)
+        self.assertIn('<p><a href="/docs/linux/man/8-mkfs-btrfs/">mkfs.btrfs</a>(8)', out)
+        self.assertIn('<a href="/docs/linux/man/8-btrfs-quota/">btrfs-quota</a>(8)', out)
+        # Unknown dotted/hyphenated names must not partially link their suffix
+        self.assertIn(", foo.btrfs(8), bar-quota(8)</p>", out)
+
 
 if __name__ == "__main__":
     unittest.main()

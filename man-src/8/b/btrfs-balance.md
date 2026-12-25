@@ -169,4 +169,4 @@ GlobalReserve, single: total=512.00MiB, used=0.00B
 <p>The <b>pause</b>, <b>cancel</b>, and <b>resume</b> subcommands exit with a status of <b>2</b> if they fail because a balance operation was not running.</p>
 <p>The <b>status</b> subcommand exits with a status of <b>0</b> if a balance operation is not running, <b>1</b> if the command-line usage is incorrect or a balance operation is still running, and <b>2</b> on other errors.</p> <h2>AVAILABILITY</h2>
 <p><b>btrfs</b> is part of btrfs-progs. Please refer to the documentation at &lt;https://btrfs.readthedocs.io&gt;.</p> <h2>SEE ALSO</h2>
-<p>mkfs.<a href="/docs/linux/man/8-btrfs/">btrfs</a>(8) &lt;&gt;, <a href="/docs/linux/man/8-btrfs-device/">btrfs-device</a>(8) &lt;&gt;</p>
+<p><a href="/docs/linux/man/8-mkfs-btrfs/">mkfs.btrfs</a>(8) &lt;&gt;, <a href="/docs/linux/man/8-btrfs-device/">btrfs-device</a>(8) &lt;&gt;</p>

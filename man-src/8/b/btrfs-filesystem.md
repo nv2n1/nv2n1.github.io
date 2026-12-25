@@ -278,4 +278,4 @@ Unallocated:
 <p><b>Note:</b></p> <p>There are two ways to minimize the filesystem on a given device. The <b>btrfs inspect-internal min-dev-size</b> command, or iteratively shrink in steps.</p><h2>EXIT STATUS</h2>
 <p><b>btrfs filesystem</b> returns a zero exit status if it succeeds. Non zero is returned in case of failure.</p> <h2>AVAILABILITY</h2>
 <p><b>btrfs</b> is part of btrfs-progs. Please refer to the documentation at &lt;https://btrfs.readthedocs.io&gt;.</p> <h2>SEE ALSO</h2>
-<p>btrfs-subvolume(8) &lt;&gt;, <a href="/docs/linux/man/8-mkfs-btrfs/">mkfs.btrfs</a>(8) &lt;&gt;</p>
+<p><a href="/docs/linux/man/8-btrfs-subvolume/">btrfs-subvolume</a>(8) &lt;&gt;, <a href="/docs/linux/man/8-mkfs-btrfs/">mkfs.btrfs</a>(8) &lt;&gt;</p>

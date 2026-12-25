@@ -21,4 +21,4 @@ description: "btrfs-map-logical – map btrfs logical extent to physical extent"
 <dd>Number of bytes to read.</dd>
 </dl><h2>EXIT STATUS</h2>
 <p><b>btrfs-map-logical</b> will return 0 if no error happened. If any problems happened, 1 will be returned.</p> <h2>SEE ALSO</h2>
-<p>mkfs.<a href="/docs/linux/man/8-btrfs/">btrfs</a>(8) &lt;&gt;</p>
+<p><a href="/docs/linux/man/8-mkfs-btrfs/">mkfs.btrfs</a>(8) &lt;&gt;</p>

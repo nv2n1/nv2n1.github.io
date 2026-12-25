@@ -55,4 +55,4 @@ description: "btrfs-receive – receive subvolumes from send stream"
 <p>Additionally, receive does not currently do a very good job of validating that an incremental send stream actually makes sense, and it is thus possible for a specially crafted send stream to create a subvolume with reflinks to arbitrary files in the same filesystem. Because of this, users are advised to not use <i>btrfs receive</i> on send streams from untrusted sources, and to protect trusted streams when sending them across untrusted networks.</p> <h2>EXIT STATUS</h2>
 <p><b>btrfs receive</b> returns a zero exit status if it succeeds. Non zero is returned in case of failure.</p> <h2>AVAILABILITY</h2>
 <p><b>btrfs</b> is part of btrfs-progs. Please refer to the documentation at &lt;https://btrfs.readthedocs.io&gt;.</p> <h2>SEE ALSO</h2>
-<p>btrfs-send(8) &lt;&gt;, <a href="/docs/linux/man/8-mkfs-btrfs/">mkfs.btrfs</a>(8) &lt;&gt;</p>
+<p><a href="/docs/linux/man/8-btrfs-send/">btrfs-send</a>(8) &lt;&gt;, <a href="/docs/linux/man/8-mkfs-btrfs/">mkfs.btrfs</a>(8) &lt;&gt;</p>

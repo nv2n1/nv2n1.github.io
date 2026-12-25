@@ -18,4 +18,4 @@ description: "btrfs-select-super – overwrite primary superblock with a backup 
 <dt><b>-s|--super &lt;N&gt;</b></dt> 
 <dd>use Nth superblock copy, valid values are 0 1 or 2 if the respective superblock offset is within the device size</dd>
 </dl><h2>SEE ALSO</h2>
-<p>btrfs(8) &lt;&gt;</p>
+<p><a href="/docs/linux/man/8-btrfs/">btrfs</a>(8) &lt;&gt;</p>

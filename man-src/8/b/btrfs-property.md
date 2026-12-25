@@ -55,4 +55,4 @@ ro=true
 <h2>EXIT STATUS</h2>
 <p><b>btrfs property</b> returns a zero exit status if it succeeds. Non zero is returned in case of failure.</p> <h2>AVAILABILITY</h2>
 <p><b>btrfs</b> is part of btrfs-progs. Please refer to the documentation at &lt;https://btrfs.readthedocs.io&gt;.</p> <h2>SEE ALSO</h2>
-<p>mkfs.<a href="/docs/linux/man/8-btrfs/">btrfs</a>(8) &lt;&gt;, <a href="/docs/linux/man/1-lsattr/">lsattr</a>(1) &lt;https://man7.org/linux/man-pages/man1/lsattr.1.html&gt;, <a href="/docs/linux/man/1-chattr/">chattr</a>(1) &lt;https://man7.org/linux/man-pages/man1/chattr.1.html&gt;</p>
+<p><a href="/docs/linux/man/8-mkfs-btrfs/">mkfs.btrfs</a>(8) &lt;&gt;, <a href="/docs/linux/man/1-lsattr/">lsattr</a>(1) &lt;https://man7.org/linux/man-pages/man1/lsattr.1.html&gt;, <a href="/docs/linux/man/1-chattr/">chattr</a>(1) &lt;https://man7.org/linux/man-pages/man1/chattr.1.html&gt;</p>
