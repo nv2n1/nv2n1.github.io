@@ -7,13 +7,10 @@ url: "/docs/linux/man/3-pam_misc_drop_env/"
 description: "pam_misc_drop_env – liberating a locally saved environment"
 ---
 
-<p>pam_misc_drop_env &#8211; liberating a locally saved environment</p>
-<h2>Synopsis</h2>
+<p>pam_misc_drop_env – liberating a locally saved environment</p> <h2>SYNOPSIS</h2>
 <pre><code>#include &lt;security/pam_misc.h&gt;
-int pam_misc_drop_env(char **env);</code></pre>
-<h2>Description</h2>
-<dd>This function is defined to complement the <code><a href="/docs/linux/man/3-pam_getenvlist/">pam_getenvlist</a></code>(3) function. It liberates the memory associated with <i>env</i>, <i>overwriting</i> with <i>0</i> all memory before <code>free()</code>ing it.</dd>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/3-pam_getenvlist/">pam_getenvlist</a></code>(3), <code><a href="/docs/linux/man/8-pam/">pam</a></code>(8)</p>
-<h2>Standards</h2>
-<p>The <code>pam_misc_drop_env</code> function is part of the <code>libpam_misc</code> Library and not defined in any standard.</p>
+int
+  pam_misc_drop_env(char **env);</code></pre><h2>DESCRIPTION</h2>
+<p>This function is defined to complement the <b><a href="/docs/linux/man/3-pam_getenvlist/">pam_getenvlist</a></b>(3) function. It liberates the memory associated with <i>env</i>, <i>overwriting</i> with <i>0</i> all memory before <b>free()</b>ing it.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/3-pam_getenvlist/">pam_getenvlist</a></b>(3), <b><a href="/docs/linux/man/7-pam/">pam</a></b>(7)</p> <h2>STANDARDS</h2>
+<p>The <b>pam_misc_drop_env</b> function is part of the <b>libpam_misc</b> Library and not defined in any standard.</p>

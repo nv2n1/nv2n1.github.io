@@ -7,13 +7,11 @@ url: "/docs/linux/man/3-pam_misc_paste_env/"
 description: "pam_misc_paste_env – transcribing an environment to that of PAM"
 ---
 
-<p>pam_misc_paste_env &#8211; transcribing an environment to that of PAM</p>
-<h2>Synopsis</h2>
+<p>pam_misc_paste_env – transcribing an environment to that of PAM</p> <h2>SYNOPSIS</h2>
 <pre><code>#include &lt;security/pam_misc.h&gt;
-int pam_misc_paste_env(pam_handle_t *pamh, const char *const *user);</code></pre>
-<h2>Description</h2>
-<dd>This function takes the supplied list of environment pointers and <i>uploads</i> its contents to the PAM environment. Success is indicated by PAM_SUCCESS.</dd>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/3-pam_putenv/">pam_putenv</a></code>(3), <code><a href="/docs/linux/man/8-pam/">pam</a></code>(8)</p>
-<h2>Standards</h2>
-<p>The <code>pam_misc_paste_env</code> function is part of the <code>libpam_misc</code> Library and not defined in any standard.</p>
+int
+    pam_misc_paste_env(pam_handle_t *pamh,
+    const char * const *user);</code></pre><h2>DESCRIPTION</h2>
+<p>This function takes the supplied list of environment pointers and <i>uploads</i> its contents to the PAM environment. Success is indicated by PAM_SUCCESS.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/3-pam_putenv/">pam_putenv</a></b>(3), <b><a href="/docs/linux/man/7-pam/">pam</a></b>(7)</p> <h2>STANDARDS</h2>
+<p>The <b>pam_misc_paste_env</b> function is part of the <b>libpam_misc</b> Library and not defined in any standard.</p>
