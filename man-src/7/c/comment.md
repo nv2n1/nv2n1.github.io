@@ -4,108 +4,140 @@ name: "comment"
 section: "7"
 letter: "c"
 url: "/docs/linux/man/7-comment/"
-description: "COMMENT – define or change the comment of an object"
+description: "comment – define or change the comment of an object"
 ---
 
-<p>COMMENT &#8211; define or change the comment of an object </p>
-<h2>Synopsis</h2>
-<pre>COMMENT ON
+<p>COMMENT – define or change the comment of an object</p> <h2>SYNOPSIS</h2>
+<pre><code>COMMENT ON
 {
- TABLE <i>object_name</i> |
- COLUMN <i>table_name</i>.<i>column_name</i> |
- AGGREGATE <i>agg_name</i> (<i>agg_type</i> [, ...] ) |
- CAST (<i>sourcetype</i> AS <i>targettype</i>) |
- CONSTRAINT <i>constraint_name</i> ON <i>table_name</i> |
- CONVERSION <i>object_name</i> |
- DATABASE <i>object_name</i> |
- DOMAIN <i>object_name</i> |
- FUNCTION <i>func_name</i> ( [ [ <i>argmode</i> ] [ <i>argname</i> ] <i>argtype</i> [, ...] ] ) |
- INDEX <i>object_name</i> |
- LARGE OBJECT <i>large_object_oid</i> |
- OPERATOR <i>op</i> (<i>leftoperand_type</i>, <i>rightoperand_type</i>) |
- OPERATOR CLASS <i>object_name</i> USING <i>index_method</i> |
- OPERATOR FAMILY <i>object_name</i> USING <i>index_method</i> |
- [ PROCEDURAL ] LANGUAGE <i>object_name</i> |
- ROLE <i>object_name</i> |
- RULE <i>rule_name</i> ON <i>table_name</i> |
- SCHEMA <i>object_name</i> |
- SEQUENCE <i>object_name</i> |
- TABLESPACE <i>object_name</i> |
- TEXT SEARCH CONFIGURATION <i>object_name</i> |
- TEXT SEARCH DICTIONARY <i>object_name</i> |
- TEXT SEARCH PARSER <i>object_name</i> |
- TEXT SEARCH TEMPLATE <i>object_name</i> |
- TRIGGER <i>trigger_name</i> ON <i>table_name</i> |
- TYPE <i>object_name</i> |
- VIEW <i>object_name</i>
-} IS <i>'text'</i></pre>
-<h2>Description</h2>
-<p><code>COMMENT</code> stores a comment about a database object. </p>
-<p> To modify a comment, issue a new <code>COMMENT</code> command for the same object. Only one comment string is stored for each object. To remove a comment, write NULL in place of the text string. Comments are automatically dropped when the object is dropped. </p>
-<p> Comments can be viewed using <code>psql</code>&#8216;s <code>\d</code> family of commands. Other user interfaces to retrieve comments can be built atop the same built-in functions that <code>psql</code> uses, namely <code>obj_description</code>, <code>col_description</code>, and <code>shobj_description</code> (see in the documentation).</p>
-<h2>Parameters</h2>
-<dl>
-<dt><i>object_name</i></dt>
-<dt><i>table_name.column_name</i></dt>
-<dt><i>agg_name</i></dt>
-<dt><i>constraint_name</i></dt>
-<dt><i>func_name</i></dt>
-<dt><i>op</i></dt>
-<dt><i>rule_name</i></dt>
-<dt><i>trigger_name</i></dt>
-<dd>The name of the object to be commented. Names of tables, aggregates, domains, functions, indexes, operators, operator classes, operator families, sequences, text search objects, types, and views can be schema-qualified.</dd>
-<dt><i>agg_type</i></dt>
-<dd>An input data type on which the aggregate function operates. To reference a zero-argument aggregate function, write * in place of the list of input data types.</dd>
-<dt><i>sourcetype</i></dt>
-<dd>The name of the source data type of the cast.</dd>
-<dt><i>targettype</i></dt>
-<dd>The name of the target data type of the cast.</dd>
-<dt><i>argmode</i></dt>
-<dd>The mode of a function argument: IN, OUT, INOUT, or VARIADIC. If omitted, the default is IN. Note that <code>COMMENT ON FUNCTION</code> does not actually pay any attention to OUT arguments, since only the input arguments are needed to determine the function&#8217;s identity. So it is sufficient to list the IN, INOUT, and VARIADIC arguments.</dd>
-<dt><i>argname</i></dt>
-<dd>The name of a function argument. Note that <code>COMMENT ON FUNCTION</code> does not actually pay any attention to argument names, since only the argument data types are needed to determine the function&#8217;s identity.</dd>
-<dt><i>argtype</i></dt>
-<dd>The data type(s) of the function&#8217;s arguments (optionally schema-qualified), if any.</dd>
-<dt><i>large_object_oid</i></dt>
-<dd>The OID of the large object.</dd>
-<dt><code>PROCEDURAL</code></dt>
-<dd>This is a noise word.</dd>
-<dt><i>text</i></dt>
-<dd>The new comment, written as a string literal; or NULL to drop the comment.</dd></dl>
-<h2>Notes</h2>
-<p>There is presently no security mechanism for comments: any user connected to a database can see all the comments for objects in that database (although only superusers can change comments for objects that they don&#8217;t own). For shared objects such as databases, roles, and tablespaces comments are stored globally and any user connected to any database can see all the comments for shared objects. Therefore, don&#8217;t put security-critical information in comments.</p>
-<h2>Examples</h2>
-<p>Attach a comment to the table mytable: </p>
-<pre>COMMENT ON TABLE mytable IS 'This is my table.';</pre>
-<p>Remove it again: </p>
-<pre>COMMENT ON TABLE mytable IS NULL;</pre>
-<p>Some more examples: </p>
-<pre>COMMENT ON AGGREGATE my_aggregate (double precision) IS 'Computes sample variance';
+  ACCESS METHOD object_name |
+  AGGREGATE aggregate_name ( aggregate_signature ) |
+  CAST (source_type AS target_type) |
+  COLLATION object_name |
+  COLUMN relation_name.column_name |
+  CONSTRAINT constraint_name ON table_name |
+  CONSTRAINT constraint_name ON DOMAIN domain_name |
+  CONVERSION object_name |
+  DATABASE object_name |
+  DOMAIN object_name |
+  EXTENSION object_name |
+  EVENT TRIGGER object_name |
+  FOREIGN DATA WRAPPER object_name |
+  FOREIGN TABLE object_name |
+  FUNCTION function_name [ ( [ [ argmode ] [ argname ] argtype [, ...] ] ) ] |
+  INDEX object_name |
+  LARGE OBJECT large_object_oid |
+  MATERIALIZED VIEW object_name |
+  OPERATOR operator_name (left_type, right_type) |
+  OPERATOR CLASS object_name USING index_method |
+  OPERATOR FAMILY object_name USING index_method |
+  POLICY policy_name ON table_name |
+  [ PROCEDURAL ] LANGUAGE object_name |
+  PROCEDURE procedure_name [ ( [ [ argmode ] [ argname ] argtype [, ...] ] ) ] |
+  PUBLICATION object_name |
+  ROLE object_name |
+  ROUTINE routine_name [ ( [ [ argmode ] [ argname ] argtype [, ...] ] ) ] |
+  RULE rule_name ON table_name |
+  SCHEMA object_name |
+  SEQUENCE object_name |
+  SERVER object_name |
+  STATISTICS object_name |
+  SUBSCRIPTION object_name |
+  TABLE object_name |
+  TABLESPACE object_name |
+  TEXT SEARCH CONFIGURATION object_name |
+  TEXT SEARCH DICTIONARY object_name |
+  TEXT SEARCH PARSER object_name |
+  TEXT SEARCH TEMPLATE object_name |
+  TRANSFORM FOR type_name LANGUAGE lang_name |
+  TRIGGER trigger_name ON table_name |
+  TYPE object_name |
+  VIEW object_name
+} IS { string_literal | NULL }
+where aggregate_signature is:
+* |
+[ argmode ] [ argname ] argtype [ , ... ] |
+[ [ argmode ] [ argname ] argtype [ , ... ] ] ORDER BY [ argmode ] [ argname ] argtype [ , ... ]</code></pre><h2>DESCRIPTION</h2>
+<p><b>COMMENT</b> stores, replaces, or removes the comment on a database object.</p>
+<p>Only one comment string is stored for each object. Issuing a new <b>COMMENT</b> command for the same object replaces the existing comment. Specifying NULL or an empty string ('') removes the comment. Comments are automatically dropped when their object is dropped.</p>
+<p>A SHARE UPDATE EXCLUSIVE lock is acquired on the object to be commented.</p>
+<p>For most kinds of object, only the object's owner can set the comment. Roles don't have owners, so the rule for COMMENT ON ROLE is that you must be superuser to comment on a superuser role, or have the CREATEROLE privilege and have been granted ADMIN OPTION on the target role. Likewise, access methods don't have owners either; you must be superuser to comment on an access method. Of course, a superuser can comment on anything.</p>
+<p>Comments can be viewed using psql's <b>\d</b> family of commands. Other user interfaces to retrieve comments can be built atop the same built-in functions that psql uses, namely <b>obj_description</b>, <b>col_description</b>, and <b>shobj_description</b> (see Table 9.82).</p> <h2>PARAMETERS</h2>
+<p><i>object_name</i> <br/> <i>relation_name</i>.<i>column_name</i> <br/> <i>aggregate_name</i> <br/> <i>constraint_name</i> <br/> <i>function_name</i> <br/> <i>operator_name</i> <br/> <i>policy_name</i> <br/> <i>procedure_name</i> <br/> <i>routine_name</i> <br/> <i>rule_name</i> <br/> <i>trigger_name</i></p>
+<p>The name of the object to be commented. Names of objects that reside in schemas (tables, functions, etc.) can be schema-qualified. When commenting on a column, <i>relation_name</i> must refer to a table, view, composite type, or foreign table.</p>
+<p><i>table_name</i> <br/> <i>domain_name</i></p>
+<p>When creating a comment on a constraint, a trigger, a rule or a policy these parameters specify the name of the table or domain on which that object is defined.</p>
+<p><i>source_type</i></p>
+<p>The name of the source data type of the cast.</p>
+<p><i>target_type</i></p>
+<p>The name of the target data type of the cast.</p>
+<p><i>argmode</i></p>
+<p>The mode of a function, procedure, or aggregate argument: IN, OUT, INOUT, or VARIADIC. If omitted, the default is IN. Note that <b>COMMENT</b> does not actually pay any attention to OUT arguments, since only the input arguments are needed to determine the function's identity. So it is sufficient to list the IN, INOUT, and VARIADIC arguments.</p>
+<p><i>argname</i></p>
+<p>The name of a function, procedure, or aggregate argument. Note that <b>COMMENT</b> does not actually pay any attention to argument names, since only the argument data types are needed to determine the function's identity.</p>
+<p><i>argtype</i></p>
+<p>The data type of a function, procedure, or aggregate argument.</p>
+<p><i>large_object_oid</i></p>
+<p>The OID of the large object.</p>
+<p><i>left_type</i> <br/> <i>right_type</i></p>
+<p>The data type(s) of the operator's arguments (optionally schema-qualified). Write NONE for the missing argument of a prefix operator.</p>
+<p>PROCEDURAL</p>
+<p>This is a noise word.</p>
+<p><i>type_name</i></p>
+<p>The name of the data type of the transform.</p>
+<p><i>lang_name</i></p>
+<p>The name of the language of the transform.</p>
+<p><i>string_literal</i></p>
+<p>The new comment contents, written as a string literal. An empty string ('') removes the comment.</p>
+<p>NULL</p>
+<p>Write NULL to remove the comment.</p> <h2>NOTES</h2>
+<p>There is presently no security mechanism for viewing comments: any user connected to a database can see all the comments for objects in that database. For shared objects such as databases, roles, and tablespaces, comments are stored globally so any user connected to any database in the cluster can see all the comments for shared objects. Therefore, don't put security-critical information in comments.</p> <h2>EXAMPLES</h2>
+<p>Attach a comment to the table mytable:</p>
+ <pre>COMMENT ON TABLE mytable IS 'This is my table.';</pre> <p>Remove it again:</p>
+ <pre>COMMENT ON TABLE mytable IS NULL;</pre> <p>Some more examples:</p>
+ <pre>COMMENT ON ACCESS METHOD gin IS 'GIN index access method';
+COMMENT ON AGGREGATE my_aggregate (double precision) IS 'Computes sample variance';
 COMMENT ON CAST (text AS int4) IS 'Allow casts from text to int4';
+COMMENT ON COLLATION &quot;fr_CA&quot; IS 'Canadian French';
 COMMENT ON COLUMN my_table.my_column IS 'Employee ID number';
 COMMENT ON CONVERSION my_conv IS 'Conversion to UTF8';
+COMMENT ON CONSTRAINT bar_col_cons ON bar IS 'Constrains column col';
+COMMENT ON CONSTRAINT dom_col_constr ON DOMAIN dom IS 'Constrains col of domain';
 COMMENT ON DATABASE my_database IS 'Development Database';
 COMMENT ON DOMAIN my_domain IS 'Email Address Domain';
+COMMENT ON EVENT TRIGGER abort_ddl IS 'Aborts all DDL commands';
+COMMENT ON EXTENSION hstore IS 'implements the hstore data type';
+COMMENT ON FOREIGN DATA WRAPPER mywrapper IS 'my foreign data wrapper';
+COMMENT ON FOREIGN TABLE my_foreign_table IS 'Employee Information in other database';
 COMMENT ON FUNCTION my_function (timestamp) IS 'Returns Roman Numeral';
 COMMENT ON INDEX my_index IS 'Enforces uniqueness on employee ID';
 COMMENT ON LANGUAGE plpython IS 'Python support for stored procedures';
 COMMENT ON LARGE OBJECT 346344 IS 'Planning document';
+COMMENT ON MATERIALIZED VIEW my_matview IS 'Summary of order history';
 COMMENT ON OPERATOR ^ (text, text) IS 'Performs intersection of two texts';
-COMMENT ON OPERATOR - (NONE, text) IS 'This is a prefix operator on text';
+COMMENT ON OPERATOR - (NONE, integer) IS 'Unary minus';
 COMMENT ON OPERATOR CLASS int4ops USING btree IS '4 byte integer operators for btrees';
 COMMENT ON OPERATOR FAMILY integer_ops USING btree IS 'all integer operators for btrees';
+COMMENT ON POLICY my_policy ON mytable IS 'Filter rows by users';
+COMMENT ON PROCEDURE my_proc (integer, integer) IS 'Runs a report';
+COMMENT ON PUBLICATION alltables IS 'Publishes all operations on all tables';
 COMMENT ON ROLE my_role IS 'Administration group for finance tables';
+COMMENT ON ROUTINE my_routine (integer, integer) IS 'Runs a routine (which is a function or procedure)';
 COMMENT ON RULE my_rule ON my_table IS 'Logs updates of employee records';
 COMMENT ON SCHEMA my_schema IS 'Departmental data';
 COMMENT ON SEQUENCE my_sequence IS 'Used to generate primary keys';
+COMMENT ON SERVER myserver IS 'my foreign server';
+COMMENT ON STATISTICS my_statistics IS 'Improves planner row estimations';
+COMMENT ON SUBSCRIPTION alltables IS 'Subscription for all operations on all tables';
 COMMENT ON TABLE my_schema.my_table IS 'Employee Information';
 COMMENT ON TABLESPACE my_tablespace IS 'Tablespace for indexes';
 COMMENT ON TEXT SEARCH CONFIGURATION my_config IS 'Special word filtering';
-COMMENT ON TEXT SEARCH DICTIONARY swedish IS 'Snowball stemmer for swedish language';
+COMMENT ON TEXT SEARCH DICTIONARY swedish IS 'Snowball stemmer for Swedish language';
 COMMENT ON TEXT SEARCH PARSER my_parser IS 'Splits text into words';
 COMMENT ON TEXT SEARCH TEMPLATE snowball IS 'Snowball stemmer';
+COMMENT ON TRANSFORM FOR hstore LANGUAGE plpython3u IS 'Transform between hstore and Python dict';
 COMMENT ON TRIGGER my_trigger ON my_table IS 'Used for RI';
 COMMENT ON TYPE complex IS 'Complex number data type';
-COMMENT ON VIEW my_view IS 'View of departmental costs';</pre>
-<h2>Compatibility</h2>
-<p>There is no <code>COMMENT</code> command in the SQL standard.</p>
+COMMENT ON VIEW my_view IS 'View of departmental costs';
+COMMENT ON VIEW my_view IS NULL;</pre> <h2>COMPATIBILITY</h2>
+<p>There is no <b>COMMENT</b> command in the SQL standard.</p>

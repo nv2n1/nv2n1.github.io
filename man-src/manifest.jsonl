@@ -48136,55 +48136,55 @@
 {"id": 342895, "section": "7", "name": "checkpoint", "url": "/docs/linux/man/7-checkpoint/", "title": "checkpoint(7)", "description": "checkpoint – force a write-ahead log checkpoint"}
 {"id": 342896, "section": "7", "name": "close", "url": "/docs/linux/man/7-close/", "title": "close(7)", "description": "close – close a cursor"}
 {"id": 342897, "section": "7", "name": "cluster", "url": "/docs/linux/man/7-cluster/", "title": "cluster(7)", "description": "cluster – cluster a table according to an index"}
-{"id": 342898, "section": "7", "name": "comment", "url": "/docs/linux/man/7-comment/", "title": "comment(7)", "description": "COMMENT – define or change the comment of an object"}
-{"id": 342899, "section": "7", "name": "commit", "url": "/docs/linux/man/7-commit/", "title": "commit(7)", "description": "COMMIT – commit the current transaction"}
-{"id": 342900, "section": "7", "name": "commit_prepared", "url": "/docs/linux/man/7-commit_prepared/", "title": "commit_prepared(7)", "description": "COMMIT PREPARED – commit a transaction that was earlier prepared for two-phase commit"}
-{"id": 342901, "section": "7", "name": "copy", "url": "/docs/linux/man/7-copy/", "title": "copy(7)", "description": "COPY – copy data between a file and a table"}
-{"id": 342902, "section": "7", "name": "create_aggregate", "url": "/docs/linux/man/7-create_aggregate/", "title": "create_aggregate(7)", "description": "CREATE AGGREGATE – define a new aggregate function"}
-{"id": 342903, "section": "7", "name": "create_cast", "url": "/docs/linux/man/7-create_cast/", "title": "create_cast(7)", "description": "CREATE CAST – define a new cast"}
-{"id": 342904, "section": "7", "name": "create_collation", "url": "/docs/linux/man/7-create_collation/", "title": "create_collation(7)", "description": "CREATE_COLLATION – define a new collation"}
-{"id": 342905, "section": "7", "name": "create_conversion", "url": "/docs/linux/man/7-create_conversion/", "title": "create_conversion(7)", "description": "CREATE CONVERSION – define a new encoding conversion"}
-{"id": 342906, "section": "7", "name": "create_database", "url": "/docs/linux/man/7-create_database/", "title": "create_database(7)", "description": "CREATE DATABASE – create a new database"}
-{"id": 342907, "section": "7", "name": "create_domain", "url": "/docs/linux/man/7-create_domain/", "title": "create_domain(7)", "description": "CREATE DOMAIN – define a new domain"}
-{"id": 342908, "section": "7", "name": "create_extension", "url": "/docs/linux/man/7-create_extension/", "title": "create_extension(7)", "description": "CREATE_EXTENSION – install an extension"}
-{"id": 342909, "section": "7", "name": "create_foreign_data_wrapper", "url": "/docs/linux/man/7-create_foreign_data_wrapper/", "title": "create_foreign_data_wrapper(7)", "description": "CREATE FOREIGN DATA WRAPPER – define a new foreign-data wrapper"}
-{"id": 342910, "section": "7", "name": "create_foreign_table", "url": "/docs/linux/man/7-create_foreign_table/", "title": "create_foreign_table(7)", "description": "CREATE_FOREIGN_TABLE – define a new foreign table"}
-{"id": 342911, "section": "7", "name": "create_function", "url": "/docs/linux/man/7-create_function/", "title": "create_function(7)", "description": "CREATE FUNCTION – define a new function"}
-{"id": 342912, "section": "7", "name": "create_group", "url": "/docs/linux/man/7-create_group/", "title": "create_group(7)", "description": "CREATE GROUP – define a new database role"}
-{"id": 342913, "section": "7", "name": "create_index", "url": "/docs/linux/man/7-create_index/", "title": "create_index(7)", "description": "CREATE INDEX – define a new index"}
-{"id": 342914, "section": "7", "name": "create_language", "url": "/docs/linux/man/7-create_language/", "title": "create_language(7)", "description": "CREATE LANGUAGE – define a new procedural language"}
-{"id": 342915, "section": "7", "name": "create_operator", "url": "/docs/linux/man/7-create_operator/", "title": "create_operator(7)", "description": "CREATE OPERATOR – define a new operator"}
-{"id": 342916, "section": "7", "name": "create_operator_class", "url": "/docs/linux/man/7-create_operator_class/", "title": "create_operator_class(7)", "description": "CREATE OPERATOR CLASS – define a new operator class"}
-{"id": 342917, "section": "7", "name": "create_operator_family", "url": "/docs/linux/man/7-create_operator_family/", "title": "create_operator_family(7)", "description": "CREATE OPERATOR FAMILY – define a new operator family"}
-{"id": 342918, "section": "7", "name": "create_role", "url": "/docs/linux/man/7-create_role/", "title": "create_role(7)", "description": "CREATE ROLE – define a new database role"}
-{"id": 342919, "section": "7", "name": "create_rule", "url": "/docs/linux/man/7-create_rule/", "title": "create_rule(7)", "description": "CREATE RULE – define a new rewrite rule"}
-{"id": 342920, "section": "7", "name": "create_schema", "url": "/docs/linux/man/7-create_schema/", "title": "create_schema(7)", "description": "CREATE SCHEMA – define a new schema"}
-{"id": 342921, "section": "7", "name": "create_sequence", "url": "/docs/linux/man/7-create_sequence/", "title": "create_sequence(7)", "description": "CREATE SEQUENCE – define a new sequence generator"}
-{"id": 342922, "section": "7", "name": "create_server", "url": "/docs/linux/man/7-create_server/", "title": "create_server(7)", "description": "CREATE SERVER – define a new foreign server"}
-{"id": 342923, "section": "7", "name": "create_table", "url": "/docs/linux/man/7-create_table/", "title": "create_table(7)", "description": "CREATE TABLE – define a new table"}
-{"id": 342924, "section": "7", "name": "create_tablespace", "url": "/docs/linux/man/7-create_tablespace/", "title": "create_tablespace(7)", "description": "CREATE TABLESPACE – define a new tablespace"}
-{"id": 342925, "section": "7", "name": "create_table_as", "url": "/docs/linux/man/7-create_table_as/", "title": "create_table_as(7)", "description": "CREATE TABLE AS – define a new table from the results of a query"}
-{"id": 342926, "section": "7", "name": "create_text_search_configuration", "url": "/docs/linux/man/7-create_text_search_configuration/", "title": "create_text_search_configuration(7)", "description": "CREATE TEXT SEARCH CONFIGURATION – define a new text search configuration"}
-{"id": 342927, "section": "7", "name": "create_text_search_dictionary", "url": "/docs/linux/man/7-create_text_search_dictionary/", "title": "create_text_search_dictionary(7)", "description": "CREATE TEXT SEARCH DICTIONARY – define a new text search dictionary"}
-{"id": 342928, "section": "7", "name": "create_text_search_parser", "url": "/docs/linux/man/7-create_text_search_parser/", "title": "create_text_search_parser(7)", "description": "CREATE TEXT SEARCH PARSER – define a new text search parser"}
-{"id": 342929, "section": "7", "name": "create_text_search_template", "url": "/docs/linux/man/7-create_text_search_template/", "title": "create_text_search_template(7)", "description": "CREATE TEXT SEARCH TEMPLATE – define a new text search template"}
-{"id": 342930, "section": "7", "name": "create_trigger", "url": "/docs/linux/man/7-create_trigger/", "title": "create_trigger(7)", "description": "CREATE TRIGGER – define a new trigger"}
-{"id": 342931, "section": "7", "name": "create_type", "url": "/docs/linux/man/7-create_type/", "title": "create_type(7)", "description": "CREATE TYPE – define a new data type"}
-{"id": 342932, "section": "7", "name": "create_user", "url": "/docs/linux/man/7-create_user/", "title": "create_user(7)", "description": "CREATE USER – define a new database role"}
-{"id": 342933, "section": "7", "name": "create_user_mapping", "url": "/docs/linux/man/7-create_user_mapping/", "title": "create_user_mapping(7)", "description": "CREATE USER MAPPING – define a new mapping of a user to a foreign server"}
-{"id": 342934, "section": "7", "name": "create_view", "url": "/docs/linux/man/7-create_view/", "title": "create_view(7)", "description": "CREATE VIEW – define a new view"}
+{"id": 342898, "section": "7", "name": "comment", "url": "/docs/linux/man/7-comment/", "title": "comment(7)", "description": "comment – define or change the comment of an object"}
+{"id": 342899, "section": "7", "name": "commit", "url": "/docs/linux/man/7-commit/", "title": "commit(7)", "description": "commit – commit the current transaction"}
+{"id": 342900, "section": "7", "name": "commit_prepared", "url": "/docs/linux/man/7-commit_prepared/", "title": "commit_prepared(7)", "description": "commit_prepared – commit a transaction that was earlier prepared for two-phase commit"}
+{"id": 342901, "section": "7", "name": "copy", "url": "/docs/linux/man/7-copy/", "title": "copy(7)", "description": "copy – copy data between a file and a table"}
+{"id": 342902, "section": "7", "name": "create_aggregate", "url": "/docs/linux/man/7-create_aggregate/", "title": "create_aggregate(7)", "description": "create_aggregate – define a new aggregate function"}
+{"id": 342903, "section": "7", "name": "create_cast", "url": "/docs/linux/man/7-create_cast/", "title": "create_cast(7)", "description": "create_cast – define a new cast"}
+{"id": 342904, "section": "7", "name": "create_collation", "url": "/docs/linux/man/7-create_collation/", "title": "create_collation(7)", "description": "create_collation – define a new collation"}
+{"id": 342905, "section": "7", "name": "create_conversion", "url": "/docs/linux/man/7-create_conversion/", "title": "create_conversion(7)", "description": "create_conversion – define a new encoding conversion"}
+{"id": 342906, "section": "7", "name": "create_database", "url": "/docs/linux/man/7-create_database/", "title": "create_database(7)", "description": "create_database – create a new database"}
+{"id": 342907, "section": "7", "name": "create_domain", "url": "/docs/linux/man/7-create_domain/", "title": "create_domain(7)", "description": "create_domain – define a new domain"}
+{"id": 342908, "section": "7", "name": "create_extension", "url": "/docs/linux/man/7-create_extension/", "title": "create_extension(7)", "description": "create_extension – install an extension"}
+{"id": 342909, "section": "7", "name": "create_foreign_data_wrapper", "url": "/docs/linux/man/7-create_foreign_data_wrapper/", "title": "create_foreign_data_wrapper(7)", "description": "create_foreign_data_wrapper – define a new foreign-data wrapper"}
+{"id": 342910, "section": "7", "name": "create_foreign_table", "url": "/docs/linux/man/7-create_foreign_table/", "title": "create_foreign_table(7)", "description": "create_foreign_table – define a new foreign table"}
+{"id": 342911, "section": "7", "name": "create_function", "url": "/docs/linux/man/7-create_function/", "title": "create_function(7)", "description": "create_function – define a new function"}
+{"id": 342912, "section": "7", "name": "create_group", "url": "/docs/linux/man/7-create_group/", "title": "create_group(7)", "description": "create_group – define a new database role"}
+{"id": 342913, "section": "7", "name": "create_index", "url": "/docs/linux/man/7-create_index/", "title": "create_index(7)", "description": "create_index – define a new index"}
+{"id": 342914, "section": "7", "name": "create_language", "url": "/docs/linux/man/7-create_language/", "title": "create_language(7)", "description": "create_language – define a new procedural language"}
+{"id": 342915, "section": "7", "name": "create_operator", "url": "/docs/linux/man/7-create_operator/", "title": "create_operator(7)", "description": "create_operator – define a new operator"}
+{"id": 342916, "section": "7", "name": "create_operator_class", "url": "/docs/linux/man/7-create_operator_class/", "title": "create_operator_class(7)", "description": "create_operator_class – define a new operator class"}
+{"id": 342917, "section": "7", "name": "create_operator_family", "url": "/docs/linux/man/7-create_operator_family/", "title": "create_operator_family(7)", "description": "create_operator_family – define a new operator family"}
+{"id": 342918, "section": "7", "name": "create_role", "url": "/docs/linux/man/7-create_role/", "title": "create_role(7)", "description": "create_role – define a new database role"}
+{"id": 342919, "section": "7", "name": "create_rule", "url": "/docs/linux/man/7-create_rule/", "title": "create_rule(7)", "description": "create_rule – define a new rewrite rule"}
+{"id": 342920, "section": "7", "name": "create_schema", "url": "/docs/linux/man/7-create_schema/", "title": "create_schema(7)", "description": "create_schema – define a new schema"}
+{"id": 342921, "section": "7", "name": "create_sequence", "url": "/docs/linux/man/7-create_sequence/", "title": "create_sequence(7)", "description": "create_sequence – define a new sequence generator"}
+{"id": 342922, "section": "7", "name": "create_server", "url": "/docs/linux/man/7-create_server/", "title": "create_server(7)", "description": "create_server – define a new foreign server"}
+{"id": 342923, "section": "7", "name": "create_table", "url": "/docs/linux/man/7-create_table/", "title": "create_table(7)", "description": "create_table – define a new table"}
+{"id": 342924, "section": "7", "name": "create_tablespace", "url": "/docs/linux/man/7-create_tablespace/", "title": "create_tablespace(7)", "description": "create_tablespace – define a new tablespace"}
+{"id": 342925, "section": "7", "name": "create_table_as", "url": "/docs/linux/man/7-create_table_as/", "title": "create_table_as(7)", "description": "create_table_as – define a new table from the results of a query"}
+{"id": 342926, "section": "7", "name": "create_text_search_configuration", "url": "/docs/linux/man/7-create_text_search_configuration/", "title": "create_text_search_configuration(7)", "description": "create_text_search_configuration – define a new text search configuration"}
+{"id": 342927, "section": "7", "name": "create_text_search_dictionary", "url": "/docs/linux/man/7-create_text_search_dictionary/", "title": "create_text_search_dictionary(7)", "description": "create_text_search_dictionary – define a new text search dictionary"}
+{"id": 342928, "section": "7", "name": "create_text_search_parser", "url": "/docs/linux/man/7-create_text_search_parser/", "title": "create_text_search_parser(7)", "description": "create_text_search_parser – define a new text search parser"}
+{"id": 342929, "section": "7", "name": "create_text_search_template", "url": "/docs/linux/man/7-create_text_search_template/", "title": "create_text_search_template(7)", "description": "create_text_search_template – define a new text search template"}
+{"id": 342930, "section": "7", "name": "create_trigger", "url": "/docs/linux/man/7-create_trigger/", "title": "create_trigger(7)", "description": "create_trigger – define a new trigger"}
+{"id": 342931, "section": "7", "name": "create_type", "url": "/docs/linux/man/7-create_type/", "title": "create_type(7)", "description": "create_type – define a new data type"}
+{"id": 342932, "section": "7", "name": "create_user", "url": "/docs/linux/man/7-create_user/", "title": "create_user(7)", "description": "create_user – define a new database role"}
+{"id": 342933, "section": "7", "name": "create_user_mapping", "url": "/docs/linux/man/7-create_user_mapping/", "title": "create_user_mapping(7)", "description": "create_user_mapping – define a new mapping of a user to a foreign server"}
+{"id": 342934, "section": "7", "name": "create_view", "url": "/docs/linux/man/7-create_view/", "title": "create_view(7)", "description": "create_view – define a new view"}
 {"id": 342935, "section": "7", "name": "consortium", "url": "/docs/linux/man/7-consortium/", "title": "consortium(7)", "description": ""}
-{"id": 342936, "section": "7", "name": "deallocate", "url": "/docs/linux/man/7-deallocate/", "title": "deallocate(7)", "description": "DEALLOCATE – deallocate a prepared statement"}
-{"id": 342937, "section": "7", "name": "declare", "url": "/docs/linux/man/7-declare/", "title": "declare(7)", "description": "DECLARE – define a cursor"}
-{"id": 342938, "section": "7", "name": "delete", "url": "/docs/linux/man/7-delete/", "title": "delete(7)", "description": "DELETE – delete rows of a table"}
-{"id": 342939, "section": "7", "name": "discard", "url": "/docs/linux/man/7-discard/", "title": "discard(7)", "description": "DISCARD – discard session state"}
-{"id": 342940, "section": "7", "name": "do", "url": "/docs/linux/man/7-do/", "title": "do(7)", "description": "DO – execute an anonymous code block"}
-{"id": 342941, "section": "7", "name": "drop_aggregate", "url": "/docs/linux/man/7-drop_aggregate/", "title": "drop_aggregate(7)", "description": "DROP AGGREGATE – remove an aggregate function"}
-{"id": 342942, "section": "7", "name": "drop_cast", "url": "/docs/linux/man/7-drop_cast/", "title": "drop_cast(7)", "description": "DROP CAST – remove a cast"}
-{"id": 342943, "section": "7", "name": "drop_collation", "url": "/docs/linux/man/7-drop_collation/", "title": "drop_collation(7)", "description": "DROP_COLLATION – remove a collation"}
-{"id": 342944, "section": "7", "name": "drop_conversion", "url": "/docs/linux/man/7-drop_conversion/", "title": "drop_conversion(7)", "description": "DROP CONVERSION – remove a conversion"}
-{"id": 342945, "section": "7", "name": "drop_database", "url": "/docs/linux/man/7-drop_database/", "title": "drop_database(7)", "description": "DROP DATABASE – remove a database"}
-{"id": 342946, "section": "7", "name": "drop_domain", "url": "/docs/linux/man/7-drop_domain/", "title": "drop_domain(7)", "description": "DROP DOMAIN – remove a domain"}
+{"id": 342936, "section": "7", "name": "deallocate", "url": "/docs/linux/man/7-deallocate/", "title": "deallocate(7)", "description": "deallocate – deallocate a prepared statement"}
+{"id": 342937, "section": "7", "name": "declare", "url": "/docs/linux/man/7-declare/", "title": "declare(7)", "description": "declare – define a cursor"}
+{"id": 342938, "section": "7", "name": "delete", "url": "/docs/linux/man/7-delete/", "title": "delete(7)", "description": "delete – delete rows of a table"}
+{"id": 342939, "section": "7", "name": "discard", "url": "/docs/linux/man/7-discard/", "title": "discard(7)", "description": "discard – discard session state"}
+{"id": 342940, "section": "7", "name": "do", "url": "/docs/linux/man/7-do/", "title": "do(7)", "description": "do – execute an anonymous code block"}
+{"id": 342941, "section": "7", "name": "drop_aggregate", "url": "/docs/linux/man/7-drop_aggregate/", "title": "drop_aggregate(7)", "description": "drop_aggregate – remove an aggregate function"}
+{"id": 342942, "section": "7", "name": "drop_cast", "url": "/docs/linux/man/7-drop_cast/", "title": "drop_cast(7)", "description": "drop_cast – remove a cast"}
+{"id": 342943, "section": "7", "name": "drop_collation", "url": "/docs/linux/man/7-drop_collation/", "title": "drop_collation(7)", "description": "drop_collation – remove a collation"}
+{"id": 342944, "section": "7", "name": "drop_conversion", "url": "/docs/linux/man/7-drop_conversion/", "title": "drop_conversion(7)", "description": "drop_conversion – remove a conversion"}
+{"id": 342945, "section": "7", "name": "drop_database", "url": "/docs/linux/man/7-drop_database/", "title": "drop_database(7)", "description": "drop_database – remove a database"}
+{"id": 342946, "section": "7", "name": "drop_domain", "url": "/docs/linux/man/7-drop_domain/", "title": "drop_domain(7)", "description": "drop_domain – remove a domain"}
 {"id": 342947, "section": "7", "name": "drop_extension", "url": "/docs/linux/man/7-drop_extension/", "title": "drop_extension(7)", "description": "drop_extension – remove an extension"}
 {"id": 342948, "section": "7", "name": "drop_foreign_data_wrapper", "url": "/docs/linux/man/7-drop_foreign_data_wrapper/", "title": "drop_foreign_data_wrapper(7)", "description": "drop_foreign_data_wrapper – remove a foreign-data wrapper"}
 {"id": 342949, "section": "7", "name": "drop_foreign_table", "url": "/docs/linux/man/7-drop_foreign_table/", "title": "drop_foreign_table(7)", "description": "drop_foreign_table – remove a foreign table"}

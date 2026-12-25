@@ -4,184 +4,212 @@ name: "copy"
 section: "7"
 letter: "c"
 url: "/docs/linux/man/7-copy/"
-description: "COPY – copy data between a file and a table"
+description: "copy – copy data between a file and a table"
 ---
 
-<p>COPY &#8211; copy data between a file and a table </p>
-<h2>Synopsis</h2>
-<pre>COPY <i>tablename</i> [ ( <i>column</i> [, ...] ) ]
- FROM { '<i>filename</i>' | STDIN }
- [ [ WITH ] 
- [ BINARY ]
- [ OIDS ]
- [ DELIMITER [ AS ] '<i>delimiter</i>' ]
- [ NULL [ AS ] '<i>null string</i>' ]
- [ CSV [ HEADER ]
- [ QUOTE [ AS ] '<i>quote</i>' ] 
- [ ESCAPE [ AS ] '<i>escape</i>' ]
- [ FORCE NOT NULL <i>column</i> [, ...] ]
-COPY { <i>tablename</i> [ ( <i>column</i> [, ...] ) ] | ( <i>query</i> ) }
- TO { '<i>filename</i>' | STDOUT }
- [ [ WITH ] 
- [ BINARY ]
- [ OIDS ]
- [ DELIMITER [ AS ] '<i>delimiter</i>' ]
- [ NULL [ AS ] '<i>null string</i>' ]
- [ CSV [ HEADER ]
- [ QUOTE [ AS ] '<i>quote</i>' ] 
- [ ESCAPE [ AS ] '<i>escape</i>' ]
- [ FORCE QUOTE <i>column</i> [, ...] ]</pre>
-<h2>Description</h2>
-<p><code>COPY</code> moves data between PostgreSQL tables and standard file-system files. <code>COPY TO</code> copies the contents of a table <code>to</code> a file, while <code>COPY FROM</code> copies data <code>from</code> a file to a table (appending the data to whatever is in the table already). <code>COPY TO</code> can also copy the results of a <code>SELECT</code> query. </p>
-<p> If a list of columns is specified, <code>COPY</code> will only copy the data in the specified columns to or from the file. If there are any columns in the table that are not in the column list, <code>COPY FROM</code> will insert the default values for those columns. </p>
-<p> <code>COPY</code> with a file name instructs the PostgreSQL server to directly read from or write to a file. The file must be accessible to the server and the name must be specified from the viewpoint of the server. When STDIN or STDOUT is specified, data is transmitted via the connection between the client and the server.</p>
-<h2>Parameters</h2>
-<dl>
-<dt><i>tablename</i></dt>
-<dd>The name (optionally schema-qualified) of an existing table.</dd>
-<dt><i>column</i></dt>
-<dd>An optional list of columns to be copied. If no column list is specified, all columns of the table will be copied.</dd>
-<dt><i>query</i></dt>
-<dd>A SELECT [<code><a href="/docs/linux/man/7-select/">select</a></code>(7)] or VALUES [<code><a href="/docs/linux/man/7-values/">values</a></code>(7)] command whose results are to be copied. Note that parentheses are required around the query.</dd>
-<dt><i>filename</i></dt>
-<dd>The absolute path name of the input or output file. Windows users might need to use an E&#8221; string and double backslashes used as path separators.</dd>
-<dt><code>STDIN</code></dt>
-<dd>Specifies that input comes from the client application.</dd>
-<dt><code>STDOUT</code></dt>
-<dd>Specifies that output goes to the client application.</dd>
-<dt><code>BINARY</code></dt>
-<dd>Causes all data to be stored or read in binary format rather than as text. You cannot specify the <code>DELIMITER</code>, <code>NULL</code>, or <code>CSV</code> options in binary mode.</dd>
-<dt><code>OIDS</code></dt>
-<dd>Specifies copying the OID for each row. (An error is raised if OIDS is specified for a table that does not have OIDs, or in the case of copying a <i>query</i>.)</dd>
-<dt><i>delimiter</i></dt>
-<dd>The single ASCII character that separates columns within each row (line) of the file. The default is a tab character in text mode, a comma in CSV mode.</dd>
-<dt><i>null string</i></dt>
-<dd>The string that represents a null value. The default is \N (backslash-N) in text mode, and an unquoted empty string in CSV mode. You might prefer an empty string even in text mode for cases where you don&#8217;t want to distinguish nulls from empty strings. </dd>
-<dl>
-<dd><code>Note:</code> When using <code>COPY FROM</code>, any data item that matches this string will be stored as a null value, so you should make sure that you use the same string as you used with <code>COPY TO</code>.</dd></dl>
-<dt><code>CSV</code></dt>
-<dd>Selects Comma Separated Value (CSV) mode.</dd>
-<dt><code>HEADER</code></dt>
-<dd>Specifies that the file contains a header line with the names of each column in the file. On output, the first line contains the column names from the table, and on input, the first line is ignored.</dd>
-<dt><i>quote</i></dt>
-<dd>Specifies the ASCII quotation character in CSV mode. The default is double-quote.</dd>
-<dt><i>escape</i></dt>
-<dd>Specifies the ASCII character that should appear before a QUOTE data character value in CSV mode. The default is the QUOTE value (usually double-quote).</dd>
-<dt><code>FORCE QUOTE</code></dt>
-<dd>In CSV <code>COPY TO</code> mode, forces quoting to be used for all non-NULL values in each specified column. NULL output is never quoted.</dd>
-<dt><code>FORCE NOT NULL</code></dt>
-<dd>In CSV <code>COPY FROM</code> mode, process each specified column as though it were quoted and hence not a NULL value. For the default null string in CSV mode (&#8221;), this causes missing values to be input as zero-length strings.</dd></dl>
-<h2>Outputs</h2>
-<p>On successful completion, a <code>COPY</code> command returns a command tag of the form </p>
-<pre>COPY <i>count</i></pre>
-<p>The <i>count</i> is the number of rows copied.</p>
-<h2>Notes</h2>
-<p><code>COPY</code> can only be used with plain tables, not with views. However, you can write COPY (SELECT * FROM <i>viewname</i>) TO &#8230;. </p>
-<p> The BINARY key word causes all data to be stored/read as binary format rather than as text. It is somewhat faster than the normal text mode, but a binary-format file is less portable across machine architectures and PostgreSQL versions. Also, the binary format is very data type specific; for example it will not work to output binary data from a <code>smallint</code> column and read it into an <code>integer</code> column, even though that would work fine in text format. </p>
-<p> You must have select privilege on the table whose values are read by <code>COPY TO</code>, and insert privilege on the table into which values are inserted by <code>COPY FROM</code>. It is sufficient to have column privileges on the column(s) listed in the command. </p>
-<p> Files named in a <code>COPY</code> command are read or written directly by the server, not by the client application. Therefore, they must reside on or be accessible to the database server machine, not the client. They must be accessible to and readable or writable by the PostgreSQL user (the user ID the server runs as), not the client. <code>COPY</code> naming a file is only allowed to database superusers, since it allows reading or writing any file that the server has privileges to access. </p>
-<p> Do not confuse <code>COPY</code> with the <code>psql</code> instruction <code></code> <code>\copy</code>. <code>\copy</code> invokes <code>COPY FROM STDIN</code> or <code>COPY TO STDOUT</code>, and then fetches/stores the data in a file accessible to the <code>psql</code> client. Thus, file accessibility and access rights depend on the client rather than the server when <code>\copy</code> is used. </p>
-<p> It is recommended that the file name used in <code>COPY</code> always be specified as an absolute path. This is enforced by the server in the case of <code>COPY TO</code>, but for <code>COPY FROM</code> you do have the option of reading from a file specified by a relative path. The path will be interpreted relative to the working directory of the server process (normally the cluster&#8217;s data directory), not the client&#8217;s working directory. </p>
-<p> <code>COPY FROM</code> will invoke any triggers and check constraints on the destination table. However, it will not invoke rules. </p>
-<p> <code>COPY</code> input and output is affected by DateStyle. To ensure portability to other PostgreSQL installations that might use non-default DateStyle settings, DateStyle should be set to ISO before using <code>COPY TO</code>. It is also a good idea to avoid dumping data with IntervalStyle set to sql_standard, because negative interval values might be misinterpreted by a server that has a different setting for IntervalStyle. </p>
-<p> Input data is interpreted according to the current client encoding, and output data is encoded in the the current client encoding, even if the data does not pass through the client but is read from or written to a file. </p>
-<p> <code>COPY</code> stops operation at the first error. This should not lead to problems in the event of a <code>COPY TO</code>, but the target table will already have received earlier rows in a <code>COPY FROM</code>. These rows will not be visible or accessible, but they still occupy disk space. This might amount to a considerable amount of wasted disk space if the failure happened well into a large copy operation. You might wish to invoke <code>VACUUM</code> to recover the wasted space.  </p>
-<h2>FILE FORMATS</h2>
-<h3>TEXT FORMAT</h3>
-<p> When <code>COPY</code> is used without the BINARY or CSV options, the data read or written is a text file with one line per table row. Columns in a row are separated by the delimiter character. The column values themselves are strings generated by the output function, or acceptable to the input function, of each attribute&#8217;s data type. The specified null string is used in place of columns that are null. <code>COPY FROM</code> will raise an error if any line of the input file contains more or fewer columns than are expected. If OIDS is specified, the OID is read or written as the first column, preceding the user data columns. </p>
-<p> End of data can be represented by a single line containing just backslash-period (\.). An end-of-data marker is not necessary when reading from a file, since the end of file serves perfectly well; it is needed only when copying data to or from client applications using pre-3.0 client protocol. </p>
-<p> Backslash characters (\) can be used in the <code>COPY</code> data to quote data characters that might otherwise be taken as row or column delimiters. In particular, the following characters <code>must</code> be preceded by a backslash if they appear as part of a column value: backslash itself, newline, carriage return, and the current delimiter character. </p>
-<p> The specified null string is sent by <code>COPY TO</code> without adding any backslashes; conversely, <code>COPY FROM</code> matches the input against the null string before removing backslashes. Therefore, a null string such as \N cannot be confused with the actual data value \N (which would be represented as \\N). </p>
-<p> The following special backslash sequences are recognized by <code>COPY FROM</code>: SequenceRepresents\bBackspace (ASCII 8)\fForm feed (ASCII 12)\nNewline (ASCII 10)\rCarriage return (ASCII 13)\tTab (ASCII 9)\vVertical tab (ASCII 11)\<i>digits</i>Backslash followed by one to three octal digits specifies the character with that numeric code\x <i>digits</i>Backslash x followed by one or two hex digits specifies the character with that numeric code Presently, <code>COPY TO</code> will never emit an octal or hex-digits backslash sequence, but it does use the other sequences listed above for those control characters. </p>
-<p> Any other backslashed character that is not mentioned in the above table will be taken to represent itself. However, beware of adding backslashes unnecessarily, since that might accidentally produce a string matching the end-of-data marker (\.) or the null string (\N by default). These strings will be recognized before any other backslash processing is done. </p>
-<p> It is strongly recommended that applications generating <code>COPY</code> data convert data newlines and carriage returns to the \n and \r sequences respectively. At present it is possible to represent a data carriage return by a backslash and carriage return, and to represent a data newline by a backslash and newline. However, these representations might not be accepted in future releases. They are also highly vulnerable to corruption if the <code>COPY</code> file is transferred across different machines (for example, from Unix to Windows or vice versa). </p>
-<p> <code>COPY TO</code> will terminate each row with a Unix-style newline (``\n&#8217;&#8216;). Servers running on Microsoft Windows instead output carriage return/newline (``\r\n&#8217;&#8216;), but only for <code>COPY</code> to a server file; for consistency across platforms, <code>COPY TO STDOUT</code> always sends ``\n&#8217;&#8216; regardless of server platform. <code>COPY FROM</code> can handle lines ending with newlines, carriage returns, or carriage return/newlines. To reduce the risk of error due to un-backslashed newlines or carriage returns that were meant as data, <code>COPY FROM</code> will complain if the line endings in the input are not all alike.  </p>
-<h3>CSV FORMAT</h3>
-<p> This format is used for importing and exporting the Comma Separated Value (CSV) file format used by many other programs, such as spreadsheets. Instead of the escaping used by PostgreSQL&#8217;s standard text mode, it produces and recognizes the common CSV escaping mechanism. </p>
-<p> The values in each record are separated by the DELIMITER character. If the value contains the delimiter character, the QUOTE character, the NULL string, a carriage return, or line feed character, then the whole value is prefixed and suffixed by the QUOTE character, and any occurrence within the value of a QUOTE character or the ESCAPE character is preceded by the escape character. You can also use FORCE QUOTE to force quotes when outputting non-NULL values in specific columns. </p>
-<p> The CSV format has no standard way to distinguish a NULL value from an empty string. PostgreSQL&#8217;s <code>COPY</code> handles this by quoting. A NULL is output as the NULL parameter string and is not quoted, while a non-NULL value matching the NULL parameter string is quoted. For example, with the default settings, a NULL is written as an unquoted empty string, while an empty string data value is written with double quotes (&quot;&quot;). Reading values follows similar rules. You can use FORCE NOT NULL to prevent NULL input comparisons for specific columns. </p>
-<p> Because backslash is not a special character in the CSV format, \., the end-of-data marker, could also appear as a data value. To avoid any misinterpretation, a \. data value appearing as a lone entry on a line is automatically quoted on output, and on input, if quoted, is not interpreted as the end-of-data marker. If you are loading a file created by another application that has a single unquoted column and might have a value of \., you might need to quote that value in the input file. </p>
-<dl>
-<dd> <p> <code>Note:</code> In CSV mode, all characters are significant. A quoted value surrounded by white space, or any characters other than DELIMITER, will include those characters. This can cause errors if you import data from a system that pads CSV lines with white space out to some fixed width. If such a situation arises you might need to preprocess the CSV file to remove the trailing white space, before importing the data into PostgreSQL. </p>
- </dd></dl>
-<dl>
-<dd> <p> <code>Note:</code> CSV mode will both recognize and produce CSV files with quoted values containing embedded carriage returns and line feeds. Thus the files are not strictly one line per table row like text-mode files. </p>
- </dd></dl>
-<dl>
-<dd> <p> <code>Note:</code> Many programs produce strange and occasionally perverse CSV files, so the file format is more a convention than a standard. Thus you might encounter some files that cannot be imported using this mechanism, and <code>COPY</code> might produce files that other programs cannot process. </p>
- </dd></dl>
-<h3>BINARY FORMAT</h3>
-<p> The file format used for <code>COPY BINARY</code> changed in PostgreSQL 7.4. The new format consists of a file header, zero or more tuples containing the row data, and a file trailer. Headers and data are now in network byte order.  </p>
-<h3>FILE HEADER</h3>
-<p> The file header consists of 15 bytes of fixed fields, followed by a variable-length header extension area. The fixed fields are: </p>
-<dl>
-<dt><code>Signature</code></dt>
-<dd> <p> 11-byte sequence PGCOPY\n\377\r\n\0 --- note that the zero byte is a required part of the signature. (The signature is designed to allow easy identification of files that have been munged by a non-8-bit-clean transfer. This signature will be changed by end-of-line-translation filters, dropped zero bytes, dropped high bits, or parity changes.) </p>
- </dd>
-<dt><code>Flags field</code></dt>
-<dd> <p> 32-bit integer bit mask to denote important aspects of the file format. Bits are numbered from 0 (LSB) to 31 (MSB). Note that this field is stored in network byte order (most significant byte first), as are all the integer fields used in the file format. Bits 16-31 are reserved to denote critical file format issues; a reader should abort if it finds an unexpected bit set in this range. Bits 0-15 are reserved to signal backwards-compatible format issues; a reader should simply ignore any unexpected bits set in this range. Currently only one flag bit is defined, and the rest must be zero: </p>
- </dd>
-<dl>
+<p>COPY – copy data between a file and a table</p> <h2>SYNOPSIS</h2>
+<pre><code>COPY table_name [ ( column_name [, ...] ) ]
+    FROM { 'filename' | PROGRAM 'command' | STDIN }
+    [ [ WITH ] ( option [, ...] ) ]
+    [ WHERE condition ]
+COPY { table_name [ ( column_name [, ...] ) ] | ( query ) }
+    TO { 'filename' | PROGRAM 'command' | STDOUT }
+    [ [ WITH ] ( option [, ...] ) ]
+where option can be one of:
+    FORMAT format_name
+    FREEZE [ boolean ]
+    DELIMITER 'delimiter_character'
+    NULL 'null_string'
+    DEFAULT 'default_string'
+    HEADER [ boolean | MATCH ]
+    QUOTE 'quote_character'
+    ESCAPE 'escape_character'
+    FORCE_QUOTE { ( column_name [, ...] ) | * }
+    FORCE_NOT_NULL { ( column_name [, ...] ) | * }
+    FORCE_NULL { ( column_name [, ...] ) | * }
+    ON_ERROR error_action
+    REJECT_LIMIT maxerror
+    ENCODING 'encoding_name'
+    LOG_VERBOSITY verbosity</code></pre><h2>DESCRIPTION</h2>
+<p><b>COPY</b> moves data between PostgreSQL tables and standard file-system files. <b>COPY TO</b> copies the contents of a table <i>to</i> a file, while <b>COPY FROM</b> copies data <i>from</i> a file to a table (appending the data to whatever is in the table already). <b>COPY TO</b> can also copy the results of a <b>SELECT</b> query.</p>
+<p>If a column list is specified, <b>COPY TO</b> copies only the data in the specified columns to the file. For <b>COPY FROM</b>, each field in the file is inserted, in order, into the specified column. Table columns not specified in the <b>COPY FROM</b> column list will receive their default values.</p>
+<p><b>COPY</b> with a file name instructs the PostgreSQL server to directly read from or write to a file. The file must be accessible by the PostgreSQL user (the user ID the server runs as) and the name must be specified from the viewpoint of the server. When PROGRAM is specified, the server executes the given command and reads from the standard output of the program, or writes to the standard input of the program. The command must be specified from the viewpoint of the server, and be executable by the PostgreSQL user. When STDIN or STDOUT is specified, data is transmitted via the connection between the client and the server.</p>
+<p>Each backend running <b>COPY</b> will report its progress in the pg_stat_progress_copy view. See Section 27.4.3 for details.</p>
+<p>By default, <b>COPY</b> will fail if it encounters an error during processing. For use cases where a best-effort attempt at loading the entire file is desired, the ON_ERROR clause can be used to specify some other behavior.</p> <h2>PARAMETERS</h2>
+<p><i>table_name</i></p>
+<p>The name (optionally schema-qualified) of an existing table.</p>
+<p><i>column_name</i></p>
+<p>An optional list of columns to be copied. If no column list is specified, all columns of the table except generated columns will be copied.</p>
+<p><i>query</i></p>
+<p>A <b>SELECT</b>, <b>VALUES</b>, <b>INSERT</b>, <b>UPDATE</b>, <b>DELETE</b>, or <b>MERGE</b> command whose results are to be copied. Note that parentheses are required around the query.</p><p>For <b>INSERT</b>, <b>UPDATE</b>, <b>DELETE</b>, and <b>MERGE</b> queries a RETURNING clause must be provided, and the target relation must not have a conditional rule, nor an ALSO rule, nor an INSTEAD rule that expands to multiple statements.</p> <p><i>filename</i></p>
+<p>The path name of the input or output file. An input file name can be an absolute or relative path, but an output file name must be an absolute path. Windows users might need to use an E'' string and double any backslashes used in the path name.</p>
+<p>PROGRAM</p>
+<p>A command to execute. In <b>COPY FROM</b>, the input is read from standard output of the command, and in <b>COPY TO</b>, the output is written to the standard input of the command.</p><p>Note that the command is invoked by the shell, so if you need to pass any arguments that come from an untrusted source, you must be careful to strip or escape any special characters that might have a special meaning for the shell. For security reasons, it is best to use a fixed command string, or at least avoid including any user input in it.</p> <p>STDIN</p>
+<p>Specifies that input comes from the client application.</p>
+<p>STDOUT</p>
+<p>Specifies that output goes to the client application.</p>
+<p><i>boolean</i></p>
+<p>Specifies whether the selected option should be turned on or off. You can write TRUE, ON, or 1 to enable the option, and FALSE, OFF, or 0 to disable it. The <i>boolean</i> value can also be omitted, in which case TRUE is assumed.</p>
+<p>FORMAT</p>
+<p>Selects the data format to be read or written: text, csv (Comma Separated Values), or binary. The default is text. See File Formats below for details.</p>
+<p>FREEZE</p>
+<p>Requests copying the data with rows already frozen, just as they would be after running the <b>VACUUM FREEZE</b> command. This is intended as a performance option for initial data loading. Rows will be frozen only if the table being loaded has been created or truncated in the current subtransaction, there are no cursors open and there are no older snapshots held by this transaction. It is currently not possible to perform a <b>COPY FREEZE</b> on a partitioned table or foreign table. This option is only allowed in <b>COPY FROM</b>.</p><p>Note that all other sessions will immediately be able to see the data once it has been successfully loaded. This violates the normal rules of MVCC visibility and users should be aware of the potential problems this might cause.</p> <p>DELIMITER</p>
+<p>Specifies the character that separates columns within each row (line) of the file. The default is a tab character in text format, a comma in CSV format. This must be a single one-byte character. This option is not allowed when using binary format.</p>
+<p>NULL</p>
+<p>Specifies the string that represents a null value. The default is \N (backslash-N) in text format, and an unquoted empty string in CSV format. You might prefer an empty string even in text format for cases where you don't want to distinguish nulls from empty strings. This option is not allowed when using binary format.</p>
+<p><br/>
+<b>Note</b>
+<br/>
+When using <b>COPY FROM</b>, any data item that matches this string will be stored as a null value, so you should make sure that you use the same string as you used with <b>COPY TO</b>.</p> <p>DEFAULT</p>
+<p>Specifies the string that represents a default value. Each time the string is found in the input file, the default value of the corresponding column will be used. This option is allowed only in <b>COPY FROM</b>, and only when not using binary format.</p>
+<p>HEADER</p>
+<p>Specifies that the file contains a header line with the names of each column in the file. On output, the first line contains the column names from the table. On input, the first line is discarded when this option is set to true (or equivalent Boolean value). If this option is set to MATCH, the number and names of the columns in the header line must match the actual column names of the table, in order; otherwise an error is raised. This option is not allowed when using binary format. The MATCH option is only valid for <b>COPY FROM</b> commands.</p>
+<p>QUOTE</p>
+<p>Specifies the quoting character to be used when a data value is quoted. The default is double-quote. This must be a single one-byte character. This option is allowed only when using CSV format.</p>
+<p>ESCAPE</p>
+<p>Specifies the character that should appear before a data character that matches the QUOTE value. The default is the same as the QUOTE value (so that the quoting character is doubled if it appears in the data). This must be a single one-byte character. This option is allowed only when using CSV format.</p>
+<p>FORCE_QUOTE</p>
+<p>Forces quoting to be used for all non-NULL values in each specified column. NULL output is never quoted. If * is specified, non-NULL values will be quoted in all columns. This option is allowed only in <b>COPY TO</b>, and only when using CSV format.</p>
+<p>FORCE_NOT_NULL</p>
+<p>Do not match the specified columns' values against the null string. In the default case where the null string is empty, this means that empty values will be read as zero-length strings rather than nulls, even when they are not quoted. If * is specified, the option will be applied to all columns. This option is allowed only in <b>COPY FROM</b>, and only when using CSV format.</p>
+<p>FORCE_NULL</p>
+<p>Match the specified columns' values against the null string, even if it has been quoted, and if a match is found set the value to NULL. In the default case where the null string is empty, this converts a quoted empty string into NULL. If * is specified, the option will be applied to all columns. This option is allowed only in <b>COPY FROM</b>, and only when using CSV format.</p>
+<p>ON_ERROR</p>
+<p>Specifies how to behave when encountering an error converting a column's input value into its data type. An <i>error_action</i> value of stop means fail the command, while ignore means discard the input row and continue with the next one. The default is stop.</p><p>The ignore option is applicable only for <b>COPY FROM</b> when the FORMAT is text or csv.</p>
+<p>A NOTICE message containing the ignored row count is emitted at the end of the <b>COPY FROM</b> if at least one row was discarded. When LOG_VERBOSITY option is set to verbose, a NOTICE message containing the line of the input file and the column name whose input conversion has failed is emitted for each discarded row. When it is set to silent, no message is emitted regarding ignored rows.</p> <p>REJECT_LIMIT</p>
+<p>Specifies the maximum number of errors tolerated while converting a column's input value to its data type, when ON_ERROR is set to ignore. If the input causes more errors than the specified value, the <b>COPY</b> command fails, even with ON_ERROR set to ignore. This clause must be used with ON_ERROR=ignore and <i>maxerror</i> must be positive bigint. If not specified, ON_ERROR=ignore allows an unlimited number of errors, meaning <b>COPY</b> will skip all erroneous data.</p>
+<p>ENCODING</p>
+<p>Specifies that the file is encoded in the <i>encoding_name</i>. If this option is omitted, the current client encoding is used. See the Notes below for more details.</p>
+<p>LOG_VERBOSITY</p>
+<p>Specifies the amount of messages emitted by a <b>COPY</b> command: default, verbose, or silent. If verbose is specified, additional messages are emitted during processing. silent suppresses both verbose and default messages.</p><p>This is currently used in <b>COPY FROM</b> command when ON_ERROR option is set to ignore.</p> <p>WHERE</p>
+<p>The optional WHERE clause has the general form</p> <pre>WHERE <i>condition</i></pre> <p>where <i>condition</i> is any expression that evaluates to a result of type boolean. Any row that does not satisfy this condition will not be inserted to the table. A row satisfies the condition if it returns true when the actual row values are substituted for any variable references.</p>
+<p>Currently, subqueries and generated columns are not allowed in WHERE expressions, and the evaluation does not see any changes made by the <b>COPY</b> itself (this matters when the expression contains calls to VOLATILE functions).</p> <h2>OUTPUTS</h2>
+<p>On successful completion, a <b>COPY</b> command returns a command tag of the form</p>
+ <pre>COPY <i>count</i></pre> <p>The <i>count</i> is the number of rows copied.</p>
 
-<dl>
-<dt><code>Bit 16</code></dt>
-<dd> <p> if 1, OIDs are included in the data; if 0, not </p>
- </dd></dl>
-</dl>
-</dl>
-<dl>
-<dt><code>Header extension area length</code></dt>
-<dd> <p> 32-bit integer, length in bytes of remainder of header, not including self. Currently, this is zero, and the first tuple follows immediately. Future changes to the format might allow additional data to be present in the header. A reader should silently skip over any header extension data it does not know what to do with. </p>
- </dd></dl>
-<p> The header extension area is envisioned to contain a sequence of self-identifying chunks. The flags field is not intended to tell readers what is in the extension area. Specific design of header extension contents is left for a later release. </p>
-<p> This design allows for both backwards-compatible header additions (add header extension chunks, or set low-order flag bits) and non-backwards-compatible changes (set high-order flag bits to signal such changes, and add supporting data to the extension area if needed).  </p>
-<h3>TUPLES</h3>
-<p> Each tuple begins with a 16-bit integer count of the number of fields in the tuple. (Presently, all tuples in a table will have the same count, but that might not always be true.) Then, repeated for each field in the tuple, there is a 32-bit length word followed by that many bytes of field data. (The length word does not include itself, and can be zero.) As a special case, -1 indicates a NULL field value. No value bytes follow in the NULL case. </p>
-<p> There is no alignment padding or any other extra data between fields. </p>
-<p> Presently, all data values in a <code>COPY BINARY</code> file are assumed to be in binary format (format code one). It is anticipated that a future extension might add a header field that allows per-column format codes to be specified. </p>
-<p> To determine the appropriate binary format for the actual tuple data you should consult the PostgreSQL source, in particular the <code>*send</code> and <code>*recv</code> functions for each column&#8217;s data type (typically these functions are found in the <i>src/backend/utils/adt/</i> directory of the source distribution). </p>
-<p> If OIDs are included in the file, the OID field immediately follows the field-count word. It is a normal field except that it&#8217;s not included in the field-count. In particular it has a length word --- this will allow handling of 4-byte vs. 8-byte OIDs without too much pain, and will allow OIDs to be shown as null if that ever proves desirable.  </p>
-<h3>FILE TRAILER</h3>
-<p> The file trailer consists of a 16-bit integer word containing -1. This is easily distinguished from a tuple&#8217;s field-count word. </p>
-<p> A reader should report an error if a field-count word is neither -1 nor the expected number of columns. This provides an extra check against somehow getting out of sync with the data.  </p>
-<h2>EXAMPLES</h2>
-<p> The following example copies a table to the client using the vertical bar (|) as the field delimiter: </p>
-<pre><code>COPY country TO STDOUT WITH DELIMITER '|';
-</code></pre>
-<p> To copy data from a file into the country table: </p>
-<pre><code>COPY country FROM '/usr1/proj/bray/sql/country_data';
-</code></pre>
-<p> To copy into a file just the countries whose names start with &#8216;A&#8217;: </p>
-<pre><code>COPY (SELECT * FROM country WHERE country_name LIKE 'A%') TO '/usr1/proj/bray/sql/a_list_countries.copy';
-</code></pre>
-<p> Here is a sample of data suitable for copying into a table from STDIN: </p>
-<pre><code>AF AFGHANISTAN
-AL ALBANIA
-DZ ALGERIA
-ZM ZAMBIA
-ZW ZIMBABWE
-</code></pre>
-<p> Note that the white space on each line is actually a tab character. </p>
-<p> The following is the same data, output in binary format. The data is shown after filtering through the Unix utility <code>od -c</code>. The table has three columns; the first has type <code><a href="/docs/linux/man/2-char/">char</a>(2)</code>, the second has type <code>text</code>, and the third has type <code>integer</code>. All the rows have a null value in the third column. </p>
-<pre><code>0000000 P G C O P Y \n 377 \r \n \0 \0 \0 \0 \0 \0
-0000020 \0 \0 \0 \0 003 \0 \0 \0 002 A F \0 \0 \0 013 A
-0000040 F G H A N I S T A N 377 377 377 377 \0 003
-0000060 \0 \0 \0 002 A L \0 \0 \0 007 A L B A N I
-0000100 A 377 377 377 377 \0 003 \0 \0 \0 002 D Z \0 \0 \0
-0000120 007 A L G E R I A 377 377 377 377 \0 003 \0 \0
-0000140 \0 002 Z M \0 \0 \0 006 Z A M B I A 377 377
-0000160 377 377 \0 003 \0 \0 \0 002 Z W \0 \0 \0 \b Z I
-0000200 M B A B W E 377 377 377 377 377 377
-</code></pre>
-<h2>COMPATIBILITY</h2>
-<p> There is no <code>COPY</code> statement in the SQL standard. </p>
-<p> The following syntax was used before PostgreSQL version 7.3 and is still supported: </p>
-<pre><code>COPY [ BINARY ] tablename  [ WITH OIDS ]
-    FROM { ' filename ' | STDIN }
-    [ [USING] DELIMITERS ' delimiter ' ]
-    [ WITH NULL AS ' null string ' ]
-COPY [ BINARY ] tablename  [ WITH OIDS ]
-    TO { ' filename ' | STDOUT }
-    [ [USING] DELIMITERS ' delimiter ' ]
-    [ WITH NULL AS ' null string ' ]
-</code></pre>
+<p><br/>
+<b>Note</b>
+</p><p>psql will print this command tag only if the command was not COPY ... TO STDOUT, or the equivalent psql meta-command \copy ... to stdout. This is to prevent confusing the command tag with the data that was just printed.</p>
+ <h2>NOTES</h2>
+<p><b>COPY TO</b> can be used with plain tables and populated materialized views. For example, COPY <i>table</i> TO copies the same rows as SELECT * FROM ONLY <i>table</i>. However it doesn't directly support other relation types, such as partitioned tables, inheritance child tables, or views. To copy all rows from such relations, use COPY (SELECT * FROM <i>table</i>) TO.</p>
+<p><b>COPY FROM</b> can be used with plain, foreign, or partitioned tables or with views that have INSTEAD OF INSERT triggers.</p>
+<p>You must have select privilege on the table whose values are read by <b>COPY TO</b>, and insert privilege on the table into which values are inserted by <b>COPY FROM</b>. It is sufficient to have column privileges on the column(s) listed in the command.</p>
+<p>If row-level security is enabled for the table, the relevant <b>SELECT</b> policies will apply to COPY <i>table</i> TO statements. Currently, <b>COPY FROM</b> is not supported for tables with row-level security. Use equivalent <b>INSERT</b> statements instead.</p>
+<p>Files named in a <b>COPY</b> command are read or written directly by the server, not by the client application. Therefore, they must reside on or be accessible to the database server machine, not the client. They must be accessible to and readable or writable by the PostgreSQL user (the user ID the server runs as), not the client. Similarly, the command specified with PROGRAM is executed directly by the server, not by the client application, must be executable by the PostgreSQL user. <b>COPY</b> naming a file or command is only allowed to database superusers or users who are granted one of the roles pg_read_server_files, pg_write_server_files, or pg_execute_server_program, since it allows reading or writing any file or running a program that the server has privileges to access.</p>
+<p>Do not confuse <b>COPY</b> with the psql instruction <b>\copy</b>. <b>\copy</b> invokes <b>COPY FROM STDIN</b> or <b>COPY TO STDOUT</b>, and then fetches/stores the data in a file accessible to the psql client. Thus, file accessibility and access rights depend on the client rather than the server when <b>\copy</b> is used.</p>
+<p>It is recommended that the file name used in <b>COPY</b> always be specified as an absolute path. This is enforced by the server in the case of <b>COPY TO</b>, but for <b>COPY FROM</b> you do have the option of reading from a file specified by a relative path. The path will be interpreted relative to the working directory of the server process (normally the cluster's data directory), not the client's working directory.</p>
+<p>Executing a command with PROGRAM might be restricted by the operating system's access control mechanisms, such as SELinux.</p>
+<p><b>COPY FROM</b> will invoke any triggers and check constraints on the destination table. However, it will not invoke rules.</p>
+<p>For identity columns, the <b>COPY FROM</b> command will always write the column values provided in the input data, like the <b>INSERT</b> option OVERRIDING SYSTEM VALUE.</p>
+<p><b>COPY</b> input and output is affected by <i>DateStyle</i>. To ensure portability to other PostgreSQL installations that might use non-default <i>DateStyle</i> settings, <i>DateStyle</i> should be set to ISO before using <b>COPY TO</b>. It is also a good idea to avoid dumping data with <i>IntervalStyle</i> set to sql_standard, because negative interval values might be misinterpreted by a server that has a different setting for <i>IntervalStyle</i>.</p>
+<p>Input data is interpreted according to ENCODING option or the current client encoding, and output data is encoded in ENCODING or the current client encoding, even if the data does not pass through the client but is read from or written to a file directly by the server.</p>
+<p>The <b>COPY FROM</b> command physically inserts input rows into the table as it progresses. If the command fails, these rows are left in a deleted state; these rows will not be visible, but still occupy disk space. This might amount to considerable wasted disk space if the failure happened well into a large copy operation. <b>VACUUM</b> should be used to recover the wasted space.</p>
+<p>FORCE_NULL and FORCE_NOT_NULL can be used simultaneously on the same column. This results in converting quoted null strings to null values and unquoted null strings to empty strings.</p> <h2>FILE FORMATS</h2> <h3>Text Format</h3>
+<p>When the text format is used, the data read or written is a text file with one line per table row. Columns in a row are separated by the delimiter character. The column values themselves are strings generated by the output function, or acceptable to the input function, of each attribute's data type. The specified null string is used in place of columns that are null. <b>COPY FROM</b> will raise an error if any line of the input file contains more or fewer columns than are expected.</p>
+<p>End of data can be represented by a line containing just backslash-period (\.). An end-of-data marker is not necessary when reading from a file, since the end of file serves perfectly well; in that context this provision exists only for backward compatibility. However, psql uses \. to terminate a COPY FROM STDIN operation (that is, reading in-line <b>COPY</b> data in an SQL script). In that context the rule is needed to be able to end the operation before the end of the script.</p>
+<p>Backslash characters (\) can be used in the <b>COPY</b> data to quote data characters that might otherwise be taken as row or column delimiters. In particular, the following characters <i>must</i> be preceded by a backslash if they appear as part of a column value: backslash itself, newline, carriage return, and the current delimiter character.</p>
+<p>The specified null string is sent by <b>COPY TO</b> without adding any backslashes; conversely, <b>COPY FROM</b> matches the input against the null string before removing backslashes. Therefore, a null string such as \N cannot be confused with the actual data value \N (which would be represented as \\N).</p>
+<p>The following special backslash sequences are recognized by <b>COPY FROM</b>:</p>
+<table border="1" style="border-style: solid;"> <tr> <td><b>Sequence</b></td> <td><b>Represents</b></td> </tr> <tr> <td>\b</td> <td>Backspace (ASCII 8)</td> </tr> <tr> <td>\f</td> <td>Form feed (ASCII 12)</td> </tr> <tr> <td>\n</td> <td>Newline (ASCII 10)</td> </tr> <tr> <td>\r</td> <td>Carriage return (ASCII 13)</td> </tr> <tr> <td>\t</td> <td>Tab (ASCII 9)</td> </tr> <tr> <td>\v</td> <td>Vertical tab (ASCII 11)</td> </tr> <tr> <td>\<i>digits</i></td> <td>Backslash followed by one to three octal digits specifies the byte with that numeric code</td> </tr> <tr> <td>\x<i>digits</i></td> <td>Backslash x followed by one or two hex digits specifies the byte with that numeric code</td> </tr>
+</table>
+<p>Presently, <b>COPY TO</b> will never emit an octal or hex-digits backslash sequence, but it does use the other sequences listed above for those control characters.</p>
+<p>Any other backslashed character that is not mentioned in the above table will be taken to represent itself. However, beware of adding backslashes unnecessarily, since that might accidentally produce a string matching the end-of-data marker (\.) or the null string (\N by default). These strings will be recognized before any other backslash processing is done.</p>
+<p>It is strongly recommended that applications generating <b>COPY</b> data convert data newlines and carriage returns to the \n and \r sequences respectively. At present it is possible to represent a data carriage return by a backslash and carriage return, and to represent a data newline by a backslash and newline. However, these representations might not be accepted in future releases. They are also highly vulnerable to corruption if the <b>COPY</b> file is transferred across different machines (for example, from Unix to Windows or vice versa).</p>
+<p>All backslash sequences are interpreted after encoding conversion. The bytes specified with the octal and hex-digit backslash sequences must form valid characters in the database encoding.</p>
+<p><b>COPY TO</b> will terminate each row with a Unix-style newline (“\n”). Servers running on Microsoft Windows instead output carriage return/newline (“\r\n”), but only for <b>COPY</b> to a server file; for consistency across platforms, <b>COPY TO STDOUT</b> always sends “\n” regardless of server platform. <b>COPY FROM</b> can handle lines ending with newlines, carriage returns, or carriage return/newlines. To reduce the risk of error due to un-backslashed newlines or carriage returns that were meant as data, <b>COPY FROM</b> will complain if the line endings in the input are not all alike.</p> <h3>CSV Format</h3>
+<p>This format option is used for importing and exporting the Comma- Separated Value (CSV) file format used by many other programs, such as spreadsheets. Instead of the escaping rules used by PostgreSQL's standard text format, it produces and recognizes the common CSV escaping mechanism.</p>
+<p>The values in each record are separated by the DELIMITER character. If the value contains the delimiter character, the QUOTE character, the NULL string, a carriage return, or line feed character, then the whole value is prefixed and suffixed by the QUOTE character, and any occurrence within the value of a QUOTE character or the ESCAPE character is preceded by the escape character. You can also use FORCE_QUOTE to force quotes when outputting non-NULL values in specific columns.</p>
+<p>The CSV format has no standard way to distinguish a NULL value from an empty string. PostgreSQL's <b>COPY</b> handles this by quoting. A NULL is output as the NULL parameter string and is not quoted, while a non-NULL value matching the NULL parameter string is quoted. For example, with the default settings, a NULL is written as an unquoted empty string, while an empty string data value is written with double quotes (&quot;&quot;). Reading values follows similar rules. You can use FORCE_NOT_NULL to prevent NULL input comparisons for specific columns. You can also use FORCE_NULL to convert quoted null string data values to NULL.</p>
+<p>Because backslash is not a special character in the CSV format, the end-of-data marker used in text mode (\.) is not normally treated as special when reading CSV data. An exception is that psql will terminate a COPY FROM STDIN operation (that is, reading in-line <b>COPY</b> data in an SQL script) at a line containing only \., whether it is text or CSV mode.</p>
+
+<p><br/>
+<b>Note</b>
+</p><p>PostgreSQL versions before v18 always recognized unquoted \. as an end-of-data marker, even when reading from a separate file. For compatibility with older versions, <b>COPY TO</b> will quote \. when it's alone on a line, even though this is no longer necessary.</p>
+ 
+<p><br/>
+<b>Note</b>
+</p><p>In CSV format, all characters are significant. A quoted value surrounded by white space, or any characters other than DELIMITER, will include those characters. This can cause errors if you import data from a system that pads CSV lines with white space out to some fixed width. If such a situation arises you might need to preprocess the CSV file to remove the trailing white space, before importing the data into PostgreSQL.</p>
+ 
+<p><br/>
+<b>Note</b>
+</p><p>CSV format will both recognize and produce CSV files with quoted values containing embedded carriage returns and line feeds. Thus the files are not strictly one line per table row like text-format files.</p>
+ 
+<p><br/>
+<b>Note</b>
+</p><p>Many programs produce strange and occasionally perverse CSV files, so the file format is more a convention than a standard. Thus you might encounter some files that cannot be imported using this mechanism, and <b>COPY</b> might produce files that other programs cannot process.</p>
+ <h3>Binary Format</h3>
+<p>The binary format option causes all data to be stored/read as binary format rather than as text. It is somewhat faster than the text and CSV formats, but a binary-format file is less portable across machine architectures and PostgreSQL versions. Also, the binary format is very data type specific; for example it will not work to output binary data from a smallint column and read it into an integer column, even though that would work fine in text format.</p>
+<p>The binary file format consists of a file header, zero or more tuples containing the row data, and a file trailer. Headers and data are in network byte order.</p>
+
+<p><br/>
+<b>Note</b>
+</p><p>PostgreSQL releases before 7.4 used a different binary file format.</p>
+ <p><b>File Header</b> <br/>
+</p> <p>The file header consists of 15 bytes of fixed fields, followed by a variable-length header extension area. The fixed fields are:</p>
+<p>Signature</p>
+<p>11-byte sequence PGCOPY\n\377\r\n\0 — note that the zero byte is a required part of the signature. (The signature is designed to allow easy identification of files that have been munged by a non-8-bit-clean transfer. This signature will be changed by end-of-line-translation filters, dropped zero bytes, dropped high bits, or parity changes.)</p>
+<p>Flags field</p>
+<p>32-bit integer bit mask to denote important aspects of the file format. Bits are numbered from 0 (LSB) to 31 (MSB). Note that this field is stored in network byte order (most significant byte first), as are all the integer fields used in the file format. Bits 16–31 are reserved to denote critical file format issues; a reader should abort if it finds an unexpected bit set in this range. Bits 0–15 are reserved to signal backwards-compatible format issues; a reader should simply ignore any unexpected bits set in this range. Currently only one flag bit is defined, and the rest must be zero:</p><p>Bit 16</p>
+<p>If 1, OIDs are included in the data; if 0, not. Oid system columns are not supported in PostgreSQL anymore, but the format still contains the indicator.</p> <p>Header extension area length</p>
+<p>32-bit integer, length in bytes of remainder of header, not including self. Currently, this is zero, and the first tuple follows immediately. Future changes to the format might allow additional data to be present in the header. A reader should silently skip over any header extension data it does not know what to do with.</p>
+<p>The header extension area is envisioned to contain a sequence of self-identifying chunks. The flags field is not intended to tell readers what is in the extension area. Specific design of header extension contents is left for a later release.</p>
+<p>This design allows for both backwards-compatible header additions (add header extension chunks, or set low-order flag bits) and non-backwards-compatible changes (set high-order flag bits to signal such changes, and add supporting data to the extension area if needed).</p> <p><b>Tuples</b> <br/>
+</p> <p>Each tuple begins with a 16-bit integer count of the number of fields in the tuple. (Presently, all tuples in a table will have the same count, but that might not always be true.) Then, repeated for each field in the tuple, there is a 32-bit length word followed by that many bytes of field data. (The length word does not include itself, and can be zero.) As a special case, -1 indicates a NULL field value. No value bytes follow in the NULL case.</p>
+<p>There is no alignment padding or any other extra data between fields.</p>
+<p>Presently, all data values in a binary-format file are assumed to be in binary format (format code one). It is anticipated that a future extension might add a header field that allows per-column format codes to be specified.</p>
+<p>To determine the appropriate binary format for the actual tuple data you should consult the PostgreSQL source, in particular the <b>*send</b> and <b>*recv</b> functions for each column's data type (typically these functions are found in the src/backend/utils/adt/ directory of the source distribution).</p>
+<p>If OIDs are included in the file, the OID field immediately follows the field-count word. It is a normal field except that it's not included in the field-count. Note that oid system columns are not supported in current versions of PostgreSQL.</p> <p><b>File Trailer</b> <br/>
+</p> <p>The file trailer consists of a 16-bit integer word containing -1. This is easily distinguished from a tuple's field-count word.</p>
+<p>A reader should report an error if a field-count word is neither -1 nor the expected number of columns. This provides an extra check against somehow getting out of sync with the data.</p> <h2>EXAMPLES</h2>
+<p>The following example copies a table to the client using the vertical bar (|) as the field delimiter:</p>
+ <pre>COPY country TO STDOUT (DELIMITER '|');</pre> <p>To copy data from a file into the country table:</p>
+ <pre>COPY country FROM '/usr1/proj/bray/sql/country_data';</pre> <p>To copy into a file just the countries whose names start with 'A':</p>
+ <pre>COPY (SELECT * FROM country WHERE country_name LIKE 'A%') TO '/usr1/proj/bray/sql/a_list_countries.copy';</pre> <p>To copy into a compressed file, you can pipe the output through an external compression program:</p>
+ <pre>COPY country TO PROGRAM 'gzip &gt; /usr1/proj/bray/sql/country_data.gz';</pre> <p>Here is a sample of data suitable for copying into a table from STDIN:</p>
+ <pre>AF      AFGHANISTAN
+AL      ALBANIA
+DZ      ALGERIA
+ZM      ZAMBIA
+ZW      ZIMBABWE</pre> <p>Note that the white space on each line is actually a tab character.</p>
+<p>The following is the same data, output in binary format. The data is shown after filtering through the Unix utility <b>od -c</b>. The table has three columns; the first has type char(2), the second has type text, and the third has type integer. All the rows have a null value in the third column.</p>
+ <pre>0000000   P   G   C   O   P   Y  \n 377  \r  \n  \0  \0  \0  \0  \0  \0
+0000020  \0  \0  \0  \0 003  \0  \0  \0 002   A   F  \0  \0  \0 013   A
+0000040   F   G   H   A   N   I   S   T   A   N 377 377 377 377  \0 003
+0000060  \0  \0  \0 002   A   L  \0  \0  \0 007   A   L   B   A   N   I
+0000100   A 377 377 377 377  \0 003  \0  \0  \0 002   D   Z  \0  \0  \0
+0000120 007   A   L   G   E   R   I   A 377 377 377 377  \0 003  \0  \0
+0000140  \0 002   Z   M  \0  \0  \0 006   Z   A   M   B   I   A 377 377
+0000160 377 377  \0 003  \0  \0  \0 002   Z   W  \0  \0  \0  \b   Z   I
+0000200   M   B   A   B   W   E 377 377 377 377 377 377</pre> <h2>COMPATIBILITY</h2>
+<p>There is no <b>COPY</b> statement in the SQL standard.</p>
+<p>The following syntax was used before PostgreSQL version 9.0 and is still supported:</p>
+ <pre>COPY <i>table_name</i> [ ( <i>column_name</i> [, ...] ) ]
+    FROM { '<i>filename</i>' | STDIN }
+    [ [ WITH ]
+          [ BINARY ]
+          [ DELIMITER [ AS ] '<i>delimiter_character</i>' ]
+          [ NULL [ AS ] '<i>null_string</i>' ]
+          [ CSV [ HEADER ]
+                [ QUOTE [ AS ] '<i>quote_character</i>' ]
+                [ ESCAPE [ AS ] '<i>escape_character</i>' ]
+                [ FORCE NOT NULL <i>column_name</i> [, ...] ] ] ]
+COPY { <i>table_name</i> [ ( <i>column_name</i> [, ...] ) ] | ( <i>query</i> ) }
+    TO { '<i>filename</i>' | STDOUT }
+    [ [ WITH ]
+          [ BINARY ]
+          [ DELIMITER [ AS ] '<i>delimiter_character</i>' ]
+          [ NULL [ AS ] '<i>null_string</i>' ]
+          [ CSV [ HEADER ]
+                [ QUOTE [ AS ] '<i>quote_character</i>' ]
+                [ ESCAPE [ AS ] '<i>escape_character</i>' ]
+                [ FORCE QUOTE { <i>column_name</i> [, ...] | * } ] ] ]</pre> <p>Note that in this syntax, BINARY and CSV are treated as independent keywords, not as arguments of a FORMAT option.</p>
+<p>The following syntax was used before PostgreSQL version 7.3 and is still supported:</p>
+ <pre>COPY [ BINARY ] <i>table_name</i>
+    FROM { '<i>filename</i>' | STDIN }
+    [ [USING] DELIMITERS '<i>delimiter_character</i>' ]
+    [ WITH NULL AS '<i>null_string</i>' ]
+COPY [ BINARY ] <i>table_name</i>
+    TO { '<i>filename</i>' | STDOUT }
+    [ [USING] DELIMITERS '<i>delimiter_character</i>' ]
+    [ WITH NULL AS '<i>null_string</i>' ]</pre> <h2>SEE ALSO</h2>
+<p>Section 27.4.3</p>
