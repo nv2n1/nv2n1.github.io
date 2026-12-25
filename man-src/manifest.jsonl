@@ -901,7 +901,7 @@
 {"id": 291908, "section": "1", "name": "booldnf", "url": "/docs/linux/man/1-booldnf/", "title": "booldnf(1)", "description": "booldnf – converts a boolean expression to the DNF"}
 {"id": 291909, "section": "1", "name": "bootconf", "url": "/docs/linux/man/1-bootconf/", "title": "bootconf(1)", "description": "bootconf – bootconf"}
 {"id": 291910, "section": "1", "name": "bootctl", "url": "/docs/linux/man/1-bootctl/", "title": "bootctl(1)", "description": "bootctl – Control EFI firmware boot settings and manage boot loader"}
-{"id": 291911, "section": "1", "name": "borg", "url": "/docs/linux/man/1-borg/", "title": "borg(1)", "description": "borg – BorgBackup is a deduplicating backup program with optional compression and authenticated encryption."}
+{"id": 291911, "section": "1", "name": "borg", "url": "/docs/linux/man/1-borg/", "title": "borg(1)", "description": "borg – deduplicating and encrypting backup tool"}
 {"id": 291912, "section": "1", "name": "bournal", "url": "/docs/linux/man/1-bournal/", "title": "bournal(1)", "description": "bournal – When nobody else cares what you have to say!"}
 {"id": 291913, "section": "1", "name": "boxes", "url": "/docs/linux/man/1-boxes/", "title": "boxes(1)", "description": "boxes – text mode box and comment drawing filter"}
 {"id": 291914, "section": "1", "name": "bput", "url": "/docs/linux/man/1-bput/", "title": "bput(1)", "description": "axgetput – upload or download files via AX.25 / axspawn Linux login session."}
@@ -1206,8 +1206,8 @@
 {"id": 292213, "section": "1", "name": "cftp", "url": "/docs/linux/man/1-cftp/", "title": "cftp(1)", "description": "cftp – Conch command-line SFTP client"}
 {"id": 292214, "section": "1", "name": "cfv", "url": "/docs/linux/man/1-cfv/", "title": "cfv(1)", "description": "cfv – Verify file consistency with .sfv, .csv, .crc, .md5, md5sum, sha1sum, .torrent, par, or par2 files"}
 {"id": 292215, "section": "1", "name": "cg_annotate", "url": "/docs/linux/man/1-cg_annotate/", "title": "cg_annotate(1)", "description": "cg_annotate – post-processing tool for Cachegrind"}
-{"id": 292216, "section": "1", "name": "cg_diff", "url": "/docs/linux/man/1-cg_diff/", "title": "cg_diff(1)", "description": "cg_diff – compares two Cachegrind output files"}
-{"id": 292217, "section": "1", "name": "cg_merge", "url": "/docs/linux/man/1-cg_merge/", "title": "cg_merge(1)", "description": "cg_merge – merges multiple Cachegrind output files into one"}
+{"id": 292216, "section": "1", "name": "cg_diff", "url": "/docs/linux/man/1-cg_diff/", "title": "cg_diff(1)", "description": "cg_diff – (deprecated) diffs two Cachegrind output files"}
+{"id": 292217, "section": "1", "name": "cg_merge", "url": "/docs/linux/man/1-cg_merge/", "title": "cg_merge(1)", "description": "cg_merge – (deprecated) merges multiple Cachegrind output files into one"}
 {"id": 292218, "section": "1", "name": "cgcc", "url": "/docs/linux/man/1-cgcc/", "title": "cgcc(1)", "description": "cgcc – Compiler wrapper to run Sparse after compiling"}
 {"id": 292219, "section": "1", "name": "cgclassify", "url": "/docs/linux/man/1-cgclassify/", "title": "cgclassify(1)", "description": "cgclassify – move running task(s) to given cgroups"}
 {"id": 292220, "section": "1", "name": "cgclear", "url": "/docs/linux/man/1-cgclear/", "title": "cgclear(1)", "description": "cgclear – unload the cgroup filesystem"}
@@ -1270,7 +1270,7 @@
 {"id": 292277, "section": "1", "name": "chmoddic", "url": "/docs/linux/man/1-chmoddic/", "title": "chmoddic(1)", "description": ""}
 {"id": 292278, "section": "1", "name": "choom", "url": "/docs/linux/man/1-choom/", "title": "choom(1)", "description": "choom – display or adjust OOM-killer score"}
 {"id": 292279, "section": "1", "name": "chromium-browser", "url": "/docs/linux/man/1-chromium-browser/", "title": "chromium-browser(1)", "description": "chromium-browser – the web browser from Google"}
-{"id": 292280, "section": "1", "name": "chronic", "url": "/docs/linux/man/1-chronic/", "title": "chronic(1)", "description": ""}
+{"id": 292280, "section": "1", "name": "chronic", "url": "/docs/linux/man/1-chronic/", "title": "chronic(1)", "description": "chronic – runs a command quietly unless it fails"}
 {"id": 292281, "section": "1", "name": "chrony", "url": "/docs/linux/man/1-chrony/", "title": "chrony(1)", "description": "chrony – programs for keeping computer clocks accurate"}
 {"id": 292282, "section": "1", "name": "chronyc", "url": "/docs/linux/man/1-chronyc/", "title": "chronyc(1)", "description": "chronyc – command-line interface for chrony daemon"}
 {"id": 292283, "section": "1", "name": "chroot", "url": "/docs/linux/man/1-chroot/", "title": "chroot(1)", "description": "chroot – run command or interactive shell with special root directory"}
@@ -1658,7 +1658,7 @@
 {"id": 292665, "section": "1", "name": "csdiff", "url": "/docs/linux/man/1-csdiff/", "title": "csdiff(1)", "description": "csdiff – manual page for csdiff 1.3.2"}
 {"id": 292666, "section": "1", "name": "csepdjvu", "url": "/docs/linux/man/1-csepdjvu/", "title": "csepdjvu(1)", "description": "csepdjvu – DjVu encoder for separated data files."}
 {"id": 292667, "section": "1", "name": "csgrep", "url": "/docs/linux/man/1-csgrep/", "title": "csgrep(1)", "description": "csgrep – filter the list of defects by the specified regex-based predicates"}
-{"id": 292668, "section": "1", "name": "csh", "url": "/docs/linux/man/1-csh/", "title": "csh(1)", "description": "csh – a shell (command interpreter) with C-like syntax"}
+{"id": 292668, "section": "1", "name": "csh", "url": "/docs/linux/man/1-csh/", "title": "csh(1)", "description": "tcsh – C shell with file name completion and command line editing"}
 {"id": 292669, "section": "1", "name": "csharp", "url": "/docs/linux/man/1-csharp/", "title": "csharp(1)", "description": "csharp, gsharp – Interactive C# Shell"}
 {"id": 292670, "section": "1", "name": "cshost", "url": "/docs/linux/man/1-cshost/", "title": "cshost(1)", "description": ""}
 {"id": 292671, "section": "1", "name": "cshtml", "url": "/docs/linux/man/1-cshtml/", "title": "cshtml(1)", "description": "cshtml – manual page for cshtml 1.3.2"}
@@ -1841,8 +1841,8 @@
 {"id": 292848, "section": "1", "name": "dbformmail", "url": "/docs/linux/man/1-dbformmail/", "title": "dbformmail(1)", "description": "dbformmail – write a shell script that will send e-mail to many people"}
 {"id": 292849, "section": "1", "name": "dbgen", "url": "/docs/linux/man/1-dbgen/", "title": "dbgen(1)", "description": "dbgen.pl – Random LDIF database creator"}
 {"id": 292850, "section": "1", "name": "dbgen-pl", "url": "/docs/linux/man/1-dbgen-pl/", "title": "dbgen-pl(1)", "description": "dbgen.pl – Random LDIF database creator"}
-{"id": 292851, "section": "1", "name": "dbilogstrip", "url": "/docs/linux/man/1-dbilogstrip/", "title": "dbilogstrip(1)", "description": ""}
-{"id": 292852, "section": "1", "name": "dbiprof", "url": "/docs/linux/man/1-dbiprof/", "title": "dbiprof(1)", "description": ""}
+{"id": 292851, "section": "1", "name": "dbilogstrip", "url": "/docs/linux/man/1-dbilogstrip/", "title": "dbilogstrip(1)", "description": "dbilogstrip – filter to normalize DBI trace logs for diff'ing"}
+{"id": 292852, "section": "1", "name": "dbiprof", "url": "/docs/linux/man/1-dbiprof/", "title": "dbiprof(1)", "description": "dbiprof – command-line client for DBI::ProfileData"}
 {"id": 292853, "section": "1", "name": "dbiproxy", "url": "/docs/linux/man/1-dbiproxy/", "title": "dbiproxy(1)", "description": "dbiproxy – A proxy server for the DBD::Proxy driver"}
 {"id": 292854, "section": "1", "name": "dbjoin", "url": "/docs/linux/man/1-dbjoin/", "title": "dbjoin(1)", "description": "dbjoin – join two tables on common columns"}
 {"id": 292855, "section": "1", "name": "dblatex", "url": "/docs/linux/man/1-dblatex/", "title": "dblatex(1)", "description": "dblatex – convert DocBook to LaTeX, DVI, PostScript, and PDF"}
@@ -2122,7 +2122,7 @@
 {"id": 293129, "section": "1", "name": "discount-theme", "url": "/docs/linux/man/1-discount-theme/", "title": "discount-theme(1)", "description": "theme – create a web page from a template file"}
 {"id": 293130, "section": "1", "name": "disdvi", "url": "/docs/linux/man/1-disdvi/", "title": "disdvi(1)", "description": "disdvi – `disassemble' a (p)TeX or XeTeX DVI file"}
 {"id": 293131, "section": "1", "name": "disktype", "url": "/docs/linux/man/1-disktype/", "title": "disktype(1)", "description": "disktype – disk format detector"}
-{"id": 293132, "section": "1", "name": "dislocate", "url": "/docs/linux/man/1-dislocate/", "title": "dislocate(1)", "description": "Dislocate – disconnect and reconnect processes"}
+{"id": 293132, "section": "1", "name": "dislocate", "url": "/docs/linux/man/1-dislocate/", "title": "dislocate(1)", "description": "dislocate – disconnect and reconnect processes"}
 {"id": 293133, "section": "1", "name": "dislocker-file", "url": "/docs/linux/man/1-dislocker-file/", "title": "dislocker-file(1)", "description": "Dislocker file – Read BitLocker encrypted volumes under Linux, OSX and FreeBSD."}
 {"id": 293134, "section": "1", "name": "dislocker-find", "url": "/docs/linux/man/1-dislocker-find/", "title": "dislocker-find(1)", "description": "Dislocker find – Find BitLocker-encrypted volumes."}
 {"id": 293135, "section": "1", "name": "dislocker-fuse", "url": "/docs/linux/man/1-dislocker-fuse/", "title": "dislocker-fuse(1)", "description": "Dislocker fuse – Read/write BitLocker encrypted volumes under Linux, OSX and FreeBSD."}
@@ -2484,7 +2484,7 @@
 {"id": 293491, "section": "1", "name": "doxygen", "url": "/docs/linux/man/1-doxygen/", "title": "doxygen(1)", "description": "doxygen – documentation system for various programming languages"}
 {"id": 293492, "section": "1", "name": "doxyindexer", "url": "/docs/linux/man/1-doxyindexer/", "title": "doxyindexer(1)", "description": "doxyindexer – creates a search index from raw search data"}
 {"id": 293493, "section": "1", "name": "doxysearch-cgi", "url": "/docs/linux/man/1-doxysearch-cgi/", "title": "doxysearch-cgi(1)", "description": "doxysearch.cgi – search engine used for searching in doxygen documentation."}
-{"id": 293494, "section": "1", "name": "doxysearch", "url": "/docs/linux/man/1-doxysearch/", "title": "doxysearch(1)", "description": "doxysearch.cgi – search engine used for searching in doxygen documentation."}
+{"id": 293494, "section": "1", "name": "doxysearch", "url": "/docs/linux/man/1-doxysearch/", "title": "doxysearch(1)", "description": "doxysearch.cgi – search engine for Doxygen documentation"}
 {"id": 293495, "section": "1", "name": "doxytag", "url": "/docs/linux/man/1-doxytag/", "title": "doxytag(1)", "description": "doxytag – generates a tag file and/or a search index for a set of HTML files"}
 {"id": 293496, "section": "1", "name": "doxywizard", "url": "/docs/linux/man/1-doxywizard/", "title": "doxywizard(1)", "description": "doxywizard – a tool to configure and run doxygen on your source files"}
 {"id": 293497, "section": "1", "name": "dpbindic", "url": "/docs/linux/man/1-dpbindic/", "title": "dpbindic(1)", "description": "dpbindic – Convert a binary-form dictionary into a text-form dictionary"}
