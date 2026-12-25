@@ -3335,7 +3335,7 @@
 {"id": 294346, "section": "1", "name": "ffmvforce", "url": "/docs/linux/man/1-ffmvforce/", "title": "ffmvforce(1)", "description": "ffmvforce – force orientation test for force-feedback devices"}
 {"id": 294347, "section": "1", "name": "ffplay-all", "url": "/docs/linux/man/1-ffplay-all/", "title": "ffplay-all(1)", "description": "ffplay – FFplay media player"}
 {"id": 294348, "section": "1", "name": "ffplay", "url": "/docs/linux/man/1-ffplay/", "title": "ffplay(1)", "description": "ffplay – FFplay media player"}
-{"id": 294349, "section": "1", "name": "ffprobe-all", "url": "/docs/linux/man/1-ffprobe-all/", "title": "ffprobe-all(1)", "description": ""}
+{"id": 294349, "section": "1", "name": "ffprobe-all", "url": "/docs/linux/man/1-ffprobe-all/", "title": "ffprobe-all(1)", "description": "ffprobe – ffprobe media prober"}
 {"id": 294350, "section": "1", "name": "ffprobe", "url": "/docs/linux/man/1-ffprobe/", "title": "ffprobe(1)", "description": "ffprobe – ffprobe media prober"}
 {"id": 294351, "section": "1", "name": "ffserver-all", "url": "/docs/linux/man/1-ffserver-all/", "title": "ffserver-all(1)", "description": ""}
 {"id": 294352, "section": "1", "name": "ffserver", "url": "/docs/linux/man/1-ffserver/", "title": "ffserver(1)", "description": "ffserver – ffserver video server"}
