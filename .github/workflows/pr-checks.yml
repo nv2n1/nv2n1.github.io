@@ -30,7 +30,9 @@ jobs:
 
       - name: Fetch base branch
         if: github.event_name == 'pull_request'
-        run: git fetch --no-tags --depth=1 origin "${{ github.base_ref }}:refs/remotes/origin/${{ github.base_ref }}"
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: git fetch --no-tags --depth=1 origin "${BASE_REF}:refs/remotes/origin/${BASE_REF}"
 
       - name: Run refresh-man-pages unit tests
         run: python3 -m unittest discover -s scripts/refresh-man-pages -p "test_*.py" -v
@@ -40,4 +42,6 @@ jobs:
 
       - name: Run deterministic PR guardrails
         if: github.event_name == 'pull_request'
-        run: python3 scripts/ci/check_pr.py --base "origin/${{ github.base_ref }}"
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: python3 scripts/ci/check_pr.py --base "origin/${BASE_REF}"

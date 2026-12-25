@@ -112,18 +112,34 @@ def check_man_pages(repo, base_ref, changed_items):
         (st, p) for st, p in changed_items
         if st in ("A", "M") and MAN_MD_RE.match(p)
     ]
+    deleted_man_files = [
+        p for st, p in changed_items
+        if st == "D" and MAN_MD_RE.match(p)
+    ]
     manifest_touched = any(p == "man-src/manifest.jsonl" for _, p in changed_items)
     state_touched = any(
         p.startswith("scripts/refresh-man-pages/refresh-state/")
         for _, p in changed_items
     )
 
-    if not (man_md_files or manifest_touched or state_touched):
+    if not (man_md_files or deleted_man_files or manifest_touched or state_touched):
         return errors
 
     manifest_path = os.path.join(repo, "man-src", "manifest.jsonl")
-    m_errs, by_url, _ = check_manifest_integrity(manifest_path)
+    m_errs, by_url, by_sec_name = check_manifest_integrity(manifest_path)
     errors.extend(m_errs)
+
+    # Deleted man pages must not leave orphaned entries in manifest.jsonl
+    for rel in deleted_man_files:
+        m = MAN_MD_RE.match(rel)
+        if not m:
+            continue
+        sec, _, name = m.groups()
+        url = f"/docs/linux/man/{sec}-{name}/"
+        if url in by_url or (sec, name.lower()) in by_sec_name:
+            errors.append(
+                f"{rel}: deleted man page still present in man-src/manifest.jsonl ({url})"
+            )
 
     # Check newly added manifest entries point to existing .md files on disk
     if manifest_touched:
@@ -208,6 +224,11 @@ def check_man_pages(repo, base_ref, changed_items):
         p for st, p in changed_items
         if st in ("A", "M") and STATE_FILE_RE.match(p)
     ]
+    if len(man_md_files) >= 5 and not added_state_files:
+        errors.append(
+            f"PR modifies {len(man_md_files)} man pages without adding/updating "
+            f"a scripts/refresh-man-pages/refresh-state/bulk-*.state file"
+        )
     if added_state_files:
         state_specs = set()
         for rel in added_state_files:
@@ -244,8 +265,11 @@ def _parse_post_date(val):
     val = val.strip().strip('"').strip("'")
     for fmt in (
         "%Y-%m-%d %H:%M:%S %z",
+        "%Y-%m-%d %H:%M %z",
         "%Y-%m-%dT%H:%M:%S%z",
+        "%Y-%m-%dT%H:%M%z",
         "%Y-%m-%d %H:%M:%S",
+        "%Y-%m-%d %H:%M",
         "%Y-%m-%d",
     ):
         try:

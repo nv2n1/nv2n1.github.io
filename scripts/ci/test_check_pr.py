@@ -120,6 +120,36 @@ class CheckPrManTests(unittest.TestCase):
             self.assertIn("0-byte file", joined)
             self.assertIn("missing from scripts/refresh-man-pages/refresh-state/bulk-002.state", joined)
 
+    def test_catches_deleted_man_page_with_orphaned_manifest_entry(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            _init_repo(tmp)
+            os.remove(os.path.join(tmp, "man-src/1/f/foo.md"))
+            _git(tmp, "add", "-A")
+            _git(tmp, "commit", "-m", "delete foo without updating manifest")
+            changed = check_pr.get_changed_files(tmp, "HEAD~1")
+            errs = check_pr.check_man_pages(tmp, "HEAD~1", changed)
+            self.assertTrue(any("deleted man page still present" in e for e in errs), errs)
+
+    def test_catches_bulk_pr_missing_state_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            _init_repo(tmp)
+            mpath = os.path.join(tmp, "man-src/manifest.jsonl")
+            with open(mpath, "a", encoding="utf-8") as f:
+                for idx in range(2, 7):
+                    name = f"tool{idx}"
+                    rec = {
+                        "id": idx, "section": "1", "name": name,
+                        "url": f"/docs/linux/man/1-{name}/",
+                        "title": f"{name}(1)", "description": f"{name} \u2013 demo",
+                    }
+                    f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+                    _write(os.path.join(tmp, f"man-src/1/t/{name}.md"), _make_man_md(name=name, desc=f"{name} \u2013 demo"))
+            _git(tmp, "add", "-A")
+            _git(tmp, "commit", "-m", "bulk add 5 pages without state file")
+            changed = check_pr.get_changed_files(tmp, "HEAD~1")
+            errs = check_pr.check_man_pages(tmp, "HEAD~1", changed)
+            self.assertTrue(any("without adding/updating" in e for e in errs), errs)
+
 
 class CheckPrBlogTests(unittest.TestCase):
     def test_valid_post_passes(self):
@@ -129,6 +159,17 @@ class CheckPrBlogTests(unittest.TestCase):
                 os.path.join(tmp, rel),
                 '---\ntitle: "My Post"\ndate: 2026-12-20 00:30:00 +0000\n'
                 'categories: [linux]\ncanonical: /my-post/\nurl: /my-post/\n---\n\nHello world.\n',
+            )
+            now = datetime(2026, 12, 25, 0, 0, tzinfo=timezone.utc)
+            self.assertEqual(check_pr.check_blog_posts(tmp, [("A", rel)], now_utc=now), [])
+
+    def test_minute_precision_post_date_passes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            rel = "content/posts/2026-12-20-min-date.md"
+            _write(
+                os.path.join(tmp, rel),
+                '---\ntitle: "Min Date"\ndate: 2026-12-20 00:30 +0000\n'
+                'categories: [linux]\ncanonical: /min-date/\nurl: /min-date/\n---\n\nHello.\n',
             )
             now = datetime(2026, 12, 25, 0, 0, tzinfo=timezone.utc)
             self.assertEqual(check_pr.check_blog_posts(tmp, [("A", rel)], now_utc=now), [])
