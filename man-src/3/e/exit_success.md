@@ -40,4 +40,4 @@ main(int argc, char *argv[])
     exit(EXIT_SUCCESS);
 }
 </pre> <h2>SEE ALSO</h2>
-<p><b><a href="/docs/linux/man/3-exit/">exit</a></b>(3), <b>sysexits.h</b>(3head)</p>
+<p><b><a href="/docs/linux/man/3-exit/">exit</a></b>(3), <b><a href="/docs/linux/man/3-sysexits-h/">sysexits.h</a></b>(3head)</p>

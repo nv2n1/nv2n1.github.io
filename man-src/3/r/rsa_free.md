@@ -4,81 +4,17 @@ name: "rsa_free"
 section: "3"
 letter: "r"
 url: "/docs/linux/man/3-rsa_free/"
-description: "RSA functions –"
+description: "RSA_new, RSA_free – allocate and free RSA objects"
 ---
 
-<p>RSA functions &#8211; </p>
-<h3>Functions</h3>
-<p>RSA * <code>RSA_new</code> (void) </p>
-<p> RSA * <code>RSA_new_method</code> (ENGINE *engine) </p>
-<p> void <code>RSA_free</code> (RSA *rsa) </p>
-<p> int <code>RSA_up_ref</code> (RSA *rsa) </p>
-<p> const RSA_METHOD * <code>RSA_get_method</code> (const RSA *rsa) </p>
-<p> int <code>RSA_set_method</code> (RSA *rsa, const RSA_METHOD *method) </p>
-<p> int <code>RSA_set_app_data</code> (RSA *rsa, void *arg) </p>
-<p> void * <code>RSA_get_app_data</code> (const RSA *rsa) </p>
-<h2>Detailed Description</h2>
-<p>See the <code>RSA -- public-key cryptography</code> for description and examples.</p>
-<h2>Function Documentation</h2>
-<h3>void RSA_free (RSA *rsa)</h3>
-<p>Free an allocation RSA object. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>rsa</i> the RSA object to free.</dd></dl>
-<h3>void* RSA_get_app_data (const RSA *rsa)</h3>
-<p>Get the application data for the RSA object. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>rsa</i> the rsa object to get the parameter for</dd></dl>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>the data object</dd></dl>
-<h3>const RSA_METHOD* RSA_get_method (const RSA *rsa)</h3>
-<p>Return the RSA_METHOD used for this RSA object. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>rsa</i> the object to get the method from.</dd></dl>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>the method used for this RSA object.</dd></dl>
-<h3>RSA* RSA_new (void)</h3>
-<p>Same as <code>RSA_new_method()</code> using NULL as engine. </p>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>a newly allocated RSA object. Free with <code>RSA_free()</code>.</dd></dl>
-<h3>RSA* RSA_new_method (ENGINE *engine)</h3>
-<p>Allocate a new RSA object using the engine, if NULL is specified as the engine, use the default RSA engine as returned by ENGINE_get_default_RSA(). </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>engine</i> Specific what ENGINE RSA provider should be used.</dd></dl>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>a newly allocated RSA object. Free with <code>RSA_free()</code>.</dd></dl>
-<h3>int RSA_set_app_data (RSA *rsa, void *arg)</h3>
-<p>Set the application data for the RSA object. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>rsa</i> the rsa object to set the parameter for<br/>
- <i>arg</i> the data object to store</dd></dl>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>1 on success.</dd></dl>
-<h3>int RSA_set_method (RSA *rsa, const RSA_METHOD *method)</h3>
-<p>Set a new method for the RSA keypair. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>rsa</i> rsa parameter.<br/>
- <i>method</i> the new method for the RSA parameter.</dd></dl>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>1 on success.</dd></dl>
-<h3>int RSA_up_ref (RSA *rsa)</h3>
-<p>Add an extra reference to the RSA object. The object should be free with <code>RSA_free()</code> to drop the reference. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>rsa</i> the object to add reference counting too.</dd></dl>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>the current reference count, can&#8217;t safely be used except for debug printing.</dd></dl>
-<h2>Author</h2>
-<p>Generated automatically by Doxygen for Heimdal crypto library from the source code.</p>
+<p>RSA_new, RSA_free – allocate and free RSA objects</p> <h2>SYNOPSIS</h2>
+<pre><code> #include &lt;openssl/rsa.h&gt;</code></pre><p>The following functions have been deprecated since OpenSSL 3.0, and can be hidden entirely by defining OPENSSL_API_COMPAT with a suitable version value, see openssl_user_macros(7):</p><pre><code> RSA *RSA_new(void);
+ void RSA_free(RSA *rsa);</code></pre><h2>DESCRIPTION</h2>
+<p><b>RSA_new()</b> allocates and initializes an <b>RSA</b> structure. It is equivalent to calling RSA_new_method(NULL).</p>
+<p><b>RSA_free()</b> frees the <b>RSA</b> structure and its components. The key is erased before the memory is returned to the system. If <b>rsa</b> is NULL nothing is done.</p> <h2>RETURN VALUES</h2>
+<p>If the allocation fails, <b>RSA_new()</b> returns <b>NULL</b> and sets an error code that can be obtained by <b>ERR_get_error</b>(3). Otherwise it returns a pointer to the newly allocated structure.</p>
+<p><b>RSA_free()</b> returns no value.</p> <h2>SEE ALSO</h2>
+<p><b>ERR_get_error</b>(3), <b>RSA_generate_key</b>(3), <b><a href="/docs/linux/man/3-rsa_new_method/">RSA_new_method</a></b>(3)</p> <h2>HISTORY</h2>
+<p>All functions described here were deprecated in OpenSSL 3.0. For replacement see <b>EVP_PKEY-RSA</b>(7).</p> <h2>COPYRIGHT</h2>
+<p>Copyright 2000-2021 The OpenSSL Project Authors. All Rights Reserved.</p>
+<p>Licensed under the Apache License 2.0 (the &quot;License&quot;). You may not use this file except in compliance with the License. You can obtain a copy in the file LICENSE in the source distribution or at &lt;https://www.openssl.org/source/license.html&gt;.</p>
