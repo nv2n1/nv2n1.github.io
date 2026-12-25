@@ -4,33 +4,27 @@ name: "discard"
 section: "7"
 letter: "d"
 url: "/docs/linux/man/7-discard/"
-description: "DISCARD – discard session state"
+description: "discard – discard session state"
 ---
 
-<p>DISCARD &#8211; discard session state </p>
-<h2>Synopsis</h2>
-<pre>DISCARD { ALL | PLANS | TEMPORARY | TEMP }</pre>
-<h2>Description</h2>
-<p><code>DISCARD</code> releases internal resources associated with a database session. These resources are normally released at the end of the session. </p>
-<p> <code>DISCARD TEMP</code> drops all temporary tables created in the current session. <code>DISCARD PLANS</code> releases all internally cached query plans. <code>DISCARD ALL</code> resets a session to its original state, discarding temporary resources and resetting session-local configuration changes.</p>
-<h2>Parameters</h2>
-<dl>
-<dt><code>TEMPORARY or TEMP</code></dt>
-<dd>Drops all temporary tables created in the current session.</dd>
-<dt><code>PLANS</code></dt>
-<dd>Releases all cached query plans.</dd>
-<dt><code>ALL</code></dt>
-<dd>Releases all temporary resources associated with the current session and resets the session to its initial state. Currently, this has the same effect as executing the following sequence of statements: </dd>
-<pre>SET SESSION AUTHORIZATION DEFAULT;
+<p>DISCARD – discard session state</p> <h2>SYNOPSIS</h2>
+<pre><code>DISCARD { ALL | PLANS | SEQUENCES | TEMPORARY | TEMP }</code></pre><h2>DESCRIPTION</h2>
+<p><b>DISCARD</b> releases internal resources associated with a database session. This command is useful for partially or fully resetting the session's state. There are several subcommands to release different types of resources; the <b>DISCARD ALL</b> variant subsumes all the others, and also resets additional state.</p> <h2>PARAMETERS</h2>
+<p>PLANS</p>
+<p>Releases all cached query plans, forcing re-planning to occur the next time the associated prepared statement is used.</p>
+<p>SEQUENCES</p>
+<p>Discards all cached sequence-related state, including <b>currval()</b>/<b>lastval()</b> information and any preallocated sequence values that have not yet been returned by <b>nextval()</b>. (See CREATE SEQUENCE (<b><a href="/docs/linux/man/7-create_sequence/">CREATE_SEQUENCE</a></b>(7)) for a description of preallocated sequence values.)</p>
+<p>TEMPORARY or TEMP</p>
+<p>Drops all temporary tables created in the current session.</p>
+<p>ALL</p>
+<p>Releases all temporary resources associated with the current session and resets the session to its initial state. Currently, this has the same effect as executing the following sequence of statements:</p> <pre>CLOSE ALL;
+SET SESSION AUTHORIZATION DEFAULT;
 RESET ALL;
 DEALLOCATE ALL;
-CLOSE ALL;
 UNLISTEN *;
 SELECT pg_advisory_unlock_all();
 DISCARD PLANS;
-DISCARD TEMP;</pre>
-</dl>
-<h2>Notes</h2>
-<p><code>DISCARD ALL</code> cannot be executed inside a transaction block.</p>
-<h2>Compatibility</h2>
-<p><code>DISCARD</code> is a PostgreSQL extension.</p>
+DISCARD TEMP;
+DISCARD SEQUENCES;</pre> <h2>NOTES</h2>
+<p><b>DISCARD ALL</b> cannot be executed inside a transaction block.</p> <h2>COMPATIBILITY</h2>
+<p><b>DISCARD</b> is a PostgreSQL extension.</p>

@@ -4,30 +4,28 @@ name: "create_group"
 section: "7"
 letter: "c"
 url: "/docs/linux/man/7-create_group/"
-description: "CREATE GROUP – define a new database role"
+description: "create_group – define a new database role"
 ---
 
-<p>CREATE GROUP &#8211; define a new database role </p>
-<h2>Synopsis</h2>
-<pre>CREATE GROUP <i>name</i> [ [ WITH ] <i>option</i> [ ... ] ]
-where <i>option</i> can be:
- SUPERUSER | NOSUPERUSER
- | CREATEDB | NOCREATEDB
- | CREATEROLE | NOCREATEROLE
- | CREATEUSER | NOCREATEUSER
- | INHERIT | NOINHERIT
- | LOGIN | NOLOGIN
- | [ ENCRYPTED | UNENCRYPTED ] PASSWORD '<i>password</i>'
- | VALID UNTIL '<i>timestamp</i>' 
- | IN ROLE <i>rolename</i> [, ...]
- | IN GROUP <i>rolename</i> [, ...]
- | ROLE <i>rolename</i> [, ...]
- | ADMIN <i>rolename</i> [, ...]
- | USER <i>rolename</i> [, ...]
- | SYSID <i>uid</i> </pre>
-<h2>Description</h2>
-<p><code>CREATE GROUP</code> is now an alias for CREATE ROLE [<code><a href="/docs/linux/man/7-create_role/">create_role</a></code>(7)].</p>
-<h2>Compatibility</h2>
-<p>There is no <code>CREATE GROUP</code> statement in the SQL standard.</p>
-<h2>See Also</h2>
-<p>CREATE ROLE [<code><a href="/docs/linux/man/7-create_role/">create_role</a></code>(7)] </p>
+<p>CREATE_GROUP – define a new database role</p> <h2>SYNOPSIS</h2>
+<pre><code>CREATE GROUP name [ [ WITH ] option [ ... ] ]
+where option can be:
+      SUPERUSER | NOSUPERUSER
+    | CREATEDB | NOCREATEDB
+    | CREATEROLE | NOCREATEROLE
+    | INHERIT | NOINHERIT
+    | LOGIN | NOLOGIN
+    | REPLICATION | NOREPLICATION
+    | BYPASSRLS | NOBYPASSRLS
+    | CONNECTION LIMIT connlimit
+    | [ ENCRYPTED ] PASSWORD 'password' | PASSWORD NULL
+    | VALID UNTIL 'timestamp'
+    | IN ROLE role_name [, ...]
+    | IN GROUP role_name [, ...]
+    | ROLE role_name [, ...]
+    | ADMIN role_name [, ...]
+    | USER role_name [, ...]
+    | SYSID uid</code></pre><h2>DESCRIPTION</h2>
+<p><b>CREATE GROUP</b> is now an alias for CREATE ROLE (<b><a href="/docs/linux/man/7-create_role/">CREATE_ROLE</a></b>(7)).</p> <h2>COMPATIBILITY</h2>
+<p>There is no <b>CREATE GROUP</b> statement in the SQL standard.</p> <h2>SEE ALSO</h2>
+<p>CREATE ROLE (<b><a href="/docs/linux/man/7-create_role/">CREATE_ROLE</a></b>(7))</p>
