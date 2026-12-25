@@ -190,6 +190,21 @@ class CheckPrBlogTests(unittest.TestCase):
             self.assertIn("does not match filename slug", joined)
             self.assertIn("em dash", joined)
 
+    def test_three_dot_diff_ignores_diverged_main_commits(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            _init_repo(tmp)
+            _git(tmp, "checkout", "-b", "feature")
+            _write(os.path.join(tmp, "man-src/1/f/foo.md"), _make_man_md(body="<p>foo \u2013 demo tool</p>\n<p>Updated.</p>\n"))
+            _git(tmp, "add", "-A")
+            _git(tmp, "commit", "-m", "feature change")
+            _git(tmp, "checkout", "main")
+            _write(os.path.join(tmp, "README.md"), "sibling commit on main\n")
+            _git(tmp, "add", "-A")
+            _git(tmp, "commit", "-m", "main advances")
+            _git(tmp, "checkout", "feature")
+            changed = check_pr.get_changed_files(tmp, "main")
+            self.assertEqual(changed, [("M", "man-src/1/f/foo.md")])
+
 
 if __name__ == "__main__":
     unittest.main()

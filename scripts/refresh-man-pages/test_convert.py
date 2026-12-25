@@ -384,6 +384,23 @@ class ReadSourceSoInclude(unittest.TestCase):
         # Unknown dotted/hyphenated names must not partially link their suffix
         self.assertIn(", foo.btrfs(8), bar-quota(8)</p>", out)
 
+    def test_normalize_esc_bytes_and_validate_control_char(self):
+        self.assertEqual(convert.normalize_esc_bytes("cmd | \x1b\n"), "cmd | \\\n")
+        import validate
+        md = (
+            '---\n'
+            'title: "demo(1)"\n'
+            'name: "demo"\n'
+            'section: "1"\n'
+            'letter: "d"\n'
+            'url: "/docs/linux/man/1-demo/"\n'
+            'description: "demo \u2013 tool"\n'
+            '---\n\n'
+            '<p>demo \u2013 tool</p>\n<p>bad \x1b char</p>\n'
+        )
+        codes = [c for c, _ in validate.validate_content(md)]
+        self.assertIn("control_char", codes)
+
 
 if __name__ == "__main__":
     unittest.main()
