@@ -4,25 +4,34 @@ name: "curlmopt_pipelining"
 section: "3"
 letter: "c"
 url: "/docs/linux/man/3-curlmopt_pipelining/"
-description: "CURLMOPT_PIPELINING – enable/disable HTTP pipelining"
+description: "curlmopt_pipelining – enable HTTP multiplexing"
 ---
 
-<p>CURLMOPT_PIPELINING &#8211; enable/disable HTTP pipelining</p>
-<h2>Synopsis</h2>
-<p>#include &lt;curl/curl.h&gt; </p>
-<p> CURLMcode curl_multi_setopt(CURLM *handle, CURLMOPT_PIPELINING, bool onoff);</p>
-<h2>Description</h2>
-<p>Set the <code>onoff</code> parameter to 1 to make libcurl use HTTP pipelining for HTTP transfers done using this multi handle, as far as possible. This means that if you add a second request that can use an already existing connection, the second request will be &quot;piped&quot; on the same connection rather than being executed in parallel. </p>
-<p> When using pipelining, there are also several other related options that are interesting to tweak and adjust to alter how libcurl spreads out requests on different connections or not etc.</p>
-<h2>Default</h2>
-<p>0 (off)</p>
-<h2>Protocols</h2>
-<p>HTTP(S)</p>
-<h2>Example</h2>
-<p>TODO</p>
-<h2>Availability</h2>
-<p>Added in 7.16.0</p>
-<h2>Return Value</h2>
-<p>Returns CURLM_OK if the option is supported, and CURLM_UNKNOWN_OPTION if not.</p>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/3-curlmopt_max_pipeline_length/">CURLMOPT_MAX_PIPELINE_LENGTH</a></code>(3), <code><a href="/docs/linux/man/3-curlmopt_pipelining_site_bl/">CURLMOPT_PIPELINING_SITE_BL</a></code>(3), <code><a href="/docs/linux/man/3-curlmopt_content_length_penalty_size/">CURLMOPT_CONTENT_LENGTH_PENALTY_SIZE</a></code>(3), <code><a href="/docs/linux/man/3-curlmopt_chunk_length_penalty_size/">CURLMOPT_CHUNK_LENGTH_PENALTY_SIZE</a></code>(3), <code><a href="/docs/linux/man/3-curlmopt_max_host_connections/">CURLMOPT_MAX_HOST_CONNECTIONS</a></code>(3), <code><a href="/docs/linux/man/3-curlmopt_maxconnects/">CURLMOPT_MAXCONNECTS</a></code>(3), <code><a href="/docs/linux/man/3-curlmopt_max_host_connections/">CURLMOPT_MAX_HOST_CONNECTIONS</a></code>(3),</p>
+<p>CURLMOPT_PIPELINING – enable HTTP multiplexing</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;curl/curl.h&gt;
+CURLMcode curl_multi_setopt(CURLM *handle, CURLMOPT_PIPELINING, long bitmask);</code></pre><h2>DESCRIPTION</h2>
+<p>Pass in the correct value in the <b>bitmask</b> parameter to instruct libcurl to enable multiplexing for this multi handle.</p>
+<p>With multiplexing enabled, libcurl attempts to do multiple transfers over the same connection when doing parallel transfers to the same hosts.</p>
+<dl> 
+<dt>CURLPIPE_NOTHING (0)</dt> 
+<dd>Make no attempts at multiplexing.</dd> 
+<dt>CURLPIPE_HTTP1 (1)</dt> 
+<dd>This bit is deprecated and has no effect since version 7.62.0.</dd> 
+<dt>CURLPIPE_MULTIPLEX (2)</dt> 
+<dd>If this bit is set, libcurl tries to multiplex the new transfer over an existing connection if possible. This requires HTTP/2 or HTTP/3.</dd>
+</dl> <h2>DEFAULT</h2>
+<p><b>CURLPIPE_MULTIPLEX</b></p> <h2>PROTOCOLS</h2>
+<p>This functionality affects http only</p> <h2>EXAMPLE</h2>
+<pre>int main(void)
+{
+  CURLM *m = curl_multi_init();
+  /* try HTTP/2 multiplexing */
+  curl_multi_setopt(m, CURLMOPT_PIPELINING, CURLPIPE_MULTIPLEX);
+}</pre> <h2>HISTORY</h2>
+<p>The multiplex support bit was added in 7.43.0. HTTP/1 Pipelining support was disabled in 7.62.0.</p>
+<p>Since 7.62.0, <b>CURLPIPE_MULTIPLEX</b> is enabled by default.</p>
+<p>Before that, default was <b>CURLPIPE_NOTHING</b>.</p> <h2>AVAILABILITY</h2>
+<p>Added in curl 7.16.0</p> <h2>RETURN VALUE</h2>
+<p><i><a href="/docs/linux/man/3-curl_multi_setopt/">curl_multi_setopt</a>(3)</i> returns a CURLMcode indicating success or error.</p>
+<p>CURLM_OK (0) means everything was OK, non-zero means an error occurred, see <i><a href="/docs/linux/man/3-libcurl-errors/">libcurl-errors</a>(3)</i>.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/3-curlmopt_chunk_length_penalty_size/">CURLMOPT_CHUNK_LENGTH_PENALTY_SIZE</a></b>(3), <b><a href="/docs/linux/man/3-curlmopt_content_length_penalty_size/">CURLMOPT_CONTENT_LENGTH_PENALTY_SIZE</a></b>(3), <b><a href="/docs/linux/man/3-curlmopt_maxconnects/">CURLMOPT_MAXCONNECTS</a></b>(3), <b><a href="/docs/linux/man/3-curlmopt_max_host_connections/">CURLMOPT_MAX_HOST_CONNECTIONS</a></b>(3), <b><a href="/docs/linux/man/3-curlmopt_max_pipeline_length/">CURLMOPT_MAX_PIPELINE_LENGTH</a></b>(3), <b><a href="/docs/linux/man/3-curlmopt_pipelining_site_bl/">CURLMOPT_PIPELINING_SITE_BL</a></b>(3)</p>

@@ -5,26 +5,32 @@ name: "curl_multi_assign"
 section: "3"
 letter: "c"
 url: "/docs/linux/man/3-curl_multi_assign/"
-description: "curl_multi_assign – set data to association with an internal socket"
+description: "curl_multi_assign – set data to associate with an internal socket"
 ---
 
-<p> curl_multi_assign &#8211; set data to association with an internal socket</p>
-<h2>SYNOPSIS</h2>
-<p> #include &lt;curl/curl.h&gt; </p>
-<p> CURLMcode curl_multi_assign(CURLM *multi_handle, curl_socket_t sockfd,<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;void&nbsp;*sockptr);</p>
-<h2>DESCRIPTION</h2>
-<p> This function assigns an association in the multi handle between the given socket and a private pointer of the application. This is (only) useful for <i><a href="/docs/linux/man/3-curl_multi_socket/">curl_multi_socket</a>(3)</i> uses. </p>
-<p> When set, the <i>sockptr</i> pointer will be passed to all future socket callbacks for the specific <i>sockfd</i> socket. </p>
-<p> If the given <i>sockfd</i> isn&#8217;t already in use by libcurl, this function will return an error. </p>
-<p> libcurl only keeps one single pointer associated with a socket, so calling this function several times for the same socket will make the last set pointer get used. </p>
-<p> The idea here being that this association (socket to private pointer) is something that just about every application that uses this API will need and then libcurl can just as well do it since it already has an internal hash table lookup for this.</p>
-<h2>RETURN VALUE</h2>
-<p> The standard CURLMcode for multi interface error codes.</p>
-<h2>TYPICAL USAGE</h2>
-<p> In a typical application you allocate a struct or at least use some kind of semi-dynamic data for each socket that we must wait for action on when using the <i><a href="/docs/linux/man/3-curl_multi_socket/">curl_multi_socket</a>(3)</i> approach. </p>
-<p> When our socket-callback gets called by libcurl and we get to know about yet another socket to wait for, we can use <i><a href="/docs/linux/man/3-curl_multi_assign/">curl_multi_assign</a>(3)</i> to point out the particular data so that when we get updates about this same socket again, we don&#8217;t have to find the struct associated with this socket by ourselves.</p>
-<h2>AVAILABILITY</h2>
-<p> This function was added in libcurl 7.15.5, although not deemed stable yet.</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/3-curl_multi_setopt/">curl_multi_setopt</a></code>(3), <code><a href="/docs/linux/man/3-curl_multi_socket/">curl_multi_socket</a></code>(3) </p>
+<p>curl_multi_assign – set data to associate with an internal socket</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;curl/curl.h&gt;
+CURLMcode curl_multi_assign(CURLM *multi_handle, curl_socket_t sockfd,
+                            void *sockptr);</code></pre><h2>DESCRIPTION</h2>
+<p>This function creates an association in the multi handle between the given socket and a private pointer of the application. This is designed for <i><a href="/docs/linux/man/3-curl_multi_socket_action/">curl_multi_socket_action</a>(3)</i> uses.</p>
+<p>When set, the <i>sockptr</i> pointer is passed to all future socket callbacks for the specific <i>sockfd</i> socket.</p>
+<p>If the given <i>sockfd</i> is not already in use by libcurl, this function returns an error.</p>
+<p>libcurl only keeps one single pointer associated with a socket, so calling this function several times for the same socket makes the last set pointer get used.</p>
+<p>It is acceptable to call this function from your multi callback functions.</p> <h2>PROTOCOLS</h2>
+<p>This functionality affects all supported protocols</p> <h2>EXAMPLE</h2>
+<pre>int main(void)
+{
+  CURLM *multi = curl_multi_init();
+  int private = 123;
+  curl_socket_t fd = 0; /* file descriptor to associate our data with */
+  /* make our struct pointer associated with socket fd */
+  CURLMcode mresult = curl_multi_assign(multi, fd, &amp;private);
+  if(mresult)
+    printf(&quot;error: %s\n&quot;, curl_multi_strerror(mresult));
+}</pre> <h2>TYPICAL USAGE</h2>
+<p>In a typical application you allocate a struct or at least use some kind of semi-dynamic data for each socket that we must wait for action on when using the <i><a href="/docs/linux/man/3-curl_multi_socket_action/">curl_multi_socket_action</a>(3)</i> approach.</p>
+<p>When our socket-callback gets called by libcurl and we get to know about yet another socket to wait for, we can use <i><a href="/docs/linux/man/3-curl_multi_assign/">curl_multi_assign</a>(3)</i> to point out the particular data so that when we get updates about this same socket again, we do not have to find the struct associated with this socket by ourselves.</p> <h2>AVAILABILITY</h2>
+<p>Added in curl 7.15.5</p> <h2>RETURN VALUE</h2>
+<p>This function returns a CURLMcode indicating success or error.</p>
+<p>CURLM_OK (0) means everything was OK, non-zero means an error occurred, see <i><a href="/docs/linux/man/3-libcurl-errors/">libcurl-errors</a>(3)</i>.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/3-curl_multi_setopt/">curl_multi_setopt</a></b>(3), <b><a href="/docs/linux/man/3-curl_multi_socket_action/">curl_multi_socket_action</a></b>(3)</p>
