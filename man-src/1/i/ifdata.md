@@ -8,104 +8,68 @@ url: "/docs/linux/man/1-ifdata/"
 description: "ifdata – get network interface info without parsing ifconfig output"
 ---
 
-<p> ifdata &#8211; get network interface info without parsing ifconfig output </p>
-<h2>SYNOPSIS</h2>
-<dl>
-<dt> <code>ifdata</code> [options] {<i>iface</i>}</dt></dl>
-<h2>DESCRIPTION</h2>
-<p> <code>ifdata</code></p>
-<dd>can be used to check for the existence of a network interface, or to get information about the interface, such as its IP address. Unlike <code>ifconfig</code> or <code>ip</code>, <code>ifdata</code> has simple to parse output that is designed to be easily used by a shell script.</dd>
-<h2>OPTIONS</h2>
-<p> <code>-h</code></p>
-<dl>
-<dd> Print out a help summary.</dd></dl>
-<p> <code>-e</code></p>
-<dl>
-<dd> Test to see if the interface exists, exit nonzero if it does not.</dd></dl>
-<p> <code>-p</code></p>
-<dl>
-<dd> Prints out the whole configuration of the interface.</dd></dl>
-<p> <code>-pe</code></p>
-<dl>
-<dd> Prints &quot;yes&quot; or &quot;no&quot; if the interface exists or not.</dd></dl>
-<p> <code>-pa</code></p>
-<dl>
-<dd> Prints the IPv4 address of the interface.</dd></dl>
-<p> <code>-pn</code></p>
-<dl>
-<dd> Prints the netmask of the interface.</dd></dl>
-<p> <code>-pN</code></p>
-<dl>
-<dd> Prints the network address of the interface.</dd></dl>
-<p> <code>-pb</code></p>
-<dl>
-<dd> Prints the broadcast address of the interface.</dd></dl>
-<p> <code>-pm</code></p>
-<dl>
-<dd> Prints the MTU of the interface.</dd></dl>
-<p> Following options are Linux only. </p>
-<p> <code>-ph</code></p>
-<dl>
-<dd> Prints the hardware address of the interface. Exit with a failure exit code if there is not hardware address for the given network interface.</dd></dl>
-<p> <code>-pf</code></p>
-<dl>
-<dd> Prints the flags of the interface.</dd></dl>
-<p> <code>-si</code></p>
-<dl>
-<dd> Prints out all the input statistics of the interface.</dd></dl>
-<p> <code>-sip</code></p>
-<dl>
-<dd> Prints the number of input packets.</dd></dl>
-<p> <code>-sib</code></p>
-<dl>
-<dd> Prints the number of input bytes.</dd></dl>
-<p> <code>-sie</code></p>
-<dl>
-<dd> Prints the number of input errors.</dd></dl>
-<p> <code>-sid</code></p>
-<dl>
-<dd> Prints the number of dropped input packets.</dd></dl>
-<p> <code>-sif</code></p>
-<dl>
-<dd> Prints the number of input fifo overruns.</dd></dl>
-<p> <code>-sic</code></p>
-<dl>
-<dd> Print the number of compressed input packets.</dd></dl>
-<p> <code>-sim</code></p>
-<dl>
-<dd> Prints the number of input multicast packets.</dd></dl>
-<p> <code>-so</code></p>
-<dl>
-<dd> Prints out all the output statistics of the interface.</dd></dl>
-<p> <code>-sop</code></p>
-<dl>
-<dd> Prints the number of output packets.</dd></dl>
-<p> <code>-sob</code></p>
-<dl>
-<dd> Prints the number of output bytes.</dd></dl>
-<p> <code>-soe</code></p>
-<dl>
-<dd> Prints the number of output errors.</dd></dl>
-<p> <code>-sod</code></p>
-<dl>
-<dd> Prints the number of dropped output packets.</dd></dl>
-<p> <code>-sof</code></p>
-<dl>
-<dd> Prints the number of output fifo overruns.</dd></dl>
-<p> <code>-sox</code></p>
-<dl>
-<dd> Print the number of output collisions.</dd></dl>
-<p> <code>-soc</code></p>
-<dl>
-<dd> Prints the number of output carrier losses.</dd></dl>
-<p> <code>-som</code></p>
-<dl>
-<dd> Prints the number of output multicast packets.</dd></dl>
-<p> <code>-bips</code></p>
-<dl>
-<dd> Prints the number of bytes of incoming traffic measured in one second.</dd></dl>
-<p> <code>-bops</code></p>
-<dl>
-<dd> Prints the number of bytes of outgoing traffic measured in one second.</dd></dl>
-<h2>AUTHOR</h2>
-<p> Benjamin BAYART </p>
+<p>ifdata – get network interface info without parsing ifconfig output</p> <h2>SYNOPSIS</h2>
+<pre><code>ifdata [options] {iface}</code></pre><h2>DESCRIPTION</h2>
+<p><b>ifdata</b> can be used to check for the existence of a network interface, or to get information about the interface, such as its IP address. Unlike <b>ifconfig</b> or <b>ip</b>, <b>ifdata</b> has simple to parse output that is designed to be easily used by a shell script.</p> <h2>OPTIONS</h2>
+<p><b>-h</b></p>
+<p>Print out a help summary.</p>
+<p><b>-e</b></p>
+<p>Test to see if the interface exists, exit nonzero if it does not.</p>
+<p><b>-p</b></p>
+<p>Prints out the whole configuration of the interface.</p>
+<p><b>-pe</b></p>
+<p>Prints &quot;yes&quot; or &quot;no&quot; if the interface exists or not.</p>
+<p><b>-pa</b></p>
+<p>Prints the IPv4 address of the interface.</p>
+<p><b>-pn</b></p>
+<p>Prints the netmask of the interface.</p>
+<p><b>-pN</b></p>
+<p>Prints the network address of the interface.</p>
+<p><b>-pb</b></p>
+<p>Prints the broadcast address of the interface.</p>
+<p><b>-pm</b></p>
+<p>Prints the MTU of the interface.</p>
+<p>Following options are Linux only.</p>
+<p><b>-ph</b></p>
+<p>Prints the hardware address of the interface. Exit with a failure exit code if there is not hardware address for the given network interface.</p>
+<p><b>-pf</b></p>
+<p>Prints the flags of the interface.</p>
+<p><b>-si</b></p>
+<p>Prints out all the input statistics of the interface.</p>
+<p><b>-sip</b></p>
+<p>Prints the number of input packets.</p>
+<p><b>-sib</b></p>
+<p>Prints the number of input bytes.</p>
+<p><b>-sie</b></p>
+<p>Prints the number of input errors.</p>
+<p><b>-sid</b></p>
+<p>Prints the number of dropped input packets.</p>
+<p><b>-sif</b></p>
+<p>Prints the number of input fifo overruns.</p>
+<p><b>-sic</b></p>
+<p>Print the number of compressed input packets.</p>
+<p><b>-sim</b></p>
+<p>Prints the number of input multicast packets.</p>
+<p><b>-so</b></p>
+<p>Prints out all the output statistics of the interface.</p>
+<p><b>-sop</b></p>
+<p>Prints the number of output packets.</p>
+<p><b>-sob</b></p>
+<p>Prints the number of output bytes.</p>
+<p><b>-soe</b></p>
+<p>Prints the number of output errors.</p>
+<p><b>-sod</b></p>
+<p>Prints the number of dropped output packets.</p>
+<p><b>-sof</b></p>
+<p>Prints the number of output fifo overruns.</p>
+<p><b>-sox</b></p>
+<p>Print the number of output collisions.</p>
+<p><b>-soc</b></p>
+<p>Prints the number of output carrier losses.</p>
+<p><b>-som</b></p>
+<p>Prints the number of output multicast packets.</p>
+<p><b>-bips</b></p>
+<p>Prints the number of bytes of incoming traffic measured in one second.</p>
+<p><b>-bops</b></p>
+<p>Prints the number of bytes of outgoing traffic measured in one second.</p> <h2>AUTHOR</h2>
+<p>Benjamin BAYART</p>

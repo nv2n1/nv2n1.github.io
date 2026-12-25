@@ -5,31 +5,28 @@ name: "fish_key_reader"
 section: "1"
 letter: "f"
 url: "/docs/linux/man/1-fish_key_reader/"
-description: "fish_key_reader — explore what characters keyboard keys send"
+description: "fish_key_reader – explore what characters keyboard keys send"
 ---
 
-<p> <code>fish_key_reader</code> &#8212; explore what characters keyboard keys send </p>
-<h3>Synopsis</h3>
-<pre><code>
-fish_key_reader[-c][-d LEVEL]
-</code></pre>
-<h3>Description</h3>
-<p> fish_key_reader is used to study input received from the terminal and can help with key binds. The program is interactive and works on standard input. Individual characters themselves and their hexadecimal values are displayed. </p>
-<p> The tool will output an example bind command matching the character sequence captured. If the character sequence matches a special key name (see bind --key-names), both bind CHARS &#8230; and bind -k KEYNAME &#8230; usage will be shown. </p>
-<p> The following parameters are available: </p>
-<dl>
-<dt>&bull;</dt>
-<dd> -c or --continuous begins a session where multiple key sequences can be inspected. By default the program exits after capturing a single key sequence.</dd>
-<dt>&bull;</dt>
-<dd> -d or --debug-level=DEBUG_LEVEL enables debug output and specifies a verbosity level (like fish -d). Defaults to 0.</dd></dl>
-<p> In continuous mode (-c), the delay in milliseconds since the previous character was received is also shown. This information may be useful to determine a preferred fish_escape_delay_ms setting or learn the amount of lag introduced by ssh or tmux. </p>
-<p> fish_key_reader intentionally disables handling of many signals. To terminate fish_key_reader in a --continuous run:</p>
-<dl>
-<dt>&bull;</dt>
-<dd> press Ctrl-C twice, or</dd>
-<dt>&bull;</dt>
-<dd> press Ctrl-D twice, or</dd>
-<dt>&bull;</dt>
-<dd> type exit, or</dd>
-<dt>&bull;</dt>
-<dd> type quit</dd></dl>
+<p>fish_key_reader – explore what characters keyboard keys send</p> <h2>SYNOPSIS</h2>
+<pre><code>fish_key_reader [OPTIONS]</code></pre><h2>DESCRIPTION</h2>
+<p><b>fish_key_reader</b> is used to explain how you would bind a certain key sequence. By default, it prints the bind &lt;&gt; command for one key sequence read interactively over standard input.</p>
+<p>The following options are available:</p> <dl> 
+<dt><b>-c</b> or <b>--continuous</b></dt> 
+<dd>Begins a session where multiple key sequences can be inspected. By default the program exits after capturing a single key sequence.</dd> 
+<dt><b>-h</b> or <b>--help</b></dt> 
+<dd>Displays help about using this command.</dd> 
+<dt><b>-V</b> or <b>--verbose</b></dt> 
+<dd>Explain what sequence was received in addition to the decoded key.</dd> 
+<dt><b>-v</b> or <b>--version</b></dt> 
+<dd>Displays the current <b>fish</b> version and then exits.</dd>
+</dl><h2>USAGE NOTES</h2>
+<p><b>fish_key_reader</b> intentionally disables handling of many signals. To terminate <b>fish_key_reader</b> in <b>--continuous</b> mode do:</p> <ul> <li>press <b>ctrl</b>-<b>c</b> twice, or</li> <li>press <b>ctrl</b>-<b>d</b> twice, or</li> <li>type <b>exit</b>, or</li> <li>type <b>quit</b></li>
+</ul><h2>EXAMPLE</h2> 
+<pre>&gt; fish_key_reader
+Press a key:
+# press up-arrow
+bind up 'do something'
+</pre>
+<h2>Copyright</h2>
+<p>fish-shell developers</p>

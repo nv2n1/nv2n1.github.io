@@ -5,1091 +5,1639 @@ name: "gpg2"
 section: "1"
 letter: "g"
 url: "/docs/linux/man/1-gpg2/"
-description: "gpg2 – OpenPGP encryption and signing tool"
+description: "gpg – OpenPGP encryption and signing tool"
 ---
 
-<p> <code>gpg2</code> &#8211; OpenPGP encryption and signing tool</p>
-<h2>SYNOPSIS</h2>
-<p> <code>gpg2</code> [<code>--homedir</code> <i>dir</i>] [<code>--options</code> <i>file</i>] [<i>options</i>] <i>command</i> [<i>args</i>] </p>
-<h2>DESCRIPTION</h2>
-<p> <code>gpg2</code> is the OpenPGP part of the GNU Privacy Guard (GnuPG). It is a tool to provide digital encryption and signing services using the OpenPGP standard. <code>gpg2</code> features complete key management and all bells and whistles you can expect from a decent OpenPGP implementation. </p>
-<p> In contrast to the standalone version <code>gpg</code>, which is more suited for server and embedded platforms, this version is commonly installed under the name <code>gpg2</code> and more targeted to the desktop as it requires several other modules to be installed. The standalone version will be kept maintained and it is possible to install both versions on the same system. If you need to use different configuration files, you should make use of something like &#8216;<i>gpg.conf-2</i>&#8216; instead of just &#8216;<i>gpg.conf</i>&#8216;. </p>
-<h2>RETURN VALUE</h2>
-<p> The program returns 0 if everything was fine, 1 if at least a signature was bad, and other error codes for fatal errors. </p>
-<h2>WARNINGS</h2>
-<p> Use a *good* password for your user account and a *good* passphrase to protect your secret key. This passphrase is the weakest part of the whole system. Programs to do dictionary attacks on your secret keyring are very easy to write and so you should protect your &quot;~/.gnupg/&quot; directory very well. </p>
-<p> Keep in mind that, if this program is used over a network (telnet), it is *very* easy to spy out your passphrase! </p>
-<p> If you are going to verify detached signatures, make sure that the program knows about it; either give both filenames on the command line or use &#8216;-&#8216; to specify STDIN. </p>
-<h2>INTEROPERABILITY</h2>
-<p> GnuPG tries to be a very flexible implementation of the OpenPGP standard. In particular, GnuPG implements many of the optional parts of the standard, such as the SHA-512 hash, and the ZLIB and BZIP2 compression algorithms. It is important to be aware that not all OpenPGP programs implement these optional algorithms and that by forcing their use via the <code>--cipher-algo</code>, <code>--digest-algo</code>, <code>--cert-digest-algo</code>, or <code>--compress-algo</code> options in GnuPG, it is possible to create a perfectly valid OpenPGP message, but one that cannot be read by the intended recipient. </p>
-<p> There are dozens of variations of OpenPGP programs available, and each supports a slightly different subset of these optional algorithms. For example, until recently, no (unhacked) version of PGP supported the BLOWFISH cipher algorithm. A message using BLOWFISH simply could not be read by a PGP user. By default, GnuPG uses the standard OpenPGP preferences system that will always do the right thing and create messages that are usable by all recipients, regardless of which OpenPGP program they use. Only override this safe default if you really know what you are doing. </p>
-<p> If you absolutely must override the safe default, or if the preferences on a given key are invalid for some reason, you are far better off using the <code>--pgp6</code>, <code>--pgp7</code>, or <code>--pgp8</code> options. These options are safe as they do not force any particular algorithms in violation of OpenPGP, but rather reduce the available algorithms to a &quot;PGP-safe&quot; list. </p>
-<h2>COMMANDS</h2>
-<p> Commands are not distinguished from options except for the fact that only one command is allowed. </p>
-<p> <code>gpg2</code> may be run with no commands, in which case it will perform a reasonable action depending on the type of file it is given as input (an encrypted message is decrypted, a signature is verified, a file containing keys is listed). </p>
-<p> Please remember that option as well as command parsing stops as soon as a non-option is encountered, you can explicitly stop parsing by using the special option <code>&#8212;</code>. </p>
-<h3>Commands not specific to the function</h3>
-<p> &nbsp; </p>
-<dl>
-<dt><code>--version</code></dt>
-<dd> Print the program version and licensing information. Note that you cannot abbreviate this command. </dd>
-<dt><code>--help</code></dt>
-<dt><code>-h</code></dt>
-<dd> Print a usage message summarizing the most useful command line options. Note that you cannot abbreviate this command. </dd>
-<dt><code>--warranty</code></dt>
-<dd> Print warranty information. </dd>
-<dt><code>--dump-options</code></dt>
-<dd> Print a list of all available options and commands. Note that you cannot abbreviate this command. </dd>
+<p><b>gpg</b> - OpenPGP encryption and signing tool</p> <h2>SYNOPSIS</h2>
+<pre><code>gpg [--homedir dir] [--options
+    file] [options] command [args]</code></pre><h2>DESCRIPTION</h2>
+<p><b>gpg</b> is the OpenPGP part of the GNU Privacy Guard (GnuPG). It is a tool to provide digital encryption and signing services using the OpenPGP standard. <b>gpg</b> features complete key management and all the bells and whistles you would expect from a full OpenPGP implementation.</p>
+<p>There are two main versions of GnuPG: GnuPG 1.x and GnuPG 2.x. GnuPG 2.x supports modern encryption algorithms and thus should be preferred over GnuPG 1.x. You only need to use GnuPG 1.x if your platform doesn't support GnuPG 2.x, or you need support for some features that GnuPG 2.x has deprecated, e.g., decrypting data created with PGP-2 keys.</p>
+<p>If you are looking for version 1 of GnuPG, you may find that version installed under the name <b>gpg1</b>.</p>
+
+ <h2>RETURN VALUE</h2>
+<p>The program returns 0 if there are no severe errors, 1 if at least a signature was bad, and other error codes for fatal errors.</p>
+<p>Note that signature verification requires exact knowledge of what has been signed and by whom it has been signed. Using only the return code is thus not an appropriate way to verify a signature by a script. Either make proper use or the status codes or use the <b>gpgv</b> tool which has been designed to make signature verification easy for scripts.</p>
+ <h2>WARNINGS</h2>
+<p>Use a good password for your user account and make sure that all security issues are always fixed on your machine. Also employ diligent physical protection to your machine. Consider to use a good passphrase as a last resort protection to your secret key in the case your machine gets stolen. It is important that your secret key is never leaked. Using an easy to carry around token or smartcard with the secret key is often a advisable.</p>
+<p>If you are going to verify detached signatures, make sure that the program knows about it; either give both filenames on the command line or use ‘-’ to specify STDIN.</p>
+<p>For scripted or other unattended use of <b>gpg</b> make sure to use the machine-parseable interface and not the default interface which is intended for direct use by humans. The machine-parseable interface provides a stable and well documented API independent of the locale or future changes of <b>gpg</b>. To enable this interface use the options <b>--with-colons</b> and <b>--status-fd</b>. For certain operations the option <b>--command-fd</b> may come handy too. See this man page and the file ‘<i>DETAILS</i>’ for the specification of the interface. Note that the GnuPG ``info'' pages as well as the PDF version of the GnuPG manual features a chapter on unattended use of GnuPG. As an alternative the library <b>GPGME</b> can be used as a high-level abstraction on top of that interface.</p>
+ <h2>INTEROPERABILITY</h2>
+<p>GnuPG tries to be a very flexible implementation of the OpenPGP standard. In particular, GnuPG implements many of the optional parts of the standard, such as the SHA-512 hash, and the ZLIB and BZIP2 compression algorithms. It is important to be aware that not all OpenPGP programs implement these optional algorithms and that by forcing their use via the <b>--cipher-algo</b>, <b>--digest-algo</b>, <b>--cert-digest-algo</b>, or <b>--compress-algo</b> options in GnuPG, it is possible to create a perfectly valid OpenPGP message, but one that cannot be read by the intended recipient.</p>
+<p>There are dozens of variations of OpenPGP programs available, and each supports a slightly different subset of these optional algorithms. For example, until recently, no (unhacked) version of PGP supported the BLOWFISH cipher algorithm. A message using BLOWFISH simply could not be read by a PGP user. By default, GnuPG uses the standard OpenPGP preferences system that will always do the right thing and create messages that are usable by all recipients, regardless of which OpenPGP program they use. Only override this safe default if you really know what you are doing.</p>
+<p>If you absolutely must override the safe default, or if the preferences on a given key are invalid for some reason, you are far better off using the <b>--pgp6</b>, <b>--pgp7</b>, or <b>--pgp8</b> options. These options are safe as they do not force any particular algorithms in violation of OpenPGP, but rather reduce the available algorithms to a &quot;PGP-safe&quot; list.</p>
+ <h2>COMMANDS</h2>
+<p>Commands are not distinguished from options except for the fact that only one command is allowed. Generally speaking, irrelevant options are silently ignored, and may not be checked for correctness.</p>
+<p><b>gpg</b> may be run with no commands. In this case it will print a warning perform a reasonable action depending on the type of file it is given as input (an encrypted message is decrypted, a signature is verified, a file containing keys is listed, etc.).</p>
+<p>If you run into any problems, please add the option <b>--verbose</b> to the invocation to see more diagnostics.</p>
+
+ <h3>Commands not specific to the function</h3>
+<p> </p>
+
+<dl> 
+<dt><b>--version</b></dt> 
+<dd>Print the program version and licensing information. Note that you cannot abbreviate this command.  </dd> 
+<dt><b>--help</b></dt> 
+ 
+<dt><b>-h</b></dt> 
+<dd>Print a usage message summarizing the most useful command-line options. Note that you cannot arbitrarily abbreviate this command (though you can use its short form <b>-h</b>).  </dd> 
+<dt><b>--warranty</b></dt> 
+<dd>Print warranty information.  </dd> 
+<dt><b>--dump-options</b></dt> 
+<dd>Print a list of all available options and commands. Note that you cannot abbreviate this command.</dd>
 </dl>
-<h3>Commands to select the type of operation</h3>
-<p> &nbsp; </p>
-<dl>
-<dt><code>--sign</code></dt>
-<dt><code>-s</code></dt>
-<dd> Make a signature. This command may be combined with <code>--encrypt</code> (for a signed and encrypted message), <code>--symmetric</code> (for a signed and symmetrically encrypted message), or <code>--encrypt</code> and <code>--symmetric</code> together (for a signed message that may be decrypted via a secret key or a passphrase). The key to be used for signing is chosen by default or can be set with the <code>--local-user</code> and <code>--default-key</code> options. </dd>
-<dt><code>--clearsign</code></dt>
-<dd> Make a clear text signature. The content in a clear text signature is readable without any special software. OpenPGP software is only needed to verify the signature. Clear text signatures may modify end-of-line whitespace for platform independence and are not intended to be reversible. The key to be used for signing is chosen by default or can be set with the <code>--local-user</code> and <code>--default-key</code> options. </dd>
-<dt><code>--detach-sign</code></dt>
-<dt><code>-b</code></dt>
-<dd> Make a detached signature. </dd>
-<dt><code>--encrypt</code></dt>
-<dt><code>-e</code></dt>
-<dd> Encrypt data. This option may be combined with <code>--sign</code> (for a signed and encrypted message), <code>--symmetric</code> (for a message that may be decrypted via a secret key or a passphrase), or <code>--sign</code> and <code>--symmetric</code> together (for a signed message that may be decrypted via a secret key or a passphrase). </dd>
-<dt><code>--symmetric</code></dt>
-<dt><code>-c</code></dt>
-<dd> Encrypt with a symmetric cipher using a passphrase. The default symmetric cipher used is CAST5, but may be chosen with the <code>--cipher-algo</code> option. This option may be combined with <code>--sign</code> (for a signed and symmetrically encrypted message), <code>--encrypt</code> (for a message that may be decrypted via a secret key or a passphrase), or <code>--sign</code> and <code>--encrypt</code> together (for a signed message that may be decrypted via a secret key or a passphrase). </dd>
-<dt><code>--store</code></dt>
-<dd> Store only (make a simple RFC1991 literal data packet). </dd>
-<dt><code>--decrypt</code></dt>
-<dt><code>-d</code></dt>
-<dd> Decrypt the file given on the command line (or STDIN if no file is specified) and write it to STDOUT (or the file specified with <code>--output</code>). If the decrypted file is signed, the signature is also verified. This command differs from the default operation, as it never writes to the filename which is included in the file and it rejects files which don&#8217;t begin with an encrypted message. </dd>
-<dt><code>--verify</code></dt>
-<dd> Assume that the first argument is a signed file or a detached signature and verify it without generating any output. With no arguments, the signature packet is read from STDIN. If only a sigfile is given, it may be a complete signature or a detached signature, in which case the signed stuff is expected in a file without the &quot;.sig&quot; or &quot;.asc&quot; extension. With more than 1 argument, the first should be a detached signature and the remaining files are the signed stuff. To read the signed stuff from STDIN, use &#8216;-&#8216; as the second filename. For security reasons a detached signature cannot read the signed material from STDIN without denoting it in the above way. </dd>
-<p> Note: When verifying a cleartext signature, <code>gpg</code> verifies only what makes up the cleartext signed data and not any extra data outside of the cleartext signature or header lines following directly the dash marker line. The option <code>--output</code> may be used to write out the actual signed data; but there are other pitfalls with this format as well. It is suggested to avoid cleartext signatures in favor of detached signatures. </p>
-<dt><code>--multifile</code></dt>
-<dd> This modifies certain other commands to accept multiple files for processing on the command line or read from STDIN with each filename on a separate line. This allows for many files to be processed at once. <code>--multifile</code> may currently be used along with <code>--verify</code>, <code>--encrypt</code>, and <code>--decrypt</code>. Note that <code>--multifile --verify</code> may not be used with detached signatures. </dd>
-<dt><code>--verify-files</code></dt>
-<dd> Identical to <code>--multifile --verify</code>. </dd>
-<dt><code>--encrypt-files</code></dt>
-<dd> Identical to <code>--multifile --encrypt</code>. </dd>
-<dt><code>--decrypt-files</code></dt>
-<dd> Identical to <code>--multifile --decrypt</code>. </dd>
-<dt><code>--list-keys</code></dt>
-<dt><code>-k</code></dt>
-<dt><code>--list-public-keys</code></dt>
-<dd> List all keys from the public keyrings, or just the keys given on the command line. </dd>
-<p> Avoid using the output of this command in scripts or other programs as it is likely to change as GnuPG changes. See <code>--with-colons</code> for a machine-parseable key listing command that is appropriate for use in scripts and other programs. </p>
-<dt><code>--list-secret-keys</code></dt>
-<dt><code>-K</code></dt>
-<dd> List all keys from the secret keyrings, or just the ones given on the command line. A <code>#</code> after the letters <code>sec</code> means that the secret key is not usable (for example, if it was created via <code>--export-secret-subkeys</code>). </dd>
-<dt><code>--list-sigs</code></dt>
-<dd> Same as <code>--list-keys</code>, but the signatures are listed too. This command has the same effect as using <code>--list-keys</code> with <code>--with-sig-list</code>. </dd>
-<p> For each signature listed, there are several flags in between the &quot;sig&quot; tag and keyid. These flags give additional information about each signature. From left to right, they are the numbers 1-3 for certificate check level (see <code>--ask-cert-level</code>), &quot;L&quot; for a local or non-exportable signature (see <code>--lsign-key</code>), &quot;R&quot; for a nonRevocable signature (see the <code>--edit-key</code> command &quot;nrsign&quot;), &quot;P&quot; for a signature that contains a policy URL (see <code>--cert-policy-url</code>), &quot;N&quot; for a signature that contains a notation (see <code>--cert-notation</code>), &quot;X&quot; for an eXpired signature (see <code>--ask-cert-expire</code>), and the numbers 1-9 or &quot;T&quot; for 10 and above to indicate trust signature levels (see the <code>--edit-key</code> command &quot;tsign&quot;). </p>
-<dt><code>--check-sigs</code></dt>
-<dd> Same as <code>--list-sigs</code>, but the signatures are verified. Note that for performance reasons the revocation status of a signing key is not shown. This command has the same effect as using <code>--list-keys</code> with <code>--with-sig-check</code>. </dd>
-<p> The status of the verification is indicated by a flag directly following the &quot;sig&quot; tag (and thus before the flags described above for <code>--list-sigs</code>). A &quot;!&quot; indicates that the signature has been successfully verified, a &quot;-&quot; denotes a bad signature and a &quot;%&quot; is used if an error occurred while checking the signature (e.g. a non supported algorithm). </p>
-<dt><code>--locate-keys</code></dt>
-<dd> Locate the keys given as arguments. This command basically uses the same algorithm as used when locating keys for encryption or signing and may thus be used to see what keys <code>gpg2</code> might use. In particular external methods as defined by <code>--auto-key-locate</code> may be used to locate a key. Only public keys are listed. </dd>
-<dt><code>--fingerprint</code></dt>
-<dd> List all keys (or the specified ones) along with their fingerprints. This is the same output as <code>--list-keys</code> but with the additional output of a line with the fingerprint. May also be combined with <code>--list-sigs</code> or <code>--check-sigs</code>. If this command is given twice, the fingerprints of all secondary keys are listed too. </dd>
-<dt><code>--list-packets</code></dt>
-<dd> List only the sequence of packets. This is mainly useful for debugging. </dd>
-<dt><code>--card-edit</code></dt>
-<dd> Present a menu to work with a smartcard. The subcommand &quot;help&quot; provides an overview on available commands. For a detailed description, please see the Card HOWTO at <a rel="nofollow" href="http://www.gnupg.org/documentation/howtos.html#GnuPG-cardHOWTO">http://www.gnupg.org/documentation/howtos.html#GnuPG-cardHOWTO</a> . </dd>
-<dt><code>--card-status</code></dt>
-<dd> Show the content of the smart card. </dd>
-<dt><code>--change-pin</code></dt>
-<dd> Present a menu to allow changing the PIN of a smartcard. This functionality is also available as the subcommand &quot;passwd&quot; with the <code>--card-edit</code> command. </dd>
-<dt><code>--delete-key name</code></dt>
-<dd> Remove key from the public keyring. In batch mode either <code>--yes</code> is required or the key must be specified by fingerprint. This is a safeguard against accidental deletion of multiple keys. </dd>
-<dt><code>--delete-secret-key name</code></dt>
-<dd> Remove key from the secret keyring. In batch mode the key must be specified by fingerprint. </dd>
-<dt><code>--delete-secret-and-public-key name</code></dt>
-<dd> Same as <code>--delete-key</code>, but if a secret key exists, it will be removed first. In batch mode the key must be specified by fingerprint. </dd>
-<dt><code>--export</code></dt>
-<dd> Either export all keys from all keyrings (default keyrings and those registered via option <code>--keyring</code>), or if at least one name is given, those of the given name. The new keyring is written to STDOUT or to the file given with option <code>--output</code>. Use together with <code>--armor</code> to mail those keys. </dd>
-<dt><code>--send-keys key IDs</code></dt>
-<dd> Similar to <code>--export</code> but sends the keys to a keyserver. Fingerprints may be used instead of key IDs. Option <code>--keyserver</code> must be used to give the name of this keyserver. Don&#8217;t send your complete keyring to a keyserver &#8212; select only those keys which are new or changed by you. If no key IDs are given, <code>gpg</code> does nothing. </dd>
-<dt><code>--export-secret-keys</code></dt>
-<dt><code>--export-secret-subkeys</code></dt>
-<dd> Same as <code>--export</code>, but exports the secret keys instead. This is normally not very useful and a security risk. The second form of the command has the special property to render the secret part of the primary key useless; this is a GNU extension to OpenPGP and other implementations can not be expected to successfully import such a key. See the option <code>--simple-sk-checksum</code> if you want to import such an exported key with an older OpenPGP implementation. </dd>
-<dt><code>--import</code></dt>
-<dt><code>--fast-import</code></dt>
-<dd> Import/merge keys. This adds the given keys to the keyring. The fast version is currently just a synonym. </dd>
-<p> There are a few other options which control how this command works. Most notable here is the <code>--import-options merge-only</code> option which does not insert new keys but does only the merging of new signatures, user-IDs and subkeys. </p>
-<dt><code>--recv-keys key IDs</code></dt>
-<dd> Import the keys with the given key IDs from a keyserver. Option <code>--keyserver</code> must be used to give the name of this keyserver. </dd>
-<dt><code>--refresh-keys</code></dt>
-<dd> Request updates from a keyserver for keys that already exist on the local keyring. This is useful for updating a key with the latest signatures, user IDs, etc. Calling this with no arguments will refresh the entire keyring. Option <code>--keyserver</code> must be used to give the name of the keyserver for all keys that do not have preferred keyservers set (see <code>--keyserver-options honor-keyserver-url</code>). </dd>
-<dt><code>--search-keys names</code></dt>
-<dd> Search the keyserver for the given names. Multiple names given here will be joined together to create the search string for the keyserver. Option <code>--keyserver</code> must be used to give the name of this keyserver. Keyservers that support different search methods allow using the syntax specified in &quot;How to specify a user ID&quot; below. Note that different keyserver types support different search methods. Currently only LDAP supports them all. </dd>
-<dt><code>--fetch-keys URIs</code></dt>
-<dd> Retrieve keys located at the specified URIs. Note that different installations of GnuPG may support different protocols (HTTP, FTP, LDAP, etc.) </dd>
-<dt><code>--update-trustdb</code></dt>
-<dd> Do trust database maintenance. This command iterates over all keys and builds the Web of Trust. This is an interactive command because it may have to ask for the &quot;ownertrust&quot; values for keys. The user has to give an estimation of how far she trusts the owner of the displayed key to correctly certify (sign) other keys. GnuPG only asks for the ownertrust value if it has not yet been assigned to a key. Using the <code>--edit-key</code> menu, the assigned value can be changed at any time. </dd>
-<dt><code>--check-trustdb</code></dt>
-<dd> Do trust database maintenance without user interaction. From time to time the trust database must be updated so that expired keys or signatures and the resulting changes in the Web of Trust can be tracked. Normally, GnuPG will calculate when this is required and do it automatically unless <code>--no-auto-check-trustdb</code> is set. This command can be used to force a trust database check at any time. The processing is identical to that of <code>--update-trustdb</code> but it skips keys with a not yet defined &quot;ownertrust&quot;. </dd>
-<p> For use with cron jobs, this command can be used together with <code>--batch</code> in which case the trust database check is done only if a check is needed. To force a run even in batch mode add the option <code>--yes</code>. </p>
-<dt><code>--export-ownertrust</code></dt>
-<dd> Send the ownertrust values to STDOUT. This is useful for backup purposes as these values are the only ones which can&#8217;t be re-created from a corrupted trustdb. Example:</dd>
-<dl>
-<dl>
-<dd>
-<pre>
-  gpg2 --export-ownertrust &gt; otrust.txt
-</pre>
-</dd></dl>
-</dl>
-<dt><code>--import-ownertrust</code></dt>
-<dd> Update the trustdb with the ownertrust values stored in <code>files</code> (or STDIN if not given); existing values will be overwritten. In case of a severely damaged trustdb and if you have a recent backup of the ownertrust values (e.g. in the file &#8216;<i>otrust.txt</i>&#8216;, you may re-create the trustdb using these commands:</dd>
-<dl>
-<dl>
-<dd>
-<pre>
-  cd ~/.gnupg
+
+ <h3>Commands to select the type of operation</h3>
+<p> </p>
+
+<dl> 
+<dt><b>--sign</b></dt> 
+ 
+<dt><b>-s</b></dt> 
+<dd>Sign a message. This command may be combined with <b>--encrypt</b> (to sign and encrypt a message), <b>--symmetric</b> (to sign and symmetrically encrypt a message), or both <b>--encrypt</b> and <b>--symmetric</b> (to sign and encrypt a message that can be decrypted using a secret key or a passphrase). The signing key is chosen by default or can be set explicitly using the <b>--local-user</b> and <b>--default-key</b> options.  </dd> 
+<dt><b>--clear-sign</b></dt> 
+ 
+<dt><b>--clearsign</b></dt> 
+<dd>Make a cleartext signature. The content in a cleartext signature is readable without any special software. OpenPGP software is only needed to verify the signature. cleartext signatures may modify end-of-line whitespace for platform independence and are not intended to be reversible. The signing key is chosen by default or can be set explicitly using the <b>--local-user</b> and <b>--default-key</b> options.   </dd> 
+<dt><b>--detach-sign</b></dt> 
+ 
+<dt><b>-b</b></dt> 
+<dd>Make a detached signature.  </dd> 
+<dt><b>--encrypt</b></dt> 
+ 
+<dt><b>-e</b></dt> 
+<dd>Encrypt data to one or more public keys. This command may be combined with <b>--sign</b> (to sign and encrypt a message), <b>--symmetric</b> (to encrypt a message that can be decrypted using a secret key or a passphrase), or <b>--sign</b> and <b>--symmetric</b> together (for a signed message that can be decrypted using a secret key or a passphrase). <b>--recipient</b> and related options specify which public keys to use for encryption.  </dd> 
+<dt><b>--symmetric</b></dt> 
+ 
+<dt><b>-c</b></dt> 
+<dd>Encrypt with a symmetric cipher using a passphrase. The default symmetric cipher used is AES-128, but may be chosen with the <b>--cipher-algo</b> option. This command may be combined with <b>--sign</b> (for a signed and symmetrically encrypted message), <b>--encrypt</b> (for a message that may be decrypted via a secret key or a passphrase), or <b>--sign</b> and <b>--encrypt</b> together (for a signed message that may be decrypted via a secret key or a passphrase). <b>gpg</b> caches the passphrase used for symmetric encryption so that a decrypt operation may not require that the user needs to enter the passphrase. The option <b>--no-symkey-cache</b> can be used to disable this feature.  </dd> 
+<dt><b>--store</b></dt> 
+<dd>Store only (make a simple literal data packet).  </dd> 
+<dt><b>--decrypt</b></dt> 
+ 
+<dt><b>-d</b></dt> 
+<dd>Decrypt the file given on the command line (or STDIN if no file is specified) and write it to STDOUT (or the file specified with <b>--output</b>). If the decrypted file is signed, the signature is also verified. This command differs from the default operation, as it never writes to the filename which is included in the file and it rejects files that don't begin with an encrypted message.  </dd> 
+<dt><b>--verify</b></dt> 
+<dd>Assume that the first argument is a signed file and verify it without generating any output. With no arguments, the signature packet is read from STDIN. If only one argument is given, the specified file is expected to include a complete signature. <p>With more than one argument, the first argument should specify a file with a detached signature and the remaining files should contain the signed data. To read the signed data from STDIN, use ‘-’ as the second filename. For security reasons, a detached signature will not read the signed material from STDIN if not explicitly specified.</p> <p>Note: If the option <b>--batch</b> is not used, <b>gpg</b> may assume that a single argument is a file with a detached signature, and it will try to find a matching data file by stripping certain suffixes. Using this historical feature to verify a detached signature is strongly discouraged; you should always specify the data file explicitly.</p> <p>Note: When verifying a cleartext signature, <b>gpg</b> verifies only what makes up the cleartext signed data and not any extra data outside of the cleartext signature or the header lines directly following the dash marker line. The option <b>--output</b> may be used to write out the actual signed data, but there are other pitfalls with this format as well. It is suggested to avoid cleartext signatures in favor of detached signatures.</p> <p>Note: With option <b>--batch</b> he verification of signatures stops at the first bad signature. This is a safe default for unattended processing but sometimes a status for all signatures is needed. To override this early bailout use the option <b>--proc-all-sigs</b>.</p> <p>Note: To check whether a file was signed by a certain key the option <b>--assert-signer</b> can be used. As an alternative the <b>gpgv</b> tool can be used. <b>gpgv</b> is designed to compare signed data against a list of trusted keys and returns with success only for a good signature. It has its own manual page.</p>   </dd> 
+<dt><b>--multifile</b></dt> 
+<dd>This modifies certain other commands to accept multiple files for processing on the command line or read from STDIN with each filename on a separate line. This allows for many files to be processed at once. <b>--multifile</b> may currently be used along with <b>--verify</b>, <b>--encrypt</b>, and <b>--decrypt</b>. Note that <b>--multifile --verify</b> may not be used with detached signatures.  </dd> 
+<dt><b>--verify-files</b></dt> 
+<dd>Identical to <b>--multifile --verify</b>.  </dd> 
+<dt><b>--encrypt-files</b></dt> 
+<dd>Identical to <b>--multifile --encrypt</b>.  </dd> 
+<dt><b>--decrypt-files</b></dt> 
+<dd>Identical to <b>--multifile --decrypt</b>.  </dd> 
+<dt><b>--list-keys</b></dt> 
+ 
+<dt><b>-k</b></dt> 
+ 
+<dt><b>--list-public-keys</b></dt> 
+<dd>List the specified keys. If no keys are specified, then all keys from the configured public keyrings are listed. <p>Never use the output of this command in scripts or other programs. The output is intended only for humans and its format is likely to change. The <b>--with-colons</b> option emits the output in a stable, machine-parseable format, which is intended for use by scripts and other programs.</p>  </dd> 
+<dt><b>--list-secret-keys</b></dt> 
+ 
+<dt><b>-K</b></dt> 
+<dd>List the specified secret keys. If no keys are specified, then all known secret keys are listed. A <b>#</b> after the initial tags <b>sec</b> or <b>ssb</b> means that the secret key or subkey is currently not usable. We also say that this key has been taken offline (for example, a primary key can be taken offline by exporting the key using the command <b>--export-secret-subkeys</b>). A <b>&gt;</b> after these tags indicate that the key is stored on a smartcard. See also <b>--list-keys</b>.  </dd> 
+<dt><b>--check-signatures</b></dt> 
+ 
+<dt><b>--check-sigs</b></dt> 
+<dd>Same as <b>--list-keys</b>, but the key signatures are verified and listed too. Note that for performance reasons the revocation status of a signing key is not shown. This command has the same effect as using <b>--list-keys</b> with <b>--with-sig-check</b>. <p>The status of the verification is indicated by a flag directly following the &quot;sig&quot; tag (and thus before the flags described below. A &quot;!&quot; indicates that the signature has been successfully verified, a &quot;-&quot; denotes a bad signature and a &quot;%&quot; is used if an error occurred while checking the signature (e.g. a non supported algorithm). Signatures where the public key is not available are not listed; to see their keyids the command <b>--list-sigs</b> can be used.</p> <p>For each signature listed, there are several flags in between the signature status flag and keyid. These flags give additional information about each key signature. From left to right, they are the numbers 1-3 for certificate check level (see <b>--ask-cert-level</b>), &quot;L&quot; for a local or non-exportable signature (see <b>--lsign-key</b>), &quot;R&quot; for a nonRevocable signature (see the <b>--edit-key</b> command &quot;nrsign&quot;), &quot;P&quot; for a signature that contains a policy URL (see <b>--cert-policy-url</b>), &quot;N&quot; for a signature that contains a notation (see <b>--cert-notation</b>), &quot;X&quot; for an eXpired signature (see <b>--ask-cert-expire</b>), and the numbers 1-9 or &quot;T&quot; for 10 and above to indicate trust signature levels (see the <b>--edit-key</b> command &quot;tsign&quot;).</p>   </dd> 
+<dt><b>--locate-keys</b></dt> 
+ 
+<dt><b>--locate-external-keys</b></dt> 
+<dd>Locate the keys given as arguments. This command basically uses the same algorithm as used when locating keys for encryption and may thus be used to see what keys <b>gpg</b> might use. In particular external methods as defined by <b>--auto-key-locate</b> are used to locate a key if the arguments comain valid mail addresses. Only public keys are listed. <p>The variant <b>--locate-external-keys</b> does not consider a locally existing key and can thus be used to force the refresh of a key via the defined external methods. If a fingerprint is given and and the methods defined by --auto-key-locate define LDAP servers, the key is fetched from these resources; defined non-LDAP keyservers are skipped.</p>   </dd> 
+<dt><b>--show-keys</b></dt> 
+<dd>This commands takes OpenPGP keys as input and prints information about them in the same way the command <b>--list-keys</b> does for locally stored key. In addition the list options <b>show-unusable-uids</b>, <b>show-unusable-subkeys</b>, <b>show-notations</b> and <b>show-policy-urls</b> are also enabled. As usual for automated processing, this command should be combined with the option <b>--with-colons</b>.  </dd> 
+<dt><b>--fingerprint</b></dt> 
+<dd>List all keys (or the specified ones) along with their fingerprints. This is the same output as <b>--list-keys</b> but with the additional output of a line with the fingerprint. May also be combined with <b>--check-signatures</b>. If this command is given twice, the fingerprints of all secondary keys are listed too. This command also forces pretty printing of fingerprints if the keyid format has been set to &quot;none&quot;.  </dd> 
+<dt><b>--list-packets</b></dt> 
+<dd>List only the sequence of packets. This command is only useful for debugging. When used with option <b>--verbose</b> the actual MPI values are dumped and not only their lengths. Note that the output of this command may change with new releases.   </dd> 
+<dt><b>--edit-card</b></dt> 
+ 
+<dt><b>--card-edit</b></dt> 
+<dd>Present a menu to work with a smartcard. The subcommand &quot;help&quot; provides an overview on available commands. For a detailed description, please see the Card HOWTO at https://gnupg.org/documentation/howtos.html#GnuPG-cardHOWTO . Please note that the command &quot;openpgp&quot; can be used to switch to the OpenPGP application of cards which by default are presenting another application (e.g. PIV).  </dd> 
+<dt><b>--card-status</b></dt> 
+<dd>Show the content of the smart card.  </dd> 
+<dt><b>--change-pin</b></dt> 
+<dd>Present a menu to allow changing the PIN of a smartcard. This functionality is also available as the subcommand &quot;passwd&quot; with the <b>--edit-card</b> command.  </dd> 
+<dt><b>--delete-keys <i>name</i></b></dt> 
+<dd>Remove key from the public keyring. In batch mode either <b>--yes</b> is required or the key must be specified by fingerprint. This is a safeguard against accidental deletion of multiple keys. If the exclamation mark syntax is used with the fingerprint of a subkey only that subkey is deleted; if the exclamation mark is used with the fingerprint of the primary key the entire public key is deleted.  </dd> 
+<dt><b>--delete-secret-keys <i>name</i></b></dt> 
+<dd>Remove key from the secret keyring. In batch mode the key must be specified by fingerprint. The option <b>--yes</b> can be used to advise gpg-agent not to request a confirmation. This extra pre-caution is done because <b>gpg</b> can't be sure that the secret key (as controlled by gpg-agent) is only used for the given OpenPGP public key. If the exclamation mark syntax is used with the fingerprint of a subkey only the secret part of that subkey is deleted; if the exclamation mark is used with the fingerprint of the primary key only the secret part of the primary key is deleted.   </dd> 
+<dt><b>--delete-secret-and-public-key <i>name</i></b></dt> 
+<dd>Same as <b>--delete-key</b>, but if a secret key exists, it will be removed first. In batch mode the key must be specified by fingerprint. The option <b>--yes</b> can be used to advise gpg-agent not to request a confirmation.  </dd> 
+<dt><b>--export</b></dt> 
+<dd>Either export all keys from all keyrings (default keyring and those registered via option <b>--keyring</b>), or if at least one name is given, those of the given name. The exported keys are written to STDOUT or to the file given with option <b>--output</b>. Use together with <b>--armor</b> to mail those keys.  </dd> 
+<dt><b>--send-keys <i>keyIDs</i></b></dt> 
+<dd>Similar to <b>--export</b> but sends the keys to a keyserver. Fingerprints may be used instead of key IDs. Don't send your complete keyring to a keyserver --- select only those keys which are new or changed by you. If no <i>keyIDs</i> are given, <b>gpg</b> does nothing. <p>Take care: Keyservers are by design write only systems and thus it is not possible to ever delete keys once they have been send to a keyserver.</p>   </dd> 
+<dt><b>--export-secret-keys</b></dt> 
+ 
+<dt><b>--export-secret-subkeys</b></dt> 
+<dd>Same as <b>--export</b>, but exports the secret keys instead. The exported keys are written to STDOUT or to the file given with option <b>--output</b>. This command is often used along with the option <b>--armor</b> to allow for easy printing of the key for paper backup; however the external tool <b>paperkey</b> does a better job of creating backups on paper. Note that exporting a secret key can be a security risk if the exported keys are sent over an insecure channel. <p>The second form of the command has the special property to render the secret part of the primary key useless; this is a GNU extension to OpenPGP and other implementations can not be expected to successfully import such a key. Its intended use is in generating a full key with an additional signing subkey on a dedicated machine. This command then exports the key without the primary key to the main machine.</p> <p>GnuPG may ask you to enter the passphrase for the key. This is required, because the internal protection method of the secret key is different from the one specified by the OpenPGP protocol.</p>  </dd> 
+<dt><b>--export-ssh-key</b></dt> 
+<dd>This command is used to export a key in the OpenSSH public key format. It requires the specification of one key by the usual means and exports the latest valid subkey which has an authentication capability to STDOUT or to the file given with option <b>--output</b>. That output can directly be added to ssh's ‘<i>authorized_key</i>’ file. <p>By specifying the key to export using a key ID or a fingerprint suffixed with an exclamation mark (!), a specific subkey or the primary key can be exported. This does not even require that the key has the authentication capability flag set.</p>  </dd> 
+<dt><b>--import</b></dt> 
+ 
+<dt><b>--fast-import</b></dt> 
+<dd>Import/merge keys. This adds the given keys to the keyring. The fast version is currently just a synonym. <p>There are a few other options which control how this command works. Most notable here is the <b>--import-options merge-only</b> option which does not insert new keys but does only the merging of new signatures, user-IDs and subkeys.</p>  </dd> 
+<dt><b>--receive-keys <i>keyIDs</i></b></dt> 
+ 
+<dt><b>--recv-keys <i>keyIDs</i></b></dt> 
+<dd>Import the keys with the given <i>keyIDs</i> from a keyserver.  </dd> 
+<dt><b>--refresh-keys</b></dt> 
+<dd>Request updates from a keyserver for keys that already exist on the local keyring. This is useful for updating a key with the latest signatures, user IDs, etc. Calling this with no arguments will refresh the entire keyring.  </dd> 
+<dt><b>--search-keys <i>names</i></b></dt> 
+<dd>Search the keyserver for the given <i>names</i>. Multiple names given here will be joined together to create the search string for the keyserver. Note that keyservers search for <i>names</i> in a different and simpler way than gpg does. The best choice is to use a mail address. Due to data privacy reasons keyservers may even not even allow searching by user id or mail address and thus may only return results when being used with the <b>--recv-key</b> command to search by key fingerprint or keyid.  </dd> 
+<dt><b>--fetch-keys <i>URIs</i></b></dt> 
+<dd>Retrieve keys located at the specified <i>URIs</i>. Note that different installations of GnuPG may support different protocols (HTTP, FTP, LDAP, etc.). When using HTTPS the system provided root certificates are used by this command.  </dd> 
+<dt><b>--update-trustdb</b></dt> 
+<dd>Do trust database maintenance. This command iterates over all keys and builds the Web of Trust. This is an interactive command because it may have to ask for the &quot;ownertrust&quot; values for keys. The user has to give an estimation of how far she trusts the owner of the displayed key to correctly certify (sign) other keys. GnuPG only asks for the ownertrust value if it has not yet been assigned to a key. Using the <b>--edit-key</b> menu, the assigned value can be changed at any time.  </dd> 
+<dt><b>--check-trustdb</b></dt> 
+<dd>Do trust database maintenance without user interaction. From time to time the trust database must be updated so that expired keys or signatures and the resulting changes in the Web of Trust can be tracked. Normally, GnuPG will calculate when this is required and do it automatically unless <b>--no-auto-check-trustdb</b> is set. This command can be used to force a trust database check at any time. The processing is identical to that of <b>--update-trustdb</b> but it skips keys with a not yet defined &quot;ownertrust&quot;. <p>For use with cron jobs, this command can be used together with <b>--batch</b> in which case the trust database check is done only if a check is needed. To force a run even in batch mode add the option <b>--yes</b>.</p>   </dd> 
+<dt><b>--export-ownertrust</b></dt> 
+<dd>Send the ownertrust values to STDOUT. This is useful for backup purposes as these values are the only ones which can't be re-created from a corrupted trustdb. Example:</dd>
+</dl> <pre>  gpg --export-ownertrust &gt; otrust.txt</pre> 
+
+<dl> 
+<dt><b>--import-ownertrust</b></dt> 
+<dd>Update the trustdb with the ownertrust values stored in <b>files</b> (or STDIN if not given); existing values will be overwritten. In case of a severely damaged trustdb and if you have a recent backup of the ownertrust values (e.g. in the file ‘<i>otrust.txt</i>’), you may re-create the trustdb using these commands:</dd>
+</dl> <pre>  cd ~/.gnupg
   rm trustdb.gpg
-  gpg2 --import-ownertrust &lt; otrust.txt
-</pre>
-</dd></dl>
+  gpg --import-ownertrust &lt; otrust.txt</pre> 
+
+<dl> 
+<dt><b>--rebuild-keydb-caches</b></dt> 
+<dd>When updating from version 1.0.6 to 1.0.7 this command should be used to create signature caches in the keyring. It might be handy in other situations too.  </dd> 
+<dt><b>--print-md <i>algo</i></b></dt> 
+ 
+<dt><b>--print-mds</b></dt> 
+<dd>Print message digest of algorithm <i>algo</i> for all given files or STDIN. With the second form (or a deprecated &quot;*&quot; for <i>algo</i>) digests for all available algorithms are printed.  </dd> 
+<dt><b>--gen-random <i>0|1|2|16|30</i> <i>count</i></b></dt> 
+<dd>Emit <i>count</i> random bytes of the given quality level 0, 1 or 2. If <i>count</i> is not given or zero, an endless sequence of random bytes will be emitted. If used with <b>--armor</b> the output will be base64 encoded. The special level 16 uses a quality level of 1 and outputs an endless stream of hex-encoded octets. The special level 30 outputs random as 30 zBase-32 characters.  </dd> 
+<dt><b>--gen-prime <i>mode</i> <i>bits</i></b></dt> 
+<dd>Use the source, Luke :-). The output format is subject to change with any release.   </dd> 
+<dt><b>--enarmor</b></dt> 
+ 
+<dt><b>--dearmor</b></dt> 
+<dd>Pack or unpack an arbitrary input into/from an OpenPGP ASCII armor. This is a GnuPG extension to OpenPGP and in general not very useful. The <b>--dearmor</b> command can also be used to dearmor PEM armors.  </dd> 
+<dt><b>--unwrap</b></dt> 
+<dd>This option modifies the command <b>--decrypt</b> to output the original message with the encryption layer removed. Thus the output will be an OpenPGP data structure which often means a signed OpenPGP message. Note that this option may or may not remove a compression layer which is often found beneath the encryption layer.  </dd> 
+<dt><b>--tofu-policy {auto|good|unknown|bad|ask} <i>keys</i></b></dt> 
+<dd>Set the TOFU policy for all the bindings associated with the specified <i>keys</i>. For more information about the meaning of the policies, see: [trust-model-tofu]. The <i>keys</i> may be specified either by their fingerprint (preferred) or their keyid.   </dd>
 </dl>
-<dt><code>--rebuild-keydb-caches</code></dt>
-<dd> When updating from version 1.0.6 to 1.0.7 this command should be used to create signature caches in the keyring. It might be handy in other situations too. </dd>
-<dt><code>--print-md algo</code></dt>
-<dt><code>--print-mds</code></dt>
-<dd> Print message digest of algorithm ALGO for all given files or STDIN. With the second form (or a deprecated &quot;*&quot; as algo) digests for all available algorithms are printed. </dd>
-<dt><code>--gen-random 0|1|2</code> <code>count</code></dt>
-<dd> Emit <i>count</i> random bytes of the given quality level 0, 1 or 2. If <i>count</i> is not given or zero, an endless sequence of random bytes will be emitted. If used with <code>--armor</code> the output will be base64 encoded. PLEASE, don&#8217;t use this command unless you know what you are doing; it may remove precious entropy from the system! </dd>
-<dt><code>--gen-prime mode</code> <code>bits</code></dt>
-<dd> Use the source, Luke :-). The output format is still subject to change. </dd>
-<dt><code>--enarmor</code></dt>
-<dt><code>--dearmor</code></dt>
-<dd> Pack or unpack an arbitrary input into/from an OpenPGP ASCII armor. This is a GnuPG extension to OpenPGP and in general not very useful. </dd>
+
+ <h3>How to manage your keys</h3>
+<p> </p>
+<p>This section explains the main commands for key management.</p>
+
+<dl> 
+<dt><b>--quick-generate-key <i>user-id</i> [<i>algo</i> [<i>usage</i> [<i>expire</i>]]]</b></dt> 
+ 
+<dt><b>--quick-gen-key</b></dt> 
+<dd>This is a simple command to generate a standard key with one user id. In contrast to <b>--generate-key</b> the key is generated directly without the need to answer a bunch of prompts. Unless the option <b>--yes</b> is given, the key creation will be canceled if the given user id already exists in the keyring. <p>If invoked directly on the console without any special options an answer to a ``Continue?'' style confirmation prompt is required. In case the user id already exists in the keyring a second prompt to force the creation of the key will show up.</p> <p>If <i>algo</i> or <i>usage</i> are given, only the primary key is created and no prompts are shown. To specify an expiration date but still create a primary and subkey use ``default'' or ``future-default'' for <i>algo</i> and ``default'' for <i>usage</i>. For a description of these optional arguments see the command <b>--quick-add-key</b>. The <i>usage</i> accepts also the value ``cert'' which can be used to create a certification only primary key; the default is to a create certification and signing key.</p> <p>The <i>expire</i> argument can be used to specify an expiration date for the key. Several formats are supported; commonly the ISO formats ``YYYY-MM-DD'' or ``YYYYMMDDThhmmss'' are used. To make the key expire in N seconds, N days, N weeks, N months, or N years use ``seconds=N'', ``Nd'', ``Nw'', ``Nm'', or ``Ny'' respectively. Not specifying a value, or using ``-'' results in a key expiring in a reasonable default interval. The values ``never'', ``none'' can be used for no expiration date.</p> <p>If this command is used with <b>--batch</b>, <b>--pinentry-mode</b> has been set to <b>loopback</b>, and one of the passphrase options (<b>--passphrase</b>, <b>--passphrase-fd</b>, or <b>--passphrase-file</b>) is used, the supplied passphrase is used for the new key and the agent does not ask for it. To create a key without any protection <b>--passphrase ''</b> may be used.</p> <p>To create an OpenPGP key from the keys available on the currently inserted smartcard, the special string ``card'' can be used for <i>algo</i>. If the card features an encryption and a signing key, gpg will figure them out and creates an OpenPGP key consisting of the usual primary key and one subkey. This works only with certain smartcards. Note that the interactive <b>--full-gen-key</b> command allows one to do the same but with greater flexibility in the selection of the smartcard keys.</p> <p>Note that it is possible to create a primary key and a subkey using non-default algorithms by using ``default'' and changing the default parameters using the option <b>--default-new-key-algo</b>.</p>  </dd> 
+<dt><b>--quick-set-expire <i>fpr</i> <i>expire</i> [*|<i>subfprs</i>]</b></dt> 
+<dd>With two arguments given, directly set the expiration time of the primary key identified by <i>fpr</i> to <i>expire</i>. To remove the expiration time <b>0</b> can be used. With three arguments and the third given as an asterisk, the expiration time of all non-revoked and not yet expired subkeys are set to <i>expire</i>. With more than two arguments and a list of fingerprints given for <i>subfprs</i>, all non-revoked subkeys matching these fingerprints are set to <i>expire</i>.   </dd> 
+<dt><b>--quick-add-key <i>fpr</i> [<i>algo</i> [<i>usage</i> [<i>expire</i>]]]</b></dt> 
+<dd>Directly add a subkey to the key identified by the fingerprint <i>fpr</i>. Without the optional arguments an encryption subkey is added. If any of the arguments are given a more specific subkey is added. <p><i>algo</i> may be any of the supported algorithms or curve names given in the format as used by key listings. To use the default algorithm the string ``default'' or ``-'' can be used. Supported algorithms are ``rsa'', ``dsa'', ``elg'', ``ed25519'', ``cv25519'', and other ECC curves. For example the string ``rsa'' adds an RSA key with the default key length; a string ``rsa4096'' requests that the key length is 4096 bits. The string ``future-default'' is an alias for the algorithm which will likely be used as default algorithm in future versions of gpg. To list the supported ECC curves the command <b>gpg --with-colons --list-config curve</b> can be used.</p> <p>Depending on the given <i>algo</i> the subkey may either be an encryption subkey or a signing subkey. If an algorithm is capable of signing and encryption and such a subkey is desired, a <i>usage</i> string must be given. This string is either ``default'' or ``-'' to keep the default or a comma delimited list (or space delimited list) of keywords: ``sign'' for a signing subkey, ``auth'' for an authentication subkey, and ``encr'' for an encryption subkey (``encrypt'' can be used as alias for ``encr''). The valid combinations depend on the algorithm.</p> <p>The <i>expire</i> argument can be used to specify an expiration date for the key. Several formats are supported; commonly the ISO formats ``YYYY-MM-DD'' or ``YYYYMMDDThhmmss'' are used. To make the key expire in N seconds, N days, N weeks, N months, or N years use ``seconds=N'', ``Nd'', ``Nw'', ``Nm'', or ``Ny'' respectively. Not specifying a value, or using ``-'' results in a key expiring in a reasonable default interval. The values ``never'', ``none'' can be used for no expiration date.</p>  </dd> 
+<dt><b>--quick-add-adsk <i>fpr</i> <i>adskfpr</i></b></dt> 
+<dd>Directly add an Additional Decryption Subkey to the key identified by the fingerprint <i>fpr</i>. <i>adskfpr</i> is the fingerprint of another key's encryption subkey. A subkey is commonly used here because by default a primary key has no encryption capability. Use the option <b>--with-subkey-fingerprint</b> with a list command to display the subkey fingerprints. If the string &quot;default&quot; is used for <i>adskfpr</i> all missing ADSKs configured with <b>--default-new-key-adsk</b> are added.  </dd> 
+<dt><b>--generate-key</b></dt> 
+ 
+<dt><b>--gen-key</b></dt> 
+<dd>Generate a new key pair using the current default parameters. This is the standard command to create a new key. In addition to the key a revocation certificate is created and stored in the ‘<i>openpgp-revocs.d</i>’ directory below the GnuPG home directory.  </dd> 
+<dt><b>--full-generate-key</b></dt> 
+ 
+<dt><b>--full-gen-key</b></dt> 
+<dd>Generate a new key pair with dialogs for all options. This is an extended version of <b>--generate-key</b>. <p>There is also a feature which allows you to create keys in batch mode. See the manual section ``Unattended key generation'' on how to use this.</p>   </dd> 
+<dt><b>--generate-revocation <i>name</i></b></dt> 
+ 
+<dt><b>--gen-revoke <i>name</i></b></dt> 
+<dd>Generate a revocation certificate for the complete key. To only revoke a subkey or a key signature, use the <b>--edit</b> command. <p>This command merely creates the revocation certificate so that it can be used to revoke the key if that is ever needed. To actually revoke a key the created revocation certificate needs to be merged with the key to revoke. This is done by importing the revocation certificate using the <b>--import</b> command. Then the revoked key needs to be published, which is best done by sending the key to a keyserver (command <b>--send-key</b>) and by exporting (<b>--export</b>) it to a file which is then send to frequent communication partners.</p>   </dd> 
+<dt><b>--generate-designated-revocation <i>name</i></b></dt> 
+ 
+<dt><b>--desig-revoke <i>name</i></b></dt> 
+<dd>Generate a designated revocation certificate for a key. This allows a user (with the permission of the keyholder) to revoke someone else's key.   </dd> 
+<dt><b>--edit-key</b></dt> 
+<dd>Present a menu which enables you to do most of the key management related tasks. It expects the specification of a key on the command line.  </dd>
+</dl> 
+<dl> 
+<dt><b>uid <i>n</i></b></dt> 
+<dd>Toggle selection of user ID or photographic user ID with index <i>n</i>. Use <b>*</b> to select all and <b>0</b> to deselect all.  </dd> 
+<dt><b>key <i>n</i></b></dt> 
+<dd>Toggle selection of subkey with index <i>n</i> or key ID <i>n</i>. Use <b>*</b> to select all and <b>0</b> to deselect all.  </dd> 
+<dt><b>sign</b></dt> 
+<dd>Make a signature on key of user <b>name</b>. If the key is not yet signed by the default user (or the users given with <b>-u</b>), the program displays the information of the key again, together with its fingerprint and asks whether it should be signed. This question is repeated for all users specified with <b>-u</b>.  </dd> 
+<dt><b>lsign</b></dt> 
+<dd>Same as &quot;sign&quot; but the signature is marked as non-exportable and will therefore never be used by others. This may be used to make keys valid only in the local environment.  </dd> 
+<dt><b>nrsign</b></dt> 
+<dd>Same as &quot;sign&quot; but the signature is marked as non-revocable and can therefore never be revoked.  </dd> 
+<dt><b>tsign</b></dt> 
+<dd>Make a trust signature. This is a signature that combines the notions of certification (like a regular signature), and trust (like the &quot;trust&quot; command). It is generally useful in distinct communities or groups to implement the concept of a Trusted Introducer. For more information please read the sections ``Trust Signature'' and ``Regular Expression'' in RFC-4880.</dd>
+</dl> 
+<p>Note that &quot;l&quot; (for local / non-exportable), &quot;nr&quot; (for non-revocable, and &quot;t&quot; (for trust) may be freely mixed and prefixed to &quot;sign&quot; to create a signature of any type desired.</p>
+<p>If the option <b>--only-sign-text-ids</b> is specified, then any non-text based user ids (e.g., photo IDs) will not be selected for signing.</p>
+ 
+<dl> 
+<dt><b>delsig</b></dt> 
+<dd>Delete a signature. Note that it is not possible to retract a signature, once it has been send to the public (i.e. to a keyserver). In that case you better use <b>revsig</b>.  </dd> 
+<dt><b>revsig</b></dt> 
+<dd>Revoke a signature. For every signature which has been generated by one of the secret keys, GnuPG asks whether a revocation certificate should be generated.  </dd> 
+<dt><b>check</b></dt> 
+<dd>Check the signatures on all selected user IDs. With the extra option <b>selfsig</b> only self-signatures are shown.  </dd> 
+<dt><b>adduid</b></dt> 
+<dd>Create an additional user ID.  </dd> 
+<dt><b>addphoto</b></dt> 
+<dd>Create a photographic user ID. This will prompt for a JPEG file that will be embedded into the user ID. Note that a very large JPEG will make for a very large key. Also note that some programs will display your JPEG unchanged (GnuPG), and some programs will scale it to fit in a dialog box (PGP).  </dd> 
+<dt><b>showphoto</b></dt> 
+<dd>Display the selected photographic user ID.  </dd> 
+<dt><b>deluid</b></dt> 
+<dd>Delete a user ID or photographic user ID. Note that it is not possible to retract a user id, once it has been send to the public (i.e. to a keyserver). In that case you better use <b>revuid</b>.  </dd> 
+<dt><b>revuid</b></dt> 
+<dd>Revoke a user ID or photographic user ID.  </dd> 
+<dt><b>primary</b></dt> 
+<dd>Flag the current user id as the primary one, removes the primary user id flag from all other user ids and sets the timestamp of all affected self-signatures one second ahead. Note that setting a photo user ID as primary makes it primary over other photo user IDs, and setting a regular user ID as primary makes it primary over other regular user IDs.  </dd> 
+<dt><b>keyserver</b></dt> 
+<dd>Set a preferred keyserver for the specified user ID(s). This allows other users to know where you prefer they get your key from. See <b>--keyserver-options honor-keyserver-url</b> for more on how this works. Setting a value of &quot;none&quot; removes an existing preferred keyserver.  </dd> 
+<dt><b>notation</b></dt> 
+<dd>Set a name=value notation for the specified user ID(s). See <b>--cert-notation</b> for more on how this works. Setting a value of &quot;none&quot; removes all notations, setting a notation prefixed with a minus sign (-) removes that notation, and setting a notation name (without the =value) prefixed with a minus sign removes all notations with that name.  </dd> 
+<dt><b>pref</b></dt> 
+<dd>List preferences from the selected user ID. This shows the actual preferences, without including any implied preferences.  </dd> 
+<dt><b>showpref</b></dt> 
+<dd>More verbose preferences listing for the selected user ID. This shows the preferences in effect by including the implied preferences of 3DES (cipher), SHA-1 (digest), and Uncompressed (compression) if they are not already included in the preference list. In addition, the preferred keyserver and signature notations (if any) are shown.  </dd> 
+<dt><b>setpref <i>string</i></b></dt> 
+<dd>Set the list of user ID preferences to <i>string</i> for all (or just the selected) user IDs. Calling setpref with no arguments sets the preference list to the default (either built-in or set via <b>--default-preference-list</b>), and calling setpref with &quot;none&quot; as the argument sets an empty preference list. Use <b>gpg</b> <b>--version</b> to get a list of available algorithms. Note that while you can change the preferences on an attribute user ID (aka &quot;photo ID&quot;), GnuPG does not select keys via attribute user IDs so these preferences will not be used by GnuPG. Note that an unattended version of this command is available as <b>--quick-update-pref</b>. <p>When setting preferences, you should list the algorithms in the order which you'd like to see them used by someone else when encrypting a message to your key. If you don't include 3DES, it will be automatically added at the end. Note that there are many factors that go into choosing an algorithm (for example, your key may not be the only recipient), and so the remote OpenPGP application being used to send to you may or may not follow your exact chosen order for a given message. It will, however, only choose an algorithm that is present on the preference list of every recipient key. See also the INTEROPERABILITY WITH OTHER OPENPGP PROGRAMS section below.</p>  </dd> 
+<dt><b>addkey</b></dt> 
+<dd>Add a subkey to this key.  </dd> 
+<dt><b>addcardkey</b></dt> 
+<dd>Generate a subkey on a card and add it to this key.  </dd> 
+<dt><b>keytocard</b></dt> 
+<dd>Transfer the selected secret subkey (or the primary key if no subkey has been selected) to a smartcard. The secret key in the keyring will be replaced by a stub if the key could be stored successfully on the card and you use the save command later. Only certain key types may be transferred to the card. A sub menu allows you to select on what card to store the key. Note that it is not possible to get that key back from the card - if the card gets broken your secret key will be lost unless you have a backup somewhere.  </dd> 
+<dt><b>bkuptocard <i>file</i></b></dt> 
+<dd>Restore the given <i>file</i> to a card. This command may be used to restore a backup key (as generated during card initialization) to a new card. In almost all cases this will be the encryption key. You should use this command only with the corresponding public key and make sure that the file given as argument is indeed the backup to restore. You should then select 2 to restore as encryption key. You will first be asked to enter the passphrase of the backup key and then for the Admin PIN of the card.  </dd> 
+<dt><b>keytotpm</b></dt> 
+<dd>Transfer the selected secret subkey (or the primary key if no subkey has been selected) to TPM form. The secret key in the keyring will be replaced by the TPM representation of that key, which can only be read by the particular TPM that created it (so the keyfile now becomes locked to the laptop containing the TPM). Only certain key types may be transferred to the TPM (all TPM 2.0 systems are mandated to have the rsa2048 and nistp256 algorithms but newer TPMs may have more). Note that the key itself is not transferred into the TPM, merely encrypted by the TPM in-place, so if the keyfile is deleted, the key will be lost. Once transferred to TPM representation, the key file can never be converted back to non-TPM form and the key will die when the TPM does, so you should first have a backup on secure offline storage of the actual secret key file before conversion. It is essential to use the physical system TPM that you have rw permission on the TPM resource manager device (/dev/tpmrm0). Usually this means you must be a member of the tss group.  </dd> 
+<dt><b>delkey</b></dt> 
+<dd>Remove a subkey (secondary key). Note that it is not possible to retract a subkey, once it has been send to the public (i.e. to a keyserver). In that case you better use <b>revkey</b>. Also note that this only deletes the public part of a key.  </dd> 
+<dt><b>revkey</b></dt> 
+<dd>Revoke a subkey.  </dd> 
+<dt><b>expire</b></dt> 
+<dd>Change the key or subkey expiration time. If a subkey is selected, the expiration time of this subkey will be changed. With no selection, the key expiration of the primary key is changed.  </dd> 
+<dt><b>trust</b></dt> 
+<dd>Change the owner trust value for the key. This updates the trust-db immediately and no save is required.  </dd> 
+<dt><b>disable</b></dt> 
+ 
+<dt><b>enable</b></dt> 
+<dd>Disable or enable an entire key. A disabled key can not normally be used for encryption.  </dd> 
+<dt><b>addrevoker</b></dt> 
+<dd>Add a designated revoker to the key. This takes one optional argument: &quot;sensitive&quot;. If a designated revoker is marked as sensitive, it will not be exported by default (see export-options).  </dd> 
+<dt><b>addadsk</b></dt> 
+<dd>Add an Additional Decryption Subkey. The user is asked to enter the fingerprint of another encryption subkey. Note that the exact fingerprint of another key's encryption subkey needs to be entered. This is because commonly the primary key has no encryption capability. Use the option <b>--with-subkey-fingerprint</b> with a list command to display the subkey fingerprints.  </dd> 
+<dt><b>passwd</b></dt> 
+<dd>Change the passphrase of the secret key.  </dd> 
+<dt><b>toggle</b></dt> 
+<dd>This is dummy command which exists only for backward compatibility.  </dd> 
+<dt><b>clean</b></dt> 
+<dd>Compact (by removing all signatures except the selfsig) any user ID that is no longer usable (e.g. revoked, or expired). Then, remove any signatures that are not usable by the trust calculations. Specifically, this removes any signature that does not validate, any signature that is superseded by a later signature, revoked signatures, and signatures issued by keys that are not present on the keyring.  </dd> 
+<dt><b>minimize</b></dt> 
+<dd>Make the key as small as possible. This removes all signatures from each user ID except for the most recent self-signature.  </dd> 
+<dt><b>change-usage</b></dt> 
+<dd>Change the usage flags (capabilities) of the primary key or of subkeys. These usage flags (e.g. Certify, Sign, Authenticate, Encrypt) are set during key creation. Sometimes it is useful to have the opportunity to change them (for example to add Authenticate) after they have been created. Please take care when doing this; the allowed usage flags depend on the key algorithm.  </dd> 
+<dt><b>cross-certify</b></dt> 
+<dd>Add cross-certification signatures to signing subkeys that may not currently have them. Cross-certification signatures protect against a subtle attack against signing subkeys. See <b>--require-cross-certification</b>. All new keys generated have this signature by default, so this command is only useful to bring older keys up to date.  </dd> 
+<dt><b>save</b></dt> 
+<dd>Save all changes to the keyring and quit.  </dd> 
+<dt><b>quit</b></dt> 
+<dd>Quit the program without updating the keyring.</dd>
+</dl> 
+<p>The listing shows you the key with its secondary keys and all user IDs. The primary user ID is indicated by a dot, and selected keys or user IDs are indicated by an asterisk. The trust value is displayed with the primary key: &quot;trust&quot; is the assigned owner trust and &quot;validity&quot; is the calculated validity of the key. Validity values are also displayed for all user IDs. For possible values of trust, see: [trust-values].</p>
+
+<dl> 
+<dt><b>--sign-key <i>name</i></b></dt> 
+<dd>Signs a public key with your secret key. This is a shortcut version of the subcommand &quot;sign&quot; from <b>--edit-key</b>.  </dd> 
+<dt><b>--lsign-key <i>name</i></b></dt> 
+<dd>Signs a public key with your secret key but marks it as non-exportable. This is a shortcut version of the subcommand &quot;lsign&quot; from <b>--edit-key</b>.  </dd> 
+<dt><b>--quick-sign-key <i>fpr</i> [<i>names</i>]</b></dt> 
+ 
+<dt><b>--quick-lsign-key <i>fpr</i> [<i>names</i>]</b></dt> 
+<dd>Directly sign a key from the passphrase without any further user interaction. The <i>fpr</i> must be the verified primary fingerprint of a key in the local keyring. If no <i>names</i> are given, all useful user ids are signed; with given [<i>names</i>] only useful user ids matching one of these names are signed. By default, or if a name is prefixed with a '*', a case insensitive substring match is used. If a name is prefixed with a '=' a case sensitive exact match is done. <p>The command <b>--quick-lsign-key</b> marks the signatures as non-exportable. If such a non-exportable signature already exists the <b>--quick-sign-key</b> turns it into a exportable signature. If you need to update an existing signature, for example to add or change notation data, you need to use the option <b>--force-sign-key</b>.</p> <p>This command uses reasonable defaults and thus does not provide the full flexibility of the &quot;sign&quot; subcommand from <b>--edit-key</b>. Its intended use is to help unattended key signing by utilizing a list of verified fingerprints.</p>  </dd> 
+<dt><b>--quick-add-uid <i>user-id</i> <i>new-user-id</i></b></dt> 
+<dd>This command adds a new user id to an existing key. In contrast to the interactive sub-command <b>adduid</b> of <b>--edit-key</b> the <i>new-user-id</i> is added verbatim with only leading and trailing white space removed, it is expected to be UTF-8 encoded, and no checks on its form are applied.  </dd> 
+<dt><b>--quick-revoke-uid <i>user-id</i> <i>user-id-to-revoke</i></b></dt> 
+<dd>This command revokes a user ID on an existing key. It cannot be used to revoke the last user ID on key (some non-revoked user ID must remain), with revocation reason ``User ID is no longer valid''. If you want to specify a different revocation reason, or to supply supplementary revocation text, you should use the interactive sub-command <b>revuid</b> of <b>--edit-key</b>.  </dd> 
+<dt><b>--quick-revoke-sig <i>fpr</i> <i>signing-fpr</i> [<i>names</i>]</b></dt> 
+<dd>This command revokes the key signatures made by <i>signing-fpr</i> from the key specified by the fingerprint <i>fpr</i>. With <i>names</i> given only the signatures on user ids of the key matching any of the given names are affected (see <b>--quick-sign-key</b>). If a revocation already exists a notice is printed instead of creating a new revocation; no error is returned in this case. Note that key signature revocations may be superseded by a newer key signature and in turn again revoked.  </dd> 
+<dt><b>--quick-set-primary-uid <i>user-id</i> <i>primary-user-id</i></b></dt> 
+<dd>This command sets or updates the primary user ID flag on an existing key. <i>user-id</i> specifies the key and <i>primary-user-id</i> the user ID which shall be flagged as the primary user ID. The primary user ID flag is removed from all other user ids and the timestamp of all affected self-signatures is set one second ahead.  </dd> 
+<dt><b>--quick-update-pref <i>user-id</i></b></dt> 
+<dd>This command updates the preference list of the key to the current default value (either built-in or set via <b>--default-preference-list</b>). This is the unattended version of using &quot;setpref&quot; in the <b>--key-edit</b> menu without giving a list. Note that you can show the preferences in a key listing by using <b>--list-options show-pref</b> or <b>--list-options</b> <b>show-pref-verbose</b>. You should also re-distribute updated keys to your peers.  </dd> 
+<dt><b>--quick-set-ownertrust <i>user-id</i> <i>value</i></b></dt> 
+<dd>This command sets the ownertrust of a key and can also be used to set the disable flag of a key. This is the unattended version of using &quot;trust&quot;, &quot;disable&quot;, or &quot;enable&quot; in the <b>--key-edit</b> menu.   </dd> 
+<dt><b>--change-passphrase <i>user-id</i></b></dt> 
+ 
+<dt><b>--passwd <i>user-id</i></b></dt> 
+<dd>Change the passphrase of the secret key belonging to the certificate specified as <i>user-id</i>. This is a shortcut for the sub-command <b>passwd</b> of the <b>--edit-key</b> menu. When using together with the option <b>--dry-run</b> this will not actually change the passphrase but check that the current passphrase is correct.  </dd>
 </dl>
-<h3>How to manage your keys</h3>
-<p> &nbsp; </p>
-<p> This section explains the main commands for key management </p>
-<dl>
-<dt><code>--gen-key</code></dt>
-<dd> Generate a new key pair. This command is normally only used interactively. </dd>
-<p> There is an experimental feature which allows you to create keys in batch mode. See the file &#8216;<i>doc/DETAILS</i>&#8216; in the source distribution on how to use this. </p>
-<dt><code>--gen-revoke name</code></dt>
-<dd> Generate a revocation certificate for the complete key. To revoke a subkey or a signature, use the <code>--edit</code> command. </dd>
-<dt><code>--desig-revoke name</code></dt>
-<dd> Generate a designated revocation certificate for a key. This allows a user (with the permission of the keyholder) to revoke someone else&#8217;s key. </dd>
-<dt><code>--edit-key</code></dt>
-<dd> Present a menu which enables you to do most of the key management related tasks. It expects the specification of a key on the command line. </dd>
-<dl>
-<dl>
-<dt><code>uid n</code></dt>
-<dd> Toggle selection of user ID or photographic user ID with index <code>n</code>. Use <code>*</code> to select all and <code>0</code> to deselect all. </dd>
-<dt><code>key n</code></dt>
-<dd> Toggle selection of subkey with index <code>n</code>. Use <code>*</code> to select all and <code>0</code> to deselect all. </dd>
-<dt><code>sign</code></dt>
-<dd> Make a signature on key of user <code>name</code> If the key is not yet signed by the default user (or the users given with -u), the program displays the information of the key again, together with its fingerprint and asks whether it should be signed. This question is repeated for all users specified with -u. </dd>
-<dt><code>lsign</code></dt>
-<dd> Same as &quot;sign&quot; but the signature is marked as non-exportable and will therefore never be used by others. This may be used to make keys valid only in the local environment. </dd>
-<dt><code>nrsign</code></dt>
-<dd> Same as &quot;sign&quot; but the signature is marked as non-revocable and can therefore never be revoked. </dd>
-<dt><code>tsign</code></dt>
-<dd> Make a trust signature. This is a signature that combines the notions of certification (like a regular signature), and trust (like the &quot;trust&quot; command). It is generally only useful in distinct communities or groups.</dd></dl>
+
+ <h2>OPTIONS</h2>
+<p><b>gpg</b> features a bunch of options to control the exact behaviour and to change the default configuration.</p>
+
+<p>Long options can be put in an options file (default &quot;~/.gnupg/gpg.conf&quot;). Short option names will not work - for example, &quot;armor&quot; is a valid option for the options file, while &quot;a&quot; is not. Do not write the 2 dashes, but simply the name of the option and any required arguments. Lines with a hash ('#') as the first non-white-space character are ignored. Commands may be put in this file too, but that is not generally useful as the command will execute automatically with every execution of gpg.</p>
+<p>Please remember that option parsing stops as soon as a non-option is encountered, you can explicitly stop parsing by using the special option <b>--</b>.</p>
+
+ <h3>How to change the configuration</h3>
+<p> </p>
+<p>These options are used to change the configuration and most of them are usually found in the option file.</p>
+
+<dl> 
+<dt><b>--default-key <i>name</i></b></dt> 
+<dd>Use <i>name</i> as the default key to sign with. It is suggested to use a fingerprint or at least a long keyID for <i>name</i>. If this option is not used, the default key is the first key found in the secret keyring. Note that <b>-u</b> or <b>--local-user</b> overrides this option. This option may be given multiple times. In this case, the last key for which a secret key is available is used. If there is no secret key available for any of the specified values, GnuPG will not emit an error message but continue as if this option wasn't given.   </dd> 
+<dt><b>--default-recipient <i>name</i></b></dt> 
+<dd>Use <i>name</i> as default recipient if option <b>--recipient</b> is not used and don't ask if this is a valid one. <i>name</i> must be non-empty and it is suggested to use a fingerprint for <i>name</i>.  </dd> 
+<dt><b>--default-recipient-self</b></dt> 
+<dd>Use the default key as default recipient if option <b>--recipient</b> is not used and don't ask if this is a valid one. The default key is the first one from the secret keyring or the one set with <b>--default-key</b>.  </dd> 
+<dt><b>--no-default-recipient</b></dt> 
+<dd>Reset <b>--default-recipient</b> and <b>--default-recipient-self</b>. Should not be used in an option file.  </dd> 
+<dt><b>-v, --verbose</b></dt> 
+<dd>Give more information during processing. If used twice, the input data is listed in detail.  </dd> 
+<dt><b>--no-verbose</b></dt> 
+<dd>Reset verbose level to 0. Should not be used in an option file.  </dd> 
+<dt><b>-q, --quiet</b></dt> 
+<dd>Try to be as quiet as possible. Should not be used in an option file.  </dd> 
+<dt><b>--batch</b></dt> 
+ 
+<dt><b>--no-batch</b></dt> 
+<dd>Use batch mode. Never ask, do not allow interactive commands. <b>--no-batch</b> disables this option. Note that even with a filename given on the command line, gpg might still need to read from STDIN (in particular if gpg figures that the input is a detached signature and no data file has been specified). Thus if you do not want to feed data via STDIN, you should connect STDIN to ‘<i>/dev/null</i>’. <p>It is highly recommended to use this option along with the options <b>--status-fd</b> and <b>--with-colons</b> for any unattended use of <b>gpg</b>. Should not be used in an option file.</p>  </dd> 
+<dt><b>--no-tty</b></dt> 
+<dd>Make sure that the TTY (terminal) is never used for any output. This option is needed in some cases because GnuPG sometimes prints warnings to the TTY even if <b>--batch</b> is used.  </dd> 
+<dt><b>--yes</b></dt> 
+<dd>Assume &quot;yes&quot; on most questions. Should not be used in an option file.  </dd> 
+<dt><b>--no</b></dt> 
+<dd>Assume &quot;no&quot; on most questions. Should not be used in an option file.   </dd> 
+<dt><b>--proc-all-sigs</b></dt> 
+<dd>This option overrides the behaviour of the <b>--batch</b> option to stop signature verification at the first bad signatures.   </dd> 
+<dt><b>--list-filter {select=<i>expr</i>}</b></dt> 
+<dd>A list filter can be used to output only certain keys during key listing commands. For the available property names, see the description of <b>--import-filter</b>.   </dd> 
+<dt><b>--list-options <i>parameters</i></b></dt> 
+<dd>This is a space or comma delimited string that gives options used when listing keys and signatures (that is, <b>--list-keys</b>, <b>--check-signatures</b>, <b>--list-public-keys</b>, <b>--list-secret-keys</b>, and the <b>--edit-key</b> functions). Options can be prepended with a <b>no-</b> (after the two dashes) to give the opposite meaning. The options are:  </dd>
+</dl> 
+<dl> 
+<dt><b>show-photos</b></dt> 
+<dd>Causes <b>--list-keys</b>, <b>--check-signatures</b>, <b>--list-public-keys</b>, and <b>--list-secret-keys</b> to display any photo IDs attached to the key. Defaults to no. See also <b>--photo-viewer</b>. Does not work with <b>--with-colons</b>: see <b>--attribute-fd</b> for the appropriate way to get photo data for scripts and other frontends.  </dd> 
+<dt><b>show-usage</b></dt> 
+<dd>Show usage information for keys and subkeys in the standard key listing. This is a list of letters indicating the allowed usage for a key (<b>E</b>=encryption, <b>S</b>=signing, <b>C</b>=certification, <b>A</b>=authentication). Defaults to yes.  </dd> 
+<dt><b>show-ownertrust</b></dt> 
+<dd>Show the ownertrust value for keys also in the standard key listing. Defaults to no.  </dd> 
+<dt><b>show-policy-urls</b></dt> 
+<dd>Show policy URLs in the <b>--check-signatures</b> listings. Defaults to no.  </dd> 
+<dt><b>show-notations</b></dt> 
+ 
+<dt><b>show-std-notations</b></dt> 
+ 
+<dt><b>show-user-notations</b></dt> 
+<dd>Show all, IETF standard, or user-defined signature notations in the <b>--check-signatures</b> listings. Defaults to no.  </dd> 
+<dt><b>show-keyserver-urls</b></dt> 
+<dd>Show any preferred keyserver URL in the <b>--check-signatures</b> listings. Defaults to no.  </dd> 
+<dt><b>show-uid-validity</b></dt> 
+<dd>Display the calculated validity of user IDs during key listings. Defaults to yes.  </dd> 
+<dt><b>show-unusable-uids</b></dt> 
+<dd>Show revoked and expired user IDs in key listings. Defaults to no.  </dd> 
+<dt><b>show-unusable-subkeys</b></dt> 
+<dd>Show revoked and expired subkeys in key listings. Defaults to no.  </dd> 
+<dt><b>show-unusable-sigs</b></dt> 
+<dd>Show key signature made using weak or unsupported algorithms.  </dd> 
+<dt><b>show-keyring</b></dt> 
+<dd>Display the keyring name at the head of key listings to show which keyring a given key resides on. Defaults to no.  </dd> 
+<dt><b>show-sig-expire</b></dt> 
+<dd>Show signature expiration dates (if any) during <b>--check-signatures</b> listings. Defaults to no.  </dd> 
+<dt><b>show-sig-subpackets</b></dt> 
+<dd>Include signature subpackets in the key listing. This option can take an optional argument list of the subpackets to list. If no argument is passed, list all subpackets. Defaults to no. This option is only meaningful when using <b>--with-colons</b> along with <b>--check-signatures</b>.  </dd> 
+<dt><b>show-only-fpr-mbox</b></dt> 
+<dd>For each user-id which has a valid mail address print only the fingerprint followed by the mail address.  </dd> 
+<dt><b>sort-sigs</b></dt> 
+<dd>With <b>--list-sigs</b> and <b>--check-sigs</b> sort the signatures by keyID and creation time to make it easier to view the history of these signatures. The self-signature is also listed before other signatures. Defaults to yes. This option has no effect in <b>-with-colons</b> mode.  </dd>
+</dl> 
+<dl> 
+<dt><b>--verify-options <i>parameters</i></b></dt> 
+<dd>This is a space or comma delimited string that gives options used when verifying signatures. Options can be prepended with a `no-' to give the opposite meaning. The options are:  </dd>
+</dl> 
+<dl> 
+<dt><b>show-photos</b></dt> 
+<dd>Display any photo IDs present on the key that issued the signature. Defaults to no. See also <b>--photo-viewer</b>.  </dd> 
+<dt><b>show-policy-urls</b></dt> 
+<dd>Show policy URLs in the signature being verified. Defaults to yes.  </dd> 
+<dt><b>show-notations</b></dt> 
+ 
+<dt><b>show-std-notations</b></dt> 
+ 
+<dt><b>show-user-notations</b></dt> 
+<dd>Show all, IETF standard, or user-defined signature notations in the signature being verified. Defaults to IETF standard.  </dd> 
+<dt><b>show-keyserver-urls</b></dt> 
+<dd>Show any preferred keyserver URL in the signature being verified. Defaults to yes.  </dd> 
+<dt><b>show-uid-validity</b></dt> 
+<dd>Display the calculated validity of the user IDs on the key that issued the signature. Defaults to yes.  </dd> 
+<dt><b>show-unusable-uids</b></dt> 
+<dd>Show revoked and expired user IDs during signature verification. Defaults to no.  </dd> 
+<dt><b>show-primary-uid-only</b></dt> 
+<dd>Show only the primary user ID during signature verification. That is all the AKA lines as well as photo Ids are not shown with the signature verification status.  </dd>
+</dl> 
+<dl> 
+<dt><b>--enable-large-rsa</b></dt> 
+ 
+<dt><b>--disable-large-rsa</b></dt> 
+<dd>Enable the creation of RSA secret keys as large as 8192 bit. Note: 8192 bit is more than is generally recommended. These large keys don't significantly improve security, but they are more expensive to use, and their signatures and certifications are larger. This option is only available if the binary was build with large-secmem support.  </dd> 
+<dt><b>--enable-dsa2</b></dt> 
+ 
+<dt><b>--disable-dsa2</b></dt> 
+<dd>Enable hash truncation for all DSA keys even for old DSA Keys up to 1024 bit. This is also the default with <b>--openpgp</b>. Note that older versions of GnuPG also required this flag to allow the generation of DSA larger than 1024 bit.  </dd> 
+<dt><b>--photo-viewer <i>string</i></b></dt> 
+<dd>This is the command line that should be run to view a photo ID. &quot;%i&quot; will be expanded to a filename containing the photo. &quot;%I&quot; does the same, except the file will not be deleted once the viewer exits. Other flags are &quot;%k&quot; for the key ID, &quot;%K&quot; for the long key ID, &quot;%f&quot; for the key fingerprint, &quot;%t&quot; for the extension of the image type (e.g. &quot;jpg&quot;), &quot;%T&quot; for the MIME type of the image (e.g. &quot;image/jpeg&quot;), &quot;%v&quot; for the single-character calculated validity of the image being viewed (e.g. &quot;f&quot;), &quot;%V&quot; for the calculated validity as a string (e.g. &quot;full&quot;), &quot;%U&quot; for a base32 encoded hash of the user ID, and &quot;%%&quot; for an actual percent sign. If neither %i or %I are present, then the photo will be supplied to the viewer on standard input. <p>On Unix the default viewer is <b>xloadimage -fork -quiet -title 'KeyID 0x%k' STDIN</b> with a fallback to <b>display -title 'KeyID 0x%k' %i</b> and finally to <b>xdg-open %i</b>. On Windows <b>!ShellExecute 400 %i</b> is used; here the command is a meta command to use that API call followed by a wait time in milliseconds which is used to give the viewer time to read the temporary image file before gpg deletes it again. Note that if your image viewer program is not secure, then executing it from gpg does not make it secure.</p>  </dd> 
+<dt><b>--exec-path <i>string</i></b></dt> 
+<dd>Sets a list of directories to search for photo viewers If not provided photo viewers use the <b>PATH</b> environment variable.  </dd> 
+<dt><b>--keyring <i>file</i></b></dt> 
+<dd>Add <i>file</i> to the current list of keyrings. If <i>file</i> begins with a tilde and a slash, these are replaced by the $HOME directory. If the filename does not contain a slash, it is assumed to be in the GnuPG home directory (&quot;~/.gnupg&quot; unless <b>--homedir</b> or $GNUPGHOME is used). <p>Note that this adds a keyring to the current list. If the intent is to use the specified keyring alone, use <b>--keyring</b> along with <b>--no-default-keyring</b>.</p> <p>If the option <b>--no-keyring</b> has been used no keyrings will be used at all.</p> <p>Note that if the option <b>use-keyboxd</b> is enabled in ‘<i>common.conf</i>’, no keyrings are used at all and keys are all maintained by the keyboxd process in its own database.</p>  </dd> 
+<dt><b>--primary-keyring <i>file</i></b></dt> 
+<dd>This is a varian of <b>--keyring</b> and designates <i>file</i> as the primary public keyring. This means that newly imported keys (via <b>--import</b> or keyserver <b>--recv-from</b>) will go to this keyring.   </dd> 
+<dt><b>--secret-keyring <i>file</i></b></dt> 
+<dd>This is an obsolete option and ignored. All secret keys are stored in the ‘<i>private-keys-v1.d</i>’ directory below the GnuPG home directory.  </dd> 
+<dt><b>--trustdb-name <i>file</i></b></dt> 
+<dd>Use <i>file</i> instead of the default trustdb. If <i>file</i> begins with a tilde and a slash, these are replaced by the $HOME directory. If the filename does not contain a slash, it is assumed to be in the GnuPG home directory (‘<i>~/.gnupg</i>’ if <b>--homedir</b> or $GNUPGHOME is not used).  </dd> 
+<dt><b>--homedir <i>dir</i></b></dt> 
+<dd>Set the name of the home directory to <i>dir</i>. If this option is not used, the home directory defaults to ‘<i>~/.gnupg</i>’. It is only recognized when given on the command line. It also overrides any home directory stated through the environment variable ‘<i>GNUPGHOME</i>’ or (on Windows systems) by means of the Registry entry <i>HKCU\Software\GNU\GnuPG:HomeDir</i>. <p>On Windows systems it is possible to install GnuPG as a portable application. In this case only this command line option is considered, all other ways to set a home directory are ignored.</p>   </dd> 
+<dt><b>--display-charset <i>name</i></b></dt> 
+<dd>Set the name of the native character set. This is used to convert some informational strings like user IDs to the proper UTF-8 encoding. Note that this has nothing to do with the character set of data to be encrypted or signed; GnuPG does not recode user-supplied data. If this option is not used, the default character set is determined from the current locale. A verbosity level of 3 shows the chosen set. This option should not be used on Windows. Valid values for <i>name</i> are:  </dd>
+</dl> 
+<dl> 
+<dt><b>iso-8859-1</b></dt> 
+<dd>This is the Latin 1 set.  </dd> 
+<dt><b>iso-8859-2</b></dt> 
+<dd>The Latin 2 set.  </dd> 
+<dt><b>iso-8859-15</b></dt> 
+<dd>This is currently an alias for the Latin 1 set.  </dd> 
+<dt><b>koi8-r</b></dt> 
+<dd>The usual Russian set (RFC-1489).  </dd> 
+<dt><b>utf-8</b></dt> 
+<dd>Bypass all translations and assume that the OS uses native UTF-8 encoding.</dd>
+</dl> 
+<dl> 
+<dt><b>--utf8-strings</b></dt> 
+ 
+<dt><b>--no-utf8-strings</b></dt> 
+<dd>Assume that command line arguments are given as UTF-8 strings. The default (<b>--no-utf8-strings</b>) is to assume that arguments are encoded in the character set as specified by <b>--display-charset</b>. These options affect all following arguments. Both options may be used multiple times. This option should not be used in an option file. <p>This option has no effect on Windows. There the internal used UTF-8 encoding is translated for console input and output. The command line arguments are expected as Unicode and translated to UTF-8. Thus when calling this program from another, make sure to use the Unicode version of CreateProcess.</p>   </dd> 
+<dt><b>--options <i>file</i></b></dt> 
+<dd>Read options from <i>file</i> and do not try to read them from the default options file in the homedir (see <b>--homedir</b>). This option is ignored if used in an options file.  </dd> 
+<dt><b>--no-options</b></dt> 
+<dd>Shortcut for <b>--options /dev/null</b>. This option is detected before an attempt to open an option file. Using this option will also prevent the creation of a ‘<i>~/.gnupg</i>’ homedir.  </dd> 
+<dt><b>-z <i>n</i></b></dt> 
+ 
+<dt><b>--compress-level <i>n</i></b></dt> 
+ 
+<dt><b>--bzip2-compress-level <i>n</i></b></dt> 
+ 
+<dt><b>--no-compress</b></dt> 
+<dd>Set compression level to <i>n</i> for the ZIP and ZLIB compression algorithms. The default is to use the default compression level of zlib (normally 6). <b>--bzip2-compress-level</b> sets the compression level for the BZIP2 compression algorithm (defaulting to 6 as well). This is a different option from <b>--compress-level</b> since BZIP2 uses a significant amount of memory for each additional compression level. <p>Option <b>-z</b> sets both. A value of 0 for <i>n</i> disables compression. A value of -1 forces compression using the default level. Option <b>--no-compress</b> is identical to <b>-z0</b>.</p> <p>Except for the <b>--store</b> command compression is always used unless <b>gpg</b> detects that the input is already compressed. To inhibit the use of compression use <b>-z0</b> or <b>--no-compress</b>; to force compression use <b>-z-1</b> or option <b>z</b> with another compression level than the default as indicated by -1. Note that this overriding of the default deection works only with <b>z</b> and not with the long variant of this option.</p>   </dd> 
+<dt><b>--bzip2-decompress-lowmem</b></dt> 
+<dd>Use a different decompression method for BZIP2 compressed files. This alternate method uses a bit more than half the memory, but also runs at half the speed. This is useful under extreme low memory circumstances when the file was originally compressed at a high <b>--bzip2-compress-level</b>.   </dd> 
+<dt><b>--mangle-dos-filenames</b></dt> 
+ 
+<dt><b>--no-mangle-dos-filenames</b></dt> 
+<dd>Older version of Windows cannot handle filenames with more than one dot. <b>--mangle-dos-filenames</b> causes GnuPG to replace (rather than add to) the extension of an output filename to avoid this problem. This option is off by default and has no effect on non-Windows platforms.  </dd> 
+<dt><b>--ask-cert-level</b></dt> 
+ 
+<dt><b>--no-ask-cert-level</b></dt> 
+<dd>When making a key signature, prompt for a certification level. If this option is not specified, the certification level used is set via <b>--default-cert-level</b>. See <b>--default-cert-level</b> for information on the specific levels and how they are used. <b>--no-ask-cert-level</b> disables this option. This option defaults to no.  </dd> 
+<dt><b>--default-cert-level <i>n</i></b></dt> 
+<dd>The default to use for the check level when signing a key. <p>0 means you make no particular claim as to how carefully you verified the key.</p> <p>1 means you believe the key is owned by the person who claims to own it but you could not, or did not verify the key at all. This is useful for a &quot;persona&quot; verification, where you sign the key of a pseudonymous user.</p> <p>2 means you did casual verification of the key. For example, this could mean that you verified the key fingerprint and checked the user ID on the key against a photo ID.</p> <p>3 means you did extensive verification of the key. For example, this could mean that you verified the key fingerprint with the owner of the key in person, and that you checked, by means of a hard to forge document with a photo ID (such as a passport) that the name of the key owner matches the name in the user ID on the key, and finally that you verified (by exchange of email) that the email address on the key belongs to the key owner.</p> <p>Note that the examples given above for levels 2 and 3 are just that: examples. In the end, it is up to you to decide just what &quot;casual&quot; and &quot;extensive&quot; mean to you.</p> <p>This option defaults to 0 (no particular claim).</p>  </dd> 
+<dt><b>--min-cert-level</b></dt> 
+<dd>When building the trust database, treat any signatures with a certification level below this as invalid. Defaults to 2, which disregards level 1 signatures. Note that level 0 &quot;no particular claim&quot; signatures are always accepted.  </dd> 
+<dt><b>--trusted-key <i>long key ID or fingerprint</i></b></dt> 
+<dd>Assume that the specified key (which should be given as fingerprint) is as trustworthy as one of your own secret keys. This option is useful if you don't want to keep your secret keys (or one of them) online but still want to be able to check the validity of a given recipient's or signator's key. If the given key is not locally available but an LDAP keyserver is configured the missing key is imported from that server. The value &quot;none&quot; is explicitly allowed to distinguish between the use of any trusted-key option and no use of this option at all (e.g. due to the <b>--no-options</b> option).  </dd> 
+<dt><b>--add-desig-revoker [sensitive:]<i>fingerprint</i></b></dt> 
+<dd>Add the key specified by <i>fingerprint</i> as a designated revoker to newly created keys. If the fingerprint is prefixed with the keyword ``sensitive:'' that info is normally not exported with the key. This option may be given several times to add more than one designated revoker. If the keyword ``clear'' is used instead of a fingerprint, all previously fiven fingerprints are discarded. Designated revokers are marked on the key as non-revocable. Note that a designated revoker specified using a parameter file will also be added to the key.  </dd> 
+<dt><b>--default-new-key-adsk <i>fingerprint</i></b></dt> 
+<dd>Add the subkey specified by <i>fingerprint</i> as an Additional Decryption Subkey (ADSK) to newly created keys. This option may be given several time to add more than one ADSK. It is also possible to give several fingerprints delimited by space or comma as value to this option. If the keyword ``clear'' is used instead of a fingerprint, all previously specified fingerprints are discarded (useful to override options given in a config file). The fingerprint is expected to specify a subkey and it does not need an exclamation mark as suffix; it must be given in cmpact format (40 or 64 hex-digits without any spaces).   </dd> 
+<dt><b>--trust-model {pgp|classic|tofu|tofu+pgp|direct|always|auto}</b></dt> 
+<dd>Set what trust model GnuPG should follow. The models are:  </dd>
+</dl> 
+<dl> 
+<dt><b>pgp</b></dt> 
+<dd>This is the Web of Trust combined with trust signatures as used in PGP 5.x and later. This is the default trust model when creating a new trust database.  </dd> 
+<dt><b>classic</b></dt> 
+<dd>This is the standard Web of Trust as introduced by PGP 2.  </dd> 
+<dt><b>tofu</b></dt> 
+<dd> <p>TOFU stands for Trust On First Use. In this experimental trust model, the first time a key is seen, it is memorized. If later another key with a user id with the same email address is seen, both keys are marked as suspect. In that case, the next time either is used, a warning is displayed describing the conflict, why it might have occurred (either the user generated a new key and failed to cross sign the old and new keys, the key is forgery, or a man-in-the-middle attack is being attempted), and the user is prompted to manually confirm the validity of the key in question.</p> <p>Because a potential attacker is able to control the email address and thereby circumvent the conflict detection algorithm by using an email address that is similar in appearance to a trusted email address, whenever a message is verified, statistics about the number of messages signed with the key are shown. In this way, a user can easily identify attacks using fake keys for regular correspondents.</p> <p>When compared with the Web of Trust, TOFU offers significantly weaker security guarantees. In particular, TOFU only helps ensure consistency (that is, that the binding between a key and email address doesn't change). A major advantage of TOFU is that it requires little maintenance to use correctly. To use the web of trust properly, you need to actively sign keys and mark users as trusted introducers. This is a time-consuming process and anecdotal evidence suggests that even security-conscious users rarely take the time to do this thoroughly and instead rely on an ad-hoc TOFU process.</p> <p>In the TOFU model, policies are associated with bindings between keys and email addresses (which are extracted from user ids and normalized). There are five policies, which can be set manually using the <b>--tofu-policy</b> option. The default policy can be set using the <b>--tofu-default-policy</b> option.</p> <p>The TOFU policies are: <b>auto</b>, <b>good</b>, <b>unknown</b>, <b>bad</b> and <b>ask</b>. The <b>auto</b> policy is used by default (unless overridden by <b>--tofu-default-policy</b>) and marks a binding as marginally trusted. The <b>good</b>, <b>unknown</b> and <b>bad</b> policies mark a binding as fully trusted, as having unknown trust or as having trust never, respectively. The <b>unknown</b> policy is useful for just using TOFU to detect conflicts, but to never assign positive trust to a binding. The final policy, <b>ask</b> prompts the user to indicate the binding's trust. If batch mode is enabled (or input is inappropriate in the context), then the user is not prompted and the <b>undefined</b> trust level is returned.</p>  </dd> 
+<dt><b>tofu+pgp</b></dt> 
+<dd>This experimental trust model combines TOFU with the Web of Trust. This is done by computing the trust level for each model and then taking the maximum trust level where the trust levels are ordered as follows: <b>unknown &lt; undefined &lt; marginal &lt; fully &lt; ultimate &lt; expired &lt;</b> <b>never</b>. <p>By setting <b>--tofu-default-policy=unknown</b>, this model can be used to implement the web of trust with TOFU's conflict detection algorithm, but without its assignment of positive trust values, which some security-conscious users don't like.</p>  </dd> 
+<dt><b>direct</b></dt> 
+<dd>Key validity is set directly by the user and not calculated via the Web of Trust. This model is solely based on the key and does not distinguish user IDs. Note that when changing to another trust model the trust values assigned to a key are transformed into ownertrust values, which also indicate how you trust the owner of the key to sign other keys.  </dd> 
+<dt><b>always</b></dt> 
+<dd>Skip key validation and assume that used keys are always fully valid. You generally won't use this unless you are using some external validation scheme. This option also suppresses the &quot;[uncertain]&quot; tag printed with signature checks when there is no evidence that the user ID is bound to the key. Note that this trust model still does not allow the use of expired, revoked, or disabled keys.  </dd> 
+<dt><b>auto</b></dt> 
+<dd>Select the trust model depending on whatever the internal trust database says. This is the default model if such a database already exists. Note that a tofu trust model is not considered here and must be enabled explicitly.</dd>
+</dl> 
+<dl> 
+<dt><b>--always-trust</b></dt> 
+<dd>Identical to <b>--trust-model always</b>.  </dd> 
+<dt><b>--assert-signer <i>fpr_or_file</i></b></dt> 
+<dd>This option checks whether at least one valid signature on a file has been made with the specified key. The key is either specified as a fingerprint or a file listing fingerprints. The fingerprint must be given or listed in compact format (no colons or spaces in between). This option can be given multiple times and each fingerprint is checked against the signing key as well as the corresponding primary key. If <i>fpr_or_file</i> specifies a file, empty lines are ignored as well as all lines starting with a hash sign. With this option gpg is guaranteed to return with an exit code of 0 if and only if a signature has been encountered, is valid, and the key matches one of the fingerprints given by this option.  </dd> 
+<dt><b>--assert-pubkey-algo <i>algolist</i></b></dt> 
+<dd>During data signature verification this options checks whether the used public key algorithm matches the algorithms given by <i>algolist</i>. This option can be given multiple times to concatenate more algorithms to the list; the delimiter of the list are either commas or spaces. <p>The algorithm names given in the list may either be verbatim names like &quot;ed25519&quot; with an optional leading single equal sign, or being prefixed with &quot;&gt;&quot;, &quot;&gt;=&quot;, &quot;&lt;=&quot;, or &quot;&lt;&quot;. That prefix operator is applied to the number part of the algorithm name; for example 2048 in &quot;rsa2048&quot; or 384 in &quot;brainpoolP384r1&quot;. If the the leading non-digits in the name matches, the prefix operator is used to compare the number part, a trailing suffix is ignored in this case. For example an algorithm list &quot;&gt;rsa3000, &gt;=brainpool384r1, =ed25519&quot; allows RSA signatures with more that 3000 bits, Brainpool curves 384 and 512, and the ed25519 algorithm.</p> <p>With this option gpg (and also gpgv) is guaranteed to return with an exit code of 0 if and only if all valid signatures on data are made using a matching algorithm from the given list.</p>   </dd> 
+<dt><b>--auto-key-locate <i>mechanisms</i></b></dt> 
+ 
+<dt><b>--no-auto-key-locate</b></dt> 
+<dd>GnuPG can automatically locate and retrieve keys as needed using this option. This happens when encrypting to an email address (in the &quot;user@example.com&quot; form), and there are no &quot;user@example.com&quot; keys on the local keyring. This option takes any number of the mechanisms listed below, in the order they are to be tried. Instead of listing the mechanisms as comma delimited arguments, the option may also be given several times to add more mechanism. The option <b>--no-auto-key-locate</b> or the mechanism &quot;clear&quot; resets the list. The default is &quot;local,wkd&quot;.  </dd>
+</dl> 
+<dl> 
+<dt><b>cert</b></dt> 
+<dd>Locate a key using DNS CERT, as specified in RFC-4398.  </dd> 
+<dt><b>dane</b></dt> 
+<dd>Locate a key using DANE, as specified in draft-ietf-dane-openpgpkey-05.txt.  </dd> 
+<dt><b>wkd</b></dt> 
+<dd>Locate a key using the Web Key Directory protocol.  </dd> 
+<dt><b>ldap</b></dt> 
+<dd>Locate the key using the configured LDAP servers. This method is similar to the <b>keyserver</b> mechanism but always uses only LDAP servers.  </dd> 
+<dt><b>ntds</b></dt> 
+<dd>Locate the key using the Active Directory (Windows only). This method also allows one to search by fingerprint using the command <b>--locate-external-key</b>. Note that this mechanism is actually a shortcut for the mechanism ‘ldap’ using only &quot;ldap:///&quot; as the keyserver.  </dd> 
+<dt><b>keyserver</b></dt> 
+<dd>Locate a key using a keyserver. This method also allows one to search by fingerprint using the command <b>--locate-external-key</b> if any of the configured keyservers is an LDAP server.  </dd> 
+<dt><b>keyserver-URL</b></dt> 
+<dd>In addition, a keyserver URL as used in the <b>dirmngr</b> configuration may be used here to query that particular keyserver. This method also allows one to search by fingerprint using the command <b>--locate-external-key</b> if the URL specifies an LDAP server.  </dd> 
+<dt><b>local</b></dt> 
+<dd>Locate the key using the local keyrings. This mechanism allows the user to select the order a local key lookup is done. Thus using ‘--auto-key-locate local’ is identical to <b>--no-auto-key-locate</b>.  </dd> 
+<dt><b>nodefault</b></dt> 
+<dd>This flag disables the standard local key lookup, done before any of the mechanisms defined by the <b>--auto-key-locate</b> are tried. The position of this mechanism in the list does not matter. It is not required if <b>local</b> is also used.  </dd> 
+<dt><b>clear</b></dt> 
+<dd>Clear all defined mechanisms. This is useful to override mechanisms given in a config file. Note that a <b>nodefault</b> in <i>mechanisms</i> will also be cleared unless it is given after the <b>clear</b>.  </dd>
+</dl> 
+
+<dl> 
+<dt><b>--auto-key-import</b></dt> 
+ 
+<dt><b>--no-auto-key-import</b></dt> 
+<dd>This is an offline mechanism to get a missing key for signature verification and for later encryption to this key. If this option is enabled and a signature includes an embedded key, that key is used to verify the signature and on verification success the key is imported. The default is <b>--no-auto-key-import</b>. <p>On the sender (signing) site the option <b>--include-key-block</b> needs to be used to put the public part of the signing key as “Key Block subpacket” into the signature.</p>  </dd> 
+<dt><b>--auto-key-retrieve</b></dt> 
+ 
+<dt><b>--no-auto-key-retrieve</b></dt> 
+<dd>These options enable or disable the automatic retrieving of keys from a keyserver when verifying signatures made by keys that are not on the local keyring. The default is <b>--no-auto-key-retrieve</b>. <p>The order of methods tried to lookup the key is:</p> <p>1. If the option <b>--auto-key-import</b> is set and the signatures includes an embedded key, that key is used to verify the signature and on verification success that key is imported.</p> <p>2. If a preferred keyserver is specified in the signature and the option <b>honor-keyserver-url</b> is active (which is not the default), that keyserver is tried. Note that the creator of the signature uses the option <b>--sig-keyserver-url</b> to specify the preferred keyserver for data signatures.</p> <p>3. If the signature has the Signer's UID set (e.g. using <b>--sender</b> while creating the signature) a Web Key Directory (WKD) lookup is done. This is the default configuration but can be disabled by removing WKD from the auto-key-locate list or by using the option <b>--disable-signer-uid</b>.</p> <p>4. If any keyserver is configured and the Issuer Fingerprint is part of the signature (since GnuPG 2.1.16), the configured keyservers are tried.</p> <p>Note that this option makes a &quot;web bug&quot; like behavior possible. Keyserver or Web Key Directory operators can see which keys you request, so by sending you a message signed by a brand new key (which you naturally will not have on your local keyring), the operator can tell both your IP address and the time when you verified the signature.</p>  </dd> 
+<dt><b>--keyid-format {none|short|0xshort|long|0xlong}</b></dt> 
+<dd>Select how to display key IDs. &quot;none&quot; does not show the key ID at all but shows the fingerprint in a separate line. &quot;short&quot; is the traditional 8-character key ID. &quot;long&quot; is the more accurate (but less convenient) 16-character key ID. Add an &quot;0x&quot; to either to include an &quot;0x&quot; at the beginning of the key ID, as in 0x99242560. Note that this option is ignored if the option <b>--with-colons</b> is used.  </dd> 
+<dt><b>--keyserver <i>name</i></b></dt> 
+<dd>This option is deprecated - please use the <b>--keyserver</b> in ‘<i>dirmngr.conf</i>’ instead. <p>Use <i>name</i> as your keyserver. This is the server that <b>--receive-keys</b>, <b>--send-keys</b>, and <b>--search-keys</b> will communicate with to receive keys from, send keys to, and search for keys on. The format of the <i>name</i> is a URI: `scheme:[//]keyservername[:port]' The scheme is the type of keyserver: &quot;hkp&quot;/&quot;hkps&quot; for the HTTP (or compatible) keyservers or &quot;ldap&quot;/&quot;ldaps&quot; for the LDAP keyservers. Note that your particular installation of GnuPG may have other keyserver types available as well. Keyserver schemes are case-insensitive.</p> <p>Most keyservers synchronize with each other, so there is generally no need to send keys to more than one server. The keyserver <b>hkp://keys.gnupg.net</b> uses round robin DNS to give a different keyserver each time you use it.</p>  </dd> 
+<dt><b>--keyserver-options {<i>name</i>=<i>value</i>}</b></dt> 
+<dd>This is a space or comma delimited string that gives options for the keyserver. Options can be prefixed with a `no-' to give the opposite meaning. Valid import-options or export-options may be used here as well to apply to importing (<b>--recv-key</b>) or exporting (<b>--send-key</b>) a key from a keyserver. While not all options are available for all keyserver types, some common options are:  </dd>
+</dl> 
+<dl> 
+<dt><b>include-revoked</b></dt> 
+<dd>When searching for a key with <b>--search-keys</b>, include keys that are marked on the keyserver as revoked. Note that not all keyservers differentiate between revoked and unrevoked keys, and for such keyservers this option is meaningless. Note also that most keyservers do not have cryptographic verification of key revocations, and so turning this option off may result in skipping keys that are incorrectly marked as revoked.  </dd> 
+<dt><b>include-disabled</b></dt> 
+<dd>When searching for a key with <b>--search-keys</b>, include keys that are marked on the keyserver as disabled. Note that this option is not used with HKP keyservers.  </dd> 
+<dt><b>auto-key-retrieve</b></dt> 
+<dd>This is an obsolete alias for the option <b>auto-key-retrieve</b>. Please do not use it; it will be removed in future versions..  </dd> 
+<dt><b>honor-keyserver-url</b></dt> 
+<dd>When using <b>--refresh-keys</b>, if the key in question has a preferred keyserver URL, then use that preferred keyserver to refresh the key from. In addition, if auto-key-retrieve is set, and the signature being verified has a preferred keyserver URL, then use that preferred keyserver to fetch the key from. Note that this option introduces a &quot;web bug&quot;: The creator of the key can see when the keys is refreshed. Thus this option is not enabled by default.  </dd> 
+<dt><b>include-subkeys</b></dt> 
+<dd>When receiving a key, include subkeys as potential targets. Note that this option is not used with HKP keyservers, as they do not support retrieving keys by subkey id.  </dd> 
+<dt><b>only-pubkeys</b></dt> 
+<dd>Do now allow to import secret keys.  </dd> 
+<dt><b>timeout</b></dt> 
+ 
+<dt><b>http-proxy=<i>value</i></b></dt> 
+ 
+<dt><b>verbose</b></dt> 
+ 
+<dt><b>debug</b></dt> 
+ 
+<dt><b>check-cert</b></dt> 
+ 
+<dt><b>ca-cert-file</b></dt> 
+<dd>These options have no more function since GnuPG 2.1. Use the <b>dirmngr</b> configuration options instead.  </dd>
+</dl> <p>The default list of options is: &quot;self-sigs-only, repair-keys, repair-pks-subkey-bug, export-attributes&quot;. However, if the actual used source is an LDAP server &quot;no-self-sigs-only&quot; is assumed unless &quot;self-sigs-only&quot; has been explicitly configured.</p>
+
+<dl> 
+<dt><b>--completes-needed <i>n</i></b></dt> 
+<dd>Number of completely trusted users to introduce a new key signer (defaults to 1).  </dd> 
+<dt><b>--marginals-needed <i>n</i></b></dt> 
+<dd>Number of marginally trusted users to introduce a new key signer (defaults to 3)  </dd> 
+<dt><b>--tofu-default-policy {auto|good|unknown|bad|ask}</b></dt> 
+<dd>The default TOFU policy (defaults to <b>auto</b>). For more information about the meaning of this option, see: [trust-model-tofu].  </dd> 
+<dt><b>--max-cert-depth <i>n</i></b></dt> 
+<dd>Maximum depth of a certification chain (default is 5).  </dd> 
+<dt><b>--no-sig-cache</b></dt> 
+<dd>Do not cache the verification status of key signatures. Caching gives a much better performance in key listings. However, if you suspect that your public keyring is not safe against write modifications, you can use this option to disable the caching. It probably does not make sense to disable it because all kind of damage can be done if someone else has write access to your public keyring.  </dd> 
+<dt><b>--auto-check-trustdb</b></dt> 
+ 
+<dt><b>--no-auto-check-trustdb</b></dt> 
+<dd>If GnuPG feels that its information about the Web of Trust has to be updated, it automatically runs the <b>--check-trustdb</b> command internally. This may be a time consuming process. <b>--no-auto-check-trustdb</b> disables this option.  </dd> 
+<dt><b>--use-agent</b></dt> 
+ 
+<dt><b>--no-use-agent</b></dt> 
+<dd>This is dummy option. <b>gpg</b> always requires the agent.  </dd> 
+<dt><b>--gpg-agent-info</b></dt> 
+<dd>This is dummy option. It has no effect when used with <b>gpg</b>.   </dd> 
+<dt><b>--agent-program <i>file</i></b></dt> 
+<dd>Specify an agent program to be used for secret key operations. The default value is determined by running <b>gpgconf</b> with the option <b>--list-dirs</b>. Note that the pipe symbol (<b>|</b>) is used for a regression test suite hack and may thus not be used in the file name.  </dd> 
+<dt><b>--dirmngr-program <i>file</i></b></dt> 
+<dd>Specify a dirmngr program to be used for keyserver access. The default value is ‘<i>/usr/bin/dirmngr</i>’.  </dd> 
+<dt><b>--disable-dirmngr</b></dt> 
+<dd>Entirely disable the use of the Dirmngr.  </dd> 
+<dt><b>--no-autostart</b></dt> 
+<dd>Do not start the gpg-agent or the dirmngr if it has not yet been started and its service is required. This option is mostly useful on machines where the connection to gpg-agent has been redirected to another machines. If dirmngr is required on the remote machine, it may be started manually using <b>gpgconf --launch dirmngr</b>.  </dd> 
+<dt><b>--lock-once</b></dt> 
+<dd>Lock the databases the first time a lock is requested and do not release the lock until the process terminates.  </dd> 
+<dt><b>--lock-multiple</b></dt> 
+<dd>Release the locks every time a lock is no longer needed. Use this to override a previous <b>--lock-once</b> from a config file.  </dd> 
+<dt><b>--lock-never</b></dt> 
+<dd>Disable locking entirely. This option should be used only in very special environments, where it can be assured that only one process is accessing those files. A bootable floppy with a stand-alone encryption system will probably use this. Improper usage of this option may lead to data and key corruption.  </dd> 
+<dt><b>--exit-on-status-write-error</b></dt> 
+<dd>This option will cause write errors on the status FD to immediately terminate the process. That should in fact be the default but it never worked this way and thus we need an option to enable this, so that the change won't break applications which close their end of a status fd connected pipe too early. Using this option along with <b>--enable-progress-filter</b> may be used to cleanly cancel long running gpg operations.  </dd> 
+<dt><b>--limit-card-insert-tries <i>n</i></b></dt> 
+<dd>With <i>n</i> greater than 0 the number of prompts asking to insert a smartcard gets limited to N-1. Thus with a value of 1 gpg won't at all ask to insert a card if none has been inserted at startup. This option is useful in the configuration file in case an application does not know about the smartcard support and waits ad infinitum for an inserted card.  </dd> 
+<dt><b>--no-random-seed-file</b></dt> 
+<dd>GnuPG uses a file to store its internal random pool over invocations. This makes random generation faster; however sometimes write operations are not desired. This option can be used to achieve that with the cost of slower random generation.  </dd> 
+<dt><b>--no-greeting</b></dt> 
+<dd>Suppress the initial copyright message.  </dd> 
+<dt><b>--no-secmem-warning</b></dt> 
+<dd>Suppress the warning about &quot;using insecure memory&quot;.  </dd> 
+<dt><b>--no-permission-warning</b></dt> 
+<dd>Suppress the warning about unsafe file and home directory (<b>--homedir</b>) permissions. Note that the permission checks that GnuPG performs are not intended to be authoritative, but rather they simply warn about certain common permission problems. Do not assume that the lack of a warning means that your system is secure. <p>Note that the warning for unsafe <b>--homedir</b> permissions cannot be suppressed in the gpg.conf file, as this would allow an attacker to place an unsafe gpg.conf file in place, and use this file to suppress warnings about itself. The <b>--homedir</b> permissions warning may only be suppressed on the command line.</p>  </dd> 
+<dt><b>--require-secmem</b></dt> 
+ 
+<dt><b>--no-require-secmem</b></dt> 
+<dd>Refuse to run if GnuPG cannot get secure memory. Defaults to no (i.e. run, but give a warning).   </dd> 
+<dt><b>--require-cross-certification</b></dt> 
+ 
+<dt><b>--no-require-cross-certification</b></dt> 
+<dd>When verifying a signature made from a subkey, ensure that the cross certification &quot;back signature&quot; on the subkey is present and valid. This protects against a subtle attack against subkeys that can sign. Defaults to <b>--require-cross-certification</b> for <b>gpg</b>.  </dd> 
+<dt><b>--expert</b></dt> 
+ 
+<dt><b>--no-expert</b></dt> 
+<dd>Allow the user to do certain nonsensical or &quot;silly&quot; things like signing an expired or revoked key, or certain potentially incompatible things like generating unusual key types. This also disables certain warning messages about potentially incompatible actions. As the name implies, this option is for experts only. If you don't fully understand the implications of what it allows you to do, leave this off. <b>--no-expert</b> disables this option.  </dd>
 </dl>
-<dl>
-<dd> Note that &quot;l&quot; (for local / non-exportable), &quot;nr&quot; (for non-revocable, and &quot;t&quot; (for trust) may be freely mixed and prefixed to &quot;sign&quot; to create a signature of any type desired.</dd></dl>
-<dl>
-<dl>
-<dt><code>delsig</code></dt>
-<dd> Delete a signature. Note that it is not possible to retract a signature, once it has been send to the public (i.e. to a keyserver). In that case you better use <code>revsig</code>. </dd>
-<dt><code>revsig</code></dt>
-<dd> Revoke a signature. For every signature which has been generated by one of the secret keys, GnuPG asks whether a revocation certificate should be generated. </dd>
-<dt><code>check</code></dt>
-<dd> Check the signatures on all selected user IDs. </dd>
-<dt><code>adduid</code></dt>
-<dd> Create an additional user ID. </dd>
-<dt><code>addphoto</code></dt>
-<dd> Create a photographic user ID. This will prompt for a JPEG file that will be embedded into the user ID. Note that a very large JPEG will make for a very large key. Also note that some programs will display your JPEG unchanged (GnuPG), and some programs will scale it to fit in a dialog box (PGP). </dd>
-<dt><code>showphoto</code></dt>
-<dd> Display the selected photographic user ID. </dd>
-<dt><code>deluid</code></dt>
-<dd> Delete a user ID or photographic user ID. Note that it is not possible to retract a user id, once it has been send to the public (i.e. to a keyserver). In that case you better use <code>revuid</code>. </dd>
-<dt><code>revuid</code></dt>
-<dd> Revoke a user ID or photographic user ID. </dd>
-<dt><code>primary</code></dt>
-<dd> Flag the current user id as the primary one, removes the primary user id flag from all other user ids and sets the timestamp of all affected self-signatures one second ahead. Note that setting a photo user ID as primary makes it primary over other photo user IDs, and setting a regular user ID as primary makes it primary over other regular user IDs. </dd>
-<dt><code>keyserver</code></dt>
-<dd> Set a preferred keyserver for the specified user ID(s). This allows other users to know where you prefer they get your key from. See <code>--keyserver-options honor-keyserver-url</code> for more on how this works. Setting a value of &quot;none&quot; removes an existing preferred keyserver. </dd>
-<dt><code>notation</code></dt>
-<dd> Set a name=value notation for the specified user ID(s). See <code>--cert-notation</code> for more on how this works. Setting a value of &quot;none&quot; removes all notations, setting a notation prefixed with a minus sign (-) removes that notation, and setting a notation name (without the =value) prefixed with a minus sign removes all notations with that name. </dd>
-<dt><code>pref</code></dt>
-<dd> List preferences from the selected user ID. This shows the actual preferences, without including any implied preferences. </dd>
-<dt><code>showpref</code></dt>
-<dd> More verbose preferences listing for the selected user ID. This shows the preferences in effect by including the implied preferences of 3DES (cipher), SHA-1 (digest), and Uncompressed (compression) if they are not already included in the preference list. In addition, the preferred keyserver and signature notations (if any) are shown. </dd>
-<dt><code>setpref string</code></dt>
-<dd> Set the list of user ID preferences to <code>string</code> for all (or just the selected) user IDs. Calling setpref with no arguments sets the preference list to the default (either built-in or set via <code>--default-preference-list</code>), and calling setpref with &quot;none&quot; as the argument sets an empty preference list. Use <code>gpg2 --version</code> to get a list of available algorithms. Note that while you can change the preferences on an attribute user ID (aka &quot;photo ID&quot;), GnuPG does not select keys via attribute user IDs so these preferences will not be used by GnuPG. </dd>
-<p> When setting preferences, you should list the algorithms in the order which you&#8217;d like to see them used by someone else when encrypting a message to your key. If you don&#8217;t include 3DES, it will be automatically added at the end. Note that there are many factors that go into choosing an algorithm (for example, your key may not be the only recipient), and so the remote OpenPGP application being used to send to you may or may not follow your exact chosen order for a given message. It will, however, only choose an algorithm that is present on the preference list of every recipient key. See also the INTEROPERABILITY WITH OTHER OPENPGP PROGRAMS section below. </p>
-<dt><code>addkey</code></dt>
-<dd> Add a subkey to this key. </dd>
-<dt><code>addcardkey</code></dt>
-<dd> Generate a subkey on a card and add it to this key. </dd>
-<dt><code>keytocard</code></dt>
-<dd> Transfer the selected secret subkey (or the primary key if no subkey has been selected) to a smartcard. The secret key in the keyring will be replaced by a stub if the key could be stored successfully on the card and you use the save command later. Only certain key types may be transferred to the card. A sub menu allows you to select on what card to store the key. Note that it is not possible to get that key back from the card &#8211; if the card gets broken your secret key will be lost unless you have a backup somewhere. </dd>
-<dt><code>bkuptocard file</code></dt>
-<dd> Restore the given file to a card. This command may be used to restore a backup key (as generated during card initialization) to a new card. In almost all cases this will be the encryption key. You should use this command only with the corresponding public key and make sure that the file given as argument is indeed the backup to restore. You should then select 2 to restore as encryption key. You will first be asked to enter the passphrase of the backup key and then for the Admin PIN of the card. </dd>
-<dt><code>delkey</code></dt>
-<dd> Remove a subkey (secondart key). Note that it is not possible to retract a subkey, once it has been send to the public (i.e. to a keyserver). In that case you better use <code>revkey</code>. </dd>
-<dt><code>revkey</code></dt>
-<dd> Revoke a subkey. </dd>
-<dt><code>expire</code></dt>
-<dd> Change the key or subkey expiration time. If a subkey is selected, the expiration time of this subkey will be changed. With no selection, the key expiration of the primary key is changed. </dd>
-<dt><code>trust</code></dt>
-<dd> Change the owner trust value for the key. This updates the trust-db immediately and no save is required. </dd>
-<dt><code>disable</code></dt>
-<dt><code>enable</code></dt>
-<dd> Disable or enable an entire key. A disabled key can not normally be used for encryption. </dd>
-<dt><code>addrevoker</code></dt>
-<dd> Add a designated revoker to the key. This takes one optional argument: &quot;sensitive&quot;. If a designated revoker is marked as sensitive, it will not be exported by default (see export-options). </dd>
-<dt><code>passwd</code></dt>
-<dd> Change the passphrase of the secret key. </dd>
-<dt><code>toggle</code></dt>
-<dd> Toggle between public and secret key listing. </dd>
-<dt><code>clean</code></dt>
-<dd> Compact (by removing all signatures except the selfsig) any user ID that is no longer usable (e.g. revoked, or expired). Then, remove any signatures that are not usable by the trust calculations. Specifically, this removes any signature that does not validate, any signature that is superseded by a later signature, revoked signatures, and signatures issued by keys that are not present on the keyring. </dd>
-<dt><code>minimize</code></dt>
-<dd> Make the key as small as possible. This removes all signatures from each user ID except for the most recent self-signature. </dd>
-<dt><code>cross-certify</code></dt>
-<dd> Add cross-certification signatures to signing subkeys that may not currently have them. Cross-certification signatures protect against a subtle attack against signing subkeys. See <code>--require-cross-certification</code>. All new keys generated have this signature by default, so this option is only useful to bring older keys up to date. </dd>
-<dt><code>save</code></dt>
-<dd> Save all changes to the key rings and quit. </dd>
-<dt><code>quit</code></dt>
-<dd> Quit the program without updating the key rings.</dd></dl>
+
+ <h3>Key related options</h3>
+<p> </p>
+
+<dl> 
+<dt><b>--recipient <i>name</i></b></dt> 
+ 
+<dt><b>-r</b></dt> 
+<dd>Encrypt for user id <i>name</i>. If this option or <b>--hidden-recipient</b> is not specified, GnuPG asks for the user-id unless <b>--default-recipient</b> is given.  </dd> 
+<dt><b>--hidden-recipient <i>name</i></b></dt> 
+ 
+<dt><b>-R</b></dt> 
+<dd>Encrypt for user ID <i>name</i>, but hide the key ID of this user's key. This option helps to hide the receiver of the message and is a limited countermeasure against traffic analysis. If this option or <b>--recipient</b> is not specified, GnuPG asks for the user ID unless <b>--default-recipient</b> is given.  </dd> 
+<dt><b>--recipient-file <i>file</i></b></dt> 
+ 
+<dt><b>-f</b></dt> 
+<dd>This option is similar to <b>--recipient</b> except that it encrypts to a key stored in the given file. <i>file</i> must be the name of a file containing exactly one key. <b>gpg</b> assumes that the key in this file is fully valid.  </dd> 
+<dt><b>--hidden-recipient-file <i>file</i></b></dt> 
+ 
+<dt><b>-F</b></dt> 
+<dd>This option is similar to <b>--hidden-recipient</b> except that it encrypts to a key stored in the given file. <i>file</i> must be the name of a file containing exactly one key. <b>gpg</b> assumes that the key in this file is fully valid.  </dd> 
+<dt><b>--encrypt-to <i>name</i></b></dt> 
+<dd>Same as <b>--recipient</b> but this one is intended for use in the options file and may be used with your own user-id as an &quot;encrypt-to-self&quot;. It is suggested to use a fingerprint or at least a long keyID for <i>name</i>. These keys are only used when there are other recipients given either by use of <b>--recipient</b> or by the asked user id. No trust checking is performed for these user ids and even disabled keys can be used.  </dd> 
+<dt><b>--hidden-encrypt-to <i>name</i></b></dt> 
+<dd>Same as <b>--hidden-recipient</b> but this one is intended for use in the options file and may be used with your own user-id as a hidden &quot;encrypt-to-self&quot;. It is suggested to use a fingerprint or at least a long keyID for <i>name</i>. These keys are only used when there are other recipients given either by use of <b>--recipient</b> or by the asked user id. No trust checking is performed for these user ids and even disabled keys can be used.  </dd> 
+<dt><b>--no-encrypt-to</b></dt> 
+<dd>Disable the use of all <b>--encrypt-to</b> and <b>--hidden-encrypt-to</b> keys.  </dd> 
+<dt><b>--group {<i>name</i>=<i>value</i>}</b></dt> 
+<dd>Sets up a named group, which is similar to aliases in email programs. Any time the group name is a recipient (<b>-r</b> or <b>--recipient</b>), it will be expanded to the values specified. Multiple groups with the same name are automatically merged into a single group. <p>The values are <b>key IDs</b> or fingerprints, but any key description is accepted. Note that a value with spaces in it will be treated as two different values. Note also there is only one level of expansion --- you cannot make an group that points to another group. When used from the command line, it may be necessary to quote the argument to this option to prevent the shell from treating it as multiple arguments.</p>  </dd> 
+<dt><b>--ungroup <i>name</i></b></dt> 
+<dd>Remove a given entry from the <b>--group</b> list.  </dd> 
+<dt><b>--no-groups</b></dt> 
+<dd>Remove all entries from the <b>--group</b> list.  </dd> 
+<dt><b>--local-user <i>name</i></b></dt> 
+ 
+<dt><b>-u</b></dt> 
+<dd>Use <i>name</i> as the key to sign with. Note that this option overrides <b>--default-key</b>.  </dd> 
+<dt><b>--sender <i>mbox</i></b></dt> 
+<dd>This option has two purposes. <i>mbox</i> must either be a complete user ID containing a proper mail address or just a plain mail address. The option can be given multiple times. <p>When creating a signature this option tells gpg the signing key's user id used to make the signature and embeds that user ID into the created signature (using OpenPGP's ``Signer's User ID'' subpacket). If the option is given multiple times a suitable user ID is picked. However, if the signing key was specified directly by using a mail address (i.e. not by using a fingerprint or key ID) this option is used and the mail address is embedded in the created signature.</p> <p>When verifying a signature <i>mbox</i> is used to restrict the information printed by the TOFU code to matching user IDs. If the option is used and the signature contains a ``Signer's User ID'' subpacket that information is is also used to restrict the printed information. Note that GnuPG considers only the mail address part of a User ID.</p> <p>If this option or the said subpacket is available the TRUST lines as printed by option <b>status-fd</b> correspond to the corresponding User ID; if no User ID is known the TRUST lines are computed directly on the key and do not give any information about the User ID. In the latter case it his highly recommended to scripts and other frontends to evaluate the VALIDSIG line, retrieve the key and print all User IDs along with their validity (trust) information.</p>   </dd> 
+<dt><b>--try-secret-key <i>name</i></b></dt> 
+<dd>For hidden recipients GPG needs to know the keys to use for trial decryption. The key set with <b>--default-key</b> is always tried first, but this is often not sufficient. This option allows setting more keys to be used for trial decryption. Although any valid user-id specification may be used for <i>name</i> it makes sense to use at least the long keyid to avoid ambiguities. Note that gpg-agent might pop up a pinentry for a lot keys to do the trial decryption. If you want to stop all further trial decryption you may use close-window button instead of the cancel button.  </dd> 
+<dt><b>--try-all-secrets</b></dt> 
+<dd>Don't look at the key ID as stored in the message but try all secret keys in turn to find the right decryption key. This option forces the behaviour as used by anonymous recipients (created by using <b>--throw-keyids</b> or <b>--hidden-recipient</b>) and might come handy in case where an encrypted message contains a bogus key ID.  </dd> 
+<dt><b>--skip-hidden-recipients</b></dt> 
+ 
+<dt><b>--no-skip-hidden-recipients</b></dt> 
+<dd>During decryption skip all anonymous recipients. This option helps in the case that people use the hidden recipients feature to hide their own encrypt-to key from others. If one has many secret keys this may lead to a major annoyance because all keys are tried in turn to decrypt something which was not really intended for it. The drawback of this option is that it is currently not possible to decrypt a message which includes real anonymous recipients.   </dd>
 </dl>
-<dl>
-<dd> The listing shows you the key with its secondary keys and all user ids. The primary user id is indicated by a dot, and selected keys or user ids are indicated by an asterisk. The trust value is displayed with the primary key: the first is the assigned owner trust and the second is the calculated trust value. Letters are used for the values:</dd></dl>
-<dl>
-<dl>
-<dt><code>--</code></dt>
-<dd> No ownertrust assigned / not yet calculated. </dd>
-<dt><code>e</code></dt>
-<dd> Trust calculation has failed; probably due to an expired key. </dd>
-<dt><code>q</code></dt>
-<dd> Not enough information for calculation. </dd>
-<dt><code>n</code></dt>
-<dd> Never trust this key. </dd>
-<dt><code>m</code></dt>
-<dd> Marginally trusted. </dd>
-<dt><code>f</code></dt>
-<dd> Fully trusted. </dd>
-<dt><code>u</code></dt>
-<dd> Ultimately trusted. </dd>
+
+ <h3>Input and Output</h3>
+<p> </p>
+
+<dl> 
+<dt><b>--armor</b></dt> 
+ 
+<dt><b>-a</b></dt> 
+<dd>Create ASCII armored output. The default is to create the binary OpenPGP format.  </dd> 
+<dt><b>--no-armor</b></dt> 
+<dd>Assume the input data is not in ASCII armored format.  </dd> 
+<dt><b>--output <i>file</i></b></dt> 
+ 
+<dt><b>-o <i>file</i></b></dt> 
+<dd>Write output to <i>file</i>. To write to stdout use <b>-</b> as the filename.  </dd> 
+<dt><b>--max-output <i>n</i></b></dt> 
+<dd>This option sets a limit on the number of bytes that will be generated when processing a file. Since OpenPGP supports various levels of compression, it is possible that the plaintext of a given message may be significantly larger than the original OpenPGP message. While GnuPG works properly with such messages, there is often a desire to set a maximum file size that will be generated before processing is forced to stop by the OS limits. Defaults to 0, which means &quot;no limit&quot;.  </dd> 
+<dt><b>--chunk-size <i>n</i></b></dt> 
+<dd>The AEAD encryption mode encrypts the data in chunks so that a receiving side can check for transmission errors or tampering at the end of each chunk and does not need to delay this until all data has been received. The used chunk size is 2^<i>n</i> byte. The lowest allowed value for <i>n</i> is 6 (64 byte) and the largest is the default of 22 which creates chunks not larger than 4 MiB.  </dd> 
+<dt><b>--input-size-hint <i>n</i></b></dt> 
+<dd>This option can be used to tell GPG the size of the input data in bytes. <i>n</i> must be a positive base-10 number. This option is only useful if the input is not taken from a file. GPG may use this hint to optimize its buffer allocation strategy. It is also used by the <b>--status-fd</b> line ``PROGRESS'' to provide a value for ``total'' if that is not available by other means.  </dd> 
+<dt><b>--key-origin <i>string</i>[,<i>url</i>]</b></dt> 
+<dd>gpg can track the origin of a key. Certain origins are implicitly known (e.g. keyserver, web key directory) and set. For a standard import the origin of the keys imported can be set with this option. To list the possible values use &quot;help&quot; for <i>string</i>. Some origins can store an optional <i>url</i> argument. That URL can appended to <i>string</i> after a comma.  </dd> 
+<dt><b>--import-options <i>parameters</i></b></dt> 
+<dd>This is a space or comma delimited string that gives options for importing keys. Options can be prepended with a `no-' to give the opposite meaning. The options are:  </dd>
+</dl> 
+<dl> 
+<dt><b>import-local-sigs</b></dt> 
+<dd>Allow importing key signatures marked as &quot;local&quot;. This is not generally useful unless a shared keyring scheme is being used. Defaults to no.  </dd> 
+<dt><b>keep-ownertrust</b></dt> 
+<dd>Normally possible still existing ownertrust values of a key are cleared if a key is imported. This is in general desirable so that a formerly deleted key does not automatically gain an ownertrust values merely due to import. On the other hand it is sometimes necessary to re-import a trusted set of keys again but keeping already assigned ownertrust values. This can be achieved by using this option.  </dd> 
+<dt><b>repair-pks-subkey-bug</b></dt> 
+<dd>During import, attempt to repair the damage caused by the PKS keyserver bug (pre version 0.9.6) that mangles keys with multiple subkeys. Note that this cannot completely repair the damaged key as some crucial data is removed by the keyserver, but it does at least give you back one subkey. Defaults to no for regular <b>--import</b> and to yes for keyserver <b>--receive-keys</b>.  </dd> 
+<dt><b>import-show</b></dt> 
+ 
+<dt><b>show-only</b></dt> 
+<dd>Show a listing of the key as imported right before it is stored. This can be combined with the option <b>--dry-run</b> to only look at keys; the option <b>show-only</b> is a shortcut for this combination. The command <b>--show-keys</b> is another shortcut for this. Note that suffixes like '#' for &quot;sec&quot; and &quot;sbb&quot; lines may or may not be printed.  </dd> 
+<dt><b>import-export</b></dt> 
+<dd>Run the entire import code but instead of storing the key to the local keyring write it to the output. The export option <b>export-dane</b> affect the output. This option can for example be used to remove all invalid parts from a key without the need to store it.  </dd> 
+<dt><b>merge-only</b></dt> 
+<dd>During import, allow key updates to existing keys, but do not allow any new keys to be imported. Defaults to no.  </dd> 
+<dt><b>import-clean</b></dt> 
+<dd>After import, compact (remove all signatures except the self-signature) any user IDs from the new key that are not usable. Then, remove any signatures from the new key that are not usable. This includes signatures that were issued by keys that are not present on the keyring. This option is the same as running the <b>--edit-key</b> command &quot;clean&quot; after import. Defaults to no.  </dd> 
+<dt><b>self-sigs-only</b></dt> 
+<dd>Accept only self-signatures while importing a key. All other key signatures are skipped at an early import stage. This option can be used with <b>keyserver-options</b> to mitigate attempts to flood a key with bogus signatures from a keyserver. The drawback is that all other valid key signatures, as required by the Web of Trust are also not imported. Note that when using this option along with import-clean it suppresses the final clean step after merging the imported key into the existing key.  </dd> 
+<dt><b>ignore-attributes</b></dt> 
+<dd>Ignore all attribute user IDs (photo IDs) and their signatures while importing a key.  </dd> 
+<dt><b>repair-keys</b></dt> 
+<dd>After import, fix various problems with the keys. For example, this reorders signatures, and strips duplicate signatures. Defaults to yes.  </dd> 
+<dt><b>bulk-import</b></dt> 
+<dd>When used the keyboxd (option <b>use-keyboxd</b> in ‘<i>common.conf</i>’) does the import within a single transaction.  </dd> 
+<dt><b>import-minimal</b></dt> 
+<dd>Import the smallest key possible. This removes all signatures except the most recent self-signature on each user ID. This option is the same as running the <b>--edit-key</b> command &quot;minimize&quot; after import. Defaults to no.  </dd> 
+<dt><b>restore</b></dt> 
+ 
+<dt><b>import-restore</b></dt> 
+<dd>Import in key restore mode. This imports all data which is usually skipped during import; including all GnuPG specific data. All other contradicting options are overridden.</dd>
+</dl> 
+<dl> 
+<dt><b>--import-filter {<i>name</i>=<i>expr</i>}</b></dt> 
+ 
+<dt><b>--export-filter {<i>name</i>=<i>expr</i>}</b></dt> 
+<dd>These options define an import/export filter which are applied to the imported/exported keyblock right before it will be stored/written. <i>name</i> defines the type of filter to use, <i>expr</i> the expression to evaluate. The option can be used several times which then appends more expression to the same <i>name</i>.  <p>The available filter types are:</p>  </dd>
+</dl> 
+<dl> 
+<dt><b>keep-uid</b></dt> 
+<dd>This filter will keep a user id packet and its dependent packets in the keyblock if the expression evaluates to true.  </dd> 
+<dt><b>drop-subkey</b></dt> 
+<dd>This filter drops the selected subkeys. Currently only implemented for --export-filter.  </dd> 
+<dt><b>drop-sig</b></dt> 
+<dd>This filter drops the selected key signatures on user ids. Self-signatures are not considered. Currently only implemented for --import-filter.  </dd> 
+<dt><b>select</b></dt> 
+<dd>This filter is only implemented by <b>--list-filter</b>. All property names may be used.  </dd>
+</dl> <p>For the syntax of the expression see the chapter &quot;FILTER EXPRESSIONS&quot;. The property names for the expressions depend on the actual filter type and are indicated in the following table. Note that all property names may also be used by <b>--list-filter</b>.</p>
+<p>Property names may be prefix with a scope delimited by a slash. Valid scopes are &quot;pub&quot; for public and secret primary keys, &quot;sub&quot; for public and secret subkeys, &quot;uid&quot; for for user-ID packets, and &quot;sig&quot; for signature packets. Invalid scopes are currently ignored.</p>
+<p>The available properties are:</p>
+ 
+<dl> 
+<dt><b>uid</b></dt> 
+<dd>A string with the user id. (keep-uid)  </dd> 
+<dt><b>mbox</b></dt> 
+<dd>The addr-spec part of a user id with mailbox or the empty string. (keep-uid)  </dd> 
+<dt><b>algostr</b></dt> 
+<dd>A string with the key algorithm description. For example &quot;rsa3072&quot; or &quot;ed25519&quot;.  </dd> 
+<dt><b>key_algo</b></dt> 
+<dd>A number with the public key algorithm of a key or subkey packet. (drop-subkey)  </dd> 
+<dt><b>key_size</b></dt> 
+<dd>A number with the effective key size of a key or subkey packet. (drop-subkey)  </dd> 
+<dt><b>key_created</b></dt> 
+ 
+<dt><b>key_created_d</b></dt> 
+<dd>The first is the timestamp a public key or subkey packet was created. The second is the same but given as an ISO string, e.g. &quot;2016-08-17&quot;. (drop-subkey)  </dd> 
+<dt><b>key_expires</b></dt> 
+ 
+<dt><b>key_expires_d</b></dt> 
+<dd>The expiration time of a public key or subkey or 0 if it does not expire. The second is the same but given as an ISO date string or an empty string e.g. &quot;2038-01-19&quot;.  </dd> 
+<dt><b>fpr</b></dt> 
+<dd>The hexified fingerprint of the current subkey or primary key. (drop-subkey)  </dd> 
+<dt><b>primary</b></dt> 
+<dd>Boolean indicating whether the user id is the primary one. (keep-uid)  </dd> 
+<dt><b>expired</b></dt> 
+<dd>Boolean indicating whether a user id (keep-uid), a key (drop-subkey), or a signature (drop-sig) expired.  </dd> 
+<dt><b>revoked</b></dt> 
+<dd>Boolean indicating whether a user id (keep-uid) or a key (drop-subkey) has been revoked.  </dd> 
+<dt><b>disabled</b></dt> 
+<dd>Boolean indicating whether a primary key is disabled.  </dd> 
+<dt><b>secret</b></dt> 
+<dd>Boolean indicating whether a key or subkey is a secret one. (drop-subkey)  </dd> 
+<dt><b>usage</b></dt> 
+<dd>A string indicating the usage flags for the subkey, from the sequence ``ecsa?''. For example, a subkey capable of just signing and authentication would be an exact match for ``sa''. (drop-subkey)  </dd> 
+<dt><b>sig_created</b></dt> 
+ 
+<dt><b>sig_created_d</b></dt> 
+<dd>The first is the timestamp a signature packet was created. The second is the same but given as an ISO date string, e.g. &quot;2016-08-17&quot;. (drop-sig)  </dd> 
+<dt><b>sig_expires</b></dt> 
+ 
+<dt><b>sig_expires_d</b></dt> 
+<dd>The expiration time of a signature packet or 0 if it does not expire. The second is the same but given as an ISO date string or an empty string e.g. &quot;2038-01-19&quot;.  </dd> 
+<dt><b>sig_algo</b></dt> 
+<dd>A number with the public key algorithm of a signature packet. (drop-sig)  </dd> 
+<dt><b>sig_digest_algo</b></dt> 
+<dd>A number with the digest algorithm of a signature packet. (drop-sig)  </dd> 
+<dt><b>origin</b></dt> 
+<dd>A string with the key origin or a question mark. For example the string ``wkd'' is used if a key originated from a Web Key Directory lookup.  </dd> 
+<dt><b>lastupd</b></dt> 
+<dd>The timestamp the key was last updated from a keyserver or the Web Key Directory.  </dd> 
+<dt><b>url</b></dt> 
+<dd>A string with the the URL associated wit the last key lookup.  </dd>
+</dl> 
+<dl> 
+<dt><b>--export-options <i>parameters</i></b></dt> 
+<dd>This is a space or comma delimited string that gives options for exporting keys. Options can be prepended with a `no-' to give the opposite meaning. The options are:  </dd>
+</dl> 
+<dl> 
+<dt><b>export-local-sigs</b></dt> 
+<dd>Allow exporting key signatures marked as &quot;local&quot;. This is not generally useful unless a shared keyring scheme is being used. Defaults to no.  </dd> 
+<dt><b>export-attributes</b></dt> 
+<dd>Include attribute user IDs (photo IDs) while exporting. Not including attribute user IDs is useful to export keys that are going to be used by an OpenPGP program that does not accept attribute user IDs. Defaults to yes.  </dd> 
+<dt><b>export-sensitive-revkeys</b></dt> 
+<dd>Include designated revoker information that was marked as &quot;sensitive&quot;. Defaults to no.   </dd> 
+<dt><b>backup</b></dt> 
+ 
+<dt><b>export-backup</b></dt> 
+<dd>Export for use as a backup. The exported data includes all data which is needed to restore the key or keys later with GnuPG. The format is basically the OpenPGP format but enhanced with GnuPG specific data. All other contradicting options are overridden.  </dd> 
+<dt><b>export-clean</b></dt> 
+<dd>Compact (remove all signatures from) user IDs on the key being exported if the user IDs are not usable. Also, do not export any signatures that are not usable. This includes signatures that were issued by keys that are not present on the keyring. This option is the same as running the <b>--edit-key</b> command &quot;clean&quot; before export except that the local copy of the key is not modified. Defaults to no.  </dd> 
+<dt><b>export-minimal</b></dt> 
+<dd>Export the smallest key possible. This removes all signatures except the most recent self-signature on each user ID. This option is the same as running the <b>--edit-key</b> command &quot;minimize&quot; before export except that the local copy of the key is not modified. Defaults to no.  </dd> 
+<dt><b>export-revocs</b></dt> 
+<dd>Export only standalone revocation certificates of the key. This option does not export revocations of 3rd party certificate revocations.  </dd> 
+<dt><b>export-dane</b></dt> 
+<dd>Instead of outputting the key material output OpenPGP DANE records suitable to put into DNS zone files. An ORIGIN line is printed before each record to allow diverting the records to the corresponding zone file.  </dd> 
+<dt><b>mode1003</b></dt> 
+<dd>Enable the use of a new secret key export format. This format avoids the re-encryption as required with the current OpenPGP format and also improves the security of the secret key if it has been protected with a passphrase. Note that an unprotected key is exported as-is and thus not secure; the general rule to convey secret keys in an OpenPGP encrypted file still applies with this mode. Versions of GnuPG before 2.4.0 are not able to import such a secret file.  </dd>
+</dl> 
+<dl> 
+<dt><b>--with-colons</b></dt> 
+<dd>Print key listings delimited by colons. Note that the output will be encoded in UTF-8 regardless of any <b>--display-charset</b> setting. This format is useful when GnuPG is called from scripts and other programs as it is easily machine parsed. The details of this format are documented in the file ‘<i>doc/DETAILS</i>’, which is included in the GnuPG source distribution.  </dd> 
+<dt><b>--fixed-list-mode</b></dt> 
+<dd>Do not merge primary user ID and primary key in <b>--with-colon</b> listing mode and print all timestamps as seconds since 1970-01-01. Since GnuPG 2.0.10, this mode is always used and thus this option is obsolete; it does not harm to use it though.  </dd> 
+<dt><b>--legacy-list-mode</b></dt> 
+<dd>Revert to the pre-2.1 public key list mode. This only affects the human readable output and not the machine interface (i.e. <b>--with-colons</b>). Note that the legacy format does not convey suitable information for elliptic curves.  </dd> 
+<dt><b>--with-fingerprint</b></dt> 
+<dd>Same as the command <b>--fingerprint</b> but changes only the format of the output and may be used together with another command.  </dd> 
+<dt><b>--with-subkey-fingerprint</b></dt> 
+<dd>If a fingerprint is printed for the primary key, this option forces printing of the fingerprint for all subkeys. This could also be achieved by using the <b>--with-fingerprint</b> twice but by using this option along with keyid-format &quot;none&quot; a compact fingerprint is printed.  </dd> 
+<dt><b>--with-v5-fingerprint</b></dt> 
+<dd>In a colon mode listing emit &quot;fp2&quot; lines for version 4 OpenPGP keys having a v5 style fingerprint of the key.  </dd> 
+<dt><b>--with-icao-spelling</b></dt> 
+<dd>Print the ICAO spelling of the fingerprint in addition to the hex digits.  </dd> 
+<dt><b>--with-keygrip</b></dt> 
+<dd>Include the keygrip in the key listings. In <b>--with-colons</b> mode this is implicitly enable for secret keys.  </dd> 
+<dt><b>--with-key-origin</b></dt> 
+<dd>Include the locally held information on the origin and last update of a key in a key listing. In <b>--with-colons</b> mode this is always printed. This data is currently experimental and shall not be considered part of the stable API.  </dd> 
+<dt><b>--with-wkd-hash</b></dt> 
+<dd>Print a Web Key Directory identifier along with each user ID in key listings. This is an experimental feature and semantics may change.  </dd> 
+<dt><b>--with-secret</b></dt> 
+<dd>Include info about the presence of a secret key in public key listings done with <b>--with-colons</b>.  </dd>
 </dl>
+
+ <h3>OpenPGP protocol specific options</h3>
+<p> </p>
+
+<dl> 
+<dt><b>--force-ocb</b></dt> 
+ 
+<dt><b>--force-aead</b></dt> 
+<dd>Force the use of AEAD encryption over MDC encryption. AEAD is a modern and faster way to do authenticated encryption than the old MDC method. <b>--force-aead</b> is an alias and deprecated. See also option <b>--chunk-size</b>.  </dd> 
+<dt><b>--force-mdc</b></dt> 
+ 
+<dt><b>--disable-mdc</b></dt> 
+<dd>These options are obsolete and have no effect since GnuPG 2.2.8. The MDC is always used unless the keys indicate that an AEAD algorithm can be used in which case AEAD is used. But note: If the creation of a legacy non-MDC message is exceptionally required, the option <b>--rfc2440</b> allows for this.  </dd> 
+<dt><b>--disable-signer-uid</b></dt> 
+<dd>By default the user ID of the signing key is embedded in the data signature. As of now this is only done if the signing key has been specified with <b>local-user</b> using a mail address, or with <b>sender</b>. This information can be helpful for verifier to locate the key; see option <b>--auto-key-retrieve</b>.  </dd> 
+<dt><b>--include-key-block</b></dt> 
+ 
+<dt><b>--no-include-key-block</b></dt> 
+<dd>This option is used to embed the actual signing key into a data signature. The embedded key is stripped down to a single user id and includes only the signing subkey used to create the signature as well as as valid encryption subkeys. All other info is removed from the key to keep it and thus the signature small. This option is the OpenPGP counterpart to the <b>gpgsm</b> option <b>--include-certs</b> and allows the recipient of a signed message to reply encrypted to the sender without using any online directories to lookup the key. The default is <b>--no-include-key-block</b>. See also the option <b>--auto-key-import</b>.  </dd> 
+<dt><b>--personal-cipher-preferences <i>string</i></b></dt> 
+<dd>Set the list of personal cipher preferences to <i>string</i>. Use <b>gpg --version</b> to get a list of available algorithms, and use <b>none</b> to set no preference at all. This allows the user to safely override the algorithm chosen by the recipient key preferences, as GPG will only select an algorithm that is usable by all recipients. The most highly ranked cipher in this list is also used for the <b>--symmetric</b> encryption command.  </dd> 
+<dt><b>--personal-digest-preferences <i>string</i></b></dt> 
+<dd>Set the list of personal digest preferences to <i>string</i>. Use <b>gpg --version</b> to get a list of available algorithms, and use <b>none</b> to set no preference at all. This allows the user to safely override the algorithm chosen by the recipient key preferences, as GPG will only select an algorithm that is usable by all recipients. The most highly ranked digest algorithm in this list is also used when signing without encryption (e.g. <b>--clear-sign</b> or <b>--sign</b>).  </dd> 
+<dt><b>--personal-compress-preferences <i>string</i></b></dt> 
+<dd>Set the list of personal compression preferences to <i>string</i>. Use <b>gpg --version</b> to get a list of available algorithms, and use <b>none</b> to set no preference at all. This allows the user to safely override the algorithm chosen by the recipient key preferences, as GPG will only select an algorithm that is usable by all recipients. The most highly ranked compression algorithm in this list is also used when there are no recipient keys to consider (e.g. <b>--symmetric</b>).  </dd> 
+<dt><b>--s2k-cipher-algo <i>name</i></b></dt> 
+<dd>Use <i>name</i> as the cipher algorithm for symmetric encryption with a passphrase if <b>--personal-cipher-preferences</b> and <b>--cipher-algo</b> are not given. The default is AES-128.  </dd> 
+<dt><b>--s2k-digest-algo <i>name</i></b></dt> 
+<dd>Use <i>name</i> as the digest algorithm used to mangle the passphrases for symmetric encryption. The default is SHA-1.  </dd> 
+<dt><b>--s2k-mode <i>n</i></b></dt> 
+<dd>Selects how passphrases for symmetric encryption are mangled. If <i>n</i> is 0 a plain passphrase (which is in general not recommended) will be used, a 1 adds a salt (which should not be used) to the passphrase and a 3 (the default) iterates the whole process a number of times (see <b>--s2k-count</b>).  </dd> 
+<dt><b>--s2k-count <i>n</i></b></dt> 
+<dd>Specify how many times the passphrases mangling for symmetric encryption is repeated. This value may range between 1024 and 65011712 inclusive. The default is inquired from gpg-agent. Note that not all values in the 1024-65011712 range are legal and if an illegal value is selected, GnuPG will round up to the nearest legal value. This option is only meaningful if <b>--s2k-mode</b> is set to the default of 3.   </dd>
 </dl>
-<dt><code>--sign-key name</code></dt>
-<dd> Signs a public key with your secret key. This is a shortcut version of the subcommand &quot;sign&quot; from <code>--edit</code>. </dd>
-<dt><code>--lsign-key name</code></dt>
-<dd> Signs a public key with your secret key but marks it as non-exportable. This is a shortcut version of the subcommand &quot;lsign&quot; from <code>--edit-key</code>. </dd>
-<dt><code>--passwd </code><i>user_id</i></dt>
-<dd> Change the passphrase of the secret key belonging to the certificate specified as <i>user_id</i>. This is a shortcut for the sub-command <code>passwd</code> of the edit key menu. </dd>
+
+ <h3>Compliance options</h3>
+<p> </p>
+<p>These options control what GnuPG is compliant to. Only one of these options may be active at a time. If multiple options are given, the last one supersedes all the others. Note that the default setting of this is nearly always the correct one. See the INTEROPERABILITY WITH OTHER OPENPGP PROGRAMS section below before using one of these options.</p>
+
+<dl> 
+<dt><b>--gnupg</b></dt> 
+<dd>Use standard GnuPG behavior. This is now LibrePGP behavior, which is a different draft protocol that overlaps in some cases with OpenPGP.  </dd> 
+<dt><b>--openpgp</b></dt> 
+<dd>Set all packet, cipher and digest options to OpenPGP compatible (RFC-9580) behavior. Note that not all of RFC-9580 is implemented by GnuPG. This is the default option, so it is not generally needed, but it may be useful to override a different compliance option in the gpg.conf file.  </dd> 
+<dt><b>--rfc4880</b></dt> 
+<dd>Set all packet, cipher and digest options to strict RFC-4880 behavior. RFC-4880 is the legacy version of the OpenPGP standard. This option implies <b>--allow-old-cipher-algos</b>.  </dd> 
+<dt><b>--rfc4880bis</b></dt> 
+<dd>This option is obsolete; it is handled as an alias for <b>--gnupg</b>.  </dd> 
+<dt><b>--rfc2440</b></dt> 
+<dd>Set all packet, cipher and digest options to strict RFC-2440 behavior. RFC-2440 is a very old version of OpenPGP. Note that by using this option encryption packets are created in a legacy mode without MDC protection. This is dangerous and should thus only be used for experiments. This option implies <b>--allow-old-cipher-algos</b>. See also option <b>--ignore-mdc-error</b>.  </dd> 
+<dt><b>--pgp6</b></dt> 
+<dd>This option is obsolete; it is handled as an alias for <b>--pgp7</b>.  </dd> 
+<dt><b>--pgp7</b></dt> 
+<dd>Set up all options to be as PGP 7 compliant as possible. This allowed the ciphers IDEA, 3DES, CAST5,AES128, AES192, AES256, and TWOFISH., the hashes MD5, SHA1 and RIPEMD160, and the compression algorithms none and ZIP. This option implies <b>--escape-from-lines</b> and disables <b>--throw-keyids</b>,  </dd> 
+<dt><b>--pgp8</b></dt> 
+<dd>Set up all options to be as PGP 8 compliant as possible. PGP 8 is a lot closer to the OpenPGP standard than previous versions of PGP, so all this does is disable <b>--throw-keyids</b> and set <b>--escape-from-lines</b>. All algorithms are allowed except for the SHA224, SHA384, and SHA512 digests.  </dd> 
+<dt><b>--compliance <i>string</i></b></dt> 
+<dd>This option can be used instead of one of the options above. Valid values for <i>string</i> are the above option names (without the double dash) and possibly others as shown when using &quot;help&quot; for <i>string</i>.  </dd> 
+<dt><b>--min-rsa-length <i>n</i></b></dt> 
+<dd>This option adjusts the compliance mode &quot;de-vs&quot; for stricter key size requirements. For example, a value of 3000 turns rsa2048 and dsa2048 keys into non-VS-NfD compliant keys.  </dd> 
+<dt><b>--require-compliance</b></dt> 
+<dd>To check that data has been encrypted according to the rules of the current compliance mode, a gpg user needs to evaluate the status lines. This is allows frontends to handle compliance check in a more flexible way. However, for scripted use the required evaluation of the status-line requires quite some effort; this option can be used instead to make sure that the gpg process exits with a failure if the compliance rules are not fulfilled. Note that this option has currently an effect only in &quot;de-vs&quot; mode.  </dd>
 </dl>
-<h2>OPTIONS</h2>
-<p> <code>gpg2</code> features a bunch of options to control the exact behaviour and to change the default configuration. </p>
-<p> Long options can be put in an options file (default &quot;~/.gnupg/gpg.conf&quot;). Short option names will not work &#8211; for example, &quot;armor&quot; is a valid option for the options file, while &quot;a&quot; is not. Do not write the 2 dashes, but simply the name of the option and any required arguments. Lines with a hash (&#8216;#&#8217;) as the first non-white-space character are ignored. Commands may be put in this file too, but that is not generally useful as the command will execute automatically with every execution of gpg. </p>
-<p> Please remember that option parsing stops as soon as a non-option is encountered, you can explicitly stop parsing by using the special option <code>&#8212;</code>. </p>
-<h3>How to change the configuration</h3>
-<p> &nbsp; </p>
-<p> These options are used to change the configuration and are usually found in the option file. </p>
-<dl>
-<dt><code>--default-key </code><i>name</i></dt>
-<dd> Use <i>name</i> as the default key to sign with. If this option is not used, the default key is the first key found in the secret keyring. Note that <code>-u</code> or <code>--local-user</code> overrides this option. </dd>
-<dt><code>--default-recipient </code><i>name</i></dt>
-<dd> Use <i>name</i> as default recipient if option <code>--recipient</code> is not used and don&#8217;t ask if this is a valid one. <i>name</i> must be non-empty. </dd>
-<dt><code>--default-recipient-self</code></dt>
-<dd> Use the default key as default recipient if option <code>--recipient</code> is not used and don&#8217;t ask if this is a valid one. The default key is the first one from the secret keyring or the one set with <code>--default-key</code>. </dd>
-<dt><code>--no-default-recipient</code></dt>
-<dd> Reset <code>--default-recipient</code> and <code>--default-recipient-self</code>. </dd>
-<dt><code>-v, --verbose</code></dt>
-<dd> Give more information during processing. If used twice, the input data is listed in detail. </dd>
-<dt><code>--no-verbose</code></dt>
-<dd> Reset verbose level to 0. </dd>
-<dt><code>-q, --quiet</code></dt>
-<dd> Try to be as quiet as possible. </dd>
-<dt><code>--batch</code></dt>
-<dt><code>--no-batch</code></dt>
-<dd> Use batch mode. Never ask, do not allow interactive commands. <code>--no-batch</code> disables this option. Note that even with a filename given on the command line, gpg might still need to read from STDIN (in particular if gpg figures that the input is a detached signature and no data file has been specified). Thus if you do not want to feed data via STDIN, you should connect STDIN to &#8216;<i>/dev/null</i>&#8216;. </dd>
-<dt><code>--no-tty</code></dt>
-<dd> Make sure that the TTY (terminal) is never used for any output. This option is needed in some cases because GnuPG sometimes prints warnings to the TTY even if <code>--batch</code> is used. </dd>
-<dt><code>--yes</code></dt>
-<dd> Assume &quot;yes&quot; on most questions. </dd>
-<dt><code>--no</code></dt>
-<dd> Assume &quot;no&quot; on most questions. </dd>
-<dt><code>--list-options parameters</code></dt>
-<dd> This is a space or comma delimited string that gives options used when listing keys and signatures (that is, <code>--list-keys</code>, <code>--list-sigs</code>, <code>--list-public-keys</code>, <code>--list-secret-keys</code>, and the <code>--edit-key</code> functions). Options can be prepended with a <code>no-</code> (after the two dashes) to give the opposite meaning. The options are: </dd>
-<dl>
-<dl>
-<dt><code>show-photos</code></dt>
-<dd> Causes <code>--list-keys</code>, <code>--list-sigs</code>, <code>--list-public-keys</code>, and <code>--list-secret-keys</code> to display any photo IDs attached to the key. Defaults to no. See also <code>--photo-viewer</code>. Does not work with <code>--with-colons</code>: see <code>--attribute-fd</code> for the appropriate way to get photo data for scripts and other frontends. </dd>
-<dt><code>show-policy-urls</code></dt>
-<dd> Show policy URLs in the <code>--list-sigs</code> or <code>--check-sigs</code> listings. Defaults to no. </dd>
-<dt><code>show-notations</code></dt>
-<dt><code>show-std-notations</code></dt>
-<dt><code>show-user-notations</code></dt>
-<dd> Show all, IETF standard, or user-defined signature notations in the <code>--list-sigs</code> or <code>--check-sigs</code> listings. Defaults to no. </dd>
-<dt><code>show-keyserver-urls</code></dt>
-<dd> Show any preferred keyserver URL in the <code>--list-sigs</code> or <code>--check-sigs</code> listings. Defaults to no. </dd>
-<dt><code>show-uid-validity</code></dt>
-<dd> Display the calculated validity of user IDs during key listings. Defaults to no. </dd>
-<dt><code>show-unusable-uids</code></dt>
-<dd> Show revoked and expired user IDs in key listings. Defaults to no. </dd>
-<dt><code>show-unusable-subkeys</code></dt>
-<dd> Show revoked and expired subkeys in key listings. Defaults to no. </dd>
-<dt><code>show-keyring</code></dt>
-<dd> Display the keyring name at the head of key listings to show which keyring a given key resides on. Defaults to no. </dd>
-<dt><code>show-sig-expire</code></dt>
-<dd> Show signature expiration dates (if any) during <code>--list-sigs</code> or <code>--check-sigs</code> listings. Defaults to no. </dd>
-<dt><code>show-sig-subpackets</code></dt>
-<dd> Include signature subpackets in the key listing. This option can take an optional argument list of the subpackets to list. If no argument is passed, list all subpackets. Defaults to no. This option is only meaningful when using <code>--with-colons</code> along with <code>--list-sigs</code> or <code>--check-sigs</code>. </dd>
+
+ <h3>Doing things one usually doesn't want to do</h3>
+<p> </p>
+
+<dl> 
+<dt><b>-n</b></dt> 
+ 
+<dt><b>--dry-run</b></dt> 
+<dd>Don't make any changes (this is not completely implemented).  </dd> 
+<dt><b>--list-only</b></dt> 
+<dd>Changes the behaviour of some commands. This is like <b>--dry-run</b> but different in some cases. The semantic of this option may be extended in the future. Currently it only skips the actual decryption pass and therefore enables a fast listing of the encryption keys.  </dd> 
+<dt><b>-i</b></dt> 
+ 
+<dt><b>--interactive</b></dt> 
+<dd>Prompt before overwriting any files.  </dd> 
+<dt><b>--compatibility-flags <i>flags</i></b></dt> 
+<dd>Set compatibility flags to work around problems due to non-compliant keys or data. The <i>flags</i> are given as a comma separated list of flag names and are OR-ed together. The special flag &quot;none&quot; clears the list and allows one to start over with an empty list. To get a list of available flags the sole word &quot;help&quot; can be used.  </dd> 
+<dt><b>--debug-level <i>level</i></b></dt> 
+<dd>Select the debug level for investigating problems. <i>level</i> may be a numeric value or by a keyword:  </dd>
+</dl> <dl> 
+<dt><b>none</b></dt> 
+<dd>No debugging at all. A value of less than 1 may be used instead of the keyword.</dd> 
+<dt><b>basic</b></dt> 
+<dd>Some basic debug messages. A value between 1 and 2 may be used instead of the keyword.</dd> 
+<dt><b>advanced</b></dt> 
+<dd>More verbose debug messages. A value between 3 and 5 may be used instead of the keyword.</dd> 
+<dt><b>expert</b></dt> 
+<dd>Even more detailed messages. A value between 6 and 8 may be used instead of the keyword.</dd> 
+<dt><b>guru</b></dt> 
+<dd>All of the debug messages you can get. A value greater than 8 may be used instead of the keyword. The creation of hash tracing files is only enabled if the keyword is used.</dd>
+</dl> <p>How these messages are mapped to the actual debugging flags is not specified and may change with newer releases of this program. They are however carefully selected to best aid in debugging.</p>
+
+<dl> 
+<dt><b>--debug <i>flags</i></b></dt> 
+<dd>Set debug flags. All flags are or-ed and <i>flags</i> may be given in C syntax (e.g. 0x0042) or as a comma separated list of flag names. To get a list of all supported flags the single word &quot;help&quot; can be used. This option is only useful for debugging and the behavior may change at any time without notice.  </dd> 
+<dt><b>--debug-all</b></dt> 
+<dd>Set all useful debugging flags.  </dd> 
+<dt><b>--debug-iolbf</b></dt> 
+<dd>Set stdout into line buffered mode. This option is only honored when given on the command line.  </dd> 
+<dt><b>--debug-set-iobuf-size <i>n</i></b></dt> 
+<dd>Change the buffer size of the IOBUFs to <i>n</i> kilobyte. Using 0 prints the current size. Note well: This is a maintainer only option and may thus be changed or removed at any time without notice.  </dd> 
+<dt><b>--debug-allow-large-chunks</b></dt> 
+<dd>To facilitate software tests and experiments this option allows one to specify a limit of up to 4 EiB (<b>--chunk-size 62</b>).  </dd> 
+<dt><b>--debug-ignore-expiration</b></dt> 
+<dd>This option tries to override certain key expiration dates. It is only useful for certain regression tests.  </dd> 
+<dt><b>--faked-system-time <i>epoch</i></b></dt> 
+<dd>This option is only useful for testing; it sets the system time back or forth to <i>epoch</i> which is the number of seconds elapsed since the year 1970. Alternatively <i>epoch</i> may be given as a full ISO time string (e.g. &quot;20070924T154812&quot;). <p>If you suffix <i>epoch</i> with an exclamation mark (!), the system time will appear to be frozen at the specified time.</p>  </dd> 
+<dt><b>--full-timestrings</b></dt> 
+<dd>Change the format of printed creation and expiration times from just the date to the date and time. This is in general not useful and the same information is anyway available in <b>--with-colons</b> mode. These longer strings are also not well aligned with other printed data.  </dd> 
+<dt><b>--enable-progress-filter</b></dt> 
+<dd>Enable certain PROGRESS status outputs. This option allows frontends to display a progress indicator while gpg is processing larger files. There is a slight performance overhead using it.  </dd> 
+<dt><b>--status-fd <i>n</i></b></dt> 
+<dd>Write special status strings to the file descriptor <i>n</i>. See the file DETAILS in the documentation for a listing of them.  </dd> 
+<dt><b>--status-file <i>file</i></b></dt> 
+<dd>Same as <b>--status-fd</b>, except the status data is written to file <i>file</i>.  </dd> 
+<dt><b>--logger-fd <i>n</i></b></dt> 
+<dd>Write log output to file descriptor <i>n</i> and not to STDERR.  </dd> 
+<dt><b>--log-file <i>file</i></b></dt> 
+ 
+<dt><b>--logger-file <i>file</i></b></dt> 
+<dd>Same as <b>--logger-fd</b>, except the logger data is written to file <i>file</i>. Use ‘<i>socket://</i>’ to log to s socket.  </dd> 
+<dt><b>--log-time</b></dt> 
+<dd>Prefix all log output with a timestamp even if no log file is used.  </dd> 
+<dt><b>--attribute-fd <i>n</i></b></dt> 
+<dd>Write attribute subpackets to the file descriptor <i>n</i>. This is most useful for use with <b>--status-fd</b>, since the status messages are needed to separate out the various subpackets from the stream delivered to the file descriptor.  </dd> 
+<dt><b>--attribute-file <i>file</i></b></dt> 
+<dd>Same as <b>--attribute-fd</b>, except the attribute data is written to file <i>file</i>.  </dd> 
+<dt><b>--comment <i>string</i></b></dt> 
+ 
+<dt><b>--no-comments</b></dt> 
+<dd>Use <i>string</i> as a comment string in cleartext signatures and ASCII armored messages or keys (see <b>--armor</b>). The default behavior is not to use a comment string. <b>--comment</b> may be repeated multiple times to get multiple comment strings. <b>--no-comments</b> removes all comments. It is a good idea to keep the length of a single comment below 60 characters to avoid problems with mail programs wrapping such lines. Note that comment lines, like all other header lines, are not protected by the signature.  </dd> 
+<dt><b>--emit-version</b></dt> 
+ 
+<dt><b>--no-emit-version</b></dt> 
+<dd>Force inclusion of the version string in ASCII armored output. If given once only the name of the program and the major number is emitted, given twice the minor is also emitted, given thrice the micro is added, and given four times an operating system identification is also emitted. <b>--no-emit-version</b> (default) disables the version line.  </dd> 
+<dt><b>--sig-notation {<i>name</i>=<i>value</i>}</b></dt> 
+ 
+<dt><b>--cert-notation {<i>name</i>=<i>value</i>}</b></dt> 
+ 
+<dt><b>-N, --set-notation {<i>name</i>=<i>value</i>}</b></dt> 
+<dd>Put the name value pair into the signature as notation data. <i>name</i> must consist only of printable characters or spaces, and must contain a '@' character in the form keyname@domain.example.com (substituting the appropriate keyname and domain name, of course). This is to help prevent pollution of the IETF reserved notation namespace. The <b>--expert</b> flag overrides the '@' check. <i>value</i> may be any printable string; it will be encoded in UTF-8, so you should check that your <b>--display-charset</b> is set correctly. If you prefix <i>name</i> with an exclamation mark (!), the notation data will be flagged as critical (rfc4880:5.2.3.16). <b>--sig-notation</b> sets a notation for data signatures. <b>--cert-notation</b> sets a notation for key signatures (certifications). <b>--set-notation</b> sets both. <p>There are special codes that may be used in notation names. &quot;%k&quot; will be expanded into the key ID of the key being signed, &quot;%K&quot; into the long key ID of the key being signed, &quot;%f&quot; into the fingerprint of the key being signed, &quot;%s&quot; into the key ID of the key making the signature, &quot;%S&quot; into the long key ID of the key making the signature, &quot;%g&quot; into the fingerprint of the key making the signature (which might be a subkey), &quot;%p&quot; into the fingerprint of the primary key of the key making the signature, &quot;%c&quot; into the signature count from the OpenPGP smartcard, and &quot;%%&quot; results in a single &quot;%&quot;. %k, %K, and %f are only meaningful when making a key signature (certification), and %c is only meaningful when using the OpenPGP smartcard.</p>  </dd> 
+<dt><b>--known-notation <i>name</i></b></dt> 
+<dd>Adds <i>name</i> to a list of known critical signature notations. The effect of this is that gpg will not mark a signature with a critical signature notation of that name as bad. Note that gpg already knows by default about a few critical signatures notation names.  </dd> 
+<dt><b>--sig-policy-url <i>string</i></b></dt> 
+ 
+<dt><b>--cert-policy-url <i>string</i></b></dt> 
+ 
+<dt><b>--set-policy-url <i>string</i></b></dt> 
+<dd>Use <i>string</i> as a Policy URL for signatures (rfc4880:5.2.3.20). If you prefix it with an exclamation mark (!), the policy URL packet will be flagged as critical. <b>--sig-policy-url</b> sets a policy url for data signatures. <b>--cert-policy-url</b> sets a policy url for key signatures (certifications). <b>--set-policy-url</b> sets both. <p>The same %-expandos used for notation data are available here as well.</p>  </dd> 
+<dt><b>--sig-keyserver-url <i>string</i></b></dt> 
+<dd>Use <i>string</i> as a preferred keyserver URL for data signatures. If you prefix it with an exclamation mark (!), the keyserver URL packet will be flagged as critical. <p>The same %-expandos used for notation data are available here as well.</p>  </dd> 
+<dt><b>--set-filename <i>string</i></b></dt> 
+<dd>Use <i>string</i> as the filename which is stored inside messages. This overrides the default, which is to use the actual filename of the file being encrypted. Using the empty string for <i>string</i> effectively removes the filename from the output.  </dd> 
+<dt><b>--for-your-eyes-only</b></dt> 
+ 
+<dt><b>--no-for-your-eyes-only</b></dt> 
+<dd>Set the `for your eyes only' flag in the message. This causes GnuPG to refuse to save the file unless the <b>--output</b> option is given, and PGP to use a &quot;secure viewer&quot; with a claimed Tempest-resistant font to display the message. This option overrides <b>--set-filename</b>. <b>--no-for-your-eyes-only</b> disables this option.  </dd> 
+<dt><b>--use-embedded-filename</b></dt> 
+ 
+<dt><b>--no-use-embedded-filename</b></dt> 
+<dd>Try to create a file with a name as embedded in the data. This can be a dangerous option as it enables overwriting files by giving the sender control on how to store files. Defaults to no. Note that the option <b>--output</b> overrides this option. <p>A better approach than using this option is to decrypt to a temporary filename and then rename that file to the embedded file name after checking that the embedded filename is harmless. When using the <b>--status-fd</b> option gpg tells the filename as part of the PLAINTEXT status message. If the filename is important, the use of <b>gpgtar</b> is another option because gpgtar will never overwrite a file but decrypt the files to a new directory.</p> <p>Note also that unless a modern version 5 signature is used the embedded filename is not part of the signed data.</p>    </dd> 
+<dt><b>--cipher-algo <i>name</i></b></dt> 
+<dd>Use <i>name</i> as cipher algorithm. Running the program with the command <b>--version</b> yields a list of supported algorithms. If this is not used the cipher algorithm is selected from the preferences stored with the key. In general, you do not want to use this option as it allows you to violate the OpenPGP standard. The option <b>--personal-cipher-preferences</b> is the safe way to accomplish the same thing.  </dd> 
+<dt><b>--digest-algo <i>name</i></b></dt> 
+<dd>Use <i>name</i> as the message digest algorithm. Running the program with the command <b>--version</b> yields a list of supported algorithms. In general, you do not want to use this option as it allows you to violate the OpenPGP standard. The option <b>--personal-digest-preferences</b> is the safe way to accomplish the same thing.  </dd> 
+<dt><b>--compress-algo <i>name</i></b></dt> 
+<dd>Use compression algorithm <i>name</i>. &quot;zlib&quot; is RFC-1950 ZLIB compression. &quot;zip&quot; is RFC-1951 ZIP compression which is used by PGP. &quot;bzip2&quot; is a more modern compression scheme that can compress some things better than zip or zlib, but at the cost of more memory used during compression and decompression. &quot;uncompressed&quot; or &quot;none&quot; disables compression. If this option is not used, the default behavior is to examine the recipient key preferences to see which algorithms the recipient supports. If all else fails, ZIP is used for maximum compatibility. <p>ZLIB may give better compression results than ZIP, as the compression window size is not limited to 8k. BZIP2 may give even better compression results than that, but will use a significantly larger amount of memory while compressing and decompressing. This may be significant in low memory situations. Note, however, that PGP (all versions) only supports ZIP compression. Using any algorithm other than ZIP or &quot;none&quot; will make the message unreadable with PGP. In general, you do not want to use this option as it allows you to violate the OpenPGP standard. The option <b>--personal-compress-preferences</b> is the safe way to accomplish the same thing.</p>  </dd> 
+<dt><b>--cert-digest-algo <i>name</i></b></dt> 
+<dd>Use <i>name</i> as the message digest algorithm used when signing a key. Running the program with the command <b>--version</b> yields a list of supported algorithms. Be aware that if you choose an algorithm that GnuPG supports but other OpenPGP implementations do not, then some users will not be able to use the key signatures you make, or quite possibly your entire key. Note also that a public key algorithm must be compatible with the specified digest algorithm; thus selecting an arbitrary digest algorithm may result in error messages from lower crypto layers or lead to security flaws.   </dd> 
+<dt><b>--disable-cipher-algo <i>name</i></b></dt> 
+<dd>Never allow the use of <i>name</i> as cipher algorithm. The given name will not be checked so that a later loaded algorithm will still get disabled.  </dd> 
+<dt><b>--disable-pubkey-algo <i>name</i></b></dt> 
+<dd>Never allow the use of <i>name</i> as public key algorithm. The given name will not be checked so that a later loaded algorithm will still get disabled.  </dd> 
+<dt><b>--throw-keyids</b></dt> 
+ 
+<dt><b>--no-throw-keyids</b></dt> 
+<dd>Do not put the recipient key IDs into encrypted messages. This helps to hide the receivers of the message and is a limited countermeasure against traffic analysis. ([Using a little social engineering anyone who is able to decrypt the message can check whether one of the other recipients is the one he suspects.]) On the receiving side, it may slow down the decryption process because all available secret keys must be tried. <b>--no-throw-keyids</b> disables this option. This option is essentially the same as using <b>--hidden-recipient</b> for all recipients.  </dd> 
+<dt><b>--not-dash-escaped</b></dt> 
+<dd>This option changes the behavior of cleartext signatures so that they can be used for patch files. You should not send such an armored file via email because all spaces and line endings are hashed too. You can not use this option for data which has 5 dashes at the beginning of a line, patch files don't have this. A special armor header line tells GnuPG about this cleartext signature option.  </dd> 
+<dt><b>--escape-from-lines</b></dt> 
+ 
+<dt><b>--no-escape-from-lines</b></dt> 
+<dd>Because some mailers change lines starting with &quot;From &quot; to &quot;&gt;From &quot; it is good to handle such lines in a special way when creating cleartext signatures to prevent the mail system from breaking the signature. Note that all other PGP versions do it this way too. Enabled by default. <b>--no-escape-from-lines</b> disables this option.  </dd> 
+<dt><b>--passphrase-repeat <i>n</i></b></dt> 
+<dd>Specify how many times <b>gpg</b> will request a new passphrase be repeated. This is useful for helping memorize a passphrase. Defaults to 1 repetition; can be set to 0 to disable any passphrase repetition. Note that a <i>n</i> greater than 1 will pop up the pinentry window <i>n</i>+1 times even if a modern pinentry with two entry fields is used.  </dd> 
+<dt><b>--passphrase-fd <i>n</i></b></dt> 
+<dd>Read the passphrase from file descriptor <i>n</i>. Only the first line will be read from file descriptor <i>n</i>. If you use 0 for <i>n</i>, the passphrase will be read from STDIN. This can only be used if only one passphrase is supplied. <p>Note that since Version 2.0 this passphrase is only used if the option <b>--batch</b> has also been given. Since Version 2.1 the <b>--pinentry-mode</b> also needs to be set to <b>loopback</b>.</p>  </dd> 
+<dt><b>--passphrase-file <i>file</i></b></dt> 
+<dd>Read the passphrase from file <i>file</i>. Only the first line will be read from file <i>file</i>. This can only be used if only one passphrase is supplied. Obviously, a passphrase stored in a file is of questionable security if other users can read this file. Don't use this option if you can avoid it. <p>Note that since Version 2.0 this passphrase is only used if the option <b>--batch</b> has also been given. Since Version 2.1 the <b>--pinentry-mode</b> also needs to be set to <b>loopback</b>.</p>  </dd> 
+<dt><b>--passphrase <i>string</i></b></dt> 
+<dd>Use <i>string</i> as the passphrase. This can only be used if only one passphrase is supplied. Obviously, this is of very questionable security on a multi-user system. Don't use this option if you can avoid it. <p>Note that since Version 2.0 this passphrase is only used if the option <b>--batch</b> has also been given. Since Version 2.1 the <b>--pinentry-mode</b> also needs to be set to <b>loopback</b>.</p>  </dd> 
+<dt><b>--pinentry-mode <i>mode</i></b></dt> 
+<dd>Set the pinentry mode to <i>mode</i>. Allowed values for <i>mode</i> are:</dd>
+</dl> <dl> 
+<dt><b>default</b></dt> 
+<dd>Use the default of the agent, which is <b>ask</b>.</dd> 
+<dt><b>ask</b></dt> 
+<dd>Force the use of the Pinentry.</dd> 
+<dt><b>cancel</b></dt> 
+<dd>Emulate use of Pinentry's cancel button.</dd> 
+<dt><b>error</b></dt> 
+<dd>Return a Pinentry error (``No Pinentry'').</dd> 
+<dt><b>loopback</b></dt> 
+<dd>Redirect Pinentry queries to the caller. Note that in contrast to Pinentry the user is not prompted again if he enters a bad password.</dd>
+</dl> 
+<dl> 
+<dt><b>--no-symkey-cache</b></dt> 
+<dd>Disable the passphrase cache used for symmetrical en- and decryption. This cache is based on the message specific salt value (cf. <b>--s2k-mode</b>).  </dd> 
+<dt><b>--request-origin <i>origin</i></b></dt> 
+<dd>Tell gpg to assume that the operation ultimately originated at <i>origin</i>. Depending on the origin certain restrictions are applied and the Pinentry may include an extra note on the origin. Supported values for <i>origin</i> are: <b>local</b> which is the default, <b>remote</b> to indicate a remote origin or <b>browser</b> for an operation requested by a web browser.  </dd> 
+<dt><b>--command-fd <i>n</i></b></dt> 
+<dd>This is a replacement for the deprecated shared-memory IPC mode. If this option is enabled, user input on questions is not expected from the TTY but from the given file descriptor. It should be used together with <b>--status-fd</b>. See the file doc/DETAILS in the source distribution for details on how to use it.  </dd> 
+<dt><b>--command-file <i>file</i></b></dt> 
+<dd>Same as <b>--command-fd</b>, except the commands are read out of file <i>file</i>  </dd> 
+<dt><b>--allow-non-selfsigned-uid</b></dt> 
+ 
+<dt><b>--no-allow-non-selfsigned-uid</b></dt> 
+<dd>Allow the import and use of keys with user IDs which are not self-signed. This is not recommended, as a non self-signed user ID is trivial to forge. <b>--no-allow-non-selfsigned-uid</b> disables.  </dd> 
+<dt><b>--allow-freeform-uid</b></dt> 
+<dd>Disable all checks on the form of the user ID while generating a new one. This option should only be used in very special environments as it does not ensure the de-facto standard format of user IDs.  </dd> 
+<dt><b>--ignore-time-conflict</b></dt> 
+<dd>GnuPG normally checks that the timestamps associated with keys and signatures have plausible values. However, sometimes a signature seems to be older than the key due to clock problems. This option makes these checks just a warning. See also <b>--ignore-valid-from</b> for timestamp issues on subkeys.  </dd> 
+<dt><b>--ignore-valid-from</b></dt> 
+<dd>GnuPG normally does not select and use subkeys created in the future. This option allows the use of such keys and thus exhibits the pre-1.0.7 behaviour. You should not use this option unless there is some clock problem. See also <b>--ignore-time-conflict</b> for timestamp issues with signatures.  </dd> 
+<dt><b>--ignore-crc-error</b></dt> 
+<dd>The ASCII armor used by OpenPGP is protected by a CRC checksum against transmission errors. Occasionally the CRC gets mangled somewhere on the transmission channel but the actual content (which is protected by the OpenPGP protocol anyway) is still okay. This option allows GnuPG to ignore CRC errors.  </dd> 
+<dt><b>--ignore-mdc-error</b></dt> 
+<dd>This option changes a MDC integrity protection failure into a warning. It is required to decrypt old messages which did not use an MDC. It may also be useful if a message is partially garbled, but it is necessary to get as much data as possible out of that garbled message. Be aware that a missing or failed MDC can be an indication of an attack. Use with great caution; see also option <b>--rfc2440</b>.  </dd> 
+<dt><b>--allow-old-cipher-algos</b></dt> 
+<dd>Old cipher algorithms like 3DES, IDEA, or CAST5 encrypt data using blocks of 64 bits; modern algorithms use blocks of 128 bit instead. To avoid certain attack on these old algorithms it is suggested not to encrypt more than 150 MiByte using the same key. For this reason gpg does not allow the use of 64 bit block size algorithms for encryption unless this option is specified. Some compliance modes already set or clear this flag and thus this flag should be used after a compliance mode setting.  </dd> 
+<dt><b>--allow-weak-digest-algos</b></dt> 
+<dd>Signatures made with known-weak digest algorithms are normally rejected with an ``invalid digest algorithm'' message. This option allows the verification of signatures made with such weak algorithms. MD5 is the only digest algorithm considered weak by default. See also <b>--weak-digest</b> to reject other digest algorithms.  </dd> 
+<dt><b>--weak-digest <i>name</i></b></dt> 
+<dd>Treat the specified digest algorithm as weak. Signatures made over weak digests algorithms are normally rejected. This option can be supplied multiple times if multiple algorithms should be considered weak. See also <b>--allow-weak-digest-algos</b> to disable rejection of weak digests. MD5 is always considered weak, and does not need to be listed explicitly.  </dd> 
+<dt><b>--allow-weak-key-signatures</b></dt> 
+<dd>To avoid a minor risk of collision attacks on third-party key signatures made using SHA-1, those key signatures are considered invalid. This options allows one to override this restriction.  </dd> 
+<dt><b>--override-compliance-check</b></dt> 
+<dd>This was a temporary introduced option and has no more effect.  </dd> 
+<dt><b>--no-default-keyring</b></dt> 
+<dd>Do not add the default keyring to the list of keyrings. Note that GnuPG needs for almost all operations a keyring. Thus if you use this option and do not provide alternate keyrings via <b>--keyring</b>, then GnuPG will still use the default keyring. <p>Note that if the option <b>use-keyboxd</b> is enabled in ‘<i>common.conf</i>’, no keyrings are used at all and keys are all maintained by the keyboxd process in its own database.</p>  </dd> 
+<dt><b>--no-keyring</b></dt> 
+<dd>Do not use any keyring at all. This overrides the default and all options which specify keyrings.  </dd> 
+<dt><b>--skip-verify</b></dt> 
+<dd>Skip the signature verification step. This may be used to make the decryption faster if the signature verification is not needed.  </dd> 
+<dt><b>--with-key-data</b></dt> 
+<dd>Print key listings delimited by colons (like <b>--with-colons</b>) and print the public key data.  </dd> 
+<dt><b>--list-signatures</b></dt> 
+ 
+<dt><b>--list-sigs</b></dt> 
+<dd>Same as <b>--list-keys</b>, but the signatures are listed too. This command has the same effect as using <b>--list-keys</b> with <b>--with-sig-list</b>. Note that in contrast to <b>--check-signatures</b> the key signatures are not verified. This command can be used to create a list of signing keys missing in the local keyring; for example:  </dd>
+</dl> <pre>      gpg --list-sigs --with-colons USERID | \
+        awk -F: '$1==&quot;sig&quot; &amp;&amp; $2==&quot;?&quot; {if($13){print $13}else{print $5}}'</pre> 
+<dl> 
+<dt><b>--fast-list-mode</b></dt> 
+<dd>Changes the output of the list commands to work faster; this is achieved by leaving some parts empty. Some applications don't need the user ID and the trust information given in the listings. By using this options they can get a faster listing. The exact behaviour of this option may change in future versions. If you are missing some information, don't use this option.  </dd> 
+<dt><b>--no-literal</b></dt> 
+<dd>This is not for normal use. Use the source to see for what it might be useful.  </dd> 
+<dt><b>--set-filesize</b></dt> 
+<dd>This is not for normal use. Use the source to see for what it might be useful.  </dd> 
+<dt><b>--show-session-key</b></dt> 
+<dd>Display the session key used for one message. See <b>--override-session-key</b> for the counterpart of this option. <p>We think that Key Escrow is a Bad Thing; however the user should have the freedom to decide whether to go to prison or to reveal the content of one specific message without compromising all messages ever encrypted for one secret key.</p> <p>You can also use this option if you receive an encrypted message which is abusive or offensive, to prove to the administrators of the messaging system that the ciphertext transmitted corresponds to an inappropriate plaintext so they can take action against the offending user.</p>  </dd> 
+<dt><b>--override-session-key <i>string</i></b></dt> 
+ 
+<dt><b>--override-session-key-fd <i>fd</i></b></dt> 
+<dd>Don't use the public key but the session key <i>string</i> respective the session key taken from the first line read from file descriptor <i>fd</i>. The format of this string is the same as the one printed by <b>--show-session-key</b>. This option is normally not used but comes handy in case someone forces you to reveal the content of an encrypted message; using this option you can do this without handing out the secret key. Note that using <b>--override-session-key</b> may reveal the session key to all local users via the global process table. Often it is useful to combine this option with <b>--no-keyring</b>.  </dd> 
+<dt><b>--ask-sig-expire</b></dt> 
+ 
+<dt><b>--no-ask-sig-expire</b></dt> 
+<dd>When making a data signature, prompt for an expiration time. If this option is not specified, the expiration time set via <b>--default-sig-expire</b> is used. <b>--no-ask-sig-expire</b> disables this option.  </dd> 
+<dt><b>--default-sig-expire</b></dt> 
+<dd>The default expiration time to use for signature expiration. Valid values are &quot;0&quot; for no expiration, a number followed by the letter d (for days), w (for weeks), m (for months), or y (for years) (for example &quot;2m&quot; for two months, or &quot;5y&quot; for five years), or an absolute date in the form YYYY-MM-DD. Defaults to &quot;0&quot;.  </dd> 
+<dt><b>--ask-cert-expire</b></dt> 
+ 
+<dt><b>--no-ask-cert-expire</b></dt> 
+<dd>When making a key signature, prompt for an expiration time. If this option is not specified, the expiration time set via <b>--default-cert-expire</b> is used. <b>--no-ask-cert-expire</b> disables this option.  </dd> 
+<dt><b>--default-cert-expire</b></dt> 
+<dd>The default expiration time to use for key signature expiration. Valid values are &quot;0&quot; for no expiration, a number followed by the letter d (for days), w (for weeks), m (for months), or y (for years) (for example &quot;2m&quot; for two months, or &quot;5y&quot; for five years), or an absolute date in the form YYYY-MM-DD. Defaults to &quot;0&quot;.  </dd> 
+<dt><b>--default-new-key-algo <i>string</i></b></dt> 
+<dd>This option can be used to change the default algorithms for key generation. The <i>string</i> is similar to the arguments required for the command <b>--quick-add-key</b> but slightly different. You need to consult the source code to learn the details. Note that the advanced key generation commands can always be used to specify a key algorithm directly. Setting a compliance mode will set or clear this flag, so it should only be used after a compliance mode setting.  </dd> 
+<dt><b>--no-auto-trust-new-key</b></dt> 
+<dd>When creating a new key the ownertrust of the new key is set to ultimate. This option disables this and the user needs to manually assign an ownertrust value.  </dd> 
+<dt><b>--force-sign-key</b></dt> 
+<dd>This option modifies the behaviour of the commands <b>--quick-sign-key</b>, <b>--quick-lsign-key</b>, and the &quot;sign&quot; sub-commands of <b>--edit-key</b> by forcing the creation of a key signature, even if one already exists.  </dd> 
+<dt><b>--forbid-gen-key</b></dt> 
+<dd>This option is intended for use in the global config file to disallow the use of generate key commands. Those commands will then fail with the error code for Not Enabled.  </dd> 
+<dt><b>--allow-secret-key-import</b></dt> 
+<dd>This is an obsolete option and is not used anywhere.  </dd> 
+<dt><b>--allow-multiple-messages</b></dt> 
+ 
+<dt><b>--no-allow-multiple-messages</b></dt> 
+<dd>These are obsolete options; they have no more effect since GnuPG 2.2.8.  </dd> 
+<dt><b>--enable-special-filenames</b></dt> 
+<dd>This option enables a mode in which filenames of the form ‘<i>-&amp;n</i>’, where n is a non-negative decimal number, refer to the file descriptor n and not to a file with that name.  </dd> 
+<dt><b>--no-expensive-trust-checks</b></dt> 
+<dd>Experimental use only.  </dd> 
+<dt><b>--preserve-permissions</b></dt> 
+<dd>Don't change the permissions of a secret keyring back to user read/write only. Use this option only if you really know what you are doing.  </dd> 
+<dt><b>--default-preference-list <i>string</i></b></dt> 
+<dd>Set the list of default preferences to <i>string</i>. This preference list is used for new keys and becomes the default for &quot;setpref&quot; in the <b>--edit-key</b> menu.  </dd> 
+<dt><b>--default-keyserver-url <i>name</i></b></dt> 
+<dd>Set the default keyserver URL to <i>name</i>. This keyserver will be used as the keyserver URL when writing a new self-signature on a key, which includes key generation and changing preferences.  </dd> 
+<dt><b>--list-config</b></dt> 
+<dd>Display various internal configuration parameters of GnuPG. This option is intended for external programs that call GnuPG to perform tasks, and is thus not generally useful. See the file ‘<i>doc/DETAILS</i>’ in the source distribution for the details of which configuration items may be listed. <b>--list-config</b> is only usable with <b>--with-colons</b> set.  </dd> 
+<dt><b>--list-gcrypt-config</b></dt> 
+<dd>Display various internal configuration parameters of Libgcrypt.  </dd> 
+<dt><b>--gpgconf-list</b></dt> 
+<dd>This command is similar to <b>--list-config</b> but in general only internally used by the <b>gpgconf</b> tool.  </dd> 
+<dt><b>--gpgconf-test</b></dt> 
+<dd>This is more or less dummy action. However it parses the configuration file and returns with failure if the configuration file would prevent <b>gpg</b> from startup. Thus it may be used to run a syntax check on the configuration file.   </dd> 
+<dt><b>--chuid <i>uid</i></b></dt> 
+<dd>Change the current user to <i>uid</i> which may either be a number or a name. This can be used from the root account to run gpg for another user. If <i>uid</i> is not the current UID a standard PATH is set and the envvar GNUPGHOME is unset. To override the latter the option <b>--homedir</b> can be used. This option has only an effect when used on the command line. This option has currently no effect at all on Windows.  </dd>
 </dl>
+
+ <h3>Deprecated options</h3>
+<p> </p>
+
+<dl> 
+<dt><b>-t, --textmode</b></dt> 
+ 
+<dt><b>--no-textmode</b></dt> 
+<dd>Treat input files as text and store them in the OpenPGP canonical text form with standard &quot;CRLF&quot; line endings. This also sets the necessary flags to inform the recipient that the encrypted or signed data is text and may need its line endings converted back to whatever the local system uses. This option was useful when communicating between two platforms with different line ending conventions (UNIX-like to Mac, Mac to Windows, etc). <b>--no-textmode</b> disables this option, and is the default. Note that this is a legacy option which should not anymore be used by any modern software.  </dd> 
+<dt><b>--force-v3-sigs</b></dt> 
+ 
+<dt><b>--no-force-v3-sigs</b></dt> 
+ 
+<dt><b>--force-v4-certs</b></dt> 
+ 
+<dt><b>--no-force-v4-certs</b></dt> 
+<dd>These options are obsolete and have no effect since GnuPG 2.1.  </dd> 
+<dt><b>--show-photos</b></dt> 
+ 
+<dt><b>--no-show-photos</b></dt> 
+<dd>Causes <b>--list-keys</b>, <b>--list-signatures</b>, <b>--list-public-keys</b>, <b>--list-secret-keys</b>, and verifying a signature to also display the photo ID attached to the key, if any. See also <b>--photo-viewer</b>. These options are deprecated. Use <b>--list-options [no-]show-photos</b> and/or <b>--verify-options</b> <b>[no-]show-photos</b> instead.  </dd> 
+<dt><b>--show-keyring</b></dt> 
+<dd>Display the keyring name at the head of key listings to show which keyring a given key resides on. This option is deprecated: use <b>--list-options [no-]show-keyring</b> instead.  </dd> 
+<dt><b>--show-notation</b></dt> 
+ 
+<dt><b>--no-show-notation</b></dt> 
+<dd>Show signature notations in the <b>--list-signatures</b> or <b>--check-signatures</b> listings as well as when verifying a signature with a notation in it. These options are deprecated. Use <b>--list-options [no-]show-notation</b> and/or <b>--verify-options [no-]show-notation</b> instead.  </dd> 
+<dt><b>--show-policy-url</b></dt> 
+ 
+<dt><b>--no-show-policy-url</b></dt> 
+<dd>Show policy URLs in the <b>--list-signatures</b> or <b>--check-signatures</b> listings as well as when verifying a signature with a policy URL in it. These options are deprecated. Use <b>--list-options</b> <b>[no-]show-policy-url</b> and/or <b>--verify-options</b> <b>[no-]show-policy-url</b> instead.  </dd> 
+<dt><b>--personal-aead-preferences <i>string</i></b></dt> 
+<dd>This option is deprecated and has no more effect since version 2.3.9.  </dd> 
+<dt><b>--aead-algo <i>name</i></b></dt> 
+<dd>This option is deprecated and has no more effect since version 2.3.9.   </dd>
 </dl>
-<dt><code>--verify-options parameters</code></dt>
-<dd> This is a space or comma delimited string that gives options used when verifying signatures. Options can be prepended with a `no-&#8216; to give the opposite meaning. The options are: </dd>
-<dl>
-<dl>
-<dt><code>show-photos</code></dt>
-<dd> Display any photo IDs present on the key that issued the signature. Defaults to no. See also <code>--photo-viewer</code>. </dd>
-<dt><code>show-policy-urls</code></dt>
-<dd> Show policy URLs in the signature being verified. Defaults to no. </dd>
-<dt><code>show-notations</code></dt>
-<dt><code>show-std-notations</code></dt>
-<dt><code>show-user-notations</code></dt>
-<dd> Show all, IETF standard, or user-defined signature notations in the signature being verified. Defaults to IETF standard. </dd>
-<dt><code>show-keyserver-urls</code></dt>
-<dd> Show any preferred keyserver URL in the signature being verified. Defaults to no. </dd>
-<dt><code>show-uid-validity</code></dt>
-<dd> Display the calculated validity of the user IDs on the key that issued the signature. Defaults to no. </dd>
-<dt><code>show-unusable-uids</code></dt>
-<dd> Show revoked and expired user IDs during signature verification. Defaults to no. </dd>
-<dt><code>show-primary-uid-only</code></dt>
-<dd> Show only the primary user ID during signature verification. That is all the AKA lines as well as photo Ids are not shown with the signature verification status. </dd>
-<dt><code>pka-lookups</code></dt>
-<dd> Enable PKA lookups to verify sender addresses. Note that PKA is based on DNS, and so enabling this option may disclose information on when and what signatures are verified or to whom data is encrypted. This is similar to the &quot;web bug&quot; described for the auto-key-retrieve feature. </dd>
-<dt><code>pka-trust-increase</code></dt>
-<dd> Raise the trust in a signature to full if the signature passes PKA validation. This option is only meaningful if pka-lookups is set.</dd></dl>
+
+ <h2>EXAMPLES</h2>
+<dl> 
+<dt><b>gpg -se -r <b>Bob</b> <b>file</b></b></dt> 
+<dd>sign and encrypt for user Bob  </dd> 
+<dt><b>gpg --clear-sign <b>file</b></b></dt> 
+<dd>make a cleartext signature  </dd> 
+<dt><b>gpg -sb <b>file</b></b></dt> 
+<dd>make a detached signature  </dd> 
+<dt><b>gpg -u 0x12345678 -sb <b>file</b></b></dt> 
+<dd>make a detached signature with the key 0x12345678  </dd> 
+<dt><b>gpg --list-keys <b>user_ID</b></b></dt> 
+<dd>show keys  </dd> 
+<dt><b>gpg --fingerprint <b>user_ID</b></b></dt> 
+<dd>show fingerprint  </dd> 
+<dt><b>gpg --verify <b>pgpfile</b></b></dt> 
+ 
+<dt><b>gpg --verify <b>sigfile</b> [<b>datafile</b>]</b></dt> 
+<dd>Verify the signature of the file but do not output the data unless requested. The second form is used for detached signatures, where <b>sigfile</b> is the detached signature (either ASCII armored or binary) and <b>datafile</b> are the signed data; if this is not given, the name of the file holding the signed data is constructed by cutting off the extension (&quot;.asc&quot; or &quot;.sig&quot;) of <b>sigfile</b> or by asking the user for the filename. If the option <b>--output</b> is also used the signed data is written to the file specified by that option; use <b>-</b> to write the signed data to stdout.</dd>
 </dl>
-<dt><code>--enable-dsa2</code></dt>
-<dt><code>--disable-dsa2</code></dt>
-<dd> Enable hash truncation for all DSA keys even for old DSA Keys up to 1024 bit. This is also the default with <code>--openpgp</code>. Note that older versions of GnuPG also required this flag to allow the generation of DSA larger than 1024 bit. </dd>
-<dt><code>--photo-viewer string</code></dt>
-<dd> This is the command line that should be run to view a photo ID. &quot;%i&quot; will be expanded to a filename containing the photo. &quot;%I&quot; does the same, except the file will not be deleted once the viewer exits. Other flags are &quot;%k&quot; for the key ID, &quot;%K&quot; for the long key ID, &quot;%f&quot; for the key fingerprint, &quot;%t&quot; for the extension of the image type (e.g. &quot;jpg&quot;), &quot;%T&quot; for the MIME type of the image (e.g. &quot;image/jpeg&quot;), &quot;%v&quot; for the single-character calculated validity of the image being viewed (e.g. &quot;f&quot;), &quot;%V&quot; for the calculated validity as a string (e.g. &quot;full&quot;), and &quot;%%&quot; for an actual percent sign. If neither %i or %I are present, then the photo will be supplied to the viewer on standard input. </dd>
-<p> The default viewer is &quot;xloadimage -fork -quiet -title &#8216;KeyID 0x%k&#8217; STDIN&quot;. Note that if your image viewer program is not secure, then executing it from GnuPG does not make it secure. </p>
-<dt><code>--exec-path string</code></dt>
-<dd> Sets a list of directories to search for photo viewers and keyserver helpers. If not provided, keyserver helpers use the compiled-in default directory, and photo viewers use the $PATH environment variable. Note, that on W32 system this value is ignored when searching for keyserver helpers. </dd>
-<dt><code>--keyring file</code></dt>
-<dd> Add <code>file</code> to the current list of keyrings. If <code>file</code> begins with a tilde and a slash, these are replaced by the $HOME directory. If the filename does not contain a slash, it is assumed to be in the GnuPG home directory (&quot;~/.gnupg&quot; if <code>--homedir</code> or $GNUPGHOME is not used). </dd>
-<p> Note that this adds a keyring to the current list. If the intent is to use the specified keyring alone, use <code>--keyring</code> along with <code>--no-default-keyring</code>. </p>
-<dt><code>--secret-keyring file</code></dt>
-<dd> Same as <code>--keyring</code> but for the secret keyrings. </dd>
-<dt><code>--primary-keyring file</code></dt>
-<dd> Designate <code>file</code> as the primary public keyring. This means that newly imported keys (via <code>--import</code> or keyserver <code>--recv-from</code>) will go to this keyring. </dd>
-<dt><code>--trustdb-name file</code></dt>
-<dd> Use <code>file</code> instead of the default trustdb. If <code>file</code> begins with a tilde and a slash, these are replaced by the $HOME directory. If the filename does not contain a slash, it is assumed to be in the GnuPG home directory (&#8216;<i>~/.gnupg</i>&#8216; if <code>--homedir</code> or $GNUPGHOME is not used). </dd>
-<dt><code>--homedir </code><i>dir</i></dt>
-<dd> Set the name of the home directory to <i>dir</i>. If this option is not used, the home directory defaults to &#8216;<i>~/.gnupg</i>&#8216;. It is only recognized when given on the command line. It also overrides any home directory stated through the environment variable &#8216;<i>GNUPGHOME</i>&#8216; or (on W32 systems) by means of the Registry entry <i>HKCU\Software\GNU\GnuPG:HomeDir</i>. </dd>
-<dt><code>--display-charset name</code></dt>
-<dd> Set the name of the native character set. This is used to convert some informational strings like user IDs to the proper UTF-8 encoding. Note that this has nothing to do with the character set of data to be encrypted or signed; GnuPG does not recode user-supplied data. If this option is not used, the default character set is determined from the current locale. A verbosity level of 3 shows the chosen set. Valid values for <code>name</code> are: </dd>
-<dl>
-<dl>
-<dt><code>iso-8859-1</code></dt>
-<dd> This is the Latin 1 set. </dd>
-<dt><code>iso-8859-2</code></dt>
-<dd> The Latin 2 set. </dd>
-<dt><code>iso-8859-15</code></dt>
-<dd> This is currently an alias for the Latin 1 set. </dd>
-<dt><code>koi8-r</code></dt>
-<dd> The usual Russian set (rfc1489). </dd>
-<dt><code>utf-8</code></dt>
-<dd> Bypass all translations and assume that the OS uses native UTF-8 encoding.</dd></dl>
-</dl>
-<dt><code>--utf8-strings</code></dt>
-<dt><code>--no-utf8-strings</code></dt>
-<dd> Assume that command line arguments are given as UTF8 strings. The default (<code>--no-utf8-strings</code>) is to assume that arguments are encoded in the character set as specified by <code>--display-charset</code>. These options affect all following arguments. Both options may be used multiple times. </dd>
-<dt><code>--options file</code></dt>
-<dd> Read options from <code>file</code> and do not try to read them from the default options file in the homedir (see <code>--homedir</code>). This option is ignored if used in an options file. </dd>
-<dt><code>--no-options</code></dt>
-<dd> Shortcut for <code>--options /dev/null</code>. This option is detected before an attempt to open an option file. Using this option will also prevent the creation of a &#8216;<i>~/.gnupg</i>&#8216; homedir. </dd>
-<dt><code>-z n</code></dt>
-<dt><code>--compress-level n</code></dt>
-<dt><code>--bzip2-compress-level n</code></dt>
-<dd> Set compression level to <code>n</code> for the ZIP and ZLIB compression algorithms. The default is to use the default compression level of zlib (normally 6). <code>--bzip2-compress-level</code> sets the compression level for the BZIP2 compression algorithm (defaulting to 6 as well). This is a different option from <code>--compress-level</code> since BZIP2 uses a significant amount of memory for each additional compression level. <code>-z</code> sets both. A value of 0 for <code>n</code> disables compression. </dd>
-<dt><code>--bzip2-decompress-lowmem</code></dt>
-<dd> Use a different decompression method for BZIP2 compressed files. This alternate method uses a bit more than half the memory, but also runs at half the speed. This is useful under extreme low memory circumstances when the file was originally compressed at a high <code>--bzip2-compress-level</code>. </dd>
-<dt><code>--mangle-dos-filenames</code></dt>
-<dt><code>--no-mangle-dos-filenames</code></dt>
-<dd> Older version of Windows cannot handle filenames with more than one dot. <code>--mangle-dos-filenames</code> causes GnuPG to replace (rather than add to) the extension of an output filename to avoid this problem. This option is off by default and has no effect on non-Windows platforms. </dd>
-<dt><code>--ask-cert-level</code></dt>
-<dt><code>--no-ask-cert-level</code></dt>
-<dd> When making a key signature, prompt for a certification level. If this option is not specified, the certification level used is set via <code>--default-cert-level</code>. See <code>--default-cert-level</code> for information on the specific levels and how they are used. <code>--no-ask-cert-level</code> disables this option. This option defaults to no. </dd>
-<dt><code>--default-cert-level n</code></dt>
-<dd> The default to use for the check level when signing a key. </dd>
-<p> 0 means you make no particular claim as to how carefully you verified the key. </p>
-<p> 1 means you believe the key is owned by the person who claims to own it but you could not, or did not verify the key at all. This is useful for a &quot;persona&quot; verification, where you sign the key of a pseudonymous user. </p>
-<p> 2 means you did casual verification of the key. For example, this could mean that you verified the key fingerprint and checked the user ID on the key against a photo ID. </p>
-<p> 3 means you did extensive verification of the key. For example, this could mean that you verified the key fingerprint with the owner of the key in person, and that you checked, by means of a hard to forge document with a photo ID (such as a passport) that the name of the key owner matches the name in the user ID on the key, and finally that you verified (by exchange of email) that the email address on the key belongs to the key owner. </p>
-<p> Note that the examples given above for levels 2 and 3 are just that: examples. In the end, it is up to you to decide just what &quot;casual&quot; and &quot;extensive&quot; mean to you. </p>
-<p> This option defaults to 0 (no particular claim). </p>
-<dt><code>--min-cert-level</code></dt>
-<dd> When building the trust database, treat any signatures with a certification level below this as invalid. Defaults to 2, which disregards level 1 signatures. Note that level 0 &quot;no particular claim&quot; signatures are always accepted. </dd>
-<dt><code>--trusted-key long key ID</code></dt>
-<dd> Assume that the specified key (which must be given as a full 8 byte key ID) is as trustworthy as one of your own secret keys. This option is useful if you don&#8217;t want to keep your secret keys (or one of them) online but still want to be able to check the validity of a given recipient&#8217;s or signator&#8217;s key. </dd>
-<dt><code>--trust-model pgp|classic|direct|always|auto</code></dt>
-<dd> Set what trust model GnuPG should follow. The models are: </dd>
-<dl>
-<dl>
-<dt><code>pgp</code></dt>
-<dd> This is the Web of Trust combined with trust signatures as used in PGP 5.x and later. This is the default trust model when creating a new trust database. </dd>
-<dt><code>classic</code></dt>
-<dd> This is the standard Web of Trust as used in PGP 2.x and earlier. </dd>
-<dt><code>direct</code></dt>
-<dd> Key validity is set directly by the user and not calculated via the Web of Trust. </dd>
-<dt><code>always</code></dt>
-<dd> Skip key validation and assume that used keys are always fully trusted. You generally won&#8217;t use this unless you are using some external validation scheme. This option also suppresses the &quot;[uncertain]&quot; tag printed with signature checks when there is no evidence that the user ID is bound to the key. </dd>
-<dt><code>auto</code></dt>
-<dd> Select the trust model depending on whatever the internal trust database says. This is the default model if such a database already exists.</dd></dl>
-</dl>
-<dt><code>--auto-key-locate parameters</code></dt>
-<dt><code>--no-auto-key-locate</code></dt>
-<dd> GnuPG can automatically locate and retrieve keys as needed using this option. This happens when encrypting to an email address (in the &quot;user [at] example.com&quot; form), and there are no user [at] example.com keys on the local keyring. This option takes any number of the following mechanisms, in the order they are to be tried: </dd>
-<dl>
-<dl>
-<dt><code>cert</code></dt>
-<dd> Locate a key using DNS CERT, as specified in rfc4398. </dd>
-<dt><code>pka</code></dt>
-<dd> Locate a key using DNS PKA. </dd>
-<dt><code>ldap</code></dt>
-<dd> Using DNS Service Discovery, check the domain in question for any LDAP keyservers to use. If this fails, attempt to locate the key using the PGP Universal method of checking &#8216;<a href="ldap://keys.(thedomain)'.">ldap://keys.(thedomain)&#8217;.</a> </dd>
-<dt><code>keyserver</code></dt>
-<dd> Locate a key using whatever keyserver is defined using the <code>--keyserver</code> option. </dd>
-<dt><code>keyserver-URL</code></dt>
-<dd> In addition, a keyserver URL as used in the <code>--keyserver</code> option may be used here to query that particular keyserver. </dd>
-<dt><code>local</code></dt>
-<dd> Locate the key using the local keyrings. This mechanism allows to select the order a local key lookup is done. Thus using &#8216;--auto-key-locate local&#8217; is identical to <code>--no-auto-key-locate</code>. </dd>
-<dt><code>nodefault</code></dt>
-<dd> This flag disables the standard local key lookup, done before any of the mechanisms defined by the <code>--auto-key-locate</code> are tried. The position of this mechanism in the list does not matter. It is not required if <code>local</code> is also used. </dd>
-</dl>
-</dl>
-<dt><code>--keyid-format short|0xshort|long|0xlong</code></dt>
-<dd> Select how to display key IDs. &quot;short&quot; is the traditional 8-character key ID. &quot;long&quot; is the more accurate (but less convenient) 16-character key ID. Add an &quot;0x&quot; to either to include an &quot;0x&quot; at the beginning of the key ID, as in 0x99242560. Note that this option is ignored if the option --with-colons is used. </dd>
-<dt><code>--keyserver name</code></dt>
-<dd> Use <code>name</code> as your keyserver. This is the server that <code>--recv-keys</code>, <code>--send-keys</code>, and <code>--search-keys</code> will communicate with to receive keys from, send keys to, and search for keys on. The format of the <code>name</code> is a URI: `scheme:[//]keyservername[:port]&#8217; The scheme is the type of keyserver: &quot;hkp&quot; for the HTTP (or compatible) keyservers, &quot;ldap&quot; for the LDAP keyservers, or &quot;mailto&quot; for the Graff email keyserver. Note that your particular installation of GnuPG may have other keyserver types available as well. Keyserver schemes are case-insensitive. After the keyserver name, optional keyserver configuration options may be provided. These are the same as the global <code>--keyserver-options</code> from below, but apply only to this particular keyserver. </dd>
-<p> Most keyservers synchronize with each other, so there is generally no need to send keys to more than one server. The keyserver <code><a href="hkp://keys.gnupg.net">hkp://keys.gnupg.net</a></code> uses round robin DNS to give a different keyserver each time you use it. </p>
-<dt><code>--keyserver-options name=value1 </code></dt>
-<dd> This is a space or comma delimited string that gives options for the keyserver. Options can be prefixed with a `no-&#8216; to give the opposite meaning. Valid import-options or export-options may be used here as well to apply to importing (<code>--recv-key</code>) or exporting (<code>--send-key</code>) a key from a keyserver. While not all options are available for all keyserver types, some common options are: </dd>
-<dl>
-<dl>
-<dt><code>include-revoked</code></dt>
-<dd> When searching for a key with <code>--search-keys</code>, include keys that are marked on the keyserver as revoked. Note that not all keyservers differentiate between revoked and unrevoked keys, and for such keyservers this option is meaningless. Note also that most keyservers do not have cryptographic verification of key revocations, and so turning this option off may result in skipping keys that are incorrectly marked as revoked. </dd>
-<dt><code>include-disabled</code></dt>
-<dd> When searching for a key with <code>--search-keys</code>, include keys that are marked on the keyserver as disabled. Note that this option is not used with HKP keyservers. </dd>
-<dt><code>auto-key-retrieve</code></dt>
-<dd> This option enables the automatic retrieving of keys from a keyserver when verifying signatures made by keys that are not on the local keyring. </dd>
-<p> Note that this option makes a &quot;web bug&quot; like behavior possible. Keyserver operators can see which keys you request, so by sending you a message signed by a brand new key (which you naturally will not have on your local keyring), the operator can tell both your IP address and the time when you verified the signature. </p>
-<dt><code>honor-keyserver-url</code></dt>
-<dd> When using <code>--refresh-keys</code>, if the key in question has a preferred keyserver URL, then use that preferred keyserver to refresh the key from. In addition, if auto-key-retrieve is set, and the signature being verified has a preferred keyserver URL, then use that preferred keyserver to fetch the key from. Defaults to yes. </dd>
-<dt><code>honor-pka-record</code></dt>
-<dd> If auto-key-retrieve is set, and the signature being verified has a PKA record, then use the PKA information to fetch the key. Defaults to yes. </dd>
-<dt><code>include-subkeys</code></dt>
-<dd> When receiving a key, include subkeys as potential targets. Note that this option is not used with HKP keyservers, as they do not support retrieving keys by subkey id. </dd>
-<dt><code>use-temp-files</code></dt>
-<dd> On most Unix-like platforms, GnuPG communicates with the keyserver helper program via pipes, which is the most efficient method. This option forces GnuPG to use temporary files to communicate. On some platforms (such as Win32 and RISC OS), this option is always enabled. </dd>
-<dt><code>keep-temp-files</code></dt>
-<dd> If using `use-temp-files&#8217;, do not delete the temp files after using them. This option is useful to learn the keyserver communication protocol by reading the temporary files. </dd>
-<dt><code>verbose</code></dt>
-<dd> Tell the keyserver helper program to be more verbose. This option can be repeated multiple times to increase the verbosity level. </dd>
-<dt><code>timeout</code></dt>
-<dd> Tell the keyserver helper program how long (in seconds) to try and perform a keyserver action before giving up. Note that performing multiple actions at the same time uses this timeout value per action. For example, when retrieving multiple keys via <code>--recv-keys</code>, the timeout applies separately to each key retrieval, and not to the <code>--recv-keys</code> command as a whole. Defaults to 30 seconds. </dd>
-<dt><code>http-proxy=value</code></dt>
-<dd> Set the proxy to use for HTTP and HKP keyservers. This overrides the &quot;http_proxy&quot; environment variable, if any. </dd>
-<dt><code>max-cert-size</code></dt>
-<dd> When retrieving a key via DNS CERT, only accept keys up to this size. Defaults to 16384 bytes. </dd>
-<dt><code>debug</code></dt>
-<dd> Turn on debug output in the keyserver helper program. Note that the details of debug output depends on which keyserver helper program is being used, and in turn, on any libraries that the keyserver helper program uses internally (libcurl, openldap, etc). </dd>
-<dt><code>check-cert</code></dt>
-<dd> Enable certificate checking if the keyserver presents one (for hkps or ldaps). Defaults to on. </dd>
-<dt><code>ca-cert-file</code></dt>
-<dd> Provide a certificate store to override the system default. Only necessary if check-cert is enabled, and the keyserver is using a certificate that is not present in a system default certificate list. </dd>
-<p> Note that depending on the SSL library that the keyserver helper is built with, this may actually be a directory or a file.</dl>
-</dl>
-<dt><code>--completes-needed n</code></dt>
-<dd> Number of completely trusted users to introduce a new key signer (defaults to 1). </dd>
-<dt><code>--marginals-needed n</code></dt>
-<dd> Number of marginally trusted users to introduce a new key signer (defaults to 3) </dd>
-<dt><code>--max-cert-depth n</code></dt>
-<dd> Maximum depth of a certification chain (default is 5). </dd>
-<dt><code>--simple-sk-checksum</code></dt>
-<dd> Secret keys are integrity protected by using a SHA-1 checksum. This method is part of the upcoming enhanced OpenPGP specification but GnuPG already uses it as a countermeasure against certain attacks. Old applications don&#8217;t understand this new format, so this option may be used to switch back to the old behaviour. Using this option bears a security risk. Note that using this option only takes effect when the secret key is encrypted &#8211; the simplest way to make this happen is to change the passphrase on the key (even changing it to the same value is acceptable). </dd>
-<dt><code>--no-sig-cache</code></dt>
-<dd> Do not cache the verification status of key signatures. Caching gives a much better performance in key listings. However, if you suspect that your public keyring is not save against write modifications, you can use this option to disable the caching. It probably does not make sense to disable it because all kind of damage can be done if someone else has write access to your public keyring. </dd>
-<dt><code>--no-sig-create-check</code></dt>
-<dd> GnuPG normally verifies each signature right after creation to protect against bugs and hardware malfunctions which could leak out bits from the secret key. This extra verification needs some time (about 115% for DSA keys), and so this option can be used to disable it. However, due to the fact that the signature creation needs manual interaction, this performance penalty does not matter in most settings. </dd>
-<dt><code>--auto-check-trustdb</code></dt>
-<dt><code>--no-auto-check-trustdb</code></dt>
-<dd> If GnuPG feels that its information about the Web of Trust has to be updated, it automatically runs the <code>--check-trustdb</code> command internally. This may be a time consuming process. <code>--no-auto-check-trustdb</code> disables this option. </dd>
-<dt><code>--use-agent</code></dt>
-<dt><code>--no-use-agent</code></dt>
-<dd> This is dummy option. <code>gpg2</code> always requires the agent. </dd>
-<dt><code>--gpg-agent-info</code></dt>
-<dd> This is dummy option. It has no effect when used with <code>gpg2</code>. </dd>
-<dt><code>--lock-once</code></dt>
-<dd> Lock the databases the first time a lock is requested and do not release the lock until the process terminates. </dd>
-<dt><code>--lock-multiple</code></dt>
-<dd> Release the locks every time a lock is no longer needed. Use this to override a previous <code>--lock-once</code> from a config file. </dd>
-<dt><code>--lock-never</code></dt>
-<dd> Disable locking entirely. This option should be used only in very special environments, where it can be assured that only one process is accessing those files. A bootable floppy with a stand-alone encryption system will probably use this. Improper usage of this option may lead to data and key corruption. </dd>
-<dt><code>--exit-on-status-write-error</code></dt>
-<dd> This option will cause write errors on the status FD to immediately terminate the process. That should in fact be the default but it never worked this way and thus we need an option to enable this, so that the change won&#8217;t break applications which close their end of a status fd connected pipe too early. Using this option along with <code>--enable-progress-filter</code> may be used to cleanly cancel long running gpg operations. </dd>
-<dt><code>--limit-card-insert-tries n</code></dt>
-<dd> With <code>n</code> greater than 0 the number of prompts asking to insert a smartcard gets limited to N-1. Thus with a value of 1 gpg won&#8217;t at all ask to insert a card if none has been inserted at startup. This option is useful in the configuration file in case an application does not know about the smartcard support and waits ad infinitum for an inserted card. </dd>
-<dt><code>--no-random-seed-file</code></dt>
-<dd> GnuPG uses a file to store its internal random pool over invocations. This makes random generation faster; however sometimes write operations are not desired. This option can be used to achieve that with the cost of slower random generation. </dd>
-<dt><code>--no-greeting</code></dt>
-<dd> Suppress the initial copyright message. </dd>
-<dt><code>--no-secmem-warning</code></dt>
-<dd> Suppress the warning about &quot;using insecure memory&quot;. </dd>
-<dt><code>--no-permission-warning</code></dt>
-<dd> Suppress the warning about unsafe file and home directory (<code>--homedir</code>) permissions. Note that the permission checks that GnuPG performs are not intended to be authoritative, but rather they simply warn about certain common permission problems. Do not assume that the lack of a warning means that your system is secure. </dd>
-<p> Note that the warning for unsafe <code>--homedir</code> permissions cannot be suppressed in the gpg.conf file, as this would allow an attacker to place an unsafe gpg.conf file in place, and use this file to suppress warnings about itself. The <code>--homedir</code> permissions warning may only be suppressed on the command line. </p>
-<dt><code>--no-mdc-warning</code></dt>
-<dd> Suppress the warning about missing MDC integrity protection. </dd>
-<dt><code>--require-secmem</code></dt>
-<dt><code>--no-require-secmem</code></dt>
-<dd> Refuse to run if GnuPG cannot get secure memory. Defaults to no (i.e. run, but give a warning). </dd>
-<dt><code>--require-cross-certification</code></dt>
-<dt><code>--no-require-cross-certification</code></dt>
-<dd> When verifying a signature made from a subkey, ensure that the cross certification &quot;back signature&quot; on the subkey is present and valid. This protects against a subtle attack against subkeys that can sign. Defaults to <code>--require-cross-certification</code> for <code>gpg2</code>. </dd>
-<dt><code>--expert</code></dt>
-<dt><code>--no-expert</code></dt>
-<dd> Allow the user to do certain nonsensical or &quot;silly&quot; things like signing an expired or revoked key, or certain potentially incompatible things like generating unusual key types. This also disables certain warning messages about potentially incompatible actions. As the name implies, this option is for experts only. If you don&#8217;t fully understand the implications of what it allows you to do, leave this off. <code>--no-expert</code> disables this option. </dd>
-</dl>
-<h3>Key related options</h3>
-<p> &nbsp; </p>
-<dl>
-<dt><code>--recipient </code><i>name</i></dt>
-<dt><code>-r</code></dt>
-<dd> Encrypt for user id <i>name</i>. If this option or <code>--hidden-recipient</code> is not specified, GnuPG asks for the user-id unless <code>--default-recipient</code> is given. </dd>
-<dt><code>--hidden-recipient </code><i>name</i></dt>
-<dt><code>-R</code></dt>
-<dd> Encrypt for user ID <i>name</i>, but hide the key ID of this user&#8217;s key. This option helps to hide the receiver of the message and is a limited countermeasure against traffic analysis. If this option or <code>--recipient</code> is not specified, GnuPG asks for the user ID unless <code>--default-recipient</code> is given. </dd>
-<dt><code>--encrypt-to name</code></dt>
-<dd> Same as <code>--recipient</code> but this one is intended for use in the options file and may be used with your own user-id as an &quot;encrypt-to-self&quot;. These keys are only used when there are other recipients given either by use of <code>--recipient</code> or by the asked user id. No trust checking is performed for these user ids and even disabled keys can be used. </dd>
-<dt><code>--hidden-encrypt-to name</code></dt>
-<dd> Same as <code>--hidden-recipient</code> but this one is intended for use in the options file and may be used with your own user-id as a hidden &quot;encrypt-to-self&quot;. These keys are only used when there are other recipients given either by use of <code>--recipient</code> or by the asked user id. No trust checking is performed for these user ids and even disabled keys can be used. </dd>
-<dt><code>--no-encrypt-to</code></dt>
-<dd> Disable the use of all <code>--encrypt-to</code> and <code>--hidden-encrypt-to</code> keys. </dd>
-<dt><code>--group name=value1 </code></dt>
-<dd> Sets up a named group, which is similar to aliases in email programs. Any time the group name is a recipient (<code>-r</code> or <code>--recipient</code>), it will be expanded to the values specified. Multiple groups with the same name are automatically merged into a single group. </dd>
-<p> The values are <code>key IDs</code> or fingerprints, but any key description is accepted. Note that a value with spaces in it will be treated as two different values. Note also there is only one level of expansion &#8212; you cannot make an group that points to another group. When used from the command line, it may be necessary to quote the argument to this option to prevent the shell from treating it as multiple arguments. </p>
-<dt><code>--ungroup name</code></dt>
-<dd> Remove a given entry from the <code>--group</code> list. </dd>
-<dt><code>--no-groups</code></dt>
-<dd> Remove all entries from the <code>--group</code> list. </dd>
-<dt><code>--local-user </code><i>name</i></dt>
-<dt><code>-u</code></dt>
-<dd> Use <i>name</i> as the key to sign with. Note that this option overrides <code>--default-key</code>. </dd>
-<dt><code>--try-secret-key </code><i>name</i></dt>
-<dd> For hidden recipients GPG needs to know the keys to use for trial decryption. The key set with <code>--default-key</code> is always tried first, but this is often not sufficient. This option allows to set more keys to be used for trial decryption. Although any valid user-id specification may be used for <i>name</i> it makes sense to use at least the long keyid to avoid ambiguities. Note that gpg-agent might pop up a pinentry for a lot keys to do the trial decryption. If you want to stop all further trial decryption you may use close-window button instead of the cancel button. </dd>
-<dt><code>--try-all-secrets</code></dt>
-<dd> Don&#8217;t look at the key ID as stored in the message but try all secret keys in turn to find the right decryption key. This option forces the behaviour as used by anonymous recipients (created by using <code>--throw-keyids</code> or <code>--hidden-recipient</code>) and might come handy in case where an encrypted message contains a bogus key ID. </dd>
-<dt><code>--skip-hidden-recipients</code></dt>
-<dt><code>--no-skip-hidden-recipients</code></dt>
-<dd> During decryption skip all anonymous recipients. This option helps in the case that people use the hidden recipients feature to hide there own encrypt-to key from others. If oneself has many secret keys this may lead to a major annoyance because all keys are tried in turn to decrypt soemthing which was not really intended for it. The drawback of this option is that it is currently not possible to decrypt a message which includes real anonymous recipients. </dd>
-</dl>
-<h3>Input and Output</h3>
-<p> &nbsp; </p>
-<dl>
-<dt><code>--armor</code></dt>
-<dt><code>-a</code></dt>
-<dd> Create ASCII armored output. The default is to create the binary OpenPGP format. </dd>
-<dt><code>--no-armor</code></dt>
-<dd> Assume the input data is not in ASCII armored format. </dd>
-<dt><code>--output </code><i>file</i></dt>
-<dt><code>-o </code><i>file</i></dt>
-<dd> Write output to <i>file</i>. </dd>
-<dt><code>--max-output n</code></dt>
-<dd> This option sets a limit on the number of bytes that will be generated when processing a file. Since OpenPGP supports various levels of compression, it is possible that the plaintext of a given message may be significantly larger than the original OpenPGP message. While GnuPG works properly with such messages, there is often a desire to set a maximum file size that will be generated before processing is forced to stop by the OS limits. Defaults to 0, which means &quot;no limit&quot;. </dd>
-<dt><code>--import-options parameters</code></dt>
-<dd> This is a space or comma delimited string that gives options for importing keys. Options can be prepended with a `no-&#8216; to give the opposite meaning. The options are: </dd>
-<dl>
-<dl>
-<dt><code>import-local-sigs</code></dt>
-<dd> Allow importing key signatures marked as &quot;local&quot;. This is not generally useful unless a shared keyring scheme is being used. Defaults to no. </dd>
-<dt><code>repair-pks-subkey-bug</code></dt>
-<dd> During import, attempt to repair the damage caused by the PKS keyserver bug (pre version 0.9.6) that mangles keys with multiple subkeys. Note that this cannot completely repair the damaged key as some crucial data is removed by the keyserver, but it does at least give you back one subkey. Defaults to no for regular <code>--import</code> and to yes for keyserver <code>--recv-keys</code>. </dd>
-<dt><code>merge-only</code></dt>
-<dd> During import, allow key updates to existing keys, but do not allow any new keys to be imported. Defaults to no. </dd>
-<dt><code>import-clean</code></dt>
-<dd> After import, compact (remove all signatures except the self-signature) any user IDs from the new key that are not usable. Then, remove any signatures from the new key that are not usable. This includes signatures that were issued by keys that are not present on the keyring. This option is the same as running the <code>--edit-key</code> command &quot;clean&quot; after import. Defaults to no. </dd>
-<dt><code>import-minimal</code></dt>
-<dd> Import the smallest key possible. This removes all signatures except the most recent self-signature on each user ID. This option is the same as running the <code>--edit-key</code> command &quot;minimize&quot; after import. Defaults to no.</dd></dl>
-</dl>
-<dt><code>--export-options parameters</code></dt>
-<dd> This is a space or comma delimited string that gives options for exporting keys. Options can be prepended with a `no-&#8216; to give the opposite meaning. The options are: </dd>
-<dl>
-<dl>
-<dt><code>export-local-sigs</code></dt>
-<dd> Allow exporting key signatures marked as &quot;local&quot;. This is not generally useful unless a shared keyring scheme is being used. Defaults to no. </dd>
-<dt><code>export-attributes</code></dt>
-<dd> Include attribute user IDs (photo IDs) while exporting. This is useful to export keys if they are going to be used by an OpenPGP program that does not accept attribute user IDs. Defaults to yes. </dd>
-<dt><code>export-sensitive-revkeys</code></dt>
-<dd> Include designated revoker information that was marked as &quot;sensitive&quot;. Defaults to no. </dd>
-<dt><code>export-reset-subkey-passwd</code></dt>
-<dd> When using the <code>--export-secret-subkeys</code> command, this option resets the passphrases for all exported subkeys to empty. This is useful when the exported subkey is to be used on an unattended machine where a passphrase doesn&#8217;t necessarily make sense. Defaults to no. </dd>
-<dt><code>export-clean</code></dt>
-<dd> Compact (remove all signatures from) user IDs on the key being exported if the user IDs are not usable. Also, do not export any signatures that are not usable. This includes signatures that were issued by keys that are not present on the keyring. This option is the same as running the <code>--edit-key</code> command &quot;clean&quot; before export except that the local copy of the key is not modified. Defaults to no. </dd>
-<dt><code>export-minimal</code></dt>
-<dd> Export the smallest key possible. This removes all signatures except the most recent self-signature on each user ID. This option is the same as running the <code>--edit-key</code> command &quot;minimize&quot; before export except that the local copy of the key is not modified. Defaults to no.</dd></dl>
-</dl>
-<dt><code>--with-colons</code></dt>
-<dd> Print key listings delimited by colons. Note that the output will be encoded in UTF-8 regardless of any <code>--display-charset</code> setting. This format is useful when GnuPG is called from scripts and other programs as it is easily machine parsed. The details of this format are documented in the file &#8216;<i>doc/DETAILS</i>&#8216;, which is included in the GnuPG source distribution. </dd>
-<dt><code>--fixed-list-mode</code></dt>
-<dd> Do not merge primary user ID and primary key in <code>--with-colon</code> listing mode and print all timestamps as seconds since 1970-01-01. Since GnuPG 2.0.10, this mode is always used and thus this option is obsolete; it does not harm to use it though. </dd>
-<dt><code>--with-fingerprint</code></dt>
-<dd> Same as the command <code>--fingerprint</code> but changes only the format of the output and may be used together with another command. </dd>
-<dt><code>--with-keygrip</code></dt>
-<dd> Include the keygrip in the key listings. </dd>
-</dl>
-<h3>OpenPGP protocol specific options.</h3>
-<p> &nbsp; </p>
-<dl>
-<dt><code>-t, --textmode</code></dt>
-<dt><code>--no-textmode</code></dt>
-<dd> Treat input files as text and store them in the OpenPGP canonical text form with standard &quot;CRLF&quot; line endings. This also sets the necessary flags to inform the recipient that the encrypted or signed data is text and may need its line endings converted back to whatever the local system uses. This option is useful when communicating between two platforms that have different line ending conventions (UNIX-like to Mac, Mac to Windows, etc). <code>--no-textmode</code> disables this option, and is the default. </dd>
-<dt><code>--force-v3-sigs</code></dt>
-<dt><code>--no-force-v3-sigs</code></dt>
-<dd> OpenPGP states that an implementation should generate v4 signatures but PGP versions 5 through 7 only recognize v4 signatures on key material. This option forces v3 signatures for signatures on data. Note that this option implies <code>--no-ask-sig-expire</code>, and unsets <code>--sig-policy-url</code>, <code>--sig-notation</code>, and <code>--sig-keyserver-url</code>, as these features cannot be used with v3 signatures. <code>--no-force-v3-sigs</code> disables this option. Defaults to no. </dd>
-<dt><code>--force-v4-certs</code></dt>
-<dt><code>--no-force-v4-certs</code></dt>
-<dd> Always use v4 key signatures even on v3 keys. This option also changes the default hash algorithm for v3 RSA keys from MD5 to SHA-1. <code>--no-force-v4-certs</code> disables this option. </dd>
-<dt><code>--force-mdc</code></dt>
-<dd> Force the use of encryption with a modification detection code. This is always used with the newer ciphers (those with a blocksize greater than 64 bits), or if all of the recipient keys indicate MDC support in their feature flags. </dd>
-<dt><code>--disable-mdc</code></dt>
-<dd> Disable the use of the modification detection code. Note that by using this option, the encrypted message becomes vulnerable to a message modification attack. </dd>
-<dt><code>--personal-cipher-preferences string</code></dt>
-<dd> Set the list of personal cipher preferences to <code>string</code>. Use <code>gpg2 --version</code> to get a list of available algorithms, and use <code>none</code> to set no preference at all. This allows the user to safely override the algorithm chosen by the recipient key preferences, as GPG will only select an algorithm that is usable by all recipients. The most highly ranked cipher in this list is also used for the <code>--symmetric</code> encryption command. </dd>
-<dt><code>--personal-digest-preferences string</code></dt>
-<dd> Set the list of personal digest preferences to <code>string</code>. Use <code>gpg2 --version</code> to get a list of available algorithms, and use <code>none</code> to set no preference at all. This allows the user to safely override the algorithm chosen by the recipient key preferences, as GPG will only select an algorithm that is usable by all recipients. The most highly ranked digest algorithm in this list is also used when signing without encryption (e.g. <code>--clearsign</code> or <code>--sign</code>). </dd>
-<dt><code>--personal-compress-preferences string</code></dt>
-<dd> Set the list of personal compression preferences to <code>string</code>. Use <code>gpg2 --version</code> to get a list of available algorithms, and use <code>none</code> to set no preference at all. This allows the user to safely override the algorithm chosen by the recipient key preferences, as GPG will only select an algorithm that is usable by all recipients. The most highly ranked compression algorithm in this list is also used when there are no recipient keys to consider (e.g. <code>--symmetric</code>). </dd>
-<dt><code>--s2k-cipher-algo name</code></dt>
-<dd> Use <code>name</code> as the cipher algorithm used to protect secret keys. The default cipher is CAST5. This cipher is also used for conventional encryption if <code>--personal-cipher-preferences</code> and <code>--cipher-algo</code> is not given. </dd>
-<dt><code>--s2k-digest-algo name</code></dt>
-<dd> Use <code>name</code> as the digest algorithm used to mangle the passphrases. The default algorithm is SHA-1. </dd>
-<dt><code>--s2k-mode n</code></dt>
-<dd> Selects how passphrases are mangled. If <code>n</code> is 0 a plain passphrase (which is not recommended) will be used, a 1 adds a salt to the passphrase and a 3 (the default) iterates the whole process a number of times (see --s2k-count). Unless <code>--rfc1991</code> is used, this mode is also used for conventional encryption. </dd>
-<dt><code>--s2k-count n</code></dt>
-<dd> Specify how many times the passphrase mangling is repeated. This value may range between 1024 and 65011712 inclusive. The default is inquired from gpg-agent. Note that not all values in the 1024-65011712 range are legal and if an illegal value is selected, GnuPG will round up to the nearest legal value. This option is only meaningful if <code>--s2k-mode</code> is 3. </dd>
-</dl>
-<h3>Compliance options</h3>
-<p> &nbsp; </p>
-<p> These options control what GnuPG is compliant to. Only one of these options may be active at a time. Note that the default setting of this is nearly always the correct one. See the INTEROPERABILITY WITH OTHER OPENPGP PROGRAMS section below before using one of these options. </p>
-<dl>
-<dt><code>--gnupg</code></dt>
-<dd> Use standard GnuPG behavior. This is essentially OpenPGP behavior (see <code>--openpgp</code>), but with some additional workarounds for common compatibility problems in different versions of PGP. This is the default option, so it is not generally needed, but it may be useful to override a different compliance option in the gpg.conf file. </dd>
-<dt><code>--openpgp</code></dt>
-<dd> Reset all packet, cipher and digest options to strict OpenPGP behavior. Use this option to reset all previous options like <code>--s2k-*</code>, <code>--cipher-algo</code>, <code>--digest-algo</code> and <code>--compress-algo</code> to OpenPGP compliant values. All PGP workarounds are disabled. </dd>
-<dt><code>--rfc4880</code></dt>
-<dd> Reset all packet, cipher and digest options to strict RFC-4880 behavior. Note that this is currently the same thing as <code>--openpgp</code>. </dd>
-<dt><code>--rfc2440</code></dt>
-<dd> Reset all packet, cipher and digest options to strict RFC-2440 behavior. </dd>
-<dt><code>--rfc1991</code></dt>
-<dd> Try to be more RFC-1991 (PGP 2.x) compliant. </dd>
-<dt><code>--pgp2</code></dt>
-<dd> Set up all options to be as PGP 2.x compliant as possible, and warn if an action is taken (e.g. encrypting to a non-RSA key) that will create a message that PGP 2.x will not be able to handle. Note that `PGP 2.x&#8217; here means `MIT PGP 2.6.2&#8242;. There are other versions of PGP 2.x available, but the MIT release is a good common baseline. </dd>
-<p> This option implies <code>--rfc1991 --disable-mdc --no-force-v4-certs --escape-from-lines --force-v3-sigs --cipher-algo IDEA --digest-algo MD5 --compress-algo ZIP</code>. It also disables <code>--textmode</code> when encrypting. </p>
-<dt><code>--pgp6</code></dt>
-<dd> Set up all options to be as PGP 6 compliant as possible. This restricts you to the ciphers IDEA (if the IDEA plugin is installed), 3DES, and CAST5, the hashes MD5, SHA1 and RIPEMD160, and the compression algorithms none and ZIP. This also disables --throw-keyids, and making signatures with signing subkeys as PGP 6 does not understand signatures made by signing subkeys. </dd>
-<p> This option implies <code>--disable-mdc --escape-from-lines --force-v3-sigs</code>. </p>
-<dt><code>--pgp7</code></dt>
-<dd> Set up all options to be as PGP 7 compliant as possible. This is identical to <code>--pgp6</code> except that MDCs are not disabled, and the list of allowable ciphers is expanded to add AES128, AES192, AES256, and TWOFISH. </dd>
-<dt><code>--pgp8</code></dt>
-<dd> Set up all options to be as PGP 8 compliant as possible. PGP 8 is a lot closer to the OpenPGP standard than previous versions of PGP, so all this does is disable <code>--throw-keyids</code> and set <code>--escape-from-lines</code>. All algorithms are allowed except for the SHA224, SHA384, and SHA512 digests. </dd>
-</dl>
-<h3>Doing things one usually doesn&#8217;t want to do.</h3>
-<p> &nbsp; </p>
-<dl>
-<dt><code>-n</code></dt>
-<dt><code>--dry-run</code></dt>
-<dd> Don&#8217;t make any changes (this is not completely implemented). </dd>
-<dt><code>--list-only</code></dt>
-<dd> Changes the behaviour of some commands. This is like <code>--dry-run</code> but different in some cases. The semantic of this command may be extended in the future. Currently it only skips the actual decryption pass and therefore enables a fast listing of the encryption keys. </dd>
-<dt><code>-i</code></dt>
-<dt><code>--interactive</code></dt>
-<dd> Prompt before overwriting any files. </dd>
-<dt><code>--debug-level </code><i>level</i></dt>
-<dd> Select the debug level for investigating problems. <i>level</i> may be a numeric value or by a keyword: </dd>
-<dl>
-<dl>
-<dt><code>none</code></dt>
-<dd> No debugging at all. A value of less than 1 may be used instead of the keyword.</dd>
-<dt><code>basic</code></dt>
-<dd> Some basic debug messages. A value between 1 and 2 may be used instead of the keyword.</dd>
-<dt><code>advanced</code></dt>
-<dd> More verbose debug messages. A value between 3 and 5 may be used instead of the keyword.</dd>
-<dt><code>expert</code></dt>
-<dd> Even more detailed messages. A value between 6 and 8 may be used instead of the keyword.</dd>
-<dt><code>guru</code></dt>
-<dd> All of the debug messages you can get. A value greater than 8 may be used instead of the keyword. The creation of hash tracing files is only enabled if the keyword is used.</dd></dl>
-</dl>
-<p> How these messages are mapped to the actual debugging flags is not specified and may change with newer releases of this program. They are however carefully selected to best aid in debugging. </p>
-<dt><code>--debug </code><i>flags</i></dt>
-<dd> Set debugging flags. All flags are or-ed and <i>flags</i> may be given in C syntax (e.g. 0x0042). </dd>
-<dt><code>--debug-all</code></dt>
-<dd> Set all useful debugging flags. </dd>
-<dt><code>--faked-system-time </code><i>epoch</i></dt>
-<dd> This option is only useful for testing; it sets the system time back or forth to <i>epoch</i> which is the number of seconds elapsed since the year 1970. Alternatively <i>epoch</i> may be given as a full ISO time string (e.g. &quot;20070924T154812&quot;). </dd>
-<dt><code>--enable-progress-filter</code></dt>
-<dd> Enable certain PROGRESS status outputs. This option allows frontends to display a progress indicator while gpg is processing larger files. There is a slight performance overhead using it. </dd>
-<dt><code>--status-fd n</code></dt>
-<dd> Write special status strings to the file descriptor <code>n</code>. See the file DETAILS in the documentation for a listing of them. </dd>
-<dt><code>--status-file file</code></dt>
-<dd> Same as <code>--status-fd</code>, except the status data is written to file <code>file</code>. </dd>
-<dt><code>--logger-fd n</code></dt>
-<dd> Write log output to file descriptor <code>n</code> and not to STDERR. </dd>
-<dt><code>--log-file file</code></dt>
-<dt><code>--logger-file file</code></dt>
-<dd> Same as <code>--logger-fd</code>, except the logger data is written to file <code>file</code>. Note that <code>--log-file</code> is only implemented for GnuPG-2. </dd>
-<dt><code>--attribute-fd n</code></dt>
-<dd> Write attribute subpackets to the file descriptor <code>n</code>. This is most useful for use with <code>--status-fd</code>, since the status messages are needed to separate out the various subpackets from the stream delivered to the file descriptor. </dd>
-<dt><code>--attribute-file file</code></dt>
-<dd> Same as <code>--attribute-fd</code>, except the attribute data is written to file <code>file</code>. </dd>
-<dt><code>--comment string</code></dt>
-<dt><code>--no-comments</code></dt>
-<dd> Use <code>string</code> as a comment string in clear text signatures and ASCII armored messages or keys (see <code>--armor</code>). The default behavior is not to use a comment string. <code>--comment</code> may be repeated multiple times to get multiple comment strings. <code>--no-comments</code> removes all comments. It is a good idea to keep the length of a single comment below 60 characters to avoid problems with mail programs wrapping such lines. Note that comment lines, like all other header lines, are not protected by the signature. </dd>
-<dt><code>--emit-version</code></dt>
-<dt><code>--no-emit-version</code></dt>
-<dd> Force inclusion of the version string in ASCII armored output. <code>--no-emit-version</code> disables this option. </dd>
-<dt><code>--sig-notation name=value</code></dt>
-<dt><code>--cert-notation name=value</code></dt>
-<dt><code>-N, --set-notation name=value</code></dt>
-<dd> Put the name value pair into the signature as notation data. <code>name</code> must consist only of printable characters or spaces, and must contain a &#8216;@&#8217; character in the form keyname [at] domain.example.com (substituting the appropriate keyname and domain name, of course). This is to help prevent pollution of the IETF reserved notation namespace. The <code>--expert</code> flag overrides the &#8216;@&#8217; check. <code>value</code> may be any printable string; it will be encoded in UTF8, so you should check that your <code>--display-charset</code> is set correctly. If you prefix <code>name</code> with an exclamation mark (!), the notation data will be flagged as critical (rfc4880:5.2.3.16). <code>--sig-notation</code> sets a notation for data signatures. <code>--cert-notation</code> sets a notation for key signatures (certifications). <code>--set-notation</code> sets both. </dd>
-<p> There are special codes that may be used in notation names. &quot;%k&quot; will be expanded into the key ID of the key being signed, &quot;%K&quot; into the long key ID of the key being signed, &quot;%f&quot; into the fingerprint of the key being signed, &quot;%s&quot; into the key ID of the key making the signature, &quot;%S&quot; into the long key ID of the key making the signature, &quot;%g&quot; into the fingerprint of the key making the signature (which might be a subkey), &quot;%p&quot; into the fingerprint of the primary key of the key making the signature, &quot;%c&quot; into the signature count from the OpenPGP smartcard, and &quot;%%&quot; results in a single &quot;%&quot;. %k, %K, and %f are only meaningful when making a key signature (certification), and %c is only meaningful when using the OpenPGP smartcard. </p>
-<dt><code>--sig-policy-url string</code></dt>
-<dt><code>--cert-policy-url string</code></dt>
-<dt><code>--set-policy-url string</code></dt>
-<dd> Use <code>string</code> as a Policy URL for signatures (rfc4880:5.2.3.20). If you prefix it with an exclamation mark (!), the policy URL packet will be flagged as critical. <code>--sig-policy-url</code> sets a policy url for data signatures. <code>--cert-policy-url</code> sets a policy url for key signatures (certifications). <code>--set-policy-url</code> sets both. </dd>
-<p> The same %-expandos used for notation data are available here as well. </p>
-<dt><code>--sig-keyserver-url string</code></dt>
-<dd> Use <code>string</code> as a preferred keyserver URL for data signatures. If you prefix it with an exclamation mark (!), the keyserver URL packet will be flagged as critical. </dd>
-<p> The same %-expandos used for notation data are available here as well. </p>
-<dt><code>--set-filename string</code></dt>
-<dd> Use <code>string</code> as the filename which is stored inside messages. This overrides the default, which is to use the actual filename of the file being encrypted. </dd>
-<dt><code>--for-your-eyes-only</code></dt>
-<dt><code>--no-for-your-eyes-only</code></dt>
-<dd> Set the `for your eyes only&#8217; flag in the message. This causes GnuPG to refuse to save the file unless the <code>--output</code> option is given, and PGP to use a &quot;secure viewer&quot; with a claimed Tempest-resistant font to display the message. This option overrides <code>--set-filename</code>. <code>--no-for-your-eyes-only</code> disables this option. </dd>
-<dt><code>--use-embedded-filename</code></dt>
-<dt><code>--no-use-embedded-filename</code></dt>
-<dd> Try to create a file with a name as embedded in the data. This can be a dangerous option as it allows to overwrite files. Defaults to no. </dd>
-<dt><code>--cipher-algo name</code></dt>
-<dd> Use <code>name</code> as cipher algorithm. Running the program with the command <code>--version</code> yields a list of supported algorithms. If this is not used the cipher algorithm is selected from the preferences stored with the key. In general, you do not want to use this option as it allows you to violate the OpenPGP standard. <code>--personal-cipher-preferences</code> is the safe way to accomplish the same thing. </dd>
-<dt><code>--digest-algo name</code></dt>
-<dd> Use <code>name</code> as the message digest algorithm. Running the program with the command <code>--version</code> yields a list of supported algorithms. In general, you do not want to use this option as it allows you to violate the OpenPGP standard. <code>--personal-digest-preferences</code> is the safe way to accomplish the same thing. </dd>
-<dt><code>--compress-algo name</code></dt>
-<dd> Use compression algorithm <code>name</code>. &quot;zlib&quot; is RFC-1950 ZLIB compression. &quot;zip&quot; is RFC-1951 ZIP compression which is used by PGP. &quot;bzip2&quot; is a more modern compression scheme that can compress some things better than zip or zlib, but at the cost of more memory used during compression and decompression. &quot;uncompressed&quot; or &quot;none&quot; disables compression. If this option is not used, the default behavior is to examine the recipient key preferences to see which algorithms the recipient supports. If all else fails, ZIP is used for maximum compatibility. </dd>
-<p> ZLIB may give better compression results than ZIP, as the compression window size is not limited to 8k. BZIP2 may give even better compression results than that, but will use a significantly larger amount of memory while compressing and decompressing. This may be significant in low memory situations. Note, however, that PGP (all versions) only supports ZIP compression. Using any algorithm other than ZIP or &quot;none&quot; will make the message unreadable with PGP. In general, you do not want to use this option as it allows you to violate the OpenPGP standard. <code>--personal-compress-preferences</code> is the safe way to accomplish the same thing. </p>
-<dt><code>--cert-digest-algo name</code></dt>
-<dd> Use <code>name</code> as the message digest algorithm used when signing a key. Running the program with the command <code>--version</code> yields a list of supported algorithms. Be aware that if you choose an algorithm that GnuPG supports but other OpenPGP implementations do not, then some users will not be able to use the key signatures you make, or quite possibly your entire key. </dd>
-<dt><code>--disable-cipher-algo name</code></dt>
-<dd> Never allow the use of <code>name</code> as cipher algorithm. The given name will not be checked so that a later loaded algorithm will still get disabled. </dd>
-<dt><code>--disable-pubkey-algo name</code></dt>
-<dd> Never allow the use of <code>name</code> as public key algorithm. The given name will not be checked so that a later loaded algorithm will still get disabled. </dd>
-<dt><code>--throw-keyids</code></dt>
-<dt><code>--no-throw-keyids</code></dt>
-<dd> Do not put the recipient key IDs into encrypted messages. This helps to hide the receivers of the message and is a limited countermeasure against traffic analysis. ([Using a little social engineering anyone who is able to decrypt the message can check whether one of the other recipients is the one he suspects.]) On the receiving side, it may slow down the decryption process because all available secret keys must be tried. <code>--no-throw-keyids</code> disables this option. This option is essentially the same as using <code>--hidden-recipient</code> for all recipients. </dd>
-<dt><code>--not-dash-escaped</code></dt>
-<dd> This option changes the behavior of cleartext signatures so that they can be used for patch files. You should not send such an armored file via email because all spaces and line endings are hashed too. You can not use this option for data which has 5 dashes at the beginning of a line, patch files don&#8217;t have this. A special armor header line tells GnuPG about this cleartext signature option. </dd>
-<dt><code>--escape-from-lines</code></dt>
-<dt><code>--no-escape-from-lines</code></dt>
-<dd> Because some mailers change lines starting with &quot;From &quot; to &quot;&gt;From &quot; it is good to handle such lines in a special way when creating cleartext signatures to prevent the mail system from breaking the signature. Note that all other PGP versions do it this way too. Enabled by default. <code>--no-escape-from-lines</code> disables this option. </dd>
-<dt><code>--passphrase-repeat n</code></dt>
-<dd> Specify how many times <code>gpg2</code> will request a new passphrase be repeated. This is useful for helping memorize a passphrase. Defaults to 1 repetition. </dd>
-<dt><code>--passphrase-fd n</code></dt>
-<dd> Read the passphrase from file descriptor <code>n</code>. Only the first line will be read from file descriptor <code>n</code>. If you use 0 for <code>n</code>, the passphrase will be read from STDIN. This can only be used if only one passphrase is supplied. Note that this passphrase is only used if the option <code>--batch</code> has also been given. This is different from <code>gpg</code>. </dd>
-<dt><code>--passphrase-file file</code></dt>
-<dd> Read the passphrase from file <code>file</code>. Only the first line will be read from file <code>file</code>. This can only be used if only one passphrase is supplied. Obviously, a passphrase stored in a file is of questionable security if other users can read this file. Don&#8217;t use this option if you can avoid it. Note that this passphrase is only used if the option <code>--batch</code> has also been given. This is different from <code>gpg</code>. </dd>
-<dt><code>--passphrase string</code></dt>
-<dd> Use <code>string</code> as the passphrase. This can only be used if only one passphrase is supplied. Obviously, this is of very questionable security on a multi-user system. Don&#8217;t use this option if you can avoid it. Note that this passphrase is only used if the option <code>--batch</code> has also been given. This is different from <code>gpg</code>. </dd>
-<dt><code>--pinentry-mode mode</code></dt>
-<dd> Set the pinentry mode to <code>mode</code>. Allowed values for <code>mode</code> are:</dd>
-<dl>
-<dl>
-<dt><code>default</code></dt>
-<dd> Use the default of the agent, which is <code>ask</code>.</dd>
-<dt><code>ask</code></dt>
-<dd> Force the use of the Pinentry.</dd>
-<dt><code>cancel</code></dt>
-<dd> Emulate use of Pinentry&#8217;s cancel button.</dd>
-<dt><code>error</code></dt>
-<dd> Return a Pinentry error (&#8220;No Pinentry&#8221;).</dd>
-<dt><code>loopback</code></dt>
-<dd> Redirect Pinentry queries to the caller. Note that in contrast to Pinentry the user is not prompted again if he enters a bad password.</dd></dl>
-</dl>
-<dt><code>--command-fd n</code></dt>
-<dd> This is a replacement for the deprecated shared-memory IPC mode. If this option is enabled, user input on questions is not expected from the TTY but from the given file descriptor. It should be used together with <code>--status-fd</code>. See the file doc/DETAILS in the source distribution for details on how to use it. </dd>
-<dt><code>--command-file file</code></dt>
-<dd> Same as <code>--command-fd</code>, except the commands are read out of file <code>file</code> </dd>
-<dt><code>--allow-non-selfsigned-uid</code></dt>
-<dt><code>--no-allow-non-selfsigned-uid</code></dt>
-<dd> Allow the import and use of keys with user IDs which are not self-signed. This is not recommended, as a non self-signed user ID is trivial to forge. <code>--no-allow-non-selfsigned-uid</code> disables. </dd>
-<dt><code>--allow-freeform-uid</code></dt>
-<dd> Disable all checks on the form of the user ID while generating a new one. This option should only be used in very special environments as it does not ensure the de-facto standard format of user IDs. </dd>
-<dt><code>--ignore-time-conflict</code></dt>
-<dd> GnuPG normally checks that the timestamps associated with keys and signatures have plausible values. However, sometimes a signature seems to be older than the key due to clock problems. This option makes these checks just a warning. See also <code>--ignore-valid-from</code> for timestamp issues on subkeys. </dd>
-<dt><code>--ignore-valid-from</code></dt>
-<dd> GnuPG normally does not select and use subkeys created in the future. This option allows the use of such keys and thus exhibits the pre-1.0.7 behaviour. You should not use this option unless there is some clock problem. See also <code>--ignore-time-conflict</code> for timestamp issues with signatures. </dd>
-<dt><code>--ignore-crc-error</code></dt>
-<dd> The ASCII armor used by OpenPGP is protected by a CRC checksum against transmission errors. Occasionally the CRC gets mangled somewhere on the transmission channel but the actual content (which is protected by the OpenPGP protocol anyway) is still okay. This option allows GnuPG to ignore CRC errors. </dd>
-<dt><code>--ignore-mdc-error</code></dt>
-<dd> This option changes a MDC integrity protection failure into a warning. This can be useful if a message is partially corrupt, but it is necessary to get as much data as possible out of the corrupt message. However, be aware that a MDC protection failure may also mean that the message was tampered with intentionally by an attacker. </dd>
-<dt><code>--no-default-keyring</code></dt>
-<dd> Do not add the default keyrings to the list of keyrings. Note that GnuPG will not operate without any keyrings, so if you use this option and do not provide alternate keyrings via <code>--keyring</code> or <code>--secret-keyring</code>, then GnuPG will still use the default public or secret keyrings. </dd>
-<dt><code>--skip-verify</code></dt>
-<dd> Skip the signature verification step. This may be used to make the decryption faster if the signature verification is not needed. </dd>
-<dt><code>--with-key-data</code></dt>
-<dd> Print key listings delimited by colons (like <code>--with-colons</code>) and print the public key data. </dd>
-<dt><code>--fast-list-mode</code></dt>
-<dd> Changes the output of the list commands to work faster; this is achieved by leaving some parts empty. Some applications don&#8217;t need the user ID and the trust information given in the listings. By using this options they can get a faster listing. The exact behaviour of this option may change in future versions. If you are missing some information, don&#8217;t use this option. </dd>
-<dt><code>--no-literal</code></dt>
-<dd> This is not for normal use. Use the source to see for what it might be useful. </dd>
-<dt><code>--set-filesize</code></dt>
-<dd> This is not for normal use. Use the source to see for what it might be useful. </dd>
-<dt><code>--show-session-key</code></dt>
-<dd> Display the session key used for one message. See <code>--override-session-key</code> for the counterpart of this option. </dd>
-<p> We think that Key Escrow is a Bad Thing; however the user should have the freedom to decide whether to go to prison or to reveal the content of one specific message without compromising all messages ever encrypted for one secret key. DON&#8217;T USE IT UNLESS YOU ARE REALLY FORCED TO DO SO. </p>
-<dt><code>--override-session-key string</code></dt>
-<dd> Don&#8217;t use the public key but the session key <code>string</code>. The format of this string is the same as the one printed by <code>--show-session-key</code>. This option is normally not used but comes handy in case someone forces you to reveal the content of an encrypted message; using this option you can do this without handing out the secret key. </dd>
-<dt><code>--ask-sig-expire</code></dt>
-<dt><code>--no-ask-sig-expire</code></dt>
-<dd> When making a data signature, prompt for an expiration time. If this option is not specified, the expiration time set via <code>--default-sig-expire</code> is used. <code>--no-ask-sig-expire</code> disables this option. </dd>
-<dt><code>--default-sig-expire</code></dt>
-<dd> The default expiration time to use for signature expiration. Valid values are &quot;0&quot; for no expiration, a number followed by the letter d (for days), w (for weeks), m (for months), or y (for years) (for example &quot;2m&quot; for two months, or &quot;5y&quot; for five years), or an absolute date in the form YYYY-MM-DD. Defaults to &quot;0&quot;. </dd>
-<dt><code>--ask-cert-expire</code></dt>
-<dt><code>--no-ask-cert-expire</code></dt>
-<dd> When making a key signature, prompt for an expiration time. If this option is not specified, the expiration time set via <code>--default-cert-expire</code> is used. <code>--no-ask-cert-expire</code> disables this option. </dd>
-<dt><code>--default-cert-expire</code></dt>
-<dd> The default expiration time to use for key signature expiration. Valid values are &quot;0&quot; for no expiration, a number followed by the letter d (for days), w (for weeks), m (for months), or y (for years) (for example &quot;2m&quot; for two months, or &quot;5y&quot; for five years), or an absolute date in the form YYYY-MM-DD. Defaults to &quot;0&quot;. </dd>
-<dt><code>--allow-secret-key-import</code></dt>
-<dd> This is an obsolete option and is not used anywhere. </dd>
-<dt><code>--allow-multiple-messages</code></dt>
-<dt><code>--no-allow-multiple-messages</code></dt>
-<dd> Allow processing of multiple OpenPGP messages contained in a single file or stream. Some programs that call GPG are not prepared to deal with multiple messages being processed together, so this option defaults to no. Note that versions of GPG prior to 1.4.7 always allowed multiple messages. </dd>
-<p> Warning: Do not use this option unless you need it as a temporary workaround! </p>
-<dt><code>--enable-special-filenames</code></dt>
-<dd> This options enables a mode in which filenames of the form &#8216;<i>-&amp;n</i>&#8216;, where n is a non-negative decimal number, refer to the file descriptor n and not to a file with that name. </dd>
-<dt><code>--no-expensive-trust-checks</code></dt>
-<dd> Experimental use only. </dd>
-<dt><code>--preserve-permissions</code></dt>
-<dd> Don&#8217;t change the permissions of a secret keyring back to user read/write only. Use this option only if you really know what you are doing. </dd>
-<dt><code>--default-preference-list string</code></dt>
-<dd> Set the list of default preferences to <code>string</code>. This preference list is used for new keys and becomes the default for &quot;setpref&quot; in the edit menu. </dd>
-<dt><code>--default-keyserver-url name</code></dt>
-<dd> Set the default keyserver URL to <code>name</code>. This keyserver will be used as the keyserver URL when writing a new self-signature on a key, which includes key generation and changing preferences. </dd>
-<dt><code>--list-config</code></dt>
-<dd> Display various internal configuration parameters of GnuPG. This option is intended for external programs that call GnuPG to perform tasks, and is thus not generally useful. See the file &#8216;<i>doc/DETAILS</i>&#8216; in the source distribution for the details of which configuration items may be listed. <code>--list-config</code> is only usable with <code>--with-colons</code> set. </dd>
-<dt><code>--gpgconf-list</code></dt>
-<dd> This command is similar to <code>--list-config</code> but in general only internally used by the <code>gpgconf</code> tool. </dd>
-<dt><code>--gpgconf-test</code></dt>
-<dd> This is more or less dummy action. However it parses the configuration file and returns with failure if the configuration file would prevent <code>gpg</code> from startup. Thus it may be used to run a syntax check on the configuration file. </dd>
-</dl>
-<h3>Deprecated options</h3>
-<p> &nbsp; </p>
-<dl>
-<dt><code>--show-photos</code></dt>
-<dt><code>--no-show-photos</code></dt>
-<dd> Causes <code>--list-keys</code>, <code>--list-sigs</code>, <code>--list-public-keys</code>, <code>--list-secret-keys</code>, and verifying a signature to also display the photo ID attached to the key, if any. See also <code>--photo-viewer</code>. These options are deprecated. Use <code>--list-options [no-]show-photos</code> and/or <code>--verify-options [no-]show-photos</code> instead. </dd>
-<dt><code>--show-keyring</code></dt>
-<dd> Display the keyring name at the head of key listings to show which keyring a given key resides on. This option is deprecated: use <code>--list-options [no-]show-keyring</code> instead. </dd>
-<dt><code>--always-trust</code></dt>
-<dd> Identical to <code>--trust-model always</code>. This option is deprecated. </dd>
-<dt><code>--show-notation</code></dt>
-<dt><code>--no-show-notation</code></dt>
-<dd> Show signature notations in the <code>--list-sigs</code> or <code>--check-sigs</code> listings as well as when verifying a signature with a notation in it. These options are deprecated. Use <code>--list-options [no-]show-notation</code> and/or <code>--verify-options [no-]show-notation</code> instead. </dd>
-<dt><code>--show-policy-url</code></dt>
-<dt><code>--no-show-policy-url</code></dt>
-<dd> Show policy URLs in the <code>--list-sigs</code> or <code>--check-sigs</code> listings as well as when verifying a signature with a policy URL in it. These options are deprecated. Use <code>--list-options [no-]show-policy-url</code> and/or <code>--verify-options [no-]show-policy-url</code> instead. </dd>
-</dl>
-<h2>EXAMPLES</h2>
-<dl>
-<dt><code>gpg -se -r Bob</code> <code>file</code></dt>
-<dd> sign and encrypt for user Bob </dd>
-<dt><code>gpg --clearsign file</code></dt>
-<dd> make a clear text signature </dd>
-<dt><code>gpg -sb file</code></dt>
-<dd> make a detached signature </dd>
-<dt><code>gpg -u 0x12345678 -sb file</code></dt>
-<dd> make a detached signature with the key 0x12345678 </dd>
-<dt><code>gpg --list-keys user_ID</code></dt>
-<dd> show keys </dd>
-<dt><code>gpg --fingerprint user_ID</code></dt>
-<dd> show fingerprint </dd>
-<dt><code>gpg --verify pgpfile</code></dt>
-<dt><code>gpg --verify sigfile</code></dt>
-<dd> Verify the signature of the file but do not output the data. The second form is used for detached signatures, where <code>sigfile</code> is the detached signature (either ASCII armored or binary) and are the signed data; if this is not given, the name of the file holding the signed data is constructed by cutting off the extension (&quot;.asc&quot; or &quot;.sig&quot;) of <code>sigfile</code> or by asking the user for the filename. </dd>
-</dl>
-<h2>HOW TO SPECIFY A USER ID</h2>
-<p> There are different ways to specify a user ID to GnuPG. Some of them are only valid for <code>gpg</code> others are only good for <code>gpgsm</code>. Here is the entire list of ways to specify a key: </p>
-<dl>
-<dt><code>By key Id. </code></dt>
-<dd> This format is deduced from the length of the string and its content or <code>0x</code> prefix. The key Id of an X.509 certificate are the low 64 bits of its SHA-1 fingerprint. The use of key Ids is just a shortcut, for all automated processing the fingerprint should be used. </dd>
-<p> When using <code>gpg</code> an exclamation mark (!) may be appended to force using the specified primary or secondary key and not to try and calculate which primary or secondary key to use. </p>
-<p> The last four lines of the example give the key ID in their long form as internally used by the OpenPGP protocol. You can see the long key ID using the option <code>--with-colons</code>. </p>
-<dl>
-<dd>
-<pre>
-234567C4
+
+ <h2>HOW TO SPECIFY A USER ID</h2>
+<p>There are different ways to specify a user ID to GnuPG. Some of them are only valid for <b>gpg</b> others are only good for <b>gpgsm</b>. Here is the entire list of ways to specify a key:</p>
+
+<dl> 
+<dt><b>By key Id.</b></dt> 
+<dd>This format is deduced from the length of the string and its content or <b>0x</b> prefix. The key Id of an X.509 certificate are the low 64 bits of its SHA-1 fingerprint. The use of key Ids is just a shortcut, for all automated processing the fingerprint should be used. <p>When using <b>gpg</b> an exclamation mark (!) may be appended to force using the specified primary or secondary key and not to try and calculate which primary or secondary key to use.</p> <p>The last four lines of the example give the key ID in their long form as internally used by the OpenPGP protocol. You can see the long key ID using the option <b>--with-colons</b>.</p>  </dd>
+</dl> <pre>234567C4
 0F34E556E
 01347A56A
 0xAB123456
 234AABBCC34567C4
 0F323456784E56EAB
 01AB3FED1347A5612
-0x234AABBCC34567C4
-</pre>
-</dd></dl>
-<dt><code>By fingerprint.</code></dt>
-<dd> This format is deduced from the length of the string and its content or the <code>0x</code> prefix. Note, that only the 20 byte version fingerprint is available with <code>gpgsm</code> (i.e. the SHA-1 hash of the certificate). </dd>
-<p> When using <code>gpg</code> an exclamation mark (!) may be appended to force using the specified primary or secondary key and not to try and calculate which primary or secondary key to use. </p>
-<p> The best way to specify a key Id is by using the fingerprint. This avoids any ambiguities in case that there are duplicated key IDs. </p>
-<dl>
-<dd>
-<pre>
-1234343434343434C434343434343434
+0x234AABBCC34567C4</pre> 
+
+<dl> 
+<dt><b>By fingerprint.</b></dt> 
+<dd>This format is deduced from the length of the string and its content or the <b>0x</b> prefix. Note, that only the 20 byte version fingerprint is available with <b>gpgsm</b> (i.e. the SHA-1 hash of the certificate). <p>When using <b>gpg</b> an exclamation mark (!) may be appended to force using the specified primary or secondary key and not to try and calculate which primary or secondary key to use.</p> <p>The best way to specify a key Id is by using the fingerprint. This avoids any ambiguities in case that there are duplicated key IDs.</p>  </dd>
+</dl> <pre>1234343434343434C434343434343434
 123434343434343C3434343434343734349A3434
 0E12343434343434343434EAB3484343434343434
-0xE12343434343434343434EAB3484343434343434
-</pre>
-</dd></dl>
-<p> (<code>gpgsm</code> also accepts colons between each pair of hexadecimal digits because this is the de-facto standard on how to present X.509 fingerprints.) </p>
-<dt><code>By exact match on OpenPGP user ID.</code></dt>
-<dd> This is denoted by a leading equal sign. It does not make sense for X.509 certificates. </dd>
-<dl>
-<dd>
-<pre>
-=Heinrich Heine &lt;heinrichh [at] uni-duesseldorf.de&gt;
-</pre>
-</dd></dl>
-<dt><code>By exact match on an email address.</code></dt>
-<dd> This is indicated by enclosing the email address in the usual way with left and right angles. </dd>
-<dl>
-<dd>
-<pre>
-&lt;heinrichh [at] uni-duesseldorf.de&gt;
-</pre>
-</dd></dl>
-<dt><code>By word match.</code></dt>
-<dd> All words must match exactly (not case sensitive) but can appear in any order in the user ID or a subjects name. Words are any sequences of letters, digits, the underscore and all characters with bit 7 set. </dd>
-<dl>
-<dd>
-<pre>
-+Heinrich Heine duesseldorf
-</pre>
-</dd></dl>
-<dt><code>By exact match on the subject&#8217;s DN.</code></dt>
-<dd> This is indicated by a leading slash, directly followed by the RFC-2253 encoded DN of the subject. Note that you can&#8217;t use the string printed by &quot;gpgsm --list-keys&quot; because that one as been reordered and modified for better readability; use --with-colons to print the raw (but standard escaped) RFC-2253 string </dd>
-<dl>
-<dd>
-<pre>
-/CN=Heinrich Heine,O=Poets,L=Paris,C=FR
-</pre>
-</dd></dl>
-<dt><code>By exact match on the issuer&#8217;s DN.</code></dt>
-<dd> This is indicated by a leading hash mark, directly followed by a slash and then directly followed by the rfc2253 encoded DN of the issuer. This should return the Root cert of the issuer. See note above. </dd>
-<dl>
-<dd>
-<pre>
-#/CN=Root Cert,O=Poets,L=Paris,C=FR
-</pre>
-</dd></dl>
-<dt><code>By exact match on serial number and issuer&#8217;s DN.</code></dt>
-<dd> This is indicated by a hash mark, followed by the hexadecimal representation of the serial number, then followed by a slash and the RFC-2253 encoded DN of the issuer. See note above. </dd>
-<dl>
-<dd>
-<pre>
-#4F03/CN=Root Cert,O=Poets,L=Paris,C=FR
-</pre>
-</dd></dl>
-<dt><code>By keygrip</code></dt>
-<dd> This is indicated by an ampersand followed by the 40 hex digits of a keygrip. <code>gpgsm</code> prints the keygrip when using the command <code>--dump-cert</code>. It does not yet work for OpenPGP keys. </dd>
-<dl>
-<dd>
-<pre>
-&amp;D75F22C3F86E355877348498CDC92BD21010A480
-</pre>
-</dd></dl>
-<dt><code>By substring match.</code></dt>
-<dd> This is the default mode but applications may want to explicitly indicate this by putting the asterisk in front. Match is not case sensitive. </dd>
-<dl>
-<dd>
-<pre>
-Heine
-*Heine
-</pre>
-</dd></dl>
-<p> Please note that we have reused the hash mark identifier which was used in old GnuPG versions to indicate the so called local-id. It is not anymore used and there should be no conflict when used with X.509 stuff. </p>
-<p> Using the RFC-2253 format of DNs has the drawback that it is not possible to map them back to the original encoding, however we don&#8217;t have to do this because our key database stores this encoding as meta data. </p>
+0xE12343434343434343434EAB3484343434343434</pre> 
+<p><b>gpgsm</b> also accepts colons between each pair of hexadecimal digits because this is the de-facto standard on how to present X.509 fingerprints. <b>gpg</b> also allows the use of the space separated SHA-1 fingerprint as printed by the key listing commands.</p>
+
+<dl> 
+<dt><b>By exact match on OpenPGP user ID.</b></dt> 
+<dd>This is denoted by a leading equal sign. It does not make sense for X.509 certificates.  </dd>
+</dl> <pre>=Heinrich Heine &lt;heinrichh@uni-duesseldorf.de&gt;</pre> 
+<dl> 
+<dt><b>By exact match on an email address.</b></dt> 
+<dd>This is indicated by enclosing the email address in the usual way with left and right angles.  </dd>
+</dl> <pre>&lt;heinrichh@uni-duesseldorf.de&gt;</pre> 
+
+<dl> 
+<dt><b>By partial match on an email address.</b></dt> 
+<dd>This is indicated by prefixing the search string with an <b>@</b>. This uses a substring search but considers only the mail address (i.e. inside the angle brackets).  </dd>
+</dl> <pre>@heinrichh</pre> 
+<dl> 
+<dt><b>By exact match on the subject's DN.</b></dt> 
+<dd>This is indicated by a leading slash, directly followed by the RFC-2253 encoded DN of the subject. Note that you can't use the string printed by <b>gpgsm --list-keys</b> because that one has been reordered and modified for better readability; use <b>--with-colons</b> to print the raw (but standard escaped) RFC-2253 string.  </dd>
+</dl> <pre>/CN=Heinrich Heine,O=Poets,L=Paris,C=FR</pre> 
+<dl> 
+<dt><b>By exact match on the issuer's DN.</b></dt> 
+<dd>This is indicated by a leading hash mark, directly followed by a slash and then directly followed by the RFC-2253 encoded DN of the issuer. This should return the Root cert of the issuer. See note above.  </dd>
+</dl> <pre>#/CN=Root Cert,O=Poets,L=Paris,C=FR</pre> 
+
+<dl> 
+<dt><b>By exact match on serial number and issuer's DN.</b></dt> 
+<dd>This is indicated by a hash mark, followed by the hexadecimal representation of the serial number, then followed by a slash and the RFC-2253 encoded DN of the issuer. See note above.  </dd>
+</dl> <pre>#4F03/CN=Root Cert,O=Poets,L=Paris,C=FR</pre> 
+<dl> 
+<dt><b>By keygrip.</b></dt> 
+<dd>This is indicated by an ampersand followed by the 40 hex digits of a keygrip. <b>gpgsm</b> prints the keygrip when using the command <b>--dump-cert</b>.  </dd>
+</dl> <pre>&amp;D75F22C3F86E355877348498CDC92BD21010A480</pre> 
+
+<dl> 
+<dt><b>By substring match.</b></dt> 
+<dd>This is the default mode but applications may want to explicitly indicate this by putting the asterisk in front. Match is not case sensitive.  </dd>
+</dl> <pre>Heine
+*Heine</pre> 
+<dl> 
+<dt><b>. and + prefixes</b></dt> 
+<dd>These prefixes are reserved for looking up mails anchored at the end and for a word search mode. They are not yet implemented and using them is undefined.  <p>Please note that we have reused the hash mark identifier which was used in old GnuPG versions to indicate the so called local-id. It is not anymore used and there should be no conflict when used with X.509 stuff.</p> <p>Using the RFC-2253 format of DNs has the drawback that it is not possible to map them back to the original encoding, however we don't have to do this because our key database stores this encoding as meta data.</p>  </dd>
+</dl> <h2>FILTER EXPRESSIONS</h2>
+<p>The options <b>--import-filter</b> and <b>--export-filter</b> use expressions with this syntax (square brackets indicate an optional part and curly braces a repetition, white space between the elements are allowed):</p>
+ <pre>  [lc] {[{flag}] PROPNAME op VALUE [lc]}</pre> <p>The name of a property (<i>PROPNAME</i>) may only consist of letters, digits and underscores. The description for the filter type describes which properties are defined. If an undefined property is used it evaluates to the empty string. Unless otherwise noted, the <i>VALUE</i> must always be given and may not be the empty string. No quoting is defined for the value, thus the value may not contain the strings <b>&amp;&amp;</b> or <b>||</b>, which are used as logical connection operators. The flag <b>--</b> can be used to remove this restriction.</p>
+<p>Numerical values are computed as long int; standard C notation applies. <i>lc</i> is the logical connection operator; either <b>&amp;&amp;</b> for a conjunction or <b>||</b> for a disjunction. A conjunction is assumed at the begin of an expression. Conjunctions have higher precedence than disjunctions. If <i>VALUE</i> starts with one of the characters used in any <i>op</i> a space after the <i>op</i> is required.</p>
+
+<p>The supported operators (<i>op</i>) are:</p>
+
+<dl> 
+<dt><b>=~</b></dt> 
+<dd>Substring must match.  </dd> 
+<dt><b>!~</b></dt> 
+<dd>Substring must not match.  </dd> 
+<dt><b>=</b></dt> 
+<dd>The full string must match.  </dd> 
+<dt><b>&lt;&gt;</b></dt> 
+<dd>The full string must not match.  </dd> 
+<dt><b>==</b></dt> 
+<dd>The numerical value must match.  </dd> 
+<dt><b>!=</b></dt> 
+<dd>The numerical value must not match.  </dd> 
+<dt><b>&lt;=</b></dt> 
+<dd>The numerical value of the field must be LE than the value.  </dd> 
+<dt><b>&lt;</b></dt> 
+<dd>The numerical value of the field must be LT than the value.  </dd> 
+<dt><b>&gt;</b></dt> 
+<dd>The numerical value of the field must be GT than the value.  </dd> 
+<dt><b>&gt;=</b></dt> 
+<dd>The numerical value of the field must be GE than the value.  </dd> 
+<dt><b>-le</b></dt> 
+<dd>The string value of the field must be less or equal than the value.  </dd> 
+<dt><b>-lt</b></dt> 
+<dd>The string value of the field must be less than the value.  </dd> 
+<dt><b>-gt</b></dt> 
+<dd>The string value of the field must be greater than the value.  </dd> 
+<dt><b>-ge</b></dt> 
+<dd>The string value of the field must be greater or equal than the value.  </dd> 
+<dt><b>-n</b></dt> 
+<dd>True if value is not empty (no value allowed).  </dd> 
+<dt><b>-z</b></dt> 
+<dd>True if value is empty (no value allowed).  </dd> 
+<dt><b>-t</b></dt> 
+<dd>Alias for &quot;PROPNAME != 0&quot; (no value allowed).  </dd> 
+<dt><b>-f</b></dt> 
+<dd>Alias for &quot;PROPNAME == 0&quot; (no value allowed).  </dd>
 </dl>
-<h2>FILES</h2>
-<p> There are a few configuration files to control certain aspects of <code>gpg2</code>&#8216;s operation. Unless noted, they are expected in the current home directory (see: [option --homedir]). </p>
-<dl>
-<dt><code>gpg.conf</code></dt>
-<dd> This is the standard configuration file read by <code>gpg2</code> on startup. It may contain any valid long option; the leading two dashes may not be entered and the option may not be abbreviated. This default name may be changed on the command line (see: [gpg-option --options]). You should backup this file. </dd>
-<p> Note that on larger installations, it is useful to put predefined files into the directory &#8216;<i>/etc/skel/.gnupg/</i>&#8216; so that newly created users start up with a working configuration. For existing users the a small helper script is provided to create these files (see: [addgnupghome]). </p>
-<p> For internal purposes <code>gpg2</code> creates and maintains a few other files; They all live in in the current home directory (see: [option --homedir]). Only the <code>gpg2</code> may modify these files. </p>
-<dt><code>~/.gnupg/secring.gpg</code></dt>
-<dd> The secret keyring. You should backup this file. </dd>
-<dt><code>~/.gnupg/secring.gpg.lock</code></dt>
-<dd> The lock file for the secret keyring. </dd>
-<dt><code>~/.gnupg/pubring.gpg</code></dt>
-<dd> The public keyring. You should backup this file. </dd>
-<dt><code>~/.gnupg/pubring.gpg.lock</code></dt>
-<dd> The lock file for the public keyring. </dd>
-<dt><code>~/.gnupg/trustdb.gpg</code></dt>
-<dd> The trust database. There is no need to backup this file; it is better to backup the ownertrust values (see: [option --export-ownertrust]). </dd>
-<dt><code>~/.gnupg/trustdb.gpg.lock</code></dt>
-<dd> The lock file for the trust database. </dd>
-<dt><code>~/.gnupg/random_seed</code></dt>
-<dd> A file used to preserve the state of the internal random pool. </dd>
-<dt><code>/usr[/local]/share/gnupg/options.skel</code></dt>
-<dd> The skeleton options file. </dd>
-<dt><code>/usr[/local]/lib/gnupg/</code></dt>
-<dd> Default location for extensions. </dd>
-<p> Operation is further controlled by a few environment variables: </p>
-<dt><code>HOME</code></dt>
-<dd> Used to locate the default home directory. </dd>
-<dt><code>GNUPGHOME</code></dt>
-<dd> If set directory used instead of &quot;~/.gnupg&quot;. </dd>
-<dt><code>GPG_AGENT_INFO</code></dt>
-<dd> Used to locate the gpg-agent.<br/>
-&nbsp;&nbsp;The value consists of 3 colon delimited fields: The first is the path<br/>
-&nbsp;&nbsp;to the Unix Domain Socket, the second the PID of the gpg-agent and the<br/>
-&nbsp;&nbsp;protocol version which should be set to 1. When starting the gpg-agent<br/>
-&nbsp;&nbsp;as described in its documentation, this variable is set to the correct<br/>
-&nbsp;&nbsp;value. The option&nbsp;<code>--gpg-agent-info</code>&nbsp;can be used to override it. </dd>
-<dt><code>PINENTRY_USER_DATA</code></dt>
-<dd> This value is passed via gpg-agent to pinentry. It is useful to convey extra information to a custom pinentry. </dd>
-<dt><code>COLUMNS</code></dt>
-<dt><code>LINES</code></dt>
-<dd> Used to size some displays to the full size of the screen. </dd>
-<dt><code>LANGUAGE</code></dt>
-<dd> Apart from its use by GNU, it is used in the W32 version to override the language selection done through the Registry. If used and set to a valid and available language name (<i>langid</i>), the file with the translation is loaded from </dd>
-<p> <i>gpgdir</i>/gnupg.nls/<i>langid</i>.mo. Here <i>gpgdir</i> is the directory out of which the gpg binary has been loaded. If it can&#8217;t be loaded the Registry is tried and as last resort the native Windows locale system is used. </p>
+
+<p>Values for <i>flag</i> must be space separated. The supported flags are:</p>
+
+<dl> 
+<dt><b>--</b></dt> 
+<dd><i>VALUE</i> spans to the end of the expression.</dd> 
+<dt><b>-c</b></dt> 
+<dd>The string match in this part is done case-sensitive.</dd> 
+<dt><b>-t</b></dt> 
+<dd>Leading and trailing spaces are not removed from <i>VALUE</i>. The optional single space after <i>op</i> is here required.</dd>
 </dl>
-<h2>BUGS</h2>
-<p> On older systems this program should be installed as setuid(root). This is necessary to lock memory pages. Locking memory pages prevents the operating system from writing memory pages (which may contain passphrases or other sensitive material) to disk. If you get no warning message about insecure memory your operating system supports locking without being root. The program drops root privileges as soon as locked memory is allocated. </p>
-<p> Note also that some systems (especially laptops) have the ability to &#8220;suspend to disk&#8221; (also known as &#8220;safe sleep&#8221; or &#8220;hibernate&#8221;). This writes all memory to disk before going into a low power or even powered off mode. Unless measures are taken in the operating system to protect the saved memory, passphrases or other sensitive material may be recoverable from it later. </p>
-<p> Before you report a bug you should first search the mailing list archives for similar problems and second check whether such a bug has already been reported to our bug tracker at <a rel="nofollow" href="http://bugs.gnupg.org">http://bugs.gnupg.org</a> . </p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-gpgv/">gpgv</a></code>(1), <code><a href="/docs/linux/man/1-gpgsm/">gpgsm</a></code>(1), <code><a href="/docs/linux/man/1-gpg-agent/">gpg-agent</a></code>(1) </p>
-<p> The full documentation for this tool is maintained as a Texinfo manual. If GnuPG and the info program are properly installed at your site, the command </p>
-<dl>
-<dd>
-<pre>
-info gnupg
-</pre>
-</dd></dl>
-<p> should give you access to the complete manual including a menu structure and an index. </p>
+<p>The filter options concatenate several specifications for a filter of the same type. For example the four options in this example:</p>
+ <pre> --import-filter keep-uid=&quot;uid =~ Alfa&quot;
+ --import-filter keep-uid=&quot;&amp;&amp; uid !~ Test&quot;
+ --import-filter keep-uid=&quot;|| uid =~ Alpha&quot;
+ --import-filter keep-uid=&quot;uid !~ Test&quot;</pre> 
+<p>which is equivalent to</p>
+ <pre> --import-filter \
+  keep-uid=&quot;uid =~ Alfa&quot; &amp;&amp; uid !~ Test&quot; || uid =~ Alpha&quot; &amp;&amp; &quot;uid !~ Test&quot;</pre> <p>imports only the user ids of a key containing the strings &quot;Alfa&quot; or &quot;Alpha&quot; but not the string &quot;test&quot;.</p>
+ <h2>TRUST VALUES</h2>
+<p>Trust values are used to indicate ownertrust and validity of keys and user IDs. They are displayed with letters or strings:</p>
+
+<dl> 
+<dt><b>-</b></dt> 
+ 
+<dt><b>unknown</b></dt> 
+<dd>No ownertrust assigned / not yet calculated.  </dd> 
+<dt><b>e</b></dt> 
+ 
+<dt><b>expired</b></dt> 
+<dd> <p>Trust calculation has failed; probably due to an expired key.</p>  </dd> 
+<dt><b>q</b></dt> 
+ 
+<dt><b>undefined, undef</b></dt> 
+<dd>Not enough information for calculation.  </dd> 
+<dt><b>n</b></dt> 
+ 
+<dt><b>never</b></dt> 
+<dd>Never trust this key.  </dd> 
+<dt><b>m</b></dt> 
+ 
+<dt><b>marginal</b></dt> 
+<dd>Marginally trusted.  </dd> 
+<dt><b>f</b></dt> 
+ 
+<dt><b>full</b></dt> 
+<dd>Fully trusted.  </dd> 
+<dt><b>u</b></dt> 
+ 
+<dt><b>ultimate</b></dt> 
+<dd>Ultimately trusted.  </dd> 
+<dt><b>r</b></dt> 
+ 
+<dt><b>revoked</b></dt> 
+<dd>For validity only: the key or the user ID has been revoked.  </dd> 
+<dt><b>?</b></dt> 
+ 
+<dt><b>err</b></dt> 
+<dd>The program encountered an unknown trust value.  </dd>
+</dl> <h2>FILES</h2>
+<p>There are a few configuration files to control certain aspects of <b>gpg</b>'s operation. Unless noted, they are expected in the current home directory (see: [option --homedir]).</p>
+
+<dl> 
+<dt><b>gpg.conf</b></dt> 
+<dd>This is the standard configuration file read by <b>gpg</b> on startup. It may contain any valid long option; the leading two dashes may not be entered and the option may not be abbreviated. This default name may be changed on the command line (see: [gpg-option --options]). You should backup this file.  </dd> 
+<dt><b>common.conf</b></dt> 
+<dd>This is an optional configuration file read by <b>gpg</b> on startup. It may contain options pertaining to all components of GnuPG. Its current main use is for the &quot;use-keyboxd&quot; option. If the default home directory ‘<i>~/.gnupg</i>’ does not exist, GnuPG creates this directory and a ‘<i>common.conf</i>’ file with &quot;use-keyboxd&quot;.  </dd>
+</dl>
+<p>Note that on larger installations, it is useful to put predefined files into the directory ‘<i>/etc/skel/.gnupg</i>’ so that newly created users start up with a working configuration. For existing users a small helper script is provided to create these files (see: [addgnupghome]).</p>
+<p>For internal purposes <b>gpg</b> creates and maintains a few other files; They all live in the current home directory (see: [option --homedir]). Only the <b>gpg</b> program may modify these files.</p>
+
+<dl> 
+<dt><b>~/.gnupg</b></dt> 
+<dd>This is the default home directory which is used if neither the environment variable <b>GNUPGHOME</b> nor the option <b>--homedir</b> is given.  </dd> 
+<dt><b>~/.gnupg/pubring.gpg</b></dt> 
+<dd>The public keyring using a legacy format. You should backup this file. <p>If this file is not available, <b>gpg</b> defaults to the new keybox format and creates a file ‘<i>pubring.kbx</i>’ unless that file already exists in which case that file will also be used for OpenPGP keys.</p> <p>Note that in the case that both files, ‘<i>pubring.gpg</i>’ and ‘<i>pubring.kbx</i>’ exists but the latter has no OpenPGP keys, the legacy file ‘<i>pubring.gpg</i>’ will be used. Take care: GnuPG versions before 2.1 will always use the file ‘<i>pubring.gpg</i>’ because they do not know about the new keybox format. In the case that you have to use GnuPG 1.4 to decrypt archived data you should keep this file.</p>  </dd> 
+<dt><b>~/.gnupg/pubring.gpg.lock</b></dt> 
+<dd>The lock file for the public keyring.  </dd> 
+<dt><b>~/.gnupg/pubring.kbx</b></dt> 
+<dd>The public keyring using the new keybox format. This file is shared with <b>gpgsm</b>. You should backup this file. See above for the relation between this file and it predecessor. <p>To convert an existing ‘<i>pubring.gpg</i>’ file to the keybox format, you first backup the ownertrust values, then rename ‘<i>pubring.gpg</i>’ to ‘<i>publickeys.backup</i>’, so it won’t be recognized by any GnuPG version, run import, and finally restore the ownertrust values:</p>  </dd>
+</dl> <pre>$ cd ~/.gnupg
+$ gpg --export-ownertrust &gt;otrust.lst
+$ mv pubring.gpg publickeys.backup
+$ gpg --import-options restore --import publickeys.backup
+$ gpg --import-ownertrust otrust.lst</pre> 
+<dl> 
+<dt><b>~/.gnupg/pubring.kbx.lock</b></dt> 
+<dd>The lock file for ‘<i>pubring.kbx</i>’.  </dd> 
+<dt><b>~/.gnupg/secring.gpg</b></dt> 
+<dd>The legacy secret keyring as used by GnuPG versions before 2.1. It is not used by GnuPG 2.1 and later. You may want to keep it in case you have to use GnuPG 1.4 to decrypt archived data.  </dd> 
+<dt><b>~/.gnupg/secring.gpg.lock</b></dt> 
+<dd>The lock file for the legacy secret keyring.  </dd> 
+<dt><b>~/.gnupg/.gpg-v21-migrated</b></dt> 
+<dd>File indicating that a migration to GnuPG 2.1 has been done.  </dd> 
+<dt><b>~/.gnupg/trustdb.gpg</b></dt> 
+<dd>The trust database. There is no need to backup this file; it is better to backup the ownertrust values (see: [option --export-ownertrust]).  </dd> 
+<dt><b>~/.gnupg/trustdb.gpg.lock</b></dt> 
+<dd>The lock file for the trust database.  </dd> 
+<dt><b>~/.gnupg/random_seed</b></dt> 
+<dd>A file used to preserve the state of the internal random pool.  </dd> 
+<dt><b>~/.gnupg/openpgp-revocs.d/</b></dt> 
+<dd>This is the directory where gpg stores pre-generated revocation certificates. The file name corresponds to the OpenPGP fingerprint of the respective key. It is suggested to backup those certificates and if the primary private key is not stored on the disk to move them to an external storage device. Anyone who can access these files is able to revoke the corresponding key. You may want to print them out. You should backup all files in this directory and take care to keep this backup closed away.  </dd>
+</dl>
+<p>Operation is further controlled by a few environment variables:</p>
+
+<dl> 
+<dt><b>HOME</b></dt> 
+<dd>Used to locate the default home directory.  </dd> 
+<dt><b>GNUPGHOME</b></dt> 
+<dd>If set directory used instead of &quot;~/.gnupg&quot;.  </dd> 
+<dt><b>GPG_AGENT_INFO</b></dt> 
+<dd>This variable is obsolete; it was used by GnuPG versions before 2.1.  </dd> 
+<dt><b>PINENTRY_USER_DATA</b></dt> 
+<dd>This value is passed via gpg-agent to pinentry. It is useful to convey extra information to a custom pinentry.  </dd> 
+<dt><b>COLUMNS</b></dt> 
+ 
+<dt><b>LINES</b></dt> 
+<dd>Used to size some displays to the full size of the screen.  </dd> 
+<dt><b>LANGUAGE</b></dt> 
+<dd>Apart from its use by GNU, it is used in the W32 version to override the language selection done through the Registry. If used and set to a valid and available language name (<i>langid</i>), the file with the translation is loaded from <b></b><i>gpgdir</i><b>/gnupg.nls/</b><i>langid</i><b>.mo</b><i>. Here </i><i>gpgdir</i><i> is the</i> <i>directory out of which the gpg binary has been loaded. If it can't be</i> <i>loaded the Registry is tried and as last resort the native Windows</i> <i>locale system is used.</i>  </dd> 
+<dt><b>GNUPG_BUILD_ROOT</b></dt> 
+<dd>This variable is only used by the regression test suite as a helper under operating systems without proper support to figure out the name of a process' text file.  </dd> 
+<dt><b>GNUPG_EXEC_DEBUG_FLAGS</b></dt> 
+<dd>This variable allows one to enable diagnostics for process management. A numeric decimal value is expected. Bit 0 enables general diagnostics, bit 1 enables certain warnings on Windows.  </dd>
+</dl>
+<p>When calling the gpg-agent component <b>gpg</b> sends a set of environment variables to gpg-agent. The names of these variables can be listed using the command:</p>
+ <pre>  gpg-connect-agent 'getinfo std_env_names' /bye | awk '$1==&quot;D&quot; {print $2}'</pre> 
+
+ <h2>NOTES</h2>
+<p><b>gpg</b> is often used as a backend engine by other software. To help with this a machine interface has been defined to have an unambiguous way to do this. The options <b>--status-fd</b> and <b>--batch</b> are almost always required for this.</p>
+
+ <h3>Programmatic use of GnuPG</h3>
+<p> </p>
+<p>Please consider using GPGME instead of calling <b>gpg</b> directly. GPGME offers a stable, backend-independent interface for many cryptographic operations. It supports OpenPGP and S/MIME, and also allows interaction with various GnuPG components.</p>
+<p>GPGME provides a C-API, and comes with bindings for C++, Qt, and Python. Bindings for other languages are available.</p>
+
+ <h3>Ephemeral home directories</h3>
+<p> </p>
+<p>Sometimes you want to contain effects of some operation, for example you want to import a key to inspect it, but you do not want this key to be added to your keyring. In earlier versions of GnuPG, it was possible to specify alternate keyring files for both public and secret keys. In modern GnuPG versions, however, we changed how secret keys are stored in order to better protect secret key material, and it was not possible to preserve this interface.</p>
+<p>The preferred way to do this is to use ephemeral home directories. This technique works across all versions of GnuPG.</p>
+<p>Create a temporary directory, create (or copy) a configuration that meets your needs, make <b>gpg</b> use this directory either using the environment variable <i>GNUPGHOME</i>, or the option <b>--homedir</b>. GPGME supports this too on a per-context basis, by modifying the engine info of contexts. Now execute whatever operation you like, import and export key material as necessary. Once finished, you can delete the directory. All GnuPG backend services that were started will detect this and shut down.</p>
+
+ <h3>The quick key manipulation interface</h3>
+<p> </p>
+<p>Recent versions of GnuPG have an interface to manipulate keys without using the interactive command <b>--edit-key</b>. This interface was added mainly for the benefit of GPGME (please consider using GPGME, see the manual subsection ``Programmatic use of GnuPG''). This interface is described in the subsection ``How to manage your keys''.</p>
+
+ <h3>Unattended key generation</h3>
+<p> </p>
+<p>The command <b>--generate-key</b> may be used along with the option <b>--batch</b> for unattended key generation. This is the most flexible way of generating keys, but it is also the most complex one. Consider using the quick key manipulation interface described in the previous subsection ``The quick key manipulation interface''.</p>
+<p>The parameters for the key are either read from stdin or given as a file on the command line. The format of the parameter file is as follows: Text only, line length is limited to about 1000 characters. UTF-8 encoding must be used to specify non-ASCII characters. Empty lines are ignored. Leading and trailing white space is ignored. A hash sign as the first non white space character indicates a comment line. Control statements are indicated by a leading percent sign, their arguments are separated by white space from the keyword. Parameters are specified by a keyword, followed by a colon; arguments are separated by white space. The first parameter must be ‘Key-Type’ but control statements may be placed anywhere. The order of the parameters does not matter except for ‘Key-Type’. The parameters are only used for the generated keyblock (primary and subkeys); parameters from previous sets are not used. Some syntax checks may be performed. Key commences when either the end of the parameter file is reached, the next ‘Key-Type’ parameter is encountered, or the control statement ‘%commit’ is encountered.</p>
+
+<p>Control statements:</p>
+
+<dl> 
+<dt><b>%echo <i>text</i></b></dt> 
+<dd>Print <i>text</i> as diagnostic.  </dd> 
+<dt><b>%dry-run</b></dt> 
+<dd>Suppress actual key generation (useful for syntax checking).  </dd> 
+<dt><b>%commit</b></dt> 
+<dd>Perform the key generation. Note that an implicit commit is done at the next parameter.  </dd> 
+<dt><b>%pubring <i>filename</i></b></dt> 
+<dd>Do not write the key to the default or commandline given keyring but to <i>filename</i>. This must be given before the first commit to take place, duplicate specification of the same filename is ignored, the last filename before a commit is used. The filename is used until a new filename is used (at commit points) and all keys are written to that file. If a new filename is given, this file is created (and overwrites an existing one). <p>See the previous subsection ``Ephemeral home directories'' for a more robust way to contain side-effects.</p>  </dd> 
+<dt><b>%secring <i>filename</i></b></dt> 
+<dd>This option is a no-op for GnuPG 2.1 and later. <p>See the previous subsection ``Ephemeral home directories''.</p>  </dd> 
+<dt><b>%ask-passphrase</b></dt> 
+ 
+<dt><b>%no-ask-passphrase</b></dt> 
+<dd>This option is a no-op since GnuPG version 2.1.  </dd> 
+<dt><b>%no-protection</b></dt> 
+<dd>Using this option allows the creation of keys without any passphrase protection. This option is mainly intended for regression tests.  </dd> 
+<dt><b>%transient-key</b></dt> 
+<dd>If given the keys are created using a faster and a somewhat less secure random number generator. This option may be used for keys which are only used for a short time and do not require full cryptographic strength. It takes only effect if used together with the control statement ‘%no-protection’.  </dd>
+</dl>
+
+<p>General Parameters:</p>
+
+<dl> 
+<dt><b>Key-Type: <i>algo</i></b></dt> 
+<dd>Starts a new parameter block by giving the type of the primary key. The algorithm must be capable of signing. This is a required parameter. <i>algo</i> may either be an OpenPGP algorithm number or a string with the algorithm name. The special value ‘default’ may be used for <i>algo</i> to create the default key type; in this case a ‘Key-Usage’ shall not be given and ‘default’ also be used for ‘Subkey-Type’.  </dd> 
+<dt><b>Key-Length: <i>nbits</i></b></dt> 
+<dd>The requested length of the generated key in bits. The default is returned by running the command ‘gpg --gpgconf-list’. For ECC keys this parameter is ignored.  </dd> 
+<dt><b>Key-Curve: <i>curve</i></b></dt> 
+<dd>The requested elliptic curve of the generated key. This is a required parameter for ECC keys. It is ignored for non-ECC keys.  </dd> 
+<dt><b>Key-Grip: <i>hexstring</i></b></dt> 
+<dd>This is optional and used to generate a CSR or certificate for an already existing key. Key-Length will be ignored when given.  </dd> 
+<dt><b>Key-Usage: <i>usage-list</i></b></dt> 
+<dd>Space or comma delimited list of key usages. Allowed values are ‘encrypt’, ‘sign’, and ‘auth’. This is used to generate the key flags. Please make sure that the algorithm is capable of this usage. Note that OpenPGP requires that all primary keys are capable of certification, so no matter what usage is given here, the ‘cert’ flag will be on. If no ‘Key-Usage’ is specified and the ‘Key-Type’ is not ‘default’, all allowed usages for that particular algorithm are used; if it is not given but ‘default’ is used the usage will be ‘sign’.  </dd> 
+<dt><b>Subkey-Type: <i>algo</i></b></dt> 
+<dd>This generates a secondary key (subkey). Currently only one subkey can be handled. See also ‘Key-Type’ above.  </dd> 
+<dt><b>Subkey-Length: <i>nbits</i></b></dt> 
+<dd>Length of the secondary key (subkey) in bits. The default is returned by running the command ‘gpg --gpgconf-list’.  </dd> 
+<dt><b>Subkey-Curve: <i>curve</i></b></dt> 
+<dd>Key curve for a subkey; similar to ‘Key-Curve’.  </dd> 
+<dt><b>Subkey-Usage: <i>usage-list</i></b></dt> 
+<dd>Key usage lists for a subkey; similar to ‘Key-Usage’.  </dd> 
+<dt><b>Passphrase: <i>string</i></b></dt> 
+<dd>If you want to specify a passphrase for the secret key, enter it here. Default is to use the Pinentry dialog to ask for a passphrase.  </dd> 
+<dt><b>Name-Real: <i>name</i></b></dt> 
+ 
+<dt><b>Name-Comment: <i>comment</i></b></dt> 
+ 
+<dt><b>Name-Email: <i>email</i></b></dt> 
+<dd>The three parts of a user name. Remember to use UTF-8 encoding here. If you don't give any of them, no user ID is created.  </dd> 
+<dt><b>Expire-Date: <i>iso-date</i>|(<i>number</i>[d|w|m|y])</b></dt> 
+<dd>Set the expiration date for the key (and the subkey). It may either be entered in ISO date format (e.g. &quot;20000815T145012&quot;) or as number of days, weeks, month or years after the creation date. The special notation &quot;seconds=N&quot; is also allowed to specify a number of seconds since creation. Without a letter days are assumed. Note that there is no check done on the overflow of the type used by OpenPGP for timestamps. Thus you better make sure that the given value make sense. Although OpenPGP works with time intervals, GnuPG uses an absolute value internally and thus the last year we can represent is 2105.  </dd> 
+<dt><b>Creation-Date: <i>iso-date</i></b></dt> 
+<dd>Set the creation date of the key as stored in the key information and which is also part of the fingerprint calculation. Either a date like &quot;1986-04-26&quot; or a full timestamp like &quot;19860426T042640&quot; may be used. The time is considered to be UTC. The special notation &quot;seconds=N&quot; may be used to directly specify a the number of seconds since Epoch (Unix time). If it is not given the current time is used.  </dd> 
+<dt><b>Preferences: <i>string</i></b></dt> 
+<dd>Set the cipher, hash, and compression preference values for this key. This expects the same type of string as the sub-command ‘setpref’ in the <b>--edit-key</b> menu.  </dd> 
+<dt><b>Revoker: <i>algo</i>:<i>fpr</i> [sensitive]</b></dt> 
+<dd>Add a designated revoker to the generated key. Algo is the public key algorithm of the designated revoker (i.e. RSA=1, DSA=17, etc.) <i>fpr</i> is the fingerprint of the designated revoker. <i>fpr</i> may not contain spaces or colons. The optional ‘sensitive’ flag marks the designated revoker as sensitive information. Only v4 and v5 keys may be designated revokers.  </dd> 
+<dt><b>Keyserver: <i>string</i></b></dt> 
+<dd>This is an optional parameter that specifies the preferred keyserver URL for the key.  </dd> 
+<dt><b>Handle: <i>string</i></b></dt> 
+<dd>This is an optional parameter only used with the status lines KEY_CREATED and KEY_NOT_CREATED. <i>string</i> may be up to 100 characters and should not contain spaces. It is useful for batch key generation to associate a key parameter block with a status line.  </dd>
+</dl>
+
+<p>Here is an example on how to create a key in an ephemeral home directory:</p> <pre>$ export GNUPGHOME=&quot;$(mktemp -d)&quot;
+$ cat &gt;foo &lt;&lt;EOF
+     %echo Generating a basic OpenPGP key
+     Key-Type: DSA
+     Key-Length: 1024
+     Subkey-Type: ELG-E
+     Subkey-Length: 1024
+     Name-Real: Joe Tester
+     Name-Comment: with stupid passphrase
+     Name-Email: joe@foo.bar
+     Expire-Date: 0
+     Passphrase: abc
+     # Do a commit here, so that we can later print &quot;done&quot; :-)
+     %commit
+     %echo done
+EOF
+$ gpg --batch --generate-key foo
+ [...]
+$ gpg --list-secret-keys
+/tmp/tmp.0NQxB74PEf/pubring.kbx
+-------------------------------
+sec   dsa1024 2016-12-16 [SCA]
+      768E895903FC1C44045C8CB95EEBDB71E9E849D0
+uid           [ultimate] Joe Tester (with stupid passphrase) &lt;joe@foo.bar&gt;
+ssb   elg1024 2016-12-16 [E]</pre> 
+<p>If you want to create a key with the default algorithms you would use these parameters:</p> <pre>     %echo Generating a default key
+     Key-Type: default
+     Subkey-Type: default
+     Name-Real: Joe Tester
+     Name-Comment: with stupid passphrase
+     Name-Email: joe@foo.bar
+     Expire-Date: 0
+     Passphrase: abc
+     # Do a commit here, so that we can later print &quot;done&quot; :-)
+     %commit
+     %echo done</pre> 
+
+ <h2>BUGS</h2>
+<p>On older systems this program should be installed as setuid(root). This is necessary to lock memory pages. Locking memory pages prevents the operating system from writing memory pages (which may contain passphrases or other sensitive material) to disk. If you get no warning message about insecure memory your operating system supports locking without being root. The program drops root privileges as soon as locked memory is allocated.</p>
+<p>Note also that some systems (especially laptops) have the ability to ``suspend to disk'' (also known as ``safe sleep'' or ``hibernate''). This writes all memory to disk before going into a low power or even powered off mode. Unless measures are taken in the operating system to protect the saved memory, passphrases or other sensitive material may be recoverable from it later.</p>
+<p>Before you report a bug you should first search the mailing list archives for similar problems and second check whether such a bug has already been reported to our bug tracker at <b>https://bugs.gnupg.org</b>.</p>
+
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-gpgv/">gpgv</a></b>(1), <b><a href="/docs/linux/man/1-gpgsm/">gpgsm</a></b>(1), <b><a href="/docs/linux/man/1-gpg-agent/">gpg-agent</a></b>(1)</p>
+<p>The full documentation for this tool is maintained as a Texinfo manual. If GnuPG and the info program are properly installed at your site, the command</p>
+ <pre>info gnupg</pre> <p>should give you access to the complete manual including a menu structure and an index.</p>
