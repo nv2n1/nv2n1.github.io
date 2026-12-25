@@ -7,339 +7,482 @@ url: "/docs/linux/man/7-qemu-block-drivers/"
 description: "qemu-block-drivers – QEMU block drivers reference"
 ---
 
-<p>qemu-block-drivers &#8211; QEMU block drivers reference</p>
-<h2>Synopsis</h2>
-<p>QEMU block driver reference manual</p>
-<h2>Description</h2>
-<p><i>Disk image file formats</i> QEMU supports many image file formats that can be used with VMs as well as with any of the tools (like <tt>&quot;qemu-img&quot;</tt>). This includes the preferred formats raw and qcow2 as well as formats that are supported for compatibility with older QEMU versions or other hypervisors. Depending on the image format, different options can be passed to <tt>&quot;qemu-img create&quot;</tt> and <tt>&quot;qemu-img convert&quot;</tt> using the <tt>&quot;-o&quot;</tt> option. This section describes each format and the options that are supported for it.</p>
-<dl>
-<dt><code>raw</code></dt>
-<dd>Raw disk image format. This format has the advantage of being simple and easily exportable to all other emulators. If your file system supports <i>holes</i> (for example in ext2 or ext3 on Linux or NTFS on Windows), then only the written sectors will reserve space. Use <tt>&quot;qemu-img info&quot;</tt> to know the real size used by the image or <tt>&quot;ls -ls&quot;</tt> on Unix/Linux. Supported options:</dd>
-<dl>
-<dl>
-<dt>&quot;preallocation&quot;</dt>
-<dd>Preallocation mode (allowed values: <tt>&quot;off&quot;</tt>, <tt>&quot;falloc&quot;</tt>, <tt>&quot;full&quot;</tt>). <tt>&quot;falloc&quot;</tt> mode preallocates space for image by calling <code>posix_fallocate()</code>. <tt>&quot;full&quot;</tt> mode preallocates space for image by writing data to underlying storage. This data may or may not be zero, depending on the storage location.</dd></dl>
+<p>qemu-block-drivers – QEMU block drivers reference</p> <h2>SYNOPSIS</h2>
+<pre><code>QEMU block driver reference manual</code></pre><h2>DESCRIPTION</h2> <h3>Disk image file formats</h3>
+<p>QEMU supports many image file formats that can be used with VMs as well as with any of the tools (like <b>qemu-img</b>). This includes the preferred formats raw and qcow2 as well as formats that are supported for compatibility with older QEMU versions or other hypervisors.</p>
+<p>Depending on the image format, different options can be passed to <b>qemu-img create</b> and <b>qemu-img convert</b> using the <b>-o</b> option. This section describes each format and the options that are supported for it.</p> <dl> 
+<dt><b>raw</b></dt> 
+<dd>Raw disk image format. This format has the advantage of being simple and easily exportable to all other emulators. If your file system supports <i>holes</i> (for example in ext2 or ext3 on Linux or NTFS on Windows), then only the written sectors will reserve space. Use <b>qemu-img info</b> to know the real size used by the image or <b>ls -ls</b> on Unix/Linux. <p>Supported options:</p> </dd>
+</dl> <dl> 
+<dt><b>preallocation</b></dt> 
+<dd>Preallocation mode (allowed values: <b>off</b>, <b>falloc</b>, <b>full</b>). <b>falloc</b> mode preallocates space for image by calling <b>posix_fallocate()</b>. <b>full</b> mode preallocates space for image by writing data to underlying storage. This data may or may not be zero, depending on the storage location.</dd>
 </dl>
-<dl>
+<dl> 
+<dt><b>qcow2</b></dt> 
+<dd>QEMU image format, the most versatile format. Use it to have smaller images (useful if your filesystem does not supports holes, for example on Windows), zlib based compression and support of multiple VM snapshots. <p>Supported options:</p> </dd>
+</dl> <dl> 
+<dt><b>compat</b></dt> 
+<dd>Determines the qcow2 version to use. <b>compat=0.10</b> uses the traditional image format that can be read by any QEMU since 0.10. <b>compat=1.1</b> enables image format extensions that only QEMU 1.1 and newer understand (this is the default). Amongst others, this includes zero clusters, which allow efficient copy-on-read for sparse images.</dd>
 </dl>
-<dt><code>qcow2</code></dt>
-<dd>QEMU image format, the most versatile format. Use it to have smaller images (useful if your filesystem does not supports holes, for example on Windows), zlib based compression and support of multiple VM snapshots. Supported options:</dd>
-<dl>
-<dl>
-<dt>&quot;compat&quot;</dt>
-<dd>Determines the qcow2 version to use. <tt>&quot;compat=0.10&quot;</tt> uses the traditional image format that can be read by any QEMU since 0.10. <tt>&quot;compat=1.1&quot;</tt> enables image format extensions that only QEMU 1.1 and newer understand (this is the default). Amongst others, this includes zero clusters, which allow efficient copy-on-read for sparse images.</dd>
-<dt>&quot;backing_file&quot;</dt>
-<dd>File name of a base image (see <code>create</code> subcommand)</dd>
-<dt>&quot;backing_fmt&quot;</dt>
+
+<dl> 
+<dt><b>backing_file</b></dt> 
+<dd>File name of a base image (see <b>create</b> subcommand)</dd>
+</dl>
+
+<dl> 
+<dt><b>backing_fmt</b></dt> 
 <dd>Image format of the base image</dd>
-<dt>&quot;encryption&quot;</dt>
-<dd>This option is deprecated and equivalent to <tt>&quot;encrypt.format=aes&quot;</tt></dd>
-<dt>&quot;encrypt.format&quot;</dt>
-<dd>If this is set to <tt>&quot;luks&quot;</tt>, it requests that the qcow2 payload (not qcow2 header) be encrypted using the LUKS format. The passphrase to use to unlock the LUKS key slot is given by the <tt>&quot;encrypt.key-secret&quot;</tt> parameter. LUKS encryption parameters can be tuned with the other <tt>&quot;encrypt.*&quot;</tt> parameters. If this is set to <tt>&quot;aes&quot;</tt>, the image is encrypted with 128-bit AES-CBC. The encryption key is given by the <tt>&quot;encrypt.key-secret&quot;</tt> parameter. This encryption format is considered to be flawed by modern cryptography standards, suffering from a number of design problems:</dd>
-<dl>
-<dl>
-<dt>-&lt;The AES-CBC cipher is used with predictable initialization vectors based&gt;</dt>
-<dd>on the sector number. This makes it vulnerable to chosen plaintext attacks which can reveal the existence of encrypted data.</dd>
-<dt>-&lt;The user passphrase is directly used as the encryption key. A poorly&gt;</dt>
-<dd>chosen or short passphrase will compromise the security of the encryption.</dd>
-<dt>-&lt;In the event of the passphrase being compromised there is no way to&gt;</dt>
-<dd>change the passphrase to protect data in any qcow images. The files must be cloned, using a different encryption passphrase in the new file. The original file must then be securely erased using a program like shred, though even this is ineffective with many modern storage technologies.</dd></dl>
 </dl>
-<dl>
-<dd>The use of this is no longer supported in system emulators. Support only remains in the command line utilities, for the purposes of data liberation and interoperability with old versions of QEMU. The <tt>&quot;luks&quot;</tt> format should be used instead.</dd></dl>
-<dt>&quot;encrypt.key-secret&quot;</dt>
-<dd>Provides the ID of a <tt>&quot;secret&quot;</tt> object that contains the passphrase (<tt>&quot;encrypt.format=luks&quot;</tt>) or encryption key (<tt>&quot;encrypt.format=aes&quot;</tt>).</dd>
-<dt>&quot;encrypt.cipher-alg&quot;</dt>
-<dd>Name of the cipher algorithm and key length. Currently defaults to <tt>&quot;aes-256&quot;</tt>. Only used when <tt>&quot;encrypt.format=luks&quot;</tt>.</dd>
-<dt>&quot;encrypt.cipher-mode&quot;</dt>
-<dd>Name of the encryption mode to use. Currently defaults to <tt>&quot;xts&quot;</tt>. Only used when <tt>&quot;encrypt.format=luks&quot;</tt>.</dd>
-<dt>&quot;encrypt.ivgen-alg&quot;</dt>
-<dd>Name of the initialization vector generator algorithm. Currently defaults to <tt>&quot;plain64&quot;</tt>. Only used when <tt>&quot;encrypt.format=luks&quot;</tt>.</dd>
-<dt>&quot;encrypt.ivgen-hash-alg&quot;</dt>
-<dd>Name of the hash algorithm to use with the initialization vector generator (if required). Defaults to <tt>&quot;sha256&quot;</tt>. Only used when <tt>&quot;encrypt.format=luks&quot;</tt>.</dd>
-<dt>&quot;encrypt.hash-alg&quot;</dt>
-<dd>Name of the hash algorithm to use for PBKDF algorithm Defaults to <tt>&quot;sha256&quot;</tt>. Only used when <tt>&quot;encrypt.format=luks&quot;</tt>.</dd>
-<dt>&quot;encrypt.iter-time&quot;</dt>
-<dd>Amount of time, in milliseconds, to use for PBKDF algorithm per key slot. Defaults to <tt>2000</tt>. Only used when <tt>&quot;encrypt.format=luks&quot;</tt>.</dd>
-<dt>&quot;cluster_size&quot;</dt>
+
+<dl> 
+<dt><b>encryption</b></dt> 
+<dd>This option is deprecated and equivalent to <b>encrypt.format=aes</b></dd>
+</dl>
+
+<dl> 
+<dt><b>encrypt.format</b></dt> 
+<dd>If this is set to <b>luks</b>, it requests that the qcow2 payload (not qcow2 header) be encrypted using the LUKS format. The passphrase to use to unlock the LUKS key slot is given by the <b>encrypt.key-secret</b> parameter. LUKS encryption parameters can be tuned with the other <b>encrypt.*</b> parameters. <p>If this is set to <b>aes</b>, the image is encrypted with 128-bit AES-CBC. The encryption key is given by the <b>encrypt.key-secret</b> parameter. This encryption format is considered to be flawed by modern cryptography standards, suffering from a number of design problems:</p> </dd>
+</dl> <ul> <li>The AES-CBC cipher is used with predictable initialization vectors based on the sector number. This makes it vulnerable to chosen plaintext attacks which can reveal the existence of encrypted data.</li> <li>The user passphrase is directly used as the encryption key. A poorly chosen or short passphrase will compromise the security of the encryption.</li> <li>In the event of the passphrase being compromised there is no way to change the passphrase to protect data in any qcow images. The files must be cloned, using a different encryption passphrase in the new file. The original file must then be securely erased using a program like shred, though even this is ineffective with many modern storage technologies.</li>
+</ul>
+<p>The use of this is no longer supported in system emulators. Support only remains in the command line utilities, for the purposes of data liberation and interoperability with old versions of QEMU. The <b>luks</b> format should be used instead.</p>
+
+<dl> 
+<dt><b>encrypt.key-secret</b></dt> 
+<dd>Provides the ID of a <b>secret</b> object that contains the passphrase (<b>encrypt.format=luks</b>) or encryption key (<b>encrypt.format=aes</b>).</dd>
+</dl>
+
+<dl> 
+<dt><b>encrypt.cipher-alg</b></dt> 
+<dd>Name of the cipher algorithm and key length. Currently defaults to <b>aes-256</b>. Only used when <b>encrypt.format=luks</b>.</dd>
+</dl>
+
+<dl> 
+<dt><b>encrypt.cipher-mode</b></dt> 
+<dd>Name of the encryption mode to use. Currently defaults to <b>xts</b>. Only used when <b>encrypt.format=luks</b>.</dd>
+</dl>
+
+<dl> 
+<dt><b>encrypt.ivgen-alg</b></dt> 
+<dd>Name of the initialization vector generator algorithm. Currently defaults to <b>plain64</b>. Only used when <b>encrypt.format=luks</b>.</dd>
+</dl>
+
+<dl> 
+<dt><b>encrypt.ivgen-hash-alg</b></dt> 
+<dd>Name of the hash algorithm to use with the initialization vector generator (if required). Defaults to <b>sha256</b>. Only used when <b>encrypt.format=luks</b>.</dd>
+</dl>
+
+<dl> 
+<dt><b>encrypt.hash-alg</b></dt> 
+<dd>Name of the hash algorithm to use for PBKDF algorithm Defaults to <b>sha256</b>. Only used when <b>encrypt.format=luks</b>.</dd>
+</dl>
+
+<dl> 
+<dt><b>encrypt.iter-time</b></dt> 
+<dd>Amount of time, in milliseconds, to use for PBKDF algorithm per key slot. Defaults to <b>2000</b>. Only used when <b>encrypt.format=luks</b>.</dd>
+</dl>
+
+<dl> 
+<dt><b>cluster_size</b></dt> 
 <dd>Changes the qcow2 cluster size (must be between 512 and 2M). Smaller cluster sizes can improve the image file size whereas larger cluster sizes generally provide better performance.</dd>
-<dt>&quot;preallocation&quot;</dt>
-<dd>Preallocation mode (allowed values: <tt>&quot;off&quot;</tt>, <tt>&quot;metadata&quot;</tt>, <tt>&quot;falloc&quot;</tt>, <tt>&quot;full&quot;</tt>). An image with preallocated metadata is initially larger but can improve performance when the image needs to grow. <tt>&quot;falloc&quot;</tt> and <tt>&quot;full&quot;</tt> preallocations are like the same options of <tt>&quot;raw&quot;</tt> format, but sets up metadata also.</dd>
-<dt>&quot;lazy_refcounts&quot;</dt>
-<dd>If this option is set to <tt>&quot;on&quot;</tt>, reference count updates are postponed with the goal of avoiding metadata I/O and improving performance. This is particularly interesting with <code>cache=writethrough</code> which doesn&#8217;t batch metadata updates. The tradeoff is that after a host crash, the reference count tables must be rebuilt, i.e. on the next open an (automatic) <tt>&quot;qemu-img check -r all&quot;</tt> is required, which may take some time. This option can only be enabled if <tt>&quot;compat=1.1&quot;</tt> is specified.</dd>
-<dt>&quot;nocow&quot;</dt>
-<dd>If this option is set to <tt>&quot;on&quot;</tt>, it will turn off COW of the file. It&#8217;s only valid on btrfs, no effect on other file systems. Btrfs has low performance when hosting a VM image file, even more when the guest on the VM also using btrfs as file system. Turning off COW is a way to mitigate this bad performance. Generally there are two ways to turn off COW on btrfs: a) Disable it by mounting with nodatacow, then all newly created files will be NOCOW. b) For an empty file, add the NOCOW file attribute. That&#8217;s what this option does. Note: this option is only valid to new or empty files. If there is an existing file which is COW and has data blocks already, it couldn&#8217;t be changed to NOCOW by setting <tt>&quot;nocow=on&quot;</tt>. One can issue <tt>&quot;lsattr filename&quot;</tt> to check if the NOCOW flag is set or not (Capital &#8216;C&#8217; is NOCOW flag).</dd></dl>
 </dl>
-<dl>
+
+<dl> 
+<dt><b>preallocation</b></dt> 
+<dd>Preallocation mode (allowed values: <b>off</b>, <b>metadata</b>, <b>falloc</b>, <b>full</b>). An image with preallocated metadata is initially larger but can improve performance when the image needs to grow. <b>falloc</b> and <b>full</b> preallocations are like the same options of <b>raw</b> format, but sets up metadata also.</dd>
 </dl>
-<dt><code>qed</code></dt>
-<dd>Old QEMU image format with support for backing files and compact image files (when your filesystem or transport medium does not support holes). When converting QED images to qcow2, you might want to consider using the <tt>&quot;lazy_refcounts=on&quot;</tt> option to get a more QED-like behaviour. Supported options:</dd>
-<dl>
-<dl>
-<dt>&quot;backing_file&quot;</dt>
-<dd>File name of a base image (see <code>create</code> subcommand).</dd>
-<dt>&quot;backing_fmt&quot;</dt>
+
+<dl> 
+<dt><b>lazy_refcounts</b></dt> 
+<dd>If this option is set to <b>on</b>, reference count updates are postponed with the goal of avoiding metadata I/O and improving performance. This is particularly interesting with <b>cache=writethrough</b> which doesn't batch metadata updates. The tradeoff is that after a host crash, the reference count tables must be rebuilt, i.e. on the next open an (automatic) <b>qemu-img</b> <b>check -r all</b> is required, which may take some time. <p>This option can only be enabled if <b>compat=1.1</b> is specified.</p> </dd>
+</dl>
+
+<dl> 
+<dt><b>nocow</b></dt> 
+<dd>If this option is set to <b>on</b>, it will turn off COW of the file. It's only valid on btrfs, no effect on other file systems. <p>Btrfs has low performance when hosting a VM image file, even more when the guest on the VM also using btrfs as file system. Turning off COW is a way to mitigate this bad performance. Generally there are two ways to turn off COW on btrfs:</p> </dd>
+</dl> <ul> <li>Disable it by mounting with nodatacow, then all newly created files will be NOCOW.</li> <li>For an empty file, add the NOCOW file attribute. That's what this option does.</li>
+</ul>
+<p>Note: this option is only valid to new or empty files. If there is an existing file which is COW and has data blocks already, it couldn't be changed to NOCOW by setting <b>nocow=on</b>. One can issue <b>lsattr</b> <b>filename</b> to check if the NOCOW flag is set or not (Capital 'C' is NOCOW flag).</p>
+<dl> 
+<dt><b>qed</b></dt> 
+<dd>Old QEMU image format with support for backing files and compact image files (when your filesystem or transport medium does not support holes). <p>When converting QED images to qcow2, you might want to consider using the <b>lazy_refcounts=on</b> option to get a more QED-like behaviour.</p> <p>Supported options:</p> </dd>
+</dl> <dl> 
+<dt><b>backing_file</b></dt> 
+<dd>File name of a base image (see <b>create</b> subcommand).</dd>
+</dl>
+
+<dl> 
+<dt><b>backing_fmt</b></dt> 
 <dd>Image file format of backing file (optional). Useful if the format cannot be autodetected because it has no header, like some vhd/vpc files.</dd>
-<dt>&quot;cluster_size&quot;</dt>
+</dl>
+
+<dl> 
+<dt><b>cluster_size</b></dt> 
 <dd>Changes the cluster size (must be power-of-2 between 4K and 64K). Smaller cluster sizes can improve the image file size whereas larger cluster sizes generally provide better performance.</dd>
-<dt>&quot;table_size&quot;</dt>
-<dd>Changes the number of clusters per L1/L2 table (must be power-of-2 between 1 and 16). There is normally no need to change this value but this option can be used for performance benchmarking.</dd></dl>
 </dl>
-<dl>
+
+<dl> 
+<dt><b>table_size</b></dt> 
+<dd>Changes the number of clusters per L1/L2 table (must be power-of-2 between 1 and 16). There is normally no need to change this value but this option can between used for performance benchmarking.</dd>
 </dl>
-<dt><code>qcow</code></dt>
-<dd>Old QEMU image format with support for backing files, compact image files, encryption and compression. Supported options:</dd>
-<dl>
-<dl>
-<dt>&quot;backing_file&quot;</dt>
-<dd>File name of a base image (see <code>create</code> subcommand)</dd>
-<dt>&quot;encryption&quot;</dt>
-<dd>This option is deprecated and equivalent to <tt>&quot;encrypt.format=aes&quot;</tt></dd>
-<dt>&quot;encrypt.format&quot;</dt>
-<dd>If this is set to <tt>&quot;aes&quot;</tt>, the image is encrypted with 128-bit AES-CBC. The encryption key is given by the <tt>&quot;encrypt.key-secret&quot;</tt> parameter. This encryption format is considered to be flawed by modern cryptography standards, suffering from a number of design problems enumerated previously against the <tt>&quot;qcow2&quot;</tt> image format. The use of this is no longer supported in system emulators. Support only remains in the command line utilities, for the purposes of data liberation and interoperability with old versions of QEMU. Users requiring native encryption should use the <tt>&quot;qcow2&quot;</tt> format instead with <tt>&quot;encrypt.format=luks&quot;</tt>.</dd>
-<dt>&quot;encrypt.key-secret&quot;</dt>
-<dd>Provides the ID of a <tt>&quot;secret&quot;</tt> object that contains the encryption key (<tt>&quot;encrypt.format=aes&quot;</tt>).</dd></dl>
+<dl> 
+<dt><b>qcow</b></dt> 
+<dd>Old QEMU image format with support for backing files, compact image files, encryption and compression. <p>Supported options:</p> </dd>
+</dl> <dl> 
+<dt><b>backing_file</b></dt> 
+<dd>File name of a base image (see <b>create</b> subcommand)</dd>
 </dl>
-<dl>
+
+<dl> 
+<dt><b>encryption</b></dt> 
+<dd>This option is deprecated and equivalent to <b>encrypt.format=aes</b></dd>
 </dl>
-<dt><code>luks</code></dt>
-<dd>LUKS v1 encryption format, compatible with Linux dm-crypt/cryptsetup Supported options:</dd>
-<dl>
-<dl>
-<dt>&quot;key-secret&quot;</dt>
-<dd>Provides the ID of a <tt>&quot;secret&quot;</tt> object that contains the passphrase.</dd>
-<dt>&quot;cipher-alg&quot;</dt>
-<dd>Name of the cipher algorithm and key length. Currently defaults to <tt>&quot;aes-256&quot;</tt>.</dd>
-<dt>&quot;cipher-mode&quot;</dt>
-<dd>Name of the encryption mode to use. Currently defaults to <tt>&quot;xts&quot;</tt>.</dd>
-<dt>&quot;ivgen-alg&quot;</dt>
-<dd>Name of the initialization vector generator algorithm. Currently defaults to <tt>&quot;plain64&quot;</tt>.</dd>
-<dt>&quot;ivgen-hash-alg&quot;</dt>
-<dd>Name of the hash algorithm to use with the initialization vector generator (if required). Defaults to <tt>&quot;sha256&quot;</tt>.</dd>
-<dt>&quot;hash-alg&quot;</dt>
-<dd>Name of the hash algorithm to use for PBKDF algorithm Defaults to <tt>&quot;sha256&quot;</tt>.</dd>
-<dt>&quot;iter-time&quot;</dt>
-<dd>Amount of time, in milliseconds, to use for PBKDF algorithm per key slot. Defaults to <tt>2000</tt>.</dd></dl>
+
+<dl> 
+<dt><b>encrypt.format</b></dt> 
+<dd>If this is set to <b>aes</b>, the image is encrypted with 128-bit AES-CBC. The encryption key is given by the <b>encrypt.key-secret</b> parameter. This encryption format is considered to be flawed by modern cryptography standards, suffering from a number of design problems enumerated previously against the <b>qcow2</b> image format. <p>The use of this is no longer supported in system emulators. Support only remains in the command line utilities, for the purposes of data liberation and interoperability with old versions of QEMU.</p> <p>Users requiring native encryption should use the <b>qcow2</b> format instead with <b>encrypt.format=luks</b>.</p> </dd>
 </dl>
-<dl>
+
+<dl> 
+<dt><b>encrypt.key-secret</b></dt> 
+<dd>Provides the ID of a <b>secret</b> object that contains the encryption key (<b>encrypt.format=aes</b>).</dd>
 </dl>
-<dt><code>vdi</code></dt>
-<dd>VirtualBox 1.1 compatible image format. Supported options:</dd>
-<dl>
-<dl>
-<dt>&quot;static&quot;</dt>
-<dd>If this option is set to <tt>&quot;on&quot;</tt>, the image is created with metadata preallocation.</dd></dl>
+<dl> 
+<dt><b>luks</b></dt> 
+<dd>LUKS v1 encryption format, compatible with Linux dm-crypt/cryptsetup <p>Supported options:</p> </dd>
+</dl> <dl> 
+<dt><b>key-secret</b></dt> 
+<dd>Provides the ID of a <b>secret</b> object that contains the passphrase.</dd>
 </dl>
-<dl>
+
+<dl> 
+<dt><b>cipher-alg</b></dt> 
+<dd>Name of the cipher algorithm and key length. Currently defaults to <b>aes-256</b>.</dd>
 </dl>
-<dt><code>vmdk</code></dt>
-<dd>VMware 3 and 4 compatible image format. </dd>
-<pre><code>Supported options:
-&quot;backing_file&quot;
-File name of a base image (see create subcommand).
-&quot;compat6&quot;
-Create a VMDK version 6 image (instead of version 4)
-&quot;hwversion&quot;
-Specify vmdk virtual hardware version. Compat6 flag cannot be enabled
-if hwversion is specified.
-&quot;subformat&quot;
-Specifies which VMDK subformat to use. Valid options are
-&quot;monolithicSparse&quot; (default),
-&quot;monolithicFlat&quot;,
-&quot;twoGbMaxExtentSparse&quot;,
-&quot;twoGbMaxExtentFlat&quot; and
-&quot;streamOptimized&quot;.
-vpc
-VirtualPC compatible image format (VHD).
-Supported options:
-&quot;subformat&quot;
-Specifies which VHD subformat to use. Valid options are
-&quot;dynamic&quot; (default) and &quot;fixed&quot;.
-VHDX
-Hyper-V compatible image format (VHDX).
-Supported options:
-&quot;subformat&quot;
-Specifies which VHDX subformat to use. Valid options are
-&quot;dynamic&quot; (default) and &quot;fixed&quot;.
-&quot;block_state_zero&quot;
-Force use of payload blocks of type 'ZERO'.  Can be set to &quot;on&quot; (default)
-or &quot;off&quot;.  When set to &quot;off&quot;, new blocks will be created as
-&quot;PAYLOAD_BLOCK_NOT_PRESENT&quot;, which means parsers are free to return
-arbitrary data for those blocks.  Do not set to &quot;off&quot; when using
-&quot;qemu-img convert&quot; with &quot;subformat=dynamic&quot;.
-&quot;block_size&quot;
-Block size;
-min 1 MB, max 256 MB.0 means auto - calculate based on image size.&quot;log_size&quot;
-                                    Log size;
-min 1 MB.</code></pre>
-<p> Read-only formats More disk image file formats are supported in a read-only mode.</p>
-<dl>
-<dt><code>bochs</code></dt>
-<dd>Bochs images of <tt>&quot;growing&quot;</tt> type.</dd>
-<dt><code>cloop</code></dt>
+
+<dl> 
+<dt><b>cipher-mode</b></dt> 
+<dd>Name of the encryption mode to use. Currently defaults to <b>xts</b>.</dd>
+</dl>
+
+<dl> 
+<dt><b>ivgen-alg</b></dt> 
+<dd>Name of the initialization vector generator algorithm. Currently defaults to <b>plain64</b>.</dd>
+</dl>
+
+<dl> 
+<dt><b>ivgen-hash-alg</b></dt> 
+<dd>Name of the hash algorithm to use with the initialization vector generator (if required). Defaults to <b>sha256</b>.</dd>
+</dl>
+
+<dl> 
+<dt><b>hash-alg</b></dt> 
+<dd>Name of the hash algorithm to use for PBKDF algorithm Defaults to <b>sha256</b>.</dd>
+</dl>
+
+<dl> 
+<dt><b>iter-time</b></dt> 
+<dd>Amount of time, in milliseconds, to use for PBKDF algorithm per key slot. Defaults to <b>2000</b>.</dd>
+</dl>
+<dl> 
+<dt><b>vdi</b></dt> 
+<dd>VirtualBox 1.1 compatible image format. <p>Supported options:</p> </dd>
+</dl> <dl> 
+<dt><b>static</b></dt> 
+<dd>If this option is set to <b>on</b>, the image is created with metadata preallocation.</dd>
+</dl>
+<dl> 
+<dt><b>vmdk</b></dt> 
+<dd>VMware 3 and 4 compatible image format. <p>Supported options:</p> </dd>
+</dl> <dl> 
+<dt><b>backing_file</b></dt> 
+<dd>File name of a base image (see <b>create</b> subcommand).</dd>
+</dl>
+
+<dl> 
+<dt><b>compat6</b></dt> 
+<dd>Create a VMDK version 6 image (instead of version 4)</dd>
+</dl>
+
+<dl> 
+<dt><b>hwversion</b></dt> 
+<dd>Specify vmdk virtual hardware version. Compat6 flag cannot be enabled if hwversion is specified.</dd>
+</dl>
+
+<dl> 
+<dt><b>subformat</b></dt> 
+<dd>Specifies which VMDK subformat to use. Valid options are <b>monolithicSparse</b> (default), <b>monolithicFlat</b>, <b>twoGbMaxExtentSparse</b>, <b>twoGbMaxExtentFlat</b> and <b>streamOptimized</b>.</dd>
+</dl>
+<dl> 
+<dt><b>vpc</b></dt> 
+<dd>VirtualPC compatible image format (VHD). <p>Supported options:</p> </dd>
+</dl> <dl> 
+<dt><b>subformat</b></dt> 
+<dd>Specifies which VHD subformat to use. Valid options are <b>dynamic</b> (default) and <b>fixed</b>.</dd>
+</dl>
+<dl> 
+<dt><b>VHDX</b></dt> 
+<dd>Hyper-V compatible image format (VHDX). <p>Supported options:</p> </dd>
+</dl> <dl> 
+<dt><b>subformat</b></dt> 
+<dd>Specifies which VHDX subformat to use. Valid options are <b>dynamic</b> (default) and <b>fixed</b>.</dd>
+</dl> <dl> 
+<dt><b>block_state_zero</b></dt> 
+<dd>Force use of payload blocks of type 'ZERO'. Can be set to <b>on</b> (default) or <b>off</b>. When set to <b>off</b>, new blocks will be created as <b>PAYLOAD_BLOCK_NOT_PRESENT</b>, which means parsers are free to return arbitrary data for those blocks. Do not set to <b>off</b> when using <b>qemu-img convert</b> with <b>subformat=dynamic</b>.</dd>
+</dl>
+
+<dl> 
+<dt><b>block_size</b></dt> 
+<dd>Block size; min 1 MB, max 256 MB. 0 means auto-calculate based on image size.</dd>
+</dl>
+
+<dl> 
+<dt><b>log_size</b></dt> 
+<dd>Log size; min 1 MB.</dd>
+</dl>
+<h3>Read-only formats</h3>
+<p>More disk image file formats are supported in a read-only mode.</p> <dl> 
+<dt><b>bochs</b></dt> 
+<dd>Bochs images of <b>growing</b> type.</dd>
+</dl><dl> 
+<dt><b>cloop</b></dt> 
 <dd>Linux Compressed Loop image, useful only to reuse directly compressed CD-ROM images present for example in the Knoppix CD-ROMs.</dd>
-<dt><code>dmg</code></dt>
+</dl><dl> 
+<dt><b>dmg</b></dt> 
 <dd>Apple disk image.</dd>
-<dt><code>parallels</code></dt>
-<dd>Parallels disk image format.</dd></dl>
-<p> <i>Using host drives</i> In addition to disk image files, QEMU can directly access host devices. We describe here the usage for QEMU version &gt;= 0.8.3. Linux On Linux, you can directly use the host device filename instead of a disk image filename provided you have enough privileges to access it. For example, use <i>/dev/cdrom</i> to access to the CDROM.</p>
-<dl>
-<dt>&quot;CD&quot;</dt>
-<dd>You can specify a CDROM device even if no CDROM is loaded. QEMU has specific code to detect CDROM insertion or removal. CDROM ejection by the guest OS is supported. Currently only data CDs are supported.</dd>
-<dt>&quot;Floppy&quot;</dt>
-<dd>You can specify a floppy device even if no floppy is loaded. Floppy removal is currently not detected accurately (if you change floppy without doing floppy access while the floppy is not loaded, the guest OS will think that the same floppy is loaded). Use of the host&#8217;s floppy device is deprecated, and support for it will be removed in a future release.</dd>
-<dt>&quot;Hard disks&quot;</dt>
-<dd>Hard disks can be used. Normally you must specify the whole disk (<i>/dev/hdb</i> instead of <i>/dev/hdb1</i>) so that the guest OS can see it as a partitioned disk. WARNING: unless you know what you do, it is better to only make READ-ONLY accesses to the hard disk otherwise you may corrupt your host data (use the <code>-snapshot</code> command line option or modify the device permissions accordingly).</dd></dl>
-<p> Windows</p>
-<dl>
-<dt>&quot;CD&quot;</dt>
-<dd>The preferred syntax is the drive letter (e.g. <i>d:</i>). The alternate syntax <i>\.\d:</i> is supported. <i>/dev/cdrom</i> is supported as an alias to the first CDROM drive. Currently there is no specific code to handle removable media, so it is better to use the <tt>&quot;change&quot;</tt> or <tt>&quot;eject&quot;</tt> monitor commands to change or eject media.</dd>
-<dt>&quot;Hard disks&quot;</dt>
-<dd>Hard disks can be used with the syntax: <i>\.\PhysicalDriveN</i> where <i>N</i> is the drive number (0 is the first hard disk). WARNING: unless you know what you do, it is better to only make READ-ONLY accesses to the hard disk otherwise you may corrupt your host data (use the <code>-snapshot</code> command line so that the modifications are written in a temporary file).</dd></dl>
-<p> Mac OS X <i>/dev/cdrom</i> is an alias to the first CDROM. Currently there is no specific code to handle removable media, so it is better to use the <tt>&quot;change&quot;</tt> or <tt>&quot;eject&quot;</tt> monitor commands to change or eject media. <i>Virtual </i><i>FAT</i><i> disk images</i> QEMU can automatically create a virtual FAT disk image from a directory tree. In order to use it, just type: </p>
-<pre> qemu-system-x86_64 linux.img -hdb fat:/my_directory</pre>
-<p>Then you access access to all the files in the <i>/my_directory</i> directory without having to copy them in a disk image or to export them via SAMBA or NFS. The default access is <i>read-only</i>. Floppies can be emulated with the <tt>&quot;:floppy:&quot;</tt> option: </p>
-<pre> qemu-system-x86_64 linux.img -fda fat:floppy:/my_directory</pre>
-<p>A read/write support is available for testing (beta stage) with the <tt>&quot;:rw:&quot;</tt> option: </p>
-<pre> qemu-system-x86_64 linux.img -fda fat:floppy:rw:/my_directory</pre>
-<p>What you should <i>never</i> do:</p>
-<dl>
-<dt>*&lt;use non-ASCII filenames ;&gt;</dt>
-<dt>*&lt;use &quot;-snapshot&quot; together with &quot;:rw:&quot; ;&gt;</dt>
-<dt>*&lt;expect it to work when loadvm&#8217;ing ;&gt;</dt>
-<dt>*&lt;write to the FAT directory on the host system while accessing it with the guest system.&gt;</dt>
+</dl><dl> 
+<dt><b>parallels</b></dt> 
+<dd>Parallels disk image format.</dd>
+</dl><h3>Using host drives</h3>
+<p>In addition to disk image files, QEMU can directly access host devices. We describe here the usage for QEMU version &gt;= 0.8.3.</p> <h3>Linux</h3>
+<p>On Linux, you can directly use the host device filename instead of a disk image filename provided you have enough privileges to access it. For example, use <b>/dev/cdrom</b> to access to the CDROM.</p> <dl> 
+<dt><b>CD</b></dt> 
+<dd>You can specify a CDROM device even if no CDROM is loaded. QEMU has specific code to detect CDROM insertion or removal. CDROM ejection by the guest OS is supported. Currently only data CDs are supported.</dd> 
+<dt><b>Floppy</b></dt> 
+<dd>You can specify a floppy device even if no floppy is loaded. Floppy removal is currently not detected accurately (if you change floppy without doing floppy access while the floppy is not loaded, the guest OS will think that the same floppy is loaded). Use of the host's floppy device is deprecated, and support for it will be removed in a future release.</dd> 
+<dt><b>Hard disks</b></dt> 
+<dd>Hard disks can be used. Normally you must specify the whole disk (<b>/dev/hdb</b> instead of <b>/dev/hdb1</b>) so that the guest OS can see it as a partitioned disk. WARNING: unless you know what you do, it is better to only make READ-ONLY accesses to the hard disk otherwise you may corrupt your host data (use the <b>-snapshot</b> command line option or modify the device permissions accordingly).</dd> 
+<dt><b>Zoned block devices</b></dt> 
+<dd>Zoned block devices can be passed through to the guest if the emulated storage controller supports zoned storage. Use <b>--blockdev host_device,</b> <b>node-name=drive0,filename=/dev/nullb0,cache.direct=on</b> to pass through <b>/dev/nullb0</b> as <b>drive0</b>.</dd>
+</dl><h3>Windows</h3> <dl> 
+<dt><b>CD</b></dt> 
+<dd>The preferred syntax is the drive letter (e.g. <b>d:</b>). The alternate syntax <b>\\.\d:</b> is supported. <b>/dev/cdrom</b> is supported as an alias to the first CDROM drive. <p>Currently there is no specific code to handle removable media, so it is better to use the <b>change</b> or <b>eject</b> monitor commands to change or eject media.</p> </dd> 
+<dt><b>Hard disks</b></dt> 
+<dd>Hard disks can be used with the syntax: <b>\\.\PhysicalDriveN</b> where <i>N</i> is the drive number (0 is the first hard disk). <p>WARNING: unless you know what you do, it is better to only make READ-ONLY accesses to the hard disk otherwise you may corrupt your host data (use the <b>-snapshot</b> command line so that the modifications are written in a temporary file).</p> </dd>
+</dl><h3>Mac OS X</h3>
+<p><b>/dev/cdrom</b> is an alias to the first CDROM.</p>
+<p>Currently there is no specific code to handle removable media, so it is better to use the <b>change</b> or <b>eject</b> monitor commands to change or eject media.</p> <h3>Virtual FAT disk images</h3>
+<p>QEMU can automatically create a virtual FAT disk image from a directory tree. In order to use it, just type:</p> 
+<pre>qemu-system-x86_64 linux.img -hdb fat:/my_directory
+</pre>
+<p>Then you access access to all the files in the <b>/my_directory</b> directory without having to copy them in a disk image or to export them via SAMBA or NFS. The default access is <i>read-only</i>.</p>
+<p>Floppies can be emulated with the <b>:floppy:</b> option:</p> 
+<pre>qemu-system-x86_64 linux.img -fda fat:floppy:/my_directory
+</pre>
+<p>A read/write support is available for testing (beta stage) with the <b>:rw:</b> option:</p> 
+<pre>qemu-system-x86_64 linux.img -fda fat:floppy:rw:/my_directory
+</pre>
+<p>What you should <i>never</i> do:</p> <ul> <li>use non-ASCII filenames</li> <li>use &quot;-snapshot&quot; together with &quot;:rw:&quot;</li> <li>expect it to work when loadvm'ing</li> <li>write to the FAT directory on the host system while accessing it with the guest system</li>
+</ul><h3>NBD access</h3>
+<p>QEMU can access directly to block device exported using the Network Block Device protocol.</p> 
+<pre>qemu-system-x86_64 linux.img -hdb nbd://my_nbd_server.mydomain.org:1024/
+</pre>
+<p>If the NBD server is located on the same host, you can use an unix socket instead of an inet socket:</p> 
+<pre>qemu-system-x86_64 linux.img -hdb nbd+unix://?socket=/tmp/my_socket
+</pre>
+<p>In this case, the block device must be exported using <b>qemu-nbd</b>:</p> 
+<pre>qemu-nbd --socket=/tmp/my_socket my_disk.qcow2
+</pre>
+<p>The use of <b>qemu-nbd</b> allows sharing of a disk between several guests:</p> 
+<pre>qemu-nbd --socket=/tmp/my_socket --share=2 my_disk.qcow2
+</pre>
+<p>and then you can use it with two guests:</p> 
+<pre>qemu-system-x86_64 linux1.img -hdb nbd+unix://?socket=/tmp/my_socket
+qemu-system-x86_64 linux2.img -hdb nbd+unix://?socket=/tmp/my_socket
+</pre>
+<p>If the <b>nbd-server</b> uses named exports (supported since NBD 2.9.18, or with QEMU's own embedded NBD server), you must specify an export name in the URI:</p> 
+<pre>qemu-system-x86_64 -cdrom nbd://localhost/debian-500-ppc-netinst
+qemu-system-x86_64 -cdrom nbd://localhost/openSUSE-11.1-ppc-netinst
+</pre>
+<p>The URI syntax for NBD is supported since QEMU 1.3. An alternative syntax is also available. Here are some example of the older syntax:</p> 
+<pre>qemu-system-x86_64 linux.img -hdb nbd:my_nbd_server.mydomain.org:1024
+qemu-system-x86_64 linux2.img -hdb nbd:unix:/tmp/my_socket
+qemu-system-x86_64 -cdrom nbd:localhost:10809:exportname=debian-500-ppc-netinst
+</pre>
+<h3>iSCSI LUNs</h3>
+<p>iSCSI is a popular protocol used to access SCSI devices across a computer network.</p>
+<p>There are two different ways iSCSI devices can be used by QEMU.</p>
+<p>The first method is to mount the iSCSI LUN on the host, and make it appear as any other ordinary SCSI device on the host and then to access this device as a /dev/sd device from QEMU. How to do this differs between host OSes.</p>
+<p>The second method involves using the iSCSI initiator that is built into QEMU. This provides a mechanism that works the same way regardless of which host OS you are running QEMU on. This section will describe this second method of using iSCSI together with QEMU.</p>
+<p>In QEMU, iSCSI devices are described using special iSCSI URLs. URL syntax:</p> 
+<pre>iscsi://[&lt;username&gt;[%&lt;password&gt;]@]&lt;host&gt;[:&lt;port&gt;]/&lt;target-iqn-name&gt;/&lt;lun&gt;
+</pre>
+<p>Username and password are optional and only used if your target is set up using CHAP authentication for access control. Alternatively the username and password can also be set via environment variables to have these not show up in the process list:</p> 
+<pre>export LIBISCSI_CHAP_USERNAME=&lt;username&gt;
+export LIBISCSI_CHAP_PASSWORD=&lt;password&gt;
+iscsi://&lt;host&gt;/&lt;target-iqn-name&gt;/&lt;lun&gt;
+</pre>
+<p>Various session related parameters can be set via special options, either in a configuration file provided via '-readconfig' or directly on the command line.</p>
+<p>If the initiator-name is not specified qemu will use a default name of 'iqn.2008-11.org.linux-kvm[:&lt;uuid&gt;'] where &lt;uuid&gt; is the UUID of the virtual machine. If the UUID is not specified qemu will use 'iqn.2008-11.org.linux-kvm[:&lt;name&gt;'] where &lt;name&gt; is the name of the virtual machine.</p>
+<p>Setting a specific initiator name to use when logging in to the target:</p> 
+<pre>-iscsi initiator-name=iqn.qemu.test:my-initiator
+</pre>
+<p>Controlling which type of header digest to negotiate with the target:</p> 
+<pre>-iscsi header-digest=CRC32C|CRC32C-NONE|NONE-CRC32C|NONE
+</pre>
+<p>These can also be set via a configuration file:</p> 
+<pre>[iscsi]
+  user = &quot;CHAP username&quot;
+  password = &quot;CHAP password&quot;
+  initiator-name = &quot;iqn.qemu.test:my-initiator&quot;
+  # header digest is one of CRC32C|CRC32C-NONE|NONE-CRC32C|NONE
+  header-digest = &quot;CRC32C&quot;
+</pre>
+<p>Setting the target name allows different options for different targets:</p> 
+<pre>[iscsi &quot;iqn.target.name&quot;]
+  user = &quot;CHAP username&quot;
+  password = &quot;CHAP password&quot;
+  initiator-name = &quot;iqn.qemu.test:my-initiator&quot;
+  # header digest is one of CRC32C|CRC32C-NONE|NONE-CRC32C|NONE
+  header-digest = &quot;CRC32C&quot;
+</pre>
+<p>How to use a configuration file to set iSCSI configuration options:</p> 
+<pre>cat &gt;iscsi.conf &lt;&lt;EOF
+[iscsi]
+  user = &quot;me&quot;
+  password = &quot;my password&quot;
+  initiator-name = &quot;iqn.qemu.test:my-initiator&quot;
+  header-digest = &quot;CRC32C&quot;
+EOF
+qemu-system-x86_64 -drive file=iscsi://127.0.0.1/iqn.qemu.test/1 \
+  -readconfig iscsi.conf
+</pre>
+<p>How to set up a simple iSCSI target on loopback and access it via QEMU: this example shows how to set up an iSCSI target with one CDROM and one DISK using the Linux STGT software target. This target is available on Red Hat based systems as the package 'scsi-target-utils'.</p> 
+<pre>tgtd --iscsi portal=127.0.0.1:3260
+tgtadm --lld iscsi --op new --mode target --tid 1 -T iqn.qemu.test
+tgtadm --lld iscsi --mode logicalunit --op new --tid 1 --lun 1 \
+    -b /IMAGES/disk.img --device-type=disk
+tgtadm --lld iscsi --mode logicalunit --op new --tid 1 --lun 2 \
+    -b /IMAGES/cd.iso --device-type=cd
+tgtadm --lld iscsi --op bind --mode target --tid 1 -I ALL
+qemu-system-x86_64 -iscsi initiator-name=iqn.qemu.test:my-initiator \
+  -boot d -drive file=iscsi://127.0.0.1/iqn.qemu.test/1 \
+  -cdrom iscsi://127.0.0.1/iqn.qemu.test/2
+</pre>
+<h3>GlusterFS disk images</h3>
+<p>GlusterFS is a user space distributed file system.</p>
+<p>You can boot from the GlusterFS disk image with the command:</p>
+<p>URI:</p> 
+<pre>qemu-system-x86_64 -drive file=gluster[+TYPE]://[HOST}[:PORT]]/VOLUME/PATH
+                             [?socket=...][,file.debug=9][,file.logfile=...]
+</pre>
+<p>JSON:</p> 
+<pre>qemu-system-x86_64 'json:{&quot;driver&quot;:&quot;qcow2&quot;,
+                         &quot;file&quot;:{&quot;driver&quot;:&quot;gluster&quot;,
+                                  &quot;volume&quot;:&quot;testvol&quot;,&quot;path&quot;:&quot;a.img&quot;,&quot;debug&quot;:9,&quot;logfile&quot;:&quot;...&quot;,
+                                  &quot;server&quot;:[{&quot;type&quot;:&quot;tcp&quot;,&quot;host&quot;:&quot;...&quot;,&quot;port&quot;:&quot;...&quot;},
+                                            {&quot;type&quot;:&quot;unix&quot;,&quot;socket&quot;:&quot;...&quot;}]}}'
+</pre>
+<p><i>gluster</i> is the protocol.</p>
+<p><i>TYPE</i> specifies the transport type used to connect to gluster management daemon (glusterd). Valid transport types are tcp and unix. In the URI form, if a transport type isn't specified, then tcp type is assumed.</p>
+<p><i>HOST</i> specifies the server where the volume file specification for the given volume resides. This can be either a hostname or an ipv4 address. If transport type is unix, then <i>HOST</i> field should not be specified. Instead <i>socket</i> field needs to be populated with the path to unix domain socket.</p>
+<p><i>PORT</i> is the port number on which glusterd is listening. This is optional and if not specified, it defaults to port 24007. If the transport type is unix, then <i>PORT</i> should not be specified.</p>
+<p><i>VOLUME</i> is the name of the gluster volume which contains the disk image.</p>
+<p><i>PATH</i> is the path to the actual disk image that resides on gluster volume.</p>
+<p><i>debug</i> is the logging level of the gluster protocol driver. Debug levels are 0-9, with 9 being the most verbose, and 0 representing no debugging output. The default level is 4. The current logging levels defined in the gluster source are 0 - None, 1 - Emergency, 2 - Alert, 3 - Critical, 4 - Error, 5 - Warning, 6 - Notice, 7 - Info, 8 - Debug, 9 - Trace</p>
+<p><i>logfile</i> is a commandline option to mention log file path which helps in logging to the specified file and also help in persisting the gfapi logs. The default is stderr.</p>
+<p>You can create a GlusterFS disk image with the command:</p> 
+<pre>qemu-img create gluster://HOST/VOLUME/PATH SIZE
+</pre>
+<p>Examples</p> 
+<pre>qemu-system-x86_64 -drive file=gluster://1.2.3.4/testvol/a.img
+qemu-system-x86_64 -drive file=gluster+tcp://1.2.3.4/testvol/a.img
+qemu-system-x86_64 -drive file=gluster+tcp://1.2.3.4:24007/testvol/dir/a.img
+qemu-system-x86_64 -drive file=gluster+tcp://[1:2:3:4:5:6:7:8]/testvol/dir/a.img
+qemu-system-x86_64 -drive file=gluster+tcp://[1:2:3:4:5:6:7:8]:24007/testvol/dir/a.img
+qemu-system-x86_64 -drive file=gluster+tcp://server.domain.com:24007/testvol/dir/a.img
+qemu-system-x86_64 -drive file=gluster+unix:///testvol/dir/a.img?socket=/tmp/glusterd.socket
+qemu-system-x86_64 -drive file=gluster://1.2.3.4/testvol/a.img,file.debug=9,file.logfile=/var/log/qemu-gluster.log
+qemu-system-x86_64 'json:{&quot;driver&quot;:&quot;qcow2&quot;,
+                         &quot;file&quot;:{&quot;driver&quot;:&quot;gluster&quot;,
+                                  &quot;volume&quot;:&quot;testvol&quot;,&quot;path&quot;:&quot;a.img&quot;,
+                                  &quot;debug&quot;:9,&quot;logfile&quot;:&quot;/var/log/qemu-gluster.log&quot;,
+                                  &quot;server&quot;:[{&quot;type&quot;:&quot;tcp&quot;,&quot;host&quot;:&quot;1.2.3.4&quot;,&quot;port&quot;:24007},
+                                            {&quot;type&quot;:&quot;unix&quot;,&quot;socket&quot;:&quot;/var/run/glusterd.socket&quot;}]}}'
+qemu-system-x86_64 -drive driver=qcow2,file.driver=gluster,file.volume=testvol,file.path=/path/a.img,
+                                     file.debug=9,file.logfile=/var/log/qemu-gluster.log,
+                                     file.server.0.type=tcp,file.server.0.host=1.2.3.4,file.server.0.port=24007,
+                                     file.server.1.type=unix,file.server.1.socket=/var/run/glusterd.socket
+</pre>
+<h3>Secure Shell (ssh) disk images</h3>
+<p>You can access disk images located on a remote ssh server by using the ssh protocol:</p> 
+<pre>qemu-system-x86_64 -drive file=ssh://[USER@]SERVER[:PORT]/PATH[?host_key_check=HOST_KEY_CHECK]
+</pre>
+<p>Alternative syntax using properties:</p> 
+<pre>qemu-system-x86_64 -drive file.driver=ssh[,file.user=USER],file.host=SERVER[,file.port=PORT],file.path=PATH[,file.host_key_check=HOST_KEY_CHECK]
+</pre>
+<p><i>ssh</i> is the protocol.</p>
+<p><i>USER</i> is the remote user. If not specified, then the local username is tried.</p>
+<p><i>SERVER</i> specifies the remote ssh server. Any ssh server can be used, but it must implement the sftp-server protocol. Most Unix/Linux systems should work without requiring any extra configuration.</p>
+<p><i>PORT</i> is the port number on which sshd is listening. By default the standard ssh port (22) is used.</p>
+<p><i>PATH</i> is the path to the disk image.</p>
+<p>The optional <i>HOST_KEY_CHECK</i> parameter controls how the remote host's key is checked. The default is <b>yes</b> which means to use the local <b>.ssh/known_hosts</b> file. Setting this to <b>no</b> turns off known-hosts checking. Or you can check that the host key matches a specific fingerprint. The fingerprint can be provided in <b>md5</b>, <b>sha1</b>, or <b>sha256</b> format, however, it is strongly recommended to only use <b>sha256</b>, since the other options are considered insecure by modern standards. The fingerprint value must be given as a hex encoded string:</p> 
+<pre>host_key_check=sha256:04ce2ae89ff4295a6b9c4111640bdcb3297858ee55cb434d9dd88796e93aa795
+</pre>
+<p>The key string may optionally contain &quot;:&quot; separators between each pair of hex digits.</p>
+<p>The <b>$HOME/.ssh/known_hosts</b> file contains the base64 encoded host keys. These can be converted into the format needed for QEMU using a command such as:</p> 
+<pre>$ for key in `grep 10.33.8.112 known_hosts | awk '{print $3}'`
+  do
+    echo $key | base64 -d | sha256sum
+  done
+  6c3aa525beda9dc83eadfbd7e5ba7d976ecb59575d1633c87cd06ed2ed6e366f  -
+  12214fd9ea5b408086f98ecccd9958609bd9ac7c0ea316734006bc7818b45dc8  -
+  d36420137bcbd101209ef70c3b15dc07362fbe0fa53c5b135eba6e6afa82f0ce  -
+</pre>
+<p>Note that there can be multiple keys present per host, each with different key ciphers. Care is needed to pick the key fingerprint that matches the cipher QEMU will negotiate with the remote server.</p>
+<p>Currently authentication must be done using ssh-agent. Other authentication methods may be supported in future.</p>
+<p>Note: Many ssh servers do not support an <b>fsync</b>-style operation. The ssh driver cannot guarantee that disk flush requests are obeyed, and this causes a risk of disk corruption if the remote server or network goes down during writes. The driver will print a warning when <b>fsync</b> is not supported:</p> 
+<pre>warning: ssh server ssh.example.com:22 does not support fsync
+</pre>
+<p>With sufficiently new versions of libssh and OpenSSH, <b>fsync</b> is supported.</p> <h3>NVMe disk images</h3>
+<p>NVM Express (NVMe) storage controllers can be accessed directly by a userspace driver in QEMU. This bypasses the host kernel file system and block layers while retaining QEMU block layer functionalities, such as block jobs, I/O throttling, image formats, etc. Disk I/O performance is typically higher than with <b>-drive file=/dev/sda</b> using either thread pool or linux-aio.</p>
+<p>The controller will be exclusively used by the QEMU process once started. To be able to share storage between multiple VMs and other applications on the host, please use the file based protocols.</p>
+<p>Before starting QEMU, bind the host NVMe controller to the host vfio-pci driver. For example:</p> 
+<pre># modprobe vfio-pci
+# lspci -n -s 0000:06:0d.0
+06:0d.0 0401: 1102:0002 (rev 08)
+# echo 0000:06:0d.0 &gt; /sys/bus/pci/devices/0000:06:0d.0/driver/unbind
+# echo 1102 0002 &gt; /sys/bus/pci/drivers/vfio-pci/new_id
+# qemu-system-x86_64 -drive file=nvme://HOST:BUS:SLOT.FUNC/NAMESPACE
+</pre>
+<p>Alternative syntax using properties:</p> 
+<pre>qemu-system-x86_64 -drive file.driver=nvme,file.device=HOST:BUS:SLOT.FUNC,file.namespace=NAMESPACE
+</pre>
+<p><i>HOST</i>:<i>BUS</i>:<i>SLOT</i>.<i>FUNC</i> is the NVMe controller's PCI device address on the host.</p>
+<p><i>NAMESPACE</i> is the NVMe namespace number, starting from 1.</p> <h3>Disk image file locking</h3>
+<p>By default, QEMU tries to protect image files from unexpected concurrent access, as long as it's supported by the block protocol driver and host operating system. If multiple QEMU processes (including QEMU emulators and utilities) try to open the same image with conflicting accessing modes, all but the first one will get an error.</p>
+<p>This feature is currently supported by the file protocol on Linux with the Open File Descriptor (OFD) locking API, and can be configured to fall back to POSIX locking if the POSIX host doesn't support Linux OFD locking.</p>
+<p>To explicitly enable image locking, specify &quot;locking=on&quot; in the file protocol driver options. If OFD locking is not possible, a warning will be printed and the POSIX locking API will be used. In this case there is a risk that the lock will get silently lost when doing hot plugging and block jobs, due to the shortcomings of the POSIX locking API.</p>
+<p>QEMU transparently handles lock handover during shared storage migration. For shared virtual disk images between multiple VMs, the &quot;share-rw&quot; device option should be used.</p>
+<p>By default, the guest has exclusive write access to its disk image. If the guest can safely share the disk image with other writers the <b>-device ...,share-rw=on</b> parameter can be used. This is only safe if the guest is running software, such as a cluster file system, that coordinates disk accesses to avoid corruption.</p>
+<p>Note that share-rw=on only declares the guest's ability to share the disk. Some QEMU features, such as image file formats, require exclusive write access to the disk image and this is unaffected by the share-rw=on option.</p>
+<p>Alternatively, locking can be fully disabled by &quot;locking=off&quot; block device option. In the command line, the option is usually in the form of &quot;file.locking=off&quot; as the protocol driver is normally placed as a &quot;file&quot; child under a format driver. For example:</p> 
+<pre>-blockdev driver=qcow2,file.filename=/path/to/image,file.locking=off,file.driver=file
+</pre>
+<p>To check if image locking is active, check the output of the &quot;lslocks&quot; command on host and see if there are locks held by the QEMU process on the image file. More than one byte could be locked by the QEMU instance, each byte of which reflects a particular permission that is acquired or protected by the running block driver.</p> <h3>Filter drivers</h3>
+<p>QEMU supports several filter drivers, which don't store any data, but perform some additional tasks, hooking io requests.</p> <dl> 
+<dt><b>preallocate</b></dt> 
+<dd>The preallocate filter driver is intended to be inserted between format and protocol nodes and preallocates some additional space (expanding the protocol file) when writing past the file’s end. This can be useful for file-systems with slow allocation. <p>Supported options:</p> </dd>
+</dl> <dl> 
+<dt><b>prealloc-align</b></dt> 
+<dd>On preallocation, align the file length to this value (in bytes), default 1M.</dd>
 </dl>
-<p> <i></i><i>NBD</i><i> access</i> QEMU can access directly to block device exported using the Network Block Device protocol. </p>
-<pre> qemu-system-x86_64 linux.img -hdb <a href="nbd://my_nbd_server.mydomain.org:1024/">nbd://my_nbd_server.mydomain.org:1024/</a></pre>
-<p>If the NBD server is located on the same host, you can use an unix socket instead of an inet socket: </p>
-<pre> qemu-system-x86_64 linux.img -hdb nbd+<a href="unix://?socket=/tmp/my_socket">unix://?socket=/tmp/my_socket</a></pre>
-<p>In this case, the block device must be exported using qemu-nbd: </p>
-<pre> qemu-nbd --socket=/tmp/my_socket my_disk.qcow2</pre>
-<p>The use of qemu-nbd allows sharing of a disk between several guests: </p>
-<pre> qemu-nbd --socket=/tmp/my_socket --share=2 my_disk.qcow2</pre>
-<p>and then you can use it with two guests: </p>
-<pre> qemu-system-x86_64 linux1.img -hdb nbd+<a href="unix://?socket=/tmp/my_socket">unix://?socket=/tmp/my_socket</a>
- qemu-system-x86_64 linux2.img -hdb nbd+<a href="unix://?socket=/tmp/my_socket">unix://?socket=/tmp/my_socket</a></pre>
-<p>If the nbd-server uses named exports (supported since NBD 2.9.18, or with QEMU&#8216;s own embedded NBD server), you must specify an export name in the URI: </p>
-<pre> qemu-system-x86_64 -cdrom <a href="nbd://localhost/debian-500-ppc-netinst">nbd://localhost/debian-500-ppc-netinst</a>
- qemu-system-x86_64 -cdrom <a href="nbd://localhost/openSUSE-11.1-ppc-netinst">nbd://localhost/openSUSE-11.1-ppc-netinst</a></pre>
-<p>The URI syntax for NBD is supported since QEMU 1.3. An alternative syntax is also available. Here are some example of the older syntax: </p>
-<pre> qemu-system-x86_64 linux.img -hdb nbd:my_nbd_server.mydomain.org:1024
- qemu-system-x86_64 linux2.img -hdb nbd:unix:/tmp/my_socket
- qemu-system-x86_64 -cdrom nbd:localhost:10809:exportname=debian-500-ppc-netinst</pre>
-<p><i>Sheepdog disk images</i> Sheepdog is a distributed storage system for QEMU. It provides highly available block level storage volumes that can be attached to QEMU-based virtual machines. You can create a Sheepdog disk image with the command: </p>
-<pre> qemu-img create sheepdog:///&lt;image&gt; &lt;size&gt;</pre>
-<p>where <i>image</i> is the Sheepdog image name and <i>size</i> is its size. To import the existing <i>filename</i> to Sheepdog, you can use a convert command. </p>
-<pre> qemu-img convert &lt;filename&gt; sheepdog:///&lt;image&gt;</pre>
-<p>You can boot from the Sheepdog disk image with the command: </p>
-<pre> qemu-system-x86_64 sheepdog:///&lt;image&gt;</pre>
-<p>You can also create a snapshot of the Sheepdog image like qcow2. </p>
-<pre> qemu-img snapshot -c &lt;tag&gt; sheepdog:///&lt;image&gt;</pre>
-<p>where <i>tag</i> is a tag name of the newly created snapshot. To boot from the Sheepdog snapshot, specify the tag name of the snapshot. </p>
-<pre> qemu-system-x86_64 sheepdog:///&lt;image&gt;#&lt;tag&gt;</pre>
-<p>You can create a cloned image from the existing snapshot. </p>
-<pre> qemu-img create -b sheepdog:///&lt;base&gt;#&lt;tag&gt; sheepdog:///&lt;image&gt;</pre>
-<p>where <i>base</i> is an image name of the source snapshot and <i>tag</i> is its tag name. You can use an unix socket instead of an inet socket: </p>
-<pre> qemu-system-x86_64 sheepdog+<a href="unix:///">unix:///</a>&lt;image&gt;?socket=&lt;path&gt;</pre>
-<p>If the Sheepdog daemon doesn&#8217;t run on the local host, you need to specify one of the Sheepdog servers to connect to. </p>
-<pre> qemu-img create sheepdog://&lt;hostname&gt;:&lt;port&gt;/&lt;image&gt; &lt;size&gt;
- qemu-system-x86_64 sheepdog://&lt;hostname&gt;:&lt;port&gt;/&lt;image&gt;</pre>
-<p><i>iSCSI LUNs</i> iSCSI is a popular protocol used to access SCSI devices across a computer network. There are two different ways iSCSI devices can be used by QEMU. The first method is to mount the iSCSI LUN on the host, and make it appear as any other ordinary SCSI device on the host and then to access this device as a /dev/sd device from QEMU. How to do this differs between host OSes. The second method involves using the iSCSI initiator that is built into QEMU. This provides a mechanism that works the same way regardless of which host OS you are running QEMU on. This section will describe this second method of using iSCSI together with QEMU. In QEMU, iSCSI devices are described using special iSCSI URLs </p>
-<pre> URL syntax:
- <a href="iscsi://[">iscsi://[</a>&lt;username&gt;[%&lt;password&gt;]@]&lt;host&gt;[:&lt;port&gt;]/&lt;target-iqn-name&gt;/&lt;lun&gt;</pre>
-<p>Username and password are optional and only used if your target is set up using CHAP authentication for access control. Alternatively the username and password can also be set via environment variables to have these not show up in the process list </p>
-<pre> export LIBISCSI_CHAP_USERNAME=&lt;username&gt;
- export LIBISCSI_CHAP_PASSWORD=&lt;password&gt;
- iscsi://&lt;host&gt;/&lt;target-iqn-name&gt;/&lt;lun&gt;</pre>
-<p>Various session related parameters can be set via special options, either in a configuration file provided via &#8216;-readconfig&#8217; or directly on the command line. If the initiator-name is not specified qemu will use a default name of &#8216;iqn.2008-11.org.linux-kvm[:&lt;uuid&gt;&#8217;] where &lt;uuid&gt; is the UUID of the virtual machine. If the UUID is not specified qemu will use &#8216;iqn.2008-11.org.linux-kvm[:&lt;name&gt;&#8217;] where &lt;name&gt; is the name of the virtual machine. </p>
-<pre> Setting a specific initiator name to use when logging in to the target
- -iscsi initiator-name=iqn.qemu.test:my-initiator
- Controlling which type of header digest to negotiate with the target
- -iscsi header-digest=CRC32C|CRC32C-NONE|NONE-CRC32C|NONE</pre>
-<p>These can also be set via a configuration file [iscsi]<br/>
-user = &quot;CHAP username&quot;<br/>
-password = &quot;CHAP password&quot;<br/>
-initiator-name = &quot;iqn.qemu.test:my-initiator&quot;<br/>
-# header digest is one of CRC32C|CRC32C-NONE|NONE-CRC32C|NONE<br/>
-header-digest = &quot;CRC32C&quot; Setting the target name allows different options for different targets [iscsi &quot;iqn.target.name&quot;]<br/>
-user = &quot;CHAP username&quot;<br/>
-password = &quot;CHAP password&quot;<br/>
-initiator-name = &quot;iqn.qemu.test:my-initiator&quot;<br/>
-# header digest is one of CRC32C|CRC32C-NONE|NONE-CRC32C|NONE<br/>
-header-digest = &quot;CRC32C&quot; Howto use a configuration file to set iSCSI configuration options: </p>
-<pre> cat &gt;iscsi.conf &lt;&lt;EOF
- [iscsi]
- user = &quot;me&quot;
- password = &quot;my password&quot;
- initiator-name = &quot;iqn.qemu.test:my-initiator&quot;
- header-digest = &quot;CRC32C&quot;
- EOF
- qemu-system-x86_64 -drive file=<a href="iscsi://127.0.0.1/iqn.qemu.test/1">iscsi://127.0.0.1/iqn.qemu.test/1</a> \
- -readconfig iscsi.conf</pre>
-<p>How to set up a simple iSCSI target on loopback and access it via QEMU: </p>
-<pre> This example shows how to set up an iSCSI target with one CDROM and one DISK
- using the Linux STGT software target. This target is available on Red Hat based
- systems as the package 'scsi-target-utils'.
- tgtd --iscsi portal=127.0.0.1:3260
- tgtadm --lld iscsi --op new --mode target --tid 1 -T iqn.qemu.test
- tgtadm --lld iscsi --mode logicalunit --op new --tid 1 --lun 1 \
- -b /IMAGES/disk.img --device-type=disk
- tgtadm --lld iscsi --mode logicalunit --op new --tid 1 --lun 2 \
- -b /IMAGES/cd.iso --device-type=cd
- tgtadm --lld iscsi --op bind --mode target --tid 1 -I ALL
- qemu-system-x86_64 -iscsi initiator-name=iqn.qemu.test:my-initiator \
- -boot d -drive file=<a href="iscsi://127.0.0.1/iqn.qemu.test/1">iscsi://127.0.0.1/iqn.qemu.test/1</a> \
- -cdrom <a href="iscsi://127.0.0.1/iqn.qemu.test/2">iscsi://127.0.0.1/iqn.qemu.test/2</a></pre>
-<p><i>GlusterFS disk images</i> GlusterFS is a user space distributed file system. You can boot from the GlusterFS disk image with the command: </p>
-<pre> URI:
- qemu-system-x86_64 -drive file=gluster[+&lt;type&gt;]://[&lt;host&gt;[:&lt;port&gt;]]/&lt;volume&gt;/&lt;path&gt;
- [?socket=...][,file.debug=9][,file.logfile=...]
- JSON:
- qemu-system-x86_64 'json:{&quot;driver&quot;:&quot;qcow2&quot;,
- &quot;file&quot;:{&quot;driver&quot;:&quot;gluster&quot;,
- &quot;volume&quot;:&quot;testvol&quot;,&quot;path&quot;:&quot;a.img&quot;,&quot;debug&quot;:9,&quot;logfile&quot;:&quot;...&quot;,
- &quot;server&quot;:[{&quot;type&quot;:&quot;tcp&quot;,&quot;host&quot;:&quot;...&quot;,&quot;port&quot;:&quot;...&quot;},
- {&quot;type&quot;:&quot;unix&quot;,&quot;socket&quot;:&quot;...&quot;}]}}'</pre>
-<p><i>gluster</i> is the protocol. <i>type</i> specifies the transport type used to connect to gluster management daemon (glusterd). Valid transport types are tcp and unix. In the URI form, if a transport type isn&#8217;t specified, then tcp type is assumed. <i>host</i> specifies the server where the volume file specification for the given volume resides. This can be either a hostname or an ipv4 address. If transport type is unix, then <i>host</i> field should not be specified. Instead <i>socket</i> field needs to be populated with the path to unix domain socket. <i>port</i> is the port number on which glusterd is listening. This is optional and if not specified, it defaults to port 24007. If the transport type is unix, then <i>port</i> should not be specified. <i>volume</i> is the name of the gluster volume which contains the disk image. <i>path</i> is the path to the actual disk image that resides on gluster volume. <i>debug</i> is the logging level of the gluster protocol driver. Debug levels are 0-9, with 9 being the most verbose, and 0 representing no debugging output. The default level is 4. The current logging levels defined in the gluster source are 0 &#8211; None, 1 &#8211; Emergency, 2 &#8211; Alert, 3 &#8211; Critical, 4 &#8211; Error, 5 &#8211; Warning, 6 &#8211; Notice, 7 &#8211; Info, 8 &#8211; Debug, 9 &#8211; Trace <i>logfile</i> is a commandline option to mention log file path which helps in logging to the specified file and also help in persisting the gfapi logs. The default is stderr. You can create a GlusterFS disk image with the command: </p>
-<pre> qemu-img create gluster://&lt;host&gt;/&lt;volume&gt;/&lt;path&gt; &lt;size&gt;</pre>
-<p>Examples </p>
-<pre> qemu-system-x86_64 -drive file=gluster://1.2.3.4/testvol/a.img
- qemu-system-x86_64 -drive file=gluster+<a href="tcp://1.2.3.4/testvol/a.img">tcp://1.2.3.4/testvol/a.img</a>
- qemu-system-x86_64 -drive file=gluster+<a href="tcp://1.2.3.4:24007/testvol/dir/a.img">tcp://1.2.3.4:24007/testvol/dir/a.img</a>
- qemu-system-x86_64 -drive file=gluster+<a href="tcp://[1:2:3:4:5:6:7:8]/testvol/dir/a.img">tcp://[1:2:3:4:5:6:7:8]/testvol/dir/a.img</a>
- qemu-system-x86_64 -drive file=gluster+<a href="tcp://[1:2:3:4:5:6:7:8]:24007/testvol/dir/a.img">tcp://[1:2:3:4:5:6:7:8]:24007/testvol/dir/a.img</a>
- qemu-system-x86_64 -drive file=gluster+<a href="tcp://server.domain.com:24007/testvol/dir/a.img">tcp://server.domain.com:24007/testvol/dir/a.img</a>
- qemu-system-x86_64 -drive file=gluster+<a href="unix:///testvol/dir/a.img?socket=/tmp/glusterd.socket">unix:///testvol/dir/a.img?socket=/tmp/glusterd.socket</a>
- qemu-system-x86_64 -drive file=gluster+<a href="rdma://1.2.3.4:24007/testvol/a.img">rdma://1.2.3.4:24007/testvol/a.img</a>
- qemu-system-x86_64 -drive file=gluster://1.2.3.4/testvol/a.img,file.debug=9,file.logfile=/var/log/qemu-gluster.log
- qemu-system-x86_64 'json:{&quot;driver&quot;:&quot;qcow2&quot;,
- &quot;file&quot;:{&quot;driver&quot;:&quot;gluster&quot;,
- &quot;volume&quot;:&quot;testvol&quot;,&quot;path&quot;:&quot;a.img&quot;,
- &quot;debug&quot;:9,&quot;logfile&quot;:&quot;/var/log/qemu-gluster.log&quot;,
- &quot;server&quot;:[{&quot;type&quot;:&quot;tcp&quot;,&quot;host&quot;:&quot;1.2.3.4&quot;,&quot;port&quot;:24007},
- {&quot;type&quot;:&quot;unix&quot;,&quot;socket&quot;:&quot;/var/run/glusterd.socket&quot;}]}}'
- qemu-system-x86_64 -drive driver=qcow2,file.driver=gluster,file.volume=testvol,file.path=/path/a.img,
- file.debug=9,file.logfile=/var/log/qemu-gluster.log,
- file.server.0.type=tcp,file.server.0.host=1.2.3.4,file.server.0.port=24007,
- file.server.1.type=unix,file.server.1.socket=/var/run/glusterd.socket</pre>
-<p><i>Secure Shell (ssh) disk images</i> You can access disk images located on a remote ssh server by using the ssh protocol: </p>
-<pre> qemu-system-x86_64 -drive file=<a href="ssh://[">ssh://[</a>&lt;user&gt;@]&lt;server&gt;[:&lt;port&gt;]/&lt;path&gt;[?host_key_check=&lt;host_key_check&gt;]</pre>
-<p>Alternative syntax using properties: </p>
-<pre> qemu-system-x86_64 -drive file.driver=ssh[,file.user=&lt;user&gt;],file.host=&lt;server&gt;[,file.port=&lt;port&gt;],file.path=&lt;path&gt;[,file.host_key_check=&lt;host_key_check&gt;]</pre>
-<p><i>ssh</i> is the protocol. <i>user</i> is the remote user. If not specified, then the local username is tried. <i>server</i> specifies the remote ssh server. Any ssh server can be used, but it must implement the sftp-server protocol. Most Unix/Linux systems should work without requiring any extra configuration. <i>port</i> is the port number on which sshd is listening. By default the standard ssh port (22) is used. <i>path</i> is the path to the disk image. The optional <i>host_key_check</i> parameter controls how the remote host&#8217;s key is checked. The default is <tt>&quot;yes&quot;</tt> which means to use the local <i>.ssh/known_hosts</i> file. Setting this to <tt>&quot;no&quot;</tt> turns off known-hosts checking. Or you can check that the host key matches a specific fingerprint: <tt>&quot;host_key_check=md5:78:45:8e:14:57:4f:d5:45:83:0a:0e:f3:49:82:c9:c8&quot;</tt> (<tt>&quot;sha1:&quot;</tt> can also be used as a prefix, but note that OpenSSH tools only use MD5 to print fingerprints). Currently authentication must be done using ssh-agent. Other authentication methods may be supported in future. Note: Many ssh servers do not support an <tt>&quot;fsync&quot;</tt>-style operation. The ssh driver cannot guarantee that disk flush requests are obeyed, and this causes a risk of disk corruption if the remote server or network goes down during writes. The driver will print a warning when <tt>&quot;fsync&quot;</tt> is not supported: warning: ssh server <tt>&quot;ssh.example.com:22&quot;</tt> does not support fsync With sufficiently new versions of libssh and OpenSSH, <tt>&quot;fsync&quot;</tt> is supported. <i>NVMe disk images</i> NVM Express (NVMe) storage controllers can be accessed directly by a userspace driver in QEMU. This bypasses the host kernel file system and block layers while retaining QEMU block layer functionalities, such as block jobs, I/O throttling, image formats, etc. Disk I/O performance is typically higher than with <tt>&quot;-drive file=/dev/sda&quot;</tt> using either thread pool or linux-aio. The controller will be exclusively used by the QEMU process once started. To be able to share storage between multiple VMs and other applications on the host, please use the file based protocols. Before starting QEMU, bind the host NVMe controller to the host vfio-pci driver. For example: </p>
-<pre> # modprobe vfio-pci
- # lspci -n -s 0000:06:0d.0
- 06:0d.0 0401: 1102:0002 (rev 08)
- # echo 0000:06:0d.0 &gt; /sys/bus/pci/devices/0000:06:0d.0/driver/unbind
- # echo 1102 0002 &gt; /sys/bus/pci/drivers/vfio-pci/new_id
- # qemu-system-x86_64 -drive file=nvme://&lt;host&gt;:&lt;bus&gt;:&lt;slot&gt;.&lt;func&gt;/&lt;namespace&gt;</pre>
-<p>Alternative syntax using properties: </p>
-<pre> qemu-system-x86_64 -drive file.driver=nvme,file.device=&lt;host&gt;:&lt;bus&gt;:&lt;slot&gt;.&lt;func&gt;,file.namespace=&lt;namespace&gt;</pre>
-<p><i>host</i>:<i>bus</i>:<i>slot</i>.<i>func</i> is the NVMe controller&#8217;s PCI device address on the host. <i>namespace</i> is the NVMe namespace number, starting from 1. <i>Disk image file locking</i> By default, QEMU tries to protect image files from unexpected concurrent access, as long as it&#8217;s supported by the block protocol driver and host operating system. If multiple QEMU processes (including QEMU emulators and utilities) try to open the same image with conflicting accessing modes, all but the first one will get an error. This feature is currently supported by the file protocol on Linux with the Open File Descriptor (OFD) locking API, and can be configured to fall back to POSIX locking if the POSIX host doesn&#8217;t support Linux OFD locking. To explicitly enable image locking, specify &#8220;locking=on&#8221; in the file protocol driver options. If OFD locking is not possible, a warning will be printed and the POSIX locking API will be used. In this case there is a risk that the lock will get silently lost when doing hot plugging and block jobs, due to the shortcomings of the POSIX locking API. QEMU transparently handles lock handover during shared storage migration. For shared virtual disk images between multiple VMs, the &#8220;share-rw&#8221; device option should be used. By default, the guest has exclusive write access to its disk image. If the guest can safely share the disk image with other writers the <tt>&quot;-device ...,share-rw=on&quot;</tt> parameter can be used. This is only safe if the guest is running software, such as a cluster file system, that coordinates disk accesses to avoid corruption. Note that share-rw=on only declares the guest&#8217;s ability to share the disk. Some QEMU features, such as image file formats, require exclusive write access to the disk image and this is unaffected by the share-rw=on option. Alternatively, locking can be fully disabled by &#8220;locking=off&#8221; block device option. In the command line, the option is usually in the form of &#8220;file.locking=off&#8221; as the protocol driver is normally placed as a &#8220;file&#8221; child under a format driver. For example: </p>
-<pre><code>&quot;-blockdev driver=qcow2,file.filename=/path/to/image,file.locking=off,file.driver=file&quot;</code></pre>
-<p> To check if image locking is active, check the output of the &#8220;lslocks&#8221; command on host and see if there are locks held by the QEMU process on the image file. More than one byte could be locked by the QEMU instance, each byte of which reflects a particular permission that is acquired or protected by the running block driver.</p>
-<h2>See Also</h2>
-<p>The HTML documentation of QEMU for more precise information and Linux user mode emulator invocation.</p>
-<h2>Author</h2>
-<p>Fabrice Bellard and the QEMU Project developers</p>
+
+<dl> 
+<dt><b>prealloc-size</b></dt> 
+<dd>How much to preallocate (in bytes), default 128M.</dd>
 </dl>
+<h2>SEE ALSO</h2>
+<p>The HTML documentation of QEMU for more precise information and Linux user mode emulator invocation.</p> <h2>Author</h2>
+<p>Fabrice Bellard and the QEMU Project developers</p> <h2>Copyright</h2>
+<p>2026, The QEMU Project Developers</p>
