@@ -7,798 +7,1035 @@ url: "/docs/linux/man/8-xfs_db/"
 description: "xfs_db – debug an XFS filesystem"
 ---
 
-<p>xfs_db &#8211; debug an XFS filesystem</p>
-<h2>Synopsis</h2>
-<p><code>xfs_db</code> [ <code>-c</code> <i>cmd</i> ] &#8230; [ <code>-i</code>|<code>r</code>|<code>x</code>|<code>F</code> ] [ <code>-f</code> ] [ <code>-l</code> <i>logdev</i> ] [ <code>-p</code> <i>progname</i> ] <i>device</i><br/>
- <code>xfs_db -V</code></p>
-<h2>Description</h2>
-<p><code>xfs_db</code> is used to examine an XFS filesystem. Under rare circumstances it can also be used to modify an XFS filesystem, but that task is normally left to <code><a href="/docs/linux/man/8-xfs_repair/">xfs_repair</a></code>(8) or to scripts such as <code><a href="/docs/linux/man/8-xfs_admin/">xfs_admin</a></code>(8) that run <code>xfs_db</code>. </p>
-<h2>Options</h2>
-<dl>
-<dt><code>-c</code><i> cmd</i></dt>
-<dd><code>xfs_db</code> commands may be run interactively (the default) or as arguments on the command line. Multiple <code>-c</code> arguments may be given. The commands are run in the sequence given, then the program exits.</dd>
-<dt><code>-f</code></dt>
-<dd>Specifies that the filesystem image to be processed is stored in a regular file at <i>device</i> (see the <code><a href="/docs/linux/man/8-mkfs-xfs/">mkfs.xfs</a></code>(8) <code>-d</code> <i>file</i> option). This might happen if an image copy of a filesystem has been made into an ordinary file with <code><a href="/docs/linux/man/8-xfs_copy/">xfs_copy</a></code>(8).</dd>
-<dt><code>-F</code></dt>
-<dd>Specifies that we want to continue even if the superblock magic is not correct. For use in <code>xfs_metadump</code>.</dd>
-<dt><code>-i</code></dt>
-<dd>Allows execution on a mounted filesystem, provided it is mounted read-only. Useful for shell scripts which must only operate on filesystems in a guaranteed consistent state (either unmounted or mounted read-only). These semantics are slightly different to that of the <code>-r</code> option.</dd>
-<dt><code>-l</code><i> logdev</i></dt>
-<dd>Specifies the device where the filesystems external log resides. Only for those filesystems which use an external log. See the <code><a href="/docs/linux/man/8-mkfs-xfs/">mkfs.xfs</a></code>(8) <code>-l</code> option, and refer to <code><a href="/docs/linux/man/5-xfs/">xfs</a></code>(5) for a detailed description of the XFS log.</dd>
-<dt><code>-p</code><i> progname</i></dt>
-<dd>Set the program name to <i>progname</i> for prompts and some error messages, the default value is <code>xfs_db</code>.</dd>
-<dt><code>-r</code></dt>
-<dd>Open <i>device</i> or <i>filename</i> read-only. This option is required if the filesystem is mounted. It is only necessary to omit this flag if a command that changes data (<code>write</code>, <code>blocktrash</code>, <code>crc</code>) is to be used.</dd>
-<dt><code>-x</code></dt>
-<dd>Specifies expert mode. This enables the (<code>write</code>, <code>blocktrash</code>, <code>crc</code> invalidate/revalidate) commands.</dd>
-<dt><code>-V</code></dt>
-<dd>Prints the version number and exits.</dd></dl>
-<h2>Concepts</h2>
-<p><code>xfs_db</code> commands can be broken up into two classes. Most commands are for the navigation and display of data structures in the filesystem. Other commands are for scanning the filesystem in some way. </p>
-<p> Commands which are used to navigate the filesystem structure take arguments which reflect the names of filesystem structure fields. There can be multiple field names separated by dots when the underlying structures are nested, as in C. The field names can be indexed (as an array index) if the underlying field is an array. The array indices can be specified as a range, two numbers separated by a dash. </p>
-<p> <code>xfs_db</code> maintains a current address in the filesystem. The granularity of the address is a filesystem structure. This can be a filesystem block, an inode or quota (smaller than a filesystem block), or a directory block (could be larger than a filesystem block). There are a variety of commands to set the current address. Associated with the current address is the current data type, which is the structural type of this data. Commands which follow the structure of the filesystem always set the type as well as the address. Commands which examine pieces of an individual file (inode) need the current inode to be set, this is done with the <code>inode</code> command. </p>
-<p> The current address/type information is actually maintained in a stack that can be explicitly manipulated with the <code>push</code>, <code>pop</code>, and <code>stack</code> commands. This allows for easy examination of a nested filesystem structure. Also, the last several locations visited are stored in a ring buffer which can be manipulated with the <code>forward</code>, <code>back</code>, and <code>ring</code> commands. </p>
-<p> XFS filesystems are divided into a small number of allocation groups. <code>xfs_db</code> maintains a notion of the current allocation group which is manipulated by some commands. The initial allocation group is 0.</p>
-<h2>Commands</h2>
-<p>Many commands have extensive online help. Use the <code>help</code> command for more details on any command.</p>
-<dl>
-<dt><code>a</code></dt>
-<dd>See the <code>addr</code> command.</dd>
-<dt><code>ablock</code><i> filoff</i></dt>
-<dd>Set current address to the offset <i>filoff</i> (a filesystem block number) in the attribute area of the current inode.</dd>
-<dt><code>addr [</code><i>field-expression</i><code>]</code></dt>
-<dd>Set current address to the value of the <i>field-expression</i>. This is used to &quot;follow&quot; a reference in one structure to the object being referred to. If no argument is given, the current address is printed.</dd>
-<dt><code>agf [</code><i>agno</i><code>]</code></dt>
-<dd>Set current address to the AGF block for allocation group <i>agno</i>. If no argument is given, use the current allocation group.</dd>
-<dt><code>agfl [</code><i>agno</i><code>]</code></dt>
-<dd>Set current address to the AGFL block for allocation group <i>agno</i>. If no argument is given, use the current allocation group.</dd>
-<dt><code>agi [</code><i>agno</i><code>]</code></dt>
-<dd>Set current address to the AGI block for allocation group <i>agno</i>. If no argument is given, use the current allocation group.</dd>
-<dt><code>b</code></dt>
-<dd>See the <code>back</code> command.</dd>
-<dt><code>back</code></dt>
-<dd>Move to the previous location in the position ring.</dd>
-<dt><code>blockfree</code></dt>
-<dd>Free block usage information collected by the last execution of the <code>blockget</code> command. This must be done before another <code>blockget</code> command can be given, presumably with different arguments than the previous one.</dd>
-<dt><code>blockget [-npvs] [-b </code><i>bno</i><code>] &#8230; [-i </code><i>ino</i><code>] &#8230;</code></dt>
-<dd>Get block usage and check filesystem consistency. The information is saved for use by a subsequent <code>blockuse</code>, <code>ncheck</code>, or <code>blocktrash</code> command.</dd>
-<dl>
-<dl>
-<dt><code>-b</code></dt>
-<dd>is used to specify filesystem block numbers about which verbose information should be printed.</dd>
-<dt><code>-i</code></dt>
-<dd>is used to specify inode numbers about which verbose information should be printed.</dd>
-<dt><code>-n</code></dt>
-<dd>is used to save pathnames for inodes visited, this is used to support the <code><a href="/docs/linux/man/8-xfs_ncheck/">xfs_ncheck</a></code>(8) command. It also means that pathnames will be printed for inodes that have problems. This option uses a lot of memory so is not enabled by default.</dd>
-<dt><code>-p</code></dt>
-<dd>causes error messages to be prefixed with the filesystem name being processed. This is useful if several copies of <code>xfs_db</code> are run in parallel.</dd>
-<dt><code>-s</code></dt>
-<dd>restricts output to severe errors only. This is useful if the output is too long otherwise.</dd>
-<dt><code>-v</code></dt>
-<dd>enables verbose output. Messages will be printed for every block and inode processed.</dd></dl>
-</dl>
-<dt><code>blocktrash [-z] [-o </code><i>offset</i><code>] [-n </code><i>count</i><code>] [-x </code><i>min</i><code>] [-y </code><i>max</i><code>] [-s </code><i>seed</i><code>] [-0|1|2|3] [-t </code><i>type</i><code>] &#8230;</code></dt>
-<dd>Trash randomly selected filesystem metadata blocks. Trashing occurs to randomly selected bits in the chosen blocks. This command is available only in debugging versions of <code>xfs_db</code>. It is useful for testing <code><a href="/docs/linux/man/8-xfs_repair/">xfs_repair</a></code>(8).</dd>
-<dl>
-<dl>
-<dt><code>-0</code> | <code>-1</code> | <code>-2</code> | <code>-3</code></dt>
-<dd>These are used to set the operating mode for <code>blocktrash</code>. Only one can be used: <code>-0</code> changed bits are cleared; <code>-1</code> changed bits are set; <code>-2</code> changed bits are inverted; <code>-3</code> changed bits are randomized.</dd>
-<dt><code>-n</code></dt>
-<dd>supplies the <i>count</i> of block-trashings to perform (default 1).</dd>
-<dt><code>-o</code></dt>
-<dd>supplies the bit <i>offset</i> at which to start trashing the block. If the value is preceded by a &#8216;+&#8217;, the trashing will start at a randomly chosen offset that is larger than the value supplied. The default is to randomly choose an offset anywhere in the block.</dd>
-<dt><code>-s</code></dt>
-<dd>supplies a <i>seed</i> to the random processing.</dd>
-<dt><code>-t</code></dt>
-<dd>gives a <i>type</i> of blocks to be selected for trashing. Multiple <code>-t</code> options may be given. If no <code>-t</code> options are given then all metadata types can be trashed.</dd>
-<dt><code>-x</code></dt>
-<dd>sets the <i>minimum</i> size of bit range to be trashed. The default value is 1.</dd>
-<dt><code>-y</code></dt>
-<dd>sets the <i>maximum</i> size of bit range to be trashed. The default value is 1024.</dd>
-<dt><code>-z</code></dt>
-<dd>trashes the block at the top of the stack. It is not necessary to run <code>blockget</code> if this option is supplied.</dd></dl>
-</dl>
-<dt><code>blockuse [-n] [-c </code><i>count</i><code>]</code></dt>
+<p>xfs_db – debug an XFS filesystem</p> <h2>SYNOPSIS</h2>
+<pre><code>xfs_db [ -c cmd ] ... [
+    -i|r|x|F ] [ -f ] [ -l
+    logdev ] [ -R rtdev ] [ -p progname ]
+    device
+  
+  xfs_db -V</code></pre><h2>DESCRIPTION</h2>
+<p><b>xfs_db</b> is used to examine an XFS filesystem. Under rare circumstances it can also be used to modify an XFS filesystem, but that task is normally left to <b><a href="/docs/linux/man/8-xfs_repair/">xfs_repair</a></b>(8) or to scripts such as <b><a href="/docs/linux/man/8-xfs_admin/">xfs_admin</a></b>(8) that run <b>xfs_db</b>.</p> <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-c</b><i> cmd</i></dt> 
+<dd><b>xfs_db</b> commands may be run interactively (the default) or as arguments on the command line. Multiple <b>-c</b> arguments may be given. The commands are run in the sequence given, then the program exits.</dd> 
+<dt><b>-f</b></dt> 
+<dd>Specifies that the filesystem image to be processed is stored in a regular file at <i>device</i> (see the <b>mkfs.xfs</b>(8) <b>-d</b> <i>file</i> option). This might happen if an image copy of a filesystem has been made into an ordinary file with <b><a href="/docs/linux/man/8-xfs_copy/">xfs_copy</a></b>(8).</dd> 
+<dt><b>-F</b></dt> 
+<dd>Specifies that we want to continue even if the superblock magic is not correct. For use in <b>xfs_metadump</b>.</dd> 
+<dt><b>-i</b></dt> 
+<dd>Allows execution on a mounted filesystem, provided it is mounted read-only. Useful for shell scripts which must only operate on filesystems in a guaranteed consistent state (either unmounted or mounted read-only). These semantics are slightly different to that of the <b>-r</b> option.</dd> 
+<dt><b>-l</b><i> logdev</i></dt> 
+<dd>Specifies the device where the filesystems external log resides. Only for those filesystems which use an external log. See the <b>mkfs.xfs</b>(8) <b>-l</b> option, and refer to <b><a href="/docs/linux/man/5-xfs/">xfs</a></b>(5) for a detailed description of the XFS log.</dd> 
+<dt><b>-p</b><i> progname</i></dt> 
+<dd>Set the program name to <i>progname</i> for prompts and some error messages, the default value is <b>xfs_db</b>.</dd> 
+<dt><b>-R</b></dt> 
+<dd><i>rtdev</i> Specifies the device where the realtime data resides. This is only relevant for filesystems that have a realtime section. See the <b>mkfs.xfs</b>(8) <b>-r</b> option, and refer to <b><a href="/docs/linux/man/5-xfs/">xfs</a></b>(5) for a detailed description of the XFS realtime section.</dd> 
+<dt><b>-r</b></dt> 
+<dd>Open <i>device</i> or <i>filename</i> read-only. This option is required if the filesystem is mounted. It is only necessary to omit this flag if a command that changes data (<b>write</b>, <b>blocktrash</b>, <b>crc</b>) is to be used.</dd> 
+<dt><b>-x</b></dt> 
+<dd>Specifies expert mode. This enables the (<b>write</b>, <b>blocktrash</b>, <b>crc</b> invalidate/revalidate) commands.</dd> 
+<dt><b>-V</b></dt> 
+<dd>Prints the version number and exits.</dd>
+</dl> <h2>CONCEPTS</h2>
+<p><b>xfs_db</b> commands can be broken up into two classes. Most commands are for the navigation and display of data structures in the filesystem. Other commands are for scanning the filesystem in some way.</p>
+<p>Commands which are used to navigate the filesystem structure take arguments which reflect the names of filesystem structure fields. There can be multiple field names separated by dots when the underlying structures are nested, as in C. The field names can be indexed (as an array index) if the underlying field is an array. The array indices can be specified as a range, two numbers separated by a dash.</p>
+<p><b>xfs_db</b> maintains a current address in the filesystem. The granularity of the address is a filesystem structure. This can be a filesystem block, an inode or quota (smaller than a filesystem block), or a directory block (could be larger than a filesystem block). There are a variety of commands to set the current address. Associated with the current address is the current data type, which is the structural type of this data. Commands which follow the structure of the filesystem always set the type as well as the address. Commands which examine pieces of an individual file (inode) need the current inode to be set, this is done with the <b>inode</b> command.</p>
+<p>The current address/type information is actually maintained in a stack that can be explicitly manipulated with the <b>push</b>, <b>pop</b>, and <b>stack</b> commands. This allows for easy examination of a nested filesystem structure. Also, the last several locations visited are stored in a ring buffer which can be manipulated with the <b>forward</b>, <b>back</b>, and <b>ring</b> commands.</p>
+<p>XFS filesystems are divided into a small number of allocation groups. <b>xfs_db</b> maintains a notion of the current allocation group which is manipulated by some commands. The initial allocation group is 0.</p> <h2>COMMANDS</h2>
+<p>Many commands have extensive online help. Use the <b>help</b> command for more details on any command.</p>
+<dl> 
+<dt><b>a</b></dt> 
+<dd>See the <b>addr</b> command.</dd> 
+<dt><b>ablock</b><i> filoff</i></dt> 
+<dd>Set current address to the offset <i>filoff</i> (a filesystem block number) in the attribute area of the current inode.</dd> 
+<dt><b>addr [</b><i>field-expression</i><b>]</b></dt> 
+<dd>Set current address to the value of the <i>field-expression</i>. This is used to &quot;follow&quot; a reference in one structure to the object being referred to. If no argument is given, the current address is printed.</dd> 
+<dt><b>agf [</b><i>agno</i><b>]</b></dt> 
+<dd>Set current address to the AGF block for allocation group <i>agno</i>. If no argument is given, use the current allocation group.</dd> 
+<dt><b>agfl [</b><i>agno</i><b>]</b></dt> 
+<dd>Set current address to the AGFL block for allocation group <i>agno</i>. If no argument is given, use the current allocation group.</dd> 
+<dt><b>agi [</b><i>agno</i><b>]</b></dt> 
+<dd>Set current address to the AGI block for allocation group <i>agno</i>. If no argument is given, use the current allocation group.</dd> 
+<dt><b>agresv [</b><i>agno</i><b>]</b></dt> 
+<dd>Displays the length, free block count, per-AG reservation size, and per-AG reservation usage for a given AG. If no argument is given, display information for all AGs.</dd> 
+<dt><b>attr_get [-p|-r|-u|-s|-Z] [-N </b><i>namefile</i><b>|</b><i>name</i><b>] </b></dt> 
+<dd>Print the value of the specified extended attribute from the current file.</dd>
+</dl> <dl> 
+<dt><b>-p</b></dt> 
+<dd>Sets the attribute in the parent namespace. Only one namespace option can be specified.</dd> 
+<dt><b>-r</b></dt> 
+<dd>Sets the attribute in the root namespace. Only one namespace option can be specified.</dd> 
+<dt><b>-u</b></dt> 
+<dd>Sets the attribute in the user namespace. Only one namespace option can be specified.</dd> 
+<dt><b>-s</b></dt> 
+<dd>Sets the attribute in the secure namespace. Only one namespace option can be specified.</dd> 
+<dt><b>-Z</b></dt> 
+<dd>Sets a filesystem property in the root namespace. Only one namespace option can be specified.</dd> 
+<dt><b>-N</b></dt> 
+<dd>Read the name from this file.</dd>
+</dl> <dl> 
+<dt><b>attr_list [-p|-r|-u|-s|-Z] [-v] </b></dt> 
+<dd>Lists the extended attributes of the current file.</dd>
+</dl> <dl> 
+<dt><b>-p</b></dt> 
+<dd>Sets the attribute in the parent namespace. Only one namespace option can be specified.</dd> 
+<dt><b>-r</b></dt> 
+<dd>Sets the attribute in the root namespace. Only one namespace option can be specified.</dd> 
+<dt><b>-u</b></dt> 
+<dd>Sets the attribute in the user namespace. Only one namespace option can be specified.</dd> 
+<dt><b>-s</b></dt> 
+<dd>Sets the attribute in the secure namespace. Only one namespace option can be specified.</dd> 
+<dt><b>-Z</b></dt> 
+<dd>Sets a filesystem property in the root namespace. Only one namespace option can be specified.</dd> 
+<dt><b>-v</b></dt> 
+<dd>Print the extended attribute values too.</dd>
+</dl> <dl> 
+<dt><b>attr_remove [-p|-r|-u|-s|-Z] [-n] [-N </b><i>namefile</i><b>|</b><i>name</i><b>] </b></dt> 
+<dd>Remove the specified extended attribute from the current file.</dd>
+</dl> <dl> 
+<dt><b>-p</b></dt> 
+<dd>Sets the attribute in the parent namespace. Only one namespace option can be specified.</dd> 
+<dt><b>-r</b></dt> 
+<dd>Sets the attribute in the root namespace. Only one namespace option can be specified.</dd> 
+<dt><b>-u</b></dt> 
+<dd>Sets the attribute in the user namespace. Only one namespace option can be specified.</dd> 
+<dt><b>-s</b></dt> 
+<dd>Sets the attribute in the secure namespace. Only one namespace option can be specified.</dd> 
+<dt><b>-Z</b></dt> 
+<dd>Sets a filesystem property in the root namespace. Only one namespace option can be specified.</dd> 
+<dt><b>-N</b></dt> 
+<dd>Read the name from this file.</dd> 
+<dt><b>-n</b></dt> 
+<dd>Do not enable 'noattr2' mode on V4 filesystems.</dd>
+</dl> <dl> 
+<dt><b>attr_set [-p-r|-u|-s|-Z] [-n] [-R|-C] [-v </b><i>valuelen</i><b>|-V </b><i>valuefile</i><b>] [-N </b><i>namefile</i><b>|</b><i>name</i><b>] [</b><i>value</i><b>]</b></dt> 
+<dd>Sets an extended attribute on the current file with the given name.</dd>
+</dl> <dl> 
+<dt><b>-p</b></dt> 
+<dd>Sets the attribute in the parent namespace. Only one namespace option can be specified.</dd> 
+<dt><b>-r</b></dt> 
+<dd>Sets the attribute in the root namespace. Only one namespace option can be specified.</dd> 
+<dt><b>-u</b></dt> 
+<dd>Sets the attribute in the user namespace. Only one namespace option can be specified.</dd> 
+<dt><b>-s</b></dt> 
+<dd>Sets the attribute in the secure namespace. Only one namespace option can be specified.</dd> 
+<dt><b>-Z</b></dt> 
+<dd>Sets a filesystem property in the root namespace. Only one namespace option can be specified.</dd> 
+<dt><b>-N</b></dt> 
+<dd>Read the name from this file.</dd> 
+<dt><b>-n</b></dt> 
+<dd>Do not enable 'noattr2' mode on V4 filesystems.</dd> 
+<dt><b>-R</b></dt> 
+<dd>Replace the attribute. The command will fail if the attribute does not already exist.</dd> 
+<dt><b>-C</b></dt> 
+<dd>Create the attribute. The command will fail if the attribute already exists.</dd> 
+<dt><b>-V</b></dt> 
+<dd>Read the value from this file.</dd> 
+<dt><b>-v</b></dt> 
+<dd>Set the attribute value to a string of this length containing the letter 'v'.</dd>
+</dl> <dl> 
+<dt><b>b</b></dt> 
+<dd>See the <b>back</b> command.</dd> 
+<dt><b>back</b></dt> 
+<dd>Move to the previous location in the position ring.</dd> 
+<dt><b>blockfree</b></dt> 
+<dd>Free block usage information collected by the last execution of the <b>blockget</b> command. This must be done before another <b>blockget</b> command can be given, presumably with different arguments than the previous one.</dd> 
+<dt><b>blockget [-npvs] [-b </b><i>bno</i><b>] ... [-i </b><i>ino</i><b>] ...</b></dt> 
+<dd>Get block usage. The information is saved for use by a subsequent <b>blockuse</b>, <b>ncheck</b>, or <b>blocktrash</b> command.</dd>
+</dl> <dl> 
+<dt><b>-b</b></dt> 
+<dd>is used to specify filesystem block numbers about which verbose information should be printed.</dd> 
+<dt><b>-i</b></dt> 
+<dd>is used to specify inode numbers about which verbose information should be printed.</dd> 
+<dt><b>-n</b></dt> 
+<dd>is used to save pathnames for inodes visited, this is used to support the <b><a href="/docs/linux/man/8-xfs_ncheck/">xfs_ncheck</a></b>(8) command. It also means that pathnames will be printed for inodes that have problems. This option uses a lot of memory so is not enabled by default.</dd> 
+<dt><b>-p</b></dt> 
+<dd>causes error messages to be prefixed with the filesystem name being processed. This is useful if several copies of <b>xfs_db</b> are run in parallel.</dd> 
+<dt><b>-s</b></dt> 
+<dd>restricts output to severe errors only. This is useful if the output is too long otherwise.</dd> 
+<dt><b>-v</b></dt> 
+<dd>enables verbose output. Messages will be printed for every block and inode processed.</dd>
+</dl> <dl> 
+<dt><b>blocktrash [-z] [-o </b><i>offset</i><b>] [-n </b><i>count</i><b>] [-x </b><i>min</i><b>] [-y </b><i>max</i><b>] [-s </b><i>seed</i><b>] [-0|1|2|3] [-t </b><i>type</i><b>] ...</b></dt> 
+<dd>Trash randomly selected filesystem metadata blocks. Trashing occurs to randomly selected bits in the chosen blocks. This command is available only in debugging versions of <b>xfs_db</b>. It is useful for testing <b><a href="/docs/linux/man/8-xfs_repair/">xfs_repair</a></b>(8).</dd>
+</dl> <dl> 
+<dt><b>-0</b> | <b>-1</b> | <b>-2</b> | <b>-3</b></dt> 
+<dd>These are used to set the operating mode for <b>blocktrash</b>. Only one can be used: <b>-0</b> changed bits are cleared; <b>-1</b> changed bits are set; <b>-2</b> changed bits are inverted; <b>-3</b> changed bits are randomized.</dd> 
+<dt><b>-n</b></dt> 
+<dd>supplies the <i>count</i> of block-trashings to perform (default 1).</dd> 
+<dt><b>-o</b></dt> 
+<dd>supplies the bit <i>offset</i> at which to start trashing the block. If the value is preceded by a '+', the trashing will start at a randomly chosen offset that is larger than the value supplied. The default is to randomly choose an offset anywhere in the block.</dd> 
+<dt><b>-s</b></dt> 
+<dd>supplies a <i>seed</i> to the random processing.</dd> 
+<dt><b>-t</b></dt> 
+<dd>gives a <i>type</i> of blocks to be selected for trashing. Multiple <b>-t</b> options may be given. If no <b>-t</b> options are given then all metadata types can be trashed.</dd> 
+<dt><b>-x</b></dt> 
+<dd>sets the <i>minimum</i> size of bit range to be trashed. The default value is 1.</dd> 
+<dt><b>-y</b></dt> 
+<dd>sets the <i>maximum</i> size of bit range to be trashed. The default value is 1024.</dd> 
+<dt><b>-z</b></dt> 
+<dd>trashes the block at the top of the stack. It is not necessary to run <b>blockget</b> if this option is supplied.</dd>
+</dl> <dl> 
+<dt><b>blockuse [-n] [-c </b><i>count</i><b>]</b></dt> 
 <dd>Print usage for current filesystem block(s). For each block, the type and (if any) inode are printed.</dd>
-<dl>
-<dl>
-<dt><code>-c</code></dt>
-<dd>specifies a <i>count</i> of blocks to process. The default value is 1 (the current block only).</dd>
-<dt><code>-n</code></dt>
-<dd>specifies that file names should be printed. The prior <code>blockget</code> command must have also specified the <code>-n</code> option.</dd></dl>
-</dl>
-<dt><code>bmap [-a] [-d] [</code><i>block</i><code> [</code><i>len</i><code>]]</code></dt>
+</dl> <dl> 
+<dt><b>-c</b></dt> 
+<dd>specifies a <i>count</i> of blocks to process. The default value is 1 (the current block only).</dd> 
+<dt><b>-n</b></dt> 
+<dd>specifies that file names should be printed. The prior <b>blockget</b> command must have also specified the <b>-n</b> option.</dd>
+</dl> <dl> 
+<dt><b>bmap [-a] [-d] [</b><i>block</i><b> [</b><i>len</i><b>]]</b></dt> 
 <dd>Show the block map for the current inode. The map display can be restricted to an area of the file with the <i>block</i> and <i>len</i> arguments. If <i>block</i> is given and <i>len</i> is omitted then 1 is assumed for len.</dd>
-<dd>The <code>-a</code> and <code>-d</code> options are used to select the attribute or data area of the inode, if neither option is given then both areas are shown.</dd>
-<dt><code>check</code></dt>
-<dd>See the <code>blockget</code> command.</dd>
-<dt><code>convert </code><i>type number</i><code> [</code><i>type number</i><code>] &#8230; </code><i>type</i></dt>
+<dd>The <b>-a</b> and <b>-d</b> options are used to select the attribute or data area of the inode, if neither option is given then both areas are shown.</dd></dl>
+<dl> 
+<dt><b>bmapinflate [-d </b><i>dirty_bytes</i><b>] [-e] [-n </b><i>nr</i><b>]</b></dt> 
+<dd>Duplicates the first data fork mapping this many times, as if the mapping had been repeatedly reflinked. This is an expert-mode command for exercising high-refcount filesystems only. Existing data fork mappings will be forgotten and the refcount btree will not be updated. This command leaves at least the refcount btree and the inode inconsistent; <b>xfs_repair</b> must be run afterwards.</dd>
+</dl> <dl> 
+<dt><b>-d</b></dt> 
+<dd>Constrain the memory consumption of new dirty btree blocks to this quantity. Defaults to 60MiB.</dd> 
+<dt><b>-e</b></dt> 
+<dd>Estimate the number of blocks and height of the new data fork mapping structure and exit without changing anything.</dd> 
+<dt><b>-n</b></dt> 
+<dd>Create this many copies of the first mapping.</dd>
+</dl> <dl> 
+<dt><b>btdump [-a] [-i]</b></dt> 
+<dd>If the cursor points to a btree node, dump the btree from that block downward. If instead the cursor points to an inode, dump the data fork block mapping btree if there is one. If the cursor points to a directory or extended attribute btree node, dump that. By default, only records stored in the btree are dumped.</dd>
+</dl> <dl> 
+<dt><b>-a</b></dt> 
+<dd>If the cursor points at an inode, dump the extended attribute block mapping btree, if present.</dd> 
+<dt><b>-i</b></dt> 
+<dd>Dump all keys and pointers in intermediate btree nodes, and all records in leaf btree nodes.</dd>
+</dl> <dl> 
+<dt><b>btheight [-b </b><i>blksz</i><b>] [-n </b><i>recs</i><b>] [-w </b><i>max</i><b>|</b><i>min</i><b>|</b><i>absmax</i><b>|</b><i>avg</i><b>] btree types...</b></dt> 
+<dd>For a given number of btree records and a btree type, report the number of records and blocks for each level of the btree, and the total number of blocks. The btree type must be given after the options. <p>A raw btree geometry can be provided in the format &quot;record_bytes:key_bytes:ptr_bytes:header_type&quot;, where header_type is one of &quot;short&quot;, &quot;long&quot;, &quot;shortcrc&quot;, or &quot;longcrc&quot;.</p> <p>The supported btree types are: <i>bnobt</i>, <i>cntbt</i>, <i>inobt</i>, <i>finobt</i>, <i>bmapbt</i>, <i>refcountbt</i>, <i>rmapbt</i>, <i>rtrefcountbt</i>, and <i>rtrmapbt</i>. The magic value <i>all</i> can be used to walk through all btree types.</p> <p>Options are as follows:</p> </dd>
+</dl> <dl> 
+<dt><b>-b</b></dt> 
+<dd>is used to override the btree block size. The default is the filesystem block size.</dd> 
+<dt><b>-n</b></dt> 
+<dd>is used to specify the number of records to store. This argument is required.</dd> 
+<dt><b>-w absmax</b></dt> 
+<dd>shows the maximum possible height for the given btree types.</dd> 
+<dt><b>-w max</b></dt> 
+<dd>shows only the best case scenario, which is when the btree blocks are maximally loaded.</dd> 
+<dt><b>-w min</b></dt> 
+<dd>shows only the worst case scenario, which is when the btree blocks are half full.</dd> 
+<dt><b>-w avg</b></dt> 
+<dd>shows only the average case scenario, which is when the btree blocks are three quarters full.</dd>
+</dl> <dl> 
+<dt><b>convert </b><i>type number</i><b> [</b><i>type number</i><b>] ... </b><i>type</i></dt> 
 <dd>Convert from one address form to another. The known <i>type</i>s, with alternate names, are:</dd>
-<dl>
-<dl>
-<dt> <code>agblock</code></dt>
-<dd>or <code>agbno</code> (filesystem block within an allocation group)</dd>
-<dt> <code>agino</code></dt>
-<dd>or <code>aginode</code> (inode number within an allocation group)</dd>
-<dt> <code>agnumber</code></dt>
-<dd>or <code>agno</code> (allocation group number)</dd>
-<dt> <code>bboff</code></dt>
-<dd>or <code>daddroff</code> (byte offset in a <code>daddr</code>)</dd>
-<dt> <code>blkoff</code></dt>
-<dd>or <code>fsboff or</code> <code>agboff</code> (byte offset in a <code>agblock</code> or <code>fsblock</code>)</dd>
-<dt> <code>byte</code></dt>
-<dd>or <code>fsbyte</code> (byte address in filesystem)</dd>
-<dt> <code>daddr</code></dt>
-<dd>or <code>bb</code> (disk address, 512-byte blocks)</dd>
-<dt> <code>fsblock</code></dt>
-<dd>or <code>fsb</code> or <code>fsbno</code> (filesystem block, see the <code>fsblock</code> command)</dd>
-<dt> <code>ino</code></dt>
-<dd>or <code>inode</code> (inode number)</dd>
-<dt> <code>inoidx</code></dt>
-<dd>or <code>offset</code> (index of inode in filesystem block)</dd>
-<dt> <code>inooff</code></dt>
-<dd>or <code>inodeoff</code> (byte offset in inode)</dd></dl>
+</dl> <p><b>agblock</b> or <b>agbno</b> (filesystem block within an allocation group)</p>
+<p><b>agino</b> or <b>aginode</b> (inode number within an allocation group)</p>
+<p><b>agnumber</b> or <b>agno</b> (allocation group number)</p>
+<p><b>bboff</b> or <b>daddroff</b> (byte offset in a <b>daddr</b>)</p>
+<p><b>blkoff</b> or <b>fsboff or</b> <b>agboff</b> (byte offset in a <b>agblock</b> or <b>fsblock</b>)</p>
+<p><b>byte</b> or <b>fsbyte</b> (byte address in filesystem)</p>
+<p><b>daddr</b> or <b>bb</b> (disk address, 512-byte blocks)</p>
+<p><b>fsblock</b> or <b>fsb</b> or <b>fsbno</b> (filesystem block, see the <b>fsblock</b> command)</p>
+<p><b>ino</b> or <b>inode</b> (inode number)</p>
+<p><b>inoidx</b> or <b>offset</b> (index of inode in filesystem block)</p>
+<p><b>inooff</b> or <b>inodeoff</b> (byte offset in inode)</p> <dl> 
+ 
+<dd>Only conversions that &quot;make sense&quot; are allowed. The compound form (with more than three arguments) is useful for conversions such as <b>convert agno</b> <i>ag</i> <b>agbno</b> <i>agb</i> <b>fsblock</b>.</dd>
 </dl>
-<dd>Only conversions that &quot;make sense&quot; are allowed. The compound form (with more than three arguments) is useful for conversions such as <code>convert agno</code> <i>ag</i> <code>agbno</code> <i>agb</i> <code>fsblock</code>.</dd>
-<dt><code>crc [-i|-r|-v]</code></dt>
+<dl> 
+<dt><b>crc [-i|-r|-v]</b></dt> 
 <dd>Invalidates, revalidates, or validates the CRC (checksum) field of the current structure, if it has one. This command is available only on CRC-enabled filesystems. With no argument, validation is performed. Each command will display the resulting CRC value and state.</dd>
-<dl>
-<dl>
-<dt><code>-i</code></dt>
-<dd>Invalidate the structure&#8217;s CRC value (incrementing it by one), and write it to disk.</dd>
-<dt><code>-r</code></dt>
-<dd>Recalculate the current structure&#8217;s correct CRC value, and write it to disk.</dd>
-<dt><code>-v</code></dt>
-<dd>Validate and display the current value and state of the structure&#8217;s CRC.</dd></dl>
-</dl>
-<dt><code>daddr [</code><i>d</i><code>]</code></dt>
-<dd>Set current address to the daddr (512 byte block) given by <i>d</i>. If no value for <i>d</i> is given, the current address is printed, expressed as a daddr. The type is set to <code>data</code> (uninterpreted).</dd>
-<dt><code>dblock</code><i> filoff</i></dt>
-<dd>Set current address to the offset <i>filoff</i> (a filesystem block number) in the data area of the current inode.</dd>
-<dt><code>debug [</code><i>flagbits</i><code>]</code></dt>
-<dd>Set debug option bits. These are used for debugging <code>xfs_db</code>. If no value is given for <i>flagbits</i>, print the current debug option bits. These are for the use of the implementor.</dd>
-<dt><code>dquot [</code><i>-g</i><code>|</code><i>-p</i><code>|</code><i>-u</i><code>]</code><i> id</i></dt>
-<dd>Set current address to a group, project or user quota block for the given ID. Defaults to user quota.</dd>
-<dt><code>echo [</code><i>arg</i><code>] &#8230;</code></dt>
-<dd>Echo the arguments to the output.</dd>
-<dt><code>f</code></dt>
-<dd>See the <code>forward</code> command.</dd>
-<dt><code>forward</code></dt>
-<dd>Move forward to the next entry in the position ring.</dd>
-<dt><code>frag [-adflqRrv]</code></dt>
-<dd>Get file fragmentation data. This prints information about fragmentation of file data in the filesystem (as opposed to fragmentation of freespace, for which see the <code>freesp</code> command). Every file in the filesystem is examined to see how far from ideal its extent mappings are. A summary is printed giving the totals.</dd>
-<dl>
-<dl>
-<dt><code>-v</code></dt>
-<dd>sets verbosity, every inode has information printed for it. The remaining options select which inodes and extents are examined. If no options are given then all are assumed set, otherwise just those given are enabled.</dd>
-<dt><code>-a</code></dt>
-<dd>enables processing of attribute data.</dd>
-<dt><code>-d</code></dt>
-<dd>enables processing of directory data.</dd>
-<dt><code>-f</code></dt>
-<dd>enables processing of regular file data.</dd>
-<dt><code>-l</code></dt>
-<dd>enables processing of symbolic link data.</dd>
-<dt><code>-q</code></dt>
-<dd>enables processing of quota file data.</dd>
-<dt><code>-R</code></dt>
-<dd>enables processing of realtime control file data.</dd>
-<dt><code>-r</code></dt>
-<dd>enables processing of realtime file data.</dd></dl>
-</dl>
-<dt><code>freesp [-bcds] [-a </code><i>ag</i><code>] &#8230; [-e </code><i>i</i><code>] [-h </code><i>h1</i><code>] &#8230; [-m </code><i>m</i><code>]</code></dt>
+</dl> <dl> 
+<dt><b>-i</b></dt> 
+<dd>Invalidate the structure's CRC value (incrementing it by one), and write it to disk.</dd> 
+<dt><b>-r</b></dt> 
+<dd>Recalculate the current structure's correct CRC value, and write it to disk.</dd> 
+<dt><b>-v</b></dt> 
+<dd>Validate and display the current value and state of the structure's CRC.</dd>
+</dl> <dl> 
+<dt><b>daddr [</b><i>-r</i><b>] [</b><i>d</i><b>]</b></dt> 
+<dd>Set current address to the daddr (512 byte block) given by <i>d</i>. If no value for <i>d</i> is given, the current address is printed, expressed as a daddr. The type is set to <b>data</b> (uninterpreted). <p>If an address and the <b>-l</b> option are specified, the current address is set to the external log device. If an address and the <b>-r</b> option are specified, the current address is set to the realtime device.</p> </dd> 
+<dt><b>dblock</b><i> filoff</i></dt> 
+<dd>Set current address to the offset <i>filoff</i> (a filesystem block number) in the data area of the current inode.</dd> 
+<dt><b>debug [</b><i>flagbits</i><b>]</b></dt> 
+<dd>Set debug option bits. These are used for debugging <b>xfs_db</b>. If no value is given for <i>flagbits</i>, print the current debug option bits. These are for the use of the implementor.</dd> 
+<dt><b>dquot [</b><i>-g</i><b>|</b><i>-p</i><b>|</b><i>-u</i><b>]</b><i> id</i></dt> 
+<dd>Set current address to a group, project or user quota block for the given ID. Defaults to user quota.</dd> 
+<dt><b>dump_iunlinked [-a </b><i>agno</i><b> ] [-b </b><i>bucket</i><b> ] [-q] [-v]</b></dt> 
+<dd>Dump the contents of unlinked buckets. <p>Options include:</p> </dd>
+</dl> <dl> 
+<dt><b>-a</b></dt> 
+<dd>Print only this AG's unlinked buckets.</dd> 
+<dt><b>-b</b></dt> 
+<dd>Print only this bucket within each AGI.</dd> 
+<dt><b>-q</b></dt> 
+<dd>Only print the essentials.</dd> 
+<dt><b>-v</b></dt> 
+<dd>Print resource usage of each file on the unlinked lists.</dd>
+</dl> <dl> 
+<dt><b>echo [</b><i>arg</i><b>] ...</b></dt> 
+<dd>Echo the arguments to the output.</dd> 
+<dt><b>f</b></dt> 
+<dd>See the <b>forward</b> command.</dd> 
+<dt><b>forward</b></dt> 
+<dd>Move forward to the next entry in the position ring.</dd> 
+<dt><b>frag [-adflqRrv]</b></dt> 
+<dd>Get file fragmentation data. This prints information about fragmentation of file data in the filesystem (as opposed to fragmentation of freespace, for which see the <b>freesp</b> command). Every file in the filesystem is examined to see how far from ideal its extent mappings are. A summary is printed giving the totals.</dd>
+</dl> <dl> 
+<dt><b>-v</b></dt> 
+<dd>sets verbosity, every inode has information printed for it. The remaining options select which inodes and extents are examined. If no options are given then all are assumed set, otherwise just those given are enabled.</dd> 
+<dt><b>-a</b></dt> 
+<dd>enables processing of attribute data.</dd> 
+<dt><b>-d</b></dt> 
+<dd>enables processing of directory data.</dd> 
+<dt><b>-f</b></dt> 
+<dd>enables processing of regular file data.</dd> 
+<dt><b>-l</b></dt> 
+<dd>enables processing of symbolic link data.</dd> 
+<dt><b>-q</b></dt> 
+<dd>enables processing of quota file data.</dd> 
+<dt><b>-R</b></dt> 
+<dd>enables processing of realtime control file data.</dd> 
+<dt><b>-r</b></dt> 
+<dd>enables processing of realtime file data.</dd>
+</dl> <dl> 
+<dt><b>freesp [-bcds] [-A </b><i>alignment</i><b>] [-a </b><i>ag</i><b>] ... [-e </b><i>i</i><b>] [-h </b><i>h1</i><b>] ... [-m </b><i>m</i><b>]</b></dt> 
 <dd>Summarize free space for the filesystem. The free blocks are examined and totalled, and displayed in the form of a histogram, with a count of extents in each range of free extent sizes.</dd>
-<dl>
-<dl>
-<dt><code>-a</code></dt>
-<dd>adds <i>ag</i> to the list of allocation groups to be processed. If no <code>-a</code> options are given then all allocation groups are processed.</dd>
-<dt><code>-b</code></dt>
-<dd>specifies that the histogram buckets are binary-sized, with the starting sizes being the powers of 2.</dd>
-<dt><code>-c</code></dt>
-<dd>specifies that <code>freesp</code> will search the by-size (cnt) space Btree instead of the default by-block (bno) space Btree.</dd>
-<dt><code>-d</code></dt>
-<dd>specifies that every free extent will be displayed.</dd>
-<dt><code>-e</code></dt>
-<dd>specifies that the histogram buckets are equal-sized, with the size specified as <i>i</i>.</dd>
-<dt><code>-h</code></dt>
-<dd>specifies a starting block number for a histogram bucket as <i>h1</i>. Multiple <code>-h</code>&#8216;s are given to specify the complete set of buckets.</dd>
-<dt><code>-m</code></dt>
-<dd>specifies that the histogram starting block numbers are powers of <i>m</i>. This is the general case of <code>-b</code>.</dd>
-<dt><code>-s</code></dt>
-<dd>specifies that a final summary of total free extents, free blocks, and the average free extent size is printed.</dd></dl>
+</dl> <dl> 
+<dt><b>-A</b></dt> 
+<dd>reports only free extents with starting blocks aligned to <i>alignment</i> blocks.</dd> 
+<dt><b>-a</b></dt> 
+<dd>adds <i>ag</i> to the list of allocation groups to be processed. If no <b>-a</b> options are given then all allocation groups are processed.</dd> 
+<dt><b>-b</b></dt> 
+<dd>specifies that the histogram buckets are binary-sized, with the starting sizes being the powers of 2.</dd> 
+<dt><b>-c</b></dt> 
+<dd>specifies that <b>freesp</b> will search the by-size (cnt) space Btree instead of the default by-block (bno) space Btree.</dd> 
+<dt><b>-d</b></dt> 
+<dd>specifies that every free extent will be displayed.</dd> 
+<dt><b>-e</b></dt> 
+<dd>specifies that the histogram buckets are equal-sized, with the size specified as <i>i</i>.</dd> 
+<dt><b>-h</b></dt> 
+<dd>specifies a starting block number for a histogram bucket as <i>h1</i>. Multiple <b>-h</b>'s are given to specify the complete set of buckets.</dd> 
+<dt><b>-m</b></dt> 
+<dd>specifies that the histogram starting block numbers are powers of <i>m</i>. This is the general case of <b>-b</b>.</dd> 
+<dt><b>-s</b></dt> 
+<dd>specifies that a final summary of total free extents, free blocks, and the average free extent size is printed.</dd>
+</dl> <dl> 
+<dt><b>fsb</b></dt> 
+<dd>See the <b>fsblock</b> command.</dd> 
+<dt><b>fsblock [</b><i>fsb</i><b>]</b></dt> 
+<dd>Set current address to the fsblock value given by <i>fsb</i>. If no value for <i>fsb</i> is given the current address is printed, expressed as an fsb. The type is set to <b>data</b> (uninterpreted). XFS filesystem block numbers are computed ((<i>agno</i> &lt;&lt; <i>agshift</i>) | <i>agblock</i>) where <i>agshift</i> depends on the size of an allocation group. Use the <b>convert</b> command to convert to and from this form. Block numbers given for file blocks (for instance from the <b>bmap</b> command) are in this form.</dd> 
+<dt><b>fsmap [ </b><i>start</i><b> ] [ </b><i>end</i><b> ]</b></dt> 
+<dd>Prints the mapping of disk blocks used by an XFS filesystem. The map lists each extent used by files, allocation group metadata, journalling logs, and static filesystem metadata, as well as any regions that are unused. All blocks, offsets, and lengths are specified in units of 512-byte blocks, no matter what the filesystem's block size is. <b>The optional </b><i>start</i><b> and </b><i>end</i><b> arguments can be used to constrain</b> the output to a particular range of disk blocks.</dd> 
+<dt><b>fuzz [-c] [-d] </b><i>field action</i></dt> 
+<dd>Write garbage into a specific structure field on disk. Expert mode must be enabled to use this command. The operation happens immediately; there is no buffering.</dd>
+<dd>The fuzz command can take the following <i>action</i>s against a field:</dd></dl> <dl> 
+<dt><b>zeroes</b></dt> 
+<dd>Clears all bits in the field.</dd> 
+<dt><b>ones</b></dt> 
+<dd>Sets all bits in the field.</dd> 
+<dt><b>firstbit</b></dt> 
+<dd>Flips the first bit in the field. For a scalar value, this is the highest bit.</dd> 
+<dt><b>middlebit</b></dt> 
+<dd>Flips the middle bit in the field.</dd> 
+<dt><b>lastbit</b></dt> 
+<dd>Flips the last bit in the field. For a scalar value, this is the lowest bit.</dd> 
+<dt><b>add</b></dt> 
+<dd>Adds a small value to a scalar field.</dd> 
+<dt><b>sub</b></dt> 
+<dd>Subtracts a small value from a scalar field.</dd> 
+<dt><b>random</b></dt> 
+<dd>Randomizes the contents of the field.</dd>
+<dd>The following switches affect the write behavior:</dd></dl> <dl> 
+<dt><b>-c</b></dt> 
+<dd>Skip write verifiers and CRC recalculation; allows invalid data to be written to disk.</dd> 
+<dt><b>-d</b></dt> 
+<dd>Skip write verifiers but perform CRC recalculation; allows invalid data to be written to disk to test detection of invalid data.</dd>
+</dl> <dl> 
+<dt><b>hash</b><i>[-d|-p</i><b>parent_ino]&quot;</b><i>strings</i></dt> 
+<dd>Prints the hash value of <i>string</i> using the hash function of the XFS directory and attribute implementation. <p>If the <b>-d</b> option is specified, the directory-specific hash function is used. This only makes a difference on filesystems with ascii case-insensitive lookups enabled.</p> <p>If the <b>-p</b> option is specified, the parent pointer-specific hash function is used. The parent directory inumber must be specified as an argument. This only makes a difference on filesystems with ascii case-insensitive lookups enabled.</p> </dd> 
+<dt><b>hashcoll [-a] [-s seed] [-n </b><i>nr</i><b>] [-p </b><i>path</i><b>] -i | </b><i>names...</i></dt> 
+<dd>Create directory entries or extended attributes names that all have the same hash value. The metadump name obfuscation algorithm is used here. Names are written to standard output, with a NULL between each name for use with xargs -0.</dd>
+</dl> <dl> 
+<dt><b>-a</b></dt> 
+<dd>Create extended attribute names.</dd> 
+<dt><b>-i</b></dt> 
+<dd>Read the first name to create from standard input. Up to 255 bytes are read. If this option is not specified, first names are taken from the command line.</dd> 
+<dt><b>-n</b><i> nr</i></dt> 
+<dd>Create this many duplicated names. The default is to create one name.</dd> 
+<dt><b>-p</b><i> path</i></dt> 
+<dd>Create directory entries or extended attributes in this file instead of writing the names to standard output.</dd> 
+<dt><b>-s</b><i> seed</i></dt> 
+<dd>Seed the random number generator with this value.</dd>
+</dl> <dl> 
+<dt><b>help [</b><i>command</i><b>]</b></dt> 
+<dd>Print help for one or all commands.</dd> 
+<dt><b>info</b></dt> 
+<dd>Displays selected geometry information about the filesystem. The output will have the same format that <b>mkfs.xfs</b>(8) prints when creating a filesystem or <b><a href="/docs/linux/man/8-xfs_info/">xfs_info</a></b>(8) prints when querying a filesystem.</dd> 
+<dt><b>inode [</b><i>inode#</i><b>]</b></dt> 
+<dd>Set the current inode number. If no <i>inode#</i> is given, print the current inode number.</dd> 
+<dt><b>iunlink [-n </b><i>nr</i><b> ]</b></dt> 
+<dd>Allocate inodes and put them on the unlinked list. <p>Options include:</p> </dd>
+</dl> <dl> 
+<dt><b>-n</b></dt> 
+<dd>Create this number of unlinked inodes. If not specified, 1 inode will be created.</dd>
+</dl> <dl> 
+<dt><b>label [</b><i>label</i><b>]</b></dt> 
+<dd>Set the filesystem label. The filesystem label can be used by <b><a href="/docs/linux/man/8-mount/">mount</a></b>(8) instead of using a device special file. The maximum length of an XFS label is 12 characters - use of a longer <i>label</i> will result in truncation and a warning will be issued. If no <i>label</i> is given, the current filesystem label is printed.</dd> 
+<dt><b>link [-i </b><i>ino</i><b>] [-m] [-p </b><i>path</i><b>] [-t </b><i>ftype</i><b>] name</b></dt> 
+<dd>In the current directory, create a directory entry with the given <i>name</i> pointing to a file. The file must be specified either as a directory tree path as given by the <i>path</i> option; or directly as an inode number as given by the <i>ino</i> option. The file type in the directory entry will be determined from the mode of the child file unless the <i>ftype</i> option is given. The <b>-m</b> option specifies that the path lookup should be done in the metadata directory tree. The file being targetted must not be on the iunlink list.</dd> 
+<dt><b>log [stop | start </b><i>filename</i><b>]</b></dt> 
+<dd>Start logging output to <i>filename</i>, stop logging, or print the current logging status.</dd> 
+<dt><b>logblock [</b><i>logbno</i><b>]</b></dt> 
+<dd>Set current address to the log block value given by <i>logbno</i>. If no value for <i>logbno</i> is given the current address is printed, expressed as an fsb. The type is set to <b>data</b> (uninterpreted). If the filesystem has an external log, then the address will be within the log device. If the filesystem has an internal log, then the address will be within the internal log.</dd> 
+<dt><b>logformat [-c </b><i>cycle</i><b>] [-s </b><i>sunit</i><b>]</b></dt> 
+<dd>Reformats the log to the specified log cycle and log stripe unit. This has the effect of clearing the log destructively. If the log cycle is not specified, the log is reformatted to the current cycle. If the log stripe unit is not specified, the stripe unit from the filesystem superblock is used.</dd> 
+<dt><b>logres</b></dt> 
+<dd>Print transaction reservation size information for each transaction type. This makes it easier to find discrepancies in the reservation calculations between xfsprogs and the kernel, which will help when diagnosing minimum log size calculation errors.</dd> 
+<dt><b>ls [-im] [</b><i>paths</i><b>]...</b></dt> 
+<dd>List the contents of a directory. If a path resolves to a directory, the directory will be listed. If no paths are supplied and the IO cursor points at a directory inode, the contents of that directory will be listed. <p>The output format is: directory cookie, inode number, file type, hash, name length, name.</p> </dd>
+</dl> <dl> 
+<dt><b>-i</b></dt> 
+<dd>Resolve each of the given paths to an inode number and print that number. If no paths are given and the IO cursor points to an inode, print the inode number.</dd> 
+<dt><b>-m</b></dt> 
+<dd>Absolute paths should be walked from the root of the metadata directory tree.</dd>
+</dl> <dl> 
+<dt><b>metadump [-egow] </b><i>filename</i></dt> 
+<dd>Dumps metadata to a file. See <b><a href="/docs/linux/man/8-xfs_metadump/">xfs_metadump</a></b>(8) for more information.</dd> 
+<dt><b>ncheck [-s] [-i </b><i>ino</i><b>] ...</b></dt> 
+<dd>Print name-inode pairs. A <b>blockget -n</b> command must be run first to gather the information.</dd>
+</dl> <dl> 
+<dt><b>-i</b></dt> 
+<dd>specifies an inode number to be printed. If no <b>-i</b> options are given then all inodes are printed.</dd> 
+<dt><b>-s</b></dt> 
+<dd>specifies that only setuid and setgid files are printed.</dd>
+</dl> <dl> 
+<dt><b>p</b></dt> 
+<dd>See the <b>print</b> command.</dd> 
+<dt><b>parent [-m] [</b><i>paths</i><b>]...</b></dt> 
+<dd>List the parents of a file. If a path resolves to a file, the parents of that file will be listed. If no paths are supplied and the IO cursor points at an inode, the parents of that file will be listed. The <b>-m</b> option causes absolute paths to be walked from the root of the metadata directory tree. <p>The output format is: inode number, inode generation, ondisk namehash, namehash, name length, name.</p> </dd> 
+<dt><b>path [-m] </b><i>dir_path</i></dt> 
+<dd>Walk the directory tree to an inode using the supplied path. Absolute and relative paths are supported. The <b>-m</b> option causes absolute paths to be walked from the root of the metadata directory tree.</dd> 
+<dt><b>pop</b></dt> 
+<dd>Pop location from the stack.</dd> 
+<dt><b>print [</b><i>field-expression</i><b>] ...</b></dt> 
+<dd>Print field values. If no argument is given, print all fields in the current structure.</dd> 
+<dt><b>push [</b><i>command</i><b>]</b></dt> 
+<dd>Push location to the stack. If <i>command</i> is supplied, set the current location to the results of <i>command</i> after pushing the old location.</dd> 
+<dt><b>q</b></dt> 
+<dd>See the <b>quit</b> command.</dd> 
+<dt><b>quit</b></dt> 
+<dd>Exit <b>xfs_db</b>.</dd> 
+<dt><b>rdump [-s] [</b><i>paths...</i><b>] </b><i>destination_dir</i></dt> 
+<dd>Recover the files given by the <b>path</b> arguments by copying them of the filesystem into the directory specified in <b>destination_dir</b>. <p>If the <b>-s</b> option is specified, errors are fatal. By default, read errors are ignored in favor of recovering as much data from the filesystem as possible.</p> <p>If zero <b>paths</b> are specified, the entire filesystem is dumped. If only one <b>path</b> is specified and it is a directory, the children of that directory will be copied directly to the destination. If multiple <b>paths</b> are specified, each file is copied into the directory as a new child.</p> <p>If possible, sparse holes, xfs file attributes, and extended attributes will be preserved.</p> </dd> 
+<dt><b>rgresv [</b><i>rgno</i><b>]</b></dt> 
+<dd>Displays the per-rtgroup reservation size, and per-rtgroup reservation usage for a given realtime allocation group. If no argument is given, display information for all rtgroups.</dd> 
+<dt><b>rtblock [</b><i>rtbno</i><b>]</b></dt> 
+<dd>Set current address to the location on the realtime device given by <i>rtbno</i>. This value must be a realtime block number. If no value for <i>rtbno</i> is given the current address is printed, expressed as an rtbno. The type is set to <b>data</b> (uninterpreted).</dd> 
+<dt><b>rtextent [</b><i>rtxno</i><b>]</b></dt> 
+<dd>Set current address to the location on the realtime device given by <i>rtextent</i>. This value must be a linear address in units of realtime extents. If no value for <i>rtextent</i> is given the current address is printed, expressed as an rtextent. The type is set to <b>data</b> (uninterpreted).</dd> 
+<dt><b>ring [</b><i>index</i><b>]</b></dt> 
+<dd>Show position ring (if no <i>index</i> argument is given), or move to a specific entry in the position ring given by <i>index</i>.</dd> 
+<dt><b>rtconvert </b><i>type number</i><b> [</b><i>type number</i><b>] ... </b><i>type</i></dt> 
+<dd>Convert from one address form to another for realtime section addresses. The known <i>type</i>s, with alternate names, are:</dd>
+</dl> <p><b>rgblock</b> or <b>rgbno</b> (realtime block within a realtime group)</p>
+<p><b>rgnumber</b> or <b>rgno</b> (realtime group number)</p>
+<p><b>bboff</b> or <b>daddroff</b> (byte offset in a <b>daddr</b>)</p>
+<p><b>blkoff</b> or <b>fsboff or</b> <b>rtboff</b> (byte offset in a <b>rtblock</b> or <b>rtextent</b>)</p>
+<p><b>byte</b> or <b>fsbyte</b> (byte address in filesystem)</p>
+<p><b>daddr</b> or <b>bb</b> (disk address, 512-byte blocks)</p>
+<p><b>rtblock</b> or <b>rtb</b> or <b>rtbno</b> (realtime filesystem block, see the <b>fsblock</b> command)</p>
+<p><b>rtx</b> or <b>rtextent</b> (realtime extent)</p>
+<p><b>rbmblock</b> or <b>rbmb</b> (realtime bitmap block)</p>
+<p><b>rbmword</b> or <b>rbmw</b> (32-bit word within a realtime bitmap block)</p>
+<p><b>rsumblock</b> or <b>rsmb</b> (realtime summary file block)</p>
+<p><b>rsuminfo</b> or <b>rsmi</b> (32-bit counter within a realtime summary block)</p>
+<p><b>rsumlog</b> or <b>rsml</b> (log2len parameter used for summary file offset computations)</p> <dl> 
+ 
+<dd>Only conversions that &quot;make sense&quot; are allowed. The compound form (with more than three arguments) is useful for conversions such as <b>convert rgno</b> <i>rg</i> <b>rgbno</b> <i>rgb</i> <b>rtblock</b>. <p>Realtime summary file location conversions have the following rules: Each info word in the rt summary file counts the number of free extents of a given log2(length) that start in a given rt bitmap block.</p> <p>To compute summary file location information for a given rt bitmap block, a log2(extent length) must be specified as the last type/number pair before the conversion type, and the type must be <b>rsumlog</b>.</p> <p>For example, these commands tell us where to look in the rt summary file for the number of free rtextents of length 2^21 starting in rt bitmap block 30:</p> <p><b>rtconvert rbmblock 30 rsumlog 21 rsumblock</b></p> <p><b>rtconvert rbmblock 30 rsumlog 21 rsuminfo</b></p> <p>To compute the rt bitmap block from summary file location, the type/number pairs must be specified exactly in the order <b>rsumlog</b>, <b>rsuminfo</b>, <b>rsumblock</b>.</p> <p>For example, this command tells us which block in the rt bitmap file is summarized by info word 809 in rt summary block 10 assuming that the maximum free extent length is 2^21 rtextents:</p> <p><b>rtconvert rsumlog 21 rsuminfo 809 rsumblock 10 rbmblock</b></p>  </dd>
 </dl>
-<dt><code>fsb</code></dt>
-<dd>See the <code>fsblock</code> command.</dd>
-<dt><code>fsblock [</code><i>fsb</i><code>]</code></dt>
-<dd>Set current address to the fsblock value given by <i>fsb</i>. If no value for <i>fsb</i> is given the current address is printed, expressed as an fsb. The type is set to <code>data</code> (uninterpreted). XFS filesystem block numbers are computed ((<i>agno</i> &lt;&lt; <i>agshift</i>) | <i>agblock</i>) where <i>agshift</i> depends on the size of an allocation group. Use the <code>convert</code> command to convert to and from this form. Block numbers given for file blocks (for instance from the <code>bmap</code> command) are in this form.</dd>
-<dt><code>fsmap [ </code><i>start</i><code> ] [ </code><i>end</i><code> ]</code></dt>
-<dd>Prints the mapping of disk blocks used by an XFS filesystem. The map lists each extent used by files, allocation group metadata, journalling logs, and static filesystem metadata, as well as any regions that are unused. All blocks, offsets, and lengths are specified in units of 512-byte blocks, no matter what the filesystem&#8217;s block size is. <code>The optional </code><i>start</i><code> and </code><i>end</i><code> arguments can be used to constrain</code> the output to a particular range of disk blocks.</dd>
-<dt><code>hash</code><i> string</i></dt>
-<dd>Prints the hash value of <i>string</i> using the hash function of the XFS directory and attribute implementation.</dd>
-<dt><code>help [</code><i>command</i><code>]</code></dt>
-<dd>Print help for one or all commands.</dd>
-<dt><code>inode [</code><i>inode#</i><code>]</code></dt>
-<dd>Set the current inode number. If no <i>inode#</i> is given, print the current inode number.</dd>
-<dt><code>label [</code><i>label</i><code>]</code></dt>
-<dd>Set the filesystem label. The filesystem label can be used by <code><a href="/docs/linux/man/8-mount/">mount</a></code>(8) instead of using a device special file. The maximum length of an XFS label is 12 characters &#8211; use of a longer <i>label</i> will result in truncation and a warning will be issued. If no <i>label</i> is given, the current filesystem label is printed.</dd>
-<dt><code>log [stop | start </code><i>filename</i><code>]</code></dt>
-<dd>Start logging output to <i>filename</i>, stop logging, or print the current logging status.</dd>
-<dt><code>metadump [-egow] </code><i>filename</i></dt>
-<dd>Dumps metadata to a file. See <code><a href="/docs/linux/man/8-xfs_metadump/">xfs_metadump</a></code>(8) for more information.</dd>
-<dt><code>ncheck [-s] [-i </code><i>ino</i><code>] &#8230;</code></dt>
-<dd>Print name-inode pairs. A <code>blockget -n</code> command must be run first to gather the information.</dd>
-<dl>
-<dl>
-<dt><code>-i</code></dt>
-<dd>specifies an inode number to be printed. If no <code>-i</code> options are given then all inodes are printed.</dd>
-<dt><code>-s</code></dt>
-<dd>specifies that only setuid and setgid files are printed.</dd></dl>
-</dl>
-<dt><code>p</code></dt>
-<dd>See the <code>print</code> command.</dd>
-<dt><code>pop</code></dt>
-<dd>Pop location from the stack.</dd>
-<dt><code>print [</code><i>field-expression</i><code>] &#8230;</code></dt>
-<dd>Print field values. If no argument is given, print all fields in the current structure.</dd>
-<dt><code>push [</code><i>command</i><code>]</code></dt>
-<dd>Push location to the stack. If <i>command</i> is supplied, set the current location to the results of <i>command</i> after pushing the old location.</dd>
-<dt><code>q</code></dt>
-<dd>See the <code>quit</code> command.</dd>
-<dt><code>quit</code></dt>
-<dd>Exit <code>xfs_db</code>.</dd>
-<dt><code>ring [</code><i>index</i><code>]</code></dt>
-<dd>Show position ring (if no <i>index</i> argument is given), or move to a specific entry in the position ring given by <i>index</i>.</dd>
-<dt><code>sb [</code><i>agno</i><code>]</code></dt>
-<dd>Set current address to SB header in allocation group <i>agno</i>. If no <i>agno</i> is given, use the current allocation group number.</dd>
-<dt><code>source </code><i>source-file</i></dt>
-<dd>Process commands from <i>source-file</i>. <code>source</code> commands can be nested.</dd>
-<dt><code>stack</code></dt>
-<dd>View the location stack.</dd>
-<dt><code>type [</code><i>type</i><code>]</code></dt>
-<dd>Set the current data type to <i>type</i>. If no argument is given, show the current data type. The possible data types are: <code>agf</code>, <code>agfl</code>, <code>agi</code>, <code>attr</code>, <code>bmapbta</code>, <code>bmapbtd</code>, <code>bnobt</code>, <code>cntbt</code>, <code>data</code>, <code>dir</code>, <code>dir2</code>, <code>dqblk</code>, <code>inobt</code>, <code>inode</code>, <code>log</code>, <code>refcntbt</code>, <code>rmapbt</code>, <code>rtbitmap</code>, <code>rtsummary</code>, <code>sb</code>, <code>symlink</code> and <code>text</code>. See the TYPES section below for more information on these data types.</dd>
-<dt><code>uuid [</code><i>uuid</i><code> | </code><i>generate</i><code> | </code><i>rewrite</i><code> | </code><i>restore</i><code>]</code></dt>
-<dd>Set the filesystem universally unique identifier (UUID). The filesystem UUID can be used by <code><a href="/docs/linux/man/8-mount/">mount</a></code>(8) instead of using a device special file. The <i>uuid</i> can be set directly to the desired UUID, or it can be automatically generated using the <code>generate</code> option. These options will both write the UUID into every copy of the superblock in the filesystem. On a CRC-enabled filesystem, this will set an incompatible superblock flag, and the filesystem will not be mountable with older kernels. This can be reverted with the <code>restore</code> option, which will copy the original UUID back into place and clear the incompatible flag as needed. <code>rewrite</code> copies the current UUID from the primary superblock to all secondary copies of the superblock. If no argument is given, the current filesystem UUID is printed.</dd>
-<dt><code>version [</code><i>feature</i><code> | </code><i>versionnum features2</i><code>]</code></dt>
-<dd>Enable selected features for a filesystem (certain features can be enabled on an unmounted filesystem, after <code><a href="/docs/linux/man/8-mkfs-xfs/">mkfs.xfs</a></code>(8) has created the filesystem). Support for unwritten extents can be enabled using the <code>extflg</code> option. Support for version 2 log format can be enabled using the <code>log2</code> option. Support for extended attributes can be enabled using the <code>attr1</code> or <code>attr2</code> option. Once enabled, extended attributes cannot be disabled, but the user may toggle between <code>attr1</code> and <code>attr2</code> at will (older kernels may not support the newer version).</dd>
-<dd>If no argument is given, the current version and feature bits are printed. With one argument, this command will write the updated version number into every copy of the superblock in the filesystem. If two arguments are given, they will be used as numeric values for the <i>versionnum</i> and <i>features2</i> bits respectively, and their string equivalent reported (but no modifications are made).</dd>
-<dt><code>write [-c] [</code><i>field value</i><code>] &#8230;</code></dt>
+<dl> 
+<dt><b>rtsb</b></dt> 
+<dd>Set current address to the superblock header at the start of the realtime volume.</dd> 
+<dt><b>sb [</b><i>agno</i><b>]</b></dt> 
+<dd>Set current address to SB header in allocation group <i>agno</i>. If no <i>agno</i> is given, use the current allocation group number.</dd> 
+<dt><b>source </b><i>source-file</i></dt> 
+<dd>Process commands from <i>source-file</i>. <b>source</b> commands can be nested.</dd> 
+<dt><b>stack</b></dt> 
+<dd>View the location stack.</dd> 
+<dt><b>type [</b><i>type</i><b>]</b></dt> 
+<dd>Set the current data type to <i>type</i>. If no argument is given, show the current data type. The possible data types are: <b>agf</b>, <b>agfl</b>, <b>agi</b>, <b>attr</b>, <b>bmapbta</b>, <b>bmapbtd</b>, <b>bnobt</b>, <b>cntbt</b>, <b>data</b>, <b>dir</b>, <b>dir2</b>, <b>dqblk</b>, <b>inobt</b>, <b>inode</b>, <b>log</b>, <b>refcntbt</b>, <b>rmapbt</b>, <b>rtbitmap</b>, <b>rtsummary</b>, <b>sb</b>, <b>symlink</b>, <b>rtrmapbt</b>, <b>rtrefcbt</b>, and <b>text</b>. See the TYPES section below for more information on these data types.</dd> 
+<dt><b>timelimit [</b><i>OPTIONS</i><b>]</b></dt> 
+<dd>Print the minimum and maximum supported values for inode timestamps, quota expiration timers, and quota grace periods supported by this filesystem. Options include:</dd>
+</dl> <dl> 
+<dt><b>--bigtime</b></dt> 
+<dd>Print the time limits of an XFS filesystem with the <b>bigtime</b> feature enabled.</dd> 
+<dt><b>--classic</b></dt> 
+<dd>Print the time limits of a classic XFS filesystem.</dd> 
+<dt><b>--compact</b></dt> 
+<dd>Print all limits as raw values on a single line.</dd> 
+<dt><b>--pretty</b></dt> 
+<dd>Print the timestamps in the current locale's date and time format instead of raw seconds since the Unix epoch.</dd>
+</dl> <dl> 
+<dt><b>unlink name</b></dt> 
+<dd>In the current directory, remove a directory entry with the given <i>name</i>. The file being targetted will not be put on the iunlink list.</dd> 
+<dt><b>untorn_write_max [-b </b><i>blockcount</i><b>|-l </b><i>logres</i><b>]</b></dt> 
+<dd>If <b>-l</b> is specified, compute the maximum (in fsblocks) untorn write that we can emulate with copy on write given a log reservation size (in bytes). If <b>-b</b> is specified, compute the log reservation size that would be needed to emulate an untorn write of the given number of fsblocks.</dd> 
+<dt><b>uuid [</b><i>uuid</i><b> | </b><i>generate</i><b> | </b><i>rewrite</i><b> | </b><i>restore</i><b>]</b></dt> 
+<dd>Set the filesystem universally unique identifier (UUID). The filesystem UUID can be used by <b><a href="/docs/linux/man/8-mount/">mount</a></b>(8) instead of using a device special file. The <i>uuid</i> can be set directly to the desired UUID, or it can be automatically generated using the <b>generate</b> option. These options will both write the UUID into every copy of the superblock in the filesystem. On a CRC-enabled filesystem, this will set an incompatible superblock flag, and the filesystem will not be mountable with older kernels. This can be reverted with the <b>restore</b> option, which will copy the original UUID back into place and clear the incompatible flag as needed. <b>rewrite</b> copies the current UUID from the primary superblock to all secondary copies of the superblock. If no argument is given, the current filesystem UUID is printed.</dd> 
+<dt><b>version [</b><i>feature</i><b> | </b><i>versionnum features2</i><b>]</b></dt> 
+<dd>Enable selected features for a filesystem (certain features can be enabled on an unmounted filesystem, after <b>mkfs.xfs</b>(8) has created the filesystem). Support for unwritten extents can be enabled using the <b>extflg</b> option. Support for version 2 log format can be enabled using the <b>log2</b> option. Support for extended attributes can be enabled using the <b>attr1</b> or <b>attr2</b> option. Once enabled, extended attributes cannot be disabled, but the user may toggle between <b>attr1</b> and <b>attr2</b> at will (older kernels may not support the newer version).</dd>
+<dd>If no argument is given, the current version and feature bits are printed. With one argument, this command will write the updated version number into every copy of the superblock in the filesystem. If two arguments are given, they will be used as numeric values for the <i>versionnum</i> and <i>features2</i> bits respectively, and their string equivalent reported (but no modifications are made).</dd></dl>
+<dl> 
+<dt><b>write [-c|-d] [</b><i>field value</i><b>] ...</b></dt> 
 <dd>Write a value to disk. Specific fields can be set in structures (struct mode), or a block can be set to data values (data mode), or a block can be set to string values (string mode, for symlink blocks). The operation happens immediately: there is no buffering.</dd>
-<dd>Struct mode is in effect when the current type is structural, i.e. not data. For struct mode, the syntax is &quot;<code>write</code> <i>field value</i>&quot;.</dd>
-<dd>Data mode is in effect when the current type is data. In this case the contents of the block can be shifted or rotated left or right, or filled with a sequence, a constant value, or a random value. In this mode <code>write</code> with no arguments gives more information on the allowed commands.</dd>
-<dl>
-<dl>
-<dt><code>-c</code></dt>
-<dd>Skip write verifiers and CRC recalculation; allows invalid data to be written to disk.</dd></dl>
-</dl>
-</dl>
-<h2>Types</h2>
+<dd>Struct mode is in effect when the current type is structural, i.e. not data. For struct mode, the syntax is &quot;<b>write</b> <i>field value</i>&quot;.</dd> 
+ 
+<dd>Data mode is in effect when the current type is data. In this case the contents of the block can be shifted or rotated left or right, or filled with a sequence, a constant value, or a random value. In this mode <b>write</b> with no arguments gives more information on the allowed commands.</dd></dl> <dl> 
+<dt><b>-c</b></dt> 
+<dd>Skip write verifiers and CRC recalculation; allows invalid data to be written to disk.</dd> 
+<dt><b>-d</b></dt> 
+<dd>Skip write verifiers but perform CRC recalculation. This allows invalid data to be written to disk to test detection of invalid data. (This is not possible for some types.)</dd>
+</dl> <h2>TYPES</h2>
 <p>This section gives the fields in each structure type and their meanings. Note that some types of block cover multiple actual structures, for instance directory blocks.</p>
-<dl>
-<dt><code>agf</code></dt>
+<dl> 
+<dt><b>agf</b></dt> 
 <dd>The AGF block is the header for block allocation information; it is in the second 512-byte block of each allocation group. The following fields are defined:</dd>
-<dl>
-<dl>
-<dt><code>magicnum</code></dt>
-<dd>AGF block magic number, 0x58414746 (&#8216;XAGF&#8217;).</dd>
-<dt><code>versionnum</code></dt>
-<dd>version number, currently 1.</dd>
-<dt><code>seqno</code></dt>
-<dd>sequence number starting from 0.</dd>
-<dt><code>length</code></dt>
-<dd>size in filesystem blocks of the allocation group. All allocation groups except the last one of the filesystem have the superblock&#8217;s <code>agblocks</code> value here.</dd>
-<dt><code>bnoroot</code></dt>
-<dd>block number of the root of the Btree holding free space information sorted by block number.</dd>
-<dt><code>cntroot</code></dt>
-<dd>block number of the root of the Btree holding free space information sorted by block count.</dd>
-<dt><code>bnolevel</code></dt>
-<dd>number of levels in the by-block-number Btree.</dd>
-<dt><code>cntlevel</code></dt>
-<dd>number of levels in the by-block-count Btree.</dd>
-<dt><code>flfirst</code></dt>
-<dd>index into the AGFL block of the first active entry.</dd>
-<dt><code>fllast</code></dt>
-<dd>index into the AGFL block of the last active entry.</dd>
-<dt><code>flcount</code></dt>
-<dd>count of active entries in the AGFL block.</dd>
-<dt><code>freeblks</code></dt>
-<dd>count of blocks represented in the freespace Btrees.</dd>
-<dt><code>longest</code></dt>
-<dd>longest free space represented in the freespace Btrees.</dd>
-<dt><code>btreeblks</code></dt>
-<dd>number of blocks held in the AGF Btrees.</dd></dl>
-</dl>
-<dt><code>agfl</code></dt>
-<dd>The AGFL block contains block numbers for use of the block allocator; it is in the fourth 512-byte block of each allocation group. Each entry in the active list is a block number within the allocation group that can be used for any purpose if space runs low. The AGF block fields <code>flfirst</code>, <code>fllast</code>, and <code>flcount</code> designate which entries are currently active. Entry space is allocated in a circular manner within the AGFL block. Fields defined:</dd>
-<dl>
-<dl>
-<dt><code>bno</code></dt>
-<dd>array of all block numbers. Even those which are not active are printed.</dd></dl>
-</dl>
-<dt><code>agi</code></dt>
+</dl> <dl> 
+<dt><b>magicnum</b></dt> 
+<dd>AGF block magic number, 0x58414746 ('XAGF').</dd> 
+<dt><b>versionnum</b></dt> 
+<dd>version number, currently 1.</dd> 
+<dt><b>seqno</b></dt> 
+<dd>sequence number starting from 0.</dd> 
+<dt><b>length</b></dt> 
+<dd>size in filesystem blocks of the allocation group. All allocation groups except the last one of the filesystem have the superblock's <b>agblocks</b> value here.</dd> 
+<dt><b>bnoroot</b></dt> 
+<dd>block number of the root of the Btree holding free space information sorted by block number.</dd> 
+<dt><b>cntroot</b></dt> 
+<dd>block number of the root of the Btree holding free space information sorted by block count.</dd> 
+<dt><b>bnolevel</b></dt> 
+<dd>number of levels in the by-block-number Btree.</dd> 
+<dt><b>cntlevel</b></dt> 
+<dd>number of levels in the by-block-count Btree.</dd> 
+<dt><b>flfirst</b></dt> 
+<dd>index into the AGFL block of the first active entry.</dd> 
+<dt><b>fllast</b></dt> 
+<dd>index into the AGFL block of the last active entry.</dd> 
+<dt><b>flcount</b></dt> 
+<dd>count of active entries in the AGFL block.</dd> 
+<dt><b>freeblks</b></dt> 
+<dd>count of blocks represented in the freespace Btrees.</dd> 
+<dt><b>longest</b></dt> 
+<dd>longest free space represented in the freespace Btrees.</dd> 
+<dt><b>btreeblks</b></dt> 
+<dd>number of blocks held in the AGF Btrees.</dd>
+</dl> <dl> 
+<dt><b>agfl</b></dt> 
+<dd>The AGFL block contains block numbers for use of the block allocator; it is in the fourth 512-byte block of each allocation group. Each entry in the active list is a block number within the allocation group that can be used for any purpose if space runs low. The AGF block fields <b>flfirst</b>, <b>fllast</b>, and <b>flcount</b> designate which entries are currently active. Entry space is allocated in a circular manner within the AGFL block. Fields defined:</dd>
+</dl> <dl> 
+<dt><b>bno</b></dt> 
+<dd>array of all block numbers. Even those which are not active are printed.</dd>
+</dl> <dl> 
+<dt><b>agi</b></dt> 
 <dd>The AGI block is the header for inode allocation information; it is in the third 512-byte block of each allocation group. Fields defined:</dd>
-<dl>
-<dl>
-<dt><code>magicnum</code></dt>
-<dd>AGI block magic number, 0x58414749 (&#8216;XAGI&#8217;).</dd>
-<dt><code>versionnum</code></dt>
-<dd>version number, currently 1.</dd>
-<dt><code>seqno</code></dt>
-<dd>sequence number starting from 0.</dd>
-<dt><code>length</code></dt>
-<dd>size in filesystem blocks of the allocation group.</dd>
-<dt><code>count</code></dt>
-<dd>count of inodes allocated.</dd>
-<dt><code>root</code></dt>
-<dd>block number of the root of the Btree holding inode allocation information.</dd>
-<dt><code>level</code></dt>
-<dd>number of levels in the inode allocation Btree.</dd>
-<dt><code>freecount</code></dt>
-<dd>count of allocated inodes that are not in use.</dd>
-<dt><code>newino</code></dt>
-<dd>last inode number allocated.</dd>
-<dt><code>dirino</code></dt>
-<dd>unused.</dd>
-<dt><code>unlinked</code></dt>
-<dd>an array of inode numbers within the allocation group. The entries in the AGI block are the heads of lists which run through the inode <code>next_unlinked</code> field. These inodes are to be unlinked the next time the filesystem is mounted.</dd></dl>
-</dl>
-<dt><code>attr</code></dt>
-<dd>An attribute fork is organized as a Btree with the actual data embedded in the leaf blocks. The root of the Btree is found in block 0 of the fork. The index (sort order) of the Btree is the hash value of the attribute name. All the blocks contain a <code>blkinfo</code> structure at the beginning, see type <code>dir</code> for a description. Nonleaf blocks are identical in format to those for version 1 and version 2 directories, see type <code>dir</code> for a description. Leaf blocks can refer to &quot;local&quot; or &quot;remote&quot; attribute values. Local values are stored directly in the leaf block. Remote values are stored in an independent block in the attribute fork (with no structure). Leaf blocks contain the following fields:</dd>
-<dl>
-<dl>
-<dt><code>hdr</code></dt>
-<dd>header containing a <code>blkinfo</code> structure <code>info</code> (magic number 0xfbee), a <code>count</code> of active entries, <code>usedbytes</code> total bytes of names and values, the <code>firstused</code> byte in the name area, <code>holes</code> set if the block needs compaction, and array <code>freemap</code> as for <code>dir</code> leaf blocks.</dd>
-<dt><code>entries</code></dt>
-<dd>array of structures containing a <code>hashval</code>, <code>nameidx</code> (index into the block of the name), and flags <code>incomplete</code>, <code>root</code>, and <code>local</code>.</dd>
-<dt><code>nvlist</code></dt>
-<dd>array of structures describing the attribute names and values. Fields always present: <code>valuelen</code> (length of value in bytes), <code>namelen</code>, and <code>name</code>. Fields present for local values: <code>value</code> (value string). Fields present for remote values: <code>valueblk</code> (fork block number of containing the value).</dd></dl>
-</dl>
-<dt><code>bmapbt</code></dt>
+</dl> <dl> 
+<dt><b>magicnum</b></dt> 
+<dd>AGI block magic number, 0x58414749 ('XAGI').</dd> 
+<dt><b>versionnum</b></dt> 
+<dd>version number, currently 1.</dd> 
+<dt><b>seqno</b></dt> 
+<dd>sequence number starting from 0.</dd> 
+<dt><b>length</b></dt> 
+<dd>size in filesystem blocks of the allocation group.</dd> 
+<dt><b>count</b></dt> 
+<dd>count of inodes allocated.</dd> 
+<dt><b>root</b></dt> 
+<dd>block number of the root of the Btree holding inode allocation information.</dd> 
+<dt><b>level</b></dt> 
+<dd>number of levels in the inode allocation Btree.</dd> 
+<dt><b>freecount</b></dt> 
+<dd>count of allocated inodes that are not in use.</dd> 
+<dt><b>newino</b></dt> 
+<dd>last inode number allocated.</dd> 
+<dt><b>dirino</b></dt> 
+<dd>unused.</dd> 
+<dt><b>unlinked</b></dt> 
+<dd>an array of inode numbers within the allocation group. The entries in the AGI block are the heads of lists which run through the inode <b>next_unlinked</b> field. These inodes are to be unlinked the next time the filesystem is mounted.</dd>
+</dl> <dl> 
+<dt><b>attr</b></dt> 
+<dd>An attribute fork is organized as a Btree with the actual data embedded in the leaf blocks. The root of the Btree is found in block 0 of the fork. The index (sort order) of the Btree is the hash value of the attribute name. All the blocks contain a <b>blkinfo</b> structure at the beginning, see type <b>dir</b> for a description. Nonleaf blocks are identical in format to those for version 1 and version 2 directories, see type <b>dir</b> for a description. Leaf blocks can refer to &quot;local&quot; or &quot;remote&quot; attribute values. Local values are stored directly in the leaf block. Leaf blocks contain the following fields:</dd>
+</dl> <dl> 
+<dt><b>hdr</b></dt> 
+<dd>header containing a <b>blkinfo</b> structure <b>info</b> (magic number 0xfbee), a <b>count</b> of active entries, <b>usedbytes</b> total bytes of names and values, the <b>firstused</b> byte in the name area, <b>holes</b> set if the block needs compaction, and array <b>freemap</b> as for <b>dir</b> leaf blocks.</dd> 
+<dt><b>entries</b></dt> 
+<dd>array of structures containing a <b>hashval</b>, <b>nameidx</b> (index into the block of the name), and flags <b>incomplete</b>, <b>root</b>, and <b>local</b>.</dd> 
+<dt><b>nvlist</b></dt> 
+<dd>array of structures describing the attribute names and values. Fields always present: <b>valuelen</b> (length of value in bytes), <b>namelen</b>, and <b>name</b>. Fields present for local values: <b>value</b> (value string). Fields present for remote values: <b>valueblk</b> (fork block number of containing the value).</dd>
+<dd>Remote values are stored in an independent block in the attribute fork. Prior to v5, value blocks had no structure, but in v5 they acquired a header structure with the following fields:</dd></dl> <dl> 
+<dt><b>magic</b></dt> 
+<dd>attr3 remote block magic number, 0x5841524d ('XARM').</dd> 
+<dt><b>offset</b></dt> 
+<dd>Byte offset of this data block within the overall attribute value.</dd> 
+<dt><b>bytes</b></dt> 
+<dd>Number of bytes stored in this block.</dd> 
+<dt><b>crc</b></dt> 
+<dd>Checksum of the attribute block contents.</dd> 
+<dt><b>uuid</b></dt> 
+<dd>Filesystem UUID.</dd> 
+<dt><b>owner</b></dt> 
+<dd>Inode that owns this attribute value.</dd> 
+<dt><b>bno</b></dt> 
+<dd>Block offset of this block within the inode's attribute fork.</dd> 
+<dt><b>lsn</b></dt> 
+<dd>Log serial number of the last time this block was logged.</dd> 
+<dt><b>data</b></dt> 
+<dd>The attribute value data.</dd>
+</dl> <dl> 
+<dt><b>bmapbt</b></dt> 
 <dd>Files with many extents in their data or attribute fork will have the extents described by the contents of a Btree for that fork, instead of being stored directly in the inode. Each bmap Btree starts with a root block contained within the inode. The other levels of the Btree are stored in filesystem blocks. The blocks are linked to sibling left and right blocks at each level, as well as by pointers from parent to child blocks. Each block contains the following fields:</dd>
-<dl>
-<dl>
-<dt><code>magic</code></dt>
-<dd>bmap Btree block magic number, 0x424d4150 (&#8216;BMAP&#8217;).</dd>
-<dt><code>level</code></dt>
-<dd>level of this block above the leaf level.</dd>
-<dt><code>numrecs</code></dt>
-<dd>number of records or keys in the block.</dd>
-<dt><code>leftsib</code></dt>
-<dd>left (logically lower) sibling block, 0 if none.</dd>
-<dt><code>rightsib</code></dt>
-<dd>right (logically higher) sibling block, 0 if none.</dd>
-<dt><code>recs</code></dt>
-<dd>[leaf blocks only] array of extent records. Each record contains <code>startoff</code>, <code>startblock</code>, <code>blockcount</code>, and <code>extentflag</code> (1 if the extent is unwritten).</dd>
-<dt><code>keys</code></dt>
-<dd>[non-leaf blocks only] array of key records. These are the first key value of each block in the level below this one. Each record contains <code>startoff</code>.</dd>
-<dt><code>ptrs</code></dt>
-<dd>[non-leaf blocks only] array of child block pointers. Each pointer is a filesystem block number to the next level in the Btree.</dd></dl>
-</dl>
-<dt><code>bnobt</code></dt>
-<dd>There is one set of filesystem blocks forming the by-block-number allocation Btree for each allocation group. The root block of this Btree is designated by the <code>bnoroot</code> field in the corresponding AGF block. The blocks are linked to sibling left and right blocks at each level, as well as by pointers from parent to child blocks. Each block has the following fields:</dd>
-<dl>
-<dl>
-<dt><code>magic</code></dt>
-<dd>BNOBT block magic number, 0x41425442 (&#8216;ABTB&#8217;).</dd>
-<dt><code>level</code></dt>
-<dd>level number of this block, 0 is a leaf.</dd>
-<dt><code>numrecs</code></dt>
-<dd>number of data entries in the block.</dd>
-<dt><code>leftsib</code></dt>
-<dd>left (logically lower) sibling block, 0 if none.</dd>
-<dt><code>rightsib</code></dt>
-<dd>right (logically higher) sibling block, 0 if none.</dd>
-<dt><code>recs</code></dt>
-<dd>[leaf blocks only] array of freespace records. Each record contains <code>startblock</code> and <code>blockcount</code>.</dd>
-<dt><code>keys</code></dt>
-<dd>[non-leaf blocks only] array of key records. These are the first value of each block in the level below this one. Each record contains <code>startblock</code> and <code>blockcount</code>.</dd>
-<dt><code>ptrs</code></dt>
-<dd>[non-leaf blocks only] array of child block pointers. Each pointer is a block number within the allocation group to the next level in the Btree.</dd></dl>
-</dl>
-<dt><code>cntbt</code></dt>
-<dd>There is one set of filesystem blocks forming the by-block-count allocation Btree for each allocation group. The root block of this Btree is designated by the <code>cntroot</code> field in the corresponding AGF block. The blocks are linked to sibling left and right blocks at each level, as well as by pointers from parent to child blocks. Each block has the following fields:</dd>
-<dl>
-<dl>
-<dt><code>magic</code></dt>
-<dd>CNTBT block magic number, 0x41425443 (&#8216;ABTC&#8217;).</dd>
-<dt><code>level</code></dt>
-<dd>level number of this block, 0 is a leaf.</dd>
-<dt><code>numrecs</code></dt>
-<dd>number of data entries in the block.</dd>
-<dt><code>leftsib</code></dt>
-<dd>left (logically lower) sibling block, 0 if none.</dd>
-<dt><code>rightsib</code></dt>
-<dd>right (logically higher) sibling block, 0 if none.</dd>
-<dt><code>recs</code></dt>
-<dd>[leaf blocks only] array of freespace records. Each record contains <code>startblock</code> and <code>blockcount</code>.</dd>
-<dt><code>keys</code></dt>
-<dd>[non-leaf blocks only] array of key records. These are the first value of each block in the level below this one. Each record contains <code>blockcount</code> and <code>startblock</code>.</dd>
-<dt><code>ptrs</code></dt>
-<dd>[non-leaf blocks only] array of child block pointers. Each pointer is a block number within the allocation group to the next level in the Btree.</dd></dl>
-</dl>
-<dt><code>data</code></dt>
-<dd>User file blocks, and other blocks whose type is unknown, have this type for display purposes in <code>xfs_db</code>. The block data is displayed in hexadecimal format.</dd>
-<dt><code>dir</code></dt>
-<dd>A version 1 directory is organized as a Btree with the directory data embedded in the leaf blocks. The root of the Btree is found in block 0 of the file. The index (sort order) of the Btree is the hash value of the entry name. All the blocks contain a <code>blkinfo</code> structure at the beginning with the following fields:</dd>
-<dl>
-<dl>
-<dt><code>forw</code></dt>
-<dd>next sibling block.</dd>
-<dt><code>back</code></dt>
-<dd>previous sibling block.</dd>
-<dt><code>magic</code></dt>
-<dd>magic number for this block type.</dd></dl>
-</dl>
-<dd>The non-leaf (node) blocks have the following fields:</dd>
-<dl>
-<dl>
-<dt><code>hdr</code></dt>
-<dd>header containing a <code>blkinfo</code> structure <code>info</code> (magic number 0xfebe), the <code>count</code> of active entries, and the <code>level</code> of this block above the leaves.</dd>
-<dt><code>btree</code></dt>
-<dd>array of entries containing <code>hashval</code> and <code>before</code> fields. The <code>before</code> value is a block number within the directory file to the child block, the <code>hashval</code> is the last hash value in that block.</dd></dl>
-</dl>
-<dd>The leaf blocks have the following fields:</dd>
-<dl>
-<dl>
-<dt><code>hdr</code></dt>
-<dd>header containing a <code>blkinfo</code> structure <code>info</code> (magic number 0xfeeb), the <code>count</code> of active entries, <code>namebytes</code> (total name string bytes), <code>holes</code> flag (block needs compaction), and <code>freemap</code> (array of <code>base</code>, <code>size</code> entries for free regions).</dd>
-<dt><code>entries</code></dt>
-<dd>array of structures containing <code>hashval</code>, <code>nameidx</code> (byte index into the block of the name string), and <code>namelen</code>.</dd>
-<dt><code>namelist</code></dt>
-<dd>array of structures containing <code>inumber</code> and <code>name</code>.</dd></dl>
-</dl>
-<dt><code>dir2</code></dt>
+</dl> <dl> 
+<dt><b>magic</b></dt> 
+<dd>bmap Btree block magic number, 0x424d4150 ('BMAP').</dd> 
+<dt><b>level</b></dt> 
+<dd>level of this block above the leaf level.</dd> 
+<dt><b>numrecs</b></dt> 
+<dd>number of records or keys in the block.</dd> 
+<dt><b>leftsib</b></dt> 
+<dd>left (logically lower) sibling block, 0 if none.</dd> 
+<dt><b>rightsib</b></dt> 
+<dd>right (logically higher) sibling block, 0 if none.</dd> 
+<dt><b>recs</b></dt> 
+<dd>[leaf blocks only] array of extent records. Each record contains <b>startoff</b>, <b>startblock</b>, <b>blockcount</b>, and <b>extentflag</b> (1 if the extent is unwritten).</dd> 
+<dt><b>keys</b></dt> 
+<dd>[non-leaf blocks only] array of key records. These are the first key value of each block in the level below this one. Each record contains <b>startoff</b>.</dd> 
+<dt><b>ptrs</b></dt> 
+<dd>[non-leaf blocks only] array of child block pointers. Each pointer is a filesystem block number to the next level in the Btree.</dd>
+</dl> <dl> 
+<dt><b>bnobt</b></dt> 
+<dd>There is one set of filesystem blocks forming the by-block-number allocation Btree for each allocation group. The root block of this Btree is designated by the <b>bnoroot</b> field in the corresponding AGF block. The blocks are linked to sibling left and right blocks at each level, as well as by pointers from parent to child blocks. Each block has the following fields:</dd>
+</dl> <dl> 
+<dt><b>magic</b></dt> 
+<dd>BNOBT block magic number, 0x41425442 ('ABTB').</dd> 
+<dt><b>level</b></dt> 
+<dd>level number of this block, 0 is a leaf.</dd> 
+<dt><b>numrecs</b></dt> 
+<dd>number of data entries in the block.</dd> 
+<dt><b>leftsib</b></dt> 
+<dd>left (logically lower) sibling block, 0 if none.</dd> 
+<dt><b>rightsib</b></dt> 
+<dd>right (logically higher) sibling block, 0 if none.</dd> 
+<dt><b>recs</b></dt> 
+<dd>[leaf blocks only] array of freespace records. Each record contains <b>startblock</b> and <b>blockcount</b>.</dd> 
+<dt><b>keys</b></dt> 
+<dd>[non-leaf blocks only] array of key records. These are the first value of each block in the level below this one. Each record contains <b>startblock</b> and <b>blockcount</b>.</dd> 
+<dt><b>ptrs</b></dt> 
+<dd>[non-leaf blocks only] array of child block pointers. Each pointer is a block number within the allocation group to the next level in the Btree.</dd>
+</dl> <dl> 
+<dt><b>cntbt</b></dt> 
+<dd>There is one set of filesystem blocks forming the by-block-count allocation Btree for each allocation group. The root block of this Btree is designated by the <b>cntroot</b> field in the corresponding AGF block. The blocks are linked to sibling left and right blocks at each level, as well as by pointers from parent to child blocks. Each block has the following fields:</dd>
+</dl> <dl> 
+<dt><b>magic</b></dt> 
+<dd>CNTBT block magic number, 0x41425443 ('ABTC').</dd> 
+<dt><b>level</b></dt> 
+<dd>level number of this block, 0 is a leaf.</dd> 
+<dt><b>numrecs</b></dt> 
+<dd>number of data entries in the block.</dd> 
+<dt><b>leftsib</b></dt> 
+<dd>left (logically lower) sibling block, 0 if none.</dd> 
+<dt><b>rightsib</b></dt> 
+<dd>right (logically higher) sibling block, 0 if none.</dd> 
+<dt><b>recs</b></dt> 
+<dd>[leaf blocks only] array of freespace records. Each record contains <b>startblock</b> and <b>blockcount</b>.</dd> 
+<dt><b>keys</b></dt> 
+<dd>[non-leaf blocks only] array of key records. These are the first value of each block in the level below this one. Each record contains <b>blockcount</b> and <b>startblock</b>.</dd> 
+<dt><b>ptrs</b></dt> 
+<dd>[non-leaf blocks only] array of child block pointers. Each pointer is a block number within the allocation group to the next level in the Btree.</dd>
+</dl> <dl> 
+<dt><b>data</b></dt> 
+<dd>User file blocks, and other blocks whose type is unknown, have this type for display purposes in <b>xfs_db</b>. The block data is displayed in hexadecimal format.</dd> 
+<dt><b>dir</b></dt> 
+<dd>A version 1 directory is organized as a Btree with the directory data embedded in the leaf blocks. The root of the Btree is found in block 0 of the file. The index (sort order) of the Btree is the hash value of the entry name. All the blocks contain a <b>blkinfo</b> structure at the beginning with the following fields:</dd>
+</dl> <dl> 
+<dt><b>forw</b></dt> 
+<dd>next sibling block.</dd> 
+<dt><b>back</b></dt> 
+<dd>previous sibling block.</dd> 
+<dt><b>magic</b></dt> 
+<dd>magic number for this block type.</dd>
+<dd> <p>The non-leaf (node) blocks have the following fields:</p> </dd></dl> <dl> 
+<dt><b>hdr</b></dt> 
+<dd>header containing a <b>blkinfo</b> structure <b>info</b> (magic number 0xfebe), the <b>count</b> of active entries, and the <b>level</b> of this block above the leaves.</dd> 
+<dt><b>btree</b></dt> 
+<dd>array of entries containing <b>hashval</b> and <b>before</b> fields. The <b>before</b> value is a block number within the directory file to the child block, the <b>hashval</b> is the last hash value in that block.</dd>
+<dd> <p>The leaf blocks have the following fields:</p> </dd></dl> <dl> 
+<dt><b>hdr</b></dt> 
+<dd>header containing a <b>blkinfo</b> structure <b>info</b> (magic number 0xfeeb), the <b>count</b> of active entries, <b>namebytes</b> (total name string bytes), <b>holes</b> flag (block needs compaction), and <b>freemap</b> (array of <b>base</b>, <b>size</b> entries for free regions).</dd> 
+<dt><b>entries</b></dt> 
+<dd>array of structures containing <b>hashval</b>, <b>nameidx</b> (byte index into the block of the name string), and <b>namelen</b>.</dd> 
+<dt><b>namelist</b></dt> 
+<dd>array of structures containing <b>inumber</b> and <b>name</b>.</dd>
+</dl> <dl> 
+<dt><b>dir2</b></dt> 
 <dd>A version 2 directory has four kinds of blocks. Data blocks start at offset 0 in the file. There are two kinds of data blocks: single-block directories have the leaf information embedded at the end of the block, data blocks in multi-block directories do not. Node and leaf blocks start at offset 32GiB (with either a single leaf block or the root node block). Freespace blocks start at offset 64GiB. The node and leaf blocks form a Btree, with references to the data in the data blocks. The freespace blocks form an index of longest free spaces within the data blocks.</dd>
-<dd>A single-block directory block contains the following fields:</dd>
-<dl>
-<dl>
-<dt><code>bhdr</code></dt>
-<dd>header containing <code>magic</code> number 0x58443242 (&#8216;XD2B&#8217;) and an array <code>bestfree</code> of the longest 3 free spaces in the block (<code>offset</code>, <code>length</code>).</dd>
-<dt><code>bu</code></dt>
-<dd>array of union structures. Each element is either an entry or a freespace. For entries, there are the following fields: <code>inumber</code>, <code>namelen</code>, <code>name</code>, and <code>tag</code>. For freespace, there are the following fields: <code>freetag</code> (0xffff), <code>length</code>, and <code>tag</code>. The <code>tag</code> value is the byte offset in the block of the start of the entry it is contained in.</dd>
-<dt><code>bleaf</code></dt>
-<dd>array of leaf entries containing <code>hashval</code> and <code>address</code>. The <code>address</code> is a 64-bit word offset into the file.</dd>
-<dt><code>btail</code></dt>
-<dd>tail structure containing the total <code>count</code> of leaf entries and <code>stale</code> count of unused leaf entries.</dd></dl>
-</dl>
-<dd>A data block contains the following fields:</dd>
-<dl>
-<dl>
-<dt><code>dhdr</code></dt>
-<dd>header containing <code>magic</code> number 0x58443244 (&#8216;XD2D&#8217;) and an array <code>bestfree</code> of the longest 3 free spaces in the block (<code>offset</code>, <code>length</code>).</dd>
-<dt><code>du</code></dt>
-<dd>array of union structures as for <code>bu</code>.</dd></dl>
-</dl>
-<dd>Leaf blocks have two possible forms. If the Btree consists of a single leaf then the freespace information is in the leaf block, otherwise it is in separate blocks and the root of the Btree is a node block. A leaf block contains the following fields:</dd>
-<dl>
-<dl>
-<dt><code>lhdr</code></dt>
-<dd>header containing a <code>blkinfo</code> structure <code>info</code> (magic number 0xd2f1 for the single leaf case, 0xd2ff for the true Btree case), the total <code>count</code> of leaf entries, and <code>stale</code> count of unused leaf entries.</dd>
-<dt><code>lents</code></dt>
-<dd>leaf entries, as for <code>bleaf</code>.</dd>
-<dt><code>lbests</code></dt>
-<dd>[single leaf only] array of values which represent the longest freespace in each data block in the directory.</dd>
-<dt><code>ltail</code></dt>
-<dd>[single leaf only] tail structure containing <code>bestcount</code> count of <code>lbests</code>.</dd></dl>
-</dl>
-<dd>A node block is identical to that for types <code>attr</code> and <code>dir</code>. </dd>
-<p> A freespace block contains the following fields:</p>
-<dl>
-<dl>
-<dt><code>fhdr</code></dt>
-<dd>header containing <code>magic</code> number 0x58443246 (&#8216;XD2F&#8217;), <code>firstdb</code> first data block number covered by this freespace block, <code>nvalid</code> number of valid entries, and <code>nused</code> number of entries representing real data blocks.</dd>
-<dt><code>fbests</code></dt>
-<dd>array of values as for <code>lbests</code>.</dd></dl>
-</dl>
-<dt><code>dqblk</code></dt>
-<dd>The quota information is stored in files referred to by the superblock <code>uquotino</code> and <code>pquotino</code> fields. Each filesystem block in a quota file contains a constant number of quota entries. The quota entry size is currently 136 bytes, so with a 4KiB filesystem block size there are 30 quota entries per block. The <code>dquot</code> command is used to locate these entries in the filesystem. The file entries are indexed by the user or project identifier to determine the block and offset. Each quota entry has the following fields:</dd>
-<dl>
-<dl>
-<dt><code>magic</code></dt>
-<dd>magic number, 0x4451 (&#8216;DQ&#8217;).</dd>
-<dt><code>version</code></dt>
-<dd>version number, currently 1.</dd>
-<dt><code>flags</code></dt>
-<dd>flags, values include 0x01 for user quota, 0x02 for project quota.</dd>
-<dt><code>id</code></dt>
-<dd>user or project identifier.</dd>
-<dt><code>blk_hardlimit</code></dt>
-<dd>absolute limit on blocks in use.</dd>
-<dt><code>blk_softlimit</code></dt>
-<dd>preferred limit on blocks in use.</dd>
-<dt><code>ino_hardlimit</code></dt>
-<dd>absolute limit on inodes in use.</dd>
-<dt><code>ino_softlimit</code></dt>
-<dd>preferred limit on inodes in use.</dd>
-<dt><code>bcount</code></dt>
-<dd>blocks actually in use.</dd>
-<dt><code>icount</code></dt>
-<dd>inodes actually in use.</dd>
-<dt><code>itimer</code></dt>
-<dd>time when service will be refused if soft limit is violated for inodes.</dd>
-<dt><code>btimer</code></dt>
-<dd>time when service will be refused if soft limit is violated for blocks.</dd>
-<dt><code>iwarns</code></dt>
-<dd>number of warnings issued about inode limit violations.</dd>
-<dt><code>bwarns</code></dt>
-<dd>number of warnings issued about block limit violations.</dd>
-<dt><code>rtb_hardlimit</code></dt>
-<dd>absolute limit on realtime blocks in use.</dd>
-<dt><code>rtb_softlimit</code></dt>
-<dd>preferred limit on realtime blocks in use.</dd>
-<dt><code>rtbcount</code></dt>
-<dd>realtime blocks actually in use.</dd>
-<dt><code>rtbtimer</code></dt>
-<dd>time when service will be refused if soft limit is violated for realtime blocks.</dd>
-<dt><code>rtbwarns</code></dt>
-<dd>number of warnings issued about realtime block limit violations.</dd></dl>
-</dl>
-<dt><code>inobt</code></dt>
-<dd>There is one set of filesystem blocks forming the inode allocation Btree for each allocation group. The root block of this Btree is designated by the <code>root</code> field in the corresponding AGI block. The blocks are linked to sibling left and right blocks at each level, as well as by pointers from parent to child blocks. Each block has the following fields:</dd>
-<dl>
-<dl>
-<dt><code>magic</code></dt>
-<dd>INOBT block magic number, 0x49414254 (&#8216;IABT&#8217;).</dd>
-<dt><code>level</code></dt>
-<dd>level number of this block, 0 is a leaf.</dd>
-<dt><code>numrecs</code></dt>
-<dd>number of data entries in the block.</dd>
-<dt><code>leftsib</code></dt>
-<dd>left (logically lower) sibling block, 0 if none.</dd>
-<dt><code>rightsib</code></dt>
-<dd>right (logically higher) sibling block, 0 if none.</dd>
-<dt><code>recs</code></dt>
-<dd>[leaf blocks only] array of inode records. Each record contains <code>startino</code> allocation-group relative inode number, <code>freecount</code> count of free inodes in this chunk, and <code>free</code> bitmap, LSB corresponds to inode 0.</dd>
-<dt><code>keys</code></dt>
-<dd>[non-leaf blocks only] array of key records. These are the first value of each block in the level below this one. Each record contains <code>startino</code>.</dd>
-<dt><code>ptrs</code></dt>
-<dd>[non-leaf blocks only] array of child block pointers. Each pointer is a block number within the allocation group to the next level in the Btree.</dd></dl>
-</dl>
-<dt><code>inode</code></dt>
-<dd>Inodes are allocated in &quot;chunks&quot; of 64 inodes each. Usually a chunk is multiple filesystem blocks, although there are cases with large filesystem blocks where a chunk is less than one block. The inode Btree (see <code>inobt</code> above) refers to the inode numbers per allocation group. The inode numbers directly reflect the location of the inode block on disk. Use the <code>inode</code> command to point <code>xfs_db</code> to a specific inode. Each inode contains four regions: <code>core</code>, <code>next_unlinked</code>, <code>u</code>, and <code>a</code>. <code>core</code> contains the fixed information. <code>next_unlinked</code> is separated from the core due to journaling considerations, see type <code>agi</code> field <code>unlinked</code>. <code>u</code> is a union structure that is different in size and format depending on the type and representation of the file data (&quot;data fork&quot;). <code>a</code> is an optional union structure to describe attribute data, that is different in size, format, and location depending on the presence and representation of attribute data, and the size of the <code>u</code> data (&quot;attribute fork&quot;). <code>xfs_db</code> automatically selects the proper union members based on information in the inode.</dd>
-<dd>The following are fields in the inode core:</dd>
-<dl>
-<dl>
-<dt><code>magic</code></dt>
-<dd>inode magic number, 0x494e (&#8216;IN&#8217;).</dd>
-<dt><code>mode</code></dt>
-<dd>mode and type of file, as described in <code><a href="/docs/linux/man/2-chmod/">chmod</a></code>(2), <code><a href="/docs/linux/man/2-mknod/">mknod</a></code>(2), and <code><a href="/docs/linux/man/2-stat/">stat</a></code>(2).</dd>
-<dt><code>version</code></dt>
-<dd>inode version, 1 or 2.</dd>
-<dt><code>format</code></dt>
-<dd>format of <code>u</code> union data (0: xfs_dev_t, 1: local file &#8211; in-inode directory or symlink, 2: extent list, 3: Btree root, 4: unique id [unused]).</dd>
-<dt><code>nlinkv1</code></dt>
-<dd>number of links to the file in a version 1 inode.</dd>
-<dt><code>nlinkv2</code></dt>
-<dd>number of links to the file in a version 2 inode.</dd>
-<dt><code>projid_lo</code></dt>
-<dd>owner&#8217;s project id (low word; version 2 inode only). <code>projid_hi</code> owner&#8217;s project id (high word; version 2 inode only).</dd>
-<dt><code>uid</code></dt>
-<dd>owner&#8217;s user id.</dd>
-<dt><code>gid</code></dt>
-<dd>owner&#8217;s group id.</dd>
-<dt><code>atime</code></dt>
-<dd>time last accessed (seconds and nanoseconds).</dd>
-<dt><code>mtime</code></dt>
-<dd>time last modified.</dd>
-<dt><code>ctime</code></dt>
-<dd>time created or inode last modified.</dd>
-<dt><code>size</code></dt>
-<dd>number of bytes in the file.</dd>
-<dt><code>nblocks</code></dt>
-<dd>total number of blocks in the file including indirect and attribute.</dd>
-<dt><code>extsize</code></dt>
-<dd>basic/minimum extent size for the file.</dd>
-<dt><code>nextents</code></dt>
-<dd>number of extents in the data fork.</dd>
-<dt><code>naextents</code></dt>
-<dd>number of extents in the attribute fork.</dd>
-<dt><code>forkoff</code></dt>
-<dd>attribute fork offset in the inode, in 64-bit words from the start of <code>u</code>.</dd>
-<dt><code>aformat</code></dt>
-<dd>format of <code>a</code> data (1: local attribute data, 2: extent list, 3: Btree root).</dd>
-<dt><code>dmevmask</code></dt>
-<dd>DMAPI event mask.</dd>
-<dt><code>dmstate</code></dt>
-<dd>DMAPI state information.</dd>
-<dt><code>newrtbm</code></dt>
-<dd>file is the realtime bitmap and is &quot;new&quot; format.</dd>
-<dt><code>prealloc</code></dt>
-<dd>file has preallocated data space after EOF.</dd>
-<dt><code>realtime</code></dt>
-<dd>file data is in the realtime subvolume.</dd>
-<dt><code>gen</code></dt>
-<dd>inode generation number.</dd></dl>
-</dl>
-<dd>The following fields are in the <code>u</code> data fork union:</dd>
-<dl>
-<dl>
-<dt><code>bmbt</code></dt>
-<dd>bmap Btree root. This looks like a <code>bmapbtd</code> block with redundant information removed.</dd>
-<dt><code>bmx</code></dt>
-<dd>array of extent descriptors.</dd>
-<dt><code>dev</code></dt>
-<dd>dev_t for the block or character device.</dd>
-<dt><code>sfdir</code></dt>
-<dd>shortform (in-inode) version 1 directory. This consists of a <code>hdr</code> containing the <code>parent</code> inode number and a <code>count</code> of active entries in the directory, followed by an array <code>list</code> of <code>hdr.count</code> entries. Each such entry contains <code>inumber</code>, <code>namelen</code>, and <code>name</code> string.</dd>
-<dt><code>sfdir2</code></dt>
-<dd>shortform (in-inode) version 2 directory. This consists of a <code>hdr</code> containing a <code>count</code> of active entries in the directory, an <code>i8count</code> of entries with inumbers that don&#8217;t fit in a 32-bit value, and the <code>parent</code> inode number, followed by an array <code>list</code> of <code>hdr.count</code> entries. Each such entry contains <code>namelen</code>, a saved <code>offset</code> used when the directory is converted to a larger form, a <code>name</code> string, and the <code>inumber</code>.</dd>
-<dt><code>symlink</code></dt>
-<dd>symbolic link string value.</dd></dl>
-</dl>
-<dd>The following fields are in the <code>a</code> attribute fork union if it exists:</dd>
-<dl>
-<dl>
-<dt><code>bmbt</code></dt>
-<dd>bmap Btree root, as above.</dd>
-<dt><code>bmx</code></dt>
-<dd>array of extent descriptors.</dd>
-<dt><code>sfattr</code></dt>
-<dd>shortform (in-inode) attribute values. This consists of a <code>hdr</code> containing a <code>totsize</code> (total size in bytes) and a <code>count</code> of active entries, followed by an array <code>list</code> of <code>hdr.count</code> entries. Each such entry contains <code>namelen</code>, <code>valuelen</code>, <code>root</code> flag, <code>name</code>, and <code>value</code>.</dd></dl>
-</dl>
-<dt><code>log</code></dt>
-<dd>Log blocks contain the journal entries for XFS. It&#8217;s not useful to examine these with <code>xfs_db</code>, use <code><a href="/docs/linux/man/8-xfs_logprint/">xfs_logprint</a></code>(8) instead.</dd>
-<dt><code>refcntbt</code></dt>
-<dd>There is one set of filesystem blocks forming the reference count Btree for each allocation group. The root block of this Btree is designated by the <code>refcntroot</code> field in the corresponding AGF block. The blocks are linked to sibling left and right blocks at each level, as well as by pointers from parent to child blocks. Each block has the following fields:</dd>
-<dl>
-<dl>
-<dt><code>magic</code></dt>
-<dd>REFC block magic number, 0x52334643 (&#8216;R3FC&#8217;).</dd>
-<dt><code>level</code></dt>
-<dd>level number of this block, 0 is a leaf.</dd>
-<dt><code>numrecs</code></dt>
-<dd>number of data entries in the block.</dd>
-<dt><code>leftsib</code></dt>
-<dd>left (logically lower) sibling block, 0 if none.</dd>
-<dt><code>rightsib</code></dt>
-<dd>right (logically higher) sibling block, 0 if none.</dd>
-<dt><code>recs</code></dt>
-<dd>[leaf blocks only] array of reference count records. Each record contains <code>startblock</code>, <code>blockcount</code>, and <code>refcount</code>.</dd>
-<dt><code>keys</code></dt>
-<dd>[non-leaf blocks only] array of key records. These are the first value of each block in the level below this one. Each record contains <code>startblock</code>.</dd>
-<dt><code>ptrs</code></dt>
-<dd>[non-leaf blocks only] array of child block pointers. Each pointer is a block number within the allocation group to the next level in the Btree.</dd></dl>
-</dl>
-<dt><code>rmapbt</code></dt>
-<dd>There is one set of filesystem blocks forming the reverse mapping Btree for each allocation group. The root block of this Btree is designated by the <code>rmaproot</code> field in the corresponding AGF block. The blocks are linked to sibling left and right blocks at each level, as well as by pointers from parent to child blocks. Each block has the following fields:</dd>
-<dl>
-<dl>
-<dt><code>magic</code></dt>
-<dd>RMAP block magic number, 0x524d4233 (&#8216;RMB3&#8217;).</dd>
-<dt><code>level</code></dt>
-<dd>level number of this block, 0 is a leaf.</dd>
-<dt><code>numrecs</code></dt>
-<dd>number of data entries in the block.</dd>
-<dt><code>leftsib</code></dt>
-<dd>left (logically lower) sibling block, 0 if none.</dd>
-<dt><code>rightsib</code></dt>
-<dd>right (logically higher) sibling block, 0 if none.</dd>
-<dt><code>recs</code></dt>
-<dd>[leaf blocks only] array of reference count records. Each record contains <code>startblock</code>, <code>blockcount</code>, <code>owner</code>, <code>offset</code>, <code>attr_fork</code>, <code>bmbt_block</code>, and <code>unwritten</code>.</dd>
-<dt><code>keys</code></dt>
-<dd>[non-leaf blocks only] array of double-key records. The first (&quot;low&quot;) key contains the first value of each block in the level below this one. The second (&quot;high&quot;) key contains the largest key that can be used to identify any record in the subtree. Each record contains <code>startblock</code>, <code>owner</code>, <code>offset</code>, <code>attr_fork</code>, and <code>bmbt_block</code>.</dd>
-<dt><code>ptrs</code></dt>
-<dd>[non-leaf blocks only] array of child block pointers. Each pointer is a block number within the allocation group to the next level in the Btree.</dd></dl>
-</dl>
-<dt><code>rtbitmap</code></dt>
-<dd>If the filesystem has a realtime subvolume, then the <code>rbmino</code> field in the superblock refers to a file that contains the realtime bitmap. Each bit in the bitmap file controls the allocation of a single realtime extent (set == free). The bitmap is processed in 32-bit words, the LSB of a word is used for the first extent controlled by that bitmap word. The <code>atime</code> field of the realtime bitmap inode contains a counter that is used to control where the next new realtime file will start.</dd>
-<dt><code>rtsummary</code></dt>
-<dd>If the filesystem has a realtime subvolume, then the <code>rsumino</code> field in the superblock refers to a file that contains the realtime summary data. The summary file contains a two-dimensional array of 16-bit values. Each value counts the number of free extent runs (consecutive free realtime extents) of a given range of sizes that starts in a given bitmap block. The size ranges are binary buckets (low size in the bucket is a power of 2). There are as many size ranges as are necessary given the size of the realtime subvolume. The first dimension is the size range, the second dimension is the starting bitmap block number (adjacent entries are for the same size, adjacent bitmap blocks).</dd>
-<dt><code>sb</code></dt>
-<dd>There is one sb (superblock) structure per allocation group. It is the first disk block in the allocation group. Only the first one (block 0 of the filesystem) is actually used; the other blocks are redundant information for <code><a href="/docs/linux/man/8-xfs_repair/">xfs_repair</a></code>(8) to use if the first superblock is damaged. Fields defined:</dd>
-<dl>
-<dl>
-<dt><code>magicnum</code></dt>
-<dd>superblock magic number, 0x58465342 (&#8216;XFSB&#8217;).</dd>
-<dt><code>blocksize</code></dt>
-<dd>filesystem block size in bytes.</dd>
-<dt><code>dblocks</code></dt>
-<dd>number of filesystem blocks present in the data subvolume.</dd>
-<dt><code>rblocks</code></dt>
-<dd>number of filesystem blocks present in the realtime subvolume.</dd>
-<dt><code>rextents</code></dt>
-<dd>number of realtime extents that <code>rblocks</code> contain.</dd>
-<dt><code>uuid</code></dt>
-<dd>unique identifier of the filesystem.</dd>
-<dt><code>logstart</code></dt>
-<dd>starting filesystem block number of the log (journal). If this value is 0 the log is &quot;external&quot;.</dd>
-<dt><code>rootino</code></dt>
-<dd>root inode number.</dd>
-<dt><code>rbmino</code></dt>
-<dd>realtime bitmap inode number.</dd>
-<dt><code>rsumino</code></dt>
-<dd>realtime summary data inode number.</dd>
-<dt><code>rextsize</code></dt>
-<dd>realtime extent size in filesystem blocks.</dd>
-<dt><code>agblocks</code></dt>
-<dd>size of an allocation group in filesystem blocks.</dd>
-<dt><code>agcount</code></dt>
-<dd>number of allocation groups.</dd>
-<dt><code>rbmblocks</code></dt>
-<dd>number of realtime bitmap blocks.</dd>
-<dt><code>logblocks</code></dt>
-<dd>number of log blocks (filesystem blocks).</dd>
-<dt><code>versionnum</code></dt>
-<dd>filesystem version information. This value is currently 1, 2, 3, or 4 in the low 4 bits. If the low bits are 4 then the other bits have additional meanings. 1 is the original value. 2 means that attributes were used. 3 means that version 2 inodes (large link counts) were used. 4 is the bitmask version of the version number. In this case, the other bits are used as flags (0x0010: attributes were used, 0x0020: version 2 inodes were used, 0x0040: quotas were used, 0x0080: inode cluster alignment is in force, 0x0100: data stripe alignment is in force, 0x0200: the <code>shared_vn</code> field is used, 0x1000: unwritten extent tracking is on, 0x2000: version 2 directories are in use).</dd>
-<dt><code>sectsize</code></dt>
-<dd>sector size in bytes, currently always 512. This is the size of the superblock and the other header blocks.</dd>
-<dt><code>inodesize</code></dt>
-<dd>inode size in bytes.</dd>
-<dt><code>inopblock</code></dt>
-<dd>number of inodes per filesystem block.</dd>
-<dt><code>fname</code></dt>
-<dd>obsolete, filesystem name.</dd>
-<dt><code>fpack</code></dt>
-<dd>obsolete, filesystem pack name.</dd>
-<dt><code>blocklog</code></dt>
-<dd>log2 of <code>blocksize</code>.</dd>
-<dt><code>sectlog</code></dt>
-<dd>log2 of <code>sectsize</code>.</dd>
-<dt><code>inodelog</code></dt>
-<dd>log2 of <code>inodesize</code>.</dd>
-<dt><code>inopblog</code></dt>
-<dd>log2 of <code>inopblock</code>.</dd>
-<dt><code>agblklog</code></dt>
-<dd>log2 of <code>agblocks</code> (rounded up).</dd>
-<dt><code>rextslog</code></dt>
-<dd>log2 of <code>rextents</code>.</dd>
-<dt><code>inprogress</code></dt>
-<dd><code><a href="/docs/linux/man/8-mkfs-xfs/">mkfs.xfs</a></code>(8) or <code><a href="/docs/linux/man/8-xfs_copy/">xfs_copy</a></code>(8) aborted before completing this filesystem.</dd>
-<dt><code>imax_pct</code></dt>
-<dd>maximum percentage of filesystem space used for inode blocks.</dd>
-<dt><code>icount</code></dt>
-<dd>number of allocated inodes.</dd>
-<dt><code>ifree</code></dt>
-<dd>number of allocated inodes that are not in use.</dd>
-<dt><code>fdblocks</code></dt>
-<dd>number of free data blocks.</dd>
-<dt><code>frextents</code></dt>
-<dd>number of free realtime extents.</dd>
-<dt><code>uquotino</code></dt>
-<dd>user quota inode number.</dd>
-<dt><code>pquotino</code></dt>
-<dd>project quota inode number; this is currently unused.</dd>
-<dt><code>qflags</code></dt>
-<dd>quota status flags (0x01: user quota accounting is on, 0x02: user quota limits are enforced, 0x04: quotacheck has been run on user quotas, 0x08: project quota accounting is on, 0x10: project quota limits are enforced, 0x20: quotacheck has been run on project quotas).</dd>
-<dt><code>flags</code></dt>
-<dd>random flags. 0x01: only read-only mounts are allowed.</dd>
-<dt><code>shared_vn</code></dt>
-<dd>shared version number (shared readonly filesystems).</dd>
-<dt><code>inoalignmt</code></dt>
-<dd>inode chunk alignment in filesystem blocks.</dd>
-<dt><code>unit</code></dt>
-<dd>stripe or RAID unit.</dd>
-<dt><code>width</code></dt>
-<dd>stripe or RAID width.</dd>
-<dt><code>dirblklog</code></dt>
-<dd>log2 of directory block size (filesystem blocks).</dd></dl>
-</dl>
-<dt><code>symlink</code></dt>
-<dd>Symbolic link blocks are used only when the symbolic link value does not fit inside the inode. The block content is just the string value. Bytes past the logical end of the symbolic link value have arbitrary values.</dd>
-<dt><code>text</code></dt>
-<dd>User file blocks, and other blocks whose type is unknown, have this type for display purposes in <code>xfs_db</code>. The block data is displayed in two columns: Hexadecimal format and printable ASCII chars.</dd></dl>
-<h2>Diagnostics</h2>
-<p>Many messages can come from the <code>check</code> (<code>blockget</code>) command. If the filesystem is completely corrupt, a core dump might be produced instead of the message</p>
-<dl>
-<dd><i>device</i> <code>is not a valid filesystem</code></dd></dl>
-<p> If the filesystem is very large (has many files) then <code>check</code> might run out of memory. In this case the message</p>
-<dl>
-<dd><code>out of memory</code></dd></dl>
-<p> is printed. </p>
-<p> The following is a description of the most likely problems and the associated messages. Most of the diagnostics produced are only meaningful with an understanding of the structure of the filesystem.</p>
-<dl>
-<dt><code>agf_freeblks </code><i>n</i><code>, counted </code><i>m</i><code> in ag </code><i>a</i></dt>
-<dd>The freeblocks count in the allocation group header for allocation group <i>a</i> doesn&#8217;t match the number of blocks counted free.</dd>
-<dt><code>agf_longest </code><i>n</i><code>, counted </code><i>m</i><code> in ag </code><i>a</i></dt>
-<dd>The longest free extent in the allocation group header for allocation group <i>a</i> doesn&#8217;t match the longest free extent found in the allocation group.</dd>
-<dt><code>agi_count </code><i>n</i><code>, counted </code><i>m</i><code> in ag </code><i>a</i></dt>
-<dd>The allocated inode count in the allocation group header for allocation group <i>a</i> doesn&#8217;t match the number of inodes counted in the allocation group.</dd>
-<dt><code>agi_freecount </code><i>n</i><code>, counted </code><i>m</i><code> in ag </code><i>a</i></dt>
-<dd>The free inode count in the allocation group header for allocation group <i>a</i> doesn&#8217;t match the number of inodes counted free in the allocation group.</dd>
-<dt><code>block </code><i>a/b</i><code> expected inum 0 got </code><i>i</i></dt>
-<dd>The block number is specified as a pair (allocation group number, block in the allocation group). The block is used multiple times (shared), between multiple inodes. This message usually follows a message of the next type.</dd>
-<dt><code>block </code><i>a/b</i><code> expected type unknown got </code><i>y</i></dt>
-<dd>The block is used multiple times (shared).</dd>
-<dt><code>block </code><i>a/b</i><code> type unknown not expected</code></dt>
-</dl>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/8-mkfs-xfs/">mkfs.xfs</a></code>(8), <code><a href="/docs/linux/man/8-xfs_admin/">xfs_admin</a></code>(8), <code><a href="/docs/linux/man/8-xfs_copy/">xfs_copy</a></code>(8), <code><a href="/docs/linux/man/8-xfs_logprint/">xfs_logprint</a></code>(8), <code><a href="/docs/linux/man/8-xfs_metadump/">xfs_metadump</a></code>(8), <code><a href="/docs/linux/man/8-xfs_ncheck/">xfs_ncheck</a></code>(8), <code><a href="/docs/linux/man/8-xfs_repair/">xfs_repair</a></code>(8), <code><a href="/docs/linux/man/8-mount/">mount</a></code>(8), <code><a href="/docs/linux/man/2-chmod/">chmod</a></code>(2), <code><a href="/docs/linux/man/2-mknod/">mknod</a></code>(2), <code><a href="/docs/linux/man/2-stat/">stat</a></code>(2), <code><a href="/docs/linux/man/5-xfs/">xfs</a></code>(5). </p>
+<dd>A single-block directory block contains the following fields:</dd></dl> <dl> 
+<dt><b>bhdr</b></dt> 
+<dd>header containing <b>magic</b> number 0x58443242 ('XD2B') and an array <b>bestfree</b> of the longest 3 free spaces in the block (<b>offset</b>, <b>length</b>).</dd> 
+<dt><b>bu</b></dt> 
+<dd>array of union structures. Each element is either an entry or a freespace. For entries, there are the following fields: <b>inumber</b>, <b>namelen</b>, <b>name</b>, and <b>tag</b>. For freespace, there are the following fields: <b>freetag</b> (0xffff), <b>length</b>, and <b>tag</b>. The <b>tag</b> value is the byte offset in the block of the start of the entry it is contained in.</dd> 
+<dt><b>bleaf</b></dt> 
+<dd>array of leaf entries containing <b>hashval</b> and <b>address</b>. The <b>address</b> is a 64-bit word offset into the file.</dd> 
+<dt><b>btail</b></dt> 
+<dd>tail structure containing the total <b>count</b> of leaf entries and <b>stale</b> count of unused leaf entries.</dd>
+<dd> <p>A data block contains the following fields:</p> </dd></dl> <dl> 
+<dt><b>dhdr</b></dt> 
+<dd>header containing <b>magic</b> number 0x58443244 ('XD2D') and an array <b>bestfree</b> of the longest 3 free spaces in the block (<b>offset</b>, <b>length</b>).</dd> 
+<dt><b>du</b></dt> 
+<dd>array of union structures as for <b>bu</b>.</dd>
+<dd> <p>Leaf blocks have two possible forms. If the Btree consists of a single leaf then the freespace information is in the leaf block, otherwise it is in separate blocks and the root of the Btree is a node block. A leaf block contains the following fields:</p> </dd></dl> <dl> 
+<dt><b>lhdr</b></dt> 
+<dd>header containing a <b>blkinfo</b> structure <b>info</b> (magic number 0xd2f1 for the single leaf case, 0xd2ff for the true Btree case), the total <b>count</b> of leaf entries, and <b>stale</b> count of unused leaf entries.</dd> 
+<dt><b>lents</b></dt> 
+<dd>leaf entries, as for <b>bleaf</b>.</dd> 
+<dt><b>lbests</b></dt> 
+<dd>[single leaf only] array of values which represent the longest freespace in each data block in the directory.</dd> 
+<dt><b>ltail</b></dt> 
+<dd>[single leaf only] tail structure containing <b>bestcount</b> count of <b>lbests</b>.</dd>
+<dd> <p>A node block is identical to that for types <b>attr</b> and <b>dir</b>.</p> <p>A freespace block contains the following fields:</p> </dd></dl> <dl> 
+<dt><b>fhdr</b></dt> 
+<dd>header containing <b>magic</b> number 0x58443246 ('XD2F'), <b>firstdb</b> first data block number covered by this freespace block, <b>nvalid</b> number of valid entries, and <b>nused</b> number of entries representing real data blocks.</dd> 
+<dt><b>fbests</b></dt> 
+<dd>array of values as for <b>lbests</b>.</dd>
+</dl> <dl> 
+<dt><b>dqblk</b></dt> 
+<dd>The quota information is stored in files referred to by the superblock <b>uquotino</b> and <b>pquotino</b> fields. Each filesystem block in a quota file contains a constant number of quota entries. The quota entry size is currently 136 bytes, so with a 4KiB filesystem block size there are 30 quota entries per block. The <b>dquot</b> command is used to locate these entries in the filesystem. The file entries are indexed by the user or project identifier to determine the block and offset. Each quota entry has the following fields:</dd>
+</dl> <dl> 
+<dt><b>magic</b></dt> 
+<dd>magic number, 0x4451 ('DQ').</dd> 
+<dt><b>version</b></dt> 
+<dd>version number, currently 1.</dd> 
+<dt><b>flags</b></dt> 
+<dd>flags, values include 0x01 for user quota, 0x02 for project quota.</dd> 
+<dt><b>id</b></dt> 
+<dd>user or project identifier.</dd> 
+<dt><b>blk_hardlimit</b></dt> 
+<dd>absolute limit on blocks in use.</dd> 
+<dt><b>blk_softlimit</b></dt> 
+<dd>preferred limit on blocks in use.</dd> 
+<dt><b>ino_hardlimit</b></dt> 
+<dd>absolute limit on inodes in use.</dd> 
+<dt><b>ino_softlimit</b></dt> 
+<dd>preferred limit on inodes in use.</dd> 
+<dt><b>bcount</b></dt> 
+<dd>blocks actually in use.</dd> 
+<dt><b>icount</b></dt> 
+<dd>inodes actually in use.</dd> 
+<dt><b>itimer</b></dt> 
+<dd>time when service will be refused if soft limit is violated for inodes.</dd> 
+<dt><b>btimer</b></dt> 
+<dd>time when service will be refused if soft limit is violated for blocks.</dd> 
+<dt><b>iwarns</b></dt> 
+<dd>number of warnings issued about inode limit violations.</dd> 
+<dt><b>bwarns</b></dt> 
+<dd>number of warnings issued about block limit violations.</dd> 
+<dt><b>rtb_hardlimit</b></dt> 
+<dd>absolute limit on realtime blocks in use.</dd> 
+<dt><b>rtb_softlimit</b></dt> 
+<dd>preferred limit on realtime blocks in use.</dd> 
+<dt><b>rtbcount</b></dt> 
+<dd>realtime blocks actually in use.</dd> 
+<dt><b>rtbtimer</b></dt> 
+<dd>time when service will be refused if soft limit is violated for realtime blocks.</dd> 
+<dt><b>rtbwarns</b></dt> 
+<dd>number of warnings issued about realtime block limit violations.</dd>
+</dl> <dl> 
+<dt><b>inobt</b></dt> 
+<dd>There is one set of filesystem blocks forming the inode allocation Btree for each allocation group. The root block of this Btree is designated by the <b>root</b> field in the corresponding AGI block. The blocks are linked to sibling left and right blocks at each level, as well as by pointers from parent to child blocks. Each block has the following fields:</dd>
+</dl> <dl> 
+<dt><b>magic</b></dt> 
+<dd>INOBT block magic number, 0x49414254 ('IABT').</dd> 
+<dt><b>level</b></dt> 
+<dd>level number of this block, 0 is a leaf.</dd> 
+<dt><b>numrecs</b></dt> 
+<dd>number of data entries in the block.</dd> 
+<dt><b>leftsib</b></dt> 
+<dd>left (logically lower) sibling block, 0 if none.</dd> 
+<dt><b>rightsib</b></dt> 
+<dd>right (logically higher) sibling block, 0 if none.</dd> 
+<dt><b>recs</b></dt> 
+<dd>[leaf blocks only] array of inode records. Each record contains <b>startino</b> allocation-group relative inode number, <b>freecount</b> count of free inodes in this chunk, and <b>free</b> bitmap, LSB corresponds to inode 0.</dd> 
+<dt><b>keys</b></dt> 
+<dd>[non-leaf blocks only] array of key records. These are the first value of each block in the level below this one. Each record contains <b>startino</b>.</dd> 
+<dt><b>ptrs</b></dt> 
+<dd>[non-leaf blocks only] array of child block pointers. Each pointer is a block number within the allocation group to the next level in the Btree.</dd>
+</dl> <dl> 
+<dt><b>inode</b></dt> 
+<dd>Inodes are allocated in &quot;chunks&quot; of 64 inodes each. Usually a chunk is multiple filesystem blocks, although there are cases with large filesystem blocks where a chunk is less than one block. The inode Btree (see <b>inobt</b> above) refers to the inode numbers per allocation group. The inode numbers directly reflect the location of the inode block on disk. Use the <b>inode</b> command to point <b>xfs_db</b> to a specific inode. Each inode contains four regions: <b>core</b>, <b>next_unlinked</b>, <b>u</b>, and <b>a</b>. <b>core</b> contains the fixed information. <b>next_unlinked</b> is separated from the core due to journaling considerations, see type <b>agi</b> field <b>unlinked</b>. <b>u</b> is a union structure that is different in size and format depending on the type and representation of the file data (&quot;data fork&quot;). <b>a</b> is an optional union structure to describe attribute data, that is different in size, format, and location depending on the presence and representation of attribute data, and the size of the <b>u</b> data (&quot;attribute fork&quot;). <b>xfs_db</b> automatically selects the proper union members based on information in the inode.</dd>
+<dd>The following are fields in the inode core:</dd></dl> <dl> 
+<dt><b>magic</b></dt> 
+<dd>inode magic number, 0x494e ('IN').</dd> 
+<dt><b>mode</b></dt> 
+<dd>mode and type of file, as described in <b><a href="/docs/linux/man/2-chmod/">chmod</a></b>(2), <b><a href="/docs/linux/man/2-mknod/">mknod</a></b>(2), and <b><a href="/docs/linux/man/2-stat/">stat</a></b>(2).</dd> 
+<dt><b>version</b></dt> 
+<dd>inode version, 1 or 2.</dd> 
+<dt><b>format</b></dt> 
+<dd>format of <b>u</b> union data (0: xfs_dev_t, 1: local file - in-inode directory or symlink, 2: extent list, 3: Btree root, 4: unique id [unused]).</dd> 
+<dt><b>nlinkv1</b></dt> 
+<dd>number of links to the file in a version 1 inode.</dd> 
+<dt><b>nlinkv2</b></dt> 
+<dd>number of links to the file in a version 2 inode.</dd> 
+<dt><b>projid_lo</b></dt> 
+<dd>owner's project id (low word; version 2 inode only). <b>projid_hi</b> owner's project id (high word; version 2 inode only).</dd> 
+<dt><b>uid</b></dt> 
+<dd>owner's user id.</dd> 
+<dt><b>gid</b></dt> 
+<dd>owner's group id.</dd> 
+<dt><b>atime</b></dt> 
+<dd>time last accessed (seconds and nanoseconds).</dd> 
+<dt><b>mtime</b></dt> 
+<dd>time last modified.</dd> 
+<dt><b>ctime</b></dt> 
+<dd>time created or inode last modified.</dd> 
+<dt><b>size</b></dt> 
+<dd>number of bytes in the file.</dd> 
+<dt><b>nblocks</b></dt> 
+<dd>total number of blocks in the file including indirect and attribute.</dd> 
+<dt><b>extsize</b></dt> 
+<dd>basic/minimum extent size for the file.</dd> 
+<dt><b>nextents</b></dt> 
+<dd>number of extents in the data fork.</dd> 
+<dt><b>naextents</b></dt> 
+<dd>number of extents in the attribute fork.</dd> 
+<dt><b>forkoff</b></dt> 
+<dd>attribute fork offset in the inode, in 64-bit words from the start of <b>u</b>.</dd> 
+<dt><b>aformat</b></dt> 
+<dd>format of <b>a</b> data (1: local attribute data, 2: extent list, 3: Btree root).</dd> 
+<dt><b>dmevmask</b></dt> 
+<dd>DMAPI event mask.</dd> 
+<dt><b>dmstate</b></dt> 
+<dd>DMAPI state information.</dd> 
+<dt><b>newrtbm</b></dt> 
+<dd>file is the realtime bitmap and is &quot;new&quot; format.</dd> 
+<dt><b>prealloc</b></dt> 
+<dd>file has preallocated data space after EOF.</dd> 
+<dt><b>realtime</b></dt> 
+<dd>file data is in the realtime subvolume.</dd> 
+<dt><b>gen</b></dt> 
+<dd>inode generation number.</dd>
+<dd> <p>The following fields are in the <b>u</b> data fork union:</p> </dd></dl> <dl> 
+<dt><b>bmbt</b></dt> 
+<dd>bmap Btree root. This looks like a <b>bmapbtd</b> block with redundant information removed.</dd> 
+<dt><b>bmx</b></dt> 
+<dd>array of extent descriptors.</dd> 
+<dt><b>dev</b></dt> 
+<dd>dev_t for the block or character device.</dd> 
+<dt><b>sfdir</b></dt> 
+<dd>shortform (in-inode) version 1 directory. This consists of a <b>hdr</b> containing the <b>parent</b> inode number and a <b>count</b> of active entries in the directory, followed by an array <b>list</b> of <b>hdr.count</b> entries. Each such entry contains <b>inumber</b>, <b>namelen</b>, and <b>name</b> string.</dd> 
+<dt><b>sfdir2</b></dt> 
+<dd>shortform (in-inode) version 2 directory. This consists of a <b>hdr</b> containing a <b>count</b> of active entries in the directory, an <b>i8count</b> of entries with inumbers that don't fit in a 32-bit value, and the <b>parent</b> inode number, followed by an array <b>list</b> of <b>hdr.count</b> entries. Each such entry contains <b>namelen</b>, a saved <b>offset</b> used when the directory is converted to a larger form, a <b>name</b> string, and the <b>inumber</b>.</dd> 
+<dt><b>symlink</b></dt> 
+<dd>symbolic link string value.</dd>
+<dd> <p>The following fields are in the <b>a</b> attribute fork union if it exists:</p> </dd></dl> <dl> 
+<dt><b>bmbt</b></dt> 
+<dd>bmap Btree root, as above.</dd> 
+<dt><b>bmx</b></dt> 
+<dd>array of extent descriptors.</dd> 
+<dt><b>sfattr</b></dt> 
+<dd>shortform (in-inode) attribute values. This consists of a <b>hdr</b> containing a <b>totsize</b> (total size in bytes) and a <b>count</b> of active entries, followed by an array <b>list</b> of <b>hdr.count</b> entries. Each such entry contains <b>namelen</b>, <b>valuelen</b>, <b>root</b> flag, <b>name</b>, and <b>value</b>.</dd>
+</dl> <dl> 
+<dt><b>log</b></dt> 
+<dd>Log blocks contain the journal entries for XFS. It's not useful to examine these with <b>xfs_db</b>, use <b><a href="/docs/linux/man/8-xfs_logprint/">xfs_logprint</a></b>(8) instead.</dd> 
+<dt><b>refcntbt</b></dt> 
+<dd>There is one set of filesystem blocks forming the reference count Btree for each allocation group. The root block of this Btree is designated by the <b>refcntroot</b> field in the corresponding AGF block. The blocks are linked to sibling left and right blocks at each level, as well as by pointers from parent to child blocks. Each block has the following fields:</dd>
+</dl> <dl> 
+<dt><b>magic</b></dt> 
+<dd>REFC block magic number, 0x52334643 ('R3FC').</dd> 
+<dt><b>level</b></dt> 
+<dd>level number of this block, 0 is a leaf.</dd> 
+<dt><b>numrecs</b></dt> 
+<dd>number of data entries in the block.</dd> 
+<dt><b>leftsib</b></dt> 
+<dd>left (logically lower) sibling block, 0 if none.</dd> 
+<dt><b>rightsib</b></dt> 
+<dd>right (logically higher) sibling block, 0 if none.</dd> 
+<dt><b>recs</b></dt> 
+<dd>[leaf blocks only] array of reference count records. Each record contains <b>startblock</b>, <b>blockcount</b>, and <b>refcount</b>.</dd> 
+<dt><b>keys</b></dt> 
+<dd>[non-leaf blocks only] array of key records. These are the first value of each block in the level below this one. Each record contains <b>startblock</b>.</dd> 
+<dt><b>ptrs</b></dt> 
+<dd>[non-leaf blocks only] array of child block pointers. Each pointer is a block number within the allocation group to the next level in the Btree.</dd>
+</dl> <dl> 
+<dt><b>rtrefcbt</b></dt> 
+<dd>There is one reference count Btree for the entire realtime device. The <b>startblock</b> and <b>blockcount</b> fields are 32 bits wide and record block counts within a realtime group. The root of this Btree is the realtime refcount inode, which is recorded in the metadata directory. Blocks are linked to sibling left and right blocks at each level, as well as by pointers from parent to child blocks. Each block has the following fields:</dd>
+</dl> <dl> 
+<dt><b>magic</b></dt> 
+<dd>RTREFC block magic number, 0x52434e54 ('RCNT').</dd> 
+<dt><b>level</b></dt> 
+<dd>level number of this block, 0 is a leaf.</dd> 
+<dt><b>numrecs</b></dt> 
+<dd>number of data entries in the block.</dd> 
+<dt><b>leftsib</b></dt> 
+<dd>left (logically lower) sibling block, 0 if none.</dd> 
+<dt><b>rightsib</b></dt> 
+<dd>right (logically higher) sibling block, 0 if none.</dd> 
+<dt><b>recs</b></dt> 
+<dd>[leaf blocks only] array of reference count records. Each record contains <b>startblock</b>, <b>blockcount</b>, and <b>refcount</b>.</dd> 
+<dt><b>keys</b></dt> 
+<dd>[non-leaf blocks only] array of key records. These are the first value of each block in the level below this one. Each record contains <b>startblock</b>.</dd> 
+<dt><b>ptrs</b></dt> 
+<dd>[non-leaf blocks only] array of child block pointers. Each pointer is a block number within the allocation group to the next level in the Btree.</dd>
+</dl> <dl> 
+<dt><b>rmapbt</b></dt> 
+<dd>There is one set of filesystem blocks forming the reverse mapping Btree for each allocation group. The root block of this Btree is designated by the <b>rmaproot</b> field in the corresponding AGF block. The blocks are linked to sibling left and right blocks at each level, as well as by pointers from parent to child blocks. Each block has the following fields:</dd>
+</dl> <dl> 
+<dt><b>magic</b></dt> 
+<dd>RMAP block magic number, 0x524d4233 ('RMB3').</dd> 
+<dt><b>level</b></dt> 
+<dd>level number of this block, 0 is a leaf.</dd> 
+<dt><b>numrecs</b></dt> 
+<dd>number of data entries in the block.</dd> 
+<dt><b>leftsib</b></dt> 
+<dd>left (logically lower) sibling block, 0 if none.</dd> 
+<dt><b>rightsib</b></dt> 
+<dd>right (logically higher) sibling block, 0 if none.</dd> 
+<dt><b>recs</b></dt> 
+<dd>[leaf blocks only] array of reference count records. Each record contains <b>startblock</b>, <b>blockcount</b>, <b>owner</b>, <b>offset</b>, <b>attr_fork</b>, <b>bmbt_block</b>, and <b>unwritten</b>.</dd> 
+<dt><b>keys</b></dt> 
+<dd>[non-leaf blocks only] array of double-key records. The first (&quot;low&quot;) key contains the first value of each block in the level below this one. The second (&quot;high&quot;) key contains the largest key that can be used to identify any record in the subtree. Each record contains <b>startblock</b>, <b>owner</b>, <b>offset</b>, <b>attr_fork</b>, and <b>bmbt_block</b>.</dd> 
+<dt><b>ptrs</b></dt> 
+<dd>[non-leaf blocks only] array of child block pointers. Each pointer is a block number within the allocation group to the next level in the Btree.</dd>
+</dl> <dl> 
+<dt><b>rtrmapbt</b></dt> 
+<dd>There is one reverse mapping Btree for each realtime group. The <b>startblock</b> and <b>blockcount</b> fields are 32 bits wide and record blocks within a realtime group. The root of this Btree is the reverse-mapping inode, which is recorded in the metadata directory. Blocks are linked to sibling left and right blocks at each level, as well as by pointers from parent to child blocks. Each block has the following fields:</dd>
+</dl> <dl> 
+<dt><b>magic</b></dt> 
+<dd>RTRMAP block magic number, 0x4d415052 ('MAPR').</dd> 
+<dt><b>level</b></dt> 
+<dd>level number of this block, 0 is a leaf.</dd> 
+<dt><b>numrecs</b></dt> 
+<dd>number of data entries in the block.</dd> 
+<dt><b>leftsib</b></dt> 
+<dd>left (logically lower) sibling block, 0 if none.</dd> 
+<dt><b>rightsib</b></dt> 
+<dd>right (logically higher) sibling block, 0 if none.</dd> 
+<dt><b>recs</b></dt> 
+<dd>[leaf blocks only] array of reference count records. Each record contains <b>startblock</b>, <b>blockcount</b>, <b>owner</b>, <b>offset</b>, <b>attr_fork</b>, <b>bmbt_block</b>, and <b>unwritten</b>.</dd> 
+<dt><b>keys</b></dt> 
+<dd>[non-leaf blocks only] array of double-key records. The first (&quot;low&quot;) key contains the first value of each block in the level below this one. The second (&quot;high&quot;) key contains the largest key that can be used to identify any record in the subtree. Each record contains <b>startblock</b>, <b>owner</b>, <b>offset</b>, <b>attr_fork</b>, and <b>bmbt_block</b>.</dd> 
+<dt><b>ptrs</b></dt> 
+<dd>[non-leaf blocks only] array of child block pointers. Each pointer is a block number within the allocation group to the next level in the Btree.</dd>
+</dl> <dl> 
+<dt><b>rtbitmap</b></dt> 
+<dd>If the filesystem has a realtime subvolume, then the <b>rbmino</b> field in the superblock refers to a file that contains the realtime bitmap. Each bit in the bitmap file controls the allocation of a single realtime extent (set == free). The bitmap is processed in 32-bit words, the LSB of a word is used for the first extent controlled by that bitmap word. The <b>atime</b> field of the realtime bitmap inode contains a counter that is used to control where the next new realtime file will start.</dd> 
+<dt><b>rtsummary</b></dt> 
+<dd>If the filesystem has a realtime subvolume, then the <b>rsumino</b> field in the superblock refers to a file that contains the realtime summary data. The summary file contains a two-dimensional array of 16-bit values. Each value counts the number of free extent runs (consecutive free realtime extents) of a given range of sizes that starts in a given bitmap block. The size ranges are binary buckets (low size in the bucket is a power of 2). There are as many size ranges as are necessary given the size of the realtime subvolume. The first dimension is the size range, the second dimension is the starting bitmap block number (adjacent entries are for the same size, adjacent bitmap blocks).</dd> 
+<dt><b>sb</b></dt> 
+<dd>There is one sb (superblock) structure per allocation group. It is the first disk block in the allocation group. Only the first one (block 0 of the filesystem) is actually used; the other blocks are redundant information for <b><a href="/docs/linux/man/8-xfs_repair/">xfs_repair</a></b>(8) to use if the first superblock is damaged. Fields defined:</dd>
+</dl> <dl> 
+<dt><b>magicnum</b></dt> 
+<dd>superblock magic number, 0x58465342 ('XFSB').</dd> 
+<dt><b>blocksize</b></dt> 
+<dd>filesystem block size in bytes.</dd> 
+<dt><b>dblocks</b></dt> 
+<dd>number of filesystem blocks present in the data subvolume.</dd> 
+<dt><b>rblocks</b></dt> 
+<dd>number of filesystem blocks present in the realtime subvolume.</dd> 
+<dt><b>rextents</b></dt> 
+<dd>number of realtime extents that <b>rblocks</b> contain.</dd> 
+<dt><b>uuid</b></dt> 
+<dd>unique identifier of the filesystem.</dd> 
+<dt><b>logstart</b></dt> 
+<dd>starting filesystem block number of the log (journal). If this value is 0 the log is &quot;external&quot;.</dd> 
+<dt><b>rootino</b></dt> 
+<dd>root inode number.</dd> 
+<dt><b>rbmino</b></dt> 
+<dd>realtime bitmap inode number.</dd> 
+<dt><b>rsumino</b></dt> 
+<dd>realtime summary data inode number.</dd> 
+<dt><b>rextsize</b></dt> 
+<dd>realtime extent size in filesystem blocks.</dd> 
+<dt><b>agblocks</b></dt> 
+<dd>size of an allocation group in filesystem blocks.</dd> 
+<dt><b>agcount</b></dt> 
+<dd>number of allocation groups.</dd> 
+<dt><b>rbmblocks</b></dt> 
+<dd>number of realtime bitmap blocks.</dd> 
+<dt><b>logblocks</b></dt> 
+<dd>number of log blocks (filesystem blocks).</dd> 
+<dt><b>versionnum</b></dt> 
+<dd>filesystem version information. This value is currently 1, 2, 3, or 4 in the low 4 bits. If the low bits are 4 then the other bits have additional meanings. 1 is the original value. 2 means that attributes were used. 3 means that version 2 inodes (large link counts) were used. 4 is the bitmask version of the version number. In this case, the other bits are used as flags (0x0010: attributes were used, 0x0020: version 2 inodes were used, 0x0040: quotas were used, 0x0080: inode cluster alignment is in force, 0x0100: data stripe alignment is in force, 0x0200: the <b>shared_vn</b> field is used, 0x1000: unwritten extent tracking is on, 0x2000: version 2 directories are in use).</dd> 
+<dt><b>sectsize</b></dt> 
+<dd>sector size in bytes, currently always 512. This is the size of the superblock and the other header blocks.</dd> 
+<dt><b>inodesize</b></dt> 
+<dd>inode size in bytes.</dd> 
+<dt><b>inopblock</b></dt> 
+<dd>number of inodes per filesystem block.</dd> 
+<dt><b>fname</b></dt> 
+<dd>obsolete, filesystem name.</dd> 
+<dt><b>fpack</b></dt> 
+<dd>obsolete, filesystem pack name.</dd> 
+<dt><b>blocklog</b></dt> 
+<dd>log2 of <b>blocksize</b>.</dd> 
+<dt><b>sectlog</b></dt> 
+<dd>log2 of <b>sectsize</b>.</dd> 
+<dt><b>inodelog</b></dt> 
+<dd>log2 of <b>inodesize</b>.</dd> 
+<dt><b>inopblog</b></dt> 
+<dd>log2 of <b>inopblock</b>.</dd> 
+<dt><b>agblklog</b></dt> 
+<dd>log2 of <b>agblocks</b> (rounded up).</dd> 
+<dt><b>rextslog</b></dt> 
+<dd>log2 of <b>rextents</b>.</dd> 
+<dt><b>inprogress</b></dt> 
+<dd><b>mkfs.xfs</b>(8) or <b><a href="/docs/linux/man/8-xfs_copy/">xfs_copy</a></b>(8) aborted before completing this filesystem.</dd> 
+<dt><b>imax_pct</b></dt> 
+<dd>maximum percentage of filesystem space used for inode blocks.</dd> 
+<dt><b>icount</b></dt> 
+<dd>number of allocated inodes.</dd> 
+<dt><b>ifree</b></dt> 
+<dd>number of allocated inodes that are not in use.</dd> 
+<dt><b>fdblocks</b></dt> 
+<dd>number of free data blocks.</dd> 
+<dt><b>frextents</b></dt> 
+<dd>number of free realtime extents.</dd> 
+<dt><b>uquotino</b></dt> 
+<dd>user quota inode number.</dd> 
+<dt><b>pquotino</b></dt> 
+<dd>project quota inode number; this is currently unused.</dd> 
+<dt><b>qflags</b></dt> 
+<dd>quota status flags (0x01: user quota accounting is on, 0x02: user quota limits are enforced, 0x04: quotacheck has been run on user quotas, 0x08: project quota accounting is on, 0x10: project quota limits are enforced, 0x20: quotacheck has been run on project quotas).</dd> 
+<dt><b>flags</b></dt> 
+<dd>random flags. 0x01: only read-only mounts are allowed.</dd> 
+<dt><b>shared_vn</b></dt> 
+<dd>shared version number (shared readonly filesystems).</dd> 
+<dt><b>inoalignmt</b></dt> 
+<dd>inode chunk alignment in filesystem blocks.</dd> 
+<dt><b>unit</b></dt> 
+<dd>stripe or RAID unit.</dd> 
+<dt><b>width</b></dt> 
+<dd>stripe or RAID width.</dd> 
+<dt><b>dirblklog</b></dt> 
+<dd>log2 of directory block size (filesystem blocks).</dd>
+</dl> <dl> 
+<dt><b>symlink</b></dt> 
+<dd>Symbolic link blocks are used only when the symbolic link value does not fit inside the inode. The block content is just the string value. Bytes past the logical end of the symbolic link value have arbitrary values.</dd> 
+<dt><b>text</b></dt> 
+<dd>User file blocks, and other blocks whose type is unknown, have this type for display purposes in <b>xfs_db</b>. The block data is displayed in two columns: Hexadecimal format and printable ASCII chars.</dd>
+</dl> <h2>DIAGNOSTICS</h2>
+<p>Many messages can come from the <b>blockget</b> command. If the filesystem is completely corrupt, a core dump might be produced instead of the message</p>
+<p><i>device</i> <b>is not a valid filesystem</b></p>
+<p>If the filesystem is very large (has many files) then <b>blockget</b> might run out of memory. In this case the message</p>
+<p><b>out of memory</b></p><p>is printed.</p><p>The following is a description of the most likely problems and the associated messages. Most of the diagnostics produced are only meaningful with an understanding of the structure of the filesystem.</p>
+<dl> 
+<dt><b>agf_freeblks </b><i>n</i><b>, counted </b><i>m</i><b> in ag </b><i>a</i></dt> 
+<dd>The freeblocks count in the allocation group header for allocation group <i>a</i> doesn't match the number of blocks counted free.</dd> 
+<dt><b>agf_longest </b><i>n</i><b>, counted </b><i>m</i><b> in ag </b><i>a</i></dt> 
+<dd>The longest free extent in the allocation group header for allocation group <i>a</i> doesn't match the longest free extent found in the allocation group.</dd> 
+<dt><b>agi_count </b><i>n</i><b>, counted </b><i>m</i><b> in ag </b><i>a</i></dt> 
+<dd>The allocated inode count in the allocation group header for allocation group <i>a</i> doesn't match the number of inodes counted in the allocation group.</dd> 
+<dt><b>agi_freecount </b><i>n</i><b>, counted </b><i>m</i><b> in ag </b><i>a</i></dt> 
+<dd>The free inode count in the allocation group header for allocation group <i>a</i> doesn't match the number of inodes counted free in the allocation group.</dd> 
+<dt><b>block </b><i>a/b</i><b> expected inum 0 got </b><i>i</i></dt> 
+<dd>The block number is specified as a pair (allocation group number, block in the allocation group). The block is used multiple times (shared), between multiple inodes. This message usually follows a message of the next type.</dd> 
+<dt><b>block </b><i>a/b</i><b> expected type unknown got </b><i>y</i></dt> 
+<dd>The block is used multiple times (shared).</dd> 
+<dt><b>block </b><i>a/b</i><b> type unknown not expected</b></dt> 
+
+</dl> <h2>SEE ALSO</h2>
+<p><b>mkfs.xfs</b>(8), <b><a href="/docs/linux/man/8-xfs_admin/">xfs_admin</a></b>(8), <b><a href="/docs/linux/man/8-xfs_copy/">xfs_copy</a></b>(8), <b><a href="/docs/linux/man/8-xfs_logprint/">xfs_logprint</a></b>(8), <b><a href="/docs/linux/man/8-xfs_metadump/">xfs_metadump</a></b>(8), <b><a href="/docs/linux/man/8-xfs_ncheck/">xfs_ncheck</a></b>(8), <b><a href="/docs/linux/man/8-xfs_repair/">xfs_repair</a></b>(8), <b><a href="/docs/linux/man/8-mount/">mount</a></b>(8), <b><a href="/docs/linux/man/2-chmod/">chmod</a></b>(2), <b><a href="/docs/linux/man/2-mknod/">mknod</a></b>(2), <b><a href="/docs/linux/man/2-stat/">stat</a></b>(2), <b><a href="/docs/linux/man/5-xfs/">xfs</a></b>(5).</p>

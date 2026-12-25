@@ -7,30 +7,30 @@ url: "/docs/linux/man/8-vfs_preopen/"
 description: "vfs_preopen – Hide read latencies for applications reading numbered files"
 ---
 
-<p>vfs_preopen &#8211; Hide read latencies for applications reading numbered files</p>
-<h2>Synopsis</h2>
-<dl>
-<dd>vfs objects = preopen</dd></dl>
-<h2>Description</h2>
-<p>This VFS module is part of the <code><a href="/docs/linux/man/7-samba/">samba</a></code>(7) suite. </p>
-<p> This module assists applications that want to read numbered files in sequence with very strict latency requirements. One area where this happens in video streaming applications that want to read one file per frame. </p>
-<p> When you use this module, a number of helper processes is started that speculatively open files and read a number of bytes to prime the file system cache, so that later on when the real application&#8217;s request comes along, no disk access is necessary. </p>
-<p> This module is stackable.</p>
-<h2>Options</h2>
-<p>preopen:names = /pattern/</p>
-<dl>
-<dd>preopen:names specifies the file name pattern which should trigger the preopen helpers to do their work. We assume that the files are numbered incrementally. So if your file names are numbered FRAME00000.frm FRAME00001.frm and so on you would list them as preopen:names=/FRAME*.frm/</dd></dl>
-<p> preopen:num_bytes = BYTES</p>
-<dl>
-<dd>Specifies the number of bytes the helpers should speculatively read, defaults to 1.</dd></dl>
-<p> preopen:helpers = NUM-PROCS</p>
-<dl>
-<dd>Number of forked helper processes, defaults to 1.</dd></dl>
-<p> preopen:queuelen = NUM-FILES</p>
-<dl>
-<dd>Number of files that should be speculatively opened. Defaults to the 10 subsequent files.</dd></dl>
-<h2>Version</h2>
-<p>This man page is correct for version 3.3 of the Samba suite.</p>
-<h2>Author</h2>
-<p>The original Samba software and related utilities were created by Andrew Tridgell. Samba is now developed by the Samba Team as an Open Source project similar to the way the Linux kernel is developed. </p>
-<p> The PREOPEN VFS module was created with contributions from Volker Lendecke and the developers at IBM.</p>
+<p>vfs_preopen – Hide read latencies for applications reading numbered files</p> <h2>SYNOPSIS</h2>
+<pre><code>vfs objects = preopen</code></pre><h2>DESCRIPTION</h2>
+<p>This VFS module is part of the <b><a href="/docs/linux/man/7-samba/">samba</a></b>(7) suite.</p>
+<p>This module assists applications that want to read numbered files in sequence with very strict latency requirements. One area where this happens in video streaming applications that want to read one file per frame.</p>
+<p>When you use this module, a number of helper processes is started that speculatively open files and read a number of bytes to prime the file system cache, so that later on when the real application's request comes along, no disk access is necessary.</p>
+<p>This module is stackable.</p> <h2>OPTIONS</h2>
+<p>preopen:posix-basic-regex = BOOL (default: no)</p>
+<p>preopen:posix-basic-regex = yes changes the meaning of the preopen:names option. Further details are described there.</p>
+<p>preopen:names = /pattern1/pattern2/</p>
+<p>preopen:names specifies the file name pattern(s) which should trigger the preopen helpers to do their work. We assume that the files are numbered incrementally. So if your file names are numbered FRAME00000.frm FRAME00001.frm and so on you would list them as preopen:names=/FRAME*.frm/. The default algorithm uses the first (at least 3) digits it finds in order to calculate the name of the next frames.</p><p>preopen:posix-basic-regex = yes changes the meaning of the preopen:names option. It means 'POSIX Basic Regular Expression' strings are used as patterns. The key is each pattern requires exactly one 'subexpression' starting with '\(' and ending with '\)' in order to specify the position of the digits representing the incrementing frame numbers. Given a file names like Movie7599Frame0v1234.txt, Movie7599Frame1v1234.txt, Movie7599Frame2v1234.txt up to Movie7599Frame9v1234.txt you can use preopen:names = /.*Frame\([0-9]\).*\.txt/ in order to match just a single digits, this might not be a real world example, but it shows the flexibility that is possible here.</p> <p>preopen:num_bytes = BYTES</p>
+<p>Specifies the number of bytes the helpers should speculatively read, defaults to 1.</p>
+<p>preopen:helpers = NUM-PROCS</p>
+<p>Number of forked helper processes, defaults to 1.</p>
+<p>preopen:queuelen = NUM-FILES</p>
+<p>Number of files that should be speculatively opened. Defaults to the 10 subsequent files.</p>
+<p>preopen:nomatch_log_level = LOGLEVEL</p>
+<p>In order to debug or audit the usage of the preopen logic you can use this option to specify at what log level details about filenames not matching any pattern from 'preopen:names' are logged.</p><p>Defaults to the log level 5. See also <b>smb.conf</b>(5) in the '<b>log level</b>' section for special handling of the 'preopen' debug class.</p> <p>preopen:match_log_level = LOGLEVEL</p>
+<p>In order to debug or audit the usage of the preopen logic you can use this option to specify at what log level details about filenames actually matching a pattern from 'preopen:names' are logged.</p><p>See also 'preopen:founddigits_log_level' and 'preopen:push_log_level'.</p>
+<p>Defaults to the log level 5. See also <b>smb.conf</b>(5) in the '<b>log level</b>' section for special handling of the 'preopen' debug class.</p> <p>preopen:nodigits_log_level = LOGLEVEL</p>
+<p>In order to debug or audit problems with the preopen configuration you can use this option to specify at what log level details about filenames actually matching a pattern from 'preopen:names', but at the same time don't contain the expected digits, are logged. This is typically something the administrator wants to notice and adjust the configuration in order to define more precisely where to find the digits in the filename.</p><p>Defaults to the log level 1. See also <b>smb.conf</b>(5) in the '<b>log level</b>' section for special handling of the 'preopen' debug class.</p> <p>preopen:founddigits_log_level = LOGLEVEL</p>
+<p>In order to debug or audit the usage of the preopen logic you can use this option to specify at what log level details about filenames actually matching a pattern from 'preopen:names', and at the same time having valid expected digits, are logged. This means enough information is available in order to queue preopens.</p><p>Defaults to the log level 3. See also <b>smb.conf</b>(5) in the '<b>log level</b>' section for special handling of the 'preopen' debug class.</p> <p>preopen:reset_log_level = LOGLEVEL</p>
+<p>If a matching filename belongs to a different pattern from 'preopen:names', a different parent directory or differs in a significant way from the last filename that was found before, the module needs to reset it's internal queue state. This means that no more preopens will be pushed to helper processes belonging to the former queue state. In order to debug or audit such queue resets you can use this option to specify at what log level details are logged.</p><p>Defaults to the log level 5. See also <b>smb.conf</b>(5) in the '<b>log level</b>' section for special handling of the 'preopen' debug class.</p> <p>preopen:push_log_level = LOGLEVEL</p>
+<p>In order to debug or audit the usage of the preopen logic you can use this option to specify at what log level details about filenames actually pushed to preopen helper processes are logged. This means they will actually be preopened soon.</p><p>Defaults to the log level 3. See also <b>smb.conf</b>(5) in the '<b>log level</b>' section for special handling of the 'preopen' debug class.</p> <p>preopen:queue_log_level = LOGLEVEL</p>
+<p>In order to debug details about internal queue processing you can use this option to specify at what log level the details are logged.</p><p>Defaults to the log level 10. See also <b>smb.conf</b>(5) in the '<b>log level</b>' section for special handling of the 'preopen' debug class.</p> <h2>VERSION</h2>
+<p>This man page is part of version 4.24.7-Ubuntu-4.24.7+dfsg-1ubuntu1 of the Samba suite.</p> <h2>AUTHOR</h2>
+<p>The original Samba software and related utilities were created by Andrew Tridgell. Samba is now developed by the Samba Team as an Open Source project similar to the way the Linux kernel is developed.</p>
+<p>The PREOPEN VFS module was created with contributions from Volker Lendecke and the developers at IBM.</p>
