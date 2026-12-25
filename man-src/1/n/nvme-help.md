@@ -5,47 +5,12 @@ name: "nvme-help"
 section: "1"
 letter: "n"
 url: "/docs/linux/man/1-nvme-help/"
-description: "nvme-help - Help information."
+description: "nvme-help – Help information."
 ---
 
-nvme-help - Help information. 
-
-<h2>SYNOPSIS</h2>
-
- 
-
- <pre>
-<i>nvme help</i> [&lt;command&gt;]
-</pre>
-
-<h2>DESCRIPTION</h2>
-
- 
-
- Provides help information, with detailed information about the given command if provided.
-
-<h2>OPTIONS</h2>
-
- 
-
- No Options
-
-<h2>EXAMPLES</h2>
-
- 
-
-<dl>
-<dd> &bull; Show help for nvme smart log: 
-</dd><dl>
-<dd> <pre>
-# nvme help smart-log
-</pre></dd></dl>
- 
-
- Not much to it</dl>
-
-<h2>NVME</h2>
-
- 
-
- Part of the nvme-user suite
+<p>nvme-help – Help information.</p> <h2>SYNOPSIS</h2>
+<pre><code>nvme help [&lt;command&gt;]</code></pre><h2>DESCRIPTION</h2>
+<p>Provides help information, with detailed information about the given command if provided.</p> <h2>OPTIONS</h2>
+<p>No Options</p> <h2>EXAMPLES</h2>
+<p>•Show help for nvme smart log:</p> <pre># nvme help smart-log</pre> <p>Not much to it</p> <h2>NVME</h2>
+<p>Part of the nvme-user suite</p>

@@ -156,9 +156,9 @@ def read_source(path, _depth=0, _seen=None):
                     return read_source(cand, _depth=_depth + 1, _seen=seen)
     return text
 
-def run_mandoc(roff):
+def run_mandoc(roff, timeout=30):
     p = subprocess.run(["mandoc", "-Thtml"], input=roff,
-                       capture_output=True, text=True)
+                       capture_output=True, text=True, timeout=timeout)
     return p.stdout
 
 def cut_body(doc):

@@ -5053,7 +5053,7 @@
 {"id": 296092, "section": "1", "name": "gst-xmllaunch-0", "url": "/docs/linux/man/1-gst-xmllaunch-0/", "title": "gst-xmllaunch-0(1)", "description": "gst-xmllaunch – build and run a GStreamer pipeline from an XML serialization"}
 {"id": 296093, "section": "1", "name": "gst", "url": "/docs/linux/man/1-gst/", "title": "gst(1)", "description": "Smalltalk – the GNU Smalltalk virtual machine"}
 {"id": 296094, "section": "1", "name": "gst123", "url": "/docs/linux/man/1-gst123/", "title": "gst123(1)", "description": "gst123 – A GStreamer based command line media player"}
-{"id": 296095, "section": "1", "name": "gstack", "url": "/docs/linux/man/1-gstack/", "title": "gstack(1)", "description": "gstack – print a stack trace of a running process"}
+{"id": 296095, "section": "1", "name": "gstack", "url": "/docs/linux/man/1-gstack/", "title": "gstack(1)", "description": "gstack – Print a stack trace of a running program"}
 {"id": 296096, "section": "1", "name": "gstat", "url": "/docs/linux/man/1-gstat/", "title": "gstat(1)", "description": "gstat – manual page for Ganglia Status Tool"}
 {"id": 296097, "section": "1", "name": "gsymcheck", "url": "/docs/linux/man/1-gsymcheck/", "title": "gsymcheck(1)", "description": "gsymcheck – gEDA/gaf Symbol Checker"}
 {"id": 296098, "section": "1", "name": "gt", "url": "/docs/linux/man/1-gt/", "title": "gt(1)", "description": "gt – version of TiMidity MIDI to WAVE converter and player"}
@@ -5424,7 +5424,7 @@
 {"id": 296467, "section": "1", "name": "htmlmapdriver", "url": "/docs/linux/man/1-htmlmapdriver/", "title": "htmlmapdriver(1)", "description": "htmlmapdriver"}
 {"id": 296468, "section": "1", "name": "htmv", "url": "/docs/linux/man/1-htmv/", "title": "htmv(1)", "description": "htcp, htmv, htrm, htls, htll, htmkdir, htfind, htping – file transfers and queries via HTTP/HTTPS/SiteCast"}
 {"id": 296469, "section": "1", "name": "htnotify", "url": "/docs/linux/man/1-htnotify/", "title": "htnotify(1)", "description": "htnotify – sends email notifications about out-dated web pages discovered by htmerge"}
-{"id": 296470, "section": "1", "name": "htop", "url": "/docs/linux/man/1-htop/", "title": "htop(1)", "description": "htop – interactive process viewer"}
+{"id": 296470, "section": "1", "name": "htop", "url": "/docs/linux/man/1-htop/", "title": "htop(1)", "description": "htop, pcp-htop – interactive process viewer"}
 {"id": 296471, "section": "1", "name": "htpasswd", "url": "/docs/linux/man/1-htpasswd/", "title": "htpasswd(1)", "description": "htpasswd – Manage user files for basic authentication"}
 {"id": 296472, "section": "1", "name": "htping", "url": "/docs/linux/man/1-htping/", "title": "htping(1)", "description": "htcp, htmv, htrm, htls, htll, htmkdir, htfind, htping – file transfers and queries via HTTP/HTTPS/SiteCast"}
 {"id": 296473, "section": "1", "name": "htproxydestroy", "url": "/docs/linux/man/1-htproxydestroy/", "title": "htproxydestroy(1)", "description": "htproxyput, htproxydestroy, htproxytime, htproxyunixtime, htproxyrenew – GSI proxy delegations and querying, using GridSite/gLite delegation API"}
@@ -7298,7 +7298,7 @@
 {"id": 298346, "section": "1", "name": "mkocp", "url": "/docs/linux/man/1-mkocp/", "title": "mkocp(1)", "description": "mkocp – frontend to otp2ocp(1)"}
 {"id": 298347, "section": "1", "name": "mkoctfile", "url": "/docs/linux/man/1-mkoctfile/", "title": "mkoctfile(1)", "description": "mkoctfile – Compile dynamic-load modules for GNU Octave"}
 {"id": 298348, "section": "1", "name": "mkofm", "url": "/docs/linux/man/1-mkofm/", "title": "mkofm(1)", "description": "mkofm – front end to mktextfm(1)"}
-{"id": 298349, "section": "1", "name": "mkpasswd", "url": "/docs/linux/man/1-mkpasswd/", "title": "mkpasswd(1)", "description": "mkpasswd – Overfeatured front end to"}
+{"id": 298349, "section": "1", "name": "mkpasswd", "url": "/docs/linux/man/1-mkpasswd/", "title": "mkpasswd(1)", "description": "mkpasswd – Overfeatured front end to crypt(3)"}
 {"id": 298350, "section": "1", "name": "mkrfc2734", "url": "/docs/linux/man/1-mkrfc2734/", "title": "mkrfc2734(1)", "description": "mkrfc2734 – Make Linux 2.4 IP over IEEE 1394 capable."}
 {"id": 298351, "section": "1", "name": "mksh", "url": "/docs/linux/man/1-mksh/", "title": "mksh(1)", "description": "mksh sh – MirBSD Korn shell"}
 {"id": 298352, "section": "1", "name": "mksquashfs", "url": "/docs/linux/man/1-mksquashfs/", "title": "mksquashfs(1)", "description": "mksquashfs – tool to create and append to squashfs filesystems"}
@@ -8157,36 +8157,36 @@
 {"id": 299207, "section": "1", "name": "nvimgdiff", "url": "/docs/linux/man/1-nvimgdiff/", "title": "nvimgdiff(1)", "description": "NVIDIA – manual page for NVIDIA Texture Tools – Copyright NVIDIA Corporation 2007"}
 {"id": 299208, "section": "1", "name": "nviz", "url": "/docs/linux/man/1-nviz/", "title": "nviz(1)", "description": "nviz – nviz – Visualization and animation tool for GRASS data"}
 {"id": 299209, "section": "1", "name": "nvlc", "url": "/docs/linux/man/1-nvlc/", "title": "nvlc(1)", "description": "vlc, qvlc, svlc, nvlc, rvlc, cvlc – the VLC media player"}
-{"id": 299210, "section": "1", "name": "nvme-admin-passthru", "url": "/docs/linux/man/1-nvme-admin-passthru/", "title": "nvme-admin-passthru(1)", "description": ""}
-{"id": 299211, "section": "1", "name": "nvme-attach-ns", "url": "/docs/linux/man/1-nvme-attach-ns/", "title": "nvme-attach-ns(1)", "description": ""}
-{"id": 299212, "section": "1", "name": "nvme-compare", "url": "/docs/linux/man/1-nvme-compare/", "title": "nvme-compare(1)", "description": ""}
-{"id": 299213, "section": "1", "name": "nvme-create-ns", "url": "/docs/linux/man/1-nvme-create-ns/", "title": "nvme-create-ns(1)", "description": ""}
-{"id": 299214, "section": "1", "name": "nvme-delete-ns", "url": "/docs/linux/man/1-nvme-delete-ns/", "title": "nvme-delete-ns(1)", "description": ""}
-{"id": 299215, "section": "1", "name": "nvme-detach-ns", "url": "/docs/linux/man/1-nvme-detach-ns/", "title": "nvme-detach-ns(1)", "description": ""}
-{"id": 299216, "section": "1", "name": "nvme-dsm", "url": "/docs/linux/man/1-nvme-dsm/", "title": "nvme-dsm(1)", "description": ""}
-{"id": 299217, "section": "1", "name": "nvme-error-log", "url": "/docs/linux/man/1-nvme-error-log/", "title": "nvme-error-log(1)", "description": ""}
-{"id": 299218, "section": "1", "name": "nvme-flush", "url": "/docs/linux/man/1-nvme-flush/", "title": "nvme-flush(1)", "description": ""}
-{"id": 299219, "section": "1", "name": "nvme-format", "url": "/docs/linux/man/1-nvme-format/", "title": "nvme-format(1)", "description": ""}
+{"id": 299210, "section": "1", "name": "nvme-admin-passthru", "url": "/docs/linux/man/1-nvme-admin-passthru/", "title": "nvme-admin-passthru(1)", "description": "nvme-admin-passthru – Submit an arbitrary admin command, return results"}
+{"id": 299211, "section": "1", "name": "nvme-attach-ns", "url": "/docs/linux/man/1-nvme-attach-ns/", "title": "nvme-attach-ns(1)", "description": "nvme-attach-ns – Send NVMe attach namespace, return result."}
+{"id": 299212, "section": "1", "name": "nvme-compare", "url": "/docs/linux/man/1-nvme-compare/", "title": "nvme-compare(1)", "description": "nvme-compare – Send an NVMe Compare command, provide results"}
+{"id": 299213, "section": "1", "name": "nvme-create-ns", "url": "/docs/linux/man/1-nvme-create-ns/", "title": "nvme-create-ns(1)", "description": "nvme-create-ns – Send NVMe Namespace management command to create namespace, returns results."}
+{"id": 299214, "section": "1", "name": "nvme-delete-ns", "url": "/docs/linux/man/1-nvme-delete-ns/", "title": "nvme-delete-ns(1)", "description": "nvme-delete-ns – Send NVMe Namespace Management delete namespace command, return result."}
+{"id": 299215, "section": "1", "name": "nvme-detach-ns", "url": "/docs/linux/man/1-nvme-detach-ns/", "title": "nvme-detach-ns(1)", "description": "nvme-detach-ns – Send NVMe detach namespace, return result."}
+{"id": 299216, "section": "1", "name": "nvme-dsm", "url": "/docs/linux/man/1-nvme-dsm/", "title": "nvme-dsm(1)", "description": "nvme-dsm – Send NVMe Data Set Management, return results"}
+{"id": 299217, "section": "1", "name": "nvme-error-log", "url": "/docs/linux/man/1-nvme-error-log/", "title": "nvme-error-log(1)", "description": "nvme-error-log – Send NVME Error log page request, return result and log"}
+{"id": 299218, "section": "1", "name": "nvme-flush", "url": "/docs/linux/man/1-nvme-flush/", "title": "nvme-flush(1)", "description": "nvme-flush – Flush command."}
+{"id": 299219, "section": "1", "name": "nvme-format", "url": "/docs/linux/man/1-nvme-format/", "title": "nvme-format(1)", "description": "nvme-format – Format an NVMe device"}
 {"id": 299220, "section": "1", "name": "nvme-fw-activate", "url": "/docs/linux/man/1-nvme-fw-activate/", "title": "nvme-fw-activate(1)", "description": ""}
-{"id": 299221, "section": "1", "name": "nvme-fw-download", "url": "/docs/linux/man/1-nvme-fw-download/", "title": "nvme-fw-download(1)", "description": ""}
-{"id": 299222, "section": "1", "name": "nvme-fw-log", "url": "/docs/linux/man/1-nvme-fw-log/", "title": "nvme-fw-log(1)", "description": ""}
-{"id": 299223, "section": "1", "name": "nvme-get-feature", "url": "/docs/linux/man/1-nvme-get-feature/", "title": "nvme-get-feature(1)", "description": ""}
-{"id": 299224, "section": "1", "name": "nvme-get-log", "url": "/docs/linux/man/1-nvme-get-log/", "title": "nvme-get-log(1)", "description": ""}
-{"id": 299225, "section": "1", "name": "nvme-get-ns-id", "url": "/docs/linux/man/1-nvme-get-ns-id/", "title": "nvme-get-ns-id(1)", "description": ""}
-{"id": 299226, "section": "1", "name": "nvme-help", "url": "/docs/linux/man/1-nvme-help/", "title": "nvme-help(1)", "description": ""}
-{"id": 299227, "section": "1", "name": "nvme-id-ctrl", "url": "/docs/linux/man/1-nvme-id-ctrl/", "title": "nvme-id-ctrl(1)", "description": ""}
-{"id": 299228, "section": "1", "name": "nvme-id-ns", "url": "/docs/linux/man/1-nvme-id-ns/", "title": "nvme-id-ns(1)", "description": ""}
-{"id": 299229, "section": "1", "name": "nvme-io-passthru", "url": "/docs/linux/man/1-nvme-io-passthru/", "title": "nvme-io-passthru(1)", "description": ""}
-{"id": 299230, "section": "1", "name": "nvme-list-ctrl", "url": "/docs/linux/man/1-nvme-list-ctrl/", "title": "nvme-list-ctrl(1)", "description": ""}
-{"id": 299231, "section": "1", "name": "nvme-list-ns", "url": "/docs/linux/man/1-nvme-list-ns/", "title": "nvme-list-ns(1)", "description": ""}
-{"id": 299232, "section": "1", "name": "nvme-list", "url": "/docs/linux/man/1-nvme-list/", "title": "nvme-list(1)", "description": ""}
-{"id": 299233, "section": "1", "name": "nvme-read", "url": "/docs/linux/man/1-nvme-read/", "title": "nvme-read(1)", "description": ""}
-{"id": 299234, "section": "1", "name": "nvme-reset", "url": "/docs/linux/man/1-nvme-reset/", "title": "nvme-reset(1)", "description": ""}
-{"id": 299235, "section": "1", "name": "nvme-resv-acquire", "url": "/docs/linux/man/1-nvme-resv-acquire/", "title": "nvme-resv-acquire(1)", "description": ""}
-{"id": 299236, "section": "1", "name": "nvme-resv-register", "url": "/docs/linux/man/1-nvme-resv-register/", "title": "nvme-resv-register(1)", "description": ""}
-{"id": 299237, "section": "1", "name": "nvme-resv-release", "url": "/docs/linux/man/1-nvme-resv-release/", "title": "nvme-resv-release(1)", "description": ""}
-{"id": 299238, "section": "1", "name": "nvme-resv-report", "url": "/docs/linux/man/1-nvme-resv-report/", "title": "nvme-resv-report(1)", "description": ""}
-{"id": 299239, "section": "1", "name": "nvme-security-recv", "url": "/docs/linux/man/1-nvme-security-recv/", "title": "nvme-security-recv(1)", "description": ""}
+{"id": 299221, "section": "1", "name": "nvme-fw-download", "url": "/docs/linux/man/1-nvme-fw-download/", "title": "nvme-fw-download(1)", "description": "nvme-fw-download – Download all or a portion of an nvme firmware image."}
+{"id": 299222, "section": "1", "name": "nvme-fw-log", "url": "/docs/linux/man/1-nvme-fw-log/", "title": "nvme-fw-log(1)", "description": "nvme-fw-log – Send NVMe Firmware log page request, returns result and log"}
+{"id": 299223, "section": "1", "name": "nvme-get-feature", "url": "/docs/linux/man/1-nvme-get-feature/", "title": "nvme-get-feature(1)", "description": "nvme-get-feature – Gets an NVMe feature, returns applicable results"}
+{"id": 299224, "section": "1", "name": "nvme-get-log", "url": "/docs/linux/man/1-nvme-get-log/", "title": "nvme-get-log(1)", "description": "nvme-get-log – Retrieves a log page from an NVMe device"}
+{"id": 299225, "section": "1", "name": "nvme-get-ns-id", "url": "/docs/linux/man/1-nvme-get-ns-id/", "title": "nvme-get-ns-id(1)", "description": "nvme-get-ns-id – Retrieves the namespace ID for an NVMe block device"}
+{"id": 299226, "section": "1", "name": "nvme-help", "url": "/docs/linux/man/1-nvme-help/", "title": "nvme-help(1)", "description": "nvme-help – Help information."}
+{"id": 299227, "section": "1", "name": "nvme-id-ctrl", "url": "/docs/linux/man/1-nvme-id-ctrl/", "title": "nvme-id-ctrl(1)", "description": "nvme-id-ctrl – Send NVMe Identify Controller, return result and structure"}
+{"id": 299228, "section": "1", "name": "nvme-id-ns", "url": "/docs/linux/man/1-nvme-id-ns/", "title": "nvme-id-ns(1)", "description": "nvme-id-ns – Send NVMe Identify Namespace, return result and structure"}
+{"id": 299229, "section": "1", "name": "nvme-io-passthru", "url": "/docs/linux/man/1-nvme-io-passthru/", "title": "nvme-io-passthru(1)", "description": "nvme-io-passthru – Submit an arbitrary io command, return results"}
+{"id": 299230, "section": "1", "name": "nvme-list-ctrl", "url": "/docs/linux/man/1-nvme-list-ctrl/", "title": "nvme-list-ctrl(1)", "description": "nvme-list-ctrl – Send NVMe Identify List Controllers, return result and structure"}
+{"id": 299231, "section": "1", "name": "nvme-list-ns", "url": "/docs/linux/man/1-nvme-list-ns/", "title": "nvme-list-ns(1)", "description": "nvme-list-ns – Send NVMe Identify List Namespaces, return result and structure"}
+{"id": 299232, "section": "1", "name": "nvme-list", "url": "/docs/linux/man/1-nvme-list/", "title": "nvme-list(1)", "description": "nvme-list – List all recognized NVMe devices"}
+{"id": 299233, "section": "1", "name": "nvme-read", "url": "/docs/linux/man/1-nvme-read/", "title": "nvme-read(1)", "description": "nvme-read – Send an NVMe Read command, provide results"}
+{"id": 299234, "section": "1", "name": "nvme-reset", "url": "/docs/linux/man/1-nvme-reset/", "title": "nvme-reset(1)", "description": "nvme-reset – Reset the nvme controller."}
+{"id": 299235, "section": "1", "name": "nvme-resv-acquire", "url": "/docs/linux/man/1-nvme-resv-acquire/", "title": "nvme-resv-acquire(1)", "description": "nvme-resv-acquire – Acquire an nvme reservation"}
+{"id": 299236, "section": "1", "name": "nvme-resv-register", "url": "/docs/linux/man/1-nvme-resv-register/", "title": "nvme-resv-register(1)", "description": "nvme-resv-register – Register an nvme reservation"}
+{"id": 299237, "section": "1", "name": "nvme-resv-release", "url": "/docs/linux/man/1-nvme-resv-release/", "title": "nvme-resv-release(1)", "description": "nvme-resv-release – Release an nvme reservation"}
+{"id": 299238, "section": "1", "name": "nvme-resv-report", "url": "/docs/linux/man/1-nvme-resv-report/", "title": "nvme-resv-report(1)", "description": "nvme-resv-report – Send NVMe Reservation Report, parse the result"}
+{"id": 299239, "section": "1", "name": "nvme-security-recv", "url": "/docs/linux/man/1-nvme-security-recv/", "title": "nvme-security-recv(1)", "description": "nvme-security-recv – Security Recv command"}
 {"id": 299240, "section": "1", "name": "nvme-security-send", "url": "/docs/linux/man/1-nvme-security-send/", "title": "nvme-security-send(1)", "description": ""}
 {"id": 299241, "section": "1", "name": "nvme-set-feature", "url": "/docs/linux/man/1-nvme-set-feature/", "title": "nvme-set-feature(1)", "description": ""}
 {"id": 299242, "section": "1", "name": "nvme-show-regs", "url": "/docs/linux/man/1-nvme-show-regs/", "title": "nvme-show-regs(1)", "description": ""}
@@ -8195,7 +8195,7 @@
 {"id": 299245, "section": "1", "name": "nvme-write-uncor", "url": "/docs/linux/man/1-nvme-write-uncor/", "title": "nvme-write-uncor(1)", "description": ""}
 {"id": 299246, "section": "1", "name": "nvme-write-zeroes", "url": "/docs/linux/man/1-nvme-write-zeroes/", "title": "nvme-write-zeroes(1)", "description": ""}
 {"id": 299247, "section": "1", "name": "nvme-write", "url": "/docs/linux/man/1-nvme-write/", "title": "nvme-write(1)", "description": ""}
-{"id": 299248, "section": "1", "name": "nvme", "url": "/docs/linux/man/1-nvme/", "title": "nvme(1)", "description": "nvme – the dumb pci-e storage utility"}
+{"id": 299248, "section": "1", "name": "nvme", "url": "/docs/linux/man/1-nvme/", "title": "nvme(1)", "description": "nvme – the NVMe storage command line interface utility (nvme-cli)"}
 {"id": 299249, "section": "1", "name": "nvzoom", "url": "/docs/linux/man/1-nvzoom/", "title": "nvzoom(1)", "description": "NVIDIA – manual page for NVIDIA Texture Tools – Copyright NVIDIA Corporation 2007"}
 {"id": 299250, "section": "1", "name": "nwauth", "url": "/docs/linux/man/1-nwauth/", "title": "nwauth(1)", "description": "nwauth – Verify username/password"}
 {"id": 299251, "section": "1", "name": "nwbols", "url": "/docs/linux/man/1-nwbols/", "title": "nwbols(1)", "description": "nwbols – List NetWare Bindery Objects"}
