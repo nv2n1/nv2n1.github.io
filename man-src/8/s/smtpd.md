@@ -7,17 +7,13 @@ url: "/docs/linux/man/8-smtpd/"
 description: "smtpd – Postfix SMTP server"
 ---
 
-<p>smtpd &#8211; Postfix SMTP server</p>
-<h2>Synopsis</h2>
-<pre><code>smtpd</code> [generic Postfix daemon options]
-<code>sendmail -bs</code></pre>
-<h2>Description</h2>
-<p>The SMTP server accepts network connection requests and performs zero or more SMTP transactions per connection. Each received message is piped through the <code><a href="/docs/linux/man/8-cleanup/">cleanup</a></code>(8) daemon, and is placed into the <code>incoming</code> queue as one single queue file. For this mode of operation, the program expects to be run from the <code><a href="/docs/linux/man/8-master/">master</a></code>(8) process manager. </p>
-<p> Alternatively, the SMTP server be can run in stand-alone mode; this is traditionally obtained with &quot;<code>sendmail -bs</code>&quot;. When the SMTP server runs stand-alone with non $<code>mail_owner</code> privileges, it receives mail even while the mail system is not running, deposits messages directly into the <code>maildrop</code> queue, and disables the SMTP server&#8217;s access policies. As of Postfix version 2.3, the SMTP server refuses to receive mail from the network when it runs with non $<code>mail_owner</code> privileges. </p>
-<p> The SMTP server implements a variety of policies for connection requests, and for parameters given to <code>HELO, ETRN, MAIL FROM, VRFY</code> and <code>RCPT TO</code> commands. They are detailed below and in the <code>main.cf</code> configuration file.</p>
-<h2>Security</h2>
-<p>The SMTP server is moderately security-sensitive. It talks to SMTP clients and to DNS servers on the network. The SMTP server can be run chrooted at fixed low privilege.</p>
-<h2>Standards</h2>
+<p>smtpd – Postfix SMTP server</p> <h2>SYNOPSIS</h2>
+<pre><code>smtpd [generic Postfix daemon options]
+sendmail -bs</code></pre><h2>DESCRIPTION</h2><p>The SMTP server accepts network connection requests and performs zero or more SMTP transactions per connection. Each received message is piped through the <b><a href="/docs/linux/man/8-cleanup/">cleanup</a></b>(8) daemon, and is placed into the <b>incoming</b> queue as one single queue file. For this mode of operation, the program expects to be run from the <b><a href="/docs/linux/man/8-master/">master</a></b>(8) process manager.</p>
+<p>Alternatively, the SMTP server be can run in stand-alone mode; this is traditionally obtained with &quot;<b>sendmail</b> <b>-bs</b>&quot;. When the SMTP server runs stand-alone with non $<b>mail_owner</b> privileges, it receives mail even while the mail system is not running, deposits messages directly into the <b>maildrop</b> queue, and disables the SMTP server's access policies. As of Postfix version 2.3, the SMTP server refuses to receive mail from the network when it runs with non $<b>mail_owner</b> privileges.</p>
+<p>The SMTP server implements a variety of policies for connection requests, and for parameters given to <b>HELO, ETRN, MAIL FROM, VRFY</b> and <b>RCPT TO</b> commands. They are detailed below and in the <b>main.cf</b> configuration file.</p> <h2>SECURITY</h2>
+<pre></pre>
+<p>The SMTP server is moderately security-sensitive. It talks to SMTP clients and to DNS servers on the network. The SMTP server can be run chrooted at fixed low privilege.</p> <h2>STANDARDS</h2>
 <pre>RFC 821 (SMTP protocol)
 RFC 1123 (Host requirements)
 RFC 1652 (8bit-MIME transport)
@@ -28,607 +24,858 @@ RFC 2034 (SMTP enhanced status codes)
 RFC 2554 (AUTH command)
 RFC 2821 (SMTP protocol)
 RFC 2920 (SMTP pipelining)
+RFC 3030 (CHUNKING without BINARYMIME)
 RFC 3207 (STARTTLS command)
 RFC 3461 (SMTP DSN extension)
 RFC 3463 (Enhanced status codes)
 RFC 3848 (ESMTP transmission types)
 RFC 4409 (Message submission)
 RFC 4954 (AUTH command)
-RFC 5321 (SMTP protocol)</pre>
-<h2>Diagnostics</h2>
-<p>Problems and transactions are logged to <code>syslogd</code>(8). </p>
-<p> Depending on the setting of the <code>notify_classes</code> parameter, the postmaster is notified of bounces, protocol problems, policy violations, and of other trouble.</p>
-<h2>Configuration Parameters</h2>
-<p>Changes to <code>main.cf</code> are picked up automatically, as <code><a href="/docs/linux/man/8-smtpd/">smtpd</a></code>(8) processes run for only a limited amount of time. Use the command &quot;<code>postfix reload</code>&quot; to speed up a change. </p>
-<p> The text below provides only a parameter summary. See <code><a href="/docs/linux/man/5-postconf/">postconf</a></code>(5) for more details including examples.</p>
-<h2>Compatibility Controls</h2>
-<p>The following parameters work around implementation errors in other software, and/or allow you to override standards in order to prevent undesirable use.</p>
-<dl>
-<dt><code>broken_sasl_auth_clients (no)</code></dt>
-<dd>Enable inter-operability with remote SMTP clients that implement an obsolete version of the AUTH command (RFC 4954).</dd>
-<dt><code>disable_vrfy_command (no)</code></dt>
-<dd>Disable the SMTP VRFY command.</dd>
-<dt><code>smtpd_noop_commands (empty)</code></dt>
-<dd>List of commands that the Postfix SMTP server replies to with &quot;250 Ok&quot;, without doing any syntax checks and without changing state.</dd>
-<dt><code>strict_rfc821_envelopes (no)</code></dt>
-<dd>Require that addresses received in SMTP MAIL FROM and RCPT TO commands are enclosed with &lt;&gt;, and that those addresses do not contain RFC 822 style comments or phrases.</dd></dl>
-<p> Available in Postfix version 2.1 and later:</p>
-<dl>
-<dt><code>resolve_null_domain (no)</code></dt>
-<dd>Resolve an address that ends in the &quot;@&quot; null domain as if the local hostname were specified, instead of rejecting the address as invalid.</dd>
-<dt><code>smtpd_reject_unlisted_sender (no)</code></dt>
-<dd>Request that the Postfix SMTP server rejects mail from unknown sender addresses, even when no explicit reject_unlisted_sender access restriction is specified.</dd>
-<dt><code>smtpd_sasl_exceptions_networks (empty)</code></dt>
-<dd>What remote SMTP clients the Postfix SMTP server will not offer AUTH support to.</dd></dl>
-<p> Available in Postfix version 2.2 and later:</p>
-<dl>
-<dt><code>smtpd_discard_ehlo_keyword_address_maps (empty)</code></dt>
-<dd>Lookup tables, indexed by the remote SMTP client address, with case insensitive lists of EHLO keywords (pipelining, starttls, auth, etc.) that the Postfix SMTP server will not send in the EHLO response to a remote SMTP client.</dd>
-<dt><code>smtpd_discard_ehlo_keywords (empty)</code></dt>
-<dd>A case insensitive list of EHLO keywords (pipelining, starttls, auth, etc.) that the Postfix SMTP server will not send in the EHLO response to a remote SMTP client.</dd>
-<dt><code>smtpd_delay_open_until_valid_rcpt (yes)</code></dt>
-<dd>Postpone the start of an SMTP mail transaction until a valid RCPT TO command is received.</dd></dl>
-<p> Available in Postfix version 2.3 and later:</p>
-<dl>
-<dt><code>smtpd_tls_always_issue_session_ids (yes)</code></dt>
-<dd>Force the Postfix SMTP server to issue a TLS session id, even when TLS session caching is turned off (smtpd_tls_session_cache_database is empty).</dd></dl>
-<p> Available in Postfix version 2.6 and later:</p>
-<dl>
-<dt><code>tcp_windowsize (0)</code></dt>
-<dd>An optional workaround for routers that break TCP window scaling.</dd></dl>
-<p> Available in Postfix version 2.7 and later:</p>
-<dl>
-<dt><code>smtpd_command_filter (empty)</code></dt>
-<dd>A mechanism to transform commands from remote SMTP clients.</dd></dl>
-<p> Available in Postfix version 2.9 and later:</p>
-<dl>
-<dt><code>smtpd_per_record_deadline (normal: no, overload: yes)</code></dt>
-<dd>Change the behavior of the smtpd_timeout time limit, from a time limit per read or write system call, to a time limit to send or receive a complete record (an SMTP command line, SMTP response line, SMTP message content line, or TLS protocol message).</dd></dl>
-<h2>Address Rewriting Controls</h2>
-<p>See the ADDRESS_REWRITING_README document for a detailed discussion of Postfix address rewriting.</p>
-<dl>
-<dt><code>receive_override_options (empty)</code></dt>
-<dd>Enable or disable recipient validation, built-in content filtering, or address mapping.</dd></dl>
-<p> Available in Postfix version 2.2 and later:</p>
-<dl>
-<dt><code>local_header_rewrite_clients (permit_inet_interfaces)</code></dt>
-<dd>Rewrite message header addresses in mail from these clients and update incomplete addresses with the domain name in $myorigin or $mydomain; either don&#8217;t rewrite message headers from other clients at all, or rewrite message headers and update incomplete addresses with the domain specified in the remote_header_rewrite_domain parameter.</dd></dl>
-<h2>Before-Smtpd Proxy Agent</h2>
-<p>Available in Postfix version 2.10 and later:</p>
-<dl>
-<dt><code>smtpd_upstream_proxy_protocol (empty)</code></dt>
-<dd>The name of the proxy protocol used by an optional before-smtpd proxy agent.</dd>
-<dt><code>smtpd_upstream_proxy_timeout (5s)</code></dt>
-<dd>The time limit for the proxy protocol specified with the smtpd_upstream_proxy_protocol parameter.</dd></dl>
-<h2>After Queue External Content Inspection Controls</h2>
-<p>As of version 1.0, Postfix can be configured to send new mail to an external content filter AFTER the mail is queued. This content filter is expected to inject mail back into a (Postfix or other) MTA for further delivery. See the FILTER_README document for details.</p>
-<dl>
-<dt><code>content_filter (empty)</code></dt>
-<dd>After the message is queued, send the entire message to the specified <i>transport:destination</i>.</dd></dl>
-<h2>Before Queue External Content Inspection Controls</h2>
-<p>As of version 2.1, the Postfix SMTP server can be configured to send incoming mail to a real-time SMTP-based content filter BEFORE mail is queued. This content filter is expected to inject mail back into Postfix. See the SMTPD_PROXY_README document for details on how to configure and operate this feature.</p>
-<dl>
-<dt><code>smtpd_proxy_filter (empty)</code></dt>
-<dd>The hostname and TCP port of the mail filtering proxy server.</dd>
-<dt><code>smtpd_proxy_ehlo ($myhostname)</code></dt>
-<dd>How the Postfix SMTP server announces itself to the proxy filter.</dd>
-<dt><code>smtpd_proxy_options (empty)</code></dt>
-<dd>List of options that control how the Postfix SMTP server communicates with a before-queue content filter.</dd>
-<dt><code>smtpd_proxy_timeout (100s)</code></dt>
-<dd>The time limit for connecting to a proxy filter and for sending or receiving information.</dd></dl>
-<h2>Before Queue Milter Controls</h2>
-<p>As of version 2.3, Postfix supports the Sendmail version 8 Milter (mail filter) protocol. These content filters run outside Postfix. They can inspect the SMTP command stream and the message content, and can request modifications before mail is queued. For details see the MILTER_README document.</p>
-<dl>
-<dt><code>smtpd_milters (empty)</code></dt>
-<dd>A list of Milter (mail filter) applications for new mail that arrives via the Postfix <code><a href="/docs/linux/man/8-smtpd/">smtpd</a></code>(8) server.</dd>
-<dt><code>milter_protocol (6)</code></dt>
-<dd>The mail filter protocol version and optional protocol extensions for communication with a Milter application; prior to Postfix 2.6 the default protocol is 2.</dd>
-<dt><code>milter_default_action (tempfail)</code></dt>
-<dd>The default action when a Milter (mail filter) application is unavailable or mis-configured.</dd>
-<dt><code>milter_macro_daemon_name ($myhostname)</code></dt>
-<dd>The {daemon_name} macro value for Milter (mail filter) applications.</dd>
-<dt><code>milter_macro_v ($mail_name $mail_version)</code></dt>
-<dd>The {v} macro value for Milter (mail filter) applications.</dd>
-<dt><code>milter_connect_timeout (30s)</code></dt>
-<dd>The time limit for connecting to a Milter (mail filter) application, and for negotiating protocol options.</dd>
-<dt><code>milter_command_timeout (30s)</code></dt>
-<dd>The time limit for sending an SMTP command to a Milter (mail filter) application, and for receiving the response.</dd>
-<dt><code>milter_content_timeout (300s)</code></dt>
-<dd>The time limit for sending message content to a Milter (mail filter) application, and for receiving the response.</dd>
-<dt><code>milter_connect_macros (see &#8216;postconf -d&#8217; output)</code></dt>
-<dd>The macros that are sent to Milter (mail filter) applications after completion of an SMTP connection.</dd>
-<dt><code>milter_helo_macros (see &#8216;postconf -d&#8217; output)</code></dt>
-<dd>The macros that are sent to Milter (mail filter) applications after the SMTP HELO or EHLO command.</dd>
-<dt><code>milter_mail_macros (see &#8216;postconf -d&#8217; output)</code></dt>
-<dd>The macros that are sent to Milter (mail filter) applications after the SMTP MAIL FROM command.</dd>
-<dt><code>milter_rcpt_macros (see &#8216;postconf -d&#8217; output)</code></dt>
-<dd>The macros that are sent to Milter (mail filter) applications after the SMTP RCPT TO command.</dd>
-<dt><code>milter_data_macros (see &#8216;postconf -d&#8217; output)</code></dt>
-<dd>The macros that are sent to version 4 or higher Milter (mail filter) applications after the SMTP DATA command.</dd>
-<dt><code>milter_unknown_command_macros (see &#8216;postconf -d&#8217; output)</code></dt>
-<dd>The macros that are sent to version 3 or higher Milter (mail filter) applications after an unknown SMTP command.</dd>
-<dt><code>milter_end_of_header_macros (see &#8216;postconf -d&#8217; output)</code></dt>
-<dd>The macros that are sent to Milter (mail filter) applications after the end of the message header.</dd>
-<dt><code>milter_end_of_data_macros (see &#8216;postconf -d&#8217; output)</code></dt>
-<dd>The macros that are sent to Milter (mail filter) applications after the message end-of-data.</dd></dl>
-<h2>General Content Inspection Controls</h2>
-<p>The following parameters are applicable for both built-in and external content filters. </p>
-<p> Available in Postfix version 2.1 and later:</p>
-<dl>
-<dt><code>receive_override_options (empty)</code></dt>
-<dd>Enable or disable recipient validation, built-in content filtering, or address mapping.</dd></dl>
-<h2>External Content Inspection Controls</h2>
-<p>The following parameters are applicable for both before-queue and after-queue content filtering. </p>
-<p> Available in Postfix version 2.1 and later:</p>
-<dl>
-<dt><code>smtpd_authorized_xforward_hosts (empty)</code></dt>
-<dd>What remote SMTP clients are allowed to use the XFORWARD feature.</dd></dl>
-<h2>Sasl Authentication Controls</h2>
-<p>Postfix SASL support (RFC 4954) can be used to authenticate remote SMTP clients to the Postfix SMTP server, and to authenticate the Postfix SMTP client to a remote SMTP server. See the SASL_README document for details.</p>
-<dl>
-<dt><code>broken_sasl_auth_clients (no)</code></dt>
-<dd>Enable inter-operability with remote SMTP clients that implement an obsolete version of the AUTH command (RFC 4954).</dd>
-<dt><code>smtpd_sasl_auth_enable (no)</code></dt>
-<dd>Enable SASL authentication in the Postfix SMTP server.</dd>
-<dt><code>smtpd_sasl_local_domain (empty)</code></dt>
-<dd>The name of the Postfix SMTP server&#8217;s local SASL authentication realm.</dd>
-<dt><code>smtpd_sasl_security_options (noanonymous)</code></dt>
-<dd>Postfix SMTP server SASL security options; as of Postfix 2.3 the list of available features depends on the SASL server implementation that is selected with <code>smtpd_sasl_type</code>.</dd>
-<dt><code>smtpd_sender_login_maps (empty)</code></dt>
-<dd>Optional lookup table with the SASL login names that own sender (MAIL FROM) addresses.</dd></dl>
-<p> Available in Postfix version 2.1 and later:</p>
-<dl>
-<dt><code>smtpd_sasl_exceptions_networks (empty)</code></dt>
-<dd>What remote SMTP clients the Postfix SMTP server will not offer AUTH support to.</dd></dl>
-<p> Available in Postfix version 2.1 and 2.2:</p>
-<dl>
-<dt><code>smtpd_sasl_application_name (smtpd)</code></dt>
-<dd>The application name that the Postfix SMTP server uses for SASL server initialization.</dd></dl>
-<p> Available in Postfix version 2.3 and later:</p>
-<dl>
-<dt><code>smtpd_sasl_authenticated_header (no)</code></dt>
-<dd>Report the SASL authenticated user name in the <code><a href="/docs/linux/man/8-smtpd/">smtpd</a></code>(8) Received message header.</dd>
-<dt><code>smtpd_sasl_path (smtpd)</code></dt>
-<dd>Implementation-specific information that the Postfix SMTP server passes through to the SASL plug-in implementation that is selected with <code>smtpd_sasl_type</code>.</dd>
-<dt><code>smtpd_sasl_type (cyrus)</code></dt>
-<dd>The SASL plug-in type that the Postfix SMTP server should use for authentication.</dd></dl>
-<p> Available in Postfix version 2.5 and later:</p>
-<dl>
-<dt><code>cyrus_sasl_config_path (empty)</code></dt>
-<dd>Search path for Cyrus SASL application configuration files, currently used only to locate the $smtpd_sasl_path.conf file.</dd></dl>
-<h2>Starttls Support Controls</h2>
-<p>Detailed information about STARTTLS configuration may be found in the TLS_README document.</p>
-<dl>
-<dt><code>smtpd_tls_security_level (empty)</code></dt>
-<dd>The SMTP TLS security level for the Postfix SMTP server; when a non-empty value is specified, this overrides the obsolete parameters smtpd_use_tls and smtpd_enforce_tls.</dd>
-<dt><code>smtpd_sasl_tls_security_options ($smtpd_sasl_security_options)</code></dt>
-<dd>The SASL authentication security options that the Postfix SMTP server uses for TLS encrypted SMTP sessions.</dd>
-<dt><code>smtpd_starttls_timeout (see &#8216;postconf -d&#8217; output)</code></dt>
-<dd>The time limit for Postfix SMTP server write and read operations during TLS startup and shutdown handshake procedures.</dd>
-<dt><code>smtpd_tls_CAfile (empty)</code></dt>
-<dd>A file containing (PEM format) CA certificates of root CAs trusted to sign either remote SMTP client certificates or intermediate CA certificates.</dd>
-<dt><code>smtpd_tls_CApath (empty)</code></dt>
-<dd>A directory containing (PEM format) CA certificates of root CAs trusted to sign either remote SMTP client certificates or intermediate CA certificates.</dd>
-<dt><code>smtpd_tls_always_issue_session_ids (yes)</code></dt>
+RFC 5321 (SMTP protocol)
+RFC 6531 (Internationalized SMTP)
+RFC 6533 (Internationalized Delivery Status Notifications)
+RFC 7505 (&quot;Null MX&quot; No Service Resource Record)
+RFC 8689 (SMTP REQUIRETLS extension)</pre> <h2>DIAGNOSTICS</h2><p>Problems and transactions are logged to <b>syslogd</b>(8) or <b>postlogd</b>(8).</p>
+<p>Depending on the setting of the <b>notify_classes</b> parameter, the postmaster is notified of bounces, protocol problems, policy violations, and of other trouble.</p> <h2>CONFIGURATION PARAMETERS</h2>
+<pre></pre>
+<p>Changes to <b>main.cf</b> are picked up automatically, as <b><a href="/docs/linux/man/8-smtpd/">smtpd</a></b>(8) processes run for only a limited amount of time. Use the command &quot;<b>postfix reload</b>&quot; to speed up a change.</p>
+<p>The text below provides only a parameter summary. See <b><a href="/docs/linux/man/5-postconf/">postconf</a></b>(5) for more details including examples.</p> <h2>COMPATIBILITY CONTROLS</h2>
+<pre></pre>
+<p>The following parameters work around implementation errors in other software, and/or allow you to override standards in order to prevent undesirable use. <br/>
+</p>
+<dl> 
+<dt><b>broken_sasl_auth_clients (no)</b></dt> 
+<dd>Enable interoperability with remote SMTP clients that implement an obsolete version of the AUTH command (RFC 4954).</dd> 
+<dt><b>disable_vrfy_command (no)</b></dt> 
+<dd>Disable the SMTP VRFY command.</dd> 
+<dt><b>smtpd_noop_commands (empty)</b></dt> 
+<dd>List of commands that the Postfix SMTP server replies to with &quot;250 Ok&quot;, without doing any syntax checks and without changing state.</dd> 
+<dt><b>strict_rfc821_envelopes (no)</b></dt> 
+<dd>Require that addresses received in SMTP MAIL FROM and RCPT TO commands are enclosed with &lt;&gt;, and that those addresses do not contain RFC 822 style comments or phrases.</dd>
+</dl>
+<p>Available in Postfix version 2.1 and later:</p>
+<dl> 
+<dt><b>smtpd_reject_unlisted_sender (no)</b></dt> 
+<dd>Request that the Postfix SMTP server rejects mail from unknown sender addresses, even when no explicit reject_unlisted_sender access restriction is specified.</dd> 
+<dt><b>smtpd_sasl_exceptions_networks (empty)</b></dt> 
+<dd>What remote SMTP clients the Postfix SMTP server will not offer AUTH support to.</dd>
+</dl>
+<p>Available in Postfix version 2.2 and later:</p>
+<dl> 
+<dt><b>smtpd_discard_ehlo_keyword_address_maps (empty)</b></dt> 
+<dd>Lookup tables, indexed by the remote SMTP client address, with case insensitive lists of EHLO keywords (pipelining, starttls, auth, etc.) that the Postfix SMTP server will not send in the EHLO response to a remote SMTP client.</dd> 
+<dt><b>smtpd_discard_ehlo_keywords (empty)</b></dt> 
+<dd>A case insensitive list of EHLO keywords (pipelining, starttls, auth, etc.) that the Postfix SMTP server will not send in the EHLO response to a remote SMTP client.</dd> 
+<dt><b>smtpd_delay_open_until_valid_rcpt (yes)</b></dt> 
+<dd>Postpone the start of an SMTP mail transaction until a valid RCPT TO command is received.</dd>
+</dl>
+<p>Available in Postfix version 2.3 and later:</p>
+<dl> 
+<dt><b>smtpd_tls_always_issue_session_ids (yes)</b></dt> 
 <dd>Force the Postfix SMTP server to issue a TLS session id, even when TLS session caching is turned off (smtpd_tls_session_cache_database is empty).</dd>
-<dt><code>smtpd_tls_ask_ccert (no)</code></dt>
-<dd>Ask a remote SMTP client for a client certificate.</dd>
-<dt><code>smtpd_tls_auth_only (no)</code></dt>
-<dd>When TLS encryption is optional in the Postfix SMTP server, do not announce or accept SASL authentication over unencrypted connections.</dd>
-<dt><code>smtpd_tls_ccert_verifydepth (9)</code></dt>
-<dd>The verification depth for remote SMTP client certificates.</dd>
-<dt><code>smtpd_tls_cert_file (empty)</code></dt>
-<dd>File with the Postfix SMTP server RSA certificate in PEM format.</dd>
-<dt><code>smtpd_tls_exclude_ciphers (empty)</code></dt>
-<dd>List of ciphers or cipher types to exclude from the SMTP server cipher list at all TLS security levels.</dd>
-<dt><code>smtpd_tls_dcert_file (empty)</code></dt>
-<dd>File with the Postfix SMTP server DSA certificate in PEM format.</dd>
-<dt><code>smtpd_tls_dh1024_param_file (empty)</code></dt>
-<dd>File with DH parameters that the Postfix SMTP server should use with EDH ciphers.</dd>
-<dt><code>smtpd_tls_dh512_param_file (empty)</code></dt>
-<dd>File with DH parameters that the Postfix SMTP server should use with EDH ciphers.</dd>
-<dt><code>smtpd_tls_dkey_file ($smtpd_tls_dcert_file)</code></dt>
-<dd>File with the Postfix SMTP server DSA private key in PEM format.</dd>
-<dt><code>smtpd_tls_key_file ($smtpd_tls_cert_file)</code></dt>
-<dd>File with the Postfix SMTP server RSA private key in PEM format.</dd>
-<dt><code>smtpd_tls_loglevel (0)</code></dt>
-<dd>Enable additional Postfix SMTP server logging of TLS activity.</dd>
-<dt><code>smtpd_tls_mandatory_ciphers (medium)</code></dt>
-<dd>The minimum TLS cipher grade that the Postfix SMTP server will use with mandatory TLS encryption.</dd>
-<dt><code>smtpd_tls_mandatory_exclude_ciphers (empty)</code></dt>
-<dd>Additional list of ciphers or cipher types to exclude from the Postfix SMTP server cipher list at mandatory TLS security levels.</dd>
-<dt><code>smtpd_tls_mandatory_protocols (!SSLv2)</code></dt>
-<dd>The SSL/TLS protocols accepted by the Postfix SMTP server with mandatory TLS encryption.</dd>
-<dt><code>smtpd_tls_received_header (no)</code></dt>
-<dd>Request that the Postfix SMTP server produces Received: message headers that include information about the protocol and cipher used, as well as the remote SMTP client CommonName and client certificate issuer CommonName.</dd>
-<dt><code>smtpd_tls_req_ccert (no)</code></dt>
-<dd>With mandatory TLS encryption, require a trusted remote SMTP client certificate in order to allow TLS connections to proceed.</dd>
-<dt><code>smtpd_tls_session_cache_database (empty)</code></dt>
-<dd>Name of the file containing the optional Postfix SMTP server TLS session cache.</dd>
-<dt><code>smtpd_tls_session_cache_timeout (3600s)</code></dt>
-<dd>The expiration time of Postfix SMTP server TLS session cache information.</dd>
-<dt><code>smtpd_tls_wrappermode (no)</code></dt>
-<dd>Run the Postfix SMTP server in the non-standard &quot;wrapper&quot; mode, instead of using the STARTTLS command.</dd>
-<dt><code>tls_daemon_random_bytes (32)</code></dt>
-<dd>The number of pseudo-random bytes that an <code><a href="/docs/linux/man/8-smtp/">smtp</a></code>(8) or <code><a href="/docs/linux/man/8-smtpd/">smtpd</a></code>(8) process requests from the <code><a href="/docs/linux/man/8-tlsmgr/">tlsmgr</a></code>(8) server in order to seed its internal pseudo random number generator (PRNG).</dd>
-<dt><code>tls_high_cipherlist (ALL:!EXPORT:!LOW:!MEDIUM:+RC4:@STRENGTH)</code></dt>
-<dd>The OpenSSL cipherlist for &quot;HIGH&quot; grade ciphers.</dd>
-<dt><code>tls_medium_cipherlist (ALL:!EXPORT:!LOW:+RC4:@STRENGTH)</code></dt>
-<dd>The OpenSSL cipherlist for &quot;MEDIUM&quot; or higher grade ciphers.</dd>
-<dt><code>tls_low_cipherlist (ALL:!EXPORT:+RC4:@STRENGTH)</code></dt>
-<dd>The OpenSSL cipherlist for &quot;LOW&quot; or higher grade ciphers.</dd>
-<dt><code>tls_export_cipherlist (ALL:+RC4:@STRENGTH)</code></dt>
-<dd>The OpenSSL cipherlist for &quot;EXPORT&quot; or higher grade ciphers.</dd>
-<dt><code>tls_null_cipherlist (eNULL:!aNULL)</code></dt>
-<dd>The OpenSSL cipherlist for &quot;NULL&quot; grade ciphers that provide authentication without encryption.</dd></dl>
-<p> Available in Postfix version 2.5 and later:</p>
-<dl>
-<dt><code>smtpd_tls_fingerprint_digest (md5)</code></dt>
-<dd>The message digest algorithm to construct remote SMTP client-certificate fingerprints or public key fingerprints (Postfix 2.9 and later) for <code>check_ccert_access</code> and <code>permit_tls_clientcerts</code>.</dd></dl>
-<p> Available in Postfix version 2.6 and later:</p>
-<dl>
-<dt><code>smtpd_tls_protocols (empty)</code></dt>
-<dd>List of TLS protocols that the Postfix SMTP server will exclude or include with opportunistic TLS encryption.</dd>
-<dt><code>smtpd_tls_ciphers (export)</code></dt>
-<dd>The minimum TLS cipher grade that the Postfix SMTP server will use with opportunistic TLS encryption.</dd>
-<dt><code>smtpd_tls_eccert_file (empty)</code></dt>
-<dd>File with the Postfix SMTP server ECDSA certificate in PEM format.</dd>
-<dt><code>smtpd_tls_eckey_file ($smtpd_tls_eccert_file)</code></dt>
-<dd>File with the Postfix SMTP server ECDSA private key in PEM format.</dd>
-<dt><code>smtpd_tls_eecdh_grade (see &#8216;postconf -d&#8217; output)</code></dt>
-<dd>The Postfix SMTP server security grade for ephemeral elliptic-curve Diffie-Hellman (EECDH) key exchange.</dd>
-<dt><code>tls_eecdh_strong_curve (prime256v1)</code></dt>
-<dd>The elliptic curve used by the Postfix SMTP server for sensibly strong ephemeral ECDH key exchange.</dd>
-<dt><code>tls_eecdh_ultra_curve (secp384r1)</code></dt>
-<dd>The elliptic curve used by the Postfix SMTP server for maximally strong ephemeral ECDH key exchange.</dd></dl>
-<p> Available in Postfix version 2.8 and later:</p>
-<dl>
-<dt><code>tls_preempt_cipherlist (no)</code></dt>
-<dd>With SSLv3 and later, use the Postfix SMTP server&#8217;s cipher preference order instead of the remote client&#8217;s cipher preference order.</dd>
-<dt><code>tls_disable_workarounds (see &#8216;postconf -d&#8217; output)</code></dt>
-<dd>List or bit-mask of OpenSSL bug work-arounds to disable.</dd></dl>
-<h2>Obsolete Starttls Controls</h2>
+</dl>
+<p>Available in Postfix version 2.6 and later:</p>
+<dl> 
+<dt><b>tcp_windowsize (0)</b></dt> 
+<dd>An optional workaround for routers that break TCP window scaling.</dd>
+</dl>
+<p>Available in Postfix version 2.7 and later:</p>
+<dl> 
+<dt><b>smtpd_command_filter (empty)</b></dt> 
+<dd>A mechanism to transform commands from remote SMTP clients.</dd>
+</dl>
+<p>Available in Postfix version 2.9 - 3.6:</p>
+<dl> 
+<dt><b>smtpd_per_record_deadline (normal: no, overload: yes)</b></dt> 
+<dd>Change the behavior of the smtpd_timeout and smtpd_starttls_timeout time limits, from a time limit per read or write system call, to a time limit to send or receive a complete record (an SMTP command line, SMTP response line, SMTP message content line, or TLS protocol message).</dd>
+</dl>
+<p>Available in Postfix version 3.0 and later:</p>
+<dl> 
+<dt><b>smtpd_dns_reply_filter (empty)</b></dt> 
+<dd>Optional filter for Postfix SMTP server DNS lookup results.</dd>
+</dl>
+<p>Available in Postfix 3.5 and later:</p>
+<dl> 
+<dt><b>info_log_address_format (external)</b></dt> 
+<dd>The email address form that will be used in non-debug logging (info, warning, etc.).</dd>
+</dl>
+<p>Available in Postfix version 3.6 and later:</p>
+<dl> 
+<dt><b>smtpd_relay_before_recipient_restrictions (see 'postconf -d' output)</b></dt> 
+<dd>Evaluate smtpd_relay_restrictions before smtpd_recipient_restrictions.</dd> 
+<dt><b>known_tcp_ports (lmtp=24, smtp=25, smtps=submissions=465, submission=587)</b></dt> 
+<dd>Optional setting that avoids lookups in the <b><a href="/docs/linux/man/5-services/">services</a></b>(5) database.</dd>
+</dl>
+<p>Available in Postfix version 3.7 and later:</p>
+<dl> 
+<dt><b>smtpd_per_request_deadline (normal: no, overload: yes)</b></dt> 
+<dd>Change the behavior of the smtpd_timeout and smtpd_starttls_timeout time limits, from a time limit per plaintext or TLS read or write call, to a combined time limit for receiving a complete SMTP request and for sending a complete SMTP response.</dd> 
+<dt><b>smtpd_min_data_rate (500)</b></dt> 
+<dd>The minimum plaintext data transfer rate in bytes/second for DATA and BDAT requests, when deadlines are enabled with smtpd_per_request_deadline.</dd>
+</dl> <h2>ADDRESS REWRITING CONTROLS</h2>
+<pre></pre>
+<p>See the ADDRESS_REWRITING_README document for a detailed discussion of Postfix address rewriting.</p>
+<dl> 
+<dt><b>receive_override_options (empty)</b></dt> 
+<dd>Enable or disable recipient validation, built-in content filtering, or address mapping.</dd>
+</dl>
+<p>Available in Postfix version 2.2 and later:</p>
+<dl> 
+<dt><b>local_header_rewrite_clients (permit_inet_interfaces)</b></dt> 
+<dd>Rewrite or add message headers in mail from these clients, updating incomplete addresses with the domain name in $myorigin or $mydomain, and adding missing headers.</dd>
+</dl> <h2>BEFORE-SMTPD PROXY AGENT</h2>
+<pre></pre>
+<p>Available in Postfix version 2.10 and later:</p>
+<dl> 
+<dt><b>smtpd_upstream_proxy_protocol (empty)</b></dt> 
+<dd>The name of the proxy protocol used by an optional before-smtpd proxy agent.</dd> 
+<dt><b>smtpd_upstream_proxy_timeout (5s)</b></dt> 
+<dd>The time limit for the proxy protocol specified with the smtpd_upstream_proxy_protocol parameter.</dd>
+</dl> <h2>AFTER QUEUE EXTERNAL CONTENT INSPECTION CONTROLS</h2>
+<pre></pre>
+<p>As of version 1.0, Postfix can be configured to send new mail to an external content filter AFTER the mail is queued. This content filter is expected to inject mail back into a (Postfix or other) MTA for further delivery. See the FILTER_README document for details.</p>
+<dl> 
+<dt><b>content_filter (empty)</b></dt> 
+<dd>After the message is queued, send the entire message to the specified <i>transport:destination</i>.</dd>
+</dl> <h2>BEFORE QUEUE EXTERNAL CONTENT INSPECTION CONTROLS</h2>
+<pre></pre>
+<p>As of version 2.1, the Postfix SMTP server can be configured to send incoming mail to a real-time SMTP-based content filter BEFORE mail is queued. This content filter is expected to inject mail back into Postfix. See the SMTPD_PROXY_README document for details on how to configure and operate this feature.</p>
+<dl> 
+<dt><b>smtpd_proxy_filter (empty)</b></dt> 
+<dd>The hostname and TCP port of the mail filtering proxy server.</dd> 
+<dt><b>smtpd_proxy_ehlo ($myhostname)</b></dt> 
+<dd>How the Postfix SMTP server announces itself to the proxy filter.</dd> 
+<dt><b>smtpd_proxy_options (empty)</b></dt> 
+<dd>List of options that control how the Postfix SMTP server communicates with a before-queue content filter.</dd> 
+<dt><b>smtpd_proxy_timeout (100s)</b></dt> 
+<dd>The time limit for connecting to a proxy filter and for sending or receiving information.</dd>
+</dl> <h2>BEFORE QUEUE MILTER CONTROLS</h2>
+<pre></pre>
+<p>As of version 2.3, Postfix supports the Sendmail version 8 Milter (mail filter) protocol. These content filters run outside Postfix. They can inspect the SMTP command stream and the message content, and can request modifications before mail is queued. For details see the MILTER_README document.</p>
+<dl> 
+<dt><b>smtpd_milters (empty)</b></dt> 
+<dd>A list of Milter (mail filter) applications for new mail that arrives via the Postfix <b><a href="/docs/linux/man/8-smtpd/">smtpd</a></b>(8) server.</dd> 
+<dt><b>milter_protocol (6)</b></dt> 
+<dd>The mail filter protocol version and optional protocol extensions for communication with a Milter application; prior to Postfix 2.6 the default protocol is 2.</dd> 
+<dt><b>milter_default_action (Postfix &gt;= 3.11: shutdown; Postfix &lt; 3.11: tempfail)</b></dt> 
+<dd>The default action when a Milter (mail filter) response is unavailable (for example, bad Postfix configuration or Milter failure).</dd> 
+<dt><b>milter_macro_daemon_name ($myhostname)</b></dt> 
+<dd>The {daemon_name} macro value for Milter (mail filter) applications.</dd> 
+<dt><b>milter_macro_v ($mail_name $mail_version)</b></dt> 
+<dd>The {v} macro value for Milter (mail filter) applications.</dd> 
+<dt><b>milter_connect_timeout (30s)</b></dt> 
+<dd>The time limit for connecting to a Milter (mail filter) application, and for negotiating protocol options.</dd> 
+<dt><b>milter_command_timeout (30s)</b></dt> 
+<dd>The time limit for sending an SMTP command to a Milter (mail filter) application, and for receiving the response.</dd> 
+<dt><b>milter_content_timeout (300s)</b></dt> 
+<dd>The time limit for sending message content to a Milter (mail filter) application, and for receiving the response.</dd> 
+<dt><b>milter_connect_macros (see 'postconf -d' output)</b></dt> 
+<dd>The macros that are sent to Milter (mail filter) applications after completion of an SMTP connection.</dd> 
+<dt><b>milter_helo_macros (see 'postconf -d' output)</b></dt> 
+<dd>The macros that are sent to Milter (mail filter) applications after the SMTP HELO or EHLO command.</dd> 
+<dt><b>milter_mail_macros (see 'postconf -d' output)</b></dt> 
+<dd>The macros that are sent to Milter (mail filter) applications after the SMTP MAIL FROM command.</dd> 
+<dt><b>milter_rcpt_macros (see 'postconf -d' output)</b></dt> 
+<dd>The macros that are sent to Milter (mail filter) applications after the SMTP RCPT TO command.</dd> 
+<dt><b>milter_data_macros (see 'postconf -d' output)</b></dt> 
+<dd>The macros that are sent to version 4 or higher Milter (mail filter) applications after the SMTP DATA command.</dd> 
+<dt><b>milter_unknown_command_macros (see 'postconf -d' output)</b></dt> 
+<dd>The macros that are sent to version 3 or higher Milter (mail filter) applications after an unknown SMTP command.</dd> 
+<dt><b>milter_end_of_header_macros (see 'postconf -d' output)</b></dt> 
+<dd>The macros that are sent to Milter (mail filter) applications after the end of the message header.</dd> 
+<dt><b>milter_end_of_data_macros (see 'postconf -d' output)</b></dt> 
+<dd>The macros that are sent to Milter (mail filter) applications after the message end-of-data.</dd>
+</dl>
+<p>Available in Postfix version 3.1 and later:</p>
+<dl> 
+<dt><b>milter_macro_defaults (empty)</b></dt> 
+<dd>Optional list of <i>name=value</i> pairs that specify default values for arbitrary macros that Postfix may send to Milter applications.</dd>
+</dl>
+<p>Available in Postfix version 3.2 and later:</p>
+<dl> 
+<dt><b>smtpd_milter_maps (empty)</b></dt> 
+<dd>Lookup tables with Milter settings per remote SMTP client IP address.</dd>
+</dl> <h2>GENERAL CONTENT INSPECTION CONTROLS</h2>
+<pre></pre>
+<p>The following parameters are applicable for both built-in and external content filters.</p>
+<p>Available in Postfix version 2.1 and later:</p>
+<dl> 
+<dt><b>receive_override_options (empty)</b></dt> 
+<dd>Enable or disable recipient validation, built-in content filtering, or address mapping.</dd>
+</dl> <h2>EXTERNAL CONTENT INSPECTION CONTROLS</h2>
+<pre></pre>
+<p>The following parameters are applicable for both before-queue and after-queue content filtering.</p>
+<p>Available in Postfix version 2.1 and later:</p>
+<dl> 
+<dt><b>smtpd_authorized_xforward_hosts (empty)</b></dt> 
+<dd>What remote SMTP clients are allowed to use the XFORWARD feature.</dd>
+</dl> <h2>SASL AUTHENTICATION CONTROLS</h2>
+<pre></pre>
+<p>Postfix SASL support (RFC 4954) can be used to authenticate remote SMTP clients to the Postfix SMTP server, and to authenticate the Postfix SMTP client to a remote SMTP server. See the SASL_README document for details.</p>
+<dl> 
+<dt><b>broken_sasl_auth_clients (no)</b></dt> 
+<dd>Enable interoperability with remote SMTP clients that implement an obsolete version of the AUTH command (RFC 4954).</dd> 
+<dt><b>smtpd_sasl_auth_enable (no)</b></dt> 
+<dd>Enable SASL authentication in the Postfix SMTP server.</dd> 
+<dt><b>smtpd_sasl_local_domain (empty)</b></dt> 
+<dd>The name of the Postfix SMTP server's local SASL authentication realm.</dd> 
+<dt><b>smtpd_sasl_security_options (noanonymous)</b></dt> 
+<dd>Postfix SMTP server SASL security options; as of Postfix 2.3 the list of available features depends on the SASL server implementation that is selected with <b>smtpd_sasl_type</b>.</dd> 
+<dt><b>smtpd_sender_login_maps (empty)</b></dt> 
+<dd>Optional lookup table with the SASL login names that own the envelope sender (MAIL FROM) addresses.</dd>
+</dl>
+<p>Available in Postfix version 2.1 and later:</p>
+<dl> 
+<dt><b>smtpd_sasl_exceptions_networks (empty)</b></dt> 
+<dd>What remote SMTP clients the Postfix SMTP server will not offer AUTH support to.</dd>
+</dl>
+<p>Available in Postfix version 2.1 and 2.2:</p>
+<dl> 
+<dt><b>smtpd_sasl_application_name (smtpd)</b></dt> 
+<dd>The application name that the Postfix SMTP server uses for SASL server initialization.</dd>
+</dl>
+<p>Available in Postfix version 2.3 and later:</p>
+<dl> 
+<dt><b>smtpd_sasl_authenticated_header (no)</b></dt> 
+<dd>Report the SASL authenticated user name in the <b><a href="/docs/linux/man/8-smtpd/">smtpd</a></b>(8) Received message header.</dd> 
+<dt><b>smtpd_sasl_path (smtpd)</b></dt> 
+<dd>Implementation-specific information that the Postfix SMTP server passes through to the SASL plug-in implementation that is selected with <b>smtpd_sasl_type</b>.</dd> 
+<dt><b>smtpd_sasl_type (cyrus)</b></dt> 
+<dd>The SASL plug-in type that the Postfix SMTP server should use for authentication.</dd>
+</dl>
+<p>Available in Postfix version 2.5 and later:</p>
+<dl> 
+<dt><b>cyrus_sasl_config_path (empty)</b></dt> 
+<dd>Search path for Cyrus SASL application configuration files, currently used only to locate the $smtpd_sasl_path.conf file.</dd>
+</dl>
+<p>Available in Postfix version 2.11 and later:</p>
+<dl> 
+<dt><b>smtpd_sasl_service (smtp)</b></dt> 
+<dd>The service name that is passed to the SASL plug-in that is selected with <b>smtpd_sasl_type</b> and <b>smtpd_sasl_path</b>.</dd>
+</dl>
+<p>Available in Postfix version 3.4 and later:</p>
+<dl> 
+<dt><b>smtpd_sasl_response_limit (12288)</b></dt> 
+<dd>The maximum length of a SASL client's response to a server challenge.</dd>
+</dl>
+<p>Available in Postfix 3.6 and later:</p>
+<dl> 
+<dt><b>smtpd_sasl_mechanism_filter (!external, static:rest)</b></dt> 
+<dd>If non-empty, a filter for the SASL mechanism names that the Postfix SMTP server will announce in the EHLO response.</dd>
+</dl> <h2>TLS SUPPORT CONTROLS</h2>
+<pre></pre>
+<p>Detailed information about STARTTLS configuration may be found in the TLS_README document.</p>
+<dl> 
+<dt><b>smtpd_tls_security_level (empty)</b></dt> 
+<dd>The SMTP TLS security level for the Postfix SMTP server; when a non-empty value is specified, this overrides the obsolete parameters smtpd_use_tls and smtpd_enforce_tls.</dd> 
+<dt><b>smtpd_sasl_tls_security_options ($smtpd_sasl_security_options)</b></dt> 
+<dd>The SASL authentication security options that the Postfix SMTP server uses for TLS encrypted SMTP sessions.</dd> 
+<dt><b>smtpd_starttls_timeout (see 'postconf -d' output)</b></dt> 
+<dd>The time limit for Postfix SMTP server write and read operations during TLS startup and shutdown handshake procedures.</dd> 
+<dt><b>smtpd_tls_CAfile (empty)</b></dt> 
+<dd>A file containing (PEM format) CA certificates of root CAs trusted to sign either remote SMTP client certificates or intermediate CA certificates.</dd> 
+<dt><b>smtpd_tls_CApath (empty)</b></dt> 
+<dd>A directory containing (PEM format) CA certificates of root CAs trusted to sign either remote SMTP client certificates or intermediate CA certificates.</dd> 
+<dt><b>smtpd_tls_always_issue_session_ids (yes)</b></dt> 
+<dd>Force the Postfix SMTP server to issue a TLS session id, even when TLS session caching is turned off (smtpd_tls_session_cache_database is empty).</dd> 
+<dt><b>smtpd_tls_ask_ccert (no)</b></dt> 
+<dd>Ask a remote SMTP client for a client certificate.</dd> 
+<dt><b>smtpd_tls_auth_only (no)</b></dt> 
+<dd>When TLS encryption is optional in the Postfix SMTP server, do not announce or accept SASL authentication over unencrypted connections.</dd> 
+<dt><b>smtpd_tls_ccert_verifydepth (9)</b></dt> 
+<dd>The verification depth for remote SMTP client certificates.</dd> 
+<dt><b>smtpd_tls_cert_file (empty)</b></dt> 
+<dd>File with the Postfix SMTP server RSA certificate in PEM format.</dd> 
+<dt><b>smtpd_tls_exclude_ciphers (empty)</b></dt> 
+<dd>List of ciphers or cipher types to exclude from the SMTP server cipher list at all TLS security levels.</dd> 
+<dt><b>smtpd_tls_dcert_file (empty)</b></dt> 
+<dd>File with the Postfix SMTP server DSA certificate in PEM format.</dd> 
+<dt><b>smtpd_tls_dh1024_param_file (empty)</b></dt> 
+<dd>File with DH parameters that the Postfix SMTP server should use with non-export EDH ciphers.</dd> 
+<dt><b>smtpd_tls_dh512_param_file (empty)</b></dt> 
+<dd>File with DH parameters that the Postfix SMTP server should use with export-grade EDH ciphers.</dd> 
+<dt><b>smtpd_tls_dkey_file ($smtpd_tls_dcert_file)</b></dt> 
+<dd>File with the Postfix SMTP server DSA private key in PEM format.</dd> 
+<dt><b>smtpd_tls_key_file ($smtpd_tls_cert_file)</b></dt> 
+<dd>File with the Postfix SMTP server RSA private key in PEM format.</dd> 
+<dt><b>smtpd_tls_loglevel (0)</b></dt> 
+<dd>Enable additional Postfix SMTP server logging of TLS activity.</dd> 
+<dt><b>smtpd_tls_mandatory_ciphers (medium)</b></dt> 
+<dd>The minimum TLS cipher grade that the Postfix SMTP server will use with mandatory TLS encryption.</dd> 
+<dt><b>smtpd_tls_mandatory_exclude_ciphers (empty)</b></dt> 
+<dd>Additional list of ciphers or cipher types to exclude from the Postfix SMTP server cipher list at mandatory TLS security levels.</dd> 
+<dt><b>smtpd_tls_mandatory_protocols (see 'postconf -d' output)</b></dt> 
+<dd>TLS protocols accepted by the Postfix SMTP server with mandatory TLS encryption.</dd> 
+<dt><b>smtpd_tls_received_header (no)</b></dt> 
+<dd>Request that the Postfix SMTP server produces Received: message headers that include information about the protocol and cipher used, as well as the remote SMTP client CommonName and client certificate issuer CommonName.</dd> 
+<dt><b>smtpd_tls_req_ccert (no)</b></dt> 
+<dd>With mandatory TLS encryption, require a trusted remote SMTP client certificate in order to allow TLS connections to proceed.</dd> 
+<dt><b>smtpd_tls_wrappermode (no)</b></dt> 
+<dd>Run the Postfix SMTP server in TLS &quot;wrapper&quot; mode, instead of using the STARTTLS command.</dd> 
+<dt><b>tls_daemon_random_bytes (32)</b></dt> 
+<dd>The number of pseudo-random bytes that an <b><a href="/docs/linux/man/8-smtp/">smtp</a></b>(8) or <b><a href="/docs/linux/man/8-smtpd/">smtpd</a></b>(8) process requests from the <b><a href="/docs/linux/man/8-tlsmgr/">tlsmgr</a></b>(8) server in order to seed its internal pseudo random number generator (PRNG).</dd> 
+<dt><b>tls_high_cipherlist (see 'postconf -d' output)</b></dt> 
+<dd>The OpenSSL cipherlist for &quot;high&quot; grade ciphers.</dd> 
+<dt><b>tls_medium_cipherlist (see 'postconf -d' output)</b></dt> 
+<dd>The OpenSSL cipherlist for &quot;medium&quot; or higher grade ciphers.</dd> 
+<dt><b>tls_null_cipherlist (eNULL:!aNULL)</b></dt> 
+<dd>The OpenSSL cipherlist for &quot;NULL&quot; grade ciphers that provide authentication without encryption.</dd>
+</dl>
+<p>Available in Postfix version 2.3..3.7:</p>
+<dl> 
+<dt><b>tls_low_cipherlist (see 'postconf -d' output)</b></dt> 
+<dd>The OpenSSL cipherlist for &quot;low&quot; or higher grade ciphers.</dd> 
+<dt><b>tls_export_cipherlist (see 'postconf -d' output)</b></dt> 
+<dd>The OpenSSL cipherlist for &quot;export&quot; or higher grade ciphers.</dd>
+</dl>
+<p>Available in Postfix version 2.5 and later:</p>
+<dl> 
+<dt><b>smtpd_tls_fingerprint_digest (see 'postconf -d' output)</b></dt> 
+<dd>The message digest algorithm to construct remote SMTP client-certificate fingerprints or public key fingerprints (Postfix 2.9 and later) for <b>check_ccert_access</b> and <b>permit_tls_clientcerts</b>.</dd>
+</dl>
+<p>Available in Postfix version 2.6 and later:</p>
+<dl> 
+<dt><b>smtpd_tls_protocols (see 'postconf -d' output)</b></dt> 
+<dd>TLS protocols accepted by the Postfix SMTP server with opportunistic TLS encryption.</dd> 
+<dt><b>smtpd_tls_ciphers (medium)</b></dt> 
+<dd>The minimum TLS cipher grade that the Postfix SMTP server will use with opportunistic TLS encryption.</dd> 
+<dt><b>smtpd_tls_eccert_file (empty)</b></dt> 
+<dd>File with the Postfix SMTP server ECDSA certificate in PEM format.</dd> 
+<dt><b>smtpd_tls_eckey_file ($smtpd_tls_eccert_file)</b></dt> 
+<dd>File with the Postfix SMTP server ECDSA private key in PEM format.</dd> 
+<dt><b>smtpd_tls_eecdh_grade (see 'postconf -d' output)</b></dt> 
+<dd>The Postfix SMTP server security grade for ephemeral elliptic-curve Diffie-Hellman (EECDH) key exchange.</dd> 
+<dt><b>tls_eecdh_strong_curve (prime256v1)</b></dt> 
+<dd>The elliptic curve used by the Postfix SMTP server for sensibly strong ephemeral ECDH key exchange.</dd> 
+<dt><b>tls_eecdh_ultra_curve (secp384r1)</b></dt> 
+<dd>The elliptic curve used by the Postfix SMTP server for maximally strong ephemeral ECDH key exchange.</dd>
+</dl>
+<p>Available in Postfix version 2.8 and later:</p>
+<dl> 
+<dt><b>tls_preempt_cipherlist (no)</b></dt> 
+<dd>With SSLv3 and later, use the Postfix SMTP server's cipher preference order instead of the remote client's cipher preference order.</dd> 
+<dt><b>tls_disable_workarounds (see 'postconf -d' output)</b></dt> 
+<dd>List or bit-mask of OpenSSL bug work-arounds to disable.</dd>
+</dl>
+<p>Available in Postfix version 2.11 and later:</p>
+<dl> 
+<dt><b>tlsmgr_service_name (tlsmgr)</b></dt> 
+<dd>The name of the <b><a href="/docs/linux/man/8-tlsmgr/">tlsmgr</a></b>(8) service entry in master.cf.</dd>
+</dl>
+<p>Available in Postfix version 3.0 and later:</p>
+<dl> 
+<dt><b>tls_session_ticket_cipher (Postfix &gt;= 3.0: aes-256-cbc, Postfix &lt; 3.0: aes-128-cbc)</b></dt> 
+<dd>Algorithm used to encrypt RFC5077 TLS session tickets.</dd>
+</dl>
+<p>Available in Postfix version 3.2 and later:</p>
+<dl> 
+<dt><b>tls_eecdh_auto_curves (see 'postconf -d' output)</b></dt> 
+<dd>The prioritized list of elliptic curves, that should be enabled in the Postfix SMTP client and server.</dd>
+</dl>
+<p>Available in Postfix version 3.4 and later:</p>
+<dl> 
+<dt><b>smtpd_tls_chain_files (empty)</b></dt> 
+<dd>List of one or more PEM files, each holding one or more private keys directly followed by a corresponding certificate chain.</dd> 
+<dt><b>tls_server_sni_maps (empty)</b></dt> 
+<dd>Optional lookup tables that map names received from remote SMTP clients via the TLS Server Name Indication (SNI) extension to the appropriate keys and certificate chains.</dd>
+</dl>
+<p>Available in Postfix 3.5, 3.4.6, 3.3.5, 3.2.10, 3.1.13 and later:</p>
+<dl> 
+<dt><b>tls_fast_shutdown_enable (yes)</b></dt> 
+<dd>A workaround for implementations that hang Postfix while shutting down a TLS session, until Postfix times out.</dd>
+</dl>
+<p>Available in Postfix version 3.8 and later:</p>
+<dl> 
+<dt><b>tls_ffdhe_auto_groups (see 'postconf -d' output)</b></dt> 
+<dd>The prioritized list of finite-field Diffie-Hellman ephemeral (FFDHE) key exchange groups supported by the Postfix SMTP client and server.</dd>
+</dl>
+<p>Available in Postfix 3.9, 3.8.1, 3.7.6, 3.6.10, 3.5.20 and later:</p>
+<dl> 
+<dt><b>tls_config_file (default)</b></dt> 
+<dd>Optional configuration file with baseline OpenSSL settings.</dd> 
+<dt><b>tls_config_name (empty)</b></dt> 
+<dd>The application name passed by Postfix to OpenSSL library initialization functions.</dd>
+</dl>
+<p>Available in Postfix version 3.9 and later:</p>
+<dl> 
+<dt><b>smtpd_tls_enable_rpk (no)</b></dt> 
+<dd>Request that remote SMTP clients send an RFC7250 raw public key instead of an X.509 certificate, when asking for or requiring client authentication.</dd>
+</dl>
+<p>Available in Postfix version 3.11 and later:</p>
+<dl> 
+<dt><b>requiretls_enable (yes)</b></dt> 
+<dd>Enable support for the ESMTP verb &quot;REQUIRETLS&quot; in the &quot;MAIL FROM&quot; command.</dd> 
+<dt><b>requiretls_esmtp_header (yes)</b></dt> 
+<dd>Record the ESMTP REQUIRETLS request in a &quot;Require-TLS-ESMTP: yes&quot; message header.</dd>
+</dl> <h2>OBSOLETE TLS CONTROLS</h2>
+<pre></pre>
 <p>The following configuration parameters exist for compatibility with Postfix versions before 2.3. Support for these will be removed in a future release.</p>
-<dl>
-<dt><code>smtpd_use_tls (no)</code></dt>
-<dd>Opportunistic TLS: announce STARTTLS support to remote SMTP clients, but do not require that clients use TLS encryption.</dd>
-<dt><code>smtpd_enforce_tls (no)</code></dt>
-<dd>Mandatory TLS: announce STARTTLS support to remote SMTP clients, and require that clients use TLS encryption.</dd>
-<dt><code>smtpd_tls_cipherlist (empty)</code></dt>
-<dd>Obsolete Postfix &lt; 2.3 control for the Postfix SMTP server TLS cipher list.</dd></dl>
-<h2>Verp Support Controls</h2>
+<dl> 
+<dt><b>smtpd_use_tls (no)</b></dt> 
+<dd>Opportunistic TLS: announce STARTTLS support to remote SMTP clients, but do not require that clients use TLS encryption.</dd> 
+<dt><b>smtpd_enforce_tls (no)</b></dt> 
+<dd>Mandatory TLS: announce STARTTLS support to remote SMTP clients, and reject all plaintext commands except HELO, EHLO, XCLIENT, STARTTLS, NOOP, QUIT, and (Postfix &gt;= 3.9) HELP.</dd> 
+<dt><b>smtpd_tls_cipherlist (empty)</b></dt> 
+<dd>Obsolete Postfix &lt; 2.3 control for the Postfix SMTP server TLS cipher list.</dd>
+</dl> <h2>SMTPUTF8 CONTROLS</h2>
+<pre></pre>
+<p>Preliminary SMTPUTF8 support is introduced with Postfix 3.0.</p>
+<dl> 
+<dt><b>smtputf8_enable (yes)</b></dt> 
+<dd>Enable preliminary SMTPUTF8 support for the protocols described in RFC 6531, RFC 6532, and RFC 6533.</dd> 
+<dt><b>strict_smtputf8 (no)</b></dt> 
+<dd>Enable stricter enforcement of the SMTPUTF8 protocol.</dd> 
+<dt><b>smtputf8_autodetect_classes (sendmail, verify)</b></dt> 
+<dd>Detect that a message requires SMTPUTF8 support for the specified mail origin classes.</dd>
+</dl>
+<p>Available in Postfix version 3.2 and later:</p>
+<dl> 
+<dt><b>enable_idna2003_compatibility (no)</b></dt> 
+<dd>Enable 'transitional' compatibility between IDNA2003 and IDNA2008, when converting UTF-8 domain names to/from the ASCII form that is used for DNS lookups.</dd>
+</dl> <h2>VERP SUPPORT CONTROLS</h2>
+<pre></pre>
 <p>With VERP style delivery, each recipient of a message receives a customized copy of the message with his/her own recipient address encoded in the envelope sender address. The VERP_README file describes configuration and operation details of Postfix support for variable envelope return path addresses. VERP style delivery is requested with the SMTP XVERP command or with the &quot;sendmail -V&quot; command-line option and is available in Postfix version 1.1 and later.</p>
-<dl>
-<dt><code>default_verp_delimiters (+=)</code></dt>
-<dd>The two default VERP delimiter characters.</dd>
-<dt><code>verp_delimiter_filter (-=+)</code></dt>
-<dd>The characters Postfix accepts as VERP delimiter characters on the Postfix <code><a href="/docs/linux/man/1-sendmail/">sendmail</a></code>(1) command line and in SMTP commands.</dd></dl>
-<p> Available in Postfix version 1.1 and 2.0:</p>
-<dl>
-<dt><code>authorized_verp_clients ($mynetworks)</code></dt>
-<dd>What remote SMTP clients are allowed to specify the XVERP command.</dd></dl>
-<p> Available in Postfix version 2.1 and later:</p>
-<dl>
-<dt><code>smtpd_authorized_verp_clients ($authorized_verp_clients)</code></dt>
-<dd>What remote SMTP clients are allowed to specify the XVERP command.</dd></dl>
-<h2>Trouble Shooting Controls</h2>
+<dl> 
+<dt><b>default_verp_delimiters (+=)</b></dt> 
+<dd>The two default VERP delimiter characters.</dd> 
+<dt><b>verp_delimiter_filter (-=+)</b></dt> 
+<dd>The characters Postfix accepts as VERP delimiter characters on the Postfix <b><a href="/docs/linux/man/1-sendmail/">sendmail</a></b>(1) command line and in SMTP commands.</dd>
+</dl>
+<p>Available in Postfix version 1.1 and 2.0:</p>
+<dl> 
+<dt><b>authorized_verp_clients ($mynetworks)</b></dt> 
+<dd>What remote SMTP clients are allowed to specify the XVERP command.</dd>
+</dl>
+<p>Available in Postfix version 2.1 and later:</p>
+<dl> 
+<dt><b>smtpd_authorized_verp_clients ($authorized_verp_clients)</b></dt> 
+<dd>What remote SMTP clients are allowed to specify the XVERP command.</dd>
+</dl> <h2>TROUBLE SHOOTING CONTROLS</h2>
+<pre></pre>
 <p>The DEBUG_README document describes how to debug parts of the Postfix mail system. The methods vary from making the software log a lot of detail, to running some daemon processes under control of a call tracer or debugger.</p>
-<dl>
-<dt><code>debug_peer_level (2)</code></dt>
-<dd>The increment in verbose logging level when a remote client or server matches a pattern in the debug_peer_list parameter.</dd>
-<dt><code>debug_peer_list (empty)</code></dt>
-<dd>Optional list of remote client or server hostname or network address patterns that cause the verbose logging level to increase by the amount specified in $debug_peer_level.</dd>
-<dt><code>error_notice_recipient (postmaster)</code></dt>
-<dd>The recipient of postmaster notifications about mail delivery problems that are caused by policy, resource, software or protocol errors.</dd>
-<dt><code>internal_mail_filter_classes (empty)</code></dt>
-<dd>What categories of Postfix-generated mail are subject to before-queue content inspection by non_smtpd_milters, header_checks and body_checks.</dd>
-<dt><code>notify_classes (resource, software)</code></dt>
-<dd>The list of error classes that are reported to the postmaster.</dd>
-<dt><code>smtpd_reject_footer (empty)</code></dt>
-<dd>Optional information that is appended after each Postfix SMTP server 4XX or 5XX response.</dd>
-<dt><code>soft_bounce (no)</code></dt>
-<dd>Safety net to keep mail queued that would otherwise be returned to the sender.</dd></dl>
-<p> Available in Postfix version 2.1 and later:</p>
-<dl>
-<dt><code>smtpd_authorized_xclient_hosts (empty)</code></dt>
-<dd>What remote SMTP clients are allowed to use the XCLIENT feature.</dd></dl>
-<p> Available in Postfix version 2.10 and later:</p>
-<dl>
-<dt><code>smtpd_log_access_permit_actions (empty)</code></dt>
-<dd>Enable logging of the named &quot;permit&quot; actions in SMTP server access lists.</dd></dl>
-<h2>Known Versus Unknown Recipient Controls</h2>
+<dl> 
+<dt><b>debug_peer_level (2)</b></dt> 
+<dd>The increment in verbose logging level when a nexthop destination, remote client or server name or network address matches a pattern given with the debug_peer_list parameter.</dd> 
+<dt><b>debug_peer_list (empty)</b></dt> 
+<dd>Optional list of nexthop destination, remote client or server name or network address patterns that, if matched, cause the verbose logging level to increase by the amount specified in $debug_peer_level.</dd> 
+<dt><b>error_notice_recipient (postmaster)</b></dt> 
+<dd>The recipient of postmaster notifications about mail delivery problems that are caused by policy, resource, software or protocol errors.</dd> 
+<dt><b>internal_mail_filter_classes (empty)</b></dt> 
+<dd>What categories of Postfix-generated mail are subject to before-queue content inspection by non_smtpd_milters, header_checks and body_checks.</dd> 
+<dt><b>notify_classes (resource, software)</b></dt> 
+<dd>The list of error classes that are reported to the postmaster.</dd> 
+<dt><b>smtpd_reject_footer (empty)</b></dt> 
+<dd>Optional information that is appended after each Postfix SMTP server 4XX or 5XX response.</dd> 
+<dt><b>soft_bounce (no)</b></dt> 
+<dd>Safety net to keep mail queued that would otherwise be returned to the sender.</dd>
+</dl>
+<p>Available in Postfix version 2.1 and later:</p>
+<dl> 
+<dt><b>smtpd_authorized_xclient_hosts (empty)</b></dt> 
+<dd>What remote SMTP clients are allowed to use the XCLIENT feature.</dd>
+</dl>
+<p>Available in Postfix version 2.10 and later:</p>
+<dl> 
+<dt><b>smtpd_log_access_permit_actions (empty)</b></dt> 
+<dd>Enable logging of the named &quot;permit&quot; actions in SMTP server access lists (by default, the SMTP server logs &quot;reject&quot; actions but not &quot;permit&quot; actions).</dd>
+</dl> <h2>KNOWN VERSUS UNKNOWN RECIPIENT CONTROLS</h2>
+<pre></pre>
 <p>As of Postfix version 2.0, the SMTP server rejects mail for unknown recipients. This prevents the mail queue from clogging up with undeliverable MAILER-DAEMON messages. Additional information on this topic is in the LOCAL_RECIPIENT_README and ADDRESS_CLASS_README documents.</p>
-<dl>
-<dt><code>show_user_unknown_table_name (yes)</code></dt>
-<dd>Display the name of the recipient table in the &quot;User unknown&quot; responses.</dd>
-<dt><code>canonical_maps (empty)</code></dt>
-<dd>Optional address mapping lookup tables for message headers and envelopes.</dd>
-<dt><code>recipient_canonical_maps (empty)</code></dt>
-<dd>Optional address mapping lookup tables for envelope and header recipient addresses.</dd></dl>
-<p> Parameters concerning known/unknown local recipients:</p>
-<dl>
-<dt><code>mydestination ($myhostname, localhost.$mydomain, localhost)</code></dt>
-<dd>The list of domains that are delivered via the $local_transport mail delivery transport.</dd>
-<dt><code>inet_interfaces (all)</code></dt>
-<dd>The network interface addresses that this mail system receives mail on.</dd>
-<dt><code>proxy_interfaces (empty)</code></dt>
-<dd>The network interface addresses that this mail system receives mail on by way of a proxy or network address translation unit.</dd>
-<dt><code>inet_protocols (all)</code></dt>
-<dd>The Internet protocols Postfix will attempt to use when making or accepting connections.</dd>
-<dt><code>local_recipient_maps (proxy:unix:passwd.byname $alias_maps)</code></dt>
-<dd>Lookup tables with all names or addresses of local recipients: a recipient address is local when its domain matches $mydestination, $inet_interfaces or $proxy_interfaces.</dd>
-<dt><code>unknown_local_recipient_reject_code (550)</code></dt>
-<dd>The numerical Postfix SMTP server response code when a recipient address is local, and $local_recipient_maps specifies a list of lookup tables that does not match the recipient.</dd></dl>
-<p> Parameters concerning known/unknown recipients of relay destinations:</p>
-<dl>
-<dt><code>relay_domains ($mydestination)</code></dt>
-<dd>What destination domains (and subdomains thereof) this system will relay mail to.</dd>
-<dt><code>relay_recipient_maps (empty)</code></dt>
-<dd>Optional lookup tables with all valid addresses in the domains that match $relay_domains.</dd>
-<dt><code>unknown_relay_recipient_reject_code (550)</code></dt>
-<dd>The numerical Postfix SMTP server reply code when a recipient address matches $relay_domains, and relay_recipient_maps specifies a list of lookup tables that does not match the recipient address.</dd></dl>
-<p> Parameters concerning known/unknown recipients in virtual alias domains:</p>
-<dl>
-<dt><code>virtual_alias_domains ($virtual_alias_maps)</code></dt>
-<dd>Postfix is final destination for the specified list of virtual alias domains, that is, domains for which all addresses are aliased to addresses in other local or remote domains.</dd>
-<dt><code>virtual_alias_maps ($virtual_maps)</code></dt>
-<dd>Optional lookup tables that alias specific mail addresses or domains to other local or remote address.</dd>
-<dt><code>unknown_virtual_alias_reject_code (550)</code></dt>
-<dd>The Postfix SMTP server reply code when a recipient address matches $virtual_alias_domains, and $virtual_alias_maps specifies a list of lookup tables that does not match the recipient address.</dd></dl>
-<p> Parameters concerning known/unknown recipients in virtual mailbox domains:</p>
-<dl>
-<dt><code>virtual_mailbox_domains ($virtual_mailbox_maps)</code></dt>
-<dd>Postfix is final destination for the specified list of domains; mail is delivered via the $virtual_transport mail delivery transport.</dd>
-<dt><code>virtual_mailbox_maps (empty)</code></dt>
-<dd>Optional lookup tables with all valid addresses in the domains that match $virtual_mailbox_domains.</dd>
-<dt><code>unknown_virtual_mailbox_reject_code (550)</code></dt>
-<dd>The Postfix SMTP server reply code when a recipient address matches $virtual_mailbox_domains, and $virtual_mailbox_maps specifies a list of lookup tables that does not match the recipient address.</dd></dl>
-<h2>Resource And Rate Controls</h2>
+<dl> 
+<dt><b>show_user_unknown_table_name (yes)</b></dt> 
+<dd>Display the name of the recipient table in the &quot;User unknown&quot; responses.</dd> 
+<dt><b>canonical_maps (empty)</b></dt> 
+<dd>Optional address mapping lookup tables for message headers and envelopes.</dd> 
+<dt><b>recipient_canonical_maps (empty)</b></dt> 
+<dd>Optional address mapping lookup tables for envelope and header recipient addresses.</dd> 
+<dt><b>sender_canonical_maps (empty)</b></dt> 
+<dd>Optional address mapping lookup tables for envelope and header sender addresses.</dd>
+</dl>
+<p>Parameters concerning known/unknown local recipients:</p>
+<dl> 
+<dt><b>mydestination ($myhostname, localhost.$mydomain, localhost)</b></dt> 
+<dd>The list of domains that are delivered via the $local_transport mail delivery transport.</dd> 
+<dt><b>inet_interfaces (all)</b></dt> 
+<dd>The local network interface addresses that this mail system receives mail on.</dd> 
+<dt><b>proxy_interfaces (empty)</b></dt> 
+<dd>The remote network interface addresses that this mail system receives mail on by way of a proxy or network address translation unit.</dd> 
+<dt><b>inet_protocols (see 'postconf -d' output)</b></dt> 
+<dd>The Internet protocols Postfix will attempt to use when making or accepting connections.</dd> 
+<dt><b>local_recipient_maps (proxy:unix:passwd.byname $alias_maps)</b></dt> 
+<dd>Lookup tables with all names or addresses of valid local recipients.</dd> 
+<dt><b>unknown_local_recipient_reject_code (550)</b></dt> 
+<dd>The numerical Postfix SMTP server response code when a recipient address is local, and $local_recipient_maps specifies a list of lookup tables that does not match the recipient.</dd>
+</dl>
+<p>Parameters concerning known/unknown recipients of relay destinations:</p>
+<dl> 
+<dt><b>relay_domains (Postfix &gt;= 3.0: empty, Postfix &lt; 3.0: $mydestination)</b></dt> 
+<dd>What destination domains (and subdomains thereof) this system will relay mail to.</dd> 
+<dt><b>relay_recipient_maps (empty)</b></dt> 
+<dd>Optional lookup tables with all valid addresses in the domains that match $relay_domains.</dd> 
+<dt><b>unknown_relay_recipient_reject_code (550)</b></dt> 
+<dd>The numerical Postfix SMTP server reply code when a recipient address matches $relay_domains, and relay_recipient_maps specifies a list of lookup tables that does not match the recipient address.</dd>
+</dl>
+<p>Parameters concerning known/unknown recipients in virtual alias domains:</p>
+<dl> 
+<dt><b>virtual_alias_domains ($virtual_alias_maps)</b></dt> 
+<dd>Postfix is the final destination for the specified list of virtual alias domains, that is, domains for which all addresses are aliased to addresses in other local or remote domains.</dd> 
+<dt><b>virtual_alias_maps ($virtual_maps)</b></dt> 
+<dd>Optional lookup tables that are often searched with a full email address (including domain) and that apply to all recipients: <b><a href="/docs/linux/man/8-local/">local</a></b>(8), virtual, and remote; this is unlike alias_maps that are only searched with an email address localpart (no domain) and that apply only to <b><a href="/docs/linux/man/8-local/">local</a></b>(8) recipients.</dd> 
+<dt><b>unknown_virtual_alias_reject_code (550)</b></dt> 
+<dd>The Postfix SMTP server reply code when a recipient address matches $virtual_alias_domains, and $virtual_alias_maps specifies a list of lookup tables that does not match the recipient address.</dd>
+</dl>
+<p>Parameters concerning known/unknown recipients in virtual mailbox domains:</p>
+<dl> 
+<dt><b>virtual_mailbox_domains ($virtual_mailbox_maps)</b></dt> 
+<dd>Postfix is the final destination for the specified list of domains; mail is delivered via the $virtual_transport mail delivery transport.</dd> 
+<dt><b>virtual_mailbox_maps (empty)</b></dt> 
+<dd>Optional lookup tables with all valid addresses in the domains that match $virtual_mailbox_domains.</dd> 
+<dt><b>unknown_virtual_mailbox_reject_code (550)</b></dt> 
+<dd>The Postfix SMTP server reply code when a recipient address matches $virtual_mailbox_domains, and $virtual_mailbox_maps specifies a list of lookup tables that does not match the recipient address.</dd>
+</dl> <h2>RESOURCE AND RATE CONTROLS</h2>
+<pre></pre>
 <p>The following parameters limit resource usage by the SMTP server and/or control client request rates.</p>
-<dl>
-<dt><code>line_length_limit (2048)</code></dt>
-<dd>Upon input, long lines are chopped up into pieces of at most this length; upon delivery, long lines are reconstructed.</dd>
-<dt><code>queue_minfree (0)</code></dt>
-<dd>The minimal amount of free space in bytes in the queue file system that is needed to receive mail.</dd>
-<dt><code>message_size_limit (10240000)</code></dt>
-<dd>The maximal size in bytes of a message, including envelope information.</dd>
-<dt><code>smtpd_recipient_limit (1000)</code></dt>
-<dd>The maximal number of recipients that the Postfix SMTP server accepts per message delivery request.</dd>
-<dt><code>smtpd_timeout (normal: 300s, overload: 10s)</code></dt>
-<dd>The time limit for sending a Postfix SMTP server response and for receiving a remote SMTP client request.</dd>
-<dt><code>smtpd_history_flush_threshold (100)</code></dt>
-<dd>The maximal number of lines in the Postfix SMTP server command history before it is flushed upon receipt of EHLO, RSET, or end of DATA.</dd></dl>
-<p> Available in Postfix version 2.3 and later:</p>
-<dl>
-<dt><code>smtpd_peername_lookup (yes)</code></dt>
-<dd>Attempt to look up the remote SMTP client hostname, and verify that the name matches the client IP address.</dd></dl>
-<p> The per SMTP client connection count and request rate limits are implemented in co-operation with the <code><a href="/docs/linux/man/8-anvil/">anvil</a></code>(8) service, and are available in Postfix version 2.2 and later.</p>
-<dl>
-<dt><code>smtpd_client_connection_count_limit (50)</code></dt>
-<dd>How many simultaneous connections any client is allowed to make to this service.</dd>
-<dt><code>smtpd_client_connection_rate_limit (0)</code></dt>
-<dd>The maximal number of connection attempts any client is allowed to make to this service per time unit.</dd>
-<dt><code>smtpd_client_message_rate_limit (0)</code></dt>
-<dd>The maximal number of message delivery requests that any client is allowed to make to this service per time unit, regardless of whether or not Postfix actually accepts those messages.</dd>
-<dt><code>smtpd_client_recipient_rate_limit (0)</code></dt>
-<dd>The maximal number of recipient addresses that any client is allowed to send to this service per time unit, regardless of whether or not Postfix actually accepts those recipients.</dd>
-<dt><code>smtpd_client_event_limit_exceptions ($mynetworks)</code></dt>
-<dd>Clients that are excluded from smtpd_client_*_count/rate_limit restrictions.</dd></dl>
-<p> Available in Postfix version 2.3 and later:</p>
-<dl>
-<dt><code>smtpd_client_new_tls_session_rate_limit (0)</code></dt>
-<dd>The maximal number of new (i.e., uncached) TLS sessions that a remote SMTP client is allowed to negotiate with this service per time unit.</dd></dl>
-<p> Available in Postfix version 2.9 and later:</p>
-<dl>
-<dt><code>smtpd_per_record_deadline (normal: no, overload: yes)</code></dt>
-<dd>Change the behavior of the smtpd_timeout time limit, from a time limit per read or write system call, to a time limit to send or receive a complete record (an SMTP command line, SMTP response line, SMTP message content line, or TLS protocol message).</dd></dl>
-<h2>Tarpit Controls</h2>
+<dl> 
+<dt><b>line_length_limit (2048)</b></dt> 
+<dd>Upon input, long lines are chopped up into pieces of at most this length; upon delivery, long lines are reconstructed.</dd> 
+<dt><b>queue_minfree (0)</b></dt> 
+<dd>The minimal amount of free space in bytes in the queue file system that is needed to receive mail.</dd> 
+<dt><b>message_size_limit (10240000)</b></dt> 
+<dd>The maximal size in bytes of a message, including envelope information.</dd> 
+<dt><b>smtpd_recipient_limit (1000)</b></dt> 
+<dd>The maximal number of recipients that the Postfix SMTP server accepts per message delivery request.</dd> 
+<dt><b>smtpd_timeout (normal: 300s, overload: 10s)</b></dt> 
+<dd>When the Postfix SMTP server wants to send an SMTP server response, how long the Postfix SMTP server will wait for an underlying network write operation to complete; and when the Postfix SMTP server Postfix wants to receive an SMTP client request, how long the Postfix SMTP server will wait for an underlying network read operation to complete.</dd> 
+<dt><b>smtpd_history_flush_threshold (100)</b></dt> 
+<dd>The maximal number of lines in the Postfix SMTP server command history before it is flushed upon receipt of EHLO, RSET, or end of DATA.</dd>
+</dl>
+<p>Available in Postfix version 2.3 and later:</p>
+<dl> 
+<dt><b>smtpd_peername_lookup (yes)</b></dt> 
+<dd>Attempt to look up the remote SMTP client hostname, and verify that the name matches the client IP address.</dd>
+</dl>
+<p>The per SMTP client connection count and request rate limits are implemented in co-operation with the <b><a href="/docs/linux/man/8-anvil/">anvil</a></b>(8) service, and are available in Postfix version 2.2 and later.</p>
+<dl> 
+<dt><b>smtpd_client_connection_count_limit (50)</b></dt> 
+<dd>How many simultaneous connections any client is allowed to make to this service.</dd> 
+<dt><b>smtpd_client_connection_rate_limit (0)</b></dt> 
+<dd>The maximal number of connection attempts any client is allowed to make to this service per time unit.</dd> 
+<dt><b>smtpd_client_message_rate_limit (0)</b></dt> 
+<dd>The maximal number of message delivery requests that any client is allowed to make to this service per time unit, regardless of whether or not Postfix actually accepts those messages.</dd> 
+<dt><b>smtpd_client_recipient_rate_limit (0)</b></dt> 
+<dd>The maximal number of recipient addresses that any client is allowed to send to this service per time unit, regardless of whether or not Postfix actually accepts those recipients.</dd> 
+<dt><b>smtpd_client_event_limit_exceptions ($mynetworks)</b></dt> 
+<dd>Clients that are excluded from smtpd_client_*_count/rate_limit restrictions.</dd>
+</dl>
+<p>Available in Postfix version 2.3 and later:</p>
+<dl> 
+<dt><b>smtpd_client_new_tls_session_rate_limit (0)</b></dt> 
+<dd>The maximal number of new (i.e., uncached) TLS sessions that a remote SMTP client is allowed to negotiate with this service per time unit.</dd>
+</dl>
+<p>Available in Postfix version 2.9 - 3.6:</p>
+<dl> 
+<dt><b>smtpd_per_record_deadline (normal: no, overload: yes)</b></dt> 
+<dd>Change the behavior of the smtpd_timeout and smtpd_starttls_timeout time limits, from a time limit per read or write system call, to a time limit to send or receive a complete record (an SMTP command line, SMTP response line, SMTP message content line, or TLS protocol message).</dd>
+</dl>
+<p>Available in Postfix version 3.1 and later:</p>
+<dl> 
+<dt><b>smtpd_client_auth_rate_limit (0)</b></dt> 
+<dd>The maximal number of AUTH commands that any client is allowed to send to this service per time unit, regardless of whether or not Postfix actually accepts those commands.</dd>
+</dl>
+<p>Available in Postfix version 3.7 and later:</p>
+<dl> 
+<dt><b>smtpd_per_request_deadline (normal: no, overload: yes)</b></dt> 
+<dd>Change the behavior of the smtpd_timeout and smtpd_starttls_timeout time limits, from a time limit per plaintext or TLS read or write call, to a combined time limit for receiving a complete SMTP request and for sending a complete SMTP response.</dd> 
+<dt><b>smtpd_min_data_rate (500)</b></dt> 
+<dd>The minimum plaintext data transfer rate in bytes/second for DATA and BDAT requests, when deadlines are enabled with smtpd_per_request_deadline.</dd> 
+<dt><b>header_from_format (standard)</b></dt> 
+<dd>The format of the Postfix-generated <b>From:</b> header.</dd>
+</dl>
+<p>Available in Postfix version 3.8 and later:</p>
+<dl> 
+<dt><b>smtpd_client_ipv4_prefix_length (32)</b></dt> 
+<dd>Aggregate smtpd_client_*_count and smtpd_client_*_rate statistics by IPv4 network blocks with the specified network prefix.</dd> 
+<dt><b>smtpd_client_ipv6_prefix_length (84)</b></dt> 
+<dd>Aggregate smtpd_client_*_count and smtpd_client_*_rate statistics by IPv6 network blocks with the specified network prefix.</dd>
+</dl>
+<p>Available in Postfix 3.9, 3.8.1, 3.7.6, 3.6.10, 3.5.20 and later:</p>
+<dl> 
+<dt><b>smtpd_forbid_unauth_pipelining (Postfix &gt;= 3.9: yes)</b></dt> 
+<dd>Disconnect remote SMTP clients that violate RFC 2920 (or 5321) command pipelining constraints.</dd>
+</dl>
+<p>Available in Postfix 3.9, 3.8.4, 3.7.9, 3.6.13, 3.5.23 and later:</p>
+<dl> 
+<dt><b>smtpd_forbid_bare_newline (Postfix &gt;= 3.9: normalize)</b></dt> 
+<dd>Reject or restrict input lines from an SMTP client that end in &lt;LF&gt; instead of the standard &lt;CR&gt;&lt;LF&gt;.</dd> 
+<dt><b>smtpd_forbid_bare_newline_exclusions ($mynetworks)</b></dt> 
+<dd>Exclude the specified clients from smtpd_forbid_bare_newline enforcement.</dd>
+</dl>
+<p>Available in Postfix 3.9, 3.8.5, 3.7.10, 3.6.14, 3.5.24 and later:</p>
+<dl> 
+<dt><b>smtpd_forbid_bare_newline_reject_code (550)</b></dt> 
+<dd>The numerical Postfix SMTP server response code when rejecting a request with &quot;smtpd_forbid_bare_newline = reject&quot;.</dd>
+</dl> <h2>TARPIT CONTROLS</h2>
+<pre></pre>
 <p>When a remote SMTP client makes errors, the Postfix SMTP server can insert delays before responding. This can help to slow down run-away software. The behavior is controlled by an error counter that counts the number of errors within an SMTP session that a client makes without delivering mail.</p>
-<dl>
-<dt><code>smtpd_error_sleep_time (1s)</code></dt>
-<dd>With Postfix version 2.1 and later: the SMTP server response delay after a client has made more than $smtpd_soft_error_limit errors, and fewer than $smtpd_hard_error_limit errors, without delivering mail.</dd>
-<dt><code>smtpd_soft_error_limit (10)</code></dt>
-<dd>The number of errors a remote SMTP client is allowed to make without delivering mail before the Postfix SMTP server slows down all its responses.</dd>
-<dt><code>smtpd_hard_error_limit (normal: 20, overload: 1)</code></dt>
-<dd>The maximal number of errors a remote SMTP client is allowed to make without delivering mail.</dd>
-<dt><code>smtpd_junk_command_limit (normal: 100, overload: 1)</code></dt>
-<dd>The number of junk commands (NOOP, VRFY, ETRN or RSET) that a remote SMTP client can send before the Postfix SMTP server starts to increment the error counter with each junk command.</dd></dl>
-<p> Available in Postfix version 2.1 and later:</p>
-<dl>
-<dt><code>smtpd_recipient_overshoot_limit (1000)</code></dt>
-<dd>The number of recipients that a remote SMTP client can send in excess of the limit specified with $smtpd_recipient_limit, before the Postfix SMTP server increments the per-session error count for each excess recipient.</dd></dl>
-<h2>Access Policy Delegation Controls</h2>
+<dl> 
+<dt><b>smtpd_error_sleep_time (1s)</b></dt> 
+<dd>With Postfix version 2.1 and later: the SMTP server response delay after a client has made more than $smtpd_soft_error_limit errors, and fewer than $smtpd_hard_error_limit errors, without delivering mail.</dd> 
+<dt><b>smtpd_soft_error_limit (10)</b></dt> 
+<dd>The number of errors a remote SMTP client is allowed to make without delivering mail before the Postfix SMTP server slows down all its responses.</dd> 
+<dt><b>smtpd_hard_error_limit (normal: 20, overload: 1)</b></dt> 
+<dd>The maximal number of errors a remote SMTP client is allowed to make without delivering mail.</dd> 
+<dt><b>smtpd_junk_command_limit (normal: 100, overload: 1)</b></dt> 
+<dd>The number of junk commands (NOOP, VRFY, ETRN or RSET) that a remote SMTP client can send before the Postfix SMTP server starts to increment the error counter with each junk command.</dd>
+</dl>
+<p>Available in Postfix version 2.1 and later:</p>
+<dl> 
+<dt><b>smtpd_recipient_overshoot_limit (1000)</b></dt> 
+<dd>The number of recipients that a remote SMTP client can send in excess of the limit specified with $smtpd_recipient_limit, before the Postfix SMTP server increments the per-session error count for each excess recipient.</dd>
+</dl> <h2>ACCESS POLICY DELEGATION CONTROLS</h2>
+<pre></pre>
 <p>As of version 2.1, Postfix can be configured to delegate access policy decisions to an external server that runs outside Postfix. See the file SMTPD_POLICY_README for more information.</p>
-<dl>
-<dt><code>smtpd_policy_service_max_idle (300s)</code></dt>
-<dd>The time after which an idle SMTPD policy service connection is closed.</dd>
-<dt><code>smtpd_policy_service_max_ttl (1000s)</code></dt>
-<dd>The time after which an active SMTPD policy service connection is closed.</dd>
-<dt><code>smtpd_policy_service_timeout (100s)</code></dt>
-<dd>The time limit for connecting to, writing to or receiving from a delegated SMTPD policy server.</dd></dl>
-<h2>Access Controls</h2>
+<dl> 
+<dt><b>smtpd_policy_service_max_idle (300s)</b></dt> 
+<dd>The time after which an idle SMTPD policy service connection is closed.</dd> 
+<dt><b>smtpd_policy_service_max_ttl (1000s)</b></dt> 
+<dd>The time after which an active SMTPD policy service connection is closed.</dd> 
+<dt><b>smtpd_policy_service_timeout (100s)</b></dt> 
+<dd>The time limit for connecting to, writing to, or receiving from a delegated SMTPD policy server.</dd>
+</dl>
+<p>Available in Postfix version 3.0 and later:</p>
+<dl> 
+<dt><b>smtpd_policy_service_default_action (451 4.3.5 Server configuration problem)</b></dt> 
+<dd>The default action when an SMTPD policy service request fails.</dd> 
+<dt><b>smtpd_policy_service_request_limit (0)</b></dt> 
+<dd>The maximal number of requests per SMTPD policy service connection, or zero (no limit).</dd> 
+<dt><b>smtpd_policy_service_try_limit (2)</b></dt> 
+<dd>The maximal number of attempts to send an SMTPD policy service request before giving up.</dd> 
+<dt><b>smtpd_policy_service_retry_delay (1s)</b></dt> 
+<dd>The delay between attempts to resend a failed SMTPD policy service request.</dd>
+</dl>
+<p>Available in Postfix version 3.1 and later:</p>
+<dl> 
+<dt><b>smtpd_policy_service_policy_context (empty)</b></dt> 
+<dd>Optional information that the Postfix SMTP server specifies in the &quot;policy_context&quot; attribute of a policy service request (originally, to share the same service endpoint among multiple check_policy_service clients).</dd>
+</dl> <h2>ACCESS CONTROLS</h2>
+<pre></pre>
 <p>The SMTPD_ACCESS_README document gives an introduction to all the SMTP server access control features.</p>
-<dl>
-<dt><code>smtpd_delay_reject (yes)</code></dt>
-<dd>Wait until the RCPT TO command before evaluating $smtpd_client_restrictions, $smtpd_helo_restrictions and $smtpd_sender_restrictions, or wait until the ETRN command before evaluating $smtpd_client_restrictions and $smtpd_helo_restrictions.</dd>
-<dt><code>parent_domain_matches_subdomains (see &#8216;postconf -d&#8217; output)</code></dt>
-<dd>What Postfix features match subdomains of &quot;domain.tld&quot; automatically, instead of requiring an explicit &quot;.domain.tld&quot; pattern.</dd>
-<dt><code>smtpd_client_restrictions (empty)</code></dt>
-<dd>Optional restrictions that the Postfix SMTP server applies in the context of a client connection request.</dd>
-<dt><code>smtpd_helo_required (no)</code></dt>
-<dd>Require that a remote SMTP client introduces itself with the HELO or EHLO command before sending the MAIL command or other commands that require EHLO negotiation.</dd>
-<dt><code>smtpd_helo_restrictions (empty)</code></dt>
-<dd>Optional restrictions that the Postfix SMTP server applies in the context of a client HELO command.</dd>
-<dt><code>smtpd_sender_restrictions (empty)</code></dt>
-<dd>Optional restrictions that the Postfix SMTP server applies in the context of a client MAIL FROM command.</dd>
-<dt><code>smtpd_recipient_restrictions (see &#8216;postconf -d&#8217; output)</code></dt>
-<dd>Optional restrictions that the Postfix SMTP server applies in the context of a client RCPT TO command, after smtpd_relay_restrictions.</dd>
-<dt><code>smtpd_etrn_restrictions (empty)</code></dt>
-<dd>Optional restrictions that the Postfix SMTP server applies in the context of a client ETRN command.</dd>
-<dt><code>allow_untrusted_routing (no)</code></dt>
-<dd>Forward mail with sender-specified routing (user[@%!]remote[@%!]site) from untrusted clients to destinations matching $relay_domains.</dd>
-<dt><code>smtpd_restriction_classes (empty)</code></dt>
-<dd>User-defined aliases for groups of access restrictions.</dd>
-<dt><code>smtpd_null_access_lookup_key (&lt;&gt;)</code></dt>
-<dd>The lookup key to be used in SMTP <code><a href="/docs/linux/man/5-access/">access</a></code>(5) tables instead of the null sender address.</dd>
-<dt><code>permit_mx_backup_networks (empty)</code></dt>
-<dd>Restrict the use of the permit_mx_backup SMTP access feature to only domains whose primary MX hosts match the listed networks.</dd></dl>
-<p> Available in Postfix version 2.0 and later:</p>
-<dl>
-<dt><code>smtpd_data_restrictions (empty)</code></dt>
-<dd>Optional access restrictions that the Postfix SMTP server applies in the context of the SMTP DATA command.</dd>
-<dt><code>smtpd_expansion_filter (see &#8216;postconf -d&#8217; output)</code></dt>
-<dd>What characters are allowed in $name expansions of RBL reply templates.</dd></dl>
-<p> Available in Postfix version 2.1 and later:</p>
-<dl>
-<dt><code>smtpd_reject_unlisted_sender (no)</code></dt>
-<dd>Request that the Postfix SMTP server rejects mail from unknown sender addresses, even when no explicit reject_unlisted_sender access restriction is specified.</dd>
-<dt><code>smtpd_reject_unlisted_recipient (yes)</code></dt>
-<dd>Request that the Postfix SMTP server rejects mail for unknown recipient addresses, even when no explicit reject_unlisted_recipient access restriction is specified.</dd></dl>
-<p> Available in Postfix version 2.2 and later:</p>
-<dl>
-<dt><code>smtpd_end_of_data_restrictions (empty)</code></dt>
-<dd>Optional access restrictions that the Postfix SMTP server applies in the context of the SMTP END-OF-DATA command.</dd></dl>
-<p> Available in Postfix version 2.10 and later:</p>
-<dl>
-<dt><code>smtpd_relay_restrictions (permit_mynetworks, reject_unauth_destination)</code></dt>
-<dd>Access restrictions for mail relay control that the Postfix SMTP server applies in the context of the RCPT TO command, before smtpd_recipient_restrictions.</dd></dl>
-<h2>Sender And Recipient Address Verification Controls</h2>
-<p>Postfix version 2.1 introduces sender and recipient address verification. This feature is implemented by sending probe email messages that are not actually delivered. This feature is requested via the reject_unverified_sender and reject_unverified_recipient access restrictions. The status of verification probes is maintained by the <code><a href="/docs/linux/man/8-verify/">verify</a></code>(8) server. See the file ADDRESS_VERIFICATION_README for information about how to configure and operate the Postfix sender/recipient address verification service.</p>
-<dl>
-<dt><code>address_verify_poll_count (normal: 3, overload: 1)</code></dt>
-<dd>How many times to query the <code><a href="/docs/linux/man/8-verify/">verify</a></code>(8) service for the completion of an address verification request in progress.</dd>
-<dt><code>address_verify_poll_delay (3s)</code></dt>
-<dd>The delay between queries for the completion of an address verification request in progress.</dd>
-<dt><code>address_verify_sender ($double_bounce_sender)</code></dt>
-<dd>The sender address to use in address verification probes; prior to Postfix 2.5 the default was &quot;postmaster&quot;.</dd>
-<dt><code>unverified_sender_reject_code (450)</code></dt>
-<dd>The numerical Postfix SMTP server response code when a recipient address is rejected by the reject_unverified_sender restriction.</dd>
-<dt><code>unverified_recipient_reject_code (450)</code></dt>
-<dd>The numerical Postfix SMTP server response when a recipient address is rejected by the reject_unverified_recipient restriction.</dd></dl>
-<p> Available in Postfix version 2.6 and later:</p>
-<dl>
-<dt><code>unverified_sender_defer_code (450)</code></dt>
-<dd>The numerical Postfix SMTP server response code when a sender address probe fails due to a temporary error condition.</dd>
-<dt><code>unverified_recipient_defer_code (450)</code></dt>
-<dd>The numerical Postfix SMTP server response when a recipient address probe fails due to a temporary error condition.</dd>
-<dt><code>unverified_sender_reject_reason (empty)</code></dt>
-<dd>The Postfix SMTP server&#8217;s reply when rejecting mail with reject_unverified_sender.</dd>
-<dt><code>unverified_recipient_reject_reason (empty)</code></dt>
-<dd>The Postfix SMTP server&#8217;s reply when rejecting mail with reject_unverified_recipient.</dd>
-<dt><code>unverified_sender_tempfail_action ($reject_tempfail_action)</code></dt>
-<dd>The Postfix SMTP server&#8217;s action when reject_unverified_sender fails due to a temporary error condition.</dd>
-<dt><code>unverified_recipient_tempfail_action ($reject_tempfail_action)</code></dt>
-<dd>The Postfix SMTP server&#8217;s action when reject_unverified_recipient fails due to a temporary error condition.</dd></dl>
-<p> Available with Postfix 2.9 and later:</p>
-<dl>
-<dt><code>address_verify_sender_ttl (0s)</code></dt>
-<dd>The time between changes in the time-dependent portion of address verification probe sender addresses.</dd></dl>
-<h2>Access Control Responses</h2>
+<dl> 
+<dt><b>smtpd_delay_reject (yes)</b></dt> 
+<dd>Wait until the RCPT TO command before evaluating $smtpd_client_restrictions, $smtpd_helo_restrictions and $smtpd_sender_restrictions, or wait until the ETRN command before evaluating $smtpd_client_restrictions and $smtpd_helo_restrictions.</dd> 
+<dt><b>parent_domain_matches_subdomains (see 'postconf -d' output)</b></dt> 
+<dd>A list of Postfix features where the pattern &quot;example.com&quot; also matches subdomains of example.com, instead of requiring an explicit &quot;.example.com&quot; pattern.</dd> 
+<dt><b>smtpd_client_restrictions (empty)</b></dt> 
+<dd>Optional restrictions that the Postfix SMTP server applies in the context of a client connection request.</dd> 
+<dt><b>smtpd_helo_required (no)</b></dt> 
+<dd>Require that a remote SMTP client introduces itself with the HELO or EHLO command before sending the MAIL command or other commands that require EHLO negotiation.</dd> 
+<dt><b>smtpd_helo_restrictions (empty)</b></dt> 
+<dd>Optional restrictions that the Postfix SMTP server applies in the context of a client HELO command.</dd> 
+<dt><b>smtpd_sender_restrictions (empty)</b></dt> 
+<dd>Optional restrictions that the Postfix SMTP server applies in the context of a client MAIL FROM command.</dd> 
+<dt><b>smtpd_recipient_restrictions (see 'postconf -d' output)</b></dt> 
+<dd>Optional restrictions that the Postfix SMTP server applies in the context of a client RCPT TO command, after smtpd_relay_restrictions.</dd> 
+<dt><b>smtpd_etrn_restrictions (empty)</b></dt> 
+<dd>Optional restrictions that the Postfix SMTP server applies in the context of a client ETRN command.</dd> 
+<dt><b>allow_untrusted_routing (no)</b></dt> 
+<dd>Forward mail with sender-specified routing (user[@%!]remote[@%!]site) from untrusted clients to destinations matching $relay_domains.</dd> 
+<dt><b>smtpd_restriction_classes (empty)</b></dt> 
+<dd>User-defined aliases for groups of access restrictions.</dd> 
+<dt><b>smtpd_null_access_lookup_key (&lt;&gt;)</b></dt> 
+<dd>The lookup key to be used in SMTP <b><a href="/docs/linux/man/5-access/">access</a></b>(5) tables instead of the null sender address.</dd> 
+<dt><b>permit_mx_backup_networks (empty)</b></dt> 
+<dd>Restrict the use of the permit_mx_backup SMTP access feature to only domains whose primary MX hosts match the listed networks.</dd>
+</dl>
+<p>Available in Postfix version 2.0 and later:</p>
+<dl> 
+<dt><b>smtpd_data_restrictions (empty)</b></dt> 
+<dd>Optional access restrictions that the Postfix SMTP server applies in the context of the SMTP DATA command.</dd> 
+<dt><b>smtpd_expansion_filter (see 'postconf -d' output)</b></dt> 
+<dd>What characters are allowed in $name expansions of RBL reply templates.</dd>
+</dl>
+<p>Available in Postfix version 2.1 and later:</p>
+<dl> 
+<dt><b>smtpd_reject_unlisted_sender (no)</b></dt> 
+<dd>Request that the Postfix SMTP server rejects mail from unknown sender addresses, even when no explicit reject_unlisted_sender access restriction is specified.</dd> 
+<dt><b>smtpd_reject_unlisted_recipient (yes)</b></dt> 
+<dd>Request that the Postfix SMTP server rejects mail for unknown recipient addresses, even when no explicit reject_unlisted_recipient access restriction is specified.</dd>
+</dl>
+<p>Available in Postfix version 2.2 and later:</p>
+<dl> 
+<dt><b>smtpd_end_of_data_restrictions (empty)</b></dt> 
+<dd>Optional access restrictions that the Postfix SMTP server applies in the context of the SMTP END-OF-DATA command.</dd>
+</dl>
+<p>Available in Postfix version 2.10 and later:</p>
+<dl> 
+<dt><b>smtpd_relay_restrictions (permit_mynetworks, permit_sasl_authenticated, defer_unauth_destination)</b></dt> 
+<dd>Access restrictions for mail relay control that the Postfix SMTP server applies in the context of the RCPT TO command, before smtpd_recipient_restrictions.</dd>
+</dl> <h2>SENDER AND RECIPIENT ADDRESS VERIFICATION CONTROLS</h2>
+<pre></pre>
+<p>Postfix version 2.1 introduces sender and recipient address verification. This feature is implemented by sending probe email messages that are not actually delivered. This feature is requested via the reject_unverified_sender and reject_unverified_recipient access restrictions. The status of verification probes is maintained by the <b><a href="/docs/linux/man/8-verify/">verify</a></b>(8) server. See the file ADDRESS_VERIFICATION_README for information about how to configure and operate the Postfix sender/recipient address verification service.</p>
+<dl> 
+<dt><b>address_verify_poll_count (normal: 3, overload: 1)</b></dt> 
+<dd>How many times to query the <b><a href="/docs/linux/man/8-verify/">verify</a></b>(8) service for the completion of an address verification request in progress.</dd> 
+<dt><b>address_verify_poll_delay (3s)</b></dt> 
+<dd>The delay between queries for the completion of an address verification request in progress.</dd> 
+<dt><b>address_verify_sender ($double_bounce_sender)</b></dt> 
+<dd>The sender address to use in address verification probes; prior to Postfix 2.5 the default was &quot;postmaster&quot;.</dd> 
+<dt><b>unverified_sender_reject_code (450)</b></dt> 
+<dd>The numerical Postfix SMTP server response code when a recipient address is rejected by the reject_unverified_sender restriction.</dd> 
+<dt><b>unverified_recipient_reject_code (450)</b></dt> 
+<dd>The numerical Postfix SMTP server response when a recipient address is rejected by the reject_unverified_recipient restriction.</dd>
+</dl>
+<p>Available in Postfix version 2.6 and later:</p>
+<dl> 
+<dt><b>unverified_sender_defer_code (450)</b></dt> 
+<dd>The numerical Postfix SMTP server response code when a sender address probe fails due to a temporary error condition.</dd> 
+<dt><b>unverified_recipient_defer_code (450)</b></dt> 
+<dd>The numerical Postfix SMTP server response when a recipient address probe fails due to a temporary error condition.</dd> 
+<dt><b>unverified_sender_reject_reason (empty)</b></dt> 
+<dd>The Postfix SMTP server's reply when rejecting mail with reject_unverified_sender.</dd> 
+<dt><b>unverified_recipient_reject_reason (empty)</b></dt> 
+<dd>The Postfix SMTP server's reply when rejecting mail with reject_unverified_recipient.</dd> 
+<dt><b>unverified_sender_tempfail_action ($reject_tempfail_action)</b></dt> 
+<dd>The Postfix SMTP server's action when reject_unverified_sender fails due to a temporary error condition.</dd> 
+<dt><b>unverified_recipient_tempfail_action ($reject_tempfail_action)</b></dt> 
+<dd>The Postfix SMTP server's action when reject_unverified_recipient fails due to a temporary error condition.</dd>
+</dl>
+<p>Available with Postfix 2.9 and later:</p>
+<dl> 
+<dt><b>address_verify_sender_ttl (0s)</b></dt> 
+<dd>The time between changes in the time-dependent portion of address verification probe sender addresses.</dd>
+</dl> <h2>ACCESS CONTROL RESPONSES</h2>
+<pre></pre>
 <p>The following parameters control numerical SMTP reply codes and/or text responses.</p>
-<dl>
-<dt><code>access_map_reject_code (554)</code></dt>
-<dd>The numerical Postfix SMTP server response code for an <code><a href="/docs/linux/man/5-access/">access</a></code>(5) map &quot;reject&quot; action.</dd>
-<dt><code>defer_code (450)</code></dt>
-<dd>The numerical Postfix SMTP server response code when a remote SMTP client request is rejected by the &quot;defer&quot; restriction.</dd>
-<dt><code>invalid_hostname_reject_code (501)</code></dt>
-<dd>The numerical Postfix SMTP server response code when the client HELO or EHLO command parameter is rejected by the reject_invalid_helo_hostname restriction.</dd>
-<dt><code>maps_rbl_reject_code (554)</code></dt>
-<dd>The numerical Postfix SMTP server response code when a remote SMTP client request is blocked by the reject_rbl_client, reject_rhsbl_client, reject_rhsbl_reverse_client, reject_rhsbl_sender or reject_rhsbl_recipient restriction.</dd>
-<dt><code>non_fqdn_reject_code (504)</code></dt>
-<dd>The numerical Postfix SMTP server reply code when a client request is rejected by the reject_non_fqdn_helo_hostname, reject_non_fqdn_sender or reject_non_fqdn_recipient restriction.</dd>
-<dt><code>plaintext_reject_code (450)</code></dt>
-<dd>The numerical Postfix SMTP server response code when a request is rejected by the <code>reject_plaintext_session</code> restriction.</dd>
-<dt><code>reject_code (554)</code></dt>
-<dd>The numerical Postfix SMTP server response code when a remote SMTP client request is rejected by the &quot;reject&quot; restriction.</dd>
-<dt><code>relay_domains_reject_code (554)</code></dt>
-<dd>The numerical Postfix SMTP server response code when a client request is rejected by the reject_unauth_destination recipient restriction.</dd>
-<dt><code>unknown_address_reject_code (450)</code></dt>
-<dd>The numerical Postfix SMTP server response code when a sender or recipient address is rejected by the reject_unknown_sender_domain or reject_unknown_recipient_domain restriction.</dd>
-<dt><code>unknown_client_reject_code (450)</code></dt>
-<dd>The numerical Postfix SMTP server response code when a client without valid address &lt;=&gt; name mapping is rejected by the reject_unknown_client_hostname restriction.</dd>
-<dt><code>unknown_hostname_reject_code (450)</code></dt>
-<dd>The numerical Postfix SMTP server response code when the hostname specified with the HELO or EHLO command is rejected by the reject_unknown_helo_hostname restriction.</dd></dl>
-<p> Available in Postfix version 2.0 and later:</p>
-<dl>
-<dt><code>default_rbl_reply (see &#8216;postconf -d&#8217; output)</code></dt>
-<dd>The default Postfix SMTP server response template for a request that is rejected by an RBL-based restriction.</dd>
-<dt><code>multi_recipient_bounce_reject_code (550)</code></dt>
-<dd>The numerical Postfix SMTP server response code when a remote SMTP client request is blocked by the reject_multi_recipient_bounce restriction.</dd>
-<dt><code>rbl_reply_maps (empty)</code></dt>
-<dd>Optional lookup tables with RBL response templates.</dd></dl>
-<p> Available in Postfix version 2.6 and later:</p>
-<dl>
-<dt><code>access_map_defer_code (450)</code></dt>
-<dd>The numerical Postfix SMTP server response code for an <code><a href="/docs/linux/man/5-access/">access</a></code>(5) map &quot;defer&quot; action, including &quot;defer_if_permit&quot; or &quot;defer_if_reject&quot;.</dd>
-<dt><code>reject_tempfail_action (defer_if_permit)</code></dt>
-<dd>The Postfix SMTP server&#8217;s action when a reject-type restriction fails due to a temporary error condition.</dd>
-<dt><code>unknown_helo_hostname_tempfail_action ($reject_tempfail_action)</code></dt>
-<dd>The Postfix SMTP server&#8217;s action when reject_unknown_helo_hostname fails due to an temporary error condition.</dd>
-<dt><code>unknown_address_tempfail_action ($reject_tempfail_action)</code></dt>
-<dd>The Postfix SMTP server&#8217;s action when reject_unknown_sender_domain or reject_unknown_recipient_domain fail due to a temporary error condition.</dd></dl>
-<h2>Miscellaneous Controls</h2>
-<dl>
-<dt><code>config_directory (see &#8216;postconf -d&#8217; output)</code></dt>
-<dd>The default location of the Postfix main.cf and master.cf configuration files.</dd>
-<dt><code>daemon_timeout (18000s)</code></dt>
-<dd>How much time a Postfix daemon process may take to handle a request before it is terminated by a built-in watchdog timer.</dd>
-<dt><code>command_directory (see &#8216;postconf -d&#8217; output)</code></dt>
-<dd>The location of all postfix administrative commands.</dd>
-<dt><code>double_bounce_sender (double-bounce)</code></dt>
-<dd>The sender address of postmaster notifications that are generated by the mail system.</dd>
-<dt><code>ipc_timeout (3600s)</code></dt>
-<dd>The time limit for sending or receiving information over an internal communication channel.</dd>
-<dt><code>mail_name (Postfix)</code></dt>
-<dd>The mail system name that is displayed in Received: headers, in the SMTP greeting banner, and in bounced mail.</dd>
-<dt><code>mail_owner (postfix)</code></dt>
-<dd>The UNIX system account that owns the Postfix queue and most Postfix daemon processes.</dd>
-<dt><code>max_idle (100s)</code></dt>
-<dd>The maximum amount of time that an idle Postfix daemon process waits for an incoming connection before terminating voluntarily.</dd>
-<dt><code>max_use (100)</code></dt>
-<dd>The maximal number of incoming connections that a Postfix daemon process will service before terminating voluntarily.</dd>
-<dt><code>myhostname (see &#8216;postconf -d&#8217; output)</code></dt>
-<dd>The internet hostname of this mail system.</dd>
-<dt><code>mynetworks (see &#8216;postconf -d&#8217; output)</code></dt>
-<dd>The list of &quot;trusted&quot; remote SMTP clients that have more privileges than &quot;strangers&quot;.</dd>
-<dt><code>myorigin ($myhostname)</code></dt>
-<dd>The domain name that locally-posted mail appears to come from, and that locally posted mail is delivered to.</dd>
-<dt><code>process_id (read-only)</code></dt>
-<dd>The process ID of a Postfix command or daemon process.</dd>
-<dt><code>process_name (read-only)</code></dt>
-<dd>The process name of a Postfix command or daemon process.</dd>
-<dt><code>queue_directory (see &#8216;postconf -d&#8217; output)</code></dt>
-<dd>The location of the Postfix top-level queue directory.</dd>
-<dt><code>recipient_delimiter (empty)</code></dt>
-<dd>The separator between user names and address extensions (user+foo).</dd>
-<dt><code>smtpd_banner ($myhostname ESMTP $mail_name)</code></dt>
-<dd>The text that follows the 220 status code in the SMTP greeting banner.</dd>
-<dt><code>syslog_facility (mail)</code></dt>
-<dd>The syslog facility of Postfix logging.</dd>
-<dt><code>syslog_name (see &#8216;postconf -d&#8217; output)</code></dt>
-<dd>The mail system name that is prepended to the process name in syslog records, so that &quot;smtpd&quot; becomes, for example, &quot;postfix/smtpd&quot;.</dd></dl>
-<p> Available in Postfix version 2.2 and later:</p>
-<dl>
-<dt><code>smtpd_forbidden_commands (CONNECT, GET, POST)</code></dt>
-<dd>List of commands that cause the Postfix SMTP server to immediately terminate the session with a 221 code.</dd></dl>
-<p> Available in Postfix version 2.5 and later:</p>
-<dl>
-<dt><code>smtpd_client_port_logging (no)</code></dt>
-<dd>Enable logging of the remote SMTP client port in addition to the hostname and IP address.</dd></dl>
-<h2>See Also</h2>
-<pre><a href="//www.systutorials.com/docs/linux/man/8-anvil/">anvil</a>(8), connection/rate limiting
-<a href="//www.systutorials.com/docs/linux/man/8-cleanup/">cleanup</a>(8), message canonicalization
-<a href="//www.systutorials.com/docs/linux/man/8-tlsmgr/">tlsmgr</a>(8), TLS session and PRNG management
-<a href="//www.systutorials.com/docs/linux/man/8-trivial-rewrite/">trivial-rewrite</a>(8), address resolver
-<a href="//www.systutorials.com/docs/linux/man/8-verify/">verify</a>(8), address verification service
-<a href="//www.systutorials.com/docs/linux/man/5-postconf/">postconf</a>(5), configuration parameters
-<a href="//www.systutorials.com/docs/linux/man/5-master/">master</a>(5), generic daemon options
-<a href="//www.systutorials.com/docs/linux/man/8-master/">master</a>(8), process manager
-syslogd(8), system logging</pre>
-<h2>Readme Files</h2>
-<p>Use &quot;<code>postconf readme_directory</code>&quot; or &quot;<code>postconf html_directory</code>&quot; to locate this information. </p>
+<dl> 
+<dt><b>access_map_reject_code (554)</b></dt> 
+<dd>The numerical Postfix SMTP server response code for an <b><a href="/docs/linux/man/5-access/">access</a></b>(5) map &quot;reject&quot; action.</dd> 
+<dt><b>defer_code (450)</b></dt> 
+<dd>The numerical Postfix SMTP server response code when a remote SMTP client request is rejected by the &quot;defer&quot; restriction.</dd> 
+<dt><b>invalid_hostname_reject_code (501)</b></dt> 
+<dd>The numerical Postfix SMTP server response code when the client HELO or EHLO command parameter is rejected by the reject_invalid_helo_hostname restriction.</dd> 
+<dt><b>maps_rbl_reject_code (554)</b></dt> 
+<dd>The numerical Postfix SMTP server response code when a remote SMTP client request is blocked by the reject_rbl_client, reject_rhsbl_client, reject_rhsbl_reverse_client, reject_rhsbl_sender or reject_rhsbl_recipient restriction.</dd> 
+<dt><b>non_fqdn_reject_code (504)</b></dt> 
+<dd>The numerical Postfix SMTP server reply code when a client request is rejected by the reject_non_fqdn_helo_hostname, reject_non_fqdn_sender or reject_non_fqdn_recipient restriction.</dd> 
+<dt><b>plaintext_reject_code (450)</b></dt> 
+<dd>The numerical Postfix SMTP server response code when a request is rejected by the <b>reject_plaintext_session</b> restriction.</dd> 
+<dt><b>reject_code (554)</b></dt> 
+<dd>The numerical Postfix SMTP server response code when a remote SMTP client request is rejected by the &quot;reject&quot; restriction.</dd> 
+<dt><b>relay_domains_reject_code (554)</b></dt> 
+<dd>The numerical Postfix SMTP server response code when a client request is rejected by the reject_unauth_destination recipient restriction.</dd> 
+<dt><b>unknown_address_reject_code (450)</b></dt> 
+<dd>The numerical response code when the Postfix SMTP server rejects a sender or recipient address because its domain is unknown.</dd> 
+<dt><b>unknown_client_reject_code (450)</b></dt> 
+<dd>The numerical Postfix SMTP server response code when a client without valid address &lt;=&gt; name mapping is rejected by the reject_unknown_client_hostname restriction.</dd> 
+<dt><b>unknown_hostname_reject_code (450)</b></dt> 
+<dd>The numerical Postfix SMTP server response code when the hostname specified with the HELO or EHLO command is rejected by the reject_unknown_helo_hostname restriction.</dd>
+</dl>
+<p>Available in Postfix version 2.0 and later:</p>
+<dl> 
+<dt><b>default_rbl_reply (see 'postconf -d' output)</b></dt> 
+<dd>The default Postfix SMTP server response template for a request that is rejected by an RBL-based restriction.</dd> 
+<dt><b>multi_recipient_bounce_reject_code (550)</b></dt> 
+<dd>The numerical Postfix SMTP server response code when a remote SMTP client request is blocked by the reject_multi_recipient_bounce restriction.</dd> 
+<dt><b>rbl_reply_maps (empty)</b></dt> 
+<dd>Optional lookup tables with RBL or RHSBL response templates.</dd>
+</dl>
+<p>Available in Postfix version 2.6 and later:</p>
+<dl> 
+<dt><b>access_map_defer_code (450)</b></dt> 
+<dd>The numerical Postfix SMTP server response code for an <b><a href="/docs/linux/man/5-access/">access</a></b>(5) map &quot;defer&quot; action, including &quot;defer_if_permit&quot; or &quot;defer_if_reject&quot;.</dd> 
+<dt><b>reject_tempfail_action (defer_if_permit)</b></dt> 
+<dd>The Postfix SMTP server's action when a reject-type restriction fails due to a temporary error condition.</dd> 
+<dt><b>unknown_helo_hostname_tempfail_action ($reject_tempfail_action)</b></dt> 
+<dd>The Postfix SMTP server's action when reject_unknown_helo_hostname fails due to a temporary error condition.</dd> 
+<dt><b>unknown_address_tempfail_action ($reject_tempfail_action)</b></dt> 
+<dd>The Postfix SMTP server's action when reject_unknown_sender_domain or reject_unknown_recipient_domain fail due to a temporary error condition.</dd>
+</dl> <h2>MISCELLANEOUS CONTROLS</h2>
+<pre></pre>
+<dl> 
+<dt><b>config_directory (see 'postconf -d' output)</b></dt> 
+<dd>The default location of the Postfix main.cf and master.cf configuration files.</dd> 
+<dt><b>daemon_timeout (18000s)</b></dt> 
+<dd>How much time a Postfix daemon process may take to handle a request before it is terminated by a built-in watchdog timer.</dd> 
+<dt><b>command_directory (see 'postconf -d' output)</b></dt> 
+<dd>The location of all postfix administrative commands.</dd> 
+<dt><b>double_bounce_sender (double-bounce)</b></dt> 
+<dd>The sender address of postmaster notifications that are generated by the mail system.</dd> 
+<dt><b>ipc_timeout (3600s)</b></dt> 
+<dd>The time limit for sending or receiving information over an internal communication channel.</dd> 
+<dt><b>mail_name (Postfix)</b></dt> 
+<dd>The mail system name that is displayed in Received: headers, in the SMTP greeting banner, and in bounced mail.</dd> 
+<dt><b>mail_owner (postfix)</b></dt> 
+<dd>The UNIX system account that owns the Postfix queue and most Postfix daemon processes.</dd> 
+<dt><b>max_idle (100s)</b></dt> 
+<dd>The maximum amount of time that an idle Postfix daemon process waits for an incoming connection before terminating voluntarily.</dd> 
+<dt><b>max_use (100)</b></dt> 
+<dd>The maximal number of incoming connections that a Postfix daemon process will service before terminating voluntarily.</dd> 
+<dt><b>myhostname (see 'postconf -d' output)</b></dt> 
+<dd>The internet hostname of this mail system.</dd> 
+<dt><b>mynetworks (see 'postconf -d' output)</b></dt> 
+<dd>The list of &quot;trusted&quot; remote SMTP clients that have more privileges than &quot;strangers&quot;.</dd> 
+<dt><b>myorigin ($myhostname)</b></dt> 
+<dd>The domain name that locally-posted mail appears to come from, and that locally posted mail is delivered to.</dd> 
+<dt><b>process_id (read-only)</b></dt> 
+<dd>The process ID of a Postfix command or daemon process.</dd> 
+<dt><b>process_name (read-only)</b></dt> 
+<dd>The process name of a Postfix command or daemon process.</dd> 
+<dt><b>queue_directory (see 'postconf -d' output)</b></dt> 
+<dd>The location of the Postfix top-level queue directory.</dd> 
+<dt><b>recipient_delimiter (empty)</b></dt> 
+<dd>The set of characters that can separate an email address localpart, user name, or a .forward file name from its extension.</dd> 
+<dt><b>smtpd_banner ($myhostname ESMTP $mail_name)</b></dt> 
+<dd>The text that follows the 220 status code in the SMTP greeting banner.</dd> 
+<dt><b>syslog_facility (mail)</b></dt> 
+<dd>The syslog facility of Postfix logging.</dd> 
+<dt><b>syslog_name (see 'postconf -d' output)</b></dt> 
+<dd>A prefix that is prepended to the process name in syslog records, so that, for example, &quot;smtpd&quot; becomes &quot;prefix/smtpd&quot;.</dd>
+</dl>
+<p>Available in Postfix version 2.2 and later:</p>
+<dl> 
+<dt><b>smtpd_forbidden_commands (CONNECT GET POST regexp:{{/^[^A-Z]/ Bogus}})</b></dt> 
+<dd>List of commands that cause the Postfix SMTP server to immediately terminate the session with a 221 code.</dd>
+</dl>
+<p>Available in Postfix version 2.5 and later:</p>
+<dl> 
+<dt><b>smtpd_client_port_logging (no)</b></dt> 
+<dd>Enable logging of the remote SMTP client port in addition to the hostname and IP address.</dd>
+</dl>
+<p>Available in Postfix 3.3 and later:</p>
+<dl> 
+<dt><b>service_name (read-only)</b></dt> 
+<dd>The master.cf service name of a Postfix daemon process.</dd>
+</dl>
+<p>Available in Postfix 3.4 and later:</p>
+<dl> 
+<dt><b>smtpd_reject_footer_maps (empty)</b></dt> 
+<dd>Lookup tables, indexed by the complete Postfix SMTP server 4xx or 5xx response, with reject footer templates.</dd>
+</dl>
+<p>Available in Postfix 3.10 and later:</p>
+<dl> 
+<dt><b>smtpd_hide_client_session (no)</b></dt> 
+<dd>Do not include SMTP client session information in the Postfix SMTP server's Received: message header.</dd>
+</dl>
+<p>Available in Postfix version 3.11 and later:</p>
+<dl> 
+<dt><b>smtpd_reject_filter_maps (empty)</b></dt> 
+<dd>An optional filter that can replace a reject response from the Postfix SMTP server itself, or from a program that replies through the Postfix SMTP server.</dd>
+</dl> <h2>SEE ALSO</h2>
+<pre>anvil(8), connection/rate limiting
+cleanup(8), message canonicalization
+tlsmgr(8), TLS session and PRNG management
+trivial-rewrite(8), address resolver
+verify(8), address verification service
+postconf(5), configuration parameters
+master(5), generic daemon options
+master(8), process manager
+postlogd(8), Postfix logging
+syslogd(8), system logging</pre> <h2>README FILES</h2>
+<pre></pre>
+<p>Use &quot;<b>postconf readme_directory</b>&quot; or &quot;<b>postconf html_directory</b>&quot; to locate this information.</p>
 <pre>ADDRESS_CLASS_README, blocking unknown hosted or relay recipients
-ADDRESS_REWRITING_README Postfix address manipulation
+ADDRESS_REWRITING_README, Postfix address manipulation
+BDAT_README, Postfix CHUNKING support
 FILTER_README, external after-queue content filter
 LOCAL_RECIPIENT_README, blocking unknown local recipients
 MILTER_README, before-queue mail filter applications
@@ -639,14 +886,19 @@ SASL_README, Postfix SASL howto
 TLS_README, Postfix STARTTLS howto
 VERP_README, Postfix XVERP extension
 XCLIENT_README, Postfix XCLIENT extension
-XFORWARD_README, Postfix XFORWARD extension</pre>
-<h2>License</h2>
-<p>The Secure Mailer license must be distributed with this software.</p>
-<h2>Author(S)</h2>
+XFORWARD_README, Postfix XFORWARD extension</pre> <h2>LICENSE</h2>
+<pre></pre>
+<p>The Secure Mailer license must be distributed with this software.</p> <h2>AUTHOR(S)</h2>
 <pre>Wietse Venema
 IBM T.J. Watson Research
 P.O. Box 704
 Yorktown Heights, NY 10598, USA
+Wietse Venema
+Google, Inc.
+111 8th Avenue
+New York, NY 10011, USA
+Wietse Venema
+porcupine.org
 SASL support originally by:
 Till Franke
 SuSE Rhein/Main AG

@@ -51250,7 +51250,7 @@
 {"id": 346149, "section": "8", "name": "mrtg_selinux", "url": "/docs/linux/man/8-mrtg_selinux/", "title": "mrtg_selinux(8)", "description": "mrtg_selinux – Security Enhanced Linux Policy for the mrtg processes"}
 {"id": 346150, "section": "8", "name": "mscan_selinux", "url": "/docs/linux/man/8-mscan_selinux/", "title": "mscan_selinux(8)", "description": "mscan_selinux – Security Enhanced Linux Policy for the mscan processes"}
 {"id": 346151, "section": "8", "name": "msgsnarf", "url": "/docs/linux/man/8-msgsnarf/", "title": "msgsnarf(8)", "description": "msgsnarf – sniff chat messages"}
-{"id": 346152, "section": "8", "name": "mtr-packet", "url": "/docs/linux/man/8-mtr-packet/", "title": "mtr-packet(8)", "description": ""}
+{"id": 346152, "section": "8", "name": "mtr-packet", "url": "/docs/linux/man/8-mtr-packet/", "title": "mtr-packet(8)", "description": "mtr-packet – send and receive network probes"}
 {"id": 346153, "section": "8", "name": "mtr", "url": "/docs/linux/man/8-mtr/", "title": "mtr(8)", "description": "mtr – a network diagnostic tool"}
 {"id": 346154, "section": "8", "name": "multipath", "url": "/docs/linux/man/8-multipath/", "title": "multipath(8)", "description": "multipath – Device mapper target autoconfig"}
 {"id": 346155, "section": "8", "name": "multipathd", "url": "/docs/linux/man/8-multipathd/", "title": "multipathd(8)", "description": "multipathd – multipath daemon"}
@@ -52671,7 +52671,7 @@
 {"id": 347571, "section": "8", "name": "smpquery", "url": "/docs/linux/man/8-smpquery/", "title": "smpquery(8)", "description": "SMPQUERY –"}
 {"id": 347572, "section": "8", "name": "smrsh", "url": "/docs/linux/man/8-smrsh/", "title": "smrsh(8)", "description": "smrsh – restricted shell for sendmail"}
 {"id": 347573, "section": "8", "name": "smsd_selinux", "url": "/docs/linux/man/8-smsd_selinux/", "title": "smsd_selinux(8)", "description": "smsd_selinux – Security Enhanced Linux Policy for the smsd processes"}
-{"id": 347574, "section": "8", "name": "smtp", "url": "/docs/linux/man/8-smtp/", "title": "smtp(8)", "description": "smtp – Postfix SMTP+LMTP client"}
+{"id": 347574, "section": "8", "name": "smtp", "url": "/docs/linux/man/8-smtp/", "title": "smtp(8)", "description": "smtp, lmtp – Postfix SMTP+LMTP client"}
 {"id": 347575, "section": "8", "name": "smtpctl", "url": "/docs/linux/man/8-smtpctl/", "title": "smtpctl(8)", "description": "smtpctl, mailq – control the Simple Mail Transfer Protocol daemon"}
 {"id": 347576, "section": "8", "name": "smtpd-opensmtpd", "url": "/docs/linux/man/8-smtpd-opensmtpd/", "title": "smtpd-opensmtpd(8)", "description": "smtpd – Simple Mail Transfer Protocol daemon"}
 {"id": 347577, "section": "8", "name": "smtpd", "url": "/docs/linux/man/8-smtpd/", "title": "smtpd(8)", "description": "smtpd – Postfix SMTP server"}
