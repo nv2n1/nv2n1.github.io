@@ -8187,14 +8187,14 @@
 {"id": 299237, "section": "1", "name": "nvme-resv-release", "url": "/docs/linux/man/1-nvme-resv-release/", "title": "nvme-resv-release(1)", "description": "nvme-resv-release – Release an nvme reservation"}
 {"id": 299238, "section": "1", "name": "nvme-resv-report", "url": "/docs/linux/man/1-nvme-resv-report/", "title": "nvme-resv-report(1)", "description": "nvme-resv-report – Send NVMe Reservation Report, parse the result"}
 {"id": 299239, "section": "1", "name": "nvme-security-recv", "url": "/docs/linux/man/1-nvme-security-recv/", "title": "nvme-security-recv(1)", "description": "nvme-security-recv – Security Recv command"}
-{"id": 299240, "section": "1", "name": "nvme-security-send", "url": "/docs/linux/man/1-nvme-security-send/", "title": "nvme-security-send(1)", "description": ""}
-{"id": 299241, "section": "1", "name": "nvme-set-feature", "url": "/docs/linux/man/1-nvme-set-feature/", "title": "nvme-set-feature(1)", "description": ""}
-{"id": 299242, "section": "1", "name": "nvme-show-regs", "url": "/docs/linux/man/1-nvme-show-regs/", "title": "nvme-show-regs(1)", "description": ""}
-{"id": 299243, "section": "1", "name": "nvme-smart-log", "url": "/docs/linux/man/1-nvme-smart-log/", "title": "nvme-smart-log(1)", "description": ""}
-{"id": 299244, "section": "1", "name": "nvme-subsystem-reset", "url": "/docs/linux/man/1-nvme-subsystem-reset/", "title": "nvme-subsystem-reset(1)", "description": ""}
-{"id": 299245, "section": "1", "name": "nvme-write-uncor", "url": "/docs/linux/man/1-nvme-write-uncor/", "title": "nvme-write-uncor(1)", "description": ""}
-{"id": 299246, "section": "1", "name": "nvme-write-zeroes", "url": "/docs/linux/man/1-nvme-write-zeroes/", "title": "nvme-write-zeroes(1)", "description": ""}
-{"id": 299247, "section": "1", "name": "nvme-write", "url": "/docs/linux/man/1-nvme-write/", "title": "nvme-write(1)", "description": ""}
+{"id": 299240, "section": "1", "name": "nvme-security-send", "url": "/docs/linux/man/1-nvme-security-send/", "title": "nvme-security-send(1)", "description": "nvme-security-send – Security Send command"}
+{"id": 299241, "section": "1", "name": "nvme-set-feature", "url": "/docs/linux/man/1-nvme-set-feature/", "title": "nvme-set-feature(1)", "description": "nvme-set-feature – Sets an NVMe feature, returns applicable results"}
+{"id": 299242, "section": "1", "name": "nvme-show-regs", "url": "/docs/linux/man/1-nvme-show-regs/", "title": "nvme-show-regs(1)", "description": "nvme-show-regs – Reads and shows the defined NVMe controller registers for NVMe over PCIe or the controller properties for NVMe over Fabrics."}
+{"id": 299243, "section": "1", "name": "nvme-smart-log", "url": "/docs/linux/man/1-nvme-smart-log/", "title": "nvme-smart-log(1)", "description": "nvme-smart-log – Send NVMe SMART log page request, returns result and log"}
+{"id": 299244, "section": "1", "name": "nvme-subsystem-reset", "url": "/docs/linux/man/1-nvme-subsystem-reset/", "title": "nvme-subsystem-reset(1)", "description": "nvme-subsystem-reset – Reset the nvme subsystem."}
+{"id": 299245, "section": "1", "name": "nvme-write-uncor", "url": "/docs/linux/man/1-nvme-write-uncor/", "title": "nvme-write-uncor(1)", "description": "nvme-write-uncor – Send an NVMe write uncorrectable command, return results"}
+{"id": 299246, "section": "1", "name": "nvme-write-zeroes", "url": "/docs/linux/man/1-nvme-write-zeroes/", "title": "nvme-write-zeroes(1)", "description": "nvme-write-zeroes – Send an NVMe write zeroes command, return results"}
+{"id": 299247, "section": "1", "name": "nvme-write", "url": "/docs/linux/man/1-nvme-write/", "title": "nvme-write(1)", "description": "nvme-write – Send an NVMe write command, provide results"}
 {"id": 299248, "section": "1", "name": "nvme", "url": "/docs/linux/man/1-nvme/", "title": "nvme(1)", "description": "nvme – the NVMe storage command line interface utility (nvme-cli)"}
 {"id": 299249, "section": "1", "name": "nvzoom", "url": "/docs/linux/man/1-nvzoom/", "title": "nvzoom(1)", "description": "NVIDIA – manual page for NVIDIA Texture Tools – Copyright NVIDIA Corporation 2007"}
 {"id": 299250, "section": "1", "name": "nwauth", "url": "/docs/linux/man/1-nwauth/", "title": "nwauth(1)", "description": "nwauth – Verify username/password"}
@@ -9187,7 +9187,7 @@
 {"id": 300240, "section": "1", "name": "pg_config", "url": "/docs/linux/man/1-pg_config/", "title": "pg_config(1)", "description": "pg_config – retrieve information about the installed version of PostgreSQL"}
 {"id": 300241, "section": "1", "name": "pg_controldata", "url": "/docs/linux/man/1-pg_controldata/", "title": "pg_controldata(1)", "description": "pg_controldata – display control information of a PostgreSQL database cluster"}
 {"id": 300242, "section": "1", "name": "pg_ctl", "url": "/docs/linux/man/1-pg_ctl/", "title": "pg_ctl(1)", "description": "pg_ctl – initialize, start, stop, or control a PostgreSQL server"}
-{"id": 300243, "section": "1", "name": "pg_dump", "url": "/docs/linux/man/1-pg_dump/", "title": "pg_dump(1)", "description": "pg_dump – extract a PostgreSQL database into a script file or other archive file"}
+{"id": 300243, "section": "1", "name": "pg_dump", "url": "/docs/linux/man/1-pg_dump/", "title": "pg_dump(1)", "description": "pg_dump – export a PostgreSQL database as an SQL script or to other formats"}
 {"id": 300244, "section": "1", "name": "pg_dumpall", "url": "/docs/linux/man/1-pg_dumpall/", "title": "pg_dumpall(1)", "description": "pg_dumpall – extract a PostgreSQL database cluster into a script file"}
 {"id": 300245, "section": "1", "name": "pg_receivexlog", "url": "/docs/linux/man/1-pg_receivexlog/", "title": "pg_receivexlog(1)", "description": "pg_receivexlog – streams transaction logs from a PostgreSQL cluster"}
 {"id": 300246, "section": "1", "name": "pg_resetxlog", "url": "/docs/linux/man/1-pg_resetxlog/", "title": "pg_resetxlog(1)", "description": "pg_resetxlog – reset the write-ahead log and other control information of a PostgreSQL database cluster"}
@@ -10406,10 +10406,10 @@
 {"id": 301462, "section": "1", "name": "recountdiff", "url": "/docs/linux/man/1-recountdiff/", "title": "recountdiff(1)", "description": "recountdiff – recompute patch counts and offsets"}
 {"id": 301463, "section": "1", "name": "red", "url": "/docs/linux/man/1-red/", "title": "red(1)", "description": "ed – line-oriented text editor"}
 {"id": 301464, "section": "1", "name": "rediff", "url": "/docs/linux/man/1-rediff/", "title": "rediff(1)", "description": "rediff, editdiff – fix offsets and counts of a hand-edited diff"}
-{"id": 301465, "section": "1", "name": "redis-benchmark", "url": "/docs/linux/man/1-redis-benchmark/", "title": "redis-benchmark(1)", "description": "redis-benchmark – Redis benchmark"}
-{"id": 301466, "section": "1", "name": "redis-check-aof", "url": "/docs/linux/man/1-redis-check-aof/", "title": "redis-check-aof(1)", "description": "redis-check-aof – Redis AOF file checker and repairer"}
-{"id": 301467, "section": "1", "name": "redis-check-rdb", "url": "/docs/linux/man/1-redis-check-rdb/", "title": "redis-check-rdb(1)", "description": "redis-check-aof – Redis RDB file checker"}
-{"id": 301468, "section": "1", "name": "redis-cli", "url": "/docs/linux/man/1-redis-cli/", "title": "redis-cli(1)", "description": "redis-cli – Redis client"}
+{"id": 301465, "section": "1", "name": "redis-benchmark", "url": "/docs/linux/man/1-redis-benchmark/", "title": "redis-benchmark(1)", "description": "redis-benchmark – Benechmark a Redis instance"}
+{"id": 301466, "section": "1", "name": "redis-check-aof", "url": "/docs/linux/man/1-redis-check-aof/", "title": "redis-check-aof(1)", "description": "redis-check-aof – Check integrity of a Redis .AOF file"}
+{"id": 301467, "section": "1", "name": "redis-check-rdb", "url": "/docs/linux/man/1-redis-check-rdb/", "title": "redis-check-rdb(1)", "description": "redis-check-rdb – Check integrity of Redis dumped database file"}
+{"id": 301468, "section": "1", "name": "redis-cli", "url": "/docs/linux/man/1-redis-cli/", "title": "redis-cli(1)", "description": "redis-cli – Command-line client to redis-server"}
 {"id": 301469, "section": "1", "name": "redis-server", "url": "/docs/linux/man/1-redis-server/", "title": "redis-server(1)", "description": "redis-server, redis-sentinel – Redis server"}
 {"id": 301470, "section": "1", "name": "redland-config", "url": "/docs/linux/man/1-redland-config/", "title": "redland-config(1)", "description": "redland-config – script to get information about the installed version of Redland"}
 {"id": 301471, "section": "1", "name": "redland-db-upgrade", "url": "/docs/linux/man/1-redland-db-upgrade/", "title": "redland-db-upgrade(1)", "description": "redland-db-upgrade – upgrade older Redland databases to 0.9.12 format"}
