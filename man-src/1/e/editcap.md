@@ -8,144 +8,127 @@ url: "/docs/linux/man/1-editcap/"
 description: "editcap – Edit and/or translate the format of capture files"
 ---
 
-<p> editcap &#8211; Edit and/or translate the format of capture files </p>
-<h2>SYNOPSIS</h2>
-<p> <code>editcap</code> [&nbsp;<code>-A</code>&nbsp;&lt;start time&gt;&nbsp;] [&nbsp;<code>-B</code>&nbsp;&lt;stop time&gt;&nbsp;] [&nbsp;<code>-c</code>&nbsp;&lt;packets per file&gt;&nbsp;] [&nbsp;<code>-C</code>&nbsp;&lt;choplen&gt;&nbsp;] [&nbsp;<code>-E</code>&nbsp;&lt;error probability&gt;&nbsp;] [&nbsp;<code>-F</code>&nbsp;&lt;file format&gt;&nbsp;] [&nbsp;<code>-h</code>&nbsp;] [&nbsp;<code>-i</code>&nbsp;&lt;seconds per file&gt;&nbsp;] [&nbsp;<code>-r</code>&nbsp;] [&nbsp;<code>-s</code>&nbsp;&lt;snaplen&gt;&nbsp;] [&nbsp;<code>-S</code>&nbsp;&lt;strict time adjustment&gt;&nbsp;] [&nbsp;<code>-t</code>&nbsp;&lt;time adjustment&gt;&nbsp;] [&nbsp;<code>-T</code>&nbsp;&lt;encapsulation type&gt;&nbsp;] [&nbsp;<code>-v</code>&nbsp;] <i>infile</i> <i>outfile</i> [&nbsp;<i>packet#</i>[-<i>packet#</i>]&nbsp;&#8230;&nbsp;] </p>
-<p> <code>editcap</code> &nbsp;<code>-d</code>&nbsp; | &nbsp;<code>-D</code>&nbsp;&lt;dup window&gt;&nbsp; | &nbsp;<code>-w</code>&nbsp;&lt;dup time window&gt;&nbsp; [&nbsp;<code>-v</code>&nbsp;] <i>infile</i> <i>outfile</i></p>
-<h2>DESCRIPTION</h2>
-<p> <code>Editcap</code> is a program that reads some or all of the captured packets from the <i>infile</i>, optionally converts them in various ways and writes the resulting packets to the capture <i>outfile</i> (or outfiles). </p>
-<p> By default, it reads all packets from the <i>infile</i> and writes them to the <i>outfile</i> in pcap file format. </p>
-<p> An optional list of packet numbers can be specified on the command tail; individual packet numbers separated by whitespace and/or ranges of packet numbers can be specified as <i>start</i>&#8211;<i>end</i>, referring to all packets from <i>start</i> to <i>end</i>. By default the selected packets with those numbers will <i>not</i> be written to the capture file. If the <code>-r</code> flag is specified, the whole packet selection is reversed; in that case <i>only</i> the selected packets will be written to the capture file. </p>
-<p> <code>Editcap</code> can also be used to remove duplicate packets. Several different options (<code>-d</code>, <code>-D</code> and <code>-w</code>) are used to control the packet window or relative time window to be used for duplicate comparison. </p>
-<p> <code>Editcap</code> is able to detect, read and write the same capture files that are supported by <code>Wireshark</code>. The input file doesn&#8217;t need a specific filename extension; the file format and an optional gzip compression will be automatically detected. Near the beginning of the DESCRIPTION section of <i><a href="/docs/linux/man/1-wireshark/">wireshark</a></i>(1) or &lt;<a rel="nofollow" href="http://www.wireshark.org/docs/man-pages/wireshark.html">http://www.wireshark.org/docs/man-pages/wireshark.html</a>&gt; is a detailed description of the way <code>Wireshark</code> handles this, which is the same way <code>Editcap</code> handles this. </p>
-<p> <code>Editcap</code> can write the file in several output formats. The <code>-F</code> flag can be used to specify the format in which to write the capture file; <code>editcap -F</code> provides a list of the available output formats.</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt>-A &lt;start time&gt;</dt>
-<dd> Saves only the packets whose timestamp is on or after start time. The time is given in the following format YYYY-MM-DD HH:MM:SS</dd>
-<dt>-B &lt;stop time&gt;</dt>
-<dd> Saves only the packets whose timestamp is before stop time. The time is given in the following format YYYY-MM-DD HH:MM:SS</dd>
-<dt>-c &lt;packets per file&gt;</dt>
-<dd> Splits the packet output to different files based on uniform packet counts with a maximum of &lt;packets per file&gt; each. Each output file will be created with a suffix -nnnnn, starting with 00000. If the specified number of packets is written to the output file, the next output file is opened. The default is to use a single output file.</dd>
-<dt>-C &lt;choplen&gt;</dt>
-<dd> Sets the chop length to use when writing the packet data. Each packet is chopped by a few &lt;choplen&gt; bytes of data. Positive values chop at the packet beginning while negative values chop at the packet end. </dd>
-<p> This is useful for chopping headers for decapsulation of an entire capture or in the rare case that the conversion between two file formats leaves some random bytes at the end of each packet.</p>
-<dt>-d</dt>
-<dd> Attempts to remove duplicate packets. The length and MD5 hash of the current packet are compared to the previous four (4) packets. If a match is found, the current packet is skipped. This option is equivalent to using the option <code>-D 5</code>.</dd>
-<dt>-D &lt;dup window&gt;</dt>
-<dd> Attempts to remove duplicate packets. The length and MD5 hash of the current packet are compared to the previous &lt;dup window&gt; &#8211; 1 packets. If a match is found, the current packet is skipped. </dd>
-<p> The use of the option <code>-D 0</code> combined with the <code>-v</code> option is useful in that each packet&#8217;s Packet number, Len and MD5 Hash will be printed to standard out. This verbose output (specifically the MD5 hash strings) can be useful in scripts to identify duplicate packets across trace files. </p>
-<p> The &lt;dup window&gt; is specified as an integer value between 0 and 1000000 (inclusive). </p>
-<p> NOTE: Specifying large &lt;dup window&gt; values with large tracefiles can result in very long processing times for <code>editcap</code>.</p>
-<dt>-E &lt;error probability&gt;</dt>
-<dd> Sets the probability that bytes in the output file are randomly changed. <code>Editcap</code> uses that probability (between 0.0 and 1.0 inclusive) to apply errors to each data byte in the file. For instance, a probability of 0.02 means that each byte has a 2% chance of having an error. </dd>
-<p> This option is meant to be used for fuzz-testing protocol dissectors.</p>
-<dt>-F &lt;file format&gt;</dt>
-<dd> Sets the file format of the output capture file. <code>Editcap</code> can write the file in several formats, <code>editcap -F</code> provides a list of the available output formats. The default is the <code>pcap</code> format.</dd>
-<dt>-h</dt>
-<dd> Prints the version and options and exits.</dd>
-<dt>-i &lt;seconds per file&gt;</dt>
-<dd> Splits the packet output to different files based on uniform time intervals using a maximum interval of &lt;seconds per file&gt; each. Each output file will be created with a suffix -nnnnn, starting with 00000. If packets for the specified time interval are written to the output file, the next output file is opened. The default is to use a single output file.</dd>
-<dt>-r</dt>
-<dd> Reverse the packet selection. Causes the packets whose packet numbers are specified on the command line to be written to the output capture file, instead of discarding them.</dd>
-<dt>-s &lt;snaplen&gt;</dt>
-<dd> Sets the snapshot length to use when writing the data. If the <code>-s</code> flag is used to specify a snapshot length, packets in the input file with more captured data than the specified snapshot length will have only the amount of data specified by the snapshot length written to the output file. </dd>
-<p> This may be useful if the program that is to read the output file cannot handle packets larger than a certain size (for example, the versions of snoop in Solaris 2.5.1 and Solaris 2.6 appear to reject Ethernet packets larger than the standard Ethernet MTU, making them incapable of handling gigabit Ethernet captures if jumbo packets were used).</p>
-<dt>-S &lt;strict time adjustment&gt;</dt>
-<dd> Time adjust selected packets to insure strict chronological order. </dd>
-<p> The &lt;strict time adjustment&gt; value represents relative seconds specified as [-]<i>seconds</i>[<i>.fractional seconds</i>]. </p>
-<p> As the capture file is processed each packet&#8217;s absolute time is <i>possibly</i> adjusted to be equal to or greater than the previous packet&#8217;s absolute timestamp depending on the &lt;strict time adjustment&gt; value. </p>
-<p> If &lt;strict time adjustment&gt; value is 0 or greater (e.g. 0.000001) then <code>only</code> packets with a timestamp less than the previous packet will adjusted. The adjusted timestamp value will be set to be equal to the timestamp value of the previous packet plus the value of the &lt;strict time adjustment&gt; value. A &lt;strict time adjustment&gt; value of 0 will adjust the minimum number of timestamp values necessary to insure that the resulting capture file is in strict chronological order. </p>
-<p> If &lt;strict time adjustment&gt; value is specified as a negative value, then the timestamp values of <code>all</code> packets will be adjusted to be equal to the timestamp value of the previous packet plus the absolute value of the &lt;lt&gt;strict time adjustment&lt;gt&gt; value. A &lt;strict time adjustment&gt; value of -0 will result in all packets having the timestamp value of the first packet. </p>
-<p> This feature is useful when the trace file has an occasional packet with a negative delta time relative to the previous packet.</p>
-<dt>-t &lt;time adjustment&gt;</dt>
-<dd> Sets the time adjustment to use on selected packets. If the <code>-t</code> flag is used to specify a time adjustment, the specified adjustment will be applied to all selected packets in the capture file. The adjustment is specified as [-]<i>seconds</i>[<i>.fractional seconds</i>]. For example, <code>-t</code> 3600 advances the timestamp on selected packets by one hour while <code>-t</code> -0.5 reduces the timestamp on selected packets by one-half second. </dd>
-<p> This feature is useful when synchronizing dumps collected on different machines where the time difference between the two machines is known or can be estimated.</p>
-<dt>-T &lt;encapsulation type&gt;</dt>
-<dd> Sets the packet encapsulation type of the output capture file. If the <code>-T</code> flag is used to specify an encapsulation type, the encapsulation type of the output capture file will be forced to the specified type. <code>editcap -T</code> provides a list of the available types. The default type is the one appropriate to the encapsulation type of the input capture file. </dd>
-<p> Note: this merely forces the encapsulation type of the output file to be the specified type; the packet headers of the packets will not be translated from the encapsulation type of the input capture file to the specified encapsulation type (for example, it will not translate an Ethernet capture to an FDDI capture if an Ethernet capture is read and &#8216;<code>-T fddi</code>&#8216; is specified). If you need to remove/add headers from/to a packet, you will need <i><a href="/docs/linux/man/1-od/">od</a></i>(1)/<i><a href="/docs/linux/man/1-text2pcap/">text2pcap</a></i>(1).</p>
-<dt>-v</dt>
-<dd> Causes <code>editcap</code> to print verbose messages while it&#8217;s working. </dd>
-<p> Use of <code>-v</code> with the de-duplication switches of <code>-d</code>, <code>-D</code> or <code>-w</code> will cause all MD5 hashes to be printed whether the packet is skipped or not.</p>
-<dt>-w &lt;dup time window&gt;</dt>
-<dd> Attempts to remove duplicate packets. The current packet&#8217;s arrival time is compared with up to 1000000 previous packets. If the packet&#8217;s relative arrival time is <i>less than or equal to</i> the &lt;dup time window&gt; of a previous packet and the packet length and MD5 hash of the current packet are the same then the packet to skipped. The duplicate comparison test stops when the current packet&#8217;s relative arrival time is greater than &lt;dup time window&gt;. </dd>
-<p> The &lt;dup time window&gt; is specified as <i>seconds</i>[<i>.fractional seconds</i>]. </p>
-<p> The [.fractional seconds] component can be specified to nine (9) decimal places (billionths of a second) but most typical trace files have resolution to six (6) decimal places (millionths of a second). </p>
-<p> NOTE: Specifying large &lt;dup time window&gt; values with large tracefiles can result in very long processing times for <code>editcap</code>. </p>
-<p> NOTE: The <code>-w</code> option assumes that the packets are in chronological order. If the packets are NOT in chronological order then the <code>-w</code> duplication removal option may not identify some duplicates.</dl>
-<h2>EXAMPLES</h2>
-<p> To see more detailed description of the options use: </p>
-<pre>
-    editcap -h
-</pre>
-<p> To shrink the capture file by truncating the packets at 64 bytes and writing it as Sun snoop file use: </p>
-<pre>
-    editcap -s 64 -F snoop capture.pcap shortcapture.snoop
-</pre>
-<p> To delete packet 1000 from the capture file use: </p>
-<pre>
-    editcap capture.pcap sans1000.pcap 1000
-</pre>
-<p> To limit a capture file to packets from number 200 to 750 (inclusive) use: </p>
-<pre>
-    editcap -r capture.pcap small.pcap 200-750
-</pre>
-<p> To get all packets from number 1-500 (inclusive) use: </p>
-<pre>
-    editcap -r capture.pcap first500.pcap 1-500
-</pre>
-<p> or </p>
-<pre>
-    editcap capture.pcap first500.pcap 501-9999999
-</pre>
-<p> To exclude packets 1, 5, 10 to 20 and 30 to 40 from the new file use: </p>
-<pre>
-    editcap capture.pcap exclude.pcap 1 5 10-20 30-40
-</pre>
-<p> To select just packets 1, 5, 10 to 20 and 30 to 40 for the new file use: </p>
-<pre>
-    editcap -r capture.pcap select.pcap 1 5 10-20 30-40
-</pre>
-<p> To remove duplicate packets seen within the prior four frames use: </p>
-<pre>
-    editcap -d capture.pcap dedup.pcap
-</pre>
-<p> To remove duplicate packets seen within the prior 100 frames use: </p>
-<pre>
-    editcap -D 101 capture.pcap dedup.pcap
-</pre>
-<p> To remove duplicate packets seen <i>equal to or less than</i> 1/10th of a second: </p>
-<pre>
-    editcap -w 0.1 capture.pcap dedup.pcap
-</pre>
-<p> To display the MD5 hash for all of the packets (and NOT generate any real output file): </p>
-<pre>
-    editcap -v -D 0 capture.pcap /dev/null
-</pre>
-<p> or on Windows systems </p>
-<pre>
-    editcap -v -D 0 capture.pcap NUL
-</pre>
-<p> To advance the timestamps of each packet forward by 3.0827 seconds: </p>
-<pre>
-    editcap -t 3.0827 capture.pcap adjusted.pcap
-</pre>
-<p> To insure all timestamps are in strict chronological order: </p>
-<pre>
-    editcap -S 0 capture.pcap adjusted.pcap
-</pre>
-<p> To introduce 5% random errors in a capture file use: </p>
-<pre>
-    editcap -E 0.05 capture.pcap capture_error.pcap
-</pre>
-<h2>SEE ALSO</h2>
-<p> <i>pcap</i>(3), <i><a href="/docs/linux/man/1-wireshark/">wireshark</a></i>(1), <i><a href="/docs/linux/man/1-tshark/">tshark</a></i>(1), <i><a href="/docs/linux/man/1-mergecap/">mergecap</a></i>(1), <i><a href="/docs/linux/man/1-dumpcap/">dumpcap</a></i>(1), <i><a href="/docs/linux/man/1-capinfos/">capinfos</a></i>(1), <i><a href="/docs/linux/man/1-text2pcap/">text2pcap</a></i>(1), <i><a href="/docs/linux/man/1-od/">od</a></i>(1), <i><a href="/docs/linux/man/7-pcap-filter/">pcap-filter</a></i>(7) or <i><a href="/docs/linux/man/8-tcpdump/">tcpdump</a></i>(8)</p>
-<h2>NOTES</h2>
-<p> <code>Editcap</code> is part of the <code>Wireshark</code> distribution. The latest version of <code>Wireshark</code> can be found at &lt;<a rel="nofollow" href="http://www.wireshark.org">http://www.wireshark.org</a>&gt;. </p>
-<p> HTML versions of the Wireshark project man pages are available at: &lt;<a rel="nofollow" href="http://www.wireshark.org/docs/man-pages">http://www.wireshark.org/docs/man-pages</a>&gt;.</p>
-<h2>AUTHORS</h2>
-<pre><code>
-Original Author-- -- -- -- -- -- --Richard Sharpe&lt;sharpe[AT] ns.aus.com&gt;
-    Contributors-- -- -- -- -- --Guy Harris&lt;guy[AT] alum.mit.edu&gt;
-        Ulf Lamping&lt;ulf.lamping[AT] web.de&gt;
-</code></pre>
+<p>editcap – Edit and/or translate the format of capture files</p> <h2>SYNOPSIS</h2>
+<p>editcap [ -a &lt;frame:comment&gt; ] [ -A &lt;start time&gt; ] [ -B &lt;stop time&gt; ] [ -c &lt;packets per file&gt; ] [ -C [offset:]&lt;choplen&gt; ] [ -E &lt;error probability&gt; ] [ -F &lt;file format&gt; ] [ -i &lt;seconds per file&gt; ] [ -o &lt;change offset&gt; ] [ -L ] [ -r ] [ -R &lt;frame:timestamp&gt; ] [ -s &lt;snaplen&gt; ] [ -S &lt;strict time adjustment&gt; ] [ -t &lt;time adjustment&gt; ] [ -T &lt;encapsulation type&gt; ] [ -V ] [ --inject-secrets &lt;secrets type&gt;,&lt;file&gt; ] [ --discard-all-secrets ] [ --capture-comment &lt;comment&gt; ] [ --discard-capture-comment ] [ --discard-packet-comments ] [ --preserve-packet-comments ] infile outfile [ packet#[-packet#] ... ]</p><p>editcap -d -D &lt;dup window&gt; -w &lt;dup time window&gt; [ -V ] [ -I &lt;bytes to ignore&gt; ] [ --skip-radiotap-header ] [ --set-unused ] infile outfile</p><p>editcap --extract-secrets [ -V ] infile outfile</p><p>editcap -h|--help</p><p>editcap -v|--version</p><h2>DESCRIPTION</h2>
+<p><b>Editcap</b> is a program that reads some or all of the captured packets from the <i>infile</i>, optionally converts them in various ways and writes the resulting packets to the capture <i>outfile</i> (or outfiles).</p>
+<p>By default, it reads all packets from the <i>infile</i> and writes them to the <i>outfile</i> in pcapng file format. Use '-' for <i>infile</i> or <i>outfile</i> to read from standard input or write to standard output, respectively.</p>
+<p>The <b>-A</b> and <b>-B</b> option allow you to limit the time range from which packets are read from the <i>infile</i>.</p>
+<p>An optional list of packet numbers can be specified on the command tail; individual packet numbers separated by whitespace and/or ranges of packet numbers can be specified as <i>start</i>-<i>end</i>, referring to all packets from <i>start</i> to <i>end</i>. By default the selected packets with those numbers will <i>not</i> be written to the capture file. If the <b>-r</b> flag is specified, the whole packet selection is reversed; in that case <i>only</i> the selected packets will be written to the capture file.</p>
+<p><b>Editcap</b> can also be used to remove duplicate packets. Several different options (<b>-d</b>, <b>-D</b> and <b>-w</b>) are used to control the packet window or relative time window to be used for duplicate comparison.</p>
+<p><b>Editcap</b> can be used to assign comment strings to frame numbers.</p>
+<p><b>Editcap</b> is able to detect, read and write the same capture files that are supported by <b>Wireshark</b>. The input file doesn’t need a specific filename extension; the file format and an optional gzip, zstd or lz4 compression will be automatically detected. Near the beginning of the DESCRIPTION section of <a href="/docs/linux/man/1-wireshark/">wireshark</a>(1) or <i></i> &lt;https://www.wireshark.org/docs/man-pages/wireshark.html&gt; is a detailed description of the way <b>Wireshark</b> handles this, which is the same way <b>Editcap</b> handles this.</p>
+<p><b>Editcap</b> can write the file in several output formats. The <b>-F</b> flag can be used to specify the format in which to write the capture file; <b>editcap -F</b> provides a list of the available output formats. <b>Editcap</b> can also compress the output file. The <b>--compress</b> option can specify the compression type. If that option is not given, then the desired compression method, if any, is deduced from the extension of <i>outfile</i>; e.g., if the output filename has the .gz extension, then the gzip format is used.</p>
+<p><b>Editcap</b> can also be used to extract embedded decryption secrets from file formats like <b>pcapng</b> that contain them, in lieu of writing a capture file.</p> <h2>OPTIONS</h2>
+<p>-a &lt;framenum:comment&gt;</p> <p>For the specified frame number, assign the given comment string. Can be repeated for multiple frames. Only the last comment string for each unique frame number specified in the command line will be saved. Quotes should be used with comment strings that include spaces.</p>
+<p>By default the <b>-a</b> option will replace any and all packet comments for the given frame number. Add the <b>--preserve-packet-comment</b> option to the command line to preserve any pre-existing packet comments.</p> <p>-A &lt;start time&gt;</p> <p>Reads only the packets whose timestamp is on or after &lt;start time&gt;. The time may be given either in ISO 8601 format or in Unix epoch timestamp format.</p>
+<p>ISO 8601 format is either</p>
+ <pre>YYYY-MM-DD HH:MM:SS[.nnnnnnnnn][Z|±hh:mm]</pre> <p>or</p>
+ <pre>YYYY-MM-DDTHH:MM:SS[.nnnnnnnnn][Z|±hh:mm]</pre> <p>The fractional seconds are optional, as is the time zone offset from UTC (in which case local time is assumed).</p>
+<p>Unix epoch format is in seconds since the Unix epoch and nanoseconds, with either a period or a comma separating the seconds and nanoseconds. The nanoseconds are optional. The Unix epoch is 1970-01-01 00:00:00 UTC, so this format is not local time.</p> <p>-B &lt;stop time&gt;</p> <p>Reads only the packets whose timestamp is before &lt;stop time&gt;. The time may be given either in ISO 8601 format or in Unix epoch timestamp format.</p>
+<p>ISO 8601 format is either</p>
+ <pre>YYYY-MM-DD HH:MM:SS[.nnnnnnnnn][Z|±hh:mm]</pre> <p>or</p>
+ <pre>YYYY-MM-DDTHH:MM:SS[.nnnnnnnnn][Z|±hh:mm]</pre> <p>The fractional seconds are optional, as is the time zone offset from UTC (in which case local time is assumed).</p>
+<p>Unix epoch format is in seconds since the Unix epoch and nanoseconds, with either a period or a comma separating the seconds and nanoseconds. The nanoseconds are optional. The Unix epoch is 1970-01-01 00:00:00 UTC, so this format is not local time.</p> <p>-c &lt;packets per file&gt;</p> <p>Splits the packet output to different files based on uniform packet counts with a maximum of &lt;packets per file&gt; each.</p>
+<p>Each output file will be created with an infix _nnnnn[_YYYYmmddHHMMSS] inserted before the file extension (which may be null) of <i>outfile</i>. The infix consists of the ordinal number of the output file, starting with 00000, followed by the timestamp of its first packet. The timestamp is omitted if the input file does not contain timestamp information.</p>
+<p>After the specified number of packets is written to the output file, the next output file is opened. The default is to use a single output file. This option conflicts with <b>-i</b>.</p> <p>-C [offset:]&lt;choplen&gt;</p> <p>Sets the chop length to use when writing the packet data. Each packet is chopped by &lt;choplen&gt; bytes of data. Positive values chop at the packet beginning while negative values chop at the packet end.</p>
+<p>If an optional offset precedes the &lt;choplen&gt;, then the bytes chopped will be offset from that value. Positive offsets are from the packet beginning, while negative offsets are from the packet end.</p>
+<p>This is useful for chopping headers for decapsulation of an entire capture, removing tunneling headers, or in the rare case that the conversion between two file formats leaves some random bytes at the end of each packet. Another use is for removing vlan tags.</p>
+
+<p><br/>
+<b>Note</b></p><p>This option can be used more than once, effectively allowing you to chop <br/> bytes from up to two different areas of a packet in a single pass provided that you specify at least one chop length as a positive value and at least one as a negative value. All positive chop lengths are added together as are all negative chop lengths.</p>
+ <p>-d</p> <p>Attempts to remove duplicate packets. The length and MD5 hash of the current packet are compared to the previous four (4) packets. If a match is found, the current packet is skipped. This option is equivalent to using the option <b>-D 5</b>.</p> <p>-D &lt;dup window&gt;</p> <p>Attempts to remove duplicate packets. The length and MD5 hash of the current packet are compared to the previous &lt;dup window&gt; - 1 packets. If a match is found, the current packet is skipped.</p>
+<p>The use of the option <b>-D 0</b> combined with the <b>-V</b> option is useful in that each packet’s Packet number, Len and MD5 Hash will be printed to standard error. This verbose output (specifically the MD5 hash strings) can be useful in scripts to identify duplicate packets across trace files.</p>
+<p>The &lt;dup window&gt; is specified as an integer value between 0 and 1000000 (inclusive).</p>
+
+<p><br/>
+<b>Note</b></p><p>Specifying large &lt;dup window&gt; values with large tracefiles can <br/> result in very long processing times for <b>editcap</b>.</p>
+ <p>-E &lt;error probability&gt;</p> <p>Sets the probability that bytes in the output file are randomly changed. <b>Editcap</b> uses that probability (between 0.0 and 1.0 inclusive) to apply errors to each data byte in the file. For instance, a probability of 0.02 means that each byte has a 2% chance of having an error.</p>
+<p>This option is meant to be used for fuzz-testing protocol dissectors.</p> <p>-F &lt;file format&gt;</p> <p>Sets the file format of the output capture file. <b>Editcap</b> can write the file in several formats, <b>editcap -F</b> provides a list of the available output formats. The default is the <b>pcapng</b> format.</p> <p>-h|--help</p>
+<p>Print the version number and options and exit.</p>
+<p>-i &lt;seconds per file&gt;</p> <p>Splits the packet output to different files based on uniform time intervals using a maximum interval of &lt;seconds per file&gt; each. Floating point values (e.g. 0.5) are allowed.</p>
+<p>Each output file will be created with an infix _nnnnn[_YYYYmmddHHMMSS] inserted before the file extension (which may be null) of <i>outfile</i>. The infix consists of the ordinal number of the output file, starting with 00000, followed by the timestamp of its first packet. The timestamp is omitted if the input file does not contain timestamp information.</p>
+<p>After packets for the specified time interval are written to the output file, the next output file is opened. The default is to use a single output file. This option conflicts with <b>-c</b>.</p> <p>-I &lt;bytes to ignore&gt;</p> <p>Ignore the specified number of bytes at the beginning of the frame during MD5 hash calculation, unless the frame is too short, then the full frame is used. Useful to remove duplicated packets taken on several routers (different mac addresses for example) e.g. -I 26 in case of Ether/IP will ignore ether(14) and IP header(20 - 4(src ip) - 4(dst ip)). The default value is 0.</p> <p>-L</p> <p>Adjust the original frame length accordingly when chopping and/or snapping (in addition to the captured length, which is always adjusted regardless of whether <b>-L</b> is specified or not). See also <b>-C &lt;choplen</b>&gt; and <b>-s &lt;snaplen</b>&gt;.</p> <p>-o &lt;change offset&gt;</p> <p>When used in conjunction with -E, skip some bytes from the beginning of the packet from being changed. In this way some headers don’t get changed, and the fuzzer is more focused on a smaller part of the packet. Keeping a part of the packet fixed the same dissector is triggered, that make the fuzzing more precise.</p> <p>-r</p> <p>Reverse the packet selection. Causes the packets whose packet numbers are specified on the command line to be written to the output capture file, instead of discarding them.</p> <p>-R &lt;framenum:timestamp&gt;</p> <p>For the specified frame number, assign the given timestamp. Can be repeated for multiple frames.</p>
+<p>The time may be given either in ISO 8601 format or in Unix epoch timestamp format.</p>
+<p>ISO 8601 format is either</p>
+ <pre>YYYY-MM-DD HH:MM:SS[.nnnnnnnnn][Z|±hh:mm]</pre> <p>or</p>
+ <pre>YYYY-MM-DDTHH:MM:SS[.nnnnnnnnn][Z|±hh:mm]</pre> <p>The fractional seconds are optional, as is the time zone offset from UTC (in which case local time is assumed).</p>
+<p>Unix epoch format is in seconds since the Unix epoch and nanoseconds, with either a period or a comma separating the seconds and nanoseconds. The nanoseconds are optional. The Unix epoch is 1970-01-01 00:00:00 UTC, so this format is not local time.</p> <p>-s &lt;snaplen&gt;</p> <p>Sets the snapshot length to use when writing the data. If the <b>-s</b> flag is used to specify a snapshot length, packets in the input file with more captured data than the specified snapshot length will have only the amount of data specified by the snapshot length written to the output file.</p>
+<p>This may be useful if the program that is to read the output file cannot handle packets larger than a certain size (for example, the versions of snoop in Solaris 2.5.1 and Solaris 2.6 appear to reject Ethernet packets larger than the standard Ethernet MTU, making them incapable of handling gigabit Ethernet captures if jumbo packets were used).</p> <p>--seed &lt;seed&gt;</p> <p>When used in conjunction with -E, set the seed for the pseudo-random number generator. This is useful for recreating a particular sequence of errors.</p> <p>--skip-radiotap-header</p> <p>Skip the radiotap header of each frame when checking for packet duplicates. This is useful when processing a capture created by combining outputs of multiple capture devices on the same channel in the vicinity of each other.</p> <p>-S &lt;strict time adjustment&gt;</p> <p>Time adjust selected packets to ensure strict chronological order.</p>
+<p>The &lt;strict time adjustment&gt; value represents relative seconds specified as <i>seconds</i>[<i>.fractional seconds</i>].</p>
+<p>As the capture file is processed each packet’s absolute time is <i>possibly</i> adjusted to be equal to or greater than the previous packet’s absolute timestamp depending on the &lt;strict time adjustment&gt; value.</p>
+<p>If &lt;strict time adjustment&gt; value is 0 or greater (e.g. 0.000001) then <b>only</b> packets with a timestamp less than the previous packet will adjusted. The adjusted timestamp value will be set to be equal to the timestamp value of the previous packet plus the value of the &lt;strict time adjustment&gt; value. A &lt;strict time adjustment&gt; value of 0 will adjust the minimum number of timestamp values necessary to ensure that the resulting capture file is in strict chronological order.</p>
+<p>If &lt;strict time adjustment&gt; value is specified as a negative value, then the timestamp values of <b>all</b> packets will be adjusted to be equal to the timestamp value of the previous packet plus the absolute value of the &lt;strict time adjustment&gt; value. A &lt;strict time adjustment&gt; value of -0 will result in all packets having the timestamp value of the first packet.</p>
+<p>This feature is useful when the trace file has an occasional packet with a negative delta time relative to the previous packet.</p> <p>-t &lt;time adjustment&gt;</p> <p>Sets the time adjustment to use on selected packets. If the <b>-t</b> flag is used to specify a time adjustment, the specified adjustment will be applied to all selected packets in the capture file. The adjustment is specified as <i>seconds</i>[<i>.fractional seconds</i>]. For example, <b>-t</b> 3600 advances the timestamp on selected packets by one hour while <b>-t</b> -0.5 reduces the timestamp on selected packets by one-half second.</p>
+<p>This feature is useful when synchronizing dumps collected on different machines where the time difference between the two machines is known or can be estimated.</p> <p>-T &lt;encapsulation type&gt;</p> <p>Sets the packet encapsulation type of the output capture file. If the <b>-T</b> flag is used to specify an encapsulation type, the encapsulation type of the output capture file will be forced to the specified type. <b>editcap -T</b> provides a list of the available types. The default type is the one appropriate to the encapsulation type of the input capture file.</p>
+<p>Note: this merely forces the encapsulation type of the output file to be the specified type; the packet headers of the packets will not be translated from the encapsulation type of the input capture file to the specified encapsulation type (for example, it will not translate an Ethernet capture to an FDDI capture if an Ethernet capture is read and '<b>-T</b> <b>fddi</b>' is specified). If you need to remove/add headers from/to a packet, you will need <a href="/docs/linux/man/1-od/">od</a>(1)/text2pcap(1).</p> <p>-v|--version</p>
+<p>Print the full version information and exit.</p>
+<p>-V</p> <p>Causes <b>editcap</b> to print verbose messages while it’s working.</p>
+<p>Use of <b>-V</b> with the de-duplication switches of <b>-d</b>, <b>-D</b> or <b>-w</b> will cause all MD5 hashes to be printed whether the packet is skipped or not.</p> <p>-w &lt;dup time window&gt;</p> <p>Attempts to remove duplicate packets. The current packet’s arrival time is compared with up to 1000000 previous packets. If the packet’s relative arrival time is <i>less than or equal to</i> the &lt;dup time window&gt; of a previous packet and the packet length and MD5 hash of the current packet are the same then the packet to skipped. The duplicate comparison test stops when the current packet’s relative arrival time is greater than &lt;dup time window&gt;.</p>
+<p>The &lt;dup time window&gt; is specified as <i>seconds</i>[<i>.fractional seconds</i>].</p>
+<p>The [.fractional seconds] component can be specified to nine (9) decimal places (billionths of a second) but most typical trace files have resolution to six (6) decimal places (millionths of a second).</p>
+
+<p><br/>
+<b>Note</b></p><p>Specifying large &lt;dup time window&gt; values with large tracefiles can <br/> result in very long processing times for <b>editcap</b>.</p>
+ 
+<p><br/>
+<b>Note</b></p><p>The <b>-w</b> option assumes that the packets are in chronological order. <br/> If the packets are NOT in chronological order then the <b>-w</b> duplication removal option may not identify some duplicates.</p>
+ <p>--inject-secrets &lt;secrets type&gt;,&lt;file&gt;</p> <p>Inserts the contents of &lt;file&gt; into a Decryption Secrets Block (DSB) within the pcapng output file. This enables decryption without requiring additional configuration in protocol preferences.</p>
+<p>The file format is described by &lt;secrets type&gt; which can be one of:</p>
+<p><i>opcua</i> OPC UA Key Log, see <i></i> &lt;https://ietf-opsawg-wg.github.io/draft-ietf-opsawg-pcap/draft-ietf-opsawg-pcapng.html#name-decryption-secrets-block&gt; <br/> <i>ssh</i> SSH Key Log, see <i></i> &lt;https://wiki.wireshark.org/SSH#key-log-format&gt; <br/> <i>tls</i> TLS Key Log, see <i></i> &lt;https://tlswg.org/sslkeylogfile/draft-ietf-tls-keylogfile.html&gt; <br/> <i>wg</i> WireGuard Key Log, see <i></i> &lt;https://wiki.wireshark.org/WireGuard#key-log-format&gt;</p>
+<p>This option may be specified multiple times. The available options for &lt;secrets type&gt; can be listed with <b>--inject-secrets help</b>.</p> <p>--extract-secrets</p> <p>Extracts each Decryption Secrets Block (DSB) contained within <i>infile</i>. If there is only one, it is written to <i>outfile</i> instead of a capture file. If there is more than one, they are each written to unique output files named with an infix _nnnnn before the file extension of <i>outfile</i> in a manner similar to the <b>-c</b> flag (unless writing to standard output.)</p>
+<p>Incompatible with other options except for <b>-V</b>.</p> <p>--discard-all-secrets</p> <p>Discard all decryption secrets from the input file when writing the output file. Does not discard secrets added by <b>--inject-secrets</b> in the same command line.</p> <p>--capture-comment &lt;comment&gt;</p> <p>Adds the given comment to the output file, if supported by the output file format. New comments will be added <i>after</i> any comments present in the input file unless <b>--discard-capture-comment</b> is also specified.</p>
+<p>This option may be specified multiple times. Note that Wireshark currently only displays the first comment of a capture file.</p> <p>--discard-capture-comment</p> <p>Discard all capture file comments from the input file when writing the output file. Does not discard comments added by <b>--capture-comment</b> in the same command line.</p> <p>--set-unused</p> <p>Set the unused bytes (if any) to zero in SLL link type. Useful when when checking for duplicates. As the unused bytes can be anything. When the packet traverses the device stack for bonded interfaces on Linux for example.</p> <p>--discard-packet-comments</p> <p>Discard all packet comments from the input file when writing the output file. Does not discard comments added by <b>-a</b> in the same command line.</p>
+<p>This option takes precedence over the <b>--preserve-packet-comments</b> option.</p> <p>--preserve-packet-comments</p> <p>When adding a new packet comment with the <b>-a</b> option preserve from the input file any packet comments for the specified frame when writing the output file. Without this option, any <b>-a</b> options will replace any and all pre-existing packet comments for the given frame number.</p>
+<p>This option does not allow for the <b>-a</b> option to add multiple packet comments for same frame number in the same command line`.</p>
+<p>The <b>--discard-packet-comments</b> option takes precedence over this option.</p> <p>--compress &lt;type&gt;</p> <p>Compress the output file using the type compression format. <b>--compress</b> with no argument provides a list of the compression formats supported for writing. The type given takes precedence over the extension of <i>outfile</i>.</p> <h2>DIAGNOSTIC OPTIONS</h2>
+<p>--log-level &lt;level&gt;</p>
+<p>Set the active log level. Supported levels in lowest to highest order are &quot;noisy&quot;, &quot;debug&quot;, &quot;info&quot;, &quot;message&quot;, &quot;warning&quot;, &quot;critical&quot;, and &quot;error&quot;. Messages at each level and higher will be printed, for example &quot;warning&quot; prints &quot;warning&quot;, &quot;critical&quot;, and &quot;error&quot; messages and &quot;noisy&quot; prints all messages. Levels are case insensitive.</p>
+<p>--log-fatal &lt;level&gt;</p>
+<p>Abort the program if any messages are logged at the specified level or higher. For example, &quot;warning&quot; aborts on any &quot;warning&quot;, &quot;critical&quot;, or &quot;error&quot; messages.</p>
+<p>--log-domains &lt;list&gt;</p>
+<p>Only print messages for the specified log domains, e.g. &quot;GUI,Epan,sshdump&quot;. List of domains must be comma-separated. Can be negated with &quot;!&quot; as the first character (inverts the match).</p>
+<p>--log-debug &lt;list&gt;</p>
+<p>Force the specified domains to log at the &quot;debug&quot; level. List of domains must be comma-separated. Can be negated with &quot;!&quot; as the first character (inverts the match).</p>
+<p>--log-noisy &lt;list&gt;</p>
+<p>Force the specified domains to log at the &quot;noisy&quot; level. List of domains must be comma-separated. Can be negated with &quot;!&quot; as the first character (inverts the match).</p>
+<p>--log-fatal-domains &lt;list&gt;</p>
+<p>Abort the program if any messages are logged for the specified log domains. List of domains must be comma-separated.</p>
+<p>--log-file &lt;path&gt;</p>
+<p>Write log messages and stderr output to the specified file.</p> <h2>EXAMPLES</h2>
+<p>To see more detailed description of the options use:</p>
+ <pre>editcap -h</pre> <p>To shrink the capture file by truncating the packets at 64 bytes and writing it as Sun snoop file use:</p>
+ <pre>editcap -s 64 -F snoop capture.pcapng shortcapture.snoop</pre> <p>To delete packet 1000 from the capture file use:</p>
+ <pre>editcap capture.pcapng sans1000.pcapng 1000</pre> <p>To limit a capture file to packets from number 200 to 750 (inclusive) use:</p>
+ <pre>editcap -r capture.pcapng small.pcapng 200-750</pre> <p>To get all packets from number 1-500 (inclusive) use:</p>
+ <pre>editcap -r capture.pcapng first500.pcapng 1-500</pre> <p>or</p>
+ <pre>editcap capture.pcapng first500.pcapng 501-9999999</pre> <p>To exclude packets 1, 5, 10 to 20 and 30 to 40 from the new file use:</p>
+ <pre>editcap capture.pcapng exclude.pcapng 1 5 10-20 30-40</pre> <p>To select just packets 1, 5, 10 to 20 and 30 to 40 for the new file use:</p>
+ <pre>editcap -r capture.pcapng select.pcapng 1 5 10-20 30-40</pre> <p>To remove duplicate packets seen within the prior four frames use:</p>
+ <pre>editcap -d capture.pcapng dedup.pcapng</pre> <p>To remove duplicate packets seen within the prior four frames while skipping radiotap headers use:</p>
+ <pre>editcap -d --skip-radiotap-header capture.pcapng dedup.pcapng</pre> <p>To remove duplicate packets seen within the prior 100 frames use:</p>
+ <pre>editcap -D 101 capture.pcapng dedup.pcapng</pre> <p>To remove duplicate packets seen <i>equal to or less than</i> 1/10th of a second:</p>
+ <pre>editcap -w 0.1 capture.pcapng dedup.pcapng</pre> <p>To display the MD5 hash for all of the packets (and NOT generate any real output file):</p>
+ <pre>editcap -V -D 0 capture.pcapng /dev/null</pre> <p>or on Windows systems</p>
+ <pre>editcap -V -D 0 capture.pcapng NUL</pre> <p>To advance the timestamps of each packet forward by 3.0827 seconds:</p>
+ <pre>editcap -t 3.0827 capture.pcapng adjusted.pcapng</pre> <p>To ensure all timestamps are in strict chronological order:</p>
+ <pre>editcap -S 0 capture.pcapng adjusted.pcapng</pre> <p>To introduce 5% random errors in a capture file use:</p>
+ <pre>editcap -E 0.05 capture.pcapng capture_error.pcapng</pre> <p>To remove vlan tags from all packets within an Ethernet-encapsulated capture file, use:</p>
+ <pre>editcap -L -C 12:4 capture_vlan.pcapng capture_no_vlan.pcapng</pre> <p>To chop both the 10 byte and 20 byte regions from the following 75 byte packet in a single pass, use any of the 8 possible methods provided below:</p>
+ <pre>&lt;--------------------------- 75 ----------------------------&gt;</pre>  <pre>+---+-------+-----------+---------------+-------------------+
+| 5 |   10  |     15    |       20      |         25        |
++---+-------+-----------+---------------+-------------------+</pre>  <pre>1) editcap -C 5:10 -C -25:-20 capture.pcapng chopped.pcapng
+2) editcap -C 5:10 -C 50:-20 capture.pcapng chopped.pcapng
+3) editcap -C -70:10 -C -25:-20 capture.pcapng chopped.pcapng
+4) editcap -C -70:10 -C 50:-20 capture.pcapng chopped.pcapng
+5) editcap -C 30:20 -C -60:-10 capture.pcapng chopped.pcapng
+6) editcap -C 30:20 -C 15:-10 capture.pcapng chopped.pcapng
+7) editcap -C -45:20 -C -60:-10 capture.pcapng chopped.pcapng
+8) editcap -C -45:20 -C 15:-10 capture.pcapng chopped.pcapng</pre> <p>To add comment strings to the first 2 input frames, use:</p>
+ <pre>editcap -a &quot;1:1st frame&quot; -a 2:Second capture.pcapng capture-comments.pcapng</pre> <p>To add an additional comment to the first frame, use:</p>
+ <pre>editcap --preserve-packet-comments -a &quot;1:This is another comment&quot; \
+    capture-comments.pcapng more-capture-comments.pcapng</pre> <h2>SEE ALSO</h2>
+<p>pcap(3), <a href="/docs/linux/man/1-wireshark/">wireshark</a>(1), <a href="/docs/linux/man/1-tshark/">tshark</a>(1), <a href="/docs/linux/man/1-mergecap/">mergecap</a>(1), <a href="/docs/linux/man/1-dumpcap/">dumpcap</a>(1), <a href="/docs/linux/man/1-capinfos/">capinfos</a>(1), <a href="/docs/linux/man/1-text2pcap/">text2pcap</a>(1), <a href="/docs/linux/man/1-reordercap/">reordercap</a>(1), <a href="/docs/linux/man/1-od/">od</a>(1), <a href="/docs/linux/man/7-pcap-filter/">pcap-filter</a>(7) or <a href="/docs/linux/man/8-tcpdump/">tcpdump</a>(8)</p> <h2>NOTES</h2>
+<p>This is the manual page for <b>Editcap</b> 4.6.6. <b>Editcap</b> is part of the <b>Wireshark</b> distribution. The latest version of <b>Wireshark</b> can be found at <i></i> &lt;https://www.wireshark.org&gt;.</p>
+<p>HTML versions of the Wireshark project man pages are available at <i></i> &lt;https://www.wireshark.org/docs/man-pages&gt;.</p> <h2>AUTHORS</h2>
+<p><b>Original Author</b> <br/> Richard Sharpe &lt;sharpe[AT]ns.aus.com&gt;</p>
+<p><b>Contributors</b> <br/> Guy Harris &lt;guy[AT]alum.mit.edu&gt; <br/> Ulf Lamping &lt;ulf.lamping[AT]web.de&gt;</p>

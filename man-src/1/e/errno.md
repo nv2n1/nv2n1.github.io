@@ -8,27 +8,14 @@ url: "/docs/linux/man/1-errno/"
 description: "errno – look up errno names and descriptions"
 ---
 
-<p> errno &#8211; look up errno names and descriptions </p>
-<h2>SYNOPSIS</h2>
-<dl>
-<dt> <code>errno</code> {<i>name-or-code</i>}</dt>
-<dt> <code>errno</code> [-ls] [--list]</dt>
-<dt> <code>errno</code> [-s] [--search] {<i>word</i>}</dt>
-<dt> <code>errno</code> [-S] [--search-all-locales] {<i>word</i>}</dt></dl>
-<h2>DESCRIPTION</h2>
-<p> <code>errno</code></p>
-<dd>looks up errno macro names, errno codes, and the corresponding descriptions. For example, if given ENOENT on a Linux system, it prints out the code 2 and the description &quot;No such file or directory&quot;. If given the code 2, it prints ENOENT and the same description.</dd>
-<h2>OPTIONS</h2>
-<p> <code>-l</code>, <code>--list</code></p>
-<dl>
-<dd> List all errno values.</dd></dl>
-<p> <code>-s</code>, <code>--search</code></p>
-<dl>
-<dd> Search for errors whose description contains all the given words (case-insensitive).</dd></dl>
-<p> <code>-S</code>, <code>--search-all-locales</code></p>
-<dl>
-<dd> Like <code>--search</code>, but searches all installed locales.</dd></dl>
-<h2>AUTHOR</h2>
-<p> Lars Wirzenius</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/3-errno/">errno</a></code>(3) </p>
+<p>errno – look up errno names and descriptions</p> <h2>SYNOPSIS</h2>
+<p>errno {name-or-code}</p><p>errno [-ls] [--list]</p><p>errno [-s] [--search] {word}</p><p>errno [-S] [--search-all-locales] {word}</p><h2>DESCRIPTION</h2>
+<p><b>errno</b> looks up errno macro names, errno codes, and the corresponding descriptions. For example, if given ENOENT on a Linux system, it prints out the code 2 and the description &quot;No such file or directory&quot;. If given the code 2, it prints ENOENT and the same description.</p> <h2>OPTIONS</h2>
+<p><b>-l</b>, <b>--list</b></p>
+<p>List all errno values.</p>
+<p><b>-s</b>, <b>--search</b></p>
+<p>Search for errors whose description contains all the given words (case-insensitive).</p>
+<p><b>-S</b>, <b>--search-all-locales</b></p>
+<p>Like <b>--search</b>, but searches all installed locales.</p> <h2>AUTHOR</h2>
+<p>Lars Wirzenius</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/3-errno/">errno</a></b>(3)</p>
