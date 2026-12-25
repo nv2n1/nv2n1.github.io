@@ -13998,7 +13998,7 @@
 {"id": 305067, "section": "3", "name": "applicationshell", "url": "/docs/linux/man/3-applicationshell/", "title": "applicationshell(3)", "description": "ApplicationShell — The ApplicationShell widget class"}
 {"id": 305068, "section": "3", "name": "argentina", "url": "/docs/linux/man/3-argentina/", "title": "argentina(3)", "description": "QuantLib::Argentina – Argentinian calendars."}
 {"id": 305069, "section": "3", "name": "armijolinesearch", "url": "/docs/linux/man/3-armijolinesearch/", "title": "armijolinesearch(3)", "description": "QuantLib::ArmijoLineSearch – Armijo line search."}
-{"id": 305070, "section": "3", "name": "array", "url": "/docs/linux/man/3-array/", "title": "array(3)", "description": "array – Manipulate array variables"}
+{"id": 305070, "section": "3", "name": "array", "url": "/docs/linux/man/3-array/", "title": "array(3)", "description": "ql/math/array.hpp – 1-D array used in linear algebra."}
 {"id": 305071, "section": "3", "name": "assetornothingpayoff", "url": "/docs/linux/man/3-assetornothingpayoff/", "title": "assetornothingpayoff(3)", "description": "QuantLib::AssetOrNothingPayoff – Binary asset-or-nothing payoff."}
 {"id": 305072, "section": "3", "name": "assetswap", "url": "/docs/linux/man/3-assetswap/", "title": "assetswap(3)", "description": "ql/instruments/assetswap.hpp – Bullet bond vs Libor swap."}
 {"id": 305073, "section": "3", "name": "atlas", "url": "/docs/linux/man/3-atlas/", "title": "atlas(3)", "description": "Atlas – The Atlas namespace."}
@@ -23718,7 +23718,7 @@
 {"id": 314879, "section": "3", "name": "any-h", "url": "/docs/linux/man/3-any-h/", "title": "any-h(3)", "description": "any.h – Opaque handler to pass different types of values to the API."}
 {"id": 314880, "section": "3", "name": "ao_string_tokenize", "url": "/docs/linux/man/3-ao_string_tokenize/", "title": "ao_string_tokenize(3)", "description": "ao_string_tokenize – tokenize an input string"}
 {"id": 314881, "section": "3", "name": "append_filename", "url": "/docs/linux/man/3-append_filename/", "title": "append_filename(3)", "description": "append_filename – Concatenates a filename to a path. Allegro game programming library."}
-{"id": 314882, "section": "3", "name": "apply", "url": "/docs/linux/man/3-apply/", "title": "apply(3)", "description": "apply – Apply an anonymous function"}
+{"id": 314882, "section": "3", "name": "apply", "url": "/docs/linux/man/3-apply/", "title": "apply(3)", "description": "QuantLib::LiborForwardModelProcess – libor-forward-model process"}
 {"id": 314883, "section": "3", "name": "applyafterapplying", "url": "/docs/linux/man/3-applyafterapplying/", "title": "applyafterapplying(3)", "description": "QuantLib::BoundaryCondition – Abstract boundary condition class for finite difference problems."}
 {"id": 314884, "section": "3", "name": "applyaftersolving", "url": "/docs/linux/man/3-applyaftersolving/", "title": "applyaftersolving(3)", "description": "QuantLib::BoundaryCondition – Abstract boundary condition class for finite difference problems."}
 {"id": 314885, "section": "3", "name": "applybeforeapplying", "url": "/docs/linux/man/3-applybeforeapplying/", "title": "applybeforeapplying(3)", "description": "QuantLib::BoundaryCondition – Abstract boundary condition class for finite difference problems."}

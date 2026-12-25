@@ -1,4 +1,4 @@
-# bulk-162.state - 50 changed (50 updated, 0 added, 3073 lines)
+# bulk-162.state - 48 changed (48 updated, 0 added)
 3:acl_add_perm
 3:acl_calc_mask
 3:acl_check
@@ -37,10 +37,8 @@
 3:acl_to_any_text
 3:acl_to_text
 3:acl_valid
-3:apply
 3:arc4random_addrandom
 3:arc4random_stir
-3:array
 3:asn1_array2tree
 3:asn1_bit_der
 3:asn1_check_version
