@@ -8,42 +8,39 @@ url: "/docs/linux/man/1-gettext/"
 description: "gettext – translate message"
 ---
 
-<p> gettext &#8211; translate message </p>
-<h2>SYNOPSIS</h2>
-<p> <code>gettext</code> [<i>OPTION</i>] [[<i>TEXTDOMAIN</i>] <i>MSGID</i>]<br/>
- <code>gettext</code> [<i>OPTION</i>] <i>-s </i>[<i>MSGID</i>]&#8230;</p>
-<h2>DESCRIPTION</h2>
-<p> The <code>gettext</code> program translates a natural language message into the user&#8217;s language, by looking up the translation in a message catalog. </p>
-<p> Display native language translation of a textual message.</p>
-<dl>
-<dt><code>-d</code>, <code>--domain</code>=<i>TEXTDOMAIN</i></dt>
-<dd> retrieve translated messages from TEXTDOMAIN</dd>
-<dt><code>-c</code>, <code>--context</code>=<i>CONTEXT</i></dt>
-<dd> specify context for MSGID</dd>
-<dt><code>-e</code></dt>
-<dd> enable expansion of some escape sequences</dd>
-<dt><code>-n</code></dt>
-<dd> suppress trailing newline</dd>
-<dt><code>-E</code></dt>
-<dd> (ignored for compatibility)</dd>
-<dt>[TEXTDOMAIN] MSGID</dt>
-<dd> retrieve translated message corresponding to MSGID from TEXTDOMAIN</dd></dl>
-<h3>Informative output:</h3>
-<dl>
-<dt><code>-h</code>, <code>--help</code></dt>
-<dd> display this help and exit</dd>
-<dt><code>-V</code>, <code>--version</code></dt>
-<dd> display version information and exit</dd></dl>
-<p> If the TEXTDOMAIN parameter is not given, the domain is determined from the environment variable TEXTDOMAIN. If the message catalog is not found in the regular directory, another location can be specified with the environment variable TEXTDOMAINDIR. When used with the <code>-s</code> option the program behaves like the &#8216;echo&#8217; command. But it does not simply copy its arguments to stdout. Instead those messages found in the selected catalog are translated. Standard search directory: /usr/share/locale</p>
-<h2>AUTHOR</h2>
-<p> Written by Ulrich Drepper.</p>
-<h2>REPORTING BUGS</h2>
-<p> Report bugs in the bug tracker at &lt;<a rel="nofollow" href="https://savannah.gnu.org/projects/gettext">https://savannah.gnu.org/projects/gettext</a>&gt; or by email to &lt;bug-gettext [at] gnu.org&gt;.</p>
-<h2>COPYRIGHT</h2>
-<p> Copyright &#169; 1995-2020 Free Software Foundation, Inc. License GPLv3+: GNU GPL version 3 or later &lt;<a rel="nofollow" href="https://gnu.org/licenses/gpl.html">https://gnu.org/licenses/gpl.html</a>&gt;<br/>
- This is free software: you are free to change and redistribute it. There is NO WARRANTY, to the extent permitted by law.</p>
-<h2>SEE ALSO</h2>
-<p> The full documentation for <code>gettext</code> is maintained as a Texinfo manual. If the <code>info</code> and <code>gettext</code> programs are properly installed at your site, the command</p>
-<dl>
-<dd> <code>info gettext</code></dd></dl>
-<p> should give you access to the complete manual. </p>
+<p>gettext – translate message</p> <h2>SYNOPSIS</h2>
+<pre><code>gettext [OPTION] [[TEXTDOMAIN] MSGID]
+  
+  gettext [OPTION] -s [MSGID]...</code></pre><h2>DESCRIPTION</h2>
+<p>The <b>gettext</b> program translates a natural language message into the user's language, by looking up the translation in a message catalog.</p>
+<p>Display native language translation of a textual message.</p> <h3>Options and arguments:</h3>
+<dl> 
+<dt><b>-d</b>, <b>--domain</b>=<i>TEXTDOMAIN</i></dt> 
+<dd>retrieve translated messages from TEXTDOMAIN</dd> 
+<dt><b>-c</b>, <b>--context</b>=<i>CONTEXT</i></dt> 
+<dd>specify context for MSGID</dd> 
+<dt><b>-e</b></dt> 
+<dd>enable expansion of some escape sequences</dd> 
+<dt><b>-n</b></dt> 
+<dd>suppress trailing newline</dd> 
+<dt><b>-E</b></dt> 
+<dd>(ignored for compatibility)</dd> 
+<dt>[TEXTDOMAIN] MSGID</dt> 
+<dd>retrieve translated message corresponding to MSGID from TEXTDOMAIN</dd>
+</dl> <h3>Informative output:</h3>
+<dl> 
+<dt><b>-h</b>, <b>--help</b></dt> 
+<dd>display this help and exit</dd> 
+<dt><b>-V</b>, <b>--version</b></dt> 
+<dd>display version information and exit</dd>
+</dl>
+<p>If the TEXTDOMAIN parameter is not given, the domain is determined from the environment variable TEXTDOMAIN. If the message catalog is not found in the regular directory, another location can be specified with the environment variable TEXTDOMAINDIR. When used with the <b>-s</b> option the program behaves like the 'echo' command. But it does not simply copy its arguments to stdout. Instead those messages found in the selected catalog are translated. Standard search directory: /usr/share/locale</p> <h2>AUTHOR</h2>
+<p>Written by Ulrich Drepper.</p> <h2>REPORTING BUGS</h2>
+<p>Report bugs in the bug tracker at &lt;https://savannah.gnu.org/projects/gettext&gt; or by email to &lt;bug-gettext@gnu.org&gt;.</p> <h2>COPYRIGHT</h2>
+<p>Copyright © 1995-2026 Free Software Foundation, Inc. License GPLv3+: GNU GPL version 3 or later &lt;https://gnu.org/licenses/gpl.html&gt; <br/> This is free software: you are free to change and redistribute it. There is NO WARRANTY, to the extent permitted by law.</p> <h2>SEE ALSO</h2>
+<p>The full documentation for <b>gettext</b> is maintained as a Texinfo manual. If the <b>info</b> and <b>gettext</b> programs are properly installed at your site, the command</p>
+<dl> 
+ 
+<dd><b>info gettext</b></dd>
+</dl>
+<p>should give you access to the complete manual.</p>

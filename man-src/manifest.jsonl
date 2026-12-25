@@ -2465,20 +2465,20 @@
 {"id": 293472, "section": "1", "name": "doveadm-log", "url": "/docs/linux/man/1-doveadm-log/", "title": "doveadm-log(1)", "description": "doveadm-log – Locate, test or reopen Dovecot's log files"}
 {"id": 293473, "section": "1", "name": "doveadm-mailbox", "url": "/docs/linux/man/1-doveadm-mailbox/", "title": "doveadm-mailbox(1)", "description": "doveadm-mailbox – Commands related to handling mailboxes"}
 {"id": 293474, "section": "1", "name": "doveadm-mount", "url": "/docs/linux/man/1-doveadm-mount/", "title": "doveadm-mount(1)", "description": "doveadm-mount – Manage the list of mountpoints where mails are stored"}
-{"id": 293475, "section": "1", "name": "doveadm-move", "url": "/docs/linux/man/1-doveadm-move/", "title": "doveadm-move(1)", "description": "doveadm-move – Move messages matching the given search query into another mailbox doveadm-copy – Copy messages matching the given search query into another mailbox"}
+{"id": 293475, "section": "1", "name": "doveadm-move", "url": "/docs/linux/man/1-doveadm-move/", "title": "doveadm-move(1)", "description": "doveadm-move – Move messages matching the given search query into another mailbox"}
 {"id": 293476, "section": "1", "name": "doveadm-penalty", "url": "/docs/linux/man/1-doveadm-penalty/", "title": "doveadm-penalty(1)", "description": "doveadm-penalty – Show current penalties"}
 {"id": 293477, "section": "1", "name": "doveadm-purge", "url": "/docs/linux/man/1-doveadm-purge/", "title": "doveadm-purge(1)", "description": "doveadm-purge – Remove messages with refcount=0 from mdbox files"}
-{"id": 293478, "section": "1", "name": "doveadm-pw", "url": "/docs/linux/man/1-doveadm-pw/", "title": "doveadm-pw(1)", "description": "doveadm-pw – Dovecot's password hash generator"}
+{"id": 293478, "section": "1", "name": "doveadm-pw", "url": "/docs/linux/man/1-doveadm-pw/", "title": "doveadm-pw(1)", "description": "doveadm-pw – Dovecot's password hash generator and validator"}
 {"id": 293479, "section": "1", "name": "doveadm-quota", "url": "/docs/linux/man/1-doveadm-quota/", "title": "doveadm-quota(1)", "description": "doveadm-quota – Initialize/recalculate or show current quota usage"}
 {"id": 293480, "section": "1", "name": "doveadm-reload", "url": "/docs/linux/man/1-doveadm-reload/", "title": "doveadm-reload(1)", "description": "doveadm – Dovecot's administration utility"}
 {"id": 293481, "section": "1", "name": "doveadm-search", "url": "/docs/linux/man/1-doveadm-search/", "title": "doveadm-search(1)", "description": "doveadm-search – Show a list of mailbox GUIDs and message UIDs matching given search query."}
 {"id": 293482, "section": "1", "name": "doveadm-stop", "url": "/docs/linux/man/1-doveadm-stop/", "title": "doveadm-stop(1)", "description": "doveadm – Dovecot's administration utility"}
 {"id": 293483, "section": "1", "name": "doveadm-user", "url": "/docs/linux/man/1-doveadm-user/", "title": "doveadm-user(1)", "description": "doveadm-user – Perform a user lookup in Dovecot's userdbs"}
-{"id": 293484, "section": "1", "name": "doveadm-who", "url": "/docs/linux/man/1-doveadm-who/", "title": "doveadm-who(1)", "description": "doveadm-who – Show who is logged in to the Dovecot server"}
+{"id": 293484, "section": "1", "name": "doveadm-who", "url": "/docs/linux/man/1-doveadm-who/", "title": "doveadm-who(1)", "description": "doveadm-who – Show who is logged into the Dovecot server"}
 {"id": 293485, "section": "1", "name": "doveadm", "url": "/docs/linux/man/1-doveadm/", "title": "doveadm(1)", "description": "doveadm – Dovecot's administration utility"}
 {"id": 293486, "section": "1", "name": "doveconf", "url": "/docs/linux/man/1-doveconf/", "title": "doveconf(1)", "description": "doveconf – Dovecot's configuration dumping utility"}
-{"id": 293487, "section": "1", "name": "dovecot-lda", "url": "/docs/linux/man/1-dovecot-lda/", "title": "dovecot-lda(1)", "description": "dovecot-lda – Dovecot's local mail delivery agent"}
-{"id": 293488, "section": "1", "name": "dovecot", "url": "/docs/linux/man/1-dovecot/", "title": "dovecot(1)", "description": "dovecot – a secure and highly configurable IMAP and POP3 server"}
+{"id": 293487, "section": "1", "name": "dovecot-lda", "url": "/docs/linux/man/1-dovecot-lda/", "title": "dovecot-lda(1)", "description": "dovecot-lda – Dovecot's local mail delivery agent dovecot-lda - Dovecot's local mail delivery agent"}
+{"id": 293488, "section": "1", "name": "dovecot", "url": "/docs/linux/man/1-dovecot/", "title": "dovecot(1)", "description": "dovecot – A secure and highly configurable IMAP and POP3 server"}
 {"id": 293489, "section": "1", "name": "download-entities", "url": "/docs/linux/man/1-download-entities/", "title": "download-entities(1)", "description": ""}
 {"id": 293490, "section": "1", "name": "download-entities-pl", "url": "/docs/linux/man/1-download-entities-pl/", "title": "download-entities-pl(1)", "description": ""}
 {"id": 293491, "section": "1", "name": "doxygen", "url": "/docs/linux/man/1-doxygen/", "title": "doxygen(1)", "description": "doxygen – documentation system for various programming languages"}
@@ -4545,7 +4545,7 @@
 {"id": 295570, "section": "1", "name": "glade-previewer", "url": "/docs/linux/man/1-glade-previewer/", "title": "glade-previewer(1)", "description": "glade-previewer – Preview glade user interface definitions"}
 {"id": 295571, "section": "1", "name": "glade", "url": "/docs/linux/man/1-glade/", "title": "glade(1)", "description": "glade – Create GTK+ user interfaces"}
 {"id": 295572, "section": "1", "name": "glance", "url": "/docs/linux/man/1-glance/", "title": "glance(1)", "description": "glance – Client for OpenStack Images API"}
-{"id": 295573, "section": "1", "name": "glances", "url": "/docs/linux/man/1-glances/", "title": "glances(1)", "description": "glances – A cross-platform curses-based monitoring tool"}
+{"id": 295573, "section": "1", "name": "glances", "url": "/docs/linux/man/1-glances/", "title": "glances(1)", "description": "glances – An eye on your system"}
 {"id": 295574, "section": "1", "name": "gle", "url": "/docs/linux/man/1-gle/", "title": "gle(1)", "description": "gle – Graphics Layout Engine"}
 {"id": 295575, "section": "1", "name": "glib-compile-resources", "url": "/docs/linux/man/1-glib-compile-resources/", "title": "glib-compile-resources(1)", "description": "glib-compile-resources – GLib resource compiler"}
 {"id": 295576, "section": "1", "name": "glib-compile-schemas", "url": "/docs/linux/man/1-glib-compile-schemas/", "title": "glib-compile-schemas(1)", "description": "glib-compile-schemas – GSettings schema compiler"}
@@ -6617,7 +6617,7 @@
 {"id": 297662, "section": "1", "name": "lli-10", "url": "/docs/linux/man/1-lli-10/", "title": "lli-10(1)", "description": "lli – manual page for lli 10"}
 {"id": 297663, "section": "1", "name": "lli-14", "url": "/docs/linux/man/1-lli-14/", "title": "lli-14(1)", "description": "lli – manual page for lli 14"}
 {"id": 297664, "section": "1", "name": "lli-9", "url": "/docs/linux/man/1-lli-9/", "title": "lli-9(1)", "description": "lli – manual page for lli 9"}
-{"id": 297665, "section": "1", "name": "lli", "url": "/docs/linux/man/1-lli/", "title": "lli(1)", "description": "lli – directly execute programs from LLVM bitcode"}
+{"id": 297665, "section": "1", "name": "lli", "url": "/docs/linux/man/1-lli/", "title": "lli(1)", "description": "lli – manual page for lli 22"}
 {"id": 297666, "section": "1", "name": "llmk", "url": "/docs/linux/man/1-llmk/", "title": "llmk(1)", "description": "llmk – Light LaTeX Make"}
 {"id": 297667, "section": "1", "name": "llvm-addr2line-14", "url": "/docs/linux/man/1-llvm-addr2line-14/", "title": "llvm-addr2line-14(1)", "description": "llvm-addr2line – a drop-in replacement for addr2line"}
 {"id": 297668, "section": "1", "name": "llvm-ar-14", "url": "/docs/linux/man/1-llvm-ar-14/", "title": "llvm-ar-14(1)", "description": "llvm-ar – LLVM archiver"}
@@ -6645,7 +6645,7 @@
 {"id": 297690, "section": "1", "name": "llvm-lib-14", "url": "/docs/linux/man/1-llvm-lib-14/", "title": "llvm-lib-14(1)", "description": "llvm-lib – LLVM lib.exe compatible library tool"}
 {"id": 297691, "section": "1", "name": "llvm-libtool-darwin-14", "url": "/docs/linux/man/1-llvm-libtool-darwin-14/", "title": "llvm-libtool-darwin-14(1)", "description": "llvm-libtool-darwin – LLVM tool for creating libraries for Darwin"}
 {"id": 297692, "section": "1", "name": "llvm-link-14", "url": "/docs/linux/man/1-llvm-link-14/", "title": "llvm-link-14(1)", "description": "llvm-link – LLVM bitcode linker"}
-{"id": 297693, "section": "1", "name": "llvm-link", "url": "/docs/linux/man/1-llvm-link/", "title": "llvm-link(1)", "description": "llvm-link – LLVM linker"}
+{"id": 297693, "section": "1", "name": "llvm-link", "url": "/docs/linux/man/1-llvm-link/", "title": "llvm-link(1)", "description": "llvm-link – LLVM bitcode linker"}
 {"id": 297694, "section": "1", "name": "llvm-lipo-14", "url": "/docs/linux/man/1-llvm-lipo-14/", "title": "llvm-lipo-14(1)", "description": "llvm-lipo – LLVM tool for manipulating universal binaries"}
 {"id": 297695, "section": "1", "name": "llvm-locstats-14", "url": "/docs/linux/man/1-llvm-locstats-14/", "title": "llvm-locstats-14(1)", "description": "llvm-locstats – calculate statistics on DWARF debug location"}
 {"id": 297696, "section": "1", "name": "llvm-mc-10", "url": "/docs/linux/man/1-llvm-mc-10/", "title": "llvm-mc-10(1)", "description": "llvm-mc – manual page for llvm-mc 10"}
@@ -6653,7 +6653,7 @@
 {"id": 297698, "section": "1", "name": "llvm-mc-9", "url": "/docs/linux/man/1-llvm-mc-9/", "title": "llvm-mc-9(1)", "description": "llvm-mc – manual page for llvm-mc 9"}
 {"id": 297699, "section": "1", "name": "llvm-mca-14", "url": "/docs/linux/man/1-llvm-mca-14/", "title": "llvm-mca-14(1)", "description": "llvm-mca – LLVM Machine Code Analyzer"}
 {"id": 297700, "section": "1", "name": "llvm-nm-14", "url": "/docs/linux/man/1-llvm-nm-14/", "title": "llvm-nm-14(1)", "description": "llvm-nm – list LLVM bitcode and object file's symbol table"}
-{"id": 297701, "section": "1", "name": "llvm-nm", "url": "/docs/linux/man/1-llvm-nm/", "title": "llvm-nm(1)", "description": "llvm-nm – list LLVM bitcode file's symbol table"}
+{"id": 297701, "section": "1", "name": "llvm-nm", "url": "/docs/linux/man/1-llvm-nm/", "title": "llvm-nm(1)", "description": "llvm-nm – list LLVM bitcode and object file's symbol table"}
 {"id": 297702, "section": "1", "name": "llvm-objcopy-14", "url": "/docs/linux/man/1-llvm-objcopy-14/", "title": "llvm-objcopy-14(1)", "description": "llvm-objcopy – object copying and editing tool"}
 {"id": 297703, "section": "1", "name": "llvm-objdump-10", "url": "/docs/linux/man/1-llvm-objdump-10/", "title": "llvm-objdump-10(1)", "description": "llvm-objdump – manual page for llvm-objdump 10"}
 {"id": 297704, "section": "1", "name": "llvm-objdump-14", "url": "/docs/linux/man/1-llvm-objdump-14/", "title": "llvm-objdump-14(1)", "description": "llvm-objdump – manual page for llvm-objdump 14"}
@@ -6666,7 +6666,7 @@
 {"id": 297711, "section": "1", "name": "llvm-ranlib-10", "url": "/docs/linux/man/1-llvm-ranlib-10/", "title": "llvm-ranlib-10(1)", "description": "llvm-ranlib – manual page for llvm-ranlib 10"}
 {"id": 297712, "section": "1", "name": "llvm-ranlib-14", "url": "/docs/linux/man/1-llvm-ranlib-14/", "title": "llvm-ranlib-14(1)", "description": "llvm-ranlib – manual page for llvm-ranlib 14"}
 {"id": 297713, "section": "1", "name": "llvm-ranlib-9", "url": "/docs/linux/man/1-llvm-ranlib-9/", "title": "llvm-ranlib-9(1)", "description": "llvm-ranlib – manual page for llvm-ranlib 9"}
-{"id": 297714, "section": "1", "name": "llvm-ranlib", "url": "/docs/linux/man/1-llvm-ranlib/", "title": "llvm-ranlib(1)", "description": "llvm-ranlib – Generate index for LLVM archive"}
+{"id": 297714, "section": "1", "name": "llvm-ranlib", "url": "/docs/linux/man/1-llvm-ranlib/", "title": "llvm-ranlib(1)", "description": "llvm-ranlib – manual page for llvm-ranlib 22"}
 {"id": 297715, "section": "1", "name": "llvm-readelf-14", "url": "/docs/linux/man/1-llvm-readelf-14/", "title": "llvm-readelf-14(1)", "description": "llvm-readelf – GNU-style LLVM Object Reader"}
 {"id": 297716, "section": "1", "name": "llvm-readobj-14", "url": "/docs/linux/man/1-llvm-readobj-14/", "title": "llvm-readobj-14(1)", "description": "llvm-readobj – LLVM Object Reader"}
 {"id": 297717, "section": "1", "name": "llvm-rtdyld-10", "url": "/docs/linux/man/1-llvm-rtdyld-10/", "title": "llvm-rtdyld-10(1)", "description": "llvm-rtdyld – manual page for llvm-rtdyld 10"}
@@ -7854,9 +7854,9 @@
 {"id": 298904, "section": "1", "name": "ncrcat", "url": "/docs/linux/man/1-ncrcat/", "title": "ncrcat(1)", "description": "ncrcat – netCDF Record Concatenator"}
 {"id": 298905, "section": "1", "name": "ncrename", "url": "/docs/linux/man/1-ncrename/", "title": "ncrename(1)", "description": "ncrename – netCDF Renamer"}
 {"id": 298906, "section": "1", "name": "ncurses5-config", "url": "/docs/linux/man/1-ncurses5-config/", "title": "ncurses5-config(1)", "description": "ncurses6-config – helper script for ncurses libraries"}
-{"id": 298907, "section": "1", "name": "ncurses6-config", "url": "/docs/linux/man/1-ncurses6-config/", "title": "ncurses6-config(1)", "description": "ncurses6-config – helper script for ncurses libraries"}
+{"id": 298907, "section": "1", "name": "ncurses6-config", "url": "/docs/linux/man/1-ncurses6-config/", "title": "ncurses6-config(1)", "description": "ncurses6-config – configuration helper for ncurses libraries"}
 {"id": 298908, "section": "1", "name": "ncursesw5-config", "url": "/docs/linux/man/1-ncursesw5-config/", "title": "ncursesw5-config(1)", "description": "ncursesw6-config – helper script for ncurses libraries"}
-{"id": 298909, "section": "1", "name": "ncursesw6-config", "url": "/docs/linux/man/1-ncursesw6-config/", "title": "ncursesw6-config(1)", "description": "ncursesw6-config – helper script for ncurses libraries"}
+{"id": 298909, "section": "1", "name": "ncursesw6-config", "url": "/docs/linux/man/1-ncursesw6-config/", "title": "ncursesw6-config(1)", "description": "ncursesw6-config – configuration helper for ncurses libraries"}
 {"id": 298910, "section": "1", "name": "ncview", "url": "/docs/linux/man/1-ncview/", "title": "ncview(1)", "description": "ncview – graphically display netCDF files under X windows"}
 {"id": 298911, "section": "1", "name": "ncwa", "url": "/docs/linux/man/1-ncwa/", "title": "ncwa(1)", "description": "ncwa – netCDF Weighted Averager"}
 {"id": 298912, "section": "1", "name": "ndb_config", "url": "/docs/linux/man/1-ndb_config/", "title": "ndb_config(1)", "description": "ndb_config – extract MySQL Cluster configuration information"}

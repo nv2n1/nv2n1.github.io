@@ -8,114 +8,157 @@ url: "/docs/linux/man/1-llvm-ar/"
 description: "llvm-ar – LLVM archiver"
 ---
 
-<p> llvm-ar &#8211; LLVM archiver </p>
-<h2>SYNOPSIS</h2>
-<p> <code>llvm-ar</code> [-]{dmpqrtx}[Rabfikouz] [relpos] [count] &lt;archive&gt; [files&#8230;]</p>
-<h2>DESCRIPTION</h2>
-<p> The <code>llvm-ar</code> command is similar to the common Unix utility, <tt>&quot;ar&quot;</tt>. It archives several files together into a single file. The intent for this is to produce archive libraries by LLVM bitcode that can be linked into an LLVM program. However, the archive can contain any kind of file. By default, <code>llvm-ar</code> generates a symbol table that makes linking faster because only the symbol table needs to be consulted, not each individual file member of the archive. </p>
-<p> The <code>llvm-ar</code> command can be used to <i>read</i> both SVR4 and BSD style archive files. However, it cannot be used to write them. While the <code>llvm-ar</code> command produces files that are <i>almost</i> identical to the format used by other <tt>&quot;ar&quot;</tt> implementations, it has two significant departures in order to make the archive appropriate for LLVM. The first departure is that <code>llvm-ar</code> only uses BSD4.4 style long path names (stored immediately after the header) and never contains a string table for long names. The second departure is that the symbol table is formated for efficient construction of an in-memory data structure that permits rapid (red-black tree) lookups. Consequently, archives produced with <code>llvm-ar</code> usually won&#8217;t be readable or editable with any <tt>&quot;ar&quot;</tt> implementation or useful for linking. Using the <tt>&quot;f&quot;</tt> modifier to flatten file names will make the archive readable by other <tt>&quot;ar&quot;</tt> implementations but not for linking because the symbol table format for LLVM is unique. If an SVR4 or BSD style archive is used with the <tt>&quot;r&quot;</tt> (replace) or <tt>&quot;q&quot;</tt> (quick update) operations, the archive will be reconstructed in LLVM format. This means that the string table will be dropped (in deference to BSD 4.4 long names) and an LLVM symbol table will be added (by default). The system symbol table will be retained. </p>
-<p> Here&#8217;s where <code>llvm-ar</code> departs from previous <tt>&quot;ar&quot;</tt> implementations:</p>
-<dl>
-<dt><i>Symbol Table</i></dt>
-<dd> Since <code>llvm-ar</code> is intended to archive bitcode files, the symbol table won&#8217;t make much sense to anything but LLVM. Consequently, the symbol table&#8217;s format has been simplified. It consists simply of a sequence of pairs of a file member index number as an LSB 4byte integer and a null-terminated string.</dd>
-<dt><i>Long Paths</i></dt>
-<dd> Some <tt>&quot;ar&quot;</tt> implementations (SVR4) use a separate file member to record long path names (&gt; 15 characters). <code>llvm-ar</code> takes the BSD 4.4 and Mac OS X approach which is to simply store the full path name immediately preceding the data for the file. The path name is null terminated and may contain the slash (/) character.</dd>
-<dt><i>Compression</i></dt>
-<dd> <code>llvm-ar</code> can compress the members of an archive to save space. The compression used depends on what&#8217;s available on the platform and what choices the LLVM Compressor utility makes. It generally favors bzip2 but will select between &#8220;no compression&#8221; or bzip2 depending on what makes sense for the file&#8217;s content.</dd>
-<dt><i>Directory Recursion</i></dt>
-<dd> Most <tt>&quot;ar&quot;</tt> implementations do not recurse through directories but simply ignore directories if they are presented to the program in the <i>files</i> option. <code>llvm-ar</code>, however, can recurse through directory structures and add all the files under a directory, if requested.</dd>
-<dt><i></i><i>TOC</i><i> Verbose Output</i></dt>
-<dd> When <code>llvm-ar</code> prints out the verbose table of contents (<tt>&quot;tv&quot;</tt> option), it precedes the usual output with a character indicating the basic kind of content in the file. A blank means the file is a regular file. A &#8216;Z&#8217; means the file is compressed. A &#8216;B&#8217; means the file is an LLVM bitcode file. An &#8216;S&#8217; means the file is the symbol table.</dd></dl>
-<h2>OPTIONS</h2>
-<p> The options to <code>llvm-ar</code> are compatible with other <tt>&quot;ar&quot;</tt> implementations. However, there are a few modifiers (<i>zR</i>) that are not found in other <tt>&quot;ar&quot;</tt>s. The options to <code>llvm-ar</code> specify a single basic operation to perform on the archive, a variety of modifiers for that operation, the name of the archive file, and an optional list of file names. These options are used to determine how <code>llvm-ar</code> should process the archive file. </p>
-<p> The Operations and Modifiers are explained in the sections below. The minimal set of options is at least one operator and the name of the archive. Typically archive files end with a <tt>&quot;.a&quot;</tt> suffix, but this is not required. Following the <i>archive-name</i> comes a list of <i>files</i> that indicate the specific members of the archive to operate on. If the <i>files</i> option is not specified, it generally means either &#8220;none&#8221; or &#8220;all&#8221; members, depending on the operation.</p>
-<h2>Operations</h2>
-<dl>
-<dt>d</dt>
-<dd> Delete files from the archive. No modifiers are applicable to this operation. The <i>files</i> options specify which members should be removed from the archive. It is not an error if a specified file does not appear in the archive. If no <i>files</i> are specified, the archive is not modified.</dd>
-<dt>m[abi]</dt>
-<dd> Move files from one location in the archive to another. The <i>a</i>, <i>b</i>, and <i>i</i> modifiers apply to this operation. The <i>files</i> will all be moved to the location given by the modifiers. If no modifiers are used, the files will be moved to the end of the archive. If no <i>files</i> are specified, the archive is not modified.</dd>
-<dt>p[k]</dt>
-<dd> Print files to the standard output. The <i>k</i> modifier applies to this operation. This operation simply prints the <i>files</i> indicated to the standard output. If no <i>files</i> are specified, the entire archive is printed. Printing bitcode files is ill-advised as they might confuse your terminal settings. The <i>p</i> operation never modifies the archive.</dd>
-<dt>q[Rfz]</dt>
-<dd> Quickly append files to the end of the archive. The <i>R</i>, <i>f</i>, and <i>z</i> modifiers apply to this operation. This operation quickly adds the <i>files</i> to the archive without checking for duplicates that should be removed first. If no <i>files</i> are specified, the archive is not modified. Because of the way that <code>llvm-ar</code> constructs the archive file, its dubious whether the <i>q</i> operation is any faster than the <i>r</i> operation.</dd>
-<dt>r[Rabfuz]</dt>
-<dd> Replace or insert file members. The <i>R</i>, <i>a</i>, <i>b</i>, <i>f</i>, <i>u</i>, and <i>z</i> modifiers apply to this operation. This operation will replace existing <i>files</i> or insert them at the end of the archive if they do not exist. If no <i>files</i> are specified, the archive is not modified.</dd>
-<dt>t[v]</dt>
-<dd> Print the table of contents. Without any modifiers, this operation just prints the names of the members to the standard output. With the <i>v</i> modifier, <code>llvm-ar</code> also prints out the file type (B=bitcode, Z=compressed, S=symbol table, blank=regular file), the permission mode, the owner and group, the size, and the date. If any <i>files</i> are specified, the listing is only for those files. If no <i>files</i> are specified, the table of contents for the whole archive is printed.</dd>
-<dt>x[oP]</dt>
-<dd> Extract archive members back to files. The <i>o</i> modifier applies to this operation. This operation retrieves the indicated <i>files</i> from the archive and writes them back to the operating system&#8217;s file system. If no <i>files</i> are specified, the entire archive is extract.</dd></dl>
-<h2>Modifiers (operation specific)</h2>
-<p> The modifiers below are specific to certain operations. See the Operations section (above) to determine which modifiers are applicable to which operations.</p>
-<dl>
-<dt>[a]</dt>
-<dd> When inserting or moving member files, this option specifies the destination of the new files as being <tt>&quot;a&quot;</tt>fter the <i>relpos</i> member. If <i>relpos</i> is not found, the files are placed at the end of the archive.</dd>
-<dt>[b]</dt>
-<dd> When inserting or moving member files, this option specifies the destination of the new files as being <tt>&quot;b&quot;</tt>efore the <i>relpos</i> member. If <i>relpos</i> is not found, the files are placed at the end of the archive. This modifier is identical to the the <i>i</i> modifier.</dd>
-<dt>[f]</dt>
-<dd> Normally, <code>llvm-ar</code> stores the full path name to a file as presented to it on the command line. With this option, truncated (15 characters max) names are used. This ensures name compatibility with older versions of <tt>&quot;ar&quot;</tt> but may also thwart correct extraction of the files (duplicates may overwrite). If used with the <i>R</i> option, the directory recursion will be performed but the file names will all be <tt>&quot;f&quot;</tt>lattened to simple file names.</dd>
-<dt>[i]</dt>
-<dd> A synonym for the <i>b</i> option.</dd>
-<dt>[k]</dt>
-<dd> Normally, <code>llvm-ar</code> will not print the contents of bitcode files when the <i>p</i> operation is used. This modifier defeats the default and allows the bitcode members to be printed.</dd>
-<dt>[N]</dt>
-<dd> This option is ignored by <code>llvm-ar</code> but provided for compatibility.</dd>
-<dt>[o]</dt>
-<dd> When extracting files, this option will cause <code>llvm-ar</code> to preserve the original modification times of the files it writes.</dd>
-<dt>[P]</dt>
-<dd> use full path names when matching</dd>
-<dt>[R]</dt>
-<dd> This modifier instructions the <i>r</i> option to recursively process directories. Without <i>R</i>, directories are ignored and only those <i>files</i> that refer to files will be added to the archive. When <i>R</i> is used, any directories specified with <i>files</i> will be scanned (recursively) to find files to be added to the archive. Any file whose name begins with a dot will not be added.</dd>
-<dt>[u]</dt>
-<dd> When replacing existing files in the archive, only replace those files that have a time stamp than the time stamp of the member in the archive.</dd>
-<dt>[z]</dt>
-<dd> When inserting or replacing any file in the archive, compress the file first. This modifier is safe to use when (previously) compressed bitcode files are added to the archive; the compressed bitcode files will not be doubly compressed.</dd></dl>
-<h2>Modifiers (generic)</h2>
-<p> The modifiers below may be applied to any operation.</p>
-<dl>
-<dt>[c]</dt>
-<dd> For all operations, <code>llvm-ar</code> will always create the archive if it doesn&#8217;t exist. Normally, <code>llvm-ar</code> will print a warning message indicating that the archive is being created. Using this modifier turns off that warning.</dd>
-<dt>[s]</dt>
-<dd> This modifier requests that an archive index (or symbol table) be added to the archive. This is the default mode of operation. The symbol table will contain all the externally visible functions and global variables defined by all the bitcode files in the archive. Using this modifier is more efficient that using llvm-ranlib which also creates the symbol table.</dd>
-<dt>[S]</dt>
-<dd> This modifier is the opposite of the <i>s</i> modifier. It instructs <code>llvm-ar</code> to not build the symbol table. If both <i>s</i> and <i>S</i> are used, the last modifier to occur in the options will prevail.</dd>
-<dt>[v]</dt>
-<dd> This modifier instructs <code>llvm-ar</code> to be verbose about what it is doing. Each editing operation taken against the archive will produce a line of output saying what is being done.</dd></dl>
-<h2>STANDARDS</h2>
-<p> The <code>llvm-ar</code> utility is intended to provide a superset of the IEEE Std 1003.2 (POSIX.2) functionality for <tt>&quot;ar&quot;</tt>. <code>llvm-ar</code> can read both SVR4 and BSD4.4 (or Mac OS X) archives. If the <tt>&quot;f&quot;</tt> modifier is given to the <tt>&quot;x&quot;</tt> or <tt>&quot;r&quot;</tt> operations then <code>llvm-ar</code> will write SVR4 compatible archives. Without this modifier, <code>llvm-ar</code> will write BSD4.4 compatible archives that have long names immediately after the header and indicated using the &#8220;#1/ddd&#8221; notation for the name in the header.</p>
-<h2>FILE FORMAT</h2>
-<p> The file format for LLVM Archive files is similar to that of BSD 4.4 or Mac OSX archive files. In fact, except for the symbol table, the <tt>&quot;ar&quot;</tt> commands on those operating systems should be able to read LLVM archive files. The details of the file format follow. </p>
-<p> Each archive begins with the archive magic number which is the eight printable characters &#8220;!&lt;arch&gt;
-&#8221; where 
- represents the newline character (0x0A). Following the magic number, the file is composed of even length members that begin with an archive header and end with a 
- padding character if necessary (to make the length even). Each file member is composed of a header (defined below), an optional newline-terminated &#8220;long file name&#8221; and the contents of the file. </p>
-<p> The fields of the header are described in the items below. All fields of the header contain only ASCII characters, are left justified and are right padded with space characters.</p>
-<dl>
-<dt>name &#8211; char[16]</dt>
-<dd> This field of the header provides the name of the archive member. If the name is longer than 15 characters or contains a slash (/) character, then this field contains <tt>&quot;#1/nnn&quot;</tt> where <tt>&quot;nnn&quot;</tt> provides the length of the name and the <tt>&quot;#1/&quot;</tt> is literal. In this case, the actual name of the file is provided in the <tt>&quot;nnn&quot;</tt> bytes immediately following the header. If the name is 15 characters or less, it is contained directly in this field and terminated with a slash (/) character.</dd>
-<dt>date &#8211; char[12]</dt>
-<dd> This field provides the date of modification of the file in the form of a decimal encoded number that provides the number of seconds since the epoch (since 00:00:00 Jan 1, 1970) per Posix specifications.</dd>
-<dt>uid &#8211; char[6]</dt>
-<dd> This field provides the user id of the file encoded as a decimal ASCII string. This field might not make much sense on non-Unix systems. On Unix, it is the same value as the st_uid field of the stat structure returned by the <i><a href="/docs/linux/man/2-stat/">stat</a></i>(2) operating system call.</dd>
-<dt>gid &#8211; char[6]</dt>
-<dd> This field provides the group id of the file encoded as a decimal ASCII string. This field might not make much sense on non-Unix systems. On Unix, it is the same value as the st_gid field of the stat structure returned by the <i><a href="/docs/linux/man/2-stat/">stat</a></i>(2) operating system call.</dd>
-<dt>mode &#8211; char[8]</dt>
-<dd> This field provides the access mode of the file encoded as an octal ASCII string. This field might not make much sense on non-Unix systems. On Unix, it is the same value as the st_mode field of the stat structure returned by the <i><a href="/docs/linux/man/2-stat/">stat</a></i>(2) operating system call.</dd>
-<dt>size &#8211; char[10]</dt>
-<dd> This field provides the size of the file, in bytes, encoded as a decimal ASCII string. If the size field is negative (starts with a minus sign, 0x02D), then the archive member is stored in compressed form. The first byte of the archive member&#8217;s data indicates the compression type used. A value of 0 (0x30) indicates that no compression was used. A value of 2 (0x32) indicates that bzip2 compression was used.</dd>
-<dt>fmag &#8211; char[2]</dt>
-<dd> This field is the archive file member magic number. Its content is always the two characters back tick (0x60) and newline (0x0A). This provides some measure utility in identifying archive files that have been corrupted.</dd></dl>
-<p> The LLVM symbol table has the special name &#8220;#_LLVM_SYM_TAB_#&#8221;. It is presumed that no regular archive member file will want this name. The LLVM symbol table is simply composed of a sequence of triplets: byte offset, length of symbol, and the symbol itself. Symbols are not null or newline terminated. Here are the details on each of these items:</p>
-<dl>
-<dt>offset &#8211; vbr encoded 32-bit integer</dt>
-<dd> The offset item provides the offset into the archive file where the bitcode member is stored that is associated with the symbol. The offset value is 0 based at the start of the first &#8220;normal&#8221; file member. To derive the actual file offset of the member, you must add the number of bytes occupied by the file signature (8 bytes) and the symbol tables. The value of this item is encoded using variable bit rate encoding to reduce the size of the symbol table. Variable bit rate encoding uses the high bit (0x80) of each byte to indicate if there are more bytes to follow. The remaining 7 bits in each byte carry bits from the value. The final byte does not have the high bit set.</dd>
-<dt>length &#8211; vbr encoded 32-bit integer</dt>
-<dd> The length item provides the length of the symbol that follows. Like this <i>offset</i> item, the length is variable bit rate encoded.</dd>
-<dt>symbol &#8211; character array</dt>
-<dd> The symbol item provides the text of the symbol that is associated with the <i>offset</i>. The symbol is not terminated by any character. Its length is provided by the <i>length</i> field. Note that is allowed (but unwise) to use non-printing characters (even 0x00) in the symbol. This allows for multiple encodings of symbol names.</dd></dl>
-<h2>EXIT STATUS</h2>
-<p> If <code>llvm-ar</code> succeeds, it will exit with 0. A usage error, results in an exit code of 1. A hard (file system typically) error results in an exit code of 2. Miscellaneous or unknown errors result in an exit code of 3.</p>
-<h2>SEE ALSO</h2>
-<p> llvm-ranlib, <i><a href="/docs/linux/man/1-ar/">ar</a></i>(1)</p>
-<h2>AUTHORS</h2>
-<p> Maintained by the LLVM Team (&lt;<a rel="nofollow" href="http://llvm.org">http://llvm.org</a>&gt;). </p>
+<p>llvm-ar – LLVM archiver</p> <h2>SYNOPSIS</h2>
+<pre><code>llvm-ar [-]{dmpqrstx}[abcDilLNoOPsSTuUvV] [relpos] [count]
+    archive [files…]</code></pre><h2>DESCRIPTION</h2>
+<p>The <b>llvm-ar</b> command is similar to the common Unix utility, <b>ar</b>. It archives several files, such as objects and LLVM bitcode files into a single archive library that can be linked into a program. However, the archive can contain any kind of file. By default, <b>llvm-ar</b> generates a symbol table that makes linking faster because only the symbol table needs to be consulted, not each individual file member of the archive.</p>
+<p>The <b>llvm-ar</b> command can be used to <i>read</i> archive files in SVR4, GNU, BSD , Big Archive, and Darwin format, and <i>write</i> in the GNU, BSD, Big Archive, and Darwin style archive files. If an SVR4 format archive is used with the <b>r</b> (replace), <b>d</b> (delete), <b>m</b> (move) or <b>q</b> (quick update) operations, the archive will be reconstructed in the format defined by <b>--format</b>.</p>
+<p>Here’s where <b>llvm-ar</b> departs from previous <b>ar</b> implementations:</p>
+<p><i>The following option is not supported</i></p> <p>[f] - truncate inserted filenames</p><p><i>The following options are ignored for compatibility</i></p> <p>–plugin=&lt;string&gt; - load a plugin which adds support for other file formats</p><p>[l] - ignored in <b>ar</b></p>
+<p><i>Symbol Table</i></p> <p>Since <b>llvm-ar</b> supports bitcode files, the symbol table it creates includes both native and bitcode symbols.</p><p><i>Deterministic Archives</i></p> <p>By default, <b>llvm-ar</b> always uses zero for timestamps and UIDs/GIDs to write archives in a deterministic mode. This is equivalent to the <b>D</b> modifier being enabled by default. If you wish to maintain compatibility with other <b>ar</b> implementations, you can pass the <b>U</b> modifier to write actual timestamps and UIDs/GIDs.</p><p><i>Windows Paths</i></p> <p>When on Windows <b>llvm-ar</b> treats the names of archived <i>files</i> in the same case sensitive manner as the operating system. When on a non-Windows machine <b>llvm-ar</b> does not consider character case.</p><h2>OPTIONS</h2>
+<p><b>llvm-ar</b> operations are compatible with other <b>ar</b> implementations. However, there are a few modifiers (<b>L</b>) that are not found in other <b>ar</b> implementations. The options for <b>llvm-ar</b> specify a single basic Operation to perform on the archive, a variety of Modifiers for that Operation, the name of the archive file, and an optional list of file names. If the <i>files</i> option is not specified, it generally means either “none” or “all” members, depending on the operation. The Options, Operations and Modifiers are explained in the sections below.</p>
+<p>The minimal set of options is at least one operator and the name of the archive.</p> <h3>Operations</h3> <dl> 
+<dt><b>d [NT]</b></dt> 
+<dd>Delete files from the <b>archive</b>. The <b>N</b> and <b>T</b> modifiers apply to this operation. The <i>files</i> options specify which members should be removed from the archive. It is not an error if a specified file does not appear in the archive. If no <i>files</i> are specified, the archive is not modified.</dd>
+</dl><dl> 
+<dt><b>m [abi]</b></dt> 
+<dd>Move files from one location in the <b>archive</b> to another. The <b>a</b>, <b>b</b>, and <b>i</b> modifiers apply to this operation. The <i>files</i> will all be moved to the location given by the modifiers. If no modifiers are used, the files will be moved to the end of the archive. If no <i>files</i> are specified, the archive is not modified.</dd>
+</dl><dl> 
+<dt><b>p [v]</b></dt> 
+<dd>Print <i>files</i> to the standard output stream. If no <i>files</i> are specified, the entire <b>archive</b> is printed. With the <b>v</b> modifier, <b>llvm-ar</b> also prints out the name of the file being output. Printing binary files is ill-advised as they might confuse your terminal settings. The <b>p</b> operation never modifies the archive.</dd>
+</dl><dl> 
+<dt><b>q [LT]</b></dt> 
+<dd>Quickly append files to the end of the <b>archive</b> without removing duplicates. If no <i>files</i> are specified, the archive is not modified. The behavior when appending one archive to another depends upon whether the <b>L</b> and <b>T</b> modifiers are used:</dd>
+</dl> <ul> <li>Appending a regular archive to a regular archive will append the archive file. If the <b>L</b> modifier is specified the members will be appended instead.</li> <li>Appending a regular archive to a thin archive requires the <b>T</b> modifier and will append the archive file. The <b>L</b> modifier is not supported.</li> <li>Appending a thin archive to a regular archive will append the archive file. If the <b>L</b> modifier is specified the members will be appended instead.</li> <li>Appending a thin archive to a thin archive will always quick append its members.</li>
+</ul>
+<dl> 
+<dt><b>r [abTu]</b></dt> 
+<dd>Replace existing <i>files</i> or insert them at the end of the <b>archive</b> if they do not exist. The <b>a</b>, <b>b</b>, <b>T</b> and <b>u</b> modifiers apply to this operation. If no <i>files</i> are specified, the archive is not modified.</dd>
+</dl><p>t[v] .. option:: t [vO]</p> <p>Print the table of contents. Without any modifiers, this operation just prints the names of the members to the standard output stream. With the <b>v</b> modifier, <b>llvm-ar</b> also prints out the file type (B=bitcode, S=symbol table, blank=regular file), the permission mode, the owner and group, are ignored when extracting <i>files</i> and set to placeholder values when adding size, and the date. With the <b>O</b> modifier, display member offsets. If any <i>files</i> are specified, the listing is only for those files. If no <i>files</i> are specified, the table of contents for the whole archive is printed.</p><dl> 
+<dt><b>V</b></dt> 
+<dd>A synonym for the <b>--version</b> option.</dd>
+</dl><dl> 
+<dt><b>x [oP]</b></dt> 
+<dd>Extract <b>archive</b> members back to files. The <b>o</b> modifier applies to this operation. This operation retrieves the indicated <i>files</i> from the archive and writes them back to the operating system’s file system. If no <i>files</i> are specified, the entire archive is extracted.</dd>
+</dl><h3>Modifiers (operation specific)</h3>
+<p>The modifiers below are specific to certain operations. See the Operations section to determine which modifiers are applicable to which operations.</p> <dl> 
+<dt><b>a</b></dt> 
+<dd>When inserting or moving member files, this option specifies the destination of the new files as being after the <i>relpos</i> member. If <i>relpos</i> is not found, the files are placed at the end of the <b>archive</b>. <i>relpos</i> cannot be consumed without either <b>a</b>, <b>b</b> or <b>i</b>.</dd>
+</dl><dl> 
+<dt><b>b</b></dt> 
+<dd>When inserting or moving member files, this option specifies the destination of the new files as being before the <i>relpos</i> member. If <i>relpos</i> is not found, the files are placed at the end of the <b>archive</b>. <i>relpos</i> cannot be consumed without either <b>a</b>, <b>b</b> or <b>i</b>. This modifier is identical to the <b>i</b> modifier.</dd>
+</dl><dl> 
+<dt><b>i</b></dt> 
+<dd>A synonym for the <b>b</b> option.</dd>
+</dl><dl> 
+<dt><b>L</b></dt> 
+<dd>When quick appending an <b>archive</b>, instead quick append its members. This is a feature for <b>llvm-ar</b> that is not found in gnu-ar.</dd>
+</dl><dl> 
+<dt><b>N</b></dt> 
+<dd>When extracting or deleting a member that shares its name with another member, the <i>count</i> parameter allows you to supply a positive whole number that selects the instance of the given name, with “1” indicating the first instance. If <b>N</b> is not specified the first member of that name will be selected. If <i>count</i> is not supplied, the operation fails.*count* cannot be</dd>
+</dl><dl> 
+<dt><b>o</b></dt> 
+<dd>When extracting files, use the modification times of any <i>files</i> as they appear in the <b>archive</b>. By default <i>files</i> extracted from the archive use the time of extraction.</dd>
+</dl><dl> 
+<dt><b>O</b></dt> 
+<dd>Display member offsets inside the archive.</dd>
+</dl><dl> 
+<dt><b>T</b></dt> 
+<dd>Alias for <b>--thin</b>. In many ar implementations <b>T</b> has a different meaning, as specified by X/Open System interface.</dd>
+</dl><dl> 
+<dt><b>v</b></dt> 
+<dd>When printing <i>files</i> or the <b>archive</b> table of contents, this modifier instructs <b>llvm-ar</b> to include additional information in the output.</dd>
+</dl><h3>Modifiers (generic)</h3>
+<p>The modifiers below may be applied to any operation.</p> <dl> 
+<dt><b>c</b></dt> 
+<dd>For the <b>r</b> (replace)and <b>q</b> (quick update) operations, <b>llvm-ar</b> will always create the archive if it doesn’t exist. Normally, <b>llvm-ar</b> will print a warning message indicating that the <b>archive</b> is being created. Using this modifier turns off that warning.</dd>
+</dl><dl> 
+<dt><b>D</b></dt> 
+<dd>Use zero for timestamps and UIDs/GIDs. This is set by default.</dd>
+</dl><dl> 
+<dt><b>P</b></dt> 
+<dd>Use full paths when matching member names rather than just the file name. This can be useful when manipulating an <b>archive</b> generated by another archiver, as some allow paths as member names. This is the default behavior for thin archives.</dd>
+</dl><dl> 
+<dt><b>s</b></dt> 
+<dd>This modifier requests that an archive index (or symbol table) be added to the <b>archive</b>, as if using ranlib. The symbol table will contain all the externally visible functions and global variables defined by all the bitcode files in the archive. By default <b>llvm-ar</b> generates symbol tables in archives. This can also be used as an operation.</dd>
+</dl><dl> 
+<dt><b>S</b></dt> 
+<dd>This modifier is the opposite of the <b>s</b> modifier. It instructs <b>llvm-ar</b> to not build the symbol table. If both <b>s</b> and <b>S</b> are used, the last modifier to occur in the options will prevail.</dd>
+</dl><dl> 
+<dt><b>u</b></dt> 
+<dd>Only update <b>archive</b> members with <i>files</i> that have more recent timestamps.</dd>
+</dl><dl> 
+<dt><b>U</b></dt> 
+<dd>Use actual timestamps and UIDs/GIDs.</dd>
+</dl><h3>Other</h3> <dl> 
+<dt><b>--format=&lt;type&gt;</b></dt> 
+<dd>This option allows for default, gnu, darwin, bsd or coff <b>&lt;type&gt;</b> to be selected. When creating an <b>archive</b> with the default <b>&lt;type&gt;</b>, :program:<b>llvm-ar</b> will attempt to infer it from the input files and fallback to the default toolchain target if unable to do so.</dd>
+</dl><dl> 
+<dt><b>-h, --help</b></dt> 
+<dd>Print a summary of command-line options and their meanings.</dd>
+</dl><dl> 
+<dt><b>-M</b></dt> 
+<dd>This option allows for MRI scripts to be read through the standard input stream. No other options are compatible with this option.</dd>
+</dl><dl> 
+<dt><b>--output=&lt;dir&gt;</b></dt> 
+<dd>Specify a directory where archive members should be extracted to. By default the current working directory is used.</dd>
+</dl><dl> 
+<dt><b>--rsp-quoting=&lt;type&gt;</b></dt> 
+ 
+<dt><b>This option selects the quoting style ``&lt;type&gt;`` for response files, either</b></dt> 
+ 
+<dt><b>``posix`` or ``windows``. The default when on Windows is ``windows``, otherwise the</b></dt> 
+ 
+<dt><b>default is ``posix``.</b></dt> 
+
+</dl><dl> 
+<dt><b>--thin</b></dt> 
+<dd>When creating or modifying an archive, this option specifies that the <b>archive</b> will be thin. By default, archives are not created as thin archives and when modifying a thin archive, it will be converted to a regular archive.</dd>
+</dl><dl> 
+<dt><b>--version</b></dt> 
+<dd>Display the version of the <b>llvm-ar</b> executable.</dd>
+</dl><dl> 
+<dt><b>-X mode</b></dt> 
+<dd>Specifies the type of object file <b>llvm-ar</b> will recognise. The mode must be one of the following:</dd>
+</dl> <dl> 
+<dt><b>32</b></dt> 
+<dd>Process only 32-bit object files.</dd> 
+<dt><b>64</b></dt> 
+<dd>Process only 64-bit object files.</dd> 
+<dt><b>32_64</b></dt> 
+<dd>Process both 32-bit and 64-bit object files.</dd> 
+<dt><b>any</b></dt> 
+<dd>Process all object files.</dd>
+</dl>
+<p>The default is to process 32-bit object files (ignore 64-bit objects). The mode can also be set with the OBJECT_MODE environment variable. For example, OBJECT_MODE=64 causes ar to process any 64-bit objects and ignore 32-bit objects. The -X flag overrides the OBJECT_MODE variable.</p><dl> 
+<dt><b>@&lt;FILE&gt;</b></dt> 
+<dd>Read command-line options and commands from response file <b>&lt;FILE&gt;</b>.</dd>
+</dl><h2>MRI SCRIPTS</h2>
+<p><b>llvm-ar</b> understands a subset of the MRI scripting interface commonly supported by archivers following in the ar tradition. An MRI script contains a sequence of commands to be executed by the archiver. The <b>-M</b> option allows for an MRI script to be passed to <b>llvm-ar</b> through the standard input stream.</p>
+<p>Note that <b>llvm-ar</b> has known limitations regarding the use of MRI scripts:</p> <ul> <li>Each script can only create one archive.</li> <li>Existing archives can not be modified.</li>
+</ul><h3>MRI Script Commands</h3>
+<p>Each command begins with the command’s name and must appear on its own line. Some commands have arguments, which must be separated from the name by whitespace. An MRI script should begin with either a <b>CREATE</b> or <b>CREATETHIN</b> command and will typically end with a <b>SAVE</b> command. Any text after either ‘*’ or ‘;’ is treated as a comment.</p> <dl> 
+<dt><b>CREATE archive</b></dt> 
+<dd>Begin creation of a regular archive with the specified name. Subsequent commands act upon this <b>archive</b>.</dd>
+</dl><dl> 
+<dt><b>CREATETHIN archive</b></dt> 
+<dd>Begin creation of a thin archive with the specified name. Subsequent commands act upon this <b>archive</b>.</dd>
+</dl><dl> 
+<dt><b>ADDLIB archive</b></dt> 
+<dd>Append the contents of <b>archive</b> to the current archive.</dd>
+</dl><dl> 
+<dt><b>ADDMOD &lt;file&gt;</b></dt> 
+<dd>Append <b>&lt;file&gt;</b> to the current archive.</dd>
+</dl><dl> 
+<dt><b>DELETE &lt;file&gt;</b></dt> 
+<dd>Delete the member of the current archive whose file name, excluding directory components, matches <b>&lt;file&gt;</b>.</dd>
+</dl><dl> 
+<dt><b>SAVE</b></dt> 
+<dd>Write the current archive to the path specified in the previous <b>CREATE</b>/<b>CREATETHIN</b> command.</dd>
+</dl><dl> 
+<dt><b>END</b></dt> 
+<dd>Ends the MRI script (optional).</dd>
+</dl><h2>EXIT STATUS</h2>
+<p>If <b>llvm-ar</b> succeeds, it will exit with 0. Otherwise, if an error occurs, it will exit with a non-zero value.</p> <h2>Author</h2>
+<p>Maintained by the LLVM Team (https://llvm.org/).</p> <h2>Copyright</h2>
+<p>2003-2026, LLVM Project</p>
