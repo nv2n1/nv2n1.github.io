@@ -4,25 +4,27 @@ name: "curlopt_http_transfer_decoding"
 section: "3"
 letter: "c"
 url: "/docs/linux/man/3-curlopt_http_transfer_decoding/"
-description: "CURLOPT_HTTP_TRANSFER_DECODING – enable/disable HTTP transfer decoding"
+description: "curlopt_http_transfer_decoding – HTTP transfer decoding control"
 ---
 
-<p>CURLOPT_HTTP_TRANSFER_DECODING &#8211; enable/disable HTTP transfer decoding</p>
-<h2>Synopsis</h2>
-<pre>#include &lt;curl/curl.h&gt;
+<p>CURLOPT_HTTP_TRANSFER_DECODING – HTTP transfer decoding control</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;curl/curl.h&gt;
 CURLcode curl_easy_setopt(CURL *handle, CURLOPT_HTTP_TRANSFER_DECODING,
- long enabled);</pre>
-<h2>Description</h2>
-<p>Pass a long to tell libcurl how to act on transfer decoding. If set to zero, transfer decoding will be disabled, if set to 1 it is enabled (default). libcurl does chunked transfer decoding by default unless this option is set to zero.</p>
-<h2>Default</h2>
-<p>1</p>
-<h2>Protocols</h2>
-<p>HTTP</p>
-<h2>Example</h2>
-<p>TODO</p>
-<h2>Availability</h2>
-<p>Added in 7.16.2</p>
-<h2>Return Value</h2>
-<p>Returns CURLE_OK if the option is supported, and CURLE_UNKNOWN_OPTION if not.</p>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/3-curlopt_http_content_decoding/">CURLOPT_HTTP_CONTENT_DECODING</a></code>(3), <code><a href="/docs/linux/man/3-curlopt_accept_encoding/">CURLOPT_ACCEPT_ENCODING</a></code>(3),</p>
+                         long enabled);</code></pre><h2>DESCRIPTION</h2>
+<p>Pass a long to tell libcurl how to act on transfer decoding. If set to zero, transfer decoding is disabled, if set to 1 it is enabled (default). libcurl does chunked transfer decoding by default unless this option is set to zero.</p> <h2>DEFAULT</h2>
+<p>1</p> <h2>PROTOCOLS</h2>
+<p>This functionality affects http only</p> <h2>EXAMPLE</h2>
+<pre>int main(void)
+{
+  CURL *curl = curl_easy_init();
+  if(curl) {
+    CURLcode result;
+    curl_easy_setopt(curl, CURLOPT_URL, &quot;https://example.com/&quot;);
+    curl_easy_setopt(curl, CURLOPT_HTTP_TRANSFER_DECODING, 0L);
+    result = curl_easy_perform(curl);
+  }
+}</pre> <h2>AVAILABILITY</h2>
+<p>Added in curl 7.16.2</p> <h2>RETURN VALUE</h2>
+<p><i><a href="/docs/linux/man/3-curl_easy_setopt/">curl_easy_setopt</a>(3)</i> returns a CURLcode indicating success or error.</p>
+<p>CURLE_OK (0) means everything was OK, non-zero means an error occurred, see <i><a href="/docs/linux/man/3-libcurl-errors/">libcurl-errors</a>(3)</i>.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/3-curlopt_accept_encoding/">CURLOPT_ACCEPT_ENCODING</a></b>(3), <b><a href="/docs/linux/man/3-curlopt_http_content_decoding/">CURLOPT_HTTP_CONTENT_DECODING</a></b>(3)</p>
