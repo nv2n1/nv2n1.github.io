@@ -462,6 +462,11 @@ class RunnerGuardTests(unittest.TestCase):
         self.assertTrue(refresh_all.is_artifact_add("1", "gcc-15", installed))
         self.assertFalse(refresh_all.is_artifact_add("1", "solo3.14", installed))
         self.assertFalse(refresh_all.is_artifact_add("7", "smbios-type-11", installed))
+        # Also catches version-pinned duplicates whose unpinned base exists in
+        # manifest.jsonl even when omitted from the container (e.g. gem3.3 -> gem)
+        self.assertFalse(refresh_all.is_artifact_add("1", "gem3.3", installed))
+        self.assertTrue(refresh_all.is_artifact_add(
+            "1", "gem3.3", installed, known_by_sec={"1": {"gem"}}))
 
     def test_posix_topic_drift_guards_and_negatives(self):
         # Non-POSIX-fallback page whose own name contains "posix" must pass

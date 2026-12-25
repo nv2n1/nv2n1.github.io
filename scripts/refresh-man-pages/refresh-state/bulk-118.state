@@ -1,9 +1,8 @@
-# bulk-118.state - 50 changed (0 updated, 50 added, 7105 lines)
+# bulk-118.state - 49 changed (0 updated, 49 added)
 1:alacritty
 1:alacritty-msg
 1:ceph-crush-location
 1:ctwill-proofsort
-1:gem3.3
 1:gpg-mail-tube
 1:haproxy-lua
 1:keyboxd
