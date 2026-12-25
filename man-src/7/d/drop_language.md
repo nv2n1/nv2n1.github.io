@@ -4,28 +4,26 @@ name: "drop_language"
 section: "7"
 letter: "d"
 url: "/docs/linux/man/7-drop_language/"
-description: "DROP LANGUAGE – remove a procedural language"
+description: "drop_language – remove a procedural language"
 ---
 
-<p>DROP LANGUAGE &#8211; remove a procedural language </p>
-<h2>Synopsis</h2>
-<pre>DROP [ PROCEDURAL ] LANGUAGE [ IF EXISTS ] <i>name</i> [ CASCADE | RESTRICT ]</pre>
-<h2>Description</h2>
-<p><code>DROP LANGUAGE</code> removes the definition of a previously registered procedural language. You must be a superuser or the owner of the language to use <code>DROP LANGUAGE</code>.</p>
-<h2>Parameters</h2>
-<dl>
-<dt><code>IF EXISTS</code></dt>
-<dd>Do not throw an error if the language does not exist. A notice is issued in this case.</dd>
-<dt><i>name</i></dt>
-<dd>The name of an existing procedural language. For backward compatibility, the name can be enclosed by single quotes.</dd>
-<dt><code>CASCADE</code></dt>
-<dd>Automatically drop objects that depend on the language (such as functions in the language).</dd>
-<dt><code>RESTRICT</code></dt>
-<dd>Refuse to drop the language if any objects depend on it. This is the default.</dd></dl>
-<h2>Examples</h2>
-<p>This command removes the procedural language plsample: </p>
-<pre>DROP LANGUAGE plsample;</pre>
-<h2>Compatibility</h2>
-<p>There is no <code>DROP LANGUAGE</code> statement in the SQL standard.</p>
-<h2>See Also</h2>
-<p>ALTER LANGUAGE [<code><a href="/docs/linux/man/7-alter_language/">alter_language</a></code>(7)], CREATE LANGUAGE [<code><a href="/docs/linux/man/7-create_language/">create_language</a></code>(7)], <code><a href="/docs/linux/man/1-droplang/">droplang</a></code>(1) </p>
+<p>DROP_LANGUAGE – remove a procedural language</p> <h2>SYNOPSIS</h2>
+<pre><code>DROP [ PROCEDURAL ] LANGUAGE [ IF EXISTS ] name [ CASCADE | RESTRICT ]</code></pre><h2>DESCRIPTION</h2>
+<p><b>DROP LANGUAGE</b> removes the definition of a previously registered procedural language. You must be a superuser or the owner of the language to use <b>DROP LANGUAGE</b>.</p>
+
+<p><br/>
+<b>Note</b>
+</p><p>As of PostgreSQL 9.1, most procedural languages have been made into “extensions”, and should therefore be removed with <b>DROP EXTENSION</b> not <b>DROP LANGUAGE</b>.</p>
+ <h2>PARAMETERS</h2>
+<p>IF EXISTS</p>
+<p>Do not throw an error if the language does not exist. A notice is issued in this case.</p>
+<p><i>name</i></p>
+<p>The name of an existing procedural language.</p>
+<p>CASCADE</p>
+<p>Automatically drop objects that depend on the language (such as functions in the language), and in turn all objects that depend on those objects (see Section 5.15).</p>
+<p>RESTRICT</p>
+<p>Refuse to drop the language if any objects depend on it. This is the default.</p> <h2>EXAMPLES</h2>
+<p>This command removes the procedural language plsample:</p>
+ <pre>DROP LANGUAGE plsample;</pre> <h2>COMPATIBILITY</h2>
+<p>There is no <b>DROP LANGUAGE</b> statement in the SQL standard.</p> <h2>SEE ALSO</h2>
+<p>ALTER LANGUAGE (<b><a href="/docs/linux/man/7-alter_language/">ALTER_LANGUAGE</a></b>(7)), CREATE LANGUAGE (<b><a href="/docs/linux/man/7-create_language/">CREATE_LANGUAGE</a></b>(7))</p>

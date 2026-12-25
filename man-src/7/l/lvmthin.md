@@ -4,579 +4,490 @@ name: "lvmthin"
 section: "7"
 letter: "l"
 url: "/docs/linux/man/7-lvmthin/"
-description: "lvmthin — LVM thin provisioning"
+description: "lvmthin – LVM thin provisioning"
 ---
 
-<p>lvmthin &#8212; LVM thin provisioning</p>
-<h2>Description</h2>
-<p>Blocks in a standard <code><a href="/docs/linux/man/8-lvm/">lvm</a></code>(8) Logical Volume (LV) are allocated when the LV is created, but blocks in a thin provisioned LV are allocated as they are written. Because of this, a thin provisioned LV is given a virtual size, and can then be much larger than physically available storage. The amount of physical storage provided for thin provisioned LVs can be increased later as the need arises. Blocks in a standard LV are allocated (during creation) from the Volume Group (VG), but blocks in a thin LV are allocated (during use) from a special &quot;thin pool LV&quot;. The thin pool LV contains blocks of physical storage, and blocks in thin LVs just reference blocks in the thin pool LV. A thin pool LV must be created before thin LVs can be created within it. A thin pool LV is created by combining two standard LVs: a large data LV that will hold blocks for thin LVs, and a metadata LV that will hold metadata. The metadata tracks which data blocks belong to each thin LV. Snapshots of thin LVs are efficient because the data blocks common to a thin LV and any of its snapshots are shared. Snapshots may be taken of thin LVs or of other thin snapshots. Blocks common to recursive snapshots are also shared in the thin pool. There is no limit to or degradation from sequences of snapshots. As thin LVs or snapshot LVs are written to, they consume data blocks in the thin pool. As free data blocks in the pool decrease, more free blocks may need to be supplied. This is done by extending the thin pool data LV with additional physical space from the VG. Removing thin LVs or snapshots from the thin pool can also free blocks in the thin pool. However, removing LVs is not always an effective way of freeing space in a thin pool because the amount is limited to the number of blocks not shared with other LVs in the pool. Incremental block allocation from thin pools can cause thin LVs to become fragmented. Standard LVs generally avoid this problem by allocating all the blocks at once during creation. </p>
-<h2>Thin Terms</h2>
-<dl>
-<dt>ThinDataLV</dt>
-<dd>thin data LV<br/>
- large LV created in a VG<br/>
- used by thin pool to store ThinLV blocks </dd>
-<dt>ThinMetaLV</dt>
-<dd>thin metadata LV<br/>
- small LV created in a VG<br/>
- used by thin pool to track data block usage </dd>
-<dt>ThinPoolLV</dt>
-<dd>thin pool LV<br/>
- combination of ThinDataLV and ThinMetaLV<br/>
- contains ThinLVs and SnapLVs </dd>
-<dt>ThinLV</dt>
-<dd>thin LV<br/>
- created from ThinPoolLV<br/>
- appears blank after creation </dd>
-<dt>SnapLV</dt>
-<dd>snapshot LV<br/>
- created from ThinPoolLV<br/>
- appears as a snapshot of another LV after creation </dd>
+<p>lvmthin – LVM thin provisioning</p> <h2>DESCRIPTION</h2>
+<p>Blocks in a standard <b><a href="/docs/linux/man/8-lvm/">lvm</a></b>(8) Logical Volume (LV) are allocated when the LV is created, but blocks in a thin provisioned LV are allocated as they are written. Because of this, a thin provisioned LV has a virtual size that can be much larger than the available physical storage. The amount of physical storage provided for thin provisioned LVs can be increased later as the need arises.</p>
+<p>Blocks in a standard LV are allocated (during creation) from the Volume Group (VG), but blocks in a thin LV are allocated (during use) from a &quot;thin pool&quot;. The thin pool contains blocks of physical storage, and thin LV blocks reference blocks in the thin pool.</p>
+<p>A special &quot;thin pool LV&quot; must be created before thin LVs can be created within it. A thin pool LV is created by combining two standard LVs: a data LV that will hold blocks for thin LVs, and a metadata LV that will hold metadata. Thin pool metadata is created and used by the dm-thin kernel module to track the data blocks used by thin LVs.</p>
+<p>Snapshots of thin LVs are efficient because the data blocks common to a thin LV and any of its snapshots are shared. Snapshots may be taken of thin LVs or of other thin snapshots. Blocks common to recursive snapshots are also shared in the thin pool. There is no limit to or degradation from sequences of snapshots.</p>
+<p>As thin LVs or snapshot LVs are written to, they consume data blocks in the thin pool. As free data blocks in the pool decrease, more physical space may need to be added to the pool. This is done by extending the thin pool with additional physical space from the VG. Removing thin LVs or snapshots from the thin pool can also make more space available. However, removing thin LVs is not always an effective way of freeing space in a thin pool because blocks may be shared by snapshots, and free blocks may be too fragmented to make available.</p>
+<p>On-demand block allocation can cause thin LV blocks to be fragmented in the thin pool, which can cause reduced performance compared to standard fully provisioned LV.</p> <h2>DEFINITIONS</h2>
+<p>Thin LV <br/> A thin LV is an LVM logical volume for which storage is allocated on demand. As a thin LV is written, blocks are allocated from a thin pool to hold the data. A thin LV has a virtual size that can be larger than the physical space in the thin pool.</p>
+<p>Thin Pool <br/> A thin pool is a special LV containing physical extents from which thin LVs are allocated. The thin pool LV is not used as a block device, but the thin pool name is referenced when creating thin LVs. The thin pool LV must be extended with additional physical extents before it runs out of space. A thin pool has two hidden component LVs: one for holding thin data and another for holding thin metadata.</p>
+<p>Thin Pool Data LV <br/> A component of a thin pool that holds thin LV data. The data LV is a hidden LV with a _tdata suffix, and is not used directly. The physical size of the data LV is displayed as the thin pool size.</p>
+<p>Thin Pool Metadata LV <br/> A component of a thin pool that holds metadata for the dm-thin kernel module. dm-thin generates and uses this metadata to track data blocks used by thin LVs. The metadata LV is a hidden LV with a _tmeta suffix, and is not used directly.</p>
+<p>Thin Snapshot <br/> A thin snapshot is a thin LV that is created in reference to an existing thin LV or other thin snapshot. The thin snapshot initially refers to the same blocks as the existing thin LV. It acts as a point in time copy of the thin LV it referenced.</p>
+<p>External Origin <br/> A read-only LV that is used as a snapshot origin for thin LVs. Unwritten portions of the thin LVs are read from the external origin.</p> <h2>USAGE</h2> <h3>Thin Pool Creation</h3>
+<p>A thin pool can be created with the lvcreate command. The data and metadata component LVs are each allocated from the VG, and combined into a thin pool. The lvcreate -L|--size will be the size of the thin pool data LV, and the size of the metadata LV will be calculated automatically (or, can be optionally specified with --poolmetadatasize.)</p>
+<pre>$ lvcreate --type thin-pool -n ThinPool -L Size VG</pre> <h3>Thin Pool Conversion</h3>
+<p>For a customized thin pool layout, data and metadata LVs can be created separately, and then combined into a thin pool with lvconvert. This allows specific LV types, or specific devices, to be used for data/metadata LVs. Combining the data and metadata LVs into a thin pool erases the content of both LVs. The resulting thin pool takes the name and size of the data LV. (If a metadata LV is not specified, lvconvert will automatically create one to use in the thin pool.)</p>
+
+<pre>$ lvcreate -n DataLV -L Size VG DataDevices
+$ lvcreate -n MetadataLV -L MetadataSize VG MetadataDevices
+$ lvconvert --type thin-pool --poolmetadata MetadataLV VG/DataLV</pre>
+<p>(DataLV would now be referred to as ThinPool, and can be used for creating thin LVs.)</p> <h3>Thin LV Creation</h3>
+<p>Thin LVs are created in a thin pool, and are created with a virtual size using the option -V|--virtualsize. The virtual size may be larger than the physical space available in the thin pool.</p>
+
+<pre>$ lvcreate --type thin -n ThinLV -V VirtualSize --thinpool ThinPool VG</pre> <h3>Thin Snapshot Creation</h3>
+<p>Snapshots of thin LVs are thin LVs themselves, but the snapshot LV initially refers to the same blocks as the origin thin LV. The origin thin LV and its snapshot thin LVs will diverge as either are written. The origin thin LV can be removed without affecting snapshots that reference it. Snapshots can be taken of thin LVs that were themselves created as snapshots. (A size option must not be used when creating a thin snapshot, otherwise a COW snapshot will be created.)</p>
+
+<pre>$ lvcreate --snapshot -n SnapLV VG/ThinLV</pre> <h3>Thin Pool Data Percent and Metadata Percent</h3>
+<p>For active thin pool LVs, the 'lvs' command displays &quot;Data%&quot; (-o data_percent) and &quot;Meta%&quot; (-o metadata_percent). Data percent is the percent of space in the data LV that is currently used by thin LVs. Metadata percent is the percent of space in the metadata LV that is currently used by the dm-thin module. The thin pool should be extended before either of these values reach 100%.</p>
+
+<pre>$ lvs -o data_percent VG/ThinPool
+$ lvs -o metadata_percent VG/ThinPool</pre> <h3>Thin Pool Extension</h3>
+<p>When lvextend is run on a thin pool, it will extend the internal data LV by the specified amount, and the internal metadata LV will also be extended, if needed, relative to the new data size.</p>
+
+<pre>$ lvextend --size Size VG/ThinPool</pre>
+<p>A new metadata size can be requested when extending the thin pool data.</p>
+
+<pre>$ lvextend --size Size --poolmetadatasize MetadataSize VG/ThinPool</pre>
+<p>The metadata size can be extended without extending the data size.</p>
+
+<pre>$ lvextend --poolmetadatasize MetadataSize VG/ThinPool</pre>
+<p>The internal data or metadata LV can be extended by name.</p>
+
+<pre>$ lvextend -L Size VG/ThinPool_tdata
+$ lvextend -L MetadataSize VG/ThinPool_tmeta</pre> <h3>Thin Pool Automatic Extension</h3>
+<p>It is important to extend a thin pool before it runs out of space, otherwise it may be damaged, and difficult or impossible to repair. LVM can be configured so that dmeventd automatically extends thin pools when they run low on space. Free extents must be available in the VG to use for extending the thin pools.</p>
+<p>dmeventd is usually started by the lvm2-monitor service. dmeventd receives notifications from the kernel indicating when thin pool data or metadata are becoming full. In response, dmeventd runs the command &quot;lvextend --use-policies VG/ThinPool&quot;, which compares the current usage of data and metadata with the autoextend threshold. The data LV and/or metadata LV may be extended in response. System messages will show when these extensions have happened.</p>
+<p>To enable thin pool automatic extension, set lvm.conf:</p>
+<dl> 
+<dt>•</dt> 
+<dd><b>thin_pool_autoextend_threshold</b> <br/> Extend the thin pool when the current usage reaches this percentage. The chosen value should depend on the rate at which new data may be written. If space is consumed more quickly, then a lower threshold will provide dmeventd and lvextend more time to react and extend the pool. The minimum is 50. Setting to 100 disables autoextend.</dd> 
+<dt>•</dt> 
+<dd><b>thin_pool_autoextend_percent</b> <br/> A thin pool is extended by this percent of its current size.</dd>
 </dl>
-<h2>Thin Usage</h2>
-<p>The primary method for using lvm thin provisioning:</p>
-<h3>1. create ThinDataLV</h3>
-<p>Create an LV that will hold thin pool data. </p>
-<p> <code>lvcreate -n ThinDataLV -L LargeSize VG</code> </p>
-<p> <i>Example</i><br/>
- # lvcreate -n pool0 -L 10G vg</p>
-<h3>2. create ThinMetaLV</h3>
-<p>Create an LV that will hold thin pool metadata. </p>
-<p> <code>lvcreate -n ThinMetaLV -L SmallSize VG</code> </p>
-<p> <i>Example</i><br/>
- # lvcreate -n pool0meta -L 1G vg </p>
-<p> # lvs<br/>
-&nbsp;&nbsp;LV&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;VG Attr&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LSize<br/>
-&nbsp;&nbsp;pool0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;vg -wi-a&#8212;&#8211; 10.00g<br/>
-&nbsp;&nbsp;pool0meta vg -wi-a&#8212;&#8211; 1.00g</p>
-<h3>3. create ThinPoolLV</h3>
-<pre>Combine the data and metadata LVs into a thin pool LV.
-ThinDataLV is renamed to hidden ThinPoolLV_tdata.
-ThinMetaLV is renamed to hidden ThinPoolLV_tmeta.
-The new ThinPoolLV takes the previous name of ThinDataLV.</pre>
-<p><code>lvconvert --type thin-pool --poolmetadata VG/ThinMetaLV VG/ThinDataLV</code> </p>
-<p> <i>Example</i><br/>
- # lvconvert --type thin-pool --poolmetadata vg/pool0meta vg/pool0 </p>
-<p> # lvs vg/pool0<br/>
-&nbsp;&nbsp;LV&nbsp;&nbsp;&nbsp;&nbsp;VG Attr&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LSize&nbsp;&nbsp;Pool Origin Data%&nbsp;Meta%<br/>
-&nbsp;&nbsp;pool0 vg twi-a-tz&#8211; 10.00g&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0.00&nbsp;&nbsp;&nbsp;0.00 </p>
-<p> # lvs -a<br/>
-&nbsp;&nbsp;LV&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;VG Attr&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LSize<br/>
-&nbsp;&nbsp;pool0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;vg twi-a-tz&#8211; 10.00g<br/>
-&nbsp;&nbsp;[pool0_tdata]&nbsp;vg Twi-ao&#8212;- 10.00g<br/>
-&nbsp;&nbsp;[pool0_tmeta]&nbsp;vg ewi-ao&#8212;- 1.00g</p>
-<h3>4. create ThinLV</h3>
-<pre>Create a new thin LV from the thin pool LV.
-The thin LV is created with a virtual size.
-Multiple new thin LVs may be created in the thin pool.
-Thin LV names must be unique in the VG.
-The '--type thin' option is inferred from the virtual size option.
-The --thinpool argument specifies which thin pool will
-contain the ThinLV.</pre>
-<p><code>lvcreate -n ThinLV -V VirtualSize --thinpool ThinPoolLV VG</code> </p>
-<p> <i>Example</i><br/>
- Create a thin LV in a thin pool:<br/>
- # lvcreate -n thin1 -V 1T --thinpool pool0 vg </p>
-<p> Create another thin LV in the same thin pool:<br/>
- # lvcreate -n thin2 -V 1T --thinpool pool0 vg </p>
-<p> # lvs vg/thin1 vg/thin2<br/>
-&nbsp;&nbsp;LV&nbsp;&nbsp;&nbsp;&nbsp;VG Attr&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LSize Pool&nbsp;&nbsp;Origin Data%<br/>
-&nbsp;&nbsp;thin1 vg Vwi-a-tz&#8211; 1.00t pool0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0.00<br/>
-&nbsp;&nbsp;thin2 vg Vwi-a-tz&#8211; 1.00t pool0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0.00</p>
-<h3>5. create SnapLV</h3>
-<p>Create snapshots of an existing ThinLV or SnapLV.<br/>
- Do not specify <code>-L</code>, <code>--size</code> when creating a thin snapshot.<br/>
- A size argument will cause an old COW snapshot to be created. </p>
-<p> <code>lvcreate -n SnapLV --snapshot VG/ThinLV</code><br/>
- <code>lvcreate -n SnapLV --snapshot VG/PrevSnapLV</code> </p>
-<p> <i>Example</i><br/>
- Create first snapshot of an existing ThinLV:<br/>
- # lvcreate -n thin1s1 -s vg/thin1 </p>
-<p> Create second snapshot of the same ThinLV:<br/>
- # lvcreate -n thin1s2 -s vg/thin1 </p>
-<p> Create a snapshot of the first snapshot:<br/>
- # lvcreate -n thin1s1s1 -s vg/thin1s1 </p>
-<p> # lvs vg/thin1s1 vg/thin1s2 vg/thin1s1s1<br/>
-&nbsp;&nbsp;LV&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;VG Attr&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LSize Pool&nbsp;&nbsp;Origin<br/>
-&nbsp;&nbsp;thin1s1&nbsp;&nbsp;&nbsp;vg Vwi&#8212;tz-k 1.00t pool0 thin1<br/>
-&nbsp;&nbsp;thin1s2&nbsp;&nbsp;&nbsp;vg Vwi&#8212;tz-k 1.00t pool0 thin1<br/>
-&nbsp;&nbsp;thin1s1s1 vg Vwi&#8212;tz-k 1.00t pool0 thin1s1</p>
-<h3>6. activate SnapLV</h3>
-<p>Thin snapshots are created with the persistent &quot;activation skip&quot; flag, indicated by the &quot;k&quot; attribute. Use -K with lvchange or vgchange to activate thin snapshots with the &quot;k&quot; attribute. </p>
-<p> <code>lvchange -ay -K VG/SnapLV</code> </p>
-<p> <i>Example</i><br/>
- # lvchange -ay -K vg/thin1s1 </p>
-<p> # lvs vg/thin1s1<br/>
-&nbsp;&nbsp;LV&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;VG Attr&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LSize Pool&nbsp;&nbsp;Origin<br/>
-&nbsp;&nbsp;thin1s1 vg Vwi-a-tz-k 1.00t pool0 thin1</p>
-<h2>Thin Topics</h2>
-<p><code>Automatic pool metadata LV</code><br/>
- <code>Specify devices for data and metadata LVs</code><br/>
- <code>Tolerate device failures using raid</code><br/>
- <code>Spare metadata LV</code><br/>
- <code>Metadata check and repair</code><br/>
- <code>Activation of thin snapshots</code><br/>
- <code>Removing thin pool LVs, thin LVs and snapshots</code><br/>
- <code>Manually manage free data space of thin pool LV</code><br/>
- <code>Manually manage free metadata space of a thin pool LV</code><br/>
- <code>Using fstrim to increase free space in a thin pool LV</code><br/>
- <code>Automatically extend thin pool LV</code><br/>
- <code>Data space exhaustion</code><br/>
- <code>Metadata space exhaustion</code><br/>
- <code>Automatic extend settings</code><br/>
- <code>Zeroing</code><br/>
- <code>Discard</code><br/>
- <code>Chunk size</code><br/>
- <code>Size of pool metadata LV</code><br/>
- <code>Create a thin snapshot of an external, read only LV</code><br/>
- <code>Convert a standard LV to a thin LV with an external origin</code><br/>
- <code>Single step thin pool LV creation</code><br/>
- <code>Single step thin pool LV and thin LV creation</code><br/>
- <code>Merge thin snapshots</code><br/>
- <code>XFS on snapshots</code></p>
-<h3>Automatic pool metadata LV</h3>
-<p>A thin data LV can be converted to a thin pool LV without specifying a thin pool metadata LV. LVM automatically creates a metadata LV from the same VG. </p>
-<p> <code>lvcreate -n ThinDataLV -L LargeSize VG</code><br/>
- <code>lvconvert --type thin-pool VG/ThinDataLV</code> </p>
-<p> <i>Example</i> </p>
-<pre># lvcreate -n pool0 -L 10G vg
-# lvconvert --type thin-pool vg/pool0
-# lvs -a
- pool0 vg twi-a-tz-- 10.00g
- [pool0_tdata] vg Twi-ao---- 10.00g
- [pool0_tmeta] vg ewi-ao---- 16.00m</pre>
-<h3>Specify devices for data and metadata LVs</h3>
-<p>The data and metadata LVs in a thin pool are best created on separate physical devices. To do that, specify the device name(s) at the end of the lvcreate line. It can be especially helpful to use fast devices for the metadata LV. </p>
-<p> <code>lvcreate -n ThinDataLV -L LargeSize VG LargePV</code><br/>
- <code>lvcreate -n ThinMetaLV -L SmallSize VG SmallPV</code><br/>
- <code>lvconvert --type thin-pool --poolmetadata VG/ThinMetaLV VG/ThinDataLV</code> </p>
-<p> <i>Example</i> </p>
-<pre># lvcreate -n pool0 -L 10G vg /dev/sdA
-# lvcreate -n pool0meta -L 1G vg /dev/sdB
-# lvconvert --type thin-pool --poolmetadata vg/pool0meta vg/pool0</pre>
-<p><code><a href="/docs/linux/man/5-lvm-conf/">lvm.conf</a></code>(5) <code>thin_pool_metadata_require_separate_pvs</code><br/>
- controls the default PV usage for thin pool creation.</p>
-<h3>Tolerate device failures using raid</h3>
-<p>To tolerate device failures, use raid for the pool data LV and pool metadata LV. This is especially recommended for pool metadata LVs. </p>
-<p> <code>lvcreate --type raid1 -m 1 -n ThinMetaLV -L SmallSize VG PVA PVB</code><br/>
- <code>lvcreate --type raid1 -m 1 -n ThinDataLV -L LargeSize VG PVC PVD</code><br/>
- <code>lvconvert --type thin-pool --poolmetadata VG/ThinMetaLV VG/ThinDataLV</code> </p>
-<p> <i>Example</i> </p>
-<pre># lvcreate --type raid1 -m 1 -n pool0 -L 10G vg /dev/sdA /dev/sdB
-# lvcreate --type raid1 -m 1 -n pool0meta -L 1G vg /dev/sdC /dev/sdD
-# lvconvert --type thin-pool --poolmetadata vg/pool0meta vg/pool0</pre>
-<h3>Spare metadata LV</h3>
-<p>The first time a thin pool LV is created, lvm will create a spare metadata LV in the VG. This behavior can be controlled with the option --poolmetadataspare y|n. (Future thin pool creations will also attempt to create the pmspare LV if none exists.) </p>
-<p> To create the pmspare (&quot;pool metadata spare&quot;) LV, lvm first creates an LV with a default name, e.g. lvol0, and then converts this LV to a hidden LV with the _pmspare suffix, e.g. lvol0_pmspare. </p>
-<p> One pmspare LV is kept in a VG to be used for any thin pool. </p>
-<p> The pmspare LV cannot be created explicitly, but may be removed explicitly. </p>
-<p> <i>Example</i> </p>
-<pre># lvcreate -n pool0 -L 10G vg
-# lvcreate -n pool0meta -L 1G vg
-# lvconvert --type thin-pool --poolmetadata vg/pool0meta vg/pool0
-# lvs -a
- [lvol0_pmspare] vg ewi-------
- pool0 vg twi---tz--
- [pool0_tdata] vg Twi-------
- [pool0_tmeta] vg ewi-------</pre>
-<p>The &quot;Metadata check and repair&quot; section describes the use of the pmspare LV.</p>
-<h3>Metadata check and repair</h3>
-<p>If thin pool metadata is damaged, it may be repairable. Checking and repairing thin pool metadata is analagous to running fsck/repair on a file system. </p>
-<p> When a thin pool LV is activated, lvm runs the thin_check command to check the correctness of the metadata on the pool metadata LV. </p>
-<p> <code><a href="/docs/linux/man/5-lvm-conf/">lvm.conf</a></code>(5) <code>thin_check_executable</code><br/>
- can be set to an empty string (&quot;&quot;) to disable the thin_check step. This is not recommended. </p>
-<p> <code><a href="/docs/linux/man/5-lvm-conf/">lvm.conf</a></code>(5) <code>thin_check_options</code><br/>
- controls the command options used for the thin_check command. </p>
-<p> If the thin_check command finds a problem with the metadata, the thin pool LV is not activated, and the thin pool metadata needs to be repaired. </p>
-<p> Simple repair commands are not always successful. Advanced repair may require editing thin pool metadata and lvm metadata. Newer versions of the kernel and lvm tools may be more successful at repair. Report the details of damaged thin metadata to get the best advice on recovery. </p>
-<p> Command to repair a thin pool:<br/>
- <code>lvconvert --repair VG/ThinPoolLV</code> </p>
-<p> Repair performs the following steps: </p>
-<p> 1. Creates a new, repaired copy of the metadata.<br/>
- lvconvert runs the thin_repair command to read damaged metadata from the existing pool metadata LV, and writes a new repaired copy to the VG&#8217;s pmspare LV. </p>
-<p> 2. Replaces the thin pool metadata LV.<br/>
- If step 1 is successful, the thin pool metadata LV is replaced with the pmspare LV containing the corrected metadata. The previous thin pool metadata LV, containing the damaged metadata, becomes visible with the new name ThinPoolLV_tmetaN (where N is 0,1,&#8230;). </p>
-<p> If the repair works, the thin pool LV and its thin LVs can be activated, and the LV containing the damaged thin pool metadata can be removed. It may be useful to move the new metadata LV (previously pmspare) to a better PV. </p>
-<p> If the repair does not work, the thin pool LV and its thin LVs are lost. </p>
-<p> If metadata is manually restored with thin_repair directly, the pool metadata LV can be manually swapped with another LV containing new metadata: </p>
-<p> <code>lvconvert --thinpool VG/ThinPoolLV --poolmetadata VG/NewThinMetaLV</code></p>
-<h3>Activation of thin snapshots</h3>
-<p>When a thin snapshot LV is created, it is by default given the &quot;activation skip&quot; flag. This flag is indicated by the &quot;k&quot; attribute displayed by lvs: </p>
-<pre># lvs vg/thin1s1
- LV VG Attr LSize Pool Origin
- thin1s1 vg Vwi---tz-k 1.00t pool0 thin1</pre>
-<p>This flag causes the snapshot LV to be skipped, i.e. not activated, by normal activation commands. The skipping behavior does not apply to deactivation commands. </p>
-<p> A snapshot LV with the &quot;k&quot; attribute can be activated using the -K (or --ignoreactivationskip) option in addition to the standard -ay (or --activate y) option. </p>
-<p> Command to activate a thin snapshot LV:<br/>
- <code>lvchange -ay -K VG/SnapLV</code> </p>
-<p> The persistent &quot;activation skip&quot; flag can be turned off during lvcreate, or later with lvchange using the -kn (or --setactivationskip n) option. It can be turned on again with -ky (or --setactivationskip y). </p>
-<p> When the &quot;activation skip&quot; flag is removed, normal activation commands will activate the LV, and the -K activation option is not needed. </p>
-<p> Command to create snapshot LV without the activation skip flag:<br/>
- <code>lvcreate -kn -n SnapLV -s VG/ThinLV</code> </p>
-<p> Command to remove the activation skip flag from a snapshot LV:<br/>
- <code>lvchange -kn VG/SnapLV</code> </p>
-<p> <code><a href="/docs/linux/man/5-lvm-conf/">lvm.conf</a></code>(5) <code>auto_set_activation_skip</code><br/>
- controls the default activation skip setting used by lvcreate.</p>
-<h3>Removing thin pool LVs, thin LVs and snapshots</h3>
-<p>Removing a thin LV and its related snapshots returns the blocks it used to the thin pool LV. These blocks will be reused for other thin LVs and snapshots. </p>
-<p> Removing a thin pool LV removes both the data LV and metadata LV and returns the space to the VG. </p>
-<p> lvremove of thin pool LVs, thin LVs and snapshots cannot be reversed with vgcfgrestore. </p>
-<p> vgcfgbackup does not back up thin pool metadata.</p>
-<h3>Manually manage free data space of thin pool LV</h3>
-<p>The available free space in a thin pool LV can be displayed with the lvs command. Free space can be added by extending the thin pool LV. </p>
-<p> Command to extend thin pool data space:<br/>
- <code>lvextend -L Size VG/ThinPoolLV</code> </p>
-<p> <i>Example</i> </p>
-<pre>1. A thin pool LV is using 26.96% of its data blocks.
-# lvs
- LV VG Attr LSize Pool Origin Data%
- pool0 vg twi-a-tz-- 10.00g 26.96
-2. Double the amount of physical space in the thin pool LV.
-# lvextend -L+10G vg/pool0
-3. The percentage of used data blocks is half the previous value.
-# lvs
- LV VG Attr LSize Pool Origin Data%
- pool0 vg twi-a-tz-- 20.00g 13.48</pre>
-<p>Other methods of increasing free data space in a thin pool LV include removing a thin LV and its related snapsots, or running fstrim on the file system using a thin LV.</p>
-<h3>Manually manage free metadata space of a thin pool LV</h3>
-<p>The available metadata space in a thin pool LV can be displayed with the lvs -o+metadata_percent command. </p>
-<p> Command to extend thin pool metadata space:<br/>
- <code>lvextend --poolmetadatasize Size VG/ThinPoolLV</code> </p>
-<p> <i>Example</i><br/>
- 1. A thin pool LV is using 12.40% of its metadata blocks. </p>
-<pre># lvs -oname,size,data_percent,metadata_percent vg/pool0
- LV LSize Data% Meta%
- pool0 20.00g 13.48 12.40</pre>
-<p>2. Display a thin pool LV with its component thin data LV and thin metadata LV. </p>
-<pre># lvs -a -oname,attr,size vg
- LV Attr LSize
- pool0 twi-a-tz-- 20.00g
- [pool0_tdata] Twi-ao---- 20.00g
- [pool0_tmeta] ewi-ao---- 12.00m</pre>
-<p>3. Double the amount of physical space in the thin metadata LV. </p>
-<pre># lvextend --poolmetadatasize +12M vg/pool0</pre>
-<p>4. The percentage of used metadata blocks is half the previous value. </p>
-<pre># lvs -a -oname,size,data_percent,metadata_percent vg
- LV LSize Data% Meta%
- pool0 20.00g 13.48 6.20
- [pool0_tdata] 20.00g
- [pool0_tmeta] 24.00m</pre>
-<h3>Using fstrim to increase free space in a thin pool LV</h3>
-<p>Removing files in a file system on top of a thin LV does not generally add free space back to the thin pool. Manually running the fstrim command can return space back to the thin pool that had been used by removed files. fstrim uses discards and will not work if the thin pool LV has discards mode set to ignore. </p>
-<p> <i>Example</i><br/>
- A thin pool has 10G of physical data space, and a thin LV has a virtual size of 100G. Writing a 1G file to the file system reduces the free space in the thin pool by 10% and increases the virtual usage of the file system by 1%. Removing the 1G file restores the virtual 1% to the file system, but does not restore the physical 10% to the thin pool. The fstrim command restores the physical space to the thin pool. </p>
-<pre># lvs -a -oname,attr,size,pool_lv,origin,data_percent,metadata_percent vg
-LV Attr LSize Pool Origin Data% Meta%
-pool0 twi-a-tz-- 10.00g 47.01 21.03
-thin1 Vwi-aotz-- 100.00g pool0 2.70
-# df -h /mnt/X
-Filesystem Size Used Avail Use% Mounted on
-/dev/mapper/vg-thin1 99G 1.1G 93G 2% /mnt/X
-# dd if=/dev/zero of=/mnt/X/1Gfile bs=4096 count=262144; sync
-# lvs
-pool0 vg twi-a-tz-- 10.00g 57.01 25.26
-thin1 vg Vwi-aotz-- 100.00g pool0 3.70
-# df -h /mnt/X
-/dev/mapper/vg-thin1 99G 2.1G 92G 3% /mnt/X
-# rm /mnt/X/1Gfile
-# lvs
-pool0 vg twi-a-tz-- 10.00g 57.01 25.26
-thin1 vg Vwi-aotz-- 100.00g pool0 3.70
-# df -h /mnt/X
-/dev/mapper/vg-thin1 99G 1.1G 93G 2% /mnt/X
-# fstrim -v /mnt/X
-# lvs
-pool0 vg twi-a-tz-- 10.00g 47.01 21.03
-thin1 vg Vwi-aotz-- 100.00g pool0 2.70</pre>
-<p>The &quot;Discard&quot; section covers an option for automatically freeing data space in a thin pool.</p>
-<h3>Automatically extend thin pool LV</h3>
-<p>The lvm daemon dmeventd (lvm2-monitor) monitors the data usage of thin pool LVs and extends them when the usage reaches a certain level. The necessary free space must exist in the VG to extend thin pool LVs. Monitoring and extension of thin pool LVs are controlled independently. </p>
-<p> <i>monitoring</i> </p>
-<p> When a thin pool LV is activated, dmeventd will begin monitoring it by default. </p>
-<p> Command to start or stop dmeventd monitoring a thin pool LV:<br/>
- <code>lvchange --monitor {y|n} VG/ThinPoolLV</code> </p>
-<p> The current dmeventd monitoring status of a thin pool LV can be displayed with the command lvs -o+seg_monitor. </p>
-<p> <i>autoextend</i> </p>
-<p> dmeventd should be configured to extend thin pool LVs before all data space is used. Warnings are emitted through syslog when the use of a thin pool reaches 80%, 85%, 90% and 95%. (See the section &quot;Data space exhaustion&quot; for the effects of not extending a thin pool LV.) The point at which dmeventd extends thin pool LVs, and the amount are controlled with two configuration settings: </p>
-<p> <code><a href="/docs/linux/man/5-lvm-conf/">lvm.conf</a></code>(5) <code>thin_pool_autoextend_threshold</code><br/>
- is a percentage full value that defines when the thin pool LV should be extended. Setting this to 100 disables automatic extention. The minimum value is 50. </p>
-<p> <code><a href="/docs/linux/man/5-lvm-conf/">lvm.conf</a></code>(5) <code>thin_pool_autoextend_percent</code><br/>
- defines how much extra data space should be added to the thin pool LV from the VG, in percent of its current size. </p>
-<p> <i>disabling</i> </p>
-<p> There are multiple ways that extension of thin pools could be prevented: </p>
-<dl>
-<dt>&bull;</dt>
-<dd>If the dmeventd daemon is not running, no monitoring or automatic extension will occur. </dd>
-<dt>&bull;</dt>
-<dd>Even when dmeventd is running, all monitoring can be disabled with the lvm.conf monitoring setting. </dd>
-<dt>&bull;</dt>
-<dd>To activate or create a thin pool LV without interacting with dmeventd, the --ignoremonitoring option can be used. With this option, the command will not ask dmeventd to monitor the thin pool LV. </dd>
-<dt>&bull;</dt>
-<dd>Setting thin_pool_autoextend_threshould to 100 disables automatic extension of thin pool LVs, even if they are being monitored by dmeventd. </dd>
-</dl>
-<p> <i>Example</i><br/>
- If thin_pool_autoextend_threshold is 70 and thin_pool_autoextend_percent is 20, whenever a pool exceeds 70% usage, it will be extended by another 20%. For a 1G pool, using 700M will trigger a resize to 1.2G. When the usage exceeds 840M, the pool will be extended to 1.44G, and so on.</p>
-<h3>Data space exhaustion</h3>
-<p>When properly managed, thin pool data space should be extended before it is all used (see the section &quot;Automatically extend thin pool LV&quot;). If thin pool data space is already exhausted, it can still be extended (see the section &quot;Manually manage free data space of thin pool LV&quot;.) </p>
-<p> The behavior of a full thin pool is configurable with the --errorwhenfull y|n option to lvcreate or lvchange. The errorwhenfull setting applies only to writes; reading thin LVs can continue even when data space is exhausted. </p>
-<p> Command to change the handling of a full thin pool:<br/>
- <code>lvchange --errorwhenfull {y|n} VG/ThinPoolLV</code> </p>
-<p> <code><a href="/docs/linux/man/5-lvm-conf/">lvm.conf</a></code>(5) <code>error_when_full</code><br/>
- controls the default error when full behavior. </p>
-<p> The current setting of a thin pool LV can be displayed with the command: lvs -o+lv_when_full. </p>
-<p> The errorwhenfull setting does not effect the monitoring and autoextend settings, and the monitoring/autoextend settings do not effect the errorwhenfull setting. It is only when monitoring/autoextend are not effective that the thin pool becomes full and the errorwhenfull setting is applied. </p>
-<p> <i>errorwhenfull n</i> </p>
-<p> This is the default. Writes to thin LVs are accepted and queued, with the expectation that pool data space will be extended soon. Once data space is extended, the queued writes will be processed, and the thin pool will return to normal operation. </p>
-<p> While waiting to be extended, the thin pool will queue writes for up to 60 seconds (the default). If data space has not been extended after this time, the queued writes will return an error to the caller, e.g. the file system. This can result in file system corruption for non-journaled file systems that may require repair. When a thin pool returns errors for writes to a thin LV, any file system is subject to losing unsynced user data. </p>
-<p> The 60 second timeout can be changed or disabled with the dm-thin-pool kernel module option <code>no_space_timeout.</code> This option sets the number of seconds that thin pools will queue writes. If set to 0, writes will not time out. Disabling timeouts can result in the system running out of resources, memory exhaustion, hung tasks, and deadlocks. (The timeout applies to all thin pools on the system.) </p>
-<p> <i>errorwhenfull y</i> </p>
-<p> Writes to thin LVs immediately return an error, and no writes are queued. In the case of a file system, this can result in corruption that may require fs repair (the specific consequences depend on the thin LV user.) </p>
-<p> <i>data percent</i> </p>
-<p> When data space is exhausted, the lvs command displays 100 under Data% for the thin pool LV: </p>
-<pre># lvs vg/pool0
- LV VG Attr LSize Pool Origin Data%
- pool0 vg twi-a-tz-- 512.00m 100.00</pre>
-<p><i>causes</i> </p>
-<p> A thin pool may run out of data space for any of the following reasons: </p>
-<dl>
-<dt>&bull;</dt>
-<dd>Automatic extension of the thin pool is disabled, and the thin pool is not manually extended. (Disabling automatic extension is not recommended.) </dd>
-<dt>&bull;</dt>
-<dd>The dmeventd daemon is not running and the thin pool is not manually extended. (Disabling dmeventd is not recommended.) </dd>
-<dt>&bull;</dt>
-<dd>Automatic extension of the thin pool is too slow given the rate of writes to thin LVs in the pool. (This can be addressed by tuning the thin_pool_autoextend_threshold and thin_pool_autoextend_percent. See &quot;Automatic extend settings&quot;.) </dd>
-<dt>&bull;</dt>
-<dd>The VG does not have enough free blocks to extend the thin pool. </dd>
-</dl>
-<h3>Metadata space exhaustion</h3>
-<p>If thin pool metadata space is exhausted (or a thin pool metadata operation fails), errors will be returned for IO operations on thin LVs. </p>
-<p> When metadata space is exhausted, the lvs command displays 100 under Meta% for the thin pool LV: </p>
-<pre># lvs -o lv_name,size,data_percent,metadata_percent vg/pool0
- LV LSize Data% Meta%
- pool0 100.00</pre>
-<p>The same reasons for thin pool data space exhaustion apply to thin pool metadata space. </p>
-<p> Metadata space exhaustion can lead to inconsistent thin pool metadata and inconsistent file systems, so the response requires offline checking and repair. </p>
-<p> 1. Deactivate the thin pool LV, or reboot the system if this is not possible. </p>
-<p> 2. Repair thin pool with lvconvert --repair. </p>
-<p>&nbsp;&nbsp;&nbsp;See&nbsp;&quot;Metadata check and repair&quot;. </p>
-<p> 3. Extend pool metadata space with lvextend --poolmetadatasize. </p>
-<p>&nbsp;&nbsp;&nbsp;See&nbsp;&quot;Manually manage free metadata space of a thin pool LV&quot;. </p>
-<p> 4. Check and repair file system.</p>
-<h3>Automatic extend settings</h3>
-<p>Thin pool LVs can be extended according to preset values. The presets determine if the LV should be extended based on how full it is, and if so by how much. When dmeventd monitors thin pool LVs, it uses lvextend with these presets. (See &quot;Automatically extend thin pool LV&quot;.) </p>
-<p> Command to extend a thin pool data LV using presets:<br/>
- <code>lvextend --use-policies VG/ThinPoolLV</code> </p>
-<p> The command uses these settings: </p>
-<p> <code><a href="/docs/linux/man/5-lvm-conf/">lvm.conf</a></code>(5) <code>thin_pool_autoextend_threshold</code><br/>
- autoextend the LV when its usage exceeds this percent. </p>
-<p> <code><a href="/docs/linux/man/5-lvm-conf/">lvm.conf</a></code>(5) <code>thin_pool_autoextend_percent</code><br/>
- autoextend the LV by this much additional space. </p>
-<p> To see the default values of these settings, run: </p>
-<p> <code>lvmconfig --type default --withcomment</code></p>
-<dl>
-<dd><code>activation/thin_pool_autoextend_threshold</code></dd></dl>
-<p> <code>lvmconfig --type default --withcomment</code></p>
-<dl>
-<dd><code>activation/thin_pool_autoextend_percent</code></dd></dl>
-<p> To change these values globally, edit <code><a href="/docs/linux/man/5-lvm-conf/">lvm.conf</a></code>(5). </p>
-<p> To change these values on a per-VG or per-LV basis, attach a &quot;profile&quot; to the VG or LV. A profile is a collection of config settings, saved in a local text file (using the lvm.conf format). lvm looks for profiles in the profile_dir directory, e.g. /etc/lvm/profile/. Once attached to a VG or LV, lvm will process the VG or LV using the settings from the attached profile. A profile is named and referenced by its file name. </p>
-<p> To use a profile to customize the lvextend settings for an LV: </p>
-<dl>
-<dt>&bull;</dt>
-<dd>Create a file containing settings, saved in profile_dir. For the profile_dir location, run:<br/>
- <code>lvmconfig config/profile_dir</code> </dd>
-<dt>&bull;</dt>
-<dd>Attach the profile to an LV, using the command:<br/>
- <code>lvchange --metadataprofile ProfileName VG/ThinPoolLV</code> </dd>
-<dt>&bull;</dt>
-<dd>Extend the LV using the profile settings:<br/>
- <code>lvextend --use-policies VG/ThinPoolLV</code> </dd>
-</dl>
-<p> <i>Example</i> </p>
-<pre># lvmconfig config/profile_dir
-profile_dir=&quot;/etc/lvm/profile&quot;
-# cat /etc/lvm/profile/pool0extend.profile
-activation {
- thin_pool_autoextend_threshold=50
- thin_pool_autoextend_percent=10
-}
-# lvchange --metadataprofile pool0extend vg/pool0
-# lvextend --use-policies vg/pool0</pre>
-<p><i>Notes</i></p>
-<dl>
-<dt>&bull;</dt>
-<dd>A profile is attached to a VG or LV by name, where the name references a local file in profile_dir. If the VG is moved to another machine, the file with the profile also needs to be moved. </dd>
-<dt>&bull;</dt>
-<dd>Only certain settings can be used in a VG or LV profile, see:<br/>
- <code>lvmconfig --type profilable-metadata.</code> </dd>
-<dt>&bull;</dt>
-<dd>An LV without a profile of its own will inherit the VG profile. </dd>
-<dt>&bull;</dt>
-<dd>Remove a profile from an LV using the command:<br/>
- <code>lvchange --detachprofile VG/ThinPoolLV.</code> </dd>
-<dt>&bull;</dt>
-<dd>Commands can also have profiles applied to them. The settings that can be applied to a command are different than the settings that can be applied to a VG or LV. See lvmconfig --type profilable-command. To apply a profile to a command, write a profile, save it in the profile directory, and run the command using the option: --commandprofile ProfileName. </dd>
-</dl>
-<h3>Zeroing</h3>
-<p>When a thin pool provisions a new data block for a thin LV, the new block is first overwritten with zeros. The zeroing mode is indicated by the &quot;z&quot; attribute displayed by lvs. The option -Z (or --zero) can be added to commands to specify the zeroing mode. </p>
-<p> Command to set the zeroing mode when creating a thin pool LV:<br/>
- <code>lvconvert --type thin-pool -Z{y|n}</code> </p>
-<dl>
-<dd><code>--poolmetadata VG/ThinMetaLV VG/ThinDataLV</code></dd></dl>
-<p> Command to change the zeroing mode of an existing thin pool LV:<br/>
- <code>lvchange -Z{y|n} VG/ThinPoolLV</code> </p>
-<p> If zeroing mode is changed from &quot;n&quot; to &quot;y&quot;, previously provisioned blocks are not zeroed. </p>
-<p> Provisioning of large zeroed chunks impacts performance. </p>
-<p> <code><a href="/docs/linux/man/5-lvm-conf/">lvm.conf</a></code>(5) <code>thin_pool_zero</code><br/>
- controls the default zeroing mode used when creating a thin pool.</p>
-<h3>Discard</h3>
-<p>The discard behavior of a thin pool LV determines how discard requests are handled. Enabling discard under a file system may adversely affect the file system performance (see the section on fstrim for an alternative.) Possible discard behaviors: </p>
-<p> ignore: Ignore any discards that are received. </p>
-<p> nopassdown: Process any discards in the thin pool itself and allow the no longer needed extents to be overwritten by new data. </p>
-<p> passdown: Process discards in the thin pool (as with nopassdown), and pass the discards down the the underlying device. This is the default mode. </p>
-<p> Command to display the current discard mode of a thin pool LV:<br/>
- <code>lvs -o+discards VG/ThinPoolLV</code> </p>
-<p> Command to set the discard mode when creating a thin pool LV:<br/>
- <code>lvconvert --discards {ignore|nopassdown|passdown}</code> </p>
-<dl>
-<dd><code>--type thin-pool --poolmetadata VG/ThinMetaLV VG/ThinDataLV</code></dd></dl>
-<p> Command to change the discard mode of an existing thin pool LV:<br/>
- <code>lvchange --discards {ignore|nopassdown|passdown} VG/ThinPoolLV</code> </p>
-<p> <i>Example</i> </p>
-<pre># lvs -o name,discards vg/pool0
-pool0 passdown
-# lvchange --discards ignore vg/pool0</pre>
-<p><code><a href="/docs/linux/man/5-lvm-conf/">lvm.conf</a></code>(5) <code>thin_pool_discards</code><br/>
- controls the default discards mode used when creating a thin pool.</p>
-<h3>Chunk size</h3>
-<p>The size of data blocks managed by a thin pool can be specified with the --chunksize option when the thin pool LV is created. The default unit is KiB. The value must be a multiple of 64KiB between 64KiB and 1GiB. </p>
-<p> When a thin pool is used primarily for the thin provisioning feature, a larger value is optimal. To optimize for many snapshots, a smaller value reduces copying time and consumes less space. </p>
-<p> Command to display the thin pool LV chunk size:<br/>
- <code>lvs -o+chunksize VG/ThinPoolLV</code> </p>
-<p> <i>Example</i> </p>
-<pre># lvs -o name,chunksize
- pool0 64.00k</pre>
-<p><code><a href="/docs/linux/man/5-lvm-conf/">lvm.conf</a></code>(5) <code>thin_pool_chunk_size</code><br/>
- controls the default chunk size used when creating a thin pool. </p>
-<p> The default value is shown by:<br/>
- <code>lvmconfig --type default allocation/thin_pool_chunk_size</code></p>
-<h3>Size of pool metadata LV</h3>
-<p>The amount of thin metadata depends on how many blocks are shared between thin LVs (i.e. through snapshots). A thin pool with many snapshots may need a larger metadata LV. Thin pool metadata LV sizes can be from 2MiB to 16GiB. </p>
-<p> When using lvcreate to create what will become a thin metadata LV, the size is specified with the -L&#8211;size option. </p>
-<p> When an LVM command automatically creates a thin metadata LV, the size is specified with the --poolmetadatasize option. When this option is not given, LVM automatically chooses a size based on the data size and chunk size. </p>
-<p> It can be hard to predict the amount of metadata space that will be needed, so it is recommended to start with a size of 1GiB which should be enough for all practical purposes. A thin pool metadata LV can later be manually or automatically extended if needed.</p>
-<h3>Create a thin snapshot of an external, read only LV</h3>
-<p>Thin snapshots are typically taken of other thin LVs or other thin snapshot LVs within the same thin pool. It is also possible to take thin snapshots of external, read only LVs. Writes to the snapshot are stored in the thin pool, and the external LV is used to read unwritten parts of the thin snapshot. </p>
-<p> <code>lvcreate -n SnapLV -s VG/ExternalOriginLV --thinpool VG/ThinPoolLV</code> </p>
-<p> <i>Example</i> </p>
-<pre># lvchange -an vg/lve
-# lvchange --permission r vg/lve
-# lvcreate -n snaplve -s vg/lve --thinpool vg/pool0
-# lvs vg/lve vg/snaplve
- LV VG Attr LSize Pool Origin Data%
- lve vg ori------- 10.00g
- snaplve vg Vwi-a-tz-- 10.00g pool0 lve 0.00</pre>
-<h3>Convert a standard LV to a thin LV with an external origin</h3>
-<p>A new thin LV can be created and given the name of an existing standard LV. At the same time, the existing LV is converted to a read only external LV with a new name. Unwritten portions of the thin LV are read from the external LV. The new name given to the existing LV can be specified with --originname, otherwise the existing LV will be given a default name, e.g. lvol#. </p>
-<p> Convert ExampleLV into a read only external LV with the new name NewExternalOriginLV, and create a new thin LV that is given the previous name of ExampleLV. </p>
-<p> <code>lvconvert --type thin --thinpool VG/ThinPoolLV</code> </p>
-<dl>
-<dd><code>--originname NewExternalOriginLV VG/ExampleLV</code></dd></dl>
-<p> <i>Example</i> </p>
-<pre># lvcreate -n lv_example -L 10G vg
-# lvs
- lv_example vg -wi-a----- 10.00g
-# lvconvert --type thin --thinpool vg/pool0
- --originname lv_external --thin vg/lv_example
-# lvs
- LV VG Attr LSize Pool Origin
- lv_example vg Vwi-a-tz-- 10.00g pool0 lv_external
- lv_external vg ori------- 10.00g</pre>
-<h3>Single step thin pool LV creation</h3>
-<p>A thin pool LV can be created with a single lvcreate command, rather than using lvconvert on existing LVs. This one command creates a thin data LV, a thin metadata LV, and combines the two into a thin pool LV. </p>
-<p> <code>lvcreate --type thin-pool -L LargeSize -n ThinPoolLV VG</code> </p>
-<p> <i>Example</i> </p>
-<pre># lvcreate --type thin-pool -L8M -n pool0 vg
-# lvs vg/pool0
- LV VG Attr LSize Pool Origin Data%
- pool0 vg twi-a-tz-- 8.00m 0.00
-# lvs -a
- pool0 vg twi-a-tz-- 8.00m
- [pool0_tdata] vg Twi-ao---- 8.00m
- [pool0_tmeta] vg ewi-ao---- 8.00m</pre>
-<h3>Single step thin pool LV and thin LV creation</h3>
-<p>A thin pool LV and a thin LV can be created with a single lvcreate command. This one command creates a thin data LV, a thin metadata LV, combines the two into a thin pool LV, and creates a thin LV in the new pool.<br/>
- -L LargeSize specifies the physical size of the thin pool LV.<br/>
- -V VirtualSize specifies the virtual size of the thin LV. </p>
-<p> <code>lvcreate --type thin -V VirtualSize -L LargeSize</code></p>
-<dl>
-<dd><code>-n ThinLV --thinpool VG/ThinPoolLV</code></dd></dl>
-<p> Equivalent to:<br/>
- <code>lvcreate --type thin-pool -L LargeSize VG/ThinPoolLV</code><br/>
- <code>lvcreate -n ThinLV -V VirtualSize --thinpool VG/ThinPoolLV</code> </p>
-<p> <i>Example</i> </p>
-<pre># lvcreate -L8M -V2G -n thin1 --thinpool vg/pool0
-# lvs -a
- pool0 vg twi-a-tz-- 8.00m
- [pool0_tdata] vg Twi-ao---- 8.00m
- [pool0_tmeta] vg ewi-ao---- 8.00m
- thin1 vg Vwi-a-tz-- 2.00g pool0</pre>
-<h3>Merge thin snapshots</h3>
-<p>A thin snapshot can be merged into its origin thin LV using the lvconvert --merge command. The result of a snapshot merge is that the origin thin LV takes the content of the snapshot LV, and the snapshot LV is removed. Any content that was unique to the origin thin LV is lost after the merge. </p>
-<p> Because a merge changes the content of an LV, it cannot be done while the LVs are open, e.g. mounted. If a merge is initiated while the LVs are open, the effect of the merge is delayed until the origin thin LV is next activated. </p>
-<p> <code>lvconvert --merge VG/SnapLV</code> </p>
-<p> <i>Example</i> </p>
-<pre># lvs vg
- LV VG Attr LSize Pool Origin
- pool0 vg twi-a-tz-- 10.00g
- thin1 vg Vwi-a-tz-- 100.00g pool0
- thin1s1 vg Vwi-a-tz-k 100.00g pool0 thin1
-# lvconvert --merge vg/thin1s1
-# lvs vg
- LV VG Attr LSize Pool Origin
- pool0 vg twi-a-tz-- 10.00g
- thin1 vg Vwi-a-tz-- 100.00g pool0</pre>
-<p><i>Example</i> </p>
-<pre>Delayed merging of open LVs.
-# lvs vg
- LV VG Attr LSize Pool Origin
- pool0 vg twi-a-tz-- 10.00g
- thin1 vg Vwi-aotz-- 100.00g pool0
- thin1s1 vg Vwi-aotz-k 100.00g pool0 thin1
-# df
-/dev/mapper/vg-thin1 100G 33M 100G 1% /mnt/X
-/dev/mapper/vg-thin1s1 100G 33M 100G 1% /mnt/Xs
-# ls /mnt/X
-file1 file2 file3
-# ls /mnt/Xs
-file3 file4 file5
-# lvconvert --merge vg/thin1s1
-Logical volume vg/thin1s1 contains a filesystem in use.
-Delaying merge since snapshot is open.
-Merging of thin snapshot thin1s1 will occur on next activation.
-# umount /mnt/X
-# umount /mnt/Xs
+<p>The thin pool itself must be monitored by dmeventd to be automatically extended. When activating a thin pool, lvm normally requests monitoring by dmeventd. To verify this, run:</p>
+
+<pre>$ lvs -o+seg_monitor VG/ThinPool</pre>
+<p>To begin monitoring a thin pool in dmeventd:</p>
+
+<pre>$ lvchange --monitor y VG/ThinPool</pre> <h3>Thin LV Activation</h3>
+<p>A thin LV that is created as a snapshot is given the &quot;skip activation&quot; property. It is reported with lvs -o skip_activation, or 'k' in the tenth lv_attr. This property causes vgchange -ay and lvchange -ay commands to skip activating the thin LV unless the -K|--ignoreactivationskip option is also set.</p>
+
+<pre>$ lvchange -ay -K VG/SnapLV</pre>
+<p>The skip activation property on a thin LV can be cleared, so that -K is not required to activate it (or enabled so -K is required.)</p>
+
+<pre>$ lvchange --setactivationskip y|n VG/SnapLV</pre>
+<p>To configure the &quot;skip activation&quot; setting that lvcreate applies to new snapshots, set lvm.conf: <br/> <b>auto_set_activation_skip</b></p> <h3>Thick LV to Thin LV Conversion</h3>
+<p>A thick LV (e.g. linear, striped) can be converted to a thin LV in a new thin pool. The new thin pool is created using the existing thick LV as thin pool data. New thin pool metadata is generated and written to a new metadata LV. The new thin LV references the original thick data now located in the thin pool data LV. Note: This conversion cannot be reversed; the thin volume cannot be reverted back to the thick LV.</p>
+
+<pre>$ lvconvert --type thin VG/ThickLV</pre>
+<p>(ThickLV would now be referred to as ThinLV, and a new thin pool will exist named ThinLV_tpool0.)</p>
+<p>After the conversion, the resulting thin LV and thin pool will look somewhat different from ordinary thin LVs/pools: the new thin LV will be fully provisioned in the thin pool, and the thin pool data usage will be 100%. The thin pool will require extension before new thin LVs or snapshots are used.</p> <h3>Thin Pool on LVM RAID</h3>
+<p>Thin pool data or metadata component LVs can use LVM RAID by first creating RAID LVs for data and/or metadata component LVs, and then converting these RAID LVs into a thin pool.</p>
+
+<pre>$ lvcreate --type raidN -n DataLV -L Size VG DataDevices
+$ lvcreate --type raidN -n MetadataLV -L MetadataSize VG MetadataDevices
+$ lvconvert --type thin-pool --poolmetadata MetadataLV VG/DataLV</pre>
+<p>(DataLV would now be referred to as ThinPool, and can be used for creating thin LVs.)</p>
+<p>To use MD RAID instead of LVM RAID, create linear data/metadata LVs on MD devices, and refer to the MD devices for DataDevices/MetadataDevices.</p> <h3>Thin Pool on LVM VDO</h3>
+<p>Thin pool data can be compressed and deduplicated using VDO. Data for all thin LVs in the thin pool will be compressed and deduplicated using the dm-vdo module.</p>
+
+<pre>$ lvcreate --type thin-pool -n ThinPool -L Size --pooldatavdo y VG</pre>
+<p>Or, convert an existing LV (e.g. linear, striped) into a thin-pool that uses VDO compression/deduplication for thin data. Existing content on the LV will be erased.</p>
+
+<pre>$ lvconvert --type thin-pool --pooldatavdo y VG/LV</pre>
+<p>(LV would now be referred to as ThinPool, and can be used for creating thin LVs.)</p> <h3>Thin Pool and Thin LV Combined Creation</h3>
+<p>One command can be used to create a new thin pool with a new thin LV.</p>
+
+<pre>$ lvcreate --type thin -n ThinLV -V VirtualSize \
+	--thinpool ThinPool -L ThinPoolSize VG</pre>
+<p>First, a new thin pool is created: <br/> Thin Pool name is from --thinpool ThinPool <br/> Thin Pool size is from -L|--size ThinPoolSize</p>
+<p>Second, a new thin LV is created: <br/> Thin LV name is from -n|--name ThinLV <br/> Thin LV size is from -V|--virtualsize VirtualSize</p>
+<p>Other thin LVs can then be created in the thin pool using standard lvcreate commands for thin LVs.</p> <h3>Thin Snapshot Creation of an External Origin</h3>
+<p>Thin snapshots are typically taken of other thin LVs within the same thin pool. But, it is also possible to create a thin snapshot of an external LV (e.g. linear, striped, thin LV in another thin pool.) The external LV must be read-only (lvchange --permission r) and inactive to be used as a thin external origin. Writes to the thin snapshot LV are stored in its thin pool, and unwritten parts are read from the external origin. One external origin LV can be used for multiple thin snapshots.</p>
+
+<pre>$ lvcreate --snapshot -n SnapLV --thinpool ThinPool VG/ExternalOrigin</pre> <h3>Thin Snapshot and External Origin Conversion</h3>
+<p>In this case, an existing, non-thin LV is converted to a read-only external origin, and a new thin LV is created as a snapshot of that external origin. The new thin LV is given the name of the existing LV, and the existing LV is given a new name from --originname.</p>
+<p>Unwritten portions of the new thin LV are read from the external origin. If the thin LV is removed, the external origin LV can be used again in read/write mode. Thus, the thin LV can be seen as a snapshot of the original volume.</p>
+
+<pre>$ lvconvert --type thin --thinpool ThinPool --originname ExtOrigin VG/LV</pre>
+<p>The existing LV argument is renamed ExtOrigin, and the new thin LV has the name of the existing LV.</p> <h3>Thin Snapshot Merge</h3>
+<p>A thin snapshot can be merged into its origin thin LV. The result of a snapshot merge is that the origin thin LV takes the content of the snapshot LV, and the snapshot LV is removed. Any content that was unique to the origin thin LV is lost after the merge.</p>
+<p>Because a merge changes the content of an LV, it cannot be done while the LVs are open, e.g. mounted. If a merge is initiated while the LVs are open, the effect of the merge is delayed until the origin thin LV is next activated.</p>
+
+<pre>$ lvconvert --merge VG/SnapLV</pre> <h2>EXAMPLES</h2> <h3>Thin Pool Creation</h3>
+<pre># lvcreate --type thin-pool -n pool0 -L 500M vg
 # lvs -a vg
- LV VG Attr LSize Pool Origin
- pool0 vg twi-a-tz-- 10.00g
- [pool0_tdata] vg Twi-ao---- 10.00g
- [pool0_tmeta] vg ewi-ao---- 1.00g
- thin1 vg Owi-a-tz-- 100.00g pool0
- [thin1s1] vg Swi-a-tz-k 100.00g pool0 thin1
-# lvchange -an vg/thin1
-# lvchange -ay vg/thin1
-# mount /dev/vg/thin1 /mnt/X
-# ls /mnt/X
-file3 file4 file5</pre>
-<h3>XFS on snapshots</h3>
-<p>Mounting an XFS file system on a new snapshot LV requires attention to the file system&#8217;s log state and uuid. On the snapshot LV, the xfs log will contain a dummy transaction, and the xfs uuid will match the uuid from the file system on the origin LV. </p>
-<p> If the snapshot LV is writable, mounting will recover the log to clear the dummy transaction, but will require skipping the uuid check: </p>
-<p> mount /dev/VG/SnapLV /mnt -o nouuid </p>
-<p> After the first mount with the above approach, the UUID can subsequently be changed using: </p>
-<p> xfs_admin -U generate /dev/VG/SnapLV<br/>
- mount /dev/VG/SnapLV /mnt </p>
-<p> Once the UUID has been changed, the mount command will no longer require the nouuid option. </p>
-<p> If the snapshot LV is readonly, the log recovery and uuid check need to be skipped while mounting readonly: </p>
-<p> mount /dev/VG/SnapLV /mnt -o ro,nouuid,norecovery</p>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/8-lvm/">lvm</a></code>(8), <code><a href="/docs/linux/man/5-lvm-conf/">lvm.conf</a></code>(5), <code><a href="/docs/linux/man/8-lvmconfig/">lvmconfig</a></code>(8), <code><a href="/docs/linux/man/8-lvcreate/">lvcreate</a></code>(8), <code><a href="/docs/linux/man/8-lvconvert/">lvconvert</a></code>(8), <code><a href="/docs/linux/man/8-lvchange/">lvchange</a></code>(8), <code><a href="/docs/linux/man/8-lvextend/">lvextend</a></code>(8), <code><a href="/docs/linux/man/8-lvremove/">lvremove</a></code>(8), <code><a href="/docs/linux/man/8-lvs/">lvs</a></code>(8), <code><a href="/docs/linux/man/8-thin_dump/">thin_dump</a></code>(8), <code><a href="/docs/linux/man/8-thin_repair/">thin_repair</a></code>(8) <code><a href="/docs/linux/man/8-thin_restore/">thin_restore</a></code>(8) </p>
+  LV              VG Attr       LSize   Data%  Meta%
+  [lvol0_pmspare] vg ewi-------   4.00m
+  pool0           vg twi-a-tz-- 500.00m 0.00   10.84
+  [pool0_tdata]   vg Twi-ao---- 500.00m
+  [pool0_tmeta]   vg ewi-ao----   4.00m</pre> <h3>Thin Pool Conversion</h3>
+<pre># lvcreate -n pool0 -L 500M vg
+# lvcreate -n pool0_meta -L 100M vg
+# lvconvert --type thin-pool --poolmetadata pool0_meta vg/pool0
+# lvs -a vg
+  LV              VG Attr       LSize   Data%  Meta%
+  [lvol0_pmspare] vg ewi------- 100.00m
+  pool0           vg twi-a-tz-- 500.00m 0.00   10.04
+  [pool0_tdata]   vg Twi-ao---- 500.00m
+  [pool0_tmeta]   vg ewi-ao---- 100.00m</pre> <h3>Thin LV Creation</h3>
+<pre># lvcreate --type thin-pool -n pool0 -L 500M vg
+# lvcreate --type thin -n vol -V 1G --thinpool pool0 vg
+# lvs -a vg
+  LV              VG Attr       LSize   Pool  Data%  Meta%
+  [lvol0_pmspare] vg ewi-------   4.00m
+  pool0           vg twi-aotz-- 500.00m       0.00   10.94
+  [pool0_tdata]   vg Twi-ao---- 500.00m
+  [pool0_tmeta]   vg ewi-ao----   4.00m
+  vol             vg Vwi-a-tz--   1.00g pool0 0.00</pre> <h3>Thin Snapshot Creation</h3>
+<pre># lvcreate --type thin-pool -n pool0 -L 500M vg
+# lvcreate --type thin -n vol -V 1G --thinpool pool0 vg
+# lvcreate --snapshot -n snap1 vg/vol
+# lvcreate --snapshot -n snap2 vg/snap1
+# lvs -a vg
+  LV              VG Attr       LSize   Pool  Origin Data%  Meta%
+  [lvol0_pmspare] vg ewi-------   4.00m
+  pool0           vg twi-aotz-- 500.00m              0.00   10.94
+  [pool0_tdata]   vg Twi-ao---- 500.00m
+  [pool0_tmeta]   vg ewi-ao----   4.00m
+  snap1           vg Vwi---tz-k   1.00g pool0 vol
+  snap2           vg Vwi---tz-k   1.00g pool0 snap1
+  vol             vg Vwi-a-tz--   1.00g pool0        0.00</pre> <h3>Thin Pool Extension</h3>
+<pre># lvcreate --type thin-pool -n pool0 -L 500M vg
+# lvextend -L+100M vg/pool0
+# lvs -a vg
+  LV              VG Attr       LSize   Data%  Meta%
+  [lvol0_pmspare] vg ewi-------   4.00m
+  pool0           vg twi-a-tz-- 600.00m 0.00   10.84
+  [pool0_tdata]   vg Twi-ao---- 600.00m
+  [pool0_tmeta]   vg ewi-ao----   4.00m
+# lvextend -L+100M --poolmetadatasize 8M vg/pool0
+# lvs -a vg
+  LV              VG Attr       LSize   Data%  Meta%
+  [lvol0_pmspare] vg ewi-------   8.00m
+  pool0           vg twi-a-tz-- 700.00m 0.00   10.40
+  [pool0_tdata]   vg Twi-ao---- 700.00m
+  [pool0_tmeta]   vg ewi-ao----   8.00m</pre> <h3>Thick LV to Thin LV Conversion</h3>
+<pre># lvcreate -n vol -L500M vg
+# lvconvert --type thin vg/vol
+# lvs -a vg
+  LV                 VG Attr       LSize   Pool       Data%  Meta%
+  [lvol0_pmspare]    vg ewi-------   4.00m
+  vol                vg Vwi-a-tz-- 500.00m vol_tpool0 100.00
+  vol_tpool0         vg twi-aotz-- 500.00m            100.00 14.06
+  [vol_tpool0_tdata] vg Twi-ao---- 500.00m
+  [vol_tpool0_tmeta] vg ewi-ao----   4.00m
+# lvextend -L1G vg/vol
+# lvs -a vg
+  LV                 VG Attr       LSize    Pool       Data%  Meta%
+  [lvol0_pmspare]    vg ewi-------    4.00m
+  vol                vg Vwi-a-tz--    1.00g vol_tpool0 48.83
+  vol_tpool0         vg twi-aotz-- 1000.00m            50.00  14.06
+  [vol_tpool0_tdata] vg Twi-ao---- 1000.00m
+  [vol_tpool0_tmeta] vg ewi-ao----    4.00m</pre>
+<p>(Extending the virtual size of the thin LV triggered autoextend of the thin pool.)</p> <h3>Thin Pool on LVM RAID</h3>
+<pre># lvcreate --type raid1 -n pool0 -m1 -L500M vg
+# lvcreate --type raid1 -n pool0_meta -m1 -L8M vg
+# lvs -a vg
+  LV                    VG Attr       LSize   Cpy%Sync
+  pool0                 vg rwi-a-r--- 500.00m 100.00
+  pool0_meta            vg rwi-a-r---   8.00m 100.00
+  [pool0_meta_rimage_0] vg iwi-aor---   8.00m
+  [pool0_meta_rimage_1] vg iwi-aor---   8.00m
+  [pool0_meta_rmeta_0]  vg ewi-aor---   4.00m
+  [pool0_meta_rmeta_1]  vg ewi-aor---   4.00m
+  [pool0_rimage_0]      vg iwi-aor--- 500.00m
+  [pool0_rimage_1]      vg iwi-aor--- 500.00m
+  [pool0_rmeta_0]       vg ewi-aor---   4.00m
+  [pool0_rmeta_1]       vg ewi-aor---   4.00m
+# lvconvert --type thin-pool --poolmetadata pool0_meta vg/pool0
+# lvs -a vg
+  LV                     VG Attr       LSize   Data%  Meta%  Cpy%Sync
+  [lvol0_pmspare]        vg ewi-------   8.00m
+  pool0                  vg twi-a-tz-- 500.00m 0.00   10.40
+  [pool0_tdata]          vg rwi-aor--- 500.00m               100.00
+  [pool0_tdata_rimage_0] vg iwi-aor--- 500.00m
+  [pool0_tdata_rimage_1] vg iwi-aor--- 500.00m
+  [pool0_tdata_rmeta_0]  vg ewi-aor---   4.00m
+  [pool0_tdata_rmeta_1]  vg ewi-aor---   4.00m
+  [pool0_tmeta]          vg ewi-aor---   8.00m               100.00
+  [pool0_tmeta_rimage_0] vg iwi-aor---   8.00m
+  [pool0_tmeta_rimage_1] vg iwi-aor---   8.00m
+  [pool0_tmeta_rmeta_0]  vg ewi-aor---   4.00m
+  [pool0_tmeta_rmeta_1]  vg ewi-aor---   4.00m</pre> <h3>Thin Pool on LVM VDO Creation</h3>
+<pre># lvcreate --type thin-pool -n pool0 -L5G --pooldatavdo y vg
+# lvs -a vg
+  LV                   VG Attr       LSize Pool         Data%  Meta%
+  [lvol0_pmspare]      vg ewi------- 8.00m
+  pool0                vg twi-a-tz-- 5.00g              0.00   10.64
+  [pool0_tdata]        vg vwi-aov--- 5.00g pool0_vpool0 0.00
+  [pool0_tmeta]        vg ewi-ao---- 8.00m
+  pool0_vpool0         vg dwi------- 5.00g              60.03
+  [pool0_vpool0_vdata] vg Dwi-ao---- 5.00g</pre> <h3>Thin Pool on LVM VDO Conversion</h3>
+<pre># lvcreate -n pool0 -L5G vg
+# lvconvert --type thin-pool --pooldatavdo y vg/pool0
+# lvs -a vg
+  LV                   VG Attr       LSize Pool         Data%  Meta%
+  [lvol0_pmspare]      vg ewi------- 8.00m
+  pool0                vg twi-a-tz-- 5.00g              0.00   10.64
+  [pool0_tdata]        vg vwi-aov--- 5.00g pool0_vpool0 0.00
+  [pool0_tmeta]        vg ewi-ao---- 8.00m
+  pool0_vpool0         vg dwi------- 5.00g              60.03
+  [pool0_vpool0_vdata] vg Dwi-ao---- 5.00g</pre> <h3>Thin Snapshot Creation of an External Origin</h3>
+<pre># lvcreate -n vol -L 500M vg
+# lvchange --permission r vg/vol
+# lvchange -an vg/vol
+# lvcreate --type thin-pool -n pool0 -L 500M vg
+# lvcreate --snapshot -n snap --thinpool pool0 vg/vol
+# lvs -a vg
+  LV              VG Attr       LSize   Pool  Origin Data%  Meta%
+  [lvol0_pmspare] vg ewi-------   4.00m
+  pool0           vg twi-aotz-- 500.00m              0.00   10.94
+  [pool0_tdata]   vg Twi-ao---- 500.00m
+  [pool0_tmeta]   vg ewi-ao----   4.00m
+  snap            vg Vwi-a-tz-- 500.00m pool0 vol    0.00
+  vol             vg ori------- 500.00m</pre> <h3>Thin Pool and Thin LV Combined Creation</h3>
+<pre># lvcreate --type thin -n vol -V 1G --thinpool pool0 -L500M vg
+# lvs -a vg
+  LV              VG Attr       LSize   Pool  Data%  Meta%
+  [lvol0_pmspare] vg ewi-------   4.00m
+  pool0           vg twi-aotz-- 500.00m       0.00   10.94
+  [pool0_tdata]   vg Twi-ao---- 500.00m
+  [pool0_tmeta]   vg ewi-ao----   4.00m
+  vol             vg Vwi-a-tz--   1.00g pool0 0.00</pre> <h3>Thin Snapshot Merge</h3>
+<pre># lvcreate --type thin-pool -n pool0 -L500M vg
+# lvcreate --type thin -n vol -V 1G --thinpool pool0 vg
+# lvcreate --snapshot -n snap vg/vol
+# lvs -a vg
+  LV              VG Attr       LSize   Pool  Origin Data%  Meta%
+  [lvol0_pmspare] vg ewi-------   4.00m
+  pool0           vg twi-aotz-- 500.00m              0.00   10.94
+  [pool0_tdata]   vg Twi-ao---- 500.00m
+  [pool0_tmeta]   vg ewi-ao----   4.00m
+  snap            vg Vwi---tz-k   1.00g pool0 vol
+  vol             vg Vwi-a-tz--   1.00g pool0        0.00
+# lvconvert --merge vg/snap
+# lvs -a vg
+  LV              VG Attr       LSize   Pool  Data%  Meta%
+  [lvol0_pmspare] vg ewi-------   4.00m
+  pool0           vg twi-aotz-- 500.00m       0.00   10.94
+  [pool0_tdata]   vg Twi-ao---- 500.00m
+  [pool0_tmeta]   vg ewi-ao----   4.00m
+  vol             vg Vwi-a-tz--   1.00g pool0 0.00</pre> <h3>Thin Snapshot Merge Delayed</h3>
+<pre># lvcreate --type thin-pool -n pool0 -L500M vg
+# lvcreate --type thin -n vol -V 1G --thinpool pool0 vg
+# mkfs.xfs /dev/vg/vol
+# mount /dev/vg/vol /mnt
+# touch /mnt/file1 /mnt/file2 /mnt/file3
+# lvcreate --snapshot -n snap vg/vol
+# mount /dev/vg/snap /snap -o nouuid
+# touch /snap/file4 /snap/file5 /snap/file6
+# ls /snap
+file1  file2  file3  file4  file5  file6
+# ls /mnt
+file1  file2  file3
+# lvconvert --merge vg/snap
+  Logical volume vg/snap contains a filesystem in use.
+  Delaying merge since snapshot is open.
+  Merging of thin snapshot vg/snap will occur on next activation of vg/vol.
+# umount /snap
+# umount /mnt
+# lvchange -an vg/vol
+# lvs -a vg
+  LV              VG Attr       LSize   Pool  Origin Data%  Meta%
+  [lvol0_pmspare] vg ewi-------   4.00m
+  pool0           vg twi-aotz-- 500.00m              13.36  11.62
+  [pool0_tdata]   vg Twi-ao---- 500.00m
+  [pool0_tmeta]   vg ewi-ao----   4.00m
+  [snap]          vg Swi---tz-k   1.00g pool0 vol
+  vol             vg Owi---tz--   1.00g pool0
+# lvchange -ay vg/vol
+# lvs -a vg
+  LV              VG Attr       LSize   Pool  Data%  Meta%
+  [lvol0_pmspare] vg ewi-------   4.00m
+  pool0           vg twi-aotz-- 500.00m       12.94  11.43
+  [pool0_tdata]   vg Twi-ao---- 500.00m
+  [pool0_tmeta]   vg ewi-ao----   4.00m
+  vol             vg Vwi-a-tz--   1.00g pool0 6.32
+# mount /dev/vg/vol /mnt
+# ls /mnt
+file1  file2  file3  file4  file5  file6</pre> <h2>SPECIAL TOPICS</h2> <h3>Physical Devices for Thin Pool Data and Metadata</h3>
+<p>Placing the thin pool data LV and metadata LV on separate physical devices will improve performance. Faster, redundant devices for metadata is also recommended. To best customize the data and metadata LVs, create them separately and then combine them into a thin pool with lvconvert.</p>
+<p>To configure lvcreate behavior to place thin pool data and metadata on separate devices, set lvm.conf: <br/> <b>thin_pool_metadata_require_separate_pvs</b></p> <h3>Spare Metadata LV</h3>
+<p>The first time a thin pool LV is created, lvm will create a spare metadata LV in the VG. This behavior can be controlled with the option --poolmetadataspare y|n. To create the pmspare (&quot;pool metadata spare&quot;) LV, lvm first creates an LV with a default name, e.g. lvol0, and then converts this LV to a hidden LV with the _pmspare suffix, e.g. lvol0_pmspare.</p>
+<p>One pmspare LV is kept in a VG to be used for any thin pool.</p>
+<p>The pmspare LV cannot be created explicitly, but may be removed explicitly.</p>
+<p>The &quot;Thin Pool Metadata check and repair&quot; section describes the use of the pmspare LV.</p> <h3>Thin Pool Metadata check and repair</h3>
+<p>If thin pool metadata is damaged, it may be repairable. Checking and repairing thin pool metadata is analogous to running fsck/repair on a file system. Thin pool metadata is compact, so even small areas of damage or corruption can result in significant data loss. Resilient storage for thin pool metadata can have extra value.</p>
+<p>When a thin pool LV is activated, lvm runs the <b><a href="/docs/linux/man/8-thin_check/">thin_check</a></b>(8) command to check the correctness of the metadata on the pool metadata LV. To configure thin_check use, location or options used by lvm, set lvm.conf:</p>
+<p><b>thin_check_executable</b> <br/> The location of the program. Setting to an empty string (&quot;&quot;) disables running thin_check by lvm. This is not recommended.</p>
+<p><b>thin_check_options</b> <br/> Controls the command options that lvm will use when running thin_check.</p>
+<p>If thin_check finds a problem with the metadata, the thin pool LV is not activated, and the thin pool metadata needs to be repaired.</p>
+<p>Simple repair commands are not always successful. Advanced repair may require editing thin pool metadata and lvm metadata. Newer versions of the kernel and lvm tools may be more successful at repair. Report the details of damaged thin metadata to get the best advice on recovery.</p>
+<p>Command to repair a thin pool: <br/>
+</p>
+<pre>$ lvconvert --repair VG/ThinPool</pre>
+<p>Repair performs the following steps:</p>
+<dl> 
+<dt>1</dt> 
+<dd>Creates a new, repaired copy of the metadata. <br/> lvconvert runs the <b><a href="/docs/linux/man/8-thin_repair/">thin_repair</a></b>(8) command to read damaged metadata from the existing pool metadata LV, and writes a new repaired copy to the VG's pmspare LV.</dd> 
+<dt>2</dt> 
+<dd>Replaces the thin pool metadata LV. <br/> If step 1 is successful, the thin pool metadata LV is replaced with the pmspare LV containing the corrected metadata. The previous thin pool metadata LV, containing the damaged metadata, becomes visible with the new name ThinPool_metaN (where N is 0,1,...).</dd>
+</dl>
+<p>If the repair works, the thin pool LV and its thin LVs can be activated. The user should verify that each thin LV in the thin pool can be successfully activated, and then verify the integrity of the file system on each thin LV (e.g. using fsck or other tools.) Once the thin pool is considered fully recovered, the ThinPool_metaN LV containing the original, damaged metadata can be manually removed to recovery the space.</p>
+<p>If the repair fails, the original, unmodified ThinPool_metaN LV should be preserved for support, or more advanced recovery methods. Data from thin LVs may ultimately be unrecoverable.</p>
+<p>If metadata is manually restored with thin_repair directly, the pool metadata LV can be manually swapped with another LV containing new metadata:</p>
+
+<pre>$ lvconvert --thinpool VG/ThinPool --poolmetadata VG/NewMetadataLV</pre> <h3>Removing thin pool LVs, thin LVs and snapshots</h3>
+<p>Removing a thin LV and its related snapshots returns the blocks they used to the thin pool. These blocks will be reused for other thin LVs and snapshots.</p>
+<p>Removing a thin pool LV removes both the data LV and metadata LV and returns the space to the VG.</p>
+<p>lvremove of thin pool LVs, thin LVs and snapshots cannot be reversed with vgcfgrestore.</p>
+<p>vgcfgbackup does not back up thin pool metadata.</p> <h3>Using fstrim to increase free space in a thin pool</h3>
+<p>Removing files in a file system on a thin LV does not generally return free space to the thin pool, because file systems are not usually mounted with the discard mount option (due to the performance penalty.)</p>
+<p>Manually running the fstrim command can return space from a thin LV back to the thin pool that had been used by removed files. This is only effective for entire thin pool chunks that have become unused (unused file system areas may not cover an entire chunk.) Thin snapshots also keep thin pool chunks from being freed. fstrim uses discards and will have no effect if the thin pool is configured to ignore discards.</p>
+<p><i>Example</i> <br/> A thin pool has 10G of physical data space, and a thin LV has a virtual size of 100G. Writing a 1G file to the file system reduces the free space in the thin pool by 10% and increases the virtual usage of the file system by 1%. Removing the 1G file restores the virtual 1% to the file system, but does not restore the physical 10% to the thin pool. The fstrim command restores the physical space to the thin pool.</p>
+
+<pre># lvs -a -oname,attr,size,pool_lv,origin,data_percent,metadata_percent vg
+  LV            Attr       LSize   Pool  Origin Data%  Meta%
+  pool0         twi-a-tz--  10.00g              47.01  21.03
+  thin1         Vwi-aotz-- 100.00g pool0         2.70</pre>
+<pre># df -h /mnt/X
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/vg-thin1   99G  1.1G   93G   2% /mnt/X</pre>
+<pre># dd if=/dev/zero of=/mnt/X/1Gfile bs=4096 count=262144; sync</pre>
+<pre># lvs
+  pool0         vg   twi-a-tz--  10.00g         57.01  25.26
+  thin1         vg   Vwi-aotz-- 100.00g pool0    3.70</pre>
+<pre># df -h /mnt/X
+/dev/mapper/vg-thin1   99G  2.1G   92G   3% /mnt/X</pre>
+<pre># rm /mnt/X/1Gfile</pre>
+<pre># lvs
+  pool0         vg   twi-a-tz--  10.00g         57.01  25.26
+  thin1         vg   Vwi-aotz-- 100.00g pool0    3.70</pre>
+<pre># df -h /mnt/X
+/dev/mapper/vg-thin1   99G  1.1G   93G   2% /mnt/X</pre>
+<pre># fstrim -v /mnt/X</pre>
+<pre># lvs
+  pool0         vg   twi-a-tz--  10.00g         47.01  21.03
+  thin1         vg   Vwi-aotz-- 100.00g pool0    2.70</pre> <h3>Thin Pool Data Exhaustion</h3>
+<p>When properly managed, thin pool data space should be extended before it is all used (see sections on extending a thin pool automatically and manually.)</p>
+<p>However, if a thin pool does run out of space, the behavior of the full thin pool can be configured with the &quot;when full&quot; property, reported with lvs -o whenfull. The &quot;when full&quot; property can be set to &quot;error&quot; or &quot;queue&quot;. When set to &quot;error&quot;, a full thin pool will immediately return errors for writes. When set to &quot;queue&quot;, writes are queued for a period of time.</p>
+<p>Display the current &quot;when full&quot; setting:</p>
+<pre>$ lvs -o whenfull VG/ThinPool</pre>
+<p>Set the &quot;when full&quot; property to &quot;error&quot;:</p>
+<pre>$ lvchange --errorwhenfull y VG/ThinPool</pre>
+<p>Set the &quot;when full&quot; property to &quot;queue&quot;:</p>
+<pre>$ lvchange --errorwhenfull n VG/ThinPool</pre>
+<p>To configure the value that will be assigned to new thin pools, set lvm.conf: <br/> <b>error_when_full</b></p>
+<p>The whenfull setting does not effect the monitoring and autoextend settings, and the monitoring/autoextend settings do not effect the whenfull setting. It is only when monitoring/autoextend are not effective that the thin pool becomes full and the whenfull setting is applied.</p>
+<p>— queue when full —</p>
+<p>The default is to queue writes for a period of time when the thin pool becomes full. Writes to thin LVs are accepted and queued, with the expectation that pool data space will be extended soon. Once data space is extended, the queued writes will be processed, and the thin pool will return to normal operation.</p>
+<p>While waiting to be extended, the thin pool will queue writes for up to 60 seconds (the default). If data space has not been extended after this time, the queued writes will return an error to the caller, e.g. the file system. This can result in file system damage that requires repair. When a thin pool returns errors for writes to a thin LV, any file system is subject to losing unsynced user data.</p>
+<p>The 60 second timeout can be changed or disabled with the dm-thin-pool kernel module option <b>no_space_timeout.</b> This option sets the number of seconds that thin pools will queue writes. If set to 0, writes will not time out. Disabling timeouts can result in the system running out of resources, memory exhaustion, hung tasks, and deadlocks. (The timeout applies to all thin pools on the system.)</p>
+<p>— error when full —</p>
+<p>Writes to thin LVs immediately return an error, and no writes are queued. This can result in file system damage that requires repair.</p>
+<p>— data percent —</p>
+<p>When data space is exhausted, the lvs command displays 100 under Data% for the thin pool LV:</p>
+
+<pre># lvs -o name,data_percent vg/pool0
+  LV     Data%
+  pool0  100.00</pre>
+<p>— causes —</p>
+<p>A thin pool may run out of data space for any of the following reasons:</p>
+<dl> 
+<dt>•</dt> 
+<dd>Automatic extension of the thin pool is disabled, and the thin pool is not manually extended. (Disabling automatic extension is not recommended.)</dd> 
+<dt>•</dt> 
+<dd>The dmeventd daemon is not running and the thin pool is not manually extended. (Disabling dmeventd is not recommended.)</dd> 
+<dt>•</dt> 
+<dd>Automatic extension of the thin pool is too slow given the rate of writes to thin LVs in the pool. (This can be addressed by tuning the thin_pool_autoextend_threshold and thin_pool_autoextend_percent.)</dd> 
+<dt>•</dt> 
+<dd>The VG does not have enough free blocks to extend the thin pool.</dd>
+</dl> <h3>Thin Pool Metadata Exhaustion</h3>
+<p>If thin pool metadata space is exhausted (or a thin pool metadata operation fails), errors will be returned for IO operations on thin LVs.</p>
+<p>When metadata space is exhausted, the lvs command displays 100 under Meta% for the thin pool LV:</p>
+
+<pre># lvs -o name,metadata_percent vg/pool0
+  LV    Meta%
+  pool0 100.00</pre>
+<p>The same reasons for thin pool data space exhaustion apply to thin pool metadata space.</p>
+<p>Metadata space exhaustion can lead to inconsistent thin pool metadata and inconsistent file systems, so the response requires offline checking and repair.</p>
+<dl> 
+<dt>1.</dt> 
+<dd>Deactivate the thin pool LV, or reboot the system if this is not possible.</dd> 
+<dt>2.</dt> 
+<dd>Repair thin pool with lvconvert --repair. <br/> See &quot;Thin Pool Metadata check and repair&quot;.</dd> 
+<dt>3.</dt> 
+<dd>Extend pool metadata space with lvextend --poolmetadatasize. <br/> See &quot;Thin Pool Extension&quot;.</dd> 
+<dt>4.</dt> 
+<dd>Check and repair file system.</dd>
+</dl> <h3>Custom Thin Pool Configuration</h3>
+<p>It can be useful for different thin pools to have different thin pool settings like autoextend thresholds and percents. To change lvm.conf values on a per-VG or per-LV basis, attach a &quot;profile&quot; to the VG or LV. A profile is a collection of config settings, saved in a local text file (using the lvm.conf format). lvm looks for profiles in the profile_dir directory, e.g. <i>/etc/lvm/profile/</i>. Once attached to a VG or LV, lvm will process the VG or LV using the settings from the attached profile. A profile is named and referenced by its file name.</p>
+<p>To use a profile to customize the lvextend settings for an LV:</p>
+<dl> 
+<dt>•</dt> 
+<dd>Create a file containing settings, saved in profile_dir. <br/> For the profile_dir location, run: <br/> <pre>$ lvmconfig config/profile_dir</pre> </dd> 
+<dt>•</dt> 
+<dd>Attach the profile to an LV, using the command: <br/> <pre>$ lvchange --metadataprofile ProfileName VG/ThinPool</pre> </dd> 
+<dt>•</dt> 
+<dd>Extend the LV using the profile settings: <br/> <pre>$ lvextend --use-policies VG/ThinPool</pre> </dd>
+</dl>
+<p><i>Example</i> <br/>
+</p>
+<pre># lvmconfig config/profile_dir
+profile_dir=&quot;/etc/lvm/profile&quot;</pre>
+<pre># cat /etc/lvm/profile/pool0extend.profile
+activation {</pre> <pre>thin_pool_autoextend_threshold=50
+thin_pool_autoextend_percent=10</pre> <pre>}</pre>
+<pre># lvchange --metadataprofile pool0extend vg/pool0</pre>
+<pre># lvextend --use-policies vg/pool0</pre>
+<p>Notes</p>
+<dl> 
+<dt>•</dt> 
+<dd>A profile is attached to a VG or LV by name, where the name references a local file in profile_dir. If the VG is moved to another machine, the file with the profile also needs to be moved.</dd> 
+<dt>•</dt> 
+<dd>Only certain settings can be used in a VG or LV profile, see: <br/> <pre>$ lvmconfig --type profilable-metadata</pre> </dd> 
+<dt>•</dt> 
+<dd>An LV without a profile of its own will inherit the VG profile.</dd> 
+<dt>•</dt> 
+<dd>Remove a profile from an LV using the command: <br/> <pre>$ lvchange --detachprofile VG/ThinPool</pre> </dd> 
+<dt>•</dt> 
+<dd>Commands can also have profiles applied to them. The settings that can be applied to a command are different than the settings that can be applied to a VG or LV. See lvmconfig --type profilable-command. To apply a profile to a command, write a profile, save it in the profile directory, and run the command using the option: --commandprofile ProfileName.</dd>
+</dl> <h3>Zeroing</h3>
+<p>The &quot;zero&quot; property of a thin pool determines if chunks are overwritten with zeros when they are provisioned for a thin LV. The current setting is reported with lvs -o zero (displaying &quot;zero&quot; or &quot;1&quot; when zeroing is enabled), or 'z' in the eighth lv_attr. The option -Z|--zero is used to specify the zeroing mode.</p>
+<p>Create a thin pool with zeroing mode:</p>
+
+<pre>$ lvcreate --type thin-pool -n ThinPool -L Size -Z y|n VG</pre>
+<p>Change the zeroing mode of an existing thin pool:</p>
+
+<pre>$ lvchange -Z y|n VG/ThinPool</pre>
+<p>If zeroing mode is changed from &quot;n&quot; to &quot;y&quot;, previously provisioned blocks are not zeroed.</p>
+<p>Provisioning of large zeroed chunks reduces performance.</p>
+<p>To configure the zeroing mode used for new thin pools when not specified on the command line, set lvm.conf: <br/> <b>thin_pool_zero</b></p> <h3>Discard</h3>
+<p>The &quot;discards&quot; property of a thin pool determines how discard requests are handled. The current setting is reported with lvs -o discards. The option --discards is used to specify the discards mode.</p>
+<p>Possible discard modes:</p>
+<p><b>ignore:</b> Ignore any discards that are received.</p>
+<p><b>nopassdown:</b> Process any discards in the thin pool itself, and allow the newly unused chunks to be used for new data.</p>
+<p><b>passdown:</b> Process discards in the thin pool (as with nopassdown), and pass the discards down the underlying device. This is the default mode.</p>
+<p>Create a thin pool with a specific discards mode:</p>
+<pre>$ lvcreate --type thin-pool -n ThinPool -L Size</pre> <pre>--discards ignore|nopassdown|passdown VG</pre> <pre></pre>
+<p>Change the discards mode of an existing thin pool: <br/>
+</p>
+<pre>$ lvchange --discards ignore|nopassdown|passdown VG/ThinPool</pre>
+<p>To configure the discards mode used for new thin pools when not specified on the command line, set lvm.conf: <br/> <b>thin_pool_discards</b></p>
+<p>Discards can have an adverse impact on performance, see the fstrim section for more information.</p> <h3>Chunk size</h3>
+<p>A thin pool allocates physical storage for thin LVs in units of &quot;chunks&quot;. The current chunk size of a thin pool is reported with lvs -o chunksize. The option --chunksize is used to specify the value for a new thin pool (default units are KiB.) The value must be a multiple of 64 KiB, between 64 KiB and 1 GiB.</p>
+<p>When a thin pool is used primarily for the thin provisioning feature, a larger value is optimal. To optimize for many snapshots, a smaller value reduces copying time and consumes less space.</p>
+<p>To configure the chunk size used for new thin pools when not specified on the command line, set lvm.conf: <br/> <b>thin_pool_chunk_size</b></p>
+<p>The default value is shown by:</p>
+<pre>$ lvmconfig --type default allocation/thin_pool_chunk_size</pre> <h3>Thin Pool Metadata Size</h3>
+<p>The amount of thin pool metadata depends on how many blocks are shared between thin LVs (i.e. through snapshots). A thin pool with many snapshots may need a larger metadata LV. Thin pool metadata LV sizes can be from 2 MiB to approximately 16 GiB.</p>
+<p>When an LVM command automatically creates a thin pool metadata LV, the size is specified with the --poolmetadatasize option. When this option is not given, LVM automatically chooses a size based on the data size and chunk size.</p>
+<p>It can be hard to predict the amount of metadata space that will be needed, so it is recommended to start with a size of 1 GiB which should be enough for all practical purposes. A thin pool metadata LV can later be manually or automatically extended if needed.</p>
+<p>(For purposes of backward compatibility, lvm.conf setting allocation/thin_pool_crop_metadata controls cropping the metadata LV size to 15.81 GiB to be backward compatible with older versions of lvm. With cropping, there can be problems with volumes above this size when used with thin tools, i.e. thin_repair. Cropping should be enabled only when compatibility is required.)</p> <h3>XFS on snapshots</h3>
+<p>Mounting an XFS file system on a new snapshot LV requires attention to the file system's log state and uuid. On the snapshot LV, the xfs log will contain a dummy transaction, and the xfs uuid will match the uuid from the file system on the origin LV.</p>
+<p>If the snapshot LV is writable, mounting will recover the log to clear the dummy transaction, but will require skipping the uuid check:</p>
+<p># mount /dev/VG/SnapLV /mnt -o nouuid</p>
+<p>After the first mount with the above approach, the UUID can subsequently be changed using:</p>
+<p># xfs_admin -U generate /dev/VG/SnapLV <br/> # mount /dev/VG/SnapLV /mnt</p>
+<p>Once the UUID has been changed, the mount command will no longer require the nouuid option. <br/> If the snapshot LV is readonly, the log recovery and uuid check need to be skipped while mounting readonly:</p>
+<p># mount /dev/VG/SnapLV /mnt -o ro,nouuid,norecovery</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/8-lvm/">lvm</a></b>(8), <b><a href="/docs/linux/man/5-lvm-conf/">lvm.conf</a></b>(5), <b><a href="/docs/linux/man/8-lvmconfig/">lvmconfig</a></b>(8), <b><a href="/docs/linux/man/8-lvcreate/">lvcreate</a></b>(8), <b><a href="/docs/linux/man/8-lvconvert/">lvconvert</a></b>(8), <b><a href="/docs/linux/man/8-lvchange/">lvchange</a></b>(8), <b><a href="/docs/linux/man/8-lvextend/">lvextend</a></b>(8), <b><a href="/docs/linux/man/8-lvremove/">lvremove</a></b>(8), <b><a href="/docs/linux/man/8-lvs/">lvs</a></b>(8),</p>
+<p><b><a href="/docs/linux/man/8-thin_check/">thin_check</a></b>(8), <b><a href="/docs/linux/man/8-thin_dump/">thin_dump</a></b>(8), <b><a href="/docs/linux/man/8-thin_repair/">thin_repair</a></b>(8), <b><a href="/docs/linux/man/8-thin_restore/">thin_restore</a></b>(8),</p>
+<p><b>vdoformat</b>(8), <b>vdostats</b>(8)</p>

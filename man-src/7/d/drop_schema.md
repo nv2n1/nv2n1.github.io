@@ -4,29 +4,23 @@ name: "drop_schema"
 section: "7"
 letter: "d"
 url: "/docs/linux/man/7-drop_schema/"
-description: "DROP SCHEMA – remove a schema"
+description: "drop_schema – remove a schema"
 ---
 
-<p>DROP SCHEMA &#8211; remove a schema </p>
-<h2>Synopsis</h2>
-<pre>DROP SCHEMA [ IF EXISTS ] <i>name</i> [, ...] [ CASCADE | RESTRICT ]</pre>
-<h2>Description</h2>
-<p><code>DROP SCHEMA</code> removes schemas from the database. </p>
-<p> A schema can only be dropped by its owner or a superuser. Note that the owner can drop the schema (and thereby all contained objects) even if he does not own some of the objects within the schema.</p>
-<h2>Parameters</h2>
-<dl>
-<dt><code>IF EXISTS</code></dt>
-<dd>Do not throw an error if the schema does not exist. A notice is issued in this case.</dd>
-<dt><i>name</i></dt>
-<dd>The name of a schema.</dd>
-<dt><code>CASCADE</code></dt>
-<dd>Automatically drop objects (tables, functions, etc.) that are contained in the schema.</dd>
-<dt><code>RESTRICT</code></dt>
-<dd>Refuse to drop the schema if it contains any objects. This is the default.</dd></dl>
-<h2>Examples</h2>
-<p>To remove schema mystuff from the database, along with everything it contains: </p>
-<pre>DROP SCHEMA mystuff CASCADE;</pre>
-<h2>Compatibility</h2>
-<p><code>DROP SCHEMA</code> is fully conforming with the SQL standard, except that the standard only allows one schema to be dropped per command, and apart from the IF EXISTS option, which is a PostgreSQL extension.</p>
-<h2>See Also</h2>
-<p>ALTER SCHEMA [<code><a href="/docs/linux/man/7-alter_schema/">alter_schema</a></code>(7)], CREATE SCHEMA [<code><a href="/docs/linux/man/7-create_schema/">create_schema</a></code>(7)] </p>
+<p>DROP_SCHEMA – remove a schema</p> <h2>SYNOPSIS</h2>
+<pre><code>DROP SCHEMA [ IF EXISTS ] name [, ...] [ CASCADE | RESTRICT ]</code></pre><h2>DESCRIPTION</h2>
+<p><b>DROP SCHEMA</b> removes schemas from the database.</p>
+<p>A schema can only be dropped by its owner or a superuser. Note that the owner can drop the schema (and thereby all contained objects) even if they do not own some of the objects within the schema.</p> <h2>PARAMETERS</h2>
+<p>IF EXISTS</p>
+<p>Do not throw an error if the schema does not exist. A notice is issued in this case.</p>
+<p><i>name</i></p>
+<p>The name of a schema.</p>
+<p>CASCADE</p>
+<p>Automatically drop objects (tables, functions, etc.) that are contained in the schema, and in turn all objects that depend on those objects (see Section 5.15).</p>
+<p>RESTRICT</p>
+<p>Refuse to drop the schema if it contains any objects. This is the default.</p> <h2>NOTES</h2>
+<p>Using the CASCADE option might make the command remove objects in other schemas besides the one(s) named.</p> <h2>EXAMPLES</h2>
+<p>To remove schema mystuff from the database, along with everything it contains:</p>
+ <pre>DROP SCHEMA mystuff CASCADE;</pre> <h2>COMPATIBILITY</h2>
+<p><b>DROP SCHEMA</b> is fully conforming with the SQL standard, except that the standard only allows one schema to be dropped per command, and apart from the IF EXISTS option, which is a PostgreSQL extension.</p> <h2>SEE ALSO</h2>
+<p>ALTER SCHEMA (<b><a href="/docs/linux/man/7-alter_schema/">ALTER_SCHEMA</a></b>(7)), CREATE SCHEMA (<b><a href="/docs/linux/man/7-create_schema/">CREATE_SCHEMA</a></b>(7))</p>
