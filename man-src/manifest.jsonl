@@ -50740,16 +50740,16 @@
 {"id": 345639, "section": "8", "name": "ipset", "url": "/docs/linux/man/8-ipset/", "title": "ipset(8)", "description": "ipset — administration tool for IP sets"}
 {"id": 345640, "section": "8", "name": "iptables-apply", "url": "/docs/linux/man/8-iptables-apply/", "title": "iptables-apply(8)", "description": "iptables-apply – a safer way to update iptables remotely"}
 {"id": 345641, "section": "8", "name": "iptables-extensions", "url": "/docs/linux/man/8-iptables-extensions/", "title": "iptables-extensions(8)", "description": "iptables-extensions – list of extensions in the standard iptables distribution"}
-{"id": 345642, "section": "8", "name": "iptables-legacy-restore", "url": "/docs/linux/man/8-iptables-legacy-restore/", "title": "iptables-legacy-restore(8)", "description": "xtables-legacy — iptables using old getsockopt/setsockopt-based kernel api"}
-{"id": 345643, "section": "8", "name": "iptables-legacy-save", "url": "/docs/linux/man/8-iptables-legacy-save/", "title": "iptables-legacy-save(8)", "description": "xtables-legacy — iptables using old getsockopt/setsockopt-based kernel api"}
-{"id": 345644, "section": "8", "name": "iptables-legacy", "url": "/docs/linux/man/8-iptables-legacy/", "title": "iptables-legacy(8)", "description": "xtables-legacy — iptables using old getsockopt/setsockopt-based kernel api"}
-{"id": 345645, "section": "8", "name": "iptables-nft-restore", "url": "/docs/linux/man/8-iptables-nft-restore/", "title": "iptables-nft-restore(8)", "description": "xtables-nft — iptables using nftables kernel api"}
-{"id": 345646, "section": "8", "name": "iptables-nft-save", "url": "/docs/linux/man/8-iptables-nft-save/", "title": "iptables-nft-save(8)", "description": "xtables-nft — iptables using nftables kernel api"}
-{"id": 345647, "section": "8", "name": "iptables-nft", "url": "/docs/linux/man/8-iptables-nft/", "title": "iptables-nft(8)", "description": "xtables-nft — iptables using nftables kernel api"}
-{"id": 345648, "section": "8", "name": "iptables-restore-translate", "url": "/docs/linux/man/8-iptables-restore-translate/", "title": "iptables-restore-translate(8)", "description": "iptables-translate — translation tool to migrate from iptables to nftables"}
-{"id": 345649, "section": "8", "name": "iptables-restore", "url": "/docs/linux/man/8-iptables-restore/", "title": "iptables-restore(8)", "description": "iptables-restore — Restore IP Tables"}
-{"id": 345650, "section": "8", "name": "iptables-save", "url": "/docs/linux/man/8-iptables-save/", "title": "iptables-save(8)", "description": "iptables-save — dump iptables rules"}
-{"id": 345651, "section": "8", "name": "iptables-translate", "url": "/docs/linux/man/8-iptables-translate/", "title": "iptables-translate(8)", "description": "iptables-translate — translation tool to migrate from iptables to nftables"}
+{"id": 345642, "section": "8", "name": "iptables-legacy-restore", "url": "/docs/linux/man/8-iptables-legacy-restore/", "title": "iptables-legacy-restore(8)", "description": "xtables-legacy – iptables using old getsockopt/setsockopt-based kernel api"}
+{"id": 345643, "section": "8", "name": "iptables-legacy-save", "url": "/docs/linux/man/8-iptables-legacy-save/", "title": "iptables-legacy-save(8)", "description": "xtables-legacy – iptables using old getsockopt/setsockopt-based kernel api"}
+{"id": 345644, "section": "8", "name": "iptables-legacy", "url": "/docs/linux/man/8-iptables-legacy/", "title": "iptables-legacy(8)", "description": "xtables-legacy – iptables using old getsockopt/setsockopt-based kernel api"}
+{"id": 345645, "section": "8", "name": "iptables-nft-restore", "url": "/docs/linux/man/8-iptables-nft-restore/", "title": "iptables-nft-restore(8)", "description": "xtables-nft – iptables using nftables kernel api"}
+{"id": 345646, "section": "8", "name": "iptables-nft-save", "url": "/docs/linux/man/8-iptables-nft-save/", "title": "iptables-nft-save(8)", "description": "xtables-nft – iptables using nftables kernel api"}
+{"id": 345647, "section": "8", "name": "iptables-nft", "url": "/docs/linux/man/8-iptables-nft/", "title": "iptables-nft(8)", "description": "xtables-nft – iptables using nftables kernel api"}
+{"id": 345648, "section": "8", "name": "iptables-restore-translate", "url": "/docs/linux/man/8-iptables-restore-translate/", "title": "iptables-restore-translate(8)", "description": "iptables-translate – translation tool to migrate from iptables to nftables"}
+{"id": 345649, "section": "8", "name": "iptables-restore", "url": "/docs/linux/man/8-iptables-restore/", "title": "iptables-restore(8)", "description": "iptables-restore – Restore IP Tables"}
+{"id": 345650, "section": "8", "name": "iptables-save", "url": "/docs/linux/man/8-iptables-save/", "title": "iptables-save(8)", "description": "iptables-save – dump iptables rules"}
+{"id": 345651, "section": "8", "name": "iptables-translate", "url": "/docs/linux/man/8-iptables-translate/", "title": "iptables-translate(8)", "description": "iptables-translate – translation tool to migrate from iptables to nftables"}
 {"id": 345652, "section": "8", "name": "iptables-xml", "url": "/docs/linux/man/8-iptables-xml/", "title": "iptables-xml(8)", "description": "iptables-xml — Convert iptables-save format to XML"}
 {"id": 345653, "section": "8", "name": "iptables", "url": "/docs/linux/man/8-iptables/", "title": "iptables(8)", "description": "iptables/ip6tables – administration tool for IPv4/IPv6 packet filtering and NAT"}
 {"id": 345654, "section": "8", "name": "iptables_selinux", "url": "/docs/linux/man/8-iptables_selinux/", "title": "iptables_selinux(8)", "description": "iptables_selinux – Security Enhanced Linux Policy for the iptables processes"}
@@ -50814,7 +50814,7 @@
 {"id": 345713, "section": "8", "name": "itsol", "url": "/docs/linux/man/8-itsol/", "title": "itsol(8)", "description": "ipmiutil_tsol – Tyan IPMIv1.5 Serial-Over-LAN Console application"}
 {"id": 345714, "section": "8", "name": "iucode-tool", "url": "/docs/linux/man/8-iucode-tool/", "title": "iucode-tool(8)", "description": "iucode_tool – Tool to manipulate Intel® IA-32/X86-64 microcode bundles"}
 {"id": 345715, "section": "8", "name": "iucode_tool", "url": "/docs/linux/man/8-iucode_tool/", "title": "iucode_tool(8)", "description": "iucode_tool – Tool to manipulate Intel® IA-32/X86-64 microcode bundles"}
-{"id": 345716, "section": "8", "name": "ivtscd", "url": "/docs/linux/man/8-ivtscd/", "title": "ivtscd(8)", "description": "ivtscd – driver for the IVT Solar Controller Device"}
+{"id": 345716, "section": "8", "name": "ivtscd", "url": "/docs/linux/man/8-ivtscd/", "title": "ivtscd(8)", "description": "ivtscd – Driver for the IVT Solar Controller Device"}
 {"id": 345717, "section": "8", "name": "iw", "url": "/docs/linux/man/8-iw/", "title": "iw(8)", "description": "iw – show / manipulate wireless devices and their configuration"}
 {"id": 345718, "section": "8", "name": "iwconfig", "url": "/docs/linux/man/8-iwconfig/", "title": "iwconfig(8)", "description": "iwconfig – configure a wireless network interface"}
 {"id": 345719, "section": "8", "name": "iwdt", "url": "/docs/linux/man/8-iwdt/", "title": "iwdt(8)", "description": "ipmiutil_wdt- display and set WatchDog Timer parameters"}
@@ -50996,7 +50996,7 @@
 {"id": 345895, "section": "8", "name": "logcheck", "url": "/docs/linux/man/8-logcheck/", "title": "logcheck(8)", "description": "logcheck – program to scan system logs for interesting lines"}
 {"id": 345896, "section": "8", "name": "logd", "url": "/docs/linux/man/8-logd/", "title": "logd(8)", "description": "logd – job output logging daemon"}
 {"id": 345897, "section": "8", "name": "logresolve", "url": "/docs/linux/man/8-logresolve/", "title": "logresolve(8)", "description": "logresolve – Resolve IP-addresses to hostnames in Apache log files"}
-{"id": 345898, "section": "8", "name": "logrotate", "url": "/docs/linux/man/8-logrotate/", "title": "logrotate(8)", "description": "logrotate – rotates, compresses, and mails system logs"}
+{"id": 345898, "section": "8", "name": "logrotate", "url": "/docs/linux/man/8-logrotate/", "title": "logrotate(8)", "description": "logrotate ‐ rotates, compresses, and mails system logs"}
 {"id": 345899, "section": "8", "name": "logrotate_mail_selinux", "url": "/docs/linux/man/8-logrotate_mail_selinux/", "title": "logrotate_mail_selinux(8)", "description": "logrotate_mail_selinux – Security Enhanced Linux Policy for the logrotate_mail processes"}
 {"id": 345900, "section": "8", "name": "logrotate_selinux", "url": "/docs/linux/man/8-logrotate_selinux/", "title": "logrotate_selinux(8)", "description": "logrotate_selinux – Security Enhanced Linux Policy for the logrotate processes"}
 {"id": 345901, "section": "8", "name": "logsave", "url": "/docs/linux/man/8-logsave/", "title": "logsave(8)", "description": "logsave – save the output of a command in a logfile"}
