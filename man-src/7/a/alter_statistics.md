@@ -4,7 +4,7 @@ name: "alter_statistics"
 section: "7"
 letter: "a"
 url: "/docs/linux/man/7-alter_statistics/"
-description: "ALTER_STATISTICS – change the definition of an extended statistics object"
+description: "alter_statistics – change the definition of an extended statistics object"
 ---
 
 <p>ALTER_STATISTICS – change the definition of an extended statistics object</p> <h2>SYNOPSIS</h2>
@@ -25,4 +25,4 @@ ALTER STATISTICS name SET STATISTICS { new_target | DEFAULT }</code></pre><h2>DE
 <p><i>new_target</i></p>
 <p>The statistic-gathering target for this statistics object for subsequent <b>ANALYZE</b> operations. The target can be set in the range 0 to 10000. Set it to DEFAULT to revert to using the system default statistics target (default_statistics_target). (Setting to a value of -1 is an obsolete way spelling to get the same outcome.) For more information on the use of statistics by the PostgreSQL query planner, refer to Section 14.2.</p> <h2>COMPATIBILITY</h2>
 <p>There is no <b>ALTER STATISTICS</b> command in the SQL standard.</p> <h2>SEE ALSO</h2>
-<p>CREATE STATISTICS (<b>CREATE_STATISTICS</b>(7)), DROP STATISTICS (<b>DROP_STATISTICS</b>(7))</p>
+<p>CREATE STATISTICS (<b><a href="/docs/linux/man/7-create_statistics/">CREATE_STATISTICS</a></b>(7)), DROP STATISTICS (<b><a href="/docs/linux/man/7-drop_statistics/">DROP_STATISTICS</a></b>(7))</p>

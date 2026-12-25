@@ -4,7 +4,7 @@ name: "drop_publication"
 section: "7"
 letter: "d"
 url: "/docs/linux/man/7-drop_publication/"
-description: "DROP_PUBLICATION – remove a publication"
+description: "drop_publication – remove a publication"
 ---
 
 <p>DROP_PUBLICATION – remove a publication</p> <h2>SYNOPSIS</h2>
@@ -20,4 +20,4 @@ description: "DROP_PUBLICATION – remove a publication"
 <p>Drop a publication:</p>
  <pre>DROP PUBLICATION mypublication;</pre> <h2>COMPATIBILITY</h2>
 <p><b>DROP PUBLICATION</b> is a PostgreSQL extension.</p> <h2>SEE ALSO</h2>
-<p>CREATE PUBLICATION (<b>CREATE_PUBLICATION</b>(7)), ALTER PUBLICATION (<b>ALTER_PUBLICATION</b>(7))</p>
+<p>CREATE PUBLICATION (<b><a href="/docs/linux/man/7-create_publication/">CREATE_PUBLICATION</a></b>(7)), ALTER PUBLICATION (<b><a href="/docs/linux/man/7-alter_publication/">ALTER_PUBLICATION</a></b>(7))</p>

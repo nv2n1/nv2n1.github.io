@@ -4,7 +4,7 @@ name: "cryptsetup-fvault2dump"
 section: "8"
 letter: "c"
 url: "/docs/linux/man/8-cryptsetup-fvault2dump/"
-description: "cryptsetup-fvault2Dump – dump the header information of a FVAULT2 (FileVault2 compatible) device"
+description: "cryptsetup-fvault2dump – dump the header information of a FVAULT2 (FileVault2 compatible) device"
 ---
 
 <p>cryptsetup-fvault2Dump – dump the header information of a FVAULT2 (FileVault2 compatible) device</p> <h2>SYNOPSIS</h2>

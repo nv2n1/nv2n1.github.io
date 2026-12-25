@@ -4,7 +4,7 @@ name: "drop_statistics"
 section: "7"
 letter: "d"
 url: "/docs/linux/man/7-drop_statistics/"
-description: "DROP_STATISTICS – remove extended statistics"
+description: "drop_statistics – remove extended statistics"
 ---
 
 <p>DROP_STATISTICS – remove extended statistics</p> <h2>SYNOPSIS</h2>
@@ -21,4 +21,4 @@ description: "DROP_STATISTICS – remove extended statistics"
     accounting.users_uid_creation,
     public.grants_user_role;</pre> <h2>COMPATIBILITY</h2>
 <p>There is no <b>DROP STATISTICS</b> command in the SQL standard.</p> <h2>SEE ALSO</h2>
-<p>ALTER STATISTICS (<b>ALTER_STATISTICS</b>(7)), CREATE STATISTICS (<b>CREATE_STATISTICS</b>(7))</p>
+<p>ALTER STATISTICS (<b><a href="/docs/linux/man/7-alter_statistics/">ALTER_STATISTICS</a></b>(7)), CREATE STATISTICS (<b><a href="/docs/linux/man/7-create_statistics/">CREATE_STATISTICS</a></b>(7))</p>

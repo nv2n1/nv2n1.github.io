@@ -4,7 +4,7 @@ name: "cryptsetup-isluks"
 section: "8"
 letter: "c"
 url: "/docs/linux/man/8-cryptsetup-isluks/"
-description: "cryptsetup-isLuks – check if a device is a LUKS device"
+description: "cryptsetup-isluks – check if a device is a LUKS device"
 ---
 
 <p>cryptsetup-isLuks – check if a device is a LUKS device</p> <h2>SYNOPSIS</h2>

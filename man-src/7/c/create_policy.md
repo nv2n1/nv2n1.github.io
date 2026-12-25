@@ -4,7 +4,7 @@ name: "create_policy"
 section: "7"
 letter: "c"
 url: "/docs/linux/man/7-create_policy/"
-description: "CREATE_POLICY – define a new row-level security policy for a table"
+description: "create_policy – define a new row-level security policy for a table"
 ---
 
 <p>CREATE_POLICY – define a new row-level security policy for a table</p> <h2>SYNOPSIS</h2>
@@ -89,4 +89,4 @@ AND
 <p>No separate policy exists for <b>MERGE</b>. Instead, the policies defined for <b>SELECT</b>, <b>INSERT</b>, <b>UPDATE</b>, and <b>DELETE</b> are applied while executing <b>MERGE</b>, depending on the actions that are performed.</p>
 <p>Additional discussion and practical examples can be found in Section 5.9.</p> <h2>COMPATIBILITY</h2>
 <p><b>CREATE POLICY</b> is a PostgreSQL extension.</p> <h2>SEE ALSO</h2>
-<p>ALTER POLICY (<b>ALTER_POLICY</b>(7)), DROP POLICY (<b>DROP_POLICY</b>(7)), ALTER TABLE (<b><a href="/docs/linux/man/7-alter_table/">ALTER_TABLE</a></b>(7))</p>
+<p>ALTER POLICY (<b><a href="/docs/linux/man/7-alter_policy/">ALTER_POLICY</a></b>(7)), DROP POLICY (<b><a href="/docs/linux/man/7-drop_policy/">DROP_POLICY</a></b>(7)), ALTER TABLE (<b><a href="/docs/linux/man/7-alter_table/">ALTER_TABLE</a></b>(7))</p>

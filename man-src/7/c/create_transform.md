@@ -4,7 +4,7 @@ name: "create_transform"
 section: "7"
 letter: "c"
 url: "/docs/linux/man/7-create_transform/"
-description: "CREATE_TRANSFORM – define a new transform"
+description: "create_transform – define a new transform"
 ---
 
 <p>CREATE_TRANSFORM – define a new transform</p> <h2>SYNOPSIS</h2>
@@ -45,4 +45,4 @@ AS ...;</pre> <p>And finally create the transform to connect them all together:<
 );</pre> <p>In practice, these commands would be wrapped up in an extension.</p>
 <p>The contrib section contains a number of extensions that provide transforms, which can serve as real-world examples.</p> <h2>COMPATIBILITY</h2>
 <p>This form of <b>CREATE TRANSFORM</b> is a PostgreSQL extension. There is a <b>CREATE TRANSFORM</b> command in the SQL standard, but it is for adapting data types to client languages. That usage is not supported by PostgreSQL.</p> <h2>SEE ALSO</h2>
-<p>CREATE FUNCTION (<b><a href="/docs/linux/man/7-create_function/">CREATE_FUNCTION</a></b>(7)), CREATE LANGUAGE (<b><a href="/docs/linux/man/7-create_language/">CREATE_LANGUAGE</a></b>(7)), CREATE TYPE (<b><a href="/docs/linux/man/7-create_type/">CREATE_TYPE</a></b>(7)), DROP TRANSFORM (<b>DROP_TRANSFORM</b>(7))</p>
+<p>CREATE FUNCTION (<b><a href="/docs/linux/man/7-create_function/">CREATE_FUNCTION</a></b>(7)), CREATE LANGUAGE (<b><a href="/docs/linux/man/7-create_language/">CREATE_LANGUAGE</a></b>(7)), CREATE TYPE (<b><a href="/docs/linux/man/7-create_type/">CREATE_TYPE</a></b>(7)), DROP TRANSFORM (<b><a href="/docs/linux/man/7-drop_transform/">DROP_TRANSFORM</a></b>(7))</p>

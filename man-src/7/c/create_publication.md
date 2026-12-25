@@ -4,7 +4,7 @@ name: "create_publication"
 section: "7"
 letter: "c"
 url: "/docs/linux/man/7-create_publication/"
-description: "CREATE_PUBLICATION – define a new publication"
+description: "create_publication – define a new publication"
 ---
 
 <p>CREATE_PUBLICATION – define a new publication</p> <h2>SYNOPSIS</h2>
@@ -72,4 +72,4 @@ If the subscriber is from a release prior to 18, then initial table synchronizat
  <pre>CREATE PUBLICATION sales_publication FOR TABLES IN SCHEMA marketing, sales;</pre> <p>Create a publication that publishes all changes for table users, but replicates only columns user_id and firstname:</p>
  <pre>CREATE PUBLICATION users_filtered FOR TABLE users (user_id, firstname);</pre> <h2>COMPATIBILITY</h2>
 <p><b>CREATE PUBLICATION</b> is a PostgreSQL extension.</p> <h2>SEE ALSO</h2>
-<p>ALTER PUBLICATION (<b>ALTER_PUBLICATION</b>(7)), DROP PUBLICATION (<b>DROP_PUBLICATION</b>(7)), CREATE SUBSCRIPTION (<b>CREATE_SUBSCRIPTION</b>(7)), ALTER SUBSCRIPTION (<b>ALTER_SUBSCRIPTION</b>(7))</p>
+<p>ALTER PUBLICATION (<b><a href="/docs/linux/man/7-alter_publication/">ALTER_PUBLICATION</a></b>(7)), DROP PUBLICATION (<b><a href="/docs/linux/man/7-drop_publication/">DROP_PUBLICATION</a></b>(7)), CREATE SUBSCRIPTION (<b><a href="/docs/linux/man/7-create_subscription/">CREATE_SUBSCRIPTION</a></b>(7)), ALTER SUBSCRIPTION (<b><a href="/docs/linux/man/7-alter_subscription/">ALTER_SUBSCRIPTION</a></b>(7))</p>

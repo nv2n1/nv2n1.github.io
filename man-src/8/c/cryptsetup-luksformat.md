@@ -4,7 +4,7 @@ name: "cryptsetup-luksformat"
 section: "8"
 letter: "c"
 url: "/docs/linux/man/8-cryptsetup-luksformat/"
-description: "cryptsetup-luksFormat – initialize a LUKS partition and set the initial passphrase"
+description: "cryptsetup-luksformat – initialize a LUKS partition and set the initial passphrase"
 ---
 
 <p>cryptsetup-luksFormat – initialize a LUKS partition and set the initial passphrase</p> <h2>SYNOPSIS</h2>
@@ -75,7 +75,7 @@ description: "cryptsetup-luksFormat – initialize a LUKS partition and set the 
 <p>A PBKDF is used for increasing the dictionary and brute-force attack cost for keyslot passwords. The parameters can be time, memory and parallel cost.</p>
 <p>For PBKDF2, only the time cost (number of iterations) applies. For Argon2i/id, there is also memory cost (memory required during the process of key derivation) and parallel cost (number of threads that run in parallel during the key derivation.</p>
 <p>Note that increasing memory cost also increases time, so the final parameter values are measured by a benchmark. The benchmark tries to find iteration time (--iter-time) with required memory cost --pbkdf-memory. If it is not possible, the memory cost is decreased as well. The parallel cost --pbkdf-parallel is constant and is checked against available CPU cores.</p>
-<p>You can see all PBKDF parameters for a particular LUKS2 keyslot with the <b>cryptsetup-luksDump</b>(8) command.</p>
+<p>You can see all PBKDF parameters for a particular LUKS2 keyslot with the <b><a href="/docs/linux/man/8-cryptsetup-luksdump/">cryptsetup-luksDump</a></b>(8) command.</p>
 <p>If you do not want to use benchmark and want to specify all parameters directly, use --pbkdf-force-iterations with --pbkdf-memory and --pbkdf-parallel. This will override the values without benchmarking. Note it can cause extremely long unlocking time or cause out-of-memory conditions with unconditional process termination. Use only in specific cases, for example, if you know that the formatted device will be used on some small embedded system.</p>
 <p><b>MINIMAL AND MAXIMAL PBKDF COSTS:</b> For <b>PBKDF2</b>, the minimum iteration count is 1000 and the maximum is 4294967295 (maximum for 32-bit unsigned integer). Memory and parallel costs are not supported for PBKDF2. For <b>Argon2i</b> and <b>Argon2id</b>, the minimum iteration count (CPU cost) is 4, and the maximum is 4294967295 (maximum for a 32-bit unsigned integer). Minimum memory cost is 32 KiB and maximum is 4 GiB. If the memory cost parameter is benchmarked (not specified by a parameter), it is always in the range from 64 MiB to 1 GiB. Memory cost above 1GiB (up to the 4GiB maximum) can be setup only by the --pbkdf-memory parameter. The parallel cost minimum is 1 and maximum 4 (if enough CPU cores are available, otherwise it is decreased by the available CPU cores).</p>
 <p><b>WARNING:</b> Increasing PBKDF computational costs above the mentioned limits provides negligible additional security improvement. While elevated costs significantly increase brute-force overhead, they offer negligible protection against dictionary attacks. The marginal cost increase for processing an entire dictionary remains fundamentally insufficient.</p>

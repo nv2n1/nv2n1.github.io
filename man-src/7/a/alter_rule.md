@@ -4,7 +4,7 @@ name: "alter_rule"
 section: "7"
 letter: "a"
 url: "/docs/linux/man/7-alter_rule/"
-description: "ALTER_RULE – change the definition of a rule"
+description: "alter_rule – change the definition of a rule"
 ---
 
 <p>ALTER_RULE – change the definition of a rule</p> <h2>SYNOPSIS</h2>

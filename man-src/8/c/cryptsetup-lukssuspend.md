@@ -4,7 +4,7 @@ name: "cryptsetup-lukssuspend"
 section: "8"
 letter: "c"
 url: "/docs/linux/man/8-cryptsetup-lukssuspend/"
-description: "cryptsetup-luksSuspend – suspends an active device and wipes the key"
+description: "cryptsetup-lukssuspend – suspends an active device and wipes the key"
 ---
 
 <p>cryptsetup-luksSuspend – suspends an active device and wipes the key</p> <h2>SYNOPSIS</h2>

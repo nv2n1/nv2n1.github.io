@@ -4,7 +4,7 @@ name: "cryptsetup-luksremovekey"
 section: "8"
 letter: "c"
 url: "/docs/linux/man/8-cryptsetup-luksremovekey/"
-description: "cryptsetup-luksRemoveKey – remove the supplied passphrase from the LUKS device"
+description: "cryptsetup-luksremovekey – remove the supplied passphrase from the LUKS device"
 ---
 
 <p>cryptsetup-luksRemoveKey – remove the supplied passphrase from the LUKS device</p> <h2>SYNOPSIS</h2>

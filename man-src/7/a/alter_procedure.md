@@ -4,7 +4,7 @@ name: "alter_procedure"
 section: "7"
 letter: "a"
 url: "/docs/linux/man/7-alter_procedure/"
-description: "ALTER_PROCEDURE – change the definition of a procedure"
+description: "alter_procedure – change the definition of a procedure"
 ---
 
 <p>ALTER_PROCEDURE – change the definition of a procedure</p> <h2>SYNOPSIS</h2>
@@ -33,7 +33,7 @@ where action is one of:
 <p><i>argname</i></p>
 <p>The name of an argument. Note that <b>ALTER PROCEDURE</b> does not actually pay any attention to argument names, since only the argument data types are used to determine the procedure's identity.</p>
 <p><i>argtype</i></p>
-<p>The data type(s) of the procedure's arguments (optionally schema-qualified), if any. See DROP PROCEDURE (<b>DROP_PROCEDURE</b>(7)) for the details of how the procedure is looked up using the argument data type(s).</p>
+<p>The data type(s) of the procedure's arguments (optionally schema-qualified), if any. See DROP PROCEDURE (<b><a href="/docs/linux/man/7-drop_procedure/">DROP_PROCEDURE</a></b>(7)) for the details of how the procedure is looked up using the argument data type(s).</p>
 <p><i>new_name</i></p>
 <p>The new name of the procedure.</p>
 <p><i>new_owner</i></p>
@@ -43,7 +43,7 @@ where action is one of:
 <p><i>extension_name</i></p>
 <p>This form marks the procedure as dependent on the extension, or no longer dependent on the extension if NO is specified. A procedure that's marked as dependent on an extension is dropped when the extension is dropped, even if cascade is not specified. A procedure can depend upon multiple extensions, and will be dropped when any one of those extensions is dropped.</p>
 <p>[ EXTERNAL ] SECURITY INVOKER <br/> [ EXTERNAL ] SECURITY DEFINER</p>
-<p>Change whether the procedure is a security definer or not. The key word EXTERNAL is ignored for SQL conformance. See CREATE PROCEDURE (<b>CREATE_PROCEDURE</b>(7)) for more information about this capability.</p>
+<p>Change whether the procedure is a security definer or not. The key word EXTERNAL is ignored for SQL conformance. See CREATE PROCEDURE (<b><a href="/docs/linux/man/7-create_procedure/">CREATE_PROCEDURE</a></b>(7)) for more information about this capability.</p>
 <p><i>configuration_parameter</i> <br/> <i>value</i></p>
 <p>Add or change the assignment to be made to a configuration parameter when the procedure is called. If <i>value</i> is DEFAULT or, equivalently, RESET is used, the procedure-local setting is removed, so that the procedure executes with the value present in its environment. Use RESET ALL to clear all procedure-local settings. SET FROM CURRENT saves the value of the parameter that is current when <b>ALTER PROCEDURE</b> is executed as the value to be applied when the procedure is entered.</p><p>See <b><a href="/docs/linux/man/7-set/">SET</a></b>(7) and Chapter 19 for more information about allowed parameter names and values.</p> <p>RESTRICT</p>
 <p>Ignored for conformance with the SQL standard.</p> <h2>EXAMPLES</h2>
@@ -55,4 +55,4 @@ where action is one of:
  <pre>ALTER PROCEDURE check_password(text) SET search_path = admin, pg_temp;</pre> <p>To disable automatic setting of <i>search_path</i> for a procedure:</p>
  <pre>ALTER PROCEDURE check_password(text) RESET search_path;</pre> <p>The procedure will now execute with whatever search path is used by its caller.</p> <h2>COMPATIBILITY</h2>
 <p>This statement is partially compatible with the <b>ALTER PROCEDURE</b> statement in the SQL standard. The standard allows more properties of a procedure to be modified, but does not provide the ability to rename a procedure, make a procedure a security definer, attach configuration parameter values to a procedure, or change the owner, schema, or volatility of a procedure. The standard also requires the RESTRICT key word, which is optional in PostgreSQL.</p> <h2>SEE ALSO</h2>
-<p>CREATE PROCEDURE (<b>CREATE_PROCEDURE</b>(7)), DROP PROCEDURE (<b>DROP_PROCEDURE</b>(7)), ALTER FUNCTION (<b><a href="/docs/linux/man/7-alter_function/">ALTER_FUNCTION</a></b>(7)), ALTER ROUTINE (<b>ALTER_ROUTINE</b>(7))</p>
+<p>CREATE PROCEDURE (<b><a href="/docs/linux/man/7-create_procedure/">CREATE_PROCEDURE</a></b>(7)), DROP PROCEDURE (<b><a href="/docs/linux/man/7-drop_procedure/">DROP_PROCEDURE</a></b>(7)), ALTER FUNCTION (<b><a href="/docs/linux/man/7-alter_function/">ALTER_FUNCTION</a></b>(7)), ALTER ROUTINE (<b><a href="/docs/linux/man/7-alter_routine/">ALTER_ROUTINE</a></b>(7))</p>

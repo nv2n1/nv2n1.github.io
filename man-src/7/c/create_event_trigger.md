@@ -4,7 +4,7 @@ name: "create_event_trigger"
 section: "7"
 letter: "c"
 url: "/docs/linux/man/7-create_event_trigger/"
-description: "CREATE_EVENT_TRIGGER – define a new event trigger"
+description: "create_event_trigger – define a new event trigger"
 ---
 
 <p>CREATE_EVENT_TRIGGER – define a new event trigger</p> <h2>SYNOPSIS</h2>
@@ -37,4 +37,4 @@ $$;
 CREATE EVENT TRIGGER abort_ddl ON ddl_command_start
    EXECUTE FUNCTION abort_any_command();</pre> <h2>COMPATIBILITY</h2>
 <p>There is no <b>CREATE EVENT TRIGGER</b> statement in the SQL standard.</p> <h2>SEE ALSO</h2>
-<p>ALTER EVENT TRIGGER (<b>ALTER_EVENT_TRIGGER</b>(7)), DROP EVENT TRIGGER (<b>DROP_EVENT_TRIGGER</b>(7)), CREATE FUNCTION (<b><a href="/docs/linux/man/7-create_function/">CREATE_FUNCTION</a></b>(7))</p>
+<p>ALTER EVENT TRIGGER (<b><a href="/docs/linux/man/7-alter_event_trigger/">ALTER_EVENT_TRIGGER</a></b>(7)), DROP EVENT TRIGGER (<b><a href="/docs/linux/man/7-drop_event_trigger/">DROP_EVENT_TRIGGER</a></b>(7)), CREATE FUNCTION (<b><a href="/docs/linux/man/7-create_function/">CREATE_FUNCTION</a></b>(7))</p>

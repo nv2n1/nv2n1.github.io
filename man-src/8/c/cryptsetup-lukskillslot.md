@@ -4,7 +4,7 @@ name: "cryptsetup-lukskillslot"
 section: "8"
 letter: "c"
 url: "/docs/linux/man/8-cryptsetup-lukskillslot/"
-description: "cryptsetup-luksKillSlot – wipe a keyslot from the LUKS device"
+description: "cryptsetup-lukskillslot – wipe a keyslot from the LUKS device"
 ---
 
 <p>cryptsetup-luksKillSlot – wipe a keyslot from the LUKS device</p> <h2>SYNOPSIS</h2>

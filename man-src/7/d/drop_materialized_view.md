@@ -4,7 +4,7 @@ name: "drop_materialized_view"
 section: "7"
 letter: "d"
 url: "/docs/linux/man/7-drop_materialized_view/"
-description: "DROP_MATERIALIZED_VIEW – remove a materialized view"
+description: "drop_materialized_view – remove a materialized view"
 ---
 
 <p>DROP_MATERIALIZED_VIEW – remove a materialized view</p> <h2>SYNOPSIS</h2>
@@ -21,4 +21,4 @@ description: "DROP_MATERIALIZED_VIEW – remove a materialized view"
 <p>This command will remove the materialized view called order_summary:</p>
  <pre>DROP MATERIALIZED VIEW order_summary;</pre> <h2>COMPATIBILITY</h2>
 <p><b>DROP MATERIALIZED VIEW</b> is a PostgreSQL extension.</p> <h2>SEE ALSO</h2>
-<p>CREATE MATERIALIZED VIEW (<b>CREATE_MATERIALIZED_VIEW</b>(7)), ALTER MATERIALIZED VIEW (<b>ALTER_MATERIALIZED_VIEW</b>(7)), REFRESH MATERIALIZED VIEW (<b>REFRESH_MATERIALIZED_VIEW</b>(7))</p>
+<p>CREATE MATERIALIZED VIEW (<b><a href="/docs/linux/man/7-create_materialized_view/">CREATE_MATERIALIZED_VIEW</a></b>(7)), ALTER MATERIALIZED VIEW (<b><a href="/docs/linux/man/7-alter_materialized_view/">ALTER_MATERIALIZED_VIEW</a></b>(7)), REFRESH MATERIALIZED VIEW (<b><a href="/docs/linux/man/7-refresh_materialized_view/">REFRESH_MATERIALIZED_VIEW</a></b>(7))</p>

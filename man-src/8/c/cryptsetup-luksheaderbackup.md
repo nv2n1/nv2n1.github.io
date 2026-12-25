@@ -4,7 +4,7 @@ name: "cryptsetup-luksheaderbackup"
 section: "8"
 letter: "c"
 url: "/docs/linux/man/8-cryptsetup-luksheaderbackup/"
-description: "cryptsetup-luksHeaderBackup – store a binary backup of the LUKS header and keyslot area"
+description: "cryptsetup-luksheaderbackup – store a binary backup of the LUKS header and keyslot area"
 ---
 
 <p>cryptsetup-luksHeaderBackup – store a binary backup of the LUKS header and keyslot area</p> <h2>SYNOPSIS</h2>

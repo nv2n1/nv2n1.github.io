@@ -4,7 +4,7 @@ name: "cryptsetup-bitlkdump"
 section: "8"
 letter: "c"
 url: "/docs/linux/man/8-cryptsetup-bitlkdump/"
-description: "cryptsetup-bitlkDump – dump the header information of a BITLK (BitLocker compatible) device"
+description: "cryptsetup-bitlkdump – dump the header information of a BITLK (BitLocker compatible) device"
 ---
 
 <p>cryptsetup-bitlkDump – dump the header information of a BITLK (BitLocker compatible) device</p> <h2>SYNOPSIS</h2>

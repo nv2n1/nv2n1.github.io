@@ -4,7 +4,7 @@ name: "drop_transform"
 section: "7"
 letter: "d"
 url: "/docs/linux/man/7-drop_transform/"
-description: "DROP_TRANSFORM – remove a transform"
+description: "drop_transform – remove a transform"
 ---
 
 <p>DROP_TRANSFORM – remove a transform</p> <h2>SYNOPSIS</h2>
@@ -23,5 +23,5 @@ description: "DROP_TRANSFORM – remove a transform"
 <p>Refuse to drop the transform if any objects depend on it. This is the default.</p> <h2>EXAMPLES</h2>
 <p>To drop the transform for type hstore and language plpython3u:</p>
  <pre>DROP TRANSFORM FOR hstore LANGUAGE plpython3u;</pre> <h2>COMPATIBILITY</h2>
-<p>This form of <b>DROP TRANSFORM</b> is a PostgreSQL extension. See CREATE TRANSFORM (<b>CREATE_TRANSFORM</b>(7)) for details.</p> <h2>SEE ALSO</h2>
-<p>CREATE TRANSFORM (<b>CREATE_TRANSFORM</b>(7))</p>
+<p>This form of <b>DROP TRANSFORM</b> is a PostgreSQL extension. See CREATE TRANSFORM (<b><a href="/docs/linux/man/7-create_transform/">CREATE_TRANSFORM</a></b>(7)) for details.</p> <h2>SEE ALSO</h2>
+<p>CREATE TRANSFORM (<b><a href="/docs/linux/man/7-create_transform/">CREATE_TRANSFORM</a></b>(7))</p>

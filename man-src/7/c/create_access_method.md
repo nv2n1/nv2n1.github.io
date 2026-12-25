@@ -4,7 +4,7 @@ name: "create_access_method"
 section: "7"
 letter: "c"
 url: "/docs/linux/man/7-create_access_method/"
-description: "CREATE_ACCESS_METHOD – define a new access method"
+description: "create_access_method – define a new access method"
 ---
 
 <p>CREATE_ACCESS_METHOD – define a new access method</p> <h2>SYNOPSIS</h2>
@@ -23,4 +23,4 @@ description: "CREATE_ACCESS_METHOD – define a new access method"
 <p>Create an index access method heptree with handler function heptree_handler:</p>
  <pre>CREATE ACCESS METHOD heptree TYPE INDEX HANDLER heptree_handler;</pre> <h2>COMPATIBILITY</h2>
 <p><b>CREATE ACCESS METHOD</b> is a PostgreSQL extension.</p> <h2>SEE ALSO</h2>
-<p>DROP ACCESS METHOD (<b>DROP_ACCESS_METHOD</b>(7)), CREATE OPERATOR CLASS (<b><a href="/docs/linux/man/7-create_operator_class/">CREATE_OPERATOR_CLASS</a></b>(7)), CREATE OPERATOR FAMILY (<b><a href="/docs/linux/man/7-create_operator_family/">CREATE_OPERATOR_FAMILY</a></b>(7))</p>
+<p>DROP ACCESS METHOD (<b><a href="/docs/linux/man/7-drop_access_method/">DROP_ACCESS_METHOD</a></b>(7)), CREATE OPERATOR CLASS (<b><a href="/docs/linux/man/7-create_operator_class/">CREATE_OPERATOR_CLASS</a></b>(7)), CREATE OPERATOR FAMILY (<b><a href="/docs/linux/man/7-create_operator_family/">CREATE_OPERATOR_FAMILY</a></b>(7))</p>

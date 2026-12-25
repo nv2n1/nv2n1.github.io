@@ -4,7 +4,7 @@ name: "cryptsetup-luksuuid"
 section: "8"
 letter: "c"
 url: "/docs/linux/man/8-cryptsetup-luksuuid/"
-description: "cryptsetup-luksUUID – print or set the UUID of a LUKS device"
+description: "cryptsetup-luksuuid – print or set the UUID of a LUKS device"
 ---
 
 <p>cryptsetup-luksUUID – print or set the UUID of a LUKS device</p> <h2>SYNOPSIS</h2>

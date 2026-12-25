@@ -4,7 +4,7 @@ name: "create_subscription"
 section: "7"
 letter: "c"
 url: "/docs/linux/man/7-create_subscription/"
-description: "CREATE_SUBSCRIPTION – define a new subscription"
+description: "create_subscription – define a new subscription"
 ---
 
 <p>CREATE_SUBSCRIPTION – define a new subscription</p> <h2>SYNOPSIS</h2>
@@ -83,4 +83,4 @@ WHERE C.relnamespace = N.oid AND
         PUBLICATION insert_only
                WITH (enabled = false);</pre> <h2>COMPATIBILITY</h2>
 <p><b>CREATE SUBSCRIPTION</b> is a PostgreSQL extension.</p> <h2>SEE ALSO</h2>
-<p>ALTER SUBSCRIPTION (<b>ALTER_SUBSCRIPTION</b>(7)), DROP SUBSCRIPTION (<b>DROP_SUBSCRIPTION</b>(7)), CREATE PUBLICATION (<b>CREATE_PUBLICATION</b>(7)), ALTER PUBLICATION (<b>ALTER_PUBLICATION</b>(7))</p>
+<p>ALTER SUBSCRIPTION (<b><a href="/docs/linux/man/7-alter_subscription/">ALTER_SUBSCRIPTION</a></b>(7)), DROP SUBSCRIPTION (<b><a href="/docs/linux/man/7-drop_subscription/">DROP_SUBSCRIPTION</a></b>(7)), CREATE PUBLICATION (<b><a href="/docs/linux/man/7-create_publication/">CREATE_PUBLICATION</a></b>(7)), ALTER PUBLICATION (<b><a href="/docs/linux/man/7-alter_publication/">ALTER_PUBLICATION</a></b>(7))</p>

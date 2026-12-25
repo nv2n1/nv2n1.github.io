@@ -4,7 +4,7 @@ name: "cryptsetup-luksresume"
 section: "8"
 letter: "c"
 url: "/docs/linux/man/8-cryptsetup-luksresume/"
-description: "cryptsetup-luksResume – resume a suspended device and reinstate the key"
+description: "cryptsetup-luksresume – resume a suspended device and reinstate the key"
 ---
 
 <p>cryptsetup-luksResume – resume a suspended device and reinstate the key</p> <h2>SYNOPSIS</h2>
