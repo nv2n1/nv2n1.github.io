@@ -7,118 +7,129 @@ url: "/docs/linux/man/8-rotatelogs/"
 description: "rotatelogs – Piped logging program to rotate Apache logs"
 ---
 
-<p>rotatelogs &#8211; Piped logging program to rotate Apache logs</p>
-<h2>Synopsis</h2>
-<p> <code>rotatelogs</code> [ &#8211;<code>l</code> ] [ &#8211;<code>L</code> <i>linkname</i> ] [ &#8211;<code>p</code> <i>program</i> ] [ &#8211;<code>f</code> ] [ &#8211;<code>D</code> ] [ &#8211;<code>t</code> ] [ &#8211;<code>v</code> ] [ &#8211;<code>e</code> ] [ &#8211;<code>c</code> ] [ &#8211;<code>n</code> <i>number-of-files</i> ] <i>logfile</i> <i>rotationtime</i>|<i>filesize</i>(B|K|M|G) [ <i>offset</i> ]<br/>
-&nbsp; </p>
-<h2>Summary</h2>
-<p>&nbsp; </p>
-<p> <code>rotatelogs</code> is a simple program for use in conjunction with Apache&#8217;s piped logfile feature. It supports rotation based on a time interval or maximum size of the log.<br/>
-&nbsp;</p>
-<h2>Options</h2>
-<p>&nbsp;<br/>
-&nbsp;</p>
-<dl>
-<dt><code>-l</code></dt>
-<dd>Causes the use of local time rather than GMT as the base for the interval or for <code><a href="/docs/linux/man/3-strftime/">strftime</a>(3)</code> formatting with size-based rotation.</dd>
-<dt><code>-L</code> <i>linkname</i></dt>
-</dl>
-<dl>
-<dt><code>-p</code> <i>program</i></dt>
-<dd>If given, <code>rotatelogs</code> will execute the specified program every time a new log file is opened. The filename of the newly opened file is passed as the first argument to the program. If executing after a rotation, the old log file is passed as the second argument. <code>rotatelogs</code> does not wait for the specified program to terminate before continuing to operate, and will not log any error code returned on termination. The spawned program uses the same stdin, stdout, and stderr as rotatelogs itself, and also inherits the environment.</dd>
-<dt><code>-f</code></dt>
-<dd>Causes the logfile to be opened immediately, as soon as <code>rotatelogs</code> starts, instead of waiting for the first logfile entry to be read (for non-busy sites, there may be a substantial delay between when the server is started and when the first request is handled, meaning that the associated logfile does not &quot;exist&quot; until then, which causes problems from some automated logging tools)</dd>
-<dt><code>-D</code></dt>
-<dd>Creates the parent directories of the path that the log file will be placed in if they do not already exist. This allows <code><a href="/docs/linux/man/3-strftime/">strftime</a>(3)</code> formatting to be used in the path and not just the filename.</dd>
-<dt><code>-t</code></dt>
-<dd>Causes the logfile to be truncated instead of rotated. This is useful when a log is processed in real time by a command like tail, and there is no need for archived data. No suffix will be added to the filename, however format strings containing &#8216;%&#8217; characters will be respected.</dd>
-<dt><code>-v</code></dt>
-<dd>Produce verbose output on STDERR. The output contains the result of the configuration parsing, and all file open and close actions.</dd>
-<dt><code>-e</code></dt>
-<dd>Echo logs through to stdout. Useful when logs need to be further processed in real time by a further tool in the chain.</dd>
-<dt><code>-c</code></dt>
-<dd>Create log file for each interval, even if empty.</dd>
-<dt><code>-n </code><i>number-of-files</i></dt>
-<dd>Use a circular list of filenames without timestamps. With -n 3, the series of log files opened would be &quot;logfile&quot;, &quot;logfile.1&quot;, &quot;logfile.2&quot;, then overwriting &quot;logfile&quot;. Available in 2.4.5 and later.</dd>
-<dt><i>logfile</i></dt>
-</dl>
-<dl>
-<dt><i>rotationtime</i></dt>
-<dd>The time between log file rotations in seconds. The rotation occurs at the beginning of this interval. For example, if the rotation time is 3600, the log file will be rotated at the beginning of every hour; if the rotation time is 86400, the log file will be rotated every night at midnight. (If no data is logged during an interval, no file will be created.)</dd>
-<dt><i>filesize</i>(B|K|M|G)</dt>
-<dd>The maximum file size in followed by exactly one of the letters <code>B</code> (Bytes), <code>K</code> (KBytes), <code>M</code> (MBytes) or <code>G</code> (GBytes). .PP When time and size are specified, the size must be given after the time. Rotation will occur whenever either time or size limits are reached.</dd>
-<dt><i>offset</i></dt>
-<dd>The number of minutes offset from UTC. If omitted, zero is assumed and UTC is used. For example, to use local time in the zone UTC -5 hours, specify a value of <code>-300</code> for this argument. In most cases, <code>-l</code> should be used instead of specifying an offset.<br/>
-&nbsp;</dd></dl>
-<h2>Examples</h2>
-<p>&nbsp; </p>
-<pre> CustomLog &quot;|bin/rotatelogs /var/log/logfile 86400&quot; common</pre>
-<p>&nbsp; </p>
-<p> This creates the files /var/log/logfile.nnnn where nnnn is the system time at which the log nominally starts (this time will always be a multiple of the rotation time, so you can synchronize cron scripts with it). At the end of each rotation time (here after 24 hours) a new log is started.<br/>
-&nbsp; </p>
-<pre> CustomLog &quot;|bin/rotatelogs -l /var/log/logfile.%Y.%m.%d 86400&quot; common</pre>
-<p>&nbsp; </p>
-<p> This creates the files /var/log/logfile.yyyy.mm.dd where yyyy is the year, mm is the month, and dd is the day of the month. Logging will switch to a new file every day at midnight, local time.<br/>
-&nbsp; </p>
-<pre> CustomLog &quot;|bin/rotatelogs /var/log/logfile 5M&quot; common</pre>
-<p>&nbsp; </p>
-<p> This configuration will rotate the logfile whenever it reaches a size of 5 megabytes.<br/>
-&nbsp; </p>
-<pre> ErrorLog &quot;|bin/rotatelogs /var/log/errorlog.%Y-%m-%d-%H_%M_%S 5M&quot;</pre>
-<p>&nbsp; </p>
-<p> This configuration will rotate the error logfile whenever it reaches a size of 5 megabytes, and the suffix to the logfile name will be created of the form <code>errorlog.YYYY-mm-dd-HH_MM_SS</code>.<br/>
-&nbsp; </p>
-<pre> CustomLog &quot;|bin/rotatelogs -t /var/log/logfile 86400&quot; common</pre>
-<p>&nbsp; </p>
-<p> This creates the file /var/log/logfile, truncating the file at startup and then truncating the file once per day. It is expected in this scenario that a separate process (such as tail) would process the file in real time.<br/>
-&nbsp;</p>
-<h2>Portability</h2>
-<p>&nbsp; </p>
-<p> The following logfile format string substitutions should be supported by all <code><a href="/docs/linux/man/3-strftime/">strftime</a>(3)</code> implementations, see the <code><a href="/docs/linux/man/3-strftime/">strftime</a>(3)</code> man page for library-specific extensions.<br/>
-&nbsp;&nbsp; </p>
-<dl>
-<dt>&bull; <code>%A</code> &#8211; full weekday name (localized)</dt>
-<dd>&nbsp; </dd>
-<dt>&bull; <code>%a</code> &#8211; 3-character weekday name (localized)</dt>
-<dd>&nbsp; </dd>
-<dt>&bull; <code>%B</code> &#8211; full month name (localized)</dt>
-<dd>&nbsp; </dd>
-<dt>&bull; <code>%b</code> &#8211; 3-character month name (localized)</dt>
-<dd>&nbsp; </dd>
-<dt>&bull; <code>%c</code> &#8211; date and time (localized)</dt>
-<dd>&nbsp; </dd>
-<dt>&bull; <code>%d</code> &#8211; 2-digit day of month</dt>
-<dd>&nbsp; </dd>
-<dt>&bull; <code>%H</code> &#8211; 2-digit hour (24 hour clock)</dt>
-<dd>&nbsp; </dd>
-<dt>&bull; <code>%I</code> &#8211; 2-digit hour (12 hour clock)</dt>
-<dd>&nbsp; </dd>
-<dt>&bull; <code>%j</code> &#8211; 3-digit day of year</dt>
-<dd>&nbsp; </dd>
-<dt>&bull; <code>%M</code> &#8211; 2-digit minute</dt>
-<dd>&nbsp; </dd>
-<dt>&bull; <code>%m</code> &#8211; 2-digit month</dt>
-<dd>&nbsp; </dd>
-<dt>&bull; <code>%p</code> &#8211; am/pm of 12 hour clock (localized)</dt>
-<dd>&nbsp; </dd>
-<dt>&bull; <code>%S</code> &#8211; 2-digit second</dt>
-<dd>&nbsp; </dd>
-<dt>&bull; <code>%U</code> &#8211; 2-digit week of year (Sunday first day of week)</dt>
-<dd>&nbsp; </dd>
-<dt>&bull; <code>%W</code> &#8211; 2-digit week of year (Monday first day of week)</dt>
-<dd>&nbsp; </dd>
-<dt>&bull; <code>%w</code> &#8211; 1-digit weekday (Sunday first day of week)</dt>
-<dd>&nbsp; </dd>
-<dt>&bull; <code>%X</code> &#8211; time (localized)</dt>
-<dd>&nbsp; </dd>
-<dt>&bull; <code>%x</code> &#8211; date (localized)</dt>
-<dd>&nbsp; </dd>
-<dt>&bull; <code>%Y</code> &#8211; 4-digit year</dt>
-<dd>&nbsp; </dd>
-<dt>&bull; <code>%y</code> &#8211; 2-digit year</dt>
-<dd>&nbsp; </dd>
-<dt>&bull; <code>%Z</code> &#8211; time zone name</dt>
-<dd>&nbsp; </dd>
-<dt>&bull; <code>%%</code> &#8211; literal `%&#8217;</dt>
-<dd>&nbsp;&nbsp; </dd>
+<p>rotatelogs – Piped logging program to rotate Apache logs</p>
+ <h2>SYNOPSIS</h2>
+<pre><code>rotatelogs [ -l ] [ -L linkname
+    ] [ -p program ] [ -f ] [ -D ] [ -t ] [
+    -v ] [ -e ] [ -c ] [ -n number-of-files ]
+    logfile rotationtime|filesize(B|K|M|G) [ offset
+    ]</code></pre><h2>SUMMARY</h2>
+<p><b>rotatelogs</b> is a simple program for use in conjunction with Apache's piped logfile feature. It supports rotation based on a time interval or maximum size of the log.</p>
+
+ <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-l</b></dt> 
+<dd>Causes the use of local time rather than GMT as the base for the interval or for <b><a href="/docs/linux/man/3-strftime/">strftime</a>(3)</b> formatting with size-based rotation.</dd> 
+<dt><b>-L</b> <i>linkname</i></dt> 
+ 
+<dt><b>-p</b> <i>program</i></dt> 
+<dd>If given, <b>rotatelogs</b> will execute the specified program every time a new log file is opened. The filename of the newly opened file is passed as the first argument to the program. If executing after a rotation, the old log file is passed as the second argument. <b>rotatelogs</b> does not wait for the specified program to terminate before continuing to operate, and will not log any error code returned on termination. The spawned program uses the same stdin, stdout, and stderr as rotatelogs itself, and also inherits the environment.</dd> 
+<dt><b>-f</b></dt> 
+<dd>Causes the logfile to be opened immediately, as soon as <b>rotatelogs</b> starts, instead of waiting for the first logfile entry to be read (for non-busy sites, there may be a substantial delay between when the server is started and when the first request is handled, meaning that the associated logfile does not &quot;exist&quot; until then, which causes problems from some automated logging tools)</dd> 
+<dt><b>-D</b></dt> 
+<dd>Creates the parent directories of the path that the log file will be placed in if they do not already exist. This allows <b><a href="/docs/linux/man/3-strftime/">strftime</a>(3)</b> formatting to be used in the path and not just the filename.</dd> 
+<dt><b>-t</b></dt> 
+<dd>Causes the logfile to be truncated instead of rotated. This is useful when a log is processed in real time by a command like tail, and there is no need for archived data. No suffix will be added to the filename, however format strings containing '%' characters will be respected.</dd> 
+<dt><b>-T</b></dt> 
+<dd>Causes all but the initial logfile to be truncated when opened. This is useful when the format string contains something that will loop around, such as the day of the month. Available in 2.4.56 and later.</dd> 
+<dt><b>-v</b></dt> 
+<dd>Produce verbose output on STDERR. The output contains the result of the configuration parsing, and all file open and close actions.</dd> 
+<dt><b>-e</b></dt> 
+<dd>Echo logs through to stdout. Useful when logs need to be further processed in real time by a further tool in the chain.</dd> 
+<dt><b>-c</b></dt> 
+<dd>Create log file for each interval, even if empty.</dd> 
+<dt><b>-n </b><i>number-of-files</i></dt> 
+<dd>Use a circular list of filenames without timestamps. This option overwrites log files at startup and during rotation. With -n 3, the series of log files opened would be &quot;logfile&quot;, &quot;logfile.1&quot;, &quot;logfile.2&quot;, then overwriting &quot;logfile&quot;. When this program first opens &quot;logfile&quot;, the file will only be truncated if <b>-t</b> is also provided. Every subsequent rotation will always begin with truncation of the target file. For size based rotation without <b>-t</b> and existing log files in place, this option may result in unintuitive behavior such as initial log entries being sent to &quot;logfile.1&quot;, and entries in &quot;logfile.1&quot; not being preserved even if later &quot;logfile.n&quot; have not yet been used. Available in 2.4.5 and later.</dd> 
+<dt><b></b><i>logfile</i></dt> 
+ 
+<dt><b></b><i>rotationtime</i></dt> 
+<dd>The time between log file rotations in seconds. The rotation occurs at the beginning of this interval. For example, if the rotation time is 3600, the log file will be rotated at the beginning of every hour; if the rotation time is 86400, the log file will be rotated every night at midnight. (If no data is logged during an interval, no file will be created.)</dd> 
+<dt><b></b><i>filesize</i>(B|K|M|G)</dt> 
+<dd>The maximum file size in followed by exactly one of the letters <b>B</b> (Bytes), <b>K</b> (KBytes), <b>M</b> (MBytes) or <b>G</b> (GBytes). .PP When time and size are specified, the size must be given after the time. Rotation will occur whenever either time or size limits are reached.</dd> 
+<dt><b></b><i>offset</i></dt> 
+<dd>The number of minutes offset from UTC. If omitted, zero is assumed and UTC is used. For example, to use local time in the zone UTC -5 hours, specify a value of <b>-300</b> for this argument. In most cases, <b>-l</b> should be used instead of specifying an offset.  </dd>
+</dl> <h2>EXAMPLES</h2>
+<pre> 
+     CustomLog &quot;|bin/rotatelogs /var/log/logfile 86400&quot; common
+ </pre>
+
+<p>This creates the files /var/log/logfile.nnnn where nnnn is the system time at which the log nominally starts (this time will always be a multiple of the rotation time, so you can synchronize cron scripts with it). At the end of each rotation time (here after 24 hours) a new log is started.</p>
+
+<pre> 
+     CustomLog &quot;|bin/rotatelogs -l /var/log/logfile.%Y.%m.%d 86400&quot; common
+ </pre>
+
+<p>This creates the files /var/log/logfile.yyyy.mm.dd where yyyy is the year, mm is the month, and dd is the day of the month. Logging will switch to a new file every day at midnight, local time.</p>
+
+<pre> 
+     CustomLog &quot;|bin/rotatelogs /var/log/logfile 5M&quot; common
+ </pre>
+
+<p>This configuration will rotate the logfile whenever it reaches a size of 5 megabytes.</p>
+
+<pre> 
+     ErrorLog &quot;|bin/rotatelogs /var/log/errorlog.%Y-%m-%d-%H_%M_%S 5M&quot;
+ </pre>
+
+<p>This configuration will rotate the error logfile whenever it reaches a size of 5 megabytes, and the suffix to the logfile name will be created of the form <b>errorlog.YYYY-mm-dd-HH_MM_SS</b>.</p>
+
+<pre> 
+     CustomLog &quot;|bin/rotatelogs -t /var/log/logfile 86400&quot; common
+ </pre>
+
+<p>This creates the file <b>/var/log/logfile</b>, truncating the file at startup and then truncating the file once per day. It is expected in this scenario that a separate process (such as tail) would process the file in real time.</p>
+
+<pre> 
+     CustomLog &quot;|bin/rotatelogs -T /var/log/logfile.%d 86400&quot; common
+ </pre>
+
+<p>If the server is started (or restarted) on the first of the month, this appends to <b>/var/log/logfile.01</b>. When a log entry is written on the second of the month, <b>/var/log/logfile.02</b> is truncated and new entries will be added to the top. This example keeps approximately 1 months worth of logs without external maintenance.</p>
+ <h2>PORTABILITY</h2>
+<p>The following logfile format string substitutions should be supported by all <b><a href="/docs/linux/man/3-strftime/">strftime</a>(3)</b> implementations, see the <b><a href="/docs/linux/man/3-strftime/">strftime</a>(3)</b> man page for library-specific extensions.</p>
+
+<dl> 
+<dt>• <b>%A</b> - full weekday name (localized)</dt> 
+ 
+<dt>• <b>%a</b> - 3-character weekday name (localized)</dt> 
+ 
+<dt>• <b>%B</b> - full month name (localized)</dt> 
+ 
+<dt>• <b>%b</b> - 3-character month name (localized)</dt> 
+ 
+<dt>• <b>%c</b> - date and time (localized)</dt> 
+ 
+<dt>• <b>%d</b> - 2-digit day of month</dt> 
+ 
+<dt>• <b>%H</b> - 2-digit hour (24 hour clock)</dt> 
+ 
+<dt>• <b>%I</b> - 2-digit hour (12 hour clock)</dt> 
+ 
+<dt>• <b>%j</b> - 3-digit day of year</dt> 
+ 
+<dt>• <b>%M</b> - 2-digit minute</dt> 
+ 
+<dt>• <b>%m</b> - 2-digit month</dt> 
+ 
+<dt>• <b>%p</b> - am/pm of 12 hour clock (localized)</dt> 
+ 
+<dt>• <b>%S</b> - 2-digit second</dt> 
+ 
+<dt>• <b>%U</b> - 2-digit week of year (Sunday first day of week)</dt> 
+ 
+<dt>• <b>%W</b> - 2-digit week of year (Monday first day of week)</dt> 
+ 
+<dt>• <b>%w</b> - 1-digit weekday (Sunday first day of week)</dt> 
+ 
+<dt>• <b>%X</b> - time (localized)</dt> 
+ 
+<dt>• <b>%x</b> - date (localized)</dt> 
+ 
+<dt>• <b>%Y</b> - 4-digit year</dt> 
+ 
+<dt>• <b>%y</b> - 2-digit year</dt> 
+ 
+<dt>• <b>%Z</b> - time zone name</dt> 
+ 
+<dt>• <b>%%</b> - literal `%'</dt> 
+
 </dl>

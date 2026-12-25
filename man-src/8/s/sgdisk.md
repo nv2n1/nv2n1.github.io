@@ -7,162 +7,171 @@ url: "/docs/linux/man/8-sgdisk/"
 description: "sgdisk – Command-line GUID partition table (GPT) manipulator for Linux and Unix"
 ---
 
-<p>sgdisk &#8211; Command-line GUID partition table (GPT) manipulator for Linux and Unix</p>
-<h2>Synopsis</h2>
-<p><code>sgdisk </code> [ options ] <i>device</i> </p>
-<h2>Description</h2>
-<p>GPT fdisk is a text-mode menu-driven package for creation and manipulation of partition tables. It consists of two programs: the text-mode interactive <code>gdisk</code> and the command-line <code>sgdisk</code>. Either program will automatically convert an old-style Master Boot Record (MBR) partition table or BSD disklabel stored without an MBR carrier partition to the newer Globally Unique Identifier (GUID) Partition Table (GPT) format, or will load a GUID partition table. This man page documents the command-line <code>sgdisk</code> program. Some advanced data manipulation and recovery options require you to understand the distinctions between the main and backup data, as well as between the GPT headers and the partition tables. For information on MBR vs. GPT, as well as GPT terminology and structure, see the extended <code>gdisk</code> documentation at <i><a rel="nofollow" href="http://www.rodsbooks.com/gdisk/">http://www.rodsbooks.com/gdisk/</a></i> or consult Wikipedia. The <code>sgdisk</code> program employs a user interface that&#8217;s based entirely on the command line, making it suitable for use in scripts or by experts who want to make one or two quick changes to a disk. (The program may query the user when certain errors are encountered, though.) The program&#8217;s name is based on <code>sfdisk</code>, but the user options of the two programs are entirely different from one another. Ordinarily, <code>sgdisk</code> operates on disk device files, such as <i>/dev/sda</i> or <i>/dev/hda</i> under Linux, <i>/dev/disk0</i> under Mac OS X, or <i>/dev/ad0</i> or <i>/dev/da0</i> under FreeBSD. The program can also operate on disk image files, which can be either copies of whole disks (made with <code>dd</code>, for instance) or raw disk images used by emulators such as QEMU or VMWare. Note that only <i>raw</i> disk images are supported; <code>sgdisk</code> cannot work on compressed or other advanced disk image formats. The MBR partitioning system uses a combination of cylinder/head/sector (CHS) addressing and logical block addressing (LBA). The former is klunky and limiting. GPT drops CHS addressing and uses 64-bit LBA mode exclusively. Thus, GPT data structures, and therefore <code>sgdisk</code>, do not need to deal with CHS geometries and all the problems they create. For best results, you should use an OS-specific partition table program whenever possible. For example, you should make Mac OS X partitions with the Mac OS X Disk Utility program and Linux partitions with the Linux <code>gdisk</code>, <code>sgdisk</code>, or GNU Parted programs. Upon start, <code>sgdisk</code> attempts to identify the partition type in use on the disk. If it finds valid GPT data, <code>sgdisk</code> will use it. If <code>sgdisk</code> finds a valid MBR or BSD disklabel but no GPT data, it will attempt to convert the MBR or disklabel into GPT form. (BSD disklabels are likely to have unusable first and/or final partitions because they overlap with the GPT data structures, though.) GPT fdisk can identify, but not use data in, Apple Partition Map (APM) disks, which are used on 680&#215;0- and PowerPC-based Macintoshes. If you specify any option that results in changes to an MBR or BSD disklabel, <code>sgdisk</code> ignores those changes unless the <i>-g</i> (<i>--mbrtogpt</i>), <i>-z</i> (<i>--zap</i>), or <i>-Z</i> (<i>--zap-all</i>) option is used. If you use the <i>-g</i> option, <code>sgdisk</code> replaces the MBR or disklabel with a GPT. <i>This action is potentially dangerous!</i> Your system may become unbootable, and partition type codes may become corrupted if the disk uses unrecognized type codes. Boot problems are particularly likely if you&#8217;re multi-booting with any GPT-unaware OS. The MBR-to-GPT conversion will leave at least one gap in the partition numbering if the original MBR used logical partitions. These gaps are harmless, but you can eliminate them by using the <i>-s</i> (<i>--sort</i>) option, if you like. (Doing this may require you to update your <i>/etc/fstab</i> file.) When creating a fresh partition table, certain considerations may be in order:</p>
-<dl>
-<dt><code>*</code></dt>
-<dd>For data (non-boot) disks, and for boot disks used on BIOS-based computers with GRUB as the boot loader, partitions may be created in whatever order and in whatever sizes are desired.</dd>
-<dt><code>*</code></dt>
-<dd>Boot disks for EFI-based systems require an <i>EFI System Partition</i> (<code>gdisk</code> internal code 0xEF00) formatted as FAT-32. I recommended making this partition 550 MiB. (Smaller ESPs are common, but some EFIs have flaky FAT drivers that necessitate a larger partition for reliable operation.) Boot-related files are stored here. (Note that GNU Parted identifies such partitions as having the &quot;boot flag&quot; set.)</dd>
-<dt><code>*</code></dt>
-<dd>Some boot loaders for BIOS-based systems make use of a <i>BIOS Boot Partition</i> (<code>gdisk</code> internal code 0xEF02), in which the secondary boot loader is stored, possibly without the benefit of a filesystem. (GRUB2 may optionally use such a partition.) This partition can typically be quite small (roughly 32 to 200 KiB, although 1 MiB is more common in practice), but you should consult your boot loader documentation for details.</dd>
-<dt><code>*</code></dt>
-<dd>If Windows is to boot from a GPT disk, a partition of type <i>Microsoft Reserved</i> (<code>sgdisk</code> internal code 0x0C01) is recommended. This partition should be about 128 MiB in size. It ordinarily follows the EFI System Partition and immediately precedes the Windows data partitions. (Note that GNU Parted creates all FAT partitions as this type, which actually makes the partition unusable for normal file storage in both Windows and Mac OS X.)</dd>
-<dt><code>*</code></dt>
-<dd>Some OSes&#8217; GPT utilities create some blank space (typically 128 MiB) after each partition. The intent is to enable future disk utilities to use this space. Such free space is not required of GPT disks, but creating it may help in future disk maintenance. </dd>
-<h2>Options</h2>
-<p>Some options take no arguments, others take one argument (typically a partition number), and others take compound arguments with colon delimitation. For instance, <i>-n</i> (<i>--new</i>) takes a partition number, a starting sector number, and an ending sector number, as in <code>sgdisk -n 2:2000:50000 /dev/sdc</code>, which creates a new partition, numbered 2, starting at sector 2000 an ending at sector 50,000, on <i>/dev/sdc</i>. </p>
-<p> Unrelated options may be combined; however, some such combinations will be nonsense (such as deleting a partition and then changing its GUID type code). <code>sgdisk</code> interprets options in the order in which they&#8217;re entered, so effects can vary depending on order. For instance, <code>sgdisk -s -d 2</code> sorts the partition table entries and then deletes partition 2 from the newly-sorted list; but <code>sgdisk -d 2 -s</code> deletes the original partition 2 and then sorts the modified partition table. </p>
-<p> Error checking and opportunities to correct mistakes in <code>sgdisk</code> are minimal. Although the program endeavors to keep the GPT data structures legal, it does not prompt for verification before performing its actions. Unless you require a command-line-driven program, you should use the interactive <code>gdisk</code> instead of <code>sgdisk</code>, since <code>gdisk</code> allows you to quit without saving your changes, should you make a mistake. </p>
-<p> Although <code>sgdisk</code> is based on the same partition-manipulation code as <code>gdisk</code>, <code>sgdisk</code> implements fewer features than its interactive sibling. Options available in <code>sgdisk</code> are: </p>
-<dl>
-<dt><code>-a, --set-alignment=value</code></dt>
-<dd>Set the sector alignment multiple. GPT fdisk aligns the start of partitions to sectors that are multiples of this value, which defaults to 1 MiB (2048 on disks with 512-byte sectors) on freshly formatted disks. This alignment value is necessary to obtain optimum performance with Western Digital Advanced Format and similar drives with larger physical than logical sector sizes, with some types of RAID arrays, and with SSD devices. </dd>
-<dt><code>-A, --attributes=list|[partnum:show|or|nand|xor|=|set|clear|toggle|get[:bitnum|hexbitmask]]</code></dt>
-<dd>View or set partition attributes. Use <i>list</i> to see defined (known) attribute values. Omit the partition number (and even the device filename) when using this option. The others require a partition number. The <i>show</i> and <i>get</i> options show the current attribute settings (all attributes or for a particular bit, respectively). The <i>or</i>, <i>nand</i>, <i>xor</i>, <i>=</i>, <i>set</i>, <i>clear</i>, and <i>toggle</i> options enable you to change the attribute bit value. The <i>set</i>, <i>clear</i>, <i>toggle</i>, and <i>get</i> options work on a bit number; the others work on a hexadecimal bit mask. For example, type <code>sgdisk -A 4:set:2 /dev/sdc</code> to set the bit 2 attribute (legacy BIOS bootable) on partition 4 on <i>/dev/sdc</i>. </dd>
-<dt><code>-b, --backup=file</code></dt>
-<dd>Save partition data to a backup file. You can back up your current in-memory partition table to a disk file using this option. The resulting file is a binary file consisting of the protective MBR, the main GPT header, the backup GPT header, and one copy of the partition table, in that order. Note that the backup is of the current in-memory data structures, so if you launch the program, make changes, and then use this option, the backup will reflect your changes. If the GPT data structures are damaged, the backup may not accurately reflect the damaged state; instead, they will reflect GPT fdisk&#8217;s first-pass interpretation of the GPT. </dd>
-<dt><code>-B, --byte-swap-name=partnum</code></dt>
-<dd>Swap the byte order for the name of the specified partition. Some partitioning tools, including GPT fdisk 1.0.7 and earlier, can write the partition name in the wrong byte order on big-endian computers, such as the IBM s390 mainframes and PowerPC-based Macs. This feature corrects this problem. </dd>
-<dt><code>-c, --change-name=partnum:name</code></dt>
-<dd>Change the GPT name of a partition. This name is encoded as a UTF-16 string, but proper entry and display of anything beyond basic ASCII values requires suitable locale and font support. For the most part, Linux ignores the partition name, but it may be important in some OSes. If you want to set a name that includes a space, enclose it in quotation marks, as in <i>sgdisk -c 1:&quot;Sample Name&quot; /dev/sdb</i>. Note that the GPT name of a partition is distinct from the filesystem name, which is encoded in the filesystem&#8217;s data structures. </dd>
-<dt><code>-C, --recompute-chs</code></dt>
-<dd>Recompute CHS values in protective or hybrid MBR. This option can sometimes help if a disk utility, OS, or BIOS doesn&#8217;t like the CHS values used by the partitions in the protective or hybrid MBR. In particular, the GPT specification requires a CHS value of 0xFFFFFF for over-8GiB partitions, but this value is technically illegal by the usual standards. Some BIOSes hang if they encounter this value. This option will recompute a more normal CHS value &#8212; 0xFEFFFF for over-8GiB partitions, enabling these BIOSes to boot. </dd>
-<dt><code>-d, --delete=partnum</code></dt>
-<dd>Delete a partition. This action deletes the entry from the partition table but does not disturb the data within the sectors originally allocated to the partition on the disk. If a corresponding hybrid MBR partition exists, <code>gdisk</code> deletes it, as well, and expands any adjacent 0xEE (EFI GPT) MBR protective partition to fill the new free space. </dd>
-<dt><code>-D, --display-alignment</code></dt>
-<dd>Display current sector alignment value. Partitions will be created on multiples of the sector value reported by this option. You can change the alignment value with the -a option. </dd>
-<dt><code>-e, --move-second-header</code></dt>
-<dd>Move backup GPT data structures to the end of the disk. Use this option if you&#8217;ve added disks to a RAID array, thus creating a virtual disk with space that follows the backup GPT data structures. This command moves the backup GPT data structures to the end of the disk, where they belong. </dd>
-<dt><code>-E, --end-of-largest</code></dt>
-<dd>Displays the sector number of the end of the largest available block of sectors on the disk. A script may store this value and pass it back as part of <i>-n</i>&#8216;s option to create a partition. If no unallocated sectors are available, this function returns the value 0. </dd>
-<dt><code>-f, --first-in-largest</code></dt>
-<dd>Displays the sector number of the start of the largest available block of sectors on the disk. A script may store this value and pass it back as part of <i>-n</i>&#8216;s option to create a partition. If no unallocated sectors are available, this function returns the value 0. Note that this parameter is blind to partition alignment; when you actually create a partition, its start point might be changed from this value. </dd>
-<dt><code>-F, --first-aligned-in-largest</code></dt>
-<dd>Similar to <i>-f</i> (<i>--first-in-largest</i>), except returns the sector number with the current alignment correction applied. Use this function if you need to compute the actual partition start point rather than a theoretical start point or the actual start point if you set the alignment value to 1. </dd>
-<dt><code>-g, --mbrtogpt</code></dt>
-<dd>Convert an MBR or BSD disklabel disk to a GPT disk. As a safety measure, use of this option is required on MBR or BSD disklabel disks if you intend to save your changes, in order to prevent accidentally damaging such disks. </dd>
-<dt><code>-G, --randomize-guids</code></dt>
-<dd>Randomize the disk&#8217;s GUID and all partitions&#8217; unique GUIDs (but not their partition type code GUIDs). This function may be used after cloning a disk in order to render all GUIDs once again unique. </dd>
-<dt><code>-h, --hybrid</code></dt>
-<dd>Create a hybrid MBR. This option takes from one to three partition numbers, separated by colons, as arguments. You may optionally specify a final partition &quot;EE&quot; to indicate that the EFI GPT (type 0xEE) should be placed last in the table, otherwise it will be placed first, followed by the partition(s) you specify. Their type codes are based on the GPT fdisk type codes divided by 0x0100, which is usually correct for Windows partitions. If the active/bootable flag should be set, you must do so in another program, such as <code>fdisk</code>. The <code>gdisk</code> program offers additional hybrid MBR creation options. </dd>
-<dt><code>-i, --info=partnum</code></dt>
-<dd>Show detailed partition information. The summary information produced by the <i>-p</i> command necessarily omits many details, such as the partition&#8217;s unique GUID and the translation of <code>sgdisk</code>&#8216;s internal partition type code to a plain type name. The <i>-i</i> option displays this information for a single partition. </dd>
-<dt><code>-j, --adjust-main-table=sector</code></dt>
-<dd>Adjust the location of the main partition table. This value is normally 2, but it may need to be increased in some cases, such as when a system-on-chip (SoC) is hard-coded to read boot code from sector 2. I recommend against adjusting this value unless doing so is absolutely necessary. </dd>
-<dt><code>-l, --load-backup=file</code></dt>
-<dd>Load partition data from a backup file. This option is the reverse of the <i>-b</i> option. Note that restoring partition data from anything but the original disk is not recommended. This option will work even if the disk&#8217;s original partition table is bad; however, most other options on the same command line will be ignored. </dd>
-<dt><code>-L, --list-types</code></dt>
-<dd>Display a summary of partition types. GPT uses a GUID to identify partition types for particular OSes and purposes. For ease of data entry, <code>sgdisk</code> compresses these into two-byte (four-digit hexadecimal) values that are related to their equivalent MBR codes. Specifically, the MBR code is multiplied by hexadecimal 0x0100. For instance, the code for Linux swap space in MBR is 0x82, and it&#8217;s 0x8200 in <code>gdisk</code>. A one-to-one correspondence is impossible, though. Most notably, the codes for all varieties of FAT and NTFS partition correspond to a single GPT code (entered as 0x0700 in <code>sgdisk</code>). Some OSes use a single MBR code but employ many more codes in GPT. For these, <code>sgdisk</code> adds code numbers sequentially, such as 0xa500 for a FreeBSD disklabel, 0xa501 for FreeBSD boot, 0xa502 for FreeBSD swap, and so on. Note that these two-byte codes are unique to <code>gdisk</code> and <code>sgdisk</code>. This option does not require you to specify a valid disk device filename. </dd>
-<dt><code>-m, --gpttombr</code></dt>
-<dd>Convert disk from GPT to MBR form. This option takes from one to four partition numbers, separated by colons, as arguments. Their type codes are based on the GPT fdisk type codes divided by 0x0100. If the active/bootable flag should be set, you must do so in another program, such as <code>fdisk</code>. The <code>gdisk</code> program offers additional MBR conversion options. It is not possible to convert more than four partitions from GPT to MBR form or to convert partitions that start above the 2TiB mark or that are larger than 2TiB. </dd>
-<dt><code>-n, --new=partnum:start:end</code></dt>
-<dd>Create a new partition. You enter a partition number, starting sector, and an ending sector. Both start and end sectors can be specified in absolute terms as sector numbers or as positions measured in kibibytes (K), mebibytes (M), gibibytes (G), tebibytes (T), or pebibytes (P); for instance, <i></i><code>40M</code> specifies a position 40MiB from the start of the disk. You can specify locations relative to the start or end of the specified default range by preceding the number by a &#8216;+&#8217; or &#8216;-&#8216; symbol, as in <i></i><code>+2G</code> to specify a point 2GiB after the default start sector, or <i></i><code>-200M</code> to specify a point 200MiB before the last available sector. A start or end value of 0 specifies the default value, which is the start of the largest available block for the start sector and the end of the same block for the end sector. A partnum value of 0 causes the program to use the first available partition number. Subsequent uses of the <i>-A</i> (<i>--attributes</i>), <i>-c</i> (<i>--change-name</i>), <i>-t</i> (<i>--typecode</i>), and <i>-u</i> (<i>--partition-guid</i>) options may also use <i>0</i> to refer to the same partition. </dd>
-<dt><code>-N, --largest-new=num</code></dt>
-<dd>Create a new partition that fills the largest available block of space on the disk. You can use the <i>-a</i> (<i>--set-alignment</i>) option to adjust the alignment, if desired. A num value of 0 causes the program to use the first available partition number. </dd>
-<dt><code>-o, --clear</code></dt>
-<dd>Clear out all partition data. This includes GPT header data, all partition definitions, and the protective MBR. Note that this operation will, like most other operations, fail on a damaged disk. If you want to prepare a disk you know to be damaged for GPT use, you should first wipe it with -Z and then partition it normally. This option will work even if the disk&#8217;s original partition table is bad; however, most other options on the same command line will be ignored. </dd>
-<dt><code>-O, --print-mbr</code></dt>
-<dd>Display basic <i>MBR</i> partition summary data. This includes partition numbers, starting and ending sector numbers, partition sizes, MBR partition types codes, and partition names. This option is useful mainly for diagnosing partition table problems, particularly on disks with hybrid MBRs. </dd>
-<dt><code>-p, --print</code></dt>
-<dd>Display basic GPT partition summary data. This includes partition numbers, starting and ending sector numbers, partition sizes, <code>sgdisk</code>&#8216;s partition types codes, and partition names. For additional information, use the <i>-i</i> (<i>--info</i>) option. </dd>
-<dt><code>-P, --pretend</code></dt>
-<dd>Pretend to make specified changes. In-memory GPT data structures are altered according to other parameters, but changes are not written to disk. </dd>
-<dt><code>-r, --transpose</code></dt>
-<dd>Swap two partitions&#8217; entries in the partition table. One or both partitions may be empty, although swapping two empty partitions is pointless. For instance, if partitions 1-4 are defined, transposing 1 and 5 results in a table with partitions numbered from 2-5. Transposing partitions in this way has no effect on their disk space allocation; it only alters their order in the partition table. </dd>
-<dt><code>-R, --replicate=second_device_filename</code></dt>
-<dd>Replicate the main device&#8217;s partition table on the specified second device. Note that the replicated partition table is an exact copy, including all GUIDs; if the device should have its own unique GUIDs, you should use the -G option on the new disk. </dd>
-<dt><code>-s, --sort</code></dt>
-<dd>Sort partition entries. GPT partition numbers need not match the order of partitions on the disk. If you want them to match, you can use this option. Note that some partitioning utilities sort partitions whenever they make changes. Such changes will be reflected in your device filenames, so you may need to edit <i>/etc/fstab</i> if you use this option. </dd>
-<dt><code>-t, --typecode=partnum:{hexcode|GUID}</code></dt>
-<dd>Change a single partition&#8217;s type code. You enter the type code using either a two-byte hexadecimal number, as described earlier, or a fully-specified GUID value, such as EBD0A0A2-B9E5-4433-87C0-68B6B72699C7. </dd>
-<dt><code>-T, --transform-bsd=partnum</code></dt>
-<dd>Transform BSD partitions into GPT partitions. This option works on BSD disklabels held within GPT (or converted MBR) partitions. Converted partitions&#8217; type codes are likely to need manual adjustment. <code>sgdisk</code> will attempt to convert BSD disklabels stored on the main disk when launched, but this conversion is likely to produce first and/or last partitions that are unusable. The many BSD variants means that the probability of <code>sgdisk</code> being unable to convert a BSD disklabel is high compared to the likelihood of problems with an MBR conversion. </dd>
-<dt><code>-u, --partition-guid=partnum:guid</code></dt>
-<dd>Set the partition unique GUID for an individual partition. The GUID may be a complete GUID or &#8216;R&#8217; to set a random GUID. </dd>
-<dt><code>-U, --disk-guid=guid</code></dt>
-<dd>Set the GUID for the disk. The GUID may be a complete GUID or &#8216;R&#8217; to set a random GUID. </dd>
-<dt><code>--usage</code></dt>
-<dd>Print a brief summary of available options. </dd>
-<dt><code>-v, --verify</code></dt>
-<dd>Verify disk. This option checks for a variety of problems, such as incorrect CRCs and mismatched main and backup data. This option does not automatically correct most problems, though; for that, you must use options on the recovery &amp; transformation menu. If no problems are found, this command displays a summary of unallocated disk space. This option will work even if the disk&#8217;s original partition table is bad; however, most other options on the same command line will be ignored. </dd>
-<dt><code>-V, --version</code></dt>
-<dd>Display program version information. This option may be used without specifying a device filename. </dd>
-<dt><code>-z, --zap</code></dt>
-<dd>Zap (destroy) the GPT data structures and then exit. Use this option if you want to repartition a GPT disk using <code>fdisk</code> or some other GPT-unaware program. This option destroys only the GPT data structures; it leaves the MBR intact. This makes it useful for wiping out GPT data structures after a disk has been repartitioned for MBR using a GPT-unaware utility; however, there&#8217;s a risk that it will damage boot loaders or even the start of the first or end of the last MBR partition. If you use it on a valid GPT disk, the MBR will be left with an inappropriate EFI GPT (0xEE) partition definition, which you can delete using another utility. </dd>
-<dt><code>-Z, --zap-all</code></dt>
-<dd>Zap (destroy) the GPT and MBR data structures and then exit. This option works much like <i>-z</i>, but as it wipes the MBR as well as the GPT, it&#8217;s more suitable if you want to repartition a disk after using this option, and completely unsuitable if you&#8217;ve already repartitioned the disk. </dd>
-<dt><code>-?, --help</code></dt>
-<dd>Print a summary of options. </dd>
-</dl>
-<h2>Return Values</h2>
-<p><code>sgdisk</code> returns various values depending on its success or failure: </p>
-<dl>
-<dt><code>0</code></dt>
-<dd>Normal program execution </dd>
-<dt><code>1</code></dt>
-<dd>Too few arguments </dd>
-<dt><code>2</code></dt>
-<dd>An error occurred while reading the partition table </dd>
-<dt><code>3</code></dt>
-<dd>Non-GPT disk detected and no <i>-g</i> option, but operation requires a write action </dd>
-<dt><code>4</code></dt>
-<dd>An error prevented saving changes </dd>
-<dt><code>5</code></dt>
-<dd>An error occurred while reading standard input (should never occur with sgdisk, but may with gdisk) </dd>
-<dt><code>8</code></dt>
-<dd>Disk replication operation (-R) failed </dd>
-</dl>
-<h2>Bugs</h2>
+<p>sgdisk – Command-line GUID partition table (GPT) manipulator for Linux and Unix</p> <h2>SYNOPSIS</h2>
+<pre><code>sgdisk  [ options ] device</code></pre><h2>DESCRIPTION</h2>
+<p>GPT fdisk is a text-mode menu-driven package for creation and manipulation of partition tables. It consists of two programs: the text-mode interactive <b>gdisk</b> and the command-line <b>sgdisk</b>. Either program will automatically convert an old-style Master Boot Record (MBR) partition table or BSD disklabel stored without an MBR carrier partition to the newer Globally Unique Identifier (GUID) Partition Table (GPT) format, or will load a GUID partition table. This man page documents the command-line <b>sgdisk</b> program.</p>
+<p>Some advanced data manipulation and recovery options require you to understand the distinctions between the main and backup data, as well as between the GPT headers and the partition tables. For information on MBR vs. GPT, as well as GPT terminology and structure, see the extended <b>gdisk</b> documentation at <i>https://www.rodsbooks.com/gdisk/</i> or consult Wikipedia.</p>
+<p>The <b>sgdisk</b> program employs a user interface that's based entirely on the command line, making it suitable for use in scripts or by experts who want to make one or two quick changes to a disk. (The program may query the user when certain errors are encountered, though.) The program's name is based on <b>sfdisk</b>, but the user options of the two programs are entirely different from one another.</p>
+<p>Ordinarily, <b>sgdisk</b> operates on disk device files, such as <i>/dev/sda</i> or <i>/dev/hda</i> under Linux, <i>/dev/disk0</i> under Mac OS X, or <i>/dev/ad0</i> or <i>/dev/da0</i> under FreeBSD. The program can also operate on disk image files, which can be either copies of whole disks (made with <b>dd</b>, for instance) or raw disk images used by emulators such as QEMU or VMWare. Note that only <i>raw</i> disk images are supported; <b>sgdisk</b> cannot work on compressed or other advanced disk image formats.</p>
+<p>The MBR partitioning system uses a combination of cylinder/head/sector (CHS) addressing and logical block addressing (LBA). The former is klunky and limiting. GPT drops CHS addressing and uses 64-bit LBA mode exclusively. Thus, GPT data structures, and therefore <b>sgdisk</b>, do not need to deal with CHS geometries and all the problems they create.</p>
+<p>For best results, you should use an OS-specific partition table program whenever possible. For example, you should make Mac OS X partitions with the Mac OS X Disk Utility program and Linux partitions with the Linux <b>gdisk</b>, <b>sgdisk</b>, or GNU Parted programs.</p>
+<p>Upon start, <b>sgdisk</b> attempts to identify the partition type in use on the disk. If it finds valid GPT data, <b>sgdisk</b> will use it. If <b>sgdisk</b> finds a valid MBR or BSD disklabel but no GPT data, it will attempt to convert the MBR or disklabel into GPT form. (BSD disklabels are likely to have unusable first and/or final partitions because they overlap with the GPT data structures, though.) GPT fdisk can identify, but not use data in, Apple Partition Map (APM) disks, which are used on 680x0- and PowerPC-based Macintoshes. If you specify any option that results in changes to an MBR or BSD disklabel, <b>sgdisk</b> ignores those changes unless the <i>-g</i> (<i>--mbrtogpt</i>), <i>-z</i> (<i>--zap</i>), or <i>-Z</i> (<i>--zap-all</i>) option is used. If you use the <i>-g</i> option, <b>sgdisk</b> replaces the MBR or disklabel with a GPT. <i>This</i> <i>action is potentially dangerous!</i> Your system may become unbootable, and partition type codes may become corrupted if the disk uses unrecognized type codes. Boot problems are particularly likely if you're multi-booting with any GPT-unaware OS.</p>
+<p>The MBR-to-GPT conversion will leave at least one gap in the partition numbering if the original MBR used logical partitions. These gaps are harmless, but you can eliminate them by using the <i>-s</i> (<i>--sort</i>) option, if you like. (Doing this may require you to update your <i>/etc/fstab</i> file.)</p>
+<p>When creating a fresh partition table, certain considerations may be in order:</p>
+
+<dl> 
+<dt><b>*</b></dt> 
+<dd>For data (non-boot) disks, and for boot disks used on BIOS-based computers with GRUB as the boot loader, partitions may be created in whatever order and in whatever sizes are desired.  </dd> 
+<dt><b>*</b></dt> 
+<dd>Boot disks for EFI-based systems require an <i>EFI System Partition</i> (<b>gdisk</b> internal code 0xEF00) formatted as FAT-32. I recommended making this partition 550 MiB. (Smaller ESPs are common, but some EFIs have flaky FAT drivers that necessitate a larger partition for reliable operation.) Boot-related files are stored here. (Note that GNU Parted identifies such partitions as having the &quot;boot flag&quot; set.)  </dd> 
+<dt><b>*</b></dt> 
+<dd>Some boot loaders for BIOS-based systems make use of a <i>BIOS Boot</i> <i>Partition</i> (<b>gdisk</b> internal code 0xEF02), in which the secondary boot loader is stored, possibly without the benefit of a filesystem. (GRUB2 may optionally use such a partition.) This partition can typically be quite small (roughly 32 to 200 KiB, although 1 MiB is more common in practice), but you should consult your boot loader documentation for details.  </dd> 
+<dt><b>*</b></dt> 
+<dd>If Windows is to boot from a GPT disk, a partition of type <i>Microsoft</i> <i>Reserved</i> (<b>sgdisk</b> internal code 0x0C01) is recommended. This partition should be about 128 MiB in size. It ordinarily follows the EFI System Partition and immediately precedes the Windows data partitions. (Note that GNU Parted creates all FAT partitions as this type, which actually makes the partition unusable for normal file storage in both Windows and Mac OS X.)  </dd> 
+<dt><b>*</b></dt> 
+<dd>Some OSes' GPT utilities create some blank space (typically 128 MiB) after each partition. The intent is to enable future disk utilities to use this space. Such free space is not required of GPT disks, but creating it may help in future disk maintenance.  </dd>
+</dl> <h2>OPTIONS</h2>
+<p>Some options take no arguments, others take one argument (typically a partition number), and others take compound arguments with colon delimitation. For instance, <i>-n</i> (<i>--new</i>) takes a partition number, a starting sector number, and an ending sector number, as in <b>sgdisk -n 2:2000:50000</b> <b>/dev/sdc</b>, which creates a new partition, numbered 2, starting at sector 2000 an ending at sector 50,000, on <i>/dev/sdc</i>.</p>
+<p>Unrelated options may be combined; however, some such combinations will be nonsense (such as deleting a partition and then changing its GUID type code). <b>sgdisk</b> interprets options in the order in which they're entered, so effects can vary depending on order. For instance, <b>sgdisk -s -d 2</b> sorts the partition table entries and then deletes partition 2 from the newly-sorted list; but <b>sgdisk -d 2 -s</b> deletes the original partition 2 and then sorts the modified partition table.</p>
+<p>Error checking and opportunities to correct mistakes in <b>sgdisk</b> are minimal. Although the program endeavors to keep the GPT data structures legal, it does not prompt for verification before performing its actions. Unless you require a command-line-driven program, you should use the interactive <b>gdisk</b> instead of <b>sgdisk</b>, since <b>gdisk</b> allows you to quit without saving your changes, should you make a mistake.</p>
+<p>Although <b>sgdisk</b> is based on the same partition-manipulation code as <b>gdisk</b>, <b>sgdisk</b> implements fewer features than its interactive sibling. Options available in <b>sgdisk</b> are:</p>
+
+<dl> 
+<dt><b>-a, --set-alignment=value</b></dt> 
+<dd>Set the sector alignment multiple. GPT fdisk aligns the start of partitions to sectors that are multiples of this value, which defaults to 1 MiB (2048 on disks with 512-byte sectors) on freshly formatted disks. This alignment value is necessary to obtain optimum performance with Western Digital Advanced Format and similar drives with larger physical than logical sector sizes, with some types of RAID arrays, and with SSD devices. When the <i>-I</i> option is used, this same alignment value is used to determine partition end points; but partitions end at one less than a multiple of this value, to keep the partition length a multiple of this value.  </dd> 
+<dt><b>-A, --attributes=list|[partnum:show|or|nand|xor|=|set|clear|toggle|get[:bitnum|hexbitmask]]</b></dt> 
+<dd>View or set partition attributes. Use <i>list</i> to see defined (known) attribute values. Omit the partition number (and even the device filename) when using this option. The others require a partition number. The <i>show</i> and <i>get</i> options show the current attribute settings (all attributes or for a particular bit, respectively). The <i>or</i>, <i>nand</i>, <i>xor</i>, <i>=</i>, <i>set</i>, <i>clear</i>, and <i>toggle</i> options enable you to change the attribute bit value. The <i>set</i>, <i>clear</i>, <i>toggle</i>, and <i>get</i> options work on a bit number; the others work on a hexadecimal bit mask. For example, type <b>sgdisk -A 4:set:2 /dev/sdc</b> to set the bit 2 attribute (legacy BIOS bootable) on partition 4 on <i>/dev/sdc</i>.  </dd> 
+<dt><b>-b, --backup=file</b></dt> 
+<dd>Save partition data to a backup file. You can back up your current in-memory partition table to a disk file using this option. The resulting file is a binary file consisting of the protective MBR, the main GPT header, the backup GPT header, and one copy of the partition table, in that order. Note that the backup is of the current in-memory data structures, so if you launch the program, make changes, and then use this option, the backup will reflect your changes. If the GPT data structures are damaged, the backup may not accurately reflect the damaged state; instead, they will reflect GPT fdisk's first-pass interpretation of the GPT.  </dd> 
+<dt><b>-B, --byte-swap-name=partnum</b></dt> 
+<dd>Swap the byte order for the name of the specified partition. Some partitioning tools, including GPT fdisk 1.0.7 and earlier, can write the partition name in the wrong byte order on big-endian computers, such as the IBM s390 mainframes and PowerPC-based Macs. This feature corrects this problem.  </dd> 
+<dt><b>-c, --change-name=partnum:name</b></dt> 
+<dd>Change the GPT name of a partition. This name is encoded as a UTF-16 string, but proper entry and display of anything beyond basic ASCII values requires suitable locale and font support. For the most part, Linux ignores the partition name, but it may be important in some OSes. If you want to set a name that includes a space, enclose it in quotation marks, as in <i>sgdisk -c 1:&quot;Sample Name&quot; /dev/sdb</i>. Note that the GPT name of a partition is distinct from the filesystem name, which is encoded in the filesystem's data structures.  </dd> 
+<dt><b>-C, --recompute-chs</b></dt> 
+<dd>Recompute CHS values in protective or hybrid MBR. This option can sometimes help if a disk utility, OS, or BIOS doesn't like the CHS values used by the partitions in the protective or hybrid MBR. In particular, the GPT specification requires a CHS value of 0xFFFFFF for over-8GiB partitions, but this value is technically illegal by the usual standards. Some BIOSes hang if they encounter this value. This option will recompute a more normal CHS value -- 0xFEFFFF for over-8GiB partitions, enabling these BIOSes to boot.  </dd> 
+<dt><b>-d, --delete=partnum</b></dt> 
+<dd>Delete a partition. This action deletes the entry from the partition table but does not disturb the data within the sectors originally allocated to the partition on the disk. If a corresponding hybrid MBR partition exists, <b>gdisk</b> deletes it, as well, and expands any adjacent 0xEE (EFI GPT) MBR protective partition to fill the new free space.  </dd> 
+<dt><b>-D, --display-alignment</b></dt> 
+<dd>Display current sector alignment value. Partitions will be created on multiples of the sector value reported by this option. You can change the alignment value with the -a option.  </dd> 
+<dt><b>-e, --move-second-header</b></dt> 
+<dd>Move backup GPT data structures to the end of the disk. Use this option if you've added disks to a RAID array, thus creating a virtual disk with space that follows the backup GPT data structures. This command moves the backup GPT data structures to the end of the disk, where they belong.  </dd> 
+<dt><b>-E, --end-of-largest</b></dt> 
+<dd>Displays the sector number of the end of the largest available block of sectors on the disk. A script may store this value and pass it back as part of <i>-n</i>'s option to create a partition. If no unallocated sectors are available, this function returns the value 0.  </dd> 
+<dt><b>-f, --first-in-largest</b></dt> 
+<dd>Displays the sector number of the start of the largest available block of sectors on the disk. A script may store this value and pass it back as part of <i>-n</i>'s option to create a partition. If no unallocated sectors are available, this function returns the value 0. Note that this parameter is blind to partition alignment; when you actually create a partition, its start point might be changed from this value.  </dd> 
+<dt><b>-F, --first-aligned-in-largest</b></dt> 
+<dd>Similar to <i>-f</i> (<i>--first-in-largest</i>), except returns the sector number with the current alignment correction applied. Use this function if you need to compute the actual partition start point rather than a theoretical start point or the actual start point if you set the alignment value to 1.  </dd> 
+<dt><b>-g, --mbrtogpt</b></dt> 
+<dd>Convert an MBR or BSD disklabel disk to a GPT disk. As a safety measure, use of this option is required on MBR or BSD disklabel disks if you intend to save your changes, in order to prevent accidentally damaging such disks.  </dd> 
+<dt><b>-G, --randomize-guids</b></dt> 
+<dd>Randomize the disk's GUID and all partitions' unique GUIDs (but not their partition type code GUIDs). This function may be used after cloning a disk in order to render all GUIDs once again unique.  </dd> 
+<dt><b>-h, --hybrid</b></dt> 
+<dd>Create a hybrid MBR. This option takes from one to three partition numbers, separated by colons, as arguments. You may optionally specify a final partition &quot;EE&quot; to indicate that the EFI GPT (type 0xEE) should be placed last in the table, otherwise it will be placed first, followed by the partition(s) you specify. Their type codes are based on the GPT fdisk type codes divided by 0x0100, which is usually correct for Windows partitions. If the active/bootable flag should be set, you must do so in another program, such as <b>fdisk</b>. The <b>gdisk</b> program offers additional hybrid MBR creation options.  </dd> 
+<dt><b>-i, --info=partnum</b></dt> 
+<dd>Show detailed partition information. The summary information produced by the <i>-p</i> command necessarily omits many details, such as the partition's unique GUID and the translation of <b>sgdisk</b>'s internal partition type code to a plain type name. The <i>-i</i> option displays this information for a single partition.  </dd> 
+<dt><b>-I, --align-end</b></dt> 
+<dd>When possible, align the end points of partitions to one less than a multiple of the alignment value. When both start and end points are aligned, partitions should be multiples of the alignment value in size, which is necessary for some partition encryption tools to function correctly. This option applies to all partitions created <b>after</b> this option on the command line. Note that this alignment is not always possible; for instance, if the free space at the end of a disk is less than the alignment value, with the current final partition being aligned, and if <b>sgdisk</b> is asked to create a partition in that space, then it will <b>not</b> be end-aligned.  </dd> 
+<dt><b>-j, --move-main-table=sector</b></dt> 
+<dd>Sets the start sector of the main partition table. This value is normally 2, but it may need to be increased in some cases, such as when a system-on-chip (SoC) is hard-coded to read boot code from sector 2. I recommend against adjusting this value unless doing so is absolutely necessary.  </dd> 
+<dt><b>-k, --move-backup-table=sector</b></dt> 
+<dd>Sets the start sector of the second/backup partition table. The backup table is usually placed just before the last sector, which holds the backup header. The default value is thus the size of the disk, minus one, minus the total size of the partition table (in sectors, usually 32). There are probably very few reasons to ever change this, and while the EFI standard does not mandate it, most tooling assumes the backup table to be at the very end of the disk.  </dd> 
+<dt><b>-l, --load-backup=file</b></dt> 
+<dd>Load partition data from a backup file. This option is the reverse of the <i>-b</i> option. Note that restoring partition data from anything but the original disk is not recommended. This option will work even if the disk's original partition table is bad; however, most other options on the same command line will be ignored.  </dd> 
+<dt><b>-L, --list-types</b></dt> 
+<dd>Display a summary of partition types. GPT uses a GUID to identify partition types for particular OSes and purposes. For ease of data entry, <b>sgdisk</b> compresses these into two-byte (four-digit hexadecimal) values that are related to their equivalent MBR codes. Specifically, the MBR code is multiplied by hexadecimal 0x0100. For instance, the code for Linux swap space in MBR is 0x82, and it's 0x8200 in <b>gdisk</b>. A one-to-one correspondence is impossible, though. Most notably, the codes for all varieties of FAT and NTFS partition correspond to a single GPT code (entered as 0x0700 in <b>sgdisk</b>). Some OSes use a single MBR code but employ many more codes in GPT. For these, <b>sgdisk</b> adds code numbers sequentially, such as 0xa500 for a FreeBSD disklabel, 0xa501 for FreeBSD boot, 0xa502 for FreeBSD swap, and so on. Note that these two-byte codes are unique to <b>gdisk</b> and <b>sgdisk</b>. This option does not require you to specify a valid disk device filename.  </dd> 
+<dt><b>-m, --gpttombr</b></dt> 
+<dd>Convert disk from GPT to MBR form. This option takes from one to four partition numbers, separated by colons, as arguments. Their type codes are based on the GPT fdisk type codes divided by 0x0100. If the active/bootable flag should be set, you must do so in another program, such as <b>fdisk</b>. The <b>gdisk</b> program offers additional MBR conversion options. It is not possible to convert more than four partitions from GPT to MBR form or to convert partitions that start above the 2TiB mark or that are larger than 2TiB.  </dd> 
+<dt><b>-n, --new=partnum:start:end</b></dt> 
+<dd>Create a new partition. You enter a partition number, starting sector, and an ending sector. Both start and end sectors can be specified in absolute terms as sector numbers or as positions measured in kibibytes (K), mebibytes (M), gibibytes (G), tebibytes (T), or pebibytes (P); for instance, <i></i><b>40M</b> specifies a position 40MiB from the start of the disk. You can specify locations relative to the start or end of the specified default range by preceding the number by a '+' or '-' symbol, as in <i></i><b>+2G</b> to specify a point 2GiB after the default start sector, or <i></i><b>-200M</b> to specify a point 200MiB before the last available sector. A start or end value of 0 specifies the default value, which is the start of the largest available block for the start sector and the end of the same block for the end sector. A partnum value of 0 causes the program to use the first available partition number. Subsequent uses of the <i>-A</i> (<i>--attributes</i>), <i>-c</i> (<i>--change-name</i>), <i>-t</i> (<i>--typecode</i>), and <i>-u</i> (<i>--partition-guid</i>) options may also use <i>0</i> to refer to the same partition.  </dd> 
+<dt><b>-N, --largest-new=num</b></dt> 
+<dd>Create a new partition that fills the largest available block of space on the disk. You can use the <i>-a</i> (<i>--set-alignment</i>) option to adjust the alignment, if desired. A num value of 0 causes the program to use the first available partition number. Subsequent uses of the <i>-A</i> (<i>--attributes</i>), <i>-c</i> (<i>--change-name</i>), <i>-t</i> (<i>--typecode</i>), and <i>-u</i> (<i>--partition-guid</i>) options may also use <i>0</i> to refer to the same partition.  </dd> 
+<dt><b>-o, --clear</b></dt> 
+<dd>Clear out all partition data. This includes GPT header data, all partition definitions, and the protective MBR. Note that this operation will, like most other operations, fail on a damaged disk. If you want to prepare a disk you know to be damaged for GPT use, you should first wipe it with -Z and then partition it normally. This option will work even if the disk's original partition table is bad; however, most other options on the same command line will be ignored.  </dd> 
+<dt><b>-O, --print-mbr</b></dt> 
+<dd>Display basic <i>MBR</i> partition summary data. This includes partition numbers, starting and ending sector numbers, partition sizes, MBR partition types codes, and partition names. This option is useful mainly for diagnosing partition table problems, particularly on disks with hybrid MBRs.  </dd> 
+<dt><b>-p, --print</b></dt> 
+<dd>Display basic GPT partition summary data. This includes partition numbers, starting and ending sector numbers, partition sizes, <b>sgdisk</b>'s partition types codes, and partition names. For additional information, use the <i>-i</i> (<i>--info</i>) option.  </dd> 
+<dt><b>-P, --pretend</b></dt> 
+<dd>Pretend to make specified changes. In-memory GPT data structures are altered according to other parameters, but changes are not written to disk.  </dd> 
+<dt><b>-r, --transpose</b></dt> 
+<dd>Swap two partitions' entries in the partition table. One or both partitions may be empty, although swapping two empty partitions is pointless. For instance, if partitions 1-4 are defined, transposing 1 and 5 results in a table with partitions numbered from 2-5. Transposing partitions in this way has no effect on their disk space allocation; it only alters their order in the partition table.  </dd> 
+<dt><b>-R, --replicate=second_device_filename</b></dt> 
+<dd>Replicate the main device's partition table on the specified second device. Note that the replicated partition table is an exact copy, including all GUIDs; if the device should have its own unique GUIDs, you should use the -G option on the new disk.  </dd> 
+<dt><b>-s, --sort</b></dt> 
+<dd>Sort partition entries. GPT partition numbers need not match the order of partitions on the disk. If you want them to match, you can use this option. Note that some partitioning utilities sort partitions whenever they make changes. Such changes will be reflected in your device filenames, so you may need to edit <i>/etc/fstab</i> if you use this option.  </dd> 
+<dt><b>-t, --typecode=partnum:{hexcode|GUID}</b></dt> 
+<dd>Change a single partition's type code. You enter the type code using either a two-byte hexadecimal number, as described earlier, or a fully-specified GUID value, such as EBD0A0A2-B9E5-4433-87C0-68B6B72699C7.  </dd> 
+<dt><b>-T, --transform-bsd=partnum</b></dt> 
+<dd>Transform BSD partitions into GPT partitions. This option works on BSD disklabels held within GPT (or converted MBR) partitions. Converted partitions' type codes are likely to need manual adjustment. <b>sgdisk</b> will attempt to convert BSD disklabels stored on the main disk when launched, but this conversion is likely to produce first and/or last partitions that are unusable. The many BSD variants means that the probability of <b>sgdisk</b> being unable to convert a BSD disklabel is high compared to the likelihood of problems with an MBR conversion.  </dd> 
+<dt><b>-u, --partition-guid=partnum:guid</b></dt> 
+<dd>Set the partition unique GUID for an individual partition. The GUID may be a complete GUID or 'R' to set a random GUID.  </dd> 
+<dt><b>-U, --disk-guid=guid</b></dt> 
+<dd>Set the GUID for the disk. The GUID may be a complete GUID or 'R' to set a random GUID.  </dd> 
+<dt><b>--usage</b></dt> 
+<dd>Print a brief summary of available options.  </dd> 
+<dt><b>-v, --verify</b></dt> 
+<dd>Verify disk. This option checks for a variety of problems, such as incorrect CRCs and mismatched main and backup data. This option does not automatically correct most problems, though; for that, you must use options on the recovery &amp; transformation menu. If no problems are found, this command displays a summary of unallocated disk space. This option will work even if the disk's original partition table is bad; however, most other options on the same command line will be ignored.  </dd> 
+<dt><b>-V, --version</b></dt> 
+<dd>Display program version information. This option may be used without specifying a device filename.  </dd> 
+<dt><b>-z, --zap</b></dt> 
+<dd>Zap (destroy) the GPT data structures and then exit. Use this option if you want to repartition a GPT disk using <b>fdisk</b> or some other GPT-unaware program. This option destroys only the GPT data structures; it leaves the MBR intact. This makes it useful for wiping out GPT data structures after a disk has been repartitioned for MBR using a GPT-unaware utility; however, there's a risk that it will damage boot loaders or even the start of the first or end of the last MBR partition. If you use it on a valid GPT disk, the MBR will be left with an inappropriate EFI GPT (0xEE) partition definition, which you can delete using another utility.  </dd> 
+<dt><b>-Z, --zap-all</b></dt> 
+<dd>Zap (destroy) the GPT and MBR data structures and then exit. This option works much like <i>-z</i>, but as it wipes the MBR as well as the GPT, it's more suitable if you want to repartition a disk after using this option, and completely unsuitable if you've already repartitioned the disk.  </dd> 
+<dt><b>-?, --help</b></dt> 
+<dd>Print a summary of options.  </dd>
+</dl> <h2>RETURN VALUES</h2>
+<p><b>sgdisk</b> returns various values depending on its success or failure:</p>
+
+<dl> 
+<dt><b>0</b></dt> 
+<dd>Normal program execution  </dd> 
+<dt><b>1</b></dt> 
+<dd>Too few arguments  </dd> 
+<dt><b>2</b></dt> 
+<dd>An error occurred while reading the partition table  </dd> 
+<dt><b>3</b></dt> 
+<dd>Non-GPT disk detected and no <i>-g</i> option, but operation requires a write action  </dd> 
+<dt><b>4</b></dt> 
+<dd>An error prevented saving changes  </dd> 
+<dt><b>5</b></dt> 
+<dd>An error occurred while reading standard input (should never occur with sgdisk, but may with gdisk)  </dd> 
+<dt><b>8</b></dt> 
+<dd>Disk replication operation (-R) failed  </dd>
+</dl> <h2>BUGS</h2>
 <p>Known bugs and limitations include:</p>
-<dl>
-<dt><code>*</code></dt>
-<dd>The program compiles correctly only on Linux, FreeBSD, and Mac OS X. Linux versions for x86-64 (64-bit), x86 (32-bit), and PowerPC (32-bit) have been tested, with the x86-64 version having seen the most testing.</dd>
-<dt><code>*</code></dt>
-<dd>The FreeBSD version of the program can&#8217;t write changes to the partition table to a disk when existing partitions on that disk are mounted. (The same problem exists with many other FreeBSD utilities, such as <code>gpt</code>, <code>fdisk</code>, and <code>dd</code>.) This limitation can be overcome by typing <code>sysctl kern.geom.debugflags=16</code> at a shell prompt.</dd>
-<dt><code>*</code></dt>
-<dd>The fields used to display the start and end sector numbers for partitions in the <i>-p</i> option are 14 characters wide. This translates to a limitation of about 45 PiB. On larger disks, the displayed columns will go out of alignment. </dd>
-<pre><code>*
-The program can load only up to 128 partitions (4 primary partitions and
-124 logical partitions) when converting from MBR format. This limit can
-be raised by changing the #define MAX_MBR_PARTS line in the
-basicmbr.h source code file and recompiling; however, such a change
-will require using a larger-than-normal partition table. (The limit
-of 128 partitions was chosen because that number equals the 128 partitions
-supported by the most common partition table size.)</code></pre>
-<dt><code>*</code></dt>
-<dd>Converting from MBR format sometimes fails because of insufficient space at the start or (more commonly) the end of the disk. Resizing the partition table (using the &#8216;s&#8217; option in the experts&#8217; menu) can sometimes overcome this problem; however, in extreme cases it may be necessary to resize a partition using GNU Parted or a similar tool prior to conversion with <code>gdisk</code>.</dd>
-<dt><code>*</code></dt>
-<dd>MBR conversions work only if the disk has correct LBA partition descriptors. These descriptors should be present on any disk over 8 GiB in size or on smaller disks partitioned with any but very ancient software.</dd>
-<dt><code>*</code></dt>
-<dd>BSD disklabel support can create first and/or last partitions that overlap with the GPT data structures. This can sometimes be compensated by adjusting the partition table size, but in extreme cases the affected partition(s) may need to be deleted.</dd>
-<dt><code>*</code></dt>
-<dd>Because of the highly variable nature of BSD disklabel structures, conversions from this form may be unreliable &#8212; partitions may be dropped, converted in a way that creates overlaps with other partitions, or converted with incorrect start or end values. Use this feature with caution!</dd>
-<dt><code>*</code></dt>
-<dd>Booting after converting an MBR or BSD disklabel disk is likely to be disrupted. Sometimes re-installing a boot loader will fix the problem, but other times you may need to switch boot loaders. Except on EFI-based platforms, Windows through at least Windows 7 RC doesn&#8217;t support booting from GPT disks. Creating a hybrid MBR (using the &#8216;h&#8217; option on the recovery &amp; transformation menu) or abandoning GPT in favor of MBR may be your only options in this case. </dd>
-<h2>Authors</h2>
-<p>Primary author: Roderick W. Smith (rodsmith [at] rodsbooks.com) </p>
-<p> Contributors: </p>
-<p> * Yves Blusseau (1otnwmz02 [at] sneakemail.com) </p>
-<p> * David Hubbard (david.c.hubbard [at] gmail.com) </p>
-<p> * Justin Maggard (justin.maggard [at] netgear.com) </p>
-<p> * Dwight Schauer (das [at] teegra.net) </p>
-<p> * Florian Zumbiehl (florz [at] florz.de)</p>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/8-cfdisk/">cfdisk</a></code>(8), <code><a href="/docs/linux/man/8-cgdisk/">cgdisk</a></code>(8), <code><a href="/docs/linux/man/8-fdisk/">fdisk</a></code>(8), <code><a href="/docs/linux/man/8-gdisk/">gdisk</a></code>(8), <code><a href="/docs/linux/man/8-mkfs/">mkfs</a></code>(8), <code><a href="/docs/linux/man/8-parted/">parted</a></code>(8), <code><a href="/docs/linux/man/8-sfdisk/">sfdisk</a></code>(8), <code><a href="/docs/linux/man/8-fixparts/">fixparts</a></code>(8). <i><a rel="nofollow" href="http://en.wikipedia.org/wiki/GUID_Partition_Table">http://en.wikipedia.org/wiki/GUID_Partition_Table</a></i> <i><a rel="nofollow" href="http://developer.apple.com/technotes/tn2006/tn2166.html">http://developer.apple.com/technotes/tn2006/tn2166.html</a></i> <i><a rel="nofollow" href="http://www.rodsbooks.com/gdisk/">http://www.rodsbooks.com/gdisk/</a></i> </p>
-<h2>Availability</h2>
-<p>The <code>sgdisk</code> command is part of the <i>GPT fdisk</i> package and is available from Rod Smith.</p>
-</dl></dl>
+
+<dl> 
+<dt><b>*</b></dt> 
+<dd>The program compiles correctly only on Linux, FreeBSD, and Mac OS X. Linux versions for x86-64 (64-bit), x86 (32-bit), and PowerPC (32-bit) have been tested, with the x86-64 version having seen the most testing.  </dd> 
+<dt><b>*</b></dt> 
+<dd>The FreeBSD version of the program can't write changes to the partition table to a disk when existing partitions on that disk are mounted. (The same problem exists with many other FreeBSD utilities, such as <b>gpt</b>, <b>fdisk</b>, and <b>dd</b>.) This limitation can be overcome by typing <b>sysctl kern.geom.debugflags=16</b> at a shell prompt.  </dd> 
+<dt><b>*</b></dt> 
+<dd>The fields used to display the start and end sector numbers for partitions in the <i>-p</i> option are 14 characters wide. This translates to a limitation of about 45 PiB. On larger disks, the displayed columns will go out of alignment.  </dd> 
+<dt><b>*</b></dt> 
+<dd>The program can load only up to 128 partitions (4 primary partitions and 124 logical partitions) when converting from MBR format. This limit can be raised by changing the <i>#define MAX_MBR_PARTS</i> line in the <i>basicmbr.h</i> source code file and recompiling; however, such a change will require using a larger-than-normal partition table. (The limit of 128 partitions was chosen because that number equals the 128 partitions supported by the most common partition table size.)  </dd> 
+<dt><b>*</b></dt> 
+<dd>Converting from MBR format sometimes fails because of insufficient space at the start or (more commonly) the end of the disk. Resizing the partition table (using the 's' option in the experts' menu) can sometimes overcome this problem; however, in extreme cases it may be necessary to resize a partition using GNU Parted or a similar tool prior to conversion with <b>gdisk</b>.  </dd> 
+<dt><b>*</b></dt> 
+<dd>MBR conversions work only if the disk has correct LBA partition descriptors. These descriptors should be present on any disk over 8 GiB in size or on smaller disks partitioned with any but very ancient software.  </dd> 
+<dt><b>*</b></dt> 
+<dd>BSD disklabel support can create first and/or last partitions that overlap with the GPT data structures. This can sometimes be compensated by adjusting the partition table size, but in extreme cases the affected partition(s) may need to be deleted.  </dd> 
+<dt><b>*</b></dt> 
+<dd>Because of the highly variable nature of BSD disklabel structures, conversions from this form may be unreliable -- partitions may be dropped, converted in a way that creates overlaps with other partitions, or converted with incorrect start or end values. Use this feature with caution!  </dd> 
+<dt><b>*</b></dt> 
+<dd>Booting after converting an MBR or BSD disklabel disk is likely to be disrupted. Sometimes re-installing a boot loader will fix the problem, but other times you may need to switch boot loaders. Except on EFI-based platforms, Windows through at least Windows 7 RC doesn't support booting from GPT disks. Creating a hybrid MBR (using the 'h' option on the recovery &amp; transformation menu) or abandoning GPT in favor of MBR may be your only options in this case.  </dd>
+</dl> <h2>AUTHORS</h2>
+<p>Primary author: Roderick W. Smith (rodsmith@rodsbooks.com)</p>
+<p>Contributors:</p>
+<p>* Yves Blusseau (1otnwmz02@sneakemail.com)</p>
+<p>* David Hubbard (david.c.hubbard@gmail.com)</p>
+<p>* Justin Maggard (justin.maggard@netgear.com)</p>
+<p>* Dwight Schauer (das@teegra.net)</p>
+<p>* Florian Zumbiehl (florz@florz.de)</p>
+
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/8-cfdisk/">cfdisk</a></b>(8), <b><a href="/docs/linux/man/8-cgdisk/">cgdisk</a></b>(8), <b><a href="/docs/linux/man/8-fdisk/">fdisk</a></b>(8), <b><a href="/docs/linux/man/8-gdisk/">gdisk</a></b>(8), <b><a href="/docs/linux/man/8-mkfs/">mkfs</a></b>(8), <b><a href="/docs/linux/man/8-parted/">parted</a></b>(8), <b><a href="/docs/linux/man/8-sfdisk/">sfdisk</a></b>(8), <b><a href="/docs/linux/man/8-fixparts/">fixparts</a></b>(8).</p>
+<p><i>https://en.wikipedia.org/wiki/GUID_Partition_Table</i></p>
+<p><i>https://developer.apple.com/technotes/tn2006/tn2166.html</i></p>
+<p><i>https://www.rodsbooks.com/gdisk/</i></p>
+ <h2>AVAILABILITY</h2>
+<p>The <b>sgdisk</b> command is part of the <i>GPT fdisk</i> package and is available from Rod Smith.</p>

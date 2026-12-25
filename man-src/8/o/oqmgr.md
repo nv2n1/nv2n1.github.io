@@ -7,198 +7,234 @@ url: "/docs/linux/man/8-oqmgr/"
 description: "oqmgr – old Postfix queue manager"
 ---
 
-<p>oqmgr &#8211; old Postfix queue manager</p>
-<h2>Synopsis</h2>
-<pre><code>oqmgr</code> [generic Postfix daemon options]</pre>
-<h2>Description</h2>
-<p>The <code><a href="/docs/linux/man/8-oqmgr/">oqmgr</a></code>(8) daemon awaits the arrival of incoming mail and arranges for its delivery via Postfix delivery processes. The actual mail routing strategy is delegated to the <code><a href="/docs/linux/man/8-trivial-rewrite/">trivial-rewrite</a></code>(8) daemon. This program expects to be run from the <code><a href="/docs/linux/man/8-master/">master</a></code>(8) process manager. </p>
-<p> Mail addressed to the local <code>double-bounce</code> address is logged and discarded. This stops potential loops caused by undeliverable bounce notifications.</p>
-<h2>Mail Queues</h2>
-<p>The <code><a href="/docs/linux/man/8-oqmgr/">oqmgr</a></code>(8) daemon maintains the following queues:</p>
-<dl>
-<dt><code>incoming</code></dt>
-<dd>Inbound mail from the network, or mail picked up by the local <code><a href="/docs/linux/man/8-pickup/">pickup</a></code>(8) agent from the <code>maildrop</code> directory.</dd>
-<dt><code>active</code></dt>
-<dd>Messages that the queue manager has opened for delivery. Only a limited number of messages is allowed to enter the <code>active</code> queue (leaky bucket strategy, for a fixed delivery rate).</dd>
-<dt><code>deferred</code></dt>
-<dd>Mail that could not be delivered upon the first attempt. The queue manager implements exponential backoff by doubling the time between delivery attempts.</dd>
-<dt><code>corrupt</code></dt>
-<dd>Unreadable or damaged queue files are moved here for inspection.</dd>
-<dt><code>hold</code></dt>
-<dd>Messages that are kept &quot;on hold&quot; are kept here until someone sets them free.</dd></dl>
-<h2>Delivery Status Reports</h2>
-<p>The <code><a href="/docs/linux/man/8-oqmgr/">oqmgr</a></code>(8) daemon keeps an eye on per-message delivery status reports in the following directories. Each status report file has the same name as the corresponding message file:</p>
-<dl>
-<dt><code>bounce</code></dt>
-<dd>Per-recipient status information about why mail is bounced. These files are maintained by the <code><a href="/docs/linux/man/8-bounce/">bounce</a></code>(8) daemon.</dd>
-<dt><code>defer</code></dt>
-<dd>Per-recipient status information about why mail is delayed. These files are maintained by the <code><a href="/docs/linux/man/8-defer/">defer</a></code>(8) daemon.</dd>
-<dt><code>trace</code></dt>
-<dd>Per-recipient status information as requested with the Postfix &quot;<code>sendmail -v</code>&quot; or &quot;<code>sendmail -bv</code>&quot; command. These files are maintained by the <code><a href="/docs/linux/man/8-trace/">trace</a></code>(8) daemon.</dd></dl>
-<p> The <code><a href="/docs/linux/man/8-oqmgr/">oqmgr</a></code>(8) daemon is responsible for asking the <code><a href="/docs/linux/man/8-bounce/">bounce</a></code>(8), <code><a href="/docs/linux/man/8-defer/">defer</a></code>(8) or <code><a href="/docs/linux/man/8-trace/">trace</a></code>(8) daemons to send delivery reports.</p>
-<h2>Strategies</h2>
+<p>oqmgr – old Postfix queue manager</p> <h2>SYNOPSIS</h2>
+<pre><code>oqmgr [generic Postfix daemon options]</code></pre><h2>DESCRIPTION</h2><p>The <b><a href="/docs/linux/man/8-oqmgr/">oqmgr</a></b>(8) daemon awaits the arrival of incoming mail and arranges for its delivery via Postfix delivery processes. The actual mail routing strategy is delegated to the <b><a href="/docs/linux/man/8-trivial-rewrite/">trivial-rewrite</a></b>(8) daemon. This program expects to be run from the <b><a href="/docs/linux/man/8-master/">master</a></b>(8) process manager.</p>
+<p>Mail addressed to the local <b>double-bounce</b> address is logged and discarded. This stops potential loops caused by undeliverable bounce notifications.</p> <h2>MAIL QUEUES</h2>
+<pre></pre>
+<p>The <b><a href="/docs/linux/man/8-oqmgr/">oqmgr</a></b>(8) daemon maintains the following queues:</p>
+<dl> 
+<dt><b>incoming</b></dt> 
+<dd>Inbound mail from the network, or mail picked up by the local <b><a href="/docs/linux/man/8-pickup/">pickup</a></b>(8) agent from the <b>maildrop</b> directory.</dd> 
+<dt><b>active</b></dt> 
+<dd>Messages that the queue manager has opened for delivery. Only a limited number of messages is allowed to enter the <b>active</b> queue (leaky bucket strategy, for a fixed delivery rate).</dd> 
+<dt><b>deferred</b></dt> 
+<dd>Mail that could not be delivered upon the first attempt. The queue manager implements exponential backoff by doubling the time between delivery attempts.</dd> 
+<dt><b>corrupt</b></dt> 
+<dd>Unreadable or damaged queue files are moved here for inspection.</dd> 
+<dt><b>hold</b></dt> 
+<dd>Messages that are kept &quot;on hold&quot; are kept here until someone sets them free.</dd>
+</dl> <h2>DELIVERY STATUS REPORTS</h2>
+<pre></pre>
+<p>The <b><a href="/docs/linux/man/8-oqmgr/">oqmgr</a></b>(8) daemon keeps an eye on per-message delivery status reports in the following directories. Each status report file has the same name as the corresponding message file:</p>
+<dl> 
+<dt><b>bounce</b></dt> 
+<dd>Per-recipient status information about why mail is bounced. These files are maintained by the <b><a href="/docs/linux/man/8-bounce/">bounce</a></b>(8) daemon.</dd> 
+<dt><b>defer</b></dt> 
+<dd>Per-recipient status information about why mail is delayed. These files are maintained by the <b><a href="/docs/linux/man/8-defer/">defer</a></b>(8) daemon.</dd> 
+<dt><b>trace</b></dt> 
+<dd>Per-recipient status information as requested with the Postfix &quot;<b>sendmail -v</b>&quot; or &quot;<b>sendmail -bv</b>&quot; command. These files are maintained by the <b><a href="/docs/linux/man/8-trace/">trace</a></b>(8) daemon.</dd>
+</dl>
+<p>The <b><a href="/docs/linux/man/8-oqmgr/">oqmgr</a></b>(8) daemon is responsible for asking the <b><a href="/docs/linux/man/8-bounce/">bounce</a></b>(8), <b><a href="/docs/linux/man/8-defer/">defer</a></b>(8) or <b><a href="/docs/linux/man/8-trace/">trace</a></b>(8) daemons to send delivery reports.</p> <h2>STRATEGIES</h2>
+<pre></pre>
 <p>The queue manager implements a variety of strategies for either opening queue files (input) or for message delivery (output).</p>
-<dl>
-<dt><code>leaky bucket</code></dt>
-<dd>This strategy limits the number of messages in the <code>active</code> queue and prevents the queue manager from running out of memory under heavy load.</dd>
-<dt><code>fairness</code></dt>
-<dd>When the <code>active</code> queue has room, the queue manager takes one message from the <code>incoming</code> queue and one from the <code>deferred</code> queue. This prevents a large mail backlog from blocking the delivery of new mail.</dd>
-<dt><code>slow start</code></dt>
-<dd>This strategy eliminates &quot;thundering herd&quot; problems by slowly adjusting the number of parallel deliveries to the same destination.</dd>
-<dt><code>round robin</code></dt>
-<dd>The queue manager sorts delivery requests by destination. Round-robin selection prevents one destination from dominating deliveries to other destinations.</dd>
-<dt><code>exponential backoff</code></dt>
-<dd>Mail that cannot be delivered upon the first attempt is deferred. The time interval between delivery attempts is doubled after each attempt.</dd>
-<dt><code>destination status cache</code></dt>
-<dd>The queue manager avoids unnecessary delivery attempts by maintaining a short-term, in-memory list of unreachable destinations.</dd></dl>
-<h2>Triggers</h2>
+<dl> 
+<dt><b>leaky bucket</b></dt> 
+<dd>This strategy limits the number of messages in the <b>active</b> queue and prevents the queue manager from running out of memory under heavy load.</dd> 
+<dt><b>fairness</b></dt> 
+<dd>When the <b>active</b> queue has room, the queue manager takes one message from the <b>incoming</b> queue and one from the <b>deferred</b> queue. This prevents a large mail backlog from blocking the delivery of new mail.</dd> 
+<dt><b>slow start</b></dt> 
+<dd>This strategy eliminates &quot;thundering herd&quot; problems by slowly adjusting the number of parallel deliveries to the same destination.</dd> 
+<dt><b>round robin</b></dt> 
+<dd>The queue manager sorts delivery requests by destination. Round-robin selection prevents one destination from dominating deliveries to other destinations.</dd> 
+<dt><b>exponential backoff</b></dt> 
+<dd>Mail that cannot be delivered upon the first attempt is deferred. The time interval between delivery attempts is doubled after each attempt.</dd> 
+<dt><b>destination status cache</b></dt> 
+<dd>The queue manager avoids unnecessary delivery attempts by maintaining a short-term, in-memory list of unreachable destinations.</dd>
+</dl> <h2>TRIGGERS</h2>
+<pre></pre>
 <p>On an idle system, the queue manager waits for the arrival of trigger events, or it waits for a timer to go off. A trigger is a one-byte message. Depending on the message received, the queue manager performs one of the following actions (the message is followed by the symbolic constant used internally by the software):</p>
-<dl>
-<dt><code>D (QMGR_REQ_SCAN_DEFERRED)</code></dt>
-<dd>Start a deferred queue scan. If a deferred queue scan is already in progress, that scan will be restarted as soon as it finishes.</dd>
-<dt><code>I (QMGR_REQ_SCAN_INCOMING)</code></dt>
-<dd>Start an incoming queue scan. If an incoming queue scan is already in progress, that scan will be restarted as soon as it finishes.</dd>
-<dt><code>A (QMGR_REQ_SCAN_ALL)</code></dt>
-<dd>Ignore deferred queue file time stamps. The request affects the next deferred queue scan.</dd>
-<dt><code>F (QMGR_REQ_FLUSH_DEAD)</code></dt>
-<dd>Purge all information about dead transports and destinations.</dd>
-<dt><code>W (TRIGGER_REQ_WAKEUP)</code></dt>
-<dd>Wakeup call, This is used by the master server to instantiate servers that should not go away forever. The action is to start an incoming queue scan.</dd></dl>
-<p> The <code><a href="/docs/linux/man/8-oqmgr/">oqmgr</a></code>(8) daemon reads an entire buffer worth of triggers. Multiple identical trigger requests are collapsed into one, and trigger requests are sorted so that <code>A</code> and <code>F</code> precede <code>D</code> and <code>I</code>. Thus, in order to force a deferred queue run, one would request <code>A F D</code>; in order to notify the queue manager of the arrival of new mail one would request <code>I</code>.</p>
-<h2>Standards</h2>
+<dl> 
+<dt><b>D (QMGR_REQ_SCAN_DEFERRED)</b></dt> 
+<dd>Start a deferred queue scan. If a deferred queue scan is already in progress, that scan will be restarted as soon as it finishes.</dd> 
+<dt><b>I (QMGR_REQ_SCAN_INCOMING)</b></dt> 
+<dd>Start an incoming queue scan. If an incoming queue scan is already in progress, that scan will be restarted as soon as it finishes.</dd> 
+<dt><b>A (QMGR_REQ_SCAN_ALL)</b></dt> 
+<dd>Ignore deferred queue file time stamps. The request affects the next deferred queue scan.</dd> 
+<dt><b>F (QMGR_REQ_FLUSH_DEAD)</b></dt> 
+<dd>Purge all information about dead transports and destinations.</dd> 
+<dt><b>W (TRIGGER_REQ_WAKEUP)</b></dt> 
+<dd>Wakeup call, This is used by the master server to instantiate servers that should not go away forever. The action is to start an incoming queue scan.</dd>
+</dl>
+<p>The <b><a href="/docs/linux/man/8-oqmgr/">oqmgr</a></b>(8) daemon reads an entire buffer worth of triggers. Multiple identical trigger requests are collapsed into one, and trigger requests are sorted so that <b>A</b> and <b>F</b> precede <b>D</b> and <b>I</b>. Thus, in order to force a deferred queue run, one would request <b>A F D</b>; in order to notify the queue manager of the arrival of new mail one would request <b>I</b>.</p> <h2>STANDARDS</h2>
 <pre>RFC 3463 (Enhanced status codes)
-RFC 3464 (Delivery status notifications)</pre>
-<h2>Security</h2>
-<p>The <code><a href="/docs/linux/man/8-oqmgr/">oqmgr</a></code>(8) daemon is not security sensitive. It reads single-character messages from untrusted local users, and thus may be susceptible to denial of service attacks. The <code><a href="/docs/linux/man/8-oqmgr/">oqmgr</a></code>(8) daemon does not talk to the outside world, and it can be run at fixed low privilege in a chrooted environment.</p>
-<h2>Diagnostics</h2>
-<p>Problems and transactions are logged to the <code>syslog</code>(8) daemon. Corrupted message files are saved to the <code>corrupt</code> queue for further inspection. </p>
-<p> Depending on the setting of the <code>notify_classes</code> parameter, the postmaster is notified of bounces and of other trouble.</p>
-<h2>Bugs</h2>
-<p>A single queue manager process has to compete for disk access with multiple front-end processes such as <code><a href="/docs/linux/man/8-cleanup/">cleanup</a></code>(8). A sudden burst of inbound mail can negatively impact outbound delivery rates.</p>
-<h2>Configuration Parameters</h2>
-<p>Changes to <code>main.cf</code> are not picked up automatically, as <code><a href="/docs/linux/man/8-oqmgr/">oqmgr</a></code>(8) is a persistent process. Use the command &quot;<code>postfix reload</code>&quot; after a configuration change. </p>
-<p> The text below provides only a parameter summary. See <code><a href="/docs/linux/man/5-postconf/">postconf</a></code>(5) for more details including examples. </p>
-<p> In the text below, <i>transport</i> is the first field in a <code>master.cf</code> entry.</p>
-<h2>Compatibility Controls</h2>
+RFC 3464 (Delivery status notifications)</pre> <h2>SECURITY</h2>
+<pre></pre>
+<p>The <b><a href="/docs/linux/man/8-oqmgr/">oqmgr</a></b>(8) daemon is not security sensitive. It reads single-character messages from untrusted local users, and thus may be susceptible to denial of service attacks. The <b><a href="/docs/linux/man/8-oqmgr/">oqmgr</a></b>(8) daemon does not talk to the outside world, and it can be run at fixed low privilege in a chrooted environment.</p> <h2>DIAGNOSTICS</h2><p>Problems and transactions are logged to the <b>syslogd</b>(8) or <b>postlogd</b>(8) daemon. Corrupted message files are saved to the <b>corrupt</b> queue for further inspection.</p>
+<p>Depending on the setting of the <b>notify_classes</b> parameter, the postmaster is notified of bounces and of other trouble.</p> <h2>BUGS</h2><p>A single queue manager process has to compete for disk access with multiple front-end processes such as <b><a href="/docs/linux/man/8-cleanup/">cleanup</a></b>(8). A sudden burst of inbound mail can negatively impact outbound delivery rates.</p> <h2>CONFIGURATION PARAMETERS</h2>
+<pre></pre>
+<p>Changes to <b>main.cf</b> are not picked up automatically, as <b><a href="/docs/linux/man/8-oqmgr/">oqmgr</a></b>(8) is a persistent process. Use the command &quot;<b>postfix reload</b>&quot; after a configuration change.</p>
+<p>The text below provides only a parameter summary. See <b><a href="/docs/linux/man/5-postconf/">postconf</a></b>(5) for more details including examples.</p>
+<p>In the text below, <i>transport</i> is the first field in a <b>master.cf</b> entry.</p> <h2>COMPATIBILITY CONTROLS</h2>
+<pre></pre>
 <p>Available before Postfix version 2.5:</p>
-<dl>
-<dt><code>allow_min_user (no)</code></dt>
-<dd>Allow a sender or recipient address to have `-&#8216; as the first character.</dd></dl>
-<p> Available with Postfix version 2.7 and later:</p>
-<dl>
-<dt><code>default_filter_nexthop (empty)</code></dt>
-<dd>When a content_filter or FILTER request specifies no explicit next-hop destination, use $default_filter_nexthop instead; when that value is empty, use the domain in the recipient address.</dd></dl>
-<h2>Active Queue Controls</h2>
-<dl>
-<dt><code>qmgr_clog_warn_time (300s)</code></dt>
-<dd>The minimal delay between warnings that a specific destination is clogging up the Postfix active queue.</dd>
-<dt><code>qmgr_message_active_limit (20000)</code></dt>
-<dd>The maximal number of messages in the active queue.</dd>
-<dt><code>qmgr_message_recipient_limit (20000)</code></dt>
-<dd>The maximal number of recipients held in memory by the Postfix queue manager, and the maximal size of the short-term, in-memory &quot;dead&quot; destination status cache.</dd></dl>
-<h2>Delivery Concurrency Controls</h2>
-<dl>
-<dt><code>qmgr_fudge_factor (100)</code></dt>
-<dd>Obsolete feature: the percentage of delivery resources that a busy mail system will use up for delivery of a large mailing list message.</dd>
-<dt><code>initial_destination_concurrency (5)</code></dt>
-<dd>The initial per-destination concurrency level for parallel delivery to the same destination.</dd>
-<dt><code>default_destination_concurrency_limit (20)</code></dt>
-<dd>The default maximal number of parallel deliveries to the same destination.</dd>
-<dt><i>transport</i><code>_destination_concurrency_limit ($default_destination_concurrency_limit)</code></dt>
-<dd>Idem, for delivery via the named message <i>transport</i>.</dd></dl>
-<p> Available in Postfix version 2.5 and later:</p>
-<dl>
-<dt><i>transport</i><code>_initial_destination_concurrency ($initial_destination_concurrency)</code></dt>
-<dd>Initial concurrency for delivery via the named message <i>transport</i>.</dd>
-<dt><code>default_destination_concurrency_failed_cohort_limit (1)</code></dt>
-<dd>How many pseudo-cohorts must suffer connection or handshake failure before a specific destination is considered unavailable (and further delivery is suspended).</dd>
-<dt><i>transport</i><code>_destination_concurrency_failed_cohort_limit ($default_destination_concurrency_failed_cohort_limit)</code></dt>
-<dd>Idem, for delivery via the named message <i>transport</i>.</dd>
-<dt><code>default_destination_concurrency_negative_feedback (1)</code></dt>
-<dd>The per-destination amount of delivery concurrency negative feedback, after a delivery completes with a connection or handshake failure.</dd>
-<dt><i>transport</i><code>_destination_concurrency_negative_feedback ($default_destination_concurrency_negative_feedback)</code></dt>
-<dd>Idem, for delivery via the named message <i>transport</i>.</dd>
-<dt><code>default_destination_concurrency_positive_feedback (1)</code></dt>
-<dd>The per-destination amount of delivery concurrency positive feedback, after a delivery completes without connection or handshake failure.</dd>
-<dt><i>transport</i><code>_destination_concurrency_positive_feedback ($default_destination_concurrency_positive_feedback)</code></dt>
-<dd>Idem, for delivery via the named message <i>transport</i>.</dd>
-<dt><code>destination_concurrency_feedback_debug (no)</code></dt>
-<dd>Make the queue manager&#8217;s feedback algorithm verbose for performance analysis purposes.</dd></dl>
-<h2>Recipient Scheduling Controls</h2>
-<dl>
-<dt><code>default_destination_recipient_limit (50)</code></dt>
-<dd>The default maximal number of recipients per message delivery.</dd>
-<dt><i>transport</i><code>_destination_recipient_limit</code></dt>
-<dd>Idem, for delivery via the named message <i>transport</i>.</dd></dl>
-<h2>Other Resource And Rate Controls</h2>
-<dl>
-<dt><code>minimal_backoff_time (300s)</code></dt>
-<dd>The minimal time between attempts to deliver a deferred message; prior to Postfix 2.4 the default value was 1000s.</dd>
-<dt><code>maximal_backoff_time (4000s)</code></dt>
-<dd>The maximal time between attempts to deliver a deferred message.</dd>
-<dt><code>maximal_queue_lifetime (5d)</code></dt>
-<dd>The maximal time a message is queued before it is sent back as undeliverable.</dd>
-<dt><code>queue_run_delay (300s)</code></dt>
-<dd>The time between deferred queue scans by the queue manager; prior to Postfix 2.4 the default value was 1000s.</dd>
-<dt><code>transport_retry_time (60s)</code></dt>
-<dd>The time between attempts by the Postfix queue manager to contact a malfunctioning message delivery transport.</dd></dl>
-<p> Available in Postfix version 2.1 and later:</p>
-<dl>
-<dt><code>bounce_queue_lifetime (5d)</code></dt>
-<dd>The maximal time a bounce message is queued before it is considered undeliverable.</dd></dl>
-<p> Available in Postfix version 2.5 and later:</p>
-<dl>
-<dt><code>default_destination_rate_delay (0s)</code></dt>
-<dd>The default amount of delay that is inserted between individual deliveries to the same destination; the resulting behavior depends on the value of the corresponding per-destination recipient limit.</dd>
-<dt><i>transport</i><code>_destination_rate_delay $default_destination_rate_delay</dt>
-<dd>Idem, for delivery via the named message </code><i>transport</i>.</dd></dl>
-<h2>Safety Controls</h2>
-<dl>
-<dt><code>qmgr_daemon_timeout (1000s)</code></dt>
-<dd>How much time a Postfix queue manager process may take to handle a request before it is terminated by a built-in watchdog timer.</dd>
-<dt><code>qmgr_ipc_timeout (60s)</code></dt>
-<dd>The time limit for the queue manager to send or receive information over an internal communication channel.</dd></dl>
-<h2>Miscellaneous Controls</h2>
-<dl>
-<dt><code>config_directory (see &#8216;postconf -d&#8217; output)</code></dt>
-<dd>The default location of the Postfix main.cf and master.cf configuration files.</dd>
-<dt><code>defer_transports (empty)</code></dt>
-<dd>The names of message delivery transports that should not deliver mail unless someone issues &quot;<code>sendmail -q</code>&quot; or equivalent.</dd>
-<dt><code>delay_logging_resolution_limit (2)</code></dt>
-<dd>The maximal number of digits after the decimal point when logging sub-second delay values.</dd>
-<dt><code>helpful_warnings (yes)</code></dt>
-<dd>Log warnings about problematic configuration settings, and provide helpful suggestions.</dd>
-<dt><code>process_id (read-only)</code></dt>
-<dd>The process ID of a Postfix command or daemon process.</dd>
-<dt><code>process_name (read-only)</code></dt>
-<dd>The process name of a Postfix command or daemon process.</dd>
-<dt><code>queue_directory (see &#8216;postconf -d&#8217; output)</code></dt>
-<dd>The location of the Postfix top-level queue directory.</dd>
-<dt><code>syslog_facility (mail)</code></dt>
-<dd>The syslog facility of Postfix logging.</dd>
-<dt><code>syslog_name (see &#8216;postconf -d&#8217; output)</code></dt>
-<dd>The mail system name that is prepended to the process name in syslog records, so that &quot;smtpd&quot; becomes, for example, &quot;postfix/smtpd&quot;.</dd></dl>
-<h2>Files</h2>
+<dl> 
+<dt><b>allow_min_user (no)</b></dt> 
+<dd>Allow a sender or recipient address to have `-' as the first character.</dd>
+</dl>
+<p>Available with Postfix version 2.7 and later:</p>
+<dl> 
+<dt><b>default_filter_nexthop (empty)</b></dt> 
+<dd>When a content_filter or FILTER request specifies no explicit next-hop destination, use $default_filter_nexthop instead; when that value is empty, use the domain in the recipient address.</dd>
+</dl> <h2>ACTIVE QUEUE CONTROLS</h2>
+<pre></pre>
+<dl> 
+<dt><b>qmgr_clog_warn_time (300s)</b></dt> 
+<dd>The minimal delay between warnings that a specific destination is clogging up the Postfix active queue.</dd> 
+<dt><b>qmgr_message_active_limit (20000)</b></dt> 
+<dd>The maximal number of messages in the active queue.</dd> 
+<dt><b>qmgr_message_recipient_limit (20000)</b></dt> 
+<dd>The maximal number of recipients held in memory by the Postfix queue manager, and the maximal size of the short-term, in-memory &quot;dead&quot; destination status cache.</dd>
+</dl> <h2>DELIVERY CONCURRENCY CONTROLS</h2>
+<pre></pre>
+<dl> 
+<dt><b>qmgr_fudge_factor (100)</b></dt> 
+<dd>Obsolete feature: the percentage of delivery resources that a busy mail system will use up for delivery of a large mailing list message.</dd> 
+<dt><b>initial_destination_concurrency (5)</b></dt> 
+<dd>The initial per-destination concurrency level for parallel delivery to the same destination.</dd> 
+<dt><b>default_destination_concurrency_limit (20)</b></dt> 
+<dd>The default maximal number of parallel deliveries to the same destination.</dd> 
+<dt><b>transport_destination_concurrency_limit ($default_destination_concurrency_limit)</b></dt> 
+<dd>A transport-specific override for the default_destination_concurrency_limit parameter value, where <i>transport</i> is the master.cf name of the message delivery transport.</dd>
+</dl>
+<p>Available in Postfix version 2.5 and later:</p>
+<dl> 
+<dt><b>transport_initial_destination_concurrency ($initial_destination_concurrency)</b></dt> 
+<dd>A transport-specific override for the initial_destination_concurrency parameter value, where <i>transport</i> is the master.cf name of the message delivery transport.</dd> 
+<dt><b>default_destination_concurrency_failed_cohort_limit (1)</b></dt> 
+<dd>How many pseudo-cohorts must suffer connection or handshake failure before a specific destination is considered unavailable (and further delivery is suspended).</dd> 
+<dt><b>transport_destination_concurrency_failed_cohort_limit ($default_destination_concurrency_failed_cohort_limit)</b></dt> 
+<dd>A transport-specific override for the default_destination_concurrency_failed_cohort_limit parameter value, where <i>transport</i> is the master.cf name of the message delivery transport.</dd> 
+<dt><b>default_destination_concurrency_negative_feedback (1)</b></dt> 
+<dd>The per-destination amount of delivery concurrency negative feedback, after a delivery completes with a connection or handshake failure.</dd> 
+<dt><b>transport_destination_concurrency_negative_feedback ($default_destination_concurrency_negative_feedback)</b></dt> 
+<dd>A transport-specific override for the default_destination_concurrency_negative_feedback parameter value, where <i>transport</i> is the master.cf name of the message delivery transport.</dd> 
+<dt><b>default_destination_concurrency_positive_feedback (1)</b></dt> 
+<dd>The per-destination amount of delivery concurrency positive feedback, after a delivery completes without connection or handshake failure.</dd> 
+<dt><b>transport_destination_concurrency_positive_feedback ($default_destination_concurrency_positive_feedback)</b></dt> 
+<dd>A transport-specific override for the default_destination_concurrency_positive_feedback parameter value, where <i>transport</i> is the master.cf name of the message delivery transport.</dd> 
+<dt><b>destination_concurrency_feedback_debug (no)</b></dt> 
+<dd>Make the queue manager's feedback algorithm verbose for performance analysis purposes.</dd>
+</dl> <h2>RECIPIENT SCHEDULING CONTROLS</h2>
+<pre></pre>
+<dl> 
+<dt><b>default_destination_recipient_limit (50)</b></dt> 
+<dd>The default maximal number of recipients per message delivery.</dd> 
+<dt><b>transport_destination_recipient_limit ($default_destination_recipient_limit)</b></dt> 
+<dd>A transport-specific override for the default_destination_recipient_limit parameter value, where <i>transport</i> is the master.cf name of the message delivery transport.</dd>
+</dl> <h2>OTHER RESOURCE AND RATE CONTROLS</h2>
+<pre></pre>
+<dl> 
+<dt><b>minimal_backoff_time (300s)</b></dt> 
+<dd>The minimal time between attempts to deliver a deferred message; prior to Postfix 2.4 the default value was 1000s.</dd> 
+<dt><b>maximal_backoff_time (4000s)</b></dt> 
+<dd>The maximal time between attempts to deliver a deferred message.</dd> 
+<dt><b>maximal_queue_lifetime (5d)</b></dt> 
+<dd>Consider a message as undeliverable, when delivery fails with a temporary error, and the time in the queue has reached the maximal_queue_lifetime limit.</dd> 
+<dt><b>queue_run_delay (300s)</b></dt> 
+<dd>The time between deferred queue scans by the queue manager; prior to Postfix 2.4 the default value was 1000s.</dd> 
+<dt><b>transport_retry_time (60s)</b></dt> 
+<dd>The time between attempts by the Postfix queue manager to contact a malfunctioning message delivery transport.</dd>
+</dl>
+<p>Available in Postfix version 2.1 and later:</p>
+<dl> 
+<dt><b>bounce_queue_lifetime (5d)</b></dt> 
+<dd>Consider a bounce message as undeliverable, when delivery fails with a temporary error, and the time in the queue has reached the bounce_queue_lifetime limit.</dd>
+</dl>
+<p>Available in Postfix version 2.5 and later:</p>
+<dl> 
+<dt><b>default_destination_rate_delay (0s)</b></dt> 
+<dd>The default amount of delay that is inserted between individual message deliveries to the same destination and over the same message delivery transport.</dd> 
+<dt><b>transport_destination_rate_delay ($default_destination_rate_delay)</b></dt> 
+<dd>A transport-specific override for the default_destination_rate_delay parameter value, where <i>transport</i> is the master.cf name of the message delivery transport.</dd>
+</dl>
+<p>Available in Postfix version 3.1 and later:</p>
+<dl> 
+<dt><b>default_transport_rate_delay (0s)</b></dt> 
+<dd>The default amount of delay that is inserted between individual message deliveries over the same message delivery transport, regardless of destination.</dd> 
+<dt><b>transport_transport_rate_delay ($default_transport_rate_delay)</b></dt> 
+<dd>A transport-specific override for the default_transport_rate_delay parameter value, where the initial <i>transport</i> in the parameter name is the master.cf name of the message delivery transport.</dd>
+</dl> <h2>SAFETY CONTROLS</h2>
+<pre></pre>
+<dl> 
+<dt><b>qmgr_daemon_timeout (1000s)</b></dt> 
+<dd>How much time a Postfix queue manager process may take to handle a request before it is terminated by a built-in watchdog timer.</dd> 
+<dt><b>qmgr_ipc_timeout (60s)</b></dt> 
+<dd>The time limit for the queue manager to send or receive information over an internal communication channel.</dd>
+</dl>
+<p>Available in Postfix version 3.1 and later:</p>
+<dl> 
+<dt><b>address_verify_pending_request_limit (see 'postconf -d' output)</b></dt> 
+<dd>A safety limit that prevents address verification requests from overwhelming the Postfix queue.</dd>
+</dl> <h2>MISCELLANEOUS CONTROLS</h2>
+<pre></pre>
+<dl> 
+<dt><b>config_directory (see 'postconf -d' output)</b></dt> 
+<dd>The default location of the Postfix main.cf and master.cf configuration files.</dd> 
+<dt><b>defer_transports (empty)</b></dt> 
+<dd>The names of message delivery transports that should not deliver mail unless someone issues &quot;<b>sendmail -q</b>&quot; or equivalent.</dd> 
+<dt><b>delay_logging_resolution_limit (2)</b></dt> 
+<dd>The maximal number of digits after the decimal point when logging delay values.</dd> 
+<dt><b>helpful_warnings (yes)</b></dt> 
+<dd>Log warnings about problematic configuration settings, and provide helpful suggestions.</dd> 
+<dt><b>process_id (read-only)</b></dt> 
+<dd>The process ID of a Postfix command or daemon process.</dd> 
+<dt><b>process_name (read-only)</b></dt> 
+<dd>The process name of a Postfix command or daemon process.</dd> 
+<dt><b>queue_directory (see 'postconf -d' output)</b></dt> 
+<dd>The location of the Postfix top-level queue directory.</dd> 
+<dt><b>syslog_facility (mail)</b></dt> 
+<dd>The syslog facility of Postfix logging.</dd> 
+<dt><b>syslog_name (see 'postconf -d' output)</b></dt> 
+<dd>A prefix that is prepended to the process name in syslog records, so that, for example, &quot;smtpd&quot; becomes &quot;prefix/smtpd&quot;.</dd>
+</dl>
+<p>Available in Postfix version 3.0 and later:</p>
+<dl> 
+<dt><b>confirm_delay_cleared (no)</b></dt> 
+<dd>After sending a &quot;your message is delayed&quot; notification, inform the sender when the delay clears up.</dd>
+</dl>
+<p>Available in Postfix 3.3 and later:</p>
+<dl> 
+<dt><b>service_name (read-only)</b></dt> 
+<dd>The master.cf service name of a Postfix daemon process.</dd>
+</dl>
+<p>Available in Postfix 3.5 and later:</p>
+<dl> 
+<dt><b>info_log_address_format (external)</b></dt> 
+<dd>The email address form that will be used in non-debug logging (info, warning, etc.).</dd>
+</dl> <h2>FILES</h2>
 <pre>/var/spool/postfix/incoming, incoming queue
 /var/spool/postfix/active, active queue
 /var/spool/postfix/deferred, deferred queue
 /var/spool/postfix/bounce, non-delivery status
 /var/spool/postfix/defer, non-delivery status
-/var/spool/postfix/trace, delivery status</pre>
-<h2>See Also</h2>
-<pre><a href="//www.systutorials.com/docs/linux/man/8-trivial-rewrite/">trivial-rewrite</a>(8), address routing
-<a href="//www.systutorials.com/docs/linux/man/8-bounce/">bounce</a>(8), delivery status reports
-<a href="//www.systutorials.com/docs/linux/man/5-postconf/">postconf</a>(5), configuration parameters
-<a href="//www.systutorials.com/docs/linux/man/5-master/">master</a>(5), generic daemon options
-<a href="//www.systutorials.com/docs/linux/man/8-master/">master</a>(8), process manager
-syslogd(8), system logging</pre>
-<h2>Readme Files</h2>
-<p>Use &quot;<code>postconf readme_directory</code>&quot; or &quot;<code>postconf html_directory</code>&quot; to locate this information. </p>
-<pre>QSHAPE_README, Postfix queue analysis</pre>
-<h2>License</h2>
-<p>The Secure Mailer license must be distributed with this software.</p>
-<h2>Author(S)</h2>
+/var/spool/postfix/trace, delivery status</pre> <h2>SEE ALSO</h2>
+<pre>trivial-rewrite(8), address routing
+bounce(8), delivery status reports
+postconf(5), configuration parameters
+master(5), generic daemon options
+master(8), process manager
+postlogd(8), Postfix logging
+syslogd(8), system logging</pre> <h2>README FILES</h2>
+<pre></pre>
+<p>Use &quot;<b>postconf readme_directory</b>&quot; or &quot;<b>postconf html_directory</b>&quot; to locate this information.</p>
+<pre>QSHAPE_README, Postfix queue analysis</pre> <h2>LICENSE</h2>
+<pre></pre>
+<p>The Secure Mailer license must be distributed with this software.</p> <h2>AUTHOR(S)</h2>
 <pre>Wietse Venema
 IBM T.J. Watson Research
 P.O. Box 704
-Yorktown Heights, NY 10598, USA</pre>
+Yorktown Heights, NY 10598, USA
+Wietse Venema
+Google, Inc.
+111 8th Avenue
+New York, NY 10011, USA</pre>
