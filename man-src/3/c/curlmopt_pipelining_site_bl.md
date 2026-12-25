@@ -4,31 +4,30 @@ name: "curlmopt_pipelining_site_bl"
 section: "3"
 letter: "c"
 url: "/docs/linux/man/3-curlmopt_pipelining_site_bl/"
-description: "CURLMOPT_PIPELINING_SITE_BL – pipelining host blacklist"
+description: "curlmopt_pipelining_site_bl – pipelining host block list"
 ---
 
-<p>CURLMOPT_PIPELINING_SITE_BL &#8211; pipelining host blacklist</p>
-<h2>Synopsis</h2>
-<p>#include &lt;curl/curl.h&gt; </p>
-<p> CURLMcode curl_multi_setopt(CURLM *handle, CURLMOPT_PIPELINING_SITE_BL, char **hosts);</p>
-<h2>Description</h2>
-<p>Pass a <code>hosts</code> array of char *, ending with a NULL entry. This is a list of sites that are blacklisted from pipelining, i.e sites that are known to not support HTTP pipelining. The array is copied by libcurl. </p>
-<p> Pass a NULL pointer to clear the blacklist.</p>
-<h2>Default</h2>
-<p>The default value is NULL, which means that there is no blacklist.</p>
-<h2>Protocols</h2>
-<p>HTTP(S)</p>
-<h2>Example</h2>
-<pre> site_blacklist[] =
- {
- &quot;<a rel="nofollow" href="http://www.haxx.se">www.haxx.se</a>&quot;,
- &quot;<a rel="nofollow" href="http://www.example.com">www.example.com</a>:1234&quot;,
- NULL
- };
- curl_multi_setopt(m, CURLMOPT_PIPELINE_SITE_BL, site_blacklist);</pre>
-<h2>Availability</h2>
-<p>Added in 7.30.0</p>
-<h2>Return Value</h2>
-<p>Returns CURLM_OK if the option is supported, and CURLM_UNKNOWN_OPTION if not.</p>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/3-curlmopt_pipelining/">CURLMOPT_PIPELINING</a></code>(3), <code><a href="/docs/linux/man/3-curlmopt_pipelining_server_bl/">CURLMOPT_PIPELINING_SERVER_BL</a></code>(3),</p>
+<p>CURLMOPT_PIPELINING_SITE_BL – pipelining host block list</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;curl/curl.h&gt;
+CURLMcode curl_multi_setopt(CURLM *handle, CURLMOPT_PIPELINING_SITE_BL,
+                            char **hosts);</code></pre><h2>DESCRIPTION</h2>
+<p>No function since pipelining was removed in 7.62.0.</p>
+<p>Pass a <b>hosts</b> array of char *, ending with a NULL entry. This is a list of sites that are blocked from pipelining, i.e sites that are known to not support HTTP pipelining. The array is copied by libcurl.</p>
+<p>Pass a NULL pointer to clear the block list.</p> <h2>DEFAULT</h2>
+<p>NULL, which means that there is no block list.</p> <h2>PROTOCOLS</h2>
+<p>This functionality affects http only</p> <h2>EXAMPLE</h2>
+<pre>static char *site_block_list[] =
+{
+  &quot;www.haxx.se&quot;,
+  &quot;www.example.com:1234&quot;,
+  NULL
+};
+int main(void)
+{
+  CURLM *m = curl_multi_init();
+  curl_multi_setopt(m, CURLMOPT_PIPELINING_SITE_BL, site_block_list);
+}</pre> <h2>AVAILABILITY</h2>
+<p>Added in curl 7.30.0</p> <h2>RETURN VALUE</h2>
+<p><i><a href="/docs/linux/man/3-curl_multi_setopt/">curl_multi_setopt</a>(3)</i> returns a CURLMcode indicating success or error.</p>
+<p>CURLM_OK (0) means everything was OK, non-zero means an error occurred, see <i><a href="/docs/linux/man/3-libcurl-errors/">libcurl-errors</a>(3)</i>.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/3-curlmopt_pipelining/">CURLMOPT_PIPELINING</a></b>(3), <b><a href="/docs/linux/man/3-curlmopt_pipelining_server_bl/">CURLMOPT_PIPELINING_SERVER_BL</a></b>(3)</p>

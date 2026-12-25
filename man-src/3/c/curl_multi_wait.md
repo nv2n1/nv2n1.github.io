@@ -5,43 +5,59 @@ name: "curl_multi_wait"
 section: "3"
 letter: "c"
 url: "/docs/linux/man/3-curl_multi_wait/"
-description: "curl_multi_wait – polls on all easy handles in a multi handle"
+description: "curl_multi_wait – poll on all easy handles in a multi handle"
 ---
 
-<p> curl_multi_wait &#8211; polls on all easy handles in a multi handle</p>
-<h2>SYNOPSIS</h2>
-<pre><code>
-#include &lt;curl/curl.h&gt;
+<p>curl_multi_wait – poll on all easy handles in a multi handle</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;curl/curl.h&gt;
 CURLMcode curl_multi_wait(CURLM *multi_handle,
                           struct curl_waitfd extra_fds[],
                           unsigned int extra_nfds,
                           int timeout_ms,
-                          int *numfds);
-</code></pre>
-<h2>DESCRIPTION</h2>
-<p> This function polls on all file descriptors used by the curl easy handles contained in the given multi handle set. It will block until activity is detected on at least one of the handles or <i>timeout_ms</i> has passed. Alternatively, if the multi handle has a pending internal timeout that has a shorter expiry time than <i>timeout_ms</i>, that shorter time will be used instead to make sure timeout accuracy is reasonably kept. </p>
-<p> The calling application may pass additional curl_waitfd structures which are similar to <i><a href="/docs/linux/man/2-poll/">poll</a>(2)</i>&#8216;s pollfd structure to be waited on in the same call. </p>
-<p> On completion, if <i>numfds</i> is supplied, it will be populated with the number of file descriptors on which interesting events occured. </p>
-<p> If no extra file descriptors are provided and libcurl has no file descriptor to offer to wait for, this function will return immediately. </p>
-<p> This function is encouraged to be used instead of select(3) when using the multi interface to allow applications to easier circumvent the common problem with 1024 maximum file descriptors.</p>
-<h2>curl_waitfd</h2>
-<pre><code>
-struct curl_waitfd {
-    curl_socket_t fd;
-    short events;
-    short revents;
-};
-</code></pre>
-<dl>
-<dt>CURL_WAIT_POLLIN</dt>
-<dd> Bit flag to curl_waitfd.events indicating the socket should poll on read events such as new data received.</dd>
-<dt>CURL_WAIT_POLLPRI</dt>
-<dd> Bit flag to curl_waitfd.events indicating the socket should poll on high priority read events such as out of band data.</dd>
-<dt>CURL_WAIT_POLLOUT</dt>
-<dd> Bit flag to curl_waitfd.events indicating the socket should poll on write events such as the socket being clear to write without blocking.</dd></dl>
-<h2>RETURN VALUE</h2>
-<p> CURLMcode type, general libcurl multi interface error code. See <i><a href="/docs/linux/man/3-libcurl-errors/">libcurl-errors</a>(3)</i></p>
-<h2>AVAILABILITY</h2>
-<p> This function was added in libcurl 7.28.0.</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/3-curl_multi_fdset/">curl_multi_fdset</a></code>(3), <code><a href="/docs/linux/man/3-curl_multi_perform/">curl_multi_perform</a></code>(3) </p>
+                          int *numfds);</code></pre><h2>DESCRIPTION</h2>
+<p><i><a href="/docs/linux/man/3-curl_multi_wait/">curl_multi_wait</a>(3)</i> polls all file descriptors used by the curl easy handles contained in the given multi handle set. It blocks until activity is detected on at least one of the handles or <i>timeout_ms</i> has passed. Alternatively, if the multi handle has a pending internal timeout that has a shorter expiry time than <i>timeout_ms</i>, that shorter time is being used instead to make sure timeout accuracy is reasonably kept.</p>
+<p>The calling application may pass additional <i>curl_waitfd</i> structures which are similar to <i><a href="/docs/linux/man/2-poll/">poll</a>(2)</i>'s <i>pollfd</i> structure to be waited on in the same call.</p>
+<p>On completion, if <i>numfds</i> is non-NULL, it gets populated with the total number of file descriptors on which interesting events occurred. This number can include both libcurl internal descriptors as well as descriptors provided in <i>extra_fds</i>.</p>
+<p>If no extra file descriptors are provided and libcurl has no file descriptor to offer to wait for, this function returns immediately. (Consider using <i>curl_multi_poll(3)</i> to avoid this behavior.)</p>
+<p>This function is encouraged to be used instead of <a href="/docs/linux/man/3-select/">select</a>(3) when using the multi interface to allow applications to easier circumvent the common problem with 1024 maximum file descriptors.</p> <h2>curl_waitfd</h2>
+<pre>struct curl_waitfd {
+  curl_socket_t fd;
+  short events;
+  short revents;
+};</pre>
+<dl> 
+<dt>CURL_WAIT_POLLIN</dt> 
+<dd>Bit flag to <i>curl_waitfd.events</i> indicating the socket should poll on read events such as new data received.</dd> 
+<dt>CURL_WAIT_POLLPRI</dt> 
+<dd>Bit flag to <i>curl_waitfd.events</i> indicating the socket should poll on high priority read events such as out of band data.</dd> 
+<dt>CURL_WAIT_POLLOUT</dt> 
+<dd>Bit flag to <i>curl_waitfd.events</i> indicating the socket should poll on write events such as the socket being clear to write without blocking.</dd>
+</dl> <h2>PROTOCOLS</h2>
+<p>This functionality affects all supported protocols</p> <h2>EXAMPLE</h2>
+<pre>int main(void)
+{
+  CURL *easy;
+  CURLM *multi = curl_multi_init();
+  int still_running;
+  easy = curl_easy_init();
+  /* add the individual easy handle */
+  curl_multi_add_handle(multi, easy);
+  do {
+    CURLMcode mresult;
+    int numfds;
+    mresult = curl_multi_perform(multi, &amp;still_running);
+    if(mresult == CURLM_OK) {
+      /* wait for activity, timeout or &quot;nothing&quot; */
+      mresult = curl_multi_wait(multi, NULL, 0, 1000, &amp;numfds);
+    }
+    if(mresult != CURLM_OK) {
+      fprintf(stderr, &quot;curl_multi failed, code %d.\n&quot;, mresult);
+      break;
+    }
+  } while(still_running);
+  curl_multi_remove_handle(multi, easy);
+}</pre> <h2>AVAILABILITY</h2>
+<p>Added in curl 7.28.0</p> <h2>RETURN VALUE</h2>
+<p>This function returns a CURLMcode indicating success or error.</p>
+<p>CURLM_OK (0) means everything was OK, non-zero means an error occurred, see <i><a href="/docs/linux/man/3-libcurl-errors/">libcurl-errors</a>(3)</i>.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/3-curl_multi_fdset/">curl_multi_fdset</a></b>(3), <b><a href="/docs/linux/man/3-curl_multi_perform/">curl_multi_perform</a></b>(3), <b>curl_multi_poll</b>(3)</p>

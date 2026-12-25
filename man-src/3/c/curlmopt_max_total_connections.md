@@ -4,24 +4,26 @@ name: "curlmopt_max_total_connections"
 section: "3"
 letter: "c"
 url: "/docs/linux/man/3-curlmopt_max_total_connections/"
-description: "CURLMOPT_MAX_TOTAL_CONNECTIONS – max simultaneously open connections"
+description: "curlmopt_max_total_connections – max simultaneously open connections"
 ---
 
-<p>CURLMOPT_MAX_TOTAL_CONNECTIONS &#8211; max simultaneously open connections</p>
-<h2>Synopsis</h2>
-<p>#include &lt;curl/curl.h&gt; </p>
-<p> CURLMcode curl_multi_setopt(CURLM *handle, CURLMOPT_MAX_TOTAL_CONNECTIONS, long amount);</p>
-<h2>Description</h2>
-<p>Pass a long for the <code>amount</code>. The set number will be used as the maximum number of simultaneously open connections in total using this multi handle. For each new session, libcurl will open a new connection up to the limit set by <i><a href="/docs/linux/man/3-curlmopt_max_total_connections/">CURLMOPT_MAX_TOTAL_CONNECTIONS</a>(3)</i>. When the limit is reached, the sessions will be pending until there are available connections. If <i><a href="/docs/linux/man/3-curlmopt_pipelining/">CURLMOPT_PIPELINING</a>(3)</i> is enabled, libcurl will try to pipeline if the host is capable of it.</p>
-<h2>Default</h2>
-<p>The default value is 0, which means that there is no limit. It is then simply controlled by the number of easy handles added.</p>
-<h2>Protocols</h2>
-<p>All</p>
-<h2>Example</h2>
-<p>TODO</p>
-<h2>Availability</h2>
-<p>Added in 7.30.0</p>
-<h2>Return Value</h2>
-<p>Returns CURLM_OK if the option is supported, and CURLM_UNKNOWN_OPTION if not.</p>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/3-curlmopt_maxconnects/">CURLMOPT_MAXCONNECTS</a></code>(3), <code><a href="/docs/linux/man/3-curlmopt_max_host_connections/">CURLMOPT_MAX_HOST_CONNECTIONS</a></code>(3),</p>
+<p>CURLMOPT_MAX_TOTAL_CONNECTIONS – max simultaneously open connections</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;curl/curl.h&gt;
+CURLMcode curl_multi_setopt(CURLM *handle, CURLMOPT_MAX_TOTAL_CONNECTIONS,
+                            long amount);</code></pre><h2>DESCRIPTION</h2>
+<p>Pass a long for the <b>amount</b>. The set number is used as the maximum number of simultaneously open connections in total using this multi handle. For each new session, libcurl might open a new connection up to the limit set by <i><a href="/docs/linux/man/3-curlmopt_max_total_connections/">CURLMOPT_MAX_TOTAL_CONNECTIONS</a>(3)</i>. If <i><a href="/docs/linux/man/3-curlmopt_pipelining/">CURLMOPT_PIPELINING</a>(3)</i> is enabled, libcurl can try multiplexing if the host is capable of it.</p>
+<p>When more transfers are added to the multi handle than what can be performed due to the set limit, they get queued up waiting for their chance.</p>
+<p>While a transfer is queued up internally waiting for a connection, the <i><a href="/docs/linux/man/3-curlopt_timeout_ms/">CURLOPT_TIMEOUT_MS</a>(3)</i> timeout is counted inclusive of the waiting time, meaning that if you set a too narrow timeout the transfer might never even start before it times out. The <i><a href="/docs/linux/man/3-curlopt_connecttimeout_ms/">CURLOPT_CONNECTTIMEOUT_MS</a>(3)</i> time is also similarly still treated as a per-connect timeout and might expire even before making a new connection is permitted.</p>
+<p>Changing this value while there are transfers in progress is possible. The new value is then used the next time checks are performed. Lowering the value does not close down any active transfers, it prevents new ones from being made.</p> <h2>DEFAULT</h2>
+<p>0, which means that there is no limit. It is then controlled by the number of easy handles added concurrently and how much multiplexing is being done.</p> <h2>PROTOCOLS</h2>
+<p>This functionality affects all supported protocols</p> <h2>EXAMPLE</h2>
+<pre>int main(void)
+{
+  CURLM *m = curl_multi_init();
+  /* never do more than 15 connections */
+  curl_multi_setopt(m, CURLMOPT_MAX_TOTAL_CONNECTIONS, 15L);
+}</pre> <h2>AVAILABILITY</h2>
+<p>Added in curl 7.30.0</p> <h2>RETURN VALUE</h2>
+<p><i><a href="/docs/linux/man/3-curl_multi_setopt/">curl_multi_setopt</a>(3)</i> returns a CURLMcode indicating success or error.</p>
+<p>CURLM_OK (0) means everything was OK, non-zero means an error occurred, see <i><a href="/docs/linux/man/3-libcurl-errors/">libcurl-errors</a>(3)</i>.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/3-curlmopt_maxconnects/">CURLMOPT_MAXCONNECTS</a></b>(3), <b><a href="/docs/linux/man/3-curlmopt_max_host_connections/">CURLMOPT_MAX_HOST_CONNECTIONS</a></b>(3)</p>
