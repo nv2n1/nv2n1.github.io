@@ -129,6 +129,16 @@ class Linkify(unittest.TestCase):
         self.assertEqual(convert.fix_name_dash("<p>ls \u2013 list</p>"),
                          "<p>ls \u2013 list</p>")
 
+    def test_linkify_guards_non_tcl_prefixed_3tcl_3tk_refs(self):
+        known = {"3": {"file", "open", "source", "exit", "tcl_alloc", "tk_createwindow"}}
+        html = "<p>See file(3tcl), open(3tcl), exit(3tcl), Tcl_Alloc(3tcl), Tk_CreateWindow(3tk), fopen(3).</p>"
+        out = convert.linkify(html, known)
+        self.assertNotIn("/docs/linux/man/3-file/", out)
+        self.assertNotIn("/docs/linux/man/3-open/", out)
+        self.assertNotIn("/docs/linux/man/3-exit/", out)
+        self.assertIn('/docs/linux/man/3-tcl_alloc/">Tcl_Alloc</a>(3tcl)', out)
+        self.assertIn('/docs/linux/man/3-tk_createwindow/">Tk_CreateWindow</a>(3tk)', out)
+
     def test_extract_description_preserves_upstream_case(self):
         html = "<h2>NAME</h2><p>F_NOTIFY - file and directory change notification</p>"
         self.assertEqual(
