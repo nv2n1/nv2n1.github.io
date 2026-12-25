@@ -48232,31 +48232,31 @@
 {"id": 342991, "section": "7", "name": "prepare_transaction", "url": "/docs/linux/man/7-prepare_transaction/", "title": "prepare_transaction(7)", "description": "prepare_transaction – prepare the current transaction for two-phase commit"}
 {"id": 342992, "section": "7", "name": "reassign_owned", "url": "/docs/linux/man/7-reassign_owned/", "title": "reassign_owned(7)", "description": "reassign_owned – change the ownership of database objects owned by a database role"}
 {"id": 342993, "section": "7", "name": "reindex", "url": "/docs/linux/man/7-reindex/", "title": "reindex(7)", "description": "reindex – rebuild indexes"}
-{"id": 342994, "section": "7", "name": "release_savepoint", "url": "/docs/linux/man/7-release_savepoint/", "title": "release_savepoint(7)", "description": "RELEASE SAVEPOINT – destroy a previously defined savepoint"}
-{"id": 342995, "section": "7", "name": "reset", "url": "/docs/linux/man/7-reset/", "title": "reset(7)", "description": "RESET – restore the value of a run-time parameter to the default value"}
-{"id": 342996, "section": "7", "name": "revoke", "url": "/docs/linux/man/7-revoke/", "title": "revoke(7)", "description": "REVOKE – remove access privileges"}
-{"id": 342997, "section": "7", "name": "rollback", "url": "/docs/linux/man/7-rollback/", "title": "rollback(7)", "description": "ROLLBACK – abort the current transaction"}
-{"id": 342998, "section": "7", "name": "rollback_prepared", "url": "/docs/linux/man/7-rollback_prepared/", "title": "rollback_prepared(7)", "description": "ROLLBACK PREPARED – cancel a transaction that was earlier prepared for two-phase commit"}
-{"id": 342999, "section": "7", "name": "rollback_to_savepoint", "url": "/docs/linux/man/7-rollback_to_savepoint/", "title": "rollback_to_savepoint(7)", "description": "ROLLBACK TO SAVEPOINT – roll back to a savepoint"}
-{"id": 343000, "section": "7", "name": "savepoint", "url": "/docs/linux/man/7-savepoint/", "title": "savepoint(7)", "description": "SAVEPOINT – define a new savepoint within the current transaction"}
-{"id": 343001, "section": "7", "name": "security_label", "url": "/docs/linux/man/7-security_label/", "title": "security_label(7)", "description": "SECURITY_LABEL – define or change a security label applied to an object"}
+{"id": 342994, "section": "7", "name": "release_savepoint", "url": "/docs/linux/man/7-release_savepoint/", "title": "release_savepoint(7)", "description": "release_savepoint – release a previously defined savepoint"}
+{"id": 342995, "section": "7", "name": "reset", "url": "/docs/linux/man/7-reset/", "title": "reset(7)", "description": "reset – restore the value of a run-time parameter to the default value"}
+{"id": 342996, "section": "7", "name": "revoke", "url": "/docs/linux/man/7-revoke/", "title": "revoke(7)", "description": "revoke – remove access privileges"}
+{"id": 342997, "section": "7", "name": "rollback", "url": "/docs/linux/man/7-rollback/", "title": "rollback(7)", "description": "rollback – abort the current transaction"}
+{"id": 342998, "section": "7", "name": "rollback_prepared", "url": "/docs/linux/man/7-rollback_prepared/", "title": "rollback_prepared(7)", "description": "rollback_prepared – cancel a transaction that was earlier prepared for two-phase commit"}
+{"id": 342999, "section": "7", "name": "rollback_to_savepoint", "url": "/docs/linux/man/7-rollback_to_savepoint/", "title": "rollback_to_savepoint(7)", "description": "rollback_to_savepoint – roll back to a savepoint"}
+{"id": 343000, "section": "7", "name": "savepoint", "url": "/docs/linux/man/7-savepoint/", "title": "savepoint(7)", "description": "savepoint – define a new savepoint within the current transaction"}
+{"id": 343001, "section": "7", "name": "security_label", "url": "/docs/linux/man/7-security_label/", "title": "security_label(7)", "description": "security_label – define or change a security label applied to an object"}
 {"id": 343002, "section": "7", "name": "select", "url": "/docs/linux/man/7-select/", "title": "select(7)", "description": "SELECT, TABLE, WITH – retrieve rows from a table or view"}
-{"id": 343003, "section": "7", "name": "select_into", "url": "/docs/linux/man/7-select_into/", "title": "select_into(7)", "description": "SELECT INTO – define a new table from the results of a query"}
-{"id": 343004, "section": "7", "name": "set", "url": "/docs/linux/man/7-set/", "title": "set(7)", "description": "SET – change a run-time parameter"}
-{"id": 343005, "section": "7", "name": "set_constraints", "url": "/docs/linux/man/7-set_constraints/", "title": "set_constraints(7)", "description": "SET CONSTRAINTS – set constraint checking modes for the current transaction"}
-{"id": 343006, "section": "7", "name": "set_role", "url": "/docs/linux/man/7-set_role/", "title": "set_role(7)", "description": "SET ROLE – set the current user identifier of the current session"}
-{"id": 343007, "section": "7", "name": "set_session_authorization", "url": "/docs/linux/man/7-set_session_authorization/", "title": "set_session_authorization(7)", "description": "SET SESSION AUTHORIZATION – set the session user identifier and the current user identifier of the current session"}
-{"id": 343008, "section": "7", "name": "set_transaction", "url": "/docs/linux/man/7-set_transaction/", "title": "set_transaction(7)", "description": "SET TRANSACTION – set the characteristics of the current transaction"}
-{"id": 343009, "section": "7", "name": "show", "url": "/docs/linux/man/7-show/", "title": "show(7)", "description": "SHOW – show the value of a run-time parameter"}
-{"id": 343010, "section": "7", "name": "start_transaction", "url": "/docs/linux/man/7-start_transaction/", "title": "start_transaction(7)", "description": "START TRANSACTION – start a transaction block"}
+{"id": 343003, "section": "7", "name": "select_into", "url": "/docs/linux/man/7-select_into/", "title": "select_into(7)", "description": "select_into – define a new table from the results of a query"}
+{"id": 343004, "section": "7", "name": "set", "url": "/docs/linux/man/7-set/", "title": "set(7)", "description": "set – change a run-time parameter"}
+{"id": 343005, "section": "7", "name": "set_constraints", "url": "/docs/linux/man/7-set_constraints/", "title": "set_constraints(7)", "description": "set_constraints – set constraint check timing for the current transaction"}
+{"id": 343006, "section": "7", "name": "set_role", "url": "/docs/linux/man/7-set_role/", "title": "set_role(7)", "description": "set_role – set the current user identifier of the current session"}
+{"id": 343007, "section": "7", "name": "set_session_authorization", "url": "/docs/linux/man/7-set_session_authorization/", "title": "set_session_authorization(7)", "description": "set_session_authorization – set the session user identifier and the current user identifier of the current session"}
+{"id": 343008, "section": "7", "name": "set_transaction", "url": "/docs/linux/man/7-set_transaction/", "title": "set_transaction(7)", "description": "set_transaction – set the characteristics of the current transaction"}
+{"id": 343009, "section": "7", "name": "show", "url": "/docs/linux/man/7-show/", "title": "show(7)", "description": "show – show the value of a run-time parameter"}
+{"id": 343010, "section": "7", "name": "start_transaction", "url": "/docs/linux/man/7-start_transaction/", "title": "start_transaction(7)", "description": "start_transaction – start a transaction block"}
 {"id": 343011, "section": "7", "name": "standards", "url": "/docs/linux/man/7-standards/", "title": "standards(7)", "description": "standards – C and UNIX Standards"}
 {"id": 343012, "section": "7", "name": "table", "url": "/docs/linux/man/7-table/", "title": "table(7)", "description": "SELECT, TABLE, WITH – retrieve rows from a table or view"}
-{"id": 343013, "section": "7", "name": "truncate", "url": "/docs/linux/man/7-truncate/", "title": "truncate(7)", "description": "TRUNCATE – empty a table or set of tables"}
-{"id": 343014, "section": "7", "name": "unlisten", "url": "/docs/linux/man/7-unlisten/", "title": "unlisten(7)", "description": "UNLISTEN – stop listening for a notification"}
-{"id": 343015, "section": "7", "name": "update", "url": "/docs/linux/man/7-update/", "title": "update(7)", "description": "UPDATE – update rows of a table"}
+{"id": 343013, "section": "7", "name": "truncate", "url": "/docs/linux/man/7-truncate/", "title": "truncate(7)", "description": "truncate – empty a table or set of tables"}
+{"id": 343014, "section": "7", "name": "unlisten", "url": "/docs/linux/man/7-unlisten/", "title": "unlisten(7)", "description": "unlisten – stop listening for a notification"}
+{"id": 343015, "section": "7", "name": "update", "url": "/docs/linux/man/7-update/", "title": "update(7)", "description": "update – update rows of a table"}
 {"id": 343016, "section": "7", "name": "upower", "url": "/docs/linux/man/7-upower/", "title": "upower(7)", "description": "UPower – System-wide Power Management"}
-{"id": 343017, "section": "7", "name": "vacuum", "url": "/docs/linux/man/7-vacuum/", "title": "vacuum(7)", "description": "VACUUM – garbage-collect and optionally analyze a database"}
-{"id": 343018, "section": "7", "name": "values", "url": "/docs/linux/man/7-values/", "title": "values(7)", "description": "VALUES – compute a set of rows"}
+{"id": 343017, "section": "7", "name": "vacuum", "url": "/docs/linux/man/7-vacuum/", "title": "vacuum(7)", "description": "vacuum – garbage-collect and optionally analyze a database"}
+{"id": 343018, "section": "7", "name": "values", "url": "/docs/linux/man/7-values/", "title": "values(7)", "description": "values – compute a set of rows"}
 {"id": 343019, "section": "7", "name": "with", "url": "/docs/linux/man/7-with/", "title": "with(7)", "description": "SELECT, TABLE, WITH – retrieve rows from a table or view"}
 {"id": 343020, "section": "7", "name": "x", "url": "/docs/linux/man/7-x/", "title": "x(7)", "description": "X – a portable, network-transparent window system"}
 {"id": 343021, "section": "7", "name": "xconsortium", "url": "/docs/linux/man/7-xconsortium/", "title": "xconsortium(7)", "description": ""}

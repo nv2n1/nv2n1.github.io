@@ -1,0 +1,23 @@
+# bulk-136.state - 22 changed (22 updated, 0 added, 2508 lines)
+7:release_savepoint
+7:reset
+7:revoke
+7:rollback
+7:rollback_prepared
+7:rollback_to_savepoint
+7:savepoint
+7:security_label
+7:select
+7:select_into
+7:set
+7:set_constraints
+7:set_role
+7:set_session_authorization
+7:set_transaction
+7:show
+7:start_transaction
+7:truncate
+7:unlisten
+7:update
+7:vacuum
+7:values
