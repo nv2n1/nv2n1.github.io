@@ -4,7 +4,7 @@ name: "pr_set_syscall_user_dispatch"
 section: "2"
 letter: "p"
 url: "/docs/linux/man/2-pr_set_syscall_user_dispatch/"
-description: "PR_SET_SYSCALL_USER_DISPATCH – set the system-call user dispatch mechanism for the calling thread"
+description: "pr_set_syscall_user_dispatch – set the system-call user dispatch mechanism for the calling thread"
 ---
 
 <p>PR_SET_SYSCALL_USER_DISPATCH – set the system-call user dispatch mechanism for the calling thread</p> <h2>LIBRARY</h2>

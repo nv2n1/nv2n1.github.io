@@ -4,7 +4,7 @@ name: "pr_set_seccomp"
 section: "2"
 letter: "p"
 url: "/docs/linux/man/2-pr_set_seccomp/"
-description: "PR_SET_SECCOMP – set the secure computing mode"
+description: "pr_set_seccomp – set the secure computing mode"
 ---
 
 <p>PR_SET_SECCOMP – set the secure computing mode</p> <h2>LIBRARY</h2>
@@ -31,7 +31,7 @@ int prctl(PR_SET_SECCOMP, SECCOMP_MODE_FILTER,
 <p>On success, 0 is returned. On error, -1 is returned, and <i>errno</i> is set to indicate the error.</p> <h2>ERRORS</h2>
 <dl> 
 <dt><b>EACCES</b></dt> 
-<dd><i>mode</i> is <b>SECCOMP_MODE_FILTER</b>, but the process does not have the <b>CAP_SYS_ADMIN</b> capability or has not set the <i>no_new_privs</i> attribute (see <b>PR_SET_NO_NEW_PRIVS</b>(2const)).</dd> 
+<dd><i>mode</i> is <b>SECCOMP_MODE_FILTER</b>, but the process does not have the <b>CAP_SYS_ADMIN</b> capability or has not set the <i>no_new_privs</i> attribute (see <b><a href="/docs/linux/man/2-pr_set_no_new_privs/">PR_SET_NO_NEW_PRIVS</a></b>(2const)).</dd> 
 <dt><b>EFAULT</b></dt> 
 <dd><i>mode</i> is <b>SECCOMP_MODE_FILTER</b>, and <i>filter</i> is an invalid address.</dd> 
 <dt><b>EINVAL</b></dt> 
@@ -43,4 +43,4 @@ int prctl(PR_SET_SECCOMP, SECCOMP_MODE_FILTER,
 </dl> <h2>STANDARDS</h2>
 <p>Linux.</p> <h2>HISTORY</h2>
 <p>Linux 2.6.23.</p> <h2>SEE ALSO</h2>
-<p><b><a href="/docs/linux/man/2-prctl/">prctl</a></b>(2), <b>PR_GET_SECCOMP</b>(2const), <b><a href="/docs/linux/man/2-seccomp/">seccomp</a></b>(2)</p>
+<p><b><a href="/docs/linux/man/2-prctl/">prctl</a></b>(2), <b><a href="/docs/linux/man/2-pr_get_seccomp/">PR_GET_SECCOMP</a></b>(2const), <b><a href="/docs/linux/man/2-seccomp/">seccomp</a></b>(2)</p>

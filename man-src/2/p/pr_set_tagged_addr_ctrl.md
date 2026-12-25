@@ -4,7 +4,7 @@ name: "pr_set_tagged_addr_ctrl"
 section: "2"
 letter: "p"
 url: "/docs/linux/man/2-pr_set_tagged_addr_ctrl/"
-description: "PR_SET_TAGGED_ADDR_CTRL – control support for passing tagged user-space addresses to the kernel"
+description: "pr_set_tagged_addr_ctrl – control support for passing tagged user-space addresses to the kernel"
 ---
 
 <p>PR_SET_TAGGED_ADDR_CTRL – control support for passing tagged user-space addresses to the kernel</p> <h2>LIBRARY</h2>
@@ -42,10 +42,10 @@ int prctl(PR_SET_TAGGED_ADDR_CTRL, long mode, 0L, 0L, 0L);</code></pre><h2>DESCR
 </dl> <h2>FILES</h2>
 <dl> 
 <dt><i>/proc/sys/abi/tagged_addr_disabled</i></dt> 
-<dd></dd>
+
 </dl> <h2>STANDARDS</h2>
 <p>Linux. arm64 only.</p> <h2>HISTORY</h2>
 <p>Linux 5.4 (arm64).</p> <h2>CAVEATS</h2>
 <p>This call is primarily intended for use by the run-time environment. A successful <b>PR_SET_TAGGED_ADDR_CTRL</b> call elsewhere may crash the calling process. The conditions for using it safely are complex and system-dependent. Don't use it unless you know what you are doing.</p> <h2>SEE ALSO</h2>
-<p><b><a href="/docs/linux/man/2-prctl/">prctl</a></b>(2), <b>PR_SET_TAGGED_ADDR_CTRL</b>(2const)</p>
+<p><b><a href="/docs/linux/man/2-prctl/">prctl</a></b>(2), <b><a href="/docs/linux/man/2-pr_set_tagged_addr_ctrl/">PR_SET_TAGGED_ADDR_CTRL</a></b>(2const)</p>
 <p>For more information, see the kernel source file <i>Documentation/arm64/tagged-address-abi.rst</i>.</p>

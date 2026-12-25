@@ -4,7 +4,7 @@ name: "pr_set_speculation_ctrl"
 section: "2"
 letter: "p"
 url: "/docs/linux/man/2-pr_set_speculation_ctrl/"
-description: "PR_SET_SPECULATION_CTRL – set the state of a speculation misfeature for the calling thread"
+description: "pr_set_speculation_ctrl – set the state of a speculation misfeature for the calling thread"
 ---
 
 <p>PR_SET_SPECULATION_CTRL – set the state of a speculation misfeature for the calling thread</p> <h2>LIBRARY</h2>
@@ -45,4 +45,4 @@ int prctl(PR_SET_SPECULATION_CTRL, long misfeature, long val, 0L, 0L);</code></p
 </dl> <h2>STANDARDS</h2>
 <p>Linux.</p> <h2>HISTORY</h2>
 <p>Linux 4.17.</p> <h2>SEE ALSO</h2>
-<p><b><a href="/docs/linux/man/2-prctl/">prctl</a></b>(2), <b>PR_GET_SPECULATION_CTRL</b>(2const)</p>
+<p><b><a href="/docs/linux/man/2-prctl/">prctl</a></b>(2), <b><a href="/docs/linux/man/2-pr_get_speculation_ctrl/">PR_GET_SPECULATION_CTRL</a></b>(2const)</p>

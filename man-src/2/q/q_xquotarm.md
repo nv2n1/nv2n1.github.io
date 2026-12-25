@@ -4,7 +4,7 @@ name: "q_xquotarm"
 section: "2"
 letter: "q"
 url: "/docs/linux/man/2-q_xquotarm/"
-description: "Q_XQUOTARM – free disk space taken by disk quotas"
+description: "q_xquotarm – free disk space taken by disk quotas"
 ---
 
 <p>Q_XQUOTARM – free disk space taken by disk quotas</p> <h2>LIBRARY</h2>
@@ -19,7 +19,7 @@ int quotactl(QCMD(Q_XQUOTARM, type), const char *_Nullable special, 0,
 int syscall(SYS_quotactl_fd, int fd, QCMD(Q_XQUOTARM, type), 0,
             unsigned int *addr);</code></pre><h2>DESCRIPTION</h2>
 <p>Free the disk space taken by disk quotas.</p>
-<p>The <i>addr</i> argument should be a pointer to an <i>unsigned int</i> value containing flags (the same as in <i>.d_flags</i> field of the <b>fs_disk_quota</b>(2type) structure) which identify what types of quota should be removed.</p>
+<p>The <i>addr</i> argument should be a pointer to an <i>unsigned int</i> value containing flags (the same as in <i>.d_flags</i> field of the <b><a href="/docs/linux/man/2-fs_disk_quota/">fs_disk_quota</a></b>(2type) structure) which identify what types of quota should be removed.</p>
 <p>Quotas must have already been turned off.</p> <h2>RETURN VALUE</h2>
 <p>See <b><a href="/docs/linux/man/2-quotactl/">quotactl</a></b>(2).</p> <h2>ERRORS</h2>
 <p>See <b><a href="/docs/linux/man/2-quotactl/">quotactl</a></b>(2).</p>
@@ -30,4 +30,4 @@ int syscall(SYS_quotactl_fd, int fd, QCMD(Q_XQUOTARM, type), 0,
 <p>Linux.</p> <h2>HISTORY</h2>
 <p>Buggy until Linux 3.16.</p> <h2>CAVEATS</h2>
 <p>The quota <i>type</i> argument is ignored, but should remain valid in order to pass preliminary quotactl syscall handler checks.</p> <h2>SEE ALSO</h2>
-<p><b><a href="/docs/linux/man/2-quotactl/">quotactl</a></b>(2), <b>quotactl_fd</b>(2), <b>fs_disk_quota</b>(2type)</p>
+<p><b><a href="/docs/linux/man/2-quotactl/">quotactl</a></b>(2), <b><a href="/docs/linux/man/2-quotactl_fd/">quotactl_fd</a></b>(2), <b><a href="/docs/linux/man/2-fs_disk_quota/">fs_disk_quota</a></b>(2type)</p>

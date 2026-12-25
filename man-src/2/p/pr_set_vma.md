@@ -4,7 +4,7 @@ name: "pr_set_vma"
 section: "2"
 letter: "p"
 url: "/docs/linux/man/2-pr_set_vma/"
-description: "PR_SET_VMA – set an attribute for virtual memory areas"
+description: "pr_set_vma – set an attribute for virtual memory areas"
 ---
 
 <p>PR_SET_VMA – set an attribute for virtual memory areas</p> <h2>LIBRARY</h2>

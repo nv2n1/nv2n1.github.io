@@ -4,7 +4,7 @@ name: "q_xgetqstatv"
 section: "2"
 letter: "q"
 url: "/docs/linux/man/2-q_xgetqstatv/"
-description: "Q_XGETQSTATV – get XFS-specific quota information"
+description: "q_xgetqstatv – get XFS-specific quota information"
 ---
 
 <p>Q_XGETQSTATV – get XFS-specific quota information</p> <h2>LIBRARY</h2>
@@ -42,7 +42,7 @@ struct fs_qfilestatv {
 	uint32_t  qfs_pad;
 };</code></pre><h2>DESCRIPTION</h2>
 <p>Returns XFS filesystem-specific quota information in the <i>fs_quota_statv</i> pointed to by <i>addr</i>.</p>
-<p>This version of the operation (compared to <b>Q_XGETQSTAT</b>(2const)) uses a structure with proper versioning support, along with appropriate layout (all fields are naturally aligned) and padding to avoiding special compat handling; it also provides the ability to get statistics regarding the project quota file.</p> <h3>struct fs_quota_statv</h3>
+<p>This version of the operation (compared to <b><a href="/docs/linux/man/2-q_xgetqstat/">Q_XGETQSTAT</a></b>(2const)) uses a structure with proper versioning support, along with appropriate layout (all fields are naturally aligned) and padding to avoiding special compat handling; it also provides the ability to get statistics regarding the project quota file.</p> <h3>struct fs_quota_statv</h3>
 <dl> 
 <dt><i>.qs_version</i></dt> 
 <dd>This field should be filled with the version of the structure supported by the callee (for now, only <i>FS_QSTAT_VERSION1</i> is supported). The kernel will fill the structure in accordance with the version provided.</dd> 
@@ -85,4 +85,4 @@ struct fs_qfilestatv {
 <p>See <b><a href="/docs/linux/man/2-quotactl/">quotactl</a></b>(2).</p> <h2>STANDARDS</h2>
 <p>Linux.</p> <h2>HISTORY</h2>
 <p>Linux.</p> <h2>SEE ALSO</h2>
-<p><b><a href="/docs/linux/man/2-quotactl/">quotactl</a></b>(2), <b>quotactl_fd</b>(2)</p>
+<p><b><a href="/docs/linux/man/2-quotactl/">quotactl</a></b>(2), <b><a href="/docs/linux/man/2-quotactl_fd/">quotactl_fd</a></b>(2)</p>
