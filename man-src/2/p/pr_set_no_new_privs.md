@@ -4,7 +4,7 @@ name: "pr_set_no_new_privs"
 section: "2"
 letter: "p"
 url: "/docs/linux/man/2-pr_set_no_new_privs/"
-description: "PR_SET_NO_NEW_PRIVS – set the calling thread's no_new_privs attribute"
+description: "pr_set_no_new_privs – set the calling thread's no_new_privs attribute"
 ---
 
 <p>PR_SET_NO_NEW_PRIVS – set the calling thread's no_new_privs attribute</p> <h2>LIBRARY</h2>
@@ -25,5 +25,5 @@ int prctl(PR_SET_NO_NEW_PRIVS, 1L, 0L, 0L, 0L);</code></pre><h2>DESCRIPTION</h2>
 </dl> <h2>STANDARDS</h2>
 <p>Linux.</p> <h2>HISTORY</h2>
 <p>Linux 3.5.</p> <h2>SEE ALSO</h2>
-<p><b><a href="/docs/linux/man/2-prctl/">prctl</a></b>(2), <b>PR_GET_NO_NEW_PRIVS</b>(2const), <b><a href="/docs/linux/man/2-seccomp/">seccomp</a></b>(2)</p>
+<p><b><a href="/docs/linux/man/2-prctl/">prctl</a></b>(2), <b><a href="/docs/linux/man/2-pr_get_no_new_privs/">PR_GET_NO_NEW_PRIVS</a></b>(2const), <b><a href="/docs/linux/man/2-seccomp/">seccomp</a></b>(2)</p>
 <p>For more information, see the kernel source file <i>Documentation/userspace-api/no_new_privs.rst</i>.</p>

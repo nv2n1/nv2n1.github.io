@@ -4,7 +4,7 @@ name: "pr_set_mm_exe_file"
 section: "2"
 letter: "p"
 url: "/docs/linux/man/2-pr_set_mm_exe_file/"
-description: "PR_SET_MM_EXE_FILE – modify kernel memory map descriptor fields"
+description: "pr_set_mm_exe_file – modify kernel memory map descriptor fields"
 ---
 
 <p>PR_SET_MM_EXE_FILE – modify kernel memory map descriptor fields</p> <h2>LIBRARY</h2>
@@ -25,9 +25,9 @@ int prctl(PR_SET_MM, PR_SET_MM_EXE_FILE, long fd, 0L, 0L);</code></pre><h2>DESCR
 </dl> <h2>FILES</h2>
 <dl> 
 <dt><i>/proc/</i>pid<i>/exe</i></dt> 
-<dd></dd>
+
 </dl> <h2>STANDARDS</h2>
 <p>Linux.</p> <h2>HISTORY</h2>
 <p>Linux 3.5.</p>
 <p>In Linux 4.9 and earlier, the <b>PR_SET_MM_EXE_FILE</b> operation can be performed only once in a process's lifetime; attempting to perform the operation a second time results in the error <b>EPERM</b>. This restriction was enforced for security reasons that were subsequently deemed specious, and the restriction was removed in Linux 4.10 because some user-space applications needed to perform this operation more than once.</p> <h2>SEE ALSO</h2>
-<p><b><a href="/docs/linux/man/2-prctl/">prctl</a></b>(2), <b>PR_SET_MM</b>(2const), <b>proc_pid_exe</b>(5)</p>
+<p><b><a href="/docs/linux/man/2-prctl/">prctl</a></b>(2), <b><a href="/docs/linux/man/2-pr_set_mm/">PR_SET_MM</a></b>(2const), <b><a href="/docs/linux/man/5-proc_pid_exe/">proc_pid_exe</a></b>(5)</p>

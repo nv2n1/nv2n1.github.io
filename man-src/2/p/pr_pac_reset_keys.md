@@ -4,7 +4,7 @@ name: "pr_pac_reset_keys"
 section: "2"
 letter: "p"
 url: "/docs/linux/man/2-pr_pac_reset_keys/"
-description: "PR_PAC_RESET_KEYS – reset the calling thread's pointer authentication code keys"
+description: "pr_pac_reset_keys – reset the calling thread's pointer authentication code keys"
 ---
 
 <p>PR_PAC_RESET_KEYS – reset the calling thread's pointer authentication code keys</p> <h2>LIBRARY</h2>

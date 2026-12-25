@@ -4,7 +4,7 @@ name: "pr_set_fp_mode"
 section: "2"
 letter: "p"
 url: "/docs/linux/man/2-pr_set_fp_mode/"
-description: "PR_SET_FP_MODE – set the floating point mode of the calling process"
+description: "pr_set_fp_mode – set the floating point mode of the calling process"
 ---
 
 <p>PR_SET_FP_MODE – set the floating point mode of the calling process</p> <h2>LIBRARY</h2>
@@ -28,7 +28,7 @@ int prctl(PR_SET_FP_MODE, unsigned long mode);</code></pre><h2>DESCRIPTION</h2>
  
 <dd>Note that the use of emulation inherently has a significant performance hit and should be avoided if possible.</dd></dl>
 <p>In the N32/N64 ABI, 64-bit floating-point mode is always used, so FPU emulation is not required and the FPU always operates in <b>FR=1</b> mode.</p>
-<p>This operation is mainly intended for use by the dynamic linker (<b>ld.so</b>(8)).</p> <h2>RETURN VALUE</h2>
+<p>This operation is mainly intended for use by the dynamic linker (<b><a href="/docs/linux/man/8-ld-so/">ld.so</a></b>(8)).</p> <h2>RETURN VALUE</h2>
 <p>On success, 0 is returned. On error, -1 is returned, and <i>errno</i> is set to indicate the error.</p> <h2>ERRORS</h2>
 <dl> 
 <dt><b>EOPNOTSUPP</b></dt> 
@@ -36,4 +36,4 @@ int prctl(PR_SET_FP_MODE, unsigned long mode);</code></pre><h2>DESCRIPTION</h2>
 </dl> <h2>STANDARDS</h2>
 <p>Linux. MIPS only.</p> <h2>HISTORY</h2>
 <p>Linux 4.0 (MIPS).</p> <h2>SEE ALSO</h2>
-<p><b><a href="/docs/linux/man/2-prctl/">prctl</a></b>(2), <b>PR_GET_FP_MODE</b>(2const)</p>
+<p><b><a href="/docs/linux/man/2-prctl/">prctl</a></b>(2), <b><a href="/docs/linux/man/2-pr_get_fp_mode/">PR_GET_FP_MODE</a></b>(2const)</p>

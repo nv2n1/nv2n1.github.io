@@ -29,7 +29,7 @@ int prctl(PR_GET_NAME, char name[16]);</code></pre><h2>DESCRIPTION</h2>
 </dl> <h2>FILES</h2>
 <dl> 
 <dt><i>/proc/self/task/</i>tid<i>/comm</i></dt> 
-<dd>The attribute is likewise accessible via this file (see <b>proc_pid_comm</b>(5)), where <i>tid</i> is the thread ID of the calling thread, as returned by <b><a href="/docs/linux/man/2-gettid/">gettid</a></b>(2).</dd>
+<dd>The attribute is likewise accessible via this file (see <b><a href="/docs/linux/man/5-proc_pid_comm/">proc_pid_comm</a></b>(5)), where <i>tid</i> is the thread ID of the calling thread, as returned by <b><a href="/docs/linux/man/2-gettid/">gettid</a></b>(2).</dd>
 </dl> <h2>STANDARDS</h2>
 <p>Linux.</p> <h2>HISTORY</h2>
 <dl> 
@@ -38,4 +38,4 @@ int prctl(PR_GET_NAME, char name[16]);</code></pre><h2>DESCRIPTION</h2>
 <dt><b>PR_GET_NAME</b></dt> 
 <dd>Linux 2.6.11.</dd>
 </dl> <h2>SEE ALSO</h2>
-<p><b><a href="/docs/linux/man/2-prctl/">prctl</a></b>(2), <b><a href="/docs/linux/man/3-pthread_setname_np/">pthread_setname_np</a></b>(3), <b><a href="/docs/linux/man/3-pthread_getname_np/">pthread_getname_np</a></b>(3), <b>proc_pid_comm</b>(5)</p>
+<p><b><a href="/docs/linux/man/2-prctl/">prctl</a></b>(2), <b><a href="/docs/linux/man/3-pthread_setname_np/">pthread_setname_np</a></b>(3), <b><a href="/docs/linux/man/3-pthread_getname_np/">pthread_getname_np</a></b>(3), <b><a href="/docs/linux/man/5-proc_pid_comm/">proc_pid_comm</a></b>(5)</p>

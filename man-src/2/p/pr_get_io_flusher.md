@@ -4,7 +4,7 @@ name: "pr_get_io_flusher"
 section: "2"
 letter: "p"
 url: "/docs/linux/man/2-pr_get_io_flusher/"
-description: "PR_GET_IO_FLUSHER – get the IO_FLUSHER state"
+description: "pr_get_io_flusher – get the IO_FLUSHER state"
 ---
 
 <p>PR_GET_IO_FLUSHER – get the IO_FLUSHER state</p> <h2>LIBRARY</h2>
@@ -17,4 +17,4 @@ int prctl(PR_GET_IO_FLUSHER, 0L, 0L, 0L, 0L);</code></pre><h2>DESCRIPTION</h2>
 <p>On success, this call returns the boolean value described above. On error, -1 is returned, and <i>errno</i> is set to indicate the error.</p> <h2>STANDARDS</h2>
 <p>Linux.</p> <h2>HISTORY</h2>
 <p>Linux 5.6.</p> <h2>SEE ALSO</h2>
-<p><b><a href="/docs/linux/man/2-prctl/">prctl</a></b>(2), <b>PR_SET_IO_FLUSHER</b>(2const)</p>
+<p><b><a href="/docs/linux/man/2-prctl/">prctl</a></b>(2), <b><a href="/docs/linux/man/2-pr_set_io_flusher/">PR_SET_IO_FLUSHER</a></b>(2const)</p>

@@ -4,7 +4,7 @@ name: "pr_set_keepcaps"
 section: "2"
 letter: "p"
 url: "/docs/linux/man/2-pr_set_keepcaps/"
-description: "PR_SET_KEEPCAPS – set the state of the \"keep capabilities\" flag"
+description: "pr_set_keepcaps – set the state of the \"keep capabilities\" flag"
 ---
 
 <p>PR_SET_KEEPCAPS – set the state of the &quot;keep capabilities&quot; flag</p> <h2>LIBRARY</h2>
@@ -22,4 +22,4 @@ int prctl(PR_SET_KEEPCAPS, long state);</code></pre><h2>DESCRIPTION</h2>
 </dl> <h2>STANDARDS</h2>
 <p>Linux.</p> <h2>HISTORY</h2>
 <p>Linux 2.2.18.</p> <h2>SEE ALSO</h2>
-<p><b><a href="/docs/linux/man/2-prctl/">prctl</a></b>(2), <b>PR_GET_KEEPCAPS</b>(2const)</p>
+<p><b><a href="/docs/linux/man/2-prctl/">prctl</a></b>(2), <b><a href="/docs/linux/man/2-pr_get_keepcaps/">PR_GET_KEEPCAPS</a></b>(2const)</p>

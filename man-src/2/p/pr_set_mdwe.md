@@ -4,7 +4,7 @@ name: "pr_set_mdwe"
 section: "2"
 letter: "p"
 url: "/docs/linux/man/2-pr_set_mdwe/"
-description: "PR_SET_MDWE – set the Memory-Deny-Write-Execute protection mask for the calling process"
+description: "pr_set_mdwe – set the Memory-Deny-Write-Execute protection mask for the calling process"
 ---
 
 <p>PR_SET_MDWE – set the Memory-Deny-Write-Execute protection mask for the calling process</p> <h2>LIBRARY</h2>
@@ -27,4 +27,4 @@ int prctl(PR_SET_MDWE, unsigned long mask, 0L, 0L, 0L);</code></pre><h2>DESCRIPT
 </dl> <h2>STANDARDS</h2>
 <p>Linux.</p> <h2>HISTORY</h2>
 <p>Linux 6.3.</p> <h2>SEE ALSO</h2>
-<p><b><a href="/docs/linux/man/2-prctl/">prctl</a></b>(2), <b>PR_GET_MDWE</b>(2const)</p>
+<p><b><a href="/docs/linux/man/2-prctl/">prctl</a></b>(2), <b><a href="/docs/linux/man/2-pr_get_mdwe/">PR_GET_MDWE</a></b>(2const)</p>
