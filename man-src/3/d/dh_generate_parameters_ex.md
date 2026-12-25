@@ -4,159 +4,59 @@ name: "dh_generate_parameters_ex"
 section: "3"
 letter: "d"
 url: "/docs/linux/man/3-dh_generate_parameters_ex/"
-description: "Diffie-Hellman functions –"
+description: "DH_generate_parameters_ex, DH_generate_parameters, DH_check, DH_check_params, DH_check_pub_key, DH_check_ex, DH_check_params_ex, DH_check_pub_key_ex – generate and check Diffie-Hellman parameters"
 ---
 
-<p>Diffie-Hellman functions &#8211; </p>
-<h3>Functions</h3>
-<p>const DH_METHOD * <code>DH_ltm_method</code> (void) </p>
-<p> DH * <code>DH_new</code> (void) </p>
-<p> DH * <code>DH_new_method</code> (ENGINE *engine) </p>
-<p> void <code>DH_free</code> (DH *dh) </p>
-<p> int <code>DH_up_ref</code> (DH *dh) </p>
-<p> int <code>DH_size</code> (const DH *dh) </p>
-<p> int <code>DH_set_ex_data</code> (DH *dh, int idx, void *data) </p>
-<p> void * <code>DH_get_ex_data</code> (DH *dh, int idx) </p>
-<p> int <code>DH_generate_parameters_ex</code> (DH *dh, int prime_len, int generator, BN_GENCB *cb) </p>
-<p> int <code>DH_check_pubkey</code> (const DH *dh, const BIGNUM *pub_key, int *codes) </p>
-<p> int <code>DH_generate_key</code> (DH *dh) </p>
-<p> int <code>DH_compute_key</code> (unsigned char *shared_key, const BIGNUM *peer_pub_key, DH *dh) </p>
-<p> int <code>DH_set_method</code> (DH *dh, const DH_METHOD *method) </p>
-<p> const DH_METHOD * <code>DH_null_method</code> (void) </p>
-<p> void <code>DH_set_default_method</code> (const DH_METHOD *meth) </p>
-<p> const DH_METHOD * <code>DH_get_default_method</code> (void) </p>
-<h2>Detailed Description</h2>
-<p>See the <code>DH -- Diffie-Hellman key exchange</code> for description and examples.</p>
-<h2>Function Documentation</h2>
-<h3>int DH_check_pubkey (const DH *dh, const BIGNUM *pub_key, int *codes)</h3>
-<p>Check that the public key is sane. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>dh</i> the local peer DH parameters.<br/>
- <i>pub_key</i> the remote peer public key parameters.<br/>
- <i>codes</i> return that the failures of the pub_key are.</dd></dl>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>1 on success, 0 on failure and *codes is set the the combined fail check for the public key</dd></dl>
-<p> Checks that the function performs are:</p>
-<dl COMPACT>
-<dt>&bull;</dt>
-<dd>pub_key is not negative</dd>
-<dt>&bull;</dt>
-<dd>pub_key &gt; 1 and pub_key &lt; p &#8211; 1, to avoid small subgroups attack.</dd>
-<dt>&bull;</dt>
-<dd>if g == 2, pub_key have more then one bit set, if bits set is 1, log_2(pub_key) is trival</dd></dl>
-<h3>int DH_compute_key (unsigned char *shared_key, const BIGNUM *peer_pub_key, DH *dh)</h3>
-<p>Complute the shared secret key. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>shared_key</i> the resulting shared key, need to be at least <code>DH_size()</code> large.<br/>
- <i>peer_pub_key</i> the peer&#8217;s public key.<br/>
- <i>dh</i> the dh key pair.</dd></dl>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>1 on success.</dd></dl>
-<p> Checks that the pubkey passed in is valid using <code>DH_check_pubkey()</code>.</p>
-<h3>void DH_free (DH *dh)</h3>
-<p>Free a DH object and release related resources, like ENGINE, that the object was using. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>dh</i> object to be freed.</dd></dl>
-<h3>int DH_generate_key (DH *dh)</h3>
-<p>Generate a new DH private-public key pair. The dh parameter must be allocted first with <code>DH_new()</code>. dh-&gt;p and dp-&gt;g must be set. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>dh</i> dh parameter.</dd></dl>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>1 on success.</dd></dl>
-<h3>int DH_generate_parameters_ex (DH *dh, intprime_len, intgenerator, BN_GENCB *cb)</h3>
-<p>Generate DH parameters for the DH object give parameters. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>dh</i> The DH object to generate parameters for.<br/>
- <i>prime_len</i> length of the prime<br/>
- <i>generator</i> generator, g<br/>
- <i>cb</i> Callback parameters to show progress, can be NULL.</dd></dl>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>the maximum size in bytes of the out data.</dd></dl>
-<h3>const DH_METHOD* DH_get_default_method (void)</h3>
-<p>Return the default DH implementation. </p>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>pointer to a DH_METHOD.</dd></dl>
-<h3>void* DH_get_ex_data (DH *dh, intidx)</h3>
-<p>Get the data for index idx in the DH object. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>dh</i> DH object.<br/>
- <i>idx</i> index to get the data for.</dd></dl>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>the object store in index idx</dd></dl>
-<h3>const DH_METHOD* DH_ltm_method (void)</h3>
-<p>DH implementation using libtommath. </p>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>the DH_METHOD for the DH implementation using libtommath.</dd></dl>
-<h3>DH* DH_new (void)</h3>
-<p>Create a new DH object using DH_new_method(NULL), see <code>DH_new_method()</code>. </p>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>a newly allocated DH object.</dd></dl>
-<h3>DH* DH_new_method (ENGINE *engine)</h3>
-<p>Create a new DH object from the given engine, if the NULL is used, the default engine is used. Free the DH object with <code>DH_free()</code>. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>engine</i> The engine to use to allocate the DH object.</dd></dl>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>a newly allocated DH object.</dd></dl>
-<h3>const DH_METHOD* DH_null_method (void)</h3>
-<p>Return the dummy DH implementation. </p>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>pointer to a DH_METHOD.</dd></dl>
-<h3>void DH_set_default_method (const DH_METHOD *meth)</h3>
-<p>Set the default DH implementation. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>meth</i> pointer to a DH_METHOD.</dd></dl>
-<h3>int DH_set_ex_data (DH *dh, intidx, void *data)</h3>
-<p>Set the data index idx in the DH object to data. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>dh</i> DH object.<br/>
- <i>idx</i> index to set the data for.<br/>
- <i>data</i> data to store for the index idx.</dd></dl>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>1 on success.</dd></dl>
-<h3>int DH_set_method (DH *dh, const DH_METHOD *method)</h3>
-<p>Set a new method for the DH keypair. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>dh</i> dh parameter.<br/>
- <i>method</i> the new method for the DH parameter.</dd></dl>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>1 on success.</dd></dl>
-<h3>int DH_size (const DH *dh)</h3>
-<p>The maximum output size of the <code>DH_compute_key()</code> function. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>dh</i> The DH object to get the size from.</dd></dl>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>the maximum size in bytes of the out data.</dd></dl>
-<h3>int DH_up_ref (DH *dh)</h3>
-<p>Add a reference to the DH object. The object should be free with <code>DH_free()</code> to drop the reference. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>dh</i> the object to increase the reference count too.</dd></dl>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>the updated reference count, can&#8217;t safely be used except for debug printing.</dd></dl>
-<h2>Author</h2>
-<p>Generated automatically by Doxygen for Heimdal crypto library from the source code.</p>
+<p>DH_generate_parameters_ex, DH_generate_parameters, DH_check, DH_check_params, DH_check_pub_key, DH_check_ex, DH_check_params_ex, DH_check_pub_key_ex – generate and check Diffie-Hellman parameters</p> <h2>SYNOPSIS</h2>
+<pre><code> #include &lt;openssl/dh.h&gt;</code></pre><p>The following functions have been deprecated since OpenSSL 3.0, and can be hidden entirely by defining OPENSSL_API_COMPAT with a suitable version value, see openssl_user_macros(7):</p><pre><code> int DH_generate_parameters_ex(DH *dh, int prime_len, int generator, BN_GENCB *cb);
+ int DH_check(DH *dh, int *codes);
+ int DH_check_params(DH *dh, int *codes);
+ int DH_check_pub_key(const DH *dh, const BIGNUM *pub_key, int *codes);
+ int DH_check_ex(const DH *dh);
+ int DH_check_params_ex(const DH *dh);
+ int DH_check_pub_key_ex(const DH *dh, const BIGNUM *pub_key);</code></pre><p>The following functions have been deprecated since OpenSSL 0.9.8, and can be hidden entirely by defining OPENSSL_API_COMPAT with a suitable version value, see openssl_user_macros(7):</p><pre><code> DH *DH_generate_parameters(int prime_len, int generator,
+                            void (*callback)(int, int, void *), void *cb_arg);</code></pre><h2>DESCRIPTION</h2>
+<p>All of the functions described on this page are deprecated. Applications should instead use <b>EVP_PKEY_check</b>(3), <b>EVP_PKEY_public_check</b>(3), <b>EVP_PKEY_private_check</b>(3) and <b>EVP_PKEY_param_check</b>(3).</p>
+<p><b>DH_generate_parameters_ex()</b> generates Diffie-Hellman parameters that can be shared among a group of users, and stores them in the provided <b>DH</b> structure. The pseudo-random number generator must be seeded before calling it. The parameters generated by <b>DH_generate_parameters_ex()</b> should not be used in signature schemes.</p>
+<p><b>prime_len</b> is the length in bits of the safe prime to be generated. <b>generator</b> is a small number &gt; 1, typically 2 or 5.</p>
+<p>A callback function may be used to provide feedback about the progress of the key generation. If <b>cb</b> is not <b>NULL</b>, it will be called as described in <b>BN_generate_prime</b>(3) while a random prime number is generated, and when a prime has been found, <b>BN_GENCB_call(cb, 3, 0)</b> is called. See <b>BN_generate_prime_ex</b>(3) for information on the <b>BN_GENCB_call()</b> function.</p>
+<p><b>DH_generate_parameters()</b> is similar to <b>DH_generate_prime_ex()</b> but expects an old-style callback function; see <b>BN_generate_prime</b>(3) for information on the old-style callback.</p>
+<p><b>DH_check_params()</b> confirms that the <b>p</b> and <b>g</b> are likely enough to be valid. This is a lightweight check, if a more thorough check is needed, use <b>DH_check()</b>. The value of <b>*codes</b> is updated with any problems found. If <b>*codes</b> is zero then no problems were found, otherwise the following bits may be set:</p>
+<dl> 
+<dt>DH_CHECK_P_NOT_PRIME</dt> 
+<dd>The parameter <b>p</b> has been determined to not being an odd prime. Note that the lack of this bit doesn't guarantee that <b>p</b> is a prime.</dd> 
+<dt>DH_NOT_SUITABLE_GENERATOR</dt> 
+<dd>The generator <b>g</b> is not suitable. Note that the lack of this bit doesn't guarantee that <b>g</b> is suitable, unless <b>p</b> is known to be a strong prime.</dd> 
+<dt>DH_MODULUS_TOO_SMALL</dt> 
+<dd>The modulus is too small.</dd> 
+<dt>DH_MODULUS_TOO_LARGE</dt> 
+<dd>The modulus is too large.</dd>
+</dl>
+<p><b>DH_check()</b> confirms that the Diffie-Hellman parameters <b>dh</b> are valid. The value of <b>*codes</b> is updated with any problems found. If <b>*codes</b> is zero then no problems were found, otherwise the following bits may be set:</p>
+<dl> 
+<dt>DH_CHECK_P_NOT_PRIME</dt> 
+<dd>The parameter <b>p</b> is not prime.</dd> 
+<dt>DH_CHECK_P_NOT_SAFE_PRIME</dt> 
+<dd>The parameter <b>p</b> is not a safe prime and no <b>q</b> value is present.</dd> 
+<dt>DH_UNABLE_TO_CHECK_GENERATOR</dt> 
+<dd>The generator <b>g</b> cannot be checked for suitability.</dd> 
+<dt>DH_NOT_SUITABLE_GENERATOR</dt> 
+<dd>The generator <b>g</b> is not suitable.</dd> 
+<dt>DH_CHECK_Q_NOT_PRIME</dt> 
+<dd>The parameter <b>q</b> is not prime.</dd> 
+<dt>DH_CHECK_INVALID_Q_VALUE</dt> 
+<dd>The parameter <b>q</b> is invalid.</dd> 
+<dt>DH_CHECK_INVALID_J_VALUE</dt> 
+<dd>The parameter <b>j</b> is invalid.</dd>
+</dl>
+<p>If 0 is returned or <b>*codes</b> is set to a nonzero value the supplied parameters should not be used for Diffie-Hellman operations otherwise the security properties of the key exchange are not guaranteed.</p>
+<p><b>DH_check_ex()</b>, <b>DH_check_params_ex()</b> and <b>DH_check_pub_key_ex()</b> are similar to <b>DH_check()</b>, <b>DH_check_params()</b> and <b>DH_check_pub_key()</b> respectively, but the error reasons are added to the thread's error queue instead of provided as return values from the function.</p> <h2>RETURN VALUES</h2>
+<p><b>DH_generate_parameters_ex()</b>, <b>DH_check()</b> and <b>DH_check_params()</b> return 1 if the check could be performed, 0 otherwise.</p>
+<p><b>DH_generate_parameters()</b> returns a pointer to the DH structure or NULL if the parameter generation fails.</p>
+<p><b>DH_check_ex()</b>, <b>DH_check_params()</b> and <b>DH_check_pub_key_ex()</b> return 1 if the check is successful, 0 for failed.</p>
+<p>The error codes can be obtained by <b>ERR_get_error</b>(3).</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/3-dh_new/">DH_new</a></b>(3), <b>ERR_get_error</b>(3), <b><a href="/docs/linux/man/3-rand_bytes/">RAND_bytes</a></b>(3), <b><a href="/docs/linux/man/3-dh_free/">DH_free</a></b>(3)</p> <h2>HISTORY</h2>
+<p>All of these functions were deprecated in OpenSSL 3.0.</p>
+<p><b>DH_generate_parameters()</b> was deprecated in OpenSSL 0.9.8; use <b>DH_generate_parameters_ex()</b> instead.</p> <h2>COPYRIGHT</h2>
+<p>Copyright 2000-2026 The OpenSSL Project Authors. All Rights Reserved.</p>
+<p>Licensed under the Apache License 2.0 (the &quot;License&quot;). You may not use this file except in compliance with the License. You can obtain a copy in the file LICENSE in the source distribution or at &lt;https://www.openssl.org/source/license.html&gt;.</p>
