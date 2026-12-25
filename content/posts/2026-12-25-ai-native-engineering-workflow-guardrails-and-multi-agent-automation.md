@@ -203,22 +203,22 @@ Refreshing tens of thousands of Linux manual pages is not a money-moving, authen
 
 This separation is the key to scaling AI agency safely: automate the high-volume, deterministically verifiable work to near 100%, while keeping a tight human checkpoint on anything that touches voice, revenue, security, or core architecture.
 
-## 6. How Cutting-Edge Is This Method? (December 2026 Assessment)
+## 6. Key Takeaways and Honest Gaps (December 2026)
 
-Measured against cutting-edge AI engineering across the industry in late 2026, this workflow is best understood as a disciplined application of good practices rather than a bleeding-edge research system. Leading organizations already operate far more complex autonomous fleets; what makes this setup useful as a reference is how cleanly those practices work together in a lean, real-world repository, while leaving clear room to mature.
+Measured against AI-assisted engineering across the industry in late 2026, this workflow is best understood as a disciplined application of good practices rather than a bleeding-edge research system. Leading organizations already operate far more complex autonomous fleets; what makes this setup useful as a reference is how cleanly those practices work together in a lean, real-world repository, while leaving clear room to mature.
 
-### Where It Stands Out (Especially for Solo and Small-Team Technical Repos)
+### Practices Worth Carrying Forward
 
 - **Multi-agent author/reviewer separation with cross-provider option**: While leading engineering organizations already run multi-agent review pipelines in late 2026, many smaller teams still rely on a single coding assistant to write and self-check changes. Separating authorship from review across independent agents, with cross-provider routing (Gemini, Claude, GLM-5.4) preferred and same-family fallback available for high-throughput batches, plus explicit model attribution on every PR, brings enterprise-grade review discipline to a lean repo.
 - **Deterministic-engine-first, low-token architecture**: Many early agentic pipelines burned huge token budgets having LLMs edit bulk files directly. Wrapping bulk work in deterministic Python + Docker engines and invoking LLMs only on quarantined exceptions is emerging as the gold-standard pattern for cost and reliability.
 - **Ratchet guardrails built from real agent failures**: Systematically converting every observed agent failure (em dashes, future dates, Hugo shortcodes, 0-byte state files, manifest drift) into both an `AGENTS.md` rule and a deterministic CI check in `check_pr.py` turns a noisy probabilistic process into a steadily hardening system.
 - **Explicit risk-tiered autonomy**: Formally distinguishing near-autonomous low-risk maintenance flows from human-gated editorial and policy flows avoids both "human bottleneck on trivia" and "reckless YOLO merges."
 
-### Where It Is Solid Modern Practice (Industry Baseline)
+### Solid DevOps Foundations
 
 - Git worktrees for parallel branches, GitHub Actions CI/CD, OIDC-based GitHub Pages deployment, Python `unittest` suites, and post-deploy smoke tests are well-established DevOps practices. Their value here comes from combining them tightly with agent workflows.
 
-### Where the Next Frontier Lies (Honest Gaps)
+### Honest Gaps and Next Improvements
 
 To push this setup even further toward enterprise-grade AI agency, three upgrades stand out:
 
