@@ -4,24 +4,35 @@ name: "curlopt_prequote"
 section: "3"
 letter: "c"
 url: "/docs/linux/man/3-curlopt_prequote/"
-description: "CURLOPT_PREQUOTE – commands to run before FTP or SFTP transfer"
+description: "curlopt_prequote – commands to run before an FTP transfer"
 ---
 
-<p>CURLOPT_PREQUOTE &#8211; commands to run before FTP or SFTP transfer</p>
-<h2>Synopsis</h2>
-<p>#include &lt;curl/curl.h&gt; </p>
-<p> CURLcode curl_easy_setopt(CURL *handle, CURLOPT_PREQUOTE, char *cmds);</p>
-<h2>Description</h2>
-<p>Pass a pointer to a linked list of FTP or SFTP commands to pass to the server after the transfer type is set. The linked list should be a fully valid list of struct curl_slist structs properly filled in as described for <i><a href="/docs/linux/man/3-curlopt_quote/">CURLOPT_QUOTE</a>(3)</i>. Disable this operation again by setting a NULL to this option.</p>
-<h2>Default</h2>
-<p>NULL</p>
-<h2>Protocols</h2>
-<p>FTP and SFTP</p>
-<h2>Example</h2>
-<p>TODO</p>
-<h2>Availability</h2>
-<p>Along with the protocol support</p>
-<h2>Return Value</h2>
-<p>Returns CURLE_OK if the option is supported, and CURLE_UNKNOWN_OPTION if not.</p>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/3-curlopt_quote/">CURLOPT_QUOTE</a></code>(3), <code><a href="/docs/linux/man/3-curlopt_postquote/">CURLOPT_POSTQUOTE</a></code>(3),</p>
+<p>CURLOPT_PREQUOTE – commands to run before an FTP transfer</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;curl/curl.h&gt;
+CURLcode curl_easy_setopt(CURL *handle, CURLOPT_PREQUOTE,
+                          struct curl_slist *cmds);</code></pre><h2>DESCRIPTION</h2>
+<p>Pass a pointer to a linked list of FTP commands to pass to the server after the transfer type is set. The linked list should be a fully valid list of struct curl_slist structs properly filled in as described for <i><a href="/docs/linux/man/3-curlopt_quote/">CURLOPT_QUOTE</a>(3)</i>.</p>
+<p>Using this option multiple times makes the last set string override the previous ones. Set it to NULL to disable its use again.</p>
+<p>libcurl does not copy the list, it needs to be kept around until after the transfer has completed.</p>
+<p>While <i><a href="/docs/linux/man/3-curlopt_quote/">CURLOPT_QUOTE</a>(3)</i> and <i><a href="/docs/linux/man/3-curlopt_postquote/">CURLOPT_POSTQUOTE</a>(3)</i> work for SFTP, this option does not.</p> <h2>DEFAULT</h2>
+<p>NULL</p> <h2>PROTOCOLS</h2>
+<p>This functionality affects ftp only</p> <h2>EXAMPLE</h2>
+<pre>int main(void)
+{
+  struct curl_slist *cmdlist = NULL;
+  cmdlist = curl_slist_append(cmdlist, &quot;SYST&quot;);
+  CURL *curl = curl_easy_init();
+  if(curl) {
+    CURLcode result;
+    curl_easy_setopt(curl, CURLOPT_URL, &quot;ftp://example.com/foo.bin&quot;);
+    /* pass in the FTP commands to run */
+    curl_easy_setopt(curl, CURLOPT_PREQUOTE, cmdlist);
+    result = curl_easy_perform(curl);
+    curl_easy_cleanup(curl);
+  }
+  curl_slist_free_all(cmdlist);
+}</pre> <h2>AVAILABILITY</h2>
+<p>Added in curl 7.9.5</p> <h2>RETURN VALUE</h2>
+<p><i><a href="/docs/linux/man/3-curl_easy_setopt/">curl_easy_setopt</a>(3)</i> returns a CURLcode indicating success or error.</p>
+<p>CURLE_OK (0) means everything was OK, non-zero means an error occurred, see <i><a href="/docs/linux/man/3-libcurl-errors/">libcurl-errors</a>(3)</i>.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/3-curlopt_postquote/">CURLOPT_POSTQUOTE</a></b>(3), <b><a href="/docs/linux/man/3-curlopt_quote/">CURLOPT_QUOTE</a></b>(3)</p>
