@@ -1378,7 +1378,7 @@ description: "ksh, rksh – KornShell, a standard/restricted command and program
 <dt><b>allexport</b></dt> 
 <dd>Same as <b>-a</b>.</dd> 
 <dt><b>backslashctrl</b></dt> 
-<dd>The backslash character <b></b> escapes the next control character in the <b>emacs</b> built-in editor and the next <i>erase</i> or <i>kill</i> character in the <b>vi</b> built-in editor. On by default.</dd> 
+<dd>The backslash character <b>\</b> escapes the next control character in the <b>emacs</b> built-in editor and the next <i>erase</i> or <i>kill</i> character in the <b>vi</b> built-in editor. On by default.</dd> 
 <dt><b>bgnice</b></dt> 
 <dd>All background jobs are run at a lower priority. This is the default mode.</dd> 
 <dt><b>braceexpand</b></dt> 
