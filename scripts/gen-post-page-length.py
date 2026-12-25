@@ -23,7 +23,7 @@ import os
 import re
 import sys
 
-SHORT_MAX = 300  # pages below this many body words count as short
+SHORT_MAX = 150  # pages below this many body words count as short
 MEDIUM_MAX = 800  # pages below this many body words count as medium
 
 TAG_RE = re.compile(r"<[^>]+>")

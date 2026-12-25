@@ -25,8 +25,8 @@ All ad units across the site use `data-ad-format="rectangle"`. Hub units (`hub-b
 Length tags are generated at CI build time (`.github/workflows/pages.yml`) into gitignored JSON files under `data/`:
 
 - **Blog posts** (`scripts/gen-post-page-length.py` → `data/post-page-length.json`):
-  - `short`: `< 300` body words → **0 ads**
-  - `medium`: `300–799` body words → **≤ 2 ads**
+  - `short`: `< 150` body words → **0 ads**
+  - `medium`: `150–799` body words → **≤ 2 ads**
   - `long`: `>= 800` body words → **≤ 3 ads**
 - **Linux man pages** (`scripts/gen-man-page-length.py` → `data/man-page-length.json`):
   - `short`: `< 150` body words → **0 ads**
@@ -62,11 +62,11 @@ Length tags are generated at CI build time (`.github/workflows/pages.yml`) into 
 |---|---|---|
 | Home (`/`), `/search/`, `/404.html`, `/about/`, `/contact/`, `/privacy-policy/`, `/license/`, `/archive/`, `/authors/`, `/categories/` | **0** | `layouts/index.html`, `layouts/_default/*.html` |
 | Small categories (`< 10` posts) | **0** | `layouts/_default/term.html` |
-| Short posts (`< 300w`) & short man pages (`< 150w`) | **0** | `layouts/partials/ad-content.html` |
+| Short posts & short man pages (`< 150w`) | **0** | `layouts/partials/ad-content.html` |
 | Compact man pages (`150–299w`) | **1** | `layouts/partials/ad-content.html` |
 | `/docs/linux/man/`, Academy/Path/Hub pages, Categories (`>= 10` posts) | **1** | `man-landing.html`, `_default/single.html`, `_default/term.html` |
 | `/tools/bbeditor/` | **2** | `content/tools/bbeditor.md` |
-| Medium posts & medium man pages (`300–799w`) | **≤ 2** | `layouts/partials/ad-content.html` |
+| Medium posts (`150–799w`) & medium man pages (`300–799w`) | **≤ 2** | `layouts/partials/ad-content.html` |
 | Long posts & long man pages (`800+w`) | **≤ 3** | `layouts/partials/ad-content.html` |
 
 ---

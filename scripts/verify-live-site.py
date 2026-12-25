@@ -174,10 +174,10 @@ class GuardrailRunner:
 
         # 5. Ad Placement & Density Guardrails
         def test_ads_short():
-            for path in ("/crypto-futures-vs-perpetuals-key-differences-explained/", "/docs/linux/man/1-whoami/"):
+            for path in ("/docs/linux/man/1-whoami/",):
                 ads = extract_ads(self.get(path))
                 assert ads == [], f"{path} expected 0 ads, got {ads}"
-            return "0 ads on short post & short man"
+            return "0 ads on short man (<150w)"
 
         def test_ads_compact_man():
             ads = extract_ads(self.get("/docs/linux/man/1-uname/"))
@@ -185,7 +185,7 @@ class GuardrailRunner:
             return "1 compact ad (9514121721)"
 
         def test_ads_medium():
-            for path in ("/3-ways-of-odt-to-txt-file-conversion-in-command-line-in-linux/", "/docs/linux/man/1-chown/"):
+            for path in ("/crypto-futures-vs-perpetuals-key-differences-explained/", "/3-ways-of-odt-to-txt-file-conversion-in-command-line-in-linux/", "/docs/linux/man/1-chown/"):
                 ads = extract_ads(self.get(path))
                 assert 1 <= len(ads) <= 2, f"{path} expected 1-2 ads, got {ads}"
                 assert all(fmt == "rectangle" for _, fmt in ads), f"{path} expected all rectangle, got {ads}"
