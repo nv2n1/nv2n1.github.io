@@ -4,38 +4,85 @@ name: "sd_pid_get_user_unit"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-sd_pid_get_user_unit/"
-description: "sd_pid_get_session, sd_pid_get_unit, sd_pid_get_user_unit, sd_pid_get_owner_uid, sd_pid_get_machine_name, sd_pid_get_slice, sd_peer_get_session, sd_peer_get_unit, sd_peer_get_user_unit, sd_peer_get..."
+description: "sd_pid_get_owner_uid, sd_pid_get_session, sd_pid_get_user_unit, sd_pid_get_unit, sd_pid_get_machine_name, sd_pid_get_slice, sd_pid_get_user_slice, sd_pid_get_cgroup, sd_pidfd_get_owner_uid, sd_pidfd_get_session, sd_pidfd_get_user_unit, sd_pidfd_get_unit, sd_pidfd_get_machine_name, sd_pidfd_get_slice, sd_pidfd_get_user_slice, sd_pidfd_get_cgroup, sd_peer_get_owner_uid, sd_peer_get_session, sd_peer_get_user_unit, sd_peer_get_unit, sd_peer_get_machine_name, sd_peer_get_slice, sd_peer_get_user_slice, sd_peer_get_cgroup – Determine the owner uid of the user unit or session, or the session, user unit, system unit, container/VM or slice that a specific PID or socket peer belongs to"
 ---
 
-<p>sd_pid_get_session, sd_pid_get_unit, sd_pid_get_user_unit, sd_pid_get_owner_uid, sd_pid_get_machine_name, sd_pid_get_slice, sd_peer_get_session, sd_peer_get_unit, sd_peer_get_user_unit, sd_peer_get_owner_uid, sd_peer_get_machine_name, sd_peer_get_slice &#8211; Determine session, service, owner of a session, container/VM or slice of a specific PID or socket peer</p>
-<h2>Synopsis</h2>
+<p>sd_pid_get_owner_uid, sd_pid_get_session, sd_pid_get_user_unit, sd_pid_get_unit, sd_pid_get_machine_name, sd_pid_get_slice, sd_pid_get_user_slice, sd_pid_get_cgroup, sd_pidfd_get_owner_uid, sd_pidfd_get_session, sd_pidfd_get_user_unit, sd_pidfd_get_unit, sd_pidfd_get_machine_name, sd_pidfd_get_slice, sd_pidfd_get_user_slice, sd_pidfd_get_cgroup, sd_peer_get_owner_uid, sd_peer_get_session, sd_peer_get_user_unit, sd_peer_get_unit, sd_peer_get_machine_name, sd_peer_get_slice, sd_peer_get_user_slice, sd_peer_get_cgroup - Determine the owner uid of the user unit or session, or the session, user unit, system unit, container/VM or slice that a specific PID or socket peer belongs to</p> <h2>SYNOPSIS</h2>
 <pre><code>#include &lt;systemd/sd-login.h&gt;
-int sd_pid_get_session(pid_t pid, char **session);
-int sd_pid_get_unit(pid_t pid, char **unit);
-int sd_pid_get_user_unit(pid_t pid, char **unit);
-int sd_pid_get_owner_uid(pid_t pid, uid_t *uid);
-int sd_pid_get_machine_name(pid_t pid, char **name);
-int sd_pid_get_slice(pid_t pid, char **slice);
-int sd_peer_get_session(int fd, char **session);
-int sd_peer_get_unit(int fd, char **unit);
-int sd_peer_get_user_unit(int fd, char **unit);
-int sd_peer_get_owner_uid(int fd, uid_t *uid);
-int sd_peer_get_machine_name(int fd, char **name);
-int sd_peer_get_slice(int fd, char **slice);</code></pre>
-<h2>Description</h2>
-<p><code>sd_pid_get_session()</code></p>
-<dd>may be used to determine the login session identifier of a process identified by the specified process identifier. The session identifier is a short string, suitable for usage in file system paths. Note that not all processes are part of a login session (e.g. system service processes, user processes that are shared between multiple sessions of the same user, or kernel threads). For processes not being part of a login session this function will fail. The returned string needs to be freed with the libc <code><a href="/docs/linux/man/3-free/">free</a></code>(3) call after use. </dd>
-<p> <code>sd_pid_get_unit()</code> may be used to determine the systemd system unit (i.e. system service) identifier of a process identified by the specified PID. The unit name is a short string, suitable for usage in file system paths. Note that not all processes are part of a system unit/service (e.g. user processes, or kernel threads). For processes not being part of a systemd system unit this function will fail. (More specifically: this call will not work for processes that are part of user units, use <code>sd_pid_get_user_unit()</code> for that.) The returned string needs to be freed with the libc <code><a href="/docs/linux/man/3-free/">free</a></code>(3) call after use. </p>
-<p> <code>sd_pid_get_user_unit()</code> may be used to determine the systemd user unit (i.e. user service) identifier of a process identified by the specified PID. This is similar to <code>sd_pid_get_unit()</code> but applies to user units instead of system units. </p>
-<p> <code>sd_pid_get_owner_uid()</code> may be used to determine the Unix user identifier of the owner of the session of a process identified the specified PID. Note that this function will succeed for user processes which are shared between multiple login sessions of the same user, where <code>sd_pid_get_session()</code> will fail. For processes not being part of a login session and not being a shared process of a user this function will fail. </p>
-<p> <code>sd_pid_get_machine_name()</code> may be used to determine the name of the VM or container is a member of. The machine name is a short string, suitable for usage in file system paths. The returned string needs to be freed with the libc <code><a href="/docs/linux/man/3-free/">free</a></code>(3) call after use. </p>
-<p> <code>sd_pid_get_slice()</code> may be used to determine the slice unit the process is a member of. See <code><a href="/docs/linux/man/5-systemd-slice/">systemd.slice</a></code>(5) for details about slices. The returned string needs to be freed with the libc <code><a href="/docs/linux/man/3-free/">free</a></code>(3) call after use. </p>
-<p> If the <i>pid</i> parameter of any of these functions is passed as 0, the operation is executed for the calling process. </p>
-<p> The <code>sd_peer_get_session()</code>, <code>sd_peer_get_unit()</code>, <code>sd_peer_get_user_unit()</code>, <code>sd_peer_get_owner_uid()</code>, <code>sd_peer_get_machine_name()</code> and <code>sd_peer_get_slice()</code> calls operate similar to their PID counterparts, but operate on a connected AF_UNIX socket and retrieve information about the connected peer process.</p>
-<h2>Return Value</h2>
-<p>On success, these calls return 0 or a positive integer. On failure, these calls return a negative errno-style error code.</p>
-<h2>Notes</h2>
-<p>The <code>sd_pid_get_session()</code>, <code>sd_pid_get_unit()</code>, <code>sd_pid_get_user_unit()</code>, <code>sd_pid_get_owner_uid()</code>, <code>sd_pid_get_machine_name()</code>, <code>sd_pid_get_slice()</code>, <code>sd_peer_get_session()</code>, <code>sd_peer_get_unit()</code>, <code>sd_peer_get_user_unit()</code>, <code>sd_peer_get_owner_uid()</code>, <code>sd_peer_get_machine_name()</code> and <code>sd_peer_get_slice()</code> interfaces are available as a shared library, which can be compiled and linked to with the <code>libsystemd</code>&nbsp;<code><a href="/docs/linux/man/1-pkg-config/">pkg-config</a></code>(1) file. </p>
-<p> Note that the login session identifier as returned by <code>sd_pid_get_session()</code> is completely unrelated to the process session identifier as returned by <code><a href="/docs/linux/man/2-getsid/">getsid</a></code>(2).</p>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/1-systemd/">systemd</a></code>(1), <code><a href="/docs/linux/man/3-sd-login/">sd-login</a></code>(3), <code><a href="/docs/linux/man/3-sd_session_is_active/">sd_session_is_active</a></code>(3), <code><a href="/docs/linux/man/2-getsid/">getsid</a></code>(2), <code><a href="/docs/linux/man/5-systemd-slice/">systemd.slice</a></code>(5), <code><a href="/docs/linux/man/8-systemd-machined-service/">systemd-machined.service</a></code>(8) </p>
+int sd_pid_get_owner_uid(pid_t pid,
+    uid_t *uid);
+int sd_pid_get_session(pid_t pid,
+    char **session);
+int sd_pid_get_user_unit(pid_t pid,
+    char **unit);
+int sd_pid_get_unit(pid_t pid,
+    char **unit);
+int sd_pid_get_machine_name(pid_t pid,
+    char **name);
+int sd_pid_get_slice(pid_t pid,
+    char **slice);
+int sd_pid_get_user_slice(pid_t pid,
+    char **slice);
+int sd_pid_get_cgroup(pid_t pid,
+    char **cgroup);
+int sd_pidfd_get_owner_uid(int pidfd,
+    uid_t *uid);
+int sd_pidfd_get_session(int pidfd,
+    char **session);
+int sd_pidfd_get_user_unit(int pidfd,
+    char **unit);
+int sd_pidfd_get_unit(int pidfd,
+    char **unit);
+int
+    sd_pidfd_get_machine_name(int pidfd,
+    char **name);
+int sd_pidfd_get_slice(int pidfd,
+    char **slice);
+int sd_pidfd_get_user_slice(int pidfd,
+    char **slice);
+int sd_pidfd_get_cgroup(int pidfd,
+    char **cgroup);
+int sd_peer_get_owner_uid(int fd,
+    uid_t *uid);
+int sd_peer_get_session(int fd,
+    char **session);
+int sd_peer_get_user_unit(int fd,
+    char **unit);
+int sd_peer_get_unit(int fd,
+    char **unit);
+int sd_peer_get_machine_name(int fd,
+    char **name);
+int sd_peer_get_slice(int fd,
+    char **slice);
+int sd_peer_get_user_slice(int fd,
+    char **slice);
+int sd_peer_get_cgroup(int fd,
+    char **cgroup);</code></pre><h2>DESCRIPTION</h2>
+<p><b>sd_pid_get_owner_uid()</b> may be used to determine the Unix UID (user identifier) which owns the login session or systemd user unit of a process identified by the specified PID. For processes which are not part of a login session and not managed by a user manager, this function will fail with <b>-ENODATA</b>.</p>
+<p><b>sd_pid_get_session()</b> may be used to determine the login session identifier of a process identified by the specified process identifier. The session identifier is a short string, suitable for usage in file system paths. Please note the login session may be limited to a stub process or two. User processes may instead be started from their systemd user manager, e.g. GUI applications started using DBus activation, as well as service processes which are shared between multiple logins of the same user. For processes which are not part of a login session, this function will fail with <b>-ENODATA</b>. The returned string needs to be freed with the libc <b><a href="/docs/linux/man/3-free/">free</a></b>(3) call after use.</p>
+<p><b>sd_pid_get_user_unit()</b> may be used to determine the systemd user unit (i.e. user service or scope unit) identifier of a process identified by the specified PID. The unit name is a short string, suitable for usage in file system paths. For processes which are not managed by a user manager, this function will fail with <b>-ENODATA</b>. The returned string needs to be freed with the libc <b><a href="/docs/linux/man/3-free/">free</a></b>(3) call after use.</p>
+<p><b>sd_pid_get_unit()</b> may be used to determine the systemd system unit (i.e. system service or scope unit) identifier of a process identified by the specified PID. The unit name is a short string, suitable for usage in file system paths. Note that not all processes are part of a system unit/service. For processes not being part of a systemd system unit, this function will fail with <b>-ENODATA</b>. (More specifically, this call will not work for kernel threads.) The returned string needs to be freed with the libc <b><a href="/docs/linux/man/3-free/">free</a></b>(3) call after use.</p>
+<p><b>sd_pid_get_machine_name()</b> may be used to determine the name of the VM or container is a member of. The machine name is a short string, suitable for usage in file system paths. The returned string needs to be freed with the libc <b><a href="/docs/linux/man/3-free/">free</a></b>(3) call after use. For processes not part of a VM or container, this function fails with <b>-ENODATA</b>.</p>
+<p><b>sd_pid_get_slice()</b> may be used to determine the slice unit the process is a member of. See <b><a href="/docs/linux/man/5-systemd-slice/">systemd.slice</a></b>(5) for details about slices. The returned string needs to be freed with the libc <b><a href="/docs/linux/man/3-free/">free</a></b>(3) call after use.</p>
+<p>Similarly, <b>sd_pid_get_user_slice()</b> returns the user slice (as managed by the user's systemd instance) of a process.</p>
+<p><b>sd_pid_get_cgroup()</b> returns the control group path of the specified process, relative to the root of the hierarchy. Returns the path without trailing slash, except for processes located in the root control group, where &quot;/&quot; is returned. To find the actual control group path in the file system, the returned path needs to be prefixed with /sys/fs/cgroup/.</p>
+<p>If the <i>pid</i> parameter of any of these functions is passed as 0, the operation is executed for the calling process.</p>
+<p>The <b>sd_pidfd_get_owner_uid()</b>, <b>sd_pidfd_get_session()</b>, <b>sd_pidfd_get_user_unit()</b>, <b>sd_pidfd_get_unit()</b>, <b>sd_pidfd_get_machine_name()</b>, <b>sd_pidfd_get_slice()</b>, <b>sd_pidfd_get_user_slice()</b> and <b>sd_pidfd_get_cgroup()</b> calls operate similarly to their PID counterparts, but accept a <b>PIDFD</b> instead of a <b>PID</b>, which means they are not subject to recycle race conditions as the process is pinned by the file descriptor during the whole duration of the invocation. Note that these require a kernel that supports <b>PIDFD</b>. A suitable file descriptor may be acquired via <b><a href="/docs/linux/man/2-pidfd_open/">pidfd_open</a></b>(2).</p>
+<p>The <b>sd_peer_get_owner_uid()</b>, <b>sd_peer_get_session()</b>, <b>sd_peer_get_user_unit()</b>, <b>sd_peer_get_unit()</b>, <b>sd_peer_get_machine_name()</b>, <b>sd_peer_get_slice()</b>, <b>sd_peer_get_user_slice()</b> and <b>sd_peer_get_cgroup()</b> calls operate similarly to their PID counterparts, but accept a connected <b>AF_UNIX</b> socket and retrieve information about the connected peer process. Note that these fields are retrieved via /proc/, and hence are not suitable for authorization purposes, as they are subject to races.</p> <h2>RETURN VALUE</h2>
+<p>On success, these calls return 0 or a positive integer. On failure, these calls return a negative errno-style error code.</p> <h3>Errors</h3>
+<p>Returned errors may indicate the following problems:</p>
+<p><b>-ESRCH</b></p>
+<p>The specified PID does not refer to a running process.</p>
+<p><b>-EBADF</b></p>
+<p>The specified file descriptor is invalid.</p>
+<p><b>-ENODATA</b></p>
+<p>The given field is not specified for the described process or peer.</p>
+<p><b>-EINVAL</b></p>
+<p>An input parameter was invalid (out of range, or <b>NULL</b>, where that is not accepted).</p>
+<p><b>-ENOMEM</b></p>
+<p>Memory allocation failed.</p> <h2>NOTES</h2>
+<p>Functions described here are available as a shared library, which can be compiled against and linked to with the <b>libsystemd</b> <b><a href="/docs/linux/man/1-pkg-config/">pkg-config</a></b>(1) file.</p>
+<p>Note that the login session identifier as returned by <b>sd_pid_get_session()</b> is completely unrelated to the process session identifier as returned by <b><a href="/docs/linux/man/2-getsid/">getsid</a></b>(2).</p> <h2>HISTORY</h2>
+<p><b>sd_peer_get_cgroup()</b>, <b>sd_peer_get_machine_name()</b>, <b>sd_peer_get_owner_uid()</b>, <b>sd_peer_get_session()</b>, <b>sd_peer_get_slice()</b>, <b>sd_peer_get_unit()</b>, <b>sd_peer_get_user_slice()</b>, <b>sd_peer_get_user_unit()</b>, <b>sd_pid_get_cgroup()</b>, <b>sd_pid_get_machine_name()</b>, <b>sd_pid_get_owner_uid()</b>, <b>sd_pid_get_session()</b>, <b>sd_pid_get_slice()</b>, <b>sd_pid_get_unit()</b>, <b>sd_pid_get_user_slice()</b>, and <b>sd_pid_get_user_unit()</b> were added in version 236.</p>
+<p><b>sd_pidfd_get_owner_uid()</b>, <b>sd_pidfd_get_session()</b>, <b>sd_pidfd_get_user_unit()</b>, <b>sd_pidfd_get_unit()</b>, <b>sd_pidfd_get_machine_name()</b>, <b>sd_pidfd_get_slice()</b>, <b>sd_pidfd_get_user_slice()</b>, and <b>sd_pidfd_get_cgroup()</b> were added in version 253.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-systemd/">systemd</a></b>(1), <b><a href="/docs/linux/man/3-sd-login/">sd-login</a></b>(3), <b><a href="/docs/linux/man/3-sd_session_is_active/">sd_session_is_active</a></b>(3), <b><a href="/docs/linux/man/2-getsid/">getsid</a></b>(2), <b><a href="/docs/linux/man/5-systemd-slice/">systemd.slice</a></b>(5), <b><a href="/docs/linux/man/8-systemd-machined-service/">systemd-machined.service</a></b>(8)</p>

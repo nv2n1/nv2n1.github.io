@@ -4,38 +4,25 @@ name: "zmq_ctx_term"
 section: "3"
 letter: "z"
 url: "/docs/linux/man/3-zmq_ctx_term/"
-description: "zmq_ctx_term – destroy a 0MQ context"
+description: "zmq_ctx_term – terminate a 0MQ context"
 ---
 
-<p>zmq_ctx_term &#8211; destroy a 0MQ context</p>
-<h2>Synopsis</h2>
-<pre><code>int zmq_ctx_term(void *context);</code></pre>
-<h2>Description</h2>
-<p>The <i>zmq_ctx_term()</i> function shall destroy the 0MQ context <i>context</i>. </p>
-<p> Context termination is performed in the following steps: </p>
-<dl>
-<dd>1. Any blocking operations currently in progress on sockets open within <i>context</i> shall return immediately with an error code of ETERM. With the exception of <i>zmq_close()</i>, any further operations on sockets open within <i>context</i> shall fail with an error code of ETERM.</dd></dl>
-<dl>
-<dd>2. After interrupting all blocking calls, <i>zmq_ctx_term()</i> shall <i>block</i> until the following conditions are satisfied: </dd>
-<dl>
-<dd>&bull; All sockets open within <i>context</i> have been closed with <i>zmq_close()</i>.</dd></dl>
-<dl>
-<dd>&bull; For each socket within <i>context</i>, all messages sent by the application with <i>zmq_send()</i> have either been physically transferred to a network peer, or the socket&#8217;s linger period set with the <i>ZMQ_LINGER</i> socket option has expired.</dd></dl>
-</dl>
-<p> For further details regarding socket linger behavior refer to the <i>ZMQ_LINGER</i> option in <code><a href="/docs/linux/man/3-zmq_setsockopt/">zmq_setsockopt</a></code>(3). </p>
-<p> This function replaces the deprecated function <code>zmq_term</code>(3).</p>
-<h2>Warning</h2>
-<p>As <i>ZMQ_LINGER</i> defaults to &quot;infinite&quot;, by default this function will block indefinitely if there are any pending connects or sends. We strongly recommend to (a) set <i>ZMQ_LINGER</i> to zero on all sockets and (b) close all sockets, before calling this function.</p>
-<h2>Return Value</h2>
-<p>The <i>zmq_ctx_term()</i> function shall return zero if successful. Otherwise it shall return -1 and set <i>errno</i> to one of the values defined below.</p>
-<h2>Errors</h2>
-<p><code>EFAULT</code></p>
-<dl>
-<dd>The provided <i>context</i> was invalid.</dd></dl>
-<p> <code>EINTR</code></p>
-<dl>
-<dd>Termination was interrupted by a signal. It can be restarted if needed.</dd></dl>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/7-zmq/">zmq</a></code>(7) <code>zmq_init</code>(3) <code><a href="/docs/linux/man/3-zmq_close/">zmq_close</a></code>(3) <code><a href="/docs/linux/man/3-zmq_setsockopt/">zmq_setsockopt</a></code>(3)</p>
-<h2>Authors</h2>
-<p>This page was written by the 0MQ community. To make a change please read the 0MQ Contribution Policy at m[blue]<code><a rel="nofollow" href="http://www.zeromq.org/docs:contributing">http://www.zeromq.org/docs:contributing</a></code>m[].</p>
+<p>zmq_ctx_term – terminate a 0MQ context</p> <h2>SYNOPSIS</h2>
+<pre><code>int zmq_ctx_term (void *context);</code></pre><h2>DESCRIPTION</h2>
+<p>The <i>zmq_ctx_term()</i> function shall destroy the 0MQ context <i>context</i>.</p>
+<p>Context termination is performed in the following steps:</p>
+
+<p>1.Any blocking operations currently in progress on sockets open within <i>context</i> shall return immediately with an error code of ETERM. With the exception of <i>zmq_close()</i>, any further operations on sockets open within <i>context</i> shall fail with an error code of ETERM.</p>
+
+<p>2.After interrupting all blocking calls, <i>zmq_ctx_term()</i> shall <i>block</i> until the following conditions are satisfied:</p>
+<p>•All sockets open within <i>context</i> have been closed with <i>zmq_close()</i>.</p>
+
+<p>•For each socket within <i>context</i>, all messages sent by the application with <i>zmq_send()</i> have either been physically transferred to a network peer, or the socket’s linger period set with the <i>ZMQ_LINGER</i> socket option has expired.</p> <p>For further details regarding socket linger behaviour refer to the <i>ZMQ_LINGER</i> option in <b><a href="/docs/linux/man/3-zmq_setsockopt/">zmq_setsockopt</a></b>(3).</p>
+<p>This function replaces the deprecated functions <b>zmq_term</b>(3) and <b>zmq_ctx_destroy</b>(3).</p> <h2>RETURN VALUE</h2>
+<p>The <i>zmq_ctx_term()</i> function shall return zero if successful. Otherwise it shall return -1 and set <i>errno</i> to one of the values defined below.</p> <h2>ERRORS</h2>
+<p><b>EFAULT</b></p>
+<p>The provided <i>context</i> was invalid.</p>
+<p><b>EINTR</b></p>
+<p>Termination was interrupted by a signal. It can be restarted if needed.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/7-zmq/">zmq</a></b>(7) <b>zmq_init</b>(3) <b><a href="/docs/linux/man/3-zmq_close/">zmq_close</a></b>(3) <b><a href="/docs/linux/man/3-zmq_setsockopt/">zmq_setsockopt</a></b>(3)</p> <h2>AUTHORS</h2>
+<p>This page was written by the 0MQ community. To make a change please read the 0MQ Contribution Policy at <b>http://www.zeromq.org/docs:contributing</b>.</p>
