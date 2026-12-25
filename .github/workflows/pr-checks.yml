@@ -1,0 +1,43 @@
+name: PR Guardrails
+
+# Deterministic validation for pull requests targeting main:
+# - Unit tests for man-page refresh and CI scripts
+# - Man-page HTML/front-matter/shortcode/.so validation on changed pages
+# - manifest.jsonl strict JSON, unique IDs/URLs, and front-matter sync
+# - Internal /docs/linux/man/ link resolution on changed pages
+# - Refresh-state hygiene (no 0-byte files, state matches changed pages)
+# - Blog post front-matter, past-date, slug, and style checks
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Fetch base branch
+        if: github.event_name == 'pull_request'
+        run: git fetch --no-tags --depth=1 origin "${{ github.base_ref }}:refs/remotes/origin/${{ github.base_ref }}"
+
+      - name: Run refresh-man-pages unit tests
+        run: python3 -m unittest discover -s scripts/refresh-man-pages -p "test_*.py" -v
+
+      - name: Run CI guardrail unit tests
+        run: python3 -m unittest discover -s scripts/ci -p "test_*.py" -v
+
+      - name: Run deterministic PR guardrails
+        if: github.event_name == 'pull_request'
+        run: python3 scripts/ci/check_pr.py --base "origin/${{ github.base_ref }}"
