@@ -71,14 +71,14 @@ description: "ntfsclone – Efficiently clone, image, restore or rescue an NTFS"
 <p>Save an NTFS to a file in the special image format:</p><p><b>ntfsclone --save-image --output backup.img /dev/hda1</b></p>
 <p>Restore an NTFS from a special image file to its original partition:</p><p><b>ntfsclone --restore-image --overwrite /dev/hda1 backup.img</b></p>
 <p>Save an NTFS into a compressed image file:</p><p><b>ntfsclone --save-image -o - /dev/hda1 | gzip -c &gt; backup.img.gz</b></p>
-<p>Restore an NTFS volume from a compressed image file:</p><p><b>gunzip -c backup.img.gz | </b> <br/> <b>ntfsclone --restore-image --overwrite /dev/hda1 -</b></p>
-<p>Backup an NTFS volume to a remote host, using ssh. Please note, that ssh may ask for a password!</p><p><b>ntfsclone --save-image --output - /dev/hda1 | </b> <br/> <b>gzip -c | ssh host 'cat &gt; backup.img.gz'</b></p>
-<p>Restore an NTFS volume from a remote host via ssh. Please note, that ssh may ask for a password!</p><p><b>ssh host 'cat backup.img.gz' | gunzip -c | </b> <br/> <b>ntfsclone --restore-image --overwrite /dev/hda1 -</b></p>
-<p>Stream an image file from a web server and restore it to a partition:</p><p><b>wget -qO - http://server/backup.img | </b> <br/> <b>ntfsclone --restore-image --overwrite /dev/hda1 -</b></p>
+<p>Restore an NTFS volume from a compressed image file:</p><p><b>gunzip -c backup.img.gz | \</b> <br/> <b>ntfsclone --restore-image --overwrite /dev/hda1 -</b></p>
+<p>Backup an NTFS volume to a remote host, using ssh. Please note, that ssh may ask for a password!</p><p><b>ntfsclone --save-image --output - /dev/hda1 | \</b> <br/> <b>gzip -c | ssh host 'cat &gt; backup.img.gz'</b></p>
+<p>Restore an NTFS volume from a remote host via ssh. Please note, that ssh may ask for a password!</p><p><b>ssh host 'cat backup.img.gz' | gunzip -c | \</b> <br/> <b>ntfsclone --restore-image --overwrite /dev/hda1 -</b></p>
+<p>Stream an image file from a web server and restore it to a partition:</p><p><b>wget -qO - http://server/backup.img | \</b> <br/> <b>ntfsclone --restore-image --overwrite /dev/hda1 -</b></p>
 <p>Clone an NTFS volume to a non-existent file:</p><p><b>ntfsclone --output ntfs-clone.img /dev/hda1</b></p>
 <p>Pack NTFS metadata for NTFS experts. Please note that bzip2 runs very long but results usually at least 10 times smaller archives than gzip on a sparse file.</p><p><b>ntfsclone --metadata --output ntfsmeta.img /dev/hda1</b> <br/> <b>bzip2 ntfsmeta.img</b></p>
 <p>Or, outputting to a compressed image : <br/> <b>ntfsclone -mst --output - /dev/hda1 | bzip2 &gt; ntfsmeta.bz2</b></p>
-<p>Unpacking NTFS metadata into a sparse file:</p><p><b>bunzip2 -c ntfsmeta.img.bz2 | </b> <br/> <b>cp --sparse=always /proc/self/fd/0 ntfsmeta.img</b></p>
+<p>Unpacking NTFS metadata into a sparse file:</p><p><b>bunzip2 -c ntfsmeta.img.bz2 | \</b> <br/> <b>cp --sparse=always /proc/self/fd/0 ntfsmeta.img</b></p>
  <h2>KNOWN ISSUES</h2>
 <p>There are no known problems with <b>ntfsclone</b>. If you think you have found a problem then please send an email describing it to the development team: ntfs-3g-devel@lists.sf.net</p>
 <p>Sometimes it might appear ntfsclone froze if the clone is on ReiserFS and even CTRL-C won't stop it. This is not a bug in ntfsclone, however it's due to ReiserFS being extremely inefficient creating large sparse files and not handling signals during this operation. This ReiserFS problem was improved in kernel 2.4.22. XFS, JFS and ext3 don't have this problem.</p> <h2>AUTHORS</h2>
