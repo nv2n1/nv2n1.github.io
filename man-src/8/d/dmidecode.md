@@ -7,368 +7,66 @@ url: "/docs/linux/man/8-dmidecode/"
 description: "dmidecode – DMI table decoder"
 ---
 
-<p>dmidecode &#8211; DMI table decoder</p>
-<h2>Synopsis</h2>
-<p><code>dmidecode</code> [<code>OPTIONS</code>]</p>
-<h2>Description</h2>
-<p><code>dmidecode</code> is a tool for dumping a computer&#8217;s DMI (some say SMBIOS) table contents in a human-readable format. This table contains a description of the system&#8217;s hardware components, as well as other useful pieces of information such as serial numbers and BIOS revision. Thanks to this table, you can retrieve this information without having to probe for the actual hardware. While this is a good point in terms of report speed and safeness, this also makes the presented information possibly unreliable. </p>
-<p> The DMI table doesn&#8217;t only describe what the system is currently made of, it also can report the possible evolutions (such as the fastest supported CPU or the maximal amount of memory supported). </p>
-<p> SMBIOS stands for System Management BIOS, while DMI stands for Desktop Management Interface. Both standards are tightly related and developed by the DMTF (Desktop Management Task Force). </p>
-<p> As you run it, <code>dmidecode</code> will try to locate the DMI table. It will first try to read the DMI table from sysfs, and next try reading directly from memory if sysfs access failed. If <code>dmidecode</code> succeeds in locating a valid DMI table, it will then parse this table and display a list of records like this one: </p>
-<p> Handle 0x0002, DMI type 2, 8 bytes. Base Board Information<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Manufacturer: Intel<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Product Name: C440GX+<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Version: 727281-001<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Serial Number: INCY92700942 </p>
-<p> Each record has:</p>
-<dl>
-<dt>&bull;</dt>
-<dd>A handle. This is a unique identifier, which allows records to reference each other. For example, processor records usually reference cache memory records using their handles.</dd>
-<dt>&bull;</dt>
-<dd>A type. The SMBIOS specification defines different types of elements a computer can be made of. In this example, the type is 2, which means that the record contains &quot;Base Board Information&quot;.</dd>
-<dt>&bull;</dt>
-<dd>A size. Each record has a 4-byte header (2 for the handle, 1 for the type, 1 for the size), the rest is used by the record data. This value doesn&#8217;t take text strings into account (these are placed at the end of the record), so the actual length of the record may be (and is often) greater than the displayed value.</dd>
-<dt>&bull;</dt>
-<dd>Decoded values. The information presented of course depends on the type of record. Here, we learn about the board&#8217;s manufacturer, model, version and serial number.</dd></dl>
-<h2>Options</h2>
-<dl>
-<dt><code>-d</code>, <code>--dev-mem FILE</code></dt>
-<dd>Read memory from device <code>FILE</code> (default: <code>/dev/mem</code>)</dd>
-<dt><code>-q</code>, <code>--quiet</code></dt>
-<dd>Be less verbose. Unknown, inactive and OEM-specific entries are not displayed. Meta-data and handle references are hidden.</dd>
-<dt><code>-s</code>, <code>--string KEYWORD</code></dt>
-<dd>Only display the value of the DMI string identified by <code>KEYWORD</code>. <code>KEYWORD</code> must be a keyword from the following list: <code>bios-vendor</code>, <code>bios-version</code>, <code>bios-release-date</code>, <code>bios-revision</code>, <code>firmware-revision</code>, <code>system-manufacturer</code>, <code>system-product-name</code>, <code>system-version</code>, <code>system-serial-number</code>, <code>system-uuid</code>, <code>system-sku-number</code>, <code>system-family</code>, <code>baseboard-manufacturer</code>, <code>baseboard-product-name</code>, <code>baseboard-version</code>, <code>baseboard-serial-number</code>, <code>baseboard-asset-tag</code>, <code>chassis-manufacturer</code>, <code>chassis-type</code>, <code>chassis-version</code>, <code>chassis-serial-number</code>, <code>chassis-asset-tag</code>, <code>processor-family</code>, <code>processor-manufacturer</code>, <code>processor-version</code>, <code>processor-frequency</code>. Each keyword corresponds to a given DMI type and a given offset within this entry type. Not all strings may be meaningful or even defined on all systems. Some keywords may return more than one result on some systems (e.g. <code>processor-version</code> on a multi-processor system). If <code>KEYWORD</code> is not provided or not valid, a list of all valid keywords is printed and <code>dmidecode</code> exits with an error. This option cannot be used more than once. </dd>
-<p> Note: on Linux, most of these strings can alternatively be read directly from <code>sysfs</code>, typically from files under <i>/sys/devices/virtual/dmi/id</i>. Most of these files are even readable by regular users.</p>
-<dt><code>-t</code>, <code>--type TYPE</code></dt>
-<dd>Only display the entries of type <code>TYPE</code>. <code>TYPE</code> can be either a DMI type number, or a comma-separated list of type numbers, or a keyword from the following list: <code>bios</code>, <code>system</code>, <code>baseboard</code>, <code>chassis</code>, <code>processor</code>, <code>memory</code>, <code>cache</code>, <code>connector</code>, <code>slot</code>. Refer to the DMI TYPES section below for details. If this option is used more than once, the set of displayed entries will be the union of all the given types. If <code>TYPE</code> is not provided or not valid, a list of all valid keywords is printed and <code>dmidecode</code> exits with an error.</dd>
-<dt><code>-H</code>, <code>--handle HANDLE</code></dt>
-<dd>Only display the entry whose handle matches <code>HANDLE</code>. <code>HANDLE</code> is a 16-bit integer.</dd>
-<dt><code>-u</code>, <code>--dump</code></dt>
-<dd>Do not decode the entries, dump their contents as hexadecimal instead. Note that this is still a text output, no binary data will be thrown upon you. The strings attached to each entry are displayed as both hexadecimal and ASCII. This option is mainly useful for debugging.</dd>
-<dt> <code>--dump-bin FILE</code></dt>
-<dd>Do not decode the entries, instead dump the DMI data to a file in binary form. The generated file is suitable to pass to <code>--from-dump</code> later.</dd>
-<dt> <code>--from-dump FILE</code></dt>
-<dd>Read the DMI data from a binary file previously generated using <code>--dump-bin</code>.</dd>
-<dt> <code>--no-sysfs</code></dt>
-<dd>Do not attempt to read DMI data from sysfs files. This is mainly useful for debugging.</dd>
-<dt> <code>--oem-string N</code></dt>
-<dd>Only display the value of the OEM string number <code>N</code>. The first OEM string has number 1. With special value &quot;count&quot;, return the number of OEM strings instead.</dd>
-<dt><code>-h</code>, <code>--help</code></dt>
-<dd>Display usage information and exit</dd>
-<dt><code>-V</code>, <code>--version</code></dt>
-<dd>Display the version and exit</dd></dl>
-<p> Options --string, --type, --dump-bin and --oem-string determine the output format and are mutually exclusive. </p>
-<p> Please note in case of <code>dmidecode</code> is run on a system with BIOS that boasts new SMBIOS specification, which is not supported by the tool yet, it will print out relevant message in addition to requested data on the very top of the output. Thus informs the output data is not reliable.</p>
-<h2>Dmi Types</h2>
-<p>The SMBIOS specification defines the following DMI types: </p>
-<table>
-<tr VALIGN=top>
-<td ALIGN=right>Type</td>
-<td>Information
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td ALIGN=right>1</td>
-<td>System
-</td>
-</tr>
-<tr VALIGN=top>
-<td ALIGN=right>2</td>
-<td>Baseboard
-</td>
-</tr>
-<tr VALIGN=top>
-<td ALIGN=right>3</td>
-<td>Chassis
-</td>
-</tr>
-<tr VALIGN=top>
-<td ALIGN=right>4</td>
-<td>Processor
-</td>
-</tr>
-<tr VALIGN=top>
-<td ALIGN=right>5</td>
-<td>Memory Controller
-</td>
-</tr>
-<tr VALIGN=top>
-<td ALIGN=right>6</td>
-<td>Memory Module
-</td>
-</tr>
-<tr VALIGN=top>
-<td ALIGN=right>7</td>
-<td>Cache
-</td>
-</tr>
-<tr VALIGN=top>
-<td ALIGN=right>8</td>
-<td>Port Connector
-</td>
-</tr>
-<tr VALIGN=top>
-<td ALIGN=right>9</td>
-<td>System Slots
-</td>
-</tr>
-<tr VALIGN=top>
-<td ALIGN=right>10</td>
-<td>On Board Devices
-</td>
-</tr>
-<tr VALIGN=top>
-<td ALIGN=right>11</td>
-<td>OEM Strings
-</td>
-</tr>
-<tr VALIGN=top>
-<td ALIGN=right>12</td>
-<td>System Configuration Options
-</td>
-</tr>
-<tr VALIGN=top>
-<td ALIGN=right>13</td>
-<td>BIOS Language
-</td>
-</tr>
-<tr VALIGN=top>
-<td ALIGN=right>14</td>
-<td>Group Associations
-</td>
-</tr>
-<tr VALIGN=top>
-<td ALIGN=right>15</td>
-<td>System Event Log
-</td>
-</tr>
-<tr VALIGN=top>
-<td ALIGN=right>16</td>
-<td>Physical Memory Array
-</td>
-</tr>
-<tr VALIGN=top>
-<td ALIGN=right>17</td>
-<td>Memory Device
-</td>
-</tr>
-<tr VALIGN=top>
-<td ALIGN=right>18</td>
-<td>32-bit Memory Error
-</td>
-</tr>
-<tr VALIGN=top>
-<td ALIGN=right>19</td>
-<td>Memory Array Mapped Address
-</td>
-</tr>
-<tr VALIGN=top>
-<td ALIGN=right>20</td>
-<td>Memory Device Mapped Address
-</td>
-</tr>
-<tr VALIGN=top>
-<td ALIGN=right>21</td>
-<td>Built-in Pointing Device
-</td>
-</tr>
-<tr VALIGN=top>
-<td ALIGN=right>22</td>
-<td>Portable Battery
-</td>
-</tr>
-<tr VALIGN=top>
-<td ALIGN=right>23</td>
-<td>System Reset
-</td>
-</tr>
-<tr VALIGN=top>
-<td ALIGN=right>24</td>
-<td>Hardware Security
-</td>
-</tr>
-<tr VALIGN=top>
-<td ALIGN=right>25</td>
-<td>System Power Controls
-</td>
-</tr>
-<tr VALIGN=top>
-<td ALIGN=right>26</td>
-<td>Voltage Probe
-</td>
-</tr>
-<tr VALIGN=top>
-<td ALIGN=right>27</td>
-<td>Cooling Device
-</td>
-</tr>
-<tr VALIGN=top>
-<td ALIGN=right>28</td>
-<td>Temperature Probe
-</td>
-</tr>
-<tr VALIGN=top>
-<td ALIGN=right>29</td>
-<td>Electrical Current Probe
-</td>
-</tr>
-<tr VALIGN=top>
-<td ALIGN=right>30</td>
-<td>Out-of-band Remote Access
-</td>
-</tr>
-<tr VALIGN=top>
-<td ALIGN=right>31</td>
-<td>Boot Integrity Services
-</td>
-</tr>
-<tr VALIGN=top>
-<td ALIGN=right>32</td>
-<td>System Boot
-</td>
-</tr>
-<tr VALIGN=top>
-<td ALIGN=right>33</td>
-<td>64-bit Memory Error
-</td>
-</tr>
-<tr VALIGN=top>
-<td ALIGN=right>34</td>
-<td>Management Device
-</td>
-</tr>
-<tr VALIGN=top>
-<td ALIGN=right>35</td>
-<td>Management Device Component
-</td>
-</tr>
-<tr VALIGN=top>
-<td ALIGN=right>36</td>
-<td>Management Device Threshold Data
-</td>
-</tr>
-<tr VALIGN=top>
-<td ALIGN=right>37</td>
-<td>Memory Channel
-</td>
-</tr>
-<tr VALIGN=top>
-<td ALIGN=right>38</td>
-<td>IPMI Device
-</td>
-</tr>
-<tr VALIGN=top>
-<td ALIGN=right>39</td>
-<td>Power Supply
-</td>
-</tr>
-<tr VALIGN=top>
-<td ALIGN=right>40</td>
-<td>Additional Information
-</td>
-</tr>
-<tr VALIGN=top>
-<td ALIGN=right>41</td>
-<td>Onboard Devices Extended Information
-</td>
-</tr>
-<tr VALIGN=top>
-<td ALIGN=right>42</td>
-<td>Management Controller Host Interface
-</td>
-</tr>
+<p>dmidecode – DMI table decoder</p> <h2>SYNOPSIS</h2>
+<pre><code>dmidecode [OPTIONS]</code></pre><h2>DESCRIPTION</h2>
+<p><b>dmidecode</b> is a tool for dumping a computer's DMI (some say SMBIOS) table contents in a human-readable format. This table contains a description of the system's hardware components, as well as other useful pieces of information such as serial numbers and firmware revision. Thanks to this table, you can retrieve this information without having to probe for the actual hardware. While this is a good point in terms of report speed and safeness, this also makes the presented information possibly unreliable.</p>
+<p>The DMI table doesn't only describe what the system is currently made of, it also can report the possible evolutions (such as the fastest supported CPU or the maximal amount of memory supported).</p>
+<p>SMBIOS stands for System Management BIOS, while DMI stands for Desktop Management Interface. Both standards are tightly related and developed by the DMTF (Desktop Management Task Force).</p>
+<p>As you run it, <b>dmidecode</b> will try to locate the DMI table. It will first try to read the DMI table from sysfs, and next try reading directly from memory if sysfs access failed. If <b>dmidecode</b> succeeds in locating a valid DMI table, it will then parse this table and display a list of records like this one:</p>
+<p>Handle 0x0002, DMI type 2, 8 bytes. Base Board Information <br/> Manufacturer: Intel <br/> Product Name: C440GX+ <br/> Version: 727281-001 <br/> Serial Number: INCY92700942</p>
+<p>Each record has:</p>
+<ul> <li>A handle. This is a unique identifier, which allows records to reference each other. For example, processor records usually reference cache memory records using their handles.</li> <li>A type. The SMBIOS specification defines different types of elements a computer can be made of. In this example, the type is 2, which means that the record contains &quot;Base Board Information&quot;.</li> <li>A size. Each record has a 4-byte header (2 for the handle, 1 for the type, 1 for the size), the rest is used by the record data. This value doesn't take text strings into account (these are placed at the end of the record), so the actual length of the record may be (and is often) greater than the displayed value.</li> <li>Decoded values. The information presented of course depends on the type of record. Here, we learn about the board's manufacturer, model, version and serial number.</li>
+</ul> <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-d</b>, <b>--dev-mem <i>FILE</i></b></dt> 
+<dd>Read memory from device <i>FILE</i> (default: <i>/dev/mem</i>)</dd> 
+<dt><b>-q</b>, <b>--quiet</b></dt> 
+<dd>Be less verbose. Unknown, inactive and OEM-specific entries are not displayed. Meta-data and handle references are hidden.</dd> 
+<dt><b> </b> <b>--no-quirks</b></dt> 
+<dd>Decode everything exactly as it is in the table, without trying to fix up common mistakes or hide irrelevant fields. This mode is primarily aimed at firmware developers.</dd> 
+<dt><b>-s</b>, <b>--string <i>KEYWORD</i></b></dt> 
+<dd>Only display the value of the DMI string identified by <i>KEYWORD</i>. It must be a keyword from the following list: <b>bios-vendor</b>, <b>bios-version</b>, <b>bios-release-date</b>, <b>bios-revision</b>, <b>firmware-revision</b>, <b>system-manufacturer</b>, <b>system-product-name</b>, <b>system-version</b>, <b>system-serial-number</b>, <b>system-uuid</b>, <b>system-sku-number</b>, <b>system-family</b>, <b>baseboard-manufacturer</b>, <b>baseboard-product-name</b>, <b>baseboard-version</b>, <b>baseboard-serial-number</b>, <b>baseboard-asset-tag</b>, <b>chassis-manufacturer</b>, <b>chassis-type</b>, <b>chassis-version</b>, <b>chassis-serial-number</b>, <b>chassis-asset-tag</b>, <b>processor-family</b>, <b>processor-manufacturer</b>, <b>processor-version</b>, <b>processor-frequency</b>. In this context, for historical reasons, &quot;bios&quot; designates the platform firmware (regardless of it technically implementing the BIOS standard), while &quot;firmware&quot; designates the embedded controller firmware, if applicable. Each keyword corresponds to a given DMI type and a given offset within this entry type. Not all strings may be meaningful or even defined on all systems. Some keywords may return more than one result on some systems (e.g., <b>processor-version</b> on a multi-processor system). If <i>KEYWORD</i> is not provided or not valid, a list of all valid keywords is printed and <b>dmidecode</b> exits with an error. This option cannot be used more than once. <p>Note: on Linux, most of these strings can alternatively be read directly from <b>sysfs</b>, typically from files under <i>/sys/devices/virtual/dmi/id</i>. Most of these files are even readable by regular users.</p> </dd> 
+<dt><b> </b> <b>--list-strings</b></dt> 
+<dd>List available string keywords, which can then be passed to the <b>--string</b> option.</dd> 
+<dt><b>-t</b>, <b>--type <i>TYPE</i></b></dt> 
+<dd>Only display the entries of type <i>TYPE</i>. It can be either a DMI type number, or a comma-separated list of type numbers, or a keyword from the following list: <b>bios</b>, <b>system</b>, <b>baseboard</b>, <b>chassis</b>, <b>processor</b>, <b>memory</b>, <b>cache</b>, <b>connector</b>, <b>slot</b>. Refer to the DMI TYPES section below for details. In this context, for historical reasons, &quot;bios&quot; designates the platform firmware, regardless of it technically implementing the BIOS standard. If this option is used more than once, the set of displayed entries will be the union of all the given types. If <i>TYPE</i> is not provided or not valid, a list of all valid keywords is printed and <b>dmidecode</b> exits with an error.</dd> 
+<dt><b> </b> <b>--list-types</b></dt> 
+<dd>List available type keywords, which can then be passed to the <b>--type</b> option.</dd> 
+<dt><b>-H</b>, <b>--handle <i>HANDLE</i></b></dt> 
+<dd>Only display the entry whose handle matches <i>HANDLE</i>. <i>HANDLE</i> is a 16-bit integer.</dd> 
+<dt><b>-u</b>, <b>--dump</b></dt> 
+<dd>Do not decode the entries, dump their contents as hexadecimal instead. Note that this is still a text output, no binary data will be thrown upon you. The strings attached to each entry are displayed as both hexadecimal and ASCII. This option is mainly useful for debugging.</dd> 
+<dt><b> </b> <b>--dump-bin <i>FILE</i></b></dt> 
+<dd>Do not decode the entries, instead dump the DMI data to a file in binary form. The generated file is suitable to pass to <b>--from-dump</b> later. <i>FILE</i> must not exist.</dd> 
+<dt><b> </b> <b>--from-dump <i>FILE</i></b></dt> 
+<dd>Read the DMI data from a binary file previously generated using <b>--dump-bin</b>.</dd> 
+<dt><b> </b> <b>--no-sysfs</b></dt> 
+<dd>Do not attempt to read DMI data from sysfs files. This is mainly useful for debugging.</dd> 
+<dt><b> </b> <b>--oem-string <i>N</i></b></dt> 
+<dd>Only display the value of the OEM string number <i>N</i>. The first OEM string has number <b>1</b>. With special value <b>count</b>, return the number of OEM strings instead.</dd> 
+<dt><b>-h</b>, <b>--help</b></dt> 
+<dd>Display usage information and exit</dd> 
+<dt><b>-V</b>, <b>--version</b></dt> 
+<dd>Display the version and exit</dd>
+</dl>
+<p>Options <b>--string</b>, <b>--type,</b> <b>--dump-bin</b> and <b>--oem-string</b> determine the output format and are mutually exclusive.</p>
+<p>Please note in case of <b>dmidecode</b> is run on a system with BIOS that boasts new SMBIOS specification, which is not supported by the tool yet, it will print out relevant message in addition to requested data on the very top of the output. Thus informs the output data is not reliable.</p> <h2>DMI TYPES</h2>
+<p>The SMBIOS specification defines the following DMI types:</p>
+<table> <tr> <td style="text-align: right;">Type</td> <td>Information</td> </tr> <tr> </tr> <tr> <td style="text-align: right;">0</td> <td>Platform Firmware</td> </tr> <tr> <td style="text-align: right;">1</td> <td>System</td> </tr> <tr> <td style="text-align: right;">2</td> <td>Baseboard</td> </tr> <tr> <td style="text-align: right;">3</td> <td>Chassis</td> </tr> <tr> <td style="text-align: right;">4</td> <td>Processor</td> </tr> <tr> <td style="text-align: right;">5</td> <td>Memory Controller</td> </tr> <tr> <td style="text-align: right;">6</td> <td>Memory Module</td> </tr> <tr> <td style="text-align: right;">7</td> <td>Cache</td> </tr> <tr> <td style="text-align: right;">8</td> <td>Port Connector</td> </tr> <tr> <td style="text-align: right;">9</td> <td>System Slots</td> </tr> <tr> <td style="text-align: right;">10</td> <td>On Board Devices</td> </tr> <tr> <td style="text-align: right;">11</td> <td>OEM Strings</td> </tr> <tr> <td style="text-align: right;">12</td> <td>System Configuration Options</td> </tr> <tr> <td style="text-align: right;">13</td> <td>Firmware Language</td> </tr> <tr> <td style="text-align: right;">14</td> <td>Group Associations</td> </tr> <tr> <td style="text-align: right;">15</td> <td>System Event Log</td> </tr> <tr> <td style="text-align: right;">16</td> <td>Physical Memory Array</td> </tr> <tr> <td style="text-align: right;">17</td> <td>Memory Device</td> </tr> <tr> <td style="text-align: right;">18</td> <td>32-bit Memory Error</td> </tr> <tr> <td style="text-align: right;">19</td> <td>Memory Array Mapped Address</td> </tr> <tr> <td style="text-align: right;">20</td> <td>Memory Device Mapped Address</td> </tr> <tr> <td style="text-align: right;">21</td> <td>Built-in Pointing Device</td> </tr> <tr> <td style="text-align: right;">22</td> <td>Portable Battery</td> </tr> <tr> <td style="text-align: right;">23</td> <td>System Reset</td> </tr> <tr> <td style="text-align: right;">24</td> <td>Hardware Security</td> </tr> <tr> <td style="text-align: right;">25</td> <td>System Power Controls</td> </tr> <tr> <td style="text-align: right;">26</td> <td>Voltage Probe</td> </tr> <tr> <td style="text-align: right;">27</td> <td>Cooling Device</td> </tr> <tr> <td style="text-align: right;">28</td> <td>Temperature Probe</td> </tr> <tr> <td style="text-align: right;">29</td> <td>Electrical Current Probe</td> </tr> <tr> <td style="text-align: right;">30</td> <td>Out-of-band Remote Access</td> </tr> <tr> <td style="text-align: right;">31</td> <td>Boot Integrity Services</td> </tr> <tr> <td style="text-align: right;">32</td> <td>System Boot</td> </tr> <tr> <td style="text-align: right;">33</td> <td>64-bit Memory Error</td> </tr> <tr> <td style="text-align: right;">34</td> <td>Management Device</td> </tr> <tr> <td style="text-align: right;">35</td> <td>Management Device Component</td> </tr> <tr> <td style="text-align: right;">36</td> <td>Management Device Threshold Data</td> </tr> <tr> <td style="text-align: right;">37</td> <td>Memory Channel</td> </tr> <tr> <td style="text-align: right;">38</td> <td>IPMI Device</td> </tr> <tr> <td style="text-align: right;">39</td> <td>Power Supply</td> </tr> <tr> <td style="text-align: right;">40</td> <td>Additional Information</td> </tr> <tr> <td style="text-align: right;">41</td> <td>Onboard Devices Extended Information</td> </tr> <tr> <td style="text-align: right;">42</td> <td>Management Controller Host Interface</td> </tr>
 </table>
-<p> Additionally, type 126 is used for disabled entries and type 127 is an end-of-table marker. Types 128 to 255 are for OEM-specific data. <code>dmidecode</code> will display these entries by default, but it can only decode them when the vendors have contributed documentation or code for them. </p>
-<p> Keywords can be used instead of type numbers with <code>--type</code>. Each keyword is equivalent to a list of type numbers: </p>
-<table>
-<tr VALIGN=top>
-<td>Keyword</td>
-<td>Types
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>system</td>
-<td>1, 12, 15, 23, 32
-</td>
-</tr>
-<tr VALIGN=top>
-<td>baseboard</td>
-<td>2, 10, 41
-</td>
-</tr>
-<tr VALIGN=top>
-<td>chassis</td>
-<td>3
-</td>
-</tr>
-<tr VALIGN=top>
-<td>processor</td>
-<td>4
-</td>
-</tr>
-<tr VALIGN=top>
-<td>memory</td>
-<td>5, 6, 16, 17
-</td>
-</tr>
-<tr VALIGN=top>
-<td>cache</td>
-<td>7
-</td>
-</tr>
-<tr VALIGN=top>
-<td>connector</td>
-<td>8
-</td>
-</tr>
-<tr VALIGN=top>
-<td>slot</td>
-<td>9
-</td>
-</tr>
+<p>Additionally, type 126 is used for disabled entries and type 127 is an end-of-table marker. Types 128 to 255 are for OEM-specific data. <b>dmidecode</b> will display these entries by default, but it can only decode them when the vendors have contributed documentation or code for them.</p>
+<p>Keywords can be used instead of type numbers with <b>--type</b>. Each keyword is equivalent to a list of type numbers:</p>
+
+<table> <tr> <td>Keyword</td> <td>Types</td> </tr> <tr> </tr> <tr> <td>bios</td> <td>0, 13</td> </tr> <tr> <td>system</td> <td>1, 12, 15, 23, 32</td> </tr> <tr> <td>baseboard</td> <td>2, 10, 41</td> </tr> <tr> <td>chassis</td> <td>3</td> </tr> <tr> <td>processor</td> <td>4</td> </tr> <tr> <td>memory</td> <td>5, 6, 16, 17</td> </tr> <tr> <td>cache</td> <td>7</td> </tr> <tr> <td>connector</td> <td>8</td> </tr> <tr> <td>slot</td> <td>9</td> </tr>
 </table>
-<p> Keywords are matched case-insensitively. The following command lines are equivalent:</p>
-<dl>
-<dt>&bull;</dt>
-<dd>dmidecode --type 0 --type 13</dd>
-<dt>&bull;</dt>
-<dd>dmidecode --type 0,13</dd>
-<dt>&bull;</dt>
-<dd>dmidecode --type bios</dd>
-<dt>&bull;</dt>
-<dd>dmidecode --type BIOS</dd></dl>
-<h2>Binary Dump File Format</h2>
-<p>The binary dump files generated by --dump-bin and read using --from-dump are formatted as follows:</p>
-<dl>
-<dt>&bull;</dt>
-<dd>The SMBIOS or DMI entry point is located at offset 0x00. It is crafted to hard-code the table address at offset 0x20.</dd>
-<dt>&bull;</dt>
-<dd>The DMI table is located at offset 0x20.</dd></dl>
-<h2>Uuid Format</h2>
-<p>There is some ambiguity about how to interpret the UUID fields prior to SMBIOS specification version 2.6. There was no mention of byte swapping, and RFC 4122 says that no byte swapping should be applied by default. However, SMBIOS specification version 2.6 (and later) explicitly states that the first 3 fields of the UUID should be read as little-endian numbers (byte-swapped). Furthermore, it implies that the same was already true for older versions of the specification, even though it was not mentioned. In practice, many hardware vendors were not byte-swapping the UUID. So, in order to preserve compatibility, it was decided to interpret the UUID fields according to RFC 4122 (no byte swapping) when the SMBIOS version is older than 2.6, and to interpret the first 3 fields as little-endian (byte-swapped) when the SMBIOS version is 2.6 or later. The Linux kernel follows the same logic.</p>
-<h2>Files</h2>
-<p><i>/dev/mem</i><br/>
- <i>/sys/firmware/dmi/tables/smbios_entry_point</i> (Linux only)<br/>
- <i>/sys/firmware/dmi/tables/DMI</i> (Linux only)</p>
-<h2>Bugs</h2>
-<p>More often than not, information contained in the DMI tables is inaccurate, incomplete or simply wrong.</p>
-<h2>Authors</h2>
-<p>Alan Cox, Jean Delvare</p>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/8-biosdecode/">biosdecode</a></code>(8), <code><a href="/docs/linux/man/4-mem/">mem</a></code>(4), <code><a href="/docs/linux/man/8-ownership/">ownership</a></code>(8), <code><a href="/docs/linux/man/8-vpddecode/">vpddecode</a></code>(8) </p>
+<p>Keywords are matched case-insensitively. The following command lines are equivalent:</p>
+<ul> <li>dmidecode --type 0 --type 13</li> <li>dmidecode --type 0,13</li> <li>dmidecode --type bios</li> <li>dmidecode --type BIOS</li>
+</ul> <h2>BINARY DUMP FILE FORMAT</h2>
+<p>The binary dump files generated by <b>--dump-bin</b> and read using <b>--from-dump</b> are formatted as follows:</p>
+<ul> <li>The SMBIOS or DMI entry point is located at offset 0x00. It is crafted to hard-code the table address at offset 0x20.</li> <li>The DMI table is located at offset 0x20.</li>
+</ul> <h2>UUID FORMAT</h2>
+<p>There is some ambiguity about how to interpret the UUID fields prior to SMBIOS specification version 2.6. There was no mention of byte swapping, and RFC 4122 says that no byte swapping should be applied by default. However, SMBIOS specification version 2.6 (and later) explicitly states that the first 3 fields of the UUID should be read as little-endian numbers (byte-swapped). Furthermore, it implies that the same was already true for older versions of the specification, even though it was not mentioned. In practice, many hardware vendors were not byte-swapping the UUID. So, in order to preserve compatibility, it was decided to interpret the UUID fields according to RFC 4122 (no byte swapping) when the SMBIOS version is older than 2.6, and to interpret the first 3 fields as little-endian (byte-swapped) when the SMBIOS version is 2.6 or later. The Linux kernel follows the same logic.</p> <h2>FILES</h2>
+<p><i>/dev/mem</i> <br/> <i>/sys/firmware/dmi/tables/smbios_entry_point</i> (Linux only) <br/> <i>/sys/firmware/dmi/tables/DMI</i> (Linux only)</p> <h2>BUGS</h2>
+<p>More often than not, information contained in the DMI tables is inaccurate, incomplete or simply wrong.</p> <h2>AUTHORS</h2>
+<p>Alan Cox, Jean Delvare</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/8-biosdecode/">biosdecode</a></b>(8), <b><a href="/docs/linux/man/4-mem/">mem</a></b>(4), <b><a href="/docs/linux/man/8-ownership/">ownership</a></b>(8), <b><a href="/docs/linux/man/8-vpddecode/">vpddecode</a></b>(8)</p>
