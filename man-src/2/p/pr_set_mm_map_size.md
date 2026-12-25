@@ -16,7 +16,7 @@ int prctl(PR_SET_MM, PR_SET_MM_MAP,
 int prctl(PR_SET_MM, PR_SET_MM_MAP_SIZE, unsigned int *size, 0L, 0L);</code></pre><h2>DESCRIPTION</h2>
 <dl> 
 <dt><b>PR_SET_MM_MAP</b></dt> 
-<dd>Provides one-shot access to all the addresses modifyable with <b>PR_SET_MM</b>(2const) by passing in a <i>struct prctl_mm_map</i> (as defined in <i>&lt;linux/prctl.h&gt;</i>). The <i>size</i> argument should provide the size of the struct.</dd> 
+<dd>Provides one-shot access to all the addresses modifyable with <b><a href="/docs/linux/man/2-pr_set_mm/">PR_SET_MM</a></b>(2const) by passing in a <i>struct prctl_mm_map</i> (as defined in <i>&lt;linux/prctl.h&gt;</i>). The <i>size</i> argument should provide the size of the struct.</dd> 
 <dt><b>PR_SET_MM_MAP_SIZE</b></dt> 
 <dd>Returns (via the <i>size</i> argument) the size of the <i>struct prctl_mm_map</i> the kernel expects. This allows user space to find a compatible struct.</dd>
 </dl>
@@ -28,4 +28,4 @@ int prctl(PR_SET_MM, PR_SET_MM_MAP_SIZE, unsigned int *size, 0L, 0L);</code></pr
 </dl> <h2>STANDARDS</h2>
 <p>Linux.</p> <h2>HISTORY</h2>
 <p>Linux 3.18.</p> <h2>SEE ALSO</h2>
-<p><b><a href="/docs/linux/man/2-prctl/">prctl</a></b>(2), <b>PR_SET_MM</b>(2const), <b>PR_SET_MM_START_CODE</b>(2const), <b>PR_SET_MM_END_CODE</b>(2const), <b>PR_SET_MM_START_DATA</b>(2const), <b>PR_SET_MM_END_DATA</b>(2const), <b>PR_SET_MM_START_STACK</b>(2const), <b>PR_SET_MM_START_BRK</b>(2const), <b>PR_SET_MM_BRK</b>(2const), <b>PR_SET_MM_ARG_START</b>(2const), <b>PR_SET_MM_ARG_END</b>(2const), <b>PR_SET_MM_ENV_START</b>(2const), <b>PR_SET_MM_ENV_END</b>(2const), <b>PR_SET_MM_EXE_FILE</b>(2const)</p>
+<p><b><a href="/docs/linux/man/2-prctl/">prctl</a></b>(2), <b><a href="/docs/linux/man/2-pr_set_mm/">PR_SET_MM</a></b>(2const), <b><a href="/docs/linux/man/2-pr_set_mm_start_code/">PR_SET_MM_START_CODE</a></b>(2const), <b><a href="/docs/linux/man/2-pr_set_mm_end_code/">PR_SET_MM_END_CODE</a></b>(2const), <b><a href="/docs/linux/man/2-pr_set_mm_start_data/">PR_SET_MM_START_DATA</a></b>(2const), <b><a href="/docs/linux/man/2-pr_set_mm_end_data/">PR_SET_MM_END_DATA</a></b>(2const), <b><a href="/docs/linux/man/2-pr_set_mm_start_stack/">PR_SET_MM_START_STACK</a></b>(2const), <b><a href="/docs/linux/man/2-pr_set_mm_start_brk/">PR_SET_MM_START_BRK</a></b>(2const), <b><a href="/docs/linux/man/2-pr_set_mm_brk/">PR_SET_MM_BRK</a></b>(2const), <b><a href="/docs/linux/man/2-pr_set_mm_arg_start/">PR_SET_MM_ARG_START</a></b>(2const), <b><a href="/docs/linux/man/2-pr_set_mm_arg_end/">PR_SET_MM_ARG_END</a></b>(2const), <b><a href="/docs/linux/man/2-pr_set_mm_env_start/">PR_SET_MM_ENV_START</a></b>(2const), <b><a href="/docs/linux/man/2-pr_set_mm_env_end/">PR_SET_MM_ENV_END</a></b>(2const), <b><a href="/docs/linux/man/2-pr_set_mm_exe_file/">PR_SET_MM_EXE_FILE</a></b>(2const)</p>

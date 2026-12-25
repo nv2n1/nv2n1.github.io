@@ -4,7 +4,7 @@ name: "pr_get_tsc"
 section: "2"
 letter: "p"
 url: "/docs/linux/man/2-pr_get_tsc/"
-description: "PR_GET_TSC – get wether the timestamp counter can be read"
+description: "pr_get_tsc – get wether the timestamp counter can be read"
 ---
 
 <p>PR_GET_TSC – get wether the timestamp counter can be read</p> <h2>LIBRARY</h2>
@@ -20,4 +20,4 @@ int prctl(PR_GET_TSC, int *flag);</code></pre><h2>DESCRIPTION</h2>
 </dl> <h2>STANDARDS</h2>
 <p>Linux. x86 only.</p> <h2>HISTORY</h2>
 <p>Linux 2.6.26 (x86).</p> <h2>SEE ALSO</h2>
-<p><b><a href="/docs/linux/man/2-prctl/">prctl</a></b>(2), <b>PR_SET_TSC</b>(2const)</p>
+<p><b><a href="/docs/linux/man/2-prctl/">prctl</a></b>(2), <b><a href="/docs/linux/man/2-pr_set_tsc/">PR_SET_TSC</a></b>(2const)</p>

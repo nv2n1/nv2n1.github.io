@@ -4,7 +4,7 @@ name: "pr_set_io_flusher"
 section: "2"
 letter: "p"
 url: "/docs/linux/man/2-pr_set_io_flusher/"
-description: "PR_SET_IO_FLUSHER – change the IO_FLUSHER state"
+description: "pr_set_io_flusher – change the IO_FLUSHER state"
 ---
 
 <p>PR_SET_IO_FLUSHER – change the IO_FLUSHER state</p> <h2>LIBRARY</h2>
@@ -23,4 +23,4 @@ int prctl(PR_SET_IO_FLUSHER, long state, 0L, 0L, 0L);</code></pre><h2>DESCRIPTIO
 </dl> <h2>STANDARDS</h2>
 <p>Linux.</p> <h2>HISTORY</h2>
 <p>Linux 5.6.</p> <h2>SEE ALSO</h2>
-<p><b><a href="/docs/linux/man/2-prctl/">prctl</a></b>(2), <b>PR_GET_IO_FLUSHER</b>(2const)</p>
+<p><b><a href="/docs/linux/man/2-prctl/">prctl</a></b>(2), <b><a href="/docs/linux/man/2-pr_get_io_flusher/">PR_GET_IO_FLUSHER</a></b>(2const)</p>

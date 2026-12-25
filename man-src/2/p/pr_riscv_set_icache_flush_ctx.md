@@ -4,7 +4,7 @@ name: "pr_riscv_set_icache_flush_ctx"
 section: "2"
 letter: "p"
 url: "/docs/linux/man/2-pr_riscv_set_icache_flush_ctx/"
-description: "PR_RISCV_SET_ICACHE_FLUSH_CTX – enable/disable icache flushing instructions in userspace"
+description: "pr_riscv_set_icache_flush_ctx – enable/disable icache flushing instructions in userspace"
 ---
 
 <p>PR_RISCV_SET_ICACHE_FLUSH_CTX – enable/disable icache flushing instructions in userspace</p> <h2>LIBRARY</h2>
@@ -79,6 +79,6 @@ Value after cmodx: 1
 <p>Linux. RISC-V only.</p> <h2>HISTORY</h2>
 <dl> 
 <dt>Linux 6.10 (RISC-V).</dt> 
-<dd></dd>
+
 </dl> <h2>SEE ALSO</h2>
 <p><b><a href="/docs/linux/man/2-prctl/">prctl</a></b>(2)</p>

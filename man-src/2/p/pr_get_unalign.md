@@ -4,7 +4,7 @@ name: "pr_get_unalign"
 section: "2"
 letter: "p"
 url: "/docs/linux/man/2-pr_get_unalign/"
-description: "PR_GET_UNALIGN – get unaligned access control bits"
+description: "pr_get_unalign – get unaligned access control bits"
 ---
 
 <p>PR_GET_UNALIGN – get unaligned access control bits</p> <h2>LIBRARY</h2>
@@ -19,5 +19,5 @@ int prctl(PR_GET_UNALIGN, unsigned int *bits);</code></pre><h2>DESCRIPTION</h2>
 <dd><i>bits</i> is an invalid address.</dd>
 </dl> <h2>STANDARDS</h2>
 <p>Linux.</p> <h2>HISTORY</h2>
-<p>See <b>PR_SET_UNALIGN</b>(2const).</p> <h2>SEE ALSO</h2>
-<p><b><a href="/docs/linux/man/2-prctl/">prctl</a></b>(2), <b>PR_SET_UNALIGN</b>(2const)</p>
+<p>See <b><a href="/docs/linux/man/2-pr_set_unalign/">PR_SET_UNALIGN</a></b>(2const).</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/2-prctl/">prctl</a></b>(2), <b><a href="/docs/linux/man/2-pr_set_unalign/">PR_SET_UNALIGN</a></b>(2const)</p>

@@ -4,7 +4,7 @@ name: "pr_get_tid_address"
 section: "2"
 letter: "p"
 url: "/docs/linux/man/2-pr_get_tid_address/"
-description: "PR_GET_TID_ADDRESS – get the clear_child_tid address"
+description: "pr_get_tid_address – get the clear_child_tid address"
 ---
 
 <p>PR_GET_TID_ADDRESS – get the clear_child_tid address</p> <h2>LIBRARY</h2>

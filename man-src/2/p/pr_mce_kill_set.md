@@ -4,7 +4,7 @@ name: "pr_mce_kill_set"
 section: "2"
 letter: "p"
 url: "/docs/linux/man/2-pr_mce_kill_set/"
-description: "PR_MCE_KILL_SET – set the machine check memory corruption kill policy"
+description: "pr_mce_kill_set – set the machine check memory corruption kill policy"
 ---
 
 <p>PR_MCE_KILL_SET – set the machine check memory corruption kill policy</p> <h2>LIBRARY</h2>
@@ -23,4 +23,4 @@ int prctl(PR_MCE_KILL, PR_MCE_KILL_SET, long pol, 0L, 0L);</code></pre><h2>DESCR
 </dl> <h2>STANDARDS</h2>
 <p>Linux.</p> <h2>HISTORY</h2>
 <p>Linux 2.6.32.</p> <h2>SEE ALSO</h2>
-<p><b><a href="/docs/linux/man/2-prctl/">prctl</a></b>(2), <b>PR_MCE_KILL</b>(2const)</p>
+<p><b><a href="/docs/linux/man/2-prctl/">prctl</a></b>(2), <b><a href="/docs/linux/man/2-pr_mce_kill/">PR_MCE_KILL</a></b>(2const)</p>

@@ -4,7 +4,7 @@ name: "pr_mce_kill_clear"
 section: "2"
 letter: "p"
 url: "/docs/linux/man/2-pr_mce_kill_clear/"
-description: "PR_MCE_KILL_CLEAR – clear the machine check memory corruption kill policy"
+description: "pr_mce_kill_clear – clear the machine check memory corruption kill policy"
 ---
 
 <p>PR_MCE_KILL_CLEAR – clear the machine check memory corruption kill policy</p> <h2>LIBRARY</h2>
@@ -20,4 +20,4 @@ int prctl(PR_MCE_KILL, PR_MCE_KILL_CLEAR, 0L, 0L, 0L);</code></pre><h2>DESCRIPTI
 </dl> <h2>STANDARDS</h2>
 <p>Linux.</p> <h2>HISTORY</h2>
 <p>Linux 2.6.32.</p> <h2>SEE ALSO</h2>
-<p><b><a href="/docs/linux/man/2-prctl/">prctl</a></b>(2), <b>PR_MCE_KILL</b>(2const), <b>proc_sys_vm</b>(5)</p>
+<p><b><a href="/docs/linux/man/2-prctl/">prctl</a></b>(2), <b><a href="/docs/linux/man/2-pr_mce_kill/">PR_MCE_KILL</a></b>(2const), <b><a href="/docs/linux/man/5-proc_sys_vm/">proc_sys_vm</a></b>(5)</p>

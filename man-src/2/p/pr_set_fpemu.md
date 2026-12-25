@@ -4,7 +4,7 @@ name: "pr_set_fpemu"
 section: "2"
 letter: "p"
 url: "/docs/linux/man/2-pr_set_fpemu/"
-description: "PR_SET_FPEMU – set floating-point emulation control bits"
+description: "pr_set_fpemu – set floating-point emulation control bits"
 ---
 
 <p>PR_SET_FPEMU – set floating-point emulation control bits</p> <h2>LIBRARY</h2>
@@ -20,4 +20,4 @@ int prctl(PR_SET_FPEMU, long fpemu);</code></pre><h2>DESCRIPTION</h2>
 </dl> <h2>STANDARDS</h2>
 <p>Linux. ia64 only.</p> <h2>HISTORY</h2>
 <p>Linux 2.4.18, 2.5.9. (ia64)</p> <h2>SEE ALSO</h2>
-<p><b><a href="/docs/linux/man/2-prctl/">prctl</a></b>(2), <b>PR_GET_FPEMU</b>(2const)</p>
+<p><b><a href="/docs/linux/man/2-prctl/">prctl</a></b>(2), <b><a href="/docs/linux/man/2-pr_get_fpemu/">PR_GET_FPEMU</a></b>(2const)</p>

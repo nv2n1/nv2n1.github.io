@@ -4,7 +4,7 @@ name: "pr_set_mm_auxv"
 section: "2"
 letter: "p"
 url: "/docs/linux/man/2-pr_set_mm_auxv/"
-description: "PR_SET_MM_AUXV – set a new auxiliary vector"
+description: "pr_set_mm_auxv – set a new auxiliary vector"
 ---
 
 <p>PR_SET_MM_AUXV – set a new auxiliary vector</p> <h2>LIBRARY</h2>
@@ -22,4 +22,4 @@ int prctl(PR_SET_MM, PR_SET_MM_AUXV,
 </dl> <h2>STANDARDS</h2>
 <p>Linux.</p> <h2>HISTORY</h2>
 <p>Linux 3.5.</p> <h2>SEE ALSO</h2>
-<p><b><a href="/docs/linux/man/2-prctl/">prctl</a></b>(2), <b>PR_SET_MM</b>(2const)</p>
+<p><b><a href="/docs/linux/man/2-prctl/">prctl</a></b>(2), <b><a href="/docs/linux/man/2-pr_set_mm/">PR_SET_MM</a></b>(2const)</p>

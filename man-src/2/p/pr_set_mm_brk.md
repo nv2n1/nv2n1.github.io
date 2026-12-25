@@ -4,7 +4,7 @@ name: "pr_set_mm_brk"
 section: "2"
 letter: "p"
 url: "/docs/linux/man/2-pr_set_mm_brk/"
-description: "PR_SET_MM_BRK – modify kernel memory map descriptor fields"
+description: "pr_set_mm_brk – modify kernel memory map descriptor fields"
 ---
 
 <p>PR_SET_MM_BRK – modify kernel memory map descriptor fields</p> <h2>LIBRARY</h2>
@@ -23,4 +23,4 @@ int prctl(PR_SET_MM, PR_SET_MM_BRK, unsigned long addr, 0L, 0L);</code></pre><h2
 </dl> <h2>STANDARDS</h2>
 <p>Linux.</p> <h2>HISTORY</h2>
 <p>Linux 3.3.</p> <h2>SEE ALSO</h2>
-<p><b><a href="/docs/linux/man/2-prctl/">prctl</a></b>(2), <b>PR_SET_MM</b>(2const), <b>PR_SET_MM_START_BRK</b>(2const)</p>
+<p><b><a href="/docs/linux/man/2-prctl/">prctl</a></b>(2), <b><a href="/docs/linux/man/2-pr_set_mm/">PR_SET_MM</a></b>(2const), <b><a href="/docs/linux/man/2-pr_set_mm_start_brk/">PR_SET_MM_START_BRK</a></b>(2const)</p>
