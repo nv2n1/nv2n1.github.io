@@ -1,0 +1,15 @@
+# bulk-205.state - 14 changed (14 updated, 0 added, 15666 lines)
+3:tcl_fsjointopath
+3:tcl_fslink
+3:tcl_fslistvolumes
+3:tcl_fsloadfile
+3:tcl_fslstat
+3:tcl_fsmatchindirectory
+3:tcl_fsmountschanged
+3:tcl_fsnewnativepath
+3:tcl_fsopenfilechannel
+3:tcl_fspathseparator
+3:tcl_fsregister
+3:tcl_fsremovedirectory
+3:tcl_fsrenamefile
+3:tcl_fssplitpath
