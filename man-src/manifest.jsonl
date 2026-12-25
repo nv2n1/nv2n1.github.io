@@ -53316,11 +53316,11 @@
 {"id": 348224, "section": "8", "name": "update-catalog", "url": "/docs/linux/man/8-update-catalog/", "title": "update-catalog(8)", "description": "update-catalog – create or update entry in SGML catalog file"}
 {"id": 348225, "section": "8", "name": "update-cracklib", "url": "/docs/linux/man/8-update-cracklib/", "title": "update-cracklib(8)", "description": "update-cracklib – Regenerate cracklib dictionary"}
 {"id": 348226, "section": "8", "name": "update-crypto-policies", "url": "/docs/linux/man/8-update-crypto-policies/", "title": "update-crypto-policies(8)", "description": "update-crypto-policies – manage the policies available to the various cryptographic back-ends."}
-{"id": 348227, "section": "8", "name": "update-default-aspell", "url": "/docs/linux/man/8-update-default-aspell/", "title": "update-default-aspell(8)", "description": ""}
+{"id": 348227, "section": "8", "name": "update-default-aspell", "url": "/docs/linux/man/8-update-default-aspell/", "title": "update-default-aspell(8)", "description": "update-dictcommon-aspell – rebuild aspell database and emacsen stuff"}
 {"id": 348228, "section": "8", "name": "update-default-ispell", "url": "/docs/linux/man/8-update-default-ispell/", "title": "update-default-ispell(8)", "description": "update-default-ispell – update default ispell dictionary"}
 {"id": 348229, "section": "8", "name": "update-default-wordlist", "url": "/docs/linux/man/8-update-default-wordlist/", "title": "update-default-wordlist(8)", "description": "update-default-wordlist – update default wordlist"}
-{"id": 348230, "section": "8", "name": "update-dictcommon-aspell", "url": "/docs/linux/man/8-update-dictcommon-aspell/", "title": "update-dictcommon-aspell(8)", "description": ""}
-{"id": 348231, "section": "8", "name": "update-dictcommon-hunspell", "url": "/docs/linux/man/8-update-dictcommon-hunspell/", "title": "update-dictcommon-hunspell(8)", "description": ""}
+{"id": 348230, "section": "8", "name": "update-dictcommon-aspell", "url": "/docs/linux/man/8-update-dictcommon-aspell/", "title": "update-dictcommon-aspell(8)", "description": "update-dictcommon-aspell – rebuild aspell database and emacsen stuff"}
+{"id": 348231, "section": "8", "name": "update-dictcommon-hunspell", "url": "/docs/linux/man/8-update-dictcommon-hunspell/", "title": "update-dictcommon-hunspell(8)", "description": "update-dictcommon-hunspell – rebuild hunspell database and emacsen stuff"}
 {"id": 348232, "section": "8", "name": "update-fmtlang", "url": "/docs/linux/man/8-update-fmtlang/", "title": "update-fmtlang(8)", "description": "update-language, update-fmtutil, update-fmtlang – update various TeX-related configuration files"}
 {"id": 348233, "section": "8", "name": "update-fmtutil", "url": "/docs/linux/man/8-update-fmtutil/", "title": "update-fmtutil(8)", "description": "update-updmap – generate updmap.cfg files for all the system trees"}
 {"id": 348234, "section": "8", "name": "update-fonts-alias", "url": "/docs/linux/man/8-update-fonts-alias/", "title": "update-fonts-alias(8)", "description": "update-fonts-alias – compile fonts.alias files"}
@@ -53331,7 +53331,7 @@
 {"id": 348239, "section": "8", "name": "update-grub", "url": "/docs/linux/man/8-update-grub/", "title": "update-grub(8)", "description": "update-grub, update-grub2 – stub for grub-mkconfig"}
 {"id": 348240, "section": "8", "name": "update-grub2", "url": "/docs/linux/man/8-update-grub2/", "title": "update-grub2(8)", "description": "update-grub, update-grub2 – stub for grub-mkconfig"}
 {"id": 348241, "section": "8", "name": "update-icon-caches", "url": "/docs/linux/man/8-update-icon-caches/", "title": "update-icon-caches(8)", "description": "update-icon-caches – Update wrapper script for the icon caches"}
-{"id": 348242, "section": "8", "name": "update-inetd", "url": "/docs/linux/man/8-update-inetd/", "title": "update-inetd(8)", "description": "update-inetd – create, remove, enable or disable entry in /etc/inetd.conf"}
+{"id": 348242, "section": "8", "name": "update-inetd", "url": "/docs/linux/man/8-update-inetd/", "title": "update-inetd(8)", "description": "update-inetd – create, remove, enable or disable entry /etc/inetd.conf"}
 {"id": 348243, "section": "8", "name": "update-info-dir", "url": "/docs/linux/man/8-update-info-dir/", "title": "update-info-dir(8)", "description": "update-info-dir – update or create index file from all installed info files in directory"}
 {"id": 348244, "section": "8", "name": "update-initramfs", "url": "/docs/linux/man/8-update-initramfs/", "title": "update-initramfs(8)", "description": "update-initramfs – generate an initramfs image"}
 {"id": 348245, "section": "8", "name": "update-java-alternatives", "url": "/docs/linux/man/8-update-java-alternatives/", "title": "update-java-alternatives(8)", "description": "update-java-alternatives – update alternatives for jre/sdk installations"}
@@ -53367,16 +53367,16 @@
 {"id": 348275, "section": "8", "name": "upgradedb", "url": "/docs/linux/man/8-upgradedb/", "title": "upgradedb(8)", "description": "upgradedb – Directory Server script for upgrading the database"}
 {"id": 348276, "section": "8", "name": "upgradednformat", "url": "/docs/linux/man/8-upgradednformat/", "title": "upgradednformat(8)", "description": "upgradednformat – Directory Server script for upgrading the DN format"}
 {"id": 348277, "section": "8", "name": "upowerd", "url": "/docs/linux/man/8-upowerd/", "title": "upowerd(8)", "description": "upowerd – UPower Daemon"}
-{"id": 348278, "section": "8", "name": "upsc", "url": "/docs/linux/man/8-upsc/", "title": "upsc(8)", "description": "upsc – example lightweight UPS client"}
-{"id": 348279, "section": "8", "name": "upscmd", "url": "/docs/linux/man/8-upscmd/", "title": "upscmd(8)", "description": "upscmd – UPS administration program for instant commands"}
+{"id": 348278, "section": "8", "name": "upsc", "url": "/docs/linux/man/8-upsc/", "title": "upsc(8)", "description": "upsc – Lightweight read-only NUT client"}
+{"id": 348279, "section": "8", "name": "upscmd", "url": "/docs/linux/man/8-upscmd/", "title": "upscmd(8)", "description": "upscmd – Network UPS Tools device/driver instant commands administration tool"}
 {"id": 348280, "section": "8", "name": "upscode2", "url": "/docs/linux/man/8-upscode2/", "title": "upscode2(8)", "description": "upscode2 – Driver for UPScode II compatible UPS equipment"}
-{"id": 348281, "section": "8", "name": "upsd", "url": "/docs/linux/man/8-upsd/", "title": "upsd(8)", "description": "upsd – UPS information server"}
-{"id": 348282, "section": "8", "name": "upsdrvctl", "url": "/docs/linux/man/8-upsdrvctl/", "title": "upsdrvctl(8)", "description": "upsdrvctl – UPS driver controller"}
+{"id": 348281, "section": "8", "name": "upsd", "url": "/docs/linux/man/8-upsd/", "title": "upsd(8)", "description": "upsd – Network UPS Tools data server"}
+{"id": 348282, "section": "8", "name": "upsdrvctl", "url": "/docs/linux/man/8-upsdrvctl/", "title": "upsdrvctl(8)", "description": "upsdrvctl – Network UPS Tools driver controller"}
 {"id": 348283, "section": "8", "name": "upsimage-cgi", "url": "/docs/linux/man/8-upsimage-cgi/", "title": "upsimage-cgi(8)", "description": "upsimage.cgi – Image-generating helper for upsstats.cgi"}
 {"id": 348284, "section": "8", "name": "upsimage", "url": "/docs/linux/man/8-upsimage/", "title": "upsimage(8)", "description": "upsimage.cgi – Image-generating helper for upsstats.cgi"}
 {"id": 348285, "section": "8", "name": "upslog", "url": "/docs/linux/man/8-upslog/", "title": "upslog(8)", "description": "upslog – UPS status logger"}
 {"id": 348286, "section": "8", "name": "upsmon", "url": "/docs/linux/man/8-upsmon/", "title": "upsmon(8)", "description": "upsmon – UPS monitor and shutdown controller"}
-{"id": 348287, "section": "8", "name": "upsrw", "url": "/docs/linux/man/8-upsrw/", "title": "upsrw(8)", "description": "upsrw – UPS variable administration tool"}
+{"id": 348287, "section": "8", "name": "upsrw", "url": "/docs/linux/man/8-upsrw/", "title": "upsrw(8)", "description": "upsrw – Network UPS Tools device/driver variable administration tool"}
 {"id": 348288, "section": "8", "name": "upssched", "url": "/docs/linux/man/8-upssched/", "title": "upssched(8)", "description": "upssched – Timer helper for scheduling events from upsmon"}
 {"id": 348289, "section": "8", "name": "upsset-cgi", "url": "/docs/linux/man/8-upsset-cgi/", "title": "upsset-cgi(8)", "description": "upsset.cgi – Web-based UPS administration program"}
 {"id": 348290, "section": "8", "name": "upsset", "url": "/docs/linux/man/8-upsset/", "title": "upsset(8)", "description": "upsset.cgi – Web-based UPS administration program"}
@@ -53450,7 +53450,7 @@
 {"id": 348358, "section": "8", "name": "vfs_acl_xattr", "url": "/docs/linux/man/8-vfs_acl_xattr/", "title": "vfs_acl_xattr(8)", "description": "vfs_acl_xattr – Save NTFS-ACLs in Extended Attributes (EAs)"}
 {"id": 348359, "section": "8", "name": "vfs_aio_fork", "url": "/docs/linux/man/8-vfs_aio_fork/", "title": "vfs_aio_fork(8)", "description": "vfs_aio_fork – implement async I/O in Samba vfs"}
 {"id": 348360, "section": "8", "name": "vfs_aio_linux", "url": "/docs/linux/man/8-vfs_aio_linux/", "title": "vfs_aio_linux(8)", "description": "vfs_aio_linux – implement async I/O in Samba vfs using Linux kernel aio calls"}
-{"id": 348361, "section": "8", "name": "vfs_aio_pthread", "url": "/docs/linux/man/8-vfs_aio_pthread/", "title": "vfs_aio_pthread(8)", "description": "vfs_aio_pthread – implement async I/O in Samba vfs using a pthread pool"}
+{"id": 348361, "section": "8", "name": "vfs_aio_pthread", "url": "/docs/linux/man/8-vfs_aio_pthread/", "title": "vfs_aio_pthread(8)", "description": "vfs_aio_pthread – implement async open in Samba vfs using a pthread pool"}
 {"id": 348362, "section": "8", "name": "vfs_audit", "url": "/docs/linux/man/8-vfs_audit/", "title": "vfs_audit(8)", "description": "vfs_audit – record selected Samba VFS operations in the system log"}
 {"id": 348363, "section": "8", "name": "vfs_btrfs", "url": "/docs/linux/man/8-vfs_btrfs/", "title": "vfs_btrfs(8)", "description": "vfs_btrfs – Utilize features provided by the Btrfs filesystem"}
 {"id": 348364, "section": "8", "name": "vfs_cacheprime", "url": "/docs/linux/man/8-vfs_cacheprime/", "title": "vfs_cacheprime(8)", "description": "vfs_cacheprime – prime the kernel file data cache"}
@@ -53462,12 +53462,12 @@
 {"id": 348370, "section": "8", "name": "vfs_dirsort", "url": "/docs/linux/man/8-vfs_dirsort/", "title": "vfs_dirsort(8)", "description": "vfs_dirsort – Sort directory contents"}
 {"id": 348371, "section": "8", "name": "vfs_extd_audit", "url": "/docs/linux/man/8-vfs_extd_audit/", "title": "vfs_extd_audit(8)", "description": "vfs_extd_audit – record selected Samba VFS operations"}
 {"id": 348372, "section": "8", "name": "vfs_fake_perms", "url": "/docs/linux/man/8-vfs_fake_perms/", "title": "vfs_fake_perms(8)", "description": "vfs_fake_perms – enable read only Roaming Profiles"}
-{"id": 348373, "section": "8", "name": "vfs_fileid", "url": "/docs/linux/man/8-vfs_fileid/", "title": "vfs_fileid(8)", "description": "vfs_fileid – Generates file_id structs with unique device id values for cluster setups"}
+{"id": 348373, "section": "8", "name": "vfs_fileid", "url": "/docs/linux/man/8-vfs_fileid/", "title": "vfs_fileid(8)", "description": "vfs_fileid – Generates file_id structs with unique device id values for cluster setups. It also adds ways to deliberately break lock coherency for specific inodes"}
 {"id": 348374, "section": "8", "name": "vfs_fruit", "url": "/docs/linux/man/8-vfs_fruit/", "title": "vfs_fruit(8)", "description": "vfs_fruit – Enhanced OS X and Netatalk interoperability"}
 {"id": 348375, "section": "8", "name": "vfs_full_audit", "url": "/docs/linux/man/8-vfs_full_audit/", "title": "vfs_full_audit(8)", "description": "vfs_full_audit – record Samba VFS operations in the system log"}
 {"id": 348376, "section": "8", "name": "vfs_glusterfs", "url": "/docs/linux/man/8-vfs_glusterfs/", "title": "vfs_glusterfs(8)", "description": "vfs_glusterfs – Utilize features provided by GlusterFS"}
-{"id": 348377, "section": "8", "name": "vfs_gpfs", "url": "/docs/linux/man/8-vfs_gpfs/", "title": "vfs_gpfs(8)", "description": "vfs_gpfs – gpfs specific samba extensions like acls and prealloc"}
-{"id": 348378, "section": "8", "name": "vfs_linux_xfs_sgid", "url": "/docs/linux/man/8-vfs_linux_xfs_sgid/", "title": "vfs_linux_xfs_sgid(8)", "description": "vfs_linux_xfs_sgid"}
+{"id": 348377, "section": "8", "name": "vfs_gpfs", "url": "/docs/linux/man/8-vfs_gpfs/", "title": "vfs_gpfs(8)", "description": "vfs_gpfs – gpfs specific samba extensions like acls"}
+{"id": 348378, "section": "8", "name": "vfs_linux_xfs_sgid", "url": "/docs/linux/man/8-vfs_linux_xfs_sgid/", "title": "vfs_linux_xfs_sgid(8)", "description": "vfs_linux_xfs_sgid – Workaround XFS sgid bit not inherited"}
 {"id": 348379, "section": "8", "name": "vfs_media_harmony", "url": "/docs/linux/man/8-vfs_media_harmony/", "title": "vfs_media_harmony(8)", "description": "vfs_media_harmony – Allow multiple Avid clients to share a network drive."}
 {"id": 348380, "section": "8", "name": "vfs_netatalk", "url": "/docs/linux/man/8-vfs_netatalk/", "title": "vfs_netatalk(8)", "description": "vfs_netatalk – hide .AppleDouble files from CIFS clients"}
 {"id": 348381, "section": "8", "name": "vfs_notify_fam", "url": "/docs/linux/man/8-vfs_notify_fam/", "title": "vfs_notify_fam(8)", "description": "vfs_notify_fam – FAM support for file change notifications"}
