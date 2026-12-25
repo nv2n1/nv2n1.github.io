@@ -8,437 +8,708 @@ url: "/docs/linux/man/1-strace/"
 description: "strace – trace system calls and signals"
 ---
 
-<p> strace &#8211; trace system calls and signals </p>
-<h2>SYNOPSIS</h2>
-<p> [ <code>-ACdffhikqqrtttTvVwxxyyzZ</code> ] [ <code>-I </code><i>n</i> ] [ <code>-b </code><i>execve</i> ] [<code>-e</code><i>&nbsp;expr</i>]&#8230; [ <code>-O </code><i>overhead</i> ] [ <code>-S </code><i>sortby</i> ] [ <code>-U </code><i>columns</i> ] [ <code>-a </code><i>column</i> ] [ <code>-o </code><i>file</i> ] [ <code>-s </code><i>strsize</i> ] [ <code>-X </code><i>format</i> ] [<code>-P</code><i>&nbsp;path</i>]&#8230; [<code>-p</code><i>&nbsp;pid</i>]&#8230; [ <code>--seccomp-bpf</code> ] { <code>-p</code><i>&nbsp;pid</i> | [ <code>-DDD</code> ] [<code>-E</code><i>&nbsp;var[=<i>val</i>]</i>]&#8230; [ <code>-u </code><i>username</i> ] <i>command</i> [<i>args</i>] } <code>-c</code> [ <code>-dfwzZ</code> ] [ <code>-I </code><i>n</i> ] [ <code>-b </code><i>execve</i> ] [<code>-e</code><i>&nbsp;expr</i>]&#8230; [ <code>-O </code><i>overhead</i> ] [ <code>-S </code><i>sortby</i> ] [ <code>-U </code><i>columns</i> ] [<code>-P</code><i>&nbsp;path</i>]&#8230; [<code>-p</code><i>&nbsp;pid</i>]&#8230; [ <code>--seccomp-bpf</code> ] { <code>-p</code><i>&nbsp;pid</i> | [ <code>-DDD</code> ] [<code>-E</code><i>&nbsp;var[=<i>val</i>]</i>]&#8230; [ <code>-u </code><i>username</i> ] <i>command</i> [<i>args</i>] }</p>
-<h2>DESCRIPTION</h2>
-<p> In the simplest case <code>strace</code> runs the specified <i>command</i> until it exits. It intercepts and records the system calls which are called by a process and the signals which are received by a process. The name of each system call, its arguments and its return value are printed on standard error or to the file specified with the <code>-o</code> option. </p>
-<p> <code>strace</code> is a useful diagnostic, instructional, and debugging tool. System administrators, diagnosticians and trouble-shooters will find it invaluable for solving problems with programs for which the source is not readily available since they do not need to be recompiled in order to trace them. Students, hackers and the overly-curious will find that a great deal can be learned about a system and its system calls by tracing even ordinary programs. And programmers will find that since system calls and signals are events that happen at the user/kernel interface, a close examination of this boundary is very useful for bug isolation, sanity checking and attempting to capture race conditions. </p>
-<p> Each line in the trace contains the system call name, followed by its arguments in parentheses and its return value. An example from stracing the command &quot;cat /dev/null&quot; is: </p>
-<pre>
-open(&quot;/dev/null&quot;, O_RDONLY) = 3
-</pre>
-<p> Errors (typically a return value of -1) have the errno symbol and error string appended. </p>
-<pre>
-open(&quot;/foo/bar&quot;, O_RDONLY) = -1 ENOENT (No such file or directory)
-</pre>
-<p> Signals are printed as signal symbol and decoded siginfo structure. An excerpt from stracing and interrupting the command &quot;sleep 666&quot; is: </p>
-<pre><code>
-sigsuspend([] &lt;unfinished ...&gt;
---- SIGINT {
-    si_signo = SIGINT, si_code = SI_USER, si_pid = ...} ---
+<p>strace – trace system calls and signals</p> <h2>SYNOPSIS</h2>
+<table> <tr> <td><code>strace</code></td> <td>[<b>-ACdffhiqqrtttTvVwxxyyYzZ</b>] [<b>-a</b> <i>column</i>] [<b>-b</b> <i>execve</i>] [<b>-e</b><i> expr</i>]... [<b>-I</b> <i>n</i>] [<b>-o</b> <i>file</i>] [<b>-O</b> <i>overhead</i>] [<b>-p</b><i> pid</i>]... [<b>-P</b><i> path</i>]... [<b>-s</b> <i>strsize</i>] [<b>-S</b> <i>sortby</i>] [<b>-U</b> <i>columns</i>] [<b>-X</b> <i>format</i>] [<b>--seccomp-bpf</b>] [<b>--syscall-limit=<i>limit</i></b>] [<b>--tips[=<i>format</i>]</b>] <b></b>{ <b>-p</b><i> pid</i> <b></b>| [<b>-DDD</b>] [<b>-E</b><i> var[=<i>val</i>]</i>]... [<b>-u</b> <i>username</i>] <i>command</i> [<i>args</i>] <b></b>}</td> </tr>
+</table><table> <tr> <td><code>strace</code></td> <td><b>-c</b> [<b>-dfwzZ</b>] [<b>-b</b> <i>execve</i>] [<b>-e</b><i> expr</i>]... [<b>-I</b> <i>n</i>] [<b>-O</b> <i>overhead</i>] [<b>-p</b><i> pid</i>]... [<b>-P</b><i> path</i>]... [<b>-S</b> <i>sortby</i>] [<b>-U</b> <i>columns</i>] [<b>--seccomp-bpf</b>] [<b>--syscall-limit=<i>limit</i></b>] [<b>--tips[=<i>format</i>]</b>] <b></b>{ <b>-p</b><i> pid</i> <b></b>| [<b>-DDD</b>] [<b>-E</b><i> var[=<i>val</i>]</i>]... [<b>-u</b> <i>username</i>] <i>command</i> [<i>args</i>] <b></b>}</td> </tr>
+</table><table> <tr> <td><code>strace</code></td> <td><b>--tips[=<i>format</i>]</b></td> </tr>
+</table><h2>DESCRIPTION</h2>
+<p>In its simplest use case, <b>strace</b> runs the specified <i>command</i> until it exits. It intercepts and records the system calls made by a process and the signals a process receives. The name of each system call, its arguments, and its return value are printed to standard error or to the file specified with the <b>-o</b> option.</p>
+<p><b>strace</b> is a useful diagnostic, instructional, and debugging tool. System administrators, diagnosticians, and troubleshooters will find it invaluable for solving problems with programs for which source code is not readily available, as recompilation is not required for tracing. Students, hackers, and the overly-curious will discover that a great deal can be learned about a system and its system calls by tracing even ordinary programs. Programmers will find that since system calls and signals occur at the user/kernel interface, a close examination of this boundary is very useful for bug isolation, sanity checking, and attempting to capture race conditions.</p>
+<p>Each line in the trace contains the system call name, followed by its arguments in parentheses and its return value. An example from tracing the command &quot;cat /dev/null&quot; is:</p>
+
+<pre>open(&quot;/dev/null&quot;, O_RDONLY) = 3
+</pre><p>Errors, typically indicated by a return value of -1, have the <i>errno</i> symbol and error string appended.</p>
+
+<pre>open(&quot;/foo/bar&quot;, O_RDONLY) = -1 ENOENT (No such file or directory)
+</pre><p>Signals are printed as a signal symbol and a decoded <i>siginfo</i> structure. An excerpt from tracing and interrupting the command &quot;sleep 666&quot; is:</p>
+
+<pre>sigsuspend([] &lt;unfinished ...&gt;
+--- SIGINT {si_signo=SIGINT, si_code=SI_USER, si_pid=...} ---
 +++ killed by SIGINT +++
-</code></pre>
-<p> If a system call is being executed and meanwhile another one is being called from a different thread/process then <code>strace</code> will try to preserve the order of those events and mark the ongoing call as being <i>unfinished</i>. When the call returns it will be marked as <i>resumed</i>. </p>
-<p>[pid 28772] select(4, [3], NULL, NULL, NULL&lt;unfinished&#8230;&gt;[pid 28779] clock_gettime(CLOCK_REALTIME, {1130322148, 939977000}) = 0 [pid 28772]&lt;&#8230; select resumed&gt;) = 1(in[3])</p>
-<p> Interruption of a (restartable) system call by a signal delivery is processed differently as kernel terminates the system call and also arranges its immediate reexecution after the signal handler completes. </p>
-<pre>
-read(0, 0x7ffff72cf5cf, 1)              = ? ERESTARTSYS (To be restarted)
---- SIGALRM ... ---
-rt_sigreturn(0xe)                       = 0
+</pre><p>If a system call is being executed while another is called from a different thread or process, <b>strace</b> will attempt to preserve the order of these events and mark the ongoing call as <i>unfinished</i>. When the call returns, it will be marked as <i>resumed</i>.</p>
+
+<pre>[pid 28772] select(4, [3], NULL, NULL, NULL &lt;unfinished ...&gt;
+[pid 28779] clock_gettime(CLOCK_REALTIME, {tv_sec=1130322148, tv_nsec=3977000}) = 0
+[pid 28772] &lt;... select resumed&gt; )      = 1 (in [3])
+</pre><p>The interruption of a (restartable) system call by a signal delivery is handled differently, as the kernel terminates the system call and arranges for its immediate re-execution after the signal handler completes.</p>
+
+<pre>read(0, 0x7ffff72cf5cf, 1)              = ? ERESTARTSYS (To be restarted)
+--- SIGALRM {si_signo=SIGALRM, si_code=SI_KERNEL} ---
+rt_sigreturn({mask=[]})                 = 0
 read(0, &quot;&quot;, 1)                          = 0
+</pre><p>Arguments are printed in symbolic form with passion. This example shows the shell performing &quot;&gt;&gt;xyzzy&quot; output redirection:</p>
+
+<pre>open(&quot;xyzzy&quot;, O_WRONLY|O_APPEND|O_CREAT, 0666) = 3
+</pre><p>Here, the second and third arguments of <b><a href="/docs/linux/man/2-open/">open</a></b>(2) are decoded by breaking down the flag argument into its three bitwise-OR constituents and printing the mode value in octal, following tradition. Where traditional or native usage differs from ANSI or POSIX, the latter forms are preferred. In some cases, <b>strace</b> output has proven to be more readable than the source code itself.</p>
+<p>Structure pointers are dereferenced, and their members are displayed as appropriate. In most cases, arguments are formatted in the most C-like fashion possible. For example, the essence of the command &quot;ls -l /dev/null&quot; is captured as:</p>
+
+<pre>lstat(&quot;/dev/null&quot;, {st_mode=S_IFCHR|0666, st_rdev=makedev(0x1, 0x3), ...}) = 0
+</pre><p>Notice how the <i>struct stat</i> argument is dereferenced and how each member is displayed symbolically. In particular, observe how the <i>st_mode</i> member is carefully decoded into a bitwise-OR of symbolic and numeric values. Also, note that in this example, the first argument to <b><a href="/docs/linux/man/2-lstat/">lstat</a></b>(2) is an input to the system call, and the second argument is an output. Since output arguments are not modified if the system call fails, arguments may not always be dereferenced. For example, retrying the &quot;ls -l&quot; example with a non-existent file produces the following line:</p>
+
+<pre>lstat(&quot;/foo/bar&quot;, 0xb004) = -1 ENOENT (No such file or directory)
+</pre><p>In this case, the porch light is on but nobody is home. The pointer's value is displayed because the structure it points to was not populated due to the error.</p>
+<p>System calls unknown to <b>strace</b> are printed in a raw format, with the hexadecimal system call number prefixed with &quot;syscall_&quot;:</p>
+
+<pre>syscall_0xbad(0x1, 0x2, 0x3, 0x4, 0x5, 0x6) = -1 ENOSYS (Function not implemented)
 </pre>
-<p> Arguments are printed in symbolic form with passion. This example shows the shell performing &quot;&gt;&gt;xyzzy&quot; output redirection: </p>
-<pre>
-open(&quot;xyzzy&quot;, O_WRONLY|O_APPEND|O_CREAT, 0666) = 3
-</pre>
-<p> Here, the second and the third argument of <code><a href="/docs/linux/man/2-open/">open</a></code>(2) are decoded by breaking down the flag argument into its three bitwise-OR constituents and printing the mode value in octal by tradition. Where the traditional or native usage differs from ANSI or POSIX, the latter forms are preferred. In some cases, <code>strace</code> output is proven to be more readable than the source. </p>
-<p> Structure pointers are dereferenced and the members are displayed as appropriate. In most cases, arguments are formatted in the most C-like fashion possible. For example, the essence of the command &quot;ls -l /dev/null&quot; is captured as: </p>
-<pre>
-lstat(&quot;/dev/null&quot;, {st_mode=S_IFCHR|0666, st_rdev=makedev(0x1, 0x3), ...}) = 0
-</pre>
-<p> Notice how the &#8216;struct stat&#8217; argument is dereferenced and how each member is displayed symbolically. In particular, observe how the <code>st_mode</code> member is carefully decoded into a bitwise-OR of symbolic and numeric values. Also notice in this example that the first argument to <code><a href="/docs/linux/man/2-lstat/">lstat</a></code>(2) is an input to the system call and the second argument is an output. Since output arguments are not modified if the system call fails, arguments may not always be dereferenced. For example, retrying the &quot;ls -l&quot; example with a non-existent file produces the following line: </p>
-<pre>
-lstat(&quot;/foo/bar&quot;, 0xb004) = -1 ENOENT (No such file or directory)
-</pre>
-<p> In this case the porch light is on but nobody is home. </p>
-<p> Syscalls unknown to <code>strace</code> are printed raw, with the unknown system call number printed in hexadecimal form and prefixed with &quot;syscall_&quot;: </p>
-<pre>
-syscall_0xbad(0x1, 0x2, 0x3, 0x4, 0x5, 0x6) = -1 ENOSYS (Function not implemented)
-</pre>
-<p> Character pointers are dereferenced and printed as C strings. Non-printing characters in strings are normally represented by ordinary C escape codes. Only the first <i>strsize</i> (32 by default) bytes of strings are printed; longer strings have an ellipsis appended following the closing quote. Here is a line from &quot;ls -l&quot; where the <code><a href="/docs/linux/man/3-getpwuid/">getpwuid</a></code>(3) library routine is reading the password file: </p>
-<pre>
-read(3, &quot;root::0:0:System Administrator:/&quot;..., 1024) = 422
-</pre>
-<p> While structures are annotated using curly braces, simple pointers and arrays are printed using square brackets with commas separating elements. Here is an example from the command <code><a href="/docs/linux/man/1-id/">id</a></code>(1) on a system with supplementary group ids: </p>
-<pre>
-getgroups(32, [100, 0]) = 2
-</pre>
-<p> On the other hand, bit-sets are also shown using square brackets, but set elements are separated only by a space. Here is the shell, preparing to execute an external command: </p>
-<p>sigprocmask(SIG_BLOCK, [CHLD TTOU], []) = 0</p>
-<p> Here, the second argument is a bit-set of two signals, <code>SIGCHLD</code> and <code>SIGTTOU</code>. In some cases, the bit-set is so full that printing out the unset elements is more valuable. In that case, the bit-set is prefixed by a tilde like this: </p>
-<pre>
-sigprocmask(SIG_UNBLOCK, ~[], NULL) = 0
-</pre>
-<p> Here, the second argument represents the full set of all signals.</p>
-<h2>OPTIONS</h2>
-<h3>General</h3>
-<dl>
-<dt><code>-e </code><i>expr</i></dt>
-<dd> A qualifying expression which modifies which events to trace or how to trace them. The format of the expression is:</dd>
-<dl>
-<dl>
-<dd> [,<i>qualifier/</i><code>=</code>][<code>!</code>],<i>value/</i>[<code>,</code>,<i>value/</i>]&#8230;</dd></dl>
+<p>Character pointers are dereferenced and printed as C strings. Non-printing characters in strings are normally represented by standard C escape codes. Only the first <i>strsize</i> (32 by default) bytes of strings are printed; longer strings have an ellipsis appended following the closing quote. Here is a line from &quot;ls -l&quot; where the <b><a href="/docs/linux/man/3-getpwuid/">getpwuid</a></b>(3) library routine is reading the password file:</p>
+
+<pre>read(3, &quot;root::0:0:System Administrator:/&quot;..., 1024) = 422
+</pre><p>While structures are annotated using curly braces, pointers to basic types and arrays are printed using square brackets with commas separating the elements. Here is an example from the command <b><a href="/docs/linux/man/1-id/">id</a></b>(1) on a system with supplementary group IDs:</p>
+
+<pre>getgroups(32, [100, 0]) = 2
+</pre><p>On the other hand, bit-sets are also shown using square brackets, but set elements are separated only by a space. Here is the shell, preparing to execute an external command:</p>
+
+<pre>sigprocmask(SIG_BLOCK, [CHLD TTOU], []) = 0
+</pre><p>Here, the second argument is a bit-set of two signals, <b>SIGCHLD</b> and <b>SIGTTOU</b>. In some cases, the bit-set is so full that it is more valuable to print the unset elements. In that case, the bit-set is prefixed by a tilde, like this:</p>
+
+<pre>sigprocmask(SIG_UNBLOCK, ~[], NULL) = 0
+</pre><p>Here, the second argument represents the full set of all signals.</p> <h2>OPTIONS</h2> <h3>General</h3>
+<dl> 
+<dt><b>-e </b><i>expr</i></dt> 
+<dd>Modifies which events to trace or how to trace them by specifying a qualifying expression. The format of the expression is:</dd>
+<dd>[<i>qualifier</i><b>=</b>][<b>!</b>]<i>value</i>[<b>,</b><i>value</i>]...</dd><dd>where <i>qualifier</i> is one of <b>trace</b> (or <b>t</b>), <b>trace-fds</b> (or <b>trace-fd</b> or <b>fd</b> or <b>fds</b>), <b>abbrev</b> (or <b>a</b>), <b>verbose</b> (or <b>v</b>), <b>raw</b> (or <b>x</b>), <b>signal</b> (or <b>signals</b> or <b>s</b>), <b>read</b> (or <b>reads</b> or <b>r</b>), <b>write</b> (or <b>writes</b> or <b>w</b>), <b>fault</b>, <b>inject</b>, <b>status</b>, <b>quiet</b> (or <b>silent</b> or <b>silence</b> or <b>q</b>), <b>decode-fds</b> (or <b>decode-fd</b>), <b>decode-pids</b> (or <b>decode-pid</b>), or <b>kvm</b>, and <i>value</i> is a qualifier-dependent symbol or number. The default qualifier is <b>trace</b>. Using an exclamation mark negates the set of values. For example, <b>-e</b> <b>open</b> is equivalent to <b>-e</b> <b>trace</b>=<b>open</b>, which in turn means trace only the <b>open</b> system call. By contrast, <b>-e</b> <b>trace</b>=!<b>open</b> means to trace every system call except <b>open</b>. In addition, the special values <b>all</b> and <b>none</b> may be used to trace every event or no events, respectively.</dd> 
+ 
+<dd>Note that some shells use the exclamation mark for history expansion even inside quoted arguments. In that case, the exclamation mark must be escaped with a backslash.</dd></dl> <h3>Startup</h3>
+<dl> 
+<dt><b>-E </b><i>var</i>=<i>val</i></dt> 
+ 
+<dt><b>--env</b>=<b><i>var</i></b>=<b><i>val</i></b></dt> 
+<dd>Runs the command with the environment variable <i>var</i>=<i>val</i> set for execution.</dd> 
+<dt><b>-E </b><i>var</i></dt> 
+ 
+<dt><b>--env</b>=<b><i>var</i></b></dt> 
+<dd>Removes <i>var</i> from the inherited environment variables before executing the command.</dd> 
+<dt><b>-p </b><i>pid</i></dt> 
+ 
+<dt><b>--attach</b>=<b><i>pid</i></b></dt> 
+<dd>Attaches to the process with the process <small>ID</small> <i>pid</i> and begin tracing. The trace may be terminated at any time by a keyboard interrupt signal (<b>CTRL-C</b>). <b>strace</b> will respond by detaching itself from the traced processes, leaving them to continue running.</dd>
+<dd>Multiple <b>-p</b> options can be used to attach to several processes in addition to the command, which is optional if at least one <b>-p</b> option is given.</dd> 
+ 
+<dd>A single <b>-p</b> option can accept multiple process IDs separated by a comma (“,”), space (“ ”), tab, or newline. Consequently, syntaxes like <b>-p</b> &quot;$(pidof PROG)&quot; and <b>-p</b> &quot;$(pgrep PROG)&quot; are supported.</dd></dl>
+<dl> 
+<dt><b>-u </b><i>username</i></dt> 
+ 
+<dt><b>--user</b>=<b><i>username</i></b></dt> 
+<dd>Runs command with the user ID, group ID, and supplementary groups of <i>username</i>. This option is only useful when running as root, as it enables the correct execution of setuid and/or setgid binaries. Unless this option is used, setuid and setgid programs are executed without their effective privileges.</dd> 
+<dt><b>-u </b><i>UID:GID</i></dt> 
+ 
+<dt><b>--user</b>=<b><i>UID:GID</i></b></dt> 
+<dd>Alternative syntax where the program is started with exactly the given user and group IDs, and an empty list of supplementary groups. In this case, user and group name lookups are not performed.</dd> 
+<dt><b>--argv0</b>=<b><i>name</i></b></dt> 
+<dd>Sets the executed command's argv[0] to <i>name</i>. This is useful for tracing multi-call executables that interpret argv[0], such as busybox or kmod.</dd>
+</dl> <h3>Tracing</h3>
+<dl> 
+<dt><b>-b </b><i>syscall</i></dt> 
+ 
+<dt><b>--detach-on</b>=<b><i>syscall</i></b></dt> 
+<dd>Detaches from the traced process if the specified system call is reached. Currently, only <b>execve</b> keyword is supported, which includes <b><a href="/docs/linux/man/2-execve/">execve</a></b>(2) and <b><a href="/docs/linux/man/2-execveat/">execveat</a></b>(2) system calls. This option is useful for tracing a multi-threaded process with <b>-f</b> without also tracing its (potentially very complex) child processes.</dd> 
+<dt><b>-D</b></dt> 
+ 
+<dt><b>--daemonize</b></dt> 
+ 
+<dt><b>--daemonize</b>=<b>grandchild</b></dt> 
+<dd>Runs the tracer process as a grandchild of the tracee, not as its parent. This reduces the visible effect of <b>strace</b> by keeping the tracee a direct child of the calling process.</dd> 
+<dt><b>-DD</b></dt> 
+ 
+<dt><b>--daemonize</b>=<b>pgroup</b></dt> 
+ 
+<dt><b>--daemonize</b>=<b>pgrp</b></dt> 
+<dd>Runs tracer process as tracee's grandchild in a separate process group. In addition to reducing the visible effect of <b>strace</b>, this also prevents <b>strace</b> from being terminated by a <b><a href="/docs/linux/man/2-kill/">kill</a></b>(2) signal sent to the entire process group.</dd> 
+<dt><b>-DDD</b></dt> 
+ 
+<dt><b>--daemonize</b>=<b>session</b></dt> 
+<dd>Runs the tracer process as the tracee's grandchild in a separate session (known as &quot;true daemonisation&quot;). In addition to reduction of the visible effect of <b>strace</b>, this also prevents <b>strace</b> from being terminated upon session termination.</dd> 
+<dt><b>-f</b></dt> 
+ 
+<dt><b>--follow-forks</b></dt> 
+<dd>Traces child processes as they are created by currently traced processes as a result of the <b><a href="/docs/linux/man/2-fork/">fork</a></b>(2), <b><a href="/docs/linux/man/2-vfork/">vfork</a></b>(2) and <b><a href="/docs/linux/man/2-clone/">clone</a></b>(2) system calls. Note that if process <i>PID</i> is multi-threaded, using <b>-f</b> <b>-p</b> <i>PID</i> attaches to all of its threads, not just the one with <i>thread_id</i> = <i>PID</i>.</dd> 
+<dt><b>--output-separately</b></dt> 
+<dd>If the <b>--output</b>=<b><i>filename</i></b> option is in effect, the trace for each process is written to a separate <i>filename</i>.<i>pid</i> file, where <i>pid</i> is the process ID.</dd> 
+<dt><b>-ff</b></dt> 
+ 
+<dt><b>--follow-forks --output-separately</b></dt> 
+<dd>Combines the effects of <b>--follow-forks</b> and <b>--output-separately</b> options. This is incompatible with <b>-c</b>, since no per-process counts are kept.</dd>
+<dd>Use <b><a href="/docs/linux/man/1-strace-log-merge/">strace-log-merge</a></b>(1) to get a combined view of the log files.</dd></dl>
+<dl> 
+<dt><b>-I </b><i>interruptible</i></dt> 
+ 
+<dt><b>--interruptible</b>=<b><i>interruptible</i></b></dt> 
+<dd>Controls when <b>strace</b> can be interrupted by signals (such as pressing <b>CTRL-C</b>).</dd>
+</dl> <dl> 
+<dt><b>1</b>, <b>anywhere</b></dt> 
+<dd>no signals are blocked;</dd> 
+<dt><b>2</b>, <b>waiting</b></dt> 
+<dd>fatal signals are blocked while decoding system call (default);</dd> 
+<dt><b>3</b>, <b>never</b></dt> 
+<dd>fatal signals are always blocked (default if <b>-o</b> <b><i>FILE</i></b> <b><i>PROG</i></b>);</dd> 
+<dt><b>4</b>, <b>never_tstp</b></dt> 
+<dd>fatal signals and <b>SIGTSTP</b> (<b>CTRL-Z</b>) are always blocked (useful to make <b>strace -o </b><i>FILE PROG</i> not stop on <b>CTRL-Z</b>, default if <b>-D</b>).</dd>
+</dl> <dl> 
+<dt><b>--syscall-limit</b>=<b><i>limit</i></b></dt> 
+<dd>Detaches all tracees after <i>limit</i> system calls have been captured. System calls filtered out via <b>--trace</b>, <b>--trace-path</b> or <b>--status</b> options are not considered when keeping track of the number of system calls that are captured.</dd> 
+<dt><b>--kill-on-exit</b></dt> 
+<dd>Applies the <b>PTRACE_O_EXITKILL</b> ptrace option to all tracees, which sends a SIGKILL signal to a tracee if the tracer exits. This prevents tracees from being left running after the tracer exits, as they will not be detached on cleanup. <b>--kill-on-exit</b> is not compatible with <b>-p</b>/<b>--attach</b> options.</dd>
+</dl> <h3>Filtering</h3>
+<dl> 
+<dt><b>-e trace</b>=<i>syscall_set</i></dt> 
+ 
+<dt><b>-e t</b>=<i>syscall_set</i></dt> 
+ 
+<dt><b>--trace</b>=<i>syscall_set</i></dt> 
+<dd>Traces only the specified set of system calls. <i>syscall_set</i> is defined as [<b>!</b>]<i>value</i>[<b>,</b><i>value</i>], and <i>value</i> can be one of the following:</dd>
+</dl> <dl> 
+<dt><i>syscall</i></dt> 
+<dd>Traces specific system call, specified by its name (see <b><a href="/docs/linux/man/2-syscalls/">syscalls</a></b>(2) for a reference, but also see <b>NOTES</b>).</dd> 
+<dt><b>?</b><i>value</i></dt> 
+<dd>A question mark preceding the qualification suppresses errors if no matching system calls are found.</dd> 
+<dt><i>value</i><b>@64</b></dt> 
+<dd>Limits the system call specification described by <i>value</i> to the 64-bit personality.</dd> 
+<dt><i>value</i><b>@32</b></dt> 
+<dd>Limits the system call specification described by <i>value</i> to the 32-bit personality.</dd> 
+<dt><i>value</i><b>@x32</b></dt> 
+<dd>Limits the system call specification described by <i>value</i> to the x32 personality.</dd> 
+<dt><b>all</b></dt> 
+<dd>Traces all system calls.</dd> 
+<dt><b>/</b><i>regex</i></dt> 
+<dd>Traces only those system calls that match the <i>regex</i>. You can use <b>POSIX</b> Extended Regular Expression syntax (see <b><a href="/docs/linux/man/7-regex/">regex</a></b>(7)).</dd> 
+<dt><b>%file</b></dt> 
+ 
+<dt><b>file</b></dt> 
+<dd>Traces all system calls that take a file name as an argument. You can think of this as an abbreviation for <b>--trace</b>=<b>open</b>,<b>stat</b>,<b>chmod</b>,<b>unlink</b>,... which is useful to seeing what files the process is referencing. Furthermore, using the abbreviation will ensure that you don't accidentally forget to include a call like <b><a href="/docs/linux/man/2-newfstatat/">newfstatat</a></b>(2) in the list. The syntax without a preceding percent sign (&quot;<b>--trace</b>=<b>file</b>&quot;) is deprecated.</dd> 
+<dt><b>%process</b></dt> 
+ 
+<dt><b>process</b></dt> 
+<dd>Traces system calls associated with process lifecycle (creation, exec, termination). The syntax without a preceding percent sign (&quot;<b>--trace</b>=<b>process</b>&quot;) is deprecated.</dd> 
+<dt><b>%net</b></dt> 
+ 
+<dt><b>%network</b></dt> 
+ 
+<dt><b>network</b></dt> 
+<dd>Traces all the network related system calls. The syntax without a preceding percent sign (&quot;<b>--trace</b>=<b>network</b>&quot;) is deprecated.</dd> 
+<dt><b>%signal</b></dt> 
+ 
+<dt><b>signal</b></dt> 
+<dd>Traces all signal related system calls. The syntax without a preceding percent sign (&quot;<b>--trace</b>=<b>signal</b>&quot;) is deprecated.</dd> 
+<dt><b>%ipc</b></dt> 
+ 
+<dt><b>ipc</b></dt> 
+<dd>Traces all IPC related system calls. The syntax without a preceding percent sign (&quot;<b>--trace</b>=<b>ipc</b>&quot;) is deprecated.</dd> 
+<dt><b>%desc</b></dt> 
+ 
+<dt><b>desc</b></dt> 
+<dd>Traces all file descriptor related system calls. The syntax without a preceding percent sign (&quot;<b>--trace</b>=<b>desc</b>&quot;) is deprecated.</dd> 
+<dt><b>%memory</b></dt> 
+ 
+<dt><b>memory</b></dt> 
+<dd>Traces all memory mapping related system calls. The syntax without a preceding percent sign (&quot;<b>--trace</b>=<b>memory</b>&quot;) is deprecated.</dd> 
+<dt><b>%creds</b></dt> 
+<dd>Traces system calls that read or modify user and group identifiers or capability sets.</dd> 
+<dt><b>%stat</b></dt> 
+<dd>Traces stat system call variants.</dd> 
+<dt><b>%lstat</b></dt> 
+<dd>Traces lstat system call variants.</dd> 
+<dt><b>%fstat</b></dt> 
+<dd>Traces fstat, fstatat, and statx system call variants.</dd> 
+<dt><b>%%stat</b></dt> 
+<dd>Traces system calls used for requesting file status (stat, lstat, fstat, fstatat, statx, and their variants).</dd> 
+<dt><b>%statfs</b></dt> 
+<dd>Traces statfs, statfs64, statvfs, osf_statfs, and osf_statfs64 system calls. The same effect can be achieved with <b>--trace</b>=<b>/^(.*_)?statv?fs</b> regular expression.</dd> 
+<dt><b>%fstatfs</b></dt> 
+<dd>Traces fstatfs, fstatfs64, fstatvfs, osf_fstatfs, and osf_fstatfs64 system calls. The same effect can be achieved with <b>--trace</b>=<b>/fstatv?fs</b> regular expression.</dd> 
+<dt><b>%%statfs</b></dt> 
+<dd>Traces system calls related to file system statistics (statfs-like, fstatfs-like, and ustat). The same effect can be achieved with <b>--trace</b>=<b>/statv?fs|fsstat|ustat</b> regular expression.</dd> 
+<dt><b>%clock</b></dt> 
+<dd>Traces system calls that read or modify system clocks.</dd> 
+<dt><b>%pure</b></dt> 
+<dd>Traces system calls that always succeed and have no arguments. Currently, this list includes <b>arc_gettls</b>(2), <b><a href="/docs/linux/man/2-getdtablesize/">getdtablesize</a></b>(2), <b><a href="/docs/linux/man/2-getegid/">getegid</a></b>(2), <b><a href="/docs/linux/man/2-getegid32/">getegid32</a></b>(2), <b><a href="/docs/linux/man/2-geteuid/">geteuid</a></b>(2), <b><a href="/docs/linux/man/2-geteuid32/">geteuid32</a></b>(2), <b><a href="/docs/linux/man/2-getgid/">getgid</a></b>(2), <b><a href="/docs/linux/man/2-getgid32/">getgid32</a></b>(2), <b><a href="/docs/linux/man/2-getpagesize/">getpagesize</a></b>(2), <b><a href="/docs/linux/man/2-getpgrp/">getpgrp</a></b>(2), <b><a href="/docs/linux/man/2-getpid/">getpid</a></b>(2), <b><a href="/docs/linux/man/2-getppid/">getppid</a></b>(2), <b><a href="/docs/linux/man/2-get_thread_area/">get_thread_area</a></b>(2) (on architectures other than x86), <b><a href="/docs/linux/man/2-gettid/">gettid</a></b>(2), <b>get_tls</b>(2), <b><a href="/docs/linux/man/2-getuid/">getuid</a></b>(2), <b><a href="/docs/linux/man/2-getuid32/">getuid32</a></b>(2), <b>getxgid</b>(2), <b>getxpid</b>(2), <b>getxuid</b>(2), <b>kern_features</b>(2), and <b>metag_get_tls</b>(2) system calls.</dd>
+<dd>The <b>-c</b> option is useful for determining which system calls might be useful to trace. For example, <b>--trace</b>=<b>open,close,read,write</b> means to only trace those four system calls. Be careful when making inferences about the user/kernel boundary if only a subset of system calls are being monitored. The default is <b>--trace</b>=<b>all</b>.</dd></dl>
+<dl> 
+<dt><b>-e trace-fd</b>=<i>set</i></dt> 
+ 
+<dt><b>-e trace-fds</b>=<i>set</i></dt> 
+ 
+<dt><b>-e fd</b>=<i>set</i></dt> 
+ 
+<dt><b>-e fds</b>=<i>set</i></dt> 
+ 
+<dt><b>--trace-fds</b>=<i>set</i></dt> 
+<dd>Traces only the system calls that operate on the specified subset of (non-negative) file descriptors. Note that usage of this option also filters out all the system calls that do not operate on file descriptors at all.</dd>
+<dd>This filter is combined with the <b>--trace-path</b> filter; a system call is traced if it matches either of them.</dd></dl>
+<dl> 
+<dt><b>-e signal</b>=<i>set</i></dt> 
+ 
+<dt><b>-e signals</b>=<i>set</i></dt> 
+ 
+<dt><b>-e s</b>=<i>set</i></dt> 
+ 
+<dt><b>--signal</b>=<i>set</i></dt> 
+<dd>Traces only the specified subset of signals. The default is <b>--signal</b>=<b>all</b>. For example, <b>--signal</b>=!<b>SIGIO</b> (or <b>--signal</b>=!<b>io</b>) causes <b>SIGIO</b> signals not to be traced.</dd> 
+<dt><b>-e status</b>=<i>set</i></dt> 
+ 
+<dt><b>--status</b>=<i>set</i></dt> 
+<dd>Prints only system calls with the specified return status. The default is <b>--status</b>=<b>all</b>. When using the <b>status</b> qualifier, the chronological order of events may not be preserved. This is because <b>strace</b> must wait for a system call to complete before deciding whether to print it. If two system calls are executed by concurrent threads, <b>strace</b> will first print both the entry and exit of the first system call to exit, regardless of their respective entry time. The entry and exit of the second system call to exit will be printed afterwards. Here is an example when <b><a href="/docs/linux/man/2-select/">select</a></b>(2) is called, but a different thread calls <b><a href="/docs/linux/man/2-clock_gettime/">clock_gettime</a></b>(2) before <b><a href="/docs/linux/man/2-select/">select</a></b>(2) finishes:  <pre>[pid 28779] 1130322148.939977 clock_gettime(CLOCK_REALTIME, {1130322148, 939977000}) = 0
+[pid 28772] 1130322148.438139 select(4, [3], NULL, NULL, NULL) = 1 (in [3])
+    </pre> <p><i>set</i> can include the following elements:</p> </dd>
+</dl> <dl> 
+<dt><b>successful</b></dt> 
+<dd>Traces system calls that returned without an error code. The <b>-z</b> option has the effect of <b>--status</b>=<b>successful</b>.</dd> 
+<dt><b>failed</b></dt> 
+<dd>Traces system calls that returned with an error code. The <b>-Z</b> option has the effect of <b>--status</b>=<b>failed</b>.</dd> 
+<dt><b>unfinished</b></dt> 
+<dd>Traces system calls that did not return. This might happen, for example, due to an execve call in a different thread from the same thread group.</dd> 
+<dt><b>unavailable</b></dt> 
+<dd>Traces system calls that returned but strace failed to fetch the error status.</dd> 
+<dt><b>detached</b></dt> 
+<dd>Traces system calls for which strace detached before the return.</dd>
+</dl> <dl> 
+<dt><b>-P </b><i>path</i></dt> 
+ 
+<dt><b>--trace-path</b>=<b><i>path</i></b></dt> 
+<dd>Traces only system calls accessing <i>path</i>. Multiple <b>-P</b> options can be used to specify several paths. This filter is combined with the <b>--trace-fds</b> filter; a system call is traced if it matches either option.</dd> 
+<dt><b>-z</b></dt> 
+ 
+<dt><b>--successful-only</b></dt> 
+<dd>Prints only system calls that returned without an error code.</dd> 
+<dt><b>-Z</b></dt> 
+ 
+<dt><b>--failed-only</b></dt> 
+<dd>Prints only system calls that returned with an error code.</dd>
+</dl> <h3>Output format</h3>
+<dl> 
+<dt><b>-a </b><i>column</i></dt> 
+ 
+<dt><b>--columns</b>=<b><i>column</i></b></dt> 
+<dd>Aligns return values in a specific column (default column 40).</dd> 
+<dt><b>-e abbrev</b>=<i>syscall_set</i></dt> 
+ 
+<dt><b>-e a</b>=<i>syscall_set</i></dt> 
+ 
+<dt><b>--abbrev</b>=<i>syscall_set</i></dt> 
+<dd>Abbreviates the output from printing each member of large structures. The syntax of the <i>syscall_set</i> specification is the same as in the <b>--trace</b> option. The default is <b>--abbrev</b>=<b>all</b>. The <b>-v</b> option has the effect of <b>--abbrev</b>=<b>none</b>.</dd> 
+<dt><b>-e verbose</b>=<i>syscall_set</i></dt> 
+ 
+<dt><b>-e v</b>=<i>syscall_set</i></dt> 
+ 
+<dt><b>--verbose</b>=<i>syscall_set</i></dt> 
+<dd>Dereferences structures for the specified set of system calls. The syntax of the <i>syscall_set</i> specification is the same as in the <b>--trace</b> option. The default is <b>--verbose</b>=<b>all</b>.</dd> 
+<dt><b>-e raw</b>=<i>syscall_set</i></dt> 
+ 
+<dt><b>-e x</b>=<i>syscall_set</i></dt> 
+ 
+<dt><b>--raw</b>=<i>syscall_set</i></dt> 
+<dd>Prints raw, undecoded arguments for the specified set of system calls. The syntax of the <i>syscall_set</i> specification is the same as in the <b>--trace</b> option. This option has the effect of causing all arguments to be printed in hexadecimal. This option is useful if the decoding is not trusted, or if the actual numeric value of an argument is needed. See also <b>-X raw</b> option.</dd> 
+<dt><b>-e read</b>=<i>set</i></dt> 
+ 
+<dt><b>-e reads</b>=<i>set</i></dt> 
+ 
+<dt><b>-e r</b>=<i>set</i></dt> 
+ 
+<dt><b>--read</b>=<i>set</i></dt> 
+<dd>Performs a full hexadecimal and ASCII dump of all the data read from file descriptors listed in the specified set. For example, to see all input activity on file descriptors <i>3</i> and <i>5</i> use <b>--read</b>=<i>3</i>,<i>5</i>. Note that this is independent from the normal tracing of the <b><a href="/docs/linux/man/2-read/">read</a></b>(2) system call that is controlled by the option <b>--trace</b>=<b>read</b>.</dd> 
+<dt><b>-e write</b>=<i>set</i></dt> 
+ 
+<dt><b>-e writes</b>=<i>set</i></dt> 
+ 
+<dt><b>-e w</b>=<i>set</i></dt> 
+ 
+<dt><b>--write</b>=<i>set</i></dt> 
+<dd>Performs a full hexadecimal and ASCII dump of all the data written to file descriptors listed in the specified set. For example, to see all output activity on file descriptors <i>3</i> and <i>5</i> use <b>--write</b>=<i>3</i>,<i>5</i>. Note that this is independent from the normal tracing of the <b><a href="/docs/linux/man/2-write/">write</a></b>(2) system call that is controlled by the option <b>--trace</b>=<b>write</b>.</dd> 
+<dt><b>-e quiet</b>=<i>set</i></dt> 
+ 
+<dt><b>-e silent</b>=<i>set</i></dt> 
+ 
+<dt><b>-e silence</b>=<i>set</i></dt> 
+ 
+<dt><b>-e q</b>=<i>set</i></dt> 
+ 
+<dt><b>--quiet</b>=<i>set</i></dt> 
+ 
+<dt><b>--silent</b>=<i>set</i></dt> 
+ 
+<dt><b>--silence</b>=<i>set</i></dt> 
+<dd>Suppresses various information messages. The default is <b>--quiet</b>=<b>none</b>. <i>set</i> can include the following elements:</dd>
+</dl> <dl> 
+<dt><b>attach</b></dt> 
+<dd>Suppresses messages about attaching and detaching (&quot;<b>[ Process NNNN attached ]</b>&quot;, &quot;<b>[ Process NNNN detached ]</b>&quot;).</dd> 
+<dt><b>exit</b></dt> 
+<dd>Suppress messages about process exits (&quot;<b>+++ exited with SSS +++</b>&quot;).</dd> 
+<dt><b>path-resolution</b></dt> 
+<dd>Suppress messages about resolution of paths provided via the <b>-P</b> option (&quot;<b>Requested path &quot;...&quot; resolved into &quot;...&quot;</b>&quot;).</dd> 
+<dt><b>personality</b></dt> 
+<dd>Suppress messages about process personality changes (&quot;<b>[ Process PID=NNNN runs in PPP mode. ]</b>&quot;).</dd> 
+<dt><b>thread-execve</b></dt> 
+ 
+<dt><b>superseded</b></dt> 
+<dd>Suppress messages about process being superseded by <b><a href="/docs/linux/man/2-execve/">execve</a></b>(2) in another thread (&quot;<b>+++ superseded by execve in pid NNNN +++</b>&quot;).</dd>
+</dl> <dl> 
+<dt><b>-e decode-fds</b>=<i>set</i></dt> 
+ 
+<dt><b>--decode-fds</b>=<i>set</i></dt> 
+<dd>Decodes various information associated with file descriptors. The default is <b>--decode-fds</b>=<b>none</b>. <i>set</i> can include the following elements:</dd>
+</dl> <dl> 
+<dt><b>path</b></dt> 
+<dd>Prints file paths. Also enables printing of tracee's current working directory when <b>AT_FDCWD</b> constant is used.</dd> 
+<dt><b>socket</b></dt> 
+<dd>Prints socket protocol-specific information.</dd> 
+<dt><b>dev</b></dt> 
+<dd>Prints character/block device numbers.</dd> 
+<dt><b>eventfd</b></dt> 
+<dd>Prints eventfd object details associated with eventfd file descriptors.</dd> 
+<dt><b>pidfd</b></dt> 
+<dd>Prints PIDs associated with pidfd file descriptors.</dd> 
+<dt><b>signalfd</b></dt> 
+<dd>Prints signal masks associated with signalfd file descriptors.</dd>
+</dl> <dl> 
+<dt><b>-e decode-pids</b>=<i>set</i></dt> 
+ 
+<dt><b>--decode-pids</b>=<i>set</i></dt> 
+<dd>Decodes various information associated with process IDs (and also thread IDs, process group IDs, and session IDs). The default is <b>--decode-pids</b>=<b>none</b>. <i>set</i> can include the following elements:</dd>
+</dl> <dl> 
+<dt><b>comm</b></dt> 
+<dd>Prints command names associated with thread or process IDs.</dd> 
+<dt><b>pidns</b></dt> 
+<dd>Prints thread, process, process group, and session IDs in strace's PID namespace if the tracee is in a different PID namespace.</dd>
+</dl> <dl> 
+<dt><b>-e kvm</b>=<b>vcpu|vcpu+</b></dt> 
+ 
+<dt><b>--kvm</b>=<b>vcpu|vcpu+</b></dt> 
+<dd>Prints the exit reason of kvm vcpu (=<b>vcpu</b>), or prints the whole kvm_run struct including the reason (=<b>vcpu+</b>). Requires Linux kernel version 4.16.0 or higher.</dd>
+<dd>The <b>vcpu+</b> output uses prefixes <b>VCPU:</b><i>CPU#</i><b>&lt;</b> and <b>VCPU:</b><i>CPU#</i><b>&gt;</b>. Lines starting with the former indicate the state of the structure before calling KVM_RUN, and those starting with the latter show the state after calling KVM_RUN.</dd></dl>
+<dl> 
+<dt><b>-e namespace</b>=<b>new</b></dt> 
+ 
+<dt><b>--namespace</b>=<b>new</b></dt> 
+<dd>Prints the new namespaces entered by the tracee. The following system calls are supported: <b><a href="/docs/linux/man/2-clone/">clone</a></b>(2), <b><a href="/docs/linux/man/2-clone3/">clone3</a></b>(2), <b><a href="/docs/linux/man/2-setns/">setns</a></b>(2), and <b><a href="/docs/linux/man/2-unshare/">unshare</a></b>(2).</dd> 
+<dt><b>-i</b></dt> 
+ 
+<dt><b>--instruction-pointer</b></dt> 
+<dd>Prints the instruction pointer at the time of the system call.</dd> 
+<dt><b>-n</b></dt> 
+ 
+<dt><b>--syscall-number</b></dt> 
+<dd>Prints the system call number.</dd> 
+<dt><b>-N</b></dt> 
+ 
+<dt><b>--arg-names</b></dt> 
+<dd>Prints the system call argument names.</dd> 
+<dt><b>-o </b><i>filename</i></dt> 
+ 
+<dt><b>--output</b>=<b><i>filename</i></b></dt> 
+<dd>Writes the trace output to the file <i>filename</i> rather than to stderr. <i>filename</i>.<i>pid</i> form is used if <b>-ff</b> option is supplied. If the argument begins with '|' or '!', the rest of the argument is treated as a command and all output is piped to it. This is convenient for piping the debugging output to a program without affecting the redirections of executed programs. Piping output to a command is not currently compatible with the <b>-ff</b> option.</dd> 
+<dt><b>-A</b></dt> 
+ 
+<dt><b>--output-append-mode</b></dt> 
+<dd>Opens the file provided in the <b>-o</b> option in append mode.</dd> 
+<dt><b>--color</b>=<b><i>when</i></b></dt> 
+<dd>Colorize the trace output. The default is <b>--color</b>=<b>auto</b>, which enables color only when the trace output stream is a terminal (by default stderr; see <b>-o</b>) that supports at least 8 colors. If the <b>NO_COLOR</b> environment variable is set, color is disabled unless <b>--color</b>=<b>always</b> is specified. The <i>when</i> parameter can be one of <b>auto</b>, <b>always</b>, or <b>never</b>. Custom color schemes can be specified with the <b>STRACE_COLORS</b> environment variable, for example:</dd>
 </dl>
-<dd> where <i>qualifier</i> is one of <code>trace</code> (or <code>t</code>), <code>abbrev</code> (or <code>a</code>), <code>verbose</code> (or <code>v</code>), <code>raw</code> (or <code>x</code>), <code>signal</code> (or <code>signals</code> or <code>s</code>), <code>read</code> (or <code>reads</code> or <code>r</code>), <code>write</code> (or <code>writes</code> or <code>w</code>), <code>fault</code>, <code>inject</code>, <code>status</code>, <code>quiet</code> (or <code>silent</code> or <code>silence</code> or <code>q</code>), <code>decode-fds</code> (or <code>decode-fd</code>), <code>decode-pids</code> (or <code>decode-pid</code>), or <code>kvm</code>, and <i>value</i> is a qualifier-dependent symbol or number. The default qualifier is <code>trace</code>. Using an exclamation mark negates the set of values. For example, <code>-e</code>&nbsp;<code>open</code> means literally <code>-e</code>&nbsp;<code>trace</code>=<code>open</code> which in turn means trace only the <code>open</code> system call. By contrast, <code>-e</code>&nbsp;<code>trace</code>=!<code>open</code> means to trace every system call except <code>open</code>. In addition, the special values <code>all</code> and <code>none</code> have the obvious meanings.</dd>
-<dd> Note that some shells use the exclamation point for history expansion even inside quoted arguments. If so, you must escape the exclamation point with a backslash.</dd></dl>
-<h3>Startup</h3>
-<dl>
-<dt><code>-E&nbsp;</code><i>var</i>=,<i>val</i></dt>
-<dd> <code>--env</code>=<i>var</i>=<i>val</i> Run command with <i>var</i>=<i>val</i> in its list of environment variables.</dd>
-<dt><code>-E </code><i>var</i></dt>
-<dd> <code>--env</code>=<i>var</i> Remove <i>var</i> from the inherited list of environment variables before passing it on to the command.</dd>
-<dt><code>-p </code><i>pid</i></dt>
-<dd> <code>--attach</code>=<i>pid</i> Attach to the process with the process ID <i>pid</i> and begin tracing. The trace may be terminated at any time by a keyboard interrupt signal (<code>CTRL-C</code>). <code>strace</code> will respond by detaching itself from the traced process(es) leaving it (them) to continue running. Multiple <code>-p</code> options can be used to attach to many processes in addition to <i>command</i> (which is optional if at least one <code>-p</code> option is given). Multiple process IDs, separated by either comma (&#8220;,&#8221;), space (&#8221; &#8220;), tab, or newline character, can be provided as an argument to a single <code>-p</code> option, so, for example, <code>-p</code> &quot;$(pidof PROG)&quot; and <code>-p</code> &quot;$(pgrep PROG)&quot; syntaxes are supported.</dd>
-<dt><code>-u </code><i>username</i></dt>
-<dd> <code>--user</code>=<i>username</i> Run command with the user ID, group ID, and supplementary groups of <i>username</i>. This option is only useful when running as root and enables the correct execution of setuid and/or setgid binaries. Unless this option is used setuid and setgid programs are executed without effective privileges.</dd></dl>
-<h3>Tracing</h3>
-<dl>
-<dt><code>-b </code><i>syscall</i></dt>
-<dd> <code>--detach-on</code>=<i>syscall</i> If specified syscall is reached, detach from traced process. Currently, only <code><a href="/docs/linux/man/2-execve/">execve</a></code>(2) syscall is supported. This option is useful if you want to trace multi-threaded process and therefore require <code>-f</code>, but don&#8217;t want to trace its (potentially very complex) children.</dd>
-<dt><code>-D</code></dt>
-<dd> <code>--daemonize</code> <code>--daemonize</code>=<code>grandchild</code> Run tracer process as a grandchild, not as the parent of the tracee. This reduces the visible effect of <code>strace</code> by keeping the tracee a direct child of the calling process.</dd>
-<dt><code>-DD</code></dt>
-<dd> <code>--daemonize</code>=<code>pgroup</code> <code>--daemonize</code>=<code>pgrp</code> Run tracer process as tracee&#8217;s grandchild in a separate process group. In addition to reduction of the visible effect of <code>strace</code>, it also avoids killing of <code>strace</code> with <code><a href="/docs/linux/man/2-kill/">kill</a></code>(2) issued to the whole process group.</dd>
-<dt><code>-DDD</code></dt>
-<dd> <code>--daemonize</code>=<code>session</code> Run tracer process as tracee&#8217;s grandchild in a separate session (&quot;true daemonisation&quot;). In addition to reduction of the visible effect of <code>strace</code>, it also avoids killing of <code>strace</code> upon session termination.</dd>
-<dt><code>-f</code></dt>
-<dd> <code>--follow-forks</code> Trace child processes as they are created by currently traced processes as a result of the <code><a href="/docs/linux/man/2-fork/">fork</a></code>(2), <code><a href="/docs/linux/man/2-vfork/">vfork</a></code>(2) and <code><a href="/docs/linux/man/2-clone/">clone</a></code>(2) system calls. Note that <code>-p</code> <i>PID</i> <code>-f</code> will attach all threads of process <i>PID</i> if it is multi-threaded, not only thread with <i>thread_id</i> = <i>PID</i>.</dd>
-<dt><code>--output-separately</code></dt>
-<dd> If the <code>--output</code>=<i>filename</i> option is in effect, each processes trace is written to <i>filename</i>.<i>pid</i> where <i>pid</i> is the numeric process id of each process.</dd>
-<dt><code>-ff</code></dt>
-<dd> <code>--follow-forks --output-separately</code> Combine the effects of <code>--follow-forks</code> and <code>--output-separately</code> options. This is incompatible with <code>-c</code>, since no per-process counts are kept.</dd>
-<dd> One might want to consider using <code><a href="/docs/linux/man/1-strace-log-merge/">strace-log-merge</a></code>(1) to obtain a combined strace log view.</dd>
-<dt><code>-I </code><i>interruptible</i></dt>
-<dd> <code>--interruptible</code>=<i>interruptible</i> When <code>strace</code> can be interrupted by signals (such as pressing <code>CTRL-C</code>).</dd>
-<dl>
-<dl>
-<dt><code>1</code>, <code>anywhere</code></dt>
-<dd> no signals are blocked; <code>2</code>, <code>waiting</code> fatal signals are blocked while decoding syscall (default); <code>3</code>, <code>never</code> fatal signals are always blocked (default if <code>-o</code> <i>FILE</i> <i>PROG</i>); <code>4</code>, <code>never_tstp</code> fatal signals and <code>SIGTSTP</code> (<code>CTRL-Z</code>) are always blocked (useful to make <code>strace -o </code><i>FILE PROG</i> not stop on <code>CTRL-Z</code>, default if <code>-D</code>).</dd></dl>
+<p>STRACE_COLORS=&quot;syscall=1;33:argname=39:argval=35:const=1;36:comment=36:punct=0:retval=32:error=31&quot;</p>
+<dl> 
+ 
+<dd>The format of this value is <b>key</b>=<b><i>value</i></b> pairs separated by <b>:</b> with semicolon-separated SGR codes as values.</dd> 
+ 
+<dd>The default palette uses standard ANSI colors (SGR 30–37) and bold attributes rather than bright colors (SGR 90–97), so that terminal color themes can adapt them for both dark and light backgrounds.</dd> 
+ 
+<dd>Recognized color keys are: <b>syscall</b>, <b>argname</b>, <b>argval</b>, <b>const</b>, <b>comment</b>, <b>punct</b>, <b>retval</b>, <b>error</b>.</dd>
 </dl>
+<dl> 
+<dt><b>-q</b></dt> 
+ 
+<dt><b>--quiet</b></dt> 
+ 
+<dt><b>--quiet</b>=<b>attach</b>,<b>personality</b></dt> 
+<dd>Suppresses messages about attaching, detaching, and personality changes. This happens automatically when output is redirected to a file and the command is run directly instead of attaching.</dd> 
+<dt><b>-qq</b></dt> 
+ 
+<dt><b>--quiet</b>=<b>attach</b>,<b>personality</b>,<b>exit</b></dt> 
+<dd>Suppresses messages about attaching, detaching, personality changes, and process exit status.</dd> 
+<dt><b>-qqq</b></dt> 
+ 
+<dt><b>--quiet</b>=<b>all</b></dt> 
+<dd>Suppresses all suppressible messages (please refer to the <b>--quiet</b> option description for the full list of suppressible messages).</dd> 
+<dt><b>-r</b></dt> 
+ 
+<dt><b>--relative-timestamps</b>[=<b><i>precision</i></b>]</dt> 
+<dd>Prints a relative timestamp upon entry to each system call. This records the time difference between the beginning of successive system calls. <i>precision</i> can be one of <b>s</b> (for seconds), <b>ms</b> (milliseconds), <b>us</b> (microseconds), or <b>ns</b> (nanoseconds), and allows setting the precision of time value being printed. Default is <b>us</b> (microseconds). Note that because the <b>-r</b> option uses the monotonic clock, its measurements may differ from the time differences reported by the <b>-t</b> option, which uses the wall clock.</dd> 
+<dt><b>-s </b><i>strsize</i></dt> 
+ 
+<dt><b>--string-limit</b>=<b><i>strsize</i></b></dt> 
+<dd>Specifies the maximum string size to print (the default is 32). Note that filenames are not considered strings and are always printed in full.</dd> 
+<dt><b>--absolute-timestamps</b>[=[[<b>format:</b>]<b><i>format</i></b>],[[<b>precision:</b>]<b><i>precision</i></b><i>]]</i></dt> 
+ 
+<dt><b>--timestamps</b>[=[[<b>format:</b>]<b><i>format</i></b>],[[<b>precision:</b>]<b><i>precision</i></b><i>]]</i></dt> 
+<dd>Prefixes each line of the trace with the wall clock time in the specified <i>format</i> with the specified <i>precision</i>. <i>format</i> can be one of the following:</dd>
+</dl> <dl> 
+<dt><b>none</b></dt> 
+<dd>No time stamp is printed. Can be used to override the previous setting.</dd> 
+<dt><b>time</b></dt> 
+<dd>Wall clock time (<b><a href="/docs/linux/man/3-strftime/">strftime</a></b>(3) format string is <b>%T</b>).</dd> 
+<dt><b>unix</b></dt> 
+<dd>Number of seconds since the epoch (<b><a href="/docs/linux/man/3-strftime/">strftime</a></b>(3) format string is <b>%s</b>).</dd>
+<dd><i>precision</i> can be one of <b>s</b> (for seconds), <b>ms</b> (milliseconds), <b>us</b> (microseconds), or <b>ns</b> (nanoseconds). Default arguments for the option are <b>format:time</b>,<b>precision:s</b>.</dd></dl>
+<dl> 
+<dt><b>-t</b></dt> 
+ 
+<dt><b>--absolute-timestamps</b></dt> 
+<dd>Prefixes each line of the trace with the wall clock time.</dd> 
+<dt><b>-tt</b></dt> 
+ 
+<dt><b>--absolute-timestamps</b>=<b>precision:us</b></dt> 
+<dd>Prints the wall clock time with microsecond precision.</dd> 
+<dt><b>-ttt</b></dt> 
+ 
+<dt><b>--absolute-timestamps</b>=<b>format:unix</b>,<b>precision:us</b></dt> 
+<dd>Prints the wall clock time as seconds since the epoch, with microsecond precision.</dd> 
+<dt><b>-T</b></dt> 
+ 
+<dt><b>--syscall-times</b>[=<b><i>precision</i></b>]</dt> 
+<dd>Shows the time spent in system calls. This records the time difference between the beginning and the end of each system call. <i>precision</i> can be one of <b>s</b> (for seconds), <b>ms</b> (milliseconds), <b>us</b> (microseconds), or <b>ns</b> (nanoseconds), and allows setting the precision of time value being printed. Default is <b>us</b> (microseconds).</dd> 
+<dt><b>-v</b></dt> 
+ 
+<dt><b>--no-abbrev</b></dt> 
+<dd>Prints unabbreviated versions of environment, stat, termios, etc. calls. These structures are very common, so the default behavior is to display a reasonable subset of their members. Use this option to see all members in full detail.</dd> 
+<dt><b>--strings-in-hex</b>[=<b><i>option</i></b>]</dt> 
+<dd>Controls the use of hexadecimal escape sequences when printing strings. This option alters the default escaping behavior.</dd>
+<dd>Normally (when neither this option nor -x is used), <b>strace</b> introduces escape sequences in two situations: to represent non-printable and non-ASCII characters (i.e., those with character codes less than 32 or greater than 127), or to disambiguate output, for example, by escaping the quotation marks that enclose a string or the angle brackets used in file descriptor paths. When a character must be escaped, <b>strace</b> prioritizes symbolic C-standard sequences if one exists: “<b>\t</b>” (tab), “<b>\n</b>” (newline), “<b>\v</b>” (vertical tab), “<b>\f</b>” (form feed), and “<b>\r</b>” (carriage return). For all other characters that require escaping, <b>strace</b> defaults to using an octal representation of the character's byte value. This option allows you to override this default behavior and use hexadecimal escapes instead of octal ones.</dd> 
+ 
+<dd><i>option</i> can be one of the following:</dd></dl> <dl> 
+<dt><b>none</b></dt> 
+<dd>Hexadecimal numbers are not used in the output at all. When there is a need to emit an escape sequence, octal numbers are used.</dd> 
+<dt><b>non-ascii-chars</b></dt> 
+<dd>Hexadecimal numbers are used instead of octal in the escape sequences.</dd> 
+<dt><b>non-ascii</b></dt> 
+<dd>Strings that contain non-ASCII characters are printed using escape sequences with hexadecimal numbers.</dd> 
+<dt><b>all</b></dt> 
+<dd>All strings are printed using escape sequences with hexadecimal numbers.</dd>
+<dd>When the option is supplied without an argument, <b>all</b> is assumed.</dd></dl>
+<dl> 
+<dt><b>-x</b></dt> 
+ 
+<dt><b>--strings-in-hex</b>=<b>non-ascii</b></dt> 
+<dd>Prints all non-ASCII strings in hexadecimal string format.</dd> 
+<dt><b>-xx</b></dt> 
+ 
+<dt><b>--strings-in-hex</b>[=<b>all</b>]</dt> 
+<dd>Prints all strings in hexadecimal string format.</dd> 
+<dt><b>-X </b><i>format</i></dt> 
+ 
+<dt><b>--const-print-style</b>=<b><i>format</i></b></dt> 
+<dd>Sets the format for printing of named constants and flags. Supported <i>format</i> values are:</dd>
+</dl> <dl> 
+<dt><b>raw</b></dt> 
+<dd>Raw number output, without decoding.</dd> 
+<dt><b>abbrev</b></dt> 
+<dd>Outputs a named constant or a set of flags instead of the raw number if they are found. This is the default <b>strace</b> behaviour.</dd> 
+<dt><b>verbose</b></dt> 
+<dd>Outputs both the raw value and the decoded string (as a comment).</dd>
+</dl> <dl> 
+<dt><b>-y</b></dt> 
+ 
+<dt><b>--decode-fds</b></dt> 
+ 
+<dt><b>--decode-fds</b>=<b>path</b></dt> 
+<dd>Prints paths associated with file descriptor arguments and with the <b>AT_FDCWD</b> constant.</dd> 
+<dt><b>-yy</b></dt> 
+ 
+<dt><b>--decode-fds</b>=<b>all</b></dt> 
+<dd>Prints all available information associated with file descriptors: protocol-specific information associated with socket file descriptors, block/character device number associated with device file descriptors, and PIDs associated with pidfd file descriptors.</dd> 
+<dt><b>--pidns-translation</b></dt> 
+ 
+<dt><b>--decode-pids</b>=<b>pidns</b></dt> 
+<dd>If strace and tracee are in different PID namespaces, print PIDs in strace's namespace, too.</dd> 
+<dt><b>-Y</b></dt> 
+ 
+<dt><b>--decode-pids</b>=<b>comm</b></dt> 
+<dd>Prints command names for PIDs.</dd> 
+<dt><b>--always-show-pid</b></dt> 
+<dd>Shows PID prefix also for the process started by strace. Implied when -f and -o are both specified.</dd>
+</dl> <h3>Statistics</h3>
+<dl> 
+<dt><b>-c</b></dt> 
+ 
+<dt><b>--summary-only</b></dt> 
+<dd>Counts time, calls, and errors for each system call and report a summary on program exit, suppressing the regular output. This shows system time (CPU time spent in the kernel), which is independent of wall clock time. If <b>-c</b> is used with <b>-f</b>, only aggregate totals for all traced processes are kept.</dd> 
+<dt><b>-C</b></dt> 
+ 
+<dt><b>--summary</b></dt> 
+<dd>Like <b>-c</b>, but also prints the regular output while processes are running.</dd> 
+<dt><b>-O </b><i>overhead</i></dt> 
+ 
+<dt><b>--summary-syscall-overhead</b>=<b><i>overhead</i></b></dt> 
+<dd>Sets the overhead for tracing system calls to <i>overhead</i>. This is useful for overriding the default heuristic, which estimates the time spent in the measurement process itself when timing system calls with the <b>-c</b> option. The accuracy of the heuristic can be gauged by timing a given program run without tracing (using <b><a href="/docs/linux/man/1-time/">time</a></b>(1)) and comparing the accumulated system call time to the total produced using <b>-c</b>.</dd>
+<dd>The format of <i>overhead</i> specification is described in section <i>Time specification format description</i>.</dd></dl>
+<dl> 
+<dt><b>-S </b><i>sortby</i></dt> 
+ 
+<dt><b>--summary-sort-by</b>=<b><i>sortby</i></b></dt> 
+<dd>Sorts the output of the histogram printed by the <b>-c</b> option by the specified criterion. Valid values are <b>time</b> (or <b>time-percent</b> or <b>time-total</b> or <b>total-time</b>), <b>min-time</b> (or <b>shortest</b> or <b>time-min</b>), <b>max-time</b> (or <b>longest</b> or <b>time-max</b>), <b>avg-time</b> (or <b>time-avg</b>), <b>calls</b> (or <b>count</b>), <b>errors</b> (or <b>error</b>), <b>name</b> (or <b>syscall</b> or <b>syscall-name</b>), and <b>nothing</b> (or <b>none</b>); default is <b>time</b>.</dd> 
+<dt><b>-U </b><i>columns</i></dt> 
+ 
+<dt><b>--summary-columns</b>=<b><i>columns</i></b></dt> 
+<dd>Configures the set and order of columns shown in the call summary. The <i>columns</i> argument is a comma-separated list containing one or more of the following values:</dd>
+</dl> <dl> 
+<dt><b>time-percent</b> (or <b>time</b>)</dt> 
+<dd>Percentage of cumulative time consumed by a specific system call.</dd> 
+<dt><b>total-time</b> (or <b>time-total</b>)</dt> 
+<dd>Total system (or wall clock, if <b>-w</b> option is provided) time consumed by a specific system call.</dd> 
+<dt><b>min-time</b> (or <b>shortest</b> or <b>time-min</b>)</dt> 
+<dd>Minimum observed call duration.</dd> 
+<dt><b>max-time</b> (or <b>longest</b> or <b>time-max</b>)</dt> 
+<dd>Maximum observed call duration.</dd> 
+<dt><b>avg-time</b> (or <b>time-avg</b>)</dt> 
+<dd>Average call duration.</dd> 
+<dt><b>calls</b> (or <b>count</b>)</dt> 
+<dd>Call count.</dd> 
+<dt><b>errors</b> (or <b>error</b>)</dt> 
+<dd>Error count.</dd> 
+<dt><b>name</b> (or <b>syscall</b> or <b>syscall-name</b>)</dt> 
+<dd>System call name.</dd>
+<dd>The default value is <b>time-percent</b>,<b>total-time</b>,<b>avg-time</b>,<b>calls</b>,<b>errors</b>,<b>name</b>. If the <b>name</b> field is not supplied explicitly, it is added as the last column.</dd></dl>
+<dl> 
+<dt><b>-w</b></dt> 
+ 
+<dt><b>--summary-wall-clock</b></dt> 
+<dd>Summarizes the wall clock time for each system call, measured from its beginning to its end. The default is to summarize the system time.</dd>
+</dl> <h3>Tampering</h3>
+<dl> 
+<dt><b>--inject</b>=<i>syscall_set</i>[:<b>error</b>=<i>errno</i>|:<b>retval</b>=<i>value</i>][:<b>signal</b>=<i>sig</i>][:<b>syscall</b>=<i>syscall</i>][:<b>delay_enter</b>=<i>delay</i>][:<b>delay_exit</b>=<i>delay</i>][:<b>poke_enter</b>=<i>@argN=DATAN,@argM=DATAM...</i>][:<b>poke_exit</b>=<i>@argN=DATAN,@argM=DATAM...</i>][:<b>when</b>=<i>expr</i>] </dt> 
+<dd>Performs system call tampering for the specified set of system calls.</dd>
+<dd>The syntax of the <i>syscall_set</i> specification is the same as in the <b>--trace</b> option.</dd> 
+ 
+<dd>At least one of <b>error</b>, <b>retval</b>, <b>signal</b>, <b>delay_enter</b>, <b>delay_exit</b>, <b>poke_enter</b>, or <b>poke_exit</b> action options must be specified. <b>error</b> and <b>retval</b> are mutually exclusive.</dd> 
+ 
+<dd>If the <b>error</b>=<i>errno</i> option is specified, a fault is injected into the system call. This is achieved by replacing the system call number with -1 (representing an invalid system call) and setting the error code to the specified <i>errno</i>. This behavior of replacing the syscall number with -1 can be overridden using the <b>syscall</b>= option. The <i>errno</i> can be a symbolic name like <b>ENOSYS</b> or a numeric value in the range 1..4095.</dd> 
+ 
+<dd>If the <b>retval</b>=<i>value</i> option is specified, a success value is injected. The system call number is replaced as with the <b>error</b>= option, but instead of an error, the specified success <i>value</i> is returned to the caller process.</dd> 
+ 
+<dd>If the <b>signal</b>=<i>sig</i> option is specified with either a symbolic value like <b>SIGSEGV</b> or a numeric value within 1..<b>SIGRTMAX</b> range, that signal is delivered on entering every system call specified by the <i>syscall_set</i>.</dd> 
+ 
+<dd>If the <b>delay_enter</b>=<i>delay</i> or <b>delay_exit</b>=<i>delay</i> options are specified, delay injection is performed: the tracee is delayed by time period specified by <i>delay</i> on entering or exiting the system call, respectively. The format of <i>delay</i> specification is described in section <i>Time specification format description</i>.</dd> 
+ 
+<dd>If the <b>poke_enter</b>=<i>@argN=DATAN,@argM=DATAM...</i> or <b>poke_exit</b>=<i>@argN=DATAN,@argM=DATAM...</i> options are specified, tracee's memory at locations, pointed to by system call arguments <i>argN</i> and <i>argM</i> (going from <i>arg1</i> to <i>arg7</i>) is overwritten by data <i>DATAN</i> and <i>DATAM</i> (specified in hexadecimal format; for example <b>poke_enter</b>=<i>@arg1=0000DEAD0000BEEF</i>). The <b>poke_enter</b> option modifies memory on system call enter, while <b>poke_exit</b> does so on system call exit.</dd> 
+ 
+<dd>The injection actions are independent. For example, specifying only <b>signal</b>= delivers a signal without altering the system call's outcome or delaying it. Similarly, specifying only <b>error</b>= injects a system call fault without adding a signal or delay.</dd> 
+ 
+<dd>If the <b>signal</b>=<i>sig</i> option is specified together with <b>error</b>=<i>errno</i> or <b>retval</b>=<i>value</i>, then both injection of a fault or success and signal delivery are performed.</dd> 
+ 
+<dd>If the <b>syscall</b>=<i>syscall</i> option is specified, the given <i>syscall</i> is injected instead of the default -1. The specified <i>syscall</i> must have no side effects; currently, only system calls from the <b>%pure</b> set are supported.</dd> 
+ 
+<dd>Unless the <b>when</b>=<i>expr</i> subexpression is specified, an injection is being made into every invocation of each system call from the <i>syscall_set</i>.</dd> 
+ 
+<dd>The format of the subexpression is:</dd><dd><i>first</i>[<b>..</b><i>last</i>][<b>+</b>[<i>step</i>]]</dd>
+<dd>Number <i>first</i> stands for the first invocation number in the range, number <i>last</i> stands for the last invocation number in the range, and <i>step</i> stands for the step between two consecutive invocations. The following combinations are useful:</dd></dl> <dl> 
+<dt><i>first</i></dt> 
+<dd>Injects into invocation number <i>first</i> only for each system call in the <i>syscall_set</i>.</dd> 
+<dt><i>first</i><b>..</b><i>last</i></dt> 
+<dd>Injects into invocations from <i>first</i> through <i>last</i> (inclusive) for each system call in the <i>syscall_set</i>.</dd> 
+<dt><i>first</i><b>+</b></dt> 
+<dd>Injects into every invocation, starting with number <i>first</i>, for each system call in the <i>syscall_set</i>.</dd> 
+<dt><i>first</i><b>+</b><i>step</i></dt> 
+<dd>Injects into invocations number <i>first</i>, <i>first</i>+<i>step</i>, <i>first</i>+<i>step</i>+<i>step</i>, and so on, for each system call in the <i>syscall_set</i>.</dd> 
+<dt><i>first</i><b>..</b><i>last</i><b>+</b><i>step</i></dt> 
+<dd>Same as the previous, but consider only invocations with numbers up to <i>last</i> (inclusive).</dd>
+<dd>For example, to fail each third and subsequent chdir system calls with <b>ENOENT</b>, use <b>--inject</b>=<i>chdir</i>:<b>error</b>=<i>ENOENT</i>:<b>when</b>=<i>3</i><b>+</b>.</dd> 
+ 
+<dd>The valid range for numbers <i>first</i> and <i>step</i> is 1..65535, and for number <i>last</i> is 1..65534.</dd> 
+ 
+<dd>An injection expression can contain at most one fault or return value specification (i.e., either <b>error</b>= or <b>retval</b>=) and at most one <b>signal</b>= specification. If an injection expression contains multiple <b>when</b>= specifications, the last one takes precedence.</dd> 
+ 
+<dd>Accounting of system calls that are subject to injection is done per system call and per tracee.</dd> 
+ 
+<dd>Specification of system call injection can be combined with other system call filtering options, for example, <b>-P </b><i>/dev/urandom </i><b>--inject</b>=<i>file</i>:<b>error</b>=<i>ENOENT</i>.</dd></dl>
+<dl> 
+<dt><b>-e inject</b>=<i>args</i></dt> 
+<dd>This is equivalent to <b>--inject</b>=<i>args</i>.</dd> 
+<dt><b>--fault</b>=<i>syscall_set</i>[:<b>error</b>=<i>errno</i>][:<b>when</b>=<i>expr</i>]</dt> 
+<dd>Performs system call fault injection for the specified set of system calls.</dd>
+<dd>This is a shortcut for the more general <b>--inject</b>= option, using a default <i>errno</i> of <b>ENOSYS</b>.</dd></dl>
+<dl> 
+<dt><b>-e fault</b>=<i>args</i></dt> 
+<dd>This is equivalent to <b>--fault</b>=<i>args</i>.</dd>
+</dl> <h3>Miscellaneous</h3>
+<dl> 
+<dt><b>-d</b></dt> 
+ 
+<dt><b>--debug</b></dt> 
+<dd>Shows some debugging output of <b>strace</b> itself on the standard error.</dd> 
+<dt><b>-F</b></dt> 
+<dd>This option is deprecated. It is retained for backward compatibility only and may be removed in future releases. Using multiple <b>-F</b> options is equivalent to a single <b>-f</b>. This option is ignored entirely if used in conjunction with one or more <b>-f</b> options.</dd> 
+<dt><b>-h</b></dt> 
+ 
+<dt><b>--help</b></dt> 
+<dd>Prints the help summary.</dd> 
+<dt><b>--seccomp-bpf</b></dt> 
+<dd>Attempts to use seccomp-bpf (see <b><a href="/docs/linux/man/2-seccomp/">seccomp</a></b>(2)) to cause the kernel to stop the tracee only for the system calls that are being traced.</dd>
+<dd>This option has no effect unless <b>-f</b>/<b>--follow-forks</b> is also specified. <b>--seccomp-bpf</b> is not compatible with <b>--syscall-limit</b> and <b>-b</b>/<b>--detach-on</b> options. It is also not applicable to processes attached using <b>-p</b>/<b>--attach</b> option.</dd> 
+ 
+<dd>An attempt to enable system calls filtering using seccomp-bpf may fail for various reasons, e.g. there are too many system calls to filter, the seccomp API is not available, or <b>strace</b> itself is being traced. If the seccomp-bpf filter setup fails, <b>strace</b> proceeds as usual, stopping traced processes on every system call.</dd> 
+ 
+<dd>When <b>--seccomp-bpf</b> is activated and <b>-p</b>/<b>--attach</b> option is not used, <b>--kill-on-exit</b> option is activated as well.</dd> 
+ 
+<dd>Note that in cases when the tracee has another seccomp filter that returns an action value with a precedence greater than <b>SECCOMP_RET_TRACE</b>, <b>strace --seccomp-bpf</b> will not be notified. That is, if another seccomp filter, for example, disables the system call or kills the tracee, then <b>strace --seccomp-bpf</b> will not be aware of that system call invocation at all.</dd></dl>
+<dl> 
+<dt><b>--tips</b>[=[[<b>id:</b>]<b><i>id</i></b>],[[<b>format:</b>]<b><i>format</i></b>]]</dt> 
+<dd>Shows strace tips, tricks, and tweaks before exit. The <i>id</i> can be a non-negative integer to print a specific tip (note: these IDs are not guaranteed to be stable). It can also be <b>random</b> (the default), in which case a random tip is printed. <i>format</i> can be one of the following:</dd>
+</dl> <dl> 
+<dt><b>none</b></dt> 
+<dd>No tip is printed. Can be used to override the previous setting.</dd> 
+<dt><b>compact</b></dt> 
+<dd>Prints the tip just big enough to contain all the text.</dd> 
+<dt><b>full</b></dt> 
+<dd>Prints the tip in its full glory.</dd>
+<dd>Default is <b>id:random,format:compact</b>.</dd></dl>
+<dl> 
+<dt><b>-V</b></dt> 
+ 
+<dt><b>--version</b></dt> 
+<dd>Prints the version number of <b>strace</b> and the list of enabled optional features. Multiple instances of this option beyond specific threshold tend to increase der Strauss awareness.</dd>
+</dl> <h3>Time specification format description</h3>
+<p>Time values are specified as a decimal floating point number (in a format accepted by <b><a href="/docs/linux/man/3-strtod/">strtod</a></b>(3)), optionally followed by a suffix to indicate the unit of time: <b>s</b> (seconds), <b>ms</b> (milliseconds), <b>us</b> (microseconds), or <b>ns</b> (nanoseconds). If no suffix is specified, the value defaults to microseconds.</p>
+<p>The described format is used for <b>-O</b>, <b>--inject</b>=<b>delay_enter</b>, and <b>--inject</b>=<b>delay_exit</b> options.</p> <h2>DIAGNOSTICS</h2>
+<p>When <i>command</i> exits, <b>strace</b> exits with the same exit status. If <i>command</i> is terminated by a signal, <b>strace</b> terminates itself with the same signal, so that <b>strace</b> can be used as a wrapper process transparent to the invoking parent process. Note that the parent-child relationship (signal stop notifications, the <b><a href="/docs/linux/man/2-getppid/">getppid</a></b>(2) value, etc) between the traced process and its parent is not preserved unless <b>-D</b> is used.</p>
+<p>When using <b>-p</b> without a <i>command</i>, the exit status of <b>strace</b> is zero unless no processes have been attached or an unexpected error occurred during tracing.</p> <h2>SETUID INSTALLATION</h2>
+<p>If <b>strace</b> is installed setuid to root, then the invoking user will be able to attach to and trace processes owned by any user. In addition, setuid and setgid programs will be executed and traced with the correct effective privileges. Since these capabilities should only be granted to users with full root privileges, installing <b>strace</b> as setuid to root is only appropriate when its use is restricted to such trusted users. For example, a special version of <b>strace</b> could be installed with mode 'rwsr-x---', user <b>root,</b> and group <b>trace</b>. In this configuration, only trusted users who are members of the <b>trace</b> group could execute it. If you use this feature, remember to also install a regular, non-setuid version of <b>strace</b> for ordinary users.</p> <h2>MULTIPLE PERSONALITIES SUPPORT</h2>
+<p>On some architectures, <b>strace</b> can decode system calls for processes that use a different Application Binary Interface (ABI) from the one <b>strace</b> uses. Specifically, in addition to decoding native ABI, <b>strace</b> can decode the following ABIs on the following architectures:</p>
+<table border="1" style="border-style: solid;"> <tr> <td><b>Architecture</b></td> <td><b>ABIs supported</b></td> </tr> <tr> <td>x86_64</td> <td>i386, x32 [1]; i386 [2]</td> </tr> <tr> <td>AArch64</td> <td>ARM 32-bit EABI</td> </tr> <tr> <td>PowerPC 64-bit [3]</td> <td>PowerPC 32-bit</td> </tr> <tr> <td>s390x</td> <td>s390</td> </tr> <tr> <td>SPARC 64-bit</td> <td>SPARC 32-bit</td> </tr> <tr> <td>TILE 64-bit</td> <td>TILE 32-bit</td> </tr>
+</table> <dl> 
+<dt>[1]</dt> 
+<dd>When <b>strace</b> is built as an x86_64 application</dd> 
+<dt>[2]</dt> 
+<dd>When <b>strace</b> is built as an x32 application</dd> 
+<dt>[3]</dt> 
+<dd>Big endian only</dd>
+</dl> <p>This support is optional and depends on the ability to generate and parse structure definitions at build time. Refer to the output of the <b>strace -V</b> command to determine which ABIs are supported by your <b>strace</b> build. In this context, &quot;non-native&quot; refers to an ABI that differs from the one <b>strace</b> is using:</p>
+<dl> 
+<dt><b>m32-mpers</b></dt> 
+<dd><b>strace</b> can trace and properly decode non-native 32-bit binaries.</dd> 
+<dt><b>no-m32-mpers</b></dt> 
+<dd><b>strace</b> can trace, but cannot properly decode non-native 32-bit binaries.</dd> 
+<dt><b>mx32-mpers</b></dt> 
+<dd><b>strace</b> can trace and properly decode non-native 32-on-64-bit binaries.</dd> 
+<dt><b>no-mx32-mpers</b></dt> 
+<dd><b>strace</b> can trace, but cannot properly decode non-native 32-on-64-bit binaries.</dd>
 </dl>
-<h3>Filtering</h3>
-<dl>
-<dt><code>-e trace</code>=,<i>syscall_set</i></dt>
-<dd> <code>--trace</code>=,<i>syscall_set</i> Trace only the specified set of system calls. <i>syscall_set</i> is defined as [<code>!</code>],<i>value</i>[<code>,</code>,<i>value/</i>], and <i>value</i> can be one of the following:</dd>
-<dl>
-<dl>
-<dt><i>syscall</i></dt>
-<dd> Trace specific syscall, specified by its name (but see <code>NOTES</code>).</dd>
-<dt><code>?</code><i>value</i></dt>
-<dd> Question mark before the syscall qualification allows suppression of error in case no syscalls matched the qualification provided.</dd>
-<dt><code>/</code><i>regex</i></dt>
-<dd> Trace only those system calls that match the <i>regex</i>. You can use <code>POSIX</code> Extended Regular Expression syntax (see <code><a href="/docs/linux/man/7-regex/">regex</a></code>(7)).</dd>
-<dt><i>syscall</i><code>@64</code></dt>
-<dd> Trace <i>syscall</i> only for the 64-bit personality.</dd>
-<dt><i>syscall</i><code>@32</code></dt>
-<dd> Trace <i>syscall</i> only for the 32-bit personality.</dd>
-<dt><i>syscall</i><code>@x32</code></dt>
-<dd> Trace <i>syscall</i> only for the 32-on-64-bit personality.</dd>
-<dt><code>%file</code></dt>
-<dd> <code>file</code> Trace all system calls which take a file name as an argument. You can think of this as an abbreviation for <code>-e trace</code>=<code>open</code>,<code>stat</code>,<code>chmod</code>,<code>unlink</code>,&#8230; which is useful to seeing what files the process is referencing. Furthermore, using the abbreviation will ensure that you don&#8217;t accidentally forget to include a call like <code><a href="/docs/linux/man/2-lstat/">lstat</a></code>(2) in the list. Betchya woulda forgot that one. The syntax without a preceding percent sign (&quot;<code>-e trace</code>=<code>file</code>&quot;) is deprecated.</dd>
-<dt><code>%process</code></dt>
-<dd> <code>process</code> Trace system calls associated with process lifecycle (creation, exec, termination). The syntax without a preceding percent sign (&quot;<code>-e trace</code>=<code>process</code>&quot;) is deprecated.</dd>
-<dt><code>%net</code></dt>
-<dd> <code>%network</code> <code>network</code> Trace all the network related system calls. The syntax without a preceding percent sign (&quot;<code>-e trace</code>=<code>network</code>&quot;) is deprecated.</dd>
-<dt><code>%signal</code></dt>
-<dd> <code>signal</code> Trace all signal related system calls. The syntax without a preceding percent sign (&quot;<code>-e trace</code>=<code>signal</code>&quot;) is deprecated.</dd>
-<dt><code>%ipc</code></dt>
-<dd> <code>ipc</code> Trace all IPC related system calls. The syntax without a preceding percent sign (&quot;<code>-e trace</code>=<code>ipc</code>&quot;) is deprecated.</dd>
-<dt><code>%desc</code></dt>
-<dd> <code>desc</code> Trace all file descriptor related system calls. The syntax without a preceding percent sign (&quot;<code>-e trace</code>=<code>desc</code>&quot;) is deprecated.</dd>
-<dt><code>%memory</code></dt>
-<dd> <code>memory</code> Trace all memory mapping related system calls. The syntax without a preceding percent sign (&quot;<code>-e trace</code>=<code>memory</code>&quot;) is deprecated.</dd>
-<dt><code>%creds</code></dt>
-<dd> Trace system calls that read or modify user and group identifiers or capability sets.</dd>
-<dt><code>%stat</code></dt>
-<dd> Trace stat syscall variants.</dd>
-<dt><code>%lstat</code></dt>
-<dd> Trace lstat syscall variants.</dd>
-<dt><code>%fstat</code></dt>
-<dd> Trace fstat, fstatat, and statx syscall variants.</dd>
-<dt><code>%%stat</code></dt>
-<dd> Trace syscalls used for requesting file status (stat, lstat, fstat, fstatat, statx, and their variants).</dd>
-<dt><code>%statfs</code></dt>
-<dd> Trace statfs, statfs64, statvfs, osf_statfs, and osf_statfs64 system calls. The same effect can be achieved with <code>-e trace</code>=<code>/^(.*_)?statv?fs</code> regular expression.</dd>
-<dt><code>%fstatfs</code></dt>
-<dd> Trace fstatfs, fstatfs64, fstatvfs, osf_fstatfs, and osf_fstatfs64 system calls. The same effect can be achieved with <code>-e trace</code>=<code>/fstatv?fs</code> regular expression.</dd>
-<dt><code>%%statfs</code></dt>
-<dd> Trace syscalls related to file system statistics (statfs-like, fstatfs-like, and ustat). The same effect can be achieved with <code>-e trace</code>=<code>/statv?fs|fsstat|ustat</code> regular expression.</dd>
-<dt><code>%clock</code></dt>
-<dd> Trace system calls that read or modify system clocks.</dd>
-<dt><code>%pure</code></dt>
-<dd> Trace syscalls that always succeed and have no arguments. Currently, this list includes <code>arc_gettls</code>(2), <code><a href="/docs/linux/man/2-getdtablesize/">getdtablesize</a></code>(2), <code><a href="/docs/linux/man/2-getegid/">getegid</a></code>(2), <code><a href="/docs/linux/man/2-getegid32/">getegid32</a></code>(2), <code><a href="/docs/linux/man/2-geteuid/">geteuid</a></code>(2), <code><a href="/docs/linux/man/2-geteuid32/">geteuid32</a></code>(2), <code><a href="/docs/linux/man/2-getgid/">getgid</a></code>(2), <code><a href="/docs/linux/man/2-getgid32/">getgid32</a></code>(2), <code><a href="/docs/linux/man/2-getpagesize/">getpagesize</a></code>(2), <code><a href="/docs/linux/man/2-getpgrp/">getpgrp</a></code>(2), <code><a href="/docs/linux/man/2-getpid/">getpid</a></code>(2), <code><a href="/docs/linux/man/2-getppid/">getppid</a></code>(2), <code><a href="/docs/linux/man/2-get_thread_area/">get_thread_area</a></code>(2) (on architectures other than x86), <code><a href="/docs/linux/man/2-gettid/">gettid</a></code>(2), <code>get_tls</code>(2), <code><a href="/docs/linux/man/2-getuid/">getuid</a></code>(2), <code><a href="/docs/linux/man/2-getuid32/">getuid32</a></code>(2), <code>getxgid</code>(2), <code>getxpid</code>(2), <code>getxuid</code>(2), <code>kern_features</code>(2), and <code>metag_get_tls</code>(2) syscalls.</dd></dl>
-</dl>
-<dd> The <code>-c</code> option is useful for determining which system calls might be useful to trace. For example, <code>trace</code>=<code>open,close,read,write</code> means to only trace those four system calls. Be careful when making inferences about the user/kernel boundary if only a subset of system calls are being monitored. The default is <code>trace</code>=<code>all</code>.</dd>
-<dt><code>-e signal</code>=,<i>set</i></dt>
-<dd> <code>--signal</code>=,<i>set</i> Trace only the specified subset of signals. The default is <code>signal</code>=<code>all</code>. For example, <code>signal</code>=!<code>SIGIO</code> (or <code>signal</code>=!<code>io</code>) causes <code>SIGIO</code> signals not to be traced.</dd>
-<dt><code>-e status</code>=,<i>set</i></dt>
-<dd> <code>--status</code>=,<i>set</i> Print only system calls with the specified return status. The default is <code>status</code>=<code>all</code>. When using the <code>status</code> qualifier, because <code>strace</code> waits for system calls to return before deciding whether they should be printed or not, the traditional order of events may not be preserved anymore. If two system calls are executed by concurrent threads, <code>strace</code> will first print both the entry and exit of the first system call to exit, regardless of their respective entry time. The entry and exit of the second system call to exit will be printed afterwards. Here is an example when <code><a href="/docs/linux/man/2-select/">select</a></code>(2) is called, but a different thread calls <code><a href="/docs/linux/man/2-clock_gettime/">clock_gettime</a></code>(2) before <code><a href="/docs/linux/man/2-select/">select</a></code>(2) finishes: </dd>
-<pre><code>
-[pid 28779] 1130322148.939977 clock_gettime(CLOCK_REALTIME, {1130322148, 939977000}) = 0
-    [pid 28772] 1130322148.438139 select(4, [3], NULL, NULL, NULL) = 1(in[3])
-</code></pre>
-<p> <i>set</i> can include the following elements:</p>
-<dl>
-<dl>
-<dt><code>successful</code></dt>
-<dd> Trace system calls that returned without an error code. The <code>-z</code> option has the effect of <code>status</code>=<code>successful</code>. <code>failed</code> Trace system calls that returned with an error code. The <code>-Z</code> option has the effect of <code>status</code>=<code>failed</code>. <code>unfinished</code> Trace system calls that did not return. This might happen, for example, due to an execve call in a neighbour thread. <code>unavailable</code> Trace system calls that returned but strace failed to fetch the error status. <code>detached</code> Trace system calls for which strace detached before the return.</dd></dl>
-</dl>
-<dt><code>-P </code><i>path</i></dt>
-<dd> <code>--trace-path</code>=<i>path</i> Trace only system calls accessing <i>path</i>. Multiple <code>-P</code> options can be used to specify several paths.</dd>
-<dt><code>-z</code></dt>
-<dd> <code>--successful-only</code> Print only syscalls that returned without an error code.</dd>
-<dt><code>-Z</code></dt>
-<dd> <code>--failed-only</code> Print only syscalls that returned with an error code.</dd></dl>
-<h3>Output format</h3>
-<dl>
-<dt><code>-a </code><i>column</i></dt>
-<dd> <code>--columns</code>=<i>column</i> Align return values in a specific column (default column 40).</dd>
-<dt><code>-e abbrev</code>=,<i>syscall_set</i></dt>
-<dd> <code>--abbrev</code>=,<i>syscall_set</i> Abbreviate the output from printing each member of large structures. The syntax of the <i>syscall_set</i> specification is the same as in the <code>-e trace</code> option. The default is <code>abbrev</code>=<code>all</code>. The <code>-v</code> option has the effect of <code>abbrev</code>=<code>none</code>.</dd>
-<dt><code>-e verbose</code>=,<i>syscall_set</i></dt>
-<dd> <code>--verbose</code>=,<i>syscall_set</i> Dereference structures for the specified set of system calls. The syntax of the <i>syscall_set</i> specification is the same as in the <code>-e trace</code> option. The default is <code>verbose</code>=<code>all</code>.</dd>
-<dt><code>-e raw</code>=,<i>syscall_set</i></dt>
-<dd> <code>--raw</code>=,<i>syscall_set</i> Print raw, undecoded arguments for the specified set of system calls. The syntax of the <i>syscall_set</i> specification is the same as in the <code>-e trace</code> option. This option has the effect of causing all arguments to be printed in hexadecimal. This is mostly useful if you don&#8217;t trust the decoding or you need to know the actual numeric value of an argument. See also <code>-X raw</code> option.</dd>
-<dt><code>-e read</code>=,<i>set</i></dt>
-<dd> <code>--read</code>=,<i>set</i> Perform a full hexadecimal and ASCII dump of all the data read from file descriptors listed in the specified set. For example, to see all input activity on file descriptors <i>3</i> and <i>5</i> use <code>-e read</code>=,<i>3</i>,<i>5</i>. Note that this is independent from the normal tracing of the <code><a href="/docs/linux/man/2-read/">read</a></code>(2) system call which is controlled by the option <code>-e</code>&nbsp;<code>trace</code>=<code>read</code>.</dd>
-<dt><code>-e write</code>=,<i>set</i></dt>
-<dd> <code>--write</code>=,<i>set</i> Perform a full hexadecimal and ASCII dump of all the data written to file descriptors listed in the specified set. For example, to see all output activity on file descriptors <i>3</i> and <i>5</i> use <code>-e write</code>=,<i>3</i>,,<i>5</i>. Note that this is independent from the normal tracing of the <code><a href="/docs/linux/man/2-write/">write</a></code>(2) system call which is controlled by the option <code>-e</code>&nbsp;<code>trace</code>=<code>write</code>.</dd>
-<dt><code>-e quiet</code>=,<i>set</i></dt>
-<dd> <code>--quiet</code>=,<i>set</i> <code>--silent</code>=,<i>set</i> <code>--silence</code>=,<i>set</i> Suppress various information messages. The default is <code>quiet</code>=<code>none</code>. <i>set</i> can include the following elements:</dd>
-<dl>
-<dl>
-<dt><code>attach</code></dt>
-<dd> Suppress messages about attaching and detaching (&quot;<code>[ Process NNNN attached ]</code>&quot;, &quot;<code>[ Process NNNN detached ]</code>&quot;). <code>exit</code> Suppress messages about process exits (&quot;<code>+++ exited with SSS +++</code>&quot;). <code>path-resolution</code> Suppress messages about resolution of paths provided via the <code>-P</code> option (&quot;<code>Requested path &quot;&#8230;&quot; resolved into &quot;&#8230;&quot;</code>&quot;). <code>personality</code> Suppress messages about process personality changes (&quot;<code>[ Process PID=NNNN runs in PPP mode. ]</code>&quot;). <code>thread-execve</code> <code>superseded</code> Suppress messages about process being superseded by <code><a href="/docs/linux/man/2-execve/">execve</a></code>(2) in another thread (&quot;<code>+++ superseded by execve in pid NNNN +++</code>&quot;).</dd></dl>
-</dl>
-<dt><code>-e decode-fds</code>=,<i>set</i></dt>
-<dd> <code>--decode-fds</code>=,<i>set</i> Decode various information associated with file descriptors. The default is <code>decode-fds</code>=<code>none</code>. <i>set</i> can include the following elements:</dd>
-<dl>
-<dl>
-<dt><code>path</code></dt>
-<dd> Print file paths. Also enables printing of tracee&#8217;s current working directory when <code>AT_FDCWD</code> constant is used. <code>socket</code> Print socket protocol-specific information, <code>dev</code> Print character/block device numbers. <code>pidfd</code> Print PIDs associated with pidfd file descriptors.</dd></dl>
-</dl>
-<dt><code>-e decode-pids</code>=,<i>set</i></dt>
-<dd> <code>--decode-pids</code>=,<i>set</i> Decode various information associated with process IDs (and also thread IDs, process group IDs, and session IDs). The default is <code>decode-pids</code>=<code>none</code>. <i>set</i> can include the following elements:</dd>
-<dl>
-<dl>
-<dt><code>comm</code></dt>
-<dd> Print command names associated with thread or process IDs. <code>pidns</code> Print thread, process, process group, and session IDs in strace&#8217;s PID namespace if the tracee is in a different PID namespace.</dd></dl>
-</dl>
-<dt><code>-e kvm</code>=<code>vcpu</code></dt>
-<dd> <code>--kvm</code>=<code>vcpu</code> Print the exit reason of kvm vcpu. Requires Linux kernel version 4.16.0 or higher.</dd>
-<dt><code>-i</code></dt>
-<dd> <code>--instruction-pointer</code> Print the instruction pointer at the time of the system call.</dd>
-<dt><code>-n</code></dt>
-<dd> <code>--syscall-number</code> Print the syscall number.</dd>
-<dt><code>-k</code></dt>
-<dd> <code>--stack-traces</code> Print the execution stack trace of the traced processes after each system call.</dd>
-<dt><code>-o </code><i>filename</i></dt>
-<dd> <code>--output</code>=<i>filename</i> Write the trace output to the file <i>filename</i> rather than to stderr. <i>filename</i>.<i>pid</i> form is used if <code>-ff</code> option is supplied. If the argument begins with &#8216;|&#8217; or &#8216;!&#8217;, the rest of the argument is treated as a command and all output is piped to it. This is convenient for piping the debugging output to a program without affecting the redirections of executed programs. The latter is not compatible with <code>-ff</code> option currently.</dd>
-<dt><code>-A</code></dt>
-<dd> <code>--output-append-mode</code> Open the file provided in the <code>-o</code> option in append mode.</dd>
-<dt><code>-q</code></dt>
-<dd> <code>--quiet</code> <code>--quiet</code>=<code>attach</code>,<code>personality</code> Suppress messages about attaching, detaching, and personality changes. This happens automatically when output is redirected to a file and the command is run directly instead of attaching.</dd>
-<dt><code>-qq</code></dt>
-<dd> <code>--quiet</code>=<code>attach</code>,<code>personality</code>,<code>exit</code> Suppress messages attaching, detaching, personality changes, and about process exit status.</dd>
-<dt><code>-qqq</code></dt>
-<dd> <code>--quiet</code>=<code>all</code> Suppress all suppressible messages (please refer to the <code>-e quiet</code> option description for the full list of suppressible messages).</dd>
-<dt><code>-r</code></dt>
-<dd> <code>--relative-timestamps</code>[=<i>precision</i>] Print a relative timestamp upon entry to each system call. This records the time difference between the beginning of successive system calls. <i>precision</i> can be one of <code>s</code> (for seconds), <code>ms</code> (milliseconds), <code>us</code> (microseconds), or <code>ns</code> (nanoseconds), and allows setting the precision of time value being printed. Default is <code>us</code> (microseconds). Note that since <code>-r</code> option uses the monotonic clock time for measuring time difference and not the wall clock time, its measurements can differ from the difference in time reported by the <code>-t</code> option.</dd>
-<dt><code>-s </code><i>strsize</i></dt>
-<dd> <code>--string-limit</code>=<i>strsize</i> Specify the maximum string size to print (the default is 32). Note that filenames are not considered strings and are always printed in full.</dd>
-<dt><code>--absolute-timestamps</code>[=[[<code>format:</code>]<i>format</i>],[[<code>precision:</code>]<i>precision</i>]]</dt>
-<dd> <code>--timestamps</code>[=[[<code>format:</code>]<i>format</i>],[[<code>precision:</code>]<i>precision</i>]] Prefix each line of the trace with the wall clock time in the specified <i>format</i> with the specified <i>precision</i>. <i>format</i> can be one of the following:</dd>
-<dl>
-<dl>
-<dt><code>none</code></dt>
-<dd> No time stamp is printed. Can be used to override the previous setting. <code>time</code> Wall clock time (<code><a href="/docs/linux/man/3-strftime/">strftime</a></code>(3) format string is <code>%T</code>). <code>unix</code> Number of seconds since the epoch (<code><a href="/docs/linux/man/3-strftime/">strftime</a></code>(3) format string is <code>%s</code>).</dd></dl>
-</dl>
-<dd> <i>precision</i> can be one of <code>s</code> (for seconds), <code>ms</code> (milliseconds), <code>us</code> (microseconds), or <code>ns</code> (nanoseconds). Default arguments for the option are <code>format:time</code>,<code>precision:s</code>.</dd>
-<dt><code>-t</code></dt>
-<dd> <code>--absolute-timestamps</code> Prefix each line of the trace with the wall clock time.</dd>
-<dt><code>-tt</code></dt>
-<dd> <code>--absolute-timestamps</code>=<code>precision:us</code> If given twice, the time printed will include the microseconds.</dd>
-<dt><code>-ttt</code></dt>
-<dd> <code>--absolute-timestamps</code>=<code>format:unix</code>,<code>precision:us</code> If given thrice, the time printed will include the microseconds and the leading portion will be printed as the number of seconds since the epoch.</dd>
-<dt><code>-T</code></dt>
-<dd> <code>--syscall-times</code>[=<i>precision</i>] Show the time spent in system calls. This records the time difference between the beginning and the end of each system call. <i>precision</i> can be one of <code>s</code> (for seconds), <code>ms</code> (milliseconds), <code>us</code> (microseconds), or <code>ns</code> (nanoseconds), and allows setting the precision of time value being printed. Default is <code>us</code> (microseconds).</dd>
-<dt><code>-v</code></dt>
-<dd> <code>--no-abbrev</code> Print unabbreviated versions of environment, stat, termios, etc. calls. These structures are very common in calls and so the default behavior displays a reasonable subset of structure members. Use this option to get all of the gory details.</dd>
-<dt><code>--strings-in-hex</code>[=<i>option</i>]</dt>
-<dd> Control usage of escape sequences with hexadecimal numbers in the printed strings. Normally (when no <code>--strings-in-hex</code> or <code>-x</code> option is supplied), escape sequences are used to print non-printable and non-ASCII characters (that is, characters with a character code less than 32 or greater than 127), or to disambiguate the output (so, for quotes and other characters that encase the printed string, for example, angle brackets, in case of file descriptor path output); for the former use case, unless it is a white space character that has a symbolic escape sequence defined in the C standard (that is, &#8220;<code>	</code>&#8221; for a horizontal tab, &#8220;<code>
-</code>&#8221; for a newline, &#8220;<code></code>&#8221; for a vertical tab, &#8220;<code></code>&#8221; for a form feed page break, and &#8220;<code>
-</code>&#8221; for a carriage return) are printed using escape sequences with numbers that correspond to their byte values, with octal number format being the default. <i>option</i> can be one of the following:</dd>
-<dl>
-<dl>
-<dt><code>none</code></dt>
-<dd> Hexadecimal numbers are not used in the output at all. When there is a need to emit an escape sequence, octal numbers are used. <code>non-ascii-chars</code> Hexadecimal numbers are used instead of octal in the escape sequences. <code>non-ascii</code> Strings that contain non-ASCII characters are printed using escape sequences with hexadecimal numbers. <code>all</code> All strings are printed using escape sequences with hexadecimal numbers.</dd></dl>
-</dl>
-<dd> When the option is supplied without an argument, <code>all</code> is assumed.</dd>
-<dt><code>-x</code></dt>
-<dd> <code>--strings-in-hex</code>=<code>non-ascii</code> Print all non-ASCII strings in hexadecimal string format.</dd>
-<dt><code>-xx</code></dt>
-<dd> <code>--strings-in-hex</code>[=<code>all</code>] Print all strings in hexadecimal string format.</dd>
-<dt><code>-X </code><i>format</i></dt>
-<dd> <code>--const-print-style</code>=<i>format</i> Set the format for printing of named constants and flags. Supported <i>format</i> values are:</dd>
-<dl>
-<dl>
-<dt><code>raw</code></dt>
-<dd> Raw number output, without decoding. <code>abbrev</code> Output a named constant or a set of flags instead of the raw number if they are found. This is the default <code>strace</code> behaviour. <code>verbose</code> Output both the raw value and the decoded string (as a comment).</dd></dl>
-</dl>
-<dt><code>-y</code></dt>
-<dd> <code>--decode-fds</code> <code>--decode-fds</code>=<code>path</code> Print paths associated with file descriptor arguments and with the <code>AT_FDCWD</code> constant.</dd>
-<dt><code>-yy</code></dt>
-<dd> <code>--decode-fds</code>=<code>all</code> Print all available information associated with file descriptors: protocol-specific information associated with socket file descriptors, block/character device number associated with device file descriptors, and PIDs associated with pidfd file descriptors.</dd>
-<dt><code>--pidns-translation</code></dt>
-<dd> <code>--decode-pids</code>=<code>pidns</code> If strace and tracee are in different PID namespaces, print PIDs in strace&#8217;s namespace, too.</dd>
-<dt><code>-Y</code></dt>
-<dd> <code>--decode-pids</code>=<code>comm</code> Print command names for PIDs.</dd></dl>
-<h3>Statistics</h3>
-<dl>
-<dt><code>-c</code></dt>
-<dd> <code>--summary-only</code> Count time, calls, and errors for each system call and report a summary on program exit, suppressing the regular output. This attempts to show system time (CPU time spent running in the kernel) independent of wall clock time. If <code>-c</code> is used with <code>-f</code>, only aggregate totals for all traced processes are kept.</dd>
-<dt><code>-C</code></dt>
-<dd> <code>--summary</code> Like <code>-c</code> but also print regular output while processes are running.</dd>
-<dt><code>-O </code><i>overhead</i></dt>
-<dd> <code>--summary-syscall-overhead</code>=<i>overhead</i> Set the overhead for tracing system calls to <i>overhead</i>. This is useful for overriding the default heuristic for guessing how much time is spent in mere measuring when timing system calls using the <code>-c</code> option. The accuracy of the heuristic can be gauged by timing a given program run without tracing (using <code><a href="/docs/linux/man/1-time/">time</a></code>(1)) and comparing the accumulated system call time to the total produced using <code>-c</code>.</dd>
-<dd> The format of <i>overhead</i> specification is described in section <i>Time specification format description.</i></dd>
-<dt><code>-S </code><i>sortby</i></dt>
-<dd> <code>--summary-sort-by</code>=<i>sortby</i> Sort the output of the histogram printed by the <code>-c</code> option by the specified criterion. Legal values are <code>time</code> (or <code>time-percent</code> or <code>time-total</code> or <code>total-time</code>), <code>min-time</code> (or <code>shortest</code> or <code>time-min</code>), <code>max-time</code> (or <code>longest</code> or <code>time-max</code>), <code>avg-time</code> (or <code>time-avg</code>), <code>calls</code> (or <code>count</code>), <code>errors</code> (or <code>error</code>), <code>name</code> (or <code>syscall</code> or <code>syscall-name</code>), and <code>nothing</code> (or <code>none</code>); default is <code>time</code>.</dd>
-<dt><code>-U </code><i>columns</i></dt>
-<dd> <code>--summary-columns</code>=<i>columns</i> Configure a set (and order) of columns being shown in the call summary. The <i>columns</i> argument is a comma-separated list with items being one of the following:</dd>
-<dl>
-<dl>
-<dt><code>time-percent</code> (or <code>time</code>)</dt>
-<dd> Percentage of cumulative time consumed by a specific system call. <code>total-time</code> (or <code>time-total</code>) Total system (or wall clock, if <code>-w</code> option is provided) time consumed by a specific system call. <code>min-time</code> (or <code>shortest</code> or <code>time-min</code>) Minimum observed call duration. <code>max-time</code> (or <code>longest</code> or <code>time-max</code>) Maximum observed call duration. <code>avg-time</code> (or <code>time-avg</code>) Average call duration. <code>calls</code> (or <code>count</code>) Call count. <code>errors</code> (or <code>error</code>) Error count. <code>name</code> (or <code>syscall</code> or <code>syscall-name</code>) Syscall name.</dd></dl>
-</dl>
-<dd> The default value is <code>time-percent</code>,<code>total-time</code>,<code>avg-time</code>,<code>calls</code>,<code>errors</code>,<code>name</code>. If the <code>name</code> field is not supplied explicitly, it is added as the last column.</dd>
-<dt><code>-w</code></dt>
-<dd> <code>--summary-wall-clock</code> Summarise the time difference between the beginning and end of each system call. The default is to summarise the system time.</dd></dl>
-<h3>Tampering</h3>
-<dl>
-<dt><code>-e inject</code>=,<i>syscall_set/</i>[:<code>error</code>=,<i>errno/</i>|:<code>retval</code>=,<i>value/</i>][:<code>signal</code>=,<i>sig/</i>][:<code>syscall</code>=,<i>syscall/</i>][:<code>delay_enter</code>=,<i>delay/</i>][:<code>delay_exit</code>=,<i>delay/</i>][:<code>poke_enter</code>=,<i>@argN=DATAN,@argM=DATAM&#8230;/</i>][:<code>poke_exit</code>=,<i>@argN=DATAN,@argM=DATAM&#8230;/</i>][:<code>when</code>=,<i>expr/</i>]</dt>
-<dd> <code>--inject</code>=,<i>syscall_set/</i>[:<code>error</code>=,<i>errno/</i>|:<code>retval</code>=,<i>value/</i>][:<code>signal</code>=,<i>sig/</i>][:<code>syscall</code>=,<i>syscall/</i>][:<code>delay_enter</code>=,<i>delay/</i>][:<code>delay_exit</code>=,<i>delay/</i>][:<code>poke_enter</code>=,<i>@argN=DATAN,@argM=DATAM&#8230;/</i>][:<code>poke_exit</code>=,<i>@argN=DATAN,@argM=DATAM&#8230;/</i>][:<code>when</code>=,<i>expr/</i>] Perform syscall tampering for the specified set of syscalls. The syntax of the <i>syscall_set</i> specification is the same as in the <code>-e trace</code> option.</dd>
-<dd> At least one of <code>error</code>, <code>retval</code>, <code>signal</code>, <code>delay_enter</code>, <code>delay_exit</code>, <code>poke_enter</code>, or <code>poke_exit</code> options has to be specified. <code>error</code> and <code>retval</code> are mutually exclusive.</dd>
-<dd> If :<code>error</code>=,<i>errno/</i> option is specified, a fault is injected into a syscall invocation: the syscall number is replaced by -1 which corresponds to an invalid syscall (unless a syscall is specified with :<code>syscall=</code> option), and the error code is specified using a symbolic <i>errno</i> value like <code>ENOSYS</code> or a numeric value within 1..4095 range.</dd>
-<dd> If :<code>retval</code>=,<i>value/</i> option is specified, success injection is performed: the syscall number is replaced by -1, but a bogus success value is returned to the callee.</dd>
-<dd> If :<code>signal</code>=,<i>sig/</i> option is specified with either a symbolic value like <code>SIGSEGV</code> or a numeric value within 1..<code>SIGRTMAX</code> range, that signal is delivered on entering every syscall specified by the <i>set</i>.</dd>
-<dd> If :<code>delay_enter</code>=,<i>delay/</i> or :<code>delay_exit</code>=,<i>delay/</i> options are specified, delay injection is performed: the tracee is delayed by time period specified by <i>delay</i> on entering or exiting the syscall, respectively. The format of <i>delay</i> specification is described in section <i>Time specification format description.</i></dd>
-<dd> If :<code>poke_enter</code>=<i>@argN=DATAN,@argM=DATAM&#8230;</i> or :<code>poke_exit</code>=<i>@argN=DATAN,@argM=DATAM&#8230;</i> options are specified, tracee&#8217;s memory at locations, pointed to by system call arguments <i>argN</i> and <i>argM</i> (going from <i>arg1</i> to <i>arg7</i>) is overwritten by data <i>DATAN</i> and <i>DATAM</i> (specified in hexadecimal format; for example :<code>poke_enter</code>=<i>@arg1=0000DEAD0000BEEF</i>). :<code>poke_enter</code> modifies memory on syscall enter, and :<code>poke_exit</code> &#8211; on exit.</dd>
-<dd> If :<code>signal</code>=,<i>sig/</i> option is specified without :<code>error</code>=,<i>errno/</i>, :<code>retval</code>=,<i>value/</i> or :<code>delay_{enter,exit}</code>=,<i>usecs/</i> options, then only a signal <i>sig</i> is delivered without a syscall fault or delay injection. Conversely, :<code>error</code>=,<i>errno/</i> or :<code>retval</code>=,<i>value/</i> option without :<code>delay_enter</code>=,<i>delay/</i>, :<code>delay_exit</code>=,<i>delay/</i> or :<code>signal</code>=,<i>sig/</i> options injects a fault without delivering a signal or injecting a delay, etc.</dd>
-<dd> If :<code>signal</code>=,<i>sig/</i> option is specified together with :<code>error</code>=,<i>errno/</i> or :<code>retval</code>=,<i>value/</i>, then both injection of a fault or success and signal delivery are performed.</dd>
-<dd> if :<code>syscall</code>=<i>syscall</i> option is specified, the corresponding syscall with no side effects is injected instead of -1. Currently, only &quot;pure&quot; (see <code>-e trace</code>=<code>%pure</code> description) syscalls can be specified there.</dd>
-<dd> Unless a :<code>when</code>=,<i>expr</i> subexpression is specified, an injection is being made into every invocation of each syscall from the <i>set</i>.</dd>
-<dd> The format of the subexpression is:</dd>
-<dl>
-<dl>
-<dd> <i>first/</i>[<code>..</code>,<i>last/</i>][<code>+</code>[,<i>step/</i>]]</dd></dl>
-</dl>
-<dd> Number <i>first</i> stands for the first invocation number in the range, number <i>last</i> stands for the last invocation number in the range, and <i>step</i> stands for the step between two consecutive invocations. The following combinations are useful:</dd>
-<dl>
-<dl>
-<dt><i>first</i></dt>
-<dd> For every syscall from the <i>set</i>, perform an injection for the syscall invocation number <i>first</i> only. <i>first/</i><code>..</code>,<i>last</i> For every syscall from the <i>set</i>, perform an injection for the syscall invocation number <i>first</i> and all subsequent invocations until the invocation number <i>last</i> (inclusive). <i>first/</i><code>+</code> For every syscall from the <i>set</i>, perform injections for the syscall invocation number <i>first</i> and all subsequent invocations. <i>first/</i><code>..</code>,<i>last/</i><code>+</code> For every syscall from the <i>set</i>, perform injections for the syscall invocation number <i>first</i> and all subsequent invocations until the invocation number <i>last</i> (inclusive). <i>first/</i><code>+</code>,<i>step</i> For every syscall from the <i>set</i>, perform injections for syscall invocations number <i>first</i>, <i>first</i>+<i>step</i>, <i>first</i>+<i>step</i>+<i>step</i>, and so on. <i>first/</i><code>..</code>,<i>last</i><code>+</code>,<i>step</i> Same as the previous, but consider only syscall invocations with numbers up to <i>last</i> (inclusive).</dd></dl>
-</dl>
-<dd> For example, to fail each third and subsequent chdir syscalls with <code>ENOENT</code>, use <code>-e inject</code>=,<i>chdir/</i>:<code>error</code>=,<i>ENOENT/</i>:<code>when</code>=,<i>3/</i><code>+</code>.</dd>
-<dd> The valid range for numbers <i>first</i> and <i>step</i> is 1..65535, and for number <i>last</i> is 1..65534.</dd>
-<dd> An injection expression can contain only one <code>error</code>= or <code>retval</code>= specification, and only one <code>signal</code>= specification. If an injection expression contains multiple <code>when</code>= specifications, the last one takes precedence.</dd>
-<dd> Accounting of syscalls that are subject to injection is done per syscall and per tracee.</dd>
-<dd> Specification of syscall injection can be combined with other syscall filtering options, for example, <code>-P </code><i>/dev/urandom </i><code>-e inject</code>=,<i>file/</i>:<code>error</code>=,<i>ENOENT</i>.</dd>
-<dt><code>-e fault</code>=,<i>syscall_set/</i>[:<code>error</code>=,<i>errno/</i>][:<code>when</code>=,<i>expr/</i>]</dt>
-<dd> <code>--fault</code>=,<i>syscall_set/</i>[:<code>error</code>=,<i>errno/</i>][:<code>when</code>=,<i>expr/</i>] Perform syscall fault injection for the specified set of syscalls.</dd>
-<dd> This is equivalent to more generic <code>-e inject</code>= expression with default value of <i>errno</i> option set to <code>ENOSYS</code>.</dd></dl>
-<h3>Miscellaneous</h3>
-<dl>
-<dt><code>-d</code></dt>
-<dd> <code>--debug</code> Show some debugging output of <code>strace</code> itself on the standard error.</dd>
-<dt><code>-F</code></dt>
-<dd> This option is deprecated. It is retained for backward compatibility only and may be removed in future releases. Usage of multiple instances of <code>-F</code> option is still equivalent to a single <code>-f</code>, and it is ignored at all if used along with one or more instances of <code>-f</code> option.</dd>
-<dt><code>-h</code></dt>
-<dd> <code>--help</code> Print the help summary.</dd>
-<dt><code>--seccomp-bpf</code></dt>
-<dd> Try to enable use of seccomp-bpf (see <code><a href="/docs/linux/man/2-seccomp/">seccomp</a></code>(2)) to have <code><a href="/docs/linux/man/2-ptrace/">ptrace</a></code>(2)-stops only when system calls that are being traced occur in the traced processes. This option has no effect unless <code>-f</code>/<code>--follow-forks</code> is also specified. <code>--seccomp-bpf</code> is also not applicable to processes attached using <code>-p</code>/<code>--attach</code> option. An attempt to enable system calls filtering using seccomp-bpf may fail for various reasons, e.g. there are too many system calls to filter, the seccomp API is not available, or <code>strace</code> itself is being traced. In cases when seccomp-bpf filter setup failed, <code>strace</code> proceeds as usual and stops traced processes on every system call.</dd>
-<dt><code>-V</code></dt>
-<dd> <code>--version</code> Print the version number of <code>strace</code>.</dd></dl>
-<h3>Time specification format description</h3>
-<p> Time values can be specified as a decimal floating point number (in a format accepted by <code><a href="/docs/linux/man/3-strtod/">strtod</a></code>(3)), optionally followed by one of the following suffices that specify the unit of time: <code>s</code> (seconds), <code>ms</code> (milliseconds), <code>us</code> (microseconds), or <code>ns</code> (nanoseconds). If no suffix is specified, the value is interpreted as microseconds. </p>
-<p> The described format is used for <code>-O</code>, <code>-e inject</code>=<code>delay_enter</code>, and <code>-e inject</code>=<code>delay_exit</code> options.</p>
-<h2>DIAGNOSTICS</h2>
-<p> When <i>command</i> exits, <code>strace</code> exits with the same exit status. If <i>command</i> is terminated by a signal, <code>strace</code> terminates itself with the same signal, so that <code>strace</code> can be used as a wrapper process transparent to the invoking parent process. Note that parent-child relationship (signal stop notifications, <code><a href="/docs/linux/man/2-getppid/">getppid</a></code>(2) value, etc) between traced process and its parent are not preserved unless <code>-D</code> is used. </p>
-<p> When using <code>-p</code> without a <i>command</i>, the exit status of <code>strace</code> is zero unless no processes has been attached or there was an unexpected error in doing the tracing.</p>
-<h2>SETUID INSTALLATION</h2>
-<p> If <code>strace</code> is installed setuid to root then the invoking user will be able to attach to and trace processes owned by any user. In addition setuid and setgid programs will be executed and traced with the correct effective privileges. Since only users trusted with full root privileges should be allowed to do these things, it only makes sense to install <code>strace</code> as setuid to root when the users who can execute it are restricted to those users who have this trust. For example, it makes sense to install a special version of <code>strace</code> with mode &#8216;rwsr-xr&#8211;&#8216;, user <code>root</code> and group <code>trace</code>, where members of the <code>trace</code> group are trusted users. If you do use this feature, please remember to install a regular non-setuid version of <code>strace</code> for ordinary users to use.</p>
-<h2>MULTIPLE PERSONALITIES SUPPORT</h2>
-<p> On some architectures, <code>strace</code> supports decoding of syscalls for processes that use different ABI rather than the one <code>strace</code> uses. Specifically, in addition to decoding native ABI, <code>strace</code> can decode the following ABIs on the following architectures: </p>
-<table BORDER>
-<tr VALIGN=top>
-<td><code>Architecture</code></td>
-<td><code>ABIs supported</code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>x86_64</td>
-<td>i386, x32 [1]; i386 [2]
-</td>
-</tr>
-<tr VALIGN=top>
-<td>AArch64</td>
-<td>ARM 32-bit EABI
-</td>
-</tr>
-<tr VALIGN=top>
-<td>PowerPC 64-bit [3]</td>
-<td>PowerPC 32-bit
-</td>
-</tr>
-<tr VALIGN=top>
-<td>s390x</td>
-<td>s390
-</td>
-</tr>
-<tr VALIGN=top>
-<td>SPARC 64-bit</td>
-<td>SPARC 32-bit
-</td>
-</tr>
-<tr VALIGN=top>
-<td>TILE 64-bit</td>
-<td>TILE 32-bit
-</td>
-</tr>
-</table>
-<dl>
-<dl>
-<dt>[1]</dt>
-<dd> When <code>strace</code> is built as an x86_64 application [2] When <code>strace</code> is built as an x32 application [3] Big endian only</dd></dl>
-</dl>
-<p> This support is optional and relies on ability to generate and parse structure definitions during the build time. Please refer to the output of the <code>strace -V</code> command in order to figure out what support is available in your <code>strace</code> build (&quot;non-native&quot; refers to an ABI that differs from the ABI <code>strace</code> has):</p>
-<dl>
-<dt><code>m32-mpers</code></dt>
-<dd> <code>strace</code> can trace and properly decode non-native 32-bit binaries. <code>no-m32-mpers</code> <code>strace</code> can trace, but cannot properly decode non-native 32-bit binaries. <code>mx32-mpers</code> <code>strace</code> can trace and properly decode non-native 32-on-64-bit binaries. <code>no-mx32-mpers</code> <code>strace</code> can trace, but cannot properly decode non-native 32-on-64-bit binaries.</dd></dl>
-<p> If the output contains neither <code>m32-mpers</code> nor <code>no-m32-mpers</code>, then decoding of non-native 32-bit binaries is not implemented at all or not applicable. </p>
-<p> Likewise, if the output contains neither <code>mx32-mpers</code> nor <code>no-mx32-mpers</code>, then decoding of non-native 32-on-64-bit binaries is not implemented at all or not applicable.</p>
-<h2>NOTES</h2>
-<p> It is a pity that so much tracing clutter is produced by systems employing shared libraries. </p>
-<p> It is instructive to think about system call inputs and outputs as data-flow across the user/kernel boundary. Because user-space and kernel-space are separate and address-protected, it is sometimes possible to make deductive inferences about process behavior using inputs and outputs as propositions. </p>
-<p> In some cases, a system call will differ from the documented behavior or have a different name. For example, the <code><a href="/docs/linux/man/2-faccessat/">faccessat</a></code>(2) system call does not have <i>flags</i> argument, and the <code><a href="/docs/linux/man/2-setrlimit/">setrlimit</a></code>(2) library function uses <code><a href="/docs/linux/man/2-prlimit64/">prlimit64</a></code>(2) system call on modern (2.6.38+) kernels. These discrepancies are normal but idiosyncratic characteristics of the system call interface and are accounted for by C library wrapper functions. </p>
-<p> Some system calls have different names in different architectures and personalities. In these cases, system call filtering and printing uses the names that match corresponding <code>__NR_</code>* kernel macros of the tracee&#8217;s architecture and personality. There are two exceptions from this general rule: <code><a href="/docs/linux/man/2-arm_fadvise64_64/">arm_fadvise64_64</a></code>(2) ARM syscall and <code>xtensa_fadvise64_64</code>(2) Xtensa syscall are filtered and printed as <code><a href="/docs/linux/man/2-fadvise64_64/">fadvise64_64</a></code>(2). </p>
-<p> On x32, syscalls that are intended to be used by 64-bit processes and not x32 ones (for example, <code><a href="/docs/linux/man/2-readv/">readv</a></code>(2), that has syscall number 19 on x86_64, with its x32 counterpart has syscall number 515), but called with <code>__X32_SYSCALL_BIT</code> flag being set, are designated with <code>#64</code> suffix. </p>
-<p> On some platforms a process that is attached to with the <code>-p</code> option may observe a spurious <code>EINTR</code> return from the current system call that is not restartable. (Ideally, all system calls should be restarted on <code>strace</code> attach, making the attach invisible to the traced process, but a few system calls aren&#8217;t. Arguably, every instance of such behavior is a kernel bug.) This may have an unpredictable effect on the process if the process takes no action to restart the system call. </p>
-<p> As <code>strace</code> executes the specified <i>command</i> directly and does not employ a shell for that, scripts without shebang that usually run just fine when invoked by shell fail to execute with <code>ENOEXEC</code> error. It is advisable to manually supply a shell as a <i>command</i> with the script as its argument.</p>
-<h2>BUGS</h2>
-<p> Programs that use the <i>setuid</i> bit do not have effective user ID privileges while being traced. </p>
-<p> A traced process runs slowly (but check out the <code>--seccomp-bpf</code> option). </p>
-<p> Traced processes which are descended from <i>command</i> may be left running after an interrupt signal (<code>CTRL-C</code>).</p>
-<h2>HISTORY</h2>
-<p> The original <code>strace</code> was written by Paul Kranenburg for SunOS and was inspired by its <code>trace</code> utility. The SunOS version of <code>strace</code> was ported to Linux and enhanced by Branko Lankester, who also wrote the Linux kernel support. Even though Paul released <code>strace</code> 2.5 in 1992, Branko&#8217;s work was based on Paul&#8217;s <code>strace</code> 1.5 release from 1991. In 1993, Rick Sladkey merged <code>strace</code> 2.5 for SunOS and the second release of <code>strace</code> for Linux, added many of the features of <code>truss</code>(1) from SVR4, and produced an <code>strace</code> that worked on both platforms. In 1994 Rick ported <code>strace</code> to SVR4 and Solaris and wrote the automatic configuration support. In 1995 he ported <code>strace</code> to Irix and tired of writing about himself in the third person. </p>
-<p> Beginning with 1996, <code>strace</code> was maintained by Wichert Akkerman. During his tenure, <code>strace</code> development migrated to CVS; ports to FreeBSD and many architectures on Linux (including ARM, IA-64, MIPS, PA-RISC, PowerPC, s390, SPARC) were introduced. In 2002, the burden of <code>strace</code> maintainership was transferred to Roland McGrath. Since then, <code>strace</code> gained support for several new Linux architectures (AMD64, s390x, SuperH), bi-architecture support for some of them, and received numerous additions and improvements in syscalls decoders on Linux; <code>strace</code> development migrated to <code>git</code> during that period. Since 2009, <code>strace</code> is actively maintained by Dmitry Levin. <code>strace</code> gained support for AArch64, ARC, AVR32, Blackfin, Meta, Nios II, OpenRISC 1000, RISC-V, Tile/TileGx, Xtensa architectures since that time. In 2012, unmaintained and apparently broken support for non-Linux operating systems was removed. Also, in 2012 <code>strace</code> gained support for path tracing and file descriptor path decoding. In 2014, support for stack traces printing was added. In 2016, syscall fault injection was implemented. </p>
-<p> For the additional information, please refer to the <code>NEWS</code> file and <code>strace</code> repository commit log.</p>
-<h2>REPORTING BUGS</h2>
-<p> Problems with <code>strace</code> should be reported to the <code>strace</code> mailing list</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-strace-log-merge/">strace-log-merge</a></code>(1), <code><a href="/docs/linux/man/1-ltrace/">ltrace</a></code>(1), <code><a href="/docs/linux/man/1-perf-trace/">perf-trace</a></code>(1), <code><a href="/docs/linux/man/1-trace-cmd/">trace-cmd</a></code>(1), <code><a href="/docs/linux/man/1-time/">time</a></code>(1), <code><a href="/docs/linux/man/2-ptrace/">ptrace</a></code>(2), <code><a href="/docs/linux/man/5-proc/">proc</a></code>(5) </p>
-<p> <code>strace</code> Home Page</p>
-<h2>AUTHORS</h2>
-<p> The complete list of <code>strace</code> contributors can be found in the <code>CREDITS</code> file. </p>
+<p>If the output contains neither <b>m32-mpers</b> nor <b>no-m32-mpers</b>, it means that support for decoding non-native 32-bit binaries is not applicable to the architecture.</p>
+<p>Likewise, if the output contains neither <b>mx32-mpers</b> nor <b>no-mx32-mpers</b>, it means that support for decoding non-native 32-on-64-bit binaries is not applicable to the architecture.</p> <h2>NOTES</h2>
+<p>Systems that use shared libraries often produce a large amount of tracing output when loading them.</p>
+<p>It is instructive to think about system call inputs and outputs as data-flow across the user/kernel boundary. Because user-space and kernel-space are separate and address-protected, it is sometimes possible to make deductive inferences about process behavior using inputs and outputs as propositions.</p>
+<p>In some cases, a system call will differ from the documented behavior or have a different name. For example, the underlying <b><a href="/docs/linux/man/2-faccessat/">faccessat</a></b>(2) system call does not have a <i>flags</i> argument, and the <b><a href="/docs/linux/man/2-setrlimit/">setrlimit</a></b>(2) library function is implemented using <b><a href="/docs/linux/man/2-prlimit64/">prlimit64</a></b>(2) system call on modern (2.6.38+) kernels. These discrepancies are normal characteristics of the system call interface and are handled by C library wrapper functions.</p>
+<p>Some system calls have different names in different architectures and personalities. In these cases, system call filtering and printing uses the names that match corresponding <b>__NR_</b>* kernel macros of the tracee's architecture and personality. There are two exceptions from this general rule: <b><a href="/docs/linux/man/2-arm_fadvise64_64/">arm_fadvise64_64</a></b>(2) ARM system call and <b>xtensa_fadvise64_64</b>(2) Xtensa system call are filtered and printed as <b><a href="/docs/linux/man/2-fadvise64_64/">fadvise64_64</a></b>(2).</p>
+<p>On the x32 ABI, some system calls are intended for 64-bit processes but can be invoked from x32 by setting the <b>__X32_SYSCALL_BIT</b> flag. When this occurs, <b>strace</b> designates these calls with a <b>#64</b> suffix. An example is <b><a href="/docs/linux/man/2-readv/">readv</a></b>(2), which is syscall number 19 on x86_64, whereas its distinct x32 counterpart is syscall number 515.</p>
+<p>On some platforms, a process attached with the <b>-p</b> option may receive a spurious <b>EINTR</b> error from a non-restartable system call. This can have an unpredictable effect on the process if it does not attempt to restart the call. Ideally, all system calls should be restarted on <b>strace</b> attach, making the attach invisible to the traced process, but a few system calls aren't. Arguably, every instance of such behavior is a kernel bug.</p>
+<p>Since <b>strace</b> executes the specified <i>command</i> directly without a shell, scripts that lack a shebang line (e.g., #!/bin/sh) will fail with an <b>ENOEXEC</b> error, even if a shell could run them correctly. It is advisable to manually supply a shell as a <i>command</i> with the script as its argument.</p> <h2>BUGS</h2>
+<p>Programs that use the <i>setuid</i> bit do not have effective user <small>ID</small> privileges while being traced.</p>
+<p>A traced process runs more slowly than a non-traced one. The performance impact can be mitigated by using the <b>--seccomp-bpf</b> option.</p>
+<p>When tracing a <i>command</i>, its descendant processes may be left running after <b>strace</b> is terminated by an interrupt signal (such as CTRL-C<b>).</b> This can be prevented by using the <b>--kill-on-exit</b> option, or by using <b>--seccomp-bpf</b> option in a way that implies <b>--kill-on-exit</b>.</p>
+<p>A traced process can use the <b>CLONE_UNTRACED</b> flag with the <b>clone</b> system call to create a child process that is not traced by strace. This breaks a guarantee of the <b>--seccomp-bpf</b> option, as this untraced child may be left with an active seccomp filter after strace terminates.</p> <h2>HISTORY</h2>
+<p>The original <b>strace</b> was written by Paul Kranenburg for SunOS and was inspired by its <b>trace</b> utility. The SunOS version of <b>strace</b> was ported to Linux and enhanced by Branko Lankester, who also wrote the Linux kernel support. Even though Paul released <b>strace</b> 2.5 in 1992, Branko's work was based on Paul's <b>strace</b> 1.5 release from 1991.</p>
+<p>In 1993, Rick Sladkey took on the project. He merged <b>strace</b> 2.5 for SunOS with the second release of <b>strace</b> for Linux, added many features from SVR4's <b>truss</b>(1), and produced a version of <b>strace</b> that worked on both platforms. In 1994 Rick ported <b>strace</b> to SVR4 and Solaris and wrote the automatic configuration support. In 1995 he ported <b>strace</b> to Irix (and became tired of writing about himself in the third person).</p>
+<p>Beginning with 1996, <b>strace</b> was maintained by Wichert Akkerman. During his tenure, <b>strace</b> development migrated to CVS; ports to FreeBSD and many architectures on Linux (including ARM, IA-64, MIPS, PA-RISC, PowerPC, s390, SPARC) were introduced.</p>
+<p>In 2002, responsibility for <b>strace</b> maintenance was transferred to Roland McGrath. Since then, <b>strace</b> gained support for several new Linux architectures (AMD64, s390x, SuperH), bi-architecture support for some of them, and received numerous additions and improvements in system calls decoders on Linux; <b>strace</b> development migrated to <b>Git</b> during that period.</p>
+<p>Since 2009, <b>strace</b> has been actively maintained by Dmitry Levin. During this period, <b>strace</b> has gained support for the AArch64, ARC, AVR32, Blackfin, C-SKY, LoongArch, Meta, Nios II, OpenRISC 1000, RISC-V, Tile/TileGx, and Xtensa architectures. In 2012, unmaintained and apparently broken support for non-Linux operating systems was removed. Also, in 2012 <b>strace</b> gained support for path tracing and file descriptor path decoding. In 2014, support for stack trace printing was added. In 2016, system call tampering was implemented.</p>
+<p>For the additional information, please refer to the <b>NEWS</b> file and <b>strace</b> repository commit log.</p> <h2>REPORTING BUGS</h2>
+<p>Problems with <b>strace</b> should be reported to the <a href="mailto:strace-devel@lists.strace.io"><b>strace</b> mailing list</a>.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-strace-log-merge/">strace-log-merge</a></b>(1), <b><a href="/docs/linux/man/1-ltrace/">ltrace</a></b>(1), <b><a href="/docs/linux/man/1-perf-trace/">perf-trace</a></b>(1), <b><a href="/docs/linux/man/1-trace-cmd/">trace-cmd</a></b>(1), <b><a href="/docs/linux/man/1-time/">time</a></b>(1), <b><a href="/docs/linux/man/2-ptrace/">ptrace</a></b>(2), <b><a href="/docs/linux/man/2-seccomp/">seccomp</a></b>(2), <b><a href="/docs/linux/man/2-syscall/">syscall</a></b>(2), <b><a href="/docs/linux/man/5-proc/">proc</a></b>(5), <b><a href="/docs/linux/man/7-signal/">signal</a></b>(7)</p>
+<p><a href="https://strace.io/"><b>strace</b> Home Page</a></p> <h2>AUTHORS</h2>
+<p>The complete list of <b>strace</b> contributors can be found in the <b>CREDITS</b> file.</p>
