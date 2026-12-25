@@ -334,7 +334,9 @@ def linkify(x, known):
         mm = re.fullmatch(r"\s*([A-Za-z][A-Za-z0-9_.@+-]{0,60})"
                           r"\((\d[a-z]{0,6})\)\s*", inner)
         if not mm:
-            return m.group(0)
+            # Unwrap non-manpage href-less anchors (e.g. upstream .Xr misused
+            # for a bare URL as in acl(5)) so no href-less <a> leaks through.
+            return inner
         name, sub = mm.group(1), mm.group(2)
         if sub[0] in known and name.lower() in known[sub[0]]:
             return (f'<a href="/docs/linux/man/{sub[0]}-{name.lower()}/">'
