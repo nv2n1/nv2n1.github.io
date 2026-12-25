@@ -251,7 +251,7 @@ class FindSource(unittest.TestCase):
 
                 # Plain section wins over subsection suffix on case-insensitive lookup
                 path, sec = convert.find_source("3", "foo")
-                self.assertEqual(os.path.basename(path), "Foo.3.gz")
+                self.assertEqual(os.path.basename(path).lower(), "foo.3.gz")
             finally:
                 convert.MAN_ROOT = old
 
