@@ -51042,20 +51042,20 @@
 {"id": 345941, "section": "8", "name": "lvm-dumpconfig", "url": "/docs/linux/man/8-lvm-dumpconfig/", "title": "lvm-dumpconfig(8)", "description": "lvmconfig – Display and manipulate configuration information"}
 {"id": 345942, "section": "8", "name": "lvm-fullreport", "url": "/docs/linux/man/8-lvm-fullreport/", "title": "lvm-fullreport(8)", "description": "lvm fullreport – Display full report"}
 {"id": 345943, "section": "8", "name": "lvm-lvpoll", "url": "/docs/linux/man/8-lvm-lvpoll/", "title": "lvm-lvpoll(8)", "description": "lvm lvpoll – Continue already initiated poll operation on a logical volume"}
-{"id": 345944, "section": "8", "name": "lvm", "url": "/docs/linux/man/8-lvm/", "title": "lvm(8)", "description": "lvm — LVM2 tools"}
+{"id": 345944, "section": "8", "name": "lvm", "url": "/docs/linux/man/8-lvm/", "title": "lvm(8)", "description": "lvm – LVM tools"}
 {"id": 345945, "section": "8", "name": "lvm2-activation-generator", "url": "/docs/linux/man/8-lvm2-activation-generator/", "title": "lvm2-activation-generator(8)", "description": "lvm2-activation-generator – generator for systemd units to activate LVM volumes on boot"}
 {"id": 345946, "section": "8", "name": "lvm_selinux", "url": "/docs/linux/man/8-lvm_selinux/", "title": "lvm_selinux(8)", "description": "lvm_selinux – Security Enhanced Linux Policy for the lvm processes"}
 {"id": 345947, "section": "8", "name": "lvmchange", "url": "/docs/linux/man/8-lvmchange/", "title": "lvmchange(8)", "description": "lvmchange — change attributes of the logical volume manager"}
 {"id": 345948, "section": "8", "name": "lvmconf", "url": "/docs/linux/man/8-lvmconf/", "title": "lvmconf(8)", "description": "lvmconf — LVM configuration modifier"}
 {"id": 345949, "section": "8", "name": "lvmconfig", "url": "/docs/linux/man/8-lvmconfig/", "title": "lvmconfig(8)", "description": "lvmconfig – Display and manipulate configuration information"}
 {"id": 345950, "section": "8", "name": "lvmdiskscan", "url": "/docs/linux/man/8-lvmdiskscan/", "title": "lvmdiskscan(8)", "description": "lvmdiskscan – List devices that may be used as physical volumes"}
-{"id": 345951, "section": "8", "name": "lvmdump", "url": "/docs/linux/man/8-lvmdump/", "title": "lvmdump(8)", "description": "lvmdump — create lvm2 information dumps for diagnostic purposes"}
+{"id": 345951, "section": "8", "name": "lvmdump", "url": "/docs/linux/man/8-lvmdump/", "title": "lvmdump(8)", "description": "lvmdump – create lvm2 information dumps for diagnostic purposes"}
 {"id": 345952, "section": "8", "name": "lvmetad", "url": "/docs/linux/man/8-lvmetad/", "title": "lvmetad(8)", "description": "lvmetad — LVM metadata cache daemon"}
 {"id": 345953, "section": "8", "name": "lvmlockctl", "url": "/docs/linux/man/8-lvmlockctl/", "title": "lvmlockctl(8)", "description": "lvmlockctl — Control for lvmlockd"}
 {"id": 345954, "section": "8", "name": "lvmlockd", "url": "/docs/linux/man/8-lvmlockd/", "title": "lvmlockd(8)", "description": "lvmlockd — LVM locking daemon"}
-{"id": 345955, "section": "8", "name": "lvmpolld", "url": "/docs/linux/man/8-lvmpolld/", "title": "lvmpolld(8)", "description": "lvmpolld — LVM poll daemon"}
-{"id": 345956, "section": "8", "name": "lvmsadc", "url": "/docs/linux/man/8-lvmsadc/", "title": "lvmsadc(8)", "description": "lvmsadc — LVM system activity data collector"}
-{"id": 345957, "section": "8", "name": "lvmsar", "url": "/docs/linux/man/8-lvmsar/", "title": "lvmsar(8)", "description": "lvmsar — LVM system activity reporter"}
+{"id": 345955, "section": "8", "name": "lvmpolld", "url": "/docs/linux/man/8-lvmpolld/", "title": "lvmpolld(8)", "description": "lvmpolld – LVM poll daemon"}
+{"id": 345956, "section": "8", "name": "lvmsadc", "url": "/docs/linux/man/8-lvmsadc/", "title": "lvmsadc(8)", "description": "lvmsadc – LVM system activity data collector"}
+{"id": 345957, "section": "8", "name": "lvmsar", "url": "/docs/linux/man/8-lvmsar/", "title": "lvmsar(8)", "description": "lvmsar – LVM system activity reporter"}
 {"id": 345958, "section": "8", "name": "lvreduce", "url": "/docs/linux/man/8-lvreduce/", "title": "lvreduce(8)", "description": "lvreduce – Reduce the size of a logical volume"}
 {"id": 345959, "section": "8", "name": "lvremove", "url": "/docs/linux/man/8-lvremove/", "title": "lvremove(8)", "description": "lvremove – Remove logical volume(s) from the system"}
 {"id": 345960, "section": "8", "name": "lvrename", "url": "/docs/linux/man/8-lvrename/", "title": "lvrename(8)", "description": "lvrename – Rename a logical volume"}
