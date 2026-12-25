@@ -5,20 +5,24 @@ name: "getprogname"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-getprogname/"
-description: "getprogname setprogname – get or set the program name"
+description: "getprogname, setprogname – get and set program name"
 ---
 
-<p> <code>getprogname</code> <code>setprogname</code> &#8211; get or set the program name </p>
-<h2>LIBRARY</h2>
-<p> Lb libbsd</p>
-<h2>SYNOPSIS</h2>
-<p> In bsd/stdlib.h Ft const char * Fn getprogname void Ft void Fn setprogname const char *progname</p>
-<h2>DESCRIPTION</h2>
-<p> The Fn getprogname and Fn setprogname functions manipulate the name of the current program. They are used by error-reporting routines to produce consistent output. </p>
-<p> The Fn getprogname function returns the name of the program. If the name has not been set yet, it will return <code>NULL</code> </p>
-<p> The Fn setprogname function sets the name of the program to be the last component of the Fa progname argument. Since a pointer to the given string is kept as the program name, it should not be modified for the rest of the program&#8217;s lifetime. </p>
-<p> In Fx , the name of the program is set by the start-up code that is run before Fn main ; thus, running Fn setprogname is not necessary. Programs that desire maximum portability should still call it; on another operating system, these functions may be implemented in a portability library. Calling Fn setprogname allows the aforementioned library to learn the program name without modifications to the start-up code.</p>
-<h2>SEE ALSO</h2>
-<p> <a href="/docs/linux/man/3-err/">err</a>(3), <a href="/docs/linux/man/3-setproctitle/">setproctitle</a>(3)</p>
-<h2>HISTORY</h2>
-<p> These functions first appeared in Nx 1.6 , and made their way into Fx 4.4 . </p>
+<p><code>getprogname</code>, <code>setprogname</code> – get and set program name</p> <h2>LIBRARY</h2>
+<p>library “libbsd”</p> <h2>SYNOPSIS</h2>
+<pre><code>#include
+    &lt;stdlib.h&gt; (See libbsd(7)
+    for include usage.)
+  
+  const char *
+  
+  getprogname(void);
+void
+  
+  setprogname(const
+    char *progname);</code></pre><h2>DESCRIPTION</h2>
+<p>The <code>getprogname</code>() returns a string with the current program name, excluding any directory component. The function will return <code>NULL</code> if it was unable to get the program name from any known source.</p>
+<p>The <code>setprogname</code>() function sets the current program name, stripping any directory component prefix. The function will keep a reference to the passed string pointer, so it must not be freed or modified while these functions might be called.</p>
+<p>The implementations on most BSDs will try to initialize the program name at program startup time, and <code>libbsd</code> will try to infer it from various known sources depending on the target system. But it is not a portable assumption that the program name will be set without calling <code>setprogname</code>(), so portable programs should always call it after starting up.</p> <h2>SEE ALSO</h2>
+<p><a href="/docs/linux/man/3-setproctitle/">setproctitle</a>(3bsd).</p> <h2>HISTORY</h2>
+<p>The <code>setprogname</code>() and <code>getprogname</code>() functions first appeared in NetBSD 1.6, FreeBSD 4.4, DragonFly 2.1 and OpenBSD 5.4.</p>
