@@ -3397,9 +3397,9 @@
 {"id": 294408, "section": "1", "name": "firewalld", "url": "/docs/linux/man/1-firewalld/", "title": "firewalld(1)", "description": "firewalld – Dynamic Firewall Manager"}
 {"id": 294409, "section": "1", "name": "firstaidkit-plugin", "url": "/docs/linux/man/1-firstaidkit-plugin/", "title": "firstaidkit-plugin(1)", "description": ""}
 {"id": 294410, "section": "1", "name": "firstaidkit", "url": "/docs/linux/man/1-firstaidkit/", "title": "firstaidkit(1)", "description": ""}
-{"id": 294411, "section": "1", "name": "fish", "url": "/docs/linux/man/1-fish/", "title": "fish(1)", "description": "fish — the friendly interactive shell"}
-{"id": 294412, "section": "1", "name": "fish_indent", "url": "/docs/linux/man/1-fish_indent/", "title": "fish_indent(1)", "description": "fish_indent — indenter and prettifier"}
-{"id": 294413, "section": "1", "name": "fish_key_reader", "url": "/docs/linux/man/1-fish_key_reader/", "title": "fish_key_reader(1)", "description": "fish_key_reader — explore what characters keyboard keys send"}
+{"id": 294411, "section": "1", "name": "fish", "url": "/docs/linux/man/1-fish/", "title": "fish(1)", "description": "fish – the friendly interactive shell"}
+{"id": 294412, "section": "1", "name": "fish_indent", "url": "/docs/linux/man/1-fish_indent/", "title": "fish_indent(1)", "description": "fish_indent – indenter and prettifier"}
+{"id": 294413, "section": "1", "name": "fish_key_reader", "url": "/docs/linux/man/1-fish_key_reader/", "title": "fish_key_reader(1)", "description": "fish_key_reader – explore what characters keyboard keys send"}
 {"id": 294414, "section": "1", "name": "fishd", "url": "/docs/linux/man/1-fishd/", "title": "fishd(1)", "description": ""}
 {"id": 294415, "section": "1", "name": "fishpoke", "url": "/docs/linux/man/1-fishpoke/", "title": "fishpoke(1)", "description": "fishpoke – trigger a poll immediately instead of waiting for the configured polling interval."}
 {"id": 294417, "section": "1", "name": "fishpolld", "url": "/docs/linux/man/1-fishpolld/", "title": "fishpolld(1)", "description": "fishpolld – daemon that allows remote script's execution when triggered from the network"}
@@ -4594,7 +4594,7 @@
 {"id": 295619, "section": "1", "name": "gm_animate", "url": "/docs/linux/man/1-gm_animate/", "title": "gm_animate(1)", "description": ""}
 {"id": 295620, "section": "1", "name": "gm_georect", "url": "/docs/linux/man/1-gm_georect/", "title": "gm_georect(1)", "description": ""}
 {"id": 295621, "section": "1", "name": "gm_profile", "url": "/docs/linux/man/1-gm_profile/", "title": "gm_profile(1)", "description": ""}
-{"id": 295622, "section": "1", "name": "gmake", "url": "/docs/linux/man/1-gmake/", "title": "gmake(1)", "description": "make – GNU make utility to maintain groups of programs"}
+{"id": 295622, "section": "1", "name": "gmake", "url": "/docs/linux/man/1-gmake/", "title": "gmake(1)", "description": "make – GNU Make utility to maintain groups of programs"}
 {"id": 295623, "section": "1", "name": "gmdb2", "url": "/docs/linux/man/1-gmdb2/", "title": "gmdb2(1)", "description": "gmdb2 – GNOME UI for MDB Tools"}
 {"id": 295624, "section": "1", "name": "gmediaserver", "url": "/docs/linux/man/1-gmediaserver/", "title": "gmediaserver(1)", "description": "GMediaServer – A UPnP compatible media server"}
 {"id": 295625, "section": "1", "name": "gmetad", "url": "/docs/linux/man/1-gmetad/", "title": "gmetad(1)", "description": "gmetad – manual page for Ganglia Meta Daemon"}
@@ -4770,7 +4770,7 @@
 {"id": 295798, "section": "1", "name": "gpg-wks-server", "url": "/docs/linux/man/1-gpg-wks-server/", "title": "gpg-wks-server(1)", "description": "gpg-wks-server – Server providing the Web Key Service"}
 {"id": 295799, "section": "1", "name": "gpg-zip", "url": "/docs/linux/man/1-gpg-zip/", "title": "gpg-zip(1)", "description": "gpg-zip – encrypt or sign files into an archive"}
 {"id": 295800, "section": "1", "name": "gpg", "url": "/docs/linux/man/1-gpg/", "title": "gpg(1)", "description": "gpg – OpenPGP encryption and signing tool"}
-{"id": 295801, "section": "1", "name": "gpg2", "url": "/docs/linux/man/1-gpg2/", "title": "gpg2(1)", "description": "gpg2 – OpenPGP encryption and signing tool"}
+{"id": 295801, "section": "1", "name": "gpg2", "url": "/docs/linux/man/1-gpg2/", "title": "gpg2(1)", "description": "gpg – OpenPGP encryption and signing tool"}
 {"id": 295802, "section": "1", "name": "gpgcompose", "url": "/docs/linux/man/1-gpgcompose/", "title": "gpgcompose(1)", "description": "gpgcompose – Generate a stream of OpenPGP packets"}
 {"id": 295803, "section": "1", "name": "gpgconf", "url": "/docs/linux/man/1-gpgconf/", "title": "gpgconf(1)", "description": "gpgconf – Modify .gnupg home directories"}
 {"id": 295804, "section": "1", "name": "gpgparsemail", "url": "/docs/linux/man/1-gpgparsemail/", "title": "gpgparsemail(1)", "description": "gpgparsemail – Parse a mail message into an annotated format"}
@@ -5696,7 +5696,7 @@
 {"id": 296739, "section": "1", "name": "import-ferm", "url": "/docs/linux/man/1-import-ferm/", "title": "import-ferm(1)", "description": "import-ferm – import existing firewall rules into ferm"}
 {"id": 296740, "section": "1", "name": "import-im6", "url": "/docs/linux/man/1-import-im6/", "title": "import-im6(1)", "description": "import – saves any visible window on an X server and outputs it as an image file. You can capture a single window, the entire screen, or any rectangular portion of the screen."}
 {"id": 296741, "section": "1", "name": "import-im6-q16", "url": "/docs/linux/man/1-import-im6-q16/", "title": "import-im6-q16(1)", "description": "import – saves any visible window on an X server and outputs it as an image file. You can capture a single window, the entire screen, or any rectangular portion of the screen."}
-{"id": 296742, "section": "1", "name": "import", "url": "/docs/linux/man/1-import/", "title": "import(1)", "description": "import – saves any visible window on an X server and outputs it as an image file. You can capture a single window, the entire screen, or any rectangular portion of the screen."}
+{"id": 296742, "section": "1", "name": "import", "url": "/docs/linux/man/1-import/", "title": "import(1)", "description": "import – saves any visible window on an X server and outputs it as an image file. You can capture a single window, the entire screen, or any rectangular portion of the screen. The window to capture is selected by clicking the desired window or a program option."}
 {"id": 296743, "section": "1", "name": "import_interpolation", "url": "/docs/linux/man/1-import_interpolation/", "title": "import_interpolation(1)", "description": "libpinyin – Library to deal with pinyin"}
 {"id": 296744, "section": "1", "name": "impressive", "url": "/docs/linux/man/1-impressive/", "title": "impressive(1)", "description": "Impressive – presentation tool with eye candy"}
 {"id": 296745, "section": "1", "name": "imrot", "url": "/docs/linux/man/1-imrot/", "title": "imrot(1)", "description": "imrot – Rotate and/or Reflect FITS and IRAF image files"}
@@ -5754,7 +5754,7 @@
 {"id": 296797, "section": "1", "name": "innfeed", "url": "/docs/linux/man/1-innfeed/", "title": "innfeed(1)", "description": "innfeed – multi-host, multi-connection, streaming NNTP feeder."}
 {"id": 296798, "section": "1", "name": "innmail", "url": "/docs/linux/man/1-innmail/", "title": "innmail(1)", "description": "innmail – Simple mail-sending program"}
 {"id": 296799, "section": "1", "name": "innochecksum", "url": "/docs/linux/man/1-innochecksum/", "title": "innochecksum(1)", "description": "innochecksum – offline InnoDB file checksum utility"}
-{"id": 296800, "section": "1", "name": "innotop", "url": "/docs/linux/man/1-innotop/", "title": "innotop(1)", "description": ""}
+{"id": 296800, "section": "1", "name": "innotop", "url": "/docs/linux/man/1-innotop/", "title": "innotop(1)", "description": "innotop – MySQL and InnoDB transaction/status monitor."}
 {"id": 296801, "section": "1", "name": "inotail", "url": "/docs/linux/man/1-inotail/", "title": "inotail(1)", "description": "inotail – A fast and lightweight version of tail using inotify"}
 {"id": 296802, "section": "1", "name": "inotifywait", "url": "/docs/linux/man/1-inotifywait/", "title": "inotifywait(1)", "description": "inotifywait – wait for changes to files using inotify"}
 {"id": 296803, "section": "1", "name": "inotifywatch", "url": "/docs/linux/man/1-inotifywatch/", "title": "inotifywatch(1)", "description": "inotifywatch – gather filesystem access statistics using inotify"}
@@ -6378,7 +6378,7 @@
 {"id": 297422, "section": "1", "name": "krusader", "url": "/docs/linux/man/1-krusader/", "title": "krusader(1)", "description": "krusader – advanced twin-panel file manager and FTP client for KDE"}
 {"id": 297423, "section": "1", "name": "ksc", "url": "/docs/linux/man/1-ksc/", "title": "ksc(1)", "description": "ksc – Linux kernel module source checker"}
 {"id": 297424, "section": "1", "name": "ksflatten", "url": "/docs/linux/man/1-ksflatten/", "title": "ksflatten(1)", "description": "ksflatten — flatten a kickstart file"}
-{"id": 297425, "section": "1", "name": "ksh93", "url": "/docs/linux/man/1-ksh93/", "title": "ksh93(1)", "description": "ksh, rksh, pfksh – KornShell, a standard/restricted command and programming language"}
+{"id": 297425, "section": "1", "name": "ksh93", "url": "/docs/linux/man/1-ksh93/", "title": "ksh93(1)", "description": "ksh, rksh – KornShell, a standard/restricted command and programming language"}
 {"id": 297426, "section": "1", "name": "ksshaskpass", "url": "/docs/linux/man/1-ksshaskpass/", "title": "ksshaskpass(1)", "description": "ksshaskpass – prompts a user for a passphrase using KDE"}
 {"id": 297427, "section": "1", "name": "ksshell", "url": "/docs/linux/man/1-ksshell/", "title": "ksshell(1)", "description": "ksshell — an interactive kickstart shell"}
 {"id": 297428, "section": "1", "name": "kst", "url": "/docs/linux/man/1-kst/", "title": "kst(1)", "description": "kst – A plotting and data viewing program"}
