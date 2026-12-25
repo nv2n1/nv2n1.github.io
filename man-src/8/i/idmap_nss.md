@@ -4,25 +4,20 @@ name: "idmap_nss"
 section: "8"
 letter: "i"
 url: "/docs/linux/man/8-idmap_nss/"
-description: "idmap_nss - Samba's idmap_nss Backend for Winbind"
+description: "idmap_nss – Samba's idmap_nss Backend for Winbind"
 ---
 
-idmap_nss - Samba's idmap_nss Backend for Winbind
-
-<h2>Description</h2>
-
-The idmap_nss plugin provides a means to map Unix users and groups to Windows accounts and obsoletes the &quot;winbind trusted domains only&quot; smb.conf option. This provides a simple means of ensuring that the SID for a Unix user named jsmith is reported as the one assigned to DOMAIN\jsmith which is necessary for reporting ACLs on files and printers stored on a Samba member server.
-
-<h2>Examples</h2>
-
-This example shows how to use idmap_nss to check the local accounts for its own domain while using allocation to create new mappings for trusted domains 
-
-<dl><dd><pre> [global]
- idmap config * : backend = tdb
- idmap config * : range = 1000000-1999999
- idmap config SAMBA : backend = nss
- idmap config SAMBA : range = 1000-999999</pre></dd></dl>
-
-<h2>Author</h2>
-
-The original Samba software and related utilities were created by Andrew Tridgell. Samba is now developed by the Samba Team as an Open Source project similar to the way the Linux kernel is developed.
+<p>idmap_nss – Samba's idmap_nss Backend for Winbind</p> <h2>DESCRIPTION</h2>
+<p>The idmap_nss plugin provides a means to map Unix users and groups to Windows accounts. This provides a simple means of ensuring that the SID for a Unix user named jsmith is reported as the one assigned to DOMAIN\jsmith which is necessary for reporting ACLs on files and printers stored on a Samba member server.</p> <h2>IDMAP OPTIONS</h2>
+<p>range = low - high</p>
+<p>Defines the available matching UID and GID range for which the backend is authoritative. Note that the range acts as a filter. Returned UIDs or GIDs by NSS modules that fall outside the range are ignored and the corresponding maps discarded. It is intended as a way to avoid accidental UID/GID overlaps between local and remotely defined IDs.</p>
+<p>use_upn = &lt;yes | no&gt;</p>
+<p>Some NSS modules can return and handle UPNs and/or down-level logon names (e.g., DOMAIN\user or user@REALM).</p><p>If this parameter is enabled the returned names from NSS will be parsed and the resulting namespace will be used as the authoritative namespace instead of the IDMAP domain name. Also, down-level logon names will be sent to NSS instead of the plain username to give NSS modules a hint about the user's correct domain.</p>
+<p>Default: no</p> <h2>EXAMPLES</h2>
+<p>This example shows how to use idmap_nss to obtain the local account ID's for its own domain (SAMBA) from NSS, whilst allocating new mappings for the default domain (*) and any trusted domains.</p>
+ <pre>	[global]
+	idmap config * : backend = tdb
+	idmap config * : range = 1000000-1999999
+	idmap config SAMBA : backend  = nss
+	idmap config SAMBA : range = 1000-999999</pre> <h2>AUTHOR</h2>
+<p>The original Samba software and related utilities were created by Andrew Tridgell. Samba is now developed by the Samba Team as an Open Source project similar to the way the Linux kernel is developed.</p>

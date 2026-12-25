@@ -4,37 +4,36 @@ name: "glusterd"
 section: "8"
 letter: "g"
 url: "/docs/linux/man/8-glusterd/"
-description: "Glusterd – Gluster elastic volume management daemon"
+description: "glusterd – Gluster elastic volume management daemon"
 ---
 
-<p>Glusterd &#8211; Gluster elastic volume management daemon</p>
-<h2>Synopsis</h2>
-<p><code>glusterd</code> <i>[OPTION&#8230;]</i></p>
-<h2>Description</h2>
-<p>The glusterd daemon is used for elastic volume management. The daemon must be run on all export servers. </p>
-<h2>Options</h2>
-<h3>Basic options</h3>
-<dl>
-<dd><code>-l &lt;LOGFILE&gt;, --log-file=&lt;LOGFILE&gt;</code> File to use for logging.</dd>
-<dt><code>-L &lt;LOGLEVEL&gt;, --log-level=&lt;LOGLEVEL&gt;</code></dt>
-<dd>Logging severity. Valid options are TRACE, DEBUG, INFO, WARNING, ERROR and CRITICAL (the default is INFO).</dd>
-<dt><code>--debug</code></dt>
-<dd>Run the program in debug mode. This option sets <code>--no-daemon</code>, <code>--log-level</code> to DEBUG and <code>--log-file</code> to console.</dd>
-<dt><code>-N, --no-daemon</code></dt>
-<dd>Run the program in the foreground. </dd>
-</dl>
-<h3>Miscellaneous Options:</h3>
-<dl>
-<dt><code>-?, --help</code></dt>
-<dd>Display this help.</dd>
-<dt><code>--usage</code></dt>
-<dd>Display a short usage message.</dd>
-<dt><code>-V, --version</code></dt>
-<dd>Print the program version. </dd>
-</dl>
-<h2>Files</h2>
+<p>Glusterd – Gluster elastic volume management daemon</p> <h2>SYNOPSIS</h2>
+<pre><code>glusterd [OPTION...]</code></pre><h2>DESCRIPTION</h2>
+<p>The glusterd daemon is used for elastic volume management. The daemon must be run on all export servers.</p>
+ <h2>OPTIONS</h2> <h3>Basic options</h3>
+<dl> 
+<dt><b>-l &lt;LOGFILE&gt;, </b><b>--log-file=&lt;LOGFILE&gt;</b></dt> 
+<dd>File to use for logging.</dd> 
+<dt><b>-L &lt;LOGLEVEL&gt;, </b><b>--log-level=&lt;LOGLEVEL&gt;</b></dt> 
+<dd>Logging severity. Valid options are TRACE, DEBUG, INFO, WARNING, ERROR and CRITICAL (the default is INFO).</dd> 
+<dt><b>--localtime-logging</b></dt> 
+<dd>Enable localtime log timestamps.</dd> 
+<dt><b>--debug</b></dt> 
+<dd>Run the program in debug mode. This option sets <b>--no-daemon</b>, <b>--log-level</b> to DEBUG and <b>--log-file</b> to console.</dd> 
+<dt><b>-N, </b><b>--no-daemon</b></dt> 
+<dd>Run the program in the foreground.  </dd>
+</dl> <h3>Miscellaneous Options:</h3>
+<dl> 
+<dt><b>-?, </b><b>--help</b></dt> 
+<dd>Display this help.</dd> 
+<dt><b>--usage</b></dt> 
+<dd>Display a short usage message.</dd> 
+<dt><b>-V, </b><b>--version</b></dt> 
+<dd>Print the program version.  </dd>
+</dl> <h2>FILES</h2>
 <p>/var/lib/glusterd/*</p>
-<h2>See Also</h2>
-<pre><code><a href="//www.systutorials.com/docs/linux/man/1-fusermount/">fusermount</a></code>(1), <code>mount.glusterfs</code>(8), <code><a href="//www.systutorials.com/docs/linux/man/8-glusterfs/">glusterfs</a></code>(8), <code><a href="//www.systutorials.com/docs/linux/man/8-gluster/">gluster</a></code>(8)</pre>
-<h2>Copyright</h2>
-<pre>Copyright(c) 2006-2011 Gluster, Inc. &lt;<a rel="nofollow" href="http://www.gluster.com">http://www.gluster.com</a>&gt;</pre>
+ <h2>SEE ALSO</h2>
+<pre><b>fusermount</b>(1), <b>mount.glusterfs</b>(8), <b>glusterfs</b>(8), <b>gluster</b>(8)
+</pre> <h2>COPYRIGHT</h2>
+<pre>Copyright(c) 2006-2011  Gluster, Inc.  &lt;http://www.gluster.com&gt;
+</pre>
