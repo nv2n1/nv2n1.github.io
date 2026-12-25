@@ -51865,7 +51865,7 @@
 {"id": 346765, "section": "8", "name": "polipo_selinux", "url": "/docs/linux/man/8-polipo_selinux/", "title": "polipo_selinux(8)", "description": "polipo_selinux – Security Enhanced Linux Policy for the polipo processes"}
 {"id": 346766, "section": "8", "name": "polipo_session_selinux", "url": "/docs/linux/man/8-polipo_session_selinux/", "title": "polipo_session_selinux(8)", "description": "polipo_session_selinux – Security Enhanced Linux Policy for the polipo_session processes"}
 {"id": 346767, "section": "8", "name": "polkit", "url": "/docs/linux/man/8-polkit/", "title": "polkit(8)", "description": "polkit – Authorization Manager"}
-{"id": 346768, "section": "8", "name": "polkitd", "url": "/docs/linux/man/8-polkitd/", "title": "polkitd(8)", "description": "polkitd – PolicyKit daemon"}
+{"id": 346768, "section": "8", "name": "polkitd", "url": "/docs/linux/man/8-polkitd/", "title": "polkitd(8)", "description": "polkitd – The polkit system daemon"}
 {"id": 346769, "section": "8", "name": "popcon-largest-unused", "url": "/docs/linux/man/8-popcon-largest-unused/", "title": "popcon-largest-unused(8)", "description": ""}
 {"id": 346770, "section": "8", "name": "popper", "url": "/docs/linux/man/8-popper/", "title": "popper(8)", "description": "popper – POP3 server"}
 {"id": 346771, "section": "8", "name": "popularity-contest", "url": "/docs/linux/man/8-popularity-contest/", "title": "popularity-contest(8)", "description": "popularity-contest – list the most popular Debian packages"}
@@ -51900,7 +51900,7 @@
 {"id": 346800, "section": "8", "name": "powerman-pdu", "url": "/docs/linux/man/8-powerman-pdu/", "title": "powerman-pdu(8)", "description": "powerman-pdu – Driver for Powerman PDU"}
 {"id": 346801, "section": "8", "name": "powermand", "url": "/docs/linux/man/8-powermand/", "title": "powermand(8)", "description": "powermand – power control and monitoring daemon"}
 {"id": 346802, "section": "8", "name": "poweroff", "url": "/docs/linux/man/8-poweroff/", "title": "poweroff(8)", "description": "halt, poweroff, reboot – Halt, power-off or reboot the machine"}
-{"id": 346803, "section": "8", "name": "powerpanel", "url": "/docs/linux/man/8-powerpanel/", "title": "powerpanel(8)", "description": "powerpanel – Driver for PowerPanel Plus compatible UPS equipment"}
+{"id": 346803, "section": "8", "name": "powerpanel", "url": "/docs/linux/man/8-powerpanel/", "title": "powerpanel(8)", "description": "powerpanel – Driver for serial PowerPanel Plus compatible UPS equipment"}
 {"id": 346804, "section": "8", "name": "powertop", "url": "/docs/linux/man/8-powertop/", "title": "powertop(8)", "description": "powertop – a power consumption and power management diagnosis tool."}
 {"id": 346805, "section": "8", "name": "ppp-watch", "url": "/docs/linux/man/8-ppp-watch/", "title": "ppp-watch(8)", "description": "ppp-watch – daemon to make PPP interfaces act more like other interfaces"}
 {"id": 346806, "section": "8", "name": "pppconfig", "url": "/docs/linux/man/8-pppconfig/", "title": "pppconfig(8)", "description": "pppconfig – configure pppd to connect to the Internet"}
@@ -52149,8 +52149,8 @@
 {"id": 347049, "section": "8", "name": "remctld", "url": "/docs/linux/man/8-remctld/", "title": "remctld(8)", "description": "remctld – Server for remctl, a remote command execution utility"}
 {"id": 347050, "section": "8", "name": "remote_login_selinux", "url": "/docs/linux/man/8-remote_login_selinux/", "title": "remote_login_selinux(8)", "description": "remote_login_selinux – Security Enhanced Linux Policy for the remote_login processes"}
 {"id": 347051, "section": "8", "name": "remotectl", "url": "/docs/linux/man/8-remotectl/", "title": "remotectl(8)", "description": "remotectl – Remote Access Configuration"}
-{"id": 347052, "section": "8", "name": "remove-default-ispell", "url": "/docs/linux/man/8-remove-default-ispell/", "title": "remove-default-ispell(8)", "description": ""}
-{"id": 347053, "section": "8", "name": "remove-default-wordlist", "url": "/docs/linux/man/8-remove-default-wordlist/", "title": "remove-default-wordlist(8)", "description": ""}
+{"id": 347052, "section": "8", "name": "remove-default-ispell", "url": "/docs/linux/man/8-remove-default-ispell/", "title": "remove-default-ispell(8)", "description": "remove-default-ispell – remove default ispell dictionary"}
+{"id": 347053, "section": "8", "name": "remove-default-wordlist", "url": "/docs/linux/man/8-remove-default-wordlist/", "title": "remove-default-wordlist(8)", "description": "remove-default-wordlist – remove default wordlist"}
 {"id": 347054, "section": "8", "name": "remove-ds-admin", "url": "/docs/linux/man/8-remove-ds-admin/", "title": "remove-ds-admin(8)", "description": "remove-ds-admin.pl – Remove all Directory Servers and Admin Server"}
 {"id": 347055, "section": "8", "name": "remove-ds-admin-pl", "url": "/docs/linux/man/8-remove-ds-admin-pl/", "title": "remove-ds-admin-pl(8)", "description": "remove-ds-admin.pl – Remove all Directory Servers and Admin Server"}
 {"id": 347056, "section": "8", "name": "remove-ds", "url": "/docs/linux/man/8-remove-ds/", "title": "remove-ds(8)", "description": "remove-ds.pl – Remove an instance of Directory Server"}
@@ -52162,7 +52162,7 @@
 {"id": 347062, "section": "8", "name": "repquota", "url": "/docs/linux/man/8-repquota/", "title": "repquota(8)", "description": "repquota – summarize quotas for a filesystem"}
 {"id": 347063, "section": "8", "name": "repro", "url": "/docs/linux/man/8-repro/", "title": "repro(8)", "description": "repro – repro SIP proxy server"}
 {"id": 347064, "section": "8", "name": "reprocmd", "url": "/docs/linux/man/8-reprocmd/", "title": "reprocmd(8)", "description": "reprocmd – control the repro SIP proxy server"}
-{"id": 347065, "section": "8", "name": "request-key", "url": "/docs/linux/man/8-request-key/", "title": "request-key(8)", "description": "request-key – Handle key instantiation callback requests from the kernel"}
+{"id": 347065, "section": "8", "name": "request-key", "url": "/docs/linux/man/8-request-key/", "title": "request-key(8)", "description": "request-key – handle key instantiation callback requests from the kernel"}
 {"id": 347066, "section": "8", "name": "rescan-scsi-bus-sh", "url": "/docs/linux/man/8-rescan-scsi-bus-sh/", "title": "rescan-scsi-bus-sh(8)", "description": "rescan-scsi-bus.sh – script for adding and removing SCSI devices without rebooting"}
 {"id": 347067, "section": "8", "name": "resize2fs", "url": "/docs/linux/man/8-resize2fs/", "title": "resize2fs(8)", "description": "resize2fs – ext2/ext3/ext4 file system resizer"}
 {"id": 347068, "section": "8", "name": "resize_reiserfs", "url": "/docs/linux/man/8-resize_reiserfs/", "title": "resize_reiserfs(8)", "description": "resize_reiserfs – resizer tool for the ReiserFS filesystem"}
@@ -52204,7 +52204,7 @@
 {"id": 347104, "section": "8", "name": "ricci_modstorage_selinux", "url": "/docs/linux/man/8-ricci_modstorage_selinux/", "title": "ricci_modstorage_selinux(8)", "description": "ricci_modstorage_selinux – Security Enhanced Linux Policy for the ricci_modstorage processes"}
 {"id": 347105, "section": "8", "name": "ricci_selinux", "url": "/docs/linux/man/8-ricci_selinux/", "title": "ricci_selinux(8)", "description": "ricci_selinux – Security Enhanced Linux Policy for the ricci processes"}
 {"id": 347106, "section": "8", "name": "richcomm_usb", "url": "/docs/linux/man/8-richcomm_usb/", "title": "richcomm_usb(8)", "description": "richcomm_usb – Driver UPS equipment using Richcomm dry-contact to USB solution"}
-{"id": 347107, "section": "8", "name": "riello_ser", "url": "/docs/linux/man/8-riello_ser/", "title": "riello_ser(8)", "description": "riello_ser – Driver for Riello UPS Protocol UPS equipment"}
+{"id": 347107, "section": "8", "name": "riello_ser", "url": "/docs/linux/man/8-riello_ser/", "title": "riello_ser(8)", "description": "riello_ser – Driver for Riello UPS Protocol UPS equipment via serial port connections"}
 {"id": 347108, "section": "8", "name": "riello_usb", "url": "/docs/linux/man/8-riello_usb/", "title": "riello_usb(8)", "description": "riello_usb – Driver for Riello UPS Protocol UPS equipment via USB"}
 {"id": 347109, "section": "8", "name": "rigctld", "url": "/docs/linux/man/8-rigctld/", "title": "rigctld(8)", "description": "rigctld – Hamlib TCP rig control daemon"}
 {"id": 347110, "section": "8", "name": "rip98d", "url": "/docs/linux/man/8-rip98d/", "title": "rip98d(8)", "description": "rip98d – Send and receive RIP98 routing messages"}
@@ -52393,8 +52393,8 @@
 {"id": 347293, "section": "8", "name": "sectoolm_selinux", "url": "/docs/linux/man/8-sectoolm_selinux/", "title": "sectoolm_selinux(8)", "description": "sectoolm_selinux – Security Enhanced Linux Policy for the sectoolm processes"}
 {"id": 347294, "section": "8", "name": "sedispatch", "url": "/docs/linux/man/8-sedispatch/", "title": "sedispatch(8)", "description": "sedispatch – setroubleshoot audit dispatcher for SELinux Messages"}
 {"id": 347295, "section": "8", "name": "sefcontext_compile", "url": "/docs/linux/man/8-sefcontext_compile/", "title": "sefcontext_compile(8)", "description": "sefcontext_compile – compile file context regular expression files"}
-{"id": 347296, "section": "8", "name": "select-default-ispell", "url": "/docs/linux/man/8-select-default-ispell/", "title": "select-default-ispell(8)", "description": ""}
-{"id": 347297, "section": "8", "name": "select-default-wordlist", "url": "/docs/linux/man/8-select-default-wordlist/", "title": "select-default-wordlist(8)", "description": ""}
+{"id": 347296, "section": "8", "name": "select-default-ispell", "url": "/docs/linux/man/8-select-default-ispell/", "title": "select-default-ispell(8)", "description": "select-default-ispell"}
+{"id": 347297, "section": "8", "name": "select-default-wordlist", "url": "/docs/linux/man/8-select-default-wordlist/", "title": "select-default-wordlist(8)", "description": "select-default-wordlist"}
 {"id": 347298, "section": "8", "name": "selinux-polgengui", "url": "/docs/linux/man/8-selinux-polgengui/", "title": "selinux-polgengui(8)", "description": "selinux-polgengui – SELinux Policy Generation Tool"}
 {"id": 347299, "section": "8", "name": "selinux", "url": "/docs/linux/man/8-selinux/", "title": "selinux(8)", "description": "SELinux – NSA Security-Enhanced Linux (SELinux)"}
 {"id": 347300, "section": "8", "name": "selinux_munin_plugin_selinux", "url": "/docs/linux/man/8-selinux_munin_plugin_selinux/", "title": "selinux_munin_plugin_selinux(8)", "description": "selinux_munin_plugin_selinux – Security Enhanced Linux Policy for the selinux_munin_plugin processes"}
@@ -52791,7 +52791,7 @@
 {"id": 347691, "section": "8", "name": "strongswan_charon-cmd", "url": "/docs/linux/man/8-strongswan_charon-cmd/", "title": "strongswan_charon-cmd(8)", "description": "charon-cmd – Simple IKE client (IPsec VPN client)"}
 {"id": 347692, "section": "8", "name": "strongswan_scepclient", "url": "/docs/linux/man/8-strongswan_scepclient/", "title": "strongswan_scepclient(8)", "description": "ipsec scepclient – Client for the SCEP protocol"}
 {"id": 347693, "section": "8", "name": "strongswan_swanctl", "url": "/docs/linux/man/8-strongswan_swanctl/", "title": "strongswan_swanctl(8)", "description": "swanctl – strongSwan configuration, control and monitoring command line interface."}
-{"id": 347694, "section": "8", "name": "stunnel", "url": "/docs/linux/man/8-stunnel/", "title": "stunnel(8)", "description": "stunnel – universal SSL tunnel"}
+{"id": 347694, "section": "8", "name": "stunnel", "url": "/docs/linux/man/8-stunnel/", "title": "stunnel(8)", "description": "stunnel – TLS offloading and load-balancing proxy"}
 {"id": 347695, "section": "8", "name": "stunnel_selinux", "url": "/docs/linux/man/8-stunnel_selinux/", "title": "stunnel_selinux(8)", "description": "stunnel_selinux – Security Enhanced Linux Policy for the stunnel processes"}
 {"id": 347696, "section": "8", "name": "subscription-manager-gui", "url": "/docs/linux/man/8-subscription-manager-gui/", "title": "subscription-manager-gui(8)", "description": "subscription-manager-gui – Launches the UI client of the Subscription Manager."}
 {"id": 347697, "section": "8", "name": "subscription-manager", "url": "/docs/linux/man/8-subscription-manager/", "title": "subscription-manager(8)", "description": "subscription-manager – Registers systems to a subscription management service and then attaches and manages subscriptions for software products."}
@@ -53016,7 +53016,7 @@
 {"id": 347924, "section": "8", "name": "systemd-udevd-control-socket", "url": "/docs/linux/man/8-systemd-udevd-control-socket/", "title": "systemd-udevd-control-socket(8)", "description": "systemd-udevd.service, systemd-udevd-control.socket, systemd-udevd-kernel.socket, systemd-udevd – Device event managing daemon"}
 {"id": 347925, "section": "8", "name": "systemd-udevd-kernel", "url": "/docs/linux/man/8-systemd-udevd-kernel/", "title": "systemd-udevd-kernel(8)", "description": "systemd-udevd.service, systemd-udevd-control.socket, systemd-udevd-kernel.socket, systemd-udevd – Device event managing daemon"}
 {"id": 347926, "section": "8", "name": "systemd-udevd-kernel-socket", "url": "/docs/linux/man/8-systemd-udevd-kernel-socket/", "title": "systemd-udevd-kernel-socket(8)", "description": "systemd-udevd.service, systemd-udevd-control.socket, systemd-udevd-kernel.socket, systemd-udevd – Device event managing daemon"}
-{"id": 347927, "section": "8", "name": "systemd-udevd", "url": "/docs/linux/man/8-systemd-udevd/", "title": "systemd-udevd(8)", "description": "systemd-udevd.service, systemd-udevd-control.socket, systemd-udevd-kernel.socket, systemd-udevd – Device event managing daemon"}
+{"id": 347927, "section": "8", "name": "systemd-udevd", "url": "/docs/linux/man/8-systemd-udevd/", "title": "systemd-udevd(8)", "description": "systemd-udevd.service, systemd-udevd-control.socket, systemd-udevd-kernel.socket, systemd-udevd-varlink.socket, systemd-udevd – Device event managing daemon"}
 {"id": 347928, "section": "8", "name": "systemd-udevd-service", "url": "/docs/linux/man/8-systemd-udevd-service/", "title": "systemd-udevd-service(8)", "description": "systemd-udevd.service, systemd-udevd-control.socket, systemd-udevd-kernel.socket, systemd-udevd – Device event managing daemon"}
 {"id": 347929, "section": "8", "name": "systemd-update-done", "url": "/docs/linux/man/8-systemd-update-done/", "title": "systemd-update-done(8)", "description": "systemd-update-done.service, systemd-update-done – Mark /etc/ and /var/ as fully updated"}
 {"id": 347930, "section": "8", "name": "systemd-update-done-service", "url": "/docs/linux/man/8-systemd-update-done-service/", "title": "systemd-update-done-service(8)", "description": "systemd-update-done.service, systemd-update-done – Mark /etc and /var fully updated"}
@@ -53204,7 +53204,7 @@
 {"id": 348112, "section": "8", "name": "togglesebool", "url": "/docs/linux/man/8-togglesebool/", "title": "togglesebool(8)", "description": "togglesebool – flip the current value of a SELinux boolean"}
 {"id": 348113, "section": "8", "name": "tomcat_selinux", "url": "/docs/linux/man/8-tomcat_selinux/", "title": "tomcat_selinux(8)", "description": "tomcat_selinux – Security Enhanced Linux Policy for the tomcat processes"}
 {"id": 348114, "section": "8", "name": "tor_selinux", "url": "/docs/linux/man/8-tor_selinux/", "title": "tor_selinux(8)", "description": "tor_selinux – Security Enhanced Linux Policy for the tor processes"}
-{"id": 348115, "section": "8", "name": "torsocks", "url": "/docs/linux/man/8-torsocks/", "title": "torsocks(8)", "description": "torsocks — Library for intercepting outgoing network connections and redirecting them through the Tor SOCKS proxy."}
+{"id": 348115, "section": "8", "name": "torsocks", "url": "/docs/linux/man/8-torsocks/", "title": "torsocks(8)", "description": "torsocks – Library for intercepting outgoing network connections and redirecting them through the Tor SOCKS proxy."}
 {"id": 348116, "section": "8", "name": "tosh1800-smcinit", "url": "/docs/linux/man/8-tosh1800-smcinit/", "title": "tosh1800-smcinit(8)", "description": "tosh1800-smcinit – initialize the IrDA controler on Toshiba laptops"}
 {"id": 348117, "section": "8", "name": "tpm_changeownerauth", "url": "/docs/linux/man/8-tpm_changeownerauth/", "title": "tpm_changeownerauth(8)", "description": "tpm_changeownerauth – change the authorization data associated with the owner or SRK"}
 {"id": 348118, "section": "8", "name": "tpm_clear", "url": "/docs/linux/man/8-tpm_clear/", "title": "tpm_clear(8)", "description": "tpm_clear – return the TPM to the default state (unowned, disabled, inactive)"}
