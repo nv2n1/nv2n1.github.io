@@ -49271,13 +49271,13 @@
 {"id": 344170, "section": "8", "name": "badblocks", "url": "/docs/linux/man/8-badblocks/", "title": "badblocks(8)", "description": "badblocks – search a device for bad blocks"}
 {"id": 344171, "section": "8", "name": "bak2db", "url": "/docs/linux/man/8-bak2db/", "title": "bak2db(8)", "description": "bak2db – Directory Server script for restoring a backup"}
 {"id": 344172, "section": "8", "name": "bak2db-pl", "url": "/docs/linux/man/8-bak2db-pl/", "title": "bak2db-pl(8)", "description": "bak2db.pl – Directory Server perl script for restoring a backup"}
-{"id": 344173, "section": "8", "name": "basic_db_auth", "url": "/docs/linux/man/8-basic_db_auth/", "title": "basic_db_auth(8)", "description": ""}
+{"id": 344173, "section": "8", "name": "basic_db_auth", "url": "/docs/linux/man/8-basic_db_auth/", "title": "basic_db_auth(8)", "description": "basic_db_auth"}
 {"id": 344174, "section": "8", "name": "basic_getpwnam_auth", "url": "/docs/linux/man/8-basic_getpwnam_auth/", "title": "basic_getpwnam_auth(8)", "description": "basic_getpwnam_auth – Local Users auth helper for Squid"}
 {"id": 344175, "section": "8", "name": "basic_ldap_auth", "url": "/docs/linux/man/8-basic_ldap_auth/", "title": "basic_ldap_auth(8)", "description": "basic_ldap_auth – LDAP authentication helper for Squid"}
 {"id": 344176, "section": "8", "name": "basic_msnt_multi_domain_auth", "url": "/docs/linux/man/8-basic_msnt_multi_domain_auth/", "title": "basic_msnt_multi_domain_auth(8)", "description": ""}
 {"id": 344177, "section": "8", "name": "basic_ncsa_auth", "url": "/docs/linux/man/8-basic_ncsa_auth/", "title": "basic_ncsa_auth(8)", "description": "basic_ncsa_auth – NCSA httpd-style password file authentication helper for Squid"}
 {"id": 344178, "section": "8", "name": "basic_pam_auth", "url": "/docs/linux/man/8-basic_pam_auth/", "title": "basic_pam_auth(8)", "description": "basic_pam_auth – PAM Basic authentication helper for Squid"}
-{"id": 344179, "section": "8", "name": "basic_pop3_auth", "url": "/docs/linux/man/8-basic_pop3_auth/", "title": "basic_pop3_auth(8)", "description": ""}
+{"id": 344179, "section": "8", "name": "basic_pop3_auth", "url": "/docs/linux/man/8-basic_pop3_auth/", "title": "basic_pop3_auth(8)", "description": "basic_pop3_auth"}
 {"id": 344180, "section": "8", "name": "basic_radius_auth", "url": "/docs/linux/man/8-basic_radius_auth/", "title": "basic_radius_auth(8)", "description": "basic_radius_auth – Squid RADIUS authentication helper"}
 {"id": 344181, "section": "8", "name": "basic_sasl_auth", "url": "/docs/linux/man/8-basic_sasl_auth/", "title": "basic_sasl_auth(8)", "description": "basic_sasl_auth – Basic Authentication using SASL (specifically the cyrus-sasl authentication method)"}
 {"id": 344182, "section": "8", "name": "batcher", "url": "/docs/linux/man/8-batcher/", "title": "batcher(8)", "description": "batcher – Article batching for InterNetNews"}
@@ -49853,7 +49853,7 @@
 {"id": 344752, "section": "8", "name": "dnf-plugin-langpacks", "url": "/docs/linux/man/8-dnf-plugin-langpacks/", "title": "dnf-plugin-langpacks(8)", "description": "dnf.langpacks.plugin – DNF langpacks plugin"}
 {"id": 344753, "section": "8", "name": "dnf-plugin-protected_packages", "url": "/docs/linux/man/8-dnf-plugin-protected_packages/", "title": "dnf-plugin-protected_packages(8)", "description": "dnf.plugin.protected_packages – DNF protected_packages Plugin"}
 {"id": 344754, "section": "8", "name": "dnf-plugin-repoquery", "url": "/docs/linux/man/8-dnf-plugin-repoquery/", "title": "dnf-plugin-repoquery(8)", "description": "dnf.plugin.repoquery – DNF repoquery Plugin"}
-{"id": 344755, "section": "8", "name": "dnsblog", "url": "/docs/linux/man/8-dnsblog/", "title": "dnsblog(8)", "description": "dnsblog – Postfix DNS white/blacklist logger"}
+{"id": 344755, "section": "8", "name": "dnsblog", "url": "/docs/linux/man/8-dnsblog/", "title": "dnsblog(8)", "description": "dnsblog – Postfix DNS allow/denylist logger"}
 {"id": 344756, "section": "8", "name": "dnscache", "url": "/docs/linux/man/8-dnscache/", "title": "dnscache(8)", "description": "dnscache – djbdns DNS cache daemon."}
 {"id": 344757, "section": "8", "name": "dnscrypt-proxy", "url": "/docs/linux/man/8-dnscrypt-proxy/", "title": "dnscrypt-proxy(8)", "description": "dnscrypt-proxy – A DNSCrypt forwarder"}
 {"id": 344758, "section": "8", "name": "dnsmasq", "url": "/docs/linux/man/8-dnsmasq/", "title": "dnsmasq(8)", "description": "dnsmasq – A lightweight DHCP and caching DNS server."}
@@ -49987,7 +49987,7 @@
 {"id": 344886, "section": "8", "name": "ext_session_acl", "url": "/docs/linux/man/8-ext_session_acl/", "title": "ext_session_acl(8)", "description": "ext_session_acl – Squid session tracking external acl helper."}
 {"id": 344887, "section": "8", "name": "ext_time_quota_acl", "url": "/docs/linux/man/8-ext_time_quota_acl/", "title": "ext_time_quota_acl(8)", "description": "ext_time_quota_acl – Squid time quota external acl helper."}
 {"id": 344888, "section": "8", "name": "ext_unix_group_acl", "url": "/docs/linux/man/8-ext_unix_group_acl/", "title": "ext_unix_group_acl(8)", "description": "ext_unix_group_acl – Squid UNIX Group ACL helper"}
-{"id": 344889, "section": "8", "name": "ext_wbinfo_group_acl", "url": "/docs/linux/man/8-ext_wbinfo_group_acl/", "title": "ext_wbinfo_group_acl(8)", "description": ""}
+{"id": 344889, "section": "8", "name": "ext_wbinfo_group_acl", "url": "/docs/linux/man/8-ext_wbinfo_group_acl/", "title": "ext_wbinfo_group_acl(8)", "description": "ext_wbinfo_group_acl"}
 {"id": 344890, "section": "8", "name": "extlookup2hiera", "url": "/docs/linux/man/8-extlookup2hiera/", "title": "extlookup2hiera(8)", "description": "extlookup2hiera Converter for extlookup CSV files into Hiera JSON and YAML files"}
 {"id": 344891, "section": "8", "name": "ez-ipupdate", "url": "/docs/linux/man/8-ez-ipupdate/", "title": "ez-ipupdate(8)", "description": "ez-ipupdate – dynamic DNS client"}
 {"id": 344892, "section": "8", "name": "f2fscrypt", "url": "/docs/linux/man/8-f2fscrypt/", "title": "f2fscrypt(8)", "description": "f2fscrypt – f2fs filesystem encryption utility"}
@@ -50737,7 +50737,7 @@
 {"id": 345636, "section": "8", "name": "ipsec_tncfg", "url": "/docs/linux/man/8-ipsec_tncfg/", "title": "ipsec_tncfg(8)", "description": "ipsec_tncfg – manipulate KLIPS virtual interfaces"}
 {"id": 345637, "section": "8", "name": "ipsec_verify", "url": "/docs/linux/man/8-ipsec_verify/", "title": "ipsec_verify(8)", "description": "ipsec_verify – see if the IPsec subsystem has been installed correctly"}
 {"id": 345638, "section": "8", "name": "ipsec_whack", "url": "/docs/linux/man/8-ipsec_whack/", "title": "ipsec_whack(8)", "description": "ipsec_pluto, ipsec_whack, pluto – ipsec whack : IPsec IKE keying daemon and control interface"}
-{"id": 345639, "section": "8", "name": "ipset", "url": "/docs/linux/man/8-ipset/", "title": "ipset(8)", "description": "ipset — administration tool for IP sets"}
+{"id": 345639, "section": "8", "name": "ipset", "url": "/docs/linux/man/8-ipset/", "title": "ipset(8)", "description": "ipset – administration tool for IP sets"}
 {"id": 345640, "section": "8", "name": "iptables-apply", "url": "/docs/linux/man/8-iptables-apply/", "title": "iptables-apply(8)", "description": "iptables-apply – a safer way to update iptables remotely"}
 {"id": 345641, "section": "8", "name": "iptables-extensions", "url": "/docs/linux/man/8-iptables-extensions/", "title": "iptables-extensions(8)", "description": "iptables-extensions – list of extensions in the standard iptables distribution"}
 {"id": 345642, "section": "8", "name": "iptables-legacy-restore", "url": "/docs/linux/man/8-iptables-legacy-restore/", "title": "iptables-legacy-restore(8)", "description": "xtables-legacy – iptables using old getsockopt/setsockopt-based kernel api"}
@@ -50975,7 +50975,7 @@
 {"id": 345874, "section": "8", "name": "lldptool-pfc", "url": "/docs/linux/man/8-lldptool-pfc/", "title": "lldptool-pfc(8)", "description": "PFC – Show / manipulate PFC TLV configuration"}
 {"id": 345875, "section": "8", "name": "lldptool-vdp", "url": "/docs/linux/man/8-lldptool-vdp/", "title": "lldptool-vdp(8)", "description": "vdp – Show / manipulate VDP TLV configuration"}
 {"id": 345876, "section": "8", "name": "lldptool", "url": "/docs/linux/man/8-lldptool/", "title": "lldptool(8)", "description": "lldptool – manage the LLDP settings and status of lldpad"}
-{"id": 345877, "section": "8", "name": "lmtp", "url": "/docs/linux/man/8-lmtp/", "title": "lmtp(8)", "description": "smtp – Postfix SMTP+LMTP client"}
+{"id": 345877, "section": "8", "name": "lmtp", "url": "/docs/linux/man/8-lmtp/", "title": "lmtp(8)", "description": "smtp, lmtp – Postfix SMTP+LMTP client"}
 {"id": 345878, "section": "8", "name": "lmtpd", "url": "/docs/linux/man/8-lmtpd/", "title": "lmtpd(8)", "description": "lmtpd – LMTP server process"}
 {"id": 345879, "section": "8", "name": "lnstat", "url": "/docs/linux/man/8-lnstat/", "title": "lnstat(8)", "description": "lnstat – unified Linux network statistics"}
 {"id": 345880, "section": "8", "name": "load_policy", "url": "/docs/linux/man/8-load_policy/", "title": "load_policy(8)", "description": "load_policy – load a new SELinux policy into the kernel"}

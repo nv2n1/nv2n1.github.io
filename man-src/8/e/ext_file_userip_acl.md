@@ -7,52 +7,34 @@ url: "/docs/linux/man/8-ext_file_userip_acl/"
 description: "ext_file_userip_acl – Restrict users to certain IP addresses, using a text file backend."
 ---
 
-<p>ext_file_userip_acl &#8211; Restrict users to certain IP addresses, using a text file backend. </p>
-<p> Version 1.0</p>
-<h2>Synopsis</h2>
-<p><code>ext_file_userip_acl</code> <code>[-dh] [-f </code> file name <code>]</code></p>
-<h2>Description</h2>
-<p><code>ext_file_userip_acl</code> is an installed binary. An external helper for the Squid external acl scheme. </p>
-<p> It works by reading a pair composed by an IP address and an username on STDIN and matching it against a configuration file.</p>
-<h2>Options</h2>
-<dl>
-<dt><code>-d</code></dt>
-<dd>Write debug info to stderr.</dd>
-<dt><code>-f file</code></dt>
-<dd>Configuration <code>file </code> to load.</dd>
-<dt><code>-h</code></dt>
-<dd>Display the binary help and command line syntax info using stderr.</dd></dl>
-<h2>Configuration</h2>
-<p>The <code>squid.conf </code> configuration for the external ACL should be:</p>
-<dl>
-<dd><code>external_acl_type type-name %SRC %LOGIN /path/to/ext_file_userip_acl -f /path/to/config.file</code></dd></dl>
-<p> If the helper program finds a matching username/ip in the configuration file, it returns <code>OK</code> , otherwise it returns <code>ERR .</code> </p>
-<p> The configuration file format is as follows:</p>
-<dl>
-<dd>ip_addr[/netmask]<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>username|@group|ALL|NONE</dd></dl>
-<p> Where<br/>
- <code>ip_addr </code> is a dotted quad format IP address, the <code>netmask</code> must be in dotted quad format too. </p>
-<p> When the second parameter is prefixed with an <code>@</code> , the program will lookup the <code>/etc/group</code> file entry for the specified username. </p>
-<p> There are other two directives, <code>ALL </code> and <code>NONE </code> , which mean</p>
-<h2>Author</h2>
-<p>This program was written by <i>Rodrigo Campos &lt;rodrigo [at] geekbunker.org&gt;</i> </p>
-<p> This manual was written by <i>Rodrigo Campos &lt;rodrigo [at] geekbunker.org&gt;</i> <i>Amos Jeffries &lt;amosjeffries [at] squid-cache.org&gt;</i></p>
-<h2>Copyright</h2>
-<p>&nbsp;*&nbsp;Copyright&nbsp;(C)&nbsp;1996-2016 The Squid Software Foundation and contributors<br/>
-&nbsp;*<br/>
-&nbsp;*&nbsp;Squid software is distributed under GPLv2+&nbsp;license and includes<br/>
-&nbsp;*&nbsp;contributions from numerous individuals and organizations.<br/>
-&nbsp;*&nbsp;Please see the COPYING and CONTRIBUTORS files for details. </p>
-<p> This program and documentation is copyright to the authors named above. </p>
-<p> Distributed under the GNU General Public License (GNU GPL) version 2 or later (GPLv2+).</p>
-<h2>Questions</h2>
-<p>Questions on the usage of this program can be sent to the <i>Squid Users mailing list</i> &lt;squid-users [at] squid-cache.org&gt;</p>
-<h2>Reporting Bugs</h2>
-<p>Bug reports need to be made in English. See <a rel="nofollow" href="http://wiki.squid-cache.org/SquidFaq/BugReporting">http://wiki.squid-cache.org/SquidFaq/BugReporting</a> for details of what you need to include with your bug report. </p>
-<p> Report bugs or bug fixes using <a rel="nofollow" href="http://bugs.squid-cache.org/">http://bugs.squid-cache.org/</a> </p>
-<p> Report serious security bugs to <i>Squid Bugs &lt;squid-bugs [at] squid-cache.org&gt;</i> </p>
-<p> Report ideas for new improvements to the <i>Squid Developers mailing list</i> &lt;squid-dev [at] squid-cache.org&gt;</p>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/8-squid/">squid</a></code>(8), <code>GPL</code>(7),<br/>
- The Squid FAQ wiki <a rel="nofollow" href="http://wiki.squid-cache.org/SquidFaq">http://wiki.squid-cache.org/SquidFaq</a><br/>
- The Squid Configuration Manual <a rel="nofollow" href="http://www.squid-cache.org/Doc/config/">http://www.squid-cache.org/Doc/config/</a> </p>
+<p>ext_file_userip_acl – Restrict users to certain IP addresses, using a text file backend.</p>
+<p>Version 1.0</p> <h2>SYNOPSIS</h2>
+<pre><code>ext_file_userip_acl [-dh] [-f file name ]</code></pre><h2>DESCRIPTION</h2>
+<p><b>ext_file_userip_acl</b> is an installed binary. An external helper for the Squid external acl scheme.</p>
+<p>It works by reading a pair composed by an IP address and an username on STDIN and matching it against a configuration file.</p> <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-d</b></dt> 
+<dd>Write debug info to stderr.</dd> 
+<dt><b>-f file</b></dt> 
+<dd>Configuration <b>file</b> to load.</dd> 
+<dt><b>-h</b></dt> 
+<dd>Display the binary help and command line syntax info using stderr.</dd>
+</dl> <h2>CONFIGURATION</h2>
+<p>The <b>squid.conf</b> configuration for the external ACL should be:</p>
+<p><b>external_acl_type type-name %SRC %LOGIN /path/to/ext_file_userip_acl -f /path/to/config.file</b></p>
+<p>If the helper program finds a matching username/ip in the configuration file, it returns <b>OK</b> , otherwise it returns <b>ERR .</b></p>
+<p>The configuration file format is as follows:</p>
+<p>ip_addr[/netmask]	username|@group|ALL|NONE</p>
+<p>Where <b>ip_addr</b> is a dotted quad format IP address, the <b>netmask</b> must be in dotted quad format too.</p>
+<p>When the second parameter is prefixed with an <b>@</b> , the program will lookup the <b>/etc/group</b> file entry for the specified username.</p>
+<p>There are other two directives, <b>ALL</b> and <b>NONE</b> , which mean &quot;any user on this IP address may authenticate&quot; or &quot;no user on this IP address may authenticate&quot;.</p> <h2>AUTHOR</h2>
+<p>This program was written by <i>Rodrigo Campos &lt;rodrigo@geekbunker.org&gt;</i></p>
+<p>This manual was written by <i>Rodrigo Campos &lt;rodrigo@geekbunker.org&gt;</i> <i>Amos Jeffries &lt;amosjeffries@squid-cache.org&gt;</i></p> <h2>COPYRIGHT</h2><p> * Copyright (C) 1996-2026 The Squid Software Foundation and contributors <br/> * <br/> * Squid software is distributed under GPLv2+ license and includes <br/> * contributions from numerous individuals and organizations. <br/> * Please see the COPYING and CONTRIBUTORS files for details.</p>
+<p>This program and documentation is copyright to the authors named above.</p>
+<p>Distributed under the GNU General Public License (GNU GPL) version 2 or later (GPLv2+).</p> <h2>QUESTIONS</h2>
+<p>Questions on the usage of this program can be sent to the <i>Squid Users mailing list</i> &lt;squid-users@lists.squid-cache.org&gt;</p> <h2>REPORTING BUGS</h2>
+<p>Bug reports need to be made in English. See https://wiki.squid-cache.org/SquidFaq/BugReporting for details of what you need to include with your bug report.</p>
+<p>Report bugs or bug fixes using https://bugs.squid-cache.org/</p>
+<p>Report serious security bugs to <i>Squid Bugs &lt;squid-bugs@lists.squid-cache.org&gt;</i></p>
+<p>Report ideas for new improvements to the <i>Squid Developers mailing list</i> &lt;squid-dev@lists.squid-cache.org&gt;</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/8-squid/">squid</a></b>(8), <b><a href="/docs/linux/man/7-gpl/">GPL</a></b>(7), <br/> The Squid FAQ wiki https://wiki.squid-cache.org/SquidFaq <br/> The Squid Configuration Manual http://www.squid-cache.org/Doc/config/</p>
