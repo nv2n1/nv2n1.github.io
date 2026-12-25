@@ -4,7 +4,7 @@ name: "pr_get_auxv"
 section: "2"
 letter: "p"
 url: "/docs/linux/man/2-pr_get_auxv/"
-description: "PR_GET_AUXV – get the auxiliary vector"
+description: "pr_get_auxv – get the auxiliary vector"
 ---
 
 <p>PR_GET_AUXV – get the auxiliary vector</p> <h2>LIBRARY</h2>

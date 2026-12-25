@@ -4,7 +4,7 @@ name: "pr_futex_hash"
 section: "2"
 letter: "p"
 url: "/docs/linux/man/2-pr_futex_hash/"
-description: "PR_FUTEX_HASH – configure the private futex hash"
+description: "pr_futex_hash – configure the private futex hash"
 ---
 
 <p>PR_FUTEX_HASH – configure the private futex hash</p> <h2>LIBRARY</h2>
@@ -18,11 +18,11 @@ int prctl(PR_FUTEX_HASH, unsigned long op, ...);</code></pre><h2>DESCRIPTION</h2
 <p>The value in <i>op</i> is one of the options below.</p>
 <dl> 
 <dt><b>PR_FUTEX_HASH_GET_SLOTS</b></dt> 
-<dd></dd> 
+ 
 <dt><b>PR_FUTEX_HASH_SET_SLOTS</b></dt> 
-<dd></dd>
+
 </dl> <h2>RETURN VALUE</h2>
 <p>On success, these calls return a nonnegative value. On error, -1 is returned, and <i>errno</i> is set to indicate the error.</p> <h2>STANDARDS</h2>
 <p>Linux.</p> <h2>HISTORY</h2>
 <p>Linux 6.17.</p> <h2>SEE ALSO</h2>
-<p><b><a href="/docs/linux/man/2-prctl/">prctl</a></b>(2), <b><a href="/docs/linux/man/2-futex/">futex</a></b>(2), <b>PR_FUTEX_HASH_GET_SLOTS</b>(2const), <b>PR_FUTEX_HASH_SET_SLOTS</b>(2const)</p>
+<p><b><a href="/docs/linux/man/2-prctl/">prctl</a></b>(2), <b><a href="/docs/linux/man/2-futex/">futex</a></b>(2), <b><a href="/docs/linux/man/2-pr_futex_hash_get_slots/">PR_FUTEX_HASH_GET_SLOTS</a></b>(2const), <b><a href="/docs/linux/man/2-pr_futex_hash_set_slots/">PR_FUTEX_HASH_SET_SLOTS</a></b>(2const)</p>

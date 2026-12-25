@@ -35,13 +35,13 @@ long syscall(SYS_keyctl, KEYCTL_REJECT, key_serial_t key,
  
 <dd>The operation may be fail if the payload data is in the wrong format or is otherwise invalid.</dd> 
  
-<dd>If <i>keyring</i> is nonzero, then, subject to the same constraints and rules as <b>KEYCTL_LINK</b>(2const), the instantiated key is linked into the keyring whose ID specified in <i>keyring</i>.</dd> 
+<dd>If <i>keyring</i> is nonzero, then, subject to the same constraints and rules as <b><a href="/docs/linux/man/2-keyctl_link/">KEYCTL_LINK</a></b>(2const), the instantiated key is linked into the keyring whose ID specified in <i>keyring</i>.</dd> 
  
 <dd>The caller must have the appropriate authorization key, and once the uninstantiated key has been instantiated, the authorization key is revoked. In other words, this operation is available only from a <b><a href="/docs/linux/man/8-request-key/">request-key</a></b>(8)-style program. See <b><a href="/docs/linux/man/2-request_key/">request_key</a></b>(2) for an explanation of uninstantiated keys and key instantiation.</dd></dl>
 <dl> 
 <dt><b>KEYCTL_INSTANTIATE_IOV</b></dt> 
 <dd>Instantiate an uninstantiated key with a payload specified via a vector of buffers.</dd>
-<dd>This operation is the same as <b>KEYCTL_INSTANTIATE</b>, but the payload data is specified as an array of <i>iovec</i> structures (see <b>iovec</b>(3type)).</dd> 
+<dd>This operation is the same as <b>KEYCTL_INSTANTIATE</b>, but the payload data is specified as an array of <i>iovec</i> structures (see <b><a href="/docs/linux/man/3-iovec/">iovec</a></b>(3type)).</dd> 
  
 <dd>The pointer to the payload vector is specified in <i>payload</i>. The number of items in the vector is specified in <i>n</i>.</dd> 
  
@@ -58,7 +58,7 @@ long syscall(SYS_keyctl, KEYCTL_REJECT, key_serial_t key,
 <dd>Mark a key as negatively instantiated and set an expiration timer on the key. This operation provides a superset of the functionality of the earlier <b>KEYCTL_NEGATE</b> operation.</dd>
 <dd>The ID of the key that is to be negatively instantiated is specified in <i>key</i>. The <i>timeout</i> argument specifies the lifetime of the key, in seconds. The <i>error</i> argument specifies the error to be returned when a search hits this key; typically, this is one of <b>EKEYREJECTED</b>, <b>EKEYREVOKED</b>, or <b>EKEYEXPIRED</b>.</dd> 
  
-<dd>If <i>keyring</i> is nonzero, then, subject to the same constraints and rules as <b>KEYCTL_LINK</b>(2const), the negatively instantiated key is linked into the keyring whose ID is specified in <i>keyring</i>.</dd> 
+<dd>If <i>keyring</i> is nonzero, then, subject to the same constraints and rules as <b><a href="/docs/linux/man/2-keyctl_link/">KEYCTL_LINK</a></b>(2const), the negatively instantiated key is linked into the keyring whose ID is specified in <i>keyring</i>.</dd> 
  
 <dd>The caller must have the appropriate authorization key. In other words, this operation is available only from a <b><a href="/docs/linux/man/8-request-key/">request-key</a></b>(8)-style program. See <b><a href="/docs/linux/man/2-request_key/">request_key</a></b>(2).</dd> 
  
@@ -69,11 +69,11 @@ long syscall(SYS_keyctl, KEYCTL_REJECT, key_serial_t key,
 <p>Linux.</p> <h2>HISTORY</h2>
 <dl> 
 <dt><b>KEYCTL_INSTANTIATE</b></dt> 
-<dd></dd> 
+ 
 <dt><b>KEYCTL_NEGATE</b></dt> 
 <dd>Linux 2.6.10.</dd> 
 <dt><b>KEYCTL_INSTANTIATE_IOV</b></dt> 
-<dd></dd> 
+ 
 <dt><b>KEYCTL_REJECT</b></dt> 
 <dd>Linux 2.6.39.</dd>
 </dl> <h2>SEE ALSO</h2>

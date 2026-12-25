@@ -4,7 +4,7 @@ name: "keyctl_link"
 section: "2"
 letter: "k"
 url: "/docs/linux/man/2-keyctl_link/"
-description: "KEYCTL_LINK – link a key to a keyring"
+description: "keyctl_link – link a key to a keyring"
 ---
 
 <p>KEYCTL_LINK – link a key to a keyring</p> <h2>LIBRARY</h2>
@@ -32,4 +32,4 @@ long syscall(SYS_keyctl, KEYCTL_LINK, key_serial_t key,
 <p>A wrapper is provided in the <i>libkeyutils</i> library: <b><a href="/docs/linux/man/3-keyctl_link/">keyctl_link</a></b>(3).</p> <h2>STANDARDS</h2>
 <p>Linux.</p> <h2>HISTORY</h2>
 <p>Linux 2.6.10.</p> <h2>SEE ALSO</h2>
-<p><b><a href="/docs/linux/man/2-keyctl/">keyctl</a></b>(2), <b><a href="/docs/linux/man/3-keyctl_link/">keyctl_link</a></b>(3), <b>KEYCTL_UNLINK</b>(2const)</p>
+<p><b><a href="/docs/linux/man/2-keyctl/">keyctl</a></b>(2), <b><a href="/docs/linux/man/3-keyctl_link/">keyctl_link</a></b>(3), <b><a href="/docs/linux/man/2-keyctl_unlink/">KEYCTL_UNLINK</a></b>(2const)</p>

@@ -4,7 +4,7 @@ name: "keyctl_revoke"
 section: "2"
 letter: "k"
 url: "/docs/linux/man/2-keyctl_revoke/"
-description: "KEYCTL_REVOKE – revoke a key"
+description: "keyctl_revoke – revoke a key"
 ---
 
 <p>KEYCTL_REVOKE – revoke a key</p> <h2>LIBRARY</h2>

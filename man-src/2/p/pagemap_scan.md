@@ -4,7 +4,7 @@ name: "pagemap_scan"
 section: "2"
 letter: "p"
 url: "/docs/linux/man/2-pagemap_scan/"
-description: "PAGEMAP_SCAN – get and/or clear page flags"
+description: "pagemap_scan – get and/or clear page flags"
 ---
 
 <p>PAGEMAP_SCAN – get and/or clear page flags</p> <h2>LIBRARY</h2>
