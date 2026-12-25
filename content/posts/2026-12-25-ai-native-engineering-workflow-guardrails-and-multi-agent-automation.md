@@ -16,7 +16,7 @@ This guide documents that production workflow as of December 2026. It is written
 
 ## 1. System Overview and Design Philosophy
 
-Across the industry, cutting-edge engineering teams are already running deeply agentic workflows in production. What we built here is not an invention from scratch, but a practical implementation of good engineering practices applied consistently to a real repository: giving agents clear contracts, isolating their work, and backing them with deterministic checks so they do not drift from conventions, collide on shared branches, or introduce broken links across thousands of files.
+Across the industry, cutting-edge engineering teams are already running deeply agentic workflows in production. What we built here is a practical implementation of good engineering practices applied consistently to a real repository: giving agents clear contracts, isolating their work, and backing them with deterministic checks so they do not drift from conventions, collide on shared branches, or introduce broken links across thousands of files.
 
 Our workflow flips the division of labor between **probabilistic AI agents** and **deterministic software**:
 
