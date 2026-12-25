@@ -7935,7 +7935,7 @@
 {"id": 298985, "section": "1", "name": "newsx-newsq", "url": "/docs/linux/man/1-newsx-newsq/", "title": "newsx-newsq(1)", "description": "newsq – list news server outgoing queue"}
 {"id": 298986, "section": "1", "name": "newuidmap", "url": "/docs/linux/man/1-newuidmap/", "title": "newuidmap(1)", "description": "newuidmap – set the uid mapping of a user namespace"}
 {"id": 298987, "section": "1", "name": "next", "url": "/docs/linux/man/1-next/", "title": "next(1)", "description": "next – show the next message"}
-{"id": 298988, "section": "1", "name": "nf", "url": "/docs/linux/man/1-nf/", "title": "nf(1)", "description": "col1 .. col9, NF – awk and print a column (based on the name of the program, 1-9)"}
+{"id": 298988, "section": "1", "name": "nf", "url": "/docs/linux/man/1-nf/", "title": "nf(1)", "description": "fmt-ptrn – A simple template system"}
 {"id": 298989, "section": "1", "name": "nfanon", "url": "/docs/linux/man/1-nfanon/", "title": "nfanon(1)", "description": "nfanon – netflow anonymisation"}
 {"id": 298990, "section": "1", "name": "nfcapd", "url": "/docs/linux/man/1-nfcapd/", "title": "nfcapd(1)", "description": "nfcapd – netflow capture daemon"}
 {"id": 298991, "section": "1", "name": "nfdump", "url": "/docs/linux/man/1-nfdump/", "title": "nfdump(1)", "description": "nfdump – netflow display and analyze program"}

@@ -1,4 +1,4 @@
-# bulk-159.state - 50 changed (50 updated, 0 added, 13762 lines)
+# bulk-159.state - 48 changed (48 updated, 0 added)
 1:doveadm-import
 1:doveadm-index
 1:doveadm-instance
@@ -27,7 +27,6 @@
 1:ginstall-info
 1:glances
 1:install-info
-1:ipmitool
 1:krb5-config
 1:lit
 1:llc
@@ -44,7 +43,6 @@
 1:meson
 1:ncurses6-config
 1:ncursesw6-config
-1:nf
 1:ngettext
 1:ninja
 1:nvim
