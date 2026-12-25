@@ -4,36 +4,22 @@ name: "drop_extension"
 section: "7"
 letter: "d"
 url: "/docs/linux/man/7-drop_extension/"
-description: "DROP_EXTENSION – remove an extension"
+description: "drop_extension – remove an extension"
 ---
 
-<p>DROP_EXTENSION &#8211; remove an extension</p>
-<h2>Synopsis</h2>
-<pre>DROP EXTENSION [ IF EXISTS ] <i>name</i> [, ...] [ CASCADE | RESTRICT ]</pre>
-<h2>Description</h2>
-<p><code>DROP EXTENSION</code> removes extensions from the database. Dropping an extension causes its component objects to be dropped as well. </p>
-<p> You must own the extension to use <code>DROP EXTENSION</code>.</p>
-<h2>Parameters</h2>
+<p>DROP_EXTENSION – remove an extension</p> <h2>SYNOPSIS</h2>
+<pre><code>DROP EXTENSION [ IF EXISTS ] name [, ...] [ CASCADE | RESTRICT ]</code></pre><h2>DESCRIPTION</h2>
+<p><b>DROP EXTENSION</b> removes extensions from the database. Dropping an extension causes its member objects, and other explicitly dependent routines (see ALTER ROUTINE (<b>ALTER_ROUTINE</b>(7)), the DEPENDS ON EXTENSION <i>extension_name</i> action), to be dropped as well.</p>
+<p>You must own the extension to use <b>DROP EXTENSION</b>.</p> <h2>PARAMETERS</h2>
 <p>IF EXISTS</p>
-<dl>
-<dd>Do not throw an error if the extension does not exist. A notice is issued in this case.</dd></dl>
-<p> <i>name</i></p>
-<dl>
-<dd>The name of an installed extension.</dd></dl>
-<p> CASCADE</p>
-<dl>
-<dd>Automatically drop objects that depend on the extension.</dd></dl>
-<p> RESTRICT</p>
-<dl>
-<dd>Refuse to drop the extension if any objects depend on it (other than its own member objects and other extensions listed in the same <code>DROP</code> command). This is the default.</dd></dl>
-<h2>Examples</h2>
-<p>To remove the extension hstore from the current database: </p>
-<dl>
-<dd>
-<pre>DROP EXTENSION hstore;</pre>
-</dd></dl>
-<p> This command will fail if any of hstore&#8217;s objects are in use in the database, for example if any tables have columns of the hstore type. Add the CASCADE option to forcibly remove those dependent objects as well.</p>
-<h2>Compatibility</h2>
-<p><code>DROP EXTENSION</code> is a PostgreSQL extension.</p>
-<h2>See Also</h2>
-<p>CREATE EXTENSION (<code><a href="/docs/linux/man/7-create_extension/">CREATE_EXTENSION</a></code>(7)), ALTER EXTENSION (<code><a href="/docs/linux/man/7-alter_extension/">ALTER_EXTENSION</a></code>(7)) </p>
+<p>Do not throw an error if the extension does not exist. A notice is issued in this case.</p>
+<p><i>name</i></p>
+<p>The name of an installed extension.</p>
+<p>CASCADE</p>
+<p>Automatically drop objects that depend on the extension, and in turn all objects that depend on those objects (see Section 5.15).</p>
+<p>RESTRICT</p>
+<p>This option prevents the specified extensions from being dropped if other objects, besides these extensions, their members, and their explicitly dependent routines, depend on them. This is the default.</p> <h2>EXAMPLES</h2>
+<p>To remove the extension hstore from the current database:</p>
+ <pre>DROP EXTENSION hstore;</pre> <p>This command will fail if any of hstore's objects are in use in the database, for example if any tables have columns of the hstore type. Add the CASCADE option to forcibly remove those dependent objects as well.</p> <h2>COMPATIBILITY</h2>
+<p><b>DROP EXTENSION</b> is a PostgreSQL extension.</p> <h2>SEE ALSO</h2>
+<p>CREATE EXTENSION (<b><a href="/docs/linux/man/7-create_extension/">CREATE_EXTENSION</a></b>(7)), ALTER EXTENSION (<b><a href="/docs/linux/man/7-alter_extension/">ALTER_EXTENSION</a></b>(7))</p>

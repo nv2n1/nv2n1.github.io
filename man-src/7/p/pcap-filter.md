@@ -7,677 +7,322 @@ url: "/docs/linux/man/7-pcap-filter/"
 description: "pcap-filter – packet filter syntax"
 ---
 
-<p>pcap-filter &#8211; packet filter syntax</p>
-<h2>Description</h2>
-<p><code>pcap_compile</code>() is used to compile a string into a filter program. The resulting filter program can then be applied to some stream of packets to determine which packets will be supplied to <code>pcap_loop</code>(3PCAP), <code>pcap_dispatch</code>(3PCAP), <code>pcap_next</code>(3PCAP), or <code>pcap_next_ex</code>(3PCAP). The <i>filter expression</i> consists of one or more <i>primitives</i>. Primitives usually consist of an <i>id</i> (name or number) preceded by one or more qualifiers. There are three different kinds of qualifier:</p>
-<dl>
-<dt><i>type</i></dt>
-<dd><i>type</i> qualifiers say what kind of thing the id name or number refers to. Possible types are <code>host</code>, <code>net</code>, <code>port</code> and <code>portrange</code>. E.g., `<code>host</code> foo&#8217;, `<code>net</code> 128.3&#8242;, `<code>port</code> 20&#8242;, `<code>portrange</code> 6000-6008&#8242;. If there is no type qualifier, <code>host</code> is assumed.</dd>
-<dt><i>dir</i></dt>
-<dd><i>dir</i> qualifiers specify a particular transfer direction to and/or from <i>id</i>. Possible directions are <code>src</code>, <code>dst</code>, <code>src or dst</code>, <code>src and dst</code>, <code>ra</code>, <code>ta</code>, <code>addr1</code>, <code>addr2</code>, <code>addr3</code>, and <code>addr4</code>. E.g., `<code>src</code> foo&#8217;, `<code>dst net</code> 128.3&#8242;, `<code>src or dst port</code> ftp-data&#8217;. If there is no dir qualifier, `<code>src or dst</code>&#8216; is assumed. The <code>ra</code>, <code>ta</code>, <code>addr1</code>, <code>addr2</code>, <code>addr3</code>, and <code>addr4</code> qualifiers are only valid for IEEE 802.11 Wireless LAN link layers.</dd>
-<dt><i>proto</i></dt>
-<dd><i>proto</i> qualifiers restrict the match to a particular protocol. Possible protos are: <code>ether</code>, <code>fddi</code>, <code>tr</code>, <code>wlan</code>, <code>ip</code>, <code>ip6</code>, <code>arp</code>, <code>rarp</code>, <code>decnet</code>, <code>tcp</code> and <code>udp</code>. E.g., `<code>ether src</code> foo&#8217;, `<code>arp net</code> 128.3&#8242;, `<code>tcp port</code> 21&#8242;, `<code>udp portrange</code> 7000-7009&#8242;, `<code>wlan addr2</code> 0:2:3:4:5:6&#8242;. If there is no proto qualifier, all protocols consistent with the type are assumed. E.g., `<code>src</code> foo&#8217; means `<code>(ip or arp or rarp) src</code> foo&#8217; (except the latter is not legal syntax), `<code>net</code> bar&#8217; means `<code>(ip or arp or rarp) net</code> bar&#8217; and `<code>port</code> 53&#8242; means `<code>(tcp or udp) port</code> 53&#8242;.</dd></dl>
-<p> [<code>fddi</code> is actually an alias for <code>ether</code>; the parser treats them identically as meaning &#8220;the data link level used on the specified network interface&#8221;. FDDI headers contain Ethernet-like source and destination addresses, and often contain Ethernet-like packet types, so you can filter on these FDDI fields just as with the analogous Ethernet fields. FDDI headers also contain other fields, but you cannot name them explicitly in a filter expression. Similarly, <code>tr</code> and <code>wlan</code> are aliases for <code>ether</code>; the previous paragraph&#8217;s statements about FDDI headers also apply to Token Ring and 802.11 wireless LAN headers. For 802.11 headers, the destination address is the DA field and the source address is the SA field; the BSSID, RA, and TA fields aren&#8217;t tested.] In addition to the above, there are some special `primitive&#8217; keywords that don&#8217;t follow the pattern: <code>gateway</code>, <code>broadcast</code>, <code>less</code>, <code>greater</code> and arithmetic expressions. All of these are described below. More complex filter expressions are built up by using the words <code>and</code>, <code>or</code> and <code>not</code> (or equivalently: `<code>&amp;&amp;</code>&#8216;, `<code>||</code>&#8216; and `<code>!</code>&#8216; respectively) to combine primitives. E.g., `<code>host</code> foo <code>and not port</code> ftp <code>and not port</code> ftp-data&#8217;. To save typing, identical qualifier lists can be omitted. E.g., `<code>tcp dst port</code> ftp <code>or</code> ftp-data <code>or</code> domain&#8217; is exactly the same as `<code>tcp dst port</code> ftp <code>or tcp dst port</code> ftp-data <code>or tcp dst port</code> domain&#8217;. </p>
-<pre><code>Allowable primitives are:
-dst host host
-True if the IPv4/v6 destination field of the packet is host,
-which may be either an address or a name.
-src host host
-True if the IPv4/v6 source field of the packet is host.
-host host
-True if either the IPv4/v6 source or destination of the packet is host.
-Any of the above host expressions can be prepended with the keywords,
-ip, arp, rarp, or ip6 as in:
-ip host host
-which is equivalent to:
-ether proto \ip and host host
-If host is a name with multiple IPv4 addresses, each address will
-be checked for a match.
-ether dst ehost
-True if the Ethernet destination address is ehost.
-Ehost
-may be either a name from /etc/ethers or a numerical MAC address of the
-form &quot;xx:xx:xx:xx:xx:xx&quot;, &quot;xx.xx.xx.xx.xx.xx&quot;, &quot;xx-xx-xx-xx-xx-xx&quot;,
-&quot;xxxx.xxxx.xxxx&quot;, &quot;xxxxxxxxxxxx&quot;, or various mixes of ':', '.', and '-',
-where each &quot;x&quot; is a hex digit (0-9, a-f, or A-F).
-ether src ehost
-True if the Ethernet source address is ehost.
-ether host ehost
-True if either the Ethernet source or destination address is ehost.
-gateway host
-True if the packet used host as a gateway.
-I.e., the Ethernet
-source or destination address was host but neither the IP source
-nor the IP destination was host.
-Host must be a name and
-must be found both by the machine's host-name-to-IP-address resolution
-mechanisms (host name file, DNS, NIS, etc.) and by the machine's
-host-name-to-Ethernet-address resolution mechanism (/etc/ethers, etc.).
-(An equivalent expression is
-ether host ehost and not host host
-which can be used with either names or numbers for host / ehost.)
-This syntax does not work in IPv6-enabled configuration at this moment.
-dst net net
-True if the IPv4/v6 destination address of the packet has a network
-number of net.
-Net may be either a name from the networks database
-(/etc/networks, etc.) or a network number.
-An IPv4 network number can be written as a dotted quad (e.g., 192.168.1.0),
-dotted triple (e.g., 192.168.1), dotted pair (e.g, 172.16), or single
-number (e.g., 10); the netmask is 255.255.255.255 for a dotted quad
-(which means that it's really a host match), 255.255.255.0 for a dotted
-triple, 255.255.0.0 for a dotted pair, or 255.0.0.0 for a single number.
-An IPv6 network number must be written out fully; the netmask is
-ff:ff:ff:ff:ff:ff:ff:ff, so IPv6 &quot;network&quot; matches are really always
-host matches, and a network match requires a netmask length.
-src net net
-True if the IPv4/v6 source address of the packet has a network
-number of net.
-net net
-True if either the IPv4/v6 source or destination address of the packet has a network
-number of net.
-net net mask netmask
-True if the IPv4 address matches net with the specific netmask.
-May be qualified with src or dst.
-Note that this syntax is not valid for IPv6 net.
-net net/len
-True if the IPv4/v6 address matches net with a netmask len
-bits wide.
-May be qualified with src or dst.
-dst port port
-True if the packet is IPv4 TCP, IPv4 UDP, IPv6 TCP or IPv6 UDP and has a
-destination port value of port.
-The port can be a number or a name used in /etc/services (see
-tcp(4P)
-and
-udp(4P)).
-If a name is used, both the port
-number and protocol are checked.
-If a number or ambiguous name is used,
-only the port number is checked (e.g., `dst port 513' will print both
-tcp/login traffic and udp/who traffic, and `port domain' will print
-both tcp/domain and udp/domain traffic).
-src port port
-True if the packet has a source port value of port.
-port port
-True if either the source or destination port of the packet is port.
-dst portrange port1-port2
-True if the packet is IPv4 TCP, IPv4 UDP, IPv6 TCP or IPv6 UDP and has a
-destination port value between port1 and port2 (both inclusive).
-port1
-and
-port2
-are interpreted in the same fashion as the
-port
-parameter for
-port.
-src portrange port1-port2
-True if the packet has a source port value between port1 and
-port2 (both inclusive).
-portrange port1-port2
-True if either the source or destination port of the packet is between
-port1 and port2 (both inclusive).
-Any of the above port or port range expressions can be prepended with
-the keywords, tcp or udp, as in:
-tcp src port port
-which matches only TCP packets whose source port is port.
-less length
-True if the packet has a length less than or equal to length.
-This is equivalent to:
-len &lt;= length
-greater length
-True if the packet has a length greater than or equal to length.
-This is equivalent to:
-len &gt;= length
-ip proto protocol
-True if the packet is an IPv4 packet (see
-ip(4P))
-of protocol type protocol.
-Protocol can be a number or one of the names
-icmp, icmp6, igmp, igrp, pim, ah,
-esp, vrrp, udp, or tcp.
-Note that the identifiers tcp, udp, and icmp are also
-keywords and must be escaped via backslash (\).
-Note that this primitive does not chase the protocol header chain.
-ip6 proto protocol
-True if the packet is an IPv6 packet of protocol type protocol.
-Note that this primitive does not chase the protocol header chain.
-proto protocol
-True if the packet is an IPv4 or IPv6 packet of protocol type
-protocol.  Note that this primitive does not chase the protocol
-header chain.
-tcp, udp, icmp
-Abbreviations for:
-proto \protocol
-where protocol is one of the above protocols.
-ip6 protochain protocol
-True if the packet is IPv6 packet,
-and contains protocol header with type protocol
-in its protocol header chain.
-For example,
-ip6 protochain 6
-matches any IPv6 packet with TCP protocol header in the protocol header chain.
-The packet may contain, for example,
-authentication header, routing header, or hop-by-hop option header,
-between IPv6 header and TCP header.
-The BPF code emitted by this primitive is complex and
-cannot be optimized by the BPF optimizer code, and is not supported by
-filter engines in the kernel, so this can be somewhat slow, and may
-cause more packets to be dropped.
-ip protochain protocol
-Equivalent to ip6 protochain protocol, but this is for IPv4.
-protochain protocol
-True if the packet is an IPv4 or IPv6 packet of protocol type
-protocol.  Note that this primitive chases the protocol
-header chain.
-ether broadcast
-True if the packet is an Ethernet broadcast packet.
-The ether
-keyword is optional.
-ip broadcast
-True if the packet is an IPv4 broadcast packet.
-It checks for both the all-zeroes and all-ones broadcast conventions,
-and looks up the subnet mask on the interface on which the capture is
-being done.
-If the subnet mask of the interface on which the capture is being done
-is not available, either because the interface on which capture is being
-done has no netmask or because the capture is being done on the Linux
-&quot;any&quot; interface, which can capture on more than one interface, this
-check will not work correctly.
-ether multicast
-True if the packet is an Ethernet multicast packet.
-The ether
-keyword is optional.
-This is shorthand for `ether[0] &amp; 1 != 0'.
-ip multicast
-True if the packet is an IPv4 multicast packet.
-ip6 multicast
-True if the packet is an IPv6 multicast packet.
-ether proto protocol
-True if the packet is of ether type protocol.
-Protocol can be a number or one of the names
-aarp, arp, atalk, decnet, ip, ip6,
-ipx, iso, lat, loopback, mopdl, moprc, netbeui,
-rarp, sca or stp.
-Note these identifiers (except loopback) are also keywords
-and must be escaped via backslash (\).
-[In the case of FDDI (e.g., `fddi proto rp'), Token Ring
-(e.g., `tr proto rp'), and IEEE 802.11 wireless LANs (e.g.,
-`wlan proto rp'), for most of those protocols, the
-protocol identification comes from the 802.2 Logical Link Control (LLC)
-header, which is usually layered on top of the FDDI, Token Ring, or
-802.11 header.
-When filtering for most protocol identifiers on FDDI, Token Ring, or
-802.11, the filter checks only the protocol ID field of an LLC header
-in so-called SNAP format with an Organizational Unit Identifier (OUI) of
-0x000000, for encapsulated Ethernet; it doesn't check whether the packet
-is in SNAP format with an OUI of 0x000000.
-The exceptions are:
-iso
-the filter checks the DSAP (Destination Service Access Point) and
-SSAP (Source Service Access Point) fields of the LLC header;
-stp and netbeui
-the filter checks the DSAP of the LLC header;
-atalk
-the filter checks for a SNAP-format packet with an OUI of 0x080007
-and the AppleTalk etype.
-In the case of Ethernet, the filter checks the Ethernet type field
-for most of those protocols.  The exceptions are:
-iso, stp, and netbeui
-the filter checks for an 802.3 frame and then checks the LLC header as
-it does for FDDI, Token Ring, and 802.11;
-atalk
-the filter checks both for the AppleTalk etype in an Ethernet frame and
-for a SNAP-format packet as it does for FDDI, Token Ring, and 802.11;
-aarp
-the filter checks for the AppleTalk ARP etype in either an Ethernet
-frame or an 802.2 SNAP frame with an OUI of 0x000000;
-ipx
-the filter checks for the IPX etype in an Ethernet frame, the IPX
-DSAP in the LLC header, the 802.3-with-no-LLC-header encapsulation of
-IPX, and the IPX etype in a SNAP frame.
-ip, ip6, arp, rarp, atalk, aarp, decnet, iso, stp, ipx, netbeui
-Abbreviations for:
-ether proto \protocol
-where protocol is one of the above protocols.
-lat, moprc, mopdl
-Abbreviations for:
-ether proto \protocol
-where protocol is one of the above protocols.
-Note that not all applications using
-pcap(3PCAP)
-currently know how to parse these protocols.
-decnet src host
-True if the DECnet source address is
-host,
-which may be an address of the form ``10.123'', or a DECnet host
-name.
-[DECnet host name support is only available on ULTRIX systems
-that are configured to run DECnet.]
-decnet dst host
-True if the DECnet destination address is
-host.
-decnet host host
-True if either the DECnet source or destination address is
-host.
-llc
-True if the packet has an 802.2 LLC header.  This includes:
-Ethernet packets with a length field rather than a type field that
-aren't raw NetWare-over-802.3 packets;
-IEEE 802.11 data packets;
-Token Ring packets (no check is done for LLC frames);
-FDDI packets (no check is done for LLC frames);
-LLC-encapsulated ATM packets, for SunATM on Solaris.
-llc type
-True if the packet has an 802.2 LLC header and has the specified
-type.
-type
-can be one of:
-i
-Information (I) PDUs
-s
-Supervisory (S) PDUs
-u
-Unnumbered (U) PDUs
-rr
-Receiver Ready (RR) S PDUs
-rnr
-Receiver Not Ready (RNR) S PDUs
-rej
-Reject (REJ) S PDUs
-ui
-Unnumbered Information (UI) U PDUs
-ua
-Unnumbered Acknowledgment (UA) U PDUs
-disc
-Disconnect (DISC) U PDUs
-sabme
-Set Asynchronous Balanced Mode Extended (SABME) U PDUs
-test
-Test (TEST) U PDUs
-xid
-Exchange Identification (XID) U PDUs
-frmr
-Frame Reject (FRMR) U PDUs
-inbound
-Packet was received by the host performing the capture rather than being
-sent by that host.  This is only supported for certain link-layer types,
-such as SLIP and the ``cooked'' Linux capture mode
-used for the ``any'' device and for some other device types.
-outbound
-Packet was sent by the host performing the capture rather than being
-received by that host.  This is only supported for certain link-layer types,
-such as SLIP and the ``cooked'' Linux capture mode
-used for the ``any'' device and for some other device types.
-ifname interface
-True if the packet was logged as coming from the specified interface (applies
-only to packets logged by OpenBSD's or FreeBSD's
-pf(4)).
-on interface
-Synonymous with the
-ifname
-modifier.
-rnr num
-True if the packet was logged as matching the specified PF rule number
-(applies only to packets logged by OpenBSD's or FreeBSD's
-pf(4)).
-rulenum num
-Synonymous with the
-rnr
-modifier.
-reason code
-True if the packet was logged with the specified PF reason code.  The known
-codes are:
-match,
-bad-offset,
-fragment,
-short,
-normalize,
-and
-memory
-(applies only to packets logged by OpenBSD's or FreeBSD's
-pf(4)).
-rset name
-True if the packet was logged as matching the specified PF ruleset
-name of an anchored ruleset (applies only to packets logged by OpenBSD's
-or FreeBSD's
-pf(4)).
-ruleset name
-Synonymous with the
-rset
-modifier.
-srnr num
-True if the packet was logged as matching the specified PF rule number
-of an anchored ruleset (applies only to packets logged by OpenBSD's or
-FreeBSD's
-pf(4)).
-subrulenum num
-Synonymous with the
-srnr
-modifier.
-action act
-True if PF took the specified action when the packet was logged.  Known actions
-are:
-pass
-and
-block
-and, with later versions of
-pf(4),
-nat,
-rdr,
-binat
-and
-scrub
-(applies only to packets logged by OpenBSD's or FreeBSD's
-pf(4)).
-wlan ra ehost
-True if the IEEE 802.11 RA is
-ehost.
-The RA field is used in all frames except for management frames.
-wlan ta ehost
-True if the IEEE 802.11 TA is
-ehost.
-The TA field is used in all frames except for management frames and
-CTS (Clear To Send) and ACK (Acknowledgment) control frames.
-wlan addr1 ehost
-True if the first IEEE 802.11 address is
-ehost.
-wlan addr2 ehost
-True if the second IEEE 802.11 address, if present, is
-ehost.
-The second address field is used in all frames except for CTS (Clear To
-Send) and ACK (Acknowledgment) control frames.
-wlan addr3 ehost
-True if the third IEEE 802.11 address, if present, is
-ehost.
-The third address field is used in management and data frames, but not
-in control frames.
-wlan addr4 ehost
-True if the fourth IEEE 802.11 address, if present, is
-ehost.
-The fourth address field is only used for
-WDS (Wireless Distribution System) frames.
-type wlan_type
-True if the IEEE 802.11 frame type matches the specified wlan_type.
-Valid wlan_types are:
-mgt,
-ctl
-and data.
-type wlan_type subtype wlan_subtype
-True if the IEEE 802.11 frame type matches the specified wlan_type
-and frame subtype matches the specified wlan_subtype.
-If the specified wlan_type is mgt,
-then valid wlan_subtypes are:
-assoc-req,
-assoc-resp,
-reassoc-req,
-reassoc-resp,
-probe-req,
-probe-resp,
-beacon,
-atim,
-disassoc,
-auth and
-deauth.
-If the specified wlan_type is ctl,
-then valid wlan_subtypes are:
-ps-poll,
-rts,
-cts,
-ack,
-cf-end and
-cf-end-ack.
-If the specified wlan_type is data,
-then valid wlan_subtypes are:
-data,
-data-cf-ack,
-data-cf-poll,
-data-cf-ack-poll,
-null,
-cf-ack,
-cf-poll,
-cf-ack-poll,
-qos-data,
-qos-data-cf-ack,
-qos-data-cf-poll,
-qos-data-cf-ack-poll,
-qos,
-qos-cf-poll and
-qos-cf-ack-poll.
-subtype wlan_subtype
-True if the IEEE 802.11 frame subtype matches the specified wlan_subtype
-and frame has the type to which the specified wlan_subtype belongs.
-dir dir
-True if the IEEE 802.11 frame direction matches the specified
-dir.
-Valid directions are:
-nods,
-tods,
-fromds,
-dstods,
-or a numeric value.
-vlan [vlan_id]
-True if the packet is an IEEE 802.1Q VLAN packet.
-If the optional vlan_id is specified, only true if the packet has the specified
-vlan_id.
-Note that the first vlan keyword encountered in an expression
-changes the decoding offsets for the remainder of the expression on
-the assumption that the packet is a VLAN packet.  The `vlan
-[vlan_id]` keyword may be used more than once, to filter on VLAN
-hierarchies.  Each use of that keyword increments the filter offsets
-by 4.
-For example:
-vlan 100 &amp;&amp; vlan 200
-filters on VLAN 200 encapsulated within VLAN 100, and
-vlan &amp;&amp; vlan 300 &amp;&amp; ip
-filters IPv4 protocol encapsulated in VLAN 300 encapsulated within any
-higher order VLAN.
-mpls [label_num]
-True if the packet is an MPLS packet.
-If the optional label_num is specified, only true if the packet has the specified
-label_num.
-Note that the first mpls keyword encountered in an expression
-changes the decoding offsets for the remainder of the expression on
-the assumption that the packet is a MPLS-encapsulated IP packet.  The
-`mpls [label_num]` keyword may be used more than once, to
-filter on MPLS hierarchies.  Each use of that keyword increments the
-filter offsets by 4.
-For example:
-mpls 100000 &amp;&amp; mpls 1024
-filters packets with an outer label of 100000 and an inner label of
-1024, and
-mpls &amp;&amp; mpls 1024 &amp;&amp; host 192.9.200.1
-filters packets to or from 192.9.200.1 with an inner label of 1024 and
-any outer label.
-pppoed
-True if the packet is a PPP-over-Ethernet Discovery packet (Ethernet
-type 0x8863).
-pppoes [session_id]
-True if the packet is a PPP-over-Ethernet Session packet (Ethernet
-type 0x8864).
-If the optional session_id is specified, only true if the packet has the specified
-session_id.
-Note that the first pppoes keyword encountered in an expression
-changes the decoding offsets for the remainder of the expression on
-the assumption that the packet is a PPPoE session packet.
-For example:
-pppoes 0x27 &amp;&amp; ip
-filters IPv4 protocol encapsulated in PPPoE session id 0x27.
-geneve [vni]
-True if the packet is a Geneve packet (UDP port 6081). If the optional vni
-is specified, only true if the packet has the specified vni.
-Note that when the geneve keyword is encountered in
-an expression, it changes the decoding offsets for the remainder of
-the expression on the assumption that the packet is a Geneve packet.
-For example:
-geneve 0xb &amp;&amp; ip
-filters IPv4 protocol encapsulated in Geneve with VNI 0xb. This will
-match both IPv4 directly encapsulated in Geneve as well as IPv4 contained
-inside an Ethernet frame.
-iso proto protocol
-True if the packet is an OSI packet of protocol type protocol.
-Protocol can be a number or one of the names
-clnp, esis, or isis.
-clnp, esis, isis
-Abbreviations for:
-iso proto \protocol
-where protocol is one of the above protocols.
-l1, l2, iih, lsp, snp, csnp, psnp
-Abbreviations for IS-IS PDU types.
-vpi n
-True if the packet is an ATM packet, for SunATM on Solaris, with a
-virtual path identifier of
-n.
-vci n
-True if the packet is an ATM packet, for SunATM on Solaris, with a
-virtual channel identifier of
-n.
-lane
-True if the packet is an ATM packet, for SunATM on Solaris, and is
-an ATM LANE packet.
-Note that the first lane keyword encountered in an expression
-changes the tests done in the remainder of the expression
-on the assumption that the packet is either a LANE emulated Ethernet
-packet or a LANE LE Control packet.  If lane isn't specified, the
-tests are done under the assumption that the packet is an
-LLC-encapsulated packet.
-oamf4s
-True if the packet is an ATM packet, for SunATM on Solaris, and is
-a segment OAM F4 flow cell (VPI=0 &amp; VCI=3).
-oamf4e
-True if the packet is an ATM packet, for SunATM on Solaris, and is
-an end-to-end OAM F4 flow cell (VPI=0 &amp; VCI=4).
-oamf4
-True if the packet is an ATM packet, for SunATM on Solaris, and is
-a segment or end-to-end OAM F4 flow cell (VPI=0 &amp; (VCI=3 | VCI=4)).
-oam
-True if the packet is an ATM packet, for SunATM on Solaris, and is
-a segment or end-to-end OAM F4 flow cell (VPI=0 &amp; (VCI=3 | VCI=4)).
-metac
-True if the packet is an ATM packet, for SunATM on Solaris, and is
-on a meta signaling circuit (VPI=0 &amp; VCI=1).
-bcc
-True if the packet is an ATM packet, for SunATM on Solaris, and is
-on a broadcast signaling circuit (VPI=0 &amp; VCI=2).
-sc
-True if the packet is an ATM packet, for SunATM on Solaris, and is
-on a signaling circuit (VPI=0 &amp; VCI=5).
-ilmic
-True if the packet is an ATM packet, for SunATM on Solaris, and is
-on an ILMI circuit (VPI=0 &amp; VCI=16).
-connectmsg
-True if the packet is an ATM packet, for SunATM on Solaris, and is
-on a signaling circuit and is a Q.2931 Setup, Call Proceeding, Connect,
-Connect Ack, Release, or Release Done message.
-metaconnect
-True if the packet is an ATM packet, for SunATM on Solaris, and is
-on a meta signaling circuit and is a Q.2931 Setup, Call Proceeding, Connect,
-Release, or Release Done message.
-expr relop expr
-True if the relation holds, where relop is one of &gt;, &lt;, &gt;=, &lt;=, =,
-!=, and expr is an arithmetic expression composed of integer
-constants (expressed in standard C syntax), the normal binary operators
-[+, -, *, /, %, &amp;, |, ^, &lt;&lt;, &gt;&gt;], a length operator, and special packet data
-accessors.  Note that all comparisons are unsigned, so that, for example,
-0x80000000 and 0xffffffff are &gt; 0.
-The % and ^ operators are currently only supported for filtering in the
-kernel on Linux with 3.7 and later kernels; on all other systems, if
-those operators are used, filtering will be done in user mode, which
-will increase the overhead of capturing packets and may cause more
-packets to be dropped.
-To access data inside the packet, use the following syntax:
-proto [ expr : size ]
-Proto is one of ether, fddi, tr, wlan, ppp, slip, link,
-ip, arp, rarp, tcp, udp, icmp, ip6 or radio, and
-indicates the protocol layer for the index operation.
-(ether, fddi, wlan, tr, ppp, slip and link all refer to the
-link layer. radio refers to the &quot;radio header&quot; added to some
-802.11 captures.)
-Note that tcp, udp and other upper-layer protocol types only
-apply to IPv4, not IPv6 (this will be fixed in the future).
-The byte offset, relative to the indicated protocol layer, is
-given by expr.
-Size is optional and indicates the number of bytes in the
-field of interest; it can be either one, two, or four, and defaults to one.
-The length operator, indicated by the keyword len, gives the
-length of the packet.</code></pre>
-<p> For example, `<code>ether[</code>0<code>] &amp;</code> 1 <code>!=</code> 0&#8242; catches all multicast traffic. The expression `<code>ip[</code>0<code>] &amp;</code> 0xf <code>!=</code> 5&#8242; catches all IPv4 packets with options. The expression `<code>ip[</code>6:2<code>] &amp;</code> 0x1fff <code>=</code> 0&#8242; catches only unfragmented IPv4 datagrams and frag zero of fragmented IPv4 datagrams. This check is implicitly applied to the <code>tcp</code> and <code>udp</code> index operations. For instance, <code>tcp[</code>0<code>]</code> always means the first byte of the TCP <i>header</i>, and never means the first byte of an intervening fragment. Some offsets and field values may be expressed as names rather than as numeric values. The following protocol header field offsets are available: <code>icmptype</code> (ICMP type field), <code>icmp6type</code> (ICMPv6 type field), <code>icmpcode</code> (ICMP code field), <code>icmp6code</code> (ICMPv6 code field) and <code>tcpflags</code> (TCP flags field). The following ICMP type field values are available: <code>icmp-echoreply</code>, <code>icmp-unreach</code>, <code>icmp-sourcequench</code>, <code>icmp-redirect</code>, <code>icmp-echo</code>, <code>icmp-routeradvert</code>, <code>icmp-routersolicit</code>, <code>icmp-timxceed</code>, <code>icmp-paramprob</code>, <code>icmp-tstamp</code>, <code>icmp-tstampreply</code>, <code>icmp-ireq</code>, <code>icmp-ireqreply</code>, <code>icmp-maskreq</code>, <code>icmp-maskreply</code>. The following ICMPv6 type fields are available: <code>icmp6-destinationrunreach</code>, <code>icmp6-packettoobig</code>, <code>icmp6-timeexceeded</code>, <code>icmp6-parameterproblem</code>, <code>icmp6-echo</code>, <code>icmp6-echoreply</code>, <code>icmp6-multicastlistenerquery</code>, <code>icmp6-multicastlistenerreportv1</code>, <code>icmp6-multicastlistenerdone</code>, <code>icmp6-routersolicit</code>, <code>icmp6-routeradvert</code>, <code>icmp6-neighborsolicit</code>, <code>icmp6-neighboradvert</code>, <code>icmp6-redirect</code>, <code>icmp6-routerrenum</code>, <code>icmp6-nodeinformationquery</code>, <code>icmp6-nodeinformationresponse</code>, <code>icmp6-ineighbordiscoverysolicit</code>, <code>icmp6-ineighbordiscoveryadvert</code>, <code>icmp6-multicastlistenerreportv2</code>, <code>icmp6-homeagentdiscoveryrequest</code>, <code>icmp6-homeagentdiscoveryreply</code>, <code>icmp6-mobileprefixsolicit</code>, <code>icmp6-mobileprefixadvert</code>, <code>icmp6-certpathsolicit</code>, <code>icmp6-certpathadvert</code>, <code>icmp6-multicastrouteradvert</code>, <code>icmp6-multicastroutersolicit</code>, <code>icmp6-multicastrouterterm</code>. The following TCP flags field values are available: <code>tcp-fin</code>, <code>tcp-syn</code>, <code>tcp-rst</code>, <code>tcp-push</code>, <code>tcp-ack</code>, <code>tcp-urg</code>, <code>tcp-ece</code>, <code>tcp-cwr</code>.</dl>
-<p> Primitives may be combined using:</p>
-<dl>
-<dd>A parenthesized group of primitives and operators.</dd>
-<dd>Negation (`<code>!</code>&#8216; or `<code>not</code>&#8216;).</dd>
-<dd>Concatenation (`<code>&amp;&amp;</code>&#8216; or `<code>and</code>&#8216;).</dd>
-<dd>Alternation (`<code>||</code>&#8216; or `<code>or</code>&#8216;).</dd></dl>
-<p> Negation has the highest precedence. Alternation and concatenation have equal precedence and associate left to right. Note that explicit <code>and</code> tokens, not juxtaposition, are now required for concatenation. If an identifier is given without a keyword, the most recent keyword is assumed. For example, </p>
-<pre><code>not host</code> vs <code>and</code> ace</pre>
-<p>is short for </p>
-<pre><code>not host</code> vs <code>and host</code> ace</pre>
-<p>which should not be confused with </p>
-<pre><code>not (host </code>vs<code> or </code>ace<code>)</code></pre>
-<h2>Examples</h2>
-<p>To select all packets arriving at or departing from `sundown&#8217;:</p>
-<dl>
-<dd>
-<pre><code>host</code> sundown</pre>
-</dd></dl>
-<p> To select traffic between `helios&#8217; and either `hot&#8217; or `ace&#8217;:</p>
-<dl>
-<dd>
-<pre><code>host</code> helios <code>and (</code>hot <code>or</code> ace<code>)</code></pre>
-</dd></dl>
-<p> To select all IPv4 packets between `ace&#8217; and any host except `helios&#8217;:</p>
-<dl>
-<dd>
-<pre><code>ip host</code> ace <code>and not</code> helios</pre>
-</dd></dl>
-<p> To select all traffic between local hosts and hosts at Berkeley:</p>
-<dl>
-<dd>
-<pre><code>net</code> ucb-ether</pre>
-</dd></dl>
-<p> To select all FTP traffic through Internet gateway `snup&#8217;:</p>
-<dl>
-<dd>
-<pre><code>gateway</code> snup <code>and (port</code> ftp <code>or</code> ftp-data<code>)</code></pre>
-</dd></dl>
-<p> To select IPv4 traffic neither sourced from nor destined for local hosts (if you gateway to one other net, this stuff should never make it onto your local net).</p>
-<dl>
-<dd>
-<pre><code>ip and not net </code>localnet</pre>
-</dd></dl>
-<p> To select the start and end packets (the SYN and FIN packets) of each TCP conversation that involves a non-local host.</p>
-<dl>
-<dd>
-<pre><code>tcp[tcpflags] &amp; (tcp-syn|tcp-fin) !=</code> 0 <code>and not src and dst net</code> localnet</pre>
-</dd></dl>
-<p> To select the TCP packets with flags RST and ACK both set. (i.e. select only the RST and ACK flags in the flags field, and if the result is &quot;RST and ACK both set&quot;, match)</p>
-<dl>
-<dd>
-<pre><code>tcp[tcpflags] &amp; (tcp-rst|tcp-ack) == (tcp-rst|tcp-ack)</code></pre>
-</dd></dl>
-<p> To select all IPv4 HTTP packets to and from port 80, i.e. print only packets that contain data, not, for example, SYN and FIN packets and ACK-only packets. (IPv6 is left as an exercise for the reader.)</p>
-<dl>
-<dd>
-<pre><code>tcp port</code> 80 <code>and (((ip[</code>2:2<code>] - ((ip[</code>0<code>]&amp;</code>0xf<code>)&lt;&lt;</code>2<code>)) - ((tcp[</code>12<code>]&amp;</code>0xf0<code>)&gt;&gt;</code>2<code>)) != </code>0<code>)
-</code></pre>
-</dd></dl>
-<p> To select IPv4 packets longer than 576 bytes sent through gateway `snup&#8217;:</p>
-<dl>
-<dd>
-<pre><code>gateway</code> snup <code>and ip[</code>2:2<code>] &gt;</code> 576</pre>
-</dd></dl>
-<p> To select IPv4 broadcast or multicast packets that were <i>not</i> sent via Ethernet broadcast or multicast:</p>
-<dl>
-<dd>
-<pre><code>ether[</code>0<code>] &amp;</code> 1 <code>=</code> 0 <code>and ip[</code>16<code>] &gt;=</code> 224</pre>
-</dd></dl>
-<p> To select all ICMP packets that are not echo requests/replies (i.e., not ping packets):</p>
-<dl>
-<dd>
-<pre><code>icmp[icmptype] != icmp-echo and icmp[icmptype] != icmp-echoreply</code>
-<code>icmp6[icmp6type] != icmp6-echo and icmp6[icmp6type] != icmp6-echoreply</code></pre>
-</dd></dl>
-<h2>See Also</h2>
-<p><code>pcap</code>(3PCAP)</p>
-<h2>Bugs</h2>
-<p>To report a security issue please send an e-mail to security [at] tcpdump.org. To report bugs and other problems, contribute patches, request a feature, provide generic feedback etc please see the file <i>CONTRIBUTING.md</i> in the libpcap source tree root. Filter expressions on fields other than those in Token Ring headers will not correctly handle source-routed Token Ring packets. Filter expressions on fields other than those in 802.11 headers will not correctly handle 802.11 data packets with both To DS and From DS set. `<code>ip6 proto</code>&#8216; should chase header chain, but at this moment it does not. `<code>ip6 protochain</code>&#8216; is supplied for this behavior. For example, to match IPv6 fragments: `<code>ip6 protochain</code> 44&#8242; Arithmetic expression against transport layer headers, like <code>tcp[0]</code>, does not work against IPv6 packets. It only looks at IPv4 packets. </p>
+<p>pcap-filter – packet filter syntax</p> <h2>DESCRIPTION</h2>
+<p><b>pcap_compile</b>(3PCAP) is used to compile a string into a filter program. The resulting filter program can then be applied to some stream of packets to determine which packets will be supplied to <b>pcap_loop</b>(3PCAP), <b>pcap_dispatch</b>(3PCAP), <b>pcap_next</b>(3PCAP), or <b>pcap_next_ex</b>(3PCAP).</p>
+<p>The <i>filter expression</i> consists of one or more <i>primitives</i>. Primitives usually consist of an <i>id</i> (name or number) preceded by one or more qualifiers. There are three different kinds of qualifier:</p>
+<dl> 
+<dt><i>type</i></dt> 
+<dd><i>type</i> qualifiers say what kind of thing the id name or number refers to. Possible types are <b>host</b>, <b>net</b>, <b>port</b> and <b>portrange</b>. E.g., `<b>host</b> foo', `<b>net</b> 128.3', `<b>port</b> 20', `<b>portrange</b> 6000-6008'. If there is no type qualifier, <b>host</b> is assumed.</dd> 
+<dt><i>dir</i></dt> 
+<dd><i>dir</i> qualifiers specify a particular transfer direction to and/or from <i>id</i>. Possible directions are <b>src</b>, <b>dst</b>, <b>src or dst</b>, <b>src and dst</b>, <b>ra</b>, <b>ta</b>, <b>addr1</b>, <b>addr2</b>, <b>addr3</b>, and <b>addr4</b>. E.g., `<b>src</b> foo', `<b>dst net</b> 128.3', `<b>src or dst port</b> ftp-data'. If there is no dir qualifier, `<b>src or dst</b>' is assumed. The <b>ra</b>, <b>ta</b>, <b>addr1</b>, <b>addr2</b>, <b>addr3</b>, and <b>addr4</b> qualifiers are only valid for IEEE 802.11 Wireless LAN link layers.</dd> 
+<dt><i>proto</i></dt> 
+<dd><i>proto</i> qualifiers restrict the match to a particular protocol. Possible protocols are: <b>ether</b>, <b>fddi</b>, <b>tr</b>, <b>wlan</b>, <b>ip</b>, <b>ip6</b>, <b>arp</b>, <b>rarp</b>, <b>decnet</b>, <b>sctp</b>, <b>tcp</b> and <b>udp</b>. E.g., `<b>ether src</b> foo', `<b>arp net</b> 128.3', `<b>tcp port</b> 21', `<b>udp portrange</b> 7000-7009', `<b>wlan addr2</b> 0:2:3:4:5:6'. If there is no <i>proto</i> qualifier, all protocols consistent with the type are assumed. E.g., `<b>src</b> foo' means `<b>(ip6 or ip or arp or rarp) src</b> foo', `<b>net</b> bar' means `<b>(ip or arp or rarp) net</b> bar' and `<b>port</b> 53' means `<b>(tcp or udp or sctp) port</b> 53' (note that these examples use invalid syntax to illustrate the principle).</dd>
+</dl>
+<p>[<b>fddi</b> is actually an alias for <b>ether</b>; the parser treats them identically as meaning ``the data link level used on the specified network interface''. FDDI headers contain Ethernet-like source and destination addresses, and often contain Ethernet-like packet types, so you can filter on these FDDI fields just as with the analogous Ethernet fields. FDDI headers also contain other fields, but you cannot name them explicitly in a filter expression.</p>
+<p>Similarly, <b>tr</b> and <b>wlan</b> are aliases for <b>ether</b>; the previous paragraph's statements about FDDI headers also apply to Token Ring and 802.11 wireless LAN headers. For 802.11 headers, the destination address is the DA field and the source address is the SA field; the BSSID, RA, and TA fields aren't tested.]</p>
+<p>In addition to the above, there are some special `primitive' keywords that don't follow the pattern: <b>gateway</b>, <b>broadcast</b>, <b>less</b>, <b>greater</b> and arithmetic expressions. All of these are described below.</p>
+<p>More complex filter expressions are built up by using the words <b>and</b>, <b>or</b> and <b>not</b> (or equivalently: `<b>&amp;&amp;</b>', `<b>||</b>' and `<b>!</b>' respectively) to combine primitives. E.g., `<b>host</b> foo <b>and not port</b> ftp <b>and not port</b> ftp-data'. To save typing, identical qualifier lists can be omitted. E.g., `<b>tcp dst port</b> ftp <b>or</b> ftp-data <b>or</b> domain' is exactly the same as `<b>tcp dst port</b> ftp <b>or tcp dst port</b> ftp-data <b>or tcp dst port</b> domain'.</p>
+<p>Allowable primitives are:</p>
+<dl> 
+<dt><b>dst host </b><i>hostnameaddr</i></dt> 
+<dd>True if the IPv4/v6 destination field of the packet is <i>hostnameaddr</i>, which may be either an address or a name.</dd> 
+<dt><b>src host </b><i>hostnameaddr</i></dt> 
+<dd>True if the IPv4/v6 source field of the packet is <i>hostnameaddr</i>.</dd> 
+<dt><b>host </b><i>hostnameaddr</i><b></b></dt> 
+<dd>True if either the IPv4/v6 source or destination of the packet is <i>hostnameaddr</i>.</dd> 
+ 
+<dd>Any of the above host expressions can be prepended with the keywords, <b>ip</b>, <b>arp</b>, <b>rarp</b>, or <b>ip6</b> as in: <br/> <pre><b>ip host </b><i>hostnameaddr</i></pre> which is equivalent to: <br/> <pre><b>ether proto \</b>ip <b>and host </b><i>hostnameaddr</i></pre> If <i>hostnameaddr</i> is a name with multiple IPv4/v6 addresses, each address will be checked for a match.</dd> 
+<dt><b>ether dst </b><i>ethernameaddr</i><b></b></dt> 
+<dd>True if the Ethernet destination address is <i>ethernameaddr</i>. <i>ethernameaddr</i> may be either a name from /etc/ethers or a numerical MAC address of the form &quot;xx:xx:xx:xx:xx:xx&quot;, &quot;xx.xx.xx.xx.xx.xx&quot;, &quot;xx-xx-xx-xx-xx-xx&quot;, &quot;xxxx.xxxx.xxxx&quot;, &quot;xxxxxxxxxxxx&quot;, or various mixes of ':', '.', and '-', where each &quot;x&quot; is a hex digit (0-9, a-f, or A-F).</dd> 
+<dt><b>ether src </b><i>ethernameaddr</i><b></b></dt> 
+<dd>True if the Ethernet source address is <i>ethernameaddr</i>.</dd> 
+<dt><b>ether host </b><i>ethernameaddr</i><b></b></dt> 
+<dd>True if either the Ethernet source or destination address is <i>ethernameaddr</i>.</dd> 
+<dt><b>gateway</b> <i>host</i></dt> 
+<dd>True if the packet used <i>host</i> as a gateway. I.e., the Ethernet source or destination address was <i>host</i> but neither the IP source nor the IP destination was <i>host</i>. <i>Host</i> must be a name and must be found both by the machine's host-name-to-IP-address resolution mechanisms (host name file, DNS, NIS, etc.) and by the machine's host-name-to-Ethernet-address resolution mechanism (/etc/ethers, etc.). (An equivalent expression is <br/> <pre><b>ether host </b><i>ethernameaddr </i><b>and not host </b><i>hostnameaddr</i></pre> which can be used with either names or numbers for <i>hostnameaddr / ethernameaddr</i>.) This syntax does not work in IPv6-enabled configuration at this moment.</dd> 
+<dt><b>dst net </b><i>netnameaddr</i></dt> 
+<dd>True if the IPv4/v6 destination address of the packet has a network number of <i>netnameaddr</i>. <i>Net</i> may be either a name from the networks database (/etc/networks, etc.) or a network number. An IPv4 network number can be written as a dotted quad (e.g., 192.168.1.0), dotted triple (e.g., 192.168.1), dotted pair (e.g, 172.16), or single number (e.g., 10); the netmask is 255.255.255.255 for a dotted quad (which means that it's really a host match), 255.255.255.0 for a dotted triple, 255.255.0.0 for a dotted pair, or 255.0.0.0 for a single number. An IPv6 network number must be written out fully; the netmask is ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff, so IPv6 &quot;network&quot; matches are really always host matches, and a network match requires a netmask length.</dd> 
+<dt><b>src net </b><i>netnameaddr</i></dt> 
+<dd>True if the IPv4/v6 source address of the packet has a network number of <i>netnameaddr</i>.</dd> 
+<dt><b>net </b><i>netnameaddr</i></dt> 
+<dd>True if either the IPv4/v6 source or destination address of the packet has a network number of <i>netnameaddr</i>.</dd> 
+<dt><b>net </b><i>netaddr</i> <b>mask </b><i>netmask</i></dt> 
+<dd>True if the IPv4 address matches <i>netaddr</i> with the specific <i>netmask</i>. May be qualified with <b>src</b> or <b>dst</b>. Note that this syntax is not valid for IPv6 <i>netaddr</i>.</dd> 
+<dt><b>net </b><i>netaddr</i>/<i>len</i></dt> 
+<dd>True if the IPv4/v6 address matches <i>netaddr</i> with a netmask <i>len</i> bits wide. May be qualified with <b>src</b> or <b>dst</b>.</dd> 
+<dt><b>dst port </b><i>portnamenum</i></dt> 
+<dd>True if the packet is IPv4/v6 TCP, UDP or SCTP and has a destination port value of <i>portnamenum</i>. The <i>portnamenum</i> can be a number or a name used in /etc/services (see <b>tcp</b>(4P) and <b>udp</b>(4P)). If a name is used, both the port number and protocol are checked. If a number or ambiguous name is used, only the port number is checked (e.g., `<b>dst port</b> 513' will print both tcp/login traffic and udp/who traffic, and `<b>port</b> domain' will print both tcp/domain and udp/domain traffic).</dd> 
+<dt><b>src port </b><i>portnamenum</i></dt> 
+<dd>True if the packet has a source port value of <i>portnamenum</i>.</dd> 
+<dt><b>port </b><i>portnamenum</i></dt> 
+<dd>True if either the source or destination port of the packet is <i>portnamenum</i>.</dd> 
+<dt><b>dst portrange </b><i>portnamenum1-portnamenum2</i></dt> 
+<dd>True if the packet is IPv4/v6 TCP, UDP or SCTP and has a destination port value between <i>portnamenum1</i> and <i>portnamenum2</i> (both inclusive). <i>portnamenum1</i> and <i>portnamenum2</i> are interpreted in the same fashion as the <i>portnamenum</i> parameter for <b>port</b>.</dd> 
+<dt><b>src portrange </b><i>portnamenum1-portnamenum2</i></dt> 
+<dd>True if the packet has a source port value between <i>portnamenum1</i> and <i>portnamenum2</i> (both inclusive).</dd> 
+<dt><b>portrange </b><i>portnamenum1-portnamenum2</i></dt> 
+<dd>True if either the source or destination port of the packet is between <i>portnamenum1</i> and <i>portnamenum2</i> (both inclusive).</dd> 
+ 
+<dd>Any of the above port or port range expressions can be prepended with the keywords, <b>tcp</b>, <b>udp</b> or <b>sctp</b>, as in: <br/> <pre><b>tcp src port </b><i>portnamenum</i></pre> which matches only TCP packets whose source port is <i>portnamenum</i>.</dd> 
+<dt><b>less </b><i>length</i></dt> 
+<dd>True if the packet has a length less than or equal to <i>length</i>. This is equivalent to: <br/> <pre><b>len &lt;= </b><i>length</i><b></b></pre> </dd> 
+<dt><b>greater </b><i>length</i></dt> 
+<dd>True if the packet has a length greater than or equal to <i>length</i>. This is equivalent to: <br/> <pre><b>len &gt;= </b><i>length</i><b></b></pre> </dd> 
+<dt><b>ip proto </b><i>protocol</i></dt> 
+<dd>True if the packet is an IPv4 packet (see <b>ip</b>(4P)) of protocol type <i>protocol</i>. <i>Protocol</i> can be a number or one of the names recognized by <b><a href="/docs/linux/man/3-getprotobyname/">getprotobyname</a></b>(3) (as in e.g. `<b><a href="/docs/linux/man/1-getent/">getent</a></b>(1) protocols'), typically from an entry in <i>/etc/protocols</i>, for example: <b>ah</b>, <b>esp</b>, <b>eigrp</b> (only in Linux, FreeBSD, NetBSD, DragonFly BSD, and macOS), <b>icmp</b>, <b>igmp</b>, <b>igrp</b> (only in OpenBSD), <b>pim</b>, <b>sctp</b>, <b>tcp</b>, <b>udp</b> or <b>vrrp</b>. Note that most of these example identifiers are also keywords and must be escaped via backslash (\). Note that this primitive does not chase the protocol header chain.</dd> 
+<dt><b>icmp</b></dt> 
+<dd>Abbreviation for: <br/> <pre><b>ip proto</b> 1</pre> </dd> 
+<dt><b>ip6 proto </b><i>protocol</i></dt> 
+<dd>True if the packet is an IPv6 packet of protocol type <i>protocol</i>. (See `<b>ip proto</b>' above for the meaning of <i>protocol</i>.) Note that the IPv6 variant of ICMP uses a different protocol number, named <b>ipv6-icmp</b>. Note that this primitive does not chase the protocol header chain.</dd> 
+<dt><b>icmp6</b></dt> 
+<dd>Abbreviation for: <br/> <pre><b>ip6 proto</b> 58</pre> </dd> 
+<dt><b>proto </b><i>protocol</i></dt> 
+<dd>True if the packet is an IPv4 or IPv6 packet of protocol type <i>protocol</i>. (See `<b>ip proto</b>' above for the meaning of <i>protocol</i>.) Note that this primitive does not chase the protocol header chain.</dd> 
+<dt><b>ah</b>, <b>esp</b>, <b>pim</b>, <b>sctp</b>, <b>tcp</b>, <b>udp</b></dt> 
+<dd>Abbreviations for: <br/> <pre><b>proto \</b><i>protocol</i></pre> where <i>protocol</i> is one of the above protocols.</dd> 
+<dt><b>ip6 protochain </b><i>protocol</i></dt> 
+<dd>True if the packet is IPv6 packet, and contains protocol header with type <i>protocol</i> in its protocol header chain. (See `<b>ip proto</b>' above for the meaning of <i>protocol</i>.) For example, <br/> <pre><b>ip6 protochain</b> 6</pre> matches any IPv6 packet with TCP protocol header in the protocol header chain. The packet may contain, for example, authentication header, routing header, or hop-by-hop option header, between IPv6 header and TCP header. The BPF code emitted by this primitive is complex and cannot be optimized by the BPF optimizer code, and is not supported by filter engines in the kernel, so this can be somewhat slow, and may cause more packets to be dropped.</dd> 
+<dt><b>ip protochain </b><i>protocol</i></dt> 
+<dd>Equivalent to <b>ip6 protochain </b><i>protocol</i>, but this is for IPv4. (See `<b>ip proto</b>' above for the meaning of <i>protocol</i>.)</dd> 
+<dt><b>protochain </b><i>protocol</i></dt> 
+<dd>True if the packet is an IPv4 or IPv6 packet of protocol type <i>protocol</i>. (See `<b>ip proto</b>' above for the meaning of <i>protocol</i>.) Note that this primitive chases the protocol header chain.</dd> 
+<dt><b>ether broadcast</b></dt> 
+<dd>True if the packet is an Ethernet broadcast packet. The <b>ether</b> keyword is optional.</dd> 
+<dt><b>ip broadcast</b></dt> 
+<dd>True if the packet is an IPv4 broadcast packet. It checks for both the all-zeroes and all-ones broadcast conventions, and looks up the subnet mask on the interface on which the capture is being done.</dd> 
+ 
+<dd>If the subnet mask of the interface on which the capture is being done is not available, either because the interface on which capture is being done has no netmask or because the capture is being done on the Linux &quot;any&quot; interface, which can capture on more than one interface, this check will not work correctly.</dd> 
+<dt><b>ether multicast</b></dt> 
+<dd>True if the packet is an Ethernet multicast packet. The <b>ether</b> keyword is optional. This is shorthand for `<b>ether[</b>0<b>] &amp; </b>1<b> != </b>0'.</dd> 
+<dt><b>ip multicast</b></dt> 
+<dd>True if the packet is an IPv4 multicast packet.</dd> 
+<dt><b>ip6 multicast</b></dt> 
+<dd>True if the packet is an IPv6 multicast packet.</dd> 
+<dt><b>ether proto </b><i>protocol</i></dt> 
+<dd>True if the packet is of ether type <i>protocol</i>. <i>Protocol</i> can be a number or one of the names <b>aarp</b>, <b>arp</b>, <b>atalk</b>, <b>decnet</b>, <b>ip</b>, <b>ip6</b>, <b>ipx</b>, <b>iso</b>, <b>lat</b>, <b>loopback</b>, <b>mopdl</b>, <b>moprc</b>, <b>netbeui</b>, <b>rarp</b>, <b>sca</b> or <b>stp</b>. Note these identifiers (except <b>loopback</b>) are also keywords and must be escaped via backslash (\).</dd> 
+ 
+<dd>[In the case of FDDI (e.g., `<b>fddi proto \arp</b>'), Token Ring (e.g., `<b>tr proto \arp</b>'), and IEEE 802.11 wireless LANs (e.g., `<b>wlan proto \arp</b>'), for most of those protocols, the protocol identification comes from the 802.2 Logical Link Control (LLC) header, which is usually layered on top of the FDDI, Token Ring, or 802.11 header.</dd> 
+ 
+<dd>When filtering for most protocol identifiers on FDDI, Token Ring, or 802.11, the filter checks only the protocol ID field of an LLC header in so-called SNAP format with an Organizational Unit Identifier (OUI) of 0x000000, for encapsulated Ethernet; it doesn't check whether the packet is in SNAP format with an OUI of 0x000000. The exceptions are:</dd>
+</dl> <dl> 
+<dt><b>iso</b></dt> 
+<dd>the filter checks the DSAP (Destination Service Access Point) and SSAP (Source Service Access Point) fields of the LLC header;</dd> 
+<dt><b>stp</b> and <b>netbeui</b></dt> 
+<dd>the filter checks the DSAP of the LLC header;</dd> 
+<dt><b>atalk</b></dt> 
+<dd>the filter checks for a SNAP-format packet with an OUI of 0x080007 and the AppleTalk etype.</dd>
+<dd>In the case of Ethernet, the filter checks the Ethernet type field for most of those protocols. The exceptions are:</dd></dl> <dl> 
+<dt><b>iso</b>, <b>stp</b>, and <b>netbeui</b></dt> 
+<dd>the filter checks for an 802.3 frame and then checks the LLC header as it does for FDDI, Token Ring, and 802.11;</dd> 
+<dt><b>atalk</b></dt> 
+<dd>the filter checks both for the AppleTalk etype in an Ethernet frame and for a SNAP-format packet as it does for FDDI, Token Ring, and 802.11;</dd> 
+<dt><b>aarp</b></dt> 
+<dd>the filter checks for the AppleTalk ARP etype in either an Ethernet frame or an 802.2 SNAP frame with an OUI of 0x000000;</dd> 
+<dt><b>ipx</b></dt> 
+<dd>the filter checks for the IPX etype in an Ethernet frame, the IPX DSAP in the LLC header, the 802.3-with-no-LLC-header encapsulation of IPX, and the IPX etype in a SNAP frame.</dd>
+</dl> <dl> 
+<dt><b>ip</b>, <b>ip6</b>, <b>arp</b>, <b>rarp</b>, <b>atalk</b>, <b>aarp</b>, <b>decnet</b>, <b>iso</b>, <b>stp</b>, <b>ipx</b>, <b>netbeui</b></dt> 
+<dd>Abbreviations for: <br/> <pre><b>ether proto \</b><i>protocol</i></pre> where <i>protocol</i> is one of the above protocols.</dd> 
+<dt><b>lat</b>, <b>moprc</b>, <b>mopdl</b></dt> 
+<dd>Abbreviations for: <br/> <pre><b>ether proto \</b><i>protocol</i></pre> where <i>protocol</i> is one of the above protocols. Note that not all applications using <b>pcap</b>(3PCAP) currently know how to parse these protocols.</dd> 
+<dt><b>decnet src </b><i>decnetaddr</i></dt> 
+<dd>True if the DECnet source address is <i>decnetaddr</i>, which may be an address of the form ``10.123'', or a DECnet host name. [DECnet host name support is only available on ULTRIX systems that are configured to run DECnet.]</dd> 
+<dt><b>decnet dst </b><i>decnetaddr</i></dt> 
+<dd>True if the DECnet destination address is <i>decnetaddr</i>.</dd> 
+<dt><b>decnet host </b><i>decnetaddr</i></dt> 
+<dd>True if either the DECnet source or destination address is <i>decnetaddr</i>.</dd> 
+<dt><b>llc</b></dt> 
+<dd>True if the packet has an 802.2 LLC header. This includes:</dd> 
+ 
+<dd>Ethernet packets with a length field rather than a type field that aren't raw NetWare-over-802.3 packets;</dd> 
+ 
+<dd>IEEE 802.11 data packets;</dd> 
+ 
+<dd>Token Ring packets (no check is done for LLC frames);</dd> 
+ 
+<dd>FDDI packets (no check is done for LLC frames);</dd> 
+ 
+<dd>LLC-encapsulated ATM packets, for SunATM on Solaris.</dd> 
+<dt><b>llc</b> <i>type</i></dt> 
+<dd>True if the packet has an 802.2 LLC header and has the specified <i>type</i>. <i>type</i> can be one of:</dd>
+</dl> <dl> 
+<dt><b>i</b></dt> 
+<dd>Information (I) PDUs</dd> 
+<dt><b>s</b></dt> 
+<dd>Supervisory (S) PDUs</dd> 
+<dt><b>u</b></dt> 
+<dd>Unnumbered (U) PDUs</dd> 
+<dt><b>rr</b></dt> 
+<dd>Receiver Ready (RR) S PDUs</dd> 
+<dt><b>rnr</b></dt> 
+<dd>Receiver Not Ready (RNR) S PDUs</dd> 
+<dt><b>rej</b></dt> 
+<dd>Reject (REJ) S PDUs</dd> 
+<dt><b>ui</b></dt> 
+<dd>Unnumbered Information (UI) U PDUs</dd> 
+<dt><b>ua</b></dt> 
+<dd>Unnumbered Acknowledgment (UA) U PDUs</dd> 
+<dt><b>disc</b></dt> 
+<dd>Disconnect (DISC) U PDUs</dd> 
+<dt><b>sabme</b></dt> 
+<dd>Set Asynchronous Balanced Mode Extended (SABME) U PDUs</dd> 
+<dt><b>test</b></dt> 
+<dd>Test (TEST) U PDUs</dd> 
+<dt><b>xid</b></dt> 
+<dd>Exchange Identification (XID) U PDUs</dd> 
+<dt><b>frmr</b></dt> 
+<dd>Frame Reject (FRMR) U PDUs</dd>
+</dl> <dl> 
+<dt><b>inbound</b></dt> 
+<dd>Packet was received by the host performing the capture rather than being sent by that host. This is only supported for certain link-layer types, such as SLIP and the ``cooked'' Linux capture mode used for the ``any'' device and for some other device types.</dd> 
+<dt><b>outbound</b></dt> 
+<dd>Packet was sent by the host performing the capture rather than being received by that host. This is only supported for certain link-layer types, such as SLIP and the ``cooked'' Linux capture mode used for the ``any'' device and for some other device types.</dd> 
+<dt><b>ifindex </b><i>interface_index</i></dt> 
+<dd>True if the packet was logged via the specified interface (applies only to packets logged by the Linux &quot;any&quot; cooked v2 interface).</dd> 
+<dt><b>ifname </b><i>interface</i></dt> 
+<dd>True if the packet was logged as coming from the specified interface (applies only to packets logged by OpenBSD's or FreeBSD's <b>pf</b>(4)).</dd> 
+<dt><b>on </b><i>interface</i></dt> 
+<dd>Synonymous with the <b>ifname</b> modifier.</dd> 
+<dt><b>rnr </b><i>num</i></dt> 
+<dd>True if the packet was logged as matching the specified PF rule number (applies only to packets logged by OpenBSD's or FreeBSD's <b>pf</b>(4)).</dd> 
+<dt><b>rulenum </b><i>num</i></dt> 
+<dd>Synonymous with the <b>rnr</b> modifier.</dd> 
+<dt><b>reason </b><i>code</i></dt> 
+<dd>True if the packet was logged with the specified PF reason code. The known codes are: <b>match</b>, <b>bad-offset</b>, <b>fragment</b>, <b>short</b>, <b>normalize</b>, and <b>memory</b> (applies only to packets logged by OpenBSD's or FreeBSD's <b>pf</b>(4)).</dd> 
+<dt><b>rset </b><i>name</i></dt> 
+<dd>True if the packet was logged as matching the specified PF ruleset name of an anchored ruleset (applies only to packets logged by OpenBSD's or FreeBSD's <b>pf</b>(4)).</dd> 
+<dt><b>ruleset </b><i>name</i></dt> 
+<dd>Synonymous with the <b>rset</b> modifier.</dd> 
+<dt><b>srnr </b><i>num</i></dt> 
+<dd>True if the packet was logged as matching the specified PF rule number of an anchored ruleset (applies only to packets logged by OpenBSD's or FreeBSD's <b>pf</b>(4)).</dd> 
+<dt><b>subrulenum </b><i>num</i></dt> 
+<dd>Synonymous with the <b>srnr</b> modifier.</dd> 
+<dt><b>action </b><i>act</i></dt> 
+<dd>True if PF took the specified action when the packet was logged. Known actions are: <b>pass</b> and <b>block</b> and, with later versions of <b>pf</b>(4), <b>nat</b>, <b>rdr</b>, <b>binat</b> and <b>scrub</b> (applies only to packets logged by OpenBSD's or FreeBSD's <b>pf</b>(4)).</dd> 
+<dt><b>wlan ra </b><i>ehost</i></dt> 
+<dd>True if the IEEE 802.11 RA is <i>ehost</i>. The RA field is used in all frames except for management frames.</dd> 
+<dt><b>wlan ta </b><i>ehost</i></dt> 
+<dd>True if the IEEE 802.11 TA is <i>ehost</i>. The TA field is used in all frames except for management frames and CTS (Clear To Send) and ACK (Acknowledgment) control frames.</dd> 
+<dt><b>wlan addr1 </b><i>ehost</i></dt> 
+<dd>True if the first IEEE 802.11 address is <i>ehost</i>.</dd> 
+<dt><b>wlan addr2 </b><i>ehost</i></dt> 
+<dd>True if the second IEEE 802.11 address, if present, is <i>ehost</i>. The second address field is used in all frames except for CTS (Clear To Send) and ACK (Acknowledgment) control frames.</dd> 
+<dt><b>wlan addr3 </b><i>ehost</i></dt> 
+<dd>True if the third IEEE 802.11 address, if present, is <i>ehost</i>. The third address field is used in management and data frames, but not in control frames.</dd> 
+<dt><b>wlan addr4 </b><i>ehost</i></dt> 
+<dd>True if the fourth IEEE 802.11 address, if present, is <i>ehost</i>. The fourth address field is only used for WDS (Wireless Distribution System) frames.</dd> 
+<dt><b>type </b><i>wlan_type</i></dt> 
+<dd>True if the IEEE 802.11 frame type matches the specified <i>wlan_type</i>. Valid <i>wlan_type</i>s are: <b>mgt</b>, <b>ctl</b> and <b>data</b>.</dd> 
+<dt><b>type </b><i>wlan_type </i><b>subtype </b><i>wlan_subtype</i></dt> 
+<dd>True if the IEEE 802.11 frame type matches the specified <i>wlan_type</i> and frame subtype matches the specified <i>wlan_subtype</i>.</dd> 
+ 
+<dd>If the specified <i>wlan_type</i> is <b>mgt</b>, then valid <i>wlan_subtype</i>s are: <b>assoc-req</b>, <b>assoc-resp</b>, <b>reassoc-req</b>, <b>reassoc-resp</b>, <b>probe-req</b>, <b>probe-resp</b>, <b>beacon</b>, <b>atim</b>, <b>disassoc</b>, <b>auth</b> and <b>deauth</b>.</dd> 
+ 
+<dd>If the specified <i>wlan_type</i> is <b>ctl</b>, then valid <i>wlan_subtype</i>s are: <b>ps-poll</b>, <b>rts</b>, <b>cts</b>, <b>ack</b>, <b>cf-end</b> and <b>cf-end-ack</b>.</dd> 
+ 
+<dd>If the specified <i>wlan_type</i> is <b>data</b>, then valid <i>wlan_subtype</i>s are: <b>data</b>, <b>data-cf-ack</b>, <b>data-cf-poll</b>, <b>data-cf-ack-poll</b>, <b>null</b>, <b>cf-ack</b>, <b>cf-poll</b>, <b>cf-ack-poll</b>, <b>qos-data</b>, <b>qos-data-cf-ack</b>, <b>qos-data-cf-poll</b>, <b>qos-data-cf-ack-poll</b>, <b>qos</b>, <b>qos-cf-poll</b> and <b>qos-cf-ack-poll</b>.</dd> 
+<dt><b>subtype </b><i>wlan_subtype</i></dt> 
+<dd>True if the IEEE 802.11 frame subtype matches the specified <i>wlan_subtype</i> and frame has the type to which the specified <i>wlan_subtype</i> belongs.</dd> 
+<dt><b>dir </b><i>direction</i></dt> 
+<dd>True if the IEEE 802.11 frame direction matches the specified <i>direction</i>. Valid directions are: <b>nods</b>, <b>tods</b>, <b>fromds</b>, <b>dstods</b>, or a numeric value.</dd> 
+<dt><b>vlan </b><i>[vlan_id]</i></dt> 
+<dd>True if the packet is an IEEE 802.1Q VLAN packet. If the optional <i>vlan_id</i> is specified, only true if the packet has the specified <i>vlan_id</i>. Note that the first <b>vlan</b> keyword encountered in an expression changes the decoding offsets for the remainder of the expression on the assumption that the packet is a VLAN packet. The `<b>vlan</b> <b></b><i>[vlan_id]</i>` keyword may be used more than once, to filter on VLAN hierarchies. Each use of that keyword increments the filter offsets by 4.</dd> 
+ 
+<dd>For example: <br/> <pre><b>vlan</b> 100 <b>&amp;&amp; vlan</b> 200</pre> filters on VLAN 200 encapsulated within VLAN 100, and <br/> <pre><b>vlan &amp;&amp; vlan </b>300 <b>&amp;&amp; ip</b></pre> filters IPv4 protocol encapsulated in VLAN 300 encapsulated within any higher order VLAN.</dd> 
+<dt><b>mpls </b><i>[label_num]</i></dt> 
+<dd>True if the packet is an MPLS packet. If the optional <i>label_num</i> is specified, only true if the packet has the specified <i>label_num</i>. Note that the first <b>mpls</b> keyword encountered in an expression changes the decoding offsets for the remainder of the expression on the assumption that the packet is a MPLS-encapsulated IP packet. The `<b>mpls </b><i>[label_num]</i>` keyword may be used more than once, to filter on MPLS hierarchies. Each use of that keyword increments the filter offsets by 4.</dd> 
+ 
+<dd>For example: <br/> <pre><b>mpls</b> 100000 <b>&amp;&amp; mpls</b> 1024</pre> filters packets with an outer label of 100000 and an inner label of 1024, and <br/> <pre><b>mpls &amp;&amp; mpls</b> 1024 <b>&amp;&amp; host</b> 192.9.200.1</pre> filters packets to or from 192.9.200.1 with an inner label of 1024 and any outer label.</dd> 
+<dt><b>pppoed</b></dt> 
+<dd>True if the packet is a PPP-over-Ethernet Discovery packet (Ethernet type 0x8863).</dd> 
+<dt><b>pppoes </b><i>[session_id]</i></dt> 
+<dd>True if the packet is a PPP-over-Ethernet Session packet (Ethernet type 0x8864). If the optional <i>session_id</i> is specified, only true if the packet has the specified <i>session_id</i>. Note that the first <b>pppoes</b> keyword encountered in an expression changes the decoding offsets for the remainder of the expression on the assumption that the packet is a PPPoE session packet.</dd> 
+ 
+<dd>For example: <br/> <pre><b>pppoes</b> 0x27 <b>&amp;&amp; ip</b></pre> filters IPv4 protocol encapsulated in PPPoE session id 0x27.</dd> 
+<dt><b>geneve </b><i>[vni]</i></dt> 
+<dd>True if the packet is a Geneve packet (UDP port 6081). If the optional <i>vni</i> is specified, only true if the packet has the specified <i>vni</i>. Note that when the <b>geneve</b> keyword is encountered in an expression, it changes the decoding offsets for the remainder of the expression on the assumption that the packet is a Geneve packet.</dd> 
+ 
+<dd>For example: <br/> <pre><b>geneve</b> 0xb <b>&amp;&amp; ip</b></pre> filters IPv4 protocol encapsulated in Geneve with VNI 0xb. This will match both IPv4 directly encapsulated in Geneve as well as IPv4 contained inside an Ethernet frame.</dd> 
+<dt><b>iso proto </b><i>protocol</i></dt> 
+<dd>True if the packet is an OSI packet of protocol type <i>protocol</i>. <i>Protocol</i> can be a number or one of the names <b>clnp</b>, <b>esis</b>, or <b>isis</b>.</dd> 
+<dt><b>clnp</b>, <b>esis</b>, <b>isis</b></dt> 
+<dd>Abbreviations for: <br/> <pre><b>iso proto \</b><i>protocol</i></pre> where <i>protocol</i> is one of the above protocols.</dd> 
+<dt><b>l1</b>, <b>l2</b>, <b>iih</b>, <b>lsp</b>, <b>snp</b>, <b>csnp</b>, <b>psnp</b></dt> 
+<dd>Abbreviations for IS-IS PDU types.</dd> 
+<dt><b>vpi</b> <i>n</i></dt> 
+<dd>True if the packet is an ATM packet, for SunATM on Solaris, with a virtual path identifier of <i>n</i>.</dd> 
+<dt><b>vci</b> <i>n</i></dt> 
+<dd>True if the packet is an ATM packet, for SunATM on Solaris, with a virtual channel identifier of <i>n</i>.</dd> 
+<dt><b>lane</b></dt> 
+<dd>True if the packet is an ATM packet, for SunATM on Solaris, and is an ATM LANE packet. Note that the first <b>lane</b> keyword encountered in an expression changes the tests done in the remainder of the expression on the assumption that the packet is either a LANE emulated Ethernet packet or a LANE LE Control packet. If <b>lane</b> isn't specified, the tests are done under the assumption that the packet is an LLC-encapsulated packet.</dd> 
+<dt><b>oamf4s</b></dt> 
+<dd>True if the packet is an ATM packet, for SunATM on Solaris, and is a segment OAM F4 flow cell (VPI=0 &amp; VCI=3).</dd> 
+<dt><b>oamf4e</b></dt> 
+<dd>True if the packet is an ATM packet, for SunATM on Solaris, and is an end-to-end OAM F4 flow cell (VPI=0 &amp; VCI=4).</dd> 
+<dt><b>oamf4</b></dt> 
+<dd>True if the packet is an ATM packet, for SunATM on Solaris, and is a segment or end-to-end OAM F4 flow cell (VPI=0 &amp; (VCI=3 | VCI=4)).</dd> 
+<dt><b>oam</b></dt> 
+<dd>True if the packet is an ATM packet, for SunATM on Solaris, and is a segment or end-to-end OAM F4 flow cell (VPI=0 &amp; (VCI=3 | VCI=4)).</dd> 
+<dt><b>metac</b></dt> 
+<dd>True if the packet is an ATM packet, for SunATM on Solaris, and is on a meta signaling circuit (VPI=0 &amp; VCI=1).</dd> 
+<dt><b>bcc</b></dt> 
+<dd>True if the packet is an ATM packet, for SunATM on Solaris, and is on a broadcast signaling circuit (VPI=0 &amp; VCI=2).</dd> 
+<dt><b>sc</b></dt> 
+<dd>True if the packet is an ATM packet, for SunATM on Solaris, and is on a signaling circuit (VPI=0 &amp; VCI=5).</dd> 
+<dt><b>ilmic</b></dt> 
+<dd>True if the packet is an ATM packet, for SunATM on Solaris, and is on an ILMI circuit (VPI=0 &amp; VCI=16).</dd> 
+<dt><b>connectmsg</b></dt> 
+<dd>True if the packet is an ATM packet, for SunATM on Solaris, and is on a signaling circuit and is a Q.2931 Setup, Call Proceeding, Connect, Connect Ack, Release, or Release Done message.</dd> 
+<dt><b>metaconnect</b></dt> 
+<dd>True if the packet is an ATM packet, for SunATM on Solaris, and is on a meta signaling circuit and is a Q.2931 Setup, Call Proceeding, Connect, Release, or Release Done message.</dd> 
+<dt><i>expr1 relop expr2</i></dt> 
+<dd>True if the relation holds. <i>Relop</i> is one of {<b>&gt;</b>, <b>&lt;</b>, <b>&gt;=</b>, <b>&lt;=</b>, <b>=</b>, <b>==</b>, <b>!=</b>} (where <b>=</b> means the same as <b>==</b>). Each of <i>expr1</i> and <i>expr2</i> is an arithmetic expression composed of integer constants (expressed in standard C syntax), the normal binary operators {<b>+</b>, <b>-</b>, <b>*</b>, <b>/</b>, <b>%</b>, <b>&amp;</b>, <b>|</b>, <b>^</b>, <b>&lt;&lt;</b>, <b>&gt;&gt;</b>}, a length operator, and special packet data accessors. Note that all comparisons are unsigned, so that, for example, 0x80000000 and 0xffffffff are &gt; 0.</dd> 
+ 
+<dd>The <b>%</b> and <b>^</b> operators are currently only supported for filtering in the kernel on particular operating systems (for example: FreeBSD, Linux with 3.7 and later kernels, NetBSD); on all other systems (for example: AIX, illumos, Solaris, OpenBSD), if those operators are used, filtering will be done in user mode, which will increase the overhead of capturing packets and may cause more packets to be dropped.</dd> 
+ 
+<dd>The length operator, indicated by the keyword <b>len</b>, gives the length of the packet.</dd> 
+ 
+<dd>To access data inside the packet, use the following syntax: <br/> <pre><i>proto</i><b> [ </b><i>expr</i><b> : </b><i>size</i><b> ]</b></pre> <i>Proto</i> is one of <b>arp</b>, <b>atalk</b>, <b>carp</b>, <b>decnet</b>, <b>ether</b>, <b>fddi</b>, <b>icmp</b>, <b>icmp6</b>, <b>igmp</b>, <b>igrp</b>, <b>ip</b>, <b>ip6</b>, <b>lat</b>, <b>link</b>, <b>mopdl</b>, <b>moprc</b>, <b>pim</b>, <b>ppp</b>, <b>radio</b>, <b>rarp</b>, <b>sca</b>, <b>sctp</b>, <b>slip</b>, <b>tcp</b>, <b>tr</b>, <b>udp</b>, <b>vrrp</b> or <b>wlan</b>, and indicates the protocol layer for the index operation. (<b>ether</b>, <b>fddi</b>, <b>link</b>, <b>ppp</b>, <b>slip</b>, <b>tr</b> and <b>wlan</b> all refer to the link layer. <b>radio</b> refers to the &quot;radio header&quot; added to some 802.11 captures.) Note that <b>tcp</b>, <b>udp</b> and other upper-layer protocol types only apply to IPv4, not IPv6 (this will be fixed in the future). The byte offset, relative to the indicated protocol layer, is given by <i>expr</i>. <i>Size</i> is optional and indicates the number of bytes in the field of interest; it can be either one, two, or four, and defaults to one. <p>For example, `<b>ether[</b>0<b>] &amp;</b> 1 <b>!=</b> 0' catches all multicast traffic. The expression `<b>ip[</b>0<b>] &amp;</b> 0xf <b>!=</b> 5' catches all IPv4 packets with options. The expression `<b>ip[</b>6:2<b>] &amp;</b> 0x1fff <b>=</b> 0' catches only unfragmented IPv4 datagrams and frag zero of fragmented IPv4 datagrams. This check is implicitly applied to the <b>tcp</b> and <b>udp</b> index operations. For instance, <b>tcp[</b>0<b>]</b> always means the first byte of the TCP <i>header</i>, and never means the first byte of an intervening fragment.</p> </dd> 
+ 
+<dd>Some offsets and field values may be expressed as names rather than as numeric values. The following protocol header field offsets are available: <b>icmptype</b> (ICMP type field), <b>icmp6type</b> (ICMPv6 type field), <b>icmpcode</b> (ICMP code field), <b>icmp6code</b> (ICMPv6 code field) and <b>tcpflags</b> (TCP flags field).</dd> 
+ 
+<dd>The following ICMP type field values are available: <b>icmp-echoreply</b>, <b>icmp-unreach</b>, <b>icmp-sourcequench</b>, <b>icmp-redirect</b>, <b>icmp-echo</b>, <b>icmp-routeradvert</b>, <b>icmp-routersolicit</b>, <b>icmp-timxceed</b>, <b>icmp-paramprob</b>, <b>icmp-tstamp</b>, <b>icmp-tstampreply</b>, <b>icmp-ireq</b>, <b>icmp-ireqreply</b>, <b>icmp-maskreq</b>, <b>icmp-maskreply</b>.</dd> 
+ 
+<dd>The following ICMPv6 type field values are available: <b>icmp6-destinationunreach</b>, <b>icmp6-packettoobig</b>, <b>icmp6-timeexceeded</b>, <b>icmp6-parameterproblem</b>, <b>icmp6-echo</b>, <b>icmp6-echoreply</b>, <b>icmp6-multicastlistenerquery</b>, <b>icmp6-multicastlistenerreportv1</b>, <b>icmp6-multicastlistenerdone</b>, <b>icmp6-routersolicit</b>, <b>icmp6-routeradvert</b>, <b>icmp6-neighborsolicit</b>, <b>icmp6-neighboradvert</b>, <b>icmp6-redirect</b>, <b>icmp6-routerrenum</b>, <b>icmp6-nodeinformationquery</b>, <b>icmp6-nodeinformationresponse</b>, <b>icmp6-ineighbordiscoverysolicit</b>, <b>icmp6-ineighbordiscoveryadvert</b>, <b>icmp6-multicastlistenerreportv2</b>, <b>icmp6-homeagentdiscoveryrequest</b>, <b>icmp6-homeagentdiscoveryreply</b>, <b>icmp6-mobileprefixsolicit</b>, <b>icmp6-mobileprefixadvert</b>, <b>icmp6-certpathsolicit</b>, <b>icmp6-certpathadvert</b>, <b>icmp6-multicastrouteradvert</b>, <b>icmp6-multicastroutersolicit</b>, <b>icmp6-multicastrouterterm</b>.</dd> 
+ 
+<dd>The following TCP flags field values are available: <b>tcp-fin</b>, <b>tcp-syn</b>, <b>tcp-rst</b>, <b>tcp-push</b>, <b>tcp-ack</b>, <b>tcp-urg</b>, <b>tcp-ece</b>, <b>tcp-cwr</b>.</dd>
+</dl>
+<p>Primitives may be combined using:</p>
+<dl> 
+ 
+<dd>A parenthesized group of primitives and operators.</dd> 
+ 
+<dd>Negation (`<b>!</b>' or `<b>not</b>').</dd> 
+ 
+<dd>Concatenation (`<b>&amp;&amp;</b>' or `<b>and</b>').</dd> 
+ 
+<dd>Alternation (`<b>||</b>' or `<b>or</b>').</dd>
+</dl>
+<p>Negation has the highest precedence. Alternation and concatenation have equal precedence and associate left to right.</p>
+<p>If an identifier is given without a keyword, the most recent keyword is assumed. For example, <br/>
+</p>
+<pre><b>not host</b> vs <b>and</b> ace</pre><p><br/>
+is short for
+</p><pre><b>not host</b> vs <b>and host</b> ace</pre><p><br/>
+which should not be confused with
+</p><pre><b>not (host </b>vs<b> or </b>ace<b>)</b></pre><h2>EXAMPLES</h2>
+<p>To select all packets arriving at or departing from `sundown':</p> <pre><b>host</b> sundown</pre> <p>To select traffic between `helios' and either `hot' or `ace':</p> <pre><b>host</b> helios <b>and (</b>hot <b>or</b> ace<b>)</b></pre> <p>To select all IPv4 packets between `ace' and any host except `helios':</p> <pre><b>ip host</b> ace <b>and not</b> helios</pre> <p>To select all traffic between local hosts and hosts at Berkeley:</p> <pre><b>net</b> ucb-ether</pre> <p>To select all FTP traffic through Internet gateway `snup':</p> <pre><b>gateway</b> snup <b>and (port</b> ftp <b>or</b> ftp-data<b>)</b></pre> <p>To select IPv4 traffic neither sourced from nor destined for local hosts (if you gateway to one other net, this stuff should never make it onto your local net).</p> <pre><b>ip and not net </b>localnet</pre> <p>To select the start and end packets (the SYN and FIN packets) of each TCP conversation that involves a non-local host.</p> <pre><b>tcp[tcpflags] &amp; (tcp-syn|tcp-fin) !=</b> 0 <b>and not src and dst net</b> localnet</pre> <p>To select the TCP packets with flags RST and ACK both set. (i.e. select only the RST and ACK flags in the flags field, and if the result is &quot;RST and ACK both set&quot;, match)</p> <pre><b>
+tcp[tcpflags] &amp; (tcp-rst|tcp-ack) == (tcp-rst|tcp-ack)</b></pre> <p>To select all IPv4 HTTP packets to and from port 80, i.e. print only packets that contain data, not, for example, SYN and FIN packets and ACK-only packets. (IPv6 is left as an exercise for the reader.)</p> <pre><b>tcp port</b> 80 <b>and (((ip[</b>2:2<b>] - ((ip[</b>0<b>]&amp;</b>0xf<b>)&lt;&lt;</b>2<b>)) - ((tcp[</b>12<b>]&amp;</b>0xf0<b>)&gt;&gt;</b>2<b>)) != </b>0<b>)</b></pre> <p>To select IPv4 packets longer than 576 bytes sent through gateway `snup':</p> <pre><b>gateway</b> snup <b>and ip[</b>2:2<b>] &gt;</b> 576</pre> <p>To select IPv4 broadcast or multicast packets that were <i>not</i> sent via Ethernet broadcast or multicast:</p> <pre><b>ether[</b>0<b>] &amp;</b> 1 <b>=</b> 0 <b>and ip[</b>16<b>] &gt;=</b> 224</pre> <p>To select all ICMP packets that are not echo requests/replies (i.e., not ping packets):</p> <pre><b>
+icmp[icmptype] != icmp-echo and icmp[icmptype] != icmp-echoreply</b>
+<b>
+icmp6[icmp6type] != icmp6-echo and icmp6[icmp6type] != icmp6-echoreply</b></pre> <h2>BACKWARD COMPATIBILITY</h2>
+<p>The ICMPv6 type code names, as well as the <b>tcp-ece</b> and <b>tcp-cwr</b> TCP flag names became available in libpcap 1.9.0.</p>
+<p>The <b>geneve</b> keyword became available in libpcap 1.8.0.</p>
+<p>The <b>ifindex</b> keyword became available in libpcap 1.10.0.</p> <h2>SEE ALSO</h2>
+<p><b>pcap</b>(3PCAP)</p> <h2>BUGS</h2>
+<p>To report a security issue please send an e-mail to security@tcpdump.org.</p>
+<p>To report bugs and other problems, contribute patches, request a feature, provide generic feedback etc please see the file <i>CONTRIBUTING.md</i> in the libpcap source tree root.</p>
+<p>Filter expressions on fields other than those in Token Ring headers will not correctly handle source-routed Token Ring packets.</p>
+<p>Filter expressions on fields other than those in 802.11 headers will not correctly handle 802.11 data packets with both To DS and From DS set.</p>
+<p>`<b>ip6 proto</b>' should chase header chain, but at this moment it does not. `<b>ip6 protochain</b>' is supplied for this behavior. For example, to match IPv6 fragments: `<b>ip6 protochain</b> 44'</p>
+<p>Arithmetic expression against transport layer headers, like <b>tcp[0]</b>, does not work against IPv6 packets. It only looks at IPv4 packets.</p>

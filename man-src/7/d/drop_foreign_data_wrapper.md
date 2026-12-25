@@ -4,28 +4,21 @@ name: "drop_foreign_data_wrapper"
 section: "7"
 letter: "d"
 url: "/docs/linux/man/7-drop_foreign_data_wrapper/"
-description: "DROP FOREIGN DATA WRAPPER – remove a foreign-data wrapper"
+description: "drop_foreign_data_wrapper – remove a foreign-data wrapper"
 ---
 
-<p>DROP FOREIGN DATA WRAPPER &#8211; remove a foreign-data wrapper </p>
-<h2>Synopsis</h2>
-<pre>DROP FOREIGN DATA WRAPPER [ IF EXISTS ] <i>name</i> [ CASCADE | RESTRICT ]</pre>
-<h2>Description</h2>
-<p><code>DROP FOREIGN DATA WRAPPER</code> removes an existing foreign-data wrapper. To execute this command, the current user must be the owner of the foreign-data wrapper.</p>
-<h2>Parameters</h2>
-<dl>
-<dt><code>IF EXISTS</code></dt>
-<dd>Do not throw an error if the foreign-data wrapper does not exist. A notice is issued in this case.</dd>
-<dt><i>name</i></dt>
-<dd>The name of an existing foreign-data wrapper.</dd>
-<dt><code>CASCADE</code></dt>
-<dd>Automatically drop objects that depend on the foreign-data wrapper (such as servers).</dd>
-<dt><code>RESTRICT</code></dt>
-<dd>Refuse to drop the foreign-data wrappers if any objects depend on it. This is the default.</dd></dl>
-<h2>Examples</h2>
-<p>Drop the foreign-data wrapper dbi: </p>
-<pre>DROP FOREIGN DATA WRAPPER dbi;</pre>
-<h2>Compatibility</h2>
-<p><code>DROP FOREIGN DATA WRAPPER</code> conforms to ISO/IEC 9075-9 (SQL/MED). The IF EXISTS clause is a PostgreSQL extension.</p>
-<h2>See Also</h2>
-<p>CREATE FOREIGN DATA WRAPPER [<code><a href="/docs/linux/man/7-create_foreign_data_wrapper/">create_foreign_data_wrapper</a></code>(7)], ALTER FOREIGN DATA WRAPPER [<code><a href="/docs/linux/man/7-alter_foreign_data_wrapper/">alter_foreign_data_wrapper</a></code>(7)] </p>
+<p>DROP_FOREIGN_DATA_WRAPPER – remove a foreign-data wrapper</p> <h2>SYNOPSIS</h2>
+<pre><code>DROP FOREIGN DATA WRAPPER [ IF EXISTS ] name [, ...] [ CASCADE | RESTRICT ]</code></pre><h2>DESCRIPTION</h2>
+<p><b>DROP FOREIGN DATA WRAPPER</b> removes an existing foreign-data wrapper. To execute this command, the current user must be the owner of the foreign-data wrapper.</p> <h2>PARAMETERS</h2>
+<p>IF EXISTS</p>
+<p>Do not throw an error if the foreign-data wrapper does not exist. A notice is issued in this case.</p>
+<p><i>name</i></p>
+<p>The name of an existing foreign-data wrapper.</p>
+<p>CASCADE</p>
+<p>Automatically drop objects that depend on the foreign-data wrapper (such as foreign tables and servers), and in turn all objects that depend on those objects (see Section 5.15).</p>
+<p>RESTRICT</p>
+<p>Refuse to drop the foreign-data wrapper if any objects depend on it. This is the default.</p> <h2>EXAMPLES</h2>
+<p>Drop the foreign-data wrapper dbi:</p>
+ <pre>DROP FOREIGN DATA WRAPPER dbi;</pre> <h2>COMPATIBILITY</h2>
+<p><b>DROP FOREIGN DATA WRAPPER</b> conforms to ISO/IEC 9075-9 (SQL/MED). The IF EXISTS clause is a PostgreSQL extension.</p> <h2>SEE ALSO</h2>
+<p>CREATE FOREIGN DATA WRAPPER (<b><a href="/docs/linux/man/7-create_foreign_data_wrapper/">CREATE_FOREIGN_DATA_WRAPPER</a></b>(7)), ALTER FOREIGN DATA WRAPPER (<b><a href="/docs/linux/man/7-alter_foreign_data_wrapper/">ALTER_FOREIGN_DATA_WRAPPER</a></b>(7))</p>
