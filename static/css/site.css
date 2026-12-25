@@ -310,12 +310,13 @@ nav.crumbs, .crumbs {
   margin-bottom: 1.6rem;
 }
 
-/* AdSense slots: reserve the banner height so the page does not jump
-   when the ad loads; cap the width on desktop so no 970px unit lands
+/* AdSense slots: all units use rectangle formats, up to 280px tall
+   (+ ~20px label); reserve the height so the page does not jump when
+   the ad loads, and cap the width on desktop so no 970px unit lands
    inside the text */
 .ad-slot {
   margin: 2rem auto;
-  min-height: 100px;
+  min-height: 300px;
   text-align: center;
 }
 
@@ -330,11 +331,6 @@ nav.crumbs, .crumbs {
   letter-spacing: 0.05em;
 }
 
-/* in-content units use rectangle formats, up to 280px tall (+ ~20px label) */
-.ad-slot.ad-in-content {
-  min-height: 300px;
-}
-
 /* blocked script or no fill: leave no hole */
 .ad-slot.ad-empty {
   min-height: 0;
@@ -343,7 +339,6 @@ nav.crumbs, .crumbs {
 
 @media (min-width: 768px) {
   .ad-slot {
-    min-height: 90px;
     max-width: 728px;
   }
 }

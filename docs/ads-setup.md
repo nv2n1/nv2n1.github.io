@@ -8,15 +8,15 @@ Reference for the Google AdSense setup across `www.systutorials.com` (`ca-pub-59
 
 | Slot ID | AdSense Name & Label | Format | Loading | Surface |
 |---|---|---|---|---|
-| `4315544630` | `above-the-fold-1` | `horizontal` (medium) / `rectangle` (long) | Eager | Intro position on `medium` & `long` blog posts and man pages |
+| `4315544630` | `above-the-fold-1` | `rectangle` | Eager | Intro position on `medium` & `long` blog posts and man pages |
 | `5987558224` | `in-the-content-1` | `rectangle` | Lazy | Mid-content (~60% text) on `long` blog posts and man pages |
-| `3544342269` | `after-the-content-1` | `rectangle` | Lazy | After content on `medium` & `long` blog posts and man pages |
+| `3544342269` | `after-the-content-1` | `rectangle` | Lazy | After content on `compact`, `medium` & `long` blog posts and `medium` & `long` man pages |
 | `9514121721` | `man-compact-bottom` | `rectangle` | Lazy | After content on `compact` (`150–299` word) man pages |
 | `4712122667` | `bb-code-editor-1` | `rectangle` | Eager | Directly below the editor textarea on `/tools/bbeditor/` |
 | `8448452066` | `bb-code-editor-2` | `rectangle` | Lazy | Below *Basic Grammar* on `/tools/bbeditor/` |
-| `7135370395` | `hub-bottom-1` | `horizontal` | Lazy | Bottom of `/docs/linux/man/`, Academy/Path/Hub pages, and Category pages (`>= 10` posts) |
+| `7135370395` | `hub-bottom-1` | `rectangle` | Lazy | Bottom of `/docs/linux/man/`, Academy/Path/Hub pages, and Category pages (`>= 10` posts) |
 
-All horizontal/hub units use `data-full-width-responsive="true"` via `layouts/partials/ad.html` (and the manual blocks in `content/tools/bbeditor.md`), while in-content rectangle units (`ad-in-content`) set `data-full-width-responsive="false"` to stay within the content column width on mobile. Auto Ads in the AdSense console is configured for **link intent only** (no in-page banner Auto Ads).
+All ad units across the site use `data-ad-format="rectangle"`. Hub units (`hub-bottom-1`) and the manual blocks in `content/tools/bbeditor.md` use `data-full-width-responsive="true"`, while in-content units (`ad-in-content`) set `data-full-width-responsive="false"` to stay within the content column width on mobile. Auto Ads in the AdSense console is configured for **link intent only** (no in-page banner Auto Ads).
 
 ---
 
@@ -25,7 +25,8 @@ All horizontal/hub units use `data-full-width-responsive="true"` via `layouts/pa
 Length tags are generated at CI build time (`.github/workflows/pages.yml`) into gitignored JSON files under `data/`:
 
 - **Blog posts** (`scripts/gen-post-page-length.py` → `data/post-page-length.json`):
-  - `short`: `< 300` body words → **0 ads**
+  - `short`: `< 150` body words → **0 ads**
+  - `compact`: `150–299` body words → **1 ad** (`3544342269`, after content)
   - `medium`: `300–799` body words → **≤ 2 ads**
   - `long`: `>= 800` body words → **≤ 3 ads**
 - **Linux man pages** (`scripts/gen-man-page-length.py` → `data/man-page-length.json`):
@@ -62,8 +63,8 @@ Length tags are generated at CI build time (`.github/workflows/pages.yml`) into 
 |---|---|---|
 | Home (`/`), `/search/`, `/404.html`, `/about/`, `/contact/`, `/privacy-policy/`, `/license/`, `/archive/`, `/authors/`, `/categories/` | **0** | `layouts/index.html`, `layouts/_default/*.html` |
 | Small categories (`< 10` posts) | **0** | `layouts/_default/term.html` |
-| Short posts (`< 300w`) & short man pages (`< 150w`) | **0** | `layouts/partials/ad-content.html` |
-| Compact man pages (`150–299w`) | **1** | `layouts/partials/ad-content.html` |
+| Short posts & short man pages (`< 150w`) | **0** | `layouts/partials/ad-content.html` |
+| Compact posts & compact man pages (`150–299w`) | **1** | `layouts/partials/ad-content.html` |
 | `/docs/linux/man/`, Academy/Path/Hub pages, Categories (`>= 10` posts) | **1** | `man-landing.html`, `_default/single.html`, `_default/term.html` |
 | `/tools/bbeditor/` | **2** | `content/tools/bbeditor.md` |
 | Medium posts & medium man pages (`300–799w`) | **≤ 2** | `layouts/partials/ad-content.html` |
@@ -82,8 +83,7 @@ Length tags are generated at CI build time (`.github/workflows/pages.yml`) into 
   - `MutationObserver` watches `data-ad-status` on each `<ins.adsbygoogle>`, adding `.ad-empty` immediately when `data-ad-status="unfilled"` and removing `.ad-empty` if a late-arriving ad later transitions to `data-ad-status="filled"`.
   - A `5000ms` fallback timer adds `.ad-empty` if `adsbygoogle.js` is blocked or fails to insert an iframe (while keeping `MutationObserver` active for late fills).
 - **CSS reservations (`static/css/site.css`):**
-  - `.ad-slot`: `min-height: 100px` mobile / `90px` desktop (`max-width: 728px`), `margin: 2rem auto`, `text-align: center`.
-  - `.ad-slot.ad-in-content`: `min-height: 300px` (280px rectangle + ~20px label).
+  - `.ad-slot`: `min-height: 300px` (280px rectangle + ~20px label), `margin: 2rem auto`, `text-align: center`, desktop `max-width: 728px`.
   - `.ad-slot.ad-empty`: `min-height: 0; margin: 0`.
   - `.ad-slot:not(.ad-empty)::before`: renders a muted `"Advertisement"` micro-label.
 

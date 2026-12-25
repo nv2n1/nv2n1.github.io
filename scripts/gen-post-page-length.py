@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-"""Tag blog posts as short, medium, or long by body word count.
+"""Tag blog posts as short, compact, medium, or long by body word count.
 
 Usage: python3 scripts/gen-post-page-length.py <content-dir> <output-dir>
 
 Writes <output-dir>/post-page-length.json mapping each post's `url`
 front matter path (e.g. "/how-to-make-tee-catch-the-stderr-only-in-linux/") to:
 
-    "short"  body has fewer than SHORT_MAX words
-    "medium" body has SHORT_MAX words but fewer than MEDIUM_MAX words
-    "long"   body has MEDIUM_MAX words or more
+    "short"   body has fewer than COMPACT_MIN words
+    "compact" body has COMPACT_MIN words but fewer than SHORT_MAX words
+    "medium"  body has SHORT_MAX words but fewer than MEDIUM_MAX words
+    "long"    body has MEDIUM_MAX words or more
 
 The posts single.html layout reads this file through hugo.Data and places
 the ad units accordingly (layouts/partials/ad-content.html); short pages
@@ -23,7 +24,8 @@ import os
 import re
 import sys
 
-SHORT_MAX = 300  # pages below this many body words count as short
+COMPACT_MIN = 150  # pages below this many body words count as short (0 ads)
+SHORT_MAX = 300  # pages below this many body words count as compact (1 bottom ad)
 MEDIUM_MAX = 800  # pages below this many body words count as medium
 
 TAG_RE = re.compile(r"<[^>]+>")
@@ -50,7 +52,7 @@ def page_length(path):
 def main():
     src_dir, out_dir = sys.argv[1], sys.argv[2]
     tags = {}
-    short = medium = long_count = 0
+    short = compact = medium = long_count = 0
     for dirpath, _, files in os.walk(src_dir):
         for name in sorted(files):
             if not name.endswith(".md") or name == "_index.md":
@@ -58,9 +60,12 @@ def main():
             slug, words = page_length(os.path.join(dirpath, name))
             if not slug:
                 continue
-            if words < SHORT_MAX:
+            if words < COMPACT_MIN:
                 tags[slug] = "short"
                 short += 1
+            elif words < SHORT_MAX:
+                tags[slug] = "compact"
+                compact += 1
             elif words < MEDIUM_MAX:
                 tags[slug] = "medium"
                 medium += 1
@@ -71,7 +76,7 @@ def main():
     out = os.path.join(out_dir, "post-page-length.json")
     with open(out, "w", encoding="utf-8") as f:
         json.dump(tags, f, sort_keys=True, separators=(",", ":"))
-    print(f"{len(tags)} posts: {short} short, {medium} medium, {long_count} long -> {out}")
+    print(f"{len(tags)} posts: {short} short, {compact} compact, {medium} medium, {long_count} long -> {out}")
 
 
 if __name__ == "__main__":

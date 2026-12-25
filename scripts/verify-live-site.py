@@ -101,7 +101,7 @@ class GuardrailRunner:
             return "nav, CSS, icon, JSON-LD, 0 ads"
 
         def test_css():
-            css = self.get("/css/site.css?v=3")
+            css = self.get("/css/site.css?v=4")
             assert ".chroma" in css and "prefers-color-scheme:dark" in css.replace(" ", "") or "prefers-color-scheme: dark" in css, "missing chroma or dark mode"
             assert "Advertisement" in css, "missing Advertisement label style"
             return f"{len(css)} bytes"
@@ -174,22 +174,24 @@ class GuardrailRunner:
 
         # 5. Ad Placement & Density Guardrails
         def test_ads_short():
-            for path in ("/crypto-futures-vs-perpetuals-key-differences-explained/", "/docs/linux/man/1-whoami/"):
+            for path in ("/docs/linux/man/1-whoami/",):
                 ads = extract_ads(self.get(path))
                 assert ads == [], f"{path} expected 0 ads, got {ads}"
-            return "0 ads on short post & short man"
+            return "0 ads on short man (<150w)"
 
-        def test_ads_compact_man():
-            ads = extract_ads(self.get("/docs/linux/man/1-uname/"))
-            assert ads == [("9514121721", "rectangle")], f"1-uname expected [('9514121721','rectangle')], got {ads}"
-            return "1 compact ad (9514121721)"
+        def test_ads_compact():
+            man_ads = extract_ads(self.get("/docs/linux/man/1-uname/"))
+            assert man_ads == [("9514121721", "rectangle")], f"1-uname expected [('9514121721','rectangle')], got {man_ads}"
+            post_ads = extract_ads(self.get("/crypto-futures-vs-perpetuals-key-differences-explained/"))
+            assert post_ads == [("3544342269", "rectangle")], f"compact post expected [('3544342269','rectangle')], got {post_ads}"
+            return "1 compact ad (man=9514121721, post=3544342269)"
 
         def test_ads_medium():
             for path in ("/3-ways-of-odt-to-txt-file-conversion-in-command-line-in-linux/", "/docs/linux/man/1-chown/"):
                 ads = extract_ads(self.get(path))
                 assert 1 <= len(ads) <= 2, f"{path} expected 1-2 ads, got {ads}"
-                assert ads[0][1] == "horizontal", f"{path} expected horizontal slotTop, got {ads}"
-            return "<=2 ads with horizontal top"
+                assert all(fmt == "rectangle" for _, fmt in ads), f"{path} expected all rectangle, got {ads}"
+            return "<=2 rectangle ads"
 
         def test_ads_long_posts():
             ecrypt = self.get("/setting-up-ecryptfs-in-linux/")
@@ -222,7 +224,7 @@ class GuardrailRunner:
         def test_ads_hubs():
             for path in ("/docs/linux/man/", "/linux-systems-administration-academy/", "/category/programming-languages/"):
                 ads = extract_ads(self.get(path))
-                assert ads == [("7135370395", "horizontal")], f"{path} expected hub-bottom-1, got {ads}"
+                assert ads == [("7135370395", "rectangle")], f"{path} expected hub-bottom-1 rectangle, got {ads}"
             for path in ("/category/blockchain-fundamentals/", "/about/"):
                 ads = extract_ads(self.get(path))
                 assert ads == [], f"{path} expected 0 ads, got {ads}"
@@ -237,8 +239,8 @@ class GuardrailRunner:
         self.check("Search & 404 guardrails", test_search_and_404)
         self.check("Man pages formatting & descriptions", test_man_pages)
         self.check("Ads: short pages (0 ads)", test_ads_short)
-        self.check("Ads: compact man page (1 ad)", test_ads_compact_man)
-        self.check("Ads: medium pages (<=2, horizontal top)", test_ads_medium)
+        self.check("Ads: compact pages (1 ad)", test_ads_compact)
+        self.check("Ads: medium pages (<=2, rectangle)", test_ads_medium)
         self.check("Ads: long posts (<=3, rectangle, JSON-LD)", test_ads_long_posts)
         self.check("Ads: BBCode editor (2 rectangles)", test_ads_bbeditor)
         self.check("Ads: hubs & ad-free pages", test_ads_hubs)
