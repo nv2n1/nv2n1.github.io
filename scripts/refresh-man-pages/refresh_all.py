@@ -88,6 +88,7 @@ def is_artifact_add(sec, name, installed_by_sec, known_by_sec=None):
 
 
 _POSIX_SUFFIX_RE = re.compile(r"\.\d+posix(?:\.gz)?$", re.IGNORECASE)
+_TCL_TK_SUFFIX_RE = re.compile(r"\.\d+(?:tcl|tk)(?:\.gz)?$", re.IGNORECASE)
 _DRIFT_STOPWORDS = frozenset({
     "the", "and", "for", "from", "with", "into", "file", "files",
     "command", "commands", "line", "user", "standard", "that", "this",
@@ -146,6 +147,21 @@ def _is_posix_topic_drift(src, old_fm, new_fm):
     old_toks = _desc_tokens(old_desc, name_parts)
     new_toks = _desc_tokens(new_desc, name_parts)
     return bool(old_toks and new_toks and not (old_toks & new_toks))
+
+
+def _is_tcl_tk_topic_drift(src, old_fm, new_fm):
+    """Detect when a *.3tcl / *.3tk source would overwrite an unrelated
+    non-Tcl/Tk page (e.g. C EOF(3) -> eof(3tcl), GNU History Library
+    history(3) -> history(3tcl), Allegro font(3) -> font(3tk))."""
+    if not src or not _TCL_TK_SUFFIX_RE.search(os.path.basename(src)):
+        return False
+    name = (old_fm.get("name") or "").lower()
+    if name.startswith(("tcl_", "tk_", "ttk_")):
+        return False
+    old_desc = (old_fm.get("description") or "").strip()
+    if re.search(r"\b(?:tcl|tk|ttk)\b", old_desc.lower()):
+        return False
+    return True
 
 
 def _target_rel_path(sec, name):
@@ -706,6 +722,23 @@ def apply_chunk_results(rendered_dir, repo_root, dry_run=False, max_changed=None
                             "code": "posix_topic_drift",
                             "detail": (
                                 f"refusing POSIX fallback overwrite: "
+                                f"{old_fm.get('description', '')[:60]!r} -> "
+                                f"{fm.get('description', '')[:60]!r}"
+                            ),
+                        }],
+                    })
+                    continue
+                if _is_tcl_tk_topic_drift(rec.get("src"), old_fm, fm):
+                    stats["failed"] += 1
+                    stats["failures"].append({
+                        "spec": spec,
+                        "mode": status,
+                        "src": rec.get("src"),
+                        "rendered_path": local_rendered,
+                        "errors": [{
+                            "code": "tcl_tk_topic_drift",
+                            "detail": (
+                                f"refusing Tcl/Tk overwrite of non-Tcl/Tk page: "
                                 f"{old_fm.get('description', '')[:60]!r} -> "
                                 f"{fm.get('description', '')[:60]!r}"
                             ),

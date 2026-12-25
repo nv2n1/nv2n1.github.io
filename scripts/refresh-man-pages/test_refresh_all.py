@@ -499,6 +499,46 @@ class RunnerGuardTests(unittest.TestCase):
             {"name": "foo_bar", "description": "foo_bar – compile sccs deltas"},
         ))
 
+    def test_tcl_tk_topic_drift_guards_and_negatives(self):
+        # Non-Tcl/Tk pages overwritten by *.3tcl / *.3tk are caught
+        self.assertTrue(refresh_all._is_tcl_tk_topic_drift(
+            "/usr/share/man/man3/eof.3tcl.gz",
+            {"name": "eof", "description": "EOF – end of file or error indicator"},
+            {"name": "eof", "description": "eof – Check for end of file condition on channel"},
+        ))
+        self.assertTrue(refresh_all._is_tcl_tk_topic_drift(
+            "/usr/share/man/man3/history.3tcl.gz",
+            {"name": "history", "description": "history – GNU History Library"},
+            {"name": "history", "description": "history – Manipulate the history list"},
+        ))
+        self.assertTrue(refresh_all._is_tcl_tk_topic_drift(
+            "/usr/share/man/man3/font.3tk.gz",
+            {"name": "font", "description": "font – A simple 8x8 fixed size font. Allegro"},
+            {"name": "font", "description": "font – Create and inspect fonts."},
+        ))
+        # Genuine Tcl/Tk pages pass (by prefix or existing Tcl/Tk description)
+        self.assertFalse(refresh_all._is_tcl_tk_topic_drift(
+            "/usr/share/man/man3/Tcl_Alloc.3tcl.gz",
+            {"name": "tcl_alloc", "description": "Tcl_Alloc – allocate or free heap memory"},
+            {"name": "tcl_alloc", "description": "Tcl_Alloc – allocate or free heap memory"},
+        ))
+        self.assertFalse(refresh_all._is_tcl_tk_topic_drift(
+            "/usr/share/man/man3/Tk_CreateWindow.3tk.gz",
+            {"name": "tk_createwindow", "description": "Tk_CreateWindow – create or delete window"},
+            {"name": "tk_createwindow", "description": "Tk_CreateWindow – create or delete window"},
+        ))
+        self.assertFalse(refresh_all._is_tcl_tk_topic_drift(
+            "/usr/share/man/man3/canvas.3tk.gz",
+            {"name": "canvas", "description": "canvas – Create and manipulate Tk canvas widgets"},
+            {"name": "canvas", "description": "canvas – Create and manipulate canvas widgets"},
+        ))
+        # Non-.3tcl/.3tk sources are never flagged
+        self.assertFalse(refresh_all._is_tcl_tk_topic_drift(
+            "/usr/share/man/man3/EVP_MD_fetch.3ssl.gz",
+            {"name": "evp_md_fetch", "description": "EVP_MD_fetch – message digest"},
+            {"name": "evp_md_fetch", "description": "EVP_MD_fetch – message digest"},
+        ))
+
     def test_posix_topic_drift_quarantines_without_inflating_drift_healed(self):
         with tempfile.TemporaryDirectory() as tmp:
             repo = os.path.join(tmp, "repo")

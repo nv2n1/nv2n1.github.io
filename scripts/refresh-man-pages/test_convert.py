@@ -227,6 +227,34 @@ class FindSource(unittest.TestCase):
             finally:
                 convert.MAN_ROOT = old
 
+    def test_resolves_mixed_case_subsection_suffixes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self._setup_man(tmp, "3", [
+                "EVP_CIPHER_CTX_new.3ssl.gz",
+                "Tcl_Alloc.3tcl.gz",
+                "Foo.3.gz",
+                "Foo.3ssl.gz",
+            ])
+            self._setup_man(tmp, "2", ["F_ADD_SEALS.2const.gz"])
+            old = convert.MAN_ROOT
+            convert.MAN_ROOT = tmp
+            try:
+                path, sec = convert.find_source("3", "evp_cipher_ctx_new")
+                self.assertEqual(sec, "3")
+                self.assertEqual(os.path.basename(path), "EVP_CIPHER_CTX_new.3ssl.gz")
+
+                path, sec = convert.find_source("3", "tcl_alloc")
+                self.assertEqual(os.path.basename(path), "Tcl_Alloc.3tcl.gz")
+
+                path, sec = convert.find_source("2", "f_add_seals")
+                self.assertEqual(os.path.basename(path), "F_ADD_SEALS.2const.gz")
+
+                # Plain section wins over subsection suffix on case-insensitive lookup
+                path, sec = convert.find_source("3", "foo")
+                self.assertEqual(os.path.basename(path), "Foo.3.gz")
+            finally:
+                convert.MAN_ROOT = old
+
 
 class RunBatch(unittest.TestCase):
     def test_per_page_exception_does_not_abort_batch(self):
