@@ -8,15 +8,12 @@ url: "/docs/linux/man/3-libssh2_channel_setenv/"
 description: "libssh2_channel_setenv – convenience macro for libssh2_channel_setenv_ex(3) calls"
 ---
 
-<p> libssh2_channel_setenv &#8211; convenience macro for <i><a href="/docs/linux/man/3-libssh2_channel_setenv_ex/">libssh2_channel_setenv_ex</a>(3)</i> calls</p>
-<h2>SYNOPSIS</h2>
-<p> #include &lt;libssh2.h&gt; </p>
-<p> int libssh2_channel_setenv(LIBSSH2_CHANNEL *channel, const char *varname, const char *value); </p>
-<h2>DESCRIPTION</h2>
-<p> This is a macro defined in a public libssh2 header file that is using the underlying function <i><a href="/docs/linux/man/3-libssh2_channel_setenv_ex/">libssh2_channel_setenv_ex</a>(3)</i>.</p>
-<h2>RETURN VALUE</h2>
-<p> See <i><a href="/docs/linux/man/3-libssh2_channel_setenv_ex/">libssh2_channel_setenv_ex</a>(3)</i></p>
-<h2>ERRORS</h2>
-<p> See <i><a href="/docs/linux/man/3-libssh2_channel_setenv_ex/">libssh2_channel_setenv_ex</a>(3)</i></p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/3-libssh2_channel_setenv_ex/">libssh2_channel_setenv_ex</a>(3)</code> </p>
+<p>libssh2_channel_setenv – convenience macro for <i><a href="/docs/linux/man/3-libssh2_channel_setenv_ex/">libssh2_channel_setenv_ex</a>(3)</i> calls</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;libssh2.h&gt;
+int
+libssh2_channel_setenv(LIBSSH2_CHANNEL *channel,
+                       const char *varname, const char *value);</code></pre><h2>DESCRIPTION</h2>
+<p>This is a macro defined in a public libssh2 header file that is using the underlying function <i><a href="/docs/linux/man/3-libssh2_channel_setenv_ex/">libssh2_channel_setenv_ex</a>(3)</i>.</p> <h2>RETURN VALUE</h2>
+<p>See <i><a href="/docs/linux/man/3-libssh2_channel_setenv_ex/">libssh2_channel_setenv_ex</a>(3)</i></p> <h2>ERRORS</h2>
+<p>See <i><a href="/docs/linux/man/3-libssh2_channel_setenv_ex/">libssh2_channel_setenv_ex</a>(3)</i></p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/3-libssh2_channel_setenv_ex/">libssh2_channel_setenv_ex</a>(3)</b></p>
