@@ -8,45 +8,44 @@ url: "/docs/linux/man/1-red/"
 description: "ed – line-oriented text editor"
 ---
 
-<p> ed &#8211; line-oriented text editor </p>
-<h2>SYNOPSIS</h2>
-<p> <code>ed</code> [<i>options</i>] [<i>file</i>]</p>
-<h2>DESCRIPTION</h2>
-<p> GNU ed is a line-oriented text editor. It is used to create, display, modify and otherwise manipulate text files, both interactively and via shell scripts. A restricted version of ed, red, can only edit files in the current directory and cannot execute shell commands. Ed is the &#8216;standard&#8217; text editor in the sense that it is the original editor for Unix, and thus widely available. For most purposes, however, it is superseded by full-screen editors such as GNU Emacs or GNU Moe.</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-h</code>, <code>--help</code></dt>
-<dd> display this help and exit</dd>
-<dt><code>-V</code>, <code>--version</code></dt>
-<dd> output version information and exit</dd>
-<dt><code>-E</code>, <code>--extended-regexp</code></dt>
-<dd> use extended regular expressions</dd>
-<dt><code>-G</code>, <code>--traditional</code></dt>
-<dd> run in compatibility mode</dd>
-<dt><code>-l</code>, <code>--loose-exit-status</code></dt>
-<dd> exit with 0 status even if a command fails</dd>
-<dt><code>-p</code>, <code>--prompt</code>=<i>STRING</i></dt>
-<dd> use STRING as an interactive prompt</dd>
-<dt><code>-r</code>, <code>--restricted</code></dt>
-<dd> run in restricted mode</dd>
-<dt><code>-s</code>, <code>--quiet</code>, <code>--silent</code></dt>
-<dd> suppress diagnostics, byte counts and &#8216;!&#8217; prompt</dd>
-<dt><code>-v</code>, <code>--verbose</code></dt>
-<dd> be verbose; equivalent to the &#8216;H&#8217; command</dd>
-<dt><code>--strip-trailing-cr</code></dt>
-<dd> strip carriage returns at end of text lines</dd></dl>
-<p> Start edit by reading in &#8216;file&#8217; if given. If &#8216;file&#8217; begins with a &#8216;!&#8217;, read output of shell command. </p>
-<p> Exit status: 0 for a normal exit, 1 for environmental problems (file not found, invalid flags, I/O errors, etc), 2 to indicate a corrupt or invalid input file, 3 for an internal consistency error (e.g., bug) which caused ed to panic.</p>
-<h2>REPORTING BUGS</h2>
-<p> Report bugs to bug-ed [at] gnu.org<br/>
- Ed home page: <a rel="nofollow" href="http://www.gnu.org/software/ed/ed.html">http://www.gnu.org/software/ed/ed.html</a><br/>
- General help using GNU software: <a rel="nofollow" href="http://www.gnu.org/gethelp">http://www.gnu.org/gethelp</a></p>
-<h2>COPYRIGHT</h2>
-<p> Copyright &#169; 1994 Andrew L. Moore.<br/>
- Copyright &#169; 2022 Antonio Diaz Diaz. License GPLv2+: GNU GPL version 2 or later &lt;<a rel="nofollow" href="http://gnu.org/licenses/gpl.html">http://gnu.org/licenses/gpl.html</a>&gt;<br/>
- This is free software: you are free to change and redistribute it. There is NO WARRANTY, to the extent permitted by law.</p>
-<h2>SEE ALSO</h2>
-<p> The full documentation for <code>ed</code> is maintained as a Texinfo manual. If the <code>info</code> and <code>ed</code> programs are properly installed at your site, the command</p>
-<dl>
-<dd> <code>info ed</code></dd></dl>
-<p> should give you access to the complete manual. </p>
+<p>ed – line-oriented text editor</p> <h2>SYNOPSIS</h2>
+<pre><code>ed [options] [[+line] file]</code></pre><h2>DESCRIPTION</h2>
+<p>GNU ed is a line-oriented text editor. It is used to create, display, modify and otherwise manipulate text files, both interactively and via shell scripts. A restricted version of ed, red, can only edit files in the current directory and cannot execute shell commands. Ed is the 'standard' text editor in the sense that it is the original editor for Unix, and thus widely available. For most purposes, however, it is superseded by full-screen editors.</p>
+<p>The file name may be preceded by '+line', '+/RE', or '+?RE' to set the current line to the line number specified or to the first or last line matching the regular expression 'RE'.</p>
+<p>Start edit by reading in 'file' if given. If 'file' begins with a '!', read output of shell command.</p>
+<p>The environment variable LINES can be used to set the initial window size.</p> <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-h</b>, <b>--help</b></dt> 
+<dd>display this help and exit</dd> 
+<dt><b>-V</b>, <b>--version</b></dt> 
+<dd>output version information and exit</dd> 
+<dt><b>-E</b>, <b>--extended-regexp</b></dt> 
+<dd>use extended regular expressions</dd> 
+<dt><b>-G</b>, <b>--traditional</b></dt> 
+<dd>run in compatibility mode</dd> 
+<dt><b>-l</b>, <b>--loose-exit-status</b></dt> 
+<dd>exit with 0 status even if a command fails</dd> 
+<dt><b>-p</b>, <b>--prompt</b>=<i>STRING</i></dt> 
+<dd>use STRING as an interactive prompt</dd> 
+<dt><b>-q</b>, <b>--quiet</b>, <b>--silent</b></dt> 
+<dd>suppress diagnostics written to stderr</dd> 
+<dt><b>-r</b>, <b>--restricted</b></dt> 
+<dd>run in restricted mode</dd> 
+<dt><b>-s</b>, <b>--script</b></dt> 
+<dd>suppress byte counts and '!' prompt</dd> 
+<dt><b>-v</b>, <b>--verbose</b></dt> 
+<dd>be verbose; equivalent to the 'H' command</dd> 
+<dt><b>--strip-trailing-cr</b></dt> 
+<dd>strip carriage returns at end of text lines</dd> 
+<dt><b>--unsafe-names</b></dt> 
+<dd>allow control characters in file names</dd>
+</dl> <h2>EXIT STATUS</h2>
+<p>0 for a normal exit, 1 for environmental problems (invalid command-line options, memory exhausted, command failed, etc), 2 for problems with the input file (file not found, buffer modified, I/O errors), 3 for an internal consistency error (e.g., bug) which caused ed to panic.</p> <h2>REPORTING BUGS</h2>
+<p>Report bugs to bug-ed@gnu.org <br/> Ed home page: http://www.gnu.org/software/ed/ed.html <br/> General help using GNU software: http://www.gnu.org/gethelp</p> <h2>COPYRIGHT</h2>
+<p>Copyright © 1994 Andrew L. Moore. <br/> Copyright © 2026 Antonio Diaz Diaz. License GPLv2+: GNU GPL version 2 or later &lt;http://gnu.org/licenses/gpl.html&gt; <br/> This is free software: you are free to change and redistribute it. There is NO WARRANTY, to the extent permitted by law.</p> <h2>SEE ALSO</h2>
+<p>The full documentation for <b>ed</b> is maintained as a Texinfo manual. If the <b>info</b> and <b>ed</b> programs are properly installed at your site, the command</p>
+<dl> 
+ 
+<dd><b>info ed</b></dd>
+</dl>
+<p>should give you access to the complete manual.</p>

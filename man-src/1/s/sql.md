@@ -4,107 +4,198 @@ name: "sql"
 section: "1"
 letter: "s"
 url: "/docs/linux/man/1-sql/"
-description: "sql(1) Linux manual page"
+description: "sql – execute a command on a database determined by a dburl"
 ---
 
-<h2>SQL support in GRASS GIS</h2>
-
- GRASS can use various RDBMS and embedded databases. SQL queries are directly passed to the underlying database system. The set of supported SQL commands depends on the RDMBS and driver selected.
-
-<h2>Drivers</h2>
-
- The list of available drivers can vary in various binary distributions of GRASS. 
-
+<p>sql – execute a command on a database determined by a dburl</p> <h2>SYNOPSIS</h2>
+<p>sql [options] dburl [commands]</p><p>sql [options] dburl &lt; commandfile</p><p>#!/usr/bin/sql --shebang [options] dburl</p><h2>DESCRIPTION</h2>
+<p>GNU <b>sql</b> aims to give a simple, unified interface for accessing databases through all the different databases' command line clients. So far the focus has been on giving a common way to specify login information (protocol, username, password, hostname, and port number), size (database and table size), and running queries.</p>
+<p>The database is addressed using a DBURL. If <i>commands</i> are left out you will get that database's interactive shell.</p>
+<p>GNU <b>sql</b> is often used in combination with GNU <b>parallel</b>.</p>
+<dl> 
+<dt><i>dburl</i></dt> 
+<dd>A DBURL has the following syntax: [sql:]vendor:// [[user][:password]@][host][:port]/[database][?sqlquery] <p>See the section DBURL below.</p> </dd> 
+<dt><i>commands</i></dt> 
+<dd>The SQL commands to run. Each argument will have a newline appended. <p>Example: &quot;SELECT * FROM foo;&quot; &quot;SELECT * FROM bar;&quot;</p> <p>If the arguments contain '\n' or '\x0a' this will be replaced with a newline:</p> <p>Example: &quot;SELECT * FROM foo;\n SELECT * FROM bar;&quot;</p> <p>If no commands are given SQL is read from the keyboard or STDIN.</p> <p>Example: echo 'SELECT * FROM foo;' | sql mysql:///</p> </dd> 
+<dt><b>--csv</b></dt> 
+<dd>CSV output.</dd> 
+<dt><b>--db-size</b></dt> 
  
- <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| dbf<tt>&nbsp;&nbsp;&nbsp;</tt>| DBF files. Data are stored in DBF files.
- | <a rel="nofollow" HREF="http://shapelib.maptools.org/dbf_api.html">http://shapelib.maptools.org/dbf_api.html</a> 
- <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| sqlite<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| SQLite embedded database.
- | <a rel="nofollow" HREF="http://sqlite.org/">http://sqlite.org/</a> 
- <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| pg<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>| PostgreSQL RDBMS.
- | <a rel="nofollow" HREF="http://postgresql.org/">http://postgresql.org/</a> 
- <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| mysql<tt>&nbsp;</tt>| MySQL RDBMS.
- | <a rel="nofollow" HREF="http://mysql.org/">http://mysql.org/</a> 
- <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| mesql<tt>&nbsp;</tt>| MySQL embedded database.
- | <a rel="nofollow" HREF="http://mysql.org/">http://mysql.org/</a> 
- <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>| odbc<tt>&nbsp;&nbsp;</tt>| UnixODBC. (PostgreSQL, Oracle, etc.)
- | <a rel="nofollow" HREF="http://www.unixodbc.org/">http://www.unixodbc.org/</a>
+<dt><b>--dbsize</b></dt> 
+<dd>Size of database. Show the size of the database on disk. For Oracle this requires access to read the table <i>dba_data_files</i> - the user <i>system</i> has that.</dd> 
+<dt><b>--help</b></dt> 
+ 
+<dt><b>-h</b></dt> 
+<dd>Print a summary of the options to GNU <b>sql</b> and exit.</dd> 
+<dt><b>--html</b></dt> 
+<dd>HTML output. Turn on HTML tabular output.</dd> 
+<dt><b>--json</b></dt> 
+ 
+<dt><b>--pretty</b></dt> 
+<dd>Pretty JSON output.</dd> 
+<dt><b>--list-databases</b></dt> 
+ 
+<dt><b>--listdbs</b></dt> 
+ 
+<dt><b>--show-databases</b></dt> 
+ 
+<dt><b>--showdbs</b></dt> 
+<dd>List the databases (table spaces) in the database.</dd> 
+<dt><b>--listproc</b></dt> 
+ 
+<dt><b>--proclist</b></dt> 
+ 
+<dt><b>--show-processlist</b></dt> 
+<dd>Show the list of running queries.</dd> 
+<dt><b>--list-tables</b></dt> 
+ 
+<dt><b>--show-tables</b></dt> 
+ 
+<dt><b>--table-list</b></dt> 
+<dd>List the tables in the database.</dd> 
+<dt><b>--noheaders</b></dt> 
+ 
+<dt><b>--no-headers</b></dt> 
+ 
+<dt><b>-n</b></dt> 
+<dd>Remove headers and footers and print only tuples. Bug in Oracle: it still prints number of rows found.</dd> 
+<dt><b>-p</b> <i>pass-through</i></dt> 
+<dd>The string following -p will be given to the database connection program as arguments. Multiple -p's will be joined with space. Example: pass '-U' and the user name to the program: <p><i>-p &quot;-U scott&quot;</i> can also be written <i>-p -U -p scott</i>.</p> </dd> 
+<dt><b>--precision</b> &lt;<i>rfc3339|h|m|s|ms|u|ns</i>&gt;</dt> 
+<dd>Precision of timestamps. <p>Specifiy the format of the output timestamps: rfc3339, h, m, s, ms, u or ns.</p> </dd> 
+<dt><b>-r</b></dt> 
+<dd>Try 3 times. Short version of <i>--retries 3</i>.</dd> 
+<dt><b>--retries</b> <i>ntimes</i></dt> 
+<dd>Try <i>ntimes</i> times. If the client program returns with an error, retry the command. Default is <i>--retries 1</i>.</dd> 
+<dt><b>--sep</b> <i>string</i></dt> 
+ 
+<dt><b>-s</b> <i>string</i></dt> 
+<dd>Field separator. Use <i>string</i> as separator between columns.</dd> 
+<dt><b>--skip-first-line</b></dt> 
+<dd>Do not use the first line of input (used by GNU <b>sql</b> itself when called with <b>--shebang</b>).</dd> 
+<dt><b>--table-size</b></dt> 
+ 
+<dt><b>--tablesize</b></dt> 
+<dd>Size of tables. Show the size of the tables in the database.</dd> 
+<dt><b>--verbose</b></dt> 
+ 
+<dt><b>-v</b></dt> 
+<dd>Print which command is sent.</dd> 
+<dt><b>--version</b></dt> 
+ 
+<dt><b>-V</b></dt> 
+<dd>Print the version GNU <b>sql</b> and exit.</dd> 
+<dt><b>--shebang</b></dt> 
+ 
+<dt><b>-Y</b></dt> 
+<dd>GNU <b>sql</b> can be called as a shebang (#!) command as the first line of a script. Like this:  <pre>  #!/usr/bin/sql -Y mysql:///
+  SELECT * FROM foo;
+    </pre> <p>For this to work <b>--shebang</b> or <b>-Y</b> must be set as the first option.</p> </dd>
+</dl> <h2>DBURL</h2>
+<p>A DBURL has the following syntax: [sql:]vendor:// [[user][:password]@][host][:port]/[database][?sqlquery]</p>
+<p>To quote special characters use %-encoding specified in http://tools.ietf.org/html/rfc3986#section-2.1 (E.g. a password containing '/' would contain '%2F').</p>
+<p>Examples:</p>
 
-<h2>NOTES</h2>
+<pre> mysql://scott:tiger@my.example.com/mydb
+ influxdb://scott:tiger@influxdb.example.com/foo
+ sql:oracle://scott:tiger@ora.example.com/xe
+ postgresql://scott:tiger@pg.example.com/pgdb
+ pg:///
+ postgresqlssl://scott@pg.example.com:3333/pgdb
+ sql:sqlite2:////tmp/db.sqlite?SELECT * FROM foo;
+ sqlite3:///../db.sqlite3?SELECT%20*%20FROM%20foo;
+</pre>
+<p>Currently supported vendors: MySQL (mysql), MySQL with SSL (mysqls, mysqlssl), Oracle (oracle, ora), PostgreSQL (postgresql, pg, pgsql, postgres), PostgreSQL with SSL (postgresqlssl, pgs, pgsqlssl, postgresssl, pgssl, postgresqls, pgsqls, postgress), SQLite2 (sqlite, sqlite2), SQLite3 (sqlite3), InfluxDB 1.x (influx, influxdb), InfluxDB with SSL (influxdbssl, influxdbs, influxs, influxssl)</p>
+<p>Aliases must start with ':' and are read from /etc/sql/aliases and ~/.sql/aliases. The user's own ~/.sql/aliases should only be readable by the user.</p>
+<p>Example of aliases:</p>
 
-<dl>
-<dl>
-<dd> 
-&nbsp;SQL does not support&nbsp;'.'&nbsp;(dots)&nbsp;in table names.
-</dd><dd> 
-&nbsp;Supported table name characters are only: 
- [A-Za-z][A-Za-z0-9_]*
-</dd><dd> 
-&nbsp;A table name must start with a character, not a number.
-</dd><dd> 
-&nbsp;Text-string matching requires the text part to be&nbsp;'single quoted'. When run from the command line multiple queries should be contained in &quot;double quotes&quot;. e.g. 
- d.vect map where=&quot;individual='juvenile' and area='beach'&quot; 
-</dd><dd> 
-&nbsp;An error message such as&nbsp;&quot;dbmi: Protocol error&quot;&nbsp;either indicates an invalid column name or an unsupported column type (then the GRASS SQL parser needs to be extended).
-</dd><dd> 
-&nbsp;DBF column names are limited to 10 characters&nbsp;(DBF API definition)</dd></dl>
+<pre> :myalias1 pg://scott:tiger@pg.example.com/pgdb
+ :myalias2 ora://scott:tiger@ora.example.com/xe
+ # Short form of mysql://`whoami`:nopassword@localhost:3306/`whoami`
+ :myalias3 mysql:///
+ # Short form of mysql://`whoami`:nopassword@localhost:33333/mydb
+ :myalias4 mysql://:33333/mydb
+ # Alias for an alias
+ :m      :myalias4
+ # the sortest alias possible
+ :       sqlite2:////tmp/db.sqlite
+ # Including an SQL query
+ :query  sqlite:////tmp/db.sqlite?SELECT * FROM foo;
+</pre> <h2>EXAMPLES</h2> <h3>Get an interactive prompt</h3>
+<p>The most basic use of GNU <b>sql</b> is to get an interactive prompt:</p>
+<p><b>sql sql:oracle://scott:tiger@ora.example.com/xe</b></p>
+<p>If you have setup an alias you can do:</p>
+<p><b>sql :myora</b></p> <h3>Run a query</h3>
+<p>To run a query directly from the command line:</p>
+<p><b>sql :myalias &quot;SELECT * FROM foo;&quot;</b></p>
+<p>Oracle requires newlines after each statement. This can be done like this:</p>
+<p><b>sql :myora &quot;SELECT * FROM foo;&quot; &quot;SELECT * FROM bar;&quot;</b></p>
+<p>Or this:</p>
+<p><b>sql :myora &quot;SELECT * FROM foo;\nSELECT * FROM bar;&quot;</b></p> <h3>Copy a PostgreSQL database</h3>
+<p>To copy a PostgreSQL database use pg_dump to generate the dump and GNU <b>sql</b> to import it:</p>
+<p><b>pg_dump pg_database | sql pg://scott:tiger@pg.example.com/pgdb</b></p> <h3>Empty all tables in a MySQL database</h3>
+<p>Using GNU <b>parallel</b> it is easy to empty all tables without dropping them:</p>
+<p><b>sql -n mysql:/// 'show tables' | parallel sql mysql:/// DELETE FROM {};</b></p> <h3>Drop all tables in a PostgreSQL database</h3>
+<p>To drop all tables in a PostgreSQL database do:</p>
+<p><b>sql -n pg:/// '\dt' | parallel --colsep '\|' -r sql pg:/// DROP TABLE {2};</b></p> <h3>Run as a script</h3>
+<p>Instead of doing:</p>
+<p><b>sql mysql:/// &lt; sqlfile</b></p>
+<p>you can combine the sqlfile with the DBURL to make a UNIX-script. Create a script called <i>demosql</i>:</p>
+<p><b>#!/usr/bin/sql -Y mysql:///</b></p>
+<p><b>SELECT * FROM foo;</b></p>
+<p>Then do:</p>
+<p><b>chmod +x demosql; ./demosql</b></p> <h3>Use --colsep to process multiple columns</h3>
+<p>Use GNU <b>parallel</b>'s <b>--colsep</b> to separate columns:</p>
+<p><b>sql -s '\t' :myalias 'SELECT * FROM foo;' | parallel --colsep '\t' do_stuff {4} {1}</b></p> <h3>Retry if the connection fails</h3>
+<p>If the access to the database fails occasionally <b>--retries</b> can help make sure the query succeeds:</p>
+<p><b>sql --retries 5 :myalias 'SELECT * FROM really_big_foo;'</b></p> <h3>Get info about the running database system</h3>
+<p>Show how big the database is:</p>
+<p><b>sql --db-size :myalias</b></p>
+<p>List the tables:</p>
+<p><b>sql --list-tables :myalias</b></p>
+<p>List the size of the tables:</p>
+<p><b>sql --table-size :myalias</b></p>
+<p>List the running processes:</p>
+<p><b>sql --show-processlist :myalias</b></p> <h2>REPORTING BUGS</h2>
+<p>GNU <b>sql</b> is part of GNU <b>parallel</b>. Report bugs to &lt;bug-parallel@gnu.org&gt;.</p> <h2>AUTHOR</h2>
+<p>When using GNU <b>sql</b> for a publication please cite:</p>
+<p>O. Tange (2011): GNU SQL - A Command Line Tool for Accessing Different Databases Using DBURLs, ;login: The USENIX Magazine, April 2011:29-32.</p>
+<p>Copyright (C) 2008-2010 Ole Tange http://ole.tange.dk</p>
+<p>Copyright (C) 2010-2024 Ole Tange, http://ole.tange.dk and Free Software Foundation, Inc.</p> <h2>LICENSE</h2>
+<p>This program is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation; either version 3 of the License, or at your option any later version.</p>
+<p>This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.</p>
+<p>You should have received a copy of the GNU General Public License along with this program. If not, see &lt;http://www.gnu.org/licenses/&gt;.</p> <h3>Documentation license I</h3>
+<p>Permission is granted to copy, distribute and/or modify this documentation under the terms of the GNU Free Documentation License, Version 1.3 or any later version published by the Free Software Foundation; with no Invariant Sections, with no Front-Cover Texts, and with no Back-Cover Texts. A copy of the license is included in the file LICENSES/GFDL-1.3-or-later.txt.</p> <h3>Documentation license II</h3>
+<p>You are free:</p>
+<dl> 
+<dt><b>to Share</b></dt> 
+<dd>to copy, distribute and transmit the work</dd> 
+<dt><b>to Remix</b></dt> 
+<dd>to adapt the work</dd>
 </dl>
-
-<h2>EXAMPLES</h2>
-
- Display all vector points except for LAMAR valley and <i>extensive trapping</i> (brackets are superfluous in this example): 
- d.vect trapping_sites_points fcol=black icon=basic/diamond col=white size=13 rs 
- 
-&nbsp;where=&quot;valley&nbsp;&lt;&gt;&nbsp;'LAMAR'&nbsp;OR&nbsp;(valley&nbsp;=&nbsp;'LAMAR'&nbsp;AND description&nbsp;=&nbsp;'extensive trapping')&quot; 
- 
-
- Select all attributes from table where str1 column values are not 'No Name': 
- echo &quot;SELECT * FROM archsites WHERE str1 &lt;&gt; 'No Name'&quot; | db.select 
- 
-
- 
-
- Example of subquery expressions from a list (does not work for DBF driver): 
- v.db.select mysites where=&quot;id IN ('P04', 'P05')&quot; 
- 
-
- Example of pattern matching: 
- # match exactly number of characters (here: 2), does not work for DBF driver: 
- v.db.select mysites where=&quot;id LIKE 'P__'&quot; 
- 
- #define wildcard: 
- v.db.select mysites where=&quot;id LIKE 'P%'&quot; 
- 
-
- Example of null handling: 
- v.db.addcol map=roads col=&quot;nulltest int&quot; 
- v.db.update map=roads col=nulltest value=1 where=&quot;cat &gt; 2&quot; 
- d.vect roads where=&quot;nulltest is null&quot; 
- v.db.update map=roads col=nulltest value=2 where=&quot;cat &lt;= 2&quot; 
- 
-
- Examples of complex expressions in updates (using v.db.* modules): 
- v.db.addcol map=roads col=&quot;exprtest double precision&quot; 
- v.db.update map=roads col=exprtest value=cat/nulltest 
- v.db.update map=roads col=exprtest value=cat/nulltest+cat where=cat=1 
- 
-
- Examples of complex expressions in updates (using db.* modules): 
- echo &quot;UPDATE roads SET exprtest=null&quot; 
- echo &quot;UPDATE roads SET exprtest=cat/2&quot; | db.execute 
- echo &quot;UPDATE roads SET exprtest=cat/2+cat/3&quot; | db.execute 
- echo &quot;UPDATE roads SET exprtest=NULL WHERE cat&gt;2&quot; | db.execute 
- echo &quot;UPDATE roads SET exprtest=cat/3*(cat+1) WHERE exprtest IS NULL&quot; | db.execute&quot; 
- 
-
- Instead of creating and updating new columns with an expression, you can use the expression directly in a command: 
- d.vect roads where=&quot;(cat/3*(cat+1))&gt;8&quot; 
- d.vect roads where=&quot;cat&gt;exprtest&quot; 
-
-<h2>SEE ALSO</h2>
-
- Database management in GRASS GIS, 
- Help pages for database modules, 
- SQL Guide and Reference (Red Hat) 
-
- <i>Last changed: $Date: 2007-01-28 15:33:29 +0100 (Sun, 28 Jan 2007) $</i> 
- Help Index
+<p>Under the following conditions:</p>
+<dl> 
+<dt><b>Attribution</b></dt> 
+<dd>You must attribute the work in the manner specified by the author or licensor (but not in any way that suggests that they endorse you or your use of the work).</dd> 
+<dt><b>Share Alike</b></dt> 
+<dd>If you alter, transform, or build upon this work, you may distribute the resulting work only under the same, similar or a compatible license.</dd>
+</dl>
+<p>With the understanding that:</p>
+<dl> 
+<dt><b>Waiver</b></dt> 
+<dd>Any of the above conditions can be waived if you get permission from the copyright holder.</dd> 
+<dt><b>Public Domain</b></dt> 
+<dd>Where the work or any of its elements is in the public domain under applicable law, that status is in no way affected by the license.</dd> 
+<dt><b>Other Rights</b></dt> 
+<dd>In no way are any of the following rights affected by the license:</dd>
+</dl> <ul> <li>Your fair dealing or fair use rights, or other applicable copyright exceptions and limitations;</li> <li>The author's moral rights;</li> <li>Rights other persons may have either in the work itself or in how the work is used, such as publicity or privacy rights.</li>
+</ul> 
+<dl> 
+<dt><b>Notice</b></dt> 
+<dd>For any reuse or distribution, you must make clear to others the license terms of this work.</dd>
+</dl>
+<p>A copy of the full license is included in the file as cc-by-sa.txt.</p> <h2>DEPENDENCIES</h2>
+<p>GNU <b>sql</b> uses Perl. If <b>mysql</b> is installed, MySQL dburls will work. If <b>psql</b> is installed, PostgreSQL dburls will work. If <b>sqlite</b> is installed, SQLite2 dburls will work. If <b>sqlite3</b> is installed, SQLite3 dburls will work. If <b>sqlplus</b> is installed, Oracle dburls will work. If <b>rlwrap</b> is installed, GNU <b>sql</b> will have a command history for Oracle.</p> <h2>FILES</h2>
+<p>~/.sql/aliases - user's own aliases with DBURLs</p>
+<p>/etc/sql/aliases - common aliases with DBURLs</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-mysql/">mysql</a></b>(1), <b><a href="/docs/linux/man/1-psql/">psql</a></b>(1), <b><a href="/docs/linux/man/1-rlwrap/">rlwrap</a></b>(1), <b><a href="/docs/linux/man/1-sqlite/">sqlite</a></b>(1), <b><a href="/docs/linux/man/1-sqlite3/">sqlite3</a></b>(1), <b>sqlplus</b>(1), <b>influx</b>(1)</p>
