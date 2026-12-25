@@ -41,5 +41,5 @@ int setsockopt(int sockfd, IPPROTO_IPV6, IPV6_HOPLIMIT,
 <p>The control messages have the same type as the socket option.</p>
 <p>All these header options can also be set for outgoing packets by putting the appropriate control message into the control buffer of <b><a href="/docs/linux/man/2-sendmsg/">sendmsg</a></b>(2).</p>
 <p>Allowed only for <b>SOCK_DGRAM</b> or <b>SOCK_RAW</b> sockets.</p> <h2>ERRORS</h2>
-<p>See <b>IPPROTO_IPV6</b>(2const). See <b><a href="/docs/linux/man/2-setsockopt/">setsockopt</a></b>(2). See <b><a href="/docs/linux/man/7-ipv6/">ipv6</a></b>(7).</p> <h2>SEE ALSO</h2>
-<p><b>IPPROTO_IPV6</b>(2const), <b><a href="/docs/linux/man/2-setsockopt/">setsockopt</a></b>(2), <b><a href="/docs/linux/man/3-cmsg/">cmsg</a></b>(3), <b><a href="/docs/linux/man/7-ipv6/">ipv6</a></b>(7)</p>
+<p>See <b><a href="/docs/linux/man/2-ipproto_ipv6/">IPPROTO_IPV6</a></b>(2const). See <b><a href="/docs/linux/man/2-setsockopt/">setsockopt</a></b>(2). See <b><a href="/docs/linux/man/7-ipv6/">ipv6</a></b>(7).</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/2-ipproto_ipv6/">IPPROTO_IPV6</a></b>(2const), <b><a href="/docs/linux/man/2-setsockopt/">setsockopt</a></b>(2), <b><a href="/docs/linux/man/3-cmsg/">cmsg</a></b>(3), <b><a href="/docs/linux/man/7-ipv6/">ipv6</a></b>(7)</p>

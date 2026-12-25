@@ -4,7 +4,7 @@ name: "keyctl_describe"
 section: "2"
 letter: "k"
 url: "/docs/linux/man/2-keyctl_describe/"
-description: "KEYCTL_DESCRIBE – describe a key"
+description: "keyctl_describe – describe a key"
 ---
 
 <p>KEYCTL_DESCRIBE – describe a key</p> <h2>LIBRARY</h2>

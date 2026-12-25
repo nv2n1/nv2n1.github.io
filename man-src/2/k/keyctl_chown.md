@@ -4,7 +4,7 @@ name: "keyctl_chown"
 section: "2"
 letter: "k"
 url: "/docs/linux/man/2-keyctl_chown/"
-description: "KEYCTL_CHOWN – change the ownership of a key"
+description: "keyctl_chown – change the ownership of a key"
 ---
 
 <p>KEYCTL_CHOWN – change the ownership of a key</p> <h2>LIBRARY</h2>
