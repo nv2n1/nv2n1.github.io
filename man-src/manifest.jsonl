@@ -46390,7 +46390,7 @@
 {"id": 341144, "section": "5", "name": "xcompose", "url": "/docs/linux/man/5-xcompose/", "title": "xcompose(5)", "description": "Compose – X client mappings for multi-key input sequences"}
 {"id": 341145, "section": "5", "name": "xsession-options-d", "url": "/docs/linux/man/5-xsession-options-d/", "title": "xsession-options-d(5)", "description": "Xsession.options, Xsession.options.d – configuration options for"}
 {"id": 341146, "section": "5", "name": "xsession-options", "url": "/docs/linux/man/5-xsession-options/", "title": "xsession-options(5)", "description": "Xsession.options, Xsession.options.d – configuration options for"}
-{"id": 341147, "section": "5", "name": "xsession", "url": "/docs/linux/man/5-xsession/", "title": "xsession(5)", "description": "Xsession – initialize X session"}
+{"id": 341147, "section": "5", "name": "xsession", "url": "/docs/linux/man/5-xsession/", "title": "xsession(5)", "description": "xsession – initialize X session"}
 {"id": 341148, "section": "5", "name": "xwrapper-config", "url": "/docs/linux/man/5-xwrapper-config/", "title": "xwrapper-config(5)", "description": "Xorg.wrap – Xorg X server binary wrapper"}
 {"id": 341149, "section": "5", "name": "xwrapper", "url": "/docs/linux/man/5-xwrapper/", "title": "xwrapper(5)", "description": "Xorg.wrap – Xorg X server binary wrapper"}
 {"id": 341150, "section": "5", "name": "abookrc", "url": "/docs/linux/man/5-abookrc/", "title": "abookrc(5)", "description": "$HOME/.abook/abookrc – configuration file for abook address book program"}
@@ -47999,7 +47999,7 @@
 {"id": 342758, "section": "5", "name": "utmpx", "url": "/docs/linux/man/5-utmpx/", "title": "utmpx(5)", "description": "utmp, wtmp – login records"}
 {"id": 342759, "section": "5", "name": "uuencode", "url": "/docs/linux/man/5-uuencode/", "title": "uuencode(5)", "description": ""}
 {"id": 342760, "section": "5", "name": "v2cc", "url": "/docs/linux/man/5-v2cc/", "title": "v2cc(5)", "description": "v2cc.libs – VHDL library mapping file for the FreeHDL compiler/simulator."}
-{"id": 342761, "section": "5", "name": "variables", "url": "/docs/linux/man/5-variables/", "title": "variables(5)", "description": ""}
+{"id": 342761, "section": "5", "name": "variables", "url": "/docs/linux/man/5-variables/", "title": "variables(5)", "description": "variables – Format of specifying variable names to SNMP tools."}
 {"id": 342762, "section": "5", "name": "vbox-conf", "url": "/docs/linux/man/5-vbox-conf/", "title": "vbox-conf(5)", "description": "vbox.conf – config file for vbox"}
 {"id": 342763, "section": "5", "name": "vbox", "url": "/docs/linux/man/5-vbox/", "title": "vbox(5)", "description": "vbox.conf – config file for vbox"}
 {"id": 342764, "section": "5", "name": "vbox_file", "url": "/docs/linux/man/5-vbox_file/", "title": "vbox_file(5)", "description": "vbox_file – file format"}
@@ -48466,7 +48466,7 @@
 {"id": 343328, "section": "7", "name": "glibc", "url": "/docs/linux/man/7-glibc/", "title": "glibc(7)", "description": "libc – overview of standard C libraries on Linux"}
 {"id": 343329, "section": "7", "name": "glob", "url": "/docs/linux/man/7-glob/", "title": "glob(7)", "description": "glob – globbing pathnames"}
 {"id": 343330, "section": "7", "name": "gnome-options", "url": "/docs/linux/man/7-gnome-options/", "title": "gnome-options(7)", "description": "gnome-options – Standard Command Line Options for GNOME 2 Programs"}
-{"id": 343331, "section": "7", "name": "gnupg", "url": "/docs/linux/man/7-gnupg/", "title": "gnupg(7)", "description": "GnuPG – The GNU Privacy Guard suite of programs"}
+{"id": 343331, "section": "7", "name": "gnupg", "url": "/docs/linux/man/7-gnupg/", "title": "gnupg(7)", "description": "gnupg – The GNU Privacy Guard suite of programs"}
 {"id": 343332, "section": "7", "name": "gnupg2", "url": "/docs/linux/man/7-gnupg2/", "title": "gnupg2(7)", "description": "GnuPG – The GNU Privacy Guard suite of programs"}
 {"id": 343333, "section": "7", "name": "go-packages", "url": "/docs/linux/man/7-go-packages/", "title": "go-packages(7)", "description": ""}
 {"id": 343334, "section": "7", "name": "go-path", "url": "/docs/linux/man/7-go-path/", "title": "go-path(7)", "description": ""}
