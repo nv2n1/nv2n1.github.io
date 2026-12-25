@@ -1,0 +1,15 @@
+# bulk-204.state - 14 changed (14 updated, 0 added, 15666 lines)
+3:tcl_fsevalfileex
+3:tcl_fsfileattrsget
+3:tcl_fsfileattrsset
+3:tcl_fsfileattrstrings
+3:tcl_fsfilesysteminfo
+3:tcl_fsgetcwd
+3:tcl_fsgetfilesystemforpath
+3:tcl_fsgetinternalrep
+3:tcl_fsgetnativepath
+3:tcl_fsgetnormalizedpath
+3:tcl_fsgetpathtype
+3:tcl_fsgettranslatedpath
+3:tcl_fsgettranslatedstringpath
+3:tcl_fsjoinpath
