@@ -1,0 +1,27 @@
+# bulk-108.state - 26 changed (26 updated, 0 added, 10554 lines)
+5:sane-teco3
+5:sane-test
+5:sane-u12
+5:sane-umax
+5:sane-umax1220u
+5:sane-umax_pp
+5:sane-usb
+5:sane-xerox_mfp
+5:smbpasswd
+5:snmp_config
+5:synctex
+5:umax_pp
+5:variables
+5:xfs
+5:xsession
+7:asymmetric-key
+7:backend
+7:filter
+7:gnupg
+7:hwdb
+7:keyutils
+7:notifier
+7:samba
+7:sane
+7:udev
+7:xkeyboard-config
