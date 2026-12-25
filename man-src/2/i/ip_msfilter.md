@@ -4,7 +4,7 @@ name: "ip_msfilter"
 section: "2"
 letter: "i"
 url: "/docs/linux/man/2-ip_msfilter/"
-description: "IP_MSFILTER – multicast source filtering"
+description: "ip_msfilter – multicast source filtering"
 ---
 
 <p>IP_MSFILTER – multicast source filtering</p> <h2>LIBRARY</h2>
@@ -28,4 +28,4 @@ struct ip_msfilter {
 <p>See <b>IPRROTO_IP</b>(2const). See <b><a href="/docs/linux/man/2-setsockopt/">setsockopt</a></b>(2). See <b><a href="/docs/linux/man/7-ip/">ip</a></b>(7).</p> <h2>STANDARDS</h2>
 <p>Linux.</p> <h2>HISTORY</h2>
 <p>Linux 2.4.22, Linux 2.5.68.</p> <h2>SEE ALSO</h2>
-<p><b>IPPROTO_IP</b>(2const), <b><a href="/docs/linux/man/2-setsockopt/">setsockopt</a></b>(2), <b><a href="/docs/linux/man/7-ip/">ip</a></b>(7)</p>
+<p><b><a href="/docs/linux/man/2-ipproto_ip/">IPPROTO_IP</a></b>(2const), <b><a href="/docs/linux/man/2-setsockopt/">setsockopt</a></b>(2), <b><a href="/docs/linux/man/7-ip/">ip</a></b>(7)</p>

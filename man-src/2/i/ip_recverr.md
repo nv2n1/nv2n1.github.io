@@ -4,7 +4,7 @@ name: "ip_recverr"
 section: "2"
 letter: "i"
 url: "/docs/linux/man/2-ip_recverr/"
-description: "IP_RECVERR – extended reliable error message passing"
+description: "ip_recverr – extended reliable error message passing"
 ---
 
 <p>IP_RECVERR – extended reliable error message passing</p> <h2>LIBRARY</h2>
@@ -52,10 +52,10 @@ struct sockaddr *SO_EE_OFFENDER(struct sock_extended_err *);</code></pre><h2
 <dt>•</dt> 
 <dd>The message also contains the <i>sockaddr_in</i> of the node caused that the error, which can be accessed with the <b>SO_EE_OFFENDER</b>() macro.</dd>
 </dl>
-<p>The <i>.sin_family</i> field of the <b>SO_EE_OFFENDER</b>() address is <b>AF_UNSPEC</b> when the source was unknown. When the error originated from the network, all IP options (<b>IP_OPTIONS</b>(2const), <b>IP_TTL</b>(2const), etc.) enabled on the socket and contained in the error packet are passed as control messages. The payload of the packet causing the error is returned as normal payload.</p>
+<p>The <i>.sin_family</i> field of the <b>SO_EE_OFFENDER</b>() address is <b>AF_UNSPEC</b> when the source was unknown. When the error originated from the network, all IP options (<b><a href="/docs/linux/man/2-ip_options/">IP_OPTIONS</a></b>(2const), <b><a href="/docs/linux/man/2-ip_ttl/">IP_TTL</a></b>(2const), etc.) enabled on the socket and contained in the error packet are passed as control messages. The payload of the packet causing the error is returned as normal payload.</p>
 <p>TCP has no error queue; <b>MSG_ERRQUEUE</b> is not permitted on <b>SOCK_STREAM</b> sockets. <b>IP_RECVERR</b> is valid for TCP, but all errors are returned by socket function return or <b>SO_ERROR</b> only.</p>
 <p>For raw sockets, <b>IP_RECVERR</b> enables passing of all received ICMP errors to the application, otherwise errors are reported only on connected sockets</p> <h2>ERRORS</h2>
-<p>See <b>IPPROTO_IP</b>(2const). See <b><a href="/docs/linux/man/2-setsockopt/">setsockopt</a></b>(2). See <b><a href="/docs/linux/man/7-ip/">ip</a></b>(7).</p> <h2>STANDARDS</h2>
+<p>See <b><a href="/docs/linux/man/2-ipproto_ip/">IPPROTO_IP</a></b>(2const). See <b><a href="/docs/linux/man/2-setsockopt/">setsockopt</a></b>(2). See <b><a href="/docs/linux/man/7-ip/">ip</a></b>(7).</p> <h2>STANDARDS</h2>
 <p>Linux.</p> <h2>HISTORY</h2>
 <p>Linux 2.2.</p> <h2>SEE ALSO</h2>
-<p><b>IPPROTO_IP</b>(2const), <b><a href="/docs/linux/man/2-setsockopt/">setsockopt</a></b>(2), <b><a href="/docs/linux/man/7-ip/">ip</a></b>(7)</p>
+<p><b><a href="/docs/linux/man/2-ipproto_ip/">IPPROTO_IP</a></b>(2const), <b><a href="/docs/linux/man/2-setsockopt/">setsockopt</a></b>(2), <b><a href="/docs/linux/man/7-ip/">ip</a></b>(7)</p>
