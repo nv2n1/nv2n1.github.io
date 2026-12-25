@@ -24,6 +24,7 @@ Coding agents, chaining CLI tools with LLMs, agentic workflows
 - [How I Transformed My Blog into a Structured Learning Platform Using OpenClaw and LLM](/how-i-transformed-my-blog-into-a-structured-learning-platform-using-openclaw-and-llm/)
 - [Multi-Agent Topic/Tag System with OpenClaw](/multi-agent-topic-tag-system-with-openclaw/)
 - [Claude Code vs OpenCode vs Claude Desktop vs Google Antigravity](/claude-code-vs-opencode-vs-claude-desktop-vs-google-antigravity/)
+- [AI-Native Engineering in Practice: Pipelines, Guardrails, Security Controls, and Multi-Agent Review](/ai-native-engineering-workflow-guardrails-and-multi-agent-automation/)
 
 ### Prompt Engineering
 
