@@ -1,0 +1,15 @@
+# bulk-126.state - 14 changed (14 updated, 0 added, 17322 lines)
+1:sqlite3
+1:strace
+1:strace-log-merge
+1:tapestat
+1:tmux
+1:vacuumdb
+1:whois
+1:zsh
+1:zshbuiltins
+1:zshcalsys
+1:zshcompctl
+1:zshcompsys
+1:zshcompwid
+1:zshcontrib
