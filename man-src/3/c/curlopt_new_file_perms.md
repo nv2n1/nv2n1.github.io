@@ -4,25 +4,27 @@ name: "curlopt_new_file_perms"
 section: "3"
 letter: "c"
 url: "/docs/linux/man/3-curlopt_new_file_perms/"
-description: "CURLOPT_NEW_FILE_PERMS – permissions for remotely created files"
+description: "curlopt_new_file_perms – permissions for remotely created files"
 ---
 
-<p>CURLOPT_NEW_FILE_PERMS &#8211; permissions for remotely created files</p>
-<h2>Synopsis</h2>
-<pre>#include &lt;curl/curl.h&gt;
+<p>CURLOPT_NEW_FILE_PERMS – permissions for remotely created files</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;curl/curl.h&gt;
 CURLcode curl_easy_setopt(CURL *handle, CURLOPT_NEW_FILE_PERMS,
- long mode);</pre>
-<h2>Description</h2>
-<p>Pass a long as a parameter, containing the value of the permissions that will be assigned to newly created files on the remote server. The default value is <i>0644</i>, but any valid value can be used. The only protocols that can use this are <i>sftp://</i>, <i>scp://</i>, and <i>file://</i>.</p>
-<h2>Default</h2>
-<p>0644</p>
-<h2>Protocols</h2>
-<p>SFTP, SCP and FILE</p>
-<h2>Example</h2>
-<p>TODO</p>
-<h2>Availability</h2>
-<p>Added in 7.16.4</p>
-<h2>Return Value</h2>
-<p>Returns CURLE_OK if the option is supported, and CURLE_UNKNOWN_OPTION if not.</p>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/3-curlopt_new_directory_perms/">CURLOPT_NEW_DIRECTORY_PERMS</a></code>(3), <code><a href="/docs/linux/man/3-curlopt_upload/">CURLOPT_UPLOAD</a></code>(3),</p>
+                          long mode);</code></pre><h2>DESCRIPTION</h2>
+<p>Pass a long as a parameter, containing the value of the permissions that are set on newly created files on the remote server. The default value is <i>0644</i>. The only protocols that can use this are <i>sftp://</i>, <i>scp://</i>, and <i>file://</i>.</p> <h2>DEFAULT</h2>
+<p>0644</p> <h2>PROTOCOLS</h2>
+<p>This functionality affects file, scp and sftp</p> <h2>EXAMPLE</h2>
+<pre>int main(void)
+{
+  CURL *curl = curl_easy_init();
+  if(curl) {
+    CURLcode result;
+    curl_easy_setopt(curl, CURLOPT_URL, &quot;sftp://upload.example.com/file.txt&quot;);
+    curl_easy_setopt(curl, CURLOPT_NEW_FILE_PERMS, 0664L);
+    result = curl_easy_perform(curl);
+  }
+}</pre> <h2>AVAILABILITY</h2>
+<p>Added in curl 7.16.4</p> <h2>RETURN VALUE</h2>
+<p><i><a href="/docs/linux/man/3-curl_easy_setopt/">curl_easy_setopt</a>(3)</i> returns a CURLcode indicating success or error.</p>
+<p>CURLE_OK (0) means everything was OK, non-zero means an error occurred, see <i><a href="/docs/linux/man/3-libcurl-errors/">libcurl-errors</a>(3)</i>.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/3-curlopt_new_directory_perms/">CURLOPT_NEW_DIRECTORY_PERMS</a></b>(3), <b><a href="/docs/linux/man/3-curlopt_upload/">CURLOPT_UPLOAD</a></b>(3)</p>
