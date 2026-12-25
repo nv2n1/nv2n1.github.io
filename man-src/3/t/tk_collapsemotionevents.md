@@ -7,22 +7,22 @@ url: "/docs/linux/man/3-tk_collapsemotionevents/"
 description: "Tk_CollapseMotionEvents, Tk_QueueWindowEvent – Add a window event to the Tcl event queue"
 ---
 
-<p>Tk_CollapseMotionEvents, Tk_QueueWindowEvent &#8211; Add a window event to the Tcl event queue </p>
-<h2>Synopsis</h2>
-<pre><code>#include &lt;tk.h&gt;</code>
+<p>Tk_CollapseMotionEvents, Tk_QueueWindowEvent – Add a window event to the Tcl event queue</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;tk.h&gt;
 int
-<code>Tk_CollapseMotionEvents</code>(<i>display, collapse</i>)
-<code>Tk_QueueWindowEvent</code>(<i>eventPtr, position</i>)</pre>
-<h2>Arguments</h2>
-<dl COMPACT>
-<dd>Display <i>*display</i> (in) Display for which to control motion event collapsing.</dd>
-<dd>int <i>collapse</i> (in) Indicates whether motion events should be collapsed or not.</dd>
-<dd>XEvent <i>*eventPtr</i> (in) An event to add to the event queue. It is important that all unused fields of the structure be set to zero.</dd>
-<dd>Tcl_QueuePosition <i>position</i> (in) Where to add the new event in the queue: <code>TCL_QUEUE_TAIL</code>, <code>TCL_QUEUE_HEAD</code>, or <code>TCL_QUEUE_MARK</code>. </dd>
-</dl>
-<h2>Description</h2>
-<p><code>Tk_QueueWindowEvent</code> places a window event on Tcl&#8217;s internal event queue for eventual servicing. It creates a Tcl_Event structure, copies the event into that structure, and calls <code>Tcl_QueueEvent</code> to add the event to the queue. When the event is eventually removed from the queue it is processed just like all window events. </p>
-<p> When multiple motion events are received for the same window in rapid succession, they are collapsed by default. This behavior can be controlled with <code>Tk_CollapseMotionEvents</code>. <code>Tk_CollapseMotionEvents</code> always returns the previous value for collapse behavior on the <i>display</i>. </p>
-<p> The <i>position</i> argument to <code>Tk_QueueWindowEvent</code> has the same significance as for <code>Tcl_QueueEvent</code>; see the documentation for <code>Tcl_QueueEvent</code> for details. </p>
-<h2>Keywords</h2>
+Tk_CollapseMotionEvents(display, collapse)
+Tk_QueueWindowEvent(eventPtr, position)</code></pre><h2>ARGUMENTS</h2>
+<dl> 
+<dt>Display <i>*display</i> (in)</dt> 
+<dd>Display for which to control motion event collapsing.</dd> 
+<dt>int <i>collapse</i> (in)</dt> 
+<dd>Indicates whether motion events should be collapsed or not.</dd> 
+<dt>XEvent <i>*eventPtr</i> (in)</dt> 
+<dd>An event to add to the event queue. It is important that all unused fields of the structure be set to zero.</dd> 
+<dt>Tcl_QueuePosition <i>position</i> (in)</dt> 
+<dd>Where to add the new event in the queue: <b>TCL_QUEUE_TAIL</b>, <b>TCL_QUEUE_HEAD</b>, or <b>TCL_QUEUE_MARK</b>.</dd>
+</dl> <h2>DESCRIPTION</h2>
+<p><b>Tk_QueueWindowEvent</b> places a window event on Tcl's internal event queue for eventual servicing. It creates a Tcl_Event structure, copies the event into that structure, and calls <b>Tcl_QueueEvent</b> to add the event to the queue. When the event is eventually removed from the queue it is processed just like all window events.</p>
+<p>When multiple motion events are received for the same window in rapid succession, they are collapsed by default. This behavior can be controlled with <b>Tk_CollapseMotionEvents</b>. <b>Tk_CollapseMotionEvents</b> always returns the previous value for collapse behavior on the <i>display</i>.</p>
+<p>The <i>position</i> argument to <b>Tk_QueueWindowEvent</b> has the same significance as for <b>Tcl_QueueEvent</b>; see the documentation for <b>Tcl_QueueEvent</b> for details.</p> <h2>KEYWORDS</h2>
 <p>callback, clock, handler, modal timeout, events</p>
