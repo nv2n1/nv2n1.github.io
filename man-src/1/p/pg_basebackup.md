@@ -8,132 +8,114 @@ url: "/docs/linux/man/1-pg_basebackup/"
 description: "pg_basebackup – take a base backup of a PostgreSQL cluster"
 ---
 
-<p> pg_basebackup &#8211; take a base backup of a PostgreSQL cluster </p>
-<h2>SYNOPSIS</h2>
-<dl>
-<dt> <code>pg_basebackup</code> [<i>option</i>&#8230;]</dt></dl>
-<h2>DESCRIPTION</h2>
-<dd>pg_basebackup is used to take base backups of a running PostgreSQL database cluster. These are taken without affecting other clients to the database, and can be used both for point-in-time recovery (see Section 24.3, &#8220;Continuous Archiving and Point-in-Time Recovery (PITR)&#8221;, in the documentation) and as the starting point for a log shipping or streaming replication standby servers (see Section 25.2, &#8220;Log-Shipping Standby Servers&#8221;, in the documentation). </dd>
-<p> pg_basebackup makes a binary copy of the database cluster files, while making sure the system is put in and out of backup mode automatically. Backups are always taken of the entire database cluster; it is not possible to back up individual databases or database objects. For individual database backups, a tool such as <code><a href="/docs/linux/man/1-pg_dump/">pg_dump</a></code>(1) must be used. </p>
-<p> The backup is made over a regular PostgreSQL connection, and uses the replication protocol. The connection must be made with a superuser or a user having REPLICATION permissions (see Section 20.2, &#8220;Role Attributes&#8221;, in the documentation), and pg_hba.conf must explicitly permit the replication connection. The server must also be configured with max_wal_senders set high enough to leave at least one session available for the backup. </p>
-<p> There can be multiple <code>pg_basebackup</code>s running at the same time, but it is better from a performance point of view to take only one backup, and copy the result. </p>
-<p> pg_basebackup can make a base backup from not only the master but also the standby. To take a backup from the standby, set up the standby so that it can accept replication connections (that is, set <i>max_wal_senders</i> and hot_standby, and configure host-based authentication). You will also need to enable full_page_writes on the master. </p>
-<p> Note that there are some limitations in an online backup from the standby: </p>
-<dl>
-<dd> &bull; The backup history file is not created in the database cluster backed up.</dd></dl>
-<dl>
-<dd> &bull; There is no guarantee that all WAL files required for the backup are archived at the end of backup. If you are planning to use the backup for an archive recovery and want to ensure that all required files are available at that moment, you need to include them into the backup by using -x option.</dd></dl>
-<dl>
-<dd> &bull; If the standby is promoted to the master during online backup, the backup fails.</dd></dl>
-<dl>
-<dd> &bull; All WAL records required for the backup must contain sufficient full-page writes, which requires you to enable <i>full_page_writes</i> on the master and not to use a tool like pg_compresslog as <i>archive_command</i> to remove full-page writes from WAL files.</dd></dl>
-<h2>OPTIONS</h2>
-<p> The following command-line options control the location and format of the output. </p>
-<p> <code>-D </code><i>directory</i>, <code>--pgdata=</code><i>directory</i></p>
-<dl>
-<dd> Directory to write the output to. pg_basebackup will create the directory and any parent directories if necessary. The directory may already exist, but it is an error if the directory already exists and is not empty. </dd>
-<p> When the backup is in tar mode, and the directory is specified as &#8211; (dash), the tar file will be written to stdout. </p>
-<p> This option is required.</dl>
-<p> <code>-F </code><i>format</i>, <code>--format=</code><i>format</i></p>
-<dl>
-<dd> Selects the format for the output. <i>format</i> can be one of the following: </dd>
-<p> p, plain</p>
-<dl>
-<dd> Write the output as plain files, with the same layout as the current data directory and tablespaces. When the cluster has no additional tablespaces, the whole database will be placed in the target directory. If the cluster contains additional tablespaces, the main data directory will be placed in the target directory, but all other tablespaces will be placed in the same absolute path as they have on the server. </dd>
-<p> This is the default format.</dl>
-<p> t, tar</p>
-<dl>
-<dd> Write the output as tar files in the target directory. The main data directory will be written to a file named base.tar, and all other tablespaces will be named after the tablespace OID. </dd>
-<p> If the value &#8211; (dash) is specified as target directory, the tar contents will be written to standard output, suitable for piping to for example gzip. This is only possible if the cluster has no additional tablespaces.</dl>
-</dl>
-<p> <code>-x</code>, <code>--xlog</code></p>
-<dl>
-<dd> Using this option is equivalent of using -X with method fetch.</dd></dl>
-<p> <code>-X </code><i>method</i>, <code>--xlog-method=</code><i>method</i></p>
-<dl>
-<dd> Includes the required transaction log files (WAL files) in the backup. This will include all transaction logs generated during the backup. If this option is specified, it is possible to start a postmaster directly in the extracted directory without the need to consult the log archive, thus making this a completely standalone backup. </dd>
-<p> The following methods for collecting the transaction logs are supported: </p>
-<p> f, fetch</p>
-<dl>
-<dd> The transaction log files are collected at the end of the backup. Therefore, it is necessary for the wal_keep_segments parameter to be set high enough that the log is not removed before the end of the backup. If the log has been rotated when it&#8217;s time to transfer it, the backup will fail and be unusable.</dd></dl>
-<p> s, stream</p>
-<dl>
-<dd> Stream the transaction log while the backup is created. This will open a second connection to the server and start streaming the transaction log in parallel while running the backup. Therefore, it will use up two slots configured by the max_wal_senders parameter. As long as the client can keep up with transaction log received, using this mode requires no extra transaction logs to be saved on the master.</dd></dl>
-</dl>
-<p> <code>-z</code>, <code>--gzip</code></p>
-<dl>
-<dd> Enables gzip compression of tar file output, with the default compression level. Compression is only available when using the tar format.</dd></dl>
-<p> <code>-Z </code><i>level</i>, <code>--compress=</code><i>level</i></p>
-<dl>
-<dd> Enables gzip compression of tar file output, and specifies the compression level (0 through 9, 0 being no compression and 9 being best compression). Compression is only available when using the tar format.</dd></dl>
-<p> The following command-line options control the generation of the backup and the running of the program. </p>
-<p> <code>-c </code><i>fast|spread</i>, <code>--checkpoint=</code><i>fast|spread</i></p>
-<dl>
-<dd> Sets checkpoint mode to fast or spread (default).</dd></dl>
-<p> <code>-l </code><i>label</i>, <code>--label=</code><i>label</i></p>
-<dl>
-<dd> Sets the label for the backup. If none is specified, a default value of &#8220;pg_basebackup base backup&#8221; will be used.</dd></dl>
-<p> <code>-P</code>, <code>--progress</code></p>
-<dl>
-<dd> Enables progress reporting. Turning this on will deliver an approximate progress report during the backup. Since the database may change during the backup, this is only an approximation and may not end at exactly 100%. In particular, when WAL log is included in the backup, the total amount of data cannot be estimated in advance, and in this case the estimated target size will increase once it passes the total estimate without WAL. </dd>
-<p> When this is enabled, the backup will start by enumerating the size of the entire database, and then go back and send the actual contents. This may make the backup take slightly longer, and in particular it will take longer before the first data is sent.</dl>
-<p> <code>-v</code>, <code>--verbose</code></p>
-<dl>
-<dd> Enables verbose mode. Will output some extra steps during startup and shutdown, as well as show the exact file name that is currently being processed if progress reporting is also enabled.</dd></dl>
-<p> The following command-line options control the database connection parameters. </p>
-<p> <code>-h </code><i>host</i>, <code>--host=</code><i>host</i></p>
-<dl>
-<dd> Specifies the host name of the machine on which the server is running. If the value begins with a slash, it is used as the directory for the Unix domain socket. The default is taken from the <code>PGHOST</code> environment variable, if set, else a Unix domain socket connection is attempted.</dd></dl>
-<p> <code>-p </code><i>port</i>, <code>--port=</code><i>port</i></p>
-<dl>
-<dd> Specifies the TCP port or local Unix domain socket file extension on which the server is listening for connections. Defaults to the <code>PGPORT</code> environment variable, if set, or a compiled-in default.</dd></dl>
-<p> <code>-s </code><i>interval</i>, <code>--status-interval=</code><i>interval</i></p>
-<dl>
-<dd> Specifies the number of seconds between status packets sent back to the server. This is required when streaming the transaction log (using --xlog=stream) if replication timeout is configured on the server, and allows for easier monitoring. A value of zero disables the status updates completely. The default value is 10 seconds.</dd></dl>
-<p> <code>-U </code><i>username</i>, <code>--username=</code><i>username</i></p>
-<dl>
-<dd> User name to connect as.</dd></dl>
-<p> <code>-w</code>, <code>--no-password</code></p>
-<dl>
-<dd> Never issue a password prompt. If the server requires password authentication and a password is not available by other means such as a .pgpass file, the connection attempt will fail. This option can be useful in batch jobs and scripts where no user is present to enter a password.</dd></dl>
-<p> <code>-W</code>, <code>--password</code></p>
-<dl>
-<dd> Force pg_basebackup to prompt for a password before connecting to a database. </dd>
-<p> This option is never essential, since pg_basebackup will automatically prompt for a password if the server demands password authentication. However, pg_basebackup will waste a connection attempt finding out that the server wants a password. In some cases it is worth typing <code>-W</code> to avoid the extra connection attempt.</dl>
-<p> Other options are also available: </p>
-<p> <code>-V</code>, <code>--version</code></p>
-<dl>
-<dd> Print the pg_basebackup version and exit.</dd></dl>
-<p> <code>-?</code>, <code>--help</code></p>
-<dl>
-<dd> Show help about pg_basebackup command line arguments, and exit.</dd></dl>
-<h2>ENVIRONMENT</h2>
-<p> This utility, like most other PostgreSQL utilities, uses the environment variables supported by libpq (see Section 31.14, &#8220;Environment Variables&#8221;, in the documentation).</p>
-<h2>NOTES</h2>
-<p> The backup will include all files in the data directory and tablespaces, including the configuration files and any additional files placed in the directory by third parties. Only regular files and directories are allowed in the data directory, no symbolic links or special device files. </p>
-<p> The way PostgreSQL manages tablespaces, the path for all additional tablespaces must be identical whenever a backup is restored. The main data directory, however, is relocatable to any location.</p>
-<h2>EXAMPLES</h2>
-<p> To create a base backup of the server at mydbserver and store it in the local directory /usr/local/pgsql/data: </p>
-<dl>
-<dd>
-<pre>
-$ <code>pg_basebackup -h mydbserver -D /usr/local/pgsql/data</code>
-</pre>
-</dd></dl>
-<p> To create a backup of the local server with one compressed tar file for each tablespace, and store it in the directory backup, showing a progress report while running: </p>
-<dl>
-<dd>
-<pre>
-$ <code>pg_basebackup -D backup -Ft -z -P</code>
-</pre>
-</dd></dl>
-<p> To create a backup of a single-tablespace local database and compress this with bzip2: </p>
-<dl>
-<dd>
-<pre>
-$ <code>pg_basebackup -D - -Ft | bzip2 &gt; backup.tar.bz2</code>
-</pre>
-</dd></dl>
-<p> (This command will fail if there are multiple tablespaces in the database.)</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-pg_dump/">pg_dump</a></code>(1) </p>
+<p>pg_basebackup – take a base backup of a PostgreSQL cluster</p> <h2>SYNOPSIS</h2>
+<pre><code>pg_basebackup [option...]</code></pre><h2>DESCRIPTION</h2>
+<p>pg_basebackup is used to take a base backup of a running PostgreSQL database cluster. The backup is taken without affecting other clients of the database, and can be used both for point-in-time recovery (see Section 25.3) and as the starting point for a log-shipping or streaming-replication standby server (see Section 26.2).</p>
+<p>pg_basebackup can take a full or incremental base backup of the database. When used to take a full backup, it makes an exact copy of the database cluster's files. When used to take an incremental backup, some files that would have been part of a full backup may be replaced with incremental versions of the same files, containing only those blocks that have been modified since the reference backup. An incremental backup cannot be used directly; instead, <b>pg_combinebackup</b>(1) must first be used to combine it with the previous backups upon which it depends. See Section 25.3.3 for more information about incremental backups, and Section 25.3.5 for steps to recover from a backup.</p>
+<p>In any mode, pg_basebackup makes sure the server is put into and out of backup mode automatically. Backups are always taken of the entire database cluster; it is not possible to back up individual databases or database objects. For selective backups, another tool such as <b><a href="/docs/linux/man/1-pg_dump/">pg_dump</a></b>(1) must be used.</p>
+<p>The backup is made over a regular PostgreSQL connection that uses the replication protocol. The connection must be made with a user ID that has REPLICATION permissions (see Section 21.2) or is a superuser, and pg_hba.conf must permit the replication connection. The server must also be configured with max_wal_senders set high enough to provide at least one walsender for the backup plus one for WAL streaming (if used).</p>
+<p>There can be multiple <b>pg_basebackup</b>s running at the same time, but it is usually better from a performance point of view to take only one backup, and copy the result.</p>
+<p>pg_basebackup can make a base backup from not only a primary server but also a standby. To take a backup from a standby, set up the standby so that it can accept replication connections (that is, set <i>max_wal_senders</i> and hot_standby, and configure its pg_hba.conf appropriately). You will also need to enable full_page_writes on the primary.</p>
+<p>Note that there are some limitations in taking a backup from a standby:</p>
+
+<p>•The backup history file is not created in the database cluster backed up.</p>
+
+<p>•pg_basebackup cannot force the standby to switch to a new WAL file at the end of backup. When you are using -X none, if write activity on the primary is low, pg_basebackup may need to wait a long time for the last WAL file required for the backup to be switched and archived. In this case, it may be useful to run <b>pg_switch_wal</b> on the primary in order to trigger an immediate WAL file switch.</p>
+
+<p>•If the standby is promoted to be primary during backup, the backup fails.</p>
+
+<p>•All WAL records required for the backup must contain sufficient full-page writes, which requires you to enable <i>full_page_writes</i> on the primary.</p>
+<p>Whenever pg_basebackup is taking a base backup, the server's pg_stat_progress_basebackup view will report the progress of the backup. See Section 27.4.6 for details.</p> <h2>OPTIONS</h2>
+<p>The following command-line options control the location and format of the output:</p>
+<p><b>-D </b><b></b><i>directory</i> <br/> <b>--pgdata=</b><b></b><i>directory</i></p>
+<p>Sets the target directory to write the output to. pg_basebackup will create this directory (and any missing parent directories) if it does not exist. If it already exists, it must be empty.</p><p>When the backup is in tar format, the target directory may be specified as - (dash), causing the tar file to be written to stdout.</p>
+<p>This option is required.</p> <p><b>-F </b><b></b><i>format</i> <br/> <b>--format=</b><b></b><i>format</i></p>
+<p>Selects the format for the output. <i>format</i> can be one of the following:</p><p>p <br/> plain</p>
+<p>Write the output as plain files, with the same layout as the source server's data directory and tablespaces. When the cluster has no additional tablespaces, the whole database will be placed in the target directory. If the cluster contains additional tablespaces, the main data directory will be placed in the target directory, but all other tablespaces will be placed in the same absolute path as they have on the source server. (See <b>--tablespace-mapping</b> to change that.)</p><p>This is the default format.</p> <p>t <br/> tar</p>
+<p>Write the output as tar files in the target directory. The main data directory's contents will be written to a file named base.tar, and each other tablespace will be written to a separate tar file named after that tablespace's OID.</p><p>If the target directory is specified as - (dash), the tar contents will be written to standard output, suitable for piping to (for example) gzip. This is only allowed if the cluster has no additional tablespaces and WAL streaming is not used.</p> <p><b>-i </b><b></b><i>old_manifest_file</i> <br/> <b>--incremental=</b><b></b><i>old_manifest_file</i></p>
+<p>Performs an incremental backup. The backup manifest for the reference backup must be provided, and will be uploaded to the server, which will respond by sending the requested incremental backup.</p>
+<p><b>-R</b> <br/> <b>--write-recovery-conf</b></p>
+<p>Creates a standby.signal</p><p>file and appends connection settings to the postgresql.auto.conf file in the target directory (or within the base archive file when using tar format). This eases setting up a standby server using the results of the backup.</p>
+<p>The postgresql.auto.conf file will record the connection settings and, if specified, the replication slot that pg_basebackup is using, so that streaming replication and logical replication slot synchronization will use the same settings later on. The dbname will be recorded only if the dbname was specified explicitly in the connection string or environment variable.</p> <p><b>-t </b><b></b><i>target</i> <br/> <b>--target=</b><b></b><i>target</i></p>
+<p>Instructs the server where to place the base backup. The default target is client, which specifies that the backup should be sent to the machine where pg_basebackup is running. If the target is instead set to server:/some/path, the backup will be stored on the machine where the server is running in the /some/path directory. Storing a backup on the server requires superuser privileges or having privileges of the pg_write_server_files role. If the target is set to blackhole, the contents are discarded and not stored anywhere. This should only be used for testing purposes, as you will not end up with an actual backup.</p><p>Since WAL streaming is implemented by pg_basebackup rather than by the server, this option cannot be used together with -Xstream. Since that is the default, when this option is specified, you must also specify either -Xfetch or -Xnone.</p> <p><b>-T </b><b></b><i>olddir</i><b>=</b><b></b><i>newdir</i> <br/> <b>--tablespace-mapping=</b><b></b><i>olddir</i><b>=</b><b></b><i>newdir</i></p>
+<p>Relocates the tablespace in directory <i>olddir</i> to <i>newdir</i> during the backup. To be effective, <i>olddir</i> must exactly match the path specification of the tablespace as it is defined on the source server. (But it is not an error if there is no tablespace in <i>olddir</i> on the source server.) Meanwhile <i>newdir</i> is a directory in the receiving host's filesystem. As with the main target directory, <i>newdir</i> need not exist already, but if it does exist it must be empty. Both <i>olddir</i> and <i>newdir</i> must be absolute paths. If either path needs to contain an equal sign (=), precede that with a backslash. This option can be specified multiple times for multiple tablespaces.</p><p>If a tablespace is relocated in this way, the symbolic links inside the main data directory are updated to point to the new location. So the new data directory is ready to be used for a new server instance with all tablespaces in the updated locations.</p>
+<p>Currently, this option only works with plain output format; it is ignored if tar format is selected.</p> <p><b>--waldir=</b><b></b><i>waldir</i></p>
+<p>Sets the directory to write WAL (write-ahead log) files to. By default WAL files will be placed in the pg_wal subdirectory of the target directory, but this option can be used to place them elsewhere. <i>waldir</i> must be an absolute path. As with the main target directory, <i>waldir</i> need not exist already, but if it does exist it must be empty. This option can only be specified when the backup is in plain format.</p>
+<p><b>-X </b><b></b><i>method</i> <br/> <b>--wal-method=</b><b></b><i>method</i></p>
+<p>Includes the required WAL (write-ahead log) files in the backup. This will include all write-ahead logs generated during the backup. Unless the method none is specified, it is possible to start a postmaster in the target directory without the need to consult the WAL archive, thus making the output a completely standalone backup.</p><p>The following <i>method</i>s for collecting the write-ahead logs are supported:</p>
+<p>n <br/> none</p>
+<p>Don't include write-ahead logs in the backup.</p>
+<p>f <br/> fetch</p>
+<p>The write-ahead log files are collected at the end of the backup. Therefore, it is necessary for the source server's wal_keep_size parameter to be set high enough that the required log data is not removed before the end of the backup. If the required log data has been recycled before it's time to transfer it, the backup will fail and be unusable.</p><p>When tar format is used, the write-ahead log files will be included in the base.tar file.</p> <p>s <br/> stream</p>
+<p>Stream write-ahead log data while the backup is being taken. This method will open a second connection to the server and start streaming the write-ahead log in parallel while running the backup. Therefore, it will require two replication connections not just one. As long as the client can keep up with the write-ahead log data, using this method requires no extra write-ahead logs to be saved on the source server.</p><p>When tar format is used, the write-ahead log files will be written to a separate file named pg_wal.tar (if the server is a version earlier than 10, the file will be named pg_xlog.tar).</p>
+<p>This value is the default.</p> <p><b>-z</b> <br/> <b>--gzip</b></p>
+<p>Enables gzip compression of tar file output, with the default compression level. Compression is only available when using the tar format, and the suffix .gz will automatically be added to all tar filenames.</p>
+<p><b>-Z </b><b></b><i>level</i> <br/> <b>-Z [{client|server}-]</b><b></b><i>method</i><b>[:</b><b></b><i>detail</i><b>]</b> <br/> <b>--compress=</b><b></b><i>level</i> <br/> <b>--compress=[{client|server}-]</b><b></b><i>method</i><b>[:</b><b></b><i>detail</i><b>]</b></p>
+<p>Requests compression of the backup. If client or server is included, it specifies where the compression is to be performed. Compressing on the server will reduce transfer bandwidth but will increase server CPU consumption. The default is client except when --target is used. In that case, the backup is not being sent to the client, so only server compression is sensible. When -Xstream, which is the default, is used, server-side compression will not be applied to the WAL. To compress the WAL, use client-side compression, or specify -Xfetch.</p><p>The compression method can be set to gzip, lz4, zstd, none for no compression or an integer (no compression if 0, gzip if greater than 0). A compression detail string can optionally be specified. If the detail string is an integer, it specifies the compression level. Otherwise, it should be a comma-separated list of items, each of the form <i>keyword</i> or <i>keyword=value</i>. Currently, the supported keywords are level, long, and workers. The detail string cannot be used when the compression method is specified as a plain integer.</p>
+<p>If no compression level is specified, the default compression level will be used. If only a level is specified without mentioning an algorithm, gzip compression will be used if the level is greater than 0, and no compression will be used if the level is 0.</p>
+<p>When the tar format is used with gzip, lz4, or zstd, the suffix .gz, .lz4, or .zst, respectively, will be automatically added to all tar filenames. When the plain format is used, client-side compression may not be specified, but it is still possible to request server-side compression. If this is done, the server will compress the backup for transmission, and the client will decompress and extract it.</p>
+<p>When this option is used in combination with -Xstream, pg_wal.tar will be compressed using gzip if client-side gzip compression is selected, but will not be compressed if any other compression algorithm is selected, or if server-side compression is selected.</p> <p>The following command-line options control the generation of the backup and the invocation of the program:</p>
+<p><b>-c {fast|spread}</b> <br/> <b>--checkpoint={fast|spread}</b></p>
+<p>Sets checkpoint mode to fast (immediate) or spread (the default) (see Section 25.3.4).</p>
+<p><b>-C</b> <br/> <b>--create-slot</b></p>
+<p>Specifies that the replication slot named by the --slot option should be created before starting the backup. An error is raised if the slot already exists.</p>
+<p><b>-l </b><b></b><i>label</i> <br/> <b>--label=</b><b></b><i>label</i></p>
+<p>Sets the label for the backup. If none is specified, a default value of “pg_basebackup base backup” will be used.</p>
+<p><b>-n</b> <br/> <b>--no-clean</b></p>
+<p>By default, when <b>pg_basebackup</b> aborts with an error, it removes any directories it might have created before discovering that it cannot finish the job (for example, the target directory and write-ahead log directory). This option inhibits tidying-up and is thus useful for debugging.</p><p>Note that tablespace directories are not cleaned up either way.</p> <p><b>-N</b> <br/> <b>--no-sync</b></p>
+<p>By default, <b>pg_basebackup</b> will wait for all files to be written safely to disk. This option causes <b>pg_basebackup</b> to return without waiting, which is faster, but means that a subsequent operating system crash can leave the base backup corrupt. Generally, this option is useful for testing but should not be used when creating a production installation.</p>
+<p><b>-P</b> <br/> <b>--progress</b></p>
+<p>Enables progress reporting. Turning this on will deliver an approximate progress report during the backup. Since the database may change during the backup, this is only an approximation and may not end at exactly 100%. In particular, when WAL log is included in the backup, the total amount of data cannot be estimated in advance, and in this case the estimated target size will increase once it passes the total estimate without WAL.</p>
+<p><b>-r </b><b></b><i>rate</i> <br/> <b>--max-rate=</b><b></b><i>rate</i></p>
+<p>Sets the maximum transfer rate at which data is collected from the source server. This can be useful to limit the impact of pg_basebackup on the server. Values are in kilobytes per second. Use a suffix of M to indicate megabytes per second. A suffix of k is also accepted, and has no effect. Valid values are between 32 kilobytes per second and 1024 megabytes per second.</p><p>This option always affects transfer of the data directory. Transfer of WAL files is only affected if the collection method is fetch.</p> <p><b>-S </b><b></b><i>slotname</i> <br/> <b>--slot=</b><b></b><i>slotname</i></p>
+<p>This option can only be used together with -X stream. It causes WAL streaming to use the specified replication slot. If the base backup is intended to be used as a streaming-replication standby using a replication slot, the standby should then use the same replication slot name as primary_slot_name. This ensures that the primary server does not remove any necessary WAL data in the time between the end of the base backup and the start of streaming replication on the new standby.</p><p>The specified replication slot has to exist unless the option <b>-C</b> is also used.</p>
+<p>If this option is not specified and the server supports temporary replication slots (version 10 and later), then a temporary replication slot is automatically used for WAL streaming.</p> <p><b>--sync-method=</b><b></b><i>method</i></p>
+<p>When set to fsync, which is the default, <b>pg_basebackup</b> will recursively open and synchronize all files in the backup directory. When the plain format is used, the search for files will follow symbolic links for the WAL directory and each configured tablespace.</p><p>On Linux, syncfs may be used instead to ask the operating system to synchronize the whole file system that contains the backup directory. When the plain format is used, <b>pg_basebackup</b> will also synchronize the file systems that contain the WAL files and each tablespace. See recovery_init_sync_method for information about the caveats to be aware of when using syncfs.</p>
+<p>This option has no effect when <b>--no-sync</b> is used.</p> <p><b>-v</b> <br/> <b>--verbose</b></p>
+<p>Enables verbose mode. Will output some extra steps during startup and shutdown, as well as show the exact file name that is currently being processed if progress reporting is also enabled.</p>
+<p><b>--manifest-checksums=</b><b></b><i>algorithm</i></p>
+<p>Specifies the checksum algorithm that should be applied to each file included in the backup manifest. Currently, the available algorithms are NONE, CRC32C, SHA224, SHA256, SHA384, and SHA512. The default is CRC32C.</p><p>If NONE is selected, the backup manifest will not contain any checksums. Otherwise, it will contain a checksum of each file in the backup using the specified algorithm. In addition, the manifest will always contain a SHA256 checksum of its own contents. The SHA algorithms are significantly more CPU-intensive than CRC32C, so selecting one of them may increase the time required to complete the backup.</p>
+<p>Using a SHA hash function provides a cryptographically secure digest of each file for users who wish to verify that the backup has not been tampered with, while the CRC-32C algorithm provides a checksum that is much faster to calculate; it is good at catching errors due to accidental changes but is not resistant to malicious modifications. Note that, to be useful against an adversary who has access to the backup, the backup manifest would need to be stored securely elsewhere or otherwise verified not to have been modified since the backup was taken.</p>
+<p><b>pg_verifybackup</b>(1) can be used to check the integrity of a backup against the backup manifest.</p> <p><b>--manifest-force-encode</b></p>
+<p>Forces all filenames in the backup manifest to be hex-encoded. If this option is not specified, only non-UTF8 filenames are hex-encoded. This option is mostly intended to test that tools which read a backup manifest file properly handle this case.</p>
+<p><b>--no-estimate-size</b></p>
+<p>Prevents the server from estimating the total amount of backup data that will be streamed, resulting in the backup_total column in the pg_stat_progress_basebackup view always being NULL.</p><p>Without this option, the backup will start by estimating the total amount of data that will be streamed, and then go back and send the actual contents. This may make the backup take slightly longer, and in particular it will take longer before the first data is sent. This option is useful to avoid such estimation time if it's too long.</p>
+<p>This option is not allowed when using <b>--progress</b>.</p> <p><b>--no-manifest</b></p>
+<p>Disables generation of a backup manifest. If this option is not specified, the server will generate and send a backup manifest which can be verified using <b>pg_verifybackup</b>(1). The manifest is a list of every file present in the backup with the exception of any WAL files that may be included. It also stores the size, last modification time, and an optional checksum for each file.</p>
+<p><b>--no-slot</b></p>
+<p>Prevents the creation of a temporary replication slot for the backup.</p><p>By default, if log streaming is selected but no slot name is given with the <b>-S</b> option, then a temporary replication slot is created (if supported by the source server).</p>
+<p>The main purpose of this option is to allow taking a base backup when the server has no free replication slots. Using a replication slot is almost always preferred, because it prevents needed WAL from being removed by the server during the backup.</p> <p><b>--no-verify-checksums</b></p>
+<p>Disables verification of checksums, if they are enabled on the server the base backup is taken from.</p><p>By default, checksums are verified and checksum failures will result in a non-zero exit status. However, the base backup will not be removed in such a case, as if the <b>--no-clean</b> option had been used. Checksum verification failures will also be reported in the pg_stat_database view.</p> <p>The following command-line options control the connection to the source server:</p>
+<p><b>-d </b><b></b><i>connstr</i> <br/> <b>--dbname=</b><b></b><i>connstr</i></p>
+<p>Specifies parameters used to connect to the server, as a connection string; these will override any conflicting command line options.</p><p>This option is called --dbname for consistency with other client applications, but because pg_basebackup doesn't connect to any particular database in the cluster, any database name included in the connection string will be ignored by the server. However, a database name supplied that way overrides the default database name (replication) for purposes of looking up the replication connection's password in ~/.pgpass. Similarly, middleware or proxies used in connecting to PostgreSQL might utilize the name for purposes such as connection routing. The database name can also be used by logical replication slot synchronization.</p> <p><b>-h </b><b></b><i>host</i> <br/> <b>--host=</b><b></b><i>host</i></p>
+<p>Specifies the host name of the machine on which the server is running. If the value begins with a slash, it is used as the directory for a Unix domain socket. The default is taken from the <b>PGHOST</b> environment variable, if set, else a Unix domain socket connection is attempted.</p>
+<p><b>-p </b><b></b><i>port</i> <br/> <b>--port=</b><b></b><i>port</i></p>
+<p>Specifies the TCP port or local Unix domain socket file extension on which the server is listening for connections. Defaults to the <b>PGPORT</b> environment variable, if set, or a compiled-in default.</p>
+<p><b>-s </b><b></b><i>interval</i> <br/> <b>--status-interval=</b><b></b><i>interval</i></p>
+<p>Specifies the number of seconds between status packets sent back to the source server. Smaller values allow more accurate monitoring of backup progress from the server. A value of zero disables periodic status updates completely, although an update will still be sent when requested by the server, to avoid timeout-based disconnects. The default value is 10 seconds.</p>
+<p><b>-U </b><b></b><i>username</i> <br/> <b>--username=</b><b></b><i>username</i></p>
+<p>Specifies the user name to connect as.</p>
+<p><b>-w</b> <br/> <b>--no-password</b></p>
+<p>Prevents issuing a password prompt. If the server requires password authentication and a password is not available by other means such as a .pgpass file, the connection attempt will fail. This option can be useful in batch jobs and scripts where no user is present to enter a password.</p>
+<p><b>-W</b> <br/> <b>--password</b></p>
+<p>Forces pg_basebackup to prompt for a password before connecting to the source server.</p><p>This option is never essential, since pg_basebackup will automatically prompt for a password if the server demands password authentication. However, pg_basebackup will waste a connection attempt finding out that the server wants a password. In some cases it is worth typing <b>-W</b> to avoid the extra connection attempt.</p> <p>Other options are also available:</p>
+<p><b>-V</b> <br/> <b>--version</b></p>
+<p>Prints the pg_basebackup version and exits.</p>
+<p><b>-?</b> <br/> <b>--help</b></p>
+<p>Shows help about pg_basebackup command line arguments, and exits.</p> <h2>ENVIRONMENT</h2>
+<p>This utility, like most other PostgreSQL utilities, uses the environment variables supported by libpq (see Section 32.15).</p>
+<p>The environment variable <b>PG_COLOR</b> specifies whether to use color in diagnostic messages. Possible values are always, auto and never.</p> <h2>NOTES</h2>
+<p>At the beginning of the backup, a checkpoint needs to be performed on the source server. This can take some time (especially if the option --checkpoint=fast is not used), during which pg_basebackup will appear to be idle.</p>
+<p>The backup will include all files in the data directory and tablespaces, including the configuration files and any additional files placed in the directory by third parties, except certain temporary files managed by PostgreSQL and operating system files. But only regular files and directories are copied, except that symbolic links used for tablespaces are preserved. Symbolic links pointing to certain directories known to PostgreSQL are copied as empty directories. Other symbolic links and special device files are skipped. See Section 54.4 for the precise details.</p>
+<p>In plain format, tablespaces will be backed up to the same path they have on the source server, unless the option --tablespace-mapping is used. Without this option, running a plain format base backup on the same host as the server will not work if tablespaces are in use, because the backup would have to be written to the same directory locations as the original tablespaces.</p>
+<p>When tar format is used, it is the user's responsibility to unpack each tar file before starting a PostgreSQL server that uses the data. If there are additional tablespaces, the tar files for them need to be unpacked in the correct locations. In this case the symbolic links for those tablespaces will be created by the server according to the contents of the tablespace_map file that is included in the base.tar file.</p>
+<p>pg_basebackup works with servers of the same or older major version, down to 9.1. However, WAL streaming mode (-X stream) only works with server version 9.3 and later, the tar format (--format=tar) only works with server version 9.5 and later, and incremental backup (--incremental) only works with server version 17 and later.</p>
+<p>pg_basebackup will preserve group permissions for data files if group permissions are enabled on the source cluster.</p> <h2>EXAMPLES</h2>
+<p>To create a base backup of the server at mydbserver and store it in the local directory /usr/local/pgsql/data:</p>
+ <pre>$ <b>pg_basebackup -h mydbserver -D /usr/local/pgsql/data</b></pre> <p>To create a backup of the local server with one compressed tar file for each tablespace, and store it in the directory backup, showing a progress report while running:</p>
+ <pre>$ <b>pg_basebackup -D backup -Ft -z -P</b></pre> <p>To create a backup of a single-tablespace local database and compress this with bzip2:</p>
+ <pre>$ <b>pg_basebackup -D - -Ft -X fetch | bzip2 &gt; backup.tar.bz2</b></pre> <p>(This command will fail if there are multiple tablespaces in the database.)</p>
+<p>To create a backup of a local database where the tablespace in /opt/ts is relocated to ./backup/ts:</p>
+ <pre>$ <b>pg_basebackup -D backup/data -T /opt/ts=$(pwd)/backup/ts</b></pre> <p>To create a backup of the local server with one tar file for each tablespace compressed with gzip at level 9, stored in the directory backup:</p>
+ <pre>$ <b>pg_basebackup -D backup -Ft --compress=gzip:9</b></pre> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-pg_dump/">pg_dump</a></b>(1), Section 27.4.6</p>

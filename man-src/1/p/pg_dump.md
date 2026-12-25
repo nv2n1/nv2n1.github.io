@@ -5,300 +5,235 @@ name: "pg_dump"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pg_dump/"
-description: "pg_dump – extract a PostgreSQL database into a script file or other archive file"
+description: "pg_dump – export a PostgreSQL database as an SQL script or to other formats"
 ---
 
-<p> pg_dump &#8211; extract a PostgreSQL database into a script file or other archive file </p>
-<h2>SYNOPSIS</h2>
-<dl>
-<dt> <code>pg_dump</code> [<i>connection-option</i>&#8230;] [<i>option</i>&#8230;] [<i>dbname</i>]</dt></dl>
-<h2>DESCRIPTION</h2>
-<dd>pg_dump is a utility for backing up a PostgreSQL database. It makes consistent backups even if the database is being used concurrently. pg_dump does not block other users accessing the database (readers or writers). </dd>
-<p> Dumps can be output in script or archive file formats. Script dumps are plain-text files containing the SQL commands required to reconstruct the database to the state it was in at the time it was saved. To restore from such a script, feed it to <code><a href="/docs/linux/man/1-psql/">psql</a></code>(1). Script files can be used to reconstruct the database even on other machines and other architectures; with some modifications, even on other SQL database products. </p>
-<p> The alternative archive file formats must be used with <code><a href="/docs/linux/man/1-pg_restore/">pg_restore</a></code>(1) to rebuild the database. They allow pg_restore to be selective about what is restored, or even to reorder the items prior to being restored. The archive file formats are designed to be portable across architectures. </p>
-<p> When used with one of the archive file formats and combined with pg_restore, pg_dump provides a flexible archival and transfer mechanism. pg_dump can be used to backup an entire database, then pg_restore can be used to examine the archive and/or select which parts of the database are to be restored. The most flexible output file format is the &#8220;custom&#8221; format (<code>-Fc</code>). It allows for selection and reordering of all archived items, and is compressed by default. </p>
-<p> While running pg_dump, one should examine the output for any warnings (printed on standard error), especially in light of the limitations listed below.</p>
-<h2>OPTIONS</h2>
-<p> The following command-line options control the content and format of the output. </p>
-<p> <i>dbname</i></p>
-<dl>
-<dd> Specifies the name of the database to be dumped. If this is not specified, the environment variable <code>PGDATABASE</code> is used. If that is not set, the user name specified for the connection is used.</dd></dl>
-<p> <code>-a</code>, <code>--data-only</code></p>
-<dl>
-<dd> Dump only the data, not the schema (data definitions). Table data, large objects, and sequence values are dumped. </dd>
-<p> This option is similar to, but for historical reasons not identical to, specifying <code>--section=data</code>.</dl>
-<p> <code>-b</code>, <code>--blobs</code></p>
-<dl>
-<dd> Include large objects in the dump. This is the default behavior except when <code>--schema</code>, <code>--table</code>, or <code>--schema-only</code> is specified, so the <code>-b</code> switch is only useful to add large objects to selective dumps.</dd></dl>
-<p> <code>-c</code>, <code>--clean</code></p>
-<dl>
-<dd> Output commands to clean (drop) database objects prior to outputting the commands for creating them. (Restore might generate some harmless error messages, if any objects were not present in the destination database.) </dd>
-<p> This option is only meaningful for the plain-text format. For the archive formats, you can specify the option when you call <code>pg_restore</code>.</dl>
-<p> <code>-C</code>, <code>--create</code></p>
-<dl>
-<dd> Begin the output with a command to create the database itself and reconnect to the created database. (With a script of this form, it doesn&#8217;t matter which database in the destination installation you connect to before running the script.) If <code>--clean</code> is also specified, the script drops and recreates the target database before reconnecting to it. </dd>
-<p> This option is only meaningful for the plain-text format. For the archive formats, you can specify the option when you call <code>pg_restore</code>.</dl>
-<p> <code>-E </code><i>encoding</i>, <code>--encoding=</code><i>encoding</i></p>
-<dl>
-<dd> Create the dump in the specified character set encoding. By default, the dump is created in the database encoding. (Another way to get the same result is to set the <code>PGCLIENTENCODING</code> environment variable to the desired dump encoding.)</dd></dl>
-<p> <code>-f </code><i>file</i>, <code>--file=</code><i>file</i></p>
-<dl>
-<dd> Send output to the specified file. This parameter can be omitted for file based output formats, in which case the standard output is used. It must be given for the directory output format however, where it specifies the target directory instead of a file. In this case the directory is created by <code>pg_dump</code> and must not exist before.</dd></dl>
-<p> <code>-F </code><i>format</i>, <code>--format=</code><i>format</i></p>
-<dl>
-<dd> Selects the format of the output. <i>format</i> can be one of the following: </dd>
-<p> p, plain</p>
-<dl>
-<dd> Output a plain-text SQL script file (the default).</dd></dl>
-<p> c, custom</p>
-<dl>
-<dd> Output a custom-format archive suitable for input into pg_restore. Together with the directory output format, this is the most flexible output format in that it allows manual selection and reordering of archived items during restore. This format is also compressed by default.</dd></dl>
-<p> d, directory</p>
-<dl>
-<dd> Output a directory-format archive suitable for input into pg_restore. This will create a directory with one file for each table and blob being dumped, plus a so-called Table of Contents file describing the dumped objects in a machine-readable format that pg_restore can read. A directory format archive can be manipulated with standard Unix tools; for example, files in an uncompressed archive can be compressed with the gzip tool. This format is compressed by default.</dd></dl>
-<p> t, tar</p>
-<dl>
-<dd> Output a <code>tar</code>-format archive suitable for input into pg_restore. The tar format is compatible with the directory format: extracting a tar-format archive produces a valid directory-format archive. However, the tar format does not support compression. Also, when using tar format the relative order of table data items cannot be changed during restore.</dd></dl>
-</dl>
-<p> <code>-i</code>, <code>--ignore-version</code></p>
-<dl>
-<dd> A deprecated option that is now ignored.</dd></dl>
-<p> <code>-n </code><i>schema</i>, <code>--schema=</code><i>schema</i></p>
-<dl>
-<dd> Dump only schemas matching <i>schema</i>; this selects both the schema itself, and all its contained objects. When this option is not specified, all non-system schemas in the target database will be dumped. Multiple schemas can be selected by writing multiple <code>-n</code> switches. Also, the <i>schema</i> parameter is interpreted as a pattern according to the same rules used by psql&#8217;s \d commands (see Patterns), so multiple schemas can also be selected by writing wildcard characters in the pattern. When using wildcards, be careful to quote the pattern if needed to prevent the shell from expanding the wildcards; see EXAMPLES. </dd>
-<dl>
-<dd>
-  <code>Note</code> <br/>
- When <code>-n</code> is specified, pg_dump makes no attempt to dump any other database objects that the selected schema(s) might depend upon. Therefore, there is no guarantee that the results of a specific-schema dump can be successfully restored by themselves into a clean database. </dd>
-</dl>
-<dl>
-<dd>
-  <code>Note</code> <br/>
- Non-schema objects such as blobs are not dumped when <code>-n</code> is specified. You can add blobs back to the dump with the <code>--blobs</code> switch. </dd>
-</dl>
-</dl>
-<p> <code>-N </code><i>schema</i>, <code>--exclude-schema=</code><i>schema</i></p>
-<dl>
-<dd> Do not dump any schemas matching the <i>schema</i> pattern. The pattern is interpreted according to the same rules as for <code>-n</code>. <code>-N</code> can be given more than once to exclude schemas matching any of several patterns. </dd>
-<p> When both <code>-n</code> and <code>-N</code> are given, the behavior is to dump just the schemas that match at least one <code>-n</code> switch but no <code>-N</code> switches. If <code>-N</code> appears without <code>-n</code>, then schemas matching <code>-N</code> are excluded from what is otherwise a normal dump.</dl>
-<p> <code>-o</code>, <code>--oids</code></p>
-<dl>
-<dd> Dump object identifiers (OIDs) as part of the data for every table. Use this option if your application references the OID columns in some way (e.g., in a foreign key constraint). Otherwise, this option should not be used.</dd></dl>
-<p> <code>-O</code>, <code>--no-owner</code></p>
-<dl>
-<dd> Do not output commands to set ownership of objects to match the original database. By default, pg_dump issues <code>ALTER OWNER</code> or <code>SET SESSION AUTHORIZATION</code> statements to set ownership of created database objects. These statements will fail when the script is run unless it is started by a superuser (or the same user that owns all of the objects in the script). To make a script that can be restored by any user, but will give that user ownership of all the objects, specify <code>-O</code>. </dd>
-<p> This option is only meaningful for the plain-text format. For the archive formats, you can specify the option when you call <code>pg_restore</code>.</dl>
-<p> <code>-R</code>, <code>--no-reconnect</code></p>
-<dl>
-<dd> This option is obsolete but still accepted for backwards compatibility.</dd></dl>
-<p> <code>-s</code>, <code>--schema-only</code></p>
-<dl>
-<dd> Dump only the object definitions (schema), not data. </dd>
-<p> This option is the inverse of <code>--data-only</code>. It is similar to, but for historical reasons not identical to, specifying <code>--section=pre-data --section=post-data</code>. </p>
-<p> (Do not confuse this with the <code>--schema</code> option, which uses the word &#8220;schema&#8221; in a different meaning.) </p>
-<p> To exclude table data for only a subset of tables in the database, see <code>--exclude-table-data</code>.</dl>
-<p> <code>-S </code><i>username</i>, <code>--superuser=</code><i>username</i></p>
-<dl>
-<dd> Specify the superuser user name to use when disabling triggers. This is only relevant if <code>--disable-triggers</code> is used. (Usually, it&#8217;s better to leave this out, and instead start the resulting script as superuser.)</dd></dl>
-<p> <code>-t </code><i>table</i>, <code>--table=</code><i>table</i></p>
-<dl>
-<dd> Dump only tables (or views or sequences or foreign tables) matching <i>table</i>. Multiple tables can be selected by writing multiple <code>-t</code> switches. Also, the <i>table</i> parameter is interpreted as a pattern according to the same rules used by psql&#8217;s \d commands (see Patterns), so multiple tables can also be selected by writing wildcard characters in the pattern. When using wildcards, be careful to quote the pattern if needed to prevent the shell from expanding the wildcards; see EXAMPLES. </dd>
-<p> The <code>-n</code> and <code>-N</code> switches have no effect when <code>-t</code> is used, because tables selected by <code>-t</code> will be dumped regardless of those switches, and non-table objects will not be dumped. </p>
-<dl>
-<dd>
-  <code>Note</code> <br/>
- When <code>-t</code> is specified, pg_dump makes no attempt to dump any other database objects that the selected table(s) might depend upon. Therefore, there is no guarantee that the results of a specific-table dump can be successfully restored by themselves into a clean database. </dd>
-</dl>
-<dl>
-<dd>
-  <code>Note</code> <br/>
- The behavior of the <code>-t</code> switch is not entirely upward compatible with pre-8.2 PostgreSQL versions. Formerly, writing -t tab would dump all tables named tab, but now it just dumps whichever one is visible in your default search path. To get the old behavior you can write -t &#8216;*.tab&#8217;. Also, you must write something like -t sch.tab to select a table in a particular schema, rather than the old locution of -n sch -t tab. </dd>
-</dl>
-</dl>
-<p> <code>-T </code><i>table</i>, <code>--exclude-table=</code><i>table</i></p>
-<dl>
-<dd> Do not dump any tables matching the <i>table</i> pattern. The pattern is interpreted according to the same rules as for <code>-t</code>. <code>-T</code> can be given more than once to exclude tables matching any of several patterns. </dd>
-<p> When both <code>-t</code> and <code>-T</code> are given, the behavior is to dump just the tables that match at least one <code>-t</code> switch but no <code>-T</code> switches. If <code>-T</code> appears without <code>-t</code>, then tables matching <code>-T</code> are excluded from what is otherwise a normal dump.</dl>
-<p> <code>-v</code>, <code>--verbose</code></p>
-<dl>
-<dd> Specifies verbose mode. This will cause pg_dump to output detailed object comments and start/stop times to the dump file, and progress messages to standard error.</dd></dl>
-<p> <code>-V</code>, <code>--version</code></p>
-<dl>
-<dd> Print the pg_dump version and exit.</dd></dl>
-<p> <code>-x</code>, <code>--no-privileges</code>, <code>--no-acl</code></p>
-<dl>
-<dd> Prevent dumping of access privileges (grant/revoke commands).</dd></dl>
-<p> <code>-Z </code><i>0..9</i>, <code>--compress=</code><i>0..9</i></p>
-<dl>
-<dd> Specify the compression level to use. Zero means no compression. For the custom archive format, this specifies compression of individual table-data segments, and the default is to compress at a moderate level. For plain text output, setting a nonzero compression level causes the entire output file to be compressed, as though it had been fed through gzip; but the default is not to compress. The tar archive format currently does not support compression at all.</dd></dl>
-<p> <code>--binary-upgrade</code></p>
-<dl>
-<dd> This option is for use by in-place upgrade utilities. Its use for other purposes is not recommended or supported. The behavior of the option may change in future releases without notice.</dd></dl>
-<p> <code>--column-inserts</code>, <code>--attribute-inserts</code></p>
-<dl>
-<dd> Dump data as <code>INSERT</code> commands with explicit column names (INSERT INTO <i>table</i> (<i>column</i>, &#8230;) VALUES &#8230;). This will make restoration very slow; it is mainly useful for making dumps that can be loaded into non-PostgreSQL databases. However, since this option generates a separate command for each row, an error in reloading a row causes only that row to be lost rather than the entire table contents.</dd></dl>
-<p> <code>--disable-dollar-quoting</code></p>
-<dl>
-<dd> This option disables the use of dollar quoting for function bodies, and forces them to be quoted using SQL standard string syntax.</dd></dl>
-<p> <code>--disable-triggers</code></p>
-<dl>
-<dd> This option is only relevant when creating a data-only dump. It instructs pg_dump to include commands to temporarily disable triggers on the target tables while the data is reloaded. Use this if you have referential integrity checks or other triggers on the tables that you do not want to invoke during data reload. </dd>
-<p> Presently, the commands emitted for <code>--disable-triggers</code> must be done as superuser. So, you should also specify a superuser name with <code>-S</code>, or preferably be careful to start the resulting script as a superuser. </p>
-<p> This option is only meaningful for the plain-text format. For the archive formats, you can specify the option when you call <code>pg_restore</code>.</dl>
-<p> <code>--exclude-table-data=</code><i>table</i></p>
-<dl>
-<dd> Do not dump data for any tables matching the <i>table</i> pattern. The pattern is interpreted according to the same rules as for <code>-t</code>. <code>--exclude-table-data</code> can be given more than once to exclude tables matching any of several patterns. This option is useful when you need the definition of a particular table even though you do not need the data in it. </dd>
-<p> To exclude data for all tables in the database, see <code>--schema-only</code>.</dl>
-<p> <code>--inserts</code></p>
-<dl>
-<dd> Dump data as <code>INSERT</code> commands (rather than <code>COPY</code>). This will make restoration very slow; it is mainly useful for making dumps that can be loaded into non-PostgreSQL databases. However, since this option generates a separate command for each row, an error in reloading a row causes only that row to be lost rather than the entire table contents. Note that the restore might fail altogether if you have rearranged column order. The <code>--column-inserts</code> option is safe against column order changes, though even slower.</dd></dl>
-<p> <code>--lock-wait-timeout=</code><i>timeout</i></p>
-<dl>
-<dd> Do not wait forever to acquire shared table locks at the beginning of the dump. Instead fail if unable to lock a table within the specified <i>timeout</i>. The timeout may be specified in any of the formats accepted by <code>SET statement_timeout</code>. (Allowed values vary depending on the server version you are dumping from, but an integer number of milliseconds is accepted by all versions since 7.3. This option is ignored when dumping from a pre-7.3 server.)</dd></dl>
-<p> <code>--no-security-labels</code></p>
-<dl>
-<dd> Do not dump security labels.</dd></dl>
-<p> <code>--no-tablespaces</code></p>
-<dl>
-<dd> Do not output commands to select tablespaces. With this option, all objects will be created in whichever tablespace is the default during restore. </dd>
-<p> This option is only meaningful for the plain-text format. For the archive formats, you can specify the option when you call <code>pg_restore</code>.</dl>
-<p> <code>--no-unlogged-table-data</code></p>
-<dl>
-<dd> Do not dump the contents of unlogged tables. This option has no effect on whether or not the table definitions (schema) are dumped; it only suppresses dumping the table data. Data in unlogged tables is always excluded when dumping from a standby server.</dd></dl>
-<p> <code>--quote-all-identifiers</code></p>
-<dl>
-<dd> Force quoting of all identifiers. This option is recommended when dumping a database from a server whose PostgreSQL major version is different from pg_dump&#8217;s, or when the output is intended to be loaded into a server of a different major version. By default, pg_dump quotes only identifiers that are reserved words in its own major version. This sometimes results in compatibility issues when dealing with servers of other versions that may have slightly different sets of reserved words. Using <code>--quote-all-identifiers</code> prevents such issues, at the price of a harder-to-read dump script.</dd></dl>
-<p> <code>--section=</code><i>sectionname</i></p>
-<dl>
-<dd> Only dump the named section. The section name can be <code>pre-data</code>, <code>data</code>, or <code>post-data</code>. This option can be specified more than once to select multiple sections. The default is to dump all sections. </dd>
-<p> The data section contains actual table data, large-object contents, and sequence values. Post-data items include definitions of indexes, triggers, rules, and constraints other than validated check constraints. Pre-data items include all other data definition items.</dl>
-<p> <code>--serializable-deferrable</code></p>
-<dl>
-<dd> Use a serializable transaction for the dump, to ensure that the snapshot used is consistent with later database states; but do this by waiting for a point in the transaction stream at which no anomalies can be present, so that there isn&#8217;t a risk of the dump failing or causing other transactions to roll back with a serialization_failure. See Chapter 13, Concurrency Control, in the documentation for more information about transaction isolation and concurrency control. </dd>
-<p> This option is not beneficial for a dump which is intended only for disaster recovery. It could be useful for a dump used to load a copy of the database for reporting or other read-only load sharing while the original database continues to be updated. Without it the dump may reflect a state which is not consistent with any serial execution of the transactions eventually committed. For example, if batch processing techniques are used, a batch may show as closed in the dump without all of the items which are in the batch appearing. </p>
-<p> This option will make no difference if there are no read-write transactions active when pg_dump is started. If read-write transactions are active, the start of the dump may be delayed for an indeterminate length of time. Once running, performance with or without the switch is the same.</dl>
-<p> <code>--use-set-session-authorization</code></p>
-<dl>
-<dd> Output SQL-standard <code>SET SESSION AUTHORIZATION</code> commands instead of <code>ALTER OWNER</code> commands to determine object ownership. This makes the dump more standards-compatible, but depending on the history of the objects in the dump, might not restore properly. Also, a dump using <code>SET SESSION AUTHORIZATION</code> will certainly require superuser privileges to restore correctly, whereas <code>ALTER OWNER</code> requires lesser privileges.</dd></dl>
-<p> <code>-?</code>, <code>--help</code></p>
-<dl>
-<dd> Show help about pg_dump command line arguments, and exit.</dd></dl>
-<p> The following command-line options control the database connection parameters. </p>
-<p> <code>-h </code><i>host</i>, <code>--host=</code><i>host</i></p>
-<dl>
-<dd> Specifies the host name of the machine on which the server is running. If the value begins with a slash, it is used as the directory for the Unix domain socket. The default is taken from the <code>PGHOST</code> environment variable, if set, else a Unix domain socket connection is attempted.</dd></dl>
-<p> <code>-p </code><i>port</i>, <code>--port=</code><i>port</i></p>
-<dl>
-<dd> Specifies the TCP port or local Unix domain socket file extension on which the server is listening for connections. Defaults to the <code>PGPORT</code> environment variable, if set, or a compiled-in default.</dd></dl>
-<p> <code>-U </code><i>username</i>, <code>--username=</code><i>username</i></p>
-<dl>
-<dd> User name to connect as.</dd></dl>
-<p> <code>-w</code>, <code>--no-password</code></p>
-<dl>
-<dd> Never issue a password prompt. If the server requires password authentication and a password is not available by other means such as a .pgpass file, the connection attempt will fail. This option can be useful in batch jobs and scripts where no user is present to enter a password.</dd></dl>
-<p> <code>-W</code>, <code>--password</code></p>
-<dl>
-<dd> Force pg_dump to prompt for a password before connecting to a database. </dd>
-<p> This option is never essential, since pg_dump will automatically prompt for a password if the server demands password authentication. However, pg_dump will waste a connection attempt finding out that the server wants a password. In some cases it is worth typing <code>-W</code> to avoid the extra connection attempt.</dl>
-<p> <code>--role=</code><i>rolename</i></p>
-<dl>
-<dd> Specifies a role name to be used to create the dump. This option causes pg_dump to issue a <code>SET ROLE</code><i>rolename</i> command after connecting to the database. It is useful when the authenticated user (specified by <code>-U</code>) lacks privileges needed by pg_dump, but can switch to a role with the required rights. Some installations have a policy against logging in directly as a superuser, and use of this option allows dumps to be made without violating the policy.</dd></dl>
-<h2>ENVIRONMENT</h2>
-<p> <code>PGDATABASE</code>, <code>PGHOST</code>, <code>PGOPTIONS</code>, <code>PGPORT</code>, <code>PGUSER</code></p>
-<dl>
-<dd> Default connection parameters.</dd></dl>
-<p> This utility, like most other PostgreSQL utilities, also uses the environment variables supported by libpq (see Section 31.14, &#8220;Environment Variables&#8221;, in the documentation).</p>
-<h2>DIAGNOSTICS</h2>
-<p> pg_dump internally executes <code>SELECT</code> statements. If you have problems running pg_dump, make sure you are able to select information from the database using, for example, <code><a href="/docs/linux/man/1-psql/">psql</a></code>(1). Also, any default connection settings and environment variables used by the libpq front-end library will apply. </p>
-<p> The database activity of pg_dump is normally collected by the statistics collector. If this is undesirable, you can set parameter <i>track_counts</i> to false via <code>PGOPTIONS</code> or the ALTER USER command.</p>
-<h2>NOTES</h2>
-<p> If your database cluster has any local additions to the template1 database, be careful to restore the output of pg_dump into a truly empty database; otherwise you are likely to get errors due to duplicate definitions of the added objects. To make an empty database without any local additions, copy from template0 not template1, for example: </p>
-<dl>
-<dd>
-<pre>
-CREATE DATABASE foo WITH TEMPLATE template0;
-</pre>
-</dd></dl>
-<p> When a data-only dump is chosen and the option <code>--disable-triggers</code> is used, pg_dump emits commands to disable triggers on user tables before inserting the data, and then commands to re-enable them after the data has been inserted. If the restore is stopped in the middle, the system catalogs might be left in the wrong state. </p>
-<p> The dump file produced by pg_dump does not contain the statistics used by the optimizer to make query planning decisions. Therefore, it is wise to run <code>ANALYZE</code> after restoring from a dump file to ensure optimal performance; see Section 23.1.3, &#8220;Updating Planner Statistics&#8221;, in the documentation and Section 23.1.6, &#8220;The Autovacuum Daemon&#8221;, in the documentation for more information. The dump file also does not contain any <code>ALTER DATABASE &#8230; SET</code> commands; these settings are dumped by <code><a href="/docs/linux/man/1-pg_dumpall/">pg_dumpall</a></code>(1), along with database users and other installation-wide settings. </p>
-<p> Because pg_dump is used to transfer data to newer versions of PostgreSQL, the output of pg_dump can be expected to load into PostgreSQL server versions newer than pg_dump&#8217;s version. pg_dump can also dump from PostgreSQL servers older than its own version. (Currently, servers back to version 7.0 are supported.) However, pg_dump cannot dump from PostgreSQL servers newer than its own major version; it will refuse to even try, rather than risk making an invalid dump. Also, it is not guaranteed that pg_dump&#8217;s output can be loaded into a server of an older major version &#8212; not even if the dump was taken from a server of that version. Loading a dump file into an older server may require manual editing of the dump file to remove syntax not understood by the older server. Use of the <code>--quote-all-identifiers</code> option is recommended in cross-version cases, as it can prevent problems arising from varying reserved-word lists in different PostgreSQL versions.</p>
-<h2>EXAMPLES</h2>
-<p> To dump a database called mydb into a SQL-script file: </p>
-<dl>
-<dd>
-<pre>
-$ <code>pg_dump mydb &gt; db.sql</code>
-</pre>
-</dd></dl>
-<p> To reload such a script into a (freshly created) database named newdb: </p>
-<dl>
-<dd>
-<pre>
-$ <code>psql -d newdb -f db.sql</code>
-</pre>
-</dd></dl>
-<p> To dump a database into a custom-format archive file: </p>
-<dl>
-<dd>
-<pre>
-$ <code>pg_dump -Fc mydb &gt; db.dump</code>
-</pre>
-</dd></dl>
-<p> To dump a database into a directory-format archive: </p>
-<dl>
-<dd>
-<pre>
-$ <code>pg_dump -Fd mydb -f dumpdir</code>
-</pre>
-</dd></dl>
-<p> To reload an archive file into a (freshly created) database named newdb: </p>
-<dl>
-<dd>
-<pre>
-$ <code>pg_restore -d newdb db.dump</code>
-</pre>
-</dd></dl>
-<p> To dump a single table named mytab: </p>
-<dl>
-<dd>
-<pre>
-$ <code>pg_dump -t mytab mydb &gt; db.sql</code>
-</pre>
-</dd></dl>
-<p> To dump all tables whose names start with emp in the detroit schema, except for the table named employee_log: </p>
-<dl>
-<dd>
-<pre>
-$ <code>pg_dump -t 'detroit.emp*' -T detroit.employee_log mydb &gt; db.sql</code>
-</pre>
-</dd></dl>
-<p> To dump all schemas whose names start with east or west and end in gsm, excluding any schemas whose names contain the word test: </p>
-<dl>
-<dd>
-<pre>
-$ <code>pg_dump -n 'east*gsm' -n 'west*gsm' -N '*test*' mydb &gt; db.sql</code>
-</pre>
-</dd></dl>
-<p> The same, using regular expression notation to consolidate the switches: </p>
-<dl>
-<dd>
-<pre>
-$ <code>pg_dump -n '(east|west)*gsm' -N '*test*' mydb &gt; db.sql</code>
-</pre>
-</dd></dl>
-<p> To dump all database objects except for tables whose names begin with ts_: </p>
-<dl>
-<dd>
-<pre>
-$ <code>pg_dump -T 'ts_*' mydb &gt; db.sql</code>
-</pre>
-</dd></dl>
-<p> To specify an upper-case or mixed-case name in <code>-t</code> and related switches, you need to double-quote the name; else it will be folded to lower case (see Patterns). But double quotes are special to the shell, so in turn they must be quoted. Thus, to dump a single table with a mixed-case name, you need something like </p>
-<dl>
-<dd>
-<pre>
-$ <code>pg_dump -t '&quot;MixedCaseName&quot;' mydb &gt; mytab.sql</code>
-</pre>
-</dd></dl>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-pg_dumpall/">pg_dumpall</a></code>(1), <code><a href="/docs/linux/man/1-pg_restore/">pg_restore</a></code>(1), <code><a href="/docs/linux/man/1-psql/">psql</a></code>(1) </p>
+<p>pg_dump – export a PostgreSQL database as an SQL script or to other formats</p> <h2>SYNOPSIS</h2>
+<pre><code>pg_dump [connection-option...] [option...]
+    [dbname]</code></pre><h2>DESCRIPTION</h2>
+<p>pg_dump is a utility for exporting a PostgreSQL database. It makes consistent exports even if the database is being used concurrently. pg_dump does not block other users accessing the database (readers or writers). Note, however, that except in simple cases, pg_dump is generally not the right choice for taking regular backups of production databases. See Chapter 25 for further discussion.</p>
+<p>pg_dump only dumps a single database. To export an entire cluster, or to export global objects that are common to all databases in a cluster (such as roles and tablespaces), use <b><a href="/docs/linux/man/1-pg_dumpall/">pg_dumpall</a></b>(1).</p>
+<p>Dumps can be output in script or archive file formats. Script dumps are plain-text files containing the SQL commands required to reconstruct the database to the state it was in at the time it was saved. To restore from such a script, feed it to <b><a href="/docs/linux/man/1-psql/">psql</a></b>(1). Script files can be used to reconstruct the database even on other machines and other architectures; with some modifications, even on other SQL database products.</p>
+<p>The alternative archive file formats must be used with <b><a href="/docs/linux/man/1-pg_restore/">pg_restore</a></b>(1) to rebuild the database. They allow pg_restore to be selective about what is restored, or even to reorder the items prior to being restored. The archive file formats are designed to be portable across architectures.</p>
+<p>When used with one of the archive file formats and combined with pg_restore, pg_dump provides a flexible archival and transfer mechanism. pg_dump can be used to export an entire database, then pg_restore can be used to examine the archive and/or select which parts of the database are to be restored. The most flexible output file formats are the “custom” format (<b>-Fc</b>) and the “directory” format (<b>-Fd</b>). They allow for selection and reordering of all archived items, support parallel restoration, and are compressed by default. The “directory” format is the only format that supports parallel dumps.</p>
+<p>While running pg_dump, one should examine the output for any warnings (printed on standard error), especially in light of the limitations listed below.</p>
+
+<p><br/>
+<b>Warning</b>
+</p><p>Restoring a dump causes the destination to execute arbitrary code of the source superusers' choice. Partial dumps and partial restores do not limit that. If the source superusers are not trusted, the dumped SQL statements must be inspected before restoring. Non-plain-text dumps can be inspected by using pg_restore's <b>--file</b> option. Note that the client running the dump and restore need not trust the source or destination superusers.</p>
+ <h2>OPTIONS</h2>
+<p>The following command-line options control the content and format of the output.</p>
+<p><i>dbname</i></p>
+<p>Specifies the name of the database to be dumped. If this is not specified, the environment variable <b>PGDATABASE</b> is used. If that is not set, the user name specified for the connection is used.</p>
+<p><b>-a</b> <br/> <b>--data-only</b></p>
+<p>Dump only the data, not the schema (data definitions) or statistics. Table data, large objects, and sequence values are dumped.</p><p>This option is similar to, but for historical reasons not identical to, specifying <b>--section=data</b>.</p> <p><b>-b</b> <br/> <b>--large-objects</b> <br/> <b>--blobs</b> (deprecated)</p>
+<p>Include large objects in the dump. This is the default behavior except when <b>--schema</b>, <b>--table</b>, <b>--schema-only</b>, <b>--statistics-only</b>, or <b>--no-data</b> is specified. The <b>-b</b> switch is therefore only useful to add large objects to dumps where a specific schema or table has been requested. Note that large objects are considered data and therefore will be included when <b>--data-only</b> is used, but not when <b>--schema-only</b> or <b>--statistics-only</b> is.</p>
+<p><b>-B</b> <br/> <b>--no-large-objects</b> <br/> <b>--no-blobs</b> (deprecated)</p>
+<p>Exclude large objects in the dump.</p><p>When both <b>-b</b> and <b>-B</b> are given, the behavior is to output large objects, when data is being dumped, see the <b>-b</b> documentation.</p> <p><b>-c</b> <br/> <b>--clean</b></p>
+<p>Output commands to <b>DROP</b> all the dumped database objects prior to outputting the commands for creating them. This option is useful when the restore is to overwrite an existing database. If any of the objects do not exist in the destination database, ignorable error messages will be reported during restore, unless <b>--if-exists</b> is also specified.</p><p>This option is ignored when emitting an archive (non-text) output file. For the archive formats, you can specify the option when you call <b>pg_restore</b>.</p> <p><b>-C</b> <br/> <b>--create</b></p>
+<p>Begin the output with a command to create the database itself and reconnect to the created database. (With a script of this form, it doesn't matter which database in the destination installation you connect to before running the script.) If <b>--clean</b> is also specified, the script drops and recreates the target database before reconnecting to it.</p><p>With <b>--create</b>, the output also includes the database's comment if any, and any configuration variable settings that are specific to this database, that is, any <b>ALTER DATABASE ... SET ...</b> and <b>ALTER ROLE ... IN DATABASE ... SET ...</b> commands that mention this database. Access privileges for the database itself are also dumped, unless <b>--no-acl</b> is specified.</p>
+<p>This option is ignored when emitting an archive (non-text) output file. For the archive formats, you can specify the option when you call <b>pg_restore</b>.</p> <p><b>-e </b><b></b><i>pattern</i> <br/> <b>--extension=</b><b></b><i>pattern</i></p>
+<p>Dump only extensions matching <i>pattern</i>. When this option is not specified, all non-system extensions in the target database will be dumped. Multiple extensions can be selected by writing multiple <b>-e</b> switches. The <i>pattern</i> parameter is interpreted as a pattern according to the same rules used by psql's \d commands (see Patterns), so multiple extensions can also be selected by writing wildcard characters in the pattern. When using wildcards, be careful to quote the pattern if needed to prevent the shell from expanding the wildcards.</p><p>Any configuration relation registered by <b>pg_extension_config_dump</b> is included in the dump if its extension is specified by <b>--extension</b>.</p>
+
+<p><br/>
+<b>Note</b>
+<br/>
+When <b>-e</b> is specified, pg_dump makes no attempt to dump any other database objects that the selected extension(s) might depend upon. Therefore, there is no guarantee that the results of a specific-extension dump can be successfully restored by themselves into a clean database.</p> <p><b>-E </b><b></b><i>encoding</i> <br/> <b>--encoding=</b><b></b><i>encoding</i></p>
+<p>Create the dump in the specified character set encoding. By default, the dump is created in the database encoding. (Another way to get the same result is to set the <b>PGCLIENTENCODING</b> environment variable to the desired dump encoding.) The supported encodings are described in Section 23.3.1.</p>
+<p><b>-f </b><b></b><i>file</i> <br/> <b>--file=</b><b></b><i>file</i></p>
+<p>Send output to the specified file. This parameter can be omitted for file based output formats, in which case the standard output is used. It must be given for the directory output format however, where it specifies the target directory instead of a file. In this case the directory is created by <b>pg_dump</b> and must not exist before.</p>
+<p><b>-F </b><b></b><i>format</i> <br/> <b>--format=</b><b></b><i>format</i></p>
+<p>Selects the format of the output. <i>format</i> can be one of the following:</p><p>p <br/> plain</p>
+<p>Output a plain-text SQL script file (the default).</p>
+<p>c <br/> custom</p>
+<p>Output a custom-format archive suitable for input into pg_restore. Together with the directory output format, this is the most flexible output format in that it allows manual selection and reordering of archived items during restore. This format is also compressed by default.</p>
+<p>d <br/> directory</p>
+<p>Output a directory-format archive suitable for input into pg_restore. This will create a directory with one file for each table and large object being dumped, plus a so-called Table of Contents file describing the dumped objects in a machine-readable format that pg_restore can read. A directory format archive can be manipulated with standard Unix tools; for example, files in an uncompressed archive can be compressed with the gzip, lz4, or zstd tools. This format is compressed by default using gzip and also supports parallel dumps.</p>
+<p>t <br/> tar</p>
+<p>Output a <b>tar</b>-format archive suitable for input into pg_restore. The tar format is compatible with the directory format: extracting a tar-format archive produces a valid directory-format archive. However, the tar format does not support compression. Also, when using tar format the relative order of table data items cannot be changed during restore.</p> <p><b>-j </b><b></b><i>njobs</i> <br/> <b>--jobs=</b><b></b><i>njobs</i></p>
+<p>Run the dump in parallel by dumping <i>njobs</i> tables simultaneously. This option may reduce the time needed to perform the dump but it also increases the load on the database server. You can only use this option with the directory output format because this is the only output format where multiple processes can write their data at the same time.</p><p>pg_dump will open <i>njobs</i> + 1 connections to the database, so make sure your max_connections setting is high enough to accommodate all connections.</p>
+<p>Requesting exclusive locks on database objects while running a parallel dump could cause the dump to fail. The reason is that the pg_dump leader process requests shared locks (ACCESS SHARE) on the objects that the worker processes are going to dump later in order to make sure that nobody deletes them and makes them go away while the dump is running. If another client then requests an exclusive lock on a table, that lock will not be granted but will be queued waiting for the shared lock of the leader process to be released. Consequently any other access to the table will not be granted either and will queue after the exclusive lock request. This includes the worker process trying to dump the table. Without any precautions this would be a classic deadlock situation. To detect this conflict, the pg_dump worker process requests another shared lock using the NOWAIT option. If the worker process is not granted this shared lock, somebody else must have requested an exclusive lock in the meantime and there is no way to continue with the dump, so pg_dump has no choice but to abort the dump.</p>
+<p>To perform a parallel dump, the database server needs to support synchronized snapshots, a feature that was introduced in PostgreSQL 9.2 for primary servers and 10 for standbys. With this feature, database clients can ensure they see the same data set even though they use different connections. <b>pg_dump -j</b> uses multiple database connections; it connects to the database once with the leader process and once again for each worker job. Without the synchronized snapshot feature, the different worker jobs wouldn't be guaranteed to see the same data in each connection, which could lead to an inconsistent backup.</p> <p><b>-n </b><b></b><i>pattern</i> <br/> <b>--schema=</b><b></b><i>pattern</i></p>
+<p>Dump only schemas matching <i>pattern</i>; this selects both the schema itself, and all its contained objects. When this option is not specified, all non-system schemas in the target database will be dumped. Multiple schemas can be selected by writing multiple <b>-n</b> switches. The <i>pattern</i> parameter is interpreted as a pattern according to the same rules used by psql's \d commands (see Patterns), so multiple schemas can also be selected by writing wildcard characters in the pattern. When using wildcards, be careful to quote the pattern if needed to prevent the shell from expanding the wildcards; see Examples below.</p>
+<p><br/>
+<b>Note</b>
+<br/>
+When <b>-n</b> is specified, pg_dump makes no attempt to dump any other database objects that the selected schema(s) might depend upon. Therefore, there is no guarantee that the results of a specific-schema dump can be successfully restored by themselves into a clean database.</p> 
+<p><br/>
+<b>Note</b>
+<br/>
+Non-schema objects such as large objects are not dumped when <b>-n</b> is specified. You can add large objects back to the dump with the <b>--large-objects</b> switch.</p> <p><b>-N </b><b></b><i>pattern</i> <br/> <b>--exclude-schema=</b><b></b><i>pattern</i></p>
+<p>Do not dump any schemas matching <i>pattern</i>. The pattern is interpreted according to the same rules as for <b>-n</b>. <b>-N</b> can be given more than once to exclude schemas matching any of several patterns.</p><p>When both <b>-n</b> and <b>-N</b> are given, the behavior is to dump just the schemas that match at least one <b>-n</b> switch but no <b>-N</b> switches. If <b>-N</b> appears without <b>-n</b>, then schemas matching <b>-N</b> are excluded from what is otherwise a normal dump.</p> <p><b>-O</b> <br/> <b>--no-owner</b></p>
+<p>Do not output commands to set ownership of objects to match the original database. By default, pg_dump issues <b>ALTER OWNER</b> or <b>SET SESSION AUTHORIZATION</b> statements to set ownership of created database objects. These statements will fail when the script is run unless it is started by a superuser (or the same user that owns all of the objects in the script). To make a script that can be restored by any user, but will give that user ownership of all the objects, specify <b>-O</b>.</p><p>This option is ignored when emitting an archive (non-text) output file. For the archive formats, you can specify the option when you call <b>pg_restore</b>.</p> <p><b>-R</b> <br/> <b>--no-reconnect</b></p>
+<p>This option is obsolete but still accepted for backwards compatibility.</p>
+<p><b>-s</b> <br/> <b>--schema-only</b></p>
+<p>Dump only the object definitions (schema), not data or statistics.</p><p>This option cannot be used with <b>--data-only</b> or <b>--statistics-only</b>. It is similar to, but for historical reasons not identical to, specifying <b>--section=pre-data --section=post-data</b>.</p>
+<p>(Do not confuse this with the <b>--schema</b> option, which uses the word “schema” in a different meaning.)</p>
+<p>To exclude table data for only a subset of tables in the database, see <b>--exclude-table-data</b>.</p> <p><b>-S </b><b></b><i>username</i> <br/> <b>--superuser=</b><b></b><i>username</i></p>
+<p>Specify the superuser user name to use when disabling triggers. This is relevant only if <b>--disable-triggers</b> is used. (Usually, it's better to leave this out, and instead start the resulting script as superuser.)</p>
+<p><b>-t </b><b></b><i>pattern</i> <br/> <b>--table=</b><b></b><i>pattern</i></p>
+<p>Dump only tables with names matching <i>pattern</i>. Multiple tables can be selected by writing multiple <b>-t</b> switches. The <i>pattern</i> parameter is interpreted as a pattern according to the same rules used by psql's \d commands (see Patterns), so multiple tables can also be selected by writing wildcard characters in the pattern. When using wildcards, be careful to quote the pattern if needed to prevent the shell from expanding the wildcards; see Examples below.</p><p>As well as tables, this option can be used to dump the definition of matching views, materialized views, foreign tables, and sequences. It will not dump the contents of views or materialized views, and the contents of foreign tables will only be dumped if the corresponding foreign server is specified with <b>--include-foreign-data</b>.</p>
+<p>The <b>-n</b> and <b>-N</b> switches have no effect when <b>-t</b> is used, because tables selected by <b>-t</b> will be dumped regardless of those switches, and non-table objects will not be dumped.</p>
+
+<p><br/>
+<b>Note</b>
+<br/>
+When <b>-t</b> is specified, pg_dump makes no attempt to dump any other database objects that the selected table(s) might depend upon. Therefore, there is no guarantee that the results of a specific-table dump can be successfully restored by themselves into a clean database.</p> <p><b>-T </b><b></b><i>pattern</i> <br/> <b>--exclude-table=</b><b></b><i>pattern</i></p>
+<p>Do not dump any tables matching <i>pattern</i>. The pattern is interpreted according to the same rules as for <b>-t</b>. <b>-T</b> can be given more than once to exclude tables matching any of several patterns.</p><p>When both <b>-t</b> and <b>-T</b> are given, the behavior is to dump just the tables that match at least one <b>-t</b> switch but no <b>-T</b> switches. If <b>-T</b> appears without <b>-t</b>, then tables matching <b>-T</b> are excluded from what is otherwise a normal dump.</p> <p><b>-v</b> <br/> <b>--verbose</b></p>
+<p>Specifies verbose mode. This will cause pg_dump to output detailed object comments and start/stop times to the dump file, and progress messages to standard error. Repeating the option causes additional debug-level messages to appear on standard error.</p>
+<p><b>-V</b> <br/> <b>--version</b></p>
+<p>Print the pg_dump version and exit.</p>
+<p><b>-x</b> <br/> <b>--no-privileges</b> <br/> <b>--no-acl</b></p>
+<p>Prevent dumping of access privileges (grant/revoke commands).</p>
+<p><b>-Z </b><b></b><i>level</i> <br/> <b>-Z </b><b></b><i>method</i>[:<i>detail</i>] <br/> <b>--compress=</b><b></b><i>level</i> <br/> <b>--compress=</b><b></b><i>method</i>[:<i>detail</i>]</p>
+<p>Specify the compression method and/or the compression level to use. The compression method can be set to gzip, lz4, zstd, or none for no compression. A compression detail string can optionally be specified. If the detail string is an integer, it specifies the compression level. Otherwise, it should be a comma-separated list of items, each of the form keyword or keyword=value. Currently, the supported keywords are level and long.</p><p>If no compression level is specified, the default compression level will be used. If only a level is specified without mentioning an algorithm, gzip compression will be used if the level is greater than 0, and no compression will be used if the level is 0.</p>
+<p>For the custom and directory archive formats, this specifies compression of individual table-data segments, and the default is to compress using gzip at a moderate level. For plain text output, setting a nonzero compression level causes the entire output file to be compressed, as though it had been fed through gzip, lz4, or zstd; but the default is not to compress. With zstd compression, long mode may improve the compression ratio, at the cost of increased memory use.</p>
+<p>The tar archive format currently does not support compression at all.</p> <p><b>--binary-upgrade</b></p>
+<p>This option is for use by in-place upgrade utilities. Its use for other purposes is not recommended or supported. The behavior of the option may change in future releases without notice.</p>
+<p><b>--column-inserts</b> <br/> <b>--attribute-inserts</b></p>
+<p>Dump data as <b>INSERT</b> commands with explicit column names (INSERT INTO <i>table</i> (<i>column</i>, ...) VALUES ...). This will make restoration very slow; it is mainly useful for making dumps that can be loaded into non-PostgreSQL databases. Any error during restoring will cause only rows that are part of the problematic <b>INSERT</b> to be lost, rather than the entire table contents.</p>
+<p><b>--disable-dollar-quoting</b></p>
+<p>This option disables the use of dollar quoting for function bodies, and forces them to be quoted using SQL standard string syntax.</p>
+<p><b>--disable-triggers</b></p>
+<p>This option is relevant only when creating a dump that includes data but does not include schema. It instructs pg_dump to include commands to temporarily disable triggers on the target tables while the data is restored. Use this if you have referential integrity checks or other triggers on the tables that you do not want to invoke during data restore.</p><p>Presently, the commands emitted for <b>--disable-triggers</b> must be done as superuser. So, you should also specify a superuser name with <b>-S</b>, or preferably be careful to start the resulting script as a superuser.</p>
+<p>This option is ignored when emitting an archive (non-text) output file. For the archive formats, you can specify the option when you call <b>pg_restore</b>.</p> <p><b>--enable-row-security</b></p>
+<p>This option is relevant only when dumping the contents of a table which has row security. By default, pg_dump will set row_security to off, to ensure that all data is dumped from the table. If the user does not have sufficient privileges to bypass row security, then an error is thrown. This parameter instructs pg_dump to set row_security to on instead, allowing the user to dump the parts of the contents of the table that they have access to.</p><p>Note that if you use this option currently, you probably also want the dump be in <b>INSERT</b> format, as the <b>COPY FROM</b> during restore does not support row security.</p> <p><b>--exclude-extension=</b><b></b><i>pattern</i></p>
+<p>Do not dump any extensions matching <i>pattern</i>. The pattern is interpreted according to the same rules as for <b>-e</b>. <b>--exclude-extension</b> can be given more than once to exclude extensions matching any of several patterns.</p><p>When both <b>-e</b> and <b>--exclude-extension</b> are given, the behavior is to dump just the extensions that match at least one <b>-e</b> switch but no <b>--exclude-extension</b> switches. If <b>--exclude-extension</b> appears without <b>-e</b>, then extensions matching <b>--exclude-extension</b> are excluded from what is otherwise a normal dump.</p> <p><b>--exclude-table-and-children=</b><b></b><i>pattern</i></p>
+<p>This is the same as the <b>-T</b>/<b>--exclude-table</b> option, except that it also excludes any partitions or inheritance child tables of the table(s) matching the <i>pattern</i>.</p>
+<p><b>--exclude-table-data=</b><b></b><i>pattern</i></p>
+<p>Do not dump data for any tables matching <i>pattern</i>. The pattern is interpreted according to the same rules as for <b>-t</b>. <b>--exclude-table-data</b> can be given more than once to exclude tables matching any of several patterns. This option is useful when you need the definition of a particular table even though you do not need the data in it.</p><p>To exclude data for all tables in the database, see <b>--schema-only</b> or <b>--statistics-only</b>.</p> <p><b>--exclude-table-data-and-children=</b><b></b><i>pattern</i></p>
+<p>This is the same as the <b>--exclude-table-data</b> option, except that it also excludes data of any partitions or inheritance child tables of the table(s) matching the <i>pattern</i>.</p>
+<p><b>--extra-float-digits=</b><b></b><i>ndigits</i></p>
+<p>Use the specified value of <b>extra_float_digits</b> when dumping floating-point data, instead of the maximum available precision. Routine dumps made for backup purposes should not use this option.</p>
+<p><b>--filter=</b><b></b><i>filename</i></p>
+<p>Specify a filename from which to read patterns for objects to include or exclude from the dump. The patterns are interpreted according to the same rules as the corresponding options: <b>-t</b>/<b>--table</b>, <b>--table-and-children</b>, <b>-T</b>/<b>--exclude-table</b>, and <b>--exclude-table-and-children</b> for tables, <b>-n</b>/<b>--schema</b> and <b>-N</b>/<b>--exclude-schema</b> for schemas, <b>--include-foreign-data</b> for data on foreign servers, <b>--exclude-table-data</b> and <b>--exclude-table-data-and-children</b> for table data, and <b>-e</b>/<b>--extension</b> and <b>--exclude-extension</b> for extensions. To read from STDIN, use - as the filename. The <b>--filter</b> option can be specified in conjunction with the above listed options for including or excluding objects, and can also be specified more than once for multiple filter files.</p><p>The file lists one object pattern per row, with the following format:</p>
+ <pre>{ include | exclude } { extension | foreign_data | table | table_and_children | table_data | table_data_and_children | schema } <i>PATTERN</i></pre> <p>The first keyword specifies whether the objects matched by the pattern are to be included or excluded. The second keyword specifies the type of object to be filtered using the pattern:</p>
+
+<p>•extension: extensions. This works like the <b>-e</b>/<b>--extension</b> or <b>--exclude-extension</b> option.</p>
+
+<p>•foreign_data: data on foreign servers. This works like the <b>--include-foreign-data</b> option. This keyword can only be used with the include keyword.</p>
+
+<p>•table: tables. This works like the <b>-t</b>/<b>--table</b> or <b>-T</b>/<b>--exclude-table</b> option.</p>
+
+<p>•table_and_children: tables including any partitions or inheritance child tables. This works like the <b>--table-and-children</b> or <b>--exclude-table-and-children</b> option.</p>
+
+<p>•table_data: table data of any tables matching <i>pattern</i>. This works like the <b>--exclude-table-data</b> option. This keyword can only be used with the exclude keyword.</p>
+
+<p>•table_data_and_children: table data of any tables matching <i>pattern</i> as well as any partitions or inheritance children of the table(s). This works like the <b>--exclude-table-data-and-children</b> option. This keyword can only be used with the exclude keyword.</p>
+
+<p>•schema: schemas. This works like the <b>-n</b>/<b>--schema</b> or <b>-N</b>/<b>--exclude-schema</b> option.</p>
+<p>Lines starting with # are considered comments and ignored. Comments can be placed after an object pattern row as well. Blank lines are also ignored. See Patterns for how to perform quoting in patterns.</p>
+<p>Example files are listed below in the Examples section.</p> <p><b>--if-exists</b></p>
+<p>Use DROP ... IF EXISTS commands to drop objects in <b>--clean</b> mode. This suppresses “does not exist” errors that might otherwise be reported. This option is not valid unless <b>--clean</b> is also specified.</p>
+<p><b>--include-foreign-data=</b><b></b><i>foreignserver</i></p>
+<p>Dump the data for any foreign table with a foreign server matching <i>foreignserver</i> pattern. Multiple foreign servers can be selected by writing multiple <b>--include-foreign-data</b> switches. Also, the <i>foreignserver</i> parameter is interpreted as a pattern according to the same rules used by psql's \d commands (see Patterns), so multiple foreign servers can also be selected by writing wildcard characters in the pattern. When using wildcards, be careful to quote the pattern if needed to prevent the shell from expanding the wildcards; see Examples below. The only exception is that an empty pattern is disallowed.</p>
+<p><br/>
+<b>Note</b>
+<br/>
+Using wildcards in <b>--include-foreign-data</b> may result in access to unexpected foreign servers. Also, to use this option securely, make sure that the named server must have a trusted owner.</p> 
+<p><br/>
+<b>Note</b>
+<br/>
+When <b>--include-foreign-data</b> is specified, pg_dump does not check that the foreign table is writable. Therefore, there is no guarantee that the results of a foreign table dump can be successfully restored.</p> <p><b>--inserts</b></p>
+<p>Dump data as <b>INSERT</b> commands (rather than <b>COPY</b>). This will make restoration very slow; it is mainly useful for making dumps that can be loaded into non-PostgreSQL databases. Any error during restoring will cause only rows that are part of the problematic <b>INSERT</b> to be lost, rather than the entire table contents. Note that the restore might fail altogether if you have rearranged column order. The <b>--column-inserts</b> option is safe against column order changes, though even slower.</p>
+<p><b>--load-via-partition-root</b></p>
+<p>When dumping data for a table partition, make the <b>COPY</b> or <b>INSERT</b> statements target the root of the partitioning hierarchy that contains it, rather than the partition itself. This causes the appropriate partition to be re-determined for each row when the data is loaded. This may be useful when restoring data on a server where rows do not always fall into the same partitions as they did on the original server. That could happen, for example, if the partitioning column is of type text and the two systems have different definitions of the collation used to sort the partitioning column.</p>
+<p><b>--lock-wait-timeout=</b><b></b><i>timeout</i></p>
+<p>Do not wait forever to acquire shared table locks at the beginning of the dump. Instead fail if unable to lock a table within the specified <i>timeout</i>. The timeout may be specified in any of the formats accepted by <b>SET statement_timeout</b>. (Allowed formats vary depending on the server version you are dumping from, but an integer number of milliseconds is accepted by all versions.)</p>
+<p><b>--no-comments</b></p>
+<p>Do not dump <b>COMMENT</b> commands.</p>
+<p><b>--no-data</b></p>
+<p>Do not dump data.</p>
+<p><b>--no-policies</b></p>
+<p>Do not dump row security policies.</p>
+<p><b>--no-publications</b></p>
+<p>Do not dump publications.</p>
+<p><b>--no-schema</b></p>
+<p>Do not dump schema (data definitions).</p>
+<p><b>--no-security-labels</b></p>
+<p>Do not dump security labels.</p>
+<p><b>--no-statistics</b></p>
+<p>Do not dump statistics. This is the default.</p>
+<p><b>--no-subscriptions</b></p>
+<p>Do not dump subscriptions.</p>
+<p><b>--no-sync</b></p>
+<p>By default, <b>pg_dump</b> will wait for all files to be written safely to disk. This option causes <b>pg_dump</b> to return without waiting, which is faster, but means that a subsequent operating system crash can leave the dump corrupt. Generally, this option is useful for testing but should not be used when dumping data from production installation.</p>
+<p><b>--no-table-access-method</b></p>
+<p>Do not output commands to select table access methods. With this option, all objects will be created with whichever table access method is the default during restore.</p><p>This option is ignored when emitting an archive (non-text) output file. For the archive formats, you can specify the option when you call <b>pg_restore</b>.</p> <p><b>--no-tablespaces</b></p>
+<p>Do not output commands to select tablespaces. With this option, all objects will be created in whichever tablespace is the default during restore.</p><p>This option is ignored when emitting an archive (non-text) output file. For the archive formats, you can specify the option when you call <b>pg_restore</b>.</p> <p><b>--no-toast-compression</b></p>
+<p>Do not output commands to set TOAST compression methods. With this option, all columns will be restored with the default compression setting.</p>
+<p><b>--no-unlogged-table-data</b></p>
+<p>Do not dump the contents of unlogged tables and sequences. This option has no effect on whether or not the table and sequence definitions (schema) are dumped; it only suppresses dumping the table and sequence data. Data in unlogged tables and sequences is always excluded when dumping from a standby server.</p>
+<p><b>--on-conflict-do-nothing</b></p>
+<p>Add ON CONFLICT DO NOTHING to <b>INSERT</b> commands. This option is not valid unless <b>--inserts</b>, <b>--column-inserts</b> or <b>--rows-per-insert</b> is also specified.</p>
+<p><b>--quote-all-identifiers</b></p>
+<p>Force quoting of all identifiers. This option is recommended when dumping a database from a server whose PostgreSQL major version is different from pg_dump's, or when the output is intended to be loaded into a server of a different major version. By default, pg_dump quotes only identifiers that are reserved words in its own major version. This sometimes results in compatibility issues when dealing with servers of other versions that may have slightly different sets of reserved words. Using <b>--quote-all-identifiers</b> prevents such issues, at the price of a harder-to-read dump script.</p>
+<p><b>--restrict-key=</b><b></b><i>restrict_key</i></p>
+<p>Use the provided string as the psql <b>\restrict</b> key in the dump output. If no restrict key is specified, pg_dump will generate a random one as needed. Keys may contain only alphanumeric characters.</p><p>This option is primarily intended for testing purposes and other scenarios that require repeatable output (e.g., comparing dump files). It is not recommended for general use, as a malicious server with advance knowledge of the key may be able to inject arbitrary code that will be executed on the machine that runs psql with the dump output.</p> <p><b>--rows-per-insert=</b><b></b><i>nrows</i></p>
+<p>Dump data as <b>INSERT</b> commands (rather than <b>COPY</b>). Controls the maximum number of rows per <b>INSERT</b> command. The value specified must be a number greater than zero. Any error during restoring will cause only rows that are part of the problematic <b>INSERT</b> to be lost, rather than the entire table contents.</p>
+<p><b>--section=</b><b></b><i>sectionname</i></p>
+<p>Only dump the named section. The section name can be <b>pre-data</b>, <b>data</b>, or <b>post-data</b>. This option can be specified more than once to select multiple sections. The default is to dump all sections.</p><p>The data section contains actual table data, large-object contents, sequence values, and statistics for tables, materialized views, and foreign tables. Post-data items include definitions of indexes, triggers, rules, statistics for indexes, and constraints other than validated check and not-null constraints. Pre-data items include all other data definition items.</p> <p><b>--sequence-data</b></p>
+<p>Include sequence data in the dump. This is the default behavior except when <b>--no-data</b>, <b>--schema-only</b>, or <b>--statistics-only</b> is specified.</p>
+<p><b>--serializable-deferrable</b></p>
+<p>Use a serializable transaction for the dump, to ensure that the snapshot used is consistent with later database states; but do this by waiting for a point in the transaction stream at which no anomalies can be present, so that there isn't a risk of the dump failing or causing other transactions to roll back with a serialization_failure. See Chapter 13 for more information about transaction isolation and concurrency control.</p><p>This option is not beneficial for a dump which is intended only for disaster recovery. It could be useful for a dump used to load a copy of the database for reporting or other read-only load sharing while the original database continues to be updated. Without it the dump may reflect a state which is not consistent with any serial execution of the transactions eventually committed. For example, if batch processing techniques are used, a batch may show as closed in the dump without all of the items which are in the batch appearing.</p>
+<p>This option will make no difference if there are no read-write transactions active when pg_dump is started. If read-write transactions are active, the start of the dump may be delayed for an indeterminate length of time. Once running, performance with or without the switch is the same.</p> <p><b>--snapshot=</b><b></b><i>snapshotname</i></p>
+<p>Use the specified synchronized snapshot when making a dump of the database (see Table 9.100 for more details).</p><p>This option is useful when needing to synchronize the dump with a logical replication slot (see Chapter 47) or with a concurrent session.</p>
+<p>In the case of a parallel dump, the snapshot name defined by this option is used rather than taking a new snapshot.</p> <p><b>--statistics</b></p>
+<p>Dump optimizer statistics.</p>
+<p><b>--statistics-only</b></p>
+<p>Dump only the statistics, not the schema (data definitions) or data. Optimizer statistics for tables, materialized views, foreign tables, and indexes are dumped.</p>
+<p><b>--strict-names</b></p>
+<p>Require that each extension (<b>-e</b>/<b>--extension</b>), schema (<b>-n</b>/<b>--schema</b>) and table (<b>-t</b>/<b>--table</b>) pattern match at least one extension/schema/table in the database to be dumped. This also applies to filters used with <b>--filter</b>. Note that if none of the extension/schema/table patterns find matches, pg_dump will generate an error even without <b>--strict-names</b>.</p><p>This option has no effect on <b>--exclude-extension</b>, <b>-N</b>/<b>--exclude-schema</b>, <b>-T</b>/<b>--exclude-table</b>, or <b>--exclude-table-data</b>. An exclude pattern failing to match any objects is not considered an error.</p> <p><b>--sync-method=</b><b></b><i>method</i></p>
+<p>When set to fsync, which is the default, <b>pg_dump --format=directory</b> will recursively open and synchronize all files in the archive directory.</p><p>On Linux, syncfs may be used instead to ask the operating system to synchronize the whole file system that contains the archive directory. See recovery_init_sync_method for information about the caveats to be aware of when using syncfs.</p>
+<p>This option has no effect when <b>--no-sync</b> is used or <b>--format</b> is not set to directory.</p> <p><b>--table-and-children=</b><b></b><i>pattern</i></p>
+<p>This is the same as the <b>-t</b>/<b>--table</b> option, except that it also includes any partitions or inheritance child tables of the table(s) matching the <i>pattern</i>.</p>
+<p><b>--use-set-session-authorization</b></p>
+<p>Output SQL-standard <b>SET SESSION AUTHORIZATION</b> commands instead of <b>ALTER OWNER</b> commands to determine object ownership. This makes the dump more standards-compatible, but depending on the history of the objects in the dump, might not restore properly. Also, a dump using <b>SET SESSION AUTHORIZATION</b> will certainly require superuser privileges to restore correctly, whereas <b>ALTER OWNER</b> requires lesser privileges.</p>
+<p><b>-?</b> <br/> <b>--help</b></p>
+<p>Show help about pg_dump command line arguments, and exit.</p>
+<p>The following command-line options control the database connection parameters.</p>
+<p><b>-d </b><b></b><i>dbname</i> <br/> <b>--dbname=</b><b></b><i>dbname</i></p>
+<p>Specifies the name of the database to connect to. This is equivalent to specifying <i>dbname</i> as the first non-option argument on the command line. The <i>dbname</i> can be a connection string. If so, connection string parameters will override any conflicting command line options.</p>
+<p><b>-h </b><b></b><i>host</i> <br/> <b>--host=</b><b></b><i>host</i></p>
+<p>Specifies the host name of the machine on which the server is running. If the value begins with a slash, it is used as the directory for the Unix domain socket. The default is taken from the <b>PGHOST</b> environment variable, if set, else a Unix domain socket connection is attempted.</p>
+<p><b>-p </b><b></b><i>port</i> <br/> <b>--port=</b><b></b><i>port</i></p>
+<p>Specifies the TCP port or local Unix domain socket file extension on which the server is listening for connections. Defaults to the <b>PGPORT</b> environment variable, if set, or a compiled-in default.</p>
+<p><b>-U </b><b></b><i>username</i> <br/> <b>--username=</b><b></b><i>username</i></p>
+<p>User name to connect as.</p>
+<p><b>-w</b> <br/> <b>--no-password</b></p>
+<p>Never issue a password prompt. If the server requires password authentication and a password is not available by other means such as a .pgpass file, the connection attempt will fail. This option can be useful in batch jobs and scripts where no user is present to enter a password.</p>
+<p><b>-W</b> <br/> <b>--password</b></p>
+<p>Force pg_dump to prompt for a password before connecting to a database.</p><p>This option is never essential, since pg_dump will automatically prompt for a password if the server demands password authentication. However, pg_dump will waste a connection attempt finding out that the server wants a password. In some cases it is worth typing <b>-W</b> to avoid the extra connection attempt.</p> <p><b>--role=</b><b></b><i>rolename</i></p>
+<p>Specifies a role name to be used to create the dump. This option causes pg_dump to issue a <b>SET ROLE</b> <i>rolename</i> command after connecting to the database. It is useful when the authenticated user (specified by <b>-U</b>) lacks privileges needed by pg_dump, but can switch to a role with the required rights. Some installations have a policy against logging in directly as a superuser, and use of this option allows dumps to be made without violating the policy.</p> <h2>ENVIRONMENT</h2>
+<p><b>PGDATABASE</b> <br/> <b>PGHOST</b> <br/> <b>PGOPTIONS</b> <br/> <b>PGPORT</b> <br/> <b>PGUSER</b></p>
+<p>Default connection parameters.</p>
+<p><b>PG_COLOR</b></p>
+<p>Specifies whether to use color in diagnostic messages. Possible values are always, auto and never.</p>
+<p>This utility, like most other PostgreSQL utilities, also uses the environment variables supported by libpq (see Section 32.15).</p> <h2>DIAGNOSTICS</h2>
+<p>pg_dump internally executes <b>SELECT</b> statements. If you have problems running pg_dump, make sure you are able to select information from the database using, for example, <b><a href="/docs/linux/man/1-psql/">psql</a></b>(1). Also, any default connection settings and environment variables used by the libpq front-end library will apply.</p>
+<p>The database activity of pg_dump is normally collected by the cumulative statistics system. If this is undesirable, you can set parameter <i>track_counts</i> to false via <b>PGOPTIONS</b> or the ALTER USER command.</p> <h2>NOTES</h2>
+<p>If your database cluster has any local additions to the template1 database, be careful to restore the output of pg_dump into a truly empty database; otherwise you are likely to get errors due to duplicate definitions of the added objects. To make an empty database without any local additions, copy from template0 not template1, for example:</p>
+ <pre>CREATE DATABASE foo WITH TEMPLATE template0;</pre> <p>When a dump without schema is chosen and the option <b>--disable-triggers</b> is used, pg_dump emits commands to disable triggers on user tables before inserting the data, and then commands to re-enable them after the data has been inserted. If the restore is stopped in the middle, the system catalogs might be left in the wrong state.</p>
+<p>When <b>--statistics</b> is specified, <b>pg_dump</b> will include most optimizer statistics in the resulting dump file. This does not include all statistics, such as those created explicitly with CREATE STATISTICS (<b>CREATE_STATISTICS</b>(7)), custom statistics added by an extension, or statistics collected by the cumulative statistics system. Therefore, it may still be useful to run <b>ANALYZE</b> after restoring from a dump file to ensure optimal performance; see Section 24.1.3 and Section 24.1.6 for more information.</p>
+<p>Because pg_dump is used to transfer data to newer versions of PostgreSQL, the output of pg_dump can be expected to load into PostgreSQL server versions newer than pg_dump's version. pg_dump can also dump from PostgreSQL servers older than its own version. (Currently, servers back to version 9.2 are supported.) However, pg_dump cannot dump from PostgreSQL servers newer than its own major version; it will refuse to even try, rather than risk making an invalid dump. Also, it is not guaranteed that pg_dump's output can be loaded into a server of an older major version — not even if the dump was taken from a server of that version. Loading a dump file into an older server may require manual editing of the dump file to remove syntax not understood by the older server. Use of the <b>--quote-all-identifiers</b> option is recommended in cross-version cases, as it can prevent problems arising from varying reserved-word lists in different PostgreSQL versions.</p>
+<p>When dumping logical replication subscriptions, pg_dump will generate <b>CREATE SUBSCRIPTION</b> commands that use the connect = false option, so that restoring the subscription does not make remote connections for creating a replication slot or for initial table copy. That way, the dump can be restored without requiring network access to the remote servers. It is then up to the user to reactivate the subscriptions in a suitable way. If the involved hosts have changed, the connection information might have to be changed. It might also be appropriate to truncate the target tables before initiating a new full table copy. If users intend to copy initial data during refresh they must create the slot with two_phase = false. After the initial sync, the two_phase option will be automatically enabled by the subscriber if the subscription had been originally created with two_phase = true option.</p>
+<p>It is generally recommended to use the <b>-X</b> (<b>--no-psqlrc</b>) option when restoring a database from a plain-text pg_dump script to ensure a clean restore process and prevent potential conflicts with non-default psql configurations.</p> <h2>EXAMPLES</h2>
+<p>To dump a database called mydb into an SQL-script file:</p>
+ <pre>$ <b>pg_dump mydb &gt; db.sql</b></pre> <p>To reload such a script into a (freshly created) database named newdb:</p>
+ <pre>$ <b>psql -X -d newdb -f db.sql</b></pre> <p>To dump a database into a custom-format archive file:</p>
+ <pre>$ <b>pg_dump -Fc mydb &gt; db.dump</b></pre> <p>To dump a database into a directory-format archive:</p>
+ <pre>$ <b>pg_dump -Fd mydb -f dumpdir</b></pre> <p>To dump a database into a directory-format archive in parallel with 5 worker jobs:</p>
+ <pre>$ <b>pg_dump -Fd mydb -j 5 -f dumpdir</b></pre> <p>To reload an archive file into a (freshly created) database named newdb:</p>
+ <pre>$ <b>pg_restore -d newdb db.dump</b></pre> <p>To reload an archive file into the same database it was dumped from, discarding the current contents of that database:</p>
+ <pre>$ <b>pg_restore -d postgres --clean --create db.dump</b></pre> <p>To dump a single table named mytab:</p>
+ <pre>$ <b>pg_dump -t mytab mydb &gt; db.sql</b></pre> <p>To dump all tables whose names start with emp in the detroit schema, except for the table named employee_log:</p>
+ <pre>$ <b>pg_dump -t 'detroit.emp*' -T detroit.employee_log mydb &gt; db.sql</b></pre> <p>To dump all schemas whose names start with east or west and end in gsm, excluding any schemas whose names contain the word test:</p>
+ <pre>$ <b>pg_dump -n 'east*gsm' -n 'west*gsm' -N '*test*' mydb &gt; db.sql</b></pre> <p>The same, using regular expression notation to consolidate the switches:</p>
+ <pre>$ <b>pg_dump -n '(east|west)*gsm' -N '*test*' mydb &gt; db.sql</b></pre> <p>To dump all database objects except for tables whose names begin with ts_:</p>
+ <pre>$ <b>pg_dump -T 'ts_*' mydb &gt; db.sql</b></pre> <p>To specify an upper-case or mixed-case name in <b>-t</b> and related switches, you need to double-quote the name; else it will be folded to lower case (see Patterns). But double quotes are special to the shell, so in turn they must be quoted. Thus, to dump a single table with a mixed-case name, you need something like</p>
+ <pre>$ <b>pg_dump -t &quot;\&quot;MixedCaseName\&quot;&quot; mydb &gt; mytab.sql</b></pre> <p>To dump all tables whose names start with mytable, except for table mytable2, specify a filter file filter.txt like:</p>
+ <pre>include table mytable*
+exclude table mytable2</pre> 
+
+ <pre>$ <b>pg_dump --filter=filter.txt mydb &gt; db.sql</b></pre> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-pg_dumpall/">pg_dumpall</a></b>(1), <b><a href="/docs/linux/man/1-pg_restore/">pg_restore</a></b>(1), <b><a href="/docs/linux/man/1-psql/">psql</a></b>(1)</p>
