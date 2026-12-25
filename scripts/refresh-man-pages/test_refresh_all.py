@@ -433,6 +433,21 @@ class RunnerGuardTests(unittest.TestCase):
         codes = [c for c, _ in validate.validate_content(prose)]
         self.assertNotIn("unresolved_so", codes)
 
+    def test_validate_catches_unescaped_hugo_shortcodes(self):
+        for body in (
+            "<p><b>arg</b>={{<i>minutes</i>}}</p>",
+            "<p>template {{% foo %}}</p>",
+        ):
+            md = _make_md(body, name="powercom", sec="8")
+            codes = [c for c, _ in validate.validate_content(md)]
+            self.assertIn("hugo_shortcode", codes, f"missed: {body}")
+        escaped = _make_md(
+            "<p><b>arg</b>=&#123;&#123;<i>minutes</i>}} and {{ok}}</p>",
+            name="powercom", sec="8",
+        )
+        codes = [c for c, _ in validate.validate_content(escaped)]
+        self.assertNotIn("hugo_shortcode", codes)
+
     def test_is_artifact_add_catches_dotted_versions_and_keeps_legit(self):
         installed = {
             "1": {"perl", "perl5.42.3", "python3", "python3.14",

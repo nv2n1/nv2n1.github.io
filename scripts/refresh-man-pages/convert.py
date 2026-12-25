@@ -391,6 +391,12 @@ def decode_numeric_entities(x):
         return chr(cp) if cp >= 128 else m.group(0)
     return re.sub(r"&#x([0-9A-Fa-f]+);|&#(\d+);", repl, x)
 
+def escape_hugo_shortcodes(x):
+    """Escape literal '{{<' and '{{%' sequences so Hugo does not try to parse
+    them as shortcodes (e.g. powercom(8)'s '{{<i>minutes</i>,...}')."""
+    return re.sub(r"\{\{([<%])", r"&#123;&#123;\1", x)
+
+
 def extract_description(body_html, name):
     m = re.search(r"<h2>\s*NAME\s*</h2>\s*<p>(.*?)</p>", body_html, re.S | re.I)
     if not m:
@@ -465,6 +471,7 @@ def render(sec, name, known, mode="update"):
     body = re.sub(r"^<h2>\s*(NAME|INTRO|INTRODUCTION|DESCRIPTION|SYNOPSIS)\s*</h2>\s*",
                   "", body, flags=re.I)
     body = decode_numeric_entities(body)
+    body = escape_hugo_shortcodes(body)
     # mdoc .Nd renders an em dash (as &#x2014; before decoding); the leading
     # NAME line uses the site's en dash. Must run after decoding.
     body = fix_name_dash(body)
