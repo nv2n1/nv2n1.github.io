@@ -8,18 +8,14 @@ url: "/docs/linux/man/3-libssh2_knownhost_writefile/"
 description: "libssh2_knownhost_writefile – write a collection of known hosts to a file"
 ---
 
-<p> libssh2_knownhost_writefile &#8211; write a collection of known hosts to a file</p>
-<h2>SYNOPSIS</h2>
-<p> #include &lt;libssh2.h&gt; </p>
-<p> int libssh2_knownhost_writefile(LIBSSH2_KNOWNHOSTS *hosts,<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const char&nbsp;*filename, int type);</p>
-<h2>DESCRIPTION</h2>
-<p> Writes all the known hosts to the specified file using the specified file format. </p>
-<p> <i>filename</i> specifies what filename to create </p>
-<p> <i>type</i> specifies what file type it is, and <i>LIBSSH2_KNOWNHOST_FILE_OPENSSH</i> is the only currently supported format.</p>
-<h2>RETURN VALUE</h2>
-<p> Returns a regular libssh2 error code, where negative values are error codes and 0 indicates success.</p>
-<h2>AVAILABILITY</h2>
-<p> Added in libssh2 1.2</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/3-libssh2_knownhost_readfile/">libssh2_knownhost_readfile</a>(3)</code> <code><a href="/docs/linux/man/3-libssh2_knownhost_add/">libssh2_knownhost_add</a>(3)</code> </p>
+<p>libssh2_knownhost_writefile – write a collection of known hosts to a file</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;libssh2.h&gt;
+int
+libssh2_knownhost_writefile(LIBSSH2_KNOWNHOSTS *hosts,
+                            const char *filename, int type);</code></pre><h2>DESCRIPTION</h2>
+<p>Writes all the known hosts to the specified file using the specified file format.</p>
+<p><i>filename</i> specifies what filename to create</p>
+<p><i>type</i> specifies what file type it is, and <i>LIBSSH2_KNOWNHOST_FILE_OPENSSH</i> is the only currently supported format.</p> <h2>RETURN VALUE</h2>
+<p>Returns a regular libssh2 error code, where negative values are error codes and 0 indicates success.</p> <h2>AVAILABILITY</h2>
+<p>Added in libssh2 1.2</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/3-libssh2_knownhost_readfile/">libssh2_knownhost_readfile</a>(3)</b> <b><a href="/docs/linux/man/3-libssh2_knownhost_add/">libssh2_knownhost_add</a>(3)</b></p>
