@@ -7,18 +7,16 @@ url: "/docs/linux/man/3-tcl_signalid/"
 description: "Tcl_SignalId, Tcl_SignalMsg – Convert signal codes"
 ---
 
-<p>Tcl_SignalId, Tcl_SignalMsg &#8211; Convert signal codes </p>
-<h2>Synopsis</h2>
-<pre><code>#include &lt;tcl.h&gt;</code>
+<p>Tcl_SignalId, Tcl_SignalMsg – Convert signal codes</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;tcl.h&gt;
 const char *
-<code>Tcl_SignalId</code>(<i>sig</i>)
+Tcl_SignalId(sig)
 const char *
-<code>Tcl_SignalMsg</code>(<i>sig</i>)</pre>
-<h2>Arguments</h2>
-<dl COMPACT>
-<dd>int <i>sig</i> (in) A POSIX signal number such as <code>SIGPIPE</code>. </dd>
-</dl>
-<h2>Description</h2>
-<p><code>Tcl_SignalId</code> and <code>Tcl_SignalMsg</code> return a string representation of the provided signal number (<i>sig</i>). <code>Tcl_SignalId</code> returns a machine-readable textual identifier such as &#8220;SIGPIPE&#8221;. <code>Tcl_SignalMsg</code> returns a human-readable string such as &#8220;bus error&#8221;. The strings returned by these functions are statically allocated and the caller must not free or modify them. </p>
-<h2>Keywords</h2>
+Tcl_SignalMsg(sig)</code></pre><h2>ARGUMENTS</h2>
+<dl> 
+<dt>int <i>sig</i> (in)</dt> 
+<dd>A POSIX signal number such as <b>SIGPIPE</b>.   </dd>
+</dl> <h2>DESCRIPTION</h2>
+<p><b>Tcl_SignalId</b> and <b>Tcl_SignalMsg</b> return a string representation of the provided signal number (<i>sig</i>). <b>Tcl_SignalId</b> returns a machine-readable textual identifier such as “SIGPIPE”. <b>Tcl_SignalMsg</b> returns a human-readable string such as “bus error”. The strings returned by these functions are statically allocated and the caller must not free or modify them.</p>
+ <h2>KEYWORDS</h2>
 <p>signals, signal numbers</p>
