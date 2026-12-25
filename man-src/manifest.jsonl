@@ -47527,7 +47527,7 @@
 {"id": 342286, "section": "5", "name": "sane-leo", "url": "/docs/linux/man/5-sane-leo/", "title": "sane-leo(5)", "description": "sane-leo – SANE backend for LEO Technologies scanners"}
 {"id": 342287, "section": "5", "name": "sane-lexmark", "url": "/docs/linux/man/5-sane-lexmark/", "title": "sane-lexmark(5)", "description": "sane-lexmark – SANE backend for Lexmark X1100/X1200 Series scanners"}
 {"id": 342288, "section": "5", "name": "sane-ma1509", "url": "/docs/linux/man/5-sane-ma1509/", "title": "sane-ma1509(5)", "description": "sane-ma1509 – SANE backend for Mustek BearPaw 1200F USB scanner"}
-{"id": 342289, "section": "5", "name": "sane-magicolor", "url": "/docs/linux/man/5-sane-magicolor/", "title": "sane-magicolor(5)", "description": "sane-magicolor – SANE backend for KONICA MINOLTA magicolor scanners"}
+{"id": 342289, "section": "5", "name": "sane-magicolor", "url": "/docs/linux/man/5-sane-magicolor/", "title": "sane-magicolor(5)", "description": "sane-magicolor – SANE backend for KONICA MINOLTA magicolor and Toshiba TEC e-STUDIO scanners"}
 {"id": 342290, "section": "5", "name": "sane-matsushita", "url": "/docs/linux/man/5-sane-matsushita/", "title": "sane-matsushita(5)", "description": "sane-matsushita – SANE backend for Panasonic KV-SS high speed scanners"}
 {"id": 342291, "section": "5", "name": "sane-microtek", "url": "/docs/linux/man/5-sane-microtek/", "title": "sane-microtek(5)", "description": "sane-microtek – SANE backend for Microtek scanners"}
 {"id": 342292, "section": "5", "name": "sane-microtek2", "url": "/docs/linux/man/5-sane-microtek2/", "title": "sane-microtek2(5)", "description": "sane-microtek2 – SANE backend for Microtek scanners with SCSI-2 command set"}
