@@ -20,4 +20,4 @@ description: "btrfs-find-root – filter to find btrfs root"
 <dd>Filter root tree by b-tree's level, level 0 in default.</dd>
 </dl><h2>EXIT STATUS</h2>
 <p><b>btrfs-find-root</b> will return 0 if no error happened. If any problems happened, 1 will be returned.</p> <h2>SEE ALSO</h2>
-<p>mkfs.<a href="/docs/linux/man/8-btrfs/">btrfs</a>(8) &lt;&gt;</p>
+<p><a href="/docs/linux/man/8-mkfs-btrfs/">mkfs.btrfs</a>(8) &lt;&gt;</p>

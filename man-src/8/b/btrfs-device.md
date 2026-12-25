@@ -176,4 +176,4 @@ $ btrfs device remove /dev/sda /mnt
 <p><b>btrfs device</b> returns a zero exit status if it succeeds. Non zero is returned in case of failure.</p>
 <p>If the <i>-c</i> option is used, <i>btrfs device stats</i> will add 64 to the exit status if any of the error counters is non-zero.</p> <h2>AVAILABILITY</h2>
 <p><b>btrfs</b> is part of btrfs-progs. Please refer to the documentation at &lt;https://btrfs.readthedocs.io&gt;.</p> <h2>SEE ALSO</h2>
-<p>btrfs-balance(8) &lt;&gt; <a href="/docs/linux/man/8-btrfs-device/">btrfs-device</a>(8) &lt;&gt;, <a href="/docs/linux/man/8-btrfs-replace/">btrfs-replace</a>(8) &lt;&gt;, <a href="/docs/linux/man/8-mkfs-btrfs/">mkfs.btrfs</a>(8) &lt;&gt;</p>
+<p><a href="/docs/linux/man/8-btrfs-balance/">btrfs-balance</a>(8) &lt;&gt; <a href="/docs/linux/man/8-btrfs-device/">btrfs-device</a>(8) &lt;&gt;, <a href="/docs/linux/man/8-btrfs-replace/">btrfs-replace</a>(8) &lt;&gt;, <a href="/docs/linux/man/8-mkfs-btrfs/">mkfs.btrfs</a>(8) &lt;&gt;</p>

@@ -50,4 +50,4 @@ description: "btrfstune – tune various filesystem parameters"
 </dl><h2>EXIT STATUS</h2>
 <p><b>btrfstune</b> returns 0 if no error happened, 1 otherwise.</p> <h2>COMPATIBILITY NOTE</h2>
 <p>This deprecated tool exists for historical reasons but is still in use today. Its functionality will be merged to the main tool, at which time <b>btrfstune</b> will be declared obsolete and scheduled for removal.</p> <h2>SEE ALSO</h2>
-<p>btrfs(5) &lt;&gt;, <a href="/docs/linux/man/8-btrfs-balance/">btrfs-balance</a>(8) &lt;&gt;, <a href="/docs/linux/man/8-mkfs-btrfs/">mkfs.btrfs</a>(8) &lt;&gt;</p>
+<p><a href="/docs/linux/man/5-btrfs/">btrfs</a>(5) &lt;&gt;, <a href="/docs/linux/man/8-btrfs-balance/">btrfs-balance</a>(8) &lt;&gt;, <a href="/docs/linux/man/8-mkfs-btrfs/">mkfs.btrfs</a>(8) &lt;&gt;</p>

@@ -396,8 +396,18 @@ def linkify(x, known):
                      r"\((\d[a-z]{0,6})\)</\1>", bold_inside_repl, seg)
         seg = re.sub(r"<([bi])>([A-Za-z][A-Za-z0-9_.@+-]{0,60})</\1>"
                      r"\((\d[a-z]{0,6})\)", bold_repl, seg)
-        segs[i] = re.sub(r"(?<![\w/>])([A-Za-z][A-Za-z0-9_.@+-]{0,60})"
-                         r"\((\d[a-z]{0,6})\)", plain_repl, seg)
+        # Re-split on anchors and HTML tags so plain_repl runs only on text
+        # nodes (linking refs immediately after <p> without touching inside
+        # newly-created <a> tags or tag attributes), and block partial suffix
+        # matches after '.', '-', '+', or '@'.
+        subsegs = re.split(r"(<a\b[^>]*>.*?</a>|<[^>]+>)", seg, flags=re.S)
+        for j, sub in enumerate(subsegs):
+            if not sub or sub.startswith("<"):
+                continue
+            subsegs[j] = re.sub(
+                r"(?<![\w/.\-+@])([A-Za-z][A-Za-z0-9_.@+-]{0,60})"
+                r"\((\d[a-z]{0,6})\)", plain_repl, sub)
+        segs[i] = "".join(subsegs)
     return "".join(segs)
 
 def decode_numeric_entities(x):

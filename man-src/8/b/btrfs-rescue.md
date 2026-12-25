@@ -72,4 +72,4 @@ description: "btrfs-rescue – recover a damaged btrfs filesystem"
 <p>If the errors are like above, then <b>zero-log</b> should be used to clear the log and the filesystem may be mounted normally again. The keywords to look for are 'open_ctree' which says that it's during mount and function names that contain <i>replay</i>, <i>recover</i> or <i>log_tree</i>.</p><h2>EXIT STATUS</h2>
 <p><b>btrfs rescue</b> returns a zero exit status if it succeeds. Non zero is returned in case of failure.</p> <h2>AVAILABILITY</h2>
 <p><b>btrfs</b> is part of btrfs-progs. Please refer to the documentation at &lt;https://btrfs.readthedocs.io&gt;.</p> <h2>SEE ALSO</h2>
-<p>btrfs-check(8) &lt;&gt;, <a href="/docs/linux/man/8-btrfs-scrub/">btrfs-scrub</a>(8) &lt;&gt;, <a href="/docs/linux/man/8-mkfs-btrfs/">mkfs.btrfs</a>(8) &lt;&gt;</p>
+<p><a href="/docs/linux/man/8-btrfs-check/">btrfs-check</a>(8) &lt;&gt;, <a href="/docs/linux/man/8-btrfs-scrub/">btrfs-scrub</a>(8) &lt;&gt;, <a href="/docs/linux/man/8-mkfs-btrfs/">mkfs.btrfs</a>(8) &lt;&gt;</p>

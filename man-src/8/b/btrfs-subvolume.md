@@ -192,4 +192,4 @@ total 0
 <h2>EXIT STATUS</h2>
 <p><b>btrfs subvolume</b> returns a zero exit status if it succeeds. A non-zero value is returned in case of failure.</p> <h2>AVAILABILITY</h2>
 <p><b>btrfs</b> is part of btrfs-progs. Please refer to the documentation at &lt;https://btrfs.readthedocs.io&gt;.</p> <h2>SEE ALSO</h2>
-<p>btrfs-qgroup(8) &lt;&gt;, <a href="/docs/linux/man/8-btrfs-quota/">btrfs-quota</a>(8) &lt;&gt;, <a href="/docs/linux/man/8-btrfs-send/">btrfs-send</a>(8) &lt;&gt;, <a href="/docs/linux/man/8-mkfs-btrfs/">mkfs.btrfs</a>(8) &lt;&gt;, <a href="/docs/linux/man/8-mount/">mount</a>(8) &lt;https://man7.org/linux/man-pages/man8/mount.8.html&gt;</p>
+<p><a href="/docs/linux/man/8-btrfs-qgroup/">btrfs-qgroup</a>(8) &lt;&gt;, <a href="/docs/linux/man/8-btrfs-quota/">btrfs-quota</a>(8) &lt;&gt;, <a href="/docs/linux/man/8-btrfs-send/">btrfs-send</a>(8) &lt;&gt;, <a href="/docs/linux/man/8-mkfs-btrfs/">mkfs.btrfs</a>(8) &lt;&gt;, <a href="/docs/linux/man/8-mount/">mount</a>(8) &lt;https://man7.org/linux/man-pages/man8/mount.8.html&gt;</p>
