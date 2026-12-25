@@ -3319,7 +3319,7 @@
 {"id": 294330, "section": "1", "name": "ffado-mixer", "url": "/docs/linux/man/1-ffado-mixer/", "title": "ffado-mixer(1)", "description": "ffado-mixer – a graphical front-end for the FFADO mixer DBus controls exposed by ffado-dbus-server."}
 {"id": 294331, "section": "1", "name": "ffcfstress", "url": "/docs/linux/man/1-ffcfstress/", "title": "ffcfstress(1)", "description": "ffcfstress – constant force stress test for force-feedback devices"}
 {"id": 294332, "section": "1", "name": "ffind", "url": "/docs/linux/man/1-ffind/", "title": "ffind(1)", "description": "ffind – Finds the name of the file or directory using a given inode"}
-{"id": 294333, "section": "1", "name": "ffmpeg-all", "url": "/docs/linux/man/1-ffmpeg-all/", "title": "ffmpeg-all(1)", "description": ""}
+{"id": 294333, "section": "1", "name": "ffmpeg-all", "url": "/docs/linux/man/1-ffmpeg-all/", "title": "ffmpeg-all(1)", "description": "ffmpeg – ffmpeg media converter"}
 {"id": 294334, "section": "1", "name": "ffmpeg-bitstream-filters", "url": "/docs/linux/man/1-ffmpeg-bitstream-filters/", "title": "ffmpeg-bitstream-filters(1)", "description": "ffmpeg-bitstream-filters – FFmpeg bitstream filters"}
 {"id": 294335, "section": "1", "name": "ffmpeg-codecs", "url": "/docs/linux/man/1-ffmpeg-codecs/", "title": "ffmpeg-codecs(1)", "description": "ffmpeg-codecs – FFmpeg codecs"}
 {"id": 294336, "section": "1", "name": "ffmpeg-devices", "url": "/docs/linux/man/1-ffmpeg-devices/", "title": "ffmpeg-devices(1)", "description": "ffmpeg-devices – FFmpeg devices"}
@@ -3329,7 +3329,7 @@
 {"id": 294340, "section": "1", "name": "ffmpeg-resampler", "url": "/docs/linux/man/1-ffmpeg-resampler/", "title": "ffmpeg-resampler(1)", "description": "ffmpeg-resampler – FFmpeg Resampler"}
 {"id": 294341, "section": "1", "name": "ffmpeg-scaler", "url": "/docs/linux/man/1-ffmpeg-scaler/", "title": "ffmpeg-scaler(1)", "description": "ffmpeg-scaler – FFmpeg video scaling and pixel format converter"}
 {"id": 294342, "section": "1", "name": "ffmpeg-utils", "url": "/docs/linux/man/1-ffmpeg-utils/", "title": "ffmpeg-utils(1)", "description": "ffmpeg-utils – FFmpeg utilities"}
-{"id": 294343, "section": "1", "name": "ffmpeg", "url": "/docs/linux/man/1-ffmpeg/", "title": "ffmpeg(1)", "description": "ffmpeg – ffmpeg video converter"}
+{"id": 294343, "section": "1", "name": "ffmpeg", "url": "/docs/linux/man/1-ffmpeg/", "title": "ffmpeg(1)", "description": "ffmpeg – ffmpeg media converter"}
 {"id": 294344, "section": "1", "name": "ffmpeg2theora", "url": "/docs/linux/man/1-ffmpeg2theora/", "title": "ffmpeg2theora(1)", "description": "ffmpeg2theora – command-line converter to create Ogg Theora and Ogg Vorbis files."}
 {"id": 294345, "section": "1", "name": "ffmpegthumbnailer", "url": "/docs/linux/man/1-ffmpegthumbnailer/", "title": "ffmpegthumbnailer(1)", "description": "ffmpegthumbnailer – fast and lightweight video thumbnailer"}
 {"id": 294346, "section": "1", "name": "ffmvforce", "url": "/docs/linux/man/1-ffmvforce/", "title": "ffmvforce(1)", "description": "ffmvforce – force orientation test for force-feedback devices"}
