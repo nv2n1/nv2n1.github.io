@@ -7,845 +7,617 @@ url: "/docs/linux/man/8-ethtool/"
 description: "ethtool – query or control network driver and hardware settings"
 ---
 
-<p>ethtool &#8211; query or control network driver and hardware settings</p>
-<h2>Synopsis</h2>
-<dl>
-<dt> <code>ethtool</code> <i>devname</i></dt>
-<dt> <code>ethtool -h|--help</code></dt>
-<dt> <code>ethtool --version</code></dt>
-<dt> <code>ethtool -a|--show-pause</code> <i>devname</i></dt>
-<dt> <code>ethtool -A|--pause</code> <i>devname</i> [<code></dt>
-<dd>autoneg</code>&nbsp;<code>on</code>|<code>off</code>] [<code>rx</code>&nbsp;<code>on</code>|<code>off</code>] [<code>tx</code>&nbsp;<code>on</code>|<code>off</code>]</dd>
-<dt> <code>ethtool -c|--show-coalesce</code> <i>devname</i></dt>
-<dt> <code>ethtool -C|--coalesce</code> <i>devname</i> [<code></dt>
-<dd>adaptive-rx</code>&nbsp;<code>on</code>|<code>off</code>] [<code>adaptive-tx</code>&nbsp;<code>on</code>|<code>off</code>] [<code>rx-usecs</code>&nbsp;<i>N</i>] [<code>rx-frames</code>&nbsp;<i>N</i>] [<code>rx-usecs-irq</code>&nbsp;<i>N</i>] [<code>rx-frames-irq</code>&nbsp;<i>N</i>] [<code>tx-usecs</code>&nbsp;<i>N</i>] [<code>tx-frames</code>&nbsp;<i>N</i>] [<code>tx-usecs-irq</code>&nbsp;<i>N</i>] [<code>tx-frames-irq</code>&nbsp;<i>N</i>] [<code>stats-block-usecs</code>&nbsp;<i>N</i>] [<code>pkt-rate-low</code>&nbsp;<i>N</i>] [<code>rx-usecs-low</code>&nbsp;<i>N</i>] [<code>rx-frames-low</code>&nbsp;<i>N</i>] [<code>tx-usecs-low</code>&nbsp;<i>N</i>] [<code>tx-frames-low</code>&nbsp;<i>N</i>] [<code>pkt-rate-high</code>&nbsp;<i>N</i>] [<code>rx-usecs-high</code>&nbsp;<i>N</i>] [<code>rx-frames-high</code>&nbsp;<i>N</i>] [<code>tx-usecs-high</code>&nbsp;<i>N</i>] [<code>tx-frames-high</code>&nbsp;<i>N</i>] [<code>sample-interval</code>&nbsp;<i>N</i>]</dd>
-<dt> <code>ethtool -g|--show-ring</code> <i>devname</i></dt>
-<dt> <code>ethtool -G|--set-ring</code> <i>devname</i> [<code></dt>
-<dd>rx</code>&nbsp;<i>N</i>] [<code>rx-mini</code>&nbsp;<i>N</i>] [<code>rx-jumbo</code>&nbsp;<i>N</i>] [<code>tx</code>&nbsp;<i>N</i>]</dd>
-<dt> <code>ethtool -i|--driver</code> <i>devname</i></dt>
-<dt> <code>ethtool -d|--register-dump</code> <i>devname</i> [<code></dt>
-<dd>raw</code>&nbsp;<code>on</code>|<code>off</code>] [<code>hex</code>&nbsp;<code>on</code>|<code>off</code>] [<code>file</code> <i>name</i>]</dd>
-<dt> <code>ethtool -e|--eeprom-dump</code> <i>devname</i> [<code></dt>
-<dd>raw</code>&nbsp;<code>on</code>|<code>off</code>] [<code>offset</code>&nbsp;<i>N</i>] [<code>length</code>&nbsp;<i>N</i>]</dd>
-<dt> <code>ethtool -E|--change-eeprom</code> <i>devname</i> [<code></dt>
-<dd>magic</code>&nbsp;<i>N</i>] [<code>offset</code>&nbsp;<i>N</i>] [<code>length</code>&nbsp;<i>N</i>] [<code>value</code>&nbsp;<i>N</i>]</dd>
-<dt> <code>ethtool -k|--show-features|--show-offload</code> <i>devname</i></dt>
-<dt> <code>ethtool -K|--features|--offload</code> <i>devname feature</i> <code></dt>
-<dd>on</code>|<code>off</code> &#8230;</dd>
-<dt> <code>ethtool -p|--identify</code> <i>devname</i> [<i>N</i>]</dt>
-<dt> <code>ethtool -P|--show-permaddr</code> <i>devname</i></dt>
-<dt> <code>ethtool -r|--negotiate</code> <i>devname</i></dt>
-<dt> <code>ethtool -S|--statistics</code> <i>devname</i></dt>
-<dt> <code>ethtool --phy-statistics</code> <i>devname</i></dt>
-<dt> <code>ethtool -t|--test</code> <i>devname</i> [<code>offline</code>|<code>online</code>|<code>external_lb</code>]</dt>
-<dt> <code>ethtool -s</code> <i>devname</i> [<code></dt>
-<dd>speed</code>&nbsp;<i>N</i>] [<code>duplex</code>&nbsp;<code>half</code>|<code>full</code>] [<code>port</code>&nbsp;<code>tp</code>|<code>aui</code>|<code>bnc</code>|<code>mii</code>] [<code>mdix</code>&nbsp;<code>auto</code>|<code>on</code>|<code>off</code>] [<code>autoneg</code>&nbsp;<code>on</code>|<code>off</code>] [<code>advertise</code>&nbsp;<i>N</i>] [<code>phyad</code>&nbsp;<i>N</i>] [<code>xcvr</code>&nbsp;<code>internal</code>|<code>external</code>] [<code>wol</code>&nbsp;<code>p</code>|<code>u</code>|<code>m</code>|<code>b</code>|<code>a</code>|<code>g</code>|<code>s</code>|<code>d</code>&#8230;] [<code>sopass</code>&nbsp;<i>xx</i><code>:</code><i>yy</i><code>:</code><i>zz</i><code>:</code><i>aa</i><code>:</code><i>bb</i><code>:</code><i>cc</i>] [<code>msglvl</code> <i>N</i>&nbsp;| <code>msglvl</code><i>&nbsp;type</i> <code>on</code>|<code>off</code> &#8230;]</dd>
-<dt> <code>ethtool -n|-u|--show-nfc|--show-ntuple</code> <i>devname</i> [&nbsp;<code>rx-flow-hash</code>&nbsp;<code>tcp4</code>|<code>udp4</code>|<code>ah4</code>|<code>esp4</code>|<code>sctp4</code>|<code>tcp6</code>|<code>udp6</code>|<code>ah6</code>|<code>esp6</code>|<code>sctp6</code><code>&nbsp;|</code></dt>
-<dd><code>rule</code><i>&nbsp;N</i> ]</dd>
-<dt> <code>ethtool -N|-U|--config-nfc|--config-ntuple</code> <i>devname</i> <code>rx-flow-hash</code>&nbsp;<code>tcp4</code>|<code>udp4</code>|<code>ah4</code>|<code>esp4</code>|<code>sctp4</code>|<code>tcp6</code>|<code>udp6</code>|<code>ah6</code>|<code>esp6</code>|<code>sctp6</code><code>&nbsp;:</code><code>m</code>|<code>v</code>|<code>t</code>|<code>s</code>|<code>d</code>|<code>f</code>|<code>n</code>|<code>r</code>&#8230;<code>&nbsp;|</code></dt>
-<dd><code>flow-type <code>ether</code>|<code>ip4</code>|<code>tcp4</code>|<code>udp4</code>|<code>sctp4</code>|<code>ah4</code>|<code>esp4</code>|<code>ip6</code>|<code>tcp6</code>|<code>udp6</code>|<code>ah6</code>|<code>esp6</code>|<code>sctp6</code></code> [<code>src</code>&nbsp;<i>xx</i><code>:</code><i>yy</i><code>:</code><i>zz</i><code>:</code><i>aa</i><code>:</code><i>bb</i><code>:</code><i>cc</i>&nbsp;[<code>m</code>&nbsp;<i>xx</i><code>:</code><i>yy</i><code>:</code><i>zz</i><code>:</code><i>aa</i><code>:</code><i>bb</i><code>:</code><i>cc</i>]] [<code>dst</code>&nbsp;<i>xx</i><code>:</code><i>yy</i><code>:</code><i>zz</i><code>:</code><i>aa</i><code>:</code><i>bb</i><code>:</code><i>cc</i>&nbsp;[<code>m</code>&nbsp;<i>xx</i><code>:</code><i>yy</i><code>:</code><i>zz</i><code>:</code><i>aa</i><code>:</code><i>bb</i><code>:</code><i>cc</i>]] [<code></dd>
-<dd>proto</code>&nbsp;<i>N</i>&nbsp;[<code>m</code>&nbsp;<i>N</i>]] [<code>src-ip</code>&nbsp;<i>ip-address</i>&nbsp;[<code>m</code>&nbsp;<i>ip-address</i>]] [<code>dst-ip</code>&nbsp;<i>ip-address</i>&nbsp;[<code>m</code>&nbsp;<i>ip-address</i>]] [<code>tos</code>&nbsp;<i>N</i>&nbsp;[<code>m</code>&nbsp;<i>N</i>]] [<code>tclass</code>&nbsp;<i>N</i>&nbsp;[<code>m</code>&nbsp;<i>N</i>]] [<code>l4proto</code>&nbsp;<i>N</i>&nbsp;[<code>m</code>&nbsp;<i>N</i>]] [<code>src-port</code>&nbsp;<i>N</i>&nbsp;[<code>m</code>&nbsp;<i>N</i>]] [<code>dst-port</code>&nbsp;<i>N</i>&nbsp;[<code>m</code>&nbsp;<i>N</i>]] [<code>spi</code>&nbsp;<i>N</i>&nbsp;[<code>m</code>&nbsp;<i>N</i>]] [<code>l4data</code>&nbsp;<i>N</i>&nbsp;[<code>m</code>&nbsp;<i>N</i>]] [<code>vlan-etype</code>&nbsp;<i>N</i>&nbsp;[<code>m</code>&nbsp;<i>N</i>]] [<code>vlan</code>&nbsp;<i>N</i>&nbsp;[<code>m</code>&nbsp;<i>N</i>]] [<code>user-def</code>&nbsp;<i>N</i>&nbsp;[<code>m</code>&nbsp;<i>N</i>]] [<code>dst-mac</code>&nbsp;<i>xx</i><code>:</code><i>yy</i><code>:</code><i>zz</i><code>:</code><i>aa</i><code>:</code><i>bb</i><code>:</code><i>cc</i>&nbsp;[<code>m</code>&nbsp;<i>xx</i><code>:</code><i>yy</i><code>:</code><i>zz</i><code>:</code><i>aa</i><code>:</code><i>bb</i><code>:</code><i>cc</i>]] [<code>action</code>&nbsp;<i>N</i>] [<code>loc</code>&nbsp;<i>N</i>] |<br/>
- <code>delete</code><i>&nbsp;N</i></dd>
-<dt> <code>ethtool -w|--get-dump</code> <i>devname</i> [<code>data</code> <i>filename</i>]</dt>
-<dt> <code>ethtool -W|--set-dump</code> <i>devname N</i></dt>
-<dt> <code>ethtool -T|--show-time-stamping</code> <i>devname</i></dt>
-<dt> <code>ethtool -x|--show-rxfh-indir|--show-rxfh</code> <i>devname</i></dt>
-<dt> <code>ethtool -X|--set-rxfh-indir|--rxfh</code> <i>devname</i> [<code>hkey</code>&nbsp;<i>xx</i><code>:</code><i>yy</i><code>:</code><i>zz</i><code>:</code><i>aa</i><code>:</code><i>bb</i><code>:</code><i>cc</i>:&#8230;] [&nbsp;<code>equal</code> <i>N</i>&nbsp;| <code>weight&nbsp;</code><i>W0</i> <i>W1</i> &#8230; |<code>&nbsp;default</code>&nbsp;]</dt>
-<dt> <code>ethtool -f|--flash</code> <i>devname file</i> [<i>N</i>]</dt>
-<dt> <code>ethtool -l|--show-channels</code> <i>devname</i></dt>
-<dt> <code>ethtool -L|--set-channels</code> <i>devname</i> [<code></dt>
-<dd>rx</code>&nbsp;<i>N</i>] [<code>tx</code>&nbsp;<i>N</i>] [<code>other</code>&nbsp;<i>N</i>] [<code>combined</code>&nbsp;<i>N</i>]</dd>
-<dt> <code>ethtool -m|--dump-module-eeprom|--module-info</code> <i>devname</i> [<code></dt>
-<dd>raw</code>&nbsp;<code>on</code>|<code>off</code>] [<code>hex</code>&nbsp;<code>on</code>|<code>off</code>] [<code>offset</code>&nbsp;<i>N</i>] [<code>length</code>&nbsp;<i>N</i>]</dd>
-<dt> <code>ethtool --show-priv-flags</code> <i>devname</i></dt>
-<dt> <code>ethtool --set-priv-flags</code> <i>devname flag</i> <code></dt>
-<dd>on</code>|<code>off</code> &#8230;</dd>
-<dt> <code>ethtool --show-eee</code> <i>devname</i></dt>
-<dt> <code>ethtool --set-eee</code> <i>devname</i> [<code></dt>
-<dd>eee</code>&nbsp;<code>on</code>|<code>off</code>] [<code>tx-lpi</code>&nbsp;<code>on</code>|<code>off</code>] [<code>tx-timer</code>&nbsp;<i>N</i>] [<code>advertise</code>&nbsp;<i>N</i>] </dd>
-<h2>Description</h2>
-<p><code>ethtool</code> is used to query and control network device driver and hardware settings, particularly for wired Ethernet devices. <i>devname</i> is the name of the network device on which ethtool should operate. </p>
-<h2>Options</h2>
-<p><code>ethtool</code> with a single argument specifying the device name prints current settings of the specified device.</p>
-<dl>
-<dt><code>-h --help</code></dt>
-<dd>Shows a short help message.</dd>
-<dt><code>--version</code></dt>
-<dd>Shows the ethtool version number.</dd>
-<dt><code>-a --show-pause</code></dt>
+<p>ethtool – query or control network driver and hardware settings</p> <h2>SYNOPSIS</h2>
+<p>ethtool devname</p><p>ethtool -h|--help</p><p>ethtool --version</p><p>ethtool [--debug N] args</p><p>ethtool [--disable-netlink] args</p><p>ethtool [--json] args</p><p>ethtool [-I | --include-statistics] args</p><p>ethtool [--phy N] args</p><p>ethtool --monitor [ command ] [ devname ]</p><p>ethtool -a|--show-pause devname</p><p>ethtool -A|--pause devname [autoneg on|off] [rx on|off] [tx on|off]</p><p>ethtool -c|--show-coalesce devname</p><p>ethtool -C|--coalesce devname [adaptive-rx on|off] [adaptive-tx on|off] [rx-usecs N] [rx-frames N] [rx-usecs-irq N] [rx-frames-irq N] [tx-usecs N] [tx-frames N] [tx-usecs-irq N] [tx-frames-irq N] [stats-block-usecs N] [pkt-rate-low N] [rx-usecs-low N] [rx-frames-low N] [tx-usecs-low N] [tx-frames-low N] [pkt-rate-high N] [rx-usecs-high N] [rx-frames-high N] [tx-usecs-high N] [tx-frames-high N] [sample-interval N] [cqe-mode-rx on|off] [cqe-mode-tx on|off] [tx-aggr-max-bytes N] [tx-aggr-max-frames N] [tx-aggr-time-usecs N] [rx-cqe-frames N] [rx-cqe-nsecs N]</p><p>ethtool -g|--show-ring devname</p><p>ethtool -G|--set-ring devname [rx N] [rx-mini N] [rx-jumbo N] [tx N] [rx-buf-len N] [tcp-data-split auto|on|off] [hds-thresh N] [cqe-size N] [tx-push N] [rx-push N] [tx-push-buf-len N]</p><p>ethtool -i|--driver devname</p><p>ethtool -d|--register-dump devname [raw on|off] [hex on|off] [file name]</p><p>ethtool -e|--eeprom-dump devname [raw on|off] [offset N] [length N]</p><p>ethtool -E|--change-eeprom devname [magic N] [offset N] [length N] [value N]</p><p>ethtool -k|--show-features|--show-offload devname</p><p>ethtool -K|--features|--offload devname feature on|off ...</p><p>ethtool -p|--identify devname [N]</p><p>ethtool -P|--show-permaddr devname</p><p>ethtool -r|--negotiate devname</p><p>ethtool -S|--statistics devname [--all-groups|--groups [eth-phy] [eth-mac] [eth-ctrl] [rmon] ]</p><p>ethtool --phy-statistics devname</p><p>ethtool -t|--test devname [offline|online|external_lb]</p><p>ethtool -s devname [speed N] [lanes N] [duplex half|full] [port tp|aui|bnc|mii] [mdix auto|on|off] [autoneg on|off] [advertise N[/M] | advertise mode on|off ...] [phyad N] [xcvr internal|external] [wol N[/M] | wol p|u|m|b|a|g|s|f|d...] [sopass xx:yy:zz:aa:bb:cc] [master-slave preferred-master|preferred-slave|forced-master|forced-slave] [msglvl N[/M] | msglvl type on|off ...]</p><p>ethtool -n|-u|--show-nfc|--show-ntuple devname [ rx-flow-hash tcp4|udp4|ah4|esp4|sctp4|tcp6|udp6|ah6|esp6|sctp6 | rule N ]</p><p>ethtool -N|-U|--config-nfc|--config-ntuple devname rx-flow-hash tcp4|udp4|ah4|esp4|sctp4|tcp6|udp6|ah6|esp6|sctp6 m|v|t|s|d|f|n|r... | flow-type ether|ip4|tcp4|udp4|sctp4|ah4|esp4|ip6|tcp6|udp6|ah6|esp6|sctp6 [src xx:yy:zz:aa:bb:cc [m xx:yy:zz:aa:bb:cc]] [dst xx:yy:zz:aa:bb:cc [m xx:yy:zz:aa:bb:cc]] [proto N [m N]] [src-ip ip-address [m ip-address]] [dst-ip ip-address [m ip-address]] [tos N [m N]] [tclass N [m N]] [l4proto N [m N]] [src-port N [m N]] [dst-port N [m N]] [spi N [m N]] [l4data N [m N]] [vlan-etype N [m N]] [vlan N [m N]] [user-def N [m N]] [dst-mac xx:yy:zz:aa:bb:cc [m xx:yy:zz:aa:bb:cc]] [action N] [context N] [loc N] | delete N</p><p>ethtool -w|--get-dump devname [data filename]</p><p>ethtool -W|--set-dump devname N</p><p>ethtool -T|--show-time-stamping devname [index N qualifier precise|approx]</p><p>ethtool --get-hwtimestamp-cfg devname</p><p>ethtool --set-hwtimestamp-cfg devname [index N qualifier precise|approx] [tx TX-TYPE] [rx-filter RX-FILTER]</p><p>ethtool -x|--show-rxfh-indir|--show-rxfh devname</p><p>ethtool -X|--set-rxfh-indir|--rxfh devname [hkey xx:yy:zz:aa:bb:cc:...] [start N] [ equal N | weight W0 W1 ... | default ] [hfunc FUNC] [xfrm symmetric-xor|symmetric-or-xor|none] [context CTX | new] [delete]</p><p>ethtool -f|--flash devname file [N]</p><p>ethtool -l|--show-channels devname</p><p>ethtool -L|--set-channels devname [rx N] [tx N] [other N] [combined N]</p><p>ethtool -m|--dump-module-eeprom|--module-info devname [raw on|off] [hex on|off] [pages on|off] [offset N] [length N] [page N] [bank N] [i2c N]</p><p>ethtool --show-priv-flags devname</p><p>ethtool --set-priv-flags devname flag on|off ...</p><p>ethtool --show-eee devname</p><p>ethtool --set-eee devname [eee on|off] [tx-lpi on|off] [tx-timer N] [advertise N]</p><p>ethtool --set-phy-tunable devname [ downshift on|off [count N] ] [ fast-link-down on|off [msecs N] ] [ energy-detect-power-down on|off [msecs N] ]</p><p>ethtool --get-phy-tunable devname [downshift] [fast-link-down] [energy-detect-power-down]</p><p>ethtool --get-tunable devname [rx-copybreak] [tx-copybreak] [tx-buf-size] [pfc-prevention-tout]</p><p>ethtool --set-tunable devname [rx-copybreak N] [tx-copybreak N] [tx-buf-size N] [pfc-prevention-tout N]</p><p>ethtool --reset devname [flags N] [mgmt] [mgmt-shared] [irq] [irq-shared] [dma] [dma-shared] [filter] [filter-shared] [offload] [offload-shared] [mac] [mac-shared] [phy] [phy-shared] [ram] [ram-shared] [ap] [ap-shared] [dedicated] [all]</p><p>ethtool --show-fec devname</p><p>ethtool --set-fec devname encoding auto|off|rs|baser|llrs [...]</p><p>ethtool -Q|--per-queue devname [queue_mask %x] sub_command ...</p><p>ethtool --cable-test devname</p><p>ethtool --cable-test-tdr devname [first N] [last N] [step N] [pair N]</p><p>ethtool --show-tunnels devname</p><p>ethtool --show-module devname</p><p>ethtool --set-module devname [power-mode-policy high|auto]</p><p>ethtool --get-plca-cfg devname</p><p>ethtool --set-plca-cfg devname [enable on|off] [node-id N] [node-cnt N] [to-tmr N] [burst-cnt N] [burst-tmr N]</p><p>ethtool --get-plca-status devname</p><p>ethtool --show-mm devname</p><p>ethtool --set-mm devname [verify-enabled on|off] [verify-time N] [tx-enabled on|off] [pmac-enabled on|off] [tx-min-frag-size N]</p><p>ethtool --show-pse devname</p><p>ethtool --set-pse devname [podl-pse-admin-control enable|disable] [c33-pse-admin-control enable|disable] [c33-pse-avail-pw-limit N] [prio N]</p><p>ethtool --flash-module-firmware devname file FILE [pass PASS]</p><p>ethtool --show-phys devname</p><h2>DESCRIPTION</h2>
+<p><b>ethtool</b> is used to query and control network device driver and hardware settings, particularly for wired Ethernet devices.</p>
+<p><i>devname</i> is the name of the network device on which ethtool should operate.</p>
+ <h2>OPTIONS</h2>
+<p><b>ethtool</b> with a single argument specifying the device name prints current settings of the specified device.</p>
+<dl> 
+<dt><b>-h --help</b></dt> 
+<dd>Shows a short help message.</dd> 
+<dt><b>--version</b></dt> 
+<dd>Shows the ethtool version number.</dd> 
+<dt><b>--debug</b><i> N</i></dt> 
+<dd>Turns on debugging messages. Argument is interpreted as a mask: <table> <tr> <td><b>0x01 Parser information</b></td> </tr> <tr> <td><b>0x02 Summary of netlink messages</b></td> </tr> <tr> <td><b>0x04 Hex dump of sent netlink messages</b></td> </tr> <tr> <td><b>0x08 Hex dump of received netlink messages</b></td> </tr> <tr> <td><b>0x10 Structure of netlink messages</b></td> </tr> </table> </dd> 
+<dt><b>--disable-netlink</b></dt> 
+<dd>Do not use netlink and fall back to the ioctl interface if possible.</dd> 
+<dt><b>--json</b></dt> 
+<dd>Output results in JavaScript Object Notation (JSON). Only a subset of options support this. Those which do not will continue to output plain text in the presence of this option.</dd> 
+<dt><b>-I --include-statistics</b></dt> 
+<dd>Include command-related statistics in the output. This option allows displaying relevant device statistics for selected get commands.</dd> 
+<dt><b>--phy</b><i> N</i></dt> 
+<dd>Target a PHY within the interface. The PHY index can be retrieved with <b>--show-phys. PHY index 0 targets the phy device directly attached to</b> the ethernet MAC, if any. The following commands can accept a PHY index: <table> <tr> <td><b>--cable-test</b></td> </tr> <tr> <td><b>--cable-test-tdr</b></td> </tr> <tr> <td><b>--get-plca-cfg</b></td> </tr> <tr> <td><b>--set-plca-cfg</b></td> </tr> <tr> <td><b>--get-plca-status</b></td> </tr> <tr> <td><b>--show-pse</b></td> </tr> <tr> <td><b>--set-pse</b></td> </tr> <tr> <td><b>--show-mse</b></td> </tr> </table> </dd> 
+<dt><b>-a --show-pause</b></dt> 
 <dd>Queries the specified Ethernet device for pause parameter information.</dd>
-<dt><code>-A --pause</code></dt>
+</dl> <dl> 
+<dt><b></b><b>--src</b><b> </b><b></b><b>aggregate</b><b></b><b>|</b><b></b><b>emac</b><b></b><b>|</b><b></b><b>pmac</b><b></b><b></b></dt> 
+<dd>If the MAC Merge layer is supported, request a particular source of device statistics (eMAC or pMAC, or their aggregate). Only valid if ethtool was invoked with the <b>-I --include-statistics</b> argument.</dd>
+</dl> <dl> 
+<dt><b>-A --pause</b></dt> 
 <dd>Changes the pause parameters of the specified Ethernet device.</dd>
-<dl>
-<dl>
-<dt> <code>autoneg</code>&nbsp;<code>on</code>|<code>off</code></dt>
-<dd>Specifies whether pause autonegotiation should be enabled.</dd>
-<dt> <code>rx</code>&nbsp;<code>on</code>|<code>off</code></dt>
-<dd>Specifies whether RX pause should be enabled.</dd>
-<dt> <code>tx</code>&nbsp;<code>on</code>|<code>off</code></dt>
-<dd>Specifies whether TX pause should be enabled.</dd></dl>
-</dl>
-<dt><code>-c --show-coalesce</code></dt>
-<dd>Queries the specified network device for coalescing information.</dd>
-<dt><code>-C --coalesce</code></dt>
-<dd>Changes the coalescing settings of the specified network device.</dd>
-<dt><code>-g --show-ring</code></dt>
-<dd>Queries the specified network device for rx/tx ring parameter information.</dd>
-<dt><code>-G --set-ring</code></dt>
+</dl> <dl> 
+<dt><b>autoneg</b> <b>on</b>|<b>off</b></dt> 
+<dd>Specifies whether pause autonegotiation should be enabled.</dd> 
+<dt><b>rx</b> <b>on</b>|<b>off</b></dt> 
+<dd>Specifies whether RX pause should be enabled.</dd> 
+<dt><b>tx</b> <b>on</b>|<b>off</b></dt> 
+<dd>Specifies whether TX pause should be enabled.</dd>
+</dl> <dl> 
+<dt><b>-c --show-coalesce</b></dt> 
+<dd>Queries the specified network device for coalescing information.</dd> 
+<dt><b>-C --coalesce</b></dt> 
+<dd>Changes the coalescing settings of the specified network device.</dd> 
+<dt><b>-g --show-ring</b></dt> 
+<dd>Queries the specified network device for rx/tx ring parameter information.</dd> 
+<dt><b>-G --set-ring</b></dt> 
 <dd>Changes the rx/tx ring parameters of the specified network device.</dd>
-<dl>
-<dl>
-<dt><code>rx</code><i>&nbsp;N</i></dt>
-<dd>Changes the number of ring entries for the Rx ring.</dd>
-<dt><code>rx-mini</code><i>&nbsp;N</i></dt>
-<dd>Changes the number of ring entries for the Rx Mini ring.</dd>
-<dt><code>rx-jumbo</code><i>&nbsp;N</i></dt>
-<dd>Changes the number of ring entries for the Rx Jumbo ring.</dd>
-<dt><code>tx</code><i>&nbsp;N</i></dt>
-<dd>Changes the number of ring entries for the Tx ring.</dd></dl>
-</dl>
-<dt><code>-i --driver</code></dt>
-<dd>Queries the specified network device for associated driver information.</dd>
-<dt><code>-d --register-dump</code></dt>
-<dd>Retrieves and prints a register dump for the specified network device. The register format for some devices is known and decoded others are printed in hex. When <i>raw </i> is enabled, then ethtool dumps the raw register data to stdout. If <i>file</i> is specified, then use contents of previous raw register dump, rather than reading from the device.</dd>
-<dt><code>-e --eeprom-dump</code></dt>
+</dl> <dl> 
+<dt><b>rx</b><i> N</i></dt> 
+<dd>Changes the number of ring entries for the Rx ring.</dd> 
+<dt><b>rx-mini</b><i> N</i></dt> 
+<dd>Changes the number of ring entries for the Rx Mini ring.</dd> 
+<dt><b>rx-jumbo</b><i> N</i></dt> 
+<dd>Changes the number of ring entries for the Rx Jumbo ring.</dd> 
+<dt><b>tx</b><i> N</i></dt> 
+<dd>Changes the number of ring entries for the Tx ring.</dd> 
+<dt><b>rx-buf-len</b><i> N</i></dt> 
+<dd>Changes the size of a buffer in the Rx ring.</dd> 
+<dt><b>tcp-data-split</b><i> auto|on|off</i></dt> 
+<dd>Specifies the state of TCP data split.</dd> 
+<dt><b>hds-thresh</b><i> N</i></dt> 
+<dd>Specifies the threshold value of tcp data split</dd> 
+<dt><b>cqe-size</b><i> N</i></dt> 
+<dd>Changes the size of completion queue event.</dd> 
+<dt><b>tx-push</b><i> on|off</i></dt> 
+<dd>Specifies whether TX push should be enabled.</dd> 
+<dt><b>rx-push</b><i> on|off</i></dt> 
+<dd>Specifies whether RX push should be enabled.</dd> 
+<dt><b>tx-push-buf-len</b><i> N</i></dt> 
+<dd>Specifies the maximum number of bytes of a transmitted packet a driver can push directly to the underlying device</dd>
+</dl> <dl> 
+<dt><b>-i --driver</b></dt> 
+<dd>Queries the specified network device for associated driver information.</dd> 
+<dt><b>-d --register-dump</b></dt> 
+<dd>Retrieves and prints a register dump for the specified network device. The register format for some devices is known and decoded others are printed in hex. When <i>raw</i> is enabled, then ethtool dumps the raw register data to stdout. If <i>file</i> is specified, then use contents of previous raw register dump, rather than reading from the device.</dd> 
+<dt><b>-e --eeprom-dump</b></dt> 
 <dd>Retrieves and prints an EEPROM dump for the specified network device. When raw is enabled, then it dumps the raw EEPROM data to stdout. The length and offset parameters allow dumping certain portions of the EEPROM. Default is to dump the entire EEPROM.</dd>
-<dl>
-<dl>
-<dt><code>raw</code><i>&nbsp;on|off</i></dt>
-<dt><code>offset</code><i>&nbsp;N</i></dt>
-<dt><code>length</code><i>&nbsp;N</i></dt>
-</dl>
-</dl>
-<dt><code>-E --change-eeprom</code></dt>
-<dd>If value is specified, changes EEPROM byte for the specified network device. offset and value specify which byte and it&#8217;s new value. If value is not specified, stdin is read and written to the EEPROM. The length and offset parameters allow writing to certain portions of the EEPROM. Because of the persistent nature of writing to the EEPROM, a device-specific magic key must be specified to prevent the accidental writing to the EEPROM.</dd>
-<dt><code>-k --show-features --show-offload</code></dt>
-<dd>Queries the specified network device for the state of protocol offload and other features.</dd>
-<dt><code>-K --features --offload</code></dt>
+</dl> <dl> 
+<dt><b>raw</b><i> on|off</i></dt> 
+ 
+<dt><b>offset</b><i> N</i></dt> 
+ 
+<dt><b>length</b><i> N</i></dt> 
+
+</dl> <dl> 
+<dt><b>-E --change-eeprom</b></dt> 
+<dd>If value is specified, changes EEPROM byte for the specified network device. offset and value specify which byte and it's new value. If value is not specified, stdin is read and written to the EEPROM. The length and offset parameters allow writing to certain portions of the EEPROM. Because of the persistent nature of writing to the EEPROM, a device-specific magic key must be specified to prevent the accidental writing to the EEPROM.</dd> 
+<dt><b>-k --show-features --show-offload</b></dt> 
+<dd>Queries the specified network device for the state of protocol offload and other features.</dd> 
+<dt><b>-K --features --offload</b></dt> 
 <dd>Changes the offload parameters and other features of the specified network device. The following feature names are built-in and others may be defined by the kernel.</dd>
-<dl>
-<dl>
-<dt> <code>rx</code>&nbsp;<code>on</code>|<code>off</code></dt>
-<dd>Specifies whether RX checksumming should be enabled.</dd>
-<dt> <code>tx</code>&nbsp;<code>on</code>|<code>off</code></dt>
-<dd>Specifies whether TX checksumming should be enabled.</dd>
-<dt> <code>sg</code>&nbsp;<code>on</code>|<code>off</code></dt>
-<dd>Specifies whether scatter-gather should be enabled.</dd>
-<dt> <code>tso</code>&nbsp;<code>on</code>|<code>off</code></dt>
-<dd>Specifies whether TCP segmentation offload should be enabled.</dd>
-<dt> <code>ufo</code>&nbsp;<code>on</code>|<code>off</code></dt>
-<dd>Specifies whether UDP fragmentation offload should be enabled</dd>
-<dt> <code>gso</code>&nbsp;<code>on</code>|<code>off</code></dt>
-<dd>Specifies whether generic segmentation offload should be enabled</dd>
-<dt> <code>gro</code>&nbsp;<code>on</code>|<code>off</code></dt>
-<dd>Specifies whether generic receive offload should be enabled</dd>
-<dt> <code>lro</code>&nbsp;<code>on</code>|<code>off</code></dt>
-<dd>Specifies whether large receive offload should be enabled</dd>
-<dt> <code>rxvlan</code>&nbsp;<code>on</code>|<code>off</code></dt>
-<dd>Specifies whether RX VLAN acceleration should be enabled</dd>
-<dt> <code>txvlan</code>&nbsp;<code>on</code>|<code>off</code></dt>
-<dd>Specifies whether TX VLAN acceleration should be enabled</dd>
-<dt> <code>ntuple</code>&nbsp;<code>on</code>|<code>off</code></dt>
-<dd>Specifies whether Rx ntuple filters and actions should be enabled</dd>
-<dt> <code>rxhash</code>&nbsp;<code>on</code>|<code>off</code></dt>
-<dd>Specifies whether receive hashing offload should be enabled</dd></dl>
-</dl>
-<dt><code>-p --identify</code></dt>
+</dl> <dl> 
+<dt><b>rx</b> <b>on</b>|<b>off</b></dt> 
+<dd>Specifies whether RX checksumming should be enabled.</dd> 
+<dt><b>tx</b> <b>on</b>|<b>off</b></dt> 
+<dd>Specifies whether TX checksumming should be enabled.</dd> 
+<dt><b>sg</b> <b>on</b>|<b>off</b></dt> 
+<dd>Specifies whether scatter-gather should be enabled.</dd> 
+<dt><b>tso</b> <b>on</b>|<b>off</b></dt> 
+<dd>Specifies whether TCP segmentation offload should be enabled.</dd> 
+<dt><b>ufo</b> <b>on</b>|<b>off</b></dt> 
+<dd>Specifies whether UDP fragmentation offload should be enabled</dd> 
+<dt><b>gso</b> <b>on</b>|<b>off</b></dt> 
+<dd>Specifies whether generic segmentation offload should be enabled</dd> 
+<dt><b>gro</b> <b>on</b>|<b>off</b></dt> 
+<dd>Specifies whether generic receive offload should be enabled</dd> 
+<dt><b>lro</b> <b>on</b>|<b>off</b></dt> 
+<dd>Specifies whether large receive offload should be enabled</dd> 
+<dt><b>rxvlan</b> <b>on</b>|<b>off</b></dt> 
+<dd>Specifies whether RX VLAN acceleration should be enabled</dd> 
+<dt><b>txvlan</b> <b>on</b>|<b>off</b></dt> 
+<dd>Specifies whether TX VLAN acceleration should be enabled</dd> 
+<dt><b>ntuple</b> <b>on</b>|<b>off</b></dt> 
+<dd>Specifies whether Rx ntuple filters and actions should be enabled</dd> 
+<dt><b>rxhash</b> <b>on</b>|<b>off</b></dt> 
+<dd>Specifies whether receive hashing offload should be enabled</dd>
+</dl> <dl> 
+<dt><b>-p --identify</b></dt> 
 <dd>Initiates adapter-specific action intended to enable an operator to easily identify the adapter by sight. Typically this involves blinking one or more LEDs on the specific network port.</dd>
-<dl>
-<dl>
-<dt> [&nbsp;<i>N</i>]</dt>
-<dd>Length of time to perform phys-id, in seconds.</dd></dl>
-</dl>
-<dt><code>-P --show-permaddr</code></dt>
-<dd>Queries the specified network device for permanent hardware address.</dd>
-<dt><code>-r --negotiate</code></dt>
-<dd>Restarts auto-negotiation on the specified Ethernet device, if auto-negotiation is enabled.</dd>
-<dt><code>-S --statistics</code></dt>
-<dd>Queries the specified network device for NIC- and driver-specific statistics.</dd>
-<dt><code>--phy-statistics</code></dt>
-<dd>Queries the specified network device for PHY specific statistics.</dd>
-<dt><code>-t --test</code></dt>
+</dl> <dl> 
+<dt>[<b></b> <i>N</i>]</dt> 
+<dd>Length of time to perform phys-id, in seconds.</dd>
+</dl> <dl> 
+<dt><b>-P --show-permaddr</b></dt> 
+<dd>Queries the specified network device for permanent hardware address.</dd> 
+<dt><b>-r --negotiate</b></dt> 
+<dd>Restarts auto-negotiation on the specified Ethernet device, if auto-negotiation is enabled.</dd> 
+<dt><b>-S --statistics</b></dt> 
+<dd>Queries the specified network device for standard (IEEE, IETF, etc.), or NIC- and driver-specific statistics. NIC- and driver-specific statistics are requested when no group of statistics is specified. <p>NIC- and driver-specific statistics and standard statistics are independent, devices may implement either, both or none. There is little commonality between naming of NIC- and driver-specific statistics across vendors.</p> </dd>
+</dl> <dl> 
+<dt><b><b>--all-groups</b></b></dt> 
+ 
+<dt><b><b>--groups [</b><b>eth-phy</b><b>] [</b><b>eth-mac</b><b>] [</b><b>eth-ctrl</b><b>] [</b><b>rmon</b><b>]</b></b></dt> 
+<dd>Request groups of standard device statistics.</dd> 
+<dt><b></b><b>--src</b><b> </b><b></b><b>aggregate</b><b></b><b>|</b><b></b><b>emac</b><b></b><b>|</b><b></b><b>pmac</b><b></b><b></b></dt> 
+<dd>If the MAC Merge layer is supported, request a particular source of device statistics (eMAC or pMAC, or their aggregate).</dd>
+</dl> <dl> 
+<dt><b>--phy-statistics</b></dt> 
+<dd>Queries the specified network device for PHY specific statistics.</dd> 
+<dt><b>-t --test</b></dt> 
 <dd>Executes adapter selftest on the specified network device. Possible test modes are:</dd>
-<dl>
-<dl>
-<dt><code>offline</code></dt>
-<dd>Perform full set of tests, possibly interrupting normal operation during the tests,</dd>
-<dt><code>online</code></dt>
-<dd>Perform limited set of tests, not interrupting normal operation,</dd>
-<dt><code>external_lb</code></dt>
-<dd>Perform full set of tests, as for <code>offline</code>, and additionally an external-loopback test.</dd></dl>
+</dl> <dl> 
+<dt><b>offline</b></dt> 
+<dd>Perform full set of tests, possibly interrupting normal operation during the tests,</dd> 
+<dt><b>online</b></dt> 
+<dd>Perform limited set of tests, not interrupting normal operation,</dd> 
+<dt><b>external_lb</b></dt> 
+<dd>Perform full set of tests, as for <b>offline</b>, and additionally an external-loopback test.</dd>
+</dl> <dl> 
+<dt><b>-s --change</b></dt> 
+<dd>Allows changing some or all settings of the specified network device. All following options only apply if <b>-s</b> was specified.</dd>
+</dl> <dl> 
+<dt><b>speed</b><i> N</i></dt> 
+<dd>Set speed in Mb/s. <b>ethtool</b> with just the device name as an argument will show you the supported device speeds.</dd> 
+<dt><b>lanes</b><i> N</i></dt> 
+<dd>Set number of lanes.</dd> 
+<dt><b>duplex</b> <b>half</b>|<b>full</b></dt> 
+<dd>Sets full or half duplex mode.</dd> 
+<dt><b>port</b> <b>tp</b>|<b>aui</b>|<b>bnc</b>|<b>mii</b></dt> 
+<dd>Selects device port.</dd> 
+<dt><b>master-slave</b> <b>preferred-master</b>|<b>preferred-slave</b>|<b>forced-master</b>|<b>forced-slave</b></dt> 
+<dd>Configure MASTER/SLAVE role of the PHY. When the PHY is configured as MASTER, the PMA Transmit function shall source TX_TCLK from a local clock source. When configured as SLAVE, the PMA Transmit function shall source TX_TCLK from the clock recovered from data stream provided by MASTER. Not all devices support this. <table> <tr> <td><b>preferred-master</b></td> <td>Prefer MASTER role on autonegotiation</td> </tr> <tr> <td><b>preferred-slave</b></td> <td>Prefer SLAVE role on autonegotiation</td> </tr> <tr> <td><b>forced-master</b></td> <td>Force the PHY in MASTER role. Can be used without autonegotiation</td> </tr> <tr> <td><b>forced-slave</b></td> <td>Force the PHY in SLAVE role. Can be used without autonegotiation</td> </tr> </table> </dd> 
+<dt><b>mdix</b> <b>auto</b>|<b>on</b>|<b>off</b></dt> 
+<dd>Selects MDI-X mode for port. May be used to override the automatic detection feature of most adapters. An argument of <b>auto</b> means automatic detection of MDI status, <b>on</b> forces MDI-X (crossover) mode, while <b>off</b> means MDI (straight through) mode. The driver should guarantee that this command takes effect immediately, and if necessary may reset the link to cause the change to take effect.</dd> 
+<dt><b>autoneg</b> <b>on</b>|<b>off</b></dt> 
+<dd>Specifies whether autonegotiation should be enabled. Autonegotiation is enabled by default, but in some network devices may have trouble with it, so you can disable it if really necessary.</dd> 
+<dt><b>advertise</b><i> N</i></dt> 
+<dd>Sets the speed and duplex advertised by autonegotiation. The argument is a hexadecimal value using one or a combination of the following values: <table> <tr> <td><b>0x001</b></td> <td>10baseT Half</td> </tr> <tr> <td><b>0x002</b></td> <td>10baseT Full</td> </tr> <tr> <td><b>0x100000000000000000000000</b></td> <td>10baseT1L Full</td> </tr> <tr> <td><b>0x8000000000000000000000000</b></td> <td>10baseT1S Full</td> </tr> <tr> <td><b>0x10000000000000000000000000</b></td> <td>10baseT1S Half</td> </tr> <tr> <td><b>0x20000000000000000000000000</b></td> <td>10baseT1S_P2MP Half</td> </tr> <tr> <td><b>0x40000000000000000000000000</b></td> <td>10baseT1BRR Full</td> </tr> <tr> <td><b>0x004</b></td> <td>100baseT Half</td> </tr> <tr> <td><b>0x008</b></td> <td>100baseT Full</td> </tr> <tr> <td><b>0x80000000000000000</b></td> <td>100baseT1 Full</td> </tr> <tr> <td><b>0x40000000000000000000000</b></td> <td>100baseFX Half</td> </tr> <tr> <td><b>0x80000000000000000000000</b></td> <td>100baseFX Full</td> </tr> <tr> <td><b>0x010</b></td> <td>1000baseT Half</td> <td><b>(not supported by IEEE standards)</b></td> </tr> <tr> <td><b>0x020</b></td> <td>1000baseT Full</td> </tr> <tr> <td><b>0x20000</b></td> <td>1000baseKX Full</td> </tr> <tr> <td><b>0x20000000000</b></td> <td>1000baseX Full</td> </tr> <tr> <td><b>0x100000000000000000</b></td> <td>1000baseT1 Full</td> </tr> <tr> <td><b>0x8000</b></td> <td>2500baseX Full</td> <td><b>(not supported by IEEE standards)</b></td> </tr> <tr> <td><b>0x800000000000</b></td> <td>2500baseT Full</td> </tr> <tr> <td><b>0x1000000000000</b></td> <td>5000baseT Full</td> </tr> <tr> <td><b>0x1000</b></td> <td>10000baseT Full</td> </tr> <tr> <td><b>0x40000</b></td> <td>10000baseKX4 Full</td> </tr> <tr> <td><b>0x80000</b></td> <td>10000baseKR Full</td> </tr> <tr> <td><b>0x100000</b></td> <td>10000baseR_FEC</td> </tr> <tr> <td><b>0x40000000000</b></td> <td>10000baseCR Full</td> <td><b>(a.k.a 10G_SFI_DA, SFF-8431 Appendix-E)</b></td> </tr> <tr> <td><b>0x80000000000</b></td> <td>10000baseSR Full</td> </tr> <tr> <td><b>0x100000000000</b></td> <td>10000baseLR Full</td> </tr> <tr> <td><b>0x200000000000</b></td> <td>10000baseLRM Full</td> </tr> <tr> <td><b>0x400000000000</b></td> <td>10000baseER Full</td> </tr> <tr> <td><b>0x200000</b></td> <td>20000baseMLD2 Full</td> <td><b>(not supported by IEEE standards)</b></td> </tr> <tr> <td><b>0x400000</b></td> <td>20000baseKR2 Full</td> <td><b>(not supported by IEEE standards)</b></td> </tr> <tr> <td><b>0x80000000</b></td> <td>25000baseCR Full</td> </tr> <tr> <td><b>0x100000000</b></td> <td>25000baseKR Full</td> </tr> <tr> <td><b>0x200000000</b></td> <td>25000baseSR Full</td> </tr> <tr> <td><b>0x800000</b></td> <td>40000baseKR4 Full</td> </tr> <tr> <td><b>0x1000000</b></td> <td>40000baseCR4 Full</td> </tr> <tr> <td><b>0x2000000</b></td> <td>40000baseSR4 Full</td> </tr> <tr> <td><b>0x4000000</b></td> <td>40000baseLR4 Full</td> </tr> <tr> <td><b>0x400000000</b></td> <td>50000baseCR2 Full</td> </tr> <tr> <td><b>0x800000000</b></td> <td>50000baseKR2 Full</td> </tr> <tr> <td><b>0x10000000000</b></td> <td>50000baseSR2 Full</td> </tr> <tr> <td><b>0x10000000000000</b></td> <td>50000baseKR Full</td> </tr> <tr> <td><b>0x20000000000000</b></td> <td>50000baseSR Full</td> </tr> <tr> <td><b>0x40000000000000</b></td> <td>50000baseCR Full</td> </tr> <tr> <td><b>0x80000000000000</b></td> <td>50000baseLR_ER_FR Full</td> </tr> <tr> <td><b>0x100000000000000</b></td> <td>50000baseDR Full</td> </tr> <tr> <td><b>0x8000000</b></td> <td>56000baseKR4 Full</td> </tr> <tr> <td><b>0x10000000</b></td> <td>56000baseCR4 Full</td> </tr> <tr> <td><b>0x20000000</b></td> <td>56000baseSR4 Full</td> </tr> <tr> <td><b>0x40000000</b></td> <td>56000baseLR4 Full</td> </tr> <tr> <td><b>0x1000000000</b></td> <td>100000baseKR4 Full</td> </tr> <tr> <td><b>0x2000000000</b></td> <td>100000baseSR4 Full</td> </tr> <tr> <td><b>0x4000000000</b></td> <td>100000baseCR4 Full</td> </tr> <tr> <td><b>0x8000000000</b></td> <td>100000baseLR4_ER4 Full</td> </tr> <tr> <td><b>0x200000000000000</b></td> <td>100000baseKR2 Full</td> </tr> <tr> <td><b>0x400000000000000</b></td> <td>100000baseSR2 Full</td> </tr> <tr> <td><b>0x800000000000000</b></td> <td>100000baseCR2 Full</td> </tr> <tr> <td><b>0x1000000000000000</b></td> <td>100000baseLR2_ER2_FR2 Full</td> </tr> <tr> <td><b>0x2000000000000000</b></td> <td>100000baseDR2 Full</td> </tr> <tr> <td><b>0x8000000000000000000</b></td> <td>100000baseKR Full</td> </tr> <tr> <td><b>0x10000000000000000000</b></td> <td>100000baseSR Full</td> </tr> <tr> <td><b>0x20000000000000000000</b></td> <td>100000baseLR_ER_FR Full</td> </tr> <tr> <td><b>0x40000000000000000000</b></td> <td>100000baseCR Full</td> </tr> <tr> <td><b>0x80000000000000000000</b></td> <td>100000baseDR Full</td> </tr> <tr> <td><b>0x4000000000000000</b></td> <td>200000baseKR4 Full</td> </tr> <tr> <td><b>0x8000000000000000</b></td> <td>200000baseSR4 Full</td> </tr> <tr> <td><b>0x10000000000000000</b></td> <td>200000baseLR4_ER4_FR4 Full</td> </tr> <tr> <td><b>0x20000000000000000</b></td> <td>200000baseDR4 Full</td> </tr> <tr> <td><b>0x40000000000000000</b></td> <td>200000baseCR4 Full</td> </tr> <tr> <td><b>0x100000000000000000000</b></td> <td>200000baseKR2 Full</td> </tr> <tr> <td><b>0x200000000000000000000</b></td> <td>200000baseSR2 Full</td> </tr> <tr> <td><b>0x400000000000000000000</b></td> <td>200000baseLR2_ER2_FR2 Full</td> </tr> <tr> <td><b>0x800000000000000000000</b></td> <td>200000baseDR2 Full</td> </tr> <tr> <td><b>0x1000000000000000000000</b></td> <td>200000baseCR2 Full</td> </tr> <tr> <td><b>0x80000000000000000000000000</b></td> <td>200000baseCR Full</td> </tr> <tr> <td><b>0x100000000000000000000000000</b></td> <td>200000baseKR Full</td> </tr> <tr> <td><b>0x200000000000000000000000000</b></td> <td>200000baseDR Full</td> </tr> <tr> <td><b>0x400000000000000000000000000</b></td> <td>200000baseDR_2 Full</td> </tr> <tr> <td><b>0x800000000000000000000000000</b></td> <td>200000baseSR Full</td> </tr> <tr> <td><b>0x1000000000000000000000000000</b></td> <td>200000baseVR Full</td> </tr> <tr> <td><b>0x200000000000000000</b></td> <td>400000baseKR8 Full</td> </tr> <tr> <td><b>0x400000000000000000</b></td> <td>400000baseSR8 Full</td> </tr> <tr> <td><b>0x800000000000000000</b></td> <td>400000baseLR8_ER8_FR8 Full</td> </tr> <tr> <td><b>0x1000000000000000000</b></td> <td>400000baseDR8 Full</td> </tr> <tr> <td><b>0x2000000000000000000</b></td> <td>400000baseCR8 Full</td> </tr> <tr> <td><b>0x2000000000000000000000</b></td> <td>400000baseKR4 Full</td> </tr> <tr> <td><b>0x4000000000000000000000</b></td> <td>400000baseSR4 Full</td> </tr> <tr> <td><b>0x8000000000000000000000</b></td> <td>400000baseLR4_ER4_FR4 Full</td> </tr> <tr> <td><b>0x10000000000000000000000</b></td> <td>400000baseDR4 Full</td> </tr> <tr> <td><b>0x20000000000000000000000</b></td> <td>400000baseCR4 Full</td> </tr> <tr> <td><b>0x2000000000000000000000000000</b></td> <td>400000baseCR2 Full</td> </tr> <tr> <td><b>0x4000000000000000000000000000</b></td> <td>400000baseKR2 Full</td> </tr> <tr> <td><b>0x8000000000000000000000000000</b></td> <td>400000baseDR2 Full</td> </tr> <tr> <td><b>0x10000000000000000000000000000</b></td> <td>400000baseDR2_2 Full</td> </tr> <tr> <td><b>0x20000000000000000000000000000</b></td> <td>400000baseSR2 Full</td> </tr> <tr> <td><b>0x40000000000000000000000000000</b></td> <td>400000baseVR2 Full</td> </tr> <tr> <td><b>0x200000000000000000000000</b></td> <td>800000baseCR8 Full</td> </tr> <tr> <td><b>0x400000000000000000000000</b></td> <td>800000baseKR8 Full</td> </tr> <tr> <td><b>0x800000000000000000000000</b></td> <td>800000baseDR8 Full</td> </tr> <tr> <td><b>0x1000000000000000000000000</b></td> <td>800000baseDR8_2 Full</td> </tr> <tr> <td><b>0x2000000000000000000000000</b></td> <td>800000baseSR8 Full</td> </tr> <tr> <td><b>0x4000000000000000000000000</b></td> <td>800000baseVR8 Full</td> </tr> <tr> <td><b>0x80000000000000000000000000000</b></td> <td>800000baseCR4 Full</td> </tr> <tr> <td><b>0x100000000000000000000000000000</b></td> <td>800000baseKR4 Full</td> </tr> <tr> <td><b>0x200000000000000000000000000000</b></td> <td>800000baseDR4 Full</td> </tr> <tr> <td><b>0x400000000000000000000000000000</b></td> <td>800000baseDR4_2 Full</td> </tr> <tr> <td><b>0x800000000000000000000000000000</b></td> <td>800000baseSR4 Full</td> </tr> <tr> <td><b>0x1000000000000000000000000000000</b></td> <td>800000baseVR4 Full</td> </tr> <tr> <td><b>0x2000000000000000000000000000000</b></td> <td>1600000baseCR8 Full</td> </tr> <tr> <td><b>0x4000000000000000000000000000000</b></td> <td>1600000baseKR8 Full</td> </tr> <tr> <td><b>0x8000000000000000000000000000000</b></td> <td>1600000baseDR8 Full</td> </tr> <tr> <td><b>0x10000000000000000000000000000000</b></td> <td>1600000baseDR8_2 Full</td> </tr> </table> </dd> 
+<dt><b>phyad</b><i> N</i></dt> 
+<dd>PHY address.</dd> 
+<dt><b>xcvr</b> <b>internal</b>|<b>external</b></dt> 
+<dd>Selects transceiver type. Currently only internal and external can be specified, in the future further types might be added.</dd> 
+<dt><b>wol</b> <b>p</b>|<b>u</b>|<b>m</b>|<b>b</b>|<b>a</b>|<b>g</b>|<b>s</b>|<b>f|</b><b>d</b><b>...</b></dt> 
+<dd>Sets Wake-on-LAN options. Not all devices support this. The argument to this option is a string of characters specifying which options to enable. <table> <tr> <td><b>p</b></td> <td>Wake on PHY activity</td> </tr> <tr> <td><b>u</b></td> <td>Wake on unicast messages</td> </tr> <tr> <td><b>m</b></td> <td>Wake on multicast messages</td> </tr> <tr> <td><b>b</b></td> <td>Wake on broadcast messages</td> </tr> <tr> <td><b>a</b></td> <td>Wake on ARP</td> </tr> <tr> <td><b>g</b></td> <td>Wake on MagicPacket™</td> </tr> <tr> <td><b>s</b></td> <td>Enable SecureOn™ password for MagicPacket™</td> </tr> <tr> <td><b>f</b></td> <td>Wake on filter(s)</td> </tr> <tr> <td><b>d</b></td> <td>Disable (wake on nothing). This option clears all previous options.</td> </tr> </table> </dd> 
+<dt><b>sopass <i>xx</i><b>:</b><i>yy</i><b>:</b><i>zz</i><b>:</b><i>aa</i><b>:</b><i>bb</i><b>:</b><i>cc</i></b></dt> 
+<dd>Sets the SecureOn™ password. The argument to this option must be 6 bytes in Ethernet MAC hex format (<i>xx</i><b>:</b><i>yy</i><b>:</b><i>zz</i><b>:</b><i>aa</i><b>:</b><i>bb</i><b>:</b><i>cc</i>).</dd>
 </dl>
-<dt><code>-s --change</code></dt>
-<dd>Allows changing some or all settings of the specified network device. All following options only apply if <code>-s</code> was specified.</dd>
-<dl>
-<dl>
-<dt><code>speed</code><i>&nbsp;N</i></dt>
-<dd>Set speed in Mb/s. <code>ethtool</code> with just the device name as an argument will show you the supported device speeds.</dd>
-<dt> <code>duplex</code>&nbsp;<code>half</code>|<code>full</code></dt>
-<dd>Sets full or half duplex mode.</dd>
-<dt> <code>port</code>&nbsp;<code>tp</code>|<code>aui</code>|<code>bnc</code>|<code>mii</code></dt>
-<dd>Selects device port.</dd>
-<dt> <code>mdix</code>&nbsp;<code>auto</code>|<code>on</code>|<code>off</code></dt>
-<dd>Selects MDI-X mode for port. May be used to override the automatic detection feature of most adapters. An argument of <code>auto</code> means automatic detection of MDI status, <code>on</code> forces MDI-X (crossover) mode, while <code>off</code> means MDI (straight through) mode. The driver should guarantee that this command takes effect immediately, and if necessary may reset the link to cause the change to take effect.</dd>
-<dt> <code>autoneg</code>&nbsp;<code>on</code>|<code>off</code></dt>
-<dd>Specifies whether autonegotiation should be enabled. Autonegotiation is enabled by default, but in some network devices may have trouble with it, so you can disable it if really necessary.</dd>
-<dt><code>advertise</code><i>&nbsp;N</i></dt>
-<dd>Sets the speed and duplex advertised by autonegotiation. The argument is a hexadecimal value using one or a combination of the following values: </dd>
-<table>
-<tr VALIGN=top>
-<td><code>0x001</code></td>
-<td>10baseT Half</td>
-<td>
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>0x002</code></td>
-<td>10baseT Full</td>
-<td>
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>0x004</code></td>
-<td>100baseT Half</td>
-<td>
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>0x008</code></td>
-<td>100baseT Full</td>
-<td>
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>0x010</code></td>
-<td>1000baseT Half</td>
-<td><code>(not supported by IEEE standards)</code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>0x020</code></td>
-<td>1000baseT Full</td>
-<td>
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>0x20000</code></td>
-<td>1000baseKX Full</td>
-<td>
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>0x20000000000</code></td>
-<td>1000baseX Full</td>
-<td>
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>0x8000</code></td>
-<td>2500baseX Full</td>
-<td><code>(not supported by IEEE standards)</code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>0x1000</code></td>
-<td>10000baseT Full</td>
-<td>
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>0x40000</code></td>
-<td>10000baseKX4 Full</td>
-<td>
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>0x80000</code></td>
-<td>10000baseKR Full</td>
-<td>
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>0x40000000000</code></td>
-<td>10000baseCR Full</td>
-<td>
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>0x80000000000</code></td>
-<td>10000baseSR Full</td>
-<td>
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>0x100000000000</code></td>
-<td>10000baseLR Full</td>
-<td>
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>0x200000000000</code></td>
-<td>10000baseLRM Full</td>
-<td>
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>0x400000000000</code></td>
-<td>10000baseER Full</td>
-<td>
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>0x200000</code></td>
-<td>20000baseMLD2 Full</td>
-<td><code>(not supported by IEEE standards)</code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>0x400000</code></td>
-<td>20000baseKR2 Full</td>
-<td><code>(not supported by IEEE standards)</code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>0x80000000</code></td>
-<td>25000baseCR Full</td>
-<td>
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>0x100000000</code></td>
-<td>25000baseKR Full</td>
-<td>
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>0x200000000</code></td>
-<td>25000baseSR Full</td>
-<td>
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>0x800000</code></td>
-<td>40000baseKR4 Full</td>
-<td>
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>0x1000000</code></td>
-<td>40000baseCR4 Full</td>
-<td>
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>0x2000000</code></td>
-<td>40000baseSR4 Full</td>
-<td>
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>0x4000000</code></td>
-<td>40000baseLR4 Full</td>
-<td>
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>0x400000000</code></td>
-<td>50000baseCR2 Full</td>
-<td>
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>0x800000000</code></td>
-<td>50000baseKR2 Full</td>
-<td>
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>0x10000000000</code></td>
-<td>50000baseSR2 Full</td>
-<td>
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>0x1000000000</code></td>
-<td>100000baseKR4 Full</td>
-<td>
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>0x2000000000</code></td>
-<td>100000baseSR4 Full</td>
-<td>
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>0x4000000000</code></td>
-<td>100000baseCR4 Full</td>
-<td>
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>0x8000000000</code></td>
-<td>100000baseLR4_ER4 Full</td>
-<td>
-</td>
-</tr>
+<p><b>msglvl</b><i> N</i> <br/> <b>msglvl</b><i> type</i> <b>on</b>|<b>off</b> ...</p>
+<p>Sets the driver message type flags by name or number. <i>type</i> names the type of message to enable or disable; <i>N</i> specifies the new flags numerically. The defined type names and numbers are:</p><table> <tr> <td><b>drv</b></td> <td>0x0001 General driver status</td> </tr> <tr> <td><b>probe</b></td> <td>0x0002 Hardware probing</td> </tr> <tr> <td><b>link</b></td> <td>0x0004 Link state</td> </tr> <tr> <td><b>timer</b></td> <td>0x0008 Periodic status check</td> </tr> <tr> <td><b>ifdown</b></td> <td>0x0010 Interface being brought down</td> </tr> <tr> <td><b>ifup</b></td> <td>0x0020 Interface being brought up</td> </tr> <tr> <td><b>rx_err</b></td> <td>0x0040 Receive error</td> </tr> <tr> <td><b>tx_err</b></td> <td>0x0080 Transmit error</td> </tr> <tr> <td><b>tx_queued</b></td> <td>0x0100 Transmit queueing</td> </tr> <tr> <td><b>intr</b></td> <td>0x0200 Interrupt handling</td> </tr> <tr> <td><b>tx_done</b></td> <td>0x0400 Transmit completion</td> </tr> <tr> <td><b>rx_status</b></td> <td>0x0800 Receive completion</td> </tr> <tr> <td><b>pktdata</b></td> <td>0x1000 Packet contents</td> </tr> <tr> <td><b>hw</b></td> <td>0x2000 Hardware status</td> </tr> <tr> <td><b>wol</b></td> <td>0x4000 Wake-on-LAN status</td> </tr>
 </table>
-<dt><code>phyad</code><i>&nbsp;N</i></dt>
-<dd>PHY address.</dd>
-<dt> <code>xcvr</code>&nbsp;<code>internal</code>|<code>external</code></dt>
-<dd>Selects transceiver type. Currently only internal and external can be specified, in the future further types might be added.</dd>
-<dt><code>wol</code>&nbsp;<code>p</code>|<code>u</code>|<code>m</code>|<code>b</code>|<code>a</code>|<code>g</code>|<code>s</code>|<code>d</code>&#8230;</dt>
-<dd>Sets Wake-on-LAN options. Not all devices support this. The argument to this option is a string of characters specifying which options to enable. </dd>
-<table>
-<tr VALIGN=top>
-<td><code>p</code></td>
-<td>Wake on PHY activity
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>u</code></td>
-<td>Wake on unicast messages
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>m</code></td>
-<td>Wake on multicast messages
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>b</code></td>
-<td>Wake on broadcast messages
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>a</code></td>
-<td>Wake on ARP
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>g</code></td>
-<td>Wake on MagicPacket&trade;
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>s</code></td>
-<td>Enable SecureOn&trade; password for MagicPacket&trade;
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>d</code></td>
-<td> Disable (wake on nothing). This option clears all previous options.
-</td>
-</tr>
-</table>
-<dt><code>sopass <i>xx</i><code>:</code><i>yy</i><code>:</code><i>zz</i><code>:</code><i>aa</i><code>:</code><i>bb</i><code>:</code><i>cc</i></code></dt>
-<dd>Sets the SecureOn&trade; password. The argument to this option must be 6 bytes in Ethernet MAC hex format (<i>xx</i><code>:</code><i>yy</i><code>:</code><i>zz</i><code>:</code><i>aa</i><code>:</code><i>bb</i><code>:</code><i>cc</i>).</dd></dl>
-<p> <code>msglvl</code><i>&nbsp;N</i><br/>
- <code>msglvl</code><i>&nbsp;type</i> <code>on</code>|<code>off</code> &#8230;</p>
-<dl>
-<dd>Sets the driver message type flags by name or number. <i>type</i> names the type of message to enable or disable; <i>N</i> specifies the new flags numerically. The defined type names and numbers are: </dd>
-<table>
-<tr VALIGN=top>
-<td><code>drv</code></td>
-<td>0x0001 General driver status</td>
-<td>
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>probe</code></td>
-<td>0x0002 Hardware probing</td>
-<td>
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>link</code></td>
-<td>0x0004 Link state</td>
-<td>
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>timer</code></td>
-<td>0x0008 Periodic status check</td>
-<td>
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>ifdown</code></td>
-<td>0x0010 Interface being brought down</td>
-<td>
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>ifup</code></td>
-<td>0x0020 Interface being brought up</td>
-<td>
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>rx_err</code></td>
-<td>0x0040 Receive error</td>
-<td>
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>tx_err</code></td>
-<td>0x0080 Transmit error</td>
-<td>
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>tx_queued</code></td>
-<td>0x0100 Transmit queueing</td>
-<td>
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>intr</code></td>
-<td>0x0200 Interrupt handling</td>
-<td>
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>tx_done</code></td>
-<td>0x0400 Transmit completion</td>
-<td>
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>rx_status</code></td>
-<td>0x0800 Receive completion</td>
-<td>
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>pktdata</code></td>
-<td>0x1000 Packet contents</td>
-<td>
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>hw</code></td>
-<td>0x2000 Hardware status</td>
-<td>
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>wol</code></td>
-<td>0x4000 Wake-on-LAN status</td>
-<td>
-</td>
-</tr>
-</table>
-<p> The precise meanings of these type flags differ between drivers.</dl>
-</dl>
-<dt><code>-n -u --show-nfc --show-ntuple</code></dt>
+<p>The precise meanings of these type flags differ between drivers.</p> <dl> 
+<dt><b>-n -u --show-nfc --show-ntuple</b></dt> 
 <dd>Retrieves receive network flow classification options or rules.</dd>
-<dl>
-<dl>
-<dt><code>rx-flow-hash</code>&nbsp;<code>tcp4</code>|<code>udp4</code>|<code>ah4</code>|<code>esp4</code>|<code>sctp4</code>|<code>tcp6</code>|<code>udp6</code>|<code>ah6</code>|<code>esp6</code>|<code>sctp6</code></dt>
-<dd>Retrieves the hash options for the specified flow type. </dd>
-<table>
-<tr VALIGN=top>
-<td><code>tcp4</code></td>
-<td>TCP over IPv4
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>udp4</code></td>
-<td>UDP over IPv4
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>ah4</code></td>
-<td>IPSEC AH over IPv4
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>esp4</code></td>
-<td>IPSEC ESP over IPv4
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>sctp4</code></td>
-<td>SCTP over IPv4
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>tcp6</code></td>
-<td>TCP over IPv6
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>udp6</code></td>
-<td>UDP over IPv6
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>ah6</code></td>
-<td>IPSEC AH over IPv6
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>esp6</code></td>
-<td>IPSEC ESP over IPv6
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>sctp6</code></td>
-<td>SCTP over IPv6
-</td>
-</tr>
-</table>
-<dt><code>rule</code><i>&nbsp;N</i></dt>
-<dd>Retrieves the RX classification rule with the given ID.</dd></dl>
-</dl>
-<dt><code>-N -U --config-nfc --config-ntuple</code></dt>
+</dl> <dl> 
+<dt><b>rx-flow-hash</b> <b>tcp4</b>|<b>udp4</b>|<b>ah4</b>|<b>esp4</b>|<b>sctp4</b>|<b>tcp6</b>|<b>udp6</b>|<b>ah6</b>|<b>esp6</b>|<b>sctp6</b></dt> 
+<dd>Retrieves the hash options for the specified flow type. <table> <tr> <td><b>tcp4</b></td> <td>TCP over IPv4</td> </tr> <tr> <td><b>udp4</b></td> <td>UDP over IPv4</td> </tr> <tr> <td><b>ah4</b></td> <td>IPSEC AH over IPv4</td> </tr> <tr> <td><b>esp4</b></td> <td>IPSEC ESP over IPv4</td> </tr> <tr> <td><b>sctp4</b></td> <td>SCTP over IPv4</td> </tr> <tr> <td><b>tcp6</b></td> <td>TCP over IPv6</td> </tr> <tr> <td><b>udp6</b></td> <td>UDP over IPv6</td> </tr> <tr> <td><b>ah6</b></td> <td>IPSEC AH over IPv6</td> </tr> <tr> <td><b>esp6</b></td> <td>IPSEC ESP over IPv6</td> </tr> <tr> <td><b>sctp6</b></td> <td>SCTP over IPv6</td> </tr> </table> </dd> 
+<dt><b>rule</b><i> N</i></dt> 
+<dd>Retrieves the RX classification rule with the given ID.</dd>
+</dl><dl> 
+<dt><b>-N -U --config-nfc --config-ntuple</b></dt> 
 <dd>Configures receive network flow classification options or rules.</dd>
-<dl>
-<dl>
-<dt><code>rx-flow-hash</code>&nbsp;<code>tcp4</code>|<code>udp4</code>|<code>ah4</code>|<code>esp4</code>|<code>sctp4</code>|<code>tcp6</code>|<code>udp6</code>|<code>ah6</code>|<code>esp6</code>|<code>sctp6</code><code>:</code><code>m</code>|<code>v</code>|<code>t</code>|<code>s</code>|<code>d</code>|<code>f</code>|<code>n</code>|<code>r</code>&#8230;</dt>
-<dd>Configures the hash options for the specified flow type. </dd>
-<table>
-<tr VALIGN=top>
-<td><code>m</code></td>
-<td>Hash on the Layer 2 destination address of the rx packet.
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>v</code></td>
-<td>Hash on the VLAN tag of the rx packet.
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>t</code></td>
-<td>Hash on the Layer 3 protocol field of the rx packet.
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>s</code></td>
-<td>Hash on the IP source address of the rx packet.
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>d</code></td>
-<td>Hash on the IP destination address of the rx packet.
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>f</code></td>
-<td>Hash on bytes 0 and 1 of the Layer 4 header of the rx packet.
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>n</code></td>
-<td>Hash on bytes 2 and 3 of the Layer 4 header of the rx packet.
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>r</code></td>
-<td> Discard all packets of this flow type. When this option is set, all other options are ignored.
-</td>
-</tr>
-</table>
-<dt><code>flow-type <code>ether</code>|<code>ip4</code>|<code>tcp4</code>|<code>udp4</code>|<code>sctp4</code>|<code>ah4</code>|<code>esp4</code>|<code>ip6</code>|<code>tcp6</code>|<code>udp6</code>|<code>ah6</code>|<code>esp6</code>|<code>sctp6</code></code></dt>
-<dd>Inserts or updates a classification rule for the specified flow type. </dd>
-<table>
-<tr VALIGN=top>
-<td><code>ether</code></td>
-<td>Ethernet
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>ip4</code></td>
-<td>Raw IPv4
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>tcp4</code></td>
-<td>TCP over IPv4
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>udp4</code></td>
-<td>UDP over IPv4
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>sctp4</code></td>
-<td>SCTP over IPv4
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>ah4</code></td>
-<td>IPSEC AH over IPv4
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>esp4</code></td>
-<td>IPSEC ESP over IPv4
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>ip6</code></td>
-<td>Raw IPv6
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>tcp6</code></td>
-<td>TCP over IPv6
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>udp6</code></td>
-<td>UDP over IPv6
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>sctp6</code></td>
-<td>SCTP over IPv6
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>ah6</code></td>
-<td>IPSEC AH over IPv6
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>esp6</code></td>
-<td>IPSEC ESP over IPv6
-</td>
-</tr>
-</table>
+</dl> <dl> 
+<dt><b>rx-flow-hash</b> <b>tcp4</b>|<b>udp4</b>|<b>ah4</b>|<b>esp4</b>|<b>sctp4</b>|<b>tcp6</b>|<b>udp6</b>|<b>ah6</b>|<b>esp6</b>|<b>sctp6</b><b></b><b>m</b>|<b>v</b>|<b>t</b>|<b>s</b>|<b>d</b>|<b>f</b>|<b>n</b>|<b>r</b>...</dt> 
+<dd>Configures the hash options for the specified flow type. <table> <tr> <td><b>m</b></td> <td>Hash on the Layer 2 destination address of the rx packet.</td> </tr> <tr> <td><b>v</b></td> <td>Hash on the VLAN tag of the rx packet.</td> </tr> <tr> <td><b>t</b></td> <td>Hash on the Layer 3 protocol field of the rx packet.</td> </tr> <tr> <td><b>s</b></td> <td>Hash on the IP source address of the rx packet.</td> </tr> <tr> <td><b>d</b></td> <td>Hash on the IP destination address of the rx packet.</td> </tr> <tr> <td><b>f</b></td> <td>Hash on bytes 0 and 1 of the Layer 4 header of the rx packet.</td> </tr> <tr> <td><b>n</b></td> <td>Hash on bytes 2 and 3 of the Layer 4 header of the rx packet.</td> </tr> <tr> <td><b>l</b></td> <td>Hash on IPv6 Flow Label of the rx packet.</td> </tr> <tr> <td><b>r</b></td> <td>Discard all packets of this flow type. When this option is set, all other options are ignored.</td> </tr> </table> </dd> 
+<dt><b>flow-type <b>ether</b>|<b>ip4</b>|<b>tcp4</b>|<b>udp4</b>|<b>sctp4</b>|<b>ah4</b>|<b>esp4</b>|<b>ip6</b>|<b>tcp6</b>|<b>udp6</b>|<b>ah6</b>|<b>esp6</b>|<b>sctp6</b></b></dt> 
+<dd>Inserts or updates a classification rule for the specified flow type. <table> <tr> <td><b>ether</b></td> <td>Ethernet</td> </tr> <tr> <td><b>ip4</b></td> <td>Raw IPv4</td> </tr> <tr> <td><b>tcp4</b></td> <td>TCP over IPv4</td> </tr> <tr> <td><b>udp4</b></td> <td>UDP over IPv4</td> </tr> <tr> <td><b>sctp4</b></td> <td>SCTP over IPv4</td> </tr> <tr> <td><b>ah4</b></td> <td>IPSEC AH over IPv4</td> </tr> <tr> <td><b>esp4</b></td> <td>IPSEC ESP over IPv4</td> </tr> <tr> <td><b>ip6</b></td> <td>Raw IPv6</td> </tr> <tr> <td><b>tcp6</b></td> <td>TCP over IPv6</td> </tr> <tr> <td><b>udp6</b></td> <td>UDP over IPv6</td> </tr> <tr> <td><b>sctp6</b></td> <td>SCTP over IPv6</td> </tr> <tr> <td><b>ah6</b></td> <td>IPSEC AH over IPv6</td> </tr> <tr> <td><b>esp6</b></td> <td>IPSEC ESP over IPv6</td> </tr> </table> </dd>
 </dl>
-<p> For all fields that allow both a value and a mask to be specified, the mask may be specified immediately after the value using the <code>m</code> keyword, or separately using the field name keyword with <code>-mask</code> appended, e.g. <code>src-mask</code>.</p>
-<dl>
-<dt><code>src</code>&nbsp;<i>xx</i><code>:</code><i>yy</i><code>:</code><i>zz</i><code>:</code><i>aa</i><code>:</code><i>bb</i><code>:</code><i>cc</i>&nbsp;[<code>m</code>&nbsp;<i>xx</i><code>:</code><i>yy</i><code>:</code><i>zz</i><code>:</code><i>aa</i><code>:</code><i>bb</i><code>:</code><i>cc</i>]</dt>
-<dd>Includes the source MAC address, specified as 6 bytes in hexadecimal separated by colons, along with an optional mask. Valid only for flow-type ether.</dd>
-<dt><code>dst</code>&nbsp;<i>xx</i><code>:</code><i>yy</i><code>:</code><i>zz</i><code>:</code><i>aa</i><code>:</code><i>bb</i><code>:</code><i>cc</i>&nbsp;[<code>m</code>&nbsp;<i>xx</i><code>:</code><i>yy</i><code>:</code><i>zz</i><code>:</code><i>aa</i><code>:</code><i>bb</i><code>:</code><i>cc</i>]</dt>
-<dd>Includes the destination MAC address, specified as 6 bytes in hexadecimal separated by colons, along with an optional mask. Valid only for flow-type ether.</dd>
-<dt><code>proto</code><i>&nbsp;N</i><code>R&nbsp;[Pm</code><i>&nbsp;N</i><code>R]P</code></dt>
-<dd>Includes the Ethernet protocol number (ethertype) and an optional mask. Valid only for flow-type ether.</dd>
-<dt><code>src-ip</code>&nbsp;<i>ip-address</i>&nbsp;[<code>m</code>&nbsp;<i>ip-address</i>]</dt>
-<dd>Specify the source IP address of the incoming packet to match along with an optional mask. Valid for all IP based flow-types.</dd>
-<dt><code>dst-ip</code>&nbsp;<i>ip-address</i>&nbsp;[<code>m</code>&nbsp;<i>ip-address</i>]</dt>
-<dd>Specify the destination IP address of the incoming packet to match along with an optional mask. Valid for all IP based flow-types.</dd>
-<dt><code>tos</code><i>&nbsp;N</i><code>R&nbsp;[Pm</code><i>&nbsp;N</i><code>R]P</code></dt>
-<dd>Specify the value of the Type of Service field in the incoming packet to match along with an optional mask. Applies to all IPv4 based flow-types.</dd>
-<dt><code>tclass</code><i>&nbsp;N</i><code>R&nbsp;[Pm</code><i>&nbsp;N</i><code>R]P</code></dt>
-<dd>Specify the value of the Traffic Class field in the incoming packet to match along with an optional mask. Applies to all IPv6 based flow-types.</dd>
-<dt><code>l4proto</code><i>&nbsp;N</i><code>R&nbsp;[Pm</code><i>&nbsp;N</i><code>R]P</code></dt>
-<dd>Includes the layer 4 protocol number and optional mask. Valid only for flow-types ip4 and ip6.</dd>
-<dt><code>src-port</code><i>&nbsp;N</i><code>R&nbsp;[Pm</code><i>&nbsp;N</i><code>R]P</code></dt>
-<dd>Specify the value of the source port field (applicable to TCP/UDP packets) in the incoming packet to match along with an optional mask. Valid for flow-types ip4, tcp4, udp4, and sctp4 and their IPv6 equivalents.</dd>
-<dt><code>dst-port</code><i>&nbsp;N</i><code>R&nbsp;[Pm</code><i>&nbsp;N</i><code>R]P</code></dt>
-<dd>Specify the value of the destination port field (applicable to TCP/UDP packets)in the incoming packet to match along with an optional mask. Valid for flow-types ip4, tcp4, udp4, and sctp4 and their IPv6 equivalents.</dd>
-<dt><code>spi</code><i>&nbsp;N</i><code>R&nbsp;[Pm</code><i>&nbsp;N</i><code>R]P</code></dt>
-<dd>Specify the value of the security parameter index field (applicable to AH/ESP packets)in the incoming packet to match along with an optional mask. Valid for flow-types ip4, ah4, and esp4 and their IPv6 equivalents.</dd>
-<dt><code>l4data</code><i>&nbsp;N</i><code>R&nbsp;[Pm</code><i>&nbsp;N</i><code>R]P</code></dt>
-<dd>Specify the value of the first 4 Bytes of Layer 4 in the incoming packet to match along with an optional mask. Valid for ip4 and ip6 flow-types.</dd>
-<dt><code>vlan-etype</code><i>&nbsp;N</i><code>R&nbsp;[Pm</code><i>&nbsp;N</i><code>R]P</code></dt>
-<dd>Includes the VLAN tag Ethertype and an optional mask.</dd>
-<dt><code>vlan</code><i>&nbsp;N</i><code>R&nbsp;[Pm</code><i>&nbsp;N</i><code>R]P</code></dt>
-<dd>Includes the VLAN tag and an optional mask.</dd>
-<dt><code>user-def</code><i>&nbsp;N</i><code>R&nbsp;[Pm</code><i>&nbsp;N</i><code>R]P</code></dt>
-<dd>Includes 64-bits of user-specific data and an optional mask.</dd>
-<dt><code>dst-mac</code>&nbsp;<i>xx</i><code>:</code><i>yy</i><code>:</code><i>zz</i><code>:</code><i>aa</i><code>:</code><i>bb</i><code>:</code><i>cc</i>&nbsp;[<code>m</code>&nbsp;<i>xx</i><code>:</code><i>yy</i><code>:</code><i>zz</i><code>:</code><i>aa</i><code>:</code><i>bb</i><code>:</code><i>cc</i>]</dt>
-<dd>Includes the destination MAC address, specified as 6 bytes in hexadecimal separated by colons, along with an optional mask. Valid for all IP based flow-types.</dd>
-<dt><code>action</code><i>&nbsp;N</i></dt>
-<dd>Specifies the Rx queue to send packets to, or some other action. </dd>
-<table>
-<tr VALIGN=top>
-<td><code>-1</code></td>
-<td>Drop the matched flow
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>0 or higher</code></td>
-<td>Rx queue to route the flow
-</td>
-</tr>
-</table>
-<dt><code>loc</code><i>&nbsp;N</i></dt>
-<dd>Specify the location/ID to insert the rule. This will overwrite any rule present in that location and will not go through any of the rule ordering process.</dd>
-<dt><code>delete</code><i>&nbsp;N</i></dt>
-<dd>Deletes the RX classification rule with the given ID.</dd></dl>
-</dl>
-<dt><code>-w --get-dump</code></dt>
-<dd>Retrieves and prints firmware dump for the specified network device. By default, it prints out the dump flag, version and length of the dump data. When <i>data</i> is indicated, then ethtool fetches the dump data and directs it to a <i>file.</i></dd>
-<dt><code>-W --set-dump</code></dt>
-<dd>Sets the dump flag for the device.</dd>
-<dt><code>-T --show-time-stamping</code></dt>
-<dd>Show the device&#8217;s time stamping capabilities and associated PTP hardware clock.</dd>
-<dt><code>-x --show-rxfh-indir --show-rxfh</code></dt>
-<dd>Retrieves the receive flow hash indirection table and/or RSS hash key.</dd>
-<dt><code>-X --set-rxfh-indir --rxfh</code></dt>
+<p>For all fields that allow both a value and a mask to be specified, the mask may be specified immediately after the value using the <b>m</b> keyword, or separately using the field name keyword with <b>-mask</b> appended, e.g. <b>src-mask</b>.</p>
+<dl> 
+<dt><b>src</b> <i>xx</i><b>:</b><i>yy</i><b>:</b><i>zz</i><b>:</b><i>aa</i><b>:</b><i>bb</i><b>:</b><i>cc</i> [<b>m</b> <i>xx</i><b>:</b><i>yy</i><b>:</b><i>zz</i><b>:</b><i>aa</i><b>:</b><i>bb</i><b>:</b><i>cc</i>]</dt> 
+<dd>Includes the source MAC address, specified as 6 bytes in hexadecimal separated by colons, along with an optional mask. Valid only for flow-type ether.</dd> 
+<dt><b>dst</b> <i>xx</i><b>:</b><i>yy</i><b>:</b><i>zz</i><b>:</b><i>aa</i><b>:</b><i>bb</i><b>:</b><i>cc</i> [<b>m</b> <i>xx</i><b>:</b><i>yy</i><b>:</b><i>zz</i><b>:</b><i>aa</i><b>:</b><i>bb</i><b>:</b><i>cc</i>]</dt> 
+<dd>Includes the destination MAC address, specified as 6 bytes in hexadecimal separated by colons, along with an optional mask. Valid only for flow-type ether.</dd> 
+<dt><b>proto</b><i> N</i><b>\[m</b><i> N</i><b>]</b></dt> 
+<dd>Includes the Ethernet protocol number (ethertype) and an optional mask. Valid only for flow-type ether.</dd> 
+<dt><b>src-ip</b> <i>ip-address</i> [<b>m</b> <i>ip-address</i>]</dt> 
+<dd>Specify the source IP address of the incoming packet to match along with an optional mask. Valid for all IP based flow-types.</dd> 
+<dt><b>dst-ip</b> <i>ip-address</i> [<b>m</b> <i>ip-address</i>]</dt> 
+<dd>Specify the destination IP address of the incoming packet to match along with an optional mask. Valid for all IP based flow-types.</dd> 
+<dt><b>tos</b><i> N</i><b>\[m</b><i> N</i><b>]</b></dt> 
+<dd>Specify the value of the Type of Service field in the incoming packet to match along with an optional mask. Applies to all IPv4 based flow-types.</dd> 
+<dt><b>tclass</b><i> N</i><b>\[m</b><i> N</i><b>]</b></dt> 
+<dd>Specify the value of the Traffic Class field in the incoming packet to match along with an optional mask. Applies to all IPv6 based flow-types.</dd> 
+<dt><b>l4proto</b><i> N</i><b>\[m</b><i> N</i><b>]</b></dt> 
+<dd>Includes the layer 4 protocol number and optional mask. Valid only for flow-types ip4 and ip6.</dd> 
+<dt><b>src-port</b><i> N</i><b>\[m</b><i> N</i><b>]</b></dt> 
+<dd>Specify the value of the source port field (applicable to TCP/UDP packets) in the incoming packet to match along with an optional mask. Valid for flow-types ip4, tcp4, udp4, and sctp4 and their IPv6 equivalents.</dd> 
+<dt><b>dst-port</b><i> N</i><b>\[m</b><i> N</i><b>]</b></dt> 
+<dd>Specify the value of the destination port field (applicable to TCP/UDP packets)in the incoming packet to match along with an optional mask. Valid for flow-types ip4, tcp4, udp4, and sctp4 and their IPv6 equivalents.</dd> 
+<dt><b>spi</b><i> N</i><b>\[m</b><i> N</i><b>]</b></dt> 
+<dd>Specify the value of the security parameter index field (applicable to AH/ESP packets)in the incoming packet to match along with an optional mask. Valid for flow-types ip4, ah4, and esp4 and their IPv6 equivalents.</dd> 
+<dt><b>l4data</b><i> N</i><b>\[m</b><i> N</i><b>]</b></dt> 
+<dd>Specify the value of the first 4 Bytes of Layer 4 in the incoming packet to match along with an optional mask. Valid for ip4 and ip6 flow-types.</dd> 
+<dt><b>vlan-etype</b><i> N</i><b>\[m</b><i> N</i><b>]</b></dt> 
+<dd>Includes the VLAN tag Ethertype and an optional mask.</dd> 
+<dt><b>vlan</b><i> N</i><b>\[m</b><i> N</i><b>]</b></dt> 
+<dd>Includes the VLAN tag and an optional mask.</dd> 
+<dt><b>user-def</b><i> N</i><b>\[m</b><i> N</i><b>]</b></dt> 
+<dd>Includes 64-bits of user-specific data and an optional mask.</dd> 
+<dt><b>dst-mac</b> <i>xx</i><b>:</b><i>yy</i><b>:</b><i>zz</i><b>:</b><i>aa</i><b>:</b><i>bb</i><b>:</b><i>cc</i> [<b>m</b> <i>xx</i><b>:</b><i>yy</i><b>:</b><i>zz</i><b>:</b><i>aa</i><b>:</b><i>bb</i><b>:</b><i>cc</i>]</dt> 
+<dd>Includes the destination MAC address, specified as 6 bytes in hexadecimal separated by colons, along with an optional mask. Valid for all IP based flow-types.</dd> 
+<dt><b>action</b><i> N</i></dt> 
+<dd>Specifies the Rx queue to send packets to, or some other action. <table> <tr> <td><b>-1</b></td> <td>Drop the matched flow</td> </tr> <tr> <td><b>-2</b></td> <td>Use the matched flow as a Wake-on-LAN filter</td> </tr> <tr> <td><b>0 or higher</b></td> <td>Rx queue to route the flow</td> </tr> </table> </dd> 
+<dt><b>context</b><i> N</i></dt> 
+<dd>Specifies the RSS context to spread packets over multiple queues; either <b>0</b> for the default RSS context, or a value returned by <b>ethtool -X </b><i>...</i><b> context</b> <b>new</b>. If combined with <b>action</b> or <b>queue</b>, the Rx queue specified will be added to the value read from the RSS indirection table to produce the actual Rx queue to deliver to.</dd> 
+<dt><b>vf</b><i> N</i></dt> 
+<dd>Specifies the Virtual Function the filter applies to. Not compatible with action.</dd> 
+<dt><b>queue</b><i> N</i></dt> 
+<dd>Specifies the Rx queue to send packets to. Not compatible with action.</dd> 
+<dt><b>loc</b><i> N</i></dt> 
+<dd>Specify the location/ID to insert the rule. This will overwrite any rule present in that location and will not go through any of the rule ordering process.</dd> 
+<dt><b>delete</b><i> N</i></dt> 
+<dd>Deletes the RX classification rule with the given ID.</dd>
+</dl> <dl> 
+<dt><b>-w --get-dump</b></dt> 
+<dd>Retrieves and prints firmware dump for the specified network device. By default, it prints out the dump flag, version and length of the dump data. When <i>data</i> is indicated, then ethtool fetches the dump data and directs it to a <i>file.</i></dd> 
+<dt><b>-W --set-dump</b></dt> 
+<dd>Sets the dump flag for the device.</dd> 
+<dt><b>-T --show-time-stamping</b></dt> 
+<dd>Show the device's time stamping capabilities and associated PTP hardware clock. Show the capabilities of the currently selected time stamping if no <b>index</b> and <b>qualifier</b> is provided.</dd>
+</dl> <dl> 
+<dt><b>index</b><i> N</i></dt> 
+<dd>Index of the ptp hardware clock</dd> 
+<dt><b>qualifier</b><i> precise</i><b>|</b><i>approx</i></dt> 
+<dd>Qualifier of the ptp hardware clock. Mainly &quot;precise&quot; the default one is for IEEE 1588 quality and &quot;approx&quot; is for NICs DMA point.</dd>
+</dl> <dl> 
+<dt><b>--get-hwtimestamp-cfg</b></dt> 
+<dd>Show the selected time stamping PTP hardware clock configuration.</dd> 
+<dt><b>--set-hwtimestamp-cfg</b></dt> 
+<dd>Sets the device's time stamping PTP hardware clock configuration.</dd>
+</dl> <dl> 
+<dt><b>index</b><i> N</i></dt> 
+<dd>Index of the ptp hardware clock</dd> 
+<dt><b>qualifier</b><i> precise</i><b>|</b><i>approx</i></dt> 
+<dd>Qualifier of the ptp hardware clock. Mainly &quot;precise&quot; the default one is for IEEE 1588 quality and &quot;approx&quot; is for NICs DMA point.</dd> 
+<dt><b>tx</b><i> TX-TYPE</i></dt> 
+<dd>Type of TX time stamping to configure</dd> 
+<dt><b>rx-filter</b><i> RX-FILTER</i></dt> 
+<dd>Type of RX time stamping filter to configure</dd>
+</dl> <dl> 
+<dt><b>-x --show-rxfh-indir --show-rxfh</b></dt> 
+<dd>Retrieves the receive flow hash indirection table and/or RSS hash key.</dd> 
+<dt><b>-X --set-rxfh-indir --rxfh</b></dt> 
 <dd>Configures the receive flow hash indirection table and/or RSS hash key.</dd>
-<dl>
-<dl>
-<dt><code>hkey</code></dt>
-<dd>Sets RSS hash key of the specified network device. RSS hash key should be of device supported length. Hash key format must be in xx:yy:zz:aa:bb:cc format meaning both the nibbles of a byte should be mentioned even if a nibble is zero.</dd>
-<dt><code>equal&nbsp;</code><i>N</i></dt>
-<dd>Sets the receive flow hash indirection table to spread flows evenly between the first <i>N</i> receive queues.</dd>
-<dt><code>weight</code> <i>W0 W1</i> &#8230;</dt>
-<dd>Sets the receive flow hash indirection table to spread flows between receive queues according to the given weights. The sum of the weights must be non-zero and must not exceed the size of the indirection table.</dd>
-<dt><code>default</code></dt>
-<dd>Sets the receive flow hash indirection table to its default value.</dd></dl>
-</dl>
-<dt><code>-f --flash</code></dt>
+</dl> <dl> 
+<dt><b>hkey</b></dt> 
+<dd>Sets RSS hash key of the specified network device. RSS hash key should be of device supported length. Hash key format must be in xx:yy:zz:aa:bb:cc format meaning both the nibbles of a byte should be mentioned even if a nibble is zero.</dd> 
+<dt><b>hfunc</b></dt> 
+<dd>Sets RSS hash function of the specified network device. List of RSS hash functions which kernel supports is shown as a part of the --show-rxfh command output.</dd> 
+<dt><b>xfrm</b></dt> 
+<dd>Sets the RSS input transformation. Currently, only the <b>symmetric-xor and symmetric-or-xor</b> transformations are supported where the NIC XORs/ORs the L3 and/or L4 source and destination fields (as selected by <b>--config-nfc rx-flow-hash</b> ) before passing them to the hash algorithm. The RSS hash function will then yield the same hash for the other flow direction where the source and destination fields are swapped (i.e. Symmetric RSS). Note that this operation reduces the entropy of the input set and the hash algorithm could potentially be exploited. Switch off by <b>xfrm none.</b></dd> 
+<dt><b>start </b><i>N</i></dt> 
+<dd>For the <b>equal</b> and <b>weight</b> options, sets the starting receive queue for spreading flows to <i>N</i>.</dd> 
+<dt><b>equal </b><i>N</i></dt> 
+<dd>Sets the receive flow hash indirection table to spread flows evenly between the first <i>N</i> receive queues.</dd> 
+<dt><b>weight</b> <i>W0 W1</i> ...</dt> 
+<dd>Sets the receive flow hash indirection table to spread flows between receive queues according to the given weights. The sum of the weights must be non-zero and must not exceed the size of the indirection table.</dd> 
+<dt><b>default</b></dt> 
+<dd>Sets the receive flow hash indirection table to its default value.</dd> 
+<dt><b>context </b><i>CTX</i> | <b>new</b></dt> 
+<dd>Specifies an RSS context to act on; either <b>new</b> to allocate a new RSS context, or <i>CTX</i>, a value returned by a previous <i>...</i><b> context</b> <b>new</b>.</dd> 
+<dt><b>delete</b></dt> 
+<dd>Delete the specified RSS context. May only be used in conjunction with <b>context</b> and a non-zero <i>CTX</i> value.</dd>
+</dl> <dl> 
+<dt><b>-f --flash</b></dt> 
 <dd>Write a firmware image to flash or other non-volatile memory on the device.</dd>
-<dl>
-<dl>
-<dt><i>file</i></dt>
-<dd>Specifies the filename of the firmware image. The firmware must first be installed in one of the directories where the kernel firmware loader or firmware agent will look, such as /lib/firmware.</dd>
-<dt><i>N</i></dt>
-<dd>If the device stores multiple firmware images in separate regions of non-volatile memory, this parameter may be used to specify which region is to be written. The default is 0, requesting that all regions are written. All other values are driver-dependent.</dd></dl>
-</dl>
-<dt><code>-l --show-channels</code></dt>
-<dd>Queries the specified network device for the numbers of channels it has. A channel is an IRQ and the set of queues that can trigger that IRQ.</dd>
-<dt><code>-L --set-channels</code></dt>
+</dl> <dl> 
+<dt><i>file</i></dt> 
+<dd>Specifies the filename of the firmware image. The firmware must first be installed in one of the directories where the kernel firmware loader or firmware agent will look, such as /lib/firmware.</dd> 
+<dt><i>N</i></dt> 
+<dd>If the device stores multiple firmware images in separate regions of non-volatile memory, this parameter may be used to specify which region is to be written. The default is 0, requesting that all regions are written. All other values are driver-dependent.</dd>
+</dl> <dl> 
+<dt><b>-l --show-channels</b></dt> 
+<dd>Queries the specified network device for the numbers of channels it has. A channel is an IRQ and the set of queues that can trigger that IRQ.</dd> 
+<dt><b>-L --set-channels</b></dt> 
 <dd>Changes the numbers of channels of the specified network device.</dd>
-<dl>
-<dl>
-<dt><code>rx</code><i>&nbsp;N</i></dt>
-<dd>Changes the number of channels with only receive queues.</dd>
-<dt><code>tx</code><i>&nbsp;N</i></dt>
-<dd>Changes the number of channels with only transmit queues.</dd>
-<dt><code>other</code><i>&nbsp;N</i></dt>
-<dd>Changes the number of channels used only for other purposes e.g. link interrupts or SR-IOV co-ordination.</dd>
-<dt><code>combined</code><i>&nbsp;N</i></dt>
-<dd>Changes the number of multi-purpose channels.</dd></dl>
-</dl>
-<dt><code>-m --dump-module-eeprom --module-info</code></dt>
-<dd>Retrieves and if possible decodes the EEPROM from plugin modules, e.g SFP+, QSFP. If the driver and module support it, the optical diagnostic information is also read and decoded.</dd>
-<dt><code>--show-priv-flags</code></dt>
-<dd>Queries the specified network device for its private flags. The names and meanings of private flags (if any) are defined by each network device driver.</dd>
-<dt><code>--set-priv-flags</code></dt>
-<dd>Sets the device&#8217;s private flags as specified.</dd>
-<dl>
-<dd><i>flag</i> <code>on</code>|<code>off</code> Sets the state of the named private flag.</dd></dl>
-<dt><code>--show-eee</code></dt>
-<dd>Queries the specified network device for its support of Energy-Efficient Ethernet (according to the IEEE 802.3az specifications)</dd>
-<dt><code>--set-eee</code></dt>
+</dl> <dl> 
+<dt><b>rx</b><i> N</i></dt> 
+<dd>Changes the number of channels with only receive queues.</dd> 
+<dt><b>tx</b><i> N</i></dt> 
+<dd>Changes the number of channels with only transmit queues.</dd> 
+<dt><b>other</b><i> N</i></dt> 
+<dd>Changes the number of channels used only for other purposes e.g. link interrupts or SR-IOV co-ordination.</dd> 
+<dt><b>combined</b><i> N</i></dt> 
+<dd>Changes the number of multi-purpose channels.</dd>
+</dl> <dl> 
+<dt><b>-m --dump-module-eeprom --module-info</b></dt> 
+<dd>Retrieves and if possible decodes the EEPROM from plugin modules, e.g SFP+, QSFP. If the driver and module support it, the optical diagnostic information is also read and decoded. When either one of <i>page,</i> <i>bank</i> or <i>i2c</i> parameters is specified, dumps only of a single page or its portion is allowed. In such a case <i>offset</i> and <i>length</i> parameters are treated relatively to EEPROM page boundaries. When <b>hex on pages on</b> is specified, dumps all relevant EEPROM pages in hex, organized by page. Each page is preceded by a header identifying the page number. For banked pages, the bank number is also shown, and for SFP modules, the I2C address is also shown, as different parts of the EEPROM memory map are accessible via different I2C addresses. The set of pages dumped matches what the pretty-printer reads for each module type. This option cannot be combined with <i>offset, length, page, bank</i> or <i>i2c</i> parameters. When combined with <b>--json</b><i>,</i> the output is a JSON object with a &quot;pages&quot; array. Each element is an object with the fields &quot;bank&quot;, &quot;page&quot;, &quot;offset&quot;, &quot;i2c_address&quot; and &quot;data&quot;, emitted unconditionally regardless of module type. &quot;data&quot; is an array of lowercase hex strings, one per byte; its length is the length of the memory block.</dd> 
+<dt><b>--show-priv-flags</b></dt> 
+<dd>Queries the specified network device for its private flags. The names and meanings of private flags (if any) are defined by each network device driver.</dd> 
+<dt><b>--set-priv-flags</b></dt> 
+<dd>Sets the device's private flags as specified.</dd>
+</dl> <p><i>flag</i> <b>on</b>|<b>off</b> Sets the state of the named private flag.</p> <dl> 
+<dt><b>--show-eee</b></dt> 
+<dd>Queries the specified network device for its support of Energy-Efficient Ethernet (according to the IEEE 802.3az specifications)</dd> 
+<dt><b>--set-eee</b></dt> 
 <dd>Sets the device EEE behaviour.</dd>
-<dl>
-<dl>
-<dt> <code>eee</code>&nbsp;<code>on</code>|<code>off</code></dt>
-<dd>Enables/disables the device support of EEE.</dd>
-<dt> <code>tx-lpi</code>&nbsp;<code>on</code>|<code>off</code></dt>
-<dd>Determines whether the device should assert its Tx LPI.</dd>
-<dt><code>advertise</code><i>&nbsp;N</i></dt>
-<dd>Sets the speeds for which the device should advertise EEE capabilities. Values are as for <code>--change advertise</code></dd>
-<dt><code>tx-timer</code><i>&nbsp;N</i></dt>
-<dd>Sets the amount of time the device should stay in idle mode prior to asserting its Tx LPI (in microseconds). This has meaning only when Tx LPI is enabled.</dd></dl>
+</dl> <dl> 
+<dt><b>eee</b> <b>on</b>|<b>off</b></dt> 
+<dd>Enables/disables the device support of EEE.</dd> 
+<dt><b>tx-lpi</b> <b>on</b>|<b>off</b></dt> 
+<dd>Determines whether the device should assert its Tx LPI.</dd> 
+<dt><b>advertise</b><i> N</i></dt> 
+<dd>Sets the speeds for which the device should advertise EEE capabilities. Values are as for <b>--change advertise</b></dd> 
+<dt><b>tx-timer</b><i> N</i></dt> 
+<dd>Sets the amount of time the device should stay in idle mode prior to asserting its Tx LPI (in microseconds). This has meaning only when Tx LPI is enabled.</dd>
+</dl> <dl> 
+<dt><b>--set-phy-tunable</b></dt> 
+<dd>Sets the PHY tunable parameters.</dd>
+</dl> <dl> 
+<dt><b>downshift</b> <b>on</b>|<b>off</b></dt> 
+<dd>Specifies whether downshift should be enabled. <table> <tr> <td><b>count  N</b></td> </tr> <tr> <td><b></b></td> <td>Sets the PHY downshift re-tries count.</td> </tr> </table> </dd> 
+<dt><b>fast-link-down</b> <b>on</b>|<b>off</b></dt> 
+<dd>Specifies whether Fast Link Down should be enabled and time until link down (if supported). <table> <tr> <td><b>msecs  N</b></td> </tr> <tr> <td><b></b></td> <td>Sets the period after which the link is reported as down. Note that the PHY may choose</td> </tr> <tr> <td><b></b></td> <td>the closest supported value. Only on reading back the tunable do you get the actual value.</td> </tr> </table> </dd> 
+<dt><b>energy-detect-power-down</b> <b>on</b>|<b>off</b></dt> 
+<dd>Specifies whether Energy Detect Power Down (EDPD) should be enabled (if supported). This will put the RX and TX circuit blocks into a low power mode, and the PHY will wake up periodically to send link pulses to avoid any lock-up situation with a peer PHY that may also have EDPD enabled. By default, this setting will also enable the periodic transmission of TX pulses. <table> <tr> <td><b>msecs  N</b></td> </tr> <tr> <td><b></b></td> <td>Some PHYs support configuration of the wake-up interval to send TX pulses.</td> </tr> <tr> <td><b></b></td> <td>This setting allows the control of this interval, and 0 disables TX pulses</td> </tr> <tr> <td><b></b></td> <td>if the PHY supports this. Disabling TX pulses can create a lock-up situation</td> </tr> <tr> <td><b></b></td> <td>where neither of the PHYs wakes the other one. If unspecified the default</td> </tr> <tr> <td><b></b></td> <td>value (in milliseconds) will be used by the PHY.</td> </tr> </table> </dd>
+</dl> <dl> 
+<dt><b>--get-phy-tunable</b></dt> 
+<dd>Gets the PHY tunable parameters.</dd>
+</dl> <dl> 
+<dt><b>downshift</b></dt> 
+<dd>For operation in cabling environments that are incompatible with 1000BASE-T, PHY device provides an automatic link speed downshift operation. Link speed downshift after N failed 1000BASE-T auto-negotiation attempts. Downshift is useful where cable does not have the 4 pairs instance. <p>Gets the PHY downshift count/status.</p> </dd> 
+<dt><b>fast-link-down</b></dt> 
+<dd>Depending on the mode it may take 0.5s - 1s until a broken link is reported as down. In certain use cases a link-down event needs to be reported as soon as possible. Some PHYs support a Fast Link Down Feature and may allow configuration of the delay before a broken link is reported as being down. <p>Gets the PHY Fast Link Down status / period.</p> </dd> 
+<dt><b>energy-detect-power-down</b></dt> 
+<dd>Gets the current configured setting for Energy Detect Power Down (if supported).  </dd>
+</dl> <dl> 
+<dt><b>--get-tunable</b></dt> 
+<dd>Get the tunable parameters.</dd>
+</dl> <dl> 
+<dt><b>rx-copybreak</b></dt> 
+<dd>Get the current rx copybreak value in bytes.</dd> 
+<dt><b>tx-copybreak</b></dt> 
+<dd>Get the current tx copybreak value in bytes.</dd> 
+<dt><b>tx-buf-size</b></dt> 
+<dd>Get the current tx copybreak buffer size in bytes.</dd> 
+<dt><b>pfc-prevention-tout</b></dt> 
+<dd>Get the PFC storm prevention timeout value in milliseconds. This timeout value applies to both PFC (Priority Flow Control) and standard link-level pause storms (IEEE 802.3x). A pause storm occurs when a device continously sends TX pause frames to the switch, resulting in persistent backpressure. When enabled, if the NIC detects that pause assertion has exceeded the configured timeout, the device takes protective action (stops sending pause frames) to prevent a complete traffic stall.</dd>
+</dl> <dl> 
+<dt><b>--set-tunable</b></dt> 
+<dd>Set driver's tunable parameters.</dd>
+</dl> <dl> 
+<dt><b>rx-copybreak</b><i> N</i></dt> 
+<dd>Set the rx copybreak value in bytes.</dd> 
+<dt><b>tx-copybreak</b><i> N</i></dt> 
+<dd>Set the tx copybreak value in bytes.</dd> 
+<dt><b>tx-buf-size</b><i> N</i></dt> 
+<dd>Set the tx copybreak buffer size in bytes.</dd> 
+<dt><b>pfc-prevention-tout</b><i> N</i></dt> 
+<dd>Set the PFC storm prevention timeout in milliseconds. The range of valid values is device specific. Special values:</dd>
+</dl> <dl> 
+<dt><b>0</b></dt> 
+<dd>Disable storm prevention.</dd> 
+<dt><b>65535</b></dt> 
+<dd>Use device-local default timeout (auto).</dd>
+</dl> <dl> 
+<dt><b>--reset</b></dt> 
+<dd>Reset hardware components specified by flags and components listed below</dd>
+</dl> <dl> 
+<dt><b>flags</b><i> N</i></dt> 
+<dd>Resets the components based on direct flags mask</dd> 
+<dt><b>mgmt</b></dt> 
+<dd>Management processor</dd> 
+<dt><b>irq</b></dt> 
+<dd>Interrupt requester</dd> 
+<dt><b>dma</b></dt> 
+<dd>DMA engine</dd> 
+<dt><b>filter</b></dt> 
+<dd>Filtering/flow direction</dd> 
+<dt><b>offload</b></dt> 
+<dd>Protocol offload</dd> 
+<dt><b>mac</b></dt> 
+<dd>Media access controller</dd> 
+<dt><b>phy</b></dt> 
+<dd>Transceiver/PHY</dd> 
+<dt><b>ram</b></dt> 
+<dd>RAM shared between multiple components <b>ap</b> Application Processor</dd> 
+<dt><b>dedicated</b></dt> 
+<dd>All components dedicated to this interface</dd> 
+<dt><b>all</b></dt> 
+<dd>All components used by this interface, even if shared</dd>
+</dl> <dl> 
+<dt><b>--show-fec</b></dt> 
+<dd>Queries the specified network device for its support of Forward Error Correction.</dd> 
+<dt><b>--set-fec</b></dt> 
+<dd>Configures Forward Error Correction for the specified network device. <p>Forward Error Correction modes selected by a user are expected to be persisted after any hotplug events. If a module is swapped that does not support the current FEC mode, the driver or firmware must take the link down administratively and report the problem in the system logs for users to correct.</p> </dd>
+</dl> <dl> 
+<dt><b>encoding auto</b>|<b>off</b>|<b>rs</b>|<b>baser</b>|<b>llrs</b> [...]</dt> 
+<dd> <p>Sets the FEC encoding for the device. Combinations of options are specified as e.g. <b>encoding auto rs</b> ; the semantics of such combinations vary between drivers.</p> <table> <tr> <td><b>auto</b></td> <td>Use the driver's default encoding</td> </tr> <tr> <td><b>off</b></td> <td>Turn off FEC</td> </tr> <tr> <td><b>RS</b></td> <td>Force RS-FEC encoding</td> </tr> <tr> <td><b>BaseR</b></td> <td>Force BaseR encoding</td> </tr> <tr> <td><b>LLRS</b></td> <td>Force LLRS-FEC encoding</td> </tr> </table> </dd>
+</dl> <dl> 
+<dt><b>-Q|--per-queue</b></dt> 
+<dd>Applies provided sub command to specific queues.</dd>
+</dl> <dl> 
+<dt><b>queue_mask %x</b></dt> 
+<dd>Sets the specific queues which the sub command is applied to. If queue_mask is not set, the sub command will be applied to all queues.</dd> 
+<dt><b>sub_command</b></dt> 
+<dd>Sub command to apply. The supported sub commands include --show-coalesce and --coalesce.</dd>
+</dl> <dl> 
+<dt><b>--cable-test</b></dt> 
+<dd>Perform a cable test and report the results. What results are returned depends on the capabilities of the network interface. Typically open pairs and shorted pairs can be reported, along with pairs being O.K. When a fault is detected the approximate distance to the fault may be reported.</dd> 
+<dt><b>--cable-test-tdr</b></dt> 
+<dd>Perform a cable test and report the raw Time Domain Reflectometer data. A pulse is sent down a cable pair and the amplitude of the reflection, for a given distance, is reported. A break in the cable returns a big reflection. Minor damage to the cable returns a small reflection. If the cable is shorted, the amplitude of the reflection can be negative. By default, data is returned for lengths between 0 and 150m at 1m steps, for all pairs. However parameters can be passed to restrict the collection of data. It should be noted, that the interface will round the distances to whatever granularity is actually implemented. This is often 0.8 of a meter. The results should include the actual rounded first and last distance and step size.</dd>
+</dl> <dl> 
+<dt><b>first  N</b></dt> 
+<dd>Distance along the cable, in meters, where the first measurement should be made.</dd> 
+<dt><b>last  N</b></dt> 
+<dd>Distance along the cable, in meters, where the last measurement should be made.</dd> 
+<dt><b>step  N</b></dt> 
+<dd>Distance, in meters, between each measurement.</dd> 
+<dt><b>pair  N</b></dt> 
+<dd>Which pair should be measured. Typically a cable has 4 pairs. 0 = Pair A, 1 = Pair B, ...</dd>
+</dl> <dl> 
+<dt><b>--monitor</b></dt> 
+<dd>Listens to netlink notification and displays them.</dd>
+</dl> <dl> 
+<dt><i>command</i></dt> 
+<dd>If argument matching a command is used, ethtool only shows notifications of this type. Without such argument or with --all, all notification types are shown.</dd> 
+<dt><i>devname</i></dt> 
+<dd>If a device name is used as argument, only notification for this device are shown. Default is to show notifications for all devices.</dd>
+</dl> <dl> 
+<dt><b>--show-tunnels</b></dt> 
+<dd>Show tunnel-related device capabilities and state. List UDP ports kernel has programmed the device to parse as VxLAN, or GENEVE tunnels.</dd>
+</dl><dl> 
+<dt><b>--show-module</b></dt> 
+<dd>Show the transceiver module's parameters.</dd>
+</dl><dl> 
+<dt><b>--set-module</b></dt> 
+<dd>Set the transceiver module's parameters.</dd>
+</dl> <dl> 
+<dt><b>power-mode-policy</b> <b>high</b>|<b>auto</b></dt> 
+<dd>Set the power mode policy for the module. When set to <b>high</b>, the module always operates at high power mode. When set to <b>auto</b>, the module is transitioned by the host to high power mode when the first port using it is put administratively up and to low power mode when the last port using it is put administratively down. The power mode policy can be set before a module is plugged-in.</dd>
+</dl> <dl> 
+<dt><b>--get-plca-cfg</b></dt> 
+<dd>Show the current PLCA parameters for the given interface.</dd>
+</dl><dl> 
+<dt><b>--set-plca-cfg</b></dt> 
+<dd>Change the PLCA settings for the given interface.</dd>
+</dl> <dl> 
+<dt><b>enable</b> <b>on</b>|<b>off</b></dt> 
+<dd>Enables or disables the PLCA function. When the PLCA RS is disabled (default), the PHY operates in plain CSMA/CD mode. To enable PLCA, the PHY must be assigned a unique <b>plca-id</b> other than 255. This one can be configured concurrently with the enable parameter. The <b>enable</b> parameter maps to IEEE 802.3cg-2019 clause 30.16.1.1.1 (aPLCAAdminState) and clause 30.16.1.2.1 (acPLCAAdminControl).</dd> 
+<dt><b>node-id</b><i> N</i></dt> 
+<dd>The unique node identifier in the range [0 .. 255]. Node ID 0 is reserved for the coordinator node, the one generating the BEACON signal. There must be exactly one coordinator on a PLCA network. Setting the node ID to 255 (default) disables the node. This parameter maps to IEEE 802.3cg-2019 clause 30.16.1.1.4 (aPLCALocalNodeID).</dd> 
+<dt><b>node-cnt</b><i> N</i></dt> 
+<dd>The node-cnt [1 .. 255] should be set after the maximum number of nodes that can be plugged to the multi-drop network. This parameter regulates the minimum length of the PLCA cycle. Therefore, it is only meaningful for the coordinator node (<b>nod-id</b> = 0). Setting this parameter on a follower node has no effect. The <b>node-cnt</b> parameter maps to IEEE 802.3cg-2019 clause 30.16.1.1.3 (aPLCANodeCount).</dd> 
+<dt><b>to-tmr</b><i> N</i></dt> 
+<dd>The TO timer parameter sets the value of the transmit opportunity timer in bit-times, and shall be set equal across all the nodes sharing the same medium for PLCA to work. The default value of 32 is enough to cover a link of roughly 50 mt. This parameter maps to IEEE 802.3cg-2019 clause 30.16.1.1.5 (aPLCATransmitOpportunityTimer).</dd> 
+<dt><b>burst-cnt</b><i> N</i></dt> 
+<dd>The <b>burst-cnt</b> parameter [0 .. 255] indicates the extra number of packets that the node is allowed to send during a single transmit opportunity. By default, this attribute is 0, meaning that the node can send a sigle frame per TO. When greater than 0, the PLCA RS keeps the TO after any transmission, waiting for the MAC to send a new frame for up to <b>burst-tmr</b> BTs. This can only happen a number of times per PLCA cycle up to the value of this parameter. After that, the burst is over and the normal counting of TOs resumes. This parameter maps to IEEE 802.3cg-2019 clause 30.16.1.1.6 (aPLCAMaxBurstCount).</dd> 
+<dt><b>burst-tmr</b><i> N</i></dt> 
+<dd>The <b>burst-tmr</b> parameter [0 .. 255] sets how many bit-times the PLCA RS waits for the MAC to initiate a new transmission when <b>burst-cnt</b> is greater than 0. If the MAC fails to send a new frame within this time, the burst ends and the counting of TOs resumes. Otherwise, the new frame is sent as part of the current burst. This parameter maps to IEEE 802.3cg-2019 clause 30.16.1.1.7 (aPLCABurstTimer). The value of <b>burst-tmr</b> should be set greater than the Inter-Frame-Gap (IFG) time of the MAC (plus some margin) for PLCA burst mode to work as intended.</dd>
+</dl> <dl> 
+<dt><b>--get-plca-status</b></dt> 
+<dd>Show the current PLCA status for the given interface. If <b>on</b>, the PHY is successfully receiving or generating the BEACON signal. If <b>off</b>, the PLCA function is temporarily disabled and the PHY is operating in plain CSMA/CD mode.</dd>
+</dl><dl> 
+<dt><b>--show-mm</b></dt> 
+<dd>Show the MAC Merge layer state. The ethtool argument <b>-I --include-statistics</b> can be used with this command, and MAC Merge layer statistics counters will also be retrieved.</dd>
+</dl> <dl> 
+<dt><b>pmac-enabled</b></dt> 
+<dd>Shows whether the pMAC is enabled and capable of receiving traffic and SMD-V frames (and responding to them with SMD-R replies).</dd> 
+<dt><b>tx-enabled</b></dt> 
+<dd>Shows whether transmission on the pMAC is administratively enabled.</dd> 
+<dt><b>tx-active</b></dt> 
+<dd>Shows whether transmission on the pMAC is active (verification is either successful, or was disabled).</dd> 
+<dt><b>tx-min-frag-size</b></dt> 
+<dd>Shows the minimum size (in octets) of transmitted non-final fragments which can be received by the link partner. Corresponds to the standard addFragSize variable using the formula: <p>tx-min-frag-size = 64 * (1 + addFragSize) - 4</p> </dd> 
+<dt><b>rx-min-frag-size</b></dt> 
+<dd>Shows the minimum size (in octets) of non-final fragments which the local device supports receiving.</dd> 
+<dt><b>verify-enabled</b></dt> 
+<dd>Shows whether the verification state machine is enabled. This process, if successful, ensures that preemptible frames transmitted by the local device will not be dropped as error frames by the link partner.</dd> 
+<dt><b>verify-time</b></dt> 
+<dd>Shows the interval in ms between verification attempts, represented as an integer between 1 and 128 ms. The standard defines a fixed number of verification attempts (verifyLimit) before failing the verification process.</dd> 
+<dt><b>max-verify-time</b></dt> 
+<dd>Shows the maximum value for verify-time accepted by the local device, which may be less than 128 ms.</dd> 
+<dt><b>verify-status</b></dt> 
+<dd>Shows the current state of the verification state machine of the local device. Values can be <b>INITIAL,</b> <b>VERIFYING,</b> <b>SUCCEEDED,</b> <b>FAILED</b> or <b>DISABLED.</b>  </dd>
+</dl> <dl> 
+<dt><b>--set-mm</b></dt> 
+<dd>Set the MAC Merge layer parameters.</dd>
+</dl> <dl> 
+<dt><b>pmac-enabled</b> <b> on</b>|<b>off</b></dt> 
+<dd>Enable reception for the pMAC.</dd> 
+<dt><b>tx-enabled</b> <b> on</b>|<b>off</b></dt> 
+<dd>Administatively enable transmission for the pMAC.</dd> 
+<dt><b>tx-min-frag-size  N</b></dt> 
+<dd>Set the minimum size (in octets) of transmitted non-final fragments which can be received by the link partner.</dd> 
+<dt><b>verify-enabled</b> <b> on</b>|<b>off</b></dt> 
+<dd>Enable or disable the verification state machine.</dd> 
+<dt><b>verify-time  N</b></dt> 
+<dd>Set the interval in ms between verification attempts.  </dd>
+</dl> <dl> 
+<dt><b>--show-pse</b></dt> 
+<dd>Show the current Power Sourcing Equipment (PSE) status for the given interface.</dd>
+</dl> <dl> 
+<dt><b>podl-pse-admin-state</b></dt> 
+<dd>This attribute indicates the operational status of PoDL PSE functions, which can be modified using the <b>podl-pse-admin-control</b> parameter. It corresponds to IEEE 802.3-2018 30.15.1.1.2 (aPoDLPSEAdminState), with potential values being <b>enabled, disabled</b></dd> 
+<dt><b>podl-pse-power-detection-status</b></dt> 
+<dd>This attribute indicates the power detection status of the PoDL PSE. The status depend on internal PSE state machine and automatic PD classification support. It corresponds to IEEE 802.3-2018 30.15.1.1.3 (aPoDLPSEPowerDetectionStatus) with potential values being <b>disabled, searching, delivering power, sleep, idle, error</b></dd> 
+<dt><b>c33-pse-admin-state</b></dt> 
+<dd>This attribute indicates the operational status of c33 PSE functions, which can be modified using the <b>c33-pse-admin-control</b> parameter. It corresponds to IEEE 802.3-2022 30.9.1.1.2 (aPSEAdminState), with potential values being <b>enabled, disabled</b></dd> 
+<dt><b>c33-pse-power-detection-status</b></dt> 
+<dd>This attribute indicates the power detection status of the c33 PSE. The status depend on internal PSE state machine and automatic PD classification support. It corresponds to IEEE 802.3-2022 30.9.1.1.5 (aPSEPowerDetectionStatus) with potential values being <b>disabled, searching, delivering power, test, fault, other fault</b></dd> 
+<dt><b>c33-pse-extended-state</b></dt> 
+<dd>This attribute indicates the Extended state of the c33 PSE. The extended state correlated with the c33 PSE Extended Substate allows one to have more detail on the c33 PSE current error state. It corresponds to IEEE 802.3-2022 33.2.4.4 Variables.</dd> 
+<dt><b>c33-pse-extended-substate</b></dt> 
+<dd>This attribute indicates the Extended substate of the c33 PSE. Correlated with the c33 PSE Extended state value, it allows one to have more detail on the c33 PSE current error state.</dd> 
+<dt><b>c33-pse-power-class</b></dt> 
+<dd>This attribute identifies the power class of the c33 PSE. It depends on the class negotiated between the PSE and the PD. It corresponds to IEEE 802.3-2022 30.9.1.1.8 (aPSEPowerClassification).</dd> 
+<dt><b>c33-pse-actual-power</b></dt> 
+<dd>This attribute identifies the actual power drawn by the c33 PSE. It corresponds to ``IEEE 802.3-2022`` 30.9.1.1.23 (aPSEActualPower). Actual power is reported in mW.</dd> 
+<dt><b>c33-pse-available-power-limit</b></dt> 
+<dd>This attribute identifies the configured c33 PSE power limit in mW.</dd> 
+<dt><b>c33-pse-power-limit-ranges</b></dt> 
+<dd>This attribute specifies the allowed power limit ranges in mW for configuring the c33-pse-avail-pw-limit parameter. It defines the valid power levels that can be assigned to the c33 PSE in compliance with the c33 standard.</dd> 
+<dt><b>power-domain-index</b></dt> 
+<dd>Reports the index of the PSE power domain the port belongs to. Every port belongs to exactly one power domain. Port priorities are defined within that power domain. <p>Each power domain may have its own maximum budget (e.g., 100 W per domain) in addition to a system-wide budget (e.g., 200 W overall). Domain limits are enforced first: if a single domain reaches its budget, only ports in that domain are affected. The system-wide budget is enforced across all domains.</p> </dd> 
+<dt><b>priority-max</b></dt> 
+<dd>Reports the maximum configurable port priority value within the reported power domain. The valid range for prio is 0 to priority-max (inclusive).</dd> 
+<dt><b>priority</b></dt> 
+<dd>Reports the currently configured port priority within the reported power domain. Lower numeric values indicate higher priority: 0 is the highest priority.  </dd>
+</dl> <dl> 
+<dt><b>--set-pse</b></dt> 
+<dd>Set Power Sourcing Equipment (PSE) parameters.</dd>
+</dl> <dl> 
+<dt><b>podl-pse-admin-control</b> <b> enable</b>|<b>disable</b></dt> 
+<dd>This parameter manages PoDL PSE Admin operations in accordance with the IEEE 802.3-2018 30.15.1.2.1 (acPoDLPSEAdminControl) specification.</dd> 
+<dt><b>c33-pse-admin-control</b> <b> enable</b>|<b>disable</b></dt> 
+<dd>This parameter manages c33 PSE Admin operations in accordance with the IEEE 802.3-2022 30.9.1.2.1 (acPSEAdminControl) specification.</dd> 
+<dt><b>c33-pse-avail-pw-limit  N</b></dt> 
+<dd>This parameter manages c33 PSE Available Power Limit in mW, in accordance with the IEEE 802.3-2022 33.2.4.4 Variables (pse_available_power) specification.</dd> 
+<dt><b>prio  N</b></dt> 
+<dd>Set the port priority, scoped to the port's power domain as reported by power-domain-index. Lower values indicate higher priority; 0 is the highest. The valid range is 0 to the priority-max reported by --show-pse. <p>When a single domain exceeds its budget, ports in that domain are powered up/down by priority (highest first for power-up; lowest shed first).</p>  </dd>
+</dl> <dl> 
+<dt><b>--show-mse</b></dt> 
+<dd>Show PHY Mean Square Error (MSE) diagnostics.</dd>
+</dl> <p>Metrics follow the OPEN Alliance PHY diagnostics model (used by automotive and industrial PHYs). Numeric scaling, sampling windows, and update intervals are vendor specific and reported by the capability block.</p>
+<p>Values are raw snapshots from the PHY DSP. Lower values generally indicate better signal quality; 0 is ideal. Interpret values relative to the reported max-* scales for this PHY and link mode.</p>
+<p>The set of returned channels depends on PHY support. When per-channel data is available, Channel A/B/C/D nests are returned. Otherwise, the kernel may return a single WORST or LINK aggregate snapshot.</p>
+<dl> 
+<dt><b>Capabilities</b></dt> 
+<dd>Driver-provided scale and timing:</dd>
+</dl> <dl> 
+<dt><b>max-average-mse</b></dt> 
+<dd>Scale for average MSE values.</dd> 
+<dt><b>max-peak-mse</b></dt> 
+<dd>Scale for peak MSE values. Present only if the PHY reports peak-mse and/or worst-peak-mse.</dd> 
+<dt><b>refresh-rate-ps</b></dt> 
+<dd>Typical hardware update interval in picoseconds.</dd> 
+<dt><b>symbols-per-sample</b></dt> 
+<dd>Number of symbols collected per hardware sample.</dd>
+</dl> <dl> 
+<dt><b>Snapshots</b></dt> 
+<dd>One nest per selector (Channel A/B/C/D, WORST, or LINK). Each contains the metrics supported by the PHY: average-mse and optionally peak-mse and/or worst-peak-mse. Values are raw and must be interpreted using the capability scales above.</dd>
 </dl>
-</dl>
-<h2>Bugs</h2>
-<p>Not supported (in part or whole) on all network drivers.</p>
-<h2>Author</h2>
-<p><code>ethtool</code> was written by David Miller. </p>
-<p> Modifications by Jeff Garzik, Tim Hockin, Jakub Jelinek, Andre Majorel, Eli Kupermann, Scott Feldman, Andi Kleen, Alexander Duyck, Sucheta Chakraborty, Jesse Brandeburg, Ben Hutchings.</p>
-<h2>Availability</h2>
-<p><code>ethtool</code> is available from <a rel="nofollow" href="http://www.kernel.org/pub/software/network/ethtool/">http://www.kernel.org/pub/software/network/ethtool/</a> �e�?</p>
-</dl>
+<p>Short windows (low refresh-rate-ps or few symbols-per-sample) can yield high variance; userspace can improve stability by polling and averaging over time.</p>
+ <dl> 
+<dt><b>--flash-module-firmware</b></dt> 
+<dd>Flash the transceiver module's firmware. The firmware update process is composed from three logical steps. Downloading a firmware image to the transceiver module, running the image and committing the image so that it is run upon reset. When flash command is given, the firmware update process is performed in its entirety in that order.</dd>
+</dl> <dl> 
+<dt><b>file</b><i> FILE</i></dt> 
+<dd>Specifies the filename of the transceiver module firmware image. The firmware must first be installed in one of the directories where the kernel firmware loader or firmware agent will look, such as /lib/firmware. The firmware image is downloaded to the transceiver module, validated, run and committed.</dd>
+</dl> <dl> 
+<dt><b>pass</b><i> PASS</i></dt> 
+<dd>Optional transceiver module password that might be required as part of the transceiver module firmware update process.  </dd>
+</dl> <dl> 
+<dt><b>--show-phys</b></dt> 
+<dd>Show the PHY devices attached to an interface, and the way they link together.</dd>
+</dl> <dl> 
+<dt><b>phy_index</b></dt> 
+<dd>The PHY's index, that identifies it within the network interface. If the interface has multiple PHYs, they will each have a unique index on that interface. This index can then be used for commands that targets PHYs.</dd> 
+<dt><b>drvname</b></dt> 
+<dd>The name of the driver bound to this PHY device.</dd> 
+<dt><b>name</b></dt> 
+<dd>The PHY's device name, matching the name found in sysfs.</dd> 
+<dt><b>downstream_sfp_name</b></dt> 
+<dd>If the PHY drives an SFP cage, this field contains the name of the associated SFP bus.</dd> 
+<dt><b>upstream_type  mac | phy</b></dt> 
+<dd>Indicates the nature of the device the PHY is attached to.</dd> 
+<dt><b>upstream_index</b></dt> 
+<dd>If the PHY's upstream_type is <b>phy</b> , this field indicates the phy_index of the upstream phy.</dd> 
+<dt><b>upstream_sfp_name</b></dt> 
+<dd>If the PHY is within an SFP/SFF module, this field contains the name of the upstream SFP bus.  </dd>
+</dl> <h2>BUGS</h2>
+<p>Not supported (in part or whole) on all network drivers.</p> <h2>AUTHOR</h2>
+<p><b>ethtool</b> was written by David Miller.</p>
+<p>Modifications by Jeff Garzik, Tim Hockin, Jakub Jelinek, Andre Majorel, Eli Kupermann, Scott Feldman, Andi Kleen, Alexander Duyck, Sucheta Chakraborty, Jesse Brandeburg, Ben Hutchings, Scott Branden.</p> <h2>AVAILABILITY</h2>
+<p><b>ethtool</b> is available from <a href="http://www.kernel.org/pub/software/network/ethtool/">http://www.kernel.org/pub/software/network/ethtool/</a></p>

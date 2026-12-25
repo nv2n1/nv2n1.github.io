@@ -7,74 +7,75 @@ url: "/docs/linux/man/8-btrfs-convert/"
 description: "btrfs-convert – convert from ext2/3/4 or reiserfs filesystem to btrfs in-place"
 ---
 
-<p>btrfs-convert &#8211; convert from ext2/3/4 or reiserfs filesystem to btrfs in-place</p>
-<h2>Synopsis</h2>
-<p><code>btrfs-convert</code> [options] <i>&lt;device&gt;</i></p>
-<h2>Description</h2>
-<p><code>btrfs-convert</code> is used to convert existing source filesystem image to a btrfs filesystem in-place. The original filesystem image is accessible in subvolume named like <i>ext2_saved</i> as file <i>image</i>. Supported filesystems:</p>
-<dl>
-<dd>&bull; ext2, ext3, ext4 &#8212; original feature, always built in</dd></dl>
-<dl>
-<dd>&bull; reiserfs &#8212; since version 4.13, optionally built, requires libreiserfscore 3.6.27</dd></dl>
-<p> The list of supported source filesystem by a given binary is listed at the end of help (option <i>--help</i>).</p>
-<dl>
-<dd> <code>Warning</code> <br/>
- If you are going to perform rollback to the original filesystem, you should not execute <code>btrfs balance</code> command on the converted filesystem. This will change the extent layout and make <code>btrfs-convert</code> unable to rollback.  The conversion utilizes free space of the original filesystem. The exact estimate of the required space cannot be foretold. The final btrfs metadata might occupy several gigabytes on a hundreds-gigabyte filesystem. If the ability to rollback is no longer important, the it is recommended to perform a few more steps to transition the btrfs filesystem to a more compact layout. This is because the conversion inherits the original data blocks&#8217; fragmentation, and also because the metadata blocks are bound to the original free space layout. Due to different constraints, it is only possible to convert filesystems that have a supported data block size (ie. the same that would be valid for <i>mkfs.btrfs</i>). This is typically the system page size (4KiB on x86_64 machines).</dd>
-<dl>
-<dd> <code>Note</code> <br/>
- The source filesystem should be clean, you are encouraged to run the <i>fsck</i> tool if you&#8217;re not sure.  <code>REMOVE THE ORIGINAL FILESYSTEM METADATA</code> By removing the subvolume named like <i>ext2_saved</i> or <i>reiserfs_saved</i>, all metadata of the original filesystem will be removed:</dd>
-<dl>
-<dd>
-<pre># btrfs subvolume delete /mnt/ext2_saved</pre>
-</dd></dl>
-<p> At this point it is not possible to do a rollback. The filesystem is usable but may be impacted by the fragmentation inherited from the original filesystem. <code>MAKE FILE DATA MORE CONTIGUOUS</code> An optional but recommended step is to run defragmentation on the entire filesystem. This will attempt to make file extents more contiguous.</p>
-<dl>
-<dd>
-<pre># btrfs filesystem defrag -v -r -f -t 32M /mnt/btrfs</pre>
-</dd></dl>
-<p> Verbose recursive defragmentation (<i>-v</i>, <i>-r</i>), flush data per-file (<i>-f</i>) with target extent size 32MiB (<i>-t</i>). <code>ATTEMPT TO MAKE BTRFS METADATA MORE COMPACT</code> Optional but recommended step. The metadata block groups after conversion may be smaller than the default size (256MiB or 1GiB). Running a balance will attempt to merge the block groups. This depends on the free space layout (and fragmentation) and may fail due to lack of enough work space. This is a soft error leaving the filesystem usable but the block group layout may remain unchanged. Note that balance operation takes a lot of time, please see also <code><a href="/docs/linux/man/8-btrfs-balance/">btrfs-balance</a></code>(8).</p>
-<dl>
-<dd>
-<pre># btrfs balance start -m /mnt/btrfs</pre>
-</dd></dl>
-<h2>Options</h2>
-<p>--csum <i>&lt;type&gt;</i>, --checksum <i>&lt;type&gt;</i></p>
-<dl>
-<dd>Specify the checksum algorithm. Default is <i>crc32c</i>. Valid values are <i>crc32c</i>, <i>xxhash</i>, <i>sha256</i> or <i>blake2</i>. To mount such filesystem kernel must support the checksums as well.</dd></dl>
-<p> -d|&#8211;no-datasum</p>
-<dl>
-<dd>disable data checksum calculations and set the NODATASUM file flag, this can speed up the conversion</dd></dl>
-<p> -i|&#8211;no-xattr</p>
-<dl>
-<dd>ignore xattrs and ACLs of files</dd></dl>
-<p> -n|&#8211;no-inline</p>
-<dl>
-<dd>disable inlining of small files to metadata blocks, this will decrease the metadata consumption and may help to convert a filesystem with low free space</dd></dl>
-<p> -N|&#8211;nodesize <i>&lt;SIZE&gt;</i></p>
-<dl>
-<dd>set filesystem nodesize, the tree block size in which btrfs stores its metadata. The default value is 16KB (16384) or the page size, whichever is bigger. Must be a multiple of the sectorsize, but not larger than 65536. See <code><a href="/docs/linux/man/8-mkfs-btrfs/">mkfs.btrfs</a></code>(8) for more details.</dd></dl>
-<p> -r|&#8211;rollback</p>
-<dl>
-<dd>rollback to the original ext2/3/4 filesystem if possible</dd></dl>
-<p> -l|&#8211;label <i>&lt;LABEL&gt;</i></p>
-<dl>
-<dd>set filesystem label during conversion</dd></dl>
-<p> -L|&#8211;copy-label</p>
-<dl>
-<dd>use label from the converted filesystem</dd></dl>
-<p> -O|&#8211;features <i>&lt;feature1&gt;</i>[,<i>&lt;feature2&gt;</i>&#8230;]</p>
-<dl>
-<dd>A list of filesystem features enabled the at time of conversion. Not all features are supported by old kernels. To disable a feature, prefix it with <i>^</i>. Description of the features is in section <i>FILESYSTEM FEATURES</i> of <code><a href="/docs/linux/man/8-mkfs-btrfs/">mkfs.btrfs</a></code>(8). </dd>
-<p> To see all available features that btrfs-convert supports run: </p>
-<p> <code>btrfs-convert -O list-all</code></dl>
-<p> -p|&#8211;progress</p>
-<dl>
-<dd>show progress of conversion (a heartbeat indicator and number of inodes processed), on by default</dd></dl>
-<p> --no-progress</p>
-<dl>
-<dd>disable progress and show only the main phases of conversion</dd></dl>
-<h2>Exit Status</h2>
-<p><code>btrfs-convert</code> will return 0 if no error happened. If any problems happened, 1 will be returned.</p>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/8-mkfs-btrfs/">mkfs.btrfs</a></code>(8) </p>
-</dl></dl>
+<p>btrfs-convert – convert from ext2/3/4 or reiserfs filesystem to btrfs in-place</p> <h2>SYNOPSIS</h2>
+<pre><code>btrfs-convert [options] &lt;device&gt;</code></pre><h2>DESCRIPTION</h2>
+<p>The <b>btrfs-convert</b> tool can be used to convert existing source filesystem image to a btrfs filesystem in-place. The original filesystem image is accessible in subvolume named like <i>ext2_saved</i> as file <i>image</i>.</p>
+<p>Supported filesystems:</p> <ul> <li>ext2, ext3, ext4 -- original feature, always built in</li> <li>reiserfs -- since version 4.13, optionally built, requires libreiserfscore 3.6.27</li> <li>NTFS -- external tool &lt;https://github.com/maharmstone/ntfs2btrfs&gt;</li>
+</ul><p>The list of supported source filesystem by a given binary is listed at the end of help (option <i>--help</i>).</p>
+<p><b>Warning:</b></p> <p>If you are going to perform rollback to the original filesystem, you should not execute <b>btrfs balance</b> command on the converted filesystem. This will change the extent layout and make <b>btrfs-convert</b> unable to rollback.</p><p>The conversion utilizes free space of the original filesystem. The exact estimate of the required space cannot be foretold. The final btrfs metadata might occupy several gigabytes on a hundreds-gigabyte filesystem.</p>
+<p>If the ability to rollback is no longer important, the it is recommended to perform a few more steps to transition the btrfs filesystem to a more compact layout. This is because the conversion inherits the original data blocks' fragmentation, and also because the metadata blocks are bound to the original free space layout.</p>
+<p>Due to different constraints, it is only possible to convert filesystems that have a supported data block size (i.e. the same that would be valid for <b>mkfs.btrfs</b>). This is typically the system page size (4KiB on x86_64 machines).</p>
+<p><b>Note:</b></p> <p>Always consider if a mkfs and file copy would not be a better option than the in-place conversion given what was said above. The conversion depends on 3rd party libraries and the other filesystems could still evolve and add new features. Not all combinations are covered or tested.</p><p><b>BEFORE YOU START</b></p>
+<p>The source filesystem must be clean, e.g. no journal to replay or no repairs needed. The respective <b>fsck</b> utility must be run on the source filesystem prior to conversion. Please refer to the manual pages in case you encounter problems.</p>
+<p>For ext2/3/4:</p> 
+<pre># e2fsck -fvy /dev/sdx
+</pre>
+<p>For reiserfs:</p> 
+<pre># reiserfsck -fy /dev/sdx
+</pre>
+<p>Skipping that step could lead to incorrect results on the target filesystem, but it may work.</p>
+<p><b>REMOVE THE ORIGINAL FILESYSTEM METADATA</b></p>
+<p>By removing the subvolume named like <i>ext2_saved</i> or <i>reiserfs_saved</i>, all metadata of the original filesystem will be removed:</p> 
+<pre># btrfs subvolume delete /mnt/ext2_saved
+</pre>
+<p>At this point it is not possible to do a rollback. The filesystem is usable but may be impacted by the fragmentation inherited from the original filesystem.</p>
+<p><b>MAKE FILE DATA MORE CONTIGUOUS</b></p>
+<p>An optional but recommended step is to run defragmentation on the entire filesystem. This will attempt to make file extents more contiguous.</p> 
+<pre># btrfs filesystem defrag -v -r -f -t 32M /mnt/btrfs
+</pre>
+<p>Verbose recursive defragmentation (<i>-v</i>, <i>-r</i>), flush data per-file (<i>-f</i>) with target extent size 32MiB (<i>-t</i>).</p>
+<p><b>ATTEMPT TO MAKE BTRFS METADATA MORE COMPACT</b></p>
+<p>Optional but recommended step.</p>
+<p>The metadata block groups after conversion may be smaller than the default size (256MiB or 1GiB). Running a balance will attempt to merge the block groups. This depends on the free space layout (and fragmentation) and may fail due to lack of enough work space. This is a soft error leaving the filesystem usable but the block group layout may remain unchanged.</p>
+<p>Note that balance operation takes a lot of time, please see also <a href="/docs/linux/man/8-btrfs-balance/">btrfs-balance</a>(8) &lt;&gt;.</p> 
+<pre># btrfs balance start -m /mnt/btrfs
+</pre>
+<h2>OPTIONS</h2> <dl> 
+<dt><b>--csum</b><i> &lt;type&gt;,<b></b></i><b><b> --checksum</b></b><i><b> &lt;type&gt;</b></i></dt> 
+<dd>Specify the checksum algorithm. Default is <i>crc32c</i>. Valid values are <i>crc32c</i>, <i>xxhash</i>, <i>sha256</i> or <i>blake2</i>. To mount such filesystem kernel must support the checksums as well.</dd>
+</dl><dl> 
+<dt><b>-d|--no-datasum</b></dt> 
+<dd>disable data checksum calculations and set the NODATASUM file flag, this can speed up the conversion</dd> 
+<dt><b>-i|--no-xattr</b></dt> 
+<dd>ignore xattrs and ACLs of files</dd> 
+<dt><b>-n|--no-inline</b></dt> 
+<dd>disable inlining of small files to metadata blocks, this will decrease the metadata consumption and may help to convert a filesystem with low free space</dd> 
+<dt><b>-N|--nodesize &lt;SIZE&gt;</b></dt> 
+<dd>set filesystem nodesize, the tree block size in which btrfs stores its metadata. The default value is 16KiB (16384) or the page size, whichever is bigger. Must be a multiple of the sectorsize, but not larger than 65536. See <a href="/docs/linux/man/8-mkfs-btrfs/">mkfs.btrfs</a>(8) &lt;&gt; for more details.</dd> 
+<dt><b>-r|--rollback</b></dt> 
+<dd>rollback to the original ext2/3/4 filesystem if possible</dd> 
+<dt><b>-l|--label &lt;LABEL&gt;</b></dt> 
+<dd>set filesystem label during conversion</dd> 
+<dt><b>-L|--copy-label</b></dt> 
+<dd>use label from the converted filesystem</dd> 
+<dt><b>-O|--features &lt;feature1&gt;[,&lt;feature2&gt;...]</b></dt> 
+<dd>A list of filesystem features enabled the at time of conversion. Not all features are supported by old kernels. To disable a feature, prefix it with <i>^</i>. Description of the features is in section FILESYSTEM FEATURES &lt;#man-mkfs-filesystem-features&gt; of <a href="/docs/linux/man/8-mkfs-btrfs/">mkfs.btrfs</a>(8) &lt;&gt;. <p>To see all available features that btrfs-convert supports run:</p> </dd>
+</dl> 
+<pre>btrfs-convert -O list-all
+</pre>
+<dl> 
+<dt><b>-p|--progress</b></dt> 
+<dd>show progress of conversion (a heartbeat indicator and number of inodes processed), on by default</dd>
+</dl><dl> 
+<dt><b>--no-progress</b></dt> 
+<dd>disable progress and show only the main phases of conversion</dd> 
+<dt><b>--uuid</b><i> &lt;SPEC&gt;</i></dt> 
+<dd>set the FSID of the new filesystem based on 'SPEC':</dd>
+</dl> <ul> <li><i>new</i> - (default) generate UUID for the FSID of btrfs</li> <li><i>copy</i> - copy UUID from the source filesystem</li> <li><i>UUID</i> - a conforming UUID value, the 36 byte string representation</li>
+</ul>
+<dl> 
+<dt><b>--version</b></dt> 
+<dd>Print the <b>btrfs-convert</b> version, builtin features and exit.</dd>
+</dl><h2>EXIT STATUS</h2>
+<p><b>btrfs-convert</b> will return 0 if no error happened. If any problems happened, 1 will be returned.</p> <h2>SEE ALSO</h2>
+<p>mkfs.<a href="/docs/linux/man/8-btrfs/">btrfs</a>(8) &lt;&gt;</p>
