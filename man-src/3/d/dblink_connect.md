@@ -8,62 +8,50 @@ url: "/docs/linux/man/3-dblink_connect/"
 description: "dblink_connect – opens a persistent connection to a remote database"
 ---
 
-<p> dblink_connect - opens a persistent connection to a remote database </p>
-<h2>SYNOPSIS</h2>
+<p>dblink_connect – opens a persistent connection to a remote database</p> <h2>SYNOPSIS</h2>
 <pre><code>dblink_connect(text connstr) returns text
-dblink_connect(text connname, text connstr) returns text
-</code></pre>
-<h2>DESCRIPTION</h2>
-<p> <code>dblink_connect()</code> establishes a connection to a remote PostgreSQL database. The server and database to be contacted are identified through a standard libpq connection string. Optionally, a name can be assigned to the connection. Multiple named connections can be open at once, but only one unnamed connection is permitted at a time. The connection will persist until closed or until the database session is ended. </p>
-<p> The connection string may also be the name of an existing foreign server. It is recommended to use the <code>postgresql_fdw_validator</code> when defining the corresponding foreign-data wrapper. See the example below, as well as the following: CREATE FOREIGN DATA WRAPPER (<code><a href="/docs/linux/man/7-CREATE_FOREIGN_DATA_WRAPPER/">CREATE_FOREIGN_DATA_WRAPPER</a></code>(7)), CREATE SERVER (<code><a href="/docs/linux/man/7-CREATE_SERVER/">CREATE_SERVER</a></code>(7)), CREATE USER MAPPING (<code><a href="/docs/linux/man/7-CREATE_USER_MAPPING/">CREATE_USER_MAPPING</a></code>(7))  </p>
-<h2>ARGUMENTS</h2>
-<p> <i>connname</i> </p>
-<dl>
-<dd> <p> The name to use for this connection; if omitted, an unnamed connection is opened, replacing any existing unnamed connection. </p>
- </dd></dl>
-<p> <i>connstr</i> </p>
-<dl>
-<dd> <p> libpq-style connection info string, for example hostaddr=127.0.0.1 port=5432 dbname=mydb user=postgres password=mypasswd. For details see <code>PQconnectdb</code> in Section 31.1, "Database Connection Control Functions", in the documentation. </p>
- </dd></dl>
-<h2>RETURN VALUE</h2>
-<p> Returns status, which is always OK (since any error causes the function to throw an error instead of returning).  </p>
-<h2>NOTES</h2>
-<p> Only superusers may use <code>dblink_connect</code> to create non-password-authenticated connections. If non-superusers need this capability, use <code>dblink_connect_u</code> instead. </p>
-<p> It is unwise to choose connection names that contain equal signs, as this opens a risk of confusion with connection info strings in other dblink functions.  </p>
-<h2>EXAMPLES</h2>
-<dl>
-<dd> <pre><code>SELECT dblink_connect('dbname=postgres');
+dblink_connect(text connname, text connstr) returns text</code></pre><h2>DESCRIPTION</h2>
+<p><b>dblink_connect()</b> establishes a connection to a remote PostgreSQL database. The server and database to be contacted are identified through a standard libpq connection string. Optionally, a name can be assigned to the connection. Multiple named connections can be open at once, but only one unnamed connection is permitted at a time. The connection will persist until closed or until the database session is ended.</p>
+<p>The connection string may also be the name of an existing foreign server. It is recommended to use the foreign-data wrapper dblink_fdw when defining the foreign server. See the example below, as well as CREATE SERVER (<b><a href="/docs/linux/man/7-create_server/">CREATE_SERVER</a></b>(7)) and CREATE USER MAPPING (<b><a href="/docs/linux/man/7-create_user_mapping/">CREATE_USER_MAPPING</a></b>(7)).</p> <h2>ARGUMENTS</h2>
+<p><i>connname</i></p>
+<p>The name to use for this connection; if omitted, an unnamed connection is opened, replacing any existing unnamed connection.</p>
+<p><i>connstr</i></p>
+<p>libpq-style connection info string, for example hostaddr=127.0.0.1 port=5432 dbname=mydb user=postgres password=mypasswd options=-csearch_path=. For details see Section 32.1.1. Alternatively, the name of a foreign server.</p> <h2>RETURN VALUE</h2>
+<p>Returns status, which is always OK (since any error causes the function to throw an error instead of returning).</p> <h2>NOTES</h2>
+<p>If untrusted users have access to a database that has not adopted a secure schema usage pattern, begin each session by removing publicly-writable schemas from <i>search_path</i>. One could, for example, add options=-csearch_path= to <i>connstr</i>. This consideration is not specific to dblink; it applies to every interface for executing arbitrary SQL commands.</p>
+<p>The foreign-data wrapper dblink_fdw has an additional Boolean option use_scram_passthrough that controls whether dblink will use the SCRAM pass-through authentication to connect to the remote database. It can be specified for a foreign server or a user mapping. A user mapping setting overrides the foreign server setting. With SCRAM pass-through authentication, dblink uses SCRAM-hashed secrets instead of plain-text user passwords to connect to the remote server. This avoids storing plain-text user passwords in PostgreSQL system catalogs. See the documentation of the equivalent use_scram_passthrough option of postgres_fdw for further details and restrictions.</p>
+<p>Only superusers may use <b>dblink_connect</b> to create connections that use neither password authentication, SCRAM pass-through, nor GSSAPI-authentication. If non-superusers need this capability, use <b>dblink_connect_u</b> instead.</p>
+<p>It is unwise to choose connection names that contain equal signs, as this opens a risk of confusion with connection info strings in other dblink functions.</p> <h2>EXAMPLES</h2> <pre>SELECT dblink_connect('dbname=postgres options=-csearch_path=');
  dblink_connect
 ----------------
  OK
 (1 row)
-SELECT dblink_connect('myconn', 'dbname=postgres');
+SELECT dblink_connect('myconn', 'dbname=postgres options=-csearch_path=');
  dblink_connect
 ----------------
  OK
 (1 row)
 -- FOREIGN DATA WRAPPER functionality
--- Note: local connection must require password authentication for this to work properly
--- Otherwise, you will receive the following error from dblink_connect():
--- ----------------------------------------------------------------------
--- ERROR: password is required
--- DETAIL: Non-superuser cannot connect if the server does not request a password.
--- HINT: Target server's authentication method must be changed.
-CREATE USER dblink_regression_test WITH PASSWORD 'secret';
-CREATE FOREIGN DATA WRAPPER postgresql VALIDATOR postgresql_fdw_validator;
-CREATE SERVER fdtest FOREIGN DATA WRAPPER postgresql OPTIONS (hostaddr '127.0.0.1', dbname 'contrib_regression');
-CREATE USER MAPPING FOR dblink_regression_test SERVER fdtest OPTIONS (user 'dblink_regression_test', password 'secret');
-GRANT USAGE ON FOREIGN SERVER fdtest TO dblink_regression_test;
-GRANT SELECT ON TABLE foo TO dblink_regression_test;
+-- Note: local connections that don't use SCRAM pass-through require password
+--       authentication for this to work properly. Otherwise, you will receive
+--       the following error from dblink_connect():
+--       ERROR:  password is required
+--       DETAIL:  Non-superuser cannot connect if the server does not request a password.
+--       HINT:  Target server's authentication method must be changed.
+CREATE SERVER fdtest FOREIGN DATA WRAPPER dblink_fdw OPTIONS (hostaddr '127.0.0.1', dbname 'contrib_regression');
+CREATE USER regress_dblink_user WITH PASSWORD 'secret';
+CREATE USER MAPPING FOR regress_dblink_user SERVER fdtest OPTIONS (user 'regress_dblink_user', password 'secret');
+GRANT USAGE ON FOREIGN SERVER fdtest TO regress_dblink_user;
+GRANT SELECT ON TABLE foo TO regress_dblink_user;
 \set ORIGINAL_USER :USER
-\c - dblink_regression_test
+\c - regress_dblink_user
 SELECT dblink_connect('myconn', 'fdtest');
  dblink_connect
 ----------------
  OK
 (1 row)
-SELECT * FROM dblink('myconn','SELECT * FROM foo') AS t(a int, b text, c text[]);
- a | b | c
+SELECT * FROM dblink('myconn', 'SELECT * FROM foo') AS t(a int, b text, c text[]);
+ a  | b |       c
 ----+---+---------------
   0 | a | {a0,b0,c0}
   1 | b | {a1,b1,c1}
@@ -78,11 +66,8 @@ SELECT * FROM dblink('myconn','SELECT * FROM foo') AS t(a int, b text, c text[])
  10 | k | {a10,b10,c10}
 (11 rows)
 \c - :ORIGINAL_USER
-REVOKE USAGE ON FOREIGN SERVER fdtest FROM dblink_regression_test;
-REVOKE SELECT ON TABLE foo FROM dblink_regression_test;
-DROP USER MAPPING FOR dblink_regression_test SERVER fdtest;
-DROP USER dblink_regression_test;
-DROP SERVER fdtest;
-DROP FOREIGN DATA WRAPPER postgresql;
-</code></pre>
- </dd></dl>
+REVOKE USAGE ON FOREIGN SERVER fdtest FROM regress_dblink_user;
+REVOKE SELECT ON TABLE foo FROM regress_dblink_user;
+DROP USER MAPPING FOR regress_dblink_user SERVER fdtest;
+DROP USER regress_dblink_user;
+DROP SERVER fdtest;</pre>

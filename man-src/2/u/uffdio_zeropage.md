@@ -4,7 +4,7 @@ name: "uffdio_zeropage"
 section: "2"
 letter: "u"
 url: "/docs/linux/man/2-uffdio_zeropage/"
-description: "UFFDIO_ZEROPAGE – zero out a memory range registered with userfaultfd"
+description: "uffdio_zeropage – zero out a memory range registered with userfaultfd"
 ---
 
 <p>UFFDIO_ZEROPAGE – zero out a memory range registered with userfaultfd</p> <h2>LIBRARY</h2>

@@ -4,196 +4,120 @@ name: "des_cfb64_encrypt"
 section: "3"
 letter: "d"
 url: "/docs/linux/man/3-des_cfb64_encrypt/"
-description: "DES crypto functions –"
+description: "DES_random_key, DES_set_key, DES_key_sched, DES_set_key_checked, DES_set_key_unchecked, DES_set_odd_parity, DES_is_weak_key, DES_ecb_encrypt, DES_ecb2_encrypt, DES_ecb3_encrypt, DES_ncbc_encrypt, DES_cfb_encrypt, DES_ofb_encrypt, DES_pcbc_encrypt, DES_cfb64_encrypt, DES_ofb64_encrypt, DES_xcbc_encrypt, DES_ede2_cbc_encrypt, DES_ede2_cfb64_encrypt, DES_ede2_ofb64_encrypt, DES_ede3_cbc_encrypt, DES_ede3_cfb64_encrypt, DES_ede3_ofb64_encrypt, DES_cbc_cksum, DES_quad_cksum, DES_string_to_key, DES_string_to_2keys, DES_fcrypt, DES_crypt – DES encryption"
 ---
 
-<p>DES crypto functions &#8211; </p>
-<h3>Functions</h3>
-<p>void <code>DES_set_odd_parity</code> (DES_cblock *key) </p>
-<p> int HC_DEPRECATED <code>DES_check_key_parity</code> (DES_cblock *key) </p>
-<p> int <code>DES_is_weak_key</code> (DES_cblock *key) </p>
-<p> int HC_DEPRECATED <code>DES_set_key</code> (DES_cblock *key, DES_key_schedule *ks) </p>
-<p> int <code>DES_set_key_unchecked</code> (DES_cblock *key, DES_key_schedule *ks) </p>
-<p> int <code>DES_set_key_checked</code> (DES_cblock *key, DES_key_schedule *ks) </p>
-<p> int <code>DES_key_sched</code> (DES_cblock *key, DES_key_schedule *ks) </p>
-<p> void <code>DES_encrypt</code> (uint32_t u[2], DES_key_schedule *ks, int encp) </p>
-<p> void <code>DES_ecb_encrypt</code> (DES_cblock *input, DES_cblock *output, DES_key_schedule *ks, int encp) </p>
-<p> void <code>DES_cbc_encrypt</code> (const void *in, void *out, long length, DES_key_schedule *ks, DES_cblock *iv, int encp) </p>
-<p> void <code>DES_pcbc_encrypt</code> (const void *in, void *out, long length, DES_key_schedule *ks, DES_cblock *iv, int encp) </p>
-<p> void <code>DES_ecb3_encrypt</code> (DES_cblock *input, DES_cblock *output, DES_key_schedule *ks1, DES_key_schedule *ks2, DES_key_schedule *ks3, int encp) </p>
-<p> void <code>DES_ede3_cbc_encrypt</code> (const void *in, void *out, long length, DES_key_schedule *ks1, DES_key_schedule *ks2, DES_key_schedule *ks3, DES_cblock *iv, int encp) </p>
-<p> void <code>DES_cfb64_encrypt</code> (const void *in, void *out, long length, DES_key_schedule *ks, DES_cblock *iv, int *num, int encp) </p>
-<p> uint32_t <code>DES_cbc_cksum</code> (const void *in, DES_cblock *output, long length, DES_key_schedule *ks, DES_cblock *iv) </p>
-<p> void <code>DES_string_to_key</code> (const char *str, DES_cblock *key) </p>
-<p> int HC_DEPRECATED <code>DES_new_random_key</code> (DES_cblock *key) </p>
-<p> void HC_DEPRECATED <code>DES_init_random_number_generator</code> (DES_cblock *seed) </p>
-<p> void HC_DEPRECATED <code>DES_random_key</code> (DES_cblock *key) </p>
-<h2>Detailed Description</h2>
-<p>See the <code>DES -- Data Encryption Standard crypto interface</code> for description and examples.</p>
-<h2>Function Documentation</h2>
-<h3>uint32_t DES_cbc_cksum (const void *in, DES_cblock *output, longlength, DES_key_schedule *ks, DES_cblock *iv)</h3>
-<p>Crete a checksum using DES in CBC encryption mode. This mode is only used for Kerberos 4, and it should stay that way. </p>
-<p> The IV must always be diffrent for diffrent input data blocks. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>in</i> data to checksum<br/>
- <i>output</i> the checksum<br/>
- <i>length</i> length of data<br/>
- <i>ks</i> key schedule to use<br/>
- <i>iv</i> initial vector to use</dd></dl>
-<h3>void DES_cbc_encrypt (const void *in, void *out, longlength, DES_key_schedule *ks, DES_cblock *iv, intencp)</h3>
-<p>Encrypt/decrypt a block using DES in Chain Block Cipher mode (cbc). </p>
-<p> The IV must always be diffrent for diffrent input data blocks. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>in</i> data to encrypt<br/>
- <i>out</i> data to encrypt<br/>
- <i>length</i> length of data<br/>
- <i>ks</i> key schedule to use<br/>
- <i>iv</i> initial vector to use<br/>
- <i>encp</i> if non zero, encrypt. if zero, decrypt.</dd></dl>
-<h3>void DES_cfb64_encrypt (const void *in, void *out, longlength, DES_key_schedule *ks, DES_cblock *iv, int *num, intencp)</h3>
-<p>Encrypt/decrypt using DES in cipher feedback mode with 64 bit feedback. </p>
-<p> The IV must always be diffrent for diffrent input data blocks. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>in</i> data to encrypt<br/>
- <i>out</i> data to encrypt<br/>
- <i>length</i> length of data<br/>
- <i>ks</i> key schedule to use<br/>
- <i>iv</i> initial vector to use<br/>
- <i>num</i> offset into in cipher block encryption/decryption stop last time.<br/>
- <i>encp</i> if non zero, encrypt. if zero, decrypt.</dd></dl>
-<h3>int HC_DEPRECATED DES_check_key_parity (DES_cblock *key)</h3>
-<p>Check if the key have correct parity. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>key</i> key to check the parity.</dd></dl>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>1 on success, 0 on failure.</dd></dl>
-<h3>void DES_ecb3_encrypt (DES_cblock *input, DES_cblock *output, DES_key_schedule *ks1, DES_key_schedule *ks2, DES_key_schedule *ks3, intencp)</h3>
-<p>Encrypt/decrypt a block using triple DES using EDE mode, encrypt/decrypt/encrypt. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>input</i> data to encrypt<br/>
- <i>output</i> data to encrypt<br/>
- <i>ks1</i> key schedule to use<br/>
- <i>ks2</i> key schedule to use<br/>
- <i>ks3</i> key schedule to use<br/>
- <i>encp</i> if non zero, encrypt. if zero, decrypt.</dd></dl>
-<h3>void DES_ecb_encrypt (DES_cblock *input, DES_cblock *output, DES_key_schedule *ks, intencp)</h3>
-<p>Encrypt/decrypt a block using DES. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>input</i> data to encrypt<br/>
- <i>output</i> data to encrypt<br/>
- <i>ks</i> key schedule to use<br/>
- <i>encp</i> if non zero, encrypt. if zero, decrypt.</dd></dl>
-<h3>void DES_ede3_cbc_encrypt (const void *in, void *out, longlength, DES_key_schedule *ks1, DES_key_schedule *ks2, DES_key_schedule *ks3, DES_cblock *iv, intencp)</h3>
-<p>Encrypt/decrypt using Triple DES in Chain Block Cipher mode (cbc). </p>
-<p> The IV must always be diffrent for diffrent input data blocks. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>in</i> data to encrypt<br/>
- <i>out</i> data to encrypt<br/>
- <i>length</i> length of data<br/>
- <i>ks1</i> key schedule to use<br/>
- <i>ks2</i> key schedule to use<br/>
- <i>ks3</i> key schedule to use<br/>
- <i>iv</i> initial vector to use<br/>
- <i>encp</i> if non zero, encrypt. if zero, decrypt.</dd></dl>
-<h3>void DES_encrypt (uint32_tu[2], DES_key_schedule *ks, intencp)</h3>
-<p>Encrypt/decrypt a block using DES. Also called ECB mode </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>u</i> data to encrypt<br/>
- <i>ks</i> key schedule to use<br/>
- <i>encp</i> if non zero, encrypt. if zero, decrypt.</dd></dl>
-<h3>void HC_DEPRECATED DES_init_random_number_generator (DES_cblock *seed)</h3>
-<p>Seed the random number generator. Deprecated, use <code>RAND -- random number</code> </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>seed</i> a seed to seed that random number generate with.</dd></dl>
-<h3>int DES_is_weak_key (DES_cblock *key)</h3>
-<p>Checks if the key is any of the weaks keys that makes DES attacks trival. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>key</i> key to check.</dd></dl>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>1 if the key is weak, 0 otherwise.</dd></dl>
-<h3>int DES_key_sched (DES_cblock *key, DES_key_schedule *ks)</h3>
-<p>Compatibility function for eay libdes, works just like <code>DES_set_key_checked()</code>. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>key</i> a key to initialize the key schedule with.<br/>
- <i>ks</i> a key schedule to initialize.</dd></dl>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>0 on success, -1 on invalid parity, -2 on weak key.</dd></dl>
-<h3>int HC_DEPRECATED DES_new_random_key (DES_cblock *key)</h3>
-<p>Generate a random des key using a random block, fixup parity and skip weak keys. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>key</i> is set to a random key.</dd></dl>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>0 on success, non zero on random number generator failure.</dd></dl>
-<h3>void DES_pcbc_encrypt (const void *in, void *out, longlength, DES_key_schedule *ks, DES_cblock *iv, intencp)</h3>
-<p>Encrypt/decrypt a block using DES in Propagating Cipher Block Chaining mode. This mode is only used for Kerberos 4, and it should stay that way. </p>
-<p> The IV must always be diffrent for diffrent input data blocks. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>in</i> data to encrypt<br/>
- <i>out</i> data to encrypt<br/>
- <i>length</i> length of data<br/>
- <i>ks</i> key schedule to use<br/>
- <i>iv</i> initial vector to use<br/>
- <i>encp</i> if non zero, encrypt. if zero, decrypt.</dd></dl>
-<h3>void HC_DEPRECATED DES_random_key (DES_cblock *key)</h3>
-<p>Generate a random key, deprecated since it doesn&#8217;t return an error code, use <code>DES_new_random_key()</code>. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>key</i> is set to a random key.</dd></dl>
-<h3>int HC_DEPRECATED DES_set_key (DES_cblock *key, DES_key_schedule *ks)</h3>
-<p>Setup a des key schedule from a key. Deprecated function, use <code>DES_set_key_unchecked()</code> or <code>DES_set_key_checked()</code> instead. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>key</i> a key to initialize the key schedule with.<br/>
- <i>ks</i> a key schedule to initialize.</dd></dl>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>0 on success</dd></dl>
-<h3>int DES_set_key_checked (DES_cblock *key, DES_key_schedule *ks)</h3>
-<p>Just like <code>DES_set_key_unchecked()</code> except checking that the key is not weak for or have correct parity. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>key</i> a key to initialize the key schedule with.<br/>
- <i>ks</i> a key schedule to initialize.</dd></dl>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>0 on success, -1 on invalid parity, -2 on weak key.</dd></dl>
-<h3>int DES_set_key_unchecked (DES_cblock *key, DES_key_schedule *ks)</h3>
-<p>Setup a des key schedule from a key. The key is no longer needed after this transaction and can cleared. </p>
-<p> Does NOT check that the key is weak for or have wrong parity. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>key</i> a key to initialize the key schedule with.<br/>
- <i>ks</i> a key schedule to initialize.</dd></dl>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>0 on success</dd></dl>
-<h3>void DES_set_odd_parity (DES_cblock *key)</h3>
-<p>Set the parity of the key block, used to generate a des key from a random key. See <code>DES key generation</code>. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>key</i> key to fixup the parity for.</dd></dl>
-<h3>void DES_string_to_key (const char *str, DES_cblock *key)</h3>
-<p>Convert a string to a DES key. Use something like <code>PKCS5_PBKDF2_HMAC_SHA1()</code> to create key from passwords. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>str</i> The string to convert to a key<br/>
- <i>key</i> the resulting key</dd></dl>
-<h2>Author</h2>
-<p>Generated automatically by Doxygen for Heimdal crypto library from the source code.</p>
+<p>DES_random_key, DES_set_key, DES_key_sched, DES_set_key_checked, DES_set_key_unchecked, DES_set_odd_parity, DES_is_weak_key, DES_ecb_encrypt, DES_ecb2_encrypt, DES_ecb3_encrypt, DES_ncbc_encrypt, DES_cfb_encrypt, DES_ofb_encrypt, DES_pcbc_encrypt, DES_cfb64_encrypt, DES_ofb64_encrypt, DES_xcbc_encrypt, DES_ede2_cbc_encrypt, DES_ede2_cfb64_encrypt, DES_ede2_ofb64_encrypt, DES_ede3_cbc_encrypt, DES_ede3_cfb64_encrypt, DES_ede3_ofb64_encrypt, DES_cbc_cksum, DES_quad_cksum, DES_string_to_key, DES_string_to_2keys, DES_fcrypt, DES_crypt - DES encryption</p> <h2>SYNOPSIS</h2>
+<pre><code> #include &lt;openssl/des.h&gt;</code></pre><p>The following functions have been deprecated since OpenSSL 3.0, and can be hidden entirely by defining OPENSSL_API_COMPAT with a suitable version value, see openssl_user_macros(7):</p><pre><code> void DES_random_key(DES_cblock *ret);
+ int DES_set_key(const_DES_cblock *key, DES_key_schedule *schedule);
+ int DES_key_sched(const_DES_cblock *key, DES_key_schedule *schedule);
+ int DES_set_key_checked(const_DES_cblock *key, DES_key_schedule *schedule);
+ void DES_set_key_unchecked(const_DES_cblock *key, DES_key_schedule *schedule);
+ void DES_set_odd_parity(DES_cblock *key);
+ int DES_is_weak_key(const_DES_cblock *key);
+ void DES_ecb_encrypt(const_DES_cblock *input, DES_cblock *output,
+                      DES_key_schedule *ks, int enc);
+ void DES_ecb2_encrypt(const_DES_cblock *input, DES_cblock *output,
+                       DES_key_schedule *ks1, DES_key_schedule *ks2, int enc);
+ void DES_ecb3_encrypt(const_DES_cblock *input, DES_cblock *output,
+                       DES_key_schedule *ks1, DES_key_schedule *ks2,
+                       DES_key_schedule *ks3, int enc);
+ void DES_ncbc_encrypt(const unsigned char *input, unsigned char *output,
+                       long length, DES_key_schedule *schedule, DES_cblock *ivec,
+                       int enc);
+ void DES_cfb_encrypt(const unsigned char *in, unsigned char *out,
+                      int numbits, long length, DES_key_schedule *schedule,
+                      DES_cblock *ivec, int enc);
+ void DES_ofb_encrypt(const unsigned char *in, unsigned char *out,
+                      int numbits, long length, DES_key_schedule *schedule,
+                      DES_cblock *ivec);
+ void DES_pcbc_encrypt(const unsigned char *input, unsigned char *output,
+                       long length, DES_key_schedule *schedule, DES_cblock *ivec,
+                       int enc);
+ void DES_cfb64_encrypt(const unsigned char *in, unsigned char *out,
+                        long length, DES_key_schedule *schedule, DES_cblock *ivec,
+                        int *num, int enc);
+ void DES_ofb64_encrypt(const unsigned char *in, unsigned char *out,
+                        long length, DES_key_schedule *schedule, DES_cblock *ivec,
+                        int *num);
+ void DES_xcbc_encrypt(const unsigned char *input, unsigned char *output,
+                       long length, DES_key_schedule *schedule, DES_cblock *ivec,
+                       const_DES_cblock *inw, const_DES_cblock *outw, int enc);
+ void DES_ede2_cbc_encrypt(const unsigned char *input, unsigned char *output,
+                           long length, DES_key_schedule *ks1,
+                           DES_key_schedule *ks2, DES_cblock *ivec, int enc);
+ void DES_ede2_cfb64_encrypt(const unsigned char *in, unsigned char *out,
+                             long length, DES_key_schedule *ks1,
+                             DES_key_schedule *ks2, DES_cblock *ivec,
+                             int *num, int enc);
+ void DES_ede2_ofb64_encrypt(const unsigned char *in, unsigned char *out,
+                             long length, DES_key_schedule *ks1,
+                             DES_key_schedule *ks2, DES_cblock *ivec, int *num);
+ void DES_ede3_cbc_encrypt(const unsigned char *input, unsigned char *output,
+                           long length, DES_key_schedule *ks1,
+                           DES_key_schedule *ks2, DES_key_schedule *ks3,
+                           DES_cblock *ivec, int enc);
+ void DES_ede3_cfb64_encrypt(const unsigned char *in, unsigned char *out,
+                             long length, DES_key_schedule *ks1,
+                             DES_key_schedule *ks2, DES_key_schedule *ks3,
+                             DES_cblock *ivec, int *num, int enc);
+ void DES_ede3_ofb64_encrypt(const unsigned char *in, unsigned char *out,
+                             long length, DES_key_schedule *ks1,
+                             DES_key_schedule *ks2, DES_key_schedule *ks3,
+                             DES_cblock *ivec, int *num);
+ DES_LONG DES_cbc_cksum(const unsigned char *input, DES_cblock *output,
+                        long length, DES_key_schedule *schedule,
+                        const_DES_cblock *ivec);
+ DES_LONG DES_quad_cksum(const unsigned char *input, DES_cblock output[],
+                         long length, int out_count, DES_cblock *seed);
+ void DES_string_to_key(const char *str, DES_cblock *key);
+ void DES_string_to_2keys(const char *str, DES_cblock *key1, DES_cblock *key2);
+ char *DES_fcrypt(const char *buf, const char *salt, char *ret);
+ char *DES_crypt(const char *buf, const char *salt);</code></pre><h2>DESCRIPTION</h2>
+<p>All of the functions described on this page are deprecated. Applications should instead use <b>EVP_EncryptInit_ex</b>(3), <b>EVP_EncryptUpdate</b>(3) and <b>EVP_EncryptFinal_ex</b>(3) or the equivalently named decrypt functions.</p>
+<p>This library contains a fast implementation of the DES encryption algorithm.</p>
+<p>There are two phases to the use of DES encryption. The first is the generation of a <i>DES_key_schedule</i> from a key, the second is the actual encryption. A DES key is of type <i>DES_cblock</i>. This type consists of 8 bytes with odd parity. The least significant bit in each byte is the parity bit. The key schedule is an expanded form of the key; it is used to speed the encryption process.</p>
+<p><b>DES_random_key()</b> generates a random key. The random generator must be seeded when calling this function. If the automatic seeding or reseeding of the OpenSSL CSPRNG fails due to external circumstances (see <b>RAND</b>(7)), the operation will fail. If the function fails, 0 is returned.</p>
+<p>Before a DES key can be used, it must be converted into the architecture dependent <i>DES_key_schedule</i> via the <b>DES_set_key_checked()</b> or <b>DES_set_key_unchecked()</b> function.</p>
+<p><b>DES_set_key_checked()</b> will check that the key passed is of odd parity and is not a weak or semi-weak key. If the parity is wrong, then -1 is returned. If the key is a weak key, then -2 is returned. If an error is returned, the key schedule is not generated.</p>
+<p><b>DES_set_key()</b> works like <b>DES_set_key_checked()</b> and remains for backward compatibility.</p>
+<p><b>DES_set_odd_parity()</b> sets the parity of the passed <i>key</i> to odd.</p>
+<p><b>DES_is_weak_key()</b> returns 1 if the passed key is a weak key, 0 if it is ok.</p>
+<p>The following routines mostly operate on an input and output stream of <i>DES_cblock</i>s.</p>
+<p><b>DES_ecb_encrypt()</b> is the basic DES encryption routine that encrypts or decrypts a single 8-byte <i>DES_cblock</i> in <i>electronic code book</i> (ECB) mode. It always transforms the input data, pointed to by <i>input</i>, into the output data, pointed to by the <i>output</i> argument. If the <i>encrypt</i> argument is nonzero (DES_ENCRYPT), the <i>input</i> (cleartext) is encrypted in to the <i>output</i> (ciphertext) using the key_schedule specified by the <i>schedule</i> argument, previously set via <i>DES_set_key</i>. If <i>encrypt</i> is zero (DES_DECRYPT), the <i>input</i> (now ciphertext) is decrypted into the <i>output</i> (now cleartext). Input and output may overlap. <b>DES_ecb_encrypt()</b> does not return a value.</p>
+<p><b>DES_ecb3_encrypt()</b> encrypts/decrypts the <i>input</i> block by using three-key Triple-DES encryption in ECB mode. This involves encrypting the input with <i>ks1</i>, decrypting with the key schedule <i>ks2</i>, and then encrypting with <i>ks3</i>. This routine greatly reduces the chances of brute force breaking of DES and has the advantage of if <i>ks1</i>, <i>ks2</i> and <i>ks3</i> are the same, it is equivalent to just encryption using ECB mode and <i>ks1</i> as the key.</p>
+<p>The macro <b>DES_ecb2_encrypt()</b> is provided to perform two-key Triple-DES encryption by using <i>ks1</i> for the final encryption.</p>
+<p><b>DES_ncbc_encrypt()</b> encrypts/decrypts using the <i>cipher-block-chaining</i> (CBC) mode of DES. If the <i>encrypt</i> argument is nonzero, the routine cipher-block-chain encrypts the cleartext data pointed to by the <i>input</i> argument into the ciphertext pointed to by the <i>output</i> argument, using the key schedule provided by the <i>schedule</i> argument, and initialization vector provided by the <i>ivec</i> argument. If the <i>length</i> argument is not an integral multiple of eight bytes, the last block is copied to a temporary area and zero filled. The output is always an integral multiple of eight bytes.</p>
+<p><b>DES_xcbc_encrypt()</b> is RSA's DESX mode of DES. It uses <i>inw</i> and <i>outw</i> to 'whiten' the encryption. <i>inw</i> and <i>outw</i> are secret (unlike the iv) and are as such, part of the key. So the key is sort of 24 bytes. This is much better than CBC DES.</p>
+<p><b>DES_ede3_cbc_encrypt()</b> implements outer triple CBC DES encryption with three keys. This means that each DES operation inside the CBC mode is &quot;C=E(ks3,D(ks2,E(ks1,M)))&quot;. This mode is used by SSL.</p>
+<p>The <b>DES_ede2_cbc_encrypt()</b> macro implements two-key Triple-DES by reusing <i>ks1</i> for the final encryption. &quot;C=E(ks1,D(ks2,E(ks1,M)))&quot;. This form of Triple-DES is used by the RSAREF library.</p>
+<p><b>DES_pcbc_encrypt()</b> encrypts/decrypts using the propagating cipher block chaining mode used by Kerberos v4. Its parameters are the same as <b>DES_ncbc_encrypt()</b>.</p>
+<p><b>DES_cfb_encrypt()</b> encrypts/decrypts using cipher feedback mode. This method takes an array of characters as input and outputs an array of characters. It does not require any padding to 8 character groups. Note: the <i>ivec</i> variable is changed and the new changed value needs to be passed to the next call to this function. Since this function runs a complete DES ECB encryption per <i>numbits</i>, this function is only suggested for use when sending a small number of characters.</p>
+<p><b>DES_cfb64_encrypt()</b> implements CFB mode of DES with 64-bit feedback. Why is this useful you ask? Because this routine will allow you to encrypt an arbitrary number of bytes, without 8 byte padding. Each call to this routine will encrypt the input bytes to output and then update ivec and num. num contains 'how far' we are though ivec. If this does not make much sense, read more about CFB mode of DES.</p>
+<p><b>DES_ede3_cfb64_encrypt()</b> and <b>DES_ede2_cfb64_encrypt()</b> is the same as <b>DES_cfb64_encrypt()</b> except that Triple-DES is used.</p>
+<p><b>DES_ofb_encrypt()</b> encrypts using output feedback mode. This method takes an array of characters as input and outputs an array of characters. It does not require any padding to 8 character groups. Note: the <i>ivec</i> variable is changed and the new changed value needs to be passed to the next call to this function. Since this function runs a complete DES ECB encryption per <i>numbits</i>, this function is only suggested for use when sending a small number of characters.</p>
+<p><b>DES_ofb64_encrypt()</b> is the same as <b>DES_cfb64_encrypt()</b> using Output Feed Back mode.</p>
+<p><b>DES_ede3_ofb64_encrypt()</b> and <b>DES_ede2_ofb64_encrypt()</b> is the same as <b>DES_ofb64_encrypt()</b>, using Triple-DES.</p>
+<p>The following functions are included in the DES library for compatibility with the MIT Kerberos library.</p>
+<p><b>DES_cbc_cksum()</b> produces an 8 byte checksum based on the input stream (via CBC encryption). The last 4 bytes of the checksum are returned and the complete 8 bytes are placed in <i>output</i>. This function is used by Kerberos v4. Other applications should use <b>EVP_DigestInit</b>(3) etc. instead.</p>
+<p><b>DES_quad_cksum()</b> is a Kerberos v4 function. It returns a 4 byte checksum from the input bytes. The algorithm can be iterated over the input, depending on <i>out_count</i>, 1, 2, 3 or 4 times. If <i>output</i> is non-NULL, the 8 bytes generated by each pass are written into <i>output</i>.</p>
+<p>The following are DES-based transformations:</p>
+<p><b>DES_fcrypt()</b> is a fast version of the Unix <b><a href="/docs/linux/man/3-crypt/">crypt</a></b>(3) function. This version takes only a small amount of space relative to other fast <b>crypt()</b> implementations. This is different to the normal <b>crypt()</b> in that the third parameter is the buffer that the return value is written into. It needs to be at least 14 bytes long. This function is thread safe, unlike the normal <b>crypt()</b>.</p>
+<p><b>DES_crypt()</b> is a faster replacement for the normal system <b>crypt()</b>. This function calls <b>DES_fcrypt()</b> with a static array passed as the third parameter. This mostly emulates the normal non-thread-safe semantics of <b><a href="/docs/linux/man/3-crypt/">crypt</a></b>(3). The <b>salt</b> must be two ASCII characters.</p>
+<p>The values returned by <b>DES_fcrypt()</b> and <b>DES_crypt()</b> are terminated by NUL character.</p>
+<p><b>DES_enc_write()</b> writes <i>len</i> bytes to file descriptor <i>fd</i> from buffer <i>buf</i>. The data is encrypted via <i>pcbc_encrypt</i> (default) using <i>sched</i> for the key and <i>iv</i> as a starting vector. The actual data send down <i>fd</i> consists of 4 bytes (in network byte order) containing the length of the following encrypted data. The encrypted data then follows, padded with random data out to a multiple of 8 bytes.</p> <h2>BUGS</h2>
+<p><b>DES_cbc_encrypt()</b> does not modify <b>ivec</b>; use <b>DES_ncbc_encrypt()</b> instead.</p>
+<p><b>DES_cfb_encrypt()</b> and <b>DES_ofb_encrypt()</b> operates on input of 8 bits. What this means is that if you set numbits to 12, and length to 2, the first 12 bits will come from the 1st input byte and the low half of the second input byte. The second 12 bits will have the low 8 bits taken from the 3rd input byte and the top 4 bits taken from the 4th input byte. The same holds for output. This function has been implemented this way because most people will be using a multiple of 8 and because once you get into pulling bytes input bytes apart things get ugly!</p>
+<p><b>DES_string_to_key()</b> is available for backward compatibility with the MIT library. New applications should use a cryptographic hash function. The same applies for <b>DES_string_to_2key()</b>.</p> <h2>NOTES</h2>
+<p>The <b>des</b> library was written to be source code compatible with the MIT Kerberos library.</p>
+<p>Applications should use the higher level functions <b>EVP_EncryptInit</b>(3) etc. instead of calling these functions directly.</p>
+<p>Single-key DES is insecure due to its short key size. ECB mode is not suitable for most applications; see <b>des_modes</b>(7).</p> <h2>RETURN VALUES</h2>
+<p><b>DES_set_key()</b>, <b>DES_key_sched()</b>, and <b>DES_set_key_checked()</b> return 0 on success or negative values on error.</p>
+<p><b>DES_is_weak_key()</b> returns 1 if the passed key is a weak key, 0 if it is ok.</p>
+<p><b>DES_cbc_cksum()</b> and <b>DES_quad_cksum()</b> return 4-byte integer representing the last 4 bytes of the checksum of the input.</p>
+<p><b>DES_fcrypt()</b> returns a pointer to the caller-provided buffer and <b>DES_crypt()</b> - to a static buffer on success; otherwise they return NULL.</p> <h2>SEE ALSO</h2>
+<p><b>des_modes</b>(7), <b>EVP_EncryptInit</b>(3)</p> <h2>HISTORY</h2>
+<p>All of these functions were deprecated in OpenSSL 3.0.</p>
+<p>The requirement that the <b>salt</b> parameter to <b>DES_crypt()</b> and <b>DES_fcrypt()</b> be two ASCII characters was first enforced in OpenSSL 1.1.0. Previous versions tried to use the letter uppercase <b>A</b> if both character were not present, and could crash when given non-ASCII on some platforms.</p> <h2>COPYRIGHT</h2>
+<p>Copyright 2000-2020 The OpenSSL Project Authors. All Rights Reserved.</p>
+<p>Licensed under the Apache License 2.0 (the &quot;License&quot;). You may not use this file except in compliance with the License. You can obtain a copy in the file LICENSE in the source distribution or at &lt;https://www.openssl.org/source/license.html&gt;.</p>
