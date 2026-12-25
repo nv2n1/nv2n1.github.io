@@ -51523,7 +51523,7 @@
 {"id": 346422, "section": "8", "name": "nutop", "url": "/docs/linux/man/8-nutop/", "title": "nutop(8)", "description": "nutop – display top NUFW Users"}
 {"id": 346423, "section": "8", "name": "nuttcp", "url": "/docs/linux/man/8-nuttcp/", "title": "nuttcp(8)", "description": "nuttcp – network performance measurement tool"}
 {"id": 346424, "section": "8", "name": "nutups_cgi_script_selinux", "url": "/docs/linux/man/8-nutups_cgi_script_selinux/", "title": "nutups_cgi_script_selinux(8)", "description": "nutups_cgi_script_selinux – Security Enhanced Linux Policy for the nutups_cgi_script processes"}
-{"id": 346425, "section": "8", "name": "nutupsdrv", "url": "/docs/linux/man/8-nutupsdrv/", "title": "nutupsdrv(8)", "description": "nutupsdrv – generic manual for unified NUT drivers"}
+{"id": 346425, "section": "8", "name": "nutupsdrv", "url": "/docs/linux/man/8-nutupsdrv/", "title": "nutupsdrv(8)", "description": "nutupsdrv – Generic manual for unified NUT drivers"}
 {"id": 346426, "section": "8", "name": "nwbocreate", "url": "/docs/linux/man/8-nwbocreate/", "title": "nwbocreate(8)", "description": "nwbocreate – Create a NetWare Bindery Object"}
 {"id": 346427, "section": "8", "name": "nwborm", "url": "/docs/linux/man/8-nwborm/", "title": "nwborm(8)", "description": "nwborm – Remove a NetWare Bindery Object"}
 {"id": 346428, "section": "8", "name": "nwbpadd", "url": "/docs/linux/man/8-nwbpadd/", "title": "nwbpadd(8)", "description": "nwbpadd – Set the value of a NetWare Bindery Property"}
@@ -51845,7 +51845,7 @@
 {"id": 346745, "section": "8", "name": "plmpower", "url": "/docs/linux/man/8-plmpower/", "title": "plmpower(8)", "description": "plmpower – control Insteon/X10 devices via SmartLabs PLM 2412S"}
 {"id": 346746, "section": "8", "name": "plotnetcfg", "url": "/docs/linux/man/8-plotnetcfg/", "title": "plotnetcfg(8)", "description": "plotnetcfg – plot diagram of network configuration"}
 {"id": 346747, "section": "8", "name": "pluginviewer", "url": "/docs/linux/man/8-pluginviewer/", "title": "pluginviewer(8)", "description": "pluginviewer – list loadable SASL plugins and their properties"}
-{"id": 346748, "section": "8", "name": "pluto", "url": "/docs/linux/man/8-pluto/", "title": "pluto(8)", "description": "ipsec_pluto, ipsec_whack, pluto – ipsec whack : IPsec IKE keying daemon and control interface"}
+{"id": 346748, "section": "8", "name": "pluto", "url": "/docs/linux/man/8-pluto/", "title": "pluto(8)", "description": "ipsec-pluto, pluto – Internet Key Exchange daemon"}
 {"id": 346749, "section": "8", "name": "plymouth", "url": "/docs/linux/man/8-plymouth/", "title": "plymouth(8)", "description": "plymouth – A graphical boot system and logger"}
 {"id": 346750, "section": "8", "name": "plymouth_selinux", "url": "/docs/linux/man/8-plymouth_selinux/", "title": "plymouth_selinux(8)", "description": "plymouth_selinux – Security Enhanced Linux Policy for the plymouth processes"}
 {"id": 346751, "section": "8", "name": "plymouthd", "url": "/docs/linux/man/8-plymouthd/", "title": "plymouthd(8)", "description": "plymouthd – The plymouth daemon"}
@@ -51864,7 +51864,7 @@
 {"id": 346764, "section": "8", "name": "policykit_selinux", "url": "/docs/linux/man/8-policykit_selinux/", "title": "policykit_selinux(8)", "description": "policykit_selinux – Security Enhanced Linux Policy for the policykit processes"}
 {"id": 346765, "section": "8", "name": "polipo_selinux", "url": "/docs/linux/man/8-polipo_selinux/", "title": "polipo_selinux(8)", "description": "polipo_selinux – Security Enhanced Linux Policy for the polipo processes"}
 {"id": 346766, "section": "8", "name": "polipo_session_selinux", "url": "/docs/linux/man/8-polipo_session_selinux/", "title": "polipo_session_selinux(8)", "description": "polipo_session_selinux – Security Enhanced Linux Policy for the polipo_session processes"}
-{"id": 346767, "section": "8", "name": "polkit", "url": "/docs/linux/man/8-polkit/", "title": "polkit(8)", "description": "polkit – Authorization Framework"}
+{"id": 346767, "section": "8", "name": "polkit", "url": "/docs/linux/man/8-polkit/", "title": "polkit(8)", "description": "polkit – Authorization Manager"}
 {"id": 346768, "section": "8", "name": "polkitd", "url": "/docs/linux/man/8-polkitd/", "title": "polkitd(8)", "description": "polkitd – PolicyKit daemon"}
 {"id": 346769, "section": "8", "name": "popcon-largest-unused", "url": "/docs/linux/man/8-popcon-largest-unused/", "title": "popcon-largest-unused(8)", "description": ""}
 {"id": 346770, "section": "8", "name": "popper", "url": "/docs/linux/man/8-popper/", "title": "popper(8)", "description": "popper – POP3 server"}
