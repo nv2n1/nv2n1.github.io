@@ -7,34 +7,34 @@ url: "/docs/linux/man/8-cupsdisable/"
 description: "cupsdisable, cupsenable – stop/start printers and classes"
 ---
 
-<p>cupsdisable, cupsenable &#8211; stop/start printers and classes</p>
-<h2>Synopsis</h2>
-<p><code>cupsdisable</code> [ <code>-E</code> ] [ <code>-U</code> <i>username</i> ] [ <code>-c</code> ] [ <code>-h </code><i>server</i>[<code>:</code><i>port</i>] ] [ <code>-r</code> <i>reason</i> ] [ <code>--hold</code> ] <i>destination(s)</i><br/>
- <code>cupsenable</code> [ <code>-E</code> ] [ <code>-U</code> <i>username</i> ] [ <code>-c</code> ] [ <code>-h </code><i>server</i>[<code>:</code><i>port</i>] ] [ <code>--release</code> ] <i>destination(s)</i></p>
-<h2>Description</h2>
-<p><code>cupsenable</code> starts the named printers or classes while <code>cupsdisable</code> stops the named printers or classes.</p>
-<h2>Options</h2>
+<p>cupsdisable, cupsenable – stop/start printers and classes</p> <h2>SYNOPSIS</h2>
+<pre><code>cupsdisable [ -E ] [ -U username ] [
+    -c ] [ -h server[:port] ] [ -r
+    reason ] [ --hold ] destination(s)
+  
+  cupsenable [ -E ] [ -U username ] [ -c ] [
+    -h server[:port] ] [ --release ]
+    destination(s)</code></pre><h2>DESCRIPTION</h2>
+<p><b>cupsenable</b> starts the named printers or classes while <b>cupsdisable</b> stops the named printers or classes.</p> <h2>OPTIONS</h2>
 <p>The following options may be used:</p>
-<dl>
-<dt><code>-E</code></dt>
-<dd>Forces encryption of the connection to the server.</dd>
-<dt><code>-U </code><i>username</i></dt>
-<dd>Uses the specified username when connecting to the server.</dd>
-<dt><code>-c</code></dt>
-<dd>Cancels all jobs on the named destination.</dd>
-<dt><code>-h </code><i>server</i>[<code>:</code><i>port</i>]</dt>
-<dd>Uses the specified server and port.</dd>
-<dt><code>--hold</code></dt>
-<dd>Holds remaining jobs on the named printer. Useful for allowing the current job to complete before performing maintenance.</dd>
-<dt><code>-r &quot;</code><i>reason</i><code>&quot;</code></dt>
-<dd>Sets the message associated with the stopped state. If no reason is specified then the message is set to &quot;Reason Unknown&quot;.</dd>
-<dt><code>--release</code></dt>
-<dd>Releases pending jobs for printing. Use after running <code>cupsdisable</code> with the <i>--hold</i> option to resume printing.</dd></dl>
-<h2>Conforming To</h2>
-<p>Unlike the System V printing system, CUPS allows printer names to contain any printable character except SPACE, TAB, &quot;/&quot;, or &quot;#&quot;. Also, printer and class names are <i>not</i> case-sensitive. </p>
-<p> The System V versions of these commands are <code>disable</code> and <code>enable</code>, respectively. They have been renamed to avoid conflicts with the <code><a href="/docs/linux/man/1-bash/">bash</a></code>(1) build-in commands of the same names. </p>
-<p> The CUPS versions of <code>disable</code> and <code>enable</code> may ask the user for an access password depending on the printing system configuration. This differs from the System V versions which require the root user to execute these commands.</p>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/8-cupsaccept/">cupsaccept</a></code>(8), <code><a href="/docs/linux/man/8-cupsreject/">cupsreject</a></code>(8), <code><a href="/docs/linux/man/1-cancel/">cancel</a></code>(1), <code><a href="/docs/linux/man/1-lp/">lp</a></code>(1), <code><a href="/docs/linux/man/8-lpadmin/">lpadmin</a></code>(8), <code><a href="/docs/linux/man/1-lpstat/">lpstat</a></code>(1), CUPS Online Help (<a rel="nofollow" href="http://localhost:631/help)">http://localhost:631/help)</a></p>
-<h2>Copyright</h2>
-<p>Copyright &#169; 2021-2022 by OpenPrinting.</p>
+<dl> 
+<dt><b>-E</b></dt> 
+<dd>Forces encryption of the connection to the server.</dd> 
+<dt><b>-U </b><i>username</i></dt> 
+<dd>Uses the specified username when connecting to the server.</dd> 
+<dt><b>-c</b></dt> 
+<dd>Cancels all jobs on the named destination.</dd> 
+<dt><b>-h </b><i>server</i>[<b>:</b><i>port</i>]</dt> 
+<dd>Uses the specified server and port.</dd> 
+<dt><b>--hold</b></dt> 
+<dd>Holds remaining jobs on the named printer. Useful for allowing the current job to complete before performing maintenance.</dd> 
+<dt><b>-r &quot;</b><i>reason</i><b>&quot;</b></dt> 
+<dd>Sets the message associated with the stopped state. If no reason is specified then the message is set to &quot;Reason Unknown&quot;.</dd> 
+<dt><b>--release</b></dt> 
+<dd>Releases pending jobs for printing. Use after running <b>cupsdisable</b> with the <i>--hold</i> option to resume printing.</dd>
+</dl> <h2>CONFORMING TO</h2>
+<p>Unlike the System V printing system, CUPS allows printer names to contain any printable character except SPACE, TAB, &quot;/&quot;, or &quot;#&quot;. Also, printer and class names are <i>not</i> case-sensitive.</p>
+<p>The System V versions of these commands are <b>disable</b> and <b>enable</b>, respectively. They have been renamed to avoid conflicts with the <b><a href="/docs/linux/man/1-bash/">bash</a></b>(1) built-in commands of the same names.</p>
+<p>The CUPS versions of <b>disable</b> and <b>enable</b> may ask the user for an access password depending on the printing system configuration. This differs from the System V versions which require the root user to execute these commands.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/8-cupsaccept/">cupsaccept</a></b>(8), <b><a href="/docs/linux/man/8-cupsreject/">cupsreject</a></b>(8), <b><a href="/docs/linux/man/1-cancel/">cancel</a></b>(1), <b><a href="/docs/linux/man/1-lp/">lp</a></b>(1), <b><a href="/docs/linux/man/8-lpadmin/">lpadmin</a></b>(8), <b><a href="/docs/linux/man/1-lpstat/">lpstat</a></b>(1), CUPS Online Help (http://localhost:631/help)</p> <h2>COPYRIGHT</h2>
+<p>Copyright © 2020-2024 by OpenPrinting.</p>

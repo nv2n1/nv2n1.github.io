@@ -49031,9 +49031,9 @@
 {"id": 343930, "section": "8", "name": "add-apt-key", "url": "/docs/linux/man/8-add-apt-key/", "title": "add-apt-key(8)", "description": "add-apt-key – Command line tool to add GPG keys to the APT keyring"}
 {"id": 343931, "section": "8", "name": "add-shell", "url": "/docs/linux/man/8-add-shell/", "title": "add-shell(8)", "description": "add-shell – add shells to the list of valid login shells"}
 {"id": 343932, "section": "8", "name": "addgnupghome", "url": "/docs/linux/man/8-addgnupghome/", "title": "addgnupghome(8)", "description": "addgnupghome – Create .gnupg home directories"}
-{"id": 343933, "section": "8", "name": "addgroup", "url": "/docs/linux/man/8-addgroup/", "title": "addgroup(8)", "description": "adduser, addgroup – add a user or group to the system"}
+{"id": 343933, "section": "8", "name": "addgroup", "url": "/docs/linux/man/8-addgroup/", "title": "addgroup(8)", "description": "adduser, addgroup – add or manipulate users or groups"}
 {"id": 343934, "section": "8", "name": "addpart", "url": "/docs/linux/man/8-addpart/", "title": "addpart(8)", "description": "addpart – tell the kernel about the existence of a partition"}
-{"id": 343935, "section": "8", "name": "adduser", "url": "/docs/linux/man/8-adduser/", "title": "adduser(8)", "description": "adduser, addgroup – add a user or group to the system"}
+{"id": 343935, "section": "8", "name": "adduser", "url": "/docs/linux/man/8-adduser/", "title": "adduser(8)", "description": "adduser, addgroup – add or manipulate users or groups"}
 {"id": 343936, "section": "8", "name": "adjtimex", "url": "/docs/linux/man/8-adjtimex/", "title": "adjtimex(8)", "description": "adjtimex – display or set the kernel time variables"}
 {"id": 343937, "section": "8", "name": "admin_crontab_selinux", "url": "/docs/linux/man/8-admin_crontab_selinux/", "title": "admin_crontab_selinux(8)", "description": "admin_crontab_selinux – Security Enhanced Linux Policy for the admin_crontab processes"}
 {"id": 343938, "section": "8", "name": "afpd", "url": "/docs/linux/man/8-afpd/", "title": "afpd(8)", "description": "afpd – AppleTalk Filing Protocol daemon"}
@@ -49153,7 +49153,7 @@
 {"id": 344052, "section": "8", "name": "appliance-creator", "url": "/docs/linux/man/8-appliance-creator/", "title": "appliance-creator(8)", "description": "appliance-creator, creates pre-installed appliance images and meta-data."}
 {"id": 344053, "section": "8", "name": "applydeltaiso", "url": "/docs/linux/man/8-applydeltaiso/", "title": "applydeltaiso(8)", "description": "applydeltaiso – reconstruct an iso from the old iso and the deltaiso"}
 {"id": 344054, "section": "8", "name": "applydeltarpm", "url": "/docs/linux/man/8-applydeltarpm/", "title": "applydeltarpm(8)", "description": "applydeltarpm – reconstruct an rpm from a deltarpm"}
-{"id": 344055, "section": "8", "name": "applygnupgdefaults", "url": "/docs/linux/man/8-applygnupgdefaults/", "title": "applygnupgdefaults(8)", "description": "applygnupgdefaults – Run gpgconf –apply-defaults for all users."}
+{"id": 344055, "section": "8", "name": "applygnupgdefaults", "url": "/docs/linux/man/8-applygnupgdefaults/", "title": "applygnupgdefaults(8)", "description": "applygnupgdefaults – Run gpgconf --apply-defaults for all users."}
 {"id": 344056, "section": "8", "name": "apt-cache", "url": "/docs/linux/man/8-apt-cache/", "title": "apt-cache(8)", "description": "apt-cache – query the APT cache"}
 {"id": 344057, "section": "8", "name": "apt-cdrom", "url": "/docs/linux/man/8-apt-cdrom/", "title": "apt-cdrom(8)", "description": "apt-cdrom – APT CD-ROM management utility"}
 {"id": 344058, "section": "8", "name": "apt-clone", "url": "/docs/linux/man/8-apt-clone/", "title": "apt-clone(8)", "description": "apt-clone – manual page for apt-clone 0.2"}
@@ -49547,7 +49547,7 @@
 {"id": 344446, "section": "8", "name": "clock", "url": "/docs/linux/man/8-clock/", "title": "clock(8)", "description": "hwclock – query or set the hardware clock (RTC)"}
 {"id": 344447, "section": "8", "name": "clockdiff", "url": "/docs/linux/man/8-clockdiff/", "title": "clockdiff(8)", "description": "clockdiff – measure clock difference between hosts"}
 {"id": 344448, "section": "8", "name": "clogd_selinux", "url": "/docs/linux/man/8-clogd_selinux/", "title": "clogd_selinux(8)", "description": "clogd_selinux – Security Enhanced Linux Policy for the clogd processes"}
-{"id": 344449, "section": "8", "name": "clone", "url": "/docs/linux/man/8-clone/", "title": "clone(8)", "description": "clone – UPS driver clone"}
+{"id": 344449, "section": "8", "name": "clone", "url": "/docs/linux/man/8-clone/", "title": "clone(8)", "description": "clone – Clone an UPS, treating its outlet as if it were an UPS (with shutdown INSTCMD support)"}
 {"id": 344450, "section": "8", "name": "cloud_init_selinux", "url": "/docs/linux/man/8-cloud_init_selinux/", "title": "cloud_init_selinux(8)", "description": "cloud_init_selinux – Security Enhanced Linux Policy for the cloud_init processes"}
 {"id": 344451, "section": "8", "name": "cluster_selinux", "url": "/docs/linux/man/8-cluster_selinux/", "title": "cluster_selinux(8)", "description": "cluster_selinux – Security Enhanced Linux Policy for the cluster processes"}
 {"id": 344452, "section": "8", "name": "clvmd", "url": "/docs/linux/man/8-clvmd/", "title": "clvmd(8)", "description": "clvmd — cluster LVM daemon"}
@@ -49810,7 +49810,7 @@
 {"id": 344709, "section": "8", "name": "dibbler-server", "url": "/docs/linux/man/8-dibbler-server/", "title": "dibbler-server(8)", "description": "dibbler-server – a portable DHCPv6 server"}
 {"id": 344710, "section": "8", "name": "dictd_selinux", "url": "/docs/linux/man/8-dictd_selinux/", "title": "dictd_selinux(8)", "description": "dictd_selinux – Security Enhanced Linux Policy for the dictd processes"}
 {"id": 344711, "section": "8", "name": "digest_file_auth", "url": "/docs/linux/man/8-digest_file_auth/", "title": "digest_file_auth(8)", "description": "digest_file_auth – File based digest authentication helper for Squid."}
-{"id": 344712, "section": "8", "name": "dirmngr", "url": "/docs/linux/man/8-dirmngr/", "title": "dirmngr(8)", "description": "dirmngr – CRL and OCSP daemon"}
+{"id": 344712, "section": "8", "name": "dirmngr", "url": "/docs/linux/man/8-dirmngr/", "title": "dirmngr(8)", "description": "dirmngr – GnuPG's network access daemon"}
 {"id": 344713, "section": "8", "name": "dirsrv_selinux", "url": "/docs/linux/man/8-dirsrv_selinux/", "title": "dirsrv_selinux(8)", "description": "dirsrv_selinux – Security Enhanced Linux Policy for the dirsrv processes"}
 {"id": 344714, "section": "8", "name": "dirsrv_snmp_selinux", "url": "/docs/linux/man/8-dirsrv_snmp_selinux/", "title": "dirsrv_snmp_selinux(8)", "description": "dirsrv_snmp_selinux – Security Enhanced Linux Policy for the dirsrv_snmp processes"}
 {"id": 344715, "section": "8", "name": "dirsrvadmin_script_selinux", "url": "/docs/linux/man/8-dirsrvadmin_script_selinux/", "title": "dirsrvadmin_script_selinux(8)", "description": "dirsrvadmin_script_selinux – Security Enhanced Linux Policy for the dirsrvadmin_script processes"}
@@ -49916,7 +49916,7 @@
 {"id": 344815, "section": "8", "name": "dspam_script_selinux", "url": "/docs/linux/man/8-dspam_script_selinux/", "title": "dspam_script_selinux(8)", "description": "dspam_script_selinux – Security Enhanced Linux Policy for the dspam_script processes"}
 {"id": 344816, "section": "8", "name": "dspam_selinux", "url": "/docs/linux/man/8-dspam_selinux/", "title": "dspam_selinux(8)", "description": "dspam_selinux – Security Enhanced Linux Policy for the dspam processes"}
 {"id": 344817, "section": "8", "name": "duende", "url": "/docs/linux/man/8-duende/", "title": "duende(8)", "description": "duende – run a child process as a daemon"}
-{"id": 344818, "section": "8", "name": "dummy-ups", "url": "/docs/linux/man/8-dummy-ups/", "title": "dummy-ups(8)", "description": "dummy-ups – Driver for multi-purpose UPS emulation"}
+{"id": 344818, "section": "8", "name": "dummy-ups", "url": "/docs/linux/man/8-dummy-ups/", "title": "dummy-ups(8)", "description": "dummy-ups – Driver for multi-purpose UPS emulation or relay"}
 {"id": 344819, "section": "8", "name": "dump-acct", "url": "/docs/linux/man/8-dump-acct/", "title": "dump-acct(8)", "description": "dump-acct – print an acct/pacct file in human-readable format"}
 {"id": 344820, "section": "8", "name": "dump-utmp", "url": "/docs/linux/man/8-dump-utmp/", "title": "dump-utmp(8)", "description": "dump-utmp – print an utmp file in human-readable format."}
 {"id": 344821, "section": "8", "name": "dump-f2fs", "url": "/docs/linux/man/8-dump-f2fs/", "title": "dump-f2fs(8)", "description": "dump.f2fs – retrieve directory and file entries from an F2FS-formated image"}

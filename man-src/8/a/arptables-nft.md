@@ -7,124 +7,109 @@ url: "/docs/linux/man/8-arptables-nft/"
 description: "arptables – ARP table administration (nft-based)"
 ---
 
-<p>arptables &#8211; ARP table administration (nft-based)</p>
-<h2>Synopsis</h2>
-<p><code>arptables </code>[<code>-t table</code>]<code> --</code>[<code>AD</code>]<code> chain rule-specification </code>[<code>options</code>]<br/>
- <code>arptables </code>[<code>-t table</code>]<code> --</code>[<code>RI</code>]<code> chain rulenum rule-specification </code>[<code>options</code>]<br/>
- <code>arptables </code>[<code>-t table</code>]<code> -D chain rulenum </code>[<code>options</code>]<br/>
- <code>arptables </code>[<code>-t table</code>]<code> --</code>[<code>LFZ</code>][<code>chain</code>][<code>options</code>]<br/>
- <code>arptables </code>[<code>-t table</code>]<code> --</code>[<code>NX</code>]<code> chain</code><br/>
- <code>arptables </code>[<code>-t table</code>]<code> -E old-chain-name new-chain-name</code><br/>
- <code>arptables </code>[<code>-t table</code>]<code> -P chain target </code>[<code>options</code>] </p>
-<h2>Description</h2>
-<p><code>arptables</code> is a user space tool, it is used to set up and maintain the tables of ARP rules in the Linux kernel. These rules inspect the ARP frames which they see. <code>arptables</code> is analogous to the <code>iptables</code> user space tool, but <code>arptables</code> is less complicated.</p>
-<h3>Chains</h3>
-<p>The kernel table is used to divide functionality into different sets of rules. Each set of rules is called a chain. Each chain is an ordered list of rules that can match ARP frames. If a rule matches an ARP frame, then a processing specification tells what to do with that matching frame. The processing specification is called a &#8216;target&#8217;. However, if the frame does not match the current rule in the chain, then the next rule in the chain is examined and so forth. The user can create new (user-defined) chains which can be used as the &#8216;target&#8217; of a rule.</p>
-<h3>Targets</h3>
-<p>A firewall rule specifies criteria for an ARP frame and a frame processing specification called a target. When a frame matches a rule, then the next action performed by the kernel is specified by the target. The target can be one of these values: <i>ACCEPT</i>, <i>DROP</i>, <i>CONTINUE</i>, <i>RETURN</i>, an &#8216;extension&#8217; (see below) or a user-defined chain. </p>
-<p> <i>ACCEPT</i> means to let the frame through. <i>DROP</i> means the frame has to be dropped. <i>CONTINUE</i> means the next rule has to be checked. This can be handy to know how many frames pass a certain point in the chain or to log those frames. <i>RETURN</i> means stop traversing this chain and resume at the next rule in the previous (calling) chain. For the extension targets please see the <code>TARGET EXTENSIONS</code> section of this man page.</p>
-<h3>Tables</h3>
-<p>There is only one ARP table in the Linux kernel. The table is <code>filter.</code> You can drop the &#8216;-t filter&#8217; argument to the arptables command. The -t argument must be the first argument on the arptables command line, if used.</p>
-<dl>
-<dt><code>-t, --table</code></dt>
-<dd><code>filter</code>, is the only table and contains two built-in chains: <code>INPUT </code> (for frames destined for the host) and <code>OUTPUT </code> (for locally-generated frames). </dd>
-</dl>
-<h2>Arptables Command Line Arguments</h2>
-<p>After the initial arptables command line argument, the remaining arguments can be divided into several different groups. These groups are commands, miscellaneous commands, rule-specifications, match-extensions, and watcher-extensions.</p>
-<h3>Commands</h3>
-<p>The arptables command arguments specify the actions to perform on the table defined with the -t argument. If you do not use the -t argument to name a table, the commands apply to the default filter table. With the exception of the <code>-Z</code> command, only one command may be used on the command line at a time.</p>
-<dl>
-<dt><code>-A, --append</code></dt>
-<dd>Append a rule to the end of the selected chain.</dd>
-<dt><code>-D, --delete</code></dt>
-<dd>Delete the specified rule from the selected chain. There are two ways to use this command. The first is by specifying an interval of rule numbers to delete, syntax: start_nr[:end_nr]. Using negative numbers is allowed, for more details about using negative numbers, see the -I command. The second usage is by specifying the complete rule as it would have been specified when it was added.</dd>
-<dt><code>-I, --insert</code></dt>
-<dd>Insert the specified rule into the selected chain at the specified rule number. If the current number of rules equals N, then the specified number can be between -N and N+1. For a positive number i, it holds that i and i-N-1 specify the same place in the chain where the rule should be inserted. The number 0 specifies the place past the last rule in the chain and using this number is therefore equivalent with using the -A command.</dd>
-<dt><code>-R, --replace</code></dt>
-<dd>Replaces the specified rule into the selected chain at the specified rule number. If the current number of rules equals N, then the specified number can be between 1 and N. i specifies the place in the chain where the rule should be replaced.</dd>
-<dt><code>-P, --policy</code></dt>
-<dd>Set the policy for the chain to the given target. The policy can be <code>ACCEPT</code>, <code>DROP</code> or <code>RETURN</code>.</dd>
-<dt><code>-F, --flush</code></dt>
-<dd>Flush the selected chain. If no chain is selected, then every chain will be flushed. Flushing the chain does not change the policy of the chain, however.</dd>
-<dt><code>-Z, --zero</code></dt>
-<dd>Set the counters of the selected chain to zero. If no chain is selected, all the counters are set to zero. The <code>-Z</code> command can be used in conjunction with the <code>-L</code> command. When both the <code>-Z</code> and <code>-L</code> commands are used together in this way, the rule counters are printed on the screen before they are set to zero.</dd>
-<dt><code>-L, --list</code></dt>
-<dd>List all rules in the selected chain. If no chain is selected, all chains are listed.</dd>
-<dt><code>-N, --new-chain</code></dt>
-<dd>Create a new user-defined chain with the given name. The number of user-defined chains is unlimited. A user-defined chain name has maximum length of 31 characters.</dd>
-<dt><code>-X, --delete-chain</code></dt>
-<dd>Delete the specified user-defined chain. There must be no remaining references to the specified chain, otherwise <code>arptables</code> will refuse to delete it. If no chain is specified, all user-defined chains that aren&#8217;t referenced will be removed.</dd>
-<dt><code>-E, --rename-chain</code></dt>
-<dd>Rename the specified chain to a new name. Besides renaming a user-defined chain, you may rename a standard chain name to a name that suits your taste. For example, if you like PREBRIDGING more than PREROUTING, then you can use the -E command to rename the PREROUTING chain. If you do rename one of the standard <code>arptables</code> chain names, please be sure to mention this fact should you post a question on the <code>arptables</code> mailing lists. It would be wise to use the standard name in your post. Renaming a standard <code>arptables</code> chain in this fashion has no effect on the structure or function of the <code>arptables</code> kernel table. </dd>
-</dl>
-<h3>Miscellanous Commands</h3>
-<dl>
-<dt><code>-V, --version</code></dt>
-<dd>Show the version of the arptables userspace program.</dd>
-<dt><code>-h, --help</code></dt>
-<dd>Give a brief description of the command syntax.</dd>
-<dt><code>-j, --jump </code><i>target</i></dt>
-<dd>The target of the rule. This is one of the following values: <code>ACCEPT</code>, <code>DROP</code>, <code>CONTINUE</code>, <code>RETURN</code>, a target extension (see <code>TARGET EXTENSIONS</code>) or a user-defined chain name.</dd>
-<dt><code>-c, --set-counters </code><i>PKTS BYTES</i></dt>
-<dd>This enables the administrator to initialize the packet and byte counters of a rule (during <code>INSERT,</code> <code>APPEND,</code> <code>REPLACE</code> operations). </dd>
-</dl>
-<h3>Rule-Specifications</h3>
+<p>arptables – ARP table administration (nft-based)</p> <h2>SYNOPSIS</h2>
+<p>arptables [-t table] {-A|-D} chain rule-specification [options...]</p><p>arptables [-t table] -I chain [rulenum] rule-specification</p><p>arptables [-t table] -R chain rulenum rule-specification</p><p>arptables [-t table] -D chain rulenum</p><p>arptables [-t table] {-F|-L|-Z} [chain [rulenum]] [options...]</p><p>arptables [-t table] -N chain</p><p>arptables [-t table] -X [chain]</p><p>arptables [-t table] -P chain policy</p><p>arptables [-t table] -E old-chain-name new-chain-name</p><p>rule-specification := [matches...] [target]</p><p>match := -m matchname [per-match-options]</p><p>target := -j targetname [per-target-options]</p><h2>DESCRIPTION</h2>
+<p><b>arptables</b> is a user space tool, it is used to set up and maintain the tables of ARP rules in the Linux kernel. These rules inspect the ARP frames which they see. <b>arptables</b> is analogous to the <b>iptables</b> user space tool, but <b>arptables</b> is less complicated.</p>
+ <h3>CHAINS</h3>
+<p>The kernel table is used to divide functionality into different sets of rules. Each set of rules is called a chain. Each chain is an ordered list of rules that can match ARP frames. If a rule matches an ARP frame, then a processing specification tells what to do with that matching frame. The processing specification is called a 'target'. However, if the frame does not match the current rule in the chain, then the next rule in the chain is examined and so forth. The user can create new (user-defined) chains which can be used as the 'target' of a rule.</p>
+ <h3>TARGETS</h3>
+<p>A firewall rule specifies criteria for an ARP frame and a frame processing specification called a target. When a frame matches a rule, then the next action performed by the kernel is specified by the target. The target can be one of these values: <i>ACCEPT</i>, <i>DROP</i>, <i>CONTINUE</i>, <i>RETURN</i>, an 'extension' (see below) or a user-defined chain.</p>
+<p><i>ACCEPT</i> means to let the frame through. <i>DROP</i> means the frame has to be dropped. <i>CONTINUE</i> means the next rule has to be checked. This can be handy to know how many frames pass a certain point in the chain or to log those frames. <i>RETURN</i> means stop traversing this chain and resume at the next rule in the previous (calling) chain. For the extension targets please see the <b>TARGET EXTENSIONS</b> section of this man page.</p> <h3>TABLES</h3>
+<p>There is only one ARP table in the Linux kernel. The table is <b>filter.</b> You can drop the '-t filter' argument to the arptables command. The -t argument must be the first argument on the arptables command line, if used.</p>
+<dl> 
+<dt><b>-t, --table</b></dt> 
+<dd><b>filter</b>, is the only table and contains two built-in chains: <b>INPUT</b> (for frames destined for the host) and <b>OUTPUT</b> (for locally-generated frames).</dd>
+</dl> <h2>ARPTABLES COMMAND LINE ARGUMENTS</h2>
+<p>After the initial arptables command line argument, the remaining arguments can be divided into several different groups. These groups are commands, miscellaneous commands, rule-specifications, match-extensions, and watcher-extensions.</p> <h3>COMMANDS</h3>
+<p>The arptables command arguments specify the actions to perform on the table defined with the -t argument. If you do not use the -t argument to name a table, the commands apply to the default filter table. With the exception of the <b>-Z</b> command, only one command may be used on the command line at a time.</p>
+<dl> 
+<dt><b>-A, --append</b></dt> 
+<dd>Append a rule to the end of the selected chain.</dd> 
+<dt><b>-D, --delete</b></dt> 
+<dd>Delete the specified rule from the selected chain. There are two ways to use this command. The first is by specifying an interval of rule numbers to delete, syntax: start_nr[:end_nr]. Using negative numbers is allowed, for more details about using negative numbers, see the -I command. The second usage is by specifying the complete rule as it would have been specified when it was added.</dd> 
+<dt><b>-I, --insert</b></dt> 
+<dd>Insert the specified rule into the selected chain at the specified rule number. If the current number of rules equals N, then the specified number can be between -N and N+1. For a positive number i, it holds that i and i-N-1 specify the same place in the chain where the rule should be inserted. The number 0 specifies the place past the last rule in the chain and using this number is therefore equivalent with using the -A command.</dd> 
+<dt><b>-R, --replace</b></dt> 
+<dd>Replaces the specified rule into the selected chain at the specified rule number. If the current number of rules equals N, then the specified number can be between 1 and N. i specifies the place in the chain where the rule should be replaced.</dd> 
+<dt><b>-P, --policy</b></dt> 
+<dd>Set the policy for the chain to the given target. The policy can be <b>ACCEPT</b>, <b>DROP</b> or <b>RETURN</b>.</dd> 
+<dt><b>-F, --flush</b></dt> 
+<dd>Flush the selected chain. If no chain is selected, then every chain will be flushed. Flushing the chain does not change the policy of the chain, however.</dd> 
+<dt><b>-Z, --zero</b></dt> 
+<dd>Set the counters of the selected chain to zero. If no chain is selected, all the counters are set to zero. The <b>-Z</b> command can be used in conjunction with the <b>-L</b> command. When both the <b>-Z</b> and <b>-L</b> commands are used together in this way, the rule counters are printed on the screen before they are set to zero.</dd> 
+<dt><b>-L, --list</b></dt> 
+<dd>List all rules in the selected chain. If no chain is selected, all chains are listed.</dd> 
+<dt><b>-N, --new-chain</b></dt> 
+<dd>Create a new user-defined chain with the given name. The number of user-defined chains is unlimited. A user-defined chain name has maximum length of 31 characters.</dd> 
+<dt><b>-X, --delete-chain</b></dt> 
+<dd>Delete the specified user-defined chain. There must be no remaining references to the specified chain, otherwise <b>arptables</b> will refuse to delete it. If no chain is specified, all user-defined chains that aren't referenced will be removed.</dd> 
+<dt><b>-E, --rename-chain</b></dt> 
+<dd>Rename the specified chain to a new name. Besides renaming a user-defined chain, you may rename a standard chain name to a name that suits your taste. For example, if you like PREBRIDGING more than PREROUTING, then you can use the -E command to rename the PREROUTING chain. If you do rename one of the standard <b>arptables</b> chain names, please be sure to mention this fact should you post a question on the <b>arptables</b> mailing lists. It would be wise to use the standard name in your post. Renaming a standard <b>arptables</b> chain in this fashion has no effect on the structure or function of the <b>arptables</b> kernel table.  </dd>
+</dl> <h3>MISCELLANEOUS COMMANDS</h3>
+<dl> 
+<dt><b>-V, --version</b></dt> 
+<dd>Show the version of the arptables userspace program.</dd> 
+<dt><b>-h, --help</b></dt> 
+<dd>Give a brief description of the command syntax.</dd> 
+<dt><b>-j, --jump </b><i>target</i></dt> 
+<dd>The target of the rule. This is one of the following values: <b>ACCEPT</b>, <b>DROP</b>, <b>CONTINUE</b>, <b>RETURN</b>, a target extension (see <b>TARGET EXTENSIONS</b>) or a user-defined chain name.</dd> 
+<dt><b>-c, --set-counters </b><i>PKTS BYTES</i></dt> 
+<dd>This enables the administrator to initialize the packet and byte counters of a rule (during <b>INSERT,</b> <b>APPEND,</b> <b>REPLACE</b> operations).  </dd>
+</dl> <h3>RULE-SPECIFICATIONS</h3>
 <p>The following command line arguments make up a rule specification (as used in the add and delete commands). A &quot;!&quot; option before the specification inverts the test for that specification. Apart from these standard rule specifications there are some other command line arguments of interest.</p>
-<dl>
-<dt><code>-s, --source-ip </code>[!] <i>address</i>[/<i>mask]</i></dt>
-<dd>The Source IP specification.</dd>
-<dt><code>-d, --destination-ip </code>[!] <i>address</i>[/<i>mask]</i></dt>
-<dd>The Destination IP specification.</dd>
-<dt><code>--source-mac </code>[!] <i>address</i>[/<i>mask</i>]</dt>
-<dd>The source mac address. Both mask and address are written as 6 hexadecimal numbers separated by colons.</dd>
-<dt><code>--destination-mac </code>[!] <i>address</i>[/<i>mask</i>]</dt>
-<dd>The destination mac address. Both mask and address are written as 6 hexadecimal numbers separated by colons.</dd>
-<dt><code>-i, --in-interface </code>[!] <i>name</i></dt>
-<dd>The interface via which a frame is received (for the <code>INPUT</code> chain). The flag <code>--in-if</code> is an alias for this option.</dd>
-<dt><code>-o, --out-interface </code>[!] <i>name</i></dt>
-<dd>The interface via which a frame is going to be sent (for the <code>OUTPUT</code> chain). The flag <code>--out-if</code> is an alias for this option.</dd>
-<dt><code>-l, --h-length </code><i>length</i>[/<i>mask</i>]</dt>
-<dd>The hardware length (nr of bytes)</dd>
-<dt><code>--opcode </code><i>code</i>[/<i>mask</i>]</dt>
-<dd>The operation code (2 bytes). Available values are: <code>1</code>=<code>Request</code> <code>2</code>=<code>Reply</code> <code>3</code>=<code>Request_Reverse</code> <code>4</code>=<code>Reply_Reverse</code> <code>5</code>=<code>DRARP_Request</code> <code>6</code>=<code>DRARP_Reply</code> <code>7</code>=<code>DRARP_Error</code> <code>8</code>=<code>InARP_Request</code> <code>9</code>=<code>ARP_NAK</code>.</dd>
-<dt><code>--h-type </code><i>type</i>[/<i>mask</i>]</dt>
-<dd>The hardware type (2 bytes, hexadecimal). Available values are: <code>1</code>=<code>Ethernet</code>.</dd>
-<dt><code>--proto-type </code><i>type</i>[/<i>mask</i>]</dt>
-<dd>The protocol type (2 bytes). Available values are: <code>0x800</code>=<code>IPv4</code>. </dd>
-</dl>
-<h3>Target-Extensions</h3>
-<p><code>arptables</code> extensions are precompiled into the userspace tool. So there is no need to explicitly load them with a -m option like in <code>iptables</code>. However, these extensions deal with functionality supported by supplemental kernel modules.</p>
-<h3>mangle</h3>
-<dl>
-<dt><code>--mangle-ip-s IP address</code></dt>
-<dd>Mangles Source IP Address to given value.</dd>
-<dt><code>--mangle-ip-d IP address</code></dt>
-<dd>Mangles Destination IP Address to given value.</dd>
-<dt><code>--mangle-mac-s MAC address</code></dt>
-<dd>Mangles Source MAC Address to given value.</dd>
-<dt><code>--mangle-mac-d MAC address</code></dt>
-<dd>Mangles Destination MAC Address to given value.</dd>
-<dt><code>--mangle-target target </code></dt>
-<dd>Target of ARP mangle operation (<code>DROP</code>, <code>CONTINUE</code> or <code>ACCEPT</code> &#8212; default is <code>ACCEPT</code>).</dd></dl>
-<h3>Classify</h3>
-<p>This module allows you to set the skb-&gt;priority value (and thus clas- sify the packet into a specific CBQ class). </p>
-<dl>
-<dt><code>--set-class major:minor</code></dt>
-<dd>Set the major and minor class value. The values are always interpreted as hexadecimal even if no 0x prefix is given. </dd>
-</dl>
-<h3>Mark</h3>
-<p>This module allows you to set the skb-&gt;mark value (and thus classify the packet by the mark in u32) </p>
-<dl>
-<dt><code>--set-mark mark</code></dt>
-<dd>Set the mark value. The values are always interpreted as hexadecimal even if no 0x prefix is given </dd>
-<dt><code>--and-mark mark</code></dt>
-<dd>Binary AND the mark with bits. </dd>
-<dt><code>--or-mark mark</code></dt>
-<dd>Binary OR the mark with bits. </dd>
-</dl>
-<h2>Notes</h2>
-<p>In this nft-based version of <code>arptables</code>, support for <code>FORWARD</code> chain has not been implemented. Since ARP packets are &quot;forwarded&quot; only by Linux bridges, the same may be achieved using <code>FORWARD</code> chain in <code>ebtables</code>. </p>
-<h2>Mailinglists</h2>
-<p>See <code><a rel="nofollow" href="http://netfilter.org/mailinglists.html">http://netfilter.org/mailinglists.html</a></code></p>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/8-xtables-nft/">xtables-nft</a></code>(8), <code><a href="/docs/linux/man/8-iptables/">iptables</a></code>(8), <code><a href="/docs/linux/man/8-ebtables/">ebtables</a></code>(8), <code><a href="/docs/linux/man/8-ip/">ip</a></code>(8) See <code><a rel="nofollow" href="https://wiki.nftables.org">https://wiki.nftables.org</a></code> </p>
+<dl> 
+<dt><b>-s, --source-ip </b>[!] <i>address</i>[/<i>mask]</i></dt> 
+<dd>The Source IP specification.</dd> 
+<dt><b>-d, --destination-ip </b>[!] <i>address</i>[/<i>mask]</i></dt> 
+<dd>The Destination IP specification.</dd> 
+<dt><b>--source-mac </b>[!] <i>address</i>[/<i>mask</i>]</dt> 
+<dd>The source mac address. Both mask and address are written as 6 hexadecimal numbers separated by colons.</dd> 
+<dt><b>--destination-mac </b>[!] <i>address</i>[/<i>mask</i>]</dt> 
+<dd>The destination mac address. Both mask and address are written as 6 hexadecimal numbers separated by colons.</dd> 
+<dt><b>-i, --in-interface </b>[!] <i>name</i></dt> 
+<dd>The interface via which a frame is received (for the <b>INPUT</b> chain). The flag <b>--in-if</b> is an alias for this option.</dd> 
+<dt><b>-o, --out-interface </b>[!] <i>name</i></dt> 
+<dd>The interface via which a frame is going to be sent (for the <b>OUTPUT</b> chain). The flag <b>--out-if</b> is an alias for this option.</dd> 
+<dt><b>-l, --h-length </b><i>length</i>[/<i>mask</i>]</dt> 
+<dd>The hardware length (nr of bytes)</dd> 
+<dt><b>--opcode </b><i>code</i>[/<i>mask</i>]</dt> 
+<dd>The operation code (2 bytes). Available values are: <b>1</b>=<b>Request</b> <b>2</b>=<b>Reply</b> <b>3</b>=<b>Request_Reverse</b> <b>4</b>=<b>Reply_Reverse</b> <b>5</b>=<b>DRARP_Request</b> <b>6</b>=<b>DRARP_Reply</b> <b>7</b>=<b>DRARP_Error</b> <b>8</b>=<b>InARP_Request</b> <b>9</b>=<b>ARP_NAK</b>.</dd> 
+<dt><b>--h-type </b><i>type</i>[/<i>mask</i>]</dt> 
+<dd>The hardware type (2 bytes, hexadecimal). Available values are: <b>1</b>=<b>Ethernet</b>.</dd> 
+<dt><b>--proto-type </b><i>type</i>[/<i>mask</i>]</dt> 
+<dd>The protocol type (2 bytes). Available values are: <b>0x800</b>=<b>IPv4</b>.  </dd>
+</dl> <h3>TARGET-EXTENSIONS</h3>
+<p><b>arptables</b> extensions are precompiled into the userspace tool. So there is no need to explicitly load them with a -m option like in <b>iptables</b>. However, these extensions deal with functionality supported by supplemental kernel modules.</p> <h3>mangle</h3>
+<dl> 
+<dt><b>--mangle-ip-s IP address</b></dt> 
+<dd>Mangles Source IP Address to given value.</dd> 
+<dt><b>--mangle-ip-d IP address</b></dt> 
+<dd>Mangles Destination IP Address to given value.</dd> 
+<dt><b>--mangle-mac-s MAC address</b></dt> 
+<dd>Mangles Source MAC Address to given value.</dd> 
+<dt><b>--mangle-mac-d MAC address</b></dt> 
+<dd>Mangles Destination MAC Address to given value.</dd> 
+<dt><b>--mangle-target target </b></dt> 
+<dd>Target of ARP mangle operation <b></b>(<b>DROP</b>, <b>CONTINUE</b> or <b>ACCEPT</b> — default is <b>ACCEPT</b>).</dd>
+</dl> <h3>CLASSIFY</h3>
+<p>This module allows you to set the skb-&gt;priority value (and thus classify the packet into a specific CBQ class).</p>
+
+<dl> 
+<dt><b>--set-class major:minor</b></dt> 
+<dd> <p>Set the major and minor class value. The values are always interpreted as hexadecimal even if no 0x prefix is given.</p>  </dd>
+</dl> <h3>MARK</h3>
+<p>This module allows you to set the skb-&gt;mark value (and thus classify the packet by the mark in u32)</p>
+
+<dl> 
+<dt><b>--set-mark mark</b></dt> 
+<dd>Set the mark value. The values are always interpreted as hexadecimal even if no 0x prefix is given  </dd> 
+<dt><b>--and-mark mark</b></dt> 
+<dd>Binary AND the mark with bits.  </dd> 
+<dt><b>--or-mark mark</b></dt> 
+<dd>Binary OR the mark with bits.  </dd>
+</dl> <h2>NOTES</h2>
+<p>In this nft-based version of <b>arptables</b>, support for <b>FORWARD</b> chain has not been implemented. Since ARP packets are &quot;forwarded&quot; only by Linux bridges, the same may be achieved using <b>FORWARD</b> chain in <b>ebtables</b>.</p>
+ <h2>MAILINGLISTS</h2>
+<p><b></b>See <b>http://netfilter.org/mailinglists.html</b></p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/8-xtables-nft/">xtables-nft</a></b>(8), <b><a href="/docs/linux/man/8-iptables/">iptables</a></b>(8), <b><a href="/docs/linux/man/8-ebtables/">ebtables</a></b>(8), <b><a href="/docs/linux/man/8-ip/">ip</a></b>(8)</p>
+<p><b></b>See <b>https://wiki.nftables.org</b></p>
