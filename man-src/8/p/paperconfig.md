@@ -7,32 +7,25 @@ url: "/docs/linux/man/8-paperconfig/"
 description: "paperconfig – configure the system default paper size"
 ---
 
-<p><code>paperconfig</code> &#8211; configure the system default paper size</p>
-<h2>Synopsis</h2>
-<p><code>paperconfig</code> [ <code>-v</code>,<code>--version</code> ] [ <code>-h</code>,<code>--help</code> ] [ <code>-p</code>, <code>--paper</code><i> papername</i> | <code>--force</code> ]</p>
-<h2>Description</h2>
-<p><code>paperconfig</code> sets the system (or default) paper to be used by tools using the <code>papersize</code> file. It can either ask interactively for the paper to use or be called non-interactively by scripts. </p>
-<p> When the paper size has been changed, <code>paperconfig</code> notifies other packages of the change by running the scripts in the <i>/etc/libpaper.d</i> directory.</p>
-<h2>Options</h2>
-<dl>
-<dt><code>-v</code>,<code>--version</code></dt>
-<dd>Print the version of <code>paperconfig</code> and exit.</dd>
-<dt><code>-h</code>,<code>--help</code></dt>
-<dd>Print help about usage and exit.</dd>
-<dt><code>-p</code>, <code>--paper</code><i> papername</i></dt>
-<dd>Use <i>papername</i> if possible. If <i>papername</i> is not a valid paper, print an error message and exit.</dd>
-<dt><code>--force</code></dt>
-<dd>Force interactive selection of the system paper even if the actual paper is a valid one.</dd></dl>
-<h2>Environment</h2>
-<p><code>PAPERCONF</code> Full path to a file containing the paper size to use; this file will be rewritten with the system paper size.</p>
-<h2>Files</h2>
-<dl>
-<dt><code>/etc/papersize</code></dt>
-<dd>Contains the name of the system-wide default paper size to be used if the <code>PAPERSIZE</code> variable is not set.</dd>
-<dt><code>/etc/libpaper.d</code></dt>
-<dd>Directory of scripts to run after the paper size has been changed. This package puts no scripts here, but other packages may. <code>run-parts</code> is used to run the scripts, therefore their names must comply with <code>run-part&#8217;s</code> naming requirements.</dd></dl>
-<h2>Author</h2>
-<p>Yves Arrouye &lt;arrouye [at] debian.org&gt;</p>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/1-paperconf/">paperconf</a></code>(1)<br/>
- <code><a href="/docs/linux/man/5-papersize/">papersize</a></code>(5) </p>
+<p><b>paperconfig</b> - configure the system default paper size</p> <h2>SYNOPSIS</h2>
+<pre><code>paperconfig [--version|--help|--paper
+    papername|--choose]</code></pre><h2>DESCRIPTION</h2>
+<p><b>paperconfig</b> queries the current paper size, and sets the system default paper to be used by tools using the <b>papersize</b> file. It can either ask interactively for the paper to use or be called non-interactively by scripts.</p>
+<p>When the paper size has been changed, <b>paperconfig</b> notifies other packages of the change by running the scripts in the <i>/etc/libpaper.d</i> directory.</p>
+<p>When no paper is specified, <b>paperconfig</b> prints the current system paper size.</p> <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-v<b>, </b><b>--version</b></b></dt> 
+<dd>Print the version of <b>paperconfig</b> and exit.</dd> 
+<dt><b>-h<b>, </b><b>--help</b></b></dt> 
+<dd>Print help about usage and exit.</dd> 
+<dt><b>-p<b>, </b><b>--paper</b></b><i><b> papername</b></i></dt> 
+<dd>Use <i>papername</i> if possible. If <i>papername</i> is not a valid paper, print an error message and exit.</dd> 
+<dt><b>-c<b>, </b><b>--choose</b></b></dt> 
+<dd>Choose system paper interactively.</dd>
+</dl> <h2>FILES</h2>
+<dl> 
+<dt><i>/etc/libpaper.d</i></dt> 
+<dd>Directory of scripts to run after the paper size has been changed. This package puts no scripts here, but other packages may. <b>run-parts</b> is used to run the scripts. Therefore their names must comply with <b>run-part</b>'s naming requirements.</dd>
+</dl> <h2>AUTHOR</h2>
+<p>Yves Arrouye &lt;arrouye@debian.org&gt;, Reuben Thomas &lt;rrt@sc3d.org&gt;</p> <h2>SEE ALSO</h2>
+<p>paper(1), runparts(8)</p>
