@@ -149,6 +149,19 @@ class Linkify(unittest.TestCase):
         self.assertEqual(convert.linkify(x, self.KNOWN),
                          "<p>https://example.org/spec.html</p>")
 
+    def test_dotted_name_links_to_slug(self):
+        x = "<p>See <b>mkfs.btrfs</b>(8) and mount.ceph(8).</p>"
+        known = {"8": {"mkfs-btrfs", "mount-ceph"}}
+        out = convert.linkify(x, known)
+        self.assertIn('<b><a href="/docs/linux/man/8-mkfs-btrfs/">mkfs.btrfs</a></b>(8)', out)
+        self.assertIn('<a href="/docs/linux/man/8-mount-ceph/">mount.ceph</a>(8)', out)
+
+    def test_strip_inline_so_stubs_only_on_full_pages(self):
+        full = "<h2>OVERVIEW</h2>\n<p>Intro.</p>\n<p>See the file man1/zshmisc.1.</p>\n<h2>FILES</h2>\n<p>f</p>"
+        self.assertNotIn("See the file", convert.strip_inline_so_stubs(full))
+        stub = "<p>See the file man1/pdftex.1.</p>"
+        self.assertEqual(convert.strip_inline_so_stubs(stub), stub)
+
     def test_external_links_untouched(self):
         x = 'site <a href="https://example.net/">x(8)</a> end'
         self.assertEqual(convert.linkify(x, self.KNOWN), x)

@@ -13255,7 +13255,7 @@
 {"id": 304319, "section": "1", "name": "zshmodules", "url": "/docs/linux/man/1-zshmodules/", "title": "zshmodules(1)", "description": "zshmodules – zsh loadable modules"}
 {"id": 304320, "section": "1", "name": "zshoptions", "url": "/docs/linux/man/1-zshoptions/", "title": "zshoptions(1)", "description": "zshoptions – zsh options"}
 {"id": 304321, "section": "1", "name": "zshparam", "url": "/docs/linux/man/1-zshparam/", "title": "zshparam(1)", "description": "zshparam – zsh parameters"}
-{"id": 304322, "section": "1", "name": "zshroadmap", "url": "/docs/linux/man/1-zshroadmap/", "title": "zshroadmap(1)", "description": "zshroadmap – informal introduction to the zsh manual The Zsh Manual, like the shell itself, is large and often complicated. This section of the manual provides some pointers to areas of the shell t..."}
+{"id": 304322, "section": "1", "name": "zshroadmap", "url": "/docs/linux/man/1-zshroadmap/", "title": "zshroadmap(1)", "description": "zshroadmap – informal introduction to the zsh manual The Zsh Manual, like the shell itself, is large and often complicated. This section of the manual provides some pointers to areas of the shell that are likely to be of particular interest to new users, and indicates where in the rest of the manual the documentation is to be found."}
 {"id": 304323, "section": "1", "name": "zshtcpsys", "url": "/docs/linux/man/1-zshtcpsys/", "title": "zshtcpsys(1)", "description": "zshtcpsys – zsh tcp system"}
 {"id": 304324, "section": "1", "name": "zshzftpsys", "url": "/docs/linux/man/1-zshzftpsys/", "title": "zshzftpsys(1)", "description": "zshzftpsys – zftp function front-end"}
 {"id": 304325, "section": "1", "name": "zshzle", "url": "/docs/linux/man/1-zshzle/", "title": "zshzle(1)", "description": "zshzle – zsh command line editor"}
@@ -46510,7 +46510,7 @@
 {"id": 341264, "section": "5", "name": "bridge-utils-interfaces", "url": "/docs/linux/man/5-bridge-utils-interfaces/", "title": "bridge-utils-interfaces(5)", "description": "bridge-utils-interfaces – bridge-utils extensions for the"}
 {"id": 341265, "section": "5", "name": "british-english", "url": "/docs/linux/man/5-british-english/", "title": "british-english(5)", "description": "british-english – a list of English words"}
 {"id": 341266, "section": "5", "name": "brltty-conf", "url": "/docs/linux/man/5-brltty-conf/", "title": "brltty-conf(5)", "description": "brltty – refreshable braille display driver for Linux/Unix"}
-{"id": 341267, "section": "5", "name": "btrfs", "url": "/docs/linux/man/5-btrfs/", "title": "btrfs(5)", "description": "btrfs-man5 – topics about the BTRFS filesystem (mount options, supported file attributes and other)"}
+{"id": 341267, "section": "5", "name": "btrfs", "url": "/docs/linux/man/5-btrfs/", "title": "btrfs(5)", "description": "btrfs – topics about the BTRFS filesystem (mount options, supported file attributes and other)"}
 {"id": 341268, "section": "5", "name": "buffindexed-conf", "url": "/docs/linux/man/5-buffindexed-conf/", "title": "buffindexed-conf(5)", "description": "buffindexed.conf – Configuration for the buffindexed overview method"}
 {"id": 341269, "section": "5", "name": "buffindexed", "url": "/docs/linux/man/5-buffindexed/", "title": "buffindexed(5)", "description": "buffindexed.conf – Configuration for the buffindexed overview method"}
 {"id": 341270, "section": "5", "name": "bugzilla-conf", "url": "/docs/linux/man/5-bugzilla-conf/", "title": "bugzilla-conf(5)", "description": ""}
