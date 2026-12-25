@@ -324,6 +324,21 @@ def unwrap_html(x):
             out.append(p)
     return "".join(out)
 
+def _resolve_known(sec, name, known):
+    """Resolve a man-page name against known[sec], matching either the raw
+    lowercase name or its url_name() slug (e.g. mkfs.btrfs -> mkfs-btrfs)."""
+    bucket = known.get(sec)
+    if not bucket:
+        return None
+    low = name.lower()
+    if low in bucket:
+        return low
+    slug = url_name(name).lower()
+    if slug and slug in bucket:
+        return slug
+    return None
+
+
 def linkify(x, known):
     """Turn name(N) references into links to existing repo pages."""
     # mdoc pages: mandoc emits .Xr references as href-less anchors
@@ -338,8 +353,9 @@ def linkify(x, known):
             # for a bare URL as in acl(5)) so no href-less <a> leaks through.
             return inner
         name, sub = mm.group(1), mm.group(2)
-        if sub[0] in known and name.lower() in known[sub[0]]:
-            return (f'<a href="/docs/linux/man/{sub[0]}-{name.lower()}/">'
+        target = _resolve_known(sub[0], name, known)
+        if target:
+            return (f'<a href="/docs/linux/man/{sub[0]}-{target}/">'
                     f"{name}</a>({sub})")
         return inner  # unknown target: plain text, like the old pages
 
@@ -353,23 +369,26 @@ def linkify(x, known):
         def bold_repl(m):
             # section number outside the tag: <b>sshd</b>(8)
             tag, name, sub = m.group(1), m.group(2), m.group(3)
-            if sub[0] in known and name.lower() in known[sub[0]]:
+            target = _resolve_known(sub[0], name, known)
+            if target:
                 return (f"<{tag}><a href=\"/docs/linux/man/{sub[0]}-"
-                        f"{name.lower()}/\">{name}</a></{tag}>({sub})")
+                        f"{target}/\">{name}</a></{tag}>({sub})")
             return m.group(0)
 
         def bold_inside_repl(m):
             # section number inside the tag: <i>libcurl(3)</i> (curl(1) style)
             tag, name, sub = m.group(1), m.group(2), m.group(3)
-            if sub[0] in known and name.lower() in known[sub[0]]:
+            target = _resolve_known(sub[0], name, known)
+            if target:
                 return (f"<{tag}><a href=\"/docs/linux/man/{sub[0]}-"
-                        f"{name.lower()}/\">{name}</a>({sub})</{tag}>")
+                        f"{target}/\">{name}</a>({sub})</{tag}>")
             return m.group(0)
 
         def plain_repl(m):
             name, sub = m.group(1), m.group(2)
-            if sub[0] in known and name.lower() in known[sub[0]]:
-                return (f"<a href=\"/docs/linux/man/{sub[0]}-{name.lower()}/\">"
+            target = _resolve_known(sub[0], name, known)
+            if target:
+                return (f"<a href=\"/docs/linux/man/{sub[0]}-{target}/\">"
                         f"{name}</a>({sub})")
             return m.group(0)
 
@@ -390,6 +409,21 @@ def decode_numeric_entities(x):
         cp = int(m.group(1), 16) if m.group(1) else int(m.group(2))
         return chr(cp) if cp >= 128 else m.group(0)
     return re.sub(r"&#x([0-9A-Fa-f]+);|&#(\d+);", repl, x)
+
+_INLINE_SO_STUB_RE = re.compile(
+    r"<p>\s*See the file (?:(?:[^\s<]*/)?man[0-9a-zA-Z]+/[^\s<]+|[^\s/<]+\.[0-9][a-zA-Z0-9]*)\.\s*</p>\s*"
+)
+
+
+def strip_inline_so_stubs(x):
+    """Drop mandoc 'See the file ...' stub paragraphs embedded inside a full
+    multi-section page (e.g. zshall(1)'s 15 .so includes). Standalone 1-line
+    .so stubs (which have no <h2> sections) are left untouched so validate.py
+    still catches them."""
+    if "<h2>" not in x:
+        return x
+    return _INLINE_SO_STUB_RE.sub("", x)
+
 
 def escape_hugo_shortcodes(x):
     """Escape literal '{{<' and '{{%' sequences so Hugo does not try to parse
@@ -471,6 +505,7 @@ def render(sec, name, known, mode="update"):
     body = re.sub(r"^<h2>\s*(NAME|INTRO|INTRODUCTION|DESCRIPTION|SYNOPSIS)\s*</h2>\s*",
                   "", body, flags=re.I)
     body = decode_numeric_entities(body)
+    body = strip_inline_so_stubs(body)
     body = escape_hugo_shortcodes(body)
     # mdoc .Nd renders an em dash (as &#x2014; before decoding); the leading
     # NAME line uses the site's en dash. Must run after decoding.
