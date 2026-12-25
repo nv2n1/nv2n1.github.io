@@ -8699,7 +8699,7 @@
 {"id": 299751, "section": "1", "name": "paps", "url": "/docs/linux/man/1-paps/", "title": "paps(1)", "description": "paps – UTF-8 to PostScript converter using Pango"}
 {"id": 299752, "section": "1", "name": "papstatus", "url": "/docs/linux/man/1-papstatus/", "title": "papstatus(1)", "description": "pap – client interface to remote printers using Printer Access Protocol"}
 {"id": 299753, "section": "1", "name": "par", "url": "/docs/linux/man/1-par/", "title": "par(1)", "description": "par – parallel command processing"}
-{"id": 299754, "section": "1", "name": "parallel", "url": "/docs/linux/man/1-parallel/", "title": "parallel(1)", "description": "parallel – run programs in parallel"}
+{"id": 299754, "section": "1", "name": "parallel", "url": "/docs/linux/man/1-parallel/", "title": "parallel(1)", "description": "parallel – build and execute shell command lines from standard input in parallel"}
 {"id": 299755, "section": "1", "name": "parcellite", "url": "/docs/linux/man/1-parcellite/", "title": "parcellite(1)", "description": "Parcellite – Lightweight GTK+ Clipboard Manager"}
 {"id": 299756, "section": "1", "name": "parec", "url": "/docs/linux/man/1-parec/", "title": "parec(1)", "description": "pacat – Play back or record raw or encoded audio streams on a PulseAudio sound server"}
 {"id": 299757, "section": "1", "name": "parecord", "url": "/docs/linux/man/1-parecord/", "title": "parecord(1)", "description": "pacat – Play back or record raw or encoded audio streams on a PulseAudio sound server"}
@@ -9263,7 +9263,7 @@
 {"id": 300316, "section": "1", "name": "pic2graph", "url": "/docs/linux/man/1-pic2graph/", "title": "pic2graph(1)", "description": "pic2graph – convert a PIC diagram into a cropped image"}
 {"id": 300317, "section": "1", "name": "pic2tpic", "url": "/docs/linux/man/1-pic2tpic/", "title": "pic2tpic(1)", "description": "pic2tpic – Convert pic files to tpic format"}
 {"id": 300318, "section": "1", "name": "pick", "url": "/docs/linux/man/1-pick/", "title": "pick(1)", "description": "pick – search for messages by content"}
-{"id": 300319, "section": "1", "name": "pico", "url": "/docs/linux/man/1-pico/", "title": "pico(1)", "description": "nano – Nano's ANOther editor, inspired by Pico"}
+{"id": 300319, "section": "1", "name": "pico", "url": "/docs/linux/man/1-pico/", "title": "pico(1)", "description": "nano – Nano's ANOther text editor, inspired by Pico"}
 {"id": 300320, "section": "1", "name": "picomus", "url": "/docs/linux/man/1-picomus/", "title": "picomus(1)", "description": "picomus – Minimal Unsatisfiable Core (MUS) generator"}
 {"id": 300321, "section": "1", "name": "piconv", "url": "/docs/linux/man/1-piconv/", "title": "piconv(1)", "description": "piconv – - iconv(1), reinvented in perl"}
 {"id": 300322, "section": "1", "name": "picosat", "url": "/docs/linux/man/1-picosat/", "title": "picosat(1)", "description": "picosat – Satisfiability (SAT) solver with proof and core support"}
@@ -9342,7 +9342,7 @@
 {"id": 300395, "section": "1", "name": "pkcsicsf", "url": "/docs/linux/man/1-pkcsicsf/", "title": "pkcsicsf(1)", "description": "pkcsicsf – configuration utility for the ICSF token"}
 {"id": 300396, "section": "1", "name": "pkexec", "url": "/docs/linux/man/1-pkexec/", "title": "pkexec(1)", "description": "pkexec – Execute a command as another user"}
 {"id": 300397, "section": "1", "name": "pkfix-helper", "url": "/docs/linux/man/1-pkfix-helper/", "title": "pkfix-helper(1)", "description": "pkfix-helper – preprocess dvips-produced PostScript documents before passing them to pkfix"}
-{"id": 300398, "section": "1", "name": "pkg-config", "url": "/docs/linux/man/1-pkg-config/", "title": "pkg-config(1)", "description": "pkg-config – Return metainformation about installed libraries"}
+{"id": 300398, "section": "1", "name": "pkg-config", "url": "/docs/linux/man/1-pkg-config/", "title": "pkg-config(1)", "description": "pkgconf – a system for configuring build dependency information"}
 {"id": 300399, "section": "1", "name": "pkgdata", "url": "/docs/linux/man/1-pkgdata/", "title": "pkgdata(1)", "description": "pkgdata – package data for use by ICU"}
 {"id": 300400, "section": "1", "name": "pkgenpack", "url": "/docs/linux/man/1-pkgenpack/", "title": "pkgenpack(1)", "description": "pkgenpack – PackageKit Pack Generator"}
 {"id": 300401, "section": "1", "name": "pki-audit", "url": "/docs/linux/man/1-pki-audit/", "title": "pki-audit(1)", "description": "pki-audit – Command-Line Interface for managing Certificate System audit configuration."}
@@ -10054,7 +10054,7 @@
 {"id": 301109, "section": "1", "name": "puttytel", "url": "/docs/linux/man/1-puttytel/", "title": "puttytel(1)", "description": "puttytel – GUI Telnet and Rlogin client for X"}
 {"id": 301110, "section": "1", "name": "puudecode", "url": "/docs/linux/man/1-puudecode/", "title": "puudecode(1)", "description": ""}
 {"id": 301111, "section": "1", "name": "puuencode", "url": "/docs/linux/man/1-puuencode/", "title": "puuencode(1)", "description": ""}
-{"id": 301112, "section": "1", "name": "pv", "url": "/docs/linux/man/1-pv/", "title": "pv(1)", "description": "pv – monitor the progress of data through a pipe"}
+{"id": 301112, "section": "1", "name": "pv", "url": "/docs/linux/man/1-pv/", "title": "pv(1)", "description": "pv – monitor and manage the progress of data through a pipe"}
 {"id": 301113, "section": "1", "name": "pva-addvo", "url": "/docs/linux/man/1-pva-addvo/", "title": "pva-addvo(1)", "description": "pva-addvo – PHP VOMS-Admin(PVA) tool to add a new VO"}
 {"id": 301114, "section": "1", "name": "pva-dbschema-update", "url": "/docs/linux/man/1-pva-dbschema-update/", "title": "pva-dbschema-update(1)", "description": "pva-dbschema-update – PHP VOMS-Admin(PVA) tool to update database schema to the latest version"}
 {"id": 301115, "section": "1", "name": "pvf", "url": "/docs/linux/man/1-pvf/", "title": "pvf(1)", "description": "pvf tools – utilities to convert various sound formats"}
@@ -10289,7 +10289,7 @@
 {"id": 301345, "section": "1", "name": "random", "url": "/docs/linux/man/1-random/", "title": "random(1)", "description": ""}
 {"id": 301346, "section": "1", "name": "randombytes", "url": "/docs/linux/man/1-randombytes/", "title": "randombytes(1)", "description": "randombytes — write random bytes generated via libnacl to stdout"}
 {"id": 301347, "section": "1", "name": "randomip", "url": "/docs/linux/man/1-randomip/", "title": "randomip(1)", "description": ""}
-{"id": 301348, "section": "1", "name": "randpkt", "url": "/docs/linux/man/1-randpkt/", "title": "randpkt(1)", "description": "randpkt – Random Packet Generator"}
+{"id": 301348, "section": "1", "name": "randpkt", "url": "/docs/linux/man/1-randpkt/", "title": "randpkt(1)", "description": "randpkt – Random packet generator"}
 {"id": 301349, "section": "1", "name": "ranger", "url": "/docs/linux/man/1-ranger/", "title": "ranger(1)", "description": "ranger – visual file manager"}
 {"id": 301350, "section": "1", "name": "ranlib", "url": "/docs/linux/man/1-ranlib/", "title": "ranlib(1)", "description": "ranlib – generate an index to an archive"}
 {"id": 301351, "section": "1", "name": "ranonymize", "url": "/docs/linux/man/1-ranonymize/", "title": "ranonymize(1)", "description": "ranonymize – anonymize argus(8) data fields."}
@@ -10337,7 +10337,7 @@
 {"id": 301393, "section": "1", "name": "rc", "url": "/docs/linux/man/1-rc/", "title": "rc(1)", "description": "rc – shell"}
 {"id": 301394, "section": "1", "name": "rc2po", "url": "/docs/linux/man/1-rc2po/", "title": "rc2po(1)", "description": "rc2po – Convert Windows RC files to Gettext PO localization files."}
 {"id": 301395, "section": "1", "name": "rcapid", "url": "/docs/linux/man/1-rcapid/", "title": "rcapid(1)", "description": ""}
-{"id": 301396, "section": "1", "name": "rclone", "url": "/docs/linux/man/1-rclone/", "title": "rclone(1)", "description": ""}
+{"id": 301396, "section": "1", "name": "rclone", "url": "/docs/linux/man/1-rclone/", "title": "rclone(1)", "description": "rclone – syncs your files to cloud storage"}
 {"id": 301397, "section": "1", "name": "rcopy", "url": "/docs/linux/man/1-rcopy/", "title": "rcopy(1)", "description": ""}
 {"id": 301398, "section": "1", "name": "rcp", "url": "/docs/linux/man/1-rcp/", "title": "rcp(1)", "description": "scp – OpenSSH secure file copy"}
 {"id": 301399, "section": "1", "name": "rcs-checkin", "url": "/docs/linux/man/1-rcs-checkin/", "title": "rcs-checkin(1)", "description": "rcs-checkin – check files into RCS"}

@@ -5,229 +5,182 @@ name: "pkg-config"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pkg-config/"
-description: "pkg-config – Return metainformation about installed libraries"
+description: "pkgconf – a system for configuring build dependency information"
 ---
 
-<p> pkg-config &#8211; Return metainformation about installed libraries </p>
-<h2>SYNOPSIS</h2>
-<p> <code>pkg-config</code> [--modversion] [--version] [--help] [--atleast-pkgconfig-version=VERSION] [--print-errors] [--short-errors] [--silence-errors] [--errors-to-stdout] [--debug] [--cflags] [--libs] [--libs-only-L] [--libs-only-l] [--cflags-only-I] [--libs-only-other] [--cflags-only-other] [--variable=VARIABLENAME] [--define-variable=VARIABLENAME=VARIABLEVALUE] [--print-variables] [--uninstalled] [--exists] [--atleast-version=VERSION] [--exact-version=VERSION] [--max-version=VERSION] [--validate] [--list-all] [--print-provides] [--print-requires] [--print-requires-private] [LIBRARIES&#8230;]</p>
-<h2>DESCRIPTION</h2>
-<p> The <i>pkg-config</i> program is used to retrieve information about installed libraries in the system. It is typically used to compile and link against one or more libraries. Here is a typical usage scenario in a Makefile: </p>
-<pre>
-program: program.c
-        cc program.c `pkg-config --cflags --libs gnomeui`
-</pre>
-<p> <i>pkg-config</i> retrieves information about packages from special metadata files. These files are named after the package, and has a <i>.pc</i> extension. On most systems, <i>pkg-config</i> looks in <i>/usr/lib/pkgconfig, /usr/share/pkgconfig, /usr/local/lib/pkgconfig</i> and <i>/usr/local/share/pkgconfig</i> for these files. It will additionally look in the colon-separated (on Windows, semicolon-separated) list of directories specified by the PKG_CONFIG_PATH environment variable. </p>
-<p> The package name specified on the <i>pkg-config</i> command line is defined to be the name of the metadata file, minus the <i>.pc</i> extension. If a library can install multiple versions simultaneously, it must give each version its own name (for example, GTK 1.2 might have the package name &quot;gtk+&quot; while GTK 2.0 has &quot;gtk+-2.0&quot;). </p>
-<p> In addition to specifying a package name on the command line, the full path to a given <i>.pc</i> file may be given instead. This allows a user to directly query a particular <i>.pc</i> file.</p>
-<h2>OPTIONS</h2>
-<p> The following options are supported:</p>
-<dl>
-<dt><i>--modversion</i></dt>
-<dd> Requests that the version information of the libraries specified on the command line be displayed. If <i>pkg-config</i> can find all the libraries on the command line, each library&#8217;s version string is printed to stdout, one version per line. In this case <i>pkg-config</i> exits successfully. If one or more libraries is unknown, <i>pkg-config</i> exits with a nonzero code, and the contents of stdout are undefined.</dd>
-<dt><i>--version</i></dt>
-<dd> Displays the version of <i>pkg-config</i> and terminates.</dd>
-<dt><i>--atleast-pkgconfig-version=VERSION</i></dt>
-<dd> Requires at least the given version of pkg-config.</dd>
-<dt><i>--help</i></dt>
-<dd> Displays a help message and terminates.</dd>
-<dt><i>--print-errors</i></dt>
-<dd> If one or more of the modules on the command line, or their dependencies, are not found, or if an error occurs in parsing a <i>.pc</i> file, then this option will cause errors explaining the problem to be printed. With &quot;predicate&quot; options such as &quot;&#8211;exists&quot; <i>pkg-config</i> runs silently by default, because it&#8217;s usually used in scripts that want to control what&#8217;s output. This option can be used alone (to just print errors encountered locating modules on the command line) or with other options. The PKG_CONFIG_DEBUG_SPEW environment variable overrides this option.</dd>
-<dt><i>--short-errors</i></dt>
-<dd> Print short error messages.</dd>
-<dt><i>--silence-errors</i></dt>
-<dd> If one or more of the modules on the command line, or their dependencies, are not found, or if an error occurs in parsing a a <i>.pc</i> file, then this option will keep errors explaining the problem from being printed. With &quot;predicate&quot; options such as &quot;&#8211;exists&quot; <i>pkg-config</i> runs silently by default, because it&#8217;s usually used in scripts that want to control what&#8217;s output. So this option is only useful with options such as &quot;&#8211;cflags&quot; or &quot;&#8211;modversion&quot; that print errors by default. The PKG_CONFIG_DEBUG_SPEW environment variable overrides this option.</dd>
-<dt><i>--errors-to-stdout</i></dt>
-<dd> If printing errors, print them to stdout rather than the default stderr</dd>
-<dt><i>--debug</i></dt>
-<dd> Print debugging information. This is slightly different than the PKG_CONFIG_DEBUG_SPEW environment variable, which also enable &quot;&#8211;print-errors&quot;. </dd>
-</dl>
-<p> The following options are used to compile and link programs:</p>
-<dl>
-<dt><i>--cflags</i></dt>
-<dd> This prints pre-processor and compile flags required to compile the packages on the command line, including flags for all their dependencies. Flags are &quot;compressed&quot; so that each identical flag appears only once. <i>pkg-config</i> exits with a nonzero code if it can&#8217;t find metadata for one or more of the packages on the command line.</dd>
-<dt><i>--cflags-only-I</i></dt>
-<dd> This prints the -I part of &quot;&#8211;cflags&quot;. That is, it defines the header search path but doesn&#8217;t specify anything else.</dd>
-<dt><i>--cflags-only-other</i></dt>
-<dd> This prints parts of &quot;&#8211;cflags&quot; not covered by &quot;&#8211;cflags-only-I&quot;.</dd>
-<dt><i>--libs</i></dt>
-<dd> This option is identical to &quot;&#8211;cflags&quot;, only it prints the link flags. As with &quot;&#8211;cflags&quot;, duplicate flags are merged (maintaining proper ordering), and flags for dependencies are included in the output.</dd>
-<dt><i>--libs-only-L</i></dt>
-<dd> This prints the -L/-R part of &quot;&#8211;libs&quot;. That is, it defines the library search path but doesn&#8217;t specify which libraries to link with.</dd>
-<dt><i>--libs-only-l</i></dt>
-<dd> This prints the -l part of &quot;&#8211;libs&quot; for the libraries specified on the command line. Note that the union of &quot;&#8211;libs-only-l&quot; and &quot;&#8211;libs-only-L&quot; may be smaller than &quot;&#8211;libs&quot;, due to flags such as -rdynamic.</dd>
-<dt><i>--libs-only-other</i></dt>
-<dd> This prints the parts of &quot;&#8211;libs&quot; not covered by &quot;&#8211;libs-only-L&quot; and &quot;&#8211;libs-only-l&quot;, such as &quot;&#8211;pthread&quot;.</dd>
-<dt><i>--variable=VARIABLENAME</i></dt>
-<dd> This returns the value of a variable defined in a package&#8217;s <i>.pc</i> file. Most packages define the variable &quot;prefix&quot;, for example, so you can say: </dd>
-<pre>
-  $ pkg-config --variable=prefix glib-2.0
-  /usr/
-</pre>
-<dt><i>--define-variable=VARIABLENAME=VARIABLEVALUE</i></dt>
-<dd> This sets a global value for a variable, overriding the value in any <i>.pc</i> files. Most packages define the variable &quot;prefix&quot;, for example, so you can say: </dd>
-<pre><code>
-$ pkg - config-- print - errors-- define - variable = prefix = / foo-- variable = prefix glib - 2.0 / foo
-</code></pre>
-<dt><i>--print-variables</i></dt>
-<dd> Returns a list of all variables defined in the package. </dd>
-<dt><i>--uninstalled</i></dt>
-<dd> Normally if you request the package &quot;foo&quot; and the package &quot;foo-uninstalled&quot; exists, <i>pkg-config</i> will prefer the &quot;-uninstalled&quot; variant. This allows compilation/linking against uninstalled packages. If you specify the &quot;&#8211;uninstalled&quot; option, <i>pkg-config</i> will return successfully if any &quot;-uninstalled&quot; packages are being used, and return failure (false) otherwise. (The PKG_CONFIG_DISABLE_UNINSTALLED environment variable keeps <i>pkg-config</i> from implicitly choosing &quot;-uninstalled&quot; packages, so if that variable is set, they will only have been used if you pass a name like &quot;foo-uninstalled&quot; on the command line explicitly.)</dd>
-<dt><i>--exists</i></dt>
-<dt><i>--atleast-version=VERSION</i></dt>
-<dt><i>--exact-version=VERSION</i></dt>
-<dt><i>--max-version=VERSION</i></dt>
-<dd> These options test whether the package or list of packages on the command line are known to <i>pkg-config</i>, and optionally whether the version number of a package meets certain constraints. If all packages exist and meet the specified version constraints, <i>pkg-config</i> exits successfully. Otherwise it exits unsuccessfully. Only the first VERSION comparing option will be honored. Subsequent options of this type will be ignored. </dd>
-<p> Rather than using the version-test options, you can simply give a version constraint after each package name, for example: </p>
-<pre>
-  $ pkg-config --exists 'glib-2.0 &gt;= 1.3.4 libxml = 1.8.3'
-</pre>
-<p> Remember to use --print-errors if you want error messages. When no output options are supplied to <i>pkg-config</i>, --exists is implied.</p>
-<dt><i>--validate</i></dt>
-<dd> Checks the syntax of a package&#8217;s <i>.pc</i> file for validity. This is the same as --exists except that dependencies are not verified. This can be useful for package developers to test their <i>.pc</i> file prior to release: </dd>
-<pre>
-  $ pkg-config --validate ./my-package.pc
-</pre>
-<dt><i>--msvc-syntax</i></dt>
-<dd> This option is available only on Windows. It causes <i>pkg-config</i> to output -l and -L flags in the form recognized by the Microsoft Visual C++ command-line compiler, <i>cl</i>. Specifically, instead of <i>-Lx:/some/path</i> it prints <i>/libpath:x/some/path</i>, and instead of <i>-lfoo</i> it prints <i>foo.lib</i>. Note that the --libs output consists of flags for the linker, and should be placed on the cl command line after a /link switch.</dd>
-<dt><i>--define-prefix</i></dt>
-<dd> <i>--dont-define-prefix</i> These options control whether <i>pkg-config</i> overrides the value of the variable <i>prefix</i> in each .pc file. With --define-prefix, <i>pkg-config</i> uses the installed location of the .pc file to determine the prefix. --dont-define-prefix prevents this behavior. The default is usually --define-prefix. </dd>
-<p> When this feature is enabled and a .pc file is found in a directory named <i>pkgconfig</i>, the prefix for that package is assumed to be the grandparent of the directory where the file was found, and the <i>prefix</i> variable is overridden for that file accordingly. </p>
-<p> If the value of a variable in a .pc file begins with the original, non-overridden, value of the <i>prefix</i> variable, then the overridden value of <i>prefix</i> is used instead. This allows the feature to work even when the variables have been expanded in the .pc file.</p>
-<dt><i>--prefix-variable=PREFIX</i></dt>
-<dd> Set the name of the variable that <i>pkg-config</i> overrides instead of <i>prefix</i> when using the --define-prefix feature.</dd>
-<dt><i>--static</i></dt>
-<dd> Output libraries suitable for static linking. That means including any private libraries in the output. This relies on proper tagging in the .pc files, else a too large number of libraries will ordinarily be output.</dd>
-<dt><i>--list-all</i></dt>
-<dd> List all modules found in the <i>pkg-config</i> path.</dd>
-<dt><i>--print-provides</i></dt>
-<dd> List all modules the given packages provides.</dd>
-<dt><i>--print-requires</i></dt>
-<dd> List all modules the given packages requires.</dd>
-<dt><i>--print-requires-private</i></dt>
-<dd> List all modules the given packages requires for static linking (see --static).</dd></dl>
-<h2>ENVIRONMENT VARIABLES</h2>
-<dl>
-<dt><i>PKG_CONFIG_PATH</i></dt>
-<dd> A colon-separated (on Windows, semicolon-separated) list of directories to search for .pc files. The default directory will always be searched after searching the path; the default is <i>libdir/</i>pkgconfig:<i>datadir</i>/pkgconfig where <i>libdir</i> is the libdir for <i>pkg-config</i> and <i>datadir</i> is the datadir for <i>pkg-config</i> when it was installed.</dd>
-<dt><i>PKG_CONFIG_DEBUG_SPEW</i></dt>
-<dd> If set, causes <i>pkg-config</i> to print all kinds of debugging information and report all errors.</dd>
-<dt><i>PKG_CONFIG_TOP_BUILD_DIR</i></dt>
-<dd> A value to set for the magic variable <i>pc_top_builddir</i> which may appear in <i>.pc</i> files. If the environment variable is not set, the default value &#8216;$(top_builddir)&#8217; will be used. This variable should refer to the top builddir of the Makefile where the compile/link flags reported by <i>pkg-config</i> will be used. This only matters when compiling/linking against a package that hasn&#8217;t yet been installed.</dd>
-<dt><i>PKG_CONFIG_DISABLE_UNINSTALLED</i></dt>
-<dd> Normally if you request the package &quot;foo&quot; and the package &quot;foo-uninstalled&quot; exists, <i>pkg-config</i> will prefer the &quot;-uninstalled&quot; variant. This allows compilation/linking against uninstalled packages. If this environment variable is set, it disables said behavior.</dd>
-<dt><i>PKG_CONFIG_SYSTEM_INCLUDE_PATH</i></dt>
-<dd> A path variable containing system directories searched by the compiler. This is normally <i>/usr/include</i>.</dd>
-<dt><i>CPATH</i></dt>
-<dd> <i>C_INCLUDE_PATH</i> <i>CPLUS_INCLUDE_PATH</i> Additional paths to append to <i>PKG_CONFIG_SYSTEM_INCLUDE_PATH</i>. These correspond to environment variables used by many compilers to affect the header search path. These are ignored on Windows builds when --msvc-syntax is in use.</dd>
-<dt><i>INCLUDE</i></dt>
-<dd> Additional paths to append to <i>PKG_CONFIG_SYSTEM_INCLUDE_PATH</i> on Windows builds when --msvc-syntax is in use. This corresponds to the environment variable used by MSVC to add directories to the include file search path.</dd>
-<dt><i>PKG_CONFIG_ALLOW_SYSTEM_CFLAGS</i></dt>
-<dd> Don&#8217;t strip system paths out of Cflags. See <i>PKG_CONFIG_SYSTEM_INCLUDE_PATH</i> for the definition of system paths.</dd>
-<dt><i>PKG_CONFIG_SYSTEM_LIBRARY_PATH</i></dt>
-<dd> A path variable containing system directories searched by the linker. This is normally <i>/usr/lib:/lib</i> but is dependent on the <i>pkg-config</i> build and can contain other directories such as <i>/usr/lib64</i>.</dd>
-<dt><i>PKG_CONFIG_ALLOW_SYSTEM_LIBS</i></dt>
-<dd> Don&#8217;t strip system paths out of Libs. See <i>PKG_CONFIG_SYSTEM_LIBRARY_PATH</i> for the definition of system paths.</dd>
-<dt><i>PKG_CONFIG_SYSROOT_DIR</i></dt>
-<dd> Modify -I and -L to use the directories located in target sysroot. this option is useful when cross-compiling packages that use pkg-config to determine CFLAGS and LDFLAGS. -I and -L are modified to point to the new system root. this means that a -I/usr/include/libfoo will become -I/var/target/usr/include/libfoo with a PKG_CONFIG_SYSROOT_DIR equal to /var/target (same rule apply to -L)</dd>
-<dt><i>PKG_CONFIG_LIBDIR</i></dt>
-<dd> Replaces the default <i>pkg-config</i> search directory, usually <i>/usr/lib/pkgconfig</i>:<i>/usr/share/pkgconfig</i>.</dd>
-<dt><i>PKG_CONFIG_$PACKAGE_$VARIABLE</i></dt>
-<dd> Overrides the variable VARIABLE in the package PACKAGE. The environment variable should have the package name and package variable upper cased with non-alphanumeric characters converted to underscores. For example, setting PKG_CONFIG_GLADEUI_2_0_CATALOGDIR will override the variable &quot;catalogdir&quot; in the &quot;gladeui-2.0&quot; package.</dd></dl>
-<h2>PKG-CONFIG DERIVED VARIABLES</h2>
-<p> <i>pkg-config</i> sets a few metadata variables that can be used in .pc files or queried at runtime.</p>
-<dl>
-<dt><i>pc_path</i></dt>
-<dd> The default search path used by <i>pkg-config</i> when searching for .pc files. This can be used in a query for the <i>pkg-config</i> module itself itself: </dd>
-<pre>
-  $ pkg-config --variable pc_path pkg-config
-</pre>
-<dt><i>pcfiledir</i></dt>
-<dd> The installed location of the .pc file. This can be used to query the location of the .pc file for a particular module, but it can also be used to make .pc files relocatable. For instance:<br/>
-prefix = ${pcfiledir} /../..exec_prefix = ${prefix} libdir = ${exec_prefix} / lib<br/>
-                                                                                  includedir = ${prefix} / include</dd>
-<dt><i>pc_sysrootdir</i></dt>
-<dd> The sysroot directory set by the user. When the sysroot directory has not been set, this value is <i>/</i>. See the <i>PKG_CONFIG_SYSROOT_DIR</i> environment variable for more details.</dd>
-<dt><i>pc_top_builddir</i></dt>
-<dd> Location of the user&#8217;s top build directory when calling <i>pkg-config.</i> This is useful to dynamically set paths in uninstalled .pc files. See the <i>PKG_CONFIG_TOP_BUILD_DIR</i> environment variable for more details.</dd></dl>
-<h2>WINDOWS SPECIALITIES</h2>
-<p> The <i>pkg-config</i> default search path is ignored on Windows. Instead, the search path is constructed by using the installed directory of <i>pkg-config</i> and then appending <i>lib\pkgconfig</i> and <i>share\pkgconfig</i>. This can be augmented or replaced using the standard environment variables described above.</p>
-<h2>AUTOCONF MACROS</h2>
-<dl>
-<dt><i>PKG_CHECK_MODULES(VARIABLE-PREFIX, MODULES [,ACTION-IF-FOUND [,ACTION-IF-NOT-FOUND]])</i></dt>
-<dd>
-<p> The macro PKG_CHECK_MODULES can be used in <i>configure.ac</i> to check whether modules exist. A typical usage would be:<br/>
-PKG_CHECK_MODULES([MYSTUFF], [gtk + -2.0 &gt;= 1.3.5 libxml = 1.8.4])</p>
-<p> This would result in MYSTUFF_LIBS and MYSTUFF_CFLAGS substitution variables, set to the libs and cflags for the given module list. If a module is missing or has the wrong version, by default configure will abort with a message. To replace the default action, specify an ACTION-IF-NOT-FOUND. PKG_CHECK_MODULES will not print any error messages if you specify your own ACTION-IF-NOT-FOUND. However, it will set the variable MYSTUFF_PKG_ERRORS, which you can use to display what went wrong. </p>
-<p> Note that if there is a possibility the first call to PKG_CHECK_MODULES might not happen, you should be sure to include an explicit call to PKG_PROG_PKG_CONFIG in your configure.ac. </p>
-<p> Also note that repeated usage of VARIABLE-PREFIX is not recommended. After the first successful usage, subsequent calls with the same VARIABLE-PREFIX will simply use the _LIBS and _CFLAGS variables set from the previous usage without calling <i>pkg-config</i> again.</p>
-</dd><dt><i>PKG_PREREQ(MIN-VERSION)</i></dt>
-<dd> Checks that the version of the pkg-config autoconf macros in use is at least MIN-VERSION. This can be used to ensure a particular pkg-config macro will be available.</dd>
-<dt><i>PKG_PROG_PKG_CONFIG([MIN-VERSION])</i></dt>
-<dd>
-<p> Defines the PKG_CONFIG variable to the best pkg-config available, useful if you need pkg-config but don&#8217;t want to use PKG_CHECK_MODULES. </p>
-<p> If the first call to PKG_PROG_PKG_CONFIG is conditional, then it will not work correctly in all cases. Since many of the other macros such as PKG_CHECK_MODULES require PKG_PROG_PKG_CONFIG to know which pkg-config program to run, PKG_PROG_PKG_CONFIG may be run for the first time from a conditional from one of these macros. Therefore, if any of the pkg-config macros will be used under a conditional, it&#8217;s best to run PKG_PROG_PKG_CONFIG before any of the other macros are used. </p>
-</dd><dt><i>PKG_CHECK_MODULES_STATIC(VARIABLE-PREFIX, MODULES [,ACTION-IF-FOUND [,ACTION-IF-NOT-FOUND]])</i></dt>
-<dd> Enables static linking through --static prior to calling PKG_CHECK_MODULES.</dd>
-<dt><i>PKG_CHECK_EXISTS(MODULES, [ACTION-IF-FOUND], [ACTION-IF-NOT-FOUND])</i></dt>
-<dd>
-<p> Check to see whether a particular set of modules exists. Similar to PKG_CHECK_MODULES(), but does not set variables or print errors. </p>
-<p> Similar to PKG_CHECK_MODULES, make sure that the first instance of this or PKG_CHECK_MODULES is called, or make sure to call PKG_PROG_PKGCONFIG manually. </p>
-</dd><dt><i>PKG_INSTALLDIR(DIRECTORY)</i></dt>
-<dd>
-<p> Substitutes the variable pkgconfigdir as the location where a module should install pkg-config .pc files. By default the directory is $libdir/pkgconfig, but the default can be changed by passing DIRECTORY. The user can override through the --with-pkgconfigdir parameter.</p>
-</dd><dt><i>PKG_NOARCH_INSTALLDIR(DIRECTORY)</i></dt>
-<dd>
-<p> Substitutes the variable noarch_pkgconfigdir as the location where a module should install arch-independent pkg-config .pc files. By default the directory is $datadir/pkgconfig, but the default can be changed by passing DIRECTORY. The user can override through the --with-noarch-pkgconfigdir parameter.</p>
-</dd><dt><i>PKG_CHECK_VAR(VARIABLE, MODULE, CONFIG-VARIABLE, [ACTION-IF-FOUND], [ACTION-IF-NOT-FOUND])</i></dt>
-<dd>
-<p> Retrieves the value of the pkg-config variable CONFIG-VARIABLE from MODULE and stores it in VARIABLE. Note that repeated usage of VARIABLE is not recommended as the check will be skipped if the variable is already set. </p>
-</dd></dl>
-<h2>METADATA FILE SYNTAX</h2>
-<p> To add a library to the set of packages <i>pkg-config</i> knows about, simply install a <i>.pc</i> file. You should install this file to <i>libdir</i>/pkgconfig. </p>
-<p> Here is an example file: </p>
-<pre><code>
-#This is a comment
-prefix=/home/hp/unst   # this defines a variable
-exec_prefix=${prefix}  # defining another variable in terms of the first
-libdir=${exec_prefix}/lib
-includedir=${prefix}/include
-Name: GObject                            # human-readable name
-Description: Object/type system for GLib # human-readable description
-Version: 1.3.1
-URL: http://www.gtk.org
-Requires: glib-2.0 = 1.3.1
-Conflicts: foobar &lt;= 4.5
-Libs: -L${libdir} -lgobject-1.3
-Libs.private: -lm
-Cflags: -I${includedir}/glib-2.0 -I${libdir}/glib/include
-</code></pre>
-<p> You would normally generate the file using configure, so that the prefix, etc. are set to the proper values. The GNU Autoconf manual recommends generating files like .pc files at build time rather than configure time, so when you build the .pc file is a matter of taste and preference. </p>
-<p> Files have two kinds of line: keyword lines start with a keyword plus a colon, and variable definitions start with an alphanumeric string plus an equals sign. Keywords are defined in advance and have special meaning to <i>pkg-config</i>; variables do not, you can have any variables that you wish (however, users may expect to retrieve the usual directory name variables). </p>
-<p> Note that variable references are written &quot;${foo}&quot;; you can escape literal &quot;${&quot; as &quot;$${&quot;.</p>
-<dl>
-<dt><i>Name:</i></dt>
-<dd> This field should be a human-readable name for the package. Note that it is not the name passed as an argument to <i>pkg-config</i>.</dd>
-<dt><i>Description:</i></dt>
-<dd> This should be a brief description of the package</dd>
-<dt><i>URL:</i></dt>
-<dd> An URL where people can get more information about and download the package</dd>
-<dt><i>Version:</i></dt>
-<dd> This should be the most-specific-possible package version string.</dd>
-<dt><i>Requires:</i></dt>
-<dd> This is a comma-separated list of packages that are required by your package. Flags from dependent packages will be merged in to the flags reported for your package. Optionally, you can specify the version of the required package (using the operators =, &lt;, &gt;, &gt;=, &lt;=); specifying a version allows <i>pkg-config</i> to perform extra sanity checks. You may only mention the same package one time on the <i>Requires:</i> line. If the version of a package is unspecified, any version will be used with no checking.</dd>
-<dt><i>Requires.private:</i></dt>
-<dd> A list of packages required by this package. The difference from <i>Requires</i> is that the packages listed under <i>Requires.private</i> are not taken into account when a flag list is computed for dynamically linked executable (i.e., when --static was not specified). In the situation where each .pc file corresponds to a library, <i>Requires.private</i> shall be used exclusively to specify the dependencies between the libraries.</dd>
-<dt><i>Conflicts:</i></dt>
-<dd> This optional line allows <i>pkg-config</i> to perform additional sanity checks, primarily to detect broken user installations. The syntax is the same as <i>Requires:</i> except that you can list the same package more than once here, for example &quot;foobar = 1.2.3, foobar = 1.2.5, foobar &gt;= 1.3&quot;, if you have reason to do so. If a version isn&#8217;t specified, then your package conflicts with all versions of the mentioned package. If a user tries to use your package and a conflicting package at the same time, then <i>pkg-config</i> will complain.</dd>
-<dt><i>Libs:</i></dt>
-<dd> This line should give the link flags specific to your package. Don&#8217;t add any flags for required packages; <i>pkg-config</i> will add those automatically.</dd>
-<dt><i>Libs.private:</i></dt>
-<dd> This line should list any private libraries in use. Private libraries are libraries which are not exposed through your library, but are needed in the case of static linking. This differs from <i>Requires.private</i> in that it references libraries that do not have package files installed.</dd>
-<dt><i>Cflags:</i></dt>
-<dd> This line should list the compile flags specific to your package. Don&#8217;t add any flags for required packages; <i>pkg-config</i> will add those automatically.</dd></dl>
-<h2>AUTHOR</h2>
-<p> <i>pkg-config</i> was written by James Henstridge, rewritten by Martijn van Beers, and rewritten again by Havoc Pennington. Tim Janik, Owen Taylor, and Raja Harinath submitted suggestions and some code. <i>gnome-config</i> was written by Miguel de Icaza, Raja Harinath and various hackers in the GNOME team. It was inspired by Owen Taylor&#8217;s <i>gtk-config</i> program.</p>
-<h2>BUGS</h2>
-<p> <i>pkg-config</i> does not handle mixing of parameters with and without = well. Stick with one. </p>
-<p> Bugs can be reported at <a rel="nofollow" href="http://bugs.freedesktop.org/">http://bugs.freedesktop.org/</a> under the <i>pkg-config</i> component. </p>
+<p><code>pkgconf</code> – a system for configuring build dependency information</p> <h2>SYNOPSIS</h2>
+<table> <tr> <td><code>pkgconf</code></td> <td>[<var>options</var>] <var>module ...</var></td> </tr>
+</table><h2>DESCRIPTION</h2>
+<p>The <code>pkgconf</code> program retrieves configuration information related to the <var>module</var> arguments from pc(5) files installed on the system and prints parts of the retrieved information depending on the specified <var>options</var>. The most common use is printing the compiler and linker flags needed to build software that uses the libraries given by the <var>module</var> arguments.</p>
+<p>The pc(5) files are searched for along a path constructed from the <code>--with-path</code> option, the <code>PKG_CONFIG_PATH</code> and <code>PKG_CONFIG_LIBDIR</code> environment variables, and some compiled-in default directories. The <var>module</var> arguments correspond to the file names, but without the .pc filename extension.</p>
+<p>Several of the <var>options</var> cause immediate exit. If multiple of these options are given, only the option with the highest priority takes effect and those with lower priority are silently ignored. These options are, ordered by descending priority:</p>
+<ol> <li>No-module options: <code>--relocate</code>, <code>--dump-personality</code>, <code>--about</code>, <code>--version</code>, <code>--help</code>, <code>--atleast-pkgconfig-version</code>, <code>--list-all</code>, and <code>--list-package-names</code>: These options cause all arguments to be ignored.</li> <li>Argument-only options: <code>--atleast-version</code>, <code>--exact-version</code>, and <code>--max-version</code>: These options only inspect modules explicitly specified on the command line and do not look at dependencies.</li> <li>Limited-output options: <code>--validate</code>, <code>--license</code>, <code>--uninstalled</code>, and <code>--env</code>: These options perform dependency resolution, but exit after printing the information requested by the highest-priority option, ignoring other output options that may have been specified.</li>
+</ol>
+<p>Several other options require at least one <var>module</var> argument, produce output, do not cause early exit, can be combined with each other, but override and disable all <code>--cflags</code> and <code>--libs</code> options:</p>
+<ol> <li>Single-module output options: <code>--path</code>, <code>--print-variables</code>, <code>--variable</code>: If any of these options is specified, only the first <var>module</var> argument is used, all other arguments are silently ignored, and no dependency resolution is attempted.</li> <li>Depth-one output options: <code>--print-provides</code>, <code>--modversion</code>, <code>--print-requires</code>, and <code>--print-requires-private</code>: If any of these options is specified, only modules explicitly specified on the command line are inspected and no dependency resolution is attempted.</li> <li>General output options: <code>--simulate</code>, <code>--digraph</code>, <code>--solution</code>, <code>--fragment-tree</code>: These options do not limit dependency resolution.</li>
+</ol>
+<p>The most important output options <code>--cflags</code> and <code>--libs</code> can be combined with each other, but are overridden and ignored if any of the options listed above are specified.</p>
+<p>The complete list of <var>options</var> is as follows:</p>
+<dl> 
+<dt><code>--about</code></dt> 
+<dd>Print the version number, the Copyright notice, and the license of the <code>pkgconf</code> program to standard output and exit. Most other options and all command line arguments are ignored.</dd> 
+<dt><code>--atleast-pkgconfig-version</code>=<var>version</var></dt> 
+<dd>Exit with error if the requested <var>version</var> number is greater than the version number of the <code>pkgconf</code> program, or with success otherwise. Most other options and all command line arguments are ignored.</dd> 
+<dt><code>--atleast-version</code>=<var>version</var></dt> 
+<dd>Check the <var>module</var> arguments in the given order. Exit with error as soon as a <var>module</var> does not exist, and exit with success as soon as the version number of a <var>module</var> is greater than or equal to the requested <var>version</var> number. Exit with error if the version number of each <var>module</var> is less than the requested <var>version</var> number.</dd> 
+<dt><code>--cflags</code>, <code>--cflags-only-I</code>, <code>--cflags-only-other</code></dt> 
+<dd>Print all compiler flags required to compile against the <var>module</var>, or only the include path (<code>-I</code>) flags, or only the compiler flags that are not include path flags, respectively. These options imply <code>--print-errors</code>.</dd> 
+<dt><code>--debug</code></dt> 
+<dd>Print some non-fatal warning messages to standard error output that would otherwise silently be ignored. This option also implies <code>--print-errors</code>. If <code>pkgconf</code> was compiled without defining the preprocessor macro <code>PKGCONF_LITE</code>, this option also prints many debugging messages to standard error output.</dd> 
+<dt><code>--define-prefix</code></dt> 
+<dd>Attempts to determine the prefix variable to use for CFLAGS and LIBS entry relocations. This is mainly useful for platforms where framework SDKs are relocatable, such as Windows.</dd> 
+<dt><code>--define-variable</code>=<var>varname</var>=<var>value</var></dt> 
+<dd>Define <var>varname</var> as <var>value</var>. Variables are used in query output, and some modules' results may change based on the presence of a variable definition.</dd> 
+<dt><code>--digraph</code></dt> 
+<dd>Dump the dependency resolver's solution as a graphviz ‘dot’ file. This can be used with graphviz to visualize module interdependencies. This option is only available if the preprocessor macro <code>PKGCONF_LITE</code> was not defined during compilation.</dd> 
+<dt><code>--dont-define-prefix</code></dt> 
+<dd>Disables the ‘define-prefix’ feature.</dd> 
+<dt><code>--dont-relocate-paths</code></dt> 
+<dd>Disables the path relocation feature.</dd> 
+<dt><code>--dump-personality</code></dt> 
+<dd>Print some default settings to standard output, in particular the default module search path that is used when <code>PKG_CONFIG_LIBDIR</code> is not defined, the default list of include paths that are filtered out when <code>PKG_CONFIG_SYSTEM_INCLUDE_PATH</code> is not defined, and the default list of library paths that are filtered out when <code>PKG_CONFIG_SYSTEM_LIBRARY_PATH</code> is not defined, and exit. Most other options and all command line arguments are ignored. This option is only available if the preprocessor macro <code>PKGCONF_LITE</code> was not defined during compilation.</dd> 
+<dt><code>--env</code>=<var>varname</var></dt> 
+<dd>Print the requested values as variable declarations in a similar format as the <a href="/docs/linux/man/1-env/">env</a>(1) command.</dd> 
+<dt><code>--env-only</code></dt> 
+<dd>Initialize the module search path from <code>--with-path</code> and <code>PKG_CONFIG_PATH</code> only, ignoring <code>PKG_CONFIG_LIBDIR</code> and the compiled-in default directories.</dd> 
+<dt><code>--errors-to-stdout</code></dt> 
+<dd>Print all error, warning, and debugging messages to standard output instead of to standard error output.</dd> 
+<dt><code>--exact-version</code>=<var>version</var></dt> 
+<dd>Check the <var>module</var> arguments in the given order. Exit with error as soon as a <var>module</var> does not exist, and exit with success as soon as the version number of a <var>module</var> is exactly the requested <var>version</var> number. Exit with error if the version number of each <var>module</var> differs from the requested <var>version</var> number.</dd> 
+<dt><code>--exists</code></dt> 
+<dd>Exit with a non-zero exit status if the dependency resolver is unable to find all of the requested <var>module</var>s. This option is active by default and cannot be disabled. However, various other options cause <code>pkgconf</code> to exit and report success or failure before all arguments have been inspected.</dd> 
+<dt><code>--fragment-filter</code>=<var>types</var></dt> 
+<dd>Filter the fragment lists for the specified <var>types</var>.</dd> 
+<dt><code>--help</code></dt> 
+<dd>Print a usage summary on standard output and exit. Most other options and all command line arguments are ignored.</dd> 
+<dt><code>--ignore-conflicts</code></dt> 
+<dd>Ignore ‘Conflicts’ rules in modules.</dd> 
+<dt><code>--keep-system-cflags</code>, <code>--keep-system-libs</code></dt> 
+<dd>Keep CFLAGS or linker flag fragments that would be filtered due to being included by default in the compiler.</dd> 
+<dt><code>--libs</code>, <code>--libs-only-L</code>, <code>--libs-only-l</code>, <code>--libs-only-other</code></dt> 
+<dd>Print all linker flags required to link against the <var>module</var>, or only the library path (<code>-L</code>) flags, or only the library (<code>-l</code>) flags, or only the linker flags that are neither library path nor library flags, respectively. These options imply <code>--print-errors</code>.</dd> 
+<dt><code>--list-all</code></dt> 
+<dd>Walk the module search path in the order of descending priority. For each pc(5) file found, print one line to standard output, containing the basename of the file without the extension, the <code>Name</code> property, a dash (‘-’), and the <code>Description</code> property. This option implies <code>--print-errors</code>. All command line arguments are ignored.</dd> 
+<dt><code>--list-package-names</code></dt> 
+<dd>Perform the same search as <code>--list-all</code>, but only print the basename of each pc(5) file without the extension, not the module name and the description. This option implies <code>--print-errors</code>. All command line arguments are ignored.</dd> 
+<dt><code>--log-file</code>=<var>file</var></dt> 
+<dd>Set the name of the output <var>file</var> where information about selected modules is logged, both about those selected by arguments and as dependencies. For each selected module, one line is printed, containing the basename of the pc(5) file without the extension, optionally an operator and version number describing the desired range of versions, and either the actual version number in square brackets or the string &quot;NOT-FOUND&quot;. If this option is not provided, the name of the output file is instead taken from the <code>PKG_CONFIG_LOG</code> environment variable, and if that is not provided either, this kind of logging is disabled.</dd> 
+<dt><code>--max-version</code>=<var>version</var></dt> 
+<dd>Check the <var>module</var> arguments in the given order. Exit with error as soon as a <var>module</var> does not exist, and exit with success as soon as the version number of a <var>module</var> is less than or equal to the requested <var>version</var> number. Exit with error if the version number of each <var>module</var> is greater than the requested <var>version</var> number.</dd> 
+<dt><code>--maximum-traverse-depth</code>=<var>depth</var></dt> 
+<dd>Impose a limit on the allowed depth in the dependency graph. For example, a <var>depth</var> of 2 restricts the resolver from acting on child dependencies of modules added to the resolver's solution. This option is overridden by the <code>PKG_CONFIG_MAXIMUM_TRAVERSE_DEPTH</code> environment variable and by the options <code>--modversion</code>, <code>--path</code>, <code>--print-provides</code>, <code>--print-requires</code>, <code>--print-requires-private</code>, <code>--print-variables</code>, and <code>--variable</code>.</dd> 
+<dt><code>--modversion</code></dt> 
+<dd>For each specified <var>module</var>, print the version number to standard output. If the <code>--verbose</code> option is also specified, the name of the respective <var>module</var> and a colon is printed before each version number. This option implies <code>--print-errors</code> and <code>--maximum-traverse-depth</code>=1 and overrides and disables all <code>--cflags</code> and <code>--libs</code> flags.</dd> 
+<dt><code>--msvc-syntax</code></dt> 
+<dd>Use MSVC syntax for <code>--cflags</code>, <code>--env</code>, and <code>--libs</code> output. This option is only available if the preprocessor macro <code>PKGCONF_LITE</code> was not defined during compilation.</dd> 
+<dt><code>--no-cache</code></dt> 
+<dd>Skip caching packages when they are loaded into the internal resolver. This may result in an alternate dependency graph being computed.</dd> 
+<dt><code>--no-provides</code></dt> 
+<dd>Ignore ‘Provides’ rules in modules when resolving dependencies.</dd> 
+<dt><code>--no-uninstalled</code></dt> 
+<dd>Forbids the dependency resolver from considering 'uninstalled' modules as part of a solution.</dd> 
+<dt><code>--path</code></dt> 
+<dd>For the first <var>module</var> given on the command line, let the dependency resolver find the pc(5) file describing that module, print the absolute pathname of that file to standard output, and exit immediately, ignoring most other options and all other arguments.</dd> 
+<dt><code>--prefix-variable</code>=<var>variable</var></dt> 
+<dd>Sets the ‘prefix’ variable used by the ‘define-prefix’ feature.</dd> 
+<dt><code>--print-errors</code></dt> 
+<dd>Print some messages about fatal errors to standard error output that would otherwise be omitted. This option is implied by many other options, but not by all. It can be overridden with <code>--silence-errors</code>.</dd> 
+<dt><code>--print-provides</code></dt> 
+<dd>For each specified <var>module</var>, print one line to standard output containing the <code>Name</code> property, an equal sign (‘=’), and the <code>Version</code> property. If the <var>module</var> contains one or more <code>Provides</code> properties, print additional lines in dependency list format, one name per line, each name optionally followed by an operator and a version. This option implies <code>--maximum-traverse-depth</code>=1 and overrides and disables all <code>--cflags</code> and <code>--libs</code> flags.</dd> 
+<dt><code>--print-requires</code>, <code>--print-requires-private</code></dt> 
+<dd>For each specified <var>module</var>, print the <code>Requires</code> or <code>Requires.private</code> properties, respectively, in dependency list format to standard output. Both of these options imply <code>--maximum-traverse-depth</code>=1 and override and disable all <code>--cflags</code> and <code>--libs</code> flags.</dd> 
+<dt><code>--print-variables</code></dt> 
+<dd>For the first <var>module</var> given on the command line, print the names of all seen variables to standard output, one per line. Any subsequent arguments are silently ignored. This option implies <code>--print-errors</code> and <code>--maximum-traverse-depth</code>=1 and overrides and disables all <code>--cflags</code> and <code>--libs</code> flags.</dd> 
+<dt><code>--pure</code></dt> 
+<dd>Treats the computed dependency graph as if it were pure. This is mainly intended for use with the <code>--static</code> flag and has no effect if <code>--shared</code> is also specified.</dd> 
+<dt><code>--relocate</code>=<var>path</var></dt> 
+<dd>Relocates a path using the pkgconf_path_relocate API. This is mainly used by the testsuite to provide a guaranteed interface to the system's path relocation backend.</dd> 
+<dt><code>--shared</code></dt> 
+<dd>Compute a simple dependency graph that is only suitable for shared linking. This option overrides <code>--static</code>.</dd> 
+<dt><code>--short-errors</code></dt> 
+<dd>When printing error messages about modules that are not found or conflict with each other, avoid printing additional, verbose instructions explaining potential methods for solving the problem.</dd> 
+<dt><code>--silence-errors</code></dt> 
+<dd>Do not print any error, warning, or debugging messages at all. Overrides all of <code>--debug</code>, <code>--errors-to-stdout</code>, and <code>--print-errors</code>. This option is overridden and disabled if the <code>PKG_CONFIG_DEBUG_SPEW</code> environment variable is set.</dd> 
+<dt><code>--simulate</code></dt> 
+<dd>Simulates resolving a dependency graph based on the requested modules on the command line. Dumps a series of trees denoting pkgconf's resolver state. This option is only available if the preprocessor macro <code>PKGCONF_LITE</code> was not defined during compilation.</dd> 
+<dt><code>--solution</code></dt> 
+<dd>Print the names of the modules requested with <var>module</var> arguments and their dependencies to standard output. This option is only available if the preprocessor macro <code>PKGCONF_LITE</code> was not defined during compilation.</dd> 
+<dt><code>--static</code></dt> 
+<dd>Compute a deeper dependency graph and use compiler/linker flags intended for static linking. This option is overridden by <code>--shared</code>.</dd> 
+<dt><code>--uninstalled</code></dt> 
+<dd>Exit with a non-zero result if the dependency resolver uses an ‘uninstalled’ module as part of its solution.</dd> 
+<dt><code>--validate</code> <var>package ...</var></dt> 
+<dd>Validate specific ‘.pc’ files for correctness. This option implies <code>--print-errors</code> and <code>--errors-to-stdout</code>.</dd> 
+<dt><code>--variable</code>=<var>varname</var></dt> 
+<dd>For the first <var>module</var> given on the command line, print the value of the variable with the name <var>varname</var> to standard output. Any subsequent arguments are silently ignored. This option implies <code>--maximum-traverse-depth</code>=1 and overrides and disables all <code>--cflags</code> and <code>--libs</code> flags.</dd> 
+<dt><code>--verbose</code></dt> 
+<dd>This option only has an effect if <code>--modversion</code> is also specified. It prints the name of the respective <var>module</var> and a colon before each version number.</dd> 
+<dt><code>--version</code></dt> 
+<dd>Print the version number of the <code>pkgconf</code> program to standard output and exit. Most other options and all command line arguments are ignored.</dd> 
+<dt><code>--with-path</code>=<var>path</var></dt> 
+<dd>Prepend the directory <var>path</var> to the module search path, giving it priority over all other directories including those from <code>PKG_CONFIG_PATH</code> and <code>PKG_CONFIG_LIBDIR</code>.</dd>
+</dl> <h2>ENVIRONMENT</h2>
+<dl> 
+<dt><code>CPATH</code></dt> 
+<dd>First supplementary colon-separated list of include paths filtered out in the same way as <code>PKG_CONFIG_SYSTEM_INCLUDE_PATH</code>.</dd> 
+<dt><code>CPLUS_INCLUDE_PATH</code></dt> 
+<dd>Third supplementary colon-separated list of include paths filtered out in the same way as <code>PKG_CONFIG_SYSTEM_INCLUDE_PATH</code>.</dd> 
+<dt><code>C_INCLUDE_PATH</code></dt> 
+<dd>Second supplementary colon-separated list of include paths filtered out in the same way as <code>PKG_CONFIG_SYSTEM_INCLUDE_PATH</code>.</dd> 
+<dt><code>DESTDIR</code></dt> 
+<dd>If set to the same value as <code>PKG_CONFIG_SYSROOT_DIR</code>, behave in the same way as if <code>PKG_CONFIG_FDO_SYSROOT_RULES</code> is set. If <code>PKG_CONFIG_SYSROOT_DIR</code> is not set or set to a different value, <code>DESTDIR</code> is ignored.</dd> 
+<dt><code>LIBRARY_PATH</code></dt> 
+<dd>Supplementary colon-separated list of library paths filtered out in the same way as <code>PKG_CONFIG_SYSTEM_LIBRARY_PATH</code>.</dd> 
+<dt><code>OBJC_INCLUDE_PATH</code></dt> 
+<dd>Fourth supplementary colon-separated list of include paths filtered out in the same way as <code>PKG_CONFIG_SYSTEM_INCLUDE_PATH</code>.</dd> 
+<dt><code>PKG_CONFIG_ALLOW_SYSTEM_CFLAGS</code></dt> 
+<dd>If set, this variable has the same effect as the <code>--keep-system-cflags</code> option.</dd> 
+<dt><code>PKG_CONFIG_ALLOW_SYSTEM_LIBS</code></dt> 
+<dd>If set, this variable has the same effect as the <code>--keep-system-libs</code> option.</dd> 
+<dt><code>PKG_CONFIG_DEBUG_SPEW</code></dt> 
+<dd>If set, override and disable the <code>--silence-errors</code> option.</dd> 
+<dt><code>PKG_CONFIG_DISABLE_UNINSTALLED</code></dt> 
+<dd>If set, enables the same behaviour as the <code>--no-uninstalled</code> flag.</dd> 
+<dt><code>PKG_CONFIG_DONT_DEFINE_PREFIX</code></dt> 
+<dd>If set, this variable has the same effect as the <code>--dont-define-prefix</code> option.</dd> 
+<dt><code>PKG_CONFIG_DONT_RELOCATE_PATHS</code></dt> 
+<dd>If set, disables the path relocation feature.</dd> 
+<dt><code>PKG_CONFIG_FDO_SYSROOT_RULES</code></dt> 
+<dd>If set, follow the sysroot prefixing rules that freedesktop.org pkg-config uses.</dd> 
+<dt><code>PKG_CONFIG_IGNORE_CONFLICTS</code></dt> 
+<dd>If set, ignore <code>Conflicts</code> rules in modules. Has the same effect as the <code>--ignore-conflicts</code> option.</dd> 
+<dt><code>PKG_CONFIG_LIBDIR</code></dt> 
+<dd>A colon-separated list of low-priority directories where pc(5) files are looked up. The module search path is constructed by appending this list to <code>PKG_CONFIG_PATH</code>, which enjoys higher priority. If <code>PKG_CONFIG_LIBDIR</code> is not defined, the default list compiled into the <code>pkgconf</code> program from the <code>PKG_DEFAULT_PATH</code> preprocessor macro is appended instead. If <code>PKG_CONFIG_LIBDIR</code> is defined but empty, nothing is appended.</dd> 
+<dt><code>PKG_CONFIG_LOG</code></dt> 
+<dd>If set, log information about selected modules to the file with the name stored in this variable. For more details, see the <code>--log-file</code> command line option, which overrides this variable.</dd> 
+<dt><code>PKG_CONFIG_MAXIMUM_TRAVERSE_DEPTH</code></dt> 
+<dd>Impose a limit on the allowed depth in the dependency graph. This variable overrides the <code>--maximum-traverse-depth</code> option, but is overridden by the other options mentioned there.</dd> 
+<dt><code>PKG_CONFIG_MSVC_SYNTAX</code></dt> 
+<dd>If set, use MSVC syntax for <code>--cflags</code>, <code>--env</code>, and <code>--libs</code> output. This variable has the same effect as the <code>--msvc-syntax</code> option. If the preprocessor macro <code>PKGCONF_LITE</code> was defined during compilation, this variable is ignored.</dd> 
+<dt><code>PKG_CONFIG_PATH</code></dt> 
+<dd>A colon-separated list of high-priority directories where pc(5) files are looked up. The module search path is constructed by prepending the directory specified with <code>--with-path</code>, if any, and unless <code>--env-only</code> is specified, by appending either <code>PKG_CONFIG_LIBDIR</code> or the compiled-in default directories with lower priority.</dd> 
+<dt><code>PKG_CONFIG_PRELOADED_FILES</code></dt> 
+<dd>Colon-separated list of pc(5) files which are loaded before any other pkg-config files. These packages are given highest priority over any other pc(5) files that would otherwise provide a given package.</dd> 
+<dt><code>PKG_CONFIG_PURE_DEPGRAPH</code></dt> 
+<dd>If set, enables the same behaviour as the <code>--pure</code> flag.</dd> 
+<dt><code>PKG_CONFIG_RELOCATE_PATHS</code></dt> 
+<dd>If set, this variable has the same effect as the <code>--define-prefix</code> option.</dd> 
+<dt><code>PKG_CONFIG_SYSROOT_DIR</code></dt> 
+<dd>If set, this variable defines a ‘sysroot’ directory, which will be prepended to every path variable beginning with the prefix variable in a given pc(5) file. Useful for cross compilation. The value of this environment variable is also copied into the global variable <var>pc_sysrootdir</var>.</dd> 
+<dt><code>PKG_CONFIG_SYSTEM_INCLUDE_PATH</code></dt> 
+<dd>Colon-separated list of include paths that are filtered out and not printed by the <code>--cflags</code> and <code>--cflags-only-I</code> options because they are considered system include paths. If not defined, the default list compiled into the <code>pkgconf</code> program from the <code>SYSTEM_INCLUDEDIR</code> preprocessor macro is used instead. This variable is a pkgconf-specific extension. Any directories listed in the environment variables <code>CPATH</code>, <code>C_INCLUDE_PATH</code>, <code>CPLUS_INCLUDE_PATH</code>, and <code>OBJC_INCLUDE_PATH</code> are also filtered out.</dd> 
+<dt><code>PKG_CONFIG_SYSTEM_LIBRARY_PATH</code></dt> 
+<dd>Colon-separated list of library paths that are filtered out and not printed by the <code>--libs</code> and <code>--libs-only-L</code> options because they are considered system library paths. If not defined, the default list compiled into the <code>pkgconf</code> program from the <code>SYSTEM_LIBDIR</code> preprocessor macro is used instead. This variable is a pkgconf-specific extension.</dd> 
+<dt><code>PKG_CONFIG_TOP_BUILD_DIR</code></dt> 
+<dd>The value of the <var>pc_top_builddir</var> global variable. If this environment variable is not defined, the string &quot;$(top_builddir)&quot; is used as the value of <var>pc_top_builddir</var>.</dd>
+</dl> <h2>EXIT STATUS</h2>
+<p>The <code>pkgconf</code> utility exits 0 on success, and &gt;0 if an error occurs.</p> <h2>EXAMPLES</h2>
+<p>Displaying the CFLAGS of a package:</p>
+<p><code>$ pkgconf --cflags foo</code></p>
+<p><code>-fPIC -I/usr/include/foo</code></p> <h2>SEE ALSO</h2>
+<p>pc(5), pkg.m4(7)</p>
