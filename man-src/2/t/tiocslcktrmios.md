@@ -28,4 +28,4 @@ struct termios;</code></pre><h2>DESCRIPTION</h2>
 <dd>Insufficient permission.</dd>
 </dl> <h2>CAVEATS</h2>
 <p>Please note that <b>struct termios</b> from <i>&lt;asm/termbits.h&gt;</i> is different and incompatible with <b>struct termios</b> from <i>&lt;termios.h&gt;</i>. These ioctl calls require <b>struct termios</b> from <i>&lt;asm/termbits.h&gt;</i>.</p> <h2>SEE ALSO</h2>
-<p><b><a href="/docs/linux/man/2-ioctl/">ioctl</a></b>(2), <b><a href="/docs/linux/man/2-ioctl_tty/">ioctl_tty</a></b>(2), <b>TCSETS</b>(2const)</p>
+<p><b><a href="/docs/linux/man/2-ioctl/">ioctl</a></b>(2), <b><a href="/docs/linux/man/2-ioctl_tty/">ioctl_tty</a></b>(2), <b><a href="/docs/linux/man/2-tcsets/">TCSETS</a></b>(2const)</p>

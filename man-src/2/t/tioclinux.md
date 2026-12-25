@@ -4,7 +4,7 @@ name: "tioclinux"
 section: "2"
 letter: "t"
 url: "/docs/linux/man/2-tioclinux/"
-description: "TIOCLINUX – ioctls for console terminal and virtual consoles"
+description: "tioclinux – ioctls for console terminal and virtual consoles"
 ---
 
 <p>TIOCLINUX – ioctls for console terminal and virtual consoles</p> <h2>SYNOPSIS</h2>

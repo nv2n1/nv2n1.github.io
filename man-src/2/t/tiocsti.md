@@ -4,7 +4,7 @@ name: "tiocsti"
 section: "2"
 letter: "t"
 url: "/docs/linux/man/2-tiocsti/"
-description: "TIOCSTI – faking input"
+description: "tiocsti – faking input"
 ---
 
 <p>TIOCSTI – faking input</p> <h2>LIBRARY</h2>

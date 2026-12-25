@@ -4,7 +4,7 @@ name: "uffdio_api"
 section: "2"
 letter: "u"
 url: "/docs/linux/man/2-uffdio_api/"
-description: "UFFDIO_API – enable operation of the userfaultfd and perform API handshake"
+description: "uffdio_api – enable operation of the userfaultfd and perform API handshake"
 ---
 
 <p>UFFDIO_API – enable operation of the userfaultfd and perform API handshake</p> <h2>LIBRARY</h2>
@@ -38,7 +38,7 @@ struct uffdio_api {
 <dt><b>UFFD_FEATURE_MISSING_HUGETLBFS</b> (since Linux 4.11)</dt> 
 <dd>If this feature bit is set, the kernel supports registering userfaultfd ranges on hugetlbfs virtual memory areas</dd> 
 <dt><b>UFFD_FEATURE_MISSING_SHMEM</b> (since Linux 4.11)</dt> 
-<dd>If this feature bit is set, the kernel supports registering userfaultfd ranges on shared memory areas. This includes all kernel shared memory APIs: System V shared memory, <b>tmpfs</b>(5), shared mappings of <i>/dev/zero</i>, <b><a href="/docs/linux/man/2-mmap/">mmap</a></b>(2) with the <b>MAP_SHARED</b> flag set, <b><a href="/docs/linux/man/2-memfd_create/">memfd_create</a></b>(2), and so on.</dd> 
+<dd>If this feature bit is set, the kernel supports registering userfaultfd ranges on shared memory areas. This includes all kernel shared memory APIs: System V shared memory, <b><a href="/docs/linux/man/5-tmpfs/">tmpfs</a></b>(5), shared mappings of <i>/dev/zero</i>, <b><a href="/docs/linux/man/2-mmap/">mmap</a></b>(2) with the <b>MAP_SHARED</b> flag set, <b><a href="/docs/linux/man/2-memfd_create/">memfd_create</a></b>(2), and so on.</dd> 
 <dt><b>UFFD_FEATURE_SIGBUS</b> (since Linux 4.14)</dt> 
 <dd>If this feature bit is set, no page-fault events (<b>UFFD_EVENT_PAGEFAULT</b>) will be delivered. Instead, a <b>SIGBUS</b> signal will be sent to the faulting process. Applications using this feature will not require the use of a userfaultfd monitor for processing memory accesses to the regions registered with userfaultfd.</dd> 
 <dt><b>UFFD_FEATURE_THREAD_ID</b> (since Linux 4.14)</dt> 
@@ -64,7 +64,7 @@ struct uffdio_api {
 <dt><b>UFFD_FEATURE_RWP</b> (since Linux 7.2)</dt> 
 <dd>If this feature bit is set, the kernel supports read-write-protection tracking, and the <b>UFFDIO_REGISTER_MODE_RWP</b> registration mode and the <b>UFFDIO_RWPROTECT</b> ioctl become available.</dd> 
 <dt><b>UFFD_FEATURE_RWP_ASYNC</b> (since Linux 7.2)</dt> 
-<dd>If this feature bit is set, the kernel will resolve read-write-protect faults in place without delivering a notification, automatically restoring page permissions and letting the faulted thread continue. This bit requires <b>UFFD_FEATURE_RWP</b> to be set in the same <b>UFFDIO_API</b> call. The async mode can also be toggled at runtime using the <b>UFFDIO_SET_MODE</b>(2const) ioctl.</dd>
+<dd>If this feature bit is set, the kernel will resolve read-write-protect faults in place without delivering a notification, automatically restoring page permissions and letting the faulted thread continue. This bit requires <b>UFFD_FEATURE_RWP</b> to be set in the same <b>UFFDIO_API</b> call. The async mode can also be toggled at runtime using the <b><a href="/docs/linux/man/2-uffdio_set_mode/">UFFDIO_SET_MODE</a></b>(2const) ioctl.</dd>
 </dl>
 <p>The returned <i>argp-&gt;ioctls</i> field can contain the following bits:</p>
 <dl> 

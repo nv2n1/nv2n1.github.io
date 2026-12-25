@@ -4,7 +4,7 @@ name: "uffdio_copy"
 section: "2"
 letter: "u"
 url: "/docs/linux/man/2-uffdio_copy/"
-description: "UFFDIO_COPY – atomically copy a continuous memory chunk into the userfault registered range"
+description: "uffdio_copy – atomically copy a continuous memory chunk into the userfault registered range"
 ---
 
 <p>UFFDIO_COPY – atomically copy a continuous memory chunk into the userfault registered range</p> <h2>LIBRARY</h2>
