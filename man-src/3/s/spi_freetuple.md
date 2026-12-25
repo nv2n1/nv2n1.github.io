@@ -7,13 +7,9 @@ url: "/docs/linux/man/3-spi_freetuple/"
 description: "SPI_freetuple – free a row allocated in the upper executor context"
 ---
 
-<p>SPI_freetuple &#8211; free a row allocated in the upper executor context </p>
-<h2>Synopsis</h2>
-<pre>void SPI_freetuple(HeapTuple <i>row</i>)</pre>
-<h2>Description</h2>
-<p><code>SPI_freetuple</code> frees a row previously allocated in the upper executor context. </p>
-<p> This function is no longer different from plain <code>heap_freetuple</code>. It&#8217;s kept just for backward compatibility of existing code.</p>
-<h2>Arguments</h2>
+<p>SPI_freetuple – free a row allocated in the upper executor context</p> <h2>SYNOPSIS</h2>
+<pre><code>void SPI_freetuple(HeapTuple row)</code></pre><h2>DESCRIPTION</h2>
+<p><b>SPI_freetuple</b> frees a row previously allocated in the upper executor context.</p>
+<p>This function is no longer different from plain <b>heap_freetuple</b>. It's kept just for backward compatibility of existing code.</p> <h2>ARGUMENTS</h2>
 <p>HeapTuple <i>row</i></p>
-<dl COMPACT>
-<dd>row to free</dd></dl>
+<p>row to free</p>

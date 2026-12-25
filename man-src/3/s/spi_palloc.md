@@ -7,14 +7,10 @@ url: "/docs/linux/man/3-spi_palloc/"
 description: "SPI_palloc – allocate memory in the upper executor context"
 ---
 
-<p>SPI_palloc &#8211; allocate memory in the upper executor context </p>
-<h2>Synopsis</h2>
-<pre>void * SPI_palloc(Size <i>size</i>)</pre>
-<h2>Description</h2>
-<p><code>SPI_palloc</code> allocates memory in the upper executor context.</p>
-<h2>Arguments</h2>
+<p>SPI_palloc – allocate memory in the upper executor context</p> <h2>SYNOPSIS</h2>
+<pre><code>void * SPI_palloc(Size size)</code></pre><h2>DESCRIPTION</h2>
+<p><b>SPI_palloc</b> allocates memory in the upper executor context.</p>
+<p>This function can only be used while connected to SPI. Otherwise, it throws an error.</p> <h2>ARGUMENTS</h2>
 <p>Size <i>size</i></p>
-<dl COMPACT>
-<dd>size in bytes of storage to allocate</dd></dl>
-<h2>Return Value</h2>
+<p>size in bytes of storage to allocate</p> <h2>RETURN VALUE</h2>
 <p>pointer to new storage space of the specified size</p>
