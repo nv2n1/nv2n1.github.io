@@ -1,19 +1,5 @@
-# bulk-164.state - 50 changed (50 updated, 0 added, 7784 lines)
-3:audit_log_user_comm_message
-3:audit_log_user_command
-3:audit_log_user_message
+# bulk-164.state - 36 changed (36 updated, 0 added)
 3:audit_open
-3:audit_request_rules_list_data
-3:audit_request_signal_info
-3:audit_request_status
-3:audit_set_backlog_limit
-3:audit_set_backlog_wait_time
-3:audit_set_enabled
-3:audit_set_failure
-3:audit_set_pid
-3:audit_set_rate_limit
-3:audit_setloginuid
-3:audit_update_watch_perms
 3:ber_alloc_t
 3:ber_bvarray_add
 3:ber_bvarray_free
