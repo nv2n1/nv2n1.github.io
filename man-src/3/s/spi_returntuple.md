@@ -7,18 +7,13 @@ url: "/docs/linux/man/3-spi_returntuple/"
 description: "SPI_returntuple – prepare to return a tuple as a Datum"
 ---
 
-<p>SPI_returntuple &#8211; prepare to return a tuple as a Datum </p>
-<h2>Synopsis</h2>
-<pre>HeapTupleHeader SPI_returntuple(HeapTuple <i>row</i>, TupleDesc <i>rowdesc</i>)</pre>
-<h2>Description</h2>
-<p><code>SPI_returntuple</code> makes a copy of a row in the upper executor context, returning it in the form of a row type Datum. The returned pointer need only be converted to Datum via <code>PointerGetDatum</code> before returning. </p>
-<p> Note that this should be used for functions that are declared to return composite types. It is not used for triggers; use <code>SPI_copytuple</code> for returning a modified row in a trigger.</p>
-<h2>Arguments</h2>
+<p>SPI_returntuple – prepare to return a tuple as a Datum</p> <h2>SYNOPSIS</h2>
+<pre><code>HeapTupleHeader SPI_returntuple(HeapTuple row, TupleDesc rowdesc)</code></pre><h2>DESCRIPTION</h2>
+<p><b>SPI_returntuple</b> makes a copy of a row in the upper executor context, returning it in the form of a row type Datum. The returned pointer need only be converted to Datum via <b>PointerGetDatum</b> before returning.</p>
+<p>This function can only be used while connected to SPI. Otherwise, it returns NULL and sets <i>SPI_result</i> to SPI_ERROR_UNCONNECTED.</p>
+<p>Note that this should be used for functions that are declared to return composite types. It is not used for triggers; use <b>SPI_copytuple</b> for returning a modified row in a trigger.</p> <h2>ARGUMENTS</h2>
 <p>HeapTuple <i>row</i></p>
-<dl COMPACT>
-<dd>row to be copied</dd></dl>
-<p> TupleDesc <i>rowdesc</i></p>
-<dl COMPACT>
-<dd>descriptor for row (pass the same descriptor each time for most effective caching)</dd></dl>
-<h2>Return Value</h2>
-<p>HeapTupleHeader pointing to copied row; NULL only if <i>row</i> or <i>rowdesc</i> is NULL</p>
+<p>row to be copied</p>
+<p>TupleDesc <i>rowdesc</i></p>
+<p>descriptor for row (pass the same descriptor each time for most effective caching)</p> <h2>RETURN VALUE</h2>
+<p>HeapTupleHeader pointing to copied row, or NULL on error (see <i>SPI_result</i> for an error indication)</p>

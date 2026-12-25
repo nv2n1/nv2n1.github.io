@@ -4,88 +4,90 @@ name: "tcl_adderrorinfo"
 section: "3"
 letter: "t"
 url: "/docs/linux/man/3-tcl_adderrorinfo/"
-description: "Tcl_GetReturnOptions, Tcl_SetReturnOptions, Tcl_AddErrorInfo, Tcl_AppendObjToErrorInfo, Tcl_AddObjErrorInfo, Tcl_SetObjErrorCode, Tcl_SetErrorCode, Tcl_SetErrorCodeVA, Tcl_PosixError, Tcl_LogComman..."
+description: "Tcl_GetReturnOptions, Tcl_SetReturnOptions, Tcl_AddErrorInfo, Tcl_AppendObjToErrorInfo, Tcl_AddObjErrorInfo, Tcl_SetObjErrorCode, Tcl_SetErrorCode, Tcl_SetErrorCodeVA, Tcl_SetErrorLine, Tcl_GetErrorLine, Tcl_PosixError, Tcl_LogCommandInfo – retrieve or record information about errors and other return options"
 ---
 
-<p>Tcl_GetReturnOptions, Tcl_SetReturnOptions, Tcl_AddErrorInfo, Tcl_AppendObjToErrorInfo, Tcl_AddObjErrorInfo, Tcl_SetObjErrorCode, Tcl_SetErrorCode, Tcl_SetErrorCodeVA, Tcl_PosixError, Tcl_LogCommandInfo &#8211; retrieve or record information about errors and other return options </p>
-<h2>Synopsis</h2>
-<pre><code>#include &lt;tcl.h&gt;</code>
+<pre></pre> <h2>NAME</h2>
+<p>Tcl_GetReturnOptions, Tcl_SetReturnOptions, Tcl_AddErrorInfo, Tcl_AppendObjToErrorInfo, Tcl_AddObjErrorInfo, Tcl_SetObjErrorCode, Tcl_SetErrorCode, Tcl_SetErrorCodeVA, Tcl_SetErrorLine, Tcl_GetErrorLine, Tcl_PosixError, Tcl_LogCommandInfo - retrieve or record information about errors and other return options</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;tcl.h&gt;
 Tcl_Obj *
-<code>Tcl_GetReturnOptions</code>(<i>interp, code</i>)
-int 
-<code>Tcl_SetReturnOptions</code>(<i>interp, options</i>)
-<code>Tcl_AddErrorInfo</code>(<i>interp, message</i>)
-<code>Tcl_AppendObjToErrorInfo</code>(<i>interp, objPtr</i>)
-<code>Tcl_AddObjErrorInfo</code>(<i>interp, message, length</i>)
-<code>Tcl_SetObjErrorCode</code>(<i>interp, errorObjPtr</i>)
-<code>Tcl_SetErrorCode</code>(<i>interp, element, element, ... </i><code>(char *) NULL</code>)
-<code>Tcl_SetErrorCodeVA</code>(<i>interp, argList</i>)
+Tcl_GetReturnOptions(interp, code)
+int
+Tcl_SetReturnOptions(interp, options)
+Tcl_AddErrorInfo(interp, message)
+Tcl_AppendObjToErrorInfo(interp, objPtr)
+Tcl_AddObjErrorInfo(interp, message, length)
+Tcl_SetObjErrorCode(interp, errorObjPtr)
+Tcl_SetErrorCode(interp, element, element, ... (char *)NULL)
+Tcl_SetErrorCodeVA(interp, argList)
+Tcl_GetErrorLine(interp)
+Tcl_SetErrorLine(interp, lineNum)
 const char *
-<code>Tcl_PosixError</code>(<i>interp</i>)
+Tcl_PosixError(interp)
 void
-<code>Tcl_LogCommandInfo</code>(<i>interp, script, command, commandLength</i>)</pre>
-<h2>Arguments</h2>
-<dl COMPACT>
-<dd>Tcl_Interp <i>*interp</i> (in) Interpreter in which to record information.</dd>
-<dd>int<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt><i>code</i><br/>
- The code returned from script evaluation.</dd>
-<dd>Tcl_Obj<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt><i>*options</i><br/>
- A dictionary of return options.</dd>
-<dd>char <i>*message</i> (in) For <code>Tcl_AddErrorInfo</code>, this is a conventional C string to append to the <code>-errorinfo</code> return option. For <code>Tcl_AddObjErrorInfo</code>, this points to the first byte of an array of <i>length</i> bytes containing a string to append to the <code>-errorinfo</code> return option. This byte array may contain embedded null bytes unless <i>length</i> is negative.</dd>
-<dd>Tcl_Obj <i>*objPtr</i> (in) A message to be appended to the <code>-errorinfo</code> return option in the form of a Tcl_Obj value.</dd>
-<dd>int <i>length</i> (in) The number of bytes to copy from <i>message</i> when appending to the <code>-errorinfo</code> return option. If negative, all bytes up to the first null byte are used.</dd>
-<dd>Tcl_Obj <i>*errorObjPtr</i> (in) The <code>-errorcode</code> return option will be set to this value.</dd>
-<dd>char <i>*element</i> (in) String to record as one element of the <code>-errorcode</code> return option. Last <i>element</i> argument must be NULL.</dd>
-<dd>va_list <i>argList</i> (in) An argument list which must have been initialized using <code>va_start</code>, and cleared using <code>va_end</code>.</dd>
-<dd>const char <i>*script</i> (in) Pointer to first character in script containing command (must be &lt;= command)</dd>
-<dd>const char <i>*command</i> (in) Pointer to first character in command that generated the error</dd>
-<dd>int <i>commandLength</i> (in) Number of bytes in command; -1 means use all bytes up to first null byte </dd>
-</dl>
-<h2>Description</h2>
-<p>The <code>Tcl_SetReturnOptions</code> and <code>Tcl_GetReturnOptions</code> routines expose the same capabilities as the <code>return</code> and <code>catch</code> commands, respectively, in the form of a C interface. </p>
-<p> <code>Tcl_GetReturnOptions</code> retrieves the dictionary of return options from an interpreter following a script evaluation. Routines such as <code>Tcl_Eval</code> are called to evaluate a script in an interpreter. These routines return an integer completion code. These routines also leave in the interpreter both a result and a dictionary of return options generated by script evaluation. Just as <code>Tcl_GetObjResult</code> retrieves the result, <code>Tcl_GetReturnOptions</code> retrieves the dictionary of return options. The integer completion code should be passed as the <i>code</i> argument to <code>Tcl_GetReturnOptions</code> so that all required options will be present in the dictionary. Specifically, a <i>code</i> value of <code>TCL_ERROR</code> will ensure that entries for the keys <code>-errorinfo</code>, <code>-errorcode</code>, and <code>-errorline</code> will appear in the dictionary. Also, the entries for the keys <code>-code</code> and <code>-level</code> will be adjusted if necessary to agree with the value of <i>code</i>. The <code>(Tcl_Obj *)</code> returned by <code>Tcl_GetReturnOptions</code> points to an unshared <code>Tcl_Obj</code> with reference count of zero. The dictionary may be written to, either adding, removing, or overwriting any entries in it, without the need to check for a shared object. </p>
-<p> A typical usage for <code>Tcl_GetReturnOptions</code> is to retrieve the stack trace when script evaluation returns <code>TCL_ERROR</code>, like so:</p>
-<dl COMPACT>
-<dd>
-<pre>int code = Tcl_Eval(interp, script);
+Tcl_LogCommandInfo(interp, script, command, commandLength)</code></pre><h2>ARGUMENTS</h2>
+<dl> 
+<dt>Tcl_Interp <i>*interp</i> (in)</dt> 
+<dd>Interpreter in which to record information.</dd>
+</dl><p>int	<i>code</i> The code returned from script evaluation. <br/> Tcl_Obj	<i>*options</i> A dictionary of return options.</p>
+<dl> 
+<dt>const char <i>*message</i> (in)</dt> 
+<dd>For <b>Tcl_AddErrorInfo</b>, this is a conventional C string to append to the <b>-errorinfo</b> return option. For <b>Tcl_AddObjErrorInfo</b>, this points to the first byte of an array of <i>length</i> bytes containing a string to append to the <b>-errorinfo</b> return option. This byte array may contain embedded null bytes unless <i>length</i> is negative.</dd> 
+<dt>Tcl_Obj <i>*objPtr</i> (in)</dt> 
+<dd>A message to be appended to the <b>-errorinfo</b> return option in the form of a Tcl_Obj value.</dd> 
+<dt>int <i>length</i> (in)</dt> 
+<dd>The number of bytes to copy from <i>message</i> when appending to the <b>-errorinfo</b> return option. If negative, all bytes up to the first null byte are used.</dd> 
+<dt>Tcl_Obj <i>*errorObjPtr</i> (in)</dt> 
+<dd>The <b>-errorcode</b> return option will be set to this value.</dd> 
+<dt>const char <i>*element</i> (in)</dt> 
+<dd>String to record as one element of the <b>-errorcode</b> return option. Last <i>element</i> argument must be (char *)NULL.</dd> 
+<dt>va_list <i>argList</i> (in)</dt> 
+<dd>An argument list which must have been initialized using <b>va_start</b>, and cleared using <b>va_end</b>.</dd>
+</dl><p><br/>
+int	<i>lineNum</i> The line number of a script where an error occurred.</p><dl> 
+<dt>const char <i>*script</i> (in)</dt> 
+<dd>Pointer to first character in script containing command (must be &lt;= command)</dd> 
+<dt>const char <i>*command</i> (in)</dt> 
+<dd>Pointer to first character in command that generated the error</dd> 
+<dt>int <i>commandLength</i> (in)</dt> 
+<dd>Number of bytes in command; -1 means use all bytes up to first null byte <pre>    </pre> </dd>
+</dl> <h2>DESCRIPTION</h2>
+<p>The <b>Tcl_SetReturnOptions</b> and <b>Tcl_GetReturnOptions</b> routines expose the same capabilities as the <b>return</b> and <b>catch</b> commands, respectively, in the form of a C interface.</p>
+<p><b>Tcl_GetReturnOptions</b> retrieves the dictionary of return options from an interpreter following a script evaluation. Routines such as <b>Tcl_Eval</b> are called to evaluate a script in an interpreter. These routines return an integer completion code. These routines also leave in the interpreter both a result and a dictionary of return options generated by script evaluation. Just as <b>Tcl_GetObjResult</b> retrieves the result, <b>Tcl_GetReturnOptions</b> retrieves the dictionary of return options. The integer completion code should be passed as the <i>code</i> argument to <b>Tcl_GetReturnOptions</b> so that all required options will be present in the dictionary. Specifically, a <i>code</i> value of <b>TCL_ERROR</b> will ensure that entries for the keys <b>-errorinfo</b>, <b>-errorcode</b>, and <b>-errorline</b> will appear in the dictionary. Also, the entries for the keys <b>-code</b> and <b>-level</b> will be adjusted if necessary to agree with the value of <i>code</i>. The <b>(Tcl_Obj *)</b> returned by <b>Tcl_GetReturnOptions</b> points to an unshared <b>Tcl_Obj</b> with reference count of zero. The dictionary may be written to, either adding, removing, or overwriting any entries in it, without the need to check for a shared value. As with any <b>Tcl_Obj</b> with reference count of zero, it is up to the caller to arrange for its disposal with <b>Tcl_DecrRefCount</b> or to a reference to it via <b>Tcl_IncrRefCount</b> (or one of the many functions that call that, notably including <b>Tcl_SetObjResult</b> and <b>Tcl_SetVar2Ex</b>).</p>
+<p>A typical usage for <b>Tcl_GetReturnOptions</b> is to retrieve the stack trace when script evaluation returns <b>TCL_ERROR</b>, like so:</p>
+ <pre>int code = Tcl_Eval(interp, script);
 if (code == TCL_ERROR) {
- Tcl_Obj *options = Tcl_GetReturnOptions(interp, code); 
- Tcl_Obj *key = Tcl_NewStringObj(&quot;-errorinfo&quot;, -1);
- Tcl_Obj *stackTrace;
- Tcl_IncrRefCount(key);
- Tcl_DictObjGet(NULL, options, key, &amp;stackTrace);
- Tcl_DecrRefCount(key);
- /* Do something with stackTrace */
-}</pre>
-</dd></dl>
-<p> <code>Tcl_SetReturnOptions</code> sets the return options of <i>interp</i> to be <i>options</i>. If <i>options</i> contains any invalid value for any key, TCL_ERROR will be returned, and the interp result will be set to an appropriate error message. Otherwise, a completion code in agreement with the <code>-code</code> and <code>-level</code> keys in <i>options</i> will be returned. </p>
-<p> As an example, Tcl&#8217;s <code>return</code> command itself could be implemented in terms of <code>Tcl_SetReturnOptions</code> like so:</p>
-<dl COMPACT>
-<dd>
-<pre>if ((objc % 2) == 0) { /* explicit result argument */
- objc--;
- Tcl_SetObjResult(interp, objv[objc]);
+    Tcl_Obj *options = <b>Tcl_GetReturnOptions</b>(interp, code);
+    Tcl_Obj *key = Tcl_NewStringObj(&quot;-errorinfo&quot;, -1);
+    Tcl_Obj *stackTrace;
+    Tcl_IncrRefCount(key);
+    Tcl_DictObjGet(NULL, options, key, &amp;stackTrace);
+    Tcl_DecrRefCount(key);
+    /* Do something with stackTrace */
+    Tcl_DecrRefCount(options);
+}</pre> <p><b>Tcl_SetReturnOptions</b> sets the return options of <i>interp</i> to be <i>options</i>. If <i>options</i> contains any invalid value for any key, TCL_ERROR will be returned, and the interp result will be set to an appropriate error message. Otherwise, a completion code in agreement with the <b>-code</b> and <b>-level</b> keys in <i>options</i> will be returned.</p>
+<p>As an example, Tcl's <b>return</b> command itself could be implemented in terms of <b>Tcl_SetReturnOptions</b> like so:</p>
+ <pre>if ((objc % 2) == 0) { /* explicit result argument */
+    objc--;
+    Tcl_SetObjResult(interp, objv[objc]);
 }
-return Tcl_SetReturnOptions(interp, Tcl_NewListObj(objc-1, objv+1));</pre>
-</dd></dl>
-<p> (It is not really implemented that way. Internal access privileges allow for a more efficient alternative that meshes better with the bytecode compiler.) </p>
-<p> Note that a newly created <code>Tcl_Obj</code> may be passed in as the <i>options</i> argument without the need to tend to any reference counting. This is analogous to <code>Tcl_SetObjResult</code>. </p>
-<p> While <code>Tcl_SetReturnOptions</code> provides a general interface to set any collection of return options, there are a handful of return options that are very frequently used. Most notably the <code>-errorinfo</code> and <code>-errorcode</code> return options should be set properly when the command procedure of a command returns <code>TCL_ERROR</code>. Tcl provides several simpler interfaces to more directly set these return options. </p>
-<p> The <code>-errorinfo</code> option holds a stack trace of the operations that were in progress when an error occurred, and is intended to be human-readable. The <code>-errorcode</code> option holds a list of items that are intended to be machine-readable. The first item in the <code>-errorcode</code> value identifies the class of error that occurred (e.g. POSIX means an error occurred in a POSIX system call) and additional elements hold additional pieces of information that depend on the class. See the tclvars manual entry for details on the various formats for the <code>-errorcode</code> option used by Tcl&#8217;s built-in commands. </p>
-<p> The <code>-errorinfo</code> option value is gradually built up as an error unwinds through the nested operations. Each time an error code is returned to <code>Tcl_Eval</code>, or any of the routines that performs script evaluation, the procedure <code>Tcl_AddErrorInfo</code> is called to add additional text to the <code>-errorinfo</code> value describing the command that was being executed when the error occurred. By the time the error has been passed all the way back to the application, it will contain a complete trace of the activity in progress when the error occurred. </p>
-<p> It is sometimes useful to add additional information to the <code>-errorinfo</code> value beyond what can be supplied automatically by the script evaluation routines. <code>Tcl_AddErrorInfo</code> may be used for this purpose: its <i>message</i> argument is an additional string to be appended to the <code>-errorinfo</code> option. For example, when an error arises during the <code>source</code> command, the procedure <code>Tcl_AddErrorInfo</code> is called to record the name of the file being processed and the line number on which the error occurred. Likewise, when an error arises during evaluation of a Tcl procedures, the procedure name and line number within the procedure are recorded, and so on. The best time to call <code>Tcl_AddErrorInfo</code> is just after a script evaluation routine has returned <code>TCL_ERROR</code>. The value of the <code>-errorline</code> return option (retrieved via a call to <code>Tcl_GetReturnOptions</code>) often makes up a useful part of the <i>message</i> passed to <code>Tcl_AddErrorInfo</code>. </p>
-<p> <code>Tcl_AppendObjToErrorInfo</code> is an alternative interface to the same functionality as <code>Tcl_AddErrorInfo</code>. <code>Tcl_AppendObjToErrorInfo</code> is called when the string value to be appended to the <code>-errorinfo</code> option is available as a <code>Tcl_Obj</code> instead of as a <code>char</code> array. </p>
-<p> <code>Tcl_AddObjErrorInfo</code> is nearly identical to <code>Tcl_AddErrorInfo</code>, except that it has an additional <i>length</i> argument. This allows the <i>message</i> string to contain embedded null bytes. This is essentially never a good idea. If the <i>message</i> needs to contain the null character <code>U+0000</code>, Tcl&#8217;s usual internal encoding rules should be used to avoid the need for a null byte. If the <code>Tcl_AddObjErrorInfo</code> interface is used at all, it should be with a negative <i>length</i> value. </p>
-<p> The procedure <code>Tcl_SetObjErrorCode</code> is used to set the <code>-errorcode</code> return option to the list object <i>errorObjPtr</i> built up by the caller. <code>Tcl_SetObjErrorCode</code> is typically invoked just before returning an error. If an error is returned without calling <code>Tcl_SetObjErrorCode</code> or <code>Tcl_SetErrorCode</code> the Tcl interpreter automatically sets the <code>-errorcode</code> return option to <code>NONE</code>. </p>
-<p> The procedure <code>Tcl_SetErrorCode</code> is also used to set the <code>-errorcode</code> return option. However, it takes one or more strings to record instead of an object. Otherwise, it is similar to <code>Tcl_SetObjErrorCode</code> in behavior. </p>
-<p> <code>Tcl_SetErrorCodeVA</code> is the same as <code>Tcl_SetErrorCode</code> except that instead of taking a variable number of arguments it takes an argument list. </p>
-<p> <code>Tcl_PosixError</code> sets the <code>-errorcode</code> variable after an error in a POSIX kernel call. It reads the value of the <code>errno</code> C variable and calls <code>Tcl_SetErrorCode</code> to set the <code>-errorcode</code> return option in the <code>POSIX</code> format. The caller must previously have called <code>Tcl_SetErrno</code> to set <code>errno</code>; this is necessary on some platforms (e.g. Windows) where Tcl is linked into an application as a shared library, or when the error occurs in a dynamically loaded extension. See the manual entry for <code>Tcl_SetErrno</code> for more information. </p>
-<p> <code>Tcl_PosixError</code> returns a human-readable diagnostic message for the error (this is the same value that will appear as the third element in the <code>-errorcode</code> value). It may be convenient to include this string as part of the error message returned to the application in the interpreter&#8217;s result. </p>
-<p> <code>Tcl_LogCommandInfo</code> is invoked after an error occurs in an interpreter. It adds information about the command that was being executed when the error occurred to the <code>-errorinfo</code> value, and the line number stored internally in the interpreter is set. </p>
-<p> In older releases of Tcl, there was no <code>Tcl_GetReturnOptions</code> routine. In its place, the global Tcl variables <code>errorInfo</code> and <code>errorCode</code> were the only place to retrieve the error information. Much existing code written for older Tcl releases still access this information via those global variables. </p>
-<p> It is important to realize that while reading from those global variables remains a supported way to access these return option values, it is important not to assume that writing to those global variables will properly set the corresponding return options. It has long been emphasized in this manual page that it is important to call the procedures described here rather than setting <code>errorInfo</code> or <code>errorCode</code> directly with <code>Tcl_ObjSetVar2</code>. </p>
-<p> If the procedure <code>Tcl_ResetResult</code> is called, it clears all of the state of the interpreter associated with script evaluation, including the entire return options dictionary. In particular, the <code>-errorinfo</code> and <code>-errorcode</code> options are reset. If an error had occurred, the <code>Tcl_ResetResult</code> call will clear the error state to make it appear as if no error had occurred after all. The global variables <code>errorInfo</code> and <code>errorCode</code> are not modified by <code>Tcl_ResetResult</code> so they continue to hold a record of information about the most recent error seen in an interpreter. </p>
-<h2>See Also</h2>
-<p>Tcl_DecrRefCount, Tcl_IncrRefCount, Tcl_Interp, Tcl_ResetResult, Tcl_SetErrno </p>
-<h2>Keywords</h2>
-<p>error, object, object result, stack, trace, variable</p>
+return <b>Tcl_SetReturnOptions</b>(interp, Tcl_NewListObj(objc-1, objv+1));</pre> <p>(It is not really implemented that way. Internal access privileges allow for a more efficient alternative that meshes better with the bytecode compiler.)</p>
+<p>Note that a newly created <b>Tcl_Obj</b> may be passed in as the <i>options</i> argument without the need to tend to any reference counting. This is analogous to <b>Tcl_SetObjResult</b>.</p>
+<p>While <b>Tcl_SetReturnOptions</b> provides a general interface to set any collection of return options, there are a handful of return options that are very frequently used. Most notably the <b>-errorinfo</b> and <b>-errorcode</b> return options should be set properly when the command procedure of a command returns <b>TCL_ERROR</b>. The <b>-errorline</b> return option is also read by commands that evaluate scripts and wish to supply detailed error location information in the stack trace text they append to the <b>-errorinfo</b> option. Tcl provides several simpler interfaces to more directly set these return options.</p>
+<p>The <b>-errorinfo</b> option holds a stack trace of the operations that were in progress when an error occurred, and is intended to be human-readable. The <b>-errorcode</b> option holds a Tcl list of items that are intended to be machine-readable. The first item in the <b>-errorcode</b> value identifies the class of error that occurred (e.g., POSIX means an error occurred in a POSIX system call) and additional elements hold additional pieces of information that depend on the class. See the manual entry on the <b>errorCode</b> variable for details on the various formats for the <b>-errorcode</b> option used by Tcl's built-in commands.</p>
+<p>The <b>-errorinfo</b> option value is gradually built up as an error unwinds through the nested operations. Each time an error code is returned to <b>Tcl_Eval</b>, or any of the routines that performs script evaluation, the procedure <b>Tcl_AddErrorInfo</b> is called to add additional text to the <b>-errorinfo</b> value describing the command that was being executed when the error occurred. By the time the error has been passed all the way back to the application, it will contain a complete trace of the activity in progress when the error occurred.</p>
+<p>It is sometimes useful to add additional information to the <b>-errorinfo</b> value beyond what can be supplied automatically by the script evaluation routines. <b>Tcl_AddErrorInfo</b> may be used for this purpose: its <i>message</i> argument is an additional string to be appended to the <b>-errorinfo</b> option. For example, when an error arises during the <b>source</b> command, the procedure <b>Tcl_AddErrorInfo</b> is called to record the name of the file being processed and the line number on which the error occurred. Likewise, when an error arises during evaluation of a Tcl procedures, the procedure name and line number within the procedure are recorded, and so on. The best time to call <b>Tcl_AddErrorInfo</b> is just after a script evaluation routine has returned <b>TCL_ERROR</b>. The value of the <b>-errorline</b> return option (retrieved via a call to <b>Tcl_GetReturnOptions</b>) often makes up a useful part of the <i>message</i> passed to <b>Tcl_AddErrorInfo</b>.</p>
+<p><b>Tcl_AppendObjToErrorInfo</b> is an alternative interface to the same functionality as <b>Tcl_AddErrorInfo</b>. <b>Tcl_AppendObjToErrorInfo</b> is called when the string value to be appended to the <b>-errorinfo</b> option is available as a <b>Tcl_Obj</b> instead of as a <b>char</b> array.</p>
+<p><b>Tcl_AddObjErrorInfo</b> is nearly identical to <b>Tcl_AddErrorInfo</b>, except that it has an additional <i>length</i> argument. This allows the <i>message</i> string to contain embedded null bytes. This is essentially never a good idea. If the <i>message</i> needs to contain the null character <b>U+0000</b>, Tcl's usual internal encoding rules should be used to avoid the need for a null byte. If the <b>Tcl_AddObjErrorInfo</b> interface is used at all, it should be with a negative <i>length</i> value.</p>
+<p>The procedure <b>Tcl_SetObjErrorCode</b> is used to set the <b>-errorcode</b> return option to the list value <i>errorObjPtr</i> built up by the caller. <b>Tcl_SetObjErrorCode</b> is typically invoked just before returning an error. If an error is returned without calling <b>Tcl_SetObjErrorCode</b> or <b>Tcl_SetErrorCode</b> the Tcl interpreter automatically sets the <b>-errorcode</b> return option to <b>NONE</b>.</p>
+<p>The procedure <b>Tcl_SetErrorCode</b> is also used to set the <b>-errorcode</b> return option. However, it takes one or more strings to record instead of a value. Otherwise, it is similar to <b>Tcl_SetObjErrorCode</b> in behavior.</p>
+<p><b>Tcl_SetErrorCodeVA</b> is the same as <b>Tcl_SetErrorCode</b> except that instead of taking a variable number of arguments it takes an argument list.</p>
+<p>The procedure <b>Tcl_GetErrorLine</b> is used to read the integer value of the <b>-errorline</b> return option without the overhead of a full call to <b>Tcl_GetReturnOptions</b>. Likewise, <b>Tcl_SetErrorLine</b> sets the <b>-errorline</b> return option value.</p>
+<p><b>Tcl_PosixError</b> sets the <b>-errorcode</b> variable after an error in a POSIX kernel call. It reads the value of the <b>errno</b> C variable and calls <b>Tcl_SetErrorCode</b> to set the <b>-errorcode</b> return option in the <b>POSIX</b> format. The caller must previously have called <b>Tcl_SetErrno</b> to set <b>errno</b>; this is necessary on some platforms (e.g. Windows) where Tcl is linked into an application as a shared library, or when the error occurs in a dynamically loaded extension. See the manual entry for <b>Tcl_SetErrno</b> for more information.</p>
+<p><b>Tcl_PosixError</b> returns a human-readable diagnostic message for the error (this is the same value that will appear as the third element in the <b>-errorcode</b> value). It may be convenient to include this string as part of the error message returned to the application in the interpreter's result.</p>
+<p><b>Tcl_LogCommandInfo</b> is invoked after an error occurs in an interpreter. It adds information about the command that was being executed when the error occurred to the <b>-errorinfo</b> value, and the line number stored internally in the interpreter is set.</p>
+<p>In older releases of Tcl, there was no <b>Tcl_GetReturnOptions</b> routine. In its place, the global Tcl variables <b>errorInfo</b> and <b>errorCode</b> were the only place to retrieve the error information. Much existing code written for older Tcl releases still access this information via those global variables.</p>
+<p>It is important to realize that while reading from those global variables remains a supported way to access these return option values, it is important not to assume that writing to those global variables will properly set the corresponding return options. It has long been emphasized in this manual page that it is important to call the procedures described here rather than setting <b>errorInfo</b> or <b>errorCode</b> directly with <b>Tcl_ObjSetVar2</b>.</p>
+<p>If the procedure <b>Tcl_ResetResult</b> is called, it clears all of the state of the interpreter associated with script evaluation, including the entire return options dictionary. In particular, the <b>-errorinfo</b> and <b>-errorcode</b> options are reset. If an error had occurred, the <b>Tcl_ResetResult</b> call will clear the error state to make it appear as if no error had occurred after all. The global variables <b>errorInfo</b> and <b>errorCode</b> are not modified by <b>Tcl_ResetResult</b> so they continue to hold a record of information about the most recent error seen in an interpreter.</p> <h2>SEE ALSO</h2>
+<p><a href="/docs/linux/man/3-tcl_decrrefcount/">Tcl_DecrRefCount</a>(3tcl), <a href="/docs/linux/man/3-tcl_incrrefcount/">Tcl_IncrRefCount</a>(3tcl), <a href="/docs/linux/man/3-tcl_interp/">Tcl_Interp</a>(3tcl), <a href="/docs/linux/man/3-tcl_resetresult/">Tcl_ResetResult</a>(3tcl), <a href="/docs/linux/man/3-tcl_seterrno/">Tcl_SetErrno</a>(3tcl), errorCode(3tcl), errorInfo(3tcl)</p> <h2>KEYWORDS</h2>
+<p>error, value, value result, stack, trace, variable</p>
