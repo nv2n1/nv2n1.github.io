@@ -16,7 +16,7 @@ This guide documents that production workflow as of December 2026. It is written
 
 ## 1. System Overview and Design Philosophy
 
-Early or ad-hoc AI coding workflows often stop at faster autocomplete or single-session chat. Even as many engineering teams operate highly agentic workflows today, unguarded agents still break down at repository scale: they can hallucinate formatting, drift from conventions, collide on shared branches, or silently introduce broken links across thousands of files.
+Across the industry, cutting-edge engineering teams are already running deeply agentic workflows in production. What we built here is not an invention from scratch, but a practical implementation of good engineering practices applied consistently to a real repository: giving agents clear contracts, isolating their work, and backing them with deterministic checks so they do not drift from conventions, collide on shared branches, or introduce broken links across thousands of files.
 
 Our workflow flips the division of labor between **probabilistic AI agents** and **deterministic software**:
 
@@ -205,7 +205,7 @@ This separation is the key to scaling AI agency safely: automate the high-volume
 
 ## 6. How Cutting-Edge Is This Method? (December 2026 Assessment)
 
-Measured against software engineering practices across the industry in late 2026, this workflow is **ahead of mainstream adoption** in several key areas, standard in others, and still has clear room to mature.
+Measured against cutting-edge AI engineering across the industry in late 2026, this workflow is best understood as a disciplined application of good practices rather than a bleeding-edge research system. Leading organizations already operate far more complex autonomous fleets; what makes this setup useful as a reference is how cleanly those practices work together in a lean, real-world repository, while leaving clear room to mature.
 
 ### Where It Stands Out (Especially for Solo and Small-Team Technical Repos)
 
