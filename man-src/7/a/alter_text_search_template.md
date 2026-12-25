@@ -4,22 +4,19 @@ name: "alter_text_search_template"
 section: "7"
 letter: "a"
 url: "/docs/linux/man/7-alter_text_search_template/"
-description: "ALTER TEXT SEARCH TEMPLATE – change the definition of a text search template"
+description: "alter_text_search_template – change the definition of a text search template"
 ---
 
-<p>ALTER TEXT SEARCH TEMPLATE &#8211; change the definition of a text search template </p>
-<h2>Synopsis</h2>
-<pre>ALTER TEXT SEARCH TEMPLATE <i>name</i> RENAME TO <i>newname</i></pre>
-<h2>Description</h2>
-<p><code>ALTER TEXT SEARCH TEMPLATE</code> changes the definition of a text search template. Currently, the only supported functionality is to change the template&#8217;s name. </p>
-<p> You must be a superuser to use <code>ALTER TEXT SEARCH TEMPLATE</code>.</p>
-<h2>Parameters</h2>
-<dl>
-<dt><i>name</i></dt>
-<dd>The name (optionally schema-qualified) of an existing text search template.</dd>
-<dt><i>newname</i></dt>
-<dd>The new name of the text search template.</dd></dl>
-<h2>Compatibility</h2>
-<p>There is no <code>ALTER TEXT SEARCH TEMPLATE</code> statement in the SQL standard.</p>
-<h2>See Also</h2>
-<p>CREATE TEXT SEARCH TEMPLATE [<code><a href="/docs/linux/man/7-create_text_search_template/">create_text_search_template</a></code>(7)], DROP TEXT SEARCH TEMPLATE [<code><a href="/docs/linux/man/7-drop_text_search_template/">drop_text_search_template</a></code>(7)] </p>
+<p>ALTER_TEXT_SEARCH_TEMPLATE – change the definition of a text search template</p> <h2>SYNOPSIS</h2>
+<pre><code>ALTER TEXT SEARCH TEMPLATE name RENAME TO new_name
+ALTER TEXT SEARCH TEMPLATE name SET SCHEMA new_schema</code></pre><h2>DESCRIPTION</h2>
+<p><b>ALTER TEXT SEARCH TEMPLATE</b> changes the definition of a text search template. Currently, the only supported functionality is to change the template's name.</p>
+<p>You must be a superuser to use <b>ALTER TEXT SEARCH TEMPLATE</b>.</p> <h2>PARAMETERS</h2>
+<p><i>name</i></p>
+<p>The name (optionally schema-qualified) of an existing text search template.</p>
+<p><i>new_name</i></p>
+<p>The new name of the text search template.</p>
+<p><i>new_schema</i></p>
+<p>The new schema for the text search template.</p> <h2>COMPATIBILITY</h2>
+<p>There is no <b>ALTER TEXT SEARCH TEMPLATE</b> statement in the SQL standard.</p> <h2>SEE ALSO</h2>
+<p>CREATE TEXT SEARCH TEMPLATE (<b><a href="/docs/linux/man/7-create_text_search_template/">CREATE_TEXT_SEARCH_TEMPLATE</a></b>(7)), DROP TEXT SEARCH TEMPLATE (<b><a href="/docs/linux/man/7-drop_text_search_template/">DROP_TEXT_SEARCH_TEMPLATE</a></b>(7))</p>

@@ -4,15 +4,13 @@ name: "checkpoint"
 section: "7"
 letter: "c"
 url: "/docs/linux/man/7-checkpoint/"
-description: "CHECKPOINT – force a transaction log checkpoint"
+description: "checkpoint – force a write-ahead log checkpoint"
 ---
 
-<p>CHECKPOINT &#8211; force a transaction log checkpoint </p>
-<h2>Synopsis</h2>
-<pre>CHECKPOINT</pre>
-<h2>Description</h2>
-<p>Write-Ahead Logging (WAL) puts a checkpoint in the transaction log every so often. (To adjust the automatic checkpoint interval, see the run-time configuration options checkpoint_segments and checkpoint_timeout.) The <code>CHECKPOINT</code> command forces an immediate checkpoint when the command is issued, without waiting for a scheduled checkpoint. </p>
-<p> A checkpoint is a point in the transaction log sequence at which all data files have been updated to reflect the information in the log. All data files will be flushed to disk. Refer to in the documentation for more information about the WAL system. </p>
-<p> Only superusers can call <code>CHECKPOINT</code>. The command is not intended for use during normal operation.</p>
-<h2>Compatibility</h2>
-<p>The <code>CHECKPOINT</code> command is a PostgreSQL language extension.</p>
+<p>CHECKPOINT – force a write-ahead log checkpoint</p> <h2>SYNOPSIS</h2>
+<pre><code>CHECKPOINT</code></pre><h2>DESCRIPTION</h2>
+<p>A checkpoint is a point in the write-ahead log sequence at which all data files have been updated to reflect the information in the log. All data files will be flushed to disk. Refer to Section 28.5 for more details about what happens during a checkpoint.</p>
+<p>The <b>CHECKPOINT</b> command forces an immediate checkpoint when the command is issued, without waiting for a regular checkpoint scheduled by the system (controlled by the settings in Section 19.5.2). <b>CHECKPOINT</b> is not intended for use during normal operation.</p>
+<p>If executed during recovery, the <b>CHECKPOINT</b> command will force a restartpoint (see Section 28.5) rather than writing a new checkpoint.</p>
+<p>Only superusers or users with the privileges of the pg_checkpoint role can call <b>CHECKPOINT</b>.</p> <h2>COMPATIBILITY</h2>
+<p>The <b>CHECKPOINT</b> command is a PostgreSQL language extension.</p>
