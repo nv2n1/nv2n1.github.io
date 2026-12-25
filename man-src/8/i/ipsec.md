@@ -7,36 +7,30 @@ url: "/docs/linux/man/8-ipsec/"
 description: "ipsec – invoke IPsec utilities"
 ---
 
-<p>ipsec &#8211; invoke IPsec utilities</p>
-<h2>Synopsis</h2>
-<dl>
-<dt> <code>ipsec</code> <i>command</i> [<i>argument</i>&#8230;] <i>ipsec</i> --help</dt>
-<dd><i>ipsec</i> --version</dd>
-<dd><i>ipsec</i> --directory</dd></dl>
-<h2>Description</h2>
-<p><i>ipsec</i></p>
-<dd>invokes any of several utilities involved in controlling the IPsec encryption/authentication system, running the specified <i>command</i> with the specified <i>argument</i>s as if it had been invoked directly. This largely eliminates possible name collisions with other software, and also permits some centralized services. </dd>
-<p> <code>ipsec --help</code> lists the available commands. Most have their own manual pages, e.g. <code><a href="/docs/linux/man/8-ipsec_auto/">ipsec_auto</a></code>(8) for <i>auto</i>. </p>
-<p> <code>ipsec --version</code> outputs the software version. A version code of the form &#8220;U<i>xxx</i>/K<i>yyy</i>&#8221; indicates that the user-level utilities are version <i>xxx</i> but the kernel portion appears to be version <i>yyy</i> (this form is used only if the two disagree). For the NETKEY/XFRM stack, the kernel version is used, always displaying the U/K split. </p>
-<p> <code>ipsec --directory</code> reports where <code>ipsec</code> thinks the IPsec commands are stored.</p>
-<h2>Commands</h2>
-<p>To get a list of supported commands, use ipsec --help. A few of the commonly used commands are described below </p>
-<p> <code>ipsec setup start|stop|restart</code> maps to the host init system. Supported init systems are sysv, systemd, upstart and openrc. </p>
-<p> <code>ipsec barf</code> dumps the internal system status to stdout for debugging </p>
-<p> <code>ipsec auto</code> is used to manually add, remove, up or down connections. For more information see &#8216;man ipsec_auto </p>
-<p> <code>ipsec whack</code> is used to communicate direct commands to the pluto daemon using the whack interface. For more information see &#8216;man ipsec_pluto&#8217; </p>
-<p> <code>ipsec initnss</code> initialises the NSS database that contains all the X.509 certificate information and private RSA keys </p>
-<p> <code>ipsec checknss</code> is ussed to check the NSS database and initialize it when it is not present. </p>
-<p> <code>ipsec import</code> is used to import PKCS#12 X.509 files into the NSS database </p>
-<p> <code>ipsec checknflog</code> is used to initialise iptables rules for the nflog devices when specified via the nflog= or nflog-all= configuration options. </p>
-<p> <code>ipsec stopnflog</code> is used to delete iptables rules for the nflog devices.</p>
-<h2>Return Code</h2>
-<p>The ipsec command passes the return code of the sub-command back to the caller. The only exception is when <code>ipsec pluto</code> is used without --nofork, as it will fork into the background and the ipsec command returns success while the pluto daemon may in fact exit with an error code after the fork.</p>
-<h2>Files</h2>
-<p>/usr/libexec/ipsec usual utilities directory</p>
-<h2>See Also</h2>
-<p>ipsec.<code>conf</code>(5), ipsec.<code>secrets</code>(5), <code><a href="/docs/linux/man/8-ipsec_auto/">ipsec_auto</a></code>(8), <code><a href="/docs/linux/man/8-ipsec_setup/">ipsec_setup</a></code>(8), <code><a href="/docs/linux/man/8-ipsec_showhostkey/">ipsec_showhostkey</a></code>(8)</p>
-<h2>Author</h2>
-<p><code>Henry Spencer</code></p>
-<dl>
-</dl>
+<p>ipsec – invoke IPsec utilities</p> <h2>SYNOPSIS</h2>
+<p>ipsec command [argument...]</p><p>ipsec help</p><p>ipsec version</p><p>ipsec directory</p><h2>DESCRIPTION</h2>
+<p><b>ipsec</b> invokes any of several utilities involved in controlling the IPsec encryption/authentication system, running the specified <i>command</i> with the specified <i>argument</i> as if it had been invoked directly. This largely eliminates possible name collisions with other software, and also permits some centralized services.</p>
+<p><b>ipsec help</b> lists the available commands. Most have their own manual pages.</p>
+<p><b>ipsec version</b> outputs the software version.</p>
+<p><b>ipsec directory</b> reports where the <b>ipsec</b> sub-commands are stored.</p> <h2>COMMANDS</h2>
+<p>To get a list of supported commands, use the command <b>ipsec --help</b>. The full set of commands are listed below:</p>
+<p><b>ipsec start</b>, <b>ipsec stop</b>, <b>ipsec restart</b>, <b>ipsec listen</b></p>
+<p>Used to control the <b>pluto</b> daemon using the host init system. Supported init systems are sysv, systemd, upstart and openrc.</p><p>See <b>ipsec-start</b>(8), <b>ipsec-stop</b>(8), <b>ipsec-listen</b>(8), and <b>ipsec-restart</b>(8).</p> <p><b>ipsec add</b>, <b>ipsec up</b>, <b>ipsec start</b>, <b>ipsec route</b>, <b>ipsec unroute</b>, <b>ipsec ondemand</b>, <b>ipsec down</b>, <b>ipsec delete</b>, <b>ipsec redirect</b>, <b>ipsec replace</b></p>
+<p>Used to manually add, remove and manipulate connections.</p><p>See <b>ipsec-add</b>(8), <b>ipsec-redirect</b>(8), <b>ipsec-up</b>(8), <b>ipsec-start</b>(8), <b>ipsec-route</b>(8), <b>ipsec-unroute</b>(8), <b>ipsec-ondemand</b>(8), <b>ipsec-down</b>(8), <b>ipsec-replace</b>(8), and <b>ipsec-delete</b>(8).</p> <p><b>ipsec status</b>, <b>ipsec briefstatus</b>, <b>ipsec connectionstatus</b>, <b>ipsec briefconnectionstatus</b>, <b>ipsec trafficstatus</b>, <b>ipsec shuntstatus</b></p>
+<p>Used to display information about connections and their current status.</p><p>See <b>ipsec-status</b>(8), <b>ipsec-briefstatus</b>(8), <b>ipsec-trafficstatus</b>(8), <b>ipsec-connectionstatus</b>(8), <b>ipsec-shuntstatus</b>(8), and <b>ipsec-briefconnectionstatus</b>(8).</p> <p><b>ipsec initnss</b>, <b>ipsec checknss</b>, <b>ipsec import</b>, <b>ipsec listall</b>, <b>ipsec listcerts</b>, <b>ipsec rereadsecrets</b>, <b>ipsec listpubkeys</b>, <b>ipsec rereadcerts</b>, <b>ipsec listcacerts</b>, <b>ipsec rereadall</b>, <b>ipsec rereadsecrets</b></p>
+<p>Used to initialise, verify, and manipulate the NSS database that contains all the X.509 certificate information and private RSA keys.</p><p>See <b>ipsec-initnss</b>(8), <b>ipsec-rereadall</b>(8), <b>ipsec-rereadsecrets</b>(8), <b>ipsec-listall</b>(8), <b>ipsec-checknss</b>(8), <b>ipsec-import</b>(8), <b>ipsec-rereadcerts</b>(8), <b>ipsec-listcerts</b>(8), <b>ipsec-listcacerts</b>(8), <b>ipsec-fips</b>(8), <b>ipsec-rereadsecrets</b>(8), <b>ipsec-listpubkeys</b>(8), and <b>ipsec-pk12status</b>(8).</p> <p><b>ipsec fetchcrls</b>, <b>ipsec listcrls</b></p>
+<p>Update and display the Certificate Revocation List.</p><p>See <b>ipsec-fetchcrls</b>(8), and <b>ipsec-listcrls</b>(8).</p> <p><b>ipsec certutil</b>, <b>ipsec crlutil</b>, <b>ipsec modutil</b>, <b>ipsec pk12util</b>, <b>ipsec vfychain</b></p>
+<p>Wrappers around the NSS <b>pk12util</b>, <b>modutil</b>, <b>certutil</b>, and <b>crlutil</b> that can be used to directly manipulate Libreswan's NSS database.</p><p>See <b>ipsec-certutil</b>(8), <b>ipsec-crlutil</b>(8). <b>ipsec-modutil</b>(8), <b>ipsec-pk12util</b>(8), and <b>ipsec-vfychain</b>(8).</p> <p><b>ipsec checkconfig</b>, <b>ipsec readwriteconf</b></p>
+<p>Used to validate and dump the ipsec file (default /etc/ipsec.conf).</p><p>See <b>ipsec-checkconfig</b>(8), and <b>ipsec-readwriteconf</b>(8).</p> <p><b>ipsec checknflog</b>, <b>ipsec stopnflog</b></p>
+<p>Used to initialise and delete iptable rules for the nflog devices when specified via the nflog= or nflog-all= configuration options.</p><p>See <b>ipsec-checknflog</b>(8), and <b>ipsec-stopnflog</b>(8).</p> <p><b>ipsec whack</b></p>
+<p>Low-level utility for manipulating Libreswan's daemon <b>pluto</b>.</p><p>See <b>ipsec-whack</b>(8).</p> <p><b>ipsec pluto</b></p>
+<p>Libreswan's daemon that implements the Internet Key Exchange protocols.</p><p>See <b>ipsec-pluto</b>(8).</p> <p><b>ipsec showhostkey</b>, <b>ipsec newhostkey</b>, <b>ipsec ecdsasigkey</b>, <b>ipsec rsasigkey</b></p>
+<p>Generate and display raw host keys stored in the NSS database.</p><p>See: <b>ipsec-showhostkey</b>(8), <b>ipsec-newhostkey</b>(8), <b>ipsec-ecdsasigkey</b>(8), <b>ipsec-rsasigkey</b>(8).</p> <p><b>ipsec algparse</b></p>
+<p>Utility for displaying and verifying cryptographic proposals.</p><p>See: <b>ipsec-algparse</b>(8).</p> <p><b>ipsec showroute</b></p>
+<p>Utility for displaying the routing information.</p><p>See: <b>ipsec-showroute</b>(8).</p> <p><b>ipsec letsencrypt</b></p>
+<p>Utility for generating letsencrypt keys.</p><p>See: <b>ipsec-letsencrypt</b>(8).</p> <p><b>ipsec fipsstatus</b>, <b>ipsec cavp</b></p>
+<p>Display FIPS status and run FIPS crypto tests for CAVP complance.</p><p>See: <b>ipsec-fipsstatus</b>(8), <b>ipsec-cavp</b>(8).</p> <h2>RETURN CODE</h2>
+<p>The ipsec command passes the return code of the sub-command back to the caller. The only exception is when <b>ipsec pluto</b> is used without <b>--nofork</b>, as it will fork into the background and the ipsec command returns success while the pluto daemon may in fact exit with an error code after the fork.</p> <h2>FILES</h2>
+<p>/usr/libexec/ipsec usual utilities directory</p> <h2>SEE ALSO</h2>
+<p><b>ipsec.conf</b>(5), <b>ipsec-add</b>(8), <b>ipsec-algparse</b>(8), <b>ipsec-briefconnectionstatus</b>(8), <b>ipsec-briefstatus</b>(8), <b>ipsec-certutil</b>(8), <b>ipsec-checkconfig</b>(8), <b>ipsec-checknflog</b>(8), <b>ipsec-checknss</b>(8), <b>ipsec-connectionstatus</b>(8), <b>ipsec-crlutil</b>(8), <b>ipsec-delete</b>(8), <b>ipsec-down</b>(8), <b>ipsec-ecdsasigkey</b>(8), <b>ipsec-fetchcrls</b>(8), <b>ipsec-fipsstatus</b>(8), <b>ipsec-globalstatus</b>(8), <b>ipsec-import</b>(8), <b>ipsec-initnss</b>(8), <b>ipsec-letsencrypt</b>(8), <b>ipsec-listall</b>(8), <b>ipsec-listcacerts</b>(8), <b>ipsec-listcerts</b>(8), <b>ipsec-listcrls</b>(8), <b>ipsec-listen</b>(8), <b>ipsec-listpubkeys</b>(8), <b>ipsec-modutil</b>(8), <b>ipsec-newhostkey</b>(8), <b>ipsec-ondemand</b>(8), <b>ipsec-pk12util</b>(8), <b>ipsec-pluto</b>(8), <b>ipsec-purgeocsp</b>(8), <b>ipsec-redirect</b>(8), <b>ipsec-replace</b>(8), <b>ipsec-rereadall</b>(8), <b>ipsec-rereadcerts</b>(8), <b>ipsec-rereadsecrets</b>(8), <b>ipsec-restart</b>(8), <b>ipsec-route</b>(8), <b>ipsec-rsasigkey</b>(8), <b>ipsec-setup</b>(8), <b>ipsec-showhostkey</b>(8), <b>ipsec-showroute</b>(8), <b>ipsec-showstates</b>(8), <b>ipsec-shuntstatus</b>(8), <b>ipsec-start</b>(8), <b>ipsec-status</b>(8), <b>ipsec-stop</b>(8), <b>ipsec-trafficstatus</b>(8), <b>ipsec-unroute</b>(8), <b>ipsec-up</b>(8), <b>ipsec-vfychain</b>(8), <b>ipsec-whack</b>(8)</p> <h2>AUTHOR</h2>
+<p>Tuomo Soini Andrew Cagney</p>

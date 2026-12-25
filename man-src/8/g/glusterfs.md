@@ -4,96 +4,103 @@ name: "glusterfs"
 section: "8"
 letter: "g"
 url: "/docs/linux/man/8-glusterfs/"
-description: "GlusterFS – clustered file system"
+description: "glusterfs – clustered file system"
 ---
 
-<p>GlusterFS &#8211; clustered file system</p>
-<h2>Synopsis</h2>
-<p><code>glusterfs</code> <i>[options] [mountpoint]</i> </p>
-<h2>Description</h2>
-<p>GlusterFS is a clustered file system, capable of scaling to several peta-bytes. It aggregates various storage bricks over Infiniband RDMA or TCP/IP and interconnect into one large parallel network file system. Storage bricks can be made of any commodity hardware, such as x86-64 server with SATA-II RAID and Infiniband HBA. GlusterFS is fully POSIX compliant file system. On client side, it has dependency on FUSE package, on server side, it works seemlessly on different operating systems. Currently supported on GNU/Linux and Solaris. </p>
-<h2>Options</h2>
-<h3>Basic options</h3>
-<dl>
-<dt><code>-f, --volfile=VOLUME-FILE</code></dt>
-<dd>File to use as VOLUME-FILE.</dd>
-<dt><code>-l, --log-file=LOGFILE</code></dt>
-<dd>File to use for logging (the default is &lt;INSTALL-DIR&gt;/var/log/glusterfs/&lt;MOUNT-POINT&gt;.log).</dd>
-<dt><code>-L, --log-level=LOGLEVEL</code></dt>
-<dd>Logging severity. Valid options are TRACE, DEBUG, INFO, WARNING, ERROR and CRITICAL (the default is INFO).</dd>
-<dt><code>-s, --volfile-server=SERVER</code></dt>
-<dd>Server to get the volume from. This option overrides <code>--volfile </code> option.</dd>
-<dt><code>--volfile-max-fetch-attempts=MAX-ATTEMPTS</code></dt>
-<dd>Maximum number of connect attempts to server. This option should be provided with <code>--volfile-server</code> option (the default is 1). </dd>
-</dl>
-<h3>Advanced options</h3>
-<dl>
-<dt><code>--acl</code></dt>
-<dd>Mount the filesystem with POSIX ACL support.</dd>
-<dt><code>--debug</code></dt>
-<dd>Run in debug mode. This option sets <code>--no-daemon</code>, <code>--log-level</code> to DEBUG, and <code>--log-file</code> to console.</dd>
-<dt><code>--enable-ino32=BOOL</code></dt>
-<dd>Use 32-bit inodes when mounting to workaround application that doesn&#8217;t support 64-bit inodes.</dd>
-<dt><code>--fopen-keep-cache</code></dt>
-<dd>Do not purge the cache on file open.</dd>
-<dt><code>--mac-compat=BOOL</code></dt>
-<dd>Provide stubs for attributes needed for seamless operation on Macs (the default is off).</dd>
-<dt><code>-N, --no-daemon</code></dt>
-<dd>Run in the foreground.</dd>
-<dt><code>-p, --pid-file=PIDFILE</code></dt>
-<dd>File to use as PID file.</dd>
-<dt><code>--read-only</code></dt>
-<dd>Mount the file system in &#8216;read-only&#8217; mode.</dd>
-<dt><code>--selinux</code></dt>
-<dd>Enable SELinux label (extended attributes) support on inodes.</dd>
-<dt><code>-S, --socket-file=SOCKFILE</code></dt>
-<dd>File to use as unix-socket.</dd>
-<dt><code>--volfile-id=KEY</code></dt>
-<dd>Key of the volume file to be fetched from the server.</dd>
-<dt><code>--volfile-server-port=PORT</code></dt>
-<dd>Port number of volfile server.</dd>
-<dt><code>--volfile-server-transport=TRANSPORT</code></dt>
-<dd>Transport type to get volume file from server (the default is tcp).</dd>
-<dt><code>--volume-name=VOLUME-NAME</code></dt>
-<dd>Volume name to be used for MOUNT-POINT (the default is top most volume in VOLUME-FILE).</dd>
-<dt><code>--worm</code></dt>
-<dd>Mount the filesystem in &#8216;worm&#8217; mode.</dd>
-<dt><code>--xlator-option=VOLUME-NAME.OPTION=VALUE</code></dt>
-<dd>Add/Override a translator option for a volume with the specified value. </dd>
-</dl>
-<h3>Fuse options</h3>
-<dl>
-<dd><code>--attribute-timeout=SECONDS</code> Set attribute timeout to SECONDS for inodes in fuse kernel module (the default is 1).</dd>
-<dt><code>--background-qlen=N</code></dt>
-<dd>Set fuse module&#8217;s background queue length to N (the default is 64).</dd>
-<dt><code>--congestion-threshold=N</code></dt>
-<dd>Set fuse module&#8217;s congestion threshold to N (the default is 48).</dd>
-<dt><code>--direct-io-mode=BOOL</code></dt>
-<dd>Enable/Disable the direct-I/O mode in fuse module (the default is enable).</dd>
-<dt><code>--dump-fuse=PATHR</code></dt>
-<dd>Dump fuse traffic to PATH</dd>
-<dt><code>--entry-timeout=SECONDS</code></dt>
-<dd>Set entry timeout to SECONDS in fuse kernel module (the default is 1).</dd>
-<dt><code>--gid-timeout=SECONDS</code></dt>
-<dd>Set auxiliary group list timeout to SECONDS for fuse translator (the default is 0).</dd>
-<dt><code>--negative-timeout=SECONDS</code></dt>
-<dd>Set negative timeout to SECONDS in fuse kernel module (the default is 0).</dd>
-<dt><code>--volfile-check</code></dt>
-<dd>Enable strict volume file checking. </dd>
-</dl>
-<h3>Miscellaneous Options</h3>
-<dl>
-<dd><code>-?, --help</code> Display this help.</dd>
-<dt><code>--usage</code></dt>
-<dd>Display a short usage message.</dd>
-<dt><code>-V, --version</code></dt>
-<dd>Print the program version. </dd>
-</dl>
-<h2>Files</h2>
-<p>/var/lib/glusterd/vols/*/*.vol</p>
-<h2>Examples</h2>
-<p>mount a volume named foo on server bar with log level DEBUG on mount point /mnt/foo # glusterfs --log-level=DEBUG --volfile-id=foo --volfile-server=bar /mnt/foo </p>
-<h2>See Also</h2>
-<pre><code><a href="//www.systutorials.com/docs/linux/man/1-fusermount/">fusermount</a></code>(1), <code>mount.glusterfs</code>(8), <code><a href="//www.systutorials.com/docs/linux/man/8-gluster/">gluster</a></code>(8)</pre>
-<h2>Copyright</h2>
-<pre>Copyright(c) 2006-2011 Red Hat, Inc. &lt;<a rel="nofollow" href="http://www.redhat.com">http://www.redhat.com</a>&gt;</pre>
+<p>GlusterFS – clustered file system</p> <h2>SYNOPSIS</h2>
+<pre><code>glusterfs [options] [mountpoint]</code></pre><h2>DESCRIPTION</h2>
+<p>GlusterFS is a clustered file system, capable of scaling to several peta-bytes. It aggregates various storage bricks over Infiniband RDMA or TCP/IP and interconnect into one large parallel network file system. Storage bricks can be made of any commodity hardware, such as x86-64 server with SATA-II RAID and Infiniband HBA.</p>
+<p>GlusterFS is fully POSIX compliant file system. On client side, it has dependency on FUSE package, on server side, it works seemlessly on different operating systems. Currently supported on GNU/Linux and Solaris.</p>
+ <h2>OPTIONS</h2> <h3>Basic options</h3>
+<dl> 
+<dt><b>-f, </b><b>--volfile=VOLUME-FILE</b></dt> 
+<dd>File to use as VOLUME-FILE.</dd> 
+<dt><b>-l, </b><b>--log-file=LOGFILE</b></dt> 
+<dd>File to use for logging (the default is &lt;INSTALL-DIR&gt;/var/log/glusterfs/&lt;MOUNT-POINT&gt;.log).</dd> 
+<dt><b>-L, </b><b>--log-level=LOGLEVEL</b></dt> 
+<dd>Logging severity. Valid options are TRACE, DEBUG, INFO, WARNING, ERROR and CRITICAL (the default is INFO).</dd> 
+<dt><b>-s, </b><b>--volfile-server=SERVER</b></dt> 
+<dd>Server to get the volume from. This option overrides <b>--volfile </b> option.</dd> 
+<dt><b>--volfile-max-fetch-attempts=MAX-ATTEMPTS</b></dt> 
+<dd>Maximum number of connect attempts to server. This option should be provided with <b>--volfile-server</b> option (the default is 1).  </dd>
+</dl> <h3>Advanced options</h3>
+<dl> 
+<dt><b>--acl</b></dt> 
+<dd>Mount the filesystem with POSIX ACL support.</dd> 
+<dt><b>--localtime-logging</b></dt> 
+<dd>Enable localtime log timestamps.</dd> 
+<dt><b>--debug</b></dt> 
+<dd>Run in debug mode. This option sets <b>--no-daemon</b>, <b>--log-level</b> to DEBUG, and <b>--log-file</b> to console.</dd> 
+<dt><b>--enable-ino32=BOOL</b></dt> 
+<dd>Use 32-bit inodes when mounting to workaround application that doesn't support 64-bit inodes.</dd> 
+<dt><b>--fopen-keep-cache[=BOOL]</b></dt> 
+<dd>Do not purge the cache on file open (default: false).</dd> 
+<dt><b>--mac-compat=BOOL</b></dt> 
+<dd>Provide stubs for attributes needed for seamless operation on Macs (the default is off).</dd> 
+<dt><b>-N, </b><b>--no-daemon</b></dt> 
+<dd>Run in the foreground.</dd> 
+<dt><b>-p, </b><b>--pid-file=PIDFILE</b></dt> 
+<dd>File to use as PID file.</dd> 
+<dt><b>--read-only</b></dt> 
+<dd>Mount the file system in 'read-only' mode.</dd> 
+<dt><b>--selinux</b></dt> 
+<dd>Enable SELinux label (extended attributes) support on inodes.</dd> 
+<dt><b>-S, </b><b>--socket-file=SOCKFILE</b></dt> 
+<dd>File to use as unix-socket.</dd> 
+<dt><b>--volfile-id=KEY</b></dt> 
+<dd>Key of the volume file to be fetched from the server.</dd> 
+<dt><b>--volfile-server-port=PORT</b></dt> 
+<dd>Port number of volfile server.</dd> 
+<dt><b>--volfile-server-transport=TRANSPORT</b></dt> 
+<dd>Transport type to get volume file from server (the default is tcp).</dd> 
+<dt><b>--volume-name=VOLUME-NAME</b></dt> 
+<dd>Volume name to be used for MOUNT-POINT (the default is top most volume in VOLUME-FILE).</dd> 
+<dt><b>--worm</b></dt> 
+<dd>Mount the filesystem in 'worm' mode.</dd> 
+<dt><b>--xlator-option=VOLUME-NAME.OPTION=VALUE</b></dt> 
+<dd>Add/Override a translator option for a volume with the specified value.</dd> 
+<dt><b>--subdir-mount=SUBDIR-MOUNT-PATH</b></dt> 
+<dd>Mount subdirectory instead of the '/' of volume.  </dd>
+</dl> <h3>Fuse options</h3>
+<dl> 
+<dt><b>--attr-times-granularity=NANOSECONDS</b></dt> 
+<dd>Declare supported granularity of file attribute times (default is 0 which kernel handles as unspecified; valid real values are between 1 and 1000000000).</dd> 
+<dt><b>--attribute-timeout=SECONDS</b></dt> 
+<dd>Set attribute timeout to SECONDS for inodes in fuse kernel module (the default is 1).</dd> 
+<dt><b>--background-qlen=N</b></dt> 
+<dd>Set fuse module's background queue length to N (the default is 64).</dd> 
+<dt><b>--congestion-threshold=N</b></dt> 
+<dd>Set fuse module's congestion threshold to N (the default is 48).</dd> 
+<dt><b>--direct-io-mode=BOOL|auto</b></dt> 
+<dd>Specify fuse direct I/O strategy (the default is auto).</dd> 
+<dt><b>--dump-fuse=PATH</b></dt> 
+<dd>Dump fuse traffic to PATH</dd> 
+<dt><b>--entry-timeout=SECONDS</b></dt> 
+<dd>Set entry timeout to SECONDS in fuse kernel module (the default is 1).</dd> 
+<dt><b>--gid-timeout=SECONDS</b></dt> 
+<dd>Set auxiliary group list timeout to SECONDS for fuse translator (the default is 0).</dd> 
+<dt><b>--kernel-writeback-cache=BOOL</b></dt> 
+<dd>Enable fuse in-kernel writeback cache.</dd> 
+<dt><b>--negative-timeout=SECONDS</b></dt> 
+<dd>Set negative timeout to SECONDS in fuse kernel module (the default is 0).</dd> 
+<dt><b>--auto-invalidation=BOOL</b></dt> 
+<dd>controls whether fuse-kernel can auto-invalidate attribute, dentry and page-cache. Disable this only if same files/directories are not accessed across two different mounts concurrently [default: on].</dd> 
+<dt><b>--volfile-check</b></dt> 
+<dd>Enable strict volume file checking.  </dd>
+</dl> <h3>Miscellaneous Options</h3>
+<dl> 
+<dt><b>-?, </b><b>--help</b></dt> 
+<dd>Display this help.</dd> 
+<dt><b>--usage</b></dt> 
+<dd>Display a short usage message.</dd> 
+<dt><b>-V, </b><b>--version</b></dt> 
+<dd>Print the program version.  </dd>
+</dl> <h2>FILES</h2>
+<p>/var/lib/glusterd/vols/*/*.vol</p> <h2>EXAMPLES</h2>
+<p>mount a volume named foo on server bar with log level DEBUG on mount point /mnt/foo</p>
+<p># glusterfs --log-level=DEBUG --volfile-id=foo --volfile-server=bar /mnt/foo</p>
+ <h2>SEE ALSO</h2>
+<pre><b>fusermount</b>(1), <b>mount.glusterfs</b>(8), <b>gluster</b>(8)
+</pre> <h2>COPYRIGHT</h2>
+<pre>Copyright(c) 2006-2011  Red Hat, Inc.  &lt;http://www.redhat.com&gt;
+</pre>

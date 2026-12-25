@@ -49937,8 +49937,8 @@
 {"id": 344836, "section": "8", "name": "e4defrag", "url": "/docs/linux/man/8-e4defrag/", "title": "e4defrag(8)", "description": "e4defrag – online defragmenter for ext4 file system"}
 {"id": 344837, "section": "8", "name": "eapol_test", "url": "/docs/linux/man/8-eapol_test/", "title": "eapol_test(8)", "description": "eapol_test – EAP peer and RADIUS client testing"}
 {"id": 344838, "section": "8", "name": "easside-ng", "url": "/docs/linux/man/8-easside-ng/", "title": "easside-ng(8)", "description": "easside-ng – an auto-magic tool which allows you to communicate via an WEP-encrypted AP without knowing the key"}
-{"id": 344839, "section": "8", "name": "ebtables-nft-restore", "url": "/docs/linux/man/8-ebtables-nft-restore/", "title": "ebtables-nft-restore(8)", "description": "xtables-nft — iptables using nftables kernel api"}
-{"id": 344840, "section": "8", "name": "ebtables-nft-save", "url": "/docs/linux/man/8-ebtables-nft-save/", "title": "ebtables-nft-save(8)", "description": "xtables-nft — iptables using nftables kernel api"}
+{"id": 344839, "section": "8", "name": "ebtables-nft-restore", "url": "/docs/linux/man/8-ebtables-nft-restore/", "title": "ebtables-nft-restore(8)", "description": "xtables-nft – iptables using nftables kernel api"}
+{"id": 344840, "section": "8", "name": "ebtables-nft-save", "url": "/docs/linux/man/8-ebtables-nft-save/", "title": "ebtables-nft-save(8)", "description": "xtables-nft – iptables using nftables kernel api"}
 {"id": 344841, "section": "8", "name": "ebtables-nft", "url": "/docs/linux/man/8-ebtables-nft/", "title": "ebtables-nft(8)", "description": "ebtables – Ethernet bridge frame table administration (nft-based)"}
 {"id": 344842, "section": "8", "name": "ebtables", "url": "/docs/linux/man/8-ebtables/", "title": "ebtables(8)", "description": "ebtables (v2.0.10-4) – Ethernet bridge frame table administration"}
 {"id": 344843, "section": "8", "name": "ec2-converter", "url": "/docs/linux/man/8-ec2-converter/", "title": "ec2-converter(8)", "description": "ec2-converter, creates ready to bundle EC2 AMI disk images for Amazon's EC2."}
@@ -50298,9 +50298,9 @@
 {"id": 345197, "section": "8", "name": "globus-update-certificate-dir", "url": "/docs/linux/man/8-globus-update-certificate-dir/", "title": "globus-update-certificate-dir(8)", "description": "globus-update-certificate-dir – Update symlinks in the trusted CA directory"}
 {"id": 345198, "section": "8", "name": "glocktop", "url": "/docs/linux/man/8-glocktop/", "title": "glocktop(8)", "description": "glocktop – Display or print active GFS2 locks."}
 {"id": 345199, "section": "8", "name": "gluster", "url": "/docs/linux/man/8-gluster/", "title": "gluster(8)", "description": "gluster – Gluster Console Manager (command line utility)"}
-{"id": 345200, "section": "8", "name": "glusterd", "url": "/docs/linux/man/8-glusterd/", "title": "glusterd(8)", "description": "Glusterd – Gluster elastic volume management daemon"}
+{"id": 345200, "section": "8", "name": "glusterd", "url": "/docs/linux/man/8-glusterd/", "title": "glusterd(8)", "description": "glusterd – Gluster elastic volume management daemon"}
 {"id": 345201, "section": "8", "name": "glusterd_selinux", "url": "/docs/linux/man/8-glusterd_selinux/", "title": "glusterd_selinux(8)", "description": "glusterd_selinux – Security Enhanced Linux Policy for the glusterd processes"}
-{"id": 345202, "section": "8", "name": "glusterfs", "url": "/docs/linux/man/8-glusterfs/", "title": "glusterfs(8)", "description": "GlusterFS – clustered file system"}
+{"id": 345202, "section": "8", "name": "glusterfs", "url": "/docs/linux/man/8-glusterfs/", "title": "glusterfs(8)", "description": "glusterfs – clustered file system"}
 {"id": 345203, "section": "8", "name": "glusterfsd", "url": "/docs/linux/man/8-glusterfsd/", "title": "glusterfsd(8)", "description": "GlusterFS – Clustered Filesystem."}
 {"id": 345204, "section": "8", "name": "gm-delegations-converter", "url": "/docs/linux/man/8-gm-delegations-converter/", "title": "gm-delegations-converter(8)", "description": "gm-delegations-converter – converts delegations database between supported formats"}
 {"id": 345205, "section": "8", "name": "gm-jobs", "url": "/docs/linux/man/8-gm-jobs/", "title": "gm-jobs(8)", "description": "gm-jobs – displays information and manages current jobs handled by ARC middleware"}
@@ -50512,17 +50512,17 @@
 {"id": 345411, "section": "8", "name": "ident", "url": "/docs/linux/man/8-ident/", "title": "ident(8)", "description": "ident – nnrpd ident resolver"}
 {"id": 345412, "section": "8", "name": "idiscover", "url": "/docs/linux/man/8-idiscover/", "title": "idiscover(8)", "description": "ipmiutil_discover – discover IPMI LAN-enabled nodes"}
 {"id": 345413, "section": "8", "name": "idled", "url": "/docs/linux/man/8-idled/", "title": "idled(8)", "description": "idled – provide near real-time updates for IMAP IDLE"}
-{"id": 345414, "section": "8", "name": "idmap_ad", "url": "/docs/linux/man/8-idmap_ad/", "title": "idmap_ad(8)", "description": ""}
-{"id": 345415, "section": "8", "name": "idmap_autorid", "url": "/docs/linux/man/8-idmap_autorid/", "title": "idmap_autorid(8)", "description": ""}
-{"id": 345416, "section": "8", "name": "idmap_hash", "url": "/docs/linux/man/8-idmap_hash/", "title": "idmap_hash(8)", "description": ""}
+{"id": 345414, "section": "8", "name": "idmap_ad", "url": "/docs/linux/man/8-idmap_ad/", "title": "idmap_ad(8)", "description": "idmap_ad – Samba's idmap_ad Backend for Winbind"}
+{"id": 345415, "section": "8", "name": "idmap_autorid", "url": "/docs/linux/man/8-idmap_autorid/", "title": "idmap_autorid(8)", "description": "idmap_autorid – Samba's idmap_autorid Backend for Winbind"}
+{"id": 345416, "section": "8", "name": "idmap_hash", "url": "/docs/linux/man/8-idmap_hash/", "title": "idmap_hash(8)", "description": "idmap_hash – DO NOT USE THIS BACKEND"}
 {"id": 345417, "section": "8", "name": "idmap_ldap", "url": "/docs/linux/man/8-idmap_ldap/", "title": "idmap_ldap(8)", "description": "idmap_ldap – Samba's idmap_ldap Backend for Winbind"}
-{"id": 345418, "section": "8", "name": "idmap_nss", "url": "/docs/linux/man/8-idmap_nss/", "title": "idmap_nss(8)", "description": ""}
+{"id": 345418, "section": "8", "name": "idmap_nss", "url": "/docs/linux/man/8-idmap_nss/", "title": "idmap_nss(8)", "description": "idmap_nss – Samba's idmap_nss Backend for Winbind"}
 {"id": 345419, "section": "8", "name": "idmap_rfc2307", "url": "/docs/linux/man/8-idmap_rfc2307/", "title": "idmap_rfc2307(8)", "description": "idmap_rfc2307 – Samba's idmap_rfc2307 Backend for Winbind"}
-{"id": 345420, "section": "8", "name": "idmap_rid", "url": "/docs/linux/man/8-idmap_rid/", "title": "idmap_rid(8)", "description": ""}
-{"id": 345421, "section": "8", "name": "idmap_script", "url": "/docs/linux/man/8-idmap_script/", "title": "idmap_script(8)", "description": ""}
+{"id": 345420, "section": "8", "name": "idmap_rid", "url": "/docs/linux/man/8-idmap_rid/", "title": "idmap_rid(8)", "description": "idmap_rid – Samba's idmap_rid Backend for Winbind"}
+{"id": 345421, "section": "8", "name": "idmap_script", "url": "/docs/linux/man/8-idmap_script/", "title": "idmap_script(8)", "description": "idmap_script – Samba's idmap_script Backend for Winbind"}
 {"id": 345422, "section": "8", "name": "idmap_sss", "url": "/docs/linux/man/8-idmap_sss/", "title": "idmap_sss(8)", "description": "idmap_sss – SSSSD's idmap_sss Backend for Winbind"}
-{"id": 345423, "section": "8", "name": "idmap_tdb", "url": "/docs/linux/man/8-idmap_tdb/", "title": "idmap_tdb(8)", "description": ""}
-{"id": 345424, "section": "8", "name": "idmap_tdb2", "url": "/docs/linux/man/8-idmap_tdb2/", "title": "idmap_tdb2(8)", "description": ""}
+{"id": 345423, "section": "8", "name": "idmap_tdb", "url": "/docs/linux/man/8-idmap_tdb/", "title": "idmap_tdb(8)", "description": "idmap_tdb – Samba's idmap_tdb Backend for Winbind"}
+{"id": 345424, "section": "8", "name": "idmap_tdb2", "url": "/docs/linux/man/8-idmap_tdb2/", "title": "idmap_tdb2(8)", "description": "idmap_tdb2 – Samba's idmap_tdb2 Backend for Winbind"}
 {"id": 345425, "section": "8", "name": "idmapd", "url": "/docs/linux/man/8-idmapd/", "title": "idmapd(8)", "description": "rpc.idmapd – NFSv4 ID <-> Name Mapper"}
 {"id": 345426, "section": "8", "name": "idmapwb", "url": "/docs/linux/man/8-idmapwb/", "title": "idmapwb(8)", "description": "idmapwb.so – winbind ID mapping plugin for cifs-utils"}
 {"id": 345427, "section": "8", "name": "iekanalyzer", "url": "/docs/linux/man/8-iekanalyzer/", "title": "iekanalyzer(8)", "description": "ipmiutil_ekanalyzer – run FRU-Ekeying analyzer with FRU files"}
@@ -50642,17 +50642,17 @@
 {"id": 345541, "section": "8", "name": "ip-xfrm", "url": "/docs/linux/man/8-ip-xfrm/", "title": "ip-xfrm(8)", "description": "ip-xfrm – transform configuration"}
 {"id": 345542, "section": "8", "name": "ip", "url": "/docs/linux/man/8-ip/", "title": "ip(8)", "description": "ip – show / manipulate routing, network devices, interfaces and tunnels"}
 {"id": 345543, "section": "8", "name": "ip6tables-apply", "url": "/docs/linux/man/8-ip6tables-apply/", "title": "ip6tables-apply(8)", "description": "iptables-apply – a safer way to update iptables remotely"}
-{"id": 345544, "section": "8", "name": "ip6tables-legacy-restore", "url": "/docs/linux/man/8-ip6tables-legacy-restore/", "title": "ip6tables-legacy-restore(8)", "description": "xtables-legacy — iptables using old getsockopt/setsockopt-based kernel api"}
-{"id": 345545, "section": "8", "name": "ip6tables-legacy-save", "url": "/docs/linux/man/8-ip6tables-legacy-save/", "title": "ip6tables-legacy-save(8)", "description": "xtables-legacy — iptables using old getsockopt/setsockopt-based kernel api"}
-{"id": 345546, "section": "8", "name": "ip6tables-legacy", "url": "/docs/linux/man/8-ip6tables-legacy/", "title": "ip6tables-legacy(8)", "description": "xtables-legacy — iptables using old getsockopt/setsockopt-based kernel api"}
-{"id": 345547, "section": "8", "name": "ip6tables-nft-restore", "url": "/docs/linux/man/8-ip6tables-nft-restore/", "title": "ip6tables-nft-restore(8)", "description": "xtables-nft — iptables using nftables kernel api"}
-{"id": 345548, "section": "8", "name": "ip6tables-nft-save", "url": "/docs/linux/man/8-ip6tables-nft-save/", "title": "ip6tables-nft-save(8)", "description": "xtables-nft — iptables using nftables kernel api"}
-{"id": 345549, "section": "8", "name": "ip6tables-nft", "url": "/docs/linux/man/8-ip6tables-nft/", "title": "ip6tables-nft(8)", "description": "xtables-nft — iptables using nftables kernel api"}
-{"id": 345550, "section": "8", "name": "ip6tables-restore-translate", "url": "/docs/linux/man/8-ip6tables-restore-translate/", "title": "ip6tables-restore-translate(8)", "description": "iptables-translate — translation tool to migrate from iptables to nftables"}
-{"id": 345551, "section": "8", "name": "ip6tables-restore", "url": "/docs/linux/man/8-ip6tables-restore/", "title": "ip6tables-restore(8)", "description": "iptables-restore — Restore IP Tables"}
-{"id": 345552, "section": "8", "name": "ip6tables-save", "url": "/docs/linux/man/8-ip6tables-save/", "title": "ip6tables-save(8)", "description": "iptables-save — dump iptables rules"}
-{"id": 345553, "section": "8", "name": "ip6tables-translate", "url": "/docs/linux/man/8-ip6tables-translate/", "title": "ip6tables-translate(8)", "description": "iptables-translate — translation tool to migrate from iptables to nftables"}
-{"id": 345554, "section": "8", "name": "ip6tables", "url": "/docs/linux/man/8-ip6tables/", "title": "ip6tables(8)", "description": "iptables/ip6tables — administration tool for IPv4/IPv6 packet filtering and NAT"}
+{"id": 345544, "section": "8", "name": "ip6tables-legacy-restore", "url": "/docs/linux/man/8-ip6tables-legacy-restore/", "title": "ip6tables-legacy-restore(8)", "description": "xtables-legacy – iptables using old getsockopt/setsockopt-based kernel api"}
+{"id": 345545, "section": "8", "name": "ip6tables-legacy-save", "url": "/docs/linux/man/8-ip6tables-legacy-save/", "title": "ip6tables-legacy-save(8)", "description": "xtables-legacy – iptables using old getsockopt/setsockopt-based kernel api"}
+{"id": 345546, "section": "8", "name": "ip6tables-legacy", "url": "/docs/linux/man/8-ip6tables-legacy/", "title": "ip6tables-legacy(8)", "description": "xtables-legacy – iptables using old getsockopt/setsockopt-based kernel api"}
+{"id": 345547, "section": "8", "name": "ip6tables-nft-restore", "url": "/docs/linux/man/8-ip6tables-nft-restore/", "title": "ip6tables-nft-restore(8)", "description": "xtables-nft – iptables using nftables kernel api"}
+{"id": 345548, "section": "8", "name": "ip6tables-nft-save", "url": "/docs/linux/man/8-ip6tables-nft-save/", "title": "ip6tables-nft-save(8)", "description": "xtables-nft – iptables using nftables kernel api"}
+{"id": 345549, "section": "8", "name": "ip6tables-nft", "url": "/docs/linux/man/8-ip6tables-nft/", "title": "ip6tables-nft(8)", "description": "xtables-nft – iptables using nftables kernel api"}
+{"id": 345550, "section": "8", "name": "ip6tables-restore-translate", "url": "/docs/linux/man/8-ip6tables-restore-translate/", "title": "ip6tables-restore-translate(8)", "description": "iptables-translate – translation tool to migrate from iptables to nftables"}
+{"id": 345551, "section": "8", "name": "ip6tables-restore", "url": "/docs/linux/man/8-ip6tables-restore/", "title": "ip6tables-restore(8)", "description": "iptables-restore – Restore IP Tables"}
+{"id": 345552, "section": "8", "name": "ip6tables-save", "url": "/docs/linux/man/8-ip6tables-save/", "title": "ip6tables-save(8)", "description": "iptables-save – dump iptables rules"}
+{"id": 345553, "section": "8", "name": "ip6tables-translate", "url": "/docs/linux/man/8-ip6tables-translate/", "title": "ip6tables-translate(8)", "description": "iptables-translate – translation tool to migrate from iptables to nftables"}
+{"id": 345554, "section": "8", "name": "ip6tables", "url": "/docs/linux/man/8-ip6tables/", "title": "ip6tables(8)", "description": "iptables/ip6tables – administration tool for IPv4/IPv6 packet filtering and NAT"}
 {"id": 345555, "section": "8", "name": "ipa-upgradeconfig", "url": "/docs/linux/man/8-ipa-upgradeconfig/", "title": "ipa-upgradeconfig(8)", "description": "ipa-upgradeconfig – Upgrade the IPA Apache configuration"}
 {"id": 345556, "section": "8", "name": "ipa_dnskey_selinux", "url": "/docs/linux/man/8-ipa_dnskey_selinux/", "title": "ipa_dnskey_selinux(8)", "description": "ipa_dnskey_selinux – Security Enhanced Linux Policy for the ipa_dnskey processes"}
 {"id": 345557, "section": "8", "name": "ipa_helper_selinux", "url": "/docs/linux/man/8-ipa_helper_selinux/", "title": "ipa_helper_selinux(8)", "description": "ipa_helper_selinux – Security Enhanced Linux Policy for the ipa_helper processes"}
@@ -50739,7 +50739,7 @@
 {"id": 345638, "section": "8", "name": "ipsec_whack", "url": "/docs/linux/man/8-ipsec_whack/", "title": "ipsec_whack(8)", "description": "ipsec_pluto, ipsec_whack, pluto – ipsec whack : IPsec IKE keying daemon and control interface"}
 {"id": 345639, "section": "8", "name": "ipset", "url": "/docs/linux/man/8-ipset/", "title": "ipset(8)", "description": "ipset — administration tool for IP sets"}
 {"id": 345640, "section": "8", "name": "iptables-apply", "url": "/docs/linux/man/8-iptables-apply/", "title": "iptables-apply(8)", "description": "iptables-apply – a safer way to update iptables remotely"}
-{"id": 345641, "section": "8", "name": "iptables-extensions", "url": "/docs/linux/man/8-iptables-extensions/", "title": "iptables-extensions(8)", "description": "iptables-extensions — list of extensions in the standard iptables distribution"}
+{"id": 345641, "section": "8", "name": "iptables-extensions", "url": "/docs/linux/man/8-iptables-extensions/", "title": "iptables-extensions(8)", "description": "iptables-extensions – list of extensions in the standard iptables distribution"}
 {"id": 345642, "section": "8", "name": "iptables-legacy-restore", "url": "/docs/linux/man/8-iptables-legacy-restore/", "title": "iptables-legacy-restore(8)", "description": "xtables-legacy — iptables using old getsockopt/setsockopt-based kernel api"}
 {"id": 345643, "section": "8", "name": "iptables-legacy-save", "url": "/docs/linux/man/8-iptables-legacy-save/", "title": "iptables-legacy-save(8)", "description": "xtables-legacy — iptables using old getsockopt/setsockopt-based kernel api"}
 {"id": 345644, "section": "8", "name": "iptables-legacy", "url": "/docs/linux/man/8-iptables-legacy/", "title": "iptables-legacy(8)", "description": "xtables-legacy — iptables using old getsockopt/setsockopt-based kernel api"}
@@ -50751,7 +50751,7 @@
 {"id": 345650, "section": "8", "name": "iptables-save", "url": "/docs/linux/man/8-iptables-save/", "title": "iptables-save(8)", "description": "iptables-save — dump iptables rules"}
 {"id": 345651, "section": "8", "name": "iptables-translate", "url": "/docs/linux/man/8-iptables-translate/", "title": "iptables-translate(8)", "description": "iptables-translate — translation tool to migrate from iptables to nftables"}
 {"id": 345652, "section": "8", "name": "iptables-xml", "url": "/docs/linux/man/8-iptables-xml/", "title": "iptables-xml(8)", "description": "iptables-xml — Convert iptables-save format to XML"}
-{"id": 345653, "section": "8", "name": "iptables", "url": "/docs/linux/man/8-iptables/", "title": "iptables(8)", "description": "iptables/ip6tables — administration tool for IPv4/IPv6 packet filtering and NAT"}
+{"id": 345653, "section": "8", "name": "iptables", "url": "/docs/linux/man/8-iptables/", "title": "iptables(8)", "description": "iptables/ip6tables – administration tool for IPv4/IPv6 packet filtering and NAT"}
 {"id": 345654, "section": "8", "name": "iptables_selinux", "url": "/docs/linux/man/8-iptables_selinux/", "title": "iptables_selinux(8)", "description": "iptables_selinux – Security Enhanced Linux Policy for the iptables processes"}
 {"id": 345655, "section": "8", "name": "iptraf-ng", "url": "/docs/linux/man/8-iptraf-ng/", "title": "iptraf-ng(8)", "description": "iptraf – Interactive Colorful IP LAN Monitor"}
 {"id": 345656, "section": "8", "name": "iptraf", "url": "/docs/linux/man/8-iptraf/", "title": "iptraf(8)", "description": "iptraf – Interactive Colorful IP LAN Monitor"}
