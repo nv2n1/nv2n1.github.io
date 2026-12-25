@@ -60,25 +60,29 @@ ALL_SECTIONS = ("1", "2", "3", "4", "5", "6", "7", "8")
 # real upstream manual page: gnu* overlay shims (gnuls when ls is also
 # installed), cross-toolchain duplicates (aarch64-linux-gnu-*), and
 # version-pinned compiler pages (gcc-15, gcov-15, ...).
-def is_artifact_add(sec, name, installed_by_sec):
+def is_artifact_add(sec, name, installed_by_sec, known_by_sec=None):
     installed = installed_by_sec.get(sec, set())
-    if name.startswith("gnu") and name != "gnu":
-        return name[3:] in installed
-    if "linux-gnu" in name:
+    known = known_by_sec.get(sec, set()) if known_by_sec else set()
+    pool = {n.lower() for n in installed} | {n.lower() for n in known}
+    low = name.lower()
+    if low.startswith("gnu") and low != "gnu":
+        return low[3:] in pool
+    if "linux-gnu" in low:
         return True
-    m = re.match(r"^(.+)-\d+$", name)
+    m = re.match(r"^(.+)-\d+$", low)
     if m:
         # version-pinned duplicate (gcc-15, gcov-dump-15, ...) when the
-        # unpinned page is also installed
-        return m.group(1) in installed
-    m = re.match(r"^(.+?)(\d+)(?:\.\d+)+$", name)
+        # unpinned page is installed or already in manifest.jsonl
+        return m.group(1) in pool
+    m = re.match(r"^(.+?)(\d+)(?:\.\d+)+$", low)
     if m and any(c.isalpha() for c in m.group(1)):
         # dotted version-pinned duplicate (perl5.42.3, python3.14, ruby-3.3,
-        # 2to3-3.14, g++-15.2, ...) when an unpinned page is also installed
+        # gem3.3, 2to3-3.14, g++-15.2, ...) when an unpinned page is installed
+        # or already in manifest.jsonl
         prefix, major = m.group(1), m.group(2)
         candidates = {prefix + major, prefix, prefix.rstrip("-_")}
         candidates.discard("")
-        if candidates & installed:
+        if candidates & pool:
             return True
     return False
 
@@ -433,7 +437,8 @@ def build_specs(manifest_entries, installed_by_sec, sections=None,
                     low = name.lower()
                     if low in known_lower or low in seen_new:
                         continue
-                    if is_artifact_add(sec, name, installed_by_sec):
+                    if is_artifact_add(sec, name, installed_by_sec,
+                                       known_by_sec=manifest_lower):
                         continue
                     rel = _target_rel_path(sec, name)
                     if rel is None or rel in existing_lower:
