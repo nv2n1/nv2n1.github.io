@@ -14906,13 +14906,13 @@
 {"id": 305975, "section": "3", "name": "curlopt_username", "url": "/docs/linux/man/3-curlopt_username/", "title": "curlopt_username(3)", "description": "curlopt_username – username to use in authentication"}
 {"id": 305976, "section": "3", "name": "curlopt_userpwd", "url": "/docs/linux/man/3-curlopt_userpwd/", "title": "curlopt_userpwd(3)", "description": "curlopt_userpwd – username and password to use in authentication"}
 {"id": 305977, "section": "3", "name": "curlopt_use_ssl", "url": "/docs/linux/man/3-curlopt_use_ssl/", "title": "curlopt_use_ssl(3)", "description": "curlopt_use_ssl – request using SSL / TLS for the transfer"}
-{"id": 305978, "section": "3", "name": "curlopt_verbose", "url": "/docs/linux/man/3-curlopt_verbose/", "title": "curlopt_verbose(3)", "description": "CURLOPT_VERBOSE – set verbose mode on/off"}
-{"id": 305979, "section": "3", "name": "curlopt_wildcardmatch", "url": "/docs/linux/man/3-curlopt_wildcardmatch/", "title": "curlopt_wildcardmatch(3)", "description": "CURLOPT_WILDCARDMATCH – enable directory wildcard transfers"}
-{"id": 305980, "section": "3", "name": "curlopt_writedata", "url": "/docs/linux/man/3-curlopt_writedata/", "title": "curlopt_writedata(3)", "description": "CURLOPT_WRITEDATA – custom pointer passed to the write callback"}
-{"id": 305981, "section": "3", "name": "curlopt_writefunction", "url": "/docs/linux/man/3-curlopt_writefunction/", "title": "curlopt_writefunction(3)", "description": "CURLOPT_WRITEFUNCTION – set callback for writing received data"}
-{"id": 305982, "section": "3", "name": "curlopt_xferinfodata", "url": "/docs/linux/man/3-curlopt_xferinfodata/", "title": "curlopt_xferinfodata(3)", "description": "CURLOPT_XFERINFODATA – custom pointer passed to the progress callback"}
-{"id": 305983, "section": "3", "name": "curlopt_xferinfofunction", "url": "/docs/linux/man/3-curlopt_xferinfofunction/", "title": "curlopt_xferinfofunction(3)", "description": "CURLOPT_XFERINFOFUNCTION – callback to progress meter function"}
-{"id": 305984, "section": "3", "name": "curlopt_xoauth2_bearer", "url": "/docs/linux/man/3-curlopt_xoauth2_bearer/", "title": "curlopt_xoauth2_bearer(3)", "description": "CURLOPT_XOAUTH2_BEARER – specify OAuth 2.0 access token"}
+{"id": 305978, "section": "3", "name": "curlopt_verbose", "url": "/docs/linux/man/3-curlopt_verbose/", "title": "curlopt_verbose(3)", "description": "curlopt_verbose – verbose mode"}
+{"id": 305979, "section": "3", "name": "curlopt_wildcardmatch", "url": "/docs/linux/man/3-curlopt_wildcardmatch/", "title": "curlopt_wildcardmatch(3)", "description": "curlopt_wildcardmatch – directory wildcard transfers"}
+{"id": 305980, "section": "3", "name": "curlopt_writedata", "url": "/docs/linux/man/3-curlopt_writedata/", "title": "curlopt_writedata(3)", "description": "curlopt_writedata – pointer passed to the write callback"}
+{"id": 305981, "section": "3", "name": "curlopt_writefunction", "url": "/docs/linux/man/3-curlopt_writefunction/", "title": "curlopt_writefunction(3)", "description": "curlopt_writefunction – callback for writing received data"}
+{"id": 305982, "section": "3", "name": "curlopt_xferinfodata", "url": "/docs/linux/man/3-curlopt_xferinfodata/", "title": "curlopt_xferinfodata(3)", "description": "curlopt_xferinfodata – pointer passed to the progress callback"}
+{"id": 305983, "section": "3", "name": "curlopt_xferinfofunction", "url": "/docs/linux/man/3-curlopt_xferinfofunction/", "title": "curlopt_xferinfofunction(3)", "description": "curlopt_xferinfofunction – progress meter callback"}
+{"id": 305984, "section": "3", "name": "curlopt_xoauth2_bearer", "url": "/docs/linux/man/3-curlopt_xoauth2_bearer/", "title": "curlopt_xoauth2_bearer(3)", "description": "curlopt_xoauth2_bearer – OAuth 2.0 access token"}
 {"id": 305985, "section": "3", "name": "calculator", "url": "/docs/linux/man/3-calculator/", "title": "calculator(3)", "description": "QuantLib::BlackCalculator – Black 1976 calculator class."}
 {"id": 305986, "section": "3", "name": "calendar", "url": "/docs/linux/man/3-calendar/", "title": "calendar(3)", "description": "ql/time/calendar.hpp – calendar class"}
 {"id": 305987, "section": "3", "name": "calibratedmodel", "url": "/docs/linux/man/3-calibratedmodel/", "title": "calibratedmodel(3)", "description": "QuantLib::CalibratedModel – Calibrated model class."}
@@ -25935,7 +25935,7 @@
 {"id": 318020, "section": "3", "name": "defaultprobabilityhelpers", "url": "/docs/linux/man/3-defaultprobabilityhelpers/", "title": "defaultprobabilityhelpers(3)", "description": "ql/termstructures/credit/defaultprobabilityhelpers.hpp – bootstrap helpers for default-probability term structures"}
 {"id": 318021, "section": "3", "name": "defaulttermstructure", "url": "/docs/linux/man/3-defaulttermstructure/", "title": "defaulttermstructure(3)", "description": "ql/termstructures/defaulttermstructure.hpp – default-probability term structure"}
 {"id": 318022, "section": "3", "name": "defined", "url": "/docs/linux/man/3-defined/", "title": "defined(3)", "description": ""}
-{"id": 318023, "section": "3", "name": "dehumanize_number", "url": "/docs/linux/man/3-dehumanize_number/", "title": "dehumanize_number(3)", "description": "dehumanize_number humanize_number – format a number into a human readable form and viceversa"}
+{"id": 318023, "section": "3", "name": "dehumanize_number", "url": "/docs/linux/man/3-dehumanize_number/", "title": "dehumanize_number(3)", "description": "dehumanize_number, humanize_number – format a number into a human readable form and viceversa"}
 {"id": 318024, "section": "3", "name": "delta", "url": "/docs/linux/man/3-delta/", "title": "delta(3)", "description": "QuantLib::MultiAssetOption – Base class for options on multiple assets."}
 {"id": 318025, "section": "3", "name": "daala_image-2", "url": "/docs/linux/man/3-daala_image-2/", "title": "daala_image-2(3)", "description": "daala_image –"}
 {"id": 318027, "section": "3", "name": "deltaforward", "url": "/docs/linux/man/3-deltaforward/", "title": "deltaforward(3)", "description": "QuantLib::OneAssetOption – Base class for options on a single asset."}
@@ -26696,7 +26696,7 @@
 {"id": 319420, "section": "3", "name": "edcref", "url": "/docs/linux/man/3-edcref/", "title": "edcref(3)", "description": "edcref – Edje Data Collection reference An Edje Data Collection, it's a plain text file (normally identified with the .edc extension),consisting of instructions for the Edje Compiler."}
 {"id": 319421, "section": "3", "name": "editline", "url": "/docs/linux/man/3-editline/", "title": "editline(3)", "description": "editline, el_init, el_end, el_reset, el_gets, el_getc, el_push, el_parse, el_set, el_get, el_source, el_resize, el_line, el_insertstr, el_deletestr, history_init, history_end, history, tok_init, to..."}
 {"id": 319422, "section": "3", "name": "edje", "url": "/docs/linux/man/3-edje/", "title": "edje(3)", "description": "edje.c – Edje Graphical Design Library."}
-{"id": 319423, "section": "3", "name": "efadv_create_driver_qp", "url": "/docs/linux/man/3-efadv_create_driver_qp/", "title": "efadv_create_driver_qp(3)", "description": ""}
+{"id": 319423, "section": "3", "name": "efadv_create_driver_qp", "url": "/docs/linux/man/3-efadv_create_driver_qp/", "title": "efadv_create_driver_qp(3)", "description": "efadv_create_driver_qp – Create EFA specific Queue Pair # SYNOPSIS"}
 {"id": 319424, "section": "3", "name": "efence", "url": "/docs/linux/man/3-efence/", "title": "efence(3)", "description": "efence – Electric Fence Malloc Debugger"}
 {"id": 319425, "section": "3", "name": "effectivecap", "url": "/docs/linux/man/3-effectivecap/", "title": "effectivecap(3)", "description": "QuantLib::CappedFlooredCoupon – Capped and/or floored floating-rate coupon."}
 {"id": 319426, "section": "3", "name": "effectivefixedrate", "url": "/docs/linux/man/3-effectivefixedrate/", "title": "effectivefixedrate(3)", "description": "ql/cashflows/cashflowvectors.hpp – Cash flow vector builders."}
@@ -27163,7 +27163,7 @@
 {"id": 319921, "section": "3", "name": "floorl", "url": "/docs/linux/man/3-floorl/", "title": "floorl(3)", "description": "floor, floorf, floorl – largest integral value not greater than argument"}
 {"id": 319922, "section": "3", "name": "floorletprice", "url": "/docs/linux/man/3-floorletprice/", "title": "floorletprice(3)", "description": "QuantLib::HaganPricer – CMS-coupon pricer."}
 {"id": 319923, "section": "3", "name": "floorletrate", "url": "/docs/linux/man/3-floorletrate/", "title": "floorletrate(3)", "description": "QuantLib::HaganPricer – CMS-coupon pricer."}
-{"id": 319924, "section": "3", "name": "flopen", "url": "/docs/linux/man/3-flopen/", "title": "flopen(3)", "description": "flopen – reliably open and lock a file"}
+{"id": 319924, "section": "3", "name": "flopen", "url": "/docs/linux/man/3-flopen/", "title": "flopen(3)", "description": "flopen, flopenat – Reliably open and lock a file"}
 {"id": 319925, "section": "3", "name": "fltk", "url": "/docs/linux/man/3-fltk/", "title": "fltk(3)", "description": ""}
 {"id": 319926, "section": "3", "name": "fma", "url": "/docs/linux/man/3-fma/", "title": "fma(3)", "description": "fma, fmaf, fmal – floating-point multiply and add"}
 {"id": 319927, "section": "3", "name": "fmaf", "url": "/docs/linux/man/3-fmaf/", "title": "fmaf(3)", "description": "fma, fmaf, fmal – floating-point multiply and add"}
@@ -27180,7 +27180,7 @@
 {"id": 319938, "section": "3", "name": "fmod", "url": "/docs/linux/man/3-fmod/", "title": "fmod(3)", "description": "fmod, fmodf, fmodl – floating-point remainder function"}
 {"id": 319939, "section": "3", "name": "fmodf", "url": "/docs/linux/man/3-fmodf/", "title": "fmodf(3)", "description": "fmod, fmodf, fmodl – floating-point remainder function"}
 {"id": 319940, "section": "3", "name": "fmodl", "url": "/docs/linux/man/3-fmodl/", "title": "fmodl(3)", "description": "fmod, fmodf, fmodl – floating-point remainder function"}
-{"id": 319941, "section": "3", "name": "fmtcheck", "url": "/docs/linux/man/3-fmtcheck/", "title": "fmtcheck(3)", "description": "fmtcheck – sanitizes user-supplied"}
+{"id": 319941, "section": "3", "name": "fmtcheck", "url": "/docs/linux/man/3-fmtcheck/", "title": "fmtcheck(3)", "description": "fmtcheck – sanitizes user-supplied printf(3)-style format string"}
 {"id": 319942, "section": "3", "name": "fmtmsg", "url": "/docs/linux/man/3-fmtmsg/", "title": "fmtmsg(3)", "description": "fmtmsg – print formatted error messages"}
 {"id": 319943, "section": "3", "name": "fnmatch", "url": "/docs/linux/man/3-fnmatch/", "title": "fnmatch(3)", "description": "fnmatch – match filename or pathname"}
 {"id": 319945, "section": "3", "name": "fopen", "url": "/docs/linux/man/3-fopen/", "title": "fopen(3)", "description": "fopen, fdopen, freopen – stream open functions"}
@@ -27381,7 +27381,7 @@
 {"id": 320149, "section": "3", "name": "gaussianquadratures", "url": "/docs/linux/man/3-gaussianquadratures/", "title": "gaussianquadratures(3)", "description": "ql/math/integrals/gaussianquadratures.hpp – Integral of a 1-dimensional function using the Gauss quadratures."}
 {"id": 320153, "section": "3", "name": "gc", "url": "/docs/linux/man/3-gc/", "title": "gc(3)", "description": ""}
 {"id": 320154, "section": "3", "name": "gcvt", "url": "/docs/linux/man/3-gcvt/", "title": "gcvt(3)", "description": "gcvt – convert a floating-point number to a string"}
-{"id": 320155, "section": "3", "name": "gdbm", "url": "/docs/linux/man/3-gdbm/", "title": "gdbm(3)", "description": "GDBM – The GNU database manager. Includes dbm and ndbm compatability. (Version 1.9.)"}
+{"id": 320155, "section": "3", "name": "gdbm", "url": "/docs/linux/man/3-gdbm/", "title": "gdbm(3)", "description": "gdbm – The GNU database manager. Includes dbm and ndbm compatibility."}
 {"id": 320156, "section": "3", "name": "gearing", "url": "/docs/linux/man/3-gearing/", "title": "gearing(3)", "description": "QuantLib::FloatingRateCoupon – base floating-rate coupon class"}
 {"id": 320157, "section": "3", "name": "gearing1_", "url": "/docs/linux/man/3-gearing1_/", "title": "gearing1_(3)", "description": "QuantLib::DoubleStickyRatchetPayoff – Intermediate class for single/double sticky/ratchet payoffs."}
 {"id": 320158, "section": "3", "name": "gearing2_", "url": "/docs/linux/man/3-gearing2_/", "title": "gearing2_(3)", "description": "QuantLib::DoubleStickyRatchetPayoff – Intermediate class for single/double sticky/ratchet payoffs."}
@@ -27648,7 +27648,7 @@
 {"id": 320419, "section": "3", "name": "getlogin_r", "url": "/docs/linux/man/3-getlogin_r/", "title": "getlogin_r(3)", "description": "getlogin, getlogin_r, cuserid – get username"}
 {"id": 320420, "section": "3", "name": "getmntent", "url": "/docs/linux/man/3-getmntent/", "title": "getmntent(3)", "description": "getmntent, setmntent, addmntent, endmntent, hasmntopt, getmntent_r – get filesystem descriptor file entry"}
 {"id": 320421, "section": "3", "name": "getmntent_r", "url": "/docs/linux/man/3-getmntent_r/", "title": "getmntent_r(3)", "description": "getmntent, setmntent, addmntent, endmntent, hasmntopt, getmntent_r – get filesystem descriptor file entry"}
-{"id": 320422, "section": "3", "name": "getmode", "url": "/docs/linux/man/3-getmode/", "title": "getmode(3)", "description": "getmode setmode – modify mode bits"}
+{"id": 320422, "section": "3", "name": "getmode", "url": "/docs/linux/man/3-getmode/", "title": "getmode(3)", "description": "getmode, setmode – modify mode bits"}
 {"id": 320423, "section": "3", "name": "getnameinfo", "url": "/docs/linux/man/3-getnameinfo/", "title": "getnameinfo(3)", "description": "getnameinfo – address-to-name translation in protocol-independent manner"}
 {"id": 320424, "section": "3", "name": "getnetbyaddr", "url": "/docs/linux/man/3-getnetbyaddr/", "title": "getnetbyaddr(3)", "description": "getnetent, getnetbyname, getnetbyaddr, setnetent, endnetent – get network entry"}
 {"id": 320425, "section": "3", "name": "getnetbyaddr_r", "url": "/docs/linux/man/3-getnetbyaddr_r/", "title": "getnetbyaddr_r(3)", "description": "getnetent_r, getnetbyname_r, getnetbyaddr_r – get network entry (reentrant)"}
@@ -27670,7 +27670,7 @@
 {"id": 320441, "section": "3", "name": "getpixel", "url": "/docs/linux/man/3-getpixel/", "title": "getpixel(3)", "description": "getpixel – Reads a pixel from a bitmap. Allegro game programming library."}
 {"id": 320442, "section": "3", "name": "getprevcon", "url": "/docs/linux/man/3-getprevcon/", "title": "getprevcon(3)", "description": "getcon, getprevcon, getpidcon – get SELinux security context of a process"}
 {"id": 320443, "section": "3", "name": "getprevcon_raw", "url": "/docs/linux/man/3-getprevcon_raw/", "title": "getprevcon_raw(3)", "description": "getcon, getprevcon, getpidcon – get SELinux security context of a process"}
-{"id": 320444, "section": "3", "name": "getprogname", "url": "/docs/linux/man/3-getprogname/", "title": "getprogname(3)", "description": "getprogname setprogname – get or set the program name"}
+{"id": 320444, "section": "3", "name": "getprogname", "url": "/docs/linux/man/3-getprogname/", "title": "getprogname(3)", "description": "getprogname, setprogname – get and set program name"}
 {"id": 320445, "section": "3", "name": "getprotobyname", "url": "/docs/linux/man/3-getprotobyname/", "title": "getprotobyname(3)", "description": "getprotoent, getprotobyname, getprotobynumber, setprotoent, endprotoent – get protocol entry"}
 {"id": 320446, "section": "3", "name": "getprotobyname_r", "url": "/docs/linux/man/3-getprotobyname_r/", "title": "getprotobyname_r(3)", "description": "getprotoent_r, getprotobyname_r, getprotobynumber_r – get protocol entry (reentrant)"}
 {"id": 320447, "section": "3", "name": "getprotobynumber", "url": "/docs/linux/man/3-getprotobynumber/", "title": "getprotobynumber(3)", "description": "getprotoent, getprotobyname, getprotobynumber, setprotoent, endprotoent – get protocol entry"}
@@ -30698,7 +30698,7 @@
 {"id": 323474, "section": "3", "name": "hdf_write_file", "url": "/docs/linux/man/3-hdf_write_file/", "title": "hdf_write_file(3)", "description": "hdf_write_file – write an HDF data file Description: Input: Output:"}
 {"id": 323475, "section": "3", "name": "hdf_write_file_atomic", "url": "/docs/linux/man/3-hdf_write_file_atomic/", "title": "hdf_write_file_atomic(3)", "description": "hdf_write_file_atomic – write an HDF data file atomically"}
 {"id": 323476, "section": "3", "name": "hdf_write_string", "url": "/docs/linux/man/3-hdf_write_string/", "title": "hdf_write_string(3)", "description": "hdf_write_string – serialize an HDF dataset to a string Description: Input: Output:"}
-{"id": 323477, "section": "3", "name": "heapsort", "url": "/docs/linux/man/3-heapsort/", "title": "heapsort(3)", "description": "heapsort , mergesort – sort functions"}
+{"id": 323477, "section": "3", "name": "heapsort", "url": "/docs/linux/man/3-heapsort/", "title": "heapsort(3)", "description": "heapsort, mergesort – sort functions"}
 {"id": 323478, "section": "3", "name": "heim_ntlm_build_ntlm1_master", "url": "/docs/linux/man/3-heim_ntlm_build_ntlm1_master/", "title": "heim_ntlm_build_ntlm1_master(3)", "description": "Heimdal NTLM library –"}
 {"id": 323479, "section": "3", "name": "heim_ntlm_build_ntlm2_master", "url": "/docs/linux/man/3-heim_ntlm_build_ntlm2_master/", "title": "heim_ntlm_build_ntlm2_master(3)", "description": "Heimdal NTLM library –"}
 {"id": 323480, "section": "3", "name": "heim_ntlm_calculate_lm2", "url": "/docs/linux/man/3-heim_ntlm_calculate_lm2/", "title": "heim_ntlm_calculate_lm2(3)", "description": "Heimdal NTLM library –"}
@@ -30764,7 +30764,7 @@
 {"id": 323543, "section": "3", "name": "http_driver_instance", "url": "/docs/linux/man/3-http_driver_instance/", "title": "http_driver_instance(3)", "description": "Opening/Closing –"}
 {"id": 323544, "section": "3", "name": "http_driver_server", "url": "/docs/linux/man/3-http_driver_server/", "title": "http_driver_server(3)", "description": "Server –"}
 {"id": 323545, "section": "3", "name": "hullwhitemodel_", "url": "/docs/linux/man/3-hullwhitemodel_/", "title": "hullwhitemodel_(3)", "description": "QuantLib::HybridHestonHullWhiteProcess – Hybrid Heston Hull-White stochastic process."}
-{"id": 323549, "section": "3", "name": "humanize_number", "url": "/docs/linux/man/3-humanize_number/", "title": "humanize_number(3)", "description": ""}
+{"id": 323549, "section": "3", "name": "humanize_number", "url": "/docs/linux/man/3-humanize_number/", "title": "humanize_number(3)", "description": "dehumanize_number, humanize_number – format a number into a human readable form and viceversa"}
 {"id": 323550, "section": "3", "name": "hunspell", "url": "/docs/linux/man/3-hunspell/", "title": "hunspell(3)", "description": ""}
 {"id": 323551, "section": "3", "name": "hwloc_alloc", "url": "/docs/linux/man/3-hwloc_alloc/", "title": "hwloc_alloc(3)", "description": "hwlocality_membinding – Memory binding"}
 {"id": 323552, "section": "3", "name": "hwloc_alloc_membind", "url": "/docs/linux/man/3-hwloc_alloc_membind/", "title": "hwloc_alloc_membind(3)", "description": "hwlocality_membinding – Memory binding"}
@@ -31240,15 +31240,15 @@
 {"id": 324024, "section": "3", "name": "iborindex_", "url": "/docs/linux/man/3-iborindex_/", "title": "iborindex_(3)", "description": "QuantLib::SwapIndex – base class for swap-rate indexes"}
 {"id": 324026, "section": "3", "name": "ibv_ack_async_event", "url": "/docs/linux/man/3-ibv_ack_async_event/", "title": "ibv_ack_async_event(3)", "description": "ibv_get_async_event, ibv_ack_async_event – get or acknowledge asynchronous events"}
 {"id": 324027, "section": "3", "name": "ibv_ack_cq_events", "url": "/docs/linux/man/3-ibv_ack_cq_events/", "title": "ibv_ack_cq_events(3)", "description": "ibv_get_cq_event, ibv_ack_cq_events – get and acknowledge completion queue (CQ) events"}
-{"id": 324028, "section": "3", "name": "ibv_advise_mr", "url": "/docs/linux/man/3-ibv_advise_mr/", "title": "ibv_advise_mr(3)", "description": ""}
+{"id": 324028, "section": "3", "name": "ibv_advise_mr", "url": "/docs/linux/man/3-ibv_advise_mr/", "title": "ibv_advise_mr(3)", "description": "ibv_advise_mr – Gives advice or directions to the kernel about an address range belongs to a memory region (MR)."}
 {"id": 324029, "section": "3", "name": "ibv_alloc_dm", "url": "/docs/linux/man/3-ibv_alloc_dm/", "title": "ibv_alloc_dm(3)", "description": "ibv_alloc_dm, ibv_free_dm, ibv_memcpy_to/from_dm – allocate or free a device memory buffer (DMs) and perform memory copy to or from it"}
 {"id": 324030, "section": "3", "name": "ibv_alloc_mw", "url": "/docs/linux/man/3-ibv_alloc_mw/", "title": "ibv_alloc_mw(3)", "description": "ibv_alloc_mw, ibv_dealloc_mw – allocate or deallocate a memory window (MW)"}
-{"id": 324031, "section": "3", "name": "ibv_alloc_null_mr", "url": "/docs/linux/man/3-ibv_alloc_null_mr/", "title": "ibv_alloc_null_mr(3)", "description": ""}
+{"id": 324031, "section": "3", "name": "ibv_alloc_null_mr", "url": "/docs/linux/man/3-ibv_alloc_null_mr/", "title": "ibv_alloc_null_mr(3)", "description": "ibv_alloc_null_mr – allocate a null memory region (MR)"}
 {"id": 324032, "section": "3", "name": "ibv_alloc_parent_domain", "url": "/docs/linux/man/3-ibv_alloc_parent_domain/", "title": "ibv_alloc_parent_domain(3)", "description": "ibv_alloc_parent_domain(), ibv_dealloc_pd() – allocate and deallocate the parent domain object"}
 {"id": 324033, "section": "3", "name": "ibv_alloc_pd", "url": "/docs/linux/man/3-ibv_alloc_pd/", "title": "ibv_alloc_pd(3)", "description": "ibv_alloc_pd, ibv_dealloc_pd – allocate or deallocate a protection domain (PDs)"}
 {"id": 324034, "section": "3", "name": "ibv_alloc_td", "url": "/docs/linux/man/3-ibv_alloc_td/", "title": "ibv_alloc_td(3)", "description": "ibv_alloc_td(), ibv_dealloc_td() – allocate and deallocate thread domain object"}
 {"id": 324035, "section": "3", "name": "ibv_attach_counters_point_flow", "url": "/docs/linux/man/3-ibv_attach_counters_point_flow/", "title": "ibv_attach_counters_point_flow(3)", "description": "ibv_attach_counters_point_flow – attach individual counter definition to a flow object"}
-{"id": 324036, "section": "3", "name": "ibv_attach_mcast", "url": "/docs/linux/man/3-ibv_attach_mcast/", "title": "ibv_attach_mcast(3)", "description": ""}
+{"id": 324036, "section": "3", "name": "ibv_attach_mcast", "url": "/docs/linux/man/3-ibv_attach_mcast/", "title": "ibv_attach_mcast(3)", "description": "ibv_attach_mcast, ibv_detach_mcast – attach and detach a queue pair (QPs) to/from a multicast group"}
 {"id": 324037, "section": "3", "name": "ibv_bind_mw", "url": "/docs/linux/man/3-ibv_bind_mw/", "title": "ibv_bind_mw(3)", "description": "ibv_bind_mw – post a request to bind a type 1 memory window to a memory region"}
 {"id": 324038, "section": "3", "name": "ibv_close_device", "url": "/docs/linux/man/3-ibv_close_device/", "title": "ibv_close_device(3)", "description": "ibv_open_device, ibv_close_device – open and close an RDMA device context"}
 {"id": 324039, "section": "3", "name": "ibv_close_xrcd", "url": "/docs/linux/man/3-ibv_close_xrcd/", "title": "ibv_close_xrcd(3)", "description": "ibv_open_xrcd, ibv_close_xrcd – open or close an XRC protection domain (XRCDs)"}
