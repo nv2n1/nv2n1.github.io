@@ -46372,7 +46372,7 @@
 {"id": 341126, "section": "4", "name": "voodoo", "url": "/docs/linux/man/4-voodoo/", "title": "voodoo(4)", "description": "voodoo – Voodoo video driver"}
 {"id": 341127, "section": "4", "name": "wacom", "url": "/docs/linux/man/4-wacom/", "title": "wacom(4)", "description": "wacom – Wacom input driver"}
 {"id": 341128, "section": "4", "name": "wavelan", "url": "/docs/linux/man/4-wavelan/", "title": "wavelan(4)", "description": "wavelan – AT&T GIS WaveLAN ISA device driver"}
-{"id": 341129, "section": "4", "name": "wireshark-filter", "url": "/docs/linux/man/4-wireshark-filter/", "title": "wireshark-filter(4)", "description": "wireshark-filter – Wireshark filter syntax and reference"}
+{"id": 341129, "section": "4", "name": "wireshark-filter", "url": "/docs/linux/man/4-wireshark-filter/", "title": "wireshark-filter(4)", "description": "wireshark-filter – Wireshark display filter syntax and reference"}
 {"id": 341130, "section": "4", "name": "zero", "url": "/docs/linux/man/4-zero/", "title": "zero(4)", "description": "null, zero – data sink"}
 {"id": 341131, "section": "5", "name": "00-upstream-settings", "url": "/docs/linux/man/5-00-upstream-settings/", "title": "00-upstream-settings(5)", "description": "00-upstream-settings – dconf configuration file"}
 {"id": 341132, "section": "5", "name": "applevolumes", "url": "/docs/linux/man/5-applevolumes/", "title": "applevolumes(5)", "description": "AppleVolumes.default – Configuration file used by"}
@@ -52782,7 +52782,7 @@
 {"id": 347682, "section": "8", "name": "storaged-lvm", "url": "/docs/linux/man/8-storaged-lvm/", "title": "storaged-lvm(8)", "description": "storaged-lvm – The storaged command line tool"}
 {"id": 347683, "section": "8", "name": "storaged-project", "url": "/docs/linux/man/8-storaged-project/", "title": "storaged-project(8)", "description": "storaged-project – Disk Manager"}
 {"id": 347684, "section": "8", "name": "storaged", "url": "/docs/linux/man/8-storaged/", "title": "storaged(8)", "description": "storaged – The storaged system daemon"}
-{"id": 347685, "section": "8", "name": "storeid_file_rewrite", "url": "/docs/linux/man/8-storeid_file_rewrite/", "title": "storeid_file_rewrite(8)", "description": ""}
+{"id": 347685, "section": "8", "name": "storeid_file_rewrite", "url": "/docs/linux/man/8-storeid_file_rewrite/", "title": "storeid_file_rewrite(8)", "description": "storeid_file_rewrite"}
 {"id": 347686, "section": "8", "name": "stow", "url": "/docs/linux/man/8-stow/", "title": "stow(8)", "description": "stow – software package installation manager"}
 {"id": 347687, "section": "8", "name": "string2key", "url": "/docs/linux/man/8-string2key/", "title": "string2key(8)", "description": "string2key – map a password into a key"}
 {"id": 347688, "section": "8", "name": "strongimcv", "url": "/docs/linux/man/8-strongimcv/", "title": "strongimcv(8)", "description": "ipsec – invoke IPsec utilities"}

@@ -7,108 +7,254 @@ url: "/docs/linux/man/8-tlsproxy/"
 description: "tlsproxy – Postfix TLS proxy"
 ---
 
-<p>tlsproxy &#8211; Postfix TLS proxy</p>
-<h2>Synopsis</h2>
-<pre><code>tlsproxy</code> [generic Postfix daemon options]</pre>
-<h2>Description</h2>
-<p>The <code><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></code>(8) server implements a server-side TLS proxy. It is used by <code><a href="/docs/linux/man/8-postscreen/">postscreen</a></code>(8) to talk SMTP-over-TLS with remote SMTP clients that are not whitelisted (including clients whose whitelist status has expired), but it should also work for non-SMTP protocols. </p>
-<p> Although one <code><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></code>(8) process can serve multiple sessions at the same time, it is a good idea to allow the number of processes to increase with load, so that the service remains responsive.</p>
-<h2>Protocol Example</h2>
-<p>The example below concerns <code><a href="/docs/linux/man/8-postscreen/">postscreen</a></code>(8). However, the <code><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></code>(8) server is agnostic of the application protocol, and the example is easily adapted to other applications. </p>
-<p> After receiving a valid remote SMTP client STARTTLS command, the <code><a href="/docs/linux/man/8-postscreen/">postscreen</a></code>(8) server sends the remote SMTP client endpoint string, the requested role (server), and the requested timeout to <code><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></code>(8). <code><a href="/docs/linux/man/8-postscreen/">postscreen</a></code>(8) then receives a &quot;TLS available&quot; indication from <code><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></code>(8). If the TLS service is available, <code><a href="/docs/linux/man/8-postscreen/">postscreen</a></code>(8) sends the remote SMTP client file descriptor to <code><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></code>(8), and sends the plaintext 220 greeting to the remote SMTP client. This triggers TLS negotiations between the remote SMTP client and <code><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></code>(8). Upon completion of the TLS-level handshake, <code><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></code>(8) translates between plaintext from/to <code><a href="/docs/linux/man/8-postscreen/">postscreen</a></code>(8) and ciphertext to/from the remote SMTP client.</p>
-<h2>Security</h2>
-<p>The <code><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></code>(8) server is moderately security-sensitive. It talks to untrusted clients on the network. The process can be run chrooted at fixed low privilege.</p>
-<h2>Diagnostics</h2>
-<p>Problems and transactions are logged to <code>syslogd</code>(8).</p>
-<h2>Configuration Parameters</h2>
-<p>Changes to <code>main.cf</code> are not picked up automatically, as <code><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></code>(8) processes may run for a long time depending on mail server load. Use the command &quot;<code>postfix reload</code>&quot; to speed up a change. </p>
-<p> The text below provides only a parameter summary. See <code><a href="/docs/linux/man/5-postconf/">postconf</a></code>(5) for more details including examples.</p>
-<h2>Starttls Support Controls</h2>
-<dl>
-<dt><code>tlsproxy_tls_CAfile ($smtpd_tls_CAfile)</code></dt>
-<dd>A file containing (PEM format) CA certificates of root CAs trusted to sign either remote SMTP client certificates or intermediate CA certificates.</dd>
-<dt><code>tlsproxy_tls_CApath ($smtpd_tls_CApath)</code></dt>
-<dd>A directory containing (PEM format) CA certificates of root CAs trusted to sign either remote SMTP client certificates or intermediate CA certificates.</dd>
-<dt><code>tlsproxy_tls_always_issue_session_ids ($smtpd_tls_always_issue_session_ids)</code></dt>
-<dd>Force the Postfix <code><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></code>(8) server to issue a TLS session id, even when TLS session caching is turned off.</dd>
-<dt><code>tlsproxy_tls_ask_ccert ($smtpd_tls_ask_ccert)</code></dt>
-<dd>Ask a remote SMTP client for a client certificate.</dd>
-<dt><code>tlsproxy_tls_ccert_verifydepth ($smtpd_tls_ccert_verifydepth)</code></dt>
-<dd>The verification depth for remote SMTP client certificates.</dd>
-<dt><code>tlsproxy_tls_cert_file ($smtpd_tls_cert_file)</code></dt>
-<dd>File with the Postfix <code><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></code>(8) server RSA certificate in PEM format.</dd>
-<dt><code>tlsproxy_tls_ciphers ($smtpd_tls_ciphers)</code></dt>
-<dd>The minimum TLS cipher grade that the Postfix <code><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></code>(8) server will use with opportunistic TLS encryption.</dd>
-<dt><code>tlsproxy_tls_dcert_file ($smtpd_tls_dcert_file)</code></dt>
-<dd>File with the Postfix <code><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></code>(8) server DSA certificate in PEM format.</dd>
-<dt><code>tlsproxy_tls_dh1024_param_file ($smtpd_tls_dh1024_param_file)</code></dt>
-<dd>File with DH parameters that the Postfix <code><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></code>(8) server should use with EDH ciphers.</dd>
-<dt><code>tlsproxy_tls_dh512_param_file ($smtpd_tls_dh512_param_file)</code></dt>
-<dd>File with DH parameters that the Postfix <code><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></code>(8) server should use with EDH ciphers.</dd>
-<dt><code>tlsproxy_tls_dkey_file ($smtpd_tls_dkey_file)</code></dt>
-<dd>File with the Postfix <code><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></code>(8) server DSA private key in PEM format.</dd>
-<dt><code>tlsproxy_tls_eccert_file ($smtpd_tls_eccert_file)</code></dt>
-<dd>File with the Postfix <code><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></code>(8) server ECDSA certificate in PEM format.</dd>
-<dt><code>tlsproxy_tls_eckey_file ($smtpd_tls_eckey_file)</code></dt>
-<dd>File with the Postfix <code><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></code>(8) server ECDSA private key in PEM format.</dd>
-<dt><code>tlsproxy_tls_eecdh_grade ($smtpd_tls_eecdh_grade)</code></dt>
-<dd>The Postfix <code><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></code>(8) server security grade for ephemeral elliptic-curve Diffie-Hellman (EECDH) key exchange.</dd>
-<dt><code>tlsproxy_tls_exclude_ciphers ($smtpd_tls_exclude_ciphers)</code></dt>
-<dd>List of ciphers or cipher types to exclude from the <code><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></code>(8) server cipher list at all TLS security levels.</dd>
-<dt><code>tlsproxy_tls_fingerprint_digest ($smtpd_tls_fingerprint_digest)</code></dt>
-<dd>The message digest algorithm to construct remote SMTP client-certificate fingerprints.</dd>
-<dt><code>tlsproxy_tls_key_file ($smtpd_tls_key_file)</code></dt>
-<dd>File with the Postfix <code><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></code>(8) server RSA private key in PEM format.</dd>
-<dt><code>tlsproxy_tls_loglevel ($smtpd_tls_loglevel)</code></dt>
-<dd>Enable additional Postfix <code><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></code>(8) server logging of TLS activity.</dd>
-<dt><code>tlsproxy_tls_mandatory_ciphers ($smtpd_tls_mandatory_ciphers)</code></dt>
-<dd>The minimum TLS cipher grade that the Postfix <code><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></code>(8) server will use with mandatory TLS encryption.</dd>
-<dt><code>tlsproxy_tls_mandatory_exclude_ciphers ($smtpd_tls_mandatory_exclude_ciphers)</code></dt>
-<dd>Additional list of ciphers or cipher types to exclude from the <code><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></code>(8) server cipher list at mandatory TLS security levels.</dd>
-<dt><code>tlsproxy_tls_mandatory_protocols ($smtpd_tls_mandatory_protocols)</code></dt>
-<dd>The SSL/TLS protocols accepted by the Postfix <code><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></code>(8) server with mandatory TLS encryption.</dd>
-<dt><code>tlsproxy_tls_protocols ($smtpd_tls_protocols)</code></dt>
-<dd>List of TLS protocols that the Postfix <code><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></code>(8) server will exclude or include with opportunistic TLS encryption.</dd>
-<dt><code>tlsproxy_tls_req_ccert ($smtpd_tls_req_ccert)</code></dt>
-<dd>With mandatory TLS encryption, require a trusted remote SMTP client certificate in order to allow TLS connections to proceed.</dd>
-<dt><code>tlsproxy_tls_security_level ($smtpd_tls_security_level)</code></dt>
-<dd>The SMTP TLS security level for the Postfix <code><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></code>(8) server; when a non-empty value is specified, this overrides the obsolete parameters smtpd_use_tls and smtpd_enforce_tls.</dd>
-<dt><code>tlsproxy_tls_session_cache_timeout ($smtpd_tls_session_cache_timeout)</code></dt>
-<dd>The expiration time of Postfix <code><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></code>(8) server TLS session cache information.</dd></dl>
-<h2>Obsolete Starttls Support Controls</h2>
-<p>These parameters are supported for compatibility with <code><a href="/docs/linux/man/8-smtpd/">smtpd</a></code>(8) legacy parameters.</p>
-<dl>
-<dt><code>tlsproxy_use_tls ($smtpd_use_tls)</code></dt>
-<dd>Opportunistic TLS: announce STARTTLS support to remote SMTP clients, but do not require that clients use TLS encryption.</dd>
-<dt><code>tlsproxy_enforce_tls ($smtpd_enforce_tls)</code></dt>
-<dd>Mandatory TLS: announce STARTTLS support to remote SMTP clients, and require that clients use TLS encryption.</dd></dl>
-<h2>Resource Controls</h2>
-<dl>
-<dt><code>tlsproxy_watchdog_timeout (10s)</code></dt>
-<dd>How much time a <code><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></code>(8) process may take to process local or remote I/O before it is terminated by a built-in watchdog timer.</dd></dl>
-<h2>Miscellaneous Controls</h2>
-<dl>
-<dt><code>config_directory (see &#8216;postconf -d&#8217; output)</code></dt>
-<dd>The default location of the Postfix main.cf and master.cf configuration files.</dd>
-<dt><code>process_id (read-only)</code></dt>
-<dd>The process ID of a Postfix command or daemon process.</dd>
-<dt><code>process_name (read-only)</code></dt>
-<dd>The process name of a Postfix command or daemon process.</dd>
-<dt><code>syslog_facility (mail)</code></dt>
-<dd>The syslog facility of Postfix logging.</dd>
-<dt><code>syslog_name (see &#8216;postconf -d&#8217; output)</code></dt>
-<dd>The mail system name that is prepended to the process name in syslog records, so that &quot;smtpd&quot; becomes, for example, &quot;postfix/smtpd&quot;.</dd></dl>
-<h2>See Also</h2>
-<pre><a href="//www.systutorials.com/docs/linux/man/8-postscreen/">postscreen</a>(8), Postfix zombie blocker
-<a href="//www.systutorials.com/docs/linux/man/8-smtpd/">smtpd</a>(8), Postfix SMTP server
-<a href="//www.systutorials.com/docs/linux/man/5-postconf/">postconf</a>(5), configuration parameters
-syslogd(5), system logging</pre>
-<h2>License</h2>
-<p>The Secure Mailer license must be distributed with this software.</p>
-<h2>History</h2>
-<p>This service was introduced with Postfix version 2.8.</p>
-<h2>Author(S)</h2>
+<p>tlsproxy – Postfix TLS proxy</p> <h2>SYNOPSIS</h2>
+<pre><code>tlsproxy [generic Postfix daemon options]</code></pre><h2>DESCRIPTION</h2><p>The <b><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></b>(8) server implements a two-way TLS proxy. It is used by the <b><a href="/docs/linux/man/8-postscreen/">postscreen</a></b>(8) server to talk SMTP-over-TLS with remote SMTP clients that are not allowlisted (including clients whose allowlist status has expired), and by the <b><a href="/docs/linux/man/8-smtp/">smtp</a></b>(8) client to support TLS connection reuse, but it should also work for non-SMTP protocols.</p>
+<p>Although one <b><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></b>(8) process can serve multiple sessions at the same time, it is a good idea to allow the number of processes to increase with load, so that the service remains responsive.</p> <h2>PROTOCOL EXAMPLE</h2>
+<pre></pre>
+<p>The example below concerns <b><a href="/docs/linux/man/8-postscreen/">postscreen</a></b>(8). However, the <b><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></b>(8) server is agnostic of the application protocol, and the example is easily adapted to other applications.</p>
+<p>After receiving a valid remote SMTP client STARTTLS command, the <b><a href="/docs/linux/man/8-postscreen/">postscreen</a></b>(8) server sends the remote SMTP client endpoint string, the requested role (server), and the requested timeout to <b><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></b>(8). <b><a href="/docs/linux/man/8-postscreen/">postscreen</a></b>(8) then receives a &quot;TLS available&quot; indication from <b><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></b>(8). If the TLS service is available, <b><a href="/docs/linux/man/8-postscreen/">postscreen</a></b>(8) sends the remote SMTP client file descriptor to <b><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></b>(8), and sends the plaintext 220 greeting to the remote SMTP client. This triggers TLS negotiations between the remote SMTP client and <b><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></b>(8). Upon completion of the TLS-level handshake, <b><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></b>(8) translates between plaintext from/to <b><a href="/docs/linux/man/8-postscreen/">postscreen</a></b>(8) and ciphertext to/from the remote SMTP client.</p> <h2>SECURITY</h2>
+<pre></pre>
+<p>The <b><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></b>(8) server is moderately security-sensitive. It talks to untrusted clients on the network. The process can be run chrooted at fixed low privilege.</p> <h2>DIAGNOSTICS</h2><p>Problems and transactions are logged to <b>syslogd</b>(8) or <b>postlogd</b>(8).</p> <h2>CONFIGURATION PARAMETERS</h2>
+<pre></pre>
+<p>Changes to <b>main.cf</b> are not picked up automatically, as <b><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></b>(8) processes may run for a long time depending on mail server load. Use the command &quot;<b>postfix</b> <b>reload</b>&quot; to speed up a change.</p>
+<p>The text below provides only a parameter summary. See <b><a href="/docs/linux/man/5-postconf/">postconf</a></b>(5) for more details including examples.</p> <h2>STARTTLS GLOBAL CONTROLS</h2>
+<pre></pre>
+<p>The following settings are global and therefore cannot be overruled by information specified in a <b><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></b>(8) client request.</p>
+<dl> 
+<dt><b>tls_append_default_CA (no)</b></dt> 
+<dd>Append the system-supplied default Certification Authority certificates to the ones specified with *_tls_CApath or *_tls_CAfile.</dd> 
+<dt><b>tls_daemon_random_bytes (32)</b></dt> 
+<dd>The number of pseudo-random bytes that an <b><a href="/docs/linux/man/8-smtp/">smtp</a></b>(8) or <b><a href="/docs/linux/man/8-smtpd/">smtpd</a></b>(8) process requests from the <b><a href="/docs/linux/man/8-tlsmgr/">tlsmgr</a></b>(8) server in order to seed its internal pseudo random number generator (PRNG).</dd> 
+<dt><b>tls_high_cipherlist (see 'postconf -d' output)</b></dt> 
+<dd>The OpenSSL cipherlist for &quot;high&quot; grade ciphers.</dd> 
+<dt><b>tls_medium_cipherlist (see 'postconf -d' output)</b></dt> 
+<dd>The OpenSSL cipherlist for &quot;medium&quot; or higher grade ciphers.</dd> 
+<dt><b>tls_null_cipherlist (eNULL:!aNULL)</b></dt> 
+<dd>The OpenSSL cipherlist for &quot;NULL&quot; grade ciphers that provide authentication without encryption.</dd> 
+<dt><b>tls_eecdh_strong_curve (prime256v1)</b></dt> 
+<dd>The elliptic curve used by the Postfix SMTP server for sensibly strong ephemeral ECDH key exchange.</dd> 
+<dt><b>tls_eecdh_ultra_curve (secp384r1)</b></dt> 
+<dd>The elliptic curve used by the Postfix SMTP server for maximally strong ephemeral ECDH key exchange.</dd> 
+<dt><b>tls_disable_workarounds (see 'postconf -d' output)</b></dt> 
+<dd>List or bit-mask of OpenSSL bug work-arounds to disable.</dd> 
+<dt><b>tls_preempt_cipherlist (no)</b></dt> 
+<dd>With SSLv3 and later, use the Postfix SMTP server's cipher preference order instead of the remote client's cipher preference order.</dd>
+</dl>
+<p>Available in Postfix version 2.8..3.7:</p>
+<dl> 
+<dt><b>tls_low_cipherlist (see 'postconf -d' output)</b></dt> 
+<dd>The OpenSSL cipherlist for &quot;low&quot; or higher grade ciphers.</dd> 
+<dt><b>tls_export_cipherlist (see 'postconf -d' output)</b></dt> 
+<dd>The OpenSSL cipherlist for &quot;export&quot; or higher grade ciphers.</dd>
+</dl>
+<p>Available in Postfix version 2.9 and later:</p>
+<dl> 
+<dt><b>tls_legacy_public_key_fingerprints (no)</b></dt> 
+<dd>A temporary migration aid for sites that use certificate <i>public-key</i> fingerprints with Postfix 2.9.0..2.9.5, which use an incorrect algorithm.</dd>
+</dl>
+<p>Available in Postfix version 2.11-3.1:</p>
+<dl> 
+<dt><b>tls_dane_digest_agility (on)</b></dt> 
+<dd>Configure RFC7671 DANE TLSA digest algorithm agility.</dd> 
+<dt><b>tls_dane_trust_anchor_digest_enable (yes)</b></dt> 
+<dd>Enable support for RFC 6698 (DANE TLSA) DNS records that contain digests of trust-anchors with certificate usage &quot;2&quot;.</dd>
+</dl>
+<p>Available in Postfix version 2.11 and later:</p>
+<dl> 
+<dt><b>tlsmgr_service_name (tlsmgr)</b></dt> 
+<dd>The name of the <b><a href="/docs/linux/man/8-tlsmgr/">tlsmgr</a></b>(8) service entry in master.cf.</dd>
+</dl>
+<p>Available in Postfix version 3.0 and later:</p>
+<dl> 
+<dt><b>tls_session_ticket_cipher (Postfix &gt;= 3.0: aes-256-cbc, Postfix &lt; 3.0: aes-128-cbc)</b></dt> 
+<dd>Algorithm used to encrypt RFC5077 TLS session tickets.</dd> 
+<dt><b>openssl_path (openssl)</b></dt> 
+<dd>The location of the OpenSSL command line program <b>openssl</b>(1).</dd>
+</dl>
+<p>Available in Postfix version 3.2 and later:</p>
+<dl> 
+<dt><b>tls_eecdh_auto_curves (see 'postconf -d' output)</b></dt> 
+<dd>The prioritized list of elliptic curves, that should be enabled in the Postfix SMTP client and server.</dd>
+</dl>
+<p>Available in Postfix version 3.4 and later:</p>
+<dl> 
+<dt><b>tls_server_sni_maps (empty)</b></dt> 
+<dd>Optional lookup tables that map names received from remote SMTP clients via the TLS Server Name Indication (SNI) extension to the appropriate keys and certificate chains.</dd>
+</dl>
+<p>Available in Postfix 3.5, 3.4.6, 3.3.5, 3.2.10, 3.1.13 and later:</p>
+<dl> 
+<dt><b>tls_fast_shutdown_enable (yes)</b></dt> 
+<dd>A workaround for implementations that hang Postfix while shutting down a TLS session, until Postfix times out.</dd>
+</dl>
+<p>Available in Postfix version 3.8 and later:</p>
+<dl> 
+<dt><b>tls_ffdhe_auto_groups (see 'postconf -d' output)</b></dt> 
+<dd>The prioritized list of finite-field Diffie-Hellman ephemeral (FFDHE) key exchange groups supported by the Postfix SMTP client and server.</dd>
+</dl>
+<p>Available in Postfix 3.9, 3.8.1, 3.7.6, 3.6.10, 3.5.20 and later:</p>
+<dl> 
+<dt><b>tls_config_file (default)</b></dt> 
+<dd>Optional configuration file with baseline OpenSSL settings.</dd> 
+<dt><b>tls_config_name (empty)</b></dt> 
+<dd>The application name passed by Postfix to OpenSSL library initialization functions.</dd>
+</dl> <h2>STARTTLS SERVER CONTROLS</h2>
+<pre></pre>
+<p>These settings are clones of Postfix SMTP server settings. They allow <b><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></b>(8) to load the same certificate and private key information as the Postfix SMTP server, before dropping privileges, so that the key files can be kept read-only for root. These settings can currently not be overruled by information in a <b><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></b>(8) client request, but that limitation may be removed in a future version.</p>
+<dl> 
+<dt><b>tlsproxy_tls_CAfile ($smtpd_tls_CAfile)</b></dt> 
+<dd>A file containing (PEM format) CA certificates of root CAs trusted to sign either remote SMTP client certificates or intermediate CA certificates.</dd> 
+<dt><b>tlsproxy_tls_CApath ($smtpd_tls_CApath)</b></dt> 
+<dd>A directory containing (PEM format) CA certificates of root CAs trusted to sign either remote SMTP client certificates or intermediate CA certificates.</dd> 
+<dt><b>tlsproxy_tls_always_issue_session_ids ($smtpd_tls_always_issue_session_ids)</b></dt> 
+<dd>Force the Postfix <b><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></b>(8) server to issue a TLS session id, even when TLS session caching is turned off.</dd> 
+<dt><b>tlsproxy_tls_ask_ccert ($smtpd_tls_ask_ccert)</b></dt> 
+<dd>Ask a remote SMTP client for a client certificate.</dd> 
+<dt><b>tlsproxy_tls_ccert_verifydepth ($smtpd_tls_ccert_verifydepth)</b></dt> 
+<dd>The verification depth for remote SMTP client certificates.</dd> 
+<dt><b>tlsproxy_tls_cert_file ($smtpd_tls_cert_file)</b></dt> 
+<dd>File with the Postfix <b><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></b>(8) server RSA certificate in PEM format.</dd> 
+<dt><b>tlsproxy_tls_ciphers ($smtpd_tls_ciphers)</b></dt> 
+<dd>The minimum TLS cipher grade that the Postfix <b><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></b>(8) server will use with opportunistic TLS encryption.</dd> 
+<dt><b>tlsproxy_tls_dcert_file ($smtpd_tls_dcert_file)</b></dt> 
+<dd>File with the Postfix <b><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></b>(8) server DSA certificate in PEM format.</dd> 
+<dt><b>tlsproxy_tls_dh1024_param_file ($smtpd_tls_dh1024_param_file)</b></dt> 
+<dd>File with DH parameters that the Postfix <b><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></b>(8) server should use with non-export EDH ciphers.</dd> 
+<dt><b>tlsproxy_tls_dh512_param_file ($smtpd_tls_dh512_param_file)</b></dt> 
+<dd>File with DH parameters that the Postfix <b><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></b>(8) server should use with export-grade EDH ciphers.</dd> 
+<dt><b>tlsproxy_tls_dkey_file ($smtpd_tls_dkey_file)</b></dt> 
+<dd>File with the Postfix <b><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></b>(8) server DSA private key in PEM format.</dd> 
+<dt><b>tlsproxy_tls_eccert_file ($smtpd_tls_eccert_file)</b></dt> 
+<dd>File with the Postfix <b><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></b>(8) server ECDSA certificate in PEM format.</dd> 
+<dt><b>tlsproxy_tls_eckey_file ($smtpd_tls_eckey_file)</b></dt> 
+<dd>File with the Postfix <b><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></b>(8) server ECDSA private key in PEM format.</dd> 
+<dt><b>tlsproxy_tls_eecdh_grade ($smtpd_tls_eecdh_grade)</b></dt> 
+<dd>The Postfix <b><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></b>(8) server security grade for ephemeral elliptic-curve Diffie-Hellman (EECDH) key exchange.</dd> 
+<dt><b>tlsproxy_tls_exclude_ciphers ($smtpd_tls_exclude_ciphers)</b></dt> 
+<dd>List of ciphers or cipher types to exclude from the <b><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></b>(8) server cipher list at all TLS security levels.</dd> 
+<dt><b>tlsproxy_tls_fingerprint_digest ($smtpd_tls_fingerprint_digest)</b></dt> 
+<dd>The message digest algorithm to construct remote SMTP client-certificate fingerprints.</dd> 
+<dt><b>tlsproxy_tls_key_file ($smtpd_tls_key_file)</b></dt> 
+<dd>File with the Postfix <b><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></b>(8) server RSA private key in PEM format.</dd> 
+<dt><b>tlsproxy_tls_loglevel ($smtpd_tls_loglevel)</b></dt> 
+<dd>Enable additional Postfix <b><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></b>(8) server logging of TLS activity.</dd> 
+<dt><b>tlsproxy_tls_mandatory_ciphers ($smtpd_tls_mandatory_ciphers)</b></dt> 
+<dd>The minimum TLS cipher grade that the Postfix <b><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></b>(8) server will use with mandatory TLS encryption.</dd> 
+<dt><b>tlsproxy_tls_mandatory_exclude_ciphers ($smtpd_tls_mandatory_exclude_ciphers)</b></dt> 
+<dd>Additional list of ciphers or cipher types to exclude from the <b><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></b>(8) server cipher list at mandatory TLS security levels.</dd> 
+<dt><b>tlsproxy_tls_mandatory_protocols ($smtpd_tls_mandatory_protocols)</b></dt> 
+<dd>The SSL/TLS protocols accepted by the Postfix <b><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></b>(8) server with mandatory TLS encryption.</dd> 
+<dt><b>tlsproxy_tls_protocols ($smtpd_tls_protocols)</b></dt> 
+<dd>List of TLS protocols that the Postfix <b><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></b>(8) server will exclude or include with opportunistic TLS encryption.</dd> 
+<dt><b>tlsproxy_tls_req_ccert ($smtpd_tls_req_ccert)</b></dt> 
+<dd>With mandatory TLS encryption, require a trusted remote SMTP client certificate in order to allow TLS connections to proceed.</dd> 
+<dt><b>tlsproxy_tls_security_level ($smtpd_tls_security_level)</b></dt> 
+<dd>The SMTP TLS security level for the Postfix <b><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></b>(8) server; when a non-empty value is specified, this overrides the obsolete parameters smtpd_use_tls and smtpd_enforce_tls.</dd> 
+<dt><b>tlsproxy_tls_chain_files ($smtpd_tls_chain_files)</b></dt> 
+<dd>Files with the Postfix <b><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></b>(8) server keys and certificate chains in PEM format.</dd>
+</dl>
+<p>Available in Postfix version 3.9 and later:</p>
+<dl> 
+<dt><b>tlsproxy_tls_enable_rpk ($smtpd_tls_enable_rpk)</b></dt> 
+<dd>Request that remote SMTP clients send an RFC7250 raw public key instead of an X.509 certificate, when asking or requiring client authentication.</dd>
+</dl> <h2>STARTTLS CLIENT CONTROLS</h2>
+<pre></pre>
+<p>These settings are clones of Postfix SMTP client settings. They allow <b><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></b>(8) to load the same certificate and private key information as the Postfix SMTP client, before dropping privileges, so that the key files can be kept read-only for root. Some settings may be overruled by information in a <b><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></b>(8) client request.</p>
+<p>Available in Postfix version 3.4 and later:</p>
+<dl> 
+<dt><b>tlsproxy_client_CAfile ($smtp_tls_CAfile)</b></dt> 
+<dd>A file containing CA certificates of root CAs trusted to sign either remote TLS server certificates or intermediate CA certificates.</dd> 
+<dt><b>tlsproxy_client_CApath ($smtp_tls_CApath)</b></dt> 
+<dd>Directory with PEM format Certification Authority certificates that the Postfix <b><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></b>(8) client uses to verify a remote TLS server certificate.</dd> 
+<dt><b>tlsproxy_client_chain_files ($smtp_tls_chain_files)</b></dt> 
+<dd>Files with the Postfix <b><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></b>(8) client keys and certificate chains in PEM format.</dd> 
+<dt><b>tlsproxy_client_cert_file ($smtp_tls_cert_file)</b></dt> 
+<dd>File with the Postfix <b><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></b>(8) client RSA certificate in PEM format.</dd> 
+<dt><b>tlsproxy_client_key_file ($smtp_tls_key_file)</b></dt> 
+<dd>File with the Postfix <b><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></b>(8) client RSA private key in PEM format.</dd> 
+<dt><b>tlsproxy_client_dcert_file ($smtp_tls_dcert_file)</b></dt> 
+<dd>File with the Postfix <b><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></b>(8) client DSA certificate in PEM format.</dd> 
+<dt><b>tlsproxy_client_dkey_file ($smtp_tls_dkey_file)</b></dt> 
+<dd>File with the Postfix <b><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></b>(8) client DSA private key in PEM format.</dd> 
+<dt><b>tlsproxy_client_eccert_file ($smtp_tls_eccert_file)</b></dt> 
+<dd>File with the Postfix <b><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></b>(8) client ECDSA certificate in PEM format.</dd> 
+<dt><b>tlsproxy_client_eckey_file ($smtp_tls_eckey_file)</b></dt> 
+<dd>File with the Postfix <b><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></b>(8) client ECDSA private key in PEM format.</dd> 
+<dt><b>tlsproxy_client_fingerprint_digest ($smtp_tls_fingerprint_digest)</b></dt> 
+<dd>The message digest algorithm used to construct remote TLS server certificate fingerprints.</dd> 
+<dt><b>tlsproxy_client_loglevel ($smtp_tls_loglevel)</b></dt> 
+<dd>Enable additional Postfix <b><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></b>(8) client logging of TLS activity.</dd> 
+<dt><b>tlsproxy_client_loglevel_parameter (smtp_tls_loglevel)</b></dt> 
+<dd>The name of the parameter that provides the tlsproxy_client_loglevel value.</dd> 
+<dt><b>tlsproxy_client_scert_verifydepth ($smtp_tls_scert_verifydepth)</b></dt> 
+<dd>The verification depth for remote TLS server certificates.</dd> 
+<dt><b>tlsproxy_client_use_tls ($smtp_use_tls)</b></dt> 
+<dd>Opportunistic mode: use TLS when a remote server announces TLS support.</dd> 
+<dt><b>tlsproxy_client_enforce_tls ($smtp_enforce_tls)</b></dt> 
+<dd>Enforcement mode: require that SMTP servers use TLS encryption.</dd> 
+<dt><b>tlsproxy_client_per_site ($smtp_tls_per_site)</b></dt> 
+<dd>Optional lookup tables with the Postfix <b><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></b>(8) client TLS usage policy by next-hop destination and by remote TLS server hostname.</dd>
+</dl>
+<p>Available in Postfix version 3.4-3.6:</p>
+<dl> 
+<dt><b>tlsproxy_client_level ($smtp_tls_security_level)</b></dt> 
+<dd>The default TLS security level for the Postfix <b><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></b>(8) client.</dd> 
+<dt><b>tlsproxy_client_policy ($smtp_tls_policy_maps)</b></dt> 
+<dd>Optional lookup tables with the Postfix <b><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></b>(8) client TLS security policy by next-hop destination.</dd>
+</dl>
+<p>Available in Postfix version 3.7 and later:</p>
+<dl> 
+<dt><b>tlsproxy_client_security_level ($smtp_tls_security_level)</b></dt> 
+<dd>The default TLS security level for the Postfix <b><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></b>(8) client.</dd> 
+<dt><b>tlsproxy_client_policy_maps ($smtp_tls_policy_maps)</b></dt> 
+<dd>Optional lookup tables with the Postfix <b><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></b>(8) client TLS security policy by next-hop destination.</dd>
+</dl> <h2>OBSOLETE STARTTLS SUPPORT CONTROLS</h2>
+<pre></pre>
+<p>These parameters are supported for compatibility with <b><a href="/docs/linux/man/8-smtpd/">smtpd</a></b>(8) legacy parameters.</p>
+<dl> 
+<dt><b>tlsproxy_use_tls ($smtpd_use_tls)</b></dt> 
+<dd>Opportunistic TLS: announce STARTTLS support to remote SMTP clients, but do not require that clients use TLS encryption.</dd> 
+<dt><b>tlsproxy_enforce_tls ($smtpd_enforce_tls)</b></dt> 
+<dd>Mandatory TLS: announce STARTTLS support to remote SMTP clients, and require that clients use TLS encryption.</dd> 
+<dt><b>tlsproxy_client_use_tls ($smtp_use_tls)</b></dt> 
+<dd>Opportunistic mode: use TLS when a remote server announces TLS support.</dd> 
+<dt><b>tlsproxy_client_enforce_tls ($smtp_enforce_tls)</b></dt> 
+<dd>Enforcement mode: require that SMTP servers use TLS encryption.</dd>
+</dl> <h2>RESOURCE CONTROLS</h2>
+<pre></pre>
+<dl> 
+<dt><b>tlsproxy_watchdog_timeout (10s)</b></dt> 
+<dd>How much time a <b><a href="/docs/linux/man/8-tlsproxy/">tlsproxy</a></b>(8) process may take to process local or remote I/O before it is terminated by a built-in watchdog timer.</dd>
+</dl> <h2>MISCELLANEOUS CONTROLS</h2>
+<pre></pre>
+<dl> 
+<dt><b>config_directory (see 'postconf -d' output)</b></dt> 
+<dd>The default location of the Postfix main.cf and master.cf configuration files.</dd> 
+<dt><b>process_id (read-only)</b></dt> 
+<dd>The process ID of a Postfix command or daemon process.</dd> 
+<dt><b>process_name (read-only)</b></dt> 
+<dd>The process name of a Postfix command or daemon process.</dd> 
+<dt><b>syslog_facility (mail)</b></dt> 
+<dd>The syslog facility of Postfix logging.</dd> 
+<dt><b>syslog_name (see 'postconf -d' output)</b></dt> 
+<dd>A prefix that is prepended to the process name in syslog records, so that, for example, &quot;smtpd&quot; becomes &quot;prefix/smtpd&quot;.</dd>
+</dl>
+<p>Available in Postfix 3.3 and later:</p>
+<dl> 
+<dt><b>service_name (read-only)</b></dt> 
+<dd>The master.cf service name of a Postfix daemon process.</dd>
+</dl> <h2>SEE ALSO</h2>
+<pre>postscreen(8), Postfix zombie blocker
+smtpd(8), Postfix SMTP server
+postconf(5), configuration parameters
+postlogd(8), Postfix logging
+syslogd(8), system logging</pre> <h2>LICENSE</h2>
+<pre></pre>
+<p>The Secure Mailer license must be distributed with this software.</p> <h2>HISTORY</h2><p>This service was introduced with Postfix version 2.8.</p> <h2>AUTHOR(S)</h2>
 <pre>Wietse Venema
 IBM T.J. Watson Research
 P.O. Box 704
-Yorktown Heights, NY 10598, USA</pre>
+Yorktown Heights, NY 10598, USA
+Wietse Venema
+Google, Inc.
+111 8th Avenue
+New York, NY 10011, USA</pre>
