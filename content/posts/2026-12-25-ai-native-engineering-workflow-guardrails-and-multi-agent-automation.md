@@ -106,9 +106,21 @@ Self-review by the same model that wrote a change tends to miss the same blind s
 - **Explicit attribution**: Every PR description records `Authored by: <model>` and every review comment records `Reviewed by: <model>`, creating a clear audit trail in GitHub history.
 - **Comment, revise, never self-merge**: Reviewers post structured findings directly on the PR via `gh pr comment` and are explicitly instructed not to merge. The authoring agent addresses every valid comment, re-runs checks, and hands off for merge (or final human review on gated changes).
 
-## 3. Defense-in-Depth Guardrails and Quality Guarantees
+## 3. Shift-Left Engineering, Guardrails, and Quality Guarantees
 
-Quality does not depend on trusting an agent to "be careful." Four independent layers enforce correctness before and after deployment.
+Quality does not depend on trusting an agent to "be careful." The core organizing principle across our pipeline is **shift left**: move every possible check, fix, validation, and review as early in the lifecycle as possible, where failures are cheapest to catch and fix.
+
+In a high-velocity AI-native workflow, shifting left has a compounding payoff. A bad Hugo shortcode, an em dash, a broken internal link, or a malformed HTML tag caught at generation or local-validation time costs milliseconds and leaves zero noise in git history. Catching the same defect after merge costs a revert commit, a full 117,000-file Hugo rebuild, and a GitHub Pages redeploy.
+
+| Lifecycle Stage (Left -> Right) | What Shifts Left Here | Cost of Catching a Defect |
+| --- | --- | --- |
+| Pre-edit / Prompt contract | `AGENTS.md` and `SKILL.md` rules loaded before the first edit | Near zero (prevented before writing) |
+| Generation time (pre-write) | `validate.py` checks converted pages before writing to `man-src/`; bad pages are quarantined | Milliseconds; repo stays clean |
+| Local pre-push | 72 unit tests (<1s), local `check_pr.py --base origin/main`, and targeted Hugo build checks | Seconds; fixed before opening a PR |
+| Pull request (pre-merge) | Diff-scoped `pr-checks.yml`, CodeQL static analysis, Copilot review, and independent multi-model AI review | ~1-5 minutes; one revision commit |
+| Post-deploy (safety net) | `verify-live-site.py` (14 live HTTP checks on production) | Minutes (revert + full rebuild + redeploy) |
+
+Four concrete guardrail layers implement this shift-left funnel end to end.
 
 ### Layer 1: Local Content Validation and Quarantine (`validate.py`)
 
@@ -220,7 +232,7 @@ You do not need a 58,000-page repository to benefit from this model. Any team ca
 
 1. **Write a crisp `AGENTS.md`**: Document branch/worktree rules, verification commands, style constraints, and do-not-touch boundaries in under two pages.
 2. **Isolate every agent in a worktree**: Never let parallel agents share a working tree or commit directly to `main`.
-3. **Build deterministic guardrails early**: Encode your repo's most painful failure modes in a fast CI script (`check_pr.py`) that runs on every PR diff.
+3. **Shift validation left with deterministic guardrails early**: Encode your repo's most painful failure modes in fast local validators and a diff-scoped CI script (`check_pr.py`) so defects are caught before commit or PR merge rather than after deployment.
 4. **Separate deterministic bulk work from LLM reasoning**: Use scripts and containers for repetitive transformations; reserve agents for edge cases, tests, and orchestration.
 5. **Enforce independent review across models**: Have a different model (ideally a different provider) review every agent-authored PR and post findings before merge.
 6. **Stratify autonomy by risk**: Start near-full automation on low-risk, reversible, deterministically verifiable maintenance tasks, and keep humans in the loop for money, security, and mission-critical paths.
