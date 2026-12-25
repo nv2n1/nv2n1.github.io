@@ -4,7 +4,7 @@ name: "pr_set_ptracer"
 section: "2"
 letter: "p"
 url: "/docs/linux/man/2-pr_set_ptracer/"
-description: "PR_SET_PTRACER – allow processes to ptrace(2) the calling process"
+description: "pr_set_ptracer – allow processes to ptrace(2) the calling process"
 ---
 
 <p>PR_SET_PTRACER – allow processes to <a href="/docs/linux/man/2-ptrace/">ptrace</a>(2) the calling process</p> <h2>LIBRARY</h2>

@@ -4,7 +4,7 @@ name: "q_getstats"
 section: "2"
 letter: "q"
 url: "/docs/linux/man/2-q_getstats/"
-description: "Q_GETSTATS – get statistics about the quota subsystem"
+description: "q_getstats – get statistics about the quota subsystem"
 ---
 
 <p>Q_GETSTATS – get statistics about the quota subsystem</p> <h2>LIBRARY</h2>
@@ -26,4 +26,4 @@ int syscall(SYS_quotactl_fd, int fd, QCMD(Q_GETSTATS, type), 0,
 <p>None.</p> <h2>HISTORY</h2>
 <p>This operation is obsolete and was removed in Linux 2.4.22.</p>
 <p>Files in <i>/proc/sys/fs/quota/</i> carry the information instead.</p> <h2>SEE ALSO</h2>
-<p><b><a href="/docs/linux/man/2-quotactl/">quotactl</a></b>(2), <b>quotactl_fd</b>(2)</p>
+<p><b><a href="/docs/linux/man/2-quotactl/">quotactl</a></b>(2), <b><a href="/docs/linux/man/2-quotactl_fd/">quotactl_fd</a></b>(2)</p>

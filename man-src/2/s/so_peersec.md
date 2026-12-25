@@ -4,7 +4,7 @@ name: "so_peersec"
 section: "2"
 letter: "s"
 url: "/docs/linux/man/2-so_peersec/"
-description: "SO_PEERSEC – get the security context of a peer socker"
+description: "so_peersec – get the security context of a peer socker"
 ---
 
 <p>SO_PEERSEC – get the security context of a peer socker</p> <h2>LIBRARY</h2>

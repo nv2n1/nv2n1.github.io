@@ -4,7 +4,7 @@ name: "pr_sve_get_vl"
 section: "2"
 letter: "p"
 url: "/docs/linux/man/2-pr_sve_get_vl/"
-description: "PR_SVE_GET_VL – get the thread's SVE vector length"
+description: "pr_sve_get_vl – get the thread's SVE vector length"
 ---
 
 <p>PR_SVE_GET_VL – get the thread's SVE vector length</p> <h2>LIBRARY</h2>
@@ -22,5 +22,5 @@ int prctl(PR_SVE_GET_VL);</code></pre><h2>DESCRIPTION</h2>
 <p>Linux. arm64 only.</p> <h2>HISTORY</h2>
 <p>Linux 4.15 (arm64).</p> <h2>CAVEATS</h2>
 <p>There is no way to determine whether there is a pending vector length change that has not yet taken effect.</p> <h2>SEE ALSO</h2>
-<p><b><a href="/docs/linux/man/2-prctl/">prctl</a></b>(2), <b>PR_SVE_SET_VL</b>(2const)</p>
+<p><b><a href="/docs/linux/man/2-prctl/">prctl</a></b>(2), <b><a href="/docs/linux/man/2-pr_sve_set_vl/">PR_SVE_SET_VL</a></b>(2const)</p>
 <p>For more information, see the kernel source file <i>Documentation/arch/arm64/sve.rst</i>.</p>

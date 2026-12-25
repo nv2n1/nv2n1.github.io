@@ -4,7 +4,7 @@ name: "pr_sve_set_vl"
 section: "2"
 letter: "p"
 url: "/docs/linux/man/2-pr_sve_set_vl/"
-description: "PR_SVE_SET_VL – set the thread's SVE vector length"
+description: "pr_sve_set_vl – set the thread's SVE vector length"
 ---
 
 <p>PR_SVE_SET_VL – set the thread's SVE vector length</p> <h2>LIBRARY</h2>
@@ -39,10 +39,10 @@ int prctl(PR_SVE_SET_VL, unsigned long val);</code></pre><h2>DESCRIPTION</h2>
 </dl> <h2>FILES</h2>
 <dl> 
 <dt><i>/proc/sys/abi/sve_default_vector_length</i></dt> 
-<dd></dd>
+
 </dl> <h2>STANDARDS</h2>
 <p>Linux. arm64 only.</p> <h2>HISTORY</h2>
 <p>Linux 4.15 (arm64).</p> <h2>CAVEATS</h2>
 <p>Because the compiler or run-time environment may be using SVE, using this call without the <b>PR_SVE_SET_VL_ONEXEC</b> flag may crash the calling process. The conditions for using it safely are complex and system-dependent. Don't use it unless you really know what you are doing.</p> <h2>SEE ALSO</h2>
-<p><b><a href="/docs/linux/man/2-prctl/">prctl</a></b>(2), <b>PR_SVE_GET_VL</b>(2const)</p>
+<p><b><a href="/docs/linux/man/2-prctl/">prctl</a></b>(2), <b><a href="/docs/linux/man/2-pr_sve_get_vl/">PR_SVE_GET_VL</a></b>(2const)</p>
 <p>For more information, see the kernel source file <i>Documentation/arch/arm64/sve.rst</i>.</p>

@@ -4,7 +4,7 @@ name: "pr_set_unalign"
 section: "2"
 letter: "p"
 url: "/docs/linux/man/2-pr_set_unalign/"
-description: "PR_SET_UNALIGN – set unaligned access control bits"
+description: "pr_set_unalign – set unaligned access control bits"
 ---
 
 <p>PR_SET_UNALIGN – set unaligned access control bits</p> <h2>LIBRARY</h2>
@@ -36,4 +36,4 @@ int prctl(PR_SET_UNALIGN, unsigned long flag);</code></pre><h2>DESCRIPTION</h2>
 <dt>•</dt> 
 <dd>tile, since Linux 3.12</dd>
 </dl> <h2>SEE ALSO</h2>
-<p><b><a href="/docs/linux/man/2-prctl/">prctl</a></b>(2), <b>PR_GET_UNALIGN</b>(2const)</p>
+<p><b><a href="/docs/linux/man/2-prctl/">prctl</a></b>(2), <b><a href="/docs/linux/man/2-pr_get_unalign/">PR_GET_UNALIGN</a></b>(2const)</p>

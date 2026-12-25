@@ -4,7 +4,7 @@ name: "pr_set_tsc"
 section: "2"
 letter: "p"
 url: "/docs/linux/man/2-pr_set_tsc/"
-description: "PR_SET_TSC – change whether the timestamp counter can be read by the process"
+description: "pr_set_tsc – change whether the timestamp counter can be read by the process"
 ---
 
 <p>PR_SET_TSC – change whether the timestamp counter can be read by the process</p> <h2>LIBRARY</h2>
@@ -20,4 +20,4 @@ int prctl(PR_SET_TSC, long flag);</code></pre><h2>DESCRIPTION</h2>
 </dl> <h2>STANDARDS</h2>
 <p>Linux. x86 only.</p> <h2>HISTORY</h2>
 <p>Linux 2.6.26 (x86).</p> <h2>SEE ALSO</h2>
-<p><b><a href="/docs/linux/man/2-prctl/">prctl</a></b>(2), <b>PR_GET_TSC</b>(2const)</p>
+<p><b><a href="/docs/linux/man/2-prctl/">prctl</a></b>(2), <b><a href="/docs/linux/man/2-pr_get_tsc/">PR_GET_TSC</a></b>(2const)</p>

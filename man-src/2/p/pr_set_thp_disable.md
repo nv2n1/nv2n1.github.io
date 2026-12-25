@@ -4,7 +4,7 @@ name: "pr_set_thp_disable"
 section: "2"
 letter: "p"
 url: "/docs/linux/man/2-pr_set_thp_disable/"
-description: "PR_SET_THP_DISABLE – set the state of the \"THP disable\" flags for the calling thread"
+description: "pr_set_thp_disable – set the state of the \"THP disable\" flags for the calling thread"
 ---
 
 <p>PR_SET_THP_DISABLE – set the state of the &quot;THP disable&quot; flags for the calling thread</p> <h2>LIBRARY</h2>
@@ -30,4 +30,4 @@ int prctl(PR_SET_THP_DISABLE, long thp_disable, unsigned long flags,
 <p>On success, 0 is returned. On error, -1 is returned, and <i>errno</i> is set to indicate the error.</p> <h2>STANDARDS</h2>
 <p>Linux.</p> <h2>HISTORY</h2>
 <p>Linux 3.15.</p> <h2>SEE ALSO</h2>
-<p><b><a href="/docs/linux/man/2-prctl/">prctl</a></b>(2), <b>PR_GET_THP_DISABLE</b>(2const)</p>
+<p><b><a href="/docs/linux/man/2-prctl/">prctl</a></b>(2), <b><a href="/docs/linux/man/2-pr_get_thp_disable/">PR_GET_THP_DISABLE</a></b>(2const)</p>

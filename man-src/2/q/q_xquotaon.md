@@ -4,7 +4,7 @@ name: "q_xquotaon"
 section: "2"
 letter: "q"
 url: "/docs/linux/man/2-q_xquotaon/"
-description: "Q_XQUOTAON – turn on quotas for an XFS filesystem"
+description: "q_xquotaon – turn on quotas for an XFS filesystem"
 ---
 
 <p>Q_XQUOTAON – turn on quotas for an XFS filesystem</p> <h2>LIBRARY</h2>
@@ -32,4 +32,4 @@ XFS_QUOTA_PDQ_ENFD  /* Project quota limits enforcement */
 <p>See <b><a href="/docs/linux/man/2-quotactl/">quotactl</a></b>(2).</p> <h2>STANDARDS</h2>
 <p>Linux.</p> <h2>HISTORY</h2>
 <p>Linux.</p> <h2>SEE ALSO</h2>
-<p><b><a href="/docs/linux/man/2-quotactl/">quotactl</a></b>(2), <b>quotactl_fd</b>(2), <b>Q_XQUOTAOFF</b>(2const)</p>
+<p><b><a href="/docs/linux/man/2-quotactl/">quotactl</a></b>(2), <b><a href="/docs/linux/man/2-quotactl_fd/">quotactl_fd</a></b>(2), <b><a href="/docs/linux/man/2-q_xquotaoff/">Q_XQUOTAOFF</a></b>(2const)</p>

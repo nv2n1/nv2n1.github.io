@@ -4,7 +4,7 @@ name: "pr_set_securebits"
 section: "2"
 letter: "p"
 url: "/docs/linux/man/2-pr_set_securebits/"
-description: "PR_SET_SECUREBITS – set the \"securebits\" flags of the calling thread"
+description: "pr_set_securebits – set the \"securebits\" flags of the calling thread"
 ---
 
 <p>PR_SET_SECUREBITS – set the &quot;securebits&quot; flags of the calling thread</p> <h2>LIBRARY</h2>
@@ -22,4 +22,4 @@ int prctl(PR_SET_SECUREBITS, unsigned long flags);</code></pre><h2>DESCRIPTION</
 </dl> <h2>STANDARDS</h2>
 <p>Linux.</p> <h2>HISTORY</h2>
 <p>Linux 2.6.26.</p> <h2>SEE ALSO</h2>
-<p><b><a href="/docs/linux/man/2-prctl/">prctl</a></b>(2), <b>PR_GET_SECUREBITS</b>(2const), <b><a href="/docs/linux/man/7-capabilities/">capabilities</a></b>(7)</p>
+<p><b><a href="/docs/linux/man/2-prctl/">prctl</a></b>(2), <b><a href="/docs/linux/man/2-pr_get_securebits/">PR_GET_SECUREBITS</a></b>(2const), <b><a href="/docs/linux/man/7-capabilities/">capabilities</a></b>(7)</p>

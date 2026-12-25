@@ -4,7 +4,7 @@ name: "q_getnextquota"
 section: "2"
 letter: "q"
 url: "/docs/linux/man/2-q_getnextquota/"
-description: "Q_GETNEXTQUOTA – get disk quota limits and current usage for next user or group"
+description: "q_getnextquota – get disk quota limits and current usage for next user or group"
 ---
 
 <p>Q_GETNEXTQUOTA – get disk quota limits and current usage for next user or group</p> <h2>LIBRARY</h2>
@@ -30,8 +30,8 @@ struct nextdqblk {
 	uint32_t  dqb_valid;
 	uint32_t  dqb_id;
 };</code></pre><h2>DESCRIPTION</h2>
-<p>This operation is the same as <b>Q_GETQUOTA</b>(2const), but it returns quota information for the next ID greater than or equal to <i>id</i> that has a quota set.</p>
-<p>The <i>addr</i> argument is a pointer to a <i>nextdqblk</i> structure whose fields are as for the <b>dqblk</b>(2type), except for the addition of a <i>.dqb_id</i> field that is used to return the ID for which quota information is being returned.</p> <h2>RETURN VALUE</h2>
+<p>This operation is the same as <b><a href="/docs/linux/man/2-q_getquota/">Q_GETQUOTA</a></b>(2const), but it returns quota information for the next ID greater than or equal to <i>id</i> that has a quota set.</p>
+<p>The <i>addr</i> argument is a pointer to a <i>nextdqblk</i> structure whose fields are as for the <b><a href="/docs/linux/man/2-dqblk/">dqblk</a></b>(2type), except for the addition of a <i>.dqb_id</i> field that is used to return the ID for which quota information is being returned.</p> <h2>RETURN VALUE</h2>
 <p>See <b><a href="/docs/linux/man/2-quotactl/">quotactl</a></b>(2).</p> <h2>ERRORS</h2>
 <p>See <b><a href="/docs/linux/man/2-quotactl/">quotactl</a></b>(2).</p>
 <dl> 
@@ -40,4 +40,4 @@ struct nextdqblk {
 </dl> <h2>STANDARDS</h2>
 <p>Linux.</p> <h2>HISTORY</h2>
 <p>Linux 4.6.</p> <h2>SEE ALSO</h2>
-<p><b><a href="/docs/linux/man/2-quotactl/">quotactl</a></b>(2), <b>quotactl_fd</b>(2), <b>Q_GETQUOTA</b>(2const), <b>dqblk</b>(2type)</p>
+<p><b><a href="/docs/linux/man/2-quotactl/">quotactl</a></b>(2), <b><a href="/docs/linux/man/2-quotactl_fd/">quotactl_fd</a></b>(2), <b><a href="/docs/linux/man/2-q_getquota/">Q_GETQUOTA</a></b>(2const), <b><a href="/docs/linux/man/2-dqblk/">dqblk</a></b>(2type)</p>

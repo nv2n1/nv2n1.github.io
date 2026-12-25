@@ -45,22 +45,22 @@ struct [[deprecated]] termio;</code></pre><h2>DESCRIPTION</h2>
 <dd>Allow the output buffer to drain, discard pending input, and set the current serial port settings.</dd></dl>
 <p>The following four ioctls are just like <b>TCGETS</b>, <b>TCSETS</b>, <b>TCSETSW</b>, <b>TCSETSF</b>, except that they take a <i>struct termios2 *</i> instead of a <i>struct termios *</i>. If the structure member <b>c_cflag</b> contains the flag <b>BOTHER</b>, then the baud rate is stored in the structure members <b>c_ispeed</b> and <b>c_ospeed</b> as integer values. These ioctls are not supported on all architectures.</p> <dl> 
 <dt><b>TCGETS2</b></dt> 
-<dd></dd> 
+ 
 <dt><b>TCSETS2</b></dt> 
-<dd></dd> 
+ 
 <dt><b>TCSETSW2</b></dt> 
-<dd></dd> 
+ 
 <dt><b>TCSETSF2</b></dt> 
-<dd></dd>
+
 </dl> <p>The following four ioctls are just like <b>TCGETS</b>, <b>TCSETS</b>, <b>TCSETSW</b>, <b>TCSETSF</b>, except that they take a <i>struct termio *</i> instead of a <i>struct termios *</i>.</p> <dl> 
 <dt><b>TCGETA</b></dt> 
-<dd></dd> 
+ 
 <dt><b>TCSETA</b></dt> 
-<dd></dd> 
+ 
 <dt><b>TCSETAW</b></dt> 
-<dd></dd> 
+ 
 <dt><b>TCSETAF</b></dt> 
-<dd></dd>
+
 </dl> <h2>RETURN VALUE</h2>
 <p>On success, 0 is returned. On error, -1 is returned and <i>errno</i> is set to indicate the error.</p> <h2>ERRORS</h2>
 <dl> 
@@ -69,11 +69,11 @@ struct [[deprecated]] termio;</code></pre><h2>DESCRIPTION</h2>
 </dl> <h2>HISTORY</h2>
 <dl> 
 <dt><b>TCGETS2</b></dt> 
-<dd></dd> 
+ 
 <dt><b>TCSETS2</b></dt> 
-<dd></dd> 
+ 
 <dt><b>TCSETSW2</b></dt> 
-<dd></dd> 
+ 
 <dt><b>TCSETSF2</b></dt> 
 <dd>Linux 2.6.20.</dd>
 </dl> <h2>CAVEATS</h2>
@@ -163,4 +163,4 @@ main(int argc, char *argv[])
 #endif
 }
 </pre> <h2>SEE ALSO</h2>
-<p><b><a href="/docs/linux/man/2-ioctl/">ioctl</a></b>(2), <b><a href="/docs/linux/man/2-ioctl_tty/">ioctl_tty</a></b>(2), <b>termios</b>(7)</p>
+<p><b><a href="/docs/linux/man/2-ioctl/">ioctl</a></b>(2), <b><a href="/docs/linux/man/2-ioctl_tty/">ioctl_tty</a></b>(2), <b><a href="/docs/linux/man/7-termios/">termios</a></b>(7)</p>
