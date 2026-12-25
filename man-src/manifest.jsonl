@@ -10680,7 +10680,7 @@
 {"id": 301737, "section": "1", "name": "rscryutil", "url": "/docs/linux/man/1-rscryutil/", "title": "rscryutil(1)", "description": "rscryutil – Manage Encrypted Log Files"}
 {"id": 301738, "section": "1", "name": "rsearch", "url": "/docs/linux/man/1-rsearch/", "title": "rsearch(1)", "description": "rsearch – Stress test an LDAP server with search operations"}
 {"id": 301739, "section": "1", "name": "rsh", "url": "/docs/linux/man/1-rsh/", "title": "rsh(1)", "description": "ssh – OpenSSH remote login client"}
-{"id": 301740, "section": "1", "name": "rsnapshot-diff", "url": "/docs/linux/man/1-rsnapshot-diff/", "title": "rsnapshot-diff(1)", "description": ""}
+{"id": 301740, "section": "1", "name": "rsnapshot-diff", "url": "/docs/linux/man/1-rsnapshot-diff/", "title": "rsnapshot-diff(1)", "description": "rsnapshot-diff – a utility for comparing the disk usage of two snapshots taken by rsnapshot"}
 {"id": 301741, "section": "1", "name": "rsnapshot", "url": "/docs/linux/man/1-rsnapshot/", "title": "rsnapshot(1)", "description": "rsnapshot – remote filesystem snapshot utility"}
 {"id": 301742, "section": "1", "name": "rst-buildhtml", "url": "/docs/linux/man/1-rst-buildhtml/", "title": "rst-buildhtml(1)", "description": "rst-buildhtml – convert many reST documents to HTML"}
 {"id": 301743, "section": "1", "name": "rst2html", "url": "/docs/linux/man/1-rst2html/", "title": "rst2html(1)", "description": "rst2html – convert reST documents to XHTML"}
@@ -11581,7 +11581,7 @@
 {"id": 302639, "section": "1", "name": "tbl-dctrl", "url": "/docs/linux/man/1-tbl-dctrl/", "title": "tbl-dctrl(1)", "description": "tbl-dctrl – generate tabular representations of data in dctrl format"}
 {"id": 302640, "section": "1", "name": "tbl", "url": "/docs/linux/man/1-tbl/", "title": "tbl(1)", "description": "tbl – format tables for troff"}
 {"id": 302641, "section": "1", "name": "tblgen-14", "url": "/docs/linux/man/1-tblgen-14/", "title": "tblgen-14(1)", "description": "tblgen – Description to C++ Code"}
-{"id": 302642, "section": "1", "name": "tblgen", "url": "/docs/linux/man/1-tblgen/", "title": "tblgen(1)", "description": "tblgen – Target Description To C++ Code Generator"}
+{"id": 302642, "section": "1", "name": "tblgen", "url": "/docs/linux/man/1-tblgen/", "title": "tblgen(1)", "description": "tblgen – Description to C++ Code"}
 {"id": 302643, "section": "1", "name": "tca_correct", "url": "/docs/linux/man/1-tca_correct/", "title": "tca_correct(1)", "description": "tca_correct – Calculate transverse chromatic aberration"}
 {"id": 302644, "section": "1", "name": "tcalc", "url": "/docs/linux/man/1-tcalc/", "title": "tcalc(1)", "description": "tcalc – The terminal calculator"}
 {"id": 302645, "section": "1", "name": "tcamgr", "url": "/docs/linux/man/1-tcamgr/", "title": "tcamgr(1)", "description": "tcamgr – the command line utility of the abstract database API"}
@@ -12982,7 +12982,7 @@
 {"id": 304046, "section": "1", "name": "xml-rpc-api2txt", "url": "/docs/linux/man/1-xml-rpc-api2txt/", "title": "xml-rpc-api2txt(1)", "description": "xml-rpc-api2txt – Print out a description of an XML-RPC API as text"}
 {"id": 304047, "section": "1", "name": "xml-xparse", "url": "/docs/linux/man/1-xml-xparse/", "title": "xml-xparse(1)", "description": "xml-xparse – A simple command-line XML parsing application"}
 {"id": 304048, "section": "1", "name": "xml-xread", "url": "/docs/linux/man/1-xml-xread/", "title": "xml-xread(1)", "description": "xml-xread – A simple command-line XML parsing application"}
-{"id": 304049, "section": "1", "name": "xml2-config", "url": "/docs/linux/man/1-xml2-config/", "title": "xml2-config(1)", "description": "xml-config – script to get information about the installed version of GNOME-XML"}
+{"id": 304049, "section": "1", "name": "xml2-config", "url": "/docs/linux/man/1-xml2-config/", "title": "xml2-config(1)", "description": "xml2-config – script to get information about the installed version of libxml2"}
 {"id": 304050, "section": "1", "name": "xml2ag", "url": "/docs/linux/man/1-xml2ag/", "title": "xml2ag(1)", "description": "xml2ag – XML to AutoGen Definiton Converter"}
 {"id": 304051, "section": "1", "name": "xml2dcm", "url": "/docs/linux/man/1-xml2dcm/", "title": "xml2dcm(1)", "description": "xml2dcm – Convert XML document to DICOM file or data set"}
 {"id": 304052, "section": "1", "name": "xml2dsr", "url": "/docs/linux/man/1-xml2dsr/", "title": "xml2dsr(1)", "description": "xml2dsr – Convert DICOM SR file and data set to XML"}
