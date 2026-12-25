@@ -53613,8 +53613,8 @@
 {"id": 348521, "section": "8", "name": "xfs_estimate", "url": "/docs/linux/man/8-xfs_estimate/", "title": "xfs_estimate(8)", "description": "xfs_estimate – estimate the space that an XFS filesystem will take"}
 {"id": 348522, "section": "8", "name": "xfs_freeze", "url": "/docs/linux/man/8-xfs_freeze/", "title": "xfs_freeze(8)", "description": "xfs_freeze – suspend access to an XFS filesystem"}
 {"id": 348523, "section": "8", "name": "xfs_fsr", "url": "/docs/linux/man/8-xfs_fsr/", "title": "xfs_fsr(8)", "description": "xfs_fsr – filesystem reorganizer for XFS"}
-{"id": 348524, "section": "8", "name": "xfs_growfs", "url": "/docs/linux/man/8-xfs_growfs/", "title": "xfs_growfs(8)", "description": "xfs_growfs, xfs_info – expand an XFS filesystem"}
-{"id": 348525, "section": "8", "name": "xfs_info", "url": "/docs/linux/man/8-xfs_info/", "title": "xfs_info(8)", "description": "xfs_growfs, xfs_info – expand an XFS filesystem"}
+{"id": 348524, "section": "8", "name": "xfs_growfs", "url": "/docs/linux/man/8-xfs_growfs/", "title": "xfs_growfs(8)", "description": "xfs_growfs – expand an XFS filesystem"}
+{"id": 348525, "section": "8", "name": "xfs_info", "url": "/docs/linux/man/8-xfs_info/", "title": "xfs_info(8)", "description": "xfs_info – display XFS filesystem geometry information"}
 {"id": 348526, "section": "8", "name": "xfs_io", "url": "/docs/linux/man/8-xfs_io/", "title": "xfs_io(8)", "description": "xfs_io – debug the I/O path of an XFS filesystem"}
 {"id": 348527, "section": "8", "name": "xfs_logprint", "url": "/docs/linux/man/8-xfs_logprint/", "title": "xfs_logprint(8)", "description": "xfs_logprint – print the log of an XFS filesystem"}
 {"id": 348528, "section": "8", "name": "xfs_mdrestore", "url": "/docs/linux/man/8-xfs_mdrestore/", "title": "xfs_mdrestore(8)", "description": "xfs_mdrestore – restores an XFS metadump image to a filesystem image"}
@@ -53649,13 +53649,13 @@
 {"id": 348557, "section": "8", "name": "xrootd", "url": "/docs/linux/man/8-xrootd/", "title": "xrootd(8)", "description": "xrootd – eXtended ROOT daemon"}
 {"id": 348558, "section": "8", "name": "xserver_selinux", "url": "/docs/linux/man/8-xserver_selinux/", "title": "xserver_selinux(8)", "description": "xserver_selinux – Security Enhanced Linux Policy for the xserver processes"}
 {"id": 348559, "section": "8", "name": "xtables-compat", "url": "/docs/linux/man/8-xtables-compat/", "title": "xtables-compat(8)", "description": "xtables-compat – compat tools to migrate from iptables to nftables"}
-{"id": 348560, "section": "8", "name": "xtables-legacy-multi", "url": "/docs/linux/man/8-xtables-legacy-multi/", "title": "xtables-legacy-multi(8)", "description": "xtables-legacy — iptables using old getsockopt/setsockopt-based kernel api"}
-{"id": 348561, "section": "8", "name": "xtables-legacy", "url": "/docs/linux/man/8-xtables-legacy/", "title": "xtables-legacy(8)", "description": "xtables-legacy — iptables using old getsockopt/setsockopt-based kernel api"}
-{"id": 348562, "section": "8", "name": "xtables-monitor", "url": "/docs/linux/man/8-xtables-monitor/", "title": "xtables-monitor(8)", "description": "xtables-monitor — show changes to rule set and trace-events"}
+{"id": 348560, "section": "8", "name": "xtables-legacy-multi", "url": "/docs/linux/man/8-xtables-legacy-multi/", "title": "xtables-legacy-multi(8)", "description": "xtables-legacy – iptables using old getsockopt/setsockopt-based kernel api"}
+{"id": 348561, "section": "8", "name": "xtables-legacy", "url": "/docs/linux/man/8-xtables-legacy/", "title": "xtables-legacy(8)", "description": "xtables-legacy – iptables using old getsockopt/setsockopt-based kernel api"}
+{"id": 348562, "section": "8", "name": "xtables-monitor", "url": "/docs/linux/man/8-xtables-monitor/", "title": "xtables-monitor(8)", "description": "xtables-monitor – show changes to rule set and trace-events"}
 {"id": 348563, "section": "8", "name": "xtables-multi", "url": "/docs/linux/man/8-xtables-multi/", "title": "xtables-multi(8)", "description": "xtables-multi – xtables multi-link binary for netfilter's iptables and ip6tables"}
-{"id": 348564, "section": "8", "name": "xtables-nft-multi", "url": "/docs/linux/man/8-xtables-nft-multi/", "title": "xtables-nft-multi(8)", "description": "xtables-nft — iptables using nftables kernel api"}
-{"id": 348565, "section": "8", "name": "xtables-nft", "url": "/docs/linux/man/8-xtables-nft/", "title": "xtables-nft(8)", "description": "xtables-nft — iptables using nftables kernel api"}
-{"id": 348566, "section": "8", "name": "xtables-translate", "url": "/docs/linux/man/8-xtables-translate/", "title": "xtables-translate(8)", "description": "iptables-translate — translation tool to migrate from iptables to nftables"}
+{"id": 348564, "section": "8", "name": "xtables-nft-multi", "url": "/docs/linux/man/8-xtables-nft-multi/", "title": "xtables-nft-multi(8)", "description": "xtables-nft – iptables using nftables kernel api"}
+{"id": 348565, "section": "8", "name": "xtables-nft", "url": "/docs/linux/man/8-xtables-nft/", "title": "xtables-nft(8)", "description": "xtables-nft – iptables using nftables kernel api"}
+{"id": 348566, "section": "8", "name": "xtables-translate", "url": "/docs/linux/man/8-xtables-translate/", "title": "xtables-translate(8)", "description": "iptables-translate – translation tool to migrate from iptables to nftables"}
 {"id": 348567, "section": "8", "name": "yadifa", "url": "/docs/linux/man/8-yadifa/", "title": "yadifa(8)", "description": "YADIFA is an utility for controlling YADIFAD"}
 {"id": 348568, "section": "8", "name": "yadifad", "url": "/docs/linux/man/8-yadifad/", "title": "yadifad(8)", "description": "yadifad – an authoritative Internet domain name server."}
 {"id": 348569, "section": "8", "name": "ypbind", "url": "/docs/linux/man/8-ypbind/", "title": "ypbind(8)", "description": "ypbind – NIS binding process"}
