@@ -4,7 +4,7 @@ name: "keyctl_dh_compute"
 section: "2"
 letter: "k"
 url: "/docs/linux/man/2-keyctl_dh_compute/"
-description: "KEYCTL_DH_COMPUTE – compute a Diffie-Hellman shared secret or public key"
+description: "keyctl_dh_compute – compute a Diffie-Hellman shared secret or public key"
 ---
 
 <p>KEYCTL_DH_COMPUTE – compute a Diffie-Hellman shared secret or public key</p> <h2>LIBRARY</h2>

@@ -4,7 +4,7 @@ name: "ipproto_ipv6"
 section: "2"
 letter: "i"
 url: "/docs/linux/man/2-ipproto_ipv6/"
-description: "IPPROTO_IPV6 – Linux IPv6 protocol socket options"
+description: "ipproto_ipv6 – Linux IPv6 protocol socket options"
 ---
 
 <p>IPPROTO_IPV6 – Linux IPv6 protocol socket options</p> <h2>LIBRARY</h2>
@@ -18,44 +18,44 @@ int getsockopt(int sockfd, IPPROTO_IPV6, int opt,
 <p>IPv6 supports some protocol-specific socket options that can be set with <b><a href="/docs/linux/man/2-setsockopt/">setsockopt</a></b>(2) and read with <b><a href="/docs/linux/man/2-getsockopt/">getsockopt</a></b>(2). The socket option level for IPv6 is <b>IPPROTO_IPV6</b>. A boolean integer flag is zero when it is false, otherwise true.</p>
 <p>The following socket options are supported.</p>
 <dl> 
-<dt><b>IPV6_ADDRFORM</b>(2const)</dt> 
-<dd></dd> 
-<dt><b>IPV6_ADD_MEMBERSHIP</b>(2const)</dt> 
-<dd></dd> 
-<dt><b>IPV6_DROP_MEMBERSHIP</b>(2const)</dt> 
-<dd></dd> 
-<dt><b>IPV6_MTU</b>(2const)</dt> 
-<dd></dd> 
-<dt><b>IPV6_MTU_DISCOVER</b>(2const)</dt> 
-<dd></dd> 
-<dt><b>IPV6_MULTICAST_HOPS</b>(2const)</dt> 
-<dd></dd> 
-<dt><b>IPV6_MULTICAST_IF</b>(2const)</dt> 
-<dd></dd> 
-<dt><b>IPV6_MULTICAST_LOOP</b>(2const)</dt> 
-<dd></dd> 
-<dt><b>IPV6_RECVPKTINFO</b>(2const)</dt> 
-<dd></dd> 
-<dt><b>IPV6_RTHDR</b>(2const)</dt> 
-<dd></dd> 
-<dt><b>IPV6_AUTHHDR</b>(2const)</dt> 
-<dd></dd> 
-<dt><b>IPV6_DSTOPTS</b>(2const)</dt> 
-<dd></dd> 
-<dt><b>IPV6_HOPOPTS</b>(2const)</dt> 
-<dd></dd> 
-<dt><b>IPV6_FLOWINFO</b>(2const)</dt> 
-<dd></dd> 
-<dt><b>IPV6_HOPLIMIT</b>(2const)</dt> 
-<dd></dd> 
-<dt><b>IPV6_RECVERR</b>(2const)</dt> 
-<dd></dd> 
-<dt><b>IPV6_ROUTER_ALERT</b>(2const)</dt> 
-<dd></dd> 
-<dt><b>IPV6_UNICAST_HOPS</b>(2const)</dt> 
-<dd></dd> 
-<dt><b>IPV6_V6ONLY</b>(2const)</dt> 
-<dd></dd>
+<dt><b><a href="/docs/linux/man/2-ipv6_addrform/">IPV6_ADDRFORM</a></b>(2const)</dt> 
+ 
+<dt><b><a href="/docs/linux/man/2-ipv6_add_membership/">IPV6_ADD_MEMBERSHIP</a></b>(2const)</dt> 
+ 
+<dt><b><a href="/docs/linux/man/2-ipv6_drop_membership/">IPV6_DROP_MEMBERSHIP</a></b>(2const)</dt> 
+ 
+<dt><b><a href="/docs/linux/man/2-ipv6_mtu/">IPV6_MTU</a></b>(2const)</dt> 
+ 
+<dt><b><a href="/docs/linux/man/2-ipv6_mtu_discover/">IPV6_MTU_DISCOVER</a></b>(2const)</dt> 
+ 
+<dt><b><a href="/docs/linux/man/2-ipv6_multicast_hops/">IPV6_MULTICAST_HOPS</a></b>(2const)</dt> 
+ 
+<dt><b><a href="/docs/linux/man/2-ipv6_multicast_if/">IPV6_MULTICAST_IF</a></b>(2const)</dt> 
+ 
+<dt><b><a href="/docs/linux/man/2-ipv6_multicast_loop/">IPV6_MULTICAST_LOOP</a></b>(2const)</dt> 
+ 
+<dt><b><a href="/docs/linux/man/2-ipv6_recvpktinfo/">IPV6_RECVPKTINFO</a></b>(2const)</dt> 
+ 
+<dt><b><a href="/docs/linux/man/2-ipv6_rthdr/">IPV6_RTHDR</a></b>(2const)</dt> 
+ 
+<dt><b><a href="/docs/linux/man/2-ipv6_authhdr/">IPV6_AUTHHDR</a></b>(2const)</dt> 
+ 
+<dt><b><a href="/docs/linux/man/2-ipv6_dstopts/">IPV6_DSTOPTS</a></b>(2const)</dt> 
+ 
+<dt><b><a href="/docs/linux/man/2-ipv6_hopopts/">IPV6_HOPOPTS</a></b>(2const)</dt> 
+ 
+<dt><b><a href="/docs/linux/man/2-ipv6_flowinfo/">IPV6_FLOWINFO</a></b>(2const)</dt> 
+ 
+<dt><b><a href="/docs/linux/man/2-ipv6_hoplimit/">IPV6_HOPLIMIT</a></b>(2const)</dt> 
+ 
+<dt><b><a href="/docs/linux/man/2-ipv6_recverr/">IPV6_RECVERR</a></b>(2const)</dt> 
+ 
+<dt><b><a href="/docs/linux/man/2-ipv6_router_alert/">IPV6_ROUTER_ALERT</a></b>(2const)</dt> 
+ 
+<dt><b><a href="/docs/linux/man/2-ipv6_unicast_hops/">IPV6_UNICAST_HOPS</a></b>(2const)</dt> 
+ 
+<dt><b><a href="/docs/linux/man/2-ipv6_v6only/">IPV6_V6ONLY</a></b>(2const)</dt> 
+
 </dl> <h2>ERRORS</h2>
 <p>See <b><a href="/docs/linux/man/2-setsockopt/">setsockopt</a></b>(2). See <b><a href="/docs/linux/man/7-ipv6/">ipv6</a></b>(7).</p>
 <dl> 

@@ -4,7 +4,7 @@ name: "keyctl_clear"
 section: "2"
 letter: "k"
 url: "/docs/linux/man/2-keyctl_clear/"
-description: "KEYCTL_CLEAR – clear a keyring"
+description: "keyctl_clear – clear a keyring"
 ---
 
 <p>KEYCTL_CLEAR – clear a keyring</p> <h2>LIBRARY</h2>

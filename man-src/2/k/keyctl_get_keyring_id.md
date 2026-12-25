@@ -4,7 +4,7 @@ name: "keyctl_get_keyring_id"
 section: "2"
 letter: "k"
 url: "/docs/linux/man/2-keyctl_get_keyring_id/"
-description: "KEYCTL_GET_KEYRING_ID – map a special key ID to a real key ID for this process"
+description: "keyctl_get_keyring_id – map a special key ID to a real key ID for this process"
 ---
 
 <p>KEYCTL_GET_KEYRING_ID – map a special key ID to a real key ID for this process</p> <h2>LIBRARY</h2>
