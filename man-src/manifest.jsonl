@@ -58673,3 +58673,5 @@
 {"id": 353859, "section": "1", "name": "nvme-zns-close-zone", "url": "/docs/linux/man/1-nvme-zns-close-zone/", "title": "nvme-zns-close-zone(1)", "description": "nvme-zns-close-zone – Closes one or all zones"}
 {"id": 353860, "section": "1", "name": "nvme-zns-finish-zone", "url": "/docs/linux/man/1-nvme-zns-finish-zone/", "title": "nvme-zns-finish-zone(1)", "description": "nvme-zns-finish-zone – Finishes one or all zones"}
 {"id": 353861, "section": "1", "name": "nvme-zns-id-ctrl", "url": "/docs/linux/man/1-nvme-zns-id-ctrl/", "title": "nvme-zns-id-ctrl(1)", "description": "nvme-zns-id-ctrl – Send NVMe Zoned Command Set Identify Controller, return result and structure"}
+{"id": 353862, "section": "5", "name": "postgresqlrc", "url": "/docs/linux/man/5-postgresqlrc/", "title": "postgresqlrc(5)", "description": "~/.postgresqlrc – Per-user PostgreSQL cluster configuration"}
+{"id": 353863, "section": "5", "name": "user_clusters", "url": "/docs/linux/man/5-user_clusters/", "title": "user_clusters(5)", "description": "user_clusters – File linking users to PostgreSQL clusters"}
