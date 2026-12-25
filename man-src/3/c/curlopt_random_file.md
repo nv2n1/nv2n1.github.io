@@ -4,24 +4,16 @@ name: "curlopt_random_file"
 section: "3"
 letter: "c"
 url: "/docs/linux/man/3-curlopt_random_file/"
-description: "CURLOPT_RANDOM_FILE – specify a source for random data"
+description: "curlopt_random_file – file to read random data from"
 ---
 
-<p>CURLOPT_RANDOM_FILE &#8211; specify a source for random data</p>
-<h2>Synopsis</h2>
-<p>#include &lt;curl/curl.h&gt; </p>
-<p> CURLcode curl_easy_setopt(CURL *handle, CURLOPT_RANDOM_FILE, char *path);</p>
-<h2>Description</h2>
-<p>Pass a char * to a zero terminated file name. The file will be used to read from to seed the random engine for SSL and more.</p>
-<h2>Default</h2>
-<p>NULL, not used</p>
-<h2>Protocols</h2>
-<p>All</p>
-<h2>Example</h2>
-<p>TODO</p>
-<h2>Availability</h2>
-<p>Always</p>
-<h2>Return Value</h2>
-<p>Returns CURLE_OK on success or CURLE_OUT_OF_MEMORY if there was insufficient heap space.</p>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/3-curlopt_egdsocket/">CURLOPT_EGDSOCKET</a></code>(3),</p>
+<p>CURLOPT_RANDOM_FILE – file to read random data from</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;curl/curl.h&gt;
+CURLcode curl_easy_setopt(CURL *handle, CURLOPT_RANDOM_FILE, char *path);</code></pre><h2>DESCRIPTION</h2>
+<p>Deprecated option. It serves no purpose anymore.</p> <h2>DEFAULT</h2>
+<p>NULL, not used</p> <h2>DEPRECATED</h2>
+<p>Deprecated since 7.84.0.</p> <h2>AVAILABILITY</h2>
+<p>Added in curl 7.7</p> <h2>RETURN VALUE</h2>
+<p><i><a href="/docs/linux/man/3-curl_easy_setopt/">curl_easy_setopt</a>(3)</i> returns a CURLcode indicating success or error.</p>
+<p>CURLE_OK (0) means everything was OK, non-zero means an error occurred, see <i><a href="/docs/linux/man/3-libcurl-errors/">libcurl-errors</a>(3)</i>.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/3-curlopt_egdsocket/">CURLOPT_EGDSOCKET</a></b>(3)</p>

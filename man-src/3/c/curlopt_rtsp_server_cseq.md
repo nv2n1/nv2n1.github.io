@@ -4,24 +4,27 @@ name: "curlopt_rtsp_server_cseq"
 section: "3"
 letter: "c"
 url: "/docs/linux/man/3-curlopt_rtsp_server_cseq/"
-description: "CURLOPT_RTSP_SERVER_CSEQ – set the RTSP server CSEQ number"
+description: "curlopt_rtsp_server_cseq – RTSP server CSEQ number"
 ---
 
-<p>CURLOPT_RTSP_SERVER_CSEQ &#8211; set the RTSP server CSEQ number</p>
-<h2>Synopsis</h2>
-<p>#include &lt;curl/curl.h&gt; </p>
-<p> CURLcode curl_easy_setopt(CURL *handle, CURLOPT_RTSP_SERVER_CSEQ, long cseq);</p>
-<h2>Description</h2>
-<p>Pass a long to set the CSEQ number to expect for the next RTSP Server-&gt;Client request. <code>NOTE</code>: this feature (listening for Server requests) is unimplemented.</p>
-<h2>Default</h2>
-<p>0</p>
-<h2>Protocols</h2>
-<p>RTSP</p>
-<h2>Example</h2>
-<p>TODO</p>
-<h2>Availability</h2>
-<p>Added in 7.20.0</p>
-<h2>Return Value</h2>
-<p>Returns CURLE_OK if the option is supported, and CURLE_UNKNOWN_OPTION if not.</p>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/3-curlopt_rtsp_client_cseq/">CURLOPT_RTSP_CLIENT_CSEQ</a></code>(3), <code><a href="/docs/linux/man/3-curlopt_rtsp_stream_uri/">CURLOPT_RTSP_STREAM_URI</a></code>(3),</p>
+<p>CURLOPT_RTSP_SERVER_CSEQ – RTSP server CSEQ number</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;curl/curl.h&gt;
+CURLcode curl_easy_setopt(CURL *handle, CURLOPT_RTSP_SERVER_CSEQ, long cseq);</code></pre><h2>DESCRIPTION</h2>
+<p>Pass a long to set the CSEQ number to expect for the next RTSP Server to Client request. <b>NOTE</b>: this feature (listening for Server requests) is unimplemented.</p> <h2>DEFAULT</h2>
+<p>0</p> <h2>PROTOCOLS</h2>
+<p>This functionality affects rtsp only</p> <h2>EXAMPLE</h2>
+<pre>int main(void)
+{
+  CURL *curl = curl_easy_init();
+  if(curl) {
+    CURLcode result;
+    curl_easy_setopt(curl, CURLOPT_URL, &quot;rtsp://example.com/&quot;);
+    curl_easy_setopt(curl, CURLOPT_RTSP_SERVER_CSEQ, 1234L);
+    result = curl_easy_perform(curl);
+    curl_easy_cleanup(curl);
+  }
+}</pre> <h2>AVAILABILITY</h2>
+<p>Added in curl 7.20.0</p> <h2>RETURN VALUE</h2>
+<p><i><a href="/docs/linux/man/3-curl_easy_setopt/">curl_easy_setopt</a>(3)</i> returns a CURLcode indicating success or error.</p>
+<p>CURLE_OK (0) means everything was OK, non-zero means an error occurred, see <i><a href="/docs/linux/man/3-libcurl-errors/">libcurl-errors</a>(3)</i>.</p> <h2>SEE ALSO</h2>
+<p><b>CURLINFO_RTSP_SERVER_CSEQ</b>(3), <b><a href="/docs/linux/man/3-curlopt_rtsp_client_cseq/">CURLOPT_RTSP_CLIENT_CSEQ</a></b>(3), <b><a href="/docs/linux/man/3-curlopt_rtsp_stream_uri/">CURLOPT_RTSP_STREAM_URI</a></b>(3)</p>

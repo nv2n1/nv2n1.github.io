@@ -4,25 +4,32 @@ name: "curlopt_rtsp_transport"
 section: "3"
 letter: "c"
 url: "/docs/linux/man/3-curlopt_rtsp_transport/"
-description: "CURLOPT_RTSP_TRANSPORT – set RTSP Transport: header"
+description: "curlopt_rtsp_transport – RTSP Transport: header"
 ---
 
-<p>CURLOPT_RTSP_TRANSPORT &#8211; set RTSP Transport: header</p>
-<h2>Synopsis</h2>
-<pre>#include &lt;curl/curl.h&gt;
+<p>CURLOPT_RTSP_TRANSPORT – RTSP Transport: header</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;curl/curl.h&gt;
 CURLcode curl_easy_setopt(CURL *handle, CURLOPT_RTSP_TRANSPORT,
- char *transport);</pre>
-<h2>Description</h2>
-<p>Pass a char * to tell libcurl what to pass for the Transport: header for this RTSP session. This is mainly a convenience method to avoid needing to set a custom Transport: header for every SETUP request. The application must set a Transport: header before issuing a SETUP request.</p>
-<h2>Default</h2>
-<p>NULL</p>
-<h2>Protocols</h2>
-<p>RTSP</p>
-<h2>Example</h2>
-<p>TODO</p>
-<h2>Availability</h2>
-<p>Added in 7.20.0</p>
-<h2>Return Value</h2>
-<p>Returns CURLE_OK if the option is supported, CURLE_UNKNOWN_OPTION if not, or CURLE_OUT_OF_MEMORY if there was insufficient heap space.</p>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/3-curlopt_rtsp_request/">CURLOPT_RTSP_REQUEST</a></code>(3), <code><a href="/docs/linux/man/3-curlopt_rtsp_session_id/">CURLOPT_RTSP_SESSION_ID</a></code>(3),</p>
+                          char *transport);</code></pre><h2>DESCRIPTION</h2>
+<p>Pass a char pointer to tell libcurl what to pass for the Transport: header for this RTSP session. This is mainly a convenience method to avoid needing to set a custom Transport: header for every SETUP request. The application must set a Transport: header before issuing a SETUP request.</p>
+<p>The application does not have to keep the string around after setting this option.</p> <h2>DEFAULT</h2>
+<p>NULL</p> <h2>PROTOCOLS</h2>
+<p>This functionality affects rtsp only</p> <h2>EXAMPLE</h2>
+<pre>int main(void)
+{
+  CURL *curl = curl_easy_init();
+  if(curl) {
+    CURLcode result;
+    curl_easy_setopt(curl, CURLOPT_URL, &quot;rtsp://example.com/&quot;);
+    curl_easy_setopt(curl, CURLOPT_RTSP_REQUEST, CURL_RTSPREQ_SETUP);
+    curl_easy_setopt(curl, CURLOPT_RTSP_TRANSPORT,
+                     &quot;RTP/AVP;unicast;client_port=4588-4589&quot;);
+    result = curl_easy_perform(curl);
+    curl_easy_cleanup(curl);
+  }
+}</pre> <h2>HISTORY</h2>
+<p><b>CURL_RTSPREQ_</b>* enums became <i>long</i> types in 8.13.0, prior to this version a <i>long</i> cast was necessary when passed to <i><a href="/docs/linux/man/3-curl_easy_setopt/">curl_easy_setopt</a>(3)</i>.</p> <h2>AVAILABILITY</h2>
+<p>Added in curl 7.20.0</p> <h2>RETURN VALUE</h2>
+<p><i><a href="/docs/linux/man/3-curl_easy_setopt/">curl_easy_setopt</a>(3)</i> returns a CURLcode indicating success or error.</p>
+<p>CURLE_OK (0) means everything was OK, non-zero means an error occurred, see <i><a href="/docs/linux/man/3-libcurl-errors/">libcurl-errors</a>(3)</i>.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/3-curlopt_rtsp_request/">CURLOPT_RTSP_REQUEST</a></b>(3), <b><a href="/docs/linux/man/3-curlopt_rtsp_session_id/">CURLOPT_RTSP_SESSION_ID</a></b>(3)</p>
