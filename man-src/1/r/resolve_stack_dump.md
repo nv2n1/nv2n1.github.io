@@ -8,46 +8,23 @@ url: "/docs/linux/man/1-resolve_stack_dump/"
 description: "resolve_stack_dump – resolve numeric stack trace dump to symbols"
 ---
 
-<p> resolve_stack_dump &#8211; resolve numeric stack trace dump to symbols </p>
-<h2>SYNOPSIS</h2>
-<dl>
-<dt> <code>resolve_stack_dump [</code><i>options</i><code>] </code><i>symbols_file</i><code> [</code><i>numeric_dump_file</i><code>]</code></dt></dl>
-<h2>DESCRIPTION</h2>
-<p> <code>resolve_stack_dump</code></p>
-<dd>resolves a numeric stack dump to symbols. </dd>
-<dl>
-<dd>
-  <code>Note</code>  </dd>
-<p> <code>resolve_stack_dump</code> is deprecated and is removed in MySQL 8.0. Stack traces from official MySQL builds are always symbolized, so there is no need to use <code>resolve_stack_dump</code>. </p>
-</dl>
-<p> Invoke <code>resolve_stack_dump</code> like this: </p>
-<dl>
-<dd>
-<pre><code>
-shell &gt; resolve_stack_dump[options] symbols_file[numeric_dump_file]
-</code></pre>
-</dd></dl>
-<p> The symbols file should include the output from the <code>nm --numeric-sort mysqld</code> command. The numeric dump file should contain a numeric stack track from <code>mysqld</code>. If no numeric dump file is named on the command line, the stack trace is read from the standard input. </p>
-<p> <code>resolve_stack_dump</code> supports the following options. </p>
-<dl>
-<dd> &bull; <code>--help</code>, <code>-h</code> </dd>
-<p> Display a help message and exit.</dl>
-<dl>
-<dd> &bull; <code>--numeric-dump-file=</code><i>file_name</i>, <code>-n </code><i>file_name</i> </dd>
-<p> Read the stack trace from the given file.</dl>
-<dl>
-<dd> &bull; <code>--symbols-file=</code><i>file_name</i>, <code>-s </code><i>file_name</i> </dd>
-<p> Use the given symbols file.</dl>
-<dl>
-<dd> &bull; <code>--version</code>, <code>-V</code> </dd>
-<p> Display version information and exit.</dl>
-<p> For more information, see Section 28.5.1.5, &#8220;Using a Stack Trace&#8221;.</p>
-<h2>COPYRIGHT</h2>
-<p> Copyright &#169; 1997, 2019, Oracle and/or its affiliates. All rights reserved. </p>
-<p> This documentation is free software; you can redistribute it and/or modify it only under the terms of the GNU General Public License as published by the Free Software Foundation; version 2 of the License. </p>
-<p> This documentation is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details. </p>
-<p> You should have received a copy of the GNU General Public License along with the program; if not, write to the Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA or see <a rel="nofollow" href="http://www.gnu.org/licenses/.">http://www.gnu.org/licenses/.</a> </p>
-<h2>SEE ALSO</h2>
-<p> For more information, please refer to the MySQL Reference Manual, which may already be installed locally and which is also available online at <a rel="nofollow" href="http://dev.mysql.com/doc/.">http://dev.mysql.com/doc/.</a></p>
-<h2>AUTHOR</h2>
-<p> Oracle Corporation (<a rel="nofollow" href="http://dev.mysql.com/">http://dev.mysql.com/</a>). </p>
+<p>resolve_stack_dump – resolve numeric stack trace dump to symbols</p> <h2>SYNOPSIS</h2>
+<pre><code>resolve_stack_dump [options]
+    symbols_file
+    [numeric_dump_file]</code></pre><h2>DESCRIPTION</h2>
+<p><b>resolve_stack_dump</b> resolves a numeric stack dump to symbols.</p>
+<p>Invoke <b>resolve_stack_dump</b> like this:</p>
+ <pre>shell&gt; <b>resolve_stack_dump [</b><b></b><i>options</i><b>] </b><b></b><i>symbols_file</i><b> [</b><b></b><i>numeric_dump_file</i><b>]</b></pre> <p>The symbols file should include the output from the <b>nm --numeric-sort mariadbd</b> command. The numeric dump file should contain a numeric stack track from <b>mariadbd</b>. If no numeric dump file is named on the command line, the stack trace is read from the standard input.</p>
+<p><b>resolve_stack_dump</b> supports the following options.</p>
+
+<p>•<b>--help</b>, <b>-h</b></p><p>Display a help message and exit.</p> 
+<p>•<b>--numeric-dump-file=</b><b></b><i>file_name</i>, <b>-n </b><b></b><i>file_name</i></p><p>Read the stack trace from the given file.</p> 
+<p>•<b>--symbols-file=</b><b></b><i>file_name</i>, <b>-s </b><b></b><i>file_name</i></p><p>Use the given symbols file.</p> 
+<p>•<b>--version</b>, <b>-V</b></p><p>Display version information and exit.</p> <h2>COPYRIGHT</h2>
+<p>Copyright 2007-2008 MySQL AB, 2008-2010 Sun Microsystems, Inc., 2010-2025 MariaDB Foundation</p>
+<p>This documentation is free software; you can redistribute it and/or modify it only under the terms of the GNU General Public License as published by the Free Software Foundation; version 2 of the License.</p>
+<p>This documentation is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.</p>
+<p>You should have received a copy of the GNU General Public License along with the program; if not, write to the Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1335 USA or see http://www.gnu.org/licenses/.</p>
+ <h2>SEE ALSO</h2>
+<p>For more information, please refer to the MariaDB Documentation, available online at https://mariadb.com/docs/</p> <h2>AUTHOR</h2>
+<p>MariaDB Foundation (http://www.mariadb.org/).</p>

@@ -11261,7 +11261,7 @@
 {"id": 302319, "section": "1", "name": "spumux", "url": "/docs/linux/man/1-spumux/", "title": "spumux(1)", "description": "spumux – generates and multiplexes subtitles into an existing mpeg2 program stream"}
 {"id": 302320, "section": "1", "name": "sputoppm", "url": "/docs/linux/man/1-sputoppm/", "title": "sputoppm(1)", "description": "sputoppm – convert an Atari uncompressed Spectrum file into a portable pixmap"}
 {"id": 302321, "section": "1", "name": "spuunmux", "url": "/docs/linux/man/1-spuunmux/", "title": "spuunmux(1)", "description": "spuunmux – demultiplexes subtitles from an existing mpeg2 program stream"}
-{"id": 302322, "section": "1", "name": "sql", "url": "/docs/linux/man/1-sql/", "title": "sql(1)", "description": ""}
+{"id": 302322, "section": "1", "name": "sql", "url": "/docs/linux/man/1-sql/", "title": "sql(1)", "description": "sql – execute a command on a database determined by a dburl"}
 {"id": 302323, "section": "1", "name": "sqlgrey", "url": "/docs/linux/man/1-sqlgrey/", "title": "sqlgrey(1)", "description": "sqlgrey – Postfix Greylisting Policy Server"}
 {"id": 302324, "section": "1", "name": "sqlite", "url": "/docs/linux/man/1-sqlite/", "title": "sqlite(1)", "description": "sqlite – A command line interface for SQLite"}
 {"id": 302325, "section": "1", "name": "sqlite3", "url": "/docs/linux/man/1-sqlite3/", "title": "sqlite3(1)", "description": "sqlite3 – A command line interface for SQLite version 3"}
@@ -11677,7 +11677,7 @@
 {"id": 302735, "section": "1", "name": "texsis", "url": "/docs/linux/man/1-texsis/", "title": "texsis(1)", "description": "TeXsis – TeX macros for Physicists"}
 {"id": 302736, "section": "1", "name": "text2html", "url": "/docs/linux/man/1-text2html/", "title": "text2html(1)", "description": "text2html – convert plain text to HTML"}
 {"id": 302737, "section": "1", "name": "text2ngram", "url": "/docs/linux/man/1-text2ngram/", "title": "text2ngram(1)", "description": "text2ngram – generate statistical n-gram data from text"}
-{"id": 302738, "section": "1", "name": "text2pcap", "url": "/docs/linux/man/1-text2pcap/", "title": "text2pcap(1)", "description": "text2pcap – Generate a capture file from an ASCII hexdump of packets"}
+{"id": 302738, "section": "1", "name": "text2pcap", "url": "/docs/linux/man/1-text2pcap/", "title": "text2pcap(1)", "description": "text2pcap – Generate a capture file from an ASCII hex dump of packets"}
 {"id": 302739, "section": "1", "name": "textmode", "url": "/docs/linux/man/1-textmode/", "title": "textmode(1)", "description": "savetextmode, textmode – save or restore the complete SVGA status for textmode."}
 {"id": 302740, "section": "1", "name": "textools", "url": "/docs/linux/man/1-textools/", "title": "textools(1)", "description": "textools – generate TeX map files, afm files, fix texmf trees"}
 {"id": 302741, "section": "1", "name": "texutil", "url": "/docs/linux/man/1-texutil/", "title": "texutil(1)", "description": "texutil – ConTeXt utility program"}
@@ -11826,7 +11826,7 @@
 {"id": 302885, "section": "1", "name": "trace-cmd-stop", "url": "/docs/linux/man/1-trace-cmd-stop/", "title": "trace-cmd-stop(1)", "description": "trace-cmd-stop – stop the Ftrace Linux kernel tracer from writing to the ring buffer."}
 {"id": 302886, "section": "1", "name": "trace-cmd-stream", "url": "/docs/linux/man/1-trace-cmd-stream/", "title": "trace-cmd-stream(1)", "description": "trace-cmd-stream – stream a trace to stdout as it is happening"}
 {"id": 302887, "section": "1", "name": "trace-cmd", "url": "/docs/linux/man/1-trace-cmd/", "title": "trace-cmd(1)", "description": "trace-cmd – interacts with Ftrace Linux kernel internal tracer"}
-{"id": 302888, "section": "1", "name": "traceroute", "url": "/docs/linux/man/1-traceroute/", "title": "traceroute(1)", "description": "traceroute – trace the route to a host"}
+{"id": 302888, "section": "1", "name": "traceroute", "url": "/docs/linux/man/1-traceroute/", "title": "traceroute(1)", "description": "traceroute – print the route packets trace to network host"}
 {"id": 302889, "section": "1", "name": "tracker-control", "url": "/docs/linux/man/1-tracker-control/", "title": "tracker-control(1)", "description": "tracker-control – Manage Tracker processes and data"}
 {"id": 302890, "section": "1", "name": "tracker-daemon", "url": "/docs/linux/man/1-tracker-daemon/", "title": "tracker-daemon(1)", "description": "tracker-daemon – Start, stop, restart and list daemons responsible for indexing content"}
 {"id": 302891, "section": "1", "name": "tracker-extract", "url": "/docs/linux/man/1-tracker-extract/", "title": "tracker-extract(1)", "description": "tracker-extract – Extract metadata from a file."}
@@ -12350,7 +12350,7 @@
 {"id": 303412, "section": "1", "name": "vimtutor", "url": "/docs/linux/man/1-vimtutor/", "title": "vimtutor(1)", "description": "vimtutor – the Vim tutor"}
 {"id": 303413, "section": "1", "name": "vimx", "url": "/docs/linux/man/1-vimx/", "title": "vimx(1)", "description": "vim – Vi IMproved, a programmer's text editor"}
 {"id": 303414, "section": "1", "name": "vinagre", "url": "/docs/linux/man/1-vinagre/", "title": "vinagre(1)", "description": "vinagre – a remote desktop viewer for the GNOME Desktop"}
-{"id": 303415, "section": "1", "name": "vipe", "url": "/docs/linux/man/1-vipe/", "title": "vipe(1)", "description": ""}
+{"id": 303415, "section": "1", "name": "vipe", "url": "/docs/linux/man/1-vipe/", "title": "vipe(1)", "description": "vipe – edit pipe"}
 {"id": 303416, "section": "1", "name": "virsh", "url": "/docs/linux/man/1-virsh/", "title": "virsh(1)", "description": "virsh – management user interface"}
 {"id": 303417, "section": "1", "name": "virt-admin", "url": "/docs/linux/man/1-virt-admin/", "title": "virt-admin(1)", "description": "virt-admin – daemon administration interface"}
 {"id": 303418, "section": "1", "name": "virt-alignment-scan", "url": "/docs/linux/man/1-virt-alignment-scan/", "title": "virt-alignment-scan(1)", "description": "virt-alignment-scan – Check alignment of virtual machine partitions"}
@@ -12444,7 +12444,7 @@
 {"id": 303507, "section": "1", "name": "w", "url": "/docs/linux/man/1-w/", "title": "w(1)", "description": "w – Show who is logged on and what they are doing."}
 {"id": 303508, "section": "1", "name": "w-procps", "url": "/docs/linux/man/1-w-procps/", "title": "w-procps(1)", "description": "w – Show who is logged on and what they are doing."}
 {"id": 303509, "section": "1", "name": "w3m", "url": "/docs/linux/man/1-w3m/", "title": "w3m(1)", "description": "w3m – a text based web browser and pager"}
-{"id": 303510, "section": "1", "name": "w3mman", "url": "/docs/linux/man/1-w3mman/", "title": "w3mman(1)", "description": "w3mman – an interface to the on-line reference manuals via"}
+{"id": 303510, "section": "1", "name": "w3mman", "url": "/docs/linux/man/1-w3mman/", "title": "w3mman(1)", "description": "w3mman – an interface to the on-line reference manuals via w3m(1)"}
 {"id": 303511, "section": "1", "name": "waei", "url": "/docs/linux/man/1-waei/", "title": "waei(1)", "description": "waei – Japanese-English dictionary"}
 {"id": 303512, "section": "1", "name": "wait", "url": "/docs/linux/man/1-wait/", "title": "wait(1)", "description": "wait – await process completion"}
 {"id": 303513, "section": "1", "name": "wall", "url": "/docs/linux/man/1-wall/", "title": "wall(1)", "description": "wall – write a message to all users"}
@@ -13240,7 +13240,7 @@
 {"id": 304304, "section": "1", "name": "zonetodb", "url": "/docs/linux/man/1-zonetodb/", "title": "zonetodb(1)", "description": "zonetodb – Generate a PostgreSQL table from a zone."}
 {"id": 304305, "section": "1", "name": "zplay", "url": "/docs/linux/man/1-zplay/", "title": "zplay(1)", "description": "zplay – modem utility to record and play voice files"}
 {"id": 304306, "section": "1", "name": "zrancid", "url": "/docs/linux/man/1-zrancid/", "title": "zrancid(1)", "description": "rancid – Cisco configuration filter"}
-{"id": 304307, "section": "1", "name": "zrun", "url": "/docs/linux/man/1-zrun/", "title": "zrun(1)", "description": ""}
+{"id": 304307, "section": "1", "name": "zrun", "url": "/docs/linux/man/1-zrun/", "title": "zrun(1)", "description": "zrun – automatically uncompress arguments to command"}
 {"id": 304308, "section": "1", "name": "zsh-lovers", "url": "/docs/linux/man/1-zsh-lovers/", "title": "zsh-lovers(1)", "description": "zsh-lovers – tips, tricks and examples for the Z shell"}
 {"id": 304309, "section": "1", "name": "zsh", "url": "/docs/linux/man/1-zsh/", "title": "zsh(1)", "description": "zsh – the Z shell"}
 {"id": 304310, "section": "1", "name": "zshall", "url": "/docs/linux/man/1-zshall/", "title": "zshall(1)", "description": "zshall – the Z shell meta-man page"}
