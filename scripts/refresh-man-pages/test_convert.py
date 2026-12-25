@@ -128,6 +128,12 @@ class Linkify(unittest.TestCase):
         self.assertEqual(convert.linkify(x, self.KNOWN),
                          "See nosuch(8) for details.")
 
+    def test_non_manref_hrefless_anchor_unwrapped(self):
+        # Upstream mdoc pages sometimes misuse .Xr for a URL (e.g. acl(5))
+        x = '<p><a class="Xr">https://example.org/spec.html</a></p>'
+        self.assertEqual(convert.linkify(x, self.KNOWN),
+                         "<p>https://example.org/spec.html</p>")
+
     def test_external_links_untouched(self):
         x = 'site <a href="https://example.net/">x(8)</a> end'
         self.assertEqual(convert.linkify(x, self.KNOWN), x)
