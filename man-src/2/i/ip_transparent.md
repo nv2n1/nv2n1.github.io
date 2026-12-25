@@ -4,7 +4,7 @@ name: "ip_transparent"
 section: "2"
 letter: "i"
 url: "/docs/linux/man/2-ip_transparent/"
-description: "IP_TRANSPARENT – transparent proxying"
+description: "ip_transparent – transparent proxying"
 ---
 
 <p>IP_TRANSPARENT – transparent proxying</p> <h2>LIBRARY</h2>
@@ -18,7 +18,7 @@ int setsockopt(int sockfd, IPPROTO_IP, IP_TRANSPARENT,
 <p>This requires that routing be set up in a way that packets going to the foreign address are routed through the TProxy box (i.e., the system hosting the application that employs the <b>IP_TRANSPARENT</b> socket option).</p>
 <p>Enabling this socket option requires superuser privileges (the <b>CAP_NET_ADMIN</b> or <b>CAP_NET_RAW</b> capability).</p>
 <p>TProxy redirection with the iptables TPROXY target also requires that this option be set on the redirected socket.</p> <h2>ERRORS</h2>
-<p>See <b>IPPROTO_IP</b>(2const). See <b><a href="/docs/linux/man/2-setsockopt/">setsockopt</a></b>(2). See <b><a href="/docs/linux/man/7-ip/">ip</a></b>(7).</p> <h2>STANDARDS</h2>
+<p>See <b><a href="/docs/linux/man/2-ipproto_ip/">IPPROTO_IP</a></b>(2const). See <b><a href="/docs/linux/man/2-setsockopt/">setsockopt</a></b>(2). See <b><a href="/docs/linux/man/7-ip/">ip</a></b>(7).</p> <h2>STANDARDS</h2>
 <p>Linux.</p> <h2>HISTORY</h2>
 <p>Linux 2.6.24.</p> <h2>SEE ALSO</h2>
-<p><b>IPPROTO_IP</b>(2const), <b><a href="/docs/linux/man/2-setsockopt/">setsockopt</a></b>(2), <b><a href="/docs/linux/man/7-ip/">ip</a></b>(7)</p>
+<p><b><a href="/docs/linux/man/2-ipproto_ip/">IPPROTO_IP</a></b>(2const), <b><a href="/docs/linux/man/2-setsockopt/">setsockopt</a></b>(2), <b><a href="/docs/linux/man/7-ip/">ip</a></b>(7)</p>

@@ -4,7 +4,7 @@ name: "futex_wait_requeue_pi"
 section: "2"
 letter: "f"
 url: "/docs/linux/man/2-futex_wait_requeue_pi/"
-description: "FUTEX_WAIT_REQUEUE_PI – wait on a non-PI futex, and potentially be requeued onto a PI futex"
+description: "futex_wait_requeue_pi – wait on a non-PI futex, and potentially be requeued onto a PI futex"
 ---
 
 <p>FUTEX_WAIT_REQUEUE_PI – wait on a non-PI futex, and potentially be requeued onto a PI futex</p> <h2>LIBRARY</h2>
@@ -16,8 +16,8 @@ long syscall(SYS_futex, uint32_t *uaddr, FUTEX_WAIT_REQUEUE_PI,
              uint32_t val,
              const struct timespec *timeout,
              uint32_t *uaddr2);</code></pre><h2>DESCRIPTION</h2>
-<p>Wait on a non-PI futex at <i>uaddr</i> and potentially be requeued (via a <b>FUTEX_CMP_REQUEUE_PI</b>(2const) operation in another task) onto a PI futex at <i>uaddr2</i>. The wait operation on <i>uaddr</i> is the same as for <b>FUTEX_WAIT</b>(2const).</p>
-<p>The waiter can be removed from the wait on <i>uaddr</i> without requeueing on <i>uaddr2</i> via a <b>FUTEX_WAKE</b>(2const) operation in another task. In this case, the <b>FUTEX_WAIT_REQUEUE_PI</b> operation fails with the error <b>EAGAIN</b>.</p>
+<p>Wait on a non-PI futex at <i>uaddr</i> and potentially be requeued (via a <b><a href="/docs/linux/man/2-futex_cmp_requeue_pi/">FUTEX_CMP_REQUEUE_PI</a></b>(2const) operation in another task) onto a PI futex at <i>uaddr2</i>. The wait operation on <i>uaddr</i> is the same as for <b><a href="/docs/linux/man/2-futex_wait/">FUTEX_WAIT</a></b>(2const).</p>
+<p>The waiter can be removed from the wait on <i>uaddr</i> without requeueing on <i>uaddr2</i> via a <b><a href="/docs/linux/man/2-futex_wake/">FUTEX_WAKE</a></b>(2const) operation in another task. In this case, the <b>FUTEX_WAIT_REQUEUE_PI</b> operation fails with the error <b>EAGAIN</b>.</p>
 <p>If <i>timeout</i> is not NULL, the structure it points to specifies an absolute timeout for the wait operation. If <i>timeout</i> is NULL, the operation can block indefinitely.</p> <h2>RETURN VALUE</h2>
 <p>On error, -1 is returned, and <i>errno</i> is set to indicate the error.</p>
 <p>On success, <b>FUTEX_WAIT_REQUEUE_PI</b> returns 0 if the caller was successfully requeued to the futex for the futex word at <i>uaddr2</i>.</p> <h2>ERRORS</h2>

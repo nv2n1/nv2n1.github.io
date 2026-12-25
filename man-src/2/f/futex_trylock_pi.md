@@ -4,7 +4,7 @@ name: "futex_trylock_pi"
 section: "2"
 letter: "f"
 url: "/docs/linux/man/2-futex_trylock_pi/"
-description: "FUTEX_TRYLOCK_PI – try to lock a priority-inheritance futex"
+description: "futex_trylock_pi – try to lock a priority-inheritance futex"
 ---
 
 <p>FUTEX_TRYLOCK_PI – try to lock a priority-inheritance futex</p> <h2>LIBRARY</h2>
@@ -24,7 +24,7 @@ long syscall(SYS_futex, uint32_t *uaddr, FUTEX_TRYLOCK_PI);</code></pre><h2>DESC
 <dt><b>EDEADLK</b></dt> 
 <dd>The futex word at <i>uaddr</i> is already locked by the caller.</dd> 
 <dt><b>EINVAL</b></dt> 
-<dd>The kernel detected an inconsistency between the user-space state at <i>uaddr</i> and the kernel state. This indicates either state corruption or that the kernel found a waiter on <i>uaddr</i> which is waiting via <b>FUTEX_WAIT</b>(2const) or <b>FUTEX_WAIT_BITSET</b>(2const).</dd> 
+<dd>The kernel detected an inconsistency between the user-space state at <i>uaddr</i> and the kernel state. This indicates either state corruption or that the kernel found a waiter on <i>uaddr</i> which is waiting via <b><a href="/docs/linux/man/2-futex_wait/">FUTEX_WAIT</a></b>(2const) or <b><a href="/docs/linux/man/2-futex_wait_bitset/">FUTEX_WAIT_BITSET</a></b>(2const).</dd> 
 <dt><b>ENOMEM</b></dt> 
 <dd>The kernel could not allocate memory to hold state information.</dd> 
 <dt><b>ENOSYS</b></dt> 

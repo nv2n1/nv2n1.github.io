@@ -4,7 +4,7 @@ name: "futex_wake_op"
 section: "2"
 letter: "f"
 url: "/docs/linux/man/2-futex_wake_op/"
-description: "FUTEX_WAKE_OP – fast user-space locking"
+description: "futex_wake_op – fast user-space locking"
 ---
 
 <p>FUTEX_WAKE_OP – fast user-space locking</p> <h2>LIBRARY</h2>
@@ -15,7 +15,7 @@ description: "FUTEX_WAKE_OP – fast user-space locking"
 long syscall(SYS_futex, uint32_t *uaddr, FUTEX_WAKE_OP, uint32_t val,
              uint32_t val2, uint32_t *uaddr2,
              uint32_t val3);</code></pre><h2>DESCRIPTION</h2>
-<p>This operation was added to support some user-space use cases where more than one futex must be handled at the same time. The most notable example is the implementation of <b>pthread_cond_signal</b>(3), which requires operations on two futexes, the one used to implement the mutex and the one used in the implementation of the wait queue associated with the condition variable. <b>FUTEX_WAKE_OP</b> allows such cases to be implemented without leading to high rates of contention and context switching.</p>
+<p>This operation was added to support some user-space use cases where more than one futex must be handled at the same time. The most notable example is the implementation of <b><a href="/docs/linux/man/3-pthread_cond_signal/">pthread_cond_signal</a></b>(3), which requires operations on two futexes, the one used to implement the mutex and the one used in the implementation of the wait queue associated with the condition variable. <b>FUTEX_WAKE_OP</b> allows such cases to be implemented without leading to high rates of contention and context switching.</p>
 <p>The <b>FUTEX_WAKE_OP</b> operation is equivalent to executing the following code atomically and totally ordered with respect to other futex operations on any of the two supplied futex words:</p>
 
 <pre>uint32_t oldval = *(uint32_t *) uaddr2;
@@ -70,7 +70,7 @@ FUTEX_OP_CMP_GE     5  /* if (oldval &gt;= cmparg) wake */
 <dt><b>EINVAL</b></dt> 
 <dd><i>uaddr2</i> does not point to a valid object—that is, the address is not four-byte-aligned.</dd> 
 <dt><b>EINVAL</b></dt> 
-<dd>The kernel detected an inconsistency between the user-space state at <i>uaddr</i> and the kernel state—that is, it detected a waiter which waits in <b>FUTEX_LOCK_PI</b>(2const) or <b>FUTEX_LOCK_PI2</b>(2const) on <i>uaddr</i>.</dd>
+<dd>The kernel detected an inconsistency between the user-space state at <i>uaddr</i> and the kernel state—that is, it detected a waiter which waits in <b><a href="/docs/linux/man/2-futex_lock_pi/">FUTEX_LOCK_PI</a></b>(2const) or <b><a href="/docs/linux/man/2-futex_lock_pi2/">FUTEX_LOCK_PI2</a></b>(2const) on <i>uaddr</i>.</dd>
 </dl> <h2>STANDARDS</h2>
 <p>Linux.</p> <h2>HISTORY</h2>
 <p>Linux 2.6.14.</p> <h2>SEE ALSO</h2>

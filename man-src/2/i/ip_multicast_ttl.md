@@ -4,7 +4,7 @@ name: "ip_multicast_ttl"
 section: "2"
 letter: "i"
 url: "/docs/linux/man/2-ip_multicast_ttl/"
-description: "IP_MULTICAST_TTL – time-to-live value of outgoing multicast packets"
+description: "ip_multicast_ttl – time-to-live value of outgoing multicast packets"
 ---
 
 <p>IP_MULTICAST_TTL – time-to-live value of outgoing multicast packets</p> <h2>LIBRARY</h2>
@@ -17,7 +17,7 @@ int getsockopt(int sockfd, IPPROTO_IP, IP_MULTICAST_TTL,
                int *ttl, sizeof(int));</code></pre><h2>DESCRIPTION</h2>
 <p>Set or read the time-to-live value of outgoing multicast packets for this socket.</p>
 <p>The default is 1 which means that multicast packets don't leave the local network unless the user program explicitly requests it.</p> <h2>ERRORS</h2>
-<p>See <b>IPPROTO_IP</b>(2const). See <b><a href="/docs/linux/man/2-setsockopt/">setsockopt</a></b>(2). See <b><a href="/docs/linux/man/7-ip/">ip</a></b>(7).</p> <h2>HISTORY</h2>
+<p>See <b><a href="/docs/linux/man/2-ipproto_ip/">IPPROTO_IP</a></b>(2const). See <b><a href="/docs/linux/man/2-setsockopt/">setsockopt</a></b>(2). See <b><a href="/docs/linux/man/7-ip/">ip</a></b>(7).</p> <h2>HISTORY</h2>
 <p>Linux 1.2.</p> <h2>CAVEATS</h2>
 <p>It is very important for multicast packets to set the smallest TTL possible.</p> <h2>SEE ALSO</h2>
-<p><b>IPPROTO_IP</b>(2const), <b><a href="/docs/linux/man/2-setsockopt/">setsockopt</a></b>(2), <b><a href="/docs/linux/man/7-ip/">ip</a></b>(7)</p>
+<p><b><a href="/docs/linux/man/2-ipproto_ip/">IPPROTO_IP</a></b>(2const), <b><a href="/docs/linux/man/2-setsockopt/">setsockopt</a></b>(2), <b><a href="/docs/linux/man/7-ip/">ip</a></b>(7)</p>

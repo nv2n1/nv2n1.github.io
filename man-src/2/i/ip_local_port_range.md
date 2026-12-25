@@ -4,7 +4,7 @@ name: "ip_local_port_range"
 section: "2"
 letter: "i"
 url: "/docs/linux/man/2-ip_local_port_range/"
-description: "IP_LOCAL_PORT_RANGE – default local port range"
+description: "ip_local_port_range – default local port range"
 ---
 
 <p>IP_LOCAL_PORT_RANGE – default local port range</p> <h2>LIBRARY</h2>
@@ -21,6 +21,6 @@ int getsockopt(int sockfd, IPPROTO_IP, IP_LOCAL_PORT_RANGE,
 <p>The lower bound has to be less than the upper bound when both bounds are not zero. Otherwise, setting the option fails with EINVAL.</p>
 <p>If either bound is outside of the global local port range, or is zero, then that bound has no effect.</p>
 <p>To reset the setting, pass zero as both the upper and the lower bound.</p> <h2>ERRORS</h2>
-<p>See <b>IPPROTO_IP</b>(2const). See <b><a href="/docs/linux/man/2-setsockopt/">setsockopt</a></b>(2). See <b><a href="/docs/linux/man/7-ip/">ip</a></b>(7).</p> <h2>HISTORY</h2>
+<p>See <b><a href="/docs/linux/man/2-ipproto_ip/">IPPROTO_IP</a></b>(2const). See <b><a href="/docs/linux/man/2-setsockopt/">setsockopt</a></b>(2). See <b><a href="/docs/linux/man/7-ip/">ip</a></b>(7).</p> <h2>HISTORY</h2>
 <p>Linux 6.3.</p> <h2>SEE ALSO</h2>
-<p><b>IPPROTO_IP</b>(2const), <b><a href="/docs/linux/man/2-setsockopt/">setsockopt</a></b>(2), <b>proc_sys_net_ipv4</b>(5), <b><a href="/docs/linux/man/7-ip/">ip</a></b>(7)</p>
+<p><b><a href="/docs/linux/man/2-ipproto_ip/">IPPROTO_IP</a></b>(2const), <b><a href="/docs/linux/man/2-setsockopt/">setsockopt</a></b>(2), <b><a href="/docs/linux/man/5-proc_sys_net_ipv4/">proc_sys_net_ipv4</a></b>(5), <b><a href="/docs/linux/man/7-ip/">ip</a></b>(7)</p>

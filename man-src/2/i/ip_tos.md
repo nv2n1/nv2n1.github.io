@@ -4,7 +4,7 @@ name: "ip_tos"
 section: "2"
 letter: "i"
 url: "/docs/linux/man/2-ip_tos/"
-description: "IP_TOS – type of service"
+description: "ip_tos – type of service"
 ---
 
 <p>IP_TOS – type of service</p> <h2>LIBRARY</h2>
@@ -30,6 +30,6 @@ int getsockopt(int sockfd, IPPROTO_IP, IP_TOS,
 <p>At most one of these TOS values can be specified. Other bits are invalid and shall be cleared.</p>
 <p>Linux sends <b>IPTOS_LOWDELAY</b> datagrams first by default, but the exact behavior depends on the configured queueing discipline.</p>
 <p>Some high-priority levels may require superuser privileges (the <b>CAP_NET_ADMIN</b> capability).</p> <h2>ERRORS</h2>
-<p>See <b>IPPROTO_IP</b>(2const). See <b><a href="/docs/linux/man/2-setsockopt/">setsockopt</a></b>(2). See <b><a href="/docs/linux/man/7-ip/">ip</a></b>(7).</p> <h2>HISTORY</h2>
+<p>See <b><a href="/docs/linux/man/2-ipproto_ip/">IPPROTO_IP</a></b>(2const). See <b><a href="/docs/linux/man/2-setsockopt/">setsockopt</a></b>(2). See <b><a href="/docs/linux/man/7-ip/">ip</a></b>(7).</p> <h2>HISTORY</h2>
 <p>Linux 1.0.</p> <h2>SEE ALSO</h2>
-<p><b>IPPROTO_IP</b>(2const), <b><a href="/docs/linux/man/2-setsockopt/">setsockopt</a></b>(2), <b><a href="/docs/linux/man/7-ip/">ip</a></b>(7)</p>
+<p><b><a href="/docs/linux/man/2-ipproto_ip/">IPPROTO_IP</a></b>(2const), <b><a href="/docs/linux/man/2-setsockopt/">setsockopt</a></b>(2), <b><a href="/docs/linux/man/7-ip/">ip</a></b>(7)</p>
