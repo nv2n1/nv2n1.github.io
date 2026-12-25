@@ -7,18 +7,18 @@ url: "/docs/linux/man/3-tk_drawfocushighlight/"
 description: "Tk_DrawFocusHighlight – draw the traversal highlight ring for a widget"
 ---
 
-<p>Tk_DrawFocusHighlight &#8211; draw the traversal highlight ring for a widget </p>
-<h2>Synopsis</h2>
-<pre><code>#include &lt;tk.h&gt;</code>
-<code>Tk_DrawFocusHighlight(</code><i>tkwin, gc, width, drawable</i><code>)</code></pre>
-<h2>Arguments</h2>
-<dl COMPACT>
-<dd>Tk_Window <i>tkwin</i> (in) Window for which the highlight is being drawn. Used to retrieve the window&#8217;s dimensions, among other things.</dd>
-<dd>GC <i>gc</i> (in) Graphics context to use for drawing the highlight.</dd>
-<dd>int <i>width</i> (in) Width of the highlight ring, in pixels.</dd>
-<dd>Drawable <i>drawable</i> (in) Drawable in which to draw the highlight; usually an offscreen pixmap for double buffering. </dd>
-</dl>
-<h2>Description</h2>
-<p><code>Tk_DrawFocusHighlight</code> is a utility procedure that draws the traversal highlight ring for a widget. It is typically invoked by widgets during redisplay. </p>
-<h2>Keywords</h2>
+<p>Tk_DrawFocusHighlight – draw the traversal highlight ring for a widget</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;tk.h&gt;
+Tk_DrawFocusHighlight(tkwin, gc, width, drawable)</code></pre><h2>ARGUMENTS</h2>
+<dl> 
+<dt>Tk_Window <i>tkwin</i> (in)</dt> 
+<dd>Window for which the highlight is being drawn. Used to retrieve the window's dimensions, among other things.</dd> 
+<dt>GC <i>gc</i> (in)</dt> 
+<dd>Graphics context to use for drawing the highlight.</dd> 
+<dt>int <i>width</i> (in)</dt> 
+<dd>Width of the highlight ring, in pixels.</dd> 
+<dt>Drawable <i>drawable</i> (in)</dt> 
+<dd>Drawable in which to draw the highlight; usually an offscreen pixmap for double buffering.</dd>
+</dl> <h2>DESCRIPTION</h2>
+<p><b>Tk_DrawFocusHighlight</b> is a utility procedure that draws the traversal highlight ring for a widget. It is typically invoked by widgets during redisplay.</p> <h2>KEYWORDS</h2>
 <p>focus, traversal highlight</p>

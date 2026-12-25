@@ -7,16 +7,14 @@ url: "/docs/linux/man/3-tk_deleteimage/"
 description: "Tk_DeleteImage – Destroy an image."
 ---
 
-<p>Tk_DeleteImage &#8211; Destroy an image. </p>
-<h2>Synopsis</h2>
-<pre><code>#include &lt;tk.h&gt;</code>
-<code>Tk_DeleteImage</code>(<i>interp, name</i>)</pre>
-<h2>Arguments</h2>
-<dl COMPACT>
-<dd>Tcl_Interp <i>*interp</i> (in) Interpreter for which the image was created.</dd>
-<dd>const char <i>*name</i> (in) Name of the image. </dd>
-</dl>
-<h2>Description</h2>
-<p><code>Tk_DeleteImage</code> deletes the image given by <i>interp</i> and <i>name</i>, if there is one. All instances of that image will redisplay as empty regions. If the given image does not exist then the procedure has no effect. </p>
-<h2>Keywords</h2>
+<p>Tk_DeleteImage – Destroy an image.</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;tk.h&gt;
+Tk_DeleteImage(interp, name)</code></pre><h2>ARGUMENTS</h2>
+<dl> 
+<dt>Tcl_Interp <i>*interp</i> (in)</dt> 
+<dd>Interpreter for which the image was created.</dd> 
+<dt>const char <i>*name</i> (in)</dt> 
+<dd>Name of the image.</dd>
+</dl> <h2>DESCRIPTION</h2>
+<p><b>Tk_DeleteImage</b> deletes the image given by <i>interp</i> and <i>name</i>, if there is one. All instances of that image will redisplay as empty regions. If the given image does not exist then the procedure has no effect.</p> <h2>KEYWORDS</h2>
 <p>delete image, image manager</p>
