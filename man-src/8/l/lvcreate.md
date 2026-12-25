@@ -7,890 +7,1079 @@ url: "/docs/linux/man/8-lvcreate/"
 description: "lvcreate – Create a logical volume"
 ---
 
-<p>lvcreate &#8211; Create a logical volume</p>
-<h2>Synopsis</h2>
-<p><code>lvcreate</code> <i>option_args</i> <i>position_args</i> </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;[&nbsp;<i>option_args</i>&nbsp;] </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;[&nbsp;<i>position_args</i>&nbsp;] </p>
-<p>&nbsp;<code>-a</code>|<code>--activate</code>&nbsp;<code>y</code>|<code>n</code>|<code>ay</code> </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;<code>--addtag</code>&nbsp;<i>Tag</i> </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;<code>--alloc</code>&nbsp;<code>contiguous</code>|<code>cling</code>|<code>cling_by_tags</code>|<code>normal</code>|<code>anywhere</code>|<code>inherit</code> </p>
-<p>&nbsp;<code>-A</code>|<code>--autobackup</code>&nbsp;<code>y</code>|<code>n</code> </p>
-<p>&nbsp;<code>-H</code>|<code>--cache</code> </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;<code>--cachemetadataformat</code>&nbsp;<code>auto</code>|<code>1</code>|<code>2</code> </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;<code>--cachemode</code>&nbsp;<code>writethrough</code>|<code>writeback</code>|<code>passthrough</code> </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;<code>--cachepolicy</code>&nbsp;<i>String</i> </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;<code>--cachepool</code>&nbsp;<i>LV</i> </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;<code>--cachesettings</code>&nbsp;<i>String</i> </p>
-<p>&nbsp;<code>-c</code>|<code>--chunksize</code>&nbsp;<i>Size</i>[k|UNIT] </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;<code>--commandprofile</code>&nbsp;<i>String</i> </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;<code>--compression</code>&nbsp;<code>y</code>|<code>n</code> </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;<code>--config</code>&nbsp;<i>String</i> </p>
-<p>&nbsp;<code>-C</code>|<code>--contiguous</code>&nbsp;<code>y</code>|<code>n</code> </p>
-<p>&nbsp;<code>-d</code>|<code>--debug</code> </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;<code>--deduplication</code>&nbsp;<code>y</code>|<code>n</code> </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;<code>--discards</code>&nbsp;<code>passdown</code>|<code>nopassdown</code>|<code>ignore</code> </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;<code>--driverloaded</code>&nbsp;<code>y</code>|<code>n</code> </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;<code>--errorwhenfull</code>&nbsp;<code>y</code>|<code>n</code> </p>
-<p>&nbsp;<code>-l</code>|<code>--extents</code>&nbsp;<i>Number</i>[PERCENT] </p>
-<p>&nbsp;<code>-h</code>|<code>--help</code> </p>
-<p>&nbsp;<code>-K</code>|<code>--ignoreactivationskip</code> </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;<code>--ignoremonitoring</code> </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;<code>--lockopt</code>&nbsp;<i>String</i> </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;<code>--longhelp</code> </p>
-<p>&nbsp;<code>-j</code>|<code>--major</code>&nbsp;<i>Number</i> </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;<code>--[raid]maxrecoveryrate</code>&nbsp;<i>Size</i>[k|UNIT] </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;<code>--metadataprofile</code>&nbsp;<i>String</i> </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;<code>--minor</code>&nbsp;<i>Number</i> </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;<code>--[raid]minrecoveryrate</code>&nbsp;<i>Size</i>[k|UNIT] </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;<code>--mirrorlog</code>&nbsp;<code>core</code>|<code>disk</code> </p>
-<p>&nbsp;<code>-m</code>|<code>--mirrors</code>&nbsp;<i>Number</i> </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;<code>--monitor</code>&nbsp;<code>y</code>|<code>n</code> </p>
-<p>&nbsp;<code>-n</code>|<code>--name</code>&nbsp;<i>String</i> </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;<code>--nolocking</code> </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;<code>--nosync</code> </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;<code>--noudevsync</code> </p>
-<p>&nbsp;<code>-p</code>|<code>--permission</code>&nbsp;<code>rw</code>|<code>r</code> </p>
-<p>&nbsp;<code>-M</code>|<code>--persistent</code>&nbsp;<code>y</code>|<code>n</code> </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;<code>--poolmetadatasize</code>&nbsp;<i>Size</i>[m|UNIT] </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;<code>--poolmetadataspare</code>&nbsp;<code>y</code>|<code>n</code> </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;<code>--profile</code>&nbsp;<i>String</i> </p>
-<p>&nbsp;<code>-q</code>|<code>--quiet</code> </p>
-<p>&nbsp;<code>-r</code>|<code>--readahead</code>&nbsp;<code>auto</code>|<code>none</code>|<i>Number</i> </p>
-<p>&nbsp;<code>-R</code>|<code>--regionsize</code>&nbsp;<i>Size</i>[m|UNIT] </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;<code>--reportformat</code>&nbsp;<code>basic</code>|<code>json</code> </p>
-<p>&nbsp;<code>-k</code>|<code>--setactivationskip</code>&nbsp;<code>y</code>|<code>n</code> </p>
-<p>&nbsp;<code>-L</code>|<code>--size</code>&nbsp;<i>Size</i>[m|UNIT] </p>
-<p>&nbsp;<code>-s</code>|<code>--snapshot</code> </p>
-<p>&nbsp;<code>-i</code>|<code>--stripes</code>&nbsp;<i>Number</i> </p>
-<p>&nbsp;<code>-I</code>|<code>--stripesize</code>&nbsp;<i>Size</i>[k|UNIT] </p>
-<p>&nbsp;<code>-t</code>|<code>--test</code> </p>
-<p>&nbsp;<code>-T</code>|<code>--thin</code> </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;<code>--thinpool</code>&nbsp;<i>LV</i> </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;<code>--type</code>&nbsp;<code>linear</code>|<code>striped</code>|<code>snapshot</code>|<code>mirror</code>|<code>raid</code>|<code>thin</code>|<code>cache</code>|<code>vdo</code>|<code>thin-pool</code>|<code>cache-pool</code>|<code>vdo-pool</code> </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;<code>--vdo</code> </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;<code>--vdopool</code>&nbsp;<i>LV</i> </p>
-<p>&nbsp;<code>-v</code>|<code>--verbose</code> </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;<code>--version</code> </p>
-<p>&nbsp;<code>-V</code>|<code>--virtualsize</code>&nbsp;<i>Size</i>[m|UNIT] </p>
-<p>&nbsp;<code>-W</code>|<code>--wipesignatures</code>&nbsp;<code>y</code>|<code>n</code> </p>
-<p>&nbsp;<code>-y</code>|<code>--yes</code> </p>
-<p>&nbsp;<code>-Z</code>|<code>--zero</code>&nbsp;<code>y</code>|<code>n</code></p>
-<h2>Description</h2>
-<p>lvcreate creates a new LV in a VG. For standard LVs, this requires allocating logical extents from the VG&#8217;s free physical extents. If there is not enough free space, the VG can be extended with other PVs (<code><a href="/docs/linux/man/8-vgextend/">vgextend</a></code>(8)), or existing LVs can be reduced or removed (<code><a href="/docs/linux/man/8-lvremove/">lvremove</a></code>(8), <code><a href="/docs/linux/man/8-lvreduce/">lvreduce</a></code>(8).) </p>
-<p> To control which PVs a new LV will use, specify one or more PVs as position args at the end of the command line. lvcreate will allocate physical extents only from the specified PVs. </p>
-<p> lvcreate can also create snapshots of existing LVs, e.g. for backup purposes. The data in a new snapshot LV represents the content of the original LV from the time the snapshot was created. </p>
-<p> RAID LVs can be created by specifying an LV type when creating the LV (see <code><a href="/docs/linux/man/7-lvmraid/">lvmraid</a></code>(7)). Different RAID levels require different numbers of unique PVs be available in the VG for allocation. </p>
-<p> Thin pools (for thin provisioning) and cache pools (for caching) are represented by special LVs with types thin-pool and cache-pool (see <code><a href="/docs/linux/man/7-lvmthin/">lvmthin</a></code>(7) and <code><a href="/docs/linux/man/7-lvmcache/">lvmcache</a></code>(7)). The pool LVs are not usable as standard block devices, but the LV names act as references to the pools. </p>
-<p> Thin LVs are thinly provisioned from a thin pool, and are created with a virtual size rather than a physical size. A cache LV is the combination of a standard LV with a cache pool, used to cache active portions of the LV to improve performance. </p>
-<p> VDO LVs are also provisioned volumes from a VDO pool, and are created with a virtual size rather than a physical size (see <code><a href="/docs/linux/man/7-lvmvdo/">lvmvdo</a></code>(7)).</p>
-<h3>Usage notes</h3>
-<p>In the usage section below, <code>--size</code> <i>Size</i> can be replaced with <code>--extents</code> <i>Number</i>. See descriptions in the options section. </p>
-<p> In the usage section below, <code>--name</code> is omitted from the required options, even though it is typically used. When the name is not specified, a new LV name is generated with the &quot;lvol&quot; prefix and a unique numeric suffix. </p>
-<p> In the usage section below, when creating a pool and the name is omitted the new LV pool name is generated with the &quot;vpool&quot; for vdo-pools for prefix and a unique numeric suffix. </p>
-<p> Pool name can be specified together with <i>VG</i> name i.e.: vg00/mythinpool.</p>
-<h2>Usage</h2>
-<p>Create a linear LV. </p>
-<p> <code>lvcreate</code> <code>-L</code>|<code>--size</code> <i>Size</i>[m|UNIT] <i>VG</i> </p>
-<dl>
-<dd>[ <code>-l</code>|<code>--extents</code> <i>Number</i>[PERCENT] ]<br/>
- [ <code>--type</code> <code>linear</code> ]<br/>
- [ COMMON_OPTIONS ]</dd></dl>
-<dl>
-<dd>[ <i>PV</i> &#8230; ]</dd></dl>
-<p> &#8211; </p>
-<p> Create a striped LV (infers --type striped). </p>
-<p> <code>lvcreate</code> <code>-i</code>|<code>--stripes</code> <i>Number</i> <code>-L</code>|<code>--size</code> <i>Size</i>[m|UNIT] <i>VG</i> </p>
-<dl>
-<dd>[ <code>-l</code>|<code>--extents</code> <i>Number</i>[PERCENT] ]<br/>
- [ <code>-I</code>|<code>--stripesize</code> <i>Size</i>[k|UNIT] ]<br/>
- [ COMMON_OPTIONS ]</dd></dl>
-<dl>
-<dd>[ <i>PV</i> &#8230; ]</dd></dl>
-<p> &#8211; </p>
-<p> Create a raid1 or mirror LV (infers --type raid1|mirror). </p>
-<p> <code>lvcreate</code> <code>-m</code>|<code>--mirrors</code> <i>Number</i> <code>-L</code>|<code>--size</code> <i>Size</i>[m|UNIT] <i>VG</i> </p>
-<dl>
-<dd>[ <code>-l</code>|<code>--extents</code> <i>Number</i>[PERCENT] ]<br/>
- [ <code>-R</code>|<code>--regionsize</code> <i>Size</i>[m|UNIT] ]<br/>
- [ <code>--mirrorlog</code> <code>core</code>|<code>disk</code> ]<br/>
- [ <code>--[raid]minrecoveryrate</code> <i>Size</i>[k|UNIT] ]<br/>
- [ <code>--[raid]maxrecoveryrate</code> <i>Size</i>[k|UNIT] ]<br/>
- [ COMMON_OPTIONS ]</dd></dl>
-<dl>
-<dd>[ <i>PV</i> &#8230; ]</dd></dl>
-<p> &#8211; </p>
-<p> Create a raid LV (a specific raid level must be used, e.g. raid1). </p>
-<p> <code>lvcreate</code> <code>--type</code> <code>raid</code> <code>-L</code>|<code>--size</code> <i>Size</i>[m|UNIT] <i>VG</i> </p>
-<dl>
-<dd>[ <code>-l</code>|<code>--extents</code> <i>Number</i>[PERCENT] ]<br/>
- [ <code>-m</code>|<code>--mirrors</code> <i>Number</i> ]<br/>
- [ <code>-i</code>|<code>--stripes</code> <i>Number</i> ]<br/>
- [ <code>-I</code>|<code>--stripesize</code> <i>Size</i>[k|UNIT] ]<br/>
- [ <code>-R</code>|<code>--regionsize</code> <i>Size</i>[m|UNIT] ]<br/>
- [ <code>--[raid]minrecoveryrate</code> <i>Size</i>[k|UNIT] ]<br/>
- [ <code>--[raid]maxrecoveryrate</code> <i>Size</i>[k|UNIT] ]<br/>
- [ COMMON_OPTIONS ]</dd></dl>
-<dl>
-<dd>[ <i>PV</i> &#8230; ]</dd></dl>
-<p> &#8211; </p>
-<p> Create a raid10 LV. </p>
-<p> <code>lvcreate</code> <code>-m</code>|<code>--mirrors</code> <i>Number</i> <code>-i</code>|<code>--stripes</code> <i>Number</i></p>
-<dl>
-<dd>&nbsp;<code>-L</code>|<code>--size</code>&nbsp;<i>Size</i>[m|UNIT]&nbsp;<i>VG</i></dd></dl>
-<dl>
-<dd>[ <code>-l</code>|<code>--extents</code> <i>Number</i>[PERCENT] ]<br/>
- [ <code>-I</code>|<code>--stripesize</code> <i>Size</i>[k|UNIT] ]<br/>
- [ <code>-R</code>|<code>--regionsize</code> <i>Size</i>[m|UNIT] ]<br/>
- [ <code>--[raid]minrecoveryrate</code> <i>Size</i>[k|UNIT] ]<br/>
- [ <code>--[raid]maxrecoveryrate</code> <i>Size</i>[k|UNIT] ]<br/>
- [ COMMON_OPTIONS ]</dd></dl>
-<dl>
-<dd>[ <i>PV</i> &#8230; ]</dd></dl>
-<p> &#8211; </p>
-<p> Create a COW snapshot LV of an origin LV. </p>
-<p> <code>lvcreate</code> <code>-s</code>|<code>--snapshot</code> <code>-L</code>|<code>--size</code> <i>Size</i>[m|UNIT] <i>LV</i> </p>
-<dl>
-<dd>[ <code>-l</code>|<code>--extents</code> <i>Number</i>[PERCENT] ]<br/>
- [ <code>-i</code>|<code>--stripes</code> <i>Number</i> ]<br/>
- [ <code>-I</code>|<code>--stripesize</code> <i>Size</i>[k|UNIT] ]<br/>
- [ <code>-c</code>|<code>--chunksize</code> <i>Size</i>[k|UNIT] ]<br/>
- [ <code>--type</code> <code>snapshot</code> ]<br/>
- [ COMMON_OPTIONS ]</dd></dl>
-<dl>
-<dd>[ <i>PV</i> &#8230; ]</dd></dl>
-<p> &#8211; </p>
-<p> Create a thin pool. </p>
-<p> <code>lvcreate</code> <code>--type</code> <code>thin-pool</code> <code>-L</code>|<code>--size</code> <i>Size</i>[m|UNIT] <i>VG</i> </p>
-<dl>
-<dd>[ <code>-l</code>|<code>--extents</code> <i>Number</i>[PERCENT] ]<br/>
- [ <code>-c</code>|<code>--chunksize</code> <i>Size</i>[k|UNIT] ]<br/>
- [ <code>-i</code>|<code>--stripes</code> <i>Number</i> ]<br/>
- [ <code>-I</code>|<code>--stripesize</code> <i>Size</i>[k|UNIT] ]<br/>
- [ <code>--thinpool</code> <i>LV</i><i>_new</i> ]<br/>
- [ <code>--poolmetadatasize</code> <i>Size</i>[m|UNIT] ]<br/>
- [ <code>--poolmetadataspare</code> <code>y</code>|<code>n</code> ]<br/>
- [ <code>--discards</code> <code>passdown</code>|<code>nopassdown</code>|<code>ignore</code> ]<br/>
- [ <code>--errorwhenfull</code> <code>y</code>|<code>n</code> ]<br/>
- [ COMMON_OPTIONS ]</dd></dl>
-<dl>
-<dd>[ <i>PV</i> &#8230; ]</dd></dl>
-<p> &#8211; </p>
-<p> Create a cache pool. </p>
-<p> <code>lvcreate</code> <code>--type</code> <code>cache-pool</code> <code>-L</code>|<code>--size</code> <i>Size</i>[m|UNIT] <i>VG</i> </p>
-<dl>
-<dd>[ <code>-l</code>|<code>--extents</code> <i>Number</i>[PERCENT] ]<br/>
- [ <code>-H</code>|<code>--cache</code> ]<br/>
- [ <code>-c</code>|<code>--chunksize</code> <i>Size</i>[k|UNIT] ]<br/>
- [ <code>--poolmetadatasize</code> <i>Size</i>[m|UNIT] ]<br/>
- [ <code>--poolmetadataspare</code> <code>y</code>|<code>n</code> ]<br/>
- [ <code>--cachemode</code> <code>writethrough</code>|<code>writeback</code>|<code>passthrough</code> ]<br/>
- [ <code>--cachepolicy</code> <i>String</i> ]<br/>
- [ <code>--cachesettings</code> <i>String</i> ]<br/>
- [ <code>--cachemetadataformat</code> <code>auto</code>|<code>1</code>|<code>2</code> ]<br/>
- [ COMMON_OPTIONS ]</dd></dl>
-<dl>
-<dd>[ <i>PV</i> &#8230; ]</dd></dl>
-<p> &#8211; </p>
-<p> Create a thin LV in a thin pool (infers --type thin). </p>
-<p> <code>lvcreate</code> <code>-V</code>|<code>--virtualsize</code> <i>Size</i>[m|UNIT] <code>--thinpool</code> <i>LV</i><i>_thinpool</i> <i>VG</i> </p>
-<dl>
-<dd>[ <code>-T</code>|<code>--thin</code> ]<br/>
- [ <code>--type</code> <code>thin</code> ]<br/>
- [ <code>--discards</code> <code>passdown</code>|<code>nopassdown</code>|<code>ignore</code> ]<br/>
- [ <code>--errorwhenfull</code> <code>y</code>|<code>n</code> ]<br/>
- [ COMMON_OPTIONS ]</dd></dl>
-<p> &#8211; </p>
-<p> Create a thin LV that is a snapshot of an existing thin LV<br/>
- (infers --type thin). </p>
-<p> <code>lvcreate</code> <code>-s</code>|<code>--snapshot</code> <i>LV</i><i>_thin</i> </p>
-<dl>
-<dd>[ <code>--type</code> <code>thin</code> ]<br/>
- [ <code>--discards</code> <code>passdown</code>|<code>nopassdown</code>|<code>ignore</code> ]<br/>
- [ <code>--errorwhenfull</code> <code>y</code>|<code>n</code> ]<br/>
- [ COMMON_OPTIONS ]</dd></dl>
-<p> &#8211; </p>
-<p> Create a thin LV that is a snapshot of an external origin LV. </p>
-<p> <code>lvcreate</code> <code>--type</code> <code>thin</code> <code>--thinpool</code> <i>LV</i><i>_thinpool</i> <i>LV</i> </p>
-<dl>
-<dd>[ <code>-T</code>|<code>--thin</code> ]<br/>
- [ <code>-c</code>|<code>--chunksize</code> <i>Size</i>[k|UNIT] ]<br/>
- [ <code>--poolmetadatasize</code> <i>Size</i>[m|UNIT] ]<br/>
- [ <code>--poolmetadataspare</code> <code>y</code>|<code>n</code> ]<br/>
- [ <code>--discards</code> <code>passdown</code>|<code>nopassdown</code>|<code>ignore</code> ]<br/>
- [ <code>--errorwhenfull</code> <code>y</code>|<code>n</code> ]<br/>
- [ COMMON_OPTIONS ]</dd></dl>
-<p> &#8211; </p>
-<p> Create a LV that returns VDO when used. </p>
-<p> <code>lvcreate</code> <code>--type</code> <code>vdo</code> <code>-L</code>|<code>--size</code> <i>Size</i>[m|UNIT] <i>VG</i> </p>
-<dl>
-<dd>[ <code>-l</code>|<code>--extents</code> <i>Number</i>[PERCENT] ]<br/>
- [ <code>-V</code>|<code>--virtualsize</code> <i>Size</i>[m|UNIT] ]<br/>
- [ <code>-i</code>|<code>--stripes</code> <i>Number</i> ]<br/>
- [ <code>-I</code>|<code>--stripesize</code> <i>Size</i>[k|UNIT] ]<br/>
- [ <code>--vdo</code> ]<br/>
- [ <code>--vdopool</code> <i>LV</i><i>_new</i> ]<br/>
- [ <code>--compression</code> <code>y</code>|<code>n</code> ]<br/>
- [ <code>--deduplication</code> <code>y</code>|<code>n</code> ]<br/>
- [ COMMON_OPTIONS ]</dd></dl>
-<dl>
-<dd>[ <i>PV</i> &#8230; ]</dd></dl>
-<p> &#8211; </p>
-<p> Create a thin LV, first creating a thin pool for it,<br/>
- where the new thin pool is named by the --thinpool arg. </p>
-<p> <code>lvcreate</code> <code>--type</code> <code>thin</code> <code>-V</code>|<code>--virtualsize</code> <i>Size</i>[m|UNIT]</p>
-<dl>
-<dd>&nbsp;<code>-L</code>|<code>--size</code>&nbsp;<i>Size</i>[m|UNIT]&nbsp;<code>--thinpool</code>&nbsp;<i>LV</i><i>_new</i></dd></dl>
-<dl>
-<dd>[ <code>-l</code>|<code>--extents</code> <i>Number</i>[PERCENT] ]<br/>
- [ <code>-T</code>|<code>--thin</code> ]<br/>
- [ <code>-c</code>|<code>--chunksize</code> <i>Size</i>[k|UNIT] ]<br/>
- [ <code>-i</code>|<code>--stripes</code> <i>Number</i> ]<br/>
- [ <code>-I</code>|<code>--stripesize</code> <i>Size</i>[k|UNIT] ]<br/>
- [ <code>--poolmetadatasize</code> <i>Size</i>[m|UNIT] ]<br/>
- [ <code>--poolmetadataspare</code> <code>y</code>|<code>n</code> ]<br/>
- [ <code>--discards</code> <code>passdown</code>|<code>nopassdown</code>|<code>ignore</code> ]<br/>
- [ <code>--errorwhenfull</code> <code>y</code>|<code>n</code> ]<br/>
- [ COMMON_OPTIONS ]</dd></dl>
-<dl>
-<dd>[ <i>PV</i> &#8230; ]</dd></dl>
-<p> &#8211; </p>
-<p> Create a cache LV, first creating a new origin LV,<br/>
- then combining it with the existing cache pool named<br/>
- by the --cachepool arg. </p>
-<p> <code>lvcreate</code> <code>--type</code> <code>cache</code> <code>-L</code>|<code>--size</code> <i>Size</i>[m|UNIT]</p>
-<dl>
-<dd>&nbsp;<code>--cachepool</code>&nbsp;<i>LV</i><i>_cachepool</i>&nbsp;<i>VG</i></dd></dl>
-<dl>
-<dd>[ <code>-l</code>|<code>--extents</code> <i>Number</i>[PERCENT] ]<br/>
- [ <code>-H</code>|<code>--cache</code> ]<br/>
- [ <code>-c</code>|<code>--chunksize</code> <i>Size</i>[k|UNIT] ]<br/>
- [ <code>-i</code>|<code>--stripes</code> <i>Number</i> ]<br/>
- [ <code>-I</code>|<code>--stripesize</code> <i>Size</i>[k|UNIT] ]<br/>
- [ <code>--poolmetadatasize</code> <i>Size</i>[m|UNIT] ]<br/>
- [ <code>--poolmetadataspare</code> <code>y</code>|<code>n</code> ]<br/>
- [ <code>--cachemode</code> <code>writethrough</code>|<code>writeback</code>|<code>passthrough</code> ]<br/>
- [ <code>--cachepolicy</code> <i>String</i> ]<br/>
- [ <code>--cachesettings</code> <i>String</i> ]<br/>
- [ <code>--cachemetadataformat</code> <code>auto</code>|<code>1</code>|<code>2</code> ]<br/>
- [ COMMON_OPTIONS ]</dd></dl>
-<dl>
-<dd>[ <i>PV</i> &#8230; ]</dd></dl>
-<p> &#8211; </p>
-<p> Common options for command:</p>
-<dl>
-<dd>[ <code>-a</code>|<code>--activate</code> <code>y</code>|<code>n</code>|<code>ay</code> ]<br/>
- [ <code>-A</code>|<code>--autobackup</code> <code>y</code>|<code>n</code> ]<br/>
- [ <code>-C</code>|<code>--contiguous</code> <code>y</code>|<code>n</code> ]<br/>
- [ <code>-K</code>|<code>--ignoreactivationskip</code> ]<br/>
- [ <code>-j</code>|<code>--major</code> <i>Number</i> ]<br/>
- [ <code>-n</code>|<code>--name</code> <i>String</i> ]<br/>
- [ <code>-p</code>|<code>--permission</code> <code>rw</code>|<code>r</code> ]<br/>
- [ <code>-M</code>|<code>--persistent</code> <code>y</code>|<code>n</code> ]<br/>
- [ <code>-r</code>|<code>--readahead</code> <code>auto</code>|<code>none</code>|<i>Number</i> ]<br/>
- [ <code>-k</code>|<code>--setactivationskip</code> <code>y</code>|<code>n</code> ]<br/>
- [ <code>-W</code>|<code>--wipesignatures</code> <code>y</code>|<code>n</code> ]<br/>
- [ <code>-Z</code>|<code>--zero</code> <code>y</code>|<code>n</code> ]<br/>
- [ <code>--addtag</code> <i>Tag</i> ]<br/>
- [ <code>--alloc</code> <code>contiguous</code>|<code>cling</code>|<code>cling_by_tags</code>|<code>normal</code>|<code>anywhere</code>|<code>inherit</code> ]<br/>
- [ <code>--ignoremonitoring</code> ]<br/>
- [ <code>--metadataprofile</code> <i>String</i> ]<br/>
- [ <code>--minor</code> <i>Number</i> ]<br/>
- [ <code>--monitor</code> <code>y</code>|<code>n</code> ]<br/>
- [ <code>--nosync</code> ]<br/>
- [ <code>--noudevsync</code> ]<br/>
- [ <code>--reportformat</code> <code>basic</code>|<code>json</code> ]</dd></dl>
-<p> Common options for lvm:</p>
-<dl>
-<dd>[ <code>-d</code>|<code>--debug</code> ]<br/>
- [ <code>-h</code>|<code>--help</code> ]<br/>
- [ <code>-q</code>|<code>--quiet</code> ]<br/>
- [ <code>-t</code>|<code>--test</code> ]<br/>
- [ <code>-v</code>|<code>--verbose</code> ]<br/>
- [ <code>-y</code>|<code>--yes</code> ]<br/>
- [ <code>--commandprofile</code> <i>String</i> ]<br/>
- [ <code>--config</code> <i>String</i> ]<br/>
- [ <code>--driverloaded</code> <code>y</code>|<code>n</code> ]<br/>
- [ <code>--lockopt</code> <i>String</i> ]<br/>
- [ <code>--longhelp</code> ]<br/>
- [ <code>--nolocking</code> ]<br/>
- [ <code>--profile</code> <i>String</i> ]<br/>
- [ <code>--version</code> ]</dd></dl>
-<h2>Options</h2>
-<dl>
-<dt> <code>-a</code>|<code>--activate</code> <code>y</code>|<code>n</code>|<code>ay</code></dt>
-<dd>Controls the active state of the new LV. <code>y</code> makes the LV active, or available. New LVs are made active by default. <code>n</code> makes the LV inactive, or unavailable, only when possible. In some cases, creating an LV requires it to be active. For example, COW snapshots of an active origin LV can only be created in the active state (this does not apply to thin snapshots). The --zero option normally requires the LV to be active. If autoactivation <code>ay</code> is used, the LV is only activated if it matches an item in lvm.conf activation/auto_activation_volume_list. <code>ay</code> implies --zero n and --wipesignatures n. See <code><a href="/docs/linux/man/8-lvmlockd/">lvmlockd</a></code>(8) for more information about activation options for shared VGs.</dd>
-<dt> <code>--addtag</code> <i>Tag</i></dt>
-<dd>Adds a tag to a PV, VG or LV. This option can be repeated to add multiple tags at once. See <code><a href="/docs/linux/man/8-lvm/">lvm</a></code>(8) for information about tags.</dd>
-<dt> <code>--alloc</code> <code>contiguous</code>|<code>cling</code>|<code>cling_by_tags</code>|<code>normal</code>|<code>anywhere</code>|<code>inherit</code></dt>
-<dd>Determines the allocation policy when a command needs to allocate Physical Extents (PEs) from the VG. Each VG and LV has an allocation policy which can be changed with vgchange/lvchange, or overriden on the command line. <code>normal</code> applies common sense rules such as not placing parallel stripes on the same PV. <code>inherit</code> applies the VG policy to an LV. <code>contiguous</code> requires new PEs be placed adjacent to existing PEs. <code>cling</code> places new PEs on the same PV as existing PEs in the same stripe of the LV. If there are sufficient PEs for an allocation, but normal does not use them, <code>anywhere</code> will use them even if it reduces performance, e.g. by placing two stripes on the same PV. Optional positional PV args on the command line can also be used to limit which PVs the command will use for allocation. See <code><a href="/docs/linux/man/8-lvm/">lvm</a></code>(8) for more information about allocation.</dd>
-<dt> <code>-A</code>|<code>--autobackup</code> <code>y</code>|<code>n</code></dt>
-<dd>Specifies if metadata should be backed up automatically after a change. Enabling this is strongly advised! See <code><a href="/docs/linux/man/8-vgcfgbackup/">vgcfgbackup</a></code>(8) for more information.</dd>
-<dt> <code>-H</code>|<code>--cache</code></dt>
-<dd>Specifies the command is handling a cache LV or cache pool. See --type cache and --type cache-pool. See <code><a href="/docs/linux/man/7-lvmcache/">lvmcache</a></code>(7) for more information about LVM caching.</dd>
-<dt> <code>--cachemetadataformat</code> <code>auto</code>|<code>1</code>|<code>2</code></dt>
-<dd>Specifies the cache metadata format used by cache target.</dd>
-<dt> <code>--cachemode</code> <code>writethrough</code>|<code>writeback</code>|<code>passthrough</code></dt>
-<dd>Specifies when writes to a cache LV should be considered complete. <code>writeback</code> considers a write complete as soon as it is stored in the cache pool. <code>writethough</code> considers a write complete only when it has been stored in both the cache pool and on the origin LV. While writethrough may be slower for writes, it is more resilient if something should happen to a device associated with the cache pool LV. With <code>passthrough</code>, all reads are served from the origin LV (all reads miss the cache) and all writes are forwarded to the origin LV; additionally, write hits cause cache block invalidates. See <code><a href="/docs/linux/man/7-lvmcache/">lvmcache</a></code>(7) for more information.</dd>
-<dt> <code>--cachepolicy</code> <i>String</i></dt>
-<dd>Specifies the cache policy for a cache LV. See <code><a href="/docs/linux/man/7-lvmcache/">lvmcache</a></code>(7) for more information.</dd>
-<dt> <code>--cachepool</code> <i>LV</i></dt>
-<dd>The name of a cache pool.</dd>
-<dt> <code>--cachesettings</code> <i>String</i></dt>
-<dd>Specifies tunable values for a cache LV in &quot;Key = Value&quot; form. Repeat this option to specify multiple values. (The default values should usually be adequate.) The special string value <code>default</code> switches settings back to their default kernel values and removes them from the list of settings stored in LVM metadata. See <code><a href="/docs/linux/man/7-lvmcache/">lvmcache</a></code>(7) for more information.</dd>
-<dt> <code>-c</code>|<code>--chunksize</code> <i>Size</i>[k|UNIT]</dt>
-<dd>The size of chunks in a snapshot, cache pool or thin pool. For snapshots, the value must be a power of 2 between 4KiB and 512KiB and the default value is 4. For a cache pool the value must be between 32KiB and 1GiB and the default value is 64. For a thin pool the value must be between 64KiB and 1GiB and the default value starts with 64 and scales up to fit the pool metadata size within 128MiB, if the pool metadata size is not specified. The value must be a multiple of 64KiB. See <code><a href="/docs/linux/man/7-lvmthin/">lvmthin</a></code>(7) and <code><a href="/docs/linux/man/7-lvmcache/">lvmcache</a></code>(7) for more information.</dd>
-<dt> <code>--commandprofile</code> <i>String</i></dt>
-<dd>The command profile to use for command configuration. See <code><a href="/docs/linux/man/5-lvm-conf/">lvm.conf</a></code>(5) for more information about profiles.</dd>
-<dt> <code>--compression</code> <code>y</code>|<code>n</code></dt>
-<dd>Controls whether compression is enabled or disable for VDO volume. See <code><a href="/docs/linux/man/7-lvmvdo/">lvmvdo</a></code>(7) for more information about VDO usage.</dd>
-<dt> <code>--config</code> <i>String</i></dt>
-<dd>Config settings for the command. These override lvm.conf settings. The String arg uses the same format as lvm.conf, or may use section/field syntax. See <code><a href="/docs/linux/man/5-lvm-conf/">lvm.conf</a></code>(5) for more information about config.</dd>
-<dt> <code>-C</code>|<code>--contiguous</code> <code>y</code>|<code>n</code></dt>
-<dd>Sets or resets the contiguous allocation policy for LVs. Default is no contiguous allocation based on a next free principle. It is only possible to change a non-contiguous allocation policy to contiguous if all of the allocated physical extents in the LV are already contiguous.</dd>
-<dt> <code>-d</code>|<code>--debug</code> &#8230;</dt>
-<dd>Set debug level. Repeat from 1 to 6 times to increase the detail of messages sent to the log file and/or syslog (if configured).</dd>
-<dt> <code>--deduplication</code> <code>y</code>|<code>n</code></dt>
-<dd>Controls whether deduplication is enabled or disable for VDO volume. See <code><a href="/docs/linux/man/7-lvmvdo/">lvmvdo</a></code>(7) for more information about VDO usage.</dd>
-<dt> <code>--discards</code> <code>passdown</code>|<code>nopassdown</code>|<code>ignore</code></dt>
-<dd>Specifies how the device-mapper thin pool layer in the kernel should handle discards. <code>ignore</code> causes the thin pool to ignore discards. <code>nopassdown</code> causes the thin pool to process discards itself to allow reuse of unneeded extents in the thin pool. <code>passdown</code> causes the thin pool to process discards itself (like nopassdown) and pass the discards to the underlying device. See <code><a href="/docs/linux/man/7-lvmthin/">lvmthin</a></code>(7) for more information.</dd>
-<dt> <code>--driverloaded</code> <code>y</code>|<code>n</code></dt>
-<dd>If set to no, the command will not attempt to use device-mapper. For testing and debugging.</dd>
-<dt> <code>--errorwhenfull</code> <code>y</code>|<code>n</code></dt>
-<dd>Specifies thin pool behavior when data space is exhausted. When yes, device-mapper will immediately return an error when a thin pool is full and an I/O request requires space. When no, device-mapper will queue these I/O requests for a period of time to allow the thin pool to be extended. Errors are returned if no space is available after the timeout. (Also see dm-thin-pool kernel module option no_space_timeout.) See <code><a href="/docs/linux/man/7-lvmthin/">lvmthin</a></code>(7) for more information.</dd>
-<dt> <code>-l</code>|<code>--extents</code> <i>Number</i>[PERCENT]</dt>
-<dd>Specifies the size of the new LV in logical extents. The --size and --extents options are alternate methods of specifying size. The total number of physical extents used will be greater when redundant data is needed for RAID levels. An alternate syntax allows the size to be determined indirectly as a percentage of the size of a related VG, LV, or set of PVs. The suffix <code>%VG</code> denotes the total size of the VG, the suffix <code>%FREE</code> the remaining free space in the VG, and the suffix <code>%PVS</code> the free space in the specified PVs. For a snapshot, the size can be expressed as a percentage of the total size of the origin LV with the suffix <code>%ORIGIN</code> (<code>100%ORIGIN</code> provides space for the whole origin). When expressed as a percentage, the size defines an upper limit for the number of logical extents in the new LV. The precise number of logical extents in the new LV is not determined until the command has completed.</dd>
-<dt> <code>-h</code>|<code>--help</code></dt>
-<dd>Display help text.</dd>
-<dt> <code>-K</code>|<code>--ignoreactivationskip</code></dt>
-<dd>Ignore the &quot;activation skip&quot; LV flag during activation to allow LVs with the flag set to be activated.</dd>
-<dt> <code>--ignoremonitoring</code></dt>
-<dd>Do not interact with dmeventd unless --monitor is specified. Do not use this if dmeventd is already monitoring a device.</dd>
-<dt> <code>--lockopt</code> <i>String</i></dt>
-<dd>Used to pass options for special cases to lvmlockd. See <code><a href="/docs/linux/man/8-lvmlockd/">lvmlockd</a></code>(8) for more information.</dd>
-<dt> <code>--longhelp</code></dt>
-<dd>Display long help text.</dd>
-<dt> <code>-j</code>|<code>--major</code> <i>Number</i></dt>
-<dd>Sets the major number of an LV block device.</dd>
-<dt> <code>--[raid]maxrecoveryrate</code> <i>Size</i>[k|UNIT]</dt>
-<dd>Sets the maximum recovery rate for a RAID LV. The rate value is an amount of data per second for each device in the array. Setting the rate to 0 means it will be unbounded. See <code><a href="/docs/linux/man/7-lvmraid/">lvmraid</a></code>(7) for more information.</dd>
-<dt> <code>--metadataprofile</code> <i>String</i></dt>
-<dd>The metadata profile to use for command configuration. See <code><a href="/docs/linux/man/5-lvm-conf/">lvm.conf</a></code>(5) for more information about profiles.</dd>
-<dt> <code>--minor</code> <i>Number</i></dt>
-<dd>Sets the minor number of an LV block device.</dd>
-<dt> <code>--[raid]minrecoveryrate</code> <i>Size</i>[k|UNIT]</dt>
-<dd>Sets the minimum recovery rate for a RAID LV. The rate value is an amount of data per second for each device in the array. Setting the rate to 0 means it will be unbounded. See <code><a href="/docs/linux/man/7-lvmraid/">lvmraid</a></code>(7) for more information.</dd>
-<dt> <code>--mirrorlog</code> <code>core</code>|<code>disk</code></dt>
-<dd>Specifies the type of mirror log for LVs with the &quot;mirror&quot; type (does not apply to the &quot;raid1&quot; type.) <code>disk</code> is a persistent log and requires a small amount of storage space, usually on a separate device from the data being mirrored. <code>core</code> is not persistent; the log is kept only in memory. In this case, the mirror must be synchronized (by copying LV data from the first device to others) each time the LV is activated, e.g. after reboot. <code>mirrored</code> is a persistent log that is itself mirrored, but should be avoided. Instead, use the raid1 type for log redundancy.</dd>
-<dt> <code>-m</code>|<code>--mirrors</code> <i>Number</i></dt>
-<dd>Specifies the number of mirror images in addition to the original LV image, e.g. --mirrors 1 means there are two images of the data, the original and one mirror image. Optional positional PV args on the command line can specify the devices the images should be placed on. There are two mirroring implementations: &quot;raid1&quot; and &quot;mirror&quot;. These are the names of the corresponding LV types, or &quot;segment types&quot;. Use the --type option to specify which to use (raid1 is default, and mirror is legacy) Use lvm.conf global/mirror_segtype_default and global/raid10_segtype_default to configure the default types. See the --nosync option for avoiding initial image synchronization. See <code><a href="/docs/linux/man/7-lvmraid/">lvmraid</a></code>(7) for more information.</dd>
-<dt> <code>--monitor</code> <code>y</code>|<code>n</code></dt>
-<dd>Start (yes) or stop (no) monitoring an LV with dmeventd. dmeventd monitors kernel events for an LV, and performs automated maintenance for the LV in reponse to specific events. See <code><a href="/docs/linux/man/8-dmeventd/">dmeventd</a></code>(8) for more information.</dd>
-<dt> <code>-n</code>|<code>--name</code> <i>String</i></dt>
-<dd>Specifies the name of a new LV. When unspecified, a default name of &quot;lvol#&quot; is generated, where # is a number generated by LVM.</dd>
-<dt> <code>--nolocking</code></dt>
-<dd>Disable locking.</dd>
-<dt> <code>--nosync</code></dt>
-<dd>Causes the creation of mirror, raid1, raid4, raid5 and raid10 to skip the initial synchronization. In case of mirror, raid1 and raid10, any data written afterwards will be mirrored, but the original contents will not be copied. In case of raid4 and raid5, no parity blocks will be written, though any data written afterwards will cause parity blocks to be stored. This is useful for skipping a potentially long and resource intensive initial sync of an empty mirror/raid1/raid4/raid5 and raid10 LV. This option is not valid for raid6, because raid6 relies on proper parity (P and Q Syndromes) being created during initial synchronization in order to reconstruct proper user date in case of device failures. raid0 and raid0_meta do not provide any data copies or parity support and thus do not support initial synchronization.</dd>
-<dt> <code>--noudevsync</code></dt>
-<dd>Disables udev synchronisation. The process will not wait for notification from udev. It will continue irrespective of any possible udev processing in the background. Only use this if udev is not running or has rules that ignore the devices LVM creates.</dd>
-<dt> <code>-p</code>|<code>--permission</code> <code>rw</code>|<code>r</code></dt>
-<dd>Set access permission to read only <code>r</code> or read and write <code>rw</code>.</dd>
-<dt> <code>-M</code>|<code>--persistent</code> <code>y</code>|<code>n</code></dt>
-<dd>When yes, makes the specified minor number persistent.</dd>
-<dt> <code>--poolmetadatasize</code> <i>Size</i>[m|UNIT]</dt>
-<dd>Specifies the size of the new pool metadata LV.</dd>
-<dt> <code>--poolmetadataspare</code> <code>y</code>|<code>n</code></dt>
-<dd>Enable or disable the automatic creation and management of a spare pool metadata LV in the VG. A spare metadata LV is reserved space that can be used when repairing a pool.</dd>
-<dt> <code>--profile</code> <i>String</i></dt>
-<dd>An alias for --commandprofile or --metadataprofile, depending on the command.</dd>
-<dt> <code>-q</code>|<code>--quiet</code> &#8230;</dt>
-<dd>Suppress output and log messages. Overrides --debug and --verbose. Repeat once to also suppress any prompts with answer &#8216;no&#8217;.</dd>
-<dt> <code>-r</code>|<code>--readahead</code> <code>auto</code>|<code>none</code>|<i>Number</i></dt>
-<dd>Sets read ahead sector count of an LV. <code>auto</code> is the default which allows the kernel to choose a suitable value automatically. <code>none</code> is equivalent to zero.</dd>
-<dt> <code>-R</code>|<code>--regionsize</code> <i>Size</i>[m|UNIT]</dt>
-<dd>Size of each raid or mirror synchronization region. lvm.conf activation/raid_region_size can be used to configure a default.</dd>
-<dt> <code>--reportformat</code> <code>basic</code>|<code>json</code></dt>
-<dd>Overrides current output format for reports which is defined globally by the report/output_format setting in lvm.conf. <code>basic</code> is the original format with columns and rows. If there is more than one report per command, each report is prefixed with the report name for identification. <code>json</code> produces report output in JSON format. See <code><a href="/docs/linux/man/7-lvmreport/">lvmreport</a></code>(7) for more information.</dd>
-<dt> <code>-k</code>|<code>--setactivationskip</code> <code>y</code>|<code>n</code></dt>
-<dd>Persistently sets (yes) or clears (no) the &quot;activation skip&quot; flag on an LV. An LV with this flag set is not activated unless the --ignoreactivationskip option is used by the activation command. This flag is set by default on new thin snapshot LVs. The flag is not applied to deactivation. The current value of the flag is indicated in the lvs lv_attr bits.</dd>
-<dt> <code>-L</code>|<code>--size</code> <i>Size</i>[m|UNIT]</dt>
-<dd>Specifies the size of the new LV. The --size and --extents options are alternate methods of specifying size. The total number of physical extents used will be greater when redundant data is needed for RAID levels.</dd>
-<dt> <code>-s</code>|<code>--snapshot</code></dt>
-<dd>Create a snapshot. Snapshots provide a &quot;frozen image&quot; of an origin LV. The snapshot LV can be used, e.g. for backups, while the origin LV continues to be used. This option can create a COW (copy on write) snapshot, or a thin snapshot (in a thin pool.) Thin snapshots are created when the origin is a thin LV and the size option is NOT specified. Thin snapshots share the same blocks in the thin pool, and do not allocate new space from the VG. Thin snapshots are created with the &quot;activation skip&quot; flag, see --setactivationskip. A thin snapshot of a non-thin &quot;external origin&quot; LV is created when a thin pool is specified. Unprovisioned blocks in the thin snapshot LV are read from the external origin LV. The external origin LV must be read-only. See <code><a href="/docs/linux/man/7-lvmthin/">lvmthin</a></code>(7) for more information about LVM thin provisioning. COW snapshots are created when a size is specified. The size is allocated from space in the VG, and is the amount of space that can be used for saving COW blocks as writes occur to the origin or snapshot. The size chosen should depend upon the amount of writes that are expected; often 20% of the origin LV is enough. If COW space runs low, it can be extended with lvextend (shrinking is also allowed with lvreduce.) A small amount of the COW snapshot LV size is used to track COW block locations, so the full size is not available for COW data blocks. Use lvs to check how much space is used, and see --monitor to to automatically extend the size to avoid running out of space.</dd>
-<dt> <code>-i</code>|<code>--stripes</code> <i>Number</i></dt>
-<dd>Specifies the number of stripes in a striped LV. This is the number of PVs (devices) that a striped LV is spread across. Data that appears sequential in the LV is spread across multiple devices in units of the stripe size (see --stripesize). This does not change existing allocated space, but only applies to space being allocated by the command. When creating a RAID 4/5/6 LV, this number does not include the extra devices that are required for parity. The largest number depends on the RAID type (raid0: 64, raid10: 32, raid4/5: 63, raid6: 62), and when unspecified, the default depends on the RAID type (raid0: 2, raid10: 2, raid4/5: 3, raid6: 5.) To stripe a new raid LV across all PVs by default, see lvm.conf allocation/raid_stripe_all_devices.</dd>
-<dt> <code>-I</code>|<code>--stripesize</code> <i>Size</i>[k|UNIT]</dt>
-<dd>The amount of data that is written to one device before moving to the next in a striped LV.</dd>
-<dt> <code>-t</code>|<code>--test</code></dt>
-<dd>Run in test mode. Commands will not update metadata. This is implemented by disabling all metadata writing but nevertheless returning success to the calling function. This may lead to unusual error messages in multi-stage operations if a tool relies on reading back metadata it believes has changed but hasn&#8217;t.</dd>
-<dt> <code>-T</code>|<code>--thin</code></dt>
-<dd>Specifies the command is handling a thin LV or thin pool. See --type thin, --type thin-pool, and --virtualsize. See <code><a href="/docs/linux/man/7-lvmthin/">lvmthin</a></code>(7) for more information about LVM thin provisioning.</dd>
-<dt> <code>--thinpool</code> <i>LV</i></dt>
-<dd>The name of a thin pool LV.</dd>
-<dt> <code>--type</code> <code>linear</code>|<code>striped</code>|<code>snapshot</code>|<code>mirror</code>|<code>raid</code>|<code>thin</code>|<code>cache</code>|<code>vdo</code>|<code>thin-pool</code>|<code>cache-pool</code>|<code>vdo-pool</code></dt>
-<dd>The LV type, also known as &quot;segment type&quot; or &quot;segtype&quot;. See usage descriptions for the specific ways to use these types. For more information about redundancy and performance (<code>raid</code>&lt;N&gt;, <code>mirror</code>, <code>striped</code>, <code>linear</code>) see <code><a href="/docs/linux/man/7-lvmraid/">lvmraid</a></code>(7). For thin provisioning (<code>thin</code>, <code>thin-pool</code>) see <code><a href="/docs/linux/man/7-lvmthin/">lvmthin</a></code>(7). For performance caching (<code>cache</code>, <code>cache-pool</code>) see <code><a href="/docs/linux/man/7-lvmcache/">lvmcache</a></code>(7). For copy-on-write snapshots (<code>snapshot</code>) see usage definitions. For VDO (<code>vdo</code>) see <code><a href="/docs/linux/man/7-lvmvdo/">lvmvdo</a></code>(7). Several commands omit an explicit type option because the type is inferred from other options or shortcuts (e.g. --stripes, --mirrors, --snapshot, --virtualsize, --thin, --cache, --vdo). Use inferred types with care because it can lead to unexpected results.</dd>
-<dt> <code>--vdo</code></dt>
-<dd>Specifies the command is handling VDO LV. See --type vdo. See <code><a href="/docs/linux/man/7-lvmvdo/">lvmvdo</a></code>(7) for more information about VDO usage.</dd>
-<dt> <code>--vdopool</code> <i>LV</i></dt>
-<dd>The name of a VDO pool LV. See <code><a href="/docs/linux/man/7-lvmvdo/">lvmvdo</a></code>(7) for more information about VDO usage.</dd>
-<dt> <code>-v</code>|<code>--verbose</code> &#8230;</dt>
-<dd>Set verbose level. Repeat from 1 to 4 times to increase the detail of messages sent to stdout and stderr.</dd>
-<dt> <code>--version</code></dt>
-<dd>Display version information.</dd>
-<dt> <code>-V</code>|<code>--virtualsize</code> <i>Size</i>[m|UNIT]</dt>
-<dd>The virtual size of a new thin LV. See <code><a href="/docs/linux/man/7-lvmthin/">lvmthin</a></code>(7) for more information about LVM thin provisioning. Using virtual size (-V) and actual size (-L) together creates a sparse LV. lvm.conf global/sparse_segtype_default determines the default segment type used to create a sparse LV. Anything written to a sparse LV will be returned when reading from it. Reading from other areas of the LV will return blocks of zeros. When using a snapshot to create a sparse LV, a hidden virtual device is created using the zero target, and the LV has the suffix _vorigin. Snapshots are less efficient than thin provisioning when creating large sparse LVs (GiB).</dd>
-<dt> <code>-W</code>|<code>--wipesignatures</code> <code>y</code>|<code>n</code></dt>
-<dd>Controls detection and subsequent wiping of signatures on new LVs. There is a prompt for each signature detected to confirm its wiping (unless --yes is used to override confirmations.) When not specified, signatures are wiped whenever zeroing is done (see --zero). This behaviour can be configured with lvm.conf allocation/wipe_signatures_when_zeroing_new_lvs. If blkid wiping is used (lvm.conf allocation/use_blkid_wiping) and LVM is compiled with blkid wiping support, then the <a href="/docs/linux/man/8-blkid/">blkid</a>(8) library is used to detect the signatures (use blkid -k to list the signatures that are recognized). Otherwise, native LVM code is used to detect signatures (only MD RAID, swap and LUKS signatures are detected in this case.) The LV is not wiped if the read only flag is set.</dd>
-<dt> <code>-y</code>|<code>--yes</code></dt>
-<dd>Do not prompt for confirmation interactively but always assume the answer yes. Use with extreme caution. (For automatic no, see -qq.)</dd>
-<dt> <code>-Z</code>|<code>--zero</code> <code>y</code>|<code>n</code></dt>
-<dd>Controls zeroing of the first 4KiB of data in the new LV. Default is <code>y</code>. Snapshot COW volumes are always zeroed. For thin pools, this controls zeroing of provisioned blocks. LV is not zeroed if the read only flag is set. Warning: trying to mount an unzeroed LV can cause the system to hang.</dd></dl>
-<h2>Variables</h2>
-<dl>
-<dt> <i>VG</i></dt>
-<dd>Volume Group name. See <code><a href="/docs/linux/man/8-lvm/">lvm</a></code>(8) for valid names. For lvcreate, the required VG positional arg may be omitted when the VG name is included in another option, e.g. --name VG/LV.</dd>
-<dt> <i>LV</i></dt>
-<dd>Logical Volume name. See <code><a href="/docs/linux/man/8-lvm/">lvm</a></code>(8) for valid names. An LV positional arg generally includes the VG name and LV name, e.g. VG/LV. LV followed by _&lt;type&gt; indicates that an LV of the given type is required. (raid represents raid&lt;N&gt; type)</dd>
-<dt> <i>PV</i></dt>
-<dd>Physical Volume name, a device path under /dev. For commands managing physical extents, a PV positional arg generally accepts a suffix indicating a range (or multiple ranges) of physical extents (PEs). When the first PE is omitted, it defaults to the start of the device, and when the last PE is omitted it defaults to end. Start and end range (inclusive): <i>PV</i>[<code>:</code><i>PE</i><code>--</code><i>PE</i>]&#8230; Start and length range (counting from 0): <i>PV</i>[<code>:</code><i>PE</i><code>+</code><i>PE</i>]&#8230;</dd>
-<dt> <i>String</i></dt>
-<dd>See the option description for information about the string content.</dd>
-<dt> <i>Size</i>[UNIT]</dt>
-<dd>Size is an input number that accepts an optional unit. Input units are always treated as base two values, regardless of capitalization, e.g. &#8216;k&#8217; and &#8216;K&#8217; both refer to 1024. The default input unit is specified by letter, followed by |UNIT. UNIT represents other possible input units: <code>bBsSkKmMgGtTpPeE</code>. b|B is bytes, s|S is sectors of 512 bytes, k|K is kilobytes, m|M is megabytes, g|G is gigabytes, t|T is terabytes, p|P is petabytes, e|E is exabytes. (This should not be confused with the output control --units, where capital letters mean multiple of 1000.)</dd></dl>
-<h2>Environment Variables</h2>
-<p>See <code><a href="/docs/linux/man/8-lvm/">lvm</a></code>(8) for information about environment variables used by lvm. For example, LVM_VG_NAME can generally be substituted for a required VG parameter.</p>
-<h2>Advanced Usage</h2>
-<p>Alternate command forms, advanced command usage, and listing of all valid syntax for completeness. </p>
-<p> Create an LV that returns errors when used. </p>
-<p> <code>lvcreate</code> <code>--type</code> <code>error</code> <code>-L</code>|<code>--size</code> <i>Size</i>[m|UNIT] <i>VG</i> </p>
-<dl>
-<dd>[ <code>-l</code>|<code>--extents</code> <i>Number</i>[PERCENT] ]<br/>
- [ COMMON_OPTIONS ]</dd></dl>
-<p> &#8211; </p>
-<p> Create an LV that returns zeros when read. </p>
-<p> <code>lvcreate</code> <code>--type</code> <code>zero</code> <code>-L</code>|<code>--size</code> <i>Size</i>[m|UNIT] <i>VG</i> </p>
-<dl>
-<dd>[ <code>-l</code>|<code>--extents</code> <i>Number</i>[PERCENT] ]<br/>
- [ COMMON_OPTIONS ]</dd></dl>
-<p> &#8211; </p>
-<p> Create a linear LV. </p>
-<p> <code>lvcreate</code> <code>--type</code> <code>linear</code> <code>-L</code>|<code>--size</code> <i>Size</i>[m|UNIT] <i>VG</i> </p>
-<dl>
-<dd>[ <code>-l</code>|<code>--extents</code> <i>Number</i>[PERCENT] ]<br/>
- [ COMMON_OPTIONS ]</dd></dl>
-<dl>
-<dd>[ <i>PV</i> &#8230; ]</dd></dl>
-<p> &#8211; </p>
-<p> Create a striped LV (also see lvcreate --stripes). </p>
-<p> <code>lvcreate</code> <code>--type</code> <code>striped</code> <code>-L</code>|<code>--size</code> <i>Size</i>[m|UNIT] <i>VG</i> </p>
-<dl>
-<dd>[ <code>-l</code>|<code>--extents</code> <i>Number</i>[PERCENT] ]<br/>
- [ <code>-i</code>|<code>--stripes</code> <i>Number</i> ]<br/>
- [ <code>-I</code>|<code>--stripesize</code> <i>Size</i>[k|UNIT] ]<br/>
- [ COMMON_OPTIONS ]</dd></dl>
-<dl>
-<dd>[ <i>PV</i> &#8230; ]</dd></dl>
-<p> &#8211; </p>
-<p> Create a mirror LV (also see --type raid1). </p>
-<p> <code>lvcreate</code> <code>--type</code> <code>mirror</code> <code>-L</code>|<code>--size</code> <i>Size</i>[m|UNIT] <i>VG</i> </p>
-<dl>
-<dd>[ <code>-l</code>|<code>--extents</code> <i>Number</i>[PERCENT] ]<br/>
- [ <code>-m</code>|<code>--mirrors</code> <i>Number</i> ]<br/>
- [ <code>-R</code>|<code>--regionsize</code> <i>Size</i>[m|UNIT] ]<br/>
- [ <code>-i</code>|<code>--stripes</code> <i>Number</i> ]<br/>
- [ <code>-I</code>|<code>--stripesize</code> <i>Size</i>[k|UNIT] ]<br/>
- [ <code>--mirrorlog</code> <code>core</code>|<code>disk</code> ]<br/>
- [ COMMON_OPTIONS ]</dd></dl>
-<dl>
-<dd>[ <i>PV</i> &#8230; ]</dd></dl>
-<p> &#8211; </p>
-<p> Create a COW snapshot LV of an origin LV<br/>
- (also see --snapshot). </p>
-<p> <code>lvcreate</code> <code>--type</code> <code>snapshot</code> <code>-L</code>|<code>--size</code> <i>Size</i>[m|UNIT] <i>LV</i> </p>
-<dl>
-<dd>[ <code>-l</code>|<code>--extents</code> <i>Number</i>[PERCENT] ]<br/>
- [ <code>-s</code>|<code>--snapshot</code> ]<br/>
- [ <code>-i</code>|<code>--stripes</code> <i>Number</i> ]<br/>
- [ <code>-I</code>|<code>--stripesize</code> <i>Size</i>[k|UNIT] ]<br/>
- [ <code>-c</code>|<code>--chunksize</code> <i>Size</i>[k|UNIT] ]<br/>
- [ COMMON_OPTIONS ]</dd></dl>
-<dl>
-<dd>[ <i>PV</i> &#8230; ]</dd></dl>
-<p> &#8211; </p>
-<p> Create a sparse COW snapshot LV of a virtual origin LV<br/>
- (also see --snapshot). </p>
-<p> <code>lvcreate</code> <code>--type</code> <code>snapshot</code> <code>-L</code>|<code>--size</code> <i>Size</i>[m|UNIT]</p>
-<dl>
-<dd>&nbsp;<code>-V</code>|<code>--virtualsize</code>&nbsp;<i>Size</i>[m|UNIT]&nbsp;<i>VG</i></dd></dl>
-<dl>
-<dd>[ <code>-l</code>|<code>--extents</code> <i>Number</i>[PERCENT] ]<br/>
- [ <code>-s</code>|<code>--snapshot</code> ]<br/>
- [ <code>-c</code>|<code>--chunksize</code> <i>Size</i>[k|UNIT] ]<br/>
- [ COMMON_OPTIONS ]</dd></dl>
-<dl>
-<dd>[ <i>PV</i> &#8230; ]</dd></dl>
-<p> &#8211; </p>
-<p> Create a sparse COW snapshot LV of a virtual origin LV. </p>
-<p> <code>lvcreate</code> <code>-s</code>|<code>--snapshot</code> <code>-L</code>|<code>--size</code> <i>Size</i>[m|UNIT]</p>
-<dl>
-<dd>&nbsp;<code>-V</code>|<code>--virtualsize</code>&nbsp;<i>Size</i>[m|UNIT]&nbsp;<i>VG</i></dd></dl>
-<dl>
-<dd>[ <code>-l</code>|<code>--extents</code> <i>Number</i>[PERCENT] ]<br/>
- [ <code>-c</code>|<code>--chunksize</code> <i>Size</i>[k|UNIT] ]<br/>
- [ <code>--type</code> <code>snapshot</code> ]<br/>
- [ COMMON_OPTIONS ]</dd></dl>
-<dl>
-<dd>[ <i>PV</i> &#8230; ]</dd></dl>
-<p> &#8211; </p>
-<p> Create a thin pool (infers --type thin-pool). </p>
-<p> <code>lvcreate</code> <code>-T</code>|<code>--thin</code> <code>-L</code>|<code>--size</code> <i>Size</i>[m|UNIT] <i>VG</i> </p>
-<dl>
-<dd>[ <code>-l</code>|<code>--extents</code> <i>Number</i>[PERCENT] ]<br/>
- [ <code>-c</code>|<code>--chunksize</code> <i>Size</i>[k|UNIT] ]<br/>
- [ <code>-i</code>|<code>--stripes</code> <i>Number</i> ]<br/>
- [ <code>-I</code>|<code>--stripesize</code> <i>Size</i>[k|UNIT] ]<br/>
- [ <code>--type</code> <code>thin-pool</code> ]<br/>
- [ <code>--poolmetadatasize</code> <i>Size</i>[m|UNIT] ]<br/>
- [ <code>--poolmetadataspare</code> <code>y</code>|<code>n</code> ]<br/>
- [ <code>--discards</code> <code>passdown</code>|<code>nopassdown</code>|<code>ignore</code> ]<br/>
- [ <code>--errorwhenfull</code> <code>y</code>|<code>n</code> ]<br/>
- [ COMMON_OPTIONS ]</dd></dl>
-<dl>
-<dd>[ <i>PV</i> &#8230; ]</dd></dl>
-<p> &#8211; </p>
-<p> Create a thin pool named by the --thinpool arg<br/>
- (infers --type thin-pool). </p>
-<p> <code>lvcreate</code> <code>-L</code>|<code>--size</code> <i>Size</i>[m|UNIT] <code>--thinpool</code> <i>LV</i><i>_new</i> <i>VG</i> </p>
-<dl>
-<dd>[ <code>-l</code>|<code>--extents</code> <i>Number</i>[PERCENT] ]<br/>
- [ <code>-T</code>|<code>--thin</code> ]<br/>
- [ <code>-c</code>|<code>--chunksize</code> <i>Size</i>[k|UNIT] ]<br/>
- [ <code>-i</code>|<code>--stripes</code> <i>Number</i> ]<br/>
- [ <code>-I</code>|<code>--stripesize</code> <i>Size</i>[k|UNIT] ]<br/>
- [ <code>--type</code> <code>thin-pool</code> ]<br/>
- [ <code>--poolmetadatasize</code> <i>Size</i>[m|UNIT] ]<br/>
- [ <code>--poolmetadataspare</code> <code>y</code>|<code>n</code> ]<br/>
- [ <code>--discards</code> <code>passdown</code>|<code>nopassdown</code>|<code>ignore</code> ]<br/>
- [ <code>--errorwhenfull</code> <code>y</code>|<code>n</code> ]<br/>
- [ COMMON_OPTIONS ]</dd></dl>
-<dl>
-<dd>[ <i>PV</i> &#8230; ]</dd></dl>
-<p> &#8211; </p>
-<p> Create a cache pool named by the --cachepool arg<br/>
- (variant, uses --cachepool in place of --name). </p>
-<p> <code>lvcreate</code> <code>--type</code> <code>cache-pool</code> <code>-L</code>|<code>--size</code> <i>Size</i>[m|UNIT]</p>
-<dl>
-<dd>&nbsp;<code>--cachepool</code>&nbsp;<i>LV</i><i>_new</i>&nbsp;<i>VG</i></dd></dl>
-<dl>
-<dd>[ <code>-l</code>|<code>--extents</code> <i>Number</i>[PERCENT] ]<br/>
- [ <code>-H</code>|<code>--cache</code> ]<br/>
- [ <code>-c</code>|<code>--chunksize</code> <i>Size</i>[k|UNIT] ]<br/>
- [ <code>--poolmetadatasize</code> <i>Size</i>[m|UNIT] ]<br/>
- [ <code>--poolmetadataspare</code> <code>y</code>|<code>n</code> ]<br/>
- [ <code>--cachemode</code> <code>writethrough</code>|<code>writeback</code>|<code>passthrough</code> ]<br/>
- [ <code>--cachepolicy</code> <i>String</i> ]<br/>
- [ <code>--cachesettings</code> <i>String</i> ]<br/>
- [ <code>--cachemetadataformat</code> <code>auto</code>|<code>1</code>|<code>2</code> ]<br/>
- [ COMMON_OPTIONS ]</dd></dl>
-<dl>
-<dd>[ <i>PV</i> &#8230; ]</dd></dl>
-<p> &#8211; </p>
-<p> Create a thin LV in a thin pool. </p>
-<p> <code>lvcreate</code> <code>--type</code> <code>thin</code> <code>-V</code>|<code>--virtualsize</code> <i>Size</i>[m|UNIT]</p>
-<dl>
-<dd>&nbsp;<code>--thinpool</code>&nbsp;<i>LV</i><i>_thinpool</i>&nbsp;<i>VG</i></dd></dl>
-<dl>
-<dd>[ <code>-T</code>|<code>--thin</code> ]<br/>
- [ <code>-c</code>|<code>--chunksize</code> <i>Size</i>[k|UNIT] ]<br/>
- [ <code>--poolmetadatasize</code> <i>Size</i>[m|UNIT] ]<br/>
- [ <code>--poolmetadataspare</code> <code>y</code>|<code>n</code> ]<br/>
- [ <code>--discards</code> <code>passdown</code>|<code>nopassdown</code>|<code>ignore</code> ]<br/>
- [ <code>--errorwhenfull</code> <code>y</code>|<code>n</code> ]<br/>
- [ COMMON_OPTIONS ]</dd></dl>
-<p> &#8211; </p>
-<p> Create a thin LV in a thin pool named in the first arg<br/>
- (variant, also see --thinpool for naming pool). </p>
-<p> <code>lvcreate</code> <code>--type</code> <code>thin</code> <code>-V</code>|<code>--virtualsize</code> <i>Size</i>[m|UNIT] <i>LV</i><i>_thinpool</i> </p>
-<dl>
-<dd>[ <code>-T</code>|<code>--thin</code> ]<br/>
- [ <code>--discards</code> <code>passdown</code>|<code>nopassdown</code>|<code>ignore</code> ]<br/>
- [ <code>--errorwhenfull</code> <code>y</code>|<code>n</code> ]<br/>
- [ COMMON_OPTIONS ]</dd></dl>
-<p> &#8211; </p>
-<p> Create a thin LV in the thin pool named in the first arg<br/>
- (variant, infers --type thin, also see --thinpool for<br/>
- naming pool.) </p>
-<p> <code>lvcreate</code> <code>-V</code>|<code>--virtualsize</code> <i>Size</i>[m|UNIT] <i>LV</i><i>_thinpool</i> </p>
-<dl>
-<dd>[ <code>-T</code>|<code>--thin</code> ]<br/>
- [ <code>--type</code> <code>thin</code> ]<br/>
- [ <code>--discards</code> <code>passdown</code>|<code>nopassdown</code>|<code>ignore</code> ]<br/>
- [ <code>--errorwhenfull</code> <code>y</code>|<code>n</code> ]<br/>
- [ COMMON_OPTIONS ]</dd></dl>
-<p> &#8211; </p>
-<p> Create a thin LV that is a snapshot of an existing thin LV. </p>
-<p> <code>lvcreate</code> <code>--type</code> <code>thin</code> <i>LV</i><i>_thin</i> </p>
-<dl>
-<dd>[ <code>-T</code>|<code>--thin</code> ]<br/>
- [ <code>--discards</code> <code>passdown</code>|<code>nopassdown</code>|<code>ignore</code> ]<br/>
- [ <code>--errorwhenfull</code> <code>y</code>|<code>n</code> ]<br/>
- [ COMMON_OPTIONS ]</dd></dl>
-<p> &#8211; </p>
-<p> Create a thin LV that is a snapshot of an existing thin LV<br/>
- (infers --type thin). </p>
-<p> <code>lvcreate</code> <code>-T</code>|<code>--thin</code> <i>LV</i><i>_thin</i> </p>
-<dl>
-<dd>[ <code>--type</code> <code>thin</code> ]<br/>
- [ <code>--discards</code> <code>passdown</code>|<code>nopassdown</code>|<code>ignore</code> ]<br/>
- [ <code>--errorwhenfull</code> <code>y</code>|<code>n</code> ]<br/>
- [ COMMON_OPTIONS ]</dd></dl>
-<p> &#8211; </p>
-<p> Create a thin LV that is a snapshot of an external origin LV<br/>
- (infers --type thin). </p>
-<p> <code>lvcreate</code> <code>-s</code>|<code>--snapshot</code> <code>--thinpool</code> <i>LV</i><i>_thinpool</i> <i>LV</i> </p>
-<dl>
-<dd>[ <code>--type</code> <code>thin</code> ]<br/>
- [ <code>--discards</code> <code>passdown</code>|<code>nopassdown</code>|<code>ignore</code> ]<br/>
- [ <code>--errorwhenfull</code> <code>y</code>|<code>n</code> ]<br/>
- [ COMMON_OPTIONS ]</dd></dl>
-<p> &#8211; </p>
-<p> Create a VDO LV with VDO pool. </p>
-<p> <code>lvcreate</code> <code>--vdo</code> <code>-L</code>|<code>--size</code> <i>Size</i>[m|UNIT] <i>VG</i> </p>
-<dl>
-<dd>[ <code>-l</code>|<code>--extents</code> <i>Number</i>[PERCENT] ]<br/>
- [ <code>-V</code>|<code>--virtualsize</code> <i>Size</i>[m|UNIT] ]<br/>
- [ <code>-i</code>|<code>--stripes</code> <i>Number</i> ]<br/>
- [ <code>-I</code>|<code>--stripesize</code> <i>Size</i>[k|UNIT] ]<br/>
- [ <code>--vdopool</code> <i>LV</i><i>_new</i> ]<br/>
- [ <code>--compression</code> <code>y</code>|<code>n</code> ]<br/>
- [ <code>--deduplication</code> <code>y</code>|<code>n</code> ]<br/>
- [ COMMON_OPTIONS ]</dd></dl>
-<dl>
-<dd>[ <i>PV</i> &#8230; ]</dd></dl>
-<p> &#8211; </p>
-<p> Create a VDO LV with VDO pool. </p>
-<p> <code>lvcreate</code> <code>--vdopool</code> <i>LV</i><i>_new</i> <code>-L</code>|<code>--size</code> <i>Size</i>[m|UNIT] <i>VG</i> </p>
-<dl>
-<dd>[ <code>-l</code>|<code>--extents</code> <i>Number</i>[PERCENT] ]<br/>
- [ <code>-V</code>|<code>--virtualsize</code> <i>Size</i>[m|UNIT] ]<br/>
- [ <code>-i</code>|<code>--stripes</code> <i>Number</i> ]<br/>
- [ <code>-I</code>|<code>--stripesize</code> <i>Size</i>[k|UNIT] ]<br/>
- [ <code>--vdo</code> ]<br/>
- [ <code>--type</code> <code>vdo</code> ]<br/>
- [ <code>--compression</code> <code>y</code>|<code>n</code> ]<br/>
- [ <code>--deduplication</code> <code>y</code>|<code>n</code> ]<br/>
- [ COMMON_OPTIONS ]</dd></dl>
-<dl>
-<dd>[ <i>PV</i> &#8230; ]</dd></dl>
-<p> &#8211; </p>
-<p> Create a thin LV, first creating a thin pool for it,<br/>
- where the new thin pool is named by the --thinpool arg<br/>
- (variant, infers --type thin). </p>
-<p> <code>lvcreate</code> <code>-V</code>|<code>--virtualsize</code> <i>Size</i>[m|UNIT] <code>-L</code>|<code>--size</code> <i>Size</i>[m|UNIT]</p>
-<dl>
-<dd>&nbsp;<code>--thinpool</code>&nbsp;<i>LV</i><i>_new</i></dd></dl>
-<dl>
-<dd>[ <code>-l</code>|<code>--extents</code> <i>Number</i>[PERCENT] ]<br/>
- [ <code>-T</code>|<code>--thin</code> ]<br/>
- [ <code>-c</code>|<code>--chunksize</code> <i>Size</i>[k|UNIT] ]<br/>
- [ <code>-i</code>|<code>--stripes</code> <i>Number</i> ]<br/>
- [ <code>-I</code>|<code>--stripesize</code> <i>Size</i>[k|UNIT] ]<br/>
- [ <code>--poolmetadatasize</code> <i>Size</i>[m|UNIT] ]<br/>
- [ <code>--poolmetadataspare</code> <code>y</code>|<code>n</code> ]<br/>
- [ <code>--discards</code> <code>passdown</code>|<code>nopassdown</code>|<code>ignore</code> ]<br/>
- [ <code>--errorwhenfull</code> <code>y</code>|<code>n</code> ]<br/>
- [ COMMON_OPTIONS ]</dd></dl>
-<dl>
-<dd>[ <i>PV</i> &#8230; ]</dd></dl>
-<p> &#8211; </p>
-<p> Create a thin LV, first creating a thin pool for it,<br/>
- where the new thin pool is named by the --thinpool arg<br/>
- (variant, infers --type thin). </p>
-<p> <code>lvcreate</code> <code>-V</code>|<code>--virtualsize</code> <i>Size</i>[m|UNIT] <code>-L</code>|<code>--size</code> <i>Size</i>[m|UNIT]</p>
-<dl>
-<dd>&nbsp;<code>--thinpool</code>&nbsp;<i>LV</i><i>_new</i>&nbsp;<i>VG</i></dd></dl>
-<dl>
-<dd>[ <code>-l</code>|<code>--extents</code> <i>Number</i>[PERCENT] ]<br/>
- [ <code>-T</code>|<code>--thin</code> ]<br/>
- [ <code>-c</code>|<code>--chunksize</code> <i>Size</i>[k|UNIT] ]<br/>
- [ <code>-i</code>|<code>--stripes</code> <i>Number</i> ]<br/>
- [ <code>-I</code>|<code>--stripesize</code> <i>Size</i>[k|UNIT] ]<br/>
- [ <code>--poolmetadatasize</code> <i>Size</i>[m|UNIT] ]<br/>
- [ <code>--poolmetadataspare</code> <code>y</code>|<code>n</code> ]<br/>
- [ <code>--discards</code> <code>passdown</code>|<code>nopassdown</code>|<code>ignore</code> ]<br/>
- [ <code>--errorwhenfull</code> <code>y</code>|<code>n</code> ]<br/>
- [ COMMON_OPTIONS ]</dd></dl>
-<dl>
-<dd>[ <i>PV</i> &#8230; ]</dd></dl>
-<p> &#8211; </p>
-<p> Create a thin LV, first creating a thin pool for it,<br/>
- where the new thin pool is named in the first arg,<br/>
- or the new thin pool name is generated when the first<br/>
- arg is a VG name. </p>
-<p> <code>lvcreate</code> <code>--type</code> <code>thin</code> <code>-V</code>|<code>--virtualsize</code> <i>Size</i>[m|UNIT]</p>
-<dl>
-<dd>&nbsp;<code>-L</code>|<code>--size</code>&nbsp;<i>Size</i>[m|UNIT]&nbsp;<i>VG</i>|<i>LV</i><i>_new</i></dd></dl>
-<dl>
-<dd>[ <code>-l</code>|<code>--extents</code> <i>Number</i>[PERCENT] ]<br/>
- [ <code>-T</code>|<code>--thin</code> ]<br/>
- [ <code>-c</code>|<code>--chunksize</code> <i>Size</i>[k|UNIT] ]<br/>
- [ <code>-i</code>|<code>--stripes</code> <i>Number</i> ]<br/>
- [ <code>-I</code>|<code>--stripesize</code> <i>Size</i>[k|UNIT] ]<br/>
- [ <code>--poolmetadatasize</code> <i>Size</i>[m|UNIT] ]<br/>
- [ <code>--poolmetadataspare</code> <code>y</code>|<code>n</code> ]<br/>
- [ <code>--discards</code> <code>passdown</code>|<code>nopassdown</code>|<code>ignore</code> ]<br/>
- [ <code>--errorwhenfull</code> <code>y</code>|<code>n</code> ]<br/>
- [ COMMON_OPTIONS ]</dd></dl>
-<dl>
-<dd>[ <i>PV</i> &#8230; ]</dd></dl>
-<p> &#8211; </p>
-<p> Create a thin LV, first creating a thin pool for it,<br/>
- where the new thin pool is named in the first arg,<br/>
- or the new thin pool name is generated when the first<br/>
- arg is a VG name (variant, infers --type thin). </p>
-<p> <code>lvcreate</code> <code>-T</code>|<code>--thin</code> <code>-V</code>|<code>--virtualsize</code> <i>Size</i>[m|UNIT]</p>
-<dl>
-<dd>&nbsp;<code>-L</code>|<code>--size</code>&nbsp;<i>Size</i>[m|UNIT]&nbsp;<i>VG</i>|<i>LV</i><i>_new</i></dd></dl>
-<dl>
-<dd>[ <code>-l</code>|<code>--extents</code> <i>Number</i>[PERCENT] ]<br/>
- [ <code>-c</code>|<code>--chunksize</code> <i>Size</i>[k|UNIT] ]<br/>
- [ <code>-i</code>|<code>--stripes</code> <i>Number</i> ]<br/>
- [ <code>-I</code>|<code>--stripesize</code> <i>Size</i>[k|UNIT] ]<br/>
- [ <code>--poolmetadatasize</code> <i>Size</i>[m|UNIT] ]<br/>
- [ <code>--poolmetadataspare</code> <code>y</code>|<code>n</code> ]<br/>
- [ <code>--discards</code> <code>passdown</code>|<code>nopassdown</code>|<code>ignore</code> ]<br/>
- [ <code>--errorwhenfull</code> <code>y</code>|<code>n</code> ]<br/>
- [ COMMON_OPTIONS ]</dd></dl>
-<dl>
-<dd>[ <i>PV</i> &#8230; ]</dd></dl>
-<p> &#8211; </p>
-<p> Create a thin LV, first creating a thin pool for it<br/>
- (infers --type thin).<br/>
- Create a sparse snapshot of a virtual origin LV<br/>
- (infers --type snapshot).<br/>
- Chooses --type thin or --type snapshot according to<br/>
- config setting sparse_segtype_default. </p>
-<p> <code>lvcreate</code> <code>-L</code>|<code>--size</code> <i>Size</i>[m|UNIT] <code>-V</code>|<code>--virtualsize</code> <i>Size</i>[m|UNIT] <i>VG</i> </p>
-<dl>
-<dd>[ <code>-l</code>|<code>--extents</code> <i>Number</i>[PERCENT] ]<br/>
- [ <code>-s</code>|<code>--snapshot</code> ]<br/>
- [ <code>-c</code>|<code>--chunksize</code> <i>Size</i>[k|UNIT] ]<br/>
- [ <code>-i</code>|<code>--stripes</code> <i>Number</i> ]<br/>
- [ <code>-I</code>|<code>--stripesize</code> <i>Size</i>[k|UNIT] ]<br/>
- [ <code>--type</code> <code>snapshot</code> ]<br/>
- [ <code>--poolmetadatasize</code> <i>Size</i>[m|UNIT] ]<br/>
- [ <code>--poolmetadataspare</code> <code>y</code>|<code>n</code> ]<br/>
- [ <code>--discards</code> <code>passdown</code>|<code>nopassdown</code>|<code>ignore</code> ]<br/>
- [ <code>--errorwhenfull</code> <code>y</code>|<code>n</code> ]<br/>
- [ COMMON_OPTIONS ]</dd></dl>
-<dl>
-<dd>[ <i>PV</i> &#8230; ]</dd></dl>
-<p> &#8211; </p>
-<p> Create a cache LV, first creating a new origin LV,<br/>
- then combining it with the existing cache pool named<br/>
- by the --cachepool arg (variant, infers --type cache). </p>
-<p> <code>lvcreate</code> <code>-L</code>|<code>--size</code> <i>Size</i>[m|UNIT] <code>--cachepool</code> <i>LV</i><i>_cachepool</i> <i>VG</i> </p>
-<dl>
-<dd>[ <code>-l</code>|<code>--extents</code> <i>Number</i>[PERCENT] ]<br/>
- [ <code>-H</code>|<code>--cache</code> ]<br/>
- [ <code>-c</code>|<code>--chunksize</code> <i>Size</i>[k|UNIT] ]<br/>
- [ <code>-i</code>|<code>--stripes</code> <i>Number</i> ]<br/>
- [ <code>-I</code>|<code>--stripesize</code> <i>Size</i>[k|UNIT] ]<br/>
- [ <code>--type</code> <code>cache</code> ]<br/>
- [ <code>--cachemode</code> <code>writethrough</code>|<code>writeback</code>|<code>passthrough</code> ]<br/>
- [ <code>--cachepolicy</code> <i>String</i> ]<br/>
- [ <code>--cachesettings</code> <i>String</i> ]<br/>
- [ <code>--cachemetadataformat</code> <code>auto</code>|<code>1</code>|<code>2</code> ]<br/>
- [ COMMON_OPTIONS ]</dd></dl>
-<dl>
-<dd>[ <i>PV</i> &#8230; ]</dd></dl>
-<p> &#8211; </p>
-<p> Create a cache LV, first creating a new origin LV,<br/>
- then combining it with the existing cache pool named<br/>
- in the first arg (variant, also use --cachepool). </p>
-<p> <code>lvcreate</code> <code>--type</code> <code>cache</code> <code>-L</code>|<code>--size</code> <i>Size</i>[m|UNIT] <i>LV</i><i>_cachepool</i> </p>
-<dl>
-<dd>[ <code>-l</code>|<code>--extents</code> <i>Number</i>[PERCENT] ]<br/>
- [ <code>-H</code>|<code>--cache</code> ]<br/>
- [ <code>-c</code>|<code>--chunksize</code> <i>Size</i>[k|UNIT] ]<br/>
- [ <code>-i</code>|<code>--stripes</code> <i>Number</i> ]<br/>
- [ <code>-I</code>|<code>--stripesize</code> <i>Size</i>[k|UNIT] ]<br/>
- [ <code>--poolmetadatasize</code> <i>Size</i>[m|UNIT] ]<br/>
- [ <code>--poolmetadataspare</code> <code>y</code>|<code>n</code> ]<br/>
- [ <code>--cachemode</code> <code>writethrough</code>|<code>writeback</code>|<code>passthrough</code> ]<br/>
- [ <code>--cachepolicy</code> <i>String</i> ]<br/>
- [ <code>--cachesettings</code> <i>String</i> ]<br/>
- [ <code>--cachemetadataformat</code> <code>auto</code>|<code>1</code>|<code>2</code> ]<br/>
- [ COMMON_OPTIONS ]</dd></dl>
-<dl>
-<dd>[ <i>PV</i> &#8230; ]</dd></dl>
-<p> &#8211; </p>
-<p> When LV is a cache pool, create a cache LV,<br/>
- first creating a new origin LV, then combining it with<br/>
- the existing cache pool named in the first arg<br/>
- (variant, infers --type cache, also use --cachepool).<br/>
- When LV is not a cache pool, convert the specified LV<br/>
- to type cache after creating a new cache pool LV to use<br/>
- (use lvconvert). </p>
-<p> <code>lvcreate</code> <code>-H</code>|<code>--cache</code> <code>-L</code>|<code>--size</code> <i>Size</i>[m|UNIT] <i>LV</i> </p>
-<dl>
-<dd>[ <code>-l</code>|<code>--extents</code> <i>Number</i>[PERCENT] ]<br/>
- [ <code>-c</code>|<code>--chunksize</code> <i>Size</i>[k|UNIT] ]<br/>
- [ <code>-i</code>|<code>--stripes</code> <i>Number</i> ]<br/>
- [ <code>-I</code>|<code>--stripesize</code> <i>Size</i>[k|UNIT] ]<br/>
- [ <code>--cachemode</code> <code>writethrough</code>|<code>writeback</code>|<code>passthrough</code> ]<br/>
- [ <code>--cachepolicy</code> <i>String</i> ]<br/>
- [ <code>--cachesettings</code> <i>String</i> ]<br/>
- [ <code>--cachemetadataformat</code> <code>auto</code>|<code>1</code>|<code>2</code> ]<br/>
- [ <code>--poolmetadatasize</code> <i>Size</i>[m|UNIT] ]<br/>
- [ <code>--poolmetadataspare</code> <code>y</code>|<code>n</code> ]<br/>
- [ COMMON_OPTIONS ]</dd></dl>
-<dl>
-<dd>[ <i>PV</i> &#8230; ]</dd></dl>
-<p> &#8211;</p>
-<h2>Examples</h2>
-<p>Create a striped LV with 3 stripes, a stripe size of 8KiB and a size of 100MiB. The LV name is chosen by lvcreate.<br/>
- <code>lvcreate -i 3 -I 8 -L 100m vg00</code> </p>
-<p> Create a raid1 LV with two images, and a useable size of 500 MiB. This operation requires two devices, one for each mirror image. RAID metadata (superblock and bitmap) is also included on the two devices.<br/>
- <code>lvcreate --type raid1 -m1 -L 500m -n mylv vg00</code> </p>
-<p> Create a mirror LV with two images, and a useable size of 500 MiB. This operation requires three devices: two for mirror images and one for a disk log.<br/>
- <code>lvcreate --type mirror -m1 -L 500m -n mylv vg00</code> </p>
-<p> Create a mirror LV with 2 images, and a useable size of 500 MiB. This operation requires 2 devices because the log is in memory.<br/>
- <code>lvcreate --type mirror -m1 --mirrorlog core -L 500m -n mylv vg00</code> </p>
-<p> Create a copy-on-write snapshot of an LV:<br/>
- <code>lvcreate --snapshot --size 100m --name mysnap vg00/mylv</code> </p>
-<p> Create a copy-on-write snapshot with a size sufficient for overwriting 20% of the size of the original LV.<br/>
- <code>lvcreate -s -l 20%ORIGIN -n mysnap vg00/mylv</code> </p>
-<p> Create a sparse LV with 1TiB of virtual space, and actual space just under 100MiB.<br/>
- <code>lvcreate --snapshot --virtualsize 1t --size 100m --name mylv vg00</code> </p>
-<p> Create a linear LV with a usable size of 64MiB on specific physical extents.<br/>
- <code>lvcreate -L 64m -n mylv vg00 /dev/sda:0-7 /dev/sdb:0-7</code> </p>
-<p> Create a RAID5 LV with a usable size of 5GiB, 3 stripes, a stripe size of 64KiB, using a total of 4 devices (including one for parity).<br/>
- <code>lvcreate --type raid5 -L 5G -i 3 -I 64 -n mylv vg00</code> </p>
-<p> Create a RAID5 LV using all of the free space in the VG and spanning all the PVs in the VG (note that the command will fail if there are more than 8 PVs in the VG, in which case <code>-i 7</code> must be used to get to the current maximum of 8 devices including parity for RaidLVs).<br/>
- <code>lvcreate --config allocation/raid_stripe_all_devices=1</code></p>
-<dl>
-<dd><code>--type raid5 -l 100%FREE -n mylv vg00</code></dd></dl>
-<p> Create RAID10 LV with a usable size of 5GiB, using 2 stripes, each on a two-image mirror. (Note that the <code>-i</code> and <code>-m</code> arguments behave differently: <code>-i</code> specifies the total number of stripes, but <code>-m</code> specifies the number of images in addition to the first image).<br/>
- <code>lvcreate --type raid10 -L 5G -i 2 -m 1 -n mylv vg00</code> </p>
-<p> Create a 1TiB thin LV mythin, with 256GiB thinpool tpool0 in vg00.<br/>
- <code>lvcreate --T --size 256G --name mythin vg00/tpool0</code> </p>
-<p> Create a 1TiB thin LV, first creating a new thin pool for it, where the thin pool has 100MiB of space, uses 2 stripes, has a 64KiB stripe size, and 256KiB chunk size.<br/>
- <code>lvcreate --type thin --name mylv --thinpool mypool</code></p>
-<dl>
-<dd><code>-V 1t -L 100m -i 2 -I 64 -c 256 vg00</code></dd></dl>
-<p> Create a thin snapshot of a thin LV (the size option must not be used, otherwise a copy-on-write snapshot would be created).<br/>
- <code>lvcreate --snapshot --name mysnap vg00/thinvol</code> </p>
-<p> Create a thin snapshot of the read-only inactive LV named &quot;origin&quot; which becomes an external origin for the thin snapshot LV.<br/>
- <code>lvcreate --snapshot --name mysnap --thinpool mypool vg00/origin</code> </p>
-<p> Create a cache pool from a fast physical device. The cache pool can then be used to cache an LV.<br/>
- <code>lvcreate --type cache-pool -L 1G -n my_cpool vg00 /dev/fast1</code> </p>
-<p> Create a cache LV, first creating a new origin LV on a slow physical device, then combining the new origin LV with an existing cache pool.<br/>
- <code>lvcreate --type cache --cachepool my_cpool</code></p>
-<dl>
-<dd><code>-L 100G -n mylv vg00 /dev/slow1</code></dd></dl>
-<p> Create a VDO LV vdo0 with VDOPoolLV size of 10GiB and name vpool1.<br/>
- <code>lvcreate --vdo --size 10G --name vdo0 vg00/vpool1</code></p>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/8-lvm/">lvm</a></code>(8) <code><a href="/docs/linux/man/5-lvm-conf/">lvm.conf</a></code>(5) <code><a href="/docs/linux/man/8-lvmconfig/">lvmconfig</a></code>(8) <code><a href="/docs/linux/man/8-pvchange/">pvchange</a></code>(8) <code><a href="/docs/linux/man/8-pvck/">pvck</a></code>(8) <code><a href="/docs/linux/man/8-pvcreate/">pvcreate</a></code>(8) <code><a href="/docs/linux/man/8-pvdisplay/">pvdisplay</a></code>(8) <code><a href="/docs/linux/man/8-pvmove/">pvmove</a></code>(8) <code><a href="/docs/linux/man/8-pvremove/">pvremove</a></code>(8) <code><a href="/docs/linux/man/8-pvresize/">pvresize</a></code>(8) <code><a href="/docs/linux/man/8-pvs/">pvs</a></code>(8) <code><a href="/docs/linux/man/8-pvscan/">pvscan</a></code>(8) <code><a href="/docs/linux/man/8-vgcfgbackup/">vgcfgbackup</a></code>(8) <code><a href="/docs/linux/man/8-vgcfgrestore/">vgcfgrestore</a></code>(8) <code><a href="/docs/linux/man/8-vgchange/">vgchange</a></code>(8) <code><a href="/docs/linux/man/8-vgck/">vgck</a></code>(8) <code><a href="/docs/linux/man/8-vgcreate/">vgcreate</a></code>(8) <code><a href="/docs/linux/man/8-vgconvert/">vgconvert</a></code>(8) <code><a href="/docs/linux/man/8-vgdisplay/">vgdisplay</a></code>(8) <code><a href="/docs/linux/man/8-vgexport/">vgexport</a></code>(8) <code><a href="/docs/linux/man/8-vgextend/">vgextend</a></code>(8) <code><a href="/docs/linux/man/8-vgimport/">vgimport</a></code>(8) <code><a href="/docs/linux/man/8-vgimportclone/">vgimportclone</a></code>(8) <code><a href="/docs/linux/man/8-vgmerge/">vgmerge</a></code>(8) <code><a href="/docs/linux/man/8-vgmknodes/">vgmknodes</a></code>(8) <code><a href="/docs/linux/man/8-vgreduce/">vgreduce</a></code>(8) <code><a href="/docs/linux/man/8-vgremove/">vgremove</a></code>(8) <code><a href="/docs/linux/man/8-vgrename/">vgrename</a></code>(8) <code><a href="/docs/linux/man/8-vgs/">vgs</a></code>(8) <code><a href="/docs/linux/man/8-vgscan/">vgscan</a></code>(8) <code><a href="/docs/linux/man/8-vgsplit/">vgsplit</a></code>(8) <code><a href="/docs/linux/man/8-lvcreate/">lvcreate</a></code>(8) <code><a href="/docs/linux/man/8-lvchange/">lvchange</a></code>(8) <code><a href="/docs/linux/man/8-lvconvert/">lvconvert</a></code>(8) <code><a href="/docs/linux/man/8-lvdisplay/">lvdisplay</a></code>(8) <code><a href="/docs/linux/man/8-lvextend/">lvextend</a></code>(8) <code><a href="/docs/linux/man/8-lvreduce/">lvreduce</a></code>(8) <code><a href="/docs/linux/man/8-lvremove/">lvremove</a></code>(8) <code><a href="/docs/linux/man/8-lvrename/">lvrename</a></code>(8) <code><a href="/docs/linux/man/8-lvresize/">lvresize</a></code>(8) <code><a href="/docs/linux/man/8-lvs/">lvs</a></code>(8) <code><a href="/docs/linux/man/8-lvscan/">lvscan</a></code>(8) <code><a href="/docs/linux/man/8-lvm-fullreport/">lvm-fullreport</a></code>(8) <code><a href="/docs/linux/man/8-lvm-lvpoll/">lvm-lvpoll</a></code>(8) <code><a href="/docs/linux/man/8-lvm2-activation-generator/">lvm2-activation-generator</a></code>(8) <code><a href="/docs/linux/man/8-blkdeactivate/">blkdeactivate</a></code>(8) <code><a href="/docs/linux/man/8-lvmdump/">lvmdump</a></code>(8) <code><a href="/docs/linux/man/8-dmeventd/">dmeventd</a></code>(8) <code><a href="/docs/linux/man/8-lvmpolld/">lvmpolld</a></code>(8) <code><a href="/docs/linux/man/8-lvmlockd/">lvmlockd</a></code>(8) <code><a href="/docs/linux/man/8-lvmlockctl/">lvmlockctl</a></code>(8) <code><a href="/docs/linux/man/8-cmirrord/">cmirrord</a></code>(8) <code>lvmdbusd</code>(8) <code><a href="/docs/linux/man/7-lvmsystemid/">lvmsystemid</a></code>(7) <code><a href="/docs/linux/man/7-lvmreport/">lvmreport</a></code>(7) <code><a href="/docs/linux/man/7-lvmraid/">lvmraid</a></code>(7) <code><a href="/docs/linux/man/7-lvmthin/">lvmthin</a></code>(7) <code><a href="/docs/linux/man/7-lvmcache/">lvmcache</a></code>(7) </p>
+<p>lvcreate – Create a logical volume</p> <h2>SYNOPSIS</h2>
+<p>lvcreate option_args position_args [ option_args ] [ position_args ]</p><p>-a|--activate y|n|ay --addtag Tag --alloc contiguous|cling|cling_by_tags|normal|anywhere|inherit -A|--autobackup y|n -H|--cache --cachedevice PV --cachemetadataformat auto|1|2 --cachemode writethrough|writeback|passthrough --cachepolicy String --cachepool LV --cachesettings String --cachesize Size[m|UNIT] --cachevol LV -c|--chunksize Size[k|UNIT] --commandprofile String --compression y|n --config String -C|--contiguous y|n -d|--debug --deduplication y|n --devices PV --devicesfile String --discards passdown|nopassdown|ignore --driverloaded y|n --errorwhenfull y|n -l|--extents Number[PERCENT] -h|--help -K|--ignoreactivationskip --ignoremonitoring --integritysettings String --journal String --lockopt String --longhelp -j|--major Number --[raid]maxrecoveryrate Size[k|UNIT] --metadataprofile String --minor Number --[raid]minrecoveryrate Size[k|UNIT] --mirrorlog core|disk -m|--mirrors Number --monitor y|n -n|--name String --nohints --nolocking --nosync --noudevsync -p|--permission rw|r -M|--persistent y|n --pooldatavdo y|n --poolmetadatasize Size[m|UNIT] --poolmetadataspare y|n --profile String -q|--quiet --raidintegrity y|n --raidintegrityblocksize Number --raidintegritymode String -r|--readahead auto|none|Number -R|--regionsize Size[m|UNIT] --reportformat basic|json|json_std -k|--setactivationskip y|n --setautoactivation y|n -L|--size Size[m|UNIT] -s|--snapshot -i|--stripes Number -I|--stripesize Size[k|UNIT] -t|--test -T|--thin --thinpool LV --type linear|striped|snapshot|raid|mirror|thin|thin-pool|vdo|vdo-pool|cache|cache-pool|writecache --vdo --vdopool LV --vdosettings String -v|--verbose --version -V|--virtualsize Size[m|UNIT] -W|--wipesignatures y|n -y|--yes -Z|--zero y|n</p><h2>DESCRIPTION</h2>
+<p>lvcreate creates a new LV in a VG. For standard LVs, this requires allocating logical extents from the VG's free physical extents. If there is not enough free space, the VG can be extended with other PVs (<b><a href="/docs/linux/man/8-vgextend/">vgextend</a></b>(8)), or existing LVs can be reduced or removed (<b><a href="/docs/linux/man/8-lvremove/">lvremove</a></b>(8), <b><a href="/docs/linux/man/8-lvreduce/">lvreduce</a></b>(8)).</p>
+<p>To control which PVs a new LV will use, specify one or more PVs as position args at the end of the command line. lvcreate will allocate physical extents only from the specified PVs.</p>
+<p>lvcreate can also create snapshots of existing LVs, e.g. for backup purposes. The data in a new snapshot LV represents the content of the original LV from the time the snapshot was created.</p>
+<p>RAID LVs can be created by specifying an LV type when creating the LV (see <b><a href="/docs/linux/man/7-lvmraid/">lvmraid</a></b>(7)). Different RAID levels require different numbers of unique PVs be available in the VG for allocation.</p>
+<p>Thin pools (for thin provisioning) and cache pools (for caching) are represented by special LVs with types thin-pool and cache-pool (see <b><a href="/docs/linux/man/7-lvmthin/">lvmthin</a></b>(7) and <b><a href="/docs/linux/man/7-lvmcache/">lvmcache</a></b>(7)). The pool LVs are not usable as standard block devices, but the LV names act as references to the pools.</p>
+<p>Thin LVs are thinly provisioned from a thin pool, and are created with a virtual size rather than a physical size. A cache LV is the combination of a standard LV with a cache pool, used to cache active portions of the LV to improve performance.</p>
+<p>VDO LVs are also provisioned volumes from a VDO pool, and are created with a virtual size rather than a physical size (see <b><a href="/docs/linux/man/7-lvmvdo/">lvmvdo</a></b>(7)).</p> <h3>Usage notes</h3>
+<p>In the usage section below, <b>--size</b> <i>Size</i> can be replaced with <b>--extents</b> <i>Number</i>. See descriptions in the options section.</p>
+<p>In the usage section below, <b>--name</b> is omitted from the required options, even though it is typically used. When the name is not specified, a new LV name is generated with the &quot;lvol&quot; prefix and a unique numeric suffix.</p>
+<p>In the usage section below, when creating a pool and the name is omitted the new LV pool name is generated with the &quot;vpool&quot; for vdo-pools for prefix and a unique numeric suffix.</p>
+<p>Pool name can be specified together with <i>VG</i> name i.e.: vg00/mythinpool.</p> <h2>USAGE</h2>
+<p>Create a linear LV. <br/>
+</p>
+<p><b>lvcreate</b> <b>-L</b>|<b>--size</b> <i>Size</i>[m|UNIT] <i>VG</i> <br/>
+</p>
+<p>[ <b>--type linear</b> ] (implied) [ <b>-l</b>|<b>--extents</b> <i>Number</i>[PERCENT] ]
+<br/>
+[ COMMON_OPTIONS ]</p>
+<p>[ <i>PV</i> ... ]</p>
+<p>—</p>
+<p>Create a striped LV. <br/>
+</p>
+<p><b>lvcreate</b> <b>-i</b>|<b>--stripes</b> <i>Number</i> <b>-L</b>|<b>--size</b> <i>Size</i>[m|UNIT] <i>VG</i> <br/>
+</p>
+<p>[ <b>--type striped</b> ] (implied) [ <b>-l</b>|<b>--extents</b> <i>Number</i>[PERCENT] ]
+<br/>
+[ <b>-I</b>|<b>--stripesize</b> <i>Size</i>[k|UNIT] ]
+<br/>
+[ COMMON_OPTIONS ]</p>
+<p>[ <i>PV</i> ... ]</p>
+<p>—</p>
+<p>Create a raid1 or mirror LV. <br/>
+</p>
+<p><b>lvcreate</b> <b>-m</b>|<b>--mirrors</b> <i>Number</i> <b>-L</b>|<b>--size</b> <i>Size</i>[m|UNIT] <i>VG</i> <br/>
+</p>
+<p>[ <b>--type raid1</b>|<b>mirror</b> ] (implied) [ <b>-l</b>|<b>--extents</b> <i>Number</i>[PERCENT] ]
+<br/>
+[ <b>-I</b>|<b>--stripesize</b> <i>Size</i>[k|UNIT] ]
+<br/>
+[ <b>-R</b>|<b>--regionsize</b> <i>Size</i>[m|UNIT] ]
+<br/>
+[ <b>--mirrorlog</b> <b>core</b>|<b>disk</b> ]
+<br/>
+[ <b>--</b>[<b>raid</b>]<b>minrecoveryrate</b> <i>Size</i>[k|UNIT] ]
+<br/>
+[ <b>--</b>[<b>raid</b>]<b>maxrecoveryrate</b> <i>Size</i>[k|UNIT] ]
+<br/>
+[ <b>--raidintegrity</b> <b>y</b>|<b>n</b> ]
+<br/>
+[ <b>--raidintegritymode</b> <i>String</i> ]
+<br/>
+[ <b>--raidintegrityblocksize</b> <i>Number</i> ]
+<br/>
+[ <b>--integritysettings</b> <i>String</i> ]
+<br/>
+[ COMMON_OPTIONS ]</p>
+<p>[ <i>PV</i> ... ]</p>
+<p>—</p>
+<p>Create a raid LV (a specific raid level must be used, e.g. raid1). <br/>
+</p>
+<p><b>lvcreate</b> <b>--type</b> <b>raid</b> <b>-L</b>|<b>--size</b> <i>Size</i>[m|UNIT] <i>VG</i> <br/>
+</p>
+<p>[ <b>-l</b>|<b>--extents</b> <i>Number</i>[PERCENT] ]
+<br/>
+[ <b>-m</b>|<b>--mirrors</b> <i>Number</i> ]
+<br/>
+[ <b>-i</b>|<b>--stripes</b> <i>Number</i> ]
+<br/>
+[ <b>-I</b>|<b>--stripesize</b> <i>Size</i>[k|UNIT] ]
+<br/>
+[ <b>-R</b>|<b>--regionsize</b> <i>Size</i>[m|UNIT] ]
+<br/>
+[ <b>--</b>[<b>raid</b>]<b>minrecoveryrate</b> <i>Size</i>[k|UNIT] ]
+<br/>
+[ <b>--</b>[<b>raid</b>]<b>maxrecoveryrate</b> <i>Size</i>[k|UNIT] ]
+<br/>
+[ <b>--raidintegrity</b> <b>y</b>|<b>n</b> ]
+<br/>
+[ <b>--raidintegritymode</b> <i>String</i> ]
+<br/>
+[ <b>--raidintegrityblocksize</b> <i>Number</i> ]
+<br/>
+[ <b>--integritysettings</b> <i>String</i> ]
+<br/>
+[ COMMON_OPTIONS ]</p>
+<p>[ <i>PV</i> ... ]</p>
+<p>—</p>
+<p>Create a raid10 LV. <br/>
+</p>
+<p><b>lvcreate</b> <b>-m</b>|<b>--mirrors</b> <i>Number</i> <b>-i</b>|<b>--stripes</b> <i>Number</i></p>
+<p><br/> <b>-L</b>|<b>--size</b> <i>Size</i>[m|UNIT] <i>VG</i></p><p>[ <b>--type raid10</b> ] (implied) [ <b>-l</b>|<b>--extents</b> <i>Number</i>[PERCENT] ]
+<br/>
+[ <b>-I</b>|<b>--stripesize</b> <i>Size</i>[k|UNIT] ]
+<br/>
+[ <b>-R</b>|<b>--regionsize</b> <i>Size</i>[m|UNIT] ]
+<br/>
+[ <b>--</b>[<b>raid</b>]<b>minrecoveryrate</b> <i>Size</i>[k|UNIT] ]
+<br/>
+[ <b>--</b>[<b>raid</b>]<b>maxrecoveryrate</b> <i>Size</i>[k|UNIT] ]
+<br/>
+[ <b>--raidintegrity</b> <b>y</b>|<b>n</b> ]
+<br/>
+[ <b>--raidintegritymode</b> <i>String</i> ]
+<br/>
+[ <b>--raidintegrityblocksize</b> <i>Number</i> ]
+<br/>
+[ <b>--integritysettings</b> <i>String</i> ]
+<br/>
+[ COMMON_OPTIONS ]</p>
+<p>[ <i>PV</i> ... ]</p>
+<p>—</p>
+<p>Create a COW snapshot LV of an origin LV. <br/>
+</p>
+<p><b>lvcreate</b> <b>-s</b>|<b>--snapshot</b> <b>-L</b>|<b>--size</b> <i>Size</i>[m|UNIT] <i>LV</i> <br/>
+</p>
+<p>[ <b>--type snapshot</b> ] (implied) [ <b>-l</b>|<b>--extents</b> <i>Number</i>[PERCENT] ]
+<br/>
+[ <b>-i</b>|<b>--stripes</b> <i>Number</i> ]
+<br/>
+[ <b>-I</b>|<b>--stripesize</b> <i>Size</i>[k|UNIT] ]
+<br/>
+[ <b>-c</b>|<b>--chunksize</b> <i>Size</i>[k|UNIT] ]
+<br/>
+[ COMMON_OPTIONS ]</p>
+<p>[ <i>PV</i> ... ]</p>
+<p>—</p>
+<p>Create a thin pool. <br/>
+</p>
+<p><b>lvcreate</b> <b>--type</b> <b>thin-pool</b> <b>-L</b>|<b>--size</b> <i>Size</i>[m|UNIT] <i>VG</i> <br/>
+</p>
+<p>[ <b>-l</b>|<b>--extents</b> <i>Number</i>[PERCENT] ]
+<br/>
+[ <b>-i</b>|<b>--stripes</b> <i>Number</i> ]
+<br/>
+[ <b>-I</b>|<b>--stripesize</b> <i>Size</i>[k|UNIT] ]
+<br/>
+[ <b>-T</b>|<b>--thin</b> ]
+<br/>
+[ <b>-c</b>|<b>--chunksize</b> <i>Size</i>[k|UNIT] ]
+<br/>
+[ <b>--thinpool</b> <i>LV</i><i>_new</i> ]
+<br/>
+[ <b>--discards</b> <b>passdown</b>|<b>nopassdown</b>|<b>ignore</b> ]
+<br/>
+[ <b>--errorwhenfull</b> <b>y</b>|<b>n</b> ]
+<br/>
+[ <b>--pooldatavdo</b> <b>y</b>|<b>n</b> ]
+<br/>
+[ <b>--compression</b> <b>y</b>|<b>n</b> ]
+<br/>
+[ <b>--deduplication</b> <b>y</b>|<b>n</b> ]
+<br/>
+[ <b>--vdosettings</b> <i>String</i> ]
+<br/>
+[ <b>--poolmetadatasize</b> <i>Size</i>[m|UNIT] ]
+<br/>
+[ <b>--poolmetadataspare</b> <b>y</b>|<b>n</b> ]
+<br/>
+[ COMMON_OPTIONS ]</p>
+<p>[ <i>PV</i> ... ]</p>
+<p>—</p>
+<p>Create a cache pool. <br/>
+</p>
+<p><b>lvcreate</b> <b>--type</b> <b>cache-pool</b> <b>-L</b>|<b>--size</b> <i>Size</i>[m|UNIT] <i>VG</i> <br/>
+</p>
+<p>[ <b>-l</b>|<b>--extents</b> <i>Number</i>[PERCENT] ]
+<br/>
+[ <b>-i</b>|<b>--stripes</b> <i>Number</i> ]
+<br/>
+[ <b>-I</b>|<b>--stripesize</b> <i>Size</i>[k|UNIT] ]
+<br/>
+[ <b>-H</b>|<b>--cache</b> ]
+<br/>
+[ <b>-c</b>|<b>--chunksize</b> <i>Size</i>[k|UNIT] ]
+<br/>
+[ <b>--cachemode</b> <b>writethrough</b>|<b>writeback</b>|<b>passthrough</b> ]
+<br/>
+[ <b>--cachepolicy</b> <i>String</i> ]
+<br/>
+[ <b>--cachesettings</b> <i>String</i> ]
+<br/>
+[ <b>--cachemetadataformat</b> <b>auto</b>|<b>1</b>|<b>2</b> ]
+<br/>
+[ <b>--poolmetadatasize</b> <i>Size</i>[m|UNIT] ]
+<br/>
+[ <b>--poolmetadataspare</b> <b>y</b>|<b>n</b> ]
+<br/>
+[ COMMON_OPTIONS ]</p>
+<p>[ <i>PV</i> ... ]</p>
+<p>—</p>
+<p>Create a thin LV in a thin pool. <br/>
+</p>
+<p><b>lvcreate</b> <b>-V</b>|<b>--virtualsize</b> <i>Size</i>[m|UNIT] <b>--thinpool</b> <i>LV</i> <i>VG</i> <br/>
+</p>
+<p>[ <b>--type thin</b> ] (implied)
+<br/>
+[ <b>-T</b>|<b>--thin</b> ]
+<br/>
+[ COMMON_OPTIONS ]</p>
+<p>—</p>
+<p>Create a thin LV that is a snapshot of an existing thin LV. <br/>
+</p>
+<p><b>lvcreate</b> <b>-s</b>|<b>--snapshot</b> <i>LV1</i> <br/>
+</p>
+<p>[ <b>--type thin</b> ] (implied)
+<br/>
+[ COMMON_OPTIONS ]</p>
+
+<p>LV1 types: thin</p>
+<p>—</p>
+<p>Create a thin LV that is a snapshot of an external origin LV. <br/>
+</p>
+<p><b>lvcreate</b> <b>--type</b> <b>thin</b> <b>--thinpool</b> <i>LV</i> <i>LV</i> <br/>
+</p>
+<p>[ <b>-T</b>|<b>--thin</b> ]
+<br/>
+[ COMMON_OPTIONS ]</p>
+<p>—</p>
+<p>Create a LV that returns VDO when used. <br/>
+</p>
+<p><b>lvcreate</b> <b>--type</b> <b>vdo</b> <b>-L</b>|<b>--size</b> <i>Size</i>[m|UNIT] <i>VG</i> <br/>
+</p>
+<p>[ <b>-l</b>|<b>--extents</b> <i>Number</i>[PERCENT] ]
+<br/>
+[ <b>-i</b>|<b>--stripes</b> <i>Number</i> ]
+<br/>
+[ <b>-I</b>|<b>--stripesize</b> <i>Size</i>[k|UNIT] ]
+<br/>
+[ <b>-V</b>|<b>--virtualsize</b> <i>Size</i>[m|UNIT] ]
+<br/>
+[ <b>--vdo</b> ]
+<br/>
+[ <b>--vdopool</b> <i>LV</i><i>_new</i> ]
+<br/>
+[ <b>--compression</b> <b>y</b>|<b>n</b> ]
+<br/>
+[ <b>--deduplication</b> <b>y</b>|<b>n</b> ]
+<br/>
+[ <b>--vdosettings</b> <i>String</i> ]
+<br/>
+[ COMMON_OPTIONS ]</p>
+<p>[ <i>PV</i> ... ]</p>
+<p>—</p>
+<p>Create a new LV, then attach the specified cachepool <br/> which converts the new LV to type cache. <br/>
+</p>
+<p><b>lvcreate</b> <b>--type</b> <b>cache</b> <b>-L</b>|<b>--size</b> <i>Size</i>[m|UNIT]</p>
+<p><br/> <b>--cachepool</b> <i>LV</i> <i>VG</i></p><p>[ <b>-l</b>|<b>--extents</b> <i>Number</i>[PERCENT] ]
+<br/>
+[ <b>-i</b>|<b>--stripes</b> <i>Number</i> ]
+<br/>
+[ <b>-I</b>|<b>--stripesize</b> <i>Size</i>[k|UNIT] ]
+<br/>
+[ <b>-H</b>|<b>--cache</b> ]
+<br/>
+[ <b>-c</b>|<b>--chunksize</b> <i>Size</i>[k|UNIT] ]
+<br/>
+[ <b>--cachemode</b> <b>writethrough</b>|<b>writeback</b>|<b>passthrough</b> ]
+<br/>
+[ <b>--cachepolicy</b> <i>String</i> ]
+<br/>
+[ <b>--cachesettings</b> <i>String</i> ]
+<br/>
+[ <b>--cachemetadataformat</b> <b>auto</b>|<b>1</b>|<b>2</b> ]
+<br/>
+[ <b>--poolmetadatasize</b> <i>Size</i>[m|UNIT] ]
+<br/>
+[ <b>--poolmetadataspare</b> <b>y</b>|<b>n</b> ]
+<br/>
+[ COMMON_OPTIONS ]</p>
+<p>[ <i>PV</i> ... ]</p>
+<p>—</p>
+<p>Create a new LV, then attach the specified cachevol <br/> which converts the new LV to type cache. <br/>
+</p>
+<p><b>lvcreate</b> <b>--type</b> <b>cache</b> <b>-L</b>|<b>--size</b> <i>Size</i>[m|UNIT]</p>
+<p><br/> <b>--cachevol</b> <i>LV</i> <i>VG</i></p><p>[ <b>-l</b>|<b>--extents</b> <i>Number</i>[PERCENT] ]
+<br/>
+[ <b>-i</b>|<b>--stripes</b> <i>Number</i> ]
+<br/>
+[ <b>-I</b>|<b>--stripesize</b> <i>Size</i>[k|UNIT] ]
+<br/>
+[ <b>-c</b>|<b>--chunksize</b> <i>Size</i>[k|UNIT] ]
+<br/>
+[ <b>--cachemode</b> <b>writethrough</b>|<b>writeback</b>|<b>passthrough</b> ]
+<br/>
+[ <b>--cachepolicy</b> <i>String</i> ]
+<br/>
+[ <b>--cachesettings</b> <i>String</i> ]
+<br/>
+[ <b>--cachemetadataformat</b> <b>auto</b>|<b>1</b>|<b>2</b> ]
+<br/>
+[ COMMON_OPTIONS ]</p>
+<p>[ <i>PV</i> ... ]</p>
+<p>—</p>
+<p>Create a new LV, then attach a cachevol created from <br/> the specified cache device, which converts the <br/> new LV to type cache. <br/>
+</p>
+<p><b>lvcreate</b> <b>--type</b> <b>cache</b> <b>-L</b>|<b>--size</b> <i>Size</i>[m|UNIT]</p>
+<p><br/> <b>--cachedevice</b> <i>PV</i> <i>VG</i></p><p>[ <b>-l</b>|<b>--extents</b> <i>Number</i>[PERCENT] ]
+<br/>
+[ <b>-i</b>|<b>--stripes</b> <i>Number</i> ]
+<br/>
+[ <b>-I</b>|<b>--stripesize</b> <i>Size</i>[k|UNIT] ]
+<br/>
+[ <b>-c</b>|<b>--chunksize</b> <i>Size</i>[k|UNIT] ]
+<br/>
+[ <b>--cachesize</b> <i>Size</i>[m|UNIT] ]
+<br/>
+[ <b>--cachemode</b> <b>writethrough</b>|<b>writeback</b>|<b>passthrough</b> ]
+<br/>
+[ <b>--cachepolicy</b> <i>String</i> ]
+<br/>
+[ <b>--cachesettings</b> <i>String</i> ]
+<br/>
+[ <b>--cachemetadataformat</b> <b>auto</b>|<b>1</b>|<b>2</b> ]
+<br/>
+[ COMMON_OPTIONS ]</p>
+<p>[ <i>PV</i> ... ]</p>
+<p>—</p>
+<p>Create a new LV, then attach the specified cachevol <br/> which converts the new LV to type writecache. <br/>
+</p>
+<p><b>lvcreate</b> <b>--type</b> <b>writecache</b> <b>-L</b>|<b>--size</b> <i>Size</i>[m|UNIT]</p>
+<p><br/> <b>--cachevol</b> <i>LV</i> <i>VG</i></p><p>[ <b>-l</b>|<b>--extents</b> <i>Number</i>[PERCENT] ]
+<br/>
+[ <b>-i</b>|<b>--stripes</b> <i>Number</i> ]
+<br/>
+[ <b>-I</b>|<b>--stripesize</b> <i>Size</i>[k|UNIT] ]
+<br/>
+[ <b>--cachesettings</b> <i>String</i> ]
+<br/>
+[ COMMON_OPTIONS ]</p>
+<p>[ <i>PV</i> ... ]</p>
+<p>—</p>
+<p>Create a new LV, then attach a cachevol created from <br/> the specified cache device, which converts the <br/> new LV to type writecache. <br/>
+</p>
+<p><b>lvcreate</b> <b>--type</b> <b>writecache</b> <b>-L</b>|<b>--size</b> <i>Size</i>[m|UNIT]</p>
+<p><br/> <b>--cachedevice</b> <i>PV</i> <i>VG</i></p><p>[ <b>-l</b>|<b>--extents</b> <i>Number</i>[PERCENT] ]
+<br/>
+[ <b>-i</b>|<b>--stripes</b> <i>Number</i> ]
+<br/>
+[ <b>-I</b>|<b>--stripesize</b> <i>Size</i>[k|UNIT] ]
+<br/>
+[ <b>--cachesize</b> <i>Size</i>[m|UNIT] ]
+<br/>
+[ <b>--cachesettings</b> <i>String</i> ]
+<br/>
+[ COMMON_OPTIONS ]</p>
+<p>[ <i>PV</i> ... ]</p>
+<p>—</p>
+<p>Common options for command:</p>
+<p>[ <b>-a</b>|<b>--activate</b> <b>y</b>|<b>n</b>|<b>ay</b> ]
+<br/>
+[ <b>-A</b>|<b>--autobackup</b> <b>y</b>|<b>n</b> ]
+<br/>
+[ <b>-C</b>|<b>--contiguous</b> <b>y</b>|<b>n</b> ]
+<br/>
+[ <b>-K</b>|<b>--ignoreactivationskip</b> ]
+<br/>
+[ <b>-j</b>|<b>--major</b> <i>Number</i> ]
+<br/>
+[ <b>-n</b>|<b>--name</b> <i>String</i> ]
+<br/>
+[ <b>-p</b>|<b>--permission</b> <b>rw</b>|<b>r</b> ]
+<br/>
+[ <b>-M</b>|<b>--persistent</b> <b>y</b>|<b>n</b> ]
+<br/>
+[ <b>-r</b>|<b>--readahead</b> <b>auto</b>|<b>none</b>|<i>Number</i> ]
+<br/>
+[ <b>-k</b>|<b>--setactivationskip</b> <b>y</b>|<b>n</b> ]
+<br/>
+[ <b>-W</b>|<b>--wipesignatures</b> <b>y</b>|<b>n</b> ]
+<br/>
+[ <b>-Z</b>|<b>--zero</b> <b>y</b>|<b>n</b> ]
+<br/>
+[ <b>--addtag</b> <i>Tag</i> ]
+<br/>
+[ <b>--alloc</b> <b>contiguous</b>|<b>cling</b>|<b>cling_by_tags</b>|<b>normal</b>|<b>anywhere</b>|<b>inherit</b> ]
+<br/>
+[ <b>--ignoremonitoring</b> ]
+<br/>
+[ <b>--metadataprofile</b> <i>String</i> ]
+<br/>
+[ <b>--minor</b> <i>Number</i> ]
+<br/>
+[ <b>--monitor</b> <b>y</b>|<b>n</b> ]
+<br/>
+[ <b>--nosync</b> ]
+<br/>
+[ <b>--noudevsync</b> ]
+<br/>
+[ <b>--reportformat</b> <b>basic</b>|<b>json</b>|<b>json_std</b> ]
+<br/>
+[ <b>--setautoactivation</b> <b>y</b>|<b>n</b> ]</p>
+<p>Common options for lvm:</p>
+<p>[ <b>-d</b>|<b>--debug</b> ]
+<br/>
+[ <b>-h</b>|<b>--help</b> ]
+<br/>
+[ <b>-q</b>|<b>--quiet</b> ]
+<br/>
+[ <b>-t</b>|<b>--test</b> ]
+<br/>
+[ <b>-v</b>|<b>--verbose</b> ]
+<br/>
+[ <b>-y</b>|<b>--yes</b> ]
+<br/>
+[ <b>--commandprofile</b> <i>String</i> ]
+<br/>
+[ <b>--config</b> <i>String</i> ]
+<br/>
+[ <b>--devices</b> <i>PV</i> ]
+<br/>
+[ <b>--devicesfile</b> <i>String</i> ]
+<br/>
+[ <b>--driverloaded</b> <b>y</b>|<b>n</b> ]
+<br/>
+[ <b>--journal</b> <i>String</i> ]
+<br/>
+[ <b>--lockopt</b> <i>String</i> ]
+<br/>
+[ <b>--longhelp</b> ]
+<br/>
+[ <b>--nohints</b> ]
+<br/>
+[ <b>--nolocking</b> ]
+<br/>
+[ <b>--profile</b> <i>String</i> ]
+<br/>
+[ <b>--version</b> ]</p> <h2>OPTIONS</h2>
+<p><b>-a</b>|<b>--activate</b> <b>y</b>|<b>n</b>|<b>ay</b> <br/> Controls the active state of the new LV. <b>y</b> makes the LV active, or available. New LVs are made active by default. <b>n</b> makes the LV inactive, or unavailable, only when possible. In some cases, creating an LV requires it to be active. For example, COW snapshots of an active origin LV can only be created in the active state (this does not apply to thin snapshots). The --zero option normally requires the LV to be active. If autoactivation <b>ay</b> is used, the LV is only activated if it matches an item in <b><a href="/docs/linux/man/5-lvm-conf/">lvm.conf</a></b>(5) <b>activation/auto_activation_volume_list</b>. <b>ay</b> implies --zero n and --wipesignatures n. See <b><a href="/docs/linux/man/8-lvmlockd/">lvmlockd</a></b>(8) for more information about activation options for shared VGs.</p>
+<p><b>--addtag</b> <i>Tag</i> <br/> Adds a tag to a PV, VG or LV. This option can be repeated to add multiple tags at once. See <b><a href="/docs/linux/man/8-lvm/">lvm</a></b>(8) for information about tags.</p>
+<p><b>--alloc</b> <b>contiguous</b>|<b>cling</b>|<b>cling_by_tags</b>|<b>normal</b>|<b>anywhere</b>|<b>inherit</b> <br/> Determines the allocation policy when a command needs to allocate Physical Extents (PEs) from the VG. Each VG and LV has an allocation policy which can be changed with vgchange/lvchange, or overridden on the command line. <b>normal</b> applies common sense rules such as not placing parallel stripes on the same PV. <b>inherit</b> applies the VG policy to an LV. <b>contiguous</b> requires new PEs be placed adjacent to existing PEs. <b>cling</b> places new PEs on the same PV as existing PEs in the same stripe of the LV. If there are sufficient PEs for an allocation, but normal does not use them, <b>anywhere</b> will use them even if it reduces performance, e.g. by placing two stripes on the same PV. Optional positional PV args on the command line can also be used to limit which PVs the command will use for allocation. See <b><a href="/docs/linux/man/8-lvm/">lvm</a></b>(8) for more information about allocation.</p>
+<p><b>-A</b>|<b>--autobackup</b> <b>y</b>|<b>n</b> <br/> Specifies if metadata should be backed up automatically after a change. Enabling this is strongly advised! See <b><a href="/docs/linux/man/8-vgcfgbackup/">vgcfgbackup</a></b>(8) for more information.</p>
+<p><b>-H</b>|<b>--cache</b> <br/> Specifies the command is handling a cache LV or cache pool. See --type cache and --type cache-pool. See <b><a href="/docs/linux/man/7-lvmcache/">lvmcache</a></b>(7) for more information about LVM caching.</p>
+<p><b>--cachedevice</b> <i>PV</i> <br/> The name of a device to use for a cache.</p>
+<p><b>--cachemetadataformat</b> <b>auto</b>|<b>1</b>|<b>2</b> <br/> Specifies the cache metadata format used by cache target.</p>
+<p><b>--cachemode</b> <b>writethrough</b>|<b>writeback</b>|<b>passthrough</b> <br/> Specifies when writes to a cache LV should be considered complete. <b>writeback</b> considers a write complete as soon as it is stored in the cache pool. <b>writethough</b> considers a write complete only when it has been stored in both the cache pool and on the origin LV. While writethrough may be slower for writes, it is more resilient if something should happen to a device associated with the cache pool LV. With <b>passthrough</b>, all reads are served from the origin LV (all reads miss the cache) and all writes are forwarded to the origin LV; additionally, write hits cause cache block invalidates. See <b><a href="/docs/linux/man/7-lvmcache/">lvmcache</a></b>(7) for more information.</p>
+<p><b>--cachepolicy</b> <i>String</i> <br/> Specifies the cache policy for a cache LV. See <b><a href="/docs/linux/man/7-lvmcache/">lvmcache</a></b>(7) for more information.</p>
+<p><b>--cachepool</b> <i>LV</i> <br/> The name of a cache pool.</p>
+<p><b>--cachesettings</b> <i>String</i> <br/> Specifies tunable kernel options for dm-cache or dm-writecache LVs. Use the form 'option=value' or 'option1=value option2=value', or repeat --cachesettings for each option being set. These settings override the default kernel behaviors which are usually adequate. To remove cachesettings and revert to the default kernel behaviors, use --cachesettings 'default' for dm-cache or an empty string --cachesettings '' for dm-writecache. See <b><a href="/docs/linux/man/7-lvmcache/">lvmcache</a></b>(7) for more information.</p>
+<p><b>--cachesize</b> <i>Size</i>[m|UNIT] <br/> The size of cache to use.</p>
+<p><b>--cachevol</b> <i>LV</i> <br/> The name of a cache volume.</p>
+<p><b>-c</b>|<b>--chunksize</b> <i>Size</i>[k|UNIT] <br/> The size of chunks in a snapshot, cache pool or thin pool. For snapshots, the value must be a power of 2 between 4 KiB and 512 KiB and the default value is 4. For a cache pool the value must be between 32 KiB and 1 GiB and the default value is 64. For a thin pool the value must be between 64 KiB and 1 GiB and the default value starts with 64 and scales up to fit the pool metadata size within 128 MiB, if the pool metadata size is not specified. The value must be a multiple of 64 KiB. See <b><a href="/docs/linux/man/7-lvmthin/">lvmthin</a></b>(7) and <b><a href="/docs/linux/man/7-lvmcache/">lvmcache</a></b>(7) for more information.</p>
+<p><b>--commandprofile</b> <i>String</i> <br/> The command profile to use for command configuration. See <b><a href="/docs/linux/man/5-lvm-conf/">lvm.conf</a></b>(5) for more information about profiles.</p>
+<p><b>--compression</b> <b>y</b>|<b>n</b> <br/> Controls whether compression is enabled or disable for VDO volume. See <b><a href="/docs/linux/man/7-lvmvdo/">lvmvdo</a></b>(7) for more information about VDO usage.</p>
+<p><b>--config</b> <i>String</i> <br/> Config settings for the command. These override <b><a href="/docs/linux/man/5-lvm-conf/">lvm.conf</a></b>(5) settings. The String arg uses the same format as <b><a href="/docs/linux/man/5-lvm-conf/">lvm.conf</a></b>(5), or may use section/field syntax. See <b><a href="/docs/linux/man/5-lvm-conf/">lvm.conf</a></b>(5) for more information about config.</p>
+<p><b>-C</b>|<b>--contiguous</b> <b>y</b>|<b>n</b> <br/> Sets or resets the contiguous allocation policy for LVs. Default is no contiguous allocation based on a next free principle. It is only possible to change a non-contiguous allocation policy to contiguous if all of the allocated physical extents in the LV are already contiguous.</p>
+<p><b>-d</b>|<b>--debug</b> ... <br/> Set debug level. Repeat from 1 to 6 times to increase the detail of messages sent to the log file and/or syslog (if configured).</p>
+<p><b>--deduplication</b> <b>y</b>|<b>n</b> <br/> Controls whether deduplication is enabled or disable for VDO volume. See <b><a href="/docs/linux/man/7-lvmvdo/">lvmvdo</a></b>(7) for more information about VDO usage.</p>
+<p><b>--devices</b> <i>PV</i> <br/> Restricts the devices that are visible and accessible to the command. Devices not listed will appear to be missing. This option can be repeated, or accepts a comma separated list of devices. This overrides the devices file.</p>
+<p><b>--devicesfile</b> <i>String</i> <br/> A file listing devices that LVM should use. The file must exist in <i>/etc/lvm/devices/</i> and is managed with the <b>lvmdevices</b>(8) command. This overrides the <b><a href="/docs/linux/man/5-lvm-conf/">lvm.conf</a></b>(5) <b>devices/devicesfile</b> and <b>devices/use_devicesfile</b> settings.</p>
+<p><b>--discards</b> <b>passdown</b>|<b>nopassdown</b>|<b>ignore</b> <br/> Specifies how the device-mapper thin pool layer in the kernel should handle discards. <b>ignore</b> causes the thin pool to ignore discards. <b>nopassdown</b> causes the thin pool to process discards itself to allow reuse of unneeded extents in the thin pool. <b>passdown</b> causes the thin pool to process discards itself (like nopassdown) and pass the discards to the underlying device. See <b><a href="/docs/linux/man/7-lvmthin/">lvmthin</a></b>(7) for more information.</p>
+<p><b>--driverloaded</b> <b>y</b>|<b>n</b> <br/> If set to no, the command will not attempt to use device-mapper. For testing and debugging.</p>
+<p><b>--errorwhenfull</b> <b>y</b>|<b>n</b> <br/> Specifies thin pool behavior when data space is exhausted. When yes, device-mapper will immediately return an error when a thin pool is full and an I/O request requires space. When no, device-mapper will queue these I/O requests for a period of time to allow the thin pool to be extended. Errors are returned if no space is available after the timeout. (Also see dm-thin-pool kernel module option no_space_timeout.) See <b><a href="/docs/linux/man/7-lvmthin/">lvmthin</a></b>(7) for more information.</p>
+<p><b>-l</b>|<b>--extents</b> <i>Number</i>[PERCENT] <br/> Specifies the size of the new LV in logical extents. The --size and --extents options are alternate methods of specifying size. The total number of physical extents used will be greater when redundant data is needed for RAID levels. An alternate syntax allows the size to be determined indirectly as a percentage of the size of a related VG, LV, or set of PVs. The suffix <b>%VG</b> denotes the total size of the VG, the suffix <b>%FREE</b> the remaining free space in the VG, and the suffix <b>%PVS</b> the free space in the specified PVs. For a snapshot, the size can be expressed as a percentage of the total size of the origin LV with the suffix <b>%ORIGIN</b> (<b>100%ORIGIN</b> provides space for the whole origin). When expressed as a percentage, the size defines an upper limit for the number of logical extents in the new LV. The precise number of logical extents in the new LV is not determined until the command has completed.</p>
+<p><b>-h</b>|<b>--help</b> <br/> Display help text.</p>
+<p><b>-K</b>|<b>--ignoreactivationskip</b> <br/> Ignore the &quot;activation skip&quot; LV flag during activation to allow LVs with the flag set to be activated.</p>
+<p><b>--ignoremonitoring</b> <br/> Do not interact with dmeventd unless --monitor is specified. Do not use this if dmeventd is already monitoring a device.</p>
+<p><b>--integritysettings</b> <i>String</i> <br/> Specifies tunable kernel options for dm-integrity. See <b><a href="/docs/linux/man/7-lvmraid/">lvmraid</a></b>(7) for more information.</p>
+<p><b>--journal</b> <i>String</i> <br/> Record information in the systemd journal. This information is in addition to information enabled by the lvm.conf log/journal setting. command: record information about the command. output: record the default command output. debug: record full command debugging.</p>
+<p><b>--lockopt</b> <i>String</i> <br/> Used to pass options for special cases to lvmlockd. See <b><a href="/docs/linux/man/8-lvmlockd/">lvmlockd</a></b>(8) for more information.</p>
+<p><b>--longhelp</b> <br/> Display long help text.</p>
+<p><b>-j</b>|<b>--major</b> <i>Number</i> <br/> Sets the major number of an LV block device.</p>
+<p><b>--</b>[<b>raid</b>]<b>maxrecoveryrate</b> <i>Size</i>[k|UNIT] <br/> Sets the maximum recovery rate for a RAID LV. The rate value is an amount of data per second for each device in the array. Setting the rate to 0 means it will be unbounded. See <b><a href="/docs/linux/man/7-lvmraid/">lvmraid</a></b>(7) for more information.</p>
+<p><b>--metadataprofile</b> <i>String</i> <br/> The metadata profile to use for command configuration. See <b><a href="/docs/linux/man/5-lvm-conf/">lvm.conf</a></b>(5) for more information about profiles.</p>
+<p><b>--minor</b> <i>Number</i> <br/> Sets the minor number of an LV block device.</p>
+<p><b>--</b>[<b>raid</b>]<b>minrecoveryrate</b> <i>Size</i>[k|UNIT] <br/> Sets the minimum recovery rate for a RAID LV. The rate value is an amount of data per second for each device in the array. Setting the rate to 0 means it will be unbounded. See <b><a href="/docs/linux/man/7-lvmraid/">lvmraid</a></b>(7) for more information.</p>
+<p><b>--mirrorlog</b> <b>core</b>|<b>disk</b> <br/> Specifies the type of mirror log for LVs with the &quot;mirror&quot; type (does not apply to the &quot;raid1&quot; type.) <b>disk</b> is a persistent log and requires a small amount of storage space, usually on a separate device from the data being mirrored. <b>core</b> is not persistent; the log is kept only in memory. In this case, the mirror must be synchronized (by copying LV data from the first device to others) each time the LV is activated, e.g. after reboot. <b>mirrored</b> is a persistent log that is itself mirrored, but should be avoided. Instead, use the raid1 type for log redundancy.</p>
+<p><b>-m</b>|<b>--mirrors</b> <i>Number</i> <br/> Specifies the number of mirror images in addition to the original LV image, e.g. --mirrors 1 means there are two images of the data, the original and one mirror image. Optional positional PV args on the command line can specify the devices the images should be placed on. There are two mirroring implementations: &quot;raid1&quot; and &quot;mirror&quot;. These are the names of the corresponding LV types, or &quot;segment types&quot;. Use the --type option to specify which to use (raid1 is default, and mirror is legacy) Use <b><a href="/docs/linux/man/5-lvm-conf/">lvm.conf</a></b>(5) <b>global/mirror_segtype_default</b> and global/raid10_segtype_default to configure the default types. See the --nosync option for avoiding initial image synchronization. See <b><a href="/docs/linux/man/7-lvmraid/">lvmraid</a></b>(7) for more information.</p>
+<p><b>--monitor</b> <b>y</b>|<b>n</b> <br/> Start (yes) or stop (no) monitoring an LV with dmeventd. dmeventd monitors kernel events for an LV, and performs automated maintenance for the LV in response to specific events. See <b><a href="/docs/linux/man/8-dmeventd/">dmeventd</a></b>(8) for more information.</p>
+<p><b>-n</b>|<b>--name</b> <i>String</i> <br/> Specifies the name of a new LV. When unspecified, a default name of &quot;lvol#&quot; is generated, where # is a number generated by LVM.</p>
+<p><b>--nohints</b> <br/> Do not use the hints file to locate devices for PVs. A command may read more devices to find PVs when hints are not used. The command will still perform standard hint file invalidation where appropriate.</p>
+<p><b>--nolocking</b> <br/> Disable locking. Use with caution, concurrent commands may produce incorrect results.</p>
+<p><b>--nosync</b> <br/> Causes the creation of mirror, raid1, raid4, raid5 and raid10 to skip the initial synchronization. In case of mirror, raid1 and raid10, any data written afterwards will be mirrored, but the original contents will not be copied. In case of raid4 and raid5, no parity blocks will be written, though any data written afterwards will cause parity blocks to be stored. This is useful for skipping a potentially long and resource intensive initial sync of an empty mirror/raid1/raid4/raid5 and raid10 LV. This option is not valid for raid6, because raid6 relies on proper parity (P and Q Syndromes) being created during initial synchronization in order to reconstruct proper user date in case of device failures. raid0 and raid0_meta do not provide any data copies or parity support and thus do not support initial synchronization.</p>
+<p><b>--noudevsync</b> <br/> Disables udev synchronization. The process will not wait for notification from udev. It will continue irrespective of any possible udev processing in the background. Only use this if udev is not running or has rules that ignore the devices LVM creates.</p>
+<p><b>-p</b>|<b>--permission</b> <b>rw</b>|<b>r</b> <br/> Set access permission to read only <b>r</b> or read and write <b>rw</b>.</p>
+<p><b>-M</b>|<b>--persistent</b> <b>y</b>|<b>n</b> <br/> When yes, makes the specified minor number persistent.</p>
+<p><b>--pooldatavdo</b> <b>y</b>|<b>n</b> <br/> Use VDO type volume for pool data volume.</p>
+<p><b>--poolmetadatasize</b> <i>Size</i>[m|UNIT] <br/> Specifies the size of the new pool metadata LV.</p>
+<p><b>--poolmetadataspare</b> <b>y</b>|<b>n</b> <br/> Enable or disable the automatic creation and management of a spare pool metadata LV in the VG. A spare metadata LV is reserved space that can be used when repairing a pool.</p>
+<p><b>--profile</b> <i>String</i> <br/> An alias for --commandprofile or --metadataprofile, depending on the command.</p>
+<p><b>-q</b>|<b>--quiet</b> ... <br/> Suppress output and log messages. Overrides --debug and --verbose. Repeat once to also suppress any prompts with answer 'no'.</p>
+<p><b>--raidintegrity</b> <b>y</b>|<b>n</b> <br/> Enable or disable data integrity checksums for raid images.</p>
+<p><b>--raidintegrityblocksize</b> <i>Number</i> <br/> The block size to use for dm-integrity on raid images. The integrity block size should usually match the device logical block size, or the file system block size. It may be less than the file system block size, but not less than the device logical block size. Possible values: 512, 1024, 2048, 4096.</p>
+<p><b>--raidintegritymode</b> <i>String</i> <br/> Use a journal (default) or bitmap for keeping integrity checksums consistent in case of a crash. The bitmap areas are recalculated after a crash, so corruption in those areas would not be detected. A journal does not have this problem. The journal mode doubles writes to storage, but can improve performance for scattered writes packed into a single journal write. bitmap mode can in theory achieve full write throughput of the device, but would not benefit from the potential scattered write optimization.</p>
+<p><b>-r</b>|<b>--readahead</b> <b>auto</b>|<b>none</b>|<i>Number</i> <br/> Sets read ahead sector count of an LV. <b>auto</b> is the default which allows the kernel to choose a suitable value automatically. <b>none</b> is equivalent to zero.</p>
+<p><b>-R</b>|<b>--regionsize</b> <i>Size</i>[m|UNIT] <br/> Size of each raid or mirror synchronization region. <b><a href="/docs/linux/man/5-lvm-conf/">lvm.conf</a></b>(5) <b>activation/raid_region_size</b> can be used to configure a default.</p>
+<p><b>--reportformat</b> <b>basic</b>|<b>json</b>|<b>json_std</b> <br/> Overrides current output format for reports which is defined globally by the report/output_format setting in <b><a href="/docs/linux/man/5-lvm-conf/">lvm.conf</a></b>(5). <b>basic</b> is the original format with columns and rows. If there is more than one report per command, each report is prefixed with the report name for identification. <b>json</b> produces report output in JSON format. <b>json_std</b> produces report output in JSON format which is more compliant with JSON standard. See <b><a href="/docs/linux/man/7-lvmreport/">lvmreport</a></b>(7) for more information.</p>
+<p><b>-k</b>|<b>--setactivationskip</b> <b>y</b>|<b>n</b> <br/> Persistently sets (yes) or clears (no) the &quot;activation skip&quot; flag on an LV. An LV with this flag set is not activated unless the --ignoreactivationskip option is used by the activation command. This flag is set by default on new thin snapshot LVs. The flag is not applied to deactivation. The current value of the flag is indicated in the lvs lv_attr bits.</p>
+<p><b>--setautoactivation</b> <b>y</b>|<b>n</b> <br/> Set the autoactivation property on a VG or LV. Display the property with vgs or lvs &quot;-o autoactivation&quot;. When the autoactivation property is disabled, the VG or LV will not be activated by a command doing autoactivation (vgchange, lvchange, or pvscan using -aay.) If autoactivation is disabled on a VG, no LVs will be autoactivated in that VG, and the LV autoactivation property has no effect. If autoactivation is enabled on a VG, autoactivation can be disabled for individual LVs.</p>
+<p><b>-L</b>|<b>--size</b> <i>Size</i>[m|UNIT] <br/> Specifies the size of the new LV. The --size and --extents options are alternate methods of specifying size. The total number of physical extents used will be greater when redundant data is needed for RAID levels.</p>
+<p><b>-s</b>|<b>--snapshot</b> <br/> Create a snapshot. Snapshots provide a &quot;frozen image&quot; of an origin LV. The snapshot LV can be used, e.g. for backups, while the origin LV continues to be used. This option can create a COW (copy on write) snapshot, or a thin snapshot (in a thin pool.) Thin snapshots are created when the origin is a thin LV and the size option is NOT specified. Thin snapshots share the same blocks in the thin pool, and do not allocate new space from the VG. Thin snapshots are created with the &quot;activation skip&quot; flag, see --setactivationskip. A thin snapshot of a non-thin &quot;external origin&quot; LV is created when a thin pool is specified. Unprovisioned blocks in the thin snapshot LV are read from the external origin LV. The external origin LV must be read-only. See <b><a href="/docs/linux/man/7-lvmthin/">lvmthin</a></b>(7) for more information about LVM thin provisioning. COW snapshots are created when a size is specified. The size is allocated from space in the VG, and is the amount of space that can be used for saving COW blocks as writes occur to the origin or snapshot. The size chosen should depend upon the amount of writes that are expected; often 20% of the origin LV is enough. If COW space runs low, it can be extended with lvextend (shrinking is also allowed with lvreduce.) A small amount of the COW snapshot LV size is used to track COW block locations, so the full size is not available for COW data blocks. Use lvs to check how much space is used, and see --monitor to to automatically extend the size to avoid running out of space.</p>
+<p><b>-i</b>|<b>--stripes</b> <i>Number</i> <br/> Specifies the number of stripes in a striped LV. This is the number of PVs (devices) that a striped LV is spread across. Data that appears sequential in the LV is spread across multiple devices in units of the stripe size (see --stripesize). This does not change existing allocated space, but only applies to space being allocated by the command. When creating a RAID 4/5/6 LV, this number does not include the extra devices that are required for parity. The largest number depends on the RAID type (raid0: 64, raid10: 32, raid4/5: 63, raid6: 62), and when unspecified, the default depends on the RAID type (raid0: 2, raid10: 2, raid4/5: 3, raid6: 5.) To stripe a new raid LV across all PVs by default, see <b><a href="/docs/linux/man/5-lvm-conf/">lvm.conf</a></b>(5) <b>allocation/raid_stripe_all_devices</b>.</p>
+<p><b>-I</b>|<b>--stripesize</b> <i>Size</i>[k|UNIT] <br/> The amount of data that is written to one device before moving to the next in a striped LV.</p>
+<p><b>-t</b>|<b>--test</b> <br/> Run in test mode. Commands will not update metadata. This is implemented by disabling all metadata writing but nevertheless returning success to the calling function. This may lead to unusual error messages in multi-stage operations if a tool relies on reading back metadata it believes has changed but hasn't.</p>
+<p><b>-T</b>|<b>--thin</b> <br/> Specifies the command is handling a thin LV or thin pool. See --type thin, --type thin-pool, and --virtualsize. See <b><a href="/docs/linux/man/7-lvmthin/">lvmthin</a></b>(7) for more information about LVM thin provisioning.</p>
+<p><b>--thinpool</b> <i>LV</i> <br/> The name of a thin pool LV.</p>
+<p><b>--type</b> <b>linear</b>|<b>striped</b>|<b>snapshot</b>|<b>raid</b>|<b>mirror</b>|<b>thin</b>|<b>thin-pool</b>|<b>vdo</b>|<b>vdo-pool</b>|<b>cache</b>|<b>cache-pool</b>|<b>writecache</b> <br/> The LV type, also known as &quot;segment type&quot; or &quot;segtype&quot;. See usage descriptions for the specific ways to use these types. For more information about redundancy and performance (<b>raid</b>&lt;N&gt;, <b>mirror</b>, <b>striped</b>, <b>linear</b>) see <b><a href="/docs/linux/man/7-lvmraid/">lvmraid</a></b>(7). For thin provisioning (<b>thin</b>, <b>thin-pool</b>) see <b><a href="/docs/linux/man/7-lvmthin/">lvmthin</a></b>(7). For performance caching (<b>cache</b>, <b>cache-pool</b>) see <b><a href="/docs/linux/man/7-lvmcache/">lvmcache</a></b>(7). For copy-on-write snapshots (<b>snapshot</b>) see usage definitions. For VDO (<b>vdo</b>) see <b><a href="/docs/linux/man/7-lvmvdo/">lvmvdo</a></b>(7). Several commands omit an explicit type option because the type is inferred from other options or shortcuts (e.g. --stripes, --mirrors, --snapshot, --virtualsize, --thin, --cache, --vdo). Use inferred types with care because it can lead to unexpected results.</p>
+<p><b>--vdo</b> <br/> Specifies the command is handling VDO LV. See --type vdo. See <b><a href="/docs/linux/man/7-lvmvdo/">lvmvdo</a></b>(7) for more information about VDO usage.</p>
+<p><b>--vdopool</b> <i>LV</i> <br/> The name of a VDO pool LV. See <b><a href="/docs/linux/man/7-lvmvdo/">lvmvdo</a></b>(7) for more information about VDO usage.</p>
+<p><b>--vdosettings</b> <i>String</i> <br/> Specifies tunable VDO options for VDO LVs. Use the form 'option=value' or 'option1=value option2=value', or repeat --vdosettings for each option being set. These settings override the default VDO behaviors. To remove vdosettings and revert to the default VDO behaviors, use --vdosettings 'default'. See <b><a href="/docs/linux/man/7-lvmvdo/">lvmvdo</a></b>(7) for more information.</p>
+<p><b>-v</b>|<b>--verbose</b> ... <br/> Set verbose level. Repeat from 1 to 4 times to increase the detail of messages sent to stdout and stderr.</p>
+<p><b>--version</b> <br/> Display version information.</p>
+<p><b>-V</b>|<b>--virtualsize</b> <i>Size</i>[m|UNIT] <br/> The virtual size of a new thin LV. See <b><a href="/docs/linux/man/7-lvmthin/">lvmthin</a></b>(7) for more information about LVM thin provisioning. Using virtual size (-V) and actual size (-L) together creates a sparse LV. <b><a href="/docs/linux/man/5-lvm-conf/">lvm.conf</a></b>(5) <b>global/sparse_segtype_default</b> determines the default segment type used to create a sparse LV. Anything written to a sparse LV will be returned when reading from it. Reading from other areas of the LV will return blocks of zeros. When using a snapshot to create a sparse LV, a hidden virtual device is created using the zero target, and the LV has the suffix _vorigin. Snapshots are less efficient than thin provisioning when creating large sparse LVs (GiB).</p>
+<p><b>-W</b>|<b>--wipesignatures</b> <b>y</b>|<b>n</b> <br/> Controls detection and subsequent wiping of signatures on new LVs. There is a prompt for each signature detected to confirm its wiping (unless --yes is used to override confirmations.) When not specified, signatures are wiped whenever zeroing is done (see --zero). This behaviour can be configured with <b><a href="/docs/linux/man/5-lvm-conf/">lvm.conf</a></b>(5) <b>allocation/wipe_signatures_when_zeroing_new_lvs</b>. If blkid wiping is used (<b><a href="/docs/linux/man/5-lvm-conf/">lvm.conf</a></b>(5) <b>allocation/use_blkid_wiping</b>) and LVM is compiled with blkid wiping support, then the <a href="/docs/linux/man/8-blkid/">blkid</a>(8) library is used to detect the signatures (use blkid -k to list the signatures that are recognized). Otherwise, native LVM code is used to detect signatures (only MD RAID, swap and LUKS signatures are detected in this case.) The LV is not wiped if the read only flag is set.</p>
+<p><b>-y</b>|<b>--yes</b> <br/> Do not prompt for confirmation interactively but always assume the answer yes. Use with extreme caution. (For automatic no, see -qq.)</p>
+<p><b>-Z</b>|<b>--zero</b> <b>y</b>|<b>n</b> <br/> Controls zeroing of the first 4 KiB of data in the new LV. Default is <b>y</b>. Snapshot COW volumes are always zeroed. For thin pools, this controls zeroing of provisioned blocks. LV is not zeroed if the read only flag is set. Warning: trying to mount an unzeroed LV can cause the system to hang.</p> <h2>VARIABLES</h2>
+<dl> 
+<dt><i>VG</i></dt> 
+<dd>Volume Group name. See <b><a href="/docs/linux/man/8-lvm/">lvm</a></b>(8) for valid names. For lvcreate, the required VG positional arg may be omitted when the VG name is included in another option, e.g. --name VG/LV.</dd> 
+<dt><i>LV</i></dt> 
+<dd>Logical Volume name. See <b><a href="/docs/linux/man/8-lvm/">lvm</a></b>(8) for valid names. An LV positional arg generally includes the VG name and LV name, e.g. VG/LV. LV1 indicates the LV must have a specific type, where the accepted LV types are listed. (raid represents raid&lt;N&gt; type).</dd> 
+<dt><i>PV</i></dt> 
+<dd>Physical Volume name, a device path under /dev. For commands managing physical extents, a PV positional arg generally accepts a suffix indicating a range (or multiple ranges) of physical extents (PEs). When the first PE is omitted, it defaults to the start of the device, and when the last PE is omitted it defaults to end. Start and end range (inclusive): <i>PV</i>[<b>:</b><i>PE</i><b>-</b><i>PE</i>]... Start and length range (counting from 0): <i>PV</i>[<b>:</b><i>PE</i><b>+</b><i>PE</i>]...</dd> 
+<dt><i>String</i></dt> 
+<dd>See the option description for information about the string content.</dd> 
+<dt><i>Size</i>[UNIT]</dt> 
+<dd>Size is an input number that accepts an optional unit. Input units are always treated as base two values, regardless of capitalization, e.g. 'k' and 'K' both refer to 1024. The default input unit is specified by letter, followed by |UNIT. UNIT represents other possible input units: <b>b</b>|<b>B</b> is bytes, <b>s</b>|<b>S</b> is sectors of 512 bytes, <b>k</b>|<b>K</b> is KiB, <b>m</b>|<b>M</b> is MiB, <b>g</b>|<b>G</b> is GiB, <b>t</b>|<b>T</b> is TiB, <b>p</b>|<b>P</b> is PiB, <b>e</b>|<b>E</b> is EiB. (This should not be confused with the output control --units, where capital letters mean multiple of 1000.)</dd>
+</dl> <h2>ENVIRONMENT VARIABLES</h2>
+<p>See <b><a href="/docs/linux/man/8-lvm/">lvm</a></b>(8) for information about environment variables used by lvm. For example, LVM_VG_NAME can generally be substituted for a required VG parameter.</p> <h2>ADVANCED USAGE</h2>
+<p>Alternate command forms, advanced command usage, and listing of all valid syntax for completeness.</p>
+<p>Create an LV that returns errors when used. <br/>
+</p>
+<p><b>lvcreate</b> <b>--type</b> <b>error</b> <b>-L</b>|<b>--size</b> <i>Size</i>[m|UNIT] <i>VG</i> <br/>
+</p>
+<p>[ <b>-l</b>|<b>--extents</b> <i>Number</i>[PERCENT] ]
+<br/>
+[ COMMON_OPTIONS ]</p>
+<p>—</p>
+<p>Create an LV that returns zeros when read. <br/>
+</p>
+<p><b>lvcreate</b> <b>--type</b> <b>zero</b> <b>-L</b>|<b>--size</b> <i>Size</i>[m|UNIT] <i>VG</i> <br/>
+</p>
+<p>[ <b>-l</b>|<b>--extents</b> <i>Number</i>[PERCENT] ]
+<br/>
+[ COMMON_OPTIONS ]</p>
+<p>—</p>
+<p>Create a linear LV. <br/>
+</p>
+<p><b>lvcreate</b> <b>--type</b> <b>linear</b> <b>-L</b>|<b>--size</b> <i>Size</i>[m|UNIT] <i>VG</i> <br/>
+</p>
+<p>[ <b>-l</b>|<b>--extents</b> <i>Number</i>[PERCENT] ]
+<br/>
+[ COMMON_OPTIONS ]</p>
+<p>[ <i>PV</i> ... ]</p>
+<p>—</p>
+<p>Create a striped LV (also see lvcreate --stripes). <br/>
+</p>
+<p><b>lvcreate</b> <b>--type</b> <b>striped</b> <b>-L</b>|<b>--size</b> <i>Size</i>[m|UNIT] <i>VG</i> <br/>
+</p>
+<p>[ <b>-l</b>|<b>--extents</b> <i>Number</i>[PERCENT] ]
+<br/>
+[ <b>-i</b>|<b>--stripes</b> <i>Number</i> ]
+<br/>
+[ <b>-I</b>|<b>--stripesize</b> <i>Size</i>[k|UNIT] ]
+<br/>
+[ COMMON_OPTIONS ]</p>
+<p>[ <i>PV</i> ... ]</p>
+<p>—</p>
+<p>Create a mirror LV (also see --type raid1). <br/>
+</p>
+<p><b>lvcreate</b> <b>--type</b> <b>mirror</b> <b>-L</b>|<b>--size</b> <i>Size</i>[m|UNIT] <i>VG</i> <br/>
+</p>
+<p>[ <b>-l</b>|<b>--extents</b> <i>Number</i>[PERCENT] ]
+<br/>
+[ <b>-i</b>|<b>--stripes</b> <i>Number</i> ]
+<br/>
+[ <b>-I</b>|<b>--stripesize</b> <i>Size</i>[k|UNIT] ]
+<br/>
+[ <b>-m</b>|<b>--mirrors</b> <i>Number</i> ]
+<br/>
+[ <b>-R</b>|<b>--regionsize</b> <i>Size</i>[m|UNIT] ]
+<br/>
+[ <b>--mirrorlog</b> <b>core</b>|<b>disk</b> ]
+<br/>
+[ COMMON_OPTIONS ]</p>
+<p>[ <i>PV</i> ... ]</p>
+<p>—</p>
+<p>Create a COW snapshot LV of an origin LV <br/> (also see --snapshot). <br/>
+</p>
+<p><b>lvcreate</b> <b>--type</b> <b>snapshot</b> <b>-L</b>|<b>--size</b> <i>Size</i>[m|UNIT] <i>LV</i> <br/>
+</p>
+<p>[ <b>-l</b>|<b>--extents</b> <i>Number</i>[PERCENT] ]
+<br/>
+[ <b>-s</b>|<b>--snapshot</b> ]
+<br/>
+[ <b>-i</b>|<b>--stripes</b> <i>Number</i> ]
+<br/>
+[ <b>-I</b>|<b>--stripesize</b> <i>Size</i>[k|UNIT] ]
+<br/>
+[ <b>-c</b>|<b>--chunksize</b> <i>Size</i>[k|UNIT] ]
+<br/>
+[ COMMON_OPTIONS ]</p>
+<p>[ <i>PV</i> ... ]</p>
+<p>—</p>
+<p>Create a sparse COW snapshot LV of a virtual origin LV <br/> (also see --snapshot). <br/>
+</p>
+<p><b>lvcreate</b> <b>--type</b> <b>snapshot</b> <b>-L</b>|<b>--size</b> <i>Size</i>[m|UNIT]</p>
+<p><br/> <b>-V</b>|<b>--virtualsize</b> <i>Size</i>[m|UNIT] <i>VG</i></p><p>[ <b>-l</b>|<b>--extents</b> <i>Number</i>[PERCENT] ]
+<br/>
+[ <b>-s</b>|<b>--snapshot</b> ]
+<br/>
+[ <b>-c</b>|<b>--chunksize</b> <i>Size</i>[k|UNIT] ]
+<br/>
+[ COMMON_OPTIONS ]</p>
+<p>[ <i>PV</i> ... ]</p>
+<p>—</p>
+<p>Create a thin pool. <br/>
+</p>
+<p><b>lvcreate</b> <b>-T</b>|<b>--thin</b> <b>-L</b>|<b>--size</b> <i>Size</i>[m|UNIT] <i>VG</i> <br/>
+</p>
+<p>[ <b>--type thin-pool</b> ] (implied) [ <b>-l</b>|<b>--extents</b> <i>Number</i>[PERCENT] ]
+<br/>
+[ <b>-i</b>|<b>--stripes</b> <i>Number</i> ]
+<br/>
+[ <b>-I</b>|<b>--stripesize</b> <i>Size</i>[k|UNIT] ]
+<br/>
+[ <b>-c</b>|<b>--chunksize</b> <i>Size</i>[k|UNIT] ]
+<br/>
+[ <b>--discards</b> <b>passdown</b>|<b>nopassdown</b>|<b>ignore</b> ]
+<br/>
+[ <b>--errorwhenfull</b> <b>y</b>|<b>n</b> ]
+<br/>
+[ <b>--pooldatavdo</b> <b>y</b>|<b>n</b> ]
+<br/>
+[ <b>--compression</b> <b>y</b>|<b>n</b> ]
+<br/>
+[ <b>--deduplication</b> <b>y</b>|<b>n</b> ]
+<br/>
+[ <b>--vdosettings</b> <i>String</i> ]
+<br/>
+[ <b>--poolmetadatasize</b> <i>Size</i>[m|UNIT] ]
+<br/>
+[ <b>--poolmetadataspare</b> <b>y</b>|<b>n</b> ]
+<br/>
+[ COMMON_OPTIONS ]</p>
+<p>[ <i>PV</i> ... ]</p>
+<p>—</p>
+<p>Create a thin pool named in --thinpool. <br/>
+</p>
+<p><b>lvcreate</b> <b>-L</b>|<b>--size</b> <i>Size</i>[m|UNIT] <b>--thinpool</b> <i>LV</i><i>_new</i> <i>VG</i> <br/>
+</p>
+<p>[ <b>--type thin-pool</b> ] (implied) [ <b>-l</b>|<b>--extents</b> <i>Number</i>[PERCENT] ]
+<br/>
+[ <b>-i</b>|<b>--stripes</b> <i>Number</i> ]
+<br/>
+[ <b>-I</b>|<b>--stripesize</b> <i>Size</i>[k|UNIT] ]
+<br/>
+[ <b>-T</b>|<b>--thin</b> ]
+<br/>
+[ <b>-c</b>|<b>--chunksize</b> <i>Size</i>[k|UNIT] ]
+<br/>
+[ <b>--discards</b> <b>passdown</b>|<b>nopassdown</b>|<b>ignore</b> ]
+<br/>
+[ <b>--errorwhenfull</b> <b>y</b>|<b>n</b> ]
+<br/>
+[ <b>--pooldatavdo</b> <b>y</b>|<b>n</b> ]
+<br/>
+[ <b>--compression</b> <b>y</b>|<b>n</b> ]
+<br/>
+[ <b>--deduplication</b> <b>y</b>|<b>n</b> ]
+<br/>
+[ <b>--vdosettings</b> <i>String</i> ]
+<br/>
+[ <b>--poolmetadatasize</b> <i>Size</i>[m|UNIT] ]
+<br/>
+[ <b>--poolmetadataspare</b> <b>y</b>|<b>n</b> ]
+<br/>
+[ COMMON_OPTIONS ]</p>
+<p>[ <i>PV</i> ... ]</p>
+<p>—</p>
+<p>Create a cache pool named by the --cachepool arg <br/> (variant, uses --cachepool in place of --name). <br/>
+</p>
+<p><b>lvcreate</b> <b>--type</b> <b>cache-pool</b> <b>-L</b>|<b>--size</b> <i>Size</i>[m|UNIT]</p>
+<p><br/> <b>--cachepool</b> <i>LV</i><i>_new</i> <i>VG</i></p><p>[ <b>-l</b>|<b>--extents</b> <i>Number</i>[PERCENT] ]
+<br/>
+[ <b>-i</b>|<b>--stripes</b> <i>Number</i> ]
+<br/>
+[ <b>-I</b>|<b>--stripesize</b> <i>Size</i>[k|UNIT] ]
+<br/>
+[ <b>-H</b>|<b>--cache</b> ]
+<br/>
+[ <b>-c</b>|<b>--chunksize</b> <i>Size</i>[k|UNIT] ]
+<br/>
+[ <b>--cachemode</b> <b>writethrough</b>|<b>writeback</b>|<b>passthrough</b> ]
+<br/>
+[ <b>--cachepolicy</b> <i>String</i> ]
+<br/>
+[ <b>--cachesettings</b> <i>String</i> ]
+<br/>
+[ <b>--cachemetadataformat</b> <b>auto</b>|<b>1</b>|<b>2</b> ]
+<br/>
+[ <b>--poolmetadatasize</b> <i>Size</i>[m|UNIT] ]
+<br/>
+[ <b>--poolmetadataspare</b> <b>y</b>|<b>n</b> ]
+<br/>
+[ COMMON_OPTIONS ]</p>
+<p>[ <i>PV</i> ... ]</p>
+<p>—</p>
+<p>Create a thin LV in a thin pool. <br/>
+</p>
+<p><b>lvcreate</b> <b>--type</b> <b>thin</b> <b>-V</b>|<b>--virtualsize</b> <i>Size</i>[m|UNIT]</p>
+<p><br/> <b>--thinpool</b> <i>LV</i> <i>VG</i></p><p>[ <b>-T</b>|<b>--thin</b> ]
+<br/>
+[ COMMON_OPTIONS ]</p>
+<p>—</p>
+<p>Create a thin LV in a thin pool named in the first arg <br/> (variant, also see --thinpool for naming pool). <br/>
+</p>
+<p><b>lvcreate</b> <b>--type</b> <b>thin</b> <b>-V</b>|<b>--virtualsize</b> <i>Size</i>[m|UNIT] <i>LV1</i> <br/>
+</p>
+<p>[ <b>-T</b>|<b>--thin</b> ]
+<br/>
+[ COMMON_OPTIONS ]</p>
+
+<p>LV1 types: thinpool</p>
+<p>—</p>
+<p>Create a thin LV in the thin pool named in the first arg <br/> (also see --thinpool for naming pool.) <br/>
+</p>
+<p><b>lvcreate</b> <b>-V</b>|<b>--virtualsize</b> <i>Size</i>[m|UNIT] <i>LV1</i> <br/>
+</p>
+<p>[ <b>--type thin</b> ] (implied)
+<br/>
+[ <b>-T</b>|<b>--thin</b> ]
+<br/>
+[ COMMON_OPTIONS ]</p>
+
+<p>LV1 types: thinpool</p>
+<p>—</p>
+<p>Create a thin LV that is a snapshot of an existing thin LV. <br/>
+</p>
+<p><b>lvcreate</b> <b>--type</b> <b>thin</b> <i>LV1</i> <br/>
+</p>
+<p>[ <b>-T</b>|<b>--thin</b> ]
+<br/>
+[ <b>-s</b>|<b>--snapshot</b> ]
+<br/>
+[ COMMON_OPTIONS ]</p>
+
+<p>LV1 types: thin</p>
+<p>—</p>
+<p>Create a thin LV that is a snapshot of an existing thin LV. <br/>
+</p>
+<p><b>lvcreate</b> <b>-T</b>|<b>--thin</b> <i>LV1</i> <br/>
+</p>
+<p>[ <b>--type thin</b> ] (implied)
+<br/>
+[ <b>-s</b>|<b>--snapshot</b> ]
+<br/>
+[ COMMON_OPTIONS ]</p>
+
+<p>LV1 types: thin</p>
+<p>—</p>
+<p>Create a thin LV that is a snapshot of an external origin LV. <br/>
+</p>
+<p><b>lvcreate</b> <b>-s</b>|<b>--snapshot</b> <b>--thinpool</b> <i>LV</i> <i>LV</i> <br/>
+</p>
+<p>[ <b>--type thin</b> ] (implied)
+<br/>
+[ COMMON_OPTIONS ]</p>
+<p>—</p>
+<p>Create a VDO LV with VDO pool. <br/>
+</p>
+<p><b>lvcreate</b> <b>--vdo</b> <b>-L</b>|<b>--size</b> <i>Size</i>[m|UNIT] <i>VG</i> <br/>
+</p>
+<p>[ <b>--type vdo</b> ] (implied) [ <b>-l</b>|<b>--extents</b> <i>Number</i>[PERCENT] ]
+<br/>
+[ <b>-i</b>|<b>--stripes</b> <i>Number</i> ]
+<br/>
+[ <b>-I</b>|<b>--stripesize</b> <i>Size</i>[k|UNIT] ]
+<br/>
+[ <b>-V</b>|<b>--virtualsize</b> <i>Size</i>[m|UNIT] ]
+<br/>
+[ <b>--vdopool</b> <i>LV</i><i>_new</i> ]
+<br/>
+[ <b>--compression</b> <b>y</b>|<b>n</b> ]
+<br/>
+[ <b>--deduplication</b> <b>y</b>|<b>n</b> ]
+<br/>
+[ <b>--vdosettings</b> <i>String</i> ]
+<br/>
+[ COMMON_OPTIONS ]</p>
+<p>[ <i>PV</i> ... ]</p>
+<p>—</p>
+<p>Create a VDO LV with VDO pool. <br/>
+</p>
+<p><b>lvcreate</b> <b>--vdopool</b> <i>LV</i><i>_new</i> <b>-L</b>|<b>--size</b> <i>Size</i>[m|UNIT] <i>VG</i> <br/>
+</p>
+<p>[ <b>--type vdo</b> ] (implied) [ <b>-l</b>|<b>--extents</b> <i>Number</i>[PERCENT] ]
+<br/>
+[ <b>-i</b>|<b>--stripes</b> <i>Number</i> ]
+<br/>
+[ <b>-I</b>|<b>--stripesize</b> <i>Size</i>[k|UNIT] ]
+<br/>
+[ <b>-V</b>|<b>--virtualsize</b> <i>Size</i>[m|UNIT] ]
+<br/>
+[ <b>--compression</b> <b>y</b>|<b>n</b> ]
+<br/>
+[ <b>--deduplication</b> <b>y</b>|<b>n</b> ]
+<br/>
+[ <b>--vdosettings</b> <i>String</i> ]
+<br/>
+[ COMMON_OPTIONS ]</p>
+<p>[ <i>PV</i> ... ]</p>
+<p>—</p>
+<p>Create a thin LV, first creating a thin pool for it, <br/> where the new thin pool is named by the --thinpool arg. <br/>
+</p>
+<p><b>lvcreate</b> <b>--type</b> <b>thin</b> <b>-V</b>|<b>--virtualsize</b> <i>Size</i>[m|UNIT]</p>
+<p><br/> <b>-L</b>|<b>--size</b> <i>Size</i>[m|UNIT] <b>--thinpool</b> <i>LV</i><i>_new</i> <i>VG</i></p><p>[ <b>-l</b>|<b>--extents</b> <i>Number</i>[PERCENT] ]
+<br/>
+[ <b>-i</b>|<b>--stripes</b> <i>Number</i> ]
+<br/>
+[ <b>-I</b>|<b>--stripesize</b> <i>Size</i>[k|UNIT] ]
+<br/>
+[ <b>-T</b>|<b>--thin</b> ]
+<br/>
+[ <b>-c</b>|<b>--chunksize</b> <i>Size</i>[k|UNIT] ]
+<br/>
+[ <b>--discards</b> <b>passdown</b>|<b>nopassdown</b>|<b>ignore</b> ]
+<br/>
+[ <b>--errorwhenfull</b> <b>y</b>|<b>n</b> ]
+<br/>
+[ <b>--pooldatavdo</b> <b>y</b>|<b>n</b> ]
+<br/>
+[ <b>--compression</b> <b>y</b>|<b>n</b> ]
+<br/>
+[ <b>--deduplication</b> <b>y</b>|<b>n</b> ]
+<br/>
+[ <b>--vdosettings</b> <i>String</i> ]
+<br/>
+[ <b>--poolmetadatasize</b> <i>Size</i>[m|UNIT] ]
+<br/>
+[ <b>--poolmetadataspare</b> <b>y</b>|<b>n</b> ]
+<br/>
+[ COMMON_OPTIONS ]</p>
+<p>[ <i>PV</i> ... ]</p>
+<p>—</p>
+<p>Create a thin LV, first creating a thin pool for it, <br/> where the new thin pool is named by --thinpool. <br/>
+</p>
+<p><b>lvcreate</b> <b>-V</b>|<b>--virtualsize</b> <i>Size</i>[m|UNIT] <b>-L</b>|<b>--size</b> <i>Size</i>[m|UNIT]</p>
+<p><br/> <b>--thinpool</b> <i>LV</i><i>_new</i> <i>VG</i></p><p>[ <b>--type thin</b> ] (implied) [ <b>-l</b>|<b>--extents</b> <i>Number</i>[PERCENT] ]
+<br/>
+[ <b>-i</b>|<b>--stripes</b> <i>Number</i> ]
+<br/>
+[ <b>-I</b>|<b>--stripesize</b> <i>Size</i>[k|UNIT] ]
+<br/>
+[ <b>-T</b>|<b>--thin</b> ]
+<br/>
+[ <b>-c</b>|<b>--chunksize</b> <i>Size</i>[k|UNIT] ]
+<br/>
+[ <b>--discards</b> <b>passdown</b>|<b>nopassdown</b>|<b>ignore</b> ]
+<br/>
+[ <b>--errorwhenfull</b> <b>y</b>|<b>n</b> ]
+<br/>
+[ <b>--pooldatavdo</b> <b>y</b>|<b>n</b> ]
+<br/>
+[ <b>--compression</b> <b>y</b>|<b>n</b> ]
+<br/>
+[ <b>--deduplication</b> <b>y</b>|<b>n</b> ]
+<br/>
+[ <b>--vdosettings</b> <i>String</i> ]
+<br/>
+[ <b>--poolmetadatasize</b> <i>Size</i>[m|UNIT] ]
+<br/>
+[ <b>--poolmetadataspare</b> <b>y</b>|<b>n</b> ]
+<br/>
+[ COMMON_OPTIONS ]</p>
+<p>[ <i>PV</i> ... ]</p>
+<p>—</p>
+<p>Create a thin LV, first creating a thin pool for it, <br/> where the new thin pool is named in the first arg, <br/> or the new thin pool name is generated when the first <br/> arg is a VG name. <br/>
+</p>
+<p><b>lvcreate</b> <b>--type</b> <b>thin</b> <b>-V</b>|<b>--virtualsize</b> <i>Size</i>[m|UNIT]</p>
+<p><br/> <b>-L</b>|<b>--size</b> <i>Size</i>[m|UNIT] <i>VG</i>|<i>LV</i><i>_new</i></p><p>[ <b>-l</b>|<b>--extents</b> <i>Number</i>[PERCENT] ]
+<br/>
+[ <b>-i</b>|<b>--stripes</b> <i>Number</i> ]
+<br/>
+[ <b>-I</b>|<b>--stripesize</b> <i>Size</i>[k|UNIT] ]
+<br/>
+[ <b>-T</b>|<b>--thin</b> ]
+<br/>
+[ <b>-c</b>|<b>--chunksize</b> <i>Size</i>[k|UNIT] ]
+<br/>
+[ <b>--discards</b> <b>passdown</b>|<b>nopassdown</b>|<b>ignore</b> ]
+<br/>
+[ <b>--errorwhenfull</b> <b>y</b>|<b>n</b> ]
+<br/>
+[ <b>--pooldatavdo</b> <b>y</b>|<b>n</b> ]
+<br/>
+[ <b>--compression</b> <b>y</b>|<b>n</b> ]
+<br/>
+[ <b>--deduplication</b> <b>y</b>|<b>n</b> ]
+<br/>
+[ <b>--vdosettings</b> <i>String</i> ]
+<br/>
+[ <b>--poolmetadatasize</b> <i>Size</i>[m|UNIT] ]
+<br/>
+[ <b>--poolmetadataspare</b> <b>y</b>|<b>n</b> ]
+<br/>
+[ COMMON_OPTIONS ]</p>
+<p>[ <i>PV</i> ... ]</p>
+<p>—</p>
+<p>Create a thin LV, first creating a thin pool for it, <br/> where the new thin pool is named in the first arg, <br/> or the new thin pool name is generated when the first <br/> arg is a VG name. <br/>
+</p>
+<p><b>lvcreate</b> <b>-T</b>|<b>--thin</b> <b>-V</b>|<b>--virtualsize</b> <i>Size</i>[m|UNIT]</p>
+<p><br/> <b>-L</b>|<b>--size</b> <i>Size</i>[m|UNIT] <i>VG</i>|<i>LV</i><i>_new</i></p><p>[ <b>--type thin</b> ] (implied) [ <b>-l</b>|<b>--extents</b> <i>Number</i>[PERCENT] ]
+<br/>
+[ <b>-i</b>|<b>--stripes</b> <i>Number</i> ]
+<br/>
+[ <b>-I</b>|<b>--stripesize</b> <i>Size</i>[k|UNIT] ]
+<br/>
+[ <b>-c</b>|<b>--chunksize</b> <i>Size</i>[k|UNIT] ]
+<br/>
+[ <b>--discards</b> <b>passdown</b>|<b>nopassdown</b>|<b>ignore</b> ]
+<br/>
+[ <b>--errorwhenfull</b> <b>y</b>|<b>n</b> ]
+<br/>
+[ <b>--pooldatavdo</b> <b>y</b>|<b>n</b> ]
+<br/>
+[ <b>--compression</b> <b>y</b>|<b>n</b> ]
+<br/>
+[ <b>--deduplication</b> <b>y</b>|<b>n</b> ]
+<br/>
+[ <b>--vdosettings</b> <i>String</i> ]
+<br/>
+[ <b>--poolmetadatasize</b> <i>Size</i>[m|UNIT] ]
+<br/>
+[ <b>--poolmetadataspare</b> <b>y</b>|<b>n</b> ]
+<br/>
+[ COMMON_OPTIONS ]</p>
+<p>[ <i>PV</i> ... ]</p>
+<p>—</p>
+<p>Create a thin LV, first creating a thin pool for it. <br/> Create a sparse snapshot of a virtual origin LV <br/> Chooses type thin or snapshot according to <br/> config setting sparse_segtype_default. <br/>
+</p>
+<p><b>lvcreate</b> <b>-L</b>|<b>--size</b> <i>Size</i>[m|UNIT] <b>-V</b>|<b>--virtualsize</b> <i>Size</i>[m|UNIT] <i>VG</i> <br/>
+</p>
+<p>[ <b>--type thin</b>|<b>snapshot</b> ] (implied) [ <b>-l</b>|<b>--extents</b> <i>Number</i>[PERCENT] ]
+<br/>
+[ <b>-i</b>|<b>--stripes</b> <i>Number</i> ]
+<br/>
+[ <b>-I</b>|<b>--stripesize</b> <i>Size</i>[k|UNIT] ]
+<br/>
+[ <b>-s</b>|<b>--snapshot</b> ]
+<br/>
+[ <b>-T</b>|<b>--thin</b> ]
+<br/>
+[ <b>-c</b>|<b>--chunksize</b> <i>Size</i>[k|UNIT] ]
+<br/>
+[ <b>--discards</b> <b>passdown</b>|<b>nopassdown</b>|<b>ignore</b> ]
+<br/>
+[ <b>--errorwhenfull</b> <b>y</b>|<b>n</b> ]
+<br/>
+[ <b>--pooldatavdo</b> <b>y</b>|<b>n</b> ]
+<br/>
+[ <b>--compression</b> <b>y</b>|<b>n</b> ]
+<br/>
+[ <b>--deduplication</b> <b>y</b>|<b>n</b> ]
+<br/>
+[ <b>--vdosettings</b> <i>String</i> ]
+<br/>
+[ <b>--poolmetadatasize</b> <i>Size</i>[m|UNIT] ]
+<br/>
+[ <b>--poolmetadataspare</b> <b>y</b>|<b>n</b> ]
+<br/>
+[ COMMON_OPTIONS ]</p>
+<p>[ <i>PV</i> ... ]</p>
+<p>—</p>
+<p>Create a new LV, then attach the specified cachepool <br/> which converts the new LV to type cache. <br/>
+</p>
+<p><b>lvcreate</b> <b>-L</b>|<b>--size</b> <i>Size</i>[m|UNIT] <b>--cachepool</b> <i>LV</i> <i>VG</i> <br/>
+</p>
+<p>[ <b>--type cache</b> ] (implied) [ <b>-l</b>|<b>--extents</b> <i>Number</i>[PERCENT] ]
+<br/>
+[ <b>-i</b>|<b>--stripes</b> <i>Number</i> ]
+<br/>
+[ <b>-I</b>|<b>--stripesize</b> <i>Size</i>[k|UNIT] ]
+<br/>
+[ <b>-H</b>|<b>--cache</b> ]
+<br/>
+[ <b>-c</b>|<b>--chunksize</b> <i>Size</i>[k|UNIT] ]
+<br/>
+[ <b>--cachemode</b> <b>writethrough</b>|<b>writeback</b>|<b>passthrough</b> ]
+<br/>
+[ <b>--cachepolicy</b> <i>String</i> ]
+<br/>
+[ <b>--cachesettings</b> <i>String</i> ]
+<br/>
+[ <b>--cachemetadataformat</b> <b>auto</b>|<b>1</b>|<b>2</b> ]
+<br/>
+[ COMMON_OPTIONS ]</p>
+<p>[ <i>PV</i> ... ]</p>
+<p>—</p>
+<p>Create a new LV, then attach the specified cachepool <br/> which converts the new LV to type cache. <br/> (variant, also use --cachepool). <br/>
+</p>
+<p><b>lvcreate</b> <b>--type</b> <b>cache</b> <b>-L</b>|<b>--size</b> <i>Size</i>[m|UNIT] <i>LV1</i> <br/>
+</p>
+<p>[ <b>-l</b>|<b>--extents</b> <i>Number</i>[PERCENT] ]
+<br/>
+[ <b>-i</b>|<b>--stripes</b> <i>Number</i> ]
+<br/>
+[ <b>-I</b>|<b>--stripesize</b> <i>Size</i>[k|UNIT] ]
+<br/>
+[ <b>-H</b>|<b>--cache</b> ]
+<br/>
+[ <b>-c</b>|<b>--chunksize</b> <i>Size</i>[k|UNIT] ]
+<br/>
+[ <b>--cachemode</b> <b>writethrough</b>|<b>writeback</b>|<b>passthrough</b> ]
+<br/>
+[ <b>--cachepolicy</b> <i>String</i> ]
+<br/>
+[ <b>--cachesettings</b> <i>String</i> ]
+<br/>
+[ <b>--cachemetadataformat</b> <b>auto</b>|<b>1</b>|<b>2</b> ]
+<br/>
+[ <b>--poolmetadatasize</b> <i>Size</i>[m|UNIT] ]
+<br/>
+[ <b>--poolmetadataspare</b> <b>y</b>|<b>n</b> ]
+<br/>
+[ COMMON_OPTIONS ]</p>
+<p>[ <i>PV</i> ... ]</p>
+
+<p>LV1 types: cachepool</p>
+<p>—</p>
+<p>When the LV arg is a cachepool, then create a new LV and <br/> attach the cachepool arg to it. <br/> (variant, use --type cache and --cachepool.) <br/> When the LV arg is not a cachepool, then create a new cachepool <br/> and attach it to the LV arg (alternative, use lvconvert.) <br/>
+</p>
+<p><b>lvcreate</b> <b>-H</b>|<b>--cache</b> <b>-L</b>|<b>--size</b> <i>Size</i>[m|UNIT] <i>LV</i> <br/>
+</p>
+<p>[ <b>--type cache</b> ] (implied) [ <b>-l</b>|<b>--extents</b> <i>Number</i>[PERCENT] ]
+<br/>
+[ <b>-c</b>|<b>--chunksize</b> <i>Size</i>[k|UNIT] ]
+<br/>
+[ <b>-i</b>|<b>--stripes</b> <i>Number</i> ]
+<br/>
+[ <b>-I</b>|<b>--stripesize</b> <i>Size</i>[k|UNIT] ]
+<br/>
+[ <b>--cachemode</b> <b>writethrough</b>|<b>writeback</b>|<b>passthrough</b> ]
+<br/>
+[ <b>--cachepolicy</b> <i>String</i> ]
+<br/>
+[ <b>--cachesettings</b> <i>String</i> ]
+<br/>
+[ <b>--cachemetadataformat</b> <b>auto</b>|<b>1</b>|<b>2</b> ]
+<br/>
+[ <b>--poolmetadatasize</b> <i>Size</i>[m|UNIT] ]
+<br/>
+[ <b>--poolmetadataspare</b> <b>y</b>|<b>n</b> ]
+<br/>
+[ COMMON_OPTIONS ]</p>
+<p>[ <i>PV</i> ... ]</p>
+<p>—</p> <h2>EXAMPLES</h2>
+<p>Create a striped LV with 3 stripes, a stripe size of 8 KiB and a size of 100 MiB. The LV name is chosen by lvcreate. <br/> <b>lvcreate -i 3 -I 8 -L 100m vg00</b></p>
+<p>Create a raid1 LV with two images, and a usable size of 500 MiB. This operation requires two devices, one for each mirror image. RAID metadata (superblock and bitmap) is also included on the two devices. <br/> <b>lvcreate --type raid1 -m1 -L 500m -n mylv vg00</b></p>
+<p>Create a mirror LV with two images, and a usable size of 500 MiB. This operation requires three devices: two for mirror images and one for a disk log. <br/> <b>lvcreate --type mirror -m1 -L 500m -n mylv vg00</b></p>
+<p>Create a mirror LV with 2 images, and a usable size of 500 MiB. This operation requires 2 devices because the log is in memory. <br/> <b>lvcreate --type mirror -m1 --mirrorlog core -L 500m -n mylv vg00</b></p>
+<p>Create a copy-on-write snapshot of an LV: <br/> <b>lvcreate --snapshot --size 100m --name mysnap vg00/mylv</b></p>
+<p>Create a copy-on-write snapshot with a size sufficient for overwriting 20% of the size of the original LV. <br/> <b>lvcreate -s -l 20%ORIGIN -n mysnap vg00/mylv</b></p>
+<p>Create a sparse LV with 1 TiB of virtual space, and actual space just under 100 MiB. <br/> <b>lvcreate --snapshot --virtualsize 1t --size 100m --name mylv vg00</b></p>
+<p>Create a linear LV with a usable size of 64 MiB on specific physical extents. <br/> <b>lvcreate -L 64m -n mylv vg00 /dev/sda:0-7 /dev/sdb:0-7</b></p>
+<p>Create a RAID5 LV with a usable size of 5 GiB, 3 stripes, a stripe size of 64 KiB, using a total of 4 devices (including one for parity). <br/> <b>lvcreate --type raid5 -L 5G -i 3 -I 64 -n mylv vg00</b></p>
+<p>Create a RAID5 LV using all of the free space in the VG and spanning all the PVs in the VG (note that the command will fail if there are more than 8 PVs in the VG, in which case <b>-i 7</b> must be used to get to the current maximum of 8 devices including parity for RaidLVs).</p>
+<p><b>lvcreate --config allocation/raid_stripe_all_devices=1 --type raid5 -l 100%FREE -n mylv vg00</b></p>
+<p>Create RAID10 LV with a usable size of 5 GiB, using 2 stripes, each on a two-image mirror. (Note that the <b>-i</b> and <b>-m</b> arguments behave differently: <b>-i</b> specifies the total number of stripes, but <b>-m</b> specifies the number of images in addition to the first image). <br/> <b>lvcreate --type raid10 -L 5G -i 2 -m 1 -n mylv vg00</b></p>
+<p>Create a 1 TiB thin LV mythin, with 256 GiB thinpool tpool0 in vg00. <br/> <b>lvcreate -T -V 1T --size 256G --name mythin vg00/tpool0</b></p>
+<p>Create a 1 TiB thin LV, first creating a new thin pool for it, where the thin pool has 100 MiB of space, uses 2 stripes, has a 64 KiB stripe size, and 256 KiB chunk size.</p>
+<p><b>lvcreate --type thin --name mylv --thinpool mypool -V 1t -L 100m -i 2 -I 64 -c 256 vg00</b></p>
+<p>Create a thin snapshot of a thin LV (the size option must not be used, otherwise a copy-on-write snapshot would be created). <br/> <b>lvcreate --snapshot --name mysnap vg00/thinvol</b></p>
+<p>Create a thin snapshot of the read-only inactive LV named &quot;origin&quot; which becomes an external origin for the thin snapshot LV. <br/> <b>lvcreate --snapshot --name mysnap --thinpool mypool vg00/origin</b></p>
+<p>Create a cache pool from a fast physical device. The cache pool can then be used to cache an LV. <br/> <b>lvcreate --type cache-pool -L 1G -n my_cpool vg00 /dev/fast1</b></p>
+<p>Create a cache LV, first creating a new origin LV on a slow physical device, then combining the new origin LV with an existing cache pool.</p>
+<p><b>lvcreate --type cache --cachepool my_cpool -L 100G -n mylv vg00 /dev/slow1</b></p>
+<p>Create a VDO LV vdo0 with VDOPoolLV size of 10 GiB and name vpool1. <br/> <b>lvcreate --vdo --size 10G --name vdo0 vg00/vpool1</b></p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/8-lvm/">lvm</a></b>(8), <b><a href="/docs/linux/man/5-lvm-conf/">lvm.conf</a></b>(5), <b><a href="/docs/linux/man/8-lvmconfig/">lvmconfig</a></b>(8), <b>lvmdevices</b>(8),</p>
+<p><b><a href="/docs/linux/man/8-pvchange/">pvchange</a></b>(8), <b><a href="/docs/linux/man/8-pvck/">pvck</a></b>(8), <b><a href="/docs/linux/man/8-pvcreate/">pvcreate</a></b>(8), <b><a href="/docs/linux/man/8-pvdisplay/">pvdisplay</a></b>(8), <b><a href="/docs/linux/man/8-pvmove/">pvmove</a></b>(8), <b><a href="/docs/linux/man/8-pvremove/">pvremove</a></b>(8), <b><a href="/docs/linux/man/8-pvresize/">pvresize</a></b>(8), <b><a href="/docs/linux/man/8-pvs/">pvs</a></b>(8), <b><a href="/docs/linux/man/8-pvscan/">pvscan</a></b>(8),</p>
+<p><b><a href="/docs/linux/man/8-vgcfgbackup/">vgcfgbackup</a></b>(8), <b><a href="/docs/linux/man/8-vgcfgrestore/">vgcfgrestore</a></b>(8), <b><a href="/docs/linux/man/8-vgchange/">vgchange</a></b>(8), <b><a href="/docs/linux/man/8-vgck/">vgck</a></b>(8), <b><a href="/docs/linux/man/8-vgcreate/">vgcreate</a></b>(8), <b><a href="/docs/linux/man/8-vgconvert/">vgconvert</a></b>(8), <b><a href="/docs/linux/man/8-vgdisplay/">vgdisplay</a></b>(8), <b><a href="/docs/linux/man/8-vgexport/">vgexport</a></b>(8), <b><a href="/docs/linux/man/8-vgextend/">vgextend</a></b>(8), <b><a href="/docs/linux/man/8-vgimport/">vgimport</a></b>(8), <b><a href="/docs/linux/man/8-vgimportclone/">vgimportclone</a></b>(8), <b>vgimportdevices</b>(8), <b><a href="/docs/linux/man/8-vgmerge/">vgmerge</a></b>(8), <b><a href="/docs/linux/man/8-vgmknodes/">vgmknodes</a></b>(8), <b><a href="/docs/linux/man/8-vgreduce/">vgreduce</a></b>(8), <b><a href="/docs/linux/man/8-vgremove/">vgremove</a></b>(8), <b><a href="/docs/linux/man/8-vgrename/">vgrename</a></b>(8), <b><a href="/docs/linux/man/8-vgs/">vgs</a></b>(8), <b><a href="/docs/linux/man/8-vgscan/">vgscan</a></b>(8), <b><a href="/docs/linux/man/8-vgsplit/">vgsplit</a></b>(8),</p>
+<p><b><a href="/docs/linux/man/8-lvcreate/">lvcreate</a></b>(8), <b><a href="/docs/linux/man/8-lvchange/">lvchange</a></b>(8), <b><a href="/docs/linux/man/8-lvconvert/">lvconvert</a></b>(8), <b><a href="/docs/linux/man/8-lvdisplay/">lvdisplay</a></b>(8), <b><a href="/docs/linux/man/8-lvextend/">lvextend</a></b>(8), <b><a href="/docs/linux/man/8-lvreduce/">lvreduce</a></b>(8), <b><a href="/docs/linux/man/8-lvremove/">lvremove</a></b>(8), <b><a href="/docs/linux/man/8-lvrename/">lvrename</a></b>(8), <b><a href="/docs/linux/man/8-lvresize/">lvresize</a></b>(8), <b><a href="/docs/linux/man/8-lvs/">lvs</a></b>(8), <b><a href="/docs/linux/man/8-lvscan/">lvscan</a></b>(8),</p>
+<p><b><a href="/docs/linux/man/8-lvm-fullreport/">lvm-fullreport</a></b>(8), <b><a href="/docs/linux/man/8-lvm-lvpoll/">lvm-lvpoll</a></b>(8), <b><a href="/docs/linux/man/8-blkdeactivate/">blkdeactivate</a></b>(8), <b><a href="/docs/linux/man/8-lvmdump/">lvmdump</a></b>(8),</p>
+<p><b><a href="/docs/linux/man/8-dmeventd/">dmeventd</a></b>(8), <b><a href="/docs/linux/man/8-lvmpolld/">lvmpolld</a></b>(8), <b><a href="/docs/linux/man/8-lvmlockd/">lvmlockd</a></b>(8), <b><a href="/docs/linux/man/8-lvmlockctl/">lvmlockctl</a></b>(8), <b><a href="/docs/linux/man/8-cmirrord/">cmirrord</a></b>(8), <b>lvmdbusd</b>(8), <b><a href="/docs/linux/man/8-fsadm/">fsadm</a></b>(8),</p>
+<p><b><a href="/docs/linux/man/7-lvmsystemid/">lvmsystemid</a></b>(7), <b><a href="/docs/linux/man/7-lvmreport/">lvmreport</a></b>(7), <b><a href="/docs/linux/man/7-lvmcache/">lvmcache</a></b>(7), <b><a href="/docs/linux/man/7-lvmraid/">lvmraid</a></b>(7), <b><a href="/docs/linux/man/7-lvmthin/">lvmthin</a></b>(7), <b><a href="/docs/linux/man/7-lvmvdo/">lvmvdo</a></b>(7), <b>lvmautoactivation</b>(7)</p>

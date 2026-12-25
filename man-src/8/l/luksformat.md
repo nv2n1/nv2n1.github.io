@@ -7,13 +7,10 @@ url: "/docs/linux/man/8-luksformat/"
 description: "luksformat – Create and format an encrypted LUKS device"
 ---
 
-<p>luksformat &#8211; Create and format an encrypted LUKS device</p>
-<h2>Synopsis</h2>
-<p><code>luksformat</code> [<code>-t</code> <i>fstype</i>] <i>device</i> [ mkfs options ]</p>
-<h2>Description</h2>
-<p><code>luksformat</code> is a wrapper around <code>cryptsetup</code> and <code>mkfs</code> which provides an easy interface for creating an encrypted device that follows the LUKS standard and for putting a file system onto the encrypted device. </p>
-<p> The default file system is <code>vfat</code> since that is most commonly used on removable devices. However, you can specify any available file system with the <code>-t</code> option.</p>
-<h2>See Also</h2>
-<p><i><a href="/docs/linux/man/8-cryptsetup/">cryptsetup</a></i>(8), <i><a href="/docs/linux/man/8-mkfs/">mkfs</a></i>(8)</p>
-<h2>Author</h2>
-<p>This program was written by Martin Pitt &lt;martin.pitt [at] ubuntu.com&gt;.</p>
+<p>luksformat – Create and format an encrypted LUKS device</p> <h2>SYNOPSIS</h2>
+<pre><code>luksformat [-t fstype] device [ mkfs
+    options ]</code></pre><h2>DESCRIPTION</h2>
+<p><b>luksformat</b> is a wrapper around <b>cryptsetup</b> and <b>mkfs</b> which provides an easy interface for creating an encrypted device that follows the LUKS standard and for putting a file system onto the encrypted device.</p>
+<p>The default file system is <b>vfat</b> since that is most commonly used on removable devices. However, you can specify any available file system with the <b>-t</b> option.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/8-cryptsetup/">cryptsetup</a></b>(8), <b><a href="/docs/linux/man/8-mkfs/">mkfs</a></b>(8)</p> <h2>AUTHOR</h2>
+<p>This program was written by Martin Pitt &lt;martin.pitt@ubuntu.com&gt;.</p>

@@ -49386,9 +49386,9 @@
 {"id": 344285, "section": "8", "name": "btrfs-qgroup", "url": "/docs/linux/man/8-btrfs-qgroup/", "title": "btrfs-qgroup(8)", "description": "btrfs-qgroup – control the quota group of a btrfs filesystem"}
 {"id": 344286, "section": "8", "name": "btrfs-quota", "url": "/docs/linux/man/8-btrfs-quota/", "title": "btrfs-quota(8)", "description": "btrfs-quota – control the global quota status of a btrfs filesystem"}
 {"id": 344287, "section": "8", "name": "btrfs-receive", "url": "/docs/linux/man/8-btrfs-receive/", "title": "btrfs-receive(8)", "description": "btrfs-receive – receive subvolumes from send stream"}
-{"id": 344288, "section": "8", "name": "btrfs-replace", "url": "/docs/linux/man/8-btrfs-replace/", "title": "btrfs-replace(8)", "description": "btrfs-replace – replace devices managed by btrfs with other device."}
-{"id": 344289, "section": "8", "name": "btrfs-rescue", "url": "/docs/linux/man/8-btrfs-rescue/", "title": "btrfs-rescue(8)", "description": "btrfs-rescue – Recover a damaged btrfs filesystem"}
-{"id": 344290, "section": "8", "name": "btrfs-restore", "url": "/docs/linux/man/8-btrfs-restore/", "title": "btrfs-restore(8)", "description": "btrfs-restore – try to restore files from a damaged btrfs filesystem image"}
+{"id": 344288, "section": "8", "name": "btrfs-replace", "url": "/docs/linux/man/8-btrfs-replace/", "title": "btrfs-replace(8)", "description": "btrfs-replace – replace devices managed by btrfs with other device"}
+{"id": 344289, "section": "8", "name": "btrfs-rescue", "url": "/docs/linux/man/8-btrfs-rescue/", "title": "btrfs-rescue(8)", "description": "btrfs-rescue – recover a damaged btrfs filesystem"}
+{"id": 344290, "section": "8", "name": "btrfs-restore", "url": "/docs/linux/man/8-btrfs-restore/", "title": "btrfs-restore(8)", "description": "btrfs-restore – try to restore files from a damaged filesystem image"}
 {"id": 344291, "section": "8", "name": "btrfs-scrub", "url": "/docs/linux/man/8-btrfs-scrub/", "title": "btrfs-scrub(8)", "description": "btrfs-scrub – scrub btrfs filesystem, verify block checksums"}
 {"id": 344292, "section": "8", "name": "btrfs-select-super", "url": "/docs/linux/man/8-btrfs-select-super/", "title": "btrfs-select-super(8)", "description": "btrfs-select-super – overwrite primary superblock with a backup copy"}
 {"id": 344293, "section": "8", "name": "btrfs-send", "url": "/docs/linux/man/8-btrfs-send/", "title": "btrfs-send(8)", "description": "btrfs-send – generate a stream of changes between two subvolume snapshots"}
@@ -49668,8 +49668,8 @@
 {"id": 344567, "section": "8", "name": "crontab_selinux", "url": "/docs/linux/man/8-crontab_selinux/", "title": "crontab_selinux(8)", "description": "crontab_selinux – Security Enhanced Linux Policy for the crontab processes"}
 {"id": 344568, "section": "8", "name": "cryptdisks_start", "url": "/docs/linux/man/8-cryptdisks_start/", "title": "cryptdisks_start(8)", "description": "cryptdisks_start – wrapper around cryptsetup that parses /etc/crypttab."}
 {"id": 344569, "section": "8", "name": "cryptdisks_stop", "url": "/docs/linux/man/8-cryptdisks_stop/", "title": "cryptdisks_stop(8)", "description": "cryptdisks_stop – wrapper around cryptsetup that parses /etc/crypttab."}
-{"id": 344570, "section": "8", "name": "cryptsetup-reencrypt", "url": "/docs/linux/man/8-cryptsetup-reencrypt/", "title": "cryptsetup-reencrypt(8)", "description": "cryptsetup-reencrypt – tool for offline LUKS device re-encryption"}
-{"id": 344571, "section": "8", "name": "cryptsetup", "url": "/docs/linux/man/8-cryptsetup/", "title": "cryptsetup(8)", "description": "cryptsetup – manage plain dm-crypt and LUKS encrypted volumes"}
+{"id": 344570, "section": "8", "name": "cryptsetup-reencrypt", "url": "/docs/linux/man/8-cryptsetup-reencrypt/", "title": "cryptsetup-reencrypt(8)", "description": "cryptsetup-reencrypt – reencrypt LUKS encrypted volumes in-place"}
+{"id": 344571, "section": "8", "name": "cryptsetup", "url": "/docs/linux/man/8-cryptsetup/", "title": "cryptsetup(8)", "description": "cryptsetup – utility for configuring and managing encrypted storage devices"}
 {"id": 344572, "section": "8", "name": "ctdbd_selinux", "url": "/docs/linux/man/8-ctdbd_selinux/", "title": "ctdbd_selinux(8)", "description": "ctdbd_selinux – Security Enhanced Linux Policy for the ctdbd processes"}
 {"id": 344573, "section": "8", "name": "ctl_cyrusdb", "url": "/docs/linux/man/8-ctl_cyrusdb/", "title": "ctl_cyrusdb(8)", "description": "ctl_cyrusdb – perform operations common to all Cyrus databases"}
 {"id": 344574, "section": "8", "name": "ctl_deliver", "url": "/docs/linux/man/8-ctl_deliver/", "title": "ctl_deliver(8)", "description": "ctl_deliver – perform operations on the duplicate delivery database"}
@@ -49832,7 +49832,7 @@
 {"id": 344731, "section": "8", "name": "dm_dso_reg_tool", "url": "/docs/linux/man/8-dm_dso_reg_tool/", "title": "dm_dso_reg_tool(8)", "description": "dmevent_tool – A utility used to load a DSO into dmeventd and (un)register devices with it for monitoring"}
 {"id": 344732, "section": "8", "name": "dmesg_selinux", "url": "/docs/linux/man/8-dmesg_selinux/", "title": "dmesg_selinux(8)", "description": "dmesg_selinux – Security Enhanced Linux Policy for the dmesg processes"}
 {"id": 344733, "section": "8", "name": "dmevent_tool", "url": "/docs/linux/man/8-dmevent_tool/", "title": "dmevent_tool(8)", "description": "dmevent_tool – A utility used to load a DSO into dmeventd and (un)register devices with it for monitoring"}
-{"id": 344734, "section": "8", "name": "dmeventd", "url": "/docs/linux/man/8-dmeventd/", "title": "dmeventd(8)", "description": "dmeventd — Device-mapper event daemon"}
+{"id": 344734, "section": "8", "name": "dmeventd", "url": "/docs/linux/man/8-dmeventd/", "title": "dmeventd(8)", "description": "dmeventd – Device-mapper event daemon"}
 {"id": 344735, "section": "8", "name": "dmfilemapd", "url": "/docs/linux/man/8-dmfilemapd/", "title": "dmfilemapd(8)", "description": "dmfilemapd — device-mapper filemap monitoring daemon"}
 {"id": 344736, "section": "8", "name": "dmidecode", "url": "/docs/linux/man/8-dmidecode/", "title": "dmidecode(8)", "description": "dmidecode – DMI table decoder"}
 {"id": 344737, "section": "8", "name": "dmidecode_selinux", "url": "/docs/linux/man/8-dmidecode_selinux/", "title": "dmidecode_selinux(8)", "description": "dmidecode_selinux – Security Enhanced Linux Policy for the dmidecode processes"}
@@ -50149,7 +50149,7 @@
 {"id": 345048, "section": "8", "name": "frm_purged", "url": "/docs/linux/man/8-frm_purged/", "title": "frm_purged(8)", "description": "frm_purged – File Residency Manager purge daemon"}
 {"id": 345049, "section": "8", "name": "frm_xfragent", "url": "/docs/linux/man/8-frm_xfragent/", "title": "frm_xfragent(8)", "description": "frm_xfragent – File Residency Manager Transfer agent"}
 {"id": 345050, "section": "8", "name": "frm_xfrd", "url": "/docs/linux/man/8-frm_xfrd/", "title": "frm_xfrd(8)", "description": "frm_xfrd – File Residency Manager transfer daemon"}
-{"id": 345051, "section": "8", "name": "fsadm", "url": "/docs/linux/man/8-fsadm/", "title": "fsadm(8)", "description": "fsadm — utility to resize or check filesystem on a device"}
+{"id": 345051, "section": "8", "name": "fsadm", "url": "/docs/linux/man/8-fsadm/", "title": "fsadm(8)", "description": "fsadm – utility to resize or check filesystem on a device"}
 {"id": 345052, "section": "8", "name": "fsadm_selinux", "url": "/docs/linux/man/8-fsadm_selinux/", "title": "fsadm_selinux(8)", "description": "fsadm_selinux – Security Enhanced Linux Policy for the fsadm processes"}
 {"id": 345053, "section": "8", "name": "fsarchiver", "url": "/docs/linux/man/8-fsarchiver/", "title": "fsarchiver(8)", "description": "fsarchiver – filesystem archiver"}
 {"id": 345054, "section": "8", "name": "fsck-btrfs", "url": "/docs/linux/man/8-fsck-btrfs/", "title": "fsck-btrfs(8)", "description": "fsck.btrfs – do nothing, successfully"}
@@ -50597,7 +50597,7 @@
 {"id": 345496, "section": "8", "name": "install_selinux", "url": "/docs/linux/man/8-install_selinux/", "title": "install_selinux(8)", "description": "install_selinux – Security Enhanced Linux Policy for the install processes"}
 {"id": 345497, "section": "8", "name": "install_service", "url": "/docs/linux/man/8-install_service/", "title": "install_service(8)", "description": "install_service – install initng's .ii files"}
 {"id": 345498, "section": "8", "name": "installkernel", "url": "/docs/linux/man/8-installkernel/", "title": "installkernel(8)", "description": "installkernel – install a new kernel image"}
-{"id": 345499, "section": "8", "name": "integritysetup", "url": "/docs/linux/man/8-integritysetup/", "title": "integritysetup(8)", "description": "integritysetup – manage dm-integrity (block level integrity) volumes"}
+{"id": 345499, "section": "8", "name": "integritysetup", "url": "/docs/linux/man/8-integritysetup/", "title": "integritysetup(8)", "description": "integritysetup – utility for configuring and managing dm-integrity devices"}
 {"id": 345500, "section": "8", "name": "intltool-extract", "url": "/docs/linux/man/8-intltool-extract/", "title": "intltool-extract(8)", "description": "intltool-extract – generate header files which can be read by gettext"}
 {"id": 345501, "section": "8", "name": "intltool-merge", "url": "/docs/linux/man/8-intltool-merge/", "title": "intltool-merge(8)", "description": "intltool-merge – merge translated strings into various types of file"}
 {"id": 345502, "section": "8", "name": "intltool-prepare", "url": "/docs/linux/man/8-intltool-prepare/", "title": "intltool-prepare(8)", "description": "intltool-prepare – Prepare software to make use of intltool"}
@@ -51024,7 +51024,7 @@
 {"id": 345923, "section": "8", "name": "lsmd_selinux", "url": "/docs/linux/man/8-lsmd_selinux/", "title": "lsmd_selinux(8)", "description": "lsmd_selinux – Security Enhanced Linux Policy for the lsmd processes"}
 {"id": 345924, "section": "8", "name": "lsmod", "url": "/docs/linux/man/8-lsmod/", "title": "lsmod(8)", "description": "lsmod – Show the status of modules in the Linux Kernel"}
 {"id": 345925, "section": "8", "name": "lsns", "url": "/docs/linux/man/8-lsns/", "title": "lsns(8)", "description": "lsns – list namespaces"}
-{"id": 345926, "section": "8", "name": "lsof", "url": "/docs/linux/man/8-lsof/", "title": "lsof(8)", "description": ""}
+{"id": 345926, "section": "8", "name": "lsof", "url": "/docs/linux/man/8-lsof/", "title": "lsof(8)", "description": "lsof – list open files"}
 {"id": 345927, "section": "8", "name": "lspci", "url": "/docs/linux/man/8-lspci/", "title": "lspci(8)", "description": "lspci – list all PCI devices"}
 {"id": 345928, "section": "8", "name": "lspcmcia", "url": "/docs/linux/man/8-lspcmcia/", "title": "lspcmcia(8)", "description": "pccardctl – PCMCIA card control utility lspcmcia – display extended PCMCIA debugging information"}
 {"id": 345929, "section": "8", "name": "lsscsi", "url": "/docs/linux/man/8-lsscsi/", "title": "lsscsi(8)", "description": "lsscsi – list SCSI devices (or hosts) and their attributes"}
