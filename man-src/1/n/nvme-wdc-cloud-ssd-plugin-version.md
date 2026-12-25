@@ -4,7 +4,7 @@ name: "nvme-wdc-cloud-ssd-plugin-version"
 section: "1"
 letter: "n"
 url: "/docs/linux/man/1-nvme-wdc-cloud-ssd-plugin-version/"
-description: "nvme-wdc-cloud-SSD-plugin-version – Display WDC plugin Cloud SSD Plugin Version"
+description: "nvme-wdc-cloud-ssd-plugin-version – Display WDC plugin Cloud SSD Plugin Version"
 ---
 
 <p>nvme-wdc-cloud-SSD-plugin-version – Display WDC plugin Cloud SSD Plugin Version</p> <h2>SYNOPSIS</h2>

@@ -4,7 +4,7 @@ name: "nvme-solidigm-cloud-ssdplugin-version"
 section: "1"
 letter: "n"
 url: "/docs/linux/man/1-nvme-solidigm-cloud-ssdplugin-version/"
-description: "nvme-solidigm-cloud-SSDplugin-version – Prints plug-in OCP version"
+description: "nvme-solidigm-cloud-ssdplugin-version – Prints plug-in OCP version"
 ---
 
 <p>nvme-solidigm-cloud-SSDplugin-version – Prints plug-in OCP version</p> <h2>SYNOPSIS</h2>

@@ -4,7 +4,7 @@ name: "nvme-sndk-cloud-ssd-plugin-version"
 section: "1"
 letter: "n"
 url: "/docs/linux/man/1-nvme-sndk-cloud-ssd-plugin-version/"
-description: "nvme-sndk-cloud-SSD-plugin-version – Display sndk plugin Cloud SSD Plugin Version"
+description: "nvme-sndk-cloud-ssd-plugin-version – Display sndk plugin Cloud SSD Plugin Version"
 ---
 
 <p>nvme-sndk-cloud-SSD-plugin-version – Display sndk plugin Cloud SSD Plugin Version</p> <h2>SYNOPSIS</h2>
