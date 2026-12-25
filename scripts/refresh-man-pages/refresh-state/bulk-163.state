@@ -1,4 +1,4 @@
-# bulk-163.state - 50 changed (50 updated, 0 added, 3312 lines)
+# bulk-163.state - 42 changed (42 updated, 0 added)
 3:asn1_delete_structure
 3:asn1_delete_structure2
 3:asn1_der_coding
@@ -38,14 +38,6 @@
 3:attr_multi
 3:attr_remove
 3:attr_set
-3:audit_add_rule_data
-3:audit_add_watch
-3:audit_delete_rule_data
 3:audit_detect_machine
-3:audit_encode_nv_string
-3:audit_get_reply
 3:audit_get_session
 3:audit_getloginuid
-3:audit_log_acct_message
-3:audit_log_semanage_message
-3:audit_log_user_avc_message
