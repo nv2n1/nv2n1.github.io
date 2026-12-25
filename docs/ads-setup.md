@@ -10,7 +10,7 @@ Reference for the Google AdSense setup across `www.systutorials.com` (`ca-pub-59
 |---|---|---|---|---|
 | `4315544630` | `above-the-fold-1` | `rectangle` | Eager | Intro position on `medium` & `long` blog posts and man pages |
 | `5987558224` | `in-the-content-1` | `rectangle` | Lazy | Mid-content (~60% text) on `long` blog posts and man pages |
-| `3544342269` | `after-the-content-1` | `rectangle` | Lazy | After content on `medium` & `long` blog posts and man pages |
+| `3544342269` | `after-the-content-1` | `rectangle` | Lazy | After content on `compact`, `medium` & `long` blog posts and `medium` & `long` man pages |
 | `9514121721` | `man-compact-bottom` | `rectangle` | Lazy | After content on `compact` (`150–299` word) man pages |
 | `4712122667` | `bb-code-editor-1` | `rectangle` | Eager | Directly below the editor textarea on `/tools/bbeditor/` |
 | `8448452066` | `bb-code-editor-2` | `rectangle` | Lazy | Below *Basic Grammar* on `/tools/bbeditor/` |
@@ -26,7 +26,8 @@ Length tags are generated at CI build time (`.github/workflows/pages.yml`) into 
 
 - **Blog posts** (`scripts/gen-post-page-length.py` → `data/post-page-length.json`):
   - `short`: `< 150` body words → **0 ads**
-  - `medium`: `150–799` body words → **≤ 2 ads**
+  - `compact`: `150–299` body words → **1 ad** (`3544342269`, after content)
+  - `medium`: `300–799` body words → **≤ 2 ads**
   - `long`: `>= 800` body words → **≤ 3 ads**
 - **Linux man pages** (`scripts/gen-man-page-length.py` → `data/man-page-length.json`):
   - `short`: `< 150` body words → **0 ads**
@@ -63,10 +64,10 @@ Length tags are generated at CI build time (`.github/workflows/pages.yml`) into 
 | Home (`/`), `/search/`, `/404.html`, `/about/`, `/contact/`, `/privacy-policy/`, `/license/`, `/archive/`, `/authors/`, `/categories/` | **0** | `layouts/index.html`, `layouts/_default/*.html` |
 | Small categories (`< 10` posts) | **0** | `layouts/_default/term.html` |
 | Short posts & short man pages (`< 150w`) | **0** | `layouts/partials/ad-content.html` |
-| Compact man pages (`150–299w`) | **1** | `layouts/partials/ad-content.html` |
+| Compact posts & compact man pages (`150–299w`) | **1** | `layouts/partials/ad-content.html` |
 | `/docs/linux/man/`, Academy/Path/Hub pages, Categories (`>= 10` posts) | **1** | `man-landing.html`, `_default/single.html`, `_default/term.html` |
 | `/tools/bbeditor/` | **2** | `content/tools/bbeditor.md` |
-| Medium posts (`150–799w`) & medium man pages (`300–799w`) | **≤ 2** | `layouts/partials/ad-content.html` |
+| Medium posts & medium man pages (`300–799w`) | **≤ 2** | `layouts/partials/ad-content.html` |
 | Long posts & long man pages (`800+w`) | **≤ 3** | `layouts/partials/ad-content.html` |
 
 ---
