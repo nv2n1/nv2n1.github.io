@@ -1,0 +1,24 @@
+# bulk-149.state - 23 changed (23 updated, 0 added, 22905 lines)
+5:access
+5:aliases
+5:body_checks
+5:bounce
+5:bridge-utils-interfaces
+5:canonical
+5:cdb
+5:cidr_table
+5:generic
+5:header_checks
+5:ldap_table
+5:magic
+5:master
+5:mbox
+5:memcache_table
+5:mmdf
+5:muttrc
+5:mysql_table
+5:nanorc
+5:nisplus_table
+5:pcre_table
+5:pgsql_table
+5:postconf

@@ -46507,7 +46507,7 @@
 {"id": 341261, "section": "5", "name": "bootstrap", "url": "/docs/linux/man/5-bootstrap/", "title": "bootstrap(5)", "description": "bootstrap – xxQS_NAMExx bootstrap file"}
 {"id": 341262, "section": "5", "name": "bounce", "url": "/docs/linux/man/5-bounce/", "title": "bounce(5)", "description": "bounce – Postfix bounce message template format"}
 {"id": 341263, "section": "5", "name": "bpython-config", "url": "/docs/linux/man/5-bpython-config/", "title": "bpython-config(5)", "description": "bpython-config – user configuration file for bpython"}
-{"id": 341264, "section": "5", "name": "bridge-utils-interfaces", "url": "/docs/linux/man/5-bridge-utils-interfaces/", "title": "bridge-utils-interfaces(5)", "description": "bridge-utils-interfaces – bridge-utils extensions for the"}
+{"id": 341264, "section": "5", "name": "bridge-utils-interfaces", "url": "/docs/linux/man/5-bridge-utils-interfaces/", "title": "bridge-utils-interfaces(5)", "description": "bridge-utils-interfaces – bridge-utils extensions for the interfaces(5) file format"}
 {"id": 341265, "section": "5", "name": "british-english", "url": "/docs/linux/man/5-british-english/", "title": "british-english(5)", "description": "british-english – a list of English words"}
 {"id": 341266, "section": "5", "name": "brltty-conf", "url": "/docs/linux/man/5-brltty-conf/", "title": "brltty-conf(5)", "description": "brltty – refreshable braille display driver for Linux/Unix"}
 {"id": 341267, "section": "5", "name": "btrfs", "url": "/docs/linux/man/5-btrfs/", "title": "btrfs(5)", "description": "btrfs – topics about the BTRFS filesystem (mount options, supported file attributes and other)"}
@@ -47098,7 +47098,7 @@
 {"id": 341853, "section": "5", "name": "mke2fs", "url": "/docs/linux/man/5-mke2fs/", "title": "mke2fs(5)", "description": "mke2fs.conf – Configuration file for mke2fs"}
 {"id": 341854, "section": "5", "name": "mlocate-db", "url": "/docs/linux/man/5-mlocate-db/", "title": "mlocate-db(5)", "description": "mlocate.db – a mlocate database"}
 {"id": 341855, "section": "5", "name": "mlocate", "url": "/docs/linux/man/5-mlocate/", "title": "mlocate(5)", "description": "mlocate.db – a mlocate database"}
-{"id": 341856, "section": "5", "name": "mmdf", "url": "/docs/linux/man/5-mmdf/", "title": "mmdf(5)", "description": "MMDF – Multi-channel Memorandum Distribution Facility mailbox format"}
+{"id": 341856, "section": "5", "name": "mmdf", "url": "/docs/linux/man/5-mmdf/", "title": "mmdf(5)", "description": "mmdf – Multi-channel Memorandum Distribution Facility mailbox format"}
 {"id": 341857, "section": "5", "name": "mmv", "url": "/docs/linux/man/5-mmv/", "title": "mmv(5)", "description": "mmv – Memory Mapped Values for Performance Co-Pilot"}
 {"id": 341858, "section": "5", "name": "mng", "url": "/docs/linux/man/5-mng/", "title": "mng(5)", "description": ""}
 {"id": 341859, "section": "5", "name": "moderators", "url": "/docs/linux/man/5-moderators/", "title": "moderators(5)", "description": "moderators – Submission addresses for moderated groups"}
@@ -47131,7 +47131,7 @@
 {"id": 341886, "section": "5", "name": "mydns", "url": "/docs/linux/man/5-mydns/", "title": "mydns(5)", "description": "mydns.conf – mydns(8) configuration file."}
 {"id": 341887, "section": "5", "name": "myproxy-server-config", "url": "/docs/linux/man/5-myproxy-server-config/", "title": "myproxy-server-config(5)", "description": "myproxy-server.config – myproxy-server configuration file"}
 {"id": 341888, "section": "5", "name": "myproxy-server", "url": "/docs/linux/man/5-myproxy-server/", "title": "myproxy-server(5)", "description": "myproxy-server.config – myproxy-server configuration file"}
-{"id": 341889, "section": "5", "name": "mysql_table", "url": "/docs/linux/man/5-mysql_table/", "title": "mysql_table(5)", "description": "mysql_table – Postfix MySQL client configuration"}
+{"id": 341889, "section": "5", "name": "mysql_table", "url": "/docs/linux/man/5-mysql_table/", "title": "mysql_table(5)", "description": "mysql_table – Postfix MySQL/MariaDB client configuration"}
 {"id": 341890, "section": "5", "name": "named-conf", "url": "/docs/linux/man/5-named-conf/", "title": "named-conf(5)", "description": "named.conf – configuration file for named"}
 {"id": 341891, "section": "5", "name": "named", "url": "/docs/linux/man/5-named/", "title": "named(5)", "description": "named.conf – configuration file for named"}
 {"id": 341892, "section": "5", "name": "namespace-conf", "url": "/docs/linux/man/5-namespace-conf/", "title": "namespace-conf(5)", "description": "namespace.conf – the namespace configuration file"}
