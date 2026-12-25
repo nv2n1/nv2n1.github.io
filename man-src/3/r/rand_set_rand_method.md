@@ -4,104 +4,30 @@ name: "rand_set_rand_method"
 section: "3"
 letter: "r"
 url: "/docs/linux/man/3-rand_set_rand_method/"
-description: "RAND crypto functions –"
+description: "RAND_set_rand_method, RAND_get_rand_method, RAND_OpenSSL – select RAND method"
 ---
 
-<p>RAND crypto functions &#8211; </p>
-<h3>Functions</h3>
-<p>void <code>RAND_seed</code> (const void *indata, size_t size) </p>
-<p> int <code>RAND_bytes</code> (void *outdata, size_t size) </p>
-<p> void <code>RAND_cleanup</code> (void) </p>
-<p> void <code>RAND_add</code> (const void *indata, size_t size, double entropi) </p>
-<p> int <code>RAND_pseudo_bytes</code> (void *outdata, size_t size) </p>
-<p> int <code>RAND_status</code> (void) </p>
-<p> int <code>RAND_set_rand_method</code> (const RAND_METHOD *meth) </p>
-<p> const RAND_METHOD * <code>RAND_get_rand_method</code> (void) </p>
-<p> int <code>RAND_set_rand_engine</code> (ENGINE *engine) </p>
-<p> int <code>RAND_load_file</code> (const char *filename, size_t size) </p>
-<p> int <code>RAND_write_file</code> (const char *filename) </p>
-<p> const char * <code>RAND_file_name</code> (char *filename, size_t size) </p>
-<h2>Detailed Description</h2>
-<p>See the <code>RAND -- random number</code> for description and examples.</p>
-<h2>Function Documentation</h2>
-<h3>void RAND_add (const void *indata, size_tsize, doubleentropi)</h3>
-<p>Seed that random number generator. Secret material can securely be feed into the function, they will never be returned. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>indata</i> the input data.<br/>
- <i>size</i> size of in data.<br/>
- <i>entropi</i> entropi in data.</dd></dl>
-<h3>int RAND_bytes (void *outdata, size_tsize)</h3>
-<p>Get a random block from the random generator, can be used for key material. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>outdata</i> random data<br/>
- <i>size</i> length random data</dd></dl>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>1 on success, 0 on failure.</dd></dl>
-<h3>void RAND_cleanup (void)</h3>
-<p>Reset and free memory used by the random generator.</p>
-<h3>const char* RAND_file_name (char *filename, size_tsize)</h3>
-<p>Return the default random state filename for a user to use for <code>RAND_load_file()</code>, and <code>RAND_write_file()</code>. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>filename</i> buffer to hold file name.<br/>
- <i>size</i> size of buffer filename.</dd></dl>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>the buffer filename or NULL on failure.</dd></dl>
-<h3>const RAND_METHOD* RAND_get_rand_method (void)</h3>
-<p>Get the default random method.</p>
-<h3>int RAND_load_file (const char *filename, size_tsize)</h3>
-<p>Load a a file and feed it into <code>RAND_seed()</code>. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>filename</i> name of file to read.<br/>
- <i>size</i> minimum size to read.</dd></dl>
-<h3>int RAND_pseudo_bytes (void *outdata, size_tsize)</h3>
-<p>Get a random block from the random generator, should NOT be used for key material. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>outdata</i> random data<br/>
- <i>size</i> length random data</dd></dl>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>1 on success, 0 on failure.</dd></dl>
-<h3>void RAND_seed (const void *indata, size_tsize)</h3>
-<p>Seed that random number generator. Secret material can securely be feed into the function, they will never be returned. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>indata</i> seed data<br/>
- <i>size</i> length seed data</dd></dl>
-<h3>int RAND_set_rand_engine (ENGINE *engine)</h3>
-<p>Set the default random method from engine. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>engine</i> use engine, if NULL is passed it, old method and engine is cleared.</dd></dl>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>1 on success, 0 on failure.</dd></dl>
-<h3>int RAND_set_rand_method (const RAND_METHOD *meth)</h3>
-<p>Set the default random method. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>meth</i> set the new default method.</dd></dl>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>1 on success.</dd></dl>
-<h3>int RAND_status (void)</h3>
-<p>Return status of the random generator </p>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>1 if the random generator can deliver random data.</dd></dl>
-<h3>int RAND_write_file (const char *filename)</h3>
-<p>Write of random numbers to a file to store for later initiation with <code>RAND_load_file()</code>. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>filename</i> name of file to write.</dd></dl>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>1 on success and non-one on failure.</dd></dl>
-<h2>Author</h2>
-<p>Generated automatically by Doxygen for Heimdal crypto library from the source code.</p>
+<p>RAND_set_rand_method, RAND_get_rand_method, RAND_OpenSSL – select RAND method</p> <h2>SYNOPSIS</h2>
+<pre><code> #include &lt;openssl/rand.h&gt;</code></pre><p>The following functions have been deprecated since OpenSSL 3.0, and can be hidden entirely by defining OPENSSL_API_COMPAT with a suitable version value, see openssl_user_macros(7):</p><pre><code> RAND_METHOD *RAND_OpenSSL(void);
+ int RAND_set_rand_method(const RAND_METHOD *meth);
+ const RAND_METHOD *RAND_get_rand_method(void);</code></pre><h2>DESCRIPTION</h2>
+<p>All of the functions described on this page are deprecated. Applications should instead use <b>RAND_set_DRBG_type</b>(3), <b>EVP_RAND</b>(3) and <b>EVP_RAND</b>(7).</p>
+<p>A <b>RAND_METHOD</b> specifies the functions that OpenSSL uses for random number generation.</p>
+<p><b>RAND_OpenSSL()</b> returns the default <b>RAND_METHOD</b> implementation by OpenSSL. This implementation ensures that the PRNG state is unique for each thread.</p>
+<p><b>RAND_set_rand_method()</b> makes <b>meth</b> the method for PRNG use.</p>
+<p><b>RAND_get_rand_method()</b> returns a pointer to the current <b>RAND_METHOD</b>.</p> <h2>THE RAND_METHOD STRUCTURE</h2>
+<pre> typedef struct rand_meth_st {
+     int (*seed)(const void *buf, int num);
+     int (*bytes)(unsigned char *buf, int num);
+     void (*cleanup)(void);
+     int (*add)(const void *buf, int num, double entropy);
+     int (*pseudorand)(unsigned char *buf, int num);
+     int (*status)(void);
+ } RAND_METHOD;
+</pre>
+<p>The fields point to functions that are used by, in order, <b>RAND_seed()</b>, <b>RAND_bytes()</b>, internal RAND cleanup, <b>RAND_add()</b>, <b>RAND_pseudo_rand()</b> and <b>RAND_status()</b>. Each pointer may be NULL if the function is not implemented.</p> <h2>RETURN VALUES</h2>
+<p><b>RAND_set_rand_method()</b> returns 1 on success and 0 on failure. <b>RAND_get_rand_method()</b> and <b>RAND_OpenSSL()</b> return pointers to the respective methods.</p> <h2>SEE ALSO</h2>
+<p><b>EVP_RAND</b>(3), <b>RAND_set_DRBG_type</b>(3), <b><a href="/docs/linux/man/3-rand_bytes/">RAND_bytes</a></b>(3), <b>EVP_RAND</b>(7), <b>RAND</b>(7)</p> <h2>HISTORY</h2>
+<p>All of these functions were deprecated in OpenSSL 3.0.</p> <h2>COPYRIGHT</h2>
+<p>Copyright 2000-2021 The OpenSSL Project Authors. All Rights Reserved.</p>
+<p>Licensed under the Apache License 2.0 (the &quot;License&quot;). You may not use this file except in compliance with the License. You can obtain a copy in the file LICENSE in the source distribution or at &lt;https://www.openssl.org/source/license.html&gt;.</p>

@@ -4,104 +4,29 @@ name: "rand_bytes"
 section: "3"
 letter: "r"
 url: "/docs/linux/man/3-rand_bytes/"
-description: "RAND crypto functions –"
+description: "RAND_bytes, RAND_priv_bytes, RAND_bytes_ex, RAND_priv_bytes_ex, RAND_pseudo_bytes, RAND_set1_random_provider – generate random data"
 ---
 
-<p>RAND crypto functions &#8211; </p>
-<h3>Functions</h3>
-<p>void <code>RAND_seed</code> (const void *indata, size_t size) </p>
-<p> int <code>RAND_bytes</code> (void *outdata, size_t size) </p>
-<p> void <code>RAND_cleanup</code> (void) </p>
-<p> void <code>RAND_add</code> (const void *indata, size_t size, double entropi) </p>
-<p> int <code>RAND_pseudo_bytes</code> (void *outdata, size_t size) </p>
-<p> int <code>RAND_status</code> (void) </p>
-<p> int <code>RAND_set_rand_method</code> (const RAND_METHOD *meth) </p>
-<p> const RAND_METHOD * <code>RAND_get_rand_method</code> (void) </p>
-<p> int <code>RAND_set_rand_engine</code> (ENGINE *engine) </p>
-<p> int <code>RAND_load_file</code> (const char *filename, size_t size) </p>
-<p> int <code>RAND_write_file</code> (const char *filename) </p>
-<p> const char * <code>RAND_file_name</code> (char *filename, size_t size) </p>
-<h2>Detailed Description</h2>
-<p>See the <code>RAND -- random number</code> for description and examples.</p>
-<h2>Function Documentation</h2>
-<h3>void RAND_add (const void *indata, size_tsize, doubleentropi)</h3>
-<p>Seed that random number generator. Secret material can securely be feed into the function, they will never be returned. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>indata</i> the input data.<br/>
- <i>size</i> size of in data.<br/>
- <i>entropi</i> entropi in data.</dd></dl>
-<h3>int RAND_bytes (void *outdata, size_tsize)</h3>
-<p>Get a random block from the random generator, can be used for key material. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>outdata</i> random data<br/>
- <i>size</i> length random data</dd></dl>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>1 on success, 0 on failure.</dd></dl>
-<h3>void RAND_cleanup (void)</h3>
-<p>Reset and free memory used by the random generator.</p>
-<h3>const char* RAND_file_name (char *filename, size_tsize)</h3>
-<p>Return the default random state filename for a user to use for <code>RAND_load_file()</code>, and <code>RAND_write_file()</code>. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>filename</i> buffer to hold file name.<br/>
- <i>size</i> size of buffer filename.</dd></dl>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>the buffer filename or NULL on failure.</dd></dl>
-<h3>const RAND_METHOD* RAND_get_rand_method (void)</h3>
-<p>Get the default random method.</p>
-<h3>int RAND_load_file (const char *filename, size_tsize)</h3>
-<p>Load a a file and feed it into <code>RAND_seed()</code>. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>filename</i> name of file to read.<br/>
- <i>size</i> minimum size to read.</dd></dl>
-<h3>int RAND_pseudo_bytes (void *outdata, size_tsize)</h3>
-<p>Get a random block from the random generator, should NOT be used for key material. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>outdata</i> random data<br/>
- <i>size</i> length random data</dd></dl>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>1 on success, 0 on failure.</dd></dl>
-<h3>void RAND_seed (const void *indata, size_tsize)</h3>
-<p>Seed that random number generator. Secret material can securely be feed into the function, they will never be returned. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>indata</i> seed data<br/>
- <i>size</i> length seed data</dd></dl>
-<h3>int RAND_set_rand_engine (ENGINE *engine)</h3>
-<p>Set the default random method from engine. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>engine</i> use engine, if NULL is passed it, old method and engine is cleared.</dd></dl>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>1 on success, 0 on failure.</dd></dl>
-<h3>int RAND_set_rand_method (const RAND_METHOD *meth)</h3>
-<p>Set the default random method. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>meth</i> set the new default method.</dd></dl>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>1 on success.</dd></dl>
-<h3>int RAND_status (void)</h3>
-<p>Return status of the random generator </p>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>1 if the random generator can deliver random data.</dd></dl>
-<h3>int RAND_write_file (const char *filename)</h3>
-<p>Write of random numbers to a file to store for later initiation with <code>RAND_load_file()</code>. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>filename</i> name of file to write.</dd></dl>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>1 on success and non-one on failure.</dd></dl>
-<h2>Author</h2>
-<p>Generated automatically by Doxygen for Heimdal crypto library from the source code.</p>
+<p>RAND_bytes, RAND_priv_bytes, RAND_bytes_ex, RAND_priv_bytes_ex, RAND_pseudo_bytes, RAND_set1_random_provider – generate random data</p> <h2>SYNOPSIS</h2>
+<pre><code> #include &lt;openssl/rand.h&gt;
+ int RAND_bytes(unsigned char *buf, int num);
+ int RAND_priv_bytes(unsigned char *buf, int num);
+ int RAND_bytes_ex(OSSL_LIB_CTX *ctx, unsigned char *buf, size_t num,
+                   unsigned int strength);
+ int RAND_priv_bytes_ex(OSSL_LIB_CTX *ctx, unsigned char *buf, size_t num,
+                        unsigned int strength);
+ int RAND_set1_random_provider(OSSL_LIB_CTX *ctx, OSSL_PROVIDER *p);</code></pre><p>The following function has been deprecated since OpenSSL 1.1.0, and can be hidden entirely by defining OPENSSL_API_COMPAT with a suitable version value, see openssl_user_macros(7):</p><pre><code> int RAND_pseudo_bytes(unsigned char *buf, int num);</code></pre><h2>DESCRIPTION</h2>
+<p><b>RAND_bytes()</b> generates <b>num</b> random bytes using a cryptographically secure pseudo random generator (CSPRNG) and stores them in <b>buf</b>. <b>buf</b> <b>MUST NOT</b> be NULL.</p>
+<p><b>RAND_priv_bytes()</b> has the same semantics as <b>RAND_bytes()</b>. It is intended to be used for generating values that should remain private. If using the default RAND_METHOD, this function uses a separate &quot;private&quot; PRNG instance so that a compromise of the &quot;public&quot; PRNG instance will not affect the secrecy of these private values, as described in <b>RAND</b>(7) and <b>EVP_RAND</b>(7).</p>
+<p><b>RAND_bytes_ex()</b> and <b>RAND_priv_bytes_ex()</b> are the same as <b>RAND_bytes()</b> and <b>RAND_priv_bytes()</b> except that they both take additional <i>strength</i> and <i>ctx</i> parameters. The bytes generated will have a security strength of at least <i>strength</i> bits. The DRBG used for the operation is the public or private DRBG associated with the specified <i>ctx</i>. The parameter can be NULL, in which case the default library context is used (see <b>OSSL_LIB_CTX</b>(3). If the default RAND_METHOD has been changed then for compatibility reasons the RAND_METHOD will be used in preference and the DRBG of the library context ignored.</p>
+<p><b>RAND_set1_random_provider()</b> specifies a provider, <i>prov</i>, which will be used by the library context <i>ctx</i> for all of the generate calls above instead of the built-in DRBGs and entropy source. Pass NULL for the provider to disable the random provider functionality. In this case, the built-in DRBGs and entropy source will be used. This call should not be considered thread safe.</p> <h2>NOTES</h2>
+<p>By default, the OpenSSL CSPRNG supports a security level of 256 bits, provided it was able to seed itself from a trusted entropy source. On all major platforms supported by OpenSSL (including the Unix-like platforms and Windows), OpenSSL is configured to automatically seed the CSPRNG on first use using the operating systems's random generator.</p>
+<p>If the entropy source fails or is not available, the CSPRNG will enter an error state and refuse to generate random bytes. For that reason, it is important to always check the error return value of <b>RAND_bytes()</b> and <b>RAND_priv_bytes()</b> and not take randomness for granted.</p>
+<p>On other platforms, there might not be a trusted entropy source available or OpenSSL might have been explicitly configured to use different entropy sources. If you are in doubt about the quality of the entropy source, don't hesitate to ask your operating system vendor or post a question on GitHub or the openssl-users mailing list.</p> <h2>RETURN VALUES</h2>
+<p><b>RAND_bytes()</b> and <b>RAND_priv_bytes()</b> return 1 on success, -1 if not supported by the current RAND method, or 0 on other failure. The error code can be obtained by <b>ERR_get_error</b>(3).</p>
+<p><b>RAND_set1_random_provider()</b> returns 1 on success and 0 on failure.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/3-rand_add/">RAND_add</a></b>(3), <b><a href="/docs/linux/man/3-rand_bytes/">RAND_bytes</a></b>(3), <b>RAND_priv_bytes</b>(3), <b>ERR_get_error</b>(3), <b>RAND</b>(7), <b>EVP_RAND</b>(7)</p> <h2>HISTORY</h2>
+<ul> <li><b>RAND_pseudo_bytes()</b> was deprecated in OpenSSL 1.1.0; use <b>RAND_bytes()</b> instead.</li> <li>The <b>RAND_priv_bytes()</b> function was added in OpenSSL 1.1.1.</li> <li>The <b>RAND_bytes_ex()</b> and <b>RAND_priv_bytes_ex()</b> functions were added in OpenSSL 3.0</li> <li>The <b>RAND_set1_random_provider()</b> function was added in OpenSSL 3.5</li>
+</ul> <h2>COPYRIGHT</h2>
+<p>Copyright 2000-2026 The OpenSSL Project Authors. All Rights Reserved.</p>
+<p>Licensed under the Apache License 2.0 (the &quot;License&quot;). You may not use this file except in compliance with the License. You can obtain a copy in the file LICENSE in the source distribution or at &lt;https://www.openssl.org/source/license.html&gt;.</p>

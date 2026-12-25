@@ -4,81 +4,47 @@ name: "rsa_get_app_data"
 section: "3"
 letter: "r"
 url: "/docs/linux/man/3-rsa_get_app_data/"
-description: "RSA functions –"
+description: "BIO_get_ex_new_index, BIO_set_ex_data, BIO_get_ex_data, BIO_set_app_data, BIO_get_app_data, DH_get_ex_new_index, DH_set_ex_data, DH_get_ex_data, DSA_get_ex_new_index, DSA_set_ex_data, DSA_get_ex_data, EC_KEY_get_ex_new_index, EC_KEY_set_ex_data, EC_KEY_get_ex_data, EVP_PKEY_get_ex_new_index, EVP_PKEY_set_ex_data, EVP_PKEY_get_ex_data, RSA_get_ex_new_index, RSA_set_ex_data, RSA_get_ex_data, RSA_set_app_data, RSA_get_app_data, SSL_get_ex_new_index, SSL_set_ex_data, SSL_get_ex_data, SSL_set_app_data, SSL_get_app_data, SSL_CTX_get_ex_new_index, SSL_CTX_set_ex_data, SSL_CTX_get_ex_data, SSL_CTX_set_app_data, SSL_CTX_get_app_data, SSL_SESSION_get_ex_new_index, SSL_SESSION_set_ex_data, SSL_SESSION_get_ex_data, SSL_SESSION_set_app_data, SSL_SESSION_get_app_data, UI_get_ex_new_index, UI_set_ex_data, UI_get_ex_data, UI_set_app_data, UI_get_app_data, X509_STORE_CTX_get_ex_new_index, X509_STORE_CTX_set_ex_data, X509_STORE_CTX_get_ex_data, X509_STORE_CTX_set_app_data, X509_STORE_CTX_get_app_data, X509_STORE_get_ex_new_index, X509_STORE_set_ex_data, X509_STORE_get_ex_data, X509_get_ex_new_index, X509_set_ex_data, X509_get_ex_data – application-specific data"
 ---
 
-<p>RSA functions &#8211; </p>
-<h3>Functions</h3>
-<p>RSA * <code>RSA_new</code> (void) </p>
-<p> RSA * <code>RSA_new_method</code> (ENGINE *engine) </p>
-<p> void <code>RSA_free</code> (RSA *rsa) </p>
-<p> int <code>RSA_up_ref</code> (RSA *rsa) </p>
-<p> const RSA_METHOD * <code>RSA_get_method</code> (const RSA *rsa) </p>
-<p> int <code>RSA_set_method</code> (RSA *rsa, const RSA_METHOD *method) </p>
-<p> int <code>RSA_set_app_data</code> (RSA *rsa, void *arg) </p>
-<p> void * <code>RSA_get_app_data</code> (const RSA *rsa) </p>
-<h2>Detailed Description</h2>
-<p>See the <code>RSA -- public-key cryptography</code> for description and examples.</p>
-<h2>Function Documentation</h2>
-<h3>void RSA_free (RSA *rsa)</h3>
-<p>Free an allocation RSA object. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>rsa</i> the RSA object to free.</dd></dl>
-<h3>void* RSA_get_app_data (const RSA *rsa)</h3>
-<p>Get the application data for the RSA object. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>rsa</i> the rsa object to get the parameter for</dd></dl>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>the data object</dd></dl>
-<h3>const RSA_METHOD* RSA_get_method (const RSA *rsa)</h3>
-<p>Return the RSA_METHOD used for this RSA object. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>rsa</i> the object to get the method from.</dd></dl>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>the method used for this RSA object.</dd></dl>
-<h3>RSA* RSA_new (void)</h3>
-<p>Same as <code>RSA_new_method()</code> using NULL as engine. </p>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>a newly allocated RSA object. Free with <code>RSA_free()</code>.</dd></dl>
-<h3>RSA* RSA_new_method (ENGINE *engine)</h3>
-<p>Allocate a new RSA object using the engine, if NULL is specified as the engine, use the default RSA engine as returned by ENGINE_get_default_RSA(). </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>engine</i> Specific what ENGINE RSA provider should be used.</dd></dl>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>a newly allocated RSA object. Free with <code>RSA_free()</code>.</dd></dl>
-<h3>int RSA_set_app_data (RSA *rsa, void *arg)</h3>
-<p>Set the application data for the RSA object. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>rsa</i> the rsa object to set the parameter for<br/>
- <i>arg</i> the data object to store</dd></dl>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>1 on success.</dd></dl>
-<h3>int RSA_set_method (RSA *rsa, const RSA_METHOD *method)</h3>
-<p>Set a new method for the RSA keypair. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>rsa</i> rsa parameter.<br/>
- <i>method</i> the new method for the RSA parameter.</dd></dl>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>1 on success.</dd></dl>
-<h3>int RSA_up_ref (RSA *rsa)</h3>
-<p>Add an extra reference to the RSA object. The object should be free with <code>RSA_free()</code> to drop the reference. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>rsa</i> the object to add reference counting too.</dd></dl>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>the current reference count, can&#8217;t safely be used except for debug printing.</dd></dl>
-<h2>Author</h2>
-<p>Generated automatically by Doxygen for Heimdal crypto library from the source code.</p>
+<p>BIO_get_ex_new_index, BIO_set_ex_data, BIO_get_ex_data, BIO_set_app_data, BIO_get_app_data, DH_get_ex_new_index, DH_set_ex_data, DH_get_ex_data, DSA_get_ex_new_index, DSA_set_ex_data, DSA_get_ex_data, EC_KEY_get_ex_new_index, EC_KEY_set_ex_data, EC_KEY_get_ex_data, EVP_PKEY_get_ex_new_index, EVP_PKEY_set_ex_data, EVP_PKEY_get_ex_data, RSA_get_ex_new_index, RSA_set_ex_data, RSA_get_ex_data, RSA_set_app_data, RSA_get_app_data, SSL_get_ex_new_index, SSL_set_ex_data, SSL_get_ex_data, SSL_set_app_data, SSL_get_app_data, SSL_CTX_get_ex_new_index, SSL_CTX_set_ex_data, SSL_CTX_get_ex_data, SSL_CTX_set_app_data, SSL_CTX_get_app_data, SSL_SESSION_get_ex_new_index, SSL_SESSION_set_ex_data, SSL_SESSION_get_ex_data, SSL_SESSION_set_app_data, SSL_SESSION_get_app_data, UI_get_ex_new_index, UI_set_ex_data, UI_get_ex_data, UI_set_app_data, UI_get_app_data, X509_STORE_CTX_get_ex_new_index, X509_STORE_CTX_set_ex_data, X509_STORE_CTX_get_ex_data, X509_STORE_CTX_set_app_data, X509_STORE_CTX_get_app_data, X509_STORE_get_ex_new_index, X509_STORE_set_ex_data, X509_STORE_get_ex_data, X509_get_ex_new_index, X509_set_ex_data, X509_get_ex_data - application-specific data</p> <h2>SYNOPSIS</h2>
+<pre><code> #include &lt;openssl/x509.h&gt;
+ int TYPE_get_ex_new_index(long argl, void *argp,
+                           CRYPTO_EX_new *new_func,
+                           CRYPTO_EX_dup *dup_func,
+                           CRYPTO_EX_free *free_func);
+ int TYPE_set_ex_data(TYPE *d, int idx, void *arg);
+ void *TYPE_get_ex_data(const TYPE *d, int idx);
+ #define TYPE_set_app_data(TYPE *d, void *arg)
+ #define TYPE_get_app_data(TYPE *d)</code></pre><p>The following functions have been deprecated since OpenSSL 3.0, and can be hidden entirely by defining OPENSSL_API_COMPAT with a suitable version value, see openssl_user_macros(7):</p><pre><code> int DH_get_ex_new_index(long argl, void *argp, CRYPTO_EX_new *new_func,
+                         CRYPTO_EX_dup *dup_func, CRYPTO_EX_free *free_func);
+ int DH_set_ex_data(DH *type, int idx, void *arg);
+ void *DH_get_ex_data(DH *type, int idx);
+ int DSA_get_ex_new_index(long argl, void *argp, CRYPTO_EX_new *new_func,
+                          CRYPTO_EX_dup *dup_func, CRYPTO_EX_free *free_func);
+ int DSA_set_ex_data(DSA *type, int idx, void *arg);
+ void *DSA_get_ex_data(DSA *type, int idx);
+ int EC_KEY_get_ex_new_index(long argl, void *argp, CRYPTO_EX_new *new_func,
+                             CRYPTO_EX_dup *dup_func, CRYPTO_EX_free *free_func);
+ int EC_KEY_set_ex_data(EC_KEY *type, int idx, void *arg);
+ void *EC_KEY_get_ex_data(EC_KEY *type, int idx);
+ int RSA_get_ex_new_index(long argl, void *argp, CRYPTO_EX_new *new_func,
+                          CRYPTO_EX_dup *dup_func, CRYPTO_EX_free *free_func);
+ int RSA_set_ex_data(RSA *type, int idx, void *arg);
+ void *RSA_get_ex_data(RSA *type, int idx);
+ int RSA_set_app_data(RSA *type, void *arg);
+ void *RSA_get_app_data(RSA *type);</code></pre><h2>DESCRIPTION</h2>
+<p>In the description here, <i>TYPE</i> is used a placeholder for any of the OpenSSL datatypes listed in <b>CRYPTO_get_ex_new_index</b>(3).</p>
+<p>All functions with a <i>TYPE</i> of <b>DH</b>, <b>DSA</b>, <b>RSA</b> and <b>EC_KEY</b> are deprecated. Applications should instead use <b>EVP_PKEY_set_ex_data()</b>, <b>EVP_PKEY_get_ex_data()</b> and <b>EVP_PKEY_get_ex_new_index()</b>.</p>
+<p>These functions handle application-specific data for OpenSSL data structures.</p>
+<p><b>TYPE_get_ex_new_index()</b> is a macro that calls <b>CRYPTO_get_ex_new_index()</b> with the correct <b>index</b> value.</p>
+<p><b>TYPE_set_ex_data()</b> is a function that calls <b>CRYPTO_set_ex_data()</b> with an offset into the opaque exdata part of the TYPE object. <i>d</i> <b>MUST NOT</b> be NULL.</p>
+<p><b>TYPE_get_ex_data()</b> is a function that calls <b>CRYPTO_get_ex_data()</b> with an offset into the opaque exdata part of the TYPE object. <i>d</i> <b>MUST NOT</b> be NULL.</p>
+<p>For compatibility with previous releases, the exdata index of zero is reserved for &quot;application data.&quot; There are two convenience functions for this. <b>TYPE_set_app_data()</b> is a macro that invokes <b>TYPE_set_ex_data()</b> with <b>idx</b> set to zero. <b>TYPE_get_app_data()</b> is a macro that invokes <b>TYPE_get_ex_data()</b> with <b>idx</b> set to zero.</p> <h2>RETURN VALUES</h2>
+<p><b>TYPE_get_ex_new_index()</b> returns a new index on success or -1 on error.</p>
+<p><b>TYPE_set_ex_data()</b> returns 1 on success or 0 on error.</p>
+<p><b>TYPE_get_ex_data()</b> returns the application data or NULL if an error occurred.</p> <h2>SEE ALSO</h2>
+<p><b>CRYPTO_get_ex_new_index</b>(3).</p> <h2>HISTORY</h2>
+<p>The functions <b>DH_get_ex_new_index()</b>, <b>DH_set_ex_data()</b>, <b>DH_get_ex_data()</b>, <b>DSA_get_ex_new_index()</b>, <b>DSA_set_ex_data()</b>, <b>DSA_get_ex_data()</b>, <b>EC_KEY_get_ex_new_index()</b>, <b>EC_KEY_set_ex_data()</b>, <b>EC_KEY_get_ex_data()</b>, <b>RSA_get_ex_new_index()</b>, <b>RSA_set_ex_data()</b>, <b>RSA_get_ex_data()</b>, <b>RSA_set_app_data()</b> and <b>RSA_get_app_data()</b> were deprecated in OpenSSL 3.0.</p> <h2>COPYRIGHT</h2>
+<p>Copyright 2015-2025 The OpenSSL Project Authors. All Rights Reserved.</p>
+<p>Licensed under the Apache License 2.0 (the &quot;License&quot;). You may not use this file except in compliance with the License. You can obtain a copy in the file LICENSE in the source distribution or at &lt;https://www.openssl.org/source/license.html&gt;.</p>
