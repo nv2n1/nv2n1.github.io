@@ -4,54 +4,66 @@ name: "update-inetd"
 section: "8"
 letter: "u"
 url: "/docs/linux/man/8-update-inetd/"
-description: "update-inetd – create, remove, enable or disable entry in /etc/inetd.conf"
+description: "update-inetd – create, remove, enable or disable entry /etc/inetd.conf"
 ---
 
-<p>update-inetd &#8211; create, remove, enable or disable entry in /etc/inetd.conf</p>
-<h2>Synopsis</h2>
-<p><code>update-inetd</code> [--file FILENAME] [--help] [--version] [--verbose] [--comment-chars CHARACTERS] [--debug] [--group GROUPNAME] --add ENTRY <code>update-inetd</code> [--file FILENAME] [--help] [--version] [--verbose] [--pattern PATTERN] [--multi] [--debug] --remove SERVICE <code>update-inetd</code> [--file FILENAME] [--help] [--version] [--verbose] [--comment-chars CHARACTERS] [--pattern PATTERN] [--multi] [--debug] --enable SERVICE <code>update-inetd</code> [--file FILENAME] [--help] [--version] [--verbose] [--comment-chars CHARACTERS] [--pattern PATTERN] [--multi] [--debug] --disable SERVICE </p>
-<h2>Description</h2>
-<p><code>update-inetd</code> can be used to add, remove, enable or disable entries in the <i>/etc/inetd.conf</i> file (you can specify a different file by using the <code>--file</code> option). After the <i>/etc/inetd.conf</i> file has been changed, <code>update-inetd</code> will send a SIGHUP signal to the inetd process to make sure that inetd will use the new <i>/etc/inetd.conf</i> file. For Perl scripts you can also use the Perl module <code>DebianNet.pm</code> . See <code>DebianNet</code>(3pm) for further information. <code>update-inetd</code> can also be used to add entries that are commented out by default. They will be treated like normal entries. That also means that if you already have an entry that is commented out you can&#8217;t add an entry for the same service without removing the old one first. In accordance with the Debian Policy, update-inetd treats entries that are prefixed with a single `#&#8217; character as commented out by a user. This means that for a user to disable a service using update-inetd, and for the service to remain disabled after upgrades, the user must run update-inetd with --comment-chars &#8216;#&#8217; (see relevant option below). Conversely, package maintainer scripts should not override the default comment chars (and when they do, they must not use &#8216;#&#8217;). Also note that --enable and --remove will not be acted upon for service entries that are commented out using anything but the value specified with --comment-chars (or the default value if none is specified). </p>
-<h2>Options</h2>
-<dl>
-<dt><i>--version</i></dt>
-<dd>Print version information on standard output and exit successfully. </dd>
-<dt><i>--help</i></dt>
-<dd>Print a usage message on standard output and exit successfully. </dd>
-<dt><i>--verbose</i></dt>
-<dd>Explain what is being done. </dd>
-<dt><i>--debug</i></dt>
-<dd>Enables debugging mode. </dd>
-<dt><i>--file FILENAME</i></dt>
-<dd>Use FILENAME instead of <i>/etc/inetd.conf</i> . </dd>
-<dt><i>--group GROUPNAME</i></dt>
-<dd>Specify that the new entry should be placed in group GROUPNAME (e.g. &#8221;MAIL&quot;). If the group does not exist the entry will be placed at the end of the file. The default group is &#8221;OTHER&quot;. </dd>
-<dt><i>--comment-chars CHARACTERS</i></dt>
-<dd>update-inetd uses &#8221;#&lt;off&gt;#&nbsp;&#8221; as the default comment characters. You can use this option to specify different comment characters. This is only necessary if you have to deal with two (or more) services of the same name. If you do use this option, it is your responsibility to eventually remove the commented out entry. </dd>
-<dt><i>--pattern PATTERN</i></dt>
-<dd>This option can be used to select a service. You only need this option if you have two (or more) services of the same name. </dd>
-<dt><i>--multi</i></dt>
-<dd>If you want to disable/remove more than one entry at a time you should use this option. If you try to remove more than one entry at a time without using this option the program will show a warning and prompt the user for an explicit confirmation. </dd>
-<dt><i>--add ENTRY</i></dt>
-<dd>Add an entry to <i>/etc/inetd.conf</i> . A description of the ENTRY format can be found in the inetd(8) or inetd.conf(5) manual pages (or just look at /etc/inetd.conf). In order to prevent the shell from changing your ENTRY definition you have to quote the ENTRY using single or double quotes. You can use tabs (the tab character or 	) and spaces to separate the fields of the ENTRY. To add the ENTRY to a specific section in the /etc/inetd.conf file please use the <code>--group</code> option in addition to the <code>--add</code> option. </dd>
-<p> If you are trying to add an entry which already exists update-inetd won&#8217;t add the entry. For uncommented entries it will do nothing and for entries that are commented out by the comment-chars (see option <code>--comment-chars</code> ) it will enable the existing entry. If you want to completely replace an entry just remove the entry with the <code>--remove</code> option first. </p>
-<dt><i>--remove SERVICE</i></dt>
-<dd>Remove SERVICE (e.g. telnet) from <i>/etc/inetd.conf</i> </dd>
-<dt><i>--enable SERVICE</i></dt>
-<dd>Enable SERVICE (e.g. &#8221;ftp&quot;) in <i>/etc/inetd.conf</i> . If you want to enable more than one SERVICE you can use a comma separated list of services (no whitespace characters allowed). </dd>
-<dt><i>--disable SERVICE</i></dt>
-<dd>Disable SERVICE (e.g. &#8221;ftp&quot;) in <i>/etc/inetd.conf</i> . If you want to disable more than one SERVICE you can use a comma separated list of services (no whitespace characters allowed).</dd></dl>
-<p> In order to prevent the shell from changing your ENTRY definition you have to quote the ENTRY using single or double quotes. You can use tabs (the tab character or 	) and spaces to separate the fields of the ENTRY. If you want to enable/disable more than one SERVICE you can use a comma separated list of services (no whitespace characters allowed).</p>
-<h2>Examples</h2>
-<p>You&#8217;ve installed ssh (secure encrypting remote shell) and wish to disable its unencrypted cousins:<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;update-inetd --comment-chars&nbsp;&#8216;#&#8217;&nbsp;&#8211;disable login,shell,exec,telnet Using a single &#8216;#&#8217; character as a comment-char prevents update-inetd to re-enable the services on package upgrades. You think the clock on your computer is often inaccurate and wish to make sure other computers cannot read it:<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;update-inetd --comment-chars&nbsp;&#8216;#&#8217;&nbsp;&#8211;disable time,daytime You get the clock fixed:<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;update-inetd --enable time,daytime You hear a rumor that inetd is easily crashed via a SYN attack against the time and daytime services, you want to turn off only their TCP versions, while leaving the analogous UDP services enabled:<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;update-inetd --comment-chars&nbsp;&#8216;#&#8217;&nbsp;&#8211;pattern tcp --disable time,daytime You just finished writing a POP3 server and want to install the /etc/inetd.conf entry from the makefile:<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;update-inetd --group MAIL --add&nbsp;\ &#8216;pop-3		stream	tcp	nowait	root	/usr/sbin/tcpd	/usr/sbin/in.pop3d&#8217; </p>
-<h2>Files</h2>
-<p>/etc/inetd.conf /var/run/inetd.pid</p>
-<h2>See Also</h2>
-<p>DebianNet(3pm)</p>
-<h2>Author</h2>
-<p>Peter Tobias, &lt;tobias [at] et-inf.fho-emden.de&gt;</p>
+<p>update-inetd – create, remove, enable or disable entry /etc/inetd.conf</p> <h2>SYNOPSIS</h2>
+<pre><code>update-inetd [option...] command
+    argument</code></pre><h2>DESCRIPTION</h2>
+<p><b>update-inetd</b> can be used to add, remove, enable or disable entries in the <i>/etc/inetd.conf</i> file (you can specify a different file by using the <b>--file</b> option). After the <i>/etc/inetd.conf</i> file has been changed, <b>update-inetd</b> will send a <b>SIGHUP</b> signal to the inetd process to make sure that inetd will use the new <i>/etc/inetd.conf</i> file. For Perl scripts you can also use the Perl module <b>DebianNet</b>. See <b><a href="/docs/linux/man/3-debiannet/">DebianNet</a></b>(3pm) for further information. <b>update-inetd</b> can also be used to add entries that are commented out by default. They will be treated like normal entries. That also means that if you already have an entry that is commented out you cannot add an entry for the same service without removing the old one first.</p>
+<p>In accordance with the Debian Policy, <b>update-inetd</b> treats entries that are prefixed with a single '<b>#</b>' character as commented out by a user. This means that for a user to disable a service using <b>update-inetd</b>, and for the service to remain disabled after upgrades, the user must run <b>update-inetd</b> with <b>--comment-chars '#'</b> (see relevant option below). Conversely, package maintainer scripts should not override the default comment chars (and when they do, they must not use '<b>#</b>').</p>
+<p>Also note that <b>--enable</b> and <b>--remove</b> will not be acted upon for service entries that are commented out using anything but the value specified with <b>--comment-chars</b> (or the default value if none is specified).</p> <h2>COMMANDS</h2>
+<dl> 
+<dt><b>--add</b> <i>entry-line</i></dt> 
+<dd>Add an entry to <i>/etc/inetd.conf</i>. A description of the <i>entry-line</i> format can be found in the <b>inetd</b>(8) or <b>inetd.conf</b>(5) manual pages (or just look at <i>/etc/inetd.conf</i>). In order to prevent the shell from changing your <i>entry-line</i> definition you have to quote the <i>entry-line</i> using single or double quotes. You can use tabs (tab character or \t) and spaces to separate the fields of the <i>entry-line</i>. To add the <i>entry-line</i> to a specific section in the <i>/etc/inetd.conf</i> file please use the <b>--group</b> option. <p>If you are trying to add an entry which already exists, <b>update-inetd</b> will not add the entry. For uncommented entries it will do nothing and for entries that are commented out by the comment-chars (see option <b>--comment-chars</b>) it will enable the existing entry. If you want to completely replace an entry just remove the entry with the <b>--remove</b> command first.</p> </dd> 
+<dt><b>--remove</b> <i>entry-regex</i></dt> 
+<dd>Remove an entry-line matching <i>entry-regex</i> (e.g. &quot;<i>telnet</i>&quot;) from <i>/etc/inetd.conf</i>. The <i>entry-regex</i> will be anchored at the beginning of the entry line.</dd> 
+<dt><b>--enable</b> <i>service</i>[,...]</dt> 
+<dd>Enable <i>service</i> (e.g. &quot;<i>ftp</i>&quot;) in <i>/etc/inetd.conf</i>. If you want to enable more than one <i>service</i> you can use a comma-separated list of services (no whitespace characters allowed).</dd> 
+<dt><b>--disable</b> <i>service</i>[,...]</dt> 
+<dd>Disable <i>service</i> (e.g. &quot;<i>ftp</i>&quot;) in <i>/etc/inetd.conf</i>. If you want to disable more than one <i>service</i> you can use a comma-separated list of services (no whitespace characters allowed).</dd>
+</dl> <h2>OPTIONS</h2>
+<dl> 
+<dt><b>--group</b> <i>groupname</i></dt> 
+<dd>Specify that the new entry should be placed in group <i>groupname</i> (e.g. &quot;<i>MAIL</i>&quot;). If the group does not exist the entry will be placed at the end of the file. The default group is &quot;<b>OTHER</b>&quot;. <p>This option is only relevant with the <b>--add</b> command.</p> </dd> 
+<dt><b>--pattern</b> <i>pattern</i></dt> 
+<dd>This option can be used to select a service. You only need this option if you have two (or more) services of the same name. <p>This option is not relevant with the <b>--add</b> command.</p> </dd> 
+<dt><b>--comment-chars</b> <i>characters</i></dt> 
+<dd><b>update-inetd</b> uses &quot;<b>#&lt;off&gt;# </b>&quot; as the default comment characters. You can use this option to specify different comment characters. This is only necessary if you have to deal with two (or more) services of the same name. If you do use this option, it is your responsibility to eventually remove the commented out entry.</dd> 
+<dt><b>--multi</b></dt> 
+<dd>If you want to disable/remove more than one entry at a time you should use this option. If you try to remove more than one entry at a time without using this option the program will show a warning and prompt the user for an explicit confirmation.</dd> 
+<dt><b>--file</b> <i>filename</i></dt> 
+<dd>Use <i>filename</i> instead of <i>/etc/inetd.conf</i>.</dd> 
+<dt><b>--verbose</b></dt> 
+<dd>Explain what is being done.</dd> 
+<dt><b>--debug</b></dt> 
+<dd>Enables debugging mode.</dd> 
+<dt><b>--help</b></dt> 
+<dd>Print a usage message on standard output and exit successfully.</dd> 
+<dt><b>--version</b></dt> 
+<dd>Print version information on standard output and exit successfully.</dd>
+</dl> <h2>EXAMPLES</h2>
+<p>You have installed ssh (secure encrypting remote shell) and wish to disable its unencrypted cousins:</p>
+
+<pre>  update-inetd --comment-chars '#' --disable login,shell,exec,telnet
+</pre>
+<p>Using a single '<b>#</b>' character as a comment-char prevents <b>update-inetd</b> to re-enable the services on package upgrades.</p>
+<p>You think the clock on your computer is often inaccurate and wish to make sure other computers cannot read it:</p>
+
+<pre>  update-inetd --comment-chars '#' --disable time,daytime
+</pre>
+<p>You get the clock fixed:</p>
+
+<pre>  update-inetd --enable time,daytime
+</pre>
+<p>You hear a rumor that inetd is easily crashed via a SYN attack against the time and daytime services, you want to turn off only their TCP versions, while leaving the analogous UDP services enabled:</p>
+
+<pre>  update-inetd --comment-chars '#' --pattern tcp --disable time,daytime
+</pre>
+<p>You just finished writing a POP3 server and want to install the <i>/etc/inetd.conf</i> entry from the Makefile:</p>
+
+<pre>  update-inetd --group MAIL --add \
+    'pop-3\t\tstream\ttcp\tnowait\troot\t/usr/sbin/tcpd\t/usr/sbin/in.pop3d'
+</pre> <h2>FILES</h2>
+<p><i>/etc/inetd.conf</i> <i>/run/inetd.pid</i></p> <h2>SEE ALSO</h2>
+<p><b>inetd</b>(8), <b><a href="/docs/linux/man/3-debiannet/">DebianNet</a></b>(3pm).</p>
