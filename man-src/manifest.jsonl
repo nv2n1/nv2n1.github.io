@@ -37565,7 +37565,7 @@
 {"id": 330684, "section": "3", "name": "sched_getcpu", "url": "/docs/linux/man/3-sched_getcpu/", "title": "sched_getcpu(3)", "description": "sched_getcpu – determine CPU on which the calling thread is running"}
 {"id": 330686, "section": "3", "name": "scnrm2-f", "url": "/docs/linux/man/3-scnrm2-f/", "title": "scnrm2-f(3)", "description": "scnrm2.f –"}
 {"id": 330688, "section": "3", "name": "scopy-f", "url": "/docs/linux/man/3-scopy-f/", "title": "scopy-f(3)", "description": "scopy.f –"}
-{"id": 330690, "section": "3", "name": "screen", "url": "/docs/linux/man/3-screen/", "title": "screen(3)", "description": "bool, chtype, cchar_t, attr_t, SCREEN, WINDOW, TRUE, FALSE, ERR, OK, CCHARW_MAX, curscr, newscr, stdscr, COLORS, COLOR_PAIRS, COLS, LINES, ESCDELAY, TABSIZE – curses data types, constants, and global variables"}
+{"id": 330690, "section": "3", "name": "screen", "url": "/docs/linux/man/3-screen/", "title": "screen(3)", "description": "screen – Global pointer to the screen hardware video memory. Allegro game programming library."}
 {"id": 330691, "section": "3", "name": "scroll_screen", "url": "/docs/linux/man/3-scroll_screen/", "title": "scroll_screen(3)", "description": ""}
 {"id": 330692, "section": "3", "name": "scsum1-f", "url": "/docs/linux/man/3-scsum1-f/", "title": "scsum1-f(3)", "description": "scsum1.f –"}
 {"id": 330694, "section": "3", "name": "sctp_bindx", "url": "/docs/linux/man/3-sctp_bindx/", "title": "sctp_bindx(3)", "description": "sctp_bindx – Add or remove bind addresses on a socket."}

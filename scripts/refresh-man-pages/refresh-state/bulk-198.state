@@ -1,4 +1,4 @@
-# bulk-198.state - 33 changed (33 updated, 0 added, 5795 lines)
+# bulk-198.state - 32 changed (32 updated, 0 added, 5445 lines)
 3:evp_sha1
 3:evp_sha256
 3:evp_sha384
@@ -43,7 +43,6 @@
 3:rsa_new_method
 3:rsa_set_app_data
 3:rsa_set_method
-3:screen
 3:spi_connect
 3:spi_copytuple
 3:spi_cursor_close
