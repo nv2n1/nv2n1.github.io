@@ -271,7 +271,7 @@
 {"id": 291169, "section": "1", "name": "aclocal-1-15", "url": "/docs/linux/man/1-aclocal-1-15/", "title": "aclocal-1-15(1)", "description": "aclocal – manual page for aclocal 1.15.1"}
 {"id": 291170, "section": "1", "name": "aclocal-1-16", "url": "/docs/linux/man/1-aclocal-1-16/", "title": "aclocal-1-16(1)", "description": "aclocal – manual page for aclocal 1.16.5"}
 {"id": 291171, "section": "1", "name": "aclocal-1", "url": "/docs/linux/man/1-aclocal-1/", "title": "aclocal-1(1)", "description": "aclocal – manual page for aclocal 1.13.4"}
-{"id": 291172, "section": "1", "name": "aclocal", "url": "/docs/linux/man/1-aclocal/", "title": "aclocal(1)", "description": "aclocal – manual page for aclocal 1.16.5"}
+{"id": 291172, "section": "1", "name": "aclocal", "url": "/docs/linux/man/1-aclocal/", "title": "aclocal(1)", "description": "aclocal – Generate aclocal.m4 by scanning configure.ac"}
 {"id": 291173, "section": "1", "name": "aconnect", "url": "/docs/linux/man/1-aconnect/", "title": "aconnect(1)", "description": "aconnect – ALSA sequencer connection manager"}
 {"id": 291174, "section": "1", "name": "acpi", "url": "/docs/linux/man/1-acpi/", "title": "acpi(1)", "description": "acpi – Shows battery status and other ACPI information"}
 {"id": 291175, "section": "1", "name": "acpi_available", "url": "/docs/linux/man/1-acpi_available/", "title": "acpi_available(1)", "description": "acpi_available – test whether ACPI subsystem is available"}
@@ -632,7 +632,7 @@
 {"id": 291587, "section": "1", "name": "automake-1-15", "url": "/docs/linux/man/1-automake-1-15/", "title": "automake-1-15(1)", "description": "automake – manual page for automake 1.15.1"}
 {"id": 291588, "section": "1", "name": "automake-1-16", "url": "/docs/linux/man/1-automake-1-16/", "title": "automake-1-16(1)", "description": "automake – manual page for automake 1.16.5"}
 {"id": 291589, "section": "1", "name": "automake-1", "url": "/docs/linux/man/1-automake-1/", "title": "automake-1(1)", "description": "automake – manual page for automake 1.13.4"}
-{"id": 291590, "section": "1", "name": "automake", "url": "/docs/linux/man/1-automake/", "title": "automake(1)", "description": "automake – manual page for automake 1.16.5"}
+{"id": 291590, "section": "1", "name": "automake", "url": "/docs/linux/man/1-automake/", "title": "automake(1)", "description": "automake – Generate Makefile.in files for configure from Makefile.am"}
 {"id": 291591, "section": "1", "name": "autooptimiser", "url": "/docs/linux/man/1-autooptimiser/", "title": "autooptimiser(1)", "description": "autooptimiser – Optimize image positions"}
 {"id": 291592, "section": "1", "name": "autoopts-config", "url": "/docs/linux/man/1-autoopts-config/", "title": "autoopts-config(1)", "description": "autoopts-config – script to get information about installed version of autoopts"}
 {"id": 291593, "section": "1", "name": "autopoint", "url": "/docs/linux/man/1-autopoint/", "title": "autopoint(1)", "description": "autopoint – copies standard gettext infrastructure"}

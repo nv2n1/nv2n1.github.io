@@ -8,81 +8,49 @@ url: "/docs/linux/man/1-clusterdb/"
 description: "clusterdb – cluster a PostgreSQL database"
 ---
 
-<p> clusterdb &#8211; cluster a PostgreSQL database </p>
-<h2>SYNOPSIS</h2>
-<dl>
-<dt> <code>clusterdb</code> [<i>connection-option</i>&#8230;] [<code>--verbose</code> | <code>-v</code>] [<code>--table</code>&nbsp;|&nbsp;<code>-t</code>&nbsp;<i>table</i>] [<i>dbname</i>]</dt>
-<dt> <code>clusterdb</code> [<i>connection-option</i>&#8230;] [<code>--verbose</code> | <code>-v</code>] <code>--all</code> | <code>-a</code></dt></dl>
-<h2>DESCRIPTION</h2>
-<dd>clusterdb is a utility for reclustering tables in a PostgreSQL database. It finds tables that have previously been clustered, and clusters them again on the same index that was last used. Tables that have never been clustered are not affected. </dd>
-<p> clusterdb is a wrapper around the SQL command <code><a href="/docs/linux/man/7-cluster/">CLUSTER</a></code>(7). There is no effective difference between clustering databases via this utility and via other methods for accessing the server.</p>
-<h2>OPTIONS</h2>
-<p> clusterdb accepts the following command-line arguments: </p>
-<p> <code>-a</code>, <code>--all</code></p>
-<dl>
-<dd> Cluster all databases.</dd></dl>
-<p> <code>[-d]</code><i>dbname</i>, <code>[--dbname=]</code><i>dbname</i></p>
-<dl>
-<dd> Specifies the name of the database to be clustered. If this is not specified and <code>-a</code> (or <code>--all</code>) is not used, the database name is read from the environment variable <code>PGDATABASE</code>. If that is not set, the user name specified for the connection is used.</dd></dl>
-<p> <code>-e</code>, <code>--echo</code></p>
-<dl>
-<dd> Echo the commands that clusterdb generates and sends to the server.</dd></dl>
-<p> <code>-q</code>, <code>--quiet</code></p>
-<dl>
-<dd> Do not display progress messages.</dd></dl>
-<p> <code>-t </code><i>table</i>, <code>--table=</code><i>table</i></p>
-<dl>
-<dd> Cluster <i>table</i> only.</dd></dl>
-<p> <code>-v</code>, <code>--verbose</code></p>
-<dl>
-<dd> Print detailed information during processing.</dd></dl>
-<p> <code>-V</code>, <code>--version</code></p>
-<dl>
-<dd> Print the clusterdb version and exit.</dd></dl>
-<p> <code>-?</code>, <code>--help</code></p>
-<dl>
-<dd> Show help about clusterdb command line arguments, and exit.</dd></dl>
-<p> clusterdb also accepts the following command-line arguments for connection parameters: </p>
-<p> <code>-h </code><i>host</i>, <code>--host=</code><i>host</i></p>
-<dl>
-<dd> Specifies the host name of the machine on which the server is running. If the value begins with a slash, it is used as the directory for the Unix domain socket.</dd></dl>
-<p> <code>-p </code><i>port</i>, <code>--port=</code><i>port</i></p>
-<dl>
-<dd> Specifies the TCP port or local Unix domain socket file extension on which the server is listening for connections.</dd></dl>
-<p> <code>-U </code><i>username</i>, <code>--username=</code><i>username</i></p>
-<dl>
-<dd> User name to connect as.</dd></dl>
-<p> <code>-w</code>, <code>--no-password</code></p>
-<dl>
-<dd> Never issue a password prompt. If the server requires password authentication and a password is not available by other means such as a .pgpass file, the connection attempt will fail. This option can be useful in batch jobs and scripts where no user is present to enter a password.</dd></dl>
-<p> <code>-W</code>, <code>--password</code></p>
-<dl>
-<dd> Force clusterdb to prompt for a password before connecting to a database. </dd>
-<p> This option is never essential, since clusterdb will automatically prompt for a password if the server demands password authentication. However, clusterdb will waste a connection attempt finding out that the server wants a password. In some cases it is worth typing <code>-W</code> to avoid the extra connection attempt.</dl>
-<p> <code>--maintenance-db=</code><i>dbname</i></p>
-<dl>
-<dd> Specifies the name of the database to connect to discover what other databases should be clustered. If not specified, the postgres database will be used, and if that does not exist, template1 will be used.</dd></dl>
-<h2>ENVIRONMENT</h2>
-<p> <code>PGDATABASE</code>, <code>PGHOST</code>, <code>PGPORT</code>, <code>PGUSER</code></p>
-<dl>
-<dd> Default connection parameters</dd></dl>
-<p> This utility, like most other PostgreSQL utilities, also uses the environment variables supported by libpq (see Section 31.14, &#8220;Environment Variables&#8221;, in the documentation).</p>
-<h2>DIAGNOSTICS</h2>
-<p> In case of difficulty, see <code><a href="/docs/linux/man/7-cluster/">CLUSTER</a></code>(7) and <code><a href="/docs/linux/man/1-psql/">psql</a></code>(1) for discussions of potential problems and error messages. The database server must be running at the targeted host. Also, any default connection settings and environment variables used by the libpq front-end library will apply.</p>
-<h2>EXAMPLES</h2>
-<p> To cluster the database test: </p>
-<dl>
-<dd>
-<pre>
-$ <code>clusterdb test</code>
-</pre>
-</dd></dl>
-<p> To cluster a single table foo in a database named xyzzy: </p>
-<dl>
-<dd>
-<pre>
-$ <code>clusterdb --table foo xyzzy</code>
-</pre>
-</dd></dl>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/7-cluster/">CLUSTER</a></code>(7) </p>
+<p>clusterdb – cluster a PostgreSQL database</p> <h2>SYNOPSIS</h2>
+<pre><code>clusterdb [connection-option...]
+    [option...]
+    [ --table | -t table ]...
+    [dbname | -a | --all]</code></pre><h2>DESCRIPTION</h2>
+<p>clusterdb is a utility for reclustering tables in a PostgreSQL database. It finds tables that have previously been clustered, and clusters them again on the same index that was last used. Tables that have never been clustered are not affected.</p>
+<p>clusterdb is a wrapper around the SQL command <b><a href="/docs/linux/man/7-cluster/">CLUSTER</a></b>(7). There is no effective difference between clustering databases via this utility and via other methods for accessing the server.</p> <h2>OPTIONS</h2>
+<p>clusterdb accepts the following command-line arguments:</p>
+<p><b>-a</b> <br/> <b>--all</b></p>
+<p>Cluster all databases.</p>
+<p><b>[-d]</b><b> </b><b></b><i>dbname</i> <br/> <b>[--dbname=]</b><b></b><i>dbname</i></p>
+<p>Specifies the name of the database to be clustered, when <b>-a</b>/<b>--all</b> is not used. If this is not specified, the database name is read from the environment variable <b>PGDATABASE</b>. If that is not set, the user name specified for the connection is used. The <i>dbname</i> can be a connection string. If so, connection string parameters will override any conflicting command line options.</p>
+<p><b>-e</b> <br/> <b>--echo</b></p>
+<p>Echo the commands that clusterdb generates and sends to the server.</p>
+<p><b>-q</b> <br/> <b>--quiet</b></p>
+<p>Do not display progress messages.</p>
+<p><b>-t </b><b></b><i>table</i> <br/> <b>--table=</b><b></b><i>table</i></p>
+<p>Cluster <i>table</i> only. Multiple tables can be clustered by writing multiple <b>-t</b> switches.</p>
+<p><b>-v</b> <br/> <b>--verbose</b></p>
+<p>Print detailed information during processing.</p>
+<p><b>-V</b> <br/> <b>--version</b></p>
+<p>Print the clusterdb version and exit.</p>
+<p><b>-?</b> <br/> <b>--help</b></p>
+<p>Show help about clusterdb command line arguments, and exit.</p>
+<p>clusterdb also accepts the following command-line arguments for connection parameters:</p>
+<p><b>-h </b><b></b><i>host</i> <br/> <b>--host=</b><b></b><i>host</i></p>
+<p>Specifies the host name of the machine on which the server is running. If the value begins with a slash, it is used as the directory for the Unix domain socket.</p>
+<p><b>-p </b><b></b><i>port</i> <br/> <b>--port=</b><b></b><i>port</i></p>
+<p>Specifies the TCP port or local Unix domain socket file extension on which the server is listening for connections.</p>
+<p><b>-U </b><b></b><i>username</i> <br/> <b>--username=</b><b></b><i>username</i></p>
+<p>User name to connect as.</p>
+<p><b>-w</b> <br/> <b>--no-password</b></p>
+<p>Never issue a password prompt. If the server requires password authentication and a password is not available by other means such as a .pgpass file, the connection attempt will fail. This option can be useful in batch jobs and scripts where no user is present to enter a password.</p>
+<p><b>-W</b> <br/> <b>--password</b></p>
+<p>Force clusterdb to prompt for a password before connecting to a database.</p><p>This option is never essential, since clusterdb will automatically prompt for a password if the server demands password authentication. However, clusterdb will waste a connection attempt finding out that the server wants a password. In some cases it is worth typing <b>-W</b> to avoid the extra connection attempt.</p> <p><b>--maintenance-db=</b><b></b><i>dbname</i></p>
+<p>When the <b>-a</b>/<b>--all</b> is used, connect to this database to gather the list of databases to cluster. If not specified, the postgres database will be used, or if that does not exist, template1 will be used. This can be a connection string. If so, connection string parameters will override any conflicting command line options. Also, connection string parameters other than the database name itself will be re-used when connecting to other databases.</p> <h2>ENVIRONMENT</h2>
+<p><b>PGDATABASE</b> <br/> <b>PGHOST</b> <br/> <b>PGPORT</b> <br/> <b>PGUSER</b></p>
+<p>Default connection parameters</p>
+<p><b>PG_COLOR</b></p>
+<p>Specifies whether to use color in diagnostic messages. Possible values are always, auto and never.</p>
+<p>This utility, like most other PostgreSQL utilities, also uses the environment variables supported by libpq (see Section 32.15).</p> <h2>DIAGNOSTICS</h2>
+<p>In case of difficulty, see <b><a href="/docs/linux/man/7-cluster/">CLUSTER</a></b>(7) and <b><a href="/docs/linux/man/1-psql/">psql</a></b>(1) for discussions of potential problems and error messages. The database server must be running at the targeted host. Also, any default connection settings and environment variables used by the libpq front-end library will apply.</p> <h2>EXAMPLES</h2>
+<p>To cluster the database test:</p>
+ <pre>$ <b>clusterdb test</b></pre> <p>To cluster a single table foo in a database named xyzzy:</p>
+ <pre>$ <b>clusterdb --table=foo xyzzy</b></pre> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/7-cluster/">CLUSTER</a></b>(7)</p>

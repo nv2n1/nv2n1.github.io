@@ -1,0 +1,22 @@
+# bulk-123.state - 21 changed (21 updated, 0 added, 8347 lines)
+1:aclocal
+1:autoconf
+1:autoheader
+1:autom4te
+1:automake
+1:autoreconf
+1:autoscan
+1:autoupdate
+1:bison
+1:chronyc
+1:cifsiostat
+1:clusterdb
+1:cmake
+1:cpack
+1:createdb
+1:createuser
+1:ctest
+1:delv
+1:dh_autotools-dev_restoreconfig
+1:dh_autotools-dev_updateconfig
+1:dig
