@@ -8,78 +8,65 @@ url: "/docs/linux/man/3-attr_multi/"
 description: "attr_multi, attr_multif – manipulate multiple user attributes on a filesystem object at once"
 ---
 
-<p> attr_multi, attr_multif &#8211; manipulate multiple user attributes on a filesystem object at once</p>
-<h2>C SYNOPSIS</h2>
-<pre><code>
-#include &lt;attr/attributes.h&gt;
-int attr_multi(const char *path, attr_multiop_t *oplist,
-               int count, int flags);
-int attr_multif(int fd, attr_multiop_t *oplist,
-                int count, int flags);
-[</code></pre>
-<h2>DESCRIPTION</h2>
-<p> ] The <code>attr_multi</code> and <code>attr_multif</code> functions provide a way to operate on multiple attributes of a filesystem object at once. </p>
-<p> <i>Path</i> points to a path name for a filesystem object, and <i>fd</i> refers to the file descriptor associated with a file. The <i>oplist</i> is an array of <tt>attr_multiop_t</tt> structures. Each element in that array describes a single attribute operation and provides all the information required to carry out that operation and to check for success or failure of that operation. <i>Count</i> tells how many elements are in the <i>oplist</i> array. </p>
-<p> [c p a] The contents of an <tt>attr_multiop_t</tt> structure include the following members: </p>
-<dl>
-<dd>
-<pre><code>
-int am_opcode;      /* which operation to perform (see below) */
-int am_error;       /* [out arg] result of this sub-op (an errno) */
-char *am_attrname;  /* attribute name to work with */
+<p>attr_multi, attr_multif – manipulate multiple user attributes on a filesystem object at once</p> <h2>C SYNOPSIS</h2>
+<pre><b>#include &lt;attr/attributes.h&gt;</b>
+
+<b>int attr_multi (const char *<i>path</i><b>, attr_multiop_t *</b><i>oplist</i><b>, </b></b>
+<b>                int <i>count</i><b>, int </b><i>flags</i><b>);</b></b></pre>
+<pre><b>int attr_multif (int <i>fd</i><b>, attr_multiop_t *</b><i>oplist</i><b>, </b></b>
+<b>                 int <i>count</i><b>, int </b><i>flags</i><b>);</b></b></pre> <h2>DESCRIPTION</h2>
+<p>The <b>attr_multi</b> and <b>attr_multif</b> functions provide a way to operate on multiple attributes of a filesystem object at once.</p>
+<p><i>Path</i> points to a path name for a filesystem object, and <i>fd</i> refers to the file descriptor associated with a file. The <i>oplist</i> is an array of <b><i>attr_multiop_t</i></b> structures. Each element in that array describes a single attribute operation and provides all the information required to carry out that operation and to check for success or failure of that operation. <i>Count</i> tells how many elements are in the <i>oplist</i> array.</p>
+<p>The contents of an <b><i>attr_multiop_t</i></b> structure include the following members:</p>
+ <pre>int am_opcode; /* which operation to perform (see below) */
+int am_error; /* [out arg] result of this sub-op (an errno) */
+char *am_attrname; /* attribute name to work with */
 char *am_attrvalue; /* [in/out arg] attribute value (raw bytes) */
-int am_length;      /* [in/out arg] length of value */
-int am_flags;       /* flags (bit-wise OR of #defines below) */
-</code></pre>
-</dd></dl>
-<p> The <i>am_opcode</i> field defines how the remaining fields are to be interpreted and can take on one of the following values: </p>
-<dl>
-<dd>
-<pre>
-<tt>
-ATTR_OP_GET /* return the indicated attr's value */
+int am_length; /* [in/out arg] length of value */
+int am_flags; /* flags (bit-wise OR of #defines below) */
+</pre> <p>The <i>am_opcode</i> field defines how the remaining fields are to be interpreted and can take on one of the following values:</p>
+ <pre>ATTR_OP_GET /* return the indicated attr's value */
 ATTR_OP_SET /* set/create the indicated attr/value pair */
 ATTR_OP_REMOVE /* remove the indicated attr */
-</tt></pre>
-</dd></dl>
-<p> The <i>am_error</i> field will contain the appropriate error result code if that sub-operation fails. The result codes for a given sub-operation are a subset of the result codes that are possible from the corresponding single-attribute function call. For example, the result code possible from an <tt>ATTR_OP_GET</tt> sub-operation are a subset of those that can be returned from an <code>attr_get</code> function call. </p>
-<p> The <i>am_attrname</i> field is a pointer to a NULL terminated string giving the attribute name that the sub-operation should operate on. </p>
-<p> The <i>am_attrvalue,</i> <i>am_length</i> and <i>am_flags</i> fields are used to store the value of the named attribute, and some control flags for that sub-operation, respectively. Their use varies depending on the value of the <i>am_opcode</i> field.</p>
-<dl>
-<dt><code>ATTR_OP_GET</code> </dt>
-<dd> The <i>am_attrvalue</i> field is a pointer to a empty buffer that will be overwritten with the value of the named attribute. The <i>am_length</i> field is initially the total size of the memory buffer that the <i>am_attrvalue</i> field points to. After the operation, the <i>am_length</i> field contains the actual size of the attribute&#8217;s value. The <i>am_flags</i> field may be set to the <tt>ATTR_ROOT</tt> flag. If the process has appropriate priviledges, the ROOT namespace will be searched for the named attribute, otherwise the USER namespace will be searched.</dd>
-<dt><code>ATTR_OP_SET</code> </dt>
-<dd> The <i>am_attrvalue</i> and <i>am_length</i> fields contain the new value for the given attribute name and its length. The <tt>ATTR_ROOT</tt> flag may be set in the <i>am_flags</i> field. If the process has appropriate priviledges, the ROOT namespace will be searched for the named attribute, otherwise the USER namespace will be searched. The <tt>ATTR_CREATE</tt> and the <tt>ATTR_REPLACE</tt> flags may also be set in the <i>am_flags</i> field (but not simultaneously). If the <tt>ATTR_CREATE</tt> flag is set, the sub-operation will set the <i>am_error</i> field to EEXIST if the named attribute already exists. If the <tt>ATTR_REPLACE</tt> flag is set, the sub-operation will set the <i>am_error</i> field to ENOATTR if the named attribute does not already exist. If neither of those two flags are set and the attribute does not exist, then the attribute will be created with the given value. If neither of those two flags are set and the attribute already exists, then the value will be replaced with the given value.</dd>
-<dt><code>ATTR_OP_REMOVE</code> </dt>
-<dd> The <i>am_attrvalue</i> and <i>am_length</i> fields are not used and are ignored. The <i>am_flags</i> field may be set to the <tt>ATTR_ROOT</tt> flag. If the process has appropriate priviledges, the ROOT namespace will be searched for the named attribute, otherwise the USER namespace will be searched.</dd></dl>
-<p> The <i>flags</i> argument to the <code>attr_multi</code> call is used to control following of symbolic links in the <i>path</i> argument. The default is to follow symbolic links, <i>flags</i> should be set to ATTR_DONTFOLLOW to not follow symbolic links. </p>
-<p> <code>attr_multi</code> will fail if one or more of the following are true:</p>
-<dl>
-<dt>[ENOENT]</dt>
-<dd> The named file does not exist.</dd>
-<dt>[EPERM]</dt>
-<dd> The effective user ID does not match the owner of the file and the effective user ID is not super-user.</dd>
-<dt>[ENOTDIR]</dt>
-<dd> A component of the path prefix is not a directory.</dd>
-<dt>[EACCES]</dt>
-<dd> Search permission is denied on a component of the path prefix.</dd>
-<dt>[EINVAL]</dt>
-<dd> A bit other than ATTR_DONTFOLLOW was set in the <i>flag</i> argument.</dd>
-<dt>[EFAULT]</dt>
-<dd> <i>Path,</i> or <i>oplist</i> points outside the allocated address space of the process.</dd>
-<dt>[ELOOP]</dt>
-<dd> A path name lookup involved too many symbolic links.</dd>
-<dt>[ENAMETOOLONG]</dt>
-<dd> The length of <i>path</i> exceeds {<i>MAXPATHLEN</i>},  or a pathname component is longer than {<i>MAXNAMELEN</i>}. </dd></dl>
-<p> <code>attr_multif</code> will fail if:</p>
-<dl>
-<dt>[EINVAL]</dt>
-<dd> A bit was set in the <i>flag</i> argument, or <i>fd</i> refers to a socket, not a file.</dd>
-<dt>[EFAULT]</dt>
-<dd> <i>Oplist</i> points outside the allocated address space of the process.</dd>
-<dt>[EBADF]</dt>
-<dd> <i>Fd</i> does not refer to a valid descriptor.</dd></dl>
-<h2>DIAGNOSTICS</h2>
-<p> On success, zero is returned. On error, -1 is returned, and <i>errno</i> is set appropriately. Note that the individual operations listed in the <i>oplist</i> array each have their own error return fields. The <i>errno</i> variable only records the result of the <i>attr_multi</i> call itself, not the result of any of the sub-operations.</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-attr/">attr</a></code>(1), <code><a href="/docs/linux/man/3-attr_get/">attr_get</a></code>(3), <code><a href="/docs/linux/man/3-attr_list/">attr_list</a></code>(3), <code><a href="/docs/linux/man/3-attr_remove/">attr_remove</a></code>(3), and <code><a href="/docs/linux/man/3-attr_set/">attr_set</a></code>(3). </p>
+</pre> <p>The <i>am_error</i> field will contain the appropriate error result code if that sub-operation fails. The result codes for a given sub-operation are a subset of the result codes that are possible from the corresponding single-attribute function call. For example, the result code possible from an <b><i>ATTR_OP_GET</i></b> sub-operation are a subset of those that can be returned from an <b>attr_get</b> function call.</p>
+<p>The <i>am_attrname</i> field is a pointer to a NULL terminated string giving the attribute name that the sub-operation should operate on.</p>
+<p>The <i>am_attrvalue,</i> <i>am_length</i> and <i>am_flags</i> fields are used to store the value of the named attribute, and some control flags for that sub-operation, respectively. Their use varies depending on the value of the <i>am_opcode</i> field.</p>
+<dl> 
+<dt><small><b>ATTR_OP_GET</b></small></dt> 
+<dd>The <i>am_attrvalue</i> field is a pointer to a empty buffer that will be overwritten with the value of the named attribute. The <i>am_length</i> field is initially the total size of the memory buffer that the <i>am_attrvalue</i> field points to. After the operation, the <i>am_length</i> field contains the actual size of the attribute's value. The <i>am_flags</i> field may be set to the <b><i>ATTR_ROOT</i></b> flag. If the process has appropriate privileges, the ROOT namespace will be searched for the named attribute, otherwise the USER namespace will be searched.</dd> 
+<dt><small><b>ATTR_OP_SET</b></small></dt> 
+<dd>The <i>am_attrvalue</i> and <i>am_length</i> fields contain the new value for the given attribute name and its length. The <b><i>ATTR_ROOT</i></b> flag may be set in the <i>am_flags</i> field. If the process has appropriate privileges, the ROOT namespace will be searched for the named attribute, otherwise the USER namespace will be searched. The <b><i>ATTR_CREATE</i></b> and the <b><i>ATTR_REPLACE</i></b> flags may also be set in the <i>am_flags</i> field (but not simultaneously). If the <b><i>ATTR_CREATE</i></b> flag is set, the sub-operation will set the <i>am_error</i> field to EEXIST if the named attribute already exists. If the <b><i>ATTR_REPLACE</i></b> flag is set, the sub-operation will set the <i>am_error</i> field to ENOATTR if the named attribute does not already exist. (If the system libc does not define ENOATTR, then libattr will define it to ENODATA in <b>&lt;attr/attributes.h&gt;</b>.) If neither of those two flags are set and the attribute does not exist, then the attribute will be created with the given value. If neither of those two flags are set and the attribute already exists, then the value will be replaced with the given value.</dd> 
+<dt><small><b>ATTR_OP_REMOVE</b></small></dt> 
+<dd>The <i>am_attrvalue</i> and <i>am_length</i> fields are not used and are ignored. The <i>am_flags</i> field may be set to the <b><i>ATTR_ROOT</i></b> flag. If the process has appropriate privileges, the ROOT namespace will be searched for the named attribute, otherwise the USER namespace will be searched.</dd>
+</dl>
+<p>The <i>flags</i> argument to the <b>attr_multi</b> call is used to control following of symbolic links in the <i>path</i> argument. The default is to follow symbolic links, <i>flags</i> should be set to ATTR_DONTFOLLOW to not follow symbolic links.</p>
+<p><b>attr_multi</b> will fail if one or more of the following are true:</p>
+<dl> 
+<dt><small>[ENOENT]</small></dt> 
+<dd>The named file does not exist.</dd> 
+<dt><small>[EPERM]</small></dt> 
+<dd>The effective user <small>ID</small> does not match the owner of the file and the effective user <small>ID</small> is not super-user.</dd> 
+<dt><small>[ENOTDIR]</small></dt> 
+<dd>A component of the path prefix is not a directory.</dd> 
+<dt><small>[EACCES]</small></dt> 
+<dd>Search permission is denied on a component of the path prefix.</dd> 
+<dt><small>[EINVAL]</small></dt> 
+<dd>A bit other than ATTR_DONTFOLLOW was set in the <i>flag</i> argument.</dd> 
+<dt><small>[EFAULT]</small></dt> 
+<dd><i>Path,</i> or <i>oplist</i> points outside the allocated address space of the process.</dd> 
+<dt><small>[ELOOP]</small></dt> 
+<dd>A path name lookup involved too many symbolic links.</dd> 
+<dt><small>[ENAMETOOLONG]</small></dt> 
+<dd>The length of <i>path</i> exceeds {<i>MAXPATHLEN</i>}, or a pathname component is longer than {<i>MAXNAMELEN</i>}.</dd>
+</dl>
+<p><b>attr_multif</b> will fail if:</p>
+<dl> 
+<dt><small>[EINVAL]</small></dt> 
+<dd>A bit was set in the <i>flag</i> argument, or <i>fd</i> refers to a socket, not a file.</dd> 
+<dt><small>[EFAULT]</small></dt> 
+<dd><i>Oplist</i> points outside the allocated address space of the process.</dd> 
+<dt><small>[EBADF]</small></dt> 
+<dd><i>Fd</i> does not refer to a valid descriptor.</dd>
+</dl> <h2>DIAGNOSTICS</h2>
+<p>On success, zero is returned. On error, -1 is returned, and <i>errno</i> is set appropriately. Note that the individual operations listed in the <i>oplist</i> array each have their own error return fields. The <i>errno</i> variable only records the result of the <i>attr_multi</i> call itself, not the result of any of the sub-operations.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-attr/">attr</a></b>(1), <b><a href="/docs/linux/man/3-attr_get/">attr_get</a></b>(3), <b><a href="/docs/linux/man/3-attr_list/">attr_list</a></b>(3), <b><a href="/docs/linux/man/3-attr_remove/">attr_remove</a></b>(3), <b><a href="/docs/linux/man/3-attr_set/">attr_set</a></b>(3)</p>

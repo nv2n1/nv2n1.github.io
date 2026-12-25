@@ -8,32 +8,31 @@ url: "/docs/linux/man/3-asn1_read_tag/"
 description: "asn1_read_tag – API function"
 ---
 
-<p> asn1_read_tag &#8211; API function</p>
-<h2>SYNOPSIS</h2>
-<p> <code>#include &lt;libtasn1.h&gt;</code> </p>
-<p> <code>int asn1_read_tag(asn1_node </code><i>root</i><code>, const char * </code><i>name</i><code>, int * </code><i>tagValue</i><code>, int * </code><i>classValue</i><code>);</code></p>
-<h2>ARGUMENTS</h2>
-<dl>
-<dt>asn1_node root</dt>
-<dd> pointer to a structure</dd>
-<dt>const char * name</dt>
-<dd> the name of the element inside a structure.</dd>
-<dt>int * tagValue</dt>
-<dd> variable that will contain the TAG value.</dd>
-<dt>int * classValue</dt>
-<dd> variable that will specify the TAG type.</dd></dl>
-<h2>DESCRIPTION</h2>
-<p> Returns the TAG and the CLASS of one element inside a structure. CLASS can have one of these constants: <code>ASN1_CLASS_APPLICATION</code>, <code>ASN1_CLASS_UNIVERSAL</code>, <code>ASN1_CLASS_PRIVATE</code> or <code>ASN1_CLASS_CONTEXT_SPECIFIC</code>.</p>
-<h2>RETURNS</h2>
-<p> <code>ASN1_SUCCESS</code> if successful, <code>ASN1_ELEMENT_NOT_FOUND</code> if<br/>
-&nbsp;<i>name</i>&nbsp;is not a valid element.</p>
-<h2>COPYRIGHT</h2>
-<p> Copyright &#169; 2006-2015 Free Software Foundation, Inc..<br/>
- Copying and distribution of this file, with or without modification, are permitted in any medium without royalty provided the copyright notice and this notice are preserved.</p>
-<h2>SEE ALSO</h2>
-<p> The full documentation for <code>libtasn1</code> is maintained as a Texinfo manual. If the <code>info</code> and <code>libtasn1</code> programs are properly installed at your site, the command</p>
-<dl>
-<dd> <code>info libtasn1</code></dd></dl>
-<p> should give you access to the complete manual. As an alternative you may obtain the manual from:</p>
-<dl>
-<dd> <code><a rel="nofollow" href="http://www.gnu.org/software/libtasn1/manual/">http://www.gnu.org/software/libtasn1/manual/</a></code></dd></dl>
+<p>asn1_read_tag – API function</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;libtasn1.h&gt;
+int asn1_read_tag(asn1_node_const root, const
+    char * name, int * tagValue, int *
+    classValue);</code></pre><h2>ARGUMENTS</h2>
+<dl> 
+<dt>asn1_node_const root</dt> 
+<dd>pointer to a structure</dd> 
+<dt>const char * name</dt> 
+<dd>the name of the element inside a structure.</dd> 
+<dt>int * tagValue</dt> 
+<dd>variable that will contain the TAG value.</dd> 
+<dt>int * classValue</dt> 
+<dd>variable that will specify the TAG type.</dd>
+</dl> <h2>DESCRIPTION</h2>
+<p>Returns the TAG and the CLASS of one element inside a structure. CLASS can have one of these constants: <b>ASN1_CLASS_APPLICATION</b>, <b>ASN1_CLASS_UNIVERSAL</b>, <b>ASN1_CLASS_PRIVATE</b> or <b>ASN1_CLASS_CONTEXT_SPECIFIC</b>.</p> <h2>RETURNS</h2>
+<p><b>ASN1_SUCCESS</b> if successful, <b>ASN1_ELEMENT_NOT_FOUND</b> if <br/> <i>name</i> is not a valid element.</p> <h2>COPYRIGHT</h2>
+<p>Copyright © 2006-2025 Free Software Foundation, Inc.. <br/> Copying and distribution of this file, with or without modification, are permitted in any medium without royalty provided the copyright notice and this notice are preserved.</p> <h2>SEE ALSO</h2>
+<p>The full documentation for <b>libtasn1</b> is maintained as a Texinfo manual. If the <b>info</b> and <b>libtasn1</b> programs are properly installed at your site, the command</p>
+<dl> 
+ 
+<dd><b>info libtasn1</b></dd>
+</dl>
+<p>should give you access to the complete manual. As an alternative you may obtain the manual from:</p>
+<dl> 
+ 
+<dd><b>https://www.gnu.org/software/libtasn1/manual/</b></dd>
+</dl>
