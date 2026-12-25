@@ -46,8 +46,22 @@ def _git_show_optional(repo, ref, path):
 
 
 def get_changed_files(repo, base_ref):
-    """Return list of (status, path) tuples between base_ref and HEAD."""
-    out = _git(repo, "diff", "--name-status", "--no-renames", base_ref, "HEAD")
+    """Return list of (status, path) tuples introduced on HEAD since base_ref.
+
+    Uses a three-dot diff (`base_ref...HEAD`) when a merge-base is available so
+    sibling PRs landing on `base_ref` do not show up as phantom changes; falls
+    back to a two-dot diff for shallow clones without merge-base history.
+    """
+    p = subprocess.run(
+        ["git", "-C", repo, "diff", "--name-status", "--no-renames",
+         f"{base_ref}...HEAD"],
+        capture_output=True,
+        text=True,
+    )
+    if p.returncode == 0:
+        out = p.stdout
+    else:
+        out = _git(repo, "diff", "--name-status", "--no-renames", base_ref, "HEAD")
     items = []
     for line in out.splitlines():
         if not line.strip():

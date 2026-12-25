@@ -441,6 +441,13 @@ def escape_hugo_shortcodes(x):
     return re.sub(r"\{\{([<%])", r"&#123;&#123;\1", x)
 
 
+def normalize_esc_bytes(x):
+    """Replace raw ASCII ESC (0x1b) bytes that mandoc occasionally emits for
+    roff escape-character glyphs (e.g. ntfsclone(8), ksh93(1)) with a literal
+    backslash."""
+    return x.replace("\x1b", "\\")
+
+
 def extract_description(body_html, name):
     m = re.search(r"<h2>\s*NAME\s*</h2>\s*<p>(.*?)</p>", body_html, re.S | re.I)
     if not m:
@@ -515,6 +522,7 @@ def render(sec, name, known, mode="update"):
     body = re.sub(r"^<h2>\s*(NAME|INTRO|INTRODUCTION|DESCRIPTION|SYNOPSIS)\s*</h2>\s*",
                   "", body, flags=re.I)
     body = decode_numeric_entities(body)
+    body = normalize_esc_bytes(body)
     body = strip_inline_so_stubs(body)
     body = escape_hugo_shortcodes(body)
     # mdoc .Nd renders an em dash (as &#x2014; before decoding); the leading

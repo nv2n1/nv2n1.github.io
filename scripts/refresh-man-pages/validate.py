@@ -28,6 +28,7 @@ UNRESOLVED_SO_RE = re.compile(
     r"<p>\s*See the file (?:(?:[^\s<]*/)?man[0-9a-zA-Z]+/[^\s<]+|[^\s/<]+\.[0-9][a-zA-Z0-9]*)\.\s*</p>"
 )
 HUGO_SHORTCODE_RE = re.compile(r"\{\{[<%]")
+CONTROL_CHAR_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
 
 
 def parse_front_matter(text):
@@ -175,6 +176,10 @@ def validate_content(text, existing_text=None):
 
     if HUGO_SHORTCODE_RE.search(body):
         errors.append(("hugo_shortcode", "unescaped Hugo shortcode delimiter {{< or {{%"))
+
+    m_ctrl = CONTROL_CHAR_RE.search(body)
+    if m_ctrl:
+        errors.append(("control_char", f"raw control byte 0x{ord(m_ctrl.group(0)):02x}"))
 
     parser = _ManHTMLValidator()
     parser.feed(body)
