@@ -349,6 +349,15 @@ def _resolve_known(sec, name, known):
     return None
 
 
+def _resolve_ref(sub, name, known):
+    """Resolve a man reference name(sub) against known pages, guarding
+    subsection-suffixed Tcl/Tk refs (e.g. file(3tcl), open(3tcl), source(3tcl),
+    exit(3tcl)) from cross-linking to unrelated Section 3 C/POSIX/QuantLib pages."""
+    if sub.lower() in ("3tcl", "3tk") and not name.lower().startswith(("tcl_", "tk_", "ttk_")):
+        return None
+    return _resolve_known(sub[0], name, known)
+
+
 def linkify(x, known):
     """Turn name(N) references into links to existing repo pages."""
     # mdoc pages: mandoc emits .Xr references as href-less anchors
@@ -363,7 +372,7 @@ def linkify(x, known):
             # for a bare URL as in acl(5)) so no href-less <a> leaks through.
             return inner
         name, sub = mm.group(1), mm.group(2)
-        target = _resolve_known(sub[0], name, known)
+        target = _resolve_ref(sub, name, known)
         if target:
             return (f'<a href="/docs/linux/man/{sub[0]}-{target}/">'
                     f"{name}</a>({sub})")
@@ -379,7 +388,7 @@ def linkify(x, known):
         def bold_repl(m):
             # section number outside the tag: <b>sshd</b>(8)
             tag, name, sub = m.group(1), m.group(2), m.group(3)
-            target = _resolve_known(sub[0], name, known)
+            target = _resolve_ref(sub, name, known)
             if target:
                 return (f"<{tag}><a href=\"/docs/linux/man/{sub[0]}-"
                         f"{target}/\">{name}</a></{tag}>({sub})")
@@ -388,7 +397,7 @@ def linkify(x, known):
         def bold_inside_repl(m):
             # section number inside the tag: <i>libcurl(3)</i> (curl(1) style)
             tag, name, sub = m.group(1), m.group(2), m.group(3)
-            target = _resolve_known(sub[0], name, known)
+            target = _resolve_ref(sub, name, known)
             if target:
                 return (f"<{tag}><a href=\"/docs/linux/man/{sub[0]}-"
                         f"{target}/\">{name}</a>({sub})</{tag}>")
@@ -396,7 +405,7 @@ def linkify(x, known):
 
         def plain_repl(m):
             name, sub = m.group(1), m.group(2)
-            target = _resolve_known(sub[0], name, known)
+            target = _resolve_ref(sub, name, known)
             if target:
                 return (f"<a href=\"/docs/linux/man/{sub[0]}-{target}/\">"
                         f"{name}</a>({sub})")
@@ -493,6 +502,7 @@ def render(sec, name, known, mode="update"):
     body = linkify(body, known)
     body = clean_pre_brs(body)
     body = re.sub(r"<p>\s*</p>", "", body)
+    body = re.sub(r"<pre>[ \t]*</pre>", "", body)  # stray empty pre from Tcl/Tk man macros
     body = re.sub(r"<p>(?:\s|<br\s*/?>)+</p>", "", body)  # br-only paragraphs
     body = re.sub(r"<br\s*/?>\s*(<h[23]>)", r"\n\1", body)
     body = re.sub(r"(</pre>)\s*<br\s*/?>", r"\1", body)

@@ -89,6 +89,7 @@ def is_artifact_add(sec, name, installed_by_sec, known_by_sec=None):
 
 _POSIX_SUFFIX_RE = re.compile(r"\.\d+posix(?:\.gz)?$", re.IGNORECASE)
 _TCL_TK_SUFFIX_RE = re.compile(r"\.\d+(?:tcl|tk)(?:\.gz)?$", re.IGNORECASE)
+_NCURSES_SUFFIX_RE = re.compile(r"\.\d+(?:ncurses|x)(?:\.gz)?$", re.IGNORECASE)
 _DRIFT_STOPWORDS = frozenset({
     "the", "and", "for", "from", "with", "into", "file", "files",
     "command", "commands", "line", "user", "standard", "that", "this",
@@ -162,6 +163,28 @@ def _is_tcl_tk_topic_drift(src, old_fm, new_fm):
     if re.search(r"\b(?:tcl|tk|ttk)\b", old_desc.lower()):
         return False
     return True
+
+
+def _is_ncurses_topic_drift(src, old_fm, new_fm):
+    """Detect when a *.3ncurses / *.3x source would overwrite an unrelated
+    non-curses page (e.g. Allegro screen(3) -> SCREEN(3ncurses), Allegro
+    hline(3)/vline(3)/menu(3) -> ncurses)."""
+    if not src or not _NCURSES_SUFFIX_RE.search(os.path.basename(src)):
+        return False
+    old_desc = (old_fm.get("description") or "").strip()
+    new_desc = (new_fm.get("description") or "").strip()
+    if not old_desc or not new_desc:
+        return False
+    low_old = old_desc.lower()
+    if re.search(r"\b(?:curses|ncurses|terminfo|termcap|panel|cdk)\b", low_old):
+        return False
+    if "allegro" in low_old or "quantlib::" in low_old:
+        return True
+    name = (old_fm.get("name") or "").lower()
+    name_parts = set(re.findall(r"[a-z]{3,}", name)) | ({name} if name else set())
+    old_toks = _desc_tokens(old_desc, name_parts)
+    new_toks = _desc_tokens(new_desc, name_parts)
+    return bool(old_toks and new_toks and not (old_toks & new_toks))
 
 
 def _target_rel_path(sec, name):
@@ -739,6 +762,23 @@ def apply_chunk_results(rendered_dir, repo_root, dry_run=False, max_changed=None
                             "code": "tcl_tk_topic_drift",
                             "detail": (
                                 f"refusing Tcl/Tk overwrite of non-Tcl/Tk page: "
+                                f"{old_fm.get('description', '')[:60]!r} -> "
+                                f"{fm.get('description', '')[:60]!r}"
+                            ),
+                        }],
+                    })
+                    continue
+                if _is_ncurses_topic_drift(rec.get("src"), old_fm, fm):
+                    stats["failed"] += 1
+                    stats["failures"].append({
+                        "spec": spec,
+                        "mode": status,
+                        "src": rec.get("src"),
+                        "rendered_path": local_rendered,
+                        "errors": [{
+                            "code": "ncurses_topic_drift",
+                            "detail": (
+                                f"refusing ncurses overwrite of non-curses page: "
                                 f"{old_fm.get('description', '')[:60]!r} -> "
                                 f"{fm.get('description', '')[:60]!r}"
                             ),

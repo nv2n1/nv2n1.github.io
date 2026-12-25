@@ -499,6 +499,18 @@ class RunnerGuardTests(unittest.TestCase):
             {"name": "foo_bar", "description": "foo_bar – compile sccs deltas"},
         ))
 
+    def test_ncurses_topic_drift_guards_and_negatives(self):
+        self.assertTrue(refresh_all._is_ncurses_topic_drift(
+            "/usr/share/man/man3/SCREEN.3ncurses.gz",
+            {"name": "screen", "description": "screen – Global pointer to the screen hardware video memory. Allegro"},
+            {"name": "screen", "description": "bool, chtype, SCREEN, WINDOW – curses data types"},
+        ))
+        self.assertFalse(refresh_all._is_ncurses_topic_drift(
+            "/usr/share/man/man3/curs_border.3x.gz",
+            {"name": "wborder", "description": "wborder – create curses borders"},
+            {"name": "wborder", "description": "border, wborder – create curses borders"},
+        ))
+
     def test_tcl_tk_topic_drift_guards_and_negatives(self):
         # Non-Tcl/Tk pages overwritten by *.3tcl / *.3tk are caught
         self.assertTrue(refresh_all._is_tcl_tk_topic_drift(
