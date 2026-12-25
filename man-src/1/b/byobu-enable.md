@@ -8,24 +8,22 @@ url: "/docs/linux/man/1-byobu-enable/"
 description: "byobu-enable, byobu-disable – wrapper script for enabling/disabling automatic startup of byobu after login into text console"
 ---
 
-<p> byobu-enable, byobu-disable &#8211; wrapper script for enabling/disabling automatic startup of byobu after login into text console </p>
-<h2>SYNOPSIS</h2>
-<p> <code>byobu-enable</code></p>
-<dl>
-<dt><code>byobu-disable</code></dt>
-</dl>
-<h2>DESCRIPTION</h2>
-<p> <code>byobu-enable</code> will do two things:<br/>
-&nbsp;1)&nbsp;run&nbsp;<code><a href="/docs/linux/man/1-byobu-launcher-install/">byobu-launcher-install</a></code>(1)&nbsp;to configure&nbsp;<code><a href="/docs/linux/man/1-byobu/">byobu</a></code>(1)&nbsp;to launch automatically on login<br/>
-&nbsp;2)&nbsp;then launch&nbsp;<code><a href="/docs/linux/man/1-byobu/">byobu</a></code>(1) </p>
-<p> <code>byobu-disable</code> will simply run <code><a href="/docs/linux/man/1-byobu-launcher-uninstall/">byobu-launcher-uninstall</a></code>(1). </p>
-<h2>BUGS</h2>
-<p> None found, yet. </p>
-<h2>SEE ALSO</h2>
-<dl>
-<dt><code><a href="/docs/linux/man/1-screen/">screen</a></code>(1), <code><a href="/docs/linux/man/1-byobu-config/">byobu-config</a></code>(1), <code><a href="/docs/linux/man/1-byobu-export/">byobu-export</a></code>(1), <code><a href="/docs/linux/man/1-byobu-status/">byobu-status</a></code>(1), <code><a href="/docs/linux/man/1-byobu-status-detail/">byobu-status-detail</a>(1)</dt>
-<dt><a rel="nofollow" href="http://byobu.co">http://byobu.co</a></code></dt>
-</dl>
-<h2>AUTHOR</h2>
-<p> This manpage was written by Jan Klepek &lt;jan.klepek at gmail.com&gt; and the utility was written by Dustin Kirkland &lt;kirkland [at] byobu.co&gt; for Ubuntu systems (but may be used by others). Permission is granted to copy, distribute and/or modify this document under the terms of the GNU General Public License, Version 3 published by the Free Software Foundation. </p>
-<p> The complete text of the GNU General Public License can be found in <i>/usr/share/common-licenses/GPL</i> on Debian/Ubuntu systems, or in <i>/usr/share/doc/fedora-release-*/GPL</i> on Fedora systems, or on the web at <i><a rel="nofollow" href="http://www.gnu.org/licenses/gpl.txt">http://www.gnu.org/licenses/gpl.txt</a></i>. </p>
+<p>byobu-enable, byobu-disable – wrapper script for enabling/disabling automatic startup of byobu after login into text console</p>
+ <h2>SYNOPSIS</h2>
+<p>byobu-enable</p><dl> 
+<dt><b>byobu-disable</b></dt> 
+
+</dl><h2>DESCRIPTION</h2>
+<p><b>byobu-enable</b> will run <b><a href="/docs/linux/man/1-byobu-launcher-install/">byobu-launcher-install</a></b>(1) to configure <b><a href="/docs/linux/man/1-byobu/">byobu</a></b>(1) to launch automatically on login</p>
+<p><b>byobu-disable</b> will simply run <b><a href="/docs/linux/man/1-byobu-launcher-uninstall/">byobu-launcher-uninstall</a></b>(1).</p>
+ <h2>BUGS</h2>
+<p>None found, yet.</p>
+ <h2>SEE ALSO</h2>
+<dl> 
+<dt><b><a href="/docs/linux/man/1-screen/">screen</a></b>(1), <b><a href="/docs/linux/man/1-byobu-config/">byobu-config</a></b>(1), <b><a href="/docs/linux/man/1-byobu-export/">byobu-export</a></b>(1), <b><a href="/docs/linux/man/1-byobu-status/">byobu-status</a></b>(1), <b>byobu-status-detail</b><b>(1)</b></dt> 
+ 
+<dt><b>https://byobu.org</b></dt> 
+
+</dl> <h2>AUTHOR</h2>
+<p>This manpage was written by Jan Klepek &lt;jan.klepek at gmail.com&gt; and the utility was written by Dustin Kirkland &lt;kirkland@byobu.org&gt; for Ubuntu systems (but may be used by others). Permission is granted to copy, distribute and/or modify this document under the terms of the GNU General Public License, Version 3 published by the Free Software Foundation.</p>
+<p>The complete text of the GNU General Public License can be found in <i>/usr/share/common-licenses/GPL</i> on Debian/Ubuntu systems, or in <i>/usr/share/doc/fedora-release-*/GPL</i> on Fedora systems, or on the web at <i>http://www.gnu.org/licenses/gpl.txt</i>.</p>

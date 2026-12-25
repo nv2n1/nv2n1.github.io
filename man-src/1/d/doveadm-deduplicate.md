@@ -5,58 +5,60 @@ name: "doveadm-deduplicate"
 section: "1"
 letter: "d"
 url: "/docs/linux/man/1-doveadm-deduplicate/"
-description: "doveadm-deduplicate – expunge duplicate messages"
+description: "doveadm-deduplicate – Expunge duplicate messages"
 ---
 
-<p> doveadm-deduplicate &#8211; expunge duplicate messages</p>
-<h2>SYNOPSIS</h2>
-<p> <code>doveadm</code> [<code>-Dv</code>] <code>deduplicate</code> [<code>-u</code> <i>user</i>|<code>-A</code>] [<code>-S</code> <i>socket_path</i>] [<code>-m</code>] <i>search_query</i></p>
-<h2>DESCRIPTION</h2>
-<p> This command is used to expunge duplicated messages in mailboxes. <code>doveadm deduplicate</code> is mainly useful to revert some (more or less) accidental duplication of messages, e.g. after <code>doveadm copy</code> or <code>doveadm import</code>. <code><a href="/docs/linux/man/1-doveadm/">doveadm</a></code>(1) will delete the newest duplicated messages from the mailbox and keep the oldest.<br/>
- Deduplication across multiple mailboxes is not supported.</p>
-<h2>OPTIONS</h2>
-<p> Global <code><a href="/docs/linux/man/1-doveadm/">doveadm</a></code>(1) <i>options</i>:</p>
-<dl>
-<dt><code>-D</code></dt>
-<dd> Enables verbosity and debug messages.</dd>
-<dt><code>-v</code></dt>
-<dd> Enables verbosity, including progress counter.</dd></dl>
-<p> Command specific <i>options</i>:</p>
-<dl>
-<dt><code>-A</code></dt>
-<dd> If the <code>-A</code> option is present, the <i>command</i> will be performed for all users. Using this option in combination with system users from <code>userdb { driver = passwd }</code> is not recommended, because it contains also users with a lower UID than the one configured with the <i>first_valid_uid</i> setting. </dd>
-<p> When the SQL userdb module is used make sure that the <i>iterate_query</i> setting in <i>/etc/dovecot/dovecot-sql.conf.ext</i> matches your database layout. When using the LDAP userdb module, make sure that the <i>iterate_attrs</i> and <i>iterate_filter</i> settings in <i>/etc/dovecot/dovecot-ldap.conf.ext</i> match your LDAP schema. Otherwise <code><a href="/docs/linux/man/1-doveadm/">doveadm</a></code>(1) will be unable to iterate over all users.</p>
-<dt><code>-S&nbsp;</code><i>socket_path</i></dt>
-<dd> The option&#8217;s argument is either an absolute path to a local UNIX domain socket, or a hostname and port (<i>hostname</i>:<i>port</i>), in order to connect a remote host via a TCP socket. </dd>
-<p> This allows an administrator to execute <code><a href="/docs/linux/man/1-doveadm/">doveadm</a></code>(1) mail commands through the given socket.</p>
-<dt><code>-m</code></dt>
-<dd> if the <code>-m</code> option is given, <code><a href="/docs/linux/man/1-doveadm/">doveadm</a></code>(1) will deduplicate by Message-Id header. By default deduplication will be done by message GUIDs.</dd>
-<dt><code>-u&nbsp;</code><i>user/mask</i></dt>
-<dd> Run the <i>command</i> only for the given <i>user</i>. It&#8217;s also possible to use &#8216;<code>*</code>&#8216; and &#8216;<code>?</code>&#8216; wildcards (e.g. -u *@example.org).<br/>
- When neither the <code>-A</code> option nor <code>-u&nbsp;</code><i>user</i> was specified, the <i>command</i> will be executed with the environment of the currently logged in user.</dd></dl>
-<h2>ARGUMENTS</h2>
-<dl>
-<dt><i>search_query</i></dt>
-<dd> expunge duplicates found from messages matching the given search query. Typically a search query like &#8216;<code>mailbox</code> <i>mailbox_name</i> <code>OR mailbox</code> <i>other_box</i>&#8216; will be sufficient. See <code><a href="/docs/linux/man/7-doveadm-search-query/">doveadm-search-query</a></code>(7) for details.</dd></dl>
-<h2>EXAMPLE</h2>
-<p> This example shows how to list and expunge duplicate messages from a mailbox. </p>
-<pre>
-<code>doveadm -f table fetch -u jane 'guid uid' mailbox a_Box | sort</code>
-guid                             uid
+<p><b>doveadm-deduplicate</b> - Expunge duplicate messages</p> <h2>SYNOPSIS</h2>
+<pre><code>doveadm [GLOBAL OPTIONS] deduplicate
+    [-u user | -A | -F file |
+    --no-userdb-lookup] [-S socket_path] [-m]
+    search_query</code></pre><h2>DESCRIPTION</h2>
+<p>This command is used to expunge duplicated messages in mailboxes. <b>doveadm deduplicate</b> is mainly useful to revert some (more or less) accidental duplication of messages, e.g. after <b>doveadm copy</b> or <b>doveadm import</b>. <a href="/docs/linux/man/1-doveadm/">doveadm</a>(1) will delete the newest duplicated messages from the mailbox and keep the oldest.</p>
+<p>Deduplication across multiple mailboxes is not supported.</p> <h2>GLOBAL OPTIONS</h2>
+<p>Global <a href="/docs/linux/man/1-doveadm/">doveadm</a>(1) <i>options</i>:</p>
+<p><b>-D</b></p> <p>Enables <i>verbosity</i> and debug messages.</p> 
+
+<p><b>-O</b></p> <p>Do not read any config file, just use defaults. The <b>dovecot_storage_version</b> setting defaults to the latest version, but can be overridden with <b>-o</b>.</p> 
+
+<p><b>-k</b></p> <p>Preserve entire environment for doveadm, not just <b>import_environment</b> setting.</p> 
+
+<p><b>-v</b></p> <p>Enables verbosity, including progress counter.</p> 
+
+<p><b>-i</b> <i>instance-name</i></p> <p>If using multiple Dovecot instances, choose the config file based on this instance name.</p>
+<p>See <b>instance_name</b> setting for more information.</p> 
+
+<p><b>-c</b> <i>config-file</i></p> <p>Read configuration from the given <i>config-file</i>. By default it first reads config socket, and then falls back to <i>/etc/dovecot/dovecot.conf</i>. You can also point this to config socket of some instance running compatible version.</p> 
+
+<p><b>-o</b> <i>setting</i><b>=</b><i>value</i></p> <p>Overrides the configuration <i>setting</i> from <i>/etc/dovecot/dovecot.conf</i> and from the userdb with the given <i>value</i>. In order to override multiple settings, the <b>-o</b> option may be specified multiple times.</p> 
+ <h2>OPTIONS</h2>
+<p><b>-A</b></p> <p>If the <b>-A</b> option is present, the <i>command</i> will be performed for all users. Using this option in combination with system users from <b>userdb { driver = passwd }</b> is not recommended, because it contains also users with a lower UID than the one configured with the <b>first_valid_uid</b> setting.</p>
+<p>When the SQL userdb module is used, make sure that the <b>userdb_sql_iterate_query</b> setting setting matches your database layout.</p>
+<p>When using the LDAP userdb module, make sure that the <b>userdb_fields</b> setting and <b>userdb_ldap_iterate_fields</b> setting settings match your LDAP schema. Otherwise <a href="/docs/linux/man/1-doveadm/">doveadm</a>(1) will be unable to iterate over all users.</p> 
+
+<p><b>-F</b> <i>file</i></p> <p>Execute the <i>command</i> for all the users in the <i>file</i>. This is similar to the <b>-A</b> option, but instead of getting the list of users from the userdb, they are read from the given <i>file</i>. The <i>file</i> contains one username per line.</p> 
+
+<p><b>--no-userdb-lookup</b></p> <p>Do not perform userdb lookup. Use the <b>USER</b> environment variable to specify the username.</p> 
+
+<p><b>-m</b></p> <p>if the <b>-m</b> option is given, <a href="/docs/linux/man/1-doveadm/">doveadm</a>(1) will deduplicate by Message-Id header. By default deduplication will be done by message GUIDs.</p> 
+
+<p><b>-S</b> <i>socket_path</i></p> <p>The option's argument is either an absolute path to a local UNIX domain socket, or a hostname and port (<i>hostname</i>:<i>port</i>), in order to connect a remote host via a TCP socket.</p>
+<p>This allows an administrator to execute <a href="/docs/linux/man/1-doveadm/">doveadm</a>(1) mail commands through the given socket.</p> 
+
+<p><b>-u</b> <i>user/mask</i></p> <p>Run the <i>command</i> only for the given <i>user</i>. It's also possible to use '<b>*</b>' and '<b>?</b>' wildcards (e.g. -u *@example.org).</p> 
+ <h2>ARGUMENTS</h2>
+<p><i>search_query</i></p> <p>expunge duplicates found from messages matching the given search query. Typically a search query like '<b>mailbox</b> <i>mailbox_name</i> <b>OR mailbox</b> <i>other_box</i>' will be sufficient. See <a href="/docs/linux/man/7-doveadm-search-query/">doveadm-search-query</a>(7) for details.</p> 
+ <h2>EXAMPLE</h2>
+<p>This example shows how to list and expunge duplicate messages from a mailbox.</p>
+ <pre>doveadm -f table fetch -u jane 'guid uid' mailbox a_Box | sort</pre>  <pre>guid                             uid
 8aad0f0a30169f4bea620000ca356bad 18751
 8aad0f0a30169f4bea620000ca356bad 18756
 923e301ab9219b4b4f440000ca356bad 18748
 923e301ab9219b4b4f440000ca356bad 18753
-...
-<code>doveadm deduplicate -u jane mailbox a_Box</code>
-<code>doveadm -f table fetch -u jane 'guid uid' mailbox a_Box | sort</code>
-guid                             uid
+...</pre>  <pre>doveadm deduplicate -u jane mailbox a_Box
+doveadm -f table fetch -u jane 'guid uid' mailbox a_Box | sort</pre>  <pre>guid                             uid
 8aad0f0a30169f4bea620000ca356bad 18751
 923e301ab9219b4b4f440000ca356bad 18748
 a7999e1530739c4bd26d0000ca356bad 18749
-...
-</pre>
-<h2>REPORTING BUGS</h2>
-<p> Report bugs, including <i>doveconf -n</i> output, to the Dovecot Mailing List &lt;dovecot [at] dovecot.org&gt;. Information about reporting bugs is available at: <a rel="nofollow" href="http://dovecot.org/bugreport.html">http://dovecot.org/bugreport.html</a></p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-doveadm/">doveadm</a></code>(1), <code><a href="/docs/linux/man/1-doveadm-copy/">doveadm-copy</a></code>(1), <code><a href="/docs/linux/man/1-doveadm-fetch/">doveadm-fetch</a></code>(1), <code><a href="/docs/linux/man/1-doveadm-import/">doveadm-import</a></code>(1), <code><a href="/docs/linux/man/7-doveadm-search-query/">doveadm-search-query</a></code>(7) </p>
+...</pre> <h2>REPORTING BUGS</h2>
+<p>Report bugs, including <i>doveconf -n</i> output, to the Dovecot Mailing List <i>⟨dovecot@dovecot.org⟩</i>. Information about reporting bugs is available at: <i>⟨https://dovecot.org/bugreport.html⟩</i></p> <h2>SEE ALSO</h2>
+<p><a href="/docs/linux/man/1-doveadm/">doveadm</a>(1), <a href="/docs/linux/man/1-doveadm-import/">doveadm-import</a>(1)</p>
