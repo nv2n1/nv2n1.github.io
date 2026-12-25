@@ -5,37 +5,32 @@ name: "clear"
 section: "3"
 letter: "c"
 url: "/docs/linux/man/3-clear/"
-description: "QuantLib::ExchangeRateManager – exchange-rate repository"
+description: "erase, werase, clear, wclear, clrtobot, wclrtobot, clrtoeol, wclrtoeol – clear all or part of a curses window"
 ---
 
-<p> QuantLib::ExchangeRateManager &#8211; exchange-rate repository </p>
-<h2>SYNOPSIS</h2>
-<p> #include &lt;ql/currencies/exchangeratemanager.hpp&gt; </p>
-<p> Inherits <code>Singleton&lt; ExchangeRateManager &gt;</code>. </p>
-<h3>Public Member Functions</h3>
-<p> void <code>add</code> (const <code>ExchangeRate</code> &amp;, const <code>Date</code> &amp;startDate=Date::minDate(), const <code>Date</code> &amp;endDate=Date::maxDate())<br/>
- <i>Add an exchange rate. </i><br/>
- <code>ExchangeRate</code> <code>lookup</code> (const <code>Currency</code> &amp;source, const <code>Currency</code> &amp;target, <code>Date</code> date=<code>Date</code>(), <code>ExchangeRate::Type</code> type=ExchangeRate::Derived) const </p>
-<p> void <code>clear</code> ()<br/>
- <i>remove the added exchange rates </i></p>
-<h3>Friends</h3>
-<p> class <code>Singleton&lt; ExchangeRateManager &gt;</code> </p>
-<h2>Detailed Description</h2>
-<p> exchange-rate repository </p>
-<p> <code>Tests</code></p>
-<dl>
-<dd> lookup of direct, triangulated, and derived exchange rates is tested.</dd></dl>
-<h2>Member Function Documentation</h2>
-<h3>void add (const <code>ExchangeRate</code> &amp;, const <code>Date</code> &amp; startDate = Date::minDate(), const <code>Date</code> &amp; endDate = Date::maxDate())</h3>
-<p> Add an exchange rate. </p>
-<p> The given rate is valid between the given dates. </p>
-<p> <code>Note:</code></p>
-<dl>
-<dd> If two rates are given between the same currencies and with overlapping date ranges, the latest one added takes precedence during lookup.</dd></dl>
-<h3><code>ExchangeRate</code> lookup (const <code>Currency</code> &amp; source, const <code>Currency</code> &amp; target, <code>Date</code> date = <code>Date</code>(), <code>ExchangeRate::Type</code> type = ExchangeRate::Derived) const</h3>
-<p> Lookup the exchange rate between two currencies at a given date. If the given type is Direct, only direct exchange rates will be returned if available; if Derived, direct rates are still preferred but derived rates are allowed. </p>
-<p> <code>Warning</code></p>
-<dl>
-<dd> if two or more exchange-rate chains are possible which allow to specify a requested rate, it is unspecified which one is returned.</dd></dl>
-<h2>Author</h2>
-<p> Generated automatically by Doxygen for QuantLib from the source code. </p>
+<p><b>erase</b>, <b>werase</b>, <b>clear</b>, <b>wclear</b>, <b>clrtobot</b>, <b>wclrtobot</b>, <b>clrtoeol</b>, <b>wclrtoeol</b> - clear all or part of a <i>curses</i> window</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;curses.h&gt;
+int erase(void);
+int werase(WINDOW *win);
+int clear(void);
+int wclear(WINDOW *win);
+int clrtobot(void);
+int wclrtobot(WINDOW *win);
+int clrtoeol(void);
+int wclrtoeol(WINDOW *win);</code></pre><h2>DESCRIPTION</h2> <h3>erase, werase</h3>
+<p>The <b>erase</b> and <b>werase</b> routines copy blanks to every position in the window, clearing the screen.</p>
+<p>Blanks created by erasure have the current background rendition (as set by <b>wbkgdset</b>(3NCURSES)) merged into them.</p> <h3>clear, wclear</h3>
+<p>The <b>clear</b> and <b>wclear</b> routines are like <b>erase</b> and <b>werase</b>, but they also call <b>clearok</b>(3NCURSES), so that the screen is cleared completely on the next call to <b>wrefresh</b> for that window and repainted from scratch.</p> <h3>clrtobot, wclrtobot</h3>
+<p>The <b>clrtobot</b> and <b>wclrtobot</b> routines erase from the cursor to the end of screen. That is, they erase all lines below the cursor in the window. Also, the current line to the right of the cursor, inclusive, is erased.</p> <h3>clrtoeol, wclrtoeol</h3>
+<p>The <b>clrtoeol</b> and <b>wclrtoeol</b> routines erase the current line to the right of the cursor, inclusive, to the end of the current line.</p> <h2>RETURN VALUE</h2>
+<p>All routines return the integer <b>OK</b> on success and <b>ERR</b> on failure.</p>
+<p>In this implementation,</p>
+<ul> <li>functions using a window pointer parameter return <b>ERR</b> if it is null</li> <li><b>wclrtoeol</b> returns an error if the cursor position is about to wrap.</li>
+</ul> <h2>NOTES</h2>
+<p><b>erase</b>, <b>werase</b>, <b>clear</b>, <b>wclear</b>, <b>clrtobot</b>, and <b>clrtoeol</b> may be implemented as macros.</p> <h2>PORTABILITY</h2>
+<p>X/Open Curses Issue 4 describes these functions. It specifies no error conditions for them.</p>
+<p>SVr4 documentation says that these functions return <i>OK</i> “or a non-negative integer if <i>immedok()</i> is set”, referring to the return value from <i>wrefresh</i>, which in SVr4 returns a count of characters written to the window if its <i>immedok</i> property is set; in <i>ncurses</i>, it does not.</p>
+<p>Some historic curses implementations had, as an undocumented feature, the ability to do the equivalent of <b>clearok(..., 1)</b> by saying <b>touchwin(stdscr)</b> or <b>clear(stdscr)</b>. This will not work under <i>ncurses</i>.</p>
+<p>This implementation, and others such as Solaris, sets the current position to 0,0 after erasing via <b>werase</b> and <b>wclear</b>. That fact is not documented in other implementations, and may not be true of implementations which were not derived from SVr4 source.</p>
+<p>Not obvious from the description, most implementations clear the screen after <b>wclear</b> even for a subwindow or derived window. If you do not want to clear the screen during the next <b>wrefresh</b>, use <b>werase</b> instead.</p> <h2>SEE ALSO</h2>
+<p><b>ncurses</b>(3NCURSES), <b>outopts</b>(3NCURSES), <b>refresh</b>(3NCURSES), <b>curses_variables</b>(3NCURSES)</p>

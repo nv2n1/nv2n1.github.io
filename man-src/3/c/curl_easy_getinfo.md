@@ -8,134 +8,204 @@ url: "/docs/linux/man/3-curl_easy_getinfo/"
 description: "curl_easy_getinfo – extract information from a curl handle"
 ---
 
-<p> curl_easy_getinfo &#8211; extract information from a curl handle</p>
-<h2>SYNOPSIS</h2>
-<p> <code>#include &lt;curl/curl.h&gt;</code> </p>
-<p> <code>CURLcode curl_easy_getinfo(CURL *curl, CURLINFO info, &#8230; );</code> </p>
-<h2>DESCRIPTION</h2>
-<p> Request internal information from the curl session with this function. The third argument <code>MUST</code> be a pointer to a long, a pointer to a char *, a pointer to a struct curl_slist * or a pointer to a double (as this documentation describes further down). The data pointed-to will be filled in accordingly and can be relied upon only if the function returns CURLE_OK. Use this function AFTER a performed transfer if you want to get transfer- oriented data. </p>
-<p> You should not free the memory returned by this function unless it is explicitly mentioned below.</p>
-<h2>AVAILABLE INFORMATION</h2>
-<p> The following information can be extracted:</p>
-<dl>
-<dt>CURLINFO_EFFECTIVE_URL</dt>
-<dd> Pass a pointer to a char pointer to receive the last used effective URL.</dd>
-<dt>CURLINFO_RESPONSE_CODE</dt>
-<dd> Pass a pointer to a long to receive the last received HTTP, FTP or SMTP response code. This option was previously known as CURLINFO_HTTP_CODE in libcurl 7.10.7 and earlier. The value will be zero if no server response code has been received. Note that a proxy&#8217;s CONNECT response should be read with <i>CURLINFO_HTTP_CONNECTCODE</i> and not this. </dd>
-<p> Support for SMTP responses added in 7.25.0.</p>
-<dt>CURLINFO_HTTP_CONNECTCODE</dt>
-<dd> Pass a pointer to a long to receive the last received proxy response code to a CONNECT request.</dd>
-<dt>CURLINFO_FILETIME</dt>
-<dd> Pass a pointer to a long to receive the remote time of the retrieved document (in number of seconds since 1 jan 1970 in the GMT/UTC time zone). If you get -1, it can be because of many reasons (unknown, the server hides it or the server doesn&#8217;t support the command that tells document time etc) and the time of the document is unknown. Note that you must tell the server to collect this information before the transfer is made, by using the CURLOPT_FILETIME option to <i><a href="/docs/linux/man/3-curl_easy_setopt/">curl_easy_setopt</a>(3)</i> or you will unconditionally get a -1 back. (Added in 7.5)</dd>
-<dt>CURLINFO_TOTAL_TIME</dt>
-<dd> Pass a pointer to a double to receive the total time in seconds for the previous transfer, including name resolving, TCP connect etc.</dd>
-<dt>CURLINFO_NAMELOOKUP_TIME</dt>
-<dd> Pass a pointer to a double to receive the time, in seconds, it took from the start until the name resolving was completed.</dd>
-<dt>CURLINFO_CONNECT_TIME</dt>
-<dd> Pass a pointer to a double to receive the time, in seconds, it took from the start until the connect to the remote host (or proxy) was completed.</dd>
-<dt>CURLINFO_APPCONNECT_TIME</dt>
-<dd> Pass a pointer to a double to receive the time, in seconds, it took from the start until the SSL/SSH connect/handshake to the remote host was completed. This time is most often very near to the PRETRANSFER time, except for cases such as HTTP pippelining where the pretransfer time can be delayed due to waits in line for the pipeline and more. (Added in 7.19.0)</dd>
-<dt>CURLINFO_PRETRANSFER_TIME</dt>
-<dd> Pass a pointer to a double to receive the time, in seconds, it took from the start until the file transfer is just about to begin. This includes all pre-transfer commands and negotiations that are specific to the particular protocol(s) involved. It does <i>not</i> involve the sending of the protocol- specific request that triggers a transfer.</dd>
-<dt>CURLINFO_STARTTRANSFER_TIME</dt>
-<dd> Pass a pointer to a double to receive the time, in seconds, it took from the start until the first byte is received by libcurl. This includes CURLINFO_PRETRANSFER_TIME and also the time the server needs to calculate the result.</dd>
-<dt>CURLINFO_REDIRECT_TIME</dt>
-<dd> Pass a pointer to a double to receive the total time, in seconds, it took for all redirection steps include name lookup, connect, pretransfer and transfer before final transaction was started. CURLINFO_REDIRECT_TIME contains the complete execution time for multiple redirections. (Added in 7.9.7)</dd>
-<dt>CURLINFO_REDIRECT_COUNT</dt>
-<dd> Pass a pointer to a long to receive the total number of redirections that were actually followed. (Added in 7.9.7)</dd>
-<dt>CURLINFO_REDIRECT_URL</dt>
-<dd> Pass a pointer to a char pointer to receive the URL a redirect <i>would</i> take you to if you would enable CURLOPT_FOLLOWLOCATION. This can come very handy if you think using the built-in libcurl redirect logic isn&#8217;t good enough for you but you would still prefer to avoid implementing all the magic of figuring out the new URL. (Added in 7.18.2)</dd>
-<dt>CURLINFO_SIZE_UPLOAD</dt>
-<dd> Pass a pointer to a double to receive the total amount of bytes that were uploaded.</dd>
-<dt>CURLINFO_SIZE_DOWNLOAD</dt>
-<dd> Pass a pointer to a double to receive the total amount of bytes that were downloaded. The amount is only for the latest transfer and will be reset again for each new transfer.</dd>
-<dt>CURLINFO_SPEED_DOWNLOAD</dt>
-<dd> Pass a pointer to a double to receive the average download speed that curl measured for the complete download. Measured in bytes/second.</dd>
-<dt>CURLINFO_SPEED_UPLOAD</dt>
-<dd> Pass a pointer to a double to receive the average upload speed that curl measured for the complete upload. Measured in bytes/second.</dd>
-<dt>CURLINFO_HEADER_SIZE</dt>
-<dd> Pass a pointer to a long to receive the total size of all the headers received. Measured in number of bytes.</dd>
-<dt>CURLINFO_REQUEST_SIZE</dt>
-<dd> Pass a pointer to a long to receive the total size of the issued requests. This is so far only for HTTP requests. Note that this may be more than one request if FOLLOWLOCATION is true.</dd>
-<dt>CURLINFO_SSL_VERIFYRESULT</dt>
-<dd> Pass a pointer to a long to receive the result of the certification verification that was requested (using the CURLOPT_SSL_VERIFYPEER option to <i><a href="/docs/linux/man/3-curl_easy_setopt/">curl_easy_setopt</a>(3)</i>).</dd>
-<dt>CURLINFO_SSL_ENGINES</dt>
-<dd> Pass the address of a &#8216;struct curl_slist *&#8217; to receive a linked-list of OpenSSL crypto-engines supported. Note that engines are normally implemented in separate dynamic libraries. Hence not all the returned engines may be available at run-time. <code>NOTE:</code> you must call <i><a href="/docs/linux/man/3-curl_slist_free_all/">curl_slist_free_all</a>(3)</i> on the list pointer once you&#8217;re done with it, as libcurl will not free the data for you. (Added in 7.12.3)</dd>
-<dt>CURLINFO_CONTENT_LENGTH_DOWNLOAD</dt>
-<dd> Pass a pointer to a double to receive the content-length of the download. This is the value read from the Content-Length: field. Since 7.19.4, this returns -1 if the size isn&#8217;t known.</dd>
-<dt>CURLINFO_CONTENT_LENGTH_UPLOAD</dt>
-<dd> Pass a pointer to a double to receive the specified size of the upload. Since 7.19.4, this returns -1 if the size isn&#8217;t known.</dd>
-<dt>CURLINFO_CONTENT_TYPE</dt>
-<dd> Pass a pointer to a char pointer to receive the content-type of the downloaded object. This is the value read from the Content-Type: field. If you get NULL, it means that the server didn&#8217;t send a valid Content-Type header or that the protocol used doesn&#8217;t support this.</dd>
-<dt>CURLINFO_PRIVATE</dt>
-<dd> Pass a pointer to a char pointer to receive the pointer to the private data associated with the curl handle (set with the CURLOPT_PRIVATE option to <i><a href="/docs/linux/man/3-curl_easy_setopt/">curl_easy_setopt</a>(3)</i>). Please note that for internal reasons, the value is returned as a char pointer, although effectively being a &#8216;void *&#8217;. (Added in 7.10.3)</dd>
-<dt>CURLINFO_HTTPAUTH_AVAIL</dt>
-<dd> Pass a pointer to a long to receive a bitmask indicating the authentication method(s) available. The meaning of the bits is explained in the CURLOPT_HTTPAUTH option for <i><a href="/docs/linux/man/3-curl_easy_setopt/">curl_easy_setopt</a>(3)</i>. (Added in 7.10.8)</dd>
-<dt>CURLINFO_PROXYAUTH_AVAIL</dt>
-<dd> Pass a pointer to a long to receive a bitmask indicating the authentication method(s) available for your proxy authentication. (Added in 7.10.8)</dd>
-<dt>CURLINFO_OS_ERRNO</dt>
-<dd> Pass a pointer to a long to receive the errno variable from a connect failure. Note that the value is only set on failure, it is not reset upon a successful operation. (Added in 7.12.2)</dd>
-<dt>CURLINFO_NUM_CONNECTS</dt>
-<dd> Pass a pointer to a long to receive how many new connections libcurl had to create to achieve the previous transfer (only the successful connects are counted). Combined with <i>CURLINFO_REDIRECT_COUNT</i> you are able to know how many times libcurl successfully reused existing connection(s) or not. See the Connection Options of <i><a href="/docs/linux/man/3-curl_easy_setopt/">curl_easy_setopt</a>(3)</i> to see how libcurl tries to make persistent connections to save time. (Added in 7.12.3)</dd>
-<dt>CURLINFO_PRIMARY_IP</dt>
-<dd> Pass a pointer to a char pointer to receive the pointer to a zero-terminated string holding the IP address of the most recent connection done with this <code>curl</code> handle. This string may be IPv6 if that&#8217;s enabled. Note that you get a pointer to a memory area that will be re-used at next request so you need to copy the string if you want to keep the information. (Added in 7.19.0)</dd>
-<dt>CURLINFO_PRIMARY_PORT</dt>
-<dd> Pass a pointer to a long to receive the destination port of the most recent connection done with this <code>curl</code> handle. (Added in 7.21.0)</dd>
-<dt>CURLINFO_LOCAL_IP</dt>
-<dd> Pass a pointer to a char pointer to receive the pointer to a zero-terminated string holding the local (source) IP address of the most recent connection done with this <code>curl</code> handle. This string may be IPv6 if that&#8217;s enabled. The same restrictions apply as to <i>CURLINFO_PRIMARY_IP</i>. (Added in 7.21.0)</dd>
-<dt>CURLINFO_LOCAL_PORT</dt>
-<dd> Pass a pointer to a long to receive the local (source) port of the most recent connection done with this <code>curl</code> handle. (Added in 7.21.0)</dd>
-<dt>CURLINFO_COOKIELIST</dt>
-<dd> Pass a pointer to a &#8216;struct curl_slist *&#8217; to receive a linked-list of all cookies cURL knows (expired ones, too). Don&#8217;t forget to <i><a href="/docs/linux/man/3-curl_slist_free_all/">curl_slist_free_all</a>(3)</i> the list after it has been used. If there are no cookies (cookies for the handle have not been enabled or simply none have been received) &#8216;struct curl_slist *&#8217; will be set to point to NULL. (Added in 7.14.1)</dd>
-<dt>CURLINFO_LASTSOCKET</dt>
-<dd> Pass a pointer to a long to receive the last socket used by this curl session. If the socket is no longer valid, -1 is returned. When you finish working with the socket, you must call curl_easy_cleanup() as usual and let libcurl close the socket and cleanup other resources associated with the handle. This is typically used in combination with <i>CURLOPT_CONNECT_ONLY</i>. (Added in 7.15.2) </dd>
-<p> NOTE: this API is not really working on win64, since the SOCKET type on win64 is 64 bit large while its &#8216;long&#8217; is only 32 bits.</p>
-<dt>CURLINFO_FTP_ENTRY_PATH</dt>
-<dd> Pass a pointer to a char pointer to receive a pointer to a string holding the path of the entry path. That is the initial path libcurl ended up in when logging on to the remote FTP server. This stores a NULL as pointer if something is wrong. (Added in 7.15.4) </dd>
-<p> Also works for SFTP since 7.21.4</p>
-<dt>CURLINFO_CERTINFO</dt>
-<dd> Pass a pointer to a &#8216;struct curl_certinfo *&#8217; and you&#8217;ll get it set to point to struct that holds a number of linked lists with info about the certificate chain, assuming you had CURLOPT_CERTINFO enabled when the previous request was done. The struct reports how many certs it found and then you can extract info for each of those certs by following the linked lists. The info chain is provided in a series of data in the format &quot;name:content&quot; where the content is for the specific named data. See also the certinfo.c example. NOTE: this option is only available in libcurl built with OpenSSL support. (Added in 7.19.1)</dd>
-<dt>CURLINFO_CONDITION_UNMET</dt>
-<dd> Pass a pointer to a long to receive the number 1 if the condition provided in the previous request didn&#8217;t match (see <i>CURLOPT_TIMECONDITION</i>). Alas, if this returns a 1 you know that the reason you didn&#8217;t get data in return is because it didn&#8217;t fulfill the condition. The long ths argument points to will get a zero stored if the condition instead was met. (Added in 7.19.4)</dd>
-<dt>CURLINFO_RTSP_SESSION_ID</dt>
-<dd> Pass a pointer to a char pointer to receive a pointer to a string holding the most recent RTSP Session ID. </dd>
-<p> Applications wishing to resume an RTSP session on another connection should retreive this info before closing the active connection.</p>
-<dt>CURLINFO_RTSP_CLIENT_CSEQ</dt>
-<dd> Pass a pointer to a long to receive the next CSeq that will be used by the application.</dd>
-<dt>CURLINFO_RTSP_SERVER_CSEQ</dt>
-<dd> Pass a pointer to a long to receive the next server CSeq that will be expected by the application. </dd>
-<p> <i>(NOTE: listening for server initiated requests is currently unimplemented).</i> </p>
-<p> Applications wishing to resume an RTSP session on another connection should retreive this info before closing the active connection.</p>
-<dt>CURLINFO_RTSP_CSEQ_RECV</dt>
-<dd> Pass a pointer to a long to receive the most recently received CSeq from the server. If your application encounters a <i>CURLE_RTSP_CSEQ_ERROR</i> then you may wish to troubleshoot and/or fix the CSeq mismatch by peeking at this value.</dd></dl>
-<h2>TIMES</h2>
-<pre><code>
-An overview of the six time values available from curl_easy_getinfo()
-        curl_easy_perform() |
-    | --NAMELOOKUP
-    | -- | --CONNECT
-    | -- | -- | --APPCONNECT
-    | -- | -- | -- | --PRETRANSFER
-    | -- | -- | -- | -- | --STARTTRANSFER
-    | -- | -- | -- | -- | -- | --TOTAL
-    | -- | -- | -- | -- | -- | --REDIRECT
-</code></pre>
-<dl>
-<dt>NAMELOOKUP</dt>
-<dd> <i>CURLINFO_NAMELOOKUP_TIME</i>. The time it took from the start until the name resolving was completed.</dd>
-<dt>CONNECT</dt>
-<dd> <i>CURLINFO_CONNECT_TIME</i>. The time it took from the start until the connect to the remote host (or proxy) was completed.</dd>
-<dt>APPCONNECT</dt>
-<dd> <i>CURLINFO_APPCONNECT_TIME</i>. The time it took from the start until the SSL connect/handshake with the remote host was completed. (Added in in 7.19.0)</dd>
-<dt>PRETRANSFER</dt>
-<dd> <i>CURLINFO_PRETRANSFER_TIME</i>. The time it took from the start until the file transfer is just about to begin. This includes all pre-transfer commands and negotiations that are specific to the particular protocol(s) involved.</dd>
-<dt>STARTTRANSFER</dt>
-<dd> <i>CURLINFO_STARTTRANSFER_TIME</i>. The time it took from the start until the first byte is received by libcurl.</dd>
-<dt>TOTAL</dt>
-<dd> <i>CURLINFO_TOTAL_TIME</i>. Total time of the previous request.</dd>
-<dt>REDIRECT</dt>
-<dd> <i>CURLINFO_REDIRECT_TIME</i>. The time it took for all redirection steps include name lookup, connect, pretransfer and transfer before final transaction was started. So, this is zero if no redirection took place.</dd></dl>
-<h2>RETURN VALUE</h2>
-<p> If the operation was successful, CURLE_OK is returned. Otherwise an appropriate error code will be returned.</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/3-curl_easy_setopt/">curl_easy_setopt</a></code>(3) </p>
+<p>curl_easy_getinfo – extract information from a curl handle</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;curl/curl.h&gt;
+CURLcode curl_easy_getinfo(CURL *curl, CURLINFO info, ...);</code></pre><h2>DESCRIPTION</h2>
+<p>Get the <i>info</i> kept in the <i>curl</i> handle. The third argument <b>MUST</b> be pointing to the specific type of the used option which is documented in each man page of the <i>info</i> option. The data is stored accordingly and can be relied upon only if this function returns CURLE_OK. Use this function after a performed transfer if you want to get transfer related data.</p>
+<p>You should not free the memory returned by this function unless it is explicitly mentioned below.</p> <h2>OPTIONS</h2>
+<p>The following information can be extracted:</p>
+<dl> 
+<dt>CURLINFO_ACTIVESOCKET</dt> 
+<dd>The session's active socket. See <i>CURLINFO_ACTIVESOCKET(3)</i></dd> 
+<dt>CURLINFO_APPCONNECT_TIME</dt> 
+<dd>The time it took from the start until the SSL connect/handshake with the remote host was completed as a double in number of seconds.</dd> 
+<dt>CURLINFO_APPCONNECT_TIME_T</dt> 
+<dd>The time it took from the start until the SSL connect/handshake with the remote host was completed in number of microseconds. (Added in 7.60.0) See <i>CURLINFO_APPCONNECT_TIME_T(3)</i></dd> 
+<dt>CURLINFO_CAINFO</dt> 
+<dd>Get the default value for <i><a href="/docs/linux/man/3-curlopt_cainfo/">CURLOPT_CAINFO</a>(3)</i>. See <i>CURLINFO_CAINFO(3)</i></dd> 
+<dt>CURLINFO_CAPATH</dt> 
+<dd>Get the default value for <i><a href="/docs/linux/man/3-curlopt_capath/">CURLOPT_CAPATH</a>(3)</i>. See <i>CURLINFO_CAPATH(3)</i></dd> 
+<dt>CURLINFO_CERTINFO</dt> 
+<dd>Certificate chain. See <i>CURLINFO_CERTINFO(3)</i></dd> 
+<dt>CURLINFO_CONDITION_UNMET</dt> 
+<dd>Whether or not a time conditional was met or 304 HTTP response. See <i>CURLINFO_CONDITION_UNMET(3)</i></dd> 
+<dt>CURLINFO_CONNECT_TIME</dt> 
+<dd>The time it took from the start until the connect to the remote host (or proxy) was completed. As a double. See <i>CURLINFO_CONNECT_TIME(3)</i></dd> 
+<dt>CURLINFO_CONNECT_TIME_T</dt> 
+<dd>The time it took from the start until the connect to the remote host (or proxy) was completed. In microseconds. See <i>CURLINFO_CONNECT_TIME_T(3)</i>.</dd> 
+<dt>CURLINFO_CONN_ID</dt> 
+<dd>The ID of the last connection used by the transfer. (Added in 8.2.0) See <i>CURLINFO_CONN_ID(3)</i></dd> 
+<dt>CURLINFO_CONTENT_LENGTH_DOWNLOAD</dt> 
+<dd>(<b>Deprecated</b>) Content length from the Content-Length header. See <i>CURLINFO_CONTENT_LENGTH_DOWNLOAD(3)</i></dd> 
+<dt>CURLINFO_CONTENT_LENGTH_DOWNLOAD_T</dt> 
+<dd>Content length from the Content-Length header. See <i>CURLINFO_CONTENT_LENGTH_DOWNLOAD_T(3)</i></dd> 
+<dt>CURLINFO_CONTENT_LENGTH_UPLOAD</dt> 
+<dd>(<b>Deprecated</b>) Upload size. See <i>CURLINFO_CONTENT_LENGTH_UPLOAD(3)</i></dd> 
+<dt>CURLINFO_CONTENT_LENGTH_UPLOAD_T</dt> 
+<dd>Upload size. See <i>CURLINFO_CONTENT_LENGTH_UPLOAD_T(3)</i></dd> 
+<dt>CURLINFO_CONTENT_TYPE</dt> 
+<dd>Content type from the <i>Content-Type:</i> header. We recommend using <i>curl_easy_header(3)</i> instead. See <i>CURLINFO_CONTENT_TYPE(3)</i></dd> 
+<dt>CURLINFO_COOKIELIST</dt> 
+<dd>List of all known cookies. See <i>CURLINFO_COOKIELIST(3)</i></dd> 
+<dt>CURLINFO_EARLYDATA_SENT_T</dt> 
+<dd>Amount of TLS early data sent (in number of bytes) when CURLSSLOPT_EARLYDATA is enabled.</dd> 
+<dt>CURLINFO_EFFECTIVE_METHOD</dt> 
+<dd>Last used HTTP method. See <i>CURLINFO_EFFECTIVE_METHOD(3)</i></dd> 
+<dt>CURLINFO_EFFECTIVE_URL</dt> 
+<dd>Last used URL. See <i>CURLINFO_EFFECTIVE_URL(3)</i></dd> 
+<dt>CURLINFO_FILETIME</dt> 
+<dd>Remote time of the retrieved document. See <i>CURLINFO_FILETIME(3)</i></dd> 
+<dt>CURLINFO_FILETIME_T</dt> 
+<dd>Remote time of the retrieved document. See <i>CURLINFO_FILETIME_T(3)</i></dd> 
+<dt>CURLINFO_FTP_ENTRY_PATH</dt> 
+<dd>The entry path after logging in to an FTP server. See <i>CURLINFO_FTP_ENTRY_PATH(3)</i></dd> 
+<dt>CURLINFO_HEADER_SIZE</dt> 
+<dd>Number of bytes of all headers received. See <i>CURLINFO_HEADER_SIZE(3)</i></dd> 
+<dt>CURLINFO_HTTPAUTH_AVAIL</dt> 
+<dd>Available HTTP authentication methods. See <i>CURLINFO_HTTPAUTH_AVAIL(3)</i></dd> 
+<dt>CURLINFO_HTTPAUTH_USED</dt> 
+<dd>Used HTTP authentication method. See <i>CURLINFO_HTTPAUTH_USED(3)</i></dd> 
+<dt>CURLINFO_HTTP_CONNECTCODE</dt> 
+<dd>Last proxy CONNECT response code. See <i>CURLINFO_HTTP_CONNECTCODE(3)</i></dd> 
+<dt>CURLINFO_HTTP_VERSION</dt> 
+<dd>The http version used in the connection. See <i>CURLINFO_HTTP_VERSION(3)</i></dd> 
+<dt>CURLINFO_LASTSOCKET</dt> 
+<dd>(<b>Deprecated</b>) Last socket used. See <i>CURLINFO_LASTSOCKET(3)</i></dd> 
+<dt>CURLINFO_LOCAL_IP</dt> 
+<dd>Source IP address of the last connection. See <i>CURLINFO_LOCAL_IP(3)</i></dd> 
+<dt>CURLINFO_LOCAL_PORT</dt> 
+<dd>Source port number of the last connection. See <i>CURLINFO_LOCAL_PORT(3)</i></dd> 
+<dt>CURLINFO_NAMELOOKUP_TIME</dt> 
+<dd>Time from start until name resolving completed as a double. See <i>CURLINFO_NAMELOOKUP_TIME(3)</i></dd> 
+<dt>CURLINFO_NAMELOOKUP_TIME_T</dt> 
+<dd>Time from start until name resolving completed in number of microseconds. See <i>CURLINFO_NAMELOOKUP_TIME_T(3)</i></dd> 
+<dt>CURLINFO_NUM_CONNECTS</dt> 
+<dd>Number of new successful connections used for previous transfer. See <i>CURLINFO_NUM_CONNECTS(3)</i></dd> 
+<dt>CURLINFO_OS_ERRNO</dt> 
+<dd>The errno from the last failure to connect. See <i>CURLINFO_OS_ERRNO(3)</i></dd> 
+<dt>CURLINFO_POSTTRANSFER_TIME_T</dt> 
+<dd>The time it took from the start until the last byte is sent by libcurl. In microseconds. (Added in 8.10.0) See <i>CURLINFO_POSTTRANSFER_TIME_T(3)</i></dd> 
+<dt>CURLINFO_PRETRANSFER_TIME</dt> 
+<dd>The time it took from the start until the file transfer is about to begin. This includes all pre-transfer commands and negotiations that are specific to the particular protocol(s) involved. See <i>CURLINFO_PRETRANSFER_TIME(3)</i></dd> 
+<dt>CURLINFO_PRETRANSFER_TIME_T</dt> 
+<dd>The time it took from the start until the file transfer is about to begin. This includes all pre-transfer commands and negotiations that are specific to the particular protocol(s) involved. In microseconds. See <i>CURLINFO_PRETRANSFER_TIME_T(3)</i></dd> 
+<dt>CURLINFO_PRIMARY_IP</dt> 
+<dd>Destination IP address of the last connection. See <i>CURLINFO_PRIMARY_IP(3)</i></dd> 
+<dt>CURLINFO_PRIMARY_PORT</dt> 
+<dd>Destination port of the last connection. See <i>CURLINFO_PRIMARY_PORT(3)</i></dd> 
+<dt>CURLINFO_PRIVATE</dt> 
+<dd>User's private data pointer. See <i>CURLINFO_PRIVATE(3)</i></dd> 
+<dt>CURLINFO_PROTOCOL</dt> 
+<dd>(<b>Deprecated</b>) The protocol used for the connection. See <i>CURLINFO_PROTOCOL(3)</i></dd> 
+<dt>CURLINFO_PROXYAUTH_AVAIL</dt> 
+<dd>Available HTTP proxy authentication methods. See <i>CURLINFO_PROXYAUTH_AVAIL(3)</i></dd> 
+<dt>CURLINFO_PROXYAUTH_USED</dt> 
+<dd>Used HTTP proxy authentication methods. See <i>CURLINFO_PROXYAUTH_USED(3)</i></dd> 
+<dt>CURLINFO_PROXY_ERROR</dt> 
+<dd>Detailed proxy error. See <i>CURLINFO_PROXY_ERROR(3)</i></dd> 
+<dt>CURLINFO_PROXY_SSL_VERIFYRESULT</dt> 
+<dd>Proxy certificate verification result. See <i>CURLINFO_PROXY_SSL_VERIFYRESULT(3)</i></dd> 
+<dt>CURLINFO_QUEUE_TIME_T</dt> 
+<dd>The time during which the transfer was held in a waiting queue before it could start for real in number of microseconds. (Added in 8.6.0) See <i>CURLINFO_QUEUE_TIME_T(3)</i></dd> 
+<dt>CURLINFO_REDIRECT_COUNT</dt> 
+<dd>Total number of redirects that were followed. See <i>CURLINFO_REDIRECT_COUNT(3)</i></dd> 
+<dt>CURLINFO_REDIRECT_TIME</dt> 
+<dd>The time it took for all redirection steps include name lookup, connect, pretransfer and transfer before final transaction was started. This is zero if no redirection took place. As a double. See <i>CURLINFO_REDIRECT_TIME(3)</i></dd> 
+<dt>CURLINFO_REDIRECT_TIME_T</dt> 
+<dd>The time it took for all redirection steps include name lookup, connect, pretransfer and transfer before final transaction was started. This is zero if no redirection took place. In number of microseconds. See <i>CURLINFO_REDIRECT_TIME_T(3)</i></dd> 
+<dt>CURLINFO_REDIRECT_URL</dt> 
+<dd>URL a redirect would take you to, had you enabled redirects. See <i>CURLINFO_REDIRECT_URL(3)</i></dd> 
+<dt>CURLINFO_REFERER</dt> 
+<dd>Referrer header. See <i>CURLINFO_REFERER(3)</i></dd> 
+<dt>CURLINFO_REQUEST_SIZE</dt> 
+<dd>Number of bytes sent in the issued HTTP requests. See <i>CURLINFO_REQUEST_SIZE(3)</i></dd> 
+<dt>CURLINFO_RESPONSE_CODE</dt> 
+<dd>Last received response code. See <i>CURLINFO_RESPONSE_CODE(3)</i></dd> 
+<dt>CURLINFO_RETRY_AFTER</dt> 
+<dd>The value from the Retry-After header. See <i>CURLINFO_RETRY_AFTER(3)</i></dd> 
+<dt>CURLINFO_RTSP_CLIENT_CSEQ</dt> 
+<dd>The RTSP client CSeq that is expected next. See <i>CURLINFO_RTSP_CLIENT_CSEQ(3)</i></dd> 
+<dt>CURLINFO_RTSP_CSEQ_RECV</dt> 
+<dd>RTSP CSeq last received. See <i>CURLINFO_RTSP_CSEQ_RECV(3)</i></dd> 
+<dt>CURLINFO_RTSP_SERVER_CSEQ</dt> 
+<dd>The RTSP server CSeq that is expected next. See <i>CURLINFO_RTSP_SERVER_CSEQ(3)</i></dd> 
+<dt>CURLINFO_RTSP_SESSION_ID</dt> 
+<dd>RTSP session ID. See <i>CURLINFO_RTSP_SESSION_ID(3)</i></dd> 
+<dt>CURLINFO_SCHEME</dt> 
+<dd>The scheme used for the connection. See <i>CURLINFO_SCHEME(3)</i></dd> 
+<dt>CURLINFO_SIZE_DELIVERED</dt> 
+<dd>Number of bytes passed to the write callback. See <i>CURLINFO_SIZE_DELIVERED(3)</i></dd> 
+<dt>CURLINFO_SIZE_DOWNLOAD</dt> 
+<dd>(<b>Deprecated</b>) Number of bytes downloaded. See <i>CURLINFO_SIZE_DOWNLOAD(3)</i></dd> 
+<dt>CURLINFO_SIZE_DOWNLOAD_T</dt> 
+<dd>Number of bytes downloaded. See <i>CURLINFO_SIZE_DOWNLOAD_T(3)</i></dd> 
+<dt>CURLINFO_SIZE_UPLOAD</dt> 
+<dd>(<b>Deprecated</b>) Number of bytes uploaded. See <i>CURLINFO_SIZE_UPLOAD(3)</i></dd> 
+<dt>CURLINFO_SIZE_UPLOAD_T</dt> 
+<dd>Number of bytes uploaded. See <i>CURLINFO_SIZE_UPLOAD_T(3)</i></dd> 
+<dt>CURLINFO_SPEED_DOWNLOAD</dt> 
+<dd>(<b>Deprecated</b>) Average download speed. See <i>CURLINFO_SPEED_DOWNLOAD(3)</i></dd> 
+<dt>CURLINFO_SPEED_DOWNLOAD_T</dt> 
+<dd>Average download speed. See <i>CURLINFO_SPEED_DOWNLOAD_T(3)</i></dd> 
+<dt>CURLINFO_SPEED_UPLOAD</dt> 
+<dd>(<b>Deprecated</b>) Average upload speed. See <i>CURLINFO_SPEED_UPLOAD(3)</i></dd> 
+<dt>CURLINFO_SPEED_UPLOAD_T</dt> 
+<dd>Average upload speed in number of bytes per second. See <i>CURLINFO_SPEED_UPLOAD_T(3)</i></dd> 
+<dt>CURLINFO_SSL_ENGINES</dt> 
+<dd>A list of OpenSSL crypto engines. See <i>CURLINFO_SSL_ENGINES(3)</i></dd> 
+<dt>CURLINFO_SSL_VERIFYRESULT</dt> 
+<dd>Certificate verification result. See <i>CURLINFO_SSL_VERIFYRESULT(3)</i></dd> 
+<dt>CURLINFO_STARTTRANSFER_TIME</dt> 
+<dd>The time it took from the start until the first byte is received by libcurl. As a double. See <i>CURLINFO_STARTTRANSFER_TIME(3)</i></dd> 
+<dt>CURLINFO_STARTTRANSFER_TIME_T</dt> 
+<dd>The time it took from the start until the first byte is received by libcurl. In microseconds. See <i>CURLINFO_STARTTRANSFER_TIME_T(3)</i></dd> 
+<dt>CURLINFO_TLS_SESSION</dt> 
+<dd>(<b>Deprecated</b>) TLS session info that can be used for further processing. See <i>CURLINFO_TLS_SESSION(3)</i>. Use <i>CURLINFO_TLS_SSL_PTR(3)</i> instead.</dd> 
+<dt>CURLINFO_TLS_SSL_PTR</dt> 
+<dd>TLS session info that can be used for further processing. See <i>CURLINFO_TLS_SSL_PTR(3)</i></dd> 
+<dt>CURLINFO_TOTAL_TIME</dt> 
+<dd>Total time of previous transfer. See <i>CURLINFO_TOTAL_TIME(3)</i></dd> 
+<dt>CURLINFO_TOTAL_TIME_T</dt> 
+<dd>Total time of previous transfer. See <i>CURLINFO_TOTAL_TIME_T(3)</i></dd> 
+<dt>CURLINFO_USED_PROXY</dt> 
+<dd>Whether the proxy was used (Added in 8.7.0). See <i>CURLINFO_USED_PROXY(3)</i></dd> 
+<dt>CURLINFO_XFER_ID</dt> 
+<dd>The ID of the transfer. (Added in 8.2.0) See <i>CURLINFO_XFER_ID(3)</i></dd>
+</dl> <h2>TIMES</h2>
+<p>An overview of the time values available from <i><a href="/docs/linux/man/3-curl_easy_getinfo/">curl_easy_getinfo</a>(3)</i></p>
+
+<pre>curl_easy_perform()
+    |
+    |--QUEUE
+    |--|--NAMELOOKUP
+    |--|--|--CONNECT
+    |--|--|--|--APPCONNECT
+    |--|--|--|--|--PRETRANSFER
+    |--|--|--|--|--|--POSTTRANSFER
+    |--|--|--|--|--|--|--STARTTRANSFER
+    |--|--|--|--|--|--|--|--TOTAL
+    |--|--|--|--|--|--|--|--REDIRECT</pre>
+<p><i>CURLINFO_QUEUE_TIME_T(3)</i>, <i>CURLINFO_NAMELOOKUP_TIME_T(3)</i>, <i>CURLINFO_CONNECT_TIME_T(3)</i>, <i>CURLINFO_APPCONNECT_TIME_T(3)</i>, <i>CURLINFO_PRETRANSFER_TIME_T(3)</i>, <i>CURLINFO_POSTTRANSFER_TIME_T(3)</i>, <i>CURLINFO_STARTTRANSFER_TIME_T(3)</i>, <i>CURLINFO_TOTAL_TIME_T(3)</i>, <i>CURLINFO_REDIRECT_TIME_T(3)</i></p> <h2>PROTOCOLS</h2>
+<p>This functionality affects all supported protocols</p> <h2>EXAMPLE</h2>
+<pre>int main(void)
+{
+  CURL *curl = curl_easy_init();
+  if(curl) {
+    CURLcode result;
+    curl_easy_setopt(curl, CURLOPT_URL, &quot;https://www.example.com/&quot;);
+    result = curl_easy_perform(curl);
+    if(result == CURLE_OK) {
+      char *ct;
+      /* ask for the content-type */
+      result = curl_easy_getinfo(curl, CURLINFO_CONTENT_TYPE, &amp;ct);
+      if((result == CURLE_OK) &amp;&amp; ct)
+        printf(&quot;We received Content-Type: %s\n&quot;, ct);
+    }
+    /* always cleanup */
+    curl_easy_cleanup(curl);
+  }
+}</pre> <h2>AVAILABILITY</h2>
+<p>Added in curl 7.4.1</p> <h2>RETURN VALUE</h2>
+<p>This function returns a CURLcode indicating success or error.</p>
+<p>CURLE_OK (0) means everything was OK, non-zero means an error occurred, see <i><a href="/docs/linux/man/3-libcurl-errors/">libcurl-errors</a>(3)</i>. If <i><a href="/docs/linux/man/3-curlopt_errorbuffer/">CURLOPT_ERRORBUFFER</a>(3)</i> was set with <i><a href="/docs/linux/man/3-curl_easy_setopt/">curl_easy_setopt</a>(3)</i> there can be an error message stored in the error buffer when non-zero is returned.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/3-curl_easy_setopt/">curl_easy_setopt</a></b>(3)</p>
