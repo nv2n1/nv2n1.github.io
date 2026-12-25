@@ -4,25 +4,45 @@ name: "curlopt_fnmatch_data"
 section: "3"
 letter: "c"
 url: "/docs/linux/man/3-curlopt_fnmatch_data/"
-description: "CURLOPT_FNMATCH_DATA – custom pointer to fnmatch callback"
+description: "curlopt_fnmatch_data – pointer passed to the fnmatch callback"
 ---
 
-<p>CURLOPT_FNMATCH_DATA &#8211; custom pointer to fnmatch callback</p>
-<h2>Synopsis</h2>
-<pre>#include &lt;curl/curl.h&gt;
+<p>CURLOPT_FNMATCH_DATA – pointer passed to the fnmatch callback</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;curl/curl.h&gt;
 CURLcode curl_easy_setopt(CURL *handle, CURLOPT_FNMATCH_DATA,
- void *pointer);</pre>
-<h2>Description</h2>
-<p>Pass a pointer that will be untouched by libcurl and passed as the ptr argument to the <i>CURL_FNMATCH_FUNCTION(3)</i>.</p>
-<h2>Default</h2>
-<p>NULL</p>
-<h2>Protocols</h2>
-<p>FTP</p>
-<h2>Example</h2>
-<p>TODO</p>
-<h2>Availability</h2>
-<p>Added in 7.21.0</p>
-<h2>Return Value</h2>
-<p>Returns CURLE_OK if the option is supported, and CURLE_UNKNOWN_OPTION if not.</p>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/3-curlopt_fnmatch_function/">CURLOPT_FNMATCH_FUNCTION</a></code>(3), <code><a href="/docs/linux/man/3-curlopt_wildcardmatch/">CURLOPT_WILDCARDMATCH</a></code>(3),</p>
+                          void *pointer);</code></pre><h2>DESCRIPTION</h2>
+<p>Pass a pointer that is untouched by libcurl and passed as the ptr argument to the <i><a href="/docs/linux/man/3-curlopt_fnmatch_function/">CURLOPT_FNMATCH_FUNCTION</a>(3)</i>.</p> <h2>DEFAULT</h2>
+<p>NULL</p> <h2>PROTOCOLS</h2>
+<p>This functionality affects ftp only</p> <h2>EXAMPLE</h2>
+<pre>extern int string_match(const char *s1, const char *s2);
+struct local_stuff {
+  void *custom;
+};
+static int my_fnmatch(void *clientp,
+                      const char *pattern, const char *string)
+{
+  struct local_stuff *my = clientp;
+  printf(&quot;my ptr: %p\n&quot;, my-&gt;custom);
+  if(string_match(pattern, string))
+    return CURL_FNMATCHFUNC_MATCH;
+  else
+    return CURL_FNMATCHFUNC_NOMATCH;
+}
+int main(void)
+{
+  struct local_stuff local_data;
+  CURL *curl = curl_easy_init();
+  if(curl) {
+    CURLcode result;
+    curl_easy_setopt(curl, CURLOPT_URL, &quot;ftp://ftp.example.com/file*&quot;);
+    curl_easy_setopt(curl, CURLOPT_WILDCARDMATCH, 1L);
+    curl_easy_setopt(curl, CURLOPT_FNMATCH_FUNCTION, my_fnmatch);
+    curl_easy_setopt(curl, CURLOPT_FNMATCH_DATA, &amp;local_data);
+    result = curl_easy_perform(curl);
+    curl_easy_cleanup(curl);
+  }
+}</pre> <h2>AVAILABILITY</h2>
+<p>Added in curl 7.21.0</p> <h2>RETURN VALUE</h2>
+<p><i><a href="/docs/linux/man/3-curl_easy_setopt/">curl_easy_setopt</a>(3)</i> returns a CURLcode indicating success or error.</p>
+<p>CURLE_OK (0) means everything was OK, non-zero means an error occurred, see <i><a href="/docs/linux/man/3-libcurl-errors/">libcurl-errors</a>(3)</i>.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/3-curlopt_fnmatch_function/">CURLOPT_FNMATCH_FUNCTION</a></b>(3), <b><a href="/docs/linux/man/3-curlopt_wildcardmatch/">CURLOPT_WILDCARDMATCH</a></b>(3)</p>
