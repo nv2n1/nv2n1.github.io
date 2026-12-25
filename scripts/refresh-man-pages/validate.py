@@ -27,6 +27,7 @@ LEADING_REDUNDANT_H2_RE = re.compile(
 UNRESOLVED_SO_RE = re.compile(
     r"<p>\s*See the file (?:(?:[^\s<]*/)?man[0-9a-zA-Z]+/[^\s<]+|[^\s/<]+\.[0-9][a-zA-Z0-9]*)\.\s*</p>"
 )
+HUGO_SHORTCODE_RE = re.compile(r"\{\{[<%]")
 
 
 def parse_front_matter(text):
@@ -171,6 +172,9 @@ def validate_content(text, existing_text=None):
 
     if UNRESOLVED_SO_RE.search(body):
         errors.append(("unresolved_so", "unresolved .so include stub"))
+
+    if HUGO_SHORTCODE_RE.search(body):
+        errors.append(("hugo_shortcode", "unescaped Hugo shortcode delimiter {{< or {{%"))
 
     parser = _ManHTMLValidator()
     parser.feed(body)

@@ -79,6 +79,13 @@ class DecodeNumericEntities(unittest.TestCase):
         out = convert.decode_numeric_entities("&#8211; &#160; &#38; &#60; &#62;")
         self.assertEqual(out, "\u2013 \u00a0 &#38; &#60; &#62;")
 
+    def test_escapes_hugo_shortcode_delimiters(self):
+        x = "<p><b>arg</b>={{<i>minutes</i>,<i>seconds</i>}} and {{%foo%}} and {{bar}}</p>"
+        self.assertEqual(
+            convert.escape_hugo_shortcodes(x),
+            "<p><b>arg</b>=&#123;&#123;<i>minutes</i>,<i>seconds</i>}} and &#123;&#123;%foo%}} and {{bar}}</p>",
+        )
+
 class Linkify(unittest.TestCase):
     KNOWN = {"8": {"sshd"}, "7": {"feature_test_macros"}}
 
