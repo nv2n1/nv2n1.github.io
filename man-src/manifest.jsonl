@@ -34404,7 +34404,7 @@
 {"id": 327291, "section": "3", "name": "mtrace", "url": "/docs/linux/man/3-mtrace/", "title": "mtrace(3)", "description": "mtrace, muntrace – malloc tracing"}
 {"id": 327292, "section": "3", "name": "mu_0", "url": "/docs/linux/man/3-mu_0/", "title": "mu_0(3)", "description": "QuantLib::GaussianOrthogonalPolynomial – orthogonal polynomial for Gaussian quadratures"}
 {"id": 327293, "section": "3", "name": "mue_", "url": "/docs/linux/man/3-mue_/", "title": "mue_(3)", "description": "QuantLib::GeometricBrownianMotionProcess – Geometric brownian-motion process."}
-{"id": 327294, "section": "3", "name": "mult_to_ibv_rate", "url": "/docs/linux/man/3-mult_to_ibv_rate/", "title": "mult_to_ibv_rate(3)", "description": ""}
+{"id": 327294, "section": "3", "name": "mult_to_ibv_rate", "url": "/docs/linux/man/3-mult_to_ibv_rate/", "title": "mult_to_ibv_rate(3)", "description": "ibv_rate_to_mult – convert IB rate enumeration to multiplier of 2.5 Gbit/sec"}
 {"id": 327297, "section": "3", "name": "multiplepathvalues", "url": "/docs/linux/man/3-multiplepathvalues/", "title": "multiplepathvalues(3)", "description": "QuantLib::AccountingEngine – Engine collecting cash flows along a market-model simulation."}
 {"id": 327298, "section": "3", "name": "multiplier", "url": "/docs/linux/man/3-multiplier/", "title": "multiplier(3)", "description": "QuantLib::MarketModelComposite – Composition of two or more market-model products."}
 {"id": 327299, "section": "3", "name": "munge", "url": "/docs/linux/man/3-munge/", "title": "munge(3)", "description": "munge_encode, munge_decode, munge_strerror – MUNGE core functions"}
