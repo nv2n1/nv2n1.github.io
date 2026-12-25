@@ -4,7 +4,7 @@ name: "cryptsetup-luksdump"
 section: "8"
 letter: "c"
 url: "/docs/linux/man/8-cryptsetup-luksdump/"
-description: "cryptsetup-luksDump – dump the header information of a LUKS device"
+description: "cryptsetup-luksdump – dump the header information of a LUKS device"
 ---
 
 <p>cryptsetup-luksDump – dump the header information of a LUKS device</p> <h2>SYNOPSIS</h2>

@@ -4,7 +4,7 @@ name: "merge"
 section: "7"
 letter: "m"
 url: "/docs/linux/man/7-merge/"
-description: "MERGE – conditionally insert, update, or delete rows of a table"
+description: "merge – conditionally insert, update, or delete rows of a table"
 ---
 
 <p>MERGE – conditionally insert, update, or delete rows of a table</p> <h2>SYNOPSIS</h2>

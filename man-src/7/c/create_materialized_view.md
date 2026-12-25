@@ -4,7 +4,7 @@ name: "create_materialized_view"
 section: "7"
 letter: "c"
 url: "/docs/linux/man/7-create_materialized_view/"
-description: "CREATE_MATERIALIZED_VIEW – define a new materialized view"
+description: "create_materialized_view – define a new materialized view"
 ---
 
 <p>CREATE_MATERIALIZED_VIEW – define a new materialized view</p> <h2>SYNOPSIS</h2>
@@ -35,4 +35,4 @@ description: "CREATE_MATERIALIZED_VIEW – define a new materialized view"
 <p>WITH [ NO ] DATA</p>
 <p>This clause specifies whether or not the materialized view should be populated at creation time. If not, the materialized view will be flagged as unscannable and cannot be queried until <b>REFRESH MATERIALIZED VIEW</b> is used.</p> <h2>COMPATIBILITY</h2>
 <p><b>CREATE MATERIALIZED VIEW</b> is a PostgreSQL extension.</p> <h2>SEE ALSO</h2>
-<p>ALTER MATERIALIZED VIEW (<b>ALTER_MATERIALIZED_VIEW</b>(7)), CREATE TABLE AS (<b><a href="/docs/linux/man/7-create_table_as/">CREATE_TABLE_AS</a></b>(7)), CREATE VIEW (<b><a href="/docs/linux/man/7-create_view/">CREATE_VIEW</a></b>(7)), DROP MATERIALIZED VIEW (<b>DROP_MATERIALIZED_VIEW</b>(7)), REFRESH MATERIALIZED VIEW (<b>REFRESH_MATERIALIZED_VIEW</b>(7))</p>
+<p>ALTER MATERIALIZED VIEW (<b><a href="/docs/linux/man/7-alter_materialized_view/">ALTER_MATERIALIZED_VIEW</a></b>(7)), CREATE TABLE AS (<b><a href="/docs/linux/man/7-create_table_as/">CREATE_TABLE_AS</a></b>(7)), CREATE VIEW (<b><a href="/docs/linux/man/7-create_view/">CREATE_VIEW</a></b>(7)), DROP MATERIALIZED VIEW (<b><a href="/docs/linux/man/7-drop_materialized_view/">DROP_MATERIALIZED_VIEW</a></b>(7)), REFRESH MATERIALIZED VIEW (<b><a href="/docs/linux/man/7-refresh_materialized_view/">REFRESH_MATERIALIZED_VIEW</a></b>(7))</p>

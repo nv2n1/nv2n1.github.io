@@ -105,7 +105,7 @@ description: "cryptsetup-open, cryptsetup-create, cryptsetup-plainOpen, cryptset
 <p>Only --allow-discards, --perf-same_cpu_crypt, --perf-submit_from_crypt_cpus, --perf-no_read_workqueue, --perf-no_write_workqueue and --integrity-no-journal can be stored persistently.</p> <p><b>--readonly</b>, <b>-r</b></p>
 <p>Set up a read-only mapping.</p>
 <p><b>--refresh</b></p>
-<p>Refreshes an active device with a new set of parameters. See <b>cryptsetup-refresh</b>(8) for more details.</p>
+<p>Refreshes an active device with a new set of parameters. See <b><a href="/docs/linux/man/8-cryptsetup-refresh/">cryptsetup-refresh</a></b>(8) for more details.</p>
 <p><b>--sector-size</b> <i>bytes</i></p>
 <p>Set encryption sector size for use with <i>plain</i> device type. It must be a power of two and in the 512 - 4096 bytes range. The default encryption sector size is 512 bytes.</p><p>Increasing sector size from 512 to 4096 bytes can provide better performance on most modern storage devices and with some hardware encryption accelerators.</p>
 <p>Note that using a sector size larger than the underlying storage device’s physical sector size may result in data corruption during unexpected power failures. A power failure during write operations may result in only partial completion of the encryption sector write, leaving encrypted data in an inconsistent state that cannot be properly decrypted.</p> <p><b>--serialize-memory-hard-pbkdf</b></p>

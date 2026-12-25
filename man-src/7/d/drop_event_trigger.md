@@ -4,7 +4,7 @@ name: "drop_event_trigger"
 section: "7"
 letter: "d"
 url: "/docs/linux/man/7-drop_event_trigger/"
-description: "DROP_EVENT_TRIGGER – remove an event trigger"
+description: "drop_event_trigger – remove an event trigger"
 ---
 
 <p>DROP_EVENT_TRIGGER – remove an event trigger</p> <h2>SYNOPSIS</h2>
@@ -21,4 +21,4 @@ description: "DROP_EVENT_TRIGGER – remove an event trigger"
 <p>Destroy the trigger snitch:</p>
  <pre>DROP EVENT TRIGGER snitch;</pre> <h2>COMPATIBILITY</h2>
 <p>There is no <b>DROP EVENT TRIGGER</b> statement in the SQL standard.</p> <h2>SEE ALSO</h2>
-<p>CREATE EVENT TRIGGER (<b>CREATE_EVENT_TRIGGER</b>(7)), ALTER EVENT TRIGGER (<b>ALTER_EVENT_TRIGGER</b>(7))</p>
+<p>CREATE EVENT TRIGGER (<b><a href="/docs/linux/man/7-create_event_trigger/">CREATE_EVENT_TRIGGER</a></b>(7)), ALTER EVENT TRIGGER (<b><a href="/docs/linux/man/7-alter_event_trigger/">ALTER_EVENT_TRIGGER</a></b>(7))</p>

@@ -4,7 +4,7 @@ name: "cryptsetup-tcryptdump"
 section: "8"
 letter: "c"
 url: "/docs/linux/man/8-cryptsetup-tcryptdump/"
-description: "cryptsetup-tcryptDump – dump the header information of a TCRYPT (TrueCrypt or VeraCrypt compatible) device"
+description: "cryptsetup-tcryptdump – dump the header information of a TCRYPT (TrueCrypt or VeraCrypt compatible) device"
 ---
 
 <p>cryptsetup-tcryptDump – dump the header information of a TCRYPT (TrueCrypt or VeraCrypt compatible) device</p> <h2>SYNOPSIS</h2>

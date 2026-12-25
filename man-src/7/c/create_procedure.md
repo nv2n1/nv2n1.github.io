@@ -4,7 +4,7 @@ name: "create_procedure"
 section: "7"
 letter: "c"
 url: "/docs/linux/man/7-create_procedure/"
-description: "CREATE_PROCEDURE – define a new procedure"
+description: "create_procedure – define a new procedure"
 ---
 
 <p>CREATE_PROCEDURE – define a new procedure</p> <h2>SYNOPSIS</h2>
@@ -38,7 +38,7 @@ description: "CREATE_PROCEDURE – define a new procedure"
 <p><i>lang_name</i></p>
 <p>The name of the language that the procedure is implemented in. It can be sql, c, internal, or the name of a user-defined procedural language, e.g., plpgsql. The default is sql if <i>sql_body</i> is specified. Enclosing the name in single quotes is deprecated and requires matching case.</p>
 <p>TRANSFORM { FOR TYPE <i>type_name</i> } [, ... ]</p>
-<p>Lists which transforms a call to the procedure should apply. Transforms convert between SQL types and language-specific data types; see CREATE TRANSFORM (<b>CREATE_TRANSFORM</b>(7)). Procedural language implementations usually have hardcoded knowledge of the built-in types, so those don't need to be listed here. If a procedural language implementation does not know how to handle a type and no transform is supplied, it will fall back to a default behavior for converting data types, but this depends on the implementation.</p>
+<p>Lists which transforms a call to the procedure should apply. Transforms convert between SQL types and language-specific data types; see CREATE TRANSFORM (<b><a href="/docs/linux/man/7-create_transform/">CREATE_TRANSFORM</a></b>(7)). Procedural language implementations usually have hardcoded knowledge of the built-in types, so those don't need to be listed here. If a procedural language implementation does not know how to handle a type and no transform is supplied, it will fall back to a default behavior for converting data types, but this depends on the implementation.</p>
 <p>[EXTERNAL] SECURITY INVOKER <br/> [EXTERNAL] SECURITY DEFINER</p>
 <p>SECURITY INVOKER indicates that the procedure is to be executed with the privileges of the user that calls it. That is the default. SECURITY DEFINER specifies that the procedure is to be executed with the privileges of the user that owns it.</p><p>The key word EXTERNAL is allowed for SQL conformance, but it is optional since, unlike in SQL, this feature applies to all procedures not only external ones.</p>
 <p>A SECURITY DEFINER procedure cannot execute transaction control statements (for example, <b>COMMIT</b> and <b>ROLLBACK</b>, depending on the language).</p> <p><i>configuration_parameter</i> <br/> <i>value</i></p>
@@ -54,7 +54,7 @@ description: "CREATE_PROCEDURE – define a new procedure"
   <i>statement</i>;
 END</pre> <p>This is similar to writing the text of the procedure body as a string constant (see <i>definition</i> above), but there are some differences: This form only works for LANGUAGE SQL, the string constant form works for all languages. This form is parsed at procedure definition time, the string constant form is parsed at execution time; therefore this form cannot support polymorphic argument types and other constructs that are not resolvable at procedure definition time. This form tracks dependencies between the procedure and objects used in the procedure body, so DROP ... CASCADE will work correctly, whereas the form using string literals may leave dangling procedures. Finally, this form is more compatible with the SQL standard and other SQL implementations.</p> <h2>NOTES</h2>
 <p>See CREATE FUNCTION (<b><a href="/docs/linux/man/7-create_function/">CREATE_FUNCTION</a></b>(7)) for more details on function creation that also apply to procedures.</p>
-<p>Use <b>CALL</b>(7) to execute a procedure.</p> <h2>EXAMPLES</h2> <pre>CREATE PROCEDURE insert_data(a integer, b integer)
+<p>Use <b><a href="/docs/linux/man/7-call/">CALL</a></b>(7) to execute a procedure.</p> <h2>EXAMPLES</h2> <pre>CREATE PROCEDURE insert_data(a integer, b integer)
 LANGUAGE SQL
 AS $$
 INSERT INTO tbl VALUES (a);
@@ -68,4 +68,4 @@ BEGIN ATOMIC
 END;</pre> <p>and call like this:</p>
  <pre>CALL insert_data(1, 2);</pre> <h2>COMPATIBILITY</h2>
 <p>A <b>CREATE PROCEDURE</b> command is defined in the SQL standard. The PostgreSQL implementation can be used in a compatible way but has many extensions. For details see also CREATE FUNCTION (<b><a href="/docs/linux/man/7-create_function/">CREATE_FUNCTION</a></b>(7)).</p> <h2>SEE ALSO</h2>
-<p>ALTER PROCEDURE (<b>ALTER_PROCEDURE</b>(7)), DROP PROCEDURE (<b>DROP_PROCEDURE</b>(7)), <b>CALL</b>(7), CREATE FUNCTION (<b><a href="/docs/linux/man/7-create_function/">CREATE_FUNCTION</a></b>(7))</p>
+<p>ALTER PROCEDURE (<b><a href="/docs/linux/man/7-alter_procedure/">ALTER_PROCEDURE</a></b>(7)), DROP PROCEDURE (<b><a href="/docs/linux/man/7-drop_procedure/">DROP_PROCEDURE</a></b>(7)), <b><a href="/docs/linux/man/7-call/">CALL</a></b>(7), CREATE FUNCTION (<b><a href="/docs/linux/man/7-create_function/">CREATE_FUNCTION</a></b>(7))</p>

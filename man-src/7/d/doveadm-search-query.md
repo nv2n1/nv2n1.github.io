@@ -7,145 +7,121 @@ url: "/docs/linux/man/7-doveadm-search-query/"
 description: "doveadm-search-query – Overview of search queries for doveadm mailbox commands"
 ---
 
-<p>doveadm-search-query &#8211; Overview of search queries for doveadm mailbox commands</p>
-<h2>Description</h2>
-<p>Several <code><a href="/docs/linux/man/1-doveadm/">doveadm</a></code>(1) commands use a <i>search_query</i> in order to act only on matching messages. This manual page describes all <i>SEARCH KEYS</i>, which can be used in a <i>search_query</i>. </p>
-<p> Each <i>search_query</i> consists at least of one <i>SEARCH KEY</i>. Most of the <i>SEARCH KEYS</i> require an argument. All <i>SEARCH KEYS</i> are case-insensitive. The shortest valid <i>search_query</i> is <code>ALL</code>. For example: </p>
-<dl>
-<dd>
-<pre>doveadm search ALL</pre>
-</dd></dl>
-<p> Multiple search query expressions will be combined with the <code>AND</code> operator by default. To find all messages that are new and greater than 50 kilobyte, one can use: </p>
-<dl>
-<dd>
-<pre>doveadm search NEW LARGER 50k</pre>
-</dd></dl>
-<p> <code>OR</code>-ed <i>SEARCH KEYS</i> have to be written in parenthesis, when mixing ANDs and ORs. Shells commonly require escaping for parentheses. To find messages that were saved on the &quot;13th of April 2007&quot; AND have the \Seen and/or \Flagged flag set, one can use for example: </p>
-<dl>
-<dd>
-<pre>doveadm search SAVEDON 2007-04-13 \( SEEN OR FLAGGED \)</pre>
-</dd></dl>
-<p> It&#8217;s also possible to specify the mailbox, in which should be searched. Use either the keyword <code>mailbox</code> and the name of the mailbox or the keyword <code>mailbox-guid</code> and the mailbox&#8217;s globally unique identifier in the <i>search_query</i>. To find all messages in the mailbox with the GUID &quot;44f68b13ce97044b837f000035ca9452&quot; use: </p>
-<dl>
-<dd>
-<pre>doveadm search mailbox-guid 44f68b13ce97044b837f000035ca9452 ALL</pre>
-</dd></dl>
-<p> To list all deleted messages in the &quot;Trash&quot; folder use: </p>
-<dl>
-<dd>
-<pre>doveadm search mailbox Trash DELETED</pre>
-</dd></dl>
-<h2>Search Keys</h2>
-<p>The following search keys from the specification of IMAP version 4 revision 1 (see: RFC 3501, section 6.4.4) are supported:</p>
-<dl>
-<dt><code>ALL</code></dt>
-<dd>Matches all messages.</dd>
-<dt><code>ANSWERED</code></dt>
-<dd>Matches messages with the IMAP flag \Answered set.</dd>
-<dt><code>BCC&nbsp;</code><i>pattern</i></dt>
-<dd>Matches messages, which contain <i>pattern</i> in the BCC field of the message&#8217;s IMAP envelope structure.</dd>
-<dt><code>BEFORE</code><i>&nbsp;date specification</i></dt>
-<dd>Matches messages with an internal date before <i>date specification</i>.</dd>
-<dt><code>BODY&nbsp;</code><i>pattern</i></dt>
-<dd>Matches messages, which contain <i>pattern</i> in the body part.</dd>
-<dt><code>CC&nbsp;</code><i>pattern</i></dt>
-<dd>Matches messages, which contain <i>pattern</i> in the CC field of the message&#8217;s IMAP envelope structure.</dd>
-<dt><code>DELETED</code></dt>
-<dd>Matches messages with the IMAP flag \Deleted set.</dd>
-<dt><code>DRAFT</code></dt>
-<dd>Matches messages with the IMAP flag \Draft set.</dd>
-<dt><code>FLAGGED</code></dt>
-<dd>Matches messages with the IMAP flag \Flagged set.</dd>
-<dt><code>FROM&nbsp;</code><i>pattern</i></dt>
-<dd>Matches messages, which contain <i>pattern</i> in the FROM field of the message&#8217;s IMAP envelope structure.</dd>
-<dt><code>HEADER</code> <i>field</i> <i>pattern</i></dt>
-<dd>Matches messages, which either have the named header <i>field</i>, when empty <i>pattern</i> was given. Or messages, where the given header <i>field</i>&#8216;s value contains the specified <i>pattern</i>.</dd>
-<dt><code>KEYWORD&nbsp;</code><i>keyword</i></dt>
-<dd>Matches messages with the given IMAP <i>keyword</i> (e.g. $Forwarded) flag set.</dd>
-<dt><code>LARGER&nbsp;</code><i>size</i></dt>
-<dd>Matches messages that are larger than the specified <i>size</i>.</dd>
-<dt><code>MAILBOX&nbsp;</code><i>name</i></dt>
-<dd>Matches messages in the mailbox with the specified <i>name</i>.</dd>
-<dt><code>MAILBOX-GUID&nbsp;</code><i>guid</i></dt>
-<dd>Matches messages in the mailbox with the specified <i>guid</i>.</dd>
-<dt><code>NEW</code></dt>
-<dd>Matches messages, which have the IMAP flag \Recent set <code>but not</code> the IMAP flag \Seen.</dd>
-<dt><code>NOT&nbsp;</code><i>search key</i></dt>
-<dd>Inverse matching &#8211; matches massages, where the search doesn&#8217;t match the specified <i>search key</i> or its value.</dd>
-<dt><code>OLD</code></dt>
-<dd>Matches messages, which do not have the IMAP flag \Recent set.</dd>
-<dt><code>ON&nbsp;</code><i>date specification</i></dt>
-<dd>Matches messages whose internal date matches the given <i>date specification</i>.</dd>
-<dt><i>search key&nbsp;</i><code>OR&nbsp;</code><i>search key</i></dt>
-<dd>Matches messages where one of the OR-ed search keys matches.<br/>
- Note: IMAP4rev1 uses the syntax: <code>OR&nbsp;</code><i>search key search key</i></dd>
-<dt><code>RECENT</code></dt>
-<dd>Matches messages with the IMAP flag \Recent set.</dd>
-<dt><code>SEEN</code></dt>
-<dd>Matches messages with the IMAP flag \Seen set.</dd>
-<dt><code>SENTBEFORE&nbsp;</code><i>date specification</i></dt>
-<dd>Matches messages with a Date: header before <i>date specification</i>.</dd>
-<dt><code>SENTON&nbsp;</code><i>date specification</i></dt>
-<dd>Matches messages with a Date: header matching the given <i>date specification</i>.</dd>
-<dt><code>SENTSINCE&nbsp;</code><i>date specification</i></dt>
-<dd>Matches messages with a Date: header matching or after the given <i>date specification</i>.</dd>
-<dt><code>SINCE&nbsp;</code><i>date specification</i></dt>
-<dd>Matches messages whose internal date is within or after the given <i>date specification</i>.</dd>
-<dt><code>SMALLER&nbsp;</code><i>size</i></dt>
-<dd>Matches messages with a size smaller than the given <i>size</i>.</dd>
-<dt><code>SUBJECT&nbsp;</code><i>pattern</i></dt>
-<dd>Matches messages, which contain <i>pattern</i> in the SUBJECT field of the message&#8217;s IMAP envelope structure.</dd>
-<dt><code>TEXT&nbsp;</code><i>pattern</i></dt>
-<dd>Matches messages, which contain <i>pattern</i> in the message body.</dd>
-<dt><code>TO&nbsp;</code><i>pattern</i></dt>
-<dd>Matches messages, which contain <i>pattern</i> in the TO field of the message&#8217;s IMAP envelope structure.</dd>
-<dt><code>UID&nbsp;</code><i>sequence</i></dt>
-<dd>Matches messages with the given UID(s). A <i>sequence</i> may be a single UID. Can be a sequence range, written as <i>from</i>:<i>to</i>, e.g.&nbsp;<code>100</code>:<code>125</code>. As comma separated list of UIDs, e.g. <code>11,50,4</code>. It&#8217;s also possible to combine multiple sequences, e.g. <code>1,3,5,7,10:20</code>.</dd>
-<dt><code>UNANSWERED</code></dt>
-<dd>Matches messages, which do not have the IMAP flag \Answered set.</dd>
-<dt><code>UNDELETED</code></dt>
-<dd>Matches messages, which do not have the IMAP flag \Deleted set.</dd>
-<dt><code>UNDRAFT</code></dt>
-<dd>Matches messages, which do not have the IMAP flag \Draft set.</dd>
-<dt><code>UNFLAGGED</code></dt>
-<dd>Matches messages, which do not have the IMAP flag \Flagged set.</dd>
-<dt><code>UNKEYWORD&nbsp;</code><i>keyword</i></dt>
-<dd>Matches messages, which do not have the given IMAP <i>keyword</i> flag set</dd>
-<dt><code>UNSEEN</code></dt>
-<dd>Matches messages, which do not have the IMAP flag \Seen set.</dd></dl>
-<h3>Doveadm Search Keys</h3>
-<p>Additional search keys, provided by <code><a href="/docs/linux/man/1-doveadm/">doveadm</a></code>(1).</p>
-<dl>
-<dt><code>SAVEDBEFORE&nbsp;</code><i>date specification</i></dt>
-<dd>Matches messages, which were saved before <i>date specification</i>.</dd>
-<dt><code>SAVEDON&nbsp;</code><i>date specification</i></dt>
-<dd>Matches messages whose save date matches the given <i>date specification</i>.</dd>
-<dt><code>SAVEDSINCE&nbsp;</code><i>date specification</i></dt>
-<dd>Matches messages with a save date matching or after the given <i>date specification</i>.</dd></dl>
-<h2>Date Specification</h2>
-<p><code><a href="/docs/linux/man/1-doveadm/">doveadm</a></code>(1) supports a few additional <i>date specification</i> formats. They can be used anywhere, where a <i>date specification</i> value is obligatory.</p>
-<dl>
-<dt><i>day</i><code>--</code><i>month</i><code>--</code><i>year</i></dt>
-<dd>Default IMAP4rev1 date format.<br/>
- <i>day</i>, the day of month: <code>1</code>&#8211;<code>31</code>.<br/>
- <i>month</i>, the abbreviated month name: <code>Jan</code>, <code>Feb</code>, <code>Mar</code>, <code>Apr</code>, <code>May</code>, <code>Jun</code>, <code>Jul</code>, <code>Aug</code>, <code>Sep</code>, <code>Oct</code>, <code>Nov</code>&nbsp;or <code>Dec</code>.<br/>
- <i>year</i>, four digits of year, e.g. <code>2007</code>.<br/>
- For example the &quot;13th of April 2007&quot; will be represented as <code>13-Apr-2007</code>.</dd>
-<dt><i>interval</i></dt>
-<dd>Combination of a positive integer <i>number</i> and a <i>time unit</i>.<br/>
- Available <i>time units</i> are: <code>weeks</code> (abbr: <code>w</code>), <code>days</code> (abbr: <code>d</code>), <code>hours</code> (abbr: <code>h</code>), <code>mins</code> (abbr: <code>m</code>) and <code>secs</code> (abbr: <code>s</code>).<br/>
- To match messages from last week, you may specify for example: <code>since 1w</code>, <code>since 1weeks</code>&nbsp;or <code>since 7days</code>.</dd>
-<dt><i>Unix timestamp</i></dt>
-<dd>A 10 digit Unix timestamp, seconds since the 1st of January 1970, 00:00:00 UTC. For example the &quot;13th of April 2007&quot; will be represented as <code>1176418800</code>.</dd>
-<dt><i>YYYY-MM-DD</i></dt>
-<dd>Extended ISO-8601 calendar date format. For example the &quot;13th of April 2007&quot; will be represented as <code>2007-04-13</code>.</dd></dl>
-<h2>Size</h2>
-<p><code><a href="/docs/linux/man/1-doveadm/">doveadm</a></code>(1) provides also an additional <i>size</i> representation format. The following formats can be used anywhere, where a <i>size</i> value is obligatory.</p>
-<dl>
-<dt><i>octets</i></dt>
-<dd>The message size in octets, as specified in the IMAP4rev1 specification.</dd>
-<dt><i>size</i></dt>
-<dd>The message size in <code>B</code>&nbsp;(byte), <code>k</code>&nbsp;(kilobyte), <code>M</code>&nbsp;(megabyte), <code>G</code>&nbsp;(gigabyte)&nbsp;or <code>T</code>&nbsp;(terabyte).<br/>
- To match messages, bigger than 1 megabyte, you may specify for example: <code>larger 1M</code>&nbsp;or <code>larger 1024k</code>.</dd></dl>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/1-doveadm/">doveadm</a></code>(1), <code><a href="/docs/linux/man/1-doveadm-search/">doveadm-search</a></code>(1) </p>
+<p><b>doveadm-search-query</b> - Overview of search queries for doveadm mailbox commands</p> <h2>DESCRIPTION</h2>
+<p>Several <a href="/docs/linux/man/1-doveadm/">doveadm</a>(1) commands use a <i>search_query</i> in order to act only on matching messages. This manual page describes all <i>SEARCH KEYS</i>, which can be used in a <i>search_query</i>. The query is mostly compatible with the IMAP SEARCH command parameters, although there are some differences.</p>
+<p>Each <i>search_query</i> consists at least of one <i>SEARCH KEY</i>. Most of the <i>SEARCH KEYS</i> require an argument. All <i>SEARCH KEYS</i> are case-insensitive. The shortest valid <i>search_query</i> is <b>ALL</b>. For example:</p>
+ <pre>doveadm search ALL</pre> <p>Multiple search query expressions will be combined with the <b>AND</b> operator by default. To find all messages that are new and greater than 50 kilobyte, one can use:</p>
+ <pre>doveadm search NEW LARGER 50k</pre> <p><b>OR</b>-ed <i>SEARCH KEYS</i> have to be written in parenthesis, when mixing ANDs and ORs. Shells commonly require escaping for parentheses. To find messages that were saved on the &quot;13th of April 2007&quot; AND have the \Seen and/or \Flagged flag set, one can use for example:</p>
+ <pre>doveadm search SAVEDON 2007-04-13 \( SEEN OR FLAGGED \)</pre> <p>It's also possible to specify the mailbox, in which should be searched. Use either the keyword <b>mailbox</b> and the name of the mailbox or the keyword <b>mailbox-guid</b> and the mailbox's globally unique identifier in the <i>search_query</i>. To find all messages in the mailbox with the GUID &quot;44f68b13ce97044b837f000035ca9452&quot; use:</p>
+ <pre>doveadm search mailbox-guid 44f68b13ce97044b837f000035ca9452 ALL</pre> <p>To list all deleted messages in the &quot;Trash&quot; folder use:</p>
+ <pre>doveadm search mailbox Trash DELETED</pre> <h2>SEARCH KEYS</h2>
+<p>The following search keys from the specification of IMAP version 4 revision 1 (see: RFC 3501) are supported:</p>
+<p><i>sequence-set</i></p> <p>Matches messages with the given sequence numbers. The <i>sequence-set</i> may be a single sequence number. Can be a sequence range, written as <i>from</i>:<i>to</i>, e.g. <b>100</b>:<b>125</b>. As comma separated list of sequences, e.g. <b>11,50,4</b>. It's also possible to combine multiple sequences, e.g. <b>1,3,5,7,10:20</b>. Using * selects the last mail in the mailbox.</p>
+<p>For example 1:100 matches the first 100 mails and 101:200 the next second hundred mails. 1,5,* matches the first, the fifth and the last email.</p>
+<p>Use <b>UID</b> (see below) to search by unique ID.</p> 
+
+<p><b>ALL</b></p> <p>Matches all messages.</p> 
+
+<p><b>ANSWERED</b></p> <p>Matches messages with the IMAP flag \Answered set.</p> 
+
+<p><b>BCC</b> <i>string</i></p> <p>Matches messages, which contain <i>string</i> in the BCC field of the message's IMAP envelope structure.</p> 
+
+<p><b>BEFORE</b> <i>date specification</i></p> <p>Matches messages with an internal date before <i>date specification</i>.</p> 
+
+<p><b>BODY</b> <i>string</i></p> <p>Matches messages, which contain <i>string</i> in the body part.</p> 
+
+<p><b>CC</b> <i>string</i></p> <p>Matches messages, which contain <i>string</i> in the CC field of the message's IMAP envelope structure.</p> 
+
+<p><b>DELETED</b></p> <p>Matches messages with the IMAP flag \Deleted set.</p> 
+
+<p><b>DRAFT</b></p> <p>Matches messages with the IMAP flag \Draft set.</p> 
+
+<p><b>FLAGGED</b></p> <p>Matches messages with the IMAP flag \Flagged set.</p> 
+
+<p><b>FROM</b> <i>string</i></p> <p>Matches messages, which contain <i>string</i> in the FROM field of the message's IMAP envelope structure.</p> 
+
+<p><b>HEADER</b> <i>field</i> <i>string</i></p> <p>Matches messages, which either have the named header <i>field</i>, when empty <i>string</i> was given. Or messages, where the given header <i>field</i>'s value contains the specified <i>string</i>.</p> 
+
+<p><b>KEYWORD</b> <i>keyword</i></p> <p>Matches messages with the given IMAP <i>keyword</i> (e.g. $Forwarded) flag set.</p> 
+
+<p><b>LARGER</b> <i>size</i></p> <p>Matches messages that are larger than the specified <i>size</i>.</p> 
+
+<p><b>MAILBOX</b> <i>name</i></p> <p>Matches messages in the mailbox with the specified <i>name</i>.</p> 
+
+<p><b>MAILBOX-GUID</b> <i>guid</i></p> <p>Matches messages in the mailbox with the specified <i>guid</i>.</p> 
+
+<p><b>NEW</b></p> <p>Matches messages, which have the IMAP flag \Recent set <b>but not</b> the IMAP flag \Seen.</p> 
+
+<p><b>NOT</b> <i>search key</i></p> <p>Inverse matching - matches massages, where the search doesn't match the specified <i>search key</i> or its value.</p> 
+
+<p><b>OLD</b></p> <p>Matches messages, which do not have the IMAP flag \Recent set.</p> 
+
+<p><b>ON</b> <i>date specification</i></p> <p>Matches messages whose internal date matches the given <i>date specification</i>.</p> 
+
+<p><i>search key</i> <b>OR</b> <i>search key</i></p> <p>Matches messages where one of the OR-ed search keys matches.</p>
+<p>Note: IMAP4rev1 uses the syntax: <b>OR</b> <i>search key search key</i></p> 
+
+<p><b>RECENT</b></p> <p>Matches messages with the IMAP flag \Recent set.</p> 
+
+<p><b>SEEN</b></p> <p>Matches messages with the IMAP flag \Seen set.</p> 
+
+<p><b>SENTBEFORE</b> <i>date specification</i></p> <p>Matches messages with a Date: header before <i>date specification</i>.</p> 
+
+<p><b>SENTON</b> <i>date specification</i></p> <p>Matches messages with a Date: header matching the given <i>date specification</i>.</p> 
+
+<p><b>SENTSINCE</b> <i>date specification</i></p> <p>Matches messages with a Date: header matching or after the given <i>date specification</i>.</p> 
+
+<p><b>SINCE</b> <i>date specification</i></p> <p>Matches messages whose internal date is within or after the given <i>date specification</i>.</p> 
+
+<p><b>SMALLER</b> <i>size</i></p> <p>Matches messages with a size smaller than the given <i>size</i>.</p> 
+
+<p><b>SUBJECT</b> <i>string</i></p> <p>Matches messages, which contain <i>string</i> in the SUBJECT field of the message's IMAP envelope structure.</p> 
+
+<p><b>TEXT</b> <i>string</i></p> <p>Matches messages, which contain <i>string</i> in the message headers or body.</p> 
+
+<p><b>TO</b> <i>string</i></p> <p>Matches messages, which contain <i>string</i> in the TO field of the message's IMAP envelope structure.</p> 
+
+<p><b>UID</b> <i>sequence-set</i></p> <p>Matches messages with the given IMAP UID(s). See the <b>sequence-set</b> description for details on it. For example <b>1:10,100:200,</b>* matches the UIDs from 1 to 10, 100 to 200 and also the last mail.</p> 
+
+<p><b>UNANSWERED</b></p> <p>Matches messages, which do not have the IMAP flag \Answered set.</p> 
+
+<p><b>UNDELETED</b></p> <p>Matches messages, which do not have the IMAP flag \Deleted set.</p> 
+
+<p><b>UNDRAFT</b></p> <p>Matches messages, which do not have the IMAP flag \Draft set.</p> 
+
+<p><b>UNFLAGGED</b></p> <p>Matches messages, which do not have the IMAP flag \Flagged set.</p> 
+
+<p><b>UNKEYWORD</b> <i>keyword</i></p> <p>Matches messages, which do not have the given IMAP <i>keyword</i> flag set</p> 
+
+<p><b>UNSEEN</b></p> <p>Matches messages, which do not have the IMAP flag \Seen set.</p> 
+ <h2>DOVEADM SEARCH KEYS</h2>
+<p>Additional search keys, provided by <a href="/docs/linux/man/1-doveadm/">doveadm</a>(1).</p>
+<p><b>SAVEDBEFORE</b> <i>date specification</i></p> <p>Matches messages, which were saved before <i>date specification</i>.</p> 
+
+<p><b>SAVEDON</b> <i>date specification</i></p> <p>Matches messages whose save date matches the given <i>date specification</i>.</p> 
+
+<p><b>SAVEDSINCE</b> <i>date specification</i></p> <p>Matches messages with a save date matching or after the given <i>date specification</i>.</p> 
+ <h2>DATE SPECIFICATION</h2>
+<p><a href="/docs/linux/man/1-doveadm/">doveadm</a>(1) supports a few additional <i>date specification</i> formats. They can be used anywhere, where a <i>date specification</i> value is obligatory.</p>
+<p><i>dd-mon-yyyy</i></p> <p>Default IMAP4rev1 date format.</p>
+<p>Date components:</p> <p><i>day</i> : the day of month: <b>1</b>-<b>31</b>.</p>  <p><i>month</i> : the abbreviated month name: <b>Jan</b>, <b>Feb</b>, <b>Mar</b>, <b>Apr</b>, <b>May</b>, <b>Jun</b>, <b>Jul</b>, <b>Aug</b>, <b>Sep</b>, <b>Oct</b>, <b>Nov</b>, or <b>Dec</b>.</p>  <p><i>year</i> : four digits of year, e.g. <b>2007</b>.</p> 
+<p>For example the &quot;13th of April 2007&quot; will be represented as <b>13-Apr-2007</b>.</p>
+
+<p><i>dd-mon-yyyy hh:mm:ss [+-]zzzz</i></p> <p>Default IMAP4rev1 date-time format. See <i>dd-mon-yyyy</i> above for the date format.</p>
+<p>Time format components:</p> <p><i>hh</i> : the hour</p>  <p><i>mm</i> : the minute</p>  <p><i>ss</i> : the second</p>  <p><i>[+-]zzzz</i> : the timezone as hhmm, e.g. <b>+0530</b>, <b>-0700</b></p> 
+
+<p><i>interval</i></p> <p>Combination of a positive integer <i>number</i> and a <i>time unit</i>.</p>
+<p>Available <i>time units</i> are:</p> <p><b>weeks</b> : abbreviated: <b>w</b></p>  <p><b>days</b> : abbreviated: <b>d</b></p>  <p><b>hours</b> : abbreviated: <b>h</b></p>  <p><b>mins</b> : abbreviated: <b>m</b></p>  <p><b>secs</b> : abbreviated: <b>s</b></p> 
+<p>To match messages from last week, you may specify for example: <b>since 1w</b>, <b>since 1weeks</b> or <b>since 7days</b>.</p>
+
+<p><i>Unix timestamp</i></p> <p>A 10 digit Unix timestamp, seconds since the 1st of January 1970, 00:00:00 UTC. For example the &quot;13th of April 2007&quot; will be represented as <b>1176418800</b>.</p> 
+
+<p><i>YYYY-MM-DD</i></p> <p>Extended ISO-8601 calendar date format. For example the &quot;13th of April 2007&quot; will be represented as <b>2007-04-13</b>.</p> 
+ <h2>SIZE</h2>
+<p><a href="/docs/linux/man/1-doveadm/">doveadm</a>(1) provides also an additional <i>size</i> representation format. The following formats can be used anywhere, where a <i>size</i> value is obligatory.</p>
+<p><i>octets</i></p> <p>The message size in octets, as specified in the IMAP4rev1 specification.</p> 
+
+<p><i>size</i></p> <p>The message size in <b>B</b> (byte), <b>k</b> (kilobyte), <b>M</b> (megabyte), <b>G</b> (gigabyte) or <b>T</b> (terabyte). To match messages, bigger than 1 megabyte, you may specify for example: <b>larger 1M</b> or <b>larger 1024k</b>.</p> 
+ <h2>REPORTING BUGS</h2>
+<p>Report bugs, including <i>doveconf -n</i> output, to the Dovecot Mailing List <i>⟨dovecot@dovecot.org⟩</i>. Information about reporting bugs is available at: <i>⟨https://dovecot.org/bugreport.html⟩</i></p> <h2>SEE ALSO</h2>
+<p><a href="/docs/linux/man/1-doveadm/">doveadm</a>(1)</p>

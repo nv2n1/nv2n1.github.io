@@ -4,7 +4,7 @@ name: "alter_policy"
 section: "7"
 letter: "a"
 url: "/docs/linux/man/7-alter_policy/"
-description: "ALTER_POLICY – change the definition of a row-level security policy"
+description: "alter_policy – change the definition of a row-level security policy"
 ---
 
 <p>ALTER_POLICY – change the definition of a row-level security policy</p> <h2>SYNOPSIS</h2>
@@ -25,8 +25,8 @@ ALTER POLICY name ON table_name
 <p><i>role_name</i></p>
 <p>The role(s) to which the policy applies. Multiple roles can be specified at one time. To apply the policy to all roles, use PUBLIC.</p>
 <p><i>using_expression</i></p>
-<p>The USING expression for the policy. See CREATE POLICY (<b>CREATE_POLICY</b>(7)) for details.</p>
+<p>The USING expression for the policy. See CREATE POLICY (<b><a href="/docs/linux/man/7-create_policy/">CREATE_POLICY</a></b>(7)) for details.</p>
 <p><i>check_expression</i></p>
-<p>The WITH CHECK expression for the policy. See CREATE POLICY (<b>CREATE_POLICY</b>(7)) for details.</p> <h2>COMPATIBILITY</h2>
+<p>The WITH CHECK expression for the policy. See CREATE POLICY (<b><a href="/docs/linux/man/7-create_policy/">CREATE_POLICY</a></b>(7)) for details.</p> <h2>COMPATIBILITY</h2>
 <p><b>ALTER POLICY</b> is a PostgreSQL extension.</p> <h2>SEE ALSO</h2>
-<p>CREATE POLICY (<b>CREATE_POLICY</b>(7)), DROP POLICY (<b>DROP_POLICY</b>(7))</p>
+<p>CREATE POLICY (<b><a href="/docs/linux/man/7-create_policy/">CREATE_POLICY</a></b>(7)), DROP POLICY (<b><a href="/docs/linux/man/7-drop_policy/">DROP_POLICY</a></b>(7))</p>

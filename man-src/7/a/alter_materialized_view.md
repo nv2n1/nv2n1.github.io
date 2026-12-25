@@ -4,7 +4,7 @@ name: "alter_materialized_view"
 section: "7"
 letter: "a"
 url: "/docs/linux/man/7-alter_materialized_view/"
-description: "ALTER_MATERIALIZED_VIEW – change the definition of a materialized view"
+description: "alter_materialized_view – change the definition of a materialized view"
 ---
 
 <p>ALTER_MATERIALIZED_VIEW – change the definition of a materialized view</p> <h2>SYNOPSIS</h2>
@@ -53,4 +53,4 @@ where action is one of:
 <p>To rename the materialized view foo to bar:</p>
  <pre>ALTER MATERIALIZED VIEW foo RENAME TO bar;</pre> <h2>COMPATIBILITY</h2>
 <p><b>ALTER MATERIALIZED VIEW</b> is a PostgreSQL extension.</p> <h2>SEE ALSO</h2>
-<p>CREATE MATERIALIZED VIEW (<b>CREATE_MATERIALIZED_VIEW</b>(7)), DROP MATERIALIZED VIEW (<b>DROP_MATERIALIZED_VIEW</b>(7)), REFRESH MATERIALIZED VIEW (<b>REFRESH_MATERIALIZED_VIEW</b>(7))</p>
+<p>CREATE MATERIALIZED VIEW (<b><a href="/docs/linux/man/7-create_materialized_view/">CREATE_MATERIALIZED_VIEW</a></b>(7)), DROP MATERIALIZED VIEW (<b><a href="/docs/linux/man/7-drop_materialized_view/">DROP_MATERIALIZED_VIEW</a></b>(7)), REFRESH MATERIALIZED VIEW (<b><a href="/docs/linux/man/7-refresh_materialized_view/">REFRESH_MATERIALIZED_VIEW</a></b>(7))</p>

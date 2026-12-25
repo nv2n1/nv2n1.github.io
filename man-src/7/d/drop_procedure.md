@@ -4,7 +4,7 @@ name: "drop_procedure"
 section: "7"
 letter: "d"
 url: "/docs/linux/man/7-drop_procedure/"
-description: "DROP_PROCEDURE – remove a procedure"
+description: "drop_procedure – remove a procedure"
 ---
 
 <p>DROP_PROCEDURE – remove a procedure</p> <h2>SYNOPSIS</h2>
@@ -45,4 +45,4 @@ DROP PROCEDURE do_db_maintenance(text, text);  -- potentially ambiguous</pre> <p
 <p>•The IF EXISTS option is an extension.</p>
 
 <p>•The ability to specify argument modes and names is an extension, and the lookup rules differ when modes are given.</p> <h2>SEE ALSO</h2>
-<p>CREATE PROCEDURE (<b>CREATE_PROCEDURE</b>(7)), ALTER PROCEDURE (<b>ALTER_PROCEDURE</b>(7)), DROP FUNCTION (<b><a href="/docs/linux/man/7-drop_function/">DROP_FUNCTION</a></b>(7)), DROP ROUTINE (<b>DROP_ROUTINE</b>(7))</p>
+<p>CREATE PROCEDURE (<b><a href="/docs/linux/man/7-create_procedure/">CREATE_PROCEDURE</a></b>(7)), ALTER PROCEDURE (<b><a href="/docs/linux/man/7-alter_procedure/">ALTER_PROCEDURE</a></b>(7)), DROP FUNCTION (<b><a href="/docs/linux/man/7-drop_function/">DROP_FUNCTION</a></b>(7)), DROP ROUTINE (<b><a href="/docs/linux/man/7-drop_routine/">DROP_ROUTINE</a></b>(7))</p>

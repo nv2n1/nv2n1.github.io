@@ -4,7 +4,7 @@ name: "drop_access_method"
 section: "7"
 letter: "d"
 url: "/docs/linux/man/7-drop_access_method/"
-description: "DROP_ACCESS_METHOD – remove an access method"
+description: "drop_access_method – remove an access method"
 ---
 
 <p>DROP_ACCESS_METHOD – remove an access method</p> <h2>SYNOPSIS</h2>
@@ -21,4 +21,4 @@ description: "DROP_ACCESS_METHOD – remove an access method"
 <p>Drop the access method heptree:</p>
  <pre>DROP ACCESS METHOD heptree;</pre> <h2>COMPATIBILITY</h2>
 <p><b>DROP ACCESS METHOD</b> is a PostgreSQL extension.</p> <h2>SEE ALSO</h2>
-<p>CREATE ACCESS METHOD (<b>CREATE_ACCESS_METHOD</b>(7))</p>
+<p>CREATE ACCESS METHOD (<b><a href="/docs/linux/man/7-create_access_method/">CREATE_ACCESS_METHOD</a></b>(7))</p>

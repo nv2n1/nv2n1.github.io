@@ -4,7 +4,7 @@ name: "alter_system"
 section: "7"
 letter: "a"
 url: "/docs/linux/man/7-alter_system/"
-description: "ALTER_SYSTEM – change a server configuration parameter"
+description: "alter_system – change a server configuration parameter"
 ---
 
 <p>ALTER_SYSTEM – change a server configuration parameter</p> <h2>SYNOPSIS</h2>

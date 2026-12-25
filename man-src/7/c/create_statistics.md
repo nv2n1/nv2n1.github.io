@@ -4,7 +4,7 @@ name: "create_statistics"
 section: "7"
 letter: "c"
 url: "/docs/linux/man/7-create_statistics/"
-description: "CREATE_STATISTICS – define extended statistics"
+description: "create_statistics – define extended statistics"
 ---
 
 <p>CREATE_STATISTICS – define extended statistics</p> <h2>SYNOPSIS</h2>
@@ -89,4 +89,4 @@ EXPLAIN ANALYZE SELECT * FROM t3
 EXPLAIN ANALYZE SELECT date_trunc('month', a), date_trunc('day', a)
    FROM t3 GROUP BY 1, 2;</pre> <p>Without expression and ndistinct statistics, the planner has no information about the number of distinct values for the expressions, and has to rely on default estimates. The equality and range conditions are assumed to have 0.5% selectivity, and the number of distinct values in the expression is assumed to be the same as for the column (i.e. unique). This results in a significant underestimate of the row count in the first two queries. Moreover, the planner has no information about the relationship between the expressions, so it assumes the two WHERE and GROUP BY conditions are independent, and multiplies their selectivities together to arrive at a severe overestimate of the group count in the aggregate query. This is further exacerbated by the lack of accurate statistics for the expressions, forcing the planner to use a default ndistinct estimate for the expression derived from ndistinct for the column. With such statistics, the planner recognizes that the conditions are correlated, and arrives at much more accurate estimates.</p> <h2>COMPATIBILITY</h2>
 <p>There is no <b>CREATE STATISTICS</b> command in the SQL standard.</p> <h2>SEE ALSO</h2>
-<p>ALTER STATISTICS (<b>ALTER_STATISTICS</b>(7)), DROP STATISTICS (<b>DROP_STATISTICS</b>(7))</p>
+<p>ALTER STATISTICS (<b><a href="/docs/linux/man/7-alter_statistics/">ALTER_STATISTICS</a></b>(7)), DROP STATISTICS (<b><a href="/docs/linux/man/7-drop_statistics/">DROP_STATISTICS</a></b>(7))</p>

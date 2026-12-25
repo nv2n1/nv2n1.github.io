@@ -4,7 +4,7 @@ name: "drop_subscription"
 section: "7"
 letter: "d"
 url: "/docs/linux/man/7-drop_subscription/"
-description: "DROP_SUBSCRIPTION – remove a subscription"
+description: "drop_subscription – remove a subscription"
 ---
 
 <p>DROP_SUBSCRIPTION – remove a subscription</p> <h2>SYNOPSIS</h2>
@@ -23,4 +23,4 @@ description: "DROP_SUBSCRIPTION – remove a subscription"
 <p>Drop a subscription:</p>
  <pre>DROP SUBSCRIPTION mysub;</pre> <h2>COMPATIBILITY</h2>
 <p><b>DROP SUBSCRIPTION</b> is a PostgreSQL extension.</p> <h2>SEE ALSO</h2>
-<p>CREATE SUBSCRIPTION (<b>CREATE_SUBSCRIPTION</b>(7)), ALTER SUBSCRIPTION (<b>ALTER_SUBSCRIPTION</b>(7))</p>
+<p>CREATE SUBSCRIPTION (<b><a href="/docs/linux/man/7-create_subscription/">CREATE_SUBSCRIPTION</a></b>(7)), ALTER SUBSCRIPTION (<b><a href="/docs/linux/man/7-alter_subscription/">ALTER_SUBSCRIPTION</a></b>(7))</p>

@@ -4,7 +4,7 @@ name: "import_foreign_schema"
 section: "7"
 letter: "i"
 url: "/docs/linux/man/7-import_foreign_schema/"
-description: "IMPORT_FOREIGN_SCHEMA – import table definitions from a foreign server"
+description: "import_foreign_schema – import table definitions from a foreign server"
 ---
 
 <p>IMPORT_FOREIGN_SCHEMA – import table definitions from a foreign server</p> <h2>SYNOPSIS</h2>

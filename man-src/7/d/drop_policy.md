@@ -4,7 +4,7 @@ name: "drop_policy"
 section: "7"
 letter: "d"
 url: "/docs/linux/man/7-drop_policy/"
-description: "DROP_POLICY – remove a row-level security policy from a table"
+description: "drop_policy – remove a row-level security policy from a table"
 ---
 
 <p>DROP_POLICY – remove a row-level security policy from a table</p> <h2>SYNOPSIS</h2>
@@ -21,4 +21,4 @@ description: "DROP_POLICY – remove a row-level security policy from a table"
 <p>To drop the policy called p1 on the table named my_table:</p>
  <pre>DROP POLICY p1 ON my_table;</pre> <h2>COMPATIBILITY</h2>
 <p><b>DROP POLICY</b> is a PostgreSQL extension.</p> <h2>SEE ALSO</h2>
-<p>CREATE POLICY (<b>CREATE_POLICY</b>(7)), ALTER POLICY (<b>ALTER_POLICY</b>(7))</p>
+<p>CREATE POLICY (<b><a href="/docs/linux/man/7-create_policy/">CREATE_POLICY</a></b>(7)), ALTER POLICY (<b><a href="/docs/linux/man/7-alter_policy/">ALTER_POLICY</a></b>(7))</p>

@@ -4,7 +4,7 @@ name: "call"
 section: "7"
 letter: "c"
 url: "/docs/linux/man/7-call/"
-description: "CALL – invoke a procedure"
+description: "call – invoke a procedure"
 ---
 
 <p>CALL – invoke a procedure</p> <h2>SYNOPSIS</h2>
@@ -21,4 +21,4 @@ description: "CALL – invoke a procedure"
 <p>If <b>CALL</b> is executed in a transaction block, then the called procedure cannot execute transaction control statements. Transaction control statements are only allowed if <b>CALL</b> is executed in its own transaction.</p>
 <p>PL/pgSQL handles output parameters in <b>CALL</b> commands differently; see Section 41.6.3.</p> <h2>EXAMPLES</h2> <pre>CALL do_db_maintenance();</pre> <h2>COMPATIBILITY</h2>
 <p><b>CALL</b> conforms to the SQL standard, except for the handling of output parameters. The standard says that users should write variables to receive the values of output parameters.</p> <h2>SEE ALSO</h2>
-<p>CREATE PROCEDURE (<b>CREATE_PROCEDURE</b>(7))</p>
+<p>CREATE PROCEDURE (<b><a href="/docs/linux/man/7-create_procedure/">CREATE_PROCEDURE</a></b>(7))</p>

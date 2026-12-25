@@ -4,7 +4,7 @@ name: "cryptsetup-luksheaderrestore"
 section: "8"
 letter: "c"
 url: "/docs/linux/man/8-cryptsetup-luksheaderrestore/"
-description: "cryptsetup-luksHeaderRestore – restore a binary backup of the LUKS header and keyslot area"
+description: "cryptsetup-luksheaderrestore – restore a binary backup of the LUKS header and keyslot area"
 ---
 
 <p>cryptsetup-luksHeaderRestore – restore a binary backup of the LUKS header and keyslot area</p> <h2>SYNOPSIS</h2>
