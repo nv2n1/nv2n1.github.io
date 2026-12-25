@@ -1,0 +1,21 @@
+---
+title: "ipsec-start(8)"
+name: "ipsec-start"
+section: "8"
+letter: "i"
+url: "/docs/linux/man/8-ipsec-start/"
+description: "ipsec-start – Add, route, and up a connection"
+---
+
+<p>ipsec-start – Add, route, and up a connection</p> <h2>SYNOPSIS</h2>
+<pre><code>ipsec start connection
+    [--config /etc/ipsec.conf]
+    [--ctlsocket /run/pluto/pluto.ctl] [--dry-run]</code></pre><h2>DESCRIPTION</h2>
+<p><b>ipsec start</b> without any options requests initsystem to start ipsec service.</p>
+<p><b>ipsec start</b> with <i>connection</i> option is equivalent to running first <b>ipsec add </b><b></b><i>connection</i> and then <b>ipsec up </b><b></b><i>connection</i>, causing same effect as connection configuration option <b>auto=start</b> on startup.</p>
+<p>This sets up connection to be added to the pluto internal database and establishing the connection immediately.</p>
+<p>Note: you might also need to run <b>ipsec rereadsecrets</b> when your new connection uses pre-shared key (PSK) authentication, <b>authby=secret</b> because secrets keys are only being read at startup.</p>
+<p>With <b>--dry-run</b> the underlying <b>whack</b> or <b>addconn</b> command is displayed but not executed.</p> <h2>SEE ALSO</h2>
+<p><b>ipsec.conf</b>(5), <b><a href="/docs/linux/man/8-ipsec/">ipsec</a></b>(8), <b><a href="/docs/linux/man/8-ipsec-add/">ipsec-add</a></b>(8), <b><a href="/docs/linux/man/8-ipsec-algparse/">ipsec-algparse</a></b>(8), <b><a href="/docs/linux/man/8-ipsec-briefconnectionstatus/">ipsec-briefconnectionstatus</a></b>(8), <b><a href="/docs/linux/man/8-ipsec-briefstatus/">ipsec-briefstatus</a></b>(8), <b><a href="/docs/linux/man/8-ipsec-certutil/">ipsec-certutil</a></b>(8), <b><a href="/docs/linux/man/8-ipsec-checkconfig/">ipsec-checkconfig</a></b>(8), <b><a href="/docs/linux/man/8-ipsec-checknflog/">ipsec-checknflog</a></b>(8), <b><a href="/docs/linux/man/8-ipsec-checknss/">ipsec-checknss</a></b>(8), <b><a href="/docs/linux/man/8-ipsec-connectionstatus/">ipsec-connectionstatus</a></b>(8), <b><a href="/docs/linux/man/8-ipsec-crlutil/">ipsec-crlutil</a></b>(8), <b><a href="/docs/linux/man/8-ipsec-delete/">ipsec-delete</a></b>(8), <b><a href="/docs/linux/man/8-ipsec-down/">ipsec-down</a></b>(8), <b><a href="/docs/linux/man/8-ipsec-ecdsasigkey/">ipsec-ecdsasigkey</a></b>(8), <b><a href="/docs/linux/man/8-ipsec-fetchcrls/">ipsec-fetchcrls</a></b>(8), <b><a href="/docs/linux/man/8-ipsec-fipsstatus/">ipsec-fipsstatus</a></b>(8), <b><a href="/docs/linux/man/8-ipsec-globalstatus/">ipsec-globalstatus</a></b>(8), <b><a href="/docs/linux/man/8-ipsec-import/">ipsec-import</a></b>(8), <b><a href="/docs/linux/man/8-ipsec-initnss/">ipsec-initnss</a></b>(8), <b><a href="/docs/linux/man/8-ipsec-letsencrypt/">ipsec-letsencrypt</a></b>(8), <b><a href="/docs/linux/man/8-ipsec-listall/">ipsec-listall</a></b>(8), <b><a href="/docs/linux/man/8-ipsec-listcacerts/">ipsec-listcacerts</a></b>(8), <b><a href="/docs/linux/man/8-ipsec-listcerts/">ipsec-listcerts</a></b>(8), <b><a href="/docs/linux/man/8-ipsec-listcrls/">ipsec-listcrls</a></b>(8), <b><a href="/docs/linux/man/8-ipsec-listen/">ipsec-listen</a></b>(8), <b><a href="/docs/linux/man/8-ipsec-listpubkeys/">ipsec-listpubkeys</a></b>(8), <b><a href="/docs/linux/man/8-ipsec-modutil/">ipsec-modutil</a></b>(8), <b><a href="/docs/linux/man/8-ipsec-newhostkey/">ipsec-newhostkey</a></b>(8), <b><a href="/docs/linux/man/8-ipsec-ondemand/">ipsec-ondemand</a></b>(8), <b><a href="/docs/linux/man/8-ipsec-pk12util/">ipsec-pk12util</a></b>(8), <b><a href="/docs/linux/man/8-ipsec-pluto/">ipsec-pluto</a></b>(8), <b><a href="/docs/linux/man/8-ipsec-purgeocsp/">ipsec-purgeocsp</a></b>(8), <b><a href="/docs/linux/man/8-ipsec-redirect/">ipsec-redirect</a></b>(8), <b>ipsec-replace</b>(8), <b>ipsec-rereadall</b>(8), <b>ipsec-rereadcerts</b>(8), <b>ipsec-rereadsecrets</b>(8), <b>ipsec-restart</b>(8), <b>ipsec-route</b>(8), <b>ipsec-rsasigkey</b>(8), <b>ipsec-setup</b>(8), <b>ipsec-showhostkey</b>(8), <b>ipsec-showroute</b>(8), <b>ipsec-showstates</b>(8), <b>ipsec-shuntstatus</b>(8), <b>ipsec-status</b>(8), <b>ipsec-stop</b>(8), <b>ipsec-trafficstatus</b>(8), <b>ipsec-unroute</b>(8), <b>ipsec-up</b>(8), <b>ipsec-vfychain</b>(8), <b>ipsec-whack</b>(8)</p> <h2>BUGS</h2>
+<p>none</p> <h2>AUTHOR</h2>
+<p>Tuomo Soini</p>

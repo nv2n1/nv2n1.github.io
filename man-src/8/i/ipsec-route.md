@@ -1,0 +1,18 @@
+---
+title: "ipsec-route(8)"
+name: "ipsec-route"
+section: "8"
+letter: "i"
+url: "/docs/linux/man/8-ipsec-route/"
+description: "ipsec-route – Add and route a connection"
+---
+
+<p>ipsec-route – Add and route a connection</p> <h2>SYNOPSIS</h2>
+<pre><code>ipsec route connection
+    [--config /etc/ipsec.conf]
+    [--ctlsocket /run/pluto/pluto.ctl]</code></pre><h2>DESCRIPTION</h2>
+<p><b>ipsec route</b> changes previously <b>add</b>ed connection to routed state. This cause pluto to add necessary IPsec policies and routes on system to cause connection to be <b>on demand</b>, causing connection to establish only when triggered by outbound traffic.</p>
+<p>If you want to <b>add</b> and <b>route</b> a connection you can just run <b>ipsec ondemand </b><b></b><i>connection</i>.</p> <h2>SEE ALSO</h2>
+<p><b>ipsec.conf</b>(5), <b><a href="/docs/linux/man/8-ipsec/">ipsec</a></b>(8), <b><a href="/docs/linux/man/8-ipsec-add/">ipsec-add</a></b>(8), <b><a href="/docs/linux/man/8-ipsec-algparse/">ipsec-algparse</a></b>(8), <b><a href="/docs/linux/man/8-ipsec-briefconnectionstatus/">ipsec-briefconnectionstatus</a></b>(8), <b><a href="/docs/linux/man/8-ipsec-briefstatus/">ipsec-briefstatus</a></b>(8), <b><a href="/docs/linux/man/8-ipsec-certutil/">ipsec-certutil</a></b>(8), <b><a href="/docs/linux/man/8-ipsec-checkconfig/">ipsec-checkconfig</a></b>(8), <b><a href="/docs/linux/man/8-ipsec-checknflog/">ipsec-checknflog</a></b>(8), <b><a href="/docs/linux/man/8-ipsec-checknss/">ipsec-checknss</a></b>(8), <b><a href="/docs/linux/man/8-ipsec-connectionstatus/">ipsec-connectionstatus</a></b>(8), <b><a href="/docs/linux/man/8-ipsec-crlutil/">ipsec-crlutil</a></b>(8), <b><a href="/docs/linux/man/8-ipsec-delete/">ipsec-delete</a></b>(8), <b><a href="/docs/linux/man/8-ipsec-down/">ipsec-down</a></b>(8), <b><a href="/docs/linux/man/8-ipsec-ecdsasigkey/">ipsec-ecdsasigkey</a></b>(8), <b><a href="/docs/linux/man/8-ipsec-fetchcrls/">ipsec-fetchcrls</a></b>(8), <b><a href="/docs/linux/man/8-ipsec-fipsstatus/">ipsec-fipsstatus</a></b>(8), <b><a href="/docs/linux/man/8-ipsec-globalstatus/">ipsec-globalstatus</a></b>(8), <b><a href="/docs/linux/man/8-ipsec-import/">ipsec-import</a></b>(8), <b><a href="/docs/linux/man/8-ipsec-initnss/">ipsec-initnss</a></b>(8), <b><a href="/docs/linux/man/8-ipsec-letsencrypt/">ipsec-letsencrypt</a></b>(8), <b><a href="/docs/linux/man/8-ipsec-listall/">ipsec-listall</a></b>(8), <b><a href="/docs/linux/man/8-ipsec-listcacerts/">ipsec-listcacerts</a></b>(8), <b><a href="/docs/linux/man/8-ipsec-listcerts/">ipsec-listcerts</a></b>(8), <b><a href="/docs/linux/man/8-ipsec-listcrls/">ipsec-listcrls</a></b>(8), <b><a href="/docs/linux/man/8-ipsec-listen/">ipsec-listen</a></b>(8), <b><a href="/docs/linux/man/8-ipsec-listpubkeys/">ipsec-listpubkeys</a></b>(8), <b><a href="/docs/linux/man/8-ipsec-modutil/">ipsec-modutil</a></b>(8), <b><a href="/docs/linux/man/8-ipsec-newhostkey/">ipsec-newhostkey</a></b>(8), <b><a href="/docs/linux/man/8-ipsec-ondemand/">ipsec-ondemand</a></b>(8), <b><a href="/docs/linux/man/8-ipsec-pk12util/">ipsec-pk12util</a></b>(8), <b><a href="/docs/linux/man/8-ipsec-pluto/">ipsec-pluto</a></b>(8), <b><a href="/docs/linux/man/8-ipsec-purgeocsp/">ipsec-purgeocsp</a></b>(8), <b><a href="/docs/linux/man/8-ipsec-redirect/">ipsec-redirect</a></b>(8), <b>ipsec-replace</b>(8), <b>ipsec-rereadall</b>(8), <b>ipsec-rereadcerts</b>(8), <b>ipsec-rereadsecrets</b>(8), <b>ipsec-restart</b>(8), <b>ipsec-showstates</b>(8), <b>ipsec-shuntstatus</b>(8), <b>ipsec-start</b>(8), <b>ipsec-status</b>(8), <b>ipsec-stop</b>(8), <b>ipsec-trafficstatus</b>(8), <b>ipsec-unroute</b>(8), <b>ipsec-up</b>(8), <b>ipsec-vfychain</b>(8), <b>ipsec-whack</b>(8)</p> <h2>BUGS</h2>
+<p>none</p> <h2>AUTHOR</h2>
+<p>Tuomo Soini</p>
