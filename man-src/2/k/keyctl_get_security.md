@@ -4,7 +4,7 @@ name: "keyctl_get_security"
 section: "2"
 letter: "k"
 url: "/docs/linux/man/2-keyctl_get_security/"
-description: "KEYCTL_GET_SECURITY – manipulate the kernel's key management facility"
+description: "keyctl_get_security – manipulate the kernel's key management facility"
 ---
 
 <p>KEYCTL_GET_SECURITY – manipulate the kernel's key management facility</p> <h2>LIBRARY</h2>

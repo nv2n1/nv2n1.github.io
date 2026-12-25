@@ -4,7 +4,7 @@ name: "pr_get_endian"
 section: "2"
 letter: "p"
 url: "/docs/linux/man/2-pr_get_endian/"
-description: "PR_GET_ENDIAN – get the endianness of the calling process"
+description: "pr_get_endian – get the endianness of the calling process"
 ---
 
 <p>PR_GET_ENDIAN – get the endianness of the calling process</p> <h2>LIBRARY</h2>
@@ -20,4 +20,4 @@ int prctl(PR_GET_ENDIAN, int *endianness);</code></pre><h2>DESCRIPTION</h2>
 </dl> <h2>STANDARDS</h2>
 <p>Linux. PowerPC only.</p> <h2>HISTORY</h2>
 <p>Linux 2.6.18 (PowerPC).</p> <h2>SEE ALSO</h2>
-<p><b><a href="/docs/linux/man/2-prctl/">prctl</a></b>(2), <b>PR_SET_ENDIAN</b>(2const)</p>
+<p><b><a href="/docs/linux/man/2-prctl/">prctl</a></b>(2), <b><a href="/docs/linux/man/2-pr_set_endian/">PR_SET_ENDIAN</a></b>(2const)</p>

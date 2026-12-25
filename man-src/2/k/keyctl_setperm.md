@@ -4,7 +4,7 @@ name: "keyctl_setperm"
 section: "2"
 letter: "k"
 url: "/docs/linux/man/2-keyctl_setperm/"
-description: "KEYCTL_SETPERM – change the permissions mask on a key"
+description: "keyctl_setperm – change the permissions mask on a key"
 ---
 
 <p>KEYCTL_SETPERM – change the permissions mask on a key</p> <h2>LIBRARY</h2>
@@ -34,95 +34,95 @@ long syscall(SYS_keyctl, KEYCTL_SETPERM, key_serial_t key,
 <dl> 
 <dt><i>view</i></dt> 
 <dd>This permission allows reading attributes of a key.</dd>
-<dd>This permission is required for the <b>KEYCTL_DESCRIBE</b>(2const) operation.</dd></dl>
+<dd>This permission is required for the <b><a href="/docs/linux/man/2-keyctl_describe/">KEYCTL_DESCRIBE</a></b>(2const) operation.</dd></dl>
 <p>The permission bits for each category are:</p> <dl> 
 <dt><b>KEY_POS_VIEW</b></dt> 
-<dd></dd> 
+ 
 <dt><b>KEY_USR_VIEW</b></dt> 
-<dd></dd> 
+ 
 <dt><b>KEY_GRP_VIEW</b></dt> 
-<dd></dd> 
+ 
 <dt><b>KEY_OTH_VIEW</b></dt> 
-<dd></dd>
+
 </dl> <dl> 
 <dt><i>read</i></dt> 
 <dd>This permission allows reading a key's payload.</dd>
-<dd>This permission is required for the <b>KEYCTL_READ</b>(2const) operation.</dd> 
+<dd>This permission is required for the <b><a href="/docs/linux/man/2-keyctl_read/">KEYCTL_READ</a></b>(2const) operation.</dd> 
  
 <dd>The permission bits for each category are</dd></dl> <dl> 
 <dt><b>KEY_POS_READ</b></dt> 
-<dd></dd> 
+ 
 <dt><b>KEY_USR_READ</b></dt> 
-<dd></dd> 
+ 
 <dt><b>KEY_GRP_READ</b></dt> 
-<dd></dd> 
+ 
 <dt><b>KEY_OTH_READ</b></dt> 
-<dd></dd>
+
 </dl> <dl> 
 <dt><i>write</i></dt> 
 <dd>This permission allows update or instantiation of a key's payload. For a keyring, it allows keys to be linked and unlinked from the keyring,</dd>
-<dd>This permission is required for the <b>KEYCTL_UPDATE</b>(2const), <b>KEYCTL_REVOKE</b>(2const), <b>KEYCTL_CLEAR</b>(2const), <b>KEYCTL_LINK</b>(2const), and <b>KEYCTL_UNLINK</b>(2const) operations.</dd> 
+<dd>This permission is required for the <b><a href="/docs/linux/man/2-keyctl_update/">KEYCTL_UPDATE</a></b>(2const), <b><a href="/docs/linux/man/2-keyctl_revoke/">KEYCTL_REVOKE</a></b>(2const), <b><a href="/docs/linux/man/2-keyctl_clear/">KEYCTL_CLEAR</a></b>(2const), <b><a href="/docs/linux/man/2-keyctl_link/">KEYCTL_LINK</a></b>(2const), and <b><a href="/docs/linux/man/2-keyctl_unlink/">KEYCTL_UNLINK</a></b>(2const) operations.</dd> 
  
 <dd>The permission bits for each category are:</dd></dl> <dl> 
 <dt><b>KEY_POS_WRITE</b></dt> 
-<dd></dd> 
+ 
 <dt><b>KEY_USR_WRITE</b></dt> 
-<dd></dd> 
+ 
 <dt><b>KEY_GRP_WRITE</b></dt> 
-<dd></dd> 
+ 
 <dt><b>KEY_OTH_WRITE</b></dt> 
-<dd></dd>
+
 </dl> <dl> 
 <dt><i>search</i></dt> 
 <dd>This permission allows keyrings to be searched and keys to be found. Searches can recurse only into nested keyrings that have <i>search</i> permission set.</dd>
-<dd>This permission is required for the <b>KEYCTL_GET_KEYRING_ID</b>(2const), <b>KEYCTL_JOIN_SESSION_KEYRING</b>(2const), <b>KEYCTL_SEARCH</b>(2const), and <b>KEYCTL_INVALIDATE (2const)</b> operations.</dd> 
+<dd>This permission is required for the <b><a href="/docs/linux/man/2-keyctl_get_keyring_id/">KEYCTL_GET_KEYRING_ID</a></b>(2const), <b><a href="/docs/linux/man/2-keyctl_join_session_keyring/">KEYCTL_JOIN_SESSION_KEYRING</a></b>(2const), <b><a href="/docs/linux/man/2-keyctl_search/">KEYCTL_SEARCH</a></b>(2const), and <b>KEYCTL_INVALIDATE (2const)</b> operations.</dd> 
  
 <dd>The permission bits for each category are:</dd></dl> <dl> 
 <dt><b>KEY_POS_SEARCH</b></dt> 
-<dd></dd> 
+ 
 <dt><b>KEY_USR_SEARCH</b></dt> 
-<dd></dd> 
+ 
 <dt><b>KEY_GRP_SEARCH</b></dt> 
-<dd></dd> 
+ 
 <dt><b>KEY_OTH_SEARCH</b></dt> 
-<dd></dd>
+
 </dl> <dl> 
 <dt><i>link</i></dt> 
 <dd>This permission allows a key or keyring to be linked to.</dd>
-<dd>This permission is required for the <b>KEYCTL_LINK</b>(2const) and <b>KEYCTL_SESSION_TO_PARENT</b>(2const) operations.</dd> 
+<dd>This permission is required for the <b><a href="/docs/linux/man/2-keyctl_link/">KEYCTL_LINK</a></b>(2const) and <b><a href="/docs/linux/man/2-keyctl_session_to_parent/">KEYCTL_SESSION_TO_PARENT</a></b>(2const) operations.</dd> 
  
 <dd>The permission bits for each category are:</dd></dl> <dl> 
 <dt><b>KEY_POS_LINK</b></dt> 
-<dd></dd> 
+ 
 <dt><b>KEY_USR_LINK</b></dt> 
-<dd></dd> 
+ 
 <dt><b>KEY_GRP_LINK</b></dt> 
-<dd></dd> 
+ 
 <dt><b>KEY_OTH_LINK</b></dt> 
-<dd></dd>
+
 </dl> <dl> 
 <dt><i>setattr</i> (since Linux 2.6.15)</dt> 
 <dd>This permission allows a key's UID, GID, and permissions mask to be changed.</dd>
-<dd>This permission is required for the <b>KEYCTL_REVOKE</b>(2const), <b>KEYCTL_CHOWN</b>(2const), and <b>KEYCTL_SETPERM (2const)</b> operations.</dd> 
+<dd>This permission is required for the <b><a href="/docs/linux/man/2-keyctl_revoke/">KEYCTL_REVOKE</a></b>(2const), <b><a href="/docs/linux/man/2-keyctl_chown/">KEYCTL_CHOWN</a></b>(2const), and <b>KEYCTL_SETPERM (2const)</b> operations.</dd> 
  
 <dd>The permission bits for each category are:</dd></dl> <dl> 
 <dt><b>KEY_POS_SETATTR</b></dt> 
-<dd></dd> 
+ 
 <dt><b>KEY_USR_SETATTR</b></dt> 
-<dd></dd> 
+ 
 <dt><b>KEY_GRP_SETATTR</b></dt> 
-<dd></dd> 
+ 
 <dt><b>KEY_OTH_SETATTR</b></dt> 
-<dd></dd>
+
 </dl> <p>As a convenience, the following macros are defined as masks for all of the permission bits in each of the user categories:</p> <dl> 
 <dt><b>KEY_POS_ALL</b></dt> 
-<dd></dd> 
+ 
 <dt><b>KEY_USR_ALL</b></dt> 
-<dd></dd> 
+ 
 <dt><b>KEY_GRP_ALL</b></dt> 
-<dd></dd> 
+ 
 <dt><b>KEY_OTH_ALL</b></dt> 
-<dd></dd>
+
 </dl> <h2>RETURN VALUE</h2>
 <p>On success, 0 is returned.</p>
 <p>On error, -1 is returned, and <i>errno</i> is set to indicate the error.</p> <h2>ERRORS</h2>

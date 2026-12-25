@@ -4,7 +4,7 @@ name: "keyctl_restrict_keyring"
 section: "2"
 letter: "k"
 url: "/docs/linux/man/2-keyctl_restrict_keyring/"
-description: "KEYCTL_RESTRICT_KEYRING – restrict keys that may be linked to a keyring"
+description: "keyctl_restrict_keyring – restrict keys that may be linked to a keyring"
 ---
 
 <p>KEYCTL_RESTRICT_KEYRING – restrict keys that may be linked to a keyring</p> <h2>LIBRARY</h2>
@@ -21,7 +21,7 @@ long syscall(SYS_keyctl, KEYCTL_RESTRICT_KEYRING, key_serial_t keyring,
 <dt><b>builtin_and_secondary_trusted</b></dt> 
 <dd>Allows only keys that are signed by a key linked to the secondary keyring (&quot;.secondary_trusted_keys&quot;) or, by extension, a key in a built-in keyring, as the latter is linked to the former.</dd> 
 <dt><b>key_or_keyring:</b><i>key</i></dt> 
-<dd></dd> 
+ 
 <dt><b>key_or_keyring:</b><i>key</i><b>:chain</b></dt> 
 <dd>If <i>key</i> specifies the ID of a key of type &quot;asymmetric&quot;, then only keys that are signed by this key are allowed.</dd>
 <dd>If <i>key</i> specifies the ID of a keyring, then only keys that are signed by a key linked to this keyring are allowed.</dd> 

@@ -4,7 +4,7 @@ name: "keyctl_set_reqkey_keyring"
 section: "2"
 letter: "k"
 url: "/docs/linux/man/2-keyctl_set_reqkey_keyring/"
-description: "KEYCTL_SET_REQKEY_KEYRING – set the implicit destination keyring"
+description: "keyctl_set_reqkey_keyring – set the implicit destination keyring"
 ---
 
 <p>KEYCTL_SET_REQKEY_KEYRING – set the implicit destination keyring</p> <h2>LIBRARY</h2>

@@ -4,7 +4,7 @@ name: "keyctl_session_to_parent"
 section: "2"
 letter: "k"
 url: "/docs/linux/man/2-keyctl_session_to_parent/"
-description: "KEYCTL_SESSION_TO_PARENT – set the parent process's session keyring"
+description: "keyctl_session_to_parent – set the parent process's session keyring"
 ---
 
 <p>KEYCTL_SESSION_TO_PARENT – set the parent process's session keyring</p> <h2>LIBRARY</h2>

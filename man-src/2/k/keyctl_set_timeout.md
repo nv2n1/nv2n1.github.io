@@ -4,7 +4,7 @@ name: "keyctl_set_timeout"
 section: "2"
 letter: "k"
 url: "/docs/linux/man/2-keyctl_set_timeout/"
-description: "KEYCTL_SET_TIMEOUT – set the expiration timer on a key"
+description: "keyctl_set_timeout – set the expiration timer on a key"
 ---
 
 <p>KEYCTL_SET_TIMEOUT – set the expiration timer on a key</p> <h2>LIBRARY</h2>

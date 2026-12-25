@@ -4,7 +4,7 @@ name: "keyctl_join_session_keyring"
 section: "2"
 letter: "k"
 url: "/docs/linux/man/2-keyctl_join_session_keyring/"
-description: "KEYCTL_JOIN_SESSION_KEYRING – replace the session keyring this process subscribes to with a new one"
+description: "keyctl_join_session_keyring – replace the session keyring this process subscribes to with a new one"
 ---
 
 <p>KEYCTL_JOIN_SESSION_KEYRING – replace the session keyring this process subscribes to with a new one</p> <h2>LIBRARY</h2>

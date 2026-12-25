@@ -4,7 +4,7 @@ name: "pr_capbset_read"
 section: "2"
 letter: "p"
 url: "/docs/linux/man/2-pr_capbset_read/"
-description: "PR_CAPBSET_READ – read the calling thread's capability bounding set"
+description: "pr_capbset_read – read the calling thread's capability bounding set"
 ---
 
 <p>PR_CAPBSET_READ – read the calling thread's capability bounding set</p> <h2>LIBRARY</h2>
@@ -23,4 +23,4 @@ int prctl(PR_CAPBSET_READ, long cap);</code></pre><h2>DESCRIPTION</h2>
 <p>A higher-level interface layered on top of this operation is provided in the <b><a href="/docs/linux/man/3-libcap/">libcap</a></b>(3) library in the form of <b><a href="/docs/linux/man/3-cap_get_bound/">cap_get_bound</a></b>(3).</p> <h2>STANDARDS</h2>
 <p>Linux.</p> <h2>HISTORY</h2>
 <p>Linux 2.6.25.</p> <h2>SEE ALSO</h2>
-<p><b><a href="/docs/linux/man/2-prctl/">prctl</a></b>(2), <b>PR_CAPBSET_DROP</b>(2const), <b><a href="/docs/linux/man/3-libcap/">libcap</a></b>(3), <b><a href="/docs/linux/man/3-cap_get_bound/">cap_get_bound</a></b>(3)</p>
+<p><b><a href="/docs/linux/man/2-prctl/">prctl</a></b>(2), <b><a href="/docs/linux/man/2-pr_capbset_drop/">PR_CAPBSET_DROP</a></b>(2const), <b><a href="/docs/linux/man/3-libcap/">libcap</a></b>(3), <b><a href="/docs/linux/man/3-cap_get_bound/">cap_get_bound</a></b>(3)</p>

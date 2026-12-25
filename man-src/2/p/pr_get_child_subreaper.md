@@ -4,7 +4,7 @@ name: "pr_get_child_subreaper"
 section: "2"
 letter: "p"
 url: "/docs/linux/man/2-pr_get_child_subreaper/"
-description: "PR_GET_CHILD_SUBREAPER – get the \"child subreaper\" attribute of the calling process"
+description: "pr_get_child_subreaper – get the \"child subreaper\" attribute of the calling process"
 ---
 
 <p>PR_GET_CHILD_SUBREAPER – get the &quot;child subreaper&quot; attribute of the calling process</p> <h2>LIBRARY</h2>
@@ -20,4 +20,4 @@ int prctl(PR_GET_CHILD_SUBREAPER, int *isset);</code></pre><h2>DESCRIPTION</h2>
 </dl> <h2>STANDARDS</h2>
 <p>Linux.</p> <h2>HISTORY</h2>
 <p>Linux 3.4.</p> <h2>SEE ALSO</h2>
-<p><b><a href="/docs/linux/man/2-prctl/">prctl</a></b>(2), <b>PR_SET_CHILD_SUBREAPER</b>(2const)</p>
+<p><b><a href="/docs/linux/man/2-prctl/">prctl</a></b>(2), <b><a href="/docs/linux/man/2-pr_set_child_subreaper/">PR_SET_CHILD_SUBREAPER</a></b>(2const)</p>

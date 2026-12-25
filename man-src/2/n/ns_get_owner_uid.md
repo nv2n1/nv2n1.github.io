@@ -4,7 +4,7 @@ name: "ns_get_owner_uid"
 section: "2"
 letter: "n"
 url: "/docs/linux/man/2-ns_get_owner_uid/"
-description: "NS_GET_OWNER_UID – discovering the owner of a user namespace"
+description: "ns_get_owner_uid – discovering the owner of a user namespace"
 ---
 
 <p>NS_GET_OWNER_UID – discovering the owner of a user namespace</p> <h2>SYNOPSIS</h2>
@@ -21,4 +21,4 @@ int ioctl(int fd, NS_GET_OWNER_UID, uid_t *uid);</code></pre><h2>DESCRIPTION</h2
 </dl> <h2>STANDARDS</h2>
 <p>Linux.</p> <h2>HISTORY</h2>
 <p>Linux 4.11.</p> <h2>SEE ALSO</h2>
-<p><b><a href="/docs/linux/man/2-ioctl/">ioctl</a></b>(2), <b>ioctl_nsfs</b>(2)</p>
+<p><b><a href="/docs/linux/man/2-ioctl/">ioctl</a></b>(2), <b><a href="/docs/linux/man/2-ioctl_nsfs/">ioctl_nsfs</a></b>(2)</p>

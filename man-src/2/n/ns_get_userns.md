@@ -155,4 +155,4 @@ main(int argc, char *argv[])
     exit(EXIT_SUCCESS);
 }
 </pre> <h2>SEE ALSO</h2>
-<p><b><a href="/docs/linux/man/2-ioctl/">ioctl</a></b>(2), <b>ioctl_nsfs</b>(2)</p>
+<p><b><a href="/docs/linux/man/2-ioctl/">ioctl</a></b>(2), <b><a href="/docs/linux/man/2-ioctl_nsfs/">ioctl_nsfs</a></b>(2)</p>

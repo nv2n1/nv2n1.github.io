@@ -4,7 +4,7 @@ name: "keyctl_unlink"
 section: "2"
 letter: "k"
 url: "/docs/linux/man/2-keyctl_unlink/"
-description: "KEYCTL_UNLINK – unlink a key from a keyring"
+description: "keyctl_unlink – unlink a key from a keyring"
 ---
 
 <p>KEYCTL_UNLINK – unlink a key from a keyring</p> <h2>LIBRARY</h2>
@@ -28,4 +28,4 @@ long syscall(SYS_keyctl, KEYCTL_UNLINK, key_serial_t key,
 <p>A wrapper is provided in the <i>libkeyutils</i> library: <b>keyctl_unlink</b>(3).</p> <h2>STANDARDS</h2>
 <p>Linux.</p> <h2>HISTORY</h2>
 <p>Linux 2.6.10.</p> <h2>SEE ALSO</h2>
-<p><b><a href="/docs/linux/man/2-keyctl/">keyctl</a></b>(2), <b>keyctl_unlink</b>(3), <b>KEYCTL_LINK</b>(2const)</p>
+<p><b><a href="/docs/linux/man/2-keyctl/">keyctl</a></b>(2), <b>keyctl_unlink</b>(3), <b><a href="/docs/linux/man/2-keyctl_link/">KEYCTL_LINK</a></b>(2const)</p>

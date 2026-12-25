@@ -4,7 +4,7 @@ name: "keyctl_search"
 section: "2"
 letter: "k"
 url: "/docs/linux/man/2-keyctl_search/"
-description: "KEYCTL_SEARCH – search a keyring for a key"
+description: "keyctl_search – search a keyring for a key"
 ---
 
 <p>KEYCTL_SEARCH – search a keyring for a key</p> <h2>LIBRARY</h2>
@@ -20,8 +20,8 @@ long syscall(SYS_keyctl, KEYCTL_SEARCH, key_serial_t src,
 <p>The <i>type</i> and <i>desc</i> arguments specify the key to be searched for: <i>type</i> contains the key type (a null-terminated character string up to 32 bytes in size, including the terminating null byte), and <i>desc</i> contains the description of the key (a null-terminated character string up to 4096 bytes in size, including the terminating null byte).</p>
 <p>The source keyring must grant <i>search</i> permission to the caller. When performing the recursive search, only keyrings that grant the caller <i>search</i> permission will be searched. Only keys with for which the caller has <i>search</i> permission can be found.</p>
 <p>If the key is found, its ID is returned as the function result.</p>
-<p>If the key is found and <i>dst</i> is nonzero, then, subject to the same constraints and rules as <b>KEYCTL_LINK</b>(2const), the key is linked into the keyring whose ID is specified in <i>dst</i>. If the destination keyring specified in <i>dst</i> already contains a link to a key that has the same type and description, then that link will be displaced by a link to the key found by this operation.</p>
-<p>Instead of valid existing keyring IDs, the source (<i>src</i>) and destination (<i>dst</i>) keyrings can be one of the special keyring IDs listed under <b>KEYCTL_GET_KEYRING_ID</b>(2const).</p> <h2>RETURN VALUE</h2>
+<p>If the key is found and <i>dst</i> is nonzero, then, subject to the same constraints and rules as <b><a href="/docs/linux/man/2-keyctl_link/">KEYCTL_LINK</a></b>(2const), the key is linked into the keyring whose ID is specified in <i>dst</i>. If the destination keyring specified in <i>dst</i> already contains a link to a key that has the same type and description, then that link will be displaced by a link to the key found by this operation.</p>
+<p>Instead of valid existing keyring IDs, the source (<i>src</i>) and destination (<i>dst</i>) keyrings can be one of the special keyring IDs listed under <b><a href="/docs/linux/man/2-keyctl_get_keyring_id/">KEYCTL_GET_KEYRING_ID</a></b>(2const).</p> <h2>RETURN VALUE</h2>
 <p>On success, the ID of the key that was found.</p>
 <p>On error, -1 is returned, and <i>errno</i> is set to indicate the error.</p> <h2>ERRORS</h2>
 <dl> 

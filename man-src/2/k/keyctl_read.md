@@ -4,7 +4,7 @@ name: "keyctl_read"
 section: "2"
 letter: "k"
 url: "/docs/linux/man/2-keyctl_read/"
-description: "KEYCTL_READ – read a key"
+description: "keyctl_read – read a key"
 ---
 
 <p>KEYCTL_READ – read a key</p> <h2>LIBRARY</h2>
@@ -16,7 +16,7 @@ long syscall(size_t size;
              SYS_keyctl, KEYCTL_READ, key_serial_t key,
              char buf[_Nullable size], size_t size);</code></pre><h2>DESCRIPTION</h2>
 <p>Read the payload data of a key.</p>
-<p>The ID of the key whose payload is to be read is specified in <i>key</i>. This can be the ID of an existing key, or any of the special key IDs listed for <b>KEYCTL_GET_KEYRING_ID</b>(2const).</p>
+<p>The ID of the key whose payload is to be read is specified in <i>key</i>. This can be the ID of an existing key, or any of the special key IDs listed for <b><a href="/docs/linux/man/2-keyctl_get_keyring_id/">KEYCTL_GET_KEYRING_ID</a></b>(2const).</p>
 <p>The payload is placed in the buffer pointed by <i>buf</i>; the size of that buffer must be specified in <i>size</i>.</p>
 <p>The returned data will be processed for presentation according to the key type. For example, a keyring will return an array of <i>key_serial_t</i> entries representing the IDs of all the keys that are linked to it. The <i>user</i> key type will return its data as is.</p>
 <p>If <i>buf</i> is not NULL, as much of the payload data as will fit is copied into the buffer. On a successful return, the return value is always the total size of the payload data. To determine whether the buffer was of sufficient size, check to see that the return value is less than or equal to the value supplied in <i>size</i>.</p>

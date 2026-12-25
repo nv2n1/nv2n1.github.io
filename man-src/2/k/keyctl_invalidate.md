@@ -4,7 +4,7 @@ name: "keyctl_invalidate"
 section: "2"
 letter: "k"
 url: "/docs/linux/man/2-keyctl_invalidate/"
-description: "KEYCTL_INVALIDATE – invalidate a key"
+description: "keyctl_invalidate – invalidate a key"
 ---
 
 <p>KEYCTL_INVALIDATE – invalidate a key</p> <h2>LIBRARY</h2>

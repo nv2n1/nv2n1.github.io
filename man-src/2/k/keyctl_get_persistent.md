@@ -4,7 +4,7 @@ name: "keyctl_get_persistent"
 section: "2"
 letter: "k"
 url: "/docs/linux/man/2-keyctl_get_persistent/"
-description: "KEYCTL_GET_PERSISTENT – get the persistent keyring for a user"
+description: "keyctl_get_persistent – get the persistent keyring for a user"
 ---
 
 <p>KEYCTL_GET_PERSISTENT – get the persistent keyring for a user</p> <h2>LIBRARY</h2>

@@ -4,7 +4,7 @@ name: "ns_get_nstype"
 section: "2"
 letter: "n"
 url: "/docs/linux/man/2-ns_get_nstype/"
-description: "NS_GET_NSTYPE – discovering the namespace type"
+description: "ns_get_nstype – discovering the namespace type"
 ---
 
 <p>NS_GET_NSTYPE – discovering the namespace type</p> <h2>SYNOPSIS</h2>
@@ -17,4 +17,4 @@ int ioctl(int fd, NS_GET_NSTYPE);</code></pre><h2>DESCRIPTION</h2>
 <p>On error, -1 is returned, and <i>errno</i> is set to indicate the error.</p> <h2>STANDARDS</h2>
 <p>Linux.</p> <h2>HISTORY</h2>
 <p>Linux 4.11.</p> <h2>SEE ALSO</h2>
-<p><b><a href="/docs/linux/man/2-ioctl/">ioctl</a></b>(2), <b>ioctl_nsfs</b>(2)</p>
+<p><b><a href="/docs/linux/man/2-ioctl/">ioctl</a></b>(2), <b><a href="/docs/linux/man/2-ioctl_nsfs/">ioctl_nsfs</a></b>(2)</p>

@@ -4,7 +4,7 @@ name: "pr_cap_ambient_lower"
 section: "2"
 letter: "p"
 url: "/docs/linux/man/2-pr_cap_ambient_lower/"
-description: "PR_CAP_AMBIENT_LOWER – lower the ambient capability set of the calling thread"
+description: "pr_cap_ambient_lower – lower the ambient capability set of the calling thread"
 ---
 
 <p>PR_CAP_AMBIENT_LOWER – lower the ambient capability set of the calling thread</p> <h2>LIBRARY</h2>
@@ -18,7 +18,7 @@ int prctl(PR_CAP_AMBIENT, PR_CAP_AMBIENT_LOWER, long cap, 0L, 0L);</code></pre><
 <dt><b>EINVAL</b></dt> 
 <dd><i>cap</i> does not specify a valid capability.</dd>
 </dl> <h2>VERSIONS</h2>
-<p>See <b>PR_CAP_AMBIENT</b>(2const).</p> <h2>STANDARDS</h2>
+<p>See <b><a href="/docs/linux/man/2-pr_cap_ambient/">PR_CAP_AMBIENT</a></b>(2const).</p> <h2>STANDARDS</h2>
 <p>Linux.</p> <h2>HISTORY</h2>
 <p>Linux 4.3.</p> <h2>SEE ALSO</h2>
-<p><b><a href="/docs/linux/man/2-prctl/">prctl</a></b>(2), <b>PR_CAP_AMBIENT</b>(2const), <b><a href="/docs/linux/man/3-libcap/">libcap</a></b>(3)</p>
+<p><b><a href="/docs/linux/man/2-prctl/">prctl</a></b>(2), <b><a href="/docs/linux/man/2-pr_cap_ambient/">PR_CAP_AMBIENT</a></b>(2const), <b><a href="/docs/linux/man/3-libcap/">libcap</a></b>(3)</p>
