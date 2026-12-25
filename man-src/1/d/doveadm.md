@@ -8,120 +8,106 @@ url: "/docs/linux/man/1-doveadm/"
 description: "doveadm – Dovecot's administration utility"
 ---
 
-<p> doveadm &#8211; Dovecot&#8217;s administration utility</p>
-<h2>SYNOPSIS</h2>
-<p> <code>doveadm</code> [<code>-Dv</code>] [<code>-f</code> <i>formatter</i>] <i>command</i> [<i>command_options</i>] [<i>command_arguments</i>]</p>
-<h2>DESCRIPTION</h2>
-<p> <code>doveadm</code> is the Dovecot administration tool. It can be used to manage various parts of Dovecot, as well as access users&#8217; mailboxes.<br/>
- Execute <code>doveadm help</code>, for a command usage listing.</p>
-<h2>OPTIONS</h2>
-<p> Global <code><a href="/docs/linux/man/1-doveadm/">doveadm</a></code>(1) <i>options</i>:</p>
-<dl>
-<dt><code>-D</code></dt>
-<dd> Enables verbosity and debug messages.</dd>
-<dt><code>-f&nbsp;</code><i>formatter</i></dt>
-<dd> Specifies the <i>formatter</i> for formatting the output. Supported formatters are:</dd>
-<dl>
-<dl>
-<dt><code>flow</code></dt>
-<dd> prints each line with <i>key</i><code>=</code><i>value</i> pairs.</dd>
-<dt><code>pager</code></dt>
-<dd> prints each <i>key</i>:&nbsp;<i>value</i> pair on its own line and separates records with form feed character (<code>^L</code>).</dd>
-<dt><code>tab</code></dt>
-<dd> prints a table header followed by tab separated value lines.</dd>
-<dt><code>table</code></dt>
-<dd> prints a table header followed by adjusted value lines.</dd></dl>
-</dl>
-<dt><code>-v</code></dt>
-<dd> Enables verbosity, including progress counter.</dd></dl>
-<h2>COMMANDS</h2>
-<p> These commands work directly with Dovecot&#8217;s master process.</p>
-<h3>reload</h3>
-<p> <code>doveadm reload</code> </p>
-<p> Force <code><a href="/docs/linux/man/1-dovecot/">dovecot</a></code>(1) to reload the configuration.</p>
-<h3>stop</h3>
-<p> <code>doveadm stop</code> </p>
-<p> Stop <code><a href="/docs/linux/man/1-dovecot/">dovecot</a></code>(1) and all its child processes.</p>
-<h3>ADDITIONAL MASTER COMMANDS</h3>
-<dl>
-<dt><code>doveadm director</code></dt>
-<dd> <code><a href="/docs/linux/man/1-doveadm-director/">doveadm-director</a></code>(1), Manage Dovecot directors (if used by proxy servers).</dd>
-<dt><code>doveadm exec</code></dt>
-<dd> <code><a href="/docs/linux/man/1-doveadm-exec/">doveadm-exec</a></code>(1), Easily execute commands from Dovecot&#8217;s libexec_dir.</dd>
-<dt><code>doveadm instance</code></dt>
-<dd> <code><a href="/docs/linux/man/1-doveadm-instance/">doveadm-instance</a></code>(1), Manage the list of running Dovecot instances.</dd>
-<dt><code>doveadm kick</code></dt>
-<dd> <code><a href="/docs/linux/man/1-doveadm-kick/">doveadm-kick</a></code>(1), Disconnect users by user name and/or IP address.</dd>
-<dt><code>doveadm log</code></dt>
-<dd> <code><a href="/docs/linux/man/1-doveadm-log/">doveadm-log</a></code>(1), Locate, test or reopen Dovecot&#8217;s log files.</dd>
-<dt><code>doveadm mount</code></dt>
-<dd> <code><a href="/docs/linux/man/1-doveadm-mount/">doveadm-mount</a></code>(1), Manage the list of mountpoints where mails are stored.</dd>
-<dt><code>doveadm penalty</code></dt>
-<dd> <code><a href="/docs/linux/man/1-doveadm-penalty/">doveadm-penalty</a></code>(1), Show current penalties.</dd>
-<dt><code>doveadm who</code></dt>
-<dd> <code><a href="/docs/linux/man/1-doveadm-who/">doveadm-who</a></code>(1); Show who is logged in to the Dovecot server.</dd></dl>
-<h3>AUTHENTICATION COMMANDS</h3>
-<dl>
-<dt><code>doveadm auth</code></dt>
-<dd> <code><a href="/docs/linux/man/1-doveadm-auth/">doveadm-auth</a></code>(1), Test authentication for a user.</dd>
-<dt><code>doveadm pw</code></dt>
-<dd> <code><a href="/docs/linux/man/1-doveadm-pw/">doveadm-pw</a></code>(1), Dovecot&#8217;s password hash generator.</dd>
-<dt><code>doveadm user</code></dt>
-<dd> <code><a href="/docs/linux/man/1-doveadm-user/">doveadm-user</a></code>(1), Perform a user lookup in Dovecot&#8217;s userdbs</dd></dl>
-<h3>MAILBOX COMMANDS</h3>
-<dl>
-<dt><code>doveadm altmove</code></dt>
-<dd> <code><a href="/docs/linux/man/1-doveadm-altmove/">doveadm-altmove</a></code>(1), Move matching mails to the alternative storage.</dd>
-<dt><code>doveadm batch</code></dt>
-<dd> <code><a href="/docs/linux/man/1-doveadm-batch/">doveadm-batch</a></code>(1), Execute multiple commands for multiple users.</dd>
-<dt><code>doveadm copy</code></dt>
-<dd> <code><a href="/docs/linux/man/1-doveadm-copy/">doveadm-copy</a></code>(1), Copy messages matching the given search query into another mailbox.</dd>
-<dt><code>doveadm deduplicate</code></dt>
-<dd> <code><a href="/docs/linux/man/1-doveadm-deduplicate/">doveadm-deduplicate</a></code>(1), Expunge duplicate messages.</dd>
-<dt><code>doveadm dump</code></dt>
-<dd> <code><a href="/docs/linux/man/1-doveadm-dump/">doveadm-dump</a></code>(1), Dump the content of Dovecot&#8217;s binary mailbox index/log.</dd>
-<dt><code>doveadm expunge</code></dt>
-<dd> <code><a href="/docs/linux/man/1-doveadm-expunge/">doveadm-expunge</a></code>(1), Expunge messages matching given search query.</dd>
-<dt><code>doveadm fetch</code></dt>
-<dd> <code><a href="/docs/linux/man/1-doveadm-fetch/">doveadm-fetch</a></code>(1), Fetch messages matching given search query.</dd>
-<dt><code>doveadm flags</code></dt>
-<dd> <code><a href="/docs/linux/man/1-doveadm-flags/">doveadm-flags</a></code>(1), Add, remove or replace messages&#8217; flags.</dd>
-<dt><code>doveadm force-resync</code></dt>
-<dd> <code><a href="/docs/linux/man/1-doveadm-force-resync/">doveadm-force-resync</a></code>(1), Repair broken mailboxes, in case Dovecot doesn&#8217;t automatically do that.</dd>
-<dt><code>doveadm import</code></dt>
-<dd> <code><a href="/docs/linux/man/1-doveadm-import/">doveadm-import</a></code>(1), Import messages matching given search query.</dd>
-<dt><code>doveadm index</code></dt>
-<dd> <code><a href="/docs/linux/man/1-doveadm-index/">doveadm-index</a></code>(1), Index messages in a given mailbox.</dd>
-<dt><code>doveadm mailbox</code></dt>
-<dd> <code><a href="/docs/linux/man/1-doveadm-mailbox/">doveadm-mailbox</a></code>(1), Various commands related to handling mailboxes.</dd>
-<dt><code>doveadm move</code></dt>
-<dd> <code><a href="/docs/linux/man/1-doveadm-move/">doveadm-move</a></code>(1) Move messages matching the given search query into another mailbox.</dd>
-<dt><code>doveadm purge</code></dt>
-<dd> <code><a href="/docs/linux/man/1-doveadm-purge/">doveadm-purge</a></code>(1) Remove messages with refcount=0 from mdbox files.</dd>
-<dt><code>doveadm quota</code></dt>
-<dd> <code><a href="/docs/linux/man/1-doveadm-quota/">doveadm-quota</a></code>(1), Initialize/recalculate or show current quota usage.</dd>
-<dt><code>doveadm search</code></dt>
-<dd> <code><a href="/docs/linux/man/1-doveadm-search/">doveadm-search</a></code>(1), Show a list of mailbox GUIDs and message UIDs matching given search query.</dd></dl>
-<h2>EXIT STATUS</h2>
-<p> <code>doveadm</code> will exit with one of the following values:</p>
-<dl>
-<dt><code>0</code></dt>
-<dd> Selected command was executed successful.</dd>
-<dt><code>&gt;0</code></dt>
-<dd> Command failed in some way.</dd></dl>
-<h2>ENVIRONMENT</h2>
-<dl>
-<dt><code>USER</code></dt>
-<dd> This environment variable is used to determine the <i>user</i> if a command accepts a <i>user</i> but none was specified.</dd></dl>
-<h2>FILES</h2>
-<dl>
-<dt><i>/etc/dovecot/dovecot.conf</i></dt>
-<dd> Dovecot&#8217;s main configuration file.</dd>
-<dt><i>/etc/dovecot/conf.d/10-mail.conf</i></dt>
-<dd> Mailbox locations and namespaces.</dd>
-<dt><i>/etc/dovecot/conf.d/90-plugin.conf</i></dt>
-<dd> Plugin specific settings.</dd></dl>
-<h2>REPORTING BUGS</h2>
-<p> Report bugs, including <i>doveconf -n</i> output, to the Dovecot Mailing List &lt;dovecot [at] dovecot.org&gt;. Information about reporting bugs is available at: <a rel="nofollow" href="http://dovecot.org/bugreport.html">http://dovecot.org/bugreport.html</a></p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-doveadm-help/">doveadm-help</a></code>(1), <code><a href="/docs/linux/man/1-doveconf/">doveconf</a></code>(1), <code><a href="/docs/linux/man/1-dovecot/">dovecot</a></code>(1), <code><a href="/docs/linux/man/1-dsync/">dsync</a></code>(1), <code><a href="/docs/linux/man/7-doveadm-search-query/">doveadm-search-query</a></code>(7) </p>
+<p><b>doveadm</b> - Dovecot's administration utility</p> <h2>SYNOPSIS</h2>
+<pre><code>doveadm [-DOkv] [-i instance-name]
+    [-c config-file] [-o key=value [
+    .. ]] [-f formatter] command [command_options]
+    [command_arguments]</code></pre><h2>DESCRIPTION</h2>
+<p><b>doveadm</b> is the Dovecot administration tool. It can be used to manage various parts of Dovecot, as well as access users' mailboxes.</p>
+<p>Execute <b>doveadm help</b>, for a command usage listing.</p> <h2>GLOBAL OPTIONS</h2>
+<p>Global <a href="/docs/linux/man/1-doveadm/">doveadm</a>(1) <i>options</i>:</p>
+<p><b>-D</b></p> <p>Enables <i>verbosity</i> and debug messages.</p> 
+
+<p><b>-O</b></p> <p>Do not read any config file, just use defaults. The <b>dovecot_storage_version</b> setting defaults to the latest version, but can be overridden with <b>-o</b>.</p> 
+
+<p><b>-k</b></p> <p>Preserve entire environment for doveadm, not just <b>import_environment</b> setting.</p> 
+
+<p><b>-v</b></p> <p>Enables verbosity, including progress counter.</p> 
+
+<p><b>-i</b> <i>instance-name</i></p> <p>If using multiple Dovecot instances, choose the config file based on this instance name.</p>
+<p>See <b>instance_name</b> setting for more information.</p> 
+
+<p><b>-c</b> <i>config-file</i></p> <p>Read configuration from the given <i>config-file</i>. By default it first reads config socket, and then falls back to <i>/etc/dovecot/dovecot.conf</i>. You can also point this to config socket of some instance running compatible version.</p> 
+
+<p><b>-o</b> <i>setting</i><b>=</b><i>value</i></p> <p>Overrides the configuration <i>setting</i> from <i>/etc/dovecot/dovecot.conf</i> and from the userdb with the given <i>value</i>. In order to override multiple settings, the <b>-o</b> option may be specified multiple times.</p> 
+
+<p><b>-f</b> <i>formatter</i></p> <p>Specifies the <i>formatter</i> for formatting the output. Supported formatters are:</p>
+<p><b>flow</b></p> <p>prints each line with <i>key</i><b>=</b><i>value</i> pairs.</p> 
+<p><b>json</b></p> <p>prints a JSON array of JSON objects.</p> 
+<p><b>pager</b></p> <p>prints each <i>key</i>: <i>value</i> pair on its own line and separates records with form feed character (<b>^L</b>).</p> 
+<p><b>tab</b></p> <p>prints a table header followed by tab separated value lines.</p> 
+<p><b>table</b></p> <p>prints a table header followed by adjusted value lines.</p> 
+
+ <h2>COMMANDS</h2>
+<p>These commands work directly with Dovecot's master process.</p> <h3>doveadm reload</h3>
+<p>Force <a href="/docs/linux/man/1-dovecot/">dovecot</a>(1) to reload the configuration.</p> <h3>doveadm stop</h3>
+<p>Stop <a href="/docs/linux/man/1-dovecot/">dovecot</a>(1) and all its child processes.</p> <h2>ADDITIONAL MASTER COMMANDS</h2> <h3>doveadm config</h3>
+<p><a href="/docs/linux/man/1-doveconf/">doveconf</a>(1), Dump Dovecot configuration.</p> <h3>doveadm exec</h3>
+<p><a href="/docs/linux/man/1-doveadm-exec/">doveadm-exec</a>(1), Easily execute commands from Dovecot's libexec_dir.</p> <h3>doveadm instance</h3>
+<p><a href="/docs/linux/man/1-doveadm-instance/">doveadm-instance</a>(1), Manage the list of running Dovecot instances.</p> <h3>doveadm kick</h3>
+<p><a href="/docs/linux/man/1-doveadm-kick/">doveadm-kick</a>(1), Disconnect users by user name and/or IP address.</p> <h3>doveadm log</h3>
+<p><a href="/docs/linux/man/1-doveadm-log/">doveadm-log</a>(1), Locate, test or reopen Dovecot's log files.</p> <h3>doveadm penalty</h3>
+<p><a href="/docs/linux/man/1-doveadm-penalty/">doveadm-penalty</a>(1), Show current penalties.</p> <h3>doveadm proxy</h3>
+<p>doveadm-proxy(1), Handle Dovecot proxy connections.</p> <h3>doveadm who</h3>
+<p><a href="/docs/linux/man/1-doveadm-who/">doveadm-who</a>(1), Show who is logged into the Dovecot server.</p> <h2>AUTHENTICATION COMMANDS</h2> <h3>doveadm auth</h3>
+<p><a href="/docs/linux/man/1-doveadm-auth/">doveadm-auth</a>(1), Test authentication for a user.</p> <h3>doveadm pw</h3>
+<p><a href="/docs/linux/man/1-doveadm-pw/">doveadm-pw</a>(1), Dovecot's password hash generator.</p> <h3>doveadm user</h3>
+<p><a href="/docs/linux/man/1-doveadm-user/">doveadm-user</a>(1), Perform a user lookup in Dovecot's userdbs</p> <h2>MAILBOX COMMANDS</h2> <h3>doveadm acl</h3>
+<p>doveadm-acl(1), Manage Access Control List (ACL).</p> <h3>doveadm altmove</h3>
+<p><a href="/docs/linux/man/1-doveadm-altmove/">doveadm-altmove</a>(1), Move matching mails to the alternative storage.</p> <h3>doveadm backup</h3>
+<p>doveadm-sync(1), Dovecot's one-way mailbox synchronization utility.</p> <h3>doveadm copy</h3>
+<p><a href="/docs/linux/man/1-doveadm-move/">doveadm-move</a>(1), Copy/move messages matching the given search query into another mailbox.</p> <h3>doveadm deduplicate</h3>
+<p><a href="/docs/linux/man/1-doveadm-deduplicate/">doveadm-deduplicate</a>(1), Expunge duplicate messages.</p> <h3>doveadm dump</h3>
+<p><a href="/docs/linux/man/1-doveadm-dump/">doveadm-dump</a>(1), Dump the content of Dovecot's binary mailbox index/log.</p> <h3>doveadm expunge</h3>
+<p><a href="/docs/linux/man/1-doveadm-expunge/">doveadm-expunge</a>(1), Expunge messages matching given search query.</p> <h3>doveadm fetch</h3>
+<p><a href="/docs/linux/man/1-doveadm-fetch/">doveadm-fetch</a>(1), Fetch messages matching given search query.</p> <h3>doveadm flags</h3>
+<p><a href="/docs/linux/man/1-doveadm-flags/">doveadm-flags</a>(1), Add, remove or replace messages' flags.</p> <h3>doveadm force-resync</h3>
+<p><a href="/docs/linux/man/1-doveadm-force-resync/">doveadm-force-resync</a>(1), Repair broken mailboxes, in case Dovecot doesn't automatically do that.</p> <h3>doveadm fs</h3>
+<p>doveadm-fs(1), Interact with the abstract mail storage filesystem.</p> <h3>doveadm fts</h3>
+<p>doveadm-fts(1), Manipulate the Full Text Search (FTS) index.</p> <h3>doveadm import</h3>
+<p><a href="/docs/linux/man/1-doveadm-import/">doveadm-import</a>(1), Import messages matching given search query.</p> <h3>doveadm index</h3>
+<p><a href="/docs/linux/man/1-doveadm-index/">doveadm-index</a>(1), Index messages in a given mailbox.</p> <h3>doveadm mail fs</h3>
+<p>doveadm-mail-fs(1), Interact with the abstract mail storage filesystem in a user context.</p> <h3>doveadm mailbox</h3>
+<p><a href="/docs/linux/man/1-doveadm-mailbox/">doveadm-mailbox</a>(1), Various commands related to handling mailboxes.</p> <h3>doveadm mailbox cryptokey</h3>
+<p>doveadm-mailbox-cryptokey(1), Mail crypt plugin management.</p> <h3>doveadm move</h3>
+<p><a href="/docs/linux/man/1-doveadm-move/">doveadm-move</a>(1), Move messages matching the given search query into another mailbox.</p> <h3>doveadm purge</h3>
+<p><a href="/docs/linux/man/1-doveadm-purge/">doveadm-purge</a>(1), Remove messages with refcount=0 from mdbox files.</p> <h3>doveadm quota</h3>
+<p><a href="/docs/linux/man/1-doveadm-quota/">doveadm-quota</a>(1), Initialize/recalculate or show current quota usage.</p> <h3>doveadm rebuild</h3>
+<p>doveadm-rebuild(1), Rebuild index metadata from message data.</p> <h3>doveadm save</h3>
+<p>doveadm-save(1), Save email to users' mailboxes.</p> <h3>doveadm search</h3>
+<p><a href="/docs/linux/man/1-doveadm-search/">doveadm-search</a>(1), Show a list of mailbox GUIDs and message UIDs matching given search query.</p> <h3>doveadm stats</h3>
+<p>doveadm-stats(1), Inspect or reset stats.</p> <h3>doveadm sync</h3>
+<p>doveadm-sync(1), Dovecot's two-way mailbox synchronization utility.</p> <h2>EXIT STATUS</h2>
+<p><b>doveadm</b> will exit with one of the following values:</p>
+<p><b>0</b></p> <p>Selected command was executed successful.</p> 
+
+<p><b>64</b></p> <p>Command line usage error.</p> 
+
+<p><b>65</b></p> <p>Data format error or operation is not possible.</p> 
+
+<p><b>67</b></p> <p>User does not exist.</p> 
+
+<p><b>68</b></p> <p>Input file, address or other resource does not exist.</p> 
+
+<p><b>73</b></p> <p>Cannot create output file.</p> 
+
+<p><b>75</b></p> <p>There was some temporary error, check logs.</p> 
+
+<p><b>76</b></p> <p>Protocol error during remote host connection.</p> 
+
+<p><b>77</b></p> <p>Permission error.</p> 
+
+<p><b>78</b></p> <p>Configuration error.</p> 
+
+<p><b>127</b></p> <p>Unknown error.</p> 
+ <h2>ENVIRONMENT</h2>
+<p><b>USER</b></p> <p>This environment variable is used to determine the <i>user</i> if a command accepts a <i>user</i> but none was specified.</p> 
+ <h2>FILES</h2>
+<p><i>/etc/dovecot/dovecot.conf</i></p> <p>Dovecot's main configuration file.</p> 
+
+<p><i>/etc/dovecot/conf.d/10-mail.conf</i></p> <p>Mailbox locations and namespaces.</p> 
+
+<p><i>/etc/dovecot/conf.d/90-plugin.conf</i></p> <p>Plugin specific settings.</p> 
+ <h2>REPORTING BUGS</h2>
+<p>Report bugs, including <i>doveconf -n</i> output, to the Dovecot Mailing List <i>⟨dovecot@dovecot.org⟩</i>. Information about reporting bugs is available at: <i>⟨https://dovecot.org/bugreport.html⟩</i></p> <h2>SEE ALSO</h2>
+<p><a href="/docs/linux/man/1-doveadm-help/">doveadm-help</a>(1)</p>
