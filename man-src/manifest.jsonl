@@ -18922,9 +18922,9 @@
 {"id": 310060, "section": "3", "name": "sdl_sound", "url": "/docs/linux/man/3-sdl_sound/", "title": "sdl_sound(3)", "description": ""}
 {"id": 310061, "section": "3", "name": "sdot", "url": "/docs/linux/man/3-sdot/", "title": "sdot(3)", "description": ""}
 {"id": 310062, "section": "3", "name": "sdsdot", "url": "/docs/linux/man/3-sdsdot/", "title": "sdsdot(3)", "description": ""}
-{"id": 310063, "section": "3", "name": "sd_alert", "url": "/docs/linux/man/3-sd_alert/", "title": "sd_alert(3)", "description": ""}
-{"id": 310064, "section": "3", "name": "sd_crit", "url": "/docs/linux/man/3-sd_crit/", "title": "sd_crit(3)", "description": ""}
-{"id": 310065, "section": "3", "name": "sd_err", "url": "/docs/linux/man/3-sd_err/", "title": "sd_err(3)", "description": ""}
+{"id": 310063, "section": "3", "name": "sd_alert", "url": "/docs/linux/man/3-sd_alert/", "title": "sd_alert(3)", "description": "sd-daemon, SD_EMERG, SD_ALERT, SD_CRIT, SD_ERR, SD_WARNING, SD_NOTICE, SD_INFO, SD_DEBUG – APIs for new-style daemons"}
+{"id": 310064, "section": "3", "name": "sd_crit", "url": "/docs/linux/man/3-sd_crit/", "title": "sd_crit(3)", "description": "sd-daemon, SD_EMERG, SD_ALERT, SD_CRIT, SD_ERR, SD_WARNING, SD_NOTICE, SD_INFO, SD_DEBUG – APIs for new-style daemons"}
+{"id": 310065, "section": "3", "name": "sd_err", "url": "/docs/linux/man/3-sd_err/", "title": "sd_err(3)", "description": "sd-daemon, SD_EMERG, SD_ALERT, SD_CRIT, SD_ERR, SD_WARNING, SD_NOTICE, SD_INFO, SD_DEBUG – APIs for new-style daemons"}
 {"id": 310066, "section": "3", "name": "sd_id128_const_str", "url": "/docs/linux/man/3-sd_id128_const_str/", "title": "sd_id128_const_str(3)", "description": ""}
 {"id": 310067, "section": "3", "name": "sd_id128_format_str", "url": "/docs/linux/man/3-sd_id128_format_str/", "title": "sd_id128_format_str(3)", "description": ""}
 {"id": 310068, "section": "3", "name": "sd_id128_format_val", "url": "/docs/linux/man/3-sd_id128_format_val/", "title": "sd_id128_format_val(3)", "description": ""}
@@ -35810,7 +35810,7 @@
 {"id": 328881, "section": "3", "name": "pam_get_authtok_noverify", "url": "/docs/linux/man/3-pam_get_authtok_noverify/", "title": "pam_get_authtok_noverify(3)", "description": "pam_get_authtok, pam_get_authtok_verify, pam_get_authtok_noverify – get authentication token"}
 {"id": 328882, "section": "3", "name": "pam_get_authtok_verify", "url": "/docs/linux/man/3-pam_get_authtok_verify/", "title": "pam_get_authtok_verify(3)", "description": "pam_get_authtok, pam_get_authtok_verify, pam_get_authtok_noverify – get authentication token"}
 {"id": 328883, "section": "3", "name": "pam_get_data", "url": "/docs/linux/man/3-pam_get_data/", "title": "pam_get_data(3)", "description": "pam_get_data – get module internal data"}
-{"id": 328884, "section": "3", "name": "pam_get_item", "url": "/docs/linux/man/3-pam_get_item/", "title": "pam_get_item(3)", "description": "pam_get_item – getting PAM informations"}
+{"id": 328884, "section": "3", "name": "pam_get_item", "url": "/docs/linux/man/3-pam_get_item/", "title": "pam_get_item(3)", "description": "pam_get_item – getting PAM information"}
 {"id": 328885, "section": "3", "name": "pam_get_user", "url": "/docs/linux/man/3-pam_get_user/", "title": "pam_get_user(3)", "description": "pam_get_user – get user name"}
 {"id": 328886, "section": "3", "name": "pam_getenv", "url": "/docs/linux/man/3-pam_getenv/", "title": "pam_getenv(3)", "description": "pam_getenv – get a PAM environment variable"}
 {"id": 328887, "section": "3", "name": "pam_getenvlist", "url": "/docs/linux/man/3-pam_getenvlist/", "title": "pam_getenvlist(3)", "description": "pam_getenvlist – getting the PAM environment"}
@@ -35822,7 +35822,7 @@
 {"id": 328893, "section": "3", "name": "pam_prompt", "url": "/docs/linux/man/3-pam_prompt/", "title": "pam_prompt(3)", "description": "pam_prompt, pam_vprompt – interface to conversation function"}
 {"id": 328894, "section": "3", "name": "pam_putenv", "url": "/docs/linux/man/3-pam_putenv/", "title": "pam_putenv(3)", "description": "pam_putenv – set or change PAM environment variable"}
 {"id": 328895, "section": "3", "name": "pam_set_data", "url": "/docs/linux/man/3-pam_set_data/", "title": "pam_set_data(3)", "description": "pam_set_data – set module internal data"}
-{"id": 328896, "section": "3", "name": "pam_set_item", "url": "/docs/linux/man/3-pam_set_item/", "title": "pam_set_item(3)", "description": "pam_set_item – set and update PAM informations"}
+{"id": 328896, "section": "3", "name": "pam_set_item", "url": "/docs/linux/man/3-pam_set_item/", "title": "pam_set_item(3)", "description": "pam_set_item – set and update PAM information"}
 {"id": 328897, "section": "3", "name": "pam_setcred", "url": "/docs/linux/man/3-pam_setcred/", "title": "pam_setcred(3)", "description": "pam_setcred – establish / delete user credentials"}
 {"id": 328898, "section": "3", "name": "pam_sm_acct_mgmt", "url": "/docs/linux/man/3-pam_sm_acct_mgmt/", "title": "pam_sm_acct_mgmt(3)", "description": "pam_sm_acct_mgmt – PAM service function for account management"}
 {"id": 328899, "section": "3", "name": "pam_sm_authenticate", "url": "/docs/linux/man/3-pam_sm_authenticate/", "title": "pam_sm_authenticate(3)", "description": "pam_sm_authenticate – PAM service function for user authentication"}
@@ -35830,7 +35830,7 @@
 {"id": 328901, "section": "3", "name": "pam_sm_close_session", "url": "/docs/linux/man/3-pam_sm_close_session/", "title": "pam_sm_close_session(3)", "description": "pam_sm_close_session – PAM service function to terminate session management"}
 {"id": 328902, "section": "3", "name": "pam_sm_open_session", "url": "/docs/linux/man/3-pam_sm_open_session/", "title": "pam_sm_open_session(3)", "description": "pam_sm_open_session – PAM service function to start session management"}
 {"id": 328903, "section": "3", "name": "pam_sm_setcred", "url": "/docs/linux/man/3-pam_sm_setcred/", "title": "pam_sm_setcred(3)", "description": "pam_sm_setcred – PAM service function to alter credentials"}
-{"id": 328904, "section": "3", "name": "pam_start", "url": "/docs/linux/man/3-pam_start/", "title": "pam_start(3)", "description": "pam_start – initialization of PAM transaction"}
+{"id": 328904, "section": "3", "name": "pam_start", "url": "/docs/linux/man/3-pam_start/", "title": "pam_start(3)", "description": "pam_start, pam_start_confdir – initialization of PAM transaction"}
 {"id": 328905, "section": "3", "name": "pam_strerror", "url": "/docs/linux/man/3-pam_strerror/", "title": "pam_strerror(3)", "description": "pam_strerror – return string describing PAM error code"}
 {"id": 328906, "section": "3", "name": "pam_syslog", "url": "/docs/linux/man/3-pam_syslog/", "title": "pam_syslog(3)", "description": "pam_syslog, pam_vsyslog – send messages to the system logger"}
 {"id": 328907, "section": "3", "name": "pam_verror", "url": "/docs/linux/man/3-pam_verror/", "title": "pam_verror(3)", "description": "pam_error, pam_verror – display error messages to the user"}
@@ -36114,7 +36114,7 @@
 {"id": 329200, "section": "3", "name": "persp_project", "url": "/docs/linux/man/3-persp_project/", "title": "persp_project(3)", "description": "persp_project, persp_project_f – Projects a 3d point into 2d screen space. Allegro game programming library."}
 {"id": 329201, "section": "3", "name": "persp_project_f", "url": "/docs/linux/man/3-persp_project_f/", "title": "persp_project_f(3)", "description": "persp_project, persp_project_f – Projects a 3d point into 2d screen space. Allegro game programming library."}
 {"id": 329202, "section": "3", "name": "pid_t", "url": "/docs/linux/man/3-pid_t/", "title": "pid_t(3)", "description": "pid_t, uid_t, gid_t, id_t – process/user/group identifier"}
-{"id": 329203, "section": "3", "name": "pidfile", "url": "/docs/linux/man/3-pidfile/", "title": "pidfile(3)", "description": "pidfile_open pidfile_write pidfile_close pidfile_remove – library for PID files handling"}
+{"id": 329203, "section": "3", "name": "pidfile", "url": "/docs/linux/man/3-pidfile/", "title": "pidfile(3)", "description": "pidfile_open, pidfile_write, pidfile_close, pidfile_remove, pidfile_fileno – library for PID files handling"}
 {"id": 329209, "section": "3", "name": "pivot_scaled_sprite", "url": "/docs/linux/man/3-pivot_scaled_sprite/", "title": "pivot_scaled_sprite(3)", "description": "pivot_scaled_sprite – Rotates and stretches a sprite around a specified point. Allegro game programming library."}
 {"id": 329210, "section": "3", "name": "pivot_scaled_sprite_v_flip", "url": "/docs/linux/man/3-pivot_scaled_sprite_v_flip/", "title": "pivot_scaled_sprite_v_flip(3)", "description": "pivot_scaled_sprite_v_flip – Rotates, stretches and flips a sprite around a specified point. Allegro game programming library."}
 {"id": 329211, "section": "3", "name": "pivot_sprite", "url": "/docs/linux/man/3-pivot_sprite/", "title": "pivot_sprite(3)", "description": "pivot_sprite – Rotates a sprite around a specified point. Allegro game programming library."}
@@ -36633,7 +36633,7 @@
 {"id": 329731, "section": "3", "name": "qwtlicense", "url": "/docs/linux/man/3-qwtlicense/", "title": "qwtlicense(3)", "description": ""}
 {"id": 329732, "section": "3", "name": "r0_", "url": "/docs/linux/man/3-r0_/", "title": "r0_(3)", "description": "QuantLib::Vasicek – Vasicek model class"}
 {"id": 329733, "section": "3", "name": "rstarfinder", "url": "/docs/linux/man/3-rstarfinder/", "title": "rstarfinder(3)", "description": "QuantLib::JamshidianSwaptionEngine – Jamshidian swaption engine."}
-{"id": 329734, "section": "3", "name": "radixsort", "url": "/docs/linux/man/3-radixsort/", "title": "radixsort(3)", "description": "radixsort sradixsort – radix sort"}
+{"id": 329734, "section": "3", "name": "radixsort", "url": "/docs/linux/man/3-radixsort/", "title": "radixsort(3)", "description": "radixsort, sradixsort – radix sort"}
 {"id": 329735, "section": "3", "name": "raise", "url": "/docs/linux/man/3-raise/", "title": "raise(3)", "description": "raise – send a signal to the caller"}
 {"id": 329736, "section": "3", "name": "rancid", "url": "/docs/linux/man/3-rancid/", "title": "rancid(3)", "description": "rancid – rancid perl module"}
 {"id": 329737, "section": "3", "name": "rand", "url": "/docs/linux/man/3-rand/", "title": "rand(3)", "description": "rand, rand_r, srand – pseudo-random number generator"}
@@ -37578,7 +37578,7 @@
 {"id": 330701, "section": "3", "name": "sctp_send", "url": "/docs/linux/man/3-sctp_send/", "title": "sctp_send(3)", "description": "sctp_send – Send a message from a SCTP socket."}
 {"id": 330702, "section": "3", "name": "sctp_sendmsg", "url": "/docs/linux/man/3-sctp_sendmsg/", "title": "sctp_sendmsg(3)", "description": "sctp_sendmsg – Send a message from a SCTP socket."}
 {"id": 330703, "section": "3", "name": "sd-daemon", "url": "/docs/linux/man/3-sd-daemon/", "title": "sd-daemon(3)", "description": "sd-daemon, SD_EMERG, SD_ALERT, SD_CRIT, SD_ERR, SD_WARNING, SD_NOTICE, SD_INFO, SD_DEBUG – APIs for new-style daemons"}
-{"id": 330704, "section": "3", "name": "sd-id128", "url": "/docs/linux/man/3-sd-id128/", "title": "sd-id128(3)", "description": "sd-id128, sd_id128_t, SD_ID128_MAKE, SD_ID128_CONST_STR, SD_ID128_FORMAT_STR, SD_ID128_FORMAT_VAL, sd_id128_equal – APIs for processing 128-bit IDs"}
+{"id": 330704, "section": "3", "name": "sd-id128", "url": "/docs/linux/man/3-sd-id128/", "title": "sd-id128(3)", "description": "sd-id128, SD_ID128_ALLF, SD_ID128_CONST_STR, SD_ID128_FORMAT_STR, SD_ID128_FORMAT_VAL, SD_ID128_MAKE, SD_ID128_MAKE_STR, SD_ID128_MAKE_UUID_STR, SD_ID128_NULL, SD_ID128_UUID_FORMAT_STR, sd_id128_equal, sd_id128_string_equal, sd_id128_in_set, sd_id128_in_set_sentinel, sd_id128_in_setv, sd_id128_is_allf, sd_id128_is_null, sd_id128_t – APIs for processing 128-bit IDs"}
 {"id": 330705, "section": "3", "name": "sd-journal", "url": "/docs/linux/man/3-sd-journal/", "title": "sd-journal(3)", "description": "sd-journal – APIs for submitting and querying log entries to and from the journal"}
 {"id": 330706, "section": "3", "name": "sd-login", "url": "/docs/linux/man/3-sd-login/", "title": "sd-login(3)", "description": "sd-login – APIs for tracking logins"}
 {"id": 330707, "section": "3", "name": "sd-readahead", "url": "/docs/linux/man/3-sd-readahead/", "title": "sd-readahead(3)", "description": "sd-readahead – Reference implementation of APIs for controlling boot-time read-ahead"}
