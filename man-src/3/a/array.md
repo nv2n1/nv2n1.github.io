@@ -5,24 +5,76 @@ name: "array"
 section: "3"
 letter: "a"
 url: "/docs/linux/man/3-array/"
-description: "ql/math/array.hpp – 1-D array used in linear algebra."
+description: "array – Manipulate array variables"
 ---
 
-<p> ql/math/array.hpp &#8211; 1-D array used in linear algebra. </p>
-<h2>SYNOPSIS</h2>
-<p> #include &lt;ql/types.hpp&gt;<br/>
- #include &lt;ql/errors.hpp&gt;<br/>
- #include &lt;ql/utilities/disposable.hpp&gt;<br/>
- #include &lt;boost/iterator/reverse_iterator.hpp&gt;<br/>
- #include &lt;boost/scoped_array.hpp&gt;<br/>
- #include &lt;functional&gt;<br/>
- #include &lt;numeric&gt;<br/>
- #include &lt;vector&gt;<br/>
- #include &lt;iomanip&gt; </p>
-<h3>Classes</h3>
-<p> class <code>Array</code><br/>
- <i>1-D array used in linear algebra. </i></p>
-<h2>Detailed Description</h2>
-<p> 1-D array used in linear algebra. </p>
-<h2>Author</h2>
-<p> Generated automatically by Doxygen for QuantLib from the source code. </p>
+<pre></pre> <h2>NAME</h2>
+<p>array - Manipulate array variables</p> <h2>SYNOPSIS</h2>
+<p>array option arrayName ?arg arg ...?</p><pre><code></code></pre><h2>DESCRIPTION</h2>
+<p>This command performs one of several operations on the variable given by <i>arrayName</i>. Unless otherwise specified for individual commands below, <i>arrayName</i> must be the name of an existing array variable. The <i>option</i> argument determines what action is carried out by the command. The legal <i>options</i> (which may be abbreviated) are:</p>
+<dl> 
+<dt><b>array anymore </b><i>arrayName searchId</i></dt> 
+<dd>Returns 1 if there are any more elements left to be processed in an array search, 0 if all elements have already been returned. <i>SearchId</i> indicates which search on <i>arrayName</i> to check, and must have been the return value from a previous invocation of <b>array startsearch</b>. This option is particularly useful if an array has an element with an empty name, since the return value from <b>array nextelement</b> will not indicate whether the search has been completed.</dd> 
+<dt><b>array donesearch </b><i>arrayName searchId</i></dt> 
+<dd>This command terminates an array search and destroys all the state associated with that search. <i>SearchId</i> indicates which search on <i>arrayName</i> to destroy, and must have been the return value from a previous invocation of <b>array startsearch</b>. Returns an empty string.</dd> 
+<dt><b>array exists </b><i>arrayName</i></dt> 
+<dd>Returns 1 if <i>arrayName</i> is an array variable, 0 if there is no variable by that name or if it is a scalar variable.</dd> 
+<dt><b>array get </b><i>arrayName</i> ?<i>pattern</i>?</dt> 
+<dd>Returns a list containing pairs of elements. The first element in each pair is the name of an element in <i>arrayName</i> and the second element of each pair is the value of the array element. The order of the pairs is undefined. If <i>pattern</i> is not specified, then all of the elements of the array are included in the result. If <i>pattern</i> is specified, then only those elements whose names match <i>pattern</i> (using the matching rules of <b>string match</b>) are included. If <i>arrayName</i> is not the name of an array variable, or if the array contains no elements, then an empty list is returned. If traces on the array modify the list of elements, the elements returned are those that exist both before and after the call to <b>array get</b>.</dd> 
+<dt><b>array names </b><i>arrayName</i> ?<i>mode</i>? ?<i>pattern</i>?</dt> 
+<dd>Returns a list containing the names of all of the elements in the array that match <i>pattern</i>. <i>Mode</i> may be one of <b>-exact</b>, <b>-glob</b>, or <b>-regexp</b>. If specified, <i>mode</i> designates which matching rules to use to match <i>pattern</i> against the names of the elements in the array. If not specified, <i>mode</i> defaults to <b>-glob</b>. See the documentation for <b>string match</b> for information on glob style matching, and the documentation for <b>regexp</b> for information on regexp matching. If <i>pattern</i> is omitted then the command returns all of the element names in the array. If there are no (matching) elements in the array, or if <i>arrayName</i> is not the name of an array variable, then an empty string is returned.</dd> 
+<dt><b>array nextelement </b><i>arrayName searchId</i></dt> 
+<dd>Returns the name of the next element in <i>arrayName</i>, or an empty string if all elements of <i>arrayName</i> have already been returned in this search. The <i>searchId</i> argument identifies the search, and must have been the return value of an <b>array startsearch</b> command. Warning: if elements are added to or deleted from the array, then all searches are automatically terminated just as if <b>array donesearch</b> had been invoked; this will cause <b>array nextelement</b> operations to fail for those searches.</dd> 
+<dt><b>array set </b><i>arrayName list</i></dt> 
+<dd>Sets the values of one or more elements in <i>arrayName</i>. <i>list</i> must have a form like that returned by <b>array get</b>, consisting of an even number of elements. Each odd-numbered element in <i>list</i> is treated as an element name within <i>arrayName</i>, and the following element in <i>list</i> is used as a new value for that array element. If the variable <i>arrayName</i> does not already exist and <i>list</i> is empty, <i>arrayName</i> is created with an empty array value.</dd> 
+<dt><b>array size </b><i>arrayName</i></dt> 
+<dd>Returns a decimal string giving the number of elements in the array. If <i>arrayName</i> is not the name of an array then 0 is returned.</dd> 
+<dt><b>array startsearch </b><i>arrayName</i></dt> 
+<dd>This command initializes an element-by-element search through the array given by <i>arrayName</i>, such that invocations of the <b>array nextelement</b> command will return the names of the individual elements in the array. When the search has been completed, the <b>array donesearch</b> command should be invoked. The return value is a search identifier that must be used in <b>array nextelement</b> and <b>array donesearch</b> commands; it allows multiple searches to be underway simultaneously for the same array. It is currently more efficient and easier to use either the <b>array</b> <b>get</b> or <b>array names</b>, together with <b>foreach</b>, to iterate over all but very large arrays. See the examples below for how to do this.</dd> 
+<dt><b>array statistics </b><i>arrayName</i></dt> 
+<dd>Returns statistics about the distribution of data within the hashtable that represents the array. This information includes the number of entries in the table, the number of buckets, and the utilization of the buckets.</dd> 
+<dt><b>array unset </b><i>arrayName</i> ?<i>pattern</i>?</dt> 
+<dd>Unsets all of the elements in the array that match <i>pattern</i> (using the matching rules of <b>string match</b>). If <i>arrayName</i> is not the name of an array variable or there are no matching elements in the array, no error will be raised. If <i>pattern</i> is omitted and <i>arrayName</i> is an array variable, then the command unsets the entire array. The command always returns an empty string.</dd>
+</dl> <h2>EXAMPLES</h2> <pre><b>array set</b> colorcount {
+    red   1
+    green 5
+    blue  4
+    white 9
+}
+foreach {color count} [<b>array get</b> colorcount] {
+    puts &quot;Color: $color Count: $count&quot;
+}
+  <b>→</b> Color: blue Count: 4
+    Color: white Count: 9
+    Color: green Count: 5
+    Color: red Count: 1
+foreach color [<b>array names</b> colorcount] {
+    puts &quot;Color: $color Count: $colorcount($color)&quot;
+}
+  <b>→</b> Color: blue Count: 4
+    Color: white Count: 9
+    Color: green Count: 5
+    Color: red Count: 1
+foreach color [lsort [<b>array names</b> colorcount]] {
+    puts &quot;Color: $color Count: $colorcount($color)&quot;
+}
+  <b>→</b> Color: blue Count: 4
+    Color: green Count: 5
+    Color: red Count: 1
+    Color: white Count: 9
+<b>array statistics</b> colorcount
+  <b>→</b> 4 entries in table, 4 buckets
+    number of buckets with 0 entries: 1
+    number of buckets with 1 entries: 2
+    number of buckets with 2 entries: 1
+    number of buckets with 3 entries: 0
+    number of buckets with 4 entries: 0
+    number of buckets with 5 entries: 0
+    number of buckets with 6 entries: 0
+    number of buckets with 7 entries: 0
+    number of buckets with 8 entries: 0
+    number of buckets with 9 entries: 0
+    number of buckets with 10 or more entries: 0
+    average search distance for entry: 1.2</pre> <h2>SEE ALSO</h2>
+<p><a href="/docs/linux/man/3-list/">list</a>(3tcl), <a href="/docs/linux/man/3-string/">string</a>(3tcl), <a href="/docs/linux/man/3-variable/">variable</a>(3tcl), <a href="/docs/linux/man/3-trace/">trace</a>(3tcl), foreach(3tcl)</p> <h2>KEYWORDS</h2>
+<p>array, element names, search</p>

@@ -5,60 +5,49 @@ name: "apply"
 section: "3"
 letter: "a"
 url: "/docs/linux/man/3-apply/"
-description: "QuantLib::LiborForwardModelProcess – libor-forward-model process"
+description: "apply – Apply an anonymous function"
 ---
 
-<p> QuantLib::LiborForwardModelProcess &#8211; libor-forward-model process </p>
-<h2>SYNOPSIS</h2>
-<p> #include &lt;ql/legacy/libormarketmodels/lfmprocess.hpp&gt; </p>
-<p> Inherits <code>QuantLib::StochasticProcess</code>. </p>
-<h3>Public Member Functions</h3>
-<p> <code>LiborForwardModelProcess</code> (Size size, const boost::shared_ptr&lt; <code>IborIndex</code> &gt; &amp;index) </p>
-<p> <code>Disposable</code>&lt; <code>Array</code> &gt; <code>initialValues</code> () const<br/>
- <i>returns the initial values of the state variables </i><br/>
- <code>Disposable</code>&lt; <code>Array</code> &gt; <code>drift</code> (Time t, const <code>Array</code> &amp;x) const<br/>
- <i>returns the drift part of the equation, i.e., $ mu(t, mathrm{x}_t) $ </i><br/>
- <code>Disposable</code>&lt; <code>Matrix</code> &gt; <code>diffusion</code> (Time t, const <code>Array</code> &amp;x) const<br/>
- <i>returns the diffusion part of the equation, i.e. $ igma(t, mathrm{x}_t) $ </i><br/>
- <code>Disposable</code>&lt; <code>Matrix</code> &gt; <code>covariance</code> (Time t0, const <code>Array</code> &amp;x0, Time dt) const </p>
-<p> <code>Disposable</code>&lt; <code>Array</code> &gt; <code>apply</code> (const <code>Array</code> &amp;x0, const <code>Array</code> &amp;dx) const </p>
-<p> <code>Disposable</code>&lt; <code>Array</code> &gt; <code>evolve</code> (Time t0, const <code>Array</code> &amp;x0, Time dt, const <code>Array</code> &amp;dw) const </p>
-<p> Size <code>size</code> () const<br/>
- <i>returns the number of dimensions of the stochastic process </i><br/>
- Size <code>factors</code> () const<br/>
- <i>returns the number of independent factors of the process </i><br/>
- boost::shared_ptr&lt; <code>IborIndex</code> &gt; <code>index</code> () const </p>
-<p> Leg <code>cashFlows</code> (<code>Real</code> amount=1.0) const </p>
-<p> void <code>setCovarParam</code> (const boost::shared_ptr&lt; <code>LfmCovarianceParameterization</code> &gt; &amp;param) </p>
-<p> boost::shared_ptr&lt; <code>LfmCovarianceParameterization</code> &gt; <code>covarParam</code> () const </p>
-<p> Size <code>nextIndexReset</code> (Time t) const </p>
-<p> const std::vector&lt; Time &gt; &amp; <code>fixingTimes</code> () const </p>
-<p> const std::vector&lt; <code>Date</code> &gt; &amp; <code>fixingDates</code> () const </p>
-<p> const std::vector&lt; Time &gt; &amp; <code>accrualStartTimes</code> () const </p>
-<p> const std::vector&lt; Time &gt; &amp; <code>accrualEndTimes</code> () const </p>
-<p> std::vector&lt; <code>DiscountFactor</code> &gt; <code>discountBond</code> (const std::vector&lt; <code>Rate</code> &gt; &amp;rates) const </p>
-<h2>Detailed Description</h2>
-<p> libor-forward-model process </p>
-<p> stochastic process of a libor forward model using the rolling forward measure incl. predictor-corrector step </p>
-<p> References: </p>
-<p> Glasserman, Paul, 2004, Monte Carlo Methods in Financial Engineering, Springer, Section 3.7 </p>
-<p> Antoon Pelsser, 2000, Efficient Methods for Valuing Interest Rate Derivatives, Springer, 8 </p>
-<p> Hull, John, White, Alan, 1999, <code>Forward</code> Rate Volatilities, <code>Swap</code> Rate Volatilities and the Implementation of the <code>Libor</code> Market Model (&lt;<a rel="nofollow" href="http://www.rotman.utoronto.ca/~amackay/fin/libormktmodel2.pdf">http://www.rotman.utoronto.ca/~amackay/fin/libormktmodel2.pdf</a>&gt;) </p>
-<p> <code>Tests</code></p>
-<dl>
-<dd> the correctness is tested by Monte-Carlo reproduction of caplet &amp; ratchet NPVs and comparison with Black pricing.</dd></dl>
-<p> <code>Warning</code></p>
-<dl>
-<dd> this class does not work correctly with Visual C++ 6.</dd></dl>
-<h2>Member Function Documentation</h2>
-<h3><code>Disposable</code>&lt;<code>Matrix</code>&gt; covariance (Time t0, const <code>Array</code> &amp; x0, Time dt) const [virtual]</h3>
-<p> returns the covariance $ V(mathrm{x}_{t_0 + Delta t} | mathrm{x}_{t_0} = mathrm{x}_0) $ of the process after a time interval $ Delta t $ according to the given discretization. This method can be overridden in derived classes which want to hard-code a particular discretization. </p>
-<p> Reimplemented from <code>StochasticProcess</code>.</p>
-<h3><code>Disposable</code>&lt;<code>Array</code>&gt; apply (const <code>Array</code> &amp; x0, const <code>Array</code> &amp; dx) const [virtual]</h3>
-<p> applies a change to the asset value. By default, it returns $ mathrm{x} + Delta mathrm{x} $. </p>
-<p> Reimplemented from <code>StochasticProcess</code>.</p>
-<h3><code>Disposable</code>&lt;<code>Array</code>&gt; evolve (Time t0, const <code>Array</code> &amp; x0, Time dt, const <code>Array</code> &amp; dw) const [virtual]</h3>
-<p> returns the asset value after a time interval $ Delta t $ according to the given discretization. By default, it returns [ E(mathrm{x}_0,t_0,Delta t) + S(mathrm{x}_0,t_0,Delta t) dot Delta mathrm{w} ] where $ E $ is the expectation and $ S $ the standard deviation. </p>
-<p> Reimplemented from <code>StochasticProcess</code>. </p>
-<h2>Author</h2>
-<p> Generated automatically by Doxygen for QuantLib from the source code. </p>
+<pre></pre> <h2>NAME</h2>
+<p>apply - Apply an anonymous function</p> <h2>SYNOPSIS</h2>
+<p>apply func ?arg1 arg2 ...?</p><pre><code></code></pre><h2>DESCRIPTION</h2>
+<p>The command <b>apply</b> applies the function <i>func</i> to the arguments <i>arg1 arg2 ...</i> and returns the result.</p>
+<p>The function <i>func</i> is a two element list <i>{args body}</i> or a three element list <i>{args body namespace}</i> (as if the <b>list</b> command had been used). The first element <i>args</i> specifies the formal arguments to <i>func</i>. The specification of the formal arguments <i>args</i> is shared with the <b>proc</b> command, and is described in detail in the corresponding manual page.</p>
+<p>The contents of <i>body</i> are executed by the Tcl interpreter after the local variables corresponding to the formal arguments are given the values of the actual parameters <i>arg1 arg2 ...</i>. When <i>body</i> is being executed, variable names normally refer to local variables, which are created automatically when referenced and deleted when <b>apply</b> returns. One local variable is automatically created for each of the function's arguments. Global variables can only be accessed by invoking the <b>global</b> command or the <b>upvar</b> command. Namespace variables can only be accessed by invoking the <b>variable</b> command or the <b>upvar</b> command.</p>
+<p>The invocation of <b>apply</b> adds a call frame to Tcl's evaluation stack (the stack of frames accessed via <b>uplevel</b>). The execution of <i>body</i> proceeds in this call frame, in the namespace given by <i>namespace</i> or in the global namespace if none was specified. If given, <i>namespace</i> is interpreted relative to the global namespace even if its name does not start with “::”.</p>
+<p>The semantics of <b>apply</b> can also be described by:</p>
+ <pre>proc apply {fun args} {
+    set len [llength $fun]
+    if {($len &lt; 2) || ($len &gt; 3)} {
+         error &quot;can't interpret \&quot;$fun\&quot; as anonymous function&quot;
+    }
+    lassign $fun argList body ns
+    set name ::$ns::[getGloballyUniqueName]
+    set body0 {
+         rename [lindex [info level 0] 0] {}
+    }
+    proc $name $argList ${body0}$body
+    set code [catch {uplevel 1 $name $args} res opt]
+    return -options $opt $res
+}</pre> <h2>EXAMPLES</h2>
+<p>This shows how to make a simple general command that applies a transformation to each element of a list.</p>
+ <pre>proc map {lambda list} {
+    set result {}
+    foreach item $list {
+        lappend result [<b>apply</b> $lambda $item]
+    }
+    return $result
+}
+map {x {return [string length $x]:$x}} {a bb ccc dddd}
+      <i>→ 1:a 2:bb 3:ccc 4:dddd</i>
+map {x {expr {$x**2 + 3*$x - 2}}} {-4 -3 -2 -1 0 1 2 3 4}
+      <i>→ 2 -2 -4 -4 -2 2 8 16 26</i></pre> <p>The <b>apply</b> command is also useful for defining callbacks for use in the <b>trace</b> command:</p>
+ <pre>set vbl &quot;123abc&quot;
+trace add variable vbl write {<b>apply</b> {{v1 v2 op} {
+    upvar 1 $v1 v
+    puts &quot;updated variable to \&quot;$v\&quot;&quot;
+}}}
+set vbl 123
+set vbl abc</pre> <h2>SEE ALSO</h2>
+<p>proc(3tcl), uplevel(3tcl)</p> <h2>KEYWORDS</h2>
+<p>anonymous function, argument, lambda, procedure</p>

@@ -13998,7 +13998,7 @@
 {"id": 305067, "section": "3", "name": "applicationshell", "url": "/docs/linux/man/3-applicationshell/", "title": "applicationshell(3)", "description": "ApplicationShell — The ApplicationShell widget class"}
 {"id": 305068, "section": "3", "name": "argentina", "url": "/docs/linux/man/3-argentina/", "title": "argentina(3)", "description": "QuantLib::Argentina – Argentinian calendars."}
 {"id": 305069, "section": "3", "name": "armijolinesearch", "url": "/docs/linux/man/3-armijolinesearch/", "title": "armijolinesearch(3)", "description": "QuantLib::ArmijoLineSearch – Armijo line search."}
-{"id": 305070, "section": "3", "name": "array", "url": "/docs/linux/man/3-array/", "title": "array(3)", "description": "ql/math/array.hpp – 1-D array used in linear algebra."}
+{"id": 305070, "section": "3", "name": "array", "url": "/docs/linux/man/3-array/", "title": "array(3)", "description": "array – Manipulate array variables"}
 {"id": 305071, "section": "3", "name": "assetornothingpayoff", "url": "/docs/linux/man/3-assetornothingpayoff/", "title": "assetornothingpayoff(3)", "description": "QuantLib::AssetOrNothingPayoff – Binary asset-or-nothing payoff."}
 {"id": 305072, "section": "3", "name": "assetswap", "url": "/docs/linux/man/3-assetswap/", "title": "assetswap(3)", "description": "ql/instruments/assetswap.hpp – Bullet bond vs Libor swap."}
 {"id": 305073, "section": "3", "name": "atlas", "url": "/docs/linux/man/3-atlas/", "title": "atlas(3)", "description": "Atlas – The Atlas namespace."}
@@ -22953,7 +22953,7 @@
 {"id": 314106, "section": "3", "name": "acl_copy_ext", "url": "/docs/linux/man/3-acl_copy_ext/", "title": "acl_copy_ext(3)", "description": "acl_copy_ext – copy an ACL from internal to external representation"}
 {"id": 314107, "section": "3", "name": "acl_copy_int", "url": "/docs/linux/man/3-acl_copy_int/", "title": "acl_copy_int(3)", "description": "acl_copy_int – copy an ACL from external to internal representation"}
 {"id": 314108, "section": "3", "name": "acl_create_entry", "url": "/docs/linux/man/3-acl_create_entry/", "title": "acl_create_entry(3)", "description": "acl_create_entry – create a new ACL entry"}
-{"id": 314109, "section": "3", "name": "acl_delete_def_file", "url": "/docs/linux/man/3-acl_delete_def_file/", "title": "acl_delete_def_file(3)", "description": "acl_delete_def_file – delete a default ACL by filename"}
+{"id": 314109, "section": "3", "name": "acl_delete_def_file", "url": "/docs/linux/man/3-acl_delete_def_file/", "title": "acl_delete_def_file(3)", "description": "acl_delete_def_file, acl_delete_def_file_at – delete a default ACL by filename"}
 {"id": 314110, "section": "3", "name": "acl_delete_entry", "url": "/docs/linux/man/3-acl_delete_entry/", "title": "acl_delete_entry(3)", "description": "acl_delete_entry – delete an ACL entry"}
 {"id": 314111, "section": "3", "name": "acl_delete_perm", "url": "/docs/linux/man/3-acl_delete_perm/", "title": "acl_delete_perm(3)", "description": "acl_delete_perm – delete a permission from an ACL permission set"}
 {"id": 314112, "section": "3", "name": "acl_dup", "url": "/docs/linux/man/3-acl_dup/", "title": "acl_dup(3)", "description": "acl_dup – duplicate an ACL"}
@@ -22961,20 +22961,20 @@
 {"id": 314114, "section": "3", "name": "acl_equiv_mode", "url": "/docs/linux/man/3-acl_equiv_mode/", "title": "acl_equiv_mode(3)", "description": "acl_equiv_mode – check for an equivalent ACL"}
 {"id": 314115, "section": "3", "name": "acl_error", "url": "/docs/linux/man/3-acl_error/", "title": "acl_error(3)", "description": "acl_error – convert an ACL error code to a text message"}
 {"id": 314116, "section": "3", "name": "acl_extended_fd", "url": "/docs/linux/man/3-acl_extended_fd/", "title": "acl_extended_fd(3)", "description": "acl_extended_fd – test for information in the ACL by file descriptor"}
-{"id": 314117, "section": "3", "name": "acl_extended_file", "url": "/docs/linux/man/3-acl_extended_file/", "title": "acl_extended_file(3)", "description": "acl_extended_file, acl_extended_file_nofollow – test for information in ACLs by file name"}
+{"id": 314117, "section": "3", "name": "acl_extended_file", "url": "/docs/linux/man/3-acl_extended_file/", "title": "acl_extended_file(3)", "description": "acl_extended_file, acl_extended_file_at, acl_extended_file_nofollow – test for information in ACLs by file name"}
 {"id": 314118, "section": "3", "name": "acl_free", "url": "/docs/linux/man/3-acl_free/", "title": "acl_free(3)", "description": "acl_free – release memory allocated to an ACL data object"}
 {"id": 314119, "section": "3", "name": "acl_from_mode", "url": "/docs/linux/man/3-acl_from_mode/", "title": "acl_from_mode(3)", "description": "acl_from_mode – create an ACL from file permission bits"}
 {"id": 314120, "section": "3", "name": "acl_from_text", "url": "/docs/linux/man/3-acl_from_text/", "title": "acl_from_text(3)", "description": "acl_from_text – create an ACL from text"}
 {"id": 314121, "section": "3", "name": "acl_get_entry", "url": "/docs/linux/man/3-acl_get_entry/", "title": "acl_get_entry(3)", "description": "acl_get_entry – get an ACL entry"}
 {"id": 314122, "section": "3", "name": "acl_get_fd", "url": "/docs/linux/man/3-acl_get_fd/", "title": "acl_get_fd(3)", "description": "acl_get_fd – get an ACL by file descriptor"}
-{"id": 314123, "section": "3", "name": "acl_get_file", "url": "/docs/linux/man/3-acl_get_file/", "title": "acl_get_file(3)", "description": "acl_get_file – get an ACL by filename"}
+{"id": 314123, "section": "3", "name": "acl_get_file", "url": "/docs/linux/man/3-acl_get_file/", "title": "acl_get_file(3)", "description": "acl_get_file, acl_get_file_at – get an ACL by filename"}
 {"id": 314124, "section": "3", "name": "acl_get_perm", "url": "/docs/linux/man/3-acl_get_perm/", "title": "acl_get_perm(3)", "description": "acl_get_perm – test for a permission in an ACL permission set"}
 {"id": 314125, "section": "3", "name": "acl_get_permset", "url": "/docs/linux/man/3-acl_get_permset/", "title": "acl_get_permset(3)", "description": "acl_get_permset – retrieve the permission set from an ACL entry"}
 {"id": 314126, "section": "3", "name": "acl_get_qualifier", "url": "/docs/linux/man/3-acl_get_qualifier/", "title": "acl_get_qualifier(3)", "description": "acl_get_qualifier – retrieve the qualifier from an ACL entry"}
 {"id": 314127, "section": "3", "name": "acl_get_tag_type", "url": "/docs/linux/man/3-acl_get_tag_type/", "title": "acl_get_tag_type(3)", "description": "acl_get_tag_type – get the tag type of an ACL entry"}
 {"id": 314128, "section": "3", "name": "acl_init", "url": "/docs/linux/man/3-acl_init/", "title": "acl_init(3)", "description": "acl_init – initialize ACL working storage"}
 {"id": 314129, "section": "3", "name": "acl_set_fd", "url": "/docs/linux/man/3-acl_set_fd/", "title": "acl_set_fd(3)", "description": "acl_set_fd – set an ACL by file descriptor"}
-{"id": 314130, "section": "3", "name": "acl_set_file", "url": "/docs/linux/man/3-acl_set_file/", "title": "acl_set_file(3)", "description": "acl_set_file – set an ACL by filename"}
+{"id": 314130, "section": "3", "name": "acl_set_file", "url": "/docs/linux/man/3-acl_set_file/", "title": "acl_set_file(3)", "description": "acl_set_file, acl_set_file_at – set an ACL by filename"}
 {"id": 314131, "section": "3", "name": "acl_set_permset", "url": "/docs/linux/man/3-acl_set_permset/", "title": "acl_set_permset(3)", "description": "acl_set_permset – set the permission set in an ACL entry"}
 {"id": 314132, "section": "3", "name": "acl_set_qualifier", "url": "/docs/linux/man/3-acl_set_qualifier/", "title": "acl_set_qualifier(3)", "description": "acl_set_qualifier – set the qualifier of an ACL entry"}
 {"id": 314133, "section": "3", "name": "acl_set_tag_type", "url": "/docs/linux/man/3-acl_set_tag_type/", "title": "acl_set_tag_type(3)", "description": "acl_set_tag_type – set the tag type of an ACL entry"}
@@ -23718,7 +23718,7 @@
 {"id": 314879, "section": "3", "name": "any-h", "url": "/docs/linux/man/3-any-h/", "title": "any-h(3)", "description": "any.h – Opaque handler to pass different types of values to the API."}
 {"id": 314880, "section": "3", "name": "ao_string_tokenize", "url": "/docs/linux/man/3-ao_string_tokenize/", "title": "ao_string_tokenize(3)", "description": "ao_string_tokenize – tokenize an input string"}
 {"id": 314881, "section": "3", "name": "append_filename", "url": "/docs/linux/man/3-append_filename/", "title": "append_filename(3)", "description": "append_filename – Concatenates a filename to a path. Allegro game programming library."}
-{"id": 314882, "section": "3", "name": "apply", "url": "/docs/linux/man/3-apply/", "title": "apply(3)", "description": "QuantLib::LiborForwardModelProcess – libor-forward-model process"}
+{"id": 314882, "section": "3", "name": "apply", "url": "/docs/linux/man/3-apply/", "title": "apply(3)", "description": "apply – Apply an anonymous function"}
 {"id": 314883, "section": "3", "name": "applyafterapplying", "url": "/docs/linux/man/3-applyafterapplying/", "title": "applyafterapplying(3)", "description": "QuantLib::BoundaryCondition – Abstract boundary condition class for finite difference problems."}
 {"id": 314884, "section": "3", "name": "applyaftersolving", "url": "/docs/linux/man/3-applyaftersolving/", "title": "applyaftersolving(3)", "description": "QuantLib::BoundaryCondition – Abstract boundary condition class for finite difference problems."}
 {"id": 314885, "section": "3", "name": "applybeforeapplying", "url": "/docs/linux/man/3-applybeforeapplying/", "title": "applybeforeapplying(3)", "description": "QuantLib::BoundaryCondition – Abstract boundary condition class for finite difference problems."}
@@ -23729,9 +23729,9 @@
 {"id": 314890, "section": "3", "name": "apply_matrix_f", "url": "/docs/linux/man/3-apply_matrix_f/", "title": "apply_matrix_f(3)", "description": "apply_matrix, apply_matrix_f – Multiplies a point by a transformation matrix. Allegro game programming library."}
 {"id": 314891, "section": "3", "name": "arc", "url": "/docs/linux/man/3-arc/", "title": "arc(3)", "description": "arc – Draws a circular arc. Allegro game programming library."}
 {"id": 314892, "section": "3", "name": "arc4random", "url": "/docs/linux/man/3-arc4random/", "title": "arc4random(3)", "description": "arc4random, arc4random_uniform, arc4random_buf – cryptographically-secure pseudorandom number generator"}
-{"id": 314893, "section": "3", "name": "arc4random_addrandom", "url": "/docs/linux/man/3-arc4random_addrandom/", "title": "arc4random_addrandom(3)", "description": "arc4random arc4random_buf arc4random_uniform arc4random_stir arc4random_addrandom – arc4 random number generator"}
+{"id": 314893, "section": "3", "name": "arc4random_addrandom", "url": "/docs/linux/man/3-arc4random_addrandom/", "title": "arc4random_addrandom(3)", "description": "arc4random, arc4random_uniform, arc4random_buf, arc4random_stir, arc4random_addrandom – random number generator"}
 {"id": 314894, "section": "3", "name": "arc4random_buf", "url": "/docs/linux/man/3-arc4random_buf/", "title": "arc4random_buf(3)", "description": "arc4random, arc4random_uniform, arc4random_buf – cryptographically-secure pseudorandom number generator"}
-{"id": 314895, "section": "3", "name": "arc4random_stir", "url": "/docs/linux/man/3-arc4random_stir/", "title": "arc4random_stir(3)", "description": "arc4random arc4random_buf arc4random_uniform arc4random_stir arc4random_addrandom – arc4 random number generator"}
+{"id": 314895, "section": "3", "name": "arc4random_stir", "url": "/docs/linux/man/3-arc4random_stir/", "title": "arc4random_stir(3)", "description": "arc4random, arc4random_uniform, arc4random_buf, arc4random_stir, arc4random_addrandom – random number generator"}
 {"id": 314896, "section": "3", "name": "arc4random_uniform", "url": "/docs/linux/man/3-arc4random_uniform/", "title": "arc4random_uniform(3)", "description": "arc4random, arc4random_uniform, arc4random_buf – cryptographically-secure pseudorandom number generator"}
 {"id": 314897, "section": "3", "name": "ares_cancel", "url": "/docs/linux/man/3-ares_cancel/", "title": "ares_cancel(3)", "description": "ares_cancel – Cancel a resolve"}
 {"id": 314898, "section": "3", "name": "ares_create_query", "url": "/docs/linux/man/3-ares_create_query/", "title": "ares_create_query(3)", "description": "ares_create_query – Compose a single-question DNS query buffer"}

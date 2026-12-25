@@ -8,24 +8,25 @@ url: "/docs/linux/man/3-acl_get_permset/"
 description: "acl_get_permset – retrieve the permission set from an ACL entry"
 ---
 
-<p> <code>acl_get_permset</code> &#8211; retrieve the permission set from an ACL entry </p>
-<h2>LIBRARY</h2>
-<p> Linux Access Control Lists library (libacl, -lacl).</p>
-<h2>SYNOPSIS</h2>
-<p> In sys/types.h In sys/acl.h Ft int Fn acl_get_permset acl_entry_t entry_d acl_permset_t *permset_p</p>
-<h2>DESCRIPTION</h2>
-<p> The Fn acl_get_permset function returns in <i>permset_p</i> a descriptor to the permission set in the ACL entry indicated by <i>entry_d</i> Subsequent operations using the returned permission set descriptor operate on the permission set within the ACL entry. </p>
-<p> Any ACL entry descriptors that refer to the entry referred to by <i>entry_d</i> shall continue to refer to those entries.</p>
-<h2>RETURN VALUE</h2>
-<p> Rv -std acl_get_permset</p>
-<h2>ERRORS</h2>
-<p> If any of the following conditions occur, the Fn acl_get_permset function returns <code>-1</code> and sets <i>errno</i> to the corresponding value:</p>
-<dl>
-<dt><code>Bq </code>Er EINVAL</dt>
-<dd> The argument <i>entry_d</i> is not a valid descriptor for an ACL entry.</dd></dl>
-<h2>STANDARDS</h2>
-<p> IEEE Std 1003.1e draft 17 (&#8220;POSIX.1e&#8221;, abandoned)</p>
-<h2>SEE ALSO</h2>
-<p> acl_add_perm3, acl_clear_perms3, acl_delete_perm3, acl_get_perm3, acl_get_qualifier3, acl_get_tag_type3, acl_set_permset3, acl_set_qualifier3, acl_set_tag_type3, <a href="/docs/linux/man/5-acl/">acl</a>(5)</p>
-<h2>AUTHOR</h2>
-<p> Derived from the FreeBSD manual pages written by An Robert N M Watson Aq rwatson [at] FreeBSD.org , and adapted for Linux by An Andreas Gruenbacher Aq a.gruenbacher [at] bestbits.at . </p>
+<p><code>acl_get_permset</code> – retrieve the permission set from an ACL entry</p> <h2>LIBRARY</h2>
+<p>Linux Access Control Lists library (libacl, -lacl).</p> <h2>SYNOPSIS</h2>
+<pre><code>#include
+    &lt;sys/types.h&gt;
+  
+  #include &lt;sys/acl.h&gt;
+int
+  
+  acl_get_permset(acl_entry_t
+    entry_d, acl_permset_t
+    *permset_p);</code></pre><h2>DESCRIPTION</h2>
+<p>The <code>acl_get_permset</code>() function returns in <var>permset_p</var> a descriptor to the permission set in the ACL entry indicated by <var>entry_d</var>. Subsequent operations using the returned permission set descriptor operate on the permission set within the ACL entry.</p>
+<p>Any ACL entry descriptors that refer to the entry referred to by <var>entry_d</var> shall continue to refer to those entries.</p> <h2>RETURN VALUE</h2>
+<p>The <code>acl_get_permset</code>() function returns the value 0 if successful; otherwise the value -1 is returned and the global variable <var>errno</var> is set to indicate the error.</p> <h2>ERRORS</h2>
+<p>If any of the following conditions occur, the <code>acl_get_permset</code>() function returns <code>-1</code> and sets <var>errno</var> to the corresponding value:</p>
+<dl> 
+<dt>[<code>EINVAL</code>]</dt> 
+<dd>The argument <var>entry_d</var> is not a valid descriptor for an ACL entry.</dd>
+</dl> <h2>STANDARDS</h2>
+<p>IEEE Std 1003.1e draft 17 (“POSIX.1e”, abandoned)</p> <h2>SEE ALSO</h2>
+<p><a href="/docs/linux/man/3-acl_add_perm/">acl_add_perm</a>(3), <a href="/docs/linux/man/3-acl_clear_perms/">acl_clear_perms</a>(3), <a href="/docs/linux/man/3-acl_delete_perm/">acl_delete_perm</a>(3), <a href="/docs/linux/man/3-acl_get_perm/">acl_get_perm</a>(3), <a href="/docs/linux/man/3-acl_get_qualifier/">acl_get_qualifier</a>(3), <a href="/docs/linux/man/3-acl_get_tag_type/">acl_get_tag_type</a>(3), <a href="/docs/linux/man/3-acl_set_permset/">acl_set_permset</a>(3), <a href="/docs/linux/man/3-acl_set_qualifier/">acl_set_qualifier</a>(3), <a href="/docs/linux/man/3-acl_set_tag_type/">acl_set_tag_type</a>(3), <a href="/docs/linux/man/5-acl/">acl</a>(5)</p> <h2>AUTHOR</h2>
+<p>Derived from the FreeBSD manual pages written by Robert N M Watson ⟨rwatson@FreeBSD.org⟩, and adapted for Linux by Andreas Gruenbacher ⟨andreas.gruenbacher@gmail.com⟩.</p>
