@@ -5,34 +5,63 @@ name: "llvm-link"
 section: "1"
 letter: "l"
 url: "/docs/linux/man/1-llvm-link/"
-description: "llvm-link – LLVM linker"
+description: "llvm-link – LLVM bitcode linker"
 ---
 
-<p> llvm-link &#8211; LLVM linker </p>
-<h2>SYNOPSIS</h2>
-<p> <code>llvm-link</code> [<i>options</i>] <i>filename &#8230;</i></p>
-<h2>DESCRIPTION</h2>
-<p> <code>llvm-link</code> takes several LLVM bitcode files and links them together into a single LLVM bitcode file. It writes the output file to standard output, unless the <code>-o</code> option is used to specify a filename. </p>
-<p> <code>llvm-link</code> attempts to load the input files from the current directory. If that fails, it looks for each file in each of the directories specified by the <code>-L</code> options on the command line. The library search paths are global; each one is searched for every input file if necessary. The directories are searched in the order they were specified on the command line.</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-L</code> <i>directory</i></dt>
-<dd> Add the specified <i>directory</i> to the library search path. When looking for libraries, <code>llvm-link</code> will look in path name for libraries. This option can be specified multiple times; <code>llvm-link</code> will search inside these directories in the order in which they were specified on the command line.</dd>
-<dt><code>-f</code></dt>
-<dd> Enable binary output on terminals. Normally, <code>llvm-link</code> will refuse to write raw bitcode output if the output stream is a terminal. With this option, <code>llvm-link</code> will write raw bitcode regardless of the output device.</dd>
-<dt><code>-o</code> <i>filename</i></dt>
-<dd> Specify the output file name. If <i>filename</i> is <tt>&quot;-&quot;</tt>, then <code>llvm-link</code> will write its output to standard output.</dd>
-<dt><code>-S</code></dt>
-<dd> Write output in LLVM intermediate language (instead of bitcode).</dd>
-<dt><code>-d</code></dt>
-<dd> If specified, <code>llvm-link</code> prints a human-readable version of the output bitcode file to standard error.</dd>
-<dt><code>-help</code></dt>
-<dd> Print a summary of command line options.</dd>
-<dt><code>-v</code></dt>
-<dd> Verbose mode. Print information about what <code>llvm-link</code> is doing. This typically includes a message for each bitcode file linked in and for each library found.</dd></dl>
-<h2>EXIT STATUS</h2>
-<p> If <code>llvm-link</code> succeeds, it will exit with 0. Otherwise, if an error occurs, it will exit with a non-zero value.</p>
-<h2>SEE ALSO</h2>
-<p> gccld</p>
-<h2>AUTHORS</h2>
-<p> Maintained by the LLVM Team (&lt;<a rel="nofollow" href="http://llvm.org">http://llvm.org</a>&gt;). </p>
+<p>llvm-link – LLVM bitcode linker</p> <h2>SYNOPSIS</h2>
+<pre><code>llvm-link [options] filename …</code></pre><h2>DESCRIPTION</h2>
+<p><b>llvm-link</b> takes several LLVM bitcode files and links them together into a single LLVM bitcode file. It writes the output file to standard output, unless the <b>-o</b> option is used to specify a filename.</p> <h2>OPTIONS</h2> <dl> 
+<dt><b>-f</b></dt> 
+<dd>Enable binary output on terminals. Normally, <b>llvm-link</b> will refuse to write raw bitcode output if the output stream is a terminal. With this option, <b>llvm-link</b> will write raw bitcode regardless of the output device.</dd>
+</dl><dl> 
+<dt><b>-o filename</b></dt> 
+<dd>Specify the output file name. If <b>filename</b> is “<b>-</b>”, then <b>llvm-link</b> will write its output to standard output.</dd>
+</dl><dl> 
+<dt><b>-S</b></dt> 
+<dd>Write output in LLVM intermediate language (instead of bitcode).</dd>
+</dl><dl> 
+<dt><b>-d</b></dt> 
+<dd>If specified, <b>llvm-link</b> prints a human-readable version of the output bitcode file to standard error.</dd>
+</dl><dl> 
+<dt><b>--help</b></dt> 
+<dd>Print a summary of command line options.</dd>
+</dl><dl> 
+<dt><b>-v</b></dt> 
+<dd>Verbose mode. Print information about what <b>llvm-link</b> is doing. This typically includes a message for each bitcode file linked in and for each library found.</dd>
+</dl><dl> 
+<dt><b>--override &lt;filename&gt;</b></dt> 
+<dd>Adds the passed-in file to the link and overrides symbols that have already been declared with the definitions in the file that is passed in. This flag can be specified multiple times to have multiple files act as overrides. If a symbol is declared more than twice, the definition from the file declared last takes precedence.</dd>
+</dl><dl> 
+<dt><b>--import &lt;function:filename&gt;</b></dt> 
+<dd>Specify a function that should be imported from the specified file for linking with ThinLTO. This option can be specified multiple times to import multiple functions.</dd>
+</dl><dl> 
+<dt><b>--summary-index &lt;filename&gt;</b></dt> 
+<dd>Specify the path to a file containing the module summary index with the results of an earlier ThinLTO link. This option is required when <i>–import</i> is used.</dd>
+</dl><dl> 
+<dt><b>--internalize</b></dt> 
+<dd>Internalize the linked symbols.</dd>
+</dl><dl> 
+<dt><b>--disable-debug-info-type-map</b></dt> 
+<dd>Disables the use of a uniquing type map for debug info.</dd>
+</dl><dl> 
+<dt><b>--only-needed</b></dt> 
+<dd>Link only needed symbols.</dd>
+</dl><dl> 
+<dt><b>--disable-lazy-loading</b></dt> 
+<dd>Disable lazy module loading.</dd>
+</dl><dl> 
+<dt><b>--suppress-warnings</b></dt> 
+<dd>Suppress all linker warnings.</dd>
+</dl><dl> 
+<dt><b>--preserve-bc-uselistorder</b></dt> 
+<dd>Preserve the use-list order when writing LLVM bitcode.</dd>
+</dl><dl> 
+<dt><b>--preserve-ll-uselistorder</b></dt> 
+<dd>Preserve the use-list order when writing LLVM assembly.</dd>
+</dl><dl> 
+<dt><b>--ignore-non-bitcode</b></dt> 
+<dd>Do not error out when a non-bitcode file is encountered while processing an archive.</dd>
+</dl><h2>EXIT STATUS</h2>
+<p>If <b>llvm-link</b> succeeds, it will exit with 0. Otherwise, if an error occurs, it will exit with a non-zero value.</p> <h2>Author</h2>
+<p>Maintained by the LLVM Team (https://llvm.org/).</p> <h2>Copyright</h2>
+<p>2003-2026, LLVM Project</p>

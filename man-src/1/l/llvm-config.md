@@ -8,61 +8,18 @@ url: "/docs/linux/man/1-llvm-config/"
 description: "llvm-config – Print LLVM compilation options"
 ---
 
-<p> llvm-config &#8211; Print LLVM compilation options </p>
-<h2>SYNOPSIS</h2>
-<p> <code>llvm-config</code> <i>option</i> [<i>components</i>&#8230;]</p>
-<h2>DESCRIPTION</h2>
-<p> <code>llvm-config</code> makes it easier to build applications that use LLVM. It can print the compiler flags, linker flags and object libraries needed to link against LLVM.</p>
-<h2>EXAMPLES</h2>
-<p> To link against the JIT: </p>
-<pre><code>
-g++ `llvm - config-- cxxflags` - o HowToUseJIT.o - c HowToUseJIT.cpp g++ `llvm - config-- ldflags` - o HowToUseJIT HowToUseJIT.o \
-      `llvm - config-- libs engine bcreader scalaropts`
-</code></pre>
+<p>llvm-config – Print LLVM compilation options</p> <h2>SYNOPSIS</h2>
+<pre><code>llvm-config option [components…]</code></pre><h2>DESCRIPTION</h2>
+<p><b>llvm-config</b> makes it easier to build applications that use LLVM. It can print the compiler flags, linker flags and object libraries needed to link against LLVM.</p> <h2>EXAMPLES</h2>
+<p>To link against the JIT:</p> 
+<pre>g++ `llvm-config --cxxflags` -o HowToUseJIT.o -c HowToUseJIT.cpp
+g++ `llvm-config --ldflags` -o HowToUseJIT HowToUseJIT.o \
+    `llvm-config --libs engine bcreader scalaropts`
+</pre>
 <h2>OPTIONS</h2>
-<dl>
-<dt><code>--version</code></dt>
-<dd> Print the version number of LLVM.</dd>
-<dt><code>-help</code></dt>
-<dd> Print a summary of <code>llvm-config</code> arguments.</dd>
-<dt><code>--prefix</code></dt>
-<dd> Print the installation prefix for LLVM.</dd>
-<dt><code>--src-root</code></dt>
-<dd> Print the source root from which LLVM was built.</dd>
-<dt><code>--obj-root</code></dt>
-<dd> Print the object root used to build LLVM.</dd>
-<dt><code>--bindir</code></dt>
-<dd> Print the installation directory for LLVM binaries.</dd>
-<dt><code>--includedir</code></dt>
-<dd> Print the installation directory for LLVM headers.</dd>
-<dt><code>--libdir</code></dt>
-<dd> Print the installation directory for LLVM libraries.</dd>
-<dt><code>--cxxflags</code></dt>
-<dd> Print the C++ compiler flags needed to use LLVM headers.</dd>
-<dt><code>--ldflags</code></dt>
-<dd> Print the flags needed to link against LLVM libraries.</dd>
-<dt><code>--libs</code></dt>
-<dd> Print all the libraries needed to link against the specified LLVM <i>components</i>, including any dependencies.</dd>
-<dt><code>--libnames</code></dt>
-<dd> Similar to <code>--libs</code>, but prints the bare filenames of the libraries without <code>-l</code> or pathnames. Useful for linking against a not-yet-installed copy of LLVM.</dd>
-<dt><code>--libfiles</code></dt>
-<dd> Similar to <code>--libs</code>, but print the full path to each library file. This is useful when creating makefile dependencies, to ensure that a tool is relinked if any library it uses changes.</dd>
-<dt><code>--components</code></dt>
-<dd> Print all valid component names.</dd>
-<dt><code>--targets-built</code></dt>
-<dd> Print the component names for all targets supported by this copy of LLVM.</dd>
-<dt><code>--build-mode</code></dt>
-<dd> Print the build mode used when LLVM was built (e.g. Debug or Release)</dd></dl>
-<h2>COMPONENTS</h2>
-<p> To print a list of all available components, run <code>llvm-config --components</code>. In most cases, components correspond directly to LLVM libraries. Useful &#8220;virtual&#8221; components include:</p>
-<dl>
-<dt><code>all</code></dt>
-<dd> Includes all LLVM libaries. The default if no components are specified.</dd>
-<dt><code>backend</code></dt>
-<dd> Includes either a native backend or the C backend.</dd>
-<dt><code>engine</code></dt>
-<dd> Includes either a native JIT or the bitcode interpreter.</dd></dl>
-<h2>EXIT STATUS</h2>
-<p> If <code>llvm-config</code> succeeds, it will exit with 0. Otherwise, if an error occurs, it will exit with a non-zero value.</p>
-<h2>AUTHORS</h2>
-<p> Maintained by the LLVM Team (&lt;<a rel="nofollow" href="http://llvm.org">http://llvm.org</a>&gt;). </p>
+<p><b>–assertion-mode</b></p> <p>Print the assertion mode used when LLVM was built (ON or OFF).</p><p><b>–bindir</b></p> <p>Print the installation directory for LLVM binaries.</p><p><b>–build-mode</b></p> <p>Print the build mode used when LLVM was built (e.g. Debug or Release).</p><p><b>–build-system</b></p> <p>Print the build system used to build LLVM (e.g. <i>cmake</i> or <i>gn</i>).</p><p><b>–cflags</b></p> <p>Print the C compiler flags needed to use LLVM headers.</p><p><b>–cmakedir</b></p> <p>Print the installation directory for LLVM CMake modules.</p><p><b>–components</b></p> <p>Print all valid component names.</p><p><b>–cppflags</b></p> <p>Print the C preprocessor flags needed to use LLVM headers.</p><p><b>–cxxflags</b></p> <p>Print the C++ compiler flags needed to use LLVM headers.</p><p><b>–has-rtti</b></p> <p>Print whether or not LLVM was built with rtti (YES or NO).</p><p><b>–help</b></p> <p>Print a summary of <b>llvm-config</b> arguments.</p><p><b>–host-target</b></p> <p>Print the target triple used to configure LLVM.</p><p><b>–ignore-libllvm</b></p> <p>Ignore libLLVM and link component libraries instead.</p><p><b>–includedir</b></p> <p>Print the installation directory for LLVM headers.</p><p><b>–ldflags</b></p> <p>Print the flags needed to link against LLVM libraries.</p><p><b>–libdir</b></p> <p>Print the installation directory for LLVM libraries.</p><p><b>–libfiles</b></p> <p>Similar to <b>–libs</b>, but print the full path to each library file. This is useful when creating makefile dependencies, to ensure that a tool is relinked if any library it uses changes.</p><p><b>–libnames</b></p> <p>Similar to <b>–libs</b>, but prints the bare filenames of the libraries without <b>-l</b> or pathnames. Useful for linking against a not-yet-installed copy of LLVM.</p><p><b>–libs</b></p> <p>Print all the libraries needed to link against the specified LLVM <i>components</i>, including any dependencies.</p><p><b>–link-shared</b></p> <p>Link the components as shared libraries.</p><p><b>–link-static</b></p> <p>Link the component libraries statically.</p><p><b>–obj-root</b></p> <p>Print the object root used to build LLVM.</p><p><b>–prefix</b></p> <p>Print the installation prefix for LLVM.</p><p><b>–quote-paths</b></p> <p>Quote and escape paths when needed, most notably when a quote, space, backslash or dollar sign characters are present in the path.</p><p><b>–shared-mode</b></p> <p>Print how the provided components can be collectively linked (<i>shared</i> or <i>static</i>).</p><p><b>–system-libs</b></p> <p>Print all the system libraries needed to link against the specified LLVM <i>components</i>, including any dependencies.</p><p><b>–targets-built</b></p> <p>Print the component names for all targets supported by this copy of LLVM.</p><p><b>–version</b></p> <p>Print the version number of LLVM.</p><h2>COMPONENTS</h2>
+<p>To print a list of all available components, run <b>llvm-config</b> <b>–components</b>. In most cases, components correspond directly to LLVM libraries. Useful “virtual” components include:</p>
+<p><b>all</b></p> <p>Includes all LLVM libraries. The default if no components are specified.</p><p><b>backend</b></p> <p>Includes either a native backend or the C backend.</p><p><b>engine</b></p> <p>Includes either a native JIT or the bitcode interpreter.</p><h2>EXIT STATUS</h2>
+<p>If <b>llvm-config</b> succeeds, it will exit with 0. Otherwise, if an error occurs, it will exit with a non-zero value.</p> <h2>Author</h2>
+<p>Maintained by the LLVM Team (https://llvm.org/).</p> <h2>Copyright</h2>
+<p>2003-2026, LLVM Project</p>

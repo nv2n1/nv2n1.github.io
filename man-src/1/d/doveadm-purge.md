@@ -8,36 +8,45 @@ url: "/docs/linux/man/1-doveadm-purge/"
 description: "doveadm-purge – Remove messages with refcount=0 from mdbox files"
 ---
 
-<p> doveadm-purge &#8211; Remove messages with refcount=0 from mdbox files</p>
-<h2>SYNOPSIS</h2>
-<p> <code>doveadm</code> [<code>-Dv</code>] <code>purge</code> [<code>-S</code> <i>socket_path</i>]<br/>
- <code>doveadm</code> [<code>-Dv</code>] <code>purge</code> [<code>-S</code> <i>socket_path</i>] <code>-A</code><br/>
- <code>doveadm</code> [<code>-Dv</code>] <code>purge</code> [<code>-S</code> <i>socket_path</i>] <code>-u</code><i>&nbsp;user</i></p>
-<h2>DESCRIPTION</h2>
-<p> The <code>doveadm purge</code> command is used to remove all messages with refcount=0 from a user&#8217;s mail storage. The refcount of a message is decreased to 0 when the user (or some administration utility) has expunged all instances of a message from all mailboxes. </p>
-<p> In the first form, <code><a href="/docs/linux/man/1-doveadm/">doveadm</a></code>(1) will perform the <code>purge</code> action for the currently logged in user. </p>
-<p> In the second form, the command will be executed for all users </p>
-<p> In the last form, only messages of the given <i>user</i>(s) will be purged.</p>
-<h2>OPTIONS</h2>
-<p> Global <code><a href="/docs/linux/man/1-doveadm/">doveadm</a></code>(1) <i>options</i>:</p>
-<dl>
-<dt><code>-D</code></dt>
-<dd> Enables verbosity and debug messages.</dd>
-<dt><code>-v</code></dt>
-<dd> Enables verbosity, including progress counter.</dd></dl>
-<p> Command specific <i>options</i>:</p>
-<dl>
-<dt><code>-A</code></dt>
-<dd> If the <code>-A</code> option is present, the <i>command</i> will be performed for all users. Using this option in combination with system users from <code>userdb { driver = passwd }</code> is not recommended, because it contains also users with a lower UID than the one configured with the <i>first_valid_uid</i> setting. </dd>
-<p> When the SQL userdb module is used make sure that the <i>iterate_query</i> setting in <i>/etc/dovecot/dovecot-sql.conf.ext</i> matches your database layout. When using the LDAP userdb module, make sure that the <i>iterate_attrs</i> and <i>iterate_filter</i> settings in <i>/etc/dovecot/dovecot-ldap.conf.ext</i> match your LDAP schema. Otherwise <code><a href="/docs/linux/man/1-doveadm/">doveadm</a></code>(1) will be unable to iterate over all users.</p>
-<dt><code>-S&nbsp;</code><i>socket_path</i></dt>
-<dd> The option&#8217;s argument is either an absolute path to a local UNIX domain socket, or a hostname and port (<i>hostname</i>:<i>port</i>), in order to connect a remote host via a TCP socket. </dd>
-<p> This allows an administrator to execute <code><a href="/docs/linux/man/1-doveadm/">doveadm</a></code>(1) mail commands through the given socket.</p>
-<dt><code>-u&nbsp;</code><i>user/mask</i></dt>
-<dd> Run the <i>command</i> only for the given <i>user</i>. It&#8217;s also possible to use &#8216;<code>*</code>&#8216; and &#8216;<code>?</code>&#8216; wildcards (e.g. -u *@example.org).<br/>
- When neither the <code>-A</code> option nor <code>-u&nbsp;</code><i>user</i> was specified, the <i>command</i> will be executed with the environment of the currently logged in user.</dd></dl>
-<h2>REPORTING BUGS</h2>
-<p> Report bugs, including <i>doveconf -n</i> output, to the Dovecot Mailing List &lt;dovecot [at] dovecot.org&gt;. Information about reporting bugs is available at: <a rel="nofollow" href="http://dovecot.org/bugreport.html">http://dovecot.org/bugreport.html</a></p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-doveadm/">doveadm</a></code>(1), <code><a href="/docs/linux/man/1-doveadm-expunge/">doveadm-expunge</a></code>(1) </p>
-<p> See <a rel="nofollow" href="http://wiki2.dovecot.org/MailboxFormat/dbox#Multi-dbox">http://wiki2.dovecot.org/MailboxFormat/dbox#Multi-dbox</a> for some details. </p>
+<p><b>doveadm-purge</b> - Remove messages with refcount=0 from mdbox files</p> <h2>SYNOPSIS</h2>
+<p>doveadm [GLOBAL OPTIONS] purge [-S socket_path] -A</p><p>doveadm [GLOBAL OPTIONS] purge [-S socket_path] -F file</p><p>doveadm [GLOBAL OPTIONS] purge [-S socket_path] --no-userdb-lookup</p><p>doveadm [GLOBAL OPTIONS] purge [-S socket_path] -u user</p><h2>DESCRIPTION</h2>
+<p>The <b>doveadm purge</b> command is used to remove all messages with refcount=0 from a user's mail storage. The refcount of a message is decreased to 0 when the user (or some administration utility) has expunged all instances of a message from all mailboxes.</p>
+<p>In the first form, the command will be executed for all users.</p>
+<p>In the second form, the command will be executed for all users listed in the given <i>file</i>.</p>
+<p>In the third form, the command will be performed for the user contained in the <i>USER</i> environment variable.</p>
+<p>In the last form, only messages of the given <i>user</i> (s) will be purged.</p> <h2>GLOBAL OPTIONS</h2>
+<p>Global <a href="/docs/linux/man/1-doveadm/">doveadm</a>(1) <i>options</i>:</p>
+<p><b>-D</b></p> <p>Enables <i>verbosity</i> and debug messages.</p> 
+
+<p><b>-O</b></p> <p>Do not read any config file, just use defaults. The <b>dovecot_storage_version</b> setting defaults to the latest version, but can be overridden with <b>-o</b>.</p> 
+
+<p><b>-k</b></p> <p>Preserve entire environment for doveadm, not just <b>import_environment</b> setting.</p> 
+
+<p><b>-v</b></p> <p>Enables verbosity, including progress counter.</p> 
+
+<p><b>-i</b> <i>instance-name</i></p> <p>If using multiple Dovecot instances, choose the config file based on this instance name.</p>
+<p>See <b>instance_name</b> setting for more information.</p> 
+
+<p><b>-c</b> <i>config-file</i></p> <p>Read configuration from the given <i>config-file</i>. By default it first reads config socket, and then falls back to <i>/etc/dovecot/dovecot.conf</i>. You can also point this to config socket of some instance running compatible version.</p> 
+
+<p><b>-o</b> <i>setting</i><b>=</b><i>value</i></p> <p>Overrides the configuration <i>setting</i> from <i>/etc/dovecot/dovecot.conf</i> and from the userdb with the given <i>value</i>. In order to override multiple settings, the <b>-o</b> option may be specified multiple times.</p> 
+ <h2>OPTIONS</h2>
+<p><b>-A</b></p> <p>If the <b>-A</b> option is present, the <i>command</i> will be performed for all users. Using this option in combination with system users from <b>userdb { driver = passwd }</b> is not recommended, because it contains also users with a lower UID than the one configured with the <b>first_valid_uid</b> setting.</p>
+<p>When the SQL userdb module is used, make sure that the <b>userdb_sql_iterate_query</b> setting setting matches your database layout.</p>
+<p>When using the LDAP userdb module, make sure that the <b>userdb_fields</b> setting and <b>userdb_ldap_iterate_fields</b> setting settings match your LDAP schema. Otherwise <a href="/docs/linux/man/1-doveadm/">doveadm</a>(1) will be unable to iterate over all users.</p> 
+
+<p><b>-F</b> <i>file</i></p> <p>Execute the <i>command</i> for all the users in the <i>file</i>. This is similar to the <b>-A</b> option, but instead of getting the list of users from the userdb, they are read from the given <i>file</i>. The <i>file</i> contains one username per line.</p> 
+
+<p><b>--no-userdb-lookup</b></p> <p>Do not perform userdb lookup. Use the <b>USER</b> environment variable to specify the username.</p> 
+
+<p><b>-S</b> <i>socket_path</i></p> <p>The option's argument is either an absolute path to a local UNIX domain socket, or a hostname and port (<i>hostname</i>:<i>port</i>), in order to connect a remote host via a TCP socket.</p>
+<p>This allows an administrator to execute <a href="/docs/linux/man/1-doveadm/">doveadm</a>(1) mail commands through the given socket.</p> 
+
+<p><b>-u</b> <i>user/mask</i></p> <p>Run the <i>command</i> only for the given <i>user</i>. It's also possible to use '<b>*</b>' and '<b>?</b>' wildcards (e.g. -u *@example.org).</p> 
+ <h2>REPORTING BUGS</h2>
+<p>Report bugs, including <i>doveconf -n</i> output, to the Dovecot Mailing List <i>⟨dovecot@dovecot.org⟩</i>. Information about reporting bugs is available at: <i>⟨https://dovecot.org/bugreport.html⟩</i></p> <h2>SEE ALSO</h2>
+<p><a href="/docs/linux/man/1-doveadm/">doveadm</a>(1)</p>
+<p>Additional resources:</p> <dl> 
+<dt>•</dt> 
+<dd>dbox</dd>
+</dl>

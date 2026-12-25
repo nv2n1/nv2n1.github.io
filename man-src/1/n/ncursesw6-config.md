@@ -5,52 +5,47 @@ name: "ncursesw6-config"
 section: "1"
 letter: "n"
 url: "/docs/linux/man/1-ncursesw6-config/"
-description: "ncursesw6-config – helper script for ncurses libraries"
+description: "ncursesw6-config – configuration helper for ncurses libraries"
 ---
 
-<p> ncursesw6-config &#8211; helper script for ncurses libraries </p>
-<h2>SYNOPSIS</h2>
-<p> <code>ncursesw6-config</code> [<i>options</i>]</p>
-<h2>DESCRIPTION</h2>
-<p> This is a shell script which simplifies configuring applications against a particular set of ncurses libraries.</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>--prefix</code></dt>
-<dd> echos the package-prefix of ncurses</dd>
-<dt><code>--exec-prefix</code></dt>
-<dd> echos the executable-prefix of ncurses</dd>
-<dt><code>--cflags</code></dt>
-<dd> echos the C compiler flags needed to compile with ncurses</dd>
-<dt><code>--libs</code></dt>
-<dd> echos the libraries needed to link with ncurses</dd>
-<dt><code>--version</code></dt>
-<dd> echos the release+patchdate version of ncurses</dd>
-<dt><code>--abi-version</code></dt>
-<dd> echos the ABI version of ncurses</dd>
-<dt><code>--mouse-version</code></dt>
-<dd> echos the mouse-interface version of ncurses</dd>
-<dt><code>--bindir</code></dt>
-<dd> echos the directory containing ncurses programs</dd>
-<dt><code>--datadir</code></dt>
-<dd> echos the directory containing ncurses data</dd>
-<dt><code>--includedir</code></dt>
-<dd> echos the directory containing ncurses header files</dd>
-<dt><code>--libdir</code></dt>
-<dd> echos the directory containing ncurses libraries</dd>
-<dt><code>--mandir</code></dt>
-<dd> echos the directory containing ncurses manpages</dd>
-<dt><code>--terminfo</code></dt>
-<dd> echos the $TERMINFO terminfo database path, e.g.,</dd>
-<dl>
-<dd> /etc/terminfo</dd></dl>
-<dt><code>--terminfo-dirs</code></dt>
-<dd> echos the $TERMINFO_DIRS directory list, e.g.,</dd>
-<dl>
-<dd> /etc/terminfo:/lib/terminfo:/usr/share/terminfo</dd></dl>
-<dt><code>--termpath</code></dt>
-<dd> echos the $TERMPATH termcap list, if support for termcap is configured.</dd>
-<dt><code>--help</code></dt>
-<dd> prints this message</dd></dl>
-<h2>SEE ALSO</h2>
-<p> <code>ncurses</code>(3NCURSES) </p>
-<p> This describes <code>ncurses</code> version 6.3 (patch 20211021). </p>
+<p><b>ncursesw6-config</b> - configuration helper for <i>ncurses</i> libraries</p> <h2>SYNOPSIS</h2>
+<p>ncursesw6-config option ...</p><p>ncursesw6-config --version</p><p>ncursesw6-config --help</p><h2>DESCRIPTION</h2>
+<p>This program development aid simplifies the process of configuring applications against a particular set of <i>ncurses</i> libraries.</p> <h2>OPTIONS</h2>
+<dl> 
+<dt><b>--prefix</b></dt> 
+<dd>reports the package prefix of <i>ncurses</i>.</dd> 
+<dt><b>--exec-prefix</b></dt> 
+<dd>reports the executable prefix of <i>ncurses</i>.</dd> 
+<dt><b>--cflags</b></dt> 
+<dd>reports the C compiler flags needed to compile with <i>ncurses</i>.</dd> 
+<dt><b>--libs</b></dt> 
+<dd>reports the libraries needed to link with <i>ncurses</i>.</dd> 
+<dt><b>--abi-version</b></dt> 
+<dd>reports the ABI version of <i>ncurses</i>.</dd> 
+<dt><b>--mouse-version</b></dt> 
+<dd>reports the mouse-interface version of <i>ncurses</i>.</dd> 
+<dt><b>--bindir</b></dt> 
+<dd>reports the directory containing <i>ncurses</i> programs.</dd> 
+<dt><b>--datadir</b></dt> 
+<dd>reports the directory containing <i>ncurses</i> data.</dd> 
+<dt><b>--includedir</b></dt> 
+<dd>reports the directory containing <i>ncurses</i> header files.</dd> 
+<dt><b>--libdir</b></dt> 
+<dd>reports the directory containing <i>ncurses</i> libraries.</dd> 
+<dt><b>--mandir</b></dt> 
+<dd>reports the directory containing <i>ncurses</i> man pages.</dd> 
+<dt><b>--terminfo</b></dt> 
+<dd>reports the <i>TERMINFO</i> <i>terminfo</i> database path, for example <i>/etc/terminfo</i>.</dd> 
+<dt><b>--terminfo-dirs</b></dt> 
+<dd>reports the <i>TERMINFO_DIRS</i> supplemental search path for the <i>terminfo</i> database, for example <i>/etc/terminfo:/lib/terminfo:/usr/share/terminfo</i>.</dd> 
+<dt><b>--termpath</b></dt> 
+<dd>reports the <i>TERMPATH</i> supplemental search path for the <i>termcap</i> database, if support for <i>termcap</i> is configured.</dd>
+</dl>
+<p>The following options cause all others to be ignored.</p>
+<dl> 
+<dt><b>--help</b></dt> 
+<dd>issues a usage message and exits successfully.</dd> 
+<dt><b>--version</b></dt> 
+<dd>issues the release and patch date information of <i>ncurses</i> and exits successfully.</dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b>ncurses</b>(3NCURSES)</p>
