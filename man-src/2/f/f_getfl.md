@@ -12,7 +12,7 @@ description: "F_GETFL, F_SETFL – get/set file status flags"
 <pre><code>#include &lt;fcntl.h&gt;
 int fcntl(int fd, F_GETFL);
 int fcntl(int fd, F_SETFL, int arg);</code></pre><h2>DESCRIPTION</h2>
-<p>Each open file description has certain associated status flags, initialized by <b><a href="/docs/linux/man/2-open/">open</a></b>(2) and possibly modified by <b><a href="/docs/linux/man/2-fcntl/">fcntl</a></b>(2). Duplicated file descriptors (made with <b><a href="/docs/linux/man/2-dup/">dup</a></b>(2), <b>F_DUPFD</b>(2const), <b><a href="/docs/linux/man/2-fork/">fork</a></b>(2), etc.) refer to the same open file description, and thus share the same file status flags.</p>
+<p>Each open file description has certain associated status flags, initialized by <b><a href="/docs/linux/man/2-open/">open</a></b>(2) and possibly modified by <b><a href="/docs/linux/man/2-fcntl/">fcntl</a></b>(2). Duplicated file descriptors (made with <b><a href="/docs/linux/man/2-dup/">dup</a></b>(2), <b><a href="/docs/linux/man/2-f_dupfd/">F_DUPFD</a></b>(2const), <b><a href="/docs/linux/man/2-fork/">fork</a></b>(2), etc.) refer to the same open file description, and thus share the same file status flags.</p>
 <p>The file status flags and their semantics are described in <b><a href="/docs/linux/man/2-open/">open</a></b>(2).</p>
 <dl> 
 <dt><b>F_GETFL</b></dt> 

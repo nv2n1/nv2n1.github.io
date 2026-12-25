@@ -4,7 +4,7 @@ name: "f_notify"
 section: "2"
 letter: "f"
 url: "/docs/linux/man/2-f_notify/"
-description: "F_NOTIFY – file and directory change notification"
+description: "f_notify – file and directory change notification"
 ---
 
 <p>F_NOTIFY – file and directory change notification</p> <h2>LIBRARY</h2>

@@ -20,7 +20,7 @@ int fcntl(int fd, F_DUPFD_CLOEXEC, int arg);</code></pre><h2>DESCRIPTION</h2>
 <dd>See <b><a href="/docs/linux/man/2-dup/">dup</a></b>(2) for further details.</dd></dl>
 <dl> 
 <dt><b>F_DUPFD_CLOEXEC</b></dt> 
-<dd>As for <b>F_DUPFD</b>, but additionally set the close-on-exec flag for the duplicate file descriptor. Specifying this flag permits a program to avoid an additional <b>F_SETFD</b>(2const) operation to set the <b>FD_CLOEXEC</b> flag. For an explanation of why this flag is useful, see the description of <b>O_CLOEXEC</b> in <b><a href="/docs/linux/man/2-open/">open</a></b>(2).</dd>
+<dd>As for <b>F_DUPFD</b>, but additionally set the close-on-exec flag for the duplicate file descriptor. Specifying this flag permits a program to avoid an additional <b><a href="/docs/linux/man/2-f_setfd/">F_SETFD</a></b>(2const) operation to set the <b>FD_CLOEXEC</b> flag. For an explanation of why this flag is useful, see the description of <b>O_CLOEXEC</b> in <b><a href="/docs/linux/man/2-open/">open</a></b>(2).</dd>
 </dl> <h2>RETURN VALUE</h2>
 <p>The new file descriptor.</p>
 <p>On error, -1 is returned, and <i>errno</i> is set to indicate the error.</p> <h2>ERRORS</h2>

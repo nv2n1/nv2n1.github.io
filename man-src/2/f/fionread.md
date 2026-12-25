@@ -33,4 +33,4 @@ int ioctl(int fd, TIOCSERGETLSR, int *argp);</code></pre><h2>DESCRIPTION</h2>
  
 <dd><b><a href="/docs/linux/man/3-tcdrain/">tcdrain</a></b>(3) does not wait and returns immediately when <b>TIOCSER_TEMT</b> bit is set.</dd></dl> <h2>RETURN VALUE</h2>
 <p>On success, 0 is returned. On error, -1 is returned, and <i>errno</i> is set to indicate the error.</p> <h2>SEE ALSO</h2>
-<p><b><a href="/docs/linux/man/2-ioctl/">ioctl</a></b>(2), <b><a href="/docs/linux/man/2-ioctl_tty/">ioctl_tty</a></b>(2), <b><a href="/docs/linux/man/3-tcflush/">tcflush</a></b>(3), <b>termios</b>(7)</p>
+<p><b><a href="/docs/linux/man/2-ioctl/">ioctl</a></b>(2), <b><a href="/docs/linux/man/2-ioctl_tty/">ioctl_tty</a></b>(2), <b><a href="/docs/linux/man/3-tcflush/">tcflush</a></b>(3), <b><a href="/docs/linux/man/7-termios/">termios</a></b>(7)</p>

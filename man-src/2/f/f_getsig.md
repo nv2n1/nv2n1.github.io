@@ -24,7 +24,7 @@ int fcntl(int fd, F_SETSIG, int arg);</code></pre><h2>DESCRIPTION</h2>
 <dd>Return (as the function result) the process ID or process group ID currently receiving <b>SIGIO</b> and <b>SIGURG</b> signals for events on file descriptor <i>fd</i>. Process IDs are returned as positive values; process group IDs are returned as negative values (but see BUGS below). <i>arg</i> is ignored.</dd> 
 <dt><b>F_SETOWN</b></dt> 
 <dd>Set the process ID or process group ID that will receive <b>SIGIO</b> and <b>SIGURG</b> signals for events on the file descriptor <i>fd</i>. The target process or process group ID is specified in <i>arg</i>. A process ID is specified as a positive value; a process group ID is specified as a negative value. Most commonly, the calling process specifies itself as the owner (that is, <i>arg</i> is specified as <b><a href="/docs/linux/man/2-getpid/">getpid</a></b>(2)).</dd>
-<dd>As well as setting the file descriptor owner, one must also enable generation of signals on the file descriptor. This is done by using the <b>F_SETFL</b>(2const) operation to set the <b>O_ASYNC</b> file status flag on the file descriptor. Subsequently, a <b>SIGIO</b> signal is sent whenever input or output becomes possible on the file descriptor. The <b>fcntl</b>() <b>F_SETSIG</b> operation can be used to obtain delivery of a signal other than <b>SIGIO</b>.</dd> 
+<dd>As well as setting the file descriptor owner, one must also enable generation of signals on the file descriptor. This is done by using the <b><a href="/docs/linux/man/2-f_setfl/">F_SETFL</a></b>(2const) operation to set the <b>O_ASYNC</b> file status flag on the file descriptor. Subsequently, a <b>SIGIO</b> signal is sent whenever input or output becomes possible on the file descriptor. The <b>fcntl</b>() <b>F_SETSIG</b> operation can be used to obtain delivery of a signal other than <b>SIGIO</b>.</dd> 
  
 <dd>Sending a signal to the owner process (group) specified by <b>F_SETOWN</b> is subject to the same permissions checks as are described for <b><a href="/docs/linux/man/2-kill/">kill</a></b>(2), where the sending process is the one that employs <b>F_SETOWN</b> (but see BUGS below). If this permission check fails, then the signal is silently discarded. <i>Note</i>: The <b>F_SETOWN</b> operation records the caller's credentials at the time of the <b>fcntl</b>() call, and it is these saved credentials that are used for the permission checks.</dd> 
  
@@ -73,11 +73,11 @@ int fcntl(int fd, F_SETSIG, int arg);</code></pre><h2>DESCRIPTION</h2>
 <dt><b>F_GETSIG</b></dt> 
 <dd>Value of signal sent when read or write becomes possible, or zero for traditional <b>SIGIO</b> behavior.</dd> 
 <dt><b>F_SETOWN</b></dt> 
-<dd></dd> 
+ 
 <dt><b>F_GETOWN_EX</b></dt> 
-<dd></dd> 
+ 
 <dt><b>F_SETOWN_EX</b></dt> 
-<dd></dd> 
+ 
 <dt><b>F_SETSIG</b></dt> 
 <dd>Zero.</dd>
 </dl>
@@ -89,29 +89,29 @@ int fcntl(int fd, F_SETSIG, int arg);</code></pre><h2>DESCRIPTION</h2>
 </dl> <h2>STANDARDS</h2>
 <dl> 
 <dt><b>F_GETOWN</b></dt> 
-<dd></dd> 
+ 
 <dt><b>F_SETOWN</b></dt> 
-<dd></dd> 
+ 
 <dt><b>F_GETOWN_EX</b></dt> 
-<dd></dd> 
+ 
 <dt><b>F_SETOWN_EX</b></dt> 
 <dd>POSIX.1-2024.</dd> 
 <dt><b>F_GETSIG</b></dt> 
-<dd></dd> 
+ 
 <dt><b>F_SETSIG</b></dt> 
 <dd>Linux. (Define the <b>_GNU_SOURCE</b> macro to obtain these definitions.)</dd>
 </dl> <h2>HISTORY</h2>
 <dl> 
 <dt><b>F_GETOWN</b></dt> 
-<dd></dd> 
+ 
 <dt><b>F_SETOWN</b></dt> 
 <dd>POSIX.1-2001. (To get their definitions, define either <b>_XOPEN_SOURCE</b> with the value 500 or greater, or <b>_POSIX_C_SOURCE</b> with the value 200809L or greater.)</dd> 
 <dt><b>F_GETOWN_EX</b></dt> 
-<dd></dd> 
+ 
 <dt><b>F_SETOWN_EX</b></dt> 
 <dd>POSIX.1-2024. Linux 2.6.32.</dd> 
 <dt><b>F_GETSIG</b></dt> 
-<dd></dd> 
+ 
 <dt><b>F_SETSIG</b></dt> 
 <dd>Linux.</dd>
 </dl> <h2>BUGS</h2> <h3>F_GETOWN</h3>

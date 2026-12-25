@@ -4,7 +4,7 @@ name: "fideduperange"
 section: "2"
 letter: "f"
 url: "/docs/linux/man/2-fideduperange/"
-description: "FIDEDUPERANGE – share some the data of one file with another file"
+description: "fideduperange – share some the data of one file with another file"
 ---
 
 <p>FIDEDUPERANGE – share some the data of one file with another file</p> <h2>LIBRARY</h2>
