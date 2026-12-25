@@ -154,7 +154,7 @@
 {"id": 291028, "section": "1", "name": "pdlthreading", "url": "/docs/linux/man/1-pdlthreading/", "title": "pdlthreading(1)", "description": "PDL::Threading – Tutorial for PDL's Threading feature"}
 {"id": 291029, "section": "1", "name": "pdltips", "url": "/docs/linux/man/1-pdltips/", "title": "pdltips(1)", "description": ""}
 {"id": 291030, "section": "1", "name": "pdltutorials", "url": "/docs/linux/man/1-pdltutorials/", "title": "pdltutorials(1)", "description": "PDL::Tutorials – A guide to PDL's tutorial documentation."}
-{"id": 291031, "section": "1", "name": "post", "url": "/docs/linux/man/1-post/", "title": "post(1)", "description": "lwp-request, GET, POST, HEAD – Simple command line user agent"}
+{"id": 291031, "section": "1", "name": "post", "url": "/docs/linux/man/1-post/", "title": "post(1)", "description": "lwp-request – Simple command line user agent"}
 {"id": 291032, "section": "1", "name": "ptbatchergui", "url": "/docs/linux/man/1-ptbatchergui/", "title": "ptbatchergui(1)", "description": "PTBatcherGUI – Hugin batch processor"}
 {"id": 291033, "section": "1", "name": "planimeter", "url": "/docs/linux/man/1-planimeter/", "title": "planimeter(1)", "description": "Planimeter — compute the area of geodesic polygons"}
 {"id": 291034, "section": "1", "name": "prettyprintcert", "url": "/docs/linux/man/1-prettyprintcert/", "title": "prettyprintcert(1)", "description": "PrettyPrintCert – print the contents of a certificate stored as ASCII base-64 encoded data to a readable format."}

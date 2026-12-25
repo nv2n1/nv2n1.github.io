@@ -66,7 +66,7 @@ struct fsmap_head {
 <p>Generally, the value of the <i>fmr_owner</i> field for non-metadata extents should be an inode number. However, filesystems are under no obligation to report inode numbers; they may instead report <b>FMR_OWN_UNKNOWN</b> if the inode number cannot easily be retrieved, if the caller lacks sufficient privilege, if the filesystem does not support stable inode numbers, or for any other reason. If a filesystem wishes to condition the reporting of inode numbers based on process capabilities, it is strongly urged that the <b>CAP_SYS_ADMIN</b> capability be used for this purpose.</p>
 <dl> 
 <dt>The following special owner values are generic to all filesystems:</dt> 
-<dd></dd>
+
 </dl> <dl> 
 <dt><b>FMR_OWN_FREE</b></dt> 
 <dd>Free space.</dd> 
