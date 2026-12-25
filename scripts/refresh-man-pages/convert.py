@@ -355,7 +355,7 @@ def _resolve_ref(sub, name, known):
     exit(3tcl)) from cross-linking to unrelated Section 3 C/POSIX/QuantLib pages."""
     if sub.lower() in ("3tcl", "3tk") and not name.lower().startswith(("tcl_", "tk_", "ttk_")):
         return None
-    return _resolve_ref(sub, name, known)
+    return _resolve_known(sub[0], name, known)
 
 
 def linkify(x, known):
