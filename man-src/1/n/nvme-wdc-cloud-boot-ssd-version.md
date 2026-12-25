@@ -4,7 +4,7 @@ name: "nvme-wdc-cloud-boot-ssd-version"
 section: "1"
 letter: "n"
 url: "/docs/linux/man/1-nvme-wdc-cloud-boot-ssd-version/"
-description: "nvme-wdc-cloud-boot-SSD-version – Display WDC plugin Cloud Boot SSD Version"
+description: "nvme-wdc-cloud-boot-ssd-version – Display WDC plugin Cloud Boot SSD Version"
 ---
 
 <p>nvme-wdc-cloud-boot-SSD-version – Display WDC plugin Cloud Boot SSD Version</p> <h2>SYNOPSIS</h2>

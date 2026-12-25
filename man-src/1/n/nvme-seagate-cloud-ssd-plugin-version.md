@@ -4,7 +4,7 @@ name: "nvme-seagate-cloud-ssd-plugin-version"
 section: "1"
 letter: "n"
 url: "/docs/linux/man/1-nvme-seagate-cloud-ssd-plugin-version/"
-description: "nvme-seagate-cloud-SSD-plugin-version – Shows OCP Seagate plugin's version information"
+description: "nvme-seagate-cloud-ssd-plugin-version – Shows OCP Seagate plugin's version information"
 ---
 
 <p>nvme-seagate-cloud-SSD-plugin-version – Shows OCP Seagate plugin's version information</p> <h2>SYNOPSIS</h2>
