@@ -4,7 +4,7 @@ name: "uffdio_set_mode"
 section: "2"
 letter: "u"
 url: "/docs/linux/man/2-uffdio_set_mode/"
-description: "UFFDIO_SET_MODE – toggle userfaultfd runtime mode bits"
+description: "uffdio_set_mode – toggle userfaultfd runtime mode bits"
 ---
 
 <p>UFFDIO_SET_MODE – toggle userfaultfd runtime mode bits</p> <h2>LIBRARY</h2>
@@ -19,7 +19,7 @@ struct uffdio_set_mode {
     __u64  disable;  /* Feature bits to clear */
 };</code></pre><h2>DESCRIPTION</h2>
 <p>Toggle userfaultfd features that may be flipped at runtime.</p>
-<p>Bits set in <i>.enable</i> turn the named features on; bits set in <i>.disable</i> turn them off. The two fields must not overlap. Today only <b>UFFD_FEATURE_RWP_ASYNC</b> is a valid bit in either field; any other bit causes the ioctl to fail with <b>EINVAL</b>. Enabling <b>UFFD_FEATURE_RWP_ASYNC</b> also requires <b>UFFD_FEATURE_RWP</b> to have been negotiated at <b>UFFDIO_API</b>(2const) time.</p>
+<p>Bits set in <i>.enable</i> turn the named features on; bits set in <i>.disable</i> turn them off. The two fields must not overlap. Today only <b>UFFD_FEATURE_RWP_ASYNC</b> is a valid bit in either field; any other bit causes the ioctl to fail with <b>EINVAL</b>. Enabling <b>UFFD_FEATURE_RWP_ASYNC</b> also requires <b>UFFD_FEATURE_RWP</b> to have been negotiated at <b><a href="/docs/linux/man/2-uffdio_api/">UFFDIO_API</a></b>(2const) time.</p>
 <p>The operation is serialized against in-flight page faults, so the new mode takes effect only after every fault that started before the call has finished, and any fault that starts after the call observes the new mode. This allows a single userfaultfd to switch between lightweight async detection and synchronous eviction without re-registering its ranges.</p> <h2>RETURN VALUE</h2>
 <p>On success, 0 is returned. On error, -1 is returned and <i>errno</i> is set to indicate the error.</p> <h2>ERRORS</h2>
 <dl> 

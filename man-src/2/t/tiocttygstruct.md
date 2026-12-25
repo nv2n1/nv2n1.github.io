@@ -4,7 +4,7 @@ name: "tiocttygstruct"
 section: "2"
 letter: "t"
 url: "/docs/linux/man/2-tiocttygstruct/"
-description: "TIOCTTYGSTRUCT – kernel debugging"
+description: "tiocttygstruct – kernel debugging"
 ---
 
 <p>TIOCTTYGSTRUCT – kernel debugging</p> <h2>LIBRARY</h2>

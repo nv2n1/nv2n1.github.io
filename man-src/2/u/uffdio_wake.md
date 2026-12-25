@@ -4,7 +4,7 @@ name: "uffdio_wake"
 section: "2"
 letter: "u"
 url: "/docs/linux/man/2-uffdio_wake/"
-description: "UFFDIO_WAKE – wake up a thread waiting for page-fault resolution"
+description: "uffdio_wake – wake up a thread waiting for page-fault resolution"
 ---
 
 <p>UFFDIO_WAKE – wake up a thread waiting for page-fault resolution</p> <h2>LIBRARY</h2>
@@ -22,5 +22,5 @@ int ioctl(int fd, UFFDIO_WAKE, const struct uffdio_range *argp);</code></pre><h2
 <p>Linux.</p> <h2>HISTORY</h2>
 <p>Linux 4.3.</p> <h2>EXAMPLES</h2>
 <p>See <b><a href="/docs/linux/man/2-userfaultfd/">userfaultfd</a></b>(2).</p> <h2>SEE ALSO</h2>
-<p><b><a href="/docs/linux/man/2-ioctl/">ioctl</a></b>(2), <b><a href="/docs/linux/man/2-ioctl_userfaultfd/">ioctl_userfaultfd</a></b>(2), <b>UFFDIO_REGISTER</b>(2const), <b><a href="/docs/linux/man/2-userfaultfd/">userfaultfd</a></b>(2)</p>
+<p><b><a href="/docs/linux/man/2-ioctl/">ioctl</a></b>(2), <b><a href="/docs/linux/man/2-ioctl_userfaultfd/">ioctl_userfaultfd</a></b>(2), <b><a href="/docs/linux/man/2-uffdio_register/">UFFDIO_REGISTER</a></b>(2const), <b><a href="/docs/linux/man/2-userfaultfd/">userfaultfd</a></b>(2)</p>
 <p><i>linux.git/Documentation/admin-guide/mm/userfaultfd.rst</i></p>

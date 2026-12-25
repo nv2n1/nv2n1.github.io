@@ -4,7 +4,7 @@ name: "uffdio_poison"
 section: "2"
 letter: "u"
 url: "/docs/linux/man/2-uffdio_poison/"
-description: "UFFDIO_POISON – mark an address range as \"poisoned\""
+description: "uffdio_poison – mark an address range as \"poisoned\""
 ---
 
 <p>UFFDIO_POISON – mark an address range as &quot;poisoned&quot;</p> <h2>LIBRARY</h2>

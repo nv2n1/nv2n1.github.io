@@ -4,7 +4,7 @@ name: "uffdio_move"
 section: "2"
 letter: "u"
 url: "/docs/linux/man/2-uffdio_move/"
-description: "UFFDIO_MOVE – atomically move a continuous memory chunk into the userfault registered range"
+description: "uffdio_move – atomically move a continuous memory chunk into the userfault registered range"
 ---
 
 <p>UFFDIO_MOVE – atomically move a continuous memory chunk into the userfault registered range</p> <h2>LIBRARY</h2>

@@ -37,7 +37,7 @@ int ioctl(int fd, TIOCGPTPEER, int flags);</code></pre><h2>DESCRIPTION</h2>
 <p>On success, 0 is returned. On error, -1 is returned, and <i>errno</i> is set to indicate the error.</p> <h2>ERRORS</h2>
 <dl> 
 <dt><b>ENOTTY</b></dt> 
-<dd></dd>
+
 </dl> <h2>HISTORY</h2>
 <dl> 
 <dt><b>TIOCGPKT</b></dt> 

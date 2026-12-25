@@ -4,7 +4,7 @@ name: "uffdio_writeprotect"
 section: "2"
 letter: "u"
 url: "/docs/linux/man/2-uffdio_writeprotect/"
-description: "UFFDIO_WRITEPROTECT – write-protect or write-unprotect a userfaultfd-registered memory range"
+description: "uffdio_writeprotect – write-protect or write-unprotect a userfaultfd-registered memory range"
 ---
 
 <p>UFFDIO_WRITEPROTECT – write-protect or write-unprotect a userfaultfd-registered memory range</p> <h2>LIBRARY</h2>

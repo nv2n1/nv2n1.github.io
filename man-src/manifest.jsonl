@@ -57223,9 +57223,9 @@
 {"id": 352409, "section": "2", "name": "tcsetsf2", "url": "/docs/linux/man/2-tcsetsf2/", "title": "TCSETSF2(2)", "description": "TCGETS, TCSETS, TCSETSW, TCSETSF, TCGETS2, TCSETS2, TCSETSW2, TCSETSF2, TCGETA, TCSETA, TCSETAW, TCSETAF – get and set terminal attributes"}
 {"id": 352410, "section": "2", "name": "tcsetsw", "url": "/docs/linux/man/2-tcsetsw/", "title": "TCSETSW(2)", "description": "TCGETS, TCSETS, TCSETSW, TCSETSF, TCGETS2, TCSETS2, TCSETSW2, TCSETSF2, TCGETA, TCSETA, TCSETAW, TCSETAF – get and set terminal attributes"}
 {"id": 352411, "section": "2", "name": "tcsetsw2", "url": "/docs/linux/man/2-tcsetsw2/", "title": "TCSETSW2(2)", "description": "TCGETS, TCSETS, TCSETSW, TCSETSF, TCGETS2, TCSETS2, TCSETSW2, TCSETSF2, TCGETA, TCSETA, TCSETAW, TCSETAF – get and set terminal attributes"}
-{"id": 352412, "section": "2", "name": "tcxonc", "url": "/docs/linux/man/2-tcxonc/", "title": "TCXONC(2)", "description": "TCXONC – software flow control"}
+{"id": 352412, "section": "2", "name": "tcxonc", "url": "/docs/linux/man/2-tcxonc/", "title": "TCXONC(2)", "description": "tcxonc – software flow control"}
 {"id": 352413, "section": "2", "name": "tioccbrk", "url": "/docs/linux/man/2-tioccbrk/", "title": "TIOCCBRK(2)", "description": "TCSBRK, TCSBRKP, TIOCSBRK, TIOCCBRK – sending a break"}
-{"id": 352414, "section": "2", "name": "tioccons", "url": "/docs/linux/man/2-tioccons/", "title": "TIOCCONS(2)", "description": "TIOCCONS – redirecting console output"}
+{"id": 352414, "section": "2", "name": "tioccons", "url": "/docs/linux/man/2-tioccons/", "title": "TIOCCONS(2)", "description": "tioccons – redirecting console output"}
 {"id": 352415, "section": "2", "name": "tiocexcl", "url": "/docs/linux/man/2-tiocexcl/", "title": "TIOCEXCL(2)", "description": "TIOCEXCL, TIOCGEXCL, TIOCNXCL – exclusive mode"}
 {"id": 352416, "section": "2", "name": "tiocgetd", "url": "/docs/linux/man/2-tiocgetd/", "title": "TIOCGETD(2)", "description": "TIOCGETD, TIOCSETD – get or set the line discipline of the terminal"}
 {"id": 352417, "section": "2", "name": "tiocgexcl", "url": "/docs/linux/man/2-tiocgexcl/", "title": "TIOCGEXCL(2)", "description": "TIOCEXCL, TIOCGEXCL, TIOCNXCL – exclusive mode"}
@@ -57282,7 +57282,7 @@
 {"id": 352468, "section": "2", "name": "tiocgsoftcar", "url": "/docs/linux/man/2-tiocgsoftcar/", "title": "TIOCGSOFTCAR(2)", "description": "TIOCGSOFTCAR, TIOCSSOFTCAR – marking a line as local"}
 {"id": 352469, "section": "2", "name": "tiocgwinsz", "url": "/docs/linux/man/2-tiocgwinsz/", "title": "TIOCGWINSZ(2)", "description": "TIOCGWINSZ, TIOCSWINSZ – get and set window size"}
 {"id": 352470, "section": "2", "name": "tiocinq", "url": "/docs/linux/man/2-tiocinq/", "title": "TIOCINQ(2)", "description": "FIONREAD, TIOCINQ, TIOCOUTQ, TCFLSH, TIOCSERGETLSR – buffer count and flushing"}
-{"id": 352471, "section": "2", "name": "tioclinux", "url": "/docs/linux/man/2-tioclinux/", "title": "TIOCLINUX(2)", "description": "TIOCLINUX – ioctls for console terminal and virtual consoles"}
+{"id": 352471, "section": "2", "name": "tioclinux", "url": "/docs/linux/man/2-tioclinux/", "title": "TIOCLINUX(2)", "description": "tioclinux – ioctls for console terminal and virtual consoles"}
 {"id": 352472, "section": "2", "name": "tiocmbic", "url": "/docs/linux/man/2-tiocmbic/", "title": "TIOCMBIC(2)", "description": "TIOCMGET, TIOCMSET, TIOCMBIC, TIOCMBIS, TIOCMIWAIT, TIOCGICOUNT – modem control"}
 {"id": 352473, "section": "2", "name": "tiocmbis", "url": "/docs/linux/man/2-tiocmbis/", "title": "TIOCMBIS(2)", "description": "TIOCMGET, TIOCMSET, TIOCMBIC, TIOCMBIS, TIOCMIWAIT, TIOCGICOUNT – modem control"}
 {"id": 352474, "section": "2", "name": "tiocmget", "url": "/docs/linux/man/2-tiocmget/", "title": "TIOCMGET(2)", "description": "TIOCMGET, TIOCMSET, TIOCMBIC, TIOCMBIS, TIOCMIWAIT, TIOCGICOUNT – modem control"}
@@ -57300,20 +57300,20 @@
 {"id": 352486, "section": "2", "name": "tiocspgrp", "url": "/docs/linux/man/2-tiocspgrp/", "title": "TIOCSPGRP(2)", "description": "TIOCGPGRP, TIOCSPGRP, TIOCGSID – process group and session ID"}
 {"id": 352487, "section": "2", "name": "tiocsptlck", "url": "/docs/linux/man/2-tiocsptlck/", "title": "TIOCSPTLCK(2)", "description": "TIOCPKT, TIOCGPKT, TIOCSPTLCK, TIOCGPTLCK, TIOCGPTPEER – pseudoterminal ioctls"}
 {"id": 352488, "section": "2", "name": "tiocssoftcar", "url": "/docs/linux/man/2-tiocssoftcar/", "title": "TIOCSSOFTCAR(2)", "description": "TIOCGSOFTCAR, TIOCSSOFTCAR – marking a line as local"}
-{"id": 352489, "section": "2", "name": "tiocsti", "url": "/docs/linux/man/2-tiocsti/", "title": "TIOCSTI(2)", "description": "TIOCSTI – faking input"}
+{"id": 352489, "section": "2", "name": "tiocsti", "url": "/docs/linux/man/2-tiocsti/", "title": "TIOCSTI(2)", "description": "tiocsti – faking input"}
 {"id": 352490, "section": "2", "name": "tiocswinsz", "url": "/docs/linux/man/2-tiocswinsz/", "title": "TIOCSWINSZ(2)", "description": "TIOCGWINSZ, TIOCSWINSZ – get and set window size"}
-{"id": 352491, "section": "2", "name": "tiocttygstruct", "url": "/docs/linux/man/2-tiocttygstruct/", "title": "TIOCTTYGSTRUCT(2)", "description": "TIOCTTYGSTRUCT – kernel debugging"}
-{"id": 352492, "section": "2", "name": "uffdio_api", "url": "/docs/linux/man/2-uffdio_api/", "title": "UFFDIO_API(2)", "description": "UFFDIO_API – enable operation of the userfaultfd and perform API handshake"}
-{"id": 352493, "section": "2", "name": "uffdio_continue", "url": "/docs/linux/man/2-uffdio_continue/", "title": "UFFDIO_CONTINUE(2)", "description": "UFFDIO_CONTINUE – resolve a minor page fault"}
-{"id": 352494, "section": "2", "name": "uffdio_copy", "url": "/docs/linux/man/2-uffdio_copy/", "title": "UFFDIO_COPY(2)", "description": "UFFDIO_COPY – atomically copy a continuous memory chunk into the userfault registered range"}
-{"id": 352495, "section": "2", "name": "uffdio_move", "url": "/docs/linux/man/2-uffdio_move/", "title": "UFFDIO_MOVE(2)", "description": "UFFDIO_MOVE – atomically move a continuous memory chunk into the userfault registered range"}
-{"id": 352496, "section": "2", "name": "uffdio_poison", "url": "/docs/linux/man/2-uffdio_poison/", "title": "UFFDIO_POISON(2)", "description": "UFFDIO_POISON – mark an address range as \"poisoned\""}
-{"id": 352497, "section": "2", "name": "uffdio_register", "url": "/docs/linux/man/2-uffdio_register/", "title": "UFFDIO_REGISTER(2)", "description": "UFFDIO_REGISTER – register a memory address range with the userfaultfd object"}
-{"id": 352498, "section": "2", "name": "uffdio_rwprotect", "url": "/docs/linux/man/2-uffdio_rwprotect/", "title": "UFFDIO_RWPROTECT(2)", "description": "UFFDIO_RWPROTECT – read-write-protect or un-protect a userfaultfd-registered memory range"}
-{"id": 352499, "section": "2", "name": "uffdio_set_mode", "url": "/docs/linux/man/2-uffdio_set_mode/", "title": "UFFDIO_SET_MODE(2)", "description": "UFFDIO_SET_MODE – toggle userfaultfd runtime mode bits"}
-{"id": 352500, "section": "2", "name": "uffdio_unregister", "url": "/docs/linux/man/2-uffdio_unregister/", "title": "UFFDIO_UNREGISTER(2)", "description": "UFFDIO_UNREGISTER – unregister a memory address range from userfaultfd"}
-{"id": 352501, "section": "2", "name": "uffdio_wake", "url": "/docs/linux/man/2-uffdio_wake/", "title": "UFFDIO_WAKE(2)", "description": "UFFDIO_WAKE – wake up a thread waiting for page-fault resolution"}
-{"id": 352502, "section": "2", "name": "uffdio_writeprotect", "url": "/docs/linux/man/2-uffdio_writeprotect/", "title": "UFFDIO_WRITEPROTECT(2)", "description": "UFFDIO_WRITEPROTECT – write-protect or write-unprotect a userfaultfd-registered memory range"}
+{"id": 352491, "section": "2", "name": "tiocttygstruct", "url": "/docs/linux/man/2-tiocttygstruct/", "title": "TIOCTTYGSTRUCT(2)", "description": "tiocttygstruct – kernel debugging"}
+{"id": 352492, "section": "2", "name": "uffdio_api", "url": "/docs/linux/man/2-uffdio_api/", "title": "UFFDIO_API(2)", "description": "uffdio_api – enable operation of the userfaultfd and perform API handshake"}
+{"id": 352493, "section": "2", "name": "uffdio_continue", "url": "/docs/linux/man/2-uffdio_continue/", "title": "UFFDIO_CONTINUE(2)", "description": "uffdio_continue – resolve a minor page fault"}
+{"id": 352494, "section": "2", "name": "uffdio_copy", "url": "/docs/linux/man/2-uffdio_copy/", "title": "UFFDIO_COPY(2)", "description": "uffdio_copy – atomically copy a continuous memory chunk into the userfault registered range"}
+{"id": 352495, "section": "2", "name": "uffdio_move", "url": "/docs/linux/man/2-uffdio_move/", "title": "UFFDIO_MOVE(2)", "description": "uffdio_move – atomically move a continuous memory chunk into the userfault registered range"}
+{"id": 352496, "section": "2", "name": "uffdio_poison", "url": "/docs/linux/man/2-uffdio_poison/", "title": "UFFDIO_POISON(2)", "description": "uffdio_poison – mark an address range as \"poisoned\""}
+{"id": 352497, "section": "2", "name": "uffdio_register", "url": "/docs/linux/man/2-uffdio_register/", "title": "UFFDIO_REGISTER(2)", "description": "uffdio_register – register a memory address range with the userfaultfd object"}
+{"id": 352498, "section": "2", "name": "uffdio_rwprotect", "url": "/docs/linux/man/2-uffdio_rwprotect/", "title": "UFFDIO_RWPROTECT(2)", "description": "uffdio_rwprotect – read-write-protect or un-protect a userfaultfd-registered memory range"}
+{"id": 352499, "section": "2", "name": "uffdio_set_mode", "url": "/docs/linux/man/2-uffdio_set_mode/", "title": "UFFDIO_SET_MODE(2)", "description": "uffdio_set_mode – toggle userfaultfd runtime mode bits"}
+{"id": 352500, "section": "2", "name": "uffdio_unregister", "url": "/docs/linux/man/2-uffdio_unregister/", "title": "UFFDIO_UNREGISTER(2)", "description": "uffdio_unregister – unregister a memory address range from userfaultfd"}
+{"id": 352501, "section": "2", "name": "uffdio_wake", "url": "/docs/linux/man/2-uffdio_wake/", "title": "UFFDIO_WAKE(2)", "description": "uffdio_wake – wake up a thread waiting for page-fault resolution"}
+{"id": 352502, "section": "2", "name": "uffdio_writeprotect", "url": "/docs/linux/man/2-uffdio_writeprotect/", "title": "UFFDIO_WRITEPROTECT(2)", "description": "uffdio_writeprotect – write-protect or write-unprotect a userfaultfd-registered memory range"}
 {"id": 352503, "section": "2", "name": "uffdio_zeropage", "url": "/docs/linux/man/2-uffdio_zeropage/", "title": "UFFDIO_ZEROPAGE(2)", "description": "UFFDIO_ZEROPAGE – zero out a memory range registered with userfaultfd"}
 {"id": 352504, "section": "2", "name": "uretprobe", "url": "/docs/linux/man/2-uretprobe/", "title": "uretprobe(2)", "description": "uretprobe – execute pending return uprobes"}
 {"id": 352505, "section": "2", "name": "vfat_ioctl_readdir_both", "url": "/docs/linux/man/2-vfat_ioctl_readdir_both/", "title": "VFAT_IOCTL_READDIR_BOTH(2)", "description": "VFAT_IOCTL_READDIR_BOTH, VFAT_IOCTL_READDIR_SHORT – read filenames of a directory in a FAT filesystem"}

@@ -4,7 +4,7 @@ name: "uffdio_rwprotect"
 section: "2"
 letter: "u"
 url: "/docs/linux/man/2-uffdio_rwprotect/"
-description: "UFFDIO_RWPROTECT – read-write-protect or un-protect a userfaultfd-registered memory range"
+description: "uffdio_rwprotect – read-write-protect or un-protect a userfaultfd-registered memory range"
 ---
 
 <p>UFFDIO_RWPROTECT – read-write-protect or un-protect a userfaultfd-registered memory range</p> <h2>LIBRARY</h2>

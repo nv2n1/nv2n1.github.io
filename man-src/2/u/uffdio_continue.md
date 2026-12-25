@@ -4,7 +4,7 @@ name: "uffdio_continue"
 section: "2"
 letter: "u"
 url: "/docs/linux/man/2-uffdio_continue/"
-description: "UFFDIO_CONTINUE – resolve a minor page fault"
+description: "uffdio_continue – resolve a minor page fault"
 ---
 
 <p>UFFDIO_CONTINUE – resolve a minor page fault</p> <h2>LIBRARY</h2>

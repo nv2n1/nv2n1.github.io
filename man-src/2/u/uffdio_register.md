@@ -4,7 +4,7 @@ name: "uffdio_register"
 section: "2"
 letter: "u"
 url: "/docs/linux/man/2-uffdio_register/"
-description: "UFFDIO_REGISTER – register a memory address range with the userfaultfd object"
+description: "uffdio_register – register a memory address range with the userfaultfd object"
 ---
 
 <p>UFFDIO_REGISTER – register a memory address range with the userfaultfd object</p> <h2>LIBRARY</h2>
@@ -34,7 +34,7 @@ struct uffdio_register {
 <dt><b>UFFDIO_REGISTER_MODE_MINOR</b></dt> 
 <dd>Track minor page faults. Since Linux 5.13, only hugetlbfs ranges are compatible. Since Linux 5.14, compatibility with shmem ranges was added.</dd> 
 <dt><b>UFFDIO_REGISTER_MODE_RWP</b> (since Linux 7.2)</dt> 
-<dd>Track page faults on read-write-protected pages. Every access (read or write) to a page present within the registered range generates a notification once the range has been protected with <b>UFFDIO_RWPROTECT</b>(2const). This mode cannot be combined with <b>UFFDIO_REGISTER_MODE_WP</b>; attempting to do so fails with <b>EINVAL</b>. Anonymous, shmem, and hugetlbfs ranges are compatible.</dd>
+<dd>Track page faults on read-write-protected pages. Every access (read or write) to a page present within the registered range generates a notification once the range has been protected with <b><a href="/docs/linux/man/2-uffdio_rwprotect/">UFFDIO_RWPROTECT</a></b>(2const). This mode cannot be combined with <b>UFFDIO_REGISTER_MODE_WP</b>; attempting to do so fails with <b>EINVAL</b>. Anonymous, shmem, and hugetlbfs ranges are compatible.</dd>
 </dl>
 <p>If the operation is successful, the kernel modifies the <i>argp-&gt;ioctls</i> bit-mask field to indicate which <b><a href="/docs/linux/man/2-ioctl/">ioctl</a></b>(2) operations are available for the specified range. This returned bit mask can contain the following bits:</p>
 <dl> 
@@ -71,5 +71,5 @@ struct uffdio_register {
 <p>Linux.</p> <h2>HISTORY</h2>
 <p>Linux 4.3.</p> <h2>EXAMPLES</h2>
 <p>See <b><a href="/docs/linux/man/2-userfaultfd/">userfaultfd</a></b>(2).</p> <h2>SEE ALSO</h2>
-<p><b><a href="/docs/linux/man/2-ioctl/">ioctl</a></b>(2), <b><a href="/docs/linux/man/2-ioctl_userfaultfd/">ioctl_userfaultfd</a></b>(2), <b>UFFDIO_UNREGISTER</b>(2const), <b><a href="/docs/linux/man/2-userfaultfd/">userfaultfd</a></b>(2)</p>
+<p><b><a href="/docs/linux/man/2-ioctl/">ioctl</a></b>(2), <b><a href="/docs/linux/man/2-ioctl_userfaultfd/">ioctl_userfaultfd</a></b>(2), <b><a href="/docs/linux/man/2-uffdio_unregister/">UFFDIO_UNREGISTER</a></b>(2const), <b><a href="/docs/linux/man/2-userfaultfd/">userfaultfd</a></b>(2)</p>
 <p><i>linux.git/Documentation/admin-guide/mm/userfaultfd.rst</i></p>

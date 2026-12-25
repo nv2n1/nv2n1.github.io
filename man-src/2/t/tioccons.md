@@ -4,7 +4,7 @@ name: "tioccons"
 section: "2"
 letter: "t"
 url: "/docs/linux/man/2-tioccons/"
-description: "TIOCCONS – redirecting console output"
+description: "tioccons – redirecting console output"
 ---
 
 <p>TIOCCONS – redirecting console output</p> <h2>LIBRARY</h2>
