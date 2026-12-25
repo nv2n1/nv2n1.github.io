@@ -4,173 +4,160 @@ name: "tcl_getencodingname"
 section: "3"
 letter: "t"
 url: "/docs/linux/man/3-tcl_getencodingname/"
-description: "Tcl_GetEncoding, Tcl_FreeEncoding, Tcl_GetEncodingFromObj, Tcl_ExternalToUtfDString, Tcl_ExternalToUtf, Tcl_UtfToExternalDString, Tcl_UtfToExternal, Tcl_WinTCharToUtf, Tcl_WinUtfToTChar, Tcl_GetEnc..."
+description: "Tcl_GetEncoding, Tcl_FreeEncoding, Tcl_GetEncodingFromObj, Tcl_ExternalToUtfDString, Tcl_ExternalToUtf, Tcl_UtfToExternalDString, Tcl_UtfToExternal, Tcl_WinTCharToUtf, Tcl_WinUtfToTChar, Tcl_GetEncodingName, Tcl_SetSystemEncoding, Tcl_GetEncodingNameFromEnvironment, Tcl_GetEncodingNames, Tcl_CreateEncoding, Tcl_GetEncodingSearchPath, Tcl_SetEncodingSearchPath, Tcl_GetDefaultEncodingDir, Tcl_SetDefaultEncodingDir – procedures for creating and using encodings"
 ---
 
-<p>Tcl_GetEncoding, Tcl_FreeEncoding, Tcl_GetEncodingFromObj, Tcl_ExternalToUtfDString, Tcl_ExternalToUtf, Tcl_UtfToExternalDString, Tcl_UtfToExternal, Tcl_WinTCharToUtf, Tcl_WinUtfToTChar, Tcl_GetEncodingName, Tcl_SetSystemEncoding, Tcl_GetEncodingNameFromEnvironment, Tcl_GetEncodingNames, Tcl_CreateEncoding, Tcl_GetEncodingSearchPath, Tcl_SetEncodingSearchPath, Tcl_GetDefaultEncodingDir, Tcl_SetDefaultEncodingDir &#8211; procedures for creating and using encodings </p>
-<h2>Synopsis</h2>
-<pre><code>#include &lt;tcl.h&gt;</code>
+<p>Tcl_GetEncoding, Tcl_FreeEncoding, Tcl_GetEncodingFromObj, Tcl_ExternalToUtfDString, Tcl_ExternalToUtf, Tcl_UtfToExternalDString, Tcl_UtfToExternal, Tcl_WinTCharToUtf, Tcl_WinUtfToTChar, Tcl_GetEncodingName, Tcl_SetSystemEncoding, Tcl_GetEncodingNameFromEnvironment, Tcl_GetEncodingNames, Tcl_CreateEncoding, Tcl_GetEncodingSearchPath, Tcl_SetEncodingSearchPath, Tcl_GetDefaultEncodingDir, Tcl_SetDefaultEncodingDir - procedures for creating and using encodings</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;tcl.h&gt;
 Tcl_Encoding
-<code>Tcl_GetEncoding</code>(<i>interp, name</i>)
+Tcl_GetEncoding(interp, name)
 void
-<code>Tcl_FreeEncoding</code>(<i>encoding</i>)
+Tcl_FreeEncoding(encoding)
 int
-<code>Tcl_GetEncodingFromObj</code>(<i>interp, objPtr, encodingPtr</i>)
+Tcl_GetEncodingFromObj(interp, objPtr, encodingPtr)
 char *
-<code>Tcl_ExternalToUtfDString</code>(<i>encoding, src, srcLen, dstPtr</i>)
+Tcl_ExternalToUtfDString(encoding, src, srcLen, dstPtr)
 char *
-<code>Tcl_UtfToExternalDString</code>(<i>encoding, src, srcLen, dstPtr</i>)
+Tcl_UtfToExternalDString(encoding, src, srcLen, dstPtr)
 int
-<code>Tcl_ExternalToUtf</code>(<i>interp, encoding, src, srcLen, flags, statePtr,
- dst, dstLen, srcReadPtr, dstWrotePtr, dstCharsPtr</i>)
+Tcl_ExternalToUtf(interp, encoding, src, srcLen, flags, statePtr,
+                  dst, dstLen, srcReadPtr, dstWrotePtr, dstCharsPtr)
 int
-<code>Tcl_UtfToExternal</code>(<i>interp, encoding, src, srcLen, flags, statePtr,
- dst, dstLen, srcReadPtr, dstWrotePtr, dstCharsPtr</i>)
+Tcl_UtfToExternal(interp, encoding, src, srcLen, flags, statePtr,
+                  dst, dstLen, srcReadPtr, dstWrotePtr, dstCharsPtr)
 char *
-<code>Tcl_WinTCharToUtf</code>(<i>tsrc, srcLen, dstPtr</i>)
+Tcl_WinTCharToUtf(tsrc, srcLen, dstPtr)
 TCHAR *
-<code>Tcl_WinUtfToTChar</code>(<i>src, srcLen, dstPtr</i>)
+Tcl_WinUtfToTChar(src, srcLen, dstPtr)
 const char *
-<code>Tcl_GetEncodingName</code>(<i>encoding</i>)
+Tcl_GetEncodingName(encoding)
 int
-<code>Tcl_SetSystemEncoding</code>(<i>interp, name</i>)
+Tcl_SetSystemEncoding(interp, name)
 const char *
-<code>Tcl_GetEncodingNameFromEnvironment</code>(<i>bufPtr</i>)
+Tcl_GetEncodingNameFromEnvironment(bufPtr)
 void
-<code>Tcl_GetEncodingNames</code>(<i>interp</i>)
+Tcl_GetEncodingNames(interp)
 Tcl_Encoding
-<code>Tcl_CreateEncoding</code>(<i>typePtr</i>)
+Tcl_CreateEncoding(typePtr)
 Tcl_Obj *
-<code>Tcl_GetEncodingSearchPath</code>()
+Tcl_GetEncodingSearchPath()
 int
-<code>Tcl_SetEncodingSearchPath</code>(<i>searchPath</i>)
+Tcl_SetEncodingSearchPath(searchPath)
 const char *
-<code>Tcl_GetDefaultEncodingDir</code>(<i>void</i>)
+Tcl_GetDefaultEncodingDir(void)
 void
-<code>Tcl_SetDefaultEncodingDir</code>(<i>path</i>)</pre>
-<h2>Arguments</h2>
-<dl COMPACT>
-<dd>Tcl_Interp <i>*interp</i> (in) Interpreter to use for error reporting, or NULL if no error reporting is desired.</dd>
-<dd>const char <i>*name</i> (in) Name of encoding to load.</dd>
-<dd>Tcl_Encoding <i>encoding</i> (in) The encoding to query, free, or use for converting text. If <i>encoding</i> is NULL, the current system encoding is used.</dd>
-<dd>Tcl_Obj <i>*objPtr</i> (in) Name of encoding to get token for.</dd>
-<dd>Tcl_Encoding <i>*encodingPtr</i> (out) Points to storage where encoding token is to be written.</dd>
-<dd>const char <i>*src</i> (in) For the <code>Tcl_ExternalToUtf</code> functions, an array of bytes in the specified encoding that are to be converted to UTF-8. For the <code>Tcl_UtfToExternal</code> and <code>Tcl_WinUtfToTChar</code> functions, an array of UTF-8 characters to be converted to the specified encoding.</dd>
-<dd>const TCHAR <i>*tsrc</i> (in) An array of Windows TCHAR characters to convert to UTF-8.</dd>
-<dd>int <i>srcLen</i> (in) Length of <i>src</i> or <i>tsrc</i> in bytes. If the length is negative, the encoding-specific length of the string is used.</dd>
-<dd>Tcl_DString <i>*dstPtr</i> (out) Pointer to an uninitialized or free <code>Tcl_DString</code> in which the converted result will be stored.</dd>
-<dd>int <i>flags</i> (in) Various flag bits OR-ed together. <code>TCL_ENCODING_START</code> signifies that the source buffer is the first block in a (potentially multi-block) input stream, telling the conversion routine to reset to an initial state and perform any initialization that needs to occur before the first byte is converted. <code>TCL_ENCODING_END</code> signifies that the source buffer is the last block in a (potentially multi-block) input stream, telling the conversion routine to perform any finalization that needs to occur after the last byte is converted and then to reset to an initial state. <code>TCL_ENCODING_STOPONERROR</code> signifies that the conversion routine should return immediately upon reading a source character that does not exist in the target encoding; otherwise a default fallback character will automatically be substituted.</dd>
-<dd>Tcl_EncodingState <i>*statePtr</i> (in/out) Used when converting a (generally long or indefinite length) byte stream in a piece-by-piece fashion. The conversion routine stores its current state in <i>*statePtr</i> after <i>src</i> (the buffer containing the current piece) has been converted; that state information must be passed back when converting the next piece of the stream so the conversion routine knows what state it was in when it left off at the end of the last piece. May be NULL, in which case the value specified for <i>flags</i> is ignored and the source buffer is assumed to contain the complete string to convert.</dd>
-<dd>char <i>*dst</i> (out) Buffer in which the converted result will be stored. No more than <i>dstLen</i> bytes will be stored in <i>dst</i>.</dd>
-<dd>int <i>dstLen</i> (in) The maximum length of the output buffer <i>dst</i> in bytes.</dd>
-<dd>int <i>*srcReadPtr</i> (out) Filled with the number of bytes from <i>src</i> that were actually converted. This may be less than the original source length if there was a problem converting some source characters. May be NULL.</dd>
-<dd>int <i>*dstWrotePtr</i> (out) Filled with the number of bytes that were actually stored in the output buffer as a result of the conversion. May be NULL.</dd>
-<dd>int <i>*dstCharsPtr</i> (out) Filled with the number of characters that correspond to the number of bytes stored in the output buffer. May be NULL.</dd>
-<dd>Tcl_DString <i>*bufPtr</i> (out) Storage for the prescribed system encoding name.</dd>
-<dd>const Tcl_EncodingType <i>*typePtr</i> (in) Structure that defines a new type of encoding.</dd>
-<dd>Tcl_Obj <i>*searchPath</i> (in) List of filesystem directories in which to search for encoding data files.</dd>
-<dd>const char <i>*path</i> (in) A path to the location of the encoding file.
-</dd></dl>
-<h2>Introduction</h2>
-<p>These routines convert between Tcl&#8217;s internal character representation, UTF-8, and character representations used by various operating systems or file systems, such as Unicode, ASCII, or Shift-JIS. When operating on strings, such as such as obtaining the names of files or displaying characters using international fonts, the strings must be translated into one or possibly multiple formats that the various system calls can use. For instance, on a Japanese Unix workstation, a user might obtain a filename represented in the EUC-JP file encoding and then translate the characters to the jisx0208 font encoding in order to display the filename in a Tk widget. The purpose of the encoding package is to help bridge the translation gap. UTF-8 provides an intermediate staging ground for all the various encodings. In the example above, text would be translated into UTF-8 from whatever file encoding the operating system is using. Then it would be translated from UTF-8 into whatever font encoding the display routines require. </p>
-<p> Some basic encodings are compiled into Tcl. Others can be defined by the user or dynamically loaded from encoding files in a platform-independent manner.</p>
-<h2>Description</h2>
-<p><code>Tcl_GetEncoding</code> finds an encoding given its <i>name</i>. The name may refer to a built-in Tcl encoding, a user-defined encoding registered by calling <code>Tcl_CreateEncoding</code>, or a dynamically-loadable encoding file. The return value is a token that represents the encoding and can be used in subsequent calls to procedures such as <code>Tcl_GetEncodingName</code>, <code>Tcl_FreeEncoding</code>, and <code>Tcl_UtfToExternal</code>. If the name did not refer to any known or loadable encoding, NULL is returned and an error message is returned in <i>interp</i>. </p>
-<p> The encoding package maintains a database of all encodings currently in use. The first time <i>name</i> is seen, <code>Tcl_GetEncoding</code> returns an encoding with a reference count of 1. If the same <i>name</i> is requested further times, then the reference count for that encoding is incremented without the overhead of allocating a new encoding and all its associated data structures. </p>
-<p> When an <i>encoding</i> is no longer needed, <code>Tcl_FreeEncoding</code> should be called to release it. When an <i>encoding</i> is no longer in use anywhere (i.e., it has been freed as many times as it has been gotten) <code>Tcl_FreeEncoding</code> will release all storage the encoding was using and delete it from the database. </p>
-<p> <code>Tcl_GetEncodingFromObj</code> treats the string representation of <i>objPtr</i> as an encoding name, and finds an encoding with that name, just as <code>Tcl_GetEncoding</code> does. When an encoding is found, it is cached within the <code>objPtr</code> value for future reference, the <code>Tcl_Encoding</code> token is written to the storage pointed to by <i>encodingPtr</i>, and the value <code>TCL_OK</code> is returned. If no such encoding is found, the value <code>TCL_ERROR</code> is returned, and no writing to <code>*</code><i>encodingPtr</i> takes place. Just as with <code>Tcl_GetEncoding</code>, the caller should call <code>Tcl_FreeEncoding</code> on the resulting encoding token when that token will no longer be used. </p>
-<p> <code>Tcl_ExternalToUtfDString</code> converts a source buffer <i>src</i> from the specified <i>encoding</i> into UTF-8. The converted bytes are stored in <i>dstPtr</i>, which is then null-terminated. The caller should eventually call <code>Tcl_DStringFree</code> to free any information stored in <i>dstPtr</i>. When converting, if any of the characters in the source buffer cannot be represented in the target encoding, a default fallback character will be used. The return value is a pointer to the value stored in the DString. </p>
-<p> <code>Tcl_ExternalToUtf</code> converts a source buffer <i>src</i> from the specified <i>encoding</i> into UTF-8. Up to <i>srcLen</i> bytes are converted from the source buffer and up to <i>dstLen</i> converted bytes are stored in <i>dst</i>. In all cases, <i>*srcReadPtr</i> is filled with the number of bytes that were successfully converted from <i>src</i> and <i>*dstWrotePtr</i> is filled with the corresponding number of bytes that were stored in <i>dst</i>. The return value is one of the following:</p>
-<dl COMPACT>
-<dl COMPACT>
-<dt><code>TCL_OK</code></dt>
-<dd>All bytes of <i>src</i> were converted.</dd>
-<dt><code>TCL_CONVERT_NOSPACE</code></dt>
-<dd>The destination buffer was not large enough for all of the converted data; as many characters as could fit were converted though.</dd>
-<dt><code>TCL_CONVERT_MULTIBYTE</code></dt>
-<dd>The last few bytes in the source buffer were the beginning of a multibyte sequence, but more bytes were needed to complete this sequence. A subsequent call to the conversion routine should pass a buffer containing the unconverted bytes that remained in <i>src</i> plus some further bytes from the source stream to properly convert the formerly split-up multibyte sequence.</dd>
-<dt><code>TCL_CONVERT_SYNTAX</code></dt>
-<dd>The source buffer contained an invalid character sequence. This may occur if the input stream has been damaged or if the input encoding method was misidentified.</dd>
-<dt><code>TCL_CONVERT_UNKNOWN</code></dt>
-<dd>The source buffer contained a character that could not be represented in the target encoding and <code>TCL_ENCODING_STOPONERROR</code> was specified.</dd></dl>
+Tcl_SetDefaultEncodingDir(path)</code></pre><h2>ARGUMENTS</h2>
+<dl> 
+<dt>Tcl_Interp <i>*interp</i> (in)</dt> 
+<dd>Interpreter to use for error reporting, or NULL if no error reporting is desired.</dd> 
+<dt>const char <i>*name</i> (in)</dt> 
+<dd>Name of encoding to load.</dd> 
+<dt>Tcl_Encoding <i>encoding</i> (in)</dt> 
+<dd>The encoding to query, free, or use for converting text. If <i>encoding</i> is NULL, the current system encoding is used.</dd> 
+<dt>Tcl_Obj <i>*objPtr</i> (in)</dt> 
+<dd>Name of encoding to get token for.</dd> 
+<dt>Tcl_Encoding <i>*encodingPtr</i> (out)</dt> 
+<dd>Points to storage where encoding token is to be written.</dd> 
+<dt>const char <i>*src</i> (in)</dt> 
+<dd>For the <b>Tcl_ExternalToUtf</b> functions, an array of bytes in the specified encoding that are to be converted to UTF-8. For the <b>Tcl_UtfToExternal</b> and <b>Tcl_WinUtfToTChar</b> functions, an array of UTF-8 characters to be converted to the specified encoding.</dd> 
+<dt>const TCHAR <i>*tsrc</i> (in)</dt> 
+<dd>An array of Windows TCHAR characters to convert to UTF-8.</dd> 
+<dt>int <i>srcLen</i> (in)</dt> 
+<dd>Length of <i>src</i> or <i>tsrc</i> in bytes. If the length is negative, the encoding-specific length of the string is used.</dd> 
+<dt>Tcl_DString <i>*dstPtr</i> (out)</dt> 
+<dd>Pointer to an uninitialized or free <b>Tcl_DString</b> in which the converted result will be stored.</dd> 
+<dt>int <i>flags</i> (in)</dt> 
+<dd>Various flag bits OR-ed together. <b>TCL_ENCODING_START</b> signifies that the source buffer is the first block in a (potentially multi-block) input stream, telling the conversion routine to reset to an initial state and perform any initialization that needs to occur before the first byte is converted. <b>TCL_ENCODING_END</b> signifies that the source buffer is the last block in a (potentially multi-block) input stream, telling the conversion routine to perform any finalization that needs to occur after the last byte is converted and then to reset to an initial state. <b>TCL_ENCODING_STOPONERROR</b> signifies that the conversion routine should return immediately upon reading a source character that does not exist in the target encoding; otherwise a default fallback character will automatically be substituted.</dd> 
+<dt>Tcl_EncodingState <i>*statePtr</i> (in/out)</dt> 
+<dd>Used when converting a (generally long or indefinite length) byte stream in a piece-by-piece fashion. The conversion routine stores its current state in <i>*statePtr</i> after <i>src</i> (the buffer containing the current piece) has been converted; that state information must be passed back when converting the next piece of the stream so the conversion routine knows what state it was in when it left off at the end of the last piece. May be NULL, in which case the value specified for <i>flags</i> is ignored and the source buffer is assumed to contain the complete string to convert.</dd> 
+<dt>char <i>*dst</i> (out)</dt> 
+<dd>Buffer in which the converted result will be stored. No more than <i>dstLen</i> bytes will be stored in <i>dst</i>.</dd> 
+<dt>int <i>dstLen</i> (in)</dt> 
+<dd>The maximum length of the output buffer <i>dst</i> in bytes.</dd> 
+<dt>int <i>*srcReadPtr</i> (out)</dt> 
+<dd>Filled with the number of bytes from <i>src</i> that were actually converted. This may be less than the original source length if there was a problem converting some source characters. May be NULL.</dd> 
+<dt>int <i>*dstWrotePtr</i> (out)</dt> 
+<dd>Filled with the number of bytes that were actually stored in the output buffer as a result of the conversion. May be NULL.</dd> 
+<dt>int <i>*dstCharsPtr</i> (out)</dt> 
+<dd>Filled with the number of characters that correspond to the number of bytes stored in the output buffer. May be NULL.</dd> 
+<dt>Tcl_DString <i>*bufPtr</i> (out)</dt> 
+<dd>Storage for the prescribed system encoding name.</dd> 
+<dt>const Tcl_EncodingType <i>*typePtr</i> (in)</dt> 
+<dd>Structure that defines a new type of encoding.</dd> 
+<dt>Tcl_Obj <i>*searchPath</i> (in)</dt> 
+<dd>List of filesystem directories in which to search for encoding data files.</dd> 
+<dt>const char <i>*path</i> (in)</dt> 
+<dd>A path to the location of the encoding file.</dd>
+</dl> <h2>INTRODUCTION</h2>
+<p>These routines convert between Tcl's internal character representation, UTF-8, and character representations used by various operating systems or file systems, such as Unicode, ASCII, or Shift-JIS. When operating on strings, such as such as obtaining the names of files or displaying characters using international fonts, the strings must be translated into one or possibly multiple formats that the various system calls can use. For instance, on a Japanese Unix workstation, a user might obtain a filename represented in the EUC-JP file encoding and then translate the characters to the jisx0208 font encoding in order to display the filename in a Tk widget. The purpose of the encoding package is to help bridge the translation gap. UTF-8 provides an intermediate staging ground for all the various encodings. In the example above, text would be translated into UTF-8 from whatever file encoding the operating system is using. Then it would be translated from UTF-8 into whatever font encoding the display routines require.</p>
+<p>Some basic encodings are compiled into Tcl. Others can be defined by the user or dynamically loaded from encoding files in a platform-independent manner.</p> <h2>DESCRIPTION</h2>
+<p><b>Tcl_GetEncoding</b> finds an encoding given its <i>name</i>. The name may refer to a built-in Tcl encoding, a user-defined encoding registered by calling <b>Tcl_CreateEncoding</b>, or a dynamically-loadable encoding file. The return value is a token that represents the encoding and can be used in subsequent calls to procedures such as <b>Tcl_GetEncodingName</b>, <b>Tcl_FreeEncoding</b>, and <b>Tcl_UtfToExternal</b>. If the name did not refer to any known or loadable encoding, NULL is returned and an error message is returned in <i>interp</i>.</p>
+<p>The encoding package maintains a database of all encodings currently in use. The first time <i>name</i> is seen, <b>Tcl_GetEncoding</b> returns an encoding with a reference count of 1. If the same <i>name</i> is requested further times, then the reference count for that encoding is incremented without the overhead of allocating a new encoding and all its associated data structures.</p>
+<p>When an <i>encoding</i> is no longer needed, <b>Tcl_FreeEncoding</b> should be called to release it. When an <i>encoding</i> is no longer in use anywhere (i.e., it has been freed as many times as it has been gotten) <b>Tcl_FreeEncoding</b> will release all storage the encoding was using and delete it from the database.</p>
+<p><b>Tcl_GetEncodingFromObj</b> treats the string representation of <i>objPtr</i> as an encoding name, and finds an encoding with that name, just as <b>Tcl_GetEncoding</b> does. When an encoding is found, it is cached within the <b>objPtr</b> value for future reference, the <b>Tcl_Encoding</b> token is written to the storage pointed to by <i>encodingPtr</i>, and the value <b>TCL_OK</b> is returned. If no such encoding is found, the value <b>TCL_ERROR</b> is returned, and no writing to <b>*</b><i>encodingPtr</i> takes place. Just as with <b>Tcl_GetEncoding</b>, the caller should call <b>Tcl_FreeEncoding</b> on the resulting encoding token when that token will no longer be used.</p>
+<p><b>Tcl_ExternalToUtfDString</b> converts a source buffer <i>src</i> from the specified <i>encoding</i> into UTF-8. The converted bytes are stored in <i>dstPtr</i>, which is then null-terminated. The caller should eventually call <b>Tcl_DStringFree</b> to free any information stored in <i>dstPtr</i>. When converting, if any of the characters in the source buffer cannot be represented in the target encoding, a default fallback character will be used. The return value is a pointer to the value stored in the DString.</p>
+<p><b>Tcl_ExternalToUtf</b> converts a source buffer <i>src</i> from the specified <i>encoding</i> into UTF-8. Up to <i>srcLen</i> bytes are converted from the source buffer and up to <i>dstLen</i> converted bytes are stored in <i>dst</i>. In all cases, <i>*srcReadPtr</i> is filled with the number of bytes that were successfully converted from <i>src</i> and <i>*dstWrotePtr</i> is filled with the corresponding number of bytes that were stored in <i>dst</i>. The return value is one of the following:</p> <dl> 
+<dt><b>TCL_OK</b></dt> 
+<dd>All bytes of <i>src</i> were converted.</dd> 
+<dt><b>TCL_CONVERT_NOSPACE</b></dt> 
+<dd>The destination buffer was not large enough for all of the converted data; as many characters as could fit were converted though.</dd> 
+<dt><b>TCL_CONVERT_MULTIBYTE</b></dt> 
+<dd>The last few bytes in the source buffer were the beginning of a multibyte sequence, but more bytes were needed to complete this sequence. A subsequent call to the conversion routine should pass a buffer containing the unconverted bytes that remained in <i>src</i> plus some further bytes from the source stream to properly convert the formerly split-up multibyte sequence.</dd> 
+<dt><b>TCL_CONVERT_SYNTAX</b></dt> 
+<dd>The source buffer contained an invalid character sequence. This may occur if the input stream has been damaged or if the input encoding method was misidentified.</dd> 
+<dt><b>TCL_CONVERT_UNKNOWN</b></dt> 
+<dd>The source buffer contained a character that could not be represented in the target encoding and <b>TCL_ENCODING_STOPONERROR</b> was specified.</dd>
+</dl> <p><b>Tcl_UtfToExternalDString</b> converts a source buffer <i>src</i> from UTF-8 into the specified <i>encoding</i>. The converted bytes are stored in <i>dstPtr</i>, which is then terminated with the appropriate encoding-specific null. The caller should eventually call <b>Tcl_DStringFree</b> to free any information stored in <i>dstPtr</i>. When converting, if any of the characters in the source buffer cannot be represented in the target encoding, a default fallback character will be used. The return value is a pointer to the value stored in the DString.</p>
+<p><b>Tcl_UtfToExternal</b> converts a source buffer <i>src</i> from UTF-8 into the specified <i>encoding</i>. Up to <i>srcLen</i> bytes are converted from the source buffer and up to <i>dstLen</i> converted bytes are stored in <i>dst</i>. In all cases, <i>*srcReadPtr</i> is filled with the number of bytes that were successfully converted from <i>src</i> and <i>*dstWrotePtr</i> is filled with the corresponding number of bytes that were stored in <i>dst</i>. The return values are the same as the return values for <b>Tcl_ExternalToUtf</b>.</p>
+<p><b>Tcl_WinUtfToTChar</b> and <b>Tcl_WinTCharToUtf</b> are Windows-only convenience functions for converting between UTF-8 and Windows strings based on the TCHAR type which is by convention a Unicode character on Windows NT.</p>
+<p><b>Tcl_GetEncodingName</b> is roughly the inverse of <b>Tcl_GetEncoding</b>. Given an <i>encoding</i>, the return value is the <i>name</i> argument that was used to create the encoding. The string returned by <b>Tcl_GetEncodingName</b> is only guaranteed to persist until the <i>encoding</i> is deleted. The caller must not modify this string.</p>
+<p><b>Tcl_SetSystemEncoding</b> sets the default encoding that should be used whenever the user passes a NULL value for the <i>encoding</i> argument to any of the other encoding functions. If <i>name</i> is NULL, the system encoding is reset to the default system encoding, <b>binary</b>. If the name did not refer to any known or loadable encoding, <b>TCL_ERROR</b> is returned and an error message is left in <i>interp</i>. Otherwise, this procedure increments the reference count of the new system encoding, decrements the reference count of the old system encoding, and returns <b>TCL_OK</b>.</p>
+<p><b>Tcl_GetEncodingNameFromEnvironment</b> provides a means for the Tcl library to report the encoding name it believes to be the correct one to use as the system encoding, based on system calls and examination of the environment suitable for the platform. It accepts <i>bufPtr</i>, a pointer to an uninitialized or freed <b>Tcl_DString</b> and writes the encoding name to it. The <b>Tcl_DStringValue</b> is returned.</p>
+<p><b>Tcl_GetEncodingNames</b> sets the <i>interp</i> result to a list consisting of the names of all the encodings that are currently defined or can be dynamically loaded, searching the encoding path specified by <b>Tcl_SetDefaultEncodingDir</b>. This procedure does not ensure that the dynamically-loadable encoding files contain valid data, but merely that they exist.</p>
+<p><b>Tcl_CreateEncoding</b> defines a new encoding and registers the C procedures that are called back to convert between the encoding and UTF-8. Encodings created by <b>Tcl_CreateEncoding</b> are thereafter visible in the database used by <b>Tcl_GetEncoding</b>. Just as with the <b>Tcl_GetEncoding</b> procedure, the return value is a token that represents the encoding and can be used in subsequent calls to other encoding functions. <b>Tcl_CreateEncoding</b> returns an encoding with a reference count of 1. If an encoding with the specified <i>name</i> already exists, then its entry in the database is replaced with the new encoding; the token for the old encoding will remain valid and continue to behave as before, but users of the new token will now call the new encoding procedures.</p>
+<p>The <i>typePtr</i> argument to <b>Tcl_CreateEncoding</b> contains information about the name of the encoding and the procedures that will be called to convert between this encoding and UTF-8. It is defined as follows:</p>
+ <pre>typedef struct Tcl_EncodingType {
+    const char *<i>encodingName</i>;
+    Tcl_EncodingConvertProc *<i>toUtfProc</i>;
+    Tcl_EncodingConvertProc *<i>fromUtfProc</i>;
+    Tcl_EncodingFreeProc *<i>freeProc</i>;
+    ClientData <i>clientData</i>;
+    int <i>nullSize</i>;
+} <b>Tcl_EncodingType</b>;</pre> <p>The <i>encodingName</i> provides a string name for the encoding, by which it can be referred in other procedures such as <b>Tcl_GetEncoding</b>. The <i>toUtfProc</i> refers to a callback procedure to invoke to convert text from this encoding into UTF-8. The <i>fromUtfProc</i> refers to a callback procedure to invoke to convert text from UTF-8 into this encoding. The <i>freeProc</i> refers to a callback procedure to invoke when this encoding is deleted. The <i>freeProc</i> field may be NULL. The <i>clientData</i> contains an arbitrary one-word value passed to <i>toUtfProc</i>, <i>fromUtfProc</i>, and <i>freeProc</i> whenever they are called. Typically, this is a pointer to a data structure containing encoding-specific information that can be used by the callback procedures. For instance, two very similar encodings such as <b>ascii</b> and <b>macRoman</b> may use the same callback procedure, but use different values of <i>clientData</i> to control its behavior. The <i>nullSize</i> specifies the number of zero bytes that signify end-of-string in this encoding. It must be <b>1</b> (for single-byte or multi-byte encodings like ASCII or Shift-JIS) or <b>2</b> (for double-byte encodings like Unicode). Constant-sized encodings with 3 or more bytes per character (such as CNS11643) are not accepted.</p>
+<p>The callback procedures <i>toUtfProc</i> and <i>fromUtfProc</i> should match the type <b>Tcl_EncodingConvertProc</b>:</p>
+ <pre>typedef int <b>Tcl_EncodingConvertProc</b>(
+        ClientData <i>clientData</i>,
+        const char *<i>src</i>,
+        int <i>srcLen</i>,
+        int <i>flags</i>,
+        Tcl_EncodingState *<i>statePtr</i>,
+        char *<i>dst</i>,
+        int <i>dstLen</i>,
+        int *<i>srcReadPtr</i>,
+        int *<i>dstWrotePtr</i>,
+        int *<i>dstCharsPtr</i>);</pre> <p>The <i>toUtfProc</i> and <i>fromUtfProc</i> procedures are called by the <b>Tcl_ExternalToUtf</b> or <b>Tcl_UtfToExternal</b> family of functions to perform the actual conversion. The <i>clientData</i> parameter to these procedures is the same as the <i>clientData</i> field specified to <b>Tcl_CreateEncoding</b> when the encoding was created. The remaining arguments to the callback procedures are the same as the arguments, documented at the top, to <b>Tcl_ExternalToUtf</b> or <b>Tcl_UtfToExternal</b>, with the following exceptions. If the <i>srcLen</i> argument to one of those high-level functions is negative, the value passed to the callback procedure will be the appropriate encoding-specific string length of <i>src</i>. If any of the <i>srcReadPtr</i>, <i>dstWrotePtr</i>, or <i>dstCharsPtr</i> arguments to one of the high-level functions is NULL, the corresponding value passed to the callback procedure will be a non-NULL location.</p>
+<p>The callback procedure <i>freeProc</i>, if non-NULL, should match the type <b>Tcl_EncodingFreeProc</b>:</p>
+ <pre>typedef void <b>Tcl_EncodingFreeProc</b>(
+        ClientData <i>clientData</i>);</pre> <p>This <i>freeProc</i> function is called when the encoding is deleted. The <i>clientData</i> parameter is the same as the <i>clientData</i> field specified to <b>Tcl_CreateEncoding</b> when the encoding was created.</p>
+<p><b>Tcl_GetEncodingSearchPath</b> and <b>Tcl_SetEncodingSearchPath</b> are called to access and set the list of filesystem directories searched for encoding data files.</p>
+<p>The value returned by <b>Tcl_GetEncodingSearchPath</b> is the value stored by the last successful call to <b>Tcl_SetEncodingSearchPath</b>. If no calls to <b>Tcl_SetEncodingSearchPath</b> have occurred, Tcl will compute an initial value based on the environment. There is one encoding search path for the entire process, shared by all threads in the process.</p>
+<p><b>Tcl_SetEncodingSearchPath</b> stores <i>searchPath</i> and returns <b>TCL_OK</b>, unless <i>searchPath</i> is not a valid Tcl list, which causes <b>TCL_ERROR</b> to be returned. The elements of <i>searchPath</i> are not verified as existing readable filesystem directories. When searching for encoding data files takes place, and non-existent or non-readable filesystem directories on the <i>searchPath</i> are silently ignored.</p>
+<p><b>Tcl_GetDefaultEncodingDir</b> and <b>Tcl_SetDefaultEncodingDir</b> are obsolete interfaces best replaced with calls to <b>Tcl_GetEncodingSearchPath</b> and <b>Tcl_SetEncodingSearchPath</b>. They are called to access and set the first element of the <i>searchPath</i> list. Since Tcl searches <i>searchPath</i> for encoding data files in list order, these routines establish the “default” directory in which to find encoding data files.</p> <h2>ENCODING FILES</h2>
+<p>Space would prohibit precompiling into Tcl every possible encoding algorithm, so many encodings are stored on disk as dynamically-loadable encoding files. This behavior also allows the user to create additional encoding files that can be loaded using the same mechanism. These encoding files contain information about the tables and/or escape sequences used to map between an external encoding and Unicode. The external encoding may consist of single-byte, multi-byte, or double-byte characters.</p>
+<p>Each dynamically-loadable encoding is represented as a text file. The initial line of the file, beginning with a “#” symbol, is a comment that provides a human-readable description of the file. The next line identifies the type of encoding file. It can be one of the following letters:</p>
+<dl> 
+<dt>[1] <b>S</b></dt> 
+<dd>A single-byte encoding, where one character is always one byte long in the encoding. An example is <b>iso8859-1</b>, used by many European languages.</dd> 
+<dt>[2] <b>D</b></dt> 
+<dd>A double-byte encoding, where one character is always two bytes long in the encoding. An example is <b>big5</b>, used for Chinese text.</dd> 
+<dt>[3] <b>M</b></dt> 
+<dd>A multi-byte encoding, where one character may be either one or two bytes long. Certain bytes are lead bytes, indicating that another byte must follow and that together the two bytes represent one character. Other bytes are not lead bytes and represent themselves. An example is <b>shiftjis</b>, used by many Japanese computers.</dd> 
+<dt>[4] <b>E</b></dt> 
+<dd>An escape-sequence encoding, specifying that certain sequences of bytes do not represent characters, but commands that describe how following bytes should be interpreted.</dd>
 </dl>
-<p> <code>Tcl_UtfToExternalDString</code> converts a source buffer <i>src</i> from UTF-8 into the specified <i>encoding</i>. The converted bytes are stored in <i>dstPtr</i>, which is then terminated with the appropriate encoding-specific null. The caller should eventually call <code>Tcl_DStringFree</code> to free any information stored in <i>dstPtr</i>. When converting, if any of the characters in the source buffer cannot be represented in the target encoding, a default fallback character will be used. The return value is a pointer to the value stored in the DString. </p>
-<p> <code>Tcl_UtfToExternal</code> converts a source buffer <i>src</i> from UTF-8 into the specified <i>encoding</i>. Up to <i>srcLen</i> bytes are converted from the source buffer and up to <i>dstLen</i> converted bytes are stored in <i>dst</i>. In all cases, <i>*srcReadPtr</i> is filled with the number of bytes that were successfully converted from <i>src</i> and <i>*dstWrotePtr</i> is filled with the corresponding number of bytes that were stored in <i>dst</i>. The return values are the same as the return values for <code>Tcl_ExternalToUtf</code>. </p>
-<p> <code>Tcl_WinUtfToTChar</code> and <code>Tcl_WinTCharToUtf</code> are Windows-only convenience functions for converting between UTF-8 and Windows strings. On Windows 95 (as with the Unix operating system), all strings exchanged between Tcl and the operating system are &#8220;char&#8221; based. On Windows NT, some strings exchanged between Tcl and the operating system are &#8220;char&#8221; oriented while others are in Unicode. By convention, in Windows a TCHAR is a character in the ANSI code page on Windows 95 and a Unicode character on Windows NT. </p>
-<p> If you planned to use the same &#8220;char&#8221; based interfaces on both Windows 95 and Windows NT, you could use <code>Tcl_UtfToExternal</code> and <code>Tcl_ExternalToUtf</code> (or their <code>Tcl_DString</code> equivalents) with an encoding of NULL (the current system encoding). On the other hand, if you planned to use the Unicode interface when running on Windows NT and the &#8220;char&#8221; interfaces when running on Windows 95, you would have to perform the following type of test over and over in your program (as represented in pseudo-code):</p>
-<dl COMPACT>
-<dd>
-<pre>if (running NT) {
- encoding &lt;- Tcl_GetEncoding(&quot;unicode&quot;);
- nativeBuffer &lt;- Tcl_UtfToExternal(encoding, utfBuffer);
- Tcl_FreeEncoding(encoding);
-} else {
- nativeBuffer &lt;- Tcl_UtfToExternal(NULL, utfBuffer);
-}</pre>
-</dd></dl>
-<p> <code>Tcl_WinUtfToTChar</code> and <code>Tcl_WinTCharToUtf</code> automatically handle this test and use the proper encoding based on the current operating system. <code>Tcl_WinUtfToTChar</code> returns a pointer to a TCHAR string, and <code>Tcl_WinTCharToUtf</code> expects a TCHAR string pointer as the <i>src</i> string. Otherwise, these functions behave identically to <code>Tcl_UtfToExternalDString</code> and <code>Tcl_ExternalToUtfDString</code>. </p>
-<p> <code>Tcl_GetEncodingName</code> is roughly the inverse of <code>Tcl_GetEncoding</code>. Given an <i>encoding</i>, the return value is the <i>name</i> argument that was used to create the encoding. The string returned by <code>Tcl_GetEncodingName</code> is only guaranteed to persist until the <i>encoding</i> is deleted. The caller must not modify this string. </p>
-<p> <code>Tcl_SetSystemEncoding</code> sets the default encoding that should be used whenever the user passes a NULL value for the <i>encoding</i> argument to any of the other encoding functions. If <i>name</i> is NULL, the system encoding is reset to the default system encoding, <code>binary</code>. If the name did not refer to any known or loadable encoding, <code>TCL_ERROR</code> is returned and an error message is left in <i>interp</i>. Otherwise, this procedure increments the reference count of the new system encoding, decrements the reference count of the old system encoding, and returns <code>TCL_OK</code>. </p>
-<p> <code>Tcl_GetEncodingNameFromEnvironment</code> provides a means for the Tcl library to report the encoding name it believes to be the correct one to use as the system encoding, based on system calls and examination of the environment suitable for the platform. It accepts <i>bufPtr</i>, a pointer to an uninitialized or freed <code>Tcl_DString</code> and writes the encoding name to it. The <code>Tcl_DStringValue</code> is returned. </p>
-<p> <code>Tcl_GetEncodingNames</code> sets the <i>interp</i> result to a list consisting of the names of all the encodings that are currently defined or can be dynamically loaded, searching the encoding path specified by <code>Tcl_SetDefaultEncodingDir</code>. This procedure does not ensure that the dynamically-loadable encoding files contain valid data, but merely that they exist. </p>
-<p> <code>Tcl_CreateEncoding</code> defines a new encoding and registers the C procedures that are called back to convert between the encoding and UTF-8. Encodings created by <code>Tcl_CreateEncoding</code> are thereafter visible in the database used by <code>Tcl_GetEncoding</code>. Just as with the <code>Tcl_GetEncoding</code> procedure, the return value is a token that represents the encoding and can be used in subsequent calls to other encoding functions. <code>Tcl_CreateEncoding</code> returns an encoding with a reference count of 1. If an encoding with the specified <i>name</i> already exists, then its entry in the database is replaced with the new encoding; the token for the old encoding will remain valid and continue to behave as before, but users of the new token will now call the new encoding procedures. </p>
-<p> The <i>typePtr</i> argument to <code>Tcl_CreateEncoding</code> contains information about the name of the encoding and the procedures that will be called to convert between this encoding and UTF-8. It is defined as follows: </p>
-<dl COMPACT>
-<dd>
-<pre>typedef struct Tcl_EncodingType {
- const char *<i>encodingName</i>;
- Tcl_EncodingConvertProc *<i>toUtfProc</i>;
- Tcl_EncodingConvertProc *<i>fromUtfProc</i>;
- Tcl_EncodingFreeProc *<i>freeProc</i>;
- ClientData <i>clientData</i>;
- int <i>nullSize</i>;
-} Tcl_EncodingType; </pre>
-</dd></dl>
-<p> The <i>encodingName</i> provides a string name for the encoding, by which it can be referred in other procedures such as <code>Tcl_GetEncoding</code>. The <i>toUtfProc</i> refers to a callback procedure to invoke to convert text from this encoding into UTF-8. The <i>fromUtfProc</i> refers to a callback procedure to invoke to convert text from UTF-8 into this encoding. The <i>freeProc</i> refers to a callback procedure to invoke when this encoding is deleted. The <i>freeProc</i> field may be NULL. The <i>clientData</i> contains an arbitrary one-word value passed to <i>toUtfProc</i>, <i>fromUtfProc</i>, and <i>freeProc</i> whenever they are called. Typically, this is a pointer to a data structure containing encoding-specific information that can be used by the callback procedures. For instance, two very similar encodings such as <code>ascii</code> and <code>macRoman</code> may use the same callback procedure, but use different values of <i>clientData</i> to control its behavior. The <i>nullSize</i> specifies the number of zero bytes that signify end-of-string in this encoding. It must be <code>1</code> (for single-byte or multi-byte encodings like ASCII or Shift-JIS) or <code>2</code> (for double-byte encodings like Unicode). Constant-sized encodings with 3 or more bytes per character (such as CNS11643) are not accepted. </p>
-<p> The callback procedures <i>toUtfProc</i> and <i>fromUtfProc</i> should match the type <code>Tcl_EncodingConvertProc</code>: </p>
-<dl COMPACT>
-<dd>
-<pre>typedef int Tcl_EncodingConvertProc(
- ClientData <i>clientData</i>,
- const char *<i>src</i>, 
- int <i>srcLen</i>, 
- int <i>flags</i>, 
- Tcl_EncodingState *<i>statePtr</i>,
- char *<i>dst</i>, 
- int <i>dstLen</i>, 
- int *<i>srcReadPtr</i>,
- int *<i>dstWrotePtr</i>,
- int *<i>dstCharsPtr</i>);</pre>
-</dd></dl>
-<p> The <i>toUtfProc</i> and <i>fromUtfProc</i> procedures are called by the <code>Tcl_ExternalToUtf</code> or <code>Tcl_UtfToExternal</code> family of functions to perform the actual conversion. The <i>clientData</i> parameter to these procedures is the same as the <i>clientData</i> field specified to <code>Tcl_CreateEncoding</code> when the encoding was created. The remaining arguments to the callback procedures are the same as the arguments, documented at the top, to <code>Tcl_ExternalToUtf</code> or <code>Tcl_UtfToExternal</code>, with the following exceptions. If the <i>srcLen</i> argument to one of those high-level functions is negative, the value passed to the callback procedure will be the appropriate encoding-specific string length of <i>src</i>. If any of the <i>srcReadPtr</i>, <i>dstWrotePtr</i>, or <i>dstCharsPtr</i> arguments to one of the high-level functions is NULL, the corresponding value passed to the callback procedure will be a non-NULL location. </p>
-<p> The callback procedure <i>freeProc</i>, if non-NULL, should match the type <code>Tcl_EncodingFreeProc</code>:</p>
-<dl COMPACT>
-<dd>
-<pre>typedef void Tcl_EncodingFreeProc(
- ClientData <i>clientData</i>);</pre>
-</dd></dl>
-<p> This <i>freeProc</i> function is called when the encoding is deleted. The <i>clientData</i> parameter is the same as the <i>clientData</i> field specified to <code>Tcl_CreateEncoding</code> when the encoding was created. </p>
-<p> <code>Tcl_GetEncodingSearchPath</code> and <code>Tcl_SetEncodingSearchPath</code> are called to access and set the list of filesystem directories searched for encoding data files. </p>
-<p> The value returned by <code>Tcl_GetEncodingSearchPath</code> is the value stored by the last successful call to <code>Tcl_SetEncodingSearchPath</code>. If no calls to <code>Tcl_SetEncodingSearchPath</code> have occurred, Tcl will compute an initial value based on the environment. There is one encoding search path for the entire process, shared by all threads in the process. </p>
-<p> <code>Tcl_SetEncodingSearchPath</code> stores <i>searchPath</i> and returns <code>TCL_OK</code>, unless <i>searchPath</i> is not a valid Tcl list, which causes <code>TCL_ERROR</code> to be returned. The elements of <i>searchPath</i> are not verified as existing readable filesystem directories. When searching for encoding data files takes place, and non-existent or non-readable filesystem directories on the <i>searchPath</i> are silently ignored. </p>
-<p> <code>Tcl_GetDefaultEncodingDir</code> and <code>Tcl_SetDefaultEncodingDir</code> are obsolete interfaces best replaced with calls to <code>Tcl_GetEncodingSearchPath</code> and <code>Tcl_SetEncodingSearchPath</code>. They are called to access and set the first element of the <i>searchPath</i> list. Since Tcl searches <i>searchPath</i> for encoding data files in list order, these routines establish the &#8220;default&#8221; directory in which to find encoding data files.</p>
-<h2>Encoding Files</h2>
-<p>Space would prohibit precompiling into Tcl every possible encoding algorithm, so many encodings are stored on disk as dynamically-loadable encoding files. This behavior also allows the user to create additional encoding files that can be loaded using the same mechanism. These encoding files contain information about the tables and/or escape sequences used to map between an external encoding and Unicode. The external encoding may consist of single-byte, multi-byte, or double-byte characters. </p>
-<p> Each dynamically-loadable encoding is represented as a text file. The initial line of the file, beginning with a &#8220;#&#8221; symbol, is a comment that provides a human-readable description of the file. The next line identifies the type of encoding file. It can be one of the following letters:</p>
-<dl COMPACT>
-<dt>[1] <code>S</code></dt>
-<dd>A single-byte encoding, where one character is always one byte long in the encoding. An example is <code>iso8859-1</code>, used by many European languages.</dd>
-<dt>[2] <code>D</code></dt>
-<dd>A double-byte encoding, where one character is always two bytes long in the encoding. An example is <code>big5</code>, used for Chinese text.</dd>
-<dt>[3] <code>M</code></dt>
-<dd>A multi-byte encoding, where one character may be either one or two bytes long. Certain bytes are lead bytes, indicating that another byte must follow and that together the two bytes represent one character. Other bytes are not lead bytes and represent themselves. An example is <code>shiftjis</code>, used by many Japanese computers.</dd>
-<dt>[4] <code>E</code></dt>
-<dd>An escape-sequence encoding, specifying that certain sequences of bytes do not represent characters, but commands that describe how following bytes should be interpreted.</dd></dl>
-<p> The rest of the lines in the file depend on the type. </p>
-<p> Cases [1], [2], and [3] are collectively referred to as table-based encoding files. The lines in a table-based encoding file are in the same format as this example taken from the <code>shiftjis</code> encoding (this is not the complete file):</p>
-<dl COMPACT>
-<dd>
-<pre># Encoding file: shiftjis, multi-byte
+<p>The rest of the lines in the file depend on the type.</p>
+<p>Cases [1], [2], and [3] are collectively referred to as table-based encoding files. The lines in a table-based encoding file are in the same format as this example taken from the <b>shiftjis</b> encoding (this is not the complete file):</p>
+ <pre># Encoding file: shiftjis, multi-byte
 M
 003F 0 40
 00
@@ -206,27 +193,20 @@ FF0400A200A3FF05FF03FF06FF0AFF2000A72606260525CB25CF25CE25C725C6
 000000000000000000000000000000002227222800AC21D221D4220022030000
 0000000000000000000000000000000000000000222022A52312220222072261
 2252226A226B221A223D221D2235222B222C0000000000000000000000000000
-212B2030266F266D266A2020202100B6000000000000000025EF000000000000</pre>
-</dd></dl>
-<p> The third line of the file is three numbers. The first number is the fallback character (in base 16) to use when converting from UTF-8 to this encoding. The second number is a <code>1</code> if this file represents the encoding for a symbol font, or <code>0</code> otherwise. The last number (in base 10) is how many pages of data follow. </p>
-<p> Subsequent lines in the example above are pages that describe how to map from the encoding into 2-byte Unicode. The first line in a page identifies the page number. Following it are 256 double-byte numbers, arranged as 16 rows of 16 numbers. Given a character in the encoding, the high byte of that character is used to select which page, and the low byte of that character is used as an index to select one of the double-byte numbers in that page &#8211; the value obtained being the corresponding Unicode character. By examination of the example above, one can see that the characters 0x7E and 0x8163 in <code>shiftjis</code> map to 203E and 2026 in Unicode, respectively. </p>
-<p> Following the first page will be all the other pages, each in the same format as the first: one number identifying the page followed by 256 double-byte Unicode characters. If a character in the encoding maps to the Unicode character 0000, it means that the character does not actually exist. If all characters on a page would map to 0000, that page can be omitted. </p>
-<p> Case [4] is the escape-sequence encoding file. The lines in an this type of file are in the same format as this example taken from the <code>iso2022-jp</code> encoding:</p>
-<dl COMPACT>
-<dd>
-<pre># Encoding file: iso2022-jp, escape-driven
+212B2030266F266D266A2020202100B6000000000000000025EF000000000000</pre> <p>The third line of the file is three numbers. The first number is the fallback character (in base 16) to use when converting from UTF-8 to this encoding. The second number is a <b>1</b> if this file represents the encoding for a symbol font, or <b>0</b> otherwise. The last number (in base 10) is how many pages of data follow.</p>
+<p>Subsequent lines in the example above are pages that describe how to map from the encoding into 2-byte Unicode. The first line in a page identifies the page number. Following it are 256 double-byte numbers, arranged as 16 rows of 16 numbers. Given a character in the encoding, the high byte of that character is used to select which page, and the low byte of that character is used as an index to select one of the double-byte numbers in that page - the value obtained being the corresponding Unicode character. By examination of the example above, one can see that the characters 0x7E and 0x8163 in <b>shiftjis</b> map to 203E and 2026 in Unicode, respectively.</p>
+<p>Following the first page will be all the other pages, each in the same format as the first: one number identifying the page followed by 256 double-byte Unicode characters. If a character in the encoding maps to the Unicode character 0000, it means that the character does not actually exist. If all characters on a page would map to 0000, that page can be omitted.</p>
+<p>Case [4] is the escape-sequence encoding file. The lines in an this type of file are in the same format as this example taken from the <b>iso2022-jp</b> encoding:</p>
+ <pre># Encoding file: iso2022-jp, escape-driven
 E
-init {}
-final {}
-iso8859-1 (B
-jis0201 (J
-jis0208 $@
-jis0208 $B
-jis0212 $(D
-gb2312 $A
-ksc5601 $(C</pre>
-</dd></dl>
-<p> In the file, the first column represents an option and the second column is the associated value. <code>init</code> is a string to emit or expect before the first character is converted, while <code>final</code> is a string to emit or expect after the last character. All other options are names of table-based encodings; the associated value is the escape-sequence that marks that encoding. Tcl syntax is used for the values; in the above example, for instance, &#8220;<code>{}</code>&#8221; represents the empty string and &#8220;<code></code>&#8221; represents character 27. </p>
-<p> When <code>Tcl_GetEncoding</code> encounters an encoding <i>name</i> that has not been loaded, it attempts to load an encoding file called <i>name</i><code>.enc</code> from the <code>encoding</code> subdirectory of each directory that Tcl searches for its script library. If the encoding file exists, but is malformed, an error message will be left in <i>interp</i>.</p>
-<h2>Keywords</h2>
+init		{}
+final		{}
+iso8859-1	\x1b(B
+jis0201		\x1b(J
+jis0208		\x1b$@
+jis0208		\x1b$B
+jis0212		\x1b$(D
+gb2312		\x1b$A
+ksc5601		\x1b$(C</pre> <p>In the file, the first column represents an option and the second column is the associated value. <b>init</b> is a string to emit or expect before the first character is converted, while <b>final</b> is a string to emit or expect after the last character. All other options are names of table-based encodings; the associated value is the escape-sequence that marks that encoding. Tcl syntax is used for the values; in the above example, for instance, “<b>{}</b>” represents the empty string and “<b>\x1b</b>” represents character 27.</p>
+<p>When <b>Tcl_GetEncoding</b> encounters an encoding <i>name</i> that has not been loaded, it attempts to load an encoding file called <i>name</i><b>.enc</b> from the <b>encoding</b> subdirectory of each directory that Tcl searches for its script library. If the encoding file exists, but is malformed, an error message will be left in <i>interp</i>.</p> <h2>KEYWORDS</h2>
 <p>utf, encoding, convert</p>
