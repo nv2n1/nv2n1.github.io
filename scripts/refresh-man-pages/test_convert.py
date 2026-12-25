@@ -129,6 +129,18 @@ class Linkify(unittest.TestCase):
         self.assertEqual(convert.fix_name_dash("<p>ls \u2013 list</p>"),
                          "<p>ls \u2013 list</p>")
 
+    def test_extract_description_preserves_upstream_case(self):
+        html = "<h2>NAME</h2><p>F_NOTIFY - file and directory change notification</p>"
+        self.assertEqual(
+            convert.extract_description(html, "f_notify"),
+            "F_NOTIFY \u2013 file and directory change notification",
+        )
+        html2 = "<h2>NAME</h2><p>EVP_BytesToKey - password based encryption routine</p>"
+        self.assertEqual(
+            convert.extract_description(html2, "evp_bytestokey"),
+            "EVP_BytesToKey \u2013 password based encryption routine",
+        )
+
     def test_fix_name_dash_after_name_heading(self):
         # POSIX pages start with PROLOG, so the NAME paragraph is not the
         # first element of the body
