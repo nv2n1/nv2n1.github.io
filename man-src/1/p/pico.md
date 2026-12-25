@@ -5,162 +5,190 @@ name: "pico"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pico/"
-description: "nano – Nano's ANOther editor, inspired by Pico"
+description: "nano – Nano's ANOther text editor, inspired by Pico"
 ---
 
-<p> nano &#8211; Nano&#8217;s ANOther editor, inspired by Pico</p>
-<h2>SYNOPSIS</h2>
-<p> <code>nano</code> [<i>options</i>] [[<code>+</code><i>line</i>[<code>,</code><i>column</i>]] <i>file</i>]&#8230; </p>
-<p> <code>nano</code> [<i>options</i>] [[<code>+</code>[<code>crCR</code>](<code>/</code>|<code>?</code>)<i>string</i>] <i>file</i>]&#8230; </p>
-<h2>DESCRIPTION</h2>
-<p> <code>nano</code> is a small and friendly editor. It copies the look and feel of Pico, but is free software, and implements several features that Pico lacks, such as: opening multiple files, scrolling per line, undo/redo, syntax coloring, line numbering, and soft-wrapping overlong lines. </p>
-<p> When giving a filename on the command line, the cursor can be put on a specific line by adding the line number with a plus sign (<code>+</code>) before the filename, and even in a specific column by adding it with a comma. (Negative numbers count from the end of the file or line.) The cursor can be put on the first or last occurrence of a specific string by specifying that string after <code>+/</code> or <code>+?</code> before the filename. The string can be made case sensitive and/or caused to be interpreted as a regular expression by inserting <code>c</code> and/or <code>r</code> after the <code>+</code> sign. These search modes can be explicitly disabled by using the uppercase variant of those letters: <code>C</code> and/or <code>R</code>. When the string contains spaces, it needs to be enclosed in quotes. To give an example: to open a file at the first occurrence of the word &quot;Foo&quot;, you would do: </p>
-<dl>
-<dd> <code>nano +c/Foo </code><i>file</i></dd></dl>
-<p> As a special case: if instead of a filename a dash (<code>--</code>) is given, <code>nano</code> will read data from standard input. </p>
-<h2>EDITING</h2>
-<p> Entering text and moving around in a file is straightforward: typing the letters and using the normal cursor movement keys. Commands are entered by using the Control (^) and the Alt or Meta (M-) keys. Typing <code>^K</code> deletes the current line and puts it in the cutbuffer. Consecutive <code>^K</code>s will put all deleted lines together in the cutbuffer. Any cursor movement or executing any other command will cause the next <code>^K</code> to overwrite the cutbuffer. A <code>^U</code> will paste the current contents of the cutbuffer at the current cursor position. </p>
-<p> When a more precise piece of text needs to be cut or copied, you can mark its start with <code>^6</code>, move the cursor to its end (the marked text will be highlighted), and then use <code>^K</code> to cut it, or <code>M-6</code> to copy it to the cutbuffer. You can also save the marked text to a file with <code>^O</code>, or spell check it with <code>^T^T</code>. </p>
-<p> On some terminals, text can be selected also by holding down Shift while using the arrow keys. Holding down the Ctrl or Alt key too will increase the stride. Any cursor movement without Shift being held will cancel such a selection. </p>
-<p> The two lines at the bottom of the screen show some important commands; the built-in help (<code>^G</code>) lists all the available ones. The default key bindings can be changed via a <i>nanorc</i> file &#8212; see <code><a href="/docs/linux/man/5-nanorc/">nanorc</a></code>(5). </p>
-<h2>NOTICE</h2>
-<p> Since version 4.0, <code>nano</code> by default: </p>
-<dl>
-<dd> &bull; does not automatically hard-wrap lines that become overlong,<br/>
- &bull; includes the line below the title bar in the editing area,<br/>
- &bull; does linewise (smooth) scrolling.</dd></dl>
-<p> If you want the old, Pico behavior back, you can use <code>--breaklonglines</code>, <code>--emptyline</code>, and <code>--jumpyscrolling</code> (or <code>-bej</code> for short). </p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-A</code>, <code>--smarthome</code></dt>
-<dd> Make the Home key smarter. When Home is pressed anywhere but at the very beginning of non-whitespace characters on a line, the cursor will jump to that beginning (either forwards or backwards). If the cursor is already at that position, it will jump to the true beginning of the line.</dd>
-<dt><code>-B</code>, <code>--backup</code></dt>
-<dd> When saving a file, back up the previous version of it, using the current filename suffixed with a tilde (<code>~</code>).</dd>
-<dt><code>-C&nbsp;</code><i>directory</i>, <code>--backupdir=</code><i>directory</i></dt>
-<dd> Make and keep not just one backup file, but make and keep a uniquely numbered one every time a file is saved &#8212; when backups are enabled (<code>-B</code>). The uniquely numbered files are stored in the specified <i>directory</i>.</dd>
-<dt><code>-D</code>, <code>--boldtext</code></dt>
-<dd> For the interface, use bold instead of reverse video. This will be overridden by setting the options <code>titlecolor</code>, <code>statuscolor</code>, <code>keycolor</code>, <code>functioncolor</code>, <code>numbercolor</code>, and/or <code>selectedcolor</code> in your nanorc file. See <code><a href="/docs/linux/man/5-nanorc/">nanorc</a></code>(5).</dd>
-<dt><code>-E</code>, <code>--tabstospaces</code></dt>
-<dd> Convert each typed tab to spaces &#8212; to the number of spaces that a tab at that position would take up.</dd>
-<dt><code>-F</code>, <code>--multibuffer</code></dt>
-<dd> Read a file into a new buffer by default.</dd>
-<dt><code>-G</code>, <code>--locking</code></dt>
-<dd> Use vim-style file locking when editing files.</dd>
-<dt><code>-H</code>, <code>--historylog</code></dt>
-<dd> Save the last hundred search strings and replacement strings and executed commands, so they can be easily reused in later sessions.</dd>
-<dt><code>-I</code>, <code>--ignorercfiles</code></dt>
-<dd> Don&#8217;t look at the system&#8217;s <i>nanorc</i> nor at the user&#8217;s <i>nanorc</i>.</dd>
-<dt><code>-J&nbsp;</code><i>number</i>, <code>--guidestripe=</code><i>number</i></dt>
-<dd> Draw a vertical stripe at the given column, to help judge the width of the text. (The color of the stripe can be changed with <code>set stripecolor</code> in your <i>nanorc</i> file.)</dd>
-<dt><code>-K</code>, <code>--rawsequences</code></dt>
-<dd> Interpret escape sequences directly, instead of asking <code>ncurses</code> to translate them. (If you need this option to get some keys to work properly, it means that the terminfo terminal description that is used does not fully match the actual behavior of your terminal. This can happen when you ssh into a BSD machine, for example.) Using this option disables <code>nano</code>&#8216;s mouse support.</dd>
-<dt><code>-L</code>, <code>--nonewlines</code></dt>
-<dd> Don&#8217;t automatically add a newline when a text does not end with one. (This can cause you to save non-POSIX text files.)</dd>
-<dt><code>-M</code>, <code>--trimblanks</code></dt>
-<dd> Snip trailing whitespace from the wrapped line when automatic hard-wrapping occurs or when text is justified.</dd>
-<dt><code>-N</code>, <code>--noconvert</code></dt>
-<dd> Disable automatic conversion of files from DOS/Mac format.</dd>
-<dt><code>-O</code>, <code>--bookstyle</code></dt>
-<dd> When justifying, treat any line that starts with whitespace as the beginning of a paragraph (unless auto-indenting is on).</dd>
-<dt><code>-P</code>, <code>--positionlog</code></dt>
-<dd> For the 200 most recent files, log the last position of the cursor, and place it at that position again upon reopening such a file.</dd>
-<dt><code>-Q &quot;</code><i>regex</i><code>&quot;</code>, <code>--quotestr=&quot;</code><i>regex</i><code>&quot;</code></dt>
-<dd> Set the regular expression for matching the quoting part of a line. The default value is &quot;<code>^([&nbsp;	]*([!#%:;&gt;|}]|//))+</code>&quot;. (Note that <code>	</code> stands for an actual Tab.) This makes it possible to rejustify blocks of quoted text when composing email, and to rewrap blocks of line comments when writing source code.</dd>
-<dt><code>-R</code>, <code>--restricted</code></dt>
-<dd> Restricted mode: don&#8217;t read or write to any file not specified on the command line. This means: don&#8217;t read or write history files; don&#8217;t allow suspending; don&#8217;t allow spell checking; don&#8217;t allow a file to be appended to, prepended to, or saved under a different name if it already has one; and don&#8217;t make backup files. Restricted mode can also be activated by invoking <code>nano</code> with any name beginning with &#8216;r&#8217; (e.g. &quot;rnano&quot;).</dd>
-<dt><code>-S</code>, <code>--softwrap</code></dt>
-<dd> Display over multiple screen rows lines that exceed the screen&#8217;s width. (You can make this soft-wrapping occur at whitespace instead of rudely at the screen&#8217;s edge, by using also <code>--atblanks</code>.) (The old short option, <code>-$</code>, is deprecated.)</dd>
-<dt><code>-T&nbsp;</code><i>number</i>, <code>--tabsize=</code><i>number</i></dt>
-<dd> Set the size (width) of a tab to <i>number</i> columns. The value of <i>number</i> must be greater than 0. The default value is <code>8</code>.</dd>
-<dt><code>-U</code>, <code>--quickblank</code></dt>
-<dd> Make status-bar messages disappear after 1 keystroke instead of after 20. Note that option <code>-c</code> (<code>--constantshow</code>) overrides this. When option <code>--minibar</code> or <code>--zero</code> is in effect, <code>--quickblank</code> makes a message disappear after 0.8 seconds instead of after the default 1.5 seconds.</dd>
-<dt><code>-V</code>, <code>--version</code></dt>
-<dd> Show the current version number and exit.</dd>
-<dt><code>-W</code>, <code>--wordbounds</code></dt>
-<dd> Detect word boundaries differently by treating punctuation characters as part of a word.</dd>
-<dt><code>-X &quot;</code><i>characters</i><code>&quot;</code>, <code>--wordchars=&quot;</code><i>characters</i><code>&quot;</code></dt>
-<dd> Specify which other characters (besides the normal alphanumeric ones) should be considered as part of a word. When using this option, you probably want to omit <code>-W</code> (<code>--wordbounds</code>).</dd>
-<dt><code>-Y&nbsp;</code><i>name</i>, <code>--syntax=</code><i>name</i></dt>
-<dd> Specify the name of the syntax highlighting to use from among the ones defined in the <i>nanorc</i> files.</dd>
-<dt><code>-Z</code>, <code>--zap</code></dt>
-<dd> Let an unmodified Backspace or Delete erase the marked region (instead of a single character, and without affecting the cutbuffer).</dd>
-<dt><code>-a</code>, <code>--atblanks</code></dt>
-<dd> When doing soft line wrapping, wrap lines at whitespace instead of always at the edge of the screen.</dd>
-<dt><code>-b</code>, <code>--breaklonglines</code></dt>
-<dd> Automatically hard-wrap the current line when it becomes overlong. (This option is the opposite of <code>-w</code> (<code>--nowrap</code>) &#8212; the last one given takes effect.)</dd>
-<dt><code>-c</code>, <code>--constantshow</code></dt>
-<dd> Constantly show the cursor position on the status bar. Note that this overrides option <code>-U</code> (<code>--quickblank</code>).</dd>
-<dt><code>-d</code>, <code>--rebinddelete</code></dt>
-<dd> Interpret the Delete and Backspace keys differently so that both Backspace and Delete work properly. You should only use this option when on your system either Backspace acts like Delete or Delete acts like Backspace.</dd>
-<dt><code>-e</code>, <code>--emptyline</code></dt>
-<dd> Do not use the line below the title bar, leaving it entirely blank.</dd>
-<dt><code>-f&nbsp;</code><i>file</i>, <code>--rcfile=</code><i>file</i></dt>
-<dd> Read only this <i>file</i> for setting nano&#8217;s options, instead of reading both the system-wide and the user&#8217;s nanorc files.</dd>
-<dt><code>-g</code>, <code>--showcursor</code></dt>
-<dd> Make the cursor visible in the file browser (putting it on the highlighted item) and in the help viewer. Useful for braille users and people with poor vision.</dd>
-<dt><code>-h</code>, <code>--help</code></dt>
-<dd> Show a summary of the available command-line options and exit.</dd>
-<dt><code>-i</code>, <code>--autoindent</code></dt>
-<dd> Automatically indent a newly created line to the same number of tabs and/or spaces as the previous line (or as the next line if the previous line is the beginning of a paragraph).</dd>
-<dt><code>-j</code>, <code>--jumpyscrolling</code></dt>
-<dd> Scroll the buffer contents per half-screen instead of per line.</dd>
-<dt><code>-k</code>, <code>--cutfromcursor</code></dt>
-<dd> Make the &#8216;Cut Text&#8217; command (normally <code>^K</code>) cut from the current cursor position to the end of the line, instead of cutting the entire line.</dd>
-<dt><code>-l</code>, <code>--linenumbers</code></dt>
-<dd> Display line numbers to the left of the text area. (Any line with an anchor additionally gets a mark in the margin.)</dd>
-<dt><code>-m</code>, <code>--mouse</code></dt>
-<dd> Enable mouse support, if available for your system. When enabled, mouse clicks can be used to place the cursor, set the mark (with a double click), and execute shortcuts. The mouse will work in the X Window System, and on the console when gpm is running. Text can still be selected through dragging by holding down the Shift key.</dd>
-<dt><code>-n</code>, <code>--noread</code></dt>
-<dd> Treat any name given on the command line as a new file. This allows <code>nano</code> to write to named pipes: it will start with a blank buffer, and will write to the pipe when the user saves the &quot;file&quot;. This way <code>nano</code> can be used as an editor in combination with for instance <code>gpg</code> without having to write sensitive data to disk first.</dd>
-<dt><code>-o&nbsp;</code><i>directory</i>, <code>--operatingdir=</code><i>directory</i></dt>
-<dd> Set the operating directory. This makes <code>nano</code> set up something similar to a chroot.</dd>
-<dt><code>-p</code>, <code>--preserve</code></dt>
-<dd> Preserve the XON and XOFF sequences (<code>^Q</code> and <code>^S</code>) so they will be caught by the terminal.</dd>
-<dt><code>-q</code>, <code>--indicator</code></dt>
-<dd> Display a &quot;scrollbar&quot; on the righthand side of the edit window. It shows the position of the viewport in the buffer and how much of the buffer is covered by the viewport.</dd>
-<dt><code>-r&nbsp;</code><i>number</i>, <code>--fill=</code><i>number</i></dt>
-<dd> Set the target width for justifying and automatic hard-wrapping at this <i>number</i> of columns. If the value is 0 or less, wrapping will occur at the width of the screen minus <i>number</i> columns, allowing the wrap point to vary along with the width of the screen if the screen is resized. The default value is <code>-8</code>.</dd>
-<dt><code>-s </code><i>program</i> [<i>argument </i>&#8230;], <code>--speller=</code><i>program</i> [<i>argument </i>&#8230;]</dt>
-<dd> Use this command to perform spell checking and correcting, instead of using the built-in corrector that calls <code><a href="/docs/linux/man/1-hunspell/">hunspell</a></code>(1) or <code>spell</code>(1).</dd>
-<dt><code>-t</code>, <code>--saveonexit</code></dt>
-<dd> Save a changed buffer without prompting (when exiting with <code>^X</code>). (The old form of the long option, <code>--tempfile</code>, is deprecated.)</dd>
-<dt><code>-u</code>, <code>--unix</code></dt>
-<dd> Save a file by default in Unix format. This overrides nano&#8217;s default behavior of saving a file in the format that it had. (This option has no effect when you also use <code>--noconvert</code>.)</dd>
-<dt><code>-v</code>, <code>--view</code></dt>
-<dd> Just view the file and disallow editing: read-only mode. This mode allows the user to open also other files for viewing, unless <code>--restricted</code> is given too.</dd>
-<dt><code>-w</code>, <code>--nowrap</code></dt>
-<dd> Do not automatically hard-wrap the current line when it becomes overlong. This is the default. (This option is the opposite of <code>-b</code> (<code>--breaklonglines</code>) &#8212; the last one given takes effect.)</dd>
-<dt><code>-x</code>, <code>--nohelp</code></dt>
-<dd> Don&#8217;t show the two help lines at the bottom of the screen.</dd>
-<dt><code>-y</code>, <code>--afterends</code></dt>
-<dd> Make Ctrl+Right and Ctrl+Delete stop at word ends instead of beginnings.</dd>
-<dt><code>-z</code>, <code>--suspendable</code></dt>
-<dd> Obsolete option; ignored. Suspension is enabled by default, reachable via <code>^T^Z</code>. (If you want a plain <code>^Z</code> to suspend nano, add <code>bind ^Z suspend main</code> to your nanorc.)</dd>
-<dt><code>-%</code>, <code>--stateflags</code></dt>
-<dd> Use the top-right corner of the screen for showing some state flags: <code>I</code> when auto-indenting, <code>M</code> when the mark is on, <code>L</code> when hard-wrapping (breaking long lines), <code>R</code> when recording a macro, and <code>S</code> when soft-wrapping. When the buffer is modified, a star (<code>*</code>) is shown after the filename in the center of the title bar.</dd>
-<dt><code>-_</code>, <code>--minibar</code></dt>
-<dd> Suppress the title bar and instead show information about the current buffer at the bottom of the screen, in the space for the status bar. In this &quot;minibar&quot; the filename is shown on the left, followed by an asterisk if the buffer has been modified. On the right are displayed the current line and column number, the code of the character under the cursor (in Unicode format: U+xxxx), the same flags as are shown by <code>--stateflags</code>, and a percentage that expresses how far the cursor is into the file (linewise). When a file is loaded or saved, and also when switching between buffers, the number of lines in the buffer is displayed after the filename. This number is cleared upon the next keystroke, or replaced with an [i/n] counter when multiple buffers are open. The line plus column numbers and the character code are displayed only when <code>--constantshow</code> is used, and can be toggled on and off with <code>M-C</code>. The state flags are displayed only when <code>--stateflags</code> is used.</dd>
-<dt><code>-0</code>, <code>--zero</code></dt>
-<dd> Hide all elements of the interface (title bar, status bar, and help lines) and use all rows of the terminal for showing the contents of the buffer. The status bar appears only when there is a significant message, and disappears after 1.5 seconds or upon the next keystroke. With <code>M-Z</code> the title bar plus status bar can be toggled. With <code>M-X</code> the help lines.</dd>
-<dt><code>-!</code>, <code>--magic</code></dt>
-<dd> When neither the file&#8217;s name nor its first line give a clue, try using libmagic to determine the applicable syntax. </dd>
-</dl>
-<h2>TOGGLES</h2>
-<p> Several of the above options can be switched on and off also while <code>nano</code> is running. For example, <code>M-L</code> toggles the hard-wrapping of long lines, <code>M-S</code> toggles soft-wrapping, <code>M-N</code> toggles line numbers, <code>M-M</code> toggles the mouse, <code>M-I</code> auto-indentation, and <code>M-X</code> the help lines. See at the end of the <code>^G</code> help text for a complete list. </p>
-<p> The <code>M-X</code> toggle is special: it works in all menus except the help viewer and the linter. All other toggles work in the main menu only. </p>
-<h2>FILES</h2>
-<p> When <code>--rcfile</code> is given, <code>nano</code> will read just the specified file for setting its options and syntaxes and key bindings. Without that option, <code>nano</code> will read two configuration files: first the system&#8217;s <i>nanorc</i> (if it exists), and then the user&#8217;s <i>nanorc</i> (if it exists), either <i>~/.nanorc</i> or <i>$XDG_CONFIG_HOME/nano/nanorc</i> or <i>~/.config/nano/nanorc</i>, whichever is encountered first. See <code><a href="/docs/linux/man/5-nanorc/">nanorc</a></code>(5) for more information on the possible contents of those files. </p>
-<p> See <i>/usr/share/nano/</i> and <i>/usr/share/nano/extra/</i> for available syntax-coloring definitions. </p>
-<h2>NOTES</h2>
-<p> If no alternative spell checker command is specified on the command line nor in one of the <i>nanorc</i> files, <code>nano</code> will check the <code>SPELL</code> environment variable for one. </p>
-<p> In some cases <code>nano</code> will try to dump the buffer into an emergency file. This will happen mainly if <code>nano</code> receives a SIGHUP or SIGTERM or runs out of memory. It will write the buffer into a file named <i>nano.save</i> if the buffer didn&#8217;t have a name already, or will add a &quot;.save&quot; suffix to the current filename. If an emergency file with that name already exists in the current directory, it will add &quot;.save&quot; plus a number (e.g. &quot;.save.1&quot;) to the current filename in order to make it unique. In multibuffer mode, <code>nano</code> will write all the open buffers to their respective emergency files. </p>
-<h2>BUGS</h2>
-<p> The recording and playback of keyboard macros works correctly only on a terminal emulator, not on a Linux console (VT), because the latter does not by default distinguish modified from unmodified arrow keys. </p>
-<p> Please report any other bugs that you encounter via:<br/>
- <i><a rel="nofollow" href="https://savannah.gnu.org/bugs/?group=nano">https://savannah.gnu.org/bugs/?group=nano</a></i>. </p>
-<p> When nano crashes, it will save any modified buffers to emergency .save files. If you are able to reproduce the crash and you want to get a backtrace, define the environment variable <code>NANO_NOCATCH</code>. </p>
-<h2>HOMEPAGE</h2>
-<p> <i><a rel="nofollow" href="https://nano-editor.org/">https://nano-editor.org/</a></i> </p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/5-nanorc/">nanorc</a></code>(5) </p>
-<p> <i>/usr/share/doc/nano/</i> (or equivalent on your system) </p>
+<p>nano – Nano's ANOther text editor, inspired by Pico</p>
+ <h2>SYNOPSIS</h2>
+<p>nano [options] [[+line[,column]] file]...</p><p>nano [options] [[+[crCR]{/|?}string] file]...</p><h2>DESCRIPTION</h2>
+<p><b>nano</b> is a small and friendly text editor. It copies the look and feel of Pico, but is free software, and implements a few features that Pico lacks, such as: opening multiple files, scrolling per line, undo/redo, syntax coloring, line numbering, and soft-wrapping overlong lines.</p>
+<p>When giving a filename on the command line, the cursor can be put on a specific line by adding the line number with a plus sign (<b>+</b>) before the filename, and even in a specific column by adding it with a comma. Negative numbers count from the end of the file or line.</p>
+<p>The cursor can be put on the first or last occurrence of a specific string by specifying that string after <b>+/</b> or <b>+?</b> before the filename. The string can be made case sensitive and/or caused to be interpreted as a regular expression by inserting <b>c</b> and/or <b>r</b> after the <b>+</b> sign. These search modes can be explicitly disabled by using the uppercase variant of those letters: <b>C</b> and/or <b>R</b>. When the string contains spaces, it needs to be enclosed in quotes. To give an example: to open a file at the first occurrence of the word &quot;Foo&quot;, you would do:</p>
+
+<p><b>nano +c/Foo </b><i>file</i></p>
+<p>As a special case: if instead of a filename a dash (<b>-</b>) is given, <b>nano</b> will read data from standard input.</p>
+ <h2>NOTICES</h2>
+<p>Since version 9.0, all lines are scrolled horizontally together (when the cursor approaches the edge), by just the amount needed, instead of scrolling only the current line by a large step. If you prefer the old behavior, you can use <b>--solo</b> on the command line or <b>set solosidescroll</b> in your <i>nanorc</i>.</p>
+<p>Also since version 9.0, keystrokes <b>M-&lt;</b> and <b>M-&gt;</b> have been reassigned to the <b>scrollleft</b> and <b>scrollright</b> functions. If you want those keystrokes to do what they did before version 9.0, add these two lines at the end of your <i>nanorc</i> file:</p>
+
+<p><b>bind M-&lt; prevbuf main</b>
+<br/>
+<b>bind M-&gt; nextbuf main</b></p>
+<p>Since version 8.0, to be newcomer friendly, <b>^F</b> starts a forward search, <b>^B</b> starts a backward search, <b>M-F</b> searches the next occurrence forward, and <b>M-B</b> searches the next occurrence backward. If you want those keystrokes to do what they did before version 8.0, add the following four lines at the end of your <i>nanorc</i> file:</p>
+
+<p><b>bind ^F forward main</b>
+<br/>
+<b>bind ^B back main</b>
+<br/>
+<b>bind M-F formatter main</b>
+<br/>
+<b>bind M-B linter main</b></p>
+
+ <h2>EDITING</h2>
+<p>Entering text and moving around in a file are straightforward: typing the letters and using the normal cursor movement keys. Commands are entered by using the Control (^) and the Alt or Meta (M-) keys. Typing <b>^K</b> deletes the current line and puts it in the cutbuffer. Consecutive <b>^K</b>s put all deleted lines together in the cutbuffer. Any cursor movement or executing any other command causes the next <b>^K</b> to overwrite the cutbuffer. A <b>^U</b> pastes the current contents of the cutbuffer at the current cursor position.</p>
+<p>When a more precise piece of text needs to be cut or copied, you can mark its start with <b>^6</b>, move the cursor to its end (the marked text is highlighted), and then use <b>^K</b> to cut it, or <b>M-6</b> to copy it to the cutbuffer. You can also save the marked text to a file with <b>^O</b>, or spell check it with <b>^T^T</b>.</p>
+<p>On some terminals, text can be selected also by holding down Shift while using the arrow keys. Holding down the Ctrl or Alt key too increases the stride. Any cursor movement without Shift being held cancels such a selection.</p>
+<p>Any valid Unicode code point can be inserted into the buffer by typing <b>M-V</b> followed by the hexadecimal digits of the code point (concluded with <b>&lt;Space&gt;</b> or <b>&lt;Enter&gt;</b> when it are fewer than six digits). A literal control code (except <b>^J</b>) can be inserted by typing <b>M-V</b> followed by the pertinent keystroke.</p>
+<p>The two lines at the bottom of the screen show some important commands; the built-in help (<b>^G</b>) lists all the available ones. The default key bindings can be changed via a <i>nanorc</i> file — see <b><a href="/docs/linux/man/5-nanorc/">nanorc</a></b>(5).</p>
+<p>With <b>^S^X</b> you can save the buffer and exit from <b>nano</b>.</p>
+ <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-A</b>, <b>--smarthome</b></dt> 
+<dd>Make the Home key smarter. When Home is pressed anywhere but at the very beginning of non-whitespace characters on a line, the cursor jumps to that beginning (either forwards or backwards). If the cursor is already at that position, it jumps to the true beginning of the line.</dd> 
+<dt><b>-B</b>, <b>--backup</b></dt> 
+<dd>When saving a file, back up the previous version of it, using the current filename suffixed with a tilde (<b>~</b>).</dd> 
+<dt><b>-C</b><i> directory, </i><b>--backupdir=</b><i>directory</i></dt> 
+<dd>Make and keep not just one backup file, but make and keep a uniquely numbered one every time a file is saved — when backups are enabled (<b>-B</b>). The uniquely numbered files are stored in the specified <i>directory</i>.</dd> 
+<dt><b>-D</b>, <b>--boldtext</b></dt> 
+<dd>For the interface, use bold instead of reverse video. This can be overridden for specific elements by setting the options <b>titlecolor</b>, <b>statuscolor</b>, <b>promptcolor</b>, <b>minicolor</b>, <b>keycolor</b>, <b>numbercolor</b>, and/or <b>selectedcolor</b> in your <i>nanorc</i> file. See <b><a href="/docs/linux/man/5-nanorc/">nanorc</a></b>(5).</dd> 
+<dt><b>-E</b>, <b>--tabstospaces</b></dt> 
+<dd>Convert each typed tab to spaces — to the number of spaces that a tab at that position would take up. (Note: pasted tabs are not converted.)</dd> 
+<dt><b>-F</b>, <b>--newbuffer</b></dt> 
+<dd>Read a file into a new buffer by default. (The old form of this option, <b>--multibuffer</b>, is deprecated.)</dd> 
+<dt><b>-G</b>, <b>--locking</b></dt> 
+<dd>Use vim-style file locking when editing files.</dd> 
+<dt><b>-H</b>, <b>--historylog</b></dt> 
+<dd>Save the last hundred search strings and replacement strings and executed commands, so they can be easily reused in later sessions.</dd> 
+<dt><b>-I</b>, <b>--ignorercfiles</b></dt> 
+<dd>Don't look at the system's <i>nanorc</i> nor at the user's <i>nanorc</i>.</dd> 
+<dt><b>-J</b><i> number, </i><b>--guidestripe=</b><i>number</i></dt> 
+<dd>Draw a vertical stripe at the given column, to help judge the width of the text. (The color of the stripe can be changed with <b>set stripecolor</b> in your <i>nanorc</i> file.)</dd> 
+<dt><b>-K</b>, <b>--rawsequences</b></dt> 
+<dd>Interpret escape sequences directly, instead of asking <i>ncurses</i> to translate them. (If you need this option to get some keys to work properly, it means that the <i>terminfo</i> terminal description that is used does not fully match the actual behavior of your terminal. This can happen when you ssh into a BSD machine, for example.) Using this option disables <b>nano</b>'s mouse support.</dd> 
+<dt><b>-L</b>, <b>--nonewlines</b></dt> 
+<dd>Don't automatically add a newline when a text does not end with one. (This can cause you to save non-POSIX text files.)</dd> 
+<dt><b>-M</b>, <b>--trimblanks</b></dt> 
+<dd>Snip trailing whitespace from the wrapped line when automatic hard-wrapping occurs or when text is justified.</dd> 
+<dt><b>-N</b>, <b>--noconvert</b></dt> 
+<dd>Disable automatic conversion of files from DOS format.</dd> 
+<dt><b>-O</b>, <b>--bookstyle</b></dt> 
+<dd>When justifying, treat any line that starts with whitespace as the beginning of a paragraph (unless auto-indenting is on).</dd> 
+<dt><b>-P</b>, <b>--positionlog</b></dt> 
+<dd>For the 200 most recent files, log the last position of the cursor, and place it at that position again upon reopening such a file. Also save and restore the positions of any anchors.</dd> 
+<dt><b>-Q &quot;</b><i>regex<b>&quot;</b>,</i><b> --quotestr=&quot;</b><i>regex</i><b>&quot;</b></dt> 
+<dd>Set the regular expression for matching the quoting part of a line. The default value is &quot;<b>^([ \t]*([!#%:;&gt;|}]|//))+</b>&quot;. (Note that <b>\t</b> stands for an actual Tab.) This makes it possible to rejustify blocks of quoted text when composing email, and to rewrap blocks of line comments when writing source code.</dd> 
+<dt><b>-R</b>, <b>--restricted</b></dt> 
+<dd>Read and write only the <i>file</i> (or files) specified on the command line. This means: don't read or write the history files; don't allow suspending; don't allow spell checking; don't allow executing any command in the shell; don't allow the current buffer to be saved under a different name; don't allow appending or prepending to any file; and don't make backup files. <p>As an exception, before the specified file or files, the <i>nanorc</i> files are read, to allow customization. If customization should not be allowed, use option <b>-I</b> (<b>--ignorercfiles</b>) as well.</p> <p>When no <i>file</i> is specified on the command line, restricted mode allows you to save the contents that you type into the new buffer under any name, except that existing files may not be overwritten. If the places where this new file may be created should be limited, then use option <b>-o</b> (<b>--operatingdir</b>) as well.</p> <p>Restricted mode can also be activated by invoking <b>nano</b> with a name beginning with 'r' (for example: <b>rnano</b>).</p> </dd> 
+<dt><b>-S</b>, <b>--softwrap</b></dt> 
+<dd>Display over multiple screen rows lines that exceed the screen's width. (You can make this soft-wrapping occur at whitespace instead of rudely at the screen's edge, by using also <b>--atblanks</b>.)</dd> 
+<dt><b>-T</b><i> number, </i><b>--tabsize=</b><i>number</i></dt> 
+<dd>Set the size (width) of a tab to <i>number</i> columns. The value of <i>number</i> must be greater than 0. The default value is <b>8</b>.</dd> 
+<dt><b>-U</b>, <b>--quickblank</b></dt> 
+<dd>Make status-bar messages disappear after 1 keystroke instead of after 20. Note that option <b>-c</b> (<b>--constantshow</b>) overrides this. When option <b>--minibar</b> or <b>--zero</b> is in effect, <b>--quickblank</b> makes a message disappear after 0.8 seconds instead of after the default 1.5 seconds.</dd> 
+<dt><b>-V</b>, <b>--version</b></dt> 
+<dd>Show the current version number and exit.</dd> 
+<dt><b>-W</b>, <b>--wordbounds</b></dt> 
+<dd>Detect word boundaries differently by treating punctuation characters as part of a word.</dd> 
+<dt><b>-X &quot;</b><i>characters<b>&quot;</b>,</i><b> --wordchars=&quot;</b><i>characters</i><b>&quot;</b></dt> 
+<dd>Specify which other characters (besides the normal alphanumeric ones) should be considered as part of a word. When using this option, you probably want to omit <b>-W</b> (<b>--wordbounds</b>).</dd> 
+<dt><b>-Y</b><i> name, </i><b>--syntax=</b><i>name</i></dt> 
+<dd>Specify the name of the syntax highlighting to use from among the ones defined in the <i>nanorc</i> files.</dd> 
+<dt><b>-Z</b>, <b>--zap</b></dt> 
+<dd>Let an unmodified Backspace or Delete erase the marked region (instead of a single character, and without affecting the cutbuffer).</dd> 
+<dt><b>-a</b>, <b>--atblanks</b></dt> 
+<dd>When doing soft line wrapping, wrap lines at whitespace instead of always at the edge of the screen.</dd> 
+<dt><b>-b</b>, <b>--breaklonglines</b></dt> 
+<dd>Automatically hard-wrap the current line when it becomes overlong, that is: when it becomes wider than the value given with <b>-r</b> (<b>--fill</b>). The default value for <b>-r</b> is the terminal's width minus eight. (This option is the opposite of <b>-w</b> (<b>--nowrap</b>) — the last one given takes effect.)</dd> 
+<dt><b>-c</b>, <b>--constantshow</b></dt> 
+<dd>Constantly report the cursor position on the status bar. Note that this overrides option <b>-U</b> (<b>--quickblank</b>).</dd> 
+<dt><b>-d</b>, <b>--rebinddelete</b></dt> 
+<dd>Interpret the Delete and Backspace keys differently so that both Backspace and Delete work properly. You should only use this option when on your system either Backspace acts like Delete or Delete acts like Backspace.</dd> 
+<dt><b>-e</b>, <b>--emptyline</b></dt> 
+<dd>Do not use the line below the title bar, leaving it entirely blank.</dd> 
+<dt><b>-f</b><i> file, </i><b>--rcfile=</b><i>file</i></dt> 
+<dd>Read only this <i>file</i> for setting <b>nano</b>'s options, instead of reading both the system-wide and the user's <i>nanorc</i> files.</dd> 
+<dt><b>-g</b>, <b>--showcursor</b></dt> 
+<dd>Make the cursor visible in the file browser (putting it on the highlighted item) and in the help viewer. Useful for braille users and people with poor vision.</dd> 
+<dt><b>-h</b>, <b>--help</b></dt> 
+<dd>Show a summary of the available command-line options and exit.</dd> 
+<dt><b>-i</b>, <b>--autoindent</b></dt> 
+<dd>Automatically indent a newly created line to the same number of tabs and/or spaces as the previous line (or as the next line if the previous line is the beginning of a paragraph).</dd> 
+<dt><b>-j</b>, <b>--jumpyscrolling</b></dt> 
+<dd>Scroll the buffer contents per half-screen instead of per line.</dd> 
+<dt><b>-k</b>, <b>--cutfromcursor</b></dt> 
+<dd>Make the 'Cut Text' command (normally <b>^K</b>) cut from the current cursor position to the end of the line, instead of cutting the entire line.</dd> 
+<dt><b>-l</b>, <b>--linenumbers</b></dt> 
+<dd>Display line numbers to the left of the text area. (Any line with an anchor additionally gets a mark in the margin.)</dd> 
+<dt><b>-m</b>, <b>--mouse</b></dt> 
+<dd>Enable mouse support, if available for your system. When enabled, mouse clicks can be used to place the cursor, set the mark (with a double click), and execute shortcuts. The mouse works in the X Window System, and on the console when gpm is running. Text can still be selected through dragging by holding down the Shift key.</dd> 
+<dt><b>-n</b>, <b>--noread</b></dt> 
+<dd>Treat any name given on the command line as a new file. This allows <b>nano</b> to write to named pipes: it starts with a blank buffer, and writes to the pipe when the user saves the “file”. This way <b>nano</b> can be used as an editor in combination with for instance <b>gpg</b> without having to write sensitive data to disk first.</dd> 
+<dt><b>-o</b><i> directory, </i><b>--operatingdir=</b><i>directory</i></dt> 
+<dd>Change to the given <i>directory</i>, and allow reading and writing files only in this directory and its subdirectories.</dd> 
+<dt><b>-p</b>, <b>--preserve</b></dt> 
+<dd>Preserve the XOFF and XON sequences (<b>^S</b> and <b>^Q</b>) so that they are caught by the terminal (stopping and resuming the output). Note that option <b>-/</b> (<b>--modernbindings</b>) overrides this.</dd> 
+<dt><b>-q</b>, <b>--indicator</b></dt> 
+<dd>Display a “scrollbar” on the righthand side of the edit window. It shows the position of the viewport in the buffer and how much of the buffer is covered by the viewport.</dd> 
+<dt><b>-r</b><i> number, </i><b>--fill=</b><i>number</i></dt> 
+<dd>Set the target width for justifying and automatic hard-wrapping at this <i>number</i> of columns. If the value is 0 or less, wrapping occurs at the width of the screen minus <i>number</i> columns, allowing the wrap point to vary along with the width of the screen if the screen is resized. The default value is <b>-8</b>.</dd> 
+<dt><b>-s &quot;<i>program</i> [<i>argument </i>...]<b>&quot;</b>, <b>--speller=&quot;</b><i>program</i> [<i>argument </i>...]<b>&quot;</b></b></dt> 
+<dd>Use this command to perform spell checking and correcting, instead of using the built-in corrector that calls <b><a href="/docs/linux/man/1-hunspell/">hunspell</a></b>(1) or <b>spell</b>(1).</dd> 
+<dt><b>-t</b>, <b>--saveonexit</b></dt> 
+<dd>Save a changed buffer without prompting (when exiting with <b>^X</b>).</dd> 
+<dt><b>-u</b>, <b>--unix</b></dt> 
+<dd>Save a file by default in Unix format. This overrides <b>nano</b>'s default behavior of saving a file in the format that it had. (This option has no effect when you also use <b>--noconvert</b>.)</dd> 
+<dt><b>-v</b>, <b>--view</b></dt> 
+<dd>Just view the file and disallow editing: read-only mode. This mode allows the user to open also other files for viewing, unless <b>--restricted</b> is given too.</dd> 
+<dt><b>-w</b>, <b>--nowrap</b></dt> 
+<dd>Do not automatically hard-wrap the current line when it becomes overlong. This is the default. (This option is the opposite of <b>-b</b> (<b>--breaklonglines</b>) — the last one given takes effect.)</dd> 
+<dt><b>-x</b>, <b>--nohelp</b></dt> 
+<dd>Don't show the two help lines at the bottom of the screen.</dd> 
+<dt><b>-y</b>, <b>--afterends</b></dt> 
+<dd>Make Ctrl+Right and Ctrl+Delete stop at word ends instead of beginnings.</dd> 
+<dt><b>-z</b>, <b>--listsyntaxes</b></dt> 
+<dd>List the names of the available syntaxes and exit.</dd> 
+<dt><b>-!</b>, <b>--magic</b></dt> 
+<dd>When neither the file's name nor its first line give a clue, try using <i>libmagic</i> to determine the applicable syntax.</dd> 
+<dt><b>-@</b>, <b>--colonparsing</b></dt> 
+<dd>When a filename given on the command line ends in a colon plus digits and this filename does not exist, then snip the colon plus digits and understand the digits as a line number. If the trimmed filename does not exist either, then repeat the process and understand the obtained two numbers as line and column number. But if the doubly trimmed filename does not exist either, then forget the trimming and accept the original filename as is. To disable this colon parsing for some file, use <b>+1</b> or similar before the relevant filename.</dd> 
+<dt><b>-%</b>, <b>--stateflags</b></dt> 
+<dd>Use the top-right corner of the screen for showing some state flags: <b>I</b> when auto-indenting, <b>M</b> when the mark is on, <b>L</b> when hard-wrapping (breaking long lines), <b>R</b> when recording a macro, and <b>S</b> when soft-wrapping. When the buffer is modified, a star (<b>*</b>) is shown after the filename in the center of the title bar.</dd> 
+<dt><b>-_</b>, <b>--minibar</b></dt> 
+<dd>Suppress the title bar and instead show information about the current buffer at the bottom of the screen, in the space for the status bar. In this “mini bar” the filename is shown on the left, followed by an asterisk if the buffer has been modified. On the right are displayed the current line and column number, the code of the character under the cursor (in Unicode format: U+xxxx), the same flags as are shown by <b>--stateflags</b>, and a percentage that expresses how far the cursor is into the file (linewise). When a file is loaded or saved, and also when switching between buffers, the number of lines in the buffer is displayed after the filename. This number is cleared upon the next keystroke, or replaced with an [i/n] counter when multiple buffers are open. The line plus column numbers and the character code are displayed only when <b>--constantshow</b> is used, and can be toggled on and off with <b>M-C</b>. The state flags are displayed only when <b>--stateflags</b> is used.</dd> 
+<dt><b>-0</b>, <b>--zero</b></dt> 
+<dd>Hide all elements of the interface (title bar, status bar, and help lines) and use all rows of the terminal for showing the contents of the buffer. The status bar appears only when there is a significant message, and disappears after 1.5 seconds or upon the next keystroke. With <b>M-Z</b> the title bar plus status bar can be toggled. With <b>M-X</b> the help lines.</dd> 
+<dt><b>-1</b>, <b>--solosidescroll</b></dt> 
+<dd>When the cursor approaches the right edge of the edit window, scroll only the current line sideways by a large amount, instead of scrolling all visible lines sideways by just the amount needed to keep the cursor in view. This latter whole-window smooth sideways scrolling is the new default behavior. The single-line jerky sideways scrolling enabled by this option was the old behavior — the only behavior that <b>nano</b> knew.</dd> 
+<dt><b>-/</b>, <b>--modernbindings</b></dt> 
+<dd>Use key bindings similar to the ones that most modern programs use: <b>^X</b> cuts, <b>^C</b> copies, <b>^V</b> pastes, <b>^Z</b> undoes, <b>^Y</b> redoes, <b>^F</b> searches forward, <b>^G</b> searches next, <b>^S</b> saves, <b>^O</b> opens a file, <b>^Q</b> quits, and (when the terminal permits) <b>^H</b> shows help. Furthermore, <b>^A</b> sets the mark, <b>^B</b> searches backward, <b>^D</b> searches previous, <b>^R</b> makes replacements, <b>^P</b> shows the position, <b>^T</b> goes to a line, <b>^W</b> writes out a file, and <b>^E</b> executes a command. Note that this option overrides option <b>-p</b> (<b>--preserve</b>).  </dd>
+</dl> <h2>TOGGLES</h2>
+<p>Several of the above options can be switched on and off also while <b>nano</b> is running. For example, <b>M-L</b> toggles the hard-wrapping of long lines, <b>M-S</b> toggles soft-wrapping, <b>M-N</b> toggles line numbers, <b>M-M</b> toggles the mouse, <b>M-I</b> auto-indentation, and <b>M-X</b> the help lines. See at the end of the <b>^G</b> help text for a complete list.</p>
+<p>The <b>M-X</b> toggle is special: it works in all menus except the help viewer and the linter. All other toggles work in the main menu only.</p>
+ <h2>FILES</h2>
+<p>When <b>--rcfile</b> is given, <b>nano</b> reads just the specified file for setting its options and syntaxes and key bindings. Without that option, <b>nano</b> reads two configuration files: first the system's <i>nanorc</i> (if it exists), and then the user's <i>nanorc</i> (if it exists), either <i>~/.nanorc</i> or <i>$XDG_CONFIG_HOME/nano/nanorc</i> or <i>~/.config/nano/nanorc</i>, whichever is encountered first. See <b><a href="/docs/linux/man/5-nanorc/">nanorc</a></b>(5) for more information on the possible contents of those files.</p>
+<p>See <i>/usr/share/nano/</i> and <i>/usr/share/nano/extra/</i> for available syntax-coloring definitions.</p>
+ <h2>EXIT STATUS</h2>
+<dl> 
+<dt><b>0</b></dt> 
+<dd>The editor finished normally.</dd> 
+<dt><b>1</b></dt> 
+<dd>An invalid option or option argument was given.</dd> 
+<dt><b>2</b></dt> 
+<dd>The last open buffer was discarded (with <b>^O^Q</b> or <b>^X^Q</b>).  </dd>
+</dl> <h2>NOTES</h2>
+<p>Suspension is enabled by default, reachable via <b>^T^Z</b>. (If you want a plain <b>^Z</b> to suspend nano, add <b>bind ^Z suspend main</b> to your <i>nanorc</i>.)</p>
+<p>At a Yes-No prompt, <b>^Y</b> can be used for &quot;Yes&quot;, <b>^N</b> for &quot;No&quot;, and <b>^A</b> for &quot;All&quot;. (And when exiting, <b>^Q</b> can be used for &quot;Quit with error&quot;.) These unlisted bindings work in any locale.</p>
+<p>When you want to copy marked text from <b>nano</b> to the system's clipboard, see one of the examples in the <b><a href="/docs/linux/man/5-nanorc/">nanorc</a></b>(5) man page.</p>
+<p>If no alternative spell checker command is specified on the command line nor in one of the <i>nanorc</i> files, <b>nano</b> checks the <b>SPELL</b> environment variable for one.</p>
+<p>In some cases <b>nano</b> tries to dump the buffer into an emergency file. This happens mainly if <b>nano</b> receives a SIGHUP or SIGTERM or runs out of memory. It writes the buffer into a file named <i>nano.save</i> if the buffer didn't have a name already, or adds a &quot;.save&quot; suffix to the current filename. If an emergency file with that name already exists in the current directory, it adds &quot;.save&quot; plus a number (for example: &quot;.save.1&quot;) to the current filename in order to make it unique. When multiple buffers are open, <b>nano</b> writes each modified buffer to its respective emergency file.</p>
+<p>The complete manual is maintained in Texinfo format. You can read it with <b>info nano</b>, or at <i>https://nano-editor.org/dist/latest/nano.html</i>.</p>
+<p>If you have any question about how to use <b>nano</b> in some specific situation, you can ask on <i>help-nano@gnu.org</i>.</p>
+ <h2>BUGS</h2>
+<p>The recording and playback of keyboard macros works correctly only on a terminal emulator, not on a Linux console (VT), because the latter does not by default distinguish modified from unmodified arrow keys.</p>
+<p>Please report any other bugs that you encounter via: <br/> <i>https://savannah.gnu.org/bugs/?group=nano</i>.</p>
+<p>When <b>nano</b> crashes, it saves any modified buffers to emergency <i>.save</i> files. If you are able to reproduce the crash and you want to get a backtrace, define the environment variable <b>NANO_NOCATCH</b>.</p>
+ <h2>HOMEPAGE</h2>
+<p><i>https://nano-editor.org/</i></p>
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/5-nanorc/">nanorc</a></b>(5)</p>
+<p><i>/usr/share/doc/nano/</i> (or equivalent on your system)</p>
