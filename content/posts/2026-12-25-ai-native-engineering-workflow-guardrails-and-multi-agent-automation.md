@@ -77,11 +77,12 @@ When an agent makes a novel mistake, we do not just fix the PR. We add a determi
 
 Multiple agents often work on the repository at the same time (for example, several man-page refresh batches running alongside a layout fix or a new article). Sharing a single checkout causes branch switches, dirty working trees, and merge conflicts.
 
-Every task therefore starts from an isolated worktree branched directly from `origin/main`:
+Every task therefore starts from an isolated worktree branched from an up-to-date `main` (following `AGENTS.md`, or directly from `origin/main` if the primary checkout is occupied):
 
 ```bash
 git fetch origin
-git worktree add /tmp/wt/<task-branch> -b <task-branch> origin/main
+git pull --ff-only origin main   # on the main checkout
+git worktree add /tmp/wt/<task-branch> -b <task-branch> main
 ```
 
 Never branching from the local session checkout ensures an in-progress rebase or unrelated feature branch never leaks into a new PR. Merged worktrees are swept routinely to keep disk usage clean.
@@ -90,10 +91,10 @@ Never branching from the local session checkout ensures an in-progress rebase or
 
 Having an LLM directly read and rewrite 50 manual pages per PR is slow, expensive, and error-prone. Instead, our man-page refresh pipeline (`scripts/refresh-man-pages/refresh_all.py`) runs a deterministic loop:
 
-1. **Pinned source environment**: A Docker container running `ubuntu:26.10` with `mandoc` and official man-page packages provides reproducible upstream roff sources.
+1. **Containerized source environment**: A Docker container using the default `ubuntu:26.10` image tag with `mandoc` and official man-page packages provides reproducible upstream roff sources.
 2. **Parallel conversion**: `convert.py` converts roff sources via `mandoc -Thtml` across worker processes, rewriting headings, definition lists, code blocks, and cross-references (`foo(2)` -> `/docs/linux/man/2-foo/`) against `man-src/manifest.jsonl`.
 3. **Atomic chunk commits and quarantine**: Valid pages are written to `man-src/` and synced to `manifest.jsonl` chunk by chunk. Any page that fails validation is quarantined into `failures.jsonl` and `failures.batch` without touching the repo.
-4. **Compact JSON summaries**: The script prints a small JSON report. The AI agent spends tokens only when `validation_failed > 0`, inspecting the failing roff edge case, patching `convert.py`, adding a unit test in `test_convert.py`, and re-running `failures.batch`.
+4. **Compact summaries**: The script prints a compact text summary by default (or machine-readable JSON with `--json`, and always writes `summary.json`). The AI agent spends tokens only when `validation_failed > 0`, inspecting the failing roff edge case, patching `convert.py`, adding a unit test in `test_convert.py`, and re-running `failures.batch`.
 
 This turns AI agents from manual text editors into **pipeline engineers** who continuously harden the converter while deterministic code scales the output.
 
@@ -101,7 +102,7 @@ This turns AI agents from manual text editors into **pipeline engineers** who co
 
 Self-review by the same model that wrote a change tends to miss the same blind spots. Our review workflow enforces **independent author and reviewer agents**, preferring a different model family or provider (see our [comparison of Claude Code, OpenCode, Claude Desktop, and Google Antigravity](/claude-code-vs-opencode-vs-claude-desktop-vs-google-antigravity/) for how these tools fit together):
 
-- **Cross-provider diversity**: When a PR is authored by a Gemini model, we prefer reviewing it with `opencode` running Z.AI GLM-5.4 or an Anthropic Claude model (and vice versa). If one provider's quota is tight, we rotate pools rather than stalling throughput.
+- **Cross-provider preference with pragmatic fallback**: When a PR is authored by a Gemini model, our policy prefers reviewing it with `opencode` running Z.AI GLM-5.4 or an Anthropic Claude model (and vice versa). When throughput or credit budgets are tight, the `pr-review` skill allows falling back to a separate model or persona within the same family (for example, Gemini Pro or Flash reviewing routine batches) so review stays independent without bottlenecking delivery.
 - **Explicit attribution**: Every PR description records `Authored by: <model>` and every review comment records `Reviewed by: <model>`, creating a clear audit trail in GitHub history.
 - **Comment, revise, never self-merge**: Reviewers post structured findings directly on the PR via `gh pr comment` and are explicitly instructed not to merge. The authoring agent addresses every valid comment, re-runs checks, and hands off for merge (or final human review on gated changes).
 
@@ -125,7 +126,7 @@ Every pull request targeting `main` triggers `.github/workflows/pr-checks.yml`, 
 2. **CI guardrail unit tests**: `python3 -m unittest discover -s scripts/ci -p "test_*.py"` (9 tests verifying the guardrail script itself).
 3. **Diff-aware PR checks (`scripts/ci/check_pr.py`)**:
    - **Manifest integrity**: Strict JSONL parsing, unique IDs and URLs across all 58,513 entries in `man-src/manifest.jsonl`, no orphaned manifest entries when pages are deleted, and disk-file verification for new entries.
-   - **Front-matter parity and internal links**: Every changed man page must match its manifest record field-for-field, and every internal `/docs/linux/man/...` link must resolve to an existing manifest URL.
+   - **Front-matter parity and internal links**: Every changed man page must match its manifest record across all five synced fields (`title`, `name`, `section`, `url`, `description`), and every internal `/docs/linux/man/...` link must resolve to an existing manifest URL.
    - **Refresh-state hygiene**: Rejects 0-byte state files, duplicate or malformed specs, and multi-page batches missing a matching `bulk-*.state` record.
    - **Blog post checks**: Rejects em dashes (U+2014), missing front matter, unparseable or future dates, and mismatches between `url`, `canonical`, and the filename slug.
 
@@ -135,11 +136,11 @@ Because `check_pr.py` inspects only the git diff against `origin/main` plus `man
 
 On merge to `main`, `.github/workflows/pages.yml` builds and publishes the production artifact:
 
-1. Generates dynamic length tags (`short`, `medium`, `long`) for man pages and blog posts so ad density stays proportional to content length.
+1. Generates dynamic length tags (`short`, `compact`, `medium`, `long`) for man pages and blog posts so ad density stays proportional to content length.
 2. Builds the site with `hugo --minify`.
 3. Generates a chunked sitemap index (`scripts/gen-man-sitemap.py`) to stay under search engines' 50,000-URL single-sitemap limit.
-4. Builds a chunked client-side search index with Pagefind (`npx pagefind@1`), excluding headers, footers, breadcrumbs, and ad slots.
-5. Deploys the verified artifact to GitHub Pages.
+4. Builds a chunked client-side search index with Pagefind (`npx pagefind@1`), excluding headers, footers, `.keep-reading` sections, breadcrumbs, and ad slots.
+5. Deploys the built artifact to GitHub Pages.
 
 ### Layer 4: Post-Deploy Live-Site Verification (`verify-live-site.py`)
 
@@ -159,9 +160,9 @@ Giving AI agents real repository tools requires treating security as a structura
 | Control Layer | Implementation in This Repo | Threat Mitigated |
 | --- | --- | --- |
 | Least-privilege CI permissions | `pr-checks.yml` has `permissions: contents: read`; `pages.yml` uses `contents: read`, `pages: write`, `id-token: write` (OIDC) | Compromised PR workflow cannot push commits, modify releases, or steal long-lived deploy keys |
-| No direct commits to `main` | All agent and human work enters via PRs from isolated worktrees | Unreviewed changes bypassing CI checks or breaking production |
-| Separation of duties | Author agent != reviewer agent; reviewers cannot merge; human gates high-risk PRs | Single-model blind spots and unchecked autonomous merges |
-| Containerized parsing + timeouts | `mandoc` runs inside a pinned `ubuntu:26.10` Docker container with per-page timeout guards | Malformed roff sources hanging builds or affecting host tooling |
+| Platform-enforced branch ruleset | Active GitHub `PR` ruleset on `main`: requires pull requests and the `validate` check, blocks branch deletion and force pushes, and enables CodeQL (`actions`, `javascript-typescript`, `python`) plus Copilot code review | Unreviewed direct pushes, history rewrites, CI bypasses, and static security regressions |
+| Separation of duties (workflow convention) | `pr-review` skill enforces author agent != reviewer agent and instructs reviewers not to merge; human gates high-risk PRs | Single-model blind spots and unchecked autonomous merges |
+| Containerized parsing + timeouts | `mandoc` runs inside a Docker container (`ubuntu:26.10`) with per-page timeout guards | Malformed roff sources hanging builds or affecting host tooling |
 | Zero server-side runtime | Pure static Hugo output served via GitHub Pages | No backend RCE, SQL injection, credential store, or runtime compromise |
 | Protected scope boundaries | `AGENTS.md` do-not-touch rules + `check_pr.py` deletion and manifest guards | Silent deletion of historical pages or corruption of generated artifacts |
 
@@ -194,9 +195,9 @@ This separation is the key to scaling AI agency safely: automate the high-volume
 
 Measured against software engineering practices across the industry in late 2026, this workflow is **ahead of mainstream adoption** in several key areas, standard in others, and still has clear room to mature.
 
-### Where It Is Genuinely Frontier (Top ~5-10% of Teams)
+### Where It Is Genuinely Frontier (Estimated Top ~5-10% of Teams)
 
-- **Cross-provider multi-agent separation**: Most teams using coding agents in late 2026 still rely on a single tool and vendor, often asking the same model to write and self-check a PR. Routing authorship and review across distinct model families (Gemini, Claude, GLM-5.4) with explicit attribution and quota balancing is still rare outside specialized AI-native teams.
+- **Multi-agent author/reviewer separation with cross-provider option**: In our observation of late-2026 engineering teams, many still rely on a single coding assistant to write and self-check changes. Separating authorship from review across independent agents, with cross-provider routing (Gemini, Claude, GLM-5.4) preferred and same-family fallback available for high-throughput batches, plus explicit model attribution on every PR, is still uncommon outside specialized AI-native teams.
 - **Deterministic-engine-first, low-token architecture**: Many early agentic pipelines burned huge token budgets having LLMs edit bulk files directly. Wrapping bulk work in deterministic Python + Docker engines and invoking LLMs only on quarantined exceptions is emerging as the gold-standard pattern for cost and reliability.
 - **Ratchet guardrails built from real agent failures**: Systematically converting every observed agent failure (em dashes, future dates, Hugo shortcodes, 0-byte state files, manifest drift) into both an `AGENTS.md` rule and a deterministic CI check in `check_pr.py` turns a noisy probabilistic process into a monotonically improving system.
 - **Explicit risk-tiered autonomy**: Formally distinguishing near-autonomous low-risk maintenance flows from human-gated editorial and policy flows avoids both "human bottleneck on trivia" and "reckless YOLO merges."
@@ -209,7 +210,7 @@ Measured against software engineering practices across the industry in late 2026
 
 To push this setup even further toward enterprise-grade AI agency, three upgrades stand out:
 
-1. **Server-side branch protection and rulesets**: Enforcing `pr-checks.yml` and independent review as hard GitHub branch rules (rather than relying on agent discipline alone) closes the gap between convention and platform-enforced control.
+1. **Enforced independent review approvals in the ruleset**: The repository's active GitHub `PR` ruleset already enforces pull requests, `validate` CI checks, CodeQL, and force-push protection, while `required_approving_review_count` remains `0`. Raising that requirement (for example, via a separate reviewer bot identity or human approval on protected paths) would convert independent review from workflow convention into hard platform control.
 2. **Automated post-deploy gate in CI**: Running `scripts/verify-live-site.py` automatically after `pages.yml` finishes deployment (with instant failure notifications via Telegram or GitHub Issues) turns manual post-deploy checks into continuous closed-loop verification.
 3. **Structured agent telemetry**: Tracking cost per merged PR, CI first-pass rate, reviewer catch rate by model family, and revert rate would turn qualitative intuition about model pools into hard engineering metrics.
 
