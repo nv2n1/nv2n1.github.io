@@ -83,13 +83,14 @@ def find_source(sec, name):
         posix = [h for h in hits if ".posix" in h]
         for h in plain + posix + hits:
             return h, sec
-    # Case-insensitive fallback for mixed-case filenames (e.g. ttyS.4.gz
-    # when the repo's canonical name is lowercase "ttys").
+    # Case-insensitive fallback for mixed-case filenames (e.g. ttyS.4.gz,
+    # EVP_CIPHER_CTX_new.3ssl.gz, Tcl_Alloc.3tcl.gz, F_ADD_SEALS.2const.gz)
+    # when the repo's canonical name is lowercase.
     sec_dir = os.path.join(MAN_ROOT, f"man{sec}")
     if os.path.isdir(sec_dir):
         sfx_alt = "|".join(re.escape(s) for s in IMPL_SUFFIXES)
         pat = re.compile(
-            rf"^{re.escape(name)}(?:\.(?:{sfx_alt}))?\.{re.escape(sec)}(?:posix)?(?:\.gz)?$",
+            rf"^{re.escape(name)}(?:\.(?:{sfx_alt}))?\.{re.escape(sec)}[a-z0-9_-]*(?:\.gz)?$",
             re.IGNORECASE,
         )
         ci_hits = sorted(
@@ -98,8 +99,17 @@ def find_source(sec, name):
             if pat.match(fn) and os.path.isfile(os.path.join(sec_dir, fn))
         )
         if ci_hits:
-            plain = [h for h in ci_hits if "posix" not in os.path.basename(h).lower()]
-            for h in plain + ci_hits:
+            plain_re = re.compile(
+                rf"^{re.escape(name)}(?:\.(?:{sfx_alt}))?\.{re.escape(sec)}(?:\.gz)?$",
+                re.IGNORECASE,
+            )
+            posix_re = re.compile(
+                rf"\.{re.escape(sec)}posix(?:\.gz)?$",
+                re.IGNORECASE,
+            )
+            plain = [h for h in ci_hits if plain_re.match(os.path.basename(h))]
+            posix = [h for h in ci_hits if posix_re.search(os.path.basename(h))]
+            for h in plain + posix + ci_hits:
                 return h, sec
     return None, sec
 
