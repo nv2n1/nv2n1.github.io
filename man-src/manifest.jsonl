@@ -14078,7 +14078,7 @@
 {"id": 305147, "section": "3", "name": "b", "url": "/docs/linux/man/3-b/", "title": "b(3)", "description": "QuantLib::AbcdAtmVolCurve – Abcd-interpolated at-the-money (no-smile) volatility curve."}
 {"id": 305148, "section": "3", "name": "bcs_", "url": "/docs/linux/man/3-bcs_/", "title": "bcs_(3)", "description": "QuantLib::MixedScheme – Mixed (explicit/implicit) scheme for finite difference methods."}
 {"id": 305149, "section": "3", "name": "bej", "url": "/docs/linux/man/3-bej/", "title": "bej(3)", "description": "QuantLib::Indonesia – Indonesian calendars"}
-{"id": 305150, "section": "3", "name": "bitmap", "url": "/docs/linux/man/3-bitmap/", "title": "bitmap(3)", "description": "bitmap – Images that display two colors"}
+{"id": 305150, "section": "3", "name": "bitmap", "url": "/docs/linux/man/3-bitmap/", "title": "bitmap(3)", "description": "BITMAP – Stores the contents of a bitmap. Allegro game programming library."}
 {"id": 305151, "section": "3", "name": "blas_src_lsame-f", "url": "/docs/linux/man/3-blas_src_lsame-f/", "title": "blas_src_lsame-f(3)", "description": "lsame.f –"}
 {"id": 305152, "section": "3", "name": "blas_src_lsame", "url": "/docs/linux/man/3-blas_src_lsame/", "title": "blas_src_lsame(3)", "description": "lsame.f –"}
 {"id": 305153, "section": "3", "name": "blas_src_xerbla-f", "url": "/docs/linux/man/3-blas_src_xerbla-f/", "title": "blas_src_xerbla-f(3)", "description": "xerbla.f –"}

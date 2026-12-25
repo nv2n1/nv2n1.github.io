@@ -1,7 +1,6 @@
-# bulk-165.state - 50 changed (50 updated, 0 added, 5931 lines)
+# bulk-165.state - 49 changed (49 updated, 0 added)
 3:bind_textdomain_codeset
 3:bindtextdomain
-3:bitmap
 3:bitstring
 3:cap_clear
 3:cap_clear_flag
