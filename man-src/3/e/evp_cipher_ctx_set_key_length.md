@@ -4,620 +4,714 @@ name: "evp_cipher_ctx_set_key_length"
 section: "3"
 letter: "e"
 url: "/docs/linux/man/3-evp_cipher_ctx_set_key_length/"
-description: "EVP generic crypto functions –"
+description: "EVP_CIPHER_fetch, EVP_CIPHER_up_ref, EVP_CIPHER_free, EVP_CIPHER_CTX_new, EVP_CIPHER_CTX_reset, EVP_CIPHER_CTX_free, EVP_CIPHER_CTX_dup, EVP_CIPHER_CTX_copy, EVP_EncryptInit_ex, EVP_EncryptInit_ex2, EVP_EncryptUpdate, EVP_EncryptFinal_ex, EVP_DecryptInit_ex, EVP_DecryptInit_ex2, EVP_DecryptUpdate, EVP_DecryptFinal_ex, EVP_CipherInit_ex, EVP_CipherInit_ex2, EVP_CipherInit_SKEY, EVP_CipherUpdate, EVP_CipherFinal_ex, EVP_CIPHER_CTX_set_key_length, EVP_CIPHER_CTX_ctrl, EVP_EncryptInit, EVP_EncryptFinal, EVP_DecryptInit, EVP_DecryptFinal, EVP_CipherInit, EVP_CipherFinal, EVP_Cipher, EVP_CIPHER_can_pipeline, EVP_CipherPipelineEncryptInit, EVP_CipherPipelineDecryptInit, EVP_CipherPipelineUpdate, EVP_CipherPipelineFinal, EVP_get_cipherbyname, EVP_get_cipherbynid, EVP_get_cipherbyobj, EVP_CIPHER_is_a, EVP_CIPHER_get0_name, EVP_CIPHER_get0_description, EVP_CIPHER_names_do_all, EVP_CIPHER_get0_provider, EVP_CIPHER_get_nid, EVP_CIPHER_get_params, EVP_CIPHER_gettable_params, EVP_CIPHER_get_block_size, EVP_CIPHER_get_key_length, EVP_CIPHER_get_iv_length, EVP_CIPHER_get_flags, EVP_CIPHER_get_mode, EVP_CIPHER_get_type, EVP_CIPHER_CTX_cipher, EVP_CIPHER_CTX_get0_cipher, EVP_CIPHER_CTX_get1_cipher, EVP_CIPHER_CTX_get0_name, EVP_CIPHER_CTX_get_nid, EVP_CIPHER_CTX_get_params, EVP_CIPHER_gettable_ctx_params, EVP_CIPHER_CTX_gettable_params, EVP_CIPHER_CTX_set_params, EVP_CIPHER_settable_ctx_params, EVP_CIPHER_CTX_settable_params, EVP_CIPHER_CTX_get_block_size, EVP_CIPHER_CTX_get_key_length, EVP_CIPHER_CTX_get_iv_length, EVP_CIPHER_CTX_get_tag_length, EVP_CIPHER_CTX_flags, EVP_CIPHER_CTX_set_flags, EVP_CIPHER_CTX_clear_flags, EVP_CIPHER_CTX_test_flags, EVP_CIPHER_CTX_get_type, EVP_CIPHER_CTX_get_mode, EVP_CIPHER_CTX_get_num, EVP_CIPHER_CTX_set_num, EVP_CIPHER_CTX_is_encrypting, EVP_CIPHER_param_to_asn1, EVP_CIPHER_asn1_to_param, EVP_CIPHER_CTX_set_padding, EVP_enc_null, EVP_CIPHER_do_all_provided, EVP_CIPHER_nid, EVP_CIPHER_name, EVP_CIPHER_block_size, EVP_CIPHER_key_length, EVP_CIPHER_iv_length, EVP_CIPHER_flags, EVP_CIPHER_mode, EVP_CIPHER_type, EVP_CIPHER_CTX_encrypting, EVP_CIPHER_CTX_nid, EVP_CIPHER_CTX_block_size, EVP_CIPHER_CTX_key_length, EVP_CIPHER_CTX_iv_length, EVP_CIPHER_CTX_tag_length, EVP_CIPHER_CTX_num, EVP_CIPHER_CTX_type, EVP_CIPHER_CTX_mode – EVP cipher routines"
 ---
 
-<p>EVP generic crypto functions &#8211; </p>
-<h3>Functions</h3>
-<p>const EVP_CIPHER * <code>EVP_wincrypt_des_ede3_cbc</code> (void) </p>
-<p> const EVP_CIPHER * <code>EVP_hcrypto_aes_128_cbc</code> (void) </p>
-<p> const EVP_CIPHER * <code>EVP_hcrypto_aes_192_cbc</code> (void) </p>
-<p> const EVP_CIPHER * <code>EVP_hcrypto_aes_256_cbc</code> (void) </p>
-<p> const EVP_CIPHER * <code>EVP_hcrypto_aes_128_cfb8</code> (void) </p>
-<p> const EVP_CIPHER * <code>EVP_hcrypto_aes_192_cfb8</code> (void) </p>
-<p> const EVP_CIPHER * <code>EVP_hcrypto_aes_256_cfb8</code> (void) </p>
-<p> const EVP_MD * <code>EVP_hcrypto_sha256</code> (void) </p>
-<p> const EVP_MD * <code>EVP_hcrypto_sha384</code> (void) </p>
-<p> const EVP_MD * <code>EVP_hcrypto_sha512</code> (void) </p>
-<p> const EVP_MD * <code>EVP_hcrypto_sha1</code> (void) </p>
-<p> const EVP_MD * <code>EVP_hcrypto_md5</code> (void) </p>
-<p> const EVP_MD * <code>EVP_hcrypto_md4</code> (void) </p>
-<p> const EVP_MD * <code>EVP_hcrypto_md2</code> (void) </p>
-<p> const EVP_CIPHER * <code>EVP_hcrypto_des_cbc</code> (void) </p>
-<p> const EVP_CIPHER * <code>EVP_hcrypto_des_ede3_cbc</code> (void) </p>
-<p> const EVP_CIPHER * <code>EVP_hcrypto_rc2_cbc</code> (void) </p>
-<p> const EVP_CIPHER * <code>EVP_hcrypto_rc2_40_cbc</code> (void) </p>
-<p> const EVP_CIPHER * <code>EVP_hcrypto_rc2_64_cbc</code> (void) </p>
-<p> const EVP_CIPHER * <code>EVP_hcrypto_camellia_128_cbc</code> (void) </p>
-<p> const EVP_CIPHER * <code>EVP_hcrypto_camellia_192_cbc</code> (void) </p>
-<p> const EVP_CIPHER * <code>EVP_hcrypto_camellia_256_cbc</code> (void) </p>
-<p> size_t <code>EVP_MD_size</code> (const EVP_MD *md) </p>
-<p> size_t <code>EVP_MD_block_size</code> (const EVP_MD *md) </p>
-<p> EVP_MD_CTX * <code>EVP_MD_CTX_create</code> (void) </p>
-<p> void <code>EVP_MD_CTX_init</code> (EVP_MD_CTX *ctx) HC_DEPRECATED </p>
-<p> void <code>EVP_MD_CTX_destroy</code> (EVP_MD_CTX *ctx) </p>
-<p> int <code>EVP_MD_CTX_cleanup</code> (EVP_MD_CTX *ctx) HC_DEPRECATED </p>
-<p> const EVP_MD * <code>EVP_MD_CTX_md</code> (EVP_MD_CTX *ctx) </p>
-<p> size_t <code>EVP_MD_CTX_size</code> (EVP_MD_CTX *ctx) </p>
-<p> size_t <code>EVP_MD_CTX_block_size</code> (EVP_MD_CTX *ctx) </p>
-<p> int <code>EVP_DigestInit_ex</code> (EVP_MD_CTX *ctx, const EVP_MD *md, ENGINE *engine) </p>
-<p> int <code>EVP_DigestUpdate</code> (EVP_MD_CTX *ctx, const void *data, size_t size) </p>
-<p> int <code>EVP_DigestFinal_ex</code> (EVP_MD_CTX *ctx, void *hash, unsigned int *size) </p>
-<p> int <code>EVP_Digest</code> (const void *data, size_t dsize, void *hash, unsigned int *hsize, const EVP_MD *md, ENGINE *engine) </p>
-<p> const EVP_MD * <code>EVP_sha256</code> (void) </p>
-<p> const EVP_MD * <code>EVP_sha384</code> (void) </p>
-<p> const EVP_MD * <code>EVP_sha512</code> (void) </p>
-<p> const EVP_MD * <code>EVP_sha1</code> (void) </p>
-<p> const EVP_MD * <code>EVP_sha</code> (void) </p>
-<p> const EVP_MD * <code>EVP_md5</code> (void) </p>
-<p> const EVP_MD * <code>EVP_md4</code> (void) </p>
-<p> const EVP_MD * <code>EVP_md2</code> (void) </p>
-<p> const EVP_MD * <code>EVP_md_null</code> (void) </p>
-<p> size_t <code>EVP_CIPHER_block_size</code> (const EVP_CIPHER *c) </p>
-<p> size_t <code>EVP_CIPHER_key_length</code> (const EVP_CIPHER *c) </p>
-<p> size_t <code>EVP_CIPHER_iv_length</code> (const EVP_CIPHER *c) </p>
-<p> void <code>EVP_CIPHER_CTX_init</code> (EVP_CIPHER_CTX *c) </p>
-<p> int <code>EVP_CIPHER_CTX_cleanup</code> (EVP_CIPHER_CTX *c) </p>
-<p> int <code>EVP_CIPHER_CTX_set_key_length</code> (EVP_CIPHER_CTX *c, int length) </p>
-<p> const EVP_CIPHER * <code>EVP_CIPHER_CTX_cipher</code> (EVP_CIPHER_CTX *ctx) </p>
-<p> size_t <code>EVP_CIPHER_CTX_block_size</code> (const EVP_CIPHER_CTX *ctx) </p>
-<p> size_t <code>EVP_CIPHER_CTX_key_length</code> (const EVP_CIPHER_CTX *ctx) </p>
-<p> size_t <code>EVP_CIPHER_CTX_iv_length</code> (const EVP_CIPHER_CTX *ctx) </p>
-<p> unsigned long <code>EVP_CIPHER_CTX_flags</code> (const EVP_CIPHER_CTX *ctx) </p>
-<p> int <code>EVP_CIPHER_CTX_mode</code> (const EVP_CIPHER_CTX *ctx) </p>
-<p> void * <code>EVP_CIPHER_CTX_get_app_data</code> (EVP_CIPHER_CTX *ctx) </p>
-<p> void <code>EVP_CIPHER_CTX_set_app_data</code> (EVP_CIPHER_CTX *ctx, void *data) </p>
-<p> int <code>EVP_CipherInit_ex</code> (EVP_CIPHER_CTX *ctx, const EVP_CIPHER *c, ENGINE *engine, const void *key, const void *iv, int encp) </p>
-<p> int <code>EVP_CipherUpdate</code> (EVP_CIPHER_CTX *ctx, void *out, int *outlen, void *in, size_t inlen) </p>
-<p> int <code>EVP_CipherFinal_ex</code> (EVP_CIPHER_CTX *ctx, void *out, int *outlen) </p>
-<p> const EVP_CIPHER * <code>EVP_enc_null</code> (void) </p>
-<p> const EVP_CIPHER * <code>EVP_rc2_cbc</code> (void) </p>
-<p> const EVP_CIPHER * <code>EVP_rc2_40_cbc</code> (void) </p>
-<p> const EVP_CIPHER * <code>EVP_rc2_64_cbc</code> (void) </p>
-<p> const EVP_CIPHER * <code>EVP_rc4</code> (void) </p>
-<p> const EVP_CIPHER * <code>EVP_rc4_40</code> (void) </p>
-<p> const EVP_CIPHER * <code>EVP_des_cbc</code> (void) </p>
-<p> const EVP_CIPHER * <code>EVP_des_ede3_cbc</code> (void) </p>
-<p> const EVP_CIPHER * <code>EVP_aes_128_cbc</code> (void) </p>
-<p> const EVP_CIPHER * <code>EVP_aes_192_cbc</code> (void) </p>
-<p> const EVP_CIPHER * <code>EVP_aes_256_cbc</code> (void) </p>
-<p> const EVP_CIPHER * <code>EVP_aes_128_cfb8</code> (void) </p>
-<p> const EVP_CIPHER * <code>EVP_aes_192_cfb8</code> (void) </p>
-<p> const EVP_CIPHER * <code>EVP_aes_256_cfb8</code> (void) </p>
-<p> const EVP_CIPHER * <code>EVP_camellia_128_cbc</code> (void) </p>
-<p> const EVP_CIPHER * <code>EVP_camellia_192_cbc</code> (void) </p>
-<p> const EVP_CIPHER * <code>EVP_camellia_256_cbc</code> (void) </p>
-<p> const EVP_CIPHER * <code>EVP_get_cipherbyname</code> (const char *name) </p>
-<p> int <code>EVP_BytesToKey</code> (const EVP_CIPHER *type, const EVP_MD *md, const void *salt, const void *data, size_t datalen, unsigned int count, void *keydata, void *ivdata) </p>
-<h2>Detailed Description</h2>
-<p>See the <code>EVP -- generic crypto interface</code> for description and examples.</p>
-<h2>Function Documentation</h2>
-<h3>const EVP_CIPHER* EVP_aes_128_cbc (void)</h3>
-<p>The AES-128 cipher type </p>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>the AES-128 EVP_CIPHER pointer.</dd></dl>
-<p> <code>Examples: </code> <code>example_evp_cipher.c</code>.</p>
-<h3>const EVP_CIPHER* EVP_aes_128_cfb8 (void)</h3>
-<p>The AES-128 cipher type </p>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>the AES-128 EVP_CIPHER pointer.</dd></dl>
-<h3>const EVP_CIPHER* EVP_aes_192_cbc (void)</h3>
-<p>The AES-192 cipher type </p>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>the AES-192 EVP_CIPHER pointer.</dd></dl>
-<h3>const EVP_CIPHER* EVP_aes_192_cfb8 (void)</h3>
-<p>The AES-192 cipher type </p>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>the AES-192 EVP_CIPHER pointer.</dd></dl>
-<h3>const EVP_CIPHER* EVP_aes_256_cbc (void)</h3>
-<p>The AES-256 cipher type </p>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>the AES-256 EVP_CIPHER pointer.</dd></dl>
-<h3>const EVP_CIPHER* EVP_aes_256_cfb8 (void)</h3>
-<p>The AES-256 cipher type </p>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>the AES-256 EVP_CIPHER pointer.</dd></dl>
-<h3>int EVP_BytesToKey (const EVP_CIPHER *type, const EVP_MD *md, const void *salt, const void *data, size_tdatalen, unsigned intcount, void *keydata, void *ivdata)</h3>
-<p>Provides a legancy string to key function, used in PEM files. </p>
-<p> New protocols should use new string to key functions like NIST SP56-800A or PKCS#5 v2.0 (see <code>PKCS5_PBKDF2_HMAC_SHA1()</code>). </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>type</i> type of cipher to use<br/>
- <i>md</i> message digest to use<br/>
- <i>salt</i> salt salt string, should be an binary 8 byte buffer.<br/>
- <i>data</i> the password/input key string.<br/>
- <i>datalen</i> length of data parameter.<br/>
- <i>count</i> iteration counter.<br/>
- <i>keydata</i> output keydata, needs to of the size <code>EVP_CIPHER_key_length()</code>.<br/>
- <i>ivdata</i> output ivdata, needs to of the size <code>EVP_CIPHER_block_size()</code>.</dd></dl>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>the size of derived key.</dd></dl>
-<h3>const EVP_CIPHER* EVP_camellia_128_cbc (void)</h3>
-<p>The Camellia-128 cipher type </p>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>the Camellia-128 EVP_CIPHER pointer.</dd></dl>
-<h3>const EVP_CIPHER* EVP_camellia_192_cbc (void)</h3>
-<p>The Camellia-198 cipher type </p>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>the Camellia-198 EVP_CIPHER pointer.</dd></dl>
-<h3>const EVP_CIPHER* EVP_camellia_256_cbc (void)</h3>
-<p>The Camellia-256 cipher type </p>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>the Camellia-256 EVP_CIPHER pointer.</dd></dl>
-<h3>size_t EVP_CIPHER_block_size (const EVP_CIPHER *c)</h3>
-<p>Return the block size of the cipher. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>c</i> cipher to get the block size from.</dd></dl>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>the block size of the cipher.</dd></dl>
-<p> <code>Examples: </code> <code>example_evp_cipher.c</code>.</p>
-<h3>size_t EVP_CIPHER_CTX_block_size (const EVP_CIPHER_CTX *ctx)</h3>
-<p>Return the block size of the cipher context. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>ctx</i> cipher context to get the block size from.</dd></dl>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>the block size of the cipher context.</dd></dl>
-<h3>const EVP_CIPHER* EVP_CIPHER_CTX_cipher (EVP_CIPHER_CTX *ctx)</h3>
-<p>Return the EVP_CIPHER for a EVP_CIPHER_CTX context. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>ctx</i> the context to get the cipher type from.</dd></dl>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>the EVP_CIPHER pointer.</dd></dl>
-<h3>int EVP_CIPHER_CTX_cleanup (EVP_CIPHER_CTX *c)</h3>
-<p>Clean up the EVP_CIPHER_CTX context. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>c</i> the cipher to clean up.</dd></dl>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>1 on success.</dd></dl>
-<p> <code>Examples: </code> <code>example_evp_cipher.c</code>.</p>
-<h3>unsigned long EVP_CIPHER_CTX_flags (const EVP_CIPHER_CTX *ctx)</h3>
-<p>Get the flags for an EVP_CIPHER_CTX context. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>ctx</i> the EVP_CIPHER_CTX to get the flags from</dd></dl>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>the flags for an EVP_CIPHER_CTX.</dd></dl>
-<h3>void* EVP_CIPHER_CTX_get_app_data (EVP_CIPHER_CTX *ctx)</h3>
-<p>Get the app data for an EVP_CIPHER_CTX context. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>ctx</i> the EVP_CIPHER_CTX to get the app data from</dd></dl>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>the app data for an EVP_CIPHER_CTX.</dd></dl>
-<h3>void EVP_CIPHER_CTX_init (EVP_CIPHER_CTX *c)</h3>
-<p>Initiate a EVP_CIPHER_CTX context. Clean up with <code>EVP_CIPHER_CTX_cleanup()</code>. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>c</i> the cipher initiate.</dd></dl>
-<p> <code>Examples: </code> <code>example_evp_cipher.c</code>.</p>
-<h3>size_t EVP_CIPHER_CTX_iv_length (const EVP_CIPHER_CTX *ctx)</h3>
-<p>Return the IV size of the cipher context. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>ctx</i> cipher context to get the IV size from.</dd></dl>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>the IV size of the cipher context.</dd></dl>
-<h3>size_t EVP_CIPHER_CTX_key_length (const EVP_CIPHER_CTX *ctx)</h3>
-<p>Return the key size of the cipher context. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>ctx</i> cipher context to get the key size from.</dd></dl>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>the key size of the cipher context.</dd></dl>
-<h3>int EVP_CIPHER_CTX_mode (const EVP_CIPHER_CTX *ctx)</h3>
-<p>Get the mode for an EVP_CIPHER_CTX context. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>ctx</i> the EVP_CIPHER_CTX to get the mode from</dd></dl>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>the mode for an EVP_CIPHER_CTX.</dd></dl>
-<h3>void EVP_CIPHER_CTX_set_app_data (EVP_CIPHER_CTX *ctx, void *data)</h3>
-<p>Set the app data for an EVP_CIPHER_CTX context. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>ctx</i> the EVP_CIPHER_CTX to set the app data for<br/>
- <i>data</i> the app data to set for an EVP_CIPHER_CTX.</dd></dl>
-<h3>int EVP_CIPHER_CTX_set_key_length (EVP_CIPHER_CTX *c, intlength)</h3>
-<p>If the cipher type supports it, change the key length </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>c</i> the cipher context to change the key length for<br/>
- <i>length</i> new key length</dd></dl>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>1 on success.</dd></dl>
-<h3>size_t EVP_CIPHER_iv_length (const EVP_CIPHER *c)</h3>
-<p>Return the IV size of the cipher. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>c</i> cipher to get the IV size from.</dd></dl>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>the IV size of the cipher.</dd></dl>
-<p> <code>Examples: </code> <code>example_evp_cipher.c</code>.</p>
-<h3>size_t EVP_CIPHER_key_length (const EVP_CIPHER *c)</h3>
-<p>Return the key size of the cipher. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>c</i> cipher to get the key size from.</dd></dl>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>the key size of the cipher.</dd></dl>
-<p> <code>Examples: </code> <code>example_evp_cipher.c</code>.</p>
-<h3>int EVP_CipherFinal_ex (EVP_CIPHER_CTX *ctx, void *out, int *outlen)</h3>
-<p>Encipher/decipher final data </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>ctx</i> the cipher context.<br/>
- <i>out</i> output data from the operation.<br/>
- <i>outlen</i> output length</dd></dl>
-<p> The input length needs to be at least <code>EVP_CIPHER_block_size()</code> bytes long. </p>
-<p> See <code>EVP Cipher</code> for an example how to use this function. </p>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>1 on success.</dd></dl>
-<p> <code>Examples: </code> <code>example_evp_cipher.c</code>.</p>
-<h3>int EVP_CipherInit_ex (EVP_CIPHER_CTX *ctx, const EVP_CIPHER *c, ENGINE *engine, const void *key, const void *iv, intencp)</h3>
-<p>Initiate the EVP_CIPHER_CTX context to encrypt or decrypt data. Clean up with <code>EVP_CIPHER_CTX_cleanup()</code>. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>ctx</i> context to initiate<br/>
- <i>c</i> cipher to use.<br/>
- <i>engine</i> crypto engine to use, NULL to select default.<br/>
- <i>key</i> the crypto key to use, NULL will use the previous value.<br/>
- <i>iv</i> the IV to use, NULL will use the previous value.<br/>
- <i>encp</i> non zero will encrypt, -1 use the previous value.</dd></dl>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>1 on success.</dd></dl>
-<p> <code>Examples: </code> <code>example_evp_cipher.c</code>.</p>
-<h3>int EVP_CipherUpdate (EVP_CIPHER_CTX *ctx, void *out, int *outlen, void *in, size_tinlen)</h3>
-<p>Encipher/decipher partial data </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>ctx</i> the cipher context.<br/>
- <i>out</i> output data from the operation.<br/>
- <i>outlen</i> output length<br/>
- <i>in</i> input data to the operation.<br/>
- <i>inlen</i> length of data.</dd></dl>
-<p> The output buffer length should at least be <code>EVP_CIPHER_block_size()</code> byte longer then the input length. </p>
-<p> See <code>EVP Cipher</code> for an example how to use this function. </p>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>1 on success.</dd></dl>
-<p> If there in no spare bytes in the left from last Update and the input length is on the block boundery, the <code>EVP_CipherUpdate()</code> function can take a shortcut (and preformance gain) and directly encrypt the data, otherwise we hav to fix it up and store extra it the EVP_CIPHER_CTX. </p>
-<p> <code>Examples: </code> <code>example_evp_cipher.c</code>.</p>
-<h3>const EVP_CIPHER* EVP_des_cbc (void)</h3>
-<p>The DES cipher type </p>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>the DES-CBC EVP_CIPHER pointer.</dd></dl>
-<h3>const EVP_CIPHER* EVP_des_ede3_cbc (void)</h3>
-<p>The tripple DES cipher type </p>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>the DES-EDE3-CBC EVP_CIPHER pointer.</dd></dl>
-<h3>int EVP_Digest (const void *data, size_tdsize, void *hash, unsigned int *hsize, const EVP_MD *md, ENGINE *engine)</h3>
-<p>Do the whole <code>EVP_MD_CTX_create()</code>, <code>EVP_DigestInit_ex()</code>, <code>EVP_DigestUpdate()</code>, <code>EVP_DigestFinal_ex()</code>, <code>EVP_MD_CTX_destroy()</code> dance in one call. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>data</i> the data to update the context with<br/>
- <i>dsize</i> length of data<br/>
- <i>hash</i> output data of at least <code>EVP_MD_size()</code> length.<br/>
- <i>hsize</i> output length of hash.<br/>
- <i>md</i> message digest to use<br/>
- <i>engine</i> engine to use, NULL for default engine.</dd></dl>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>1 on success.</dd></dl>
-<h3>int EVP_DigestFinal_ex (EVP_MD_CTX *ctx, void *hash, unsigned int *size)</h3>
-<p>Complete the message digest. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>ctx</i> the context to complete.<br/>
- <i>hash</i> the output of the message digest function. At least <code>EVP_MD_size()</code>.<br/>
- <i>size</i> the output size of hash.</dd></dl>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>1 on success.</dd></dl>
-<h3>int EVP_DigestInit_ex (EVP_MD_CTX *ctx, const EVP_MD *md, ENGINE *engine)</h3>
-<p>Init a EVP_MD_CTX for use a specific message digest and engine. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>ctx</i> the message digest context to init.<br/>
- <i>md</i> the message digest to use.<br/>
- <i>engine</i> the engine to use, NULL to use the default engine.</dd></dl>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>1 on success.</dd></dl>
-<h3>int EVP_DigestUpdate (EVP_MD_CTX *ctx, const void *data, size_tsize)</h3>
-<p>Update the digest with some data. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>ctx</i> the context to update<br/>
- <i>data</i> the data to update the context with<br/>
- <i>size</i> length of data</dd></dl>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>1 on success.</dd></dl>
-<h3>const EVP_CIPHER* EVP_enc_null (void)</h3>
-<p>The NULL cipher type, does no encryption/decryption. </p>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>the null EVP_CIPHER pointer.</dd></dl>
-<h3>const EVP_CIPHER* EVP_get_cipherbyname (const char *name)</h3>
-<p>Get the cipher type using their name. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>name</i> the name of the cipher.</dd></dl>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>the selected EVP_CIPHER pointer or NULL if not found.</dd></dl>
-<h3>const EVP_CIPHER* EVP_hcrypto_aes_128_cbc (void)</h3>
-<p>The AES-128 cipher type (hcrypto) </p>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>the AES-128 EVP_CIPHER pointer.</dd></dl>
-<h3>const EVP_CIPHER* EVP_hcrypto_aes_128_cfb8 (void)</h3>
-<p>The AES-128 CFB8 cipher type (hcrypto) </p>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>the AES-128 EVP_CIPHER pointer.</dd></dl>
-<h3>const EVP_CIPHER* EVP_hcrypto_aes_192_cbc (void)</h3>
-<p>The AES-192 cipher type (hcrypto) </p>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>the AES-192 EVP_CIPHER pointer.</dd></dl>
-<h3>const EVP_CIPHER* EVP_hcrypto_aes_192_cfb8 (void)</h3>
-<p>The AES-192 CFB8 cipher type (hcrypto) </p>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>the AES-192 EVP_CIPHER pointer.</dd></dl>
-<h3>const EVP_CIPHER* EVP_hcrypto_aes_256_cbc (void)</h3>
-<p>The AES-256 cipher type (hcrypto) </p>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>the AES-256 EVP_CIPHER pointer.</dd></dl>
-<h3>const EVP_CIPHER* EVP_hcrypto_aes_256_cfb8 (void)</h3>
-<p>The AES-256 CFB8 cipher type (hcrypto) </p>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>the AES-256 EVP_CIPHER pointer.</dd></dl>
-<h3>const EVP_CIPHER* EVP_hcrypto_camellia_128_cbc (void)</h3>
-<p>The Camellia-128 cipher type &#8211; hcrypto </p>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>the Camellia-128 EVP_CIPHER pointer.</dd></dl>
-<h3>const EVP_CIPHER* EVP_hcrypto_camellia_192_cbc (void)</h3>
-<p>The Camellia-198 cipher type &#8211; hcrypto </p>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>the Camellia-198 EVP_CIPHER pointer.</dd></dl>
-<h3>const EVP_CIPHER* EVP_hcrypto_camellia_256_cbc (void)</h3>
-<p>The Camellia-256 cipher type &#8211; hcrypto </p>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>the Camellia-256 EVP_CIPHER pointer.</dd></dl>
-<h3>const EVP_CIPHER* EVP_hcrypto_des_cbc (void)</h3>
-<p>The DES cipher type </p>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>the DES-CBC EVP_CIPHER pointer.</dd></dl>
-<h3>const EVP_CIPHER* EVP_hcrypto_des_ede3_cbc (void)</h3>
-<p>The tripple DES cipher type &#8211; hcrypto </p>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>the DES-EDE3-CBC EVP_CIPHER pointer.</dd></dl>
-<h3>const EVP_MD* EVP_hcrypto_md2 (void)</h3>
-<p>The message digest MD2 &#8211; hcrypto </p>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>the message digest type.</dd></dl>
-<h3>const EVP_MD* EVP_hcrypto_md4 (void)</h3>
-<p>The message digest MD4 &#8211; hcrypto </p>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>the message digest type.</dd></dl>
-<h3>const EVP_MD* EVP_hcrypto_md5 (void)</h3>
-<p>The message digest MD5 &#8211; hcrypto </p>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>the message digest type.</dd></dl>
-<h3>const EVP_CIPHER* EVP_hcrypto_rc2_40_cbc (void)</h3>
-<p>The RC2-40 cipher type </p>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>the RC2-40 EVP_CIPHER pointer.</dd></dl>
-<h3>const EVP_CIPHER* EVP_hcrypto_rc2_64_cbc (void)</h3>
-<p>The RC2-64 cipher type </p>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>the RC2-64 EVP_CIPHER pointer.</dd></dl>
-<h3>const EVP_CIPHER* EVP_hcrypto_rc2_cbc (void)</h3>
-<p>The RC2 cipher type &#8211; hcrypto </p>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>the RC2 EVP_CIPHER pointer.</dd></dl>
-<h3>const EVP_MD* EVP_hcrypto_sha1 (void)</h3>
-<p>The message digest SHA1 &#8211; hcrypto </p>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>the message digest type.</dd></dl>
-<h3>const EVP_MD* EVP_hcrypto_sha256 (void)</h3>
-<p>The message digest SHA256 &#8211; hcrypto </p>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>the message digest type.</dd></dl>
-<h3>const EVP_MD* EVP_hcrypto_sha384 (void)</h3>
-<p>The message digest SHA384 &#8211; hcrypto </p>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>the message digest type.</dd></dl>
-<h3>const EVP_MD* EVP_hcrypto_sha512 (void)</h3>
-<p>The message digest SHA512 &#8211; hcrypto </p>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>the message digest type.</dd></dl>
-<h3>const EVP_MD* EVP_md2 (void)</h3>
-<p>The message digest MD2 </p>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>the message digest type.</dd></dl>
-<h3>const EVP_MD* EVP_md4 (void)</h3>
-<p>The message digest MD4 </p>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>the message digest type.</dd></dl>
-<h3>const EVP_MD* EVP_md5 (void)</h3>
-<p>The message digest MD5 </p>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>the message digest type.</dd></dl>
-<h3>size_t EVP_MD_block_size (const EVP_MD *md)</h3>
-<p>Return the blocksize of the message digest function. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>md</i> the evp message</dd></dl>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>size size of the message digest block size</dd></dl>
-<h3>size_t EVP_MD_CTX_block_size (EVP_MD_CTX *ctx)</h3>
-<p>Return the blocksize of the message digest function. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>ctx</i> the evp message digest context</dd></dl>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>size size of the message digest block size</dd></dl>
-<h3>int EVP_MD_CTX_cleanup (EVP_MD_CTX *ctx)</h3>
-<p>Free the resources used by the EVP_MD context. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>ctx</i> the context to free the resources from.</dd></dl>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>1 on success.</dd></dl>
-<h3>EVP_MD_CTX* EVP_MD_CTX_create (void)</h3>
-<p>Allocate a messsage digest context object. Free with <code>EVP_MD_CTX_destroy()</code>. </p>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>a newly allocated message digest context object.</dd></dl>
-<h3>void EVP_MD_CTX_destroy (EVP_MD_CTX *ctx)</h3>
-<p>Free a messsage digest context object. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>ctx</i> context to free.</dd></dl>
-<h3>void EVP_MD_CTX_init (EVP_MD_CTX *ctx)</h3>
-<p>Initiate a messsage digest context object. Deallocate with <code>EVP_MD_CTX_cleanup()</code>. Please use <code>EVP_MD_CTX_create()</code> instead. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>ctx</i> variable to initiate.</dd></dl>
-<h3>const EVP_MD* EVP_MD_CTX_md (EVP_MD_CTX *ctx)</h3>
-<p>Get the EVP_MD use for a specified context. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>ctx</i> the EVP_MD context to get the EVP_MD for.</dd></dl>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>the EVP_MD used for the context.</dd></dl>
-<h3>size_t EVP_MD_CTX_size (EVP_MD_CTX *ctx)</h3>
-<p>Return the output size of the message digest function. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>ctx</i> the evp message digest context</dd></dl>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>size output size of the message digest function.</dd></dl>
-<h3>const EVP_MD* EVP_md_null (void)</h3>
-<p>The null message digest </p>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>the message digest type.</dd></dl>
-<h3>size_t EVP_MD_size (const EVP_MD *md)</h3>
-<p>Return the output size of the message digest function. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>md</i> the evp message</dd></dl>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>size output size of the message digest function.</dd></dl>
-<h3>const EVP_CIPHER* EVP_rc2_40_cbc (void)</h3>
-<p>The RC2 cipher type </p>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>the RC2 EVP_CIPHER pointer.</dd></dl>
-<h3>const EVP_CIPHER* EVP_rc2_64_cbc (void)</h3>
-<p>The RC2 cipher type </p>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>the RC2 EVP_CIPHER pointer.</dd></dl>
-<h3>const EVP_CIPHER* EVP_rc2_cbc (void)</h3>
-<p>The RC2 cipher type </p>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>the RC2 EVP_CIPHER pointer.</dd></dl>
-<h3>const EVP_CIPHER* EVP_rc4 (void)</h3>
-<p>The RC4 cipher type </p>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>the RC4 EVP_CIPHER pointer.</dd></dl>
-<h3>const EVP_CIPHER* EVP_rc4_40 (void)</h3>
-<p>The RC4-40 cipher type </p>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>the RC4-40 EVP_CIPHER pointer.</dd></dl>
-<h3>const EVP_MD* EVP_sha (void)</h3>
-<p>The message digest SHA1 </p>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>the message digest type.</dd></dl>
-<h3>const EVP_MD* EVP_sha1 (void)</h3>
-<p>The message digest SHA1 </p>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>the message digest type.</dd></dl>
-<h3>const EVP_MD* EVP_sha256 (void)</h3>
-<p>The message digest SHA256 </p>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>the message digest type.</dd></dl>
-<h3>const EVP_MD* EVP_sha384 (void)</h3>
-<p>The message digest SHA384 </p>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>the message digest type.</dd></dl>
-<h3>const EVP_MD* EVP_sha512 (void)</h3>
-<p>The message digest SHA512 </p>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>the message digest type.</dd></dl>
-<h3>const EVP_CIPHER* EVP_wincrypt_des_ede3_cbc (void)</h3>
-<p>The tripple DES cipher type (Micrsoft crypt provider) </p>
-<p> <code>Returns:</code></p>
-<dl COMPACT>
-<dd>the DES-EDE3-CBC EVP_CIPHER pointer.</dd></dl>
-<h2>Author</h2>
-<p>Generated automatically by Doxygen for Heimdal crypto library from the source code.</p>
+<p>EVP_CIPHER_fetch, EVP_CIPHER_up_ref, EVP_CIPHER_free, EVP_CIPHER_CTX_new, EVP_CIPHER_CTX_reset, EVP_CIPHER_CTX_free, EVP_CIPHER_CTX_dup, EVP_CIPHER_CTX_copy, EVP_EncryptInit_ex, EVP_EncryptInit_ex2, EVP_EncryptUpdate, EVP_EncryptFinal_ex, EVP_DecryptInit_ex, EVP_DecryptInit_ex2, EVP_DecryptUpdate, EVP_DecryptFinal_ex, EVP_CipherInit_ex, EVP_CipherInit_ex2, EVP_CipherInit_SKEY, EVP_CipherUpdate, EVP_CipherFinal_ex, EVP_CIPHER_CTX_set_key_length, EVP_CIPHER_CTX_ctrl, EVP_EncryptInit, EVP_EncryptFinal, EVP_DecryptInit, EVP_DecryptFinal, EVP_CipherInit, EVP_CipherFinal, EVP_Cipher, EVP_CIPHER_can_pipeline, EVP_CipherPipelineEncryptInit, EVP_CipherPipelineDecryptInit, EVP_CipherPipelineUpdate, EVP_CipherPipelineFinal, EVP_get_cipherbyname, EVP_get_cipherbynid, EVP_get_cipherbyobj, EVP_CIPHER_is_a, EVP_CIPHER_get0_name, EVP_CIPHER_get0_description, EVP_CIPHER_names_do_all, EVP_CIPHER_get0_provider, EVP_CIPHER_get_nid, EVP_CIPHER_get_params, EVP_CIPHER_gettable_params, EVP_CIPHER_get_block_size, EVP_CIPHER_get_key_length, EVP_CIPHER_get_iv_length, EVP_CIPHER_get_flags, EVP_CIPHER_get_mode, EVP_CIPHER_get_type, EVP_CIPHER_CTX_cipher, EVP_CIPHER_CTX_get0_cipher, EVP_CIPHER_CTX_get1_cipher, EVP_CIPHER_CTX_get0_name, EVP_CIPHER_CTX_get_nid, EVP_CIPHER_CTX_get_params, EVP_CIPHER_gettable_ctx_params, EVP_CIPHER_CTX_gettable_params, EVP_CIPHER_CTX_set_params, EVP_CIPHER_settable_ctx_params, EVP_CIPHER_CTX_settable_params, EVP_CIPHER_CTX_get_block_size, EVP_CIPHER_CTX_get_key_length, EVP_CIPHER_CTX_get_iv_length, EVP_CIPHER_CTX_get_tag_length, EVP_CIPHER_CTX_flags, EVP_CIPHER_CTX_set_flags, EVP_CIPHER_CTX_clear_flags, EVP_CIPHER_CTX_test_flags, EVP_CIPHER_CTX_get_type, EVP_CIPHER_CTX_get_mode, EVP_CIPHER_CTX_get_num, EVP_CIPHER_CTX_set_num, EVP_CIPHER_CTX_is_encrypting, EVP_CIPHER_param_to_asn1, EVP_CIPHER_asn1_to_param, EVP_CIPHER_CTX_set_padding, EVP_enc_null, EVP_CIPHER_do_all_provided, EVP_CIPHER_nid, EVP_CIPHER_name, EVP_CIPHER_block_size, EVP_CIPHER_key_length, EVP_CIPHER_iv_length, EVP_CIPHER_flags, EVP_CIPHER_mode, EVP_CIPHER_type, EVP_CIPHER_CTX_encrypting, EVP_CIPHER_CTX_nid, EVP_CIPHER_CTX_block_size, EVP_CIPHER_CTX_key_length, EVP_CIPHER_CTX_iv_length, EVP_CIPHER_CTX_tag_length, EVP_CIPHER_CTX_num, EVP_CIPHER_CTX_type, EVP_CIPHER_CTX_mode - EVP cipher routines</p> <h2>SYNOPSIS</h2>
+<pre><code> #include &lt;openssl/evp.h&gt;
+ EVP_CIPHER *EVP_CIPHER_fetch(OSSL_LIB_CTX *ctx, const char *algorithm,
+                              const char *properties);
+ int EVP_CIPHER_up_ref(EVP_CIPHER *cipher);
+ void EVP_CIPHER_free(EVP_CIPHER *cipher);
+ EVP_CIPHER_CTX *EVP_CIPHER_CTX_new(void);
+ int EVP_CIPHER_CTX_reset(EVP_CIPHER_CTX *ctx);
+ void EVP_CIPHER_CTX_free(EVP_CIPHER_CTX *ctx);
+ EVP_CIPHER_CTX *EVP_CIPHER_CTX_dup(const EVP_CIPHER_CTX *in);
+ int EVP_CIPHER_CTX_copy(EVP_CIPHER_CTX *out, const EVP_CIPHER_CTX *in);
+ int EVP_EncryptInit_ex(EVP_CIPHER_CTX *ctx, const EVP_CIPHER *type,
+                        ENGINE *impl, const unsigned char *key, const unsigned char *iv);
+ int EVP_EncryptInit_ex2(EVP_CIPHER_CTX *ctx, const EVP_CIPHER *type,
+                         const unsigned char *key, const unsigned char *iv,
+                         const OSSL_PARAM params[]);
+ int EVP_EncryptUpdate(EVP_CIPHER_CTX *ctx, unsigned char *out,
+                       int *outl, const unsigned char *in, int inl);
+ int EVP_EncryptFinal_ex(EVP_CIPHER_CTX *ctx, unsigned char *out, int *outl);
+ int EVP_DecryptInit_ex(EVP_CIPHER_CTX *ctx, const EVP_CIPHER *type,
+                        ENGINE *impl, const unsigned char *key, const unsigned char *iv);
+ int EVP_DecryptInit_ex2(EVP_CIPHER_CTX *ctx, const EVP_CIPHER *type,
+                         const unsigned char *key, const unsigned char *iv,
+                         const OSSL_PARAM params[]);
+ int EVP_DecryptUpdate(EVP_CIPHER_CTX *ctx, unsigned char *out,
+                       int *outl, const unsigned char *in, int inl);
+ int EVP_DecryptFinal_ex(EVP_CIPHER_CTX *ctx, unsigned char *outm, int *outl);
+ int EVP_CipherInit_ex(EVP_CIPHER_CTX *ctx, const EVP_CIPHER *type,
+                       ENGINE *impl, const unsigned char *key, const unsigned char *iv, int enc);
+ int EVP_CipherInit_ex2(EVP_CIPHER_CTX *ctx, const EVP_CIPHER *type,
+                        const unsigned char *key, const unsigned char *iv,
+                        int enc, const OSSL_PARAM params[]);
+ int EVP_CipherInit_SKEY(EVP_CIPHER_CTX *ctx, const EVP_CIPHER *cipher,
+                         EVP_SKEY *skey, const unsigned char *iv, size_t iv_len,
+                         int enc, const OSSL_PARAM params[]);
+ int EVP_CipherUpdate(EVP_CIPHER_CTX *ctx, unsigned char *out,
+                      int *outl, const unsigned char *in, int inl);
+ int EVP_CipherFinal_ex(EVP_CIPHER_CTX *ctx, unsigned char *outm, int *outl);
+ int EVP_EncryptInit(EVP_CIPHER_CTX *ctx, const EVP_CIPHER *type,
+                     const unsigned char *key, const unsigned char *iv);
+ int EVP_EncryptFinal(EVP_CIPHER_CTX *ctx, unsigned char *out, int *outl);
+ int EVP_DecryptInit(EVP_CIPHER_CTX *ctx, const EVP_CIPHER *type,
+                     const unsigned char *key, const unsigned char *iv);
+ int EVP_DecryptFinal(EVP_CIPHER_CTX *ctx, unsigned char *outm, int *outl);
+ int EVP_CipherInit(EVP_CIPHER_CTX *ctx, const EVP_CIPHER *type,
+                    const unsigned char *key, const unsigned char *iv, int enc);
+ int EVP_CipherFinal(EVP_CIPHER_CTX *ctx, unsigned char *outm, int *outl);
+ int EVP_Cipher(EVP_CIPHER_CTX *ctx, unsigned char *out,
+                const unsigned char *in, unsigned int inl);
+ int EVP_CIPHER_can_pipeline(const EVP_CIPHER *cipher, int enc);
+ int EVP_CipherPipelineEncryptInit(EVP_CIPHER_CTX *ctx,
+                                   const EVP_CIPHER *cipher,
+                                   const unsigned char *key, size_t keylen,
+                                   size_t numpipes,
+                                   const unsigned char **iv, size_t ivlen);
+ int EVP_CipherPipelineDecryptInit(EVP_CIPHER_CTX *ctx,
+                                   const EVP_CIPHER *cipher,
+                                   const unsigned char *key, size_t keylen,
+                                   size_t numpipes,
+                                   const unsigned char **iv, size_t ivlen);
+ int EVP_CipherPipelineUpdate(EVP_CIPHER_CTX *ctx,
+                              unsigned char **out, size_t *outl,
+                              const size_t *outsize,
+                              const unsigned char **in, const size_t *inl);
+ int EVP_CipherPipelineFinal(EVP_CIPHER_CTX *ctx,
+                             unsigned char **outm, size_t *outl,
+                             const size_t *outsize);
+ int EVP_CIPHER_CTX_set_padding(EVP_CIPHER_CTX *x, int padding);
+ int EVP_CIPHER_CTX_set_key_length(EVP_CIPHER_CTX *x, int keylen);
+ int EVP_CIPHER_CTX_ctrl(EVP_CIPHER_CTX *ctx, int cmd, int p1, void *p2);
+ int EVP_CIPHER_CTX_rand_key(EVP_CIPHER_CTX *ctx, unsigned char *key);
+ void EVP_CIPHER_CTX_set_flags(EVP_CIPHER_CTX *ctx, int flags);
+ void EVP_CIPHER_CTX_clear_flags(EVP_CIPHER_CTX *ctx, int flags);
+ int EVP_CIPHER_CTX_test_flags(const EVP_CIPHER_CTX *ctx, int flags);
+ const EVP_CIPHER *EVP_get_cipherbyname(const char *name);
+ const EVP_CIPHER *EVP_get_cipherbynid(int nid);
+ const EVP_CIPHER *EVP_get_cipherbyobj(const ASN1_OBJECT *a);
+ int EVP_CIPHER_get_nid(const EVP_CIPHER *e);
+ int EVP_CIPHER_is_a(const EVP_CIPHER *cipher, const char *name);
+ int EVP_CIPHER_names_do_all(const EVP_CIPHER *cipher,
+                             void (*fn)(const char *name, void *data),
+                             void *data);
+ const char *EVP_CIPHER_get0_name(const EVP_CIPHER *cipher);
+ const char *EVP_CIPHER_get0_description(const EVP_CIPHER *cipher);
+ const OSSL_PROVIDER *EVP_CIPHER_get0_provider(const EVP_CIPHER *cipher);
+ int EVP_CIPHER_get_block_size(const EVP_CIPHER *e);
+ int EVP_CIPHER_get_key_length(const EVP_CIPHER *e);
+ int EVP_CIPHER_get_iv_length(const EVP_CIPHER *e);
+ unsigned long EVP_CIPHER_get_flags(const EVP_CIPHER *e);
+ unsigned long EVP_CIPHER_get_mode(const EVP_CIPHER *e);
+ int EVP_CIPHER_get_type(const EVP_CIPHER *cipher);
+ const EVP_CIPHER *EVP_CIPHER_CTX_get0_cipher(const EVP_CIPHER_CTX *ctx);
+ EVP_CIPHER *EVP_CIPHER_CTX_get1_cipher(const EVP_CIPHER_CTX *ctx);
+ int EVP_CIPHER_CTX_get_nid(const EVP_CIPHER_CTX *ctx);
+ const char *EVP_CIPHER_CTX_get0_name(const EVP_CIPHER_CTX *ctx);
+ int EVP_CIPHER_get_params(EVP_CIPHER *cipher, OSSL_PARAM params[]);
+ int EVP_CIPHER_CTX_set_params(EVP_CIPHER_CTX *ctx, const OSSL_PARAM params[]);
+ int EVP_CIPHER_CTX_get_params(EVP_CIPHER_CTX *ctx, OSSL_PARAM params[]);
+ const OSSL_PARAM *EVP_CIPHER_gettable_params(const EVP_CIPHER *cipher);
+ const OSSL_PARAM *EVP_CIPHER_settable_ctx_params(const EVP_CIPHER *cipher);
+ const OSSL_PARAM *EVP_CIPHER_gettable_ctx_params(const EVP_CIPHER *cipher);
+ const OSSL_PARAM *EVP_CIPHER_CTX_settable_params(EVP_CIPHER_CTX *ctx);
+ const OSSL_PARAM *EVP_CIPHER_CTX_gettable_params(EVP_CIPHER_CTX *ctx);
+ int EVP_CIPHER_CTX_get_block_size(const EVP_CIPHER_CTX *ctx);
+ int EVP_CIPHER_CTX_get_key_length(const EVP_CIPHER_CTX *ctx);
+ int EVP_CIPHER_CTX_get_iv_length(const EVP_CIPHER_CTX *ctx);
+ int EVP_CIPHER_CTX_get_tag_length(const EVP_CIPHER_CTX *ctx);
+ int EVP_CIPHER_CTX_get_type(const EVP_CIPHER_CTX *ctx);
+ int EVP_CIPHER_CTX_get_mode(const EVP_CIPHER_CTX *ctx);
+ int EVP_CIPHER_CTX_get_num(const EVP_CIPHER_CTX *ctx);
+ int EVP_CIPHER_CTX_set_num(EVP_CIPHER_CTX *ctx, int num);
+ int EVP_CIPHER_CTX_is_encrypting(const EVP_CIPHER_CTX *ctx);
+ int EVP_CIPHER_param_to_asn1(EVP_CIPHER_CTX *c, ASN1_TYPE *type);
+ int EVP_CIPHER_asn1_to_param(EVP_CIPHER_CTX *c, ASN1_TYPE *type);
+ void EVP_CIPHER_do_all_provided(OSSL_LIB_CTX *libctx,
+                                 void (*fn)(EVP_CIPHER *cipher, void *arg),
+                                 void *arg);
+ #define EVP_CIPHER_nid EVP_CIPHER_get_nid
+ #define EVP_CIPHER_name EVP_CIPHER_get0_name
+ #define EVP_CIPHER_block_size EVP_CIPHER_get_block_size
+ #define EVP_CIPHER_key_length EVP_CIPHER_get_key_length
+ #define EVP_CIPHER_iv_length EVP_CIPHER_get_iv_length
+ #define EVP_CIPHER_flags EVP_CIPHER_get_flags
+ #define EVP_CIPHER_mode EVP_CIPHER_get_mode
+ #define EVP_CIPHER_type EVP_CIPHER_get_type
+ #define EVP_CIPHER_CTX_encrypting EVP_CIPHER_CTX_is_encrypting
+ #define EVP_CIPHER_CTX_nid EVP_CIPHER_CTX_get_nid
+ #define EVP_CIPHER_CTX_block_size EVP_CIPHER_CTX_get_block_size
+ #define EVP_CIPHER_CTX_key_length EVP_CIPHER_CTX_get_key_length
+ #define EVP_CIPHER_CTX_iv_length EVP_CIPHER_CTX_get_iv_length
+ #define EVP_CIPHER_CTX_tag_length EVP_CIPHER_CTX_get_tag_length
+ #define EVP_CIPHER_CTX_num EVP_CIPHER_CTX_get_num
+ #define EVP_CIPHER_CTX_type EVP_CIPHER_CTX_get_type
+ #define EVP_CIPHER_CTX_mode EVP_CIPHER_CTX_get_mode</code></pre><p>The following function has been deprecated since OpenSSL 3.0, and can be hidden entirely by defining OPENSSL_API_COMPAT with a suitable version value, see openssl_user_macros(7):</p><pre><code> const EVP_CIPHER *EVP_CIPHER_CTX_cipher(const EVP_CIPHER_CTX *ctx);</code></pre><p>The following function has been deprecated since OpenSSL 1.1.0, and can be hidden entirely by defining OPENSSL_API_COMPAT with a suitable version value, see openssl_user_macros(7):</p><pre><code> int EVP_CIPHER_CTX_flags(const EVP_CIPHER_CTX *ctx);</code></pre><h2>DESCRIPTION</h2>
+<p>The EVP cipher routines are a high-level interface to certain symmetric ciphers.</p>
+<p>The <b>EVP_CIPHER</b> type is a structure for cipher method implementation.</p>
+<dl> 
+<dt><b>EVP_CIPHER_fetch()</b></dt> 
+<dd>Fetches the cipher implementation for the given <i>algorithm</i> from any provider offering it, within the criteria given by the <i>properties</i>. See &quot;ALGORITHM FETCHING&quot; in <b>crypto</b>(7) for further information. <p>The returned value must eventually be freed with <b>EVP_CIPHER_free()</b>.</p> <p>Fetched <b>EVP_CIPHER</b> structures are reference counted.</p> </dd> 
+<dt><b>EVP_CIPHER_up_ref()</b></dt> 
+<dd>Increments the reference count for an <b>EVP_CIPHER</b> structure.</dd> 
+<dt><b>EVP_CIPHER_free()</b></dt> 
+<dd>Decrements the reference count for the fetched <b>EVP_CIPHER</b> structure. If the reference count drops to 0 then the structure is freed. If the argument is NULL, nothing is done.</dd> 
+<dt><b>EVP_CIPHER_CTX_new()</b></dt> 
+<dd>Allocates and returns a cipher context.</dd> 
+<dt><b>EVP_CIPHER_CTX_free()</b></dt> 
+<dd>Clears all information from a cipher context and frees any allocated memory associated with it, including <i>ctx</i> itself. This function should be called after all operations using a cipher are complete so sensitive information does not remain in memory. If the argument is NULL, nothing is done.</dd> 
+<dt><b>EVP_CIPHER_CTX_dup()</b></dt> 
+<dd>Can be used to duplicate the cipher state from <i>in</i>. This is useful to avoid multiple <b>EVP_CIPHER_fetch()</b> calls or if large amounts of data are to be fed which only differ in the last few bytes.</dd> 
+<dt><b>EVP_CIPHER_CTX_copy()</b></dt> 
+<dd>Can be used to copy the cipher state from <i>in</i> to <i>out</i>.</dd> 
+<dt><b>EVP_CIPHER_CTX_ctrl()</b></dt> 
+<dd><i>This is a legacy method.</i> <b>EVP_CIPHER_CTX_set_params()</b> and <b>EVP_CIPHER_CTX_get_params()</b> is the mechanism that should be used to set and get parameters that are used by providers. <p>Performs cipher-specific control actions on context <i>ctx</i>. The control command is indicated in <i>cmd</i> and any additional arguments in <i>p1</i> and <i>p2</i>. <b>EVP_CIPHER_CTX_ctrl()</b> must be called after <b>EVP_CipherInit_ex2()</b>. Other restrictions may apply depending on the control type and cipher implementation.</p> <p>If this function happens to be used with a fetched <b>EVP_CIPHER</b>, it will translate the controls that are known to OpenSSL into <b>OSSL_PARAM</b>(3) parameters with keys defined by OpenSSL and call <b>EVP_CIPHER_CTX_get_params()</b> or <b>EVP_CIPHER_CTX_set_params()</b> as is appropriate for each control command.</p> <p>See &quot;CONTROLS&quot; below for more information, including what translations are being done.</p> </dd> 
+<dt><b>EVP_CIPHER_get_params()</b></dt> 
+<dd>Retrieves the requested list of algorithm <i>params</i> from a CIPHER <i>cipher</i>. See &quot;PARAMETERS&quot; below for more information.</dd> 
+<dt><b>EVP_CIPHER_CTX_get_params()</b></dt> 
+<dd>Retrieves the requested list of <i>params</i> from CIPHER context <i>ctx</i>. See &quot;PARAMETERS&quot; below for more information.</dd> 
+<dt><b>EVP_CIPHER_CTX_set_params()</b></dt> 
+<dd>Sets the list of <i>params</i> into a CIPHER context <i>ctx</i>. See &quot;PARAMETERS&quot; below for more information.</dd> 
+<dt><b>EVP_CIPHER_gettable_params()</b></dt> 
+<dd>Get a constant <b>OSSL_PARAM</b>(3) array that describes the retrievable parameters that can be used with <b>EVP_CIPHER_get_params()</b>.</dd> 
+<dt><b>EVP_CIPHER_gettable_ctx_params()</b> and <b>EVP_CIPHER_CTX_gettable_params()</b></dt> 
+<dd>Get a constant <b>OSSL_PARAM</b>(3) array that describes the retrievable parameters that can be used with <b>EVP_CIPHER_CTX_get_params()</b>. <b>EVP_CIPHER_gettable_ctx_params()</b> returns the parameters that can be retrieved from the algorithm, whereas <b>EVP_CIPHER_CTX_gettable_params()</b> returns the parameters that can be retrieved in the context's current state.</dd> 
+<dt><b>EVP_CIPHER_settable_ctx_params()</b> and <b>EVP_CIPHER_CTX_settable_params()</b></dt> 
+<dd>Get a constant <b>OSSL_PARAM</b>(3) array that describes the settable parameters that can be used with <b>EVP_CIPHER_CTX_set_params()</b>. <b>EVP_CIPHER_settable_ctx_params()</b> returns the parameters that can be set from the algorithm, whereas <b>EVP_CIPHER_CTX_settable_params()</b> returns the parameters that can be set in the context's current state.</dd> 
+<dt><b>EVP_EncryptInit_ex2()</b></dt> 
+<dd>Sets up cipher context <i>ctx</i> for encryption with cipher <i>type</i>. <i>ctx</i> <b>MUST NOT</b> be NULL. <i>type</i> is typically supplied by calling <b>EVP_CIPHER_fetch()</b>. <i>type</i> may also be set using legacy functions such as <b>EVP_aes_256_cbc()</b>, but this is not recommended for new applications. <i>key</i> is the symmetric key to use and <i>iv</i> is the IV to use (if necessary), the actual number of bytes used for the key and IV depends on the cipher. The parameters <i>params</i> will be set on the context after initialisation. It is possible to set all parameters to NULL except <i>type</i> in an initial call and supply the remaining parameters in subsequent calls, all of which have <i>type</i> set to NULL. This is done when the default cipher parameters are not appropriate. For <b>EVP_CIPH_GCM_MODE</b> the IV will be generated internally if it is not specified.</dd> 
+<dt><b>EVP_EncryptInit_ex()</b></dt> 
+<dd>This legacy function is the same as <b>EVP_EncryptInit_ex2()</b> except <b>params</b> will be NULL. <i>impl</i> <b>must</b> be NULL.</dd> 
+<dt><b>EVP_EncryptUpdate()</b></dt> 
+<dd>Encrypts <i>inl</i> bytes from the buffer <i>in</i> and writes the encrypted version to <i>out</i>. The pointers <i>out</i> and <i>in</i> may point to the same location, in which case the encryption will be done in-place. However, in-place encryption is guaranteed to work only if the encryption context (<i>ctx</i>) has processed data in multiples of the block size. If the context contains an incomplete data block from previous operations, in-place encryption will fail. <i>ctx</i> <b>MUST NOT</b> be NULL. <p>If <i>out</i> and <i>in</i> point to different locations, the two buffers must be disjoint, otherwise the operation might fail or the outcome might be undefined.</p> <p>This function can be called multiple times to encrypt successive blocks of data. The amount of data written depends on the block alignment of the encrypted data. For most ciphers and modes, the amount of data written can be anything from zero bytes to (inl + cipher_block_size - 1) bytes. For wrap cipher modes, the amount of data written can be anything from zero bytes to (inl rounded up to cipher_block_size + cipher_block_size) bytes. For stream ciphers, the amount of data written can be anything from zero bytes to inl bytes. Thus, the buffer pointed to by <i>out</i> must contain sufficient room for the operation being performed. The actual number of bytes written is placed in <i>outl</i>.</p> <p>If padding is enabled (the default) then <b>EVP_EncryptFinal_ex()</b> encrypts the &quot;final&quot; data, that is any data that remains in a partial block. It uses standard block padding (aka PKCS padding) as described in the NOTES section, below. The encrypted final data is written to <i>out</i> which should have sufficient space for one cipher block. The number of bytes written is placed in <i>outl</i>. After this function is called the encryption operation is finished and no further calls to <b>EVP_EncryptUpdate()</b> should be made.</p> <p>If padding is disabled then <b>EVP_EncryptFinal_ex()</b> will not encrypt any more data and it will return an error if any data remains in a partial block: that is if the total data length is not a multiple of the block size.</p> </dd> 
+<dt><b>EVP_DecryptInit_ex2()</b>, <b>EVP_DecryptInit_ex()</b>, <b>EVP_DecryptUpdate()</b> and <b>EVP_DecryptFinal_ex()</b></dt> 
+<dd>These functions are the corresponding decryption operations. <b>EVP_DecryptFinal()</b> will return an error code if padding is enabled and the final block is not correctly formatted. The parameters and restrictions are identical to the encryption operations. <i>ctx</i> <b>MUST NOT</b> be NULL.</dd> 
+<dt><b>EVP_CipherInit_ex2()</b>, <b>EVP_CipherInit_ex()</b>, <b>EVP_CipherUpdate()</b> and <b>EVP_CipherFinal_ex()</b></dt> 
+<dd>These functions can be used for decryption or encryption. The operation performed depends on the value of the <i>enc</i> parameter. It should be set to 1 for encryption, 0 for decryption and -1 to leave the value unchanged (the actual value of 'enc' being supplied in a previous call).</dd> 
+<dt><b>EVP_CipherInit_SKEY()</b></dt> 
+<dd>This function is similar to <b>EVP_CipherInit_ex2()</b> but accepts a symmetric key object of type <i>EVP_SKEY</i> as a key.</dd> 
+<dt><b>EVP_CIPHER_CTX_reset()</b></dt> 
+<dd>Clears all information from a cipher context and free up any allocated memory associated with it, except the <i>ctx</i> itself. This function should be called anytime <i>ctx</i> is reused by another <b>EVP_CipherInit()</b> / <b>EVP_CipherUpdate()</b> / <b>EVP_CipherFinal()</b> series of calls.</dd> 
+<dt><b>EVP_EncryptInit()</b>, <b>EVP_DecryptInit()</b> and <b>EVP_CipherInit()</b></dt> 
+<dd>Behave in a similar way to <b>EVP_EncryptInit_ex()</b>, <b>EVP_DecryptInit_ex()</b> and <b>EVP_CipherInit_ex()</b> except if the <i>type</i> is not a fetched cipher they use the default implementation of the <i>type</i>.</dd> 
+<dt><b>EVP_EncryptFinal()</b>, <b>EVP_DecryptFinal()</b> and <b>EVP_CipherFinal()</b></dt> 
+<dd>Identical to <b>EVP_EncryptFinal_ex()</b>, <b>EVP_DecryptFinal_ex()</b> and <b>EVP_CipherFinal_ex()</b>. In previous releases they also cleaned up the <i>ctx</i>, but this is no longer done and <b>EVP_CIPHER_CTX_cleanup()</b> must be called to free any context resources.</dd> 
+<dt><b>EVP_Cipher()</b></dt> 
+<dd>Encrypts or decrypts a maximum <i>inl</i> amount of bytes from <i>in</i> and leaves the result in <i>out</i>. <p>For legacy ciphers - If the cipher doesn't have the flag <b>EVP_CIPH_FLAG_CUSTOM_CIPHER</b> set, then <i>inl</i> must be a multiple of <b>EVP_CIPHER_get_block_size()</b>. If it isn't, the result is undefined. If the cipher has that flag set, then <i>inl</i> can be any size.</p> <p>Due to the constraints of the API contract of this function it shouldn't be used in applications, please consider using <b>EVP_CipherUpdate()</b> and <b>EVP_CipherFinal_ex()</b> instead.</p> </dd> 
+<dt><b>EVP_CIPHER_can_pipeline()</b></dt> 
+<dd>This function checks if a <b>EVP_CIPHER</b> fetched using <b>EVP_CIPHER_fetch()</b> supports cipher pipelining. If the cipher supports pipelining, it returns 1, otherwise 0. This function will return 0 for non-fetched ciphers such as <b>EVP_aes_128_gcm()</b>. There are currently no built-in ciphers that support pipelining. <p>Cipher pipelining support allows an application to submit multiple chunks of data in one set of <b>EVP_CipherUpdate()</b>/EVP_CipherFinal calls, thereby allowing the provided implementation to take advantage of parallel computing. This is beneficial for hardware accelerators as pipeline amortizes the latency over multiple chunks.</p> <p>For non-fetched ciphers, <b>EVP_CipherPipelineEncryptInit()</b> or <b>EVP_CipherPipelineDecryptInit()</b> may be directly called, which will perform a fetch and return an error if a pipeline supported implementation is not found.</p> </dd> 
+<dt><b>EVP_CipherPipelineEncryptInit()</b>, <b>EVP_CipherPipelineDecryptInit()</b>, <b>EVP_CipherPipelineUpdate()</b> and <b>EVP_CipherPipelineFinal()</b></dt> 
+<dd>These functions can be used to perform multiple encryption or decryption operations in parallel. <b>EVP_CIPHER_can_pipeline()</b> may be called to check if the cipher supports pipelining. These functions are analogous to <b>EVP_EncryptInit_ex2()</b>, <b>EVP_DecryptInit_ex2()</b>, <b>EVP_CipherUpdate()</b> and <b>EVP_CipherFinal()</b> but take an array of pointers for iv, input and output buffers. <p>The <i>key</i>, of length <i>keylen</i>, is the symmetric key to use. The <i>numpipes</i> parameter specifies the number of parallel operations to perform. The <i>numpipes</i> cannot exceed <b>EVP_MAX_PIPES</b>. The <i>iv</i> parameter is an array of buffer pointers, containing IVs. The array size must be equal to <i>numpipes</i>. The size of each IV buffer must be equal to <i>ivlen</i>. When IV is not provided, <i>iv</i> must be NULL, rather than an array of NULL pointers. The <i>in</i> parameters takes an array of buffer pointers, each pointing to a buffer containing the input data. The buffers can be of different sizes. The <i>inl</i> parameter is an array of size_t, each specifying the size of the corresponding input buffer. The <i>out</i> and <i>outm</i> parameters are arrays of buffer pointers, each pointing to a buffer where the output data will be written. The <i>outsize</i> parameter is an array of size_t, each specifying the size of the corresponding output buffer. The <i>outl</i> parameter is an array of size_t which will be updated with the size of the output data written to the corresponding output buffer. For size requirement of the output buffers, see the description of <b>EVP_CipherUpdate()</b>.</p> <p>The <b>EVP_CipherPipelineUpdate()</b> function can be called multiple times to encrypt successive blocks of data. For AAD data, the <i>out</i>, and <i>outsize</i> parameter should be NULL, rather than an array of NULL pointers.</p> </dd> 
+<dt><b>EVP_get_cipherbyname()</b>, <b>EVP_get_cipherbynid()</b> and <b>EVP_get_cipherbyobj()</b></dt> 
+<dd>Returns an <b>EVP_CIPHER</b> structure when passed a cipher name, a cipher <b>NID</b> or an <b>ASN1_OBJECT</b> structure respectively. <p><b>EVP_get_cipherbyname()</b> will return NULL for algorithms such as &quot;AES-128-SIV&quot;, &quot;AES-128-CBC-CTS&quot; and &quot;CAMELLIA-128-CBC-CTS&quot; which were previously only accessible via low level interfaces.</p> <p>The <b>EVP_get_cipherbyname()</b> function is present for backwards compatibility with OpenSSL prior to version 3 and is different to the <b>EVP_CIPHER_fetch()</b> function since it does not attempt to &quot;fetch&quot; an implementation of the cipher. Additionally, it only knows about ciphers that are built-in to OpenSSL and have an associated NID. Similarly <b>EVP_get_cipherbynid()</b> and <b>EVP_get_cipherbyobj()</b> also return objects without an associated implementation.</p> <p>When the cipher objects returned by these functions are used (such as in a call to <b>EVP_EncryptInit_ex()</b>) an implementation of the cipher will be implicitly fetched from the loaded providers. This fetch could fail if no suitable implementation is available. Use <b>EVP_CIPHER_fetch()</b> instead to explicitly fetch the algorithm and an associated implementation from a provider.</p> <p>See &quot;ALGORITHM FETCHING&quot; in <b>crypto</b>(7) for more information about fetching.</p> <p>The cipher objects returned from these functions do not need to be freed with <b>EVP_CIPHER_free()</b>.</p> </dd> 
+<dt><b>EVP_CIPHER_get_nid()</b> and <b>EVP_CIPHER_CTX_get_nid()</b></dt> 
+<dd>Return the NID of a cipher when passed an <b>EVP_CIPHER</b> or <b>EVP_CIPHER_CTX</b> structure. The actual NID value is an internal value which may not have a corresponding OBJECT IDENTIFIER. NID_undef is returned in the event that the nid is unknown or if the cipher has not been properly initialized via a call to <b>EVP_CipherInit</b>.</dd> 
+<dt><b>EVP_CIPHER_CTX_set_flags()</b>, <b>EVP_CIPHER_CTX_clear_flags()</b> and <b>EVP_CIPHER_CTX_test_flags()</b></dt> 
+<dd>Sets, clears and tests <i>ctx</i> flags. See &quot;FLAGS&quot; below for more information. <p>For provided ciphers <b>EVP_CIPHER_CTX_set_flags()</b> should be called only after the fetched cipher has been assigned to the <i>ctx</i>. It is recommended to use &quot;PARAMETERS&quot; instead.</p> </dd> 
+<dt><b>EVP_CIPHER_CTX_set_padding()</b></dt> 
+<dd>Enables or disables padding. This function should be called after the context is set up for encryption or decryption with <b>EVP_EncryptInit_ex2()</b>, <b>EVP_DecryptInit_ex2()</b>, <b>EVP_CipherInit_ex2()</b>, or <b>EVP_CipherInit_SKEY()</b>. By default encryption operations are padded using standard block padding and the padding is checked and removed when decrypting. If the <i>pad</i> parameter is zero then no padding is performed, the total amount of data encrypted or decrypted must then be a multiple of the block size or an error will occur. <i>x</i> <b>MUST</b> <b>NOT</b> be NULL.</dd> 
+<dt><b>EVP_CIPHER_get_key_length()</b> and <b>EVP_CIPHER_CTX_get_key_length()</b></dt> 
+<dd>Return the key length of a cipher when passed an <b>EVP_CIPHER</b> or <b>EVP_CIPHER_CTX</b> structure. The constant <b>EVP_MAX_KEY_LENGTH</b> is the maximum key length for all ciphers. Note: although <b>EVP_CIPHER_get_key_length()</b> is fixed for a given cipher, the value of <b>EVP_CIPHER_CTX_get_key_length()</b> may be different for variable key length ciphers.</dd> 
+<dt><b>EVP_CIPHER_CTX_set_key_length()</b></dt> 
+<dd>Sets the key length of the cipher context. If the cipher is a fixed length cipher then attempting to set the key length to any value other than the fixed value is an error.</dd> 
+<dt><b>EVP_CIPHER_get_iv_length()</b> and <b>EVP_CIPHER_CTX_get_iv_length()</b></dt> 
+<dd>Return the IV length of a cipher when passed an <b>EVP_CIPHER</b> or <b>EVP_CIPHER_CTX</b>. It will return zero if the cipher does not use an IV, if the cipher has not yet been initialized within the <b>EVP_CIPHER_CTX</b>, or if the passed cipher is NULL. The constant <b>EVP_MAX_IV_LENGTH</b> is the maximum IV length for all ciphers.</dd> 
+<dt><b>EVP_CIPHER_CTX_get_tag_length()</b></dt> 
+<dd>Returns the tag length of an AEAD cipher when passed a <b>EVP_CIPHER_CTX</b>. It will return zero if the cipher does not support a tag. It returns a default value if the tag length has not been set.</dd> 
+<dt><b>EVP_CIPHER_get_block_size()</b> and <b>EVP_CIPHER_CTX_get_block_size()</b></dt> 
+<dd>Return the block size of a cipher when passed an <b>EVP_CIPHER</b> or <b>EVP_CIPHER_CTX</b> structure. The constant <b>EVP_MAX_BLOCK_LENGTH</b> is also the maximum block length for all ciphers. A value of 0 is returned if, with <b>EVP_CIPHER_get_block_size()</b>, the cipher <i>e</i> is NULL, or, with <b>EVP_CIPHER_CTX_get_block_size()</b>, the context <i>ctx</i> is NULL or has not been properly initialized with a call to <b>EVP_CipherInit</b>.</dd> 
+<dt><b>EVP_CIPHER_get_type()</b> and <b>EVP_CIPHER_CTX_get_type()</b></dt> 
+<dd>Return the type of the passed cipher or context. This &quot;type&quot; is the actual NID of the cipher OBJECT IDENTIFIER and as such it ignores the cipher parameters (40 bit RC2 and 128 bit RC2 have the same NID). If the cipher does not have an object identifier or does not have ASN1 support this function will return <b>NID_undef</b>.</dd> 
+<dt><b>EVP_CIPHER_is_a()</b></dt> 
+<dd>Returns 1 if <i>cipher</i> is an implementation of an algorithm that's identifiable with <i>name</i>, otherwise 0. If <i>cipher</i> is a legacy cipher (it's the return value from the likes of <b>EVP_aes128()</b> rather than the result of an <b>EVP_CIPHER_fetch()</b>), only cipher names registered with the default library context (see <b>OSSL_LIB_CTX</b>(3)) will be considered.</dd> 
+<dt><b>EVP_CIPHER_get0_name()</b> and <b>EVP_CIPHER_CTX_get0_name()</b></dt> 
+<dd>Return the name of the passed cipher or context. For fetched ciphers with multiple names, only one of them is returned. See also <b>EVP_CIPHER_names_do_all()</b>. <i>cipher</i> <b>MUST NOT</b> be NULL.</dd> 
+<dt><b>EVP_CIPHER_names_do_all()</b></dt> 
+<dd>Traverses all names for the <i>cipher</i>, and calls <i>fn</i> with each name and <i>data</i>. This is only useful with fetched <b>EVP_CIPHER</b>s.</dd> 
+<dt><b>EVP_CIPHER_get0_description()</b></dt> 
+<dd>Returns a description of the cipher, meant for display and human consumption. The description is at the discretion of the cipher implementation.</dd> 
+<dt><b>EVP_CIPHER_get0_provider()</b></dt> 
+<dd>Returns an <b>OSSL_PROVIDER</b> pointer to the provider that implements the given <b>EVP_CIPHER</b>.</dd> 
+<dt><b>EVP_CIPHER_CTX_get0_cipher()</b></dt> 
+<dd>Returns the <b>EVP_CIPHER</b> structure when passed an <b>EVP_CIPHER_CTX</b> structure. <b>EVP_CIPHER_CTX_get1_cipher()</b> is the same except the ownership is passed to the caller. Both functions return NULL on error.</dd> 
+<dt><b>EVP_CIPHER_get_mode()</b> and <b>EVP_CIPHER_CTX_get_mode()</b></dt> 
+<dd>Return the block cipher mode: EVP_CIPH_ECB_MODE, EVP_CIPH_CBC_MODE, EVP_CIPH_CFB_MODE, EVP_CIPH_OFB_MODE, EVP_CIPH_CTR_MODE, EVP_CIPH_GCM_MODE, EVP_CIPH_CCM_MODE, EVP_CIPH_XTS_MODE, EVP_CIPH_WRAP_MODE, EVP_CIPH_OCB_MODE or EVP_CIPH_SIV_MODE. If the cipher is a stream cipher then EVP_CIPH_STREAM_CIPHER is returned.</dd> 
+<dt><b>EVP_CIPHER_get_flags()</b></dt> 
+<dd>Returns any flags associated with the cipher. See &quot;FLAGS&quot; for a list of currently defined flags.</dd> 
+<dt><b>EVP_CIPHER_CTX_get_num()</b> and <b>EVP_CIPHER_CTX_set_num()</b></dt> 
+<dd>Gets or sets the cipher specific &quot;num&quot; parameter for the associated <i>ctx</i>. Built-in ciphers typically use this to track how much of the current underlying block has been &quot;used&quot; already.</dd> 
+<dt><b>EVP_CIPHER_CTX_is_encrypting()</b></dt> 
+<dd>Reports whether the <i>ctx</i> is being used for encryption or decryption.</dd> 
+<dt><b>EVP_CIPHER_CTX_flags()</b></dt> 
+<dd>A deprecated macro calling &quot;EVP_CIPHER_get_flags(EVP_CIPHER_CTX_get0_cipher(ctx))&quot;. Do not use.</dd> 
+<dt><b>EVP_CIPHER_param_to_asn1()</b></dt> 
+<dd>Sets the AlgorithmIdentifier &quot;parameter&quot; based on the passed cipher. This will typically include any parameters and an IV. The cipher IV (if any) must be set when this call is made. This call should be made before the cipher is actually &quot;used&quot; (before any <b>EVP_EncryptUpdate()</b>, <b>EVP_DecryptUpdate()</b> calls for example). This function may fail if the cipher does not have any ASN1 support, or if an uninitialized cipher is passed to it.</dd> 
+<dt><b>EVP_CIPHER_asn1_to_param()</b></dt> 
+<dd>Sets the cipher parameters based on an ASN1 AlgorithmIdentifier &quot;parameter&quot;. The precise effect depends on the cipher. In the case of <b>RC2</b>, for example, it will set the IV and effective key length. This function should be called after the base cipher type is set but before the key is set. For example <b>EVP_CipherInit()</b> will be called with the IV and key set to NULL, <b>EVP_CIPHER_asn1_to_param()</b> will be called and finally <b>EVP_CipherInit()</b> again with all parameters except the key set to NULL. It is possible for this function to fail if the cipher does not have any ASN1 support or the parameters cannot be set (for example the RC2 effective key length is not supported.</dd> 
+<dt><b>EVP_CIPHER_CTX_rand_key()</b></dt> 
+<dd>Generates a random key of the appropriate length based on the cipher context. The <b>EVP_CIPHER</b> can provide its own random key generation routine to support keys of a specific form. <i>key</i> must point to a buffer at least as big as the value returned by <b>EVP_CIPHER_CTX_get_key_length()</b>.</dd> 
+<dt><b>EVP_CIPHER_do_all_provided()</b></dt> 
+<dd>Traverses all ciphers implemented by all activated providers in the given library context <i>libctx</i>, and for each of the implementations, calls the given function <i>fn</i> with the implementation method and the given <i>arg</i> as argument.</dd>
+</dl> <h2>PARAMETERS</h2>
+<p>See <b>OSSL_PARAM</b>(3) for information about passing parameters.</p> <h3>Gettable EVP_CIPHER parameters</h3>
+<p>When <b>EVP_CIPHER_fetch()</b> is called it internally calls <b>EVP_CIPHER_get_params()</b> and caches the results.</p>
+<p><b>EVP_CIPHER_get_params()</b> can be used with the following <b>OSSL_PARAM</b>(3) keys:</p>
+<dl> 
+<dt>&quot;mode&quot; (<b>OSSL_CIPHER_PARAM_MODE</b>) &lt;unsigned integer&gt;</dt> 
+<dd>Gets the mode for the associated cipher algorithm <i>cipher</i>. See &quot;<b>EVP_CIPHER_get_mode()</b> and <b>EVP_CIPHER_CTX_get_mode()</b>&quot; for a list of valid modes. Use <b>EVP_CIPHER_get_mode()</b> to retrieve the cached value.</dd> 
+<dt>&quot;keylen&quot; (<b>OSSL_CIPHER_PARAM_KEYLEN</b>) &lt;unsigned integer&gt;</dt> 
+<dd>Gets the key length for the associated cipher algorithm <i>cipher</i>. Use <b>EVP_CIPHER_get_key_length()</b> to retrieve the cached value.</dd> 
+<dt>&quot;ivlen&quot; (<b>OSSL_CIPHER_PARAM_IVLEN</b>) &lt;unsigned integer&gt;</dt> 
+<dd>Gets the IV length for the associated cipher algorithm <i>cipher</i>. Use <b>EVP_CIPHER_get_iv_length()</b> to retrieve the cached value.</dd> 
+<dt>&quot;blocksize&quot; (<b>OSSL_CIPHER_PARAM_BLOCK_SIZE</b>) &lt;unsigned integer&gt;</dt> 
+<dd>Gets the block size for the associated cipher algorithm <i>cipher</i>. The block size should be 1 for stream ciphers. Note that the block size for a cipher may be different to the block size for the underlying encryption/decryption primitive. For example AES in CTR mode has a block size of 1 (because it operates like a stream cipher), even though AES has a block size of 16. Use <b>EVP_CIPHER_get_block_size()</b> to retrieve the cached value.</dd> 
+<dt>&quot;aead&quot; (<b>OSSL_CIPHER_PARAM_AEAD</b>) &lt;integer&gt;</dt> 
+<dd>Gets 1 if this is an AEAD cipher algorithm, otherwise it gets 0. Use (EVP_CIPHER_get_flags(cipher) &amp; EVP_CIPH_FLAG_AEAD_CIPHER) to retrieve the cached value.</dd> 
+<dt>&quot;custom-iv&quot; (<b>OSSL_CIPHER_PARAM_CUSTOM_IV</b>) &lt;integer&gt;</dt> 
+<dd>Gets 1 if the cipher algorithm <i>cipher</i> has a custom IV, otherwise it gets 0. Storing and initializing the IV is left entirely to the implementation, if a custom IV is used. Use (EVP_CIPHER_get_flags(cipher) &amp; EVP_CIPH_CUSTOM_IV) to retrieve the cached value.</dd> 
+<dt>&quot;cts&quot; (<b>OSSL_CIPHER_PARAM_CTS</b>) &lt;integer&gt;</dt> 
+<dd>Gets 1 if the cipher algorithm <i>cipher</i> uses ciphertext stealing, otherwise it gets 0. This is currently used to indicate that the cipher is a one shot that only allows a single call to <b>EVP_CipherUpdate()</b>. Use (EVP_CIPHER_get_flags(cipher) &amp; EVP_CIPH_FLAG_CTS) to retrieve the cached value.</dd> 
+<dt>&quot;tls-multi&quot; (<b>OSSL_CIPHER_PARAM_TLS1_MULTIBLOCK</b>) &lt;integer&gt;</dt> 
+<dd>Gets 1 if the cipher algorithm <i>cipher</i> supports interleaving of crypto blocks, otherwise it gets 0. The interleaving is an optimization only applicable to certain TLS ciphers. Use (EVP_CIPHER_get_flags(cipher) &amp; EVP_CIPH_FLAG_TLS1_1_MULTIBLOCK) to retrieve the cached value.</dd> 
+<dt>&quot;has-randkey&quot; (<b>OSSL_CIPHER_PARAM_HAS_RANDKEY</b>) &lt;integer&gt;</dt> 
+<dd>Gets 1 if the cipher algorithm <i>cipher</i> supports the gettable EVP_CIPHER_CTX parameter <b>OSSL_CIPHER_PARAM_RANDOM_KEY</b>. Only DES and 3DES set this to 1, all other OpenSSL ciphers return 0.</dd> 
+<dt>&quot;encrypt-then-mac&quot; (<b>OSSL_CIPHER_PARAM_ENCRYPT_THEN_MAC</b>) &lt;integer&gt;</dt> 
+<dd>Gets 1 if the cipher algorithm <i>cipher</i> supports TLS Encrypt-then-MAC, otherwise it gets 0.</dd> 
+<dt>&quot;decrypt-only&quot; (<b>OSSL_CIPHER_PARAM_DECRYPT_ONLY) &lt;integer</b></dt> 
+<dd>Gets 1 if the cipher algorithm <i>cipher</i> implementation supports only the decryption operation such as the 3DES ciphers in the fips provider. Otherwise gets 0 or the parameter might not be present at all.</dd>
+</dl> <h3>Gettable and Settable EVP_CIPHER_CTX parameters</h3>
+<p>The following <b>OSSL_PARAM</b>(3) keys can be used with both <b>EVP_CIPHER_CTX_get_params()</b> and <b>EVP_CIPHER_CTX_set_params()</b>.</p>
+<dl> 
+<dt>&quot;padding&quot; (<b>OSSL_CIPHER_PARAM_PADDING</b>) &lt;unsigned integer&gt;</dt> 
+<dd>Gets or sets the padding mode for the cipher context <i>ctx</i>. Padding is enabled if the value is 1, and disabled if the value is 0. See also <b>EVP_CIPHER_CTX_set_padding()</b>.</dd> 
+<dt>&quot;num&quot; (<b>OSSL_CIPHER_PARAM_NUM</b>) &lt;unsigned integer&gt;</dt> 
+<dd>Gets or sets the cipher specific &quot;num&quot; parameter for the cipher context <i>ctx</i>. Built-in ciphers typically use this to track how much of the current underlying block has been &quot;used&quot; already. See also <b>EVP_CIPHER_CTX_get_num()</b> and <b>EVP_CIPHER_CTX_set_num()</b>.</dd> 
+<dt>&quot;keylen&quot; (<b>OSSL_CIPHER_PARAM_KEYLEN</b>) &lt;unsigned integer&gt;</dt> 
+<dd>Gets or sets the key length for the cipher context <i>ctx</i>. The length of the &quot;keylen&quot; parameter should not exceed that of a <b>size_t</b>. See also <b>EVP_CIPHER_CTX_get_key_length()</b> and <b>EVP_CIPHER_CTX_set_key_length()</b>.</dd> 
+<dt>&quot;tag&quot; (<b>OSSL_CIPHER_PARAM_AEAD_TAG</b>) &lt;octet string&gt;</dt> 
+<dd>Gets or sets the AEAD tag for the associated cipher context <i>ctx</i>. See &quot;AEAD INTERFACE&quot; in <b>EVP_EncryptInit</b>(3).</dd> 
+<dt>&quot;pipeline-tag&quot; (<b>OSSL_CIPHER_PARAM_PIPELINE_AEAD_TAG</b>) &lt;octet ptr&gt;</dt> 
+<dd>Gets or sets the AEAD tag when using cipher pipelining. The pointer must point to an array of buffers, where the aead tag will be read from or written to. The array size must be equal to <i>numpipes</i> used in <b>EVP_CipherPipelineEncryptInit()</b> or <b>EVP_CipherPipelineDecryptInit()</b>.</dd> 
+<dt>&quot;keybits&quot; (<b>OSSL_CIPHER_PARAM_RC2_KEYBITS</b>) &lt;unsigned integer&gt;</dt> 
+<dd>Gets or sets the effective keybits used for a RC2 cipher. The length of the &quot;keybits&quot; parameter should not exceed that of a <b>size_t</b>.</dd> 
+<dt>&quot;rounds&quot; (<b>OSSL_CIPHER_PARAM_ROUNDS</b>) &lt;unsigned integer&gt;</dt> 
+<dd>Gets or sets the number of rounds to be used for a cipher. This is used by the RC5 cipher.</dd> 
+<dt>&quot;algorithm-id&quot; (<b>OSSL_CIPHER_PARAM_ALGORITHM_ID</b>) &lt;octet string&gt;</dt> 
+<dd>Used to get the DER encoded AlgorithmIdentifier from the cipher implementation. Functions like <b>EVP_PKEY_CTX_get_algor</b>(3) use this parameter.</dd> 
+<dt>&quot;algorithm-id-params&quot; (<b>OSSL_CIPHER_PARAM_ALGORITHM_ID_PARAMS</b>) &lt;octet string&gt;</dt> 
+<dd>Used to pass the DER encoded AlgorithmIdentifier parameter to or from the cipher implementation. Functions like <b>EVP_CIPHER_CTX_set_algor_params</b>(3) and <b>EVP_CIPHER_CTX_get_algor_params</b>(3) use this parameter.</dd> 
+<dt>&quot;alg_id_params&quot; (<b>OSSL_CIPHER_PARAM_ALGORITHM_ID_PARAMS_OLD</b>) &lt;octet string&gt;</dt> 
+<dd>An deprecated alias for &quot;algorithm-id-params&quot;, only used by <b>EVP_CIPHER_param_to_asn1</b>(3) and <b>EVP_CIPHER_asn1_to_param</b>(3).</dd> 
+<dt>&quot;cts_mode&quot; (<b>OSSL_CIPHER_PARAM_CTS_MODE</b>) &lt;UTF8 string&gt;</dt> 
+<dd>Gets or sets the cipher text stealing mode. For all modes the output size is the same as the input size. The input length must be greater than or equal to the block size. (The block size for AES and CAMELLIA is 16 bytes). <p>Valid values for the mode are:</p> </dd>
+</dl> <dl> 
+<dt>&quot;CS1&quot;</dt> 
+<dd>The NIST variant of cipher text stealing. For input lengths that are multiples of the block size it is equivalent to using a &quot;AES-XXX-CBC&quot; or &quot;CAMELLIA-XXX-CBC&quot; cipher otherwise the second last cipher text block is a partial block.</dd> 
+<dt>&quot;CS2&quot;</dt> 
+<dd>For input lengths that are multiples of the block size it is equivalent to using a &quot;AES-XXX-CBC&quot; or &quot;CAMELLIA-XXX-CBC&quot; cipher, otherwise it is the same as &quot;CS3&quot; mode.</dd> 
+<dt>&quot;CS3&quot;</dt> 
+<dd>The Kerberos5 variant of cipher text stealing which always swaps the last cipher text block with the previous block (which may be a partial or full block depending on the input length). If the input length is exactly one full block then this is equivalent to using a &quot;AES-XXX-CBC&quot; or &quot;CAMELLIA-XXX-CBC&quot; cipher.</dd>
+</dl> <p>The default is &quot;CS1&quot;. This is only supported for &quot;AES-128-CBC-CTS&quot;, &quot;AES-192-CBC-CTS&quot;, &quot;AES-256-CBC-CTS&quot;, &quot;CAMELLIA-128-CBC-CTS&quot;, &quot;CAMELLIA-192-CBC-CTS&quot; and &quot;CAMELLIA-256-CBC-CTS&quot;.</p> <dl> 
+<dt>&quot;tls1multi_interleave&quot; (<b>OSSL_CIPHER_PARAM_TLS1_MULTIBLOCK_INTERLEAVE</b>) &lt;unsigned integer&gt;</dt> 
+<dd>Sets or gets the number of records being sent in one go for a tls1 multiblock cipher operation (either 4 or 8 records).</dd>
+</dl> <h3>Gettable EVP_CIPHER_CTX parameters</h3>
+<p>The following <b>OSSL_PARAM</b>(3) keys can be used with <b>EVP_CIPHER_CTX_get_params()</b>:</p>
+<dl> 
+<dt>&quot;ivlen&quot; (<b>OSSL_CIPHER_PARAM_IVLEN</b> and &lt;<b>OSSL_CIPHER_PARAM_AEAD_IVLEN</b>) &lt;unsigned integer&gt;</dt> 
+<dd>Gets the IV length for the cipher context <i>ctx</i>. The length of the &quot;ivlen&quot; parameter should not exceed that of a <b>size_t</b>. See also <b>EVP_CIPHER_CTX_get_iv_length()</b>.</dd> 
+<dt>&quot;iv&quot; (<b>OSSL_CIPHER_PARAM_IV</b>) &lt;octet string OR octet ptr&gt;</dt> 
+<dd>Gets the IV used to initialize the associated cipher context <i>ctx</i>. See also <b>EVP_CIPHER_CTX_get_original_iv()</b>.</dd> 
+<dt>&quot;updated-iv&quot; (<b>OSSL_CIPHER_PARAM_UPDATED_IV</b>) &lt;octet string OR octet ptr&gt;</dt> 
+<dd>Gets the updated pseudo-IV state for the associated cipher context, e.g., the previous ciphertext block for CBC mode or the iteratively encrypted IV value for OFB mode. Note that octet pointer access is deprecated and is provided only for backwards compatibility with historical libcrypto APIs. See also <b>EVP_CIPHER_CTX_get_updated_iv()</b>.</dd> 
+<dt>&quot;randkey&quot; (<b>OSSL_CIPHER_PARAM_RANDOM_KEY</b>) &lt;octet string&gt;</dt> 
+<dd>Gets an implementation specific randomly generated key for the associated cipher context <i>ctx</i>. This is currently only supported by DES and 3DES (which set the key to odd parity).</dd> 
+<dt>&quot;taglen&quot; (<b>OSSL_CIPHER_PARAM_AEAD_TAGLEN</b>) &lt;unsigned integer&gt;</dt> 
+<dd>Gets the tag length to be used for an AEAD cipher for the associated cipher context <i>ctx</i>. It gets a default value if it has not been set. The length of the &quot;taglen&quot; parameter should not exceed that of a <b>size_t</b>. See also <b>EVP_CIPHER_CTX_get_tag_length()</b>.</dd> 
+<dt>&quot;tlsaadpad&quot; (<b>OSSL_CIPHER_PARAM_AEAD_TLS1_AAD_PAD</b>) &lt;unsigned integer&gt;</dt> 
+<dd>Gets the length of the tag that will be added to a TLS record for the AEAD tag for the associated cipher context <i>ctx</i>. The length of the &quot;tlsaadpad&quot; parameter should not exceed that of a <b>size_t</b>.</dd> 
+<dt>&quot;tlsivgen&quot; (<b>OSSL_CIPHER_PARAM_AEAD_TLS1_GET_IV_GEN</b>) &lt;octet string&gt;</dt> 
+<dd>Gets the invocation field generated for encryption. Can only be called after &quot;tlsivfixed&quot; is set. This is only used for GCM mode.</dd> 
+<dt>&quot;tls1multi_enclen&quot; (<b>OSSL_CIPHER_PARAM_TLS1_MULTIBLOCK_ENC_LEN</b>) &lt;unsigned integer&gt;</dt> 
+<dd>Get the total length of the record returned from the &quot;tls1multi_enc&quot; operation.</dd> 
+<dt>&quot;tls1multi_maxbufsz&quot; (<b>OSSL_CIPHER_PARAM_TLS1_MULTIBLOCK_MAX_BUFSIZE</b>) &lt;unsigned integer&gt;</dt> 
+<dd>Gets the maximum record length for a TLS1 multiblock cipher operation. The length of the &quot;tls1multi_maxbufsz&quot; parameter should not exceed that of a <b>size_t</b>.</dd> 
+<dt>&quot;tls1multi_aadpacklen&quot; (<b>OSSL_CIPHER_PARAM_TLS1_MULTIBLOCK_AAD_PACKLEN</b>) &lt;unsigned integer&gt;</dt> 
+<dd>Gets the result of running the &quot;tls1multi_aad&quot; operation.</dd> 
+<dt>&quot;tls-mac&quot; (<b>OSSL_CIPHER_PARAM_TLS_MAC</b>) &lt;octet ptr&gt;</dt> 
+<dd>Used to pass the TLS MAC data.</dd> 
+<dt>&quot;fips-indicator&quot; (<b>OSSL_CIPHER_PARAM_FIPS_APPROVED_INDICATOR</b>) &lt;integer&gt;</dt> 
+<dd>This option is used by the OpenSSL FIPS provider. <p>A getter that returns 1 if the operation is FIPS approved, or 0 otherwise. This may be used after calling a cipher final operation such as <b>EVP_EncryptFinal_ex()</b>. It may return 0 if the &quot;encrypt-check&quot; option is set to 0. For GCM encryption it also returns 0 if the IV was supplied externally instead of being generated by the FIPS provider. The separate &quot;iv-generated&quot; parameter reports the IV source directly, but callers can use &quot;fips-indicator&quot; to determine the overall approval status. For GCM encryption and decryption, tag lengths other than 4, 8, or 12 through 16 bytes also cause this indicator to return 0.</p> </dd> 
+<dt>&quot;iv-generated&quot; (<b>OSSL_CIPHER_PARAM_AEAD_IV_GENERATED</b>) &lt;unsigned integer&gt;</dt> 
+<dd>An indicator that returns 1 if an IV was generated internally during encryption, or 0 otherwise. This may be used by GCM ciphers after calling a cipher final operation such as <b>EVP_EncryptFinal_ex()</b>. GCM should generate an IV internally if the IV is not specified during a cipher initialisation call such as <b>EVP_CipherInit_ex()</b>. See FIPS 140-3 IG C.H for information related to IV requirements.</dd>
+</dl> <h3>Settable EVP_CIPHER_CTX parameters</h3>
+<p>The following <b>OSSL_PARAM</b>(3) keys can be used with <b>EVP_CIPHER_CTX_set_params()</b>:</p>
+<dl> 
+<dt>&quot;mackey&quot; (<b>OSSL_CIPHER_PARAM_AEAD_MAC_KEY</b>) &lt;octet string&gt;</dt> 
+<dd>Sets the MAC key used by composite AEAD ciphers such as AES-CBC-HMAC-SHA256.</dd> 
+<dt>&quot;speed&quot; (<b>OSSL_CIPHER_PARAM_SPEED</b>) &lt;unsigned integer&gt;</dt> 
+<dd>Sets the speed option for the associated cipher context. This is only supported by AES SIV ciphers which disallow multiple operations by default. Setting &quot;speed&quot; to 1 allows another encrypt or decrypt operation to be performed. This is used for performance testing.</dd> 
+<dt>&quot;use-bits&quot; (<b>OSSL_CIPHER_PARAM_USE_BITS</b>) &lt;unsigned integer&gt;</dt> 
+<dd>Determines if the input length <i>inl</i> passed to <b>EVP_EncryptUpdate()</b>, <b>EVP_DecryptUpdate()</b> and <b>EVP_CipherUpdate()</b> is the number of bits or number of bytes. Setting &quot;use-bits&quot; to 1 uses bits. The default is in bytes. This is only used for <b>CFB1</b> ciphers. <p>This can be set using EVP_CIPHER_CTX_set_flags(ctx, EVP_CIPH_FLAG_LENGTH_BITS).</p> </dd> 
+<dt>&quot;tls-version&quot; (<b>OSSL_CIPHER_PARAM_TLS_VERSION</b>) &lt;integer&gt;</dt> 
+<dd>Sets the TLS version.</dd> 
+<dt>&quot;tls-mac-size&quot; (<b>OSSL_CIPHER_PARAM_TLS_MAC_SIZE</b>) &lt;unsigned integer&gt;</dt> 
+<dd>Set the TLS MAC size.</dd> 
+<dt>&quot;tlsaad&quot; (<b>OSSL_CIPHER_PARAM_AEAD_TLS1_AAD</b>) &lt;octet string&gt;</dt> 
+<dd>Sets TLSv1.2 AAD information for the associated cipher context <i>ctx</i>. TLSv1.2 AAD information is always 13 bytes in length and is as defined for the &quot;additional_data&quot; field described in section 6.2.3.3 of RFC5246.</dd> 
+<dt>&quot;tlsivfixed&quot; (<b>OSSL_CIPHER_PARAM_AEAD_TLS1_IV_FIXED</b>) &lt;octet string&gt;</dt> 
+<dd>Sets the fixed portion of an IV for an AEAD cipher used in a TLS record encryption/ decryption for the associated cipher context. TLS record encryption/decryption always occurs &quot;in place&quot; so that the input and output buffers are always the same memory location. AEAD IVs in TLSv1.2 consist of an implicit &quot;fixed&quot; part and an explicit part that varies with every record. Setting a TLS fixed IV changes a cipher to encrypt/decrypt TLS records. TLS records are encrypted/decrypted using a single OSSL_FUNC_cipher_cipher call per record. For a record decryption the first bytes of the input buffer will be the explicit part of the IV and the final bytes of the input buffer will be the AEAD tag. The length of the explicit part of the IV and the tag length will depend on the cipher in use and will be defined in the RFC for the relevant ciphersuite. In order to allow for &quot;in place&quot; decryption the plaintext output should be written to the same location in the output buffer that the ciphertext payload was read from, i.e. immediately after the explicit IV. <p>When encrypting a record the first bytes of the input buffer should be empty to allow space for the explicit IV, as will the final bytes where the tag will be written. The length of the input buffer will include the length of the explicit IV, the payload, and the tag bytes. The cipher implementation should generate the explicit IV and write it to the beginning of the output buffer, do &quot;in place&quot; encryption of the payload and write that to the output buffer, and finally add the tag onto the end of the output buffer.</p> <p>Whether encrypting or decrypting the value written to <i>*outl</i> in the OSSL_FUNC_cipher_cipher call should be the length of the payload excluding the explicit IV length and the tag length.</p> </dd> 
+<dt>&quot;tlsivinv&quot; (<b>OSSL_CIPHER_PARAM_AEAD_TLS1_SET_IV_INV</b>) &lt;octet string&gt;</dt> 
+<dd>Sets the invocation field used for decryption. Can only be called after &quot;tlsivfixed&quot; is set. This is only used for GCM mode.</dd> 
+<dt>&quot;tls1multi_enc&quot; (<b>OSSL_CIPHER_PARAM_TLS1_MULTIBLOCK_ENC</b>) &lt;octet string&gt;</dt> 
+<dd>Triggers a multiblock TLS1 encrypt operation for a TLS1 aware cipher that supports sending 4 or 8 records in one go. The cipher performs both the MAC and encrypt stages and constructs the record headers itself. &quot;tls1multi_enc&quot; supplies the output buffer for the encrypt operation, &quot;tls1multi_encin&quot; &amp; &quot;tls1multi_interleave&quot; must also be set in order to supply values to the encrypt operation.</dd> 
+<dt>&quot;tls1multi_encin&quot; (<b>OSSL_CIPHER_PARAM_TLS1_MULTIBLOCK_ENC_IN</b>) &lt;octet string&gt;</dt> 
+<dd>Supplies the data to encrypt for a TLS1 multiblock cipher operation.</dd> 
+<dt>&quot;tls1multi_maxsndfrag&quot; (<b>OSSL_CIPHER_PARAM_TLS1_MULTIBLOCK_MAX_SEND_FRAGMENT</b>) &lt;unsigned integer&gt;</dt> 
+<dd>Sets the maximum send fragment size for a TLS1 multiblock cipher operation. It must be set before using &quot;tls1multi_maxbufsz&quot;. The length of the &quot;tls1multi_maxsndfrag&quot; parameter should not exceed that of a <b>size_t</b>.</dd> 
+<dt>&quot;tls1multi_aad&quot; (<b>OSSL_CIPHER_PARAM_TLS1_MULTIBLOCK_AAD</b>) &lt;octet string&gt;</dt> 
+<dd>Sets the authenticated additional data used by a TLS1 multiblock cipher operation. The supplied data consists of 13 bytes of record data containing: Bytes 0-7: The sequence number of the first record Byte 8: The record type Byte 9-10: The protocol version Byte 11-12: Input length (Always 0) <p>&quot;tls1multi_interleave&quot; must also be set for this operation.</p> </dd> 
+<dt>&quot;xts_standard&quot; (<b>OSSL_CIPHER_PARAM_XTS_STANDARD</b>) &lt;UTF8 string&gt;</dt> 
+<dd>Sets the XTS standard to use with SM4-XTS algorithm. XTS mode has two implementations, one is standardized in IEEE Std. 1619-2007 and has been widely used (e.g., XTS AES), the other is proposed recently (GB/T 17964-2021 implemented in May 2022) and is currently only used in SM4. <p>The main difference between them is the multiplication by the primitive element α to calculate the tweak values. The IEEE Std 1619-2007 noted that the multiplication &quot;is a left shift of each byte by one bit with carry propagating from one byte to the next one&quot;, which means that in each byte, the leftmost bit is the most significant bit. But in GB/T 17964-2021, the rightmost bit is the most significant bit, thus the multiplication becomes a right shift of each byte by one bit with carry propagating from one byte to the next one.</p> <p>Valid values for the mode are:</p> </dd>
+</dl> <dl> 
+<dt>&quot;GB&quot;</dt> 
+<dd>The GB/T 17964-2021 variant of SM4-XTS algorithm.</dd> 
+<dt>&quot;IEEE&quot;</dt> 
+<dd>The IEEE Std. 1619-2007 variant of SM4-XTS algorithm.</dd>
+</dl> <p>The default value is &quot;GB&quot;.</p> <dl> 
+<dt>&quot;encrypt-check&quot; (<b>OSSL_CIPHER_PARAM_FIPS_ENCRYPT_CHECK</b>) &lt;integer&gt;</dt> 
+<dd>This option is used by the OpenSSL FIPS provider. <p>If required this parameter should be set early via an cipher encrypt init function such as <b>EVP_EncryptInit_ex2()</b>. The default value of 1 causes an error when an encryption operation is triggered. Setting this to 0 will ignore the error and set the approved &quot;fips-indicator&quot; to 0. This option breaks FIPS compliance if it causes the approved &quot;fips-indicator&quot; to return 0.</p> </dd>
+</dl> <h2>CONTROLS</h2>
+<p>The Mappings from <b>EVP_CIPHER_CTX_ctrl()</b> identifiers to PARAMETERS are listed in the following section. See the &quot;PARAMETERS&quot; section for more details.</p>
+<p><b>EVP_CIPHER_CTX_ctrl()</b> can be used to send the following standard controls:</p>
+<dl> 
+<dt>EVP_CTRL_AEAD_SET_IVLEN and EVP_CTRL_GET_IVLEN</dt> 
+<dd>When used with a fetched <b>EVP_CIPHER</b>, <b>EVP_CIPHER_CTX_set_params()</b> and <b>EVP_CIPHER_CTX_get_params()</b> get called with an <b>OSSL_PARAM</b>(3) item with the key &quot;ivlen&quot; (<b>OSSL_CIPHER_PARAM_IVLEN</b>).</dd> 
+<dt>EVP_CTRL_AEAD_SET_IV_FIXED</dt> 
+<dd>When used with a fetched <b>EVP_CIPHER</b>, <b>EVP_CIPHER_CTX_set_params()</b> gets called with an <b>OSSL_PARAM</b>(3) item with the key &quot;tlsivfixed&quot; (<b>OSSL_CIPHER_PARAM_AEAD_TLS1_IV_FIXED</b>).</dd> 
+<dt>EVP_CTRL_AEAD_SET_MAC_KEY</dt> 
+<dd>When used with a fetched <b>EVP_CIPHER</b>, <b>EVP_CIPHER_CTX_set_params()</b> gets called with an <b>OSSL_PARAM</b>(3) item with the key &quot;mackey&quot; (<b>OSSL_CIPHER_PARAM_AEAD_MAC_KEY</b>).</dd> 
+<dt>EVP_CTRL_AEAD_SET_TAG and EVP_CTRL_AEAD_GET_TAG</dt> 
+<dd>When used with a fetched <b>EVP_CIPHER</b>, <b>EVP_CIPHER_CTX_set_params()</b> and <b>EVP_CIPHER_CTX_get_params()</b> get called with an <b>OSSL_PARAM</b>(3) item with the key &quot;tag&quot; (<b>OSSL_CIPHER_PARAM_AEAD_TAG</b>).</dd> 
+<dt>EVP_CTRL_CCM_SET_L</dt> 
+<dd>When used with a fetched <b>EVP_CIPHER</b>, <b>EVP_CIPHER_CTX_set_params()</b> gets called with an <b>OSSL_PARAM</b>(3) item with the key &quot;ivlen&quot; (<b>OSSL_CIPHER_PARAM_IVLEN</b>) with a value of (15 - L)</dd> 
+<dt>EVP_CTRL_COPY</dt> 
+<dd>There is no OSSL_PARAM mapping for this. Use <b>EVP_CIPHER_CTX_copy()</b> instead.</dd> 
+<dt>EVP_CTRL_GCM_SET_IV_INV</dt> 
+<dd>When used with a fetched <b>EVP_CIPHER</b>, <b>EVP_CIPHER_CTX_set_params()</b> gets called with an <b>OSSL_PARAM</b>(3) item with the key &quot;tlsivinv&quot; (<b>OSSL_CIPHER_PARAM_AEAD_TLS1_SET_IV_INV</b>).</dd> 
+<dt>EVP_CTRL_RAND_KEY</dt> 
+<dd>When used with a fetched <b>EVP_CIPHER</b>, <b>EVP_CIPHER_CTX_set_params()</b> gets called with an <b>OSSL_PARAM</b>(3) item with the key &quot;randkey&quot; (<b>OSSL_CIPHER_PARAM_RANDOM_KEY</b>).</dd> 
+<dt>EVP_CTRL_SET_KEY_LENGTH</dt> 
+<dd>When used with a fetched <b>EVP_CIPHER</b>, <b>EVP_CIPHER_CTX_set_params()</b> gets called with an <b>OSSL_PARAM</b>(3) item with the key &quot;keylen&quot; (<b>OSSL_CIPHER_PARAM_KEYLEN</b>).</dd> 
+<dt>EVP_CTRL_SET_RC2_KEY_BITS and EVP_CTRL_GET_RC2_KEY_BITS</dt> 
+<dd>When used with a fetched <b>EVP_CIPHER</b>, <b>EVP_CIPHER_CTX_set_params()</b> and <b>EVP_CIPHER_CTX_get_params()</b> get called with an <b>OSSL_PARAM</b>(3) item with the key &quot;keybits&quot; (<b>OSSL_CIPHER_PARAM_RC2_KEYBITS</b>).</dd> 
+<dt>EVP_CTRL_SET_RC5_ROUNDS and EVP_CTRL_GET_RC5_ROUNDS</dt> 
+<dd>When used with a fetched <b>EVP_CIPHER</b>, <b>EVP_CIPHER_CTX_set_params()</b> and <b>EVP_CIPHER_CTX_get_params()</b> get called with an <b>OSSL_PARAM</b>(3) item with the key &quot;rounds&quot; (<b>OSSL_CIPHER_PARAM_ROUNDS</b>).</dd> 
+<dt>EVP_CTRL_SET_SPEED</dt> 
+<dd>When used with a fetched <b>EVP_CIPHER</b>, <b>EVP_CIPHER_CTX_set_params()</b> gets called with an <b>OSSL_PARAM</b>(3) item with the key &quot;speed&quot; (<b>OSSL_CIPHER_PARAM_SPEED</b>).</dd> 
+<dt>EVP_CTRL_GCM_IV_GEN</dt> 
+<dd>When used with a fetched <b>EVP_CIPHER</b>, <b>EVP_CIPHER_CTX_get_params()</b> gets called with an <b>OSSL_PARAM</b>(3) item with the key &quot;tlsivgen&quot; (<b>OSSL_CIPHER_PARAM_AEAD_TLS1_GET_IV_GEN</b>).</dd> 
+<dt>EVP_CTRL_AEAD_TLS1_AAD</dt> 
+<dd>When used with a fetched <b>EVP_CIPHER</b>, <b>EVP_CIPHER_CTX_set_params()</b> get called with an <b>OSSL_PARAM</b>(3) item with the key &quot;tlsaad&quot; (<b>OSSL_CIPHER_PARAM_AEAD_TLS1_AAD</b>) followed by <b>EVP_CIPHER_CTX_get_params()</b> with a key of &quot;tlsaadpad&quot; (<b>OSSL_CIPHER_PARAM_AEAD_TLS1_AAD_PAD</b>).</dd> 
+<dt>EVP_CTRL_TLS1_1_MULTIBLOCK_MAX_BUFSIZE</dt> 
+<dd>When used with a fetched <b>EVP_CIPHER</b>, <b>EVP_CIPHER_CTX_set_params()</b> gets called with an <b>OSSL_PARAM</b>(3) item with the key OSSL_CIPHER_PARAM_TLS1_MULTIBLOCK_MAX_SEND_FRAGMENT followed by <b>EVP_CIPHER_CTX_get_params()</b> with a key of &quot;tls1multi_maxbufsz&quot; (<b>OSSL_CIPHER_PARAM_TLS1_MULTIBLOCK_MAX_BUFSIZE</b>).</dd> 
+<dt>EVP_CTRL_TLS1_1_MULTIBLOCK_AAD</dt> 
+<dd>When used with a fetched <b>EVP_CIPHER</b>, <b>EVP_CIPHER_CTX_set_params()</b> gets called with <b>OSSL_PARAM</b>(3) items with the keys &quot;tls1multi_aad&quot; (<b>OSSL_CIPHER_PARAM_TLS1_MULTIBLOCK_AAD</b>) and &quot;tls1multi_interleave&quot; (<b>OSSL_CIPHER_PARAM_TLS1_MULTIBLOCK_INTERLEAVE</b>) followed by <b>EVP_CIPHER_CTX_get_params()</b> with keys of &quot;tls1multi_aadpacklen&quot; (<b>OSSL_CIPHER_PARAM_TLS1_MULTIBLOCK_AAD_PACKLEN</b>) and &quot;tls1multi_interleave&quot; (<b>OSSL_CIPHER_PARAM_TLS1_MULTIBLOCK_INTERLEAVE</b>).</dd> 
+<dt>EVP_CTRL_TLS1_1_MULTIBLOCK_ENCRYPT</dt> 
+<dd>When used with a fetched <b>EVP_CIPHER</b>, <b>EVP_CIPHER_CTX_set_params()</b> gets called with <b>OSSL_PARAM</b>(3) items with the keys &quot;tls1multi_enc&quot; (<b>OSSL_CIPHER_PARAM_TLS1_MULTIBLOCK_ENC</b>), &quot;tls1multi_encin&quot; (<b>OSSL_CIPHER_PARAM_TLS1_MULTIBLOCK_ENC_IN</b>) and &quot;tls1multi_interleave&quot; (<b>OSSL_CIPHER_PARAM_TLS1_MULTIBLOCK_INTERLEAVE</b>), followed by <b>EVP_CIPHER_CTX_get_params()</b> with a key of &quot;tls1multi_enclen&quot; (<b>OSSL_CIPHER_PARAM_TLS1_MULTIBLOCK_ENC_LEN</b>).</dd>
+</dl> <h2>FLAGS</h2>
+<p><b>EVP_CIPHER_CTX_set_flags()</b>, <b>EVP_CIPHER_CTX_clear_flags()</b> and <b>EVP_CIPHER_CTX_test_flags()</b>. can be used to manipulate and test these <b>EVP_CIPHER_CTX</b> flags:</p>
+<dl> 
+<dt>EVP_CIPH_NO_PADDING</dt> 
+<dd>Used by <b>EVP_CIPHER_CTX_set_padding()</b>. <p>See also &quot;Gettable and Settable EVP_CIPHER_CTX parameters&quot; &quot;padding&quot;</p> </dd> 
+<dt>EVP_CIPH_FLAG_LENGTH_BITS</dt> 
+<dd>See &quot;Settable EVP_CIPHER_CTX parameters&quot; &quot;use-bits&quot;.</dd> 
+<dt>EVP_CIPHER_CTX_FLAG_WRAP_ALLOW</dt> 
+<dd>Used for Legacy purposes only. This flag needed to be set to indicate the cipher handled wrapping.</dd>
+</dl>
+<p><b>EVP_CIPHER_flags()</b> uses the following flags that have mappings to &quot;Gettable EVP_CIPHER parameters&quot;:</p>
+<dl> 
+<dt>EVP_CIPH_FLAG_AEAD_CIPHER</dt> 
+<dd>See &quot;Gettable EVP_CIPHER parameters&quot; &quot;aead&quot;.</dd> 
+<dt>EVP_CIPH_CUSTOM_IV</dt> 
+<dd>See &quot;Gettable EVP_CIPHER parameters&quot; &quot;custom-iv&quot;.</dd> 
+<dt>EVP_CIPH_FLAG_CTS</dt> 
+<dd>See &quot;Gettable EVP_CIPHER parameters&quot; &quot;cts&quot;.</dd> 
+<dt>EVP_CIPH_FLAG_TLS1_1_MULTIBLOCK;</dt> 
+<dd>See &quot;Gettable EVP_CIPHER parameters&quot; &quot;tls-multi&quot;.</dd> 
+<dt>EVP_CIPH_RAND_KEY</dt> 
+<dd>See &quot;Gettable EVP_CIPHER parameters&quot; &quot;has-randkey&quot;.</dd> 
+<dt>EVP_CIPH_FLAG_ENC_THEN_MAC</dt> 
+<dd>See &quot;Gettable EVP_CIPHER parameters&quot; &quot;encrypt-then-mac&quot;.</dd> 
+<dt>EVP_CIPH_STREAM_CIPHER, EVP_CIPH_ECB_MODE EVP_CIPH_CBC_MODE, EVP_CIPH_CFB_MODE, EVP_CIPH_OFB_MODE, EVP_CIPH_CTR_MODE, EVP_CIPH_GCM_MODE, EVP_CIPH_CCM_MODE, EVP_CIPH_XTS_MODE, EVP_CIPH_WRAP_MODE, EVP_CIPH_OCB_MODE, EVP_CIPH_SIV_MODE</dt> 
+<dd>See &quot;Gettable EVP_CIPHER parameters&quot; &quot;mode&quot;.</dd>
+</dl>
+<p><b>EVP_CIPHER_flags()</b> also uses the flag <b>EVP_CIPH_FLAG_CUSTOM_CIPHER</b> to indicate that the cipher supports any input length when used with the <b>EVP_Cipher()</b> function. See <b>EVP_Cipher()</b> for more details.</p>
+<p>The following flags are defined for legacy purposes and are not returned by <b>EVP_CIPHER_flags()</b>:</p>
+<dl> 
+<dt>EVP_CIPH_VARIABLE_LENGTH</dt> 
+ 
+<dt>EVP_CIPH_ALWAYS_CALL_INIT</dt> 
+ 
+<dt>EVP_CIPH_CTRL_INIT</dt> 
+ 
+<dt>EVP_CIPH_CUSTOM_KEY_LENGTH</dt> 
+ 
+<dt>EVP_CIPH_CUSTOM_COPY</dt> 
+ 
+<dt>EVP_CIPH_FLAG_DEFAULT_ASN1</dt> 
+
+</dl> <h2>RETURN VALUES</h2>
+<p><b>EVP_CIPHER_fetch()</b> returns a pointer to a <b>EVP_CIPHER</b> for success and NULL for failure.</p>
+<p><b>EVP_CIPHER_up_ref()</b> returns 1 for success or 0 otherwise.</p>
+<p><b>EVP_CIPHER_CTX_new()</b> returns a pointer to a newly created <b>EVP_CIPHER_CTX</b> for success and NULL for failure.</p>
+<p><b>EVP_CIPHER_CTX_dup()</b> returns a new EVP_CIPHER_CTX if successful or NULL on failure.</p>
+<p><b>EVP_CIPHER_CTX_copy()</b> returns 1 if successful or 0 for failure.</p>
+<p><b>EVP_EncryptInit_ex2()</b>, <b>EVP_EncryptUpdate()</b> and <b>EVP_EncryptFinal_ex()</b> return 1 for success and 0 for failure.</p>
+<p><b>EVP_DecryptInit_ex2()</b> and <b>EVP_DecryptUpdate()</b> return 1 for success and 0 for failure. <b>EVP_DecryptFinal_ex()</b> returns 0 if the decrypt failed or 1 for success.</p>
+<p><b>EVP_CipherInit_ex2()</b>, <b>EVP_CipherInit_SKEY()</b> and <b>EVP_CipherUpdate()</b> return 1 for success and 0 for failure. <b>EVP_CipherFinal_ex()</b> returns 0 for an encryption/decryption failure or 1 for success.</p>
+<p><b>EVP_Cipher()</b> returns 1 on success and &lt;= 0 on failure, if the flag <b>EVP_CIPH_FLAG_CUSTOM_CIPHER</b> is not set for the cipher, or if the cipher has not been initialized via a call to <b>EVP_CipherInit_ex2</b>. <b>EVP_Cipher()</b> returns the number of bytes written to <i>out</i> for encryption/decryption, or the number of bytes authenticated in a call specifying AAD for an AEAD cipher, if the flag <b>EVP_CIPH_FLAG_CUSTOM_CIPHER</b> is set for the cipher.</p>
+<p><b>EVP_CIPHER_can_pipeline()</b> returns 1 if the cipher can be used in a pipeline, 0 otherwise.</p>
+<p><b>EVP_CipherPipelineEncryptInit()</b> and <b>EVP_CipherPipelineDecryptInit()</b> return 1 for success and 0 for failure.</p>
+<p><b>EVP_CipherPipelineUpdate()</b> and <b>EVP_CipherPipelineFinal()</b> return 1 for success and 0 for failure.</p>
+<p><b>EVP_CIPHER_CTX_reset()</b> returns 1 for success and 0 for failure.</p>
+<p><b>EVP_get_cipherbyname()</b>, <b>EVP_get_cipherbynid()</b> and <b>EVP_get_cipherbyobj()</b> return an <b>EVP_CIPHER</b> structure or NULL on error.</p>
+<p><b>EVP_CIPHER_get_nid()</b> and <b>EVP_CIPHER_CTX_get_nid()</b> return a NID.</p>
+<p><b>EVP_CIPHER_get_block_size()</b> and <b>EVP_CIPHER_CTX_get_block_size()</b> return the block size, or 0 on error.</p>
+<p><b>EVP_CIPHER_get_key_length()</b> and <b>EVP_CIPHER_CTX_get_key_length()</b> return the key length.</p>
+<p><b>EVP_CIPHER_CTX_set_padding()</b> always returns 1.</p>
+<p><b>EVP_CIPHER_get_iv_length()</b> and <b>EVP_CIPHER_CTX_get_iv_length()</b> return the IV length, zero if the cipher does not use an IV and a negative value on error.</p>
+<p><b>EVP_CIPHER_CTX_get_tag_length()</b> return the tag length or zero if the cipher does not use a tag.</p>
+<p><b>EVP_CIPHER_get_type()</b> and <b>EVP_CIPHER_CTX_get_type()</b> return the NID of the cipher's OBJECT IDENTIFIER or NID_undef if it has no defined OBJECT IDENTIFIER.</p>
+<p><b>EVP_CIPHER_CTX_cipher()</b> returns an <b>EVP_CIPHER</b> structure.</p>
+<p><b>EVP_CIPHER_CTX_get_num()</b> returns a nonnegative num value or <b>EVP_CTRL_RET_UNSUPPORTED</b> if the implementation does not support the call or on any other error.</p>
+<p><b>EVP_CIPHER_CTX_set_num()</b> returns 1 on success and 0 if the implementation does not support the call or on any other error.</p>
+<p><b>EVP_CIPHER_CTX_is_encrypting()</b> returns 1 if the <i>ctx</i> is set up for encryption 0 otherwise.</p>
+<p><b>EVP_CIPHER_param_to_asn1()</b> and <b>EVP_CIPHER_asn1_to_param()</b> return greater than zero for success and zero or a negative number on failure.</p>
+<p><b>EVP_CIPHER_CTX_rand_key()</b> returns 1 for success and zero or a negative number for failure.</p>
+<p><b>EVP_CIPHER_names_do_all()</b> returns 1 if the callback was called for all names. A return value of 0 means that the callback was not called for any names.</p>
+<p><b>EVP_CIPHER_get_params()</b>, <b>EVP_CIPHER_CTX_get_params()</b> and <b>EVP_CIPHER_CTX_set_params()</b> return 1 for success and 0 for failure.</p> <h2>CIPHER LISTING</h2>
+<p>All algorithms have a fixed key length unless otherwise stated.</p>
+<p>Refer to &quot;SEE ALSO&quot; for the full list of ciphers available through the EVP interface.</p>
+<dl> 
+<dt><b>EVP_enc_null()</b></dt> 
+<dd>Null cipher: does nothing.</dd>
+</dl> <h2>AEAD INTERFACE</h2>
+<p>The EVP interface for Authenticated Encryption with Associated Data (AEAD) modes are subtly altered and several additional <i>ctrl</i> operations are supported depending on the mode specified.</p>
+<p>To specify additional authenticated data (AAD), a call to <b>EVP_CipherUpdate()</b>, <b>EVP_EncryptUpdate()</b> or <b>EVP_DecryptUpdate()</b> should be made with the output parameter <i>out</i> set to NULL. In this case, on success, the parameter <i>outl</i> is set to the number of AAD bytes processed in that call (that is, the value of <i>inl</i>), and does not include any plaintext or ciphertext bytes processed by other calls.</p>
+<p>If no AAD is used, this call can be omitted. See the mode-specific notes below for any exceptions.</p>
+<p>When decrypting, the return value of <b>EVP_DecryptFinal()</b> or <b>EVP_CipherFinal()</b> indicates whether the operation was successful. If it does not indicate success, the authentication operation has failed and any output data <b>MUST NOT</b> be used as it is corrupted.</p>
+<p>Please note that the number of authenticated bytes returned by <b>EVP_CipherUpdate()</b> depends on the cipher used. Stream ciphers, such as ChaCha20 or ciphers in GCM mode, can handle 1 byte at a time, resulting in an effective &quot;block&quot; size of 1. Conversely, ciphers in OCB mode must process data one block at a time, and the block size is returned.</p>
+<p>Regardless of the returned size, it is safe to pass unpadded data to an <b>EVP_CipherUpdate()</b> call in a single operation.</p> <h3>GCM and OCB Modes</h3>
+<p>The following <i>ctrl</i>s are supported in GCM and OCB modes.</p>
+<dl> 
+<dt>EVP_CIPHER_CTX_ctrl(ctx, EVP_CTRL_AEAD_SET_IVLEN, ivlen, NULL)</dt> 
+<dd>Sets the IV length. This call can only be made before specifying an IV. If not called a default IV length is used. <p>For GCM AES and OCB AES the default is 12 (i.e. 96 bits). For OCB mode the maximum is 15.</p> </dd> 
+<dt>EVP_CIPHER_CTX_ctrl(ctx, EVP_CTRL_AEAD_GET_TAG, taglen, tag)</dt> 
+<dd>Writes &quot;taglen&quot; bytes of the tag value to the buffer indicated by &quot;tag&quot;. This call can only be made when encrypting data and <b>after</b> all data has been processed (e.g. after an <b>EVP_EncryptFinal()</b> call). <p>For OCB, &quot;taglen&quot; must either be 16 or the value previously set via <b>EVP_CTRL_AEAD_SET_TAG</b>.</p> </dd> 
+<dt>EVP_CIPHER_CTX_ctrl(ctx, EVP_CTRL_AEAD_SET_TAG, taglen, tag)</dt> 
+<dd>When decrypting, this call sets the expected tag to &quot;taglen&quot; bytes from &quot;tag&quot;. &quot;taglen&quot; must be between 1 and 16 inclusive. The tag must be set prior to any call to <b>EVP_DecryptFinal()</b> or <b>EVP_DecryptFinal_ex()</b>. <p>For GCM, this call is only valid when decrypting data.</p> <p>For OCB, this call is valid when decrypting data to set the expected tag, and when encrypting to set the desired tag length.</p> <p>In OCB mode, calling this with &quot;tag&quot; set to &quot;NULL&quot; sets the tag length. The tag length can only be set before specifying an IV. If this is not called prior to setting the IV, then a default tag length is used.</p> <p>For OCB AES, the default tag length is 16 (i.e. 128 bits). It is also the maximum tag length for OCB.</p> </dd>
+</dl> <h3>CCM Mode</h3>
+<p>The EVP interface for CCM mode is similar to that of the GCM mode but with a few additional requirements and different <i>ctrl</i> values.</p>
+<p>For CCM mode, the total plaintext or ciphertext length <b>MUST</b> be passed to <b>EVP_CipherUpdate()</b>, <b>EVP_EncryptUpdate()</b> or <b>EVP_DecryptUpdate()</b> with the output and input parameters (<i>in</i> and <i>out</i>) set to NULL and the length passed in the <i>inl</i> parameter.</p>
+<p>The following <i>ctrl</i>s are supported in CCM mode.</p>
+<dl> 
+<dt>EVP_CIPHER_CTX_ctrl(ctx, EVP_CTRL_AEAD_SET_TAG, taglen, tag)</dt> 
+<dd>This call is made to set the expected <b>CCM</b> tag value when decrypting or the length of the tag (with the &quot;tag&quot; parameter set to NULL) when encrypting. The tag length is often referred to as <b>M</b>. If not set a default value is used (12 for AES). When decrypting, the tag needs to be set before passing in data to be decrypted, but as in GCM and OCB mode, it can be set after passing additional authenticated data (see &quot;AEAD INTERFACE&quot;).</dd> 
+<dt>EVP_CIPHER_CTX_ctrl(ctx, EVP_CTRL_CCM_SET_L, ivlen, NULL)</dt> 
+<dd>Sets the CCM <b>L</b> value. If not set a default is used (8 for AES).</dd> 
+<dt>EVP_CIPHER_CTX_ctrl(ctx, EVP_CTRL_AEAD_SET_IVLEN, ivlen, NULL)</dt> 
+<dd>Sets the CCM nonce (IV) length. This call can only be made before specifying a nonce value. The nonce length is given by <b>15 - L</b> so it is 7 by default for AES.</dd>
+</dl> <h3>SIV Mode</h3>
+<p>Both the AES-SIV and AES-GCM-SIV ciphers fall under this mode.</p>
+<p>For SIV mode ciphers the behaviour of the EVP interface is subtly altered and several additional ctrl operations are supported.</p>
+<p>To specify any additional authenticated data (AAD) and/or a Nonce, a call to <b>EVP_CipherUpdate()</b>, <b>EVP_EncryptUpdate()</b> or <b>EVP_DecryptUpdate()</b> should be made with the output parameter <i>out</i> set to NULL.</p>
+<p>RFC5297 states that the Nonce is the last piece of AAD before the actual encrypt/decrypt takes place. The API does not differentiate the Nonce from other AAD.</p>
+<p>When decrypting the return value of <b>EVP_DecryptFinal()</b> or <b>EVP_CipherFinal()</b> indicates if the operation was successful. If it does not indicate success the authentication operation has failed and any output data <b>MUST NOT</b> be used as it is corrupted.</p>
+<p>The API does not store the SIV (Synthetic Initialization Vector) in the cipher text. Instead, it is stored as the tag within the EVP_CIPHER_CTX. The SIV must be retrieved from the context after encryption, and set into the context before decryption.</p>
+<p>This differs from RFC5297 in that the cipher output from encryption, and the cipher input to decryption, does not contain the SIV. This also means that the plain text and cipher text lengths are identical.</p>
+<p>The following ctrls are supported in SIV mode, and are used to get and set the Synthetic Initialization Vector:</p>
+<dl> 
+<dt>EVP_CIPHER_CTX_ctrl(ctx, EVP_CTRL_AEAD_GET_TAG, taglen, tag);</dt> 
+<dd>Writes <i>taglen</i> bytes of the tag value (the Synthetic Initialization Vector) to the buffer indicated by <i>tag</i>. This call can only be made when encrypting data and <b>after</b> all data has been processed (e.g. after an <b>EVP_EncryptFinal()</b> call). For SIV mode the taglen must be 16.</dd> 
+<dt>EVP_CIPHER_CTX_ctrl(ctx, EVP_CTRL_AEAD_SET_TAG, taglen, tag);</dt> 
+<dd>Sets the expected tag (the Synthetic Initialization Vector) to <i>taglen</i> bytes from <i>tag</i>. This call is only legal when decrypting data and must be made <b>before</b> any data is processed (e.g. before any <b>EVP_DecryptUpdate()</b> calls). For SIV mode the taglen must be 16.</dd>
+</dl>
+<p>SIV mode makes two passes over the input data, thus, only one call to <b>EVP_CipherUpdate()</b>, <b>EVP_EncryptUpdate()</b> or <b>EVP_DecryptUpdate()</b> should be made with <i>out</i> set to a non-NULL value. A call to <b>EVP_DecryptFinal()</b> or <b>EVP_CipherFinal()</b> is not required, but will indicate if the update operation succeeded.</p> <h3>ChaCha20-Poly1305</h3>
+<p>The following <i>ctrl</i>s are supported for the ChaCha20-Poly1305 AEAD algorithm.</p>
+<dl> 
+<dt>EVP_CIPHER_CTX_ctrl(ctx, EVP_CTRL_AEAD_SET_IVLEN, ivlen, NULL)</dt> 
+<dd>Sets the nonce length. This call is now redundant since the only valid value is the default length of 12 (i.e. 96 bits). Prior to OpenSSL 3.0 a nonce of less than 12 bytes could be used to automatically pad the iv with leading 0 bytes to make it 12 bytes in length.</dd> 
+<dt>EVP_CIPHER_CTX_ctrl(ctx, EVP_CTRL_AEAD_GET_TAG, taglen, tag)</dt> 
+<dd>Writes &quot;taglen&quot; bytes of the tag value to the buffer indicated by &quot;tag&quot;. This call can only be made when encrypting data and <b>after</b> all data has been processed (e.g. after an <b>EVP_EncryptFinal()</b> call). <p>&quot;taglen&quot; specified here must be 16 (<b>POLY1305_BLOCK_SIZE</b>, i.e. 128-bits) or less.</p> </dd> 
+<dt>EVP_CIPHER_CTX_ctrl(ctx, EVP_CTRL_AEAD_SET_TAG, taglen, tag)</dt> 
+<dd>Sets the expected tag to &quot;taglen&quot; bytes from &quot;tag&quot;. The tag length can only be set before specifying an IV. &quot;taglen&quot; must be between 1 and 16 (<b>POLY1305_BLOCK_SIZE</b>) inclusive. This call is only valid when decrypting data.</dd>
+</dl> <h2>NOTES</h2>
+<p>Where possible the <b>EVP</b> interface to symmetric ciphers should be used in preference to the low-level interfaces. This is because the code then becomes transparent to the cipher used and much more flexible. Additionally, the <b>EVP</b> interface will ensure the use of platform specific cryptographic acceleration such as AES-NI (the low-level interfaces do not provide the guarantee).</p>
+<p>PKCS padding works by adding <b>n</b> padding bytes of value <b>n</b> to make the total length of the encrypted data a multiple of the block size. Padding is always added so if the data is already a multiple of the block size <b>n</b> will equal the block size. For example if the block size is 8 and 11 bytes are to be encrypted then 5 padding bytes of value 5 will be added.</p>
+<p>When decrypting the final block is checked to see if it has the correct form.</p>
+<p>Although the decryption operation can produce an error if padding is enabled, it is not a strong test that the input data or key is correct. A random block has better than 1 in 256 chance of being of the correct format and problems with the input data earlier on will not produce a final decrypt error.</p>
+<p>If padding is disabled then the decryption operation will always succeed if the total amount of data decrypted is a multiple of the block size.</p>
+<p>The functions <b>EVP_EncryptInit()</b>, <b>EVP_EncryptInit_ex()</b>, <b>EVP_EncryptFinal()</b>, <b>EVP_DecryptInit()</b>, <b>EVP_DecryptInit_ex()</b>, <b>EVP_CipherInit()</b>, <b>EVP_CipherInit_ex()</b> and <b>EVP_CipherFinal()</b> are obsolete but are retained for compatibility with existing code. New code should use <b>EVP_EncryptInit_ex2()</b>, <b>EVP_EncryptFinal_ex()</b>, <b>EVP_DecryptInit_ex2()</b>, <b>EVP_DecryptFinal_ex()</b>, <b>EVP_CipherInit_ex2()</b> and <b>EVP_CipherFinal_ex()</b> because they can reuse an existing context without allocating and freeing it up on each call.</p>
+<p>There are some differences between functions <b>EVP_CipherInit()</b> and <b>EVP_CipherInit_ex()</b>, significant in some circumstances. <b>EVP_CipherInit()</b> fills the passed context object with zeros. As a consequence, <b>EVP_CipherInit()</b> does not allow step-by-step initialization of the ctx when the <i>key</i> and <i>iv</i> are passed in separate calls. It also means that the flags set for the CTX are removed, and it is especially important for the <b>EVP_CIPHER_CTX_FLAG_WRAP_ALLOW</b> flag treated specially in <b>EVP_CipherInit_ex()</b>.</p>
+<p>Ignoring failure returns of the <b>EVP_CIPHER_CTX</b> initialization functions can lead to subsequent undefined behavior when calling the functions that update or finalize the context. The only valid calls on the <b>EVP_CIPHER_CTX</b> when initialization fails are calls that attempt another initialization of the context or release the context.</p>
+<p><b>EVP_get_cipherbynid()</b>, and <b>EVP_get_cipherbyobj()</b> are implemented as macros.</p> <h2>BUGS</h2>
+<p><b>EVP_MAX_KEY_LENGTH</b> and <b>EVP_MAX_IV_LENGTH</b> only refer to the internal ciphers with default key lengths. If custom ciphers exceed these values the results are unpredictable. This is because it has become standard practice to define a generic key as a fixed unsigned char array containing <b>EVP_MAX_KEY_LENGTH</b> bytes.</p>
+<p>The ASN1 code is incomplete (and sometimes inaccurate) it has only been tested for certain common S/MIME ciphers (RC2, DES, triple DES) in CBC mode.</p> <h2>EXAMPLES</h2>
+<p>Encrypt a string using IDEA:</p>
+
+<pre> int do_crypt(char *outfile)
+ {
+     unsigned char outbuf[1024];
+     int outlen, tmplen;
+     /*
+      * Bogus key and IV: we'd normally set these from
+      * another source.
+      */
+     unsigned char key[] = {0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15};
+     unsigned char iv[] = {1,2,3,4,5,6,7,8};
+     char intext[] = &quot;Some Crypto Text&quot;;
+     EVP_CIPHER_CTX *ctx;
+     FILE *out;
+     ctx = EVP_CIPHER_CTX_new();
+     if (!EVP_EncryptInit_ex2(ctx, EVP_idea_cbc(), key, iv, NULL)) {
+         /* Error */
+         EVP_CIPHER_CTX_free(ctx);
+         return 0;
+     }
+     if (!EVP_EncryptUpdate(ctx, outbuf, &amp;outlen, intext, strlen(intext))) {
+         /* Error */
+         EVP_CIPHER_CTX_free(ctx);
+         return 0;
+     }
+     /*
+      * Buffer passed to EVP_EncryptFinal() must be after data just
+      * encrypted to avoid overwriting it.
+      */
+     if (!EVP_EncryptFinal_ex(ctx, outbuf + outlen, &amp;tmplen)) {
+         /* Error */
+         EVP_CIPHER_CTX_free(ctx);
+         return 0;
+     }
+     outlen += tmplen;
+     EVP_CIPHER_CTX_free(ctx);
+     /*
+      * Need binary mode for fopen because encrypted data is
+      * binary data. Also cannot use strlen() on it because
+      * it won't be NUL terminated and may contain embedded
+      * NULs.
+      */
+     out = fopen(outfile, &quot;wb&quot;);
+     if (out == NULL) {
+         /* Error */
+         return 0;
+     }
+     fwrite(outbuf, 1, outlen, out);
+     fclose(out);
+     return 1;
+ }
+</pre>
+<p>The ciphertext from the above example can be decrypted using the <b>openssl</b> utility with the command line (shown on two lines for clarity):</p>
+
+<pre> openssl idea -d \
+     -K 000102030405060708090A0B0C0D0E0F -iv 0102030405060708 &lt;filename
+</pre>
+<p>General encryption and decryption function example using FILE I/O and AES128 with a 128-bit key:</p>
+
+<pre> int do_crypt(FILE *in, FILE *out, int do_encrypt)
+ {
+     /* Allow enough space in output buffer for additional block */
+     unsigned char inbuf[1024], outbuf[1024 + EVP_MAX_BLOCK_LENGTH];
+     int inlen, outlen;
+     EVP_CIPHER_CTX *ctx;
+     /*
+      * Bogus key and IV: we'd normally set these from
+      * another source.
+      */
+     unsigned char key[] = &quot;0123456789abcdeF&quot;;
+     unsigned char iv[] = &quot;1234567887654321&quot;;
+     /* Don't set key or IV right away; we want to check lengths */
+     ctx = EVP_CIPHER_CTX_new();
+     if (!EVP_CipherInit_ex2(ctx, EVP_aes_128_cbc(), NULL, NULL,
+                             do_encrypt, NULL)) {
+         /* Error */
+         EVP_CIPHER_CTX_free(ctx);
+         return 0;
+     }
+     OPENSSL_assert(EVP_CIPHER_CTX_get_key_length(ctx) == 16);
+     OPENSSL_assert(EVP_CIPHER_CTX_get_iv_length(ctx) == 16);
+     /* Now we can set key and IV */
+     if (!EVP_CipherInit_ex2(ctx, NULL, key, iv, do_encrypt, NULL)) {
+         /* Error */
+         EVP_CIPHER_CTX_free(ctx);
+         return 0;
+     }
+     for (;;) {
+         inlen = fread(inbuf, 1, 1024, in);
+         if (inlen &lt;= 0)
+             break;
+         if (!EVP_CipherUpdate(ctx, outbuf, &amp;outlen, inbuf, inlen)) {
+             /* Error */
+             EVP_CIPHER_CTX_free(ctx);
+             return 0;
+         }
+         fwrite(outbuf, 1, outlen, out);
+     }
+     if (!EVP_CipherFinal_ex(ctx, outbuf, &amp;outlen)) {
+         /* Error */
+         EVP_CIPHER_CTX_free(ctx);
+         return 0;
+     }
+     fwrite(outbuf, 1, outlen, out);
+     EVP_CIPHER_CTX_free(ctx);
+     return 1;
+ }
+</pre>
+<p>Encryption using AES-CBC with a 256-bit key with &quot;CS1&quot; ciphertext stealing.</p>
+
+<pre> int encrypt(const unsigned char *key, const unsigned char *iv,
+             const unsigned char *msg, size_t msg_len, unsigned char *out)
+ {
+    /*
+     * This assumes that key size is 32 bytes and the iv is 16 bytes.
+     * For ciphertext stealing mode the length of the ciphertext &quot;out&quot; will be
+     * the same size as the plaintext size &quot;msg_len&quot;.
+     * The &quot;msg_len&quot; can be any size &gt;= 16.
+     */
+     int ret = 0, encrypt = 1, outlen, len;
+     EVP_CIPHER_CTX *ctx = NULL;
+     EVP_CIPHER *cipher = NULL;
+     OSSL_PARAM params[2];
+     ctx = EVP_CIPHER_CTX_new();
+     cipher = EVP_CIPHER_fetch(NULL, &quot;AES-256-CBC-CTS&quot;, NULL);
+     if (ctx == NULL || cipher == NULL)
+         goto err;
+     /*
+      * The default is &quot;CS1&quot; so this is not really needed,
+      * but would be needed to set either &quot;CS2&quot; or &quot;CS3&quot;.
+      */
+     params[0] = OSSL_PARAM_construct_utf8_string(OSSL_CIPHER_PARAM_CTS_MODE,
+                                                  &quot;CS1&quot;, 0);
+     params[1] = OSSL_PARAM_construct_end();
+     if (!EVP_CipherInit_ex2(ctx, cipher, key, iv, encrypt, params))
+         goto err;
+     /* NOTE: CTS mode does not support multiple calls to EVP_CipherUpdate() */
+     if (!EVP_CipherUpdate(ctx, out, &amp;outlen, msg, msg_len))
+         goto err;
+      if (!EVP_CipherFinal_ex(ctx, out + outlen, &amp;len))
+         goto err;
+     ret = 1;
+ err:
+     EVP_CIPHER_free(cipher);
+     EVP_CIPHER_CTX_free(ctx);
+     return ret;
+ }
+</pre> <h2>SEE ALSO</h2>
+<p><b>evp</b>(7), <b>property</b>(7), &quot;ALGORITHM FETCHING&quot; in <b>crypto</b>(7), <b>provider-cipher</b>(7), <b>life_cycle-cipher</b>(7)</p>
+<p>Supported ciphers are listed in:</p>
+<p><b>EVP_aes_128_gcm</b>(3), <b>EVP_aria_128_gcm</b>(3), <b>EVP_bf_cbc</b>(3), <b>EVP_camellia_128_ecb</b>(3), <b>EVP_cast5_cbc</b>(3), <b>EVP_chacha20</b>(3), <b><a href="/docs/linux/man/3-evp_des_cbc/">EVP_des_cbc</a></b>(3), <b>EVP_desx_cbc</b>(3), <b>EVP_idea_cbc</b>(3), <b><a href="/docs/linux/man/3-evp_rc2_cbc/">EVP_rc2_cbc</a></b>(3), <b><a href="/docs/linux/man/3-evp_rc4/">EVP_rc4</a></b>(3), <b>EVP_rc5_32_12_16_cbc</b>(3), <b>EVP_seed_cbc</b>(3), <b>EVP_sm4_cbc</b>(3),</p> <h2>HISTORY</h2>
+<p>Support for OCB mode was added in OpenSSL 1.1.0.</p>
+<p><b>EVP_CIPHER_CTX</b> was made opaque in OpenSSL 1.1.0. As a result, <b>EVP_CIPHER_CTX_reset()</b> appeared and <b>EVP_CIPHER_CTX_cleanup()</b> disappeared. <b>EVP_CIPHER_CTX_init()</b> remains as an alias for <b>EVP_CIPHER_CTX_reset()</b>.</p>
+<p>The <b>EVP_CIPHER_CTX_cipher()</b> function was deprecated in OpenSSL 3.0; use <b>EVP_CIPHER_CTX_get0_cipher()</b> instead.</p>
+<p>The <b>EVP_EncryptInit_ex2()</b>, <b>EVP_DecryptInit_ex2()</b>, <b>EVP_CipherInit_ex2()</b>, <b>EVP_CIPHER_fetch()</b>, <b>EVP_CIPHER_free()</b>, <b>EVP_CIPHER_up_ref()</b>, <b>EVP_CIPHER_CTX_get0_cipher()</b>, <b>EVP_CIPHER_CTX_get1_cipher()</b>, <b>EVP_CIPHER_get_params()</b>, <b>EVP_CIPHER_CTX_set_params()</b>, <b>EVP_CIPHER_CTX_get_params()</b>, <b>EVP_CIPHER_gettable_params()</b>, <b>EVP_CIPHER_settable_ctx_params()</b>, <b>EVP_CIPHER_gettable_ctx_params()</b>, <b>EVP_CIPHER_CTX_settable_params()</b> and <b>EVP_CIPHER_CTX_gettable_params()</b> functions were added in 3.0.</p>
+<p>The <b>EVP_CIPHER_nid()</b>, <b>EVP_CIPHER_name()</b>, <b>EVP_CIPHER_block_size()</b>, <b>EVP_CIPHER_key_length()</b>, <b>EVP_CIPHER_iv_length()</b>, <b>EVP_CIPHER_flags()</b>, <b>EVP_CIPHER_mode()</b>, <b>EVP_CIPHER_type()</b>, <b>EVP_CIPHER_CTX_nid()</b>, <b>EVP_CIPHER_CTX_block_size()</b>, <b>EVP_CIPHER_CTX_key_length()</b>, <b>EVP_CIPHER_CTX_iv_length()</b>, <b>EVP_CIPHER_CTX_tag_length()</b>, <b>EVP_CIPHER_CTX_num()</b>, <b>EVP_CIPHER_CTX_type()</b>, and <b>EVP_CIPHER_CTX_mode()</b> functions were renamed to include &quot;get&quot; or &quot;get0&quot; in their names in OpenSSL 3.0, respectively. The old names are kept as non-deprecated alias macros.</p>
+<p>The <b>EVP_CIPHER_CTX_encrypting()</b> function was renamed to <b>EVP_CIPHER_CTX_is_encrypting()</b> in OpenSSL 3.0. The old name is kept as non-deprecated alias macro.</p>
+<p>The <b>EVP_CIPHER_CTX_flags()</b> macro was deprecated in OpenSSL 1.1.0.</p>
+<p><b>EVP_CIPHER_CTX_dup()</b> was added in OpenSSL 3.2.</p>
+<p><b>EVP_CipherInit_SKEY()</b> was added in OpenSSL 3.5.</p>
+<p>Prior to OpenSSL 3.5, passing a NULL <i>ctx</i> to <b>EVP_CIPHER_CTX_get_block_size()</b> would result in a NULL pointer dereference, rather than a 0 return value indicating an error.</p> <h2>COPYRIGHT</h2>
+<p>Copyright 2000-2026 The OpenSSL Project Authors. All Rights Reserved.</p>
+<p>Licensed under the Apache License 2.0 (the &quot;License&quot;). You may not use this file except in compliance with the License. You can obtain a copy in the file LICENSE in the source distribution or at &lt;https://www.openssl.org/source/license.html&gt;.</p>
