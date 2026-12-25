@@ -468,9 +468,9 @@ def extract_description(body_html, name):
     else:
         text = inline_text(m.group(1))
     text = re.sub(r"\s+", " ", text)
-    mm = re.match(rf"{re.escape(name)}\s+[-\u2013\u2014]\s*(.+)$", text, re.I)
+    mm = re.match(rf"({re.escape(name)})\s+[-\u2013\u2014]\s*(.+)$", text, re.I)
     if mm:
-        text = f"{name} \u2013 {mm.group(1).strip()}"
+        text = f"{mm.group(1)} \u2013 {mm.group(2).strip()}"
     elif " - " in text:
         text = text.replace(" - ", " \u2013 ", 1)
     # drop a dangling list comma before the dash (upstream man-pages typos,
