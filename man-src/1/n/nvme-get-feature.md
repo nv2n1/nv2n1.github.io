@@ -5,116 +5,50 @@ name: "nvme-get-feature"
 section: "1"
 letter: "n"
 url: "/docs/linux/man/1-nvme-get-feature/"
-description: "nvme-get-feature - Gets an NVMe feature, returns applicable results"
+description: "nvme-get-feature – Gets an NVMe feature, returns applicable results"
 ---
 
-nvme-get-feature - Gets an NVMe feature, returns applicable results 
-
-<h2>SYNOPSIS</h2>
-
- 
-
- <pre><code>
-nvme get - feature&lt;device&gt;[--namespace - id = &lt;nsid&gt; | -n&lt;nsid&gt;]
-                          [--feature - id = &lt;fid&gt; | -f&lt;fid&gt;][--cdw11 = &lt;cdw11&gt;]
-                          [--data - len = &lt;data - len&gt; | -l&lt;data - len&gt;]
-                          [--sel = &lt;select&gt; | -s&lt;select&gt;]
-                          [--raw - binary | -b]
-</code></pre>
-
-<h2>DESCRIPTION</h2>
-
- 
-
- Submits an NVMe Get Feature admin command and returns the applicable results. This may be the feature's value, or may also include a feature structure if the feature requires it (ex: LBA Range Type). 
-
- The &lt;device&gt; parameter is mandatory and may be either the NVMe character device (ex: /dev/nvme0), or a namespace block device (ex: /dev/nvme0n1). 
-
- On success, the returned feature's structure (if applicable) may be returned in one of several ways depending on the option flags; the structure may parsed by the program and printed in a readable format if it is a known structure, displayed in hex, or the raw buffer may be printed to stdout for another program to parse.
-
-<h2>OPTIONS</h2>
-
- 
-
- -n &lt;nsid&gt;, --namespace-id=&lt;nsid&gt;
-<dl>
-<dd> Retrieve the feature for the given nsid. This is optional and most features do not use this value.</dd></dl>
- 
-
- -f &lt;fid&gt;, --feature-id=&lt;fid&gt;
-<dl>
-<dd> The feature id to send with the command. Value provided should be in hex.</dd></dl>
- 
-
- -s &lt;select&gt;, --sel=&lt;select&gt;
-<dl>
-<dd> Select (SEL): This field specifies which value of the attributes to return in the provided data: <table BORDER> <tr VALIGN=top><td> Select </td><td> Description 
-</td></tr> <tr VALIGN=top><td> 0 </td><td> Current 
-</td></tr> <tr VALIGN=top><td> 1 </td><td> Default 
-</td></tr> <tr VALIGN=top><td> 2 </td><td> Saved 
-</td></tr> <tr VALIGN=top><td> 3 </td><td> Supported capabilities 
-</td></tr> <tr VALIGN=top><td> 4-7 </td><td> Reserved 
-</td></tr> </table> 
-</dd></dl>
- 
-
- -l &lt;data-len&gt;, --data-len=&lt;data-len&gt;
-<dl>
-<dd> The data length for the buffer returned for this feature. Most known features do not use this value. The exception is LBA Range Type</dd></dl>
- 
-
- --cdw11=&lt;cdw11&gt;
-<dl>
-<dd> The value for command dword 11, if applicable. Only known feature using this is the interrupt vector configuration feature.</dd></dl>
- 
-
- -b, --raw-binary
-<dl>
-<dd> Print the raw feature buffer to stdout if the feature returns a structure.</dd></dl>
-
-<h2>EXAMPLES</h2>
-
- 
-
-<dl>
-<dd> &bull; Retrieves the feature for Number of Queues, or feature id 7: 
-</dd><dl>
-<dd> <pre>
-# nvme get-feature /dev/nvme0 -f 7
-</pre></dd></dl>
-</dl>
- 
-
-<dl>
-<dd> &bull; The following retrieves the feature for the LBA Range Type, which implicitly requires a buffer and will be printed to the screen in human readable format: 
-</dd><dl>
-<dd> <pre>
-# nvme get-feature /dev/nvme0 -f 3
-</pre></dd></dl>
-</dl>
- 
-
-<dl>
-<dd> &bull; Retrieves the feature for the some vendor specific feature and specifically requesting a buffer be allocate for this feature, which will be displayed to the user in as a hex dump: 
-</dd><dl>
-<dd> <pre>
-# nvme get-feature /dev/nvme0 -f 0xc0 -l 512
-</pre></dd></dl>
-</dl>
- 
-
-<dl>
-<dd> &bull; The following retrieves the feature for the LBA Range Type, which implicitly requires a buffer and will be saved to a file in its raw format: 
-</dd><dl>
-<dd> <pre>
-# nvme get-feature /dev/nvme0 -f 3 --raw-binary &gt; lba_range.raw
-</pre></dd></dl>
- 
-
- It is probably a bad idea to not redirect stdout when using this mode.</dl>
-
-<h2>NVME</h2>
-
- 
-
- Part of the nvme-user suite
+<p>nvme-get-feature – Gets an NVMe feature, returns applicable results</p> <h2>SYNOPSIS</h2>
+<pre><code>nvme get-feature &lt;device&gt; [--namespace-id=&lt;nsid&gt; | -n &lt;nsid&gt;]
+                        [--feature-id=&lt;fid&gt; | -f &lt;fid&gt;]
+                        [--uuid-index=&lt;uuid-index&gt; | -U &lt;uuid_index&gt;]
+                        [--data-len=&lt;data-len&gt; | -l &lt;data-len&gt;]
+                        [--sel=&lt;select&gt; | -s &lt;select&gt;]
+                        [--raw-binary | -b] [--cdw11=&lt;cdw11&gt; | -c &lt;cdw11&gt;]
+                        [--human-readable | -H] [--changed | -C]
+                        [--output-format=&lt;fmt&gt; | -o &lt;fmt&gt;] [--verbose | -v]
+                        [--timeout=&lt;timeout&gt; | -t &lt;timeout&gt;]</code></pre><h2>DESCRIPTION</h2>
+<p>Submits an NVMe Get Feature admin command and returns the applicable results. This may be the feature’s value, or may also include a feature structure if the feature requires it (ex: LBA Range Type).</p>
+<p>The &lt;device&gt; parameter is mandatory and may be either the NVMe character device (ex: /dev/nvme0), or a namespace block device (ex: /dev/nvme0n1).</p>
+<p>On success, the returned feature’s structure (if applicable) may be returned in one of several ways depending on the option flags; the structure may parsed by the program and printed in a readable format if it is a known structure, displayed in hex, or the raw buffer may be printed to stdout for another program to parse.</p> <h2>OPTIONS</h2>
+<p>-n &lt;nsid&gt;, --namespace-id=&lt;nsid&gt;</p>
+<p>Retrieve the feature for the given nsid. This is optional and most features do not use this value.</p>
+<p>-f &lt;fid&gt;, --feature-id=&lt;fid&gt;</p>
+<p>The feature id to send with the command. Value provided should be in hex.</p><table border="1" style="border-style: solid;"> <tr> <td style="vertical-align: top;">Value</td> <td style="vertical-align: top;">Definition</td> </tr> <tr> <td style="vertical-align: top;">0x01 | <i>arbitration</i></td> <td style="vertical-align: top;">Arbitration</td> </tr> <tr> <td style="vertical-align: top;">0x02 | <i>power-mgmt</i></td> <td style="vertical-align: top;">Power Management</td> </tr> <tr> <td style="vertical-align: top;">0x03 | <i>lba-range</i></td> <td style="vertical-align: top;">LBA Range Type</td> </tr> <tr> <td style="vertical-align: top;">0x04 | <i>temp-thresh</i></td> <td style="vertical-align: top;">Temperature Threshold</td> </tr> <tr> <td style="vertical-align: top;">0x05 | <i>err-recovery</i></td> <td style="vertical-align: top;">Error Recovery</td> </tr> <tr> <td style="vertical-align: top;">0x06 | <i>volatile-wc</i></td> <td style="vertical-align: top;">Volatile Write Cache</td> </tr> <tr> <td style="vertical-align: top;">0x07 | <i>num-queues</i></td> <td style="vertical-align: top;">Number of Queues</td> </tr> <tr> <td style="vertical-align: top;">0x08 | <i>irq-coalesce</i></td> <td style="vertical-align: top;">Interrupt Coalescing</td> </tr> <tr> <td style="vertical-align: top;">0x09 | <i>irq-config</i></td> <td style="vertical-align: top;">Interrupt Vector Configuration</td> </tr> <tr> <td style="vertical-align: top;">0x0a | <i>write-atomic</i></td> <td style="vertical-align: top;">Write Atomicity Normal</td> </tr> <tr> <td style="vertical-align: top;">0x0b | <i>async-event</i></td> <td style="vertical-align: top;">Asynchronous Event Configuration</td> </tr> <tr> <td style="vertical-align: top;">0x0c | <i>auto-pst</i></td> <td style="vertical-align: top;">Autonomous Power State Transition</td> </tr> <tr> <td style="vertical-align: top;">0x0d | <i>host-mem-buf</i></td> <td style="vertical-align: top;">Host Memory Buffer</td> </tr> <tr> <td style="vertical-align: top;">0x0e | <i>timestamp</i></td> <td style="vertical-align: top;">Timestamp</td> </tr> <tr> <td style="vertical-align: top;">0x0f | <i>kato</i></td> <td style="vertical-align: top;">Keep Alive Timer</td> </tr> <tr> <td style="vertical-align: top;">0x10 | <i>hctm</i></td> <td style="vertical-align: top;">Host Controlled Thermal Management</td> </tr> <tr> <td style="vertical-align: top;">0x11 | <i>nopsc</i></td> <td style="vertical-align: top;">Non-Operational Power State Config</td> </tr> <tr> <td style="vertical-align: top;">0x12 | <i>rrl</i></td> <td style="vertical-align: top;">Read Recovery Level Config</td> </tr> <tr> <td style="vertical-align: top;">0x13 | <i>plm-config</i></td> <td style="vertical-align: top;">Predictable Latency Mode Config</td> </tr> <tr> <td style="vertical-align: top;">0x14 | <i>plm-window</i></td> <td style="vertical-align: top;">Predictable Latency Mode Window</td> </tr> <tr> <td style="vertical-align: top;">0x15 | <i>lba-sts-interval</i></td> <td style="vertical-align: top;">LBA Status Information Report Interval</td> </tr> <tr> <td style="vertical-align: top;">0x16 | <i>host-behavior</i></td> <td style="vertical-align: top;">Host Behavior Support</td> </tr> <tr> <td style="vertical-align: top;">0x17 | <i>sanitize</i></td> <td style="vertical-align: top;">Sanitize Config</td> </tr> <tr> <td style="vertical-align: top;">0x18 | <i>endurance-evt-cfg</i></td> <td style="vertical-align: top;">Endurance Group Event Configuration</td> </tr> <tr> <td style="vertical-align: top;">0x19 | <i>iocs-profile</i></td> <td style="vertical-align: top;">I/O Command Set Profile</td> </tr> <tr> <td style="vertical-align: top;">0x1a | <i>spinup-control</i></td> <td style="vertical-align: top;">Spinup Control</td> </tr> <tr> <td style="vertical-align: top;">0x1b | <i>power-loss-signal</i></td> <td style="vertical-align: top;">Power Loss Signaling Config</td> </tr> <tr> <td style="vertical-align: top;">0x1c | <i>perf-characteristics</i></td> <td style="vertical-align: top;">Performance Characteristics</td> </tr> <tr> <td style="vertical-align: top;">0x1d | <i>fdp</i></td> <td style="vertical-align: top;">Flexible Data Placement</td> </tr> <tr> <td style="vertical-align: top;">0x1e | <i>fdp-events</i></td> <td style="vertical-align: top;">FDP Events</td> </tr> <tr> <td style="vertical-align: top;">0x1f | <i>ns-admin-label</i></td> <td style="vertical-align: top;">Namespace Admin Label</td> </tr> <tr> <td style="vertical-align: top;">0x20 | <i>key-value</i></td> <td style="vertical-align: top;">Key Value Configuration</td> </tr> <tr> <td style="vertical-align: top;">0x21 | <i>ctrl-data-queue</i></td> <td style="vertical-align: top;">Controller Data Queue</td> </tr> <tr> <td style="vertical-align: top;">0x78 | <i>emb-mgmt-ctrl-addr</i></td> <td style="vertical-align: top;">Embedded Management Controller Address</td> </tr> <tr> <td style="vertical-align: top;">0x79 | <i>host-mgmt-agent-addr</i></td> <td style="vertical-align: top;">Host Management Agent Address</td> </tr> <tr> <td style="vertical-align: top;">0x7d | <i>enh-ctrl-metadata</i></td> <td style="vertical-align: top;">Enhanced Controller Metadata</td> </tr> <tr> <td style="vertical-align: top;">0x7e | <i>ctrl-metadata</i></td> <td style="vertical-align: top;">Controller Metadata</td> </tr> <tr> <td style="vertical-align: top;">0x7f | <i>ns-metadata</i></td> <td style="vertical-align: top;">Namespace Metadata</td> </tr> <tr> <td style="vertical-align: top;">0x80 | <i>sw-progress</i></td> <td style="vertical-align: top;">Software Progress Marker</td> </tr> <tr> <td style="vertical-align: top;">0x81 | <i>host-id</i></td> <td style="vertical-align: top;">Host Identifier</td> </tr> <tr> <td style="vertical-align: top;">0x82 | <i>resv-mask</i></td> <td style="vertical-align: top;">Reservation Notification Mask</td> </tr> <tr> <td style="vertical-align: top;">0x83 | <i>resv-persist</i></td> <td style="vertical-align: top;">Reservation Persistence</td> </tr> <tr> <td style="vertical-align: top;">0x84 | <i>write-protect</i></td> <td style="vertical-align: top;">Namespace Write Protection Config</td> </tr> <tr> <td style="vertical-align: top;">0x85 | <i>bp-write-protect</i></td> <td style="vertical-align: top;">Boot Partition Write Protection Config</td> </tr>
+</table>
+ <p>-s &lt;select&gt;, --sel=&lt;select&gt;</p>
+<p>Select (SEL): This field specifies which value of the attributes to return in the provided data:</p><table border="1" style="border-style: solid;"> <tr> <td style="vertical-align: top;">Select</td> <td style="vertical-align: top;">Description</td> </tr> <tr> <td style="vertical-align: top;">0</td> <td style="vertical-align: top;">Current</td> </tr> <tr> <td style="vertical-align: top;">1</td> <td style="vertical-align: top;">Default</td> </tr> <tr> <td style="vertical-align: top;">2</td> <td style="vertical-align: top;">Saved</td> </tr> <tr> <td style="vertical-align: top;">3</td> <td style="vertical-align: top;">Supported capabilities</td> </tr> <tr> <td style="vertical-align: top;">4-7</td> <td style="vertical-align: top;">Reserved</td> </tr>
+</table>
+ <p>-U &lt;uuid-index&gt;, --uuid-index=&lt;uuid-index&gt;</p>
+<p>UUID Index of the feature</p>
+<p>-l &lt;data-len&gt;, --data-len=&lt;data-len&gt;</p>
+<p>The data length for the buffer returned for this feature. Most known features do not use this value. The exception is LBA Range Type</p>
+<p>-c &lt;cdw11&gt;, --cdw11=&lt;cdw11&gt;</p>
+<p>The value for command dword 11, if applicable.</p>
+<p>-b, --raw-binary</p>
+<p>Print the raw feature buffer to stdout if the feature returns a structure.</p>
+<p>-H, --human-readable</p>
+<p>This option will parse and format many of the bit fields into human-readable formats.</p>
+<p>-C, --changed</p>
+<p>This option will show feature changed.</p>
+<p>-o &lt;fmt&gt;, --output-format=&lt;fmt&gt;</p>
+<p>Set the reporting format to <i>normal</i>, <i>json</i> or <i>binary</i>. Only one output format can be used at a time.</p>
+<p>-v, --verbose</p>
+<p>Increase the information detail in the output.</p>
+<p>-t &lt;timeout&gt;, --timeout=&lt;timeout&gt;</p>
+<p>Override default timeout value. In milliseconds.</p> <h2>EXAMPLES</h2>
+<p>•Retrieves the feature for Number of Queues, or feature id 7:</p> <pre># nvme get-feature /dev/nvme0 -f 7</pre> 
+<p>•The following retrieves the feature for the LBA Range Type, which implicitly requires a buffer and will be printed to the screen in human readable format:</p> <pre># nvme get-feature /dev/nvme0 -f 3</pre> 
+<p>•Retrieves the feature for the some vendor specific feature and specifically requesting a buffer be allocate for this feature, which will be displayed to the user in as a hex dump:</p> <pre># nvme get-feature /dev/nvme0 -f 0xc0 -l 512</pre> <p>Get feature with UUID index</p>  <pre># nvme get-feature /dev/nvme0 -f 0xc0 -l 512 -U 0x1</pre> 
+<p>•The following retrieves the feature for the LBA Range Type, which implicitly requires a buffer and will be saved to a file in its raw format:</p> <pre># nvme get-feature /dev/nvme0 -f 3 --raw-binary &gt; lba_range.raw</pre> <p>It is probably a bad idea to not redirect stdout when using this mode.</p> <h2>NVME</h2>
+<p>Part of the nvme-user suite</p>

@@ -86,6 +86,14 @@ class DecodeNumericEntities(unittest.TestCase):
             "<p><b>arg</b>=&#123;&#123;<i>minutes</i>,<i>seconds</i>}} and &#123;&#123;%foo%}} and {{bar}}</p>",
         )
 
+    def test_run_mandoc_passes_timeout(self):
+        from unittest import mock
+        with mock.patch("convert.subprocess.run") as m_run:
+            m_run.return_value = mock.Mock(stdout="<html></html>")
+            out = convert.run_mandoc(".TH FOO 1\n", timeout=12)
+            self.assertEqual(out, "<html></html>")
+            self.assertEqual(m_run.call_args.kwargs.get("timeout"), 12)
+
 class Linkify(unittest.TestCase):
     KNOWN = {"8": {"sshd"}, "7": {"feature_test_macros"}}
 
