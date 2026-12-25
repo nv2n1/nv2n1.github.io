@@ -4,7 +4,7 @@ name: "fat_ioctl_get_volume_id"
 section: "2"
 letter: "f"
 url: "/docs/linux/man/2-fat_ioctl_get_volume_id/"
-description: "fat_ioctl_get_volume_id – read the volume ID in a FAT filesystem"
+description: "FAT_IOCTL_GET_VOLUME_ID – read the volume ID in a FAT filesystem"
 ---
 
 <p>FAT_IOCTL_GET_VOLUME_ID – read the volume ID in a FAT filesystem</p> <h2>LIBRARY</h2>

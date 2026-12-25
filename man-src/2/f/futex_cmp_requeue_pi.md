@@ -4,7 +4,7 @@ name: "futex_cmp_requeue_pi"
 section: "2"
 letter: "f"
 url: "/docs/linux/man/2-futex_cmp_requeue_pi/"
-description: "futex_cmp_requeue_pi – compare a priority-inheritance futex, wake a waiter, and requeue others"
+description: "FUTEX_CMP_REQUEUE_PI – compare a priority-inheritance futex, wake a waiter, and requeue others"
 ---
 
 <p>FUTEX_CMP_REQUEUE_PI – compare a priority-inheritance futex, wake a waiter, and requeue others</p> <h2>LIBRARY</h2>

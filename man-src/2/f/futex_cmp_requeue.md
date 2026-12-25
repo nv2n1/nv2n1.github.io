@@ -4,7 +4,7 @@ name: "futex_cmp_requeue"
 section: "2"
 letter: "f"
 url: "/docs/linux/man/2-futex_cmp_requeue/"
-description: "futex_cmp_requeue – compare a futex, wake some waiters, and requeue others"
+description: "FUTEX_CMP_REQUEUE – compare a futex, wake some waiters, and requeue others"
 ---
 
 <p>FUTEX_CMP_REQUEUE – compare a futex, wake some waiters, and requeue others</p> <h2>LIBRARY</h2>
