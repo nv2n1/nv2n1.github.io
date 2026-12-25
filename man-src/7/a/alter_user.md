@@ -4,30 +4,32 @@ name: "alter_user"
 section: "7"
 letter: "a"
 url: "/docs/linux/man/7-alter_user/"
-description: "ALTER USER – change a database role"
+description: "alter_user – change a database role"
 ---
 
-<p>ALTER USER &#8211; change a database role </p>
-<h2>Synopsis</h2>
-<pre>ALTER USER <i>name</i> [ [ WITH ] <i>option</i> [ ... ] ]
-where <i>option</i> can be:
- SUPERUSER | NOSUPERUSER
- | CREATEDB | NOCREATEDB
- | CREATEROLE | NOCREATEROLE
- | CREATEUSER | NOCREATEUSER
- | INHERIT | NOINHERIT
- | LOGIN | NOLOGIN
- | CONNECTION LIMIT <i>connlimit</i>
- | [ ENCRYPTED | UNENCRYPTED ] PASSWORD '<i>password</i>'
- | VALID UNTIL '<i>timestamp</i>' 
-ALTER USER <i>name</i> RENAME TO <i>newname</i>
-ALTER USER <i>name</i> SET <i>configuration_parameter</i> { TO | = } { <i>value</i> | DEFAULT }
-ALTER USER <i>name</i> SET <i>configuration_parameter</i> FROM CURRENT
-ALTER USER <i>name</i> RESET <i>configuration_parameter</i>
-ALTER USER <i>name</i> RESET ALL</pre>
-<h2>Description</h2>
-<p><code>ALTER USER</code> is now an alias for ALTER ROLE [<code><a href="/docs/linux/man/7-alter_role/">alter_role</a></code>(7)].</p>
-<h2>Compatibility</h2>
-<p>The <code>ALTER USER</code> statement is a PostgreSQL extension. The SQL standard leaves the definition of users to the implementation.</p>
-<h2>See Also</h2>
-<p>ALTER ROLE [<code><a href="/docs/linux/man/7-alter_role/">alter_role</a></code>(7)] </p>
+<p>ALTER_USER – change a database role</p> <h2>SYNOPSIS</h2>
+<pre><code>ALTER USER role_specification [ WITH ] option [ ... ]
+where option can be:
+      SUPERUSER | NOSUPERUSER
+    | CREATEDB | NOCREATEDB
+    | CREATEROLE | NOCREATEROLE
+    | INHERIT | NOINHERIT
+    | LOGIN | NOLOGIN
+    | REPLICATION | NOREPLICATION
+    | BYPASSRLS | NOBYPASSRLS
+    | CONNECTION LIMIT connlimit
+    | [ ENCRYPTED ] PASSWORD 'password' | PASSWORD NULL
+    | VALID UNTIL 'timestamp'
+ALTER USER name RENAME TO new_name
+ALTER USER { role_specification | ALL } [ IN DATABASE database_name ] SET configuration_parameter { TO | = } { value | DEFAULT }
+ALTER USER { role_specification | ALL } [ IN DATABASE database_name ] SET configuration_parameter FROM CURRENT
+ALTER USER { role_specification | ALL } [ IN DATABASE database_name ] RESET configuration_parameter
+ALTER USER { role_specification | ALL } [ IN DATABASE database_name ] RESET ALL
+where role_specification can be:
+    role_name
+  | CURRENT_ROLE
+  | CURRENT_USER
+  | SESSION_USER</code></pre><h2>DESCRIPTION</h2>
+<p><b>ALTER USER</b> is now an alias for <b>ALTER ROLE</b>.</p> <h2>COMPATIBILITY</h2>
+<p>The <b>ALTER USER</b> statement is a PostgreSQL extension. The SQL standard leaves the definition of users to the implementation.</p> <h2>SEE ALSO</h2>
+<p>ALTER ROLE (<b><a href="/docs/linux/man/7-alter_role/">ALTER_ROLE</a></b>(7))</p>
