@@ -5,34 +5,18 @@ name: "bson_append_oid"
 section: "3"
 letter: "b"
 url: "/docs/linux/man/3-bson_append_oid/"
-description: "bson_append_oid() – The bson_append_oid() function shall append a new element to bson of type BSON_TYPE_OID. oid MUST be a pointer to a bson_oid_t."
+description: "bson_append_oid – The bson_append_oid() function shall append a new element to bson of type BSON_TYPE_OID."
 ---
 
-<p> bson_append_oid() &#8211; The bson_append_oid() function shall append a new element to bson of type BSON_TYPE_OID. oid MUST be a pointer to a bson_oid_t.</p>
-<h2>SYNOPSIS</h2>
-<pre><code>
-bool bson_append_oid(bson_t *bson,
-                     const char *key,
-                     int key_length,
-                     const bson_oid_t *oid);
-</code></pre>
-<h2>PARAMETERS</h2>
-<dl>
-<dt><code>bson</code></dt>
-<dd> A <code>bson_t</code> \&amp;.</dd></dl>
-<dl>
-<dt><code>key</code></dt>
-<dd> An ASCII C string containing the name of the field.</dd></dl>
-<dl>
-<dt><code>key_length</code></dt>
-<dd> The length of <code>key</code> in bytes, or -1 to determine the length with <code><a href="/docs/linux/man/3-strlen/">strlen</a>(3)</code> \&amp;.</dd></dl>
-<dl>
-<dt><code>oid</code></dt>
-<dd> A bson_oid_t.</dd></dl>
-<h2>DESCRIPTION</h2>
-<p> The <code><a href="/docs/linux/man/3-bson_append_oid/">bson_append_oid</a>(3)</code> function shall append a new element to <code>bson</code> of type BSON_TYPE_OID. <code>oid</code> </p>
-<p> <code>MUST</code> be a pointer to a <code>bson_oid_t</code> \&amp;. </p>
-<h2>RETURNS</h2>
-<p> true if the operation was applied successfully, otherwise false and <code>bson</code> should be discarded. </p>
-<h2>COLOPHON</h2>
-<p> This page is part of libbson. Please report any bugs at <a rel="nofollow" href="https://jira.mongodb.org/browse/CDRIVER.">https://jira.mongodb.org/browse/CDRIVER.</a> </p>
+<pre><code>#define BSON_APPEND_OID(b, key, val) \
+   bson_append_oid (b, key, (int) strlen (key), val)
+bool
+bson_append_oid (bson_t *bson,
+                 const char *key,
+                 int key_length,
+                 const bson_oid_t *oid);</code></pre><h2>PARAMETERS</h2> <ul> <li><b>bson</b>: A bson_t.</li> <li><b>key</b>: An ASCII C string containing the name of the field.</li> <li><b>key_length</b>: The length of <b>key</b> in bytes, or -1 to determine the length with <b>strlen()</b>.</li> <li><b>oid</b>: A bson_oid_t.</li>
+</ul><h2>DESCRIPTION</h2>
+<p>The bson_append_oid() function shall append a new element to <b>bson</b> of type BSON_TYPE_OID. <b>oid</b> <i>MUST</i> be a pointer to a bson_oid_t.</p> <h2>RETURNS</h2>
+<p>Returns <b>true</b> if the operation was applied successfully. The function will fail if appending <b>oid</b> grows <b>bson</b> larger than INT32_MAX.</p> <h2>Author</h2>
+<p>MongoDB, Inc</p> <h2>Copyright</h2>
+<p>2009-present, MongoDB, Inc.</p>

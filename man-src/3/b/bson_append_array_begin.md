@@ -5,33 +5,23 @@ name: "bson_append_array_begin"
 section: "3"
 letter: "b"
 url: "/docs/linux/man/3-bson_append_array_begin/"
-description: "bson_append_array_begin() – The bson_append_array_begin() function shall begin appending an array field to bson. This allows for incrementally building a sub-array. Doing so will generally yield be..."
+description: "Warning:"
 ---
 
-<p> bson_append_array_begin() &#8211; The bson_append_array_begin() function shall begin appending an array field to bson. This allows for incrementally building a sub-array. Doing so will generally yield better performance as you will serialize to a single buffer. When done building the sub-array, the caller MUST call bson_append_array_end().</p>
+<p><b>Warning:</b></p> <p>Deprecated since version 2.3.0: Use bson_append_array_builder_begin to safely generate array keys (&quot;0&quot;, &quot;1&quot;, &quot;2&quot;, ...) or bson_append_array_unsafe_begin() to manually provide keys.</p>
 <h2>SYNOPSIS</h2>
-<pre><code>
-bool bson_append_array_begin(bson_t *bson,
-                             const char *key,
-                             int key_length,
-                             bson_t *child);
-</code></pre>
-<h2>PARAMETERS</h2>
-<dl>
-<dt><code>bson</code></dt>
-<dd> A <code>bson_t</code> \&amp;.</dd></dl>
-<dl>
-<dt><code>key</code></dt>
-<dd> A string containing the name for the key.</dd></dl>
-<dl>
-<dt><code>key_length</code></dt>
-<dd> The length of <code>key</code> or -1 to call <code><a href="/docs/linux/man/3-strlen/">strlen</a>(3)</code> \&amp;.</dd></dl>
-<dl>
-<dt><code>child</code></dt>
-<dd> A <code>bson_t</code> \&amp;.</dd></dl>
-<h2>DESCRIPTION</h2>
-<p> The <code><a href="/docs/linux/man/3-bson_append_array_begin/">bson_append_array_begin</a>(3)</code> function shall begin appending an array field to <code>bson</code> \&amp;. This allows for incrementally building a sub-array. Doing so will generally yield better performance as you will serialize to a single buffer. When done building the sub-array, the caller <code>MUST</code> call <code><a href="/docs/linux/man/3-bson_append_array_end/">bson_append_array_end</a>(3)</code> \&amp;. </p>
-<h2>RETURNS</h2>
-<p> true if the operation was applied successfully, otherwise false and <code>bson</code> should be discarded. </p>
-<h2>COLOPHON</h2>
-<p> This page is part of libbson. Please report any bugs at <a rel="nofollow" href="https://jira.mongodb.org/browse/CDRIVER.">https://jira.mongodb.org/browse/CDRIVER.</a> </p>
+<pre><code>#define BSON_APPEND_ARRAY_BEGIN(b, key, child) \
+   bson_append_array_begin (b, key, (int) strlen (key), child)
+bool
+bson_append_array_begin (bson_t *bson,
+                         const char *key,
+                         int key_length,
+                         bson_t *child);</code></pre><h2>DESCRIPTION</h2>
+<p>This function is a deprecated alias of bson_append_array_unsafe_begin().</p>
+<p>Consider using bson_array_builder_t to append an array without needing to generate array element keys.</p>
+<p><b>See also:</b></p> <pre>bson_array_builder_t
+bson_append_array_unsafe_begin()</pre>
+
+<h2>Author</h2>
+<p>MongoDB, Inc</p> <h2>Copyright</h2>
+<p>2009-present, MongoDB, Inc.</p>
