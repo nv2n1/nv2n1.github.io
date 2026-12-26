@@ -8,15 +8,15 @@ url: "/docs/linux/man/1-vcut/"
 description: "vcut – cuts Ogg Vorbis files"
 ---
 
-<p> vcut &#8211; cuts Ogg Vorbis files</p>
-<h2>SYNOPSIS</h2>
-<p> <code>vcut</code> <i>infile.ogg</i> <i>outfile1.ogg</i> <i>outfile2.ogg</i> <i>[ cutpoint | +cutpoint]</i> </p>
-<h2>DESCRIPTION</h2>
-<p> <code>vcut</code> reads an Ogg Vorbis audio file and splits it at the given cutpoint, which is a sample number. If the cutpoint is prefixed with &#8216;+&#8217;, the cutpoint is an integer number of seconds. </p>
-<h2>AUTHORS</h2>
-<dl>
-<dt>Program Author:</dt>
-<dd> Michael Smith &lt;msmith [at] xiph.org&gt; </dd>
-<dt>Manpage Author:</dt>
-<dd> Christoper L Cheney &lt;ccheney [at] debian.org&gt; </dd>
+<p>vcut – cuts Ogg Vorbis files</p>
+ <h2>SYNOPSIS</h2>
+<pre><code>vcut infile.ogg outfile1.ogg
+    outfile2.ogg [ cutpoint | +cutpoint]</code></pre><h2>DESCRIPTION</h2>
+<p><b>vcut</b> reads an Ogg Vorbis audio file and splits it at the given cutpoint, which is a sample number. If the cutpoint is prefixed with '+', the cutpoint is an integer number of seconds.</p>
+ <h2>AUTHORS</h2>
+<dl> 
+<dt>Program Author:</dt> 
+<dd>Michael Smith &lt;msmith@xiph.org&gt;  </dd> 
+<dt>Manpage Author:</dt> 
+<dd>Christoper L Cheney &lt;ccheney@debian.org&gt;</dd>
 </dl>

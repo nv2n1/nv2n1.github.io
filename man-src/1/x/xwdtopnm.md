@@ -5,18 +5,42 @@ name: "xwdtopnm"
 section: "1"
 letter: "x"
 url: "/docs/linux/man/1-xwdtopnm/"
-description: "xwdtopnm – convert a X11 or X10 window dump file into a portable anymap"
+description: "xwdtopnm – convert an X11 or X10 window dump file to a PNM image"
 ---
 
-<p> xwdtopnm &#8211; convert a X11 or X10 window dump file into a portable anymap </p>
-<h2>SYNOPSIS</h2>
-<p> <code>xwdtopnm</code> [<i>xwdfile</i>]</p>
-<h2>DESCRIPTION</h2>
-<p> Reads a X11 or X10 window dump file as input. Produces a portable anymap as output. The type of the output file depends on the input file &#8211; if it&#8217;s black &amp; white, a <i>pbm</i> file is written, else if it&#8217;s grayscale a <i>pgm</i> file, else a <i>ppm</i> file. The program tells you which type it is writing. </p>
-<p> Using this program, you can convert anything on an X workstation&#8217;s screen into an anymap. Just display whatever you&#8217;re interested in, do an xwd, run it through xwdtopnm, and then use pnmcut to select the part you want.</p>
-<h2>BUGS</h2>
-<p> I haven&#8217;t tested this tool with very many configurations, so there are probably bugs. Please let me know if you find any.</p>
-<h2>SEE ALSO</h2>
-<p> <a href="/docs/linux/man/1-pnmtoxwd/">pnmtoxwd</a>(1), <a href="/docs/linux/man/5-pnm/">pnm</a>(5), <a href="/docs/linux/man/1-xwd/">xwd</a>(1)</p>
-<h2>AUTHOR</h2>
-<p> Copyright (C) 1989, 1991 by Jef Poskanzer. </p>
+<p>xwdtopnm – convert an X11 or X10 window dump file to a PNM image</p>
+ <h2>SYNOPSIS</h2>
+<pre><code>xwdtopnm [-verbose] [-headerdump]
+    [xwdfile]</code></pre><h2>DESCRIPTION</h2>
+<p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
+<p><b>xwdtopnm</b> reads an X11 or X10 window dump file as input and produces a PNM image as output. The type of the output image depends on the input file - if it's black and white, the output is PBM. If it's grayscale, the output is PGM. Otherwise, it's PPM. The program tells you which type it is writing.</p>
+<p>Using this program, you can convert anything you can display on an X workstation's screen into a PNM image. Just display whatever you're interested in, run the <b>xwd</b> program to capture the contents of the window, run it through <b>xwdtopnm</b>, and then use <b>pamcut</b> to select the part you want.</p>
+<p>Note that a pseudocolor XWD image (typically what you get when you make a dump of a pseudocolor X window) has maxval 65535, which means the PNM file that <b>xwdtopnm</b> generates has maxval 65535. Many older image processing programs (that aren't part of the Netpbm package and don't use the Netpbm programming library) don't know how to handle a PNM image with maxval greater than 255 (because there are two bytes instead of one for each sample in the image). So you may want to run the output of <b>xwdtopnm</b> through <b>pamdepth</b> before feeding it to one of these old programs.</p>
+<p><b>xwdtopnm</b> can't convert every kind of XWD image (which essentially means it can't convert an XWD created from every kind of X display configuration). In particular, it cannot convert one with more than 24 bits per pixel.</p>
+
+ <h2>OPTIONS</h2>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>xwdtopnm</b> recognizes the following command line options:</p>
+
+<dl> 
+<dt><b>-verbose</b></dt> 
+<dd>This option causes <b>xwdtopnm</b> to display handy information about the input image and the conversion process.  </dd> 
+<dt><b>-headerdump</b></dt> 
+<dd>This option causes <b>xwdtopnm</b> to display the contents of the X11 header. It has no effect when the input is X10. This option was new in Netpbm 10.26 (December 2004).    </dd>
+</dl> <h2>NOTES</h2> <h3>Two Byte Samples</h3>
+<p><b>xwdtopnm</b> sometimes produces output with a maxval greater than 255, which means the maximum value of a sample (one intensity value, e.g. the red component of a pixel) is greater than 255 and therefore each sample takes 2 bytes to represent. This can be a problem because some programs expect those bytes in a different order from what the Netpbm format specs say, which is what <b>xwdtopnm</b> produces, which means they will see totally different colors than they should. <b>xv</b> is one such program.</p>
+<p>If this is a problem (e.g. you want to look at the output of <b>xwdtopnm</b> with <b>xv</b>), there are two ways to fix it:</p>
+
+<ul> <li>Pass the output through <b>pamendian</b> to produce the format the program expects.</li> <li>Pass the output through <b>pamdepth</b> to reduce the maxval below 256 so there is only one byte per sample.  </li>
+</ul>
+<p>Often, there is no good reason to have a maxval greater than 255. It happens because in XWD, but not PNM, each color component of a pixel can have different resolution, for example 5 bits for blue (maxval 31), 5 bits for red (maxval 31), and 6 bits for green (maxval 63), for a total of 16 bits per pixel. In order to reproduce the colors as closely as possible, <b>xwdtopnm</b> has to use a large maxval. In this example, it would use maxval 31 * 63 = 1953, which requires two bytes per sample, totalling 48 bits per pixel.</p>
+<p>Because this is a common and frustrating problem when using <b>xwdtopnm</b>, the program issues a warning whenever it generates output with two byte samples. You can quiet this warning with the <b>-quiet</b> common option . The warning was new in Netpbm 10.46 (March 2009).</p>
+
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-pnmtoxwd/">pnmtoxwd</a></b>(1), <b><a href="/docs/linux/man/1-pamendian/">pamendian</a></b>(1), <b><a href="/docs/linux/man/1-pamdepth/">pamdepth</a></b>(1), <b>pnm</b>(1), <b>xwd</b> man page</p>
+ <h2>AUTHOR</h2>
+<p>Copyright (C) 1989, 1991 by Jef Poskanzer.</p> <h2>DOCUMENT SOURCE</h2>
+<p>This manual page was generated by the Netpbm tool 'makeman' from HTML source. The master documentation is at</p>
+<dl> 
+ 
+<dd><b>http://netpbm.sourceforge.net/doc/xwdtopnm.html</b></dd>
+</dl>

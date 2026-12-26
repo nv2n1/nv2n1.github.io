@@ -8,236 +8,146 @@ url: "/docs/linux/man/1-vnstat/"
 description: "vnstat – a console-based network traffic monitor"
 ---
 
-<p> vnstat &#8211; a console-based network traffic monitor </p>
-<h2>SYNOPSIS</h2>
-<p> <code>vnstat</code> [ <code>-Ddhlmqrstuvw?</code> ] [ <code>--cleartop</code> ] [ <code>--config</code> <i>file</i> ] [ <code>--create</code> ] [ <code>--days</code> ] [ <code>--delete</code> ] [ <code>--dbdir</code> <i>directory</i> ] [ <code>--debug</code> ] [ <code>--disable</code> ] [ <code>--enable</code> ] [ <code>--exportdb</code> ] [ <code>--help</code> ] [ <code>--hours</code> ] [ <code>--importdb</code> <i>file</i> ] [ <code>-i</code> <i>interface</i> ] [ <code>--iface</code> <i>interface</i> ] [ <code>--iflist</code> ] [ <code>--json</code> <i>mode</i> ] [ <code>--live</code> <i>mode</i> ] [ <code>--locale</code> <i>locale</i> ] [ <code>--longhelp</code> ] [ <code>--months</code> ] [ <code>--nick</code> <i>nickname</i> ] [ <code>--oneline</code> ] [ <code>--query</code> ] [ <code>--rateunit</code> ] [ <code>--rebuildtotal</code> ] [ <code>--reset</code> ] [ <code>-ru</code> ] [ <code>--savemerged</code> ] [ <code>--short</code> ] [ <code>--showconfig</code> ] [ <code>--style</code> <i>number</i> ] [ <code>--sync</code> ] [ <code>--testkernel</code> ] [ <code>--top10</code> ] [ <code>-tr</code> <i>time</i> ] [ <code>--traffic</code> <i>time</i> ] [ <code>--update</code> ] [ <code>--version</code> ] [ <code>--weeks</code> ] [ <code>--xml</code> <i>mode</i> ] </p>
-<h2>DESCRIPTION</h2>
-<p> <code>vnStat</code> is a console-based network traffic monitor. It keeps a log of hourly, daily and monthly network traffic for the selected interface(s). However, it isn&#8217;t a packet sniffer. The traffic information is read from the <code><a href="/docs/linux/man/5-proc/">proc</a></code>(5) or <code>sys</code> filesystems depending on availability. That way vnStat can be used even without root permissions on most systems. </p>
-<p> The implementation is divided into two commands. The purpose of the <code>vnstat</code> command is to provide an interface for querying the traffic information stored in network interface specific databases where as the daemon <code><a href="/docs/linux/man/1-vnstatd/">vnstatd</a></code>(1) is responsible for data retrieval and storage. Although the daemon process is constantly running as a service, it is actually spending most of the time sleeping between data updates. </p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>--cleartop</code></dt>
-<dd> Remove all top 10 entries. </dd>
-<dt><code>--config </code><i>file</i></dt>
-<dd> Use <i>file</i> as configuration file instead of using normal configuration file search functionality. </dd>
-<dt><code>--create</code></dt>
-<dd> Create database for interface specified with <code>-i</code> or <code>--iface</code> option. </dd>
-<dt><code>-d, --days</code></dt>
-<dd> Show traffic statistics on a daily basis for the last 30 days. </dd>
-<dt><code>--dbdir </code><i>directory</i></dt>
-<dd> Use <i>directory</i> as database directory instead of using the directory specified in the configuration file or the hardcoded default if no configuration file is available. </dd>
-<dt><code>-D, --debug</code></dt>
-<dd> Show additional debug output. </dd>
-<dt><code>--delete</code></dt>
-<dd> Delete the database for the interface specified with <code>-i</code> or <code>--iface</code> and stop monitoring it. </dd>
-<dt><code>--enable, --disable</code></dt>
-<dd> Enable or disable updates for selected interface. Useful for interfaces that aren&#8217;t always available, like ppp0. If the interface goes down it should be disabled in order to avoid errors. Add something like <code>vnstat -r --disable -i ppp0</code> to the script that&#8217;s executed when the interface goes down and <code>vnstat --enable -i ppp0</code> to the up script. These two options aren&#8217;t needed when the daemon is used. </dd>
-<dt><code>--exportdb</code></dt>
-<dd> Instead of showing the database with a formatted output, this output will dump the whole database in a plain text based architeture independent format. The output can be imported back using the <code>--importdb</code> option and can be used for moving a database from one host to another. See the <code>--importdb</code> documentation below for an example. Using the output for scripting is possible but the outputs of <code>--xml</code> and <code>--json</code> are likely to be more suitable. The dump uses ; as field delimeter. </dd>
-<table>
-<tr VALIGN=top>
-<td>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;active;1</td>
-<td>activity status
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;interface;eth0</td>
-<td>name for the interface
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;nick;inet</td>
-<td>nick (if given)
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;created;1023895272</td>
-<td>creation date in Unix time
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;updated;1065467100</td>
-<td>when the database was updated
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;totalrx;569605</td>
-<td>all time total received MiB
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;totaltx;2023708</td>
-<td>all time total transmitted MiB
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;currx;621673719</td>
-<td>latest rx value in /proc
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;curtx;981730184</td>
-<td>latest tx value in /proc
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;totalrxk;644</td>
-<td>total rx KiB counter
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;totaltxk;494</td>
-<td>total tx KiB counter
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;btime;1059414541</td>
-<td>system boot time in Unix time
-</td>
-</tr>
-</table>
-<p> Then follows 30 lines like the following </p>
-<p>d;0;1078696800;559;7433;68;557;1 </p>
-<p> where d = days, 0 = day number in database (0 is today), 1077314401 date in Unix time, 559 = rx MiB, 7433 = tx MiB, 68 = rx KiB, 557 = tx KiB and 1 tells that vnStat has filled this value and it is in use. </p>
-<table>
-<tr VALIGN=top>
-<td>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;m;0;1078092000;48649;139704;527;252;1</td>
-<td>(x12)
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;t;0;1078351200;5979;47155;362;525;1</td>
-<td>(x10)
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;h;0;1078699800;118265;516545</td>
-<td>(x24)
-</td>
-</tr>
-</table>
-<p> m = months, t = top 10 and h = hours, all other fields are in the same order as in days except hours that doesn&#8217;t have a separate KiB value. For hours the forth and fifth fields have values in KiB. </p>
-<dt><code>-h, --hours</code></dt>
-<dd> Show traffic statistics on a hourly basis for the last 24 hours. </dd>
-<dt><code>--importdb </code><i>file</i></dt>
-<dd> Import a database from <i>file</i> which was previously exported using the <code>--exportdb</code> option. This can be used to transfer a database between different architectures and hosts, as the database is architecture dependant and not compatible between different architectures. First dump the database on one host, e.g. with <code>vnstat -i ppp0 --exportdb &gt;ppp0db.txt</code> and then import the text file on a different host using <code>vnstat -i ppp0 --importdb ppp0db.txt</code> </dd>
-<dt><code>-i, --iface </code><i>interface</i></dt>
-<dd> Select one specific <i>interface</i> and apply actions to only it. For queries, it is possible to merge the information of two or more interfaces using the <i>interface1+interface2+&#8230;</i> syntax. </dd>
-<dt><code>--iflist</code></dt>
-<dd> Show list of currently available interfaces. </dd>
-<dt><code>--json </code><i>mode</i></dt>
-<dd> Show database content for selected interface or all interfaces in json format. All traffic values in the output are in KiB. An optional <i>mode</i> parameter can be used for limiting the output to only selected information. Everything is shown by default. Setting <i>mode</i> to &#8216;h&#8217; will output only hours, &#8216;d&#8217; days, &#8216;m&#8217; months and &#8216;t&#8217; the top 10. </dd>
-<dt><code>-l, --live </code><i>mode</i></dt>
-<dd> Display current transfer rate for the selected interface in real time until interrupted. Statistics will be shown after interruption if the runtime was more than 10 seconds. An optional <i>mode</i> parameter can be used to select between the displaying of packets per second (mode 0) and transfer counters (mode 1) during execution. <code>--style</code> can also be used to affect the layout of the output. </dd>
-<dt><code>--locale </code><i>locale</i></dt>
-<dd> Use <i>locale</i> instead of using the locale setting specified in the configuration file or the system default if no configuration file is available. </dd>
-<dt><code>--longhelp</code></dt>
-<dd> Show complete options list. </dd>
-<dt><code>-m, --months</code></dt>
-<dd> Show traffic statistics on a monthly basis for the last 12 months. </dd>
-<dt><code>--nick </code><i>nickname</i></dt>
-<dd> Set the selected interfaces <i>nickname</i> as an alias the will be displayed in queries. Usage of <code>-u</code> is required to save the change and the daemon may not be running during the set operation. </dd>
-<dt><code>--oneline</code></dt>
-<dd> Show traffic summary for selected interface using one line with a parseable format. The output contains 15 fields with ; used as field delimeter. The 1st field contains the version information of the output that will be changed in future versions of vnStat if the field structure changes. The following fields in order 2) interface name, 3) timestamp for today, 4) rx for today, 5) tx for today, 6) total for today, 7) average traffic rate for today, 8) timestamp for current month, 9) rx for current month, 10) tx for current month, 11) total for current month, 12) average traffic rate for today, 13) all time total rx, 14) all time total tx, 15) all time total traffic. </dd>
-<dt><code>-q, --query</code></dt>
-<dd> Force database query mode. </dd>
-<dt><code>-r, --reset</code></dt>
-<dd> Reset the internal counters in the database for the selected interface. Use this if the interface goes down and back up, otherwise that interface will get some extra traffic to its database. Not needed when the daemon is used. </dd>
-<dt><code>--rebuildtotal</code></dt>
-<dd> Reset the total traffic counters and recount those using recorded months. </dd>
-<dt><code>-ru, --rateunit</code></dt>
-<dd> Swap the configured rate unit. If rate has been configured to be shown in bytes then rate will be shown in bits if this option is present. In the same way, if rate has been configured to be shown in bits then rate will be shown in bytes when this option is present. Alternatively 0 or 1 can be given as parameter for this option in order to select between bytes (0) and bits (1) regardless of the configuration file setting. </dd>
-<dt><code>--savemerged</code></dt>
-<dd> Write the end result of a database merge to the file <i>mergeddb</i> that can then be used as a new database if renamed. Top 10 traffic days isn&#8217;t included in the merge and will start empty in the new database. The merge interface syntax is documented in <code>-i, --iface</code> option. </dd>
-<dt><code>-s, --short</code></dt>
-<dd> Use short output mode. This mode is also used if more than one database is available. </dd>
-<dt><code>--style </code><i>number</i></dt>
-<dd> Modify the content and style of outputs. Set <i>number</i> to 0 for a more narrow output, 1 for enabling bar column, 2 for same as previous but with average traffic rate visible in summary and weekly outputs and 3 for enabling average traffic rate in all outputs where it is supported. 4 disables the use of terminal control characters in <code>-l / --live</code> mode. </dd>
-<dt><code>--sync</code></dt>
-<dd> Synchronize internal counters in the database with interface counters for the selected interface. Use this if the system is rebooted but interface counters aren&#8217;t reseted. Such can occur when suspend to ram/disk is used. Not needed when the daemon is used. </dd>
-<dt><code>--testkernel</code></dt>
-<dd> Test if the kernel boot time information always stays the same like it should or if it&#8217;s shifting. </dd>
-<dt><code>-t, --top10</code></dt>
-<dd> Show all time top 10 traffic days. </dd>
-<dt><code>-tr </code><i>time</i></dt>
-<dd> Calculate how much traffic goes through the selected interface during the given <i>time</i> seconds. The <i>time</i> will be 5 seconds if a number parameter isn&#8217;t specified. </dd>
-<dt><code>-u, --update</code></dt>
-<dd> Update all enabled databases or only the one specified with <code>-i</code> parameter. Not supported when the daemon is running. </dd>
-<dt><code>-v, --version</code></dt>
-<dd> Show current version. </dd>
-<dt><code>-w, --weeks</code></dt>
-<dd> Show traffic for 7 days, current and previous week. </dd>
-<dt><code>--xml </code><i>mode</i></dt>
-<dd> Show database content for selected interface or all interfaces in xml format. All traffic values in the output are in KiB. An optional <i>mode</i> parameter can be used for limiting the output to only selected information. Everything is shown by default. Setting <i>mode</i> to &#8216;h&#8217; will output only hours, &#8216;d&#8217; days, &#8216;m&#8217; months and &#8216;t&#8217; the top 10. </dd>
-<dt><code>-?, --help</code></dt>
-<dd> Show a command option summary. </dd>
-</dl>
-<h2>FILES</h2>
-<dl>
-<dt><i>/var/lib/vnstat/</i></dt>
-<dd> This directory contains all databases the program uses. Files are named according to the monitored interfaces. A backup copy of each database is kept in a file starting with a . (dot character) and otherwise named according to the original file. </dd>
-<dt><i>/etc/vnstat.conf</i></dt>
-<dd> Config file that will be used unless <i>$HOME/.vnstatrc</i> exists. See <code><a href="/docs/linux/man/5-vnstat-conf/">vnstat.conf</a></code>(5) for more information. </dd>
-</dl>
-<h2>EXAMPLES</h2>
-<dl>
-<dt><code>vnstat</code></dt>
-<dd> Display traffic summary for the default interface or multiple interfaces when more than one is monitored. </dd>
-<dt><code>vnstat -i eth0+eth1+eth3</code></dt>
-<dd> Display traffic summary for a merge of interfaces eth0, eth1 and eth3. </dd>
-<dt><code>vnstat -i eth2 --xml</code></dt>
-<dd> Output all information about interface eth2 in xml format. </dd>
-<dt><code>vnstat --json</code></dt>
-<dd> Output all information of all monitored interfaces in json format. </dd>
-<dt><code>vnstat -u -i eth0</code></dt>
-<dd> Force a database update for interface eth0 or create the database if it doesn&#8217;t exist. This is usually the first command used after a fresh install if the daemon isn&#8217;t used. </dd>
-<dt><code>vnstat -u -i eth0 --nick local</code></dt>
-<dd> Give interface eth0 the nickname &quot;local&quot;. That information will be later later visible as a label when eth0 is queried. The database will also be updated when this command is executed or created if the database doesn&#8217;t exist. </dd>
-<dt><code>vnstat -i eth2 --delete</code></dt>
-<dd> Delete database of interface eth2 and stop monitoring it. </dd>
-</dl>
-<h2>RESTRICTIONS</h2>
-<p> Updates needs to be executed at least as often as it is possible for the interface to generate enough traffic to overflow the kernel interface traffic counter. Otherwise, it is possible that some traffic won&#8217;t be seen. This isn&#8217;t an issue for 64-bit kernels but at least one update every hour is always required in order to provide proper input. With 32-bit kernels, the maximum time between two updates depends on how fast the interface can transfer 4 GiB. Calculated theoretical times are:</p>
-<dl>
-<dd>
-<table>
-<tr VALIGN=top>
-<td>10 Mbit: 54 minutes</td>
-<td>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>100 Mbit: 5 minutes</td>
-<td>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>1000 Mbit: 30 seconds</td>
-<td>
-</td>
-</tr>
-</table>
-</dd></dl>
-<p> However, for 1000 Mbit interfaces updating once every minute is usually a usable solution if faster updates can&#8217;t be used. </p>
-<p> Estimated traffic values are likely to be somewhat inaccurate if daily traffic is low because only the MiB counter is used to calculate the estimate. </p>
-<p> Virtual and aliased interfaces cannot be monitored because the kernel doesn&#8217;t provide traffic information for that type of interfaces. Such interfaces are usually named eth0:0, eth0:1, eth0:2 etc. where eth0 is the actual interface being aliased. </p>
-<p> Using long date output formats may cause misalignment in shown columns if the length of the date exceeds the fixed size allocation. </p>
-<h2>AUTHOR</h2>
-<p> Teemu Toivola &lt;tst at iki dot fi&gt; </p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-vnstatd/">vnstatd</a></code>(1), <code><a href="/docs/linux/man/1-vnstati/">vnstati</a></code>(1), <code><a href="/docs/linux/man/5-vnstat-conf/">vnstat.conf</a></code>(5), <code><a href="/docs/linux/man/5-proc/">proc</a></code>(5), <code><a href="/docs/linux/man/8-ifconfig/">ifconfig</a></code>(8), <code><a href="/docs/linux/man/7-units/">units</a></code>(7) </p>
+<p>vnstat – a console-based network traffic monitor</p>
+ <h2>SYNOPSIS</h2>
+<pre><code>vnstat [-5bDedhlmqstvy?] [--95th]
+    [--add] [--alert output exit type condition limit unit]
+    [--begin date] [--config file] [--days
+    [limit]] [--db file] [--dbdir directory]
+    [--dbiflist [mode]] [--debug] [--end
+    date] [--fiveminutes [limit]] [--help]
+    [-hg] [--hours [limit]] [--hoursgraph]
+    [-i interface] [--iface interface]
+    [--iflist [mode]] [--json [mode] [limit]]
+    [--limit limit] [--live [mode]] [--locale
+    locale] [--longhelp] [--merge source
+    destination] [--months [limit]] [--oneline
+    [mode]] [--query [mode]] [--rateunit
+    [mode]] [--remove] [--rename name] [-ru
+    [mode]] [--setalias alias] [--short]
+    [--showconfig] [--style number] [--top
+    [limit]] [-tr [time]] [--traffic [time]]
+    [--version] [--xml [mode] [limit]]
+    [--years [limit]] [interface]</code></pre><h2>DESCRIPTION</h2>
+<p><b>vnStat</b> is a console-based network traffic monitor. It keeps a log of 5 minute interval, hourly, daily, monthly and yearly network traffic for the selected interface(s). However, it isn't a packet sniffer. The traffic information is read from the <b><a href="/docs/linux/man/5-proc/">proc</a></b>(5) or <b>sys</b> filesystems depending on availability resulting in light use of system resources regardless of network traffic rate. That way vnStat can be used even without root permissions on most systems.</p>
+<p>Functionality is divided into two commands. The purpose of the <b>vnstat</b> command is to provide an interface for querying the traffic information stored in the database whereas the daemon <b>vnstatd</b>(8) is responsible for data retrieval, caching and storage. Although the daemon process is constantly running as a service, it is actually spending most of its time sleeping between data updates.</p>
+ <h2>OPTIONS</h2>
+<dl> 
+<dt><b>--95th</b></dt> 
+<dd>Show 95th percentile output for the ongoing month. This output uses the 5 minute resolution data of the ongoing month to calculate the 95th percentile traffic rate for received, transmitted and total. In addition, the minimum, average and maximum traffic rates for received, transmitted and total are also shown. This output requires the <b>5MinuteHours</b> configuration option to have a value of at least 744 for storing all the necessary data, otherwise 100% coverage isn't possible.  </dd> 
+<dt><b>--add</b></dt> 
+<dd>Create database entry for interface specified with <b>-i</b> or <b>--iface</b> option. The daemon can be running during this operation and will automatically start monitoring the interface without a restart within <b>SaveInterval</b> minutes if configuration option <b>RescanDatabaseOnSave</b> is enabled. Otherwise the daemon needs to be restarted in order for the added interface to be monitored.  </dd> 
+<dt><b>--alert </b><i>output exit type condition limit unit</i></dt> 
+<dd>Depending on values of given parameters, show alert, use different exit status or a combination of both when configured situation is met.  </dd>
+<dd><i>output</i> parameter takes a number from 0 to 3 and controls when, if at all, the command will result in output. '0' never produces output, '1' always produces output, '2' shows output only when usage estimate exceeds <i>limit</i> and '3' shows output only when <i>limit</i> is exceeded.  </dd> 
+ 
+<dd><i>exit</i> parameter takes a number from 0 to 5 and controls the exit status of the command. '0' always uses exit status 0, '1' always uses exit status 1, '2' uses exit status 1 if usage estimate exceeds <i>limit</i> but otherwise exit status 0 and '3' uses exit status 1 if <i>limit</i> is exceeded but otherwise exit status 0. '4' and '5' are equivalents of '2' and '3' with the difference that exit status 2 is used instead of exit status 1 when the condition is met. This can help differentiate alerts from errors as errors will always use exit status 1.  </dd> 
+ 
+<dd><i>type</i> parameter defines to which time range type usage the <i>limit</i> is compared against. Available options: 'h', 'hour', 'hourly', 'd', 'day', 'daily', 'm', 'month', 'monthly', 'y', 'year', 'yearly', 'p', '95', '95%'.  </dd> 
+ 
+<dd><i>condition</i> parameter defines if <i>limit</i> is compared to received (rx), transmitted (tx), total or estimated usage of these three. Available options: 'rx', 'tx', 'total', 'rx_estimate', 'tx_estimate', 'total_estimate'. Estimate options aren't available for 95th percentile <i>type</i>.  </dd> 
+ 
+<dd><i>limit</i> is a greater than zero integer without decimals which defines the traffic usage limit using the unit defined with the <i>unit</i> parameter. <i>unit</i> accepts the following options: 'B', 'KiB', 'MiB', 'GiB', 'TiB', 'PiB', 'EiB', 'KB', 'MB', 'GB', 'TB', 'PB', 'EB'. For 95th percentile <i>type</i> the following options are available: 'B/s', 'KiB/s', 'MiB/s', 'GiB/s', 'TiB/s', 'PiB/s', 'EiB/s', 'kB/s', 'MB/s', 'GB/s', 'TB/s', 'PB/s', 'EB/s', 'bit/s', 'Kibit/s', 'Mibit/s', 'Gibit/s', 'Tibit/s', 'Pibit/s', 'Eibit/s', 'kbit/s', 'Mbit/s', 'Gbit/s', 'Tbit/s', 'Pbit/s', 'Ebit/s'. Usage must exceed <i>limit</i> in order for the alarm to activate. Exactly the same usage as <i>limit</i> does not raise the alarm.  </dd> 
+ 
+<dd>Estimate calculation isn't limited to the estimate options in <i>condition</i> parameter but can also be achieved by using the estimate option in <i>output</i> or <i>exit</i> parameters. Missing or invalid parameters or parameter combination will result in <b>--alert</b> specific help output being shown.  </dd></dl>
+<dl> 
+<dt><b>-b, --begin </b><i>date</i></dt> 
+<dd>Begin the list output with a specific date / time defined by <i>date</i> instead of the begin being selected based on the number of entries to be shown. If <i>date</i> isn't available in the database then the closest later date will be used. <i>date</i> supports the following formats: YYYY-MM-DD HH:MM, YYYY-MM-DD and &quot;today&quot;. This option can only be used with <b>--json</b> , <b>--xml</b> and list outputs.  </dd> 
+<dt><b>--config </b><i>file</i></dt> 
+<dd>Use <i>file</i> as configuration file instead of using automatic configuration file search functionality. If <b>--config</b> is used multiple times, the configuration settings from files later on the command line will override configuration settings loaded from earlier files if the settings defined in the files overlap.  </dd> 
+<dt><b>-d, --days </b><i>[limit]</i></dt> 
+<dd>Show traffic statistics on a daily basis for the last days. The length of the list will be limited to 30 entries unless configured otherwise or unless the optional <i>limit</i> parameter is used. All entries stored in the database will be shown if <i>limit</i> is set to 0.  </dd> 
+<dt><b>--db </b><i>file</i></dt> 
+<dd>Use <i>file</i> as database file instead of searching for a database from the directory specified in the configuration file or the hardcoded default if no configuration file is available. This option overrides <b>--dbdir</b>.  </dd> 
+<dt><b>--dbdir </b><i>directory</i></dt> 
+<dd>Use <i>directory</i> as database directory instead of using the directory specified in the configuration file or the hardcoded default if no configuration file is available. This option is ignored if <b>--db</b> is also defined.  </dd> 
+<dt><b>--dbiflist </b><i>[mode]</i></dt> 
+<dd>List interfaces currently in the database. If <i>mode</i> is not defined or is set to 0 then the output will use a one line verbose format. If <i>mode</i> is set to 1 then the output will contain one interface per line and if <i>mode</i> is set to 2 then only the interface count will be shown as a single number. See also <b>--iflist</b>.  </dd> 
+<dt><b>-D, --debug</b></dt> 
+<dd>Show additional debug output.  </dd> 
+<dt><b>-e, --end </b><i>date</i></dt> 
+<dd>End the list output with a specific date / time defined by <i>date</i> instead of the latest date / time in the database. If <i>date</i> isn't available in the database then the closest earlier date will be used. <i>date</i> supports the following formats: YYYY-MM-DD HH:MM and YYYY-MM-DD. This option can only be used with <b>--json</b> , <b>--xml</b> and list outputs. In list outputs the estimate line is replaced with a sum line with values representing the sums of each column. The sum line is shown only if the output consists of more than one data line. This is applicable even if the defined <i>date</i> is the same as the current date. The top list also requires <b>--begin</b> to be used at the same time with this option.  </dd> 
+<dt><b>-5, --fiveminutes </b><i>[limit]</i></dt> 
+<dd>Show traffic statistics with a 5 minute resolution for the last hours. The length of the list will be limited to 24 entries unless configured otherwise or unless the optional <i>limit</i> parameter is used. All entries stored in the database will be shown if <i>limit</i> is set to 0.  </dd> 
+<dt><b>-h, --hours </b><i>[limit]</i></dt> 
+<dd>Show traffic statistics on a hourly basis. The length of the list will be limited to 24 entries unless configured otherwise or unless the optional <i>limit</i> parameter is used. All entries store in the database will be shown if the <i>limit</i> is set to 0.  </dd> 
+<dt><b>-hg, --hoursgraph</b></dt> 
+<dd>Show traffic statistics on a hourly basis for the last 24 hours using a bar graph followed by a table representing the numerical data.  </dd> 
+<dt><b>-i, --iface </b><i>interface</i></dt> 
+<dd>Select one specific <i>interface</i> and apply actions to only it. For database queries, it is possible to merge the information of two or more interfaces using the <i>interface1+interface2+...</i> syntax. All provided interfaces must be unique and must exist in the database when the merge syntax is used. Optionally, depending on the <b>InterfaceMatchMethod</b> configuration setting, <i>interface</i> can be replaced with <i>alias</i> previously set using <b>--setalias</b>. Merge syntax isn't supported when <i>alias</i> is used. The <b>-i, --iface</b> option is optional and <i>interface</i> can be used as parameter on the command line for selecting the used interface even without the option being explicitly used.  </dd> 
+<dt><b>--iflist </b><i>[mode]</i></dt> 
+<dd>List currently available interfaces. If <i>mode</i> is not defined or is set to 0 then the output will use a one line verbose format. If <i>mode</i> is set to 1 then the output will contain one interface per line and if <i>mode</i> is set to 2 then only the interface count will be shown as a single number. See also <b>--dbiflist</b>.  </dd> 
+<dt><b>--json </b><i>[mode] [limit]</i></dt> 
+<dd>Show database content for selected interface or all interfaces in json format. All traffic values in the output are in bytes unless otherwise indicated by the name of the key. An optional <i>mode</i> parameter can be used for limiting the output to only selected information. Everything except the 95th percentile output is shown by default. Setting <i>mode</i> to 's' will output a summary containing the last 2 entries of 5 minute, hourly, daily, monthly and yearly resolution data, 'f' will output only 5 minute resolution entries, 'h' hours, 'd' days, 'm' months, 'y' years, 't' the top days and 'p' the 95th percentile. Alternatively or in combination with <i>mode</i> an optional <i>limit</i> parameter can be used to limit the number of entries in the output. The <b>--json</b> option can be used in combination with <b>-l, --live</b> and <b>-tr</b> options without <i>mode</i> or <i>limit</i> having any effect to the output. The <b>jsonversion</b> field in the output contains the API version information. It will be changed only when the names or structures of previously existing content gets changed. In comparison, the <b>vnstatversion</b> field exists only as extra information.  </dd> 
+<dt><b>--limit </b><i>limit</i></dt> 
+<dd>Set the maximum number of shown entries in list outputs to <i>limit</i>. Usage of <b>--limit</b> overrides the default list entry limit values and the optional <i>limit</i> parameter given directly for a list query. All entries stored in the database will be shown if <i>limit</i> is set to 0. <b>--limit</b> can also be used to control the length of <b>--json</b> and <b>--xml</b> outputs.  </dd> 
+<dt><b>-l, --live </b><i>[mode]</i></dt> 
+<dd>Display current transfer rate for the selected interface in real time until interrupted. Statistics will be shown after interruption if the runtime was more than 10 seconds. An optional <i>mode</i> parameter can be used to select between the displaying of packets per second (mode 0) and transfer counters (mode 1) during execution. <b>--style</b> can also be used to affect the layout of the output. The output will be in json format if used in combination with <b>--json</b> option.  </dd> 
+<dt><b>--locale </b><i>locale</i></dt> 
+<dd>Use <i>locale</i> instead of using the locale setting specified in the configuration file or the system default if no configuration file is available.  </dd> 
+<dt><b>--longhelp</b></dt> 
+<dd>Show complete options list.  </dd> 
+<dt><b>--merge </b><i>source destination</i></dt> 
+<dd>Merge interface data from <i>source</i> database to <i>destination</i> database. Unless interfaces are specified, all interfaces from <i>source</i> will be merged to <i>destination</i>. A new database will be created if <i>destination</i> doesn't exist. If an interface of the same name doesn't exist in <i>destination</i> then a direct copy action for the data from <i>source</i> will be executed. If an interface of the same name already exists in <i>destination</i> then an additive merge action will be executed. The <i>source</i> database is always accessed as read-only and will never be modified by the merge actions. Changes to the <i>destination</i> database cannot be reversed as subtraction actions aren't supported. Execution of the merge needs to be acknowledged with an additional parameter. If this additional parameter isn't provided then a preview of the actions with additional guidance will be shown.  </dd>
+<dd>Both <i>source</i> and <i>destination</i> can either refer directly to database files or use an alternative <i>file:interface</i> syntax where the database file is suffixed with <i>:</i> followed with an interface name. When used as <i>source</i>, the alternative syntax allows specifying one interface to be merged from <i>source</i> to <i>destination</i> instead of all interfaces being merged. Additionally, it's possible to use the alternative syntax in <i>destination</i> for specifying to which interface the data will be merged to.  </dd></dl>
+<dl> 
+<dt><b>-m, --months </b><i>[limit]</i></dt> 
+<dd>Show traffic statistics on a monthly basis for the last months. The length of the list will be limited to 12 entries unless configured otherwise or unless the optional <i>limit</i> parameter is used. All entries stored in the database will be shown if <i>limit</i> is set to 0.  </dd> 
+<dt><b>--oneline </b><i>[mode]</i></dt> 
+<dd>Show traffic summary for selected interface using one line with a parsable format. The output contains 15 fields with ; used as field delimiter. The 1st field contains the API version information of the output that will only be changed in future versions if the field content or structure changes. The following fields in order 2) interface name, 3) timestamp for today, 4) rx for today, 5) tx for today, 6) total for today, 7) average traffic rate for today, 8) timestamp for current month, 9) rx for current month, 10) tx for current month, 11) total for current month, 12) average traffic rate for current month, 13) all time total rx, 14) all time total tx, 15) all time total traffic. An optional <i>mode</i> parameter can be used to force all fields to output in bytes without the unit itself shown.  </dd> 
+<dt><b>-q, --query </b><i>[mode]</i></dt> 
+<dd>Force database query mode. An optional <i>mode</i> parameter can be used to override the default query mode. 'a' results in short summary output being used when there are more than one interface in the database, otherwise regular summary output is used. 's' results in regular summary output being shown for one interface regardless of the number of interfaces in the database. When the optional <i>mode</i> parameter isn't defined, the configured <i>QueryMode</i> will be used instead.  </dd> 
+<dt><b>--remove</b></dt> 
+<dd>Delete the database entry for the interface specified with <b>-i</b> or <b>--iface</b> and stop monitoring it. The daemon can be running during this operation and will automatically detect the change.  </dd> 
+<dt><b>--rename </b><i>name</i></dt> 
+<dd>Rename the interface specified with <b>-i</b> or <b>--iface</b> in the database with new name <b>name</b>. The new name cannot already exist in the database. This operation doesn't cause any data loss. The daemon should not be running during this operation.  </dd> 
+<dt><b>-ru, --rateunit </b><i>[mode]</i></dt> 
+<dd>Swap the configured rate unit. If rate has been configured to be shown in bytes then rate will be shown in bits if this option is present. In the same way, if rate has been configured to be shown in bits then rate will be shown in bytes when this option is present. Alternatively, <i>mode</i> with either 0 or 1 can be used as parameter for this option in order to select between bytes (0) and bits (1) regardless of the configuration file setting.  </dd> 
+<dt><b>--setalias </b><i>alias</i></dt> 
+<dd>Set <i>alias</i> as an alias for the selected interface to be shown in queries. The set alias can be removed by specifying an empty string for <i>alias</i>. The daemon can be running during this operation.  </dd> 
+<dt><b>-s, --short</b></dt> 
+<dd>Use short output mode. This mode is also used when more than one interface is available in the database and no specific interface is selected.  </dd> 
+<dt><b>--showconfig</b></dt> 
+<dd>Show current configuration using the same format as the configuration file itself uses.  </dd> 
+<dt><b>--style </b><i>number</i></dt> 
+<dd>Modify the content and style of outputs. Set <i>number</i> to 0 for a narrower output, 1 for enabling bar column, 2 for same as previous but with average traffic rate visible in summary output and 3 for enabling average traffic rate in all outputs where it is supported. 4 disables the use of terminal control characters in <b>-l, --live</b> and <b>-tr, --traffic</b> modes.  </dd> 
+<dt><b>-t, --top </b><i>[limit]</i></dt> 
+<dd>Show all time top traffic days. The length of the list will be limited to 10 entries unless configured otherwise or unless the optional <i>limit</i> parameter is used. All entries stored in the database will be shown if <i>limit</i> is set to 0. When used with <b>--begin</b> and optionally with <b>--end</b>, the list will be generated using the daily data instead of separate top entries. The availability of daily data defines the boundaries the date specific query can access.  </dd> 
+<dt><b>-tr, --traffic </b><i>[time]</i></dt> 
+<dd>Calculate how much traffic goes through the selected interface during the given <i>time</i> seconds. The <i>time</i> will be 5 seconds if a number parameter isn't specified. The output will be in json format if used in combination with <b>--json</b> option. However, in that case, the countdown before results isn't shown. <b>--style</b> can also be used to affect the layout of the output.  </dd> 
+<dt><b>-v, --version</b></dt> 
+<dd>Show current version.  </dd> 
+<dt><b>--xml </b><i>[mode] [limit]</i></dt> 
+<dd>Show database content for selected interface or all interfaces in xml format. All traffic values in the output are in bytes unless otherwise indicated by the name of the key. An optional <i>mode</i> parameter can be used for limiting the output to only selected information. Everything except the 95th percentile output is shown by default. Setting <i>mode</i> to 's' will output a summary containing the last 2 entries of 5 minute, hourly, daily, monthly and yearly resolution data, 'f' will output only 5 minute resolution entries, 'h' hours, 'd' days, 'm' months, 'y' years, 't' the top days and 'p' the 95th percentile. Alternatively or in combination with <i>mode</i> an optional <i>limit</i> parameter can be used to limit the number of entries in the output. The <b>xmlversion</b> field in the output contains the API version information. It will be changed only when the names or structures of previously existing content gets changed. In comparison, the <b>vnstatversion</b> field exists only as extra information.  </dd> 
+<dt><b>-y, --years </b><i>[limit]</i></dt> 
+<dd>Show traffic statistics on a yearly basis for the last years. The list will show all entries by default unless configured otherwise or unless the optional <i>limit</i> parameter is used. All entries stored in the database will also be shown if <i>limit</i> is set to 0.  </dd> 
+<dt><b>-?, --help</b></dt> 
+<dd>Show a command option summary.  </dd>
+</dl> <h2>FILES</h2>
+<dl> 
+<dt><i>/var/lib/vnstat/</i></dt> 
+<dd>Default database directory.  </dd> 
+<dt><i>/etc/vnstat.conf</i></dt> 
+<dd>Config file that will be used unless <i>$HOME/.vnstatrc</i> exists. See <b><a href="/docs/linux/man/5-vnstat-conf/">vnstat.conf</a></b>(5) for more information.  </dd>
+</dl> <h2>EXAMPLES</h2>
+<dl> 
+<dt><b>vnstat</b></dt> 
+<dd>Display traffic summary for the default interface or multiple interfaces when more than one is monitored.  </dd> 
+<dt><b>vnstat -i eth0+eth1+eth3</b></dt> 
+<dd>Display traffic summary for a merge of interfaces eth0, eth1 and eth3.  </dd> 
+<dt><b>vnstat -i eth2 --xml</b></dt> 
+<dd>Output all information about interface eth2 in xml format.  </dd> 
+<dt><b>vnstat --json</b></dt> 
+<dd>Output all information of all monitored interfaces in json format.  </dd> 
+<dt><b>vnstat -i eth0 --setalias local</b></dt> 
+<dd>Give interface eth0 the alias &quot;local&quot;. That information will be later visible as a label when eth0 is queried.  </dd> 
+<dt><b>vnstat -i eth2 --remove</b></dt> 
+<dd>Delete database entries for interface eth2 and stop monitoring it.  </dd>
+</dl> <h2>RESTRICTIONS</h2>
+<p>Updates need to be executed at least as often as it is possible for the interface to generate enough traffic to overflow the kernel interface traffic counter. Otherwise, it is possible that some traffic won't be seen. With 32-bit interface traffic counters, the maximum time between two updates depends on how fast the interface can transfer 4 GiB. Note that there is no guarantee that a 64-bit kernel has 64-bit interface traffic counters for all interfaces. Calculated theoretical times are:</p> <table> <tr> <td>10 Mbit: 54 minutes</td> </tr> <tr> <td>100 Mbit: 5 minutes</td> </tr> <tr> <td>1000 Mbit: 30 seconds</td> </tr>
+</table> <p>Virtual and aliased interfaces cannot be monitored because the kernel doesn't provide traffic information for that type of interfaces. Such interfaces are usually named eth0:0, eth0:1, eth0:2 etc. where eth0 is the actual interface being aliased.</p>
+<p>Using long date output formats may cause misalignment in shown columns if the length of the date exceeds the fixed size allocation.</p>
+ <h2>AUTHOR</h2>
+<p>Teemu Toivola &lt;tst at iki dot fi&gt;</p>
+ <h2>SEE ALSO</h2>
+<p><b>vnstatd</b>(8), <b><a href="/docs/linux/man/1-vnstati/">vnstati</a></b>(1), <b><a href="/docs/linux/man/5-vnstat-conf/">vnstat.conf</a></b>(5), <b><a href="/docs/linux/man/5-proc/">proc</a></b>(5), <b><a href="/docs/linux/man/8-ifconfig/">ifconfig</a></b>(8), <b><a href="/docs/linux/man/7-units/">units</a></b>(7)</p>

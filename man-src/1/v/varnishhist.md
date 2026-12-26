@@ -8,58 +8,64 @@ url: "/docs/linux/man/1-varnishhist/"
 description: "varnishhist – Varnish request histogram"
 ---
 
-<p> varnishhist &#8211; Varnish request histogram</p>
-<h2>SYNOPSIS</h2>
-<p> varnishhist [-C] [-d] [-g &lt;request|vxid&gt;] [-h] [-L limit] [-n name] [-N filename] [-p period] [-P &lt;size|responsetime|tag:field_num:min:max&gt;] [-q query] [-r filename] [-T seconds] [-V]</p>
-<h2>DESCRIPTION</h2>
-<p> The varnishhist utility reads <a href="/docs/linux/man/1-varnishd/">varnishd</a>(1) shared memory logs and presents a continuously updated histogram showing the distribution of the last N requests by their processing. The value of N and the vertical scale are displayed in the top left corner. The horizontal scale is logarithmic. Hits are marked with a pipe character (&quot;|&quot;), and misses are marked with a hash character (&quot;#&quot;). </p>
-<p> The following options are available:</p>
-<dl>
-<dt><code>-C</code></dt>
-<dd> Do all regular expression and string matching caseless.</dd>
-<dt><code>-d</code></dt>
-<dd> Start processing log records at the head of the log instead of the tail.</dd>
-<dt><code>-g</code><i>&nbsp;&lt;request|vxid&gt;</i></dt>
-<dd> The grouping of the log records. The default is to group by vxid.</dd>
-<dt><code>-h</code></dt>
-<dd> Print program usage and exit</dd>
-<dt><code>-L</code><i>&nbsp;limit</i></dt>
-<dd> Sets the upper limit of incomplete transactions kept before the oldest transaction is force completed. A warning record is synthesized when this happens. This setting keeps an upper bound on the memory usage of running queries. Defaults to 1000 transactions.</dd>
-<dt><code>-n</code><i>&nbsp;name</i></dt>
-<dd> Specify the name of the varnishd instance to get logs from. If -n is not specified, the host name is used.</dd>
-<dt><code>-N</code><i>&nbsp;filename</i></dt>
-<dd> Specify the filename of a stale VSM instance. When using this option the abandonment checking is disabled.</dd>
-<dt><code>-p</code><i>&nbsp;period</i></dt>
-<dd> Specified the number of seconds between screen refreshes. Default is 1 second, and can be changed at runtime by pressing the [1-9] keys.</dd>
-<dt><code>-P</code><i>&nbsp;&lt;size|responsetime|tag:field_num:min:max&gt;</i></dt>
-<dd> Either specify &quot;size&quot; or &quot;responsetime&quot; profile or create a new one. Define the tag we&#8217;ll look for, and the field number of the value we are interested in. min and max are the boundaries of the graph (these are power of tens).</dd>
-<dt><code>-q</code><i>&nbsp;query</i></dt>
-<dd> Specifies the VSL query to use.</dd>
-<dt><code>-r</code><i>&nbsp;filename</i></dt>
-<dd> Read log in binary file format from this file. The file can be created with <code>varnishlog -B -w filename</code>.</dd>
-<dt><code>-T</code><i>&nbsp;seconds</i></dt>
-<dd> Sets the transaction timeout in seconds. This defines the maximum number of seconds elapsed between a Begin tag and the End tag. If the timeout expires, a warning record is synthesized and the transaction is force completed. Defaults to 120 seconds.</dd>
-<dt><code>-V</code></dt>
-<dd> Print version information and exit.</dd></dl>
-<h2>SEE ALSO</h2>
-<dl>
-<dt>&bull;</dt>
-<dd> <a href="/docs/linux/man/1-varnishd/">varnishd</a>(1)</dd>
-<dt>&bull;</dt>
-<dd> <a href="/docs/linux/man/1-varnishlog/">varnishlog</a>(1)</dd>
-<dt>&bull;</dt>
-<dd> <a href="/docs/linux/man/1-varnishncsa/">varnishncsa</a>(1)</dd>
-<dt>&bull;</dt>
-<dd> <a href="/docs/linux/man/1-varnishstat/">varnishstat</a>(1)</dd>
-<dt>&bull;</dt>
-<dd> <a href="/docs/linux/man/1-varnishtop/">varnishtop</a>(1)</dd></dl>
-<h2>HISTORY</h2>
-<p> The varnishhist utility was developed by Poul-Henning Kamp in cooperation with Verdens Gang AS and Varnish Software AS. This manual page was written by Dag-Erling Smørgrav.</p>
-<h2>COPYRIGHT</h2>
-<p> This document is licensed under the same licence as Varnish itself. See LICENCE for details.</p>
-<dl>
-<dt>&bull;</dt>
-<dd> Copyright (c) 2006 Verdens Gang AS</dd>
-<dt>&bull;</dt>
-<dd> Copyright (c) 2006-2014 Varnish Software AS </dd>
-</dl>
+<p>varnishhist - Varnish request histogram</p> <h2>SYNOPSIS</h2>
+<pre><code>varnishhist [-B &lt;factor&gt;] [-C] [-d] [-g
+    &lt;request|vxid&gt;] [-h] [-L &lt;limit&gt;] [-n &lt;workdir&gt;] [-p
+    &lt;period&gt;] [-P responsetime] [-P reqbodytime] [-P size] [-P Bereqtime]
+    [-P Beresptime] [-P BerespBodytime] [-P Besize] [-P
+    &lt;[cbE:]tag:[prefix]:field_num[:min:max]&gt;] [-Q &lt;file&gt;] [-q
+    &lt;query&gt;] [-r &lt;filename&gt;] [-t &lt;seconds|off&gt;] [-T
+    &lt;seconds&gt;] [-V]</code></pre><h2>DESCRIPTION</h2>
+<p>The varnishhist utility reads <a href="/docs/linux/man/1-varnishd/">varnishd</a>(1) shared memory logs and presents a continuously updated histogram showing the distribution of the last N requests by their processing. The value of N and the vertical scale are displayed in the top left corner. The horizontal scale is logarithmic. Hits are marked with a pipe character (&quot;|&quot;), and misses are marked with a hash character (&quot;#&quot;).</p>
+<p>The following options are available:</p> <dl> 
+<dt><b>-B</b><i> &lt;factor&gt;</i></dt> 
+<dd>Factor to bend time by. Particularly useful when [-r]eading from a vsl file. =1 process in near real time, &lt;1 slow-motion, &gt;1 time-lapse (useless unless reading from a file). At runtime, &lt; halves and &gt; doubles.</dd> 
+<dt><b>-C</b></dt> 
+<dd>Do all regular expression and string matching caseless.</dd> 
+<dt><b>-d</b></dt> 
+<dd>Process log records at the head of the log and exit.</dd> 
+<dt><b>-g</b><i> &lt;request|vxid&gt;</i></dt> 
+<dd>The grouping of the log records. The default is to group by vxid.</dd> 
+<dt><b>-h</b></dt> 
+<dd>Print program usage and exit</dd> 
+<dt><b>-L</b><i> &lt;limit&gt;</i></dt> 
+<dd>Sets the upper limit of incomplete transactions kept before the oldest transaction is force completed. A warning record is synthesized when this happens. This setting keeps an upper bound on the memory usage of running queries. Defaults to 1000 transactions.</dd> 
+<dt><b>-n</b><i> &lt;workdir&gt;</i></dt> 
+<dd>Specify the varnish working directory of the instance to attach to. See <i><a href="/docs/linux/man/1-varnishd/">varnishd</a>(1)</i> <b>-n</b> option documentation for additional information and defaults.</dd> 
+<dt><b>-p</b><i> &lt;period&gt;</i></dt> 
+<dd>Specified the number of seconds between screen refreshes. Default is 1 second, and can be changed at runtime by pressing the [0-9] keys (powers of 2 in seconds or + and - (double/halve the speed).</dd> 
+<dt><b>-P</b><i> responsetime</i></dt> 
+<dd>Predefined client profile: graph the total time from start of request processing (first byte received) until ready to deliver the client response (field 3 of SLT_Timestamp Process: VSL tag).</dd> 
+<dt><b>-P</b><i> reqbodytime</i></dt> 
+<dd>Predefined client profile: graph the time for reading the request body (field 3 of SLT_Timestamp ReqBody: VSL tag).</dd> 
+<dt><b>-P</b><i> size</i></dt> 
+<dd>Predefined client profile: graph the size of responses (field 5 of SLT_ReqAcct VSL tag).</dd> 
+<dt><b>-P</b><i> Bereqtime</i></dt> 
+<dd>Predefined backend profile: graph the time from beginning of backend processing until a backend request is sent completely (field 3 of SLT_Timestamp Bereq: VSL tag).</dd> 
+<dt><b>-P</b><i> Beresptime</i></dt> 
+<dd>Predefined backend profile: graph the time from beginning of backend processing until the response headers are being received completely (field 3 of SLT_Timestamp Beresp: VSL tag).</dd> 
+<dt><b>-P</b><i> BerespBodytime</i></dt> 
+<dd>Predefined backend profile: graph the time from beginning of backend processing until the response body has been received (field 3 of SLT_Timestamp BerespBody: VSL tag).</dd> 
+<dt><b>-P</b><i> Besize</i></dt> 
+<dd>Predefined backend profile: graph the backend response body size (field 5 of SLT_BereqAcct VSL tag).</dd> 
+<dt><b>-P</b><i> &lt;[cbE:]tag:[prefix]:field_num[:min:max]&gt;</i></dt> 
+<dd>Graph the given custom definition defined as: an optional (c)lient, (b)ackend or (E)SI filter (defaults to client), the tag we'll look for, a prefix to look for (can be empty, but must be terminated by a colon) and the field number of the value we are interested in. min and max are the boundaries of the graph in powers of ten and default to -6 and 3.</dd> 
+<dt><b>-Q</b><i> &lt;file&gt;</i></dt> 
+<dd>Specifies the file containing the VSL query to use. When multiple -Q or -q options are specified, all queries are considered as if the 'or' operator was used to combine them.</dd> 
+<dt><b>-q</b><i> &lt;query&gt;</i></dt> 
+<dd>Specifies the VSL query to use. When multiple -q or -Q options are specified, all queries are considered as if the 'or' operator was used to combine them.</dd> 
+<dt><b>-r</b><i> &lt;filename&gt;</i></dt> 
+<dd>Read log in binary file format from this file. The file can be created with <b>varnishlog -w filename</b>. If the filename is -, logs are read from the standard input. and cannot work as a daemon.</dd> 
+<dt><b>-t</b><i> &lt;seconds|off&gt;</i></dt> 
+<dd>Timeout before returning error on initial VSM connection. If set the VSM connection is retried every 0.5 seconds for this many seconds. If zero the connection is attempted only once and will fail immediately if unsuccessful. If set to &quot;off&quot;, the connection will not fail, allowing the utility to start and wait indefinitely for the Varnish instance to appear. Defaults to 5 seconds.</dd> 
+<dt><b>-T</b><i> &lt;seconds&gt;</i></dt> 
+<dd>Sets the transaction timeout in seconds. This defines the maximum number of seconds elapsed between a Begin tag and the End tag. If the timeout expires, a warning record is synthesized and the transaction is force completed. Defaults to 120 seconds.</dd> 
+<dt><b>-V</b></dt> 
+<dd>Print version information and exit.</dd> 
+<dt><b>--optstring</b></dt> 
+<dd>Print the optstring parameter to <b><a href="/docs/linux/man/3-getopt/">getopt</a>(3)</b> to help writing wrapper scripts.</dd>
+</dl><h2>SEE ALSO</h2> <ul> <li><i><a href="/docs/linux/man/1-varnishd/">varnishd</a>(1)</i></li> <li><i><a href="/docs/linux/man/1-varnishlog/">varnishlog</a>(1)</i></li> <li><i><a href="/docs/linux/man/1-varnishncsa/">varnishncsa</a>(1)</i></li> <li><i><a href="/docs/linux/man/1-varnishstat/">varnishstat</a>(1)</i></li> <li><i><a href="/docs/linux/man/1-varnishtop/">varnishtop</a>(1)</i></li> <li><i><a href="/docs/linux/man/7-vsl/">vsl</a>(7)</i></li>
+</ul><h2>HISTORY</h2>
+<p>The varnishhist utility was developed by Poul-Henning Kamp in cooperation with Verdens Gang AS and Varnish Software AS. This manual page was written by Dag-Erling Smørgrav.</p> <h2>COPYRIGHT</h2>
+<p>This document is licensed under the same licence as Varnish itself. See LICENCE for details.</p> <ul> <li>Copyright (c) 2006 Verdens Gang AS</li> <li>Copyright (c) 2006-2015 Varnish Software AS</li>
+</ul>

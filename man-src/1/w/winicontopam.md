@@ -8,54 +8,43 @@ url: "/docs/linux/man/1-winicontopam/"
 description: "winicontopam – convert a Microsoft Windows icon file into a Netpbm PAM file"
 ---
 
-<p> winicontopam &#8211; convert a Microsoft Windows icon file into a Netpbm PAM file </p>
-<h2>SYNOPSIS</h2>
-<p> <code>winicontopam</code> [<code>-image=</code><i>index</i> | <code>-allimages</code>] [<code>-andmasks</code>] [<code>-verbose</code>] [<i>icon_file</i>] </p>
-<p> All options can be abbreviated to their shortest unique prefix. You may use two hyphens instead of one to designate an option. You may use either white space or equals signs between an option name and its value. </p>
-<h2>DESCRIPTION</h2>
-<p> This program is part of <code><a href="/docs/linux/man/1-netpbm/">Netpbm</a></code>(1) </p>
-<p> <code>winicontopam</code> reads a Microsoft Windows icon file and converts it to one or more RGB_ALPHA Netpbm PAM files. </p>
-<p> The alpha channel is copied from the 8-bit transparency data from the icon, if present. If no 8-bit transparency data is available, the alpha channel is constructed from the so-called &amp;lsquo;AND mask&amp;rsquo;. </p>
-<p> The output goes to Standard Output. </p>
-<p> The output is a multi-image PAM file. If you want a separate file for each image, use <code><a href="/docs/linux/man/1-pamsplit/">pamsplit</a></code>(1) </p>
-<h2>OPTIONS</h2>
-<p> In addition to the options common to all programs based on libnetpbm (most notably <code>-quiet</code>, see Common Options ), <code>winicontopam</code> recognizes the following command line options: </p>
-<dl>
-<dt><code>-allimages</code></dt>
-<dd> Convert all images in the input. </dd>
-<p> You may not specify this together with <code>-image</code>. </p>
-<p> By default, <code>winicontopam</code> converts only the one &amp;lsquo;best quality&amp;rsquo; image (largest, then most bits per pixel). </p>
-<dt><code>-image=</code><i>index</i></dt>
-<dd> Convert image number <i>index</i> (starting with zero). </dd>
-<p> You may not specify this together with <code>-allimages</code>. </p>
-<p> By default, <code>winicontopam</code> converts the &amp;lsquo;best quality&amp;rsquo; image (largest, then most bits per pixel). </p>
-<dt><code>-andmasks</code></dt>
-<dd> If the image to be extracted contains both 8-bit transparency data and AND mask, write a five-channel Netpbm PAM file with the AND mask stored to the fifth plane. </dd>
-<dt><code>-verbose</code></dt>
-<dd> Print more messages </dd>
+<p>winicontopam – convert a Microsoft Windows icon file into a Netpbm PAM file</p>
+
+ <h2>SYNOPSIS</h2>
+<p>winicontopam [-image=index | -allimages] [-andmasks] [-verbose] [icon_file]</p><p>All options can be abbreviated to their shortest unique prefix. You may use two hyphens instead of one to designate an option. You may use either white space or equals signs between an option name and its value.</p><h2>DESCRIPTION</h2>
+<p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
+<p><b>winicontopam</b> reads a Microsoft Windows icon file and converts it to one or more RGB_ALPHA Netpbm PAM images.</p>
+<p>There are two kinds of transparency information a a Windows icon can have: and mask and graded transparency map. The and mask is older and indicates for each pixel whether it is fully opaque or fully transparent. The graded transparency map can indicate translucent values too. The graded transparency map is present in an icon that uses PNG encoding or uses BMP encoding with 32 bits per pixel.</p>
+<p>The transparency plane in the PAM output of <b>winicontopam</b> comes from <br/> the graded transparency map if it exists and the and mask otherwise.</p>
+<p>An icon may actually have both forms of transparency information. See <b>-andmasks</b>.</p>
+<p>The output goes to Standard Output.</p>
+<p>The output is a multi-image PAM file. If you want a separate file for each image, use <b><b>pamsplit</b></b>(1).</p>
+
+ <h2>OPTIONS</h2>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>winicontopam</b> recognizes the following command line options:</p>
+
+<dl> 
+<dt><b>-allimages</b></dt> 
+<dd>Convert all images in the input. <p>You may not specify this together with <b>-image</b>.</p> <p>By default, <b>winicontopam</b> converts only the one &quot;best quality&quot; image (largest, then most bits per pixel).</p>  </dd> 
+<dt><b>-image=</b><i>index</i></dt> 
+<dd>Convert image number <i>index</i> (starting with zero). <p>You may not specify this together with <b>-allimages</b>.</p> <p>By default, <b>winicontopam</b> converts the &quot;best quality&quot; image (largest, then most bits per pixel).</p>  </dd> 
+<dt><b>-andmasks</b></dt> 
+<dd>If the image to be extracted contains both graded transparency data and an AND mask, produce five-channel Netpbm PAM images with the AND mask as the fifth plane. An image that formally has graded transparency data, but it indicates nothing but opaque pixels is considered not to have graded transparency data, so <b>-andmasks</b> would have no effect on it.  </dd> 
+<dt><b>-verbose</b></dt> 
+<dd>Print more messages     </dd>
+</dl> <h2>SEE ALSO</h2>
+<ul> <li><b><b>pamtowinicon</b></b>(1)</li> <li><b><b>winicontoppm</b></b>(1)</li> <li><b><b>pamsplit</b></b>(1)</li> <li><b><b>pam</b></b>(1)</li> <li><b><b>winicon</b></b>(1)  </li>
+</ul>
+<p>For information on the PNG format, see <a href="http://schaik.com/png">http://schaik.com/png</a> .</p>
+
+ <h2>HISTORY</h2>
+<p><b>winicontopam</b> was new in Netpbm 10.63 (June 2013). It obsoleted <b>winicontoppm</b> by providing more function and conforming better to Netpbm conventions.</p>
+
+ <h2>AUTHOR</h2>
+<p>Copyright (C) 2013 by Ludolf Holzheid.</p>
+<p>Translated to Netpbm coding style by Bryan Henderson.</p> <h2>DOCUMENT SOURCE</h2>
+<p>This manual page was generated by the Netpbm tool 'makeman' from HTML source. The master documentation is at</p>
+<dl> 
+ 
+<dd><b>http://netpbm.sourceforge.net/doc/winicontopam.html</b></dd>
 </dl>
-<h2>SEE ALSO</h2>
-<dl>
-<dt>&bull;</dt>
-<dd>
-<p> <code><a href="/docs/linux/man/1-pamtowinicon/">pamtowinicon</a></code>(1) </p>
-</dd><dt>&bull;</dt>
-<dd>
-<p> <code><a href="/docs/linux/man/1-winicontoppm/">winicontoppm</a></code>(1) </p>
-</dd><dt>&bull;</dt>
-<dd>
-<p> <code><a href="/docs/linux/man/1-pamsplit/">pamsplit</a></code>(1) </p>
-</dd><dt>&bull;</dt>
-<dd>
-<p> <code>pam</code>(1)<br/>
-&nbsp;</p>
-</dd><dt>&bull;</dt>
-<dd>
-<p> <code><a href="/docs/linux/man/1-winicon/">winicon</a></code>(1) </p>
-</dd></dl>
-<p> For information on the PNG format, see <a rel="nofollow" href="http://schaik.com/png">http://schaik.com/png</a> . </p>
-<h2>HISTORY</h2>
-<p> <code>winicontopam</code> was new in Netpbm 10.63 (June 2013). It obsoleted <code>winicontoppm</code> by providing more function and conforming better to Netpbm conventions. </p>
-<h2>AUTHOR</h2>
-<p> Copyright (C) 2013 by Ludolf Holzheid. </p>
-<p> Translated to Netpbm coding style by Bryan Henderson. </p>
