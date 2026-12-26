@@ -8,32 +8,24 @@ url: "/docs/linux/man/3-gnutls_x509_crl_sign/"
 description: "gnutls_x509_crl_sign – API function"
 ---
 
-<p> gnutls_x509_crl_sign &#8211; API function</p>
-<h2>SYNOPSIS</h2>
-<p> <code>#include &lt;gnutls/compat.h&gt;</code> </p>
-<p> <code>int gnutls_x509_crl_sign(gnutls_x509_crl_t </code><i>crl</i><code>, gnutls_x509_crt_t </code><i>issuer</i><code>, gnutls_x509_privkey_t </code><i>issuer_key</i><code>);</code></p>
-<h2>ARGUMENTS</h2>
-<dl>
-<dt>gnutls_x509_crl_t crl</dt>
-<dd> should contain a gnutls_x509_crl_t structure</dd>
-<dt>gnutls_x509_crt_t issuer</dt>
-<dd> is the certificate of the certificate issuer</dd>
-<dt>gnutls_x509_privkey_t issuer_key</dt>
-<dd> holds the issuer&#8217;s private key</dd></dl>
-<h2>DESCRIPTION</h2>
-<p> This function is the same a <code>gnutls_x509_crl_sign2()</code> with no flags, and SHA1 as the hash algorithm.</p>
-<h2>RETURNS</h2>
-<p> On success, <code>GNUTLS_E_SUCCESS</code> (0) is returned, otherwise a negative error value.</p>
-<h2>DEPRECATED</h2>
-<p> Use <code>gnutls_x509_crl_privkey_sign()</code>.</p>
-<h2>REPORTING BUGS</h2>
-<p> Report bugs to &lt;bugs [at] gnutls.org&gt;.<br/>
- Home page: <a rel="nofollow" href="http://www.gnutls.org">http://www.gnutls.org</a> </p>
-<h2>COPYRIGHT</h2>
-<p> Copyright &#169; 2001-2014 Free Software Foundation, Inc..<br/>
- Copying and distribution of this file, with or without modification, are permitted in any medium without royalty provided the copyright notice and this notice are preserved.</p>
-<h2>SEE ALSO</h2>
-<p> The full documentation for <code>gnutls</code> is maintained as a Texinfo manual. If the /usr/share/doc/gnutls/ directory does not contain the HTML form visit <code></p>
-<dl>
-<dt><a rel="nofollow" href="http://www.gnutls.org/manual/">http://www.gnutls.org/manual/</a></dt>
-<dd> </code></dd></dl>
+<p>gnutls_x509_crl_sign – API function</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;gnutls/x509.h&gt;
+int gnutls_x509_crl_sign(gnutls_x509_crl_t crl, gnutls_x509_crt_t issuer, gnutls_x509_privkey_t issuer_key);</code></pre><h2>ARGUMENTS</h2>
+<dl> 
+<dt>gnutls_x509_crl_t crl</dt> 
+<dd>should contain a gnutls_x509_crl_t type</dd> 
+<dt>gnutls_x509_crt_t issuer</dt> 
+<dd>is the certificate of the certificate issuer</dd> 
+<dt>gnutls_x509_privkey_t issuer_key</dt> 
+<dd>holds the issuer's private key</dd>
+</dl> <h2>DESCRIPTION</h2>
+<p>This function is the same a <b>gnutls_x509_crl_sign2()</b> with no flags, and an appropriate hash algorithm. The hash algorithm used may vary between versions of GnuTLS, and it is tied to the security level of the issuer's public key.</p> <h2>RETURNS</h2>
+<p>On success, <b>GNUTLS_E_SUCCESS</b> (0) is returned, otherwise a negative error value.</p> <h2>REPORTING BUGS</h2>
+<p>Report bugs to &lt;bugs@gnutls.org&gt;. <br/> Home page: https://www.gnutls.org</p>
+ <h2>COPYRIGHT</h2>
+<p>Copyright © 2001-2023 Free Software Foundation, Inc., and others. <br/> Copying and distribution of this file, with or without modification, are permitted in any medium without royalty provided the copyright notice and this notice are preserved.</p> <h2>SEE ALSO</h2>
+<p>The full documentation for <b>gnutls</b> is maintained as a Texinfo manual. If the /usr/share/doc/gnutls/ directory does not contain the HTML form visit</p>
+<dl> 
+<dt>https://www.gnutls.org/manual/</dt> 
+
+</dl>
