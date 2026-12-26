@@ -5,150 +5,43 @@ name: "perl5142delta"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perl5142delta/"
-description: "perl5142delta - what is new for perl v5.14.2"
+description: "perl5142delta – what is new for perl v5.14.2"
 ---
 
-perl5142delta - what is new for perl v5.14.2 
-
-<h2>DESCRIPTION</h2>
-
- This document describes differences between the 5.14.1 release and the 5.14.2 release. 
-
- If you are upgrading from an earlier release such as 5.14.0, first read perl5141delta, which describes differences between 5.14.0 and 5.14.1.
-
-<h2>Core Enhancements</h2>
-
- No changes since 5.14.0.
-
-<h2>Security</h2>
-
-<h3>File::Glob::bsd_glob() memory error with GLOB_ALTDIRFUNC (CVE-2011-2728).</h3>
-
- Calling <tt>&quot;File::Glob::bsd_glob&quot;</tt> with the unsupported flag GLOB_ALTDIRFUNC would cause an access violation / segfault. A Perl program that accepts a flags value from an external source could expose itself to denial of service or arbitrary code execution attacks. There are no known exploits in the wild. The problem has been corrected by explicitly disabling all unsupported flags and setting unused function pointers to null. Bug reported by Clément Lecigne.
-
-<h3>Encode decode_xs n-byte heap-overflow (CVE-2011-2939)</h3>
-
- A bug in <tt>&quot;Encode&quot;</tt> could, on certain inputs, cause the heap to overflow. This problem has been corrected. Bug reported by Robert Zacek.
-
-<h2>Incompatible Changes</h2>
-
- There are no changes intentionally incompatible with 5.14.0. If any exist, they are bugs and reports are welcome.
-
-<h2>Deprecations</h2>
-
- There have been no deprecations since 5.14.0.
-
-<h2>Modules and Pragmata</h2>
-
-<h3>New Modules and Pragmata</h3>
-
- None
-
-<h3>Updated Modules and Pragmata</h3>
-
-<dl>
-<dt>&bull;
-</dt><dd> CPAN has been upgraded from version 1.9600 to version 1.9600_01. 
- CPAN::Distribution has been upgraded from version 1.9602 to 1.9602_01. 
- Backported bugfixes from CPAN version 1.9800. Ensures proper detection of <tt>&quot;configure_requires&quot;</tt> prerequisites from CPAN Meta files in the case where <tt>&quot;dynamic_config&quot;</tt> is true. [rt.cpan.org #68835] 
- Also ensures that <tt>&quot;configure_requires&quot;</tt> is only checked in META files, not MYMETA files, so protect against MYMETA generation that drops <tt>&quot;configure_requires&quot;</tt>.
-</dd><dt>&bull;
-</dt><dd> Encode has been upgraded from version 2.42 to 2.42_01. 
- See ``Security''.
-</dd><dt>&bull;
-</dt><dd> File::Glob has been upgraded from version 1.12 to version 1.13. 
- See ``Security''.
-</dd><dt>&bull;
-</dt><dd> PerlIO::scalar has been upgraded from version 0.11 to 0.11_01. 
- It fixes a problem with <tt>&quot;open my $fh, &quot;&gt;&quot;, \$scalar&quot;</tt> not working if <tt>$scalar</tt> is a copy-on-write scalar.</dd></dl>
-
-<h3>Removed Modules and Pragmata</h3>
-
- None
-
-<h2>Platform Support</h2>
-
-<h3>New Platforms</h3>
-
- None
-
-<h3>Discontinued Platforms</h3>
-
- None
-
-<h3>Platform-Specific Notes</h3>
-
-<dl>
-<dt>HP-UX PA-RISC/64 now supports gcc-4.x
-</dt><dd> A fix to correct the socketsize now makes the test suite pass on HP-UX PA-RISC for 64bitall builds.
-</dd><dt>Building on OS X 10.7 Lion and Xcode 4 works again
-</dt><dd> The build system has been updated to work with the build tools under Mac OS X 10.7.</dd></dl>
-
-<h2>Bug Fixes</h2>
-
-<dl>
-<dt>&bull;
-</dt><dd> In <tt>@INC</tt> filters (subroutines returned by subroutines in <tt>@INC</tt>), <tt>$_</tt> used to misbehave: If returned from a subroutine, it would not be copied, but the variable itself would be returned; and freeing <tt>$_</tt> (e.g., with <tt>&quot;undef *_&quot;</tt>) would cause perl to crash. This has been fixed [perl #91880].
-</dd><dt>&bull;
-</dt><dd> Perl 5.10.0 introduced some faulty logic that made ``U*'' in the middle of a pack template equivalent to ``U0'' if the input string was empty. This has been fixed [perl #90160].
-</dd><dt>&bull;
-</dt><dd> <tt>&quot;caller&quot;</tt> no longer leaks memory when called from the DB package if <tt>@DB::args</tt> was assigned to after the first call to <tt>&quot;caller&quot;</tt>. Carp was triggering this bug [perl #97010].
-</dd><dt>&bull;
-</dt><dd> <tt>&quot;utf8::decode&quot;</tt> had a nasty bug that would modify copy-on-write scalars' string buffers in place (i.e., skipping the copy). This could result in hashes having two elements with the same key [perl #91834].
-</dd><dt>&bull;
-</dt><dd> Localising a tied variable used to make it read-only if it contained a copy-on-write string.
-</dd><dt>&bull;
-</dt><dd> Elements of restricted hashes (see the fields pragma) containing copy-on-write values couldn't be deleted, nor could such hashes be cleared (<tt>&quot;%hash = ()&quot;</tt>).
-</dd><dt>&bull;
-</dt><dd> Locking a hash element that is a glob copy no longer causes subsequent assignment to it to corrupt the glob.
-</dd><dt>&bull;
-</dt><dd> A panic involving the combination of the regular expression modifiers <tt>&quot;/aa&quot;</tt> introduced in 5.14.0 and the <tt>&quot;\b&quot;</tt> escape sequence has been fixed [perl #95964].</dd></dl>
-
-<h2>Known Problems</h2>
-
- This is a list of some significant unfixed bugs, which are regressions from 5.12.0.
-<dl>
-<dt>&bull;
-</dt><dd> <tt>&quot;PERL_GLOBAL_STRUCT&quot;</tt> is broken. 
- Since perl 5.14.0, building with <tt>&quot;-DPERL_GLOBAL_STRUCT&quot;</tt> hasn't been possible. This means that perl currently doesn't work on any platforms that require it to be built this way, including Symbian. 
- While <tt>&quot;PERL_GLOBAL_STRUCT&quot;</tt> now works again on recent development versions of perl, it actually working on Symbian again hasn't been verified. 
- We'd be very interested in hearing from anyone working with Perl on Symbian.</dd></dl>
-
-<h2>Acknowledgements</h2>
-
- Perl 5.14.2 represents approximately three months of development since Perl 5.14.1 and contains approximately 1200 lines of changes across 61 files from 9 authors. 
-
- Perl continues to flourish into its third decade thanks to a vibrant community of users and developers. The following people are known to have contributed the improvements that became Perl 5.14.2: 
-
- Craig A. Berry, David Golden, Father Chrysostomos, Florian Ragwitz, H.Merijn Brand, Karl Williamson, Nicholas Clark, Pau Amma and Ricardo Signes.
-
-<h2>Reporting Bugs</h2>
-
- If you find what you think is a bug, you might check the articles recently posted to the comp.lang.perl.misc newsgroup and the perl bug database at <a rel="nofollow" HREF="http://rt.perl.org/perlbug/">http://rt.perl.org/perlbug/</a> . There may also be information at <a rel="nofollow" HREF="http://www.perl.org/">http://www.perl.org/</a> , the Perl Home Page. 
-
- If you believe you have an unreported bug, please run the perlbug program included with your release. Be sure to trim your bug down to a tiny but sufficient test case. Your bug report, along with the output of <tt>&quot;perl -V&quot;</tt>, will be sent off to perlbug [at] perl.org to be analysed by the Perl porting team. 
-
- If the bug you are reporting has security implications, which make it inappropriate to send to a publicly archived mailing list, then please send it to perl5-security-report [at] perl.org. This points to a closed subscription unarchived mailing list, which includes all the core committers, who be able to help assess the impact of issues, figure out a resolution, and help co-ordinate the release of patches to mitigate or fix the problem across all platforms on which Perl is supported. Please only use this address for security issues in the Perl core, not for modules independently distributed on CPAN.
-
-<h2>SEE ALSO</h2>
-
- The <i>Changes</i> file for an explanation of how to view exhaustive details on what changed. 
-
- The <i></i><i>INSTALL</i><i></i> file for how to build Perl. 
-
- The <i></i><i>README</i><i></i> file for general stuff. 
-
- The <i>Artistic</i> and <i>Copying</i> files for copyright information. 
-
-
-
-<dt><a HREF="#lbAH">Incompatible Changes</a>
-</dt><dt><a HREF="#lbAI">Deprecations</a>
-</dt><dt><a HREF="#lbAJ">Modules and Pragmata</a>
-</dt><dt><a HREF="#lbAN">Platform Support</a>
-</dt><dt><a HREF="#lbAR">Bug Fixes</a>
-</dt><dt><a HREF="#lbAS">Known Problems</a>
-</dt><dt><a HREF="#lbAT">Acknowledgements</a>
-</dt><dt><a HREF="#lbAU">Reporting Bugs</a>
-</dt><dt><a HREF="#lbAV">SEE ALSO</a>
-</dt></dl>
+<p>perl5142delta – what is new for perl v5.14.2</p> <h2>DESCRIPTION</h2>
+<p>This document describes differences between the 5.14.1 release and the 5.14.2 release.</p>
+<p>If you are upgrading from an earlier release such as 5.14.0, first read perl5141delta, which describes differences between 5.14.0 and 5.14.1.</p> <h2>Core Enhancements</h2>
+<p>No changes since 5.14.0.</p> <h2>Security</h2> <h3>File::Glob::bsd_glob() memory error with GLOB_ALTDIRFUNC (CVE-2011-2728)</h3>
+<p>Calling &quot;File::Glob::bsd_glob&quot; with the unsupported flag GLOB_ALTDIRFUNC would cause an access violation / segfault. A Perl program that accepts a flags value from an external source could expose itself to denial of service or arbitrary code execution attacks. There are no known exploits in the wild. The problem has been corrected by explicitly disabling all unsupported flags and setting unused function pointers to null. Bug reported by Clément Lecigne.</p> <h3>&quot;Encode&quot; decode_xs n-byte heap-overflow (CVE-2011-2939)</h3>
+<p>A bug in &quot;Encode&quot; could, on certain inputs, cause the heap to overflow. This problem has been corrected. Bug reported by Robert Zacek.</p> <h2>Incompatible Changes</h2>
+<p>There are no changes intentionally incompatible with 5.14.0. If any exist, they are bugs and reports are welcome.</p> <h2>Deprecations</h2>
+<p>There have been no deprecations since 5.14.0.</p> <h2>Modules and Pragmata</h2> <h3>New Modules and Pragmata</h3>
+<p>None</p> <h3>Updated Modules and Pragmata</h3>
+<ul> <li>CPAN has been upgraded from version 1.9600 to version 1.9600_01. <p>CPAN::Distribution has been upgraded from version 1.9602 to 1.9602_01.</p> <p>Backported bugfixes from CPAN version 1.9800. Ensures proper detection of &quot;configure_requires&quot; prerequisites from CPAN Meta files in the case where &quot;dynamic_config&quot; is true. [rt.cpan.org #68835]</p> <p>Also ensures that &quot;configure_requires&quot; is only checked in META files, not MYMETA files, so protect against MYMETA generation that drops &quot;configure_requires&quot;.</p> </li> <li>Encode has been upgraded from version 2.42 to 2.42_01. <p>See &quot;Security&quot;.</p> </li> <li>File::Glob has been upgraded from version 1.12 to version 1.13. <p>See &quot;Security&quot;.</p> </li> <li>PerlIO::scalar has been upgraded from version 0.11 to 0.11_01. <p>It fixes a problem with &quot;open my $fh, &quot;&gt;&quot;, \$scalar&quot; not working if $scalar is a copy-on-write scalar.</p> </li>
+</ul> <h3>Removed Modules and Pragmata</h3>
+<p>None</p> <h2>Platform Support</h2> <h3>New Platforms</h3>
+<p>None</p> <h3>Discontinued Platforms</h3>
+<p>None</p> <h3>Platform-Specific Notes</h3>
+<dl> 
+<dt>HP-UX PA-RISC/64 now supports gcc-4.x</dt> 
+<dd>A fix to correct the socketsize now makes the test suite pass on HP-UX PA-RISC for 64bitall builds.</dd> 
+<dt>Building on OS X 10.7 Lion and Xcode 4 works again</dt> 
+<dd>The build system has been updated to work with the build tools under Mac OS X 10.7.</dd>
+</dl> <h2>Bug Fixes</h2>
+<ul> <li>In @INC filters (subroutines returned by subroutines in @INC), $_ used to misbehave: If returned from a subroutine, it would not be copied, but the variable itself would be returned; and freeing $_ (e.g., with &quot;undef *_&quot;) would cause perl to crash. This has been fixed [perl #91880].</li> <li>Perl 5.10.0 introduced some faulty logic that made &quot;U*&quot; in the middle of a pack template equivalent to &quot;U0&quot; if the input string was empty. This has been fixed [perl #90160].</li> <li>&quot;caller&quot; no longer leaks memory when called from the DB package if @DB::args was assigned to after the first call to &quot;caller&quot;. Carp was triggering this bug [perl #97010].</li> <li>&quot;utf8::decode&quot; had a nasty bug that would modify copy-on-write scalars' string buffers in place (i.e., skipping the copy). This could result in hashes having two elements with the same key [perl #91834].</li> <li>Localising a tied variable used to make it read-only if it contained a copy-on-write string.</li> <li>Elements of restricted hashes (see the fields pragma) containing copy-on-write values couldn't be deleted, nor could such hashes be cleared (&quot;%hash = ()&quot;).</li> <li>Locking a hash element that is a glob copy no longer causes subsequent assignment to it to corrupt the glob.</li> <li>A panic involving the combination of the regular expression modifiers &quot;/aa&quot; introduced in 5.14.0 and the &quot;\b&quot; escape sequence has been fixed [perl #95964].</li>
+</ul> <h2>Known Problems</h2>
+<p>This is a list of some significant unfixed bugs, which are regressions from 5.12.0.</p>
+<dl> 
+<dt>•</dt> 
+<dd>&quot;PERL_GLOBAL_STRUCT&quot; is broken. <p>Since perl 5.14.0, building with &quot;-DPERL_GLOBAL_STRUCT&quot; hasn't been possible. This means that perl currently doesn't work on any platforms that require it to be built this way, including Symbian.</p> <p>While &quot;PERL_GLOBAL_STRUCT&quot; now works again on recent development versions of perl, it actually working on Symbian again hasn't been verified.</p> <p>We'd be very interested in hearing from anyone working with Perl on Symbian.</p> </dd>
+</dl> <h2>Acknowledgements</h2>
+<p>Perl 5.14.2 represents approximately three months of development since Perl 5.14.1 and contains approximately 1200 lines of changes across 61 files from 9 authors.</p>
+<p>Perl continues to flourish into its third decade thanks to a vibrant community of users and developers. The following people are known to have contributed the improvements that became Perl 5.14.2:</p>
+<p>Craig A. Berry, David Golden, Father Chrysostomos, Florian Ragwitz, H.Merijn Brand, Karl Williamson, Nicholas Clark, Pau Amma and Ricardo Signes.</p> <h2>Reporting Bugs</h2>
+<p>If you find what you think is a bug, you might check the articles recently posted to the comp.lang.perl.misc newsgroup and the perl bug database at http://rt.perl.org/perlbug/ . There may also be information at http://www.perl.org/ , the Perl Home Page.</p>
+<p>If you believe you have an unreported bug, please run the perlbug program included with your release. Be sure to trim your bug down to a tiny but sufficient test case. Your bug report, along with the output of &quot;perl -V&quot;, will be sent off to perlbug@perl.org to be analysed by the Perl porting team.</p>
+<p>If the bug you are reporting has security implications, which make it inappropriate to send to a publicly archived mailing list, then please send it to perl5-security-report@perl.org. This points to a closed subscription unarchived mailing list, which includes all the core committers, who be able to help assess the impact of issues, figure out a resolution, and help co-ordinate the release of patches to mitigate or fix the problem across all platforms on which Perl is supported. Please only use this address for security issues in the Perl core, not for modules independently distributed on CPAN.</p> <h2>SEE ALSO</h2>
+<p>The <i>Changes</i> file for an explanation of how to view exhaustive details on what changed.</p>
+<p>The <i>INSTALL</i> file for how to build Perl.</p>
+<p>The <i>README</i> file for general stuff.</p>
+<p>The <i>Artistic</i> and <i>Copying</i> files for copyright information.</p>

@@ -8,109 +8,56 @@ url: "/docs/linux/man/1-perl5203delta/"
 description: "perl5203delta – what is new for perl v5.20.3"
 ---
 
-<p> perl5203delta &#8211; what is new for perl v5.20.3 </p>
-<h2>DESCRIPTION</h2>
-<p> This document describes differences between the 5.20.2 release and the 5.20.3 release. </p>
-<p> If you are upgrading from an earlier release such as 5.20.1, first read perl5202delta, which describes differences between 5.20.1 and 5.20.2.</p>
-<h2>Incompatible Changes</h2>
-<p> There are no changes intentionally incompatible with 5.20.2. If any exist, they are bugs, and we request that you submit a report. See &#8220;Reporting Bugs&#8221; below.</p>
-<h2>Modules and Pragmata</h2>
-<h3>Updated Modules and Pragmata</h3>
-<dl>
-<dt>&bull;</dt>
-<dd> Errno has been upgraded from version 1.20_05 to 1.20_06. </dd>
-<p> Add <code>-P</code> to the pre-processor command-line on GCC 5. GCC added extra line directives, breaking parsing of error code definitions. [perl #123784] &lt;<a rel="nofollow" href="https://rt.perl.org/Ticket/Display.html?id=123784">https://rt.perl.org/Ticket/Display.html?id=123784</a>&gt;</p>
-<dt>&bull;</dt>
-<dd> Module::CoreList has been upgraded from version 5.20150214 to 5.20150822. </dd>
-<p> Updated to cover the latest releases of Perl.</p>
-<dt>&bull;</dt>
-<dd> perl5db.pl has been upgraded from 1.44 to 1.44_01. </dd>
-<p> The debugger would cause an assertion failure. [perl #124127] &lt;<a rel="nofollow" href="https://rt.perl.org/Ticket/Display.html?id=124127">https://rt.perl.org/Ticket/Display.html?id=124127</a>&gt;</dl>
-<h2>Documentation</h2>
-<h3>Changes to Existing Documentation</h3>
-<p> <i>perlfunc</i></p>
-<dl>
-<dt>&bull;</dt>
-<dd> Mention that <tt>&quot;study()&quot;</tt> is currently a no-op.</dd></dl>
-<p> <i>perlguts</i></p>
-<dl>
-<dt>&bull;</dt>
-<dd> The OOK example has been updated to account for COW changes and a change in the storage of the offset.</dd></dl>
-<p> <i>perlhacktips</i></p>
-<dl>
-<dt>&bull;</dt>
-<dd> Documentation has been added illustrating the perils of assuming the contents of static memory pointed to by the return values of Perl wrappers for C library functions doesn&#8217;t change.</dd></dl>
-<p> <i>perlpodspec</i></p>
-<dl>
-<dt>&bull;</dt>
-<dd> The specification of the POD language is changing so that the default encoding of PODs that aren&#8217;t in UTF-8 (unless otherwise indicated) is CP1252 instead of ISO-8859-1 (Latin1).</dd></dl>
-<h2>Utility Changes</h2>
-<h3>h2ph</h3>
-<dl>
-<dt>&bull;</dt>
-<dd> <code>h2ph</code> now handles hexadecimal constants in the compiler&#8217;s predefined macro definitions, as visible in <tt>$Config{cppsymbols}</tt>. [perl #123784] &lt;<a rel="nofollow" href="https://rt.perl.org/Ticket/Display.html?id=123784">https://rt.perl.org/Ticket/Display.html?id=123784</a>&gt;</dd></dl>
-<h2>Testing</h2>
-<dl>
-<dt>&bull;</dt>
-<dd> <i>t/perf/taint.t</i> has been added to see if optimisations with taint issues are keeping things fast.</dd>
-<dt>&bull;</dt>
-<dd> <i>t/porting/re_context.t</i> has been added to test that utf8 and its dependencies only use the subset of the <tt>&quot;$1..$n&quot;</tt> capture vars that <code>Perl_save_re_context()</code> is hard-coded to localize, because that function has no efficient way of determining at runtime what vars to localize.</dd></dl>
-<h2>Platform Support</h2>
-<h3>Platform-Specific Notes</h3>
-<dl>
-<dt>Win32</dt>
-<dl>
-<dl>
-<dt>&bull;</dt>
-<dd> Previously, when compiling with a 64-bit Visual C++, every Perl XS module (including CPAN ones) and Perl aware C file would unconditionally have around a dozen warnings from <i>hv_func.h</i>. These warnings have been silenced. GCC (all bitness) and 32-bit Visual C++ were not affected.</dd>
-<dt>&bull;</dt>
-<dd> <code>miniperl.exe</code> is now built with <code>-fno-strict-aliasing</code>, allowing 64-bit builds to complete with GCC 4.8. [perl #123976] &lt;<a rel="nofollow" href="https://rt.perl.org/Ticket/Display.html?id=123976">https://rt.perl.org/Ticket/Display.html?id=123976</a>&gt;</dd></dl>
+<p>perl5203delta – what is new for perl v5.20.3</p> <h2>DESCRIPTION</h2>
+<p>This document describes differences between the 5.20.2 release and the 5.20.3 release.</p>
+<p>If you are upgrading from an earlier release such as 5.20.1, first read perl5202delta, which describes differences between 5.20.1 and 5.20.2.</p> <h2>Incompatible Changes</h2>
+<p>There are no changes intentionally incompatible with 5.20.2. If any exist, they are bugs, and we request that you submit a report. See &quot;Reporting Bugs&quot; below.</p> <h2>Modules and Pragmata</h2> <h3>Updated Modules and Pragmata</h3>
+<ul> <li>Errno has been upgraded from version 1.20_05 to 1.20_06. <p>Add <b>-P</b> to the pre-processor command-line on GCC 5. GCC added extra line directives, breaking parsing of error code definitions. [GH #14491] &lt;https://github.com/Perl/perl5/issues/14491&gt;</p> </li> <li>Module::CoreList has been upgraded from version 5.20150214 to 5.20150822. <p>Updated to cover the latest releases of Perl.</p> </li> <li>perl5db.pl has been upgraded from 1.44 to 1.44_01. <p>The debugger would cause an assertion failure. [GH #14605] &lt;https://github.com/Perl/perl5/issues/14605&gt;</p> </li>
+</ul> <h2>Documentation</h2> <h3>Changes to Existing Documentation</h3>
+<p><i>perlfunc</i></p>
+<dl> 
+<dt>•</dt> 
+<dd>Mention that study() is currently a no-op.</dd>
 </dl>
-<dl>
+<p><i>perlguts</i></p>
+<dl> 
+<dt>•</dt> 
+<dd>The OOK example has been updated to account for COW changes and a change in the storage of the offset.</dd>
 </dl>
+<p><i>perlhacktips</i></p>
+<dl> 
+<dt>•</dt> 
+<dd>Documentation has been added illustrating the perils of assuming the contents of static memory pointed to by the return values of Perl wrappers for C library functions doesn't change.</dd>
 </dl>
-<h2>Selected Bug Fixes</h2>
-<dl>
-<dt>&bull;</dt>
-<dd> Repeated global pattern matches in scalar context on large tainted strings were exponentially slow depending on the current match position in the string. [perl #123202] &lt;<a rel="nofollow" href="https://rt.perl.org/Ticket/Display.html?id=123202">https://rt.perl.org/Ticket/Display.html?id=123202</a>&gt;</dd>
-<dt>&bull;</dt>
-<dd> The original visible value of <tt>$/</tt> is now preserved when it is set to an invalid value. Previously if you set <tt>$/</tt> to a reference to an array, for example, perl would produce a runtime error and not set PL_rs, but Perl code that checked <tt>$/</tt> would see the array reference. [perl #123218] &lt;<a rel="nofollow" href="https://rt.perl.org/Ticket/Display.html?id=123218">https://rt.perl.org/Ticket/Display.html?id=123218</a>&gt;</dd>
-<dt>&bull;</dt>
-<dd> Perl 5.14.0 introduced a bug whereby <tt>&quot;eval { LABEL: }&quot;</tt> would crash. This has been fixed. [perl #123652] &lt;<a rel="nofollow" href="https://rt.perl.org/Ticket/Display.html?id=123652">https://rt.perl.org/Ticket/Display.html?id=123652</a>&gt;</dd>
-<dt>&bull;</dt>
-<dd> Extending an array cloned from a parent thread could result in &#8220;Modification of a read-only value attempted&#8221; errors when attempting to modify the new elements. [perl #124127] &lt;<a rel="nofollow" href="https://rt.perl.org/Ticket/Display.html?id=124127">https://rt.perl.org/Ticket/Display.html?id=124127</a>&gt;</dd>
-<dt>&bull;</dt>
-<dd> Several cases of data used to store environment variable contents in core C code being potentially overwritten before being used have been fixed. [perl #123748] &lt;<a rel="nofollow" href="https://rt.perl.org/Ticket/Display.html?id=123748">https://rt.perl.org/Ticket/Display.html?id=123748</a>&gt;</dd>
-<dt>&bull;</dt>
-<dd> UTF-8 variable names used in array indexes, unquoted UTF-8 HERE-document terminators and UTF-8 function names all now work correctly. [perl #124113] &lt;<a rel="nofollow" href="https://rt.perl.org/Ticket/Display.html?id=124113">https://rt.perl.org/Ticket/Display.html?id=124113</a>&gt;</dd>
-<dt>&bull;</dt>
-<dd> A subtle bug introduced in Perl 5.20.2 involving UTF-8 in regular expressions and sometimes causing a crash has been fixed. A new test script has been added to test this fix; see under &#8220;Testing&#8221;. [perl #124109] &lt;<a rel="nofollow" href="https://rt.perl.org/Ticket/Display.html?id=124109">https://rt.perl.org/Ticket/Display.html?id=124109</a>&gt;</dd>
-<dt>&bull;</dt>
-<dd> Some patterns starting with <tt>&quot;/.*..../&quot;</tt> matched against long strings have been slow since Perl 5.8, and some of the form <tt>&quot;/.*..../i&quot;</tt> have been slow since Perl 5.18. They are now all fast again. [perl #123743] &lt;<a rel="nofollow" href="https://rt.perl.org/Ticket/Display.html?id=123743">https://rt.perl.org/Ticket/Display.html?id=123743</a>&gt;</dd>
-<dt>&bull;</dt>
-<dd> Warning fatality is now ignored when rewinding the stack. This prevents infinite recursion when the now fatal error also causes rewinding of the stack. [perl #123398] &lt;<a rel="nofollow" href="https://rt.perl.org/Ticket/Display.html?id=123398">https://rt.perl.org/Ticket/Display.html?id=123398</a>&gt;</dd>
-<dt>&bull;</dt>
-<dd> <tt>&quot;setpgrp($nonzero)&quot;</tt> (with one argument) was accidentally changed in Perl 5.16 to mean <tt>setpgrp(0)</tt>. This has been fixed.</dd>
-<dt>&bull;</dt>
-<dd> A crash with <tt>&quot;%::=(); J-&gt;${\&quot;::&quot;}&quot;</tt> has been fixed. [perl #125541] &lt;<a rel="nofollow" href="https://rt.perl.org/Ticket/Display.html?id=125541">https://rt.perl.org/Ticket/Display.html?id=125541</a>&gt;</dd>
-<dt>&bull;</dt>
-<dd> Regular expression possessive quantifier Perl 5.20 regression now fixed. <tt>&quot;qr/&quot;</tt><i></i><i>PAT</i><i></i><tt>&quot;{&quot;</tt><i>min</i>,<i>max</i><tt>&quot;}+&quot;</tt><tt>&quot;/&quot;</tt> is supposed to behave identically to <tt>&quot;qr/(?&gt;&quot;</tt><i></i><i>PAT</i><i></i><tt>&quot;{&quot;</tt><i>min</i>,<i>max</i><tt>&quot;})/&quot;</tt>. Since Perl 5.20, this didn&#8217;t work if <i>min</i> and <i>max</i> were equal. [perl #125825] &lt;<a rel="nofollow" href="https://rt.perl.org/Ticket/Display.html?id=125825">https://rt.perl.org/Ticket/Display.html?id=125825</a>&gt;</dd>
-<dt>&bull;</dt>
-<dd> Code like <tt>&quot;/$a[/&quot;</tt> used to read the next line of input and treat it as though it came immediately after the opening bracket. Some invalid code consequently would parse and run, but some code caused crashes, so this is now disallowed. [perl #123712] &lt;<a rel="nofollow" href="https://rt.perl.org/Ticket/Display.html?id=123712">https://rt.perl.org/Ticket/Display.html?id=123712</a>&gt;</dd></dl>
-<h2>Acknowledgements</h2>
-<p> Perl 5.20.3 represents approximately 7 months of development since Perl 5.20.2 and contains approximately 3,200 lines of changes across 99 files from 26 authors. </p>
-<p> Excluding auto-generated files, documentation and release tools, there were approximately 1,500 lines of changes to 43 .pm, .t, .c and .h files. </p>
-<p> Perl continues to flourish into its third decade thanks to a vibrant community of users and developers. The following people are known to have contributed the improvements that became Perl 5.20.3: </p>
-<p> Alex Vandiver, Andy Dougherty, Aristotle Pagaltzis, Chris &#8216;BinGOs&#8217; Williams, Craig A. Berry, Dagfinn Ilmari Mannsåker, Daniel Dragan, David Mitchell, Father Chrysostomos, H.Merijn Brand, James E Keenan, James McCoy, Jarkko Hietaniemi, Karen Etheridge, Karl Williamson, kmx, Lajos Veres, Lukas Mai, Matthew Horsfall, Petr Písař, Randy Stauner, Ricardo Signes, Sawyer X, Steve Hay, Tony Cook, Yves Orton. </p>
-<p> The list above is almost certainly incomplete as it is automatically generated from version control history. In particular, it does not include the names of the (very much appreciated) contributors who reported issues to the Perl bug tracker. </p>
-<p> Many of the changes included in this version originated in the CPAN modules included in Perl&#8217;s core. We&#8217;re grateful to the entire CPAN community for helping Perl to flourish. </p>
-<p> For a more complete list of all of Perl&#8217;s historical contributors, please see the <i></i><i>AUTHORS</i><i></i> file in the Perl source distribution.</p>
-<h2>Reporting Bugs</h2>
-<p> If you find what you think is a bug, you might check the articles recently posted to the comp.lang.perl.misc newsgroup and the perl bug database at <a rel="nofollow" href="https://rt.perl.org/">https://rt.perl.org/</a> . There may also be information at <a rel="nofollow" href="http://www.perl.org/">http://www.perl.org/</a> , the Perl Home Page. </p>
-<p> If you believe you have an unreported bug, please run the perlbug program included with your release. Be sure to trim your bug down to a tiny but sufficient test case. Your bug report, along with the output of <tt>&quot;perl -V&quot;</tt>, will be sent off to perlbug [at] perl.org to be analysed by the Perl porting team. </p>
-<p> If the bug you are reporting has security implications, which make it inappropriate to send to a publicly archived mailing list, then please send it to perl5-security-report [at] perl.org. This points to a closed subscription unarchived mailing list, which includes all the core committers, who will be able to help assess the impact of issues, figure out a resolution, and help co-ordinate the release of patches to mitigate or fix the problem across all platforms on which Perl is supported. Please only use this address for security issues in the Perl core, not for modules independently distributed on CPAN.</p>
-<h2>SEE ALSO</h2>
-<p> The <i>Changes</i> file for an explanation of how to view exhaustive details on what changed. </p>
-<p> The <i></i><i>INSTALL</i><i></i> file for how to build Perl. </p>
-<p> The <i></i><i>README</i><i></i> file for general stuff. </p>
-<p> The <i>Artistic</i> and <i>Copying</i> files for copyright information. </p>
+<p><i>perlpodspec</i></p>
+<dl> 
+<dt>•</dt> 
+<dd>The specification of the POD language is changing so that the default encoding of PODs that aren't in UTF-8 (unless otherwise indicated) is CP1252 instead of ISO-8859-1 (Latin1).</dd>
+</dl> <h2>Utility Changes</h2> <h3>h2ph</h3>
+<dl> 
+<dt>•</dt> 
+<dd><b>h2ph</b> now handles hexadecimal constants in the compiler's predefined macro definitions, as visible in $Config{cppsymbols}. [GH #14491] &lt;https://github.com/Perl/perl5/issues/14491&gt;</dd>
+</dl> <h2>Testing</h2>
+<ul> <li><i>t/perf/taint.t</i> has been added to see if optimisations with taint issues are keeping things fast.</li> <li><i>t/porting/re_context.t</i> has been added to test that utf8 and its dependencies only use the subset of the &quot;$1..$n&quot; capture vars that <b>Perl_save_re_context()</b> is hard-coded to localize, because that function has no efficient way of determining at runtime what vars to localize.</li>
+</ul> <h2>Platform Support</h2> <h3>Platform-Specific Notes</h3>
+<dl> 
+<dt>Win32</dt> 
+
+</dl> <ul> <li>Previously, when compiling with a 64-bit Visual C++, every Perl XS module (including CPAN ones) and Perl aware C file would unconditionally have around a dozen warnings from <i>hv_func.h</i>. These warnings have been silenced. GCC (all bitness) and 32-bit Visual C++ were not affected.</li> <li><b>miniperl.exe</b> is now built with <b>-fno-strict-aliasing</b>, allowing 64-bit builds to complete with GCC 4.8. [GH #14556] &lt;https://github.com/Perl/perl5/issues/14556&gt;</li>
+</ul>  <h2>Selected Bug Fixes</h2>
+<ul> <li>Repeated global pattern matches in scalar context on large tainted strings were exponentially slow depending on the current match position in the string. [GH #14238] &lt;https://github.com/Perl/perl5/issues/14238&gt;</li> <li>The original visible value of $/ is now preserved when it is set to an invalid value. Previously if you set $/ to a reference to an array, for example, perl would produce a runtime error and not set PL_rs, but Perl code that checked $/ would see the array reference. [GH #14245] &lt;https://github.com/Perl/perl5/issues/14245&gt;</li> <li>Perl 5.14.0 introduced a bug whereby &quot;eval { LABEL: }&quot; would crash. This has been fixed. [GH #14438] &lt;https://github.com/Perl/perl5/issues/14438&gt;</li> <li>Extending an array cloned from a parent thread could result in &quot;Modification of a read-only value attempted&quot; errors when attempting to modify the new elements. [GH #14605] &lt;https://github.com/Perl/perl5/issues/14605&gt;</li> <li>Several cases of data used to store environment variable contents in core C code being potentially overwritten before being used have been fixed. [GH #14476] &lt;https://github.com/Perl/perl5/issues/14476&gt;</li> <li>UTF-8 variable names used in array indexes, unquoted UTF-8 HERE-document terminators and UTF-8 function names all now work correctly. [GH #14601] &lt;https://github.com/Perl/perl5/issues/14601&gt;</li> <li>A subtle bug introduced in Perl 5.20.2 involving UTF-8 in regular expressions and sometimes causing a crash has been fixed. A new test script has been added to test this fix; see under &quot;Testing&quot;. [GH #14600] &lt;https://github.com/Perl/perl5/issues/14600&gt;</li> <li>Some patterns starting with &quot;/.*..../&quot; matched against long strings have been slow since Perl 5.8, and some of the form &quot;/.*..../i&quot; have been slow since Perl 5.18. They are now all fast again. [GH #14475] &lt;https://github.com/Perl/perl5/issues/14475&gt;</li> <li>Warning fatality is now ignored when rewinding the stack. This prevents infinite recursion when the now fatal error also causes rewinding of the stack. [GH #14319] &lt;https://github.com/Perl/perl5/issues/14319&gt;</li> <li>setpgrp($nonzero) (with one argument) was accidentally changed in Perl 5.16 to mean setpgrp(0). This has been fixed.</li> <li>A crash with &quot;%::=(); J-&gt;${\&quot;::&quot;}&quot; has been fixed. [GH #14790] &lt;https://github.com/Perl/perl5/issues/14790&gt;</li> <li>Regular expression possessive quantifier Perl 5.20 regression now fixed. &quot;qr/&quot;<i>PAT</i>&quot;{&quot;<i>min</i>,<i>max</i>&quot;}+&quot;&quot;/&quot; is supposed to behave identically to &quot;qr/(?&gt;&quot;<i>PAT</i>&quot;{&quot;<i>min</i>,<i>max</i>&quot;})/&quot;. Since Perl 5.20, this didn't work if <i>min</i> and <i>max</i> were equal. [GH #14857] &lt;https://github.com/Perl/perl5/issues/14857&gt;</li> <li>Code like &quot;/$a[/&quot; used to read the next line of input and treat it as though it came immediately after the opening bracket. Some invalid code consequently would parse and run, but some code caused crashes, so this is now disallowed. [GH #14462] &lt;https://github.com/Perl/perl5/issues/14462&gt;</li>
+</ul> <h2>Acknowledgements</h2>
+<p>Perl 5.20.3 represents approximately 7 months of development since Perl 5.20.2 and contains approximately 3,200 lines of changes across 99 files from 26 authors.</p>
+<p>Excluding auto-generated files, documentation and release tools, there were approximately 1,500 lines of changes to 43 .pm, .t, .c and .h files.</p>
+<p>Perl continues to flourish into its third decade thanks to a vibrant community of users and developers. The following people are known to have contributed the improvements that became Perl 5.20.3:</p>
+<p>Alex Vandiver, Andy Dougherty, Aristotle Pagaltzis, Chris 'BinGOs' Williams, Craig A. Berry, Dagfinn Ilmari Mannsåker, Daniel Dragan, David Mitchell, Father Chrysostomos, H.Merijn Brand, James E Keenan, James McCoy, Jarkko Hietaniemi, Karen Etheridge, Karl Williamson, kmx, Lajos Veres, Lukas Mai, Matthew Horsfall, Petr Písař, Randy Stauner, Ricardo Signes, Sawyer X, Steve Hay, Tony Cook, Yves Orton.</p>
+<p>The list above is almost certainly incomplete as it is automatically generated from version control history. In particular, it does not include the names of the (very much appreciated) contributors who reported issues to the Perl bug tracker.</p>
+<p>Many of the changes included in this version originated in the CPAN modules included in Perl's core. We're grateful to the entire CPAN community for helping Perl to flourish.</p>
+<p>For a more complete list of all of Perl's historical contributors, please see the <i>AUTHORS</i> file in the Perl source distribution.</p> <h2>Reporting Bugs</h2>
+<p>If you find what you think is a bug, you might check the articles recently posted to the comp.lang.perl.misc newsgroup and the perl bug database at https://rt.perl.org/ . There may also be information at http://www.perl.org/ , the Perl Home Page.</p>
+<p>If you believe you have an unreported bug, please run the perlbug program included with your release. Be sure to trim your bug down to a tiny but sufficient test case. Your bug report, along with the output of &quot;perl -V&quot;, will be sent off to perlbug@perl.org to be analysed by the Perl porting team.</p>
+<p>If the bug you are reporting has security implications, which make it inappropriate to send to a publicly archived mailing list, then please send it to perl5-security-report@perl.org. This points to a closed subscription unarchived mailing list, which includes all the core committers, who will be able to help assess the impact of issues, figure out a resolution, and help co-ordinate the release of patches to mitigate or fix the problem across all platforms on which Perl is supported. Please only use this address for security issues in the Perl core, not for modules independently distributed on CPAN.</p> <h2>SEE ALSO</h2>
+<p>The <i>Changes</i> file for an explanation of how to view exhaustive details on what changed.</p>
+<p>The <i>INSTALL</i> file for how to build Perl.</p>
+<p>The <i>README</i> file for general stuff.</p>
+<p>The <i>Artistic</i> and <i>Copying</i> files for copyright information.</p>
