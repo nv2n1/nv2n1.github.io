@@ -8,150 +8,107 @@ url: "/docs/linux/man/1-alsaucm/"
 description: "alsaucm – ALSA Use Case Manager"
 ---
 
-<p> alsaucm &#8211; ALSA Use Case Manager </p>
-<h2>SYNOPSIS</h2>
-<p> <i>alsaucm</i> &lt;options&gt; [command]</p>
-<h2>DESCRIPTION</h2>
-<p> alsaucm (ALSA Use Case Manager) is a program to use the ALSA <i>Use Case Interface</i> from the command line. </p>
-<p> On complex sound cards, setting up audio routes is not trivial and mixer settings can conflict one another preventing the audio card to work at all. </p>
-<p> The ALSA Use Case Manager is a mechanism for controlling complex audio hardware establishing a relationship between hardware configurations and meaningful use cases that the end-user can relate with. </p>
-<p> The use case manager can also be used to switch between use cases when necessary, in a consistent way. </p>
-<p> At a lower level, the use case manager works by configuring the sound card ALSA kcontrols to change the hardware digital and analog audio routing to match the requested device use case. </p>
-<p> The use case manager kcontrol configurations are stored in easy to modify text files. An audio use case can be defined by a <code>verb</code> and <code>device</code> parameter. </p>
-<p> The verb describes the use case action i.e. a phone call, listening to music, recording a conversation etc. The device describes the physical audio capture and playback hardware i.e. headphones, phone handset, bluetooth headset, etc.</p>
-<h2>OPTIONS</h2>
-<p> Available options:</p>
-<dl>
-<dt><code>-h</code>, <code>--help</code></dt>
-<dd> this help</dd>
-<dt><code>-c</code>, <code>--card</code> <i>NAME</i></dt>
-<dd> open card NAME</dd>
-<dt><code>-i</code>, <code>--interactive</code></dt>
-<dd> interactive mode</dd>
-<dt><code>-b</code>, <code>--batch</code> <i>FILE</i></dt>
-<dd> batch mode (use <code>&#8216;-&#8216;</code> for the stdin input)</dd>
-<dt><code>-n</code>, <code>--no-open</code></dt>
-<dd> do not open first card found </dd>
-<p> Available commands:</p>
-<dt><code>open</code> <i>NAME</i></dt>
-<dd> open card NAME. </dd>
-<p> valid names are sound card names as listed in <code>/usr/share/alsa/ucm</code>.</p>
-<dt><code>reset</code></dt>
-<dd> reset sound card to default state.</dd>
-<dt><code>reload</code></dt>
-<dd> reload configuration.</dd>
-<dt><code>listcards</code></dt>
-<dd> list available cards.</dd>
-<dt><code>list</code> <i>IDENTIFIER</i></dt>
-<dd> list command, for items returning two entries (value+comment). </dd>
-<p> the value of the <i>IDENTIFIER</i> argument can can be:</p>
-<dt>&bull;</dt>
-<dd> <code>_verbs</code> &#8211; get verb list (in pair verb+comment)</dd>
-<dt>&bull;</dt>
-<dd> <code>_devices[/{verb}]</code> &#8211; get list of supported devices (in pair device+comment)</dd>
-<dt>&bull;</dt>
-<dd> <code>_modifiers[/{verb}]</code> &#8211; get list of supported modifiers (in pair modifier+comment) </dd>
-<p> The forms without the trailing <code>/{verb}</code> are valid only after a specific verb has been set.</p>
-<dt><code>list1</code> <i>IDENTIFIER</i></dt>
-<dd> list command, for lists returning one item per entry. </dd>
-<p> the value of the <i>IDENTIFIER</i> argument can vary depending on the context, it can be:</p>
-<dt>&bull;</dt>
-<dd> <code>TQ[/{verb}]</code> &#8211; get list of Tone Quality identifiers</dd>
-<dt>&bull;</dt>
-<dd> <code>_enadevs</code> &#8211; get list of enabled devices</dd>
-<dt>&bull;</dt>
-<dd> <code>_enamods</code> &#8211; get list of enabled modifiers</dd>
-<dt>&bull;</dt>
-<dd> <code>_supporteddevs/{modifier}|{device}[/{verb}]</code> &#8211; list of supported devices</dd>
-<dt>&bull;</dt>
-<dd> <code>_conflictingdevs/{modifier}|{device}[/{verb}]</code> &#8211; list of conflicting devices</dd>
-<dt><code>get</code> <i>IDENTIFIER</i></dt>
-<dd> get string value. </dd>
-<p> the value of the <i>IDENTIFIER</i> argument can can be:</p>
-<dt>&bull;</dt>
-<dd> <code>_verb</code> &#8211; return current verb</dd>
-<dt>&bull;</dt>
-<dd> <code>[=]{NAME}[/[{modifier}|{/device}][/{verb}]]</code> (For valid NAMEs look at the ALSA <i>Use Case Interface</i>)</dd>
-<dt><code>geti</code> <i>IDENTIFIER</i></dt>
-<dd> get integer value. </dd>
-<p> the value of the <i>IDENTIFIER</i> argument can can be:</p>
-<dt>&bull;</dt>
-<dd> <code>_devstatus/{device}</code></dd>
-<dt>&bull;</dt>
-<dd> <code>_modstatus/{device}</code></dd>
-<dt><code>set</code> <i>IDENTIFIER</i> <i>VALUE</i></dt>
-<dd> set string value </dd>
-<p> The value of the <i>IDENTIFIER</i> argument can can be:</p>
-<dt>&bull;</dt>
-<dd> <code>_verb</code> &#8211; set the verb to <i>VALUE</i></dd>
-<dt>&bull;</dt>
-<dd> <code>_enadev</code> &#8211; enable the device specified by <i>VALUE</i></dd>
-<dt>&bull;</dt>
-<dd> <code>_disdev</code> &#8211; disable the device specified by <i>VALUE</i></dd>
-<dt>&bull;</dt>
-<dd> <code>_swdev/{old_device}</code> &#8211; switche device:</dd>
-<dt>&bull;</dt>
-<dd> disable <i>old_device</i> and then enable the device specified by <i>VALUE</i></dd>
-<dt>&bull;</dt>
-<dd> if no device was enabled just return</dd>
-<dt>&bull;</dt>
-<dd> <code>_enamod</code> &#8211; enable the modifier specified by <i>VALUE</i></dd>
-<dt>&bull;</dt>
-<dd> <code>_dismod</code> &#8211; disable the modifier specified by <i>VALUE</i></dd>
-<dt>&bull;</dt>
-<dd> <code>_swmod/{old_modifier}</code> &#8211; switch modifier:</dd>
-<dt>&bull;</dt>
-<dd> disable <i>old_modifier</i> and then enable the modifier specified by <i>VALUE</i></dd>
-<dt>&bull;</dt>
-<dd> if no modifier was enabled just return </dd>
-<p> Note that the identifiers referring to devices and modifiers are valid only after setting a verb.</p>
-<dt><code>h</code>, <code>help</code></dt>
-<dd> help</dd>
-<dt><code>q</code>, <code>quit</code></dt>
-<dd> quit</dd></dl>
+<p>alsaucm - ALSA Use Case Manager</p> <h2>SYNOPSIS</h2>
+<pre><code>alsaucm &lt;options&gt; [command]</code></pre><h2>DESCRIPTION</h2>
+<p>alsaucm (ALSA Use Case Manager) is a program to use the ALSA Use Case Interface &lt;http://www.alsa-project.org/alsa-doc/alsa-lib/group__ucm.html&gt; from the command line.</p>
+<p>On complex sound cards, setting up audio routes is not trivial and mixer settings can conflict one another preventing the audio card to work at all.</p>
+<p>The ALSA Use Case Manager is a mechanism for controlling complex audio hardware establishing a relationship between hardware configurations and meaningful use cases that the end-user can relate with.</p>
+<p>The use case manager can also be used to switch between use cases when necessary, in a consistent way.</p>
+<p>At a lower level, the use case manager works by configuring the sound card ALSA kcontrols to change the hardware digital and analog audio routing to match the requested device use case.</p>
+<p>The use case manager kcontrol configurations are stored in easy to modify text files. An audio use case can be defined by a <b>verb</b> and <b>device</b> parameter.</p>
+<p>The verb describes the use case action i.e. a phone call, listening to music, recording a conversation etc. The device describes the physical audio capture and playback hardware i.e. headphones, phone handset, bluetooth headset, etc.</p> <h2>OPTIONS</h2>
+<p>Available options:</p> <dl> 
+<dt><b><b>-h</b>, <b>--help</b></b></dt> 
+<dd>this help</dd> 
+<dt><b><b>-c</b>, <b>--card</b> <i>NAME</i></b></dt> 
+<dd>open card NAME</dd> 
+<dt><b><b>-i</b>, <b>--interactive</b></b></dt> 
+<dd>interactive mode</dd> 
+<dt><b><b>-b</b>, <b>--batch</b> <i>FILE</i></b></dt> 
+<dd>batch mode (use <b>'-'</b> for the stdin input)</dd> 
+<dt><b><b>-n</b>, <b>--no-open</b></b></dt> 
+<dd>do not open first card found</dd>
+</dl>
+<p>Available commands:</p> <dl> 
+<dt><b><b>open</b> <i>NAME</i></b></dt> 
+<dd>open card NAME. <p>valid names are sound card names as listed in <b>/usr/share/alsa/ucm</b>.</p> </dd> 
+<dt><b><b>reset</b></b></dt> 
+<dd>reset sound card to default state.</dd> 
+<dt><b><b>reload</b></b></dt> 
+<dd>reload configuration.</dd> 
+<dt><b><b>listcards</b></b></dt> 
+<dd>list available cards.</dd> 
+<dt><b><b>list</b> <i>IDENTIFIER</i></b></dt> 
+<dd>list command, for items returning two entries (value+comment). <p>the value of the <i>IDENTIFIER</i> argument can be:</p> </dd>
+</dl> <ul> <li><b>_verbs</b> - get verb list (in pair verb+comment)</li> <li><b>_devices[/{verb}]</b> - get list of supported devices (in pair device+comment)</li> <li><b>_modifiers[/{verb}]</b> - get list of supported modifiers (in pair modifier+comment)</li>
+</ul>
+<p>The forms without the trailing <b>/{verb}</b> are valid only after a specific verb has been set.</p>
+<dl> 
+<dt><b><b>list1</b> <i>IDENTIFIER</i></b></dt> 
+<dd>list command, for lists returning one item per entry. <p>the value of the <i>IDENTIFIER</i> argument can vary depending on the context, it can be:</p> </dd>
+</dl> <ul> <li><b>TQ[/{verb}]</b> - get list of Tone Quality identifiers</li> <li><b>_enadevs</b> - get list of enabled devices</li> <li><b>_enamods</b> - get list of enabled modifiers</li> <li><b>_supporteddevs/{modifier}|{device}[/{verb}]</b> - list of supported devices</li> <li><b>_conflictingdevs/{modifier}|{device}[/{verb}]</b> - list of conflicting devices</li>
+</ul>
+<dl> 
+<dt><b><b>get</b> <i>IDENTIFIER</i></b></dt> 
+<dd>get string value. <p>the value of the <i>IDENTIFIER</i> argument can be:</p> </dd>
+</dl> <ul> <li><b>_verb</b> - return current verb</li> <li><b>[=]{NAME}[/[{modifier}|{/device}][/{verb}]]</b> (For valid NAMEs look at the ALSA Use Case Interface &lt;http://www.alsa-project.org/alsa-doc/alsa-lib/group__ucm.html&gt;)</li>
+</ul>
+<dl> 
+<dt><b><b>geti</b> <i>IDENTIFIER</i></b></dt> 
+<dd>get integer value. <p>the value of the <i>IDENTIFIER</i> argument can be:</p> </dd>
+</dl> <ul> <li><b>_devstatus/{device}</b></li> <li><b>_modstatus/{device}</b></li>
+</ul>
+<dl> 
+<dt><b><b>set</b> <i>IDENTIFIER</i> <i>VALUE</i></b></dt> 
+<dd>set string value <p>The value of the <i>IDENTIFIER</i> argument can be:</p> </dd>
+</dl> <ul> <li><b>_verb</b> - set the verb to <i>VALUE</i></li> <li><b>_enadev</b> - enable the device specified by <i>VALUE</i></li> <li><b>_disdev</b> - disable the device specified by <i>VALUE</i></li> <li><b>_swdev/{old_device}</b> - switche device:</li>
+</ul> <ul> <li>disable <i>old_device</i> and then enable the device specified by <i>VALUE</i></li> <li>if no device was enabled just return</li>
+</ul>
+<ul> <li><b>_enamod</b> - enable the modifier specified by <i>VALUE</i></li> <li><b>_dismod</b> - disable the modifier specified by <i>VALUE</i></li> <li><b>_swmod/{old_modifier}</b> - switch modifier:</li>
+</ul> <ul> <li>disable <i>old_modifier</i> and then enable the modifier specified by <i>VALUE</i></li> <li>if no modifier was enabled just return</li>
+</ul>
+<p>Note that the identifiers referring to devices and modifiers are valid only after setting a verb.</p>
+<dl> 
+<dt><b><b>h</b>, <b>help</b></b></dt> 
+<dd>help</dd> 
+<dt><b><b>q</b>, <b>quit</b></b></dt> 
+<dd>quit</dd>
+</dl>
 <h2>FILES</h2>
-<p> The master use case files for each supported sound card are in <code>/usr/share/alsa/ucm</code>. </p>
-<p> For example, the master use case file for the <i>Pandaboard</i> card is in <code>/usr/share/alsa/ucm/PandaBoard/PandaBoard.conf</code>, this file lists all the supported use cases, e.g. </p>
-<pre>
-SectionUseCase.&quot;HiFi&quot; {
+<p>The master use case files for each supported sound card are in <b>/usr/share/alsa/ucm</b>.</p>
+<p>For example, the master use case file for the <i>Pandaboard</i> card is in <b>/usr/share/alsa/ucm/PandaBoard/PandaBoard.conf</b>, this file lists all the supported use cases, e.g.</p> 
+<pre>SectionUseCase.&quot;HiFi&quot; {
                 File &quot;hifi&quot;
                 Comment &quot;Play HiFi quality Music.&quot;
 }
 ...
 </pre>
-<p> Each use case defines a _verb, which is described in the file specified in the <code>File</code> directive, like above. </p>
-<p> The <code>HiFi</code> verb above is described in <code>/usr/share/alsa/ucm/PandaBoard/hifi</code>. </p>
-<p> For more details on the syntax of UCM files, see the alsa-lib source code: <i><a rel="nofollow" href="http://git.alsa-project.org/?p=alsa-lib.git;a=blob;f=src/ucm/parser.c">http://git.alsa-project.org/?p=alsa-lib.git;a=blob;f=src/ucm/parser.c</a></i></p>
-<h2>EXAMPLES OF USE</h2>
-<p> Some commands, like for instance <code>list _devices</code>, can only work after setting a <code>_verb</code> in the <code>same execution</code>, for instance this sequence doesn&#8217;t work: </p>
-<pre>
-# alsaucm -c bytcr-rt5640 set _verb HiFi
+<p>Each use case defines a _verb, which is described in the file specified in the <b>File</b> directive, like above.</p>
+<p>The <b>HiFi</b> verb above is described in <b>/usr/share/alsa/ucm/PandaBoard/hifi</b>.</p>
+<p>For more details on the syntax of UCM files, see the alsa-lib source code: &lt;http://git.alsa-project.org/?p=alsa-lib.git;a=blob;f=src/ucm/parser.c&gt;</p> <h2>EXAMPLES OF USE</h2>
+<p>Some commands, like for instance <b>list _devices</b>, can only work after setting a <b>_verb</b> in the <b>same execution</b>, for instance this sequence doesn't work:</p> 
+<pre># alsaucm -c bytcr-rt5640 set _verb HiFi
 # alsaucm -c bytcr-rt5640 list _devices
 </pre>
-<p> However this command does: </p>
-<pre>
-# alsaucm -n -b - &lt;&lt;EOM
+<p>However this command does:</p> 
+<pre># alsaucm -n -b - &lt;&lt;EOM
 open bytcr-rt5640
 set _verb HiFi
 list _devices
 EOM
 </pre>
-<p> An example of setting the <i>Speaker</i> device for the <i>HiFi</i> verb of the <i>bytcr-rt5640</i> card: </p>
-<pre>
-# alsaucm -n -b - &lt;&lt;EOM
+<p>An example of setting the <i>Speaker</i> device for the <i>HiFi</i> verb of the <i>bytcr-rt5640</i> card:</p> 
+<pre># alsaucm -n -b - &lt;&lt;EOM
 open bytcr-rt5640
 reset
 set _verb HiFi
 set _enadev Speaker
 EOM
 </pre>
-<h2>SEE ALSO</h2>
-<dl>
-<dt>&bull;</dt>
-<dd> Use Case Interface: <i><a rel="nofollow" href="http://www.alsa-project.org/alsa-doc/alsa-lib/group__ucm.html">http://www.alsa-project.org/alsa-doc/alsa-lib/group__ucm.html</a></i></dd></dl>
-<h2>BUGS</h2>
-<p> None known.</p>
-<h2>AUTHOR</h2>
-<p> Antonio Ospite &lt;ao2 [at] ao2.it&gt;</p>
-<h2>COPYRIGHT</h2>
-<p> GPLv2+ </p>
+<h2>SEE ALSO</h2> <dl> 
+<dt>•</dt> 
+<dd>Use Case Interface: &lt;http://www.alsa-project.org/alsa-doc/alsa-lib/group__ucm.html&gt;</dd>
+</dl><h2>BUGS</h2>
+<p>None known.</p> <h2>Author</h2>
+<p>Antonio Ospite &lt;ao2@ao2.it&gt;</p> <h2>Copyright</h2>
+<p>GPLv2+</p>
