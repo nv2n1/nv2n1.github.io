@@ -16,7 +16,7 @@ description: "pnminvert – invert a PNM image"
 <p>If the image is grayscale, <b>pnminvert</b> replaces a pixel with one of complementary brightness, i.e. if the original pixel has gamma-adjusted gray value G, the output pixel has gray value maxval - G.</p>
 <p>If the image is color, <b>pnminvert</b> inverts each individual RGB component the same as for a grayscale image.</p>
  <h2>OPTIONS</h2>
-<p>There are no command line options defined specifically for <b>pnminvert</b>, but it recognizes the options common to all programs based on libnetpbm (See <a href="index.html#commonoptions"> <br/> Common Options</a> .)</p>
+<p>There are no command line options defined specifically for <b>pnminvert</b>, but it recognizes the options common to all programs based on libnetpbm (See Common Options .)</p>
  <h2>SEE ALSO</h2>
 <p><b>pnm</b>(1)</p>
  <h2>AUTHOR</h2>

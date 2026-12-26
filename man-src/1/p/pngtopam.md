@@ -16,7 +16,7 @@ description: "pngtopam – convert a PNG image into a Netpbm image"
 <p>To convert in the other direction, use <b>pamtopng</b> or <b>pnmtopng</b>. The former is the more modern of the two and can recognize transparency information in a PAM file, as you might generate with <b>pngtopam</b> <b>-alphapam</b>. It has existed only since June 2015. The latter has more features, but probably not ones that matter in the modern world.</p>
 
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pngtopam</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pngtopam</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-verbose</b></dt> 
@@ -28,7 +28,7 @@ description: "pngtopam – convert a PNG image into a Netpbm image"
 <dt><b>-mix</b></dt> 
 <dd>Compose the image with the transparency or transparency mask against a background. The background color is determined by the bKGD chunk in the PNG, except that you can override it with <b>-background</b>. If the PNG has no bKGD chunk and you don't specify <b>-background</b>, the background color is white. <p>You can specify only one of <b>-alphapam</b>, <b>-alpha</b>, and <b>-mix</b>. With none of them, <b>pngtopam</b> produces an image of the foreground of the input image and discards transparency information.</p>  </dd> 
 <dt><b>-background=</b><i>color</i></dt> 
-<dd>This option specifies the background color with which to mix the image when you specify <b>-mix</b>. <p><i>color</i> is as described for the <a href="libnetpbm_image.html#colorname">argument of the <b>pnm_parsecolor()</b> library routine</a> .</p> <p>Examples:</p>   </dd>
+<dd>This option specifies the background color with which to mix the image when you specify <b>-mix</b>. <p><i>color</i> is as described for the argument of the <b>pnm_parsecolor()</b> library routine .</p> <p>Examples:</p>   </dd>
 </dl>
 <ul> <li>-background=rgb:01/ff/80</li> <li>-background=rgbi:1/255/128  <p>If you don't specify <b>-background</b>, the background color is what is specified in the PNG image, and if the PNG doesn't specify anything, white.</p> <p>You cannot specify <b>-background</b> unless you also specify <b>-mix</b>. Before Netpbm 10.27 (March 2005), you could specify <b>-background</b> without <b>-mix</b> and it was just ignored. (This caused a usability problem).</p>   </li>
 </ul>

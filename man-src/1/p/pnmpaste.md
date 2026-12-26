@@ -20,7 +20,7 @@ description: "pnmpaste – paste a rectangle into a PNM image"
 <p>Another useful companion tool is <b>pbmmask</b>.</p>
 <p><b>pamcomp</b> is a more general tool, except that it lacks the &quot;or,&quot; &quot;and,&quot; and &quot;xor&quot; functions. <b>pamcomp</b> allows you to specify a transparency mask in order to have only part of the inserted image get inserted. So the inserted pixels need not be a rectangle. You can also have the inserted image be translucent, so the resulting image is a mixture of the inserted image and the base image.</p>
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pnmpaste</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pnmpaste</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-replace</b>, <b>-or</b>, <b>-and</b>, <b>-xor</b>,</dt> 

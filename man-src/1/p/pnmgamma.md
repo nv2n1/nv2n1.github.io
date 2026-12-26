@@ -28,7 +28,7 @@ description: "pnmgamma – perform gamma adjustment on a PNM image"
 <p>With the old syntax, you may specify a single gamma value or 3 separate gamma values (red, green, and blue) or no gamma values. In any case, the meanings of those parameters is the same as the more modern <b>-gamma</b>, <b>-rgamma</b>, <b>-ggamma</b>, and <b>-bgamma</b> options described below.</p>
 
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pnmgamma</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pnmgamma</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-bt709tolinear</b></dt> 

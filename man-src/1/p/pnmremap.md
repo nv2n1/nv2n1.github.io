@@ -54,7 +54,7 @@ pnmremap -map=websafe.pam testimg.ppm &gt;websafe_testimg.ppm
 <p>There is one parameter, which is required: The file specification of the input PNM file.</p>
 
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pnmremap</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pnmremap</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-mapfile=</b><i>palettefilename</i></dt> 
@@ -74,7 +74,7 @@ pnmremap -map=websafe.pam testimg.ppm &gt;websafe_testimg.ppm
 <dt><b>-firstisdefault</b></dt> 
 <dd>This tells <b>pnmremap</b> to map any input color that is not in the palette to the first color in the palette (the color of the pixel in the top left corner of the palette image) <p>See DESCRIPTION .</p> <p>If you specify <b>-firstisdefault</b>, the maxval of your input must match the maxval of your palette image.</p>  </dd> 
 <dt><b>-missingcolor=</b><i>colorspec</i></dt> 
-<dd>This specifies the default color for <b>pnmremap</b> to map to a color in the input image that isn't in the palette. <i>color</i> may or may not be in the palette image; it is part of the palette regardless. <p><i>colorspec</i> is as described for the <a href="libnetpbm_image.html#colorname">argument of the <b>pnm_parsecolor()</b> library routine</a> .</p> <p>If you specify <b>-missingcolor</b>, the maxval of your input must match the maxval of your palette image.</p>  </dd> 
+<dd>This specifies the default color for <b>pnmremap</b> to map to a color in the input image that isn't in the palette. <i>color</i> may or may not be in the palette image; it is part of the palette regardless. <p><i>colorspec</i> is as described for the argument of the <b>pnm_parsecolor()</b> library routine .</p> <p>If you specify <b>-missingcolor</b>, the maxval of your input must match the maxval of your palette image.</p>  </dd> 
 <dt><b>-verbose</b></dt> 
 <dd>Display helpful messages about the mapping process.     </dd>
 </dl> <h2>SEE ALSO</h2>

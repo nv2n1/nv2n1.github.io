@@ -14,7 +14,7 @@ description: "pi3topbm – convert an Atari Degas .pi3 file into a PBM image"
 <p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
 <p><b>pi3topbm</b> reads an Atari Degas .pi3 file as input and produces a PBM image as output.</p>
  <h2>OPTIONS</h2>
-<p>There are no command line options defined specifically for <b>pi3topbm</b>, but it recognizes the options common to all programs based on libnetpbm (See <a href="index.html#commonoptions"> <br/> Common Options</a> .)</p>
+<p>There are no command line options defined specifically for <b>pi3topbm</b>, but it recognizes the options common to all programs based on libnetpbm (See Common Options .)</p>
  <h2>SEE ALSO</h2>
 <p><b><a href="/docs/linux/man/1-pbmtopi3/">pbmtopi3</a></b>(1), <b>pbm</b>(1), <b><a href="/docs/linux/man/1-pi1toppm/">pi1toppm</a></b>(1), <b><a href="/docs/linux/man/1-ppmtopi1/">ppmtopi1</a></b>(1)</p>
  <h2>AUTHOR</h2>

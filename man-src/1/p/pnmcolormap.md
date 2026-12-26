@@ -24,7 +24,7 @@ description: "pnmcolormap – create quantization color map for a Netpbm image"
 <p>The single parameter, which is required, is the number of colors you want in the output colormap. <b>pnmcolormap</b> may produce a color map with slightly fewer colors than that. You may specify <b>all</b> to get a colormap of every color in the input image (no quantization). When you specify <b>all</b>, the function is essentially the same as that of <b>ppmhist</b> <b>-map</b>. <b>ppmhist</b> is much older.</p>
 
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pnmcolormap</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pnmcolormap</b> recognizes the following command line options:</p>
 <p>All options can be abbreviated to their shortest unique prefix. You may use two hyphens instead of one to designate an option. You may use either white space or an equals sign between an option name and its value.</p>
 
 <dl> 

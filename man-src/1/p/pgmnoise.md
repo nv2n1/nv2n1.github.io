@@ -17,7 +17,7 @@ description: "pgmnoise – create a PGM image made up of white noise"
 <p>The randomness in the image is limited before Netpbm 10.37 (December 2006) -- if you run the program twice in the same second, you may get identical output.</p>
 
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pgmnoise</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pgmnoise</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-maxval=</b><i>n</i></dt> 

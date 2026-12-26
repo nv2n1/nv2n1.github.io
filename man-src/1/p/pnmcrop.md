@@ -23,7 +23,7 @@ description: "pnmcrop – crop a Netpbm image"
 <p>If you want to add different borders after removing the existing ones, use <b>pamcat</b> or <b>pamcomp</b>.</p>
 
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pnmcrop</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pnmcrop</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-white</b></dt> 
@@ -31,7 +31,7 @@ description: "pnmcrop – crop a Netpbm image"
 <dt><b>-black</b></dt> 
 <dd>Take black to be the background color. <b>pnmcrop </b> removes borders which are black. <p>You may specify at most one of <b>-black</b>, <b>-white</b>, <b>-sides</b>, <b>-bg-color</b>, and <b>-bg-corner</b>.</p>  </dd> 
 <dt><b>-bg-color=</b><i>color</i></dt> 
-<dd>This tells <b>pnmcrop</b> what color is the background - it will crop areas of this color. <i>color</i> is a value that would be used as the <a href="libnetpbm_image.html#colorname">argument of the <b>pnm_parsecolor()</b> library routine</a> . <p>You may specify at most one of <b>-black</b>, <b>-white</b>, <b>-sides</b>, <b>-bg-color</b>, and <b>-bg-corner</b>.</p> <p>This option was new in Netpbm 10.86 (March 2019).</p>  </dd> 
+<dd>This tells <b>pnmcrop</b> what color is the background - it will crop areas of this color. <i>color</i> is a value that would be used as the argument of the <b>pnm_parsecolor()</b> library routine . <p>You may specify at most one of <b>-black</b>, <b>-white</b>, <b>-sides</b>, <b>-bg-color</b>, and <b>-bg-corner</b>.</p> <p>This option was new in Netpbm 10.86 (March 2019).</p>  </dd> 
 <dt><b>-sides</b></dt> 
 <dd>Determine the background color from the colors of the four corners of the input image. <b>pnmcrop</b> removes borders which are of the background color. <p>If at least three of the four corners are the same color, <b>pnmcrop </b> takes that as the background color. If not, <b>pnmcrop</b> looks for two corners of the same color in the following order, taking the first found as the background color: top, left, right, bottom. If all four corners are different colors, <b>pnmcrop</b> assumes an average of the four colors as the background color.</p> <p>The <b>-sides</b> option slows <b>pnmcrop</b> down, as it reads the entire image to determine the background color in addition to the up to three times that it would read it without <b>-sides</b>.</p> <p>You may specify at most one of <b>-black</b>, <b>-white</b>, <b>-sides</b>, <b>-bg-color</b>, and <b>-bg-corner</b>.</p>  </dd> 
 <dt><b>-bg-corner=</b>{<b>topleft</b>|<b>topright</b>|<b>bottomleft</b>|<b>bottomright</b></dt> 
@@ -66,7 +66,7 @@ description: "pnmcrop – crop a Netpbm image"
   
     </pre> <p>The line is composed of the following blank-delimited tokens:</p>   </dd>
 </dl>
-<ul> <li>how many pixels would be cropped or padded on the left. This is <br/> a signed decimal number, where + means pad and - means crop. If there <br/> would be no change, this is unsigned zero.  </li> <li>same, but for the right side.  </li> <li>same, but for the top.  </li> <li>same, but for the bottom.  </li> <li>the resulting image width in pixels, in decimal.  </li> <li>the resulting image height in pixels, in decimal.  </li> <li>The color <b>pnmcrop</b> took to be the background color, like <br/> 'rgb-255:10/0/255' (This is a format recognized by <br/> the <a href="libnetpbm_image.html#colorname"><b>pnm_parsecolor()</b></a> <br/> library routine). The maxval in the color specification is the maxval of <br/> the image.  </li> <li>The closeness value (see <b>-closeness</b> option) <b>pnmcrop</b> <br/> used, in floating point decimal.  <p>You cannot use <b>-borderfile</b> together with this option.</p> <p>This option was new in Netpbm 10.86 (March 2019).</p>  </li>
+<ul> <li>how many pixels would be cropped or padded on the left. This is <br/> a signed decimal number, where + means pad and - means crop. If there <br/> would be no change, this is unsigned zero.  </li> <li>same, but for the right side.  </li> <li>same, but for the top.  </li> <li>same, but for the bottom.  </li> <li>the resulting image width in pixels, in decimal.  </li> <li>the resulting image height in pixels, in decimal.  </li> <li>The color <b>pnmcrop</b> took to be the background color, like <br/> 'rgb-255:10/0/255' (This is a format recognized by <br/> the <b>pnm_parsecolor()</b> <br/> library routine). The maxval in the color specification is the maxval of <br/> the image.  </li> <li>The closeness value (see <b>-closeness</b> option) <b>pnmcrop</b> <br/> used, in floating point decimal.  <p>You cannot use <b>-borderfile</b> together with this option.</p> <p>This option was new in Netpbm 10.86 (March 2019).</p>  </li>
 </ul>
 <dl> 
 <dt><b>-reportsize</b></dt> 

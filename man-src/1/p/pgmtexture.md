@@ -19,7 +19,7 @@ description: "pgmtexture – calculate textural features on a PGM image"
 </ul>
 <p>Algorithm taken from: <i>Haralick, R.M., K. Shanmugam, and</i> <i>I. Dinstein. 1973. Textural features for image classification.</i> <i></i><i>IEEE Transactions on Systems, Man, and Cybertinetics,</i><i></i> <i>SMC-3(6):610-621.</i><i></i></p>
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pgmtexture</b> recognizes the following command line option:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pgmtexture</b> recognizes the following command line option:</p>
 
 <dl> 
 <dt>-d <i>distance</i></dt> 

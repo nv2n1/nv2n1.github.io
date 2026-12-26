@@ -24,7 +24,7 @@ description: "pgmramp – generate a grayscale ramp"
 <p><b>ppmrainbow</b> does something similar to what <b>pgmramp</b> does, but for color. The image fades between two colors of your choice.</p>
 
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pgmramp</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pgmramp</b> recognizes the following command line options:</p>
 <p>You must specify exactly one of the ramp type options.</p>
 
 <dl> 

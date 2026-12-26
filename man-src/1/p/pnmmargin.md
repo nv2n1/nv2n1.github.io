@@ -19,10 +19,10 @@ description: "pnmmargin – add borders to a PNM image"
 <p><i>pnmfile</i> is the name of the input file. If you don't specify this argument, <b>pnmmargin</b> reads the input image from its Standard Input.</p>
 
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-plain</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pnmmargin</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-plain</b>, see Common Options ), <b>pnmmargin</b> recognizes the following command line options:</p>
 <p>You can specify the border color with the <b>-white</b>, <b>-black</b>, and <b>-color</b> options. If you don't specify a color, the program makes a guess.</p>
 <p><b>-white</b> and <b>-black</b> are the same as <b>-color=white</b> and <b>-color=black</b> respectively (except that the latter fail if you don't have a color dictionary set up in your environment, so they are really more like <b>-color=rgbi:0/0/0</b> and <b>-color=rgbi:1/1/1</b>.</p>
-<p>The value of <b>-color</b> is like the <a href="libnetpbm_image.html#colorname">argument of the <b>pnm_parsecolor()</b> library routine</a> .</p>
+<p>The value of <b>-color</b> is like the argument of the <b>pnm_parsecolor()</b> library routine .</p>
 <p>The <b>-plain</b> common option was implemented beginning with Netpbm version 10.40 (September 2007).</p>
 <p>The <b>-quiet</b> common option is not implemented.</p>
  <h2>NOTES</h2>

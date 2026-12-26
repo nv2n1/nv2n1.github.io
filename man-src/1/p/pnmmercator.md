@@ -24,7 +24,7 @@ description: "pnmmercator – transform a worldmap from rectangular projection t
  <h2>PARAMETERS</h2>
 <p><b></b><i>filename</i><b></b><i> is the name of the input file. If you don't specify</i> <i>this, </i><b>pnmmercator</b><i> reads the image from standard Input.</i></p>
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pnmmercator</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pnmmercator</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-inverse</b></dt> 

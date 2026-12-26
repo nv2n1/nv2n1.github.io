@@ -32,7 +32,7 @@ description: "pnmhisteq – histogram equalize a PNM image"
 <p>Use <b>pnmhistmap</b> to see the result. Run a color image through <b>ppmtopgm</b> first so that you see a histogram of the luminosity instead of histograms of the three color components. It should generally show a flat histogram. But because of the quantization effects described above, you might see high bars interleaved with low bars, with the local average being flat. To see local averages, use the <b>-width</b> option of <b>pnmhistmap</b>.</p>
 
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pnmhisteq</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pnmhisteq</b> recognizes the following command line options:</p>
 <p>You can abbreviate any option to its shortest unique prefix.</p>
 
 <dl> 

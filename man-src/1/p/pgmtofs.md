@@ -15,7 +15,7 @@ description: "pgmtofs – convert PGM image to Usenix FaceSaver(tm) format"
 <p><b>pgmtofs</b> reads a PGM image as input and produces Usenix FaceSaver(tm) format as output.</p>
 <p>FaceSaver is a registered trademark of Metron Computerware Ltd. of Oakland, CA.</p>
  <h2>OPTIONS</h2>
-<p>There are no command line options defined specifically for <b>pgmtofs</b>, but it recognizes the options common to all programs based on libnetpbm (See <a href="index.html#commonoptions"> <br/> Common Options</a> .)</p>
+<p>There are no command line options defined specifically for <b>pgmtofs</b>, but it recognizes the options common to all programs based on libnetpbm (See Common Options .)</p>
  <h2>SEE ALSO</h2>
 <p><b><a href="/docs/linux/man/1-fstopgm/">fstopgm</a></b>(1), <b>pgm</b>(1)</p>
  <h2>AUTHOR</h2>

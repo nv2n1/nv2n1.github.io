@@ -14,11 +14,11 @@ description: "pnmalias – antialias a PNM image"
 <p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
 <p><b>pnmalias</b> reads a PNM image as input, and applies anti-aliasing to background and foreground pixels. If the input file is a PBM, <b>pnmalias</b> promotes the output anti-aliased image to a PGM, and prints a message informing the user of the change in format.</p>
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pnmalias</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pnmalias</b> recognizes the following command line options:</p>
 <p><b>-bgcolor</b> <i>colorb</i> sets the background color the <i>colorb</i>.</p>
 <p><b>-fgcolor</b> <i>colorf</i> sets the foreground color to <i>colorf</i>.</p>
 <p>Pixels with these values will be anti-aliased. By default, <b>pnmalias</b> takes the background color to be black, and foreground color to be white.</p>
-<p>Specify the color (<i>color</i>) as described for the <a href="libnetpbm_image.html#colorname">argument of the <b>pnm_parsecolor()</b> library routine</a> .</p>
+<p>Specify the color (<i>color</i>) as described for the argument of the <b>pnm_parsecolor()</b> library routine .</p>
 <p>Note that even when dealing with PGMs, background and foreground colors need to be specified in the fashion described above. In this case, <b>pnmalias</b> takes the background and foreground pixel values to be the value of the red component for the specified color.</p>
 <p><b>-bonly</b> says to apply anti-aliasing only to the background pixels.</p>
 <p><b>-fonly</b> says to apply anti-aliasing only to the foreground pixels.</p>

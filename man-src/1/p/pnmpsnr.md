@@ -28,7 +28,7 @@ description: "pnmpsnr – compute the difference between two images (the PSNR)"
 <p><b>pnmpsnr</b> reports the PSNR either in human-friendly form or in machine-friendly form (see <b>-machine</b>).</p>
 
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pnmpsnr</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pnmpsnr</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-rgb</b></dt> 

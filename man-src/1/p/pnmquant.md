@@ -32,7 +32,7 @@ description: "pnmquant – quantize the colors in a Netpbm image to a smaller se
 
 </pre>
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pnmquant</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pnmquant</b> recognizes the following command line options:</p>
  <h3>Options Passed to <b>pnmcolormap</b></h3>
 <p>These options control the selection of the palette. They are options to <b><b>pnmcolormap</b></b>(1).</p>
 

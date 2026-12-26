@@ -14,7 +14,7 @@ description: "pi1toppm – convert an Atari Degas .pi1 into a PPM image"
 <p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
 <p><b>pi1toppm</b> reads an Atari Degas .pi1 file as input and produces a PPM image as output.</p>
  <h2>OPTIONS</h2>
-<p>There are no command line options defined specifically for <b>pi1toppm</b>, but it recognizes the options common to all programs based on libnetpbm (See <a href="index.html#commonoptions"> <br/> Common Options</a> .)</p>
+<p>There are no command line options defined specifically for <b>pi1toppm</b>, but it recognizes the options common to all programs based on libnetpbm (See Common Options .)</p>
  <h2>SEE ALSO</h2>
 <p><b><a href="/docs/linux/man/1-ppmtopi1/">ppmtopi1</a></b>(1), <b><a href="/docs/linux/man/1-pc1toppm/">pc1toppm</a></b>(1), <b>ppm</b>(1), <b><a href="/docs/linux/man/1-pi3topbm/">pi3topbm</a></b>(1), <b><a href="/docs/linux/man/1-pbmtopi3/">pbmtopi3</a></b>(1)</p>
  <h2>AUTHOR</h2>

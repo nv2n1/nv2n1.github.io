@@ -24,7 +24,7 @@ description: "pnmnorm – normalize the contrast in a Netpbm image"
 <p>An alternative way to spread out the brightnesses in an image is <b>pnmhisteq</b>. <b>pnmhisteq</b> stretches the brightest pixels to white and the darkest pixels to black, but rather than linearly adjusting the ones in between, it adjusts them so that there are an equal number of pixels of each brightness throughout the range. This gives you more contrast than <b>pnmnorm</b> does, but can considerably change the picture in exchange.</p>
 
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pnmnorm</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pnmnorm</b> recognizes the following command line options:</p>
 <p>By default, the darkest 2 percent of all pixels are mapped to black, and the brightest 1 percent are mapped to white. You can override this behavior and specify either a different percentage, or specific brightness values to map to black and to white, or just have the single greatest brightness map to white and the least brightness map to black.</p>
 
 <dl> 

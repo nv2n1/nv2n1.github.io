@@ -101,7 +101,7 @@ description: "pnmconvol – general MxN convolution on a Netpbm image"
 <p><b>pgmmorphconv</b> does dilation and erosion, which is like the median filter but the output value is the minimum or maximum of the values in the window.</p>
 
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pnmconvol</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pnmconvol</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-matrix=</b><i>convolution_matrix</i></dt> 

@@ -23,13 +23,13 @@ description: "pgmtoppm – colorize a PGM (grayscale) image into a PPM (color) i
 <p>A more direct way to specify a particular color to replace each particular gray level is to use <b>pamlookup</b>. You make an index file that explicitly associates a color with each possible gray level.</p>
 
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pgmtoppm</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pgmtoppm</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-black=</b><i>colorspec</i></dt> 
-<dd>The program maps black pixels in the input to this color in the output. The default is black. <p>Specify the color (<i>color</i>) as described for the <a href="libnetpbm_image.html#colorname">argument of the <b>pnm_parsecolor()</b> library routine</a> .</p> <p>You cannot specify this together with <b>-map</b>.</p> <p>This option was new in Netpbm 10.97 (December 2021). Before that, <br/> use the color argument.</p>  </dd> 
+<dd>The program maps black pixels in the input to this color in the output. The default is black. <p>Specify the color (<i>color</i>) as described for the argument of the <b>pnm_parsecolor()</b> library routine .</p> <p>You cannot specify this together with <b>-map</b>.</p> <p>This option was new in Netpbm 10.97 (December 2021). Before that, <br/> use the color argument.</p>  </dd> 
 <dt><b>-white=</b><i>colorspec</i></dt> 
-<dd>The program maps white pixels in the input to this color in the output. The default is white. <p>Specify the color (<i>color</i>) as described for the <a href="libnetpbm_image.html#colorname">argument of the <b>pnm_parsecolor()</b> library routine</a> .</p> <p>You cannot specify this together with <b>-map</b>.</p> <p>This option was new in Netpbm 10.97 (December 2021). Before that, <br/> use the color argument.</p>  </dd> 
+<dd>The program maps white pixels in the input to this color in the output. The default is white. <p>Specify the color (<i>color</i>) as described for the argument of the <b>pnm_parsecolor()</b> library routine .</p> <p>You cannot specify this together with <b>-map</b>.</p> <p>This option was new in Netpbm 10.97 (December 2021). Before that, <br/> use the color argument.</p>  </dd> 
 <dt><b>-map=</b><i>filename</i></dt> 
 <dd>This option specifies a complete mapping of gray values in the input to <br/> color values in the output. The map file (named <i>filename</i>) is just <br/> a <b>ppm</b> file; it can be any shape, all that matters is the colors in <br/> it and their order. In this case, black gets mapped into the first color <br/> in the map file, and white gets mapped to the last and gray values in <br/> between are mapped linearly onto the sequence of colors in between. The <br/> maxval of the output image is the maxval of the map image.     </dd>
 </dl> <h2>NOTE - MAXVAL</h2>

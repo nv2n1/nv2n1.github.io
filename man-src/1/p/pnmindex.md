@@ -19,7 +19,7 @@ description: "pnmindex – build a visual index of a bunch of PNM images"
 <p>The program can generate large temporary files. By default, these go in directory <b>/tmp</b>, but you can usse the <b>TMPDIR</b> environment variable to have them somewhere else.</p>
 
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pnmindex</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pnmindex</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-size=</b><i>N</i></dt> 

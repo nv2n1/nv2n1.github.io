@@ -17,7 +17,7 @@ description: "pgmtolispm – convert a PGM image to Lisp Machine format"
 <p>Given a PGM (instead of a PBM), <b>pgmtolispm</b> outputs a multi-plane image. This is probably not useful unless you have a color lisp machine.</p>
 <p>Multi-plane bitmaps on lisp machines are color; but the lispm image file format does not include a color map, so we must treat it as a graymap instead. This is unfortunate.</p>
  <h2>OPTIONS</h2>
-<p>There are no command line options defined specifically for <b>pgmtolispm</b>, but it recognizes the options common to all programs based on libnetpbm (See <a href="index.html#commonoptions"> <br/> Common Options</a> .)</p>
+<p>There are no command line options defined specifically for <b>pgmtolispm</b>, but it recognizes the options common to all programs based on libnetpbm (See Common Options .)</p>
  <h2>SEE ALSO</h2>
 <p><b><a href="/docs/linux/man/1-lispmtopgm/">lispmtopgm</a></b>(1), <b>pgm</b>(1)</p>
  <h2>LIMITATIONS</h2>

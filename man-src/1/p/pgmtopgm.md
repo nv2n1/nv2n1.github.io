@@ -17,7 +17,7 @@ description: "pgmtopgm – copy PGM image"
 <p>When you know you have a PBM image and want a PGM image, <b>pbmtopgm</b> is a more general way to do that conversion.</p>
 
  <h2>OPTIONS</h2>
-<p>There are no command line options defined specifically for <b>pgmtopgm</b>, but it recognizes the options common to all programs based on libnetpbm (See <a href="index.html#commonoptions"> <br/> Common Options</a> .)</p>
+<p>There are no command line options defined specifically for <b>pgmtopgm</b>, but it recognizes the options common to all programs based on libnetpbm (See Common Options .)</p>
  <h2>SEE ALSO</h2>
 <p><b><a href="/docs/linux/man/1-ppmtoppm/">ppmtoppm</a></b>(1), <b><a href="/docs/linux/man/1-pamtopam/">pamtopam</a></b>(1), <b><a href="/docs/linux/man/1-pamtopnm/">pamtopnm</a></b>(1), <b><a href="/docs/linux/man/1-pbmtopgm/">pbmtopgm</a></b>(1), <b>pbm</b>(1), <b>pgm</b>(1),</p>
  <h2>HISTORY</h2>

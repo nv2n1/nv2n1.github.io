@@ -19,7 +19,7 @@ description: "pgmmorphconv – perform morphological convolutions: dilation, ero
 <p>This is similar to the continuous convolution done by <b>pnmconvol</b>, except that with <b>pnmconvol</b> the output intensity is a weighted average of nearby input pixels instead of a minimum or maximum.</p>
 <p>This convolution changes the three Minkowski integrals in a predefined way, and can be used to filter an image to enhance certain features, to ease their automatic recognition.</p>
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pgmmorphconv</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pgmmorphconv</b> recognizes the following command line options:</p>
 <p>The options <b>-erode</b> and <b>-dilate</b> obviously produce an erosion or dilation, respectively.</p>
 <p>The <b>-open</b> option causes <b>pgmmorphconv</b> to perform first an erode and then a dilate operation. The <b>-close</b> option causes a dilate first and then an erode. If you specify none of these options, it is the same as <b>-dilate</b>.</p>
 <p>With <b>-gradient</b>, <b>pgmmorphconv</b> produces an image which is the difference between the eroded image and the dilated image. <b>-gradient</b> was new in Netpbm 10.70 (March 2015).</p>
