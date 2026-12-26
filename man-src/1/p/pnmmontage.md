@@ -5,29 +5,63 @@ name: "pnmmontage"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pnmmontage/"
-description: "pnmmontage – create a montage of portable anymaps"
+description: "pnmmontage – create a montage of PNM images"
 ---
 
-<p> pnmmontage &#8211; create a montage of portable anymaps </p>
-<h2>SYNOPSIS</h2>
-<p> <code>pnmmontage</code> [<code>-?</code>|<code>-help</code>] [<code>-header=</code><i>headerfile</i>] [<code>-quality=</code><i>n</i>] [<code>-prefix=</code><i>prefix</i>] [<code>-0</code>|<code>-1</code>|<code>-2</code>|<code>&#8230;</code>|<code>-9</code>] pnmfile<i>&#8230;</i></p>
-<h2>DESCRIPTION</h2>
-<p> Packs images of differing sizes into a minimum-area composite image, optionally producing a C header file with the locations of the subimages within the composite image.</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-?, -help</code></dt>
-<dd> Displays a (very) short usage message.</dd>
-<dt><code>-header</code></dt>
-<dd> Tells <code>pnmmontage</code> to write a C header file of the locations of the original images within the packed image. Each original image generates four #defines within the packed file: xxxX, xxxY, xxxSZX, and xxxSZY, where xxx is the name of the file, converted to all uppercase. The #defines OVERALLX and OVERALLY are also produced, specifying the total size of the montage image.</dd>
-<dt><code>-prefix</code></dt>
-<dd> Tells <code>pnmmontage</code> to use the specified prefix on all of the #defines it generates.</dd>
-<dt><code>-quality</code></dt>
-<dd> Before attempting to place the subimages, <code>pnmmontage</code> will calculate a minimum possible area for the montage; this is either the total of the areas of all the subimages, or the width of the widest subimage times the height of the tallest subimage, whichever is greater. <code>pnmmontage</code> then initiates a problem-space search to find the best packing; if it finds a solution that is (at least) as good as the minimum area times the quality as a percent, it will break out of the search. Thus, <code>-q 100</code> will find the best possible solution; however, it may take a very long time to do so. The default is <code>-q 200.</code></dd>
-<dt><code>-0, -1, &#8230; -9</code></dt>
-<dd> These options control the quality at a higher level than <code>-q;</code> <code>-0</code> is the worst quality (literally pick the first solution found), while <code>-9</code> is the best quality (perform an exhaustive search of problem space for the absolute best packing). The higher the number, the slower the computation. The default is <code>-5.</code></dd></dl>
-<h2>NOTES</h2>
-<p> Using <code>-9</code> is excessively slow on all but the smallest image sets. If the anymaps differ in maxvals, then pnmmontage will pick the smallest maxval which is evenly divisible by each of the maxvals of the original images.</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-pnmcat/">pnmcat</a></code>(1), <code><a href="/docs/linux/man/1-pnmindex/">pnmindex</a></code>(1), <code><a href="/docs/linux/man/5-pnm/">pnm</a></code>(5), <code><a href="/docs/linux/man/5-pam/">pam</a></code>(5), <code><a href="/docs/linux/man/5-pbm/">pbm</a></code>(5), <code><a href="/docs/linux/man/5-pgm/">pgm</a></code>(5), <code><a href="/docs/linux/man/5-ppm/">ppm</a></code>(5) </p>
-<h2>AUTHOR</h2>
-<p> Copyright (C) 2000 by Ben Olmstead. </p>
+<p>pnmmontage – create a montage of PNM images</p>
+ <h2>SYNOPSIS</h2>
+<p>pnmmontage</p><p>[-header=headerfile]</p><p>[-quality=n]</p><p>[-prefix=prefix]</p><p>[-0|-1|-2|...|-9]</p><p>[-data=filename]</p><p>pnmfile...</p><h2>DESCRIPTION</h2>
+<p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
+<p><b>pnmmontage</b> packs images of differing sizes into a minimum-area composite image.</p>
+<p>Areas of the output that cannot be occupied by an image are black.</p>
+
+ <h2>OPTIONS</h2>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pnmmontage</b> recognizes the following command line options:</p>
+
+<dl> 
+<dt><b>-data=</b><i>filename</i></dt> 
+<dd>This option causes <b>pnmmontage</b> to write a file that describes in machine-readable form the positions of the original images within the packed image. Here is an example:  <pre>            :0:0:227:298
+            ../image1.ppm:0:0:227:149
+            ../image2.ppm:0:149:227:149
+    </pre> <p>There is a line for each component image and one for the composite.</p> <p>The 5 fields on each line are:</p>   </dd>
+</dl>
+<ul> <li>source image name (or null string indicating the line for the composite image)</li> <li>Column number of upper left corner of the image</li> <li>Row number of upper left corner of the image</li> <li>width of the image (columns)</li> <li>height of the image (rows)  <p>This option was new in Netpbm 10.6 (July 2002).</p>  </li>
+</ul>
+<dl> 
+<dt><b>-header=</b><i>filename</i></dt> 
+<dd>Tells <b>pnmmontage</b> to write a C header file of the locations of the original images within the packed image. Each original image generates four #defines within the packed file: xxxX, xxxY, xxxSZX, and xxxSZY, where xxx is the name of the file, converted to all uppercase. The output also includes #defines OVERALLX and OVERALLY, which specifies the total size of the montage image. <p>Here is an example:</p>  <pre>            #define OVERALLX 227
+            #define OVERALLY 298
+            
+            #define X 0
+            #define Y 0
+            #define SZX 227
+            #define SZY 149
+            
+            #define X 0
+            #define Y 149
+            #define SZX 227
+            #define SZY 149
+
+    </pre>  </dd> 
+<dt><b>-prefix</b></dt> 
+<dd>Tells <b>pnmmontage</b> to use the specified prefix on all of the #defines it generates.  </dd> 
+<dt><b>-quality</b></dt> 
+<dd>Before attempting to place the subimages, <b>pnmmontage</b> will calculate a minimum possible area for the montage; this is either the total of the areas of all the subimages, or the width of the widest subimage times the height of the tallest subimage, whichever is greater. <b>pnmmontage</b> then initiates a problem-space search to find the best packing; if it finds a solution that is (at least) as good as the minimum area times the quality as a percent, it will break out of the search. Thus, <b>-quality=100</b> will find the best possible solution; however, it may take a very long time to do so. The default is <b>-quality=200.</b>  </dd> 
+<dt><b>-0</b>, <b>-1</b>, ... <b>-9</b></dt> 
+<dd>These options control the quality at a higher level than <b>-quality</b>; <b>-0</b> is the worst quality (pick the first solution found), while <b>-9</b> is the best quality (perform an exhaustive search of problem space for the absolute best packing). The higher the number, the slower the computation. The default is <b>-5</b>.     </dd>
+</dl> <h2>NOTES</h2>
+<p>Using <b>-9</b> is very slow on all but the smallest image sets.</p>
+<p>The minimum area arrangement is often not a convenient shape. For example, it might be a tall, thin column of images, when you'd rather have something more square. To force a minimum width or height, you can include a strut image - a black image that wide and one pixel high. Similarly, you can use a vertical strut to force a minimum height.</p>
+
+ <h2>SEE ALSO</h2>
+<p><b>pamcat</b>(1), <b><a href="/docs/linux/man/1-pnmindex/">pnmindex</a></b>(1), <b>pnm</b>(1), <b>pam</b>(1), <b>pbm</b>(1), <b>pgm</b>(1), <b>ppm</b>(1)</p>
+ <h2>HISTORY</h2>
+<p><b>pnmmontage</b> was new in Netpbm 9.10 (January 2001).</p>
+
+ <h2>AUTHOR</h2>
+<p>Copyright (C) 2000 by Ben Olmstead.</p> <h2>DOCUMENT SOURCE</h2>
+<p>This manual page was generated by the Netpbm tool 'makeman' from HTML source. The master documentation is at</p>
+<dl> 
+ 
+<dd><b>http://netpbm.sourceforge.net/doc/pnmmontage.html</b></dd>
+</dl>

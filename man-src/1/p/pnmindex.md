@@ -5,34 +5,48 @@ name: "pnmindex"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pnmindex/"
-description: "pnmindex – build a visual index of a bunch of anymaps"
+description: "pnmindex – build a visual index of a bunch of PNM images"
 ---
 
-<p> pnmindex &#8211; build a visual index of a bunch of anymaps </p>
-<h2>SYNOPSIS</h2>
-<p> <code>pnmindex</code> [<code>-size</code> <i>N</i>] [<code>-across</code> <i>N</i>] [<code>-colors</code> <i>N</i>] [<code>-black</code>] [<code>-title</code> <i>T</i>] [<code>-quant</code>|<code>-noquant</code>] <i>pnmfile</i> &#8230; </p>
-<h2>DESCRIPTION</h2>
-<p> <code>pnmindex</code> creates an index image containing thumbnail (small) versions of a bunch of PNM files you supply. </p>
-<p> <code>pnmindex</code> labels each thumbnail and, optionally, contains a title. </p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-size </code><i>N</i></dt>
-<dd> The size of each thumbnail. The image is scaled to fit maximally inside a <i>N</i> x <i>N</i> pixel box without changing its aspect ratio. Default is 100.</dd>
-<dt><code>-across </code><i>N</i></dt>
-<dd> The number of thumbnails in each row. Default is 6.</dd>
-<dt><code>-colors </code><i>N</i></dt>
-<dd> The maximum number of colors allowed in the overall image. If it would otherwise have more colors than these, <code>pnmindex</code> quantizes the result. The default is 256. </dd>
-<p> However, this value is meaningless if you specify the <code>-noquant</code> option.</p>
-<dt><code>-black</code></dt>
-<dd> This controls the color of the padding between the images; normally it&#8217;s white and the labels are black lettering on white background, but the <code>-black</code> flag reverses this.</dd>
-<dt><code>-title </code><i>title</i></dt>
-<dd> Specifies a title top place at the top of the image. Default is no title.</dd>
-<dt><code>-quant</code></dt>
-<dd> Enables quanization (to the number of colors specified by <code>-colors</code> ). Quantization is on by default but you can disable it with <code>-noquant.</code></dd>
-<dt><code>-noquant</code></dt>
-<dd> See <code>-quant</code>. </dd>
+<p>pnmindex – build a visual index of a bunch of PNM images</p>
+ <h2>SYNOPSIS</h2>
+<p>pnmindex</p><p>[-size=N]</p><p>[-across=N]</p><p>[-black]</p><p>[-title=title]</p><p>[-quant|-noquant]</p><p>[-colors=N]</p><p>pnmfile ...</p><p>You can use the minimum unique abbreviation of the options. You can use two hyphens instead of one. You can separate an option name from its value with white space instead of an equals sign.</p><h2>DESCRIPTION</h2>
+<p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
+<p><b>pnmindex</b> creates an index image containing thumbnail (small) versions of a bunch of PNM files you supply (akin to a photographic &quot;contact sheet&quot;).</p>
+<p><b>pnmindex</b> labels each thumbnail and, optionally, contains a title.</p>
+<p>If you just want to concatenate some images together in a grid, use <b>pamundice</b> for that.</p>
+<p>If you want to take apart the image you generated with <b>pnmindex</b>, use <b>pamdice</b> or <b>pamcut</b>.</p>
+<p>The program can generate large temporary files. By default, these go in directory <b>/tmp</b>, but you can usse the <b>TMPDIR</b> environment variable to have them somewhere else.</p>
+
+ <h2>OPTIONS</h2>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pnmindex</b> recognizes the following command line options:</p>
+
+<dl> 
+<dt><b>-size=</b><i>N</i></dt> 
+<dd>The size of each thumbnail. The image is scaled down to fit maximally inside a <i>N</i> x <i>N</i> pixel box without changing its aspect ratio. <p>If the input image is already smaller than this, its size remains the same in the output.</p> <p>The value must be at least 1.</p> <p>The default is 100.</p>  </dd> 
+<dt><b>-across=</b><i>N</i></dt> 
+<dd>This is the number of thumbnails in each row. <p>The value must be at least 1.</p> <p>The default is 6.</p>  </dd> 
+<dt><b>-black</b></dt> 
+<dd>This controls the color of the padding between the images; by default it is white and the labels are black lettering on white background, but the <b>-black</b> option reverses this.  </dd> 
+<dt><b>-title=</b><i>title</i></dt> 
+<dd>This specifies a title to be placed at the top of the image. <p>The <i>title</i> value must be in ASCII. Characters that are not valid ASCII are not rendered.</p> <p>Default is no title.</p>  </dd> 
+<dt><b>-noquant</b></dt> 
+<dd>Disables color quantization. By default, if any input image is PPM, the program reduces the number of colors to the number of colors specified by <b>-colors</b>).  </dd> 
+<dt><b>-quant</b></dt> 
+<dd>This option has no effect; it explicitly selects the default behavior of quantizing colors. See <b>-noquant</b>.  </dd> 
+<dt><b>-colors=</b><i>N</i></dt> 
+<dd>The maximum number of colors allowed in the overall image. If it would otherwise have more colors than these, <b>pnmindex</b> quantizes the result. To reduce the effect of the colors in one thumbnail on the colors used for another, the program quantizes colors to this number in each thumbnail independently, then quantizes the colors in each row of thumbnails to this number, then quantizes the colors in the entire output image to this number. <p>This value is meaningless if you specify the <b>-noquant</b> option or if no input image is PPM.</p> <p>The default is 256.</p>     </dd>
+</dl> <h2>HISTORY</h2>
+<p>Before Netpbm 11.05 (December 2023), the Netpbm common option <b>-plain</b> was not implemented.</p>
+
+<p> <br/> .UN seealso</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-pamscale/">pamscale</a></b>(1), <b>pamcat</b>(1), <b><a href="/docs/linux/man/1-pbmtext/">pbmtext</a></b>(1), <b><a href="/docs/linux/man/1-pnmquant/">pnmquant</a></b>(1), <b><a href="/docs/linux/man/1-pamcut/">pamcut</a></b>(1), <b><a href="/docs/linux/man/1-pamdice/">pamdice</a></b>(1), <b><a href="/docs/linux/man/1-pamundice/">pamundice</a></b>(1), <b><a href="/docs/linux/man/1-pnmtile/">pnmtile</a></b>(1), <b>pnm</b>(1)</p>
+
+ <h2>AUTHOR</h2>
+<p>Copyright (C) 1991 by Jef Poskanzer.</p>
+<p><b>-title</b> and <b>-noquant</b> added 2000 by John Heidemann.</p> <h2>DOCUMENT SOURCE</h2>
+<p>This manual page was generated by the Netpbm tool 'makeman' from HTML source. The master documentation is at</p>
+<dl> 
+ 
+<dd><b>http://netpbm.sourceforge.net/doc/pnmindex.html</b></dd>
 </dl>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-pnmscale/">pnmscale</a></code>(1), <code><a href="/docs/linux/man/1-pnmcat/">pnmcat</a></code>(1), <code><a href="/docs/linux/man/1-pbmtext/">pbmtext</a></code>(1), <code><a href="/docs/linux/man/1-ppmquant/">ppmquant</a></code>(1), <code><a href="/docs/linux/man/5-pnm/">pnm</a></code>(5) </p>
-<h2>AUTHOR</h2>
-<p> Copyright (C) 1991 by Jef Poskanzer. <code>-title</code> and <code>-noquant</code> added 2000 by John Heidemann. </p>

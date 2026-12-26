@@ -5,48 +5,80 @@ name: "pnmcolormap"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pnmcolormap/"
-description: "pnmcolormap – create quantization color map for a portable anymap"
+description: "pnmcolormap – create quantization color map for a Netpbm image"
 ---
 
-<p> pnmcolormap &#8211; create quantization color map for a portable anymap</p>
-<h2>SYNOPSIS</h2>
-<p> <code>pnmcolormap</code> [<code>-center</code>|<code>-meancolor</code>|<code>-meanpixel</code>] [<code>-spreadbrightness</code>|<code>-spreadluminosity</code>] [<code>-sort</code>] [<code>-square</code>] <i>ncolors</i>|<i></i><code>all</code> [<i>pnmfile</i>] </p>
-<p> All options can be abbreviated to their shortest unique prefix. You may use two hyphens instead of one to designate an option. You may use either white space or an equals sign between an option name and its value. </p>
-<h2>DESCRIPTION</h2>
-<p> Reads a PNM image as input. Chooses <i>ncolors</i> colors to best represent the image, maps the existing colors to the new ones, and writes a PNM color map defining them as output. </p>
-<p> You can use this map as input to <code>pnmremap</code> on the same input image to quantize the colors in that image, I.e. produce a similar image with fewer colors. <code>pnmquant</code> does both the <code>pnmcolormap</code> and <code>pnmremap</code> steps for you. </p>
-<p> A PNM colormap is a PNM image of any dimensions that contains at least one pixel of each color in the set of colors it represents. </p>
-<p> The quantization method is Heckbert&#8217;s &quot;median cut&quot;. See the section QUANTIZATION METHOD. </p>
-<p> If the input image is a PPM, the output image is a PPM. If the input image is a PBM or PGM, the output colormap is a PGM. Note that a colormap of a PBM image is not very interesting. </p>
-<p> The colormap generally has the same maxval as the input image, but <code>pnmcolormap</code> may reduce it if there are too many colors in the input, as part of its quantization algorithm. </p>
-<p> If you want to create a colormap without basing it on the colors in an input image, see <code>ppmcolors</code>. </p>
-<h2>PARAMETERS</h2>
-<p> The single parameter, which is required, is the number of colors you want in the output colormap. <code>pnmcolormap</code> may produce a color map with slightly fewer colors than that. You may specify <code>all</code> to get a colormap of every color in the input image (no quantization). </p>
-<p> <code>OPTIONS</code></p>
-<dl>
-<dt><code>-sort</code></dt>
-<dd> This option causes the output colormap to be sorted by the red component intensity, then the green, then the blue in ascending order. This is an insertion sort, so it is not very fast on large colormaps. Sorting is useful because it allows you to compare two sets of colors.</dd>
-<dt><code>-square</code></dt>
-<dd> By default, <code>pnmcolormap</code> produces as the color map a PPM image with one row and one column for each color in the colormap. This option causes <code>pnmcolormap</code> instead to produce a PPM image that is within one row or column of being square, with multiple pixels of the same color as necessary to create a number of pixels which is a perfect square.</dd>
-<dt><code>-verbose</code></dt>
-<dd> This option causes <code>pnmcolormap</code> to display messages to Standard Error about the quantization.</dd>
-<dt><code>-center</code></dt>
-<dt><code>-meancolor</code></dt>
-<dt><code>-meanpixel</code></dt>
-<dt><code>-spreadbrightness</code></dt>
-<dt><code>-spreadluminosity</code></dt>
-<dd> These options control the quantization algorithm. See QUANTIZATION METHOD below. </dd>
+<p>pnmcolormap – create quantization color map for a Netpbm image</p>
+ <h2>SYNOPSIS</h2>
+<p>pnmcolormap</p><p>[-center|-meancolor|-meanpixel]</p><p>[-spreadbrightness|-spreadluminosity]</p><p>[-splitpixelct|-splitcolorct|-splitspread]</p><p>[-sort]</p><p>[-square]</p><p>[-verbose]</p><p>[-debug]</p><p>ncolors|all</p><p>[pnmfile]</p><h2>DESCRIPTION</h2>
+<p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
+<p><b>pnmcolormap</b> reads a PNM or PAM image as input, chooses <i>ncolors</i> colors to best represent the image and writes a PNM color map defining them as output. A PAM image may actually contain tuples of any kind, but <b>pnmcolormap</b>'s concept of the tuple values that best represent the ones present in the image may not make sense if the tuple type isn't RGB or GRAYSCALE. The design of the program, and the rest of this manual, assumes the tuples represent colors.</p>
+<p>You can use this map as input to <b>pnmremap</b> on the same input image to quantize the colors in that image, I.e. produce a similar image with fewer colors. <b>pnmquant</b> does both the <b>pnmcolormap</b> and <b>pnmremap</b> steps for you.</p>
+<p>A PNM colormap is a PNM image of any dimensions that contains at least one pixel of each color in the set of colors it represents. The ones <b>pnmcolormap</b> generates have exactly one pixel of each color, except where padding is necessary with the <b>-square</b> option.</p>
+<p>The quantization method is Heckbert's &quot;median cut&quot;. See QUANTIZATION METHOD .</p>
+<p>The output image is of the same format (PBM, PGM, PPM, PAM) as the input image. Note that a colormap of a PBM image is not very interesting.</p>
+<p>The colormap generally has the same maxval as the input image, but <b>pnmcolormap</b> may reduce it if there are too many colors in the input, as part of its quantization algorithm.</p>
+<p><b>pnmcolormap</b> works on a multi-image input stream. In that case, it produces one colormap that applies to all of the colors in all of the input images. All the images must have the same format, depth, and maxval (but may have different height and width). This is useful if you need to quantize a bunch of images that will form a movie or otherwise be used together -- you generally want them all to draw from the same palette, whereas computing a colormap separately from each image would make the same color in two images map to different colors. Before Netpbm 10.31 (December 2005), <b>pnmcolormap</b> ignored any image after the first.</p>
+<p>If you want to create a colormap without basing it on the colors in an input image, <b>pamseq</b>, <b>ppmmake</b>, and <b>pamcat</b> can be useful.</p>
+ <h2>PARAMETERS</h2>
+<p>The single parameter, which is required, is the number of colors you want in the output colormap. <b>pnmcolormap</b> may produce a color map with slightly fewer colors than that. You may specify <b>all</b> to get a colormap of every color in the input image (no quantization). When you specify <b>all</b>, the function is essentially the same as that of <b>ppmhist</b> <b>-map</b>. <b>ppmhist</b> is much older.</p>
+
+ <h2>OPTIONS</h2>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pnmcolormap</b> recognizes the following command line options:</p>
+<p>All options can be abbreviated to their shortest unique prefix. You may use two hyphens instead of one to designate an option. You may use either white space or an equals sign between an option name and its value.</p>
+
+<dl> 
+<dt><b>-sort</b></dt> 
+<dd>This option causes the output colormap to be sorted by the red component intensity, then the green, then the blue in ascending order. This is an insertion sort, so it is not very fast on large colormaps. Sorting is useful because it allows you to compare two sets of colors.  </dd> 
+<dt><b>-square</b></dt> 
+<dd>By default, <b>pnmcolormap</b> produces as the color map a PPM image with one row and with one column for each color in the colormap. This option causes <b>pnmcolormap</b> instead to produce a PPM image that is within one row or column of being square, with the last pixel duplicated as necessary to create a number of pixels which is such an almost-perfect square.  </dd> 
+<dt><b>-verbose</b></dt> 
+<dd>This option causes <b>pnmcolormap</b> to display messages to Standard Error about the quantization..TP <b>-center</b>  </dd> 
+<dt><b>-debug</b></dt> 
+<dd>This option causes <b>pnmcolormap</b> to display messages to Standard Error about internal workings.  </dd> 
+<dt><b>-center</b></dt> 
+ 
+<dt><b>-meancolor</b></dt> 
+ 
+<dt><b>-meanpixel</b></dt> 
+ 
+<dt><b>-spreadbrightness</b></dt> 
+ 
+<dt><b>-spreadluminosity</b></dt> 
+ 
+<dt><b>-splitpixelct</b></dt> 
+ 
+<dt><b>-splitcolorct</b></dt> 
+ 
+<dt><b>-splitspread</b></dt> 
+<dd>These options control the quantization algorithm. See QUANTIZATION METHOD .     </dd>
+</dl> <h2>QUANTIZATION METHOD</h2>
+<p>A quantization method is a way to choose which colors, being fewer in number than in the input, you want in the output. <b>pnmcolormap</b> uses Heckbert's &quot;median cut&quot; quantization method.</p>
+<p>This method involves separating all the colors into &quot;boxes,&quot; each holding colors that represent about the same number of pixels. You start with one box and split boxes in two until the number of boxes is the same as the number of colors you want in the output, and choose one color to represent each box.</p>
+<p>There are three ways <b>pnmcolormap</b> can choose the box to split in <br/> each step:</p>
+
+<ul> <li>Split the box containing the most pixels. This is the default, <br/> and you can select it explicitly with option <b>-splitpixelct</b>.</li> <li>Split the box containing the most colors. This appears to be useful <br/> for academic purposes only. Select this with option <br/> <b>-splitcolorct</b>.</li> <li>Split the box containing the largest color spread. Select this <br/> with option <b>-splitspread</b>. This can produce a better result for <br/> small details with colors not found elsewhere in the image.  </li>
+</ul>
+<p><b>-splitpixelct</b>, <b>splitcolorct</b>, and <b>splitspread</b> were new <br/> in Netpbm 10.88 (September 2019). Before that, <b>pnmcolormap</b> always <br/> splits the box containing the most pixels.</p>
+
+<p>When you split a box, you do it so each sub-box has the same number of pixels (except one sub-box has more if the full box has an odd number), with the 'greatest' pixels in one sub-box and the 'least' pixels in the other. &quot;Greater,&quot; for a particular box, means it is brighter in the color component (red, green, blue) which has the largest spread in that box. <b>pnmcolormap</b> gives you two ways to define &quot;largest spread.&quot;: 1) largest spread of brightness; 2) largest spread of contribution to the luminosity of the color. E.g. red is weighted much more than blue. Select among these with the <b>-spreadbrightness</b> and <b>-spreadluminosity</b> options. The default is <b>-spreadbrightness</b>. Where there are multiple colors of the median magnitude, they are distributed arbitrarily among between the subboxes.</p>
+<p>This arbitrary distribution is repeatable, though, for a given Netpbm version -- every invocation of <b>pnmcolormap</b> generates the same color map. Before Netpbm 11.03 (June 2023), the distribution would depend upon what the system's <b>qsort</b> function does with multiple equal values, so <b>pnmcolormap</b> may produce slightly different results on different systems.</p>
+<p><b>pnmcolormap</b> provides three ways of choosing a color to represent a box: 1) the center color - the color halfway between the greatest and least colors in the box, using the above definition of &quot;greater&quot;; 2) the mean of the colors (each component averaged separately by brightness) in the box; 3) the mean weighted by the number of pixels of a color in the image.</p>
+<p>Select among these with the <b>-center</b>, <b>-meancolor</b>, and <b>-meanpixel</b> options. The default is <b>-center</b>.</p>
+<p>Note that in all three methods, there may be colors in the output which do not appear in the input at all.</p>
+<p>Also note that the color chosen to represent the colors in Box A the best may also represent a color in Box B better than the color chosen to represent the colors in Box B the best. This is true for various measures of goodness of representation of one color by another. In particular, if you use <b>pnmremap</b> to map the colors in the very image that you used to create the color map to the colors in that colormap, the colors in Box B will often map to the color <b>pnmcolormap</b> chose to represent some other box and in fact the color <b>pnmcolormap</b> chose to represent Box B may not appear in the <b>pnmremap</b> output at all.</p>
+
+ <h2>REFERENCES</h2>
+<p>&quot;Color Image Quantization for Frame Buffer Display&quot; by Paul Heckbert, SIGGRAPH '82 Proceedings, page 297.</p>
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-pnmremap/">pnmremap</a></b>(1), <b><a href="/docs/linux/man/1-pnmquant/">pnmquant</a></b>(1), <b><a href="/docs/linux/man/1-ppmquantall/">ppmquantall</a></b>(1), <b>pamgetcolor</b>(1), <b><a href="/docs/linux/man/1-pamdepth/">pamdepth</a></b>(1), <b><a href="/docs/linux/man/1-ppmdither/">ppmdither</a></b>(1), <b><a href="/docs/linux/man/1-pamseq/">pamseq</a></b>(1), <b><a href="/docs/linux/man/1-ppmmake/">ppmmake</a></b>(1), <b>pamcat</b>(1), <b>ppm</b>(1)</p>
+ <h2>HISTORY</h2>
+<p>Before Netpbm 10.15 (April 2003), <b>pnmcolormap</b> used a lot more memory for large images because it kept the entire input image in memory. Now, it processes it a row at a time, but because it sometimes must make multiple passes through the image, it first copies the input into a temporary seekable file if it is not already in a seekable file.</p>
+<p><b>pnmcolormap</b> first appeared in Netpbm 9.23 (January 2002). Before that, its function was available only as part of the function of <b>pnmquant</b> (which was derived from the much older <b>ppmquant</b>). Color quantization really has two main subfunctions, so Netpbm 9.23 split it out into two separate programs: <b>pnmcolormap</b> and <b>pnmremap</b> and then Netpbm 9.24 replaced <b>pnmquant</b> with a program that simply calls <b>pnmcolormap</b> and <b>pnmremap</b>.</p>
+ <h2>AUTHOR</h2>
+<p>Copyright (C) 1989, 1991 by Jef Poskanzer.</p> <h2>DOCUMENT SOURCE</h2>
+<p>This manual page was generated by the Netpbm tool 'makeman' from HTML source. The master documentation is at</p>
+<dl> 
+ 
+<dd><b>http://netpbm.sourceforge.net/doc/pnmcolormap.html</b></dd>
 </dl>
-<h2>QUANTIZATION METHOD</h2>
-<p> A quantization method is a way to choose which colors, being fewer in number than in the input, you want in the output. <code>pnmcolormap</code> uses Heckbert&#8217;s &quot;median cut&quot; quantization method. </p>
-<p> This method involves separating all the colors into &quot;boxes,&quot; each holding colors that represent about the same number of pixels. You start with one box and split boxes in two until the number of boxes is the same as the number of colors you want in the output, and choose one color to represent each box. </p>
-<p> When you split a box, you do it so that all the colors in one sub-box are &quot;greater&quot; than all the colors in the other. &quot;Greater,&quot; for a particular box, means it is brighter in the color component (red, green, blue) which has the largest spread in that box. <code>pnmcolormap</code> gives you two ways to define &quot;largest spread.&quot;: 1) largest spread of brightness; 2) largest spread of contribution to the luminosity of the color. E.g. red is weighted much more than blue. Select among these with the <code>-spreadbrightness</code> and <code>-spreadluminosity</code> options. The default is <code>-spreadbrightness</code>. </p>
-<p> <code>pnmcut</code> provides three ways of choosing a color to represent a box: 1) the center color &#8211; the color halfway between the greatest and least colors in the box, using the above definition of &quot;greater&quot;; 2) the mean of the colors (each component averaged separately by brightness) in the box; 3) the mean weighted by the number of pixels of a color in the image. </p>
-<p> Note that in all three methods, there may be colors in the output which do not appear in the input at all. </p>
-<p> Select among these with the <code>-center</code>, <code>-meancolor</code>, and <code>-meanpixel</code> options. The default is <code>-center</code>. </p>
-<h2>REFERENCES</h2>
-<p> &quot;Color Image Quantization for Frame Buffer Display&quot; by Paul Heckbert, SIGGRAPH &#8217;82 Proceedings, page 297. </p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-pnmremap/">pnmremap</a></code>(1), <code><a href="/docs/linux/man/1-pnmquant/">pnmquant</a></code>(1), <code><a href="/docs/linux/man/1-ppmquantall/">ppmquantall</a></code>(1), <code><a href="/docs/linux/man/1-pnmdepth/">pnmdepth</a></code>(1), <code><a href="/docs/linux/man/1-ppmdither/">ppmdither</a></code>(1), <code><a href="/docs/linux/man/1-ppmquant/">ppmquant</a></code>(1), <code><a href="/docs/linux/man/5-ppm/">ppm</a></code>(5) </p>
-<h2>AUTHOR</h2>
-<p> Copyright (C) 1989, 1991 by Jef Poskanzer. Copyright (C) 2001 by Bryan Henderson. </p>

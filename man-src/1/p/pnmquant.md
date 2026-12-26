@@ -8,16 +8,72 @@ url: "/docs/linux/man/1-pnmquant/"
 description: "pnmquant – quantize the colors in a Netpbm image to a smaller set"
 ---
 
-<p> pnmquant &#8211; quantize the colors in a Netpbm image to a smaller set</p>
-<h2>SYNOPSIS</h2>
-<p> <code>pnmquant</code> [<code>-center</code>|<code>-meancolor</code>|<code>-meanpixel</code>] [<code>-floyd</code>|<code>-fs</code>] [<code>-nofloyd</code>|<code>-nofs</code>] [<code>-spreadbrightness</code>|<code>-spreadluminosity</code>] <i>ncolors</i> [<i>pnmfile</i>] </p>
-<p> All options can be abbreviated to their shortest unique prefix. You may use two hyphens instead of one to designate an option. You may use either white space or equals signs between an option name and its value. </p>
-<h2>DESCRIPTION</h2>
-<p> Reads a PNM image as input. Chooses <i>ncolors</i> colors to best represent the image, maps the existing colors to the new ones, and writes a PNM image as output. </p>
-<p> This program is simply a combination of <code>pnmcolormap</code> and <code>pnmremap</code>, where the colors of the input are remapped using a color map which is generated from the colors in that same input. The options have the same meaning as in those programs. See their documentation to understand <code>pnmquant</code>. </p>
-<p> It is much faster to call <code>pnmcolormap</code> and <code>pnmremap</code> directly than to run <code>pnmquant</code>. <code>pnmquant</code> is just a convenience. </p>
-<p> <code>ppmquant</code> is an older program which does the same thing as <code>pnmquant</code>, but on only PPM images. It is, however, faster than either <code>pnmquant</code> or <code>ppmcolormap</code>/<code>pnmremap</code>. </p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-pnmcolormap/">pnmcolormap</a></code>(1), <code><a href="/docs/linux/man/1-pnmremap/">pnmremap</a></code>(1), <code><a href="/docs/linux/man/1-ppmquantall/">ppmquantall</a></code>(1), <code><a href="/docs/linux/man/1-pnmdepth/">pnmdepth</a></code>(1), <code><a href="/docs/linux/man/1-ppmdither/">ppmdither</a></code>(1), <code><a href="/docs/linux/man/1-ppmquant/">ppmquant</a></code>(1), <code><a href="/docs/linux/man/5-pnm/">pnm</a></code>(5) </p>
-<h2>AUTHOR</h2>
-<p> Written by Bryan Henderson </p>
+<p>pnmquant – quantize the colors in a Netpbm image to a smaller set</p>
+ <h2>SYNOPSIS</h2>
+<p>pnmquant [-center|-meancolor|-meanpixel] [-floyd|-fs] [-nofloyd|-nofs] [-spreadbrightness|-spreadluminosity] {[-norandom]|[-randomseed=n]} ncolors [pnmfile]</p><p>All options can be abbreviated to their shortest unique prefix. You may use two hyphens instead of one to designate an option. You may use either white space or equals signs between an option name and its value.</p><h2>DESCRIPTION</h2>
+<p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
+<p><b>pnmquant</b> reads a PNM image as input. It chooses <i>ncolors</i> colors to best represent the image, maps the existing colors to the new ones, and writes a PNM image as output.</p>
+<p>This program is simply a combination of <b>pnmcolormap</b> and <b>pnmremap</b>, where the colors of the input are remapped using a color map which is generated from the colors in that same input. The options have the same meaning as in those programs. See their documentation to understand <b>pnmquant</b>.</p>
+<p>You may actually get fewer than <b>ncolors</b> colors in the output because <br/> the method <b>pnmcolormap</b> uses to choose the best set of colors for the <br/> image is not the same as the method <b>pnmremap</b> uses to determine the <br/> best color from the set to represent an individual color. For example, <br/> <b>pnmcolormap</b> may include salmon in the color map as the best <br/> representative of a pink pixel in the input and include coral in the color <br/> map as the best representative of an actual coral pixel in the input. But <br/> <b>pnmremap</b> is free to use any color in the color map to represent that <br/> pink pixel and would find coral is a closer match for pink than salmon and <br/> therefore use coral for pink. <b>pnmremap</b> might not use salmon <br/> for <i>any</i> pixel.</p>
+<p>This waste of a slot in the color map is a consequence of the approximate <br/> method <b>pnmcolormap</b> uses in order to compute the color map with a <br/> practical amount of computation.</p>
+
+ <h3>Running <b>pnmcolormap</b> and <b>pnmremap</b> Separately</h3>
+<p>It is much faster to call <b>pnmcolormap</b> and <b>pnmremap</b> directly than to run <b>pnmquant</b>. You save the overhead of the Perl interpreter and creating two extra processes. <b>pnmquant</b> is just a convenience.</p>
+<p>Here is an example of the relationship between the programs:</p>
+<p>This:</p>
+
+<pre>    $ pnmquant 256 myimage.pnm &gt;/tmp/colormap.pnm &gt;myimage256.pnm
+
+</pre>
+<p>does essentially this:</p>
+
+<pre>    $ pnmcolormap 256 myimage.pnm &gt;/tmp/colormap.pnm
+    $ pnmremap -mapfile=/tmp/colormap.pnm myimage.pnm &gt;myimage256.pnm
+
+</pre>
+ <h2>OPTIONS</h2>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pnmquant</b> recognizes the following command line options:</p>
+ <h3>Options Passed to <b>pnmcolormap</b></h3>
+<p>These options control the selection of the palette. They are options to <b><b>pnmcolormap</b></b>(1).</p>
+
+<dl> 
+<dt><b>-center</b></dt> 
+ 
+<dt><b>-meancolor</b></dt> 
+ 
+<dt><b>-meanpixel</b></dt> 
+ 
+<dt><b>-spreadbrightness</b></dt> 
+ 
+<dt><b>-spreadluminosity</b></dt> 
+
+</dl> <h3>Options Passed to <b>pnmremap</b></h3>
+<p>These options control which color from the palette the program uses to <br/> replace a pixel of a certain color from the input. They are options to <b><b>pnmremap</b></b>(1).</p>
+
+<dl> 
+<dt><b>-floyd</b></dt> 
+ 
+<dt><b>-fs</b></dt> 
+ 
+<dt><b>-nofloyd</b></dt> 
+ 
+<dt><b>-nofs</b></dt> 
+ 
+<dt><b>-norandom</b></dt> 
+ 
+<dt><b>-randomseed</b></dt> 
+ 
+<dt><b>-norandom</b></dt> 
+
+</dl> <h2>HISTORY</h2>
+<p><b>pnmquant</b> did not exist before Netpbm 9.21 (January 2001). Before that, <b>ppmquant</b> did the same thing, but only on PPM images. <b>ppmquant</b> continues to exist, but is only a front end (for name compatibility) to <b>pnmquant</b>.</p>
+<p><b>-version</b> did not exist before Netpbm 10.75 (June 2016).</p>
+
+<p><b>-norandom</b> did not exist before Netpbm 10.82 (March 2018).</p>
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-pnmcolormap/">pnmcolormap</a></b>(1), <b><a href="/docs/linux/man/1-pnmremap/">pnmremap</a></b>(1), <b><a href="/docs/linux/man/1-pnmquantall/">pnmquantall</a></b>(1), <b><a href="/docs/linux/man/1-pamdepth/">pamdepth</a></b>(1), <b><a href="/docs/linux/man/1-ppmdither/">ppmdither</a></b>(1), <b><a href="/docs/linux/man/1-ppmquant/">ppmquant</a></b>(1), <b>pnm</b>(1)</p> <h2>DOCUMENT SOURCE</h2>
+<p>This manual page was generated by the Netpbm tool 'makeman' from HTML source. The master documentation is at</p>
+<dl> 
+ 
+<dd><b>http://netpbm.sourceforge.net/doc/pnmquant.html</b></dd>
+</dl>

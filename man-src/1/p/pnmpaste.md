@@ -5,21 +5,32 @@ name: "pnmpaste"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pnmpaste/"
-description: "pnmpaste – paste a rectangle into a portable anymap"
+description: "pnmpaste – paste a rectangle into a PNM image"
 ---
 
-<p> pnmpaste &#8211; paste a rectangle into a portable anymap </p>
-<h2>SYNOPSIS</h2>
-<p> <code>pnmpaste</code> [<code>-replace</code>|<code>-or</code>|<code>-and</code> |<code>-xor</code>] <i>frompnmfile x y</i> [<i>intopnmfile</i>]</p>
-<h2>DESCRIPTION</h2>
-<p> Reads two portable anymaps as input. Inserts the first anymap into the second at the specified location, and produces a portable anymap the same size as the second as output. If the second anymap is not specified, it is read from stdin. The <i>x</i> and <i>y</i> can be negative, in which case they are interpreted relative to the right and bottom of the anymap, respectively. </p>
-<p> This tool is most useful in combination with <i>pnmcut</i>. For instance, if you want to edit a small segment of a large image, and your image editor cannot edit the large image, you can cut out the segment you are interested in, edit it, and then paste it back in. </p>
-<p> Another useful companion tool is <i>pbmmask</i>. </p>
-<p> <code>pnmcomp</code> is, a more general tool, except that it lacks the &quot;or,&quot; &quot;and,&quot; and &quot;xor&quot; functions. <code>pnmcomp</code> allows you to specify an alpha mask in order to have only part of the inserted image get inserted. So the inserted pixels need not be a rectangle. You can also have the inserted image be translucent, so the resulting image is a mixture of the inserted image and the base image. </p>
-<p> [ <code>TIONS</code> ] </p>
-<p> The optional flag specifies the operation to use when doing the paste. The default is <code>-replace</code>. The other, logical operations are only allowed if both input images are bitmaps. These operations act as if white is TRUE and black is FALSE. </p>
-<p> All flags can be abbreviated to their shortest unique prefix. </p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-pnmcomp/">pnmcomp</a></code>(1), <code><a href="/docs/linux/man/1-pnmcut/">pnmcut</a></code>(1), <code><a href="/docs/linux/man/1-pnminvert/">pnminvert</a></code>(1), <code><a href="/docs/linux/man/1-pnmarith/">pnmarith</a></code>(1), <code><a href="/docs/linux/man/1-pbmmask/">pbmmask</a></code>(1), <code><a href="/docs/linux/man/5-pnm/">pnm</a></code>(5) </p>
-<h2>AUTHOR</h2>
-<p> Copyright (C) 1989, 1991 by Jef Poskanzer. </p>
+<p>pnmpaste – paste a rectangle into a PNM image</p>
+ <h2>SYNOPSIS</h2>
+<p>pnmpaste</p><p>[-replace | -or | -and | -xor | -nor | -nand | -nxor]</p><p>frompnmfile x y [intopnmfile]</p><p>You can abbreviate all options to their shortest unique prefix.</p><h2>DESCRIPTION</h2>
+<p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
+<p><b>pnmpaste</b> reads two PNM images as input and inserts the first image (the &quot;pasted image&quot;) into the second (the &quot;base image&quot;) at the specified location, and produces a PNM image the same size and type as the base image as output.</p>
+<p>Either file name argument (but not both) may be '-' to indicate Standard Input. If you don't specify the second file argument at all, that's the same as '-'.</p>
+<p><i>x</i> and <i>y</i> specify the location in the base image at which to put the top left corner of the pasted image, <i>x</i> giving the horizontal position and <i>x</i> giving the vertical position. A nonnegative value indicates the number of pixels right of the right edge or below the top edge of the base image, while a negative value indicates the number of pixels right of the right edge or below the bottom edge (so x = -5 means 5 pixels left of the right edge).</p>
+<p>If any part of the pasted image does not fit within the base image, <b>pnmpaste</b> fails.</p>
+<p>This tool is most useful in combination with <i>pamcut</i>. For instance, if you want to edit a small segment of a large image, and your image editor cannot edit the large image, you can cut out the segment you are interested in, edit it, and then paste it back in.</p>
+<p>Another useful companion tool is <b>pbmmask</b>.</p>
+<p><b>pamcomp</b> is a more general tool, except that it lacks the &quot;or,&quot; &quot;and,&quot; and &quot;xor&quot; functions. <b>pamcomp</b> allows you to specify a transparency mask in order to have only part of the inserted image get inserted. So the inserted pixels need not be a rectangle. You can also have the inserted image be translucent, so the resulting image is a mixture of the inserted image and the base image.</p>
+ <h2>OPTIONS</h2>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pnmpaste</b> recognizes the following command line options:</p>
+
+<dl> 
+<dt><b>-replace</b>, <b>-or</b>, <b>-and</b>, <b>-xor</b>,</dt> 
+<dd><b>-nor</b>, <b>-nand</b>, <b>-nxor</b> <p>These option specify the operation to use when doing the paste. The default is <b>-replace</b>, which means to do the obvious paste: replace pixels of the &quot;into&quot; image with those of the &quot;from&quot; image.</p> <p><b>-and</b>, <b>-nand</b>, <b>-or</b>, <b>-nor</b>, <b>-xor</b>, and <b>nxor</b> are allowed only if both input images are PBM images. They say to combine the &quot;from&quot; and &quot;into&quot; images by performing boolean operations: Each pixel of the output image is the result of the boolean operation on the corresponding pixels of the two input images, where white is TRUE and black is FALSE.</p> <p>Note that this is different from what you would get by doing a bit arithmetic on the bits in the PBM images, because in PBM, white is represented by a 0 bit, and 0 in bit arithmetic corresponds to FALSE in boolean arithmetic.</p> <p><b>-nand</b>, <b>-nor</b>, and <b>-nxor</b> were new in Netpbm 10.85 (December 2018).</p>    </dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-pamcomp/">pamcomp</a></b>(1), <b><a href="/docs/linux/man/1-pamcut/">pamcut</a></b>(1), <b><a href="/docs/linux/man/1-pnminvert/">pnminvert</a></b>(1), <b><a href="/docs/linux/man/1-pnmarith/">pnmarith</a></b>(1), <b><a href="/docs/linux/man/1-pbmmask/">pbmmask</a></b>(1), <b>pnm</b>(1)</p>
+ <h2>AUTHOR</h2>
+<p>Copyright (C) 1989, 1991 by Jef Poskanzer.</p> <h2>DOCUMENT SOURCE</h2>
+<p>This manual page was generated by the Netpbm tool 'makeman' from HTML source. The master documentation is at</p>
+<dl> 
+ 
+<dd><b>http://netpbm.sourceforge.net/doc/pnmpaste.html</b></dd>
+</dl>
