@@ -5,20 +5,15 @@ name: "pfbtops"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pfbtops/"
-description: "pfbtops – translate Printer Font Binary files to PostScript ASCII"
+description: "pfbtops – translate PostScript Printer Font Binary files to Printer Font ASCII"
 ---
 
-<p> pfbtops &#8211; translate Printer Font Binary files to PostScript ASCII </p>
-<h2>SYNOPSIS</h2>
-<p> [<i>pfb-file</i>] <code>--help</code> <code>-v</code> <code>--version</code></p>
-<h2>DESCRIPTION</h2>
-<p> <i>pfbtops</i> translates a PostScript font in Printer Font Binary (PFB) format to ASCII, splitting overlong lines in text packets into smaller chunks. If <i>pfb-file</i> is omitted, the PFB file will be read from the standard input. The ASCII format PostScript font will be written on the standard output. PostScript fonts for MS-DOS are normally supplied in PFB format. </p>
-<p> The resulting ASCII format PostScript font can be used with groff, if it is first listed in <i>/usr/:share/:groff/:1.22.4/:font/:devps/:download</i> and <i>/usr/:share/:groff/:1.22.4/:font/:devpdf/:download</i>.</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>--help</code></dt>
-<dd> Display a usage message and exit.</dd>
-<dt><code>-v</code></dt>
-<dd> <code>--version</code> Display version information and exit.</dd></dl>
-<h2>SEE ALSO</h2>
-<p> <i><a href="/docs/linux/man/1-grops/">grops</a></i>(1), <i><a href="/docs/linux/man/1-gropdf/">gropdf</a></i>(1) </p>
+<p>pfbtops - translate PostScript Printer Font Binary files to Printer Font ASCII</p> <h2>Synopsis</h2>
+<table> <tr> <td><code>pfbtops</code></td> <td>[<i>pfb-file</i>]</td> </tr>
+</table><table> <tr> <td><code>pfbtops</code></td> <td><b>--help</b></td> </tr>
+</table><table> <tr> <td><code>pfbtops</code></td> <td><b>-v</b></td> </tr>
+</table><table> <tr> <td><code>pfbtops</code></td> <td><b>--version</b></td> </tr>
+</table><h2>Description</h2>
+<p><i>pfbtops</i> translates a PostScript Type 1 font in Printer Font Binary (PFB) format to Printer Font ASCII (PFA) format, splitting overlong lines in text packets into smaller chunks. If <i>pfb-file</i> is omitted, the PFB file will be read from the standard input stream. The PFA font will be written on the standard output stream. PostScript fonts for MS-DOS were historically supplied in PFB format. Use of a PostScript Type 1 font with <i>groff</i> requires conversion of its metrics (AFM file) to a <i>groff</i> font description file; see <i><a href="/docs/linux/man/1-afmtodit/">afmtodit</a></i>(1).</p>
+<p>The <b>--help</b> option displays a usage message, while <b>-v</b> and <b>--version</b> show version information; all exit afterward.</p> <h2>See also</h2>
+<p><i><a href="/docs/linux/man/1-grops/">grops</a></i>(1), <i><a href="/docs/linux/man/1-gropdf/">gropdf</a></i>(1)</p>

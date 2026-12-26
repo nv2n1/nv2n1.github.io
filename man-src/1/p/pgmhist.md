@@ -5,15 +5,38 @@ name: "pgmhist"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pgmhist/"
-description: "pgmhist – print a histogram of the values in a portable graymap"
+description: "pgmhist – print a histogram of the values in a PGM image"
 ---
 
-<p> pgmhist &#8211; print a histogram of the values in a portable graymap </p>
-<h2>SYNOPSIS</h2>
-<p> <code>pgmhist</code> [<i>pgmfile</i>]</p>
-<h2>DESCRIPTION</h2>
-<p> Reads a portable graymap as input. Prints a histogram of the gray values.</p>
-<h2>SEE ALSO</h2>
-<p> <a href="/docs/linux/man/1-pgmnorm/">pgmnorm</a>(1), <a href="/docs/linux/man/5-pgm/">pgm</a>(5), <a href="/docs/linux/man/1-ppmhist/">ppmhist</a>(1)</p>
-<h2>AUTHOR</h2>
-<p> Copyright (C) 1989 by Jef Poskanzer. </p>
+<p>pgmhist – print a histogram of the values in a PGM image</p>
+ <h2>SYNOPSIS</h2>
+<p>pgmhist</p><p>[-median, -quartile, -decile]</p><p>[-forensic]</p><p>[-machine]</p><p>[pgmfile]</p><h2>DESCRIPTION</h2>
+<p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
+<p><b>pgmhist</b> reads a PGM image as input and prints a histogram of the gray values or other gray value distribution metrics.</p>
+<p>If you specify none of <b>-median</b>, <b>-quartile</b>, or <b>-decile</b>, <b>pgmhist</b> prints a complete histogram showing how many pixels of each possible gray value exist in the image. Along with each gray value, it tells you how many pixels are at lest as black as it and how many are at least as white.</p>
+<p><b>-median</b>, <b>-quartile</b>, and <b>-decile</b> options cause <b>pgmhist</b> instead to print the indicated quantiles. Each quantile is a gray value that actually appears in the image (as opposed to fractional values that are sometimes used for quantiles). The 3rd quartile is the least gray value for which at least 75% of the pixels are as dark or darker than it. The 4th quartile is the brightest gray value that appears in the image.</p>
+
+ <h2>OPTIONS</h2>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pgmhist</b> recognizes the following command line options:</p>
+<p>You may specify at most one of <b>-median</b>, <b>-quartile</b>, and <b>-decile</b>. If none of these is specified <b>pgmhist</b> prints a histogram of gray values.</p>
+
+<dl> 
+<dt><b>-median</b></dt> 
+<dd> <p>This option causes <b>pgmhist</b> to print the median gray value.</p> <p>This option was new in Netpbm 10.61 (December 2012).</p>  </dd> 
+<dt><b>-quartile</b></dt> 
+<dd> <p>This option causes <b>pgmhist</b> to print the four quartile gray values.</p> <p>This option was new in Netpbm 10.61 (December 2012).</p>  </dd> 
+<dt><b>-decile</b></dt> 
+<dd> <p>This option causes <b>pgmhist</b> to print the ten decile gray values.</p> <p>This option was new in Netpbm 10.61 (December 2012).</p>  </dd> 
+<dt><b>-forensic</b></dt> 
+<dd> <p>With this option, <b>pgmhist</b> works on images that contain invalid gray values. Normally, like most Netpbm programs, <b>pgmhist</b> fails if it encounters a gray value greater than the maxval that the image declares. The presence of such a value means the image is invalid, so the pixels have no meaning. But with <b>-forensic</b>, <b>pgmhist</b> produces a histogram of the actual gray values without regard to maxval. It issues messages summarizing the invalid pixels if there are any.</p> <p>One use for this is to diagnose the problem that caused the invalid Netpbm image to exist.</p> <p>There is a small exception to the ability of <b>pgmhist</b> to process invalid pixels even with <b>-forensic</b>: it can never process a gray value greater than 65535. Note that in the rarely used Plain PGM format, it is possible for a number greater than that to appear where a gray value belongs.</p> <p>This option was new in Netpbm 10.66 (March 2014). But Netpbm older than 10.66 does not properly reject invalid sample values, so the effect is very similar to <b>-forensic</b>.</p>  </dd> 
+<dt><b>-machine</b></dt> 
+<dd> <p>This option causes <b>pgmhist</b> to print the information in a way easily digestible by a machine as opposed to a human.</p> <p>For the quantiles, there is one line per quantile, in quantile order, and it consists of the gray value of the quantile in decimal with no leading zeroes.</p> <p>For the full histogram output, it consists of one line per possible gray value (whether that value appears in the image or not), in order of the gray values. The line consists of two tokens separated by a space. The first is the gray value; the second is the number of pixels in the image that have that gray value. Both are decimal numbers without leading zeroes.</p> <p>This option was new in Netpbm 10.61 (December 2012).</p>     </dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-pnmnorm/">pnmnorm</a></b>(1), <b><a href="/docs/linux/man/1-ppmhist/">ppmhist</a></b>(1), <b>pgm</b>(1)</p>
+ <h2>AUTHOR</h2>
+<p>Copyright (C) 1989 by Jef Poskanzer.</p> <h2>DOCUMENT SOURCE</h2>
+<p>This manual page was generated by the Netpbm tool 'makeman' from HTML source. The master documentation is at</p>
+<dl> 
+ 
+<dd><b>http://netpbm.sourceforge.net/doc/pgmhist.html</b></dd>
+</dl>
