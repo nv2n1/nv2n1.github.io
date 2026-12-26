@@ -1,0 +1,21 @@
+# bulk-296.state - 20 changed (20 updated, 0 added, 3577 lines)
+5:slapo-collect
+5:slapo-constraint
+5:slapo-dds
+5:slapo-dyngroup
+5:slapo-dynlist
+5:slapo-memberof
+5:slapo-pbind
+5:slapo-pcache
+5:slapo-ppolicy
+5:slapo-refint
+5:slapo-retcode
+5:slapo-rwm
+5:slapo-sock
+5:slapo-sssvlv
+5:slapo-syncprov
+5:slapo-translucent
+5:slapo-unique
+5:slapo-valsort
+5:unlang
+5:users
