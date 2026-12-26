@@ -5,7 +5,7 @@ name: "bson_append_array_begin"
 section: "3"
 letter: "b"
 url: "/docs/linux/man/3-bson_append_array_begin/"
-description: "Warning:"
+description: "bson_append_array_begin – This function is a deprecated alias of bson_append_array_unsafe_begin()."
 ---
 
 <p><b>Warning:</b></p> <p>Deprecated since version 2.3.0: Use bson_append_array_builder_begin to safely generate array keys (&quot;0&quot;, &quot;1&quot;, &quot;2&quot;, ...) or bson_append_array_unsafe_begin() to manually provide keys.</p>

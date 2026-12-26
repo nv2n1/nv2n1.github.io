@@ -5,7 +5,7 @@ name: "bson_append_dbpointer"
 section: "3"
 letter: "b"
 url: "/docs/linux/man/3-bson_append_dbpointer/"
-description: "bson_append_dbpointer – Warning:"
+description: "bson_append_dbpointer – The dbpointer field type is DEPRECATED and should only be used when interacting with legacy systems."
 ---
 
 <pre><code>#define BSON_APPEND_DBPOINTER(b, key, coll, oid) \

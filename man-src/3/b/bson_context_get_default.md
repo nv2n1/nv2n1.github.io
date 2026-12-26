@@ -5,7 +5,7 @@ name: "bson_context_get_default"
 section: "3"
 letter: "b"
 url: "/docs/linux/man/3-bson_context_get_default/"
-description: "bson_context_get_default"
+description: "bson_context_get_default – The bson_context_get_default() function shall return the default bson_context_t for the process."
 ---
 
 <pre><code>bson_context_t *
