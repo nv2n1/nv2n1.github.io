@@ -5,48 +5,51 @@ name: "ilbmtoppm"
 section: "1"
 letter: "i"
 url: "/docs/linux/man/1-ilbmtoppm/"
-description: "ilbmtoppm – convert an ILBM file into a portable pixmap"
+description: "ilbmtoppm – convert an ILBM file into a PPM image"
 ---
 
-<p> ilbmtoppm &#8211; convert an ILBM file into a portable pixmap </p>
-<h2>SYNOPSIS</h2>
-<p> <code>ilbmtoppm</code> [<code>-verbose</code>] [<code>-ignore</code>&lt;chunkID&gt;<code>]</code> [<code>-isham</code>|<code>-isehb</code>] [<code>-adjustcolors</code>] [<i>ILBMfile</i>]</p>
-<h2>DESCRIPTION</h2>
-<p> Reads an IFF ILBM file as input. Produces a portable pixmap as output. Supported ILBM types are:</p>
-<dl>
-<dt>Normal ILBMs with 1-16 planes.</dt>
-<dt>Amiga Extra_Halfbrite (EHB)</dt>
-<dt>Amiga HAM with 3-16 planes.</dt>
-<dt>24 bit.</dt>
-<dt>Multiplatte (normal or HAM) pictures.</dt>
-<dt>Color map (BMHD + CMAP chunk only, nPlanes = 0).</dt>
-<dt>Unofficial direct color.</dt>
-<dd> 1-16 planes for each color component.</dd>
-<dt>Chunks used:</dt>
-<dd> BMHD, CMAP, CAMG (only HAM &amp; EHB flags used), PCHG, BODY unofficial DCOL chunk to identify direct color ILBM</dd>
-<dt>Chunks ignored:</dt>
-<dd> GRAB, DEST, SPRT, CRNG, CCRT, CLUT, DPPV, DRNG, EPSF</dd>
-<dt>Other chunks (ignored but displayed in verbose mode):</dt>
-<dd> NAME, AUTH, (c), ANNO, DPI</dd>
-<dt>Unknown chunks are skipped.</dt>
+<p>ilbmtoppm – convert an ILBM file into a PPM image</p>
+ <h2>SYNOPSIS</h2>
+<pre><code>ilbmtoppm [-ignore&lt;chunkID&gt;] [
+    -isham | -isnotham | -isehb | -isnotehb |
+    -isdeep | -isnotdeep ] [-cmaponly]
+    [-adjustcolors] [-transparent color] [-maskfile
+    filename [-verbose] [ILBMfile]</code></pre><h2>DESCRIPTION</h2>
+<p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
+<p><b>ilbmtoppm</b> reads an IFF ILBM file as input and produces a PPM image as output. <b>ilbmtoppm</b> can handle the following ILBM types:</p>
+
+<ul> <li>Normal ILBMs with 1-16 planes.</li> <li>Amiga Extra_Halfbrite (EHB)</li> <li>Amiga HAM with 3-16 planes.</li> <li>24 bit.</li> <li>Multiplatte (normal or HAM) pictures.</li> <li>Color map (BMHD + CMAP chunk only, nPlanes = 0).</li> <li>Unofficial direct color. 1-16 planes for each color component.  </li>
+</ul>
+<p><b>ilbmtoppm</b> uses these ILBM chunks: BMHD, CMAP, CAMG (only HAM &amp; EHB flags used), PCHG, BODY unofficial DCOL chunk to identify direct color ILBM. It ignores these chunks: GRAB, DEST, SPRT, CRNG, CCRT, CLUT, DPPV, DRNG, EPSF. It ignores, but displays in verbose mode, these: NAME, AUTH, (c), ANNO, DPI. It skips chunks whose type it doesn't recognize.</p>
+ <h2>OPTIONS</h2>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>ilbmtoppm</b> recognizes the following command line options:</p>
+
+<dl> 
+<dt><b>-transparent </b><i>color</i></dt> 
+<dd>This is the color that should &quot;show through&quot; in places where the image is transparent. <p><i>color</i> is like the argument of the <b>pnm_parsecolor()</b> library routine .</p>  </dd> 
+<dt><b>-verbose</b></dt> 
+<dd>Give some information about the ILBM file.  </dd> 
+<dt><b>-ignore</b> <i>chunkID</i></dt> 
+<dd>Skip a chunk. <i>chunkID</i> is the 4-letter IFF chunk identifier of the chunk to be skipped.  </dd> 
+<dt><b>-isham</b> | <b>-isehb</b></dt> 
+<dd>Treat the input file as a HAM or Extra_Halfbrite picture, even if these flags are not set in the CAMG chunk (or if there is no CAMG chunk).  </dd> 
+<dt><b>-maskfile</b> <i>filename</i></dt> 
+<dd>This names a file for <b>ilbmtoppm</b> to create with the image's transparency mask. The mask file is a PBM image which maps to the input image with white pixels representing transparent pixels in the image and black pixels representing opaque pixels. <p>If you don't specify this, or the image does not contain transparency information, <b>ilbmtoppm</b> does not create a mask file.</p>  </dd> 
+<dt><b>-cmaponly</b></dt> 
+<dd>With this option, <b>ilbmtoppm</b> generates a PPM of the ILBM's <i>color</i> <i>map</i>, not the image itself. <p><b>ilbmtoppm</b> does the same thing even without <b>-cmaponly</b> if the ILBM is a pure color map stream (it has a bitmap header with an <i>nplanes</i> value of zero or has no BODY chunk.</p>  </dd> 
+<dt><b>-adjustcolors</b></dt> 
+<dd>If all colors in the CMAP have a value of less then 16, ilbmtoppm assumes a 4-bit colormap and gives a warning. With this option the colormap is scaled to 8 bits.     </dd>
+</dl> <h2>LIMITATIONS</h2>
+<p>The multipalette PCHG BigLineChanges and Huffman decompression code is untested.</p>
+ <h2>REFERENCES</h2>
+<p>Amiga ROM Kernel Reference Manual - Devices (3rd Ed.) Addison Wesley, ISBN 0-201-56775-X</p>
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-ppmtoilbm/">ppmtoilbm</a></b>(1), <b>ppm</b>(1)</p>
+ <h2>AUTHORS</h2>
+<p>Copyright (C) 1989 by Jef Poskanzer.</p>
+<p>Modified October 1993 by Ingo Wilken (<i>Ingo.Wilken@informatik.uni-oldenburg.de</i>)</p> <h2>DOCUMENT SOURCE</h2>
+<p>This manual page was generated by the Netpbm tool 'makeman' from HTML source. The master documentation is at</p>
+<dl> 
+ 
+<dd><b>http://netpbm.sourceforge.net/doc/ilbmtoppm.html</b></dd>
 </dl>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-verbose</code></dt>
-<dd> Give some information about the ILBM file.</dd>
-<dt><code>-ignore &lt;chunkID&gt;</code></dt>
-<dd> Skip a chunk. &lt;chunkID&gt; is the 4-letter IFF chunk identifier of the chunk to be skipped.</dd>
-<dt><code>-isham | -isehb</code></dt>
-<dd> Treat the input file as a HAM or Extra_Halfbrite picture, even if these flags or not set in the CAMG chunk (or if there is no CAMG chunk).</dd>
-<dt><code>-adjustcolors</code></dt>
-<dd> If all colors in the CMAP have a value of less then 16, ilbmtoppm assumes a 4-bit colormap and gives a warning. With this option the colormap is scaled to 8 bits.</dd></dl>
-<h2>BUGS</h2>
-<p> The multipalette PCHG BigLineChanges and Huffman decompression code is untested.</p>
-<h2>REFERENCES</h2>
-<p> Amiga ROM Kernel Reference Manual &#8211; Devices (3rd Ed.)<br/>
- Addison Wesley, ISBN 0-201-56775-X</p>
-<h2>SEE ALSO</h2>
-<p> <a href="/docs/linux/man/5-ppm/">ppm</a>(5), <a href="/docs/linux/man/1-ppmtoilbm/">ppmtoilbm</a>(1)</p>
-<h2>AUTHORS</h2>
-<p> Copyright (C) 1989 by Jef Poskanzer.<br/>
- Modified October 1993 by Ingo Wilken (Ingo.Wilken [at] informatik.uni-oldenburg.de) </p>

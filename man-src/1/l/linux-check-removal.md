@@ -8,27 +8,17 @@ url: "/docs/linux/man/1-linux-check-removal/"
 description: "linux-check-removal – check whether removal of a kernel is safe"
 ---
 
-<p> linux-check-removal &#8211; check whether removal of a kernel is safe </p>
-<h2>SYNOPSIS</h2>
-<dl>
-<dt> <code>linux-check-removal</code><i>&nbsp;VERSION</i></dt></dl>
-<h2>DESCRIPTION</h2>
-<p> <code>linux-check-removal</code> is intended to be called from the prerm</p>
-<dd>maintainer scripts of Linux kernel packages. </dd>
-<p> The <i>VERSION</i> argument must be the kernel version string as shown by <code>uname -r</code> and used in filenames. </p>
-<p> If the currently running kernel matches <i>VERSION</i>, <code>linux-check-removal</code> normally prompts the user to confirm this potentially dangerous action and fails if the user chooses to abort. There are two exceptions to this behaviour:</p>
-<dl>
-<dt>&bull;</dt>
-<dd> If the current environment is a chroot or container, it is assumed that the running kernel is independent of any installed kernel package and the command always quietly succeeds</dd>
-<dt>&bull;</dt>
-<dd> If debconf prompts are disabled, the command warns if removing the running kernel but always succeeds </dd>
-</dl>
-<h2>ENVIRONMENT VARIABLES</h2>
-<dl>
-<dt><i>DEBIAN_FRONTEND</i></dt>
-<dd> Name of the preferred debconf front-end. If set to <i>noninteractive</i>, debconf prompts are disabled and <code>linux-check-removal</code> always quietly succeeds.</dd>
-<dt><i>DPKG_MAINTSCRIPT_PACKAGE</i></dt>
-<dd> Name of the package to be removed, automatically set by dpkg. </dd>
-</dl>
-<h2>AUTHOR</h2>
-<p> <code>linux-check-removal</code> and this manual page were written by Ben Hutchings as part of the Debian <code>linux-base</code> package. </p>
+<p>linux-check-removal – check whether removal of a kernel is safe</p> <h2>SYNOPSIS</h2>
+<pre><code>linux-check-removal KERNEL-VER</code></pre><h2>DESCRIPTION</h2>
+<p><b>linux-check-removal</b> is intended to be called from the prerm maintainer scripts of Linux kernel packages.</p>
+<p>The <i>KERNEL-VER</i> argument must be the kernel version string as shown by <b>uname -r</b> and used in filenames, not the package version.</p>
+<p>If the currently running kernel matches <i>KERNEL-VER</i>, <b>linux-check-removal</b> normally prompts the user to confirm this potentially dangerous action and fails if the user chooses to abort. There are two exceptions to this behaviour:</p>
+<ul> <li>If the current environment is a chroot or container, it is assumed that the running kernel is independent of any installed kernel package and the command always quietly succeeds</li> <li>If debconf prompts are disabled, the command warns if removing the running kernel but always succeeds  </li>
+</ul> <h2>ENVIRONMENT VARIABLES</h2>
+<dl> 
+<dt><i>DEBIAN_FRONTEND</i></dt> 
+<dd>Name of the preferred debconf front-end. If set to <i>noninteractive</i>, debconf prompts are disabled and <b>linux-check-removal</b> always quietly succeeds.</dd> 
+<dt><i>DPKG_MAINTSCRIPT_PACKAGE</i></dt> 
+<dd>Name of the package to be removed, automatically set by dpkg.  </dd>
+</dl> <h2>AUTHOR</h2>
+<p><b>linux-check-removal</b> and this manual page were written by Ben Hutchings as part of the Debian <b>linux-base</b> package.</p>

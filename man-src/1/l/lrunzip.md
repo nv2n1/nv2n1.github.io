@@ -5,39 +5,15 @@ name: "lrunzip"
 section: "1"
 letter: "l"
 url: "/docs/linux/man/1-lrunzip/"
-description: "lrunzip - Uncompress LRZ files"
+description: "lrunzip – Uncompress LRZ files"
 ---
 
-lrunzip - Uncompress LRZ files 
-
-<h2>SYNOPSIS</h2>
-
- <pre><code>
-lrunzip[options] FILE[... FILE]
-</code></pre>
-
-<h2>DESCRIPTION</h2>
-
- lrunzip is identical to <tt>&quot;lrzip -d&quot;</tt> used to decompress files.
-
-<h2>OPTIONS</h2>
-
- See <i><a HREF="/docs/linux/man/1-lrzip/">lrzip</a></i>(1).
-
-<h2>ENVIRONMENT</h2>
-
- None.
-
-<h2>FILES</h2>
-
- None.
-
-<h2>SEE ALSO</h2>
-
- <i><a HREF="/docs/linux/man/5-lrzip-conf/">lrzip.conf</a></i>(5), <i><a HREF="/docs/linux/man/1-lrzip/">lrzip</a></i>(1), <i><a HREF="/docs/linux/man/1-lrzcat/">lrzcat</a></i>(1), <i><a HREF="/docs/linux/man/1-lrztar/">lrztar</a></i>(1), <i><a HREF="/docs/linux/man/1-lrzuntar/">lrzuntar</a></i>(1), <i><a HREF="/docs/linux/man/1-bzip2/">bzip2</a></i>(1), <i><a HREF="/docs/linux/man/1-gzip/">gzip</a></i>(1), <i><a HREF="/docs/linux/man/1-lzop/">lzop</a></i>(1), <i>rzip</i>(1), <i><a HREF="/docs/linux/man/1-zip/">zip</a></i>(1)
-
-<h2>AUTHORS</h2>
-
- Program was written by Con Kolivas. 
-
- This manual page was written by Jari Aalto &lt;jari.aalto [at] cante.net&gt; (but may be used by others). Released under license GNU GPL version 2 or (at your option) any later version. For more information about license, visit &lt;<a rel="nofollow" HREF="http://www.gnu.org/copyleft/gpl.html">http://www.gnu.org/copyleft/gpl.html</a>&gt;.
+<p>lrunzip – Uncompress LRZ files</p> <h2>SYNOPSIS</h2>
+<pre><code>  lrunzip [options] FILE [... FILE]</code></pre><h2>DESCRIPTION</h2>
+<p>lrunzip is identical to &quot;lrzip -d&quot; used to decompress files.</p> <h2>OPTIONS</h2>
+<p>See <b><a href="/docs/linux/man/1-lrzip/">lrzip</a></b>(1).</p> <h2>ENVIRONMENT</h2>
+<p>None.</p> <h2>FILES</h2>
+<p>None.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/5-lrzip-conf/">lrzip.conf</a></b>(5), <b><a href="/docs/linux/man/1-lrzip/">lrzip</a></b>(1), <b><a href="/docs/linux/man/1-lrzcat/">lrzcat</a></b>(1), <b><a href="/docs/linux/man/1-lrztar/">lrztar</a></b>(1), <b><a href="/docs/linux/man/1-lrzuntar/">lrzuntar</a></b>(1), <b>lrz</b>(1), <b><a href="/docs/linux/man/1-bzip2/">bzip2</a></b>(1), <b><a href="/docs/linux/man/1-gzip/">gzip</a></b>(1), <b><a href="/docs/linux/man/1-lzop/">lzop</a></b>(1), <b>rzip</b>(1), <b><a href="/docs/linux/man/1-zip/">zip</a></b>(1)</p> <h2>AUTHORS</h2>
+<p>Program was written by Con Kolivas.</p>
+<p>This manual page was written by Jari Aalto &lt;jari.aalto@cante.net&gt; (but may be used by others). Released under license GNU GPL version 2 or (at your option) any later version. For more information about license, visit &lt;http://www.gnu.org/copyleft/gpl.html&gt;.</p>

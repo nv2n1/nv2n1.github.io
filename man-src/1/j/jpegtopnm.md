@@ -5,82 +5,90 @@ name: "jpegtopnm"
 section: "1"
 letter: "j"
 url: "/docs/linux/man/1-jpegtopnm/"
-description: "jpegtopnm – convert JPEG/JFIF file to portable pixmap or graymap"
+description: "jpegtopnm – convert JPEG/JFIF file to PPM or PGM image"
 ---
 
-<p> jpegtopnm &#8211; convert JPEG/JFIF file to portable pixmap or graymap </p>
-<h2>SYNOPSIS</h2>
-<p> <code>jpegtopnm</code> [<code>-dct</code> {<code>int</code>|<code>fast</code>|<code>float</code>}] [<code>-nosmooth</code>] [<code>-maxmemory</code> <i>N</i>] [{<code>-adobe</code>|<code>-notadobe</code>}] [<code>-comments</code>] [<code>-dumpexif</code>] [<code>-exif=</code><i>filespec</i>] [<code>-verbose</code>] [<code>-tracelevel</code> <i>N</i>] [ <i>filename</i> ] </p>
-<p> All options may be abbreviated to their shortest unique prefix. </p>
-<h2>DESCRIPTION</h2>
-<p> <code>jpegtopnm</code> converts the named JFIF file, or the standard input if no file is named to a PPM or PGM image file on the standard output. If the JFIF file is of the grayscale variety, <code>jpegtopnm</code> generates a PGM (Portable Graymap) file. Otherwise, it generates a PPM (Portable Pixmap) file. </p>
-<p> <code>jpegtopnm</code> uses the Independent JPEG Group&#8217;s JPEG library to interpret the input file. See <code><a rel="nofollow" href="http://www.ijg.org">http://www.ijg.org</a> </code> for information on the library. </p>
-<p> &quot;JFIF&quot; is the correct name for the image format commonly known as &quot;JPEG.&quot; Strictly speaking, JPEG is a method of compression. The image format using JPEG compression that is by far the most common is JFIF. There is also a subformat of TIFF that uses JPEG compression. </p>
-<p> EXIF is an image format that is a subformat of JFIF (to wit, a JFIF file that contains an EXIF header as an APP1 marker). <code>jpegtopnm</code> handles EXIF. </p>
-<p> JFIF files can have either 8 bits per sample or 12 bits per sample. The 8 bit variety is by far the most common. There are two versions of the IJG JPEG library. One reads only 8 bit files and the other reads only 12 bit files. You must link the appropriate one of these libraries with <code>jpegtopnm</code>. Ordinarily, this means the library is in your shared library search path when you run <code>jpegtopnm</code>. </p>
-<p> <code>jpegtopnm</code> generates output with either one byte or two bytes per sample depending on whether the JFIF input has either 8 bits or 12 bits per sample. You can use <code>pnmdepth</code> to reduce a two-byte-per-sample file to a one-byte-per-sample file if you need to. </p>
-<p> If the JFIF file uses the CMYK or YCCK color space, the input does not actually contain enough information to know what color each pixel is. To know what color a pixel is, one would have to know the properties of the inks to which the color space refers. <code>jpegtopnm</code> interprets the colors using the common transformation which assumes all the inks are simply subtractive and linear. </p>
-<h2>OPTIONS</h2>
-<p> The options are only for advanced users:</p>
-<dl>
-<dt><code>-dct int</code></dt>
-<dd> Use integer DCT method (default).</dd>
-<dt><code>-dct fast</code></dt>
-<dd> Use fast integer DCT (less accurate).</dd>
-<dt><code>-dct float</code></dt>
-<dd> Use floating-point DCT method. The float method is very slightly more accurate than the int method, but is much slower unless your machine has very fast floating-point hardware. Also note that results of the floating-point method may vary slightly across machines, while the integer methods should give the same results everywhere. The fast integer method is much less accurate than the other two.</dd>
-<dt><code>-nosmooth</code></dt>
-<dd> Use a faster, lower-quality upsampling routine.</dd>
-<dt><code>-maxmemory</code><i> N</i></dt>
-<dd> Set limit on the amount of memory <code>jpegtopnm</code> uses in processing large images. Value is in thousands of bytes, or millions of bytes if &quot;M&quot; is suffixed to the number. For example, <code>-maxmemory 4m</code> selects 4000000 bytes. If <code>jpegtopnm</code> needs more space, it uses temporary files.</dd>
-<dt><code>-adobe</code></dt>
-<dt><code>-notadobe</code></dt>
-<dd> There are two variations on the CMYK (and likewise YCCK) color space that may be used in the JFIF input. In the normal one, a zero value for a color components indicates absence of ink. In the other, a zero value means the maximum ink coverage. The latter is used by Adobe Photoshop when it creates a bare JFIF output file (but not when it creates JFIF output as part of Encapsulated Postscript output). </dd>
-<p> These options tell <code>jpegtopnm</code> which version of the CMYK or YCCK color space the image uses. If you specify neither, <code>jpegtopnm</code> tries to figure it out on its own. In the present version, it doesn&#8217;t try very hard at all: It just assumes the Photoshop version, since Photoshop and its emulators seem to be the main source of CMYK and YCCK images. But with experience of use, future versions might be more sophisticated. </p>
-<p> If the JFIF image does not indicate that it is CMYK or YCCK, these options have no effect. </p>
-<p> If you don&#8217;t use the right one of these options, the symptom is output that looks like a negative. </p>
-<dt><code>-dumpexif</code></dt>
-<dd> Print the interpreted contents of any Exif header in the input file to the Standard Error file. Similar to the program <code>jhead</code> (not part of the Netpbm package).</dd>
-<dt><code>-exif=</code><i>filespec</i></dt>
-<dd> Extract the contents of the EXIF header from the input image and write it to the file <i>filespec</i>. <i>filespec </i> = <code>--</code> means write it to Standard Output. In this case, <code>jpegtopnm</code> does not output the converted image at all. </dd>
-<p> <code>jpegtopnm</code> writes the contents of the EXIF header byte-for-byte, starting with the two byte length field (which length includes those two bytes). </p>
-<p> You can use this file as input to <code>ppmtojpeg</code> to insert an identical EXIF header into a new JFIF image. </p>
-<p> If there is no EXIF header, <code>jpegtopnm</code> writes two bytes of binary zero and nothing else. </p>
-<p> An EXIF header takes the form of a JFIF APP1 marker. Only the first such marker within the JFIF header counts. </p>
-<dt><code>-comments</code></dt>
-<dd> Print any comments in the input file to the Standard Error file.</dd>
-<dt><code>-verbose</code></dt>
-<dd> Print details about the conversion to the Standard Error file.</dd>
-<dt><code>-tracelevel</code><i> n</i></dt>
-<dd> Turn on the JPEG library&#8217;s trace messages to the Standard Error file. A higher value of <i>n</i> gets more trace information. <code>-verbose</code> implies a trace level of at least 1. </dd>
+<p>jpegtopnm – convert JPEG/JFIF file to PPM or PGM image</p>
+ <h2>SYNOPSIS</h2>
+<p>jpegtopnm [-dct {int|fast|float}] [-nosmooth] [-maxmemory N] [{-adobe|-notadobe}] [-comments] [-dumpexif] [-exif=filespec] [-multiple] [-repair] [-verbose] [-tracelevel N] [-traceexif] [filename]</p><p>Minimum unique abbreviation of option is acceptable. You may use double hyphens instead of single hyphen to denote options. You may use white space in place of the equals sign to separate an option name from its value.</p><h2>DESCRIPTION</h2>
+<p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
+<p><b>jpegtopnm</b> converts JFIF images to PPM or PGM images.</p>
+<p>By default, <b>jpegtopnm</b> expects the input stream to contain one JFIF image and produces one PGM or PPM image as output. It fails if the input stream is empty.</p>
+<p>But with the <b>-multiple</b> option, <b>jpegtopnm</b> reads JFIF images sequentially from the input stream and writes one PPM or PGM image to the output stream for each JFIF input. If the input stream is empty, so is the output.</p>
+<p>The input stream is the <i>filename</i> you specify or, if you don't specify <i>filename</i>, Standard Input. The output stream is Standard Output.</p>
+<p>If a JFIF input image is of the grayscale variety, <b>jpegtopnm</b> generates a PGM image. Otherwise, it generates a PPM image.</p>
+<p>Before Netpbm 10.11 (October 2002), <b>jpegtopnm</b> did not have the multiple image stream capability. From 10.11 through 10.22, Netpbm always behaved as if you specified <b>-multiple</b>. Starting with Netpbm 10.23 (July 2004), Netpbm's default behavior went back to the pre-10.11 behavior and the new <b>-multiple</b> option selected the 10.12 behavior. The reason for the reversion was that there were discovered in the world files that contain JFIF images followed by something other than another JFIF image. The producers of these files expect them to work with any JFIF interpreter because most JFIF interpreters just stop reading the file after the first JFIF image.</p>
+<p><b>jpegtopnm</b> uses the Independent JPEG Group's JPEG library to interpret the input file. See <b></b> <a href="http://www.ijg.org">http://www.ijg.org</a> <b></b> <b>for information on the library.</b></p>
+<p>&quot;JFIF&quot; is the correct name for the image format commonly known as &quot;JPEG.&quot; Strictly speaking, JPEG is a method of compression. The image format using JPEG compression that is by far the most common is JFIF. There is also a subformat of TIFF that uses JPEG compression.</p>
+<p>EXIF is an image format that is a subformat of JFIF (to wit, a JFIF file that contains an EXIF header as an APP1 marker). <b>jpegtopnm</b> handles EXIF.</p>
+<p>JFIF files can have either 8 bits per sample or 12 bits per sample. The 8 bit variety is by far the most common. There are two versions of the IJG JPEG library. One reads only 8 bit files and the other reads only 12 bit files. You must link the appropriate one of these libraries with <b>jpegtopnm</b>. Ordinarily, this means the library is in your shared library search path when you run <b>jpegtopnm</b>.</p>
+<p><b>jpegtopnm</b> generates output with either one byte or two bytes per sample depending on whether the JFIF input has either 8 bits or 12 bits per sample. You can use <b>pamdepth</b> to reduce a two-byte-per-sample file to a one-byte-per-sample file if you need to.</p>
+<p>If the JFIF file uses the CMYK or YCCK color space, the input does not actually contain enough information to know what color each pixel is. To know what color a pixel is, one would have to know the properties of the inks to which the color space refers. <b>jpegtopnm</b> interprets the colors using the common transformation which assumes all the inks are simply subtractive and linear.</p>
+<p>See the <b><b>jpegtopnm</b> manual</b>(1) for information on how images lose quality when you convert to and from JFIF.</p>
+ <h2>OPTIONS</h2>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>jpegtopnm</b> recognizes the following command line options:</p>
+<p>The options are only for advanced users.</p>
+
+<dl> 
+<dt><b>-dct int</b></dt> 
+<dd>Use integer DCT method (default).  </dd> 
+<dt><b>-dct fast</b></dt> 
+<dd>Use fast integer DCT (less accurate).  </dd> 
+<dt><b>-dct float</b></dt> 
+<dd>Use floating-point DCT method. The float method is very slightly more accurate than the int method, but is much slower unless your machine has very fast floating-point hardware. Also note that results of the floating-point method may vary slightly across machines, while the integer methods should give the same results everywhere. The fast integer method is much less accurate than the other two.  </dd> 
+<dt><b>-nosmooth</b></dt> 
+<dd>Use a faster, lower-quality upsampling routine.</dd> 
+<dt><b>-maxmemory</b><i> N</i></dt> 
+<dd>Set limit on the amount of memory <b>jpegtopnm</b> uses in processing large images. Value is in thousands of bytes, or millions of bytes if &quot;M&quot; is suffixed to the number. For example, <b>-maxmemory 4m</b> selects 4000000 bytes. If <b>jpegtopnm</b> needs more space, it uses temporary files.  </dd> 
+<dt><b>-adobe</b></dt> 
+ 
+<dt><b>-notadobe</b></dt> 
+<dd>There are two variations on the CMYK (and likewise YCCK) color space that may be used in the JFIF input. In the normal one, a zero value for a color components indicates absence of ink. In the other, a zero value means the maximum ink coverage. The latter is used by Adobe Photoshop when it creates a bare JFIF output file (but not when it creates JFIF output as part of Encapsulated Postscript output). <p>These options tell <b>jpegtopnm</b> which version of the CMYK or YCCK color space the image uses. If you specify neither, <b>jpegtopnm</b> tries to figure it out on its own. In the present version, it doesn't try very hard at all: It just assumes the Photoshop version, since Photoshop and its emulators seem to be the main source of CMYK and YCCK images. But with experience of use, future versions might be more sophisticated.</p> <p>If the JFIF image does not indicate that it is CMYK or YCCK, these options have no effect.</p> <p>If you don't use the right one of these options, the symptom is output that looks like a negative.</p>  </dd> 
+<dt><b>-dumpexif</b></dt> 
+<dd>Print the interpreted contents of any Exif header in the input file to the Standard Error file. Similar to the program <b>jhead</b> (not part of the Netpbm package). <p>This option was added in Netpbm 9.19 (September 2001).</p>  </dd> 
+<dt><b>-exif=</b><i>filespec</i></dt> 
+<dd>Extract the contents of the EXIF header from the input image and write it to the file <i>filespec</i>. <i>filespec</i>=<b>-</b> means write it to Standard Output. When you write the EXIF header to Standard Output, <b>jpegtopnm</b> does not output the converted image (which is what normally would go to Standard Output) at all. <p><b>jpegtopnm</b> writes the contents of the EXIF header byte-for-byte, starting with the two byte length field (which length includes those two bytes).</p> <p>You can use this file as input to <b>pnmtojpeg</b> to insert an identical EXIF header into a new JFIF image.</p> <p>If there is no EXIF header, <b>jpegtopnm</b> writes two bytes of binary zero and nothing else.</p> <p>An EXIF header takes the form of a JFIF APP1 marker. Only the first such marker within the JFIF header counts.</p> <p>This option was added in Netpbm 9.19 (September 2001).</p>  </dd> 
+<dt><b>-multiple</b></dt> 
+<dd>Read multiple JFIF images sequentially from the input stream. See Description section for details. <p>This option was new in Netpbm 10.23 (July 2004).</p>  </dd> 
+<dt><b>-repair</b></dt> 
+<dd>If the JFIF input is invalid, try to salvage whatever information is there and produce a valid PNM image as output. <p>Without this option, some invalid input causes <b>jpegtopnm</b> to fail, and what output it produces is undefined. With <b>-repair</b> such invalid input causes <b>jpegtopnm</b> to succeed instead.</p> <p>But note that there are some forms of invalid input that always cause <b>jpegtopnm</b> to fail and others that always cause it to salvage image information and succeed.</p> <p>One particular case where <b>-repair</b> makes a difference is the common case that the file is truncated somewhere after the JFIF header. Without <b>-repair</b>, that always causes a failure; with <b>-repair</b> it always causes success. Because the image information is laid out generally top to bottom in the JFIF stream, the image <b>jpegtopnm</b> produces in this case has the proper image contents at the top, but the bottom is padded with gray.</p> <p>This option was new in Netpbm 10.38.0 (March 2007). Before that, <b>jpegtopnm</b> always fails in the cases in question.</p>   </dd> 
+<dt><b>-comments</b></dt> 
+<dd>Print any comments in the input file to the Standard Error file.  </dd> 
+<dt><b>-verbose</b></dt> 
+<dd>Print details about the conversion to the Standard Error file.  </dd> 
+<dt><b>-tracelevel</b><i> n</i></dt> 
+<dd>Turn on the JPEG library's trace messages to the Standard Error file. A higher value of <i>n</i> gets more trace information. <b>-verbose</b> implies a trace level of at least 1.  </dd> 
+<dt><b>-traceexif</b></dt> 
+<dd>Print trace information about the processing of EXIF header information. <p>This option was new in Netpbm 11.02 (March 2023).</p>    </dd>
+</dl> <h2>EXAMPLES</h2>
+<p>This example converts the color JFIF file foo.jpg to a PPM file named foo.ppm:</p>
+
+<pre>    jpegtopnm foo.jpg &gt;foo.ppm
+</pre>
+ <h2>HINTS</h2>
+<p>You can use <b>pnmquant</b> to color quantize the result, i.e. to reduce the number of distinct colors in the image. In fact, you may have to if you want to convert the PPM file to certain other formats. <b>ppmdither</b> Does a more sophisticated quantization.</p>
+<p>Use <b>pamscale</b> to change the dimensions of the resulting image.</p>
+<p>Use <b>ppmtopgm </b> to convert a color JFIF file to a grayscale PGM file.</p>
+<p>You can easily use these converters together. E.g.:</p>
+
+<pre>    jpegtopnm foo.jpg | ppmtopgm | pamscale .25 &gt;foo.pgm
+</pre>
+<p><b>-dct fast</b> and/or <b>-nosmooth</b> gain speed at a small sacrifice in quality.</p>
+<p>If you are fortunate enough to have very fast floating point hardware, <b>-dct float</b> may be even faster than <b>-dct fast</b>. But on most machines <b>-dct float</b> is slower than <b>-dct int</b>; in this case it is not worth using, because its theoretical accuracy advantage is too small to be significant in practice.</p>
+<p>Another program, <b>djpeg</b>, is similar. <b>djpeg</b> is maintained by the Independent JPEG Group and packaged with the JPEG library which <b>jpegtopnm</b> uses for all its JPEG work. Because of that, you may expect it to exploit more current JPEG features. Also, since you have to have the library to run <b>jpegtopnm</b>, but not vice versa, <b>cjpeg</b> may be more commonly available.</p>
+<p>On the other hand, <b>djpeg</b> does not use the NetPBM libraries to generate its output, as all the NetPBM tools such as <b>jpegtopnm</b> do. This means it is less likely to be consistent with all the other programs that deal with the NetPBM formats. Also, the command syntax of <b>jpegtopnm</b> is consistent with that of the other Netpbm tools, unlike <b>djpeg</b>.</p>
+ <h2>ENVIRONMENT</h2>
+<dl> 
+<dt><b>JPEGMEM</b></dt> 
+<dd>If this environment variable is set, its value is the default memory limit. The value is specified as described for the <b>-maxmemory</b> option. An explicit <b>-maxmemory </b> option overrides any <b>JPEGMEM</b>.    </dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b>ppm</b>(1), <b>pgm</b>(1), <b><a href="/docs/linux/man/1-pnmtojpeg/">pnmtojpeg</a></b>(1), <b><a href="/docs/linux/man/1-pnmquant/">pnmquant</a></b>(1), <b><a href="/docs/linux/man/1-pamscale/">pamscale</a></b>(1), <b><a href="/docs/linux/man/1-ppmtopgm/">ppmtopgm</a></b>(1), <b><a href="/docs/linux/man/1-ppmdither/">ppmdither</a></b>(1), <b><a href="/docs/linux/man/1-pamdepth/">pamdepth</a></b>(1),</p>
+<p><b>djpeg</b> man page, <b>cjpeg</b> man page, <b>jpegtran</b> man page, <b>rdjpgcom</b> man page, <b>wrjpgcom</b> man page, <b>jhead</b> man page</p>
+<p>Wallace, Gregory K. &quot;The JPEG Still Picture Compression Standard&quot;, Communications of the ACM, April 1991 (vol. 34, no. 4), pp. 30-44.</p>
+ <h2>AUTHOR</h2>
+<p><b>jpegtopnm</b> and this manual were derived in large part from <b>djpeg</b>, by the Independent JPEG Group. The program is otherwise by Bryan Henderson on March 19, 2000.</p> <h2>DOCUMENT SOURCE</h2>
+<p>This manual page was generated by the Netpbm tool 'makeman' from HTML source. The master documentation is at</p>
+<dl> 
+ 
+<dd><b>http://netpbm.sourceforge.net/doc/jpegtopnm.html</b></dd>
 </dl>
-<h2>EXAMPLES</h2>
-<p> This example converts the color JFIF file foo.jpg to a PPM file named foo.ppm:</p>
-<dl>
-<dd> <code>jpegtopnm foo.jpg &gt;foo.ppm</code> </dd>
-</dl>
-<h2>HINTS</h2>
-<p> You can use <code>ppmquant</code> to color quantize the result, i.e. to reduce the number of distinct colors in the image. In fact, you may have to if you want to convert the PPM file to certain other formats. <code>ppmdither</code> Does a more sophisticated quantization. </p>
-<p> Use <code>pnmscale</code> to change the dimensions of the resulting image. </p>
-<p> Use <code>ppmtopgm </code> to convert a color JFIF file to a grayscale PGM file. </p>
-<p> You can easily use these converters together. E.g.:</p>
-<dl>
-<dd> <code>jpegtopnm foo.jpg | ppmtopgm | pnmscale .25 </code><br/>
- <code>&gt;foo.pgm</code></dd></dl>
-<p> <code>-dct fast</code> and/or <code>-nosmooth</code> gain speed at a small sacrifice in quality. </p>
-<p> If you are fortunate enough to have very fast floating point hardware, <code>-dct float</code> may be even faster than <code>-dct fast</code>. But on most machines <code>-dct float</code> is slower than <code>-dct int</code>; in this case it is not worth using, because its theoretical accuracy advantage is too small to be significant in practice. </p>
-<p> Another program, <code>djpeg</code>, is similar. <code>djpeg</code> is maintained by the Independent JPEG Group and packaged with the JPEG library which <code>jpegtopnm</code> uses for all its JPEG work. Because of that, you may expect it to exploit more current JPEG features. Also, since you have to have the library to run <code>jpegtopnm</code>, but not vice versa, <code>cjpeg</code> may be more commonly available. </p>
-<p> On the other hand, <code>djpeg</code> does not use the NetPBM libraries to generate its output, as all the NetPBM tools such as <code>jpegtopnm</code> do. This means it is less likely to be consistent with all the other programs that deal with the NetPBM formats. Also, the command syntax of <code>jpegtopnm</code> is consistent with that of the other Netpbm tools, unlike <code>djpeg</code>. </p>
-<h2>ENVIRONMENT</h2>
-<dl>
-<dt><code>JPEGMEM</code></dt>
-<dd> If this environment variable is set, its value is the default memory limit. The value is specified as described for the <code>-maxmemory</code> option. An explicit <code>-maxmemory </code> option overrides any <code>JPEGMEM</code>.</dd></dl>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/5-ppm/">ppm</a></code>(5), <code><a href="/docs/linux/man/5-pgm/">pgm</a></code>(5), <code><a href="/docs/linux/man/1-ppmtojpeg/">ppmtojpeg</a></code>(1), <code><a href="/docs/linux/man/1-ppmquant/">ppmquant</a></code>(1), <code><a href="/docs/linux/man/1-pnmscale/">pnmscale</a></code>(1), <code><a href="/docs/linux/man/1-ppmtopgm/">ppmtopgm</a></code>(1), <code><a href="/docs/linux/man/1-ppmdither/">ppmdither</a></code>(1), <code><a href="/docs/linux/man/1-pnmdepth/">pnmdepth</a></code>(1),<br/>
- <code><a href="/docs/linux/man/1-djpeg/">djpeg</a></code>(1), <code><a href="/docs/linux/man/1-cjpeg/">cjpeg</a></code>(1), <code><a href="/docs/linux/man/1-jpegtran/">jpegtran</a></code>(1), <code><a href="/docs/linux/man/1-rdjpgcom/">rdjpgcom</a></code>(1), <code><a href="/docs/linux/man/1-wrjpgcom/">wrjpgcom</a></code>(1), <code><a href="/docs/linux/man/1-jhead/">jhead</a></code>(1)<br/>
- Wallace, Gregory K. &quot;The JPEG Still Picture Compression Standard&quot;, Communications of the ACM, April 1991 (vol. 34, no. 4), pp. 30-44. </p>
-<h2>LIMITATIONS</h2>
-<p> Arithmetic coding is not supported for legal reasons. </p>
-<p> The program could be much faster. </p>
-<h2>AUTHOR</h2>
-<p> <code>jpegtopnm</code> and this man page were derived in large part from <code>djpeg</code>, by the Independent JPEG Group. The program is otherwise by Bryan Henderson on March 19, 2000. </p>
