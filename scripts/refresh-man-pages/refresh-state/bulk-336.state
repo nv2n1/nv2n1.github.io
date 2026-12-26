@@ -1,4 +1,4 @@
-# bulk-336.state - 50 changed (50 updated, 0 added, 6319 lines)
+# bulk-336.state - 49 changed (49 updated, 0 added, 6319 lines)
 3:hwloc_topology_set_xmlbuffer
 3:hwloc_topology_support
 3:hwloc_topology_t
@@ -42,7 +42,6 @@
 3:hwlocality_syntheticexport
 3:hwlocality_tinker
 3:hwlocality_xmlexport
-3:integer
 3:mongoc_bulk_operation_destroy
 3:mongoc_bulk_operation_execute
 3:mongoc_bulk_operation_get_write_concern

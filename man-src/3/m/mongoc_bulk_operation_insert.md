@@ -4,7 +4,7 @@ name: "mongoc_bulk_operation_insert"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-mongoc_bulk_operation_insert/"
-description: "mongoc_bulk_operation_insert"
+description: "mongoc_bulk_operation_insert – Queue an insert of a single document into a bulk operation."
 ---
 
 <pre><code>void

@@ -4,7 +4,7 @@ name: "mongoc_bulk_operation_destroy"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-mongoc_bulk_operation_destroy/"
-description: "mongoc_bulk_operation_destroy"
+description: "mongoc_bulk_operation_destroy – Destroys a mongoc_bulk_operation_t and frees the structure."
 ---
 
 <pre><code>void

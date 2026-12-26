@@ -4,7 +4,7 @@ name: "mongoc_bulk_operation_remove"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-mongoc_bulk_operation_remove/"
-description: "mongoc_bulk_operation_remove"
+description: "mongoc_bulk_operation_remove – Remove documents as part of a bulk operation."
 ---
 
 <pre><code>void

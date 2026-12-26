@@ -4,7 +4,7 @@ name: "mongoc_bulk_operation_execute"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-mongoc_bulk_operation_execute/"
-description: "mongoc_bulk_operation_execute"
+description: "mongoc_bulk_operation_execute – This function executes all operations queued into the bulk operation."
 ---
 
 <pre><code>uint32_t
