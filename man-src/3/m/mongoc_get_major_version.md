@@ -4,14 +4,11 @@ name: "mongoc_get_major_version"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-mongoc_get_major_version/"
-description: "mongoc_get_major_version() – None"
+description: "mongoc_get_major_version – The value of MONGOC_MAJOR_VERSION when libmongoc was compiled."
 ---
 
-<p>mongoc_get_major_version() &#8211; None</p>
-<h2>Synopsis</h2>
-<pre>int
-mongoc_get_major_version (void);</pre>
-<h2>Returns</h2>
-<p>The value of <code>MONGOC_MAJOR_VERSION</code> when libmongoc was compiled. </p>
-<h2>Colophon</h2>
-<p>This page is part of MongoDB C Driver. Please report any bugs at <a rel="nofollow" href="https://jira.mongodb.org/browse/CDRIVER.">https://jira.mongodb.org/browse/CDRIVER.</a></p>
+<pre><code>int
+mongoc_get_major_version (void);</code></pre><h2>RETURNS</h2>
+<p>The value of <b>MONGOC_MAJOR_VERSION</b> when libmongoc was compiled.</p> <h2>Author</h2>
+<p>MongoDB, Inc</p> <h2>Copyright</h2>
+<p>2009-present, MongoDB, Inc.</p>

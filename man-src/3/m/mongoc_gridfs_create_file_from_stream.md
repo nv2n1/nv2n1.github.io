@@ -4,28 +4,15 @@ name: "mongoc_gridfs_create_file_from_stream"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-mongoc_gridfs_create_file_from_stream/"
-description: "mongoc_gridfs_create_file_from_stream() – This function shall create a new mongoc_gridfs_file_t and fill it with the contents of stream. Note that this function will read from stream until End of F..."
+description: "mongoc_gridfs_create_file_from_stream – This function shall create a new mongoc_gridfs_file_t and fill it with the contents of stream."
 ---
 
-<p>mongoc_gridfs_create_file_from_stream() &#8211; This function shall create a new mongoc_gridfs_file_t and fill it with the contents of stream. Note that this function will read from stream until End of File, making it bet suited for file-backed streams.</p>
-<h2>Synopsis</h2>
-<pre>mongoc_gridfs_file_t *
+<pre><code>mongoc_gridfs_file_t *
 mongoc_gridfs_create_file_from_stream (mongoc_gridfs_t *gridfs,
- mongoc_stream_t *stream,
- mongoc_gridfs_file_opt_t *opt);</pre>
-<h2>Parameters</h2>
-<dl COMPACT>
-<dt><code>gridfs</code></dt>
-<dd>A <code><a href="/docs/linux/man/3-mongoc_gridfs_t/">mongoc_gridfs_t</a>(3)</code> \&amp;.</dd></dl>
-<dl COMPACT>
-<dt><code>stream</code></dt>
-<dd>A <code>mongoc_stream_t</code> \&amp;.</dd></dl>
-<dl COMPACT>
-<dt><code>opt</code></dt>
-<dd>A <code>mongoc_gridfs_file_opt_t</code> to specify file options.</dd></dl>
-<h2>Description</h2>
-<p>This function shall create a new <code>mongoc_gridfs_file_t</code> and fill it with the contents of <code>stream</code> \&amp;. Note that this function will read from <code>stream</code> until End of File, making it bet suited for file-backed streams. </p>
-<h2>Returns</h2>
-<p>A newly allocated <code>mongoc_gridfs_file_t</code> that should be freed with <code><a href="/docs/linux/man/3-mongoc_gridfs_file_destroy/">mongoc_gridfs_file_destroy</a>(3)</code> when no longer in use. </p>
-<h2>Colophon</h2>
-<p>This page is part of MongoDB C Driver. Please report any bugs at <a rel="nofollow" href="https://jira.mongodb.org/browse/CDRIVER.">https://jira.mongodb.org/browse/CDRIVER.</a></p>
+                                       mongoc_stream_t *stream,
+                                       mongoc_gridfs_file_opt_t *opt);</code></pre><h2>PARAMETERS</h2> <ul> <li><b>gridfs</b>: A mongoc_gridfs_t.</li> <li><b>stream</b>: A mongoc_stream_t.</li> <li><b>opt</b>: A mongoc_gridfs_file_opt_t to specify file options.</li>
+</ul><h2>DESCRIPTION</h2>
+<p>This function shall create a new mongoc_gridfs_file_t and fill it with the contents of <b>stream</b>. Note that this function will read from <b>stream</b> until End of File, making it best suited for file-backed streams.</p> <h2>RETURNS</h2>
+<p>A newly allocated mongoc_gridfs_file_t that should be freed with mongoc_gridfs_file_destroy() when no longer in use. Returns NULL and logs an error message if there is a network or server error writing data to the MongoDB server.</p> <h2>Author</h2>
+<p>MongoDB, Inc</p> <h2>Copyright</h2>
+<p>2009-present, MongoDB, Inc.</p>

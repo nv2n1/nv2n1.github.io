@@ -4,18 +4,14 @@ name: "mongoc_gridfs_destroy"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-mongoc_gridfs_destroy/"
-description: "mongoc_gridfs_destroy() – This function shall destroy the gridfs structure referenced by gridfs and any resources associated with the gridfs."
+description: "mongoc_gridfs_destroy – This function shall destroy the gridfs structure referenced by gridfs and any resources associated with the gridfs."
 ---
 
-<p>mongoc_gridfs_destroy() &#8211; This function shall destroy the gridfs structure referenced by gridfs and any resources associated with the gridfs.</p>
-<h2>Synopsis</h2>
-<pre>void
-mongoc_gridfs_destroy (mongoc_gridfs_t *gridfs);</pre>
-<h2>Parameters</h2>
-<dl COMPACT>
-<dt><code>gridfs</code></dt>
-<dd>A <code>mongoc_gridfs_t</code> \&amp;.</dd></dl>
-<h2>Description</h2>
-<p>This function shall destroy the gridfs structure referenced by <code>gridfs</code> and any resources associated with the gridfs. </p>
-<h2>Colophon</h2>
-<p>This page is part of MongoDB C Driver. Please report any bugs at <a rel="nofollow" href="https://jira.mongodb.org/browse/CDRIVER.">https://jira.mongodb.org/browse/CDRIVER.</a></p>
+<pre><code>void
+mongoc_gridfs_destroy (mongoc_gridfs_t *gridfs);</code></pre><h2>PARAMETERS</h2> <dl> 
+<dt>•</dt> 
+<dd><b>gridfs</b>: A mongoc_gridfs_t.</dd>
+</dl><h2>DESCRIPTION</h2>
+<p>This function shall destroy the gridfs structure referenced by <b>gridfs</b> and any resources associated with the gridfs. Does nothing if <b>gridfs</b> is NULL.</p> <h2>Author</h2>
+<p>MongoDB, Inc</p> <h2>Copyright</h2>
+<p>2009-present, MongoDB, Inc.</p>
