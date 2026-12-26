@@ -8,32 +8,25 @@ url: "/docs/linux/man/3-gnutls_x509_ext_import_crl_dist_points/"
 description: "gnutls_x509_ext_import_crl_dist_points – API function"
 ---
 
-<p> gnutls_x509_ext_import_crl_dist_points &#8211; API function</p>
-<h2>SYNOPSIS</h2>
-<p> <code>#include &lt;gnutls/x509-ext.h&gt;</code> </p>
-<p> <code>int gnutls_x509_ext_import_crl_dist_points(const gnutls_datum_t * </code><i>ext</i><code>, gnutls_x509_crl_dist_points_t </code><i>cdp</i><code>, unsigned int </code><i>flags</i><code>);</code></p>
-<h2>ARGUMENTS</h2>
-<dl>
-<dt>const gnutls_datum_t * ext</dt>
-<dd> the DER encoded extension data</dd>
-<dt>gnutls_x509_crl_dist_points_t cdp</dt>
-<dd> A pointer to an initialized CRL distribution points structure.</dd>
-<dt>unsigned int flags</dt>
-<dd> should be zero</dd></dl>
-<h2>DESCRIPTION</h2>
-<p> This function will extract the CRL distribution points extension (2.5.29.31) and store it into the provided structure.</p>
-<h2>RETURNS</h2>
-<p> On success, <code>GNUTLS_E_SUCCESS</code> (0) is returned, otherwise a negative error value.</p>
-<h2>SINCE</h2>
-<p> 3.3.0</p>
-<h2>REPORTING BUGS</h2>
-<p> Report bugs to &lt;bugs [at] gnutls.org&gt;.<br/>
- Home page: <a rel="nofollow" href="http://www.gnutls.org">http://www.gnutls.org</a> </p>
-<h2>COPYRIGHT</h2>
-<p> Copyright &#169; 2001-2014 Free Software Foundation, Inc..<br/>
- Copying and distribution of this file, with or without modification, are permitted in any medium without royalty provided the copyright notice and this notice are preserved.</p>
-<h2>SEE ALSO</h2>
-<p> The full documentation for <code>gnutls</code> is maintained as a Texinfo manual. If the /usr/share/doc/gnutls/ directory does not contain the HTML form visit <code></p>
-<dl>
-<dt><a rel="nofollow" href="http://www.gnutls.org/manual/">http://www.gnutls.org/manual/</a></dt>
-<dd> </code></dd></dl>
+<p>gnutls_x509_ext_import_crl_dist_points – API function</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;gnutls/x509-ext.h&gt;
+int gnutls_x509_ext_import_crl_dist_points(const gnutls_datum_t * ext, gnutls_x509_crl_dist_points_t cdp, unsigned int flags);</code></pre><h2>ARGUMENTS</h2>
+<dl> 
+<dt>const gnutls_datum_t * ext</dt> 
+<dd>the DER encoded extension data</dd> 
+<dt>gnutls_x509_crl_dist_points_t cdp</dt> 
+<dd>A pointer to an initialized CRL distribution points.</dd> 
+<dt>unsigned int flags</dt> 
+<dd>should be zero</dd>
+</dl> <h2>DESCRIPTION</h2>
+<p>This function will extract the CRL distribution points extension (2.5.29.31) and store it into the provided type.</p> <h2>RETURNS</h2>
+<p>On success, <b>GNUTLS_E_SUCCESS</b> (0) is returned, otherwise a negative error value.</p> <h2>SINCE</h2>
+<p>3.3.0</p> <h2>REPORTING BUGS</h2>
+<p>Report bugs to &lt;bugs@gnutls.org&gt;. <br/> Home page: https://www.gnutls.org</p>
+ <h2>COPYRIGHT</h2>
+<p>Copyright © 2001-2023 Free Software Foundation, Inc., and others. <br/> Copying and distribution of this file, with or without modification, are permitted in any medium without royalty provided the copyright notice and this notice are preserved.</p> <h2>SEE ALSO</h2>
+<p>The full documentation for <b>gnutls</b> is maintained as a Texinfo manual. If the /usr/share/doc/gnutls/ directory does not contain the HTML form visit</p>
+<dl> 
+<dt>https://www.gnutls.org/manual/</dt> 
+
+</dl>
