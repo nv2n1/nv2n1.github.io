@@ -8,142 +8,156 @@ url: "/docs/linux/man/3-libmemcached_configuration/"
 description: "libmemcached_configuration – libmemcached Documentation"
 ---
 
-<p> libmemcached_configuration &#8211; libmemcached Documentation</p>
-<h2>SYNOPSIS</h2>
-<p> #include &lt;libmemcached-1.0/memcached.h&gt;</p>
-<dl>
-<dt><code>LIBMEMCACHED</code></dt>
-<dt><code>memcached_st *memcached(const char</code><i>&nbsp;*string</i>, size_t<i>&nbsp;string_length</i>)</dt>
-<dt><code>memcached_return_t libmemcached_check_configuration(const char</code><i>&nbsp;*option_string</i>, size_t<i>&nbsp;length</i>, char<i>&nbsp;*error_buffer</i>, size_t<i>&nbsp;error_buffer_size</i>)</dt>
-<dd>
-<p> Compile and link with -lmemcached</dd></dl>
-<h2>DESCRIPTION</h2>
-<p> Libmemcached implements a custom language for configuring and modifying servers. By passing in an option string you can generate a <code>memcached_st</code> object that you can use in your application directly.</p>
-<dl>
-<dt><code>--SERVER=&lt;servername&gt;:&lt;optional_port&gt;/?&lt;optional_weight&gt;</code></dt>
-<dd>
-<p> Provide a servername to be used by the client. Providing a weight will cause weighting to occur with all hosts with each server getting a default weight of 1.</p>
-</dd><dt><code>--SOCKET=&lt;filepath&gt;/?&lt;optional_weight&gt;</code></dt>
-<dd>
-<p> Provide a filepath to a UNIX socket file. Providing a weight will cause weighting to occur with all hosts with each server getting a default weight of 1.</p>
-</dd><dt><code>--VERIFY-KEY</code></dt>
-<dd>
-<p> Verify that keys that are being used fit within the design of the protocol being used.</p>
-</dd><dt><code>--REMOVE_FAILED_SERVERS</code></dt>
-<dd>
-<p> Enable the behavior <code>MEMCACHED_BEHAVIOR_REMOVE_FAILED_SERVERS</code>.</p>
-</dd><dt><code>--BINARY-PROTOCOL</code></dt>
-<dd>
-<p> Force all connections to use the binary protocol.</p>
-</dd><dt><code>--BUFFER-REQUESTS</code></dt>
-<dd>
-<p> Please see <code>MEMCACHED_BEHAVIOR_BUFFER_REQUESTS</code>.</p>
-</dd><dt><code>--CONFIGURE-FILE=</code></dt>
-<dd>
-<p> Provide a configuration file to be used to load requests. Beware that by using a configuration file libmemcached will reset memcached_st based on information only contained in the file.</p>
-</dd><dt><code>--CONNECT-TIMEOUT=</code></dt>
-<dd>
-<p> Please see <code>MEMCACHED_BEHAVIOR_CONNECT_TIMEOUT</code>.</p>
-</dd><dt><code>--DISTRIBUTION=</code></dt>
-<dd>
-<p> Set the distribution model used by the client. See :manpage:&#8220; for more details.</p>
-</dd><dt><code>--HASH=</code></dt>
-<dd>
-<p> Set the hashing alogrthm used for placing keys on servers.</p>
-</dd><dt><code>--HASH-WITH-NAMESPACE</code></dt>
-<dd>
-<p> When enabled the prefix key will be added to the key when determining which server to store the data in.</p>
-</dd><dt><code>--NOREPLY</code></dt>
-<dd>
-<p> Enable &quot;no reply&quot; for all calls that support this. It is highly recommended that you use this option with the binary protocol only.</p>
-</dd><dt><code>--NUMBER-OF-REPLICAS=</code></dt>
-<dd>
-<p> Set the nummber of servers that keys will be replicated to.</p>
-</dd><dt><code>--RANDOMIZE-REPLICA-READ</code></dt>
-<dd>
-<p> Select randomly the server within the replication pool to read from.</p>
-</dd><dt><code>--SORT-HOSTS</code></dt>
-<dd>
-<p> When adding new servers always calculate their distribution based on sorted naming order.</p>
-</dd><dt><code>--SUPPORT-CAS</code></dt>
-<dd>
-<p> See <i><a href="/docs/linux/man/3-memcached_behavior_set/">memcached_behavior_set</a>(3)</i> for <code>MEMCACHED_BEHAVIOR_SUPPORT_CAS</code></p>
-</dd><dt><code>--USE-UDP</code></dt>
-<dd>
-<p> See <i><a href="/docs/linux/man/3-memcached_behavior_set/">memcached_behavior_set</a>(3)</i> for <code>MEMCACHED_BEHAVIOR_USE_UDP</code></p>
-</dd><dt><code>--NAMESPACE=</code></dt>
-<dd>
-<p> A namespace is a container that provides context for keys, only other requests that know the namespace can access these values. This is accomplished by prepending the namespace value to all keys.</dd></dl>
-<h3>Mecached Pool Options:</h3>
-<dl>
-<dt><code>--POOL-MIN</code></dt>
-<dd>
-<p> Initial size of pool.</p>
-</dd><dt><code>--POOL-MAX</code></dt>
-<dd>
-<p> Maximize size of the pool.</dd></dl>
-<h3>I/O Options:</h3>
-<dl>
-<dt><code>--TCP-NODELAY</code></dt>
-<dd>
-<p> See <i><a href="/docs/linux/man/3-memcached_behavior_set/">memcached_behavior_set</a>(3)</i> for MEMCACHED_BEHAVIOR_TCP_NODELAY</p>
-</dd><dt><code>--TCP-KEEPALIVE</code></dt>
-<dd>
-<p> See <i><a href="/docs/linux/man/3-memcached_behavior_set/">memcached_behavior_set</a>(3)</i> for MEMCACHED_BEHAVIOR_TCP_KEEPALIVE</p>
-</dd><dt><code>--RETRY-TIMEOUT=</code></dt>
-<dd>
-<p> See <i><a href="/docs/linux/man/3-memcached_behavior_set/">memcached_behavior_set</a>(3)</i> for MEMCACHED_BEHAVIOR_RETRY_TIMEOUT</p>
-</dd><dt><code>--SERVER-FAILURE-LIMIT=</code></dt>
-<dd>
-<p> See <i><a href="/docs/linux/man/3-memcached_behavior_set/">memcached_behavior_set</a>(3)</i> for MEMCACHED_BEHAVIOR_SERVER_FAILURE_LIMIT</p>
-</dd><dt><code>--SND-TIMEOUT=</code></dt>
-<dd>
-<p> See <i><a href="/docs/linux/man/3-memcached_behavior_set/">memcached_behavior_set</a>(3)</i> for MEMCACHED_BEHAVIOR_SND_TIMEOUT</p>
-</dd><dt><code>--SOCKET-RECV-SIZE=</code></dt>
-<dd>
-<p> See <i><a href="/docs/linux/man/3-memcached_behavior_set/">memcached_behavior_set</a>(3)</i> for MEMCACHED_BEHAVIOR_SOCKET_RECV_SIZE</p>
-</dd><dt><code>--SOCKET-SEND-SIZE=</code></dt>
-<dd>
-<p> See <i><a href="/docs/linux/man/3-memcached_behavior_set/">memcached_behavior_set</a>(3)</i> for MEMCACHED_BEHAVIOR_SOCKET_SEND_SIZE</p>
-</dd><dt><code>--POLL-TIMEOUT=</code></dt>
-<dd>
-<p> That sets the value of the timeout used by :manpage: <i>poll()</i>.</p>
-</dd><dt><code>--IO-BYTES-WATERMARK=</code></dt>
-<dt><code>--IO-KEY-PREFETCH=</code></dt>
-<dt><code>--IO-MSG-WATERMARK=</code></dt>
-<dt><code>--TCP-KEEPIDLE</code></dt>
-<dt><code>--RCV-TIMEOUT=</code></dt>
-</dl>
-<h3>Other:</h3>
-<dl>
-<dt><code>INCLUDE</code></dt>
-<dd>
-<p> Include a file in configuration. Unlike --CONFIGURE-FILE= this will not reset memcached_st</p>
-</dd><dt><code>RESET</code></dt>
-<dd>
-<p> Reset memcached_st and continue to process.</p>
-</dd><dt><code>END</code></dt>
-<dd>
-<p> End configutation processing.</p>
-</dd><dt><code>ERROR</code></dt>
-<dd>
-<p> End configutation processing and throw an error.</dd></dl>
-<h2>RETURN</h2>
-<p> <i>memcached()</i> returns a pointer to the memcached_st that was created (or initialized). On an allocation failure, it returns NULL.</p>
-<h2>EXAMPLE</h2>
-<pre><code>
-const char *config_string= "--SERVER=host10.example.com --SERVER=host11.example.com --SERVER=host10.example.com"
-memcached_st *memc= memcached(config_string, strlen(config_string);
+<p>libmemcached_configuration – libmemcached Documentation</p> <h2>SYNOPSIS</h2>
+<dl> 
+<dt><b>#include &lt;libmemcached-1.0/memcached.h&gt;</b></dt> 
+<dd>Compile and link with -lmemcached</dd>
+</dl><dl> 
+<dt><b>memcached_st &lt;#_CPPv412memcached_st&gt; *memcached(const char *string, size_t string_length)</b></dt> 
+
+</dl><dl> 
+<dt><b>Parameters</b></dt> 
+
+</dl><ul> <li><b>string</b> -- configuration string</li> <li><b>string_length</b> -- length of the configuration string without any terminating zero</li>
+</ul><dl> 
+<dt><b>Returns</b></dt> 
+<dd>allocated and initialized <b>memcached_st</b> &lt;#_CPPv412memcached_st&gt; struct</dd>
+</dl><dl> 
+<dt><b>memcached_return_t &lt;#_CPPv418memcached_return_t&gt; libmemcached_check_configuration(const char *option_string, size_t length, char *error_buffer, size_t error_buffer_size)</b></dt> 
+
+</dl><dl> 
+<dt><b>Parameters</b></dt> 
+
+</dl><ul> <li><b>option_string</b> -- configuration string</li> <li><b>length</b> -- length of the configuration string without any terminating zero</li> <li><b>error_buffer</b> -- buffer used to store any error message</li> <li><b>error_buffer_size</b> -- available size of the <b>error_buffer</b></li>
+</ul><dl> 
+<dt><b>Returns</b></dt> 
+<dd><b>memcached_return_t</b> &lt;#_CPPv418memcached_return_t&gt; indicating success</dd>
+</dl><h2>DESCRIPTION</h2>
+<p><b>libmemcached</b> implements a custom language for configuring and modifying servers. By passing in an option string you can generate a <b>memcached_st</b> &lt;#_CPPv412memcached_st&gt; object that you can use in your application directly.</p> <h3>General Options:</h3> <dl> 
+<dt><b>--SERVER=&lt;servername&gt;:&lt;optional_port&gt;/?&lt;optional_weight&gt;</b></dt> 
+<dd>Provide a servername to be used by the client. <p>Providing a weight will cause weighting to occur with all hosts with each server getting a default weight of 1.</p> </dd>
+</dl><dl> 
+<dt><b>--SOCKET=\&quot;&lt;filepath&gt;/?&lt;optional_weight&gt;\&quot;</b></dt> 
+<dd>Provide a filepath to a UNIX socket file. Providing a weight will cause weighting to occur with all hosts with each server getting a default weight of 1.</dd>
+</dl><dl> 
+<dt><b>--VERIFY-KEY</b></dt> 
+<dd>Verify that keys that are being used fit within the design of the protocol being used.</dd>
+</dl><dl> 
+<dt><b>--REMOVE_FAILED_SERVERS</b></dt> 
+<dd>Enable the behavior <b>MEMCACHED_BEHAVIOR_REMOVE_FAILED_SERVERS</b> &lt;#_CPPv4N20memcached_behavior_t40MEMCACHED_BEHAVIOR_REMOVE_FAILED_SERVERSE&gt;.</dd>
+</dl><dl> 
+<dt><b>--BINARY-PROTOCOL</b></dt> 
+<dd>Force all connections to use the binary protocol.</dd>
+</dl><dl> 
+<dt><b>--BUFFER-REQUESTS</b></dt> 
+<dd>Please see <b>MEMCACHED_BEHAVIOR_BUFFER_REQUESTS</b> &lt;#_CPPv4N20memcached_behavior_t34MEMCACHED_BEHAVIOR_BUFFER_REQUESTSE&gt;.</dd>
+</dl><dl> 
+<dt><b>--CONFIGURE-FILE=</b></dt> 
+<dd>Provide a configuration file to be used to load requests. Beware that by using a configuration file <b>libmemcached</b> will reset <b>memcached_st</b> &lt;#_CPPv412memcached_st&gt; based on information only contained in the file.</dd>
+</dl><dl> 
+<dt><b>--CONNECT-TIMEOUT=</b></dt> 
+<dd>See <b>memcached_behavior_set()</b> &lt;#_CPPv422memcached_behavior_setP12memcached_st20memcached_behavior_t8uint64_t&gt; for <b>MEMCACHED_BEHAVIOR_CONNECT_TIMEOUT</b> &lt;#_CPPv4N20memcached_behavior_t34MEMCACHED_BEHAVIOR_CONNECT_TIMEOUTE&gt;.</dd>
+</dl><dl> 
+<dt><b>--DISTRIBUTION=</b></dt> 
+<dd>Set the distribution model used by the client. See <b>memcached_behavior_set()</b> &lt;#_CPPv422memcached_behavior_setP12memcached_st20memcached_behavior_t8uint64_t&gt; for more details.</dd>
+</dl><dl> 
+<dt><b>--HASH=</b></dt> 
+<dd>Set the hashing algorithm used for placing keys on servers.</dd>
+</dl><dl> 
+<dt><b>--HASH-WITH-NAMESPACE</b></dt> 
+<dd>When enabled the prefix key will be added to the key when determining which server to store the data in.</dd>
+</dl><dl> 
+<dt><b>--NOREPLY</b></dt> 
+<dd>Enable &quot;no reply&quot; for all calls that support this. It is highly recommended that you use this option with the binary protocol only.</dd>
+</dl><dl> 
+<dt><b>--NUMBER-OF-REPLICAS=</b></dt> 
+<dd>Set the number of servers that keys will be replicated to.</dd>
+</dl><dl> 
+<dt><b>--RANDOMIZE-REPLICA-READ</b></dt> 
+<dd>Select randomly the server within the replication pool to read from.</dd>
+</dl><dl> 
+<dt><b>--SORT-HOSTS</b></dt> 
+<dd>When adding new servers always calculate their distribution based on sorted naming order.</dd>
+</dl><dl> 
+<dt><b>--SUPPORT-CAS</b></dt> 
+<dd>See <b>memcached_behavior_set()</b> &lt;#_CPPv422memcached_behavior_setP12memcached_st20memcached_behavior_t8uint64_t&gt; for <b>MEMCACHED_BEHAVIOR_SUPPORT_CAS</b> &lt;#_CPPv4N20memcached_behavior_t30MEMCACHED_BEHAVIOR_SUPPORT_CASE&gt;</dd>
+</dl><dl> 
+<dt><b>--USE-UDP</b></dt> 
+<dd>See <b>memcached_behavior_set()</b> &lt;#_CPPv422memcached_behavior_setP12memcached_st20memcached_behavior_t8uint64_t&gt; for <b>MEMCACHED_BEHAVIOR_USE_UDP</b> &lt;#_CPPv4N20memcached_behavior_t26MEMCACHED_BEHAVIOR_USE_UDPE&gt;</dd>
+</dl><dl> 
+<dt><b>--NAMESPACE=</b></dt> 
+<dd>A namespace is a container that provides context for keys, only other requests that know the namespace can access these values. This is accomplished by prepending the namespace value to all keys.</dd>
+</dl><h3>Memcached Pool Options:</h3> <dl> 
+<dt><b>--POOL-MIN</b></dt> 
+<dd>Initial size of pool.</dd>
+</dl><dl> 
+<dt><b>--POOL-MAX</b></dt> 
+<dd>Maximize size of the pool.</dd>
+</dl><h3>I/O Options:</h3> <dl> 
+<dt><b>--TCP-NODELAY</b></dt> 
+<dd>See <b>memcached_behavior_set()</b> &lt;#_CPPv422memcached_behavior_setP12memcached_st20memcached_behavior_t8uint64_t&gt; for <b>MEMCACHED_BEHAVIOR_TCP_NODELAY</b> &lt;#_CPPv4N20memcached_behavior_t30MEMCACHED_BEHAVIOR_TCP_NODELAYE&gt;</dd>
+</dl><dl> 
+<dt><b>--TCP-KEEPALIVE</b></dt> 
+<dd>See <b>memcached_behavior_set()</b> &lt;#_CPPv422memcached_behavior_setP12memcached_st20memcached_behavior_t8uint64_t&gt; for <b>MEMCACHED_BEHAVIOR_TCP_KEEPALIVE</b></dd>
+</dl><dl> 
+<dt><b>--RETRY-TIMEOUT=</b></dt> 
+<dd>See <b>memcached_behavior_set()</b> &lt;#_CPPv422memcached_behavior_setP12memcached_st20memcached_behavior_t8uint64_t&gt; for <b>MEMCACHED_BEHAVIOR_RETRY_TIMEOUT</b> &lt;#_CPPv4N20memcached_behavior_t32MEMCACHED_BEHAVIOR_RETRY_TIMEOUTE&gt;</dd>
+</dl><dl> 
+<dt><b>--SERVER-FAILURE-LIMIT=</b></dt> 
+<dd>See <b>memcached_behavior_set()</b> &lt;#_CPPv422memcached_behavior_setP12memcached_st20memcached_behavior_t8uint64_t&gt; for <b>MEMCACHED_BEHAVIOR_SERVER_FAILURE_LIMIT</b> &lt;#_CPPv4N20memcached_behavior_t39MEMCACHED_BEHAVIOR_SERVER_FAILURE_LIMITE&gt;</dd>
+</dl><dl> 
+<dt><b>--SND-TIMEOUT=</b></dt> 
+<dd>See <b>memcached_behavior_set()</b> &lt;#_CPPv422memcached_behavior_setP12memcached_st20memcached_behavior_t8uint64_t&gt; for <b>MEMCACHED_BEHAVIOR_SND_TIMEOUT</b> &lt;#_CPPv4N20memcached_behavior_t30MEMCACHED_BEHAVIOR_SND_TIMEOUTE&gt;</dd>
+</dl><dl> 
+<dt><b>--SOCKET-RECV-SIZE=</b></dt> 
+<dd>See <b>memcached_behavior_set()</b> &lt;#_CPPv422memcached_behavior_setP12memcached_st20memcached_behavior_t8uint64_t&gt; for <b>MEMCACHED_BEHAVIOR_SOCKET_RECV_SIZE</b> &lt;#_CPPv4N20memcached_behavior_t35MEMCACHED_BEHAVIOR_SOCKET_RECV_SIZEE&gt;</dd>
+</dl><dl> 
+<dt><b>--SOCKET-SEND-SIZE=</b></dt> 
+<dd>See <b>memcached_behavior_set()</b> &lt;#_CPPv422memcached_behavior_setP12memcached_st20memcached_behavior_t8uint64_t&gt; for <b>MEMCACHED_BEHAVIOR_SOCKET_SEND_SIZE</b> &lt;#_CPPv4N20memcached_behavior_t35MEMCACHED_BEHAVIOR_SOCKET_SEND_SIZEE&gt;</dd>
+</dl><dl> 
+<dt><b>--POLL-TIMEOUT=</b></dt> 
+<dd>Set the timeout used by <b><a href="/docs/linux/man/3-poll/">poll</a>(3) &lt;https://linux.die.net/man/3/poll&gt;</b>.</dd>
+</dl><dl> 
+<dt><b>--IO-BYTES-WATERMARK=</b></dt> 
+
+</dl><dl> 
+<dt><b>--IO-KEY-PREFETCH=</b></dt> 
+
+</dl><dl> 
+<dt><b>--IO-MSG-WATERMARK=</b></dt> 
+
+</dl><dl> 
+<dt><b>--TCP-KEEPIDLE</b></dt> 
+
+</dl><dl> 
+<dt><b>--RCV-TIMEOUT=</b></dt> 
+
+</dl><h3>Other Options:</h3> <dl> 
+<dt><b>INCLUDE</b></dt> 
+<dd>Include a file in configuration. Unlike <b>--CONFIGURE-FILE=</b> this will not reset <b>memcached_st</b> &lt;#_CPPv412memcached_st&gt;.</dd>
+</dl><dl> 
+<dt><b>RESET</b></dt> 
+<dd>Reset <b>memcached_st</b> &lt;#_CPPv412memcached_st&gt; and continue to process.</dd>
+</dl><dl> 
+<dt><b>END</b></dt> 
+<dd>End configuration processing.</dd>
+</dl><dl> 
+<dt><b>ERROR</b></dt> 
+<dd>End configuration processing and throw an error.</dd>
+</dl><h2>ENVIRONMENT</h2> <dl> 
+<dt><b>LIBMEMCACHED</b></dt> 
+
+</dl><h2>RETURN VALUE</h2>
+<p><b>memcached()</b> returns a pointer to the <b>memcached_st</b> &lt;#_CPPv412memcached_st&gt; that was created (or initialized). On an allocation failure, it returns NULL.</p> <h2>EXAMPLE</h2> 
+<pre>const char *config_string=
+  &quot;--SERVER=host10.example.com &quot;
+  &quot;--SERVER=host11.example.com &quot;
+  &quot;--SERVER=host10.example.com&quot;;
+memcached_st *memc= memcached(config_string, strlen(config_string));
 {
- ...
+  // ...
 }
 memcached_free(memc);
-</code></pre>
-<h2>HOME</h2>
-<p> To find out more information please check: <i><a rel="nofollow" href="http://libmemcached.org/">http://libmemcached.org/</a></i></p>
+</pre>
 <h2>SEE ALSO</h2>
-<p> <i><a href="/docs/linux/man/1-memcached/">memcached</a>(1)</i> <i><a href="/docs/linux/man/3-libmemcached/">libmemcached</a>(3)</i> <i><a href="/docs/linux/man/3-memcached_strerror/">memcached_strerror</a>(3)</i></p>
-<h2>AUTHOR</h2>
-<p> Brian Aker</p>
-<h2>COPYRIGHT</h2>
-<p> 2011-2013, Brian Aker DataDifferential, <a rel="nofollow" href="http://datadifferential.com/">http://datadifferential.com/</a> </p>
+<p><b><a href="/docs/linux/man/1-memcached/">memcached</a>(1) &lt;https://linux.die.net/man/1/memcached&gt;</b> <b><a href="/docs/linux/man/3-libmemcached/">libmemcached</a>(3) &lt;https://linux.die.net/man/3/libmemcached&gt;</b> <b><a href="/docs/linux/man/3-memcached_strerror/">memcached_strerror</a>(3) &lt;https://linux.die.net/man/3/memcached_strerror&gt;</b></p>

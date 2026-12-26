@@ -5,72 +5,44 @@ name: "libmemcached"
 section: "3"
 letter: "l"
 url: "/docs/linux/man/3-libmemcached/"
-description: "libmemcached – Introducing the C Client Library for memcached"
+description: "libmemcached – C/C++ Client Library for memcached"
 ---
 
-<p> libmemcached &#8211; Introducing the C Client Library for memcached</p>
-<h2>SYNOPSIS</h2>
-<p> #include &lt;libmemcached/memcached.h&gt; </p>
-<p> Compile and link with -lmemcached </p>
-<p> <center> &#8212;-<br/>
- </center> </p>
-<p> libMemcached is an open source C/C++ client library and tools for the memcached server (<i><a rel="nofollow" href="http://memcached.org/">http://memcached.org/</a></i>). It has been designed to be light on memory usage, thread safe, and provide full access to server side methods. </p>
-<p> libMemcached was designed to provide the greatest number of options to use Memcached. Some of the features provided:</p>
-<dl>
-<dt>1.</dt>
-<dd> Asynchronous and Synchronous Transport Support.</dd>
-<dt>2.</dt>
-<dd> Consistent Hashing and Distribution.</dd>
-<dt>3.</dt>
-<dd> Tunable Hashing algorithm to match keys.</dd>
-<dt>4.</dt>
-<dd> Access to large object support.</dd>
-<dt>5.</dt>
-<dd> Local replication.</dd>
-<dt>6.</dt>
-<dd> A complete reference guide and documentation to the API.</dd>
-<dt>7.</dt>
-<dd> Tools to Manage your Memcached networks.</dd></dl>
-<h2>DESCRIPTION</h2>
-<p> &quot;Memcached is a high-performance, distributed memory object caching system, generic in nature, but intended for use in speeding up dynamic web applications by alleviating database load.&quot; <i><a rel="nofollow" href="http://memcached.org/">http://memcached.org/</a></i> </p>
-<p> <code>libmemcached</code> is a small, thread-safe client library for the memcached protocol. The code has all been written to allow for both web and embedded usage. It handles the work behind routing individual keys to specific servers specified by the developer (and values are matched based on server order as supplied by the user). It implements a modular and consistent method of object distribution. </p>
-<p> There are multiple implemented routing and hashing methods. See the <code>memcached_behavior_set()</code> manpage for more information. </p>
-<p> All operations are performed against a <code>memcached_st</code> structure. These structures can either be dynamically allocated or statically allocated and then initialized by <code>memcached_create()</code>. Functions have been written in order to encapsulate the <code>memcached_st</code>. It is not recommended that you operate directly against the structure. </p>
-<p> Nearly all functions return a <code>memcached_return_t</code> value. This value can be translated to a printable string with <code>memcached_strerror</code>. </p>
-<p> Objects are stored on servers by hashing keys. The hash value maps the key to a particular server. All clients understand how this hashing works, so it is possibly to reliably both push data to a server and retrieve data from a server. </p>
-<p> Group keys can be optionally used to group sets of objects with servers. </p>
-<p> Namespaces are supported, and can be used to partition caches so that multiple applications can use the same memcached servers. </p>
-<p> <code>memcached_st</code> structures are thread-safe, but each thread must contain its own structure (that is, if you want to share these among threads you must provide your own locking). No global variables are used in this library. </p>
-<p> If you are working with GNU autotools you will want to add the following to your COPYING to properly include libmemcached in your application. </p>
-<p> PKG_CHECK_MODULES(DEPS, libmemcached &gt;= 0.8.0) AC_SUBST(DEPS_CFLAGS) AC_SUBST(DEPS_LIBS) </p>
-<p> Some features of the library must be enabled through <code>memcached_behavior_set()</code>. </p>
-<p> Hope you enjoy it!</p>
-<h2>CONSTANTS</h2>
-<p> A number of constants have been provided for in the library.</p>
-<dl>
-<dt><code>MEMCACHED_DEFAULT_PORT</code></dt>
-<dd> The default port used by <a href="/docs/linux/man/3-memcached/">memcached</a>(3).</dd>
-<dt><code>MEMCACHED_MAX_KEY</code></dt>
-<dd> Default maximum size of a key (which includes the null pointer). Master keys have no limit, this only applies to keys used for storage.</dd>
-<dt><code>MEMCACHED_MAX_KEY</code></dt>
-<dd> Default size of key (which includes the null pointer).</dd>
-<dt><code>MEMCACHED_STRIDE</code></dt>
-<dd> This is the &quot;stride&quot; used in the consistent hash used between replicas.</dd>
-<dt><code>MEMCACHED_MAX_HOST_LENGTH</code></dt>
-<dd> Maximum allowed size of the hostname.</dd>
-<dt><code>LIBMEMCACHED_VERSION_STRING</code></dt>
-<dd> String value of libmemcached version such as &quot;1.23.4&quot;</dd>
-<dt><code>LIBMEMCACHED_VERSION_HEX</code></dt>
-<dd> Hex value of the version number. &quot;0x00048000&quot; This can be used for comparing versions based on number.</dd>
-<dt><code>MEMCACHED_PREFIX_KEY_MAX_SIZE</code></dt>
-<dd> Maximum length allowed for namespacing of a key.</dd></dl>
-<h2>THREADS AND PROCESSES</h2>
-<p> When using threads or forked processes it is important to keep one instance of <code>memcached_st</code> per process or thread. Without creating your own locking structures you can not share a single <code>memcached_st</code>. However, you can call <code>memcached_quit()</code> on a <code>memcached_st</code> and then use the resulting cloned structure.</p>
-<h2>HOME</h2>
-<p> To find out more information please check: <i><a rel="nofollow" href="http://libmemcached.org/">http://libmemcached.org/</a></i></p>
-<h2>SEE ALSO</h2>
-<p> <i><a href="/docs/linux/man/1-memcached/">memcached</a>(1)</i> <i><a href="/docs/linux/man/3-libmemcached_examples/">libmemcached_examples</a>(3)</i> <i>libmemcached(1)</i> <i><a href="/docs/linux/man/1-memcat/">memcat</a>(1)</i> <i><a href="/docs/linux/man/1-memcp/">memcp</a>(1)</i> <i><a href="/docs/linux/man/1-memflush/">memflush</a>(1)</i> <i><a href="/docs/linux/man/1-memrm/">memrm</a>(1)</i> <i><a href="/docs/linux/man/1-memslap/">memslap</a>(1)</i> <i><a href="/docs/linux/man/1-memstat/">memstat</a>(1)</i> <i><a href="/docs/linux/man/3-memcached_fetch/">memcached_fetch</a>(3)</i> <i><a href="/docs/linux/man/3-memcached_replace/">memcached_replace</a>(3)</i> <i><a href="/docs/linux/man/3-memcached_server_list_free/">memcached_server_list_free</a>(3)</i> <i><a href="/docs/linux/man/3-libmemcached_examples/">libmemcached_examples</a>(3)</i> <i><a href="/docs/linux/man/3-memcached_clone/">memcached_clone</a>(3)</i> <i><a href="/docs/linux/man/3-memcached_free/">memcached_free</a>(3)</i> <i><a href="/docs/linux/man/3-memcached_server_add/">memcached_server_add</a>(3)</i> <i><a href="/docs/linux/man/3-memcached_server_push/">memcached_server_push</a>(3)</i> <i><a href="/docs/linux/man/3-memcached_add/">memcached_add</a>(3)</i> <i><a href="/docs/linux/man/3-memcached_get/">memcached_get</a>(3)</i> <i><a href="/docs/linux/man/3-memcached_server_count/">memcached_server_count</a>(3)</i> <i><a href="/docs/linux/man/3-memcached_create/">memcached_create</a>(3)</i> <i><a href="/docs/linux/man/3-memcached_increment/">memcached_increment</a>(3)</i> <i><a href="/docs/linux/man/3-memcached_server_list/">memcached_server_list</a>(3)</i> <i><a href="/docs/linux/man/3-memcached_set/">memcached_set</a>(3)</i> <i><a href="/docs/linux/man/3-memcached_decrement/">memcached_decrement</a>(3)</i> <i><a href="/docs/linux/man/3-memcached_mget/">memcached_mget</a>(3)</i> <i><a href="/docs/linux/man/3-memcached_server_list_append/">memcached_server_list_append</a>(3)</i> <i><a href="/docs/linux/man/3-memcached_strerror/">memcached_strerror</a>(3)</i> <i><a href="/docs/linux/man/3-memcached_delete/">memcached_delete</a>(3)</i> <i><a href="/docs/linux/man/3-memcached_quit/">memcached_quit</a>(3)</i> <i><a href="/docs/linux/man/3-memcached_server_list_count/">memcached_server_list_count</a>(3)</i> <i><a href="/docs/linux/man/3-memcached_verbosity/">memcached_verbosity</a>(3)</i> <i>memcached_server_add_unix_socket(3)</i> <i>memcached_result_create(3)</i> <i>memcached_result_free(3)</i> <i>memcached_result_key_value(3)</i> <i>memcached_result_key_length(3)</i> <i>memcached_result_value(3)</i> <i>memcached_result_length(3)</i> <i>memcached_result_flags(3)</i> <i>memcached_result_cas(3)</i> <i>memcached_result_st(3)</i> <i><a href="/docs/linux/man/3-memcached_append/">memcached_append</a>(3)</i> <i><a href="/docs/linux/man/3-memcached_prepend/">memcached_prepend</a>(3)</i> <i><a href="/docs/linux/man/3-memcached_fetch_result/">memcached_fetch_result</a>(3)</i> <i><a href="/docs/linux/man/1-memerror/">memerror</a>(1)</i> <i><a href="/docs/linux/man/3-memcached_get_by_key/">memcached_get_by_key</a>(3)</i> <i><a href="/docs/linux/man/3-memcached_mget_by_key/">memcached_mget_by_key</a>(3)</i> <i><a href="/docs/linux/man/3-memcached_delete_by_key/">memcached_delete_by_key</a>(3)</i> <i><a href="/docs/linux/man/3-memcached_fetch_execute/">memcached_fetch_execute</a>(3)</i> <i><a href="/docs/linux/man/3-memcached_callback_get/">memcached_callback_get</a>(3)</i> <i><a href="/docs/linux/man/3-memcached_callback_set/">memcached_callback_set</a>(3)</i> <i><a href="/docs/linux/man/3-memcached_version/">memcached_version</a>(3)</i> <i><a href="/docs/linux/man/3-memcached_lib_version/">memcached_lib_version</a>(3)</i> <i>memcached_result_set_value(3)</i> <i><a href="/docs/linux/man/3-memcached_dump/">memcached_dump</a>(3)</i> <i><a href="/docs/linux/man/1-memdump/">memdump</a>(1)</i> <i><a href="/docs/linux/man/3-memcached_set_memory_allocators/">memcached_set_memory_allocators</a>(3)</i> <i><a href="/docs/linux/man/3-memcached_get_memory_allocators/">memcached_get_memory_allocators</a>(3)</i> <i><a href="/docs/linux/man/3-memcached_get_user_data/">memcached_get_user_data</a>(3)</i> <i><a href="/docs/linux/man/3-memcached_set_user_data/">memcached_set_user_data</a>(3)</i></p>
-<h2>AUTHOR</h2>
-<p> Brian Aker</p>
-<h2>COPYRIGHT</h2>
-<p> 2011-2013, Brian Aker DataDifferential, <a rel="nofollow" href="http://datadifferential.com/">http://datadifferential.com/</a> </p>
+<p>libmemcached – C/C++ Client Library for memcached</p> <h2>SYNOPSIS</h2>
+<dl> 
+<dt><b>#include &lt;libmemcached/memcached.h&gt;</b></dt> 
+<dd>Compile and link with -lmemcached</dd>
+</dl><p>----</p><p>libmemcached is an open source C/C++ client library and tools for the memcached server (&lt;http://memcached.org/&gt;). It has been designed to be light on memory usage, thread safe, and provide full access to server side methods.</p><p>libmemcached was designed to provide the greatest number of options to use Memcached. Some of the features provided:</p><dl> 
+<dt>1.</dt> 
+<dd>Asynchronous and Synchronous Transport Support.</dd> 
+<dt>2.</dt> 
+<dd>Consistent Hashing and Distribution.</dd> 
+<dt>3.</dt> 
+<dd>Tunable Hashing algorithm to match keys.</dd> 
+<dt>4.</dt> 
+<dd>Access to large object support.</dd> 
+<dt>5.</dt> 
+<dd>Local replication.</dd> 
+<dt>6.</dt> 
+<dd>A complete reference guide and documentation to the API.</dd> 
+<dt>7.</dt> 
+<dd>Tools to Manage your Memcached networks.</dd>
+</dl><h2>DESCRIPTION</h2>
+<p>&quot;Memcached is a high-performance, distributed memory object caching system, generic in nature, but intended for use in speeding up dynamic web applications by alleviating database load.&quot; &lt;http://memcached.org/&gt;</p>
+<p><b>libmemcached</b> is a small, thread-safe client library for the memcached protocol. The code has all been written to allow for both web and embedded usage. It handles the work behind routing individual keys to specific servers specified by the developer (and values are matched based on server order as supplied by the user). It implements a modular and consistent method of object distribution.</p>
+<p>There are multiple implemented routing and hashing methods. See the <b>memcached_behavior_set()</b> &lt;#_CPPv422memcached_behavior_setP12memcached_st20memcached_behavior_t8uint64_t&gt; manpage for more information.</p>
+<p>All operations are performed against a <b>memcached_st</b> &lt;#_CPPv412memcached_st&gt; structure. These structures can either be dynamically allocated or statically allocated and then initialized by <b>memcached_create()</b> &lt;#_CPPv416memcached_createP12memcached_st&gt;. Functions have been written in order to encapsulate the <b>memcached_st</b> &lt;#_CPPv412memcached_st&gt;. It is not recommended that you operate directly against the structure.</p>
+<p>Nearly all functions return a <b>memcached_return_t</b> &lt;#_CPPv418memcached_return_t&gt; value. This value can be translated to a printable string with <b>memcached_strerror()</b> &lt;#_CPPv418memcached_strerrorP12memcached_st18memcached_return_t&gt;.</p>
+<p>Objects are stored on servers by hashing keys. The hash value maps the key to a particular server. All clients understand how this hashing works, so it is possibly to reliably both push data to a server and retrieve data from a server.</p>
+<p>Group keys can be optionally used to group sets of objects with servers.</p>
+<p>Namespaces are supported, and can be used to partition caches so that multiple applications can use the same memcached servers.</p>
+<p>Some features of the library must be enabled through <b>memcached_behavior_set()</b> &lt;#_CPPv422memcached_behavior_setP12memcached_st20memcached_behavior_t8uint64_t&gt;.</p> <h2>THREADS AND PROCESSES</h2>
+<p>No global variables are used in this library.</p>
+<p><b>memcached_st</b> &lt;#_CPPv412memcached_st&gt; structures are thread-safe, but when using threads or forked processes it is important to keep one instance of <b>memcached_st</b> &lt;#_CPPv412memcached_st&gt; per process or thread. Without creating your own locking structures you can not share a single <b>memcached_st</b> &lt;#_CPPv412memcached_st&gt;. However, you can call <b>memcached_quit()</b> &lt;#_CPPv414memcached_quitP12memcached_st&gt; on a <b>memcached_st</b> &lt;#_CPPv412memcached_st&gt; and then use the resulting cloned structure.</p> <h2>SYSTEMTAP</h2>
+<p><b>libmemcached</b> can be built to support Systemtap on Linux when enabled at compile time.</p>
+<p>Please see <b><a href="/docs/linux/man/1-stap/">stap</a>(1) &lt;https://linux.die.net/man/1/stap&gt;</b> and <b><a href="/docs/linux/man/1-dtrace/">dtrace</a>(1) &lt;https://linux.die.net/man/1/dtrace&gt;</b> for more information about Systemtap.</p> <h2>CLIENT PROGRAMS</h2>
+<p><b>libmemcached</b> comes with a few useful client programs:</p>
+<p><b><a href="/docs/linux/man/1-memaslap/">memaslap</a>(1) &lt;https://linux.die.net/man/1/memaslap&gt;</b> <b><a href="/docs/linux/man/1-memcapable/">memcapable</a>(1) &lt;https://linux.die.net/man/1/memcapable&gt;</b> <b><a href="/docs/linux/man/1-memcat/">memcat</a>(1) &lt;https://linux.die.net/man/1/memcat&gt;</b> <b><a href="/docs/linux/man/1-memcp/">memcp</a>(1) &lt;https://linux.die.net/man/1/memcp&gt;</b> <b><a href="/docs/linux/man/1-memdump/">memdump</a>(1) &lt;https://linux.die.net/man/1/memdump&gt;</b> <b><a href="/docs/linux/man/1-memerror/">memerror</a>(1) &lt;https://linux.die.net/man/1/memerror&gt;</b> <b><a href="/docs/linux/man/1-memexist/">memexist</a>(1) &lt;https://linux.die.net/man/1/memexist&gt;</b> <b><a href="/docs/linux/man/1-memflush/">memflush</a>(1) &lt;https://linux.die.net/man/1/memflush&gt;</b> <b><a href="/docs/linux/man/1-memparse/">memparse</a>(1) &lt;https://linux.die.net/man/1/memparse&gt;</b> <b><a href="/docs/linux/man/1-memping/">memping</a>(1) &lt;https://linux.die.net/man/1/memping&gt;</b> <b><a href="/docs/linux/man/1-memrm/">memrm</a>(1) &lt;https://linux.die.net/man/1/memrm&gt;</b> <b><a href="/docs/linux/man/1-memslap/">memslap</a>(1) &lt;https://linux.die.net/man/1/memslap&gt;</b> <b><a href="/docs/linux/man/1-memstat/">memstat</a>(1) &lt;https://linux.die.net/man/1/memstat&gt;</b> <b><a href="/docs/linux/man/1-memtouch/">memtouch</a>(1) &lt;https://linux.die.net/man/1/memtouch&gt;</b></p> <h2>UTILITY LIBRARIES</h2>
+<p><b><a href="/docs/linux/man/3-libhashkit/">libhashkit</a>(3) &lt;https://linux.die.net/man/3/libhashkit&gt;</b> <b><a href="/docs/linux/man/3-libmemcachedutil/">libmemcachedutil</a>(3) &lt;https://linux.die.net/man/3/libmemcachedutil&gt;</b></p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-memcached/">memcached</a>(1) &lt;https://linux.die.net/man/1/memcached&gt;</b> <b><a href="/docs/linux/man/3-libmemcached_configuration/">libmemcached_configuration</a>(3) &lt;https://linux.die.net/man/3/libmemcached_configuration&gt;</b> <b><a href="/docs/linux/man/3-libmemcached_examples/">libmemcached_examples</a>(3) &lt;https://linux.die.net/man/3/libmemcached_examples&gt;</b></p>
+<p><b><a href="/docs/linux/man/3-memcached_analyze/">memcached_analyze</a>(3) &lt;https://linux.die.net/man/3/memcached_analyze&gt;</b> <b><a href="/docs/linux/man/3-memcached_append/">memcached_append</a>(3) &lt;https://linux.die.net/man/3/memcached_append&gt;</b> <b>memcached_auto(3) &lt;https://linux.die.net/man/3/memcached_auto&gt;</b> <b>memcached_behavior(3) &lt;https://linux.die.net/man/3/memcached_behavior&gt;</b> <b>memcached_callback(3) &lt;https://linux.die.net/man/3/memcached_callback&gt;</b> <b><a href="/docs/linux/man/3-memcached_cas/">memcached_cas</a>(3) &lt;https://linux.die.net/man/3/memcached_cas&gt;</b> <b><a href="/docs/linux/man/3-memcached_create/">memcached_create</a>(3) &lt;https://linux.die.net/man/3/memcached_create&gt;</b> <b><a href="/docs/linux/man/3-memcached_delete/">memcached_delete</a>(3) &lt;https://linux.die.net/man/3/memcached_delete&gt;</b> <b><a href="/docs/linux/man/3-memcached_dump/">memcached_dump</a>(3) &lt;https://linux.die.net/man/3/memcached_dump&gt;</b> <b><a href="/docs/linux/man/3-memcached_exist/">memcached_exist</a>(3) &lt;https://linux.die.net/man/3/memcached_exist&gt;</b> <b><a href="/docs/linux/man/3-memcached_fetch/">memcached_fetch</a>(3) &lt;https://linux.die.net/man/3/memcached_fetch&gt;</b> <b>memcached_flush(3) &lt;https://linux.die.net/man/3/memcached_flush&gt;</b> <b><a href="/docs/linux/man/3-memcached_flush_buffers/">memcached_flush_buffers</a>(3) &lt;https://linux.die.net/man/3/memcached_flush_buffers&gt;</b> <b><a href="/docs/linux/man/3-memcached_generate_hash_value/">memcached_generate_hash_value</a>(3) &lt;https://linux.die.net/man/3/memcached_generate_hash_value&gt;</b> <b><a href="/docs/linux/man/3-memcached_get/">memcached_get</a>(3) &lt;https://linux.die.net/man/3/memcached_get&gt;</b> <b><a href="/docs/linux/man/3-memcached_last_error_message/">memcached_last_error_message</a>(3) &lt;https://linux.die.net/man/3/memcached_last_error_message&gt;</b> <b>memcached_memory_allocators(3) &lt;https://linux.die.net/man/3/memcached_memory_allocators&gt;</b> <b><a href="/docs/linux/man/3-memcached_pool/">memcached_pool</a>(3) &lt;https://linux.die.net/man/3/memcached_pool&gt;</b> <b><a href="/docs/linux/man/3-memcached_quit/">memcached_quit</a>(3) &lt;https://linux.die.net/man/3/memcached_quit&gt;</b> <b>memcached_result_st(3) &lt;https://linux.die.net/man/3/memcached_result_st&gt;</b> <b>memcached_return_t(3) &lt;https://linux.die.net/man/3/memcached_return_t&gt;</b> <b>memcached_sasl(3) &lt;https://linux.die.net/man/3/memcached_sasl&gt;</b> <b>memcached_servers(3) &lt;https://linux.die.net/man/3/memcached_servers&gt;</b> <b>memcached_server_st(3) &lt;https://linux.die.net/man/3/memcached_server_st&gt;</b> <b><a href="/docs/linux/man/3-memcached_set/">memcached_set</a>(3) &lt;https://linux.die.net/man/3/memcached_set&gt;</b> <b>memcached_set_encoding_key(3) &lt;https://linux.die.net/man/3/memcached_set_encoding_key&gt;</b> <b>memcached_stats(3) &lt;https://linux.die.net/man/3/memcached_stats&gt;</b> <b><a href="/docs/linux/man/3-memcached_strerror/">memcached_strerror</a>(3) &lt;https://linux.die.net/man/3/memcached_strerror&gt;</b> <b><a href="/docs/linux/man/3-memcached_touch/">memcached_touch</a>(3) &lt;https://linux.die.net/man/3/memcached_touch&gt;</b> <b>memcached_user_data(3) &lt;https://linux.die.net/man/3/memcached_user_data&gt;</b> <b><a href="/docs/linux/man/3-memcached_verbosity/">memcached_verbosity</a>(3) &lt;https://linux.die.net/man/3/memcached_verbosity&gt;</b> <b><a href="/docs/linux/man/3-memcached_version/">memcached_version</a>(3) &lt;https://linux.die.net/man/3/memcached_version&gt;</b></p>
