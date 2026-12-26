@@ -4,14 +4,16 @@ name: "sdl_getticks"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-sdl_getticks/"
-description: "SDL_GetTicks – Get the number of milliseconds since the SDL library initialization."
+description: "SDL_GetTicks – Get the number of milliseconds that have elapsed since the SDL library initialization."
 ---
 
-<p>SDL_GetTicks &#8211; Get the number of milliseconds since the SDL library initialization.</p>
-<h2>Synopsis</h2>
-<p><code>#include &quot;SDL.h&quot; </p>
-<p> Uint32 SDL_GetTicks</code>(<code>void</code>)</p>
-<h2>Description</h2>
-<p>Get the number of milliseconds since the SDL library initialization. Note that this value wraps if the program runs for more than ~49 days.</p>
-<h2>See Also</h2>
-<p><i></i><code>SDL_Delay</code></p>
+<p>SDL_GetTicks – Get the number of milliseconds that have elapsed since the SDL library initialization.</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;SDL3/SDL_timer.h&gt;
+Uint64 SDL_GetTicks(void);</code></pre><h2>RETURN VALUE</h2>
+<p>Returns an unsigned 64‑bit integer that represents the number of milliseconds that have elapsed since the SDL library was initialized (typically via a call to <b>SDL_Init</b>).</p>
+ <h2>THREAD SAFETY</h2>
+<p>It is safe to call this function from any thread.</p>
+ <h2>AVAILABILITY</h2>
+<p>This function is available since SDL 3.2.0.</p>
+ <h2>SEE ALSO</h2>
+<p><b>SDL_GetTicksNS</b>(3)</p>

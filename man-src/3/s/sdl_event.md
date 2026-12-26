@@ -4,124 +4,65 @@ name: "sdl_event"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-sdl_event/"
-description: "SDL_Event – General event structure"
+description: "SDL_Event – The structure for all events in SDL."
 ---
 
-<p>SDL_Event &#8211; General event structure</p>
-<h2>Structure Definition</h2>
-<pre><tt>typedef union{
- Uint8 type;
- SDL_ActiveEvent active;
- SDL_KeyboardEvent key;
- SDL_MouseMotionEvent motion;
- SDL_MouseButtonEvent button;
- SDL_JoyAxisEvent jaxis;
- SDL_JoyBallEvent jball;
- SDL_JoyHatEvent jhat;
- SDL_JoyButtonEvent jbutton;
- SDL_ResizeEvent resize;
- SDL_ExposeEvent expose;
- SDL_QuitEvent quit;
- SDL_UserEvent user;
- SDL_SysWMEvent syswm;
-} SDL_Event;</tt></pre>
-<h2>Structure Data</h2>
-<dl COMPACT>
-<dt><code>type</code></dt>
-<dd>The type of event</dd>
-<dt><code>active</code></dt>
-<dd><i>Activation event</i></dd>
-<dt><code>key</code></dt>
-<dd><i>Keyboard event</i></dd>
-<dt><code>motion</code></dt>
-<dd><i>Mouse motion event</i></dd>
-<dt><code>button</code></dt>
-<dd><i>Mouse button event</i></dd>
-<dt><code>jaxis</code></dt>
-<dd><i>Joystick axis motion event</i></dd>
-<dt><code>jball</code></dt>
-<dd><i>Joystick trackball motion event</i></dd>
-<dt><code>jhat</code></dt>
-<dd><i>Joystick hat motion event</i></dd>
-<dt><code>jbutton</code></dt>
-<dd><i>Joystick button event</i></dd>
-<dt><code>resize</code></dt>
-<dd><i>Application window resize event</i></dd>
-<dt><code>expose</code></dt>
-<dd><i>Application window expose event</i></dd>
-<dt><code>quit</code></dt>
-<dd><i>Application quit request event</i></dd>
-<dt><code>user</code></dt>
-<dd><i>User defined event</i></dd>
-<dt><code>syswm</code></dt>
-<dd><i>Undefined window manager event</i></dd></dl>
-<h2>Description</h2>
-<p>The <code>SDL_Event</code> union is the core to all event handling is SDL, its probably the most important structure after <code>SDL_Surface</code>. <code>SDL_Event</code> is a union of all event structures used in SDL, using it is a simple matter of knowing which union member relates to which event <code>type</code>. </p>
-<dl COMPACT>
-<dt><code>Event type</code></dt>
-<dd><code>Event Structure</code></dd>
-<dt><code>SDL_ACTIVEEVENT</code></dt>
-<dd><i></i><code>SDL_ActiveEvent</code></dd>
-<dt><code>SDL_KEYDOWN/UP</code></dt>
-<dd><i></i><code>SDL_KeyboardEvent</code></dd>
-<dt><code>SDL_MOUSEMOTION</code></dt>
-<dd><i></i><code>SDL_MouseMotionEvent</code></dd>
-<dt><code>SDL_MOUSEBUTTONDOWN/UP</code></dt>
-<dd><i></i><code>SDL_MouseButtonEvent</code></dd>
-<dt><code>SDL_JOYAXISMOTION</code></dt>
-<dd><i></i><code>SDL_JoyAxisEvent</code></dd>
-<dt><code>SDL_JOYBALLMOTION</code></dt>
-<dd><i></i><code>SDL_JoyBallEvent</code></dd>
-<dt><code>SDL_JOYHATMOTION</code></dt>
-<dd><i></i><code>SDL_JoyHatEvent</code></dd>
-<dt><code>SDL_JOYBUTTONDOWN/UP</code></dt>
-<dd><i></i><code>SDL_JoyButtonEvent</code></dd>
-<dt><code>SDL_QUIT</code></dt>
-<dd><i></i><code>SDL_QuitEvent</code></dd>
-<dt><code>SDL_SYSWMEVENT</code></dt>
-<dd><i></i><code>SDL_SysWMEvent</code></dd>
-<dt><code>SDL_VIDEORESIZE</code></dt>
-<dd><i></i><code>SDL_ResizeEvent</code></dd>
-<dt><code>SDL_VIDEOEXPOSE</code></dt>
-<dd><i></i><code>SDL_ExposeEvent</code></dd>
-<dt><code>SDL_USEREVENT</code></dt>
-<dd><i></i><code>SDL_UserEvent</code></dd></dl>
-<h2>Use</h2>
-<p>The <code>SDL_Event</code> structure has two uses</p>
-<dl COMPACT>
-<dt> &bull;</dt>
-<dd>Reading events on the event queue</dd>
-<dt> &bull;</dt>
-<dd>Placing events on the event queue</dd></dl>
-<p> Reading events from the event queue is done with either <i></i><code>SDL_PollEvent</code> or <i></i><code>SDL_PeepEvents</code>. We&#8217;ll use <code>SDL_PollEvent</code> and step through an example. </p>
-<p> First off, we create an empty <code>SDL_Event</code> structure. </p>
-<pre><tt>SDL_Event test_event;</tt></pre>
-<p>&nbsp;<code>SDL_PollEvent</code>&nbsp;removes the next event from the event queue, if there are no events on the queue it returns&nbsp;<code>0</code>&nbsp;otherwise it returns&nbsp;<code>1</code>. We use a&nbsp;<code>while</code>&nbsp;loop to process each event in turn.&nbsp; </p>
-<pre><tt>while(SDL_PollEvent(&amp;test_event)) {</tt></pre>
-<p>&nbsp;The&nbsp;<code>SDL_PollEvent</code>&nbsp;function take a pointer to an&nbsp;<code>SDL_Event</code>&nbsp;structure that is to be filled with event information. We know that if&nbsp;<code>SDL_PollEvent</code>&nbsp;removes an event from the queue then the event information will be placed in our&nbsp;<code>test_event</code>&nbsp;structure, but we also know that the&nbsp;<i>type</i>&nbsp;of event will be placed in the&nbsp;<code>type</code>&nbsp;member of&nbsp;<code>test_event</code>. So to handle each event&nbsp;<code>type</code>&nbsp;seperately we use a&nbsp;<code>switch</code>&nbsp;statement.&nbsp; </p>
-<pre><tt> switch(test_event.type) {</tt></pre>
-<p>&nbsp;We need to know what kind of events we&#8217;re looking for&nbsp;<i>and</i>&nbsp;the event&nbsp;<code>type</code>&#8216;s of those events. So lets assume we want to detect where the user is moving the mouse pointer within our application. We look through our event types and notice that&nbsp;<code>SDL_MOUSEMOTION</code>&nbsp;is, more than likely, the event we&#8217;re looking for. A little&nbsp;<i>more</i>&nbsp;research tells use that&nbsp;<code>SDL_MOUSEMOTION</code>&nbsp;events are handled within the&nbsp;<i></i><code>SDL_MouseMotionEvent</code>&nbsp;structure which is the&nbsp;<code>motion</code>&nbsp;member of&nbsp;<code>SDL_Event</code>. We can check for the&nbsp;<code>SDL_MOUSEMOTION</code>&nbsp;event&nbsp;<code>type</code>&nbsp;within our&nbsp;<code>switch</code>&nbsp;statement like so:&nbsp; </p>
-<pre><tt> case SDL_MOUSEMOTION:</tt></pre>
-<p>&nbsp;All we need do now is read the information out of the&nbsp;<code>motion</code>&nbsp;member of&nbsp;<code>test_event</code>.&nbsp; </p>
-<pre><tt> printf(&quot;We got a motion event.
-&quot;);
- printf(&quot;Current mouse position is: (%d, %d)
-&quot;, test_event.motion.x, test_event.motion.y);
- break;
- default:
- printf(&quot;Unhandled Event!
-&quot;);
- break;
- }
-}
-printf(&quot;Event queue empty.
-&quot;);</tt></pre>
-<p>It is also possible to push events onto the event queue and so use it as a two-way communication path. Both <i></i><code>SDL_PushEvent</code> and <i></i><code>SDL_PeepEvents</code> allow you to place events onto the event queue. This is usually used to place a <code>SDL_USEREVENT</code> on the event queue, however you could use it to post fake input events if you wished. Creating your own events is a simple matter of choosing the event type you want, setting the <code>type</code> member and filling the appropriate member structure with information. </p>
-<pre><tt>SDL_Event user_event;
-user_event.type=SDL_USEREVENT;
-user_event.user.code=2;
-user_event.user.data1=NULL;
-user_event.user.data2=NULL;
-SDL_PushEvent(&amp;user_event);</tt></pre>
-<h2>See Also</h2>
-<p><i></i><code>SDL_PollEvent</code>, <i></i><code>SDL_PushEvent</code>, <i></i><code>SDL_PeepEvents</code></p>
+<p>SDL_Event – The structure for all events in SDL.</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;SDL3/SDL_events.h&gt;
+typedef union SDL_Event
+{
+    Uint32 type;                            /**&lt; Event type, shared with all events, Uint32 to cover user events which are not in the SDL_EventType enumeration */
+    SDL_CommonEvent common;                 /**&lt; Common event data */
+    SDL_DisplayEvent display;               /**&lt; Display event data */
+    SDL_WindowEvent window;                 /**&lt; Window event data */
+    SDL_KeyboardDeviceEvent kdevice;        /**&lt; Keyboard device change event data */
+    SDL_KeyboardEvent key;                  /**&lt; Keyboard event data */
+    SDL_TextEditingEvent edit;              /**&lt; Text editing event data */
+    SDL_TextEditingCandidatesEvent edit_candidates; /**&lt; Text editing candidates event data */
+    SDL_TextInputEvent text;                /**&lt; Text input event data */
+    SDL_MouseDeviceEvent mdevice;           /**&lt; Mouse device change event data */
+    SDL_MouseMotionEvent motion;            /**&lt; Mouse motion event data */
+    SDL_MouseButtonEvent button;            /**&lt; Mouse button event data */
+    SDL_MouseWheelEvent wheel;              /**&lt; Mouse wheel event data */
+    SDL_JoyDeviceEvent jdevice;             /**&lt; Joystick device change event data */
+    SDL_JoyAxisEvent jaxis;                 /**&lt; Joystick axis event data */
+    SDL_JoyBallEvent jball;                 /**&lt; Joystick ball event data */
+    SDL_JoyHatEvent jhat;                   /**&lt; Joystick hat event data */
+    SDL_JoyButtonEvent jbutton;             /**&lt; Joystick button event data */
+    SDL_JoyBatteryEvent jbattery;           /**&lt; Joystick battery event data */
+    SDL_GamepadDeviceEvent gdevice;         /**&lt; Gamepad device event data */
+    SDL_GamepadAxisEvent gaxis;             /**&lt; Gamepad axis event data */
+    SDL_GamepadButtonEvent gbutton;         /**&lt; Gamepad button event data */
+    SDL_GamepadTouchpadEvent gtouchpad;     /**&lt; Gamepad touchpad event data */
+    SDL_GamepadSensorEvent gsensor;         /**&lt; Gamepad sensor event data */
+    SDL_AudioDeviceEvent adevice;           /**&lt; Audio device event data */
+    SDL_CameraDeviceEvent cdevice;          /**&lt; Camera device event data */
+    SDL_SensorEvent sensor;                 /**&lt; Sensor event data */
+    SDL_QuitEvent quit;                     /**&lt; Quit request event data */
+    SDL_UserEvent user;                     /**&lt; Custom event data */
+    SDL_TouchFingerEvent tfinger;           /**&lt; Touch finger event data */
+    SDL_PinchFingerEvent pinch;             /**&lt; Pinch event data */
+    SDL_PenProximityEvent pproximity;       /**&lt; Pen proximity event data */
+    SDL_PenTouchEvent ptouch;               /**&lt; Pen tip touching event data */
+    SDL_PenMotionEvent pmotion;             /**&lt; Pen motion event data */
+    SDL_PenButtonEvent pbutton;             /**&lt; Pen button event data */
+    SDL_PenAxisEvent paxis;                 /**&lt; Pen axis event data */
+    SDL_RenderEvent render;                 /**&lt; Render event data */
+    SDL_DropEvent drop;                     /**&lt; Drag and drop event data */
+    SDL_ClipboardEvent clipboard;           /**&lt; Clipboard event data */
+    /* This is necessary for ABI compatibility between Visual C++ and GCC.
+       Visual C++ will respect the push pack pragma and use 52 bytes (size of
+       SDL_TextEditingEvent, the largest structure for 32-bit and 64-bit
+       architectures) for this union, and GCC will use the alignment of the
+       largest datatype within the union, which is 8 bytes on 64-bit
+       architectures.
+       So... we'll add padding to force the size to be the same for both.
+       On architectures where pointers are 16 bytes, this needs rounding up to
+       the next multiple of 16, 64, and on architectures where pointers are
+       even larger the size of SDL_UserEvent will dominate as being 3 pointers.
+    */
+    Uint8 padding[128];
+} SDL_Event;</code></pre><h2>DESCRIPTION</h2>
+<p>The <b>SDL_Event</b> structure is the core of all event handling in SDL. <b>SDL_Event</b> is a union of all event structures used in SDL.</p>
+ <h2>AVAILABILITY</h2>
+<p>This struct is available since SDL 3.2.0.</p>
