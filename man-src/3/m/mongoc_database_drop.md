@@ -4,26 +4,12 @@ name: "mongoc_database_drop"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-mongoc_database_drop/"
-description: "mongoc_database_drop() – bool mongoc_database_drop (mongoc_database_t *database, bson_error_t *error);"
+description: "mongoc_database_drop – For more information, see mongoc_database_drop_with_opts()."
 ---
 
-<p>mongoc_database_drop() &#8211; bool mongoc_database_drop (mongoc_database_t *database,<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;bson_error_t&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*error);</p>
-<h2>Synopsis</h2>
-<pre>bool
-mongoc_database_drop (mongoc_database_t *database,
- bson_error_t *error);</pre>
-<p>This function attempts to drop a database on the MongoDB server. </p>
-<h2>Parameters</h2>
-<dl COMPACT>
-<dt><code>database</code></dt>
-<dd>A <code>mongoc_database_t</code> \&amp;.</dd></dl>
-<dl COMPACT>
-<dt><code>error</code></dt>
-<dd>An optional location for a <code>bson_error_t</code> or <code>NULL</code> \&amp;.</dd></dl>
-<h2>Errors</h2>
-<p>Errors are propagated via the <code>error</code> parameter. </p>
-<h2>Returns</h2>
-<p><code>true</code> if successful, otherwise <code>false</code> and <code>error</code> is set. </p>
-<h2>Colophon</h2>
-<p>This page is part of MongoDB C Driver. Please report any bugs at <a rel="nofollow" href="https://jira.mongodb.org/browse/CDRIVER.">https://jira.mongodb.org/browse/CDRIVER.</a></p>
+<pre><code>bool
+mongoc_database_drop (mongoc_database_t *database, bson_error_t *error);</code></pre><h2>PARAMETERS</h2> <ul> <li><b>database</b>: A mongoc_database_t.</li> <li><b>error</b>: An optional location for a bson_error_t or <b>NULL</b>.</li>
+</ul><h2>DESCRIPTION</h2>
+<p>For more information, see mongoc_database_drop_with_opts(). This function is a thin wrapper, passing <b>NULL</b> in as <b>bson_t</b> &lt;https://www.mongoc.org/libbson/current/bson_t.html&gt; parameter.</p> <h2>Author</h2>
+<p>MongoDB, Inc</p> <h2>Copyright</h2>
+<p>2009-present, MongoDB, Inc.</p>

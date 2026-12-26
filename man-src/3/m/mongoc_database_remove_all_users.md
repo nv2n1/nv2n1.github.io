@@ -4,25 +4,14 @@ name: "mongoc_database_remove_all_users"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-mongoc_database_remove_all_users/"
-description: "mongoc_database_remove_all_users() – None"
+description: "mongoc_database_remove_all_users – This function will remove all users configured to access database."
 ---
 
-<p>mongoc_database_remove_all_users() &#8211; None</p>
-<h2>Synopsis</h2>
-<pre>bool
+<pre><code>bool
 mongoc_database_remove_all_users (mongoc_database_t *database,
- bson_error_t *error);</pre>
-<p>This function will remove all users configured to access <code>database</code> \&amp;. </p>
-<h2>Parameters</h2>
-<dl COMPACT>
-<dt><code>database</code></dt>
-<dd>A <code>mongoc_database_t</code> \&amp;.</dd></dl>
-<dl COMPACT>
-<dt><code>error</code></dt>
-<dd>An optional location for a <code>bson_error_t</code> or <code>NULL</code> \&amp;.</dd></dl>
-<h2>Errors</h2>
-<p>Errors are propagated via the <code>error</code> parameter. This may fail if there are socket errors or the current user is not authorized to perform the given command. </p>
-<h2>Returns</h2>
-<p><code>true</code> if successful, otherise <code>false</code> and <code>error</code> is set. </p>
-<h2>Colophon</h2>
-<p>This page is part of MongoDB C Driver. Please report any bugs at <a rel="nofollow" href="https://jira.mongodb.org/browse/CDRIVER.">https://jira.mongodb.org/browse/CDRIVER.</a></p>
+                                  bson_error_t *error);</code></pre><p>This function will remove all users configured to access database.</p><h2>PARAMETERS</h2> <ul> <li><b>database</b>: A mongoc_database_t.</li> <li><b>error</b>: An optional location for a bson_error_t or <b>NULL</b>.</li>
+</ul><h2>ERRORS</h2>
+<p>Errors are propagated via the <b>error</b> parameter. This may fail if there are socket errors or the current user is not authorized to perform the given command.</p> <h2>RETURNS</h2>
+<p>Returns <b>true</b> if successful. Returns <b>false</b> and sets <b>error</b> if there are invalid arguments or a server or network error.</p> <h2>Author</h2>
+<p>MongoDB, Inc</p> <h2>Copyright</h2>
+<p>2009-present, MongoDB, Inc.</p>
