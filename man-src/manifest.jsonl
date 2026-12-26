@@ -4283,7 +4283,7 @@
 {"id": 295308, "section": "1", "name": "git-annotate", "url": "/docs/linux/man/1-git-annotate/", "title": "git-annotate(1)", "description": "git-annotate – Annotate file lines with commit information"}
 {"id": 295309, "section": "1", "name": "git-apply", "url": "/docs/linux/man/1-git-apply/", "title": "git-apply(1)", "description": "git-apply – Apply a patch to files and/or to the index"}
 {"id": 295310, "section": "1", "name": "git-archimport", "url": "/docs/linux/man/1-git-archimport/", "title": "git-archimport(1)", "description": "git-archimport – Import an Arch repository into git"}
-{"id": 295311, "section": "1", "name": "git-archive-file", "url": "/docs/linux/man/1-git-archive-file/", "title": "git-archive-file(1)", "description": "git-archive-file – Export the current HEAD of the git repository to a archive"}
+{"id": 295311, "section": "1", "name": "git-archive-file", "url": "/docs/linux/man/1-git-archive-file/", "title": "git-archive-file(1)", "description": "git-archive-file – Export the current HEAD of the git repository to an archive"}
 {"id": 295312, "section": "1", "name": "git-archive", "url": "/docs/linux/man/1-git-archive/", "title": "git-archive(1)", "description": "git-archive – Create an archive of files from a named tree"}
 {"id": 295313, "section": "1", "name": "git-authors", "url": "/docs/linux/man/1-git-authors/", "title": "git-authors(1)", "description": "git-authors – Generate authors report"}
 {"id": 295314, "section": "1", "name": "git-back", "url": "/docs/linux/man/1-git-back/", "title": "git-back(1)", "description": "git-back – Undo and Stage latest commits"}

@@ -8,228 +8,218 @@ url: "/docs/linux/man/1-dpkg/"
 description: "dpkg – package manager for Debian"
 ---
 
-<p> dpkg &#8211; package manager for Debian </p>
-<h2>SYNOPSIS</h2>
-<p> <code>dpkg</code> [<i>option</i>&#8230;] <i>action</i></p>
-<h2>WARNING</h2>
-<p> This manual is intended for users wishing to understand <code>dpkg</code>&#8216;s command line options and package states in more detail than that provided by <code>dpkg --help</code>. </p>
-<p> It should <i>not</i> be used by package maintainers wishing to understand how <code>dpkg</code> will install their packages. The descriptions of what <code>dpkg</code> does when installing and removing packages are particularly inadequate.</p>
-<h2>DESCRIPTION</h2>
-<p> <code>dpkg</code> is a medium-level tool to install, build, remove and manage Debian packages. The primary and more user-friendly front-end for <code>dpkg</code> as a CLI (command-line interface) is <code>apt</code>(8&gt; and as a TUI (terminal user interface) is <code>aptitude</code>(8). <code>dpkg</code> itself is controlled entirely via command line parameters, which consist of exactly one action and zero or more options. The action-parameter tells <code>dpkg</code> what to do and options control the behavior of the action in some way. </p>
-<p> <code>dpkg</code> can also be used as a front-end to <code><a href="/docs/linux/man/1-dpkg-deb/">dpkg-deb</a></code>(1) and <code><a href="/docs/linux/man/1-dpkg-query/">dpkg-query</a></code>(1). The list of supported actions can be found later on in the <code>ACTIONS</code> section. If any such action is encountered <code>dpkg</code> just runs <code>dpkg-deb</code> or <code>dpkg-query</code> with the parameters given to it, but no specific options are currently passed to them, to use any such option the back-ends need to be called directly.</p>
-<h2>INFORMATION ABOUT PACKAGES</h2>
-<p> <code>dpkg</code> maintains some usable information about available packages. The information is divided in three classes: <code>states</code>, <code>selection states</code> and <code>flags</code>. These values are intended to be changed mainly with <code>dselect</code>.</p>
-<h3>Package states</h3>
-<dl>
-<dt><code>not-installed</code></dt>
-<dd> The package is not installed on your system.</dd>
-<dt><code>config-files</code></dt>
-<dd> Only the configuration files or the <code>postrm</code> script and the data it needs to remove of the package exist on the system.</dd>
-<dt><code>half-installed</code></dt>
-<dd> The installation of the package has been started, but not completed for some reason.</dd>
-<dt><code>unpacked</code></dt>
-<dd> The package is unpacked, but not configured.</dd>
-<dt><code>half-configured</code></dt>
-<dd> The package is unpacked and configuration has been started, but not yet completed for some reason.</dd>
-<dt><code>triggers-awaited</code></dt>
-<dd> The package awaits trigger processing by another package.</dd>
-<dt><code>triggers-pending</code></dt>
-<dd> The package has been triggered.</dd>
-<dt><code>installed</code></dt>
-<dd> The package is correctly unpacked and configured.</dd></dl>
-<h3>Package selection states</h3>
-<dl>
-<dt><code>install</code></dt>
-<dd> The package is selected for installation.</dd>
-<dt><code>hold</code></dt>
-<dd> A package marked to be on <code>hold</code> is kept on the same version, that is, no automatic new installs, upgrades or removals will be performed on them, unless these actions are requested explicitly, or are permitted to be done automatically with the <code>--force-hold</code> option.</dd>
-<dt><code>deinstall</code></dt>
-<dd> The package is selected for deinstallation (i.e. we want to remove all files, except configuration files).</dd>
-<dt><code>purge</code></dt>
-<dd> The package is selected to be purged (i.e. we want to remove everything from system directories, even configuration files).</dd>
-<dt><code>unknown</code></dt>
-<dd> The package selection is unknown. A package that is also in a <code>not-installed</code> state, and with an <code>ok</code> flag will be forgotten in the next database store.</dd></dl>
-<h3>Package flags</h3>
-<dl>
-<dt><code>ok</code></dt>
-<dd> A package marked <code>ok</code> is in a known state, but might need further processing.</dd>
-<dt><code>reinstreq</code></dt>
-<dd> A package marked <code>reinstreq</code> is broken and requires reinstallation. These packages cannot be removed, unless forced with option <code>--force-remove-reinstreq</code>.</dd></dl>
-<h2>ACTIONS</h2>
-<dl>
-<dt><code>-i</code>, <code>--install</code> <i>package-file</i>&#8230;</dt>
-<dd> Install the package. If <code>--recursive</code> or <code>-R</code> option is specified, <i>package-file</i> must refer to a directory instead. </dd>
-<p> Installation consists of the following steps: </p>
-<p> <code>1.</code> Extract the control files of the new package. </p>
-<p> <code>2.</code> If another version of the same package was installed before the new installation, execute <i>prerm</i> script of the old package. </p>
-<p> <code>3.</code> Run <i>preinst</i> script, if provided by the package. </p>
-<p> <code>4.</code> Unpack the new files, and at the same time back up the old files, so that if something goes wrong, they can be restored. </p>
-<p> <code>5.</code> If another version of the same package was installed before the new installation, execute the <i>postrm</i> script of the old package. Note that this script is executed after the <i>preinst</i> script of the new package, because new files are written at the same time old files are removed. </p>
-<p> <code>6.</code> Configure the package. See <code>--configure</code> for detailed information about how this is done.</p>
-<dt><code>--unpack</code> <i>package-file</i>&#8230;</dt>
-<dd> Unpack the package, but don&#8217;t configure it. If <code>--recursive</code> or <code>-R</code> option is specified, <i>package-file</i> must refer to a directory instead.</dd>
-<dt><code>--configure</code> <i>package</i>&#8230;|<code>-a</code>|<code>--pending</code></dt>
-<dd> Configure a package which has been unpacked but not yet configured. If <code>-a</code> or <code>--pending</code> is given instead of <i>package</i>, all unpacked but unconfigured packages are configured. </dd>
-<p> To reconfigure a package which has already been configured, try the <code><a href="/docs/linux/man/8-dpkg-reconfigure/">dpkg-reconfigure</a></code>(8) command instead. </p>
-<p> Configuring consists of the following steps: </p>
-<p> <code>1.</code> Unpack the conffiles, and at the same time back up the old conffiles, so that they can be restored if something goes wrong. </p>
-<p> <code>2.</code> Run <i>postinst</i> script, if provided by the package.</p>
-<dt><code>--triggers-only</code> <i>package</i>&#8230;|<code>-a</code>|<code>--pending</code></dt>
-<dd> Processes only triggers (since dpkg 1.14.17). All pending triggers will be processed. If package names are supplied only those packages&#8217; triggers will be processed, exactly once each where necessary. Use of this option may leave packages in the improper <code>triggers-awaited</code> and <code>triggers-pending</code> states. This can be fixed later by running: <code>dpkg --configure --pending</code>.</dd>
-<dt><code>-r</code>, <code>--remove</code> <i>package</i>&#8230;|<code>-a</code>|<code>--pending</code></dt>
-<dd> Remove an installed package. This removes everything except conffiles and other data cleaned up by the <i>postrm</i> script, which may avoid having to reconfigure the package if it is reinstalled later (conffiles are configuration files that are listed in the <i>DEBIAN/conffiles</i> control file). If there is no <i>DEBIAN/conffiles</i> control file nor <i>DEBIAN/postrm</i> script, this command is equivalent to calling <code>--purge</code>. If <code>-a</code> or <code>--pending</code> is given instead of a package name, then all packages unpacked, but marked to be removed in file <i>/var/lib/dpkg/status</i>, are removed. </dd>
-<p> Removing of a package consists of the following steps: </p>
-<p> <code>1.</code> Run <i>prerm</i> script </p>
-<p> <code>2.</code> Remove the installed files </p>
-<p> <code>3.</code> Run <i>postrm</i> script</p>
-<dt><code>-P</code>, <code>--purge</code> <i>package</i>&#8230;|<code>-a</code>|<code>--pending</code></dt>
-<dd> Purge an installed or already removed package. This removes everything, including conffiles, and anything else cleaned up from <i>postrm</i>. If <code>-a</code> or <code>--pending</code> is given instead of a package name, then all packages unpacked or removed, but marked to be purged in file <i>/var/lib/dpkg/status</i>, are purged. </dd>
-<p> <code>Note:</code> Some configuration files might be unknown to <code>dpkg</code> because they are created and handled separately through the configuration scripts. In that case, <code>dpkg</code> won&#8217;t remove them by itself, but the package&#8217;s <i>postrm</i> script (which is called by <code>dpkg</code>), has to take care of their removal during purge. Of course, this only applies to files in system directories, not configuration files written to individual users&#8217; home directories. </p>
-<p> Purging of a package consists of the following steps: </p>
-<p> <code>1.</code> Remove the package, if not already removed. See <code>--remove</code> for detailed information about how this is done. </p>
-<p> <code>2.</code> Run <i>postrm</i> script.</p>
-<dt><code>-V</code>, <code>--verify</code> [<i>package-name</i>&#8230;]</dt>
-<dd> Verifies the integrity of <i>package-name</i> or all packages if omitted, by comparing information from the files installed by a package with the files metadata information stored in the <code>dpkg</code> database (since dpkg 1.17.2). The origin of the files metadata information in the database is the binary packages themselves. That metadata gets collected at package unpack time during the installation process. </dd>
-<p> Currently the only functional check performed is an md5sum verification of the file contents against the stored value in the files database. It will only get checked if the database contains the file md5sum. To check for any missing metadata in the database, the <code>--audit</code> command can be used. </p>
-<p> The output format is selectable with the <code>--verify-format</code> option, which by default uses the <code>rpm</code> format, but that might change in the future, and as such, programs parsing this command output should be explicit about the format they expect.</p>
-<dt><code>-C</code>, <code>--audit</code> [<i>package-name</i>&#8230;]</dt>
-<dd> Performs database sanity and consistency checks for <i>package-name</i> or all packages if omitted (per package checks since dpkg 1.17.10). For example, searches for packages that have been installed only partially on your system or that have missing, wrong or obsolete control data or files. <code>dpkg</code> will suggest what to do with them to get them fixed.</dd>
-<dt><code>--update-avail</code> [<i>Packages-file</i>]</dt>
-<dt><code>--merge-avail</code> [<i>Packages-file</i>]</dt>
-<dd> Update <code>dpkg</code>&#8216;s and <code>dselect</code>&#8216;s idea of which packages are available. With action <code>--merge-avail</code>, old information is combined with information from <i>Packages-file</i>. With action <code>--update-avail</code>, old information is replaced with the information in the <i>Packages-file</i>. The <i>Packages-file</i> distributed with Debian is simply named &laquo;<i>Packages</i>&raquo;. If the <i>Packages-file</i> argument is missing or named &laquo;<code>--</code>&raquo; then it will be read from standard input (since dpkg 1.17.7). <code>dpkg</code> keeps its record of available packages in <i>/var/lib/dpkg/available</i>. </dd>
-<p> A simpler one-shot command to retrieve and update the <i>available</i> file is <code>dselect update</code>. Note that this file is mostly useless if you don&#8217;t use <code>dselect</code> but an APT-based frontend: APT has its own system to keep track of available packages.</p>
-<dt><code>-A</code>, <code>--record-avail</code> <i>package-file</i>&#8230;</dt>
-<dd> Update <code>dpkg</code> and <code>dselect</code>&#8216;s idea of which packages are available with information from the package <i>package-file</i>. If <code>--recursive</code> or <code>-R</code> option is specified, <i>package-file</i> must refer to a directory instead.</dd>
-<dt><code>--forget-old-unavail</code></dt>
-<dd> Now <code>obsolete</code> and a no-op as <code>dpkg</code> will automatically forget uninstalled unavailable packages (since dpkg 1.15.4), but only those that do not contain user information such as package selections.</dd>
-<dt><code>--clear-avail</code></dt>
-<dd> Erase the existing information about what packages are available.</dd>
-<dt><code>--get-selections</code> [<i>package-name-pattern</i>&#8230;]</dt>
-<dd> Get list of package selections, and write it to stdout. Without a pattern, non-installed packages (i.e. those which have been previously purged) will not be shown.</dd>
-<dt><code>--set-selections</code></dt>
-<dd> Set package selections using file read from stdin. This file should be in the format &#8220;<i>package</i> <i>state</i>&#8220;, where state is one of <code>install</code>, <code>hold</code>, <code>deinstall</code> or <code>purge</code>. Blank lines and comment lines beginning with &#8216;<code>#</code>&#8216; are also permitted. </dd>
-<p> The <i>available</i> file needs to be up-to-date for this command to be useful, otherwise unknown packages will be ignored with a warning. See the <code>--update-avail</code> and <code>--merge-avail</code> commands for more information.</p>
-<dt><code>--clear-selections</code></dt>
-<dd> Set the requested state of every non-essential package to deinstall (since dpkg 1.13.18). This is intended to be used immediately before <code>--set-selections</code>, to deinstall any packages not in list given to <code>--set-selections</code>.</dd>
-<dt><code>--yet-to-unpack</code></dt>
-<dd> Searches for packages selected for installation, but which for some reason still haven&#8217;t been installed. </dd>
-<p> <code>Note:</code> This command makes use of both the available file and the package selections.</p>
-<dt><code>--predep-package</code></dt>
-<dd> Print a single package which is the target of one or more relevant pre-dependencies and has itself no unsatisfied pre-dependencies. </dd>
-<p> If such a package is present, output it as a Packages file entry, which can be massaged as appropriate. </p>
-<p> <code>Note:</code> This command makes use of both the available file and the package selections. </p>
-<p> Returns 0 when a package is printed, 1 when no suitable package is available and 2 on error.</p>
-<dt><code>--add-architecture</code> <i>architecture</i></dt>
-<dd> Add <i>architecture</i> to the list of architectures for which packages can be installed without using <code>--force-architecture</code> (since dpkg 1.16.2). The architecture <code>dpkg</code> is built for (i.e. the output of <code>--print-architecture</code>) is always part of that list.</dd>
-<dt><code>--remove-architecture</code> <i>architecture</i></dt>
-<dd> Remove <i>architecture</i> from the list of architectures for which packages can be installed without using <code>--force-architecture</code> (since dpkg 1.16.2). If the architecture is currently in use in the database then the operation will be refused, except if <code>--force-architecture</code> is specified. The architecture <code>dpkg</code> is built for (i.e. the output of <code>--print-architecture</code>) can never be removed from that list.</dd>
-<dt><code>--print-architecture</code></dt>
-<dd> Print architecture of packages <code>dpkg</code> installs (for example, &#8220;i386&#8221;).</dd>
-<dt><code>--print-foreign-architectures</code></dt>
-<dd> Print a newline-separated list of the extra architectures <code>dpkg</code> is configured to allow packages to be installed for (since dpkg 1.16.2).</dd>
-<dt><code>--assert-help</code></dt>
-<dd> Give help about the <code>--assert-</code><i>feature</i> options (since dpkg 1.21.0).</dd>
-<dt><code>--assert-</code><i>feature</i></dt>
-<dd> Asserts that <code>dpkg</code> supports the requested feature. Returns 0 if the feature is fully supported, 1 if the feature is known but <code>dpkg</code> cannot provide support for it yet, and 2 if the feature is unknown. The current list of assertable features is:</dd>
-<dl>
-<dl>
-<dt><code>support-predepends</code></dt>
-<dd> Supports the <code>Pre-Depends</code> field (since dpkg 1.1.0).</dd>
-<dt><code>working-epoch</code></dt>
-<dd> Supports epochs in version strings (since dpkg 1.4.0.7).</dd>
-<dt><code>long-filenames</code></dt>
-<dd> Supports long filenames in <code><a href="/docs/linux/man/5-deb/">deb</a></code>(5) archives (since dpkg 1.4.1.17).</dd>
-<dt><code>multi-conrep</code></dt>
-<dd> Supports multiple <code>Conflicts</code> and <code>Replaces</code> (since dpkg 1.4.1.19).</dd>
-<dt><code>multi-arch</code></dt>
-<dd> Supports multi-arch fields and semantics (since dpkg 1.16.2).</dd>
-<dt><code>versioned-provides</code></dt>
-<dd> Supports versioned <code>Provides</code> (since dpkg 1.17.11).</dd>
-<dt><code>protected-field</code></dt>
-<dd> Supports the <code>Protected</code> field (since dpkg 1.20.1).</dd></dl>
-</dl>
-<dl>
-</dl>
-<dt><code>--validate-</code><i>thing string</i></dt>
-<dd> Validate that the <i>thing</i> <i>string</i> has a correct syntax (since dpkg 1.18.16). Returns 0 if the <i>string</i> is valid, 1 if the <i>string</i> is invalid but might be accepted in lax contexts, and 2 if the <i>string</i> is invalid. The current list of validatable <i>thing</i>s is:</dd>
-<dl>
-<dl>
-<dt><code>pkgname</code></dt>
-<dd> Validates the given package name (since dpkg 1.18.16).</dd>
-<dt><code>trigname</code></dt>
-<dd> Validates the given trigger name (since dpkg 1.18.16).</dd>
-<dt><code>archname</code></dt>
-<dd> Validates the given architecture name (since dpkg 1.18.16).</dd>
-<dt><code>version</code></dt>
-<dd> Validates the given version (since dpkg 1.18.16).</dd></dl>
-</dl>
-<dl>
-</dl>
-<dt><code>--compare-versions</code> <i>ver1</i> <i>op</i> <i>ver2</i></dt>
-<dd> Compare version numbers, where <i>op</i> is a binary operator. <code>dpkg</code> returns true (<code>0</code>) if the specified condition is satisfied, and false (<code>1</code>) otherwise. There are two groups of operators, which differ in how they treat an empty <i>ver1</i> or <i>ver2</i>. These treat an empty version as earlier than any version: <code>lt le eq ne ge gt</code>. These treat an empty version as later than any version: <code>lt-nl le-nl ge-nl gt-nl</code>. These are provided only for compatibility with control file syntax: <code>&lt; &lt;&lt; &lt;= = &gt;= &gt;&gt; &gt;</code>. The <code>&lt;</code> and <code>&gt;</code> operators are obsolete and should <code>not</code> be used, due to confusing semantics. To illustrate: <code>0.1 &lt; 0.1</code> evaluates to true.</dd>
-<dt><code>-?</code>, <code>--help</code></dt>
-<dd> Display a brief help message.</dd>
-<dt><code>--force-help</code></dt>
-<dd> Give help about the <code>--force-</code><i>thing</i> options.</dd>
-<dt><code>-Dh</code>, <code>--debug=help</code></dt>
-<dd> Give help about debugging options.</dd>
-<dt><code>--version</code></dt>
-<dd> Display <code>dpkg</code> version information. </dd>
-<p> When used with <code>--robot</code>, the output will be the program version number in a dotted numerical format, with no newline.</p>
-<dt><code>dpkg-deb actions</code></dt>
-<dd> See <code><a href="/docs/linux/man/1-dpkg-deb/">dpkg-deb</a></code>(1) for more information about the following actions, and other actions and options not exposed by the <code>dpkg</code> front-end.</dd>
-<dl>
-<dl>
-<dt><code>-b</code>, <code>--build</code> <i>directory</i> [<i>archive</i>|<i>directory</i>]</dt>
-<dd> Build a deb package.</dd>
-<dt><code>-c</code>, <code>--contents</code> <i>archive</i></dt>
-<dd> List contents of a deb package.</dd>
-<dt><code>-e</code>, <code>--control</code> <i>archive</i> [<i>directory</i>]</dt>
-<dd> Extract control-information from a package.</dd>
-<dt><code>-x</code>, <code>--extract</code> <i>archive directory</i></dt>
-<dd> Extract the files contained by package.</dd>
-<dt><code>-X</code>, <code>--vextract</code> <i>archive directory</i></dt>
-<dd> Extract and display the filenames contained by a package.</dd>
-<dt><code>-f</code>, <code>--field</code> <i>archive</i> [<i>control-field</i>&#8230;]</dt>
-<dd> Display control field(s) of a package.</dd>
-<dt><code>--ctrl-tarfile</code> <i>archive</i></dt>
-<dd> Output the control tar-file contained in a Debian package.</dd>
-<dt><code>--fsys-tarfile</code> <i>archive</i></dt>
-<dd> Output the filesystem tar-file contained by a Debian package.</dd>
-<dt><code>-I</code>, <code>--info</code> <i>archive</i> [<i>control-file</i>&#8230;]</dt>
-<dd> Show information about a package.</dd></dl>
-</dl>
-<dl>
-</dl>
-<dt><code>dpkg-query actions</code></dt>
-<dd> See <code><a href="/docs/linux/man/1-dpkg-query/">dpkg-query</a></code>(1) for more information about the following actions, and other actions and options not exposed by the <code>dpkg</code> front-end.</dd>
-<dl>
-<dl>
-<dt><code>-l</code>, <code>--list</code> <i>package-name-pattern</i>&#8230;</dt>
-<dd> List packages matching given pattern.</dd>
-<dt><code>-s</code>, <code>--status</code> <i>package-name</i>&#8230;</dt>
-<dd> Report status of specified package.</dd>
-<dt><code>-L</code>, <code>--listfiles</code> <i>package-name</i>&#8230;</dt>
-<dd> List files installed to your system from <i>package-name</i>.</dd>
-<dt><code>-S</code>, <code>--search</code> <i>filename-search-pattern</i>&#8230;</dt>
-<dd> Search for a filename from installed packages.</dd>
-<dt><code>-p</code>, <code>--print-avail</code> <i>package-name</i>&#8230;</dt>
-<dd> Display details about <i>package-name</i>, as found in <i>/var/lib/dpkg/available</i>. Users of APT-based frontends should use <code>apt show</code> <i>package-name</i> instead.</dd></dl>
-</dl>
-<dl>
-</dl>
-</dl>
-<h2>OPTIONS</h2>
-<p> All options can be specified both on the command line and in the <code>dpkg</code> configuration file <i>/etc/dpkg/dpkg.cfg</i> or fragment files (with names matching this shell pattern &#8216;[0-9a-zA-Z_-]*&#8217;) on the configuration directory <i>/etc/dpkg/dpkg.cfg.d/</i>. Each line in the configuration file is either an option (exactly the same as the command line option but without leading hyphens) or a comment (if it starts with a &#8216;<code>#</code>&#8216;).</p>
-<dl>
-<dt><code>--abort-after=</code><i>number</i></dt>
-<dd> Change after how many errors <code>dpkg</code> will abort. The default is 50.</dd>
-<dt><code>-B</code>, <code>--auto-deconfigure</code></dt>
-<dd> When a package is removed, there is a possibility that another installed package depended on the removed package. Specifying this option will cause automatic deconfiguration of the package which depended on the removed package.</dd>
-<dt><code>-D</code><i>octal</i>, <code>--debug=</code><i>octal</i></dt>
-<dd> Switch debugging on. <i>octal</i> is formed by bitwise-ORing desired values together from the list below (note that these values may change in future releases). <code>-Dh</code> or <code>--debug=help</code> display these debugging values. </dd>
-<pre><code>
-    Number   Description
+<p>dpkg – package manager for Debian</p> <h2>SYNOPSIS</h2>
+<pre><code>dpkg [option...] command</code></pre><h2>WARNING</h2>
+<p>This manual is intended for users wishing to understand <b>dpkg</b>'s command line options and package states in more detail than that provided by <b>dpkg --help</b>.</p>
+<p>It should <i>not</i> be used by package maintainers wishing to understand how <b>dpkg</b> will install their packages. The descriptions of what <b>dpkg</b> does when installing and removing packages are particularly inadequate.</p> <h2>DESCRIPTION</h2>
+<p><b>dpkg</b> is a medium-level tool to install, build, remove and manage Debian packages. The primary and more user-friendly front-end for <b>dpkg</b> as a CLI (command-line interface) is <b><a href="/docs/linux/man/8-apt/">apt</a></b>(8) and as a TUI (terminal user interface) is <b>aptitude</b>(8). <b>dpkg</b> itself is controlled entirely via command line parameters, which consist of exactly one command and zero or more options. The command-parameter tells <b>dpkg</b> what to do and options control the behavior of the command in some way.</p>
+<p><b>dpkg</b> can also be used as a front-end to <b><a href="/docs/linux/man/1-dpkg-deb/">dpkg-deb</a></b>(1) and <b><a href="/docs/linux/man/1-dpkg-query/">dpkg-query</a></b>(1). The list of supported commands can be found later on in the <b>COMMANDS</b> section. If any such command is encountered <b>dpkg</b> just runs <b>dpkg-deb</b> or <b>dpkg-query</b> with the parameters given to it, but no specific options are currently passed to them, to use any such option the back-ends need to be called directly.</p> <h2>INFORMATION ABOUT PACKAGES</h2>
+<p><b>dpkg</b> maintains some usable information about available packages. The information is divided in three classes: <b>states</b>, <b>selection states</b> and <b>flags</b>. These values are intended to be changed mainly with <b>dselect</b>.</p> <h3>Package states</h3>
+<dl> 
+<dt><b>not-installed</b></dt> 
+<dd>The package is not installed on your system.</dd> 
+<dt><b>config-files</b></dt> 
+<dd>Only the configuration files or the <b>postrm</b> script and the data it needs to remove of the package exist on the system.</dd> 
+<dt><b>half-installed</b></dt> 
+<dd>The installation of the package has been started, but not completed for some reason.</dd> 
+<dt><b>unpacked</b></dt> 
+<dd>The package is unpacked, but not configured.</dd> 
+<dt><b>half-configured</b></dt> 
+<dd>The package is unpacked and configuration has been started, but not yet completed for some reason.</dd> 
+<dt><b>triggers-awaited</b></dt> 
+<dd>The package awaits trigger processing by another package.</dd> 
+<dt><b>triggers-pending</b></dt> 
+<dd>The package has been triggered.</dd> 
+<dt><b>installed</b></dt> 
+<dd>The package is correctly unpacked and configured.</dd>
+</dl> <h3>Package selection states</h3>
+<dl> 
+<dt><b>install</b></dt> 
+<dd>The package is selected for installation.</dd> 
+<dt><b>hold</b></dt> 
+<dd>A package marked to be on <b>hold</b> is kept on the same version, that is, no automatic new installs, upgrades or removals will be performed on them, unless these actions are requested explicitly, or are permitted to be done automatically with the <b>--force-hold</b> option.</dd> 
+<dt><b>deinstall</b></dt> 
+<dd>The package is selected for deinstallation (i.e. we want to remove all files, except configuration files).</dd> 
+<dt><b>purge</b></dt> 
+<dd>The package is selected to be purged (i.e. we want to remove everything from system directories, even configuration files).</dd> 
+<dt><b>unknown</b></dt> 
+<dd>The package selection is unknown. A package that is also in a <b>not-installed</b> state, and with an <b>ok</b> flag will be forgotten in the next database store.</dd>
+</dl> <h3>Package flags</h3>
+<dl> 
+<dt><b>ok</b></dt> 
+<dd>A package marked <b>ok</b> is in a known state, but might need further processing.</dd> 
+<dt><b>reinstreq</b></dt> 
+<dd>A package marked <b>reinstreq</b> is broken and requires reinstallation. These packages cannot be removed, unless forced with option <b>--force-remove-reinstreq</b>.</dd>
+</dl> <h2>COMMANDS</h2>
+<dl> 
+<dt><b>-i</b>, <b>--install</b> <i>package-file</i>...</dt> 
+<dd>Install the package. If <b>--recursive</b> or <b>-R</b> option is specified, <i>package-file</i> must refer to a directory instead. <p>Installation consists of the following steps:</p> </dd>
+</dl> <dl> 
+<dt><b>1.</b></dt> 
+<dd>Extract the control files of the new package.</dd> 
+<dt><b>2.</b></dt> 
+<dd>If another version of the same package was installed before the new installation, execute <i>prerm</i> script of the old package.</dd> 
+<dt><b>3.</b></dt> 
+<dd>Run <i>preinst</i> script, if provided by the package.</dd> 
+<dt><b>4.</b></dt> 
+<dd>Unpack the new files, and at the same time back up the old files, so that if something goes wrong, they can be restored.</dd> 
+<dt><b>5.</b></dt> 
+<dd>If another version of the same package was installed before the new installation, execute the <i>postrm</i> script of the old package. Note that this script is executed after the <i>preinst</i> script of the new package, because new files are written at the same time old files are removed.</dd> 
+<dt><b>6.</b></dt> 
+<dd>Configure the package. See <b>--configure</b> for detailed information about how this is done.</dd>
+</dl> 
+<dl> 
+<dt><b>--unpack</b> <i>package-file</i>...</dt> 
+<dd>Unpack the package, but don't configure it. If <b>--recursive</b> or <b>-R</b> option is specified, <i>package-file</i> must refer to a directory instead. <p>Will process triggers for <b>Pre-Depends</b> unless <b>--no-triggers</b> has been specified.</p> </dd> 
+<dt><b>--configure</b> <i>package</i>...|<b>-a</b>|<b>--pending</b></dt> 
+<dd>Configure a package which has been unpacked but not yet configured. If <b>-a</b> or <b>--pending</b> is given instead of <i>package</i>, all unpacked but unconfigured packages are configured. <p>To reconfigure a package which has already been configured, try the <b><a href="/docs/linux/man/8-dpkg-reconfigure/">dpkg-reconfigure</a></b>(8) command instead (which is part of the <b>debconf</b> project).</p> <p>Configuring consists of the following steps:</p> </dd>
+</dl> <dl> 
+<dt><b>1.</b></dt> 
+<dd>Unpack the conffiles, and at the same time back up the old conffiles, so that they can be restored if something goes wrong.</dd> 
+<dt><b>2.</b></dt> 
+<dd>Run <i>postinst</i> script, if provided by the package.</dd>
+</dl> <p>Will process triggers unless <b>--no-triggers</b> has been specified.</p> <dl> 
+<dt><b>--triggers-only</b> <i>package</i>...|<b>-a</b>|<b>--pending</b></dt> 
+<dd>Processes only triggers (since dpkg 1.14.17). All pending triggers will be processed. If package names are supplied only those packages' triggers will be processed, exactly once each where necessary. Use of this option may leave packages in the improper <b>triggers-awaited</b> and <b>triggers-pending</b> states. This can be fixed later by running: <b>dpkg --configure --pending</b>.</dd> 
+<dt><b>-r</b>, <b>--remove</b> <i>package</i>...|<b>-a</b>|<b>--pending</b></dt> 
+<dd>Remove an installed package. This removes everything except conffiles and other data cleaned up by the <i>postrm</i> script, which may avoid having to reconfigure the package if it is reinstalled later (conffiles are configuration files that are listed in the <i>DEBIAN/conffiles</i> control file). If there is no <i>DEBIAN/conffiles</i> control file nor <i>DEBIAN/postrm</i> script, this command is equivalent to calling <b>--purge</b>. If <b>-a</b> or <b>--pending</b> is given instead of a package name, then all packages unpacked, but marked to be removed in file <i>/var/lib/dpkg/status</i>, are removed. <p>Removing of a package consists of the following steps:</p> </dd>
+</dl> <dl> 
+<dt><b>1.</b></dt> 
+<dd>Run <i>prerm</i> script.</dd> 
+<dt><b>2.</b></dt> 
+<dd>Remove the installed files.</dd> 
+<dt><b>3.</b></dt> 
+<dd>Run <i>postrm</i> script.</dd>
+</dl> <p>Will process triggers unless <b>--no-triggers</b> has been specified.</p> <dl> 
+<dt><b>-P</b>, <b>--purge</b> <i>package</i>...|<b>-a</b>|<b>--pending</b></dt> 
+<dd>Purge an installed or already removed package. This removes everything, including conffiles, and anything else cleaned up from <i>postrm</i>. If <b>-a</b> or <b>--pending</b> is given instead of a package name, then all packages unpacked or removed, but marked to be purged in file <i>/var/lib/dpkg/status</i>, are purged. <p><b>Note</b>: Some configuration files might be unknown to <b>dpkg</b> because they are created and handled separately through the configuration scripts. In that case, <b>dpkg</b> won't remove them by itself, but the package's <i>postrm</i> script (which is called by <b>dpkg</b>), has to take care of their removal during purge. Of course, this only applies to files in system directories, not configuration files written to individual users' home directories.</p> <p>Purging of a package consists of the following steps:</p> </dd>
+</dl> <dl> 
+<dt><b>1.</b></dt> 
+<dd>Remove the package, if not already removed. See <b>--remove</b> for detailed information about how this is done.</dd> 
+<dt><b>2.</b></dt> 
+<dd>Run <i>postrm</i> script.</dd>
+</dl> <p>Will process triggers unless <b>--no-triggers</b> has been specified.</p> <dl> 
+<dt><b>-V</b>, <b>--verify</b> [<i>package-name</i>...]</dt> 
+<dd>Verifies the integrity of <i>package-name</i> or all packages if omitted, by comparing information from the files installed by a package with the files metadata information stored in the <b>dpkg</b> database (since dpkg 1.17.2). The origin of the files metadata information in the database is the binary packages themselves. That metadata gets collected at package unpack time during the installation process. <p>Currently the only functional check performed is an md5sum verification of the file contents against the stored value in the files database. It will only get checked if the database contains the file md5sum. To check for any missing metadata in the database, the <b>--audit</b> command can be used. This is only an integrity check and should not be considered as any kind of security verification.</p> <p>The output format is selectable with the <b>--verify-format</b> option, which by default uses the <b>rpm</b> format, but that might change in the future, and as such, programs parsing this command output should be explicit about the format they expect.</p> </dd> 
+<dt><b>-C</b>, <b>--audit</b> [<i>package-name</i>...]</dt> 
+<dd>Performs database sanity and consistency checks for <i>package-name</i> or all packages if omitted (per package checks since dpkg 1.17.10). For example, searches for packages that have been installed only partially on your system or that have missing, wrong or obsolete control data or files. <b>dpkg</b> will suggest what to do with them to get them fixed.</dd> 
+<dt><b>--update-avail</b> [<i>Packages-file</i>]</dt> 
+ 
+<dt><b>--merge-avail</b> [<i>Packages-file</i>]</dt> 
+<dd>Update <b>dpkg</b>'s and <b>dselect</b>'s idea of which packages are available. With the <b>--merge-avail</b> command, old information is combined with information from <i>Packages-file</i>. With the <b>--update-avail</b> command, old information is replaced with the information in the <i>Packages-file</i>. The <i>Packages-file</i> distributed with Debian is simply named «<i>Packages</i>». If the <i>Packages-file</i> argument is missing or named «<b>-</b>» then it will be read from standard input (since dpkg 1.17.7). <b>dpkg</b> keeps its record of available packages in <i>/var/lib/dpkg/available</i>. <p>A simpler one-shot command to retrieve and update the <i>available</i> file is <b>dselect update</b>. Note that this file is mostly useless if you don't use <b>dselect</b> but an APT-based frontend: APT has its own system to keep track of available packages.</p> </dd> 
+<dt><b>-A</b>, <b>--record-avail</b> <i>package-file</i>...</dt> 
+<dd>Update <b>dpkg</b> and <b>dselect</b>'s idea of which packages are available with information from the package <i>package-file</i>. If <b>--recursive</b> or <b>-R</b> option is specified, <i>package-file</i> must refer to a directory instead.</dd> 
+<dt><b>--forget-old-unavail</b></dt> 
+<dd>Now <b>obsolete</b> and a no-op as <b>dpkg</b> will automatically forget uninstalled unavailable packages (since dpkg 1.15.4), but only those that do not contain user information such as package selections.</dd> 
+<dt><b>--clear-avail</b></dt> 
+<dd>Erase the existing information about what packages are available.</dd> 
+<dt><b>--get-selections</b> [<i>package-name-pattern</i>...]</dt> 
+<dd>Get list of package selections, and write it to stdout. Without a pattern, non-installed packages (i.e. those which have been previously purged) will not be shown.</dd> 
+<dt><b>--set-selections</b></dt> 
+<dd>Set package selections using file read from stdin. This file should be in the format “<i>package</i> <i>state</i>”, where state is one of <b>install</b>, <b>hold</b>, <b>deinstall</b> or <b>purge</b>. Blank lines and comment lines beginning with ‘<b>#</b>’ are also permitted. <p>The <i>available</i> file needs to be up-to-date for this command to be useful, otherwise unknown packages will be ignored with a warning. See the <b>--update-avail</b> and <b>--merge-avail</b> commands for more information.</p> </dd> 
+<dt><b>--clear-selections</b></dt> 
+<dd>Set the requested state of every non-essential package to deinstall (since dpkg 1.13.18). This is intended to be used immediately before <b>--set-selections</b>, to deinstall any packages not in list given to <b>--set-selections</b>.</dd> 
+<dt><b>--yet-to-unpack</b></dt> 
+<dd>Searches for packages selected for installation, but which for some reason still haven't been installed. <p><b>Note</b>: This command makes use of both the available file and the package selections.</p> </dd> 
+<dt><b>--predep-package</b></dt> 
+<dd>Print a single package which is the target of one or more relevant pre-dependencies and has itself no unsatisfied pre-dependencies. <p>If such a package is present, output it as a Packages file entry, which can be massaged as appropriate.</p> <p><b>Note</b>: This command makes use of both the available file and the package selections.</p> <p>Returns 0 when a package is printed, 1 when no suitable package is available and 2 on error.</p> </dd> 
+<dt><b>--add-architecture</b> <i>architecture</i></dt> 
+<dd>Add <i>architecture</i> to the list of architectures for which packages can be installed without using <b>--force-architecture</b> (since dpkg 1.16.2). The architecture <b>dpkg</b> is built for (i.e. the output of <b>--print-architecture</b>) is always part of that list.</dd> 
+<dt><b>--remove-architecture</b> <i>architecture</i></dt> 
+<dd>Remove <i>architecture</i> from the list of architectures for which packages can be installed without using <b>--force-architecture</b> (since dpkg 1.16.2). If the architecture is currently in use in the database then the operation will be refused, except if <b>--force-architecture</b> is specified. The architecture <b>dpkg</b> is built for (i.e. the output of <b>--print-architecture</b>) can never be removed from that list.</dd> 
+<dt><b>--print-architecture</b></dt> 
+<dd>Print architecture of packages <b>dpkg</b> installs (for example, “i386”).</dd> 
+<dt><b>--print-foreign-architectures</b></dt> 
+<dd>Print a newline-separated list of the extra architectures <b>dpkg</b> is configured to allow packages to be installed for (since dpkg 1.16.2).</dd> 
+<dt><b>--assert-help</b></dt> 
+<dd>Give help about the <b>--assert-</b><i>feature</i> options (since dpkg 1.21.0).</dd> 
+<dt><b>--assert-</b><i>feature</i></dt> 
+<dd>Asserts that <b>dpkg</b> supports the requested feature. Returns 0 if the feature is fully supported, 1 if the feature is known but <b>dpkg</b> cannot provide support for it yet, and 2 if the feature is unknown. The current list of assertable features is:</dd>
+</dl> <dl> 
+<dt><b>support-predepends</b></dt> 
+<dd>Supports the <b>Pre-Depends</b> field (since dpkg 1.1.0).</dd> 
+<dt><b>working-epoch</b></dt> 
+<dd>Supports epochs in version strings (since dpkg 1.4.0.7).</dd> 
+<dt><b>long-filenames</b></dt> 
+<dd>Supports long filenames in <b><a href="/docs/linux/man/5-deb/">deb</a></b>(5) archives (since dpkg 1.4.1.17).</dd> 
+<dt><b>multi-conrep</b></dt> 
+<dd>Supports multiple <b>Conflicts</b> and <b>Replaces</b> (since dpkg 1.4.1.19).</dd> 
+<dt><b>multi-arch</b></dt> 
+<dd>Supports multi-arch fields and semantics (since dpkg 1.16.2).</dd> 
+<dt><b>versioned-provides</b></dt> 
+<dd>Supports versioned <b>Provides</b> (since dpkg 1.17.11).</dd> 
+<dt><b>protected-field</b></dt> 
+<dd>Supports the <b>Protected</b> field (since dpkg 1.20.1).</dd>
+</dl> 
+<dl> 
+<dt><b>--validate-</b><i>thing</i> <i>string</i></dt> 
+<dd>Validate that the <i>thing</i> <i>string</i> has a correct syntax (since dpkg 1.18.16). Returns 0 if the <i>string</i> is valid, 1 if the <i>string</i> is invalid but might be accepted in lax contexts, and 2 if the <i>string</i> is invalid. The current list of validatable <i>thing</i>s is:</dd>
+</dl> <dl> 
+<dt><b>pkgname</b></dt> 
+<dd>Validates the given package name (since dpkg 1.18.16).</dd> 
+<dt><b>trigname</b></dt> 
+<dd>Validates the given trigger name (since dpkg 1.18.16).</dd> 
+<dt><b>archname</b></dt> 
+<dd>Validates the given architecture name (since dpkg 1.18.16).</dd> 
+<dt><b>version</b></dt> 
+<dd>Validates the given version (since dpkg 1.18.16).</dd>
+</dl> 
+<dl> 
+<dt><b>--compare-versions</b> <i>ver1</i> <i>op</i> <i>ver2</i></dt> 
+<dd>Compare version numbers, where <i>op</i> is a binary operator. <b>dpkg</b> returns true (<b>0</b>) if the specified condition is satisfied, and false (<b>1</b>) otherwise. There are two groups of operators, which differ in how they treat an empty <i>ver1</i> or <i>ver2</i>. These treat an empty version as earlier than any version: <b>lt le eq ne ge gt</b>. These treat an empty version as later than any version: <b>lt-nl le-nl ge-nl gt-nl</b>. These are provided only for compatibility with control file syntax: <b>&lt; &lt;&lt; &lt;= = &gt;= &gt;&gt;</b> <b>&gt;</b>. The <b>&lt;</b> and <b>&gt;</b> operators are obsolete and should <b>not</b> be used, due to confusing semantics. To illustrate: <b>0.1 &lt; 0.1</b> evaluates to true.</dd> 
+<dt><b>-?</b>, <b>--help</b></dt> 
+<dd>Display a brief help message.</dd> 
+<dt><b>--force-help</b></dt> 
+<dd>Give help about the <b>--force-</b><i>thing</i> options.</dd> 
+<dt><b>-Dh</b>, <b>--debug=help</b></dt> 
+<dd>Give help about debugging options.</dd> 
+<dt><b>--version</b></dt> 
+<dd>Display <b>dpkg</b> version information. <p>When used with <b>--robot</b>, the output will be the program version number in a dotted numerical format, with no newline.</p> </dd> 
+<dt><b>dpkg-deb commands</b></dt> 
+<dd>See <b><a href="/docs/linux/man/1-dpkg-deb/">dpkg-deb</a></b>(1) for more information about the following commands, and other commands and options not exposed by the <b>dpkg</b> front-end.</dd>
+</dl> <dl> 
+<dt><b>-b</b>, <b>--build</b> <i>directory</i> [<i>archive</i>|<i>directory</i>]</dt> 
+<dd>Build a deb package.</dd> 
+<dt><b>-c</b>, <b>--contents</b> <i>archive</i></dt> 
+<dd>List contents of a deb package.</dd> 
+<dt><b>-e</b>, <b>--control</b> <i>archive</i> [<i>directory</i>]</dt> 
+<dd>Extract control-information from a package.</dd> 
+<dt><b>-x</b>, <b>--extract</b> <i>archive</i> <i>directory</i></dt> 
+<dd>Extract the files contained by package.</dd> 
+<dt><b>-X</b>, <b>--vextract</b> <i>archive</i> <i>directory</i></dt> 
+<dd>Extract and display the filenames contained by a package.</dd> 
+<dt><b>-f</b>, <b>--field</b> <i>archive</i> [<i>control-field</i>...]</dt> 
+<dd>Display control field(s) of a package.</dd> 
+<dt><b>--ctrl-tarfile</b> <i>archive</i></dt> 
+<dd>Output the control tar-file contained in a Debian package.</dd> 
+<dt><b>--fsys-tarfile</b> <i>archive</i></dt> 
+<dd>Output the filesystem tar-file contained by a Debian package.</dd> 
+<dt><b>-I</b>, <b>--info</b> <i>archive</i> [<i>control-file</i>...]</dt> 
+<dd>Show information about a package.</dd>
+</dl> 
+<dl> 
+<dt><b>dpkg-query commands</b></dt> 
+<dd>See <b><a href="/docs/linux/man/1-dpkg-query/">dpkg-query</a></b>(1) for more information about the following commands, and other commands and options not exposed by the <b>dpkg</b> front-end.</dd>
+</dl> <dl> 
+<dt><b>-l</b>, <b>--list</b> <i>package-name-pattern</i>...</dt> 
+<dd>List packages matching given pattern.</dd> 
+<dt><b>-s</b>, <b>--status</b> <i>package-name</i>...</dt> 
+<dd>Report status of specified package.</dd> 
+<dt><b>-L</b>, <b>--listfiles</b> <i>package-name</i>...</dt> 
+<dd>List files installed to your system from <i>package-name</i>.</dd> 
+<dt><b>-S</b>, <b>--search</b> <i>filename-search-pattern</i>...</dt> 
+<dd>Search for a filename from installed packages.</dd> 
+<dt><b>-p</b>, <b>--print-avail</b> <i>package-name</i>...</dt> 
+<dd>Display details about <i>package-name</i>, as found in <i>/var/lib/dpkg/available</i>. Users of APT-based frontends should use <b>apt show</b> <i>package-name</i> instead.</dd>
+</dl>  <h2>OPTIONS</h2>
+<p>All options can be specified both on the command line and in the <b>dpkg</b> configuration file <i>/etc/dpkg/dpkg.cfg</i> or fragment files (with names matching this shell pattern '[0-9a-zA-Z_-]*') on the configuration directory <i>/etc/dpkg/dpkg.cfg.d/</i>. Each line in the configuration file is either an option (exactly the same as the command line option but without leading hyphens) or a comment (if it starts with a ‘<b>#</b>’).</p>
+<dl> 
+<dt><b>--abort-after=</b><i>number</i></dt> 
+<dd>Change after how many errors <b>dpkg</b> will abort. The default is 50.</dd> 
+<dt><b>-B</b>, <b>--auto-deconfigure</b></dt> 
+<dd>When a package is removed, there is a possibility that another installed package depended on the removed package. Specifying this option will cause automatic deconfiguration of the package which depended on the removed package.</dd> 
+<dt><b>-D</b><i>octal</i>, <b>--debug=</b><i>octal</i></dt> 
+<dd>Switch debugging on. <i>octal</i> is formed by bitwise-ORing desired values together from the list below (note that these values may change in future releases). <b>-Dh</b> or <b>--debug=help</b> display these debugging values.  <pre>    Number   Description
          1   Generally helpful progress information
          2   Invocation and status of maintainer scripts
         10   Output for each file processed
@@ -241,291 +231,302 @@ description: "dpkg – package manager for Debian"
      10000   Trigger activation and processing
      20000   Lots of output regarding triggers
      40000   Silly amounts of output regarding triggers
-      1000   Lots of drivel about e.g. the dpkg/info dir
+      1000   Lots of drivel about for example the dpkg/info dir
       2000   Insane amounts of drivel
-</code></pre>
-<dt><code>--force-</code><i>things</i></dt>
-<dt><code>--no-force-</code><i>things</i>, <code>--refuse-</code><i>things</i></dt>
-<dd> Force or refuse (<code>no-force</code> and <code>refuse</code> mean the same thing) to do some things. <i>things</i> is a comma separated list of things specified below. <code>--force-help</code> displays a message describing them. Things marked with (*) are forced by default. </dd>
-<p> <i>Warning: These options are mostly intended to be used by experts only. Using them without fully understanding their effects may break your whole system.</i> </p>
-<p> <code>all</code>: Turns on (or off) all force options. </p>
-<p> <code>downgrade</code>(*): Install a package, even if newer version of it is already installed. </p>
-<p> <i>Warning: At present</i> <code>dpkg</code> <i>does not do any dependency checking on downgrades and therefore will not warn you if the downgrade breaks the dependency of some other package. This can have serious side effects, downgrading essential system components can even make your whole system unusable. Use with care.</i> </p>
-<p> <code>configure-any</code>: Configure also any unpacked but unconfigured packages on which the current package depends. </p>
-<p> <code>hold</code>: Allow automatic installs, upgrades or removals of packages even when marked to be on &#8220;hold&#8221;. <code>Note:</code> This does not prevent these actions when requested explicitly. </p>
-<p> <code>remove-reinstreq</code>: Remove a package, even if it&#8217;s broken and marked to require reinstallation. This may, for example, cause parts of the package to remain on the system, which will then be forgotten by <code>dpkg</code>. </p>
-<p> <code>remove-protected</code>: Remove, even if the package is considered protected (since dpkg 1.20.1). Protected packages contain mostly important system boot infrastructure. Removing them might cause the whole system to be unable to boot, so use with caution. </p>
-<p> <code>remove-essential</code>: Remove, even if the package is considered essential. Essential packages contain mostly very basic Unix commands. Removing them might cause the whole system to stop working, so use with caution. </p>
-<p> <code>depends</code>: Turn all dependency problems into warnings. This affects the <code>Pre-Depends</code> and <code>Depends</code> fields. </p>
-<p> <code>depends-version</code>: Don&#8217;t care about versions when checking dependencies. This affects the <code>Pre-Depends</code> and <code>Depends</code> fields. </p>
-<p> <code>breaks</code>: Install, even if this would break another package (since dpkg 1.14.6). This affects the <code>Breaks</code> field. </p>
-<p> <code>conflicts</code>: Install, even if it conflicts with another package. This is dangerous, for it will usually cause overwriting of some files. This affects the <code>Conflicts</code> field. </p>
-<p> <code>confmiss</code>: Always install the missing conffile without prompting. This is dangerous, since it means not preserving a change (removing) made to the file. </p>
-<p> <code>confnew</code>: If a conffile has been modified and the version in the package did change, always install the new version without prompting, unless the <code>--force-confdef</code> is also specified, in which case the default action is preferred. </p>
-<p> <code>confold</code>: If a conffile has been modified and the version in the package did change, always keep the old version without prompting, unless the <code>--force-confdef</code> is also specified, in which case the default action is preferred. </p>
-<p> <code>confdef</code>: If a conffile has been modified and the version in the package did change, always choose the default action without prompting. If there is no default action it will stop to ask the user unless <code>--force-confnew</code> or <code>--force-confold</code> is also been given, in which case it will use that to decide the final action. </p>
-<p> <code>confask</code>: If a conffile has been modified always offer to replace it with the version in the package, even if the version in the package did not change (since dpkg 1.15.8). If any of <code>--force-confnew</code>, <code>--force-confold</code>, or <code>--force-confdef</code> is also given, it will be used to decide the final action. </p>
-<p> <code>overwrite</code>: Overwrite one package&#8217;s file with another&#8217;s file. </p>
-<p> <code>overwrite-dir</code>: Overwrite one package&#8217;s directory with another&#8217;s file. </p>
-<p> <code>overwrite-diverted</code>: Overwrite a diverted file with an undiverted version. </p>
-<p> <code>statoverride-add</code>: Overwrite an existing stat override when adding it (since dpkg 1.19.5). </p>
-<p> <code>statoverride-remove</code>: Ignore a missing stat override when removing it (since dpkg 1.19.5). </p>
-<p> <code>security-mac</code>(*): Use platform-specific Mandatory Access Controls (MAC) based security when installing files into the filesystem (since dpkg 1.19.5). On Linux systems the implementation uses SELinux. </p>
-<p> <code>unsafe-io</code>: Do not perform safe I/O operations when unpacking (since dpkg 1.15.8.6). Currently this implies not performing file system syncs before file renames, which is known to cause substantial performance degradation on some file systems, unfortunately the ones that require the safe I/O on the first place due to their unreliable behaviour causing zero-length files on abrupt system crashes. </p>
-<p> <i>Note</i>: For ext4, the main offender, consider using instead the mount option <code>nodelalloc</code>, which will fix both the performance degradation and the data safety issues, the latter by making the file system not produce zero-length files on abrupt system crashes with any software not doing syncs before atomic renames. </p>
-<p> <i>Warning: Using this option might improve performance at the cost of losing data, use with care.</i> </p>
-<p> <code>script-chrootless</code>: Run maintainer scripts without <code><a href="/docs/linux/man/2-chroot/">chroot</a></code>(2)ing into <code>instdir</code> even if the package does not support this mode of operation (since dpkg 1.18.5). </p>
-<p> <i>Warning: This can destroy your host system, use with extreme care.</i> </p>
-<p> <code>architecture</code>: Process even packages with wrong or no architecture. </p>
-<p> <code>bad-version</code>: Process even packages with wrong versions (since dpkg 1.16.1). </p>
-<p> <code>bad-path</code>: <code>PATH</code> is missing important programs, so problems are likely. </p>
-<p> <code>not-root</code>: Try to (de)install things even when not root. </p>
-<p> <code>bad-verify</code>: Install a package even if it fails authenticity check.</p>
-<dt><code>--ignore-depends</code>=<i>package</i>,&#8230;</dt>
-<dd> Ignore dependency-checking for specified packages (actually, checking is performed, but only warnings about conflicts are given, nothing else). This affects the <code>Pre-Depends</code>, <code>Depends</code> and <code>Breaks</code> fields.</dd>
-<dt><code>--no-act</code>, <code>--dry-run</code>, <code>--simulate</code></dt>
-<dd> Do everything which is supposed to be done, but don&#8217;t write any changes. This is used to see what would happen with the specified action, without actually modifying anything. </dd>
-<p> Be sure to give <code>--no-act</code> before the action-parameter, or you might end up with undesirable results. (e.g. <code>dpkg --purge foo --no-act</code> will first purge package &#8220;foo&#8221; and then try to purge package &#8220;--no-act&#8221;, even though you probably expected it to actually do nothing).</p>
-<dt><code>-R</code>, <code>--recursive</code></dt>
-<dd> Recursively handle all regular files matching pattern <code>*.deb</code> found at specified directories and all of its subdirectories. This can be used with <code>-i</code>, <code>-A</code>, <code>--install</code>, <code>--unpack</code> and <code>--record-avail</code> actions.</dd>
-<dt><code>-G</code></dt>
-<dd> Don&#8217;t install a package if a newer version of the same package is already installed. This is an alias of <code>--refuse-downgrade</code>.</dd>
-<dt><code>--admindir=</code><i>dir</i></dt>
-<dd> Set the administrative directory to <i>directory</i>. This directory contains many files that give information about status of installed or uninstalled packages, etc. Defaults to &laquo;<i>/var/lib/dpkg</i>&raquo;.</dd>
-<dt><code>--instdir=</code><i>dir</i></dt>
-<dd> Set the installation directory, which refers to the directory where packages are to be installed. <code>instdir</code> is also the directory passed to <code><a href="/docs/linux/man/2-chroot/">chroot</a></code>(2) before running package&#8217;s installation scripts, which means that the scripts see <code>instdir</code> as a root directory. Defaults to &laquo;<i>/</i>&raquo;.</dd>
-<dt><code>--root=</code><i>dir</i></dt>
-<dd> Set the root directory to <code>directory</code>, which sets the installation directory to &laquo;<i>dir</i>&raquo; and the administrative directory to &laquo;<i>dir</i><code>/var/lib/dpkg</code>&raquo;.</dd>
-<dt><code>-O</code>, <code>--selected-only</code></dt>
-<dd> Only process the packages that are selected for installation. The actual marking is done with <code>dselect</code> or by <code>dpkg</code>, when it handles packages. For example, when a package is removed, it will be marked selected for deinstallation.</dd>
-<dt><code>-E</code>, <code>--skip-same-version</code></dt>
-<dd> Don&#8217;t install the package if the same version of the package is already installed.</dd>
-<dt><code>--pre-invoke=</code><i>command</i></dt>
-<dt><code>--post-invoke=</code><i>command</i></dt>
-<dd> Set an invoke hook <i>command</i> to be run via &#8220;sh -c&#8221; before or after the <code>dpkg</code> run for the <i>unpack</i>, <i>configure</i>, <i>install</i>, <i>triggers-only</i>, <i>remove</i>, <i>purge</i>, <i>add-architecture</i> and <i>remove-architecture</i> <code>dpkg</code> actions (since dpkg 1.15.4; <i>add-architecture</i> and <i>remove-architecture</i> actions since dpkg 1.17.19). This option can be specified multiple times. The order the options are specified is preserved, with the ones from the configuration files taking precedence. The environment variable <code>DPKG_HOOK_ACTION</code> is set for the hooks to the current <code>dpkg</code> action. </dd>
-<p> <code>Note:</code> Front-ends might call <code>dpkg</code> several times per invocation, which might run the hooks more times than expected.</p>
-<dt><code>--path-exclude=</code><i>glob-pattern</i></dt>
-<dt><code>--path-include=</code><i>glob-pattern</i></dt>
-<dd> Set <i>glob-pattern</i> as a path filter, either by excluding or re-including previously excluded paths matching the specified patterns during install (since dpkg 1.15.8). </dd>
-<p> <i>Warning: Take into account that depending on the excluded paths you might completely break your system, use with caution.</i> </p>
-<p> The glob patterns use the same wildcards used in the shell, were &#8216;*&#8217; matches any sequence of characters, including the empty string and also &#8216;/&#8217;. For example, &laquo;<i>/usr/*/READ*</i>&raquo; matches &laquo;<i>/usr/share/doc/package/README</i>&raquo;. As usual, &#8216;?&#8217; matches any single character (again, including &#8216;/&#8217;). And &#8216;[&#8216; starts a character class, which can contain a list of characters, ranges and complementations. See <code><a href="/docs/linux/man/7-glob/">glob</a></code>(7) for detailed information about globbing. <code>Note:</code> The current implementation might re-include more directories and symlinks than needed, in particular when there is a more specific re-inclusion, to be on the safe side and avoid possible unpack failures; future work might fix this. </p>
-<p> This can be used to remove all paths except some particular ones; a typical case is: </p>
-<pre>
- --path-exclude=/usr/share/doc/*
+    </pre> </dd> 
+<dt><b>--force-</b><i>things</i></dt> 
+ 
+<dt><b>--no-force-</b><i>things</i>, <b>--refuse-</b><i>things</i></dt> 
+<dd>Force or refuse (<b>no-force</b> and <b>refuse</b> mean the same thing) to do some things. <i>things</i> is a comma separated list of things specified below. <b>--force-help</b> displays a message describing them. Things marked with (*) are forced by default. <p><b>Warning</b>: These options are mostly intended to be used by experts only. Using them without fully understanding their effects may break your whole system.</p> </dd>
+</dl> <dl> 
+<dt><b>all</b>:</dt> 
+<dd>Turns on (or off) all force options.</dd> 
+<dt><b>downgrade</b>(*):</dt> 
+<dd>Install a package, even if newer version of it is already installed. <p><b>Warning</b>: At present <b>dpkg</b> does not do any dependency checking on downgrades and therefore will not warn you if the downgrade breaks the dependency of some other package. This can have serious side effects, downgrading essential system components can even make your whole system unusable. Use with care.</p> </dd> 
+<dt><b>configure-any</b>:</dt> 
+<dd>Configure also any unpacked but unconfigured packages on which the current package depends.</dd> 
+<dt><b>hold</b>:</dt> 
+<dd>Allow automatic installs, upgrades or removals of packages even when marked to be on “hold”. <b>Note</b>: When these actions are requested explicitly, the “hold” package selection state always gets ignored.</dd> 
+<dt><b>remove-reinstreq</b>:</dt> 
+<dd>Remove a package, even if it's broken and marked to require reinstallation. This may, for example, cause parts of the package to remain on the system, which will then be forgotten by <b>dpkg</b>.</dd> 
+<dt><b>remove-protected</b>:</dt> 
+<dd>Remove, even if the package is considered protected (since dpkg 1.20.1). Protected packages contain mostly important system boot infrastructure or are used for custom system-local meta-packages. Removing them might cause the whole system to be unable to boot or lose required functionality to operate, so use with caution.</dd> 
+<dt><b>remove-essential</b>:</dt> 
+<dd>Remove, even if the package is considered essential. Essential packages contain mostly very basic Unix commands, required for the packaging system, for the operation of the system in general or during boot (although the latter should be converted to protected packages instead). Removing them might cause the whole system to stop working, so use with caution.</dd> 
+<dt><b>depends</b>:</dt> 
+<dd>Turn all dependency problems into warnings. This affects the <b>Pre-Depends</b> and <b>Depends</b> fields.</dd> 
+<dt><b>depends-version</b>:</dt> 
+<dd>Don't care about versions when checking dependencies. This affects the <b>Pre-Depends</b> and <b>Depends</b> fields.</dd> 
+<dt><b>breaks</b>:</dt> 
+<dd>Install, even if this would break another package (since dpkg 1.14.6). This affects the <b>Breaks</b> field.</dd> 
+<dt><b>conflicts</b>:</dt> 
+<dd>Install, even if it conflicts with another package. This is dangerous, for it will usually cause overwriting of some files. This affects the <b>Conflicts</b> field.</dd> 
+<dt><b>confmiss</b>:</dt> 
+<dd>Always install the missing conffile without prompting. This is dangerous, since it means not preserving a change (removing) made to the file.</dd> 
+<dt><b>confnew</b>:</dt> 
+<dd>If a conffile has been modified and the version in the package did change, always install the new version without prompting, unless the <b>--force-confdef</b> is also specified, in which case the default action is preferred.</dd> 
+<dt><b>confold</b>:</dt> 
+<dd>If a conffile has been modified and the version in the package did change, always keep the old version without prompting, unless the <b>--force-confdef</b> is also specified, in which case the default action is preferred.</dd> 
+<dt><b>confdef</b>:</dt> 
+<dd>If a conffile has been modified and the version in the package did change, always choose the default action without prompting. If there is no default action it will stop to ask the user unless <b>--force-confnew</b> or <b>--force-confold</b> is also given, in which case it will use that to decide the final action.</dd> 
+<dt><b>confask</b>:</dt> 
+<dd>If a conffile has been modified always offer to replace it with the version in the package, even if the version in the package did not change (since dpkg 1.15.8). If any of <b>--force-confnew</b>, <b>--force-confold</b>, or <b>--force-confdef</b> is also given, it will be used to decide the final action.</dd> 
+<dt><b>overwrite</b>:</dt> 
+<dd>Overwrite one package's file with another's file.</dd> 
+<dt><b>overwrite-dir</b>:</dt> 
+<dd>Overwrite one package's directory with another's file.</dd> 
+<dt><b>overwrite-diverted</b>:</dt> 
+<dd>Overwrite a diverted file with an undiverted version.</dd> 
+<dt><b>statoverride-add</b>:</dt> 
+<dd>Overwrite an existing stat override when adding it (since dpkg 1.19.5).</dd> 
+<dt><b>statoverride-remove</b>:</dt> 
+<dd>Ignore a missing stat override when removing it (since dpkg 1.19.5).</dd> 
+<dt><b>security-mac</b>(*):</dt> 
+<dd>Use platform-specific Mandatory Access Controls (MAC) based security when installing files into the filesystem (since dpkg 1.19.5). On Linux systems the implementation uses SELinux.</dd> 
+<dt><b>unsafe-io</b>:</dt> 
+<dd>Do not perform safe I/O operations when unpacking (since dpkg 1.15.8.6). Currently this implies not performing file system syncs before file renames, which is known to cause substantial performance degradation on some file systems, unfortunately the ones that require the safe I/O on the first place due to their unreliable behaviour causing zero-length files on abrupt system crashes. <p><i>Note</i>: For ext4, the main offender, consider using instead the mount option <b>nodelalloc</b>, which will fix both the performance degradation and the data safety issues, the latter by making the file system not produce zero-length files on abrupt system crashes with any software not doing syncs before atomic renames.</p> <p><b>Warning</b>: Using this option might improve performance at the cost of losing data, use with care.</p> </dd> 
+<dt><b>script-chrootless</b>:</dt> 
+<dd>Run maintainer scripts without <b><a href="/docs/linux/man/2-chroot/">chroot</a></b>(2)ing into <b>instdir</b> even if the package does not support this mode of operation (since dpkg 1.18.5). <p><b>Warning</b>: This can destroy your host system, use with extreme care.</p> </dd> 
+<dt><b>architecture</b>:</dt> 
+<dd>Process even packages with wrong or no architecture.</dd> 
+<dt><b>bad-version</b>:</dt> 
+<dd>Process even packages with wrong versions (since dpkg 1.16.1).</dd> 
+<dt><b>bad-path</b>:</dt> 
+<dd><b>PATH</b> is missing important programs, so problems are likely.</dd> 
+<dt><b>not-root</b>:</dt> 
+<dd>Try to (de)install things even when not root.</dd> 
+<dt><b>bad-verify</b>:</dt> 
+<dd>Install a package even if it fails authenticity check.</dd>
+</dl> 
+<dl> 
+<dt><b>--ignore-depends</b>=<i>package</i>,...</dt> 
+<dd>Ignore dependency-checking for specified packages (actually, checking is performed, but only warnings about conflicts are given, nothing else). This affects the <b>Pre-Depends</b>, <b>Depends</b> and <b>Breaks</b> fields.</dd> 
+<dt><b>--no-act</b>, <b>--dry-run</b>, <b>--simulate</b></dt> 
+<dd>Do everything which is supposed to be done, but don't write any changes. This is used to see what would happen with the specified command, without actually modifying anything. <p>Be sure to give <b>--no-act</b> before the command-parameter, or you might end up with undesirable results (e.g. <b>dpkg --purge foo --no-act</b> will first purge package “foo” and then try to purge package ”--no-act”, even though you probably expected it to actually do nothing).</p> </dd> 
+<dt><b>-R</b>, <b>--recursive</b></dt> 
+<dd>Recursively handle all regular files matching pattern <b>*.deb</b> found at specified directories and all of its subdirectories. This can be used with <b>-i</b>, <b>-A</b>, <b>--install</b>, <b>--unpack</b> and <b>--record-avail</b> commands.</dd> 
+<dt><b>-G</b></dt> 
+<dd>Don't install a package if a newer version of the same package is already installed. This is an alias of <b>--refuse-downgrade</b>.</dd> 
+<dt><b>--admindir=</b><i>directory</i></dt> 
+<dd>Set the administrative directory to <i>directory</i>. This directory contains many files that give information about status of installed or uninstalled packages, etc. Defaults to «<i>/var/lib/dpkg</i>» if <b>DPKG_ADMINDIR</b> has not been set.</dd> 
+<dt><b>--instdir=</b><i>directory</i></dt> 
+<dd>Set the installation directory, which refers to the directory where packages are to be installed. <b>instdir</b> is also the directory passed to <b><a href="/docs/linux/man/2-chroot/">chroot</a></b>(2) before running package's installation scripts, which means that the scripts see <b>instdir</b> as a root directory. Defaults to «<i>/</i>» if <b>DPKG_ROOT</b> has not been set (since dpkg 1.21.10).</dd> 
+<dt><b>--root=</b><i>directory</i></dt> 
+<dd>Set the root directory to <b>directory</b>, which sets the installation directory to «<i>directory</i>» and the administrative directory to «<i>directory</i><b>/var/lib/dpkg</b>» if <b>DPKG_ROOT</b> has not been set (since dpkg 1.21.10).</dd> 
+<dt><b>-O</b>, <b>--selected-only</b></dt> 
+<dd>Only process the packages that are selected for installation. The actual marking is done with <b>dselect</b> or by <b>dpkg</b>, when it handles packages. For example, when a package is removed, it will be marked selected for deinstallation.</dd> 
+<dt><b>-E</b>, <b>--skip-same-version</b></dt> 
+<dd>Don't install the package if the same version and architecture of the package is already installed. <p>Since dpkg 1.21.10, the architecture is also taken into account, which makes it possible to cross-grade packages or install additional co-installable instances with the same version, but different architecture.</p> </dd> 
+<dt><b>--pre-invoke=</b><i>command</i></dt> 
+ 
+<dt><b>--post-invoke=</b><i>command</i></dt> 
+<dd>Set an invoke hook <i>command</i> to be run via “sh -c” before or after the <b>dpkg</b> run for the <i>unpack</i>, <i>configure</i>, <i>install</i>, <i>triggers-only</i>, <i>remove</i> and <i>purge</i> actions (since dpkg 1.15.4), and <i>add-architecture</i> and <i>remove-architecture</i> actions (since dpkg 1.17.19). This option can be specified multiple times. The order the options are specified is preserved, with the ones from the configuration files taking precedence. The environment variable <b>DPKG_HOOK_ACTION</b> is set for the hooks to the current <b>dpkg</b> action. <p>The invoke hooks are not executed when <b>--no-act</b> is specified, or when running as non-root without <b>--force-not-root</b>.</p> <p><b>Note</b>: Front-ends might call <b>dpkg</b> several times per invocation, which might run the hooks more times than expected.</p> </dd> 
+<dt><b>--path-exclude=</b><i>glob-pattern</i></dt> 
+ 
+<dt><b>--path-include=</b><i>glob-pattern</i></dt> 
+<dd>Set <i>glob-pattern</i> as a path filter, either by excluding or re-including previously excluded paths matching the specified patterns during install (since dpkg 1.15.8). <p><b>Warning</b>: Take into account that depending on the excluded paths you might completely break your system, use with caution.</p> <p>The glob patterns use the same wildcards used in the shell, were ‘*’ matches any sequence of characters, including the empty string and also ‘/’. For example, «<i>/usr/*/READ*</i>» matches «<i>/usr/share/doc/package/README</i>». As usual, ‘?’ matches any single character (again, including ‘/’). And ‘[’ starts a character class, which can contain a list of characters, ranges and complementations. See <b><a href="/docs/linux/man/7-glob/">glob</a></b>(7) for detailed information about globbing. <b>Note</b>: The current implementation might re-include more directories and symlinks than needed, in particular when there is a more specific re-inclusion, to be on the safe side and avoid possible unpack failures; future work might fix this.</p> <p>This can be used to remove all paths except some particular ones; a typical case is:</p>  <pre> --path-exclude=/usr/share/doc/*
  --path-include=/usr/share/doc/*/copyright
-</pre>
-<p> to remove all documentation files except the copyright files. </p>
-<p> These two options can be specified multiple times, and interleaved with each other. Both are processed in the given order, with the last rule that matches a file name making the decision. </p>
-<p> The filters are applied when unpacking the binary packages, and as such only have knowledge of the type of object currently being filtered (e.g. a normal file or a directory) and have not visibility of what objects will come next. Because these filters have side effects (in contrast to <code><a href="/docs/linux/man/1-find/">find</a></code>(1) filters), excluding an exact pathname that happens to be a directory object like <i>/usr/share/doc</i> will not have the desired result, and only that pathname will be excluded (which could be automatically reincluded if the code sees the need). Any subsequent files contained within that directory will fail to unpack. </p>
-<p> Hint: make sure the globs are not expanded by your shell.</p>
-<dt><code>--verify-format</code> <i>format-name</i></dt>
-<dd> Sets the output format for the <code>--verify</code> command (since dpkg 1.17.2). </dd>
-<p> The only currently supported output format is <code>rpm</code>, which consists of a line for every path that failed any check. These lines have the following format: </p>
-<p>&nbsp;<code>missing&nbsp;&nbsp;</code>&nbsp;[<code>c</code>]&nbsp;<i>pathname</i>&nbsp;[<code>(</code><i>error-message</i><code>)</code>]<br/>
-&nbsp;<code>??5??????</code>&nbsp;[<code>c</code>]&nbsp;<i>pathname</i> </p>
-<p> The first 9 characters are used to report the checks result, either a literal <code>missing</code> when the file is not present or its metadata cannot be fetched, or one of the following special characters that report the result for each check:</p>
-<dl>
-<dl>
-<dt>&#8216;<code>?</code>&#8216;</dt>
-<dd> Implies the check could not be done (lack of support, file permissions, etc).</dd>
-<dt>&#8216;<code>.</code>&#8216;</dt>
-<dd> Implies the check passed.</dd>
-<dt>&#8216;<i>A-Za-z0-9</i>&#8216;</dt>
-<dd> Implies a specific check failed. The following positions and alphanumeric characters are currently supported:</dd>
-<dl>
-<dl>
-<dt>1 &#8216;<code>?</code>&#8216;</dt>
-<dd> These checks are currently not supported, will always be &#8216;<code>?</code>&#8216;.</dd>
-<dt>2 &#8216;<code>M</code>&#8216;</dt>
-<dd> The file mode check failed (since dpkg 1.21.0). Because pathname metadata is currently not tracked, this check can only be partially emulated via a very simple heuristic for pathnames that have a known digest, which implies they should be regular files, where the check will fail if the pathname is not a regular file on the filesystem. This check will currently never succeed as it does not have enough information available.</dd>
-<dt>3 &#8216;<code>5</code>&#8216;</dt>
-<dd> The digest check failed, which means the file contents have changed.</dd>
-<dt>4-9 &#8216;<code>?</code>&#8216;</dt>
-<dd> These checks are currently not supported, will always be &#8216;<code>?</code>&#8216;.</dd></dl>
+    </pre> <p>to remove all documentation files except the copyright files.</p> <p>These two options can be specified multiple times, and interleaved with each other. Both are processed in the given order, with the last rule that matches a file name making the decision.</p> <p>The filters are applied when unpacking the binary packages, and as such only have knowledge of the type of object currently being filtered (e.g. a normal file or a directory) and have not visibility of what objects will come next. Because these filters have side effects (in contrast to <b><a href="/docs/linux/man/1-find/">find</a></b>(1) filters), excluding an exact pathname that happens to be a directory object like <i>/usr/share/doc</i> will not have the desired result, and only that pathname will be excluded (which could be automatically reincluded if the code sees the need). Any subsequent files contained within that directory will fail to unpack.</p> <p><b>Hint</b>: make sure the globs are not expanded by your shell.</p> </dd> 
+<dt><b>--verify-format</b> <i>format-name</i></dt> 
+<dd>Sets the output format for the <b>--verify</b> command (since dpkg 1.17.2). <p>The only currently supported output format is <b>rpm</b>, which consists of a line for every path that failed any check. These lines have the following format:</p>  <p> <br/> <b>missing </b> [<b>c</b>] <i>pathname</i> [<b>(</b><i>error-message</i><b>)</b>] <br/> <b>?M5??????</b> [<b>c</b>] <i>pathname</i></p> <p>The first 9 characters are used to report the checks result, either a literal <b>missing</b> when the file is not present or its metadata cannot be fetched, or one of the following special characters that report the result for each check:</p> </dd>
+</dl> <dl> 
+<dt>‘<b>?</b>’</dt> 
+<dd>Implies the check could not be done (lack of support, file permissions, etc).</dd> 
+<dt>‘<b>.</b>’</dt> 
+<dd>Implies the check passed.</dd> 
+<dt>‘<i>A-Za-z0-9</i>’</dt> 
+<dd>Implies a specific check failed. The following positions and alphanumeric characters are currently supported:</dd>
+</dl> <dl> 
+<dt>1 ‘<b>?</b>’</dt> 
+<dd>These checks are currently not supported, will always be ‘<b>?</b>’.</dd> 
+<dt>2 ‘<b>M</b>’</dt> 
+<dd>The file mode check failed (since dpkg 1.21.0). Because pathname metadata is currently not tracked, this check can only be partially emulated via a very simple heuristic for pathnames that have a known digest, which implies they should be regular files, where the check will fail if the pathname is not a regular file on the filesystem. This check will currently never succeed as it does not have enough information available.</dd> 
+<dt>3 ‘<b>5</b>’</dt> 
+<dd>The digest check failed, which means the file contents have changed. This is only an integrity check and should not be considered as any kind of security verification.</dd> 
+<dt>4-9 ‘<b>?</b>’</dt> 
+<dd>These checks are currently not supported, will always be ‘<b>?</b>’.</dd>
+</dl>  <p>The line is followed by a space and an attribute character. The following attribute character is supported:</p>
+<dl> 
+<dt>‘<b>c</b>’</dt> 
+<dd>The pathname is a conffile.</dd>
+</dl> <p>Finally followed by another space and the pathname.</p>
+<p>In case the entry was of the <b>missing</b> type, and the file was not actually present on the filesystem, then the line is followed by a space and the error message enclosed within parenthesis.</p> <dl> 
+<dt><b>--status-fd</b> <i>n</i></dt> 
+<dd>Send machine-readable package status and progress information to file descriptor <i>n</i>. This option can be specified multiple times. The information is generally one record per line, in one of the following forms:</dd>
+</dl> <dl> 
+<dt><b>status:</b> <i>package</i><b>:</b> <i>status</i></dt> 
+<dd>Package status changed; <i>status</i> is as in the status file.</dd> 
+<dt><b>status:</b> <i>package</i> <b>: error :</b> <i>extended-error-message</i></dt> 
+<dd>An error occurred. Any possible newlines in <i>extended-error-message</i> will be converted to spaces before output.</dd> 
+<dt><b>status:</b> <i>file</i> <b>: conffile-prompt : '</b><i>real-old</i><b>' '</b><i>real-new</i><b>'</b> <i>useredited</i> <i>distedited</i></dt> 
+<dd>User is being asked a conffile question.</dd> 
+<dt><b>processing:</b> <i>stage</i><b>:</b> <i>package</i></dt> 
+<dd>Sent just before a processing stage starts. <i>stage</i> is one of <b>upgrade</b>, <b>install</b> (both sent before unpacking), <b>configure</b>, <b>trigproc</b>, <b>disappear</b>, <b>remove</b>, <b>purge</b>.</dd>
+</dl> 
+<dl> 
+<dt><b>--status-logger</b>=<i>command</i></dt> 
+<dd>Send machine-readable package status and progress information to the shell <i>command</i>'s standard input, to be run via “sh -c” (since dpkg 1.16.0). This option can be specified multiple times. The output format used is the same as in <b>--status-fd</b>. <p>The status loggers are not executed when <b>--no-act</b> is specified, or when running as non-root without <b>--force-not-root</b>.</p> </dd> 
+<dt><b>--log=</b><i>filename</i></dt> 
+<dd>Log status change updates and actions to <i>filename</i>, instead of the default <i>/var/log/dpkg.log</i>. If this option is given multiple times, the last filename is used. Log messages are of the form:</dd>
+</dl> <dl> 
+<dt>YYYY-MM-DD HH:MM:SS <b>startup</b> <i>type</i> <i>command</i></dt> 
+<dd>For each dpkg invocation where <i>type</i> is <b>archives</b> (with a <i>command</i> of <b>unpack</b> or <b>install</b>) or <b>packages</b> (with a <i>command</i> of <b>configure</b>, <b>triggers-only</b>, <b>remove</b> or <b>purge</b>).</dd> 
+<dt>YYYY-MM-DD HH:MM:SS <b>status</b> <i>state</i> <i>pkg</i> <i>installed-version</i></dt> 
+<dd>For status change updates.</dd> 
+<dt>YYYY-MM-DD HH:MM:SS <i>action</i> <i>pkg</i> <i>installed-version</i> <i>available-version</i></dt> 
+<dd>For actions where <i>action</i> is one of <b>install</b>, <b>upgrade</b>, <b>configure</b>, <b>trigproc</b>, <b>disappear</b>, <b>remove</b> or <b>purge</b>.</dd> 
+<dt>YYYY-MM-DD HH:MM:SS <b>conffile</b> <i>filename</i> <i>decision</i></dt> 
+<dd>For conffile changes where <i>decision</i> is either <b>install</b> or <b>keep</b>.</dd>
+</dl> 
+<dl> 
+<dt><b>--robot</b></dt> 
+<dd>Use a machine-readable output format. This provides an interface for programs that need to parse the output of some of the commands that do not otherwise emit a machine-readable output format. No localization will be used, and the output will be modified to make it easier to parse. <p>The only currently supported command is <b>--version</b>.</p> </dd> 
+<dt><b>--no-pager</b></dt> 
+<dd>Disables the use of any pager when showing information (since dpkg 1.19.2).</dd> 
+<dt><b>--no-debsig</b></dt> 
+<dd>Do not try to verify package signatures.</dd> 
+<dt><b>--no-triggers</b></dt> 
+<dd>Do not run any triggers in this run (since dpkg 1.14.17), but activations will still be recorded. If used with <b>--configure</b> <i>package</i> or <b>--triggers-only</b> <i>package</i> then the named package postinst will still be run even if only a triggers run is needed. Use of this option may leave packages in the improper <b>triggers-awaited</b> and <b>triggers-pending</b> states. This can be fixed later by running: <b>dpkg --configure --pending</b>.</dd> 
+<dt><b>--triggers</b></dt> 
+<dd>Cancels a previous <b>--no-triggers</b> (since dpkg 1.14.17).</dd>
+</dl> <h2>EXIT STATUS</h2>
+<dl> 
+<dt><b>0</b></dt> 
+<dd>The requested command was successfully performed. Or a check or assertion command returned true.</dd> 
+<dt><b>1</b></dt> 
+<dd>A check or assertion command returned false.</dd> 
+<dt><b>2</b></dt> 
+<dd>Fatal or unrecoverable error due to invalid command-line usage, or interactions with the system, such as accesses to the database, memory allocations, etc.</dd>
+</dl> <h2>ENVIRONMENT</h2> <h3>External environment</h3>
+<dl> 
+<dt><b>PATH</b></dt> 
+<dd>This variable is expected to be defined in the environment and point to the system paths where several required programs are to be found. If it's not set or the programs are not found, <b>dpkg</b> will abort.</dd> 
+<dt><b>HOME</b></dt> 
+<dd>If set, <b>dpkg</b> will use it as the directory from which to read the user specific configuration file.</dd> 
+<dt><b>TMPDIR</b></dt> 
+<dd>If set, <b>dpkg</b> will use it as the directory in which to create temporary files and directories.</dd> 
+<dt><b>SHELL</b></dt> 
+<dd>The program <b>dpkg</b> will execute when starting a new interactive shell, or when spawning a command via a shell.</dd> 
+<dt><b>PAGER</b></dt> 
+ 
+<dt><b>DPKG_PAGER</b></dt> 
+<dd>The program <b>dpkg</b> will execute when running a pager, which will be executed with «<b>$SHELL</b><b> -c</b>», for example when displaying the conffile differences. If <b>SHELL</b> is not set, «<b>sh</b>» will be used instead. <p>The <b>DPKG_PAGER</b> overrides the <b>PAGER</b> environment variable (since dpkg 1.19.2). If none of the programs pointed by <b>DPKG_PAGER</b> or <b>PAGER</b> are present, the following programs will be tried in order (since dpkg 1.22.12): the default pager <b>pager</b>, then <b><a href="/docs/linux/man/1-less/">less</a></b>(1), <b><a href="/docs/linux/man/1-more/">more</a></b>(1), and finally <b><a href="/docs/linux/man/1-cat/">cat</a></b>(1).</p> </dd> 
+<dt><b>DPKG_COLORS</b></dt> 
+<dd>Sets the color mode (since dpkg 1.18.5). The currently accepted values are: <b>auto</b> (default), <b>always</b> and <b>never</b>.</dd> 
+<dt><b>DPKG_NLS</b></dt> 
+<dd>If set, it will be used to decide whether to activate Native Language Support, also known as internationalization (or i18n) support (since dpkg 1.22.7). The accepted values are: <b>0</b> and <b>1</b> (default).</dd> 
+<dt><b>DPKG_DEBUG</b></dt> 
+<dd>Sets the debug mask (since dpkg 1.21.10) from an octal value. The currently accepted flags are described in the <b>--debug</b> option.</dd> 
+<dt><b>DPKG_FORCE</b></dt> 
+<dd>Sets the force flags (since dpkg 1.19.5). When this variable is present, no built-in force defaults will be applied. If the variable is present but empty, all force flags will be disabled.</dd> 
+<dt><b>DPKG_ROOT</b></dt> 
+<dd>If set and the <b>--instdir</b> or <b>--root</b> options have not been specified, it will be used as the filesystem root directory (since dpkg 1.21.10).</dd> 
+<dt><b>DPKG_ADMINDIR</b></dt> 
+<dd>If set and the <b>--admindir</b> or <b>--root</b> options have not been specified, it will be used as the <b>dpkg</b> administrative directory (since dpkg 1.20.0).</dd> 
+<dt><b>DPKG_FRONTEND_LOCKED</b></dt> 
+<dd>Set by a package manager frontend to notify dpkg that it should not acquire the frontend lock (since dpkg 1.19.1).</dd> 
+<dt><b>DPKG_PATH_PASSWD</b></dt> 
+<dd>Sets the pathname for the system <i>passwd</i> file. This path is relative to the <b>--root</b> directory. The default is <i>/etc/passwd</i>. <p>Since dpkg 1.22.16.</p> </dd> 
+<dt><b>DPKG_PATH_GROUP</b></dt> 
+<dd>Sets the pathname for the system <i>group</i> file. This path is relative to the <b>--root</b> directory. The default is <i>/etc/group</i>. <p>Since dpkg 1.22.16.</p> </dd>
+</dl> <h3>Internal environment</h3>
+<dl> 
+<dt><b>LESS</b></dt> 
+<dd>Defined by <b>dpkg</b> to “<b>-FRSXMQ</b>”, if not already set, when spawning a pager (since dpkg 1.19.2). To change the default behavior, this variable can be preset to some other value including an empty string, or the <b>PAGER</b> or <b>DPKG_PAGER</b> variables can be set to disable specific options with «<b>-+</b>», for example <b>DPKG_PAGER=&quot;less -+F&quot;</b>.</dd> 
+<dt><b>DPKG_ROOT</b></dt> 
+<dd>Defined by <b>dpkg</b> on the maintainer script environment to indicate which installation to act on (since dpkg 1.18.5). The value is intended to be prepended to any path maintainer scripts operate on. During normal operation, this variable is empty. When installing packages into a different <b>instdir</b>, <b>dpkg</b> normally invokes maintainer scripts using <b><a href="/docs/linux/man/2-chroot/">chroot</a></b>(2) and leaves this variable empty, but if <b>--force-script-chrootless</b> is specified then the <b><a href="/docs/linux/man/2-chroot/">chroot</a></b>(2) call is skipped and this variable is set to <b>instdir</b> (which will be non-empty).</dd> 
+<dt><b>DPKG_ADMINDIR</b></dt> 
+<dd>Defined by <b>dpkg</b> on the maintainer script environment to indicate the <b>dpkg</b> administrative directory to use (since dpkg 1.16.0). This variable is always set to the current <b>--admindir</b> value.</dd> 
+<dt><b>DPKG_FORCE</b></dt> 
+<dd>Defined by <b>dpkg</b> on the subprocesses environment to all the currently enabled force option names separated by commas (since dpkg 1.19.5).</dd> 
+<dt><b>DPKG_SHELL_REASON</b></dt> 
+<dd>Defined by <b>dpkg</b> on the shell spawned on the conffile prompt to examine the situation (since dpkg 1.15.6). Current valid value: <b>conffile-prompt</b>.</dd> 
+<dt><b>DPKG_CONFFILE_OLD</b></dt> 
+<dd>Defined by <b>dpkg</b> on the shell spawned on the conffile prompt to examine the situation (since dpkg 1.15.6). Contains the path to the old conffile.</dd> 
+<dt><b>DPKG_CONFFILE_NEW</b></dt> 
+<dd>Defined by <b>dpkg</b> on the shell spawned on the conffile prompt to examine the situation (since dpkg 1.15.6). Contains the path to the new conffile.</dd> 
+<dt><b>DPKG_HOOK_ACTION</b></dt> 
+<dd>Defined by <b>dpkg</b> on the shell spawned when executing a hook action (since dpkg 1.15.4). Contains the current <b>dpkg</b> action.</dd> 
+<dt><b>DPKG_RUNNING_VERSION</b></dt> 
+<dd>Defined by <b>dpkg</b> on the maintainer script environment to the version of the currently running <b>dpkg</b> instance (since dpkg 1.14.17).</dd> 
+<dt><b>DPKG_MAINTSCRIPT_PACKAGE</b></dt> 
+<dd>Defined by <b>dpkg</b> on the maintainer script environment to the (non-arch-qualified) package name being handled (since dpkg 1.14.17).</dd> 
+<dt><b>DPKG_MAINTSCRIPT_PACKAGE_REFCOUNT</b></dt> 
+<dd>Defined by <b>dpkg</b> on the maintainer script environment to the package reference count, i.e. the number of package instances with a state greater than <b>not-installed</b> (since dpkg 1.17.2).</dd> 
+<dt><b>DPKG_MAINTSCRIPT_ARCH</b></dt> 
+<dd>Defined by <b>dpkg</b> on the maintainer script environment to the architecture the package got built for (since dpkg 1.15.4).</dd> 
+<dt><b>DPKG_MAINTSCRIPT_NAME</b></dt> 
+<dd>Defined by <b>dpkg</b> on the maintainer script environment to the name of the script running, one of <b>preinst</b>, <b>postinst</b>, <b>prerm</b> or <b>postrm</b> (since dpkg 1.15.7).</dd> 
+<dt><b>DPKG_MAINTSCRIPT_DEBUG</b></dt> 
+<dd>Defined by <b>dpkg</b> on the maintainer script environment to a value (‘<b>0</b>’ or ‘<b>1</b>’) noting whether debugging has been requested (with the <b>--debug</b> option) for the maintainer scripts (since dpkg 1.18.4).</dd>
+</dl> <h2>FILES</h2>
+<dl> 
+<dt><i>/etc/dpkg/dpkg.cfg.d/[0-9a-zA-Z_-]*</i></dt> 
+<dd>Configuration fragment files (since dpkg 1.15.4).</dd> 
+<dt><i>/etc/dpkg/dpkg.cfg</i></dt> 
+<dd>Configuration file with default options.</dd> 
+<dt><i>/var/log/dpkg.log</i></dt> 
+<dd>Default log file (see <i>/etc/dpkg/dpkg.cfg</i> and option <b>--log</b>).</dd>
 </dl>
-<dl>
+<p>The other files listed below are in their default directories, see option <b>--admindir</b> to see how to change locations of these files.</p>
+<dl> 
+<dt><i>/var/lib/dpkg/available</i></dt> 
+<dd>List of available packages.</dd> 
+<dt><i>/var/lib/dpkg/status</i></dt> 
+<dd>Statuses of available packages. This file contains information about whether a package is marked for removing or not, whether it is installed or not, etc. See section &quot;INFORMATION ABOUT PACKAGES&quot; for more info. <p>The status file is backed up daily in <i>/var/backups</i>. It can be useful if it's lost or corrupted due to filesystems troubles.</p> </dd>
 </dl>
-</dl>
-</dl>
-<dl>
-<dd>
-<p> The line is followed by a space and an attribute character. The following attribute character is supported:</p>
-</dd><dl>
-<dt>&#8216;<code>c</code>&#8216;</dt>
-<dd> The pathname is a conffile.</dd></dl>
-</dl>
-<dl>
-<dd>
-<p> Finally followed by another space and the pathname. </p>
-<p> In case the entry was of the <code>missing</code> type, and the file was not actually present on the filesystem, then the line is followed by a space and the error message enclosed within parenthesis.</dd></dl>
-<dt><code>--status-fd</code> <i>n</i></dt>
-<dd> Send machine-readable package status and progress information to file descriptor <i>n</i>. This option can be specified multiple times. The information is generally one record per line, in one of the following forms:</dd>
-<dl>
-<dl>
-<dt><code>status:</code> <i>package</i><code>:</code> <i>status</i></dt>
-<dd> Package status changed; <i>status</i> is as in the status file.</dd>
-<dt><code>status:</code> <i>package</i> <code>: error :</code> <i>extended-error-message</i></dt>
-<dd> An error occurred. Any possible newlines in <i>extended-error-message</i> will be converted to spaces before output.</dd>
-<dt><code>status:</code> <i>file</i> <code>: conffile-prompt : &#8216;</code><i>real-old</i><code>&#8216; &#8216;</code><i>real-new</i><code>&#8216;</code> <i>useredited</i> <i>distedited</i></dt>
-<dd> User is being asked a conffile question.</dd>
-<dt><code>processing:</code> <i>stage</i><code>:</code> <i>package</i></dt>
-<dd> Sent just before a processing stage starts. <i>stage</i> is one of <code>upgrade</code>, <code>install</code> (both sent before unpacking), <code>configure</code>, <code>trigproc</code>, <code>disappear</code>, <code>remove</code>, <code>purge</code>.</dd></dl>
-</dl>
-<dl>
-</dl>
-<dt><code>--status-logger</code>=<i>command</i></dt>
-<dd> Send machine-readable package status and progress information to the shell <i>command</i>&#8216;s standard input, to be run via &#8220;sh -c&#8221; (since dpkg 1.16.0). This option can be specified multiple times. The output format used is the same as in <code>--status-fd</code>.</dd>
-<dt><code>--log=</code><i>filename</i></dt>
-<dd> Log status change updates and actions to <i>filename</i>, instead of the default <i>/var/log/dpkg.log</i>. If this option is given multiple times, the last filename is used. Log messages are of the form:</dd>
-<dl>
-<dl>
-<dt>YYYY-MM-DD HH:MM:SS <code>startup</code> <i>type</i> <i>command</i></dt>
-<dd> For each dpkg invocation where <i>type</i> is <code>archives</code> (with a <i>command</i> of <code>unpack</code> or <code>install</code>) or <code>packages</code> (with a <i>command</i> of <code>configure</code>, <code>triggers-only</code>, <code>remove</code> or <code>purge</code>).</dd>
-<dt>YYYY-MM-DD HH:MM:SS <code>status</code> <i>state</i> <i>pkg</i> <i>installed-version</i></dt>
-<dd> For status change updates.</dd>
-<dt>YYYY-MM-DD HH:MM:SS <i>action</i> <i>pkg</i> <i>installed-version</i> <i>available-version</i></dt>
-<dd> For actions where <i>action</i> is one of <code>install</code>, <code>upgrade</code>, <code>configure</code>, <code>trigproc</code>, <code>disappear</code>, <code>remove</code> or <code>purge</code>.</dd>
-<dt>YYYY-MM-DD HH:MM:SS <code>conffile</code> <i>filename</i> <i>decision</i></dt>
-<dd> For conffile changes where <i>decision</i> is either <code>install</code> or <code>keep</code>.</dd></dl>
-</dl>
-<dl>
-</dl>
-<dt><code>--robot</code></dt>
-<dd> Use a machine-readable output format. This provides an interface for programs that need to parse the output of some of the commands that do not otherwise emit a machine-readable output format. No localization will be used, and the output will be modified to make it easier to parse. </dd>
-<p> The only currently supported command is <code>--version</code>.</p>
-<dt><code>--no-pager</code></dt>
-<dd> Disables the use of any pager when showing information (since dpkg 1.19.2).</dd>
-<dt><code>--no-debsig</code></dt>
-<dd> Do not try to verify package signatures.</dd>
-<dt><code>--no-triggers</code></dt>
-<dd> Do not run any triggers in this run (since dpkg 1.14.17), but activations will still be recorded. If used with <code>--configure</code> <i>package</i> or <code>--triggers-only</code> <i>package</i> then the named package postinst will still be run even if only a triggers run is needed. Use of this option may leave packages in the improper <code>triggers-awaited</code> and <code>triggers-pending</code> states. This can be fixed later by running: <code>dpkg --configure --pending</code>.</dd>
-<dt><code>--triggers</code></dt>
-<dd> Cancels a previous <code>--no-triggers</code> (since dpkg 1.14.17).</dd></dl>
-<h2>EXIT STATUS</h2>
-<dl>
-<dt><code>0</code></dt>
-<dd> The requested action was successfully performed. Or a check or assertion command returned true.</dd>
-<dt><code>1</code></dt>
-<dd> A check or assertion command returned false.</dd>
-<dt><code>2</code></dt>
-<dd> Fatal or unrecoverable error due to invalid command-line usage, or interactions with the system, such as accesses to the database, memory allocations, etc.</dd></dl>
-<h2>ENVIRONMENT</h2>
-<h3>External environment</h3>
-<dl>
-<dt><code>PATH</code></dt>
-<dd> This variable is expected to be defined in the environment and point to the system paths where several required programs are to be found. If it&#8217;s not set or the programs are not found, <code>dpkg</code> will abort.</dd>
-<dt><code>HOME</code></dt>
-<dd> If set, <code>dpkg</code> will use it as the directory from which to read the user specific configuration file.</dd>
-<dt><code>TMPDIR</code></dt>
-<dd> If set, <code>dpkg</code> will use it as the directory in which to create temporary files and directories.</dd>
-<dt><code>SHELL</code></dt>
-<dd> The program <code>dpkg</code> will execute when starting a new interactive shell, or when spawning a command via a shell.</dd>
-<dt><code>PAGER</code></dt>
-<dt><code>DPKG_PAGER</code></dt>
-<dd> The program <code>dpkg</code> will execute when running a pager, which will be executed with &laquo;$SHELL<code> -c</code>&raquo;, for example when displaying the conffile differences. If <code>SHELL</code> is not set, &laquo;<code>sh</code>&raquo; will be used instead. The <code>DPKG_PAGER</code> overrides the <code>PAGER</code> environment variable (since dpkg 1.19.2).</dd>
-<dt><code>DPKG_COLORS</code></dt>
-<dd> Sets the color mode (since dpkg 1.18.5). The currently accepted values are: <code>auto</code> (default), <code>always</code> and <code>never</code>.</dd>
-<dt><code>DPKG_FORCE</code></dt>
-<dd> Sets the force flags (since dpkg 1.19.5). When this variable is present, no built-in force defaults will be applied. If the variable is present but empty, all force flags will be disabled.</dd>
-<dt><code>DPKG_ADMINDIR</code></dt>
-<dd> If set and the <code>--admindir</code> or <code>--root</code> options have not been specified, it will be used as the <code>dpkg</code> administrative directory (since dpkg 1.20.0).</dd>
-<dt><code>DPKG_FRONTEND_LOCKED</code></dt>
-<dd> Set by a package manager frontend to notify dpkg that it should not acquire the frontend lock (since dpkg 1.19.1).</dd></dl>
-<h3>Internal environment</h3>
-<dl>
-<dt><code>LESS</code></dt>
-<dd> Defined by <code>dpkg</code> to &#8220;<code>-FRSXMQ</code>&#8220;, if not already set, when spawning a pager (since dpkg 1.19.2). To change the default behavior, this variable can be preset to some other value including an empty string, or the <code>PAGER</code> or <code>DPKG_PAGER</code> variables can be set to disable specific options with &laquo;<code>-+</code>&raquo;, for example <code>DPKG_PAGER=&#8220;less -+F&#8221;</code>.</dd>
-<dt><code>DPKG_ROOT</code></dt>
-<dd> Defined by <code>dpkg</code> on the maintainer script environment to indicate which installation to act on (since dpkg 1.18.5). The value is intended to be prepended to any path maintainer scripts operate on. During normal operation, this variable is empty. When installing packages into a different <code>instdir</code>, <code>dpkg</code> normally invokes maintainer scripts using <code><a href="/docs/linux/man/2-chroot/">chroot</a></code>(2) and leaves this variable empty, but if <code>--force-script-chrootless</code> is specified then the <code><a href="/docs/linux/man/2-chroot/">chroot</a></code>(2) call is skipped and <code>instdir</code> is non-empty.</dd>
-<dt><code>DPKG_ADMINDIR</code></dt>
-<dd> Defined by <code>dpkg</code> on the maintainer script environment to indicate the <code>dpkg</code> administrative directory to use (since dpkg 1.16.0). This variable is always set to the current <code>--admindir</code> value.</dd>
-<dt><code>DPKG_FORCE</code></dt>
-<dd> Defined by <code>dpkg</code> on the subprocesses environment to all the currently enabled force option names separated by commas (since dpkg 1.19.5).</dd>
-<dt><code>DPKG_SHELL_REASON</code></dt>
-<dd> Defined by <code>dpkg</code> on the shell spawned on the conffile prompt to examine the situation (since dpkg 1.15.6). Current valid value: <code>conffile-prompt</code>.</dd>
-<dt><code>DPKG_CONFFILE_OLD</code></dt>
-<dd> Defined by <code>dpkg</code> on the shell spawned on the conffile prompt to examine the situation (since dpkg 1.15.6). Contains the path to the old conffile.</dd>
-<dt><code>DPKG_CONFFILE_NEW</code></dt>
-<dd> Defined by <code>dpkg</code> on the shell spawned on the conffile prompt to examine the situation (since dpkg 1.15.6). Contains the path to the new conffile.</dd>
-<dt><code>DPKG_HOOK_ACTION</code></dt>
-<dd> Defined by <code>dpkg</code> on the shell spawned when executing a hook action (since dpkg 1.15.4). Contains the current <code>dpkg</code> action.</dd>
-<dt><code>DPKG_RUNNING_VERSION</code></dt>
-<dd> Defined by <code>dpkg</code> on the maintainer script environment to the version of the currently running <code>dpkg</code> instance (since dpkg 1.14.17).</dd>
-<dt><code>DPKG_MAINTSCRIPT_PACKAGE</code></dt>
-<dd> Defined by <code>dpkg</code> on the maintainer script environment to the (non-arch-qualified) package name being handled (since dpkg 1.14.17).</dd>
-<dt><code>DPKG_MAINTSCRIPT_PACKAGE_REFCOUNT</code></dt>
-<dd> Defined by <code>dpkg</code> on the maintainer script environment to the package reference count, i.e. the number of package instances with a state greater than <code>not-installed</code> (since dpkg 1.17.2).</dd>
-<dt><code>DPKG_MAINTSCRIPT_ARCH</code></dt>
-<dd> Defined by <code>dpkg</code> on the maintainer script environment to the architecture the package got built for (since dpkg 1.15.4).</dd>
-<dt><code>DPKG_MAINTSCRIPT_NAME</code></dt>
-<dd> Defined by <code>dpkg</code> on the maintainer script environment to the name of the script running, one of <code>preinst</code>, <code>postinst</code>, <code>prerm</code> or <code>postrm</code> (since dpkg 1.15.7).</dd>
-<dt><code>DPKG_MAINTSCRIPT_DEBUG</code></dt>
-<dd> Defined by <code>dpkg</code> on the maintainer script environment to a value (&#8216;<code>0</code>&#8216; or &#8216;<code>1</code>&#8216;) noting whether debugging has been requested (with the <code>--debug</code> option) for the maintainer scripts (since dpkg 1.18.4).</dd></dl>
-<h2>FILES</h2>
-<dl>
-<dt><i>/etc/dpkg/dpkg.cfg.d/[0-9a-zA-Z_-]*</i></dt>
-<dd> Configuration fragment files (since dpkg 1.15.4).</dd>
-<dt><i>/etc/dpkg/dpkg.cfg</i></dt>
-<dd> Configuration file with default options.</dd>
-<dt><i>/var/log/dpkg.log</i></dt>
-<dd> Default log file (see <i>/etc/dpkg/dpkg.cfg</i> and option <code>--log</code>).</dd></dl>
-<p> The other files listed below are in their default directories, see option <code>--admindir</code> to see how to change locations of these files.</p>
-<dl>
-<dt><i>/var/lib/dpkg/available</i></dt>
-<dd> List of available packages.</dd>
-<dt><i>/var/lib/dpkg/status</i></dt>
-<dd> Statuses of available packages. This file contains information about whether a package is marked for removing or not, whether it is installed or not, etc. See section <code>INFORMATION ABOUT PACKAGES</code> for more info. </dd>
-<p> The status file is backed up daily in <i>/var/backups</i>. It can be useful if it&#8217;s lost or corrupted due to filesystems troubles.</dl>
-<p> The format and contents of a binary package are described in <code><a href="/docs/linux/man/5-deb/">deb</a></code>(5).</p>
-<h2>BUGS</h2>
-<p> <code>--no-act</code> usually gives less information than might be helpful.</p>
-<h2>EXAMPLES</h2>
-<p> To list installed packages related to the editor <code><a href="/docs/linux/man/1-vi/">vi</a></code>(1) (note that <code>dpkg-query</code> does not load the <i>available</i> file anymore by default, and the <code>dpkg-query</code> <code>--load-avail</code> option should be used instead for that): </p>
-<pre>
- dpkg -l '*vi*'
+<p>The format and contents of a binary package are described in <b><a href="/docs/linux/man/5-deb/">deb</a></b>(5).</p> <h3>Filesystem filenames</h3>
+<p>During unpacking and configuration <b>dpkg</b> uses various filenames for backup and rollback purposes. The following is a simplified explanation of how these filenames get used during package installation.</p>
+<dl> 
+<dt><i>*.dpkg-new</i></dt> 
+<dd>During unpack, <b>dpkg</b> extracts new filesystem objects into <i>pathname</i><b>.dpkg-new</b> (except for existing directories or symlinks to directories which get skipped), once that is done and after having performed backups of the old objects, the objects get renamed to <i>pathname</i>.</dd> 
+<dt><i>*.dpkg-tmp</i></dt> 
+<dd>During unpack, <b>dpkg</b> makes backups of the old filesystem objects into <i>pathname</i><b>.dpkg-tmp</b> after extracting the new objects. These backups are performed as either a rename for directories (but only if they switch file type), a new symlink copy for symlinks, or a hard link for any other filesystem object, except for conffiles which get no backups because they are processed at a later stage. <p>In case of needing to rollback, these backups get used to restore the previous contents of the objects. These get removed automatically after the installation is complete.</p> </dd> 
+<dt><i>*.dpkg-old</i></dt> 
+<dd>During configuration, when installing a new version, <b>dpkg</b> can make a backup of the previous modified conffile into <i>pathname</i><b>.dpkg-old</b>.</dd> 
+<dt><i>*.dpkg-dist</i></dt> 
+<dd>During configuration, when keeping the old version, <b>dpkg</b> can make a backup of the new unmodified conffile into <i>pathname</i><b>.dpkg-dist</b>.</dd>
+</dl> <h2>SECURITY</h2>
+<p>Any operation that needs write access to the database or the filesystem is considered a privileged operation that might allow root escalation. These operations must never be delegated to an untrusted user or be done on untrusted packages, as that might allow root access to the system.</p>
+<p>Some operations (such as package verification) might need root privileges to be able to access files on the filesystem that would otherwise be inaccessible due to restricted permissions, but should otherwise work normally and produce appropriate messages in those cases.</p>
+<p>Query operations should never require root, and delegating their execution to unprivileged users via some gain-root command can have security implications (such as privilege escalation), for example when a pager is automatically invoked by the tool.</p>
+<p>See also the <b>SECURITY</b> section of the <b><a href="/docs/linux/man/1-dpkg-deb/">dpkg-deb</a></b>(1) and <b><a href="/docs/linux/man/1-dpkg-split/">dpkg-split</a></b>(1) manual pages.</p> <h2>BUGS</h2>
+<p><b>--no-act</b> usually gives less information than might be helpful.</p> <h2>EXAMPLES</h2>
+<p>To list installed packages related to the editor <b><a href="/docs/linux/man/1-vi/">vi</a></b>(1) (note that <b>dpkg-query</b> does not load the <i>available</i> file anymore by default, and the <b>dpkg-query</b> <b>--load-avail</b> option should be used instead for that):</p>
+
+<pre> dpkg -l '*vi*'
 </pre>
-<p> To see the entries in <i>/var/lib/dpkg/available</i> of two packages: </p>
-<pre>
- dpkg --print-avail elvis vim | less
+<p>To see the entries in <i>/var/lib/dpkg/available</i> of two packages:</p>
+
+<pre> dpkg --print-avail vim neovim | less
 </pre>
-<p> To search the listing of packages yourself: </p>
-<pre>
- less /var/lib/dpkg/available
+<p>To search the listing of packages yourself:</p>
+
+<pre> dpkg --print-avail | less
 </pre>
-<p> To remove an installed elvis package: </p>
-<pre>
- dpkg -r elvis
+<p>To remove an installed neovim package:</p>
+
+<pre> dpkg -r neovim
 </pre>
-<p> To install a package, you first need to find it in an archive or CDROM. The <i>available</i> file shows that the vim package is in section <code>editors</code>: </p>
-<pre>
- cd /media/cdrom/pool/main/v/vim
- dpkg -i vim_4.5-3.deb
+<p>To install a package, you first need to find it in an archive or media disc. When using an archive based on a pool structure, knowing the archive area and the name of the package is enough to infer the pathname:</p>
+
+<pre> dpkg -i /media/bdrom/pool/main/v/vim/vim_9.0.2018-1_amd64.deb
 </pre>
-<p> To make a local copy of the package selection states: </p>
-<pre>
- dpkg --get-selections&gt; myselections
+<p>To make a local copy of the package selection states:</p>
+
+<pre> dpkg --get-selections &gt;myselections
 </pre>
-<p> You might transfer this file to another computer, and after having updated the <i>available</i> file there with your package manager frontend of choice (see &lt;<a rel="nofollow" href="https://wiki.debian.org/Teams/Dpkg/FAQ">https://wiki.debian.org/Teams/Dpkg/FAQ</a>&gt; for more details), for example: </p>
-<pre>
- apt-cache dumpavail | dpkg --merge-avail
+<p>You might transfer this file to another computer, and after having updated the <i>available</i> file there with your package manager frontend of choice (see &lt;https://wiki.debian.org/Teams/Dpkg/FAQ#set-selections&gt; for more details), for example:</p>
+
+<pre> apt-cache dumpavail | dpkg --merge-avail
 </pre>
-<p> or with dpkg 1.17.6 and earlier: </p>
-<pre>
- avail=$(mktemp)
- apt-cache dumpavail&gt; &quot;$avail&quot;
- dpkg --merge-avail &quot;$avail&quot;
- rm &quot;$avail&quot;
-</pre>
-<p> you can install it with: </p>
-<pre>
- dpkg --clear-selections
+<p>you can install it with:</p>
+
+<pre> dpkg --clear-selections
  dpkg --set-selections &lt;myselections
 </pre>
-<p> Note that this will not actually install or remove anything, but just set the selection state on the requested packages. You will need some other application to actually download and install the requested packages. For example, run <code>apt-get dselect-upgrade</code>. </p>
-<p> Ordinarily, you will find that <code><a href="/docs/linux/man/1-dselect/">dselect</a></code>(1) provides a more convenient way to modify the package selection states.</p>
-<h2>ADDITIONAL FUNCTIONALITY</h2>
-<p> Additional functionality can be gained by installing any of the following packages: <code>apt</code>, <code>aptitude</code> and <code>debsums</code>.</p>
-<h2>SEE ALSO</h2>
-<p> <code>aptitude</code>(8), <code><a href="/docs/linux/man/8-apt/">apt</a></code>(8), <code><a href="/docs/linux/man/1-dselect/">dselect</a></code>(1), <code><a href="/docs/linux/man/1-dpkg-deb/">dpkg-deb</a></code>(1), <code><a href="/docs/linux/man/1-dpkg-query/">dpkg-query</a></code>(1), <code><a href="/docs/linux/man/5-deb/">deb</a></code>(5), <code><a href="/docs/linux/man/5-deb-control/">deb-control</a></code>(5), <code><a href="/docs/linux/man/5-dpkg-cfg/">dpkg.cfg</a></code>(5), and <code><a href="/docs/linux/man/8-dpkg-reconfigure/">dpkg-reconfigure</a></code>(8).</p>
-<h2>AUTHORS</h2>
-<p> See <i>/usr/share/doc/dpkg/THANKS</i> for the list of people who have contributed to <code>dpkg</code>. </p>
+<p>Note that this will not actually install or remove anything, but just set the selection state on the requested packages. You will need some other application to actually download and install the requested packages. For example, run <b>apt-get dselect-upgrade</b>.</p>
+<p>Ordinarily, you will find that <b><a href="/docs/linux/man/1-dselect/">dselect</a></b>(1) provides a more convenient way to modify the package selection states.</p> <h2>ADDITIONAL FUNCTIONALITY</h2>
+<p>Additional functionality can be gained by installing any of the following packages: <b>apt</b>, <b>aptitude</b> and <b>debsig-verify</b>.</p> <h2>SEE ALSO</h2>
+<p><b>aptitude</b>(8), <b><a href="/docs/linux/man/8-apt/">apt</a></b>(8), <b><a href="/docs/linux/man/1-dselect/">dselect</a></b>(1), <b><a href="/docs/linux/man/1-dpkg-deb/">dpkg-deb</a></b>(1), <b><a href="/docs/linux/man/1-dpkg-query/">dpkg-query</a></b>(1), <b><a href="/docs/linux/man/5-deb/">deb</a></b>(5), <b><a href="/docs/linux/man/5-deb-control/">deb-control</a></b>(5), <b><a href="/docs/linux/man/5-dpkg-cfg/">dpkg.cfg</a></b>(5), and <b><a href="/docs/linux/man/8-dpkg-reconfigure/">dpkg-reconfigure</a></b>(8).</p> <h2>AUTHORS</h2>
+<p>See <i>/usr/share/doc/dpkg/THANKS</i> for the list of people who have contributed to <b>dpkg</b>.</p>
