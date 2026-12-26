@@ -7,41 +7,43 @@ url: "/docs/linux/man/3-xutf8drawtext/"
 description: "XmbDrawText, XwcDrawText, Xutf8DrawText – draw text using multiple font sets"
 ---
 
-<p>XmbDrawText, XwcDrawText, Xutf8DrawText &#8211; draw text using multiple font sets </p>
-<h2>Syntax</h2>
-<dl COMPACT>
-<dd>void XmbDrawText(Display *<i>display</i>, Drawable <i>d</i>, GC <i>gc</i>, int <i>x</i>, int <i>y</i>, XmbTextItem *<i>items</i>, int <i>nitems</i>);</dd>
-<dd>void XwcDrawText(Display *<i>display</i>, Drawable <i>d</i>, GC <i>gc</i>, int <i>x</i>, int <i>y</i>, XwcTextItem *<i>items</i>, int <i>nitems</i>);</dd>
-<dd>void Xutf8DrawText(Display *<i>display</i>, Drawable <i>d</i>, GC <i>gc</i>, int <i>x</i>, int <i>y</i>, XmbTextItem *<i>items</i>, int <i>nitems</i>);</dd></dl>
-<h2>Arguments</h2>
-<dl COMPACT>
-<dt><i>d</i></dt>
-<dd>Specifies the drawable.</dd>
-<dt><i>display</i></dt>
-<dd>Specifies the connection to the X server.</dd>
-<dt><i>gc</i></dt>
-<dd>Specifies the GC.</dd>
-<dt><i>items</i></dt>
-<dd>Specifies an array of text items.</dd>
-<dt><i>nitems</i></dt>
-<dd>Specifies the number of text items in the array.</dd>
-<dt><i>x</i></dt>
-<dt><i>y</i></dt>
-<dd>Specify the x and y coordinates.</dd></dl>
-<h2>Description</h2>
-<p>The <code>XmbDrawText</code>, <code>XwcDrawText</code> and <code>Xutf8DrawText</code> functions allow complex spacing and font set shifts between text strings. Each text item is processed in turn, with the origin of a text element advanced in the primary draw direction by the escapement of the previous text item. A text item delta specifies an additional escapement of the text item drawing origin in the primary draw direction. A font_set member other than <code>None</code> in an item causes the font set to be used for this and subsequent text items in the text_items list. Leading text items with a font_set member set to <code>None</code> will not be drawn. </p>
-<p> <code>XmbDrawText</code>, <code>XwcDrawText</code> and <code>Xutf8DrawText</code> do not perform any context-dependent rendering between text segments. Clients may compute the drawing metrics by passing each text segment to <code>XmbTextExtents</code>, <code>XwcTextExtents</code>, <code>Xutf8TextExtents</code> or <code>XmbTextPerCharExtents</code>, <code>XwcTextPerCharExtents</code>. <code>Xutf8TextPerCharExtents</code>. When the <code>XFontSet</code> has missing charsets, each unavailable character is drawn with the default string returned by <code>XCreateFontSet</code>. The behavior for an invalid codepoint is undefined. </p>
-<p> The function <code>Xutf8DrawText</code> is an extension introduced by The XFree86 Project, Inc., in their 4.0.2 release. Its presence is indicated by the macro <code>X_HAVE_UTF8_STRING</code>.</p>
-<h2>Structures</h2>
-<p>The <code>XmbTextItem</code> structure contains: typedef struct {<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;char&nbsp;*chars;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;pointer to string&nbsp;*/<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;int nchars;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;number of bytes&nbsp;*/<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;int delta;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;pixel delta between strings&nbsp;*/<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XFontSet font_set;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;fonts, None means don&#8217;t change&nbsp;*/ } XmbTextItem; The <code>XwcTextItem</code> structure contains: typedef struct {<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wchar_t&nbsp;*chars;&nbsp;/*&nbsp;pointer to wide char string&nbsp;*/<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;int nchars;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;number of wide characters&nbsp;*/<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;int delta;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;pixel delta between strings&nbsp;*/<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XFontSet font_set;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;fonts, None means don&#8217;t change&nbsp;*/ } XwcTextItem;</p>
-<h2>See Also</h2>
-<p><a href="/docs/linux/man/3-xdrawimagestring/">XDrawImageString</a>(3), <a href="/docs/linux/man/3-xdrawstring/">XDrawString</a>(3), <a href="/docs/linux/man/3-xdrawtext/">XDrawText</a>(3), <a href="/docs/linux/man/3-xmbdrawimagestring/">XmbDrawImageString</a>(3), <a href="/docs/linux/man/3-xmbdrawstring/">XmbDrawString</a>(3)<br/>
- <i>Xlib &#8211; C Language X Interface</i></p>
+<p>XmbDrawText, XwcDrawText, Xutf8DrawText – draw text using multiple font sets</p> <h2>SYNTAX</h2>
+<p>void XmbDrawText(Display *<i>display</i>, Drawable <i>d</i>, GC <i>gc</i>, int <i>x</i>, int <i>y</i>, XmbTextItem *<i>items</i>, int <i>nitems</i>);</p>
+<p>void XwcDrawText(Display *<i>display</i>, Drawable <i>d</i>, GC <i>gc</i>, int <i>x</i>, int <i>y</i>, XwcTextItem *<i>items</i>, int <i>nitems</i>);</p>
+<p>void Xutf8DrawText(Display *<i>display</i>, Drawable <i>d</i>, GC <i>gc</i>, int <i>x</i>, int <i>y</i>, XmbTextItem *<i>items</i>, int <i>nitems</i>);</p> <h2>ARGUMENTS</h2>
+<dl> 
+<dt><i>d</i></dt> 
+<dd>Specifies the drawable.</dd> 
+<dt><i>display</i></dt> 
+<dd>Specifies the connection to the X server.</dd> 
+<dt><i>gc</i></dt> 
+<dd>Specifies the GC.</dd> 
+<dt><i>items</i></dt> 
+<dd>Specifies an array of text items.</dd> 
+<dt><i>nitems</i></dt> 
+<dd>Specifies the number of text items in the array.</dd> 
+<dt><i>x</i></dt> 
+<dd></dd> 
+<dt><i>y</i></dt> 
+<dd>Specify the x and y coordinates.</dd>
+</dl> <h2>DESCRIPTION</h2>
+<p>The <b>XmbDrawText</b>, <b>XwcDrawText</b> and <b>Xutf8DrawText</b> functions allow complex spacing and font set shifts between text strings. Each text item is processed in turn, with the origin of a text element advanced in the primary draw direction by the escapement of the previous text item. A text item delta specifies an additional escapement of the text item drawing origin in the primary draw direction. A font_set member other than <b>None</b> in an item causes the font set to be used for this and subsequent text items in the text_items list. Leading text items with a font_set member set to <b>None</b> will not be drawn.</p>
+<p><b>XmbDrawText</b>, <b>XwcDrawText</b> and <b>Xutf8DrawText</b> do not perform any context-dependent rendering between text segments. Clients may compute the drawing metrics by passing each text segment to <b>XmbTextExtents</b>, <b>XwcTextExtents</b>, <b>Xutf8TextExtents</b> or <b>XmbTextPerCharExtents</b>, <b>XwcTextPerCharExtents</b>. <b>Xutf8TextPerCharExtents</b>. When the <b>XFontSet</b> has missing charsets, each unavailable character is drawn with the default string returned by <b>XCreateFontSet</b>. The behavior for an invalid codepoint is undefined.</p>
+<p>The function <b>Xutf8DrawText</b> is an extension introduced by The XFree86 Project, Inc., in their 4.0.2 release. Its presence is indicated by the macro <b>X_HAVE_UTF8_STRING</b>.</p> <h2>STRUCTURES</h2>
+<p>The <b>XmbTextItem</b> structure contains:</p>
+<pre>typedef struct {
+        char *chars;    /* pointer to string */
+        int nchars;     /* number of bytes */
+        int delta;      /* pixel delta between strings */
+        XFontSet font_set;      /* fonts, None means don't change */
+} XmbTextItem;
+</pre>
+<p>The <b>XwcTextItem</b> structure contains:</p>
+<pre>typedef struct {
+        wchar_t *chars; /* pointer to wide char string */
+        int nchars;     /* number of wide characters */
+        int delta;      /* pixel delta between strings */
+        XFontSet font_set;      /* fonts, None means don't change */
+} XwcTextItem;
+</pre> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/3-xdrawimagestring/">XDrawImageString</a></b>(3), <b><a href="/docs/linux/man/3-xdrawstring/">XDrawString</a></b>(3), <b><a href="/docs/linux/man/3-xdrawtext/">XDrawText</a></b>(3), <b><a href="/docs/linux/man/3-xmbdrawimagestring/">XmbDrawImageString</a></b>(3), <b><a href="/docs/linux/man/3-xmbdrawstring/">XmbDrawString</a></b>(3) <br/> <i>Xlib - C Language X Interface</i></p>
