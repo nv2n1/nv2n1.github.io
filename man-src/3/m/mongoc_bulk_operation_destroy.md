@@ -4,19 +4,13 @@ name: "mongoc_bulk_operation_destroy"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-mongoc_bulk_operation_destroy/"
-description: "mongoc_bulk_operation_destroy() – None"
+description: "mongoc_bulk_operation_destroy – Destroys a mongoc_bulk_operation_t and frees the structure."
 ---
 
-<p>mongoc_bulk_operation_destroy() &#8211; None</p>
-<h2>Synopsis</h2>
-<pre>
-void
-mongoc_bulk_operation_destroy (mongoc_bulk_operation_t *bulk);
-</pre>
-<p> Destroys a <code>mongoc_bulk_operation_t</code> and frees the structure. </p>
-<h2>Parameters</h2>
-<dl COMPACT>
-<dt><code>bulk</code></dt>
-<dd> A <code>mongoc_bulk_operation_t</code> \&amp;.</dd></dl>
-<h2>Colophon</h2>
-<p> This page is part of MongoDB C Driver. Please report any bugs at <a rel="nofollow" href="https://jira.mongodb.org/browse/CDRIVER.">https://jira.mongodb.org/browse/CDRIVER.</a></p>
+<pre><code>void
+mongoc_bulk_operation_destroy (mongoc_bulk_operation_t *bulk);</code></pre><p>Destroys a mongoc_bulk_operation_t and frees the structure. Does nothing if bulk is NULL.</p><h2>PARAMETERS</h2> <dl> 
+<dt>•</dt> 
+<dd><b>bulk</b>: A mongoc_bulk_operation_t.</dd>
+</dl><h2>Author</h2>
+<p>MongoDB, Inc</p> <h2>Copyright</h2>
+<p>2009-present, MongoDB, Inc.</p>
