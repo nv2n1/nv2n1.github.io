@@ -48486,8 +48486,8 @@
 {"id": 343349, "section": "7", "name": "groff_mmse", "url": "/docs/linux/man/7-groff_mmse/", "title": "groff_mmse(7)", "description": ""}
 {"id": 343350, "section": "7", "name": "groff_mom", "url": "/docs/linux/man/7-groff_mom/", "title": "groff_mom(7)", "description": "groff_mom – groff \"mom\" macros; \"mom\" is a \"roff\" language, part of \"groff\""}
 {"id": 343351, "section": "7", "name": "groff_ms", "url": "/docs/linux/man/7-groff_ms/", "title": "groff_ms(7)", "description": "groff_ms – GNU roff manuscript macro package for formatting documents"}
-{"id": 343352, "section": "7", "name": "groff_trace", "url": "/docs/linux/man/7-groff_trace/", "title": "groff_trace(7)", "description": "groff_trace – groff macro package trace.tmac"}
-{"id": 343353, "section": "7", "name": "groff_www", "url": "/docs/linux/man/7-groff_www/", "title": "groff_www(7)", "description": "groff_www – groff macros for authoring web pages"}
+{"id": 343352, "section": "7", "name": "groff_trace", "url": "/docs/linux/man/7-groff_trace/", "title": "groff_trace(7)", "description": "groff_trace – macros for debugging GNU roff documents"}
+{"id": 343353, "section": "7", "name": "groff_www", "url": "/docs/linux/man/7-groff_www/", "title": "groff_www(7)", "description": "groff_www – GNU roff macros for authoring web pages"}
 {"id": 343354, "section": "7", "name": "gtk-options", "url": "/docs/linux/man/7-gtk-options/", "title": "gtk-options(7)", "description": "gtk-options – Standard Command Line Options for GTK Programs"}
 {"id": 343355, "section": "7", "name": "guilt", "url": "/docs/linux/man/7-guilt/", "title": "guilt(7)", "description": "guilt – quilt on top of git"}
 {"id": 343356, "section": "7", "name": "gvfs", "url": "/docs/linux/man/7-gvfs/", "title": "gvfs(7)", "description": "gvfs – GIO virtual file system"}
@@ -48876,7 +48876,7 @@
 {"id": 343766, "section": "7", "name": "sock_diag", "url": "/docs/linux/man/7-sock_diag/", "title": "sock_diag(7)", "description": "sock_diag – obtaining information about sockets"}
 {"id": 343767, "section": "7", "name": "socket-event", "url": "/docs/linux/man/7-socket-event/", "title": "socket-event(7)", "description": "socket – event signalling that a socket connection has been made"}
 {"id": 343768, "section": "7", "name": "socket", "url": "/docs/linux/man/7-socket/", "title": "socket(7)", "description": "socket – Linux socket interface"}
-{"id": 343769, "section": "7", "name": "soxformat", "url": "/docs/linux/man/7-soxformat/", "title": "soxformat(7)", "description": "SoX – Sound eXchange, the Swiss Army knife of audio manipulation"}
+{"id": 343769, "section": "7", "name": "soxformat", "url": "/docs/linux/man/7-soxformat/", "title": "soxformat(7)", "description": "SoX – Sound eXchange_ng, another Swiss Army knife of audio manipulation"}
 {"id": 343770, "section": "7", "name": "spufs", "url": "/docs/linux/man/7-spufs/", "title": "spufs(7)", "description": "spufs – SPU filesystem"}
 {"id": 343772, "section": "7", "name": "stappaths", "url": "/docs/linux/man/7-stappaths/", "title": "stappaths(7)", "description": "stappaths – systemtap configurable file paths"}
 {"id": 343774, "section": "7", "name": "started", "url": "/docs/linux/man/7-started/", "title": "started(7)", "description": "started – event signalling that a job is running"}
@@ -48944,15 +48944,15 @@
 {"id": 343840, "section": "7", "name": "utf-8", "url": "/docs/linux/man/7-utf-8/", "title": "utf-8(7)", "description": "utf-8 – an ASCII compatible multibyte Unicode encoding"}
 {"id": 343841, "section": "7", "name": "utf8", "url": "/docs/linux/man/7-utf8/", "title": "utf8(7)", "description": "UTF-8 – an ASCII compatible multibyte Unicode encoding"}
 {"id": 343842, "section": "7", "name": "uts_namespaces", "url": "/docs/linux/man/7-uts_namespaces/", "title": "uts_namespaces(7)", "description": "uts_namespaces – overview of Linux UTS namespaces"}
-{"id": 343845, "section": "7", "name": "varnish-cli", "url": "/docs/linux/man/7-varnish-cli/", "title": "varnish-cli(7)", "description": "Varnish CLI – Varnish Command Line Interface"}
+{"id": 343845, "section": "7", "name": "varnish-cli", "url": "/docs/linux/man/7-varnish-cli/", "title": "varnish-cli(7)", "description": "varnish-cli – Varnish Command Line Interface"}
 {"id": 343846, "section": "7", "name": "varnish-counters", "url": "/docs/linux/man/7-varnish-counters/", "title": "varnish-counters(7)", "description": "varnish-counters – Varnish counter field definitions"}
 {"id": 343847, "section": "7", "name": "vcl", "url": "/docs/linux/man/7-vcl/", "title": "vcl(7)", "description": "VCL – Varnish Configuration Language"}
 {"id": 343848, "section": "7", "name": "vdso", "url": "/docs/linux/man/7-vdso/", "title": "vdso(7)", "description": "vdso – overview of the virtual ELF dynamic shared object"}
 {"id": 343849, "section": "7", "name": "vgagl", "url": "/docs/linux/man/7-vgagl/", "title": "vgagl(7)", "description": "vgagl – a fast framebuffer-level graphics library based on svgalib"}
 {"id": 343850, "section": "7", "name": "video_format", "url": "/docs/linux/man/7-video_format/", "title": "video_format(7)", "description": "video_format – Proposal For A Video Format Preference Specification"}
 {"id": 343851, "section": "7", "name": "virtual-filesystems", "url": "/docs/linux/man/7-virtual-filesystems/", "title": "virtual-filesystems(7)", "description": "virtual-filesystems – event signalling that virtual filesystems have been mounted"}
-{"id": 343852, "section": "7", "name": "vsl-query", "url": "/docs/linux/man/7-vsl-query/", "title": "vsl-query(7)", "description": ""}
-{"id": 343853, "section": "7", "name": "vsl", "url": "/docs/linux/man/7-vsl/", "title": "vsl(7)", "description": "VSL – Shared Memory Logging"}
+{"id": 343852, "section": "7", "name": "vsl-query", "url": "/docs/linux/man/7-vsl-query/", "title": "vsl-query(7)", "description": "vsl-query – Varnish VSL Query Expressions"}
+{"id": 343853, "section": "7", "name": "vsl", "url": "/docs/linux/man/7-vsl/", "title": "vsl(7)", "description": "VSL – Varnish Shared Memory Logging"}
 {"id": 343854, "section": "7", "name": "vsock", "url": "/docs/linux/man/7-vsock/", "title": "vsock(7)", "description": "vsock – Linux VSOCK address family"}
 {"id": 343855, "section": "7", "name": "waffle", "url": "/docs/linux/man/7-waffle/", "title": "waffle(7)", "description": "waffle – a library for selecting an OpenGL API and window system at runtime"}
 {"id": 343856, "section": "7", "name": "waffle_feature_test_macros", "url": "/docs/linux/man/7-waffle_feature_test_macros/", "title": "waffle_feature_test_macros(7)", "description": "waffle_feature_test_macros – Macros to control definitions exposed by Waffle's headers"}
@@ -49231,7 +49231,7 @@
 {"id": 344130, "section": "8", "name": "authconfig-tui", "url": "/docs/linux/man/8-authconfig-tui/", "title": "authconfig-tui(8)", "description": "authconfig, authconfig-tui – an interface for configuring system authentication resources"}
 {"id": 344131, "section": "8", "name": "authconfig", "url": "/docs/linux/man/8-authconfig/", "title": "authconfig(8)", "description": "authconfig, authconfig-tui – an interface for configuring system authentication resources"}
 {"id": 344132, "section": "8", "name": "authconfig_selinux", "url": "/docs/linux/man/8-authconfig_selinux/", "title": "authconfig_selinux(8)", "description": "authconfig_selinux – Security Enhanced Linux Policy for the authconfig processes"}
-{"id": 344133, "section": "8", "name": "autofs", "url": "/docs/linux/man/8-autofs/", "title": "autofs(8)", "description": "Service control for the automounter"}
+{"id": 344133, "section": "8", "name": "autofs", "url": "/docs/linux/man/8-autofs/", "title": "autofs(8)", "description": "autofs – Service control for the automounter"}
 {"id": 344134, "section": "8", "name": "automount", "url": "/docs/linux/man/8-automount/", "title": "automount(8)", "description": "automount – manage autofs mount points"}
 {"id": 344135, "section": "8", "name": "automount2amd", "url": "/docs/linux/man/8-automount2amd/", "title": "automount2amd(8)", "description": "automount2amd – converts old Sun automount maps to Amd maps"}
 {"id": 344136, "section": "8", "name": "automount_selinux", "url": "/docs/linux/man/8-automount_selinux/", "title": "automount_selinux(8)", "description": "automount_selinux – Security Enhanced Linux Policy for the automount processes"}
@@ -49902,7 +49902,7 @@
 {"id": 344801, "section": "8", "name": "dracut-pre-udev-service", "url": "/docs/linux/man/8-dracut-pre-udev-service/", "title": "dracut-pre-udev-service(8)", "description": "dracut-pre-udev.service – runs the dracut hooks before udevd is started"}
 {"id": 344802, "section": "8", "name": "dracut-shutdown", "url": "/docs/linux/man/8-dracut-shutdown/", "title": "dracut-shutdown(8)", "description": "dracut-shutdown.service – unpack the initramfs to /run/initramfs"}
 {"id": 344803, "section": "8", "name": "dracut-shutdown-service", "url": "/docs/linux/man/8-dracut-shutdown-service/", "title": "dracut-shutdown-service(8)", "description": "dracut-shutdown.service – unpack the initramfs to /run/initramfs"}
-{"id": 344804, "section": "8", "name": "dracut", "url": "/docs/linux/man/8-dracut/", "title": "dracut(8)", "description": "dracut – low-level tool for generating an initramfs image"}
+{"id": 344804, "section": "8", "name": "dracut", "url": "/docs/linux/man/8-dracut/", "title": "dracut(8)", "description": "dracut – low-level tool for generating an initramfs/initrd image"}
 {"id": 344805, "section": "8", "name": "drbd_selinux", "url": "/docs/linux/man/8-drbd_selinux/", "title": "drbd_selinux(8)", "description": "drbd_selinux – Security Enhanced Linux Policy for the drbd processes"}
 {"id": 344806, "section": "8", "name": "drbdlinks", "url": "/docs/linux/man/8-drbdlinks/", "title": "drbdlinks(8)", "description": "drbdlinks – manages links into a shared DRBD partition"}
 {"id": 344807, "section": "8", "name": "driverctl", "url": "/docs/linux/man/8-driverctl/", "title": "driverctl(8)", "description": "driverctl – Device driver control utility."}
@@ -50136,7 +50136,7 @@
 {"id": 345035, "section": "8", "name": "foremost", "url": "/docs/linux/man/8-foremost/", "title": "foremost(8)", "description": "foremost – Recover files using their headers, footers, and data structures"}
 {"id": 345036, "section": "8", "name": "fpga_load", "url": "/docs/linux/man/8-fpga_load/", "title": "fpga_load(8)", "description": "fpga_load – Xorcom Astribank (xpp) firmware tool"}
 {"id": 345037, "section": "8", "name": "fping", "url": "/docs/linux/man/8-fping/", "title": "fping(8)", "description": "fping – send ICMP ECHO_REQUEST packets to network hosts"}
-{"id": 345038, "section": "8", "name": "fping6", "url": "/docs/linux/man/8-fping6/", "title": "fping6(8)", "description": "fping – send ICMP ECHO_REQUEST packets to network hosts"}
+{"id": 345038, "section": "8", "name": "fping6", "url": "/docs/linux/man/8-fping6/", "title": "fping6(8)", "description": "fping6 – backwards compatibility with fping below version 4.0"}
 {"id": 345039, "section": "8", "name": "fprintd_selinux", "url": "/docs/linux/man/8-fprintd_selinux/", "title": "fprintd_selinux(8)", "description": "fprintd_selinux – Security Enhanced Linux Policy for the fprintd processes"}
 {"id": 345040, "section": "8", "name": "fprobe-ulog", "url": "/docs/linux/man/8-fprobe-ulog/", "title": "fprobe-ulog(8)", "description": "fprobe-ulog – a NetFlow probe"}
 {"id": 345041, "section": "8", "name": "fragiso", "url": "/docs/linux/man/8-fragiso/", "title": "fragiso(8)", "description": "fragiso – split rpm packages from an iso and reassemble the iso later on"}
@@ -50473,7 +50473,7 @@
 {"id": 345372, "section": "8", "name": "hwloc_dhwd_selinux", "url": "/docs/linux/man/8-hwloc_dhwd_selinux/", "title": "hwloc_dhwd_selinux(8)", "description": "hwloc_dhwd_selinux – Security Enhanced Linux Policy for the hwloc_dhwd processes"}
 {"id": 345373, "section": "8", "name": "hypervkvp_selinux", "url": "/docs/linux/man/8-hypervkvp_selinux/", "title": "hypervkvp_selinux(8)", "description": "hypervkvp_selinux – Security Enhanced Linux Policy for the hypervkvp processes"}
 {"id": 345374, "section": "8", "name": "hypervvssd_selinux", "url": "/docs/linux/man/8-hypervvssd_selinux/", "title": "hypervvssd_selinux(8)", "description": "hypervvssd_selinux – Security Enhanced Linux Policy for the hypervvssd processes"}
-{"id": 345375, "section": "8", "name": "i2c-stub-from-dump", "url": "/docs/linux/man/8-i2c-stub-from-dump/", "title": "i2c-stub-from-dump(8)", "description": "i2c-stub-from-dump – feed i2c-stub with a dump file"}
+{"id": 345375, "section": "8", "name": "i2c-stub-from-dump", "url": "/docs/linux/man/8-i2c-stub-from-dump/", "title": "i2c-stub-from-dump(8)", "description": "i2c-stub-from-dump – feed i2c-stub with dump files"}
 {"id": 345376, "section": "8", "name": "i2cdetect", "url": "/docs/linux/man/8-i2cdetect/", "title": "i2cdetect(8)", "description": "i2cdetect – detect I2C chips"}
 {"id": 345377, "section": "8", "name": "i2cdump", "url": "/docs/linux/man/8-i2cdump/", "title": "i2cdump(8)", "description": "i2cdump – examine I2C registers"}
 {"id": 345378, "section": "8", "name": "i2cget", "url": "/docs/linux/man/8-i2cget/", "title": "i2cget(8)", "description": "i2cget – read from I2C/SMBus chip registers"}
@@ -50659,7 +50659,7 @@
 {"id": 345558, "section": "8", "name": "ipa_otpd_selinux", "url": "/docs/linux/man/8-ipa_otpd_selinux/", "title": "ipa_otpd_selinux(8)", "description": "ipa_otpd_selinux – Security Enhanced Linux Policy for the ipa_otpd processes"}
 {"id": 345559, "section": "8", "name": "ipactl", "url": "/docs/linux/man/8-ipactl/", "title": "ipactl(8)", "description": "ipactl – IPA Server Control Interface"}
 {"id": 345560, "section": "8", "name": "ipicmg", "url": "/docs/linux/man/8-ipicmg/", "title": "ipicmg(8)", "description": "ipmiutil_picmg – send specific PICMG extended IPMI commands"}
-{"id": 345561, "section": "8", "name": "ipmaddr", "url": "/docs/linux/man/8-ipmaddr/", "title": "ipmaddr(8)", "description": "ipmaddr – adds, deletes, and displays multicast addresses"}
+{"id": 345561, "section": "8", "name": "ipmaddr", "url": "/docs/linux/man/8-ipmaddr/", "title": "ipmaddr(8)", "description": "ipmaddr – adds, changes, deletes, and displays multicast addresses"}
 {"id": 345562, "section": "8", "name": "ipmi-chassis-config", "url": "/docs/linux/man/8-ipmi-chassis-config/", "title": "ipmi-chassis-config(8)", "description": "ipmi-chassis-config – configure chassis fields"}
 {"id": 345563, "section": "8", "name": "ipmi-chassis", "url": "/docs/linux/man/8-ipmi-chassis/", "title": "ipmi-chassis(8)", "description": "ipmi-chassis – IPMI chassis management utility"}
 {"id": 345564, "section": "8", "name": "ipmi-console", "url": "/docs/linux/man/8-ipmi-console/", "title": "ipmi-console(8)", "description": "ipmiconsole – IPMI console utility"}

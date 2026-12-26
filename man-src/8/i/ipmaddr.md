@@ -4,16 +4,19 @@ name: "ipmaddr"
 section: "8"
 letter: "i"
 url: "/docs/linux/man/8-ipmaddr/"
-description: "ipmaddr – adds, deletes, and displays multicast addresses"
+description: "ipmaddr – adds, changes, deletes, and displays multicast addresses"
 ---
 
-<p><code>ipmaddr</code> &#8211; adds, deletes, and displays multicast addresses<br/>
-&nbsp;</p>
-<h2>Synopsis</h2>
-<p><code>/usr/sbin/ipmaddr</code> [&lt;<code>operation</code>&gt;] [&lt;<code>args</code>&gt;] </p>
-<h2>Note</h2>
-<p>This program is obsolete. For replacement check <code>ip maddr</code>.</p>
-<h2>Description</h2>
-<p>The <code>ipmaddr</code> command can perform one of the following operations: <code>add</code> &#8211; add a multicast address <code>del</code> &#8211; delete a multicast address <code>show</code> &#8211; list multicast addresses </p>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/8-ip/">ip</a></code>(8). </p>
+<p><b>ipmaddr</b> - adds, changes, deletes, and displays multicast addresses</p>
+ <h2>SYNOPSIS</h2>
+<pre><code>ipmaddr [&lt;operation&gt;]
+  [&lt;args&gt;]</code></pre><h2>NOTE</h2>
+<p>This program is obsolete. Please use <b>ip maddr</b> instead, and see <b><a href="/docs/linux/man/8-ip-maddress/">ip-maddress</a></b>(8) for more information.</p>
+ <h2>DESCRIPTION</h2>
+<p>The <b>ipmaddr</b> command can perform one of the following operations:</p>
+<p><b>add</b> - add a multicast address</p>
+<p><b>change</b> - change a multicast address</p>
+<p><b>del</b> - delete a multicast address</p>
+<p><b>show</b> - list multicast addresses</p>
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/8-ip-maddress/">ip-maddress</a></b>(8), <b><a href="/docs/linux/man/8-ip/">ip</a></b>(8)</p>

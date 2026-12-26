@@ -7,231 +7,196 @@ url: "/docs/linux/man/7-roff/"
 description: "roff – concepts and history of roff typesetting"
 ---
 
-<p>roff &#8211; concepts and history of roff typesetting</p>
-<h2>Description</h2>
-<p><i>roff</i> is the general name for a set of text formatting programs, known under names like <code>troff</code>, <code>nroff</code>, <code>ditroff</code>, <code>groff</code>, etc. A <i>roff</i> system consists of an extensible text formatting language and a set of programs for printing and converting to other text formats. Unix-like operating systems distribute a <i>roff</i> system as a core package. </p>
-<p> The most common <i>roff</i> system today is the free software implementation GNU <i>roff</i>, <code><a href="/docs/linux/man/1-groff/">groff</a></code>(1). <i>groff</i> implements the look-and-feel and functionality of its ancestors, with many extensions. </p>
-<p> The ancestry of <i>roff</i> is described in section &#8220;History&#8221; below. In this document, the term <i>roff</i> always refers to the general class of roff programs, not to the <code>roff</code> command provided in early Unix systems. </p>
-<p> In spite of its age, <i>roff</i> is in wide use today, for example, the manual pages on Unix systems (<i>man~pages</i>), many software books, system documentation, standards, and corporate documents are written in roff. The <i>roff</i> output for text devices is still unmatched, and its graphical output has the same quality as other free type-setting programs and is better than some of the commercial systems. </p>
-<p> <i>roff</i> is used to format Unix <i>manual pages</i>, (or <i>man pages</i>), the standard documentation system on many Unix-derived operating systems. </p>
-<p> This document describes the history of the development of the <i>roff system</i>; some usage aspects common to all <i>roff</i> versions, details on the <i>roff</i> pipeline, which is usually hidden behind front-ends like <code><a href="/docs/linux/man/1-groff/">groff</a></code>(1); a general overview of the formatting language; some tips for editing <i>roff</i> files; and many pointers to further readings.</p>
-<h2>History</h2>
-<p>Document formatting by computer dates back to the 1960s. The <i>roff</i> system itself is intimately connected to the Unix operating system, but its roots go back to the earlier operating systems CTSS and Multics.</p>
-<h3>The Predecessor RUNOFF</h3>
-<p><code>roff</code>&#8216;s ancestor <code>RUNOFF</code> was written in the MAD language by <i>Jerry Saltzer</i> for the <i>Compatible Time Sharing System (CTSS)</i>, a project of the Massachusetts Institute of Technology (MIT), in 1963 and 1964&#8212;note that CTSS commands were all uppercase. </p>
-<p> In 1965, MIT&#8217;s Project MAC teamed with Bell Telephone Laboratories (BTL) and General Electric to begin the <i>Multics</i> system A command called <code>runoff</code> was written for Multics in the late 60s in the BCPL language, by <i>Bob Morris</i>, <i>Doug McIlroy</i>, and other members of the Multics team. </p>
-<p> Like its CTSS ancestor, Multics <code>runoff</code> formatted an input file consisting of text and command lines; commands began with a period and were two letters. Output from these commands was to terminal devices such as IBM Selectric terminals. Multics <code>runoff</code> had additional features added, such as the ability to do two-pass formatting; it became the main format for Multics documentation and text processing. </p>
-<p> BCPL and <code>runoff</code> were ported to the GCOS system at Bell Labs when BTL left the development of Multics. </p>
-<p> There is a free archive about <i>historical RUNOFF</i> documents. You can get it anonymously by the shell command</p>
-<dl>
-<dd>$git clone <a rel="nofollow" href="https://github.com/bwarken/RUNOFF_historical.git">https://github.com/bwarken/RUNOFF_historical.git</a></dd></dl>
-<p> As well, there is a new project for writing a program that can read <i>RUNOFF files ,</i> but it does not yet work so far. You can get an early version anonymously by the shell command</p>
-<dl>
-<dd>$git clone <a rel="nofollow" href="https://github.com/bwarken/runoff.git">https://github.com/bwarken/runoff.git</a></dd></dl>
-<h3>The Classical nroff/troff System</h3>
-<p>At BTL, there was a need to drive the <i>Graphic Systems CAT</i> typesetter, a graphical output device from a PDP-11 computer running Unix. As <code>runoff</code> was too limited for this task it was further developed into a more powerful text formatting system by <i>Joseph F. Ossanna</i>, who already programmed several runoff ports. </p>
-<p> The name <i>runoff</i> was shortened to <i>roff</i>. The greatly enlarged language of Ossanna&#8217;s version already included all elements of a full <i>roff system</i>. All modern <i>roff</i> systems try to implement compatibility to this system. So Joe Ossanna can be called the father of all <i>roff</i> systems. </p>
-<p> This first <i>roff system</i> had three formatter programs.</p>
-<dl>
-<dt><code>troff</code></dt>
-<dd>(<i>typesetter roff/</i>) generated a graphical output for the <i>CAT</i> typesetter as its only device.</dd>
-<dt><code>nroff</code></dt>
-<dd>produced text output suitable for terminals and line printers.</dd>
-<dt><code>roff</code></dt>
-<dd>was the reimplementation of the former <code>runoff</code> program with its limited features; this program was abandoned in later versions. Today, the name <i>roff</i> is used to refer to a <i>troff/:nroff</i> system as a whole.</dd></dl>
-<p> Ossanna&#8217;s first version was written in the PDP-11 assembly language and released in 1973. <i>Brian Kernighan</i> joined the <i>roff</i> development by rewriting it in the C~programming language. The C~version was released in 1975. </p>
-<p> The syntax of the formatting language of the <code>nroff</code>/:<code>troff</code> programs was documented in the famous <i>Troff User&#8217;s Manual</i> [CSTR~#54], first published in 1976, with further revisions up to 1992 by Brian Kernighan. This document is the specification of the <i>classical troff</i>. All later <i>roff</i> systems tried to establish compatibility with this specification. </p>
-<p> After Ossanna&#8217;s death in 1977, Kernighan went on with developing <i>troff</i>. In the late 1970s, Kernighan equipped <i>troff</i> with a general interface to support more devices, the intermediate output format, and the postprocessor system. This completed the structure of a <i>roff system</i> as it is still in use today; see section &#8220;Using Roff&#8221; below. In 1979, these novelties were described in the paper [CSTR~#97]. This new <i>troff</i> version is the basis for all existing newer troff systems, including <i>groff</i>. On some systems, this <i>device independent troff</i> got a binary of its own, called <code><a href="/docs/linux/man/7-ditroff/">ditroff</a></code>(7). All modern <code>troff</code> programs already provide the full <code>ditroff</code> capabilities automatically.</p>
-<h3>Availability</h3>
-<p>The source code of both the ancient Unix and classical <i>troff</i> weren&#8217;t available for two decades. Nowadays, it is accessible again (on-line) for non-commercial use; see <code>SEE ALSO</code>, below.</p>
-<h3>groff &#8212; free GNU roff</h3>
-<p>The most important free <i>roff</i> project was the GNU implementation of <i>troff</i>, written from scratch by <i>James Clark</i> and put under the GNU Public License It was called <i>groff</i> (GNU <i>roff</i>). See <code><a href="/docs/linux/man/1-groff/">groff</a></code>(1) for an overview. </p>
-<p> The <i>groff</i> system is still actively developed. It is compatible to the classical <i>troff</i>, but many extensions were added. It is the first <i>roff</i> system that is available on almost all operating systems &#8212; and it is free. This makes <i>groff</i> the de facto <i>roff</i> standard today.</p>
-<h3>Free Heirloom roff</h3>
-<p>An alternative is <i>Gunnar Ritter&#8217;s Heirloom roff project</i> project, started in 2005, which provides enhanced versions of the various roff tools found in the OpenSolaris and Plan~9 operating systems, now available under free licenses. You can get this package with the shell command:</p>
-<dl>
-<dd>$ git clone <a rel="nofollow" href="https://github.com/n-t-roff/heirloom-doctools">https://github.com/n-t-roff/heirloom-doctools</a></dd></dl>
-<p> Moreover, one finds there the <i>Original Documenter&#8217;s Workbench Release 3.3</i></p>
-<h2>Using Roff</h2>
-<p>Most people won&#8217;t even notice that they are actually using <i>roff</i>. When you read a system manual page (man page) <i>roff</i> is working in the background. But using <i>roff</i> explicitly isn&#8217;t difficult either. </p>
-<p> Some <i>roff</i> implementations provide wrapper programs that make it easy to use the <i>roff</i> system on the shell command line. For example, the GNU <i>roff</i> implementation <code><a href="/docs/linux/man/1-groff/">groff</a></code>(1) provides command-line options to avoid the long command pipes of classical <i>troff</i>; a program <code><a href="/docs/linux/man/1-grog/">grog</a></code>(1) tries to guess from the document which arguments should be used for a run of <code>groff</code>; people who do not like specifying command-line options should try the <code><a href="/docs/linux/man/1-groffer/">groffer</a></code>(1) program for graphically displaying <i>groff</i> files and man pages.</p>
-<h3>The roff Pipe</h3>
-<p>Each <i>roff</i> system consists of preprocessors, <i>roff</i> formatter programs, and a set of device postprocessors. This concept makes heavy use of the <i>piping</i> mechanism, that is, a series of programs is called one after the other, where the output of each program in the queue is taken as the input for the next program.</p>
-<dl>
-<dd>cat file | &#8230; | preproc | &#8230; | troff options | postproc</dd></dl>
-<p> The preprocessors generate <i>roff</i> code that is fed into a <i>roff</i> formatter (e.g. <code>troff</code>), which in turn generates <i>intermediate output</i> that is fed into a device postprocessor program for printing or final output. </p>
-<p> All of these parts use programming languages of their own; each language is totally unrelated to the other parts. Moreover, <i>roff</i> macro packages that were tailored for special purposes can be included. </p>
-<p> Most <i>roff</i> documents use the macros of some package, intermixed with code for one or more preprocessors, spiced with some elements from the plain <i>roff</i> language. The full power of the <i>roff</i> formatting language is seldom needed by users; only programmers of macro packages need to know about the gory details.</p>
-<h3>Preprocessors</h3>
-<p>A <i>roff</i> preprocessor is any program that generates output that syntactically obeys the rules of the <i>roff</i> formatting language. Each preprocessor defines a language of its own that is translated into <i>roff</i> code when run through the preprocessor program. Parts written in these languages may be included within a <i>roff</i> document; they are identified by special <i>roff</i> requests or macros. Each document that is enhanced by preprocessor code must be run through all corresponding preprocessors before it is fed into the actual <i>roff</i> formatter program, for the formatter just ignores all alien code. The preprocessor programs extract and transform only the document parts that are determined for them. </p>
-<p> There are a lot of free and commercial <i>roff</i> preprocessors. Some of them aren&#8217;t available on each system, but there is a small set of preprocessors that are considered as an integral part of each <i>roff</i> system. The classical preprocessors are</p>
-<dl>
-<dd>
-<table>
-<tr VALIGN=top>
-<td><code>tbl</code></td>
-<td>for tables.
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>eqn</code></td>
-<td>for mathematical formulae.
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>pic</code></td>
-<td>for drawing diagrams.
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>refer</code></td>
-<td>for bibliographic references.
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>soelim</code></td>
-<td>for including macro files from standard locations.
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>chem</code></td>
-<td>for drawing chemical formul&aelig;.
-</td>
-</tr>
+<p>roff - concepts and history of <i>roff</i> typesetting</p> <h2>Description</h2>
+<p>The term <i>roff</i> denotes a family of document formatting systems known by names like <i>troff</i>, <i>nroff</i>, and <i>ditroff</i>. A <i>roff</i> system consists of an interpreter for an extensible text formatting language and a set of programs for preparing output for various devices and file formats. Unix-like operating systems often distribute a <i>roff</i> system. The manual pages on Unix systems (“man pages”) and bestselling books on software engineering, including Brian Kernighan and Dennis Ritchie's <i>The C Programming Language</i> and W. Richard Stevens's <i>Advanced Programming in the Unix Environment</i>, have been written using <i>roff</i> systems. GNU <i>roff</i>—<i>groff</i>—is arguably the most widespread <i>roff</i> implementation.</p>
+<p>Below we present typographical concepts foundational to understanding any <i>roff</i> implementation, narrate the development history of some <i>roff</i> systems, detail the command pipeline managed by <i><a href="/docs/linux/man/1-groff/">groff</a></i>(1), survey the formatting language, suggest tips for editing <i>roff</i> input, and recommend further reading materials.</p> <h2>Concepts</h2>
+<p>AT&amp;T <i>troff</i> was designed to take input as it would be composed on a typewriter, including the teletypewriters used as early computer terminals, and relieve the user drafting a document of concern with details like line length maintenance, hyphenation breaking, and consistent paragraph indentation. Early in its development, the program gained the ability to prepare output for a phototypesetter; a document could then be prepared for output to a teletypewriter, a phototypesetter, or both. GNU <i>troff</i> continues this tradition of permitting an author to compose a single master version of a document which can then be rendered upon a variety of output formats or devices, including PDF, HTML, laser printers, and terminal displays.</p>
+<p><i>roff</i> input contains text interspersed with instructions to control the formatter. Even in the absence of such instructions, a <i>roff</i> formatter still processes its input in several ways, by filling, hyphenating, breaking, and adjusting it, and supplementing it with inter-sentence space. These processes are basic to typesetting, and can be controlled at the input document's discretion.</p>
+<p>Instructions to <i>roff</i> take two forms. One is the <i>request</i>, which occupies an input line and starts with the <i>control character</i>, a dot “<b>.</b>”. The other is the <i>escape sequence</i>, which can occur almost anywhere and starts with the <i>escape character</i>, a backslash “<b>\</b>”. Both characters are configurable.</p> 
+<pre>.br \&quot; break the output line
+</pre> <p>When a device-independent <i>roff</i> formatter starts up, it obtains information about the device for which it is preparing output from the latter's description file (see <i><a href="/docs/linux/man/5-groff_font/">groff_font</a></i>(5)). An essential property is the length of the output line, such as “6.5 inches”.</p>
+<p>The formatter interprets plain text files employing the Unix line-ending convention. It reads input a character at a time, collecting words as it goes, and fits as many words together on an output line as it can—this is known as <i>filling.</i> To a <i>roff</i> system, a <i>word</i> is any sequence of one or more characters that aren't spaces or newlines. The exceptions separate words.</p>
+<p>A <i>roff</i> formatter attempts to detect boundaries between sentences, and supplies supplemental inter-sentence space between them. It flags certain characters (normally “<b>!</b>”, “<b>?</b>”, and “<b>.</b>”) as potentially ending a sentence. When the formatter encounters one of these <i>end-of-sentence characters</i> at the end of an input line, or one of them is followed by two (unescaped) spaces on the same input line, it appends an inter-word space followed by an inter-sentence space in the output. The dummy character escape sequence <b>\&amp;</b> can be used after an end-of-sentence character to defeat end-of-sentence detection on a per-instance basis. Normally, the occurrence of a visible non-end-of-sentence character (as opposed to a space or tab) immediately after an end-of-sentence character cancels detection of the end of a sentence. However, the formatter treats several characters <i>transparently</i> after the occurrence of an end-of-sentence character—it does not cancel end-of-sentence status upon encountering them. Such characters are often used as footnote marks or to close quotations and parentheticals. The default set is <b>&quot;</b>, <b>'</b>, <b>)</b>, <b>]</b>, <b>*</b>, <b>\[dg]</b>, <b>\[dd]</b>, <b>\[rq]</b>, and <b>\[cq]</b>. The last four are examples of <i>special characters,</i> escape sequences whose purpose is to obtain glyphs that are not easily typed at the keyboard, or which have special meaning to the formatter (like <b>\</b> itself).</p>
+<p>When an output line is nearly full, it is uncommon for the next word collected from the input to exactly fill it—often, there is room left over for only part of the next word. <i>Hyphenation</i> is the process of splitting a word so that it appears partially on one line, followed by a hyphen to indicate to the reader that the word has been broken, and that its remainder lies on the next. Hyphenation break points can be manually specified; GNU <i>troff</i> also uses a hyphenation algorithm and language-specific pattern files (based on TeX's) to decide which words can be hyphenated and where. Hyphenation does not always occur even when the hyphenation rules for a word allow it; it can be disabled, and when not disabled there are several parameters that can prevent it in certain circumstances.</p>
+<p>Once an output line is full, the formatter places the next word (or remainder of a hyphenated one) on a different output line; this is called a <i>break.</i> In this document and in <i>roff</i> discussions generally, a “break” if not further qualified always refers to the termination of an output line. When the formatter is filling text, it introduces breaks automatically to keep output lines from exceeding the configured line length. After an automatic break, the formatter <i>adjusts</i> the line if applicable (see below), and then resumes collecting and filling text on the next output line. <br/>
+</p>
+<p>Sometimes, a line cannot be broken automatically. This usually does not happen with natural language text unless the output line length has been manipulated to be extremely short, but it can with specialized text like program source code. <i>groff</i> provides a means of telling the formatter where the line may be broken without hyphens. This is done with the non-printing break point escape sequence <b>\:</b>.</p>
+<p>There are several ways to cause a break at a predictable location. A blank input line not only causes a break, but by default it also outputs a one-line vertical space (effectively a blank output line). Macro packages may discourage or disable this “blank line method” of paragraphing in favor of their own macros. A line that begins with one or more spaces causes a break. The spaces are output at the beginning of the next line without being <i>adjusted</i> (see below). Again, macro packages may provide other methods of producing indented paragraphs. Trailing spaces on <i>text lines</i> (see below) are discarded. The formatter breaks the pending output line without adjustment upon encountering the end of input.</p>
+<p>After performing an automatic break, the formatter may then <i>adjust</i> the line, widening inter-word spaces until the text reaches the right margin. Extra spaces between words are preserved. Leading and trailing spaces are handled as noted above. You can align text to the left or right margin only, or center it, using <i>requests.</i></p>
+<p>A <i>roff</i> formatter translates horizontal tab characters, also called simply “tabs”, in the input into movements to the next tab stop. Tab stops are by default located every half inch measured from the drawing position corresponding to the beginning of the input line; see subsection “Page geometry” below. With them, simple tables can be made. However, this method can be deceptive, as the appearance (and width) of the text in an editor and the results from the formatter can vary greatly, particularly when proportional typefaces are used. A tab character does not cause a break and therefore does not interrupt filling. The formatter provides facilities for sophisticated table composition; there are many details to track when using the “tab” and “field” low-level features, so most users turn to the <i><a href="/docs/linux/man/1-tbl/">tbl</a></i>(1) preprocessor to lay out tables.</p> <h3>Requests and macros</h3>
+<p>A <i>request</i> is an instruction to the formatter that occurs after a <i>control character,</i> which is recognized at the beginning of an input line. The regular control character is a dot “<b>.</b>”. Its counterpart, the <i>no-break control character,</i> a neutral apostrophe “<b>'</b>”, suppresses the break implied by some requests. These characters were chosen because it is uncommon for lines of text in natural languages to begin with them. If you require a formatted period or apostrophe (closing single quotation mark) where the formatter expects a control character, prefix the dot or neutral apostrophe with the dummy character escape sequence, “<b>\&amp;</b>”.</p>
+<p>An input line beginning with a control character is called a <i>control line.</i> Every line of input that is not a control line is a <i>text line.</i></p>
+<p>Requests often take <i>arguments,</i> words (separated from the request name and each other by spaces) that specify details of the action you expect the formatter to perform. If a request is meaningless without arguments, it is typically ignored. Requests and escape sequences comprise the control language of the formatter. Of key importance are the requests that define macros. Macros are invoked like requests, enabling the request repertoire to be extended or overridden. (Argument handling in macros is more flexible but also more complex.)</p>
+<p>A <i>macro</i> can be thought of as an abbreviation you can define for a collection of control and text lines. When the macro is <i>called</i> by giving its name after a control character, it is replaced with what it stands for. The process of textual replacement is known as <i>interpolation.</i> Interpolations are handled as soon as they are recognized, and once performed, a <i>roff</i> formatter scans the replacement for further requests, macro calls, and escape sequences. In <i>roff</i> systems, the “<b>de</b>” request defines a macro.</p> <h3>Page geometry</h3>
+<p><i>roff</i> systems format text under certain assumptions about the size of the output medium, or page. For the formatter to correctly break a line it is filling, it must know the line length, which it derives from the page width. For it to decide whether to write an output line to the current page or wait until the next one, it must know the page length. A device's <i>resolution</i> converts practical units like inches or centimeters to <i>basic units,</i> a convenient length measure for the output device or file format. The formatter and output driver use basic units to reckon page measurements. The device description file defines its resolution and page dimensions (see <i><a href="/docs/linux/man/5-groff_font/">groff_font</a></i>(5)).</p>
+<p>A <i>page</i> is a two-dimensional structure upon which a <i>roff</i> system imposes a rectangular coordinate system with its its origin near the upper left corner. Coordinate values are in basic units and increase down and to the right. Useful ones are typically positive and within numeric ranges corresponding to the page boundaries.</p>
+<p>Text is arranged on a one-dimensional lattice of text baselines from the top to the bottom of the page. A <i>text baseline</i> is a (usually invisible) line upon which the glyphs of a typeface are aligned. <i>Vertical spacing</i> is the distance between adjacent text baselines. Typographic tradition sets this quantity to 120% of the type size. The initial vertical drawing position is one unit of vertical spacing below the page top. Typographers term this unit a <i>vee.</i></p>
+<p>While the formatter (and, later, output driver) is processing a page, it keeps track of its <i>drawing position,</i> which is the location at which the next glyph will be written, from which the next motion will be measured, or where a geometric object will commence rendering. Notionally, glyphs are drawn from the text baseline upward and to the right. (<i>groff</i> does not yet support right-to-left scripts.) A glyph therefore “starts” at its bottom-left corner. The formatter's origin is one vee below the page top to prevent a glyph from lying partially or wholly off the page.</p>
+<p>Further, it is conventional not to write or draw at the extreme edges of the page. Typesetters configure a <i>page offset,</i> a rightward shift from the left edge that defines the zero point from which the formatter reckons the line indentation and length. (<i>groff</i>'s terminal output devices have page offsets of zero.)</p>
+<p>Combining the foregoing facts results in an origin that lies at the page offset in the horizontal dimension and at the text baseline (using the default vertical spacing) in the vertical dimension. A document can change these prior to its first written or drawn output.</p>
+<p>Vertical spacing has an impact on page-breaking decisions. Generally, when a break occurs, the formatter automatically moves the drawing position to the next text baseline. If the formatter were already writing to the last line that fits on the page, advancing by one vee would place the next text baseline off the page. To avoid that, <i>roff</i> formatters instruct the output driver to eject the page, start a new one, and again place the drawing position at the page offset one vee below the page top; this is a <i>page break.</i></p>
+<p>When the last line of input text corresponds to the last output line that fits on the page, the break caused by the end of input also breaks the page, producing a useless blank one. Macro packages keep users from having to confront this difficulty by setting “traps”; moreover, all but the simplest page layouts tend to have headers and footers, or at least bear vertical margins of at least one vee.</p> <h3>Other language elements</h3>
+<p><i>Escape sequences</i> start with the <i>escape character,</i> a backslash <b>\</b>, and are followed by at least one additional character. They can appear anywhere in the input.</p>
+<p>With requests, the escape and control characters can be changed; further, escape sequence recognition can be turned off and back on.</p>
+<p><i>Strings</i> store character sequences. In <i>groff</i>, they can be parameterized (given arguments) as macros can.</p>
+<p><i>Registers</i> store numerical values, including measurements. The latter are generally in basic units; <i>scaling units</i> can be appended to numeric expressions to clarify their meaning when stored or interpolated. Each register can be assigned a <i>format,</i> causing its value to interpolate with leading zeroes, in Roman numerals, or alphabetically. Some read-only registers are string-valued, meaning that they interpolate text and lack a format.</p>
+<p><i>Fonts</i> are identified either by a name or by a <i>mounting position</i> (a non-negative number). Four styles are available on all devices. <b>R</b> is “roman”: normal, upright text. <b>B</b> is <b>bold</b>, an upright typeface with a heavier weight. <b>I</b> is <i>italic</i>, a face that is oblique on typesetter output devices and usually underlined instead on terminal devices. <b>BI</b> is <b><i>bold-italic</i></b>, combining both of the foregoing style variations. Typesetting devices group these four styles into <i>families</i> of text fonts; they also typically offer one or more <i>special</i> fonts that provide unstyled glyphs; see <i><a href="/docs/linux/man/7-groff_char/">groff_char</a></i>(7).</p>
+<p><i>groff</i> supports named <i>colors</i> for glyph rendering and drawing of geometric objects. Stroke and fill colors are distinct; the stroke color is used for glyphs.</p>
+<p><i>Glyphs</i> are visual representation forms of <i>characters.</i> In <i>groff,</i> the distinction between those two elements is not always obvious (and a full discussion is beyond our scope). In brief, “A” is a character when we consider it in the abstract: to make it a glyph, we must select a typeface with which to render it, and determine its type size and color. The formatting process turns input characters into output glyphs. A few characters commonly seen on keyboards are treated specially by the <i>roff</i> language and may not look correct in output if used unthinkingly; they are the (double) quotation mark (<b>&quot;</b>), the neutral apostrophe (<b>'</b>), the minus sign (<b>-</b>), the backslash (<b>\</b>), the caret or circumflex accent (<b>^</b>), the grave accent (<b>`</b>), and the tilde (<b>~</b>). All of these and more can be produced with <i>special character</i> escape sequences; see <i><a href="/docs/linux/man/7-groff_char/">groff_char</a></i>(7).</p>
+<p><i>groff</i> offers <i>streams</i>, identifiers for writable files, but for security reasons this feature is disabled by default.</p>
+<p>A further few language elements arise as page layouts become more sophisticated and demanding. <i>Environments</i> collect formatting parameters like line length and typeface. A <i>diversion</i> stores formatted output for later use. A <i>trap</i> is a condition on the input or output, tested automatically by the formatter, that is associated with a macro: fulfilling the condition <i>springs</i> the trap—calls the macro.</p>
+<p>Footnote support often exercises all three of the foregoing features. A simple implementation might work as follows. The author writes a pair of macros: one starts a footnote and the other ends it. They further set a trap a small distance above the page bottom, reserving a footnote area. The author calls the first macro where a footnote mark is desired. The macro establishes a diversion so that the footnote text is collected at the place in the body text where its corresponding mark appears. It further creates an environment for the footnote so that it sets at a smaller typeface. The footnote text is formatted in the diversion using that environment, but it does not yet appear in the output. The document author calls the footnote end macro, which returns to the previous environment and ends the diversion. Later, after body text nearly fills the page, the trap springs. The macro called by the trap draws a line across the page and emits the stored diversion by calling it like a macro. Thus, the footnote is rendered.</p> <h2>History</h2>
+<p>Computer-driven document formatting dates back to the 1960s. The <i>roff</i> system is intimately connected with Unix, but its origins lie with the earlier operating systems CTSS, GECOS, and Multics.</p> <h3>The predecessor—<i>RUNOFF</i></h3>
+<p><i>roff</i>'s ancestor <i>RUNOFF</i> was written in the MAD language by Jerry Saltzer to prepare his Ph.D. thesis on the Compatible Time Sharing System (CTSS), a project of the Massachusetts Institute of Technology (MIT). This program is referred to in full capitals, both to distinguish it from its many descendants, and because bits were expensive in those days; five- and six-bit character encodings were still in widespread usage, and mixed-case alphabetics in file names seen as a luxury. <i>RUNOFF</i> introduced a syntax of inlining formatting directives amid document text, by beginning a line with a period (an unlikely occurrence in human-readable material) followed by a “control word”. Control words with obvious meaning like “.line length <i>n</i>” were supported as well as an abbreviation system; the latter came to overwhelm the former in popular usage and later derivatives of the program. A sample of control words from a <a href="http://web.mit.edu/Saltzer/www/publications/ctss/AH.9.01.html"><i>RUNOFF</i> manual of December 1966</a> was documented as follows (with the parameter notation slightly altered). The abbreviations will be familiar to <i>roff</i> veterans. <br/>
+</p>
+
+<table> <tr style="border-bottom-style: solid;"> <td style="text-align: right;">Abbreviation</td> <td>Control word</td> </tr> <tr> <td style="text-align: right;"><b>.ad</b></td> <td>.adjust</td> </tr> <tr> <td style="text-align: right;"><b>.bp</b></td> <td>.begin page</td> </tr> <tr> <td style="text-align: right;"><b>.br</b></td> <td>.break</td> </tr> <tr> <td style="text-align: right;"><b>.ce</b></td> <td>.center</td> </tr> <tr> <td style="text-align: right;"><b>.in</b></td> <td>.indent <i>n</i></td> </tr> <tr> <td style="text-align: right;"><b>.ll</b></td> <td>.line length <i>n</i></td> </tr> <tr> <td style="text-align: right;"><b>.nf</b></td> <td>.nofill</td> </tr> <tr> <td style="text-align: right;"><b>.pl</b></td> <td>.paper length <i>n</i></td> </tr> <tr> <td style="text-align: right;"><b>.sp</b></td> <td>.space [<i>n</i>]</td> </tr>
 </table>
-</dd></dl>
-<p> Other known preprocessors that are not available on all systems include</p>
-<dl>
-<dd>
-<table>
-<tr VALIGN=top>
-<td><code>grap</code></td>
-<td>for constructing graphical elements.
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>grn</code></td>
-<td>for including <code>gremlin</code>(1) pictures.
-</td>
-</tr>
-</table>
-</dd></dl>
-<h3>Formatter Programs</h3>
-<p>A <i>roff formatter</i> is a program that parses documents written in the <i>roff</i> formatting language or uses some of the <i>roff</i> macro packages. It generates <i>intermediate output</i>, which is intended to be fed into a single device postprocessor that must be specified by a command-line option to the formatter program. The documents must have been run through all necessary preprocessors before. </p>
-<p> The output produced by a <i>roff</i> formatter is represented in yet another language, the <i>intermediate output format</i> or <i>troff output</i>. This language was first specified in [CSTR~#97]; its GNU extension is documented in <code><a href="/docs/linux/man/5-groff_out/">groff_out</a></code>(5). The intermediate output language is a kind of assembly language compared to the high-level <i>roff</i> language. The generated intermediate output is optimized for a special device, but the language is the same for every device. </p>
-<p> The <i>roff</i> formatter is the heart of the <i>roff</i> system. The traditional <i>roff</i> had two formatters, <code>nroff</code> for text devices and <code>troff</code> for graphical devices. </p>
-<p> Often, the name <i>troff</i> is used as a general term to refer to both formatters.</p>
-<h3>Devices and Postprocessors</h3>
-<p>Devices are hardware interfaces like printers, text or graphical terminals, etc., or software interfaces such as a conversion into a different text or graphical format. </p>
-<p> A <i>roff</i> postprocessor is a program that transforms <i>troff</i> output into a form suitable for a special device. The <i>roff</i> postprocessors are like device drivers for the output target. </p>
-<p> For each device there is a postprocessor program that fits the device optimally. The postprocessor parses the generated intermediate output and generates device-specific code that is sent directly to the device. </p>
-<p> The names of the devices and the postprocessor programs are not fixed because they greatly depend on the software and hardware abilities of the actual computer. For example, the classical devices mentioned in [CSTR~#54] have greatly changed since the classical times. The old hardware doesn&#8217;t exist any longer and the old graphical conversions were quite imprecise when compared to their modern counterparts. </p>
-<p> For example, the PostScript device <i>post</i> in classical <i>troff</i> had a resolution of 720 units per inch, while <i>groff</i>&#8216;s <i>ps</i> device has 72000, a refinement of factor 100. </p>
-<p> Today the operating systems provide device drivers for most printer-like hardware, so it isn&#8217;t necessary to write a special hardware postprocessor for each printer.</p>
-<h2>Roff Programming</h2>
-<p>Documents using <i>roff</i> are normal text files decorated by <i>roff</i> formatting elements. The <i>roff</i> formatting language is quite powerful; it is almost a full programming language and provides elements to enlarge the language. With these, it became possible to develop macro packages that are tailored for special applications. Such macro packages are much handier than plain <i>roff</i>. So most people will choose a macro package without worrying about the internals of the <i>roff</i> language.</p>
-<h3>Macro Packages</h3>
-<p>Macro packages are collections of macros that are suitable to format a special kind of documents in a convenient way. This greatly eases the usage of <i>roff</i>. The macro definitions of a package are kept in a file called <i>name</i><code>.tmac</code> (classically <code>tmac.</code><i>name/</i>). All tmac files are stored in one or more directories at standardized positions. Details on the naming of macro packages and their placement is found in <code><a href="/docs/linux/man/5-groff_tmac/">groff_tmac</a></code>(5). </p>
-<p> A macro package that is to be used in a document can be announced to the formatter by the command-line option <code>-m</code>, see <code><a href="/docs/linux/man/1-troff/">troff</a></code>(1), or it can be specified within a document using the file inclusion requests of the <i>roff</i> language, see <code><a href="/docs/linux/man/7-groff/">groff</a></code>(7). </p>
-<p> Famous classical macro packages are <i>man</i> for traditional man pages, <i>mdoc</i> for BSD-style manual pages; the macro sets for books, articles, and letters are <i>me</i> (probably from the first name of its creator <i>Eric</i> Allman), <i>ms</i> (from <i>Manuscript Macros/</i>), and <i>mm</i> (from <i>Memorandum Macros/</i>).</p>
-<h3>The roff Formatting Language</h3>
-<p>The classical <i>roff</i> formatting language is documented in the <i>Troff User&#8217;s Manual</i> [CSTR~#54]. The <i>roff</i> language is a full programming language providing requests, definition of macros, escape sequences, string variables, number or size registers, and flow controls. </p>
-<p> <i>Requests</i> are the predefined basic formatting commands similar to the commands at the shell prompt. The user can define request-like elements using predefined <i>roff</i> elements. These are then called <i>macros</i>. A document writer will not note any difference in usage for requests or macros; both are written on a line on their own starting with a dot. </p>
-<p> <i>Escape sequences</i> are <i>roff</i> elements starting with a backslash They can be inserted anywhere, also in the midst of text in a line. They are used to implement various features, including the insertion of non-ASCII characters with font changes with in-line comments with the escaping of special control characters like and many other features. </p>
-<p> <i>Strings</i> are variables that can store a string. A string is stored by the <code>.ds</code> request. The stored string can be retrieved later by the <code>\*</code> escape sequence. </p>
-<p> <i>Registers</i> store numbers and sizes. A register can be set with the request <code>.nr</code> and its value can be retrieved by the escape sequence <code>
-</code>.</p>
-<h2>File Name Extensions</h2>
-<p>Manual pages (man pages) take the section number as a file name extension, e.g., the filename for this document is <i>roff.7</i>, i.e., it is kept in section~7 of the man pages. </p>
-<p> The classical macro packages take the package name as an extension, e.g. <i>file.</i><code>me</code> for a document using the <i>me</i> macro package, <i>file.</i><code>mm</code> for <i>mm</i>, <i>file.</i><code>ms</code> for <i>ms</i>, <i>file.</i><code>pic</code> for <i>pic</i> files, etc. </p>
-<p> But there is no general naming scheme for <i>roff</i> documents, though <i>file.</i><code>tr</code> for <i>troff file</i> is seen now and then. Maybe there should be a standardization for the filename extensions of <i>roff</i> files. </p>
-<p> File name extensions can be very handy in conjunction with the <code><a href="/docs/linux/man/1-less/">less</a></code>(1) pager. It provides the possibility to feed all input into a command-line pipe that is specified in the shell environment variable <code>LESSOPEN</code>. This process is not well documented, so here an example:</p>
-<dl>
-<dd>LESSOPEN=&#8217;|lesspipe %s&#8217;</dd></dl>
-<p> where <code>lesspipe</code> is either a system supplied command or a shell script of your own. </p>
-<p> More details for <i>file name extensions</i> can be found at <code><a href="/docs/linux/man/5-groff_filenames/">groff_filenames</a></code>(5).</p>
-<h2>Editing Roff</h2>
-<p>All <i>roff</i> formatters provide automated line breaks and horizontal and vertical spacing. In order to not disturb this, the following tips can be helpful.</p>
-<dl>
-<dt>&bull;</dt>
-<dd>Never include empty or blank lines in a <i>roff</i> document. Instead, use the empty request (a line consisting of a dot only) or a line comment <code>.\if a structuring element is needed.</code></dd>
-<dt>&bull;</dt>
-<dd>Never start a line with whitespace because this can lead to unexpected behavior. Indented paragraphs can be constructed in a controlled way by <i>roff</i> requests.</dd>
-<dt>&bull;</dt>
-<dd>Start each sentence on a line of its own, for the spacing after a dot is handled differently depending on whether it terminates an abbreviation or a sentence. To distinguish both cases, do a line break after each sentence.</dd>
-<dt>&bull;</dt>
-<dd>To additionally use the auto-fill mode in Emacs, it is best to insert an empty <i>roff</i> request (a line consisting of a dot only) after each sentence.</dd></dl>
-<p> The following example shows judicious line breaking in a <i>roff</i> input file.</p>
-<dl>
-<dd>This is an example of a .I roff document that you can type into your text editor. . This is the next sentence in the same paragraph. . This is a longer sentence stretching over several input lines; abbreviations like cf. are easily identified because the dot is not followed by a line break. . In the output, this sentence continues the same paragraph.</dd></dl>
-<h3>Editing with Emacs</h3>
-<p>The best program for editing a <i>roff</i> document is Emacs (or XEmacs); see <code><a href="/docs/linux/man/1-emacs/">emacs</a></code>(1). It provides an <i>nroff</i> mode that is suitable for all kinds of <i>roff</i> dialects. This mode can be activated by the following methods. </p>
-<p> When editing a file within Emacs the mode can be changed by typing &#8216;<i>M-x nroff-mode</i>&#8216;, where <code>M-x</code> means to hold down the <code>Meta</code> key (or <code>Alt</code>) and press the <code>x~</code>key at the same time. </p>
-<p> But it is also possible to have the mode automatically selected when the file is loaded into the editor.</p>
-<dl>
-<dt>&bull;</dt>
-<dd>The most general method is to include the following 3 comment lines at the end of the file.</dd>
-<dl>
-<dl>
-<dd>.\&quot; Local Variables: .\&quot; mode: nroff .\&quot; End:</dd></dl>
+<p>In 1965, MIT's Project MAC teamed with Bell Telephone Laboratories and General Electric (GE) to inaugurate the <a href="http://www.multicians.org">Multics</a> project. After a few years, Bell Labs discontinued its participation in Multics, famously prompting the development of Unix. Meanwhile, Saltzer's <i>RUNOFF</i> proved influential, seeing many ports and derivations elsewhere.</p>
+<p>In 1969, Doug McIlroy wrote one such reimplementation, adding extensions, in the BCPL language for a GE 645 running GECOS at the Bell Labs location in Murray Hill, New Jersey. In its manual, the control commands were termed “requests”, their two-letter names were canonical, and the control character was configurable with a <b>.cc</b> request. Other familiar requests emerged at this time; no-adjust (<b>.na</b>), need (<b>.ne</b>), page offset (<b>.po</b>), tab configuration (<b>.ta</b>, though it worked differently), temporary indent (<b>.ti</b>), character translation (<b>.tr</b>), and automatic underlining (<b>.ul</b>; on <i>RUNOFF</i> you had to backspace and underscore in the input yourself). <b>.fi</b> to enable filling of output lines got the name it retains to this day. McIlroy's program also featured a heuristic system for automatically placing hyphenation points, designed and implemented by Molly Wagner. It furthermore introduced numeric variables, termed registers. By 1971, this program had been ported to Multics and was known as <i>roff</i>, a name McIlroy attributes to Bob Morris, to distinguish it from CTSS <i>RUNOFF</i>.</p> <h3>Unix and <i>roff</i></h3>
+<p>McIlroy's <i>roff</i> was one of the first Unix programs. In Ritchie's term, it was “transliterated” from BCPL to DEC PDP-7 assembly language for the fledgling Unix operating system. Automatic hyphenation was managed with <b>.hc</b> and <b>.hy</b> requests, line spacing control was generalized with the <b>.ls</b> request, and what later <i>roff</i>s would call diversions were available via “footnote” requests. This <i>roff</i> indirectly funded operating systems research at Murray Hill; AT&amp;T prepared patent applications to the U.S. government with it. This arrangement enabled the group to acquire a PDP-11; <i>roff</i> promptly proved equal to the task of formatting the manual for what would become known as “First Edition Unix”, dated November 1971.</p>
+<p>Output from all of the foregoing programs was limited to line printers and paper terminals such as the IBM 2471 (based on the Selectric line of typewriters) and the Teletype Corporation Model 37. Proportionally spaced type was unavailable.</p> <h3>New <i>roff</i> and Typesetter <i>roff</i></h3>
+<p>The first years of Unix were spent in rapid evolution. The practicalities of preparing standardized documents like patent applications (and Unix manual pages), combined with McIlroy's enthusiasm for macro languages, perhaps created an irresistible pressure to make <i>roff</i> extensible. Joe Ossanna's <i>nroff</i>, literally a “new roff”, was the outlet for this pressure. By the time of Unix Version 3 (February 1973)—and still in PDP-11 assembly language—it sported a swath of features now considered essential to <i>roff</i> systems: definition of macros (<b>.de</b>), diversion of text thither (<b>.di</b>), and removal thereof (<b>.rm</b>); trap planting (<b>.wh</b>; “when”) and relocation (<b>.ch</b>; “change”); conditional processing (<b>.if</b>); and environments (<b>.ev</b>). Incremental improvements included assignment of the next page number (<b>.pn</b>); no-space mode (<b>.ns</b>) and restoration of vertical spacing (<b>.rs</b>); the saving (<b>.sv</b>) and output (<b>.os</b>) of vertical space; specification of replacement characters for tabs (<b>.tc</b>) and leaders (<b>.lc</b>); configuration of the no-break control character (<b>.c2</b>); shorthand to disable automatic hyphenation (<b>.nh</b>); a condensation of what were formerly six different requests for configuration of page “titles” (headers and footers) into one (<b>.tl</b>) with a length controlled separately from the line length (<b>.lt</b>); automatic line numbering (<b>.nm</b>); interactive input (<b>.rd</b>), which necessitated buffer-flushing (<b>.fl</b>), and was made convenient with early program cessation (<b>.ex</b>); source file inclusion in its modern form (<b>.so</b>; though <i>RUNOFF</i> had an “.append” control word for a similar purpose) and early advance to the next file argument (<b>.nx</b>); ignorable content (<b>.ig</b>); and programmable abort (<b>.ab</b>).</p>
+<p>Third Edition Unix also brought the <i><a href="/docs/linux/man/2-pipe/">pipe</a></i>(2) system call, the explosive growth of a componentized system based around it, and a “filter model” that remains perceptible today. Equally importantly, the Bell Labs site in Murray Hill acquired a Graphic Systems C/A/T phototypesetter, and with it came the necessity of expanding the capabilities of a <i>roff</i> system to cope with a variety of proportionally spaced typefaces at multiple sizes. Ossanna wrote a parallel implementation of <i>nroff</i> for the C/A/T, dubbing it <i>troff</i> (for “typesetter roff”). Unfortunately, surviving documentation does not illustrate what requests were implemented at this time for C/A/T support; the <i><a href="/docs/linux/man/1-troff/">troff</a></i>(1) man page in Fourth Edition Unix (November 1973) does not feature a request list, unlike <i><a href="/docs/linux/man/1-nroff/">nroff</a></i>(1). Apart from typesetter-driven features, Unix Version 4 <i>roff</i>s added string definitions (<b>.ds</b>); made the escape character configurable (<b>.ec</b>); and enabled the user to write diagnostics to the standard error stream (<b>.tm</b>). Around 1974, empowered with multiple type sizes, italics, and a symbol font specially commissioned by Bell Labs from Graphic Systems, Kernighan and Lorinda Cherry implemented <i>eqn</i> for typesetting mathematics. In the same year, for Fifth Edition Unix, Ossanna combined and reimplemented the two <i>roff</i>s in C, using that language's preprocessor to generate both from a single source tree.</p>
+<p>Ossanna documented the syntax of the input language to the <i>nroff</i> and <i>troff</i> programs in the “Troff User's Manual”, first published in 1976, with further revisions as late as 1992 by Kernighan. (The original version was entitled “Nroff/Troff User's Manual”, which may partially explain why <i>roff</i> practitioners have tended to refer to it by its AT&amp;T document identifier, “CSTR #54”.) Its final revision serves as the <i>de facto</i> specification of AT&amp;T <i>troff</i>, and all subsequent implementors of <i>roff</i> systems have done so in its shadow.</p>
+<p>A small and simple set of <i>roff</i> macros was first used for the manual pages of Unix Version 4 and persisted for two further releases, but the first macro package to be formally described and installed was <i>ms</i> by Michael Lesk in Version 6. He also wrote a manual, “Typing Documents on the Unix System”, describing <i>ms</i> and basic <i>nroff</i>/<i>troff</i> usage, updating it as the package accrued features. Sixth Edition (1975) additionally saw the debut of the <i>tbl</i> preprocessor for formatting tables, also by Lesk. <br/>
+</p>
+<p>For Unix Version 7 (January 1979), McIlroy designed, implemented, and documented the <i>man</i> macro package, introducing most of the macros described in <i><a href="/docs/linux/man/7-groff_man/">groff_man</a></i>(7) today, and edited volume 1 of the Version 7 manual using it. Documents composed using <i>ms</i> featured in volume 2, edited by Kernighan.</p>
+<p>Meanwhile, <i>troff</i> proved popular even at Unix sites that lacked a C/A/T device. Tom Ferrin of the University of California at San Francisco combined it with Allen Hershey's popular vector fonts to produce <i>vtroff</i>, which translated <i>troff</i>'s output to the command language used by Versatec and Benson-Varian plotters.</p>
+<p>Ossanna had passed away unexpectedly in 1977, and after the release of Version 7, with the C/A/T typesetter becoming supplanted by alternative devices such as the Autologic APS-5 and the Mergenthaler Linotron 202, Kernighan undertook a revision and rewrite of <i>troff</i> to generalize its design. To implement this revised architecture, he developed the font and device description file formats and the page description language that remain in use today. He described these novelties in the article “A Typesetter-independent TROFF”, last revised in 1982, and like the <i>troff</i> manual itself, it is widely known by a shorthand, “CSTR #97”.</p>
+<p>Kernighan's innovations prepared <i>troff</i> well for the introduction of the Adobe PostScript language in 1982 and a vibrant market in laser printers with built-in interpreters for it. An output driver for PostScript, <i>dpost</i>, was swiftly developed. However, AT&amp;T's software licensing practices kept Ossanna's <i>troff</i>, with its tight coupling to the C/A/T's capabilities, in parallel distribution with device-independent <i>troff</i> throughout the 1980s. Today, however, all actively maintained <i>troff</i>s follow Kernighan's device-independent design.</p> <h3><i>groff</i>—a free <i>roff</i> from GNU</h3>
+<p>The most important free <i>roff</i> project historically has been <i>groff</i>, the GNU implementation of <i>troff</i>, developed by James Clark starting in 1989 and distributed under <a href="http://www.gnu.org/copyleft">copyleft</a> licenses, ensuring to all the availability of source code and the freedom to modify and redistribute it, properties unprecedented in <i>roff</i> systems to that point. <i>groff</i> rapidly attracted contributors, and has served as a replacement for almost all applications of AT&amp;T <i>troff.</i> (Exceptions include <i>mv</i>, a macro package for preparation of viewgraphs and slides, and the <i>ideal</i> preprocessor, which produces diagrams from mathematical constraints.) Beyond that, it has added numerous features; see <i><a href="/docs/linux/man/7-groff_diff/">groff_diff</a></i>(7). Since its inception and for at least the following three decades, it has been used by practically all GNU/Linux and BSD operating systems.</p>
+<p><i>groff</i> continues to be developed, is available for almost all operating systems in common use (along with several obscure ones), and is free. These factors make <i>groff</i> the <i>de facto</i> <i>roff</i> standard today.</p> <h3>Other free <i>roff</i>s</h3>
+<p>In 2007, Caldera/SCO and Sun Microsystems, having acquired rights to AT&amp;T Unix System V <i>troff</i>, which was based on Documenter's Workbench (“DWB”) 2.0, itself a descendant of Bell Labs device-independent <i>troff</i>, released it under a free but GPL-incompatible license. Gunnar Ritter and later Carsten Kunze then enhanced it to produce <a href="https://github.com/n-t-roff/heirloom-doctools">Heirloom Doctools <i>troff</i></a>. Sometime later, AT&amp;T Software Technology made available a subsequent revision of Documenter's Workbench <i>troff</i>, <a href="https://github.com/n-t-roff/DWB3.3">DWB 3.3</a>, under yet another free but GPL-incompatible license. Kunze again ported the software to modern POSIX systems.</p>
+<p>In July 2013, Ali Gholami Rudi announced <a href="https://github.com/aligrudi/neatroff"><i>neatroff</i></a>, a permissively licensed new implementation.</p>
+<p>Another descendant of DWB <i>troff</i> is part of <a href="https://9fans.github.io/plan9port/">Plan 9 from User Space</a>. Since 2021, this <i>troff</i> has been available under permissive terms.</p> <h2>Using <i>roff</i></h2>
+<p>When you read a man page, often a <i>roff</i> is the program rendering it. Some <i>roff</i> implementations provide wrapper programs that make it easy to use the <i>roff</i> system from the shell's command line. These can be specific to a macro package, like <i><a href="/docs/linux/man/1-mmroff/">mmroff</a></i>(1), or more general. <i><a href="/docs/linux/man/1-groff/">groff</a></i>(1) provides command-line options sparing the user from constructing the long, order-dependent pipelines familiar to AT&amp;T <i>troff</i> users. Further, a heuristic program, <i><a href="/docs/linux/man/1-grog/">grog</a></i>(1), is available to infer from a document's contents which <i>groff</i> arguments should be used to process it.</p> <h3>The <i>roff</i> pipeline</h3>
+<p>A typical <i>roff</i> document is prepared by running one or more preprocessors in series, followed by a a formatter program and then an output driver (or “device postprocessor”). Commonly, these programs are structured into a pipeline; that is, each is run in sequence such that the output of one is taken as the input to the next, without passing through secondary storage. (Non-Unix systems may simulate pipelines with temporary files.)</p> 
+<pre>$ <i>preproc1</i> 
+<b>&lt; </b><i>input-file</i><b> | </b><i>preproc2</i><b> | </b>
+... <b>| troff </b>
+[<i>option</i>] 
+... <b>\</b>
+<b>    | </b><i>output-driver</i>
+</pre> <p>Once all preprocessors have run, they deliver pure <i>roff</i> language input to the formatter, which in turn generates a document in a page description language that is then interpreted by a postprocessor for viewing, printing, or further handling.</p>
+<p>Each program interprets input in a language that is independent of the others; some are purely descriptive, as with <i><a href="/docs/linux/man/1-tbl/">tbl</a></i>(1) and <i>roff</i> output, and some permit the definition of macros, as with <i><a href="/docs/linux/man/1-eqn/">eqn</a></i>(1) and <i>roff</i> input. Most <i>roff</i> input employs the macros of a document formatting package, intermixed with instructions for one or more preprocessors, and is seasoned with escape sequences and requests from the <i>roff</i> language. Some documents are simpler still, since their formatting packages discourage direct use of <i>roff</i> requests; man pages are a prominent example. Many features of the <i>roff</i> language are seldom needed by users; only authors of macro packages require a substantial command of them.</p> <h3>Preprocessors</h3>
+<p>A <i>roff</i> preprocessor is a program that, directly or ultimately, generates output in the <i>roff</i> language. Typically, each preprocessor defines a language of its own that transforms its input into that for <i>roff</i> or another preprocessor. As an example of the latter, <i>chem</i> produces <i>pic</i> input. Preprocessors must consequently be run in an appropriate order; <i><a href="/docs/linux/man/1-groff/">groff</a></i>(1) handles this automatically for all preprocessors supplied by the GNU <i>roff</i> system.</p>
+<p>Portions of the document written in preprocessor languages are usually bracketed by tokens that look like <i>roff</i> macro calls. <i>roff</i> preprocessor programs transform only the regions of the document intended for them. When a preprocessor language is used by a document, its corresponding program must process it before the input is seen by the formatter, or incorrect rendering is almost guaranteed.</p>
+<p>GNU <i>roff</i> provides several preprocessors, including <i>eqn</i>, <i>grn</i>, <i>pic</i>, <i>tbl</i>, <i>refer</i>, and <i>soelim</i>. See <i><a href="/docs/linux/man/1-groff/">groff</a></i>(1) for a complete list. Other preprocessors for <i>roff</i> systems are known.</p>
+ <table> <tr> <td><i>dformat</i></td> <td>depicts data structures;</td> </tr> <tr> <td><i>grap</i></td> <td>constructs statistical charts; and</td> </tr> <tr> <td><i>ideal</i></td> <td>draws diagrams using a constraint-based language.</td> </tr>
+</table> <h3>Formatter programs</h3>
+<p>A <i>roff</i> formatter transforms <i>roff</i> language input into a single file in a page description language, described in <i><a href="/docs/linux/man/5-groff_out/">groff_out</a></i>(5), intended for processing by a selected device. This page description language is specialized in its parameters, but not its syntax, for the selected device; the format is device-<i>independent</i>, but not device-<i>agnostic</i>. The parameters the formatter uses to arrange the document are stored in <i>device</i> and <i>font description files</i>; see <i><a href="/docs/linux/man/5-groff_font/">groff_font</a></i>(5).</p>
+<p>AT&amp;T Unix had two formatters—<i>nroff</i> for terminals, and <i>troff</i> for typesetters. Often, the name <i>troff</i> is used loosely to refer to both. When generalizing thus, <i>groff</i> documentation prefers the term “<i>roff</i>”. In GNU <i>roff</i>, the formatter program is always <i><a href="/docs/linux/man/1-troff/">troff</a></i>(1).</p> <h3>Devices and output drivers</h3>
+<p>To a <i>roff</i> system, a <i>device</i> is a hardware interface like a printer, a text or graphical terminal, or a standardized file format that unrelated software can interpret. An <i>output driver</i> is a program that parses the output of <i>troff</i> and produces instructions or markup specific to the device or file format it supports. An output driver might support multiple devices, particularly if they are similar.</p>
+<p>The names of the devices and their driver programs are not standardized. Technological fashions evolve; the devices popular for document preparation when AT&amp;T <i>troff</i> was first written in the 1970s are no longer used in production environments. Device capabilities have tended to increase, improving resolution and font repertoire, and adding color output and hyperlinking. Further, to reduce file size and processing time, AT&amp;T <i>troff</i>'s page description language placed low limits on the magnitudes of some quantities it could represent. Its PostScript output driver, <i>dpost</i>(1), had a resolution of 720 units per inch; <i>groff</i>'s <i><a href="/docs/linux/man/1-grops/">grops</a></i>(1) uses 72,000.</p> <h2><i>roff</i> programming</h2>
+<p>Documents using <i>roff</i> are normal text files interleaved with <i>roff</i> formatting elements. The <i>roff</i> language is powerful enough to support arbitrary computation and it supplies facilities that encourage extension. The primary such facility is macro definition; with this feature, macro packages have been developed that are tailored for particular applications.</p> <h3>Macro packages</h3>
+<p>Macro packages can have a much smaller vocabulary than <i>roff</i> itself; this trait combined with their domain-specific nature can make them easy to acquire and master. The implementation of a package <i>name</i> is typically kept in a file called “name<i>.tmac</i>” (historically, “<i>tmac.</i>name”). Find details on the naming and placement of macro packages in <i><a href="/docs/linux/man/5-groff_tmac/">groff_tmac</a></i>(5).</p>
+<p>A macro package anticipated for use in a document can be declared to the formatter by the command-line option <b>-m</b>; see <i><a href="/docs/linux/man/1-troff/">troff</a></i>(1). It can alternatively be specified within a document using the <b>mso</b> request of the <i>groff</i> language; see <i><a href="/docs/linux/man/7-groff/">groff</a></i>(7).</p>
+<p>Well-known packages include <i>man</i> for traditional man pages and <i>mdoc</i> for BSD-style manual pages. Packages for typesetting books, articles, and letters include <i>ms</i> (from “manuscript macros”), <i>me</i> (named by a system administrator from the first name of its creator, Eric Allman), <i>mm</i> (from “memorandum macros”), and <i>mom</i>, a punningly named package exercising many <i>groff</i> extensions. See <i><a href="/docs/linux/man/5-groff_tmac/">groff_tmac</a></i>(5) for more.</p> <h3>The <i>roff</i> formatting language</h3>
+<p>The <i>roff</i> language provides requests, escape sequences, macro definition facilities, string variables, registers for storage of numbers or dimensions, and control of execution flow. The theoretically minded will observe that a <i>roff</i> is not a mere markup language, but Turing-complete. It has storage (registers), it can perform tests (as in conditional expressions like “<b>(\n[i] &gt;= 1)</b>”), its “<b>if</b>” and related requests alter the flow of control, and macro definition permits unbounded recursion.</p>
+<p><i>Requests</i> and <i>escape sequences</i> are instructions, predefined parts of the language, that perform formatting operations, interpolate stored material, or otherwise change the state of the parser. The user can define their own request-like elements by composing together text, requests, and escape sequences <i>ad libitum.</i> A document writer will not (usually) note any difference in usage for requests or macros; both are found on control lines. However, there is a distinction; requests take either a fixed number of arguments (sometimes zero), silently ignoring any excess, or consume the rest of the input line, whereas macros can take a variable number of arguments. Since arguments are separated by spaces, macros require a means of embedding a space in an argument; in other words, of quoting it. This then demands a mechanism of embedding the quoting character itself, in case <i>it</i> is needed literally in a macro argument. AT&amp;T <i>troff</i> had complex rules involving the placement and repetition of the double quote to achieve both aims. <i>groff</i> cuts this knot by supporting a special character escape sequence for the neutral double quote, “<b>\[dq]</b>”, which never performs quoting in the typesetting language, but is simply a glyph, ‘<b>&quot;</b>’.</p>
+<p><i>Escape sequences</i> start with a backslash, “<b>\</b>”. They can appear almost anywhere, even in the midst of text on a line, and implement various features, including the insertion of special characters with “<b>\(<b><i>xx</i></b></b>” or “<b>\[<b><i>xxx</i></b>]</b>”, break suppression at input line endings with “<b>\c</b>”, font changes with “<b>\f</b>”, type size changes with “<b>\s</b>”, in-line comments with “<b>\&quot;</b>”, and many others.</p>
+<p><i>Strings</i> store text. They are populated with the <b>ds</b> request and interpolated using the <b>\*</b> escape sequence.</p>
+<p><i>Registers</i> store numbers and measurements. A register can be set with the request <b>nr</b> and its value can be retrieved by the escape sequence <b>\n</b>.</p> <h2>File naming conventions</h2>
+<p>The structure or content of a file name, beyond its location in the file system, is not significant to <i>roff</i> tools. <i>roff</i> documents employing “full-service” macro packages (see <i><a href="/docs/linux/man/5-groff_tmac/">groff_tmac</a></i>(5)) tend to be named with a suffix identifying the package; we thus see file names ending in <i>.man</i>, <i>.ms</i>, <i>.me</i>, <i>.mm</i>, and <i>.mom</i>, for instance. When installed, man pages tend to be named with the manual's section number as the suffix. For example, the file name for this document is <i>roff.7</i>. Practice for “raw” <i>roff</i> documents is less consistent; they are sometimes seen with a <i>.t</i> suffix.</p> <h2>Input conventions</h2>
+<p>Since a <i>roff</i> formatter fills text automatically, its experienced users tend to avoid visual composition of text in input files: the esthetic appeal of the formatted output is what matters. Therefore, <i>roff</i> input should be arranged such that it is easy for authors and maintainers to compose and develop the document, understand the syntax of <i>roff</i> requests, macro calls, and preprocessor languages used, and predict the behavior of the formatter. Several traditions have accrued in service of these goals.</p>
+<dl> 
+<dt>•</dt> 
+<dd>Follow sentence endings in the input with newlines to ease their recognition. It is frequently convenient to end text lines after colons and semicolons as well, as these typically precede independent clauses. Consider doing so after commas; they often occur in lists that become easy to scan when itemized by line, or constitute supplements to the sentence that are added, deleted, or updated to clarify it. Parenthetical and quoted phrases are also good candidates for placement on text lines by themselves.</dd> 
+<dt>•</dt> 
+<dd>Set your text editor's line length to 72 characters or fewer; see the subsections below. This limit, combined with the previous item of advice, makes it less common that an input line will wrap in your text editor, and thus will help you perceive excessively long constructions in your text. Recall that natural languages originate in speech, not writing, and that punctuation is correlated with pauses for breathing and changes in prosody.</dd> 
+<dt>•</dt> 
+<dd>Use <b>\&amp;</b> after “<b>!</b>”, “<b>?</b>”, and “<b>.</b>” if they are followed by space or newline characters and don't end a sentence.</dd> 
+<dt>•</dt> 
+<dd>In filled text lines, use <b>\&amp;</b> before “<b>.</b>” and “<b>'</b>” if they are preceded by space, so that revisions to the input don't turn them into control lines.</dd> 
+<dt>•</dt> 
+<dd>Do not use spaces to perform indentation or align columns of a table. Leading spaces are reliable when text is not being filled. (Exception: when laying out a table with GNU <i>tbl</i>, specifying the <b>nospaces</b> region option causes the program to ignore spaces at the boundaries of table cells.)</dd> 
+<dt>•</dt> 
+<dd>Comment your document. It is never too soon to apply comments to record information of use to future document maintainers (including your future self). The <b>\&quot;</b> escape sequence causes the formatter to ignore the remainder of the input line.</dd> 
+<dt>•</dt> 
+<dd>Use the empty request—a control character followed immediately by a newline—to visually manage separation of material in the input. Many of the <i>groff</i> project's own documents use an empty request between sentences, after macro definitions, and where a break is expected, and two empty requests between paragraphs or other requests or macro calls that will introduce vertical space into the document. You can combine the empty request with the comment escape sequence to include whole-line comments in your document, and even “comment out” sections of it.</dd>
 </dl>
-<dt>&bull;</dt>
-<dd>There is a set of file name extensions, e.g. the man pages that trigger the automatic activation of the <i>nroff</i> mode.</dd>
-<dt>&bull;</dt>
-<dd>Theoretically, it is possible to write the sequence</dd>
-<dl>
-<dl>
-<dd>.\&quot; -*- nroff -*-</dd></dl>
-</dl>
-<dd>as the first line of a file to have it started in <i>nroff</i> mode when loaded. Unfortunately, some applications such as the <code>man</code> program are confused by this; so this is deprecated.</dd></dl>
-<h3>Editing with Vim</h3>
-<p>Besides Emacs, some other editors provide <i>nroff</i> style files too, e.g. <code><a href="/docs/linux/man/1-vim/">vim</a></code>(1), an extension of the <code><a href="/docs/linux/man/1-vi/">vi</a></code>(1) program. Vim&#8217;s highlighting can be made to recognize <i>roff</i> files by setting the <i>filetype</i> option in a Vim <i>modeline</i>. For this feature to work, your copy of <code>vim</code> must be built with support for, and configured to enable, several features; consult the editor&#8217;s online help topics &#8220;auto-setting&#8221;, &#8220;filetype&#8221;, and &#8220;syntax&#8221;. Then put the following at the end of your <i>roff</i> files, after any Emacs configuration: </p>
-<dl>
-<dl>
-<dd>.\&quot; vim: set filetype=groff:</dd></dl>
-</dl>
-<p> Replace &#8220;groff&#8221; in the above with &#8220;nroff&#8221; if you want highlighing that does <i>not</i> recognize many of the GNU extensions to <i>roff</i>, such as request, register, and string names longer than two characters.</p>
-<h2>Authors</h2>
-<p>This document was written by Bernd Warken</p>
-<h2>See Also</h2>
-<p>There is a lot of documentation on <i>roff</i>. The original papers on classical <i>troff</i> are still available, and all aspects of <i>groff</i> are documented in great detail.</p>
-<h3>Internet sites</h3>
-<dl>
-<dt>History of Unix Manpages</dt>
-<dd>The history page of the mdocml project provides an overview of <i>roff</i> development up to date, with links to original documentation and comments of the original authors.</dd>
-<dt>troff.org</dt>
-<dd>The historical troff site provides an overview and pointers to the historical aspects of <i>roff</i>.</dd>
-<dt>Multics</dt>
-<dd>The Multics site contains a lot of information on the MIT projects, CTSS, Multics, early Unix, including <i>runoff</i>; especially useful are a glossary and the many links to ancient documents.</dd>
-<dt>Unix Archive</dt>
-<dd>The Ancient Unixes Archive provides the source code and some binaries of the ancient Unixes (including the source code of <i>troff</i> and its documentation) that were made public by Caldera since 2001, e.g. of the famous Unix version~7 for PDP-11 at the Unix V7 site</dd>
-<dt>Developers at AT&amp;T Bell Labs</dt>
-<dd>Bell Labs Computing and Mathematical Sciences Research provides a search facility for tracking information on the early developers.</dd>
-<dt>Plan 9</dt>
-<dd>The Plan~9 operating system by AT&amp;T Bell Labs.</dd>
-<dt>runoff</dt>
-<dd>Jerry Saltzer&#8217;s home page stores some documents using the ancient RUNOFF formatting language.</dd>
-<dt>CSTR Papers</dt>
-<dd>The Bell Labs (now Alcatel) CSTR site stores the original <i>troff</i> manuals (CSTR #54, #97, #114, #116, #122) and famous historical documents on programming.</dd>
-<dt>GNU roff</dt>
-<dd>The groff web site provides the free <i>roff</i> implementation <i>groff</i>, the actual standard <i>roff</i>.</dd></dl>
-<h3>Historical roff Documentation</h3>
-<p>Many classical <code>troff</code> documents are still available on-line. The two main manuals of the <i>troff</i> language are</p>
-<dl>
-<dt>[CSTR~#54]</dt>
-<dd>J. F. Ossanna, <i>Nroff/:Troff User&#8217;s Manual</i> Bell Labs, 1976; revised by Brian Kernighan, 1992.</dd>
-<dt>[CSTR~#97]</dt>
-<dd>Brian Kernighan, <i>A Typesetter-independent TROFF</i> Bell Labs, 1981, revised March 1982.</dd></dl>
-<p> The &#8220;little language&#8221; <i>roff</i> papers are</p>
-<dl>
-<dt>[CSTR~#114]</dt>
-<dd>Jon L. Bentley and Brian W. Kernighan, <i>GRAP &#8211; A Language for Typesetting Graphs</i> Bell Labs, August 1984.</dd>
-<dt>[CSTR~#116]</dt>
-<dd>Brian W. Kernighan, <i>PIC &#8211; A Graphics Language for Typesetting</i> Bell Labs, December 1984.</dd>
-<dt>[CSTR~#122]</dt>
-<dd>J. L. Bentley, L. W. Jelinski, and B. W. Kernighan, <i>CHEM &#8211; A Program for Typesetting Chemical Structure Diagrams,</i> <i>Computers and Chemistry</i> Bell Labs, April 1986.</dd></dl>
-<p> You can get an archive with most <i>classical roff documentation</i> as reasonable <i>PDF files</i> at <i>github</i> using the <i>shell command</i></p>
-<dl>
-<dd>$ git clone <a rel="nofollow" href="https://github.com/bwarken/roff_classical.git">https://github.com/bwarken/roff_classical.git</a></dd></dl>
-<h3>Manual Pages</h3>
-<p>Due to its complex structure, a full <i>roff</i> system has many man pages, each describing a single aspect of <i>roff</i>. Unfortunately, there is no general naming scheme for the documentation among the different <i>roff</i> implementations. In <i>groff</i>, the man page <code><a href="/docs/linux/man/1-groff/">groff</a></code>(1) contains a survey of all documentation available in <i>groff</i>. On other systems, you are on your own, but <code><a href="/docs/linux/man/1-troff/">troff</a></code>(1) might be a good starting point. </p>
+<p>An example sufficiently long to illustrate most of the above suggestions in practice follows. An arrow → indicates a tab character.</p>
+ <pre>.\&quot;   nroff this_file.roff | less
+.\&quot;   groff -T ps this_file.roff &gt; this_file.ps
+→The theory of relativity is intimately connected with
+the theory of space and time.
+.
+I shall therefore begin with a brief investigation of
+the origin of our ideas of space and time,
+although in doing so I know that I introduce a
+controversial subject.  \&quot; remainder of paragraph elided
+.
+.
+→The experiences of an individual appear to us arranged
+in a series of events;
+in this series the single events which we remember
+appear to be ordered according to the criterion of
+\[lq]earlier\[rq] and \[lq]later\[rq], \&quot; punct swapped
+which cannot be analysed further.
+.
+There exists,
+therefore,
+for the individual,
+an I-time,
+or subjective time.
+.
+This itself is not measurable.
+.
+I can,
+indeed,
+associate numbers with the events,
+in such a way that the greater number is associated with
+the later event than with an earlier one;
+but the nature of this association may be quite
+arbitrary.
+.
+This association I can define by means of a clock by
+comparing the order of events furnished by the clock
+with the order of a given series of events.
+.
+We understand by a clock something which provides a
+series of events which can be counted,
+and which has other properties of which we shall speak
+later.
+.\&quot; Albert Einstein, _The Meaning of Relativity_, 1922
+</pre> <h3>Editing with Emacs</h3>
+<p>Official GNU doctrine holds that the best program for editing a <i>roff</i> document is Emacs; see <i><a href="/docs/linux/man/1-emacs/">emacs</a></i>(1). It provides an <i>nroff</i> major mode that is suitable for all kinds of <i>roff</i> dialects. This mode can be activated by the following methods.</p>
+<p>When editing a file within Emacs the mode can be changed by typing “<i>M-x</i> <b>nroff-mode</b>”, where <i>M-x</i> means to hold down the meta key (often labelled “Alt”) while pressing and releasing the “x” key.</p>
+<p>It is also possible to have the mode automatically selected when a <i>roff</i> file is loaded into the editor.</p>
+<dl> 
+<dt>•</dt> 
+<dd>The most general approach includes file-local variables at the end of the file; we can also configure the fill column this way.</dd>
+</dl> <pre>.\&quot; Local Variables:
+.\&quot; fill-column: 72
+.\&quot; mode: nroff
+.\&quot; End:
+</pre> <dl> 
+<dt>•</dt> 
+<dd>Certain file name extensions, like those often used by man pages, activate <i>nroff</i> mode automatically.</dd> 
+<dt>•</dt> 
+<dd>Loading a file with the sequence</dd>
+</dl> <pre>.\&quot; -*- nroff -*-
+</pre>
+<p>in its first line into an Emacs buffer causes the editor to enter its <i>nroff</i> major mode. Unfortunately, some implementations of the <i><a href="/docs/linux/man/1-man/">man</a></i>(1) program are confused by this practice, so we discourage it.</p> <h3>Editing with Vim</h3>
+<p>Other editors provide support for <i>roff</i>-style files too, such as <i><a href="/docs/linux/man/1-vim/">vim</a></i>(1), an extension of the <i><a href="/docs/linux/man/1-vi/">vi</a></i>(1) program. Vim's highlighting can be made to recognize <i>roff</i> files by setting the <b>filetype</b> option in a Vim <i>modeline</i>. For this feature to work, your copy of <i>vim</i> must be built with support for, and configured to enable, several features; consult the editor's online help topics “auto-setting”, “filetype”, and “syntax”. Then put the following at the end of your <i>roff</i> files, after any Emacs configuration.</p> <dl> 
+ 
+<dd> <pre>.\&quot; vim: set filetype=groff textwidth=72:
+    </pre> </dd>
+</dl> <p>Replace “groff” in the above with “nroff” if you want highlighting that does <i>not</i> recognize many of the GNU extensions to <i>roff</i>, such as request, register, and string names longer than two characters.</p> <h2>Authors</h2>
+<p>This document was written by <a href="mailto:groff-bernd.warken-72@web.de">Bernd Warken</a> and <a href="mailto:g.branden.robinson@gmail.com">G. Branden Robinson</a>.</p> <h2>See also</h2>
+<p>Much <i>roff</i> documentation is available. The Bell Labs papers describing AT&amp;T <i>troff</i> remain available, and <i>groff</i> is documented comprehensively.</p> <h3>Internet sites</h3>
+<p><a href="https://github.com/larrykollar/Unix-Text-Processing"><i>Unix Text Processing</i></a>, by Dale Dougherty and Tim O'Reilly, 1987, Hayden Books. This well-regarded text brings the reader from a state of no knowledge of Unix or text editing (if necessary) to sophisticated computer-aided typesetting. It has been placed under a free software license by its authors and updated by a team of <i>groff</i> contributors and enthusiasts.</p>
+<p><a href="http://manpages.bsd.lv/history.html">“History of Unix Manpages”</a>, an online article maintained by the mdocml project, provides an overview of <i>roff</i> development from Saltzer's <i>RUNOFF</i> to 2008, with links to original documentation and recollections of the authors and their contemporaries.</p>
+<p><a href="http://www.troff.org/">troff.org</a>, Ralph Corderoy's <i>troff</i> site, provides an overview and pointers to much historical <i>roff</i> information.</p>
+<p><a href="http://www.multicians.org/">Multicians</a>, a site by Multics enthusiasts, contains a lot of information on the MIT projects CTSS and Multics, including <i>RUNOFF</i>; it is especially useful for its glossary and the many links to historical documents.</p>
+<p><a href="http://www.tuhs.org/Archive/">The Unix Archive</a>, curated by the Unix Heritage Society, provides the source code and some binaries of historical Unices (including the source code of some versions of <i>troff</i> and its documentation) contributed by their copyright holders.</p>
+<p><a href="http://web.mit.edu/Saltzer/www/publications/pubs.html">Jerry Saltzer's home page</a> stores some documents using the original <i>RUNOFF</i> formatting language.</p>
+<p><a href="http://www.gnu.org/software/groff"><i>groff</i></a>, GNU <i>roff</i>'s web site, provides convenient access to <i>groff</i>'s source code repository, bug tracker, and mailing lists (including archives and the subscription interface).</p> <h3>Historical <i>roff</i> documentation</h3>
+<p>Many AT&amp;T <i>troff</i> documents are available online, and can be found at Ralph Corderoy's site (see above) or via Internet search. Of foremost significance are those describing the language and its device-independent implementation.</p>
+<p>“Troff User's Manual” by Joseph F. Ossanna, 1976 (revised by Brian W. Kernighan, 1992), AT&amp;T Bell Laboratories Computing Science Technical Report No. 54.</p>
+<p>“A Typesetter-independent TROFF” by Brian W. Kernighan, 1982, AT&amp;T Bell Laboratories Computing Science Technical Report No. 97.</p>
+<p>You can obtain many relevant Bell Labs papers in PDF from <a href="https://github.com/bwarken/roff_classical.git">Bernd Warken's “roff classical” GitHub repository</a>.</p> <h3>Manual pages</h3>
+<p>A componentized system like <i>roff</i> potentially has many man pages, each describing an aspect of it. Unfortunately, there is no consistent naming scheme for these pages among the various implementations.</p>
+<p>In GNU <i>roff</i>, the <i><a href="/docs/linux/man/1-groff/">groff</a></i>(1) man page enumerates all man pages distributed with the system, and individual pages frequently refer to external resources as well as manuals on a variety of topics imbricated with <i>groff</i>.</p>
+<p>In other <i>roff</i>s, you are on your own, but <i><a href="/docs/linux/man/1-troff/">troff</a></i>(1) might be a good starting point.</p>
