@@ -8,31 +8,28 @@ url: "/docs/linux/man/3-hwloc_get_shared_cache_covering_obj/"
 description: "hwlocality_helper_find_cache – Looking at Cache Objects"
 ---
 
-<p> hwlocality_helper_find_cache &#8211; Looking at Cache Objects </p>
-<h3>Functions</h3>
-<p> static int <code>hwloc_get_cache_type_depth</code> (<code>hwloc_topology_t</code> topology, unsigned cachelevel, <code>hwloc_obj_cache_type_t</code> cachetype) </p>
-<p> static <code>hwloc_obj_t</code> <code>hwloc_get_cache_covering_cpuset</code> (<code>hwloc_topology_t</code> topology, <code>hwloc_const_cpuset_t</code> set) </p>
-<p> static <code>hwloc_obj_t</code> <code>hwloc_get_shared_cache_covering_obj</code> (<code>hwloc_topology_t</code> topology, <code>hwloc_obj_t</code> obj) </p>
-<h2>Detailed Description</h2>
-<h2>Function Documentation</h2>
-<h3>static <code>hwloc_obj_t</code> hwloc_get_cache_covering_cpuset (<code>hwloc_topology_t</code> topology, <code>hwloc_const_cpuset_t</code> set) [inline], [static]</h3>
-<p> Get the first cache covering a cpuset set. </p>
-<p> <code>Returns:</code></p>
-<dl>
-<dd> NULL if no cache matches.</dd></dl>
-<p> <code>Note:</code></p>
-<dl>
-<dd> This function cannot work if the root object does not have a CPU set, e.g. if the topology is made of different machines.</dd></dl>
-<h3>static int hwloc_get_cache_type_depth (<code>hwloc_topology_t</code> topology, unsigned cachelevel, <code>hwloc_obj_cache_type_t</code> cachetype) [inline], [static]</h3>
-<p> Find the depth of cache objects matching cache depth and type. Return the depth of the topology level that contains cache objects whose attributes match cachedepth and cachetype. This function intends to disambiguate the case where <code>hwloc_get_type_depth()</code> returns <code>HWLOC_TYPE_DEPTH_MULTIPLE</code>. </p>
-<p> If no cache level matches, <code>HWLOC_TYPE_DEPTH_UNKNOWN</code> is returned. </p>
-<p> If cachetype is <code>HWLOC_OBJ_CACHE_UNIFIED</code>, the depth of the unique matching unified cache level is returned. </p>
-<p> If cachetype is <code>HWLOC_OBJ_CACHE_DATA</code> or <code>HWLOC_OBJ_CACHE_INSTRUCTION</code>, either a matching cache, or a unified cache is returned. </p>
-<p> If cachetype is -1, it is ignored and multiple levels may match. The function returns either the depth of a uniquely matching level or <code>HWLOC_TYPE_DEPTH_MULTIPLE</code>.</p>
-<h3>static <code>hwloc_obj_t</code> hwloc_get_shared_cache_covering_obj (<code>hwloc_topology_t</code> topology, <code>hwloc_obj_t</code> obj) [inline], [static]</h3>
-<p> Get the first cache shared between an object and somebody else. </p>
-<p> <code>Returns:</code></p>
-<dl>
-<dd> NULL if no cache matches or if an invalid object is given.</dd></dl>
-<h2>Author</h2>
-<p> Generated automatically by Doxygen for Hardware Locality (hwloc) from the source code. </p>
+<p>hwlocality_helper_find_cache – Looking at Cache Objects</p> <h2>SYNOPSIS</h2>
+<h3>Functions</h3><pre><code>int hwloc_get_cache_type_depth (hwloc_topology_t topology, unsigned cachelevel, hwloc_obj_cache_type_t cachetype)
+hwloc_obj_t hwloc_get_cache_covering_cpuset (hwloc_topology_t topology, hwloc_const_cpuset_t set)
+hwloc_obj_t hwloc_get_shared_cache_covering_obj (hwloc_topology_t topology, hwloc_obj_t obj)</code></pre> <h2>Function Documentation</h2> <h3><b>hwloc_obj_t</b> hwloc_get_cache_covering_cpuset (<b>hwloc_topology_t</b> topology, <b>hwloc_const_cpuset_t</b> set) [inline]</h3>
+<p>Get the first data (or unified) cache covering a cpuset set.</p>
+<p><b>Returns</b></p>
+<p>a covering cache, or NULL if no cache matches.</p> <h3>int hwloc_get_cache_type_depth (<b>hwloc_topology_t</b> topology, unsigned cachelevel, <b>hwloc_obj_cache_type_t</b> cachetype) [inline]</h3>
+<p>Find the depth of cache objects matching cache level and type. Return the depth of the topology level that contains cache objects whose attributes match cachelevel and cachetype.</p>
+
+<p>This function is identical to calling <b>hwloc_get_type_depth()</b> with the corresponding type such as <b>HWLOC_OBJ_L1ICACHE</b>, except that it may also return a Unified cache when looking for an instruction cache.</p>
+
+<p><b>Returns</b></p>
+<p>the depth of the unique matching unified cache level is returned if cachetype is <b>HWLOC_OBJ_CACHE_UNIFIED</b>.</p>
+<p>the depth of either a matching cache level or a unified cache level if cachetype is <b>HWLOC_OBJ_CACHE_DATA</b> or <b>HWLOC_OBJ_CACHE_INSTRUCTION</b>.</p>
+
+<p>the depth of the matching level if cachetype is -1 but only one level matches.</p>
+
+<p><b>HWLOC_TYPE_DEPTH_MULTIPLE</b> if cachetype is -1 but multiple levels match.</p>
+
+<p><b>HWLOC_TYPE_DEPTH_UNKNOWN</b> if no cache level matches.</p> <h3><b>hwloc_obj_t</b> hwloc_get_shared_cache_covering_obj (<b>hwloc_topology_t</b> topology, <b>hwloc_obj_t</b> obj) [inline]</h3>
+<p>Get the first data (or unified) cache shared between an object and somebody else.</p>
+<p><b>Returns</b></p>
+<p>a shared cache.</p>
+<p>NULL if no cache matches or if an invalid object is given (e.g. I/O object).</p> <h2>Author</h2>
+<p>Generated automatically by Doxygen for Hardware Locality (hwloc) from the source code.</p>
