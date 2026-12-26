@@ -4,29 +4,20 @@ name: "mongoc_host_list_t"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-mongoc_host_list_t/"
-description: "mongoc_host_list_t – typedef struct { mongoc_host_list_t *next; char host [BSON_HOST_NAME_MAX + 1]; char host_and_port [BSON_HOST_NAME_MAX + 7]; uint16_t port; int family; void *padding [4]; } mong..."
+description: "mongoc_host_list_t – The host and port of a MongoDB server."
 ---
 
-<p>mongoc_host_list_t &#8211; typedef struct {<br/>
-mongoc_host_list_t&nbsp;*next;<br/>
-char&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;host&nbsp;[BSON_HOST_NAME_MAX&nbsp;+&nbsp;1];<br/>
-char&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;host_and_port&nbsp;[BSON_HOST_NAME_MAX&nbsp;+&nbsp;7];<br/>
-uint16_t&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;port;<br/>
-int&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;family;<br/>
-void&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*padding&nbsp;[4]; } mongoc_host_list_t;</p>
-<h2>Synopsis</h2>
-<pre>typedef struct
-{
- mongoc_host_list_t *next;
- char host [BSON_HOST_NAME_MAX + 1];
- char host_and_port [BSON_HOST_NAME_MAX + 7];
- uint16_t port;
- int family;
- void *padding [4];
-} mongoc_host_list_t;</pre>
-<h2>Description</h2>
-<p>The host and port of a MongoDB server. Can be part of a linked list: for example the return value of <code>mongoc_uri_get_hosts</code> when multiple hosts are provided in the MongoDB URI. </p>
-<h2>See Also</h2>
-<p><code>mongoc_uri_get_hosts</code> and <code>mongoc_cursor_get_host</code> \&amp;. </p>
-<h2>Colophon</h2>
-<p>This page is part of MongoDB C Driver. Please report any bugs at <a rel="nofollow" href="https://jira.mongodb.org/browse/CDRIVER.">https://jira.mongodb.org/browse/CDRIVER.</a></p>
+<pre><code>typedef struct {
+   mongoc_host_list_t *next;
+   char host[BSON_HOST_NAME_MAX + 1];
+   char host_and_port[BSON_HOST_NAME_MAX + 7];
+   uint16_t port;
+   int family;
+   void *padding[4];
+} mongoc_host_list_t;</code></pre><h2>DESCRIPTION</h2>
+<p>The host and port of a MongoDB server. Can be part of a linked list: for example the return value of mongoc_uri_get_hosts() when multiple hosts are provided in the MongoDB URI.</p>
+<p><b>See also:</b></p> <pre>mongoc_uri_get_hosts() and mongoc_cursor_get_host().</pre>
+
+<h2>Author</h2>
+<p>MongoDB, Inc</p> <h2>Copyright</h2>
+<p>2009-present, MongoDB, Inc.</p>

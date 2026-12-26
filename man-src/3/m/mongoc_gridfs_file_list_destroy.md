@@ -4,18 +4,14 @@ name: "mongoc_gridfs_file_list_destroy"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-mongoc_gridfs_file_list_destroy/"
-description: "mongoc_gridfs_file_list_destroy() – Frees a mongoc_gridfs_file_list_t and releases any associated resources."
+description: "mongoc_gridfs_file_list_destroy – Frees a mongoc_gridfs_file_list_t and releases any associated resources."
 ---
 
-<p>mongoc_gridfs_file_list_destroy() &#8211; Frees a mongoc_gridfs_file_list_t and releases any associated resources.</p>
-<h2>Synopsis</h2>
-<pre>void
-mongoc_gridfs_file_list_destroy (mongoc_gridfs_file_list_t *list);</pre>
-<h2>Parameters</h2>
-<dl COMPACT>
-<dt><code>list</code></dt>
-<dd>A <code>mongoc_gridfs_file_list_t</code> \&amp;.</dd></dl>
-<h2>Description</h2>
-<p>Frees a <code>mongoc_gridfs_file_list_t</code> and releases any associated resources. </p>
-<h2>Colophon</h2>
-<p>This page is part of MongoDB C Driver. Please report any bugs at <a rel="nofollow" href="https://jira.mongodb.org/browse/CDRIVER.">https://jira.mongodb.org/browse/CDRIVER.</a></p>
+<pre><code>void
+mongoc_gridfs_file_list_destroy (mongoc_gridfs_file_list_t *list);</code></pre><h2>PARAMETERS</h2> <dl> 
+<dt>•</dt> 
+<dd><b>list</b>: A mongoc_gridfs_file_list_t.</dd>
+</dl><h2>DESCRIPTION</h2>
+<p>Frees a <b>mongoc_gridfs_file_list_t</b> and releases any associated resources. Does nothing if <b>list</b> is NULL.</p> <h2>Author</h2>
+<p>MongoDB, Inc</p> <h2>Copyright</h2>
+<p>2009-present, MongoDB, Inc.</p>

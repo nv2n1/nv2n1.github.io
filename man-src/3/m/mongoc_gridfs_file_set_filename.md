@@ -4,23 +4,14 @@ name: "mongoc_gridfs_file_set_filename"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-mongoc_gridfs_file_set_filename/"
-description: "mongoc_gridfs_file_set_filename() – Sets the filename for file."
+description: "mongoc_gridfs_file_set_filename – Sets the filename for file."
 ---
 
-<p>mongoc_gridfs_file_set_filename() &#8211; Sets the filename for file.</p>
-<h2>Synopsis</h2>
-<pre>void
+<pre><code>void
 mongoc_gridfs_file_set_filename (mongoc_gridfs_file_t *file,
- const char *filename);</pre>
-<h2>Parameters</h2>
-<dl COMPACT>
-<dt><code>file</code></dt>
-<dd>A <code>mongoc_gridfs_file_t</code> \&amp;.</dd></dl>
-<dl COMPACT>
-<dt><code>str</code></dt>
-<dd>A UTF-8 encoded string containing the filename.</dd></dl>
-<h2>Description</h2>
-<p>Sets the filename for <code>file</code> \&amp;. </p>
-<p> You need to call <code><a href="/docs/linux/man/3-mongoc_gridfs_file_save/">mongoc_gridfs_file_save</a>(3)</code> to persist this change. </p>
-<h2>Colophon</h2>
-<p>This page is part of MongoDB C Driver. Please report any bugs at <a rel="nofollow" href="https://jira.mongodb.org/browse/CDRIVER.">https://jira.mongodb.org/browse/CDRIVER.</a></p>
+                                 const char *filename);</code></pre><h2>PARAMETERS</h2> <ul> <li><b>file</b>: A mongoc_gridfs_file_t.</li> <li><b>str</b>: A UTF-8 encoded string containing the filename.</li>
+</ul><h2>DESCRIPTION</h2>
+<p>Sets the filename for <b>file</b>.</p>
+<p>You need to call mongoc_gridfs_file_save() to persist this change.</p> <h2>Author</h2>
+<p>MongoDB, Inc</p> <h2>Copyright</h2>
+<p>2009-present, MongoDB, Inc.</p>
