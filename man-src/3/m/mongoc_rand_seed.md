@@ -4,22 +4,12 @@ name: "mongoc_rand_seed"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-mongoc_rand_seed/"
-description: "mongoc_rand_seed() – Seeds the mongoc random number generator with num bytes of entropy."
+description: "mongoc_rand_seed – Seeds the mongoc random number generator with num bytes of entropy."
 ---
 
-<p>mongoc_rand_seed() &#8211; Seeds the mongoc random number generator with num bytes of entropy.</p>
-<h2>Synopsis</h2>
-<pre>void
-mongoc_rand_seed(const void *buf,
- int num);</pre>
-<h2>Description</h2>
-<p>Seeds the mongoc random number generator with num bytes of entropy. </p>
-<h2>Parameters</h2>
-<dl COMPACT>
-<dt><code>buf</code></dt>
-<dd>A buffer.</dd></dl>
-<dl COMPACT>
-<dt><code>num</code></dt>
-<dd>An int of number of bytes in buf.</dd></dl>
-<h2>Colophon</h2>
-<p>This page is part of MongoDB C Driver. Please report any bugs at <a rel="nofollow" href="https://jira.mongodb.org/browse/CDRIVER.">https://jira.mongodb.org/browse/CDRIVER.</a></p>
+<pre><code>void
+mongoc_rand_seed (const void *buf, int num);</code></pre><h2>DESCRIPTION</h2>
+<p>Seeds the mongoc random number generator with num bytes of entropy.</p> <h2>PARAMETERS</h2> <ul> <li><b>buf</b>: A buffer.</li> <li><b>num</b>: An int of number of bytes in buf.</li>
+</ul><h2>Author</h2>
+<p>MongoDB, Inc</p> <h2>Copyright</h2>
+<p>2009-present, MongoDB, Inc.</p>
