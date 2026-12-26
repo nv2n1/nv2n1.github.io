@@ -5,16 +5,11 @@ name: "bson_context_get_default"
 section: "3"
 letter: "b"
 url: "/docs/linux/man/3-bson_context_get_default/"
-description: "bson_context_get_default() – None"
+description: "bson_context_get_default – The bson_context_get_default() function shall return the default bson_context_t for the process."
 ---
 
-<p> bson_context_get_default() &#8211; None</p>
-<h2>SYNOPSIS</h2>
-<pre>
-bson_context_t *
-bson_context_get_default (void) BSON_GNUC_CONST;
-</pre>
-<h2>RETURNS</h2>
-<p> The <code><a href="/docs/linux/man/3-bson_context_get_default/">bson_context_get_default</a>(3)</code> function shall return the default, thread-safe, <code>bson_context_t</code> for the process. </p>
-<h2>COLOPHON</h2>
-<p> This page is part of libbson. Please report any bugs at <a rel="nofollow" href="https://jira.mongodb.org/browse/CDRIVER.">https://jira.mongodb.org/browse/CDRIVER.</a> </p>
+<pre><code>bson_context_t *
+bson_context_get_default (void);</code></pre><h2>RETURNS</h2>
+<p>The <b>bson_context_get_default()</b> function shall return the default bson_context_t for the process. This context is created with the flags <b>BSON_CONTEXT_THREAD_SAFE</b> and <b>BSON_CONTEXT_DISABLE_PID_CACHE</b>.</p> <h2>Author</h2>
+<p>MongoDB, Inc</p> <h2>Copyright</h2>
+<p>2009-present, MongoDB, Inc.</p>

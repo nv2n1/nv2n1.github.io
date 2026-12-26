@@ -5,19 +5,14 @@ name: "bson_free"
 section: "3"
 letter: "b"
 url: "/docs/linux/man/3-bson_free/"
-description: "bson_free() – This function shall free the memory supplied by mem. This should be used by functions that require you free the result with bson_free()."
+description: "bson_free – This function shall free the memory supplied by mem."
 ---
 
-<p> bson_free() &#8211; This function shall free the memory supplied by mem. This should be used by functions that require you free the result with bson_free().</p>
-<h2>SYNOPSIS</h2>
-<pre><code>
-void bson_free(void *mem);
-</code></pre>
-<h2>PARAMETERS</h2>
-<dl>
-<dt><code>mem</code></dt>
-<dd> A memory region.</dd></dl>
-<h2>DESCRIPTION</h2>
-<p> This function shall free the memory supplied by <code>mem</code> \&amp;. This should be used by functions that require you free the result with <code><a href="/docs/linux/man/3-bson_free/">bson_free</a>(3)</code> \&amp;. </p>
-<h2>COLOPHON</h2>
-<p> This page is part of libbson. Please report any bugs at <a rel="nofollow" href="https://jira.mongodb.org/browse/CDRIVER.">https://jira.mongodb.org/browse/CDRIVER.</a> </p>
+<pre><code>void
+bson_free (void *mem);</code></pre><h2>PARAMETERS</h2> <dl> 
+<dt>•</dt> 
+<dd><b>mem</b>: A memory region.</dd>
+</dl><h2>DESCRIPTION</h2>
+<p>This function shall free the memory supplied by <b>mem</b>. This should be used by functions that require you free the result with <b>bson_free()</b>.</p> <h2>Author</h2>
+<p>MongoDB, Inc</p> <h2>Copyright</h2>
+<p>2009-present, MongoDB, Inc.</p>
