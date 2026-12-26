@@ -5,19 +5,14 @@ name: "bson_value_destroy"
 section: "3"
 letter: "b"
 url: "/docs/linux/man/3-bson_value_destroy/"
-description: "bson_value_destroy() – Releases any resources associated with value."
+description: "bson_value_destroy – Releases any resources associated with value."
 ---
 
-<p> bson_value_destroy() &#8211; Releases any resources associated with value.</p>
-<h2>SYNOPSIS</h2>
-<pre><code>
-void bson_value_destroy(bson_value_t *value);
-</code></pre>
-<h2>PARAMETERS</h2>
-<dl>
-<dt><code>value</code></dt>
-<dd> A <code>bson_value_t</code> \&amp;.</dd></dl>
-<h2>DESCRIPTION</h2>
-<p> Releases any resources associated with <code>value</code> \&amp;. </p>
-<h2>COLOPHON</h2>
-<p> This page is part of libbson. Please report any bugs at <a rel="nofollow" href="https://jira.mongodb.org/browse/CDRIVER.">https://jira.mongodb.org/browse/CDRIVER.</a> </p>
+<pre><code>void
+bson_value_destroy (bson_value_t *value);</code></pre><h2>PARAMETERS</h2> <dl> 
+<dt>•</dt> 
+<dd><b>value</b>: A bson_value_t.</dd>
+</dl><h2>DESCRIPTION</h2>
+<p>Releases any resources associated with <b>value</b>. Does nothing if <b>value</b> is NULL.</p> <h2>Author</h2>
+<p>MongoDB, Inc</p> <h2>Copyright</h2>
+<p>2009-present, MongoDB, Inc.</p>

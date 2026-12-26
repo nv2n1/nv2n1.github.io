@@ -7,9 +7,7 @@ url: "/docs/linux/man/3-fccharsetcopy/"
 description: "FcCharSetCopy – Copy a charset"
 ---
 
-<p>FcCharSetCopy &#8211; Copy a charset </p>
-<h2>Synopsis</h2>
-<p><code>#include &lt;fontconfig/fontconfig.h&gt; </p>
-<p> FcCharSet * FcCharSetCopy (FcCharSet *</code><i>src</i><code>); </code></p>
-<h2>Description</h2>
+<p>FcCharSetCopy – Copy a charset</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;fontconfig/fontconfig.h&gt;
+FcCharSet * FcCharSetCopy (FcCharSet *src);</code></pre><h2>DESCRIPTION</h2>
 <p>Makes a copy of <i>src</i>; note that this may not actually do anything more than increment the reference count on <i>src</i>.</p>
