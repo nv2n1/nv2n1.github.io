@@ -46631,9 +46631,9 @@
 {"id": 341385, "section": "5", "name": "ddupdate-conf", "url": "/docs/linux/man/5-ddupdate-conf/", "title": "ddupdate-conf(5)", "description": "ddupdate.conf – ddupdate configuration file."}
 {"id": 341386, "section": "5", "name": "deb-buildinfo", "url": "/docs/linux/man/5-deb-buildinfo/", "title": "deb-buildinfo(5)", "description": "deb-buildinfo – Debian build information file format"}
 {"id": 341387, "section": "5", "name": "deb-changelog", "url": "/docs/linux/man/5-deb-changelog/", "title": "deb-changelog(5)", "description": "deb-changelog – dpkg source packages' changelog file format"}
-{"id": 341388, "section": "5", "name": "deb-changes", "url": "/docs/linux/man/5-deb-changes/", "title": "deb-changes(5)", "description": "deb-changes – Debian changes file format"}
+{"id": 341388, "section": "5", "name": "deb-changes", "url": "/docs/linux/man/5-deb-changes/", "title": "deb-changes(5)", "description": "deb-changes – Debian upload changes control file format"}
 {"id": 341389, "section": "5", "name": "deb-conffiles", "url": "/docs/linux/man/5-deb-conffiles/", "title": "deb-conffiles(5)", "description": "deb-conffiles – package conffiles"}
-{"id": 341390, "section": "5", "name": "deb-control", "url": "/docs/linux/man/5-deb-control/", "title": "deb-control(5)", "description": "deb-control – Debian binary packages' master control file format"}
+{"id": 341390, "section": "5", "name": "deb-control", "url": "/docs/linux/man/5-deb-control/", "title": "deb-control(5)", "description": "deb-control – Debian binary package control file format"}
 {"id": 341391, "section": "5", "name": "deb-extra-override", "url": "/docs/linux/man/5-deb-extra-override/", "title": "deb-extra-override(5)", "description": "deb-extra-override – Debian archive extra override file"}
 {"id": 341392, "section": "5", "name": "deb-md5sums", "url": "/docs/linux/man/5-deb-md5sums/", "title": "deb-md5sums(5)", "description": "deb-md5sums – package MD5 file digests"}
 {"id": 341393, "section": "5", "name": "deb-old", "url": "/docs/linux/man/5-deb-old/", "title": "deb-old(5)", "description": "deb-old – old style Debian binary package format"}
@@ -46645,7 +46645,7 @@
 {"id": 341399, "section": "5", "name": "deb-prerm", "url": "/docs/linux/man/5-deb-prerm/", "title": "deb-prerm(5)", "description": "deb-prerm – package pre-removal maintainer script"}
 {"id": 341400, "section": "5", "name": "deb-shlibs", "url": "/docs/linux/man/5-deb-shlibs/", "title": "deb-shlibs(5)", "description": "deb-shlibs – Debian shared library information file"}
 {"id": 341401, "section": "5", "name": "deb-split", "url": "/docs/linux/man/5-deb-split/", "title": "deb-split(5)", "description": "deb-split – Debian multi-part binary package format"}
-{"id": 341402, "section": "5", "name": "deb-src-control", "url": "/docs/linux/man/5-deb-src-control/", "title": "deb-src-control(5)", "description": "deb-src-control – Debian source packages' master control file format"}
+{"id": 341402, "section": "5", "name": "deb-src-control", "url": "/docs/linux/man/5-deb-src-control/", "title": "deb-src-control(5)", "description": "deb-src-control – Debian source package template control file format"}
 {"id": 341403, "section": "5", "name": "deb-src-files", "url": "/docs/linux/man/5-deb-src-files/", "title": "deb-src-files(5)", "description": "deb-src-files – Debian distribute files format"}
 {"id": 341404, "section": "5", "name": "deb-src-rules", "url": "/docs/linux/man/5-deb-src-rules/", "title": "deb-src-rules(5)", "description": "deb-src-rules – Debian source package rules file"}
 {"id": 341405, "section": "5", "name": "deb-src-symbols", "url": "/docs/linux/man/5-deb-src-symbols/", "title": "deb-src-symbols(5)", "description": "deb-src-symbols – Debian's extended shared library template file"}
@@ -46695,7 +46695,7 @@
 {"id": 341449, "section": "5", "name": "dpkg", "url": "/docs/linux/man/5-dpkg/", "title": "dpkg(5)", "description": "dpkg.cfg – dpkg configuration file"}
 {"id": 341450, "section": "5", "name": "dracut-conf", "url": "/docs/linux/man/5-dracut-conf/", "title": "dracut-conf(5)", "description": "dracut.conf – configuration file(s) for dracut"}
 {"id": 341451, "section": "5", "name": "dracut", "url": "/docs/linux/man/5-dracut/", "title": "dracut(5)", "description": "dracut.conf – configuration file(s) for dracut"}
-{"id": 341452, "section": "5", "name": "dsc", "url": "/docs/linux/man/5-dsc/", "title": "dsc(5)", "description": "dsc – Debian source packages' control file format"}
+{"id": 341452, "section": "5", "name": "dsc", "url": "/docs/linux/man/5-dsc/", "title": "dsc(5)", "description": "dsc – Debian source package control file format"}
 {"id": 341453, "section": "5", "name": "dselect-cfg", "url": "/docs/linux/man/5-dselect-cfg/", "title": "dselect-cfg(5)", "description": "dselect.cfg – dselect configuration file"}
 {"id": 341454, "section": "5", "name": "dstyle", "url": "/docs/linux/man/5-dstyle/", "title": "dstyle(5)", "description": "dstyle – format of .dstyle files (display styles)"}
 {"id": 341455, "section": "5", "name": "e2fsck-conf", "url": "/docs/linux/man/5-e2fsck-conf/", "title": "e2fsck-conf(5)", "description": "e2fsck.conf – Configuration file for e2fsck"}
