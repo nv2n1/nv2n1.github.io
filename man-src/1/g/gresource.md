@@ -8,32 +8,13 @@ url: "/docs/linux/man/1-gresource/"
 description: "gresource – GResource tool"
 ---
 
-<p> gresource &#8211; GResource tool </p>
-<h2>SYNOPSIS</h2>
-<dl>
-<dt> <code>gresource</code> [--section&nbsp;<i>SECTION</i>] list <i>FILE</i> [<i>PATH</i>]</dt>
-<dt> <code>gresource</code> [--section&nbsp;<i>SECTION</i>] details <i>FILE</i> [<i>PATH</i>]</dt>
-<dt> <code>gresource</code> [--section&nbsp;<i>SECTION</i>] extract <i>FILE</i> <i>PATH</i></dt>
-<dt> <code>gresource</code> sections <i>FILE</i></dt>
-<dt> <code>gresource</code> help [<i>COMMAND</i>]</dt></dl>
-<h2>DESCRIPTION</h2>
-<p> <code>gresource</code></p>
-<dd>offers a simple commandline interface to <code>GResource</code>. It lets you list and extract resources that have been compiled into a resource file or included in an elf file (a binary or a shared library). </dd>
-<p> The file to operate on is specified by the <i>FILE</i> argument. </p>
-<p> If an elf file includes multiple sections with resources, it is possible to select which one to operate on with the --section option. Use the sections command to find available sections.</p>
-<h2>COMMANDS</h2>
-<p> <code>list</code></p>
-<dl>
-<dd> Lists resources. If <i>SECTION</i> is given, only list resources in this section. If <i>PATH</i> is given, only list matching resources.</dd></dl>
-<p> <code>details</code></p>
-<dl>
-<dd> Lists resources with details. If <i>SECTION</i> is given, only list resources in this section. If <i>PATH</i> is given, only list matching resources. Details include the section, size and compression of each resource.</dd></dl>
-<p> <code>extract</code></p>
-<dl>
-<dd> Extracts the resource named by <i>PATH</i> to stdout. Note that resources may contain binary data.</dd></dl>
-<p> <code>sections</code></p>
-<dl>
-<dd> Lists sections containing resources. This is only interesting if <i>FILE</i> is an elf file.</dd></dl>
-<p> <code>help</code></p>
-<dl>
-<dd> Prints help and exits.</dd></dl>
+<p>gresource - GResource tool</p> <h2>SYNOPSIS</h2>
+<pre><code>gresource [--section SECTION] list FILE [PATH]
+gresource [--section SECTION] details FILE [PATH]
+gresource [--section SECTION] extract FILE PATH
+gresource sections FILE
+gresource help [COMMAND]</code></pre><h2>DESCRIPTION</h2>
+<p><b>gresource</b> offers a simple commandline interface to <b>GResource</b>. It lets you list and extract resources that have been compiled into a resource file or included in an ELF file (a binary or a shared library).</p>
+<p>The file to operate on is specified by the <b>FILE</b> argument.</p>
+<p>If an ELF file includes multiple sections with resources, it is possible to select which one to operate on with the <b>--section</b> option. Use the <b>sections</b> command to find available sections.</p> <h2>COMMANDS</h2>
+<p><b>list</b></p> <p>Lists resources. If <b>SECTION</b> is given, only list resources in this section. If <b>PATH</b> is given, only list matching resources.</p><p><b>details</b></p> <p>Lists resources with details. If <b>SECTION</b> is given, only list resources in this section. If <b>PATH</b> is given, only list matching resources. Details include the section, size and compression of each resource.</p><p><b>extract</b></p> <p>Extracts the resource named by <b>PATH</b> to stdout. Note that resources may contain binary data.</p><p><b>sections</b></p> <p>Lists sections containing resources. This is only interesting if <b>FILE</b> is an ELF file.</p><p><b>help</b></p> <p>Prints help and exits.</p>

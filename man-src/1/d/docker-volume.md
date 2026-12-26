@@ -8,21 +8,20 @@ url: "/docs/linux/man/1-docker-volume/"
 description: "docker-volume – Manage volumes"
 ---
 
-<p> docker-volume &#8211; Manage volumes </p>
-<h2>SYNOPSIS</h2>
-<p> <code>docker volume COMMAND</code> </p>
-<h2>DESCRIPTION</h2>
-<p> The docker volume command has subcommands for managing data volumes. A data volume is a specially-designated directory that by-passes storage driver management. </p>
-<p> Data volumes persist data independent of a container&#8217;s life cycle. When you delete a container, the Docker daemon does not delete any data volumes. You can share volumes across multiple containers. Moreover, you can share data volumes with other computing resources in your system. </p>
-<p> To see help for a subcommand, use: </p>
-<dl>
-<dd>
-<pre>
-docker volume COMMAND --help
+<p>docker-volume – Manage volumes</p>
+
+ <h2>SYNOPSIS</h2>
+<pre><code>docker volume COMMAND</code></pre><h2>DESCRIPTION</h2>
+<p>The <b>docker volume</b> command has subcommands for managing data volumes. A data volume is a specially-designated directory that bypasses storage driver management.</p>
+
+<p>Data volumes persist data independent of a container's life cycle. When you delete a container, the Docker daemon does not delete any data volumes. You can share volumes across multiple containers. Moreover, you can share data volumes with other computing resources in your system.</p>
+
+<p>To see help for a subcommand, use:</p>
+
+<pre>docker volume COMMAND --help
 </pre>
-</dd></dl>
-<p> For full details on using docker volume visit Docker&#8217;s online documentation. </p>
-<h2>OPTIONS</h2>
-<p> <code>-h</code>, <code>--help</code>[=false] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>help for volume</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-docker/">docker</a>(1)</code>, <code><a href="/docs/linux/man/1-docker-volume-create/">docker-volume-create</a>(1)</code>, <code><a href="/docs/linux/man/1-docker-volume-inspect/">docker-volume-inspect</a>(1)</code>, <code><a href="/docs/linux/man/1-docker-volume-ls/">docker-volume-ls</a>(1)</code>, <code><a href="/docs/linux/man/1-docker-volume-prune/">docker-volume-prune</a>(1)</code>, <code><a href="/docs/linux/man/1-docker-volume-rm/">docker-volume-rm</a>(1)</code> </p>
+
+<p>For full details on using docker volume visit Docker's online documentation.</p>
+
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-docker/">docker</a>(1)</b>, <b><a href="/docs/linux/man/1-docker-volume-create/">docker-volume-create</a>(1)</b>, <b><a href="/docs/linux/man/1-docker-volume-inspect/">docker-volume-inspect</a>(1)</b>, <b><a href="/docs/linux/man/1-docker-volume-ls/">docker-volume-ls</a>(1)</b>, <b><a href="/docs/linux/man/1-docker-volume-prune/">docker-volume-prune</a>(1)</b>, <b><a href="/docs/linux/man/1-docker-volume-rm/">docker-volume-rm</a>(1)</b>, <b>docker-volume-update(1)</b></p>

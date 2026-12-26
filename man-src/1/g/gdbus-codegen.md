@@ -8,135 +8,129 @@ url: "/docs/linux/man/1-gdbus-codegen/"
 description: "gdbus-codegen – D-Bus code and documentation generator"
 ---
 
-<p> gdbus-codegen &#8211; D-Bus code and documentation generator </p>
-<h2>SYNOPSIS</h2>
-<dl>
-<dt> <code>gdbus-codegen</code> [<code>-h</code>,&nbsp;<code>--help</code>] [<code>--interface-prefix</code>&nbsp;<i>org.project.Prefix</i>] [<code>--generate-c-code</code>&nbsp;<i>OUTFILES</i>] [<code>--c-namespace</code>&nbsp;<i>YourProject</i>] [<code>--c-generate-object-manager</code>] [<code>--c-generate-autocleanup</code>&nbsp;none|objects|all] [<code>--output-directory</code>&nbsp;<i>OUTDIR</i>] [<code>--generate-docbook</code>&nbsp;<i>OUTFILES</i>] [<code>--pragma-once</code>] [<code>--xml-files</code>&nbsp;<i>FILE</i>] [<code>--header</code>] [<code>--body</code>] [<code>--interface-info-header</code>] [<code>--interface-info-body</code>] [<code>--output</code>&nbsp;<i>OUTFILE</i>] [<code>--annotate</code>&nbsp;<i>ELEMENT</i>&nbsp;<i>KEY</i>&nbsp;<i>VALUE</i>]&#8230; [<code>--glib-min-required</code>&nbsp;<i>VERSION</i>] [<code>--glib-max-allowed</code>&nbsp;<i>VERSION</i>] FILE [FILE&#8230;]</dt></dl>
-<h2>DESCRIPTION</h2>
-<p> <code>gdbus-codegen</code></p>
-<dd>is used to generate code and/or documentation for one or more D-Bus interfaces. </dd>
-<p> <code>gdbus-codegen</code> reads m[blue]<code>D-Bus Introspection XML</code>m[][1] from files passed as additional arguments on the command line and generates output files. It currently supports generating C source code (via <code>--body</code>) or header (via <code>--header</code>) and Docbook XML (via <code>--generate-docbook</code>). Alternatively, more restricted C source code and headers can be generated, which just contain the interface information (as <code>GDBusInterfaceInfo</code> structures) using <code>--interface-info-body</code> and <code>--interface-info-header</code>.</p>
-<h2>GENERATING C CODE</h2>
-<p> When generating C code, a #GInterface -derived type is generated for each D-Bus interface. Additionally, for every generated type, <code>FooBar</code>, two concrete instantiable types, <code>FooBarProxy</code> and <code>FooBarSkeleton</code>, implementing said interface are also generated. The former is derived from #GDBusProxy and intended for use on the client side while the latter is derived from the #GDBusInterfaceSkeleton type making it easy to export on a #GDBusConnection either directly or via a #GDBusObjectManagerServer instance. </p>
-<p> For C code generation either <code>--body</code> that generates source code, <code>--header</code> that generates headers, <code>--interface-info-body</code> that generates interface information source code, or <code>--interface-info-header</code> that generates interface information headers, can be used. These options must be used along with <code>--output</code>, which is used to specify the file to output to. </p>
-<p> Both files can be generated at the same time by using <code>--generate-c-code</code>, but this option is deprecated. In this case <code>--output</code> cannot be used due to the generation of multiple files. Instead pass <code>--output-directory</code> to specify the directory to put the output files in. By default the current directory will be used. </p>
-<p> The name of each generated C type is derived from the D-Bus interface name stripped with the prefix given with <code>--interface-prefix</code> and with the dots removed and initial characters capitalized. For example, for the D-Bus interface com.acme.Coyote the name used is ComAcmeCoyote. For the D-Bus interface org.project.Bar.Frobnicator with <code>--interface-prefix</code> org.project., the name used is BarFrobnicator. </p>
-<p> For methods, signals and properties, if not specified, the name defaults to the name of the method, signal or property. </p>
-<p> Two forms of the name are used &#8211; the CamelCase form and the lower-case form. The CamelCase form is used for the #GType and struct name, while lower-case form is used in function names. The lower-case form is calculated by converting from CamelCase to lower-case and inserting underscores at word boundaries (using certain heuristics). </p>
-<p> If the value given by the org.gtk.GDBus.C.Name annotation or the <code>--c-namespace</code> option contains an underscore (sometimes called <i>Ugly_Case</i>), then the camel-case name is derived by removing all underscores, and the lower-case name is derived by lower-casing the string. This is useful in some situations where abbreviations are used. For example, if the annotation is used on the interface net.MyCorp.MyApp.iSCSITarget with the value iSCSI_Target the CamelCase form is iSCSITarget while the lower-case form is iscsi_target. If the annotation is used on the method EjectTheiPod with the value Eject_The_iPod, the lower-case form is eject_the_ipod.</p>
-<h2>GENERATING DOCBOOK DOCUMENTATION</h2>
-<p> Each generated Docbook XML file (see the <code>--generate-docbook</code> option for details) is a m[blue]<code>RefEntry</code>m[][2] article describing the D-Bus interface.</p>
-<h2>OPTIONS</h2>
-<p> The following options are supported: </p>
-<p> <code>-h</code>, <code>--help</code></p>
-<dl>
-<dd> Show help and exit.</dd></dl>
-<p> <code>--xml-files</code> <i>FILE</i></p>
-<dl>
-<dd> This option is deprecated; use positional arguments instead. The D-Bus introspection XML file.</dd></dl>
-<p> <code>--interface-prefix</code> <i>org.project.Prefix.</i></p>
-<dl>
-<dd> A prefix to strip from all D-Bus interface names when calculating the typename for the C binding and the Docbook m[blue]<code>sortas attribute</code>m[][3].</dd></dl>
-<p> <code>--generate-docbook</code> <i>OUTFILES</i></p>
-<dl>
-<dd> Generate Docbook Documentation for each D-Bus interface and put it in OUTFILES-NAME.xml where NAME is a place-holder for the interface name, e.g. net.Corp.FooBar and so on. </dd>
-<p> Pass <code>--output-directory</code> to specify the directory to put the output files in. By default the current directory will be used.</dl>
-<p> <code>--generate-c-code</code> <i>OUTFILES</i></p>
-<dl>
-<dd> Generate C code for all D-Bus interfaces and put it in OUTFILES.c and OUTFILES.h including any sub-directories. If you want the files to be output in a different location use <code>--output-directory</code> as OUTFILES.h including sub-directories will be referenced from OUTFILES.c. </dd>
-<p> The full paths would then be $(OUTDIR)/$(dirname $OUTFILES)/$(basename $OUTFILES).{c,h}.</dl>
-<p> <code>--c-namespace</code> <i>YourProject</i></p>
-<dl>
-<dd> The namespace to use for generated C code. This is expected to be in m[blue]<code>CamelCase</code>m[][4] or <i>Ugly_Case</i> (see above).</dd></dl>
-<p> <code>--pragma-once</code></p>
-<dl>
-<dd> If this option is passed, the m[blue]<code>#pragma once</code>m[][5] preprocessor directive is used instead of include guards.</dd></dl>
-<p> <code>--c-generate-object-manager</code></p>
-<dl>
-<dd> If this option is passed, suitable #GDBusObject, #GDBusObjectProxy, #GDBusObjectSkeleton and #GDBusObjectManagerClient subclasses are generated.</dd></dl>
-<p> <code>--c-generate-autocleanup</code> none|objects|all</p>
-<dl>
-<dd> This option influences what types autocleanup functions are generated for. &#8216;none&#8217; means to not generate any autocleanup functions. &#8216;objects&#8217; means to generate them for object types, and &#8216;all&#8217; means to generate them for object types and interfaces. The default is &#8216;objects&#8217; due to a corner case in backwards compatibility with a few projects, but you should likely switch your project to use &#8216;all&#8217;. This option was added in GLib 2.50.</dd></dl>
-<p> <code>--output-directory</code> <i>OUTDIR</i></p>
-<dl>
-<dd> Directory to output generated source to. Equivalent to changing directory before generation. </dd>
-<p> This option cannot be used with <code>--body</code>, <code>--header</code>, <code>--interface-info-body</code> or <code>--interface-info-header</code>; and <code>--output</code> must be used.</dl>
-<p> <code>--header</code></p>
-<dl>
-<dd> If this option is passed, it will generate the header code and write it to the disk by using the path and file name provided by <code>--output</code>. </dd>
-<p> Using <code>--generate-c-code</code>, <code>--generate-docbook</code> or <code>--output-directory</code> are not allowed to be used along with <code>--header</code> and <code>--body</code> options, because these options are used to generate only one file.</dl>
-<p> <code>--body</code></p>
-<dl>
-<dd> If this option is passed, it will generate the source code and write it to the disk by using the path and file name provided by <code>--output</code>. </dd>
-<p> Using <code>--generate-c-code</code>, <code>--generate-docbook</code> or <code>--output-directory</code> are not allowed to be used along with <code>--header</code> and <code>--body</code> options, because these options are used to generate only one file.</dl>
-<p> <code>--interface-info-header</code></p>
-<dl>
-<dd> If this option is passed, it will generate the header code for the <code>GDBusInterfaceInfo</code> structures only and will write it to the disk by using the path and file name provided by <code>--output</code>. </dd>
-<p> Using <code>--generate-c-code</code>, <code>--generate-docbook</code> or <code>--output-directory</code> are not allowed to be used along with the <code>--interface-info-header</code> and <code>--interface-info-body</code> options, because these options are used to generate only one file.</dl>
-<p> <code>--interface-info-body</code></p>
-<dl>
-<dd> If this option is passed, it will generate the source code for the <code>GDBusInterfaceInfo</code> structures only and will write it to the disk by using the path and file name provided by <code>--output</code>. </dd>
-<p> Using <code>--generate-c-code</code>, <code>--generate-docbook</code> or <code>--output-directory</code> are not allowed to be used along with the <code>--interface-info-header</code> and <code>--interface-info-body</code> options, because these options are used to generate only one file.</dl>
-<p> <code>--output</code> <i>OUTFILE</i></p>
-<dl>
-<dd> The full path where the header (<code>--header</code>, <code>--interface-info-header</code>) or the source code (<code>--body</code>, <code>--interface-info-body</code>) will be written, using the path and filename provided by <code>--output</code>. The full path could be something like $($OUTFILE).{c,h}. </dd>
-<p> Using <code>--generate-c-code</code>, <code>--generate-docbook</code> or <code>--output-directory</code> is not allowed along with <code>--output</code>, because the latter is used to generate only one file.</dl>
-<p> <code>--annotate</code> <i>ELEMENT</i> <i>KEY</i> <i>VALUE</i></p>
-<dl>
-<dd> Used to inject D-Bus annotations into the given XML files. It can be used with interfaces, methods, signals, properties and arguments in the following way: </dd>
-<dl>
-<dd>
-<pre><code>
-gdbus - codegen-- c - namespace MyApp-- generate - c - code myapp - generated-- annotate "org.project.InterfaceName" org.gtk.GDBus.C.Name MyFrobnicator-- annotate "org.project.InterfaceName:Property" bar bat-- annotate "org.project.InterfaceName.Method()" org.freedesktop.DBus.Deprecated true --annotate "org.project.InterfaceName.Method()[arg_name]" snake hiss-- annotate "org.project.InterfaceName::Signal" cat meow-- annotate "org.project.InterfaceName::Signal[arg_name]" dog wuff myapp - dbus - interfaces.xml
-</code></pre>
-</dd></dl>
-<p> Any UTF-8 string can be used for <i>KEY</i> and <i>VALUE</i>.</dl>
-<p> <code>--glib-min-required</code> <i>VERSION</i></p>
-<dl>
-<dd> Specifies the minimum version of GLib which the code generated by <code>gdbus-codegen</code> can depend on. This may be used to make backwards-incompatible changes in the output or behaviour of <code>gdbus-codegen</code> in future, which users may opt in to by increasing the value they pass for <code>--glib-min-required</code>. If this option is not passed, the output from <code>gdbus-codegen</code> is guaranteed to be compatible with all versions of GLib from 2.30 upwards, as that is when <code>gdbus-codegen</code> was first released. </dd>
-<p> Note that some version parameters introduce incompatible changes: all callers of the generated code might need to be updated, and if the generated code is part of a library&#8217;s API or ABI, then increasing the version parameter can result in an API or ABI break. </p>
-<p> The version number must be of the form <i>MAJOR</i>.<i>MINOR</i>.<i>MICRO</i>, where all parts are integers. <i>MINOR</i> and <i>MICRO</i> are optional. The version number may not be smaller than 2.30. </p>
-<p> If the version number is 2.64 or greater, the generated code will have the following features: (1) If a method has h (file descriptor) parameter(s), a <code>GUnixFDList</code> parameter will exist in the generated code for it (whereas previously the annotation org.gtk.GDBus.C.UnixFD was required), and (2) Method call functions will have two additional arguments to allow the user to specify <code>GDBusCallFlags</code> and a timeout value, as is possible when using <code>g_dbus_proxy_call()</code>.</dl>
-<p> <code>--glib-max-allowed</code> <i>VERSION</i></p>
-<dl>
-<dd> Specifies the maximum version of GLib which the code generated by <code>gdbus-codegen</code> can depend on. This may be used to ensure that code generated by <code>gdbus-codegen</code> is compilable with specific older versions of GLib that your software has to support. </dd>
-<p> The version number must be of the form <i>MAJOR</i>.<i>MINOR</i>.<i>MICRO</i>, where all parts are integers. <i>MINOR</i> and <i>MICRO</i> are optional. The version number must be greater than or equal to that passed to <code>--glib-min-required</code>. It defaults to the version of GLib which provides this <code>gdbus-codegen</code>.</dl>
+<p>gdbus-codegen - D-Bus code and documentation generator</p> <h2>SYNOPSIS</h2>
+<pre><code>gdbus-codegen
+[--help]
+[--interface-prefix org.project.Prefix]
+[--header | --body | --interface-info-header | --interface-info-body | --generate-c-code OUTFILES]
+[--c-namespace YourProject]
+[--c-generate-object-manager]
+[--c-generate-autocleanup none|objects|all]
+[--output-directory OUTDIR | --output OUTFILE]
+[--generate-docbook OUTFILES]
+[--generate-md OUTFILES]
+[--generate-rst OUTFILES]
+[--pragma-once]
+[--xml-files FILE]
+[--symbol-decorator DECORATOR [--symbol-decorator-header HEADER] [--symbol-decorator-define DEFINE]]
+[--annotate ELEMENT KEY VALUE]…
+[--glib-min-required VERSION]
+[--glib-max-allowed VERSION]
+[--extension-path EXTENSION_PATH]
+FILE…</code></pre><h2>DESCRIPTION</h2>
+<p><b>gdbus-codegen</b> is used to generate code and/or documentation for one or more D-Bus interfaces.</p>
+<p><b>gdbus-codegen</b> reads D-Bus Introspection XML &lt;https://dbus.freedesktop.org/doc/dbus-specification.html#introspection-format&gt; from files passed as additional arguments on the command line and generates output files. It currently supports generating C source code (via <b>--body</b>) or header (via <b>--header</b>) and DocBook XML (via <b>--generate-docbook</b>). Alternatively, more restricted C source code and headers can be generated, which just contain the interface information (as <b>GDBusInterfaceInfo</b> structures) using <b>--interface-info-body</b> and <b>--interface-info-header</b>.</p> <h2>GENERATING C CODE</h2>
+<p>When generating C code, a <b>GInterface</b> derived type is generated for each D-Bus interface. Additionally, for every generated type, <b>FooBar</b>, two concrete instantiatable types, <b>FooBarProxy</b> and <b>FooBarSkeleton</b>, implementing said interface are also generated. The former is derived from <b>GDBusProxy</b> and intended for use on the client side while the latter is derived from the <b>GDBusInterfaceSkeleton</b> type making it easy to export on a <b>GDBusConnection</b> either directly or via a <b>GDBusObjectManagerServer</b> instance.</p>
+<p>For C code generation either <b>--body</b> that generates source code, <b>--header</b> that generates headers, <b>--interface-info-body</b> that generates interface information source code, or <b>--interface-info-header</b> that generates interface information headers, can be used. These options must be used along with <b>--output</b>, which is used to specify the file to output to.</p>
+<p>Both files can be generated at the same time by using <b>--generate-c-code</b>, but this option is deprecated. In this case <b>--output</b> cannot be used due to the generation of multiple files. Instead pass <b>--output-directory</b> to specify the directory to put the output files in. By default the current directory will be used.</p>
+<p>The name of each generated C type is derived from the D-Bus interface name stripped with the prefix given with <b>--interface-prefix</b> and with the dots removed and initial characters capitalized. For example, for the D-Bus interface <b>com.acme.Coyote</b> the name used is <b>ComAcmeCoyote</b>. For the D-Bus interface <b>org.project.Bar.Frobnicator</b> with <b>--interface-prefix</b> set to <b>org.project.</b>, the name used is <b>BarFrobnicator</b>.</p>
+<p>For methods, signals and properties, if not specified, the name defaults to the name of the method, signal or property.</p>
+<p>Two forms of the name are used — the CamelCase form and the lower-case form. The CamelCase form is used for the <b>GType</b> and struct name, while lower-case form is used in function names. The lower-case form is calculated by converting from CamelCase to lower-case and inserting underscores at word boundaries (using certain heuristics).</p>
+<p>If the value given by the <b>org.gtk.GDBus.C.Name</b> annotation or the <b>--c-namespace</b> option contains an underscore (sometimes called <i>Ugly_Case</i>), then the camel-case name is derived by removing all underscores, and the lower-case name is derived by lower-casing the string. This is useful in some situations where abbreviations are used. For example, if the annotation is used on the interface <b>net.MyCorp.MyApp.iSCSITarget</b> with the value <b>iSCSI_Target</b> the CamelCase form is <b>iSCSITarget</b> while the lower-case form is <b>iscsi_target</b>. If the annotation is used on the method <b>EjectTheiPod</b> with the value <b>Eject_The_iPod</b>, the lower-case form is <b>eject_the_ipod</b>.</p> <h2>GENERATING DOCBOOK DOCUMENTATION</h2>
+<p>Each generated DocBook XML file (see the <b>--generate-docbook</b> option for details) is a <b>RefEntry</b> article describing the D-Bus interface. (See the DocBook documentation &lt;https://tdg.docbook.org/tdg/4.5/refentry.html&gt;.)</p> <h2>GENERATING MARKDOWN DOCUMENTATION</h2>
+<p>Each generated Markdown file (see the <b>--generate-md</b> option for details) is a plain text Markdown document describing the D-Bus interface.</p> <h2>GENERATING RESTRUCTUREDTEXT DOCUMENTATION</h2>
+<p>Each generated reStructuredText file (see the <b>--generate-rst</b> option for details) is a plain text reStructuredText &lt;https://docutils.sourceforge.io/rst.html&gt; document describing the D-Bus interface.</p> <h2>OPTIONS</h2>
+<p>The following options are supported:</p>
+<p><b>-h</b>, <b>--help</b></p> <p>Show help and exit.</p><p><b>--xml-files</b> <i>FILE</i></p> <p>This option is deprecated; use positional arguments instead. The D-Bus introspection XML file.</p><p><b>--interface-prefix</b> <i>org.project.Prefix.</i></p> <p>A prefix to strip from all D-Bus interface names when calculating the type name for the C binding and the DocBook <b>sortas</b> attribute &lt;https://tdg.docbook.org/tdg/4.5/primary.html&gt;.</p><p><b>--generate-docbook</b> <i>OUTFILES</i></p> <p>Generate DocBook Documentation for each D-Bus interface and put it in <b>OUTFILES-NAME.xml</b> where <b>NAME</b> is a placeholder for the interface name, e.g. <b>net.Corp.FooBar</b> and so on.</p><p>Pass <b>--output-directory</b> to specify the directory to put the output files in. By default the current directory will be used.</p>
+<p><b>--generate-md</b> <i>OUTFILES</i></p> <p>Generate Markdown Documentation for each D-Bus interface and put it in <b>OUTFILES-NAME.md</b> where <b>NAME</b> is a placeholder for the interface name, e.g. <b>net.Corp.FooBar</b> and so on.</p><p>Pass <b>--output-directory</b> to specify the directory to put the output files in. By default the current directory will be used.</p>
+<p><b>--generate-rst</b> <i>OUTFILES</i></p> <p>Generate reStructuredText Documentation for each D-Bus interface and put it in <b>OUTFILES-NAME.rst</b> where <b>NAME</b> is a placeholder for the interface name, e.g. <b>net.Corp.FooBar</b> and so on.</p><p>Pass <b>--output-directory</b> to specify the directory to put the output files in. By default the current directory will be used.</p>
+<p><b>--generate-c-code</b> <i>OUTFILES</i></p> <p>Generate C code for all D-Bus interfaces and put it in <b>OUTFILES.c</b> and <b>OUTFILES.h</b> including any sub-directories. If you want the files to be output in a different location use <b>--output-directory</b> as <b>OUTFILES.h</b> including sub-directories will be referenced from <b>OUTFILES.c</b>.</p><p>The full paths would then be <b>$(OUTDIR)/$(dirname $OUTFILES)/$(basename $OUTFILES).{c,h}</b>.</p>
+<p><b>--c-namespace</b> <i>YourProject</i></p> <p>The namespace to use for generated C code. This is expected to be in CamelCase &lt;https://en.wikipedia.org/wiki/Camel_case&gt; or <i>Ugly_Case</i> (see above).</p><p><b>--pragma-once</b></p> <p>If this option is passed, the #pragma once &lt;https://en.wikipedia.org/wiki/Pragma_once&gt; preprocessor directive is used instead of include guards.</p><p><b>--c-generate-object-manager</b></p> <p>If this option is passed, suitable <b>GDBusObject</b>, <b>GDBusObjectProxy</b>, <b>GDBusObjectSkeleton</b> and <b>GDBusObjectManagerClient</b> subclasses are generated.</p><p><b>--c-generate-autocleanup</b> none|objects|all</p> <p>This option influences what types autocleanup functions are generated for. <b>none</b> means to not generate any autocleanup functions. <b>objects</b> means to generate them for object types, and <b>all</b> means to generate them for object types and interfaces. The default is <b>objects</b> due to a corner case in backwards compatibility with a few projects, but you should likely switch your project to use <b>all</b>. This option was added in GLib 2.50.</p><p><b>--output-directory</b> <i>OUTDIR</i></p> <p>Directory to output generated source to. Equivalent to changing directory before generation.</p><p>This option cannot be used with <b>--body</b>, <b>--header</b>, <b>--interface-info-body</b> or <b>--interface-info-header</b>; and <b>--output</b> must be used.</p>
+<p><b>--header</b></p> <p>If this option is passed, it will generate the header code and write it to the disk by using the path and file name provided by <b>--output</b>.</p><p>Using <b>--generate-c-code</b>, <b>--generate-docbook</b> or <b>--output-directory</b> are not allowed to be used along with <b>--header</b> and <b>--body</b> options, because these options are used to generate only one file.</p>
+<p><b>--body</b></p> <p>If this option is passed, it will generate the source code and write it to the disk by using the path and file name provided by <b>--output</b>.</p><p>Using <b>--generate-c-code</b>, <b>--generate-docbook</b> or <b>--output-directory</b> are not allowed to be used along with <b>--header</b> and <b>--body</b> options, because these options are used to generate only one file.</p>
+<p><b>--interface-info-header</b></p> <p>If this option is passed, it will generate the header code for the <b>GDBusInterfaceInfo</b> structures only and will write it to the disk by using the path and file name provided by <b>--output</b>.</p><p>Using <b>--generate-c-code</b>, <b>--generate-docbook</b> or <b>--output-directory</b> are not allowed to be used along with the <b>--interface-info-header</b> and <b>--interface-info-body</b> options, because these options are used to generate only one file.</p>
+<p><b>--interface-info-body</b></p> <p>If this option is passed, it will generate the source code for the <b>GDBusInterfaceInfo</b> structures only and will write it to the disk by using the path and file name provided by <b>--output</b>.</p><p>Using <b>--generate-c-code</b>, <b>--generate-docbook</b> or <b>--output-directory</b> are not allowed to be used along with the <b>--interface-info-header</b> and <b>--interface-info-body</b> options, because these options are used to generate only one file.</p>
+<p><b>--symbol-decorator</b> <i>DECORATOR</i></p> <p>If a <b>DECORATOR</b> is passed in with this option, all the generated function prototypes in the generated header will be marked with <b>DECORATOR</b>. This can be used, for instance, to export symbols from code generated with <b>gdbus-codegen</b>.</p><p>This option was added in GLib 2.66.</p>
+<p><b>--symbol-decorator-header</b> <i>HEADER</i></p> <p>If a <b>HEADER</b> is passed in with this option, the generated header will put a <b>#include HEADER</b> before the rest of the items, except for the inclusion guards or <b>#pragma once</b> (if <b>--pragma-once</b> is used). This is used if using another header file is needed for the decorator passed in via <b>--symbol-decorator</b> to be defined.</p><p>This option was added in GLib 2.66.</p>
+<p>This option can only be used if <b>--symbol-decorator</b> is used.</p>
+<p><b>--symbol-decorator-define</b> <i>DEFINE</i></p> <p>If a <b>DEFINE</b> is passed in with this option, the generated source will add a <b>#define DEFINE</b> before the rest of the items. This is used if a particular macro is needed to ensure the decorator passed in via <b>--symbol-decorator</b> uses the correct definition when the generated source is being compiled.</p><p>This option was added in GLib 2.66.</p>
+<p>This option can only be used if <b>--symbol-decorator</b> is used.</p>
+<p><b>--output</b> <i>OUTFILE</i></p> <p>The full path where the header (<b>--header</b>, <b>--interface-info-header</b>) or the source code (<b>--body</b>, <b>--interface-info-body</b>) will be written, using the path and filename provided by <b>--output</b>. The full path could be something like <b>$($OUTFILE).{c,h}</b>.</p><p>Using <b>--generate-c-code</b>, <b>--generate-docbook</b> or <b>--output-directory</b> is not allowed along with <b>--output</b>, because the latter is used to generate only one file.</p>
+<p>Since GLib 2.80, if <i>OUTFILE</i> is the literal string <b>-</b>, the header or source code will be written to standard output.</p>
+<p>For <b>--body</b> and <b>--interface-info-body</b>, the generated code will not automatically <b>#include</b> a corresponding header file when writing to standard output, because there is no obvious name for that header file. This might make it necessary to use <b>cc -include foo.h</b>, or generate a filename like <b>foo-impl.h</b> and <b>#include</b> it into a wrapper <b>.c</b> file.</p>
+<p>For <b>--header</b> and <b>--interface-info-header</b>, there is no obvious name for a traditional multiple-inclusion guard when writing to standard output, so using the <b>--pragma-once</b> option is recommended.</p>
+<p>In the rare situation that the intended output filename starts with <b>-</b>, it should be prefixed with <b>./</b>.</p>
+<p><b>--annotate</b> <i>ELEMENT</i> <i>KEY</i> <i>VALUE</i></p> <p>Used to inject D-Bus annotations into the given XML files. It can be used with interfaces, methods, signals, properties and arguments in the following way:</p> 
+<pre>gdbus-codegen --c-namespace MyApp                           \
+  --generate-c-code myapp-generated                         \
+  --annotate &quot;org.project.InterfaceName&quot;                    \
+    org.gtk.GDBus.C.Name MyFrobnicator                      \
+  --annotate &quot;org.project.InterfaceName:Property&quot;           \
+    bar bat                                                 \
+  --annotate &quot;org.project.InterfaceName.Method()&quot;           \
+    org.freedesktop.DBus.Deprecated true                    \
+  --annotate &quot;org.project.InterfaceName.Method()[arg_name]&quot; \
+    snake hiss                                              \
+  --annotate &quot;org.project.InterfaceName::Signal&quot;            \
+    cat meow                                                \
+  --annotate &quot;org.project.InterfaceName::Signal[arg_name]&quot;  \
+    dog wuff                                                \
+  myapp-dbus-interfaces.xml
+</pre>
+<p>Any UTF-8 string can be used for <i>KEY</i> and <i>VALUE</i>.</p>
+<p><b>--glib-min-required</b> <i>VERSION</i></p> <p>Specifies the minimum version of GLib which the code generated by <b>gdbus-codegen</b> can depend on. This may be used to make backwards-incompatible changes in the output or behaviour of <b>gdbus-codegen</b> in future, which users may opt in to by increasing the value they pass for <b>--glib-min-required</b>. If this option is not passed, the output from <b>gdbus-codegen</b> is guaranteed to be compatible with all versions of GLib from 2.30 upwards, as that is when <b>gdbus-codegen</b> was first released.</p><p>Note that some version parameters introduce incompatible changes: all callers of the generated code might need to be updated, and if the generated code is part of a library’s API or ABI, then increasing the version parameter can result in an API or ABI break.</p>
+<p>The version number must be of the form <b>MAJOR.MINOR.MICRO</b>, where all parts are integers. <b>MINOR</b> and <b>MICRO</b> are optional. The version number may not be smaller than <b>2.30</b>.</p>
+<p>If the version number is <b>2.64</b> or greater, the generated code will have the following features:</p> <dl> 
+<dt>1.</dt> 
+<dd>If a method has <b>h</b> (file descriptor) parameter(s), a <b>GUnixFDList</b> parameter will exist in the generated code for it (whereas previously the annotation <b>org.gtk.GDBus.C.UnixFD</b> was required), and</dd> 
+<dt>2.</dt> 
+<dd>Method call functions will have two additional arguments to allow the user to specify <b>GDBusCallFlags</b> and a timeout value, as is possible when using <b>g_dbus_proxy_call()</b>.</dd>
+</dl>
+<p><b>--glib-max-allowed</b> <i>VERSION</i></p> <p>Specifies the maximum version of GLib which the code generated by <b>gdbus-codegen</b> can depend on. This may be used to ensure that code generated by <b>gdbus-codegen</b> is compilable with specific older versions of GLib that your software has to support.</p><p>The version number must be of the form <b>MAJOR.MINOR.MICRO</b>, where all parts are integers. <b>MINOR</b> and <b>MICRO</b> are optional. The version number must be greater than or equal to that passed to <b>--glib-min-required</b>. It defaults to the version of GLib which provides this <b>gdbus-codegen</b>.</p>
+<p><b>--extension-path</b> <i>EXTENSION_PATH</i></p> <p>Used to load an extension to the codegen. The <i>EXTENSION_PATH</i> is a path to a Python file that will be loaded as a module. The extension needs to define at least the function <b>def init(args, options)</b> where <b>args</b> is a <b>argparse.Namespace</b> and <b>options</b> is a dict containing the key <b>version</b>.</p><p>All other API the extension can use are internal and thus unstable, but effort is made to increase the <b>version</b> field when those internals change. If you want to use this mechanism, please get in touch by filing an issue &lt;https://gitlab.gnome.org/GNOME/glib/-/issues&gt;. with your use case.</p>
 <h2>SUPPORTED D-BUS ANNOTATIONS</h2>
-<p> The following D-Bus annotations are supported by <code>gdbus-codegen</code>: </p>
-<p> org.freedesktop.DBus.Deprecated</p>
-<dl>
-<dd> Can be used on any &lt;interface&gt;, &lt;method&gt;, &lt;signal&gt; and &lt;property&gt; element to specify that the element is deprecated if its value is true. Note that this annotation is defined in the m[blue]<code>D-Bus specification</code>m[][1] and can only assume the values true and false. In particular, you cannot specify the version that the element was deprecated in nor any helpful deprecation message. Such information should be added to the element documentation instead. </dd>
-<p> When generating C code, this annotation is used to add #G_GNUC_DEPRECATED to generated functions for the element. </p>
-<p> When generating Docbook XML, a deprecation warning will appear along the documentation for the element.</dl>
-<p> org.gtk.GDBus.Since</p>
-<dl>
-<dd> Can be used on any &lt;interface&gt;, &lt;method&gt;, &lt;signal&gt; and &lt;property&gt; element to specify the version (any free-form string but compared using a version-aware sort function) the element appeared in. </dd>
-<p> When generating C code, this field is used to ensure function pointer order for preserving ABI/API, see the section called &#8220;STABILITY GUARANTEES&#8221;. </p>
-<p> When generating Docbook XML, the value of this tag appears in the documentation.</dl>
-<p> org.gtk.GDBus.DocString</p>
-<dl>
-<dd> A string with Docbook content for documentation. This annotation can be used on &lt;interface&gt;, &lt;method&gt;, &lt;signal&gt;, &lt;property&gt; and &lt;arg&gt; elements.</dd></dl>
-<p> org.gtk.GDBus.DocString.Short</p>
-<dl>
-<dd> A string with Docbook content for short/brief documentation. This annotation can only be used on &lt;interface&gt; elements.</dd></dl>
-<p> org.gtk.GDBus.C.Name</p>
-<dl>
-<dd> Can be used on any &lt;interface&gt;, &lt;method&gt;, &lt;signal&gt; and &lt;property&gt; element to specify the name to use when generating C code. The value is expected to be in m[blue]<code>CamelCase</code>m[][4] or <i>Ugly_Case</i> (see above).</dd></dl>
-<p> org.gtk.GDBus.C.ForceGVariant</p>
-<dl>
-<dd> If set to a non-empty string, a #GVariant instance will be used instead of the natural C type. This annotation can be used on any &lt;arg&gt; and &lt;property&gt; element.</dd></dl>
-<p> org.gtk.GDBus.C.UnixFD</p>
-<dl>
-<dd> If set to a non-empty string, the generated code will include parameters to exchange file descriptors using the #GUnixFDList type. This annotation can be used on &lt;method&gt; elements.</dd></dl>
-<p> As an easier alternative to using the org.gtk.GDBus.DocString annotation, note that parser used by <code>gdbus-codegen</code> parses XML comments in a way similar to m[blue]<code>gtk-doc</code>m[][6]: </p>
-<p> Note that @since can be used in any inline documentation bit (e.g. for interfaces, methods, signals and properties) to set the org.gtk.GDBus.Since annotation. For the org.gtk.GDBus.DocString annotation (and inline comments), note that substrings of the form #net.Corp.Bar, net.Corp.Bar.FooMethod(), #net.Corp.Bar::BarSignal and #net.Corp.InlineDocs:BazProperty are all expanded to links to the respective interface, method, signal and property. Additionally, substrings starting with @ and % characters are rendered as m[blue]<code>parameter</code>m[][7] and m[blue]<code>constant</code>m[][8] respectively. </p>
-<p> If both XML comments and org.gtk.GDBus.DocString or org.gtk.GDBus.DocString.Short annotations are present, the latter wins.</p>
-<h2>EXAMPLE</h2>
-<p> Consider the following D-Bus Introspection XML. </p>
-<dl>
-<dd>
-<pre>
-&lt;node&gt;
+<p>The following D-Bus annotations are supported by <b>gdbus-codegen</b>:</p>
+<p><b>org.freedesktop.DBus.Deprecated</b></p> <p>Can be used on any <b>&lt;interface&gt;</b>, <b>&lt;method&gt;</b>, <b>&lt;signal&gt;</b> and <b>&lt;property&gt;</b> element to specify that the element is deprecated if its value is <b>true</b>. Note that this annotation is defined in the D-Bus specification &lt;https://dbus.freedesktop.org/doc/dbus-specification.html#introspection-format&gt; and can only assume the values <b>true</b> and <b>false</b>. In particular, you cannot specify the version that the element was deprecated in nor any helpful deprecation message. Such information should be added to the element documentation instead.</p><p>When generating C code, this annotation is used to add <b>G_GNUC_DEPRECATED</b> to generated functions for the element.</p>
+<p>When generating DocBook XML, a deprecation warning will appear along the documentation for the element.</p>
+<p><b>org.gtk.GDBus.Since</b></p> <p>Can be used on any <b>&lt;interface&gt;</b>, <b>&lt;method&gt;</b>, <b>&lt;signal&gt;</b> and <b>&lt;property&gt;</b> element to specify the version (any free-form string but compared using a version-aware sort function) the element appeared in.</p><p>When generating C code, this field is used to ensure function pointer order for preserving ABI/API, see ‘STABILITY GUARANTEES’.</p>
+<p>When generating DocBook XML, the value of this tag appears in the documentation.</p>
+<p><b>org.gtk.GDBus.DocString</b></p> <p>A string with DocBook content for documentation. This annotation can be used on <b>&lt;interface&gt;</b>, <b>&lt;method&gt;</b>, <b>&lt;signal&gt;</b>, <b>&lt;property&gt;</b> and <b>&lt;arg&gt;</b> elements.</p><p><b>org.gtk.GDBus.DocString.Short</b></p> <p>A string with DocBook content for short/brief documentation. This annotation can only be used on <b>&lt;interface&gt;</b> elements.</p><p><b>org.gtk.GDBus.C.Name</b></p> <p>Can be used on any <b>&lt;interface&gt;</b>, <b>&lt;method&gt;</b>, <b>&lt;signal&gt;</b> and <b>&lt;property&gt;</b> element to specify the name to use when generating C code. The value is expected to be in CamelCase &lt;https://en.wikipedia.org/wiki/Camel_case&gt; or <i>Ugly_Case</i> (see above).</p><p><b>org.gtk.GDBus.C.ForceGVariant</b></p> <p>If set to a non-empty string, a <b>GVariant</b> instance will be used instead of the natural C type. This annotation can be used on any <b>&lt;arg&gt;</b> and <b>&lt;property&gt;</b> element.</p><p><b>org.gtk.GDBus.C.UnixFD</b></p> <p>If set to a non-empty string, the generated code will include parameters to exchange file descriptors using the <b>GUnixFDList</b> type. This annotation can be used on <b>&lt;method&gt;</b> elements.</p><p>As an easier alternative to using the <b>org.gtk.GDBus.DocString</b> annotation, note that parser used by <b>gdbus-codegen</b> parses XML comments in a way similar to gtk-doc &lt;https://gitlab.gnome.org/GNOME/gtk-doc/&gt;:</p> 
+<pre>&lt;!--
+  net.Corp.Bar:
+  @short_description: A short description
+  A &lt;emphasis&gt;longer&lt;/emphasis&gt; description.
+  This is a new paragraph.
+--&gt;
+&lt;interface name=&quot;net.corp.Bar&quot;&gt;
+  &lt;!--
+    FooMethod:
+    @greeting: The docs for greeting parameter.
+    @response: The docs for response parameter.
+    The docs for the actual method.
+  --&gt;
+  &lt;method name=&quot;FooMethod&quot;&gt;
+    &lt;arg name=&quot;greeting&quot; direction=&quot;in&quot; type=&quot;s&quot;/&gt;
+    &lt;arg name=&quot;response&quot; direction=&quot;out&quot; type=&quot;s&quot;/&gt;
+  &lt;/method&gt;
+  &lt;!--
+    BarSignal:
+    @blah: The docs for blah parameter.
+    @boo: The docs for boo parameter.
+    @since: 2.30
+    The docs for the actual signal.
+  --&gt;
+  &lt;signal name=&quot;BarSignal&quot;&gt;
+    &lt;arg name=&quot;blah&quot; type=&quot;s&quot;/&gt;
+    &lt;arg name=&quot;boo&quot; type=&quot;s&quot;/&gt;
+  &lt;/signal&gt;
+  &lt;!-- BazProperty: The docs for the property. --&gt;
+  &lt;property name=&quot;BazProperty&quot; type=&quot;s&quot; access=&quot;read&quot;/&gt;
+&lt;/interface&gt;
+</pre>
+<p>Note that <b>@since</b> can be used in any inline documentation bit (e.g. for interfaces, methods, signals and properties) to set the <b>org.gtk.GDBus.Since</b> annotation. For the <b>org.gtk.GDBus.DocString</b> annotation (and inline comments), note that substrings of the form <b>#net.Corp.Bar</b>, <b>net.Corp.Bar.FooMethod()</b>, <b>#net.Corp.Bar::BarSignal</b> and <b>#net.Corp.InlineDocs:BazProperty</b> are all expanded to links to the respective interface, method, signal and property. Additionally, substrings starting with <b>@</b> and <b>%</b> characters are rendered as parameter &lt;https://tdg.docbook.org/tdg/4.5/parameter.html&gt; and constant &lt;https://tdg.docbook.org/tdg/4.5/constant.html&gt; respectively.</p>
+<p>If both XML comments and <b>org.gtk.GDBus.DocString</b> or <b>org.gtk.GDBus.DocString.Short</b> annotations are present, the latter wins.</p> <h2>EXAMPLE</h2>
+<p>Consider the following D-Bus Introspection XML:</p> 
+<pre>&lt;node&gt;
   &lt;interface name=&quot;net.Corp.MyApp.Frobber&quot;&gt;
     &lt;method name=&quot;HelloWorld&quot;&gt;
       &lt;arg name=&quot;greeting&quot; direction=&quot;in&quot; type=&quot;s&quot;/&gt;
@@ -151,254 +145,167 @@ gdbus - codegen-- c - namespace MyApp-- generate - c - code myapp - generated-- 
   &lt;/interface&gt;
 &lt;/node&gt;
 </pre>
-</dd></dl>
-<p> If <code>gdbus-codegen</code> is used on this file like this: </p>
-<dl>
-<dd>
-<pre>
-gdbus-codegen --generate-c-code myapp-generated       \
+<p>If <b>gdbus-codegen</b> is used on this file like this:</p> 
+<pre>gdbus-codegen --generate-c-code myapp-generated       \
               --c-namespace MyApp                     \
               --interface-prefix net.corp.MyApp.      \
               net.Corp.MyApp.Frobber.xml
 </pre>
-</dd></dl>
-<p> two files called myapp-generated.[ch] are generated. The files provide an abstract #GTypeInterface -derived type called <code>MyAppFrobber</code> as well as two instantiable types with the same name but suffixed with <code>Proxy</code> and <code>Skeleton</code>. The generated file, roughly, contains the following facilities: </p>
-<dl>
-<dd>
-/* GType macros for the three generated types */<br/>
-#define MY_APP_TYPE_FROBBER (my_app_frobber_get_type())<br/>
-#define MY_APP_TYPE_FROBBER_SKELETON (my_app_frobber_skeleton_get_type())<br/>
-#define MY_APP_TYPE_FROBBER_PROXY (my_app_frobber_proxy_get_type())<br/>
-typedef struct _MyAppFrobber MyAppFrobber; /* Dummy typedef */<br/>
-typedef struct<br/>
-{<br/>
-    GTypeInterface parent_iface;<br/>
-    /* Signal handler for the ::notification signal */<br/>
-    void (*notification)(MyAppFrobber *proxy,<br/>
-                         GVariant *icon_blob,<br/>
-                         gint height,<br/>
-                         const gchar *const *messages);<br/>
-    /* Signal handler for the ::handle-hello-world signal */<br/>
-    gboolean (*handle_hello_world)(MyAppFrobber *proxy,<br/>
-                                   GDBusMethodInvocation *invocation,<br/>
-                                   const gchar *greeting);<br/>
-} MyAppFrobberIface;<br/>
-/* Asynchronously calls HelloWorld() */<br/>
-void my_app_frobber_call_hello_world(MyAppFrobber *proxy,<br/>
-                                     const gchar *greeting,<br/>
-                                     GCancellable *cancellable,<br/>
-                                     GAsyncReadyCallback callback,<br/>
-                                     gpointer user_data);<br/>
-gboolean<br/>
-my_app_frobber_call_hello_world_finish(MyAppFrobber *proxy,<br/>
-                                       gchar **out_response,<br/>
-                                       GAsyncResult *res,<br/>
-                                       GError **error);<br/>
-/* Synchronously calls HelloWorld(). Blocks calling thread. */<br/>
-gboolean<br/>
-my_app_frobber_call_hello_world_sync(MyAppFrobber *proxy,<br/>
-                                     const gchar *greeting,<br/>
-                                     gchar **out_response,<br/>
-                                     GCancellable *cancellable,<br/>
-                                     GError **error);<br/>
-/* Completes handling the HelloWorld() method call */<br/>
-void my_app_frobber_complete_hello_world(MyAppFrobber *object,<br/>
-                                         GDBusMethodInvocation *invocation,<br/>
-                                         const gchar *response);<br/>
-/* Emits the ::notification signal / Notification() D-Bus signal */<br/>
-void my_app_frobber_emit_notification(MyAppFrobber *object,<br/>
-                                      GVariant *icon_blob,<br/>
-                                      gint height,<br/>
-                                      const gchar *const *messages);<br/>
-/* Gets the :verbose GObject property / Verbose D-Bus property.<br/>
- * Does no blocking I/O.<br/>
- */<br/>
-gboolean my_app_frobber_get_verbose(MyAppFrobber *object);<br/>
-/* Sets the :verbose GObject property / Verbose D-Bus property.<br/>
- * Does no blocking I/O.<br/>
- */<br/>
-void my_app_frobber_set_verbose(MyAppFrobber *object,<br/>
-                                gboolean value);<br/>
-/* Gets the interface info */<br/>
-GDBusInterfaceInfo *my_app_frobber_interface_info(void);<br/>
-/* Creates a new skeleton object, ready to be exported */<br/>
-MyAppFrobber *my_app_frobber_skeleton_new(void);<br/>
-/* Client-side proxy constructors.<br/>
- *<br/>
- * Additionally, _new_for_bus(), _new_for_bus_finish() and<br/>
- * _new_for_bus_sync() proxy constructors are also generated.<br/>
- */<br/>
-void my_app_frobber_proxy_new(GDBusConnection *connection,<br/>
-                              GDBusProxyFlags flags,<br/>
-                              const gchar *name,<br/>
-                              const gchar *object_path,<br/>
-                              GCancellable *cancellable,<br/>
-                              GAsyncReadyCallback callback,<br/>
-                              gpointer user_data);<br/>
-MyAppFrobber *<br/>
-my_app_frobber_proxy_new_finish(GAsyncResult *res,<br/>
-                                GError **error);<br/>
-MyAppFrobber *<br/>
-my_app_frobber_proxy_new_sync(GDBusConnection *connection,<br/>
-                              GDBusProxyFlags flags,<br/>
-                              const gchar *name,<br/>
-                              const gchar *object_path,<br/>
-                              GCancellable *cancellable,<br/>
-                              GError **error);
-</dd></dl>
-<p> Thus, for every D-Bus method, there will be three C functions for calling the method, one #GObject signal for handling an incoming call and one C function for completing an incoming call. For every D-Bus signal, there&#8217;s one #GObject signal and one C function for emitting it. For every D-Bus property, two C functions are generated (one setter, one getter) and one #GObject property. The following table summarizes the generated facilities and where they are applicable: </p>
-<table BORDER>
-<tr VALIGN=top>
-<td><code> &nbsp; </code></td>
-<td><code> Client </code></td>
-<td><code> Server </code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td> Types </td>
-<td> Use <code>MyAppFrobberProxy</code> </td>
-<td> Any type implementing the <code>MyAppFrobber</code> interface
-</td>
-</tr>
-<tr VALIGN=top>
-<td> Methods </td>
-<td> Use <code>m_a_f_hello_world()</code> to call. </td>
-<td> Receive via the <code>handle_hello_world()</code> signal handler. Complete the call with <code>m_a_f_complete_hello_world()</code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td> Signals </td>
-<td> Connect to the <code>::notification</code> GObject signal. </td>
-<td> Use <code>m_a_f_emit_notification()</code> to emit signal.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> Properties (Reading) </td>
-<td> Use <code>m_a_f_get_verbose()</code> or <i>:verbose</i>. </td>
-<td> Implement #GObject&#8217;s <code>get_property()</code> vfunc.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> Properties (writing) </td>
-<td> Use <code>m_a_f_set_verbose()</code> or <i>:verbose</i>. </td>
-<td> Implement #GObject&#8217;s <code>set_property()</code> vfunc.
-</td>
-</tr>
-</table>
-<h3>Client-side usage</h3>
-<p> You can use the generated proxy type with the generated constructors: </p>
-<dl>
-<dd>
-MyAppFrobber *proxy;<br/>
-GError *error;<br/>
-error = NULL;<br/>
-proxy = my_app_frobber_proxy_new_for_bus_sync(<br/>
-    G_BUS_TYPE_SESSION,<br/>
-    G_DBUS_PROXY_FLAGS_NONE,<br/>
-    &#8220;net.Corp.MyApp&#8221;,              /* bus name */<br/>
-    &#8220;/net/Corp/MyApp/SomeFrobber&#8221;, /* object */<br/>
-    NULL,                          /* GCancellable* */<br/>
-    &amp;error);<br/>
-/* do stuff with proxy */<br/>
-g_object_unref(proxy);
-</dd></dl>
-<p> Instead of using the generic #GDBusProxy facilities, one can use the generated methods such as <code>my_app_frobber_call_hello_world()</code> to invoke the <code>net.Corp.MyApp.Frobber.HelloWorld()</code> D-Bus method, connect to the <code>::notification</code> GObject signal to receive the <code>net.Corp.MyApp.Frobber::Notication</code> D-Bus signal and get/set the <i>net.Corp.MyApp.Frobber:Verbose</i> D-Bus Property using either the GObject property <i>:verbose</i> or the <code>my_app_get_verbose()</code> and <code>my_app_set_verbose()</code> methods. Use the standard #GObject::notify signal to listen to property changes. </p>
-<p> Note that all property access is via #GDBusProxy &#8216;s property cache so no I/O is ever done when reading properties. Also note that setting a property will cause the m[blue]<code>org.freedesktop.DBus.Properties.Set</code>m[][9] method to be called on the remote object. This call, however, is asynchronous so setting a property won&#8217;t block. Further, the change is delayed and no error checking is possible.</p>
-<h3>Server-side usage</h3>
-<p> The generated <code>MyAppFrobber</code> interface is designed so it is easy to implement it in a #GObject subclass. For example, to handle <code>HelloWorld()</code> method invocations, set the vfunc for <code>handle_hello_hello_world()</code> in the <code>MyAppFrobberIface</code> structure. Similarly, to handle the <i>net.Corp.MyApp.Frobber:Verbose</i> property override the <i>:verbose</i> #GObject property from the subclass. To emit a signal, use e.g. <code>my_app_emit_signal()</code> or g_signal_emit_by_name(). </p>
-<p> Instead of subclassing, it is often easier to use the generated <code>MyAppFrobberSkeleton</code> subclass. To handle incoming method calls, use <code>g_signal_connect()</code> with the <code>::handle-*</code> signals and instead of overriding #GObject &#8216;s <code>get_property()</code> and <code>set_property()</code> vfuncs, use g_object_get() and g_object_set() or the generated property getters and setters (the generated class has an internal property bag implementation). </p>
-<dl>
-<dd>
-<pre><code>
-static gboolean
-on_handle_hello_world(MyAppFrobber *interface,
-                      GDBusMethodInvocation *invocation,
-                      const gchar *greeting,
-                      gpointer user_data)
+<p>two files called <b>myapp-generated.[ch]</b> are generated. The files provide an abstract <b>GTypeInterface</b> derived type called <b>MyAppFrobber</b> as well as two instantiatable types with the same name but suffixed with <b>Proxy</b> and <b>Skeleton</b>. The generated file, roughly, contains the following facilities:</p> 
+<pre>/* GType macros for the three generated types */
+#define MY_APP_TYPE_FROBBER (my_app_frobber_get_type ())
+#define MY_APP_TYPE_FROBBER_SKELETON (my_app_frobber_skeleton_get_type ())
+#define MY_APP_TYPE_FROBBER_PROXY (my_app_frobber_proxy_get_type ())
+typedef struct _MyAppFrobber MyAppFrobber; /* Dummy typedef */
+typedef struct
 {
-    if (g_strcmp0(greeting, "Boo") != 0) {
-        gchar *response;
-        response = g_strdup_printf("Word! You said `%s'.", greeting);
-        my_app_complete_hello_world(interface, invocation, response);
-        g_free(response);
-    } else {
-        g_dbus_method_invocation_return_error(invocation,
-                                              MY_APP_ERROR,
-                                              MY_APP_ERROR_NO_WHINING,
-                                              "Hey, %s, there will be no whining!",
-                                              g_dbus_method_invocation_get_sender(invocation));
+  GTypeInterface parent_iface;
+  /* Signal handler for the ::notification signal */
+  void (*notification) (MyAppFrobber *proxy,
+                        GVariant *icon_blob,
+                        gint height,
+                        const gchar* const *messages);
+  /* Signal handler for the ::handle-hello-world signal */
+  gboolean (*handle_hello_world) (MyAppFrobber *proxy,
+                                  GDBusMethodInvocation *invocation,
+                                  const gchar *greeting);
+} MyAppFrobberIface;
+/* Asynchronously calls HelloWorld() */
+void
+my_app_frobber_call_hello_world (MyAppFrobber *proxy,
+                                 const gchar *greeting,
+                                 GCancellable *cancellable,
+                                 GAsyncReadyCallback callback,
+                                 gpointer user_data);
+gboolean
+my_app_frobber_call_hello_world_finish (MyAppFrobber *proxy,
+                                        gchar **out_response,
+                                        GAsyncResult *res,
+                                        GError **error);
+/* Synchronously calls HelloWorld(). Blocks calling thread. */
+gboolean
+my_app_frobber_call_hello_world_sync (MyAppFrobber *proxy,
+                                      const gchar *greeting,
+                                      gchar **out_response,
+                                      GCancellable *cancellable,
+                                      GError **error);
+/* Completes handling the HelloWorld() method call */
+void
+my_app_frobber_complete_hello_world (MyAppFrobber *object,
+                                     GDBusMethodInvocation *invocation,
+                                     const gchar *response);
+/* Emits the ::notification signal / Notification() D-Bus signal */
+void
+my_app_frobber_emit_notification (MyAppFrobber *object,
+                                  GVariant *icon_blob,
+                                  gint height,
+                                  const gchar* const *messages);
+/* Gets the :verbose GObject property / Verbose D-Bus property.
+ * Does no blocking I/O.
+ */
+gboolean my_app_frobber_get_verbose (MyAppFrobber *object);
+/* Sets the :verbose GObject property / Verbose D-Bus property.
+ * Does no blocking I/O.
+ */
+void my_app_frobber_set_verbose (MyAppFrobber *object,
+                                 gboolean      value);
+/* Gets the interface info */
+GDBusInterfaceInfo *my_app_frobber_interface_info (void);
+/* Creates a new skeleton object, ready to be exported */
+MyAppFrobber *my_app_frobber_skeleton_new (void);
+/* Client-side proxy constructors.
+ *
+ * Additionally, _new_for_bus(), _new_for_bus_finish() and
+ * _new_for_bus_sync() proxy constructors are also generated.
+ */
+void
+my_app_frobber_proxy_new        (GDBusConnection     *connection,
+                                 GDBusProxyFlags      flags,
+                                 const gchar         *name,
+                                 const gchar         *object_path,
+                                 GCancellable        *cancellable,
+                                 GAsyncReadyCallback  callback,
+                                 gpointer             user_data);
+MyAppFrobber *
+my_app_frobber_proxy_new_finish (GAsyncResult        *res,
+                                 GError             **error);
+MyAppFrobber *
+my_app_frobber_proxy_new_sync   (GDBusConnection     *connection,
+                                 GDBusProxyFlags      flags,
+                                 const gchar         *name,
+                                 const gchar         *object_path,
+                                 GCancellable        *cancellable,
+                                 GError             **error);
+</pre>
+<p>Thus, for every D-Bus method, there will be three C functions for calling the method, one <b>GObject</b> signal for handling an incoming call and one C function for completing an incoming call. For every D-Bus signal, there’s one <b>GObject</b> signal and one C function for emitting it. For every D-Bus property, two C functions are generated (one setter, one getter) and one <b>GObject</b> property. The following table summarizes the generated facilities and where they are applicable:</p>
+<table style="border-style: solid;"> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">Symbol type</td> <td style="border-right-style: solid;">Client</td> <td>Server</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">Types</td> <td style="border-right-style: solid;">Use <b>MyAppFrobberProxy</b>.</td> <td>Any type implementing the <b>MyAppFrobber</b> interface.</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">Methods</td> <td style="border-right-style: solid;">Use <b>m_a_f_hello_world()</b> to call.</td> <td>Receive via the <b>handle_hello_world()</b> signal handler. Complete the call with <b>m_a_f_complete_hello_world()</b>.</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">Signals</td> <td style="border-right-style: solid;">Connect to the <b>::notification</b> signal.</td> <td>Use <b>m_a_f_emit_notification()</b> to emit signal.</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">Properties (Reading)</td> <td style="border-right-style: solid;">Use <b>m_a_f_get_verbose()</b> or the <b>:verbose</b> property.</td> <td>Implement the <b>get_property()</b> vfunc of <b>GObject</b>.</td> </tr> <tr> <td style="border-right-style: solid;">Properties (writing)</td> <td style="border-right-style: solid;">Use <b>m_a_f_set_verbose()</b> or the <b>:verbose</b> property.</td> <td>Implement the <b>set_property()</b> vfunc of <b>GObject</b>.</td> </tr>
+</table> <h3>Client-side usage</h3>
+<p>You can use the generated proxy type with the generated constructors:</p> 
+<pre>MyAppFrobber *proxy;
+GError *error;
+error = NULL;
+proxy = my_app_frobber_proxy_new_for_bus_sync (
+            G_BUS_TYPE_SESSION,
+            G_DBUS_PROXY_FLAGS_NONE,
+            &quot;net.Corp.MyApp&quot;,              /* bus name */
+            &quot;/net/Corp/MyApp/SomeFrobber&quot;, /* object */
+            NULL,                          /* GCancellable* */
+            &amp;error);
+/* do stuff with proxy */
+g_object_unref (proxy);
+</pre>
+<p>Instead of using the generic <b>GDBusProxy</b> facilities, one can use the generated methods such as <b>my_app_frobber_call_hello_world()</b> to invoke the <b>net.Corp.MyApp.Frobber.HelloWorld()</b> D-Bus method, connect to the <b>::notification</b> <b>GObject</b> signal to receive the <b>net.Corp.MyApp.Frobber::Notification</b> D-Bus signal and get/set the <b>net.Corp.MyApp.Frobber:Verbose</b> D-Bus Property using either the <b>GObject</b> property <b>:verbose</b> or the <b>my_app_get_verbose()</b> and <b>my_app_set_verbose()</b> methods. Use the standard <b>GObject::notify</b> signal to listen to property changes.</p>
+<p>Note that all property access is via the <b>GDBusProxy</b> property cache so no I/O is ever done when reading properties. Also note that setting a property will cause the <b>org.freedesktop.DBus.Properties.Set</b> method (documentation &lt;https://dbus.freedesktop.org/doc/dbus-specification.html#standard-interfaces-properties&gt;) to be called on the remote object. This call, however, is asynchronous so setting a property won’t block. Further, the change is delayed and no error checking is possible.</p> <h3>Server-side usage</h3>
+<p>The generated <b>MyAppFrobber</b> interface is designed so it is easy to implement it in a <b>GObject</b> subclass. For example, to handle <b>HelloWorld()</b> method invocations, set the vfunc for <b>handle_hello_hello_world()</b> in the <b>MyAppFrobberIface</b> structure. Similarly, to handle the <b>net.Corp.MyApp.Frobber:Verbose</b> property override the <b>:verbose</b> <b>GObject</b> property from the subclass. To emit a signal, use e.g. <b>my_app_emit_signal()</b> or <b>g_signal_emit_by_name()</b>.</p>
+<p>Instead of subclassing, it is often easier to use the generated <b>MyAppFrobberSkeleton</b> subclass. To handle incoming method calls, use <b>g_signal_connect()</b> with the <b>::handle-*</b> signals and instead of overriding the <b>get_property()</b> and <b>set_property()</b> vfuncs from <b>GObject</b>, use <b>g_object_get()</b> and <b>g_object_set()</b> or the generated property getters and setters (the generated class has an internal property bag implementation).</p>
+<p>For example:</p> 
+<pre>static gboolean
+on_handle_hello_world (MyAppFrobber           *interface,
+                       GDBusMethodInvocation  *invocation,
+                       const gchar            *greeting,
+                       gpointer                user_data)
+{
+  if (g_strcmp0 (greeting, &quot;Boo&quot;) != 0)
+    {
+      gchar *response;
+      response = g_strdup_printf (&quot;Word! You said ‘%s’.&quot;, greeting);
+      my_app_complete_hello_world (interface, invocation, response);
+      g_free (response);
     }
-    return TRUE;
+  else
+    {
+      g_dbus_method_invocation_return_error (invocation,
+                 MY_APP_ERROR,
+                 MY_APP_ERROR_NO_WHINING,
+                 &quot;Hey, %s, there will be no whining!&quot;,
+                 g_dbus_method_invocation_get_sender (invocation));
+    }
+  return TRUE;
 }
-[...] interface = my_app_frobber_skeleton_new();
-my_app_frobber_set_verbose(interface, TRUE);
-g_signal_connect(interface,
-                 "handle-hello-world",
-                 G_CALLBACK(on_handle_hello_world),
-                 some_user_data);
-[...] error = NULL;
-if (!g_dbus_interface_skeleton_export(G_DBUS_INTERFACE_SKELETON(interface),
-                                      connection,
-                                      "/path/of/dbus_object",
-                                      &amp;error)) {
-    /* handle error */
-}
-</code></pre>
-</dd></dl>
-<p> To facilitate atomic changesets (multiple properties changing at the same time), #GObject::notify signals are queued up when received. The queue is drained in an idle handler (which is called from the thread-default main loop of the thread where the skeleton object was constructed) and will cause emissions of the m[blue]<code>org.freedesktop.DBus.Properties::PropertiesChanged</code>m[][9] signal with all the properties that have changed. Use g_dbus_interface_skeleton_flush() or g_dbus_object_skeleton_flush() to empty the queue immediately. Use g_object_freeze_notify() and g_object_thaw_notify() for atomic changesets if on a different thread.</p>
-<h2>C TYPE MAPPING</h2>
-<p> Scalar types (type-strings &#8216;b&#8217;, &#8216;y&#8217;, &#8216;n&#8217;, &#8216;q&#8217;, &#8216;i&#8217;, &#8216;u&#8217;, &#8216;x&#8217;, &#8216;t&#8217; and &#8216;d&#8217;) ), strings (type-strings &#8216;s&#8217;, &#8216;ay&#8217;, &#8216;o&#8217; and &#8216;g&#8217;) and arrays of string (type-strings &#8216;as&#8217;, &#8216;ao&#8217; and &#8216;aay&#8217;) are mapped to the natural types, e.g. #gboolean, #gdouble, #gint, gchar*, gchar** and so on. Everything else is mapped to the #GVariant type. </p>
-<p> This automatic mapping can be turned off by using the annotation org.gtk.GDBus.C.ForceGVariant &#8211; if used then a #GVariant is always exchanged instead of the corresponding native C type. This annotation may be convenient to use when using bytestrings (type-string &#8216;ay&#8217;) for data that could have embedded NUL bytes.</p>
-<h2>STABILITY GUARANTEES</h2>
-<p> The generated C functions are guaranteed to not change their ABI that is, if a method, signal or property does not change its signature in the introspection XML, the generated C functions will not change its C ABI either. The ABI of the generated instance and class structures will be preserved as well. </p>
-<p> The ABI of the generated #GType s will be preserved only if the org.gtk.GDBus.Since annotation is used judiciously &#8212; this is because the VTable for the #GInterface relies on functions pointers for signal handlers. Specifically, if a D-Bus method, property or signal or is added to a D-Bus interface, then ABI of the generated #GInterface type is preserved if, and only if, each added method, property signal is annotated with they org.gtk.GDBus.Since annotation using a greater version number than previous versions. </p>
-<p> The generated C code currently happens to be annotated with m[blue]<code>gtk-doc</code>m[][6] / m[blue]<code>GObject Introspection</code>m[][10] comments / annotations. The layout and contents might change in the future so no guarantees about e.g. SECTION usage etc. is given. </p>
-<p> While the generated Docbook for D-Bus interfaces isn&#8217;t expected to change, no guarantees are given at this point. </p>
-<p> It is important to note that the generated code should not be checked into revision control systems, nor it should be included in distributed source archives.</p>
-<h2>BUGS</h2>
-<p> Please send bug reports to either the distribution bug tracker or the upstream bug tracker at m[blue]<code><a rel="nofollow" href="https://gitlab.gnome.org/GNOME/glib/issues/new">https://gitlab.gnome.org/GNOME/glib/issues/new</a></code>m[].</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-gdbus/">gdbus</a></code>(1)</p>
-<h2>NOTES</h2>
-<dl>
-<dt> 1.</dt>
-<dd> D-Bus Introspection XML</dd>
-<dl>
-<dd> <a rel="nofollow" href="http://dbus.freedesktop.org/doc/dbus-specification.html#introspection-format">http://dbus.freedesktop.org/doc/dbus-specification.html#introspection-format</a></dd></dl>
-<dt> 2.</dt>
-<dd> RefEntry</dd>
-<dl>
-<dd> <a rel="nofollow" href="http://www.docbook.org/tdg/en/html/refentry.html">http://www.docbook.org/tdg/en/html/refentry.html</a></dd></dl>
-<dt> 3.</dt>
-<dd> sortas attribute</dd>
-<dl>
-<dd> <a rel="nofollow" href="http://www.docbook.org/tdg/en/html/primary.html">http://www.docbook.org/tdg/en/html/primary.html</a></dd></dl>
-<dt> 4.</dt>
-<dd> CamelCase</dd>
-<dl>
-<dd> <a rel="nofollow" href="http://en.wikipedia.org/wiki/CamelCase">http://en.wikipedia.org/wiki/CamelCase</a></dd></dl>
-<dt> 5.</dt>
-<dd> #pragma once</dd>
-<dl>
-<dd> <a rel="nofollow" href="https://en.wikipedia.org/wiki/Pragma_once">https://en.wikipedia.org/wiki/Pragma_once</a></dd></dl>
-<dt> 6.</dt>
-<dd> gtk-doc</dd>
-<dl>
-<dd> <a rel="nofollow" href="http://www.gtk.org/gtk-doc/">http://www.gtk.org/gtk-doc/</a></dd></dl>
-<dt> 7.</dt>
-<dd> parameter</dd>
-<dl>
-<dd> <a rel="nofollow" href="http://www.docbook.org/tdg/en/html/parameter.html">http://www.docbook.org/tdg/en/html/parameter.html</a></dd></dl>
-<dt> 8.</dt>
-<dd> constant</dd>
-<dl>
-<dd> <a rel="nofollow" href="http://www.docbook.org/tdg/en/html/constant.html">http://www.docbook.org/tdg/en/html/constant.html</a></dd></dl>
-<dt> 9.</dt>
-<dd> org.freedesktop.DBus.Properties.Set</dd>
-<dl>
-<dd> <a rel="nofollow" href="http://dbus.freedesktop.org/doc/dbus-specification.html#standard-interfaces-properties">http://dbus.freedesktop.org/doc/dbus-specification.html#standard-interfaces-properties</a></dd></dl>
-<dt>10.</dt>
-<dd> GObject Introspection</dd>
-<dl>
-<dd> <a rel="nofollow" href="https://wiki.gnome.org/Projects/GObjectIntrospection">https://wiki.gnome.org/Projects/GObjectIntrospection</a></dd></dl>
-</dl>
+  […]
+  interface = my_app_frobber_skeleton_new ();
+  my_app_frobber_set_verbose (interface, TRUE);
+  g_signal_connect (interface,
+                    &quot;handle-hello-world&quot;,
+                    G_CALLBACK (on_handle_hello_world),
+                    some_user_data);
+  […]
+  error = NULL;
+  if (!g_dbus_interface_skeleton_export (G_DBUS_INTERFACE_SKELETON (interface),
+                                         connection,
+                                         &quot;/path/of/dbus_object&quot;,
+                                         &amp;error))
+    {
+      /* handle error */
+    }
+</pre>
+<p>To facilitate atomic changesets (multiple properties changing at the same time), <b>GObject::notify</b> signals are queued up when received. The queue is drained in an idle handler (which is called from the thread-default main loop of the thread where the skeleton object was constructed) and will cause emissions of the <b>org.freedesktop.DBus.Properties::PropertiesChanged</b> (documentation &lt;https://dbus.freedesktop.org/doc/dbus-specification.html#standard-interfaces-properties&gt;) signal with all the properties that have changed. Use <b>g_dbus_interface_skeleton_flush()</b> or <b>g_dbus_object_skeleton_flush()</b> to empty the queue immediately. Use <b>g_object_freeze_notify()</b> and <b>g_object_thaw_notify()</b> for atomic changesets if on a different thread.</p> <h2>C TYPE MAPPING</h2>
+<p>Scalar types (type strings <b>b</b>, <b>y</b>, <b>n</b>, <b>q</b>, <b>i</b>, <b>u</b>, <b>x</b>, <b>t</b> and <b>d</b>), strings (type strings <b>s</b>, <b>ay</b>, <b>o</b> and <b>g</b>) and arrays of strings (type strings <b>as</b>, <b>ao</b> and <b>aay</b>) are mapped to the natural types, e.g. <b>gboolean</b>, <b>gdouble</b>, <b>gint</b>, <b>gchar*</b>, <b>gchar**</b> and so on. Everything else is mapped to the <b>GVariant</b> type.</p>
+<p>This automatic mapping can be turned off by using the annotation <b>org.gtk.GDBus.C.ForceGVariant</b> — if used then a <b>GVariant</b> is always exchanged instead of the corresponding native C type. This annotation may be convenient to use when using bytestrings (type string <b>ay</b>) for data that could have embedded nul bytes.</p> <h2>STABILITY GUARANTEES</h2>
+<p>The generated C functions are guaranteed to not change their ABI. That is, if a method, signal or property does not change its signature in the introspection XML, the generated C functions will not change their C ABI either. The ABI of the generated instance and class structures will be preserved as well.</p>
+<p>The ABI of the generated <b>GType</b> instances will be preserved only if the <b>org.gtk.GDBus.Since</b> annotation is used judiciously — this is because the VTable for the <b>GInterface</b> relies on function pointers for signal handlers. Specifically, if a D-Bus method, property or signal or is added to a D-Bus interface, then ABI of the generated <b>GInterface</b> type is preserved if, and only if, each added method, property signal is annotated with the <b>org.gtk.GDBus.Since</b> annotation using a greater version number than previous versions.</p>
+<p>The generated C code currently happens to be annotated with gtk-doc &lt;https://gitlab.gnome.org/GNOME/gtk-doc/&gt; and GObject Introspection &lt;https://gi.readthedocs.io/en/latest/&gt; comments and annotations. The layout and contents might change in the future so no guarantees about e.g. <b>SECTION</b> usage etc. are given.</p>
+<p>While the generated DocBook for D-Bus interfaces isn’t expected to change, no guarantees are given at this point.</p>
+<p>It is important to note that the generated code should not be checked into version control systems, nor it should be included in distributed source archives.</p> <h2>BUGS</h2>
+<p>Please send bug reports to either the distribution bug tracker or the upstream bug tracker &lt;https://gitlab.gnome.org/GNOME/glib/issues/new&gt;.</p> <h2>SEE ALSO</h2>
+<p><a href="/docs/linux/man/1-gdbus/">gdbus</a>(1) &lt;man:<a href="/docs/linux/man/1-gdbus/">gdbus</a>(1)&gt;</p>
