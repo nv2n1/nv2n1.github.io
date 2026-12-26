@@ -4,24 +4,16 @@ name: "mongoc_bulk_operation_set_bypass_document_validation"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-mongoc_bulk_operation_set_bypass_document_validation/"
-description: "mongoc_bulk_operation_set_bypass_document_validation() – Will bypass document validation for all operations part of this bulk."
+description: "mongoc_bulk_operation_set_bypass_document_validation – Will bypass document validation for all operations part of this bulk."
 ---
 
-<p>mongoc_bulk_operation_set_bypass_document_validation() &#8211; Will bypass document validation for all operations part of this bulk.</p>
-<h2>Synopsis</h2>
-<pre>
-void
-mongoc_bulk_operation_set_bypass_document_validation (mongoc_bulk_operation_t   *bulk,
-                                                      bool                       bypass);
-</pre>
-<h2>Parameters</h2>
-<dl COMPACT>
-<dt><code>bulk</code></dt>
-<dd> A <code>mongoc_bulk_operation_t</code> \&amp;.</dd></dl>
-<dl COMPACT>
-<dt><code>bypass</code></dt>
-<dd> A boolean.</dd></dl>
-<h2>Description</h2>
-<p> Will bypass document validation for all operations part of this <code>bulk</code> \&amp;. </p>
-<h2>Colophon</h2>
-<p> This page is part of MongoDB C Driver. Please report any bugs at <a rel="nofollow" href="https://jira.mongodb.org/browse/CDRIVER.">https://jira.mongodb.org/browse/CDRIVER.</a></p>
+<pre><code>void
+mongoc_bulk_operation_set_bypass_document_validation (
+   mongoc_bulk_operation_t *bulk, bool bypass);</code></pre><h2>PARAMETERS</h2> <ul> <li><b>bulk</b>: A mongoc_bulk_operation_t.</li> <li><b>bypass</b>: A boolean.</li>
+</ul><h2>DESCRIPTION</h2>
+<p>Will bypass document validation for all operations part of this bulk.</p>
+<p><b>See also:</b></p> <pre>Bulk Operation Bypassing Document Validation &lt;https://www.mongodb.com/docs/languages/c/c-driver/current/libmongoc/guides/bulk/#bulk-operation-bypassing-document-validation&gt;</pre>
+
+<h2>Author</h2>
+<p>MongoDB, Inc</p> <h2>Copyright</h2>
+<p>2009-present, MongoDB, Inc.</p>

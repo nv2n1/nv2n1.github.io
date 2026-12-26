@@ -4,19 +4,14 @@ name: "mongoc_client_get_write_concern"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-mongoc_client_get_write_concern/"
-description: "mongoc_client_get_write_concern() – None"
+description: "mongoc_client_get_write_concern – Retrieve the default write concern configured for the client instance."
 ---
 
-<p>mongoc_client_get_write_concern() &#8211; None</p>
-<h2>Synopsis</h2>
-<pre>const mongoc_write_concern_t *
-mongoc_client_get_write_concern (const mongoc_client_t *client);</pre>
-<p>Retrieve the default write concern configured for the client instance. The result should not be modified or freed. </p>
-<h2>Parameters</h2>
-<dl COMPACT>
-<dt><code>client</code></dt>
-<dd>A <code>mongoc_client_t</code> \&amp;.</dd></dl>
-<h2>Returns</h2>
-<p>A <code>mongoc_write_concern_t</code> \&amp;. </p>
-<h2>Colophon</h2>
-<p>This page is part of MongoDB C Driver. Please report any bugs at <a rel="nofollow" href="https://jira.mongodb.org/browse/CDRIVER.">https://jira.mongodb.org/browse/CDRIVER.</a></p>
+<pre><code>const mongoc_write_concern_t *
+mongoc_client_get_write_concern (const mongoc_client_t *client);</code></pre><p>Retrieve the default write concern configured for the client instance. The result should not be modified or freed.</p><h2>PARAMETERS</h2> <dl> 
+<dt>•</dt> 
+<dd><b>client</b>: A mongoc_client_t.</dd>
+</dl><h2>RETURNS</h2>
+<p>A mongoc_write_concern_t.</p> <h2>Author</h2>
+<p>MongoDB, Inc</p> <h2>Copyright</h2>
+<p>2009-present, MongoDB, Inc.</p>

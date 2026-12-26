@@ -4,19 +4,15 @@ name: "mongoc_client_pool_try_pop"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-mongoc_client_pool_try_pop/"
-description: "mongoc_client_pool_try_pop() – None"
+description: "mongoc_client_pool_try_pop – This function is identical to mongoc_client_pool_pop() except it will return NULL instead of blocking for a client to become available."
 ---
 
-<p>mongoc_client_pool_try_pop() &#8211; None</p>
-<h2>Synopsis</h2>
-<pre>mongoc_client_t *
-mongoc_client_pool_try_pop (mongoc_client_pool_t *pool);</pre>
-<p>This function is identical to <code><a href="/docs/linux/man/3-mongoc_client_pool_pop/">mongoc_client_pool_pop</a>(3)</code> except it will return <code>NULL</code> instead of blocking for a client to become available. </p>
-<h2>Parameters</h2>
-<dl COMPACT>
-<dt><code>pool</code></dt>
-<dd>A <code>mongoc_client_pool_t</code> \&amp;.</dd></dl>
-<h2>Returns</h2>
-<p>A <code>mongoc_client_t</code> if one is immediately available, otherwise <code>NULL</code> \&amp;. </p>
-<h2>Colophon</h2>
-<p>This page is part of MongoDB C Driver. Please report any bugs at <a rel="nofollow" href="https://jira.mongodb.org/browse/CDRIVER.">https://jira.mongodb.org/browse/CDRIVER.</a></p>
+<pre><code>mongoc_client_t *
+mongoc_client_pool_try_pop (mongoc_client_pool_t *pool);</code></pre><p>This function is identical to mongoc_client_pool_pop() except it will return NULL instead of blocking for a client to become available.</p><p>Note:</p><p>Return a checked out mongoc_client_t to the pool with mongoc_client_pool_push() quickly to encourage reuse of clients among threads.</p><h2>PARAMETERS</h2> <dl> 
+<dt>•</dt> 
+<dd><b>pool</b>: A mongoc_client_pool_t.</dd>
+</dl><h2>RETURNS</h2>
+<p>A mongoc_client_t if one is immediately available, otherwise <b>NULL</b>.</p> <h2>THREAD SAFETY</h2>
+<p>This function is safe to call from multiple threads.</p> <h2>Author</h2>
+<p>MongoDB, Inc</p> <h2>Copyright</h2>
+<p>2009-present, MongoDB, Inc.</p>

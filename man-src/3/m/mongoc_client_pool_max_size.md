@@ -4,21 +4,13 @@ name: "mongoc_client_pool_max_size"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-mongoc_client_pool_max_size/"
-description: "mongoc_client_pool_max_size() – None"
+description: "mongoc_client_pool_max_size – This function sets the maximum number of pooled connections available from a mongoc_client_pool_t."
 ---
 
-<p>mongoc_client_pool_max_size() &#8211; None</p>
-<h2>Synopsis</h2>
-<pre>void
-mongoc_client_pool_min_size(mongoc_client_pool_t *pool,
- uint32_t max_pool_size);</pre>
-<p>This function sets the maximum number of pooled connections available from a <code>mongoc_client_pool_t</code> \&amp;. </p>
-<h2>Parameters</h2>
-<dl COMPACT>
-<dt><code>pool</code></dt>
-<dd>A <code>mongoc_client_pool_t</code> \&amp;.</dd></dl>
-<dl COMPACT>
-<dt><code>max_pool_size</code></dt>
-<dd>The maximum number of connections which shall be available from the pool.</dd></dl>
-<h2>Colophon</h2>
-<p>This page is part of MongoDB C Driver. Please report any bugs at <a rel="nofollow" href="https://jira.mongodb.org/browse/CDRIVER.">https://jira.mongodb.org/browse/CDRIVER.</a></p>
+<pre><code>void
+mongoc_client_pool_max_size (mongoc_client_pool_t *pool,
+                             uint32_t max_pool_size);</code></pre><p>This function sets the maximum number of pooled connections available from a mongoc_client_pool_t.</p><h2>PARAMETERS</h2> <ul> <li><b>pool</b>: A mongoc_client_pool_t.</li> <li><b>max_pool_size</b>: The maximum number of connections which shall be available from the pool.</li>
+</ul><h2>THREAD SAFETY</h2>
+<p>This function is safe to call from multiple threads.</p> <h2>Author</h2>
+<p>MongoDB, Inc</p> <h2>Copyright</h2>
+<p>2009-present, MongoDB, Inc.</p>
