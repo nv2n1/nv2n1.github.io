@@ -514,16 +514,25 @@ class ReadSourceSoInclude(unittest.TestCase):
         self.assertNotIn("#c.", out)
         self.assertNotIn("linux.die.net", out)
 
-    def test_clean_empty_sphinx_angles_preserves_pre(self):
-        html = (
-            "<p>Initializes <code>bson_t</code> &lt;&gt; via <code>bson_init()</code> &lt;&gt;.</p>\n"
-            "<pre><code>template&lt;&gt; struct Foo {};</code></pre>"
+    def test_clean_empty_sphinx_angles_gated_on_sphinx(self):
+        non_sphinx = (
+            "<p>Use <code>template&lt;&gt;</code>, Perl <code>&lt;&gt;</code>, "
+            "or shell <code>[n]&lt;&gt;word</code> and <code>-fmodule-mapper=&lt;&gt;</code>.</p>"
         )
-        out = convert.clean_external_artifacts(html)
+        # Non-Sphinx pages must preserve legitimate <> syntax untouched
+        self.assertEqual(convert.clean_external_artifacts(non_sphinx, is_sphinx=False), non_sphinx)
+
+        sphinx = (
+            "<p>Initializes <code>bson_t</code> &lt;&gt; via <code>bson_init()</code> &lt;&gt;.</p>\n"
+            "<pre>bson_iter_binary_equal() &lt;&gt;\nbson_iter_key_len() &lt;&gt; to get length.\n"
+            "template&lt;&gt; struct Foo {};</pre>"
+        )
+        out = convert.clean_external_artifacts(sphinx, is_sphinx=True)
         self.assertEqual(
             out,
             "<p>Initializes <code>bson_t</code> via <code>bson_init()</code>.</p>\n"
-            "<pre><code>template&lt;&gt; struct Foo {};</code></pre>",
+            "<pre>bson_iter_binary_equal()\nbson_iter_key_len() to get length.\n"
+            "template&lt;&gt; struct Foo {};</pre>",
         )
 
     def test_extract_description_falls_back_to_description_section(self):

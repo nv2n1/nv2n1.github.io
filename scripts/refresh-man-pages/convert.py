@@ -481,9 +481,11 @@ def normalize_esc_bytes(x):
     return x.replace("\x1b", "\\")
 
 
-def clean_external_artifacts(x):
+def clean_external_artifacts(x, is_sphinx=False):
     """Unwrap broken relative *.html and file:/// links (e.g. Netpbm makeman,
-    groff local doc links) and strip Sphinx C/C++ anchor and linux.die.net URL tails."""
+    groff local doc links) and strip Sphinx C/C++ anchor and linux.die.net URL tails.
+    When is_sphinx is True (docutils/reStructuredText roff source), also strip
+    empty Sphinx cross-reference tails (' <>') including inside 'See also:' <pre> blocks."""
     def unwrap_link(m):
         inner = re.sub(r"^\s*<br\s*/?>\s*", "", m.group(1), flags=re.I)
         return inner.strip()
@@ -500,13 +502,9 @@ def clean_external_artifacts(x):
     x = re.sub(r"[ \t]*&lt;#c\.[^&]*?&gt;", "", x)
     x = re.sub(r"[ \t]*&lt;#std-[^&]*?&gt;", "", x)
     x = re.sub(r"[ \t]*&lt;https://linux\.die\.net/man/[^&]*?&gt;", "", x)
-    # Strip empty Sphinx cross-ref tails (&lt;&gt;) outside <pre> blocks
-    # (preserving C++ template<> inside code blocks).
-    segs = re.split(r"(<pre>.*?</pre>)", x, flags=re.S)
-    for i, seg in enumerate(segs):
-        if not seg.startswith("<pre>"):
-            segs[i] = re.sub(r"[ \t]*&lt;&gt;", "", seg)
-    return "".join(segs)
+    if is_sphinx:
+        x = re.sub(r"[ \t]+&lt;&gt;", "", x)
+    return x
 
 
 def extract_description(body_html, name):
@@ -551,13 +549,17 @@ def render(sec, name, known, mode="update"):
     if not src:
         return None, {"spec": f"{sec}:{name}", "status": "missing"}
     roff = read_source(src)
+    is_sphinx = bool(re.search(
+        r"generated from reStructuredText|Docutils|rst2man|Sphinx",
+        roff[:1500], re.I,
+    ))
     body = cut_body(run_mandoc(roff))
     body = fix_headings(body)
     body = strip_attrs(body)
     body = synopsis_to_pre(body)
     body = unwrap_html(body)
     body = linkify(body, known)
-    body = clean_external_artifacts(body)
+    body = clean_external_artifacts(body, is_sphinx=is_sphinx)
     body = clean_pre_brs(body)
     body = re.sub(r"<p>\s*</p>", "", body)
     body = re.sub(r"<pre>[ \t]*</pre>", "", body)  # stray empty pre from Tcl/Tk man macros
