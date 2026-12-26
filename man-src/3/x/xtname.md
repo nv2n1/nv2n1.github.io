@@ -7,17 +7,12 @@ url: "/docs/linux/man/3-xtname/"
 description: "XtName – obtain widget's name"
 ---
 
-<p>XtName &#8211; obtain widget&#8217;s name </p>
-<h2>Syntax</h2>
+<p>XtName – obtain widget's name</p> <h2>SYNTAX</h2>
 <p>#include &lt;X11/Intrinsic.h&gt;</p>
-<dl COMPACT>
-<dd>String XtName(Widget <i>w</i>);</dd></dl>
-<h2>Arguments</h2>
-<dl COMPACT>
-<dt><i>w</i></dt>
-<dd>Specifies the widget.</dd></dl>
-<h2>Description</h2>
-<p><code>XtName</code> returns the widget&#8217;s name.</p>
-<h2>See Also</h2>
-<p><i>X Toolkit Intrinsics &#8211; C Language Interface</i><br/>
- <i>Xlib &#8211; C Language X Interface</i></p>
+<p>String XtName(Widget <i>w</i>);</p> <h2>ARGUMENTS</h2>
+<dl> 
+<dt><i>w</i></dt> 
+<dd>Specifies the widget.</dd>
+</dl> <h2>DESCRIPTION</h2>
+<p><b>XtName</b> returns the widget's name.</p> <h2>SEE ALSO</h2>
+<p><i>X Toolkit Intrinsics - C Language Interface</i> <br/> <i>Xlib - C Language X Interface</i></p>
