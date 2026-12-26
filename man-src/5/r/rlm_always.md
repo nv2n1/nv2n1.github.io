@@ -7,71 +7,60 @@ url: "/docs/linux/man/5-rlm_always/"
 description: "rlm_always – FreeRADIUS Module"
 ---
 
-<p>rlm_always &#8211; FreeRADIUS Module</p>
-<h2>Description</h2>
-<p>The <i>rlm_always</i> module provides a simple way to &quot;always&quot; return a value during the processing of a configuration section. The module does nothing other than return a configured value. </p>
-<p> The main configuration item to be aware of is:</p>
-<dl>
-<dt>rcode</dt>
-<dd>This module will always return with the rcode specified. The default, if none specified is: fail (RLM_MODULE_FAIL).</dd></dl>
-<p> The valid options are:</p>
-<dl>
-<dt>reject</dt>
-<dd>RLM_MODULE_REJECT</dd>
-<dt>fail</dt>
-<dd>RLM_MODULE_FAIL</dd>
-<dt>ok</dt>
-<dd>RLM_MODULE_OK</dd>
-<dt>handled</dt>
-<dd>RLM_MODULE_HANDLED</dd>
-<dt>invalid</dt>
-<dd>RLM_MODULE_INVALID</dd>
-<dt>userlock</dt>
-<dd>RLM_MODULE_USERLOCK</dd>
-<dt>notfound</dt>
-<dd>RLM_MODULE_NOTFOUND</dd>
-<dt>noop</dt>
-<dd>RLM_MODULE_NOOP</dd>
-<dt>updated</dt>
-<dd>RLM_MODULE_UPDATED</dd></dl>
-<h2>Configuration</h2>
-<dl>
-<dd>
-<pre>modules {
- ...
-<br/>
- always ok {
-<br/>
- rcode = ok
-<br/>
- }
-<br/>
- ...
-<br/>
+<p>rlm_always – FreeRADIUS Module</p> <h2>DESCRIPTION</h2>
+<p>The <i>rlm_always</i> module provides a simple way to &quot;always&quot; return a value during the processing of a configuration section.</p>
+<p>The main configuration item is <i>rcode</i>, which sets the return code that this instantiation of the module will return. The default, if none specified, is 'fail'.</p>
+<p>The valid options for rcode are as follows:</p> <dl> 
+<dt>reject</dt> 
+<dd>reject the user;</dd>
+</dl>
+<dl> 
+<dt>fail</dt> 
+<dd>a failure has occurred;</dd> 
+<dt>ok</dt> 
+<dd>success;</dd> 
+<dt>handled</dt> 
+<dd>the request has been handled: processing should be stopped and the response sent;</dd> 
+<dt>invalid</dt> 
+<dd>request is invalid;</dd> 
+<dt>userlock</dt> 
+<dd>the user account has been locked out;</dd> 
+<dt>notfound</dt> 
+<dd>the user account cannot be found;</dd> 
+<dt>noop</dt> 
+<dd>no-op: nothing has happened;</dd> 
+<dt>updated</dt> 
+<dd>the request has been updated.</dd>
+</dl> <h2>CONFIGURATION</h2>
+<dl> 
+<dt>rcode = &lt;code&gt;</dt> 
+<dd>This module will always return with the code specified, as listed in the table above. If unspecified, the default is 'fail'.</dd> 
+<dt>simulcount = &lt;n&gt;</dt> 
+<dd>If this module is used in the session{} section, the simulcount option simulates the user having 'n' current sessions. The default is to not override the number of sessions.</dd> 
+<dt>mpp = &lt;yes|no&gt;</dt> 
+<dd>If set to yes, and this module is used in the session{} section, this simulates the user having multilink sessions. The default is 'no'.</dd>
+</dl> <h2>EXAMPLE</h2> <pre>modules {
+  ...
+  # instantiate the &quot;always&quot; module with the name &quot;ok&quot;
+  always ok {
+	# return code for this instantiation is &quot;ok&quot;:
+	rcode = ok
+  }
+  ...
 }
-<br/>
- ...
-<br/>
+
 authorize {
- ...
-<br/>
- redundant {
- sql1 # try to find the user in sql1
-<br/>
- sql2 # try to find the user in sql2
-<br/>
- ok # if still not found, it's OK.
-<br/>
- }
- ...
-<br/>
-}</pre>
-</dd></dl>
-<h2>Sections</h2>
-<p><code>authorization,</code> <code>authentication,</code> <code>postauthentication,</code> <code>preaccounting,</code> <code>accounting,</code> <code>preproxy,</code> <code>postproxy</code></p>
-<h2>Files</h2>
-<p><i>/etc/raddb/radiusd.conf</i></p>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/8-radiusd/">radiusd</a></code>(8), <code><a href="/docs/linux/man/5-radiusd-conf/">radiusd.conf</a></code>(5)</p>
-<h2>Author</h2>
-<p>Chris Parker, cparker [at] segv.org</p>
+  ...
+  redundant {
+     sql1          # try to find the user in sql1
+     sql2          # try to find the user in sql2
+     # the default here would be to fail, but...
+     ok            # if still not found, it's OK.
+  }
+  ...
+}</pre>  <h2>SECTIONS</h2>
+<p><b>authorization,</b> <b>authentication,</b> <b>postauthentication,</b> <b>preaccounting,</b> <b>accounting,</b> <b>preproxy,</b> <b>postproxy</b></p> <h2>FILES</h2>
+<p><i>/etc/freeradius/3.0/mods-available/always</i></p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/8-radiusd/">radiusd</a></b>(8), <b><a href="/docs/linux/man/5-radiusd-conf/">radiusd.conf</a></b>(5), <b><a href="/docs/linux/man/5-unlang/">unlang</a></b>(5)</p>
+<p>Further details of how module return codes operate can be found at &lt;http://wiki.freeradius.org/config/Fail-over&gt;.</p> <h2>AUTHOR</h2>
+<p>Chris Parker &lt;cparker@segv.org&gt;, Matthew Newton &lt;matthew@newtoncomputing.co.uk&gt;.</p>
