@@ -8,13 +8,14 @@ url: "/docs/linux/man/1-docker-trust-key-load/"
 description: "docker-trust-key-load – Load a private key file for signing"
 ---
 
-<p> docker-trust-key-load &#8211; Load a private key file for signing </p>
-<h2>SYNOPSIS</h2>
-<p> <code>docker trust key load [OPTIONS] KEYFILE</code> </p>
-<h2>DESCRIPTION</h2>
-<p> Load a private key file for signing </p>
-<h2>OPTIONS</h2>
-<p> <code>-h</code>, <code>--help</code>[=false] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>help for load</p>
-<p> <code>--name</code>=&quot;signer&quot; <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Name for the loaded key</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-docker-trust-key/">docker-trust-key</a>(1)</code> </p>
+<p>docker-trust-key-load – Load a private key file for signing</p>
+
+ <h2>SYNOPSIS</h2>
+<pre><code>docker trust key load [OPTIONS] KEYFILE</code></pre><h2>DESCRIPTION</h2>
+<p>Load a private key file for signing</p>
+
+ <h2>OPTIONS</h2>
+<p><b>--name</b>=&quot;signer&quot; 	Name for the loaded key</p>
+
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-docker-trust-key/">docker-trust-key</a>(1)</b></p>

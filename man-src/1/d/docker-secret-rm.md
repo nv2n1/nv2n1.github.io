@@ -8,12 +8,11 @@ url: "/docs/linux/man/1-docker-secret-rm/"
 description: "docker-secret-rm – Remove one or more secrets"
 ---
 
-<p> docker-secret-rm &#8211; Remove one or more secrets </p>
-<h2>SYNOPSIS</h2>
-<p> <code>docker secret rm SECRET [SECRET&#8230;]</code> </p>
-<h2>DESCRIPTION</h2>
-<p> Remove one or more secrets </p>
-<h2>OPTIONS</h2>
-<p> <code>-h</code>, <code>--help</code>[=false] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>help for rm</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-docker-secret/">docker-secret</a>(1)</code> </p>
+<p>docker-secret-rm – Remove one or more secrets</p>
+
+ <h2>SYNOPSIS</h2>
+<pre><code>docker secret rm SECRET [SECRET...]</code></pre><h2>DESCRIPTION</h2>
+<p>Remove one or more secrets</p>
+
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-docker-secret/">docker-secret</a>(1)</b></p>

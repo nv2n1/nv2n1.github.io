@@ -8,13 +8,14 @@ url: "/docs/linux/man/1-docker-trust-key-generate/"
 description: "docker-trust-key-generate – Generate and load a signing key-pair"
 ---
 
-<p> docker-trust-key-generate &#8211; Generate and load a signing key-pair </p>
-<h2>SYNOPSIS</h2>
-<p> <code>docker trust key generate NAME</code> </p>
-<h2>DESCRIPTION</h2>
-<p> Generate and load a signing key-pair </p>
-<h2>OPTIONS</h2>
-<p> <code>--dir</code>=&quot;&quot; <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Directory to generate key in, defaults to current directory</p>
-<p> <code>-h</code>, <code>--help</code>[=false] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>help for generate</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-docker-trust-key/">docker-trust-key</a>(1)</code> </p>
+<p>docker-trust-key-generate – Generate and load a signing key-pair</p>
+
+ <h2>SYNOPSIS</h2>
+<pre><code>docker trust key generate NAME</code></pre><h2>DESCRIPTION</h2>
+<p>Generate and load a signing key-pair</p>
+
+ <h2>OPTIONS</h2>
+<p><b>--dir</b>=&quot;&quot; 	Directory to generate key in, defaults to current directory</p>
+
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-docker-trust-key/">docker-trust-key</a>(1)</b></p>

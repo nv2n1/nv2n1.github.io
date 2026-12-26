@@ -8,21 +8,30 @@ url: "/docs/linux/man/1-docker-service-logs/"
 description: "docker-service-logs – Fetch the logs of a service or task"
 ---
 
-<p> docker-service-logs &#8211; Fetch the logs of a service or task </p>
-<h2>SYNOPSIS</h2>
-<p> <code>docker service logs [OPTIONS] SERVICE|TASK</code> </p>
-<h2>DESCRIPTION</h2>
-<p> Fetch the logs of a service or task </p>
-<h2>OPTIONS</h2>
-<p> <code>--details</code>[=false] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Show extra details provided to logs</p>
-<p> <code>-f</code>, <code>--follow</code>[=false] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Follow log output</p>
-<p> <code>-h</code>, <code>--help</code>[=false] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>help for logs</p>
-<p> <code>--no-resolve</code>[=false] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Do not map IDs to Names in output</p>
-<p> <code>--no-task-ids</code>[=false] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Do not include task IDs in output</p>
-<p> <code>--no-trunc</code>[=false] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Do not truncate output</p>
-<p> <code>--raw</code>[=false] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Do not neatly format logs</p>
-<p> <code>--since</code>=&quot;&quot; <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Show logs since timestamp (e.g. 2013-01-02T13:23:37Z) or relative (e.g. 42m for 42 minutes)</p>
-<p> <code>-n</code>, <code>--tail</code>=&quot;all&quot; <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Number of lines to show from the end of the logs</p>
-<p> <code>-t</code>, <code>--timestamps</code>[=false] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Show timestamps</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-docker-service/">docker-service</a>(1)</code> </p>
+<p>docker-service-logs – Fetch the logs of a service or task</p>
+
+ <h2>SYNOPSIS</h2>
+<pre><code>docker service logs [OPTIONS] SERVICE|TASK</code></pre><h2>DESCRIPTION</h2>
+<p>Fetch the logs of a service or task</p>
+
+ <h2>OPTIONS</h2>
+<p><b>--details</b>[=false] 	Show extra details provided to logs</p>
+
+<p><b>-f</b>, <b>--follow</b>[=false] 	Follow log output</p>
+
+<p><b>--no-resolve</b>[=false] 	Do not map IDs to Names in output</p>
+
+<p><b>--no-task-ids</b>[=false] 	Do not include task IDs in output</p>
+
+<p><b>--no-trunc</b>[=false] 	Do not truncate output</p>
+
+<p><b>--raw</b>[=false] 	Do not neatly format logs</p>
+
+<p><b>--since</b>=&quot;&quot; 	Show logs since timestamp (e.g. &quot;2013-01-02T13:23:37Z&quot;) or relative (e.g. &quot;42m&quot; for 42 minutes)</p>
+
+<p><b>-n</b>, <b>--tail</b>=&quot;all&quot; 	Number of lines to show from the end of the logs</p>
+
+<p><b>-t</b>, <b>--timestamps</b>[=false] 	Show timestamps</p>
+
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-docker-service/">docker-service</a>(1)</b></p>

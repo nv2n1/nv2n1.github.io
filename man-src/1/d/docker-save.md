@@ -8,13 +8,16 @@ url: "/docs/linux/man/1-docker-save/"
 description: "docker-save – Save one or more images to a tar archive (streamed to STDOUT by default)"
 ---
 
-<p> docker-save &#8211; Save one or more images to a tar archive (streamed to STDOUT by default) </p>
-<h2>SYNOPSIS</h2>
-<p> <code>docker save [OPTIONS] IMAGE [IMAGE&#8230;]</code> </p>
-<h2>DESCRIPTION</h2>
-<p> Alias for docker image save. </p>
-<h2>OPTIONS</h2>
-<p> <code>-h</code>, <code>--help</code>[=false] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>help for save</p>
-<p> <code>-o</code>, <code>--output</code>=&quot;&quot; <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Write to a file, instead of STDOUT</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-docker/">docker</a>(1)</code> </p>
+<p>docker-save – Save one or more images to a tar archive (streamed to STDOUT by default)</p>
+
+ <h2>SYNOPSIS</h2>
+<pre><code>docker save [OPTIONS] IMAGE [IMAGE...]</code></pre><h2>DESCRIPTION</h2>
+<p>Alias for <b>docker image save</b>.</p>
+
+ <h2>OPTIONS</h2>
+<p><b>-o</b>, <b>--output</b>=&quot;&quot; 	Write to a file, instead of STDOUT</p>
+
+<p><b>--platform</b>=[] 	Save only the given platform(s). Formatted as a comma-separated list of &quot;os[/arch[/variant]]&quot; (e.g., &quot;linux/amd64,linux/arm64/v8&quot;)</p>
+
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-docker/">docker</a>(1)</b></p>

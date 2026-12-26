@@ -8,12 +8,11 @@ url: "/docs/linux/man/1-docker-swarm-unlock/"
 description: "docker-swarm-unlock – Unlock swarm"
 ---
 
-<p> docker-swarm-unlock &#8211; Unlock swarm </p>
-<h2>SYNOPSIS</h2>
-<p> <code>docker swarm unlock</code> </p>
-<h2>DESCRIPTION</h2>
-<p> Unlock swarm </p>
-<h2>OPTIONS</h2>
-<p> <code>-h</code>, <code>--help</code>[=false] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>help for unlock</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-docker-swarm/">docker-swarm</a>(1)</code> </p>
+<p>docker-swarm-unlock – Unlock swarm</p>
+
+ <h2>SYNOPSIS</h2>
+<pre><code>docker swarm unlock</code></pre><h2>DESCRIPTION</h2>
+<p>Unlock swarm</p>
+
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-docker-swarm/">docker-swarm</a>(1)</b></p>
