@@ -4554,7 +4554,7 @@
 {"id": 295579, "section": "1", "name": "glib-gettextize", "url": "/docs/linux/man/1-glib-gettextize/", "title": "glib-gettextize(1)", "description": "glib-gettextize – gettext internationalization utility"}
 {"id": 295580, "section": "1", "name": "glib-mkenums", "url": "/docs/linux/man/1-glib-mkenums/", "title": "glib-mkenums(1)", "description": "glib-mkenums – C language enum description generation utility"}
 {"id": 295581, "section": "1", "name": "glide", "url": "/docs/linux/man/1-glide/", "title": "glide(1)", "description": "glide – Vendor package management for Go"}
-{"id": 295582, "section": "1", "name": "glilypond", "url": "/docs/linux/man/1-glilypond/", "title": "glilypond(1)", "description": "glilypond – integrate lilypond parts into groff"}
+{"id": 295582, "section": "1", "name": "glilypond", "url": "/docs/linux/man/1-glilypond/", "title": "glilypond(1)", "description": "glilypond – embed LilyPond musical notation in groff documents"}
 {"id": 295583, "section": "1", "name": "glite-lb-bkpurge-offline", "url": "/docs/linux/man/1-glite-lb-bkpurge-offline/", "title": "glite-lb-bkpurge-offline(1)", "description": "glite-lb-bkpurge-offline – emergency utility for removing inactive jobs from the L&B database"}
 {"id": 295584, "section": "1", "name": "glite-lb-dump", "url": "/docs/linux/man/1-glite-lb-dump/", "title": "glite-lb-dump(1)", "description": "glite-lb-dump – utility for dumping job events from L&B database"}
 {"id": 295585, "section": "1", "name": "glite-lb-dump_exporter", "url": "/docs/linux/man/1-glite-lb-dump_exporter/", "title": "glite-lb-dump_exporter(1)", "description": "glite-lb-dump_exporter – L&B dump exporter for Job Provenance"}
@@ -4719,20 +4719,20 @@
 {"id": 295747, "section": "1", "name": "gnusim8085", "url": "/docs/linux/man/1-gnusim8085/", "title": "gnusim8085(1)", "description": "gnusim8085 – graphical Intel 8085 simulator, assembler and debugger"}
 {"id": 295748, "section": "1", "name": "gnustep-config", "url": "/docs/linux/man/1-gnustep-config/", "title": "gnustep-config(1)", "description": "gnustep-config – prints information about the current gnustep installation."}
 {"id": 295749, "section": "1", "name": "gnustep-tests", "url": "/docs/linux/man/1-gnustep-tests/", "title": "gnustep-tests(1)", "description": "gnustep-tests – script to run a GNUstep testsuite"}
-{"id": 295750, "section": "1", "name": "go-build", "url": "/docs/linux/man/1-go-build/", "title": "go-build(1)", "description": "go-build – compile the packages named by the import paths"}
+{"id": 295750, "section": "1", "name": "go-build", "url": "/docs/linux/man/1-go-build/", "title": "go-build(1)", "description": "go-build – compile packages and dependencies"}
 {"id": 295751, "section": "1", "name": "go-clean", "url": "/docs/linux/man/1-go-clean/", "title": "go-clean(1)", "description": "go-clean – remove object files and cached files"}
 {"id": 295752, "section": "1", "name": "go-env", "url": "/docs/linux/man/1-go-env/", "title": "go-env(1)", "description": "go-env – print Go environment information"}
 {"id": 295753, "section": "1", "name": "go-fix", "url": "/docs/linux/man/1-go-fix/", "title": "go-fix(1)", "description": "go-fix – update packages to use new APIs"}
 {"id": 295754, "section": "1", "name": "go-fmt", "url": "/docs/linux/man/1-go-fmt/", "title": "go-fmt(1)", "description": "go-fmt – gofmt (reformat) package sources"}
 {"id": 295755, "section": "1", "name": "go-get", "url": "/docs/linux/man/1-go-get/", "title": "go-get(1)", "description": "go-get – add dependencies to current module and install them"}
 {"id": 295756, "section": "1", "name": "go-gopath-get", "url": "/docs/linux/man/1-go-gopath-get/", "title": "go-gopath-get(1)", "description": "go-get – legacy GOPATH go get"}
-{"id": 295757, "section": "1", "name": "go-install", "url": "/docs/linux/man/1-go-install/", "title": "go-install(1)", "description": "go – tool for managing Go source code"}
+{"id": 295757, "section": "1", "name": "go-install", "url": "/docs/linux/man/1-go-install/", "title": "go-install(1)", "description": "go-install – compile and install packages and dependencies"}
 {"id": 295758, "section": "1", "name": "go-list", "url": "/docs/linux/man/1-go-list/", "title": "go-list(1)", "description": "go-list – list packages or modules"}
 {"id": 295759, "section": "1", "name": "go-mod", "url": "/docs/linux/man/1-go-mod/", "title": "go-mod(1)", "description": "go-mod – module maintenance"}
 {"id": 295760, "section": "1", "name": "go-run", "url": "/docs/linux/man/1-go-run/", "title": "go-run(1)", "description": "go-run – compile and run Go program"}
 {"id": 295761, "section": "1", "name": "go-test", "url": "/docs/linux/man/1-go-test/", "title": "go-test(1)", "description": "go-test – test packages"}
-{"id": 295762, "section": "1", "name": "go-tool", "url": "/docs/linux/man/1-go-tool/", "title": "go-tool(1)", "description": "go-tool – tool for managing Go source code"}
-{"id": 295763, "section": "1", "name": "go-version", "url": "/docs/linux/man/1-go-version/", "title": "go-version(1)", "description": "go-version – print the build information for Go executables"}
+{"id": 295762, "section": "1", "name": "go-tool", "url": "/docs/linux/man/1-go-tool/", "title": "go-tool(1)", "description": "go-tool – run specified go tool"}
+{"id": 295763, "section": "1", "name": "go-version", "url": "/docs/linux/man/1-go-version/", "title": "go-version(1)", "description": "go-version – print Go version"}
 {"id": 295764, "section": "1", "name": "go-vet", "url": "/docs/linux/man/1-go-vet/", "title": "go-vet(1)", "description": "go-vet – report likely mistakes in packages"}
 {"id": 295765, "section": "1", "name": "go", "url": "/docs/linux/man/1-go/", "title": "go(1)", "description": "go – tool for managing Go source code"}
 {"id": 295766, "section": "1", "name": "goaccess", "url": "/docs/linux/man/1-goaccess/", "title": "goaccess(1)", "description": "goaccess – fast web log analyzer and interactive viewer."}
@@ -4750,7 +4750,7 @@
 {"id": 295778, "section": "1", "name": "gorbd", "url": "/docs/linux/man/1-gorbd/", "title": "gorbd(1)", "description": "gorbd – – An object request broker daemon"}
 {"id": 295779, "section": "1", "name": "gosh", "url": "/docs/linux/man/1-gosh/", "title": "gosh(1)", "description": "gosh – a Scheme script interpreter"}
 {"id": 295780, "section": "1", "name": "gosnake", "url": "/docs/linux/man/1-gosnake/", "title": "gosnake(1)", "description": "GoSnake – The Console Snake Game"}
-{"id": 295781, "section": "1", "name": "gouldtoppm", "url": "/docs/linux/man/1-gouldtoppm/", "title": "gouldtoppm(1)", "description": "gouldtoppm – convert Gould scanner file into a portable pixmap"}
+{"id": 295781, "section": "1", "name": "gouldtoppm", "url": "/docs/linux/man/1-gouldtoppm/", "title": "gouldtoppm(1)", "description": "gouldtoppm – convert Gould scanner file into a PPM image"}
 {"id": 295782, "section": "1", "name": "gource", "url": "/docs/linux/man/1-gource/", "title": "gource(1)", "description": "Gource – a software version control visualization"}
 {"id": 295783, "section": "1", "name": "gozilla", "url": "/docs/linux/man/1-gozilla/", "title": "gozilla(1)", "description": "gozilla – force mozilla to display specified source file."}
 {"id": 295784, "section": "1", "name": "gpac", "url": "/docs/linux/man/1-gpac/", "title": "gpac(1)", "description": "GPAC – MPEG-4 Systems Framework and Software Development Kit"}
@@ -4761,7 +4761,7 @@
 {"id": 295789, "section": "1", "name": "gpaste", "url": "/docs/linux/man/1-gpaste/", "title": "gpaste(1)", "description": "GPaste – A lightweight clipboard manager for the Gnome desktop"}
 {"id": 295790, "section": "1", "name": "gpdasm", "url": "/docs/linux/man/1-gpdasm/", "title": "gpdasm(1)", "description": "gpdasm – GNU PIC disassembler"}
 {"id": 295791, "section": "1", "name": "gperf", "url": "/docs/linux/man/1-gperf/", "title": "gperf(1)", "description": "gperf – generate a perfect hash function from a key set"}
-{"id": 295792, "section": "1", "name": "gperl", "url": "/docs/linux/man/1-gperl/", "title": "gperl(1)", "description": "gperl – groff preprocessor for Perl parts in roff files"}
+{"id": 295792, "section": "1", "name": "gperl", "url": "/docs/linux/man/1-gperl/", "title": "gperl(1)", "description": "gperl – execute Perl commands in groff documents"}
 {"id": 295793, "section": "1", "name": "gpg-agent", "url": "/docs/linux/man/1-gpg-agent/", "title": "gpg-agent(1)", "description": "gpg-agent – Secret key management for GnuPG"}
 {"id": 295794, "section": "1", "name": "gpg-check-pattern", "url": "/docs/linux/man/1-gpg-check-pattern/", "title": "gpg-check-pattern(1)", "description": "gpg-check-pattern – Check a passphrase on stdin against the patternfile"}
 {"id": 295795, "section": "1", "name": "gpg-connect-agent", "url": "/docs/linux/man/1-gpg-connect-agent/", "title": "gpg-connect-agent(1)", "description": "gpg-connect-agent – Communicate with a running agent"}
@@ -4784,7 +4784,7 @@
 {"id": 295812, "section": "1", "name": "gphoto2", "url": "/docs/linux/man/1-gphoto2/", "title": "gphoto2(1)", "description": "gphoto2 – command-line gphoto2 client"}
 {"id": 295813, "section": "1", "name": "gpic", "url": "/docs/linux/man/1-gpic/", "title": "gpic(1)", "description": "pic – compile pictures for troff or TeX"}
 {"id": 295814, "section": "1", "name": "gpilot-install-file", "url": "/docs/linux/man/1-gpilot-install-file/", "title": "gpilot-install-file(1)", "description": "gpilot-install-file – gnome-pilot file conduit scheduler"}
-{"id": 295815, "section": "1", "name": "gpinyin", "url": "/docs/linux/man/1-gpinyin/", "title": "gpinyin(1)", "description": "gpinyin – use Hanyu Pinyin Chinese in roff"}
+{"id": 295815, "section": "1", "name": "gpinyin", "url": "/docs/linux/man/1-gpinyin/", "title": "gpinyin(1)", "description": "gpinyin – use Hanyu Pinyin Chinese in groff documents"}
 {"id": 295816, "section": "1", "name": "gpixpod", "url": "/docs/linux/man/1-gpixpod/", "title": "gpixpod(1)", "description": "gpixpod – organize photos on your iPod, freely"}
 {"id": 295817, "section": "1", "name": "gpk-application", "url": "/docs/linux/man/1-gpk-application/", "title": "gpk-application(1)", "description": "gpk-application – GNOME PackageKit Package Application"}
 {"id": 295818, "section": "1", "name": "gpk-dbus-service", "url": "/docs/linux/man/1-gpk-dbus-service/", "title": "gpk-dbus-service(1)", "description": "gpk-dbus-service – GNOME PackageKit Session Service"}
@@ -4829,7 +4829,7 @@
 {"id": 295857, "section": "1", "name": "gracebat", "url": "/docs/linux/man/1-gracebat/", "title": "gracebat(1)", "description": "grace – command line interface xmgrace – full-featured GUI mode gracebat – batch mode – print and exit"}
 {"id": 295858, "section": "1", "name": "gradient-convert", "url": "/docs/linux/man/1-gradient-convert/", "title": "gradient-convert(1)", "description": "gradient-convert – convert gradients between formats"}
 {"id": 295859, "section": "1", "name": "gramps", "url": "/docs/linux/man/1-gramps/", "title": "gramps(1)", "description": "gramps – Genealogical Research and Analysis Management Programming System."}
-{"id": 295860, "section": "1", "name": "grap2graph", "url": "/docs/linux/man/1-grap2graph/", "title": "grap2graph(1)", "description": "grap2graph – convert a GRAP diagram into a cropped image"}
+{"id": 295860, "section": "1", "name": "grap2graph", "url": "/docs/linux/man/1-grap2graph/", "title": "grap2graph(1)", "description": "grap2graph – convert a grap diagram into a cropped image"}
 {"id": 295861, "section": "1", "name": "graphc", "url": "/docs/linux/man/1-graphc/", "title": "graphc(1)", "description": "graphc – Graphcap preprocessor for NCAR Graphics"}
 {"id": 295862, "section": "1", "name": "graphml2gv", "url": "/docs/linux/man/1-graphml2gv/", "title": "graphml2gv(1)", "description": "graphml2gv – GRAPHML-DOT converter"}
 {"id": 295863, "section": "1", "name": "grass-dbf", "url": "/docs/linux/man/1-grass-dbf/", "title": "grass-dbf(1)", "description": ""}
@@ -4925,20 +4925,20 @@
 {"id": 295953, "section": "1", "name": "grmic", "url": "/docs/linux/man/1-grmic/", "title": "grmic(1)", "description": "grmic – Generate stubs for Remote Method Invocation"}
 {"id": 295954, "section": "1", "name": "grmid", "url": "/docs/linux/man/1-grmid/", "title": "grmid(1)", "description": "grmid – – RMI activation system daemon"}
 {"id": 295955, "section": "1", "name": "grmiregistry", "url": "/docs/linux/man/1-grmiregistry/", "title": "grmiregistry(1)", "description": "grmiregistry – – Remote object registry"}
-{"id": 295956, "section": "1", "name": "grn", "url": "/docs/linux/man/1-grn/", "title": "grn(1)", "description": "grn – groff preprocessor for gremlin files"}
-{"id": 295957, "section": "1", "name": "grodvi", "url": "/docs/linux/man/1-grodvi/", "title": "grodvi(1)", "description": "grodvi – convert groff output to TeX DVI format"}
+{"id": 295956, "section": "1", "name": "grn", "url": "/docs/linux/man/1-grn/", "title": "grn(1)", "description": "grn – embed Gremlin images in groff documents"}
+{"id": 295957, "section": "1", "name": "grodvi", "url": "/docs/linux/man/1-grodvi/", "title": "grodvi(1)", "description": "grodvi – groff output driver for TeX DVI format"}
 {"id": 295958, "section": "1", "name": "groff", "url": "/docs/linux/man/1-groff/", "title": "groff(1)", "description": "groff – front-end for the groff document formatting system"}
 {"id": 295959, "section": "1", "name": "groffer", "url": "/docs/linux/man/1-groffer/", "title": "groffer(1)", "description": "groffer – display groff files and man pages on X and tty"}
 {"id": 295960, "section": "1", "name": "grog", "url": "/docs/linux/man/1-grog/", "title": "grog(1)", "description": "grog – guess options for a following groff command"}
-{"id": 295961, "section": "1", "name": "grohtml", "url": "/docs/linux/man/1-grohtml/", "title": "grohtml(1)", "description": "grohtml – HTML driver for groff"}
+{"id": 295961, "section": "1", "name": "grohtml", "url": "/docs/linux/man/1-grohtml/", "title": "grohtml(1)", "description": "grohtml, post-grohtml, pre-grohtml – groff output driver for HTML"}
 {"id": 295962, "section": "1", "name": "grok-dumb-pull", "url": "/docs/linux/man/1-grok-dumb-pull/", "title": "grok-dumb-pull(1)", "description": "GROK-DUMB-PULL – Update git repositories not managed by grokmirror"}
 {"id": 295963, "section": "1", "name": "grok-fsck", "url": "/docs/linux/man/1-grok-fsck/", "title": "grok-fsck(1)", "description": "GROK-FSCK – Check mirrored repositories for corruption"}
 {"id": 295964, "section": "1", "name": "grok-manifest", "url": "/docs/linux/man/1-grok-manifest/", "title": "grok-manifest(1)", "description": "GROK-MANIFEST – Create manifest for use with grokmirror"}
 {"id": 295965, "section": "1", "name": "grok-pull", "url": "/docs/linux/man/1-grok-pull/", "title": "grok-pull(1)", "description": "GROK-PULL – Clone or update local git repositories"}
-{"id": 295966, "section": "1", "name": "grolbp", "url": "/docs/linux/man/1-grolbp/", "title": "grolbp(1)", "description": "grolbp – groff driver for Canon CAPSL printers (LBP-4 and LBP-8 series laser printers)"}
-{"id": 295967, "section": "1", "name": "grolj4", "url": "/docs/linux/man/1-grolj4/", "title": "grolj4(1)", "description": "grolj4 – groff driver for HP LaserJet 4 family"}
+{"id": 295966, "section": "1", "name": "grolbp", "url": "/docs/linux/man/1-grolbp/", "title": "grolbp(1)", "description": "grolbp – groff output driver for Canon CaPSL printers"}
+{"id": 295967, "section": "1", "name": "grolj4", "url": "/docs/linux/man/1-grolj4/", "title": "grolj4(1)", "description": "grolj4 – groff output driver for HP LaserJet 4 and compatible printers"}
 {"id": 295968, "section": "1", "name": "gromit-mpx", "url": "/docs/linux/man/1-gromit-mpx/", "title": "gromit-mpx(1)", "description": "Gromit-MPX – Presentation helper to make annotations on screen"}
-{"id": 295969, "section": "1", "name": "gropdf", "url": "/docs/linux/man/1-gropdf/", "title": "gropdf(1)", "description": "gropdf – PDF driver for groff"}
+{"id": 295969, "section": "1", "name": "gropdf", "url": "/docs/linux/man/1-gropdf/", "title": "gropdf(1)", "description": "gropdf – groff output driver for Portable Document Format"}
 {"id": 295971, "section": "1", "name": "grops", "url": "/docs/linux/man/1-grops/", "title": "grops(1)", "description": "grops – PostScript driver for groff"}
 {"id": 295972, "section": "1", "name": "grotty", "url": "/docs/linux/man/1-grotty/", "title": "grotty(1)", "description": "grotty – groff driver for typewriter-like devices"}
 {"id": 295973, "section": "1", "name": "groups", "url": "/docs/linux/man/1-groups/", "title": "groups(1)", "description": "groups – print the groups a user is in"}
@@ -5116,7 +5116,7 @@
 {"id": 296159, "section": "1", "name": "gtstemplate", "url": "/docs/linux/man/1-gtstemplate/", "title": "gtstemplate(1)", "description": "gtstemplate – generates of a template used to create new object classes."}
 {"id": 296160, "section": "1", "name": "gtypist", "url": "/docs/linux/man/1-gtypist/", "title": "gtypist(1)", "description": "gtypist – manual page for gtypist 2.8.1"}
 {"id": 296161, "section": "1", "name": "guake", "url": "/docs/linux/man/1-guake/", "title": "guake(1)", "description": "guake — A drop-down terminal for GNOME environment."}
-{"id": 296162, "section": "1", "name": "guards", "url": "/docs/linux/man/1-guards/", "title": "guards(1)", "description": ""}
+{"id": 296162, "section": "1", "name": "guards", "url": "/docs/linux/man/1-guards/", "title": "guards(1)", "description": "guards – select from a list of files guarded by conditions"}
 {"id": 296163, "section": "1", "name": "gucharmap", "url": "/docs/linux/man/1-gucharmap/", "title": "gucharmap(1)", "description": "gucharmap – Unicode character picker and font browser"}
 {"id": 296164, "section": "1", "name": "guestfish", "url": "/docs/linux/man/1-guestfish/", "title": "guestfish(1)", "description": "guestfish – the guest filesystem shell"}
 {"id": 296165, "section": "1", "name": "guestfs-building", "url": "/docs/linux/man/1-guestfs-building/", "title": "guestfs-building(1)", "description": "guestfs-building – How to build libguestfs from source"}
@@ -5204,7 +5204,7 @@
 {"id": 296247, "section": "1", "name": "gvpack", "url": "/docs/linux/man/1-gvpack/", "title": "gvpack(1)", "description": "gvpack – merge and pack disjoint graphs"}
 {"id": 296248, "section": "1", "name": "gvpr", "url": "/docs/linux/man/1-gvpr/", "title": "gvpr(1)", "description": "gvpr – graph pattern scanning and processing language"}
 {"id": 296249, "section": "1", "name": "gwaei", "url": "/docs/linux/man/1-gwaei/", "title": "gwaei(1)", "description": "gwaei – Japanese-English dictionary"}
-{"id": 296250, "section": "1", "name": "gxditview", "url": "/docs/linux/man/1-gxditview/", "title": "gxditview(1)", "description": "gxditview – display groff intermediate output files"}
+{"id": 296250, "section": "1", "name": "gxditview", "url": "/docs/linux/man/1-gxditview/", "title": "gxditview(1)", "description": "gxditview – display troff output in X11"}
 {"id": 296251, "section": "1", "name": "gxemul", "url": "/docs/linux/man/1-gxemul/", "title": "gxemul(1)", "description": "gxemul – an experimental framework for full-system machine emulation"}
 {"id": 296252, "section": "1", "name": "gxine", "url": "/docs/linux/man/1-gxine/", "title": "gxine(1)", "description": "gxine – a GTK/GNOME frontend to the xine video player"}
 {"id": 296253, "section": "1", "name": "gxine_client", "url": "/docs/linux/man/1-gxine_client/", "title": "gxine_client(1)", "description": "gxine_client – the gxine video player command line client"}
@@ -5308,7 +5308,7 @@
 {"id": 296351, "section": "1", "name": "hid2hci", "url": "/docs/linux/man/1-hid2hci/", "title": "hid2hci(1)", "description": "hid2hci – Bluetooth HID to HCI mode switching utility"}
 {"id": 296352, "section": "1", "name": "hidd", "url": "/docs/linux/man/1-hidd/", "title": "hidd(1)", "description": "hidd – Bluetooth HID daemon"}
 {"id": 296353, "section": "1", "name": "highlight", "url": "/docs/linux/man/1-highlight/", "title": "highlight(1)", "description": "Highlight – a universal sourcecode to formatted text converter"}
-{"id": 296354, "section": "1", "name": "hipstopgm", "url": "/docs/linux/man/1-hipstopgm/", "title": "hipstopgm(1)", "description": "hipstopgm – convert a HIPS file into a portable graymap"}
+{"id": 296354, "section": "1", "name": "hipstopgm", "url": "/docs/linux/man/1-hipstopgm/", "title": "hipstopgm(1)", "description": "hipstopgm – convert a HIPS file into a PGM image"}
 {"id": 296355, "section": "1", "name": "hist2workspace", "url": "/docs/linux/man/1-hist2workspace/", "title": "hist2workspace(1)", "description": "hist2workspace – utility to create RooFit/RooStats workspace from histograms"}
 {"id": 296356, "section": "1", "name": "history", "url": "/docs/linux/man/1-history/", "title": "history(1)", "description": "bash, :, ., [, alias, bg, bind, break, builtin, caller, cd, command, compgen, complete, compopt, continue, declare, dirs, disown, echo, enable, eval, exec, exit, export, false, fc, fg, getopts, has..."}
 {"id": 296357, "section": "1", "name": "hivexget", "url": "/docs/linux/man/1-hivexget/", "title": "hivexget(1)", "description": ""}
@@ -5364,7 +5364,7 @@
 {"id": 296407, "section": "1", "name": "hpcd", "url": "/docs/linux/man/1-hpcd/", "title": "hpcd(1)", "description": "hpcd — change directory on an HFS+ volume"}
 {"id": 296408, "section": "1", "name": "hpcopy", "url": "/docs/linux/man/1-hpcopy/", "title": "hpcopy(1)", "description": "hpcopy — copy files from an HFS+ volume"}
 {"id": 296409, "section": "1", "name": "hpfsck", "url": "/docs/linux/man/1-hpfsck/", "title": "hpfsck(1)", "description": "hpfsck — check integrity of an HFS+ volume"}
-{"id": 296410, "section": "1", "name": "hpftodit", "url": "/docs/linux/man/1-hpftodit/", "title": "hpftodit(1)", "description": "hpftodit – create font description files for use with groff -Tlj4"}
+{"id": 296410, "section": "1", "name": "hpftodit", "url": "/docs/linux/man/1-hpftodit/", "title": "hpftodit(1)", "description": "hpftodit – create font description files for use with groff and grolj4"}
 {"id": 296411, "section": "1", "name": "hpi_shell", "url": "/docs/linux/man/1-hpi_shell/", "title": "hpi_shell(1)", "description": "hpi_shell – An openhpi sample application that allows a user to interactively perform a number of HPI operations."}
 {"id": 296412, "section": "1", "name": "hpialarms", "url": "/docs/linux/man/1-hpialarms/", "title": "hpialarms(1)", "description": "hpialarms – A openhpi sample application that shows \"Alarm Control\" management instruments"}
 {"id": 296413, "section": "1", "name": "hpidomain", "url": "/docs/linux/man/1-hpidomain/", "title": "hpidomain(1)", "description": "hpidomain – A openhpi sample application that shows information about domains. It can also set the domain tag."}
@@ -5456,7 +5456,7 @@
 {"id": 296499, "section": "1", "name": "hunzip", "url": "/docs/linux/man/1-hunzip/", "title": "hunzip(1)", "description": "hunzip – decompress and decrypt hzip files to the standard output"}
 {"id": 296500, "section": "1", "name": "hvmgr", "url": "/docs/linux/man/1-hvmgr/", "title": "hvmgr(1)", "description": "hvmgr – administration utility for QDBM Hovel"}
 {"id": 296501, "section": "1", "name": "hvtest", "url": "/docs/linux/man/1-hvtest/", "title": "hvtest(1)", "description": "hvtest – test cases for QDBM Hovel"}
-{"id": 296502, "section": "1", "name": "hwloc-annotate", "url": "/docs/linux/man/1-hwloc-annotate/", "title": "hwloc-annotate(1)", "description": "hwloc-annotate – Add info attributes to a XML topology"}
+{"id": 296502, "section": "1", "name": "hwloc-annotate", "url": "/docs/linux/man/1-hwloc-annotate/", "title": "hwloc-annotate(1)", "description": "hwloc-annotate – Modify attributes in a XML topology"}
 {"id": 296503, "section": "1", "name": "hwloc-assembler-remote", "url": "/docs/linux/man/1-hwloc-assembler-remote/", "title": "hwloc-assembler-remote(1)", "description": "hwloc-assembler-remote – Assemble multiple remote host topologies"}
 {"id": 296504, "section": "1", "name": "hwloc-assembler", "url": "/docs/linux/man/1-hwloc-assembler/", "title": "hwloc-assembler(1)", "description": "hwloc-assembler – Assemble multiple XML topologies"}
 {"id": 296505, "section": "1", "name": "hwloc-bind", "url": "/docs/linux/man/1-hwloc-bind/", "title": "hwloc-bind(1)", "description": "hwloc-bind – Launch a command that is bound to specific processors and/or memory, or consult the binding of an existing program"}
@@ -5466,7 +5466,7 @@
 {"id": 296509, "section": "1", "name": "hwloc-distances", "url": "/docs/linux/man/1-hwloc-distances/", "title": "hwloc-distances(1)", "description": "hwloc-distances – Displays distance matrices"}
 {"id": 296510, "section": "1", "name": "hwloc-distrib", "url": "/docs/linux/man/1-hwloc-distrib/", "title": "hwloc-distrib(1)", "description": "hwloc-distrib – Build a number of cpu masks distributed on the system"}
 {"id": 296511, "section": "1", "name": "hwloc-dump-hwdata", "url": "/docs/linux/man/1-hwloc-dump-hwdata/", "title": "hwloc-dump-hwdata(1)", "description": "hwloc-dump-hwdata – Dump topology and locality information from hardware tables"}
-{"id": 296512, "section": "1", "name": "hwloc-gather-topology", "url": "/docs/linux/man/1-hwloc-gather-topology/", "title": "hwloc-gather-topology(1)", "description": "hwloc-gather-topology – Saves the relevant Linux topology files and the lstopo output for later (possibly offline) usage"}
+{"id": 296512, "section": "1", "name": "hwloc-gather-topology", "url": "/docs/linux/man/1-hwloc-gather-topology/", "title": "hwloc-gather-topology(1)", "description": "hwloc-gather-topology – Saves the relevant Linux and x86 topology files and the lstopo textual and XML outputs for later (possibly offline) usage"}
 {"id": 296513, "section": "1", "name": "hwloc-info", "url": "/docs/linux/man/1-hwloc-info/", "title": "hwloc-info(1)", "description": "hwloc-info – Show some information about some objects or about a topology"}
 {"id": 296514, "section": "1", "name": "hwloc-patch", "url": "/docs/linux/man/1-hwloc-patch/", "title": "hwloc-patch(1)", "description": "hwloc-patch – Apply a topology difference to an existing XML topology"}
 {"id": 296515, "section": "1", "name": "hwloc-ps", "url": "/docs/linux/man/1-hwloc-ps/", "title": "hwloc-ps(1)", "description": "hwloc-ps – List currently-running processes or threads that are bound"}

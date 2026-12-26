@@ -5,150 +5,129 @@ name: "glilypond"
 section: "1"
 letter: "g"
 url: "/docs/linux/man/1-glilypond/"
-description: "glilypond – integrate lilypond parts into groff"
+description: "glilypond – embed LilyPond musical notation in groff documents"
 ---
 
-<p> glilypond &#8211; integrate lilypond parts into groff </p>
-<h2>SYNOPSIS</h2>
-<p> [{<code>--ly2eps</code>|<code>--pdf2eps</code>}] [<code>-e</code> <i>directory</i>] [ <code>-k</code> ] [<code>-o</code> <i>output-file</i>] [<code>-p</code> <i>filename-prefix</i>] [<code>-t</code> <i>tdir</i>] [{<code>-v</code>|<code>-V</code>}] [ <code>--</code> ] [ <code>&#8212;</code> ] [<i>filespec</i> &#8230; ] [{<code>--ly2eps</code>|<code>--pdf2eps</code>}] [<code>--eps_dir</code> <i>directory</i>] [ <code>--keep_all</code> ] [<code>--output</code> <i>output-file</i>] [<code>--prefix</code> <i>filename-prefix</i>] [<code>--temp_dir</code> <i>tdir</i>] [ <code>--verbose</code> ] [ <code>--</code> ] [ <code>&#8212;</code> ] [<i>filespec</i> &#8230; ] <code>-?</code> <code>-h</code> <code>--help</code> <code>--usage</code> <code>-l</code> <code>--license</code> <code>--version</code></p>
-<h2>DESCRIPTION</h2>
-<p> <code>glilypond</code> transforms sheet music written in the <i>lilypond</i> language into the <code><a href="/docs/linux/man/7-groff/">groff</a></code>(7) language using the <code>.PSPIC</code> request, such that <code><a href="/docs/linux/man/1-groff/">groff</a></code>(1) can transform it into a format that can be displayed directly. <code>.PDFPIC</code> is available, but does on yet work with lilypond. </p>
-<p> Files in <i>groff</i> language and <i>standard input</i> can be provided as arguments.</p>
-<h2>WORKING GLILYPOND</h2>
-<p> Together with <code>.PSPIC</code>, <code>glilypond can work only for</code> <i>troff</i> devices without <i>PDF</i> and <i>X</i> devices. </p>
-<p> I.e., the following <code>groff</code> devices work, <code>-Tps</code>, <code>-Tdvi</code>, <code>-Thtml</code>, and <code>-Txhtml</code>. </p>
-<p> I&#8217;m not sure about the <code>ldp</code> and <code>lj4</code> devices. </p>
-<p> In <code>groffer</code>, it is easier to use the following device options, either <code>--ps</code>, <code>--div</code>, <code>--html</code>, or <code>--xhtml</code>. </p>
-<p> Unfortunately, the <code>groff</code> option <code>-Tpdf</code> does not work and the <code>groffer</code> default <i>PDF</i> works neither. </p>
-<p> But <code>groffer</code> has an additional <i>pdf mode</i>, not available in <code>groff</code>. It is based on the <i>ps mode</i> in <code>groff</code> and is called through <code>groffer --pdf2</code> <i>roff-file-with-lilypond</i>.</p>
-<h2>OPTION OVERVIEW</h2>
-<h3>Breaking Options</h3>
-<pre><code>
-- ? | -h | --help | --usage Print help or usage information, then leave the program.--version
-                                                                         Print version information.-
-                                                                     l |
-                                                                 --license
-                                                                       Print license information.
-</code></pre>
+<p>glilypond - embed LilyPond musical notation in <i>groff</i> documents</p> <h2>Synopsis</h2>
+<table> <tr> <td><code>glilypond</code></td> <td>[<b>-k</b>] [{<b>--ly2eps</b>|<b>--pdf2eps</b>}] [<b>-e</b> <i>directory</i>] [<b>-o</b> <i>output-file</i>] [<b>-p</b> <i>filename-prefix</i>] [<b>-t</b> <i>tdir</i>] [{<b>-v</b>|<b>-V</b>}] [<b>--</b>] [<i>file </i>...]</td> </tr>
+</table><table> <tr> <td><code>glilypond</code></td> <td>[{<b>--ly2eps</b>|<b>--pdf2eps</b>}] [<b>--eps_dir</b> <i>directory</i>] [<b>--keep_all</b>] [<b>--output</b> <i>output-file</i>] [<b>--prefix</b> <i>filename-prefix</i>] [<b>--temp_dir</b> <i>tdir</i>] [<b>--verbose</b>] [<b>--</b>] [<i>file </i>...]</td> </tr>
+</table><table> <tr> <td><code>glilypond</code></td> <td><b>-?</b></td> </tr>
+</table><table> <tr> <td><code>glilypond</code></td> <td><b>-h</b></td> </tr>
+</table><table> <tr> <td><code>glilypond</code></td> <td><b>--help</b></td> </tr>
+</table><table> <tr> <td><code>glilypond</code></td> <td><b>--usage</b></td> </tr>
+</table><table> <tr> <td><code>glilypond</code></td> <td><b>-l</b></td> </tr>
+</table><table> <tr> <td><code>glilypond</code></td> <td><b>--license</b></td> </tr>
+</table><table> <tr> <td><code>glilypond</code></td> <td><b>--version</b></td> </tr>
+</table><h2>Description</h2>
+<p><i>glilypond</i> is a <i><a href="/docs/linux/man/7-groff/">groff</a></i>(7) preprocessor that enables the embedding of LilyPond music scores in <i>groff</i> documents. If no operands are given, or if <i>file</i> is “<b>-</b>”, <i>glilypond</i> reads the standard input stream. A double-dash argument (“<b>--</b>”) causes all subsequent arguments to be interpreted as <i>file</i> operands, even if their names start with a dash.</p>
+<p><i>glilypond</i> requires the <i>File::HomeDir</i> Perl module, available via <a href="https://www.cpan.org/">CPAN</a>.</p> <h2>Usage</h2>
+<p>At present, <i>glilypond</i> works with the <i>groff</i> <b>ps</b>, <b>dvi</b>, <b>html</b>, and <b>xhtml</b> devices. The <b>lbp</b> and <b>lj4</b> devices are untested. Unfortunately, the <b>pdf</b> device does not yet work.</p> <h2>Option overview</h2>
+<dl> 
+<dt><b>-?</b>|<b>-h</b>|<b>--help</b>|<b>--usage</b></dt> 
+<dd>Display usage information and exit.</dd> 
+<dt><b>--version</b></dt> 
+<dd>Display version information and exit.</dd> 
+<dt><b>-l</b>|<b>--license</b></dt> 
+<dd>Display copyright license information and exit.</dd>
+</dl> <h3>Options for building EPS files</h3>
+<dl> 
+<dt><b>--ly2eps</b></dt> 
+<dd>Direct <i><a href="/docs/linux/man/1-lilypond/">lilypond</a></i>(1) to create Encapsulated PostScript (EPS) files. This is the default.</dd> 
+<dt><b>--pdf2eps</b></dt> 
+<dd>The program <i>glilypond</i> generates a PDF file using <i>lilypond</i>. Then the EPS file is generated by <i>pdf2ps</i> and <i>ps2eps</i>.</dd>
+</dl> <h3>Directories and files</h3>
+<dl> 
+<dt><b>-e</b>|<b>--eps_dir</b><i> directory_name</i></dt> 
+<dd>Normally all <i>EPS</i> files are sent to the temporary directory. With this option, you can generate your own directory, in which all useful <i>EPS</i> files are send. So at last, the temporary directory can be removed.</dd> 
+<dt><b>-p</b>|<b>--prefix</b><i> begin_of_name</i></dt> 
+<dd>Normally all temporary files get names that start with the <b>ly</b><i>...</i> prefix. With this option, you can freely change this prefix.</dd> 
+<dt><b>-k</b>|<b>--keep_all</b></dt> 
+<dd>Normally all temporary files without the <i>eps</i> files are deleted. With this option, all generated files either by the <i>lilypond</i> program or other format transposers are kept.</dd> 
+<dt><b>-t</b>|<b>--temp_dir</b><i> dir</i></dt> 
+<dd>With this option, you call a directory that is the base for the temporary directory. This directory name is used as is without any extensions. If this directory does not exist it is be created. The temporary directory is created by Perl's security operations directly under this directory. In this temporary directory, the temporary files are stored.</dd>
+</dl> <h3>Output</h3>
+<dl> 
+<dt><b>-o</b>|<b>--output</b><i> file_name</i></dt> 
+<dd>Normally all <i>groff</i> output of this program is sent to <b>STDOUT</b>. With this option, that can be changed, such that the output is stored into a file named in the option argument <i>file_name</i>.</dd> 
+<dt><b>-v</b>|<b>-V</b>|<b>--verbose</b></dt> 
+<dd>A lot more of information is sent to STDERR.</dd>
+</dl> <h3>Short option collections</h3>
+<p>The argument handling of options</p>
+<p><i>Short options</i> are arguments that start with a single dash <b>-</b>. Such an argument can consist of arbitrary many options without option argument, composed as a collection of option characters following the single dash.</p>
+<p>Such a collection can be terminated by an option character that expects an option argument. If this option character is not the last character of the argument, the following final part of the argument is the option argument. If it is the last character of the argument, the next argument is taken as the option argument.</p>
+<p>This is the standard for <i>POSIX</i> and <i>GNU</i> option management.</p>
+<p>For example,</p>
+<dl> 
+<dt><b>-kVe</b><i> some_dir</i></dt> 
+<dd>is a collection of the short options <b>-k</b> and <b>-V</b> without option argument, followed by the short option <b>-e</b> with option argument that is the following part of the argument <i>some_dir</i>. So this argument could also be written as several arguments <b>-k -V -e</b> <i>some_dir</i>.</dd>
+</dl> <h3>Handling of long options</h3>
+<p>Arguments that start with a double dash <b>--</b> are so-called <i>long options R .</i> Each double dash argument can only have a single long option.</p>
+<p><i>Long options</i> have or have not an option argument. An option argument can be the next argument or can be appended with an equal sign <b>=</b> to the same argument as the long option.</p>
+<dl> 
+<dt><b>--help</b></dt> 
+<dd>is a long option without an option argument.</dd> 
+<dt><b>--eps_dir</b><i> some_dir</i></dt> 
+ 
+<dt><b>--eps_dir=</b><i>some_dir</i></dt> 
+<dd>is the long option <b>--eps_dir</b> with the option argument <i>some_dir</i>.</dd>
 </dl>
-<h3>Options for building EPS Files</h3>
-<dl>
-<dt>[ <code>--ly2eps</code> ]</dt>
-<dd> Here the <code>lilypond</code> program creates <i>eps</i> files directly. This is the default.</dd>
-<dt>[ <code>--pdf2eps</code> ]</dt>
-<dd> The program <code>glilypond</code> generates a <i>PDF</i> file using <code>lilypond</code>. Then the <i>eps</i> file is generated by <code>pdf2ps</code> and <code>ps2eps</code>R<code>.</code></dd></dl>
-<h3>Directories and Files</h3>
-<dl>
-<dt><code>-e</code>|<code>--eps_dir</code><i> directory_name</i></dt>
-<dd> Normally all <i>EPS</i> files are sent to the temporary directory. With this option, you can generate your own directory, in which all useful <i>EPS</i> files are send. So at last, the temporary directory can be removed.</dd>
-<dt><code>-p</code>|<code>--prefix</code><i> begin_of_name</i></dt>
-<dd> Normally all temporary files get names that start with the <code>ly</code><i>&#8230; </i> prefix. With this option, you can freely change this prefix.</dd>
-<dt><code>-k</code>|<code>--keep_all</code></dt>
-<dd> Normally all temporary files without the <i>eps</i> files are deleted. With this option, all generated files either by the <code>lilypond</code> program or other format transposers are kept.</dd>
-<dt><code>-t</code>|<code>--temp_dir</code><i> dir</i></dt>
-<dd> With this option, you call a directory that is the base for the temporary directory. This directory name is used as is without any extensions. If this directory does not exist it is be created. The temporary directory is created by Perl&#8217;s security operations directly under this directory. In this temporary directory, the temporary files are stored.</dd></dl>
-<h3>Output</h3>
-<dl>
-<dt><code>-o</code>|<code>--output</code><i> file_name</i></dt>
-<dd> Normally all <i>groff</i> output of this program is sent to <code>STDOUT</code>. With this option, that can be changed, such that the output is stored into a file named in the option argument <i>file_name</i>.</dd>
-<dt><code>-v</code>|<code>-V</code>|<code>--verbose</code></dt>
-<dd> A lot more of information is sent to STDERR.</dd></dl>
-<h3>Short Option Collections</h3>
-<p> The argument handling of options </p>
-<p> <i>Short options</i> are arguments that start with a single dash <code>--</code>. Such an argument can consist of arbitrary many options without option argument, composed as a collection of option characters following the single dash. </p>
-<p> Such a collection can be terminated by an option character that expects an option argument. If this option character is not the last character of the argument, the following final part of the argument is the option argument. If it is the last character of the argument, the next argument is taken as the option argument. </p>
-<p> This is the standard for <i>POSIX</i> and <i>GNU</i> option management. </p>
-<p> For example,</p>
-<dl>
-<dt><code>-kVe</code><i> some_dir</i></dt>
-<dd> is a collection of the short options <code>-k</code> and <code>-V</code> without option argument, followed by the short option <code>-e</code> with option argument that is the following part of the argument <i>some_dir</i>. So this argument could also be written as several arguments <code>-k -V -e</code> <i>some_dir</i>.</dd></dl>
-<h3>Handling of Long Options</h3>
-<p> Arguments that start with a double dash <code>&#8212;</code> are so-called <i>long options R .</i> Each double dash argument can only have a single long option. </p>
-<p> <i>Long options</i> have or have not an option argument. An option argument can be the next argument or can be appended with an equal sign <code>=</code> to the same argument as the long option.</p>
-<dl>
-<dt><code>--help</code></dt>
-<dd> is a long option without an option argument.</dd>
-<dt><code>--eps_dir</code><i> some_dir</i></dt>
-<dd> <code>--eps_dir=</code><i>some_dir</i> is the long option <code>--eps_dir</code> with the option argument <i>some_dir</i>.</dd></dl>
-<p> Moreover the program allows abbreviations of long options, as much as possible. </p>
-<p> The <i>long option</i> <code>--keep_all</code> can be abbreviated from <code>--keep_al</code> up to <code>--k</code> because the program does not have another <i>long option</i> whose name starts with the character <code>k</code>. </p>
-<p> On the other hand, the option <code>--version</code> cannot be abbreviated further than <code>--vers</code> because there is also the <i>long option</i> <code>--verbose</code> that can be abbreviated up to <code>--verb</code>. </p>
-<p> An option argument can also be appended to an abbreviation. So is <code>--e=</code><i>some_dir</i> the same as <code>--eps_dir</code> <i>some_dir</i>. </p>
-<p> Moreover the program allows an arbitrary usage of upper and lower case in the option name. This is <i>Perl</i> style. </p>
-<p> For example, the <i>long option</i> <code>--keep_all</code> can as well be written as <code>--Keep_All</code> or even as an abbreviation like <code>--KeE</code>.</p>
-<h2>FILESPEC ARGUMENTS</h2>
-<p> An argument that is not an option or an option argument is called a <i>filespec</i> argument. </p>
-<p> Without any <i>filespec</i> argument, <i>standard input</i> is read. </p>
-<p> Each <i>filespec</i> argument must either be the name of a readable file or a dash <code>--</code> for <i>standard input</i>. Each input must be written in the <i>roff</i> or <i>groff</i> language and can include <i>lilypond</i> parts. </p>
-<p> Normally arguments starting with a dash <code>--</code> are interpreted as an option. But if you use an argument that consists only of a doubled dash <code>&#8212; R ,</code> all following arguments are taken as <i>filespec</i> argument, even if such an argument starts with a dash. This is handled according to the <i>GNU</i> standard.</p>
-<h2>THE LILYPOND PARTS IN ROFF INPUT</h2>
-<h3>Integrated Lilypond Codes</h3>
-<p> A <i>lilypond</i> part within a structure written in the <i>groff</i> language is the whole part between the marks</p>
-<dl>
-<dd> <code>.lilypond start</code></dd></dl>
-<p> and</p>
-<dl>
-<dd> <code>.lilypond end</code></dd></dl>
-<p> A <i>groff</i> input can have several of these <i>lilypond</i> parts. </p>
-<p> When processing such a <i>lilypond</i> part between <code>.lilypond start</code> and <code>.lilypond end</code> we say that the <code>glilypond</code> program is in <i>lilypond mode</i>. </p>
-<p> These <i>lilypond</i> parts are sent into temporary <i>lilypond</i> files with the file name extension <code>.ly</code>. These files are transformed later on into <i>EPS</i> files.</p>
-<h3>Inclusion of ly-Files</h3>
-<p> An additional command line for file inclusion of <i>lilypond</i> files is given by <code>.lilypond include</code><i> file_name</i> in <i>groff</i> input. For each such <i>include</i> command, one file of <i>lilypond</i> code can be included into the <i>groff</i> code. Arbitrarily many of these commands can be included in the <i>groff</i> input. </p>
-<p> These include commands can only be used outside the <i>lilypond</i> parts. Within the <i>lilypond mode</i>, this inclusion is not possible. So <code>.lilypond include</code> may not be used in <i>lilypond mode</i>, i.e. between <code>.lilypond start</code> and <code>.lilypond end</code>. These included <i>ly</i>-files are also transformed into <i>EPS</i> files.</p>
-<h2>GENERATED FILES</h2>
-<p> By the transformation process of <i>lilypond</i> parts into <i>EPS</i> files, there are many files generated. By default, these files are regarded as temporary files and as such stored in a temporary directory. </p>
-<p> This process can be changed by command-line options.</p>
-<h3>Command Line Options for Directories</h3>
-<p> The temporary directory for this program is either created automatically or can be named by the option <code>-t</code>|<code>--temp_dir</code> <i>dir</i>. </p>
-<p> Moreover, the <i>EPS</i> files that are later on referred by <code>.PSPIC</code> command in the final <i>groff</i> output can be stored in a different directory that can be set by the command-line option <code>-e</code>|<code>--eps_dir</code> <i>directory_name</i>. With this option, the temporary directory can be removed completely at the end of the program. </p>
-<p> The beginning of the names of the temporary files can be set by the command-line option [ <code>-p </code><i>| </i><code>--prefix</code> ] <i>begin_of_name</i>. </p>
-<p> All of the temporary files except the <i>EPS</i> files are deleted finally. This can be changed by setting the command-line option [ <code>-k </code><i>| </i><code>--keep_files </code><i>.</i> ] With this, all temporary files and directories are kept, not deleted. </p>
-<p> These <i>EPS</i> files are stored in a temporary or <i>EPS</i> directory. But they cannot be deleted by the transformation process because they are needed for the display which can take a long time.</p>
-<h2>TRANSFORMATION PROCESSES FOR GENERATING EPS FILES</h2>
-<h3>Mode pdf2eps</h3>
-<p> This mode is the actual default and can also be chosen by the option <code>--pdf2eps</code>. </p>
-<p> In this mode, the <code>.ly</code> files are transformed by the <code><a href="/docs/linux/man/1-lilypond/">lilypond</a></code>(1) program into <i>PDF</i> files, using</p>
-<dl>
-<dd> <code>lilypond --pdf --output=</code><i>file-name</i></dd></dl>
-<p> for each <code>.ly</code> file. The <i>file-name</i> must be provided without the extension <code>.pdf</code>. By this process, a file <i>file-name</i><code>.pdf</code> is generated. </p>
-<p> The next step is to transform these <i>PDF</i> files into a <i>PS</i> file. This is done by the <code><a href="/docs/linux/man/1-pdf2ps/">pdf2ps</a></code>(1) program using</p>
-<dl>
-<dd> $ <code>pdf2ps</code> <i>file-name</i> <code>.pdf</code> <i>file-name</i> <code>.ps</code></dd></dl>
-<p> The next step creates an <i>EPS</i> file from the <i>PS</i> file. This is done by the <code><a href="/docs/linux/man/1-ps2eps/">ps2eps</a></code>(1) program using</p>
-<dl>
-<dd> $ <code>ps2eps </code><i>file-name</i><code>.ps</code></dd></dl>
-<p> By that, a file <i>file-name</i><code>.eps</code> is created for each <i>lilypond</i> part in the <i>groff</i> file or standard input. </p>
-<p> The last step to be done is replacing all <i>lilypond</i> parts by the <i>groff</i> command</p>
-<dl>
-<dd> <code>.PSPIC </code><i>file-name</i><code>.eps</code></dd></dl>
-<h3>Mode ly2eps</h3>
-<p> In earlier time, this mode was the default. But now it does not work any more, so accept the new default <code>pdf2eps</code>. For testing, this mode can also be chosen by the <code>glilypond</code> option <code>--ly2eps</code>. </p>
-<p> In this mode, the <code>.ly</code> files are transformed by the <code>lilypond</code> program into many files of different formats, including <i>eps</i> files, using</p>
-<dl>
-<dd> <code>$ lilypond --ps -dbackend=eps -dgs-load-fonts --output=</code><i>file-name</i></dd></dl>
-<p> for each <code>.ly</code> file. The output <i>file-name</i> must be provided without an extension, its directory is temporary. </p>
-<p> There are many <i>EPS</i> files created. One having the complete transformed <code>ly</code> file, named <i>file-name</i><code>.eps</code><i></i>. </p>
-<p> Moreover there are <i>EPS</i> files for each page, named <i>file-name</i><code>--</code><i>digit</i><code>.eps</code><i></i>. </p>
-<p> The last step to be done is replacing all <i>lilypond</i> parts by the collection of the corresponding <i>EPS</i> page files. This is done by <i>groff</i> commands <code>.PSPIC </code><i>file-name</i><code>--</code><i>digit</i><code>.eps</code></p>
-<h2>THE GENERATED NEW ROFF STRUCTURE</h2>
-<p> The new <code><a href="/docs/linux/man/7-groff/">groff</a></code>(7) structure generated by <code>glilypond</code> is either</p>
-<dl>
-<dt>1)</dt>
-<dd> sent to standard output and can there be saved into a file or piped into <code><a href="/docs/linux/man/1-groff/">groff</a></code>(1) or <code><a href="/docs/linux/man/1-groffer/">groffer</a></code>(1) or</dd>
-<dt>2)</dt>
-<dd> stored into a file by given the option <code>-o&nbsp;~|</code>~&#8211;output <i>file_name</i></dd></dl>
-<h2>AUTHORS</h2>
-<p> <code>glilypond</code> was written by Bernd Warken</p>
-<h2>SEE ALSO</h2>
-<dl>
-<dt><code><a href="/docs/linux/man/1-groff/">groff</a></code>(1)</dt>
-<dd> describes the usage of the <i>groff</i> command and contains pointers to further documentation of the <i>groff</i> system.</dd>
-<dt><code><a href="/docs/linux/man/5-groff_tmac/">groff_tmac</a></code>(5)</dt>
-<dd> describes the <code>.PSPIC</code> request.</dd>
-<dt><code><a href="/docs/linux/man/1-lilypond/">lilypond</a></code>(1)</dt>
-<dd> briefly describes the <code>lilypond</code> command and contains pointers to further documentation.</dd>
-<dt><code><a href="/docs/linux/man/1-pdf2ps/">pdf2ps</a></code>(1)</dt>
-<dd> transforms a <i>PDF</i> file into a <i>PostScript</i> format.</dd>
-<dt><code><a href="/docs/linux/man/1-ps2eps/">ps2eps</a></code>(1)</dt>
-<dd> transforms a <i>PS</i> file into an <i>EPS</i> format. </dd>
+<p>Moreover the program allows abbreviations of long options, as much as possible.</p>
+<p>The <i>long option</i> <b>--keep_all</b> can be abbreviated from <b>--keep_al</b> up to <b>--k</b> because the program does not have another <i>long option</i> whose name starts with the character <b>k</b>.</p>
+<p>On the other hand, the option <b>--version</b> cannot be abbreviated further than <b>--vers</b> because there is also the <i>long option</i> <b>--verbose</b> that can be abbreviated up to <b>--verb</b>.</p>
+<p>An option argument can also be appended to an abbreviation. So is <b>--e=</b><i>some_dir</i> the same as <b>--eps_dir</b> <i>some_dir</i>.</p>
+<p>Moreover the program allows an arbitrary usage of upper and lower case in the option name. This is <i>Perl</i> style.</p>
+<p>For example, the <i>long option</i> <b>--keep_all</b> can as well be written as <b>--Keep_All</b> or even as an abbreviation like <b>--KeE</b>. <br/>
+</p> <h2>LilyPond regions in <i>roff</i> input</h2> <h3>Integrated LilyPond code</h3>
+<p>A <i>lilypond</i> part within a structure written in the <i>groff</i> language is the whole part between the marks</p> <pre><b>.lilypond start</b>
+</pre><p>and</p><pre><b>.lilypond end</b>
+</pre><p>A <i>groff</i> input can have several of these <i>lilypond</i> parts.</p><p>When processing such a <i>lilypond</i> part between <b>.lilypond start</b> and <b>.lilypond end</b> we say that the <b>glilypond</b> program is in <i>lilypond mode</i>.</p>
+<p>These <i>lilypond</i> parts are sent into temporary <i>lilypond</i> files with the file name extension <b>.ly</b>. These files are transformed later on into <i>EPS</i> files.</p> <h3>Inclusion of <i>.ly</i> files</h3>
+<p>An additional command line for file inclusion of <i>lilypond</i> files is given by</p>
+<pre><b>.lilypond include</b><i> file_name</i>
+</pre>
+<p>in <i>groff</i> input. For each such <i>include</i> command, one file of <i>lilypond</i> code can be included into the <i>groff</i> code. Arbitrarily many of these commands can be included in the <i>groff</i> input.</p>
+<p>These include commands can only be used outside the <i>lilypond</i> parts. Within the <i>lilypond mode</i>, this inclusion is not possible. So <b>.lilypond include</b> may not be used in <i>lilypond mode</i>, i.e. between <b>.lilypond start</b> and <b>.lilypond end</b>. These included <i>ly</i>-files are also transformed into <i>EPS</i> files.</p> <h2>Generated files</h2>
+<p>By the transformation process of <i>lilypond</i> parts into <i>EPS</i> files, there are many files generated. By default, these files are regarded as temporary files and as such stored in a temporary directory. This process can be changed by command-line options.</p> <h3>Command-line options for directories</h3>
+<p>The temporary directory for this program is either created automatically or can be named by the option <b>-t</b>|<b>--temp_dir</b> <i>dir</i>.</p>
+<p>Moreover, the <i>EPS</i> files that are later on referred by <b>.PSPIC</b> command in the final <i>groff</i> output can be stored in a different directory that can be set by the command-line option <b>-e</b>|<b>--eps_dir</b> <i>directory_name</i>. With this option, the temporary directory can be removed completely at the end of the program.</p>
+<p>The beginning of the names of the temporary files can be set by the command-line options <b>-p</b> or <b>--prefix</b>.</p>
+<p>All of the temporary files except the <i>EPS</i> files are deleted finally. This can be changed by setting the command-line options <b>-k</b> or <b>--keep_files</b>. With this, all temporary files and directories are kept, not deleted.</p>
+<p>These <i>EPS</i> files are stored in a temporary or <i>EPS</i> directory. But they cannot be deleted by the transformation process because they are needed for the display which can take a long time.</p> <h2>Transformation processes for generating EPS files</h2> <h3>Mode pdf2eps</h3>
+<p>In this mode, the current default, <b>.ly</b> files are transformed by the <i><a href="/docs/linux/man/1-lilypond/">lilypond</a></i>(1) program into <i>PDF</i> files, using</p> <pre><b>lilypond --pdf --output=</b><i>file-name</i>
+</pre><p>for each <b>.ly</b> file. The <i>file-name</i> must be provided without the extension <b>.pdf</b>. By this process, a file <i>file-name</i><b>.pdf</b> is generated.</p><p>The next step is to transform these <i>PDF</i> files into a <i>PS</i> file. This is done by the <i><a href="/docs/linux/man/1-pdf2ps/">pdf2ps</a></i>(1) program using</p> <pre>$ 
+<b>pdf2ps </b>
+<i>file-name</i><b>.pdf </b>
+<i>file-name</i><b>.pds</b>
+</pre><p>The next step creates an <i>EPS</i> file from the <i>PS</i> file. This is done by the <i><a href="/docs/linux/man/1-ps2eps/">ps2eps</a></i>(1) program using</p><pre>$ <b>ps2eps </b><i>file-name</i><b>.ps</b>
+</pre> <p>By that, a file <i>file-name</i><b>.eps</b> is created for each <i>lilypond</i> part in the <i>groff</i> file or standard input.</p>
+<p>The last step to be done is replacing all <i>lilypond</i> parts by the <i>groff</i> command</p> <pre><b>.PSPIC </b><i>file-name</i><b>.eps</b>
+</pre> <h3>Mode ly2eps</h3>
+<p>In earlier time, this mode was the default. But now it does not work any more, so accept the new default <i>pdf2eps</i>. For testing, this mode can also be chosen by the <i>glilypond</i> option <b>--ly2eps</b>.</p>
+<p>In this mode, the <b>.ly</b> files are transformed by the <i>lilypond</i> program into many files of different formats, including <i>eps</i> files, using</p> <pre>$ 
+<b>lilypond --ps -dbackend=eps -dgs-load-fonts --output=</b>
+<i>file-name</i>
+</pre><p>for each <b>.ly</b> file. The output <i>file-name</i> must be provided without an extension, its directory is temporary.</p><p>There are many <i>EPS</i> files created. One having the complete transformed <b>ly</b> file, named <i>file-name</i><b>.eps</b><i>.</i></p>
+<p>Moreover there are <i>EPS</i> files for each page, named <i>file-name</i><b>-</b><i>digit</i><b>.eps</b><i>.</i></p>
+<p>The last step to be done is replacing all <i>lilypond</i> parts by the collection of the corresponding <i>EPS</i> page files. This is done by <i>groff</i> commands</p>
+<pre><b>.PSPIC </b><i>file-name</i><b>-</b><i>digit</i><b>.eps</b>
+</pre> <h2>Generated <i>groff</i> output</h2>
+<p>The new <i><a href="/docs/linux/man/7-groff/">groff</a></i>(7) structure generated by <i>glilypond</i> is either</p>
+<dl> 
+<dt>1)</dt> 
+<dd>sent to standard output and can there be saved into a file or piped into <i><a href="/docs/linux/man/1-groff/">groff</a></i>(1) or</dd> 
+<dt>2)</dt> 
+<dd>stored into a file by given the option <b>-o  |</b> --output <i>file_name</i></dd>
+</dl> <h2>Authors</h2>
+<p><i>glilypond</i> was written by <a href="mailto:groff-bernd.warken-72@web.de">Bernd Warken</a>.</p> <h2>See also</h2>
+<dl> 
+<dt><i><a href="/docs/linux/man/1-groff/">groff</a></i>(1)</dt> 
+<dd>describes the usage of the <i>groff</i> command and contains pointers to further documentation of the <i>groff</i> system.</dd> 
+<dt><i><a href="/docs/linux/man/5-groff_tmac/">groff_tmac</a></i>(5)</dt> 
+<dd>describes the <b>.PSPIC</b> request.</dd> 
+<dt><i><a href="/docs/linux/man/1-lilypond/">lilypond</a></i>(1)</dt> 
+<dd>briefly describes the <i>lilypond</i> command and contains pointers to further documentation.</dd> 
+<dt><i><a href="/docs/linux/man/1-pdf2ps/">pdf2ps</a></i>(1)</dt> 
+<dd>transforms a <i>PDF</i> file into a <i>PostScript</i> format.</dd> 
+<dt><i><a href="/docs/linux/man/1-ps2eps/">ps2eps</a></i>(1)</dt> 
+<dd>transforms a <i>PS</i> file into an <i>EPS</i> format.</dd>
 </dl>
