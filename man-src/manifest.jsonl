@@ -4460,7 +4460,7 @@
 {"id": 295485, "section": "1", "name": "git-request-pull", "url": "/docs/linux/man/1-git-request-pull/", "title": "git-request-pull(1)", "description": "git-request-pull – Generates a summary of pending changes"}
 {"id": 295486, "section": "1", "name": "git-rerere", "url": "/docs/linux/man/1-git-rerere/", "title": "git-rerere(1)", "description": "git-rerere – Reuse recorded resolution of conflicted merges"}
 {"id": 295487, "section": "1", "name": "git-reset-file", "url": "/docs/linux/man/1-git-reset-file/", "title": "git-reset-file(1)", "description": "git-reset-file – Reset one file"}
-{"id": 295488, "section": "1", "name": "git-reset", "url": "/docs/linux/man/1-git-reset/", "title": "git-reset(1)", "description": "git-reset – Reset current HEAD to the specified state"}
+{"id": 295488, "section": "1", "name": "git-reset", "url": "/docs/linux/man/1-git-reset/", "title": "git-reset(1)", "description": "git-reset – Set `HEAD` or the index to a known state"}
 {"id": 295489, "section": "1", "name": "git-restore-mtime", "url": "/docs/linux/man/1-git-restore-mtime/", "title": "git-restore-mtime(1)", "description": "git-restore-mtime – Restore original modification time of files based on the date of the most recent commit that modified them"}
 {"id": 295490, "section": "1", "name": "git-restore", "url": "/docs/linux/man/1-git-restore/", "title": "git-restore(1)", "description": "git-restore – Restore working tree files"}
 {"id": 295491, "section": "1", "name": "git-rev-list", "url": "/docs/linux/man/1-git-rev-list/", "title": "git-rev-list(1)", "description": "git-rev-list – Lists commit objects in reverse chronological order"}
@@ -4479,7 +4479,7 @@
 {"id": 295504, "section": "1", "name": "git-sh-i18n", "url": "/docs/linux/man/1-git-sh-i18n/", "title": "git-sh-i18n(1)", "description": "git-sh-i18n – Git's i18n setup code for shell scripts"}
 {"id": 295505, "section": "1", "name": "git-sh-setup", "url": "/docs/linux/man/1-git-sh-setup/", "title": "git-sh-setup(1)", "description": "git-sh-setup – Common Git shell script setup code"}
 {"id": 295506, "section": "1", "name": "git-shell", "url": "/docs/linux/man/1-git-shell/", "title": "git-shell(1)", "description": "git-shell – Restricted login shell for Git-only SSH access"}
-{"id": 295507, "section": "1", "name": "git-shortlog", "url": "/docs/linux/man/1-git-shortlog/", "title": "git-shortlog(1)", "description": "git-shortlog – Summarize 'git log' output"}
+{"id": 295507, "section": "1", "name": "git-shortlog", "url": "/docs/linux/man/1-git-shortlog/", "title": "git-shortlog(1)", "description": "git-shortlog – Summarize `git log` output"}
 {"id": 295508, "section": "1", "name": "git-show-branch", "url": "/docs/linux/man/1-git-show-branch/", "title": "git-show-branch(1)", "description": "git-show-branch – Show branches and their commits"}
 {"id": 295509, "section": "1", "name": "git-show-index", "url": "/docs/linux/man/1-git-show-index/", "title": "git-show-index(1)", "description": "git-show-index – Show packed archive index"}
 {"id": 295510, "section": "1", "name": "git-show-merged-branches", "url": "/docs/linux/man/1-git-show-merged-branches/", "title": "git-show-merged-branches(1)", "description": "git-show-merged-branches – Show merged branches"}
@@ -4487,7 +4487,7 @@
 {"id": 295512, "section": "1", "name": "git-show-tree", "url": "/docs/linux/man/1-git-show-tree/", "title": "git-show-tree(1)", "description": "git-show-tree – show branch tree of commit history"}
 {"id": 295513, "section": "1", "name": "git-show-unmerged-branches", "url": "/docs/linux/man/1-git-show-unmerged-branches/", "title": "git-show-unmerged-branches(1)", "description": "git-show-unmerged-branches – Show unmerged branches"}
 {"id": 295514, "section": "1", "name": "git-show", "url": "/docs/linux/man/1-git-show/", "title": "git-show(1)", "description": "git-show – Show various types of objects"}
-{"id": 295515, "section": "1", "name": "git-sparse-checkout", "url": "/docs/linux/man/1-git-sparse-checkout/", "title": "git-sparse-checkout(1)", "description": "git-sparse-checkout – Initialize and modify the sparse-checkout configuration, which reduces the checkout to a set of paths given by a list of patterns."}
+{"id": 295515, "section": "1", "name": "git-sparse-checkout", "url": "/docs/linux/man/1-git-sparse-checkout/", "title": "git-sparse-checkout(1)", "description": "git-sparse-checkout – Reduce your working tree to a subset of tracked files"}
 {"id": 295516, "section": "1", "name": "git-squash", "url": "/docs/linux/man/1-git-squash/", "title": "git-squash(1)", "description": "git-squash – Import changes from a branch"}
 {"id": 295517, "section": "1", "name": "git-stage", "url": "/docs/linux/man/1-git-stage/", "title": "git-stage(1)", "description": "git-stage – Add file contents to the staging area"}
 {"id": 295518, "section": "1", "name": "git-standup", "url": "/docs/linux/man/1-git-standup/", "title": "git-standup(1)", "description": "git-standup – Recall the commit history"}
@@ -4502,7 +4502,7 @@
 {"id": 295527, "section": "1", "name": "git-switch", "url": "/docs/linux/man/1-git-switch/", "title": "git-switch(1)", "description": "git-switch – Switch branches"}
 {"id": 295528, "section": "1", "name": "git-symbolic-ref", "url": "/docs/linux/man/1-git-symbolic-ref/", "title": "git-symbolic-ref(1)", "description": "git-symbolic-ref – Read, modify and delete symbolic refs"}
 {"id": 295529, "section": "1", "name": "git-sync", "url": "/docs/linux/man/1-git-sync/", "title": "git-sync(1)", "description": "git-sync – Sync local branch with remote branch"}
-{"id": 295530, "section": "1", "name": "git-tag", "url": "/docs/linux/man/1-git-tag/", "title": "git-tag(1)", "description": "git-tag – Create, list, delete or verify a tag object signed with GPG"}
+{"id": 295530, "section": "1", "name": "git-tag", "url": "/docs/linux/man/1-git-tag/", "title": "git-tag(1)", "description": "git-tag – Create, list, delete or verify tags"}
 {"id": 295531, "section": "1", "name": "git-tar-tree", "url": "/docs/linux/man/1-git-tar-tree/", "title": "git-tar-tree(1)", "description": "git-tar-tree – Create a tar archive of the files in the named tree object"}
 {"id": 295532, "section": "1", "name": "git-touch", "url": "/docs/linux/man/1-git-touch/", "title": "git-touch(1)", "description": "git-touch – Touch and add file to the index"}
 {"id": 295533, "section": "1", "name": "git-undo", "url": "/docs/linux/man/1-git-undo/", "title": "git-undo(1)", "description": "git-undo – Remove latest commits"}
@@ -4519,7 +4519,7 @@
 {"id": 295544, "section": "1", "name": "git-verify-tag", "url": "/docs/linux/man/1-git-verify-tag/", "title": "git-verify-tag(1)", "description": "git-verify-tag – Check the GPG signature of tags"}
 {"id": 295545, "section": "1", "name": "git-version", "url": "/docs/linux/man/1-git-version/", "title": "git-version(1)", "description": "git-version – Display version information about Git"}
 {"id": 295546, "section": "1", "name": "git-web-browse", "url": "/docs/linux/man/1-git-web-browse/", "title": "git-web-browse(1)", "description": "git-web–browse – Git helper script to launch a web browser"}
-{"id": 295547, "section": "1", "name": "git-whatchanged", "url": "/docs/linux/man/1-git-whatchanged/", "title": "git-whatchanged(1)", "description": "git-whatchanged – Show logs with difference each commit introduces"}
+{"id": 295547, "section": "1", "name": "git-whatchanged", "url": "/docs/linux/man/1-git-whatchanged/", "title": "git-whatchanged(1)", "description": "git-whatchanged – Show logs with differences each commit introduces"}
 {"id": 295548, "section": "1", "name": "git-worktree", "url": "/docs/linux/man/1-git-worktree/", "title": "git-worktree(1)", "description": "git-worktree – Manage multiple working trees"}
 {"id": 295549, "section": "1", "name": "git-write-tree", "url": "/docs/linux/man/1-git-write-tree/", "title": "git-write-tree(1)", "description": "git-write-tree – Create a tree object from the current index"}
 {"id": 295550, "section": "1", "name": "git", "url": "/docs/linux/man/1-git/", "title": "git(1)", "description": "git – the stupid content tracker"}

@@ -8,12 +8,7 @@ url: "/docs/linux/man/1-git-stage/"
 description: "git-stage – Add file contents to the staging area"
 ---
 
-<p> git-stage &#8211; Add file contents to the staging area </p>
-<h2>SYNOPSIS</h2>
-<pre>
-<i>git stage</i> args...
-</pre>
-<h2>DESCRIPTION</h2>
-<p> This is a synonym for <code><a href="/docs/linux/man/1-git-add/">git-add</a></code>(1). Please refer to the documentation of that command.</p>
-<h2>GIT</h2>
-<p> Part of the <code><a href="/docs/linux/man/1-git/">git</a></code>(1) suite </p>
+<p>git-stage – Add file contents to the staging area</p> <h2>SYNOPSIS</h2>
+<pre><code>git stage &lt;arg&gt;...</code></pre><h2>DESCRIPTION</h2>
+<p>This is a synonym for <b><a href="/docs/linux/man/1-git-add/">git-add</a></b>(1). Please refer to the documentation of that command.</p> <h2>GIT</h2>
+<p>Part of the <b><a href="/docs/linux/man/1-git/">git</a></b>(1) suite</p>
