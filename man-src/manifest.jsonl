@@ -46549,7 +46549,7 @@
 {"id": 341303, "section": "5", "name": "charmap", "url": "/docs/linux/man/5-charmap/", "title": "charmap(5)", "description": "charmap – character set description file"}
 {"id": 341304, "section": "5", "name": "check_openmanage-conf", "url": "/docs/linux/man/5-check_openmanage-conf/", "title": "check_openmanage-conf(5)", "description": "check_openmanage.conf – Configuration file for check_openmanage"}
 {"id": 341305, "section": "5", "name": "checkpoint", "url": "/docs/linux/man/5-checkpoint/", "title": "checkpoint(5)", "description": "checkpoint – xxQS_NAMExx checkpointing environment configuration file format"}
-{"id": 341306, "section": "5", "name": "checkrad", "url": "/docs/linux/man/5-checkrad/", "title": "checkrad(5)", "description": "checkrad — See if a user is (still) logged in on a certain port."}
+{"id": 341306, "section": "5", "name": "checkrad", "url": "/docs/linux/man/5-checkrad/", "title": "checkrad(5)", "description": "checkrad – - See if a user is (still) logged in on a certain port."}
 {"id": 341307, "section": "5", "name": "chrony-conf", "url": "/docs/linux/man/5-chrony-conf/", "title": "chrony-conf(5)", "description": "chrony.conf – chronyd configuration file"}
 {"id": 341308, "section": "5", "name": "chrony", "url": "/docs/linux/man/5-chrony/", "title": "chrony(5)", "description": "chrony.conf – chronyd configuration file"}
 {"id": 341309, "section": "5", "name": "cidr_table", "url": "/docs/linux/man/5-cidr_table/", "title": "cidr_table(5)", "description": "cidr_table – format of Postfix CIDR tables"}
@@ -46570,7 +46570,7 @@
 {"id": 341324, "section": "5", "name": "cmap", "url": "/docs/linux/man/5-cmap/", "title": "cmap(5)", "description": "cmap – format of .cmap files (color maps)"}
 {"id": 341325, "section": "5", "name": "cntlist", "url": "/docs/linux/man/5-cntlist/", "title": "cntlist(5)", "description": "cntlist – file listing number of times each tagged sense occurs in a semantic concordance, sorted most to least frequently tagged"}
 {"id": 341326, "section": "5", "name": "cockpit-conf", "url": "/docs/linux/man/5-cockpit-conf/", "title": "cockpit-conf(5)", "description": "cockpit.conf – Cockpit configuration file"}
-{"id": 341327, "section": "5", "name": "collectd-email", "url": "/docs/linux/man/5-collectd-email/", "title": "collectd-email(5)", "description": ""}
+{"id": 341327, "section": "5", "name": "collectd-email", "url": "/docs/linux/man/5-collectd-email/", "title": "collectd-email(5)", "description": "collectd-email – Documentation of collectd's \"email plugin\""}
 {"id": 341328, "section": "5", "name": "collectd-exec", "url": "/docs/linux/man/5-collectd-exec/", "title": "collectd-exec(5)", "description": "collectd-exec – Documentation of collectd's \"exec plugin\""}
 {"id": 341329, "section": "5", "name": "collectd-java", "url": "/docs/linux/man/5-collectd-java/", "title": "collectd-java(5)", "description": "collectd-java – Documentation of collectd's \"java plugin\""}
 {"id": 341330, "section": "5", "name": "collectd-lua", "url": "/docs/linux/man/5-collectd-lua/", "title": "collectd-lua(5)", "description": "collectd-lua – Documentation of collectd's \"Lua plugin\""}
