@@ -19,7 +19,7 @@ description: "psidtopgm – convert PostScript \"image\" data to a PGM image"
 <p>This is a very simple and limited program, and is here only because so many people have asked for it. To use it you have to <i>manually</i> extract the readhexstring data portion from your PostScript file, and then give the width, height, and bits/sample on the command line. Before you attempt this, you should <i>at</i> <i>least</i> read the description of the &quot;image&quot; operator in the PostScript Language Reference Manual.</p>
 <p>It would probably not be too hard to write a script that uses this filter to read a specific variety of PostScript image, but the variation is too great to make a general-purpose reader. Unless, of course, you want to write a full-fledged PostScript interpreter...</p>
  <h2>OPTIONS</h2>
-<p>There are no command line options defined specifically for <b>psidtopgm</b>, but it recognizes the options common to all programs based on libnetpbm (See <a href="index.html#commonoptions"> <br/> Common Options</a> .)</p>
+<p>There are no command line options defined specifically for <b>psidtopgm</b>, but it recognizes the options common to all programs based on libnetpbm (See Common Options .)</p>
  <h2>SEE ALSO</h2>
 <p><b><a href="/docs/linux/man/1-pnmtops/">pnmtops</a></b>(1), <b>pgm</b>(1)</p>
  <h2>AUTHOR</h2>

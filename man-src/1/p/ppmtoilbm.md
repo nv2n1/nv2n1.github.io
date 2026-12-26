@@ -19,7 +19,7 @@ description: "ppmtoilbm – convert a PPM image into an ILBM file"
 <p>Chunks written: BMHD, CMAP, CAMG (only for HAM), BODY (not for colormap files) unofficial DCOL chunk for direct color ILBM.</p>
 
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>ppmtoilbm</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>ppmtoilbm</b> recognizes the following command line options:</p>
 <p>Options marked with (*) can be prefixed with a &quot;no&quot;, e.g. &quot;-nohamif&quot;. All options can be abbreviated to their shortest unique prefix.</p>
 
 <dl> 

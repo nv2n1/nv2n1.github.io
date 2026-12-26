@@ -20,7 +20,7 @@ description: "ppmrough – create PPM image of a single color rectangle with rag
 <p>Use the <b>-var</b> option to control the &quot;raggedness&quot; of the border. The lower its value, the smoother the border is. You can initialize the pseudo-random generator with the <b>-init</b> option.</p>
 <p>You could use <b>ppmrough</b> with <b>ppmtopgm</b> to create a PGM transparency mask and use it to roughen up the edges of another image.</p>
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>ppmrough</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>ppmrough</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-width=</b><i>pixels</i></dt> 
@@ -36,9 +36,9 @@ description: "ppmrough – create PPM image of a single color rectangle with rag
 <dt><b>-bottom=</b><i>pixels</i></dt> 
 <dd>This option causes the program to create a left, right, top, or bottom border, respectively, at least <i>pixels</i> pixels wide, varying randomly beyond that. You may specify any combination of these.  </dd> 
 <dt><b>-bg=</b><i>colorspec</i></dt> 
-<dd>This is the background color, i.e. the color of the borders. <i>colorspec</i> is as described for the <a href="libnetpbm_image.html#colorname">argument of the <b>pnm_parsecolor()</b> library routine</a> . Default is black.  </dd> 
+<dd>This is the background color, i.e. the color of the borders. <i>colorspec</i> is as described for the argument of the <b>pnm_parsecolor()</b> library routine . Default is black.  </dd> 
 <dt><b>-fg=</b><i>color</i></dt> 
-<dd>This specifies the foreground color, i.e. the color of the center of the mage -- everything but the borders. <i>colorspec</i> is as described for the <a href="libnetpbm_image.html#colorname">argument of the <b>pnm_parsecolor()</b> library routine</a> . Default is white.  </dd> 
+<dd>This specifies the foreground color, i.e. the color of the center of the mage -- everything but the borders. <i>colorspec</i> is as described for the argument of the <b>pnm_parsecolor()</b> library routine . Default is white.  </dd> 
 <dt><b>-var=</b><i>pixels</i></dt> 
 <dd>This specifies how ragged the borders are -- how much and how quickly its width varies along the image edge. Its specific meaning is complex, but the larger it is, the more the border varies. Zero means it does not vary at all -- the edge of the foreground is straight. <p>This must be a nonnegative integer. The default is 10.</p>  </dd> 
 <dt><b>-randomseed=</b><i>seed</i></dt> 

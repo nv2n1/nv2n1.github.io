@@ -21,7 +21,7 @@ description: "ppmtopjxl – convert a PPM image to an HP PaintJet XL PCL file"
 <p><b>ppmtopjxl</b> reads a PPM image as input and produces a PCL file suitable for printing on an HP PaintJet XL printer as output.</p>
 <p>The generated file is not suitable for printing on a normal PrintJet printer. The <b>-nopack</b> option generates a file which does not use the normal TIFF 4.0 compression method and thus might be printable on a normal PaintJet printer (not an XL).</p>
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>ppmtopjxl</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>ppmtopjxl</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-nopack</b></dt> 

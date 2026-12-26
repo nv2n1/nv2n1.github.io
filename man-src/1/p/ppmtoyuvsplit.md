@@ -16,7 +16,7 @@ description: "ppmtoyuvsplit – convert a PPM image to 3 subsampled raw YUV file
 <p>The output files are the subsampled raw YUV representation of the input PPM image, as required by the Stanford MPEG codec. The Y output file contains a byte for each pixel in the image, with the rows going from top to bottom and the columns within each row going left to right. The U and V output files are arranged similarly, except that each byte represents a square of 4 pixels of the image. The value is the arithmetic mean of the value for each of those 4 pixels. Hence, the Y file is 4 times the size of the U file or V file.</p>
 <p>The YUV values are scaled according to CCIR.601, as assumed by MPEG.</p>
  <h2>OPTIONS</h2>
-<p>There are no command line options defined specifically for <b>ppmtoyuvsplit</b>, but it recognizes the options common to all programs based on libnetpbm (See <a href="index.html#commonoptions"> <br/> Common Options</a> .)</p>
+<p>There are no command line options defined specifically for <b>ppmtoyuvsplit</b>, but it recognizes the options common to all programs based on libnetpbm (See Common Options .)</p>
  <h2>SEE ALSO</h2>
 <p><b><a href="/docs/linux/man/1-yuvsplittoppm/">yuvsplittoppm</a></b>(1), <b><a href="/docs/linux/man/1-ppmtoyuv/">ppmtoyuv</a></b>(1), <b><a href="/docs/linux/man/1-ppmtoeyuv/">ppmtoeyuv</a></b>(1), <b><a href="/docs/linux/man/1-ppmtompeg/">ppmtompeg</a></b>(1), <b>ppm</b>(1)</p>
  <h2>AUTHOR</h2>

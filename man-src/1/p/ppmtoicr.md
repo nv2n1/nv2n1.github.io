@@ -18,7 +18,7 @@ description: "ppmtoicr – convert a PPM image into NCSA ICR format"
 <p><b>ppmtoicr</b> will output the appropriate sequences to create a window of the dimensions of the input image, create a colormap of up to 256 colors on the display, then load the picture data into the window.</p>
 <p>Note that there is no icrtoppm tool - this transformation is one way.</p>
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>ppmtoicr</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>ppmtoicr</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-windowname</b> <i>name</i></dt> 

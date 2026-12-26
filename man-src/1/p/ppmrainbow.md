@@ -21,7 +21,7 @@ description: "ppmrainbow – Generate a rainbow"
  <h2>ARGUMENTS</h2>
 <p><i>color</i> ... is the list of colors, in order from left to right, to go into the rainbow.</p>
 <p>The first color is added again on the right end of the image unless you specify the <b>-norepeat</b> option. This means you can concatenate multiple copies (tile, as with <b>pnmtile</b>) to make a continuous larger image.</p>
-<p><i>color</i> is as described for the <a href="libnetpbm_image.html#colorname">argument of the <b>pnm_parsecolor()</b> library routine</a> .</p>
+<p><i>color</i> is as described for the argument of the <b>pnm_parsecolor()</b> library routine .</p>
 
  <h2>OPTIONS</h2>
 <p>All options can be abbreviated to their shortest unique prefix. You may use two hyphens instead of one to designate an option. You may use either white space or equals signs between an option name and its value.</p>

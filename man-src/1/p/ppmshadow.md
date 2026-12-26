@@ -38,7 +38,7 @@ description: "ppmshadow – add simulated shadows to a PPM image"
 <dt><b>-y</b><i> yoffset</i></dt> 
 <dd>Specifies the displacement of the light source above the top of the image. Larger settings displace the shadow downward, corresponding to moving the light further above the top of the image. If you don't specify <b>-y</b>, the vertical offset defaults to the same as the horizontal offset (above), upward.   </dd>
 </dl>
-<p><b>ppmshadow</b> does not recognize the options common to all programs based on libnetpbm (See <a href="index.html#commonoptions"> <br/> Common Options</a> .) However, the <b>-version</b> option works.</p>
+<p><b>ppmshadow</b> does not recognize the options common to all programs based on libnetpbm (See Common Options .) However, the <b>-version</b> option works.</p>
  <h2>LIMITATIONS</h2>
 <p>The source image must contain sufficient space on the edges in the direction in which the shadow is cast to contain the shadow -- if it doesn't some of the internal steps may fail. You can usually expand the border of a too-tightly-cropped image with <b>pnmmargin</b> before processing it with <b>ppmshadow</b>.</p>
 <p>Black pixels and pixels with the same color as the image background don't cast a shadow. If this causes unintentional &quot;holes&quot; in the shadow, fill the offending areas with a color which differs from black or the background by RGB values of 1, which will be imperceptible to the viewer. Since the comparison is exact, the modified areas will now cast shadows.</p>

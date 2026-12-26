@@ -15,7 +15,7 @@ description: "ppmtorgb3 – separate a PPM image into three PGMs"
 <p><b>ppmtorgb3</b> reads a PPM image as input and writes three PGM images as output, one each for red, green, and blue.</p>
 <p><b>ppmtorgb3</b> constructs the output filenames by taking the input filename, stripping off any extension, and appending <b>.red</b>, <b>.grn</b>, <b>.blu</b>. For example, separating <b>lenna.ppm</b> would result in <b>lenna.red</b>, <b>lenna.grn</b>, and <b>lenna.blu</b>. If the input comes from stdin, the names are <b>noname.red</b>, <b>noname.grn</b>, and <b>noname.blu</b>.</p>
  <h2>OPTIONS</h2>
-<p>There are no command line options defined specifically for <b>ppmtorgb3</b>, but it recognizes the options common to all programs based on libnetpbm (See <a href="index.html#commonoptions"> <br/> Common Options</a> .)</p>
+<p>There are no command line options defined specifically for <b>ppmtorgb3</b>, but it recognizes the options common to all programs based on libnetpbm (See Common Options .)</p>
  <h2>SEE ALSO</h2>
 <p><b><a href="/docs/linux/man/1-rgb3toppm/">rgb3toppm</a></b>(1), <b><a href="/docs/linux/man/1-pamchannel/">pamchannel</a></b>(1), <b><a href="/docs/linux/man/1-ppmtopgm/">ppmtopgm</a></b>(1), <b><a href="/docs/linux/man/1-pgmtoppm/">pgmtoppm</a></b>(1), <b>ppm</b>(1), <b>pgm</b>(1)</p>
  <h2>AUTHOR</h2>

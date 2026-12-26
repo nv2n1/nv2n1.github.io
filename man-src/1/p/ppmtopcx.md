@@ -24,7 +24,7 @@ description: "ppmtopcx – convert a PPM image to a PCX file"
 </dl>
 <p>You can override some of that and explicitly choose the format with the options below.</p>
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>ppmtopcx</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>ppmtopcx</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-24bit</b></dt> 

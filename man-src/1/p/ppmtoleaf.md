@@ -15,7 +15,7 @@ description: "ppmtoleaf – convert PPM image to Interleaf image format"
 <p><b>ppmtoleaf</b> reads an Interleaf image file as input and generates a PPM image as output.</p>
 <p>Interleaf is a now-defunct (actually purchased ca. 2000 by BroadVision) technical publishing software company.</p>
  <h2>OPTIONS</h2>
-<p>There are no command line options defined specifically for <b>ppmtoleaf</b>, but it recognizes the options common to all programs based on libnetpbm (See <a href="index.html#commonoptions"> <br/> Common Options</a> .)</p>
+<p>There are no command line options defined specifically for <b>ppmtoleaf</b>, but it recognizes the options common to all programs based on libnetpbm (See Common Options .)</p>
  <h2>SEE ALSO</h2>
 <p><b>ppm</b>(1), <b><a href="/docs/linux/man/1-pnmquant/">pnmquant</a></b>(1)</p>
  <h2>AUTHOR</h2>

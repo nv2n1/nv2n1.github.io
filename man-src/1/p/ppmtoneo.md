@@ -14,7 +14,7 @@ description: "ppmtoneo – convert a PPM into an Atari Neochrome .neo file"
 <p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
 <p><b>ppmtoneo</b> reads a PPM image as input and produces an Atari Neochrome .neo file as output.</p>
  <h2>OPTIONS</h2>
-<p>There are no command line options defined specifically for <b>ppmtoneo</b>, but it recognizes the options common to all programs based on libnetpbm (See <a href="index.html#commonoptions"> <br/> Common Options</a> .)</p>
+<p>There are no command line options defined specifically for <b>ppmtoneo</b>, but it recognizes the options common to all programs based on libnetpbm (See Common Options .)</p>
  <h2>SEE ALSO</h2>
 <p><b><a href="/docs/linux/man/1-neotoppm/">neotoppm</a></b>(1), <b>ppm</b>(1)</p>
  <h2>AUTHOR</h2>

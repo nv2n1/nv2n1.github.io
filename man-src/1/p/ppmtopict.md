@@ -16,7 +16,7 @@ description: "ppmtopict – convert a PPM image to a Macintosh PICT file"
 <p>The generated file is only the data fork of a picture. You will need a program such as <i>mcvert</i> to generate a Macbinary or a BinHex file that contains the necessary information to identify the file as a PICT file to MacOS.</p>
 <p>Even though PICT can have 2 and 4 bits per pixel, <b>ppmtopict</b> always generates an 8 bits per pixel file.</p>
  <h2>OPTIONS</h2>
-<p>There are no command line options defined specifically for <b>ppmtopict</b>, but it recognizes the options common to all programs based on libnetpbm (See <a href="index.html#commonoptions"> <br/> Common Options</a> .)</p>
+<p>There are no command line options defined specifically for <b>ppmtopict</b>, but it recognizes the options common to all programs based on libnetpbm (See Common Options .)</p>
  <h2>LIMITATIONS</h2>
 <p>The picture size field is correct only if the output is to a file since writing into this field requires seeking backwards on a file. However the PICT documentation seems to suggest that this field is not critical anyway since it is only the lower 16 bits of the picture size.</p>
  <h2>SEE ALSO</h2>

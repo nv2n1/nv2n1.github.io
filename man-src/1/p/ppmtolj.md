@@ -14,7 +14,7 @@ description: "ppmtolj – convert a PPM image to an HP LaserJet PCL 5 Color file
 <p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
 <p><b>ppmtolj</b> reads a PPM image as input and converts it into a color file suitable to be printed by an HP color PCL 5 printer.</p>
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>ppmtolj</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>ppmtolj</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-delta</b></dt> 

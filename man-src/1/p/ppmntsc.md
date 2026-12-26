@@ -18,7 +18,7 @@ description: "ppmntsc – Make RGB colors legal for NTSC or PAL color systems."
 <p>Output is always to Standard Output.</p>
 <p>This program handles multi-image PPM input, producing multi-image PPM output.</p>
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>ppmntsc</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>ppmntsc</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>--pal</b></dt> 

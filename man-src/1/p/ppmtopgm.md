@@ -16,7 +16,7 @@ description: "ppmtopgm – convert a PPM image to a PGM image"
 <p>The dimensions and maxval of the output are the same as the input. Note that with only one color plane, there are far fewer brightnesses that can be represented with the same maxval than with three color planes, so you may want to increase the maxval of the input with <b>pamdepth</b> before giving it to <b>ppmtopgm</b> to avoid loss of information. For example, with a maxval of 1, there are 8 brightnesses that are possible in a PPM (though some of them are barely distinguishable), but only 2 brightness levels possible in a PGM.</p>
 <p>Note that although there is a <b>pgmtoppm</b> program, it is not necessary for simple conversions from pgm to ppm , because any ppm program can read pgm (and pbm ) files automatically. <b>pgmtoppm</b> is for colorizing a pgm file. Also, see <b>ppmtorgb3</b> for a different way of converting color to gray. And <b>ppmdist</b> generates a grayscale image from a color image, but in a way that makes it easy to differentiate the original colors, not necessarily a way that looks like a black and white photograph.</p>
  <h2>OPTIONS</h2>
-<p>There are no command line options defined specifically for <b>ppmtopgm</b>, but it recognizes the options common to all programs based on libnetpbm (See <a href="index.html#commonoptions"> <br/> Common Options</a> .)</p>
+<p>There are no command line options defined specifically for <b>ppmtopgm</b>, but it recognizes the options common to all programs based on libnetpbm (See Common Options .)</p>
  <h2>QUOTE</h2>
 <pre>Cold-hearted orb that rules the night
 Removes the colors from our sight

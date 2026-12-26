@@ -18,7 +18,7 @@ description: "ppmtoyuv – convert a PPM image to an Abekas YUV file"
 <p>This format is reminiscent of but rather different from the common YUV 4:2:0 format (aka YUV 420) and the similar YUV 4:4:4, YUV 4:2:2, YUV 4:1:1, YUV 4:1:1s, and YUV 4:1:0. In YUV 4:2:0, the raster is different for even numbered lines and odd numbered lines. On even numbered lines, there are twice as many bits for Y of each pixel as for U or V. On odd numbered lines, there are the same number of bits for Y as on even numbered lines, but no bits at all for U and V.</p>
 <p>Another YUV-based format is YUV4MPEG2, which is a movie format normally used with <a href="http://mjpeg.sourceforge.net"><b>MJPEGTools</b></a> . Netpbm does not have converters for this format, but <b>MJPEGTools</b> does.</p>
  <h2>OPTIONS</h2>
-<p>There are no command line options defined specifically for <b>ppmtoyuv</b>, but it recognizes the options common to all programs based on libnetpbm (See <a href="index.html#commonoptions"> <br/> Common Options</a> .)</p>
+<p>There are no command line options defined specifically for <b>ppmtoyuv</b>, but it recognizes the options common to all programs based on libnetpbm (See Common Options .)</p>
  <h2>SEE ALSO</h2>
 <p><b><a href="/docs/linux/man/1-yuvtoppm/">yuvtoppm</a></b>(1), <b><a href="/docs/linux/man/1-ppmtoeyuv/">ppmtoeyuv</a></b>(1), <b><a href="/docs/linux/man/1-ppmtoyuvsplit/">ppmtoyuvsplit</a></b>(1), <b>ppm</b>(1), <a href="http://mjpeg.sourceforge.net">pnmtoy4m</a> , <a href="http://mjpeg.sourceforge.net">y4mtopnm</a> </p>
 

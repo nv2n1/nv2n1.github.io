@@ -28,7 +28,7 @@ description: "ppmtowinicon – convert PPM image into a Windows .ico file"
 <p>If you don't want this special effect and instead want straightforward transparency, use the <b>-truetransparent</b> option. This causes <b>ppmtowinicon</b> to make the base image black everywhere your transparency mask says transparent, regardless of what color your input image is at that location.</p>
 <p>If you don't specify <b>-andmask</b>, <b>ppmtowinicon</b> puts all-opaque and masks into the .ico file.</p>
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>ppmtowinicon</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>ppmtowinicon</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-andpgms</b></dt> 

@@ -15,7 +15,7 @@ description: "ppmtosixel – convert a PPM image to DEC sixel format"
 <p><b>ppmtosixel</b> reads a PPM image as input and produces sixel commands (SIX) as output. The output is formatted for color printing (e.g. for a DEC LJ250 color inkjet printer) or for color display on DEC VT terminals and terminal emulators (VT240 and beyond).</p>
 <p>If RGB values from the PPM file do not have maxval=100, <b>ppmtosixel</b> rescales them to maxval 100. A printer control header and a color assignment table begin the SIX file. Image data is in a compressed format by default. A printer control footer ends the image file.</p>
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>ppmtosixel</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>ppmtosixel</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-raw</b></dt> 

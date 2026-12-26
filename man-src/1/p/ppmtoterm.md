@@ -21,7 +21,7 @@ description: "ppmtoterm – convert a PPM image to a ANSI ISO 6429 ascii image"
 <p><b>ppmtoascii</b> does a similar things, but combines 2 or 8 pixels into one character, where the character roughly represents those particular pixels, whereas <b>ppmtoterm</b> displays each character of the image as a single pixel.</p>
 <p><b>pbmto4425</b> does a similar thing for black and white images, using line drawing characters, on some terminals.</p>
  <h2>OPTIONS</h2>
-<p>There are no command line options defined specifically for <b>ppmtoterm</b>, but it recognizes the options common to all programs based on libnetpbm (See <a href="index.html#commonoptions"> <br/> Common Options</a> .)</p>
+<p>There are no command line options defined specifically for <b>ppmtoterm</b>, but it recognizes the options common to all programs based on libnetpbm (See Common Options .)</p>
  <h2>SEE ALSO</h2>
 <p><b><a href="/docs/linux/man/1-pamscale/">pamscale</a></b>(1), <b><a href="/docs/linux/man/1-pamcut/">pamcut</a></b>(1), <b><a href="/docs/linux/man/1-ppmtoascii/">ppmtoascii</a></b>(1), <b><a href="/docs/linux/man/1-pbmtoascii/">pbmtoascii</a></b>(1), <b><a href="/docs/linux/man/1-pbmto4425/">pbmto4425</a></b>(1), <b>ppm</b>(1)</p>
 

@@ -16,7 +16,7 @@ description: "ppmshift – shift lines of a PPM image left or right by a random 
 <p>The randomness in the image is limited before Netpbm 10.37 (December 2006) -- if you run the program twice in the same second, you may get identical output.</p>
 <p>This is an effect the author intended to use for MPEG tests. Unfortunately, this program is not useful for that - it creates too random patterns to be used for animations. Still, it might give interesting results on still images.</p>
  <h2>OPTIONS</h2>
-<p>There are no command line options defined specifically for <b>ppmshift</b>, but it recognizes the options common to all programs based on libnetpbm (See <a href="index.html#commonoptions"> <br/> Common Options</a> .)</p>
+<p>There are no command line options defined specifically for <b>ppmshift</b>, but it recognizes the options common to all programs based on libnetpbm (See Common Options .)</p>
  <h2>EXAMPLE</h2>
 <p>Check this out: Save your favorite model's picture from something like alt.binaries.pictures.supermodels (ok, or from any other picture source), convert it to ppm, and process it e.g. like this, assuming the picture is 800x600 pixels:</p>
 

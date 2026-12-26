@@ -14,7 +14,7 @@ description: "ppmtoxpm – convert a PPM image to an X11 pixmap"
 <p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
 <p><b>ppmtoxpm</b> reads a PPM image as input and produces X11 pixmap (version 3) as output. This format can be loaded by the XPM library.</p>
 <p>In the XPM output, colors may be identified by name, such as &quot;Red&quot;, or in hexadecimal, for example &quot;#FF0000&quot;. In the hexadecimal format, there may be from 1 through 4 hexadecimal digits per RGB component.</p>
-<p>By default, <b>ppmtoxpbm</b> tries to find a name for each color in the image in the <a href="libppm.html#dictionary">system color dictionary</a> , and if it finds one, uses it. If it doesn't it uses hexadecimal. You can force <b>ppmtoxpbm</b> to use hexadecimal only with the <b>-hexonly</b> option. You can specify a different color dictionary with the <b>-rgb</b> option.</p>
+<p>By default, <b>ppmtoxpbm</b> tries to find a name for each color in the image in the system color dictionary , and if it finds one, uses it. If it doesn't it uses hexadecimal. You can force <b>ppmtoxpbm</b> to use hexadecimal only with the <b>-hexonly</b> option. You can specify a different color dictionary with the <b>-rgb</b> option.</p>
 <p>When <b>ppmtoxpm</b> uses the hexadecimal format for identifying a color, it uses the one that uses the least number of hexadecimal digits that it takes to represent the maxval of the input PPM. E.g. if the maxval of the input PPM is 100, <b>ppmtoxpm</b> uses 2 digits per component, as in &quot;#FF0000&quot;.</p>
 <p>Some programs do not properly handle one-digit-per-component hexadecimal color specifiers. They see the wrong colors. To produce an XPM that such a program can handle, make sure the maxval of the input PPM is greater than 15, such as by running it through <b>pamdepth 255</b>.</p>
  <h3>Color Code Lengths - Image Size</h3>
@@ -23,7 +23,7 @@ description: "ppmtoxpm – convert a PPM image to an X11 pixmap"
 <p>There's one exception to the above: If you specify a transparency mask (the <b>-alpha</b> option, one unique color code represents &quot;transparent.&quot; This is true even if the transparency mask doesn't actually produce any transparent pixels. So subtract one from the number of possible colors if you use <b>-alpha</b>.</p>
 
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>ppmtoxpm</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>ppmtoxpm</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-name=</b><i>xpmname</i></dt> 
@@ -31,7 +31,7 @@ description: "ppmtoxpm – convert a PPM image to an X11 pixmap"
 <dt><b>-hexonly</b></dt> 
 <dd>This option says never to put color names in the XPM file, but rather to identify names by hexadecimal strings that explicitly identify RGB component intensities. This means the reader of the file need not have access to a suitable color dictionary to interpret it. <p>This option was introduced in Netpbm 10.15 (April 2003). Before that, it was the default, overridden by specifying <b>-rgb</b>.</p>  </dd> 
 <dt><b>-rgb=</b><i>rgb-textfile</i></dt> 
-<dd>This option names the file in which the color dictionary you want to use resides. By default, <b>ppmtoxpm</b> uses the <a href="libppm.html#dictionary">system color dictionary</a> , and if it cannot open that file, uses hexadecimal color specifiers. <p>This option in meaningless when you specify <b>-hexonly</b>.</p> <p>Before Netpbm 10.15 (April 2003), <b>ppmtoxpm</b> did not default to the system color dictionary. If you didn't specify <b>-rgb</b>, <b>ppmtoxpbm</b> would use only hexadecimal color specifiers.</p>  </dd> 
+<dd>This option names the file in which the color dictionary you want to use resides. By default, <b>ppmtoxpm</b> uses the system color dictionary , and if it cannot open that file, uses hexadecimal color specifiers. <p>This option in meaningless when you specify <b>-hexonly</b>.</p> <p>Before Netpbm 10.15 (April 2003), <b>ppmtoxpm</b> did not default to the system color dictionary. If you didn't specify <b>-rgb</b>, <b>ppmtoxpbm</b> would use only hexadecimal color specifiers.</p>  </dd> 
 <dt><b>-alphamask=</b><i>pgmfile</i></dt> 
 <dd>This option names a PGM file to use as a transparency (alpha) mask. The file must contain an image the same dimensions as the input image. <b>ppmtoxpm</b> marks as transparent any pixel whose position in the transparency mask image is at most half white. <p>If you don't specify <b>-alphamask</b>, <b>ppmtoxpm</b> makes all pixels in the output opaque.</p> <p><b>ppmcolormask</b> is one way to generate a transparency mask file. You might also generate it by extracting transparency information from an XPM file with the <b>-alphaout</b> option to <b>xpmtoppm</b>.</p> <p>There are similar options on other Netpbm converters that convert from formats that include transparency information too.</p>   </dd>
 </dl> <h2>SEE ALSO</h2>

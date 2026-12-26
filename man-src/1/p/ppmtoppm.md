@@ -16,7 +16,7 @@ description: "ppmtoppm – copy PPM image"
 <p>Even that is of limited usefulness because of the fact that almost any program to which you would feed the resulting PPM image could also just take the original image directly. However, sometimes you really need a true PPM image.</p>
 <p>When you know you have a PGM image and want a PPM image, <b>pgmtoppm</b> is a more general way to do that conversion. When you know you have a PBM image, use that and <b>pbmtopgm</b>.</p>
  <h2>OPTIONS</h2>
-<p>There are no command line options defined specifically for <b>ppmtoppm</b>, but it recognizes the options common to all programs based on libnetpbm (See <a href="index.html#commonoptions"> <br/> Common Options</a> .)</p>
+<p>There are no command line options defined specifically for <b>ppmtoppm</b>, but it recognizes the options common to all programs based on libnetpbm (See Common Options .)</p>
  <h2>SEE ALSO</h2>
 <p><b><a href="/docs/linux/man/1-pgmtopgm/">pgmtopgm</a></b>(1), <b><a href="/docs/linux/man/1-pamtopam/">pamtopam</a></b>(1), <b><a href="/docs/linux/man/1-pamtopnm/">pamtopnm</a></b>(1), <b><a href="/docs/linux/man/1-pgmtoppm/">pgmtoppm</a></b>(1), <b><a href="/docs/linux/man/1-pbmtopgm/">pbmtopgm</a></b>(1), <b>pbm</b>(1), <b>pgm</b>(1), <b>ppm</b>(1)</p>
  <h2>HISTORY</h2>

@@ -20,7 +20,7 @@ description: "ppmrelief – compute a relief of a PPM image"
     |  0  0 -1 |
 </pre>
  <h2>OPTIONS</h2>
-<p>There are no command line options defined specifically for <b>ppmrelief</b>, but it recognizes the options common to all programs based on libnetpbm (See <a href="index.html#commonoptions"> <br/> Common Options</a> .)</p>
+<p>There are no command line options defined specifically for <b>ppmrelief</b>, but it recognizes the options common to all programs based on libnetpbm (See Common Options .)</p>
  <h2>SEE ALSO</h2>
 <p><b>pamshadedrelief</b>(1), <b><a href="/docs/linux/man/1-pgmbentley/">pgmbentley</a></b>(1), <b><a href="/docs/linux/man/1-pgmoil/">pgmoil</a></b>(1), <b>ppm</b>(1)</p>
  <h2>AUTHOR</h2>

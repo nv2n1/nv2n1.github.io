@@ -19,7 +19,7 @@ description: "ppmtoapplevol – convert a PPM into an Apple volume label image"
  <h2>ARGUMENTS</h2>
 <p>The optional <i>ppmfile</i> argument is the name of the input file. <br/> The default is to read the input image from Standard Input.</p>
  <h2>OPTIONS</h2>
-<p>There are no command line options defined specifically for <b>ppmtoapplevol</b>, but it recognizes the options common to all programs based on libnetpbm (See <a href="index.html#commonoptions"> <br/> Common Options</a> .)</p>
+<p>There are no command line options defined specifically for <b>ppmtoapplevol</b>, but it recognizes the options common to all programs based on libnetpbm (See Common Options .)</p>
  <h2>SEE ALSO</h2>
 <p><b><a href="/docs/linux/man/1-pamfile/">pamfile</a></b>(1) <b><a href="/docs/linux/man/1-pamcut/">pamcut</a></b>(1) <b>ppm</b>(1)</p>
  <h2>HISTORY</h2>

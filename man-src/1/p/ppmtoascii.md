@@ -20,7 +20,7 @@ description: "ppmtoascii – convert a PPM image to ASCII graphics with ANSI ter
 <p><b>pbmtoascii</b> does the same thing for PBM images, with no terminal control characters (because none are needed for a strictly black and white image).</p>
 
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>ppmtoascii</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>ppmtoascii</b> recognizes the following command line options:</p>
 <p>The <b>-1x2</b> and <b>-2x4</b> options give you two alternate ways for the pixels to get mapped to characters. With <b>1x2</b>, the default, each character represents a group of 1 pixel across by 2 pixels down. With <b>-2x4</b>, each character represents 2 pixels across by 4 pixels down.</p>
  <h2>SEE ALSO</h2>
 <p><b><a href="/docs/linux/man/1-pbmtoascii/">pbmtoascii</a></b>(1) <b><a href="/docs/linux/man/1-ppmtoterm/">ppmtoterm</a></b>(1) <b>ppm</b>(1)</p>

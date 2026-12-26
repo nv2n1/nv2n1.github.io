@@ -15,7 +15,7 @@ description: "ppmtoacad – convert PPM to Autocad database or slide"
 <p><b>ppmtoacad</b> reads a PPM image as input and produces an Autocad® slide file or binary database import (.dxb) file as output. If you don't specify <i>ppmfile</i>, <b>ppmtoacad</b> takes the input from Standard Input.</p>
 <p>(Typographical note: the name of Autocad is often rendered as AutoCAD. Netpbm documentation uses standard American typography, wherein that is not a valid form of capitalization).</p>
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>ppmtoacad</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>ppmtoacad</b> recognizes the following command line options:</p>
 <p>You may abbreviate any option to its shortest unique prefix.</p>
 
 <dl> 

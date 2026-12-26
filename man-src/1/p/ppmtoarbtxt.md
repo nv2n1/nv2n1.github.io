@@ -58,7 +58,7 @@ description: "ppmtoarbtxt – generate image in arbitrary text format from PPM i
 <dt><b>#(height </b><i>format</i><b>)</b></dt> 
 <dd>Same as <b>#(width...</b>, but for the height of the image.     </dd>
 </dl> <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>ppmtoarbtxt</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>ppmtoarbtxt</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-hd</b> <i>headtmpl</i></dt> 

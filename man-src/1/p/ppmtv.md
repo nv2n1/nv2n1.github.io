@@ -15,7 +15,7 @@ description: "ppmtv – make a PPM image look like taken from an American TV"
 <p><b>ppmtv</b> reads a PPM image as input and dims every other row of image data down by the specified dim factor. This factor may be in the range of 0.0 (the alternate lines are totally black) to 1.0 (original image).</p>
 <p>This creates an effect similar to what I've once seen in the video clip 'You could be mine' by Guns'n'Roses. In the scene I'm talking about you can see John Connor on his motorbike, looking up from the water trench (?) he's standing in. While the camera pulls back, the image gets 'normal' by brightening up the alternate rows of it. I thought this would be an interesting effect to try in MPEG. I did not yet check this out, however. Try for yourself.</p>
  <h2>OPTIONS</h2>
-<p>There are no command line options defined specifically for <b>ppmtv</b>, but it recognizes the options common to all programs based on libnetpbm (See <a href="index.html#commonoptions"> <br/> Common Options</a> .)</p>
+<p>There are no command line options defined specifically for <b>ppmtv</b>, but it recognizes the options common to all programs based on libnetpbm (See Common Options .)</p>
  <h2>SEE ALSO</h2>
 <p><b>ppm</b>(1), <b><a href="/docs/linux/man/1-ppmdim/">ppmdim</a></b>(1)</p>
  <h2>AUTHOR</h2>

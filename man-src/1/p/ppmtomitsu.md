@@ -17,7 +17,7 @@ description: "ppmtomitsu – convert a PPM image to a Mitsubishi S340-10 file"
 <p>For proper results, the input maxval must be 255. Use <b>pamdepth</b> to ensure that it is.</p>
 <p>Before Netpbm 10.40 (September 2007), all Netpbm PPM programs, including <b>ppmtomitsu</b>, see a PBM image as having maxval 1, so <b>ppmtomitsu</b> does not function properly with PBM input. You can use <b>ppmtoppm</b> together with <b>pamdepth</b> to turn your PBM input into maxval 255 PPM input that <b>ppmtomitsu</b> will use properly.</p>
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>ppmtomitsu</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>ppmtomitsu</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-sharpness</b> <i>1-4</i></dt> 

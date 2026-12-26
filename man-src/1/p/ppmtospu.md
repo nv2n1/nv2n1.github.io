@@ -17,7 +17,7 @@ description: "ppmtospu – convert a PPM image to an Atari Spectrum 512 image"
 <p>The input must be 320 pixels wide by 200 pixels high. If you have an image of a different size, you can use <b>pamcut</b> or <b>pamscale</b> to force it to these dimensions.</p>
 
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>ppmtospu</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>ppmtospu</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-d0</b></dt> 

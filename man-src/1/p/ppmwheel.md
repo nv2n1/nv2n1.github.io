@@ -23,7 +23,7 @@ description: "ppmwheel – make a PPM image of a color wheel"
 <p>This is also the height and width of the output image.</p>
 
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>ppmwheel</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>ppmwheel</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-huevalue</b></dt> 

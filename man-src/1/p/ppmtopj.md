@@ -22,7 +22,7 @@ description: "ppmtopj – convert a PPM image to an HP PaintJet file"
 <pre>    ppmdither -red 2 -green 2 -blue 2
 </pre>
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>ppmtopj</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>ppmtopj</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-rle</b></dt> 
