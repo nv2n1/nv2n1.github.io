@@ -5,35 +5,61 @@ name: "pbmtonokia"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pbmtonokia/"
-description: "pbmtonokia – convert a portable bitmap to Nokia Smart Messaging Formats"
+description: "pbmtonokia – convert a PBM image to Nokia Smart Messaging Formats"
 ---
 
-<p> pbmtonokia &#8211; convert a portable bitmap to Nokia Smart Messaging Formats </p>
-<h2>SYNOPSIS</h2>
-<p> <code>pbmtonokia [options]</code> [<i>pbmfile</i>]</p>
-<h2>DESCRIPTION</h2>
-<p> Reads a portable bitmap as input. Produces a Nokia Smart Messaging (hexcode, .nok, .ngg) file as output.</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-fmt</code></dt>
-<dd> Specifies the output format (default is HEX_NOL).</dd>
-<dt>HEX_NOL</dt>
-<dd> Nokia Operator Logo as (uploadable) hexcode. Use option -net to specify network code.</dd>
-<dt>HEX_NGG</dt>
-<dd> Nokia Group Graphic as (uploadable) hexcode.</dd>
-<dt>HEX_NMP</dt>
-<dd> Nokia Picture Message as (uploadable) hexcode. Use option -txt to specify optional text message.</dd>
-<dt>NOL</dt>
-<dd> Nokia Operator Logo as .nol format. This is editable by the Group-Graphic Editor from Kessler Wireless Design (<a rel="nofollow" href="http://www.kessler-design.com">www.kessler-design.com</a>)</dd>
-<dt>NGG</dt>
-<dd> Nokia Group Graphic as .ngg format. This is editable by the Group-Graphic Editor from Kessler Wireless Design (<a rel="nofollow" href="http://www.kessler-design.com">www.kessler-design.com</a>)</dd>
-<dt><code>-net</code></dt>
-<dd> Specifies the 6 hex-digit operator network code for Operator Logos (Default is 62F210 = D1,Germany).</dd>
-<dt><code>-txt</code></dt>
-<dd> Specifies the text message for Picture Messages. Default is no text message.</dd></dl>
-<h2>LIMITATIONS</h2>
-<p> Currently limited to rows&lt;=255 and columns&lt;=255. Supports only b/w graphics, not animated.</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/5-pbm/">pbm</a></code>(5), <code>Nokia Smart Messaging Specification (<a rel="nofollow" href="http://forum.nokia.com)">http://forum.nokia.com)</a></code></p>
-<h2>AUTHOR</h2>
-<p> Copyright (C) 2001 Tim Ruehsen &lt;tim.ruehsen [at] openmediasystem.de&gt;. </p>
+<p>pbmtonokia – convert a PBM image to Nokia Smart Messaging Formats</p>
+ <h2>SYNOPSIS</h2>
+<pre><code>pbmtonokia [ -fmt
+  
+   {
+  
+   HEX_NOL,
+  
+   HEX_NGG,
+  
+   HEX_NPM,
+  
+   NOL,
+  
+   NGG,
+  
+   NPM
+  
+   } ] [-net networkcode] [-txt text]
+    [pbmfile]</code></pre><h2>DESCRIPTION</h2>
+<p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
+<p><b>pbmtonokia</b> reads a PBM image as input and produces a Nokia Smart Messaging (hexcode, .ngg, .nol, .npm) file as output.</p>
+ <h2>OPTIONS</h2>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pbmtonokia</b> recognizes the following command line options:</p>
+
+<dl> 
+<dt><b>-fmt</b></dt> 
+<dd>Specifies the output format (default is HEX_NOL).   </dd> 
+<dt><b>HEX_NOL</b></dt> 
+<dd>Nokia Operator Logo as (uploadable) hexcode. Use option -net to specify network code.  </dd> 
+<dt><b>HEX_NGG</b></dt> 
+<dd>Nokia Group Graphic as (uploadable) hexcode.  </dd> 
+<dt><b>HEX_NPM</b></dt> 
+<dd>Nokia Picture Message as (uploadable) hexcode. Use option <b>-txt</b> to specify an optional text message.  </dd> 
+<dt><b>NOL</b></dt> 
+<dd>Nokia Operator Logo as .nol format. This is editable by the Group-Graphic Editor from Kessler Wireless Design ( <a href="http://www.kessler-design.com">www.kessler-design.com</a> )  </dd> 
+<dt><b>NGG</b></dt> 
+<dd>Nokia Group Graphic as .ngg format. This is editable by the Group-Graphic Editor from Kessler Wireless Design ( <a href="http://www.kessler-design.com">www.kessler-design.com</a> )  </dd> 
+<dt><b>NPM</b></dt> 
+<dd>Nokia Picture Message as .npm format. This is editable by the Picture-Message Editor from Kessler Wireless Design ( <a href="http://www.kessler-design.com">www.kessler-design.com</a> ) <p>This option was new in Netpbm 10.36 (October 2006).</p>    </dd> 
+<dt><b>-net</b></dt> 
+<dd>Specifies the 6 hex-digit operator network code for Operator Logos (Default is 62F210 = D1,Germany).  </dd> 
+<dt><b>-txt</b></dt> 
+<dd>Specifies the text message for Picture Messages. The maximum size text message allowed by the format is 120 characters. <p>Default is no text message.</p>    </dd>
+</dl> <h2>LIMITATIONS</h2>
+<p>This program currently accepts all PBM images with up to 255 rows or up to 255 columns. (Valid Nokia Group Graphics or Operator Logos can be 72 columns by 14 rows and 78 columns by 21 rows; valid Nokia Picture Messages are 72 columns by 28 rows.) This program generates black and white graphics, not animated.</p>
+ <h2>SEE ALSO</h2>
+<ul> <li><b>pbm</b>(1),  </li> <li><b></b> http://www.kessler-design.com/wireless/samples.html&quot; (1)  </li> <li><a href="http://www.gnokii.org">Gnokii</a>    </li>
+</ul> <h2>AUTHOR</h2>
+<p>Copyright (C) 2001 Tim Ruehsen &lt;<i>tim.ruehsen@openmediasystem.de</i>&gt;.</p> <h2>DOCUMENT SOURCE</h2>
+<p>This manual page was generated by the Netpbm tool 'makeman' from HTML source. The master documentation is at</p>
+<dl> 
+ 
+<dd><b>http://netpbm.sourceforge.net/doc/pbmtonokia.html</b></dd>
+</dl>

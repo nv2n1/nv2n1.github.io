@@ -5,33 +5,41 @@ name: "pbmtolj"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pbmtolj/"
-description: "pbmtolj – convert a portable bitmap into HP LaserJet format"
+description: "pbmtolj – convert a PBM image to HP LaserJet format"
 ---
 
-<p> pbmtolj &#8211; convert a portable bitmap into HP LaserJet format</p>
-<h2>SYNOPSIS</h2>
-<p> <code>pbmtolj</code> [<code>-resolution</code> <i>N</i>] [<code>-float</code>] [<code>-noreset</code>] [<code>-packbits</code>] [<code>-delta</code>] [<code>-compress</code>] [<i>pbmfile</i>] [<code>-copies</code> <i>N</i>] </p>
-<h2>DESCRIPTION</h2>
-<p> Reads a PBM image as input. Produces HP LaserJet data as output. </p>
-<p> Note that there is no ljtopbm tool. </p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-resolution</code></dt>
-<dd> Specifies the resolution of the output device, in dpi. Typical values are 75, 100, 150, 300, and 600. The default is 75.</dd>
-<dt><code>-float</code></dt>
-<dd> Suppresses positioning information. The default is to write the sequence <i>ESC &amp; l 0 E</i> to the output file.</dd>
-<dt><code>-noreset</code></dt>
-<dd> Prevents pbmtolj from writing the reset sequences to the beginning and end of the output file.</dd>
-<dt><code>-packbits</code></dt>
-<dd> Enables use of TIFF packbits compression.</dd>
-<dt><code>-delta</code></dt>
-<dd> Enables use of delta-between-rows compression.</dd>
-<dt><code>-compress</code></dt>
-<dd> Enables use of both TIFF packbits, and delta-between-rows compression.</dd>
-<dt><code>-copies</code></dt>
-<dd> Specifies the the number of copies. The default is 1. This option controls the &quot;number of copies&quot; printer control; <code>pbmtolj</code> generates only one copy of the image.</dd></dl>
-<p> All flags can be abbreviated to their shortest unique prefix. </p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/5-pbm/">pbm</a></code>(5) </p>
-<h2>AUTHOR</h2>
-<p> Copyright (C) 1988 by Jef Poskanzer and Michael Haberler. <code>-float</code> and <code>-noreset</code> options added by Wim Lewis. <code>-delta, -packbits,</code> and <code>-compress</code> options added by Dave Platt. </p>
+<p>pbmtolj – convert a PBM image to HP LaserJet format</p>
+ <h2>SYNOPSIS</h2>
+<p>pbmtolj [-resolution N] [-float] [-noreset] [-packbits] [-delta] [-compress] [pbmfile] [-copies N]</p><p>You can abbreviate any option to its shortest unique prefix.</p><h2>DESCRIPTION</h2>
+<p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
+<p><b>pbmtolj</b> reads a PBM image as input and produces HP LaserJet data as output. You can send this data to a LaserJet or DeskJet printer (at least some of them).</p>
+<p>Each pixel in the input PBM image becomes one dot in the printed output. Therefore, you must make sure the width and height of the input are appropriate for the print resolution you choose and the print area you want. E.g. if you print at 300 dpi and want the image to print as 8 inches by 10, you must supply a PBM that is 2400 pixels wide by 3000 pixels high. You can adjust the size of the input with <b>pamscale</b>, <b>pamstretch</b>, <b>pbmreduce</b>, or <b>pamenlarge</b>.</p>
+<p>The input may be a multi-image PBM stream. Each input image becomes a page of output. But before Netpbm 10.28 (June 2005), images after the first one are ignored.</p>
+<p>Note that there is no ljtopbm tool.</p>
+ <h2>OPTIONS</h2>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pbmtolj</b> recognizes the following command line options:</p>
+
+<dl> 
+<dt><b>-resolution</b></dt> 
+<dd>Specifies the resolution of the output device, in dpi. Another way to look at this is as a declaration of the resolution of the input image (PBM images don't have inherent resolution). Typical values are 75, 100, 150, 300, and 600. The default is 75.  </dd> 
+<dt><b>-float</b></dt> 
+<dd>Suppresses positioning commands. By default, <b>pbmtolj</b> places the sequence <i>ESC &amp; l 0 E</i> in the output, which means to force the top margin to zero. With <b>-float</b>, <b>pbmtolj</b> omits that command.  </dd> 
+<dt><b>-noreset</b></dt> 
+<dd>Prevents pbmtolj from writing the reset sequences to the beginning and end of the output file.  </dd> 
+<dt><b>-packbits</b></dt> 
+<dd>Enables use of TIFF packbits compression.  </dd> 
+<dt><b>-delta</b></dt> 
+<dd>Enables use of delta-between-rows compression.  </dd> 
+<dt><b>-compress</b></dt> 
+<dd>Enables use of both TIFF packbits, and delta-between-rows compression.  </dd> 
+<dt><b>-copies</b></dt> 
+<dd>Specifies the number of copies. The default is 1. This option controls the &quot;number of copies&quot; printer control; <b>pbmtolj</b> generates only one copy of the image.    </dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b><b>pnmtopclxl</b></b>(1), <b><b>ppmtolj</b></b>(1), <b><b>pjtoppm</b></b>(1), <b><b>ppmtopj</b></b>(1), <b><b>ppmtopjxl</b></b>(1), <b><b>thinkjettopbm</b></b>(1), <b>pbm</b>(1)</p>
+ <h2>AUTHOR</h2>
+<p>Copyright (C) 1988 by Jef Poskanzer and Michael Haberler. <b>-float</b> and <b>-noreset</b> options added by Wim Lewis. <b>-delta</b>, <b>-packbits</b>, and <b>-compress</b> options added by Dave Platt.</p> <h2>DOCUMENT SOURCE</h2>
+<p>This manual page was generated by the Netpbm tool 'makeman' from HTML source. The master documentation is at</p>
+<dl> 
+ 
+<dd><b>http://netpbm.sourceforge.net/doc/pbmtolj.html</b></dd>
+</dl>

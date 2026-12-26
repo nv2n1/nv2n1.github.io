@@ -8744,35 +8744,35 @@
 {"id": 299797, "section": "1", "name": "pbmtoepsi", "url": "/docs/linux/man/1-pbmtoepsi/", "title": "pbmtoepsi(1)", "description": "pbmtoepsi – convert a PBM image to an encapsulated PostScript style preview bitmap"}
 {"id": 299798, "section": "1", "name": "pbmtoepson", "url": "/docs/linux/man/1-pbmtoepson/", "title": "pbmtoepson(1)", "description": "pbmtoepson – convert a PBM image into Epson printer graphics"}
 {"id": 299799, "section": "1", "name": "pbmtoescp2", "url": "/docs/linux/man/1-pbmtoescp2/", "title": "pbmtoescp2(1)", "description": "pbmtoescp2 – convert a PBM image to a ESC/P2 printer file"}
-{"id": 299800, "section": "1", "name": "pbmtog3", "url": "/docs/linux/man/1-pbmtog3/", "title": "pbmtog3(1)", "description": "pbmtog3 – convert a portable bitmap into a Group 3 fax file"}
-{"id": 299801, "section": "1", "name": "pbmtogem", "url": "/docs/linux/man/1-pbmtogem/", "title": "pbmtogem(1)", "description": "pbmtogem – convert a portable bitmap into a GEM .img file"}
-{"id": 299802, "section": "1", "name": "pbmtogo", "url": "/docs/linux/man/1-pbmtogo/", "title": "pbmtogo(1)", "description": "pbmtogo – convert a portable bitmap into compressed GraphOn graphics"}
+{"id": 299800, "section": "1", "name": "pbmtog3", "url": "/docs/linux/man/1-pbmtog3/", "title": "pbmtog3(1)", "description": "pbmtog3 – convert a PBM image into a Group 3 MH fax file"}
+{"id": 299801, "section": "1", "name": "pbmtogem", "url": "/docs/linux/man/1-pbmtogem/", "title": "pbmtogem(1)", "description": "pbmtogem – convert a PBM image into a GEM .img file"}
+{"id": 299802, "section": "1", "name": "pbmtogo", "url": "/docs/linux/man/1-pbmtogo/", "title": "pbmtogo(1)", "description": "pbmtogo – convert a PBM image into compressed GraphOn graphics"}
 {"id": 299803, "section": "1", "name": "pbmtoibm23xx", "url": "/docs/linux/man/1-pbmtoibm23xx/", "title": "pbmtoibm23xx(1)", "description": "pbmtoibm23xx – convert a PBM image to IBM 23XX printer stream"}
-{"id": 299804, "section": "1", "name": "pbmtoicon", "url": "/docs/linux/man/1-pbmtoicon/", "title": "pbmtoicon(1)", "description": "pbmtoicon – convert a portable bitmap into a Sun icon"}
+{"id": 299804, "section": "1", "name": "pbmtoicon", "url": "/docs/linux/man/1-pbmtoicon/", "title": "pbmtoicon(1)", "description": "pbmtoicon – replaced by pbmtosunicon"}
 {"id": 299805, "section": "1", "name": "pbmtojbg", "url": "/docs/linux/man/1-pbmtojbg/", "title": "pbmtojbg(1)", "description": "pbmtojbg – portable bitmap to JBIG1 file converter"}
-{"id": 299806, "section": "1", "name": "pbmtolj", "url": "/docs/linux/man/1-pbmtolj/", "title": "pbmtolj(1)", "description": "pbmtolj – convert a portable bitmap into HP LaserJet format"}
+{"id": 299806, "section": "1", "name": "pbmtolj", "url": "/docs/linux/man/1-pbmtolj/", "title": "pbmtolj(1)", "description": "pbmtolj – convert a PBM image to HP LaserJet format"}
 {"id": 299807, "section": "1", "name": "pbmtoln03", "url": "/docs/linux/man/1-pbmtoln03/", "title": "pbmtoln03(1)", "description": "pbmtoln03 – convert PBM image to DEC LN03+ Sixel output"}
 {"id": 299808, "section": "1", "name": "pbmtolps", "url": "/docs/linux/man/1-pbmtolps/", "title": "pbmtolps(1)", "description": "pbmtolps – convert PBM image to PostScript"}
-{"id": 299809, "section": "1", "name": "pbmtomacp", "url": "/docs/linux/man/1-pbmtomacp/", "title": "pbmtomacp(1)", "description": "pbmtomacp – convert a portable bitmap into a MacPaint file"}
+{"id": 299809, "section": "1", "name": "pbmtomacp", "url": "/docs/linux/man/1-pbmtomacp/", "title": "pbmtomacp(1)", "description": "pbmtomacp – convert a PBM image to a MacPaint file"}
 {"id": 299810, "section": "1", "name": "pbmtomatrixorbital", "url": "/docs/linux/man/1-pbmtomatrixorbital/", "title": "pbmtomatrixorbital(1)", "description": "pbmtomatrixorbital – convert a PBM image to a Matrix Orbital LCD image"}
-{"id": 299811, "section": "1", "name": "pbmtomda", "url": "/docs/linux/man/1-pbmtomda/", "title": "pbmtomda(1)", "description": "pbmtomda – convert a portable bitmap to a Microdesign .mda"}
-{"id": 299812, "section": "1", "name": "pbmtomgr", "url": "/docs/linux/man/1-pbmtomgr/", "title": "pbmtomgr(1)", "description": "pbmtomgr – convert a portable bitmap into a MGR bitmap"}
+{"id": 299811, "section": "1", "name": "pbmtomda", "url": "/docs/linux/man/1-pbmtomda/", "title": "pbmtomda(1)", "description": "pbmtomda – convert a PBM image to a Microdesign .mda"}
+{"id": 299812, "section": "1", "name": "pbmtomgr", "url": "/docs/linux/man/1-pbmtomgr/", "title": "pbmtomgr(1)", "description": "pbmtomgr – convert a PBM image into a MGR bitmap"}
 {"id": 299813, "section": "1", "name": "pbmtomrf", "url": "/docs/linux/man/1-pbmtomrf/", "title": "pbmtomrf(1)", "description": "pbmtomrf – convert a PBM format image to MRF"}
-{"id": 299814, "section": "1", "name": "pbmtonokia", "url": "/docs/linux/man/1-pbmtonokia/", "title": "pbmtonokia(1)", "description": "pbmtonokia – convert a portable bitmap to Nokia Smart Messaging Formats"}
-{"id": 299815, "section": "1", "name": "pbmtopgm", "url": "/docs/linux/man/1-pbmtopgm/", "title": "pbmtopgm(1)", "description": "pbmtopgm – convert portable bitmap to portable graymap by averaging areas"}
-{"id": 299816, "section": "1", "name": "pbmtopi3", "url": "/docs/linux/man/1-pbmtopi3/", "title": "pbmtopi3(1)", "description": "pbmtopi3 – convert a portable bitmap into an Atari Degas .pi3 file"}
+{"id": 299814, "section": "1", "name": "pbmtonokia", "url": "/docs/linux/man/1-pbmtonokia/", "title": "pbmtonokia(1)", "description": "pbmtonokia – convert a PBM image to Nokia Smart Messaging Formats"}
+{"id": 299815, "section": "1", "name": "pbmtopgm", "url": "/docs/linux/man/1-pbmtopgm/", "title": "pbmtopgm(1)", "description": "pbmtopgm – convert PBM image to PGM by averaging areas"}
+{"id": 299816, "section": "1", "name": "pbmtopi3", "url": "/docs/linux/man/1-pbmtopi3/", "title": "pbmtopi3(1)", "description": "pbmtopi3 – convert a PBM image into an Atari Degas .pi3 file"}
 {"id": 299817, "section": "1", "name": "pbmtopk", "url": "/docs/linux/man/1-pbmtopk/", "title": "pbmtopk(1)", "description": "pbmtopk – convert a PBM image into a packed (PK) format font"}
-{"id": 299818, "section": "1", "name": "pbmtoplot", "url": "/docs/linux/man/1-pbmtoplot/", "title": "pbmtoplot(1)", "description": "pbmtoplot – convert a portable bitmap into a Unix"}
+{"id": 299818, "section": "1", "name": "pbmtoplot", "url": "/docs/linux/man/1-pbmtoplot/", "title": "pbmtoplot(1)", "description": "pbmtoplot – convert a PBM image into a Unix 'plot' file"}
 {"id": 299819, "section": "1", "name": "pbmtoppa", "url": "/docs/linux/man/1-pbmtoppa/", "title": "pbmtoppa(1)", "description": "pbmtoppa – convert PBM image to HP Printer Performance Architecture (PPA)"}
 {"id": 299820, "section": "1", "name": "pbmtopsg3", "url": "/docs/linux/man/1-pbmtopsg3/", "title": "pbmtopsg3(1)", "description": "pbmtopsg3 – convert PBM images to Postscript with G3 fax compression"}
-{"id": 299821, "section": "1", "name": "pbmtoptx", "url": "/docs/linux/man/1-pbmtoptx/", "title": "pbmtoptx(1)", "description": "pbmtoptx – convert a portable bitmap into Printronix printer graphics"}
+{"id": 299821, "section": "1", "name": "pbmtoptx", "url": "/docs/linux/man/1-pbmtoptx/", "title": "pbmtoptx(1)", "description": "pbmtoptx – convert a PBM image into Printronix printer graphics"}
 {"id": 299822, "section": "1", "name": "pbmtosunicon", "url": "/docs/linux/man/1-pbmtosunicon/", "title": "pbmtosunicon(1)", "description": "pbmtosunicon – convert a PBM image into a Sun icon"}
-{"id": 299823, "section": "1", "name": "pbmtowbmp", "url": "/docs/linux/man/1-pbmtowbmp/", "title": "pbmtowbmp(1)", "description": "pbmtowbmp – convert a portable bitmap to a wireless bitmap (wbmp) file"}
-{"id": 299824, "section": "1", "name": "pbmtox10bm", "url": "/docs/linux/man/1-pbmtox10bm/", "title": "pbmtox10bm(1)", "description": "pbmtox10bm – convert a portable bitmap into an X10 bitmap"}
-{"id": 299825, "section": "1", "name": "pbmtoxbm", "url": "/docs/linux/man/1-pbmtoxbm/", "title": "pbmtoxbm(1)", "description": "pbmtoxbm – convert a portable bitmap into an X11 bitmap"}
-{"id": 299826, "section": "1", "name": "pbmtoybm", "url": "/docs/linux/man/1-pbmtoybm/", "title": "pbmtoybm(1)", "description": "pbmtoybm – convert a portable bitmap into a Bennet Yee \"face\" file"}
-{"id": 299827, "section": "1", "name": "pbmtozinc", "url": "/docs/linux/man/1-pbmtozinc/", "title": "pbmtozinc(1)", "description": "pbmtozinc – convert a portable bitmap into a Zinc bitmap"}
-{"id": 299828, "section": "1", "name": "pbmupc", "url": "/docs/linux/man/1-pbmupc/", "title": "pbmupc(1)", "description": "pbmupc – create a Universal Product Code bitmap"}
+{"id": 299823, "section": "1", "name": "pbmtowbmp", "url": "/docs/linux/man/1-pbmtowbmp/", "title": "pbmtowbmp(1)", "description": "pbmtowbmp – convert a PBM image to a wireless bitmap (wbmp) file"}
+{"id": 299824, "section": "1", "name": "pbmtox10bm", "url": "/docs/linux/man/1-pbmtox10bm/", "title": "pbmtox10bm(1)", "description": "pbmtox10bm – replaced by pbmtoxbm"}
+{"id": 299825, "section": "1", "name": "pbmtoxbm", "url": "/docs/linux/man/1-pbmtoxbm/", "title": "pbmtoxbm(1)", "description": "pbmtoxbm – convert a PBM image to an X11 bitmap"}
+{"id": 299826, "section": "1", "name": "pbmtoybm", "url": "/docs/linux/man/1-pbmtoybm/", "title": "pbmtoybm(1)", "description": "pbmtoybm – convert a PBM image into a Bennet Yee \"face\" file"}
+{"id": 299827, "section": "1", "name": "pbmtozinc", "url": "/docs/linux/man/1-pbmtozinc/", "title": "pbmtozinc(1)", "description": "pbmtozinc – convert a PBM image into a Zinc bitmap"}
+{"id": 299828, "section": "1", "name": "pbmupc", "url": "/docs/linux/man/1-pbmupc/", "title": "pbmupc(1)", "description": "pbmupc – create a Universal Product Code PBM image"}
 {"id": 299829, "section": "1", "name": "pbs", "url": "/docs/linux/man/1-pbs/", "title": "pbs(1)", "description": ""}
 {"id": 299830, "section": "1", "name": "pbsdsh", "url": "/docs/linux/man/1-pbsdsh/", "title": "pbsdsh(1)", "description": "pbsdsh – distribute task to nodes under pbs"}
 {"id": 299831, "section": "1", "name": "pbzip2", "url": "/docs/linux/man/1-pbzip2/", "title": "pbzip2(1)", "description": "pbzip2 – parallel bzip2 file compressor, v1.1.10"}
@@ -8807,7 +8807,7 @@
 {"id": 299860, "section": "1", "name": "pcsc-spy", "url": "/docs/linux/man/1-pcsc-spy/", "title": "pcsc-spy(1)", "description": "pcsc-spy – A PC/SC spy command"}
 {"id": 299861, "section": "1", "name": "pcsc_scan", "url": "/docs/linux/man/1-pcsc_scan/", "title": "pcsc_scan(1)", "description": "pcsc_scan – regularly scans every PC/SC readers connected to the host"}
 {"id": 299862, "section": "1", "name": "pct2rgb", "url": "/docs/linux/man/1-pct2rgb/", "title": "pct2rgb(1)", "description": "pct2rgb – pct2rgb.py Convert an 8bit paletted image to 24bit RGB"}
-{"id": 299863, "section": "1", "name": "pcxtoppm", "url": "/docs/linux/man/1-pcxtoppm/", "title": "pcxtoppm(1)", "description": "pcxtoppm – convert a PCX file into a portable pixmap"}
+{"id": 299863, "section": "1", "name": "pcxtoppm", "url": "/docs/linux/man/1-pcxtoppm/", "title": "pcxtoppm(1)", "description": "pcxtoppm – convert a PCX file into a PPM image"}
 {"id": 299864, "section": "1", "name": "pdb", "url": "/docs/linux/man/1-pdb/", "title": "pdb(1)", "description": "pdb2.7 – the Python debugger"}
 {"id": 299865, "section": "1", "name": "pdb2-7", "url": "/docs/linux/man/1-pdb2-7/", "title": "pdb2-7(1)", "description": "pdb2.7 – the Python debugger"}
 {"id": 299866, "section": "1", "name": "pdb2", "url": "/docs/linux/man/1-pdb2/", "title": "pdb2(1)", "description": "pdb2.7 – the Python debugger"}
@@ -9173,11 +9173,11 @@
 {"id": 300226, "section": "1", "name": "pfb2pfa", "url": "/docs/linux/man/1-pfb2pfa/", "title": "pfb2pfa(1)", "description": ""}
 {"id": 300227, "section": "1", "name": "pfb2t1c", "url": "/docs/linux/man/1-pfb2t1c/", "title": "pfb2t1c(1)", "description": "pfb2t1c – convert from binary PostScript Type1 into compressible .t1c t1c2pfb – convert from compressible .t1c to binary PostScript Type1"}
 {"id": 300228, "section": "1", "name": "pfbtopfa", "url": "/docs/linux/man/1-pfbtopfa/", "title": "pfbtopfa(1)", "description": "pfbtopfa – Convert Postscript .pfb fonts to .pfa format using ghostscript"}
-{"id": 300229, "section": "1", "name": "pfbtops", "url": "/docs/linux/man/1-pfbtops/", "title": "pfbtops(1)", "description": "pfbtops – translate Printer Font Binary files to PostScript ASCII"}
+{"id": 300229, "section": "1", "name": "pfbtops", "url": "/docs/linux/man/1-pfbtops/", "title": "pfbtops(1)", "description": "pfbtops – translate PostScript Printer Font Binary files to Printer Font ASCII"}
 {"id": 300230, "section": "1", "name": "pfc", "url": "/docs/linux/man/1-pfc/", "title": "pfc(1)", "description": "pfc – active precompiled filters generator"}
 {"id": 300231, "section": "1", "name": "pfcat", "url": "/docs/linux/man/1-pfcat/", "title": "pfcat(1)", "description": "pfcat – grep out function definitions from perlfunc"}
 {"id": 300232, "section": "1", "name": "pflogsumm", "url": "/docs/linux/man/1-pflogsumm/", "title": "pflogsumm(1)", "description": ""}
-{"id": 300233, "section": "1", "name": "pfmtopam", "url": "/docs/linux/man/1-pfmtopam/", "title": "pfmtopam(1)", "description": "pamtopfm – Convert PFM (Portable Float Map) image to Netpbm format"}
+{"id": 300233, "section": "1", "name": "pfmtopam", "url": "/docs/linux/man/1-pfmtopam/", "title": "pfmtopam(1)", "description": "pfmtopam – Convert PFM (Portable Float Map) image to Netpbm format"}
 {"id": 300234, "section": "1", "name": "pfrom", "url": "/docs/linux/man/1-pfrom/", "title": "pfrom(1)", "description": "pfrom – fetch a list of the current mail via POP"}
 {"id": 300235, "section": "1", "name": "pftp", "url": "/docs/linux/man/1-pftp/", "title": "pftp(1)", "description": "ftp – Internet file transfer program"}
 {"id": 300236, "section": "1", "name": "pfunc", "url": "/docs/linux/man/1-pfunc/", "title": "pfunc(1)", "description": "pfunc – grep for perl functions"}
@@ -9201,12 +9201,12 @@
 {"id": 300254, "section": "1", "name": "pgbench", "url": "/docs/linux/man/1-pgbench/", "title": "pgbench(1)", "description": "pgbench – run a benchmark test on PostgreSQL"}
 {"id": 300255, "section": "1", "name": "pgcenter", "url": "/docs/linux/man/1-pgcenter/", "title": "pgcenter(1)", "description": "pgcenter – is the PostgreSQL administration console with top-like monitoring."}
 {"id": 300256, "section": "1", "name": "pgmabel", "url": "/docs/linux/man/1-pgmabel/", "title": "pgmabel(1)", "description": "pgmabel – create cross section using Abel Integration for Deconvolution"}
-{"id": 300257, "section": "1", "name": "pgmbentley", "url": "/docs/linux/man/1-pgmbentley/", "title": "pgmbentley(1)", "description": "pgmbentley – Bentleyize a portable graymap"}
+{"id": 300257, "section": "1", "name": "pgmbentley", "url": "/docs/linux/man/1-pgmbentley/", "title": "pgmbentley(1)", "description": "pgmbentley – Bentleyize a PGM image"}
 {"id": 300258, "section": "1", "name": "pgmcrater", "url": "/docs/linux/man/1-pgmcrater/", "title": "pgmcrater(1)", "description": "pgmcrater – create cratered terrain by fractal forgery"}
 {"id": 300259, "section": "1", "name": "pgmdeshadow", "url": "/docs/linux/man/1-pgmdeshadow/", "title": "pgmdeshadow(1)", "description": "pgmdeshadow – Deshadow a PGM image"}
-{"id": 300260, "section": "1", "name": "pgmedge", "url": "/docs/linux/man/1-pgmedge/", "title": "pgmedge(1)", "description": "pgmedge – edge-detect a portable graymap"}
-{"id": 300261, "section": "1", "name": "pgmenhance", "url": "/docs/linux/man/1-pgmenhance/", "title": "pgmenhance(1)", "description": "pgmenhance – edge-enhance a portable graymap"}
-{"id": 300262, "section": "1", "name": "pgmhist", "url": "/docs/linux/man/1-pgmhist/", "title": "pgmhist(1)", "description": "pgmhist – print a histogram of the values in a portable graymap"}
+{"id": 300260, "section": "1", "name": "pgmedge", "url": "/docs/linux/man/1-pgmedge/", "title": "pgmedge(1)", "description": "pgmedge – replaced by pamedge"}
+{"id": 300261, "section": "1", "name": "pgmenhance", "url": "/docs/linux/man/1-pgmenhance/", "title": "pgmenhance(1)", "description": "pgmenhance – edge-enhance a PGM image"}
+{"id": 300262, "section": "1", "name": "pgmhist", "url": "/docs/linux/man/1-pgmhist/", "title": "pgmhist(1)", "description": "pgmhist – print a histogram of the values in a PGM image"}
 {"id": 300263, "section": "1", "name": "pgmkernel", "url": "/docs/linux/man/1-pgmkernel/", "title": "pgmkernel(1)", "description": "pgmkernel – generate a convolution kernel"}
 {"id": 300264, "section": "1", "name": "pgmmake", "url": "/docs/linux/man/1-pgmmake/", "title": "pgmmake(1)", "description": "pgmmake – create a PGM image of a specified gray level and dimensions"}
 {"id": 300265, "section": "1", "name": "pgmmedian", "url": "/docs/linux/man/1-pgmmedian/", "title": "pgmmedian(1)", "description": "pgmmedian – apply a median filter to a PGM file"}
