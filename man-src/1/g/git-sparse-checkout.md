@@ -5,104 +5,114 @@ name: "git-sparse-checkout"
 section: "1"
 letter: "g"
 url: "/docs/linux/man/1-git-sparse-checkout/"
-description: "git-sparse-checkout – Initialize and modify the sparse-checkout configuration, which reduces the checkout to a set of paths given by a list of patterns."
+description: "git-sparse-checkout – Reduce your working tree to a subset of tracked files"
 ---
 
-<p> git-sparse-checkout &#8211; Initialize and modify the sparse-checkout configuration, which reduces the checkout to a set of paths given by a list of patterns. </p>
-<h2>SYNOPSIS</h2>
-<pre>
-<i>git sparse-checkout &lt;subcommand&gt; [options]</i>
-</pre>
-<h2>DESCRIPTION</h2>
-<p> Initialize and modify the sparse-checkout configuration, which reduces the checkout to a set of paths given by a list of patterns. </p>
-<p> THIS COMMAND IS EXPERIMENTAL. ITS BEHAVIOR, AND THE BEHAVIOR OF OTHER COMMANDS IN THE PRESENCE OF SPARSE-CHECKOUTS, WILL LIKELY CHANGE IN THE FUTURE.</p>
-<h2>COMMANDS</h2>
-<p> <i>list</i></p>
-<dl>
-<dd> Describe the patterns in the sparse-checkout file.</dd></dl>
-<p> <i>init</i></p>
-<dl>
-<dd> Enable the <code>core.sparseCheckout</code> setting. If the sparse-checkout file does not exist, then populate it with patterns that match every file in the root directory and no other directories, then will remove all directories tracked by Git. Add patterns to the sparse-checkout file to repopulate the working directory. </dd>
-<p> To avoid interfering with other worktrees, it first enables the <code>extensions.worktreeConfig</code> setting and makes sure to set the <code>core.sparseCheckout</code> setting in the worktree-specific config file. </p>
-<p> When <code>--cone</code> is provided, the <code>core.sparseCheckoutCone</code> setting is also set, allowing for better performance with a limited set of patterns (see <i>CONE PATTERN SET</i> below). </p>
-<p> Use the <code>--[no-]sparse-index</code> option to toggle the use of the sparse index format. This reduces the size of the index to be more closely aligned with your sparse-checkout definition. This can have significant performance advantages for commands such as <code>git status</code> or <code>git add</code>. This feature is still experimental. Some commands might be slower with a sparse index until they are properly integrated with the feature. </p>
-<p> <code>WARNING:</code> Using a sparse index requires modifying the index in a way that is not completely understood by external tools. If you have trouble with this compatibility, then run <code>git sparse-checkout init --no-sparse-index</code> to rewrite your index to not be sparse. Older versions of Git will not understand the sparse directory entries index extension and may fail to interact with your repository until it is disabled.</dl>
-<p> <i>set</i></p>
-<dl>
-<dd> Write a set of patterns to the sparse-checkout file, as given as a list of arguments following the <i>set</i> subcommand. Update the working directory to match the new patterns. Enable the core.sparseCheckout config setting if it is not already enabled. </dd>
-<p> When the <code>--stdin</code> option is provided, the patterns are read from standard in as a newline-delimited list instead of from the arguments. </p>
-<p> When <code>core.sparseCheckoutCone</code> is enabled, the input list is considered a list of directories instead of sparse-checkout patterns. The command writes patterns to the sparse-checkout file to include all files contained in those directories (recursively) as well as files that are siblings of ancestor directories. The input format matches the output of <code>git ls-tree --name-only</code>. This includes interpreting pathnames that begin with a double quote (&quot;) as C-style quoted strings.</dl>
-<p> <i>add</i></p>
-<dl>
-<dd> Update the sparse-checkout file to include additional patterns. By default, these patterns are read from the command-line arguments, but they can be read from stdin using the <code>--stdin</code> option. When <code>core.sparseCheckoutCone</code> is enabled, the given patterns are interpreted as directory names as in the <i>set</i> subcommand.</dd></dl>
-<p> <i>reapply</i></p>
-<dl>
-<dd> Reapply the sparsity pattern rules to paths in the working tree. Commands like merge or rebase can materialize paths to do their work (e.g. in order to show you a conflict), and other sparse-checkout commands might fail to sparsify an individual file (e.g. because it has unstaged changes or conflicts). In such cases, it can make sense to run <code>git sparse-checkout reapply</code> later after cleaning up affected paths (e.g. resolving conflicts, undoing or committing changes, etc.).</dd></dl>
-<p> <i>disable</i></p>
-<dl>
-<dd> Disable the <code>core.sparseCheckout</code> config setting, and restore the working directory to include all files. Leaves the sparse-checkout file intact so a later <i>git sparse-checkout init</i> command may return the working directory to the same state.</dd></dl>
-<h2>SPARSE CHECKOUT</h2>
-<p> &quot;Sparse checkout&quot; allows populating the working directory sparsely. It uses the skip-worktree bit (see <code><a href="/docs/linux/man/1-git-update-index/">git-update-index</a></code>(1)) to tell Git whether a file in the working directory is worth looking at. If the skip-worktree bit is set, then the file is ignored in the working directory. Git will not populate the contents of those files, which makes a sparse checkout helpful when working in a repository with many files, but only a few are important to the current user. </p>
-<p> The <code>$GIT_DIR/info/sparse-checkout</code> file is used to define the skip-worktree reference bitmap. When Git updates the working directory, it updates the skip-worktree bits in the index based on this file. The files matching the patterns in the file will appear in the working directory, and the rest will not. </p>
-<p> To enable the sparse-checkout feature, run <code>git sparse-checkout init</code> to initialize a simple sparse-checkout file and enable the <code>core.sparseCheckout</code> config setting. Then, run <code>git sparse-checkout set</code> to modify the patterns in the sparse-checkout file. </p>
-<p> To repopulate the working directory with all files, use the <code>git sparse-checkout disable</code> command.</p>
-<h2>FULL PATTERN SET</h2>
-<p> By default, the sparse-checkout file uses the same syntax as <code>.gitignore</code> files. </p>
-<p> While <code>$GIT_DIR/info/sparse-checkout</code> is usually used to specify what files are included, you can also specify what files are <i>not</i> included, using negative patterns. For example, to remove the file <code>unwanted</code>: </p>
-<dl>
-<dd>
-<pre>
-/*
-!unwanted
-</pre>
-</dd></dl>
-<h2>CONE PATTERN SET</h2>
-<p> The full pattern set allows for arbitrary pattern matches and complicated inclusion/exclusion rules. These can result in O(N*M) pattern matches when updating the index, where N is the number of patterns and M is the number of paths in the index. To combat this performance issue, a more restricted pattern set is allowed when <code>core.sparseCheckoutCone</code> is enabled. </p>
-<p> The accepted patterns in the cone pattern set are: </p>
-<dl>
-<dd> 1. <code>Recursive:</code> All paths inside a directory are included.</dd></dl>
-<dl>
-<dd> 2. <code>Parent:</code> All files immediately inside a directory are included.</dd></dl>
-<p> In addition to the above two patterns, we also expect that all files in the root directory are included. If a recursive pattern is added, then all leading directories are added as parent patterns. </p>
-<p> By default, when running <code>git sparse-checkout init</code>, the root directory is added as a parent pattern. At this point, the sparse-checkout file contains the following patterns: </p>
-<dl>
-<dd>
-<pre>
-/*
-!/*/
-</pre>
-</dd></dl>
-<p> This says &quot;include everything in root, but nothing two levels below root.&quot; </p>
-<p> When in cone mode, the <code>git sparse-checkout set</code> subcommand takes a list of directories instead of a list of sparse-checkout patterns. In this mode, the command <code>git sparse-checkout set A/B/C</code> sets the directory <code>A/B/C</code> as a recursive pattern, the directories <code>A</code> and <code>A/B</code> are added as parent patterns. The resulting sparse-checkout file is now </p>
-<dl>
-<dd>
-<pre>
-/*
+<p>git-sparse-checkout – Reduce your working tree to a subset of tracked files</p> <h2>SYNOPSIS</h2>
+<pre><code>git sparse-checkout (init | list | set | add | reapply | disable | check-rules | clean) [&lt;options&gt;]</code></pre><h2>DESCRIPTION</h2>
+<p>This command is used to create sparse checkouts, which change the working tree from having all tracked files present to only having a subset of those files. It can also switch which subset of files are present, or undo and go back to having all tracked files present in the working copy.</p>
+<p>The subset of files is chosen by providing a list of directories in cone mode (the default), or by providing a list of patterns in non-cone mode.</p>
+<p>When in a sparse-checkout, other Git commands behave a bit differently. For example, switching branches will not update paths outside the sparse-checkout directories/patterns, and <b>git</b> <b>commit</b> <b>-a</b> will not record paths outside the sparse-checkout directories/patterns as deleted.</p>
+<p>THIS COMMAND IS EXPERIMENTAL. ITS BEHAVIOR, AND THE BEHAVIOR OF OTHER COMMANDS IN THE PRESENCE OF SPARSE-CHECKOUTS, WILL LIKELY CHANGE IN THE FUTURE.</p> <h2>COMMANDS</h2>
+<p><i>list</i></p>
+<p>Describe the directories or patterns in the sparse-checkout file.</p>
+<p><i>set</i></p>
+<p>Enable the necessary sparse-checkout config settings (<b>core.sparseCheckout</b>, <b>core.sparseCheckoutCone</b>, and <b>index.sparse</b>) if they are not already set to the desired values, populate the sparse-checkout file from the list of arguments following the <i>set</i> subcommand, and update the working directory to match.</p><p>To ensure that adjusting the sparse-checkout settings within a worktree does not alter the sparse-checkout settings in other worktrees, the <i>set</i> subcommand will upgrade your repository config to use worktree-specific config if not already present. The sparsity defined by the arguments to the <i>set</i> subcommand are stored in the worktree-specific sparse-checkout file. See <b><a href="/docs/linux/man/1-git-worktree/">git-worktree</a></b>(1) and the documentation of <b>extensions.worktreeConfig</b> in <b><a href="/docs/linux/man/1-git-config/">git-config</a></b>(1) for more details.</p>
+<p>When the <b>--stdin</b> option is provided, the directories or patterns are read from standard in as a newline-delimited list instead of from the arguments.</p>
+<p>By default, the input list is considered a list of directories, matching the output of <b>git</b> <b>ls-tree</b> <b>-d</b> <b>--name-only</b>. This includes interpreting pathnames that begin with a double quote (&quot;) as C-style quoted strings. Note that all files under the specified directories (at any depth) will be included in the sparse checkout, as well as files that are siblings of either the given directory or any of its ancestors (see <i>CONE PATTERN SET</i> below for more details). In the past, this was not the default, and <b>--cone</b> needed to be specified or <b>core.sparseCheckoutCone</b> needed to be enabled.</p>
+<p>When <b>--no-cone</b> is passed, the input list is considered a list of patterns. This mode has a number of drawbacks, including not working with some options like <b>--sparse-index</b>. As explained in the &quot;Non-cone Problems&quot; section below, we do not recommend using it.</p>
+<p>Use the <b>--</b>[<b>no-</b>]<b>sparse-index</b> option to use a sparse index (the default is to not use it). A sparse index reduces the size of the index to be more closely aligned with your sparse-checkout definition. This can have significant performance advantages for commands such as <b>git</b> <b>status</b> or <b>git</b> <b>add</b>. This feature is still experimental. Some commands might be slower with a sparse index until they are properly integrated with the feature.</p>
+<p><b>WARNING:</b> Using a sparse index requires modifying the index in a way that is not completely understood by external tools. If you have trouble with this compatibility, then run <b>git</b> <b>sparse-checkout</b> <b>init</b> <b>--no-sparse-index</b> to rewrite your index to not be sparse. Older versions of Git will not understand the sparse directory entries index extension and may fail to interact with your repository until it is disabled.</p> <p><i>add</i></p>
+<p>Update the sparse-checkout file to include additional directories (in cone mode) or patterns (in non-cone mode). By default, these directories or patterns are read from the command-line arguments, but they can be read from stdin using the <b>--stdin</b> option.</p>
+<p><i>reapply</i></p>
+<p>Reapply the sparsity pattern rules to paths in the working tree. Commands like merge or rebase can materialize paths to do their work (e.g. in order to show you a conflict), and other sparse-checkout commands might fail to sparsify an individual file (e.g. because it has unstaged changes or conflicts). In such cases, it can make sense to run <b>git</b> <b>sparse-checkout</b> <b>reapply</b> later after cleaning up affected paths (e.g. resolving conflicts, undoing or committing changes, etc.).</p><p>The <b>reapply</b> command can also take <b>--</b>[<b>no-</b>]<b>cone</b> and <b>--</b>[<b>no-</b>]<b>sparse-index</b> flags, with the same meaning as the flags from the <b>set</b> command, in order to change which sparsity mode you are using without needing to also respecify all sparsity paths.</p> <p><i>clean</i></p>
+<p>Opportunistically remove files outside of the sparse-checkout definition. This command requires cone mode to use recursive directory matches to determine which files should be removed. A file is considered for removal if it is contained within a tracked directory that is outside of the sparse-checkout definition.</p><p>Some special cases, such as merge conflicts or modified files outside of the sparse-checkout definition could lead to keeping files that would otherwise be removed. Resolve conflicts, stage modifications, and use <b>git</b> <b>sparse-checkout</b> <b>reapply</b> in conjunction with <b>git</b> <b>sparse-checkout</b> <b>clean</b> to resolve these cases.</p>
+<p>This command can be used to be sure the sparse index works efficiently, though it does not require enabling the sparse index feature via the <b>index.sparse=true</b> configuration.</p>
+<p>To prevent accidental deletion of worktree files, the <b>clean</b> subcommand will not delete any files without the <b>-f</b> or <b>--force</b> option, unless the <b>clean.requireForce</b> config option is set to <b>false</b>.</p>
+<p>The <b>--dry-run</b> option will list the directories that would be removed without deleting them. Running in this mode can be helpful to predict the behavior of the clean command or to determine which kinds of files are left in the sparse directories.</p>
+<p>The <b>--verbose</b> option will list every file within the directories that are considered for removal. This option is helpful to determine if those files are actually important or perhaps to explain why the directory is still present despite the current sparse-checkout.</p> <p><i>disable</i></p>
+<p>Disable the <b>core.sparseCheckout</b> config setting, and restore the working directory to include all files.</p>
+<p><i>init</i></p>
+<p>Deprecated command that behaves like <b>set</b> with no specified paths. May be removed in the future.</p><p>Historically, <b>set</b> did not handle all the necessary config settings, which meant that both <b>init</b> and <b>set</b> had to be called. Invoking both meant the <b>init</b> step would first remove nearly all tracked files (and in cone mode, ignored files too), then the <b>set</b> step would add many of the tracked files (but not ignored files) back. In addition to the lost files, the performance and UI of this combination was poor.</p>
+<p>Also, historically, <b>init</b> would not actually initialize the sparse-checkout file if it already existed. This meant it was possible to return to a sparse-checkout without remembering which paths to pass to a subsequent <i>set</i> or <i>add</i> command. However, <b>--cone</b> and <b>--sparse-index</b> options would not be remembered across the disable command, so the easy restore of calling a plain <b>init</b> decreased in utility.</p> <p><i>check-rules</i></p>
+<p>Check whether sparsity rules match one or more paths.</p><p>By default <b>check-rules</b> reads a list of paths from stdin and outputs only the ones that match the current sparsity rules. The input is expected to consist of one path per line, matching the output of <b>git</b> <b>ls-tree</b> <b>--name-only</b> including that pathnames that begin with a double quote (&quot;) are interpreted as C-style quoted strings.</p>
+<p>When called with the <b>--rules-file</b> <i>&lt;file&gt;</i> flag the input files are matched against the sparse checkout rules found in <i>&lt;file&gt;</i> instead of the current ones. The rules in the files are expected to be in the same form as accepted by <b>git</b> <b>sparse-checkout</b> <b>set</b> <b>--stdin</b> (in particular, they must be newline-delimited).</p>
+<p>By default, the rules passed to the <b>--rules-file</b> option are interpreted as cone mode directories. To pass non-cone mode patterns with <b>--rules-file</b>, combine the option with the <b>--no-cone</b> option.</p>
+<p>When called with the <b>-z</b> flag, the format of the paths input on stdin as well as the output paths are \0 terminated and not quoted. Note that this does not apply to the format of the rules passed with the <b>--rules-file</b> option.</p> <h2>EXAMPLES</h2>
+<p><b>git</b> <b>sparse-checkout</b> <b>set</b> <b>MY/DIR1</b> <b>SUB/DIR2</b></p>
+<p>Change to a sparse checkout with all files (at any depth) under MY/DIR1/ and SUB/DIR2/ present in the working copy (plus all files immediately under MY/ and SUB/ and the toplevel directory). If already in a sparse checkout, change which files are present in the working copy to this new selection. Note that this command will also delete all ignored files in any directory that no longer has either tracked or non-ignored-untracked files present.</p>
+<p><b>git</b> <b>sparse-checkout</b> <b>disable</b></p>
+<p>Repopulate the working directory with all files, disabling sparse checkouts.</p>
+<p><b>git</b> <b>sparse-checkout</b> <b>add</b> <b>SOME/DIR/ECTORY</b></p>
+<p>Add all files under SOME/DIR/ECTORY/ (at any depth) to the sparse checkout, as well as all files immediately under SOME/DIR/ and immediately under SOME/. Must already be in a sparse checkout before using this command.</p>
+<p><b>git</b> <b>sparse-checkout</b> <b>reapply</b></p>
+<p>It is possible for commands to update the working tree in a way that does not respect the selected sparsity directories. This can come from tools external to Git writing files, or even affect Git commands because of either special cases (such as hitting conflicts when merging/rebasing), or because some commands didn’t fully support sparse checkouts (e.g. the old <b>recursive</b> merge backend had only limited support). This command reapplies the existing sparse directory specifications to make the working directory match.</p> <h2>INTERNALS — SPARSE CHECKOUT</h2>
+<p>&quot;Sparse checkout&quot; allows populating the working directory sparsely. It uses the skip-worktree bit (see <b><a href="/docs/linux/man/1-git-update-index/">git-update-index</a></b>(1)) to tell Git whether a file in the working directory is worth looking at. If the skip-worktree bit is set, and the file is not present in the working tree, then its absence is ignored. Git will avoid populating the contents of those files, which makes a sparse checkout helpful when working in a repository with many files, but only a few are important to the current user.</p>
+<p>The <b>$GIT_DIR/info/sparse-checkout</b> file is used to define the skip-worktree reference bitmap. When Git updates the working directory, it updates the skip-worktree bits in the index based on this file. The files matching the patterns in the file will appear in the working directory, and the rest will not.</p> <h2>INTERNALS — NON-CONE PROBLEMS</h2>
+<p>The <b>$GIT_DIR/info/sparse-checkout</b> file populated by the <b>set</b> and <b>add</b> subcommands is defined to be a bunch of patterns (one per line) using the same syntax as <b>.gitignore</b> files. In cone mode, these patterns are restricted to matching directories (and users only ever need supply or see directory names), while in non-cone mode any gitignore-style pattern is permitted. Using the full gitignore-style patterns in non-cone mode has a number of shortcomings:</p>
+
+<p>•Fundamentally, it makes various worktree-updating processes (pull, merge, rebase, switch, reset, checkout, etc.) require O(N*M) pattern matches, where N is the number of patterns and M is the number of paths in the index. This scales poorly.</p>
+
+<p>•Avoiding the scaling issue has to be done via limiting the number of patterns via specifying leading directory name or glob.</p>
+
+<p>•Passing globs on the command line is error-prone as users may forget to quote the glob, causing the shell to expand it into all matching files and pass them all individually along to sparse-checkout set/add. While this could also be a problem with e.g. &quot;git grep — *.c&quot;, mistakes with grep/log/status appear in the immediate output. With sparse-checkout, the mistake gets recorded at the time the sparse-checkout command is run and might not be problematic until the user later switches branches or rebases or merges, thus putting a delay between the user’s error and when they have a chance to catch/notice it.</p>
+
+<p>•Related to the previous item, sparse-checkout has an <i>add</i> subcommand but no <i>remove</i> subcommand. Even if a <i>remove</i> subcommand were added, undoing an accidental unquoted glob runs the risk of &quot;removing too much&quot;, as it may remove entries that had been included before the accidental add.</p>
+
+<p>•Non-cone mode uses gitignore-style patterns to select what to <b>include</b> (with the exception of negated patterns), while .gitignore files use gitignore-style patterns to select what to <b>exclude</b> (with the exception of negated patterns). The documentation on gitignore-style patterns usually does not talk in terms of matching or non-matching, but on what the user wants to &quot;exclude&quot;. This can cause confusion for users trying to learn how to specify sparse-checkout patterns to get their desired behavior.</p>
+
+<p>•Every other git subcommand that wants to provide &quot;special path pattern matching&quot; of some sort uses pathspecs, but non-cone mode for sparse-checkout uses gitignore patterns, which feels inconsistent.</p>
+
+<p>•It has edge cases where the &quot;right&quot; behavior is unclear. Two examples:</p><p>First, two users are in a subdirectory, and the first runs</p>
+ <pre>git sparse-checkout set '/toplevel-dir/*.c'</pre> <p>while the second runs</p>
+ <pre>git sparse-checkout set relative-dir</pre> <p>Should those arguments be transliterated into</p>
+ <pre>current/subdirectory/toplevel-dir/*.c</pre> <p>and</p>
+ <pre>current/subdirectory/relative-dir</pre> <p>before inserting into the sparse-checkout file? The user who typed the first command is probably aware that arguments to set/add are supposed to be patterns in non-cone mode, and probably would not be happy with such a transliteration. However, many gitignore-style patterns are just paths, which might be what the user who typed the second command was thinking, and they’d be upset if their argument wasn’t transliterated.</p>
+<p>Second, what should bash-completion complete on for set/add commands for non-cone users? If it suggests paths, is it exacerbating the problem above? Also, if it suggests paths, what if the user has a file or directory that begins with either a <i>!</i> or <i>#</i> or has a <i>*</i>, <i>\</i>, <i>?</i>, <i>[</i>, or <i>]</i> in its name? And if it suggests paths, will it complete &quot;/pro&quot; to &quot;/proc&quot; (in the root filesystem) rather than to &quot;/progress.txt&quot; in the current directory? (Note that users are likely to want to start paths with a leading <i>/</i> in non-cone mode, for the same reason that .gitignore files often have one.) Completing on files or directories might give nasty surprises in all these cases.</p> 
+<p>•The excessive flexibility made other extensions essentially impractical. <b>--sparse-index</b> is likely impossible in non-cone mode; even if it is somehow feasible, it would have been far more work to implement and may have been too slow in practice. Some ideas for adding coupling between partial clones and sparse checkouts are only practical with a more restricted set of paths as well.</p>
+<p>For all these reasons, non-cone mode is deprecated. Please switch to using cone mode.</p> <h2>INTERNALS — CONE MODE HANDLING</h2>
+<p>The &quot;cone mode&quot;, which is the default, lets you specify only what directories to include. For any directory specified, all paths below that directory will be included, and any paths immediately under leading directories (including the toplevel directory) will also be included. Thus, if you specified the directory Documentation/technical/ then your sparse checkout would contain:</p>
+
+<p>•all files in the toplevel-directory</p>
+
+<p>•all files immediately under Documentation/</p>
+
+<p>•all files at any depth under Documentation/technical/</p>
+<p>Also, in cone mode, even if no directories are specified, then the files in the toplevel directory will be included.</p>
+<p>When changing the sparse-checkout patterns in cone mode, Git will inspect each tracked directory that is not within the sparse-checkout cone to see if it contains any untracked files. If all of those files are ignored due to the <b>.gitignore</b> patterns, then the directory will be deleted. If any of the untracked files within that directory is not ignored, then no deletions will occur within that directory and a warning message will appear. If these files are important, then reset your sparse-checkout definition so they are included, use <b>git</b> <b>add</b> and <b>git</b> <b>commit</b> to store them, then remove any remaining files manually to ensure Git can behave optimally.</p>
+<p>See also the &quot;Internals — Cone Pattern Set&quot; section to learn how the directories are transformed under the hood into a subset of the Full Pattern Set of sparse-checkout.</p> <h2>INTERNALS — FULL PATTERN SET</h2>
+<p>The full pattern set allows for arbitrary pattern matches and complicated inclusion/exclusion rules. These can result in O(N*M) pattern matches when updating the index, where N is the number of patterns and M is the number of paths in the index. To combat this performance issue, a more restricted pattern set is allowed when <b>core.sparseCheckoutCone</b> is enabled.</p>
+<p>The sparse-checkout file uses the same syntax as <b>.gitignore</b> files; see <b><a href="/docs/linux/man/5-gitignore/">gitignore</a></b>(5) for details. Here, though, the patterns are usually being used to select which files to include rather than which files to exclude. (However, it can get a bit confusing since gitignore-style patterns have negations defined by patterns which begin with a <i>!</i>, so you can also select files to <i>not</i> include.)</p>
+<p>For example, to select everything, and then to remove the file <b>unwanted</b> (so that every file will appear in your working tree except the file named <b>unwanted</b>):</p>
+ <pre>git sparse-checkout set --no-cone '/*' '!unwanted'</pre> <p>These patterns are just placed into the <b>$GIT_DIR/info/sparse-checkout</b> as-is, so the contents of that file at this point would be</p>
+ <pre>/*
+!unwanted</pre> 
+<p>See also the &quot;Sparse Checkout&quot; section of <b><a href="/docs/linux/man/1-git-read-tree/">git-read-tree</a></b>(1) to learn more about the gitignore-style patterns used in sparse checkouts.</p> <h2>INTERNALS — CONE PATTERN SET</h2>
+<p>In cone mode, only directories are accepted, but they are translated into the same gitignore-style patterns used in the full pattern set. We refer to the particular patterns used in those mode as being of one of two types:</p>
+
+<p>1.<b>Recursive:</b> All paths inside a directory are included.</p>
+
+<p>2.<b>Parent:</b> All files immediately inside a directory are included.</p>
+<p>Since cone mode always includes files at the toplevel, when running <b>git</b> <b>sparse-checkout</b> <b>set</b> with no directories specified, the toplevel directory is added as a parent pattern. At this point, the sparse-checkout file contains the following patterns:</p>
+ <pre>/*
+!/*/</pre> 
+<p>This says &quot;include everything immediately under the toplevel directory, but nothing at any level below that.&quot;</p>
+<p>When in cone mode, the <b>git</b> <b>sparse-checkout</b> <b>set</b> subcommand takes a list of directories. The command <b>git</b> <b>sparse-checkout</b> <b>set</b> <b>A/B/C</b> sets the directory <b>A/B/C</b> as a recursive pattern, the directories <b>A</b> and <b>A/B</b> are added as parent patterns. The resulting sparse-checkout file is now</p>
+ <pre>/*
 !/*/
 /A/
 !/A/*/
 /A/B/
 !/A/B/*/
-/A/B/C/
-</pre>
-</dd></dl>
-<p> Here, order matters, so the negative patterns are overridden by the positive patterns that appear lower in the file. </p>
-<p> If <code>core.sparseCheckoutCone=true</code>, then Git will parse the sparse-checkout file expecting patterns of these types. Git will warn if the patterns do not match. If the patterns do match the expected format, then Git will use faster hash- based algorithms to compute inclusion in the sparse-checkout. </p>
-<p> In the cone mode case, the <code>git sparse-checkout list</code> subcommand will list the directories that define the recursive patterns. For the example sparse-checkout file above, the output is as follows: </p>
-<dl>
-<dd>
-<pre>
-$ git sparse-checkout list
-A/B/C
-</pre>
-</dd></dl>
-<p> If <code>core.ignoreCase=true</code>, then the pattern-matching algorithm will use a case-insensitive check. This corrects for case mismatched filenames in the <i>git sparse-checkout set</i> command to reflect the expected cone in the working directory. </p>
-<p> When changing the sparse-checkout patterns in cone mode, Git will inspect each tracked directory that is not within the sparse-checkout cone to see if it contains any untracked files. If all of those files are ignored due to the <code>.gitignore</code> patterns, then the directory will be deleted. If any of the untracked files within that directory is not ignored, then no deletions will occur within that directory and a warning message will appear. If these files are important, then reset your sparse-checkout definition so they are included, use <code>git add</code> and <code>git commit</code> to store them, then remove any remaining files manually to ensure Git can behave optimally.</p>
-<h2>SUBMODULES</h2>
-<p> If your repository contains one or more submodules, then submodules are populated based on interactions with the <code>git submodule</code> command. Specifically, <code>git submodule init &#8212; &lt;path&gt;</code> will ensure the submodule at <code>&lt;path&gt;</code> is present, while <code>git submodule deinit [-f] &#8212; &lt;path&gt;</code> will remove the files for the submodule at <code>&lt;path&gt;</code> (including any untracked files, uncommitted changes, and unpushed history). Similar to how sparse-checkout removes files from the working tree but still leaves entries in the index, deinitialized submodules are removed from the working directory but still have an entry in the index. </p>
-<p> Since submodules may have unpushed changes or untracked files, removing them could result in data loss. Thus, changing sparse inclusion/exclusion rules will not cause an already checked out submodule to be removed from the working copy. Said another way, just as <code>checkout</code> will not cause submodules to be automatically removed or initialized even when switching between branches that remove or add submodules, using <code>sparse-checkout</code> to reduce or expand the scope of &quot;interesting&quot; files will not cause submodules to be automatically deinitialized or initialized either. </p>
-<p> Further, the above facts mean that there are multiple reasons that &quot;tracked&quot; files might not be present in the working copy: sparsity pattern application from sparse-checkout, and submodule initialization state. Thus, commands like <code>git grep</code> that work on tracked files in the working copy may return results that are limited by either or both of these restrictions.</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-git-read-tree/">git-read-tree</a></code>(1) <code><a href="/docs/linux/man/5-gitignore/">gitignore</a></code>(5)</p>
-<h2>GIT</h2>
-<p> Part of the <code><a href="/docs/linux/man/1-git/">git</a></code>(1) suite </p>
+/A/B/C/</pre> 
+<p>Here, order matters, so the negative patterns are overridden by the positive patterns that appear lower in the file.</p>
+<p>Unless <b>core.sparseCheckoutCone</b> is explicitly set to <b>false</b>, Git will parse the sparse-checkout file expecting patterns of these types. Git will warn if the patterns do not match. If the patterns do match the expected format, then Git will use faster hash-based algorithms to compute inclusion in the sparse-checkout. If they do not match, git will behave as though <b>core.sparseCheckoutCone</b> was false, regardless of its setting.</p>
+<p>In the cone mode case, despite the fact that full patterns are written to the $GIT_DIR/info/sparse-checkout file, the <b>git</b> <b>sparse-checkout</b> <b>list</b> subcommand will list the directories that define the recursive patterns. For the example sparse-checkout file above, the output is as follows:</p>
+ <pre>$ git sparse-checkout list
+A/B/C</pre> 
+<p>If <b>core.ignoreCase=true</b>, then the pattern-matching algorithm will use a case-insensitive check. This corrects for case mismatched filenames in the <i>git sparse-checkout set</i> command to reflect the expected cone in the working directory.</p> <h2>INTERNALS — SUBMODULES</h2>
+<p>If your repository contains one or more submodules, then submodules are populated based on interactions with the <b>git</b> <b>submodule</b> command. Specifically, <b>git</b> <b>submodule</b> <b>init</b> <b>--</b> <i>&lt;path&gt;</i> will ensure the submodule at <i>&lt;path&gt;</i> is present, while <b>git</b> <b>submodule</b> <b>deinit</b> [<b>-f</b>] <b>--</b> <i>&lt;path&gt;</i> will remove the files for the submodule at <i>&lt;path&gt;</i> (including any untracked files, uncommitted changes, and unpushed history). Similar to how sparse-checkout removes files from the working tree but still leaves entries in the index, deinitialized submodules are removed from the working directory but still have an entry in the index.</p>
+<p>Since submodules may have unpushed changes or untracked files, removing them could result in data loss. Thus, changing sparse inclusion/exclusion rules will not cause an already checked out submodule to be removed from the working copy. Said another way, just as <b>checkout</b> will not cause submodules to be automatically removed or initialized even when switching between branches that remove or add submodules, using <b>sparse-checkout</b> to reduce or expand the scope of &quot;interesting&quot; files will not cause submodules to be automatically deinitialized or initialized either.</p>
+<p>Further, the above facts mean that there are multiple reasons that &quot;tracked&quot; files might not be present in the working copy: sparsity pattern application from sparse-checkout, and submodule initialization state. Thus, commands like <b>git</b> <b>grep</b> that work on tracked files in the working copy may return results that are limited by either or both of these restrictions.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-git-read-tree/">git-read-tree</a></b>(1) <b><a href="/docs/linux/man/5-gitignore/">gitignore</a></b>(5)</p> <h2>GIT</h2>
+<p>Part of the <b><a href="/docs/linux/man/1-git/">git</a></b>(1) suite</p>

@@ -8,99 +8,81 @@ url: "/docs/linux/man/1-git-show-branch/"
 description: "git-show-branch – Show branches and their commits"
 ---
 
-<p> git-show-branch &#8211; Show branches and their commits </p>
-<h2>SYNOPSIS</h2>
-<pre><code>
-git show - branch[-a | --all][-r | --remotes][--topo - order | --date - order][--current][--color[=&lt;when&gt;] | --no - color][--sparse][--more = &lt;n&gt; | --list | --independent | --merge - base][--no - name | --sha1 - name][--topics][(&lt;rev&gt; | &lt;glob&gt;)...] git show - branch(-g | --reflog)[=&lt;n&gt;[, &lt;base&gt;]][--list][&lt;ref&gt;]
-</code></pre>
-<h2>DESCRIPTION</h2>
-<p> Shows the commit ancestry graph starting from the commits named with &lt;rev&gt;s or &lt;glob&gt;s (or all refs under refs/heads and/or refs/tags) semi-visually. </p>
-<p> It cannot show more than 29 branches and commits at a time. </p>
-<p> It uses <code>showbranch.default</code> multi-valued configuration items if no &lt;rev&gt; or &lt;glob&gt; is given on the command line.</p>
-<h2>OPTIONS</h2>
-<p> &lt;rev&gt;</p>
-<dl>
-<dd> Arbitrary extended SHA-1 expression (see <code><a href="/docs/linux/man/7-gitrevisions/">gitrevisions</a></code>(7)) that typically names a branch head or a tag.</dd></dl>
-<p> &lt;glob&gt;</p>
-<dl>
-<dd> A glob pattern that matches branch or tag names under refs/. For example, if you have many topic branches under refs/heads/topic, giving <code>topic/*</code> would show all of them.</dd></dl>
-<p> -r, --remotes</p>
-<dl>
-<dd> Show the remote-tracking branches.</dd></dl>
-<p> -a, --all</p>
-<dl>
-<dd> Show both remote-tracking branches and local branches.</dd></dl>
-<p> --current</p>
-<dl>
-<dd> With this option, the command includes the current branch to the list of revs to be shown when it is not given on the command line.</dd></dl>
-<p> --topo-order</p>
-<dl>
-<dd> By default, the branches and their commits are shown in reverse chronological order. This option makes them appear in topological order (i.e., descendant commits are shown before their parents).</dd></dl>
-<p> --date-order</p>
-<dl>
-<dd> This option is similar to <code>--topo-order</code> in the sense that no parent comes before all of its children, but otherwise commits are ordered according to their commit date.</dd></dl>
-<p> --sparse</p>
-<dl>
-<dd> By default, the output omits merges that are reachable from only one tip being shown. This option makes them visible.</dd></dl>
-<p> --more=&lt;n&gt;</p>
-<dl>
-<dd> Usually the command stops output upon showing the commit that is the common ancestor of all the branches. This flag tells the command to go &lt;n&gt; more common commits beyond that. When &lt;n&gt; is negative, display only the &lt;reference&gt;s given, without showing the commit ancestry tree.</dd></dl>
-<p> --list</p>
-<dl>
-<dd> Synonym to <code>--more=-1</code></dd></dl>
-<p> --merge-base</p>
-<dl>
-<dd> Instead of showing the commit list, determine possible merge bases for the specified commits. All merge bases will be contained in all specified commits. This is different from how <code><a href="/docs/linux/man/1-git-merge-base/">git-merge-base</a></code>(1) handles the case of three or more commits.</dd></dl>
-<p> --independent</p>
-<dl>
-<dd> Among the &lt;reference&gt;s given, display only the ones that cannot be reached from any other &lt;reference&gt;.</dd></dl>
-<p> --no-name</p>
-<dl>
-<dd> Do not show naming strings for each commit.</dd></dl>
-<p> --sha1-name</p>
-<dl>
-<dd> Instead of naming the commits using the path to reach them from heads (e.g. &quot;master~2&quot; to mean the grandparent of &quot;master&quot;), name them with the unique prefix of their object names.</dd></dl>
-<p> --topics</p>
-<dl>
-<dd> Shows only commits that are NOT on the first branch given. This helps track topic branches by hiding any commit that is already in the main line of development. When given &quot;git show-branch --topics master topic1 topic2&quot;, this will show the revisions given by &quot;git rev-list ^master topic1 topic2&quot;</dd></dl>
-<p> -g, --reflog[=&lt;n&gt;[,&lt;base&gt;]] [&lt;ref&gt;]</p>
-<dl>
-<dd> Shows &lt;n&gt; most recent ref-log entries for the given ref. If &lt;base&gt; is given, &lt;n&gt; entries going back from that entry. &lt;base&gt; can be specified as count or date. When no explicit &lt;ref&gt; parameter is given, it defaults to the current branch (or <code>HEAD</code> if it is detached).</dd></dl>
-<p> --color[=&lt;when&gt;]</p>
-<dl>
-<dd> Color the status sign (one of these: <code>*</code> <code>!</code> <code>+</code> <code>--</code>) of each commit corresponding to the branch it&#8217;s in. The value must be always (the default), never, or auto.</dd></dl>
-<p> --no-color</p>
-<dl>
-<dd> Turn off colored output, even when the configuration file gives the default to color output. Same as <code>--color=never</code>.</dd></dl>
-<p> Note that --more, --list, --independent and --merge-base options are mutually exclusive.</p>
-<h2>OUTPUT</h2>
-<p> Given N &lt;references&gt;, the first N lines are the one-line description from their commit message. The branch head that is pointed at by $GIT_DIR/HEAD is prefixed with an asterisk <code>*</code> character while other heads are prefixed with a <code>!</code> character. </p>
-<p> Following these N lines, one-line log for each commit is displayed, indented N places. If a commit is on the I-th branch, the I-th indentation character shows a <code>+</code> sign; otherwise it shows a space. Merge commits are denoted by a <code>--</code> sign. Each commit shows a short name that can be used as an extended SHA-1 to name that commit. </p>
-<p> The following example shows three branches, &quot;master&quot;, &quot;fixes&quot; and &quot;mhf&quot;: </p>
-<dl>
-<dd>
-<pre><code>
-$ git show - branch master fixes mhf *[master] Add 'git show-branch'.![fixes] Introduce "reset type" flag to "git reset" ![mhf] Allow "+remote:local" refspec to cause-- force when fetching.-- -+[mhf] Allow "+remote:local" refspec to cause-- force when fetching.+ [mhf ~1] Use git - octopus when pulling more than one heads.+ [fixes] Introduce "reset type" flag to "git reset" + [mhf ~2] "git fetch --force".+ [mhf ~3] Use.git / remote / origin, not .git / branches / origin.+ [mhf ~4] Make "git pull" and "git fetch" default to origin + [mhf ~5] Infamous 'octopus merge' + [mhf ~6] Retire git - parse - remote.+ [mhf ~7] Multi - head fetch.+ [mhf ~8] Start adding the $GIT_DIR / remotes / support.* ++[master] Add 'git show-branch'.
-</code></pre>
-</dd></dl>
-<p> These three branches all forked from a common commit, [master], whose commit message is &quot;Add &#8216;git show-branch&#8217;&quot;. The &quot;fixes&quot; branch adds one commit &quot;Introduce &quot;reset type&quot; flag to &quot;git reset&quot;&quot;. The &quot;mhf&quot; branch adds many other commits. The current branch is &quot;master&quot;.</p>
-<h2>EXAMPLES</h2>
-<p> If you keep your primary branches immediately under <code>refs/heads</code>, and topic branches in subdirectories of it, having the following in the configuration file may help: </p>
-<dl>
-<dd>
-<pre>
-[showbranch]
+<p>git-show-branch – Show branches and their commits</p> <h2>SYNOPSIS</h2>
+<pre><code>git show-branch [-a | --all] [-r | --remotes] [--topo-order | --date-order]
+                [--current] [--color[=&lt;when&gt;] | --no-color] [--sparse]
+                [--more=&lt;n&gt; | --list | --independent | --merge-base]
+                [--no-name | --sha1-name] [--topics]
+                [(&lt;rev&gt; | &lt;glob&gt;)...]
+git show-branch (-g | --reflog)[=&lt;n&gt;[,&lt;base&gt;]] [--list] [&lt;ref&gt;]</code></pre><h2>DESCRIPTION</h2>
+<p>Shows the commit ancestry graph starting from the commits named with &lt;rev&gt;s or &lt;glob&gt;s (or all refs under refs/heads and/or refs/tags) semi-visually.</p>
+<p>It cannot show more than 26 branches and commits at a time.</p>
+<p>It uses <b>showbranch.default</b> multi-valued configuration items if no &lt;rev&gt; or &lt;glob&gt; is given on the command line.</p> <h2>OPTIONS</h2>
+<p>&lt;rev&gt;</p>
+<p>Arbitrary extended SHA-1 expression (see <b><a href="/docs/linux/man/7-gitrevisions/">gitrevisions</a></b>(7)) that typically names a branch head or a tag.</p>
+<p>&lt;glob&gt;</p>
+<p>A glob pattern that matches branch or tag names under refs/. For example, if you have many topic branches under refs/heads/topic, giving <b>topic/*</b> would show all of them.</p>
+<p>-r, --remotes</p>
+<p>Show the remote-tracking branches.</p>
+<p>-a, --all</p>
+<p>Show both remote-tracking branches and local branches.</p>
+<p>--current</p>
+<p>With this option, the command includes the current branch in the list of revs to be shown when it is not given on the command line.</p>
+<p>--topo-order</p>
+<p>By default, the branches and their commits are shown in reverse chronological order. This option makes them appear in topological order (i.e., descendant commits are shown before their parents).</p>
+<p>--date-order</p>
+<p>This option is similar to <b>--topo-order</b> in the sense that no parent comes before all of its children, but otherwise commits are ordered according to their commit date.</p>
+<p>--sparse</p>
+<p>By default, the output omits merges that are reachable from only one tip being shown. This option makes them visible.</p>
+<p>--more=&lt;n&gt;</p>
+<p>Usually the command stops output upon showing the commit that is the common ancestor of all the branches. This flag tells the command to go &lt;n&gt; more common commits beyond that. When &lt;n&gt; is negative, display only the &lt;ref&gt;s given, without showing the commit ancestry tree.</p>
+<p>--list</p>
+<p>Synonym to <b>--more=-1</b></p>
+<p>--merge-base</p>
+<p>Instead of showing the commit list, determine possible merge bases for the specified commits. All merge bases will be contained in all specified commits. This is different from how <b><a href="/docs/linux/man/1-git-merge-base/">git-merge-base</a></b>(1) handles the case of three or more commits.</p>
+<p>--independent</p>
+<p>Among the &lt;ref&gt;s given, display only the ones that cannot be reached from any other &lt;ref&gt;.</p>
+<p>--no-name</p>
+<p>Do not show naming strings for each commit.</p>
+<p>--sha1-name</p>
+<p>Instead of naming the commits using the path to reach them from heads (e.g. &quot;master~2&quot; to mean the grandparent of &quot;master&quot;), name them with the unique prefix of their object names.</p>
+<p>--topics</p>
+<p>Shows only commits that are NOT on the first branch given. This helps track topic branches by hiding any commit that is already in the main line of development. When given &quot;git show-branch --topics master topic1 topic2&quot;, this will show the revisions given by &quot;git rev-list ^master topic1 topic2&quot;</p>
+<p>-g, --reflog[=&lt;n&gt;[,&lt;base&gt;]] [&lt;ref&gt;]</p>
+<p>Shows &lt;n&gt; most recent ref-log entries for the given ref. If &lt;base&gt; is given, &lt;n&gt; entries going back from that entry. &lt;base&gt; can be specified as count or date. When no explicit &lt;ref&gt; parameter is given, it defaults to the current branch (or <b>HEAD</b> if it is detached).</p>
+<p>--color[=&lt;when&gt;]</p>
+<p>Color the status sign (one of these: <b>*</b> ! <b>+</b> <b>-</b>) of each commit corresponding to the branch it’s in. The value must be always (the default), never, or auto.</p>
+<p>--no-color</p>
+<p>Turn off colored output, even when the configuration file gives the default to color output. Same as <b>--color=never</b>.</p>
+<p>Note that --more, --list, --independent, and --merge-base options are mutually exclusive.</p> <h2>OUTPUT</h2>
+<p>Given N &lt;ref&gt;s, the first N lines are the one-line description from their commit message. The branch head that is pointed at by $GIT_DIR/HEAD is prefixed with an asterisk <b>*</b> character while other heads are prefixed with a ! character.</p>
+<p>Following these N lines, a one-line log for each commit is displayed, indented N places. If a commit is on the I-th branch, the I-th indentation character shows a <b>+</b> sign; otherwise it shows a space. Merge commits are denoted by a <b>-</b> sign. Each commit shows a short name that can be used as an extended SHA-1 to name that commit.</p>
+<p>The following example shows three branches, &quot;master&quot;, &quot;fixes&quot;, and &quot;mhf&quot;:</p>
+ <pre>$ git show-branch master fixes mhf
+* [master] Add 'git show-branch'.
+ ! [fixes] Introduce &quot;reset type&quot; flag to &quot;git reset&quot;
+  ! [mhf] Allow &quot;+remote:local&quot; refspec to cause --force when fetching.
+---
+  + [mhf] Allow &quot;+remote:local&quot; refspec to cause --force when fetching.
+  + [mhf~1] Use git-octopus when pulling more than one head.
+ +  [fixes] Introduce &quot;reset type&quot; flag to &quot;git reset&quot;
+  + [mhf~2] &quot;git fetch --force&quot;.
+  + [mhf~3] Use .git/remote/origin, not .git/branches/origin.
+  + [mhf~4] Make &quot;git pull&quot; and &quot;git fetch&quot; default to origin
+  + [mhf~5] Infamous 'octopus merge'
+  + [mhf~6] Retire git-parse-remote.
+  + [mhf~7] Multi-head fetch.
+  + [mhf~8] Start adding the $GIT_DIR/remotes/ support.
+*++ [master] Add 'git show-branch'.</pre> 
+<p>These three branches all forked from a common commit, [master], whose commit message is &quot;Add 'git show-branch'&quot;. The &quot;fixes&quot; branch adds one commit &quot;Introduce &quot;reset type&quot; flag to &quot;git reset&quot;&quot;. The &quot;mhf&quot; branch adds many other commits. The current branch is &quot;master&quot;.</p> <h2>EXAMPLES</h2>
+<p>If you keep your primary branches immediately under <b>refs/heads</b>, and topic branches in subdirectories of it, having the following in the configuration file may help:</p>
+ <pre>[showbranch]
         default = --topo-order
-        default = heads/*
-</pre>
-</dd></dl>
-<p> With this, <code>git show-branch</code> without extra parameters would show only the primary branches. In addition, if you happen to be on your topic branch, it is shown as well. </p>
-<dl>
-<dd>
-<pre>
-$ git show-branch --reflog=&quot;10,1 hour ago&quot; --list master
-</pre>
-</dd></dl>
-<p> shows 10 reflog entries going back from the tip as of 1 hour ago. Without <code>--list</code>, the output also shows how these tips are topologically related with each other.</p>
-<h2>GIT</h2>
-<p> Part of the <code><a href="/docs/linux/man/1-git/">git</a></code>(1) suite </p>
+        default = heads/*</pre> 
+<p>With this, <b>git</b> <b>show-branch</b> without extra parameters would show only the primary branches. In addition, if you happen to be on your topic branch, it is shown as well.</p>
+ <pre>$ git show-branch --reflog=&quot;10,1 hour ago&quot; --list master</pre> 
+<p>shows 10 reflog entries going back from the tip as of 1 hour ago. Without <b>--list</b>, the output also shows how these tips are topologically related to each other.</p> <h2>CONFIGURATION</h2>
+<p>Everything below this line in this section is selectively included from the <b><a href="/docs/linux/man/1-git-config/">git-config</a></b>(1) documentation. The content is the same as what’s found there:</p>
+<p>showBranch.default</p>
+<p>The default set of branches for <b><a href="/docs/linux/man/1-git-show-branch/">git-show-branch</a></b>(1). See <b><a href="/docs/linux/man/1-git-show-branch/">git-show-branch</a></b>(1).</p> <h2>GIT</h2>
+<p>Part of the <b><a href="/docs/linux/man/1-git/">git</a></b>(1) suite</p>

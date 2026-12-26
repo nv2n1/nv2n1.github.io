@@ -5,288 +5,175 @@ name: "git-reset"
 section: "1"
 letter: "g"
 url: "/docs/linux/man/1-git-reset/"
-description: "git-reset – Reset current HEAD to the specified state"
+description: "git-reset – Set `HEAD` or the index to a known state"
 ---
 
-<p> git-reset &#8211; Reset current HEAD to the specified state </p>
-<h2>SYNOPSIS</h2>
-<pre><code>
-git reset[-q][&lt;tree - ish&gt;][--]&lt;pathspec&gt;... git reset[-q][--pathspec - from - file = &lt;file&gt;[--pathspec - file - nul]][&lt;tree - ish&gt;] git reset(--patch | -p)[&lt;tree - ish&gt;][--][&lt;pathspec&gt;...] git reset[--soft | --mixed[-N] | --hard | --merge | --keep][-q][&lt;commit&gt;]
-</code></pre>
-<h2>DESCRIPTION</h2>
-<p> In the first three forms, copy entries from <code>&lt;tree-ish&gt;</code> to the index. In the last form, set the current branch head (<code>HEAD</code>) to <code>&lt;commit&gt;</code>, optionally modifying index and working tree to match. The <code>&lt;tree-ish&gt;</code>/<code>&lt;commit&gt;</code> defaults to <code>HEAD</code> in all forms. </p>
-<p> <i>git reset</i> [-q] [&lt;tree-ish&gt;] [&#8211;] &lt;pathspec&gt;&#8230;, <i>git reset</i> [-q] [--pathspec-from-file=&lt;file&gt; [--pathspec-file-nul]] [&lt;tree-ish&gt;]</p>
-<dl>
-<dd> These forms reset the index entries for all paths that match the <code>&lt;pathspec&gt;</code> to their state at <code>&lt;tree-ish&gt;</code>. (It does not affect the working tree or the current branch.) </dd>
-<p> This means that <code>git reset &lt;pathspec&gt;</code> is the opposite of <code>git add &lt;pathspec&gt;</code>. This command is equivalent to <code>git restore [--source=&lt;tree-ish&gt;] --staged &lt;pathspec&gt;&#8230;</code>. </p>
-<p> After running <code>git reset &lt;pathspec&gt;</code> to update the index entry, you can use <code><a href="/docs/linux/man/1-git-restore/">git-restore</a></code>(1) to check the contents out of the index to the working tree. Alternatively, using <code><a href="/docs/linux/man/1-git-restore/">git-restore</a></code>(1) and specifying a commit with <code>--source</code>, you can copy the contents of a path out of a commit to the index and to the working tree in one go.</dl>
-<p> <i>git reset</i> (--patch | -p) [&lt;tree-ish&gt;] [&#8211;] [&lt;pathspec&gt;&#8230;]</p>
-<dl>
-<dd> Interactively select hunks in the difference between the index and <code>&lt;tree-ish&gt;</code> (defaults to <code>HEAD</code>). The chosen hunks are applied in reverse to the index. </dd>
-<p> This means that <code>git reset -p</code> is the opposite of <code>git add -p</code>, i.e. you can use it to selectively reset hunks. See the &#8220;Interactive Mode&#8221; section of <code><a href="/docs/linux/man/1-git-add/">git-add</a></code>(1) to learn how to operate the <code>--patch</code> mode.</dl>
-<p> <i>git reset</i> [&lt;mode&gt;] [&lt;commit&gt;]</p>
-<dl>
-<dd> This form resets the current branch head to <code>&lt;commit&gt;</code> and possibly updates the index (resetting it to the tree of <code>&lt;commit&gt;</code>) and the working tree depending on <code>&lt;mode&gt;</code>. If <code>&lt;mode&gt;</code> is omitted, defaults to <code>--mixed</code>. The <code>&lt;mode&gt;</code> must be one of the following: </dd>
-<p> --soft</p>
-<dl>
-<dd> Does not touch the index file or the working tree at all (but resets the head to <code>&lt;commit&gt;</code>, just like all modes do). This leaves all your changed files &quot;Changes to be committed&quot;, as <code>git status</code> would put it.</dd></dl>
-<p> --mixed</p>
-<dl>
-<dd> Resets the index but not the working tree (i.e., the changed files are preserved but not marked for commit) and reports what has not been updated. This is the default action. </dd>
-<p> If <code>-N</code> is specified, removed paths are marked as intent-to-add (see <code><a href="/docs/linux/man/1-git-add/">git-add</a></code>(1)).</dl>
-<p> --hard</p>
-<dl>
-<dd> Resets the index and working tree. Any changes to tracked files in the working tree since <code>&lt;commit&gt;</code> are discarded. Any untracked files or directories in the way of writing any tracked files are simply deleted.</dd></dl>
-<p> --merge</p>
-<dl>
-<dd> Resets the index and updates the files in the working tree that are different between <code>&lt;commit&gt;</code> and <code>HEAD</code>, but keeps those which are different between the index and working tree (i.e. which have changes which have not been added). If a file that is different between <code>&lt;commit&gt;</code> and the index has unstaged changes, reset is aborted. </dd>
-<p> In other words, <code>--merge</code> does something like a <code>git read-tree -u -m &lt;commit&gt;</code>, but carries forward unmerged index entries.</dl>
-<p> --keep</p>
-<dl>
-<dd> Resets index entries and updates files in the working tree that are different between <code>&lt;commit&gt;</code> and <code>HEAD</code>. If a file that is different between <code>&lt;commit&gt;</code> and <code>HEAD</code> has local changes, reset is aborted.</dd></dl>
-<p> &#8211;[no-]recurse-submodules</p>
-<dl>
-<dd> When the working tree is updated, using --recurse-submodules will also recursively reset the working tree of all active submodules according to the commit recorded in the superproject, also setting the submodules&#8217; HEAD to be detached at that commit.</dd></dl>
-</dl>
-<p> See &quot;Reset, restore and revert&quot; in <code><a href="/docs/linux/man/1-git/">git</a></code>(1) for the differences between the three commands.</p>
-<h2>OPTIONS</h2>
-<p> -q, --quiet, --no-quiet</p>
-<dl>
-<dd> Be quiet, only report errors. The default behavior is set by the <code>reset.quiet</code> config option. <code>--quiet</code> and <code>--no-quiet</code> will override the default behavior.</dd></dl>
-<p> --pathspec-from-file=&lt;file&gt;</p>
-<dl>
-<dd> Pathspec is passed in <code>&lt;file&gt;</code> instead of commandline args. If <code>&lt;file&gt;</code> is exactly <code>--</code> then standard input is used. Pathspec elements are separated by LF or CR/LF. Pathspec elements can be quoted as explained for the configuration variable <code>core.quotePath</code> (see <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1)). See also <code>--pathspec-file-nul</code> and global <code>--literal-pathspecs</code>.</dd></dl>
-<p> --pathspec-file-nul</p>
-<dl>
-<dd> Only meaningful with <code>--pathspec-from-file</code>. Pathspec elements are separated with NUL character and all other characters are taken literally (including newlines and quotes).</dd></dl>
-<p> &#8212;</p>
-<dl>
-<dd> Do not interpret any more arguments as options.</dd></dl>
-<p> &lt;pathspec&gt;&#8230;</p>
-<dl>
-<dd> Limits the paths affected by the operation. </dd>
-<p> For more details, see the <i>pathspec</i> entry in <code><a href="/docs/linux/man/7-gitglossary/">gitglossary</a></code>(7).</dl>
-<h2>EXAMPLES</h2>
-<p> Undo add</p>
-<dl>
-<dl>
-<dd>
-<pre>
-$ edit                                     <code>(1)</code>
+<p>git-reset – Set `HEAD` or the index to a known state</p> <h2>SYNOPSIS</h2>
+<pre><code>git reset [--soft | --mixed [-N] | --hard | --merge | --keep] [-q] [&lt;commit&gt;]
+git reset [-q] [&lt;tree-ish&gt;] [--] &lt;pathspec&gt;...
+git reset [-q] [--pathspec-from-file=&lt;file&gt; [--pathspec-file-nul]] [&lt;tree-ish&gt;]
+git reset (--patch | -p) [&lt;tree-ish&gt;] [--] [&lt;pathspec&gt;...]</code></pre><h2>DESCRIPTION</h2>
+<p><b>git</b> <b>reset</b> does either of the following:</p>
+
+<p>1.<b>git</b> <b>reset</b> [<i>&lt;mode&gt;</i>] <i>&lt;commit&gt;</i> changes which commit <b>HEAD</b> points to. This makes it possible to undo various Git operations, for example commit, merge, rebase, and pull.</p>
+
+<p>2.When you specify files or directories or pass <b>--patch</b>, <b>git</b> <b>reset</b> updates the staged version of the specified files.</p><p><b>git</b> <b>reset</b> [<i>&lt;mode&gt;</i>] [<i>&lt;commit&gt;</i>]</p>
+<p>Set the current branch head (<b>HEAD</b>) to point at <i>&lt;commit&gt;</i>. Depending on <i>&lt;mode&gt;</i>, also update the working directory and/or index to match the contents of <i>&lt;commit&gt;</i>. <i>&lt;commit&gt;</i> defaults to <b>HEAD</b>. Before the operation, <b>ORIG_HEAD</b> is set to the tip of the current branch.</p><p>The <i>&lt;mode&gt;</i> must be one of the following (default <b>--mixed</b>):</p>
+<p><b>--mixed</b></p>
+<p>Leave your working directory unchanged. Update the index to match the new <b>HEAD</b>, so nothing will be staged.</p><p>If <b>-N</b> is specified, mark removed paths as intent-to-add (see <b><a href="/docs/linux/man/1-git-add/">git-add</a></b>(1)).</p> <p><b>--soft</b></p>
+<p>Leave your working tree files and the index unchanged. For example, if you have no staged changes, you can use <b>git</b> <b>reset</b> <b>--soft</b> <b>HEAD~5</b>; <b>git</b> <b>commit</b> to combine the last 5 commits into 1 commit. This works even with changes in the working tree, which are left untouched, but such usage can lead to confusion.</p>
+<p><b>--hard</b></p>
+<p>Overwrite all files and directories with the version from <i>&lt;commit&gt;</i>, and may overwrite untracked files. Tracked files not in <i>&lt;commit&gt;</i> are removed so that the working tree matches <i>&lt;commit&gt;</i>. Update the index to match the new <b>HEAD</b>, so nothing will be staged.</p>
+<p><b>--merge</b></p>
+<p>Reset the index and update the files in the working tree that are different between <i>&lt;commit&gt;</i> and <b>HEAD</b>, but keep those which are different between the index and working tree (i.e. which have changes which have not been added). Mainly exists to reset unmerged index entries, like those left behind by <b>git</b> <b>am</b> <b>-3</b> or <b>git</b> <b>switch</b> <b>-m</b> in certain situations. If a file that is different between <i>&lt;commit&gt;</i> and the index has unstaged changes, reset is aborted.</p>
+<p><b>--keep</b></p>
+<p>Resets index entries and updates files in the working tree that are different between <i>&lt;commit&gt;</i> and <b>HEAD</b>. If a file that is different between <i>&lt;commit&gt;</i> and <b>HEAD</b> has local changes, reset is aborted.</p>
+<p><b>--recurse-submodules</b>, <b>--no-recurse-submodules</b></p>
+<p>When the working tree is updated, using ‘--recurse-submodules` will also recursively reset the working tree of all active submodules according to the commit recorded in the superproject, also setting the submodules’ <b>HEAD</b> to be detached at that commit.</p> <p><b>git</b> <b>reset</b> [<b>-q</b>] [<i>&lt;tree-ish&gt;</i>] [<b>--</b>] <i>&lt;pathspec&gt;</i>..., <b>git</b> <b>reset</b> [<b>-q</b>] [<b>--pathspec-from-file=</b><i>&lt;file&gt;</i> [<b>--pathspec-file-nul</b>]] [<i>&lt;tree-ish&gt;</i>]</p>
+<p>For all specified files or directories, set the staged version to the version from the given commit or tree (which defaults to <b>HEAD</b>).</p><p>This means that <b>git</b> <b>reset</b> <i>&lt;pathspec&gt;</i> is the opposite of <b>git</b> <b>add</b> <i>&lt;pathspec&gt;</i>: it unstages all changes to the specified file(s) or directories. This is equivalent to <b>git</b> <b>restore</b> <b>--staged</b> <i>&lt;pathspec&gt;</i>....</p>
+<p>In this mode, <b>git</b> <b>reset</b> updates only the index (without updating the <b>HEAD</b> or working tree files). If you want to update the files as well as the index entries, use <b><a href="/docs/linux/man/1-git-restore/">git-restore</a></b>(1).</p> <p><b>git</b> <b>reset</b> (<b>--patch</b> | <b>-p</b>) [<i>&lt;tree-ish&gt;</i>] [<b>--</b>] [<i>&lt;pathspec&gt;</i>...]</p>
+<p>Interactively select changes from the difference between the index and the specified commit or tree (which defaults to <b>HEAD</b>). The index is modified using the chosen changes.</p><p>This means that <b>git</b> <b>reset</b> <b>-p</b> is the opposite of <b>git</b> <b>add</b> <b>-p</b>, i.e. you can use it to selectively unstage changes. See the &quot;Interactive Mode&quot; section of <b><a href="/docs/linux/man/1-git-add/">git-add</a></b>(1) to learn how to use the <b>--patch</b> option.</p> <p>See &quot;Reset, restore and revert&quot; in <b><a href="/docs/linux/man/1-git/">git</a></b>(1) for the differences between the three commands.</p> <h2>OPTIONS</h2>
+<p><b>-q</b>, <b>--quiet</b></p>
+<p>Be quiet, only report errors.</p>
+<p><b>--refresh</b>, <b>--no-refresh</b></p>
+<p>Refresh the index after a mixed reset. Enabled by default.</p>
+<p><b>--pathspec-from-file=</b><i>&lt;file&gt;</i></p>
+<p>Pathspec is passed in <i>&lt;file&gt;</i> instead of commandline args. If <i>&lt;file&gt;</i> is exactly <b>-</b> then standard input is used. Pathspec elements are separated by <i>LF</i> or <i>CR</i>/<i>LF</i>. Pathspec elements can be quoted as explained for the configuration variable <b>core.quotePath</b> (see <b><a href="/docs/linux/man/1-git-config/">git-config</a></b>(1)). See also <b>--pathspec-file-nul</b> and global <b>--literal-pathspecs</b>.</p>
+<p><b>--pathspec-file-nul</b></p>
+<p>Only meaningful with <b>--pathspec-from-file</b>. Pathspec elements are separated with <i>NUL</i> character and all other characters are taken literally (including newlines and quotes).</p>
+<p><b>-U</b><i>&lt;n&gt;</i>, <b>--unified=</b><i>&lt;n&gt;</i></p>
+<p>Generate diffs with <i>&lt;n&gt;</i> lines of context. The number of context lines defaults to <b>diff.context</b> or 3 if the configuration variable is unset. (<b>-U</b> without <i>&lt;n&gt;</i> is silently accepted as a synonym for <b>-p</b> due to a historical accident).</p>
+<p><b>--inter-hunk-context=</b><i>&lt;n&gt;</i></p>
+<p>Show the context between diff hunks, up to the specified <i>&lt;number&gt;</i> of lines, thereby fusing hunks that are close to each other. Defaults to <b>diff.interHunkContext</b> or 0 if the config option is unset.</p>
+<p><b>--</b></p>
+<p>Do not interpret any more arguments as options.</p>
+<p><i>&lt;pathspec&gt;</i>...</p>
+<p>Limits the paths affected by the operation.</p><p>For more details, see the <i>pathspec</i> entry in <b><a href="/docs/linux/man/7-gitglossary/">gitglossary</a></b>(7).</p> <h2>EXAMPLES</h2>
+<p>Undo add</p>  <pre>$ edit                                     <b>(1)</b>
 $ git add frotz.c filfre.c
-$ mailx                                    <code>(2)</code>
-$ git reset                                <code>(3)</code>
-$ git pull <a href="git://info.example.com/">git://info.example.com/</a> nitfol  <code>(4)</code>
-</pre>
-</dd></dl>
-<p> <code>1. </code>You are happily working on something, and find the changes in these files are in good order. You do not want to see them when you run <code>git diff</code>, because you plan to work on other files and changes with these files are distracting.<br/>
- <code>2. </code>Somebody asks you to pull, and the changes sound worthy of merging.<br/>
- <code>3. </code>However, you already dirtied the index (i.e. your index does not match the <code>HEAD</code> commit). But you know the pull you are going to make does not affect <code>frotz.c</code> or <code>filfre.c</code>, so you revert the index changes for these two files. Your changes in working tree remain there.<br/>
- <code>4. </code>Then you can pull and merge, leaving <code>frotz.c</code> and <code>filfre.c</code> changes still in the working tree.
-</dl>
-<p> Undo a commit and redo</p>
-<dl>
-<dl>
-<dd>
-<pre>
-$ git commit ...
-$ git reset --soft HEAD^      <code>(1)</code>
-$ edit                        <code>(2)</code>
-$ git commit -a -c ORIG_HEAD  <code>(3)</code>
-</pre>
-</dd></dl>
-<p> <code>1. </code>This is most often done when you remembered what you just committed is incomplete, or you misspelled your commit message, or both. Leaves working tree as it was before &quot;reset&quot;.<br/>
- <code>2. </code>Make corrections to working tree files.<br/>
- <code>3. </code>&quot;reset&quot; copies the old head to <code>.git/ORIG_HEAD</code>; redo the commit by starting with its log message. If you do not need to edit the message further, you can give <code>-C</code> option instead. </p>
-<p> See also the <code>--amend</code> option to <code><a href="/docs/linux/man/1-git-commit/">git-commit</a></code>(1).
-</dl>
-<p> Undo a commit, making it a topic branch</p>
-<dl>
-<dl>
-<dd>
-<pre>
-$ git branch topic/wip          <code>(1)</code>
-$ git reset --hard HEAD~3       <code>(2)</code>
-$ git switch topic/wip          <code>(3)</code>
-</pre>
-</dd></dl>
-<p> <code>1. </code>You have made some commits, but realize they were premature to be in the <code>master</code> branch. You want to continue polishing them in a topic branch, so create <code>topic/wip</code> branch off of the current <code>HEAD</code>.<br/>
- <code>2. </code>Rewind the master branch to get rid of those three commits.<br/>
- <code>3. </code>Switch to <code>topic/wip</code> branch and keep working.
-</dl>
-<p> Undo commits permanently</p>
-<dl>
-<dl>
-<dd>
-<pre>
-$ git commit ...
-$ git reset --hard HEAD~3   <code>(1)</code>
-</pre>
-</dd></dl>
-<p> <code>1. </code>The last three commits (<code>HEAD</code>, <code>HEAD^</code>, and <code>HEAD~2</code>) were bad and you do not want to ever see them again. Do <code>not</code> do this if you have already given these commits to somebody else. (See the &quot;RECOVERING FROM UPSTREAM REBASE&quot; section in <code><a href="/docs/linux/man/1-git-rebase/">git-rebase</a></code>(1) for the implications of doing so.)
-</dl>
-<p> Undo a merge or pull</p>
-<dl>
-<dl>
-<dd>
-<pre>
-$ git pull                         <code>(1)</code>
+$ mailx                                    <b>(2)</b>
+$ git reset                                <b>(3)</b>
+$ git pull git://info.example.com/ nitfol  <b>(4)</b></pre> 
+<table> <tr> <td style="text-align: right;"><b>1.</b></td> <td>You are happily working on something, and find the changes in these files are in good order. You do not want to see them when you run <b>git</b> <b>diff</b>, because you plan to work on other files and changes with these files are distracting.</td> </tr> <tr> <td style="text-align: right;"><b>2.</b></td> <td>Somebody asks you to pull, and the changes sound worthy of merging.</td> </tr> <tr> <td style="text-align: right;"><b>3.</b></td> <td>However, you already dirtied the index (i.e. your index does not match the <b>HEAD</b> commit). But you know the pull you are going to make does not affect <b>frotz.c</b> or <b>filfre.c</b>, so you revert the index changes for these two files. Your changes in working tree remain there.</td> </tr> <tr> <td style="text-align: right;"><b>4.</b></td> <td>Then you can pull and merge, leaving <b>frotz.c</b> and <b>filfre.c</b> changes still in the working tree.</td> </tr>
+</table> <p>Undo a commit and redo</p>  <pre>$ git commit ...
+$ git reset --soft HEAD^      <b>(1)</b>
+$ edit                        <b>(2)</b>
+$ git commit -a -c ORIG_HEAD  <b>(3)</b></pre> 
+<table> <tr> <td style="text-align: right;"><b>1.</b></td> <td>This is most often done when you remembered what you just committed is incomplete, or you misspelled your commit message, or both. Leaves working tree as it was before &quot;reset&quot;.</td> </tr> <tr> <td style="text-align: right;"><b>2.</b></td> <td>Make corrections to working tree files.</td> </tr> <tr> <td style="text-align: right;"><b>3.</b></td> <td>&quot;reset&quot; copies the old head to <b>.git/ORIG_HEAD</b>; redo the commit by starting with its log message. If you do not need to edit the message further, you can give <b>-C</b> option instead. See also the <b>--amend</b> option to <b><a href="/docs/linux/man/1-git-commit/">git-commit</a></b>(1).</td> </tr>
+</table> <p>Undo a commit, making it a topic branch</p>  <pre>$ git branch topic/wip          <b>(1)</b>
+$ git reset --hard HEAD~3       <b>(2)</b>
+$ git switch topic/wip          <b>(3)</b></pre> 
+<table> <tr> <td style="text-align: right;"><b>1.</b></td> <td>You have made some commits, but realize they were premature to be in the <b>master</b> branch. You want to continue polishing them in a topic branch, so create <b>topic/wip</b> branch off of the current <b>HEAD</b>.</td> </tr> <tr> <td style="text-align: right;"><b>2.</b></td> <td>Rewind the master branch to get rid of those three commits.</td> </tr> <tr> <td style="text-align: right;"><b>3.</b></td> <td>Switch to <b>topic/wip</b> branch and keep working.</td> </tr>
+</table> <p>Undo commits permanently</p>  <pre>$ git commit ...
+$ git reset --hard HEAD~3   <b>(1)</b></pre> 
+<table> <tr> <td style="text-align: right;"><b>1.</b></td> <td>The last three commits (<b>HEAD</b>, <b>HEAD^</b>, and <b>HEAD~2</b>) were bad and you do not want to ever see them again. Do <b>not</b> do this if you have already given these commits to somebody else. (See the &quot;RECOVERING FROM UPSTREAM REBASE&quot; section in <b><a href="/docs/linux/man/1-git-rebase/">git-rebase</a></b>(1) for the implications of doing so.)</td> </tr>
+</table> <p>Undo a merge or pull</p>  <pre>$ git pull                         <b>(1)</b>
 Auto-merging nitfol
 CONFLICT (content): Merge conflict in nitfol
 Automatic merge failed; fix conflicts and then commit the result.
-$ git reset --hard                 <code>(2)</code>
-$ git pull . topic/branch          <code>(3)</code>
+$ git reset --hard                 <b>(2)</b>
+$ git pull . topic/branch          <b>(3)</b>
 Updating from 41223... to 13134...
 Fast-forward
-$ git reset --hard ORIG_HEAD       <code>(4)</code>
-</pre>
-</dd></dl>
-<p> <code>1. </code>Try to update from the upstream resulted in a lot of conflicts; you were not ready to spend a lot of time merging right now, so you decide to do that later.<br/>
- <code>2. </code>&quot;pull&quot; has not made merge commit, so <code>git reset --hard</code> which is a synonym for <code>git reset --hard HEAD</code> clears the mess from the index file and the working tree.<br/>
- <code>3. </code>Merge a topic branch into the current branch, which resulted in a fast-forward.<br/>
- <code>4. </code>But you decided that the topic branch is not ready for public consumption yet. &quot;pull&quot; or &quot;merge&quot; always leaves the original tip of the current branch in <code>ORIG_HEAD</code>, so resetting hard to it brings your index file and the working tree back to that state, and resets the tip of the branch to that commit.
-</dl>
-<p> Undo a merge or pull inside a dirty working tree</p>
-<dl>
-<dl>
-<dd>
-$ git pull(1)<br/>
-            Auto<br/>
-        &#8211; merging nitfol<br/>
-          Merge made by recursive.nitfol<br/>
-    | 20 ++ ++ +&#8211; &#8211;&#8230; $ git reset&#8211; merge ORIG_HEAD(2)
-</dd></dl>
-<p> <code>1. </code>Even if you may have local modifications in your working tree, you can safely say <code>git pull</code> when you know that the change in the other branch does not overlap with them.<br/>
- <code>2. </code>After inspecting the result of the merge, you may find that the change in the other branch is unsatisfactory. Running <code>git reset --hard ORIG_HEAD</code> will let you go back to where you were, but it will discard your local changes, which you do not want. <code>git reset --merge</code> keeps your local changes.
-</dl>
-<p> Interrupted workflow</p>
-<dl>
-<dd> Suppose you are interrupted by an urgent fix request while you are in the middle of a large change. The files in your working tree are not in any shape to be committed yet, but you need to get to the other branch for a quick bugfix. </dd>
-<dl>
-<dd>
-$ git switch feature;<br/>
-#you were working in &#8220;feature&#8221; branch and<br/>
-    $ work work work;<br/>
-#got interrupted<br/>
-        $ git commit &#8211;<br/>
-    a &#8211; m &#8220;snapshot WIP&#8221;(1)$ git switch master $ fix fix fix $ git commit;<br/>
-#commit with real log<br/>
-        $ git switch feature<br/>
-            $ git reset&#8211; soft HEAD ^<br/>
-    ;<br/>
-#go back to WIP state(2)<br/>
-    $ git reset(3)
-</dd></dl>
-<p> <code>1. </code>This commit will get blown away so a throw-away log message is OK.<br/>
- <code>2. </code>This removes the <i>WIP</i> commit from the commit history, and sets your working tree to the state just before you made that snapshot.<br/>
- <code>3. </code>At this point the index file still has all the WIP changes you committed as <i>snapshot WIP</i>. This updates the index to show your WIP files as uncommitted. </p>
-<p> See also <code><a href="/docs/linux/man/1-git-stash/">git-stash</a></code>(1).
-</dl>
-<p> Reset a single file in the index</p>
-<dl>
-<dd> Suppose you have added a file to your index, but later decide you do not want to add it to your commit. You can remove the file from the index while keeping your changes with git reset. </dd>
-<dl>
-<dd>
-<pre>
-$ git reset -- frotz.c                      <code>(1)</code>
-$ git commit -m &quot;Commit files in index&quot;     <code>(2)</code>
-$ git add frotz.c                           <code>(3)</code>
-</pre>
-</dd></dl>
-<p> <code>1. </code>This removes the file from the index while keeping it in the working directory.<br/>
- <code>2. </code>This commits all other changes in the index.<br/>
- <code>3. </code>Adds the file to the index again.
-</dl>
-<p> Keep changes in working tree while discarding some previous commits</p>
-<dl>
-<dd> Suppose you are working on something and you commit it, and then you continue working a bit more, but now you think that what you have in your working tree should be in another branch that has nothing to do with what you committed previously. You can start a new branch and reset it while keeping the changes in your working tree. </dd>
-<dl>
-<dd>
-<pre>
-$ git tag start
+$ git reset --hard ORIG_HEAD       <b>(4)</b></pre> 
+<table> <tr> <td style="text-align: right;"><b>1.</b></td> <td>Try to update from the upstream resulted in a lot of conflicts; you were not ready to spend a lot of time merging right now, so you decide to do that later.</td> </tr> <tr> <td style="text-align: right;"><b>2.</b></td> <td>&quot;pull&quot; has not made merge commit, so <b>git</b> <b>reset</b> <b>--hard</b> which is a synonym for <b>git</b> <b>reset</b> <b>--hard</b> <b>HEAD</b> clears the mess from the index file and the working tree.</td> </tr> <tr> <td style="text-align: right;"><b>3.</b></td> <td>Merge a topic branch into the current branch, which resulted in a fast-forward.</td> </tr> <tr> <td style="text-align: right;"><b>4.</b></td> <td>But you decided that the topic branch is not ready for public consumption yet. &quot;pull&quot; or &quot;merge&quot; always leaves the original tip of the current branch in <b>ORIG_HEAD</b>, so resetting hard to it brings your index file and the working tree back to that state, and resets the tip of the branch to that commit.</td> </tr>
+</table> <p>Undo a merge or pull inside a dirty working tree</p>  <pre>$ git pull                         <b>(1)</b>
+Auto-merging nitfol
+Merge made by recursive.
+ nitfol                |   20 +++++----
+ ...
+$ git reset --merge ORIG_HEAD      <b>(2)</b></pre> 
+<table> <tr> <td style="text-align: right;"><b>1.</b></td> <td>Even if you may have local modifications in your working tree, you can safely say <b>git</b> <b>pull</b> when you know that the change in the other branch does not overlap with them.</td> </tr> <tr> <td style="text-align: right;"><b>2.</b></td> <td>After inspecting the result of the merge, you may find that the change in the other branch is unsatisfactory. Running <b>git</b> <b>reset</b> <b>--hard</b> <b>ORIG_HEAD</b> will let you go back to where you were, but it will discard your local changes, which you do not want. <b>git</b> <b>reset</b> <b>--merge</b> keeps your local changes.</td> </tr>
+</table> <p>Interrupted workflow</p>
+<p>Suppose you are interrupted by an urgent fix request while you are in the middle of a large change. The files in your working tree are not in any shape to be committed yet, but you need to get to the other branch for a quick bugfix.</p> <pre>$ git switch feature  ;# you were working in &quot;feature&quot; branch and
+$ work work work      ;# got interrupted
+$ git commit -a -m &quot;snapshot WIP&quot;                 <b>(1)</b>
+$ git switch master
+$ fix fix fix
+$ git commit ;# commit with real log
+$ git switch feature
+$ git reset --soft HEAD^ ;# go back to WIP state  <b>(2)</b>
+$ git reset                                       <b>(3)</b></pre> 
+<table> <tr> <td style="text-align: right;"><b>1.</b></td> <td>This commit will get blown away so a throw-away log message is OK.</td> </tr> <tr> <td style="text-align: right;"><b>2.</b></td> <td>This removes the <i>WIP</i> commit from the commit history, and sets your working tree to the state just before you made that snapshot.</td> </tr> <tr> <td style="text-align: right;"><b>3.</b></td> <td>At this point the index file still has all the WIP changes you committed as <i>snapshot WIP</i>. This updates the index to show your WIP files as uncommitted. See also <b><a href="/docs/linux/man/1-git-stash/">git-stash</a></b>(1).</td> </tr>
+</table> <p>Reset a single file in the index</p>
+<p>Suppose you have added a file to your index, but later decide you do not want to add it to your commit. You can remove the file from the index while keeping your changes with git reset.</p> <pre>$ git reset -- frotz.c                      <b>(1)</b>
+$ git commit -m &quot;Commit files in index&quot;     <b>(2)</b>
+$ git add frotz.c                           <b>(3)</b></pre> 
+<table> <tr> <td style="text-align: right;"><b>1.</b></td> <td>This removes the file from the index while keeping it in the working directory.</td> </tr> <tr> <td style="text-align: right;"><b>2.</b></td> <td>This commits all other changes in the index.</td> </tr> <tr> <td style="text-align: right;"><b>3.</b></td> <td>Adds the file to the index again.</td> </tr>
+</table> <p>Keep changes in working tree while discarding some previous commits</p>
+<p>Suppose you are working on something and you commit it, and then you continue working a bit more, but now you think that what you have in your working tree should be in another branch that has nothing to do with what you committed previously. You can start a new branch and reset it while keeping the changes in your working tree.</p> <pre>$ git tag start
 $ git switch -c branch1
 $ edit
-$ git commit ...                            <code>(1)</code>
+$ git commit ...                            <b>(1)</b>
 $ edit
-$ git switch -c branch2                     <code>(2)</code>
-$ git reset --keep start                    <code>(3)</code>
-</pre>
-</dd></dl>
-<p> <code>1. </code>This commits your first edits in <code>branch1</code>.<br/>
- <code>2. </code>In the ideal world, you could have realized that the earlier commit did not belong to the new topic when you created and switched to <code>branch2</code> (i.e. <code>git switch -c branch2 start</code>), but nobody is perfect.<br/>
- <code>3. </code>But you can use <code>reset --keep</code> to remove the unwanted commit after you switched to <code>branch2</code>.
-</dl>
-<p> Split a commit apart into a sequence of commits</p>
-<dl>
-<dd> Suppose that you have created lots of logically separate changes and committed them together. Then, later you decide that it might be better to have each logical chunk associated with its own commit. You can use git reset to rewind history without changing the contents of your local files, and then successively use <code>git add -p</code> to interactively select which hunks to include into each commit, using <code>git commit -c</code> to pre-populate the commit message. </dd>
-<dl>
-<dd>
-$ git reset &#8211; N HEAD ^ (1)<br/>
-                               $ git add<br/>
-                           &#8211; p(2) $ git diff&#8211; cached(3) $ git commit &#8211; c HEAD @{1}(4)&#8230;(5) $ git add&#8230;(6) $ git diff&#8211; cached(7) $ git commit&#8230;(8)
-</dd></dl>
-<p> <code>1. </code>First, reset the history back one commit so that we remove the original commit, but leave the working tree with all the changes. The -N ensures that any new files added with <code>HEAD</code> are still marked so that <code>git add -p</code> will find them.<br/>
- <code>2. </code>Next, we interactively select diff hunks to add using the <code>git add -p</code> facility. This will ask you about each diff hunk in sequence and you can use simple commands such as &quot;yes, include this&quot;, &quot;No don&#8217;t include this&quot; or even the very powerful &quot;edit&quot; facility.<br/>
- <code>3. </code>Once satisfied with the hunks you want to include, you should verify what has been prepared for the first commit by using <code>git diff --cached</code>. This shows all the changes that have been moved into the index and are about to be committed.<br/>
- <code>4. </code>Next, commit the changes stored in the index. The <code>-c</code> option specifies to pre-populate the commit message from the original message that you started with in the first commit. This is helpful to avoid retyping it. The <code>HEAD@{1}</code> is a special notation for the commit that <code>HEAD</code> used to be at prior to the original reset commit (1 change ago). See <code><a href="/docs/linux/man/1-git-reflog/">git-reflog</a></code>(1) for more details. You may also use any other valid commit reference.<br/>
- <code>5. </code>You can repeat steps 2-4 multiple times to break the original code into any number of commits.<br/>
- <code>6. </code>Now you&#8217;ve split out many of the changes into their own commits, and might no longer use the patch mode of <code>git add</code>, in order to select all remaining uncommitted changes.<br/>
- <code>7. </code>Once again, check to verify that you&#8217;ve included what you want to. You may also wish to verify that git diff doesn&#8217;t show any remaining changes to be committed later.<br/>
- <code>8. </code>And finally create the final commit.
-</dl>
-<h2>DISCUSSION</h2>
-<p> The tables below show what happens when running: </p>
-<dl>
-<dd>
-<pre>
-git reset --option target
-</pre>
-</dd></dl>
-<p> to reset the <code>HEAD</code> to another commit (<code>target</code>) with the different reset options depending on the state of the files. </p>
-<p> In these tables, <code>A</code>, <code>B</code>, <code>C</code> and <code>D</code> are some different states of a file. For example, the first line of the first table means that if a file is in state <code>A</code> in the working tree, in state <code>B</code> in the index, in state <code>C</code> in <code>HEAD</code> and in state <code>D</code> in the target, then <code>git reset --soft target</code> will leave the file in the working tree in state <code>A</code> and in the index in state <code>B</code>. It resets (i.e. moves) the <code>HEAD</code> (i.e. the tip of the current branch, if you are on one) to <code>target</code> (which has the file in state <code>D</code>). </p>
-<dl>
-<dd>
-working index HEAD target working index HEAD&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; --A B C D&#8211; soft A B D&#8211; mixed A D D&#8211; hard D D D&#8211; merge(disallowed)&#8211; keep(disallowed)
-</dd></dl>
-<dl>
-<dd>
-working index HEAD target working index HEAD&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; --A B C C&#8211; soft A B C&#8211; mixed A C C&#8211; hard C C C&#8211; merge(disallowed)&#8211; keep A C C
-</dd></dl>
-<dl>
-<dd>
-working index HEAD target working index HEAD&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; --B B C D&#8211; soft B B D&#8211; mixed B D D&#8211; hard D D D&#8211; merge D D D&#8211; keep(disallowed)
-</dd></dl>
-<dl>
-<dd>
-working index HEAD target working index HEAD&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; --B B C C&#8211; soft B B C&#8211; mixed B C C&#8211; hard C C C&#8211; merge C C C&#8211; keep B C C
-</dd></dl>
-<dl>
-<dd>
-working index HEAD target working index HEAD&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; --B C C D&#8211; soft B C D&#8211; mixed B D D&#8211; hard D D D&#8211; merge(disallowed)&#8211; keep(disallowed)
-</dd></dl>
-<dl>
-<dd>
-working index HEAD target working index HEAD&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; --B C C C&#8211; soft B C C&#8211; mixed B C C&#8211; hard C C C&#8211; merge B C C&#8211; keep B C C
-</dd></dl>
-<p> <code>reset --merge</code> is meant to be used when resetting out of a conflicted merge. Any mergy operation guarantees that the working tree file that is involved in the merge does not have a local change with respect to the index before it starts, and that it writes the result out to the working tree. So if we see some difference between the index and the target and also between the index and the working tree, then it means that we are not resetting out from a state that a mergy operation left after failing with a conflict. That is why we disallow <code>--merge</code> option in this case. </p>
-<p> <code>reset --keep</code> is meant to be used when removing some of the last commits in the current branch while keeping changes in the working tree. If there could be conflicts between the changes in the commit we want to remove and the changes in the working tree we want to keep, the reset is disallowed. That&#8217;s why it is disallowed if there are both changes between the working tree and <code>HEAD</code>, and between <code>HEAD</code> and the target. To be safe, it is also disallowed when there are unmerged entries. </p>
-<p> The following tables show what happens when there are unmerged entries: </p>
-<dl>
-<dd>
-working index HEAD target working index HEAD&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; --X U A B&#8211; soft(disallowed)&#8211; mixed X B B<br/>
-    &#8212; hard B B B<br/>
-    &#8212; merge B B B<br/>
-    &#8212; keep(disallowed)
-</dd></dl>
-<dl>
-<dd>
-<pre><code>
-working index HEAD target working index HEAD-- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --X U A A-- soft(disallowed)-- mixed X A A
-    -- hard A A A
-    -- merge A A A
-    -- keep(disallowed)
-</code></pre>
-</dd></dl>
-<p> <code>X</code> means any state and <code>U</code> means an unmerged index.</p>
-<h2>GIT</h2>
-<p> Part of the <code><a href="/docs/linux/man/1-git/">git</a></code>(1) suite </p>
+$ git switch -c branch2                     <b>(2)</b>
+$ git reset --keep start                    <b>(3)</b></pre> 
+<table> <tr> <td style="text-align: right;"><b>1.</b></td> <td>This commits your first edits in <b>branch1</b>.</td> </tr> <tr> <td style="text-align: right;"><b>2.</b></td> <td>In the ideal world, you could have realized that the earlier commit did not belong to the new topic when you created and switched to <b>branch2</b> (i.e. <b>git</b> <b>switch</b> <b>-c</b> <b>branch2</b> <b>start</b>), but nobody is perfect.</td> </tr> <tr> <td style="text-align: right;"><b>3.</b></td> <td>But you can use <b>reset</b> <b>--keep</b> to remove the unwanted commit after you switched to <b>branch2</b>.</td> </tr>
+</table> <p>Split a commit apart into a sequence of commits</p>
+<p>Suppose that you have created lots of logically separate changes and committed them together. Then, later you decide that it might be better to have each logical chunk associated with its own commit. You can use git reset to rewind history without changing the contents of your local files, and then successively use <b>git</b> <b>add</b> <b>-p</b> to interactively select which hunks to include into each commit, using <b>git</b> <b>commit</b> <b>-c</b> to pre-populate the commit message.</p> <pre>$ git reset -N HEAD^                        <b>(1)</b>
+$ git add -p                                <b>(2)</b>
+$ git diff --cached                         <b>(3)</b>
+$ git commit -c HEAD@{1}                    <b>(4)</b>
+...                                         <b>(5)</b>
+$ git add ...                               <b>(6)</b>
+$ git diff --cached                         <b>(7)</b>
+$ git commit ...                            <b>(8)</b></pre> 
+<table> <tr> <td style="text-align: right;"><b>1.</b></td> <td>First, reset the history back one commit so that we remove the original commit, but leave the working tree with all the changes. The <b>-N</b> ensures that any new files added with <b>HEAD</b> are still marked so that <b>git</b> <b>add</b> <b>-p</b> will find them.</td> </tr> <tr> <td style="text-align: right;"><b>2.</b></td> <td>Next, we interactively select diff hunks to add using the <b>git</b> <b>add</b> <b>-p</b> facility. This will ask you about each diff hunk in sequence and you can use simple commands such as &quot;yes, include this&quot;, &quot;No don’t include this&quot; or even the very powerful &quot;edit&quot; facility.</td> </tr> <tr> <td style="text-align: right;"><b>3.</b></td> <td>Once satisfied with the hunks you want to include, you should verify what has been prepared for the first commit by using <b>git</b> <b>diff</b> <b>--cached</b>. This shows all the changes that have been moved into the index and are about to be committed.</td> </tr> <tr> <td style="text-align: right;"><b>4.</b></td> <td>Next, commit the changes stored in the index. The <b>-c</b> option specifies to pre-populate the commit message from the original message that you started with in the first commit. This is helpful to avoid retyping it. The <b>HEAD@</b>{1} is a special notation for the commit that <b>HEAD</b> used to be at prior to the original reset commit (1 change ago). See <b><a href="/docs/linux/man/1-git-reflog/">git-reflog</a></b>(1) for more details. You may also use any other valid commit reference.</td> </tr> <tr> <td style="text-align: right;"><b>5.</b></td> <td>You can repeat steps 2-4 multiple times to break the original code into any number of commits.</td> </tr> <tr> <td style="text-align: right;"><b>6.</b></td> <td>Now you’ve split out many of the changes into their own commits, and might no longer use the patch mode of <b>git</b> <b>add</b>, in order to select all remaining uncommitted changes.</td> </tr> <tr> <td style="text-align: right;"><b>7.</b></td> <td>Once again, check to verify that you’ve included what you want to. You may also wish to verify that git diff doesn’t show any remaining changes to be committed later.</td> </tr> <tr> <td style="text-align: right;"><b>8.</b></td> <td>And finally create the final commit.</td> </tr>
+</table> <h2>DISCUSSION</h2>
+<p>The tables below show what happens when running:</p>
+ <pre>git reset --option target</pre> 
+<p>to reset the <b>HEAD</b> to another commit (<b>target</b>) with the different reset options depending on the state of the files.</p>
+<p>In these tables, <b>A</b>, <b>B</b>, <b>C</b> and <b>D</b> are some different states of a file. For example, the first line of the first table means that if a file is in state <b>A</b> in the working tree, in state <b>B</b> in the index, in state <b>C</b> in <b>HEAD</b> and in state <b>D</b> in the target, then <b>git</b> <b>reset</b> <b>--soft</b> <b>target</b> will leave the file in the working tree in state <b>A</b> and in the index in state <b>B</b>. It resets (i.e. moves) the <b>HEAD</b> (i.e. the tip of the current branch, if you are on one) to <b>target</b> (which has the file in state <b>D</b>).</p>
+ <pre>working index HEAD target         working index HEAD
+----------------------------------------------------
+ A       B     C    D     --soft   A       B     D
+                          --mixed  A       D     D
+                          --hard   D       D     D
+                          --merge (disallowed)
+                          --keep  (disallowed)</pre>  <pre>working index HEAD target         working index HEAD
+----------------------------------------------------
+ A       B     C    C     --soft   A       B     C
+                          --mixed  A       C     C
+                          --hard   C       C     C
+                          --merge (disallowed)
+                          --keep   A       C     C</pre>  <pre>working index HEAD target         working index HEAD
+----------------------------------------------------
+ B       B     C    D     --soft   B       B     D
+                          --mixed  B       D     D
+                          --hard   D       D     D
+                          --merge  D       D     D
+                          --keep  (disallowed)</pre>  <pre>working index HEAD target         working index HEAD
+----------------------------------------------------
+ B       B     C    C     --soft   B       B     C
+                          --mixed  B       C     C
+                          --hard   C       C     C
+                          --merge  C       C     C
+                          --keep   B       C     C</pre>  <pre>working index HEAD target         working index HEAD
+----------------------------------------------------
+ B       C     C    D     --soft   B       C     D
+                          --mixed  B       D     D
+                          --hard   D       D     D
+                          --merge (disallowed)
+                          --keep  (disallowed)</pre>  <pre>working index HEAD target         working index HEAD
+----------------------------------------------------
+ B       C     C    C     --soft   B       C     C
+                          --mixed  B       C     C
+                          --hard   C       C     C
+                          --merge  B       C     C
+                          --keep   B       C     C</pre> <p><b>git</b> <b>reset</b> <b>--merge</b> is meant to be used when resetting out of a conflicted merge. Any mergy operation guarantees that the working tree file that is involved in the merge does not have a local change with respect to the index before it starts, and that it writes the result out to the working tree. So if we see some difference between the index and the target and also between the index and the working tree, then it means that we are not resetting out from a state that a mergy operation left after failing with a conflict. That is why we disallow <b>--merge</b> option in this case.</p>
+<p><b>git</b> <b>reset</b> <b>--keep</b> is meant to be used when removing some of the last commits in the current branch while keeping changes in the working tree. If there could be conflicts between the changes in the commit we want to remove and the changes in the working tree we want to keep, the reset is disallowed. That’s why it is disallowed if there are both changes between the working tree and <b>HEAD</b>, and between <b>HEAD</b> and the target. To be safe, it is also disallowed when there are unmerged entries.</p>
+<p>The following tables show what happens when there are unmerged entries:</p>
+ <pre>working index HEAD target         working index HEAD
+----------------------------------------------------
+ X       U     A    B     --soft  (disallowed)
+                          --mixed  X       B     B
+                          --hard   B       B     B
+                          --merge  B       B     B
+                          --keep  (disallowed)</pre>  <pre>working index HEAD target         working index HEAD
+----------------------------------------------------
+ X       U     A    A     --soft  (disallowed)
+                          --mixed  X       A     A
+                          --hard   A       A     A
+                          --merge  A       A     A
+                          --keep  (disallowed)</pre> <p><b>X</b> means any state and <b>U</b> means an unmerged index.</p> <h2>GIT</h2>
+<p>Part of the <b><a href="/docs/linux/man/1-git/">git</a></b>(1) suite</p>
