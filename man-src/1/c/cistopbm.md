@@ -14,7 +14,7 @@ description: "cistopbm – convert Compuserve RLE image to PBM"
 <p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
 <p><b>cistopbm</b> reads a Compuserve RLE file as input. and produces a PBM image as output.</p>
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>cistopbm</b> recognizes the following command line option:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>cistopbm</b> recognizes the following command line option:</p>
 
 <dl> 
 <dt><b>-i</b></dt> 

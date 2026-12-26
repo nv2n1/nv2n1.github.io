@@ -14,7 +14,7 @@ description: "fiascotopnm – Convert compressed FIASCO image to PGM, or PPM"
 <p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
 <p><b>fiascotopnm</b> decompresses the named FIASCO files, or the Standard Input if no file is named, and writes the images as PGM, or PPM files, depending on whether the FIASCO image is black and white or color.</p>
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>fiascotopnm</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>fiascotopnm</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-o</b>[<i>name</i>], <b>--output=</b>[<i>name</i>]</dt> 

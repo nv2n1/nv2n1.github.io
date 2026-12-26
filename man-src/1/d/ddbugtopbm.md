@@ -20,7 +20,7 @@ description: "ddbugtopbm – convert Diddle or DiddleBug sketches to PBM files"
 <p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
 <p><b>ddbugtopbm</b> converts all sketches present in a database used by the PalmOS programs <b>Diddle</b> or <b>DiddleBug</b> into appropriately-named PBM files. The backup copy of DiddleBug's database you should use as this program's input is usually called <b>DiddleBugDB.pdb</b>. Or if you use the original Diddle, it has two separate DBs - <b>DiddleDB.pdb</b>, containing unnamed `scratch' sketches, and <b>DiddleIDB.pdb</b>, containing the saved (and named) sketches which are listed by its `index' option. You can feed this program any of these three on standard input.</p>
  <h2>OPTIONS</h2>
-<p>There are no command line options defined specifically for <b>ddbugtopbm</b>, but it recognizes the options common to all programs based on libnetpbm (See <a href="index.html#commonoptions"> <br/> Common Options</a> .)</p>
+<p>There are no command line options defined specifically for <b>ddbugtopbm</b>, but it recognizes the options common to all programs based on libnetpbm (See Common Options .)</p>
  <h2>USING THE PROGRAM</h2>
 <p>I recommend you <i>not</i> run <b>ddbugtopbm</b> from your Palm backup directory, i.e. don't run it from the directory the DB will normally be in. Instead, run it from some other directory (perhaps you could make a directory purely to hold the PBM files, just to keep things simple) and use an absolute or relative path to the DB.</p>
 <p>The filenames used for the output PBMs are based on the names given to each sketch; if you have an unnamed sketch, it's given a name along the lines of <b>sketch-0123.pbm</b>.</p>

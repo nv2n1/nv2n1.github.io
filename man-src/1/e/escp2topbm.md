@@ -17,7 +17,7 @@ description: "escp2topbm – convert an ESC/P2 printer file to a PBM image"
 <p>The input is from the file named by the <i>printfile</i> argument, or from Standard Input if you don't specify <i>printfile</i>. The output is to Standard Output.</p>
 <p><b>escp2topbm</b> understands compression modes 0 (uncompressed) and 1 (RLE compressed) in the Epson input stream.</p>
  <h2>OPTIONS</h2>
-<p>There are no command line options defined specifically for <b>escp2topbm</b>, but it recognizes the options common to all programs based on libnetpbm (See <a href="index.html#commonoptions"> <br/> Common Options</a> .)</p>
+<p>There are no command line options defined specifically for <b>escp2topbm</b>, but it recognizes the options common to all programs based on libnetpbm (See Common Options .)</p>
 <p>Before Netpbm 10.72 (September 2015), the Netpbm common option <b>-plain</b> has no effect on <b>escp2topbm</b> .</p>
  <h2>HINTS</h2>
 <p>As <b>escp2topbm</b> is a simple program, created mainly to test <b>pbmtoescp2</b>, there are some restrictions:</p>

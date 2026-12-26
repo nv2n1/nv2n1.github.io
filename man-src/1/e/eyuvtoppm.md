@@ -16,7 +16,7 @@ description: "eyuvtoppm – convert a Berkeley YUV file to a PPM file"
 <p><b>eyuvtoppm</b> reads a Berkeley Encoder YUV (not the same as Abekas YUV) file as input and produces a PPM image on Standard Output.</p>
 <p>With no filename argument takes input from Standard Input. Otherwise, <i>eyuvfile </i> is the file specification of the input file.</p>
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>eyuvtoppm</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>eyuvtoppm</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>--width</b> <i>width</i></dt> 

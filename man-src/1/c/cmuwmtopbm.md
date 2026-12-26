@@ -14,7 +14,7 @@ description: "cmuwmtopbm – convert a CMU window manager bitmap into a PBM imag
 <p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
 <p><b>cmuwmtopbm</b> reads a CMU window manager bitmap as input and produces a PBM image as output.</p>
  <h2>OPTIONS</h2>
-<p>There are no command line options defined specifically for <b>cmuwmtopbm</b>, but it recognizes the options common to all programs based on libnetpbm. (See <a href="index.html#commonoptions"> <br/> Common Options</a> ).</p>
+<p>There are no command line options defined specifically for <b>cmuwmtopbm</b>, but it recognizes the options common to all programs based on libnetpbm. (See Common Options ).</p>
  <h2>SEE ALSO</h2>
 <p><b><a href="/docs/linux/man/1-pbmtocmuwm/">pbmtocmuwm</a></b>(1), <b>pbm</b>(1)</p>
  <h2>AUTHOR</h2>
