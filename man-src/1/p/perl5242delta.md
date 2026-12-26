@@ -5,82 +5,31 @@ name: "perl5242delta"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perl5242delta/"
-description: "perl5242delta - what is new for perl v5.24.2"
+description: "perl5242delta – what is new for perl v5.24.2"
 ---
 
-perl5242delta - what is new for perl v5.24.2 
-
-<h2>DESCRIPTION</h2>
-
- This document describes differences between the 5.24.1 release and the 5.24.2 release. 
-
- If you are upgrading from an earlier release such as 5.24.0, first read perl5241delta, which describes differences between 5.24.0 and 5.24.1.
-
-<h2>Security</h2>
-
-<h3>Improved handling of '.' in @INC in base.pm</h3>
-
- The handling of (the removal of) <tt>'.'</tt> in <tt>@INC</tt> in base has been improved. This resolves some problematic behaviour in the approach taken in Perl 5.24.1, which is probably best described in the following two threads on the Perl 5 Porters mailing list: &lt;<a rel="nofollow" HREF="http://www.nntp.perl.org/group/perl.perl5.porters/2016/08/msg238991.html">http://www.nntp.perl.org/group/perl.perl5.porters/2016/08/msg238991.html</a>&gt;, &lt;<a rel="nofollow" HREF="http://www.nntp.perl.org/group/perl.perl5.porters/2016/10/msg240297.html">http://www.nntp.perl.org/group/perl.perl5.porters/2016/10/msg240297.html</a>&gt;.
-
-<h3>Escaped colons and relative paths in PATH</h3>
-
- On Unix systems, Perl treats any relative paths in the PATH environment variable as tainted when starting a new process. Previously, it was allowing a backslash to escape a colon (unlike the OS), consequently allowing relative paths to be considered safe if the PATH was set to something like <tt>&quot;/\:.&quot;</tt>. The check has been fixed to treat <tt>&quot;.&quot;</tt> as tainted in that example.
-
-<h2>Modules and Pragmata</h2>
-
-<h3>Updated Modules and Pragmata</h3>
-
-<dl>
-<dt>&bull;
-</dt><dd> base has been upgraded from version 2.23 to 2.23_01.
-</dd><dt>&bull;
-</dt><dd> Module::CoreList has been upgraded from version 5.20170114_24 to 5.20170715_24.</dd></dl>
-
-<h2>Selected Bug Fixes</h2>
-
-<dl>
-<dt>&bull;
-</dt><dd> Fixed a crash with <tt>&quot;s///l&quot;</tt> where it thought it was dealing with UTF-8 when it wasn't. [perl #129038] &lt;<a rel="nofollow" HREF="https://rt.perl.org/Ticket/Display.html?id=129038">https://rt.perl.org/Ticket/Display.html?id=129038</a>&gt;</dd></dl>
-
-<h2>Acknowledgements</h2>
-
- Perl 5.24.2 represents approximately 6 months of development since Perl 5.24.1 and contains approximately 2,500 lines of changes across 53 files from 18 authors. 
-
- Excluding auto-generated files, documentation and release tools, there were approximately 960 lines of changes to 17 .pm, .t, .c and .h files. 
-
- Perl continues to flourish into its third decade thanks to a vibrant community of users and developers. The following people are known to have contributed the improvements that became Perl 5.24.2: 
-
- Aaron Crane, Abigail, Aristotle Pagaltzis, Chris 'BinGOs' Williams, Dan Collins, David Mitchell, Eric Herman, Father Chrysostomos, James E Keenan, Karl Williamson, Lukas Mai, Renee Baecker, Ricardo Signes, Sawyer X, Stevan Little, Steve Hay, Tony Cook, Yves Orton. 
-
- The list above is almost certainly incomplete as it is automatically generated from version control history. In particular, it does not include the names of the (very much appreciated) contributors who reported issues to the Perl bug tracker. 
-
- Many of the changes included in this version originated in the CPAN modules included in Perl's core. We're grateful to the entire CPAN community for helping Perl to flourish. 
-
- For a more complete list of all of Perl's historical contributors, please see the <i></i><i>AUTHORS</i><i></i> file in the Perl source distribution.
-
-<h2>Reporting Bugs</h2>
-
- If you find what you think is a bug, you might check the articles recently posted to the comp.lang.perl.misc newsgroup and the perl bug database at &lt;<a rel="nofollow" HREF="https://rt.perl.org/">https://rt.perl.org/</a>&gt; . There may also be information at &lt;<a rel="nofollow" HREF="http://www.perl.org/">http://www.perl.org/</a>&gt; , the Perl Home Page. 
-
- If you believe you have an unreported bug, please run the perlbug program included with your release. Be sure to trim your bug down to a tiny but sufficient test case. Your bug report, along with the output of <tt>&quot;perl -V&quot;</tt>, will be sent off to perlbug [at] perl.org to be analysed by the Perl porting team. 
-
- If the bug you are reporting has security implications which make it inappropriate to send to a publicly archived mailing list, then see ``SECURITY VULNERABILITY CONTACT INFORMATION'' in perlsec for details of how to report the issue.
-
-<h2>SEE ALSO</h2>
-
- The <i>Changes</i> file for an explanation of how to view exhaustive details on what changed. 
-
- The <i></i><i>INSTALL</i><i></i> file for how to build Perl. 
-
- The <i></i><i>README</i><i></i> file for general stuff. 
-
- The <i>Artistic</i> and <i>Copying</i> files for copyright information. 
-
-
-
-<dt><a HREF="#lbAG">Modules and Pragmata</a>
-</dt><dt><a HREF="#lbAI">Selected Bug Fixes</a>
-</dt><dt><a HREF="#lbAJ">Acknowledgements</a>
-</dt><dt><a HREF="#lbAK">Reporting Bugs</a>
-</dt><dt><a HREF="#lbAL">SEE ALSO</a>
-</dt></dl>
+<p>perl5242delta – what is new for perl v5.24.2</p> <h2>DESCRIPTION</h2>
+<p>This document describes differences between the 5.24.1 release and the 5.24.2 release.</p>
+<p>If you are upgrading from an earlier release such as 5.24.0, first read perl5241delta, which describes differences between 5.24.0 and 5.24.1.</p> <h2>Security</h2> <h3>Improved handling of '.' in @INC in base.pm</h3>
+<p>The handling of (the removal of) '.' in @INC in base has been improved. This resolves some problematic behaviour in the approach taken in Perl 5.24.1, which is probably best described in the following two threads on the Perl 5 Porters mailing list: &lt;http://www.nntp.perl.org/group/perl.perl5.porters/2016/08/msg238991.html&gt;, &lt;http://www.nntp.perl.org/group/perl.perl5.porters/2016/10/msg240297.html&gt;.</p> <h3>&quot;Escaped&quot; colons and relative paths in PATH</h3>
+<p>On Unix systems, Perl treats any relative paths in the PATH environment variable as tainted when starting a new process. Previously, it was allowing a backslash to escape a colon (unlike the OS), consequently allowing relative paths to be considered safe if the PATH was set to something like &quot;/\:.&quot;. The check has been fixed to treat &quot;.&quot; as tainted in that example.</p> <h2>Modules and Pragmata</h2> <h3>Updated Modules and Pragmata</h3>
+<ul> <li>base has been upgraded from version 2.23 to 2.23_01.</li> <li>Module::CoreList has been upgraded from version 5.20170114_24 to 5.20170715_24.</li>
+</ul> <h2>Selected Bug Fixes</h2>
+<dl> 
+<dt>•</dt> 
+<dd>Fixed a crash with &quot;s///l&quot; where it thought it was dealing with UTF-8 when it wasn't. [GH #15543] &lt;https://github.com/Perl/perl5/issues/15543&gt;</dd>
+</dl> <h2>Acknowledgements</h2>
+<p>Perl 5.24.2 represents approximately 6 months of development since Perl 5.24.1 and contains approximately 2,500 lines of changes across 53 files from 18 authors.</p>
+<p>Excluding auto-generated files, documentation and release tools, there were approximately 960 lines of changes to 17 .pm, .t, .c and .h files.</p>
+<p>Perl continues to flourish into its third decade thanks to a vibrant community of users and developers. The following people are known to have contributed the improvements that became Perl 5.24.2:</p>
+<p>Aaron Crane, Abigail, Aristotle Pagaltzis, Chris 'BinGOs' Williams, Dan Collins, David Mitchell, Eric Herman, Father Chrysostomos, James E Keenan, Karl Williamson, Lukas Mai, Renee Baecker, Ricardo Signes, Sawyer X, Stevan Little, Steve Hay, Tony Cook, Yves Orton.</p>
+<p>The list above is almost certainly incomplete as it is automatically generated from version control history. In particular, it does not include the names of the (very much appreciated) contributors who reported issues to the Perl bug tracker.</p>
+<p>Many of the changes included in this version originated in the CPAN modules included in Perl's core. We're grateful to the entire CPAN community for helping Perl to flourish.</p>
+<p>For a more complete list of all of Perl's historical contributors, please see the <i>AUTHORS</i> file in the Perl source distribution.</p> <h2>Reporting Bugs</h2>
+<p>If you find what you think is a bug, you might check the articles recently posted to the comp.lang.perl.misc newsgroup and the perl bug database at &lt;https://rt.perl.org/&gt; . There may also be information at &lt;http://www.perl.org/&gt; , the Perl Home Page.</p>
+<p>If you believe you have an unreported bug, please run the perlbug program included with your release. Be sure to trim your bug down to a tiny but sufficient test case. Your bug report, along with the output of &quot;perl -V&quot;, will be sent off to perlbug@perl.org to be analysed by the Perl porting team.</p>
+<p>If the bug you are reporting has security implications which make it inappropriate to send to a publicly archived mailing list, then see &quot;SECURITY VULNERABILITY CONTACT INFORMATION&quot; in perlsec for details of how to report the issue.</p> <h2>SEE ALSO</h2>
+<p>The <i>Changes</i> file for an explanation of how to view exhaustive details on what changed.</p>
+<p>The <i>INSTALL</i> file for how to build Perl.</p>
+<p>The <i>README</i> file for general stuff.</p>
+<p>The <i>Artistic</i> and <i>Copying</i> files for copyright information.</p>

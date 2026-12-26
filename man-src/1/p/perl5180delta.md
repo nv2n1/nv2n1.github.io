@@ -8,1843 +8,421 @@ url: "/docs/linux/man/1-perl5180delta/"
 description: "perl5180delta – what is new for perl v5.18.0"
 ---
 
-<p> perl5180delta &#8211; what is new for perl v5.18.0 </p>
-<h2>DESCRIPTION</h2>
-<p> This document describes differences between the v5.16.0 release and the v5.18.0 release. </p>
-<p> If you are upgrading from an earlier release such as v5.14.0, first read perl5160delta, which describes differences between v5.14.0 and v5.16.0.</p>
-<h2>Core Enhancements</h2>
-<h3>New mechanism for experimental features</h3>
-<p> Newly-added experimental features will now require this incantation: </p>
-<pre>
-    no warnings &quot;experimental::feature_name&quot;;
+<p>perl5180delta – what is new for perl v5.18.0</p> <h2>DESCRIPTION</h2>
+<p>This document describes differences between the v5.16.0 release and the v5.18.0 release.</p>
+<p>If you are upgrading from an earlier release such as v5.14.0, first read perl5160delta, which describes differences between v5.14.0 and v5.16.0.</p> <h2>Core Enhancements</h2> <h3>New mechanism for experimental features</h3>
+<p>Newly-added experimental features will now require this incantation:</p>
+
+<pre>    no warnings &quot;experimental::feature_name&quot;;
     use feature &quot;feature_name&quot;;  # would warn without the prev line
 </pre>
-<p> There is a new warnings category, called &#8220;experimental&#8221;, containing warnings that the feature pragma emits when enabling experimental features. </p>
-<p> Newly-added experimental features will also be given special warning IDs, which consist of &#8220;experimental::&#8221; followed by the name of the feature. (The plan is to extend this mechanism eventually to all warnings, to allow them to be enabled or disabled individually, and not just by category.) </p>
-<p> By saying </p>
-<pre>
-    no warnings &quot;experimental::feature_name&quot;;
+<p>There is a new warnings category, called &quot;experimental&quot;, containing warnings that the feature pragma emits when enabling experimental features.</p>
+<p>Newly-added experimental features will also be given special warning IDs, which consist of &quot;experimental::&quot; followed by the name of the feature. (The plan is to extend this mechanism eventually to all warnings, to allow them to be enabled or disabled individually, and not just by category.)</p>
+<p>By saying</p>
+
+<pre>    no warnings &quot;experimental::feature_name&quot;;
 </pre>
-<p> you are taking responsibility for any breakage that future changes to, or removal of, the feature may cause. </p>
-<p> Since some features (like <tt>&quot;~~&quot;</tt> or <tt>&quot;my $_&quot;</tt>) now emit experimental warnings, and you may want to disable them in code that is also run on perls that do not recognize these warning categories, consider using the <tt>&quot;if&quot;</tt> pragma like this: </p>
-<pre><code>
-    no if $] &gt;= 5.018, warnings =&gt; "experimental::feature_name";
-</code></pre>
-<p> Existing experimental features may begin emitting these warnings, too. Please consult perlexperiment for information on which features are considered experimental.</p>
-<h3>Hash overhaul</h3>
-<p> Changes to the implementation of hashes in perl v5.18.0 will be one of the most visible changes to the behavior of existing code. </p>
-<p> By default, two distinct hash variables with identical keys and values may now provide their contents in a different order where it was previously identical. </p>
-<p> When encountering these changes, the key to cleaning up from them is to accept that <code>hashes are unordered collections</code> and to act accordingly. </p>
-<p> <i>Hash randomization</i> </p>
-<p> The seed used by Perl&#8217;s hash function is now random. This means that the order which keys/values will be returned from functions like <tt>&quot;keys()&quot;</tt>, <tt>&quot;values()&quot;</tt>, and <tt>&quot;each()&quot;</tt> will differ from run to run. </p>
-<p> This change was introduced to make Perl&#8217;s hashes more robust to algorithmic complexity attacks, and also because we discovered that it exposes hash ordering dependency bugs and makes them easier to track down. </p>
-<p> Toolchain maintainers might want to invest in additional infrastructure to test for things like this. Running tests several times in a row and then comparing results will make it easier to spot hash order dependencies in code. Authors are strongly encouraged not to expose the key order of Perl&#8217;s hashes to insecure audiences. </p>
-<p> Further, every hash has its own iteration order, which should make it much more difficult to determine what the current hash seed is. </p>
-<p> <i>New hash functions</i> </p>
-<p> Perl v5.18 includes support for multiple hash functions, and changed the default (to ONE_AT_A_TIME_HARD), you can choose a different algorithm by defining a symbol at compile time. For a current list, consult the <i></i><i>INSTALL</i><i></i> document. Note that as of Perl v5.18 we can only recommend use of the default or SIPHASH. All the others are known to have security issues and are for research purposes only. </p>
-<p> <i></i><i>PERL_HASH_SEED</i><i> environment variable now takes a hex value</i> </p>
-<p> <tt>&quot;PERL_HASH_SEED&quot;</tt> no longer accepts an integer as a parameter; instead the value is expected to be a binary value encoded in a hex string, such as &#8220;0xf5867c55039dc724&#8221;. This is to make the infrastructure support hash seeds of arbitrary lengths, which might exceed that of an integer. (SipHash uses a 16 byte seed.) </p>
-<p> <i></i><i>PERL_PERTURB_KEYS</i><i> environment variable added</i> </p>
-<p> The <tt>&quot;PERL_PERTURB_KEYS&quot;</tt> environment variable allows one to control the level of randomization applied to <tt>&quot;keys&quot;</tt> and friends. </p>
-<p> When <tt>&quot;PERL_PERTURB_KEYS&quot;</tt> is 0, perl will not randomize the key order at all. The chance that <tt>&quot;keys&quot;</tt> changes due to an insert will be the same as in previous perls, basically only when the bucket size is changed. </p>
-<p> When <tt>&quot;PERL_PERTURB_KEYS&quot;</tt> is 1, perl will randomize keys in a non-repeatable way. The chance that <tt>&quot;keys&quot;</tt> changes due to an insert will be very high. This is the most secure and default mode. </p>
-<p> When <tt>&quot;PERL_PERTURB_KEYS&quot;</tt> is 2, perl will randomize keys in a repeatable way. Repeated runs of the same program should produce the same output every time. </p>
-<p> <tt>&quot;PERL_HASH_SEED&quot;</tt> implies a non-default <tt>&quot;PERL_PERTURB_KEYS&quot;</tt> setting. Setting <tt>&quot;PERL_HASH_SEED=0&quot;</tt> (exactly one 0) implies <tt>&quot;PERL_PERTURB_KEYS=0&quot;</tt> (hash key randomization disabled); setting <tt>&quot;PERL_HASH_SEED&quot;</tt> to any other value implies <tt>&quot;PERL_PERTURB_KEYS=2&quot;</tt> (deterministic and repeatable hash key randomization). Specifying <tt>&quot;PERL_PERTURB_KEYS&quot;</tt> explicitly to a different level overrides this behavior. </p>
-<p> <i></i>Hash::Util::hash_seed()<i> now returns a string</i> </p>
-<p> <code>Hash::Util::hash_seed()</code> now returns a string instead of an integer. This is to make the infrastructure support hash seeds of arbitrary lengths which might exceed that of an integer. (SipHash uses a 16 byte seed.) </p>
-<p> <i>Output of </i><i>PERL_HASH_SEED_DEBUG</i><i> has been changed</i> </p>
-<p> The environment variable PERL_HASH_SEED_DEBUG now makes perl show both the hash function perl was built with, <i>and</i> the seed, in hex, in use for that process. Code parsing this output, should it exist, must change to accommodate the new format. Example of the new format: </p>
-<pre>
-    $ PERL_HASH_SEED_DEBUG=1 ./perl -e1
+<p>you are taking responsibility for any breakage that future changes to, or removal of, the feature may cause.</p>
+<p>Since some features (like &quot;~~&quot; or &quot;my $_&quot;) now emit experimental warnings, and you may want to disable them in code that is also run on perls that do not recognize these warning categories, consider using the &quot;if&quot; pragma like this:</p>
+
+<pre>    no if $] &gt;= 5.018, warnings =&gt; &quot;experimental::feature_name&quot;;
+</pre>
+<p>Existing experimental features may begin emitting these warnings, too. Please consult perlexperiment for information on which features are considered experimental.</p> <h3>Hash overhaul</h3>
+<p>Changes to the implementation of hashes in perl v5.18.0 will be one of the most visible changes to the behavior of existing code.</p>
+<p>By default, two distinct hash variables with identical keys and values may now provide their contents in a different order where it was previously identical.</p>
+<p>When encountering these changes, the key to cleaning up from them is to accept that <b>hashes are unordered collections</b> and to act accordingly.</p>
+<p><i>Hash randomization</i></p>
+<p>The seed used by Perl's hash function is now random. This means that the order which keys/values will be returned from functions like keys(), values(), and each() will differ from run to run.</p>
+<p>This change was introduced to make Perl's hashes more robust to algorithmic complexity attacks, and also because we discovered that it exposes hash ordering dependency bugs and makes them easier to track down.</p>
+<p>Toolchain maintainers might want to invest in additional infrastructure to test for things like this. Running tests several times in a row and then comparing results will make it easier to spot hash order dependencies in code. Authors are strongly encouraged not to expose the key order of Perl's hashes to insecure audiences.</p>
+<p>Further, every hash has its own iteration order, which should make it much more difficult to determine what the current hash seed is.</p>
+<p><i>New hash functions</i></p>
+<p>Perl v5.18 includes support for multiple hash functions, and changed the default (to ONE_AT_A_TIME_HARD), you can choose a different algorithm by defining a symbol at compile time. For a current list, consult the <i>INSTALL</i> document. Note that as of Perl v5.18 we can only recommend use of the default or SIPHASH. All the others are known to have security issues and are for research purposes only.</p>
+<p><i>PERL_HASH_SEED environment variable now takes a hex value</i></p>
+<p>&quot;PERL_HASH_SEED&quot; no longer accepts an integer as a parameter; instead the value is expected to be a binary value encoded in a hex string, such as &quot;0xf5867c55039dc724&quot;. This is to make the infrastructure support hash seeds of arbitrary lengths, which might exceed that of an integer. (SipHash uses a 16 byte seed.)</p>
+<p><i>PERL_PERTURB_KEYS environment variable added</i></p>
+<p>The &quot;PERL_PERTURB_KEYS&quot; environment variable allows one to control the level of randomization applied to &quot;keys&quot; and friends.</p>
+<p>When &quot;PERL_PERTURB_KEYS&quot; is 0, perl will not randomize the key order at all. The chance that &quot;keys&quot; changes due to an insert will be the same as in previous perls, basically only when the bucket size is changed.</p>
+<p>When &quot;PERL_PERTURB_KEYS&quot; is 1, perl will randomize keys in a non-repeatable way. The chance that &quot;keys&quot; changes due to an insert will be very high. This is the most secure and default mode.</p>
+<p>When &quot;PERL_PERTURB_KEYS&quot; is 2, perl will randomize keys in a repeatable way. Repeated runs of the same program should produce the same output every time.</p>
+<p>&quot;PERL_HASH_SEED&quot; implies a non-default &quot;PERL_PERTURB_KEYS&quot; setting. Setting &quot;PERL_HASH_SEED=0&quot; (exactly one 0) implies &quot;PERL_PERTURB_KEYS=0&quot; (hash key randomization disabled); setting &quot;PERL_HASH_SEED&quot; to any other value implies &quot;PERL_PERTURB_KEYS=2&quot; (deterministic and repeatable hash key randomization). Specifying &quot;PERL_PERTURB_KEYS&quot; explicitly to a different level overrides this behavior.</p>
+<p><b><i>Hash::Util::hash_seed()</i></b><i> now returns a string</i></p>
+<p><b>Hash::Util::hash_seed()</b> now returns a string instead of an integer. This is to make the infrastructure support hash seeds of arbitrary lengths which might exceed that of an integer. (SipHash uses a 16 byte seed.)</p>
+<p><i>Output of PERL_HASH_SEED_DEBUG has been changed</i></p>
+<p>The environment variable PERL_HASH_SEED_DEBUG now makes perl show both the hash function perl was built with, <i>and</i> the seed, in hex, in use for that process. Code parsing this output, should it exist, must change to accommodate the new format. Example of the new format:</p>
+
+<pre>    $ PERL_HASH_SEED_DEBUG=1 ./perl -e1
     HASH_FUNCTION = MURMUR3 HASH_SEED = 0x1476bb9f
-</pre>
-<h3>Upgrade to Unicode 6.2</h3>
-<p> Perl now supports Unicode 6.2. A list of changes from Unicode 6.1 is at &lt;<a rel="nofollow" href="http://www.unicode.org/versions/Unicode6.2.0">http://www.unicode.org/versions/Unicode6.2.0</a>&gt;.</p>
-<h3>Character name aliases may now include non-Latin1-range characters</h3>
-<p> It is possible to define your own names for characters for use in <tt>&quot;\N{...}&quot;</tt>, <tt>&quot;charnames::vianame()&quot;</tt>, etc. These names can now be comprised of characters from the whole Unicode range. This allows for names to be in your native language, and not just English. Certain restrictions apply to the characters that may be used (you can&#8217;t define a name that has punctuation in it, for example). See &#8220;CUSTOM ALIASES&#8221; in charnames.</p>
-<h3>New DTrace probes</h3>
-<p> The following new DTrace probes have been added:</p>
-<dl>
-<dt>&bull;</dt>
-<dd> <tt>&quot;op-entry&quot;</tt></dd>
-<dt>&bull;</dt>
-<dd> <tt>&quot;loading-file&quot;</tt></dd>
-<dt>&bull;</dt>
-<dd> <tt>&quot;loaded-file&quot;</tt></dd></dl>
-<h3>${^LAST_FH}</h3>
-<p> This new variable provides access to the filehandle that was last read. This is the handle used by <tt>$.</tt> and by <tt>&quot;tell&quot;</tt> and <tt>&quot;eof&quot;</tt> without arguments.</p>
-<h3>Regular Expression Set Operations</h3>
-<p> This is an <code>experimental</code> feature to allow matching against the union, intersection, etc., of sets of code points, similar to Unicode::Regex::Set. It can also be used to extend <tt>&quot;/x&quot;</tt> processing to [bracketed] character classes, and as a replacement of user-defined properties, allowing more complex expressions than they do. See &#8220;Extended Bracketed Character Classes&#8221; in perlrecharclass.</p>
-<h3>Lexical subroutines</h3>
-<p> This new feature is still considered <code>experimental</code>. To enable it: </p>
-<pre>
-    use 5.018;
+</pre> <h3>Upgrade to Unicode 6.2</h3>
+<p>Perl now supports Unicode 6.2. A list of changes from Unicode 6.1 is at &lt;http://www.unicode.org/versions/Unicode6.2.0&gt;.</p> <h3>Character name aliases may now include non-Latin1-range characters</h3>
+<p>It is possible to define your own names for characters for use in &quot;\N{...}&quot;, charnames::vianame(), etc. These names can now consist of characters from the whole Unicode range. This allows for names to be in your native language, and not just English. Certain restrictions apply to the characters that may be used (you can't define a name that has punctuation in it, for example). See &quot;CUSTOM ALIASES&quot; in charnames.</p> <h3>New DTrace probes</h3>
+<p>The following new DTrace probes have been added:</p>
+<ul> <li>&quot;op-entry&quot;</li> <li>&quot;loading-file&quot;</li> <li>&quot;loaded-file&quot;</li>
+</ul> <h3>&quot;${^LAST_FH}&quot;</h3>
+<p>This new variable provides access to the filehandle that was last read. This is the handle used by $. and by &quot;tell&quot; and &quot;eof&quot; without arguments.</p> <h3>Regular Expression Set Operations</h3>
+<p>This is an <b>experimental</b> feature to allow matching against the union, intersection, etc., of sets of code points, similar to Unicode::Regex::Set. It can also be used to extend &quot;/x&quot; processing to [bracketed] character classes, and as a replacement of user-defined properties, allowing more complex expressions than they do. See &quot;Extended Bracketed Character Classes&quot; in perlrecharclass.</p> <h3>Lexical subroutines</h3>
+<p>This new feature is still considered <b>experimental</b>. To enable it:</p>
+
+<pre>    use 5.018;
     no warnings &quot;experimental::lexical_subs&quot;;
     use feature &quot;lexical_subs&quot;;
 </pre>
-<p> You can now declare subroutines with <tt>&quot;state sub foo&quot;</tt>, <tt>&quot;my sub foo&quot;</tt>, and <tt>&quot;our sub foo&quot;</tt>. (<tt>&quot;state sub&quot;</tt> requires that the &#8220;state&#8221; feature be enabled, unless you write it as <tt>&quot;CORE::state sub foo&quot;</tt>.) </p>
-<p> <tt>&quot;state sub&quot;</tt> creates a subroutine visible within the lexical scope in which it is declared. The subroutine is shared between calls to the outer sub. </p>
-<p> <tt>&quot;my sub&quot;</tt> declares a lexical subroutine that is created each time the enclosing block is entered. <tt>&quot;state sub&quot;</tt> is generally slightly faster than <tt>&quot;my sub&quot;</tt>. </p>
-<p> <tt>&quot;our sub&quot;</tt> declares a lexical alias to the package subroutine of the same name. </p>
-<p> For more information, see &#8220;Lexical Subroutines&#8221; in perlsub.</p>
-<h3>Computed Labels</h3>
-<p> The loop controls <tt>&quot;next&quot;</tt>, <tt>&quot;last&quot;</tt> and <tt>&quot;redo&quot;</tt>, and the special <tt>&quot;dump&quot;</tt> operator, now allow arbitrary expressions to be used to compute labels at run time. Previously, any argument that was not a constant was treated as the empty string.</p>
-<h3>More CORE:: subs</h3>
-<p> Several more built-in functions have been added as subroutines to the CORE:: namespace &#8211; namely, those non-overridable keywords that can be implemented without custom parsers: <tt>&quot;defined&quot;</tt>, <tt>&quot;delete&quot;</tt>, <tt>&quot;exists&quot;</tt>, <tt>&quot;glob&quot;</tt>, <tt>&quot;pos&quot;</tt>, <tt>&quot;prototype&quot;</tt>, <tt>&quot;scalar&quot;</tt>, <tt>&quot;split&quot;</tt>, <tt>&quot;study&quot;</tt>, and <tt>&quot;undef&quot;</tt>. </p>
-<p> As some of these have prototypes, <tt>&quot;prototype('CORE::...')&quot;</tt> has been changed to not make a distinction between overridable and non-overridable keywords. This is to make <tt>&quot;prototype('CORE::pos')&quot;</tt> consistent with <tt>&quot;prototype(&amp;CORE::pos)&quot;</tt>.</p>
-<h3>kill with negative signal names</h3>
-<p> <tt>&quot;kill&quot;</tt> has always allowed a negative signal number, which kills the process group instead of a single process. It has also allowed signal names. But it did not behave consistently, because negative signal names were treated as 0. Now negative signals names like <tt>&quot;-INT&quot;</tt> are supported and treated the same way as -2 [perl #112990].</p>
-<h2>Security</h2>
-<h3>See also: hash overhaul</h3>
-<p> Some of the changes in the hash overhaul were made to enhance security. Please read that section.</p>
-<h3>Storable security warning in documentation</h3>
-<p> The documentation for <tt>&quot;Storable&quot;</tt> now includes a section which warns readers of the danger of accepting Storable documents from untrusted sources. The short version is that deserializing certain types of data can lead to loading modules and other code execution. This is documented behavior and wanted behavior, but this opens an attack vector for malicious entities.</p>
-<h3>Locale::Maketext allowed code injection via a malicious template</h3>
-<p> If users could provide a translation string to Locale::Maketext, this could be used to invoke arbitrary Perl subroutines available in the current process. </p>
-<p> This has been fixed, but it is still possible to invoke any method provided by <tt>&quot;Locale::Maketext&quot;</tt> itself or a subclass that you are using. One of these methods in turn will invoke the Perl core&#8217;s <tt>&quot;sprintf&quot;</tt> subroutine. </p>
-<p> In summary, allowing users to provide translation strings without auditing them is a bad idea. </p>
-<p> This vulnerability is documented in CVE-2012-6329.</p>
-<h3>Avoid calling memset with a negative count</h3>
-<p> Poorly written perl code that allows an attacker to specify the count to perl&#8217;s <tt>&quot;x&quot;</tt> string repeat operator can already cause a memory exhaustion denial-of-service attack. A flaw in versions of perl before v5.15.5 can escalate that into a heap buffer overrun; coupled with versions of glibc before 2.16, it possibly allows the execution of arbitrary code. </p>
-<p> The flaw addressed to this commit has been assigned identifier CVE-2012-5195 and was researched by Tim Brown.</p>
-<h2>Incompatible Changes</h2>
-<h3>See also: hash overhaul</h3>
-<p> Some of the changes in the hash overhaul are not fully compatible with previous versions of perl. Please read that section.</p>
-<h3>An unknown character name in \N{&#8230;} is now a syntax error</h3>
-<p> Previously, it warned, and the Unicode REPLACEMENT CHARACTER was substituted. Unicode now recommends that this situation be a syntax error. Also, the previous behavior led to some confusing warnings and behaviors, and since the REPLACEMENT CHARACTER has no use other than as a stand-in for some unknown character, any code that has this problem is buggy.</p>
-<h3>Formerly deprecated characters in \N{} character name aliases are now errors.</h3>
-<p> Since v5.12.0, it has been deprecated to use certain characters in user-defined <tt>&quot;\N{...}&quot;</tt> character names. These now cause a syntax error. For example, it is now an error to begin a name with a digit, such as in </p>
-<pre>
- my $undraftable = &quot;\N{4F}&quot;;    # Syntax error!
+<p>You can now declare subroutines with &quot;state sub foo&quot;, &quot;my sub foo&quot;, and &quot;our sub foo&quot;. (&quot;state sub&quot; requires that the &quot;state&quot; feature be enabled, unless you write it as &quot;CORE::state sub foo&quot;.)</p>
+<p>&quot;state sub&quot; creates a subroutine visible within the lexical scope in which it is declared. The subroutine is shared between calls to the outer sub.</p>
+<p>&quot;my sub&quot; declares a lexical subroutine that is created each time the enclosing block is entered. &quot;state sub&quot; is generally slightly faster than &quot;my sub&quot;.</p>
+<p>&quot;our sub&quot; declares a lexical alias to the package subroutine of the same name.</p>
+<p>For more information, see &quot;Lexical Subroutines&quot; in perlsub.</p> <h3>Computed Labels</h3>
+<p>The loop controls &quot;next&quot;, &quot;last&quot; and &quot;redo&quot;, and the special &quot;dump&quot; operator, now allow arbitrary expressions to be used to compute labels at run time. Previously, any argument that was not a constant was treated as the empty string.</p> <h3>More CORE:: subs</h3>
+<p>Several more built-in functions have been added as subroutines to the CORE:: namespace - namely, those non-overridable keywords that can be implemented without custom parsers: &quot;defined&quot;, &quot;delete&quot;, &quot;exists&quot;, &quot;glob&quot;, &quot;pos&quot;, &quot;prototype&quot;, &quot;scalar&quot;, &quot;split&quot;, &quot;study&quot;, and &quot;undef&quot;.</p>
+<p>As some of these have prototypes, prototype('CORE::...') has been changed to not make a distinction between overridable and non-overridable keywords. This is to make prototype('CORE::pos') consistent with prototype(&amp;CORE::pos).</p> <h3>&quot;kill&quot; with negative signal names</h3>
+<p>&quot;kill&quot; has always allowed a negative signal number, which kills the process group instead of a single process. It has also allowed signal names. But it did not behave consistently, because negative signal names were treated as 0. Now negative signals names like &quot;-INT&quot; are supported and treated the same way as -2 [perl #112990].</p> <h2>Security</h2> <h3>See also: hash overhaul</h3>
+<p>Some of the changes in the hash overhaul were made to enhance security. Please read that section.</p> <h3>&quot;Storable&quot; security warning in documentation</h3>
+<p>The documentation for &quot;Storable&quot; now includes a section which warns readers of the danger of accepting Storable documents from untrusted sources. The short version is that deserializing certain types of data can lead to loading modules and other code execution. This is documented behavior and wanted behavior, but this opens an attack vector for malicious entities.</p> <h3>&quot;Locale::Maketext&quot; allowed code injection via a malicious template</h3>
+<p>If users could provide a translation string to Locale::Maketext, this could be used to invoke arbitrary Perl subroutines available in the current process.</p>
+<p>This has been fixed, but it is still possible to invoke any method provided by &quot;Locale::Maketext&quot; itself or a subclass that you are using. One of these methods in turn will invoke the Perl core's &quot;sprintf&quot; subroutine.</p>
+<p>In summary, allowing users to provide translation strings without auditing them is a bad idea.</p>
+<p>This vulnerability is documented in CVE-2012-6329.</p> <h3>Avoid calling memset with a negative count</h3>
+<p>Poorly written perl code that allows an attacker to specify the count to perl's &quot;x&quot; string repeat operator can already cause a memory exhaustion denial-of-service attack. A flaw in versions of perl before v5.15.5 can escalate that into a heap buffer overrun; coupled with versions of glibc before 2.16, it possibly allows the execution of arbitrary code.</p>
+<p>The flaw addressed to this commit has been assigned identifier CVE-2012-5195 and was researched by Tim Brown.</p> <h2>Incompatible Changes</h2> <h3>See also: hash overhaul</h3>
+<p>Some of the changes in the hash overhaul are not fully compatible with previous versions of perl. Please read that section.</p> <h3>An unknown character name in &quot;\N{...}&quot; is now a syntax error</h3>
+<p>Previously, it warned, and the Unicode REPLACEMENT CHARACTER was substituted. Unicode now recommends that this situation be a syntax error. Also, the previous behavior led to some confusing warnings and behaviors, and since the REPLACEMENT CHARACTER has no use other than as a stand-in for some unknown character, any code that has this problem is buggy.</p> <h3>Formerly deprecated characters in &quot;\N{}&quot; character name aliases are now errors</h3>
+<p>Since v5.12.0, it has been deprecated to use certain characters in user-defined &quot;\N{...}&quot; character names. These now cause a syntax error. For example, it is now an error to begin a name with a digit, such as in</p>
+
+<pre> my $undraftable = &quot;\N{4F}&quot;;    # Syntax error!
 </pre>
-<p> or to have commas anywhere in the name. See &#8220;CUSTOM ALIASES&#8221; in charnames.</p>
-<h3>\N{BELL} now refers to U+1F514 instead of U+0007</h3>
-<p> Unicode 6.0 reused the name &#8220;BELL&#8221; for a different code point than it traditionally had meant. Since Perl v5.14, use of this name still referred to U+0007, but would raise a deprecation warning. Now, &#8220;BELL&#8221; refers to U+1F514, and the name for U+0007 is &#8220;ALERT&#8221;. All the functions in charnames have been correspondingly updated.</p>
-<h3>New Restrictions in Multi-Character Case-Insensitive Matching in Regular Expression Bracketed Character Classes</h3>
-<p> Unicode has now withdrawn their previous recommendation for regular expressions to automatically handle cases where a single character can match multiple characters case-insensitively, for example, the letter LATIN SMALL LETTER SHARP S and the sequence <tt>&quot;ss&quot;</tt>. This is because it turns out to be impracticable to do this correctly in all circumstances. Because Perl has tried to do this as best it can, it will continue to do so. (We are considering an option to turn it off.) However, a new restriction is being added on such matches when they occur in [bracketed] character classes. People were specifying things such as <tt>&quot;/[</tt>\0-\xff]/i&quot;</code>, and being surprised that it matches the two character sequence <code>&quot;ss&quot;</code> (since LATIN SMALL LETTER SHARP S occurs in this range). This behavior is also inconsistent with using a property instead of a range: <code>&quot;\p{Block=Latin1}&quot;</code> also includes LATIN SMALL LETTER SHARP S, but <code>&quot;/[\p{Block=Latin1}]/i&quot;</code> does not match <code>&quot;ss&quot;</code>. The new rule is that for there to be a multi-character case-insensitive match within a bracketed character class, the character must be explicitly listed, and not as an end point of a range. This more closely obeys the Principle of Least Astonishment. See ``Bracketed Character Classes&#8217;&#8216; in perlrecharclass. Note that a bug [perl #89774], now fixed as part of this change, prevented the previous behavior from working fully.  </p>
-<h3>Explicit rules for variable names and identifiers</h3>
-<p> Due to an oversight, single character variable names in v5.16 were completely unrestricted. This opened the door to several kinds of insanity. As of v5.18, these now follow the rules of other identifiers, in addition to accepting characters that match the <code>&quot;\p{POSIX_Punct}&quot;</code> property. </p>
-<p> There is no longer any difference in the parsing of identifiers specified by using braces versus without braces. For instance, perl used to allow <code>&quot;${foo:bar}&quot;</code> (with a single colon) but not <code>$foo:bar</code>. Now that both are handled by a single code path, they are both treated the same way: both are forbidden. Note that this change is about the range of permissible literal identifiers, not other expressions.  </p>
-<h3>Vertical tabs are now whitespace</h3>
-<p> No one could recall why <code>&quot;\s&quot;</code> didn&#8217;t match <code>&quot;\cK&quot;</code>, the vertical tab. Now it does. Given the extreme rarity of that character, very little breakage is expected. That said, here&#8217;s what it means: </p>
-<p> <code>&quot;\s&quot;</code> in a regex now matches a vertical tab in all circumstances. </p>
-<p> Literal vertical tabs in a regex literal are ignored when the <code>&quot;/x&quot;</code> modifier is used. </p>
-<p> Leading vertical tabs, alone or mixed with other whitespace, are now ignored when interpreting a string as a number. For example: </p>
-<pre><code>  $dec = &quot; \cK \t 123&quot;;
+<p>or to have commas anywhere in the name. See &quot;CUSTOM ALIASES&quot; in charnames.</p> <h3>&quot;\N{BELL}&quot; now refers to U+1F514 instead of U+0007</h3>
+<p>Unicode 6.0 reused the name &quot;BELL&quot; for a different code point than it traditionally had meant. Since Perl v5.14, use of this name still referred to U+0007, but would raise a deprecation warning. Now, &quot;BELL&quot; refers to U+1F514, and the name for U+0007 is &quot;ALERT&quot;. All the functions in charnames have been correspondingly updated.</p> <h3>New Restrictions in Multi-Character Case-Insensitive Matching in Regular Expression Bracketed Character Classes</h3>
+<p>Unicode has now withdrawn their previous recommendation for regular expressions to automatically handle cases where a single character can match multiple characters case-insensitively, for example, the letter LATIN SMALL LETTER SHARP S and the sequence &quot;ss&quot;. This is because it turns out to be impracticable to do this correctly in all circumstances. Because Perl has tried to do this as best it can, it will continue to do so. (We are considering an option to turn it off.) However, a new restriction is being added on such matches when they occur in [bracketed] character classes. People were specifying things such as &quot;/[\0-\xff]/i&quot;, and being surprised that it matches the two character sequence &quot;ss&quot; (since LATIN SMALL LETTER SHARP S occurs in this range). This behavior is also inconsistent with using a property instead of a range: &quot;\p{Block=Latin1}&quot; also includes LATIN SMALL LETTER SHARP S, but &quot;/[\p{Block=Latin1}]/i&quot; does not match &quot;ss&quot;. The new rule is that for there to be a multi-character case-insensitive match within a bracketed character class, the character must be explicitly listed, and not as an end point of a range. This more closely obeys the Principle of Least Astonishment. See &quot;Bracketed Character Classes&quot; in perlrecharclass. Note that a bug [perl #89774], now fixed as part of this change, prevented the previous behavior from working fully.</p> <h3>Explicit rules for variable names and identifiers</h3>
+<p>Due to an oversight, single character variable names in v5.16 were completely unrestricted. This opened the door to several kinds of insanity. As of v5.18, these now follow the rules of other identifiers, in addition to accepting characters that match the &quot;\p{POSIX_Punct}&quot; property.</p>
+<p>There is no longer any difference in the parsing of identifiers specified by using braces versus without braces. For instance, perl used to allow &quot;${foo:bar}&quot; (with a single colon) but not $foo:bar. Now that both are handled by a single code path, they are both treated the same way: both are forbidden. Note that this change is about the range of permissible literal identifiers, not other expressions.</p> <h3>Vertical tabs are now whitespace</h3>
+<p>No one could recall why &quot;\s&quot; didn't match &quot;\cK&quot;, the vertical tab. Now it does. Given the extreme rarity of that character, very little breakage is expected. That said, here's what it means:</p>
+<p>&quot;\s&quot; in a regex now matches a vertical tab in all circumstances.</p>
+<p>Literal vertical tabs in a regex literal are ignored when the &quot;/x&quot; modifier is used.</p>
+<p>Leading vertical tabs, alone or mixed with other whitespace, are now ignored when interpreting a string as a number. For example:</p>
+
+<pre>  $dec = &quot; \cK \t 123&quot;;
   $hex = &quot; \cK \t 0xF&quot;;
-  say 0 + $dec; # was 0 with warning, now 123
-  say int $dec; # was 0, now 123
-  say oct $hex; # was 0, now 15
-</code></pre>
-<h3>/(?{})/ and /(??{})/ have been heavily reworked</h3>
-<p> The implementation of this feature has been almost completely rewritten. Although its main intent is to fix bugs, some behaviors, especially related to the scope of lexical variables, will have changed. This is described more fully in the ``Selected Bug Fixes&#8217;&#8216; section.  </p>
-<h3>Stricter parsing of substitution replacement</h3>
-<p> It is no longer possible to abuse the way the parser parses <code>&quot;s///e&quot;</code> like this: </p>
-<pre><code>    %_=(_,&quot;Just another &quot;);
+  say 0 + $dec;   # was 0 with warning, now 123
+  say int $dec;   # was 0, now 123
+  say oct $hex;   # was 0, now  15
+</pre> <h3>&quot;/(?{})/&quot; and &quot;/(??{})/&quot; have been heavily reworked</h3>
+<p>The implementation of this feature has been almost completely rewritten. Although its main intent is to fix bugs, some behaviors, especially related to the scope of lexical variables, will have changed. This is described more fully in the &quot;Selected Bug Fixes&quot; section.</p> <h3>Stricter parsing of substitution replacement</h3>
+<p>It is no longer possible to abuse the way the parser parses &quot;s///e&quot; like this:</p>
+
+<pre>    %_=(_,&quot;Just another &quot;);
     $_=&quot;Perl hacker,\n&quot;;
     s//_}-&gt;{_/e;print
-</code></pre>
-<h3>given now aliases the global $_</h3>
-<p> Instead of assigning to an implicit lexical <code>$_</code>, <code>&quot;given&quot;</code> now makes the global <code>$_</code> an alias for its argument, just like <code>&quot;foreach&quot;</code>. However, it still uses lexical <code>$_</code> if there is lexical <code>$_</code> in scope (again, just like <code>&quot;foreach&quot;</code>) [perl #114020].  </p>
-<h3>The smartmatch family of features are now experimental</h3>
-<p> Smart match, added in v5.10.0 and significantly revised in v5.10.1, has been a regular point of complaint. Although there are a number of ways in which it is useful, it has also proven problematic and confusing for both users and implementors of Perl. There have been a number of proposals on how to best address the problem. It is clear that smartmatch is almost certainly either going to change or go away in the future. Relying on its current behavior is not recommended. </p>
-<p> Warnings will now be issued when the parser sees <code>&quot;~~&quot;</code>, <code>&quot;given&quot;</code>, or <code>&quot;when&quot;</code>. To disable these warnings, you can add this line to the appropriate scope: </p>
-<pre><code>  no if $] &gt;= 5.018, warnings =&gt; &quot;experimental::smartmatch&quot;;
-</code></pre>
-<p> Consider, though, replacing the use of these features, as they may change behavior again before becoming stable.  </p>
-<h3>Lexical $_ is now experimental</h3>
-<p> Since it was introduced in Perl v5.10, it has caused much confusion with no obvious solution: </p>
-<dl>
-<dt>&bull;</dt>
-<dd> <p> Various modules (e.g., List::Util) expect callback routines to use the global <code>$_</code>. <code>&quot;use List::Util &#8216;first&#8217;; my $_; first { $_ == 1 } @list&quot;</code> does not work as one would expect. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> A <code>&quot;my $_&quot;</code> declaration earlier in the same file can cause confusing closure warnings. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> The ``_&#8216;&#8216; subroutine prototype character allows called subroutines to access your lexical <code>$_</code>, so it is not really private after all. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Nevertheless, subroutines with a ``(@)&#8216;&#8216; prototype and methods cannot access the caller&#8217;s lexical <code>$_</code>, unless they are written in XS. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> But even XS routines cannot access a lexical <code>$_</code> declared, not in the calling subroutine, but in an outer scope, iff that subroutine happened not to mention <code>$_</code> or use any operators that default to <code>$_</code>. </p>
- </dd></dl>
-<p> It is our hope that lexical <code>$_</code> can be rehabilitated, but this may cause changes in its behavior. Please use it with caution until it becomes stable.  </p>
-<code></code><h3>readline() with $/ = \N now reads N characters, not N bytes</h3>
-<p> Previously, when reading from a stream with I/O layers such as <code>&quot;encoding&quot;</code>, the <code>readline()</code> function, otherwise known as the <code>&quot;&lt;&gt;&quot;</code> operator, would read <i>N</i> bytes from the top-most layer. [perl #79960] </p>
-<p> Now, <i>N</i> characters are read instead. </p>
-<p> There is no change in behaviour when reading from streams with no extra layers, since bytes map exactly to characters.  </p>
-<h3>Overridden glob is now passed one argument</h3>
-<p> <code>&quot;glob&quot;</code> overrides used to be passed a magical undocumented second argument that identified the caller. Nothing on CPAN was using this, and it got in the way of a bug fix, so it was removed. If you really need to identify the caller, see Devel::Callsite on CPAN.  </p>
-<h3>Here doc parsing</h3>
-<p> The body of a here document inside a quote-like operator now always begins on the line after the ``&lt;&lt;foo&#8217;&#8216; marker. Previously, it was documented to begin on the line following the containing quote-like operator, but that was only sometimes the case [perl #114040].  </p>
-<h3>Alphanumeric operators must now be separated from the closing delimiter of regular expressions</h3>
-<p> You may no longer write something like: </p>
-<pre><code> m/a/and 1
-</code></pre>
-<p> Instead you must write </p>
-<pre><code> m/a/ and 1
-</code></pre>
-<p> with whitespace separating the operator from the closing delimiter of the regular expression. Not having whitespace has resulted in a deprecation warning since Perl v5.14.0.  </p>
-<h3>qw(...) can no longer be used as parentheses</h3>
-<p> <code>&quot;qw&quot;</code> lists used to fool the parser into thinking they were always surrounded by parentheses. This permitted some surprising constructions such as <code>&quot;foreach $x qw(a b c) {...}&quot;</code>, which should really be written <code>&quot;foreach $x (qw(a b c)) {...}&quot;</code>. These would sometimes get the lexer into the wrong state, so they didn&#8217;t fully work, and the similar <code>&quot;foreach qw(a b c) {...}&quot;</code> that one might expect to be permitted never worked at all. </p>
-<p> This side effect of <code>&quot;qw&quot;</code> has now been abolished. It has been deprecated since Perl v5.13.11. It is now necessary to use real parentheses everywhere that the grammar calls for them.  </p>
-<h3>Interaction of lexical and default warnings</h3>
-<p> Turning on any lexical warnings used first to disable all default warnings if lexical warnings were not already enabled: </p>
-<pre><code>    $*; # deprecation warning
+</pre> <h3>&quot;given&quot; now aliases the global $_</h3>
+<p>Instead of assigning to an implicit lexical $_, &quot;given&quot; now makes the global $_ an alias for its argument, just like &quot;foreach&quot;. However, it still uses lexical $_ if there is lexical $_ in scope (again, just like &quot;foreach&quot;) [perl #114020].</p> <h3>The smartmatch family of features are now experimental</h3>
+<p>Smart match, added in v5.10.0 and significantly revised in v5.10.1, has been a regular point of complaint. Although there are a number of ways in which it is useful, it has also proven problematic and confusing for both users and implementors of Perl. There have been a number of proposals on how to best address the problem. It is clear that smartmatch is almost certainly either going to change or go away in the future. Relying on its current behavior is not recommended.</p>
+<p>Warnings will now be issued when the parser sees &quot;~~&quot;, &quot;given&quot;, or &quot;when&quot;. To disable these warnings, you can add this line to the appropriate scope:</p>
+
+<pre>  no if $] &gt;= 5.018, warnings =&gt; &quot;experimental::smartmatch&quot;;
+</pre>
+<p>Consider, though, replacing the use of these features, as they may change behavior again before becoming stable.</p> <h3>Lexical $_ is now experimental</h3>
+<p>Since it was introduced in Perl v5.10, it has caused much confusion with no obvious solution:</p>
+<ul> <li>Various modules (e.g., List::Util) expect callback routines to use the global $_. &quot;use List::Util 'first'; my $_; first { $_ == 1 } @list&quot; does not work as one would expect.</li> <li>A &quot;my $_&quot; declaration earlier in the same file can cause confusing closure warnings.</li> <li>The &quot;_&quot; subroutine prototype character allows called subroutines to access your lexical $_, so it is not really private after all.</li> <li>Nevertheless, subroutines with a &quot;(@)&quot; prototype and methods cannot access the caller's lexical $_, unless they are written in XS.</li> <li>But even XS routines cannot access a lexical $_ declared, not in the calling subroutine, but in an outer scope, iff that subroutine happened not to mention $_ or use any operators that default to $_.</li>
+</ul>
+<p>It is our hope that lexical $_ can be rehabilitated, but this may cause changes in its behavior. Please use it with caution until it becomes stable.</p> <h3><b>readline()</b> with &quot;$/ = \N&quot; now reads N characters, not N bytes</h3>
+<p>Previously, when reading from a stream with I/O layers such as &quot;encoding&quot;, the <b>readline()</b> function, otherwise known as the &quot;&lt;&gt;&quot; operator, would read <i>N</i> bytes from the top-most layer. [perl #79960]</p>
+<p>Now, <i>N</i> characters are read instead.</p>
+<p>There is no change in behaviour when reading from streams with no extra layers, since bytes map exactly to characters.</p> <h3>Overridden &quot;glob&quot; is now passed one argument</h3>
+<p>&quot;glob&quot; overrides used to be passed a magical undocumented second argument that identified the caller. Nothing on CPAN was using this, and it got in the way of a bug fix, so it was removed. If you really need to identify the caller, see Devel::Callsite on CPAN.</p> <h3>Here doc parsing</h3>
+<p>The body of a here document inside a quote-like operator now always begins on the line after the &quot;&lt;&lt;foo&quot; marker. Previously, it was documented to begin on the line following the containing quote-like operator, but that was only sometimes the case [perl #114040].</p> <h3>Alphanumeric operators must now be separated from the closing delimiter of regular expressions</h3>
+<p>You may no longer write something like:</p>
+
+<pre> m/a/and 1
+</pre>
+<p>Instead you must write</p>
+
+<pre> m/a/ and 1
+</pre>
+<p>with whitespace separating the operator from the closing delimiter of the regular expression. Not having whitespace has resulted in a deprecation warning since Perl v5.14.0.</p> <h3>qw(...) can no longer be used as parentheses</h3>
+<p>&quot;qw&quot; lists used to fool the parser into thinking they were always surrounded by parentheses. This permitted some surprising constructions such as &quot;foreach $x qw(a b c) {...}&quot;, which should really be written &quot;foreach $x (qw(a b c)) {...}&quot;. These would sometimes get the lexer into the wrong state, so they didn't fully work, and the similar &quot;foreach qw(a b c) {...}&quot; that one might expect to be permitted never worked at all.</p>
+<p>This side effect of &quot;qw&quot; has now been abolished. It has been deprecated since Perl v5.13.11. It is now necessary to use real parentheses everywhere that the grammar calls for them.</p> <h3>Interaction of lexical and default warnings</h3>
+<p>Turning on any lexical warnings used first to disable all default warnings if lexical warnings were not already enabled:</p>
+
+<pre>    $*; # deprecation warning
     use warnings &quot;void&quot;;
     $#; # void warning; no deprecation warning
-</code></pre>
-<p> Now, the <code>&quot;debugging&quot;</code>, <code>&quot;deprecated&quot;</code>, <code>&quot;glob&quot;</code>, <code>&quot;inplace&quot;</code> and <code>&quot;malloc&quot;</code> warnings categories are left on when turning on lexical warnings (unless they are turned off by <code>&quot;no warnings&quot;</code>, of course). </p>
-<p> This may cause deprecation warnings to occur in code that used to be free of warnings. </p>
-<p> Those are the only categories consisting only of default warnings. Default warnings in other categories are still disabled by <code>&quot;use warnings &quot;category&quot;&quot;</code>, as we do not yet have the infrastructure for controlling individual warnings.  </p>
-<h3>state sub and our sub</h3>
-<p> Due to an accident of history, <code>&quot;state sub&quot;</code> and <code>&quot;our sub&quot;</code> were equivalent to a plain <code>&quot;sub&quot;</code>, so one could even create an anonymous sub with <code>&quot;our sub { ... }&quot;</code>. These are now disallowed outside of the ``lexical_subs&#8217;&#8216; feature. Under the ``lexical_subs&#8217;&#8216; feature they have new meanings described in ``Lexical Subroutines&#8217;&#8216; in perlsub.  </p>
-<h3>Defined values stored in environment are forced to byte strings</h3>
-<p> A value stored in an environment variable has always been stringified when inherited by child processes. </p>
-<p> In this release, when assigning to <code>%ENV</code>, values are immediately stringified, and converted to be only a byte string. </p>
-<p> First, it is forced to be only a string. Then if the string is utf8 and the equivalent of <code>&quot;utf8::downgrade()&quot;</code> works, that result is used; otherwise, the equivalent of <code>&quot;utf8::encode()&quot;</code> is used, and a warning is issued about wide characters (``Diagnostics&#8217;&#8216;).  </p>
-<h3>require dies for unreadable files</h3>
-<p> When <code>&quot;require&quot;</code> encounters an unreadable file, it now dies. It used to ignore the file and continue searching the directories in <code>@INC</code> [perl #113422].  </p>
-<h3>gv_fetchmeth_* and SUPER</h3>
-<p> The various <code>&quot;gv_fetchmeth_*&quot;</code> XS functions used to treat a package whose named ended with <code>&quot;::SUPER&quot;</code> specially. A method lookup on the <code>&quot;Foo::SUPER&quot;</code> package would be treated as a <code>&quot;SUPER&quot;</code> method lookup on the <code>&quot;Foo&quot;</code> package. This is no longer the case. To do a <code>&quot;SUPER&quot;</code> lookup, pass the <code>&quot;Foo&quot;</code> stash and the <code>&quot;GV_SUPER&quot;</code> flag.  </p>
-<h3>split's first argument is more consistently interpreted</h3>
-<p> After some changes earlier in v5.17, <code>&quot;split&quot;</code>&#8216;s behavior has been simplified: if the PATTERN argument evaluates to a string containing one space, it is treated the way that a <i>literal</i> string containing one space once was.  </p>
-<h2>Deprecations</h2>
-<h3>Module removals</h3>
-<p> The following modules will be removed from the core distribution in a future release, and will at that time need to be installed from CPAN. Distributions on CPAN which require these modules will need to list them as prerequisites. </p>
-<p> The core versions of these modules will now issue <code>&quot;deprecated&quot;</code>-category warnings to alert you to this fact. To silence these deprecation warnings, install the modules in question from CPAN. </p>
-<p> Note that these are (with rare exceptions) fine modules that you are encouraged to continue to use. Their disinclusion from core primarily hinges on their necessity to bootstrapping a fully functional, CPAN-capable Perl installation, not usually on concerns over their design. </p>
-<dl>
-<dt>encoding</dt>
-<dd> <p> The use of this pragma is now strongly discouraged. It conflates the encoding of source text with the encoding of I/O data, reinterprets escape sequences in source text (a questionable choice), and introduces the UTF-8 bug to all runtime handling of character strings. It is broken as designed and beyond repair. </p>
-<p> For using non-ASCII literal characters in source text, please refer to utf8. For dealing with textual I/O data, please refer to Encode and open. </p>
- </dd>
-<dt>Archive::Extract</dt>
+</pre>
+<p>Now, the &quot;debugging&quot;, &quot;deprecated&quot;, &quot;glob&quot;, &quot;inplace&quot; and &quot;malloc&quot; warnings categories are left on when turning on lexical warnings (unless they are turned off by &quot;no warnings&quot;, of course).</p>
+<p>This may cause deprecation warnings to occur in code that used to be free of warnings.</p>
+<p>Those are the only categories consisting only of default warnings. Default warnings in other categories are still disabled by &quot;use warnings &quot;category&quot;&quot;, as we do not yet have the infrastructure for controlling individual warnings.</p> <h3>&quot;state sub&quot; and &quot;our sub&quot;</h3>
+<p>Due to an accident of history, &quot;state sub&quot; and &quot;our sub&quot; were equivalent to a plain &quot;sub&quot;, so one could even create an anonymous sub with &quot;our sub { ... }&quot;. These are now disallowed outside of the &quot;lexical_subs&quot; feature. Under the &quot;lexical_subs&quot; feature they have new meanings described in &quot;Lexical Subroutines&quot; in perlsub.</p> <h3>Defined values stored in environment are forced to byte strings</h3>
+<p>A value stored in an environment variable has always been stringified when inherited by child processes.</p>
+<p>In this release, when assigning to %ENV, values are immediately stringified, and converted to be only a byte string.</p>
+<p>First, it is forced to be only a string. Then if the string is utf8 and the equivalent of utf8::downgrade() works, that result is used; otherwise, the equivalent of utf8::encode() is used, and a warning is issued about wide characters (&quot;Diagnostics&quot;).</p> <h3>&quot;require&quot; dies for unreadable files</h3>
+<p>When &quot;require&quot; encounters an unreadable file, it now dies. It used to ignore the file and continue searching the directories in @INC [perl #113422].</p> <h3>&quot;gv_fetchmeth_*&quot; and SUPER</h3>
+<p>The various &quot;gv_fetchmeth_*&quot; XS functions used to treat a package whose named ended with &quot;::SUPER&quot; specially. A method lookup on the &quot;Foo::SUPER&quot; package would be treated as a &quot;SUPER&quot; method lookup on the &quot;Foo&quot; package. This is no longer the case. To do a &quot;SUPER&quot; lookup, pass the &quot;Foo&quot; stash and the &quot;GV_SUPER&quot; flag.</p> <h3>&quot;split&quot;'s first argument is more consistently interpreted</h3>
+<p>After some changes earlier in v5.17, &quot;split&quot;'s behavior has been simplified: if the PATTERN argument evaluates to a string containing one space, it is treated the way that a <i>literal</i> string containing one space once was.</p> <h2>Deprecations</h2> <h3>Module removals</h3>
+<p>The following modules will be removed from the core distribution in a future release, and will at that time need to be installed from CPAN. Distributions on CPAN which require these modules will need to list them as prerequisites.</p>
+<p>The core versions of these modules will now issue &quot;deprecated&quot;-category warnings to alert you to this fact. To silence these deprecation warnings, install the modules in question from CPAN.</p>
+<p>Note that these are (with rare exceptions) fine modules that you are encouraged to continue to use. Their disinclusion from core primarily hinges on their necessity to bootstrapping a fully functional, CPAN-capable Perl installation, not usually on concerns over their design.</p>
+<dl> 
+<dt>encoding</dt> 
+<dd>The use of this pragma is now strongly discouraged. It conflates the encoding of source text with the encoding of I/O data, reinterprets escape sequences in source text (a questionable choice), and introduces the UTF-8 bug to all runtime handling of character strings. It is broken as designed and beyond repair. <p>For using non-ASCII literal characters in source text, please refer to utf8. For dealing with textual I/O data, please refer to Encode and open.</p> </dd> 
+<dt>Archive::Extract</dt> 
+ 
+<dt>B::Lint</dt> 
+ 
+<dt>B::Lint::Debug</dt> 
+ 
+<dt>CPANPLUS and all included &quot;CPANPLUS::*&quot; modules</dt> 
+ 
+<dt>Devel::InnerPackage</dt> 
+ 
+<dt>Log::Message</dt> 
+ 
+<dt>Log::Message::Config</dt> 
+ 
+<dt>Log::Message::Handlers</dt> 
+ 
+<dt>Log::Message::Item</dt> 
+ 
+<dt>Log::Message::Simple</dt> 
+ 
+<dt>Module::Pluggable</dt> 
+ 
+<dt>Module::Pluggable::Object</dt> 
+ 
+<dt>Object::Accessor</dt> 
+ 
+<dt>Pod::LaTeX</dt> 
+ 
+<dt>Term::UI</dt> 
+ 
+<dt>Term::UI::History</dt> 
 
-<dt>B::Lint</dt>
+</dl> <h3>Deprecated Utilities</h3>
+<p>The following utilities will be removed from the core distribution in a future release as their associated modules have been deprecated. They will remain available with the applicable CPAN distribution.</p>
+<dl> 
+<dt>cpanp</dt> 
+ 
+<dt>&quot;cpanp-run-perl&quot;</dt> 
+ 
+<dt>cpan2dist</dt> 
+<dd>These items are part of the &quot;CPANPLUS&quot; distribution.</dd> 
+<dt>pod2latex</dt> 
+<dd>This item is part of the &quot;Pod::LaTeX&quot; distribution.</dd>
+</dl> <h3>PL_sv_objcount</h3>
+<p>This interpreter-global variable used to track the total number of Perl objects in the interpreter. It is no longer maintained and will be removed altogether in Perl v5.20.</p> <h3>Five additional characters should be escaped in patterns with &quot;/x&quot;</h3>
+<p>When a regular expression pattern is compiled with &quot;/x&quot;, Perl treats 6 characters as white space to ignore, such as SPACE and TAB. However, Unicode recommends 11 characters be treated thusly. We will conform with this in a future Perl version. In the meantime, use of any of the missing characters will raise a deprecation warning, unless turned off. The five characters are:</p>
 
-<dt>B::Lint::Debug</dt>
-
-<dt>CPANPLUS and all included &quot;CPANPLUS::*&quot; modules</dt>
-
-<dt>Devel::InnerPackage</dt>
-
-<dt>Log::Message</dt>
-
-<dt>Log::Message::Config</dt>
-
-<dt>Log::Message::Handlers</dt>
-
-<dt>Log::Message::Item</dt>
-
-<dt>Log::Message::Simple</dt>
-
-<dt>Module::Pluggable</dt>
-
-<dt>Module::Pluggable::Object</dt>
-
-<dt>Object::Accessor</dt>
-
-<dt>Pod::LaTeX</dt>
-
-<dt>Term::UI</dt>
-
-<dt>Term::UI::History</dt>
-</dl>
-<h3>Deprecated Utilities</h3>
-<p> The following utilities will be removed from the core distribution in a future release as their associated modules have been deprecated. They will remain available with the applicable CPAN distribution. </p>
-<dl>
-<dt>cpanp</dt>
-
-<dt>&quot;cpanp-run-perl&quot;</dt>
-
-<dt>cpan2dist</dt>
-<dd> <p> These items are part of the <code>&quot;CPANPLUS&quot;</code> distribution. </p>
- </dd>
-<dt>pod2latex</dt>
-<dd> <p> This item is part of the <code>&quot;Pod::LaTeX&quot;</code> distribution. </p>
- </dd></dl>
-<h3>PL_sv_objcount</h3>
-<p> This interpreter-global variable used to track the total number of Perl objects in the interpreter. It is no longer maintained and will be removed altogether in Perl v5.20.  </p>
-<h3>Five additional characters should be escaped in patterns with /x</h3>
-<p> When a regular expression pattern is compiled with <code>&quot;/x&quot;</code>, Perl treats 6 characters as white space to ignore, such as SPACE and TAB. However, Unicode recommends 11 characters be treated thusly. We will conform with this in a future Perl version. In the meantime, use of any of the missing characters will raise a deprecation warning, unless turned off. The five characters are: </p>
-<pre><code>    U+0085 NEXT LINE
+<pre>    U+0085 NEXT LINE
     U+200E LEFT-TO-RIGHT MARK
     U+200F RIGHT-TO-LEFT MARK
     U+2028 LINE SEPARATOR
     U+2029 PARAGRAPH SEPARATOR
-</code></pre>
-<h3>User-defined charnames with surprising whitespace</h3>
-<p> A user-defined character name with trailing or multiple spaces in a row is likely a typo. This now generates a warning when defined, on the assumption that uses of it will be unlikely to include the excess whitespace.  </p>
-<h3>Various XS-callable functions are now deprecated</h3>
-<p> All the functions used to classify characters will be removed from a future version of Perl, and should not be used. With participating C compilers (e.g., gcc), compiling any file that uses any of these will generate a warning. These were not intended for public use; there are equivalent, faster, macros for most of them. </p>
-<p> See ``Character classes&#8217;&#8216; in perlapi. The complete list is: </p>
-<p> <code>&quot;is_uni_alnum&quot;</code>, <code>&quot;is_uni_alnumc&quot;</code>, <code>&quot;is_uni_alnumc_lc&quot;</code>, <code>&quot;is_uni_alnum_lc&quot;</code>, <code>&quot;is_uni_alpha&quot;</code>, <code>&quot;is_uni_alpha_lc&quot;</code>, <code>&quot;is_uni_ascii&quot;</code>, <code>&quot;is_uni_ascii_lc&quot;</code>, <code>&quot;is_uni_blank&quot;</code>, <code>&quot;is_uni_blank_lc&quot;</code>, <code>&quot;is_uni_cntrl&quot;</code>, <code>&quot;is_uni_cntrl_lc&quot;</code>, <code>&quot;is_uni_digit&quot;</code>, <code>&quot;is_uni_digit_lc&quot;</code>, <code>&quot;is_uni_graph&quot;</code>, <code>&quot;is_uni_graph_lc&quot;</code>, <code>&quot;is_uni_idfirst&quot;</code>, <code>&quot;is_uni_idfirst_lc&quot;</code>, <code>&quot;is_uni_lower&quot;</code>, <code>&quot;is_uni_lower_lc&quot;</code>, <code>&quot;is_uni_print&quot;</code>, <code>&quot;is_uni_print_lc&quot;</code>, <code>&quot;is_uni_punct&quot;</code>, <code>&quot;is_uni_punct_lc&quot;</code>, <code>&quot;is_uni_space&quot;</code>, <code>&quot;is_uni_space_lc&quot;</code>, <code>&quot;is_uni_upper&quot;</code>, <code>&quot;is_uni_upper_lc&quot;</code>, <code>&quot;is_uni_xdigit&quot;</code>, <code>&quot;is_uni_xdigit_lc&quot;</code>, <code>&quot;is_utf8_alnum&quot;</code>, <code>&quot;is_utf8_alnumc&quot;</code>, <code>&quot;is_utf8_alpha&quot;</code>, <code>&quot;is_utf8_ascii&quot;</code>, <code>&quot;is_utf8_blank&quot;</code>, <code>&quot;is_utf8_char&quot;</code>, <code>&quot;is_utf8_cntrl&quot;</code>, <code>&quot;is_utf8_digit&quot;</code>, <code>&quot;is_utf8_graph&quot;</code>, <code>&quot;is_utf8_idcont&quot;</code>, <code>&quot;is_utf8_idfirst&quot;</code>, <code>&quot;is_utf8_lower&quot;</code>, <code>&quot;is_utf8_mark&quot;</code>, <code>&quot;is_utf8_perl_space&quot;</code>, <code>&quot;is_utf8_perl_word&quot;</code>, <code>&quot;is_utf8_posix_digit&quot;</code>, <code>&quot;is_utf8_print&quot;</code>, <code>&quot;is_utf8_punct&quot;</code>, <code>&quot;is_utf8_space&quot;</code>, <code>&quot;is_utf8_upper&quot;</code>, <code>&quot;is_utf8_xdigit&quot;</code>, <code>&quot;is_utf8_xidcont&quot;</code>, <code>&quot;is_utf8_xidfirst&quot;</code>. </p>
-<p> In addition these three functions that have never worked properly are deprecated: <code>&quot;to_uni_lower_lc&quot;</code>, <code>&quot;to_uni_title_lc&quot;</code>, and <code>&quot;to_uni_upper_lc&quot;</code>.  </p>
-<h3>Certain rare uses of backslashes within regexes are now deprecated</h3>
-<p> There are three pairs of characters that Perl recognizes as metacharacters in regular expression patterns: <code>&quot;{}&quot;</code>, <code>&quot;[]&quot;</code>, and <code>&quot;()&quot;</code>. These can be used as well to delimit patterns, as in: </p>
-<pre><code>  m{foo}
+</pre> <h3>User-defined charnames with surprising whitespace</h3>
+<p>A user-defined character name with trailing or multiple spaces in a row is likely a typo. This now generates a warning when defined, on the assumption that uses of it will be unlikely to include the excess whitespace.</p> <h3>Various XS-callable functions are now deprecated</h3>
+<p>All the functions used to classify characters will be removed from a future version of Perl, and should not be used. With participating C compilers (e.g., gcc), compiling any file that uses any of these will generate a warning. These were not intended for public use; there are equivalent, faster, macros for most of them.</p>
+<p>See &quot;Character classes&quot; in perlapi. The complete list is:</p>
+<p>&quot;is_uni_alnum&quot;, &quot;is_uni_alnumc&quot;, &quot;is_uni_alnumc_lc&quot;, &quot;is_uni_alnum_lc&quot;, &quot;is_uni_alpha&quot;, &quot;is_uni_alpha_lc&quot;, &quot;is_uni_ascii&quot;, &quot;is_uni_ascii_lc&quot;, &quot;is_uni_blank&quot;, &quot;is_uni_blank_lc&quot;, &quot;is_uni_cntrl&quot;, &quot;is_uni_cntrl_lc&quot;, &quot;is_uni_digit&quot;, &quot;is_uni_digit_lc&quot;, &quot;is_uni_graph&quot;, &quot;is_uni_graph_lc&quot;, &quot;is_uni_idfirst&quot;, &quot;is_uni_idfirst_lc&quot;, &quot;is_uni_lower&quot;, &quot;is_uni_lower_lc&quot;, &quot;is_uni_print&quot;, &quot;is_uni_print_lc&quot;, &quot;is_uni_punct&quot;, &quot;is_uni_punct_lc&quot;, &quot;is_uni_space&quot;, &quot;is_uni_space_lc&quot;, &quot;is_uni_upper&quot;, &quot;is_uni_upper_lc&quot;, &quot;is_uni_xdigit&quot;, &quot;is_uni_xdigit_lc&quot;, &quot;is_utf8_alnum&quot;, &quot;is_utf8_alnumc&quot;, &quot;is_utf8_alpha&quot;, &quot;is_utf8_ascii&quot;, &quot;is_utf8_blank&quot;, &quot;is_utf8_char&quot;, &quot;is_utf8_cntrl&quot;, &quot;is_utf8_digit&quot;, &quot;is_utf8_graph&quot;, &quot;is_utf8_idcont&quot;, &quot;is_utf8_idfirst&quot;, &quot;is_utf8_lower&quot;, &quot;is_utf8_mark&quot;, &quot;is_utf8_perl_space&quot;, &quot;is_utf8_perl_word&quot;, &quot;is_utf8_posix_digit&quot;, &quot;is_utf8_print&quot;, &quot;is_utf8_punct&quot;, &quot;is_utf8_space&quot;, &quot;is_utf8_upper&quot;, &quot;is_utf8_xdigit&quot;, &quot;is_utf8_xidcont&quot;, &quot;is_utf8_xidfirst&quot;.</p>
+<p>In addition these three functions that have never worked properly are deprecated: &quot;to_uni_lower_lc&quot;, &quot;to_uni_title_lc&quot;, and &quot;to_uni_upper_lc&quot;.</p> <h3>Certain rare uses of backslashes within regexes are now deprecated</h3>
+<p>There are three pairs of characters that Perl recognizes as metacharacters in regular expression patterns: &quot;{}&quot;, &quot;[]&quot;, and &quot;()&quot;. These can be used as well to delimit patterns, as in:</p>
+
+<pre>  m{foo}
   s(foo)(bar)
-</code></pre>
-<p> Since they are metacharacters, they have special meaning to regular expression patterns, and it turns out that you can&#8217;t turn off that special meaning by the normal means of preceding them with a backslash, if you use them, paired, within a pattern delimited by them. For example, in </p>
-<pre><code>  m{foo\{1,3\}}
-</code></pre>
-<p> the backslashes do not change the behavior, and this matches <code>&quot;f o&quot;</code> followed by one to three more occurrences of <code>&quot;o&quot;</code>. </p>
-<p> Usages like this, where they are interpreted as metacharacters, are exceedingly rare; we think there are none, for example, in all of CPAN. Hence, this deprecation should affect very little code. It does give notice, however, that any such code needs to change, which will in turn allow us to change the behavior in future Perl versions so that the backslashes do have an effect, and without fear that we are silently breaking any existing code.  </p>
-<h3>Splitting the tokens (? and (* in regular expressions</h3>
-<p> A deprecation warning is now raised if the <code>&quot;(&quot;</code> and <code>&quot;?&quot;</code> are separated by white space or comments in <code>&quot;(?...)&quot;</code> regular expression constructs. Similarly, if the <code>&quot;(&quot;</code> and <code>&quot;*&quot;</code> are separated in <code>&quot;(*VERB...)&quot;</code> constructs.  </p>
-<h3>Pre-PerlIO IO implementations</h3>
-<p> In theory, you can currently build perl without PerlIO. Instead, you&#8217;d use a wrapper around stdio or sfio. In practice, this isn&#8217;t very useful. It&#8217;s not well tested, and without any support for IO layers or (thus) Unicode, it&#8217;s not much of a perl. Building without PerlIO will most likely be removed in the next version of perl. </p>
-<p> PerlIO supports a <code>&quot;stdio&quot;</code> layer if stdio use is desired. Similarly a sfio layer could be produced in the future, if needed.  </p>
-<h2>Future Deprecations</h2>
-<dl>
-<dt>&bull;</dt>
-<dd> <p> Platforms without support infrastructure </p>
-<p> Both Windows CE and z/OS have been historically under-maintained, and are currently neither successfully building nor regularly being smoke tested. Efforts are underway to change this situation, but it should not be taken for granted that the platforms are safe and supported. If they do not become buildable and regularly smoked, support for them may be actively removed in future releases. If you have an interest in these platforms and you can lend your time, expertise, or hardware to help support these platforms, please let the perl development effort know by emailing <code>&quot;perl5-porters [at] perl.org&quot;</code>. </p>
-<p> Some platforms that appear otherwise entirely dead are also on the short list for removal between now and v5.20.0: </p>
- </dd>
-<dl>
+</pre>
+<p>Since they are metacharacters, they have special meaning to regular expression patterns, and it turns out that you can't turn off that special meaning by the normal means of preceding them with a backslash, if you use them, paired, within a pattern delimited by them. For example, in</p>
 
-<dl>
-<dt>DG/UX</dt>
+<pre>  m{foo\{1,3\}}
+</pre>
+<p>the backslashes do not change the behavior, and this matches &quot;f o&quot; followed by one to three more occurrences of &quot;o&quot;.</p>
+<p>Usages like this, where they are interpreted as metacharacters, are exceedingly rare; we think there are none, for example, in all of CPAN. Hence, this deprecation should affect very little code. It does give notice, however, that any such code needs to change, which will in turn allow us to change the behavior in future Perl versions so that the backslashes do have an effect, and without fear that we are silently breaking any existing code.</p> <h3>Splitting the tokens &quot;(?&quot; and &quot;(*&quot; in regular expressions</h3>
+<p>A deprecation warning is now raised if the &quot;(&quot; and &quot;?&quot; are separated by white space or comments in &quot;(?...)&quot; regular expression constructs. Similarly, if the &quot;(&quot; and &quot;*&quot; are separated in &quot;(*VERB...)&quot; constructs.</p> <h3>Pre-PerlIO IO implementations</h3>
+<p>In theory, you can currently build perl without PerlIO. Instead, you'd use a wrapper around stdio or sfio. In practice, this isn't very useful. It's not well tested, and without any support for IO layers or (thus) Unicode, it's not much of a perl. Building without PerlIO will most likely be removed in the next version of perl.</p>
+<p>PerlIO supports a &quot;stdio&quot; layer if stdio use is desired. Similarly a sfio layer could be produced in the future, if needed.</p> <h2>Future Deprecations</h2>
+<dl> 
+<dt>•</dt> 
+<dd>Platforms without support infrastructure <p>Both Windows CE and z/OS have been historically under-maintained, and are currently neither successfully building nor regularly being smoke tested. Efforts are underway to change this situation, but it should not be taken for granted that the platforms are safe and supported. If they do not become buildable and regularly smoked, support for them may be actively removed in future releases. If you have an interest in these platforms and you can lend your time, expertise, or hardware to help support these platforms, please let the perl development effort know by emailing &quot;perl5-porters@perl.org&quot;.</p> <p>Some platforms that appear otherwise entirely dead are also on the short list for removal between now and v5.20.0:</p> </dd>
+</dl> <dl> 
+<dt>DG/UX</dt> 
+ 
+<dt>NeXT</dt> 
 
-<dt>NeXT</dt>
-</dl>
-</dl>
-<dl>
-<dd> <p> We also think it likely that current versions of Perl will no longer build AmigaOS, DJGPP, NetWare (natively), OS/2 and Plan 9. If you are using Perl on such a platform and have an interest in ensuring Perl&#8217;s future on them, please contact us. </p>
-<p> We believe that Perl has long been unable to build on mixed endian architectures (such as PDP-11s), and intend to remove any remaining support code. Similarly, code supporting the long umaintained GNU dld will be removed soon if no-one makes themselves known as an active user. </p>
- </dd></dl>
-<dt>&bull;</dt>
-<dd> <p> Swapping of $&lt; and $&gt; </p>
-<p> Perl has supported the idiom of swapping $&lt; and $&gt; (and likewise $( and $)) to temporarily drop permissions since 5.0, like this: </p>
-<pre><code>    ($&lt;, $&gt;) = ($&gt;, $&lt;);
-</code></pre>
-<p> However, this idiom modifies the real user/group id, which can have undesirable side-effects, is no longer useful on any platform perl supports and complicates the implementation of these variables and list assignment in general. </p>
-<p> As an alternative, assignment only to <code>$&gt;</code> is recommended: </p>
-<pre><code>    local $&gt; = $&lt;;
-</code></pre>
-<p> See also: Setuid Demystified &lt;<a rel="nofollow" href="http://www.cs.berkeley.edu/~daw/papers/setuid-usenix02.pdf">http://www.cs.berkeley.edu/~daw/papers/setuid-usenix02.pdf</a>&gt;. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>&quot;microperl&quot;</code>, long broken and of unclear present purpose, will be removed. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Revamping <code>&quot;\Q&quot;</code> semantics in double-quotish strings when combined with other escapes. </p>
-<p> There are several bugs and inconsistencies involving combinations of <code>&quot;\Q&quot;</code> and escapes like <code>&quot;\x&quot;</code>, <code>&quot;\L&quot;</code>, etc., within a <code>&quot;\Q...\E&quot;</code> pair. These need to be fixed, and doing so will necessarily change current behavior. The changes have not yet been settled. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Use of <code>$x</code>, where <code>&quot;x&quot;</code> stands for any actual (non-printing) C0 control character will be disallowed in a future Perl version. Use <code>&quot;${x}&quot;</code> instead (where again <code>&quot;x&quot;</code> stands for a control character), or better, <code>$^A</code> , where <code>&quot;^&quot;</code> is a caret (CIRCUMFLEX ACCENT), and <code>&quot;A&quot;</code> stands for any of the characters listed at the end of ``OPERATOR DIFFERENCES&#8217;&#8216; in perlebcdic. </p>
- </dd></dl>
-<h2>Performance Enhancements</h2>
-<dl>
-<dt>&bull;</dt>
-<dd> <p> Lists of lexical variable declarations (<code>&quot;my($x, $y)&quot;</code>) are now optimised down to a single op and are hence faster than before. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> A new C preprocessor define <code>&quot;NO_TAINT_SUPPORT&quot;</code> was added that, if set, disables Perl&#8217;s taint support altogether. Using the -T or -t command line flags will cause a fatal error. Beware that both core tests as well as many a CPAN distribution&#8217;s tests will fail with this change. On the upside, it provides a small performance benefit due to reduced branching. </p>
-<p> <code>Do not enable this unless you know exactly what you are getting yourself into.</code> </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>&quot;pack&quot;</code> with constant arguments is now constant folded in most cases [perl #113470]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Speed up in regular expression matching against Unicode properties. The largest gain is for <code>&quot;\X&quot;</code>, the Unicode ``extended grapheme cluster.&#8216;&#8216; The gain for it is about 35% &#8211; 40%. Bracketed character classes, e.g., <code>&quot;[0-9\x{100}]&quot;</code> containing code points above 255 are also now faster. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> On platforms supporting it, several former macros are now implemented as static inline functions. This should speed things up slightly on non-GCC platforms. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> The optimisation of hashes in boolean context has been extended to affect <code>&quot;scalar(%hash)&quot;</code>, <code>&quot;%hash ? ... : ...&quot;</code>, and <code>&quot;sub { %hash || ... }&quot;</code>. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Filetest operators manage the stack in a fractionally more efficient manner. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Globs used in a numeric context are now numified directly in most cases, rather than being numified via stringification. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> The <code>&quot;x&quot;</code> repetition operator is now folded to a single constant at compile time if called in scalar context with constant operands and no parentheses around the left operand. </p>
- </dd></dl>
-<h2>Modules and Pragmata</h2>
-<h3>New Modules and Pragmata</h3>
-<dl>
-<dt>&bull;</dt>
-<dd> <p> Config::Perl::V version 0.16 has been added as a dual-lifed module. It provides structured data retrieval of <code>&quot;perl -V&quot;</code> output including information only known to the <code>&quot;perl&quot;</code> binary and not available via Config. </p>
- </dd></dl>
-<h3>Updated Modules and Pragmata</h3>
-<p> For a complete list of updates, run: </p>
-<pre><code>  $ corelist --diff 5.16.0 5.18.0
-</code></pre>
-<p> You can substitute your favorite version in place of <code>5.16.0</code>, too. </p>
-<dl>
-<dt>&bull;</dt>
-<dd> <p> Archive::Extract has been upgraded to 0.68. </p>
-<p> Work around an edge case on Linux with Busybox&#8217;s unzip. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Archive::Tar has been upgraded to 1.90. </p>
-<p> ptar now supports the -T option as well as dashless options [rt.cpan.org #75473], [rt.cpan.org #75475]. </p>
-<p> Auto-encode filenames marked as UTF-8 [rt.cpan.org #75474]. </p>
-<p> Don&#8217;t use <code>&quot;tell&quot;</code> on IO::Zlib handles [rt.cpan.org #64339]. </p>
-<p> Don&#8217;t try to <code>&quot;chown&quot;</code> on symlinks. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> autodie has been upgraded to 2.13. </p>
-<p> <code>&quot;autodie&quot;</code> now plays nicely with the &#8216;open&#8217; pragma. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> B has been upgraded to 1.42. </p>
-<p> The <code>&quot;stashoff&quot;</code> method of COPs has been added. This provides access to an internal field added in perl 5.16 under threaded builds [perl #113034]. </p>
-<p> <code>&quot;B::COP::stashpv&quot;</code> now supports UTF-8 package names and embedded NULs. </p>
-<p> All <code>&quot;CVf_*&quot;</code> and <code>&quot;GVf_*&quot;</code> and more SV-related flag values are now provided as constants in the <code>&quot;B::&quot;</code> namespace and available for export. The default export list has not changed. </p>
-<p> This makes the module work with the new pad API. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> B::Concise has been upgraded to 0.95. </p>
-<p> The <code>&quot;-nobanner&quot;</code> option has been fixed, and <code>&quot;format&quot;</code>s can now be dumped. When passed a sub name to dump, it will check also to see whether it is the name of a format. If a sub and a format share the same name, it will dump both. </p>
-<p> This adds support for the new <code>&quot;OpMAYBE_TRUEBOOL&quot;</code> and <code>&quot;OPpTRUEBOOL&quot;</code> flags. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> B::Debug has been upgraded to 1.18. </p>
-<p> This adds support (experimentally) for <code>&quot;B::PADLIST&quot;</code>, which was added in Perl 5.17.4. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> B::Deparse has been upgraded to 1.20. </p>
-<p> Avoid warning when run under <code>&quot;perl -w&quot;</code>. </p>
-<p> It now deparses loop controls with the correct precedence, and multiple statements in a <code>&quot;format&quot;</code> line are also now deparsed correctly. </p>
-<p> This release suppresses trailing semicolons in formats. </p>
-<p> This release adds stub deparsing for lexical subroutines. </p>
-<p> It no longer dies when deparsing <code>&quot;sort&quot;</code> without arguments. It now correctly omits the comma for <code>&quot;system $prog @args&quot;</code> and <code>&quot;exec $prog @args&quot;</code>. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> bignum, bigint and bigrat have been upgraded to 0.33. </p>
-<p> The overrides for <code>&quot;hex&quot;</code> and <code>&quot;oct&quot;</code> have been rewritten, eliminating several problems, and making one incompatible change: </p>
- </dd>
-<dl>
+</dl> <p>We also think it likely that current versions of Perl will no longer build AmigaOS, DJGPP, NetWare (natively), OS/2 and Plan 9. If you are using Perl on such a platform and have an interest in ensuring Perl's future on them, please contact us.</p>
+<p>We believe that Perl has long been unable to build on mixed endian architectures (such as PDP-11s), and intend to remove any remaining support code. Similarly, code supporting the long unmaintained GNU dld will be removed soon if no-one makes themselves known as an active user.</p> <ul> <li>Swapping of $&lt; and $&gt; <p>Perl has supported the idiom of swapping $&lt; and $&gt; (and likewise $( and $)) to temporarily drop permissions since 5.0, like this:</p>  <pre>    ($&lt;, $&gt;) = ($&gt;, $&lt;);
+    </pre> <p>However, this idiom modifies the real user/group id, which can have undesirable side-effects, is no longer useful on any platform perl supports and complicates the implementation of these variables and list assignment in general.</p> <p>As an alternative, assignment only to $&gt; is recommended:</p>  <pre>    local $&gt; = $&lt;;
+    </pre> <p>See also: Setuid Demystified &lt;http://www.cs.berkeley.edu/~daw/papers/setuid-usenix02.pdf&gt;.</p> </li> <li>&quot;microperl&quot;, long broken and of unclear present purpose, will be removed.</li> <li>Revamping &quot;\Q&quot; semantics in double-quotish strings when combined with other escapes. <p>There are several bugs and inconsistencies involving combinations of &quot;\Q&quot; and escapes like &quot;\x&quot;, &quot;\L&quot;, etc., within a &quot;\Q...\E&quot; pair. These need to be fixed, and doing so will necessarily change current behavior. The changes have not yet been settled.</p> </li> <li>Use of $x, where &quot;x&quot; stands for any actual (non-printing) C0 control character will be disallowed in a future Perl version. Use &quot;${x}&quot; instead (where again &quot;x&quot; stands for a control character), or better, $^A , where &quot;^&quot; is a caret (CIRCUMFLEX ACCENT), and &quot;A&quot; stands for any of the characters listed at the end of &quot;OPERATOR DIFFERENCES&quot; in perlebcdic.</li>
+</ul> <h2>Performance Enhancements</h2>
+<ul> <li>Lists of lexical variable declarations (&quot;my($x, $y)&quot;) are now optimised down to a single op and are hence faster than before.</li> <li>A new C preprocessor define &quot;NO_TAINT_SUPPORT&quot; was added that, if set, disables Perl's taint support altogether. Using the -T or -t command line flags will cause a fatal error. Beware that both core tests as well as many CPAN distribution's tests will fail with this change. On the upside, it provides a small performance benefit due to reduced branching. <p><b>Do not enable this unless you know exactly what you are getting yourself</b> <b>into.</b></p> </li> <li>&quot;pack&quot; with constant arguments is now constant folded in most cases [perl #113470].</li> <li>Speed up in regular expression matching against Unicode properties. The largest gain is for &quot;\X&quot;, the Unicode &quot;extended grapheme cluster.&quot; The gain for it is about 35% - 40%. Bracketed character classes, e.g., &quot;[0-9\x{100}]&quot; containing code points above 255 are also now faster.</li> <li>On platforms supporting it, several former macros are now implemented as static inline functions. This should speed things up slightly on non-GCC platforms.</li> <li>The optimisation of hashes in boolean context has been extended to affect scalar(%hash), &quot;%hash ? ... : ...&quot;, and &quot;sub { %hash || ... }&quot;.</li> <li>Filetest operators manage the stack in a fractionally more efficient manner.</li> <li>Globs used in a numeric context are now numified directly in most cases, rather than being numified via stringification.</li> <li>The &quot;x&quot; repetition operator is now folded to a single constant at compile time if called in scalar context with constant operands and no parentheses around the left operand.</li>
+</ul> <h2>Modules and Pragmata</h2> <h3>New Modules and Pragmata</h3>
+<dl> 
+<dt>•</dt> 
+<dd>Config::Perl::V version 0.16 has been added as a dual-lifed module. It provides structured data retrieval of &quot;perl -V&quot; output including information only known to the &quot;perl&quot; binary and not available via Config.</dd>
+</dl> <h3>Updated Modules and Pragmata</h3>
+<p>For a complete list of updates, run:</p>
 
-<dl>
-<dt>&bull;</dt>
-<dd> <p> Formerly, whichever of <code>&quot;use bigint&quot;</code> or <code>&quot;use bigrat&quot;</code> was compiled later would take precedence over the other, causing <code>&quot;hex&quot;</code> and <code>&quot;oct&quot;</code> not to respect the other pragma when in scope. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Using any of these three pragmata would cause <code>&quot;hex&quot;</code> and <code>&quot;oct&quot;</code> anywhere else in the program to evaluate their arguments in list context and prevent them from inferring <code>$_</code> when called without arguments. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Using any of these three pragmata would make <code>&quot;oct(&quot;1234&quot;)&quot;</code> return 1234 (for any number not beginning with 0) anywhere in the program. Now ``1234&#8217;&#8216; is translated from octal to decimal, whether within the pragma&#8217;s scope or not. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> The global overrides that facilitate lexical use of <code>&quot;hex&quot;</code> and <code>&quot;oct&quot;</code> now respect any existing overrides that were in place before the new overrides were installed, falling back to them outside of the scope of <code>&quot;use bignum&quot;</code>. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>&quot;use bignum &quot;hex&quot;&quot;</code>, <code>&quot;use bignum &quot;oct&quot;&quot;</code> and similar invocations for bigint and bigrat now export a <code>&quot;hex&quot;</code> or <code>&quot;oct&quot;</code> function, instead of providing a global override. </p>
- </dd></dl>
+<pre>  $ corelist --diff 5.16.0 5.18.0
+</pre>
+<p>You can substitute your favorite version in place of 5.16.0, too.</p>
+<ul> <li>Archive::Extract has been upgraded to 0.68. <p>Work around an edge case on Linux with Busybox's unzip.</p> </li> <li>Archive::Tar has been upgraded to 1.90. <p>ptar now supports the -T option as well as dashless options [rt.cpan.org #75473], [rt.cpan.org #75475].</p> <p>Auto-encode filenames marked as UTF-8 [rt.cpan.org #75474].</p> <p>Don't use &quot;tell&quot; on IO::Zlib handles [rt.cpan.org #64339].</p> <p>Don't try to &quot;chown&quot; on symlinks.</p> </li> <li>autodie has been upgraded to 2.13. <p>&quot;autodie&quot; now plays nicely with the 'open' pragma.</p> </li> <li>B has been upgraded to 1.42. <p>The &quot;stashoff&quot; method of COPs has been added. This provides access to an internal field added in perl 5.16 under threaded builds [perl #113034].</p> <p>&quot;B::COP::stashpv&quot; now supports UTF-8 package names and embedded NULs.</p> <p>All &quot;CVf_*&quot; and &quot;GVf_*&quot; and more SV-related flag values are now provided as constants in the &quot;B::&quot; namespace and available for export. The default export list has not changed.</p> <p>This makes the module work with the new pad API.</p> </li> <li>B::Concise has been upgraded to 0.95. <p>The &quot;-nobanner&quot; option has been fixed, and &quot;format&quot;s can now be dumped. When passed a sub name to dump, it will check also to see whether it is the name of a format. If a sub and a format share the same name, it will dump both.</p> <p>This adds support for the new &quot;OpMAYBE_TRUEBOOL&quot; and &quot;OPpTRUEBOOL&quot; flags.</p> </li> <li>B::Debug has been upgraded to 1.18. <p>This adds support (experimentally) for &quot;B::PADLIST&quot;, which was added in Perl 5.17.4.</p> </li> <li>B::Deparse has been upgraded to 1.20. <p>Avoid warning when run under &quot;perl -w&quot;.</p> <p>It now deparses loop controls with the correct precedence, and multiple statements in a &quot;format&quot; line are also now deparsed correctly.</p> <p>This release suppresses trailing semicolons in formats.</p> <p>This release adds stub deparsing for lexical subroutines.</p> <p>It no longer dies when deparsing &quot;sort&quot; without arguments. It now correctly omits the comma for &quot;system $prog @args&quot; and exec $prog @args.</p> </li> <li>bignum, bigint and bigrat have been upgraded to 0.33. <p>The overrides for &quot;hex&quot; and &quot;oct&quot; have been rewritten, eliminating several problems, and making one incompatible change:</p> </li>
+</ul> <ul> <li>Formerly, whichever of &quot;use bigint&quot; or &quot;use bigrat&quot; was compiled later would take precedence over the other, causing &quot;hex&quot; and &quot;oct&quot; not to respect the other pragma when in scope.</li> <li>Using any of these three pragmata would cause &quot;hex&quot; and &quot;oct&quot; anywhere else in the program to evaluate their arguments in list context and prevent them from inferring $_ when called without arguments.</li> <li>Using any of these three pragmata would make oct(&quot;1234&quot;) return 1234 (for any number not beginning with 0) anywhere in the program. Now &quot;1234&quot; is translated from octal to decimal, whether within the pragma's scope or not.</li> <li>The global overrides that facilitate lexical use of &quot;hex&quot; and &quot;oct&quot; now respect any existing overrides that were in place before the new overrides were installed, falling back to them outside of the scope of &quot;use bignum&quot;.</li> <li>&quot;use bignum &quot;hex&quot;&quot;, &quot;use bignum &quot;oct&quot;&quot; and similar invocations for bigint and bigrat now export a &quot;hex&quot; or &quot;oct&quot; function, instead of providing a global override.</li>
+</ul> 
+<ul> <li>Carp has been upgraded to 1.29. <p>Carp is no longer confused when &quot;caller&quot; returns undef for a package that has been deleted.</p> <p>The longmess() and shortmess() functions are now documented.</p> </li> <li>CGI has been upgraded to 3.63. <p>Unrecognized HTML escape sequences are now handled better, problematic trailing newlines are no longer inserted after &lt;form&gt; tags by startform() or start_form(), and bogus &quot;Insecure Dependency&quot; warnings appearing with some versions of perl are now worked around.</p> </li> <li>Class::Struct has been upgraded to 0.64. <p>The constructor now respects overridden accessor methods [perl #29230].</p> </li> <li>Compress::Raw::Bzip2 has been upgraded to 2.060. <p>The misuse of Perl's &quot;magic&quot; API has been fixed.</p> </li> <li>Compress::Raw::Zlib has been upgraded to 2.060. <p>Upgrade bundled zlib to version 1.2.7.</p> <p>Fix build failures on Irix, Solaris, and Win32, and also when building as C++ [rt.cpan.org #69985], [rt.cpan.org #77030], [rt.cpan.org #75222].</p> <p>The misuse of Perl's &quot;magic&quot; API has been fixed.</p> <p>compress(), uncompress(), memGzip() and memGunzip() have been speeded up by making parameter validation more efficient.</p> </li> <li>CPAN::Meta::Requirements has been upgraded to 2.122. <p>Treat undef requirements to &quot;from_string_hash&quot; as 0 (with a warning).</p> <p>Added &quot;requirements_for_module&quot; method.</p> </li> <li>CPANPLUS has been upgraded to 0.9135. <p>Allow adding <i>blib/script</i> to PATH.</p> <p>Save the history between invocations of the shell.</p> <p>Handle multiple &quot;makemakerargs&quot; and &quot;makeflags&quot; arguments better.</p> <p>This resolves issues with the SQLite source engine.</p> </li> <li>Data::Dumper has been upgraded to 2.145. <p>It has been optimized to only build a seen-scalar hash as necessary, thereby speeding up serialization drastically.</p> <p>Additional tests were added in order to improve statement, branch, condition and subroutine coverage. On the basis of the coverage analysis, some of the internals of Dumper.pm were refactored. Almost all methods are now documented.</p> </li> <li>DB_File has been upgraded to 1.827. <p>The main Perl module no longer uses the &quot;@_&quot; construct.</p> </li> <li>Devel::Peek has been upgraded to 1.11. <p>This fixes compilation with C++ compilers and makes the module work with the new pad API.</p> </li> <li>Digest::MD5 has been upgraded to 2.52. <p>Fix &quot;Digest::Perl::MD5&quot; OO fallback [rt.cpan.org #66634].</p> </li> <li>Digest::SHA has been upgraded to 5.84. <p>This fixes a double-free bug, which might have caused vulnerabilities in some cases.</p> </li> <li>DynaLoader has been upgraded to 1.18. <p>This is due to a minor code change in the XS for the VMS implementation.</p> <p>This fixes warnings about using &quot;CODE&quot; sections without an &quot;OUTPUT&quot; section.</p> </li> <li>Encode has been upgraded to 2.49. <p>The Mac alias x-mac-ce has been added, and various bugs have been fixed in Encode::Unicode, Encode::UTF7 and Encode::GSM0338.</p> </li> <li>Env has been upgraded to 1.04. <p>Its SPLICE implementation no longer misbehaves in list context.</p> </li> <li>ExtUtils::CBuilder has been upgraded to 0.280210. <p>Manifest files are now correctly embedded for those versions of VC++ which make use of them. [perl #111782, #111798].</p> <p>A list of symbols to export can now be passed to link() when on Windows, as on other OSes [perl #115100].</p> </li> <li>ExtUtils::ParseXS has been upgraded to 3.18. <p>The generated C code now avoids unnecessarily incrementing &quot;PL_amagic_generation&quot; on Perl versions where it's done automatically (or on current Perl where the variable no longer exists).</p> <p>This avoids a bogus warning for initialised XSUB non-parameters [perl #112776].</p> </li> <li>File::Copy has been upgraded to 2.26. <p>copy() no longer zeros files when copying into the same directory, and also now fails (as it has long been documented to do) when attempting to copy a file over itself.</p> </li> <li>File::DosGlob has been upgraded to 1.10. <p>The internal cache of file names that it keeps for each caller is now freed when that caller is freed. This means &quot;use File::DosGlob 'glob'; eval 'scalar &lt;*&gt;'&quot; no longer leaks memory.</p> </li> <li>File::Fetch has been upgraded to 0.38. <p>Added the 'file_default' option for URLs that do not have a file component.</p> <p>Use &quot;File::HomeDir&quot; when available, and provide &quot;PERL5_CPANPLUS_HOME&quot; to override the autodetection.</p> <p>Always re-fetch <i>CHECKSUMS</i> if &quot;fetchdir&quot; is set.</p> </li> <li>File::Find has been upgraded to 1.23. <p>This fixes inconsistent unixy path handling on VMS.</p> <p>Individual files may now appear in list of directories to be searched [perl #59750].</p> </li> <li>File::Glob has been upgraded to 1.20. <p>File::Glob has had exactly the same fix as File::DosGlob. Since it is what Perl's own &quot;glob&quot; operator itself uses (except on VMS), this means &quot;eval 'scalar &lt;*&gt;'&quot; no longer leaks.</p> <p>A space-separated list of patterns return long lists of results no longer results in memory corruption or crashes. This bug was introduced in Perl 5.16.0. [perl #114984]</p> </li> <li>File::Spec::Unix has been upgraded to 3.40. <p>&quot;abs2rel&quot; could produce incorrect results when given two relative paths or the root directory twice [perl #111510].</p> </li> <li>File::stat has been upgraded to 1.07. <p>&quot;File::stat&quot; ignores the filetest pragma, and warns when used in combination therewith. But it was not warning for &quot;-r&quot;. This has been fixed [perl #111640].</p> <p>&quot;-p&quot; now works, and does not return false for pipes [perl #111638].</p> <p>Previously &quot;File::stat&quot;'s overloaded &quot;-x&quot; and &quot;-X&quot; operators did not give the correct results for directories or executable files when running as root. They had been treating executable permissions for root just like for any other user, performing group membership tests <i>etc</i> for files not owned by root. They now follow the correct Unix behaviour - for a directory they are always true, and for a file if any of the three execute permission bits are set then they report that root can execute the file. Perl's builtin &quot;-x&quot; and &quot;-X&quot; operators have always been correct.</p> </li> <li>File::Temp has been upgraded to 0.23 <p>Fixes various bugs involving directory removal. Defers unlinking tempfiles if the initial unlink fails, which fixes problems on NFS.</p> </li> <li>GDBM_File has been upgraded to 1.15. <p>The undocumented optional fifth parameter to &quot;TIEHASH&quot; has been removed. This was intended to provide control of the callback used by &quot;gdbm*&quot; functions in case of fatal errors (such as filesystem problems), but did not work (and could never have worked). No code on CPAN even attempted to use it. The callback is now always the previous default, &quot;croak&quot;. Problems on some platforms with how the &quot;C&quot; &quot;croak&quot; function is called have also been resolved.</p> </li> <li>Hash::Util has been upgraded to 0.15. <p>&quot;hash_unlocked&quot; and &quot;hashref_unlocked&quot; now returns true if the hash is unlocked, instead of always returning false [perl #112126].</p> <p>&quot;hash_unlocked&quot;, &quot;hashref_unlocked&quot;, &quot;lock_hash_recurse&quot; and &quot;unlock_hash_recurse&quot; are now exportable [perl #112126].</p> <p>Two new functions, &quot;hash_locked&quot; and &quot;hashref_locked&quot;, have been added. Oddly enough, these two functions were already exported, even though they did not exist [perl #112126].</p> </li> <li>HTTP::Tiny has been upgraded to 0.025. <p>Add SSL verification features [github #6], [github #9].</p> <p>Include the final URL in the response hashref.</p> <p>Add &quot;local_address&quot; option.</p> <p>This improves SSL support.</p> </li> <li>IO has been upgraded to 1.28. <p>sync() can now be called on read-only file handles [perl #64772].</p> <p>IO::Socket tries harder to cache or otherwise fetch socket information.</p> </li> <li>IPC::Cmd has been upgraded to 0.80. <p>Use &quot;POSIX::_exit&quot; instead of &quot;exit&quot; in &quot;run_forked&quot; [rt.cpan.org #76901].</p> </li> <li>IPC::Open3 has been upgraded to 1.13. <p>The open3() function no longer uses POSIX::close() to close file descriptors since that breaks the ref-counting of file descriptors done by PerlIO in cases where the file descriptors are shared by PerlIO streams, leading to attempts to close the file descriptors a second time when any such PerlIO streams are closed later on.</p> </li> <li>Locale::Codes has been upgraded to 3.25. <p>It includes some new codes.</p> </li> <li>Memoize has been upgraded to 1.03. <p>Fix the &quot;MERGE&quot; cache option.</p> </li> <li>Module::Build has been upgraded to 0.4003. <p>Fixed bug where modules without $VERSION might have a version of '0' listed in 'provides' metadata, which will be rejected by PAUSE.</p> <p>Fixed bug in PodParser to allow numerals in module names.</p> <p>Fixed bug where giving arguments twice led to them becoming arrays, resulting in install paths like <b><i>ARRAY</i></b><i>(0xdeadbeef)/lib/Foo.pm</i>.</p> <p>A minor bug fix allows markup to be used around the leading &quot;Name&quot; in a POD &quot;abstract&quot; line, and some documentation improvements have been made.</p> </li> <li>Module::CoreList has been upgraded to 2.90 <p>Version information is now stored as a delta, which greatly reduces the size of the <i>CoreList.pm</i> file.</p> <p>This restores compatibility with older versions of perl and cleans up the corelist data for various modules.</p> </li> <li>Module::Load::Conditional has been upgraded to 0.54. <p>Fix use of &quot;requires&quot; on perls installed to a path with spaces.</p> <p>Various enhancements include the new use of Module::Metadata.</p> </li> <li>Module::Metadata has been upgraded to 1.000011. <p>The creation of a Module::Metadata object for a typical module file has been sped up by about 40%, and some spurious warnings about $VERSIONs have been suppressed.</p> </li> <li>Module::Pluggable has been upgraded to 4.7. <p>Amongst other changes, triggers are now allowed on events, which gives a powerful way to modify behaviour.</p> </li> <li>Net::Ping has been upgraded to 2.41. <p>This fixes some test failures on Windows.</p> </li> <li>Opcode has been upgraded to 1.25. <p>Reflect the removal of the boolkeys opcode and the addition of the clonecv, introcv and padcv opcodes.</p> </li> <li>overload has been upgraded to 1.22. <p>&quot;no overload&quot; now warns for invalid arguments, just like &quot;use overload&quot;.</p> </li> <li>PerlIO::encoding has been upgraded to 0.16. <p>This is the module implementing the &quot;:encoding(...)&quot; I/O layer. It no longer corrupts memory or crashes when the encoding back-end reallocates the buffer or gives it a typeglob or shared hash key scalar.</p> </li> <li>PerlIO::scalar has been upgraded to 0.16. <p>The buffer scalar supplied may now only contain code points 0xFF or lower. [perl #109828]</p> </li> <li>Perl::OSType has been upgraded to 1.003. <p>This fixes a bug detecting the VOS operating system.</p> </li> <li>Pod::Html has been upgraded to 1.18. <p>The option &quot;--libpods&quot; has been reinstated. It is deprecated, and its use does nothing other than issue a warning that it is no longer supported.</p> <p>Since the HTML files generated by pod2html claim to have a UTF-8 charset, actually write the files out using UTF-8 [perl #111446].</p> </li> <li>Pod::Simple has been upgraded to 3.28. <p>Numerous improvements have been made, mostly to Pod::Simple::XHTML, which also has a compatibility change: the &quot;codes_in_verbatim&quot; option is now disabled by default. See <i>cpan/Pod-Simple/ChangeLog</i> for the full details.</p> </li> <li>re has been upgraded to 0.23 <p>Single character [class]es like &quot;/[s]/&quot; or &quot;/[s]/i&quot; are now optimized as if they did not have the brackets, i.e. &quot;/s/&quot; or &quot;/s/i&quot;.</p> <p>See note about &quot;op_comp&quot; in the &quot;Internal Changes&quot; section below.</p> </li> <li>Safe has been upgraded to 2.35. <p>Fix interactions with &quot;Devel::Cover&quot;.</p> <p>Don't eval code under &quot;no strict&quot;.</p> </li> <li>Scalar::Util has been upgraded to version 1.27. <p>Fix an overloading issue with &quot;sum&quot;.</p> <p>&quot;first&quot; and &quot;reduce&quot; now check the callback first (so &amp;first(1) is disallowed).</p> <p>Fix &quot;tainted&quot; on magical values [rt.cpan.org #55763].</p> <p>Fix &quot;sum&quot; on previously magical values [rt.cpan.org #61118].</p> <p>Fix reading past the end of a fixed buffer [rt.cpan.org #72700].</p> </li> <li>Search::Dict has been upgraded to 1.07. <p>No longer require &quot;stat&quot; on filehandles.</p> <p>Use &quot;fc&quot; for casefolding.</p> </li> <li>Socket has been upgraded to 2.009. <p>Constants and functions required for IP multicast source group membership have been added.</p> <p>unpack_sockaddr_in() and unpack_sockaddr_in6() now return just the IP address in scalar context, and inet_ntop() now guards against incorrect length scalars being passed in.</p> <p>This fixes an uninitialized memory read.</p> </li> <li>Storable has been upgraded to 2.41. <p>Modifying $_[0] within &quot;STORABLE_freeze&quot; no longer results in crashes [perl #112358].</p> <p>An object whose class implements &quot;STORABLE_attach&quot; is now thawed only once when there are multiple references to it in the structure being thawed [perl #111918].</p> <p>Restricted hashes were not always thawed correctly [perl #73972].</p> <p>Storable would croak when freezing a blessed REF object with a STORABLE_freeze() method [perl #113880].</p> <p>It can now freeze and thaw vstrings correctly. This causes a slight incompatible change in the storage format, so the format version has increased to 2.9.</p> <p>This contains various bugfixes, including compatibility fixes for older versions of Perl and vstring handling.</p> </li> <li>Sys::Syslog has been upgraded to 0.32. <p>This contains several bug fixes relating to getservbyname(), setlogsock()and log levels in syslog(), together with fixes for Windows, Haiku-OS and GNU/kFreeBSD. See <i>cpan/Sys-Syslog/Changes</i> for the full details.</p> </li> <li>Term::ANSIColor has been upgraded to 4.02. <p>Add support for italics.</p> <p>Improve error handling.</p> </li> <li>Term::ReadLine has been upgraded to 1.10. This fixes the use of the <b>cpan</b> and <b>cpanp</b> shells on Windows in the event that the current drive happens to contain a <i>\dev\tty</i> file.</li> <li>Test::Harness has been upgraded to 3.26. <p>Fix glob semantics on Win32 [rt.cpan.org #49732].</p> <p>Don't use &quot;Win32::GetShortPathName&quot; when calling perl [rt.cpan.org #47890].</p> <p>Ignore -T when reading shebang [rt.cpan.org #64404].</p> <p>Handle the case where we don't know the wait status of the test more gracefully.</p> <p>Make the test summary 'ok' line overridable so that it can be changed to a plugin to make the output of prove idempotent.</p> <p>Don't run world-writable files.</p> </li> <li>Text::Tabs and Text::Wrap have been upgraded to 2012.0818. Support for Unicode combining characters has been added to them both.</li> <li>threads::shared has been upgraded to 1.31. <p>This adds the option to warn about or ignore attempts to clone structures that can't be cloned, as opposed to just unconditionally dying in that case.</p> <p>This adds support for dual-valued values as created by Scalar::Util::dualvar.</p> </li> <li>Tie::StdHandle has been upgraded to 4.3. <p>&quot;READ&quot; now respects the offset argument to &quot;read&quot; [perl #112826].</p> </li> <li>Time::Local has been upgraded to 1.2300. <p>Seconds values greater than 59 but less than 60 no longer cause timegm() and timelocal() to croak.</p> </li> <li>Unicode::UCD has been upgraded to 0.53. <p>This adds a function <b>all_casefolds()</b> that returns all the casefolds.</p> </li> <li>Win32 has been upgraded to 0.47. <p>New APIs have been added for getting and setting the current code page.</p> </li>
+</ul> <h3>Removed Modules and Pragmata</h3>
+<dl> 
+<dt>•</dt> 
+<dd>Version::Requirements has been removed from the core distribution. It is available under a different name: CPAN::Meta::Requirements.</dd>
+</dl> <h2>Documentation</h2> <h3>Changes to Existing Documentation</h3>
+<p><i>perlcheat</i></p>
+<dl> 
+<dt>•</dt> 
+<dd>perlcheat has been reorganized, and a few new sections were added.</dd>
 </dl>
-<dl>
+<p><i>perldata</i></p>
+<dl> 
+<dt>•</dt> 
+<dd>Now explicitly documents the behaviour of hash initializer lists that contain duplicate keys.</dd>
 </dl>
-<dt>&bull;</dt>
-<dd> <p> Carp has been upgraded to 1.29. </p>
-<p> Carp is no longer confused when <code>&quot;caller&quot;</code> returns undef for a package that has been deleted. </p>
-<p> The <code>&quot;longmess()&quot;</code> and <code>&quot;shortmess()&quot;</code> functions are now documented. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> CGI has been upgraded to 3.63. </p>
-<p> Unrecognized HTML escape sequences are now handled better, problematic trailing newlines are no longer inserted after &lt;form&gt; tags by <code>&quot;startform()&quot;</code> or <code>&quot;start_form()&quot;</code>, and bogus ``Insecure Dependency&#8217;&#8216; warnings appearing with some versions of perl are now worked around. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Class::Struct has been upgraded to 0.64. </p>
-<p> The constructor now respects overridden accessor methods [perl #29230]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Compress::Raw::Bzip2 has been upgraded to 2.060. </p>
-<p> The misuse of Perl&#8217;s ``magic&#8217;&#8216; API has been fixed. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Compress::Raw::Zlib has been upgraded to 2.060. </p>
-<p> Upgrade bundled zlib to version 1.2.7. </p>
-<p> Fix build failures on Irix, Solaris, and Win32, and also when building as C++ [rt.cpan.org #69985], [rt.cpan.org #77030], [rt.cpan.org #75222]. </p>
-<p> The misuse of Perl&#8217;s ``magic&#8217;&#8216; API has been fixed. </p>
-<p> <code>&quot;compress()&quot;</code>, <code>&quot;uncompress()&quot;</code>, <code>&quot;memGzip()&quot;</code> and <code>&quot;memGunzip()&quot;</code> have been speeded up by making parameter validation more efficient. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> CPAN::Meta::Requirements has been upgraded to 2.122. </p>
-<p> Treat undef requirements to <code>&quot;from_string_hash&quot;</code> as 0 (with a warning). </p>
-<p> Added <code>&quot;requirements_for_module&quot;</code> method. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> CPANPLUS has been upgraded to 0.9135. </p>
-<p> Allow adding <i>blib/script</i> to PATH. </p>
-<p> Save the history between invocations of the shell. </p>
-<p> Handle multiple <code>&quot;makemakerargs&quot;</code> and <code>&quot;makeflags&quot;</code> arguments better. </p>
-<p> This resolves issues with the SQLite source engine. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Data::Dumper has been upgraded to 2.145. </p>
-<p> It has been optimized to only build a seen-scalar hash as necessary, thereby speeding up serialization drastically. </p>
-<p> Additional tests were added in order to improve statement, branch, condition and subroutine coverage. On the basis of the coverage analysis, some of the internals of Dumper.pm were refactored. Almost all methods are now documented. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> DB_File has been upgraded to 1.827. </p>
-<p> The main Perl module no longer uses the <code>&quot;@_&quot;</code> construct. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Devel::Peek has been upgraded to 1.11. </p>
-<p> This fixes compilation with C++ compilers and makes the module work with the new pad API. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Digest::MD5 has been upgraded to 2.52. </p>
-<p> Fix <code>&quot;Digest::Perl::MD5&quot;</code> OO fallback [rt.cpan.org #66634]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Digest::SHA has been upgraded to 5.84. </p>
-<p> This fixes a double-free bug, which might have caused vulnerabilities in some cases. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> DynaLoader has been upgraded to 1.18. </p>
-<p> This is due to a minor code change in the XS for the VMS implementation. </p>
-<p> This fixes warnings about using <code>&quot;CODE&quot;</code> sections without an <code>&quot;OUTPUT&quot;</code> section. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Encode has been upgraded to 2.49. </p>
-<p> The Mac alias x-mac-ce has been added, and various bugs have been fixed in Encode::Unicode, Encode::UTF7 and Encode::GSM0338. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Env has been upgraded to 1.04. </p>
-<p> Its SPLICE implementation no longer misbehaves in list context. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> ExtUtils::CBuilder has been upgraded to 0.280210. </p>
-<p> Manifest files are now correctly embedded for those versions of VC++ which make use of them. [perl #111782, #111798]. </p>
-<p> A list of symbols to export can now be passed to <code>&quot;link()&quot;</code> when on Windows, as on other OSes [perl #115100]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> ExtUtils::ParseXS has been upgraded to 3.18. </p>
-<p> The generated C code now avoids unnecessarily incrementing <code>&quot;PL_amagic_generation&quot;</code> on Perl versions where it&#8217;s done automatically (or on current Perl where the variable no longer exists). </p>
-<p> This avoids a bogus warning for initialised XSUB non-parameters [perl #112776]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> File::Copy has been upgraded to 2.26. </p>
-<p> <code>&quot;copy()&quot;</code> no longer zeros files when copying into the same directory, and also now fails (as it has long been documented to do) when attempting to copy a file over itself. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> File::DosGlob has been upgraded to 1.10. </p>
-<p> The internal cache of file names that it keeps for each caller is now freed when that caller is freed. This means <code>&quot;use File::DosGlob &#8216;glob&#8217;; eval &#8216;scalar &lt;*&gt;&#8216;&quot;</code> no longer leaks memory. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> File::Fetch has been upgraded to 0.38. </p>
-<p> Added the &#8216;file_default&#8217; option for URLs that do not have a file component. </p>
-<p> Use <code>&quot;File::HomeDir&quot;</code> when available, and provide <code>&quot;PERL5_CPANPLUS_HOME&quot;</code> to override the autodetection. </p>
-<p> Always re-fetch <i></i><i>CHECKSUMS</i><i></i> if <code>&quot;fetchdir&quot;</code> is set. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> File::Find has been upgraded to 1.23. </p>
-<p> This fixes inconsistent unixy path handling on VMS. </p>
-<p> Individual files may now appear in list of directories to be searched [perl #59750]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> File::Glob has been upgraded to 1.20. </p>
-<p> File::Glob has had exactly the same fix as File::DosGlob. Since it is what Perl&#8217;s own <code>&quot;glob&quot;</code> operator itself uses (except on VMS), this means <code>&quot;eval &#8216;scalar &lt;*&gt;&#8216;&quot;</code> no longer leaks. </p>
-<p> A space-separated list of patterns return long lists of results no longer results in memory corruption or crashes. This bug was introduced in Perl 5.16.0. [perl #114984] </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> File::Spec::Unix has been upgraded to 3.40. </p>
-<p> <code>&quot;abs2rel&quot;</code> could produce incorrect results when given two relative paths or the root directory twice [perl #111510]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> File::stat has been upgraded to 1.07. </p>
-<p> <code>&quot;File::stat&quot;</code> ignores the filetest pragma, and warns when used in combination therewith. But it was not warning for <code>&quot;-r&quot;</code>. This has been fixed [perl #111640]. </p>
-<p> <code>&quot;-p&quot;</code> now works, and does not return false for pipes [perl #111638]. </p>
-<p> Previously <code>&quot;File::stat&quot;</code>&#8216;s overloaded <code>&quot;-x&quot;</code> and <code>&quot;-X&quot;</code> operators did not give the correct results for directories or executable files when running as root. They had been treating executable permissions for root just like for any other user, performing group membership tests <i>etc</i> for files not owned by root. They now follow the correct Unix behaviour &#8211; for a directory they are always true, and for a file if any of the three execute permission bits are set then they report that root can execute the file. Perl&#8217;s builtin <code>&quot;-x&quot;</code> and <code>&quot;-X&quot;</code> operators have always been correct. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> File::Temp has been upgraded to 0.23 </p>
-<p> Fixes various bugs involving directory removal. Defers unlinking tempfiles if the initial unlink fails, which fixes problems on NFS. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> GDBM_File has been upgraded to 1.15. </p>
-<p> The undocumented optional fifth parameter to <code>&quot;TIEHASH&quot;</code> has been removed. This was intended to provide control of the callback used by <code>&quot;gdbm*&quot;</code> functions in case of fatal errors (such as filesystem problems), but did not work (and could never have worked). No code on CPAN even attempted to use it. The callback is now always the previous default, <code>&quot;croak&quot;</code>. Problems on some platforms with how the <code>&quot;C&quot;</code> <code>&quot;croak&quot;</code> function is called have also been resolved. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Hash::Util has been upgraded to 0.15. </p>
-<p> <code>&quot;hash_unlocked&quot;</code> and <code>&quot;hashref_unlocked&quot;</code> now returns true if the hash is unlocked, instead of always returning false [perl #112126]. </p>
-<p> <code>&quot;hash_unlocked&quot;</code>, <code>&quot;hashref_unlocked&quot;</code>, <code>&quot;lock_hash_recurse&quot;</code> and <code>&quot;unlock_hash_recurse&quot;</code> are now exportable [perl #112126]. </p>
-<p> Two new functions, <code>&quot;hash_locked&quot;</code> and <code>&quot;hashref_locked&quot;</code>, have been added. Oddly enough, these two functions were already exported, even though they did not exist [perl #112126]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> HTTP::Tiny has been upgraded to 0.025. </p>
-<p> Add SSL verification features [github #6], [github #9]. </p>
-<p> Include the final URL in the response hashref. </p>
-<p> Add <code>&quot;local_address&quot;</code> option. </p>
-<p> This improves SSL support. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> IO has been upgraded to 1.28. </p>
-<p> <code>&quot;sync()&quot;</code> can now be called on read-only file handles [perl #64772]. </p>
-<p> IO::Socket tries harder to cache or otherwise fetch socket information. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> IPC::Cmd has been upgraded to 0.80. </p>
-<p> Use <code>&quot;POSIX::_exit&quot;</code> instead of <code>&quot;exit&quot;</code> in <code>&quot;run_forked&quot;</code> [rt.cpan.org #76901]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> IPC::Open3 has been upgraded to 1.13. </p>
-<p> The <code>&quot;open3()&quot;</code> function no longer uses <code>&quot;POSIX::close()&quot;</code> to close file descriptors since that breaks the ref-counting of file descriptors done by PerlIO in cases where the file descriptors are shared by PerlIO streams, leading to attempts to close the file descriptors a second time when any such PerlIO streams are closed later on. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Locale::Codes has been upgraded to 3.25. </p>
-<p> It includes some new codes. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Memoize has been upgraded to 1.03. </p>
-<p> Fix the <code>&quot;MERGE&quot;</code> cache option. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Module::Build has been upgraded to 0.4003. </p>
-<p> Fixed bug where modules without <code>$VERSION</code> might have a version of &#8216;0&#8217; listed in &#8216;provides&#8217; metadata, which will be rejected by PAUSE. </p>
-<p> Fixed bug in PodParser to allow numerals in module names. </p>
-<p> Fixed bug where giving arguments twice led to them becoming arrays, resulting in install paths like <i></i><i></i>ARRAY<i>(0xdeadbeef)/lib/Foo.pm</i>. </p>
-<p> A minor bug fix allows markup to be used around the leading ``Name&#8217;&#8216; in a POD ``abstract&#8217;&#8216; line, and some documentation improvements have been made. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Module::CoreList has been upgraded to 2.90 </p>
-<p> Version information is now stored as a delta, which greatly reduces the size of the <i>CoreList.pm</i> file. </p>
-<p> This restores compatibility with older versions of perl and cleans up the corelist data for various modules. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Module::Load::Conditional has been upgraded to 0.54. </p>
-<p> Fix use of <code>&quot;requires&quot;</code> on perls installed to a path with spaces. </p>
-<p> Various enhancements include the new use of Module::Metadata. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Module::Metadata has been upgraded to 1.000011. </p>
-<p> The creation of a Module::Metadata object for a typical module file has been sped up by about 40%, and some spurious warnings about <code>$VERSION</code>s have been suppressed. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Module::Pluggable has been upgraded to 4.7. </p>
-<p> Amongst other changes, triggers are now allowed on events, which gives a powerful way to modify behaviour. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Net::Ping has been upgraded to 2.41. </p>
-<p> This fixes some test failures on Windows. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Opcode has been upgraded to 1.25. </p>
-<p> Reflect the removal of the boolkeys opcode and the addition of the clonecv, introcv and padcv opcodes. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> overload has been upgraded to 1.22. </p>
-<p> <code>&quot;no overload&quot;</code> now warns for invalid arguments, just like <code>&quot;use overload&quot;</code>. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> PerlIO::encoding has been upgraded to 0.16. </p>
-<p> This is the module implementing the ``:encoding(...)&#8216;&#8216; I/O layer. It no longer corrupts memory or crashes when the encoding back-end reallocates the buffer or gives it a typeglob or shared hash key scalar. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> PerlIO::scalar has been upgraded to 0.16. </p>
-<p> The buffer scalar supplied may now only contain code points 0xFF or lower. [perl #109828] </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Perl::OSType has been upgraded to 1.003. </p>
-<p> This fixes a bug detecting the VOS operating system. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Pod::Html has been upgraded to 1.18. </p>
-<p> The option <code>&quot;--libpods&quot;</code> has been reinstated. It is deprecated, and its use does nothing other than issue a warning that it is no longer supported. </p>
-<p> Since the HTML files generated by pod2html claim to have a UTF-8 charset, actually write the files out using UTF-8 [perl #111446]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Pod::Simple has been upgraded to 3.28. </p>
-<p> Numerous improvements have been made, mostly to Pod::Simple::XHTML, which also has a compatibility change: the <code>&quot;codes_in_verbatim&quot;</code> option is now disabled by default. See <i>cpan/Pod-Simple/ChangeLog</i> for the full details. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> re has been upgraded to 0.23 </p>
-<p> Single character [class]es like <code>&quot;/[s]/&quot;</code> or <code>&quot;/[s]/i&quot;</code> are now optimized as if they did not have the brackets, i.e. <code>&quot;/s/&quot;</code> or <code>&quot;/s/i&quot;</code>. </p>
-<p> See note about <code>&quot;op_comp&quot;</code> in the ``Internal Changes&#8217;&#8216; section below. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Safe has been upgraded to 2.35. </p>
-<p> Fix interactions with <code>&quot;Devel::Cover&quot;</code>. </p>
-<p> Don&#8217;t eval code under <code>&quot;no strict&quot;</code>. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Scalar::Util has been upgraded to version 1.27. </p>
-<p> Fix an overloading issue with <code>&quot;sum&quot;</code>. </p>
-<p> <code>&quot;first&quot;</code> and <code>&quot;reduce&quot;</code> now check the callback first (so <code>&amp;<a href="/docs/linux/man/1-first/">first</a>(1)</code> is disallowed). </p>
-<p> Fix <code>&quot;tainted&quot;</code> on magical values [rt.cpan.org #55763]. </p>
-<p> Fix <code>&quot;sum&quot;</code> on previously magical values [rt.cpan.org #61118]. </p>
-<p> Fix reading past the end of a fixed buffer [rt.cpan.org #72700]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Search::Dict has been upgraded to 1.07. </p>
-<p> No longer require <code>&quot;stat&quot;</code> on filehandles. </p>
-<p> Use <code>&quot;fc&quot;</code> for casefolding. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Socket has been upgraded to 2.009. </p>
-<p> Constants and functions required for IP multicast source group membership have been added. </p>
-<p> <code>&quot;unpack_sockaddr_in()&quot;</code> and <code>&quot;unpack_sockaddr_in6()&quot;</code> now return just the IP address in scalar context, and <code>&quot;inet_ntop()&quot;</code> now guards against incorrect length scalars being passed in. </p>
-<p> This fixes an uninitialized memory read. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Storable has been upgraded to 2.41. </p>
-<p> Modifying <code>$_[0]</code> within <code>&quot;STORABLE_freeze&quot;</code> no longer results in crashes [perl #112358]. </p>
-<p> An object whose class implements <code>&quot;STORABLE_attach&quot;</code> is now thawed only once when there are multiple references to it in the structure being thawed [perl #111918]. </p>
-<p> Restricted hashes were not always thawed correctly [perl #73972]. </p>
-<p> Storable would croak when freezing a blessed REF object with a <code>&quot;STORABLE_freeze()&quot;</code> method [perl #113880]. </p>
-<p> It can now freeze and thaw vstrings correctly. This causes a slight incompatible change in the storage format, so the format version has increased to 2.9. </p>
-<p> This contains various bugfixes, including compatibility fixes for older versions of Perl and vstring handling. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Sys::Syslog has been upgraded to 0.32. </p>
-<p> This contains several bug fixes relating to <code>&quot;getservbyname()&quot;</code>, <code>&quot;setlogsock()&quot;</code>and log levels in <code>&quot;syslog()&quot;</code>, together with fixes for Windows, Haiku-OS and GNU/kFreeBSD. See <i>cpan/Sys-Syslog/Changes</i> for the full details. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Term::ANSIColor has been upgraded to 4.02. </p>
-<p> Add support for italics. </p>
-<p> Improve error handling. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Term::ReadLine has been upgraded to 1.10. This fixes the use of the <code>cpan</code> and <code>cpanp</code> shells on Windows in the event that the current drive happens to contain a <i>\dev\tty</i> file. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Test::Harness has been upgraded to 3.26. </p>
-<p> Fix glob semantics on Win32 [rt.cpan.org #49732]. </p>
-<p> Don&#8217;t use <code>&quot;Win32::GetShortPathName&quot;</code> when calling perl [rt.cpan.org #47890]. </p>
-<p> Ignore -T when reading shebang [rt.cpan.org #64404]. </p>
-<p> Handle the case where we don&#8217;t know the wait status of the test more gracefully. </p>
-<p> Make the test summary &#8216;ok&#8217; line overridable so that it can be changed to a plugin to make the output of prove idempotent. </p>
-<p> Don&#8217;t run world-writable files. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Text::Tabs and Text::Wrap have been upgraded to 2012.0818. Support for Unicode combining characters has been added to them both. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> threads::shared has been upgraded to 1.31. </p>
-<p> This adds the option to warn about or ignore attempts to clone structures that can&#8217;t be cloned, as opposed to just unconditionally dying in that case. </p>
-<p> This adds support for dual-valued values as created by Scalar::Util::dualvar. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Tie::StdHandle has been upgraded to 4.3. </p>
-<p> <code>&quot;READ&quot;</code> now respects the offset argument to <code>&quot;read&quot;</code> [perl #112826]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Time::Local has been upgraded to 1.2300. </p>
-<p> Seconds values greater than 59 but less than 60 no longer cause <code>&quot;timegm()&quot;</code> and <code>&quot;timelocal()&quot;</code> to croak. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Unicode::UCD has been upgraded to 0.53. </p>
-<p> This adds a function <code>all_casefolds()</code> that returns all the casefolds. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Win32 has been upgraded to 0.47. </p>
-<p> New APIs have been added for getting and setting the current code page. </p>
- </dd></dl>
-<h3>Removed Modules and Pragmata</h3>
-<dl>
-<dt>&bull;</dt>
-<dd> <p> Version::Requirements has been removed from the core distribution. It is available under a different name: CPAN::Meta::Requirements. </p>
- </dd></dl>
-<h2>Documentation</h2>
-<h3>Changes to Existing Documentation</h3>
-<p> <i>perlcheat</i> </p>
-<dl>
-<dt>&bull;</dt>
-<dd> <p> perlcheat has been reorganized, and a few new sections were added. </p>
- </dd></dl>
-<p> <i>perldata</i> </p>
-<dl>
-<dt>&bull;</dt>
-<dd> <p> Now explicitly documents the behaviour of hash initializer lists that contain duplicate keys. </p>
- </dd></dl>
-<p> <i>perldiag</i> </p>
-<dl>
-<dt>&bull;</dt>
-<dd> <p> The explanation of symbolic references being prevented by ``strict refs&#8217;&#8216; now doesn&#8217;t assume that the reader knows what symbolic references are. </p>
- </dd></dl>
-<p> <i>perlfaq</i> </p>
-<dl>
-<dt>&bull;</dt>
-<dd> <p> perlfaq has been synchronized with version 5.0150040 from CPAN. </p>
- </dd></dl>
-<p> <i>perlfunc</i> </p>
-<dl>
-<dt>&bull;</dt>
-<dd> <p> The return value of <code>&quot;pipe&quot;</code> is now documented. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Clarified documentation of <code>&quot;our&quot;</code>. </p>
- </dd></dl>
-<p> <i>perlop</i> </p>
-<dl>
-<dt>&bull;</dt>
-<dd> <p> Loop control verbs (<code>&quot;dump&quot;</code>, <code>&quot;goto&quot;</code>, <code>&quot;next&quot;</code>, <code>&quot;last&quot;</code> and <code>&quot;redo&quot;</code>) have always had the same precedence as assignment operators, but this was not documented until now. </p>
- </dd></dl>
-<p> <i>Diagnostics</i> </p>
-<p> The following additions or changes have been made to diagnostic output, including warnings and fatal error messages. For the complete list of diagnostic messages, see perldiag.  </p>
-<h3>New Diagnostics</h3>
-<p> <i>New Errors</i> </p>
-<dl>
-<dt>&bull;</dt>
-<dd> <p> Unterminated delimiter for here document </p>
-<p> This message now occurs when a here document label has an initial quotation mark but the final quotation mark is missing. </p>
-<p> This replaces a bogus and misleading error message about not finding the label itself [perl #114104]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> panic: child pseudo-process was never scheduled </p>
-<p> This error is thrown when a child pseudo-process in the ithreads implementation on Windows was not scheduled within the time period allowed and therefore was not able to initialize properly [perl #88840]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Group name must start with a non-digit word character in regex; marked by &lt;-- HERE in m/%s/ </p>
-<p> This error has been added for <code>&quot;(?&amp;0)&quot;</code>, which is invalid. It used to produce an incomprehensible error message [perl #101666]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Can&#8217;t use an undefined value as a subroutine reference </p>
-<p> Calling an undefined value as a subroutine now produces this error message. It used to, but was accidentally disabled, first in Perl 5.004 for non-magical variables, and then in Perl v5.14 for magical (e.g., tied) variables. It has now been restored. In the mean time, undef was treated as an empty string [perl #113576]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Experimental ``%s&#8217;&#8216; subs not enabled </p>
-<p> To use lexical subs, you must first enable them: </p>
-<pre><code>    no warnings 'experimental::lexical_subs';
+<p><i>perldiag</i></p>
+<dl> 
+<dt>•</dt> 
+<dd>The explanation of symbolic references being prevented by &quot;strict refs&quot; now doesn't assume that the reader knows what symbolic references are.</dd>
+</dl>
+<p><i>perlfaq</i></p>
+<dl> 
+<dt>•</dt> 
+<dd>perlfaq has been synchronized with version 5.0150040 from CPAN.</dd>
+</dl>
+<p><i>perlfunc</i></p>
+<ul> <li>The return value of &quot;pipe&quot; is now documented.</li> <li>Clarified documentation of &quot;our&quot;.</li>
+</ul>
+<p><i>perlop</i></p>
+<dl> 
+<dt>•</dt> 
+<dd>Loop control verbs (&quot;dump&quot;, &quot;goto&quot;, &quot;next&quot;, &quot;last&quot; and &quot;redo&quot;) have always had the same precedence as assignment operators, but this was not documented until now.</dd>
+</dl>
+<p><i>Diagnostics</i></p>
+<p>The following additions or changes have been made to diagnostic output, including warnings and fatal error messages. For the complete list of diagnostic messages, see perldiag.</p> <h3>New Diagnostics</h3>
+<p><i>New Errors</i></p>
+<ul> <li>Unterminated delimiter for here document <p>This message now occurs when a here document label has an initial quotation mark but the final quotation mark is missing.</p> <p>This replaces a bogus and misleading error message about not finding the label itself [perl #114104].</p> </li> <li>panic: child pseudo-process was never scheduled <p>This error is thrown when a child pseudo-process in the ithreads implementation on Windows was not scheduled within the time period allowed and therefore was not able to initialize properly [perl #88840].</p> </li> <li>Group name must start with a non-digit word character in regex; marked by &lt;-- HERE in m/%s/ <p>This error has been added for &quot;(?&amp;0)&quot;, which is invalid. It used to produce an incomprehensible error message [perl #101666].</p> </li> <li>Can't use an undefined value as a subroutine reference <p>Calling an undefined value as a subroutine now produces this error message. It used to, but was accidentally disabled, first in Perl 5.004 for non-magical variables, and then in Perl v5.14 for magical (e.g., tied) variables. It has now been restored. In the mean time, undef was treated as an empty string [perl #113576].</p> </li> <li>Experimental &quot;%s&quot; subs not enabled <p>To use lexical subs, you must first enable them:</p>  <pre>    no warnings 'experimental::lexical_subs';
     use feature 'lexical_subs';
     my sub foo { ... }
-</code></pre>
- </dd></dl>
-<p> <i>New Warnings</i> </p>
-<dl>
-<dt>&bull;</dt>
-<dd> <p> &#8216;Strings with code points over 0xFF may not be mapped into in-memory file handles&#8217; </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> &#8216;%s&#8217; resolved to &#8216;\o{%s}%d&#8217; </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> &#8216;Trailing white-space in a charnames alias definition is deprecated&#8217; </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> &#8216;A sequence of multiple spaces in a charnames alias definition is deprecated&#8217; </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> &#8216;Passing malformed UTF-8 to ``%s&#8217;&#8216; is deprecated&#8217; </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Subroutine ``&amp;%s&#8217;&#8216; is not available </p>
-<p> (W closure) During compilation, an inner named subroutine or eval is attempting to capture an outer lexical subroutine that is not currently available. This can happen for one of two reasons. First, the lexical subroutine may be declared in an outer anonymous subroutine that has not yet been created. (Remember that named subs are created at compile time, while anonymous subs are created at run-time.) For example, </p>
-<pre><code>    sub { my sub a {...} sub f { \&amp;a } }
-</code></pre>
-<p> At the time that f is created, it can&#8217;t capture the current the ``a&#8217;&#8216; sub, since the anonymous subroutine hasn&#8217;t been created yet. Conversely, the following won&#8217;t give a warning since the anonymous subroutine has by now been created and is live: </p>
-<pre><code>    sub { my sub a {...} eval 'sub f { \&amp;a }' }-&gt;();
-</code></pre>
-<p> The second situation is caused by an eval accessing a variable that has gone out of scope, for example, </p>
-<pre><code>    sub f {
+    </pre> </li>
+</ul>
+<p><i>New Warnings</i></p>
+<ul> <li>'Strings with code points over 0xFF may not be mapped into in-memory file handles'</li> <li>'%s' resolved to '\o{%s}%d'</li> <li>'Trailing white-space in a charnames alias definition is deprecated'</li> <li>'A sequence of multiple spaces in a charnames alias definition is deprecated'</li> <li>'Passing malformed UTF-8 to &quot;%s&quot; is deprecated'</li> <li>Subroutine &quot;&amp;%s&quot; is not available <p>(W closure) During compilation, an inner named subroutine or eval is attempting to capture an outer lexical subroutine that is not currently available. This can happen for one of two reasons. First, the lexical subroutine may be declared in an outer anonymous subroutine that has not yet been created. (Remember that named subs are created at compile time, while anonymous subs are created at run-time.) For example,</p>  <pre>    sub { my sub a {...} sub f { \&amp;a } }
+    </pre> <p>At the time that f is created, it can't capture the current the &quot;a&quot; sub, since the anonymous subroutine hasn't been created yet. Conversely, the following won't give a warning since the anonymous subroutine has by now been created and is live:</p>  <pre>    sub { my sub a {...} eval 'sub f { \&amp;a }' }-&gt;();
+    </pre> <p>The second situation is caused by an eval accessing a variable that has gone out of scope, for example,</p>  <pre>    sub f {
         my sub a {...}
         sub { eval '\&amp;a' }
     }
     f()-&gt;();
-</code></pre>
-<p> Here, when the &#8216;\&amp;a&#8217; in the eval is being compiled, f() is not currently being executed, so its &amp;a is not available for capture. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> ``%s&#8217;&#8216; subroutine &amp;%s masks earlier declaration in same <code>%s</code> </p>
-<p> (W misc) A ``my&#8217;&#8216; or ``state&#8217;&#8216; subroutine has been redeclared in the current scope or statement, effectively eliminating all access to the previous instance. This is almost always a typographical error. Note that the earlier subroutine will still exist until the end of the scope or until all closure references to it are destroyed. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> The <code>%s</code> feature is experimental </p>
-<p> (S experimental) This warning is emitted if you enable an experimental feature via <code>&quot;use feature&quot;</code>. Simply suppress the warning if you want to use the feature, but know that in doing so you are taking the risk of using an experimental feature which may change or be removed in a future Perl version: </p>
-<pre><code>    no warnings &quot;experimental::lexical_subs&quot;;
+    </pre> <p>Here, when the '\&amp;a' in the eval is being compiled, f() is not currently being executed, so its &amp;a is not available for capture.</p> </li> <li>&quot;%s&quot; subroutine &amp;%s masks earlier declaration in same %s <p>(W misc) A &quot;my&quot; or &quot;state&quot; subroutine has been redeclared in the current scope or statement, effectively eliminating all access to the previous instance. This is almost always a typographical error. Note that the earlier subroutine will still exist until the end of the scope or until all closure references to it are destroyed.</p> </li> <li>The %s feature is experimental <p>(S experimental) This warning is emitted if you enable an experimental feature via &quot;use feature&quot;. Simply suppress the warning if you want to use the feature, but know that in doing so you are taking the risk of using an experimental feature which may change or be removed in a future Perl version:</p>  <pre>    no warnings &quot;experimental::lexical_subs&quot;;
     use feature &quot;lexical_subs&quot;;
-</code></pre>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> sleep(%u) too large </p>
-<p> (W overflow) You called <code>&quot;sleep&quot;</code> with a number that was larger than it can reliably handle and <code>&quot;sleep&quot;</code> probably slept for less time than requested. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Wide character in setenv </p>
-<p> Attempts to put wide characters into environment variables via <code>%ENV</code> now provoke this warning. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> &quot;Invalid negative number (%s) in chr&quot; </p>
-<p> <code>&quot;chr()&quot;</code> now warns when passed a negative value [perl #83048]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> &quot;Integer overflow in srand&quot; </p>
-<p> <code>&quot;srand()&quot;</code> now warns when passed a value that doesn&#8217;t fit in a <code>&quot;UV&quot;</code> (since the value will be truncated rather than overflowing) [perl #40605]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> &quot;-i used with no filenames on the command line, reading from STDIN&quot; </p>
-<p> Running perl with the <code>&quot;-i&quot;</code> flag now warns if no input files are provided on the command line [perl #113410]. </p>
- </dd></dl>
-<h3>Changes to Existing Diagnostics</h3>
-<dl>
-<dt>&bull;</dt>
-<dd> <p> $* is no longer supported </p>
-<p> The warning that use of <code>$*</code> and <code>$#</code> is no longer supported is now generated for every location that references them. Previously it would fail to be generated if another variable using the same typeglob was seen first (e.g. <code>&quot;@*&quot;</code> before <code>$*</code>), and would not be generated for the second and subsequent uses. (It&#8217;s hard to fix the failure to generate warnings at all without also generating them every time, and warning every time is consistent with the warnings that <code>$[</code> used to generate.) </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> The warnings for <code>&quot;\b{&quot;</code> and <code>&quot;\B{&quot;</code> were added. They are a deprecation warning which should be turned off by that category. One should not have to turn off regular regexp warnings as well to get rid of these. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Constant(%s): Call to &amp;{$^H{%s}} did not return a defined value </p>
-<p> Constant overloading that returns <code>&quot;undef&quot;</code> results in this error message. For numeric constants, it used to say ``Constant(undef)&#8216;&#8216;. ``undef&#8217;&#8216; has been replaced with the number itself. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> The error produced when a module cannot be loaded now includes a hint that the module may need to be installed: ``Can&#8217;t locate hopping.pm in <code>@INC</code> (you may need to install the hopping module) (@INC contains: ...)&#8216;&#8216; </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> vector argument not supported with alpha versions </p>
-<p> This warning was not suppressible, even with <code>&quot;no warnings&quot;</code>. Now it is suppressible, and has been moved from the ``internal&#8217;&#8216; category to the ``printf&#8217;&#8216; category. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>&quot;Can&#8217;t do {n,m} with n &gt; m in regex; marked by &lt;-- HERE in m/%s/&quot;</code> </p>
-<p> This fatal error has been turned into a warning that reads: </p>
-<p> Quantifier {n,m} with n &gt; m can&#8217;t match in regex </p>
-<p> (W regexp) Minima should be less than or equal to maxima. If you really want your regexp to match something 0 times, just put {0}. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> The ``Runaway prototype&#8217;&#8216; warning that occurs in bizarre cases has been removed as being unhelpful and inconsistent. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> The ``Not a format reference&#8217;&#8216; error has been removed, as the only case in which it could be triggered was a bug. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> The ``Unable to create sub named <code>%s</code>&#8216;&#8216; error has been removed for the same reason. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> The &#8216;Can&#8217;t use ``my <code>%s</code>&#8216;&#8216; in sort comparison&#8217; error has been downgraded to a warning, &#8216;``my <code>%s</code>&#8216;&#8216; used in sort comparison&#8217; (with &#8216;state&#8217; instead of &#8216;my&#8217; for state variables). In addition, the heuristics for guessing whether lexical <code>$a</code> or <code>$b</code> has been misused have been improved to generate fewer false positives. Lexical <code>$a</code> and <code>$b</code> are no longer disallowed if they are outside the sort block. Also, a named unary or list operator inside the sort block no longer causes the <code>$a</code> or <code>$b</code> to be ignored [perl #86136]. </p>
- </dd></dl>
-<h2>Utility Changes</h2>
-<p> <i>h2xs</i> </p>
-<dl>
-<dt>&bull;</dt>
-<dd> <p> <i>h2xs</i> no longer produces invalid code for empty defines. [perl #20636] </p>
- </dd></dl>
-<h2>Configuration and Compilation</h2>
-<dl>
-<dt>&bull;</dt>
-<dd> <p> Added <code>&quot;useversionedarchname&quot;</code> option to Configure </p>
-<p> When set, it includes &#8216;api_versionstring&#8217; in &#8216;archname&#8217;. E.g. x86_64-linux-5.13.6-thread-multi. It is unset by default. </p>
-<p> This feature was requested by Tim Bunce, who observed that <code>&quot;INSTALL_BASE&quot;</code> creates a library structure that does not differentiate by perl version. Instead, it places architecture specific files in ``$install_base/lib/perl5/$archname&#8217;&#8216;. This makes it difficult to use a common <code>&quot;INSTALL_BASE&quot;</code> library path with multiple versions of perl. </p>
-<p> By setting <code>&quot;-Duseversionedarchname&quot;</code>, the <code>$archname</code> will be distinct for architecture <i>and</i> API version, allowing mixed use of <code>&quot;INSTALL_BASE&quot;</code>. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Add a <code>&quot;PERL_NO_INLINE_FUNCTIONS&quot;</code> option </p>
-<p> If <code>&quot;PERL_NO_INLINE_FUNCTIONS&quot;</code> is defined, don&#8217;t include ``inline.h&#8217;&#8216; </p>
-<p> This permits test code to include the perl headers for definitions without creating a link dependency on the perl library (which may not exist yet). </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Configure will honour the external <code>&quot;MAILDOMAIN&quot;</code> environment variable, if set. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>&quot;installman&quot;</code> no longer ignores the silent option </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Both <code>&quot;META.yml&quot;</code> and <code>&quot;META.json&quot;</code> files are now included in the distribution. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <i>Configure</i> will now correctly detect <code>&quot;isblank()&quot;</code> when compiling with a C++ compiler. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> The pager detection in <i>Configure</i> has been improved to allow responses which specify options after the program name, e.g. <code>/usr/bin/less -R</code>, if the user accepts the default value. This helps <code>perldoc</code> when handling ANSI escapes [perl #72156]. </p>
- </dd></dl>
-<h2>Testing</h2>
-<dl>
-<dt>&bull;</dt>
-<dd> <p> The test suite now has a section for tests that require very large amounts of memory. These tests won&#8217;t run by default; they can be enabled by setting the <code>&quot;PERL_TEST_MEMORY&quot;</code> environment variable to the number of gibibytes of memory that may be safely used. </p>
- </dd></dl>
-<h2>Platform Support</h2>
-<h3>Discontinued Platforms</h3>
-<dl>
-<dt>BeOS</dt>
-<dd> <p> BeOS was an operating system for personal computers developed by Be Inc, initially for their BeBox hardware. The OS Haiku was written as an open source replacement for/continuation of BeOS, and its perl port is current and actively maintained. </p>
- </dd>
-<dt>UTS Global</dt>
-<dd> <p> Support code relating to UTS global has been removed. UTS was a mainframe version of System V created by Amdahl, subsequently sold to UTS Global. The port has not been touched since before Perl v5.8.0, and UTS Global is now defunct. </p>
- </dd>
-<dt>VM/ESA</dt>
-<dd> <p> Support for VM/ESA has been removed. The port was tested on 2.3.0, which IBM ended service on in March 2002. 2.4.0 ended service in June 2003, and was superseded by Z/VM. The current version of Z/VM is V6.2.0, and scheduled for end of service on 2015/04/30. </p>
- </dd>
-<dt>MPE/IX</dt>
-<dd> <p> Support for MPE/IX has been removed. </p>
- </dd>
-<dt>EPOC</dt>
-<dd> <p> Support code relating to EPOC has been removed. EPOC was a family of operating systems developed by Psion for mobile devices. It was the predecessor of Symbian. The port was last updated in April 2002. </p>
- </dd>
-<dt>Rhapsody</dt>
-<dd> <p> Support for Rhapsody has been removed. </p>
- </dd></dl>
-<h3>Platform-Specific Notes</h3>
-<p> <i></i><i>AIX</i><i></i> </p>
-<p> Configure now always adds <code>&quot;-qlanglvl=extc99&quot;</code> to the CC flags on AIX when using xlC. This will make it easier to compile a number of XS-based modules that assume C99 [perl #113778]. </p>
-<p> <i>clang++</i> </p>
-<p> There is now a workaround for a compiler bug that prevented compiling with clang++ since Perl v5.15.7 [perl #112786]. </p>
-<p> <i>C++</i> </p>
-<p> When compiling the Perl core as C++ (which is only semi-supported), the mathom functions are now compiled as <code>&quot;extern &quot;C&quot;&quot;</code>, to ensure proper binary compatibility. (However, binary compatibility isn&#8217;t generally guaranteed anyway in the situations where this would matter.) </p>
-<p> <i>Darwin</i> </p>
-<p> Stop hardcoding an alignment on 8 byte boundaries to fix builds using -Dusemorebits. </p>
-<p> <i>Haiku</i> </p>
-<p> Perl should now work out of the box on Haiku R1 Alpha 4. </p>
-<p> <i>MidnightBSD</i> </p>
-<p> <code>&quot;libc_r&quot;</code> was removed from recent versions of MidnightBSD and older versions work better with <code>&quot;pthread&quot;</code>. Threading is now enabled using <code>&quot;pthread&quot;</code> which corrects build errors with threading enabled on 0.4-CURRENT. </p>
-<p> <i>Solaris</i> </p>
-<p> In Configure, avoid running sed commands with flags not supported on Solaris. </p>
-<p> <i></i><i>VMS</i><i></i> </p>
-<dl>
-<dt>&bull;</dt>
-<dd> <p> Where possible, the case of filenames and command-line arguments is now preserved by enabling the CRTL features <code>&quot;DECC$EFS_CASE_PRESERVE&quot;</code> and <code>&quot;DECC$ARGV_PARSE_STYLE&quot;</code> at start-up time. The latter only takes effect when extended parse is enabled in the process from which Perl is run. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> The character set for Extended Filename Syntax (EFS) is now enabled by default on VMS. Among other things, this provides better handling of dots in directory names, multiple dots in filenames, and spaces in filenames. To obtain the old behavior, set the logical name <code>&quot;DECC$EFS_CHARSET&quot;</code> to <code>&quot;DISABLE&quot;</code>. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Fixed linking on builds configured with <code>&quot;-Dusemymalloc=y&quot;</code>. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Experimental support for building Perl with the HP C++ compiler is available by configuring with <code>&quot;-Dusecxx&quot;</code>. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> All C header files from the top-level directory of the distribution are now installed on VMS, providing consistency with a long-standing practice on other platforms. Previously only a subset were installed, which broke non-core extension builds for extensions that depended on the missing include files. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Quotes are now removed from the command verb (but not the parameters) for commands spawned via <code>&quot;system&quot;</code>, backticks, or a piped <code>&quot;open&quot;</code>. Previously, quotes on the verb were passed through to DCL, which would fail to recognize the command. Also, if the verb is actually a path to an image or command procedure on an ODS-5 volume, quoting it now allows the path to contain spaces. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> The <code>a2p</code> build has been fixed for the HP C++ compiler on OpenVMS. </p>
- </dd></dl>
-<p> <i>Win32</i> </p>
-<dl>
-<dt>&bull;</dt>
-<dd> <p> Perl can now be built using Microsoft&#8217;s Visual C++ 2012 compiler by specifying CCTYPE=MSVC110 (or MSVC110FREE if you are using the free Express edition for Windows Desktop) in <i>win32/Makefile</i>. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> The option to build without <code>&quot;USE_SOCKETS_AS_HANDLES&quot;</code> has been removed. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Fixed a problem where perl could crash while cleaning up threads (including the main thread) in threaded debugging builds on Win32 and possibly other platforms [perl #114496]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> A rare race condition that would lead to sleep taking more time than requested, and possibly even hanging, has been fixed [perl #33096]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>&quot;link&quot;</code> on Win32 now attempts to set <code>$!</code> to more appropriate values based on the Win32 API error code. [perl #112272] </p>
-<p> Perl no longer mangles the environment block, e.g. when launching a new sub-process, when the environment contains non-ASCII characters. Known problems still remain, however, when the environment contains characters outside of the current ANSI codepage (e.g. see the item about Unicode in <code>%ENV</code> in &lt;<a rel="nofollow" href="http://perl5.git.perl.org/perl.git/blob/HEAD:/Porting/todo.pod">http://perl5.git.perl.org/perl.git/blob/HEAD:/Porting/todo.pod</a>&gt;). [perl #113536] </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Building perl with some Windows compilers used to fail due to a problem with miniperl&#8217;s <code>&quot;glob&quot;</code> operator (which uses the <code>&quot;perlglob&quot;</code> program) deleting the PATH environment variable [perl #113798]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> A new makefile option, <code>&quot;USE_64_BIT_INT&quot;</code>, has been added to the Windows makefiles. Set this to ``define&#8217;&#8216; when building a 32-bit perl if you want it to use 64-bit integers. </p>
-<p> Machine code size reductions, already made to the DLLs of XS modules in Perl v5.17.2, have now been extended to the perl DLL itself. </p>
-<p> Building with VC++ 6.0 was inadvertently broken in Perl v5.17.2 but has now been fixed again. </p>
- </dd></dl>
-<p> <i>WinCE</i> </p>
-<p> Building on WinCE is now possible once again, although more work is required to fully restore a clean build.  </p>
-<h2>Internal Changes</h2>
-<dl>
-<dt>&bull;</dt>
-<dd> <p> Synonyms for the misleadingly named <code>&quot;av_len()&quot;</code> have been created: <code>&quot;av_top_index()&quot;</code> and <code>&quot;av_tindex&quot;</code>. All three of these return the number of the highest index in the array, not the number of elements it contains. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>SvUPGRADE()</code> is no longer an expression. Originally this macro (and its underlying function, <code>sv_upgrade()</code>) were documented as boolean, although in reality they always croaked on error and never returned false. In 2005 the documentation was updated to specify a void return value, but <code>SvUPGRADE()</code> was left always returning 1 for backwards compatibility. This has now been removed, and <code>SvUPGRADE()</code> is now a statement with no return value. </p>
-<p> So this is now a syntax error: </p>
-<pre><code>    if (!SvUPGRADE(sv)) { croak(...); }
-</code></pre>
-<p> If you have code like that, simply replace it with </p>
-<pre><code>    SvUPGRADE(sv);
-</code></pre>
-<p> or to avoid compiler warnings with older perls, possibly </p>
-<pre><code>    (void)SvUPGRADE(sv);
-</code></pre>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Perl has a new copy-on-write mechanism that allows any SvPOK scalar to be upgraded to a copy-on-write scalar. A reference count on the string buffer is stored in the string buffer itself. This feature is <code>not enabled by default</code>. </p>
-<p> It can be enabled in a perl build by running <i>Configure</i> with <code>-Accflags=-DPERL_NEW_COPY_ON_WRITE</code>, and we would encourage XS authors to try their code with such an enabled perl, and provide feedback. Unfortunately, there is not yet a good guide to updating XS code to cope with COW. Until such a document is available, consult the perl5-porters mailing list. </p>
-<p> It breaks a few XS modules by allowing copy-on-write scalars to go through code paths that never encountered them before. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Copy-on-write no longer uses the SvFAKE and SvREADONLY flags. Hence, SvREADONLY indicates a true read-only SV. </p>
-<p> Use the SvIsCOW macro (as before) to identify a copy-on-write scalar. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>&quot;PL_glob_index&quot;</code> is gone. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> The private Perl_croak_no_modify has had its context parameter removed. It is now has a void prototype. Users of the public API croak_no_modify remain unaffected. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Copy-on-write (shared hash key) scalars are no longer marked read-only. <code>&quot;SvREADONLY&quot;</code> returns false on such an SV, but <code>&quot;SvIsCOW&quot;</code> still returns true. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> A new op type, <code>&quot;OP_PADRANGE&quot;</code> has been introduced. The perl peephole optimiser will, where possible, substitute a single padrange op for a pushmark followed by one or more pad ops, and possibly also skipping list and nextstate ops. In addition, the op can carry out the tasks associated with the RHS of a <code>&quot;my(...) = @_&quot;</code> assignment, so those ops may be optimised away too. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Case-insensitive matching inside a [bracketed] character class with a multi-character fold no longer excludes one of the possibilities in the circumstances that it used to. [perl #89774]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>&quot;PL_formfeed&quot;</code> has been removed. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> The regular expression engine no longer reads one byte past the end of the target string. While for all internally well-formed scalars this should never have been a problem, this change facilitates clever tricks with string buffers in CPAN modules. [perl #73542] </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Inside a BEGIN block, <code>&quot;PL_compcv&quot;</code> now points to the currently-compiling subroutine, rather than the BEGIN block itself. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>&quot;mg_length&quot;</code> has been deprecated. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>&quot;sv_len&quot;</code> now always returns a byte count and <code>&quot;sv_len_utf8&quot;</code> a character count. Previously, <code>&quot;sv_len&quot;</code> and <code>&quot;sv_len_utf8&quot;</code> were both buggy and would sometimes returns bytes and sometimes characters. <code>&quot;sv_len_utf8&quot;</code> no longer assumes that its argument is in UTF-8. Neither of these creates UTF-8 caches for tied or overloaded values or for non-PVs any more. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>&quot;sv_mortalcopy&quot;</code> now copies string buffers of shared hash key scalars when called from XS modules [perl #79824]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> The new <code>&quot;RXf_MODIFIES_VARS&quot;</code> flag can be set by custom regular expression engines to indicate that the execution of the regular expression may cause variables to be modified. This lets <code>&quot;s///&quot;</code> know to skip certain optimisations. Perl&#8217;s own regular expression engine sets this flag for the special backtracking verbs that set <code>$REGMARK</code> and <code>$REGERROR</code>. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> The APIs for accessing lexical pads have changed considerably. </p>
-<p> <code>&quot;PADLIST&quot;</code>s are now longer <code>&quot;AV&quot;</code>s, but their own type instead. <code>&quot;PADLIST&quot;</code>s now contain a <code>&quot;PAD&quot;</code> and a <code>&quot;PADNAMELIST&quot;</code> of <code>&quot;PADNAME&quot;</code>s, rather than <code>&quot;AV&quot;</code>s for the pad and the list of pad names. <code>&quot;PAD&quot;</code>s, <code>&quot;PADNAMELIST&quot;</code>s, and <code>&quot;PADNAME&quot;</code>s are to be accessed as such through the newly added pad API instead of the plain <code>&quot;AV&quot;</code> and <code>&quot;SV&quot;</code> APIs. See perlapi for details. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> In the regex API, the numbered capture callbacks are passed an index indicating what match variable is being accessed. There are special index values for the <code>&quot;$`, $&amp;, $&amp;&quot;</code> variables. Previously the same three values were used to retrieve <code>&quot;${^PREMATCH}, ${^MATCH}, ${^POSTMATCH}&quot;</code> too, but these have now been assigned three separate values. See ``Numbered capture callbacks&#8217;&#8216; in perlreapi. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>&quot;PL_sawampersand&quot;</code> was previously a boolean indicating that any of <code>&quot;$`, $&amp;, $&amp;&quot;</code> had been seen; it now contains three one-bit flags indicating the presence of each of the variables individually. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> The <code>&quot;CV *&quot;</code> typemap entry now supports <code>&quot;&amp;{}&quot;</code> overloading and typeglobs, just like <code>&quot;&amp;{...}&quot;</code> [perl #96872]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> The <code>&quot;SVf_AMAGIC&quot;</code> flag to indicate overloading is now on the stash, not the object. It is now set automatically whenever a method or <code>@ISA</code> changes, so its meaning has changed, too. It now means ``potentially overloaded&#8217;&#8216;. When the overload table is calculated, the flag is automatically turned off if there is no overloading, so there should be no noticeable slowdown. </p>
-<p> The staleness of the overload tables is now checked when overload methods are invoked, rather than during <code>&quot;bless&quot;</code>. </p>
-<p> ``A&#8217;&#8216; magic is gone. The changes to the handling of the <code>&quot;SVf_AMAGIC&quot;</code> flag eliminate the need for it. </p>
-<p> <code>&quot;PL_amagic_generation&quot;</code> has been removed as no longer necessary. For XS modules, it is now a macro alias to <code>&quot;PL_na&quot;</code>. </p>
-<p> The fallback overload setting is now stored in a stash entry separate from overloadedness itself. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> The character-processing code has been cleaned up in places. The changes should be operationally invisible. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> The <code>&quot;study&quot;</code> function was made a no-op in v5.16. It was simply disabled via a <code>&quot;return&quot;</code> statement; the code was left in place. Now the code supporting what <code>&quot;study&quot;</code> used to do has been removed. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Under threaded perls, there is no longer a separate PV allocated for every COP to store its package name (<code>&quot;cop-&gt;stashpv&quot;</code>). Instead, there is an offset (<code>&quot;cop-&gt;stashoff&quot;</code>) into the new <code>&quot;PL_stashpad&quot;</code> array, which holds stash pointers. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> In the pluggable regex API, the <code>&quot;regexp_engine&quot;</code> struct has acquired a new field <code>&quot;op_comp&quot;</code>, which is currently just for perl&#8217;s internal use, and should be initialized to NULL by other regex plugin modules. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> A new function <code>&quot;alloccopstash&quot;</code> has been added to the API, but is considered experimental. See perlapi. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Perl used to implement get magic in a way that would sometimes hide bugs in code that could call <code>mg_get()</code> too many times on magical values. This hiding of errors no longer occurs, so long-standing bugs may become visible now. If you see magic-related errors in XS code, check to make sure it, together with the Perl API functions it uses, calls <code>mg_get()</code> only once on <code>SvGMAGICAL()</code> values. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> OP allocation for CVs now uses a slab allocator. This simplifies memory management for OPs allocated to a CV, so cleaning up after a compilation error is simpler and safer [perl #111462][perl #112312]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>&quot;PERL_DEBUG_READONLY_OPS&quot;</code> has been rewritten to work with the new slab allocator, allowing it to catch more violations than before. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> The old slab allocator for ops, which was only enabled for <code>&quot;PERL_IMPLICIT_SYS&quot;</code> and <code>&quot;PERL_DEBUG_READONLY_OPS&quot;</code>, has been retired. </p>
- </dd></dl>
-<h2>Selected Bug Fixes</h2>
-<dl>
-<dt>&bull;</dt>
-<dd> <p> Here document terminators no longer require a terminating newline character when they occur at the end of a file. This was already the case at the end of a string eval [perl #65838]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>&quot;-DPERL_GLOBAL_STRUCT&quot;</code> builds now free the global struct <code>after</code> they&#8217;ve finished using it. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> A trailing &#8216;/&#8216; on a path in <code>@INC</code> will no longer have an additional &#8216;/&#8216; appended. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> The <code>&quot;:crlf&quot;</code> layer now works when unread data doesn&#8217;t fit into its own buffer. [perl #112244]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>&quot;ungetc()&quot;</code> now handles UTF-8 encoded data. [perl #116322]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> A bug in the core typemap caused any C types that map to the T_BOOL core typemap entry to not be set, updated, or modified when the T_BOOL variable was used in an OUTPUT: section with an exception for RETVAL. T_BOOL in an INPUT: section was not affected. Using a T_BOOL return type for an XSUB (RETVAL) was not affected. A side effect of fixing this bug is, if a T_BOOL is specified in the OUTPUT: section (which previous did nothing to the SV), and a read only SV (literal) is passed to the XSUB, croaks like ``Modification of a read-only value attempted&#8217;&#8216; will happen. [perl #115796] </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> On many platforms, providing a directory name as the script name caused perl to do nothing and report success. It should now universally report an error and exit nonzero. [perl #61362] </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>&quot;sort {undef} ...&quot;</code> under fatal warnings no longer crashes. It had begun crashing in Perl v5.16. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Stashes blessed into each other (<code>&quot;bless \%Foo::, &#8216;Bar&#8217;; bless \%Bar::, &#8216;Foo&#8217;&quot;</code>) no longer result in double frees. This bug started happening in Perl v5.16. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Numerous memory leaks have been fixed, mostly involving fatal warnings and syntax errors. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Some failed regular expression matches such as <code>&quot;&#8216;f&#8217; =~ /../g&quot;</code> were not resetting <code>&quot;pos&quot;</code>. Also, ``match-once&#8217;&#8216; patterns (<code>&quot;m?...?g&quot;</code>) failed to reset it, too, when invoked a second time [perl #23180]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Several bugs involving <code>&quot;local *ISA&quot;</code> and <code>&quot;local *Foo::&quot;</code> causing stale MRO caches have been fixed. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Defining a subroutine when its typeglob has been aliased no longer results in stale method caches. This bug was introduced in Perl v5.10. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Localising a typeglob containing a subroutine when the typeglob&#8217;s package has been deleted from its parent stash no longer produces an error. This bug was introduced in Perl v5.14. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Under some circumstances, <code>&quot;local *method=...&quot;</code> would fail to reset method caches upon scope exit. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>&quot;/[.foo.]/&quot;</code> is no longer an error, but produces a warning (as before) and is treated as <code>&quot;/[.fo]/&quot;</code> [perl #115818]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>&quot;goto $tied_var&quot;</code> now calls FETCH before deciding what type of goto (subroutine or label) this is. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Renaming packages through glob assignment (<code>&quot;*Foo:: = *Bar::; *Bar:: = *Baz::&quot;</code>) in combination with <code>&quot;m?...?&quot;</code> and <code>&quot;reset&quot;</code> no longer makes threaded builds crash. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> A number of bugs related to assigning a list to hash have been fixed. Many of these involve lists with repeated keys like <code>&quot;(1, 1, 1, 1)&quot;</code>. </p>
- </dd>
-<dl>
-
-<dl>
-<dt>&bull;</dt>
-<dd> <p> The expression <code>&quot;scalar(%h = (1, 1, 1, 1))&quot;</code> now returns <code>4</code>, not <code>2</code>. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> The return value of <code>&quot;%h = (1, 1, 1)&quot;</code> in list context was wrong. Previously this would return <code>&quot;(1, undef, 1)&quot;</code>, now it returns <code>&quot;(1, undef)&quot;</code>. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Perl now issues the same warning on <code>&quot;($s, %h) = (1, {})&quot;</code> as it does for <code>&quot;(%h) = ({})&quot;</code>, ``Reference found where even-sized list expected&#8217;&#8216;. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> A number of additional edge cases in list assignment to hashes were corrected. For more details see commit 23b7025ebc. </p>
- </dd></dl>
-</dl>
-<dl>
-</dl>
-<dt>&bull;</dt>
-<dd> <p> Attributes applied to lexical variables no longer leak memory. [perl #114764] </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>&quot;dump&quot;</code>, <code>&quot;goto&quot;</code>, <code>&quot;last&quot;</code>, <code>&quot;next&quot;</code>, <code>&quot;redo&quot;</code> or <code>&quot;require&quot;</code> followed by a bareword (or version) and then an infix operator is no longer a syntax error. It used to be for those infix operators (like <code>&quot;+&quot;</code>) that have a different meaning where a term is expected. [perl #105924] </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>&quot;require a::b . 1&quot;</code> and <code>&quot;require a::b + 1&quot;</code> no longer produce erroneous ambiguity warnings. [perl #107002] </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Class method calls are now allowed on any string, and not just strings beginning with an alphanumeric character. [perl #105922] </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> An empty pattern created with <code>&quot;qr//&quot;</code> used in <code>&quot;m///&quot;</code> no longer triggers the ``empty pattern reuses last pattern&#8217;&#8216; behaviour. [perl #96230] </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Tying a hash during iteration no longer results in a memory leak. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Freeing a tied hash during iteration no longer results in a memory leak. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> List assignment to a tied array or hash that dies on STORE no longer results in a memory leak. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> If the hint hash (<code>&quot;%^H&quot;</code>) is tied, compile-time scope entry (which copies the hint hash) no longer leaks memory if FETCH dies. [perl #107000] </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Constant folding no longer inappropriately triggers the special <code>&quot;split &quot; &quot;&quot;</code> behaviour. [perl #94490] </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>&quot;defined scalar(@array)&quot;</code>, <code>&quot;defined do { &amp;foo }&quot;</code>, and similar constructs now treat the argument to <code>&quot;defined&quot;</code> as a simple scalar. [perl #97466] </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Running a custom debugging that defines no <code>*DB::DB</code> glob or provides a subroutine stub for <code>&amp;DB::DB</code> no longer results in a crash, but an error instead. [perl #114990] </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>&quot;reset &quot;&quot;&quot;</code> now matches its documentation. <code>&quot;reset&quot;</code> only resets <code>&quot;m?...?&quot;</code> patterns when called with no argument. An empty string for an argument now does nothing. (It used to be treated as no argument.) [perl #97958] </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>&quot;printf&quot;</code> with an argument returning an empty list no longer reads past the end of the stack, resulting in erratic behaviour. [perl #77094] </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>&quot;--subname&quot;</code> no longer produces erroneous ambiguity warnings. [perl #77240] </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>&quot;v10&quot;</code> is now allowed as a label or package name. This was inadvertently broken when v-strings were added in Perl v5.6. [perl #56880] </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>&quot;length&quot;</code>, <code>&quot;pos&quot;</code>, <code>&quot;substr&quot;</code> and <code>&quot;sprintf&quot;</code> could be confused by ties, overloading, references and typeglobs if the stringification of such changed the internal representation to or from UTF-8. [perl #114410] </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> utf8::encode now calls FETCH and STORE on tied variables. utf8::decode now calls STORE (it was already calling FETCH). </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>&quot;$tied =~ s/$non_utf8/$utf8/&quot;</code> no longer loops infinitely if the tied variable returns a Latin-1 string, shared hash key scalar, or reference or typeglob that stringifies as ASCII or Latin-1. This was a regression from v5.12. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>&quot;s///&quot;</code> without /e is now better at detecting when it needs to forego certain optimisations, fixing some buggy cases: </p>
- </dd>
-<dl>
-
-<dl>
-<dt>&bull;</dt>
-<dd> <p> Match variables in certain constructs (<code>&quot;&amp;&amp;&quot;</code>, <code>&quot;||&quot;</code>, <code>&quot;..&quot;</code> and others) in the replacement part; e.g., <code>&quot;s/(.)/$l{$a||$1}/g&quot;</code>. [perl #26986] </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Aliases to match variables in the replacement. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>$REGERROR</code> or <code>$REGMARK</code> in the replacement. [perl #49190] </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> An empty pattern (<code>&quot;s//$foo/&quot;</code>) that causes the last-successful pattern to be used, when that pattern contains code blocks that modify the variables in the replacement. </p>
- </dd></dl>
-</dl>
-<dl>
-</dl>
-<dt>&bull;</dt>
-<dd> <p> The taintedness of the replacement string no longer affects the taintedness of the return value of <code>&quot;s///e&quot;</code>. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> The <code>$|</code> autoflush variable is created on-the-fly when needed. If this happened (e.g., if it was mentioned in a module or eval) when the currently-selected filehandle was a typeglob with an empty IO slot, it used to crash. [perl #115206] </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Line numbers at the end of a string eval are no longer off by one. [perl #114658] </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>@INC</code> filters (subroutines returned by subroutines in <code>@INC</code>) that set <code>$_</code> to a copy-on-write scalar no longer cause the parser to modify that string buffer in place. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>&quot;length($object)&quot;</code> no longer returns the undefined value if the object has string overloading that returns undef. [perl #115260] </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> The use of <code>&quot;PL_stashcache&quot;</code>, the stash name lookup cache for method calls, has been restored, </p>
-<p> Commit da6b625f78f5f133 in August 2011 inadvertently broke the code that looks up values in <code>&quot;PL_stashcache&quot;</code>. As it&#8217;s only a cache, quite correctly everything carried on working without it. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> The error ``Can&#8217;t localize through a reference&#8217;&#8216; had disappeared in v5.16.0 when <code>&quot;local %$ref&quot;</code> appeared on the last line of an lvalue subroutine. This error disappeared for <code>&quot;\local %$ref&quot;</code> in perl v5.8.1. It has now been restored. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> The parsing of here-docs has been improved significantly, fixing several parsing bugs and crashes and one memory leak, and correcting wrong subsequent line numbers under certain conditions. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Inside an eval, the error message for an unterminated here-doc no longer has a newline in the middle of it [perl #70836]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> A substitution inside a substitution pattern (<code>&quot;s/${s|||}//&quot;</code>) no longer confuses the parser. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> It may be an odd place to allow comments, but <code>&quot;s//&quot;&quot; # hello/e&quot;</code> has always worked, <i>unless</i> there happens to be a null character before the first #. Now it works even in the presence of nulls. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> An invalid range in <code>&quot;tr///&quot;</code> or <code>&quot;y///&quot;</code> no longer results in a memory leak. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> String eval no longer treats a semicolon-delimited quote-like operator at the very end (<code>&quot;eval &#8216;q;;&#8216;&quot;</code>) as a syntax error. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>&quot;warn {$_ =&gt; 1} + 1&quot;</code> is no longer a syntax error. The parser used to get confused with certain list operators followed by an anonymous hash and then an infix operator that shares its form with a unary operator. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>&quot;(caller $n)[6]&quot;</code> (which gives the text of the eval) used to return the actual parser buffer. Modifying it could result in crashes. Now it always returns a copy. The string returned no longer has ``\n;&#8216;&#8216; tacked on to the end. The returned text also includes here-doc bodies, which used to be omitted. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> The UTF-8 position cache is now reset when accessing magical variables, to avoid the string buffer and the UTF-8 position cache getting out of sync [perl #114410]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Various cases of get magic being called twice for magical UTF-8 strings have been fixed. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> This code (when not in the presence of <code>$&amp;</code> etc) </p>
-<pre><code>    $_ = 'x' x 1_000_000;
+    </pre> </li> <li>sleep(%u) too large <p>(W overflow) You called &quot;sleep&quot; with a number that was larger than it can reliably handle and &quot;sleep&quot; probably slept for less time than requested.</p> </li> <li>Wide character in setenv <p>Attempts to put wide characters into environment variables via %ENV now provoke this warning.</p> </li> <li>&quot;Invalid negative number (%s) in chr&quot; <p>chr() now warns when passed a negative value [perl #83048].</p> </li> <li>&quot;Integer overflow in srand&quot; <p>srand() now warns when passed a value that doesn't fit in a &quot;UV&quot; (since the value will be truncated rather than overflowing) [perl #40605].</p> </li> <li>&quot;-i used with no filenames on the command line, reading from STDIN&quot; <p>Running perl with the &quot;-i&quot; flag now warns if no input files are provided on the command line [perl #113410].</p> </li>
+</ul> <h3>Changes to Existing Diagnostics</h3>
+<ul> <li>$* is no longer supported <p>The warning that use of $* and $# is no longer supported is now generated for every location that references them. Previously it would fail to be generated if another variable using the same typeglob was seen first (e.g. &quot;@*&quot; before $*), and would not be generated for the second and subsequent uses. (It's hard to fix the failure to generate warnings at all without also generating them every time, and warning every time is consistent with the warnings that $[ used to generate.)</p> </li> <li>The warnings for &quot;\b{&quot; and &quot;\B{&quot; were added. They are a deprecation warning which should be turned off by that category. One should not have to turn off regular regexp warnings as well to get rid of these.</li> <li>Constant(%s): Call to &amp;{$^H{%s}} did not return a defined value <p>Constant overloading that returns &quot;undef&quot; results in this error message. For numeric constants, it used to say &quot;Constant(undef)&quot;. &quot;undef&quot; has been replaced with the number itself.</p> </li> <li>The error produced when a module cannot be loaded now includes a hint that the module may need to be installed: &quot;Can't locate hopping.pm in @INC (you may need to install the hopping module) (@INC contains: ...)&quot;</li> <li>vector argument not supported with alpha versions <p>This warning was not suppressible, even with &quot;no warnings&quot;. Now it is suppressible, and has been moved from the &quot;internal&quot; category to the &quot;printf&quot; category.</p> </li> <li>&quot;Can't do {n,m} with n &gt; m in regex; marked by &lt;-- HERE in m/%s/&quot; <p>This fatal error has been turned into a warning that reads:</p> <p>Quantifier {n,m} with n &gt; m can't match in regex</p> <p>(W regexp) Minima should be less than or equal to maxima. If you really want your regexp to match something 0 times, just put {0}.</p> </li> <li>The &quot;Runaway prototype&quot; warning that occurs in bizarre cases has been removed as being unhelpful and inconsistent.</li> <li>The &quot;Not a format reference&quot; error has been removed, as the only case in which it could be triggered was a bug.</li> <li>The &quot;Unable to create sub named %s&quot; error has been removed for the same reason.</li> <li>The 'Can't use &quot;my %s&quot; in sort comparison' error has been downgraded to a warning, '&quot;my %s&quot; used in sort comparison' (with 'state' instead of 'my' for state variables). In addition, the heuristics for guessing whether lexical $a or $b has been misused have been improved to generate fewer false positives. Lexical $a and $b are no longer disallowed if they are outside the sort block. Also, a named unary or list operator inside the sort block no longer causes the $a or $b to be ignored [perl #86136].</li>
+</ul> <h2>Utility Changes</h2>
+<p><i>h2xs</i></p>
+<dl> 
+<dt>•</dt> 
+<dd><i>h2xs</i> no longer produces invalid code for empty defines. [perl #20636]</dd>
+</dl> <h2>Configuration and Compilation</h2>
+<ul> <li>Added &quot;useversionedarchname&quot; option to Configure <p>When set, it includes 'api_versionstring' in 'archname'. E.g. x86_64-linux-5.13.6-thread-multi. It is unset by default.</p> <p>This feature was requested by Tim Bunce, who observed that &quot;INSTALL_BASE&quot; creates a library structure that does not differentiate by perl version. Instead, it places architecture specific files in &quot;$install_base/lib/perl5/$archname&quot;. This makes it difficult to use a common &quot;INSTALL_BASE&quot; library path with multiple versions of perl.</p> <p>By setting &quot;-Duseversionedarchname&quot;, the $archname will be distinct for architecture <i>and</i> API version, allowing mixed use of &quot;INSTALL_BASE&quot;.</p> </li> <li>Add a &quot;PERL_NO_INLINE_FUNCTIONS&quot; option <p>If &quot;PERL_NO_INLINE_FUNCTIONS&quot; is defined, don't include &quot;inline.h&quot;</p> <p>This permits test code to include the perl headers for definitions without creating a link dependency on the perl library (which may not exist yet).</p> </li> <li>Configure will honour the external &quot;MAILDOMAIN&quot; environment variable, if set.</li> <li>&quot;installman&quot; no longer ignores the silent option</li> <li>Both &quot;META.yml&quot; and &quot;META.json&quot; files are now included in the distribution.</li> <li><i>Configure</i> will now correctly detect isblank() when compiling with a C++ compiler.</li> <li>The pager detection in <i>Configure</i> has been improved to allow responses which specify options after the program name, e.g. <b>/usr/bin/less -R</b>, if the user accepts the default value. This helps <b>perldoc</b> when handling ANSI escapes [perl #72156].</li>
+</ul> <h2>Testing</h2>
+<dl> 
+<dt>•</dt> 
+<dd>The test suite now has a section for tests that require very large amounts of memory. These tests won't run by default; they can be enabled by setting the &quot;PERL_TEST_MEMORY&quot; environment variable to the number of gibibytes of memory that may be safely used.</dd>
+</dl> <h2>Platform Support</h2> <h3>Discontinued Platforms</h3>
+<dl> 
+<dt>BeOS</dt> 
+<dd>BeOS was an operating system for personal computers developed by Be Inc, initially for their BeBox hardware. The OS Haiku was written as an open source replacement for/continuation of BeOS, and its perl port is current and actively maintained.</dd> 
+<dt>UTS Global</dt> 
+<dd>Support code relating to UTS global has been removed. UTS was a mainframe version of System V created by Amdahl, subsequently sold to UTS Global. The port has not been touched since before Perl v5.8.0, and UTS Global is now defunct.</dd> 
+<dt>VM/ESA</dt> 
+<dd>Support for VM/ESA has been removed. The port was tested on 2.3.0, which IBM ended service on in March 2002. 2.4.0 ended service in June 2003, and was superseded by Z/VM. The current version of Z/VM is V6.2.0, and scheduled for end of service on 2015/04/30.</dd> 
+<dt>MPE/IX</dt> 
+<dd>Support for MPE/IX has been removed.</dd> 
+<dt>EPOC</dt> 
+<dd>Support code relating to EPOC has been removed. EPOC was a family of operating systems developed by Psion for mobile devices. It was the predecessor of Symbian. The port was last updated in April 2002.</dd> 
+<dt>Rhapsody</dt> 
+<dd>Support for Rhapsody has been removed.</dd>
+</dl> <h3>Platform-Specific Notes</h3>
+<p><i>AIX</i></p>
+<p>Configure now always adds &quot;-qlanglvl=extc99&quot; to the CC flags on AIX when using xlC. This will make it easier to compile a number of XS-based modules that assume C99 [perl #113778].</p>
+<p><i>clang++</i></p>
+<p>There is now a workaround for a compiler bug that prevented compiling with clang++ since Perl v5.15.7 [perl #112786].</p>
+<p><i>C++</i></p>
+<p>When compiling the Perl core as C++ (which is only semi-supported), the mathom functions are now compiled as &quot;extern &quot;C&quot;&quot;, to ensure proper binary compatibility. (However, binary compatibility isn't generally guaranteed anyway in the situations where this would matter.)</p>
+<p><i>Darwin</i></p>
+<p>Stop hardcoding an alignment on 8 byte boundaries to fix builds using -Dusemorebits.</p>
+<p><i>Haiku</i></p>
+<p>Perl should now work out of the box on Haiku R1 Alpha 4.</p>
+<p><i>MidnightBSD</i></p>
+<p>&quot;libc_r&quot; was removed from recent versions of MidnightBSD and older versions work better with &quot;pthread&quot;. Threading is now enabled using &quot;pthread&quot; which corrects build errors with threading enabled on 0.4-CURRENT.</p>
+<p><i>Solaris</i></p>
+<p>In Configure, avoid running sed commands with flags not supported on Solaris.</p>
+<p><i>VMS</i></p>
+<ul> <li>Where possible, the case of filenames and command-line arguments is now preserved by enabling the CRTL features &quot;DECC$EFS_CASE_PRESERVE&quot; and &quot;DECC$ARGV_PARSE_STYLE&quot; at start-up time. The latter only takes effect when extended parse is enabled in the process from which Perl is run.</li> <li>The character set for Extended Filename Syntax (EFS) is now enabled by default on VMS. Among other things, this provides better handling of dots in directory names, multiple dots in filenames, and spaces in filenames. To obtain the old behavior, set the logical name &quot;DECC$EFS_CHARSET&quot; to &quot;DISABLE&quot;.</li> <li>Fixed linking on builds configured with &quot;-Dusemymalloc=y&quot;.</li> <li>Experimental support for building Perl with the HP C++ compiler is available by configuring with &quot;-Dusecxx&quot;.</li> <li>All C header files from the top-level directory of the distribution are now installed on VMS, providing consistency with a long-standing practice on other platforms. Previously only a subset were installed, which broke non-core extension builds for extensions that depended on the missing include files.</li> <li>Quotes are now removed from the command verb (but not the parameters) for commands spawned via &quot;system&quot;, backticks, or a piped &quot;open&quot;. Previously, quotes on the verb were passed through to DCL, which would fail to recognize the command. Also, if the verb is actually a path to an image or command procedure on an ODS-5 volume, quoting it now allows the path to contain spaces.</li> <li>The <b>a2p</b> build has been fixed for the HP C++ compiler on OpenVMS.</li>
+</ul>
+<p><i>Win32</i></p>
+<ul> <li>Perl can now be built using Microsoft's Visual C++ 2012 compiler by specifying CCTYPE=MSVC110 (or MSVC110FREE if you are using the free Express edition for Windows Desktop) in <i>win32/Makefile</i>.</li> <li>The option to build without &quot;USE_SOCKETS_AS_HANDLES&quot; has been removed.</li> <li>Fixed a problem where perl could crash while cleaning up threads (including the main thread) in threaded debugging builds on Win32 and possibly other platforms [perl #114496].</li> <li>A rare race condition that would lead to sleep taking more time than requested, and possibly even hanging, has been fixed [perl #33096].</li> <li>&quot;link&quot; on Win32 now attempts to set $! to more appropriate values based on the Win32 API error code. [perl #112272] <p>Perl no longer mangles the environment block, e.g. when launching a new sub-process, when the environment contains non-ASCII characters. Known problems still remain, however, when the environment contains characters outside of the current ANSI codepage (e.g. see the item about Unicode in %ENV in &lt;http://perl5.git.perl.org/perl.git/blob/HEAD:/Porting/todo.pod&gt;). [perl #113536]</p> </li> <li>Building perl with some Windows compilers used to fail due to a problem with miniperl's &quot;glob&quot; operator (which uses the &quot;perlglob&quot; program) deleting the PATH environment variable [perl #113798].</li> <li>A new makefile option, &quot;USE_64_BIT_INT&quot;, has been added to the Windows makefiles. Set this to &quot;define&quot; when building a 32-bit perl if you want it to use 64-bit integers. <p>Machine code size reductions, already made to the DLLs of XS modules in Perl v5.17.2, have now been extended to the perl DLL itself.</p> <p>Building with VC++ 6.0 was inadvertently broken in Perl v5.17.2 but has now been fixed again.</p> </li>
+</ul>
+<p><i>WinCE</i></p>
+<p>Building on WinCE is now possible once again, although more work is required to fully restore a clean build.</p> <h2>Internal Changes</h2>
+<ul> <li>Synonyms for the misleadingly named av_len() have been created: av_top_index() and &quot;av_tindex&quot;. All three of these return the number of the highest index in the array, not the number of elements it contains.</li> <li><b>SvUPGRADE()</b> is no longer an expression. Originally this macro (and its underlying function, <b>sv_upgrade()</b>) were documented as boolean, although in reality they always croaked on error and never returned false. In 2005 the documentation was updated to specify a void return value, but <b>SvUPGRADE()</b> was left always returning 1 for backwards compatibility. This has now been removed, and <b>SvUPGRADE()</b> is now a statement with no return value. <p>So this is now a syntax error:</p>  <pre>    if (!SvUPGRADE(sv)) { croak(...); }
+    </pre> <p>If you have code like that, simply replace it with</p>  <pre>    SvUPGRADE(sv);
+    </pre> <p>or to avoid compiler warnings with older perls, possibly</p>  <pre>    (void)SvUPGRADE(sv);
+    </pre> </li> <li>Perl has a new copy-on-write mechanism that allows any SvPOK scalar to be upgraded to a copy-on-write scalar. A reference count on the string buffer is stored in the string buffer itself. This feature is <b>not enabled by</b> <b>default</b>. <p>It can be enabled in a perl build by running <i>Configure</i> with <b>-Accflags=-DPERL_NEW_COPY_ON_WRITE</b>, and we would encourage XS authors to try their code with such an enabled perl, and provide feedback. Unfortunately, there is not yet a good guide to updating XS code to cope with COW. Until such a document is available, consult the perl5-porters mailing list.</p> <p>It breaks a few XS modules by allowing copy-on-write scalars to go through code paths that never encountered them before.</p> </li> <li>Copy-on-write no longer uses the SvFAKE and SvREADONLY flags. Hence, SvREADONLY indicates a true read-only SV. <p>Use the SvIsCOW macro (as before) to identify a copy-on-write scalar.</p> </li> <li>&quot;PL_glob_index&quot; is gone.</li> <li>The private Perl_croak_no_modify has had its context parameter removed. It now has a void prototype. Users of the public API croak_no_modify remain unaffected.</li> <li>Copy-on-write (shared hash key) scalars are no longer marked read-only. &quot;SvREADONLY&quot; returns false on such an SV, but &quot;SvIsCOW&quot; still returns true.</li> <li>A new op type, &quot;OP_PADRANGE&quot; has been introduced. The perl peephole optimiser will, where possible, substitute a single padrange op for a pushmark followed by one or more pad ops, and possibly also skipping list and nextstate ops. In addition, the op can carry out the tasks associated with the RHS of a &quot;my(...) = @_&quot; assignment, so those ops may be optimised away too.</li> <li>Case-insensitive matching inside a [bracketed] character class with a multi-character fold no longer excludes one of the possibilities in the circumstances that it used to. [perl #89774].</li> <li>&quot;PL_formfeed&quot; has been removed.</li> <li>The regular expression engine no longer reads one byte past the end of the target string. While for all internally well-formed scalars this should never have been a problem, this change facilitates clever tricks with string buffers in CPAN modules. [perl #73542]</li> <li>Inside a BEGIN block, &quot;PL_compcv&quot; now points to the currently-compiling subroutine, rather than the BEGIN block itself.</li> <li>&quot;mg_length&quot; has been deprecated.</li> <li>&quot;sv_len&quot; now always returns a byte count and &quot;sv_len_utf8&quot; a character count. Previously, &quot;sv_len&quot; and &quot;sv_len_utf8&quot; were both buggy and would sometimes return bytes and sometimes characters. &quot;sv_len_utf8&quot; no longer assumes that its argument is in UTF-8. Neither of these creates UTF-8 caches for tied or overloaded values or for non-PVs any more.</li> <li>&quot;sv_mortalcopy&quot; now copies string buffers of shared hash key scalars when called from XS modules [perl #79824].</li> <li>The new &quot;RXf_MODIFIES_VARS&quot; flag can be set by custom regular expression engines to indicate that the execution of the regular expression may cause variables to be modified. This lets &quot;s///&quot; know to skip certain optimisations. Perl's own regular expression engine sets this flag for the special backtracking verbs that set $REGMARK and $REGERROR.</li> <li>The APIs for accessing lexical pads have changed considerably. <p>&quot;PADLIST&quot;s are now longer &quot;AV&quot;s, but their own type instead. &quot;PADLIST&quot;s now contain a &quot;PAD&quot; and a &quot;PADNAMELIST&quot; of &quot;PADNAME&quot;s, rather than &quot;AV&quot;s for the pad and the list of pad names. &quot;PAD&quot;s, &quot;PADNAMELIST&quot;s, and &quot;PADNAME&quot;s are to be accessed as such through the newly added pad API instead of the plain &quot;AV&quot; and &quot;SV&quot; APIs. See perlapi for details.</p> </li> <li>In the regex API, the numbered capture callbacks are passed an index indicating what match variable is being accessed. There are special index values for the &quot;$`, $&amp;, $&amp;&quot; variables. Previously the same three values were used to retrieve &quot;${^PREMATCH}, ${^MATCH}, ${^POSTMATCH}&quot; too, but these have now been assigned three separate values. See &quot;Numbered capture callbacks&quot; in perlreapi.</li> <li>&quot;PL_sawampersand&quot; was previously a boolean indicating that any of &quot;$`, $&amp;, $&amp;&quot; had been seen; it now contains three one-bit flags indicating the presence of each of the variables individually.</li> <li>The &quot;CV *&quot; typemap entry now supports &quot;&amp;{}&quot; overloading and typeglobs, just like &quot;&amp;{...}&quot; [perl #96872].</li> <li>The &quot;SVf_AMAGIC&quot; flag to indicate overloading is now on the stash, not the object. It is now set automatically whenever a method or @ISA changes, so its meaning has changed, too. It now means &quot;potentially overloaded&quot;. When the overload table is calculated, the flag is automatically turned off if there is no overloading, so there should be no noticeable slowdown. <p>The staleness of the overload tables is now checked when overload methods are invoked, rather than during &quot;bless&quot;.</p> <p>&quot;A&quot; magic is gone. The changes to the handling of the &quot;SVf_AMAGIC&quot; flag eliminate the need for it.</p> <p>&quot;PL_amagic_generation&quot; has been removed as no longer necessary. For XS modules, it is now a macro alias to &quot;PL_na&quot;.</p> <p>The fallback overload setting is now stored in a stash entry separate from overloadedness itself.</p> </li> <li>The character-processing code has been cleaned up in places. The changes should be operationally invisible.</li> <li>The &quot;study&quot; function was made a no-op in v5.16. It was simply disabled via a &quot;return&quot; statement; the code was left in place. Now the code supporting what &quot;study&quot; used to do has been removed.</li> <li>Under threaded perls, there is no longer a separate PV allocated for every COP to store its package name (&quot;cop-&gt;stashpv&quot;). Instead, there is an offset (&quot;cop-&gt;stashoff&quot;) into the new &quot;PL_stashpad&quot; array, which holds stash pointers.</li> <li>In the pluggable regex API, the &quot;regexp_engine&quot; struct has acquired a new field &quot;op_comp&quot;, which is currently just for perl's internal use, and should be initialized to NULL by other regex plugin modules.</li> <li>A new function &quot;alloccopstash&quot; has been added to the API, but is considered experimental. See perlapi.</li> <li>Perl used to implement get magic in a way that would sometimes hide bugs in code that could call <b>mg_get()</b> too many times on magical values. This hiding of errors no longer occurs, so long-standing bugs may become visible now. If you see magic-related errors in XS code, check to make sure it, together with the Perl API functions it uses, calls <b>mg_get()</b> only once on <b>SvGMAGICAL()</b> values.</li> <li>OP allocation for CVs now uses a slab allocator. This simplifies memory management for OPs allocated to a CV, so cleaning up after a compilation error is simpler and safer [perl #111462][perl #112312].</li> <li>&quot;PERL_DEBUG_READONLY_OPS&quot; has been rewritten to work with the new slab allocator, allowing it to catch more violations than before.</li> <li>The old slab allocator for ops, which was only enabled for &quot;PERL_IMPLICIT_SYS&quot; and &quot;PERL_DEBUG_READONLY_OPS&quot;, has been retired.</li>
+</ul> <h2>Selected Bug Fixes</h2>
+<ul> <li>Here document terminators no longer require a terminating newline character when they occur at the end of a file. This was already the case at the end of a string eval [perl #65838].</li> <li>&quot;-DPERL_GLOBAL_STRUCT&quot; builds now free the global struct <b>after</b> they've finished using it.</li> <li>A trailing '/' on a path in @INC will no longer have an additional '/' appended.</li> <li>The &quot;:crlf&quot; layer now works when unread data doesn't fit into its own buffer. [perl #112244].</li> <li>ungetc() now handles UTF-8 encoded data. [perl #116322].</li> <li>A bug in the core typemap caused any C types that map to the T_BOOL core typemap entry to not be set, updated, or modified when the T_BOOL variable was used in an OUTPUT: section with an exception for RETVAL. T_BOOL in an INPUT: section was not affected. Using a T_BOOL return type for an XSUB (RETVAL) was not affected. A side effect of fixing this bug is, if a T_BOOL is specified in the OUTPUT: section (which previous did nothing to the SV), and a read only SV (literal) is passed to the XSUB, croaks like &quot;Modification of a read-only value attempted&quot; will happen. [perl #115796]</li> <li>On many platforms, providing a directory name as the script name caused perl to do nothing and report success. It should now universally report an error and exit nonzero. [perl #61362]</li> <li>&quot;sort {undef} ...&quot; under fatal warnings no longer crashes. It had begun crashing in Perl v5.16.</li> <li>Stashes blessed into each other (&quot;bless \%Foo::, 'Bar'; bless \%Bar::, 'Foo'&quot;) no longer result in double frees. This bug started happening in Perl v5.16.</li> <li>Numerous memory leaks have been fixed, mostly involving fatal warnings and syntax errors.</li> <li>Some failed regular expression matches such as &quot;'f' =~ /../g&quot; were not resetting &quot;pos&quot;. Also, &quot;match-once&quot; patterns (&quot;m?...?g&quot;) failed to reset it, too, when invoked a second time [perl #23180].</li> <li>Several bugs involving &quot;local *ISA&quot; and &quot;local *Foo::&quot; causing stale MRO caches have been fixed.</li> <li>Defining a subroutine when its typeglob has been aliased no longer results in stale method caches. This bug was introduced in Perl v5.10.</li> <li>Localising a typeglob containing a subroutine when the typeglob's package has been deleted from its parent stash no longer produces an error. This bug was introduced in Perl v5.14.</li> <li>Under some circumstances, &quot;local *method=...&quot; would fail to reset method caches upon scope exit.</li> <li>&quot;/[.foo.]/&quot; is no longer an error, but produces a warning (as before) and is treated as &quot;/[.fo]/&quot; [perl #115818].</li> <li>&quot;goto $tied_var&quot; now calls FETCH before deciding what type of goto (subroutine or label) this is.</li> <li>Renaming packages through glob assignment (&quot;*Foo:: = *Bar::; *Bar:: = *Baz::&quot;) in combination with &quot;m?...?&quot; and &quot;reset&quot; no longer makes threaded builds crash.</li> <li>A number of bugs related to assigning a list to hash have been fixed. Many of these involve lists with repeated keys like &quot;(1, 1, 1, 1)&quot;.</li>
+</ul> <ul> <li>The expression &quot;scalar(%h = (1, 1, 1, 1))&quot; now returns 4, not 2.</li> <li>The return value of &quot;%h = (1, 1, 1)&quot; in list context was wrong. Previously this would return &quot;(1, undef, 1)&quot;, now it returns &quot;(1, undef)&quot;.</li> <li>Perl now issues the same warning on &quot;($s, %h) = (1, {})&quot; as it does for &quot;(%h) = ({})&quot;, &quot;Reference found where even-sized list expected&quot;.</li> <li>A number of additional edge cases in list assignment to hashes were corrected. For more details see commit 23b7025ebc.</li>
+</ul> 
+<ul> <li>Attributes applied to lexical variables no longer leak memory. [perl #114764]</li> <li>&quot;dump&quot;, &quot;goto&quot;, &quot;last&quot;, &quot;next&quot;, &quot;redo&quot; or &quot;require&quot; followed by a bareword (or version) and then an infix operator is no longer a syntax error. It used to be for those infix operators (like &quot;+&quot;) that have a different meaning where a term is expected. [perl #105924]</li> <li>&quot;require a::b . 1&quot; and &quot;require a::b + 1&quot; no longer produce erroneous ambiguity warnings. [perl #107002]</li> <li>Class method calls are now allowed on any string, and not just strings beginning with an alphanumeric character. [perl #105922]</li> <li>An empty pattern created with &quot;qr//&quot; used in &quot;m///&quot; no longer triggers the &quot;empty pattern reuses last pattern&quot; behaviour. [perl #96230]</li> <li>Tying a hash during iteration no longer results in a memory leak.</li> <li>Freeing a tied hash during iteration no longer results in a memory leak.</li> <li>List assignment to a tied array or hash that dies on STORE no longer results in a memory leak.</li> <li>If the hint hash (&quot;%^H&quot;) is tied, compile-time scope entry (which copies the hint hash) no longer leaks memory if FETCH dies. [perl #107000]</li> <li>Constant folding no longer inappropriately triggers the special &quot;split &quot; &quot;&quot; behaviour. [perl #94490]</li> <li>&quot;defined scalar(@array)&quot;, &quot;defined do { &amp;foo }&quot;, and similar constructs now treat the argument to &quot;defined&quot; as a simple scalar. [perl #97466]</li> <li>Running a custom debugging that defines no *DB::DB glob or provides a subroutine stub for &amp;DB::DB no longer results in a crash, but an error instead. [perl #114990]</li> <li>&quot;reset &quot;&quot;&quot; now matches its documentation. &quot;reset&quot; only resets &quot;m?...?&quot; patterns when called with no argument. An empty string for an argument now does nothing. (It used to be treated as no argument.) [perl #97958]</li> <li>&quot;printf&quot; with an argument returning an empty list no longer reads past the end of the stack, resulting in erratic behaviour. [perl #77094]</li> <li>&quot;--subname&quot; no longer produces erroneous ambiguity warnings. [perl #77240]</li> <li>&quot;v10&quot; is now allowed as a label or package name. This was inadvertently broken when v-strings were added in Perl v5.6. [perl #56880]</li> <li>&quot;length&quot;, &quot;pos&quot;, &quot;substr&quot; and &quot;sprintf&quot; could be confused by ties, overloading, references and typeglobs if the stringification of such changed the internal representation to or from UTF-8. [perl #114410]</li> <li>utf8::encode now calls FETCH and STORE on tied variables. utf8::decode now calls STORE (it was already calling FETCH).</li> <li>&quot;$tied =~ s/$non_utf8/$utf8/&quot; no longer loops infinitely if the tied variable returns a Latin-1 string, shared hash key scalar, or reference or typeglob that stringifies as ASCII or Latin-1. This was a regression from v5.12.</li> <li>&quot;s///&quot; without /e is now better at detecting when it needs to forego certain optimisations, fixing some buggy cases:</li>
+</ul> <ul> <li>Match variables in certain constructs (&quot;&amp;&amp;&quot;, &quot;||&quot;, &quot;..&quot; and others) in the replacement part; e.g., &quot;s/(.)/$l{$a||$1}/g&quot;. [perl #26986]</li> <li>Aliases to match variables in the replacement.</li> <li>$REGERROR or $REGMARK in the replacement. [perl #49190]</li> <li>An empty pattern (&quot;s//$foo/&quot;) that causes the last-successful pattern to be used, when that pattern contains code blocks that modify the variables in the replacement.</li>
+</ul> 
+<ul> <li>The taintedness of the replacement string no longer affects the taintedness of the return value of &quot;s///e&quot;.</li> <li>The $| autoflush variable is created on-the-fly when needed. If this happened (e.g., if it was mentioned in a module or eval) when the currently-selected filehandle was a typeglob with an empty IO slot, it used to crash. [perl #115206]</li> <li>Line numbers at the end of a string eval are no longer off by one. [perl #114658]</li> <li>@INC filters (subroutines returned by subroutines in @INC) that set $_ to a copy-on-write scalar no longer cause the parser to modify that string buffer in place.</li> <li>length($object) no longer returns the undefined value if the object has string overloading that returns undef. [perl #115260]</li> <li>The use of &quot;PL_stashcache&quot;, the stash name lookup cache for method calls, has been restored, <p>Commit da6b625f78f5f133 in August 2011 inadvertently broke the code that looks up values in &quot;PL_stashcache&quot;. As it's only a cache, quite correctly everything carried on working without it.</p> </li> <li>The error &quot;Can't localize through a reference&quot; had disappeared in v5.16.0 when &quot;local %$ref&quot; appeared on the last line of an lvalue subroutine. This error disappeared for &quot;\local %$ref&quot; in perl v5.8.1. It has now been restored.</li> <li>The parsing of here-docs has been improved significantly, fixing several parsing bugs and crashes and one memory leak, and correcting wrong subsequent line numbers under certain conditions.</li> <li>Inside an eval, the error message for an unterminated here-doc no longer has a newline in the middle of it [perl #70836].</li> <li>A substitution inside a substitution pattern (&quot;s/${s|||}//&quot;) no longer confuses the parser.</li> <li>It may be an odd place to allow comments, but &quot;s//&quot;&quot; # hello/e&quot; has always worked, <i>unless</i> there happens to be a null character before the first #. Now it works even in the presence of nulls.</li> <li>An invalid range in &quot;tr///&quot; or &quot;y///&quot; no longer results in a memory leak.</li> <li>String eval no longer treats a semicolon-delimited quote-like operator at the very end (&quot;eval 'q;;'&quot;) as a syntax error.</li> <li>&quot;warn {$_ =&gt; 1} + 1&quot; is no longer a syntax error. The parser used to get confused with certain list operators followed by an anonymous hash and then an infix operator that shares its form with a unary operator.</li> <li>&quot;(caller $n)[6]&quot; (which gives the text of the eval) used to return the actual parser buffer. Modifying it could result in crashes. Now it always returns a copy. The string returned no longer has &quot;\n;&quot; tacked on to the end. The returned text also includes here-doc bodies, which used to be omitted.</li> <li>The UTF-8 position cache is now reset when accessing magical variables, to avoid the string buffer and the UTF-8 position cache getting out of sync [perl #114410].</li> <li>Various cases of get magic being called twice for magical UTF-8 strings have been fixed.</li> <li>This code (when not in the presence of $&amp; etc)  <pre>    $_ = 'x' x 1_000_000;
     1 while /(.)/;
-</code></pre>
-<p> used to skip the buffer copy for performance reasons, but suffered from <code>$1</code> etc changing if the original string changed. That&#8217;s now been fixed. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Perl doesn&#8217;t use PerlIO anymore to report out of memory messages, as PerlIO might attempt to allocate more memory. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> In a regular expression, if something is quantified with <code>&quot;{n,m}&quot;</code> where <code>&quot;n &gt; m&quot;</code>, it can&#8217;t possibly match. Previously this was a fatal error, but now is merely a warning (and that something won&#8217;t match). [perl #82954]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> It used to be possible for formats defined in subroutines that have subsequently been undefined and redefined to close over variables in the wrong pad (the newly-defined enclosing sub), resulting in crashes or ``Bizarre copy&#8217;&#8216; errors. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Redefinition of XSUBs at run time could produce warnings with the wrong line number. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> The <code>%vd</code> sprintf format does not support version objects for alpha versions. It used to output the format itself (%vd) when passed an alpha version, and also emit an ``Invalid conversion in printf&#8217;&#8216; warning. It no longer does, but produces the empty string in the output. It also no longer leaks memory in this case. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>&quot;$obj-&gt;SUPER::method&quot;</code> calls in the main package could fail if the SUPER package had already been accessed by other means. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Stash aliasing (<code>&quot;*foo:: = *bar::&quot;</code>) no longer causes SUPER calls to ignore changes to methods or <code>@ISA</code> or use the wrong package. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Method calls on packages whose names end in ::SUPER are no longer treated as SUPER method calls, resulting in failure to find the method. Furthermore, defining subroutines in such packages no longer causes them to be found by SUPER method calls on the containing package [perl #114924]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>&quot;\w&quot;</code> now matches the code points U+200C (ZERO WIDTH NON-JOINER) and U+200D (ZERO WIDTH JOINER). <code>&quot;\W&quot;</code> no longer matches these. This change is because Unicode corrected their definition of what <code>&quot;\w&quot;</code> should match. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>&quot;dump LABEL&quot;</code> no longer leaks its label. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Constant folding no longer changes the behaviour of functions like <code>&quot;stat()&quot;</code> and <code>&quot;truncate()&quot;</code> that can take either filenames or handles. <code>&quot;stat 1 ? foo : bar&quot;</code> nows treats its argument as a file name (since it is an arbitrary expression), rather than the handle ``foo&#8217;&#8216;. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>&quot;truncate FOO, $len&quot;</code> no longer falls back to treating ``FOO&#8217;&#8216; as a file name if the filehandle has been deleted. This was broken in Perl v5.16.0. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Subroutine redefinitions after sub-to-glob and glob-to-glob assignments no longer cause double frees or panic messages. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>&quot;s///&quot;</code> now turns vstrings into plain strings when performing a substitution, even if the resulting string is the same (<code>&quot;s/a/a/&quot;</code>). </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Prototype mismatch warnings no longer erroneously treat constant subs as having no prototype when they actually have &quot;&quot;. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Constant subroutines and forward declarations no longer prevent prototype mismatch warnings from omitting the sub name. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>&quot;undef&quot;</code> on a subroutine now clears call checkers. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> The <code>&quot;ref&quot;</code> operator started leaking memory on blessed objects in Perl v5.16.0. This has been fixed [perl #114340]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>&quot;use&quot;</code> no longer tries to parse its arguments as a statement, making <code>&quot;use constant { () };&quot;</code> a syntax error [perl #114222]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> On debugging builds, ``uninitialized&#8217;&#8216; warnings inside formats no longer cause assertion failures. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> On debugging builds, subroutines nested inside formats no longer cause assertion failures [perl #78550]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Formats and <code>&quot;use&quot;</code> statements are now permitted inside formats. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>&quot;print $x&quot;</code> and <code>&quot;sub { print $x }-&gt;()&quot;</code> now always produce the same output. It was possible for the latter to refuse to close over <code>$x</code> if the variable was not active; e.g., if it was defined outside a currently-running named subroutine. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Similarly, <code>&quot;print $x&quot;</code> and <code>&quot;print eval &#8216;$x&#8217;&quot;</code> now produce the same output. This also allows ``my <code>$x</code> if 0&#8217;&#8216; variables to be seen in the debugger [perl #114018]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Formats called recursively no longer stomp on their own lexical variables, but each recursive call has its own set of lexicals. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Attempting to free an active format or the handle associated with it no longer results in a crash. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Format parsing no longer gets confused by braces, semicolons and low-precedence operators. It used to be possible to use braces as format delimiters (instead of <code>&quot;=&quot;</code> and <code>&quot;.&quot;</code>), but only sometimes. Semicolons and low-precedence operators in format argument lines no longer confuse the parser into ignoring the line&#8217;s return value. In format argument lines, braces can now be used for anonymous hashes, instead of being treated always as <code>&quot;do&quot;</code> blocks. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Formats can now be nested inside code blocks in regular expressions and other quoted constructs (<code>&quot;/(?{...})/&quot;</code> and <code>&quot;qq/${...}/&quot;</code>) [perl #114040]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Formats are no longer created after compilation errors. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Under debugging builds, the <code>-DA</code> command line option started crashing in Perl v5.16.0. It has been fixed [perl #114368]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> A potential deadlock scenario involving the premature termination of a pseudo- forked child in a Windows build with ithreads enabled has been fixed. This resolves the common problem of the <i>t/op/fork.t</i> test hanging on Windows [perl #88840]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> The code which generates errors from <code>&quot;require()&quot;</code> could potentially read one or two bytes before the start of the filename for filenames less than three bytes long and ending <code>&quot;/\.p?\z/&quot;</code>. This has now been fixed. Note that it could never have happened with module names given to <code>&quot;use()&quot;</code> or <code>&quot;require()&quot;</code> anyway. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> The handling of pathnames of modules given to <code>&quot;require()&quot;</code> has been made thread-safe on VMS. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Non-blocking sockets have been fixed on VMS. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Pod can now be nested in code inside a quoted construct outside of a string eval. This used to work only within string evals [perl #114040]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>&quot;goto &#8216;&#8216;&quot;</code> now looks for an empty label, producing the ``goto must have label&#8217;&#8216; error message, instead of exiting the program [perl #111794]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>&quot;goto &quot;\0&quot;&quot;</code> now dies with ``Can&#8217;t find label&#8217;&#8216; instead of ``goto must have label&#8217;&#8216;. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> The C function <code>&quot;hv_store&quot;</code> used to result in crashes when used on <code>&quot;%^H&quot;</code> [perl #111000]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> A call checker attached to a closure prototype via <code>&quot;cv_set_call_checker&quot;</code> is now copied to closures cloned from it. So <code>&quot;cv_set_call_checker&quot;</code> now works inside an attribute handler for a closure. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Writing to <code>$^N</code> used to have no effect. Now it croaks with ``Modification of a read-only value&#8217;&#8216; by default, but that can be overridden by a custom regular expression engine, as with <code>$1</code> [perl #112184]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>&quot;undef&quot;</code> on a control character glob (<code>&quot;undef *^H&quot;</code>) no longer emits an erroneous warning about ambiguity [perl #112456]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> For efficiency&#8217;s sake, many operators and built-in functions return the same scalar each time. Lvalue subroutines and subroutines in the CORE:: namespace were allowing this implementation detail to leak through. <code>&quot;print &amp;CORE::uc(&quot;a&quot;), &amp;CORE::uc(&quot;b&quot;)&quot;</code> used to print ``BB&#8217;&#8216;. The same thing would happen with an lvalue subroutine returning the return value of <code>&quot;uc&quot;</code>. Now the value is copied in such cases. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>&quot;method {}&quot;</code> syntax with an empty block or a block returning an empty list used to crash or use some random value left on the stack as its invocant. Now it produces an error. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>&quot;vec&quot;</code> now works with extremely large offsets (&gt;2 GB) [perl #111730]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Changes to overload settings now take effect immediately, as do changes to inheritance that affect overloading. They used to take effect only after <code>&quot;bless&quot;</code>. </p>
-<p> Objects that were created before a class had any overloading used to remain non-overloaded even if the class gained overloading through <code>&quot;use overload&quot;</code> or <code>@ISA</code> changes, and even after <code>&quot;bless&quot;</code>. This has been fixed [perl #112708]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Classes with overloading can now inherit fallback values. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Overloading was not respecting a fallback value of 0 if there were overloaded objects on both sides of an assignment operator like <code>&quot;+=&quot;</code> [perl #111856]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>&quot;pos&quot;</code> now croaks with hash and array arguments, instead of producing erroneous warnings. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>&quot;while(each %h)&quot;</code> now implies <code>&quot;while(defined($_ = each %h))&quot;</code>, like <code>&quot;readline&quot;</code> and <code>&quot;readdir&quot;</code>. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Subs in the CORE:: namespace no longer crash after <code>&quot;undef *_&quot;</code> when called with no argument list (<code>&amp;CORE::time</code> with no parentheses). </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>&quot;unpack&quot;</code> no longer produces the ``&#8216;/&#8216; must follow a numeric type in unpack&#8217;&#8216; error when it is the data that are at fault [perl #60204]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>&quot;join&quot;</code> and <code>&quot;@array&quot;</code> now call FETCH only once on a tied <code>$&quot;</code> [perl #8931]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Some subroutine calls generated by compiling core ops affected by a <code>&quot;CORE::GLOBAL&quot;</code> override had op checking performed twice. The checking is always idempotent for pure Perl code, but the double checking can matter when custom call checkers are involved. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> A race condition used to exist around fork that could cause a signal sent to the parent to be handled by both parent and child. Signals are now blocked briefly around fork to prevent this from happening [perl #82580]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> The implementation of code blocks in regular expressions, such as <code>&quot;(?{})&quot;</code> and <code>&quot;(??{})&quot;</code>, has been heavily reworked to eliminate a whole slew of bugs. The main user-visible changes are: </p>
- </dd>
-<dl>
-
-<dl>
-<dt>&bull;</dt>
-<dd> <p> Code blocks within patterns are now parsed in the same pass as the surrounding code; in particular it is no longer necessary to have balanced braces: this now works: </p>
-<pre><code>    /(?{ $x='{' })/
-</code></pre>
-<p> This means that this error message is no longer generated: </p>
-<pre><code>    Sequence (?{...}) not terminated or not {}-balanced in regex
-</code></pre>
-<p> but a new error may be seen: </p>
-<pre><code>    Sequence (?{...}) not terminated with ')'
-</code></pre>
-<p> In addition, literal code blocks within run-time patterns are only compiled once, at perl compile-time: </p>
-<pre><code>    for my $p (...) {
+    </pre> <p>used to skip the buffer copy for performance reasons, but suffered from $1 etc changing if the original string changed. That's now been fixed.</p> </li> <li>Perl doesn't use PerlIO anymore to report out of memory messages, as PerlIO might attempt to allocate more memory.</li> <li>In a regular expression, if something is quantified with &quot;{n,m}&quot; where &quot;n &gt; m&quot;, it can't possibly match. Previously this was a fatal error, but now is merely a warning (and that something won't match). [perl #82954].</li> <li>It used to be possible for formats defined in subroutines that have subsequently been undefined and redefined to close over variables in the wrong pad (the newly-defined enclosing sub), resulting in crashes or &quot;Bizarre copy&quot; errors.</li> <li>Redefinition of XSUBs at run time could produce warnings with the wrong line number.</li> <li>The %vd sprintf format does not support version objects for alpha versions. It used to output the format itself (%vd) when passed an alpha version, and also emit an &quot;Invalid conversion in printf&quot; warning. It no longer does, but produces the empty string in the output. It also no longer leaks memory in this case.</li> <li>&quot;$obj-&gt;SUPER::method&quot; calls in the main package could fail if the SUPER package had already been accessed by other means.</li> <li>Stash aliasing (&quot;*foo:: = *bar::&quot;) no longer causes SUPER calls to ignore changes to methods or @ISA or use the wrong package.</li> <li>Method calls on packages whose names end in ::SUPER are no longer treated as SUPER method calls, resulting in failure to find the method. Furthermore, defining subroutines in such packages no longer causes them to be found by SUPER method calls on the containing package [perl #114924].</li> <li>&quot;\w&quot; now matches the code points U+200C (ZERO WIDTH NON-JOINER) and U+200D (ZERO WIDTH JOINER). &quot;\W&quot; no longer matches these. This change is because Unicode corrected their definition of what &quot;\w&quot; should match.</li> <li>&quot;dump LABEL&quot; no longer leaks its label.</li> <li>Constant folding no longer changes the behaviour of functions like stat() and truncate() that can take either filenames or handles. &quot;stat 1 ? foo : bar&quot; nows treats its argument as a file name (since it is an arbitrary expression), rather than the handle &quot;foo&quot;.</li> <li>&quot;truncate FOO, $len&quot; no longer falls back to treating &quot;FOO&quot; as a file name if the filehandle has been deleted. This was broken in Perl v5.16.0.</li> <li>Subroutine redefinitions after sub-to-glob and glob-to-glob assignments no longer cause double frees or panic messages.</li> <li>&quot;s///&quot; now turns vstrings into plain strings when performing a substitution, even if the resulting string is the same (&quot;s/a/a/&quot;).</li> <li>Prototype mismatch warnings no longer erroneously treat constant subs as having no prototype when they actually have &quot;&quot;.</li> <li>Constant subroutines and forward declarations no longer prevent prototype mismatch warnings from omitting the sub name.</li> <li>&quot;undef&quot; on a subroutine now clears call checkers.</li> <li>The &quot;ref&quot; operator started leaking memory on blessed objects in Perl v5.16.0. This has been fixed [perl #114340].</li> <li>&quot;use&quot; no longer tries to parse its arguments as a statement, making &quot;use constant { () };&quot; a syntax error [perl #114222].</li> <li>On debugging builds, &quot;uninitialized&quot; warnings inside formats no longer cause assertion failures.</li> <li>On debugging builds, subroutines nested inside formats no longer cause assertion failures [perl #78550].</li> <li>Formats and &quot;use&quot; statements are now permitted inside formats.</li> <li>&quot;print $x&quot; and &quot;sub { print $x }-&gt;()&quot; now always produce the same output. It was possible for the latter to refuse to close over $x if the variable was not active; e.g., if it was defined outside a currently-running named subroutine.</li> <li>Similarly, &quot;print $x&quot; and &quot;print eval '$x'&quot; now produce the same output. This also allows &quot;my $x if 0&quot; variables to be seen in the debugger [perl #114018].</li> <li>Formats called recursively no longer stomp on their own lexical variables, but each recursive call has its own set of lexicals.</li> <li>Attempting to free an active format or the handle associated with it no longer results in a crash.</li> <li>Format parsing no longer gets confused by braces, semicolons and low-precedence operators. It used to be possible to use braces as format delimiters (instead of &quot;=&quot; and &quot;.&quot;), but only sometimes. Semicolons and low-precedence operators in format argument lines no longer confuse the parser into ignoring the line's return value. In format argument lines, braces can now be used for anonymous hashes, instead of being treated always as &quot;do&quot; blocks.</li> <li>Formats can now be nested inside code blocks in regular expressions and other quoted constructs (&quot;/(?{...})/&quot; and &quot;qq/${...}/&quot;) [perl #114040].</li> <li>Formats are no longer created after compilation errors.</li> <li>Under debugging builds, the <b>-DA</b> command line option started crashing in Perl v5.16.0. It has been fixed [perl #114368].</li> <li>A potential deadlock scenario involving the premature termination of a pseudo- forked child in a Windows build with ithreads enabled has been fixed. This resolves the common problem of the <i>t/op/fork.t</i> test hanging on Windows [perl #88840].</li> <li>The code which generates errors from require() could potentially read one or two bytes before the start of the filename for filenames less than three bytes long and ending &quot;/\.p?\z/&quot;. This has now been fixed. Note that it could never have happened with module names given to use() or require() anyway.</li> <li>The handling of pathnames of modules given to require() has been made thread-safe on VMS.</li> <li>Non-blocking sockets have been fixed on VMS.</li> <li>Pod can now be nested in code inside a quoted construct outside of a string eval. This used to work only within string evals [perl #114040].</li> <li>&quot;goto ''&quot; now looks for an empty label, producing the &quot;goto must have label&quot; error message, instead of exiting the program [perl #111794].</li> <li>&quot;goto &quot;\0&quot;&quot; now dies with &quot;Can't find label&quot; instead of &quot;goto must have label&quot;.</li> <li>The C function &quot;hv_store&quot; used to result in crashes when used on &quot;%^H&quot; [perl #111000].</li> <li>A call checker attached to a closure prototype via &quot;cv_set_call_checker&quot; is now copied to closures cloned from it. So &quot;cv_set_call_checker&quot; now works inside an attribute handler for a closure.</li> <li>Writing to $^N used to have no effect. Now it croaks with &quot;Modification of a read-only value&quot; by default, but that can be overridden by a custom regular expression engine, as with $1 [perl #112184].</li> <li>&quot;undef&quot; on a control character glob (&quot;undef *^H&quot;) no longer emits an erroneous warning about ambiguity [perl #112456].</li> <li>For efficiency's sake, many operators and built-in functions return the same scalar each time. Lvalue subroutines and subroutines in the CORE:: namespace were allowing this implementation detail to leak through. &quot;print &amp;CORE::uc(&quot;a&quot;), &amp;CORE::uc(&quot;b&quot;)&quot; used to print &quot;BB&quot;. The same thing would happen with an lvalue subroutine returning the return value of &quot;uc&quot;. Now the value is copied in such cases.</li> <li>&quot;method {}&quot; syntax with an empty block or a block returning an empty list used to crash or use some random value left on the stack as its invocant. Now it produces an error.</li> <li>&quot;vec&quot; now works with extremely large offsets (&gt;2 GB) [perl #111730].</li> <li>Changes to overload settings now take effect immediately, as do changes to inheritance that affect overloading. They used to take effect only after &quot;bless&quot;. <p>Objects that were created before a class had any overloading used to remain non-overloaded even if the class gained overloading through &quot;use overload&quot; or @ISA changes, and even after &quot;bless&quot;. This has been fixed [perl #112708].</p> </li> <li>Classes with overloading can now inherit fallback values.</li> <li>Overloading was not respecting a fallback value of 0 if there were overloaded objects on both sides of an assignment operator like &quot;+=&quot; [perl #111856].</li> <li>&quot;pos&quot; now croaks with hash and array arguments, instead of producing erroneous warnings.</li> <li>&quot;while(each %h)&quot; now implies &quot;while(defined($_ = each %h))&quot;, like &quot;readline&quot; and &quot;readdir&quot;.</li> <li>Subs in the CORE:: namespace no longer crash after &quot;undef *_&quot; when called with no argument list (&amp;CORE::time with no parentheses).</li> <li>&quot;unpack&quot; no longer produces the &quot;'/' must follow a numeric type in unpack&quot; error when it is the data that are at fault [perl #60204].</li> <li>&quot;join&quot; and &quot;@array&quot; now call FETCH only once on a tied $&quot; [perl #8931].</li> <li>Some subroutine calls generated by compiling core ops affected by a &quot;CORE::GLOBAL&quot; override had op checking performed twice. The checking is always idempotent for pure Perl code, but the double checking can matter when custom call checkers are involved.</li> <li>A race condition used to exist around fork that could cause a signal sent to the parent to be handled by both parent and child. Signals are now blocked briefly around fork to prevent this from happening [perl #82580].</li> <li>The implementation of code blocks in regular expressions, such as &quot;(?{})&quot; and &quot;(??{})&quot;, has been heavily reworked to eliminate a whole slew of bugs. The main user-visible changes are:</li>
+</ul> <ul> <li>Code blocks within patterns are now parsed in the same pass as the surrounding code; in particular it is no longer necessary to have balanced braces: this now works:  <pre>    /(?{  $x='{'  })/
+    </pre> <p>This means that this error message is no longer generated:</p>  <pre>    Sequence (?{...}) not terminated or not {}-balanced in regex
+    </pre> <p>but a new error may be seen:</p>  <pre>    Sequence (?{...}) not terminated with ')'
+    </pre> <p>In addition, literal code blocks within run-time patterns are only compiled once, at perl compile-time:</p>  <pre>    for my $p (...) {
         # this 'FOO' block of code is compiled once,
         # at the same time as the surrounding 'for' loop
         /$p{(?{FOO;})/;
     }
-</code></pre>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Lexical variables are now sane as regards scope, recursion and closure behavior. In particular, <code>&quot;/A(?{B})C/&quot;</code> behaves (from a closure viewpoint) exactly like <code>&quot;/A/ &amp;&amp; do { B } &amp;&amp; /C/&quot;</code>, while <code>&quot;qr/A(?{B})C/&quot;</code> is like <code>&quot;sub {/A/ &amp;&amp; do { B } &amp;&amp; /C/}&quot;</code>. So this code now works how you might expect, creating three regexes that match 0, 1, and 2: </p>
-<pre><code>    for my $i (0..2) {
+    </pre> </li> <li>Lexical variables are now sane as regards scope, recursion and closure behavior. In particular, &quot;/A(?{B})C/&quot; behaves (from a closure viewpoint) exactly like &quot;/A/ &amp;&amp; do { B } &amp;&amp; /C/&quot;, while &quot;qr/A(?{B})C/&quot; is like &quot;sub {/A/ &amp;&amp; do { B } &amp;&amp; /C/}&quot;. So this code now works how you might expect, creating three regexes that match 0, 1, and 2:  <pre>    for my $i (0..2) {
         push @r, qr/^(??{$i})$/;
     }
     &quot;1&quot; =~ $r[1]; # matches
-</code></pre>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> The <code>&quot;use re &#8216;eval&#8217;&quot;</code> pragma is now only required for code blocks defined at runtime; in particular in the following, the text of the <code>$r</code> pattern is still interpolated into the new pattern and recompiled, but the individual compiled code-blocks within <code>$r</code> are reused rather than being recompiled, and <code>&quot;use re &#8216;eval&#8217;&quot;</code> isn&#8217;t needed any more: </p>
-<pre><code>    my $r = qr/abc(?{....})def/;
+    </pre> </li> <li>The &quot;use re 'eval'&quot; pragma is now only required for code blocks defined at runtime; in particular in the following, the text of the $r pattern is still interpolated into the new pattern and recompiled, but the individual compiled code-blocks within $r are reused rather than being recompiled, and &quot;use re 'eval'&quot; isn't needed any more:  <pre>    my $r = qr/abc(?{....})def/;
     /xyz$r/;
-</code></pre>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Flow control operators no longer crash. Each code block runs in a new dynamic scope, so <code>&quot;next&quot;</code> etc. will not see any enclosing loops. <code>&quot;return&quot;</code> returns a value from the code block, not from any enclosing subroutine. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Perl normally caches the compilation of run-time patterns, and doesn&#8217;t recompile if the pattern hasn&#8217;t changed, but this is now disabled if required for the correct behavior of closures. For example: </p>
-<pre><code>    my $code = '(??{$x})';
+    </pre> </li> <li>Flow control operators no longer crash. Each code block runs in a new dynamic scope, so &quot;next&quot; etc. will not see any enclosing loops. &quot;return&quot; returns a value from the code block, not from any enclosing subroutine.</li> <li>Perl normally caches the compilation of run-time patterns, and doesn't recompile if the pattern hasn't changed, but this is now disabled if required for the correct behavior of closures. For example:  <pre>    my $code = '(??{$x})';
     for my $x (1..3) {
         # recompile to see fresh value of $x each time
         $x =~ /$code/;
     }
-</code></pre>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> The <code>&quot;/msix&quot;</code> and <code>&quot;(?msix)&quot;</code> etc. flags are now propagated into the return value from <code>&quot;(??{})&quot;</code>; this now works: </p>
-<pre><code>    &quot;AB&quot; =~ /a(??{'b'})/i;
-</code></pre>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Warnings and errors will appear to come from the surrounding code (or for run-time code blocks, from an eval) rather than from an <code>&quot;re_eval&quot;</code>: </p>
-<pre><code>    use re 'eval'; $c = '(?{ warn &quot;foo&quot; })'; /$c/;
+    </pre> </li> <li>The &quot;/msix&quot; and &quot;(?msix)&quot; etc. flags are now propagated into the return value from &quot;(??{})&quot;; this now works:  <pre>    &quot;AB&quot; =~ /a(??{'b'})/i;
+    </pre> </li> <li>Warnings and errors will appear to come from the surrounding code (or for run-time code blocks, from an eval) rather than from an &quot;re_eval&quot;:  <pre>    use re 'eval'; $c = '(?{ warn &quot;foo&quot; })'; /$c/;
     /(?{ warn &quot;foo&quot; })/;
-</code></pre>
-<p> formerly gave: </p>
-<pre><code>    foo at (re_eval 1) line 1.
+    </pre> <p>formerly gave:</p>  <pre>    foo at (re_eval 1) line 1.
     foo at (re_eval 2) line 1.
-</code></pre>
-<p> and now gives: </p>
-<pre><code>    foo at (eval 1) line 1.
+    </pre> <p>and now gives:</p>  <pre>    foo at (eval 1) line 1.
     foo at /some/prog line 2.
-</code></pre>
- </dd></dl>
-</dl>
-<dl>
-</dl>
-<dt>&bull;</dt>
-<dd> <p> Perl now can be recompiled to use any Unicode version. In v5.16, it worked on Unicodes 6.0 and 6.1, but there were various bugs if earlier releases were used; the older the release the more problems. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>&quot;vec&quot;</code> no longer produces ``uninitialized&#8217;&#8216; warnings in lvalue context [perl #9423]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> An optimization involving fixed strings in regular expressions could cause a severe performance penalty in edge cases. This has been fixed [perl #76546]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> In certain cases, including empty subpatterns within a regular expression (such as <code>&quot;(?:)&quot;</code> or <code>&quot;(?:|)&quot;</code>) could disable some optimizations. This has been fixed. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> The ``Can&#8217;t find an opnumber&#8217;&#8216; message that <code>&quot;prototype&quot;</code> produces when passed a string like ``CORE::nonexistent_keyword&#8217;&#8216; now passes UTF-8 and embedded NULs through unchanged [perl #97478]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>&quot;prototype&quot;</code> now treats magical variables like <code>$1</code> the same way as non-magical variables when checking for the CORE:: prefix, instead of treating them as subroutine names. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Under threaded perls, a runtime code block in a regular expression could corrupt the package name stored in the op tree, resulting in bad reads in <code>&quot;caller&quot;</code>, and possibly crashes [perl #113060]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Referencing a closure prototype (<code>&quot;\&amp;{$_[1]}&quot;</code> in an attribute handler for a closure) no longer results in a copy of the subroutine (or assertion failures on debugging builds). </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>&quot;eval &#8216;__PACKAGE__&#8216;&quot;</code> now returns the right answer on threaded builds if the current package has been assigned over (as in <code>&quot;*ThisPackage:: = *ThatPackage::&quot;</code>) [perl #78742]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> If a package is deleted by code that it calls, it is possible for <code>&quot;caller&quot;</code> to see a stack frame belonging to that deleted package. <code>&quot;caller&quot;</code> could crash if the stash&#8217;s memory address was reused for a scalar and a substitution was performed on the same scalar [perl #113486]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>&quot;UNIVERSAL::can&quot;</code> no longer treats its first argument differently depending on whether it is a string or number internally. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>&quot;open&quot;</code> with <code>&quot;&lt;&amp;&quot;</code> for the mode checks to see whether the third argument is a number, in determining whether to treat it as a file descriptor or a handle name. Magical variables like <code>$1</code> were always failing the numeric check and being treated as handle names. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>&quot;warn&quot;</code>&#8216;s handling of magical variables (<code>$1</code>, ties) has undergone several fixes. <code>&quot;FETCH&quot;</code> is only called once now on a tied argument or a tied <code>$@</code> [perl #97480]. Tied variables returning objects that stringify as &quot;&quot; are no longer ignored. A tied <code>$@</code> that happened to return a reference the <i>previous</i> time it was used is no longer ignored. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>&quot;warn &quot;&quot;&quot;</code> now treats <code>$@</code> with a number in it the same way, regardless of whether it happened via <code>&quot;$@=3&quot;</code> or <code>&quot;$@=&quot;3&quot;&quot;</code>. It used to ignore the former. Now it appends ``\t...caught&#8217;&#8216;, as it has always done with <code>&quot;$@=&quot;3&quot;&quot;</code>. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Numeric operators on magical variables (e.g., <code>&quot;$1 + 1&quot;</code>) used to use floating point operations even where integer operations were more appropriate, resulting in loss of accuracy on 64-bit platforms [perl #109542]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Unary negation no longer treats a string as a number if the string happened to be used as a number at some point. So, if <code>$x</code> contains the string ``dogs&#8217;&#8216;, <code>&quot;-$x&quot;</code> returns ``-dogs&#8217;&#8216; even if <code>&quot;$y=0+$x&quot;</code> has happened at some point. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> In Perl v5.14, <code>&quot;-&#8216;-10&#8217;&quot;</code> was fixed to return ``10&#8217;&#8216;, not ``+10&#8217;&#8216;. But magical variables (<code>$1</code>, ties) were not fixed till now [perl #57706]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Unary negation now treats strings consistently, regardless of the internal <code>&quot;UTF8&quot;</code> flag. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> A regression introduced in Perl v5.16.0 involving <code>&quot;tr/</code>SEARCHLIST <code>/</code>REPLACEMENTLIST <code>/&quot;</code> has been fixed. Only the first instance is supposed to be meaningful if a character appears more than once in <code>&quot;</code>SEARCHLIST <code>&quot;</code>. Under some circumstances, the final instance was overriding all earlier ones. [perl #113584] </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Regular expressions like <code>&quot;qr/\87/&quot;</code> previously silently inserted a NUL character, thus matching as if it had been written <code>&quot;qr/\00087/&quot;</code>. Now it matches as if it had been written as <code>&quot;qr/87/&quot;</code>, with a message that the sequence <code>&quot;\8&quot;</code> is unrecognized. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>&quot;__SUB__&quot;</code> now works in special blocks (<code>&quot;BEGIN&quot;</code>, <code>&quot;END&quot;</code>, etc.). </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Thread creation on Windows could theoretically result in a crash if done inside a <code>&quot;BEGIN&quot;</code> block. It still does not work properly, but it no longer crashes [perl #111610]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>&quot;\&amp;{&#8216;&#8216;}&quot;</code> (with the empty string) now autovivifies a stub like any other sub name, and no longer produces the ``Unable to create sub&#8217;&#8216; error [perl #94476]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> A regression introduced in v5.14.0 has been fixed, in which some calls to the <code>&quot;re&quot;</code> module would clobber <code>$_</code> [perl #113750]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>&quot;do FILE&quot;</code> now always either sets or clears <code>$@</code>, even when the file can&#8217;t be read. This ensures that testing <code>$@</code> first (as recommended by the documentation) always returns the correct result. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> The array iterator used for the <code>&quot;each @array&quot;</code> construct is now correctly reset when <code>@array</code> is cleared [perl #75596]. This happens, for example, when the array is globally assigned to, as in <code>&quot;@array = (...)&quot;</code>, but not when its <code>values</code> are assigned to. In terms of the XS API, it means that <code>&quot;av_clear()&quot;</code> will now reset the iterator. </p>
-<p> This mirrors the behaviour of the hash iterator when the hash is cleared. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>&quot;$class-&gt;can&quot;</code>, <code>&quot;$class-&gt;isa&quot;</code>, and <code>&quot;$class-&gt;DOES&quot;</code> now return correct results, regardless of whether that package referred to by <code>$class</code> exists [perl #47113]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Arriving signals no longer clear <code>$@</code> [perl #45173]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Allow <code>&quot;my ()&quot;</code> declarations with an empty variable list [perl #113554]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> During parsing, subs declared after errors no longer leave stubs [perl #113712]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Closures containing no string evals no longer hang on to their containing subroutines, allowing variables closed over by outer subroutines to be freed when the outer sub is freed, even if the inner sub still exists [perl #89544]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Duplication of in-memory filehandles by opening with a ``&lt;&amp;=&#8216;&#8216; or ``&gt;&amp;=&#8216;&#8216; mode stopped working properly in v5.16.0. It was causing the new handle to reference a different scalar variable. This has been fixed [perl #113764]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>&quot;qr//&quot;</code> expressions no longer crash with custom regular expression engines that do not set <code>&quot;offs&quot;</code> at regular expression compilation time [perl #112962]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>&quot;delete local&quot;</code> no longer crashes with certain magical arrays and hashes [perl #112966]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>&quot;local&quot;</code> on elements of certain magical arrays and hashes used not to arrange to have the element deleted on scope exit, even if the element did not exist before <code>&quot;local&quot;</code>. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>&quot;scalar(write)&quot;</code> no longer returns multiple items [perl #73690]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> String to floating point conversions no longer misparse certain strings under <code>&quot;use locale&quot;</code> [perl #109318]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>@INC</code> filters that die no longer leak memory [perl #92252]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> The implementations of overloaded operations are now called in the correct context. This allows, among other things, being able to properly override <code>&quot;&lt;&gt;&quot;</code> [perl #47119]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Specifying only the <code>&quot;fallback&quot;</code> key when calling <code>&quot;use overload&quot;</code> now behaves properly [perl #113010]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>&quot;sub foo { my $a = 0; while ($a) { ... } }&quot;</code> and <code>&quot;sub foo { while (0) { ... } }&quot;</code> now return the same thing [perl #73618]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> String negation now behaves the same under <code>&quot;use integer;&quot;</code> as it does without [perl #113012]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>&quot;chr&quot;</code> now returns the Unicode replacement character (U+FFFD) for -1, regardless of the internal representation. -1 used to wrap if the argument was tied or a string internally. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Using a <code>&quot;format&quot;</code> after its enclosing sub was freed could crash as of perl v5.12.0, if the format referenced lexical variables from the outer sub. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Using a <code>&quot;format&quot;</code> after its enclosing sub was undefined could crash as of perl v5.10.0, if the format referenced lexical variables from the outer sub. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Using a <code>&quot;format&quot;</code> defined inside a closure, which format references lexical variables from outside, never really worked unless the <code>&quot;write&quot;</code> call was directly inside the closure. In v5.10.0 it even started crashing. Now the copy of that closure nearest the top of the call stack is used to find those variables. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Formats that close over variables in special blocks no longer crash if a stub exists with the same name as the special block before the special block is compiled. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> The parser no longer gets confused, treating <code>&quot;eval foo ()&quot;</code> as a syntax error if preceded by <code>&quot;print;&quot;</code> [perl #16249]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> The return value of <code>&quot;syscall&quot;</code> is no longer truncated on 64-bit platforms [perl #113980]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Constant folding no longer causes <code>&quot;print 1 ? FOO : BAR&quot;</code> to print to the FOO handle [perl #78064]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>&quot;do subname&quot;</code> now calls the named subroutine and uses the file name it returns, instead of opening a file named ``subname&#8217;&#8216;. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Subroutines looked up by rv2cv check hooks (registered by XS modules) are now taken into consideration when determining whether <code>&quot;foo bar&quot;</code> should be the sub call <code>&quot;foo(bar)&quot;</code> or the method call <code>&quot;&quot;bar&quot;-&gt;foo&quot;</code>. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>&quot;CORE::foo::bar&quot;</code> is no longer treated specially, allowing global overrides to be called directly via <code>&quot;CORE::GLOBAL::uc(...)&quot;</code> [perl #113016]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Calling an undefined sub whose typeglob has been undefined now produces the customary ``Undefined subroutine called&#8217;&#8216; error, instead of ``Not a CODE reference&#8217;&#8216;. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Two bugs involving <code>@ISA</code> have been fixed. <code>&quot;*ISA = *glob_without_array&quot;</code> and <code>&quot;undef *ISA; @{*ISA}&quot;</code> would prevent future modifications to <code>@ISA</code> from updating the internal caches used to look up methods. The *glob_without_array case was a regression from Perl v5.12. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Regular expression optimisations sometimes caused <code>&quot;$&quot;</code> with <code>&quot;/m&quot;</code> to produce failed or incorrect matches [perl #114068]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>&quot;__SUB__&quot;</code> now works in a <code>&quot;sort&quot;</code> block when the enclosing subroutine is predeclared with <code>&quot;sub foo;&quot;</code> syntax [perl #113710]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Unicode properties only apply to Unicode code points, which leads to some subtleties when regular expressions are matched against above-Unicode code points. There is a warning generated to draw your attention to this. However, this warning was being generated inappropriately in some cases, such as when a program was being parsed. Non-Unicode matches such as <code>&quot;\w&quot;</code> and <code>&quot;[:word:]&quot;</code> should not generate the warning, as their definitions don&#8217;t limit them to apply to only Unicode code points. Now the message is only generated when matching against <code>&quot;\p{}&quot;</code> and <code>&quot;\P{}&quot;</code>. There remains a bug, [perl #114148], for the very few properties in Unicode that match just a single code point. The warning is not generated if they are matched against an above-Unicode code point. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Uninitialized warnings mentioning hash elements would only mention the element name if it was not in the first bucket of the hash, due to an off-by-one error. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> A regular expression optimizer bug could cause multiline ``^&#8216;&#8216; to behave incorrectly in the presence of line breaks, such that <code>&quot;&quot;/\n\n&quot; =~ m#\A(?:^/$)#im&quot;</code> would not match [perl #115242]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Failed <code>&quot;fork&quot;</code> in list context no longer corrupts the stack. <code>&quot;@a = (1, 2, fork, 3)&quot;</code> used to gobble up the 2 and assign <code>&quot;(1, undef, 3)&quot;</code> if the <code>&quot;fork&quot;</code> call failed. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Numerous memory leaks have been fixed, mostly involving tied variables that die, regular expression character classes and code blocks, and syntax errors. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Assigning a regular expression (<code>&quot;${qr//}&quot;</code>) to a variable that happens to hold a floating point number no longer causes assertion failures on debugging builds. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Assigning a regular expression to a scalar containing a number no longer causes subsequent numification to produce random numbers. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Assigning a regular expression to a magic variable no longer wipes away the magic. This was a regression from v5.10. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Assigning a regular expression to a blessed scalar no longer results in crashes. This was also a regression from v5.10. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Regular expression can now be assigned to tied hash and array elements with flattening into strings. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Numifying a regular expression no longer results in an uninitialized warning. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Negative array indices no longer cause EXISTS methods of tied variables to be ignored. This was a regression from v5.12. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Negative array indices no longer result in crashes on arrays tied to non-objects. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>&quot;$byte_overload .= $utf8&quot;</code> no longer results in doubly-encoded UTF-8 if the left-hand scalar happened to have produced a UTF-8 string the last time overloading was invoked. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>&quot;goto &amp;sub&quot;</code> now uses the current value of <code>@_</code>, instead of using the array the subroutine was originally called with. This means <code>&quot;local @_ = (...); goto &amp;sub&quot;</code> now works [perl #43077]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> If a debugger is invoked recursively, it no longer stomps on its own lexical variables. Formerly under recursion all calls would share the same set of lexical variables [perl #115742]. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <code>*_{ARRAY}</code> returned from a subroutine no longer spontaneously becomes empty. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> When using <code>&quot;say&quot;</code> to print to a tied filehandle, the value of <code>&quot;$\&quot;</code> is correctly localized, even if it was previously undef. [perl #119927] </p>
- </dd></dl>
-<h2>Known Problems</h2>
-<dl>
-<dt>&bull;</dt>
-<dd> <p> UTF8-flagged strings in <code>%ENV</code> on HP-UX 11.00 are buggy </p>
-<p> The interaction of UTF8-flagged strings and <code>%ENV</code> on HP-UX 11.00 is currently dodgy in some not-yet-fully-diagnosed way. Expect test failures in <i>t/op/magic.t</i>, followed by unknown behavior when storing wide characters in the environment. </p>
- </dd></dl>
-<h2>Obituary</h2>
-<p> Hojung Yoon (AMORETTE), 24, of Seoul, South Korea, went to his long rest on May 8, 2013 with llama figurine and autographed TIMTOADY card. He was a brilliant young Perl 5 &amp; 6 hacker and a devoted member of Seoul.pm. He programmed Perl, talked Perl, ate Perl, and loved Perl. We believe that he is still programming in Perl with his broken IBM laptop somewhere. He will be missed.  </p>
-<h2>Acknowledgements</h2>
-<p> Perl v5.18.0 represents approximately 12 months of development since Perl v5.16.0 and contains approximately 400,000 lines of changes across 2,100 files from 113 authors. </p>
-<p> Perl continues to flourish into its third decade thanks to a vibrant community of users and developers. The following people are known to have contributed the improvements that became Perl v5.18.0: </p>
-<p> Aaron Crane, Aaron Trevena, Abhijit Menon-Sen, Adrian M. Enache, Alan Haggai Alavi, Alexandr Ciornii, Andrew Tam, Andy Dougherty, Anton Nikishaev, Aristotle Pagaltzis, Augustina Blair, Bob Ernst, Brad Gilbert, Breno G. de Oliveira, Brian Carlson, Brian Fraser, Charlie Gonzalez, Chip Salzenberg, Chris &#8216;BinGOs&#8217; Williams, Christian Hansen, Colin Kuskie, Craig A. Berry, Dagfinn Ilmari Mannsåker, Daniel Dragan, Daniel Perrett, Darin McBride, Dave Rolsky, David Golden, David Leadbeater, David Mitchell, David Nicol, Dominic Hargreaves, E. Choroba, Eric Brine, Evan Miller, Father Chrysostomos, Florian Ragwitz, François Perrad, George Greer, Goro Fuji, H.Merijn Brand, Herbert Breunung, Hugo van der Sanden, Igor Zaytsev, James E Keenan, Jan Dubois, Jasmine Ahuja, Jerry D. Hedden, Jess Robinson, Jesse Luehrs, Joaquin Ferrero, Joel Berger, John Goodyear, John Peacock, Karen Etheridge, Karl Williamson, Karthik Rajagopalan, Kent Fredric, Leon Timmermans, Lucas Holt, Lukas Mai, Marcus Holland-Moritz, Markus Jansen, Martin Hasch, Matthew Horsfall, Max Maischein, Michael G Schwern, Michael Schroeder, Moritz Lenz, Nicholas Clark, Niko Tyni, Oleg Nesterov, Patrik Hägglund, Paul Green, Paul Johnson, Paul Marquess, Peter Martini, Rafael Garcia-Suarez, Reini Urban, Renee Baecker, Rhesa Rozendaal, Ricardo Signes, Robin Barker, Ronald J. Kimball, Ruslan Zakirov, Salvador Fandiño, Sawyer X, Scott Lanning, Sergey Alekseev, Shawn M Moore, Shirakata Kentaro, Shlomi Fish, Sisyphus, Smylers, Steffen Müller, Steve Hay, Steve Peters, Steven Schubiger, Sullivan Beck, Sven Strickroth, Sébastien Aperghis-Tramoni, Thomas Sibley, Tobias Leich, Tom Wyant, Tony Cook, Vadim Konovalov, Vincent Pit, Volker Schatz, Walt Mankowski, Yves Orton, Zefram. </p>
-<p> The list above is almost certainly incomplete as it is automatically generated from version control history. In particular, it does not include the names of the (very much appreciated) contributors who reported issues to the Perl bug tracker. </p>
-<p> Many of the changes included in this version originated in the CPAN modules included in Perl&#8217;s core. We&#8217;re grateful to the entire CPAN community for helping Perl to flourish. </p>
-<p> For a more complete list of all of Perl&#8217;s historical contributors, please see the <i></i><i>AUTHORS</i><i></i> file in the Perl source distribution.  </p>
-<h2>Reporting Bugs</h2>
-<p> If you find what you think is a bug, you might check the articles recently posted to the comp.lang.perl.misc newsgroup and the perl bug database at <a rel="nofollow" href="http://rt.perl.org/perlbug/">http://rt.perl.org/perlbug/</a> . There may also be information at <a rel="nofollow" href="http://www.perl.org/">http://www.perl.org/</a> , the Perl Home Page. </p>
-<p> If you believe you have an unreported bug, please run the perlbug program included with your release. Be sure to trim your bug down to a tiny but sufficient test case. Your bug report, along with the output of <code>&quot;perl -V&quot;</code>, will be sent off to perlbug [at] perl.org to be analysed by the Perl porting team. </p>
-<p> If the bug you are reporting has security implications, which make it inappropriate to send to a publicly archived mailing list, then please send it to perl5-security-report [at] perl.org. This points to a closed subscription unarchived mailing list, which includes all the core committers, who will be able to help assess the impact of issues, figure out a resolution, and help co-ordinate the release of patches to mitigate or fix the problem across all platforms on which Perl is supported. Please only use this address for security issues in the Perl core, not for modules independently distributed on CPAN.  </p>
-<h2>SEE ALSO</h2>
-<p> The <i>Changes</i> file for an explanation of how to view exhaustive details on what changed. </p>
-<p> The <i></i><i>INSTALL</i><i></i> file for how to build Perl. </p>
-<p> The <i></i><i>README</i><i></i> file for general stuff. </p>
-<p> The <i>Artistic</i> and <i>Copying</i> files for copyright information. </p>
+    </pre> </li>
+</ul> 
+<ul> <li>Perl now can be recompiled to use any Unicode version. In v5.16, it worked on Unicodes 6.0 and 6.1, but there were various bugs if earlier releases were used; the older the release the more problems.</li> <li>&quot;vec&quot; no longer produces &quot;uninitialized&quot; warnings in lvalue context [perl #9423].</li> <li>An optimization involving fixed strings in regular expressions could cause a severe performance penalty in edge cases. This has been fixed [perl #76546].</li> <li>In certain cases, including empty subpatterns within a regular expression (such as &quot;(?:)&quot; or &quot;(?:|)&quot;) could disable some optimizations. This has been fixed.</li> <li>The &quot;Can't find an opnumber&quot; message that &quot;prototype&quot; produces when passed a string like &quot;CORE::nonexistent_keyword&quot; now passes UTF-8 and embedded NULs through unchanged [perl #97478].</li> <li>&quot;prototype&quot; now treats magical variables like $1 the same way as non-magical variables when checking for the CORE:: prefix, instead of treating them as subroutine names.</li> <li>Under threaded perls, a runtime code block in a regular expression could corrupt the package name stored in the op tree, resulting in bad reads in &quot;caller&quot;, and possibly crashes [perl #113060].</li> <li>Referencing a closure prototype (&quot;\&amp;{$_[1]}&quot; in an attribute handler for a closure) no longer results in a copy of the subroutine (or assertion failures on debugging builds).</li> <li>&quot;eval '__PACKAGE__'&quot; now returns the right answer on threaded builds if the current package has been assigned over (as in &quot;*ThisPackage:: = *ThatPackage::&quot;) [perl #78742].</li> <li>If a package is deleted by code that it calls, it is possible for &quot;caller&quot; to see a stack frame belonging to that deleted package. &quot;caller&quot; could crash if the stash's memory address was reused for a scalar and a substitution was performed on the same scalar [perl #113486].</li> <li>&quot;UNIVERSAL::can&quot; no longer treats its first argument differently depending on whether it is a string or number internally.</li> <li>&quot;open&quot; with &quot;&lt;&amp;&quot; for the mode checks to see whether the third argument is a number, in determining whether to treat it as a file descriptor or a handle name. Magical variables like $1 were always failing the numeric check and being treated as handle names.</li> <li>&quot;warn&quot;'s handling of magical variables ($1, ties) has undergone several fixes. &quot;FETCH&quot; is only called once now on a tied argument or a tied $@ [perl #97480]. Tied variables returning objects that stringify as &quot;&quot; are no longer ignored. A tied $@ that happened to return a reference the <i>previous</i> time it was used is no longer ignored.</li> <li>&quot;warn &quot;&quot;&quot; now treats $@ with a number in it the same way, regardless of whether it happened via &quot;$@=3&quot; or &quot;$@=&quot;3&quot;&quot;. It used to ignore the former. Now it appends &quot;\t...caught&quot;, as it has always done with &quot;$@=&quot;3&quot;&quot;.</li> <li>Numeric operators on magical variables (e.g., &quot;$1 + 1&quot;) used to use floating point operations even where integer operations were more appropriate, resulting in loss of accuracy on 64-bit platforms [perl #109542].</li> <li>Unary negation no longer treats a string as a number if the string happened to be used as a number at some point. So, if $x contains the string &quot;dogs&quot;, &quot;-$x&quot; returns &quot;-dogs&quot; even if &quot;$y=0+$x&quot; has happened at some point.</li> <li>In Perl v5.14, &quot;-'-10'&quot; was fixed to return &quot;10&quot;, not &quot;+10&quot;. But magical variables ($1, ties) were not fixed till now [perl #57706].</li> <li>Unary negation now treats strings consistently, regardless of the internal &quot;UTF8&quot; flag.</li> <li>A regression introduced in Perl v5.16.0 involving &quot;tr/<i>SEARCHLIST</i>/<i>REPLACEMENTLIST</i>/&quot; has been fixed. Only the first instance is supposed to be meaningful if a character appears more than once in &quot;<i>SEARCHLIST</i>&quot;. Under some circumstances, the final instance was overriding all earlier ones. [perl #113584]</li> <li>Regular expressions like &quot;qr/\87/&quot; previously silently inserted a NUL character, thus matching as if it had been written &quot;qr/\00087/&quot;. Now it matches as if it had been written as &quot;qr/87/&quot;, with a message that the sequence &quot;\8&quot; is unrecognized.</li> <li>&quot;__SUB__&quot; now works in special blocks (&quot;BEGIN&quot;, &quot;END&quot;, etc.).</li> <li>Thread creation on Windows could theoretically result in a crash if done inside a &quot;BEGIN&quot; block. It still does not work properly, but it no longer crashes [perl #111610].</li> <li>&quot;\&amp;{''}&quot; (with the empty string) now autovivifies a stub like any other sub name, and no longer produces the &quot;Unable to create sub&quot; error [perl #94476].</li> <li>A regression introduced in v5.14.0 has been fixed, in which some calls to the &quot;re&quot; module would clobber $_ [perl #113750].</li> <li>&quot;do FILE&quot; now always either sets or clears $@, even when the file can't be read. This ensures that testing $@ first (as recommended by the documentation) always returns the correct result.</li> <li>The array iterator used for the &quot;each @array&quot; construct is now correctly reset when @array is cleared [perl #75596]. This happens, for example, when the array is globally assigned to, as in &quot;@array = (...)&quot;, but not when its <b>values</b> are assigned to. In terms of the XS API, it means that av_clear() will now reset the iterator. <p>This mirrors the behaviour of the hash iterator when the hash is cleared.</p> </li> <li>&quot;$class-&gt;can&quot;, &quot;$class-&gt;isa&quot;, and &quot;$class-&gt;DOES&quot; now return correct results, regardless of whether that package referred to by $class exists [perl #47113].</li> <li>Arriving signals no longer clear $@ [perl #45173].</li> <li>Allow &quot;my ()&quot; declarations with an empty variable list [perl #113554].</li> <li>During parsing, subs declared after errors no longer leave stubs [perl #113712].</li> <li>Closures containing no string evals no longer hang on to their containing subroutines, allowing variables closed over by outer subroutines to be freed when the outer sub is freed, even if the inner sub still exists [perl #89544].</li> <li>Duplication of in-memory filehandles by opening with a &quot;&lt;&amp;=&quot; or &quot;&gt;&amp;=&quot; mode stopped working properly in v5.16.0. It was causing the new handle to reference a different scalar variable. This has been fixed [perl #113764].</li> <li>&quot;qr//&quot; expressions no longer crash with custom regular expression engines that do not set &quot;offs&quot; at regular expression compilation time [perl #112962].</li> <li>&quot;delete local&quot; no longer crashes with certain magical arrays and hashes [perl #112966].</li> <li>&quot;local&quot; on elements of certain magical arrays and hashes used not to arrange to have the element deleted on scope exit, even if the element did not exist before &quot;local&quot;.</li> <li>scalar(write) no longer returns multiple items [perl #73690].</li> <li>String to floating point conversions no longer misparse certain strings under &quot;use locale&quot; [perl #109318].</li> <li>@INC filters that die no longer leak memory [perl #92252].</li> <li>The implementations of overloaded operations are now called in the correct context. This allows, among other things, being able to properly override &quot;&lt;&gt;&quot; [perl #47119].</li> <li>Specifying only the &quot;fallback&quot; key when calling &quot;use overload&quot; now behaves properly [perl #113010].</li> <li>&quot;sub foo { my $a = 0; while ($a) { ... } }&quot; and &quot;sub foo { while (0) { ... } }&quot; now return the same thing [perl #73618].</li> <li>String negation now behaves the same under &quot;use integer;&quot; as it does without [perl #113012].</li> <li>&quot;chr&quot; now returns the Unicode replacement character (U+FFFD) for -1, regardless of the internal representation. -1 used to wrap if the argument was tied or a string internally.</li> <li>Using a &quot;format&quot; after its enclosing sub was freed could crash as of perl v5.12.0, if the format referenced lexical variables from the outer sub.</li> <li>Using a &quot;format&quot; after its enclosing sub was undefined could crash as of perl v5.10.0, if the format referenced lexical variables from the outer sub.</li> <li>Using a &quot;format&quot; defined inside a closure, which format references lexical variables from outside, never really worked unless the &quot;write&quot; call was directly inside the closure. In v5.10.0 it even started crashing. Now the copy of that closure nearest the top of the call stack is used to find those variables.</li> <li>Formats that close over variables in special blocks no longer crash if a stub exists with the same name as the special block before the special block is compiled.</li> <li>The parser no longer gets confused, treating &quot;eval foo ()&quot; as a syntax error if preceded by &quot;print;&quot; [perl #16249].</li> <li>The return value of &quot;syscall&quot; is no longer truncated on 64-bit platforms [perl #113980].</li> <li>Constant folding no longer causes &quot;print 1 ? FOO : BAR&quot; to print to the FOO handle [perl #78064].</li> <li>&quot;do subname&quot; now calls the named subroutine and uses the file name it returns, instead of opening a file named &quot;subname&quot;.</li> <li>Subroutines looked up by rv2cv check hooks (registered by XS modules) are now taken into consideration when determining whether &quot;foo bar&quot; should be the sub call foo(bar) or the method call &quot;&quot;bar&quot;-&gt;foo&quot;.</li> <li>&quot;CORE::foo::bar&quot; is no longer treated specially, allowing global overrides to be called directly via CORE::GLOBAL::uc(...) [perl #113016].</li> <li>Calling an undefined sub whose typeglob has been undefined now produces the customary &quot;Undefined subroutine called&quot; error, instead of &quot;Not a CODE reference&quot;.</li> <li>Two bugs involving @ISA have been fixed. &quot;*ISA = *glob_without_array&quot; and &quot;undef *ISA; @{*ISA}&quot; would prevent future modifications to @ISA from updating the internal caches used to look up methods. The *glob_without_array case was a regression from Perl v5.12.</li> <li>Regular expression optimisations sometimes caused &quot;$&quot; with &quot;/m&quot; to produce failed or incorrect matches [perl #114068].</li> <li>&quot;__SUB__&quot; now works in a &quot;sort&quot; block when the enclosing subroutine is predeclared with &quot;sub foo;&quot; syntax [perl #113710].</li> <li>Unicode properties only apply to Unicode code points, which leads to some subtleties when regular expressions are matched against above-Unicode code points. There is a warning generated to draw your attention to this. However, this warning was being generated inappropriately in some cases, such as when a program was being parsed. Non-Unicode matches such as &quot;\w&quot; and &quot;[:word:]&quot; should not generate the warning, as their definitions don't limit them to apply to only Unicode code points. Now the message is only generated when matching against &quot;\p{}&quot; and &quot;\P{}&quot;. There remains a bug, [perl #114148], for the very few properties in Unicode that match just a single code point. The warning is not generated if they are matched against an above-Unicode code point.</li> <li>Uninitialized warnings mentioning hash elements would only mention the element name if it was not in the first bucket of the hash, due to an off-by-one error.</li> <li>A regular expression optimizer bug could cause multiline &quot;^&quot; to behave incorrectly in the presence of line breaks, such that &quot;&quot;/\n\n&quot; =~ m#\A(?:^/$)#im&quot; would not match [perl #115242].</li> <li>Failed &quot;fork&quot; in list context no longer corrupts the stack. &quot;@a = (1, 2, fork, 3)&quot; used to gobble up the 2 and assign &quot;(1, undef, 3)&quot; if the &quot;fork&quot; call failed.</li> <li>Numerous memory leaks have been fixed, mostly involving tied variables that die, regular expression character classes and code blocks, and syntax errors.</li> <li>Assigning a regular expression (&quot;${qr//}&quot;) to a variable that happens to hold a floating point number no longer causes assertion failures on debugging builds.</li> <li>Assigning a regular expression to a scalar containing a number no longer causes subsequent numification to produce random numbers.</li> <li>Assigning a regular expression to a magic variable no longer wipes away the magic. This was a regression from v5.10.</li> <li>Assigning a regular expression to a blessed scalar no longer results in crashes. This was also a regression from v5.10.</li> <li>Regular expression can now be assigned to tied hash and array elements with flattening into strings.</li> <li>Numifying a regular expression no longer results in an uninitialized warning.</li> <li>Negative array indices no longer cause EXISTS methods of tied variables to be ignored. This was a regression from v5.12.</li> <li>Negative array indices no longer result in crashes on arrays tied to non-objects.</li> <li>&quot;$byte_overload .= $utf8&quot; no longer results in doubly-encoded UTF-8 if the left-hand scalar happened to have produced a UTF-8 string the last time overloading was invoked.</li> <li>&quot;goto &amp;sub&quot; now uses the current value of @_, instead of using the array the subroutine was originally called with. This means &quot;local @_ = (...); goto &amp;sub&quot; now works [perl #43077].</li> <li>If a debugger is invoked recursively, it no longer stomps on its own lexical variables. Formerly under recursion all calls would share the same set of lexical variables [perl #115742].</li> <li>*_{ARRAY} returned from a subroutine no longer spontaneously becomes empty.</li> <li>When using &quot;say&quot; to print to a tied filehandle, the value of &quot;$\&quot; is correctly localized, even if it was previously undef. [perl #119927]</li>
+</ul> <h2>Known Problems</h2>
+<dl> 
+<dt>•</dt> 
+<dd>UTF8-flagged strings in %ENV on HP-UX 11.00 are buggy <p>The interaction of UTF8-flagged strings and %ENV on HP-UX 11.00 is currently dodgy in some not-yet-fully-diagnosed way. Expect test failures in <i>t/op/magic.t</i>, followed by unknown behavior when storing wide characters in the environment.</p> </dd>
+</dl> <h2>Obituary</h2>
+<p>Hojung Yoon (AMORETTE), 24, of Seoul, South Korea, went to his long rest on May 8, 2013 with llama figurine and autographed TIMTOADY card. He was a brilliant young Perl 5 &amp; 6 hacker and a devoted member of Seoul.pm. He programmed Perl, talked Perl, ate Perl, and loved Perl. We believe that he is still programming in Perl with his broken IBM laptop somewhere. He will be missed.</p> <h2>Acknowledgements</h2>
+<p>Perl v5.18.0 represents approximately 12 months of development since Perl v5.16.0 and contains approximately 400,000 lines of changes across 2,100 files from 113 authors.</p>
+<p>Perl continues to flourish into its third decade thanks to a vibrant community of users and developers. The following people are known to have contributed the improvements that became Perl v5.18.0:</p>
+<p>Aaron Crane, Aaron Trevena, Abhijit Menon-Sen, Adrian M. Enache, Alan Haggai Alavi, Alexandr Ciornii, Andrew Tam, Andy Dougherty, Anton Nikishaev, Aristotle Pagaltzis, Augustina Blair, Bob Ernst, Brad Gilbert, Breno G. de Oliveira, Brian Carlson, Brian Fraser, Charlie Gonzalez, Chip Salzenberg, Chris 'BinGOs' Williams, Christian Hansen, Colin Kuskie, Craig A. Berry, Dagfinn Ilmari Mannsåker, Daniel Dragan, Daniel Perrett, Darin McBride, Dave Rolsky, David Golden, David Leadbeater, David Mitchell, David Nicol, Dominic Hargreaves, E. Choroba, Eric Brine, Evan Miller, Father Chrysostomos, Florian Ragwitz, François Perrad, George Greer, Goro Fuji, H.Merijn Brand, Herbert Breunung, Hugo van der Sanden, Igor Zaytsev, James E Keenan, Jan Dubois, Jasmine Ahuja, Jerry D. Hedden, Jess Robinson, Jesse Luehrs, Joaquin Ferrero, Joel Berger, John Goodyear, John Peacock, Karen Etheridge, Karl Williamson, Karthik Rajagopalan, Kent Fredric, Leon Timmermans, Lucas Holt, Lukas Mai, Marcus Holland-Moritz, Markus Jansen, Martin Hasch, Matthew Horsfall, Max Maischein, Michael G Schwern, Michael Schroeder, Moritz Lenz, Nicholas Clark, Niko Tyni, Oleg Nesterov, Patrik Hägglund, Paul Green, Paul Johnson, Paul Marquess, Peter Martini, Rafael Garcia-Suarez, Reini Urban, Renee Baecker, Rhesa Rozendaal, Ricardo Signes, Robin Barker, Ronald J. Kimball, Ruslan Zakirov, Salvador Fandiño, Sawyer X, Scott Lanning, Sergey Alekseev, Shawn M Moore, Shirakata Kentaro, Shlomi Fish, Sisyphus, Smylers, Steffen Müller, Steve Hay, Steve Peters, Steven Schubiger, Sullivan Beck, Sven Strickroth, Sébastien Aperghis-Tramoni, Thomas Sibley, Tobias Leich, Tom Wyant, Tony Cook, Vadim Konovalov, Vincent Pit, Volker Schatz, Walt Mankowski, Yves Orton, Zefram.</p>
+<p>The list above is almost certainly incomplete as it is automatically generated from version control history. In particular, it does not include the names of the (very much appreciated) contributors who reported issues to the Perl bug tracker.</p>
+<p>Many of the changes included in this version originated in the CPAN modules included in Perl's core. We're grateful to the entire CPAN community for helping Perl to flourish.</p>
+<p>For a more complete list of all of Perl's historical contributors, please see the <i>AUTHORS</i> file in the Perl source distribution.</p> <h2>Reporting Bugs</h2>
+<p>If you find what you think is a bug, you might check the articles recently posted to the comp.lang.perl.misc newsgroup and the perl bug database at http://rt.perl.org/perlbug/ . There may also be information at http://www.perl.org/ , the Perl Home Page.</p>
+<p>If you believe you have an unreported bug, please run the perlbug program included with your release. Be sure to trim your bug down to a tiny but sufficient test case. Your bug report, along with the output of &quot;perl -V&quot;, will be sent off to perlbug@perl.org to be analysed by the Perl porting team.</p>
+<p>If the bug you are reporting has security implications, which make it inappropriate to send to a publicly archived mailing list, then please send it to perl5-security-report@perl.org. This points to a closed subscription unarchived mailing list, which includes all the core committers, who will be able to help assess the impact of issues, figure out a resolution, and help co-ordinate the release of patches to mitigate or fix the problem across all platforms on which Perl is supported. Please only use this address for security issues in the Perl core, not for modules independently distributed on CPAN.</p> <h2>SEE ALSO</h2>
+<p>The <i>Changes</i> file for an explanation of how to view exhaustive details on what changed.</p>
+<p>The <i>INSTALL</i> file for how to build Perl.</p>
+<p>The <i>README</i> file for general stuff.</p>
+<p>The <i>Artistic</i> and <i>Copying</i> files for copyright information.</p>

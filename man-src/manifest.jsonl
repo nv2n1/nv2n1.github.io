@@ -8950,16 +8950,16 @@
 {"id": 300003, "section": "1", "name": "perl5139delta", "url": "/docs/linux/man/1-perl5139delta/", "title": "perl5139delta(1)", "description": ""}
 {"id": 300004, "section": "1", "name": "perl5140delta", "url": "/docs/linux/man/1-perl5140delta/", "title": "perl5140delta(1)", "description": "perl5140delta – what is new for perl v5.14.0"}
 {"id": 300005, "section": "1", "name": "perl5141delta", "url": "/docs/linux/man/1-perl5141delta/", "title": "perl5141delta(1)", "description": "perl5141delta – what is new for perl v5.14.1"}
-{"id": 300006, "section": "1", "name": "perl5142delta", "url": "/docs/linux/man/1-perl5142delta/", "title": "perl5142delta(1)", "description": ""}
+{"id": 300006, "section": "1", "name": "perl5142delta", "url": "/docs/linux/man/1-perl5142delta/", "title": "perl5142delta(1)", "description": "perl5142delta – what is new for perl v5.14.2"}
 {"id": 300007, "section": "1", "name": "perl5143delta", "url": "/docs/linux/man/1-perl5143delta/", "title": "perl5143delta(1)", "description": "perl5143delta – what is new for perl v5.14.3"}
 {"id": 300008, "section": "1", "name": "perl5144delta", "url": "/docs/linux/man/1-perl5144delta/", "title": "perl5144delta(1)", "description": "perl5144delta – what is new for perl v5.14.4"}
 {"id": 300009, "section": "1", "name": "perl5160delta", "url": "/docs/linux/man/1-perl5160delta/", "title": "perl5160delta(1)", "description": "perl5160delta – what is new for perl v5.16.0"}
-{"id": 300010, "section": "1", "name": "perl5161delta", "url": "/docs/linux/man/1-perl5161delta/", "title": "perl5161delta(1)", "description": ""}
-{"id": 300011, "section": "1", "name": "perl5162delta", "url": "/docs/linux/man/1-perl5162delta/", "title": "perl5162delta(1)", "description": ""}
-{"id": 300012, "section": "1", "name": "perl5163delta", "url": "/docs/linux/man/1-perl5163delta/", "title": "perl5163delta(1)", "description": ""}
+{"id": 300010, "section": "1", "name": "perl5161delta", "url": "/docs/linux/man/1-perl5161delta/", "title": "perl5161delta(1)", "description": "perl5161delta – what is new for perl v5.16.1"}
+{"id": 300011, "section": "1", "name": "perl5162delta", "url": "/docs/linux/man/1-perl5162delta/", "title": "perl5162delta(1)", "description": "perl5162delta – what is new for perl v5.16.2"}
+{"id": 300012, "section": "1", "name": "perl5163delta", "url": "/docs/linux/man/1-perl5163delta/", "title": "perl5163delta(1)", "description": "perl5163delta – what is new for perl v5.16.3"}
 {"id": 300013, "section": "1", "name": "perl5180delta", "url": "/docs/linux/man/1-perl5180delta/", "title": "perl5180delta(1)", "description": "perl5180delta – what is new for perl v5.18.0"}
-{"id": 300014, "section": "1", "name": "perl5181delta", "url": "/docs/linux/man/1-perl5181delta/", "title": "perl5181delta(1)", "description": ""}
-{"id": 300015, "section": "1", "name": "perl5182delta", "url": "/docs/linux/man/1-perl5182delta/", "title": "perl5182delta(1)", "description": ""}
+{"id": 300014, "section": "1", "name": "perl5181delta", "url": "/docs/linux/man/1-perl5181delta/", "title": "perl5181delta(1)", "description": "perl5181delta – what is new for perl v5.18.1"}
+{"id": 300015, "section": "1", "name": "perl5182delta", "url": "/docs/linux/man/1-perl5182delta/", "title": "perl5182delta(1)", "description": "perl5182delta – what is new for perl v5.18.2"}
 {"id": 300016, "section": "1", "name": "perl5183delta", "url": "/docs/linux/man/1-perl5183delta/", "title": "perl5183delta(1)", "description": ""}
 {"id": 300017, "section": "1", "name": "perl5184delta", "url": "/docs/linux/man/1-perl5184delta/", "title": "perl5184delta(1)", "description": "perl5184delta – what is new for perl v5.18.4"}
 {"id": 300018, "section": "1", "name": "perl5200delta", "url": "/docs/linux/man/1-perl5200delta/", "title": "perl5200delta(1)", "description": "perl5200delta – what is new for perl v5.20.0"}
@@ -8970,20 +8970,20 @@
 {"id": 300023, "section": "1", "name": "perl5221delta", "url": "/docs/linux/man/1-perl5221delta/", "title": "perl5221delta(1)", "description": "perl5221delta – what is new for perl v5.22.1"}
 {"id": 300024, "section": "1", "name": "perl5222delta", "url": "/docs/linux/man/1-perl5222delta/", "title": "perl5222delta(1)", "description": "perl5222delta – what is new for perl v5.22.2"}
 {"id": 300025, "section": "1", "name": "perl5223delta", "url": "/docs/linux/man/1-perl5223delta/", "title": "perl5223delta(1)", "description": "perl5223delta – what is new for perl v5.22.3"}
-{"id": 300026, "section": "1", "name": "perl5224delta", "url": "/docs/linux/man/1-perl5224delta/", "title": "perl5224delta(1)", "description": ""}
+{"id": 300026, "section": "1", "name": "perl5224delta", "url": "/docs/linux/man/1-perl5224delta/", "title": "perl5224delta(1)", "description": "perl5224delta – what is new for perl v5.22.4"}
 {"id": 300027, "section": "1", "name": "perl5240delta", "url": "/docs/linux/man/1-perl5240delta/", "title": "perl5240delta(1)", "description": "perl5240delta – what is new for perl v5.24.0"}
 {"id": 300028, "section": "1", "name": "perl5241delta", "url": "/docs/linux/man/1-perl5241delta/", "title": "perl5241delta(1)", "description": "perl5241delta – what is new for perl v5.24.1"}
-{"id": 300029, "section": "1", "name": "perl5242delta", "url": "/docs/linux/man/1-perl5242delta/", "title": "perl5242delta(1)", "description": ""}
+{"id": 300029, "section": "1", "name": "perl5242delta", "url": "/docs/linux/man/1-perl5242delta/", "title": "perl5242delta(1)", "description": "perl5242delta – what is new for perl v5.24.2"}
 {"id": 300030, "section": "1", "name": "perl5243delta", "url": "/docs/linux/man/1-perl5243delta/", "title": "perl5243delta(1)", "description": "perl5243delta – what is new for perl v5.24.3"}
-{"id": 300031, "section": "1", "name": "perl5244delta", "url": "/docs/linux/man/1-perl5244delta/", "title": "perl5244delta(1)", "description": ""}
+{"id": 300031, "section": "1", "name": "perl5244delta", "url": "/docs/linux/man/1-perl5244delta/", "title": "perl5244delta(1)", "description": "perl5244delta – what is new for perl v5.24.4"}
 {"id": 300032, "section": "1", "name": "perl5260delta", "url": "/docs/linux/man/1-perl5260delta/", "title": "perl5260delta(1)", "description": "perl5260delta – what is new for perl v5.26.0"}
 {"id": 300033, "section": "1", "name": "perl5261delta", "url": "/docs/linux/man/1-perl5261delta/", "title": "perl5261delta(1)", "description": "perl5261delta – what is new for perl v5.26.1"}
 {"id": 300034, "section": "1", "name": "perl5262delta", "url": "/docs/linux/man/1-perl5262delta/", "title": "perl5262delta(1)", "description": "perl5262delta – what is new for perl v5.26.2"}
-{"id": 300035, "section": "1", "name": "perl5263delta", "url": "/docs/linux/man/1-perl5263delta/", "title": "perl5263delta(1)", "description": ""}
+{"id": 300035, "section": "1", "name": "perl5263delta", "url": "/docs/linux/man/1-perl5263delta/", "title": "perl5263delta(1)", "description": "perl5263delta – what is new for perl v5.26.3"}
 {"id": 300036, "section": "1", "name": "perl5280delta", "url": "/docs/linux/man/1-perl5280delta/", "title": "perl5280delta(1)", "description": "perl5280delta – what is new for perl v5.28.0"}
-{"id": 300037, "section": "1", "name": "perl5281delta", "url": "/docs/linux/man/1-perl5281delta/", "title": "perl5281delta(1)", "description": ""}
-{"id": 300038, "section": "1", "name": "perl5282delta", "url": "/docs/linux/man/1-perl5282delta/", "title": "perl5282delta(1)", "description": ""}
-{"id": 300039, "section": "1", "name": "perl5300delta", "url": "/docs/linux/man/1-perl5300delta/", "title": "perl5300delta(1)", "description": "perldelta – what is new for perl v5.30.0"}
+{"id": 300037, "section": "1", "name": "perl5281delta", "url": "/docs/linux/man/1-perl5281delta/", "title": "perl5281delta(1)", "description": "perl5281delta – what is new for perl v5.28.1"}
+{"id": 300038, "section": "1", "name": "perl5282delta", "url": "/docs/linux/man/1-perl5282delta/", "title": "perl5282delta(1)", "description": "perl5282delta – what is new for perl v5.28.2"}
+{"id": 300039, "section": "1", "name": "perl5300delta", "url": "/docs/linux/man/1-perl5300delta/", "title": "perl5300delta(1)", "description": "perl5300delta – what is new for perl v5.30.0"}
 {"id": 300040, "section": "1", "name": "perl561delta", "url": "/docs/linux/man/1-perl561delta/", "title": "perl561delta(1)", "description": "perl561delta – what's new for perl v5.6.1"}
 {"id": 300041, "section": "1", "name": "perl56delta", "url": "/docs/linux/man/1-perl56delta/", "title": "perl56delta(1)", "description": "perl56delta – what's new for perl v5.6.0"}
 {"id": 300042, "section": "1", "name": "perl570delta", "url": "/docs/linux/man/1-perl570delta/", "title": "perl570delta(1)", "description": "perl570delta – what's new for perl v5.7.0"}
