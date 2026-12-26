@@ -4,38 +4,16 @@ name: "mongoc_collection_rename"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-mongoc_collection_rename/"
-description: "mongoc_collection_rename() – This function is a helper to rename an existing collection on a MongoDB server. The name of the collection will also be updated internally so it is safe to continue usi..."
+description: "mongoc_collection_rename – For more information, see mongoc_collection_rename_with_opts()."
 ---
 
-<p>mongoc_collection_rename() &#8211; This function is a helper to rename an existing collection on a MongoDB server. The name of the collection will also be updated internally so it is safe to continue using this collection after the rename. Additional operations will occur on renamed collection.</p>
-<h2>Synopsis</h2>
-<pre>bool
+<pre><code>bool
 mongoc_collection_rename (mongoc_collection_t *collection,
- const char *new_db,
- const char *new_name,
- bool drop_target_before_rename,
- bson_error_t *error);</pre>
-<h2>Parameters</h2>
-<dl COMPACT>
-<dt><code>collection</code></dt>
-<dd>A <code>mongoc_collection_t</code> \&amp;.</dd></dl>
-<dl COMPACT>
-<dt><code>new_db</code></dt>
-<dd>The name of the new database.</dd></dl>
-<dl COMPACT>
-<dt><code>new_name</code></dt>
-<dd>The new name for the collection.</dd></dl>
-<dl COMPACT>
-<dt><code>drop_target_before_rename</code></dt>
-<dd>If an existing collection matches the new name, drop it before the rename.</dd></dl>
-<dl COMPACT>
-<dt><code>error</code></dt>
-<dd>An optional location for a <code>bson_error_t</code> or <code>NULL</code> \&amp;.</dd></dl>
-<h2>Description</h2>
-<p>This function is a helper to rename an existing collection on a MongoDB server. The name of the collection will also be updated internally so it is safe to continue using this collection after the rename. Additional operations will occur on renamed collection. </p>
-<h2>Errors</h2>
-<p>Errors are propagated via the <code>error</code> parameter. </p>
-<h2>Returns</h2>
-<p>true if the command executed successfully, otherwise false and error is set. </p>
-<h2>Colophon</h2>
-<p>This page is part of MongoDB C Driver. Please report any bugs at <a rel="nofollow" href="https://jira.mongodb.org/browse/CDRIVER.">https://jira.mongodb.org/browse/CDRIVER.</a></p>
+                          const char *new_db,
+                          const char *new_name,
+                          bool drop_target_before_rename,
+                          bson_error_t *error);</code></pre><h2>PARAMETERS</h2> <ul> <li><b>collection</b>: A mongoc_collection_t.</li> <li><b>new_db</b>: The name of the new database.</li> <li><b>new_name</b>: The new name for the collection.</li> <li><b>drop_target_before_rename</b>: If an existing collection matches the new name, drop it before the rename.</li> <li><b>error</b>: An optional location for a bson_error_t or <b>NULL</b>.</li>
+</ul><h2>DESCRIPTION</h2>
+<p>For more information, see mongoc_collection_rename_with_opts(). This function is a thin wrapper, passing <b>NULL</b> in as <b>bson_t</b> &lt;https://www.mongoc.org/libbson/current/bson_t.html&gt; parameter.</p> <h2>Author</h2>
+<p>MongoDB, Inc</p> <h2>Copyright</h2>
+<p>2009-present, MongoDB, Inc.</p>

@@ -4,40 +4,20 @@ name: "mongoc_collection_insert"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-mongoc_collection_insert/"
-description: "mongoc_collection_insert() – This function shall insert document into collection."
+description: "mongoc_collection_insert – To pass additional options, use mongoc_collection_insert_one() or mongoc_collection_insert_many()."
 ---
 
-<p>mongoc_collection_insert() &#8211; This function shall insert document into collection.</p>
-<h2>Synopsis</h2>
-<pre>bool
+<pre><code>bool
 mongoc_collection_insert (mongoc_collection_t *collection,
- mongoc_insert_flags_t flags,
- const bson_t *document,
- const mongoc_write_concern_t *write_concern,
- bson_error_t *error);</pre>
-<h2>Parameters</h2>
-<dl COMPACT>
-<dt><code>collection</code></dt>
-<dd>A <code>mongoc_collection_t</code> \&amp;.</dd></dl>
-<dl COMPACT>
-<dt><code>flags</code></dt>
-<dd>A <code>mongoc_insert_flags_t</code> \&amp;.</dd></dl>
-<dl COMPACT>
-<dt><code>document</code></dt>
-<dd>A <code>bson_t</code> \&amp;.</dd></dl>
-<dl COMPACT>
-<dt><code>write_concern</code></dt>
-<dd>A <code>mongoc_write_concern_t</code> \&amp;.</dd></dl>
-<dl COMPACT>
-<dt><code>error</code></dt>
-<dd>An optional location for a <code>bson_error_t</code> or <code>NULL</code> \&amp;.</dd></dl>
-<h2>Description</h2>
-<p>This function shall insert <code>document</code> into <code>collection</code> \&amp;. </p>
-<p> If no <code>_id</code> element is found in <code>document</code> , then a <code>bson_oid_t</code> will be generated locally and added to the document. </p>
-<p> You can retrieve a generated <code>_id</code> from <code><a href="/docs/linux/man/3-mongoc_collection_get_last_error/">mongoc_collection_get_last_error</a>(3)</code> \&amp;. </p>
-<h2>Errors</h2>
-<p>Errors are propagated via the <code>error</code> parameter. </p>
-<h2>Returns</h2>
-<p>true if the document was successfully inserted, otherwise false and <code>error</code> is set. </p>
-<h2>Colophon</h2>
-<p>This page is part of MongoDB C Driver. Please report any bugs at <a rel="nofollow" href="https://jira.mongodb.org/browse/CDRIVER.">https://jira.mongodb.org/browse/CDRIVER.</a></p>
+                          mongoc_insert_flags_t flags,
+                          const bson_t *document,
+                          const mongoc_write_concern_t *write_concern,
+                          bson_error_t *error);</code></pre><h2>PARAMETERS</h2> <ul> <li><b>collection</b>: A mongoc_collection_t.</li> <li><b>flags</b>: A mongoc_insert_flags_t.</li> <li><b>document</b>: A <b>bson_t</b> &lt;https://www.mongoc.org/libbson/current/bson_t.html&gt;.</li> <li><b>write_concern</b>: A mongoc_write_concern_t.</li> <li><b>error</b>: An optional location for a bson_error_t or <b>NULL</b>.</li>
+</ul><h2>DESCRIPTION</h2>
+<p><b>Note:</b></p> <p>To pass additional options, use mongoc_collection_insert_one() or mongoc_collection_insert_many().</p><p>This function shall insert <b>document</b> into <b>collection</b>.</p>
+<p>If no <b>_id</b> element is found in <b>document</b>, then a <b>bson_oid_t</b> &lt;https://www.mongoc.org/libbson/current/bson_oid_t.html&gt; will be generated locally and added to the document. If you must know the inserted document's <b>_id</b>, generate it in your code and include it in the <b>document</b>. The <b>_id</b> you generate can be a <b>bson_oid_t</b> &lt;https://www.mongoc.org/libbson/current/bson_oid_t.html&gt; or any other non-array BSON type.</p> <h2>ERRORS</h2>
+<p>Errors are propagated via the <b>error</b> parameter.</p> <h2>RETURNS</h2>
+<p>Returns <b>true</b> if successful. Returns <b>false</b> and sets <b>error</b> if there are invalid arguments or a server or network error.</p>
+<p>A write concern timeout or write concern error is considered a failure.</p> <h2>Author</h2>
+<p>MongoDB, Inc</p> <h2>Copyright</h2>
+<p>2009-present, MongoDB, Inc.</p>
