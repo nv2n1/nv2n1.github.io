@@ -4,28 +4,15 @@ name: "mongoc_socket_new"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-mongoc_socket_new/"
-description: "mongoc_socket_new() – Creates a new mongoc_socket_t structure. This calls socket() underneath to create a network socket."
+description: "mongoc_socket_new – Creates a new mongoc_socket_t structure."
 ---
 
-<p>mongoc_socket_new() &#8211; Creates a new mongoc_socket_t structure. This calls socket() underneath to create a network socket.</p>
-<h2>Synopsis</h2>
-<pre>mongoc_socket_t *
+<pre><code>mongoc_socket_t *
 mongoc_socket_new (int domain,
- int type,
- int protocol);</pre>
-<h2>Parameters</h2>
-<dl COMPACT>
-<dt><code>domain</code></dt>
-<dd>An int containing the address family such as AF_INET.</dd></dl>
-<dl COMPACT>
-<dt><code>type</code></dt>
-<dd>An int containing the socket type such as SOCK_STREAM.</dd></dl>
-<dl COMPACT>
-<dt><code>protocol</code></dt>
-<dd>A protocol subset, typically 0.</dd></dl>
-<h2>Description</h2>
-<p>Creates a new <code>mongoc_socket_t</code> structure. This calls <code>socket(3)</code> underneath to create a network socket. </p>
-<h2>Returns</h2>
-<p>A new socket if successful, otherwise <code>NULL</code> and errno is set. The result should be freed with <code><a href="/docs/linux/man/3-mongoc_socket_destroy/">mongoc_socket_destroy</a>(3)</code> when no longer in use. </p>
-<h2>Colophon</h2>
-<p>This page is part of MongoDB C Driver. Please report any bugs at <a rel="nofollow" href="https://jira.mongodb.org/browse/CDRIVER.">https://jira.mongodb.org/browse/CDRIVER.</a></p>
+                   int type,
+                   int protocol);</code></pre><h2>PARAMETERS</h2> <ul> <li><b>domain</b>: An int containing the address family such as AF_INET.</li> <li><b>type</b>: An int containing the socket type such as SOCK_STREAM.</li> <li><b>protocol</b>: A protocol subset, typically 0.</li>
+</ul><h2>DESCRIPTION</h2>
+<p>Creates a new <b>mongoc_socket_t</b> structure. This calls <b>socket()</b> underneath to create a network socket.</p> <h2>RETURNS</h2>
+<p>A new socket if successful, otherwise <b>NULL</b> and errno is set. The result should be freed with mongoc_socket_destroy() when no longer in use.</p> <h2>Author</h2>
+<p>MongoDB, Inc</p> <h2>Copyright</h2>
+<p>2009-present, MongoDB, Inc.</p>

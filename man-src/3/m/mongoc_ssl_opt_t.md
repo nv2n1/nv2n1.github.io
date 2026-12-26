@@ -4,36 +4,29 @@ name: "mongoc_ssl_opt_t"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-mongoc_ssl_opt_t/"
-description: "mongoc_ssl_opt_t – typedef struct { const char *pem_file; const char *pem_pwd; const char *ca_file; const char *ca_dir; const char *crl_file; bool weak_cert_validation; void *padding [8]; } mongoc_..."
+description: "mongoc_ssl_opt_t – This structure is used to set the TLS options for a mongoc_client_t or mongoc_client_pool_t."
 ---
 
-<p>mongoc_ssl_opt_t &#8211; typedef struct {<br/>
-const char&nbsp;*pem_file;<br/>
-const char&nbsp;*pem_pwd;<br/>
-const char&nbsp;*ca_file;<br/>
-const char&nbsp;*ca_dir;<br/>
-const char&nbsp;*crl_file;<br/>
-bool&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;weak_cert_validation;<br/>
-void&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*padding&nbsp;[8]; } mongoc_ssl_opt_t;</p>
-<h2>Synopsis</h2>
-<pre>typedef struct
-{
- const char *pem_file;
- const char *pem_pwd;
- const char *ca_file;
- const char *ca_dir;
- const char *crl_file;
- bool weak_cert_validation;
- void *padding [8];
-} mongoc_ssl_opt_t;</pre>
-<h2>Description</h2>
-<p>This structure is used to set the SSL options for a <code>mongoc_client_t</code> or <code>mongoc_client_pool_t</code> \&amp;. </p>
-<p> Beginning in version 1.2.0, once a pool or client has any SSL options set, all connections use SSL, even if &quot;ssl=true&quot; is omitted from the MongoDB URI. Before, SSL options were ignored unless &quot;ssl=true&quot; was included in the URI. </p>
-<h2>See Also</h2>
-<dl COMPACT>
-<dt>\[bu]</dt>
-<dt>\[bu]</dt>
-<dd><code></dd></dl>
-<p> </code></p>
-<h2>Colophon</h2>
-<p>This page is part of MongoDB C Driver. Please report any bugs at <a rel="nofollow" href="https://jira.mongodb.org/browse/CDRIVER.">https://jira.mongodb.org/browse/CDRIVER.</a></p>
+<pre><code>typedef struct {
+   const char *pem_file;
+   const char *pem_pwd;
+   const char *ca_file;
+   const char *ca_dir;
+   const char *crl_file;
+   bool weak_cert_validation;
+   bool allow_invalid_hostname;
+   void *internal;
+   void *padding[6];
+} mongoc_ssl_opt_t;</code></pre><p>Note:</p><p>Though some API names include the term "ssl", the C driver only support TLS protocols, which supersede SSL.</p><h2>DESCRIPTION</h2>
+<p>This structure is used to set the TLS options for a mongoc_client_t or mongoc_client_pool_t.</p>
+<p>Beginning in version 1.2.0, once a pool or client has any TLS options set, all connections use TLS, even if <b>ssl=true</b> is omitted from the MongoDB URI. Before, TLS options were ignored unless <b>tls=true</b> was included in the URI.</p>
+<p>As of 1.4.0, the mongoc_client_pool_set_ssl_opts() and mongoc_client_set_ssl_opts() will not only shallow copy the struct, but will also copy the <b>const char*</b>. It is therefore no longer needed to make sure the values remain valid after setting them.</p>
+<p><b>See also:</b></p> <pre>Configuring TLS &lt;https://www.mongodb.com/docs/languages/c/c-driver/current/libmongoc/guides/configuring_tls/&gt;</pre>
+
+<pre>mongoc_client_set_ssl_opts()</pre>
+
+<pre>mongoc_client_pool_set_ssl_opts()</pre>
+
+<h2>Author</h2>
+<p>MongoDB, Inc</p> <h2>Copyright</h2>
+<p>2009-present, MongoDB, Inc.</p>
