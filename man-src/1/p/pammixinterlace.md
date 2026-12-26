@@ -8,27 +8,28 @@ url: "/docs/linux/man/1-pammixinterlace/"
 description: "pammixinterlace – mix adjacent lines to merge interlaced images"
 ---
 
-<p> pammixinterlace &#8211; mix adjacent lines to merge interlaced images</p>
-<h2>SYNOPSIS</h2>
-<p> <code>pammixinterlace</code> </p>
-<p> [<code>-filter=</code>{<code>linear</code>, <code>fir</code>, <code>ffmpeg</code>}] </p>
-<p> [<code>-adaptive</code>] </p>
-<p> [<i>infile</i>] </p>
-<h2>DESCRIPTION</h2>
-<p> This program is part of <code><a href="/docs/linux/man/1-netpbm/">Netpbm</a></code>(1) </p>
-<p> <code>pammixinterlace</code> is meant to operate on an image which is the interlacing of two images, where raster rows 0, 2, 4, etc. are from one image and rows 1, 3, 5, etc. are from another. (See below for why you might expect to encounter such an image). </p>
-<p> <code>pammixinterlace</code> makes each row of the output a mixture of the corresponding row of the input and its two neighbors. It uses half of the main row and a quarter each of the two neighbor rows. </p>
-<p> This can be useful if the image is a video capture from an interlaced video source. In that case, each row shows the subject 1/60 second before or after the two rows that surround it. If the subject is moving, this can detract from the quality of the image. </p>
-<p> In video data streams, you often find each frame contains only half the rows of the image &#8212; the odd half or the even half. The displayer of the stream displays the rows in their proper positions on a CRT as they come in. When you display the rows in this order, the CRT has less flicker because a particular area of the screen gets refreshed twice as often. In the process of capturing such a stream, computers often generate the interlaced image of the type that <code>pammixinterlace</code> works with. But this interlaced image, when displayed on a CRT, does not look the same as if a displayer were rendering the stream directly on a CRT as it arrived, because of the timing of when the various pixels get drawn and subsequently fade. That&#8217;s why you need something like <code>pammixinterlace</code>. </p>
-<p> You may prefer the effect of simply extracting one of two images. You can do that with <code>pamdeinterlace</code>. </p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-filter=</code>{<code>linear</code>,<code>fir</code>,<code>ffmpeg</code>}</dt>
-<dd> This option chooses between one of the three filtering mechanisms. <code>linear</code> is a linear-blend formula. <code>fir</code> is a size-5 FIR low-pass filter, and <code>ffmpeg</code> is a formula pulled from the documentation of the program <code>ffmpeg</code> . </dd>
-<p> The default is <code>fir</code>. </p>
-<dt><code>-adaptive</code></dt>
-<dd> This option turns on &quot;adaptive&quot; filtering mode. In this mode <code>pammixinterlace</code> modifies only pixels that are obviously part of a &quot;comb&quot; pattern. </dd>
+<p>pammixinterlace – mix adjacent lines to merge interlaced images</p>
+ <h2>SYNOPSIS</h2>
+<p>pammixinterlace</p><p>[-filter={linear, fir, ffmpeg}]</p><p>[-adaptive]</p><p>[infile]</p><h2>DESCRIPTION</h2>
+<p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
+<p><b>pammixinterlace</b> is meant to operate on an image which is the interlacing of two images, where raster rows 0, 2, 4, etc. are from one image and rows 1, 3, 5, etc. are from another. (See below for why you might expect to encounter such an image).</p>
+<p><b>pammixinterlace</b> makes each row of the output a mixture of the corresponding row of the input and its two neighbors. It uses half of the main row and a quarter each of the two neighbor rows.</p>
+<p>This can be useful if the image is a video capture from an interlaced video source. In that case, each row shows the subject 1/60 second before or after the two rows that surround it. If the subject is moving, this can detract from the quality of the image.</p>
+<p>In video data streams, you often find each frame contains only half the rows of the image -- the odd half or the even half. The displayer of the stream displays the rows in their proper positions on a CRT as they come in. When you display the rows in this order, the CRT has less flicker because a particular area of the screen gets refreshed twice as often. In the process of capturing such a stream, computers often generate the interlaced image of the type that <b>pammixinterlace</b> works with. But this interlaced image, when displayed on a CRT, does not look the same as if a displayer were rendering the stream directly on a CRT as it arrived, because of the timing of when the various pixels get drawn and subsequently fade. That's why you need something like <b>pammixinterlace</b>.</p>
+<p>You may prefer the effect of simply extracting one of two images. You can do that with <b>pamdeinterlace</b>.</p>
+
+ <h2>OPTIONS</h2>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pammixinterlace</b> recognizes the following command line options:</p>
+
+<dl> 
+<dt><b>-filter=</b>{<b>linear</b>,<b>fir</b>,<b>ffmpeg</b>}</dt> 
+<dd>This option chooses between one of the three filtering mechanisms. <b>linear</b> is a linear-blend formula. <b>fir</b> is a size-5 FIR low-pass filter, and <b>ffmpeg</b> is a formula pulled from the documentation of the program <a href="http://ffmpeg.mplayerhq.hu"><b>ffmpeg</b></a> . <p>The default is <b>fir</b>.</p>  </dd> 
+<dt><b>-adaptive</b></dt> 
+<dd>This option turns on &quot;adaptive&quot; filtering mode. In this mode <b>pammixinterlace</b> modifies only pixels that are obviously part of a &quot;comb&quot; pattern.     </dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-pamdeinterlace/">pamdeinterlace</a></b>(1), <b>pam</b>(1) <b>pnm</b>(1)</p> <h2>DOCUMENT SOURCE</h2>
+<p>This manual page was generated by the Netpbm tool 'makeman' from HTML source. The master documentation is at</p>
+<dl> 
+ 
+<dd><b>http://netpbm.sourceforge.net/doc/pammixinterlace.html</b></dd>
 </dl>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-pamdeinterlace/">pamdeinterlace</a></code>(1) , <code>pam</code>(1) </p>
-<p> <code>pnm</code>(1) </p>

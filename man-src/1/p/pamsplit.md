@@ -8,25 +8,32 @@ url: "/docs/linux/man/1-pamsplit/"
 description: "pamsplit – split a multi-image Netpbm file into single-image files"
 ---
 
-<p> pamsplit &#8211; split a multi-image Netpbm file into single-image files</p>
-<h2>SYNOPSIS</h2>
-<p> <code>pamsplit</code> </p>
-<p> [<i>netpbmfile</i> </p>
-<p> [<i> output_file_pattern</i>]] </p>
-<p> [<code>-padname=</code><i>n</i>] </p>
-<p> Minimum unique abbreviation of option is acceptable. You may use double hyphens instead of single hyphen to denote options. You may use white space in place of the equals sign to separate an option name from its value. </p>
-<h2>DESCRIPTION</h2>
-<p> This program is part of <code><a href="/docs/linux/man/1-netpbm/">Netpbm</a></code>(1) </p>
-<p> <code>pamsplit</code> reads a PNM or PAM stream as input. It copies each image in the input into a separate file, in the same format. </p>
-<p> <i>netpbmfile</i> is the file name of the input file, or <code>--</code> to indicate Standard Input. The default is Standard Input. </p>
-<p> <i>output_file_pattern</i> tells how to name the output files. It is the file name of the output file, except that the first occurrence of &#8216;%d&#8217; in it is replaced by the image sequence number in unpadded ASCII decimal, with the sequence starting at 0. If there is no &#8216;%d&#8217; in the pattern, <code>pamsplit</code> fails. </p>
-<p> The default output file pattern is &#8216;image%d&#8217;. </p>
-<p> The <code>-padname</code> option specifies to how many characters you want the image sequence number in the output file name padded with zeroes. <code>pamsplit</code> adds leading zeroes to the image sequence number to get up to at least that number of characters. This is just the number of characters in the sequence number part of the name. For example, <tt>pamsplit - outputfile%d.ppm -padname=3</tt> would yield output filenames <code>outputfile000.ppm</code>, <code>outputfile001.ppm</code>, etc. </p>
-<p> The default is no padding (equivalent to <code>-padname=0</code>). </p>
-<p> The <code>-padname</code> option was new in Netpbm 10.23 (July 2004). Before that, there was never any padding. </p>
-<p> Note that to do the reverse operation (combining multiple single-image Netpbm files into a multi-image one), there is no special Netpbm program. Just use <code>cat</code>. </p>
-<p> If you just want to find out basic information about the images in a stream, you can use <code>pamfile</code> on the stream. </p>
-<p> To extract images from a stream and generate a single stream containing them, use <code>pampick</code>. </p>
-<p> To run a program on each image in a stream without the hassle of temporary files, use <code>pamexec</code>. </p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-pamfile/">pamfile</a></code>(1) , <code><a href="/docs/linux/man/1-pampick/">pampick</a></code>(1) , <code><a href="/docs/linux/man/1-pampick/">pampick</a></code>(1) , <code>pnm</code>(1) , <code>pam</code>(1) , <code>cat</code> man page </p>
+<p>pamsplit – split a multi-image Netpbm file into single-image files</p>
+ <h2>SYNOPSIS</h2>
+<p>pamsplit</p><p>[netpbmfile</p><p>[ output_file_pattern]]</p><p>[-padname=n]</p><p>Minimum unique abbreviation of option is acceptable. You may use double hyphens instead of single hyphen to denote options. You may use white space in place of the equals sign to separate an option name from its value.</p><h2>DESCRIPTION</h2>
+<p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
+<p><b>pamsplit</b> reads a PNM or PAM stream as input. It copies each image in the input into a separate file, in the same format.</p>
+<p><i>netpbmfile</i> is the file name of the input file, or <b>-</b> to indicate Standard Input. The default is Standard Input.</p>
+<p><i>output_file_pattern</i> tells how to name the output files. It is the file name of the output file, except that the first occurrence of &quot;%d&quot; in it is replaced by the image sequence number in unpadded ASCII decimal, with the sequence starting at 0. If there is no &quot;%d&quot; in the pattern, <b>pamsplit</b> fails.</p>
+<p>The default output file pattern is &quot;image%d&quot;.</p>
+<p>The <b>-padname</b> option specifies how many characters you want the image sequence number in the output file name padded with zeroes. <b>pamsplit</b> adds leading zeroes to the image sequence number as needed to get up to at least that number of characters. This is just the number of characters in the sequence number part of the name. For example, pamsplit - outputfile%d.ppm -padname=3 would yield output filenames <b>outputfile000.ppm</b>, <b>outputfile001.ppm</b>, etc.</p>
+<p>Note that to do the reverse operation (combining multiple single-image Netpbm files into a multi-image one), there is no special Netpbm program. Just use <b>cat</b>.</p>
+<p>If you just want to find out basic information about the images in a stream, you can use <b>pamfile</b> on the stream.</p>
+<p>To extract images from a stream and generate a single stream containing them, use <b>pampick</b>.</p>
+<p>To run a program on each image in a stream without the hassle of temporary files, use <b>pamexec</b>.</p>
+
+ <h2>OPTIONS</h2>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pamsplit</b> recognizes the following command line option:</p>
+
+<dl> 
+<dt><b>-padname=</b><i>n</i></dt> 
+<dd>Specify the width (i.e. number of digits) of the image sequence number field in the filenames of the output files. The image sequence will be padded with leading zeroes to achieve the stated width. <p>The default is no padding (equivalent to <b>-padname=0</b>).</p> <p>The <b>-padname</b> option was new in Netpbm 10.23 (July 2004). Before that, there was never any padding.</p>    </dd>
+</dl> <h2>HISTORY</h2>
+<p><b>pamsplit</b> was new in Netpbm 9.5 (July 2000), as <b>pnmsplit</b>. In Netpbm 10.31 (December 2005), it gained the ability to split PAM files and was renamed.</p>
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-pamfile/">pamfile</a></b>(1), <b><a href="/docs/linux/man/1-pampick/">pampick</a></b>(1), <b><a href="/docs/linux/man/1-pamexec/">pamexec</a></b>(1), <b>pnm</b>(1), <b>pam</b>(1), <b>cat</b> man page</p> <h2>DOCUMENT SOURCE</h2>
+<p>This manual page was generated by the Netpbm tool 'makeman' from HTML source. The master documentation is at</p>
+<dl> 
+ 
+<dd><b>http://netpbm.sourceforge.net/doc/pamsplit.html</b></dd>
+</dl>

@@ -8,41 +8,42 @@ url: "/docs/linux/man/1-pamexec/"
 description: "pamexec – Execute a shell command on each image in a Netpbm image stream"
 ---
 
-<p> pamexec &#8211; Execute a shell command on each image in a Netpbm image stream</p>
-<h2>SYNOPSIS</h2>
-<p> <code>pamexec</code> </p>
-<p> [&#8216;<i>command</i>&#8216;] </p>
-<p> [<i>netpbmfile</i>] </p>
-<p> [<code>-check</code>] </p>
-<p> Minimum unique abbreviation of option is acceptable. You may use double hyphens instead of single hyphen to denote options. You may use white space in place of the equals sign to separate an option name from its value. </p>
-<h2>DESCRIPTION</h2>
-<p> This program is part of <code><a href="/docs/linux/man/1-netpbm/">Netpbm</a></code>(1) </p>
-<p> <code>pamexec</code> reads a Netpbm image stream as input. For each image, it runs a specified shell command and supplies the image to it as Standard Input (with a pipe). </p>
-<p> <i>netpbmfile</i> is the file name of the input file, or <code>--</code> to indicate Standard Input. The default is Standard Input. </p>
-<p> Many Netpbm programs understand multimage Netpbm streams themselves, so you don&#8217;t need to use <code>pamexec</code> to run the program on the images in the stream. Ideally, all Netpbm programs would have that capability, but multi-image streams are a relatively recent invention, so older Netpbm programs just process the first image in the stream and then stop. Even recently written Netpbm programs work that way, since the authors aren&#8217;t aware of the multi-image possibility. </p>
-<p> Another way to process a multi-image stream is to use <code>pamsplit</code> to explode it into multiple files, one image per file. You can then process those files. </p>
-<p> To run your command on a subset of the images in the stream, use <code>pampick</code> to select the desired images from the input stream and pipe the result to <code>pamexec</code>. </p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-check</code></dt>
-<dd> This causes <code>pamexec</code> to exit without processing any further images if the command has a nonzero exit status. </dd>
+<p>pamexec – Execute a shell command on each image in a Netpbm image stream</p>
+ <h2>SYNOPSIS</h2>
+<p>pamexec</p><p>["command"]</p><p>[netpbmfile]</p><p>[-check]</p><p>Minimum unique abbreviation of option is acceptable. You may use double hyphens instead of single hyphen to denote options. You may use white space in place of the equals sign to separate an option name from its value.</p><h2>DESCRIPTION</h2>
+<p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
+<p><b>pamexec</b> reads a Netpbm image stream as input. For each image, it runs a specified shell command and supplies the image to it as Standard Input (with a pipe).</p>
+<p><i>netpbmfile</i> is the file name of the input file, or <b>-</b> to indicate Standard Input. The default is Standard Input.</p>
+<p>Many Netpbm programs understand multimage Netpbm streams themselves, so you don't need to use <b>pamexec</b> to run the program on the images in the stream. Ideally, all Netpbm programs would have that capability, but multi-image streams are a relatively recent invention, so older Netpbm programs just process the first image in the stream and then stop. Even many recently written Netpbm programs work that way, since the authors aren't aware of the multi-image possibility.</p>
+<p>Another way to process a multi-image stream is to use <b>pamsplit</b> to explode it into multiple files, one image per file. You can then process those files.</p>
+<p>To run your command on a subset of the images in the stream, use <b>pampick</b> to select the desired images from the input stream and pipe the result to <b>pamexec</b>.</p>
+
+ <h2>OPTIONS</h2>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pamexec</b> recognizes the following command line option:</p>
+
+<dl> 
+<dt><b>-check</b></dt> 
+<dd>This causes <b>pamexec</b> to exit without processing any further images if the command has a nonzero exit status.    </dd>
+</dl> <h2>APPLICATIONS</h2>
+<p>To make an animated GIF movie:</p>
+
+<pre>    pamexec pamtogif myvideo.ppm | gifsicle --multifile &gt;myvideo.gif
+
+</pre>
+ <h2>LIMITATIONS</h2>
+<p><b>pamexec</b> assumes all commands consume all of Standard Input. If yours doesn't (perhaps it just exits when it's seen enough), <br/> you can buffer through a temporary file like this, which copies the <br/> first 3 lines of every image (the PPM header) to Standard Output:</p>
+
+<pre>    pamexec &quot;cat &gt;/tmp/x; head --lines=3 x&quot; myvideo.ppm  
+
+</pre>
+ <h2>HISTORY</h2>
+<p><b>pamexec</b> was new in Netpbm 10.56 (September 2011).</p>
+<p>Michael Pot wrote it, borrowing from <b>pamsplit</b>.</p>
+
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-pamfile/">pamfile</a></b>(1), <b><a href="/docs/linux/man/1-pampick/">pampick</a></b>(1), <b><a href="/docs/linux/man/1-pamsplit/">pamsplit</a></b>(1), <b>pnm</b>(1), <b>pam</b>(1), <b>cat</b> man page</p> <h2>DOCUMENT SOURCE</h2>
+<p>This manual page was generated by the Netpbm tool 'makeman' from HTML source. The master documentation is at</p>
+<dl> 
+ 
+<dd><b>http://netpbm.sourceforge.net/doc/pamexec.html</b></dd>
 </dl>
-<h2>APPLICATIONS</h2>
-<p> To make an animated GIF movie: </p>
-<pre>
-<tt>
-    pamexec pamtogif myvideo.ppm | gifsicle --multifile &gt;myvideo.gif
-</tt>
-</pre>
-<h2>LIMITATIONS</h2>
-<p> <code>pamexec</code> assumes all commands consume all of Standard Input. If yours doesn&#8217;t (perhaps it just exits when it&#8217;s seen enough), you can buffer through a temporary file like this: </p>
-<pre>
-<tt>
-    pamexec 'cat &gt;/tmp/x; head -3 x' myvideo.ppm  
-</tt>
-</pre>
-<h2>HISTORY</h2>
-<p> <code>pamexec</code> was new in Netpbm 10.56 (September 2011). </p>
-<p> Michael Pot wrote it, borrowing from <code>pamsplit</code>. </p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-pamfile/">pamfile</a></code>(1) , <code><a href="/docs/linux/man/1-pampick/">pampick</a></code>(1) , <code><a href="/docs/linux/man/1-pampick/">pampick</a></code>(1) , <code>pnm</code>(1) , <code>pam</code>(1) , <code>cat</code> man page </p>

@@ -5,31 +5,49 @@ name: "pamenlarge"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pamenlarge/"
-description: "pamenlarge – Enlarge a Netpbm image N times"
+description: "pamenlarge – Enlarge a Netpbm image N times by duplicating pixels"
 ---
 
-<p> pamenlarge &#8211; Enlarge a Netpbm image N times</p>
-<h2>SYNOPSIS</h2>
-<p> <code>pamenlarge</code> <i>N</i> [<i>pnmfile</i>] </p>
-<h2>DESCRIPTION</h2>
-<p> This program is part of <code><a href="/docs/linux/man/1-netpbm/">Netpbm</a></code>(1) </p>
-<p> <code>pamenlarge</code> reads a Netpbm image as input, replicates its pixels <i>N</i> times, and produces a Netpbm image as output. The output is the same type of image as the input. </p>
-<p> If you enlarge by a factor of 3 or more, you should probably add a <code>pnmsmooth</code> step; otherwise, you can see the original pixels in the resulting image. </p>
-<p> For PBM images, <code>pamenlarge</code> uses special fast algorithms for scale factors up to 10. For larger factors, it uses a simple but slow algorithm. As a result, you can often get a significantly faster scale by running <code>pamenlarge</code> multiple times. For example, enlarging by 3 and then by 5 is faster than enlarging once by 15. And because the algorithms are different for the different scale factors, some faster than others, the order matters too. For example, the following examples all produce the same output &#8212; an image 15 times bigger on edge than the input &#8212; but with at different spees, each being faster than the one before. </p>
-<pre>
-<tt>
-     $ pamenlarge 15 test.pbm
-     $ pamenlarge 5 test.pbm | pamenlarge 3
-     $ pamenlarge 3 test.pbm | pamenlarge 5
-</tt>
+<p>pamenlarge – Enlarge a Netpbm image N times by duplicating pixels</p>
+ <h2>SYNOPSIS</h2>
+<p>pamenlarge [-scale=integer] [-xscale=integer] [-yscale=integer] [filename]</p><p>pamenlarge N [pnmfile]</p><h2>DESCRIPTION</h2>
+<p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
+<p><b>pamenlarge</b> reads a Netpbm image as input, replicates its pixels <i>N</i> times, and produces a Netpbm image as output. The output is the same type of image as the input.</p>
+<p>If you enlarge by a factor of 3 or more, you should probably add a <b>pnmsmooth</b> step; otherwise, you can see the original pixels in the resulting image.</p>
+<p>For PBM images, <b>pamenlarge</b> uses special fast algorithms for scale factors up to 10. For larger factors, it uses a simple but slow algorithm. As a result, you can often get a significantly faster scale by running <b>pamenlarge</b> multiple times. For example, enlarging by 3 and then by 5 is faster than enlarging once by 15. And because the algorithms are different for the different scale factors, some faster than others, the order matters too. For example, the following examples all produce the same output -- an image 15 times bigger on edge than the input -- but at different speeds, each being faster than the one before.</p>
+
+<pre>     $ pamenlarge -scale=15 test.pbm
+     $ pamenlarge -scale=5 test.pbm | pamenlarge -scale=3
+     $ pamenlarge -scale=3 test.pbm | pamenlarge -scale=5
+
 </pre>
-<p> The special fast cases for factors up to 10 have existed since Release 10.50 (March 2010). The special cases for 1, 2, 3, and 5 go back to Release 10.41 (December 2007). Before 10.41, there are no special scale factors and PBM enlargement is significantly slower than today for all scale factors. </p>
-<p> <code>pamenlarge</code> can enlarge only by integer factors. The slower but more general <code>pamscale</code> can enlarge or reduce by arbitrary factors. <code>pamscale</code> allows you to enlarge by resampling, which gives you smoother enlargements. But it is much slower. </p>
-<p> <code>pamstretch</code> is another enlarging program that enlarges by integer factors. It does a simple kind of resampling that gives you a smoothed enlargement with less computational cost. </p>
-<p> <code>pbmreduce</code> can reduce by integer factors, but only for PBM images. </p>
-<h2>HISTORY</h2>
-<p> <code>pamenlarge</code> was new in Netpbm 10.25 (October 2004). It is designed as a replacement for <code>pnmenlarge</code> by Jef Poskanzer, which was in Pbmplus as far back as 1989. The major difference is that <code>pamenlarge</code> can enlarge PAM format images in addition to PNM. </p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-pbmreduce/">pbmreduce</a></code>(1) , <code><a href="/docs/linux/man/1-pamscale/">pamscale</a></code>(1) , <code><a href="/docs/linux/man/1-pamstretch/">pamstretch</a></code>(1) , <code><a href="/docs/linux/man/1-pbmpscale/">pbmpscale</a></code>(1) , <code><a href="/docs/linux/man/1-pnmsmooth/">pnmsmooth</a></code>(1) , <code>pnm</code>(1) </p>
-<h2>AUTHOR</h2>
-<p> Copyright (C) 1989 by Jef Poskanzer. </p>
+<p>The special fast cases for factors up to 10 have existed since Release 10.50 (March 2010). The special cases for 1, 2, 3, and 5 go back to Release 10.41 (December 2007). Before 10.41, there are no special scale factors and PBM enlargement is significantly slower than today for all scale factors.</p>
+<p><b>pamenlarge</b> can enlarge only by integer factors. The slower but more general <b>pamscale</b> can enlarge or reduce by arbitrary factors. <b>pamscale</b> allows you to enlarge by resampling, which gives you smoother enlargements. But it is much slower.</p>
+<p><b>pamstretch</b> is another enlarging program that enlarges by integer factors. It does a simple kind of resampling that gives you a smoothed enlargement with less computational cost.</p>
+<p><b>pbmreduce</b> can reduce by integer factors, but only for PBM images.</p>
+ <h2>ARGUMENTS</h2>
+<p>As with most Netpbm programs, you can give the input file name as an argument or omit that argument and have it come from Standard Input (and you can specify '-' for the argument to specify Standard Input explicitly).</p>
+<p>You can also specify the scale factor as an argument, for backward compatibility, but the preferred way to do that is with a <b>-scale</b> option, because it is easier to remember and read that way. The scale factor argument goes before the file name argument.</p>
+
+ <h2>OPTIONS</h2>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pamenlarge</b> recognizes the following command line options:</p>
+
+<dl> 
+<dt><b>-scale=</b><i>integer</i></dt> 
+ 
+<dt><b>-xscale=</b><i>integer</i></dt> 
+ 
+<dt><b>-yscale=</b><i>integer</i></dt> 
+<dd>These specify the scale factor. <b>-xscale</b> specifies the horizontal scale factor; <b>-yscale</b> specifies the vertical scale factor and <b>-scale</b> specifies both. <p>If you specify <b>-xscale</b> but not <b>-yscale</b>, <b>pamenlarge</b> does not scale vertically (i.e. the vertical scale factor is 1). The converse applies if you specify <b>-yscale</b> and not <b>-xscale</b>.</p> <p>You cannot specify <b>-scale</b> and also <b>-xscale</b> or <b>yscale</b>.</p> <p>You must specify at least one of these options, unless you use the deprecaated method of specifying the scale factor via argument.</p> <p>These options were all new in Netpbm 10.86 (March 2019). Before that, use the scale argument.</p>     </dd>
+</dl> <h2>HISTORY</h2>
+<p><b>pamenlarge</b> was new in Netpbm 10.25 (October 2004). It is designed as a replacement for <b>pnmenlarge</b> by Jef Poskanzer, which was in Pbmplus as far back as 1989. The major difference is that <b>pamenlarge</b> can enlarge PAM format images in addition to PNM.</p>
+
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-pbmreduce/">pbmreduce</a></b>(1), <b><a href="/docs/linux/man/1-pamscale/">pamscale</a></b>(1), <b><a href="/docs/linux/man/1-pamstretch/">pamstretch</a></b>(1), <b><a href="/docs/linux/man/1-pbmpscale/">pbmpscale</a></b>(1), <b><a href="/docs/linux/man/1-pnmsmooth/">pnmsmooth</a></b>(1), <b>pnm</b>(1)</p>
+ <h2>AUTHOR</h2>
+<p>Copyright (C) 1989 by Jef Poskanzer.</p> <h2>DOCUMENT SOURCE</h2>
+<p>This manual page was generated by the Netpbm tool 'makeman' from HTML source. The master documentation is at</p>
+<dl> 
+ 
+<dd><b>http://netpbm.sourceforge.net/doc/pamenlarge.html</b></dd>
+</dl>
