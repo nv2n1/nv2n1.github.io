@@ -8,40 +8,64 @@ url: "/docs/linux/man/3-memcached_servers_parse/"
 description: "memcached_servers_parse – libmemcached Documentation"
 ---
 
-<p> memcached_servers_parse &#8211; libmemcached Documentation</p>
-<h2>SYNOPSIS</h2>
-<p> #include &lt;libmemcached/memcached.h&gt;</p>
-<dl>
-<dt><code>memcached_server_instance_st</code></dt>
-<dt><code>memcached_server_list_st</code></dt>
-<dt><code>memcached_server_st</code></dt>
-<dt><code>const </code><i>memcached_server_instance_st</i> memcached_server_list(memcached_st<i>&nbsp;*ptr</i>)</dt>
-<dt><code>void memcached_server_list_free(</code><i>memcached_server_list_st</i><i>&nbsp;list</i>)</dt>
-<dt><i>memcached_server_list_st</i> memcached_server_list_append(<i>memcached_server_list_st</i><i>&nbsp;list</i>, const char<i>&nbsp;*hostname</i>, in_port_t<i>&nbsp;port</i>, memcached_return_t<i>&nbsp;*error</i>)</dt>
-<dt><code>uint32_t memcached_server_list_count(</code><i>memcached_server_list_st</i><i>&nbsp;list</i>)</dt>
-<dt><code>const char *memcached_server_error(</code><i>memcached_server_instance_st</i><i>&nbsp;instance</i>)</dt>
-<dt><code>void memcached_server_error_reset(</code><i>memcached_server_instance_st</i><i>&nbsp;list</i>)</dt>
-<dd>
-<p> Deprecated since version 0.39.</p>
-</dd><dt><code>void memcached_servers_parse()</code></dt>
-<dd>
-<p> Deprecated since version 0.39. </p>
-<p> Compile and link with -lmemcached</dd></dl>
-<h2>DESCRIPTION</h2>
-<p> <a href="/docs/linux/man/3-libmemcached/">libmemcached</a>(3) operates on a list of hosts which are stored in <i>memcached_server_st</i> structures. You should not modify these structures directly. Functions are provided to modify these structures (and more can be added, just ask!). </p>
-<p> <i>memcached_server_list()</i> is used to provide an array of all defined hosts. This was incorrectly documented as &quot;requiring free&quot; up till version 0.39. </p>
-<p> <i>memcached_server_list_free()</i> deallocates all memory associated with the array of <i>memcached_server_st</i> that you passed to it. </p>
-<p> <i>memcached_server_list_append()</i> adds a server to the end of a <i>memcached_server_st</i> array. On error null will be returned and the <code>memcached_return_t</code> pointer you passed into the function will be set with the appropriate error. If the value of port is zero, it is set to the default port of a memcached server. </p>
-<p> DEPRECATED <i>memcached_servers_parse()</i>, please see <code>memcached()</code> </p>
-<p> <i>memcached_server_error()</i> can be used to look at the text of the last error message sent by the server to to the client. </p>
-<p> Before version 0.39 theses functions used a memcache_server_st *. In 0.39 memcached_server_st * was aliased to <i>memcached_server_list_st</i>. This was done for a style reason to help clean up some concepts in the code.</p>
-<h2>RETURN</h2>
-<p> Varies, see particular functions.</p>
-<h2>HOME</h2>
-<p> To find out more information please check: <i><a rel="nofollow" href="http://libmemcached.org/">http://libmemcached.org/</a></i></p>
-<h2>SEE ALSO</h2>
-<p> <i><a href="/docs/linux/man/1-memcached/">memcached</a>(1)</i> <i><a href="/docs/linux/man/3-libmemcached/">libmemcached</a>(3)</i> <i><a href="/docs/linux/man/3-memcached_strerror/">memcached_strerror</a>(3)</i></p>
-<h2>AUTHOR</h2>
-<p> Brian Aker</p>
-<h2>COPYRIGHT</h2>
-<p> 2011-2013, Brian Aker DataDifferential, <a rel="nofollow" href="http://datadifferential.com/">http://datadifferential.com/</a> </p>
+<p>memcached_servers_parse – libmemcached Documentation</p> <h2>SYNOPSIS</h2>
+<dl> 
+<dt><b>#include &lt;libmemcached/memcached.h&gt;</b></dt> 
+<dd>Compile and link with -lmemcached</dd>
+</dl><dl> 
+<dt><b>typedef struct memcached_instance_st memcached_instance_st</b></dt> 
+
+</dl><dl> 
+<dt><b>typedef struct memcached_server_st memcached_server_st</b></dt> 
+
+</dl><dl> 
+<dt><b>typedef struct memcached_server_st *memcached_server_list_st</b></dt> 
+
+</dl><dl> 
+<dt><b>void memcached_server_list_free(memcached_server_list_st list)</b></dt> 
+
+</dl><dl> 
+<dt><b>Parameters</b></dt> 
+<dd><b>list</b> -- instance of initialized <b>memcached_server_list_st</b> object</dd>
+</dl><dl> 
+<dt><b>memcached_server_list_st memcached_server_list_append(memcached_server_list_st list, const char *hostname, in_port_t port, memcached_return_t &lt;#_CPPv418memcached_return_t&gt; *error)</b></dt> 
+
+</dl><dl> 
+<dt><b>Parameters</b></dt> 
+
+</dl><ul> <li><b>list</b> -- instance of an existing <b>memcached_server_list_st</b> or nullptr to create one</li> <li><b>hostname</b> -- the hostname or path to the socket, defaults to localhost if null</li> <li><b>port</b> -- the port to use, defaults to 11211 if 0</li> <li><b>error</b> -- pointer to store any <b>memcached_return_t</b> &lt;#_CPPv418memcached_return_t&gt; error indicating success</li>
+</ul><dl> 
+<dt><b>Returns</b></dt> 
+<dd>new instance of <b>memcached_server_list_st</b> on success or nullptr on failure</dd>
+</dl><dl> 
+<dt><b>uint32_t memcached_server_list_count(memcached_server_list_st list)</b></dt> 
+
+</dl><dl> 
+<dt><b>Parameters</b></dt> 
+<dd><b>list</b> -- instance of <b>memcached_server_list_st</b></dd> 
+<dt><b>Returns</b></dt> 
+<dd>count of servers in the list</dd>
+</dl><dl> 
+<dt><b>const char *memcached_server_error(const memcached_instance_st *instance)</b></dt> 
+
+</dl><dl> 
+<dt><b>Parameters</b></dt> 
+<dd><b>instance</b> -- pointer to an initialized <b>memcached_instance_st</b> object</dd> 
+<dt><b>Returns</b></dt> 
+<dd>last error message sent from the server to the client</dd>
+</dl><dl> 
+<dt><b>void memcached_server_error_reset(const memcached_instance_st *list)</b></dt> 
+<dd>Deprecated since version 0.39.  </dd>
+</dl><dl> 
+<dt><b>void memcached_servers_parse()</b></dt> 
+<dd>Deprecated since version 0.39.  <p>See <b>memcached()</b> &lt;#_CPPv49memcachedPKc6size_t&gt;.</p> </dd>
+</dl><h2>DESCRIPTION</h2>
+<p><b>libmemcached</b> operates on a list of hosts which are stored in <b>memcached_server_st</b> structures. You should not modify these structures directly. Functions are provided to modify these structures.</p>
+<p><b>memcached_server_list()</b> is used to provide an array of all defined hosts. This was incorrectly documented as &quot;requiring free&quot; up till version 0.39.</p>
+<p><b>memcached_server_list_free()</b> deallocates all memory associated with the array of <b>memcached_server_st</b> that you passed to it.</p>
+<p><b>memcached_server_list_append()</b> adds a server to the end of a <b>memcached_server_st</b> array. On error null will be returned and the <b>memcached_return_t</b> &lt;#_CPPv418memcached_return_t&gt; pointer you passed into the function will be set with the appropriate error. If the value of port is zero, it is set to the default port of a memcached server.</p>
+<p>DEPRECATED <b>memcached_servers_parse()</b>, please see <b>memcached()</b> &lt;#_CPPv49memcachedPKc6size_t&gt;</p>
+<p><b>memcached_server_error()</b> can be used to look at the text of the last error message sent by the server to to the client.</p>
+<p>Before version 0.39 theses functions used a memcached_server_st *. In 0.39 memcached_server_st * was aliased to <b>memcached_server_list_st</b>. This was done for a style reason to help clean up some concepts in the code.</p> <h2>RETURN VALUE</h2>
+<p>Varies, see particular functions.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-memcached/">memcached</a>(1) &lt;https://linux.die.net/man/1/memcached&gt;</b> <b><a href="/docs/linux/man/3-libmemcached/">libmemcached</a>(3) &lt;https://linux.die.net/man/3/libmemcached&gt;</b> <b>memcached_servers(3) &lt;https://linux.die.net/man/3/memcached_servers&gt;</b> <b><a href="/docs/linux/man/3-memcached_strerror/">memcached_strerror</a>(3) &lt;https://linux.die.net/man/3/memcached_strerror&gt;</b></p>

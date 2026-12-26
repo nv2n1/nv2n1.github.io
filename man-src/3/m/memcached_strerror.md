@@ -8,25 +8,24 @@ url: "/docs/linux/man/3-memcached_strerror/"
 description: "memcached_strerror – libmemcached Documentation"
 ---
 
-<p> memcached_strerror &#8211; libmemcached Documentation</p>
-<h2>SYNOPSIS</h2>
-<p> #include &lt;libmemcached/memcached.h&gt;</p>
-<dl>
-<dt><code>const char * memcached_strerror(memcached_st</code><i>&nbsp;*ptr</i>, memcached_return_t<i>&nbsp;rc</i>)</dt>
-<dd>
-<p> Compile and link with -lmemcached</dd></dl>
-<h2>DESCRIPTION</h2>
-<p> <i>memcached_strerror()</i> takes a <code>memcached_return_t</code> value and returns a string describing the error. </p>
-<p> This string must not be modified by the application. </p>
-<p> <code>memcached_return_t</code> values are returned from nearly all <a href="/docs/linux/man/3-libmemcached/">libmemcached</a>(3) functions. </p>
-<p> <code>memcached_return_t</code> values are of an enum type so that you can set up responses with switch/case and know that you are capturing all possible return values.</p>
-<h2>RETURN</h2>
-<p> <i>memcached_strerror()</i> returns a string describing a <code>memcached_return_t</code> value.</p>
-<h2>HOME</h2>
-<p> To find out more information please check: <i><a rel="nofollow" href="http://libmemcached.org/">http://libmemcached.org/</a></i></p>
-<h2>SEE ALSO</h2>
-<p> <i><a href="/docs/linux/man/1-memcached/">memcached</a>(1)</i> <i><a href="/docs/linux/man/3-libmemcached/">libmemcached</a>(3)</i></p>
-<h2>AUTHOR</h2>
-<p> Brian Aker</p>
-<h2>COPYRIGHT</h2>
-<p> 2011-2013, Brian Aker DataDifferential, <a rel="nofollow" href="http://datadifferential.com/">http://datadifferential.com/</a> </p>
+<p>memcached_strerror – libmemcached Documentation</p> <h2>SYNOPSIS</h2>
+<dl> 
+<dt><b>#include &lt;libmemcached/memcached.h&gt;</b></dt> 
+<dd>Compile and link with -lmemcached</dd>
+</dl><dl> 
+<dt><b>const char *memcached_strerror(memcached_st &lt;#_CPPv412memcached_st&gt; *ptr, memcached_return_t &lt;#_CPPv418memcached_return_t&gt; rc)</b></dt> 
+
+</dl><dl> 
+<dt><b>Parameters</b></dt> 
+
+</dl><ul> <li><b>ptr</b> -- pointer to initialized <b>memcached_st</b> &lt;#_CPPv412memcached_st&gt; struct</li> <li><b>rc</b> -- <b>memcached_return_t</b> &lt;#_CPPv418memcached_return_t&gt; value to query the string representation for</li>
+</ul><dl> 
+<dt><b>Returns</b></dt> 
+<dd>the string representation of <b>rc</b></dd>
+</dl><h2>DESCRIPTION</h2>
+<p><b>memcached_strerror()</b> takes a <b>memcached_return_t</b> &lt;#_CPPv418memcached_return_t&gt; value and returns a string describing the error.</p>
+<p>This string must not be modified by the application.</p>
+<p><b>memcached_return_t</b> &lt;#_CPPv418memcached_return_t&gt; values are returned from nearly all <a href="/docs/linux/man/3-libmemcached/">libmemcached</a>(3) functions.</p>
+<p><b>memcached_return_t</b> &lt;#_CPPv418memcached_return_t&gt; values are of an enum type so that you can set up responses with switch/case and know that you are capturing all possible return values.</p> <h2>RETURN VALUE</h2>
+<p><b>memcached_strerror()</b> returns a string describing a <b>memcached_return_t</b> &lt;#_CPPv418memcached_return_t&gt; value.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-memcached/">memcached</a>(1) &lt;https://linux.die.net/man/1/memcached&gt;</b> <b><a href="/docs/linux/man/3-libmemcached/">libmemcached</a>(3) &lt;https://linux.die.net/man/3/libmemcached&gt;</b> <b>memcached_return_t &lt;https://linux.die.net/man//memcached_return_t&gt;</b></p>

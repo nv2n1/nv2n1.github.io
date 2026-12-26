@@ -8,22 +8,37 @@ url: "/docs/linux/man/3-memcached_last_error_message/"
 description: "memcached_last_error_message – libmemcached Documentation"
 ---
 
-<p> memcached_last_error_message &#8211; libmemcached Documentation</p>
-<h2>SYNOPSIS</h2>
-<p> #include &lt;libmemcached/memcached.h&gt;</p>
-<dl>
-<dt><code>const char *memcached_last_error_message(memcached_st</code><i>&nbsp;*</i>)</dt>
-<dd>
-<p> Compile and link with -lmemcached</dd></dl>
-<h2>DESCRIPTION</h2>
-<p> <i>memcached_last_error_message()</i> is used to return the last error message that the server responded too. If this error came from a specific server, its hostname and port will be provided in the error message.</p>
-<h2>RETURN</h2>
-<p> memcached_last_error_message returns a const char* which does not need to be de-allocated. If no error has occurred then it will return NULL.</p>
-<h2>HOME</h2>
-<p> To find out more information please check: <i><a rel="nofollow" href="http://libmemcached.org/">http://libmemcached.org/</a></i></p>
-<h2>SEE ALSO</h2>
-<p> <i><a href="/docs/linux/man/1-memcached/">memcached</a>(1)</i> <i><a href="/docs/linux/man/3-libmemcached/">libmemcached</a>(3)</i> <i><a href="/docs/linux/man/3-memcached_strerror/">memcached_strerror</a>(3)</i></p>
-<h2>AUTHOR</h2>
-<p> Brian Aker</p>
-<h2>COPYRIGHT</h2>
-<p> 2011-2013, Brian Aker DataDifferential, <a rel="nofollow" href="http://datadifferential.com/">http://datadifferential.com/</a> </p>
+<p>memcached_last_error_message – libmemcached Documentation</p> <h2>SYNOPSIS</h2>
+<dl> 
+<dt><b>#include &lt;libmemcached/memcached.h&gt;</b></dt> 
+<dd>Compile and link with -lmemcached</dd>
+</dl><dl> 
+<dt><b>memcached_return_t &lt;#_CPPv418memcached_return_t&gt; memcached_last_error(const memcached_st &lt;#_CPPv412memcached_st&gt; *ptr)</b></dt> 
+
+</dl><dl> 
+<dt><b>Parameters</b></dt> 
+<dd><b>ptr</b> -- pointer to an initialized <b>memcached_st</b> &lt;#_CPPv412memcached_st&gt; struct</dd> 
+<dt><b>Returns</b></dt> 
+<dd><b>memcached_return_t</b> &lt;#_CPPv418memcached_return_t&gt; indicating success of last operation</dd>
+</dl><dl> 
+<dt><b>const char *memcached_last_error_message(const memcached_st &lt;#_CPPv412memcached_st&gt; *ptr)</b></dt> 
+
+</dl><dl> 
+<dt><b>Parameters</b></dt> 
+<dd><b>ptr</b> -- pointer to an initialized <b>memcached_st</b> &lt;#_CPPv412memcached_st&gt; struct</dd> 
+<dt><b>Returns</b></dt> 
+<dd>message describing the status of last operation</dd>
+</dl><dl> 
+<dt><b>int memcached_last_error_errno(const memcached_st &lt;#_CPPv412memcached_st&gt; *ptr)</b></dt> 
+
+</dl><dl> 
+<dt><b>Parameters</b></dt> 
+<dd><b>ptr</b> -- pointer to an initialized <b>memcached_st</b> &lt;#_CPPv412memcached_st&gt; struct</dd> 
+<dt><b>Returns</b></dt> 
+<dd><b><a href="/docs/linux/man/3-errno/">errno</a>(3) &lt;https://linux.die.net/man/3/errno&gt;</b> (if any) of last operation</dd>
+</dl><h2>DESCRIPTION</h2>
+<p>Retrieve error codes and messages.</p> <h2>RETURN VALUE</h2>
+<p><b>memcached_last_error()</b> returns the last error code.</p>
+<p><b>memcached_last_error_message()</b> returns the last error message. If this error came from a specific server, its hostname and port will be provided in the error message. Any error message will be returned as 'const char *' which does not need to be de-allocated. NULL will be returned if no error has occurred.</p>
+<p><b>memcached_last_error_errno()</b> returns any last local error code obtained from <b><a href="/docs/linux/man/3-errno/">errno</a>(3) &lt;https://linux.die.net/man/3/errno&gt;</b>.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-memcached/">memcached</a>(1) &lt;https://linux.die.net/man/1/memcached&gt;</b> <b><a href="/docs/linux/man/3-errno/">errno</a>(3) &lt;https://linux.die.net/man/3/errno&gt;</b> <b><a href="/docs/linux/man/3-libmemcached/">libmemcached</a>(3) &lt;https://linux.die.net/man/3/libmemcached&gt;</b> <b><a href="/docs/linux/man/3-memcached_strerror/">memcached_strerror</a>(3) &lt;https://linux.die.net/man/3/memcached_strerror&gt;</b></p>
