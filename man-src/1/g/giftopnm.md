@@ -5,37 +5,46 @@ name: "giftopnm"
 section: "1"
 letter: "g"
 url: "/docs/linux/man/1-giftopnm/"
-description: "giftopnm – convert a GIF file into a portable anymap"
+description: "giftopnm – convert a GIF file into a PNM image"
 ---
 
-<p> giftopnm &#8211; convert a GIF file into a portable anymap </p>
-<h2>SYNOPSIS</h2>
-<p> <code>giftopnm</code> [<code>--alphaout=</code>{<i>alpha-filename</i>,<code>--</code>}] [<code>-verbose</code>] [<code>-comments</code>] [<code>-image</code> <i>N</i>] [<i>GIFfile</i>] </p>
-<h2>DESCRIPTION</h2>
-<p> This is a graphics format converter from the GIF format to the PNM (i.e. PBM, PGM, or PPM) format. </p>
-<p> If the image contains only black and maximally bright white, the output is PBM. If the image contains more than those two colors, but only grays, the output is PGM. If the image contains other colors, the output is PPM. </p>
-<p> If you have an animated GIF file, you can extract individual frames from it with <code>gifsicle</code> and then convert those using <code>giftopnm</code>. </p>
-<p> A GIF image contains rectangular pixels. They all have the same aspect ratio, but may not be square (it&#8217;s actually quite unusual for them not to be square, but it could happen). The pixels of a Netpbm image are always square. Because of the engineering complexity to do otherwise, <code>giftopnm</code> converts a GIF image to a Netpbm image pixel-for-pixel. This means if the GIF pixels are not square, the Netpbm output image has the wrong aspect ratio. In this case, <code>giftopnm</code> issues an informational message telling you to run <code>pnmscale</code> to correct the output. </p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>--alphaout=</code><i>alpha-filename</i></dt>
-<dd> <code>giftopnm </code> creates a PGM (portable graymap) file containing the alpha channel values in the input image. If the input image doesn&#8217;t contain an alpha channel, the <i>alpha-filename</i> file contains all zero (transparent) alpha values. If you don&#8217;t specify <code>--alphaout</code>, <code>giftopnm</code> does not generate an alpha file, and if the input image has an alpha channel, <code>giftopnm</code> simply discards it. </dd>
-<p> If you specify <code>--</code> as the filename, <code>giftopnm</code> writes the alpha output to Standard Output and discards the image. </p>
-<p> See <code><a href="/docs/linux/man/1-pnmcomp/">pnmcomp</a></code>(1) for one way to use the alpha output file.</p>
-<dt><code>-verbose</code></dt>
-<dd> Produce verbose output about the GIF file input.</dd>
-<dt><code>-comments</code></dt>
-<dd> Only output GIF89 comment fields.</dd>
-<dt><code>-image </code><i>N</i></dt>
-<dd> Output the specified gif image from the input GIF archive (where <i>N</i> is &#8216;1&#8217;, &#8216;2&#8217;, &#8217;20&#8217;&#8230;). Normally there is only one image per file, so this option is not needed.</dd></dl>
-<p> All flags can be abbreviated to their shortest unique prefix. </p>
-<h2>RESTRICTIONS</h2>
-<p> This does not correctly handle the Plain Text Extension of the GIF89 standard, since I did not have any example input files containing them. </p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-ppmtogif/">ppmtogif</a></code>(1), <code><a href="/docs/linux/man/1-ppmcolormask/">ppmcolormask</a></code>(1), <code><a href="/docs/linux/man/1-pnmcomp/">pnmcomp</a></code>(1), <code><a href="/docs/linux/man/1-gifsicle/">gifsicle</a></code>(1) &lt;<a rel="nofollow" href="http://www.lcdf.org/gifsicle">http://www.lcdf.org/gifsicle</a>&gt;, <code><a href="/docs/linux/man/5-ppm/">ppm</a></code>(5).</p>
-<h2>AUTHOR</h2>
-<p> Copyright (c) 1993 by David Koblas (koblas [at] netcom.com) </p>
-<h2>LICENSE</h2>
-<p> If you use <code>giftopnm</code>, you are using a patent on the LZW compression method which is owned by Unisys, and in all probability you do not have a license from Unisys to do so. Unisys typically asks $5000 for a license for trivial use of the patent. Unisys has never enforced the patent against trivial users, and has made statements that it is much less concerned about people using the patent for decompression (which is what <code>giftopnm</code> does than for compression. The patent expires in 2003 / 2004, depending on the country. </p>
-<p> Rumor has it that IBM also owns a patent covering <code>giftopnm</code>. </p>
-<p> A replacement for the GIF format that does not require any patents to use is the PNG format. </p>
+<p>giftopnm – convert a GIF file into a PNM image</p>
+ <h2>SYNOPSIS</h2>
+<p>giftopnm [--alphaout={alpha-filename,-}] [-verbose] [-comments] [-image={N,all}] [-repair] [-quitearly] [GIFfile]</p><p>Minimum unique abbreviation of option is acceptable. You may use double hyphens instead of single hyphen to denote options. You may use white space in place of the equals sign to separate an option name from its value.</p><h2>DESCRIPTION</h2>
+<p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
+<p>This is a graphics format converter from the GIF format to the PNM (i.e. PBM, PGM, or PPM) format.</p>
+<p>If the image contains only black and maximally bright white, the output is PBM. If the image contains more than those two colors, but only grays, the output is PGM. If the image contains other colors, the output is PPM.</p>
+<p> <br/> A GIF image contains rectangular pixels. They all have the same aspect ratio, but may not be square (it's actually quite unusual for them not to be square, but it could happen). The pixels of a Netpbm image are always square. Because of the engineering complexity to do otherwise, <b>giftopnm</b> converts a GIF image to a Netpbm image pixel-for-pixel. This means if the GIF pixels are not square, the Netpbm output image has the wrong aspect ratio. In this case, <b>giftopnm</b> issues an informational message telling you to run <b>pamscale</b> to correct the output.</p>
+ <h2>OPTIONS</h2>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>giftopnm</b> recognizes the following command line options:</p>
+
+<dl> 
+<dt><b>--alphaout=</b><i>alpha-filename</i></dt> 
+<dd><b>giftopnm </b> creates a PBM file containing the transparency information from the input image. This transparency image is the same dimensions as the input image, and each pixel of the transparency image tells whether the corresponding pixel of the input image is transparent. Black means transparent; white means opaque. If you don't specify <b>--alphaout</b>, <b>giftopnm</b> does not generate a transparency file, and if the input image has a transparency channel, <b>giftopnm</b> simply discards it. <p>If you specify <b>-</b> as the filename, <b>giftopnm</b> writes the transparency output to Standard Output and discards the image.</p> <p>See <b><a href="/docs/linux/man/1-pamcomp/">pamcomp</a></b>(1) for one way to use the transparency output file.</p>  </dd> 
+<dt><b>-verbose</b></dt> 
+<dd>Produce verbose output about the GIF file input.  </dd> 
+<dt><b>-comments</b></dt> 
+<dd>With this option, <b>giftopnm</b> issues messages showing the GIF comments (A GIF89 stream can contain comments in comment extensions). <p>By default, <b>giftopnm</b> ignores comment extensions.</p>   </dd> 
+<dt><b>-image=</b>{<i>N</i>,<b>all</b>}</dt> 
+<dd>This option identifies which image from the GIF stream you want. You can select either one image or all the images. Select all the images with <b>all</b>. Select one image by specifying its sequence number in the stream: <b>1</b>, <b>2</b>, <b>3</b>, etc. <p>The default is just Image 1.</p> <p>A GIF stream normally contains only one image, so you don't need this option. But some streams, including animated GIFs, have multiple images.</p> <p>When you select multiple GIF images, the output is a PNM stream with multiple images.</p> <p>If you specify a single image, <b>giftopnm</b> must read and partially validate the images before that in the stream. It may or may not do the same for the images after it; see <b>-quitearly</b>.</p> <p>The <b>all</b> value was added in Netpbm 10.16 (June 2003). Earlier <b>giftopnm</b> can extract only one image.</p>  </dd> 
+<dt><b>-repair</b></dt> 
+<dd>This option makes <b>giftopnm</b> try to salvage what it can from an invalid GIF input. <p>In particular, when <b>giftopnm</b> detects that the GIF input is invalid so that it is impossible to determine what the pixels are intended to be, it produces a single arbitrary color for all further pixels in the image. <b>giftopnm</b> processes the image from top to bottom, left to right, so this means the bottommost pixels will be this padding.</p> <p><b>giftopnm</b> issues warning messages when it salvages an image in this way.</p> <p>Without this option, <b>giftopnm</b> fails when it detects invalid GIF input. Any output it produces is arbitrary, and typically is not a valid PNM image.</p> <p>It is fairly common for an image to be corrupted such that is started off as a valid GIF, but had the end of the file cut off. An interrupted network transfer tends to do this. In this case, <b>giftopnm</b>'s salvage operation will produce a valid PNM image of the proper dimensions, but with a single arbitrary color for the pixels that were left out of the file.</p> <p>This option was new in Netpbm 10.38 (March 2007). From 10.32 through 10.37, <b>giftopnm</b> always fails if it detects invalid GIF input. Before 10.32, it succeeds in the case of a truncated image, and replaces the missing pixels with arbitrary colors, not necessarily all the same (The pre-10.32 behavior wasn't actually intended by the design).</p>   </dd> 
+<dt><b>-quitearly</b></dt> 
+<dd>This option makes <b>giftopnm</b> stop reading its input file as soon as it has converted and output the images from the input that you requested. By default, <b>giftopnm</b> reads until the end of the GIF stream, ignoring any data after the images you requested. <p>Two reasons <i>not</i> to use this option:</p>  </dd>
+</dl>
+<ul> <li>The input file is a pipe and the process that is filling that pipe expects the pipe to take the entire stream and will fail or get stuck if it doesn't.  </li> <li>You want to validate the entire GIF stream.   <p>Two reasons to use this option:</p>   </li> <li>It saves the time and other resources to read the end of the stream.</li> <li>There are errors in the end of the stream that make <b>giftopnm</b> fail.  <p>This option has no effect if you also specify <b>-image=all</b></p> <p>This option was new in Netpbm 10.35 (August 2006). Before that, <b>giftopnm</b> always reads the entire stream.</p>    </li>
+</ul> <h2>RESTRICTIONS</h2>
+<p>This does not correctly handle the Plain Text Extension of the GIF89 standard, since I did not have any example input files containing them.</p>
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-pamtogif/">pamtogif</a></b>(1), <b><a href="/docs/linux/man/1-ppmcolormask/">ppmcolormask</a></b>(1), <b><a href="/docs/linux/man/1-pamcomp/">pamcomp</a></b>(1), <a href="http://www.lcdf.org/gifsicle">http://www.lcdf.org/gifsicle</a> , <b>ppm</b>(1).</p>
+ <h2>AUTHOR</h2>
+<p>Copyright (c) 1993 by David Koblas (<i>koblas@netcom.com</i>)</p>
+ <h2>LICENSE</h2>
+<p>As a historical note, for a long time if you used <b>giftopnm</b>, you were using a patent on the LZW compression method which was owned by Unisys, and in all probability you did not have a license from Unisys to do so. Unisys typically asked $5000 for a license for trivial use of the patent. Unisys never enforced the patent against trivial users, and made statements that it is much less concerned about people using the patent for decompression (which is what <b>giftopnm</b> does than for compression. The patent expired in 2003.</p>
+<p>Rumor has it that IBM also owns a patent covering <b>giftopnm</b>.</p>
+<p>A replacement for the GIF format that has never required any patent license to use is the PNG format.</p> <h2>DOCUMENT SOURCE</h2>
+<p>This manual page was generated by the Netpbm tool 'makeman' from HTML source. The master documentation is at</p>
+<dl> 
+ 
+<dd><b>http://netpbm.sourceforge.net/doc/giftopnm.html</b></dd>
+</dl>

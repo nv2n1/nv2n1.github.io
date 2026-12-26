@@ -3406,7 +3406,7 @@
 {"id": 294418, "section": "1", "name": "fisql", "url": "/docs/linux/man/1-fisql/", "title": "fisql(1)", "description": "fisql – interactive SQL shell"}
 {"id": 294419, "section": "1", "name": "fitcircle", "url": "/docs/linux/man/1-fitcircle/", "title": "fitcircle(1)", "description": "fitcircle – find mean position and pole of best-fit great [or small] circle to points on a sphere."}
 {"id": 294420, "section": "1", "name": "fitshdr", "url": "/docs/linux/man/1-fitshdr/", "title": "fitshdr(1)", "description": "fitshdr – List headers from a FITS file"}
-{"id": 294421, "section": "1", "name": "fitstopnm", "url": "/docs/linux/man/1-fitstopnm/", "title": "fitstopnm(1)", "description": "fitstopnm – convert a FITS file into a portable anymap"}
+{"id": 294421, "section": "1", "name": "fitstopnm", "url": "/docs/linux/man/1-fitstopnm/", "title": "fitstopnm(1)", "description": "fitstopnm – convert a FITS file into a PNM image"}
 {"id": 294422, "section": "1", "name": "fityk", "url": "/docs/linux/man/1-fityk/", "title": "fityk(1)", "description": "fityk – non-linear curve fitting and data analysis"}
 {"id": 294423, "section": "1", "name": "fiwalk", "url": "/docs/linux/man/1-fiwalk/", "title": "fiwalk(1)", "description": "fiwalk – print the filesystem statistics and exit"}
 {"id": 294424, "section": "1", "name": "fix-qdf", "url": "/docs/linux/man/1-fix-qdf/", "title": "fix-qdf(1)", "description": "fix-qdf – repair PDF files in QDF form after editing"}
@@ -3618,7 +3618,7 @@
 {"id": 294633, "section": "1", "name": "frm-mailutils", "url": "/docs/linux/man/1-frm-mailutils/", "title": "frm-mailutils(1)", "description": "frm.mailutils – display From: lines."}
 {"id": 294634, "section": "1", "name": "frm", "url": "/docs/linux/man/1-frm/", "title": "frm(1)", "description": "frm.mailutils – display From: lines."}
 {"id": 294635, "section": "1", "name": "from-mailutils", "url": "/docs/linux/man/1-from-mailutils/", "title": "from-mailutils(1)", "description": "from.mailutils – display from and subject."}
-{"id": 294636, "section": "1", "name": "from", "url": "/docs/linux/man/1-from/", "title": "from(1)", "description": "from – print names of those who have sent mail"}
+{"id": 294636, "section": "1", "name": "from", "url": "/docs/linux/man/1-from/", "title": "from(1)", "description": "from.mailutils – display from and subject."}
 {"id": 294637, "section": "1", "name": "fromdos", "url": "/docs/linux/man/1-fromdos/", "title": "fromdos(1)", "description": "tofrodos – Converts text files between DOS and Unix formats."}
 {"id": 294638, "section": "1", "name": "fros", "url": "/docs/linux/man/1-fros/", "title": "fros(1)", "description": "fros – universal screencasting frontend with pluggable support for various backends"}
 {"id": 294639, "section": "1", "name": "frysk", "url": "/docs/linux/man/1-frysk/", "title": "frysk(1)", "description": "frysk – launches the Frysk Execution Analysis Tool"}
@@ -3631,7 +3631,7 @@
 {"id": 294646, "section": "1", "name": "fstep", "url": "/docs/linux/man/1-fstep/", "title": "fstep(1)", "description": "fstep – instruction steps a given program"}
 {"id": 294647, "section": "1", "name": "fstminer", "url": "/docs/linux/man/1-fstminer/", "title": "fstminer(1)", "description": "fst2miner – Data mining of FST files"}
 {"id": 294648, "section": "1", "name": "fstobdf", "url": "/docs/linux/man/1-fstobdf/", "title": "fstobdf(1)", "description": "fstobdf – generate BDF font from X font server"}
-{"id": 294649, "section": "1", "name": "fstopgm", "url": "/docs/linux/man/1-fstopgm/", "title": "fstopgm(1)", "description": "fstopgm – convert a Usenix FaceSaver(tm) file into a portable graymap"}
+{"id": 294649, "section": "1", "name": "fstopgm", "url": "/docs/linux/man/1-fstopgm/", "title": "fstopgm(1)", "description": "fstopgm – convert a Usenix FaceSaver(tm) file into a PGM image"}
 {"id": 294650, "section": "1", "name": "fstrcmp", "url": "/docs/linux/man/1-fstrcmp/", "title": "fstrcmp(1)", "description": "fstrcmp – fuzzy comparison of strings"}
 {"id": 294651, "section": "1", "name": "fstrcmp_license", "url": "/docs/linux/man/1-fstrcmp_license/", "title": "fstrcmp_license(1)", "description": ""}
 {"id": 294652, "section": "1", "name": "fsvs", "url": "/docs/linux/man/1-fsvs/", "title": "fsvs(1)", "description": "FSVS – fast versioning tool"}
@@ -3752,7 +3752,7 @@
 {"id": 294772, "section": "1", "name": "g32pbm", "url": "/docs/linux/man/1-g32pbm/", "title": "g32pbm(1)", "description": "g32pbm – convert a Group 3 fax file into a portable bitmap"}
 {"id": 294773, "section": "1", "name": "g3cat", "url": "/docs/linux/man/1-g3cat/", "title": "g3cat(1)", "description": "g3cat – concatenate multiple g3 documents"}
 {"id": 294774, "section": "1", "name": "g3data", "url": "/docs/linux/man/1-g3data/", "title": "g3data(1)", "description": "g3data – A tool for extracting data from graphs."}
-{"id": 294775, "section": "1", "name": "g3topbm", "url": "/docs/linux/man/1-g3topbm/", "title": "g3topbm(1)", "description": "g3topbm – convert a Group 3 fax file into a portable bitmap"}
+{"id": 294775, "section": "1", "name": "g3topbm", "url": "/docs/linux/man/1-g3topbm/", "title": "g3topbm(1)", "description": "g3topbm – convert a Group 3 fax file into a PBM image"}
 {"id": 294776, "section": "1", "name": "g_anadock", "url": "/docs/linux/man/1-g_anadock/", "title": "g_anadock(1)", "description": "anadock – cluster structures from Autodock runs"}
 {"id": 294777, "section": "1", "name": "g_anadock_d", "url": "/docs/linux/man/1-g_anadock_d/", "title": "g_anadock_d(1)", "description": "anadock – cluster structures from Autodock runs"}
 {"id": 294778, "section": "1", "name": "g_anaeig", "url": "/docs/linux/man/1-g_anaeig/", "title": "g_anaeig(1)", "description": "g_anaeig – analyzes the eigenvectors"}
@@ -4117,8 +4117,8 @@
 {"id": 295142, "section": "1", "name": "gem2-5", "url": "/docs/linux/man/1-gem2-5/", "title": "gem2-5(1)", "description": "gem2.5 – frontend to RubyGems, the Ruby package manager"}
 {"id": 295143, "section": "1", "name": "gem2-7", "url": "/docs/linux/man/1-gem2-7/", "title": "gem2-7(1)", "description": "gem2.7 – frontend to RubyGems, the Ruby package manager"}
 {"id": 295144, "section": "1", "name": "gem3-0", "url": "/docs/linux/man/1-gem3-0/", "title": "gem3-0(1)", "description": "gem3.0 – frontend to RubyGems, the Ruby package manager"}
-{"id": 295145, "section": "1", "name": "gemtopbm", "url": "/docs/linux/man/1-gemtopbm/", "title": "gemtopbm(1)", "description": "gemtopnm – convert a GEM .img file into a portable anymap"}
-{"id": 295146, "section": "1", "name": "gemtopnm", "url": "/docs/linux/man/1-gemtopnm/", "title": "gemtopnm(1)", "description": "gemtopnm – convert a GEM .img file into a portable anymap"}
+{"id": 295145, "section": "1", "name": "gemtopbm", "url": "/docs/linux/man/1-gemtopbm/", "title": "gemtopbm(1)", "description": "gemtopbm – replaced by gemtopnm"}
+{"id": 295146, "section": "1", "name": "gemtopnm", "url": "/docs/linux/man/1-gemtopnm/", "title": "gemtopnm(1)", "description": "gemtopnm – convert a GEM .img file into a PNM image"}
 {"id": 295147, "section": "1", "name": "gensslcert", "url": "/docs/linux/man/1-gensslcert/", "title": "gensslcert(1)", "description": "genSslCert – Generate SSL certificates for Small-Footprint CIM Broker (sfcb)"}
 {"id": 295148, "section": "1", "name": "gen_binary_files", "url": "/docs/linux/man/1-gen_binary_files/", "title": "gen_binary_files(1)", "description": "libpinyin – Library to deal with pinyin"}
 {"id": 295149, "section": "1", "name": "gen_table", "url": "/docs/linux/man/1-gen_table/", "title": "gen_table(1)", "description": "gen_table – generate tables for use by mdrun"}
@@ -4160,7 +4160,7 @@
 {"id": 295185, "section": "1", "name": "geqn", "url": "/docs/linux/man/1-geqn/", "title": "geqn(1)", "description": "eqn – format equations for troff or MathML"}
 {"id": 295186, "section": "1", "name": "gerbv", "url": "/docs/linux/man/1-gerbv/", "title": "gerbv(1)", "description": "gerbv – Gerber Viewer"}
 {"id": 295187, "section": "1", "name": "get-iab", "url": "/docs/linux/man/1-get-iab/", "title": "get-iab(1)", "description": "get-iab – Fetch the arp-scan IAB file from the IEEE website"}
-{"id": 295188, "section": "1", "name": "get-oui", "url": "/docs/linux/man/1-get-oui/", "title": "get-oui(1)", "description": "get-oui – Fetch the arp-scan OUI file from the IEEE website"}
+{"id": 295188, "section": "1", "name": "get-oui", "url": "/docs/linux/man/1-get-oui/", "title": "get-oui(1)", "description": "get-oui – Fetch the arp-scan OUI file from the ieee-data package"}
 {"id": 295189, "section": "1", "name": "getschema", "url": "/docs/linux/man/1-getschema/", "title": "getschema(1)", "description": "getSchema – Script to download DMTF CIM Schema for Small-Footprint CIM Broker (sfcb)"}
 {"id": 295190, "section": "1", "name": "get_iplayer", "url": "/docs/linux/man/1-get_iplayer/", "title": "get_iplayer(1)", "description": "get_iplayer – Stream Recording tool and PVR for BBC iPlayer, BBC Podcasts and more"}
 {"id": 295191, "section": "1", "name": "getafm", "url": "/docs/linux/man/1-getafm/", "title": "getafm(1)", "description": "getafm – create an AFM file for a PostScript font."}
@@ -4252,7 +4252,7 @@
 {"id": 295277, "section": "1", "name": "gif2webp", "url": "/docs/linux/man/1-gif2webp/", "title": "gif2webp(1)", "description": "gif2webp – Convert a GIF image to WebP"}
 {"id": 295278, "section": "1", "name": "gifdiff", "url": "/docs/linux/man/1-gifdiff/", "title": "gifdiff(1)", "description": "gifdiff – compares GIF images"}
 {"id": 295279, "section": "1", "name": "gifsicle", "url": "/docs/linux/man/1-gifsicle/", "title": "gifsicle(1)", "description": "gifsicle – manipulates GIF images and animations"}
-{"id": 295280, "section": "1", "name": "giftopnm", "url": "/docs/linux/man/1-giftopnm/", "title": "giftopnm(1)", "description": "giftopnm – convert a GIF file into a portable anymap"}
+{"id": 295280, "section": "1", "name": "giftopnm", "url": "/docs/linux/man/1-giftopnm/", "title": "giftopnm(1)", "description": "giftopnm – convert a GIF file into a PNM image"}
 {"id": 295281, "section": "1", "name": "gifview", "url": "/docs/linux/man/1-gifview/", "title": "gifview(1)", "description": "gifview – displays GIF images and animations on the X window system"}
 {"id": 295282, "section": "1", "name": "gigolo", "url": "/docs/linux/man/1-gigolo/", "title": "gigolo(1)", "description": "Gigolo — a simple frontend to easily connect to remote filesystems with GIO/GVfs"}
 {"id": 295283, "section": "1", "name": "gij", "url": "/docs/linux/man/1-gij/", "title": "gij(1)", "description": "gij – GNU interpreter for Java bytecode"}
@@ -4296,7 +4296,7 @@
 {"id": 295321, "section": "1", "name": "git-bugreport", "url": "/docs/linux/man/1-git-bugreport/", "title": "git-bugreport(1)", "description": "git-bugreport – Collect information for user to file a bug report"}
 {"id": 295322, "section": "1", "name": "git-bundle", "url": "/docs/linux/man/1-git-bundle/", "title": "git-bundle(1)", "description": "git-bundle – Move objects and refs by archive"}
 {"id": 295323, "section": "1", "name": "git-cal", "url": "/docs/linux/man/1-git-cal/", "title": "git-cal(1)", "description": "git-cal – A simple tool to view commits calendar (similar to github contributions calendar) on command line"}
-{"id": 295324, "section": "1", "name": "git-cat-file", "url": "/docs/linux/man/1-git-cat-file/", "title": "git-cat-file(1)", "description": "git-cat-file – Provide content or type and size information for repository objects"}
+{"id": 295324, "section": "1", "name": "git-cat-file", "url": "/docs/linux/man/1-git-cat-file/", "title": "git-cat-file(1)", "description": "git-cat-file – Provide contents or details of repository objects"}
 {"id": 295325, "section": "1", "name": "git-changelog", "url": "/docs/linux/man/1-git-changelog/", "title": "git-changelog(1)", "description": "git-changelog – Generate a changelog report"}
 {"id": 295326, "section": "1", "name": "git-check-attr", "url": "/docs/linux/man/1-git-check-attr/", "title": "git-check-attr(1)", "description": "git-check-attr – Display gitattributes information"}
 {"id": 295327, "section": "1", "name": "git-check-ignore", "url": "/docs/linux/man/1-git-check-ignore/", "title": "git-check-ignore(1)", "description": "git-check-ignore – Debug gitignore / exclude files"}

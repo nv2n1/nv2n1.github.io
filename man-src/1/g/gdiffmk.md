@@ -8,40 +8,33 @@ url: "/docs/linux/man/1-gdiffmk/"
 description: "gdiffmk – mark differences between groff/nroff/troff files"
 ---
 
-<p> gdiffmk &#8211; mark differences between groff/nroff/troff files </p>
-<h2>SYNOPSIS</h2>
-<p> [ <code>-a </code><i>addmark</i> ] [ <code>-c </code><i>changemark</i> ] [ <code>-d </code><i>deletemark</i> ] [<code>-D</code> [<code>-B</code>] [<code>-M</code> <i>mark1 mark2</i>]] [ <code>-x </code><i>diffcmd</i> ] [ <code>&#8212;</code> ] <i>file1</i> <i>file2</i> [<i>output</i>] <code>--help</code> <code>--version</code></p>
-<h2>DESCRIPTION</h2>
-<p> <code>gdiffmk</code> compares two <code><a href="/docs/linux/man/1-groff/">groff</a></code>(1), <code><a href="/docs/linux/man/1-nroff/">nroff</a></code>(1), or <code><a href="/docs/linux/man/1-troff/">troff</a></code>(1) documents, <i>file1</i> and <i>file2</i>, and creates an output which is <i>file2</i> with added &#8220;margin character&#8221; (.mc) commands that indicate the differences. </p>
-<p> If the <i>output</i> filename is present, the output is written there. If it is <code>--</code> or absent the output is written to the standard output. </p>
-<p> If the <i>file1</i> or <i>file2</i> argument is <code>--</code> the standard input is read for that input. Clearly both cannot be <code>--</code>. </p>
-<p> Note that the output is not necessarily compatible with all macro packages and all preprocessors. See section &#8220;Bugs&#8221; below.</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-a</code><i>addmark</i></dt>
-<dd> Use the <i>addmark</i> for source lines not in <i>file1</i> but present in <i>file2</i>. Default: <code>+</code>.</dd>
-<dt><code>-B</code></dt>
-<dd> By default, the deleted texts marked by the <code>-D</code> option end with an added troff break command, <code>.br</code>, to ensure that the deletions are marked properly. This is the only way to guarantee that deletions and small changes get flagged. This option directs the program not to insert these breaks; it makes no sense to use it without <code>-D</code>.</dd>
-<dt><code>-c</code><i>changemark</i></dt>
-<dd> Use the <i>changemark</i> for changed source lines. Default: <code>|</code>.</dd>
-<dt><code>-d</code><i>deletemark</i></dt>
-<dd> Use the <i>deletemark</i> for deleted source lines. Default: <code>*</code>.</dd>
-<dt><code>-D</code></dt>
-<dd> Show the deleted portions from changed and deleted text. Default delimiting marks: <code>[[</code> &#8230; <code>]]</code>.</dd>
-<dt><code>-M</code><i>mark1 mark2</i></dt>
-<dd> Change the delimiting marks for the <code>-D</code> option. It makes no sense to use this option without <code>-D</code>.</dd>
-<dt><code>-x</code><i>diffcmd</i></dt>
-<dd> Use the <i>diffcmd</i> command to perform the comparison of <i>file1</i> and <i>file2</i>. In particular, <i>diffcmd</i> should accept the GNU <code>diff</code> <code>-D</code><i>name</i> option. Default: <code><a href="/docs/linux/man/1-diff/">diff</a></code>(1).</dd>
-<dt><code>&#8212;</code></dt>
-<dd> All the following arguments are treated as file names, even if they begin with <code>--</code>.</dd>
-<dt><code>--help</code></dt>
-<dd> Print a usage message on standard error output and exit.</dd>
-<dt><code>--version</code></dt>
-<dd> Print version information on the standard output and exit.</dd></dl>
-<h2>BUGS</h2>
-<p> The output is not necessarily compatible with all macro packages and all preprocessors. A workaround that is often successful against preprocessor problems is to run <code>gdiffmk</code> on the output of all the preprocessors instead of the input source. </p>
-<p> <code>gdiffmk</code> relies on the <code>-D</code><i>name</i> option of GNU <code><a href="/docs/linux/man/1-diff/">diff</a></code>(1) to make a merged &#8220;#ifdef&#8221; output format. It hasn&#8217;t been tested whether other versions of <code><a href="/docs/linux/man/1-diff/">diff</a></code>(1) do support this option. See also the <code>-x</code><i>diffcmd</i> option.</p>
-<h2>AUTHORS</h2>
-<p> <code>gdiffmk</code> was written and is maintained by Mike Bianchi</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-groff/">groff</a></code>(1), <code><a href="/docs/linux/man/1-nroff/">nroff</a></code>(1), <code>gtroff</code>(1), <code><a href="/docs/linux/man/1-diff/">diff</a></code>(1) </p>
+<p>gdiffmk - mark differences between <i>groff</i>/<i>nroff</i>/<i>troff</i> files</p> <h2>Synopsis</h2>
+<table> <tr> <td><code>gdiffmk</code></td> <td>[<b>-a </b><i>add-mark</i>] [<b>-c </b><i>change-mark</i>] [<b>-d </b><i>delete-mark</i>] [<b>-x </b><i>diff-command</i>] [<b>-D</b> [<b>-B</b>] [<b>-M</b> <i>mark1 mark2</i>]] [<b>--</b>] <i>file1</i> <i>file2</i> [<i>output-file</i>]</td> </tr>
+</table><table> <tr> <td><code>gdiffmk</code></td> <td><b>--help</b></td> </tr>
+</table><table> <tr> <td><code>gdiffmk</code></td> <td><b>--version</b></td> </tr>
+</table><h2>Description</h2>
+<p><i>gdiffmk</i> compares two <i><a href="/docs/linux/man/7-roff/">roff</a></i>(7) documents, <i>file1</i> and <i>file2</i>, and writes another, derived from both, to the standard output stream (or <i>output-file</i>), adding margin character (<b>mc</b>) requests at places in the output where the input documents differ. <i>gdiffmk</i> does not interpret the source documents; it treats <i>roff</i> comments and nilpotent changes to formatting as meaningful. For example, it does not know that <b>\h'3m'</b>, <b>\h'(1 * 3m)'</b>, and <b>\h'3m+0'</b> all mean the same thing. If the <i>file1</i> or <i>file2</i> argument is “<b>-</b>”, <i>gdiffmk</i> reads the standard input stream for that input. If the <i>output</i> operand is present, <i>gdiffmk</i> writes output to a file of that name. If it is “<b>-</b>” or absent, <i>gdiffmk</i> writes output to the standard output stream. “<b>-</b>” cannot be both an input and output operand.</p> <h2>Options</h2>
+<p><b>--help</b> displays a usage message and <b>--version</b> shows version information; both exit afterward.</p>
+<dl> 
+<dt><b>-a </b><i>add-mark</i></dt> 
+<dd>Annotate material absent from <i>file1</i> but present in <i>file2</i> with <i>add-mark</i> (default: “<b>+</b>”).</dd> 
+<dt><b>-B</b></dt> 
+<dd>Suppress <b>br</b> requests normally inserted by <b>-D</b> option. Use with caution; such requests are the only way to guarantee that deletions and small changes are marked.</dd> 
+<dt><b>-c </b><i>change-mark</i></dt> 
+<dd>Annotate material differing between <i>file1</i> and <i>file2</i> with <i>change-mark</i> (default: “<b>|</b>”).</dd> 
+<dt><b>-d </b><i>delete-mark</i></dt> 
+<dd>Annotate material present in <i>file1</i> but absent from <i>file2</i> with <i>delete-mark</i> (default: “<b>*</b>”).</dd> 
+<dt><b>-D</b></dt> 
+<dd>Mark changed and deleted material with surrounding delimiters.</dd> 
+<dt><b>-M </b><i>mark1 mark2</i></dt> 
+<dd>Use <i>mark1</i> (default: “<b>[[</b>”) and <i>mark2</i> (default: “<b>]]</b>”) as delimiters when using the <b>-D</b> option.</dd> 
+<dt><b>-x </b><i>diff-command</i></dt> 
+<dd>Use the <i>diff-command</i> program to perform the comparison of <i>file1</i> and <i>file2</i>. <i>diff-command</i> (default: <b>diff</b>) must accept GNU <i><a href="/docs/linux/man/1-diff/">diff</a></i>(1)'s <b>-D</b> extension option.</dd> 
+<dt><b>--</b></dt> 
+<dd>Treat all subsequent arguments as file names, even if they begin with “<b>-</b>”.</dd>
+</dl> <h2>Exit status</h2>
+<p><i>gdiffmk</i> exits with status <b>0</b> if the input files are the same; <b>1</b> if they differ; <b>2</b> upon a usage error; <b>3</b> if the system's <i><a href="/docs/linux/man/1-diff/">diff</a></i>(1) or <i><a href="/docs/linux/man/1-sh/">sh</a></i>(1) commands do not support features <i>gdiffmk</i> requires; and <b>4</b> if the <i>output</i> argument is a duplicate of <i>file1</i> or <i>file2</i>.</p> <h2>Caveats</h2>
+<p>The output is not necessarily compatible with all macro packages or preprocessors. A reliable workaround is to run <i>gdiffmk</i> on the output of the final preprocessor instead of the input source.</p>
+<p><i>gdiffmk</i> relies on the <b>-D</b> option of GNU <i>diff</i> to make a merged “#ifdef” output format. Busybox <i>diff</i> is known to not support it. Also see the <b>-x </b><i>diff-command</i> option.</p> <h2>Authors</h2>
+<p><i>gdiffmk</i> was written by <a href="mailto:MBianchi@Foveal.com">Mike Bianchi</a>, now retired. It is maintained by the <i>groff</i> developers.</p> <h2>See also</h2>
+<p><i><a href="/docs/linux/man/1-groff/">groff</a></i>(1), <i><a href="/docs/linux/man/1-nroff/">nroff</a></i>(1), <i><a href="/docs/linux/man/1-troff/">troff</a></i>(1), <i><a href="/docs/linux/man/7-roff/">roff</a></i>(7), <i><a href="/docs/linux/man/1-diff/">diff</a></i>(1)</p>
