@@ -8,12 +8,11 @@ url: "/docs/linux/man/1-docker-trust-key/"
 description: "docker-trust-key – Manage keys for signing Docker images"
 ---
 
-<p> docker-trust-key &#8211; Manage keys for signing Docker images </p>
-<h2>SYNOPSIS</h2>
-<p> <code>docker trust key</code> </p>
-<h2>DESCRIPTION</h2>
-<p> Manage keys for signing Docker images </p>
-<h2>OPTIONS</h2>
-<p> <code>-h</code>, <code>--help</code>[=false] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>help for key</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-docker-trust/">docker-trust</a>(1)</code>, <code><a href="/docs/linux/man/1-docker-trust-key-generate/">docker-trust-key-generate</a>(1)</code>, <code><a href="/docs/linux/man/1-docker-trust-key-load/">docker-trust-key-load</a>(1)</code> </p>
+<p>docker-trust-key – Manage keys for signing Docker images</p>
+
+ <h2>SYNOPSIS</h2>
+<pre><code>docker trust key</code></pre><h2>DESCRIPTION</h2>
+<p>Manage keys for signing Docker images</p>
+
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-docker-trust/">docker-trust</a>(1)</b>, <b><a href="/docs/linux/man/1-docker-trust-key-generate/">docker-trust-key-generate</a>(1)</b>, <b><a href="/docs/linux/man/1-docker-trust-key-load/">docker-trust-key-load</a>(1)</b></p>

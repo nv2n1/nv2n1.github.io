@@ -2370,14 +2370,14 @@
 {"id": 293377, "section": "1", "name": "docker-restart", "url": "/docs/linux/man/1-docker-restart/", "title": "docker-restart(1)", "description": "docker-restart – Restart one or more containers"}
 {"id": 293378, "section": "1", "name": "docker-rm", "url": "/docs/linux/man/1-docker-rm/", "title": "docker-rm(1)", "description": "docker-rm – Remove one or more containers"}
 {"id": 293379, "section": "1", "name": "docker-rmi", "url": "/docs/linux/man/1-docker-rmi/", "title": "docker-rmi(1)", "description": "docker-rmi – Remove one or more images"}
-{"id": 293380, "section": "1", "name": "docker-run", "url": "/docs/linux/man/1-docker-run/", "title": "docker-run(1)", "description": "docker-run – Run a command in a new container"}
+{"id": 293380, "section": "1", "name": "docker-run", "url": "/docs/linux/man/1-docker-run/", "title": "docker-run(1)", "description": "docker-run – Create and run a new container from an image"}
 {"id": 293381, "section": "1", "name": "docker-save", "url": "/docs/linux/man/1-docker-save/", "title": "docker-save(1)", "description": "docker-save – Save one or more images to a tar archive (streamed to STDOUT by default)"}
-{"id": 293382, "section": "1", "name": "docker-search", "url": "/docs/linux/man/1-docker-search/", "title": "docker-search(1)", "description": "docker-search – Search the Docker Hub for images"}
+{"id": 293382, "section": "1", "name": "docker-search", "url": "/docs/linux/man/1-docker-search/", "title": "docker-search(1)", "description": "docker-search – Search Docker Hub for images"}
 {"id": 293383, "section": "1", "name": "docker-secret-create", "url": "/docs/linux/man/1-docker-secret-create/", "title": "docker-secret-create(1)", "description": "docker-secret-create – Create a secret from a file or STDIN as content"}
 {"id": 293384, "section": "1", "name": "docker-secret-inspect", "url": "/docs/linux/man/1-docker-secret-inspect/", "title": "docker-secret-inspect(1)", "description": "docker-secret-inspect – Display detailed information on one or more secrets"}
 {"id": 293385, "section": "1", "name": "docker-secret-ls", "url": "/docs/linux/man/1-docker-secret-ls/", "title": "docker-secret-ls(1)", "description": "docker-secret-ls – List secrets"}
 {"id": 293386, "section": "1", "name": "docker-secret-rm", "url": "/docs/linux/man/1-docker-secret-rm/", "title": "docker-secret-rm(1)", "description": "docker-secret-rm – Remove one or more secrets"}
-{"id": 293387, "section": "1", "name": "docker-secret", "url": "/docs/linux/man/1-docker-secret/", "title": "docker-secret(1)", "description": "docker-secret – Manage Docker secrets"}
+{"id": 293387, "section": "1", "name": "docker-secret", "url": "/docs/linux/man/1-docker-secret/", "title": "docker-secret(1)", "description": "docker-secret – Manage Swarm secrets"}
 {"id": 293388, "section": "1", "name": "docker-service-create", "url": "/docs/linux/man/1-docker-service-create/", "title": "docker-service-create(1)", "description": "docker-service-create – Create a new service"}
 {"id": 293389, "section": "1", "name": "docker-service-inspect", "url": "/docs/linux/man/1-docker-service-inspect/", "title": "docker-service-inspect(1)", "description": "docker-service-inspect – Display detailed information on one or more services"}
 {"id": 293390, "section": "1", "name": "docker-service-logs", "url": "/docs/linux/man/1-docker-service-logs/", "title": "docker-service-logs(1)", "description": "docker-service-logs – Fetch the logs of a service or task"}
@@ -2387,13 +2387,13 @@
 {"id": 293394, "section": "1", "name": "docker-service-rollback", "url": "/docs/linux/man/1-docker-service-rollback/", "title": "docker-service-rollback(1)", "description": "docker-service-rollback – Revert changes to a service's configuration"}
 {"id": 293395, "section": "1", "name": "docker-service-scale", "url": "/docs/linux/man/1-docker-service-scale/", "title": "docker-service-scale(1)", "description": "docker-service-scale – Scale one or multiple replicated services"}
 {"id": 293396, "section": "1", "name": "docker-service-update", "url": "/docs/linux/man/1-docker-service-update/", "title": "docker-service-update(1)", "description": "docker-service-update – Update a service"}
-{"id": 293397, "section": "1", "name": "docker-service", "url": "/docs/linux/man/1-docker-service/", "title": "docker-service(1)", "description": "docker-service – Manage services"}
+{"id": 293397, "section": "1", "name": "docker-service", "url": "/docs/linux/man/1-docker-service/", "title": "docker-service(1)", "description": "docker-service – Manage Swarm services"}
 {"id": 293398, "section": "1", "name": "docker-stack-deploy", "url": "/docs/linux/man/1-docker-stack-deploy/", "title": "docker-stack-deploy(1)", "description": "docker-stack-deploy – Deploy a new stack or update an existing stack"}
 {"id": 293399, "section": "1", "name": "docker-stack-ls", "url": "/docs/linux/man/1-docker-stack-ls/", "title": "docker-stack-ls(1)", "description": "docker-stack-ls – List stacks"}
 {"id": 293400, "section": "1", "name": "docker-stack-ps", "url": "/docs/linux/man/1-docker-stack-ps/", "title": "docker-stack-ps(1)", "description": "docker-stack-ps – List the tasks in the stack"}
 {"id": 293401, "section": "1", "name": "docker-stack-rm", "url": "/docs/linux/man/1-docker-stack-rm/", "title": "docker-stack-rm(1)", "description": "docker-stack-rm – Remove one or more stacks"}
 {"id": 293402, "section": "1", "name": "docker-stack-services", "url": "/docs/linux/man/1-docker-stack-services/", "title": "docker-stack-services(1)", "description": "docker-stack-services – List the services in the stack"}
-{"id": 293403, "section": "1", "name": "docker-stack", "url": "/docs/linux/man/1-docker-stack/", "title": "docker-stack(1)", "description": "docker-stack – Manage Docker stacks"}
+{"id": 293403, "section": "1", "name": "docker-stack", "url": "/docs/linux/man/1-docker-stack/", "title": "docker-stack(1)", "description": "docker-stack – Manage Swarm stacks"}
 {"id": 293404, "section": "1", "name": "docker-start", "url": "/docs/linux/man/1-docker-start/", "title": "docker-start(1)", "description": "docker-start – Start one or more stopped containers"}
 {"id": 293405, "section": "1", "name": "docker-stats", "url": "/docs/linux/man/1-docker-stats/", "title": "docker-stats(1)", "description": "docker-stats – Display a live stream of container(s) resource usage statistics"}
 {"id": 293406, "section": "1", "name": "docker-stop", "url": "/docs/linux/man/1-docker-stop/", "title": "docker-stop(1)", "description": "docker-stop – Stop one or more running containers"}
