@@ -514,6 +514,30 @@ class ReadSourceSoInclude(unittest.TestCase):
         self.assertNotIn("#c.", out)
         self.assertNotIn("linux.die.net", out)
 
+    def test_clean_empty_sphinx_angles_preserves_pre(self):
+        html = (
+            "<p>Initializes <code>bson_t</code> &lt;&gt; via <code>bson_init()</code> &lt;&gt;.</p>\n"
+            "<pre><code>template&lt;&gt; struct Foo {};</code></pre>"
+        )
+        out = convert.clean_external_artifacts(html)
+        self.assertEqual(
+            out,
+            "<p>Initializes <code>bson_t</code> via <code>bson_init()</code>.</p>\n"
+            "<pre><code>template&lt;&gt; struct Foo {};</code></pre>",
+        )
+
+    def test_extract_description_falls_back_to_description_section(self):
+        body = (
+            "<pre><code>void bson_init (bson_t *b);</code></pre>\n"
+            "<h2>DESCRIPTION</h2>\n"
+            "<p>The <code>bson_init()</code> function shall initialize a stack-allocated bson_t. "
+            "More details follow.</p>"
+        )
+        self.assertEqual(
+            convert.extract_description(body, "bson_init"),
+            "bson_init \u2013 The bson_init() function shall initialize a stack-allocated bson_t.",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

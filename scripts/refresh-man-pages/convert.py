@@ -500,18 +500,39 @@ def clean_external_artifacts(x):
     x = re.sub(r"[ \t]*&lt;#c\.[^&]*?&gt;", "", x)
     x = re.sub(r"[ \t]*&lt;#std-[^&]*?&gt;", "", x)
     x = re.sub(r"[ \t]*&lt;https://linux\.die\.net/man/[^&]*?&gt;", "", x)
-    return x
+    # Strip empty Sphinx cross-ref tails (&lt;&gt;) outside <pre> blocks
+    # (preserving C++ template<> inside code blocks).
+    segs = re.split(r"(<pre>.*?</pre>)", x, flags=re.S)
+    for i, seg in enumerate(segs):
+        if not seg.startswith("<pre>"):
+            segs[i] = re.sub(r"[ \t]*&lt;&gt;", "", seg)
+    return "".join(segs)
 
 
 def extract_description(body_html, name):
     m = re.search(r"<h2>\s*NAME\s*</h2>\s*<p>(.*?)</p>", body_html, re.S | re.I)
     if not m:
         m = re.search(r"^\s*<p>(.*?)</p>", body_html, re.S)
-        if not m:
-            return name
+    if m:
         text = inline_text(m.group(1))
     else:
-        text = inline_text(m.group(1))
+        # Sphinx function pages omit NAME and open with SYNOPSIS (<pre><code>),
+        # so fall back to the first sentence under DESCRIPTION.
+        md = re.search(r"<h2>\s*DESCRIPTION\s*</h2>\s*<p>(.*?)</p>", body_html, re.S | re.I)
+        if not md:
+            return name
+        sent = re.sub(r"\s+", " ", inline_text(md.group(1))).strip()
+        if not sent:
+            return name
+        # Trim to first sentence (avoiding abbreviations like e.g. / i.e.)
+        sm = re.match(r"(.+?(?<!\be\.g)(?<!\bi\.e)[.!?])(?:\s|$)", sent)
+        if sm:
+            sent = sm.group(1)
+        if len(sent) > 180:
+            sent = sent[:177].rsplit(" ", 1)[0].rstrip(",;:") + "..."
+        if re.match(rf"{re.escape(name)}\b", sent, re.I):
+            return sent
+        return f"{name} \u2013 {sent}"
     text = re.sub(r"\s+", " ", text)
     mm = re.match(rf"({re.escape(name)})\s+[-\u2013\u2014]\s*(.+)$", text, re.I)
     if mm:
