@@ -7,21 +7,20 @@ url: "/docs/linux/man/3-tk_gethwnd/"
 description: "Tk_GetHWND, Tk_AttachHWND – manage interactions between the Windows handle and an X window"
 ---
 
-<p>Tk_GetHWND, Tk_AttachHWND &#8211; manage interactions between the Windows handle and an X window </p>
-<h2>Synopsis</h2>
-<pre><code>#include &lt;tkPlatDecls.h&gt;</code>
+<p>Tk_GetHWND, Tk_AttachHWND – manage interactions between the Windows handle and an X window</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;tkPlatDecls.h&gt;
 HWND
-<code>Tk_GetHWND</code>(<i>window</i>)
+Tk_GetHWND(window)
 Window
-<code>Tk_AttachHWND</code>(<i>tkwin, hwnd</i>)</pre>
-<h2>Arguments</h2>
-<dl COMPACT>
-<dd>Window <i>window</i> (in) X token for window.</dd>
-<dd>Tk_Window <i>tkwin</i> (in) Tk window for window.</dd>
-<dd>HWND <i>hwnd</i> (in) Windows HWND for window.
-</dd></dl>
-<h2>Description</h2>
-<p><code>Tk_GetHWND</code> returns the Windows HWND identifier for X Windows window given by <i>window</i>. </p>
-<p> <code>Tk_AttachHWND</code> binds the Windows HWND identifier to the specified Tk_Window given by <i>tkwin</i>. It returns an X Windows window that encapsulates the HWND. </p>
-<h2>Keywords</h2>
+Tk_AttachHWND(tkwin, hwnd)</code></pre><h2>ARGUMENTS</h2>
+<dl> 
+<dt>Window <i>window</i> (in)</dt> 
+<dd>X token for window.</dd> 
+<dt>Tk_Window <i>tkwin</i> (in)</dt> 
+<dd>Tk window for window.</dd> 
+<dt>HWND <i>hwnd</i> (in)</dt> 
+<dd>Windows HWND for window.</dd>
+</dl> <h2>DESCRIPTION</h2>
+<p><b>Tk_GetHWND</b> returns the Windows HWND identifier for X Windows window given by <i>window</i>.</p>
+<p><b>Tk_AttachHWND</b> binds the Windows HWND identifier to the specified Tk_Window given by <i>tkwin</i>. It returns an X Windows window that encapsulates the HWND.</p> <h2>KEYWORDS</h2>
 <p>identifier, window</p>
