@@ -8,82 +8,71 @@ url: "/docs/linux/man/1-rustdoc/"
 description: "rustdoc – generate documentation from Rust source code"
 ---
 
-<p> rustdoc &#8211; generate documentation from Rust source code</p>
-<h2>SYNOPSIS</h2>
-<p> <code>rustdoc</code> [<i>OPTIONS</i>] <i>INPUT</i> </p>
-<h2>DESCRIPTION</h2>
-<p> This tool generates API reference documentation by extracting comments from source code written in the Rust language, available at &lt;<code><a rel="nofollow" href="https://www.rust-lang.org">https://www.rust-lang.org</a></code>&gt;. It accepts several input formats and provides several output formats for the generated documentation. </p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-r</code>, <code>--input-format</code> <i>FORMAT</i></dt>
-<dd> html or json (default: inferred)</dd>
-<dt><code>-w</code>, <code>--output-format</code> <i>FORMAT</i></dt>
-<dd> html or json (default: html)</dd>
-<dt><code>-o</code>, <code>--output</code> <i>OUTPUT</i></dt>
-<dd> where to place the output (default: <i>doc/</i> for html, <i>doc.json</i> for json)</dd>
-<dt><code>--passes</code> <i>LIST</i></dt>
-<dd> space-separated list of passes to run (default: &#8221;)</dd>
-<dt><code>--no-defaults</code></dt>
-<dd> don&#8217;t run the default passes</dd>
-<dt><code>--plugins</code> <i>LIST</i></dt>
-<dd> space-separated list of plugins to run (default: &#8221;)</dd>
-<dt><code>--plugin-path</code> <i>DIR</i></dt>
-<dd> directory to load plugins from (default: <i>/tmp/rustdoc_ng/plugins</i>)</dd>
-<dt><code>--target</code> <i>TRIPLE</i></dt>
-<dd> target triple to document</dd>
-<dt><code>--crate-name</code> <i>NAME</i></dt>
-<dd> specify the name of this crate</dd>
-<dt><code>-L</code>, <code>--library-path</code> <i>DIR</i></dt>
-<dd> directory to add to crate search path</dd>
-<dt><code>--cfg</code> <i>SPEC</i></dt>
-<dd> pass a <i>--cfg</i> to rustc</dd>
-<dt><code>--extern</code> <i>VAL</i></dt>
-<dd> pass an <i>--extern</i> to rustc</dd>
-<dt><code>--test</code></dt>
-<dd> run code examples as tests</dd>
-<dt><code>--test-args</code> <i>ARGS</i></dt>
-<dd> pass arguments to the test runner</dd>
-<dt><code>--html-in-header</code> <i>FILE</i></dt>
-<dd> file to add to &lt;head&gt;</dd>
-<dt><code>--html-before-content</code> <i>FILE</i></dt>
-<dd> file to add in &lt;body&gt;, before content</dd>
-<dt><code>--html-after-content</code> <i>FILE</i></dt>
-<dd> file to add in &lt;body&gt;, after content</dd>
-<dt><code>--markdown-css</code> <i>FILE</i></dt>
-<dd> CSS files to include via &lt;link&gt; in a rendered Markdown file</dd>
-<dt><code>--markdown-playground-url</code> <i>URL</i></dt>
-<dd> URL to send code snippets to</dd>
-<dt><code>--markdown-no-toc</code></dt>
-<dd> don&#8217;t include table of contents</dd>
-<dt><code>-h</code>, <code>--help</code></dt>
-<dd> Print help</dd>
-<dt><code>-V</code>, <code>--version</code></dt>
-<dd> Print rustdoc&#8217;s version </dd>
-</dl>
-<h2>OUTPUT FORMATS</h2>
-<p> The rustdoc tool can generate output in either an HTML or JSON format. </p>
-<p> If using an HTML format, then the specified output destination will be the root directory of an HTML structure for all the documentation. Pages will be placed into this directory, and source files will also possibly be rendered into it as well. </p>
-<p> If using a JSON format, then the specified output destination will have the rustdoc output serialized as JSON into it. This output format exists to pre-compile documentation for crates, and for usage in non-rustdoc tools. The JSON output is the following hash: </p>
-<p>&nbsp;{<br/>
-&nbsp;&nbsp;&quot;schema&quot;: VERSION,<br/>
-&nbsp;&nbsp;&quot;crate&quot;: &#8230;,<br/>
-&nbsp;&nbsp;&quot;plugins&quot;: &#8230;,<br/>
-&nbsp;} </p>
-<p> The schema version indicates what the structure of crate/plugins will look like. Within a schema version the structure will remain the same. The <i>crate</i> field will contain all relevant documentation for the source being documented, and the <i>plugins</i> field will contain the output of the plugins run over the crate. </p>
-<h2>EXAMPLES</h2>
-<p> To generate documentation for the source in the current directory:<br/>
-&nbsp;$&nbsp;rustdoc hello.rs </p>
-<p> List all available passes that rustdoc has, along with default passes:<br/>
-&nbsp;$&nbsp;rustdoc --passes list </p>
-<p> To precompile the documentation for a crate, and then use it to render html at a later date:<br/>
-&nbsp;$&nbsp;rustdoc -w json hello.rs<br/>
-&nbsp;$&nbsp;rustdoc doc.json </p>
-<p> The generated HTML can be viewed with any standard web browser. </p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-rustc/">rustc</a></code>(1) </p>
-<h2>BUGS</h2>
-<p> See &lt;<code><a rel="nofollow" href="https://github.com/rust-lang/rust/issues">https://github.com/rust-lang/rust/issues</a></code>&gt; for issues. </p>
-<h2>AUTHOR</h2>
-<p> See <i>AUTHORS.txt</i> in the Rust source distribution. </p>
-<h2>COPYRIGHT</h2>
-<p> This work is dual-licensed under Apache 2.0 and MIT terms. See <i>COPYRIGHT</i> file in the rust source distribution. </p>
+<p>rustdoc – generate documentation from Rust source code</p> <h2>SYNOPSIS</h2>
+<pre><code>rustdoc [OPTIONS] INPUT</code></pre><h2>DESCRIPTION</h2>
+<p>This tool generates API reference documentation by extracting comments from source code written in the Rust language, available at &lt;<b>https://www.rust-lang.org</b>&gt;. It accepts several input formats and provides several output formats for the generated documentation.</p>
+ <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-r</b>, <b>--input-format</b> <i>FORMAT</i></dt> 
+<dd>rust</dd> 
+<dt><b>-w</b>, <b>--output-format</b> <i>FORMAT</i></dt> 
+<dd>html</dd> 
+<dt><b>-o</b>, <b>--output</b> <i>OUTPUT</i>,</dt> 
+<dd>where to place the output (default: <i>doc/</i> for html)</dd> 
+<dt><b>--passes</b> <i>LIST</i></dt> 
+<dd>space‐separated list of passes to run (default: '')</dd> 
+<dt><b>--no-defaults</b></dt> 
+<dd>don't run the default passes</dd> 
+<dt><b>--plugins</b> <i>LIST</i></dt> 
+<dd>space-separated list of plugins to run (default: '')</dd> 
+<dt><b>--plugin-path</b> <i>DIR</i></dt> 
+<dd>directory to load plugins from (default: <i>/tmp/rustdoc_ng/plugins</i>)</dd> 
+<dt><b>--target</b> <i>TRIPLE</i></dt> 
+<dd>target triple to document</dd> 
+<dt><b>--crate-name</b> <i>NAME</i></dt> 
+<dd>specify the name of this crate</dd> 
+<dt><b>-L</b>, <b>--library-path</b> <i>DIR</i></dt> 
+<dd>directory to add to crate search path</dd> 
+<dt><b>--cfg</b> <i>SPEC</i></dt> 
+<dd>pass a <i>--cfg</i> to rustc</dd> 
+<dt><b>--extern</b> <i>VAL</i></dt> 
+<dd>pass an <i>--extern</i> to rustc</dd> 
+<dt><b>--test</b></dt> 
+<dd>run code examples as tests</dd> 
+<dt><b>--test-args</b> <i>ARGS</i></dt> 
+<dd>pass arguments to the test runner</dd> 
+<dt><b>--html-in-header</b> <i>FILE</i></dt> 
+<dd>file to add to &lt;head&gt;</dd> 
+<dt><b>--html-before-content</b> <i>FILES</i></dt> 
+<dd>files to include inline between &lt;body&gt; and the content of a rendered Markdown file or generated documentation</dd> 
+<dt><b>--markdown-before-content</b> <i>FILES</i></dt> 
+<dd>files to include inline between &lt;body&gt; and the content of a rendered Markdown file or generated documentation</dd> 
+<dt><b>--html-after-content</b> <i>FILES</i></dt> 
+<dd>files to include inline between the content and &lt;/body&gt; of a rendered Markdown file or generated documentation</dd> 
+<dt><b>--markdown-after-content</b> <i>FILES</i></dt> 
+<dd>files to include inline between the content and &lt;/body&gt; of a rendered Markdown file or generated documentation</dd> 
+<dt><b>--markdown-css</b> <i>FILES</i></dt> 
+<dd>CSS files to include via &lt;link&gt; in a rendered Markdown file Markdown file or generated documentation</dd> 
+<dt><b>--markdown-playground-url</b> <i>URL</i></dt> 
+<dd>URL to send code snippets to</dd> 
+<dt><b>--markdown-no-toc</b></dt> 
+<dd>don't include table of contents</dd> 
+<dt><b>-h</b>, <b>--extend-css</b></dt> 
+<dd>to redefine some css rules with a given file to generate doc with your own theme</dd> 
+<dt><b>-V</b>, <b>--version</b></dt> 
+<dd>Print rustdoc's version  </dd>
+</dl> <h2>OUTPUT FORMATS</h2>
+<p>The rustdoc tool can generate output in an HTML format.</p>
+<p>If using an HTML format, then the specified output destination will be the root directory of an HTML structure for all the documentation. Pages will be placed into this directory, and source files will also possibly be rendered into it as well.</p>
+ <h2>EXAMPLES</h2>
+<p>To generate documentation for the source in the current directory: <br/> $ rustdoc hello.rs</p>
+<p>List all available passes that rustdoc has, along with default passes: <br/> $ rustdoc --passes list</p>
+<p>The generated HTML can be viewed with any standard web browser.</p>
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-rustc/">rustc</a></b>(1)</p>
+ <h2>BUGS</h2>
+<p>See &lt;<b>https://github.com/rust-lang/rust/issues</b>&gt; for issues.</p>
+ <h2>AUTHOR</h2>
+<p>See the version control history or &lt;<b>https://thanks.rust-lang.org</b>&gt;</p>
+ <h2>COPYRIGHT</h2>
+<p>This work is dual‐licensed under Apache 2.0 and MIT terms. See <i>COPYRIGHT</i> file in the rust source distribution.</p>

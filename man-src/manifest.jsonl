@@ -10004,7 +10004,7 @@
 {"id": 301059, "section": "1", "name": "pstoedit", "url": "/docs/linux/man/1-pstoedit/", "title": "pstoedit(1)", "description": "pstoedit – a tool converting PostScript and PDF files into various vector graphic formats"}
 {"id": 301060, "section": "1", "name": "pstoimg", "url": "/docs/linux/man/1-pstoimg/", "title": "pstoimg(1)", "description": "pstoimg – Convert a PostScript file to a bitmap image using Ghostscript and the Netpbm utilities"}
 {"id": 301061, "section": "1", "name": "pstopdf", "url": "/docs/linux/man/1-pstopdf/", "title": "pstopdf(1)", "description": "pstopdf – convert EPS to PDF"}
-{"id": 301062, "section": "1", "name": "pstopnm", "url": "/docs/linux/man/1-pstopnm/", "title": "pstopnm(1)", "description": "pstopnm – convert a PostScript file into a portable anymap"}
+{"id": 301062, "section": "1", "name": "pstopnm", "url": "/docs/linux/man/1-pstopnm/", "title": "pstopnm(1)", "description": "pstopnm – convert a PostScript file to a PNM image"}
 {"id": 301063, "section": "1", "name": "pstops", "url": "/docs/linux/man/1-pstops/", "title": "pstops(1)", "description": "pstops – shuffle pages in a PostScript file"}
 {"id": 301064, "section": "1", "name": "pstree", "url": "/docs/linux/man/1-pstree/", "title": "pstree(1)", "description": "pstree – display a tree of processes"}
 {"id": 301065, "section": "1", "name": "pstree-x11", "url": "/docs/linux/man/1-pstree-x11/", "title": "pstree-x11(1)", "description": "pstree – display a tree of processes"}
@@ -10212,7 +10212,7 @@
 {"id": 301267, "section": "1", "name": "qrls", "url": "/docs/linux/man/1-qrls/", "title": "qrls(1)", "description": "qrls – release batch jobs"}
 {"id": 301268, "section": "1", "name": "qrstat", "url": "/docs/linux/man/1-qrstat/", "title": "qrstat(1)", "description": "qrstat – show the status of xxQS_NAMExx Advance Reservations (AR)"}
 {"id": 301269, "section": "1", "name": "qrsub", "url": "/docs/linux/man/1-qrsub/", "title": "qrsub(1)", "description": "qrsub – Submit an Advance Reservation (AR) to xxQS_NAMExx."}
-{"id": 301270, "section": "1", "name": "qrttoppm", "url": "/docs/linux/man/1-qrttoppm/", "title": "qrttoppm(1)", "description": "qrttoppm – convert output from the QRT ray tracer into a portable pixmap"}
+{"id": 301270, "section": "1", "name": "qrttoppm", "url": "/docs/linux/man/1-qrttoppm/", "title": "qrttoppm(1)", "description": "qrttoppm – convert output from the QRT ray tracer to a PPM image"}
 {"id": 301271, "section": "1", "name": "qsched", "url": "/docs/linux/man/1-qsched/", "title": "qsched(1)", "description": "qsched, process-scheduler-log – show scheduling information on resource reservation"}
 {"id": 301272, "section": "1", "name": "qselect-ge", "url": "/docs/linux/man/1-qselect-ge/", "title": "qselect-ge(1)", "description": "qselect – select queues."}
 {"id": 301273, "section": "1", "name": "qselect-torque", "url": "/docs/linux/man/1-qselect-torque/", "title": "qselect-torque(1)", "description": "qselect – select pbs batch jobs"}
@@ -10245,7 +10245,7 @@
 {"id": 301300, "section": "1", "name": "queryparse", "url": "/docs/linux/man/1-queryparse/", "title": "queryparse(1)", "description": "queryparse – extract DNS queries from pcap capture files."}
 {"id": 301301, "section": "1", "name": "quest", "url": "/docs/linux/man/1-quest/", "title": "quest(1)", "description": "quest – Xapian command line search tool"}
 {"id": 301302, "section": "1", "name": "quickbook", "url": "/docs/linux/man/1-quickbook/", "title": "quickbook(1)", "description": "Quickbook – WikiWiki style documentation tool geared towards C++ documentation"}
-{"id": 301303, "section": "1", "name": "quilt", "url": "/docs/linux/man/1-quilt/", "title": "quilt(1)", "description": "quilt – tool to manage series of patches"}
+{"id": 301303, "section": "1", "name": "quilt", "url": "/docs/linux/man/1-quilt/", "title": "quilt(1)", "description": "quilt – manage a series of patches"}
 {"id": 301304, "section": "1", "name": "quodlibet", "url": "/docs/linux/man/1-quodlibet/", "title": "quodlibet(1)", "description": "quodlibet – audio library manager and player"}
 {"id": 301305, "section": "1", "name": "quota", "url": "/docs/linux/man/1-quota/", "title": "quota(1)", "description": "quota – display disk usage and limits"}
 {"id": 301306, "section": "1", "name": "quotasync", "url": "/docs/linux/man/1-quotasync/", "title": "quotasync(1)", "description": "quotasync – synchronize in-kernel file system usage and limits to disk format"}
@@ -10315,7 +10315,7 @@
 {"id": 301371, "section": "1", "name": "rasterintro", "url": "/docs/linux/man/1-rasterintro/", "title": "rasterintro(1)", "description": ""}
 {"id": 301372, "section": "1", "name": "rastream", "url": "/docs/linux/man/1-rastream/", "title": "rastream(1)", "description": "rastream – stream block processor for argus(8) data."}
 {"id": 301373, "section": "1", "name": "rastrip", "url": "/docs/linux/man/1-rastrip/", "title": "rastrip(1)", "description": "rastrip – strip argus(8) data file."}
-{"id": 301374, "section": "1", "name": "rasttopnm", "url": "/docs/linux/man/1-rasttopnm/", "title": "rasttopnm(1)", "description": "rasttopnm – convert a Sun rasterfile into a portable anymap"}
+{"id": 301374, "section": "1", "name": "rasttopnm", "url": "/docs/linux/man/1-rasttopnm/", "title": "rasttopnm(1)", "description": "rasttopnm – convert a Sun rasterfile to a PNM image"}
 {"id": 301375, "section": "1", "name": "rasview", "url": "/docs/linux/man/1-rasview/", "title": "rasview(1)", "description": "rasview – Raster file previewer for the X Window System."}
 {"id": 301376, "section": "1", "name": "ratop", "url": "/docs/linux/man/1-ratop/", "title": "ratop(1)", "description": "ratop – display and update sorted network flow data"}
 {"id": 301377, "section": "1", "name": "raw2hdf", "url": "/docs/linux/man/1-raw2hdf/", "title": "raw2hdf(1)", "description": "raw2hdf – Create an .hdf hard disk image from a raw data file"}
@@ -10323,8 +10323,8 @@
 {"id": 301379, "section": "1", "name": "rawdog", "url": "/docs/linux/man/1-rawdog/", "title": "rawdog(1)", "description": "rawdog – an RSS Aggregator Without Delusions Of Grandeur"}
 {"id": 301380, "section": "1", "name": "rawlog-grabber", "url": "/docs/linux/man/1-rawlog-grabber/", "title": "rawlog-grabber(1)", "description": "rawlog-grabber – Collects data from robotic sensors"}
 {"id": 301381, "section": "1", "name": "rawshark", "url": "/docs/linux/man/1-rawshark/", "title": "rawshark(1)", "description": "rawshark – Dump and analyze raw pcap data"}
-{"id": 301382, "section": "1", "name": "rawtopgm", "url": "/docs/linux/man/1-rawtopgm/", "title": "rawtopgm(1)", "description": "rawtopgm – convert raw grayscale bytes into a portable graymap"}
-{"id": 301383, "section": "1", "name": "rawtoppm", "url": "/docs/linux/man/1-rawtoppm/", "title": "rawtoppm(1)", "description": "rawtoppm – convert raw RGB bytes into a portable pixmap"}
+{"id": 301382, "section": "1", "name": "rawtopgm", "url": "/docs/linux/man/1-rawtopgm/", "title": "rawtopgm(1)", "description": "rawtopgm – convert raw grayscale bytes to a PGM image"}
+{"id": 301383, "section": "1", "name": "rawtoppm", "url": "/docs/linux/man/1-rawtoppm/", "title": "rawtoppm(1)", "description": "rawtoppm – convert a stream of raw RGB bytes to a PPM image"}
 {"id": 301384, "section": "1", "name": "raxml", "url": "/docs/linux/man/1-raxml/", "title": "raxml(1)", "description": "raxml – convert argus(8) data to XML."}
 {"id": 301385, "section": "1", "name": "razor-admin", "url": "/docs/linux/man/1-razor-admin/", "title": "razor-admin(1)", "description": ""}
 {"id": 301386, "section": "1", "name": "razor-check", "url": "/docs/linux/man/1-razor-check/", "title": "razor-check(1)", "description": ""}
@@ -10414,7 +10414,7 @@
 {"id": 301470, "section": "1", "name": "redland-config", "url": "/docs/linux/man/1-redland-config/", "title": "redland-config(1)", "description": "redland-config – script to get information about the installed version of Redland"}
 {"id": 301471, "section": "1", "name": "redland-db-upgrade", "url": "/docs/linux/man/1-redland-db-upgrade/", "title": "redland-db-upgrade(1)", "description": "redland-db-upgrade – upgrade older Redland databases to 0.9.12 format"}
 {"id": 301472, "section": "1", "name": "redshift", "url": "/docs/linux/man/1-redshift/", "title": "redshift(1)", "description": "redshift – set color temperature of display according to time of day"}
-{"id": 301473, "section": "1", "name": "refer", "url": "/docs/linux/man/1-refer/", "title": "refer(1)", "description": "refer – preprocess bibliographic references for groff"}
+{"id": 301473, "section": "1", "name": "refer", "url": "/docs/linux/man/1-refer/", "title": "refer(1)", "description": "refer – process bibliographic references for groff"}
 {"id": 301474, "section": "1", "name": "refile", "url": "/docs/linux/man/1-refile/", "title": "refile(1)", "description": "refile – file message in other folders"}
 {"id": 301475, "section": "1", "name": "reformail", "url": "/docs/linux/man/1-reformail/", "title": "reformail(1)", "description": "reformail – E-mail reformatting tool"}
 {"id": 301476, "section": "1", "name": "reformime", "url": "/docs/linux/man/1-reformime/", "title": "reformime(1)", "description": "reformime – MIME E-mail reformatting tool"}
@@ -10502,7 +10502,7 @@
 {"id": 301559, "section": "1", "name": "rfcomm", "url": "/docs/linux/man/1-rfcomm/", "title": "rfcomm(1)", "description": "rfcomm – RFCOMM configuration utility"}
 {"id": 301560, "section": "1", "name": "rgb2pct", "url": "/docs/linux/man/1-rgb2pct/", "title": "rgb2pct(1)", "description": "rgb2pct – rgb2pct.py Convert a 24bit RGB image to 8bit paletted"}
 {"id": 301561, "section": "1", "name": "rgb2ycbcr", "url": "/docs/linux/man/1-rgb2ycbcr/", "title": "rgb2ycbcr(1)", "description": "rgb2ycbcr – convert non-YCbCr TIFF images to a YCbCr TIFF image"}
-{"id": 301562, "section": "1", "name": "rgb3toppm", "url": "/docs/linux/man/1-rgb3toppm/", "title": "rgb3toppm(1)", "description": "rgb3toppm – combine three portable graymaps into one portable pixmap"}
+{"id": 301562, "section": "1", "name": "rgb3toppm", "url": "/docs/linux/man/1-rgb3toppm/", "title": "rgb3toppm(1)", "description": "rgb3toppm – combine three PGM images (R, G, B) into one PPM image"}
 {"id": 301563, "section": "1", "name": "rgrep", "url": "/docs/linux/man/1-rgrep/", "title": "rgrep(1)", "description": "grep, egrep, fgrep, rgrep – print lines that match patterns"}
 {"id": 301564, "section": "1", "name": "rgview", "url": "/docs/linux/man/1-rgview/", "title": "rgview(1)", "description": "vim – Vi IMproved, a programmer's text editor"}
 {"id": 301565, "section": "1", "name": "rgvim", "url": "/docs/linux/man/1-rgvim/", "title": "rgvim(1)", "description": "vim – Vi IMproved, a programmer's text editor"}
@@ -10526,7 +10526,7 @@
 {"id": 301583, "section": "1", "name": "rivlogin", "url": "/docs/linux/man/1-rivlogin/", "title": "rivlogin(1)", "description": "clogin – Cisco login script"}
 {"id": 301584, "section": "1", "name": "rivrancid", "url": "/docs/linux/man/1-rivrancid/", "title": "rivrancid(1)", "description": "rancid – Cisco configuration filter"}
 {"id": 301585, "section": "1", "name": "rlatopam", "url": "/docs/linux/man/1-rlatopam/", "title": "rlatopam(1)", "description": "rlatopam – convert Alias/Wavefront RLA and RPF image files to PAM image files."}
-{"id": 301586, "section": "1", "name": "rletopnm", "url": "/docs/linux/man/1-rletopnm/", "title": "rletopnm(1)", "description": "rletopnm – convert a Utah Raster Tools RLE image file into a PNM image file."}
+{"id": 301586, "section": "1", "name": "rletopnm", "url": "/docs/linux/man/1-rletopnm/", "title": "rletopnm(1)", "description": "rletopnm – convert a Utah Raster Tools RLE image file to a PNM image file."}
 {"id": 301587, "section": "1", "name": "rlibmap", "url": "/docs/linux/man/1-rlibmap/", "title": "rlibmap(1)", "description": "rlibmap – ROOT utility to create class to library maps"}
 {"id": 301588, "section": "1", "name": "rlmgr", "url": "/docs/linux/man/1-rlmgr/", "title": "rlmgr(1)", "description": "rlmgr – administration utility for QDBM Relic"}
 {"id": 301589, "section": "1", "name": "rlog", "url": "/docs/linux/man/1-rlog/", "title": "rlog(1)", "description": "rlog – print log messages and other information about RCS files"}
@@ -10781,7 +10781,7 @@
 {"id": 301838, "section": "1", "name": "saxonq", "url": "/docs/linux/man/1-saxonq/", "title": "saxonq(1)", "description": "saxon8q – manual page for saxon8q"}
 {"id": 301839, "section": "1", "name": "sbattach", "url": "/docs/linux/man/1-sbattach/", "title": "sbattach(1)", "description": "sbattach – UEFI secure boot detached signature tool"}
 {"id": 301840, "section": "1", "name": "sbcl", "url": "/docs/linux/man/1-sbcl/", "title": "sbcl(1)", "description": "SBCL — Steel Bank Common Lisp"}
-{"id": 301841, "section": "1", "name": "sbigtopgm", "url": "/docs/linux/man/1-sbigtopgm/", "title": "sbigtopgm(1)", "description": "sbigtopgm – convert an SBIG CCDOPS file into a portable graymap"}
+{"id": 301841, "section": "1", "name": "sbigtopgm", "url": "/docs/linux/man/1-sbigtopgm/", "title": "sbigtopgm(1)", "description": "sbigtopgm – convert an SBIG CCDOPS file to PGM"}
 {"id": 301842, "section": "1", "name": "sbkeysync", "url": "/docs/linux/man/1-sbkeysync/", "title": "sbkeysync(1)", "description": "sbkeysync – UEFI secure boot key synchronization tool"}
 {"id": 301843, "section": "1", "name": "sbsiglist", "url": "/docs/linux/man/1-sbsiglist/", "title": "sbsiglist(1)", "description": "sbsiglist – Create EFI_SIGNATURE_LIST signature databases"}
 {"id": 301844, "section": "1", "name": "sbsign", "url": "/docs/linux/man/1-sbsign/", "title": "sbsign(1)", "description": "sbsign – UEFI secure boot signing tool"}
@@ -10918,7 +10918,7 @@
 {"id": 301976, "section": "1", "name": "sessreg", "url": "/docs/linux/man/1-sessreg/", "title": "sessreg(1)", "description": "sessreg – manage utmpx/wtmpx entries for non-init clients"}
 {"id": 301977, "section": "1", "name": "set", "url": "/docs/linux/man/1-set/", "title": "set(1)", "description": "set – set or unset options and positional parameters"}
 {"id": 301978, "section": "1", "name": "set_show_service", "url": "/docs/linux/man/1-set_show_service/", "title": "set_show_service(1)", "description": "set_show_service – enable or disable a service for the current user"}
-{"id": 301979, "section": "1", "name": "setcifsacl", "url": "/docs/linux/man/1-setcifsacl/", "title": "setcifsacl(1)", "description": "setcifsacl – Userspace helper to alter an ACL in a security descriptor for Common Internet File System (CIFS)"}
+{"id": 301979, "section": "1", "name": "setcifsacl", "url": "/docs/linux/man/1-setcifsacl/", "title": "setcifsacl(1)", "description": "setcifsacl – Userspace helper to alter components of a security descriptor for Common Internet File System (CIFS)"}
 {"id": 301980, "section": "1", "name": "setfacl", "url": "/docs/linux/man/1-setfacl/", "title": "setfacl(1)", "description": "setfacl – set file access control lists"}
 {"id": 301981, "section": "1", "name": "setfattr", "url": "/docs/linux/man/1-setfattr/", "title": "setfattr(1)", "description": "setfattr – set extended attributes of filesystem objects"}
 {"id": 301982, "section": "1", "name": "sethead", "url": "/docs/linux/man/1-sethead/", "title": "sethead(1)", "description": "sethead – Set FITS or IRAF header keyword values"}
@@ -10972,7 +10972,7 @@
 {"id": 302030, "section": "1", "name": "sgen", "url": "/docs/linux/man/1-sgen/", "title": "sgen(1)", "description": "sgen – Mono XML Serializer GENerator"}
 {"id": 302031, "section": "1", "name": "sgepasswd", "url": "/docs/linux/man/1-sgepasswd/", "title": "sgepasswd(1)", "description": "sgepasswd – Modify the xxQS_NAMExx password file of xxQS_NAMExx"}
 {"id": 302032, "section": "1", "name": "sgfilter", "url": "/docs/linux/man/1-sgfilter/", "title": "sgfilter(1)", "description": "sgfilter – scan something for viruses/spams over sagator's filterd() service"}
-{"id": 302033, "section": "1", "name": "sgitopnm", "url": "/docs/linux/man/1-sgitopnm/", "title": "sgitopnm(1)", "description": "sgitopnm – convert a SGI image file to a portable anymap"}
+{"id": 302033, "section": "1", "name": "sgitopnm", "url": "/docs/linux/man/1-sgitopnm/", "title": "sgitopnm(1)", "description": "sgitopnm – convert a SGI image file to PNM"}
 {"id": 302034, "section": "1", "name": "sgml2xml-isoent", "url": "/docs/linux/man/1-sgml2xml-isoent/", "title": "sgml2xml-isoent(1)", "description": "sgml2xml-isoent – Convert SGML to XML with support for ISO entities"}
 {"id": 302035, "section": "1", "name": "sgml2xml", "url": "/docs/linux/man/1-sgml2xml/", "title": "sgml2xml(1)", "description": "osx – An SGML to XML converter"}
 {"id": 302036, "section": "1", "name": "sgmldiff", "url": "/docs/linux/man/1-sgmldiff/", "title": "sgmldiff(1)", "description": "sgmldiff – Find differences in the markup of two SGML files"}
@@ -11074,7 +11074,7 @@
 {"id": 302132, "section": "1", "name": "simul-landmarks", "url": "/docs/linux/man/1-simul-landmarks/", "title": "simul-landmarks(1)", "description": "simul-landmarks – Robot dataset simulator"}
 {"id": 302133, "section": "1", "name": "single2bin", "url": "/docs/linux/man/1-single2bin/", "title": "single2bin(1)", "description": "megatron, unhex, unbin, unsingle, hqx2bin, single2bin, macbinary – Macintosh file format transformer"}
 {"id": 302134, "section": "1", "name": "sipdialer", "url": "/docs/linux/man/1-sipdialer/", "title": "sipdialer(1)", "description": "sipdialer – initiate phone call (click-to-call)"}
-{"id": 302135, "section": "1", "name": "sirtopnm", "url": "/docs/linux/man/1-sirtopnm/", "title": "sirtopnm(1)", "description": "sirtopnm – convert a Solitaire file into a portable anymap"}
+{"id": 302135, "section": "1", "name": "sirtopnm", "url": "/docs/linux/man/1-sirtopnm/", "title": "sirtopnm(1)", "description": "sirtopnm – convert a Solitaire file to PNM"}
 {"id": 302136, "section": "1", "name": "sispmctl", "url": "/docs/linux/man/1-sispmctl/", "title": "sispmctl(1)", "description": "sispmctl – Gembird Silver Shield PM ConTroL program"}
 {"id": 302137, "section": "1", "name": "sitepods", "url": "/docs/linux/man/1-sitepods/", "title": "sitepods(1)", "description": ""}
 {"id": 302138, "section": "1", "name": "sivtest", "url": "/docs/linux/man/1-sivtest/", "title": "sivtest(1)", "description": "sivtest – interactive MANAGESIEVE test program"}
@@ -11089,7 +11089,7 @@
 {"id": 302147, "section": "1", "name": "skycoor", "url": "/docs/linux/man/1-skycoor/", "title": "skycoor(1)", "description": "skycoor – Convert coordinates"}
 {"id": 302148, "section": "1", "name": "sl", "url": "/docs/linux/man/1-sl/", "title": "sl(1)", "description": "sl – cure your bad habit of mistyping"}
 {"id": 302149, "section": "1", "name": "slabtop", "url": "/docs/linux/man/1-slabtop/", "title": "slabtop(1)", "description": "slabtop – display kernel slab cache information in real time"}
-{"id": 302150, "section": "1", "name": "sldtoppm", "url": "/docs/linux/man/1-sldtoppm/", "title": "sldtoppm(1)", "description": "sldtoppm – convert an AutoCAD slide file into a portable pixmap"}
+{"id": 302150, "section": "1", "name": "sldtoppm", "url": "/docs/linux/man/1-sldtoppm/", "title": "sldtoppm(1)", "description": "sldtoppm – convert an AutoCAD slide file to a PPM image"}
 {"id": 302151, "section": "1", "name": "sleep", "url": "/docs/linux/man/1-sleep/", "title": "sleep(1)", "description": "sleep – delay for a specified amount of time"}
 {"id": 302152, "section": "1", "name": "sleepenh", "url": "/docs/linux/man/1-sleepenh/", "title": "sleepenh(1)", "description": "sleepenh – an enhanced sleep program."}
 {"id": 302153, "section": "1", "name": "slice2cpp", "url": "/docs/linux/man/1-slice2cpp/", "title": "slice2cpp(1)", "description": "slice2cpp – The Slice to C++ compiler."}
@@ -11208,8 +11208,8 @@
 {"id": 302266, "section": "1", "name": "source-highlight-settings", "url": "/docs/linux/man/1-source-highlight-settings/", "title": "source-highlight-settings(1)", "description": "Source-highlight-settings – utility that can be used to write a configuration file for GNU Source-highlight (and its library)"}
 {"id": 302267, "section": "1", "name": "source-highlight", "url": "/docs/linux/man/1-source-highlight/", "title": "source-highlight(1)", "description": "Source-highlight – convert source code to syntax highlighted document"}
 {"id": 302268, "section": "1", "name": "source", "url": "/docs/linux/man/1-source/", "title": "source(1)", "description": "bash, :, ., [, alias, bg, bind, break, builtin, caller, cd, command, compgen, complete, compopt, continue, declare, dirs, disown, echo, enable, eval, exec, exit, export, false, fc, fg, getopts, has..."}
-{"id": 302269, "section": "1", "name": "sox", "url": "/docs/linux/man/1-sox/", "title": "sox(1)", "description": "SoX – Sound eXchange, the Swiss Army knife of audio manipulation"}
-{"id": 302270, "section": "1", "name": "soxi", "url": "/docs/linux/man/1-soxi/", "title": "soxi(1)", "description": "SoXI – Sound eXchange Information, display sound file metadata"}
+{"id": 302269, "section": "1", "name": "sox", "url": "/docs/linux/man/1-sox/", "title": "sox(1)", "description": "SoX – Sound eXchange_ng, another Swiss Army knife of audio manipulation"}
+{"id": 302270, "section": "1", "name": "soxi", "url": "/docs/linux/man/1-soxi/", "title": "soxi(1)", "description": "SoXI_ng – Sound eXchange Information, display sound file metadata"}
 {"id": 302271, "section": "1", "name": "spacecmd", "url": "/docs/linux/man/1-spacecmd/", "title": "spacecmd(1)", "description": "spacecmd – a command-line interface to Spacewalk and Satellite servers"}
 {"id": 302272, "section": "1", "name": "spam", "url": "/docs/linux/man/1-spam/", "title": "spam(1)", "description": "ospam – An SGML/XML markup stream editor"}
 {"id": 302273, "section": "1", "name": "spamass-milter", "url": "/docs/linux/man/1-spamass-milter/", "title": "spamass-milter(1)", "description": "spamass-milter – sendmail milter for passing emails through SpamAssassin"}
@@ -11221,7 +11221,7 @@
 {"id": 302279, "section": "1", "name": "spatch", "url": "/docs/linux/man/1-spatch/", "title": "spatch(1)", "description": "spatch – apply a semantic patch file to a set of C files"}
 {"id": 302280, "section": "1", "name": "spawn-fcgi", "url": "/docs/linux/man/1-spawn-fcgi/", "title": "spawn-fcgi(1)", "description": "spawn-fcgi – Spawns FastCGI processes"}
 {"id": 302281, "section": "1", "name": "spax", "url": "/docs/linux/man/1-spax/", "title": "spax(1)", "description": "pax – portable archive interchange"}
-{"id": 302282, "section": "1", "name": "spctoppm", "url": "/docs/linux/man/1-spctoppm/", "title": "spctoppm(1)", "description": "spctoppm – convert an Atari compressed Spectrum file into a portable pixmap"}
+{"id": 302282, "section": "1", "name": "spctoppm", "url": "/docs/linux/man/1-spctoppm/", "title": "spctoppm(1)", "description": "spctoppm – convert an Atari compressed Spectrum file to a PPM"}
 {"id": 302283, "section": "1", "name": "spd-conf", "url": "/docs/linux/man/1-spd-conf/", "title": "spd-conf(1)", "description": "spd-conf – configure Speech Dispatcher and diagnose problems"}
 {"id": 302284, "section": "1", "name": "spd-say", "url": "/docs/linux/man/1-spd-say/", "title": "spd-say(1)", "description": "spd-say – send text-to-speech output request to speech-dispatcher"}
 {"id": 302285, "section": "1", "name": "speaker-test", "url": "/docs/linux/man/1-speaker-test/", "title": "speaker-test(1)", "description": "speaker-test – command-line speaker test tone generator for ALSA"}
@@ -11259,7 +11259,7 @@
 {"id": 302317, "section": "1", "name": "spottopgm", "url": "/docs/linux/man/1-spottopgm/", "title": "spottopgm(1)", "description": "spottopgm – convert SPOT satellite images to a PGM image"}
 {"id": 302318, "section": "1", "name": "sprof", "url": "/docs/linux/man/1-sprof/", "title": "sprof(1)", "description": "sprof – read and display shared object profiling data"}
 {"id": 302319, "section": "1", "name": "spumux", "url": "/docs/linux/man/1-spumux/", "title": "spumux(1)", "description": "spumux – generates and multiplexes subtitles into an existing mpeg2 program stream"}
-{"id": 302320, "section": "1", "name": "sputoppm", "url": "/docs/linux/man/1-sputoppm/", "title": "sputoppm(1)", "description": "sputoppm – convert an Atari uncompressed Spectrum file into a portable pixmap"}
+{"id": 302320, "section": "1", "name": "sputoppm", "url": "/docs/linux/man/1-sputoppm/", "title": "sputoppm(1)", "description": "sputoppm – convert an Atari uncompressed Spectrum file to a PPM image"}
 {"id": 302321, "section": "1", "name": "spuunmux", "url": "/docs/linux/man/1-spuunmux/", "title": "spuunmux(1)", "description": "spuunmux – demultiplexes subtitles from an existing mpeg2 program stream"}
 {"id": 302322, "section": "1", "name": "sql", "url": "/docs/linux/man/1-sql/", "title": "sql(1)", "description": "sql – execute a command on a database determined by a dburl"}
 {"id": 302323, "section": "1", "name": "sqlgrey", "url": "/docs/linux/man/1-sqlgrey/", "title": "sqlgrey(1)", "description": "sqlgrey – Postfix Greylisting Policy Server"}
@@ -11293,7 +11293,7 @@
 {"id": 302351, "section": "1", "name": "ssh-keyscan", "url": "/docs/linux/man/1-ssh-keyscan/", "title": "ssh-keyscan(1)", "description": "ssh-keyscan – gather SSH public keys from servers"}
 {"id": 302352, "section": "1", "name": "ssh2rpd", "url": "/docs/linux/man/1-ssh2rpd/", "title": "ssh2rpd(1)", "description": "ssh2rpd – ROOT utility to help in authentication"}
 {"id": 302353, "section": "1", "name": "sshfp", "url": "/docs/linux/man/1-sshfp/", "title": "sshfp(1)", "description": "sshfp – Generate SSHFP DNS records from knownhosts files or ssh-keyscan"}
-{"id": 302354, "section": "1", "name": "sshfs", "url": "/docs/linux/man/1-sshfs/", "title": "sshfs(1)", "description": "SSHFS – filesystem client based on ssh"}
+{"id": 302354, "section": "1", "name": "sshfs", "url": "/docs/linux/man/1-sshfs/", "title": "sshfs(1)", "description": "SSHFS – filesystem client based on SSH"}
 {"id": 302355, "section": "1", "name": "sshmenu", "url": "/docs/linux/man/1-sshmenu/", "title": "sshmenu(1)", "description": "sshmenu – GNOME applet for connecting to hosts using SSH."}
 {"id": 302356, "section": "1", "name": "sshpass", "url": "/docs/linux/man/1-sshpass/", "title": "sshpass(1)", "description": "sshpass – noninteractive ssh password provider"}
 {"id": 302357, "section": "1", "name": "sshpk-conv", "url": "/docs/linux/man/1-sshpk-conv/", "title": "sshpk-conv(1)", "description": "sshpk-conv – convert between key formats"}
@@ -11308,7 +11308,7 @@
 {"id": 302366, "section": "1", "name": "ssltap", "url": "/docs/linux/man/1-ssltap/", "title": "ssltap(1)", "description": "ssltap – Tap into SSL connections and display the data going by"}
 {"id": 302367, "section": "1", "name": "sss_ssh_authorizedkeys", "url": "/docs/linux/man/1-sss_ssh_authorizedkeys/", "title": "sss_ssh_authorizedkeys(1)", "description": "sss_ssh_authorizedkeys – get OpenSSH authorized keys"}
 {"id": 302368, "section": "1", "name": "sss_ssh_knownhostsproxy", "url": "/docs/linux/man/1-sss_ssh_knownhostsproxy/", "title": "sss_ssh_knownhostsproxy(1)", "description": "sss_ssh_knownhostsproxy – get OpenSSH host keys"}
-{"id": 302369, "section": "1", "name": "st4topgm", "url": "/docs/linux/man/1-st4topgm/", "title": "st4topgm(1)", "description": "st4topgm – convert an SBIG ST4 format file into a portable graymap"}
+{"id": 302369, "section": "1", "name": "st4topgm", "url": "/docs/linux/man/1-st4topgm/", "title": "st4topgm(1)", "description": "st4topgm – convert an SBIG ST-4 camera file to PGM"}
 {"id": 302370, "section": "1", "name": "stap-merge", "url": "/docs/linux/man/1-stap-merge/", "title": "stap-merge(1)", "description": "stap-merge – systemtap per-cpu binary merger"}
 {"id": 302371, "section": "1", "name": "stap-prep", "url": "/docs/linux/man/1-stap-prep/", "title": "stap-prep(1)", "description": "stap-prep – prepare system for systemtap use"}
 {"id": 302372, "section": "1", "name": "stap-report", "url": "/docs/linux/man/1-stap-report/", "title": "stap-report(1)", "description": "stap-report – collect system information that is useful for debugging systemtap bugs"}
@@ -11463,7 +11463,7 @@
 {"id": 302521, "section": "1", "name": "svnmucc", "url": "/docs/linux/man/1-svnmucc/", "title": "svnmucc(1)", "description": "svnmucc – Multiple URL Command Client for Subversion"}
 {"id": 302522, "section": "1", "name": "svnrdump", "url": "/docs/linux/man/1-svnrdump/", "title": "svnrdump(1)", "description": "svnrdump – Subversion remote repository dumper and loader"}
 {"id": 302523, "section": "1", "name": "svnsync", "url": "/docs/linux/man/1-svnsync/", "title": "svnsync(1)", "description": "svnsync – Subversion repository synchronization tool"}
-{"id": 302524, "section": "1", "name": "svnversion", "url": "/docs/linux/man/1-svnversion/", "title": "svnversion(1)", "description": "svnversion – Produce a compact version number for a working copy."}
+{"id": 302524, "section": "1", "name": "svnversion", "url": "/docs/linux/man/1-svnversion/", "title": "svnversion(1)", "description": "svnversion – Produce a compact version identifier for a working copy."}
 {"id": 302525, "section": "1", "name": "swaks", "url": "/docs/linux/man/1-swaks/", "title": "swaks(1)", "description": ""}
 {"id": 302526, "section": "1", "name": "swappo", "url": "/docs/linux/man/1-swappo/", "title": "swappo(1)", "description": "swappo – swap msgid and msgstr fields in a PO file"}
 {"id": 302527, "section": "1", "name": "swatch", "url": "/docs/linux/man/1-swatch/", "title": "swatch(1)", "description": "swatch – simple watcher"}
