@@ -16076,7 +16076,7 @@
 {"id": 307145, "section": "3", "name": "fcfontsetlist", "url": "/docs/linux/man/3-fcfontsetlist/", "title": "fcfontsetlist(3)", "description": "FcFontSetList – List fonts from a set of font sets"}
 {"id": 307146, "section": "3", "name": "fcfontsetmatch", "url": "/docs/linux/man/3-fcfontsetmatch/", "title": "fcfontsetmatch(3)", "description": "FcFontSetMatch – Return the best font from a set of font sets"}
 {"id": 307147, "section": "3", "name": "fcfontsetprint", "url": "/docs/linux/man/3-fcfontsetprint/", "title": "fcfontsetprint(3)", "description": "FcFontSetPrint – Print a set of patterns to stdout"}
-{"id": 307148, "section": "3", "name": "fcfontsetsort", "url": "/docs/linux/man/3-fcfontsetsort/", "title": "fcfontsetsort(3)", "description": "FcFontSetSort – Add to a font set"}
+{"id": 307148, "section": "3", "name": "fcfontsetsort", "url": "/docs/linux/man/3-fcfontsetsort/", "title": "fcfontsetsort(3)", "description": "FcFontSetSort – Return list of matching fonts"}
 {"id": 307149, "section": "3", "name": "fcfontsetsortdestroy", "url": "/docs/linux/man/3-fcfontsetsortdestroy/", "title": "fcfontsetsortdestroy(3)", "description": "FcFontSetSortDestroy – DEPRECATED destroy a font set"}
 {"id": 307150, "section": "3", "name": "fcfontsort", "url": "/docs/linux/man/3-fcfontsort/", "title": "fcfontsort(3)", "description": "FcFontSort – Return list of matching fonts"}
 {"id": 307151, "section": "3", "name": "fcfreetypecharindex", "url": "/docs/linux/man/3-fcfreetypecharindex/", "title": "fcfreetypecharindex(3)", "description": "FcFreeTypeCharIndex – map Unicode to glyph id"}

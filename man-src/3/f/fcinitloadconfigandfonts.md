@@ -7,9 +7,7 @@ url: "/docs/linux/man/3-fcinitloadconfigandfonts/"
 description: "FcInitLoadConfigAndFonts – load configuration and font data"
 ---
 
-<p>FcInitLoadConfigAndFonts &#8211; load configuration and font data </p>
-<h2>Synopsis</h2>
-<p><code>#include &lt;fontconfig/fontconfig.h&gt; </p>
-<p> FcConfig * FcInitLoadConfigAndFonts (void</code><i></i><code>); </code></p>
-<h2>Description</h2>
+<p>FcInitLoadConfigAndFonts – load configuration and font data</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;fontconfig/fontconfig.h&gt;
+FcConfig * FcInitLoadConfigAndFonts (void);</code></pre><h2>DESCRIPTION</h2>
 <p>Loads the default configuration file and builds information about the available fonts. Returns the resulting configuration.</p>
