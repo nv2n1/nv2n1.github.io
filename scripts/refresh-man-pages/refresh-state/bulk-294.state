@@ -1,0 +1,26 @@
+# bulk-294.state - 25 changed (25 updated, 0 added, 2217 lines)
+3:xvcreateimage
+3:xvfreeadaptorinfo
+3:xvfreeencodinginfo
+3:xvgetportattribute
+3:xvgetstill
+3:xvgetvideo
+3:xvgrabport
+3:xvlistimageformats
+3:xvportnotify
+3:xvputimage
+3:xvputstill
+3:xvputvideo
+3:xvqueryadaptors
+3:xvquerybestsize
+3:xvqueryencodings
+3:xvqueryextension
+3:xvqueryportattributes
+3:xvselectportnotify
+3:xvselectvideonotify
+3:xvsetportattribute
+3:xvshmcreateimage
+3:xvshmputimage
+3:xvstopvideo
+3:xvungrabport
+3:xvvideonotify
