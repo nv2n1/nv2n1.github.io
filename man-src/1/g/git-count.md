@@ -8,28 +8,23 @@ url: "/docs/linux/man/1-git-count/"
 description: "git-count – Show commit count"
 ---
 
-<p> <code>git-count</code> &#8211; Show commit count</p>
-<h2>SYNOPSIS</h2>
-<p> <code>git-count</code> [--all]</p>
-<h2>DESCRIPTION</h2>
-<p> Show commit count.</p>
-<h2>OPTIONS</h2>
-<p> --all </p>
-<p> Show commit count details.</p>
-<h2>EXAMPLES</h2>
-<p> Output commit total:</p>
-<dl>
-<dd>
-<pre>
-$ git count
-total 1844
-</pre>
-</dd></dl>
-<p> Output verbose commit count details:</p>
-<dl>
-<dd>
-<pre>
-$ git count --all
+<p><b>git-count</b> - Show commit count</p> <h2>SYNOPSIS</h2>
+<pre><code>git-count [--all]</code></pre><h2>DESCRIPTION</h2>
+<p>Show commit count.</p> <h2>OPTIONS</h2>
+<p>--all</p>
+<p>Show commit count details.</p> <h2>EXAMPLES</h2>
+<p>Output commit total:</p>
+<dl> 
+ 
+<dd> <pre>$ git count
+total 1844</pre> </dd> 
+ 
+
+</dl>
+<p>Output verbose commit count details:</p>
+<dl> 
+ 
+<dd> <pre>$ git count --all
   visionmedia (1285)
   Tj Holowaychuk (430)
   Aaron Heckmann (48)
@@ -48,12 +43,10 @@ $ git count --all
   ewoudj (1)
   James Herdman (1)
   Matt Colyer (1)
-  total 1844
-</pre>
-</dd></dl>
-<h2>AUTHOR</h2>
-<p> Written by Tj Holowaychuk &lt;<i>tj [at] vision-media.ca</i>&gt;</p>
-<h2>REPORTING BUGS</h2>
-<p> &lt;<i><a rel="nofollow" href="https://github.com/tj/git-extras/issues">https://github.com/tj/git-extras/issues</a></i>&gt;</p>
-<h2>SEE ALSO</h2>
-<p> &lt;<i><a rel="nofollow" href="https://github.com/tj/git-extras">https://github.com/tj/git-extras</a></i>&gt; </p>
+  total 1844</pre> </dd> 
+ 
+
+</dl> <h2>AUTHOR</h2>
+<p>Written by Tj Holowaychuk &lt;<i>tj@vision-media.ca</i>&gt;</p> <h2>REPORTING BUGS</h2>
+<p>&lt;<i>https://github.com/tj/git-extras/issues</i>&gt;</p> <h2>SEE ALSO</h2>
+<p>&lt;<i>https://github.com/tj/git-extras</i>&gt;</p>

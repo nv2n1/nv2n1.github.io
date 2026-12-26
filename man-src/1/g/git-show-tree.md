@@ -8,17 +8,13 @@ url: "/docs/linux/man/1-git-show-tree/"
 description: "git-show-tree – show branch tree of commit history"
 ---
 
-<p> <code>git-show-tree</code> &#8211; show branch tree of commit history</p>
-<h2>SYNOPSIS</h2>
-<p> <code>git-show-tree</code></p>
-<h2>DESCRIPTION</h2>
-<p> Show the decorated graph view of one liner summarized commits from all branches.</p>
-<h2>EXAMPLES</h2>
-<p> Output the commit history log for all branches as tree view:</p>
-<dl>
-<dd>
-<pre>
-*   4b57684 (HEAD, develop) Merge branch upstream master.
+<p><b>git-show-tree</b> - show branch tree of commit history</p> <h2>SYNOPSIS</h2>
+<pre><code>git-show-tree</code></pre><h2>DESCRIPTION</h2>
+<p>Show the decorated graph view of one liner summarized commits from all branches.</p> <h2>EXAMPLES</h2>
+<p>Output the commit history log for all branches as tree view:</p>
+<dl> 
+ 
+<dd> <pre>*   4b57684 (HEAD, develop) Merge branch upstream master.
 |\
 | *   515e94a Merge pull request #128 from nickl-/git-extras-html-hyperlinks
 | |\
@@ -46,12 +42,10 @@ description: "git-show-tree – show branch tree of commit history"
 * | 4a56adb (tag: 1.0.0) Release 1.0.0
 * | 948308b (tag: 0.9.0) Release 0.9.0
 * | 40b131d (tag: 0.8.1) Release 0.8.1
-* | 391431d (tag: 0.8.0) Release 0.8.0
-</pre>
-</dd></dl>
-<h2>AUTHOR</h2>
-<p> Written by Nick Lombard <i>github [at] jigsoft.co.za</i></p>
-<h2>REPORTING BUGS</h2>
-<p> &lt;<i><a rel="nofollow" href="https://github.com/tj/git-extras/issues">https://github.com/tj/git-extras/issues</a></i>&gt;</p>
-<h2>SEE ALSO</h2>
-<p> &lt;<i><a rel="nofollow" href="https://github.com/tj/git-extras">https://github.com/tj/git-extras</a></i>&gt; </p>
+* | 391431d (tag: 0.8.0) Release 0.8.0</pre> </dd> 
+ 
+
+</dl> <h2>AUTHOR</h2>
+<p>Written by Nick Lombard <i>github@jigsoft.co.za</i></p> <h2>REPORTING BUGS</h2>
+<p>&lt;<i>https://github.com/tj/git-extras/issues</i>&gt;</p> <h2>SEE ALSO</h2>
+<p>&lt;<i>https://github.com/tj/git-extras</i>&gt;</p>

@@ -4488,7 +4488,7 @@
 {"id": 295513, "section": "1", "name": "git-show-unmerged-branches", "url": "/docs/linux/man/1-git-show-unmerged-branches/", "title": "git-show-unmerged-branches(1)", "description": "git-show-unmerged-branches – Show unmerged branches"}
 {"id": 295514, "section": "1", "name": "git-show", "url": "/docs/linux/man/1-git-show/", "title": "git-show(1)", "description": "git-show – Show various types of objects"}
 {"id": 295515, "section": "1", "name": "git-sparse-checkout", "url": "/docs/linux/man/1-git-sparse-checkout/", "title": "git-sparse-checkout(1)", "description": "git-sparse-checkout – Reduce your working tree to a subset of tracked files"}
-{"id": 295516, "section": "1", "name": "git-squash", "url": "/docs/linux/man/1-git-squash/", "title": "git-squash(1)", "description": "git-squash – Import changes from a branch"}
+{"id": 295516, "section": "1", "name": "git-squash", "url": "/docs/linux/man/1-git-squash/", "title": "git-squash(1)", "description": "git-squash – squash N last changes up to a ref'ed commit"}
 {"id": 295517, "section": "1", "name": "git-stage", "url": "/docs/linux/man/1-git-stage/", "title": "git-stage(1)", "description": "git-stage – Add file contents to the staging area"}
 {"id": 295518, "section": "1", "name": "git-standup", "url": "/docs/linux/man/1-git-standup/", "title": "git-standup(1)", "description": "git-standup – Recall the commit history"}
 {"id": 295519, "section": "1", "name": "git-stash", "url": "/docs/linux/man/1-git-stash/", "title": "git-stash(1)", "description": "git-stash – Stash the changes in a dirty working directory away"}

@@ -8,130 +8,22 @@ url: "/docs/linux/man/1-git-extras/"
 description: "git-extras – Awesome GIT utilities"
 ---
 
-<p> <code>git-extras</code> &#8211; Awesome GIT utilities</p>
-<h2>SYNOPSIS</h2>
-<p> <code>git-extras</code> [-v,&#8211;version] [-h,&#8211;help] [update]</p>
-<h2>OPTIONS</h2>
-<p> -v, --version </p>
-<p> Show git-extras version number. </p>
-<p> -h, --help </p>
-<p> Show this help. This option can also be used for any of the extras commands. </p>
-<p> update </p>
-<p> Self update.</p>
-<h2>COMMANDS</h2>
-<dl>
-<dt>&bull;</dt>
-<dd> <code><a href="/docs/linux/man/1-git-alias/">git-alias</a>(1)</code> Define, search and show aliases</dd>
-<dt>&bull;</dt>
-<dd> <code><a href="/docs/linux/man/1-git-archive-file/">git-archive-file</a>(1)</code> Export the current HEAD of the git repository to a archive</dd>
-<dt>&bull;</dt>
-<dd> <code><a href="/docs/linux/man/1-git-authors/">git-authors</a>(1)</code> Generate authors report</dd>
-<dt>&bull;</dt>
-<dd> <code><a href="/docs/linux/man/1-git-back/">git-back</a>(1)</code> Undo and Stage latest commits</dd>
-<dt>&bull;</dt>
-<dd> <code><a href="/docs/linux/man/1-git-bug/">git-bug</a>(1)</code> Create bug branch</dd>
-<dt>&bull;</dt>
-<dd> <code><a href="/docs/linux/man/1-git-changelog/">git-changelog</a>(1)</code> Generate a changelog report</dd>
-<dt>&bull;</dt>
-<dd> <code><a href="/docs/linux/man/1-git-chore/">git-chore</a>(1)</code> Create chore branch</dd>
-<dt>&bull;</dt>
-<dd> <code><a href="/docs/linux/man/1-git-clear/">git-clear</a>(1)</code> Rigorously clean up a repository</dd>
-<dt>&bull;</dt>
-<dd> <code><a href="/docs/linux/man/1-git-commits-since/">git-commits-since</a>(1)</code> Show commit logs since some date</dd>
-<dt>&bull;</dt>
-<dd> <code><a href="/docs/linux/man/1-git-contrib/">git-contrib</a>(1)</code> Show user&#8217;s contributions</dd>
-<dt>&bull;</dt>
-<dd> <code><a href="/docs/linux/man/1-git-count/">git-count</a>(1)</code> Show commit count</dd>
-<dt>&bull;</dt>
-<dd> <code><a href="/docs/linux/man/1-git-create-branch/">git-create-branch</a>(1)</code> Create branches</dd>
-<dt>&bull;</dt>
-<dd> <code><a href="/docs/linux/man/1-git-delete-branch/">git-delete-branch</a>(1)</code> Delete branches</dd>
-<dt>&bull;</dt>
-<dd> <code><a href="/docs/linux/man/1-git-delete-merged-branches/">git-delete-merged-branches</a>(1)</code> Delete merged branches</dd>
-<dt>&bull;</dt>
-<dd> <code><a href="/docs/linux/man/1-git-delete-submodule/">git-delete-submodule</a>(1)</code> Delete submodules</dd>
-<dt>&bull;</dt>
-<dd> <code><a href="/docs/linux/man/1-git-delete-tag/">git-delete-tag</a>(1)</code> Delete tags</dd>
-<dt>&bull;</dt>
-<dd> <code><a href="/docs/linux/man/1-git-delta/">git-delta</a>(1)</code> Lists changed files</dd>
-<dt>&bull;</dt>
-<dd> <code><a href="/docs/linux/man/1-git-effort/">git-effort</a>(1)</code> Show effort statistics on file(s)</dd>
-<dt>&bull;</dt>
-<dd> <code><a href="/docs/linux/man/1-git-feature/">git-feature</a>(1)</code> Create/Merge feature branch</dd>
-<dt>&bull;</dt>
-<dd> <code><a href="/docs/linux/man/1-git-fork/">git-fork</a>(1)</code> Fork a repo on github</dd>
-<dt>&bull;</dt>
-<dd> <code><a href="/docs/linux/man/1-git-fresh-branch/">git-fresh-branch</a>(1)</code> Create fresh branches</dd>
-<dt>&bull;</dt>
-<dd> <code><a href="/docs/linux/man/1-git-gh-pages/">git-gh-pages</a>(1)</code> Create the GitHub Pages branch</dd>
-<dt>&bull;</dt>
-<dd> <code><a href="/docs/linux/man/1-git-graft/">git-graft</a>(1)</code> Merge and destroy a given branch</dd>
-<dt>&bull;</dt>
-<dd> <code><a href="/docs/linux/man/1-git-guilt/">git-guilt</a>(1)</code> calculate change between two revisions</dd>
-<dt>&bull;</dt>
-<dd> <code><a href="/docs/linux/man/1-git-ignore-io/">git-ignore-io</a>(1)</code> Get sample gitignore file</dd>
-<dt>&bull;</dt>
-<dd> <code><a href="/docs/linux/man/1-git-ignore/">git-ignore</a>(1)</code> Add .gitignore patterns</dd>
-<dt>&bull;</dt>
-<dd> <code><a href="/docs/linux/man/1-git-info/">git-info</a>(1)</code> Returns information on current repository</dd>
-<dt>&bull;</dt>
-<dd> <code><a href="/docs/linux/man/1-git-line-summary/">git-line-summary</a>(1)</code> Show repository summary by line</dd>
-<dt>&bull;</dt>
-<dd> <code><a href="/docs/linux/man/1-git-local-commits/">git-local-commits</a>(1)</code> List local commits</dd>
-<dt>&bull;</dt>
-<dd> <code><a href="/docs/linux/man/1-git-lock/">git-lock</a>(1)</code> Lock a file excluded from version control</dd>
-<dt>&bull;</dt>
-<dd> <code><a href="/docs/linux/man/1-git-locked/">git-locked</a>(1)</code> ls files that have been locked</dd>
-<dt>&bull;</dt>
-<dd> <code><a href="/docs/linux/man/1-git-merge-into/">git-merge-into</a>(1)</code> Merge one branch into another</dd>
-<dt>&bull;</dt>
-<dd> <code><a href="/docs/linux/man/1-git-merge-repo/">git-merge-repo</a>(1)</code> Merge two repo histories</dd>
-<dt>&bull;</dt>
-<dd> <code><a href="/docs/linux/man/1-git-missing/">git-missing</a>(1)</code> Show commits missing from another branch</dd>
-<dt>&bull;</dt>
-<dd> <code><a href="/docs/linux/man/1-git-pr/">git-pr</a>(1)</code> Checks out a pull request locally</dd>
-<dt>&bull;</dt>
-<dd> <code><a href="/docs/linux/man/1-git-psykorebase/">git-psykorebase</a>(1)</code> Rebase a branch with a merge commit</dd>
-<dt>&bull;</dt>
-<dd> <code><a href="/docs/linux/man/1-git-rebase-patch/">git-rebase-patch</a>(1)</code> Rebases a patch</dd>
-<dt>&bull;</dt>
-<dd> <code><a href="/docs/linux/man/1-git-refactor/">git-refactor</a>(1)</code> Create refactor branch</dd>
-<dt>&bull;</dt>
-<dd> <code><a href="/docs/linux/man/1-git-release/">git-release</a>(1)</code> Commit, tag and push changes to the repository</dd>
-<dt>&bull;</dt>
-<dd> <code><a href="/docs/linux/man/1-git-rename-tag/">git-rename-tag</a>(1)</code> Rename a tag</dd>
-<dt>&bull;</dt>
-<dd> <code><a href="/docs/linux/man/1-git-repl/">git-repl</a>(1)</code> git read-eval-print-loop</dd>
-<dt>&bull;</dt>
-<dd> <code><a href="/docs/linux/man/1-git-reset-file/">git-reset-file</a>(1)</code> Reset one file</dd>
-<dt>&bull;</dt>
-<dd> <code><a href="/docs/linux/man/1-git-root/">git-root</a>(1)</code> show path of root</dd>
-<dt>&bull;</dt>
-<dd> <code><a href="/docs/linux/man/1-git-scp/">git-scp</a>(1)</code> Copy files to SSH compatible <code>git-remote</code></dd>
-<dt>&bull;</dt>
-<dd> <code><a href="/docs/linux/man/1-git-sed/">git-sed</a>(1)</code> replace patterns in git-controlled files</dd>
-<dt>&bull;</dt>
-<dd> <code><a href="/docs/linux/man/1-git-setup/">git-setup</a>(1)</code> Set up a git repository</dd>
-<dt>&bull;</dt>
-<dd> <code><a href="/docs/linux/man/1-git-show-merged-branches/">git-show-merged-branches</a>(1)</code> Show merged branches</dd>
-<dt>&bull;</dt>
-<dd> <code><a href="/docs/linux/man/1-git-show-tree/">git-show-tree</a>(1)</code> show branch tree of commit history</dd>
-<dt>&bull;</dt>
-<dd> <code><a href="/docs/linux/man/1-git-show-unmerged-branches/">git-show-unmerged-branches</a>(1)</code> Show unmerged branches</dd>
-<dt>&bull;</dt>
-<dd> <code><a href="/docs/linux/man/1-git-squash/">git-squash</a>(1)</code> Import changes from a branch</dd>
-<dt>&bull;</dt>
-<dd> <code><a href="/docs/linux/man/1-git-summary/">git-summary</a>(1)</code> Show repository summary</dd>
-<dt>&bull;</dt>
-<dd> <code><a href="/docs/linux/man/1-git-touch/">git-touch</a>(1)</code> Touch and add file to the index</dd>
-<dt>&bull;</dt>
-<dd> <code><a href="/docs/linux/man/1-git-undo/">git-undo</a>(1)</code> Remove latest commits</dd>
-<dt>&bull;</dt>
-<dd> <code><a href="/docs/linux/man/1-git-unlock/">git-unlock</a>(1)</code> Unlock a file excluded from version control</dd>
-</dl>
-<h2>AUTHOR</h2>
-<p> Written by Tj Holowaychuk &lt;<i>tj [at] vision-media.ca</i>&gt;</p>
-<h2>REPORTING BUGS</h2>
-<p> &lt;<i><a rel="nofollow" href="https://github.com/tj/git-extras/issues">https://github.com/tj/git-extras/issues</a></i>&gt;</p>
-<h2>SEE ALSO</h2>
-<p> &lt;<i><a rel="nofollow" href="https://github.com/tj/git-extras">https://github.com/tj/git-extras</a></i>&gt; </p>
+<p><b>git-extras</b> - Awesome GIT utilities</p> <h2>SYNOPSIS</h2>
+<pre><code>git-extras [-v,--version] [-h,--help] [update]</code></pre><h2>OPTIONS</h2>
+<p>-v, --version</p>
+<p>Show git-extras version number.</p>
+<p>-h, --help</p>
+<p>Show this help. This option can also be used for any of the extras commands.</p>
+<p>update</p>
+<p>Self update.</p> <h2>ENVIRONMENT AND CONFIGURATION VARIABLES</h2>
+<p><b>git config --add git-extras.default-branch $BRANCH</b></p>
+<p>Change the default branch to <b>$BRANCH</b>. If <b>git-extras.default-branch</b> isn't set, <b>init.defaultBranch</b> is used instead. If none of them are set it defaults to <b>main</b>.</p> <h2>COMMANDS</h2>
+<ul> <li><b>git-abort(1)</b> Abort current git operation</li> <li><b><a href="/docs/linux/man/1-git-alias/">git-alias</a>(1)</b> Define, search and show aliases</li> <li><b><a href="/docs/linux/man/1-git-archive-file/">git-archive-file</a>(1)</b> Export the current HEAD of the git repository to an archive</li> <li><b><a href="/docs/linux/man/1-git-authors/">git-authors</a>(1)</b> Generate authors report</li> <li><b>git-browse-ci(1)</b> <i>View the web page for the current repository</i></li> <li><b>git-browse(1)</b> <i>View the web page for the current repository</i></li> <li><b>git-brv(1)</b> List branches sorted by their last commit date</li> <li><b>git-bulk(1)</b> Run git commands on multiple repositories</li> <li><b><a href="/docs/linux/man/1-git-changelog/">git-changelog</a>(1)</b> Generate a changelog report</li> <li><b><a href="/docs/linux/man/1-git-clear-soft/">git-clear-soft</a>(1)</b> Soft clean up a repository</li> <li><b><a href="/docs/linux/man/1-git-clear/">git-clear</a>(1)</b> Rigorously clean up a repository</li> <li><b>git-coauthor(1)</b> Add a co-author to the last commit</li> <li><b><a href="/docs/linux/man/1-git-commits-since/">git-commits-since</a>(1)</b> Show commit logs since some date</li> <li><b>git-continue(1)</b> Continue current git operation</li> <li><b><a href="/docs/linux/man/1-git-contrib/">git-contrib</a>(1)</b> Show user's contributions</li> <li><b><a href="/docs/linux/man/1-git-count/">git-count</a>(1)</b> Show commit count</li> <li><b>git-cp(1)</b> Copy a file keeping its history</li> <li><b><a href="/docs/linux/man/1-git-create-branch/">git-create-branch</a>(1)</b> Create branches</li> <li><b><a href="/docs/linux/man/1-git-delete-branch/">git-delete-branch</a>(1)</b> Delete branches</li> <li><b><a href="/docs/linux/man/1-git-delete-merged-branches/">git-delete-merged-branches</a>(1)</b> Delete merged branches</li> <li><b>git-delete-squashed-branches(1)</b> Delete branches that were squashed</li> <li><b><a href="/docs/linux/man/1-git-delete-submodule/">git-delete-submodule</a>(1)</b> Delete submodules</li> <li><b><a href="/docs/linux/man/1-git-delete-tag/">git-delete-tag</a>(1)</b> Delete tags</li> <li><b><a href="/docs/linux/man/1-git-delta/">git-delta</a>(1)</b> Lists changed files</li> <li><b><a href="/docs/linux/man/1-git-effort/">git-effort</a>(1)</b> Show effort statistics on file(s)</li> <li><b><a href="/docs/linux/man/1-git-feature/">git-feature</a>(1)</b> Create/Merge feature branch</li> <li><b>git-force-clone(1)</b> overwrite local repositories with clone</li> <li><b><a href="/docs/linux/man/1-git-fork/">git-fork</a>(1)</b> Fork a repo on github</li> <li><b><a href="/docs/linux/man/1-git-fresh-branch/">git-fresh-branch</a>(1)</b> Create fresh branches</li> <li><b>git-get(1)</b> Clone a Git repository under a configured directory</li> <li><b><a href="/docs/linux/man/1-git-gh-pages/">git-gh-pages</a>(1)</b> Create the GitHub Pages branch</li> <li><b><a href="/docs/linux/man/1-git-graft/">git-graft</a>(1)</b> Merge and destroy a given branch</li> <li><b><a href="/docs/linux/man/1-git-guilt/">git-guilt</a>(1)</b> calculate change between two revisions</li> <li><b><a href="/docs/linux/man/1-git-ignore-io/">git-ignore-io</a>(1)</b> Get sample gitignore file</li> <li><b><a href="/docs/linux/man/1-git-ignore/">git-ignore</a>(1)</b> Add .gitignore patterns</li> <li><b><a href="/docs/linux/man/1-git-info/">git-info</a>(1)</b> Returns information on current repository</li> <li><b><a href="/docs/linux/man/1-git-local-commits/">git-local-commits</a>(1)</b> List local commits</li> <li><b><a href="/docs/linux/man/1-git-lock/">git-lock</a>(1)</b> Lock a file excluded from version control</li> <li><b><a href="/docs/linux/man/1-git-locked/">git-locked</a>(1)</b> ls files that have been locked</li> <li><b>git-magic(1)</b> Automate add/commit/push routines</li> <li><b><a href="/docs/linux/man/1-git-merge-into/">git-merge-into</a>(1)</b> Merge one branch into another</li> <li><b><a href="/docs/linux/man/1-git-merge-repo/">git-merge-repo</a>(1)</b> Merge two repo histories</li> <li><b><a href="/docs/linux/man/1-git-missing/">git-missing</a>(1)</b> Show commits missing from another branch</li> <li><b>git-mr(1)</b> Checks out a merge request locally</li> <li><b><a href="/docs/linux/man/1-git-obliterate/">git-obliterate</a>(1)</b> rewrite past commits to remove some files</li> <li><b>git-paste(1)</b> Send patches to pastebin for chat conversations</li> <li><b><a href="/docs/linux/man/1-git-pr/">git-pr</a>(1)</b> Checks out a pull request locally</li> <li><b><a href="/docs/linux/man/1-git-psykorebase/">git-psykorebase</a>(1)</b> Rebase a branch with a merge commit</li> <li><b><a href="/docs/linux/man/1-git-pull-request/">git-pull-request</a>(1)</b> Create pull request for GitHub project</li> <li><b><a href="/docs/linux/man/1-git-reauthor/">git-reauthor</a>(1)</b> Rewrite history to change author's identity</li> <li><b><a href="/docs/linux/man/1-git-rebase-patch/">git-rebase-patch</a>(1)</b> Rebases a patch</li> <li><b><a href="/docs/linux/man/1-git-release/">git-release</a>(1)</b> Commit, tag and push changes to the repository</li> <li><b><a href="/docs/linux/man/1-git-rename-branch/">git-rename-branch</a>(1)</b> rename local branch and push to remote</li> <li><b>git-rename-file(1)</b> Rename a file or directory and ensure Git recognizes the change, regardless of filesystem case-sensitivity.</li> <li><b>git-rename-remote(1)</b> Rename a remote</li> <li><b><a href="/docs/linux/man/1-git-rename-tag/">git-rename-tag</a>(1)</b> Rename a tag</li> <li><b><a href="/docs/linux/man/1-git-repl/">git-repl</a>(1)</b> git read-eval-print-loop</li> <li><b><a href="/docs/linux/man/1-git-reset-file/">git-reset-file</a>(1)</b> Reset one file</li> <li><b><a href="/docs/linux/man/1-git-root/">git-root</a>(1)</b> show path of root</li> <li><b><a href="/docs/linux/man/1-git-scp/">git-scp</a>(1)</b> Copy files to SSH compatible <b>git-remote</b></li> <li><b><a href="/docs/linux/man/1-git-sed/">git-sed</a>(1)</b> replace patterns in git-controlled files</li> <li><b><a href="/docs/linux/man/1-git-setup/">git-setup</a>(1)</b> Set up a git repository</li> <li><b><a href="/docs/linux/man/1-git-show-merged-branches/">git-show-merged-branches</a>(1)</b> Show merged branches</li> <li><b><a href="/docs/linux/man/1-git-show-tree/">git-show-tree</a>(1)</b> show branch tree of commit history</li> <li><b><a href="/docs/linux/man/1-git-show-unmerged-branches/">git-show-unmerged-branches</a>(1)</b> Show unmerged branches</li> <li><b><a href="/docs/linux/man/1-git-squash/">git-squash</a>(1)</b> squash N last changes up to a ref'ed commit</li> <li><b>git-stamp(1)</b> Stamp the last commit message</li> <li><b><a href="/docs/linux/man/1-git-standup/">git-standup</a>(1)</b> Recall the commit history</li> <li><b><a href="/docs/linux/man/1-git-summary/">git-summary</a>(1)</b> Show repository summary</li> <li><b><a href="/docs/linux/man/1-git-sync/">git-sync</a>(1)</b> Sync local branch with remote branch</li> <li><b><a href="/docs/linux/man/1-git-touch/">git-touch</a>(1)</b> Touch and add file to the index</li> <li><b><a href="/docs/linux/man/1-git-undo/">git-undo</a>(1)</b> Remove latest commits</li> <li><b><a href="/docs/linux/man/1-git-unlock/">git-unlock</a>(1)</b> Unlock a file excluded from version control</li> <li><b>git-unwip(1)</b> Undo a Work In Progress commit</li> <li><b>git-utimes(1)</b> Change files modification time to their last commit date</li> <li><b>git-wip(1)</b> Create a Work In Progress commit</li>
+</ul>
+<dl> 
+ 
+
+</dl> <h2>AUTHOR</h2>
+<p>Written by Tj Holowaychuk &lt;<i>tj@vision-media.ca</i>&gt;</p> <h2>REPORTING BUGS</h2>
+<p>&lt;<i>https://github.com/tj/git-extras/issues</i>&gt;</p> <h2>SEE ALSO</h2>
+<p>&lt;<i>https://github.com/tj/git-extras</i>&gt;</p>
