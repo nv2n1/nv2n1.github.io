@@ -4,35 +4,16 @@ name: "mongoc_stream_setsockopt"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-mongoc_stream_setsockopt/"
-description: "mongoc_stream_setsockopt() – This function is a wrapper around setsockopt() for streams that wrap sockets."
+description: "mongoc_stream_setsockopt – 0 on success, otherwise -1 and errno is set."
 ---
 
-<p>mongoc_stream_setsockopt() &#8211; This function is a wrapper around setsockopt() for streams that wrap sockets.</p>
-<h2>Synopsis</h2>
-<pre>int
+<pre><code>int
 mongoc_stream_setsockopt (mongoc_stream_t *stream,
- int level,
- int optname,
- void *optval,
- socklen_t optlen);</pre>
-<h2>Parameters</h2>
-<dl COMPACT>
-<dt><code>stream</code></dt>
-<dd>A <code>mongoc_stream_t</code> \&amp;.</dd></dl>
-<dl COMPACT>
-<dt><code>level</code></dt>
-<dd>The level to pass to <code>setsockopt(3)</code> \&amp;.</dd></dl>
-<dl COMPACT>
-<dt><code>optname</code></dt>
-<dd>The optname to pass to <code>setsockopt(3)</code> \&amp;.</dd></dl>
-<dl COMPACT>
-<dt><code>optval</code></dt>
-<dd>The optval to pass to <code>setsockopt(3)</code> \&amp;.</dd></dl>
-<dl COMPACT>
-<dt><code>optlen</code></dt>
-<dd>The optlen to pass to <code>setsockopt(3)</code> \&amp;.</dd></dl>
-<p> This function is a wrapper around <code>setsockopt(3)</code> for streams that wrap sockets. </p>
-<h2>Returns</h2>
-<p><code>0</code> on success, otherwise <code>-1</code> and <code>errno</code> is set. </p>
-<h2>Colophon</h2>
-<p>This page is part of MongoDB C Driver. Please report any bugs at <a rel="nofollow" href="https://jira.mongodb.org/browse/CDRIVER.">https://jira.mongodb.org/browse/CDRIVER.</a></p>
+                          int level,
+                          int optname,
+                          void *optval,
+                          mongoc_socklen_t optlen);</code></pre><h2>PARAMETERS</h2> <ul> <li><b>stream</b>: A mongoc_stream_t.</li> <li><b>level</b>: The level to pass to <b>setsockopt()</b>.</li> <li><b>optname</b>: The optname to pass to <b>setsockopt()</b>.</li> <li><b>optval</b>: The optval to pass to <b>setsockopt()</b>.</li> <li><b>optlen</b>: The optlen to pass to <b>setsockopt()</b>.</li>
+</ul><p>This function is a wrapper around <b>setsockopt()</b> for streams that wrap sockets.</p> <h2>RETURNS</h2>
+<p><b>0</b> on success, otherwise <b>-1</b> and <b>errno</b> is set.</p> <h2>Author</h2>
+<p>MongoDB, Inc</p> <h2>Copyright</h2>
+<p>2009-present, MongoDB, Inc.</p>

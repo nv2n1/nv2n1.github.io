@@ -4,24 +4,16 @@ name: "mongoc_remove_flags_t"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-mongoc_remove_flags_t/"
-description: "mongoc_remove_flags_t – Flags for deletion operations"
+description: "Flags for deletion operations"
 ---
 
-<p>mongoc_remove_flags_t &#8211; Flags for deletion operations</p>
-<h2>Synopsis</h2>
-<pre>typedef enum
-{
- MONGOC_REMOVE_NONE = 0,
- MONGOC_REMOVE_SINGLE_REMOVE = 1 &lt;&lt; 0,
-} mongoc_remove_flags_t;</pre>
-<h2>Description</h2>
-<p>These flags correspond to the MongoDB wire protocol. They may be bitwise or&#8217;d together. They may change the number of documents that are removed during a remove command. </p>
-<h2>Flag Values</h2>
-<dl COMPACT>
-<dt><code>MONGOC_REMOVE_NONE</code></dt>
-<dd>Specify no removal flags. All matching documents will be removed.</dd></dl>
-<dl COMPACT>
-<dt><code>MONGOC_REMOVE_SINGLE_REMOVE</code></dt>
-<dd>Only remove the first matching document from the selector.</dd></dl>
-<h2>Colophon</h2>
-<p>This page is part of MongoDB C Driver. Please report any bugs at <a rel="nofollow" href="https://jira.mongodb.org/browse/CDRIVER.">https://jira.mongodb.org/browse/CDRIVER.</a></p>
+<p>Flags for deletion operations</p> <h2>SYNOPSIS</h2>
+<pre><code>typedef enum {
+   MONGOC_REMOVE_NONE = 0,
+   MONGOC_REMOVE_SINGLE_REMOVE = 1 &lt;&lt; 0,
+} mongoc_remove_flags_t;</code></pre><h2>DESCRIPTION</h2>
+<p>These flags correspond to the MongoDB wire protocol. They may be bitwise or'd together. They may change the number of documents that are removed during a remove command.</p> <h2>FLAG VALUES</h2>
+<table style="border-style: solid;"> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">MONGOC_REMOVE_NONE</td> <td>Specify no removal flags. All matching documents will be removed.</td> </tr> <tr> <td style="border-right-style: solid;">MONGOC_REMOVE_SINGLE_REMOVE</td> <td>Only remove the first matching document from the selector.</td> </tr>
+</table> <h2>Author</h2>
+<p>MongoDB, Inc</p> <h2>Copyright</h2>
+<p>2009-present, MongoDB, Inc.</p>

@@ -4,39 +4,24 @@ name: "mongoc_stream_read"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-mongoc_stream_read/"
-description: "mongoc_stream_read() – The mongoc_stream_read() function shall perform a read from a mongoc_stream_t. It's modeled on the API and semantics of read(), though the parameters map only loosely."
+description: "mongoc_stream_read – The mongoc_stream_read() function returns the number of bytes read on success."
 ---
 
-<p>mongoc_stream_read() &#8211; The mongoc_stream_read() function shall perform a read from a mongoc_stream_t. It&#8217;s modeled on the API and semantics of read(), though the parameters map only loosely.</p>
-<h2>Synopsis</h2>
-<pre>ssize_t
+<pre><code>ssize_t
 mongoc_stream_read (mongoc_stream_t *stream,
- void *buf,
- size_t count,
- size_t min_bytes,
- int32_t timeout_msec);</pre>
-<h2>Parameters</h2>
-<dl COMPACT>
-<dt><code>stream</code></dt>
-<dd>A <code>mongoc_stream_t</code> \&amp;.</dd></dl>
-<dl COMPACT>
-<dt><code>buf</code></dt>
-<dd>The buffer to read into.</dd></dl>
-<dl COMPACT>
-<dt><code>count</code></dt>
-<dd>The number of bytes to read.</dd></dl>
-<dl COMPACT>
-<dt><code>min_bytes</code></dt>
-<dd>The minimum number of bytes to read, or else indicate failure.</dd></dl>
-<dl COMPACT>
-<dt><code>timeout_msec</code></dt>
-<dd>The number of milliseconds to wait before failure, a timeout of 0 will not block. If negative, use the default timeout.</dd></dl>
-<p> The <code><a href="/docs/linux/man/3-mongoc_stream_read/">mongoc_stream_read</a>(3)</code> function shall perform a read from a <code>mongoc_stream_t</code> \&amp;. It&#8217;s modeled on the API and semantics of <code>read(3)</code> , though the parameters map only loosely. </p>
-<h2>Returns</h2>
-<p>The <code>mongoc_stream_read</code> function returns the number of bytes read on success. It returns <code>&gt;= 0</code> and <code>&lt; min_bytes</code> when end-of-file is encountered and <code>-1</code> on failure. <code>errno</code> is set upon failure. </p>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/3-mongoc_stream_readv/">mongoc_stream_readv</a>(3)</code> </p>
-<p> <code><a href="/docs/linux/man/3-mongoc_stream_write/">mongoc_stream_write</a>(3)</code> </p>
-<p> <code><a href="/docs/linux/man/3-mongoc_stream_writev/">mongoc_stream_writev</a>(3)</code> </p>
-<h2>Colophon</h2>
-<p>This page is part of MongoDB C Driver. Please report any bugs at <a rel="nofollow" href="https://jira.mongodb.org/browse/CDRIVER.">https://jira.mongodb.org/browse/CDRIVER.</a></p>
+                    void *buf,
+                    size_t count,
+                    size_t min_bytes,
+                    int32_t timeout_msec);</code></pre><h2>PARAMETERS</h2> <ul> <li><b>stream</b>: A mongoc_stream_t.</li> <li><b>buf</b>: The buffer to read into.</li> <li><b>count</b>: The number of bytes to read.</li> <li><b>min_bytes</b>: The minimum number of bytes to read, or else indicate failure.</li> <li><b>timeout_msec</b>: The number of milliseconds to wait before failure, a timeout of 0 will not block. If negative, use the default timeout.</li>
+</ul><p>The mongoc_stream_read() function shall perform a read from a mongoc_stream_t. It's modeled on the API and semantics of <b>read()</b>, though the parameters map only loosely.</p>
+<p><b>Warning:</b></p> <p>The &quot;default timeout&quot; indicated by a negative value is both unspecified and unrelated to the documented default values for <b>*TimeoutMS</b> URI options. To specify a default timeout value for a <b>*TimeoutMS</b> URI option, use the <b>MONGOC_DEFAULT_*</b> constants defined in <b>mongoc-client.h</b>.</p><h2>RETURNS</h2>
+<p>The mongoc_stream_read() function returns the number of bytes read on success. It returns <b>&gt;= 0</b> and <b>&lt; min_bytes</b> when end-of-file is encountered and <b>-1</b> on failure. <b>errno</b> is set upon failure.</p>
+<p><b>See also:</b></p> <pre>mongoc_stream_readv()</pre>
+
+<pre>mongoc_stream_write()</pre>
+
+<pre>mongoc_stream_writev()</pre>
+
+<h2>Author</h2>
+<p>MongoDB, Inc</p> <h2>Copyright</h2>
+<p>2009-present, MongoDB, Inc.</p>
