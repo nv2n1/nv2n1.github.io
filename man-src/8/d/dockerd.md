@@ -7,465 +7,238 @@ url: "/docs/linux/man/8-dockerd/"
 description: "dockerd – Enable daemon mode"
 ---
 
-<p>dockerd &#8211; Enable daemon mode </p>
-<h2>Synopsis</h2>
-<p><code>dockerd</code> [<code>--add-runtime</code>[=<i>[]</i>]] [<code>--allow-nondistributable-artifacts</code>[=<i>[]</i>]] [<code>--api-cors-header</code>=[=<i>API-CORS-HEADER</i>]] [<code>--authorization-plugin</code>[=<i>[]</i>]] [<code>-b</code>|<code>--bridge</code>[=<i>BRIDGE</i>]] [<code>--bip</code>[=<i>BIP</i>]] [<code>--cgroup-parent</code>[=<i>[]</i>]] [<code>--cluster-store</code>[=<i>[]</i>]] [<code>--cluster-advertise</code>[=<i>[]</i>]] [<code>--cluster-store-opt</code>[=<i>map[]</i>]] [<code>--config-file</code>[=<i>/etc/docker/daemon.json</i>]] [<code>--containerd</code>[=<i>SOCKET-PATH</i>]] [<code>--data-root</code>[=<i>/var/lib/docker</i>]] [<code>-D</code>|<code>--debug</code>] [<code>--default-cgroupns-mode</code>[=<i>host</i>]] [<code>--default-gateway</code>[=<i>DEFAULT-GATEWAY</i>]] [<code>--default-gateway-v6</code>[=<i>DEFAULT-GATEWAY-V6</i>]] [<code>--default-address-pool</code>[=<i>DEFAULT-ADDRESS-POOL</i>]] [<code>--default-runtime</code>[=<i>runc</i>]] [<code>--default-ipc-mode</code>=<i>MODE</i>] [<code>--default-shm-size</code>[=<i>64MiB</i>]] [<code>--default-ulimit</code>[=<i>[]</i>]] [<code>--dns</code>[=<i>[]</i>]] [<code>--dns-opt</code>[=<i>[]</i>]] [<code>--dns-search</code>[=<i>[]</i>]] [<code>--exec-opt</code>[=<i>[]</i>]] [<code>--exec-root</code>[=<i>/var/run/docker</i>]] [<code>--experimental</code>[=<i>false</i>]] [<code>--fixed-cidr</code>[=<i>FIXED-CIDR</i>]] [<code>--fixed-cidr-v6</code>[=<i>FIXED-CIDR-V6</i>]] [<code>-G</code>|<code>--group</code>[=<i>docker</i>]] [<code>-H</code>|<code>--host</code>[=<i>[]</i>]] [<code>--help</code>] [<code>--icc</code>[=<i>true</i>]] [<code>--init</code>[=<i>false</i>]] [<code>--init-path</code>[=<i>&quot;&quot;</i>]] [<code>--insecure-registry</code>[=<i>[]</i>]] [<code>--ip</code>[=<i>0.0.0.0</i>]] [<code>--ip-forward</code>[=<i>true</i>]] [<code>--ip-masq</code>[=<i>true</i>]] [<code>--iptables</code>[=<i>true</i>]] [<code>--ipv6</code>] [<code>--isolation</code>[=<i>default</i>]] [<code>-l</code>|<code>--log-level</code>[=<i>info</i>]] [<code>--label</code>[=<i>[]</i>]] [<code>--live-restore</code>[=<i>false</i>]] [<code>--log-driver</code>[=<i>json-file</i>]] [<code>--log-opt</code>[=<i>map[]</i>]] [<code>--mtu</code>[=<i>0</i>]] [<code>--max-concurrent-downloads</code>[=<i>3</i>]] [<code>--max-concurrent-uploads</code>[=<i>5</i>]] [<code>--max-download-attempts</code>[=<i>5</i>]] [<code>--node-generic-resources</code>[=<i>[]</i>]] [<code>-p</code>|<code>--pidfile</code>[=<i>/var/run/docker.pid</i>]] [<code>--raw-logs</code>] [<code>--registry-mirror</code>[=<i>[]</i>]] [<code>-s</code>|<code>--storage-driver</code>[=<i>STORAGE-DRIVER</i>]] [<code>--seccomp-profile</code>[=<i>SECCOMP-PROFILE-PATH</i>]] [<code>--selinux-enabled</code>] [<code>--shutdown-timeout</code>[=<i>15</i>]] [<code>--storage-opt</code>[=<i>[]</i>]] [<code>--swarm-default-advertise-addr</code>[=<i>IP|INTERFACE</i>]] [<code>--tls</code>] [<code>--tlscacert</code>[=<i>~/.docker/ca.pem</i>]] [<code>--tlscert</code>[=<i>~/.docker/cert.pem</i>]] [<code>--tlskey</code>[=<i>~/.docker/key.pem</i>]] [<code>--tlsverify</code>] [<code>--userland-proxy</code>[=<i>true</i>]] [<code>--userland-proxy-path</code>[=<i>&quot;&quot;</i>]] [<code>--userns-remap</code>[=<i>default</i>]] </p>
-<h2>Description</h2>
-<p><code>dockerd</code> is used for starting the Docker daemon (i.e., to command the daemon to manage images, containers etc). So <code>dockerd</code> is a server, as a daemon. To run the Docker daemon you can specify <code>dockerd</code>. You can check the daemon options using <code>dockerd --help</code>. Daemon options should be specified after the <code>dockerd</code> keyword in the following format. <code>dockerd [OPTIONS]</code> </p>
-<h2>Options</h2>
-<p><code>--add-runtime</code>=[]<br/>
-&nbsp;&nbsp;Runtimes can be registered with the daemon either via the configuration file or using the --add-runtime command line argument. </p>
-<p> The following is an example adding 2 runtimes via the configuration: </p>
-<dl>
-<dd>
+<p>dockerd – Enable daemon mode</p>
+
+ <h2>SYNOPSIS</h2>
+<pre><code>dockerd [--add-runtime[=[]]] [--allow-nondistributable-artifacts[=[]]] [--api-cors-header=[=API-CORS-HEADER]] [--authorization-plugin[=[]]] [-b|--bridge[=BRIDGE]] [--bip[=BIP]] [--cgroup-parent[=[]]] [--config-file[=path]] [--containerd[=SOCKET-PATH]] [--data-root[=/var/lib/docker]] [-D|--debug] [--default-cgroupns-mode[=host]] [--default-gateway[=DEFAULT-GATEWAY]] [--default-gateway-v6[=DEFAULT-GATEWAY-V6]] [--default-address-pool[=DEFAULT-ADDRESS-POOL]] [--default-network-opt[=DRIVER=OPT=VALUE]] [--default-runtime[=runc]] [--default-ipc-mode=MODE] [--default-shm-size[=64MiB]] [--default-ulimit[=[]]] [--dns[=[]]] [--dns-opt[=[]]] [--dns-search[=[]]] [--exec-opt[=[]]] [--exec-root[=/var/run/docker]] [--experimental[=false]] [--feature[=NAME[=true|false]] [--fixed-cidr[=FIXED-CIDR]] [--fixed-cidr-v6[=FIXED-CIDR-V6]] [-G|--group[=docker]] [-H|--host[=[]]] [--help] [--http-proxy[""]] [--https-proxy[""]] [--icc[=true]] [--init[=false]] [--init-path[=""]] [--insecure-registry[=[]]] [--ip[=0.0.0.0]] [--ip-forward[=true]] [--ip-masq[=true]] [--iptables[=true]] [--ipv6] [--isolation[=default]] [-l|--log-level[=info]] [--label[=[]]] [--live-restore[=false]] [--log-driver[=json-file]] [--log-format="text|json"] [--log-opt[=map[]]] [--mtu[=0]] [--max-concurrent-downloads[=3]] [--max-concurrent-uploads[=5]] [--max-download-attempts[=5]] [--no-proxy[""]] [--node-generic-resources[=[]]] [-p|--pidfile[=/var/run/docker.pid]] [--raw-logs] [--registry-mirror[=[]]] [-s|--storage-driver[=STORAGE-DRIVER]] [--seccomp-profile[=SECCOMP-PROFILE-PATH]] [--selinux-enabled] [--shutdown-timeout[=15]] [--storage-opt[=[]]] [--swarm-default-advertise-addr[=IP|INTERFACE]] [--tls] [--tlscacert[=~/.docker/ca.pem]] [--tlscert[=~/.docker/cert.pem]] [--tlskey[=~/.docker/key.pem]] [--tlsverify] [--userland-proxy[=true]] [--userland-proxy-path[=""]] [--userns-remap[=default]] [--validate]</code></pre><h2>DESCRIPTION</h2>
+<p><b>dockerd</b> is used for starting the Docker daemon (i.e., to command the daemon to manage images, containers etc). So <b>dockerd</b> is a server, as a daemon.</p>
+
+<p>To run the Docker daemon you can specify <b>dockerd</b>. You can check the daemon options using <b>dockerd --help</b>. Daemon options should be specified after the <b>dockerd</b> keyword in the following format.</p>
+
+<p><b>dockerd [OPTIONS]</b></p>
+
+ <h2>OPTIONS</h2>
+<p><b>--add-runtime</b>=[] <br/> Runtimes can be registered with the daemon either via the configuration file or using the <b>--add-runtime</b> command line argument.</p>
+
+<p>The following is an example adding 2 runtimes via the configuration:</p>
+
 <pre>{
- &quot;default-runtime&quot;: &quot;runc&quot;,
- &quot;runtimes&quot;: {
- &quot;runc&quot;: {
- &quot;path&quot;: &quot;runc&quot;
- },
- &quot;custom&quot;: {
- &quot;path&quot;: &quot;/usr/local/bin/my-runc-replacement&quot;,
- &quot;runtimeArgs&quot;: [
- &quot;--debug&quot;
- ]
- }
- }
-}</pre>
-</dd></dl>
-<p> This is the same example via the command line: </p>
-<dl>
-<dd>
-<pre>$ sudo dockerd --add-runtime runc=runc --add-runtime custom=/usr/local/bin/my-runc-replacement</pre>
-</dd></dl>
-<p> <code>Note</code>: defining runtime arguments via the command line is not supported. </p>
-<p> <code>--allow-nondistributable-artifacts</code>=[]<br/>
-&nbsp;&nbsp;Push nondistributable artifacts to the specified registries. </p>
-<p> List can contain elements with CIDR notation to specify a whole subnet. </p>
-<p> This option is useful when pushing images containing nondistributable<br/>
-&nbsp;&nbsp;artifacts to a registry on an air-gapped network so hosts on that network can<br/>
-&nbsp;&nbsp;pull the images without connecting to another server. </p>
-<p> <code>Warning</code>: Nondistributable artifacts typically have restrictions on how<br/>
-&nbsp;&nbsp;and where they can be distributed and shared. Only use this feature to push<br/>
-&nbsp;&nbsp;artifacts to private registries and ensure that you are in compliance with<br/>
-&nbsp;&nbsp;any terms that cover redistributing nondistributable artifacts. </p>
-<p> <code>--api-cors-header</code>=&quot;&quot;<br/>
-&nbsp;&nbsp;Set CORS headers in the Engine API. Default is cors disabled. Give urls like<br/>
-&nbsp;&nbsp;&quot;<a rel="nofollow" href="http://foo,">http://foo,</a>&nbsp;<a rel="nofollow" href="http://bar,">http://bar,</a>&nbsp;&#8230;&quot;. Give&nbsp;&quot;*&quot;&nbsp;to allow all. </p>
-<p> <code>--authorization-plugin</code>=&quot;&quot;<br/>
-&nbsp;&nbsp;Set authorization plugins to load </p>
-<p> <code>-b</code>, <code>--bridge</code>=&quot;&quot;<br/>
-&nbsp;&nbsp;Attach containers to a pre-existing network bridge;&nbsp;use&nbsp;&#8216;none&#8217;&nbsp;to disable<br/>
-&nbsp;&nbsp;container networking </p>
-<p> <code>--bip</code>=&quot;&quot;<br/>
-&nbsp;&nbsp;Use the provided CIDR notation address for the dynamically created bridge<br/>
-&nbsp;&nbsp;(docker0);&nbsp;Mutually exclusive of -b </p>
-<p> <code>--cgroup-parent</code>=&quot;&quot;<br/>
-&nbsp;&nbsp;Set parent cgroup for all containers. Default is&nbsp;&quot;/docker&quot;&nbsp;for fs cgroup<br/>
-&nbsp;&nbsp;driver and&nbsp;&quot;system.slice&quot;&nbsp;for systemd cgroup driver. </p>
-<p> <code>--cluster-store</code>=&quot;&quot;<br/>
-&nbsp;&nbsp;URL of the distributed storage backend </p>
-<p> <code>--cluster-advertise</code>=&quot;&quot;<br/>
-&nbsp;&nbsp;Specifies the&nbsp;&#8216;host:port&#8217;&nbsp;or interface:port combination that this<br/>
-&nbsp;&nbsp;particular daemon instance should use when advertising itself to the cluster.<br/>
-&nbsp;&nbsp;The daemon is reached through this value. </p>
-<p> <code>--cluster-store-opt</code>=&quot;&quot;<br/>
-&nbsp;&nbsp;Specifies options for the Key/Value store. </p>
-<p> <code>--config-file</code>=&quot;/etc/docker/daemon.json&quot;<br/>
-&nbsp;&nbsp;Specifies the JSON file path to load the configuration from. </p>
-<p> <code>--containerd</code>=&quot;&quot;<br/>
-&nbsp;&nbsp;Path to containerd socket. </p>
-<p> <code>--data-root</code>=&quot;&quot;<br/>
-&nbsp;&nbsp;Path to the directory used to store persisted Docker data such as<br/>
-&nbsp;&nbsp;configuration for resources, swarm cluster state, and filesystem data for<br/>
-&nbsp;&nbsp;images, containers, and local volumes. Default is&nbsp;/var/lib/docker. </p>
-<p> <code>-D</code>, <code>--debug</code>=<i>true</i>|<i>false</i><br/>
-&nbsp;&nbsp;Enable debug mode. Default is false. </p>
-<p> <code>--default-cgroupns-mode</code>=&quot;<code>host</code>|<code>private</code>&quot;<br/>
-&nbsp;&nbsp;Set the default cgroup namespace mode for newly created containers. The argument<br/>
-&nbsp;&nbsp;can either be&nbsp;<code>host</code>&nbsp;or&nbsp;<code>private</code>. If unset, this defaults to host on cgroup v1, private on cgroup v2. </p>
-<p> <code>--default-gateway</code>=&quot;&quot;<br/>
-&nbsp;&nbsp;IPv4 address of the container default gateway;&nbsp;this address must be part of<br/>
-&nbsp;&nbsp;the bridge subnet&nbsp;(which is defined by -b or --bip) </p>
-<p> <code>--default-gateway-v6</code>=&quot;&quot;<br/>
-&nbsp;&nbsp;IPv6 address of the container default gateway </p>
-<p> <code>--default-address-pool</code>=&quot;&quot;<br/>
-&nbsp;&nbsp;Default address pool from which IPAM driver selects a subnet for the networks.<br/>
-&nbsp;&nbsp;Example: base=172.30.0.0/16,size=24 will set the default<br/>
-&nbsp;&nbsp;address pools for the selected scope networks to&nbsp;{172.30.[0-255].0/24} </p>
-<p> <code>--default-runtime</code>=&quot;runc&quot;<br/>
-&nbsp;&nbsp;Set default runtime if there&#8217;re more than one specified by --add-runtime. </p>
-<p> <code>--default-ipc-mode</code>=&quot;<code>private</code>|<code>shareable</code>&quot;<br/>
-&nbsp;&nbsp;Set the default IPC mode for newly created containers. The argument<br/>
-&nbsp;&nbsp;can either be&nbsp;<code>private</code>&nbsp;or&nbsp;<code>shareable</code>. </p>
-<p> <code>--default-shm-size</code>=<i>64MiB</i><br/>
-&nbsp;&nbsp;Set the daemon-wide default shm size for containers. Default is 64MiB. </p>
-<p> <code>--default-ulimit</code>=[]<br/>
-&nbsp;&nbsp;Default ulimits for containers. </p>
-<p> <code>--dns</code>=&quot;&quot;<br/>
-&nbsp;&nbsp;Force Docker to use specific DNS servers </p>
-<p> <code>--dns-opt</code>=&quot;&quot;<br/>
-&nbsp;&nbsp;DNS options to use. </p>
-<p> <code>--dns-search</code>=[]<br/>
-&nbsp;&nbsp;DNS search domains to use. </p>
-<p> <code>--exec-opt</code>=[]<br/>
-&nbsp;&nbsp;Set runtime execution options. See RUNTIME EXECUTION OPTIONS. </p>
-<p> <code>--exec-root</code>=&quot;&quot;<br/>
-&nbsp;&nbsp;Path to use as the root of the Docker execution state files. Default is<br/>
-&nbsp;&nbsp;/var/run/docker. </p>
-<p> <code>--experimental</code>=&quot;&quot;<br/>
-&nbsp;&nbsp;Enable the daemon experimental features. </p>
-<p> <code>--fixed-cidr</code>=&quot;&quot;<br/>
-&nbsp;&nbsp;IPv4 subnet for fixed IPs&nbsp;(e.g., 10.20.0.0/16);&nbsp;this subnet must be nested in<br/>
-&nbsp;&nbsp;the bridge subnet&nbsp;(which is defined by -b or --bip). </p>
-<p> <code>--fixed-cidr-v6</code>=&quot;&quot;<br/>
-&nbsp;&nbsp;IPv6 subnet for global IPv6 addresses&nbsp;(e.g., 2a00:1450::/64) </p>
-<p> <code>-G</code>, <code>--group</code>=&quot;&quot;<br/>
-&nbsp;&nbsp;Group to assign the unix socket specified by -H when running in daemon mode.<br/>
-&nbsp;&nbsp;use&nbsp;&#8221;&nbsp;(the empty string)&nbsp;to disable setting of a group. Default is docker. </p>
-<p> <code>-H</code>, <code>--host</code>=[<i><a href="unix:///var/run/docker.sock">unix:///var/run/docker.sock</a></i>]: <a href="tcp://[host:port]">tcp://[host:port]</a> to bind or <a href="unix://[/path/to/socket]">unix://[/path/to/socket]</a> to use.<br/>
-&nbsp;&nbsp;The socket(s)&nbsp;to bind to in daemon mode specified using one or more<br/>
-&nbsp;&nbsp;<a href="tcp://host:port,">tcp://host:port,</a>&nbsp;<a href="unix:///path/to/socket,">unix:///path/to/socket,</a>&nbsp;fd://*&nbsp;or fd://socketfd. </p>
-<p> <code>--help</code><br/>
-&nbsp;&nbsp;Print usage statement </p>
-<p> <code>--icc</code>=<i>true</i>|<i>false</i><br/>
-&nbsp;&nbsp;Allow unrestricted inter-container and Docker daemon host communication. If<br/>
-&nbsp;&nbsp;disabled, containers can still be linked together using the&nbsp;<code>--link</code>&nbsp;option<br/>
-&nbsp;&nbsp;(see&nbsp;<code><a href="/docs/linux/man/1-docker-run/">docker-run</a>(1)</code>). Default is true. </p>
-<p> <code>--init</code><br/>
-&nbsp;&nbsp;Run an init process inside containers for signal forwarding and process<br/>
-&nbsp;&nbsp;reaping. </p>
-<p> <code>--init-path</code><br/>
-&nbsp;&nbsp;Path to the docker-init binary. </p>
-<p> <code>--insecure-registry</code>=[]<br/>
-&nbsp;&nbsp;Enable insecure registry communication, i.e., enable un-encrypted and/or<br/>
-&nbsp;&nbsp;untrusted communication. </p>
-<p> List of insecure registries can contain an element with CIDR notation to<br/>
-&nbsp;&nbsp;specify a whole subnet. Insecure registries accept HTTP and/or accept HTTPS<br/>
-&nbsp;&nbsp;with certificates from unknown CAs. </p>
-<p> Enabling --insecure-registry is useful when running a local registry.<br/>
-&nbsp;&nbsp;However, because its use creates security vulnerabilities it should ONLY be<br/>
-&nbsp;&nbsp;enabled for testing purposes.&nbsp;&nbsp;For increased security, users should add their<br/>
-&nbsp;&nbsp;CA to their system&#8217;s list of trusted CAs instead of using<br/>
-&nbsp;&nbsp;&#8211;insecure-registry. </p>
-<p> <code>--ip</code>=&quot;&quot;<br/>
-&nbsp;&nbsp;Default IP address to use when binding container ports. Default is 0.0.0.0. </p>
-<p> <code>--ip-forward</code>=<i>true</i>|<i>false</i><br/>
-&nbsp;&nbsp;Enables IP forwarding on the Docker host. The default is true. This flag<br/>
-&nbsp;&nbsp;interacts with the IP forwarding setting on your host system&#8217;s kernel. If<br/>
-&nbsp;&nbsp;your system has IP forwarding disabled, this setting enables it. If your<br/>
-&nbsp;&nbsp;system has IP forwarding enabled, setting this flag to --ip-forward=false<br/>
-&nbsp;&nbsp;has no effect. </p>
-<p> This setting will also enable IPv6 forwarding if you have both<br/>
-&nbsp;&nbsp;&#8211;ip-forward=true and --fixed-cidr-v6 set. Note that this may reject<br/>
-&nbsp;&nbsp;Router Advertisements and interfere with the host&#8217;s existing IPv6<br/>
-&nbsp;&nbsp;configuration. For more information, please consult the documentation about<br/>
-&nbsp;&nbsp;&quot;Advanced Networking &#8211; IPv6&quot;. </p>
-<p> <code>--ip-masq</code>=<i>true</i>|<i>false</i><br/>
-&nbsp;&nbsp;Enable IP masquerading for bridge&#8217;s IP range. Default is true. </p>
-<p> <code>--iptables</code>=<i>true</i>|<i>false</i><br/>
-&nbsp;&nbsp;Enable Docker&#8217;s addition of iptables rules. Default is true. </p>
-<p> <code>--ipv6</code>=<i>true</i>|<i>false</i><br/>
-&nbsp;&nbsp;Enable IPv6 support. Default is false. Docker will create an IPv6-enabled<br/>
-&nbsp;&nbsp;bridge with address fe80::1 which will allow you to create IPv6-enabled<br/>
-&nbsp;&nbsp;containers. Use together with --fixed-cidr-v6 to provide globally routable<br/>
-&nbsp;&nbsp;IPv6 addresses. IPv6 forwarding will be enabled if not used with<br/>
-&nbsp;&nbsp;&#8211;ip-forward=false. This may collide with your host&#8217;s current IPv6<br/>
-&nbsp;&nbsp;settings. For more information please consult the documentation about<br/>
-&nbsp;&nbsp;&quot;Advanced Networking &#8211; IPv6&quot;. </p>
-<p> <code>--isolation</code>=&quot;<i>default</i>&quot;<br/>
-&nbsp;&nbsp;&nbsp;Isolation specifies the type of isolation technology used by containers.<br/>
-&nbsp;&nbsp;&nbsp;Note that the default on Windows server is process, and the default on<br/>
-&nbsp;&nbsp;&nbsp;Windows client is hyperv. Linux only supports default. </p>
-<p> <code>-l</code>, <code>--log-level</code>=&quot;<i>debug</i>|<i>info</i>|<i>warn</i>|<i>error</i>|<i>fatal</i>&quot;<br/>
-&nbsp;&nbsp;Set the logging level. Default is info. </p>
-<p> <code>--label</code>=&quot;[]&quot;<br/>
-&nbsp;&nbsp;Set key=value labels to the daemon&nbsp;(displayed in docker info) </p>
-<p> <code>--live-restore</code>=<i>false</i><br/>
-&nbsp;&nbsp;Enable live restore of running containers when the daemon starts so that they<br/>
-&nbsp;&nbsp;are not restarted. This option is applicable only for docker daemon running<br/>
-&nbsp;&nbsp;on Linux host. </p>
-<p> <code>--log-driver</code>=&quot;<i>json-file</i>|<i>syslog</i>|<i>journald</i>|<i>gelf</i>|<i>fluentd</i>|<i>awslogs</i>|<i>splunk</i>|<i>etwlogs</i>|<i>gcplogs</i>|<i>none</i>&quot;<br/>
-&nbsp;&nbsp;Default driver for container logs. Default is json-file.<br/>
-&nbsp;&nbsp;<code>Warning</code>: docker logs command works only for json-file logging driver. </p>
-<p> <code>--log-opt</code>=[]<br/>
-&nbsp;&nbsp;Logging driver specific options. </p>
-<p> <code>--mtu</code>=<i>0</i><br/>
-&nbsp;&nbsp;Set the containers network mtu. Default is 0. </p>
-<p> <code>--max-concurrent-downloads</code>=<i>3</i><br/>
-&nbsp;&nbsp;Set the max concurrent downloads for each pull. Default is 3. </p>
-<p> <code>--max-concurrent-uploads</code>=<i>5</i><br/>
-&nbsp;&nbsp;Set the max concurrent uploads for each push. Default is 5. </p>
-<p> <code>--max-download-attempts</code>=<i>5</i><br/>
-&nbsp;&nbsp;Set the max download attempts for each pull. Default is 5. </p>
-<p> <code>--node-generic-resources</code>=<i>[]</i><br/>
-&nbsp;&nbsp;Advertise user-defined resource. Default is&nbsp;[].<br/>
-&nbsp;&nbsp;Use this if your swarm cluster has some nodes with custom<br/>
-&nbsp;&nbsp;resources&nbsp;(e.g: NVIDIA GPU, SSD, &#8230;)&nbsp;and you need your services to land on<br/>
-&nbsp;&nbsp;nodes advertising these resources.<br/>
-&nbsp;&nbsp;Usage example: --node-generic-resources&nbsp;&quot;NVIDIA-GPU=UUID1&quot;<br/>
-&nbsp;&nbsp;&#8211;node-generic-resources&nbsp;&quot;NVIDIA-GPU=UUID2&quot; </p>
-<p> <code>-p</code>, <code>--pidfile</code>=&quot;&quot;<br/>
-&nbsp;&nbsp;Path to use for daemon PID file. Default is&nbsp;/var/run/docker.pid </p>
-<p> <code>--raw-logs</code><br/>
-&nbsp;&nbsp;Output daemon logs in full timestamp format without ANSI coloring. If this<br/>
-&nbsp;&nbsp;flag is not set, the daemon outputs condensed, colorized logs if a terminal<br/>
-&nbsp;&nbsp;is detected, or full&nbsp;(&quot;raw&quot;)&nbsp;output otherwise. </p>
-<p> <code>--registry-mirror</code>=<i>://</i><br/>
-&nbsp;&nbsp;Prepend a registry mirror to be used for image pulls. May be specified<br/>
-&nbsp;&nbsp;multiple times. </p>
-<p> <code>-s</code>, <code>--storage-driver</code>=&quot;&quot;<br/>
-&nbsp;&nbsp;Force the Docker runtime to use a specific storage driver. </p>
-<p> <code>--seccomp-profile</code>=&quot;&quot;<br/>
-&nbsp;&nbsp;Path to seccomp profile. </p>
-<p> <code>--selinux-enabled</code>=<i>true</i>|<i>false</i><br/>
-&nbsp;&nbsp;Enable selinux support. Default is false. </p>
-<p> <code>--shutdown-timeout</code>=<i>15</i><br/>
-&nbsp;&nbsp;Set the shutdown timeout value in seconds. Default is 15. </p>
-<p> <code>--storage-opt</code>=[]<br/>
-&nbsp;&nbsp;Set storage driver options. See STORAGE DRIVER OPTIONS. </p>
-<p> <code>--swarm-default-advertise-addr</code>=<i>IP|INTERFACE</i><br/>
-&nbsp;&nbsp;Set default address or interface for swarm to advertise as its<br/>
-&nbsp;&nbsp;externally-reachable address to other cluster members. This can be a<br/>
-&nbsp;&nbsp;hostname, an IP address, or an interface such as eth0. A port cannot be<br/>
-&nbsp;&nbsp;specified with this option. </p>
-<p> <code>--tls</code>=<i>true</i>|<i>false</i><br/>
-&nbsp;&nbsp;Use TLS;&nbsp;implied by --tlsverify. Default is false. </p>
-<p> <code>--tlscacert</code>=<i>~/.docker/ca.pem</i><br/>
-&nbsp;&nbsp;Trust certs signed only by this CA. </p>
-<p> <code>--tlscert</code>=<i>~/.docker/cert.pem</i><br/>
-&nbsp;&nbsp;Path to TLS certificate file. </p>
-<p> <code>--tlskey</code>=<i>~/.docker/key.pem</i><br/>
-&nbsp;&nbsp;Path to TLS key file. </p>
-<p> <code>--tlsverify</code>=<i>true</i>|<i>false</i><br/>
-&nbsp;&nbsp;Use TLS and verify the remote&nbsp;(daemon: verify client, client: verify daemon).<br/>
-&nbsp;&nbsp;Default is false. </p>
-<p> <code>--userland-proxy</code>=<i>true</i>|<i>false</i><br/>
-&nbsp;&nbsp;Rely on a userland proxy implementation for inter-container and<br/>
-&nbsp;&nbsp;outside-to-container loopback communications. Default is true. </p>
-<p> <code>--userland-proxy-path</code>=&quot;&quot;<br/>
-&nbsp;&nbsp;Path to the userland proxy binary. </p>
-<p> <code>--userns-remap</code>=<i>default</i>|<i>uid:gid</i>|<i>user:group</i>|<i>user</i>|<i>uid</i><br/>
-&nbsp;&nbsp;Enable user namespaces for containers on the daemon. Specifying&nbsp;&quot;default&quot;<br/>
-&nbsp;&nbsp;will cause a new user and group to be created to handle UID and GID range<br/>
-&nbsp;&nbsp;remapping for the user namespace mappings used for contained processes.<br/>
-&nbsp;&nbsp;Specifying a user&nbsp;(or uid)&nbsp;and optionally a group&nbsp;(or gid)&nbsp;will cause the<br/>
-&nbsp;&nbsp;daemon to lookup the user and group&#8217;s subordinate ID ranges for use as the<br/>
-&nbsp;&nbsp;user namespace mappings for contained processes.</p>
-<h2>Storage Driver Options</h2>
-<p>Docker uses storage backends (known as &quot;graphdrivers&quot; in the Docker internals) to create writable containers from images. Many of these backends use operating system level technologies and can be configured. </p>
-<p> Specify options to the storage backend with <code>--storage-opt</code> flags. The backends that currently take options are <i>devicemapper</i>, <i>zfs</i> and <i>btrfs</i>. Options for <i>devicemapper</i> are prefixed with <i>dm</i>, options for <i>zfs</i> start with <i>zfs</i> and options for <i>btrfs</i> start with <i>btrfs</i>. </p>
-<p> Specifically for devicemapper, the default is a &quot;loopback&quot; model which requires no pre-configuration, but is extremely inefficient. Do not use it in production. </p>
-<p> To make the best use of Docker with the devicemapper backend, you must have a recent version of LVM. Use lvm to create a thin pool; for more information see man lvmthin. Then, use --storage-opt dm.thinpooldev to tell the Docker engine to use that pool for allocating images and container snapshots.</p>
-<h2>Devicemapper options</h2>
-<h3>dm.thinpooldev</h3>
-<p>Specifies a custom block storage device to use for the thin pool. </p>
-<p> If using a block device for device mapper storage, it is best to use lvm to create and manage the thin-pool volume. This volume is then handed to Docker to exclusively create snapshot volumes needed for images and containers. </p>
-<p> Managing the thin-pool outside of Engine makes for the most feature-rich method of having Docker utilize device mapper thin provisioning as the backing storage for Docker containers. The highlights of the lvm-based thin-pool management feature include: automatic or interactive thin-pool resize support, dynamically changing thin-pool features, automatic thinp metadata checking when lvm activates the thin-pool, etc. </p>
-<p> As a fallback if no thin pool is provided, loopback files are created. Loopback is very slow, but can be used without any pre-configuration of storage. It is strongly recommended that you do not use loopback in production. Ensure your Engine daemon has a --storage-opt dm.thinpooldev argument provided. </p>
-<p> Example use: </p>
-<p> $ dockerd \<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211;storage-opt dm.thinpooldev=/dev/mapper/thin-pool</p>
-<h3>dm.directlvm_device</h3>
-<p>As an alternative to manually creating a thin pool as above, Docker can automatically configure a block device for you. </p>
-<p> Example use: </p>
-<p> $ dockerd \<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211;storage-opt dm.directlvm_device=/dev/xvdf</p>
-<h3>dm.thinp_percent</h3>
-<p>Sets the percentage of passed in block device to use for storage.</p>
-<h3>Example:</h3>
-<p>$ sudo dockerd \<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211;storage-opt dm.thinp_percent=95</p>
-<h3>dm.thinp_metapercent</h3>
-<p>Sets the percentage of the passed in block device to use for metadata storage.</p>
-<h3>Example:</h3>
-<p>$ sudo dockerd \<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211;storage-opt dm.thinp_metapercent=1</p>
-<h3>dm.thinp_autoextend_threshold</h3>
-<p>Sets the value of the percentage of space used before lvm attempts to autoextend the available space [100 = disabled]</p>
-<h3>Example:</h3>
-<p>$ sudo dockerd \<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211;storage-opt dm.thinp_autoextend_threshold=80</p>
-<h3>dm.thinp_autoextend_percent</h3>
-<p>Sets the value percentage value to increase the thin pool by when lvm attempts to autoextend the available space [100 = disabled]</p>
-<h3>Example:</h3>
-<p>$ sudo dockerd \<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211;storage-opt dm.thinp_autoextend_percent=20</p>
-<h3>dm.basesize</h3>
-<p>Specifies the size to use when creating the base device, which limits the size of images and containers. The default value is 10G. Note, thin devices are inherently &quot;sparse&quot;, so a 10G device which is mostly empty doesn&#8217;t use 10 GB of space on the pool. However, the filesystem will use more space for base images the larger the device is. </p>
-<p> The base device size can be increased at daemon restart which will allow all future images and containers (based on those new images) to be of the new base device size. </p>
-<p> Example use: dockerd --storage-opt dm.basesize=50G </p>
-<p> This will increase the base device size to 50G. The Docker daemon will throw an error if existing base device size is larger than 50G. A user can use this option to expand the base device size however shrinking is not permitted. </p>
-<p> This value affects the system-wide &quot;base&quot; empty filesystem that may already be initialized and inherited by pulled images. Typically, a change to this value requires additional steps to take effect: </p>
-<dl>
-<dd>
-<pre> $ sudo service docker stop
- $ sudo rm -rf /var/lib/docker
- $ sudo service docker start</pre>
-</dd></dl>
-<p> Example use: dockerd --storage-opt dm.basesize=20G</p>
-<h3>dm.fs</h3>
-<p>Specifies the filesystem type to use for the base device. The supported options are ext4 and xfs. The default is ext4. </p>
-<p> Example use: dockerd --storage-opt dm.fs=xfs</p>
-<h3>dm.mkfsarg</h3>
-<p>Specifies extra mkfs arguments to be used when creating the base device. </p>
-<p> Example use: dockerd --storage-opt &quot;dm.mkfsarg=-O ^has_journal&quot;</p>
-<h3>dm.mountopt</h3>
-<p>Specifies extra mount options used when mounting the thin devices. </p>
-<p> Example use: dockerd --storage-opt dm.mountopt=nodiscard</p>
-<h3>dm.use_deferred_removal</h3>
-<p>Enables use of deferred device removal if libdm and the kernel driver support the mechanism. </p>
-<p> Deferred device removal means that if device is busy when devices are being removed/deactivated, then a deferred removal is scheduled on device. And devices automatically go away when last user of the device exits. </p>
-<p> For example, when a container exits, its associated thin device is removed. If that device has leaked into some other mount namespace and can&#8217;t be removed, the container exit still succeeds and this option causes the system to schedule the device for deferred removal. It does not wait in a loop trying to remove a busy device. </p>
-<p> Example use: dockerd --storage-opt dm.use_deferred_removal=true</p>
-<h3>dm.use_deferred_deletion</h3>
-<p>Enables use of deferred device deletion for thin pool devices. By default, thin pool device deletion is synchronous. Before a container is deleted, the Docker daemon removes any associated devices. If the storage driver can not remove a device, the container deletion fails and daemon returns. </p>
-<p> Error deleting container: Error response from daemon: Cannot destroy container </p>
-<p> To avoid this failure, enable both deferred device deletion and deferred device removal on the daemon. </p>
-<p> dockerd --storage-opt dm.use_deferred_deletion=true --storage-opt dm.use_deferred_removal=true </p>
-<p> With these two options enabled, if a device is busy when the driver is deleting a container, the driver marks the device as deleted. Later, when the device isn&#8217;t in use, the driver deletes it. </p>
-<p> In general it should be safe to enable this option by default. It will help when unintentional leaking of mount point happens across multiple mount namespaces.</p>
-<h3>dm.loopdatasize</h3>
-<p><code>Note</code>: This option configures devicemapper loopback, which should not be used in production. </p>
-<p> Specifies the size to use when creating the loopback file for the &quot;data&quot; device which is used for the thin pool. The default size is 100G. The file is sparse, so it will not initially take up this much space. </p>
-<p> Example use: dockerd --storage-opt dm.loopdatasize=200G</p>
-<h3>dm.loopmetadatasize</h3>
-<p><code>Note</code>: This option configures devicemapper loopback, which should not be used in production. </p>
-<p> Specifies the size to use when creating the loopback file for the &quot;metadata&quot; device which is used for the thin pool. The default size is 2G. The file is sparse, so it will not initially take up this much space. </p>
-<p> Example use: dockerd --storage-opt dm.loopmetadatasize=4G</p>
-<h3>dm.datadev</h3>
-<p>(Deprecated, use dm.thinpooldev) </p>
-<p> Specifies a custom blockdevice to use for data for a Docker-managed thin pool. It is better to use dm.thinpooldev &#8211; see the documentation for it above for discussion of the advantages.</p>
-<h3>dm.metadatadev</h3>
-<p>(Deprecated, use dm.thinpooldev) </p>
-<p> Specifies a custom blockdevice to use for metadata for a Docker-managed thin pool. See dm.datadev for why this is deprecated.</p>
-<h3>dm.blocksize</h3>
-<p>Specifies a custom blocksize to use for the thin pool. The default blocksize is 64K. </p>
-<p> Example use: dockerd --storage-opt dm.blocksize=512K</p>
-<h3>dm.blkdiscard</h3>
-<p>Enables or disables the use of blkdiscard when removing devicemapper devices. This is disabled by default due to the additional latency, but as a special case with loopback devices it will be enabled, in order to re-sparsify the loopback file on image/container removal. </p>
-<p> Disabling this on loopback can lead to <i>much</i> faster container removal times, but it also prevents the space used in /var/lib/docker directory from being returned to the system for other use when containers are removed. </p>
-<p> Example use: dockerd --storage-opt dm.blkdiscard=false</p>
-<h3>dm.override_udev_sync_check</h3>
-<p>By default, the devicemapper backend attempts to synchronize with the udev device manager for the Linux kernel. This option allows disabling that synchronization, to continue even though the configuration may be buggy. </p>
-<p> To view the udev sync support of a Docker daemon that is using the devicemapper driver, run: </p>
-<dl>
-<dd>
-<pre> $ docker info
- [...]
- Udev Sync Supported: true
- [...]</pre>
-</dd></dl>
-<p> When udev sync support is true, then devicemapper and udev can coordinate the activation and deactivation of devices for containers. </p>
-<p> When udev sync support is false, a race condition occurs between the devicemapper and udev during create and cleanup. The race condition results in errors and failures. (For information on these failures, see docker#4036 &lt;<a rel="nofollow" href="https://github.com/docker/docker/issues/4036">https://github.com/docker/docker/issues/4036</a>&gt;) </p>
-<p> To allow the docker daemon to start, regardless of whether udev sync is false, set dm.override_udev_sync_check to true: </p>
-<dl>
-<dd>
-<pre> $ dockerd --storage-opt dm.override_udev_sync_check=true</pre>
-</dd></dl>
-<p> When this value is true, the driver continues and simply warns you the errors are happening. </p>
-<p> <code>Note</code>: The ideal is to pursue a docker daemon and environment that does support synchronizing with udev. For further discussion on this topic, see docker#4036 &lt;<a rel="nofollow" href="https://github.com/docker/docker/issues/4036">https://github.com/docker/docker/issues/4036</a>&gt;. Otherwise, set this flag for migrating existing Docker daemons to a daemon with a supported environment.</p>
-<h3>dm.min_free_space</h3>
-<p>Specifies the min free space percent in a thin pool require for new device creation to succeed. This check applies to both free data space as well as free metadata space. Valid values are from 0% &#8211; 99%. Value 0% disables free space checking logic. If user does not specify a value for this option, the Engine uses a default value of 10%. </p>
-<p> Whenever a new a thin pool device is created (during docker pull or during container creation), the Engine checks if the minimum free space is available. If the space is unavailable, then device creation fails and any relevant docker operation fails. </p>
-<p> To recover from this error, you must create more free space in the thin pool to recover from the error. You can create free space by deleting some images and containers from tge thin pool. You can also add more storage to the thin pool. </p>
-<p> To add more space to an LVM (logical volume management) thin pool, just add more storage to the group container thin pool; this should automatically resolve any errors. If your configuration uses loop devices, then stop the Engine daemon, grow the size of loop files and restart the daemon to resolve the issue. </p>
-<p> Example use:: dockerd --storage-opt dm.min_free_space=10%</p>
-<h3>dm.xfs_nospace_max_retries</h3>
-<p>Specifies the maximum number of retries XFS should attempt to complete IO when ENOSPC (no space) error is returned by underlying storage device. </p>
-<p> By default XFS retries infinitely for IO to finish and this can result in unkillable process. To change this behavior one can set xfs_nospace_max_retries to say 0 and XFS will not retry IO after getting ENOSPC and will shutdown filesystem. </p>
-<p> Example use: </p>
-<dl>
-<dd>
-<pre>$ sudo dockerd --storage-opt dm.xfs_nospace_max_retries=0</pre>
-</dd></dl>
-<h3>dm.libdm_log_level</h3>
-<p>Specifies the maxmimum libdm log level that will be forwarded to the dockerd log (as specified by --log-level). This option is primarily intended for debugging problems involving libdm. Using values other than the defaults may cause false-positive warnings to be logged. </p>
-<p> Values specified must fall within the range of valid libdm log levels. At the time of writing, the following is the list of libdm log levels as well as their corresponding levels when output by dockerd. </p>
-<table BORDER>
-<tr VALIGN=top>
-<td>libdm Level</td>
-<td>Value</td>
-<td>--log-level
-</td>
-</tr>
-<tr VALIGN=top>
-<td>_LOG_FATAL</td>
-<td>2</td>
-<td>error
-</td>
-</tr>
-<tr VALIGN=top>
-<td>_LOG_ERR</td>
-<td>3</td>
-<td>error
-</td>
-</tr>
-<tr VALIGN=top>
-<td>_LOG_WARN</td>
-<td>4</td>
-<td>warn
-</td>
-</tr>
-<tr VALIGN=top>
-<td>_LOG_NOTICE</td>
-<td>5</td>
-<td>info
-</td>
-</tr>
-<tr VALIGN=top>
-<td>_LOG_INFO</td>
-<td>6</td>
-<td>info
-</td>
-</tr>
-<tr VALIGN=top>
-<td>_LOG_DEBUG</td>
-<td>7</td>
-<td>debug
-</td>
-</tr>
-</table>
-<p> Example use: </p>
-<dl>
-<dd>
-<pre>$ sudo dockerd \
- --log-level debug \
- --storage-opt dm.libdm_log_level=7</pre>
-</dd></dl>
-<h2>ZFS options</h2>
-<h3>zfs.fsname</h3>
-<p>Set zfs filesystem under which docker will create its own datasets. By default docker will pick up the zfs filesystem where docker graph (/var/lib/docker) is located. </p>
-<p> Example use: dockerd -s zfs --storage-opt zfs.fsname=zroot/docker</p>
-<h2>Btrfs options</h2>
-<h3>btrfs.min_space</h3>
-<p>Specifies the minimum size to use when creating the subvolume which is used for containers. If user uses disk quota for btrfs when creating or running a container with <code>--storage-opt size</code> option, docker should ensure the <code>size</code> cannot be smaller than <code>btrfs.min_space</code>. </p>
-<p> Example use: docker daemon -s btrfs --storage-opt btrfs.min_space=10G</p>
-<h2>Cluster Store Options</h2>
-<p>The daemon uses libkv to advertise the node within the cluster. Some Key/Value backends support mutual TLS, and the client TLS settings used by the daemon can be configured using the <code>--cluster-store-opt</code> flag, specifying the paths to PEM encoded files.</p>
-<h3>kv.cacertfile</h3>
-<p>Specifies the path to a local file with PEM encoded CA certificates to trust</p>
-<h3>kv.certfile</h3>
-<p>Specifies the path to a local file with a PEM encoded certificate. This certificate is used as the client cert for communication with the Key/Value store.</p>
-<h3>kv.keyfile</h3>
-<p>Specifies the path to a local file with a PEM encoded private key. This private key is used as the client key for communication with the Key/Value store.</p>
-<h2>Access authorization</h2>
-<p>Docker&#8217;s access authorization can be extended by authorization plugins that your organization can purchase or build themselves. You can install one or more authorization plugins when you start the Docker daemon using the --authorization-plugin=PLUGIN_ID option. </p>
-<dl>
-<dd>
-<pre>dockerd --authorization-plugin=plugin1 --authorization-plugin=plugin2,...</pre>
-</dd></dl>
-<p> The PLUGIN_ID value is either the plugin&#8217;s name or a path to its specification file. The plugin&#8217;s implementation determines whether you can specify a name or path. Consult with your Docker administrator to get information about the plugins available to you. </p>
-<p> Once a plugin is installed, requests made to the daemon through the command line or Docker&#8217;s Engine API are allowed or denied by the plugin. If you have multiple plugins installed, each plugin, in order, must allow the request for it to complete. </p>
-<p> For information about how to create an authorization plugin, see access authorization plugin &lt;<a rel="nofollow" href="https://docs.docker.com/engine/extend/plugins_authorization/">https://docs.docker.com/engine/extend/plugins_authorization/</a>&gt; section in the Docker extend section of this documentation.</p>
-<h2>Runtime Execution Options</h2>
-<p>You can configure the runtime using options specified with the --exec-opt flag. All the flag&#8217;s options have the native prefix. A single native.cgroupdriver option is available. </p>
-<p> The native.cgroupdriver option specifies the management of the container&#8217;s cgroups. You can only specify cgroupfs or systemd. If you specify systemd and it is not available, the system errors out. If you omit the native.cgroupdriver option,cgroupfs is used on cgroup v1 hosts, systemd is used on cgroup v2 hosts with systemd available. </p>
-<p> This example sets the cgroupdriver to systemd: </p>
-<dl>
-<dd>
-<pre>$ sudo dockerd --exec-opt native.cgroupdriver=systemd</pre>
-</dd></dl>
-<p> Setting this option applies to all containers the daemon launches.</p>
-<h2>History</h2>
-<p>Sept 2015, Originally compiled by Shishir Mahajan shishir.mahajan [at] redhat.com &lt;mailto:shishir.mahajan [at] redhat.com&gt; based on docker.com source material and internal work.</p>
+	&quot;default-runtime&quot;: &quot;runc&quot;,
+	&quot;runtimes&quot;: {
+		&quot;runc&quot;: {
+			&quot;path&quot;: &quot;runc&quot;
+		},
+		&quot;custom&quot;: {
+			&quot;path&quot;: &quot;/usr/local/bin/my-runc-replacement&quot;,
+			&quot;runtimeArgs&quot;: [
+				&quot;--debug&quot;
+			]
+		}
+	}
+}
+</pre>
+
+<p>This is the same example via the command line:</p>
+
+<pre>$ sudo dockerd --add-runtime runc=runc --add-runtime custom=/usr/local/bin/my-runc-replacement
+</pre>
+
+<p><b>Note</b>: defining runtime arguments via the command line is not supported.</p>
+
+<p><b>--allow-nondistributable-artifacts</b>=[] <br/> Push nondistributable artifacts to the specified registries.</p>
+
+<p>List can contain elements with CIDR notation to specify a whole subnet.</p>
+
+<p>This option is useful when pushing images containing nondistributable <br/> artifacts to a registry on an air-gapped network so hosts on that network can <br/> pull the images without connecting to another server.</p>
+
+<p><b>Warning</b>: Nondistributable artifacts typically have restrictions on how <br/> and where they can be distributed and shared. Only use this feature to push <br/> artifacts to private registries and ensure that you are in compliance with <br/> any terms that cover redistributing nondistributable artifacts.</p>
+
+<p><b>--api-cors-header</b>=&quot;&quot; <br/> Set CORS headers in the Engine API. Default is cors disabled. Give urls like <br/> &quot;http://foo, http://bar, ...&quot;. Give &quot;*&quot; to allow all.</p>
+
+<p><b>--authorization-plugin</b>=&quot;&quot; <br/> Set authorization plugins to load</p>
+
+<p><b>-b</b>, <b>--bridge</b>=&quot;&quot; <br/> Attach containers to a pre-existing network bridge; use 'none' to disable <br/> container networking</p>
+
+<p><b>--bip</b>=&quot;&quot; <br/> Use the provided CIDR notation address for the dynamically created bridge <br/> (docker0); Mutually exclusive of -b</p>
+
+<p><b>--cgroup-parent</b>=&quot;&quot; <br/> Set parent cgroup for all containers. Default is &quot;/docker&quot; for fs cgroup <br/> driver and &quot;system.slice&quot; for systemd cgroup driver.</p>
+
+<p><b>--config-file</b>=<i>&quot;/etc/docker/daemon.json&quot;</i> <br/> Specifies the JSON file path to load the configuration from. Default is <br/> <i>/etc/docker/daemon.json</i>.</p>
+
+<p><b>--containerd</b>=&quot;&quot; <br/> Path to containerd socket.</p>
+
+<p><b>--data-root</b>=&quot;&quot; <br/> Path to the directory used to store persisted Docker data such as <br/> configuration for resources, swarm cluster state, and filesystem data for <br/> images, containers, and local volumes. Default is <i>/var/lib/docker</i>.</p>
+
+<p><b>-D</b>, <b>--debug</b>=<b>true</b>|<b>false</b> <br/> Enable debug mode. Default is <b>false</b>.</p>
+
+<p><b>--default-cgroupns-mode</b>=&quot;<b>host</b>|<b>private</b>&quot; <br/> Set the default cgroup namespace mode for newly created containers. The argument <br/> can either be <b>host</b> or <b>private</b>. If unset, this defaults to <b>host</b> on cgroup v1, <br/> or <b>private</b> on cgroup v2.</p>
+
+<p><b>--default-gateway</b>=&quot;&quot; <br/> IPv4 address of the container default gateway; this address must be part of <br/> the bridge subnet (which is defined by -b or --bip)</p>
+
+<p><b>--default-gateway-v6</b>=&quot;&quot; <br/> IPv6 address of the container default gateway</p>
+
+<p><b>--default-address-pool</b>=&quot;&quot; <br/> Default address pool from which IPAM driver selects a subnet for the networks. <br/> Example: base=172.30.0.0/16,size=24 will set the default <br/> address pools for the selected scope networks to {172.30.[0-255].0/24}</p>
+
+<p><b>--default-network-opt</b>=<i>DRIVER=OPT=VALUE</i> <br/> Default network driver options</p>
+
+<p><b>--default-runtime</b>=<i>&quot;runtime&quot;</i> <br/> Set default runtime if there're more than one specified by <b>--add-runtime</b>.</p>
+
+<p><b>--default-ipc-mode</b>=&quot;<b>private</b>|<b>shareable</b>&quot; <br/> Set the default IPC mode for newly created containers. The argument <br/> can either be <b>private</b> or <b>shareable</b>.</p>
+
+<p><b>--default-shm-size</b>=<i>size</i> <br/> Set the daemon-wide default shm <i>size</i> for containers. Default is <b>64MiB</b>.</p>
+
+<p><b>--default-ulimit</b>=[] <br/> Default ulimits for containers.</p>
+
+<p><b>--dns</b>=&quot;&quot; <br/> Force Docker to use specific DNS servers.</p>
+
+<p><b>--dns-opt</b>=&quot;&quot; <br/> DNS options to use.</p>
+
+<p><b>--dns-search</b>=[] <br/> DNS search domains to use.</p>
+
+<p><b>--exec-opt</b>=[] <br/> Set runtime execution options. See RUNTIME EXECUTION OPTIONS.</p>
+
+<p><b>--exec-root</b>=&quot;&quot; <br/> Path to use as the root of the Docker execution state files. Default is <br/> <b>/var/run/docker</b>.</p>
+
+<p><b>--experimental</b>=&quot;&quot; <br/> Enable the daemon experimental features.</p>
+
+<p><b>--feature</b>=<i>NAME</i>[=<b>true</b>|<b>false</b>] <br/> Enable or disable a feature in the daemon. This option corresponds <br/> with the &quot;features&quot; field in the daemon.json configuration file. Using <br/> both the command-line option and the &quot;features&quot; field in the configuration <br/> file produces an error. The feature option can be specified multiple times <br/> to configure multiple features. <br/> Usage example: <b>--feature containerd-snapshotter</b> or <b>--feature containerd-snapshotter=true</b>.</p>
+
+<p><b>--fixed-cidr</b>=&quot;&quot; <br/> IPv4 subnet for fixed IPs (e.g., 10.20.0.0/16); this subnet must be nested in <br/> the bridge subnet (which is defined by -b or --bip).</p>
+
+<p><b>--fixed-cidr-v6</b>=&quot;&quot; <br/> IPv6 subnet for global IPv6 addresses (e.g., 2a00:1450::/64)</p>
+
+<p><b>-G</b>, <b>--group</b>=&quot;&quot; <br/> Group to assign the unix socket specified by -H when running in daemon mode. <br/> use '' (the empty string) to disable setting of a group. Default is <b>docker</b>.</p>
+
+<p><b>-H</b>, <b>--host</b>=[<i>unix:///var/run/docker.sock</i>]: tcp://[host:port] to bind or unix://[/path/to/socket] to use. <br/> The socket(s) to bind to in daemon mode specified using one or more <br/> tcp://host:port, unix:///path/to/socket, fd://* or fd://socketfd.</p>
+
+<p><b>--help</b> <br/> Print usage statement</p>
+
+<p><b>--http-proxy</b><i>&quot;&quot;</i> <br/> Proxy URL for HTTP requests unless overridden by NoProxy.</p>
+
+<p><b>--https-proxy</b><i>&quot;&quot;</i> <br/> Proxy URL for HTTPS requests unless overridden by NoProxy.</p>
+
+<p><b>--icc</b>=<b>true</b>|<b>false</b> <br/> Allow unrestricted inter-container and Docker daemon host communication. If <br/> disabled, containers can still be linked together using the <b>--link</b> option <br/> (see <b><a href="/docs/linux/man/1-docker-run/">docker-run</a></b>(1)). Default is <b>true</b>.</p>
+
+<p><b>--init</b> <br/> Run an init process inside containers for signal forwarding and process <br/> reaping.</p>
+
+<p><b>--init-path</b> <br/> Path to the docker-init binary.</p>
+
+<p><b>--insecure-registry</b>=[] <br/> Enable insecure registry communication, i.e., enable un-encrypted and/or <br/> untrusted communication.</p>
+
+<p>List of insecure registries can contain an element with CIDR notation to <br/> specify a whole subnet. Insecure registries accept HTTP and/or accept HTTPS <br/> with certificates from unknown CAs.</p>
+
+<p>Enabling <b>--insecure-registry</b> is useful when running a local registry. <br/> However, because its use creates security vulnerabilities it should ONLY be <br/> enabled for testing purposes. For increased security, users should add their <br/> CA to their system's list of trusted CAs instead of using <br/> <b>--insecure-registry</b>.</p>
+
+<p><b>--ip</b>=&quot;&quot; <br/> Default IP address to use when binding container ports. Default is <b>0.0.0.0</b>.</p>
+
+<p><b>--ip-forward</b>=<b>true</b>|<b>false</b> <br/> Enables IP forwarding on the Docker host. The default is <b>true</b>. This flag <br/> interacts with the IP forwarding setting on your host system's kernel. If <br/> your system has IP forwarding disabled, this setting enables it. If your <br/> system has IP forwarding enabled, setting this flag to <b>false</b> <br/> has no effect.</p>
+
+<p>This setting will also enable IPv6 forwarding if you have both <br/> <b>--ip-forward=true</b> and <b>--fixed-cidr-v6</b> set. Note that this may reject <br/> Router Advertisements and interfere with the host's existing IPv6 <br/> configuration. For more information, consult the documentation about <br/> &quot;Advanced Networking - IPv6&quot;.</p>
+
+<p><b>--ip-masq</b>=<b>true</b>|<b>false</b> <br/> Enable IP masquerading for bridge's IP range. Default is <b>true</b>.</p>
+
+<p><b>--iptables</b>=<b>true</b>|<b>false</b> <br/> Enable Docker's addition of iptables rules. Default is <b>true</b>.</p>
+
+<p><b>--ipv6</b>=<b>true</b>|<b>false</b> <br/> Enable IPv6 support. Default is <b>false</b>. Docker will create an IPv6-enabled <br/> bridge with address fe80::1 which will allow you to create IPv6-enabled <br/> containers. Use together with <b>--fixed-cidr-v6</b> to provide globally routable <br/> IPv6 addresses. IPv6 forwarding will be enabled if not used with <br/> <b>--ip-forward=false</b>. This may collide with your host's current IPv6 <br/> settings. For more information consult the documentation about <br/> &quot;Advanced Networking - IPv6&quot;.</p>
+
+<p><b>--isolation</b>=&quot;<i>default</i>&quot; <br/> Isolation specifies the type of isolation technology used by containers. <br/> Note that the default on Windows server is <b>process</b>, and the default on <br/> Windows client is <b>hyperv</b>. Linux only supports <b>default</b>.</p>
+
+<p><b>-l</b>, <b>--log-level</b>=&quot;<i>debug</i>|<i>info</i>|<i>warn</i>|<i>error</i>|<i>fatal</i>&quot; <br/> Set the logging level. Default is <b>info</b>.</p>
+
+<p><b>--label</b>=&quot;[]&quot; <br/> Set key=value labels to the daemon (displayed in <b>docker info</b>)</p>
+
+<p><b>--live-restore</b>=<b>false</b> <br/> Enable live restore of running containers when the daemon starts so that they <br/> are not restarted. This option is applicable only for docker daemon running <br/> on Linux host.</p>
+
+<p><b>--log-driver</b>=&quot;<b>json-file</b>|<b>syslog</b>|<b>journald</b>|<b>gelf</b>|<b>fluentd</b>|<b>awslogs</b>|<b>splunk</b>|<b>etwlogs</b>|<b>gcplogs</b>|<b>none</b>&quot; <br/> Default driver for container logs. Default is <b>json-file</b>. <br/> <b>Warning</b>: <b>docker logs</b> command works only for <b>json-file</b> logging driver.</p>
+
+<p><b>--log-format</b>=&quot;<i>text</i>|<i>json</i>&quot; <br/> Set the format for logs produced by the daemon. Default is &quot;text&quot;.</p>
+
+<p><b>--log-opt</b>=[] <br/> Logging driver specific options.</p>
+
+<p><b>--mtu</b>=<i>0</i> <br/> Set the containers network mtu. Default is <b>0</b>.</p>
+
+<p><b>--max-concurrent-downloads</b>=<i>3</i> <br/> Set the max concurrent downloads. Default is <b>3</b>.</p>
+
+<p><b>--max-concurrent-uploads</b>=<i>5</i> <br/> Set the max concurrent uploads. Default is <b>5</b>.</p>
+
+<p><b>--max-download-attempts</b>=<i>5</i> <br/> Set the max download attempts for each pull. Default is <b>5</b>.</p>
+
+<p><b>--no-proxy</b>=<i>&quot;&quot;</i>&quot; <br/> Comma-separated values specifying hosts that should be excluded from proxying.</p>
+
+<p><b>--node-generic-resources</b>=<i>[]</i> <br/> Advertise user-defined resource. Default is <b>[]</b>. <br/> Use this if your swarm cluster has some nodes with custom <br/> resources (e.g: NVIDIA GPU, SSD, ...) and you need your services to land on <br/> nodes advertising these resources. <br/> Usage example: <b>--node-generic-resources &quot;NVIDIA-GPU=UUID1&quot;</b> <br/> <b> --node-generic-resources &quot;NVIDIA-GPU=UUID2&quot;</b></p>
+
+<p><b>-p</b>, <b>--pidfile</b>=&quot;<i>path</i>&quot; <br/> Path to use for daemon PID file. Default is <i>/var/run/docker.pid</i>.</p>
+
+<p><b>--raw-logs</b> <br/> Output daemon logs in full timestamp format without ANSI coloring. If this <br/> flag is not set, the daemon outputs condensed, colorized logs if a terminal <br/> is detected, or full (&quot;raw&quot;) output otherwise.</p>
+
+<p><b>--registry-mirror</b>=<i>://</i> <br/> Prepend a registry mirror to be used for image pulls. May be specified <br/> multiple times.</p>
+
+<p><b>-s</b>, <b>--storage-driver</b>=&quot;&quot; <br/> Force the Docker runtime to use a specific storage driver.</p>
+
+<p><b>--seccomp-profile</b>=&quot;&quot; <br/> Path to seccomp profile.</p>
+
+<p><b>--selinux-enabled</b>=<b>true</b>|<b>false</b> <br/> Enable selinux support. Default is <b>false</b>.</p>
+
+<p><b>--shutdown-timeout</b>=<i>seconds</i> <br/> Set the shutdown timeout value in seconds. Default is <b>15</b>.</p>
+
+<p><b>--storage-opt</b>=[] <br/> Set storage driver options. See STORAGE DRIVER OPTIONS.</p>
+
+<p><b>--swarm-default-advertise-addr</b>=<i>IP</i>|<i>INTERFACE</i> <br/> Set default address or interface for swarm to advertise as its <br/> externally-reachable address to other cluster members. This can be a <br/> hostname, an IP address, or an interface such as <b>eth0</b>. A port cannot be <br/> specified with this option.</p>
+
+<p><b>--tls</b>=<b>true</b>|<b>false</b> <br/> Use TLS; implied by <b>--tlsverify</b>. Default is <b>false</b>.</p>
+
+<p><b>--tlscacert</b>=<i>~/.docker/ca.pem</i> <br/> Trust certs signed only by this CA.</p>
+
+<p><b>--tlscert</b>=<i>~/.docker/cert.pem</i> <br/> Path to TLS certificate file.</p>
+
+<p><b>--tlskey</b>=<i>~/.docker/key.pem</i> <br/> Path to TLS key file.</p>
+
+<p><b>--tlsverify</b>=<b>true</b>|<b>false</b> <br/> Use TLS and verify the remote (daemon: verify client, client: verify daemon). <br/> Default is <b>false</b>.</p>
+
+<p><b>--userland-proxy</b>=<b>true</b>|<b>false</b> <br/> Rely on a userland proxy implementation for inter-container and <br/> outside-to-container loopback communications. Default is <b>true</b>.</p>
+
+<p><b>--userland-proxy-path</b>=&quot;&quot; <br/> Path to the userland proxy binary.</p>
+
+<p><b>--userns-remap</b>=<i>default</i>|<i>uid:gid</i>|<i>user:group</i>|<i>user</i>|<i>uid</i> <br/> Enable user namespaces for containers on the daemon. Specifying &quot;default&quot; <br/> will cause a new user and group to be created to handle UID and GID range <br/> remapping for the user namespace mappings used for contained processes. <br/> Specifying a user (or uid) and optionally a group (or gid) will cause the <br/> daemon to lookup the user and group's subordinate ID ranges for use as the <br/> user namespace mappings for contained processes.</p>
+
+<p><b>--validate</b> <br/> Validate daemon configuration and exit.</p>
+
+ <h2>STORAGE DRIVER OPTIONS</h2>
+<p>Docker uses storage backends (known as &quot;storage drivers&quot; in the Docker internals) to create writable containers from images. Many of these backends use operating system level technologies and can be configured.</p>
+
+<p>Specify options to the storage backend with <b>--storage-opt</b> flags. The backends that currently take options are <b>zfs</b> and <b>btrfs</b>. Options for <b>zfs</b> start with <b>zfs.</b>, and options for <b>btrfs</b> start with <b>btrfs.</b>.</p>
+ <h2>ZFS options</h2> <h3>zfs.fsname</h3>
+<p>Set zfs filesystem under which docker will create its own datasets. By default docker will pick up the zfs filesystem where docker graph (<b>/var/lib/docker</b>) is located.</p>
+
+<p>Example use: <b>dockerd -s zfs --storage-opt zfs.fsname=zroot/docker</b></p>
+ <h2>Btrfs options</h2> <h3>btrfs.min_space</h3>
+<p>Specifies the minimum size to use when creating the subvolume which is used for containers. If user uses disk quota for btrfs when creating or running a container with <b>--storage-opt size</b> option, docker should ensure the <b>size</b> cannot be smaller than <b>btrfs.min_space</b>.</p>
+
+<p>Example use: <b>docker daemon -s btrfs --storage-opt btrfs.min_space=10G</b></p>
+
+ <h2>Access authorization</h2>
+<p>Docker's access authorization can be extended by authorization plugins that your organization can purchase or build themselves. You can install one or more authorization plugins when you start the Docker <b>daemon</b> using the <b>--authorization-plugin=PLUGIN_ID</b> option.</p>
+
+<pre>dockerd --authorization-plugin=plugin1 --authorization-plugin=plugin2,...
+</pre>
+
+<p>The <b>PLUGIN_ID</b> value is either the plugin's name or a path to its specification file. The plugin's implementation determines whether you can specify a name or path. Consult with your Docker administrator to get information about the plugins available to you.</p>
+
+<p>Once a plugin is installed, requests made to the <b>daemon</b> through the command line or Docker's Engine API are allowed or denied by the plugin. If you have multiple plugins installed, each plugin, in order, must allow the request for it to complete.</p>
+
+<p>For information about how to create an authorization plugin, see access authorization plugin ⟨https://docs.docker.com/engine/extend/plugins_authorization/⟩ section in the Docker extend section of this documentation.</p>
+
+ <h2>RUNTIME EXECUTION OPTIONS</h2>
+<p>You can configure the runtime using options specified with the <b>--exec-opt</b> flag. All the flag's options have the <b>native</b> prefix. A single <b>native.cgroupdriver</b> option is available.</p>
+
+<p>The <b>native.cgroupdriver</b> option specifies the management of the container's cgroups. You can only specify <b>cgroupfs</b> or <b>systemd</b>. If you specify <b>systemd</b> and it is not available, the system errors out. If you omit the <b>native.cgroupdriver</b> option,<b>cgroupfs</b> is used on cgroup v1 hosts, <b>systemd</b> is used on cgroup v2 hosts with systemd available.</p>
+
+<p>This example sets the <b>cgroupdriver</b> to <b>systemd</b>:</p>
+
+<pre>$ sudo dockerd --exec-opt native.cgroupdriver=systemd
+</pre>
+
+<p>Setting this option applies to all containers the daemon launches.</p>
+
+ <h2>HISTORY</h2>
+<p>Sept 2015, Originally compiled by Shishir Mahajan shishir.mahajan@redhat.com ⟨mailto:shishir.mahajan@redhat.com⟩ based on docker.com source material and internal work.</p>

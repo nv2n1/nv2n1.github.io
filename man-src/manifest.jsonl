@@ -48290,7 +48290,7 @@
 {"id": 343077, "section": "7", "name": "amora", "url": "/docs/linux/man/7-amora/", "title": "amora(7)", "description": "amorad – Amora (A Remote Mobile Assistant) daemon"}
 {"id": 343078, "section": "7", "name": "amt-howto", "url": "/docs/linux/man/7-amt-howto/", "title": "amt-howto(7)", "description": ""}
 {"id": 343080, "section": "7", "name": "apparmor", "url": "/docs/linux/man/7-apparmor/", "title": "apparmor(7)", "description": "AppArmor – kernel enhancement to confine programs to a limited set of resources."}
-{"id": 343081, "section": "7", "name": "apparmor_xattrs", "url": "/docs/linux/man/7-apparmor_xattrs/", "title": "apparmor_xattrs(7)", "description": "apparmor_xattrs – AppArmor profile"}
+{"id": 343081, "section": "7", "name": "apparmor_xattrs", "url": "/docs/linux/man/7-apparmor_xattrs/", "title": "apparmor_xattrs(7)", "description": "apparmor_xattrs – AppArmor profile xattr(7) matching"}
 {"id": 343082, "section": "7", "name": "apt-patterns", "url": "/docs/linux/man/7-apt-patterns/", "title": "apt-patterns(7)", "description": "apt-patterns – Syntax and semantics of apt search patterns"}
 {"id": 343083, "section": "7", "name": "armscii-8", "url": "/docs/linux/man/7-armscii-8/", "title": "armscii-8(7)", "description": "armscii-8 – Armenian character set encoded in octal, decimal, and hexadecimal"}
 {"id": 343084, "section": "7", "name": "arp", "url": "/docs/linux/man/7-arp/", "title": "arp(7)", "description": "arp – Linux ARP kernel module."}
@@ -48388,7 +48388,7 @@
 {"id": 343218, "section": "7", "name": "dracut", "url": "/docs/linux/man/7-dracut/", "title": "dracut(7)", "description": "dracut.modules – dracut modules"}
 {"id": 343219, "section": "7", "name": "drm-gem", "url": "/docs/linux/man/7-drm-gem/", "title": "drm-gem(7)", "description": "drm-memory, drm-mm, drm-gem, drm-ttm – DRM Memory Management"}
 {"id": 343220, "section": "7", "name": "drm-kms", "url": "/docs/linux/man/7-drm-kms/", "title": "drm-kms(7)", "description": "drm-kms – Kernel Mode-Setting"}
-{"id": 343221, "section": "7", "name": "drm-memory", "url": "/docs/linux/man/7-drm-memory/", "title": "drm-memory(7)", "description": "drm-memory, drm-mm, drm-gem, drm-ttm – DRM Memory Management"}
+{"id": 343221, "section": "7", "name": "drm-memory", "url": "/docs/linux/man/7-drm-memory/", "title": "drm-memory(7)", "description": "drm-memory – DRM Memory Management"}
 {"id": 343222, "section": "7", "name": "drm-mm", "url": "/docs/linux/man/7-drm-mm/", "title": "drm-mm(7)", "description": "drm-memory, drm-mm, drm-gem, drm-ttm – DRM Memory Management"}
 {"id": 343223, "section": "7", "name": "drm-ttm", "url": "/docs/linux/man/7-drm-ttm/", "title": "drm-ttm(7)", "description": "drm-memory, drm-mm, drm-gem, drm-ttm – DRM Memory Management"}
 {"id": 343224, "section": "7", "name": "drm", "url": "/docs/linux/man/7-drm/", "title": "drm(7)", "description": "drm – Direct Rendering Manager"}
@@ -48827,7 +48827,7 @@
 {"id": 343699, "section": "7", "name": "pthreads", "url": "/docs/linux/man/7-pthreads/", "title": "pthreads(7)", "description": "pthreads – POSIX threads"}
 {"id": 343700, "section": "7", "name": "pty", "url": "/docs/linux/man/7-pty/", "title": "pty(7)", "description": "pty – pseudoterminal interfaces"}
 {"id": 343701, "section": "7", "name": "qemu-block-drivers", "url": "/docs/linux/man/7-qemu-block-drivers/", "title": "qemu-block-drivers(7)", "description": "qemu-block-drivers – QEMU block drivers reference"}
-{"id": 343702, "section": "7", "name": "qemu-cpu-models", "url": "/docs/linux/man/7-qemu-cpu-models/", "title": "qemu-cpu-models(7)", "description": "qemu-cpu-models – QEMU / KVM CPU model configuration"}
+{"id": 343702, "section": "7", "name": "qemu-cpu-models", "url": "/docs/linux/man/7-qemu-cpu-models/", "title": "qemu-cpu-models(7)", "description": "qemu-cpu-models – QEMU CPU Models"}
 {"id": 343703, "section": "7", "name": "qemu-qmp-ref", "url": "/docs/linux/man/7-qemu-qmp-ref/", "title": "qemu-qmp-ref(7)", "description": "qemu-qmp-ref – QEMU QMP Reference Manual"}
 {"id": 343704, "section": "7", "name": "qos", "url": "/docs/linux/man/7-qos/", "title": "qos(7)", "description": "qos – Quality of Service specification"}
 {"id": 343705, "section": "7", "name": "qtoptions", "url": "/docs/linux/man/7-qtoptions/", "title": "qtoptions(7)", "description": "qtoptions – Common commandline options for all applications based on the Qt toolkit"}
@@ -49974,7 +49974,7 @@
 {"id": 344873, "section": "8", "name": "evtchnd_selinux", "url": "/docs/linux/man/8-evtchnd_selinux/", "title": "evtchnd_selinux(8)", "description": "evtchnd_selinux – Security Enhanced Linux Policy for the evtchnd processes"}
 {"id": 344874, "section": "8", "name": "execstack", "url": "/docs/linux/man/8-execstack/", "title": "execstack(8)", "description": "execstack – tool to set, clear, or query executable stack flag of ELF binaries and shared libraries"}
 {"id": 344875, "section": "8", "name": "exfatfsck", "url": "/docs/linux/man/8-exfatfsck/", "title": "exfatfsck(8)", "description": "exfatfsck – check an exFAT file system"}
-{"id": 344876, "section": "8", "name": "exfatlabel", "url": "/docs/linux/man/8-exfatlabel/", "title": "exfatlabel(8)", "description": "exfatlabel – get or set an exFAT file system label"}
+{"id": 344876, "section": "8", "name": "exfatlabel", "url": "/docs/linux/man/8-exfatlabel/", "title": "exfatlabel(8)", "description": "exfatlabel – Get or Set volume label or volume serial of an exFAT filesystem"}
 {"id": 344877, "section": "8", "name": "exim", "url": "/docs/linux/man/8-exim/", "title": "exim(8)", "description": "exim – a Mail Transfer Agent"}
 {"id": 344878, "section": "8", "name": "exim_selinux", "url": "/docs/linux/man/8-exim_selinux/", "title": "exim_selinux(8)", "description": "exim_selinux – Security Enhanced Linux Policy for the exim processes"}
 {"id": 344879, "section": "8", "name": "eximstats", "url": "/docs/linux/man/8-eximstats/", "title": "eximstats(8)", "description": "eximstats – generates statistics from Exim mainlog or syslog files."}
@@ -52090,7 +52090,7 @@
 {"id": 346990, "section": "8", "name": "radiusd_selinux", "url": "/docs/linux/man/8-radiusd_selinux/", "title": "radiusd_selinux(8)", "description": "radiusd_selinux – Security Enhanced Linux Policy for the radiusd processes"}
 {"id": 346991, "section": "8", "name": "radmin", "url": "/docs/linux/man/8-radmin/", "title": "radmin(8)", "description": "radmin – FreeRADIUS Administration tool"}
 {"id": 346992, "section": "8", "name": "rados", "url": "/docs/linux/man/8-rados/", "title": "rados(8)", "description": "rados – rados object storage utility"}
-{"id": 346993, "section": "8", "name": "radrelay", "url": "/docs/linux/man/8-radrelay/", "title": "radrelay(8)", "description": "radrelay — Deprecated command."}
+{"id": 346993, "section": "8", "name": "radrelay", "url": "/docs/linux/man/8-radrelay/", "title": "radrelay(8)", "description": "radrelay – - Deprecated command."}
 {"id": 346994, "section": "8", "name": "radsniff", "url": "/docs/linux/man/8-radsniff/", "title": "radsniff(8)", "description": "radsniff – dump radius protocol"}
 {"id": 346995, "section": "8", "name": "radsqlrelay", "url": "/docs/linux/man/8-radsqlrelay/", "title": "radsqlrelay(8)", "description": "radsqlrelay – relay SQL queries to a central database server"}
 {"id": 346996, "section": "8", "name": "radvd", "url": "/docs/linux/man/8-radvd/", "title": "radvd(8)", "description": "radvd – router advertisement daemon for IPv6"}
