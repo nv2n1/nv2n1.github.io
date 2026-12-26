@@ -5,33 +5,13 @@ name: "bson_snprintf"
 section: "3"
 letter: "b"
 url: "/docs/linux/man/3-bson_snprintf/"
-description: "bson_snprintf() – This is a portable wrapper around snprintf(). It also enforces a trailing in the resulting string."
+description: "bson_snprintf – This is a portable wrapper around snprintf()."
 ---
 
-<p> bson_snprintf() - This is a portable wrapper around snprintf(). It also enforces a trailing &nbsp; in the resulting string.  </p>
-<h2>SYNOPSIS</h2>
 <pre><code>int
-bson_snprintf (char *str,
-               size_t size,
-               const char *format,
-               ...) BSON_GNUC_PRINTF (3, 4);
-</code></pre>
-<h2>PARAMETERS</h2>
-<dl>
-<dt><code>str</code></dt>
-<dd> <p> The destination buffer. </p>
- </dd></dl>
-<dl>
-<dt><code>size</code></dt>
-<dd> <p> The size of <code>str</code> \&amp;. </p>
- </dd></dl>
-<dl>
-<dt><code>format</code></dt>
-<dd> <p> A printf style format string. </p>
- </dd></dl>
-<h2>DESCRIPTION</h2>
-<p> This is a portable wrapper around <code><a href="/docs/linux/man/3-snprintf/">snprintf</a>(3)</code> \&amp;. It also enforces a trailing <code>\0</code> in the resulting string. </p>
-<h2>RETURNS</h2>
-<p> The number of bytes written to <code>str</code> \&amp;. </p>
-<h2>COLOPHON</h2>
-<p> This page is part of libbson. Please report any bugs at <a rel="nofollow" href="https://jira.mongodb.org/browse/CDRIVER.">https://jira.mongodb.org/browse/CDRIVER.</a> </p>
+bson_snprintf (char *str, size_t size, const char *format, ...);</code></pre><h2>PARAMETERS</h2> <ul> <li><b>str</b>: The destination buffer.</li> <li><b>size</b>: The size of <b>str</b>.</li> <li><b>format</b>: A printf style format string.</li>
+</ul><h2>DESCRIPTION</h2>
+<p>This is a portable wrapper around <b>snprintf()</b>. It also enforces a trailing <b>\0</b> in the resulting string.</p> <h2>RETURNS</h2>
+<p>The number of bytes written to <b>str</b>.</p> <h2>Author</h2>
+<p>MongoDB, Inc</p> <h2>Copyright</h2>
+<p>2009-present, MongoDB, Inc.</p>

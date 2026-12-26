@@ -5,30 +5,14 @@ name: "bson_strncpy"
 section: "3"
 letter: "b"
 url: "/docs/linux/man/3-bson_strncpy/"
-description: "bson_strncpy() – Copies up to size bytes from src into dst. dst must be at least size bytes in size. A trailing will be set."
+description: "bson_strncpy – Copies up to size bytes from src into dst."
 ---
 
-<p> bson_strncpy() - Copies up to size bytes from src into dst. dst must be at least size bytes in size. A trailing &nbsp; will be set.  </p>
-<h2>SYNOPSIS</h2>
 <pre><code>void
-bson_strncpy (char *dst,
-              const char *src,
-              size_t size);
-</code></pre>
-<h2>PARAMETERS</h2>
-<dl>
-<dt><code>dst</code></dt>
-<dd> <p> The destination buffer. </p>
- </dd></dl>
-<dl>
-<dt><code>src</code></dt>
-<dd> <p> The src buffer. </p>
- </dd></dl>
-<dl>
-<dt><code>size</code></dt>
-<dd> <p> The number of bytes to copy into dst, which must be at least that size. </p>
- </dd></dl>
-<h2>DESCRIPTION</h2>
-<p> Copies up to <code>size</code> bytes from <code>src</code> into <code>dst</code> \&amp;. <code>dst</code> must be at least <code>size</code> bytes in size. A trailing <code>\0</code> will be set. </p>
-<h2>COLOPHON</h2>
-<p> This page is part of libbson. Please report any bugs at <a rel="nofollow" href="https://jira.mongodb.org/browse/CDRIVER.">https://jira.mongodb.org/browse/CDRIVER.</a> </p>
+bson_strncpy (char *dst, const char *src, size_t size);</code></pre><h2>PARAMETERS</h2> <ul> <li><b>dst</b>: The destination buffer.</li> <li><b>src</b>: The src buffer.</li> <li><b>size</b>: The number of bytes to copy into dst, which must be at least that size.</li>
+</ul><h2>DESCRIPTION</h2>
+<p>Copies up to <b>size</b> bytes from <b>src</b> into <b>dst</b>. <b>dst</b> must be at least <b>size</b> bytes in size. A trailing <b>\0</b> is always set.</p>
+<p>Does nothing if <b>size</b> is zero.</p>
+<p><b>bson_strncpy</b> matches the behavior of the C11 standard <b>strncpy_s</b>, rather than <b>strncpy</b>. This means that <b>bson_strncpy</b> always writes a null terminator to <b>dst</b>, even if <b>dst</b> is too short to fit the entire string from <b>src</b>. If there is additional space left in <b>dst</b> after copying <b>src</b>, <b>bson_strncpy</b> does not fill the remaining space with null characters.</p> <h2>Author</h2>
+<p>MongoDB, Inc</p> <h2>Copyright</h2>
+<p>2009-present, MongoDB, Inc.</p>
