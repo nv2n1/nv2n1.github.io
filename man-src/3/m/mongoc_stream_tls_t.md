@@ -4,12 +4,9 @@ name: "mongoc_stream_tls_t"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-mongoc_stream_tls_t/"
-description: "mongoc_stream_tls_t – typedef struct _mongoc_stream_tls_t mongoc_stream_tls_t"
+description: "mongoc_stream_tls_t is a mongoc_stream_t subclass for working with TLS streams."
 ---
 
-<p>mongoc_stream_tls_t &#8211; typedef struct _mongoc_stream_tls_t mongoc_stream_tls_t</p>
-<h2>Synopsis</h2>
-<pre>typedef struct _mongoc_stream_tls_t mongoc_stream_tls_t</pre>
-<p><code>mongoc_stream_tls_t</code> is a <code>mongoc_stream_t</code> subclass for working with OpenSSL TLS streams. </p>
-<h2>Colophon</h2>
-<p>This page is part of MongoDB C Driver. Please report any bugs at <a rel="nofollow" href="https://jira.mongodb.org/browse/CDRIVER.">https://jira.mongodb.org/browse/CDRIVER.</a></p>
+<pre><code>typedef struct _mongoc_stream_tls_t mongoc_stream_tls_t</code></pre><p>mongoc_stream_tls_t is a mongoc_stream_t subclass for working with TLS streams.</p><h2>Author</h2>
+<p>MongoDB, Inc</p> <h2>Copyright</h2>
+<p>2009-present, MongoDB, Inc.</p>

@@ -4,105 +4,44 @@ name: "sdl_createcursor"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-sdl_createcursor/"
-description: "SDL_CreateCursor – Creates a new mouse cursor."
+description: "SDL_CreateCursor – Create a cursor using the specified bitmap data and mask (in MSB format)."
 ---
 
-<p>SDL_CreateCursor &#8211; Creates a new mouse cursor.</p>
-<h2>Synopsis</h2>
-<p><code>#include &quot;SDL.h&quot; </p>
-<p> SDL_Cursor *SDL_CreateCursor</code>(<code>Uint8 *data, Uint8 *mask, int w, int h, int hot_x, int hot_y</code>);</p>
-<h2>Description</h2>
-<p>Create a cursor using the specified <code>data</code> and <code>mask</code> (in MSB format). The cursor width must be a multiple of 8 bits. </p>
-<p> The cursor is created in black and white according to the following:</p>
-<dl COMPACT>
-<dt><code>Data / Mask</code></dt>
-<dd><code>Resulting pixel on screen</code></dd>
-<dt>0 / 1</dt>
-<dd>White</dd>
-<dt>1 / 1</dt>
-<dd>Black</dd>
-<dt>0 / 0</dt>
-<dd>Transparent</dd>
-<dt>1 / 0</dt>
-<dd>Inverted color if possible, black if not.</dd></dl>
-<p> Cursors created with this function must be freed with <i>SDL_FreeCursor</i>.</p>
-<h2>Example</h2>
-<pre><tt>/* Stolen from the mailing list */
-/* Creates a new mouse cursor from an XPM */
-/* XPM */
-static const char *arrow[] = {
- /* width height num_colors chars_per_pixel */
- &quot; 32 32 3 1&quot;,
- /* colors */
- &quot;X c #000000&quot;,
- &quot;. c #ffffff&quot;,
- &quot; c None&quot;,
- /* pixels */
- &quot;X &quot;,
- &quot;XX &quot;,
- &quot;X.X &quot;,
- &quot;X..X &quot;,
- &quot;X...X &quot;,
- &quot;X....X &quot;,
- &quot;X.....X &quot;,
- &quot;X......X &quot;,
- &quot;X.......X &quot;,
- &quot;X........X &quot;,
- &quot;X.....XXXXX &quot;,
- &quot;X..X..X &quot;,
- &quot;X.X X..X &quot;,
- &quot;XX X..X &quot;,
- &quot;X X..X &quot;,
- &quot; X..X &quot;,
- &quot; X..X &quot;,
- &quot; X..X &quot;,
- &quot; XX &quot;,
- &quot; &quot;,
- &quot; &quot;,
- &quot; &quot;,
- &quot; &quot;,
- &quot; &quot;,
- &quot; &quot;,
- &quot; &quot;,
- &quot; &quot;,
- &quot; &quot;,
- &quot; &quot;,
- &quot; &quot;,
- &quot; &quot;,
- &quot; &quot;,
- &quot;0,0&quot;
-};
-static SDL_Cursor *init_system_cursor(const char *image[])
-{
- int i, row, col;
- Uint8 data[4*32];
- Uint8 mask[4*32];
- int hot_x, hot_y;
- i = -1;
- for ( row=0; row&lt;32; ++row ) {
- for ( col=0; col&lt;32; ++col ) {
- if ( col % 8 ) {
- data[i] &lt;&lt;= 1;
- mask[i] &lt;&lt;= 1;
- } else {
- ++i;
- data[i] = mask[i] = 0;
- }
- switch (image[4+row][col]) {
- case 'X':
- data[i] |= 0x01;
- k[i] |= 0x01;
- break;
- case '.':
- mask[i] |= 0x01;
- break;
- case ' ':
- break;
- }
- }
- }
- sscanf(image[4+row], &quot;%d,%d&quot;, &amp;hot_x, &amp;hot_y);
- return SDL_CreateCursor(data, mask, 32, 32, hot_x, hot_y);
-}</tt></pre>
-<h2>See Also</h2>
-<p><i></i><code>SDL_FreeCursor</code>, <i></i><code>SDL_SetCursor</code>, <i></i><code>SDL_ShowCursor</code></p>
+<p>SDL_CreateCursor – Create a cursor using the specified bitmap data and mask (in MSB format).</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;SDL3/SDL_mouse.h&gt;
+SDL_Cursor * SDL_CreateCursor(const Uint8 *data,
+                         const Uint8 *mask,
+                         int w, int h, int hot_x,
+                         int hot_y);</code></pre><h2>DESCRIPTION</h2>
+<p><b>mask</b> has to be in MSB (Most Significant Bit) format.</p>
+<p>The cursor width <b></b>(<b>w</b>) must be a multiple of 8 bits.</p>
+<p>The cursor is created in black and white according to the following:</p>
+<p>• data=0, mask=1: white</p>
+<p>• data=1, mask=1: black</p>
+<p>• data=0, mask=0: transparent</p>
+<p>• data=1, mask=0: inverted color if possible, black if not.</p>
+<p>Cursors created with this function must be freed with <b>SDL_DestroyCursor</b>().</p>
+<p>If you want to have a color cursor, or create your cursor from an <b>SDL_Surface</b>, you should use <b>SDL_CreateColorCursor</b>(). Alternately, you can hide the cursor and draw your own as part of your game's rendering, but it will be bound to the framerate.</p>
+<p>Also, <b>SDL_CreateSystemCursor</b>() is available, which provides several readily-available system cursors to pick from.</p>
+ <h2>FUNCTION PARAMETERS</h2>
+<dl> 
+<dt><i>data</i></dt> 
+<dd>the color value for each pixel of the cursor.</dd> 
+<dt><i>mask</i></dt> 
+<dd>the mask value for each pixel of the cursor.</dd> 
+<dt><i>w</i></dt> 
+<dd>the width of the cursor.</dd> 
+<dt><i>h</i></dt> 
+<dd>the height of the cursor.</dd> 
+<dt><i>hot_x</i></dt> 
+<dd>the x-axis offset from the left of the cursor image to the mouse x position, in the range of 0 to <b>w</b> - 1.</dd> 
+<dt><i>hot_y</i></dt> 
+<dd>the y-axis offset from the top of the cursor image to the mouse y position, in the range of 0 to <b>h</b> - 1.</dd>
+</dl> <h2>RETURN VALUE</h2>
+<p>Returns a new cursor with the specified parameters on success or NULL on failure; call <b>SDL_GetError</b>() for more information.</p>
+ <h2>THREAD SAFETY</h2>
+<p>This function should only be called on the main thread.</p>
+ <h2>AVAILABILITY</h2>
+<p>This function is available since SDL 3.2.0.</p>
+ <h2>SEE ALSO</h2>
+<p><b>SDL_CreateAnimatedCursor</b>(3), <b>SDL_CreateColorCursor</b>(3), <b>SDL_CreateSystemCursor</b>(3), <b>SDL_DestroyCursor</b>(3), <b><a href="/docs/linux/man/3-sdl_setcursor/">SDL_SetCursor</a></b>(3)</p>

@@ -4,22 +4,22 @@ name: "sdl_createsemaphore"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-sdl_createsemaphore/"
-description: "SDL_CreateSemaphore – Creates a new semaphore and assigns an initial value to it."
+description: "SDL_CreateSemaphore – Create a semaphore."
 ---
 
-<p>SDL_CreateSemaphore &#8211; Creates a new semaphore and assigns an initial value to it.</p>
-<h2>Synopsis</h2>
-<p><code>#include &quot;SDL.h&quot; #include &quot;SDL_thread.h&quot; </p>
-<p> SDL_sem *SDL_CreateSemaphore</code>(<code>Uint32 initial_value</code>);</p>
-<h2>Description</h2>
-<p><code>SDL_CreateSemaphore()</code> creates a new semaphore and initializes it with the value <code>initial_value</code>. Each locking operation on the semaphore by <i>SDL_SemWait</i>, <i>SDL_SemTryWait</i> or <i>SDL_SemWaitTimeout</i> will atomically decrement the semaphore value. The locking operation will be blocked if the semaphore value is not positive (greater than zero). Each unlock operation by <i>SDL_SemPost</i> will atomically increment the semaphore value.</p>
-<h2>Return Value</h2>
-<p>Returns a pointer to an initialized semaphore or <code>NULL</code> if there was an error.</p>
-<h2>Examples</h2>
-<pre><tt>SDL_sem *my_sem;
-my_sem = SDL_CreateSemaphore(INITIAL_SEM_VALUE);
-if (my_sem == NULL) {
- return CREATE_SEM_FAILED;
-}</tt></pre>
-<h2>See Also</h2>
-<p><i></i><code>SDL_DestroySemaphore</code>, <i></i><code>SDL_SemWait</code>, <i></i><code>SDL_SemTryWait</code>, <i></i><code>SDL_SemWaitTimeout</code>, <i></i><code>SDL_SemPost</code>, <i></i><code>SDL_SemValue</code></p>
+<p>SDL_CreateSemaphore – Create a semaphore.</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;SDL3/SDL_mutex.h&gt;
+SDL_Semaphore * SDL_CreateSemaphore(Uint32 initial_value);</code></pre><h2>DESCRIPTION</h2>
+<p>This function creates a new semaphore and initializes it with the value <b>initial_value</b>. Each wait operation on the semaphore will atomically decrement the semaphore value and potentially block if the semaphore value is 0. Each post operation will atomically increment the semaphore value and wake waiting threads and allow them to retry the wait operation.</p>
+ <h2>FUNCTION PARAMETERS</h2>
+<dl> 
+<dt><i>initial_value</i></dt> 
+<dd>the starting value of the semaphore.</dd>
+</dl> <h2>RETURN VALUE</h2>
+<p>Returns a new semaphore or NULL on failure; call <b>SDL_GetError</b>() for more information.</p>
+ <h2>THREAD SAFETY</h2>
+<p>It is safe to call this function from any thread.</p>
+ <h2>AVAILABILITY</h2>
+<p>This function is available since SDL 3.2.0.</p>
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/3-sdl_destroysemaphore/">SDL_DestroySemaphore</a></b>(3), <b>SDL_SignalSemaphore</b>(3), <b>SDL_TryWaitSemaphore</b>(3), <b>SDL_GetSemaphoreValue</b>(3), <b>SDL_WaitSemaphore</b>(3), <b>SDL_WaitSemaphoreTimeout</b>(3)</p>

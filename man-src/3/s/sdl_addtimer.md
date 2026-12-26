@@ -4,28 +4,29 @@ name: "sdl_addtimer"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-sdl_addtimer/"
-description: "SDL_AddTimer – Add a timer which will call a callback after the specified number of milliseconds has elapsed."
+description: "SDL_AddTimer – Call a callback function at a future time."
 ---
 
-<p>SDL_AddTimer &#8211; Add a timer which will call a callback after the specified number of milliseconds has elapsed.</p>
-<h2>Synopsis</h2>
-<p> <code>#include &quot;SDL.h&quot; </p>
-<p> SDL_TimerID SDL_AddTimer</code>(<code>Uint32 interval, SDL_NewTimerCallback callback, void *param</code>);</p>
-<h2>Callback</h2>
-<pre>
-<tt>/* type definition for the &quot;new&quot; timer callback function */
-typedef Uint32 (*SDL_NewTimerCallback)(Uint32 interval, void *param);</tt>
-</pre>
-<h2>Description</h2>
-<p> Adds a callback function to be run after the specified number of milliseconds has elapsed. The callback function is passed the current timer interval and the user supplied parameter from the <code>SDL_AddTimer</code> call and returns the next timer interval. If the returned value from the callback is the same as the one passed in, the periodic alarm continues, otherwise a new alarm is scheduled. </p>
-<p> To cancel a currently running timer call <i>SDL_RemoveTimer</i> with the timer ID returned from <code>SDL_AddTimer</code>. </p>
-<p> The timer callback function may run in a different thread than your main program, and so shouldn&#8217;t call any functions from within itself. You may always call <i>SDL_PushEvent</i>, however. </p>
-<p> The granularity of the timer is platform-dependent, but you should count on it being at least 10 ms as this is the most common number. This means that if you request a 16 ms timer, your callback will run approximately 20 ms later on an unloaded system. If you wanted to set a flag signaling a frame update at 30 frames per second (every 33 ms), you might set a timer for 30 ms (see example below). If you use this function, you need to pass <code>SDL_INIT_TIMER</code> to <i>SDL_Init</i>.</p>
-<h2>Return Value</h2>
-<p> Returns an ID value for the added timer or <code>NULL</code> if there was an error.</p>
-<h2>Examples</h2>
-<pre>
-<tt>my_timer_id = SDL_AddTimer((33/10)*10, my_callbackfunc, my_callback_param);</tt>
-</pre>
-<h2>See Also</h2>
-<p> <i></i><code>SDL_RemoveTimer</code>, <i></i><code>SDL_PushEvent</code></p>
+<p>SDL_AddTimer – Call a callback function at a future time.</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;SDL3/SDL_timer.h&gt;
+SDL_TimerID SDL_AddTimer(Uint32 interval, SDL_TimerCallback callback, void *userdata);</code></pre><h2>DESCRIPTION</h2>
+<p>The callback function is passed the current timer interval and the user supplied parameter from the <b>SDL_AddTimer</b>() call and should return the next timer interval. If the value returned from the callback is 0, the timer is canceled and will be removed.</p>
+<p>The callback is run on a separate thread, and for short timeouts can potentially be called before this function returns.</p>
+<p>Timers take into account the amount of time it took to execute the callback. For example, if the callback took 250 ms to execute and returned 1000 (ms), the timer would only wait another 750 ms before its next iteration.</p>
+<p>Timing may be inexact due to OS scheduling. Be sure to note the current time with <b>SDL_GetTicksNS</b>() or <b>SDL_GetPerformanceCounter</b>() in case your callback needs to adjust for variances.</p>
+ <h2>FUNCTION PARAMETERS</h2>
+<dl> 
+<dt><i>interval</i></dt> 
+<dd>the timer delay, in milliseconds, passed to <b>callback</b>.  </dd> 
+<dt><i>callback</i></dt> 
+<dd>the <b>SDL_TimerCallback</b> function to call when the specified <b>interval</b> elapses.</dd> 
+<dt><i>userdata</i></dt> 
+<dd>a pointer that is passed to <b>callback</b>.  </dd>
+</dl> <h2>RETURN VALUE</h2>
+<p>Returns a timer ID or 0 on failure; call <b>SDL_GetError</b>() for more information.</p>
+ <h2>THREAD SAFETY</h2>
+<p>It is safe to call this function from any thread.</p>
+ <h2>AVAILABILITY</h2>
+<p>This function is available since SDL 3.2.0.</p>
+ <h2>SEE ALSO</h2>
+<p><b>SDL_AddTimerNS</b>(3), <b><a href="/docs/linux/man/3-sdl_removetimer/">SDL_RemoveTimer</a></b>(3)</p>
