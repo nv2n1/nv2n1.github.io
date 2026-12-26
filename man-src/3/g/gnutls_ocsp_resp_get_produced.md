@@ -5,31 +5,23 @@ name: "gnutls_ocsp_resp_get_produced"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-gnutls_ocsp_resp_get_produced/"
-description: "gnutls_ocsp_resp_get_produced - API function #include <gnutls/ocsp.h> time_t gnutls_ocsp_resp_get_produced(gnutls_ocsp_resp_t resp );"
+description: "gnutls_ocsp_resp_get_produced – API function"
 ---
 
-<p> gnutls_ocsp_resp_get_produced - API function  </p>
+<p>gnutls_ocsp_resp_get_produced – API function</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;gnutls/ocsp.h&gt;
+time_t gnutls_ocsp_resp_get_produced(gnutls_ocsp_resp_const_t resp);</code></pre><h2>ARGUMENTS</h2>
+<dl> 
+<dt>gnutls_ocsp_resp_const_t resp</dt> 
+<dd>should contain a <b>gnutls_ocsp_resp_t</b> type</dd>
+</dl> <h2>DESCRIPTION</h2>
+<p>This function will return the time when the OCSP response was signed.</p> <h2>RETURNS</h2>
+<p>signing time, or (time_t)-1 on error.</p> <h2>REPORTING BUGS</h2>
+<p>Report bugs to &lt;bugs@gnutls.org&gt;. <br/> Home page: https://www.gnutls.org</p>
+ <h2>COPYRIGHT</h2>
+<p>Copyright © 2001-2023 Free Software Foundation, Inc., and others. <br/> Copying and distribution of this file, with or without modification, are permitted in any medium without royalty provided the copyright notice and this notice are preserved.</p> <h2>SEE ALSO</h2>
+<p>The full documentation for <b>gnutls</b> is maintained as a Texinfo manual. If the /usr/share/doc/gnutls/ directory does not contain the HTML form visit</p>
+<dl> 
+<dt>https://www.gnutls.org/manual/</dt> 
 
-<p> <code>#include &lt;gnutls/ocsp.h&gt;</code> </p>
-<p> <code>time_t gnutls_ocsp_resp_get_produced(gnutls_ocsp_resp_t </code><i>resp</i><code>);</code>  </p>
-<h2>ARGUMENTS</h2>
-<dl>
-<dt>gnutls_ocsp_resp_t resp</dt>
-<dd> <p> should contain a <code>gnutls_ocsp_resp_t</code> structure </p>
- </dd></dl>
-<h2>DESCRIPTION</h2>
-<p> This function will return the time when the OCSP response was signed.  </p>
-<h2>RETURNS</h2>
-<p> signing time, or (time_t)-1 on error.  </p>
-<h2>REPORTING BUGS</h2>
-<p> Report bugs to &lt;bugs [at] gnutls.org&gt;. <br/>
- Home page: <a rel="nofollow" href="http://www.gnutls.org">http://www.gnutls.org</a> </p>
-<h2>COPYRIGHT</h2>
-<p> Copyright &#169; 2001-2014 Free Software Foundation, Inc.. <br/>
- Copying and distribution of this file, with or without modification, are permitted in any medium without royalty provided the copyright notice and this notice are preserved.  </p>
-<h2>SEE ALSO</h2>
-<p> The full documentation for <code>gnutls</code> is maintained as a Texinfo manual. If the /usr/share/doc/gnutls/ directory does not contain the HTML form visit <code> </p>
-<dl>
-<dt><a rel="nofollow" href="http://www.gnutls.org/manual/">http://www.gnutls.org/manual/</a></dt>
-<dd> <p> </code> </p>
- </dd></dl>
+</dl>
