@@ -2430,7 +2430,7 @@
 {"id": 293437, "section": "1", "name": "docker-volume-create", "url": "/docs/linux/man/1-docker-volume-create/", "title": "docker-volume-create(1)", "description": "docker-volume-create – Create a volume"}
 {"id": 293438, "section": "1", "name": "docker-volume-inspect", "url": "/docs/linux/man/1-docker-volume-inspect/", "title": "docker-volume-inspect(1)", "description": "docker-volume-inspect – Display detailed information on one or more volumes"}
 {"id": 293439, "section": "1", "name": "docker-volume-ls", "url": "/docs/linux/man/1-docker-volume-ls/", "title": "docker-volume-ls(1)", "description": "docker-volume-ls – List volumes"}
-{"id": 293440, "section": "1", "name": "docker-volume-prune", "url": "/docs/linux/man/1-docker-volume-prune/", "title": "docker-volume-prune(1)", "description": "docker-volume-prune – Remove all unused local volumes"}
+{"id": 293440, "section": "1", "name": "docker-volume-prune", "url": "/docs/linux/man/1-docker-volume-prune/", "title": "docker-volume-prune(1)", "description": "docker-volume-prune – Remove unused local volumes"}
 {"id": 293441, "section": "1", "name": "docker-volume-rm", "url": "/docs/linux/man/1-docker-volume-rm/", "title": "docker-volume-rm(1)", "description": "docker-volume-rm – Remove one or more volumes"}
 {"id": 293442, "section": "1", "name": "docker-volume", "url": "/docs/linux/man/1-docker-volume/", "title": "docker-volume(1)", "description": "docker-volume – Manage volumes"}
 {"id": 293443, "section": "1", "name": "docker-wait", "url": "/docs/linux/man/1-docker-wait/", "title": "docker-wait(1)", "description": "docker-wait – Block until one or more containers stop, then print their exit codes"}
@@ -4240,7 +4240,7 @@
 {"id": 295265, "section": "1", "name": "gftp", "url": "/docs/linux/man/1-gftp/", "title": "gftp(1)", "description": "gftp – file transfer client for *NIX based machines."}
 {"id": 295266, "section": "1", "name": "gftype", "url": "/docs/linux/man/1-gftype/", "title": "gftype(1)", "description": "gftype – translate a generic font file for humans to read"}
 {"id": 295267, "section": "1", "name": "ghc-pkg", "url": "/docs/linux/man/1-ghc-pkg/", "title": "ghc-pkg(1)", "description": "ghc-pkg – GHC Haskell Cabal package manager"}
-{"id": 295268, "section": "1", "name": "ghc", "url": "/docs/linux/man/1-ghc/", "title": "ghc(1)", "description": "GHC – the Glasgow Haskell Compiler"}
+{"id": 295268, "section": "1", "name": "ghc", "url": "/docs/linux/man/1-ghc/", "title": "ghc(1)", "description": "ghc – the Glasgow Haskell Compiler"}
 {"id": 295269, "section": "1", "name": "ghdl", "url": "/docs/linux/man/1-ghdl/", "title": "ghdl(1)", "description": "ghdl – VHDL compiler/simulator"}
 {"id": 295270, "section": "1", "name": "ghex", "url": "/docs/linux/man/1-ghex/", "title": "ghex(1)", "description": "ghex – A GNOME Hex Editor"}
 {"id": 295271, "section": "1", "name": "ghostscript", "url": "/docs/linux/man/1-ghostscript/", "title": "ghostscript(1)", "description": "gs – Ghostscript (PostScript and PDF language interpreter and previewer)"}

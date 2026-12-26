@@ -8,36 +8,32 @@ url: "/docs/linux/man/1-hp2ps/"
 description: "hp2ps – convert a heap profile to a POSTSCRIPT graph"
 ---
 
-<p> hp2ps &#8211; convert a heap profile to a POSTSCRIPT graph </p>
-<h2>SYNOPSIS</h2>
-<p> <code>hp2ps</code> [flags] [file][.hp]</p>
-<h2>DESCRIPTION</h2>
-<p> The program <code>hp2ps</code> converts a heap profile stored in <i>file</i> into a POSTSCRIPT graph, sending the result to <i>file.ps.</i> By convention, files to be processed by <code>hp2ps</code> have a <i>.hp</i> extension. However, for compatibility with older versions of <code>hp2ps, </code> this extension can be omitted. If <i>file</i> is omitted entirely, then the program behaves as a filter.</p>
-<h2>OPTIONS</h2>
-<p> The flags are:</p>
-<dl>
-<dt><code>-d</code></dt>
-<dd> In order to make graphs more readable, <code>hp2ps</code> sorts the shaded bands for each identifier. The default sort ordering is for the bands with the largest area to be stacked on top of the smaller ones. The <code>-d</code> option causes rougher bands (those reprsenting series of values with the largest standard deviations) to be stacked on top of smoother ones.</dd>
-<dt><code>-b</code></dt>
-<dd> Normally, <code>hp2ps</code> puts the title of the graph in a small box at the top of the page. However, if the JOB string is too long to fit in a small box (more than 35 characters), then <code>hp2ps</code> will choose to use a big box instead. The <code>-b</code> option forces <code>hp2ps</code> to use a big box.</dd>
-<dt><code>-e</code> <i>float</i>[in|mm|pt]</dt>
-<dd> Generate encapsulated POSTSCRIPT suitable for inclusion in LaTeX documents. Usually, the POSTSCRIPT graph is drawn in landscape mode in an area 9 inches wide by 6 inches high, and <code>hp2ps</code> arranges for this area to be approximately centered on a sheet of a4 paper. This format is convenient of studying the graph in detail, but it is unsuitable for inclusion in LaTeX documents. The <code>-e </code> option causes the graph to be drawn in portrait mode, with <i>float</i> specifying the width in inches, millimetres or points (the default). The resulting POSTSCRIPT file conforms to the <i>Encapsulated Post Script</i> (EPS) convention, and it can be included in a LaTeX document using Rokicki&#8217;s dvi-to-POSTSCRIPT converter <code>dvips.</code> <code>hp2ps</code> requires the width to exceed 2 inches.</dd>
-<dt><code>-g</code></dt>
-<dd> Create output suitable for the <code>gs</code> POSTSCRIPT previewer (or similar). In this case the graph is printed in portrait mode without scaling. The output is unsuitable for a laser printer.</dd>
-<dt><code>-p</code></dt>
-<dd> Use previous parameters. By default, the POSTSCRIPT graph is automatically scaled both horizontally and vertically so that it fills the page. However, when preparing a seires of graphs for use in a presentation, it is often useful to draw a new graph using the same scale, shading and ordering as a previous one. The <code>-p</code> flag causes the graph to be drawn using the parameters determined by a previous run of <code>hp2ps</code> on <i>file.</i></dd>
-<dt><code>-s</code></dt>
-<dd> Use a small box for the title.</dd>
-<dt><code>-y</code></dt>
-<dd> Draw the graph in the traditional York style, ignoring marks.</dd>
-<dt><code>-?</code></dt>
-<dd> Print out usage information.</dd></dl>
-<h2>INPUT FORMAT</h2>
-<p> The format of a heap profile is best described by example: </p>
-<dl>
-<dd>
-<pre>
-JOB &quot;a.out -p&quot;
+<p>hp2ps – convert a heap profile to a POSTSCRIPT graph</p> <h2>SYNOPSIS</h2>
+<pre><code>hp2ps [flags] [file][.hp]</code></pre><h2>DESCRIPTION</h2>
+<p>The program <b>hp2ps</b> converts a heap profile stored in <i>file</i> into a POSTSCRIPT graph, sending the result to <i>file.ps.</i> By convention, files to be processed by <b>hp2ps</b> have a <i>.hp</i> extension. However, for compatibility with older versions of <b>hp2ps,</b> this extension can be omitted. If <i>file</i> is omitted entirely, then the program behaves as a filter.</p> <h2>OPTIONS</h2>
+<p>The flags are:</p>
+<dl> 
+<dt><b>-d</b></dt> 
+<dd>In order to make graphs more readable, <b>hp2ps</b> sorts the shaded bands for each identifier. The default sort ordering is for the bands with the largest area to be stacked on top of the smaller ones. The <b>-d</b> option causes rougher bands (those representing series of values with the largest standard deviations) to be stacked on top of smoother ones.</dd> 
+<dt><b>-b</b></dt> 
+<dd>Normally, <b>hp2ps</b> puts the title of the graph in a small box at the top of the page. However, if the JOB string is too long to fit in a small box (more than 35 characters), then <b>hp2ps</b> will choose to use a big box instead. The <b>-b</b> option forces <b>hp2ps</b> to use a big box.</dd> 
+<dt><b>-e</b> <i>float</i>[in|mm|pt]</dt> 
+<dd>Generate encapsulated POSTSCRIPT suitable for inclusion in LaTeX documents. Usually, the POSTSCRIPT graph is drawn in landscape mode in an area 9 inches wide by 6 inches high, and <b>hp2ps</b> arranges for this area to be approximately centered on a sheet of a4 paper. This format is convenient of studying the graph in detail, but it is unsuitable for inclusion in LaTeX documents. The <b>-e</b> option causes the graph to be drawn in portrait mode, with <i>float</i> specifying the width in inches, millimetres or points (the default). The resulting POSTSCRIPT file conforms to the <i>Encapsulated Post Script</i> (EPS) convention, and it can be included in a LaTeX document using Rokicki's dvi-to-POSTSCRIPT converter <b>dvips.</b> <b>hp2ps</b> requires the width to exceed 2 inches.</dd> 
+<dt><b>-g</b></dt> 
+<dd>Create output suitable for the <b>gs</b> POSTSCRIPT previewer (or similar). In this case the graph is printed in portrait mode without scaling. The output is unsuitable for a laser printer.</dd> 
+<dt><b>-p</b></dt> 
+<dd>Use previous parameters. By default, the POSTSCRIPT graph is automatically scaled both horizontally and vertically so that it fills the page. However, when preparing a series of graphs for use in a presentation, it is often useful to draw a new graph using the same scale, shading and ordering as a previous one. The <b>-p</b> flag causes the graph to be drawn using the parameters determined by a previous run of <b>hp2ps</b> on <i>file.</i></dd> 
+<dt><b>-s</b></dt> 
+<dd>Use a small box for the title.</dd> 
+<dt><b>-y</b></dt> 
+<dd>Draw the graph in the traditional York style, ignoring marks.</dd> 
+<dt><b>-c</b></dt> 
+<dd>Use colours in the rendering of the graphs.</dd> 
+<dt><b>-?</b></dt> 
+<dd>Print out usage information.</dd>
+</dl> <h2>INPUT FORMAT</h2>
+<p>The format of a heap profile is best described by example:</p>
+ <pre>JOB &quot;a.out -p&quot;
 DATE &quot;Fri Apr 17 11:43:45 1992&quot;
 SAMPLE_UNIT &quot;seconds&quot;
 VALUE_UNIT &quot;bytes&quot;
@@ -66,12 +62,7 @@ BEGIN_SAMPLE 2.00
 END_SAMPLE 2.00
 BEGIN_SAMPLE 2.82 
 END_SAMPLE 2.82 
-</dd></dl>
-</pre>
-<h2>SEE ALSO</h2>
-<p> <a href="/docs/linux/man/1-dvips/">dvips</a>(1), <a href="/docs/linux/man/1-latex/">latex</a>(1), hbchp (1), lmlchp(1)<br/>
- C. Runciman and D. Wakeling, <i>Heap Profiling for Lazy Functional Languages, YCS-172, University of York, 1992</i></p>
-<h2>NOTES</h2>
-<p> POSTSCRIPT is a registered trademark of Adobe Systems Incorporated.</p>
-<h2>AUTHOR</h2>
-<p> David Wakeling of the University of York. </p>
+</pre>  <h2>SEE ALSO</h2>
+<p><a href="/docs/linux/man/1-dvips/">dvips</a>(1), <a href="/docs/linux/man/1-latex/">latex</a>(1), hbchp (1), lmlchp(1) <br/> C. Runciman and D. Wakeling, <i>Heap Profiling for Lazy Functional Languages, YCS-172, University of York, 1992</i></p> <h2>NOTES</h2>
+<p>POSTSCRIPT is a registered trademark of Adobe Systems Incorporated.</p> <h2>AUTHOR</h2>
+<p>David Wakeling of the University of York.</p>

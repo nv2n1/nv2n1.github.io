@@ -8,66 +8,28 @@ url: "/docs/linux/man/1-ktutil/"
 description: "ktutil – Kerberos keytab file maintenance utility"
 ---
 
-<p> ktutil &#8211; Kerberos keytab file maintenance utility</p>
-<h2>SYNOPSIS</h2>
-<p> <code>ktutil</code></p>
-<h2>DESCRIPTION</h2>
-<p> The ktutil command invokes a command interface from which an administrator can read, write, or edit entries in a keytab or Kerberos V4 srvtab file.</p>
-<h2>COMMANDS</h2>
-<h3>list</h3>
-<p> <code>list</code> </p>
-<p> Displays the current keylist. </p>
-<p> Alias: <code>l</code></p>
-<h3>read_kt</h3>
-<p> <code>read_kt</code> <i>keytab</i> </p>
-<p> Read the Kerberos V5 keytab file <i>keytab</i> into the current keylist. </p>
-<p> Alias: <code>rkt</code></p>
-<h3>read_st</h3>
-<p> <code>read_st</code> <i>srvtab</i> </p>
-<p> Read the Kerberos V4 srvtab file <i>srvtab</i> into the current keylist. </p>
-<p> Alias: <code>rst</code></p>
-<h3>write_kt</h3>
-<p> <code>write_kt</code> <i>keytab</i> </p>
-<p> Write the current keylist into the Kerberos V5 keytab file <i>keytab</i>. </p>
-<p> Alias: <code>wkt</code></p>
-<h3>write_st</h3>
-<p> <code>write_st</code> <i>srvtab</i> </p>
-<p> Write the current keylist into the Kerberos V4 srvtab file <i>srvtab</i>. </p>
-<p> Alias: <code>wst</code></p>
-<h3>clear_list</h3>
-<p> <code>clear_list</code> </p>
-<p> Clear the current keylist. </p>
-<p> Alias: <code>clear</code></p>
-<h3>delete_entry</h3>
-<p> <code>delete_entry</code> <i>slot</i> </p>
-<p> Delete the entry in slot number <i>slot</i> from the current keylist. </p>
-<p> Alias: <code>delent</code></p>
-<h3>add_entry</h3>
-<p> <code>add_entry</code> {<code>-key</code>|<code>-password</code>} <code>-p</code> <i>principal</i> <code>-k</code> <i>kvno</i> <code>-e</code> <i>enctype</i> </p>
-<p> Add <i>principal</i> to keylist using key or password. </p>
-<p> Alias: <code>addent</code></p>
-<h3>list_requests</h3>
-<p> <code>list_requests</code> </p>
-<p> Displays a listing of available commands. </p>
-<p> Aliases: <code>lr</code>, <code>?</code></p>
-<h3>quit</h3>
-<p> <code>quit</code> </p>
-<p> Quits ktutil. </p>
-<p> Aliases: <code>exit</code>, <code>q</code></p>
-<h2>EXAMPLE</h2>
-<pre><code>
-ktutil:  add_entry -password -p alice [at] BLEEP.COM -k 1 -e
+<p>ktutil – Kerberos keytab file maintenance utility</p> <h2>SYNOPSIS</h2>
+<pre><code>ktutil</code></pre><h2>DESCRIPTION</h2>
+<p>The ktutil command invokes a command interface from which an administrator can read, write, or edit entries in a keytab. (Kerberos V4 srvtab files are no longer supported.)</p> <h2>COMMANDS</h2> <h3>list</h3> <p><b>list</b> [<b>-t</b>] [<b>-k</b>] [<b>-e</b>]</p><p>Displays the current keylist. If <b>-t</b>, <b>-k</b>, and/or <b>-e</b> are specified, also display the timestamp, key contents, or enctype (respectively).</p>
+<p>Alias: <b>l</b></p> <h3>read_kt</h3> <p><b>read_kt</b> <i>keytab</i></p><p>Read the Kerberos V5 keytab file <i>keytab</i> into the current keylist.</p>
+<p>Alias: <b>rkt</b></p> <h3>write_kt</h3> <p><b>write_kt</b> <i>keytab</i></p><p>Write the current keylist into the Kerberos V5 keytab file <i>keytab</i>.</p>
+<p>Alias: <b>wkt</b></p> <h3>clear_list</h3> <p><b>clear_list</b></p><p>Clear the current keylist.</p>
+<p>Alias: <b>clear</b></p> <h3>delete_entry</h3> <p><b>delete_entry</b> <i>slot</i></p><p>Delete the entry in slot number <i>slot</i> from the current keylist.</p>
+<p>Alias: <b>delent</b></p> <h3>add_entry</h3> <p><b>add_entry</b> {<b>-key</b>|<b>-password</b>} <b>-p</b> <i>principal</i> <b>-k</b> <i>kvno</i> [<b>-e</b> <i>enctype</i>] [<b>-f</b>|<b>-s</b> <i>salt</i>]</p><p>Add <i>principal</i> to keylist using key or password. If the <b>-f</b> flag is specified, salt information will be fetched from the KDC; in this case the <b>-e</b> flag may be omitted, or it may be supplied to force a particular enctype. If the <b>-f</b> flag is not specified, the <b>-e</b> flag must be specified, and the default salt will be used unless overridden with the <b>-s</b> option.</p>
+<p>Alias: <b>addent</b></p> <h3>list_requests</h3> <p><b>list_requests</b></p><p>Displays a listing of available commands.</p>
+<p>Aliases: <b>lr</b>, <b>?</b></p> <h3>quit</h3> <p><b>quit</b></p><p>Quits ktutil.</p>
+<p>Aliases: <b>exit</b>, <b>q</b></p> <h2>EXAMPLE</h2> 
+<pre>ktutil:  add_entry -password -p alice@BLEEP.COM -k 1 -e
     aes128-cts-hmac-sha1-96
-Password for alice [at] BLEEP.COM:
-ktutil:  add_entry -password -p alice [at] BLEEP.COM -k 1 -e
+Password for alice@BLEEP.COM:
+ktutil:  add_entry -password -p alice@BLEEP.COM -k 1 -e
     aes256-cts-hmac-sha1-96
-Password for alice [at] BLEEP.COM:
-ktutil:  write_kt keytab
+Password for alice@BLEEP.COM:
+ktutil:  write_kt alice.keytab
 ktutil:
-</code></pre>
-<h2>SEE ALSO</h2>
-<p> <i><a href="/docs/linux/man/1-kadmin/">kadmin</a>(1)</i>, <i><a href="/docs/linux/man/8-kdb5_util/">kdb5_util</a>(8)</i></p>
-<h2>AUTHOR</h2>
-<p> MIT</p>
-<h2>COPYRIGHT</h2>
-<p> 1985-2017, MIT </p>
+</pre>
+<h2>ENVIRONMENT</h2>
+<p>See <i>kerberos</i> for a description of Kerberos environment variables.</p> <h2>SEE ALSO</h2>
+<p><i>kadmin</i>, <i>kdb5_util</i>, <i>kerberos</i></p> <h2>AUTHOR</h2>
+<p>MIT</p> <h2>COPYRIGHT</h2>
+<p>1985-2025, MIT</p>

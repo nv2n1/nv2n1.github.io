@@ -8,69 +8,23 @@ url: "/docs/linux/man/1-gsettings/"
 description: "gsettings – GSettings configuration tool"
 ---
 
-<p> gsettings &#8211; GSettings configuration tool </p>
-<h2>SYNOPSIS</h2>
-<dl>
-<dt> <code>gsettings</code> get <i>SCHEMA</i>&nbsp;[:<i>PATH</i>] <i>KEY</i></dt>
-<dt> <code>gsettings</code> monitor <i>SCHEMA</i>&nbsp;[:<i>PATH</i>] [<i>KEY</i>]</dt>
-<dt> <code>gsettings</code> writable <i>SCHEMA</i>&nbsp;[:<i>PATH</i>] <i>KEY</i></dt>
-<dt> <code>gsettings</code> range <i>SCHEMA</i>&nbsp;[:<i>PATH</i>] <i>KEY</i></dt>
-<dt> <code>gsettings</code> describe <i>SCHEMA</i>&nbsp;[:<i>PATH</i>] <i>KEY</i></dt>
-<dt> <code>gsettings</code> set <i>SCHEMA</i>&nbsp;[:<i>PATH</i>] <i>KEY</i> <i>VALUE</i></dt>
-<dt> <code>gsettings</code> reset <i>SCHEMA</i>&nbsp;[:<i>PATH</i>] <i>KEY</i></dt>
-<dt> <code>gsettings</code> reset-recursively <i>SCHEMA</i>&nbsp;[:<i>PATH</i>]</dt>
-<dt> <code>gsettings</code> list-schemas [--print-paths]</dt>
-<dt> <code>gsettings</code> list-relocatable-schemas</dt>
-<dt> <code>gsettings</code> list-keys <i>SCHEMA</i>&nbsp;[:<i>PATH</i>]</dt>
-<dt> <code>gsettings</code> list-children <i>SCHEMA</i>&nbsp;[:<i>PATH</i>]</dt>
-<dt> <code>gsettings</code> list-recursively [<i>SCHEMA</i>&nbsp;[:<i>PATH</i>]]</dt>
-<dt> <code>gsettings</code> help [<i>COMMAND</i>]</dt></dl>
-<h2>DESCRIPTION</h2>
-<p> <code>gsettings</code></p>
-<dd>offers a simple commandline interface to <code>GSettings</code>. It lets you get, set or monitor an individual key for changes. </dd>
-<p> The <i>SCHEMA</i> and <i>KEY</i> arguments are required for most commands to specify the schema id and the name of the key to operate on. The schema id may optionally have a :<i>PATH</i> suffix. Specifying the path is only needed if the schema does not have a fixed path. </p>
-<p> When setting a key, you also need specify a <i>VALUE</i> The format for the value is that of a serialized <code>GVariant</code>, so e.g. a string must include explicit quotes: &quot;&#8217;foo&#8217;&quot;. This format is also used when printing out values. </p>
-<p> Note that gsettings needs a D-Bus session bus connection to write changes to the dconf database.</p>
-<h2>COMMANDS</h2>
-<p> <code>get</code></p>
-<dl>
-<dd> Gets the value of <i>KEY</i>. The value is printed out as a serialized <code>GVariant</code>.</dd></dl>
-<p> <code>monitor</code></p>
-<dl>
-<dd> Monitors <i>KEY</i> for changes and prints the changed values. If no <i>KEY</i> is specified, all keys in the schema are monitored. Monitoring will continue until the process is terminated.</dd></dl>
-<p> <code>writable</code></p>
-<dl>
-<dd> Finds out whether <i>KEY</i> is writable.</dd></dl>
-<p> <code>range</code></p>
-<dl>
-<dd> Queries the range of valid values for <i>KEY</i>.</dd></dl>
-<p> <code>describe</code></p>
-<dl>
-<dd> Queries the description of valid values for <i>KEY</i>.</dd></dl>
-<p> <code>set</code></p>
-<dl>
-<dd> Sets the value of <i>KEY</i> to <i>VALUE</i>. The value is specified as a serialized <code>GVariant</code>.</dd></dl>
-<p> <code>reset</code></p>
-<dl>
-<dd> Resets <i>KEY</i> to its default value.</dd></dl>
-<p> <code>reset-recursively</code></p>
-<dl>
-<dd> Reset all keys under the given <i>SCHEMA</i>.</dd></dl>
-<p> <code>list-schemas</code></p>
-<dl>
-<dd> Lists the installed, non-relocatable schemas. See <code>list-relocatable-schemas</code> if you are interested in relocatable schemas. If [<code>--print-paths</code>] is given, the path where each schema is mapped is also printed.</dd></dl>
-<p> <code>list-relocatable-schemas</code></p>
-<dl>
-<dd> Lists the installed, relocatable schemas. See <code>list-schemas</code> if you are interested in non-relocatable schemas.</dd></dl>
-<p> <code>list-keys</code></p>
-<dl>
-<dd> Lists the keys in <i>SCHEMA</i>.</dd></dl>
-<p> <code>list-children</code></p>
-<dl>
-<dd> Lists the children of <i>SCHEMA</i>.</dd></dl>
-<p> <code>list-recursively</code></p>
-<dl>
-<dd> Lists keys and values, recursively. If no <i>SCHEMA</i> is given, list keys in all schemas.</dd></dl>
-<p> <code>help</code></p>
-<dl>
-<dd> Prints help and exits.</dd></dl>
+<p>gsettings - GSettings configuration tool</p> <h2>SYNOPSIS</h2>
+<pre><code>gsettings get SCHEMA*[:*PATH] KEY
+gsettings monitor SCHEMA*[:*PATH] KEY
+gsettings writable SCHEMA*[:*PATH] KEY
+gsettings range SCHEMA*[:*PATH] KEY
+gsettings describe SCHEMA*[:*PATH] KEY
+gsettings set SCHEMA*[:*PATH] KEY VALUE
+gsettings reset SCHEMA*[:*PATH] KEY
+gsettings reset-recursively SCHEMA*[:*PATH]
+gsettings list-schemas [--print-paths]
+gsettings list-relocatable-schemas
+gsettings list-keys SCHEMA*[:*PATH]
+gsettings list-children SCHEMA*[:*PATH]
+gsettings list-recursively [SCHEMA*[:*PATH]]
+gsettings help [COMMAND]</code></pre><h2>DESCRIPTION</h2>
+<p><b>gsettings</b> offers a simple commandline interface to <b>GSettings</b>. It lets you get, set or monitor an individual key for changes.</p>
+<p>The <b>SCHEMA</b> and <b>KEY</b> arguments are required for most commands to specify the schema ID and the name of the key to operate on. The schema ID may optionally have a <b>:PATH</b> suffix. Specifying the path is only needed if the schema does not have a fixed path.</p>
+<p>When setting a key, you also need specify a <b>VALUE</b>. The format for the value is that of a serialized <b>GVariant</b>, so e.g. a string must include explicit quotes: <b>'foo'</b>. This format is also used when printing out values.</p>
+<p>Note that <b>gsettings</b> needs a D-Bus session bus connection to write changes to the dconf database.</p> <h2>COMMANDS</h2>
+<p><b>get</b></p> <p>Gets the value of <b>KEY</b>. The value is printed out as a serialized <b>GVariant</b>.</p><p><b>monitor</b></p> <p>Monitors <b>KEY</b> for changes and prints the changed values. If no <b>KEY</b> is specified, all keys in the schema are monitored. Monitoring will continue until the process is terminated.</p><p><b>writable</b></p> <p>Finds out whether <b>KEY</b> is writable.</p><p><b>range</b></p> <p>Queries the range of valid values for <b>KEY</b>.</p><p><b>describe</b></p> <p>Queries the description of valid values for <b>KEY</b>.</p><p><b>set</b></p> <p>Sets the value of <b>KEY</b> to <b>VALUE</b>. The value is specified as a serialized <b>GVariant</b>.</p><p><b>reset</b></p> <p>Resets <b>KEY</b> to its default value.</p><p><b>reset-recursively</b></p> <p>Reset all keys under the given <b>SCHEMA</b>.</p><p><b>list-schemas</b></p> <p>Lists the installed, non-relocatable schemas. See <b>list-relocatable-schemas</b> if you are interested in relocatable schemas. If <b>--print-paths</b> is given, the path where each schema is mapped is also printed.</p><p><b>list-relocatable-schemas</b></p> <p>Lists the installed, relocatable schemas. See <b>list-schemas</b> if you are interested in non-relocatable schemas.</p><p><b>list-keys</b></p> <p>Lists the keys in <b>SCHEMA</b>.</p><p><b>list-children</b></p> <p>Lists the children of <b>SCHEMA</b>.</p><p><b>list-recursively</b></p> <p>Lists keys and values, recursively. If no <b>SCHEMA</b> is given, list keys in all schemas.</p><p><b>help</b></p> <p>Prints help and exits.</p>

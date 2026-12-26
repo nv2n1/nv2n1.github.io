@@ -8,12 +8,11 @@ url: "/docs/linux/man/1-docker-wait/"
 description: "docker-wait – Block until one or more containers stop, then print their exit codes"
 ---
 
-<p> docker-wait &#8211; Block until one or more containers stop, then print their exit codes </p>
-<h2>SYNOPSIS</h2>
-<p> <code>docker wait CONTAINER [CONTAINER&#8230;]</code> </p>
-<h2>DESCRIPTION</h2>
-<p> Alias for docker container wait. </p>
-<h2>OPTIONS</h2>
-<p> <code>-h</code>, <code>--help</code>[=false] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>help for wait</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-docker/">docker</a>(1)</code> </p>
+<p>docker-wait – Block until one or more containers stop, then print their exit codes</p>
+
+ <h2>SYNOPSIS</h2>
+<pre><code>docker wait CONTAINER [CONTAINER...]</code></pre><h2>DESCRIPTION</h2>
+<p>Alias for <b>docker container wait</b>.</p>
+
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-docker/">docker</a>(1)</b></p>
