@@ -9017,15 +9017,15 @@
 {"id": 300070, "section": "1", "name": "perlartistic", "url": "/docs/linux/man/1-perlartistic/", "title": "perlartistic(1)", "description": "perlartistic – the Perl Artistic License"}
 {"id": 300071, "section": "1", "name": "perlbal", "url": "/docs/linux/man/1-perlbal/", "title": "perlbal(1)", "description": ""}
 {"id": 300072, "section": "1", "name": "perlbeos", "url": "/docs/linux/man/1-perlbeos/", "title": "perlbeos(1)", "description": ""}
-{"id": 300073, "section": "1", "name": "perlbook", "url": "/docs/linux/man/1-perlbook/", "title": "perlbook(1)", "description": ""}
-{"id": 300074, "section": "1", "name": "perlbot", "url": "/docs/linux/man/1-perlbot/", "title": "perlbot(1)", "description": ""}
+{"id": 300073, "section": "1", "name": "perlbook", "url": "/docs/linux/man/1-perlbook/", "title": "perlbook(1)", "description": "perlbook – Books about and related to Perl"}
+{"id": 300074, "section": "1", "name": "perlbot", "url": "/docs/linux/man/1-perlbot/", "title": "perlbot(1)", "description": "perlbot – Links to information on object-oriented programming in Perl"}
 {"id": 300075, "section": "1", "name": "perlbs2000", "url": "/docs/linux/man/1-perlbs2000/", "title": "perlbs2000(1)", "description": "perlbs2000 – building and installing Perl for BS2000."}
 {"id": 300076, "section": "1", "name": "perlbug", "url": "/docs/linux/man/1-perlbug/", "title": "perlbug(1)", "description": "perlbug – how to submit bug reports on Perl"}
 {"id": 300077, "section": "1", "name": "perlcall", "url": "/docs/linux/man/1-perlcall/", "title": "perlcall(1)", "description": "perlcall – Perl calling conventions from C"}
 {"id": 300078, "section": "1", "name": "perlce", "url": "/docs/linux/man/1-perlce/", "title": "perlce(1)", "description": "perlce – Perl for WinCE"}
-{"id": 300079, "section": "1", "name": "perlcheat", "url": "/docs/linux/man/1-perlcheat/", "title": "perlcheat(1)", "description": ""}
-{"id": 300080, "section": "1", "name": "perlclib", "url": "/docs/linux/man/1-perlclib/", "title": "perlclib(1)", "description": "perlclib – Internal replacements for standard C library functions"}
-{"id": 300081, "section": "1", "name": "perlcommunity", "url": "/docs/linux/man/1-perlcommunity/", "title": "perlcommunity(1)", "description": ""}
+{"id": 300079, "section": "1", "name": "perlcheat", "url": "/docs/linux/man/1-perlcheat/", "title": "perlcheat(1)", "description": "perlcheat – Perl 5 Cheat Sheet"}
+{"id": 300080, "section": "1", "name": "perlclib", "url": "/docs/linux/man/1-perlclib/", "title": "perlclib(1)", "description": "perlclib – Interacting with standard C library functions"}
+{"id": 300081, "section": "1", "name": "perlcommunity", "url": "/docs/linux/man/1-perlcommunity/", "title": "perlcommunity(1)", "description": "perlcommunity – a brief overview of the Perl community"}
 {"id": 300082, "section": "1", "name": "perlcompile", "url": "/docs/linux/man/1-perlcompile/", "title": "perlcompile(1)", "description": "perlcompile – Introduction to the Perl Compiler-Translator"}
 {"id": 300083, "section": "1", "name": "perlcritic", "url": "/docs/linux/man/1-perlcritic/", "title": "perlcritic(1)", "description": "\"perlcritic\" – Command-line interface to critique Perl source."}
 {"id": 300084, "section": "1", "name": "perlcygwin", "url": "/docs/linux/man/1-perlcygwin/", "title": "perlcygwin(1)", "description": "perlcygwin – Perl for Cygwin"}
@@ -9034,7 +9034,7 @@
 {"id": 300087, "section": "1", "name": "perldebguts", "url": "/docs/linux/man/1-perldebguts/", "title": "perldebguts(1)", "description": "perldebguts – Guts of Perl debugging"}
 {"id": 300088, "section": "1", "name": "perldebtut", "url": "/docs/linux/man/1-perldebtut/", "title": "perldebtut(1)", "description": "perldebtut – Perl debugging tutorial"}
 {"id": 300089, "section": "1", "name": "perldebug", "url": "/docs/linux/man/1-perldebug/", "title": "perldebug(1)", "description": "perldebug – Perl debugging"}
-{"id": 300090, "section": "1", "name": "perldelta", "url": "/docs/linux/man/1-perldelta/", "title": "perldelta(1)", "description": "perldelta – what is new for perl v5.30.0"}
+{"id": 300090, "section": "1", "name": "perldelta", "url": "/docs/linux/man/1-perldelta/", "title": "perldelta(1)", "description": "perldelta – what is new for perl v5.42.3"}
 {"id": 300091, "section": "1", "name": "perldeprecation", "url": "/docs/linux/man/1-perldeprecation/", "title": "perldeprecation(1)", "description": "perldeprecation – list Perl deprecations"}
 {"id": 300092, "section": "1", "name": "perldgux", "url": "/docs/linux/man/1-perldgux/", "title": "perldgux(1)", "description": ""}
 {"id": 300093, "section": "1", "name": "perldiag", "url": "/docs/linux/man/1-perldiag/", "title": "perldiag(1)", "description": "perldiag – various Perl diagnostics"}
@@ -9042,7 +9042,7 @@
 {"id": 300095, "section": "1", "name": "perldoc", "url": "/docs/linux/man/1-perldoc/", "title": "perldoc(1)", "description": "perldoc – Look up Perl documentation in Pod format."}
 {"id": 300096, "section": "1", "name": "perldos", "url": "/docs/linux/man/1-perldos/", "title": "perldos(1)", "description": "perldos – Perl under DOS, W31, W95."}
 {"id": 300097, "section": "1", "name": "perldsc", "url": "/docs/linux/man/1-perldsc/", "title": "perldsc(1)", "description": "perldsc – Perl Data Structures Cookbook"}
-{"id": 300098, "section": "1", "name": "perldtrace", "url": "/docs/linux/man/1-perldtrace/", "title": "perldtrace(1)", "description": ""}
+{"id": 300098, "section": "1", "name": "perldtrace", "url": "/docs/linux/man/1-perldtrace/", "title": "perldtrace(1)", "description": "perldtrace – Perl's support for DTrace"}
 {"id": 300099, "section": "1", "name": "perlebcdic", "url": "/docs/linux/man/1-perlebcdic/", "title": "perlebcdic(1)", "description": "perlebcdic – Considerations for running Perl on EBCDIC platforms"}
 {"id": 300100, "section": "1", "name": "perlembed", "url": "/docs/linux/man/1-perlembed/", "title": "perlembed(1)", "description": "perlembed – how to embed perl in your C program"}
 {"id": 300101, "section": "1", "name": "perlepoc", "url": "/docs/linux/man/1-perlepoc/", "title": "perlepoc(1)", "description": ""}
@@ -9050,8 +9050,8 @@
 {"id": 300103, "section": "1", "name": "perlfangkuai", "url": "/docs/linux/man/1-perlfangkuai/", "title": "perlfangkuai(1)", "description": ""}
 {"id": 300104, "section": "1", "name": "perlfangkuai-pl", "url": "/docs/linux/man/1-perlfangkuai-pl/", "title": "perlfangkuai-pl(1)", "description": ""}
 {"id": 300105, "section": "1", "name": "perlfaq", "url": "/docs/linux/man/1-perlfaq/", "title": "perlfaq(1)", "description": "perlfaq – Frequently asked questions about Perl"}
-{"id": 300106, "section": "1", "name": "perlfaq1", "url": "/docs/linux/man/1-perlfaq1/", "title": "perlfaq1(1)", "description": ""}
-{"id": 300107, "section": "1", "name": "perlfaq2", "url": "/docs/linux/man/1-perlfaq2/", "title": "perlfaq2(1)", "description": ""}
+{"id": 300106, "section": "1", "name": "perlfaq1", "url": "/docs/linux/man/1-perlfaq1/", "title": "perlfaq1(1)", "description": "perlfaq1 – General Questions About Perl"}
+{"id": 300107, "section": "1", "name": "perlfaq2", "url": "/docs/linux/man/1-perlfaq2/", "title": "perlfaq2(1)", "description": "perlfaq2 – Obtaining and Learning about Perl"}
 {"id": 300108, "section": "1", "name": "perlfaq3", "url": "/docs/linux/man/1-perlfaq3/", "title": "perlfaq3(1)", "description": "perlfaq3 – Programming Tools"}
 {"id": 300109, "section": "1", "name": "perlfaq4", "url": "/docs/linux/man/1-perlfaq4/", "title": "perlfaq4(1)", "description": "perlfaq4 – Data Manipulation"}
 {"id": 300110, "section": "1", "name": "perlfaq5", "url": "/docs/linux/man/1-perlfaq5/", "title": "perlfaq5(1)", "description": "perlfaq5 – Files and Formats"}
@@ -9062,7 +9062,7 @@
 {"id": 300115, "section": "1", "name": "perlfilter", "url": "/docs/linux/man/1-perlfilter/", "title": "perlfilter(1)", "description": "perlfilter – Source Filters"}
 {"id": 300116, "section": "1", "name": "perlfork", "url": "/docs/linux/man/1-perlfork/", "title": "perlfork(1)", "description": "perlfork – Perl's fork() emulation"}
 {"id": 300117, "section": "1", "name": "perlform", "url": "/docs/linux/man/1-perlform/", "title": "perlform(1)", "description": "perlform – Perl formats"}
-{"id": 300118, "section": "1", "name": "perlfreebsd", "url": "/docs/linux/man/1-perlfreebsd/", "title": "perlfreebsd(1)", "description": ""}
+{"id": 300118, "section": "1", "name": "perlfreebsd", "url": "/docs/linux/man/1-perlfreebsd/", "title": "perlfreebsd(1)", "description": "perlfreebsd – Perl version 5 on FreeBSD systems"}
 {"id": 300119, "section": "1", "name": "perlfunc", "url": "/docs/linux/man/1-perlfunc/", "title": "perlfunc(1)", "description": "perlfunc – Perl builtin functions"}
 {"id": 300120, "section": "1", "name": "perlgit", "url": "/docs/linux/man/1-perlgit/", "title": "perlgit(1)", "description": "perlgit – Detailed information about git and the Perl repository"}
 {"id": 300121, "section": "1", "name": "perlglossary", "url": "/docs/linux/man/1-perlglossary/", "title": "perlglossary(1)", "description": "perlglossary – Perl Glossary"}
