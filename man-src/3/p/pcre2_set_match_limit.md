@@ -7,10 +7,9 @@ url: "/docs/linux/man/3-pcre2_set_match_limit/"
 description: "PCRE2 – Perl-compatible regular expressions (revised API)"
 ---
 
-<p>PCRE2 &#8211; Perl-compatible regular expressions (revised API)</p>
-<h2>Synopsis</h2>
+<p>PCRE2 – Perl-compatible regular expressions (revised API)</p> <h2>SYNOPSIS</h2>
 <pre><code>#include &lt;pcre2.h&gt;
 int pcre2_set_match_limit(pcre2_match_context *mcontext,
-                          uint32_t value);</code></pre>
-<h2>Description</h2>
-<p>This function sets the match limit field in a match context. The result is always zero. There is a complete description of the PCRE2 native API in the <code>pcre2api</code> page and a description of the POSIX API in the <code>pcre2posix</code> page. </p>
+  uint32_t value);</code></pre><h2>DESCRIPTION</h2>
+<p>This function sets the match limit field in a match context. The result is always zero.</p>
+<p>There is a complete description of the PCRE2 native API in the <b>pcre2api</b> page and a description of the POSIX API in the <b>pcre2posix</b> page.</p>

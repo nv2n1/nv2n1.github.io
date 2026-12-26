@@ -6,347 +6,90 @@ letter: "p"
 url: "/docs/linux/man/3-pcre2syntax/"
 description: "PCRE2 – Perl-compatible regular expressions (revised API)"
 ---
-<p>PCRE2 &#8211; Perl-compatible regular expressions (revised API) </p>
-<h2>PCRE2 REGULAR EXPRESSION SYNTAX SUMMARY</h2>
-<p>The full syntax and semantics of the regular expressions that are supported by PCRE2 are described in the <code>pcre2pattern</code> documentation. This document contains a quick-reference summary of the syntax.  </p>
-<h2>QUOTING</h2>
-<p> <br/>
-&nbsp;&nbsp;\x&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;where x is non-alphanumeric is a literal x <br/>
-&nbsp;&nbsp;\Q...\E&nbsp;&nbsp;&nbsp;&nbsp;treat enclosed characters as literal  </p>
-<h2>ESCAPED CHARACTERS</h2>
-<p>This table applies to ASCII and Unicode environments. An unrecognized escape sequence causes an error. </p>
-<p> <br/>
-&nbsp;&nbsp;\a&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;alarm, that is, the BEL character&nbsp;(hex 07) <br/>
-&nbsp;&nbsp;\cx&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;control-x&quot;, where x is any ASCII printing character <br/>
-&nbsp;&nbsp;\e&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;escape&nbsp;(hex 1B) <br/>
-&nbsp;&nbsp;\f&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;form feed&nbsp;(hex 0C) <br/>
-&nbsp;&nbsp;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;newline&nbsp;(hex 0A) <br/>
-&nbsp;&nbsp;\r&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;carriage return&nbsp;(hex 0D) <br/>
-&nbsp;&nbsp;\t&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tab&nbsp;(hex 09) <br/>
-&nbsp;&nbsp;\0dd&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;character with octal code 0dd <br/>
-&nbsp;&nbsp;\ddd&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;character with octal code ddd, or backreference <br/>
-&nbsp;&nbsp;\o{ddd..}&nbsp;&nbsp;character with octal code ddd.. <br/>
-&nbsp;&nbsp;\N{U+hh..}&nbsp;character with Unicode code point hh..&nbsp;(Unicode mode only) <br/>
-&nbsp;&nbsp;\xhh&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;character with hex code hh <br/>
-&nbsp;&nbsp;\x{hh..}&nbsp;&nbsp;&nbsp;character with hex code hh.. </p>
-<p>If PCRE2_ALT_BSUX or PCRE2_EXTRA_ALT_BSUX is set (&quot;ALT_BSUX mode&quot;), the following are also recognized: </p>
-<p> <br/>
-&nbsp;&nbsp;\U&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;the character&nbsp;&quot;U&quot; <br/>
-&nbsp;&nbsp;\uhhhh&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;character with hex code hhhh <br/>
-&nbsp;&nbsp;\u{hh..}&nbsp;&nbsp;&nbsp;character with hex code hh.. but only for EXTRA_ALT_BSUX </p>
-<p>When \x is not followed by {, from zero to two hexadecimal digits are read, but in ALT_BSUX mode \x must be followed by two hexadecimal digits to be recognized as a hexadecimal escape; otherwise it matches a literal &quot;x&quot;. Likewise, if \u (in ALT_BSUX mode) is not followed by four hexadecimal digits or (in EXTRA_ALT_BSUX mode) a sequence of hex digits in curly brackets, it matches a literal &quot;u&quot;. </p>
-<p>Note that \0dd is always an octal code. The treatment of backslash followed by a non-zero digit is complicated; for details see the section &quot;Non-printing characters&quot; in the <code>pcre2pattern</code> documentation, where details of escape processing in EBCDIC environments are also given. \N{U+hh..} is synonymous with \x{hh..} in PCRE2 but is not supported in EBCDIC environments. Note that \N not followed by an opening curly bracket has a different meaning (see below).  </p>
-<h2>CHARACTER TYPES</h2>
-<p> <br/>
-&nbsp;&nbsp;.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;any character except newline; <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;in dotall mode, any character whatsoever <br/>
-&nbsp;&nbsp;\C&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;one code unit, even in UTF mode&nbsp;(best avoided) <br/>
-&nbsp;&nbsp;\d&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a decimal digit <br/>
-&nbsp;&nbsp;\D&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a character that is not a decimal digit <br/>
-&nbsp;&nbsp;\h&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a horizontal white space character <br/>
-&nbsp;&nbsp;\H&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a character that is not a horizontal white space character <br/>
-&nbsp;&nbsp;\N&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a character that is not a newline <br/>
-&nbsp;&nbsp;\p{<i>xx</i>}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a character with the&nbsp;<i>xx</i>&nbsp;property <br/>
-&nbsp;&nbsp;\P{<i>xx</i>}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a character without the&nbsp;<i>xx</i>&nbsp;property <br/>
-&nbsp;&nbsp;\R&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a newline sequence <br/>
-&nbsp;&nbsp;\s&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a white space character <br/>
-&nbsp;&nbsp;\S&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a character that is not a white space character <br/>
-&nbsp;&nbsp;\v&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a vertical white space character <br/>
-&nbsp;&nbsp;\V&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a character that is not a vertical white space character <br/>
-&nbsp;&nbsp;\w&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a&nbsp;&quot;word&quot;&nbsp;character <br/>
-&nbsp;&nbsp;\W&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a&nbsp;&quot;non-word&quot;&nbsp;character <br/>
-&nbsp;&nbsp;\X&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a Unicode extended grapheme cluster </p>
-<p>\C is dangerous because it may leave the current matching point in the middle of a UTF-8 or UTF-16 character. The application can lock out the use of \C by setting the PCRE2_NEVER_BACKSLASH_C option. It is also possible to build PCRE2 with the use of \C permanently disabled. </p>
-<p>By default, \d, \s, and \w match only ASCII characters, even in UTF-8 mode or in the 16-bit and 32-bit libraries. However, if locale-specific matching is happening, \s and \w may also match characters with code points in the range 128-255. If the PCRE2_UCP option is set, the behaviour of these escape sequences is changed to use Unicode properties and they match many more characters.  </p>
-<h2>GENERAL CATEGORY PROPERTIES FOR \p and \P</h2>
-<p> <br/>
-&nbsp;&nbsp;C&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Other <br/>
-&nbsp;&nbsp;Cc&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Control <br/>
-&nbsp;&nbsp;Cf&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Format <br/>
-&nbsp;&nbsp;Cn&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Unassigned <br/>
-&nbsp;&nbsp;Co&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Private use <br/>
-&nbsp;&nbsp;Cs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Surrogate </p>
-<p> <br/>
-&nbsp;&nbsp;L&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Letter <br/>
-&nbsp;&nbsp;Ll&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Lower case letter <br/>
-&nbsp;&nbsp;Lm&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Modifier letter <br/>
-&nbsp;&nbsp;Lo&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Other letter <br/>
-&nbsp;&nbsp;Lt&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Title case letter <br/>
-&nbsp;&nbsp;Lu&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Upper case letter <br/>
-&nbsp;&nbsp;L&amp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Ll, Lu, or Lt </p>
-<p> <br/>
-&nbsp;&nbsp;M&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Mark <br/>
-&nbsp;&nbsp;Mc&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Spacing mark <br/>
-&nbsp;&nbsp;Me&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Enclosing mark <br/>
-&nbsp;&nbsp;Mn&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Non-spacing mark </p>
-<p> <br/>
-&nbsp;&nbsp;N&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Number <br/>
-&nbsp;&nbsp;Nd&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Decimal number <br/>
-&nbsp;&nbsp;Nl&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Letter number <br/>
-&nbsp;&nbsp;No&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Other number </p>
-<p> <br/>
-&nbsp;&nbsp;P&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Punctuation <br/>
-&nbsp;&nbsp;Pc&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Connector punctuation <br/>
-&nbsp;&nbsp;Pd&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Dash punctuation <br/>
-&nbsp;&nbsp;Pe&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Close punctuation <br/>
-&nbsp;&nbsp;Pf&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Final punctuation <br/>
-&nbsp;&nbsp;Pi&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Initial punctuation <br/>
-&nbsp;&nbsp;Po&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Other punctuation <br/>
-&nbsp;&nbsp;Ps&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Open punctuation </p>
-<p> <br/>
-&nbsp;&nbsp;S&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Symbol <br/>
-&nbsp;&nbsp;Sc&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Currency symbol <br/>
-&nbsp;&nbsp;Sk&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Modifier symbol <br/>
-&nbsp;&nbsp;Sm&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Mathematical symbol <br/>
-&nbsp;&nbsp;So&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Other symbol </p>
-<p> <br/>
-&nbsp;&nbsp;Z&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Separator <br/>
-&nbsp;&nbsp;Zl&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Line separator <br/>
-&nbsp;&nbsp;Zp&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Paragraph separator <br/>
-&nbsp;&nbsp;Zs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Space separator  </p>
-<h2>PCRE2 SPECIAL CATEGORY PROPERTIES FOR \p and \P</h2>
-<p> <br/>
-&nbsp;&nbsp;Xan&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Alphanumeric: union of properties L and N <br/>
-&nbsp;&nbsp;Xps&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;POSIX space: property Z or tab, NL, VT, FF, CR <br/>
-&nbsp;&nbsp;Xsp&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Perl space: property Z or tab, NL, VT, FF, CR <br/>
-&nbsp;&nbsp;Xuc&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Univerally-named character: one that can be <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;represented by a Universal Character Name <br/>
-&nbsp;&nbsp;Xwd&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Perl word: property Xan or underscore </p>
-<p>Perl and POSIX space are now the same. Perl added VT to its space character set at release 5.18.  </p>
-<h2>SCRIPT NAMES FOR \p AND \P</h2>
-<p>Adlam, Ahom, Anatolian_Hieroglyphs, Arabic, Armenian, Avestan, Balinese, Bamum, Bassa_Vah, Batak, Bengali, Bhaiksuki, Bopomofo, Brahmi, Braille, Buginese, Buhid, Canadian_Aboriginal, Carian, Caucasian_Albanian, Chakma, Cham, Cherokee, Common, Coptic, Cuneiform, Cypriot, Cyrillic, Deseret, Devanagari, Dogra, Duployan, Egyptian_Hieroglyphs, Elbasan, Elymaic, Ethiopic, Georgian, Glagolitic, Gothic, Grantha, Greek, Gujarati, Gunjala_Gondi, Gurmukhi, Han, Hangul, Hanifi_Rohingya, Hanunoo, Hatran, Hebrew, Hiragana, Imperial_Aramaic, Inherited, Inscriptional_Pahlavi, Inscriptional_Parthian, Javanese, Kaithi, Kannada, Katakana, Kayah_Li, Kharoshthi, Khmer, Khojki, Khudawadi, Lao, Latin, Lepcha, Limbu, Linear_A, Linear_B, Lisu, Lycian, Lydian, Mahajani, Makasar, Malayalam, Mandaic, Manichaean, Marchen, Masaram_Gondi, Medefaidrin, Meetei_Mayek, Mende_Kikakui, Meroitic_Cursive, Meroitic_Hieroglyphs, Miao, Modi, Mongolian, Mro, Multani, Myanmar, Nabataean, Nandinagari, New_Tai_Lue, Newa, Nko, Nushu, Nyakeng_Puachue_Hmong, Ogham, Ol_Chiki, Old_Hungarian, Old_Italic, Old_North_Arabian, Old_Permic, Old_Persian, Old_Sogdian, Old_South_Arabian, Old_Turkic, Oriya, Osage, Osmanya, Pahawh_Hmong, Palmyrene, Pau_Cin_Hau, Phags_Pa, Phoenician, Psalter_Pahlavi, Rejang, Runic, Samaritan, Saurashtra, Sharada, Shavian, Siddham, SignWriting, Sinhala, Sogdian, Sora_Sompeng, Soyombo, Sundanese, Syloti_Nagri, Syriac, Tagalog, Tagbanwa, Tai_Le, Tai_Tham, Tai_Viet, Takri, Tamil, Tangut, Telugu, Thaana, Thai, Tibetan, Tifinagh, Tirhuta, Ugaritic, Vai, Wancho, Warang_Citi, Yi, Zanabazar_Square.  </p>
-<h2>CHARACTER CLASSES</h2>
-<p> <br/>
-&nbsp;&nbsp;[...]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;positive character class <br/>
-&nbsp;&nbsp;[^...]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;negative character class <br/>
-&nbsp;&nbsp;[x-y]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;range&nbsp;(can be used for hex characters) <br/>
-&nbsp;&nbsp;[[:xxx:]]&nbsp;&nbsp;&nbsp;positive POSIX named set <br/>
-&nbsp;&nbsp;[[:^xxx:]]&nbsp;&nbsp;negative POSIX named set </p>
-<p> <br/>
-&nbsp;&nbsp;alnum&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;alphanumeric <br/>
-&nbsp;&nbsp;alpha&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;alphabetic <br/>
-&nbsp;&nbsp;ascii&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0-127 <br/>
-&nbsp;&nbsp;blank&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;space or tab <br/>
-&nbsp;&nbsp;cntrl&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;control character <br/>
-&nbsp;&nbsp;digit&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;decimal digit <br/>
-&nbsp;&nbsp;graph&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printing, excluding space <br/>
-&nbsp;&nbsp;lower&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lower case letter <br/>
-&nbsp;&nbsp;print&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printing, including space <br/>
-&nbsp;&nbsp;punct&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printing, excluding alphanumeric <br/>
-&nbsp;&nbsp;space&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;white space <br/>
-&nbsp;&nbsp;upper&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;upper case letter <br/>
-&nbsp;&nbsp;word&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;same as&nbsp;\w <br/>
-&nbsp;&nbsp;xdigit&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;hexadecimal digit </p>
-<p>In PCRE2, POSIX character set names recognize only ASCII characters by default, but some of them use Unicode properties if PCRE2_UCP is set. You can use \Q...\E inside a character class.  </p>
-<h2>QUANTIFIERS</h2>
-<p> <br/>
-&nbsp;&nbsp;?&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0 or 1, greedy <br/>
-&nbsp;&nbsp;?+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0 or 1, possessive <br/>
-&nbsp;&nbsp;??&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0 or 1, lazy <br/>
-&nbsp;&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0 or more, greedy <br/>
-&nbsp;&nbsp;*+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0 or more, possessive <br/>
-&nbsp;&nbsp;*?&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0 or more, lazy <br/>
-&nbsp;&nbsp;+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1 or more, greedy <br/>
-&nbsp;&nbsp;++&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1 or more, possessive <br/>
-&nbsp;&nbsp;+?&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1 or more, lazy <br/>
-&nbsp;&nbsp;{n}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exactly n <br/>
-&nbsp;&nbsp;{n,m}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;at least n, no more than m, greedy <br/>
-&nbsp;&nbsp;{n,m}+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;at least n, no more than m, possessive <br/>
-&nbsp;&nbsp;{n,m}?&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;at least n, no more than m, lazy <br/>
-&nbsp;&nbsp;{n,}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;n or more, greedy <br/>
-&nbsp;&nbsp;{n,}+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;n or more, possessive <br/>
-&nbsp;&nbsp;{n,}?&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;n or more, lazy  </p>
-<h2>ANCHORS AND SIMPLE ASSERTIONS</h2>
-<p> <br/>
-&nbsp;&nbsp;\b&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;word boundary <br/>
-&nbsp;&nbsp;\B&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;not a word boundary <br/>
-&nbsp;&nbsp;^&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;start of subject <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;also after an internal newline in multiline mode <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(after any newline if PCRE2_ALT_CIRCUMFLEX is set) <br/>
-&nbsp;&nbsp;\A&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;start of subject <br/>
-&nbsp;&nbsp;$&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end of subject <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;also before newline at end of subject <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;also before internal newline in multiline mode <br/>
-&nbsp;&nbsp;\Z&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end of subject <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;also before newline at end of subject <br/>
-&nbsp;&nbsp;\z&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end of subject <br/>
-&nbsp;&nbsp;\G&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;first matching position in subject  </p>
-<h2>REPORTED MATCH POINT SETTING</h2>
-<p> <br/>
-&nbsp;&nbsp;\K&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set reported start of match </p>
-<p>\K is honoured in positive assertions, but ignored in negative ones.  </p>
-<h2>ALTERNATION</h2>
-<p> <br/>
-&nbsp;&nbsp;expr|expr|expr...  </p>
-<h2>CAPTURING</h2>
-<p> <br/>
-&nbsp;&nbsp;(...)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;capture group <br/>
-&nbsp;&nbsp;(?&lt;name&gt;...)&nbsp;&nbsp;&nbsp;&nbsp;named capture group&nbsp;(Perl) <br/>
-&nbsp;&nbsp;(?&#8216;name&#8217;...)&nbsp;&nbsp;&nbsp;&nbsp;named capture group&nbsp;(Perl) <br/>
-&nbsp;&nbsp;(?P&lt;name&gt;...)&nbsp;&nbsp;&nbsp;named capture group&nbsp;(Python) <br/>
-&nbsp;&nbsp;(?:...)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;non-capture group <br/>
-&nbsp;&nbsp;(?|...)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;non-capture group;&nbsp;reset group numbers for <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;capture groups in each alternative </p>
-<p>In non-UTF modes, names may contain underscores and ASCII letters and digits; in UTF modes, any Unicode letters and Unicode decimal digits are permitted. In both cases, a name must not start with a digit.  </p>
-<h2>ATOMIC GROUPS</h2>
-<p> <br/>
-&nbsp;&nbsp;(?&gt;...)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;atomic non-capture group <br/>
-&nbsp;&nbsp;(*atomic:...)&nbsp;&nbsp;&nbsp;atomic non-capture group  </p>
-<h2>COMMENT</h2>
-<p> <br/>
-&nbsp;&nbsp;(?#....)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;comment&nbsp;(not nestable)  </p>
-<h2>OPTION SETTING</h2>
-<p> Changes of these options within a group are automatically cancelled at the end of the group. </p>
-<p> <br/>
-&nbsp;&nbsp;(?i)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;caseless <br/>
-&nbsp;&nbsp;(?J)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;allow duplicate names <br/>
-&nbsp;&nbsp;(?m)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;multiline <br/>
-&nbsp;&nbsp;(?n)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;no auto capture <br/>
-&nbsp;&nbsp;(?s)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;single line&nbsp;(dotall) <br/>
-&nbsp;&nbsp;(?U)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;default ungreedy&nbsp;(lazy) <br/>
-&nbsp;&nbsp;(?x)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;extended: ignore white space except in classes <br/>
-&nbsp;&nbsp;(?xx)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;as&nbsp;(?x)&nbsp;but also ignore space and tab in classes <br/>
-&nbsp;&nbsp;(?-...)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;unset option(s) <br/>
-&nbsp;&nbsp;(?^)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;unset imnsx options </p>
-<p>Unsetting x or xx unsets both. Several options may be set at once, and a mixture of setting and unsetting such as (?i-x) is allowed, but there may be only one hyphen. Setting (but no unsetting) is allowed after (?^ for example (?^in). An option setting may appear at the start of a non-capture group, for example (?i:...). </p>
-<p>The following are recognized only at the very start of a pattern or after one of the newline or \R options with similar syntax. More than one of them may appear. For the first three, d is a decimal number. </p>
-<p> <br/>
-&nbsp;&nbsp;(*LIMIT_DEPTH=d)&nbsp;set the backtracking limit to d <br/>
-&nbsp;&nbsp;(*LIMIT_HEAP=d)&nbsp;&nbsp;set the heap size limit to d&nbsp;*&nbsp;1024 bytes <br/>
-&nbsp;&nbsp;(*LIMIT_MATCH=d)&nbsp;set the match limit to d <br/>
-&nbsp;&nbsp;(*NOTEMPTY)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set PCRE2_NOTEMPTY when matching <br/>
-&nbsp;&nbsp;(*NOTEMPTY_ATSTART)&nbsp;set PCRE2_NOTEMPTY_ATSTART when matching <br/>
-&nbsp;&nbsp;(*NO_AUTO_POSSESS)&nbsp;no auto-possessification&nbsp;(PCRE2_NO_AUTO_POSSESS) <br/>
-&nbsp;&nbsp;(*NO_DOTSTAR_ANCHOR)&nbsp;no .*&nbsp;anchoring&nbsp;(PCRE2_NO_DOTSTAR_ANCHOR) <br/>
-&nbsp;&nbsp;(*NO_JIT)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;disable JIT optimization <br/>
-&nbsp;&nbsp;(*NO_START_OPT)&nbsp;no start-match optimization&nbsp;(PCRE2_NO_START_OPTIMIZE) <br/>
-&nbsp;&nbsp;(*UTF)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set appropriate UTF mode for the library in use <br/>
-&nbsp;&nbsp;(*UCP)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set PCRE2_UCP&nbsp;(use Unicode properties for&nbsp;\d etc) </p>
-<p>Note that LIMIT_DEPTH, LIMIT_HEAP, and LIMIT_MATCH can only reduce the value of the limits set by the caller of <code>pcre2_match()</code> or <code>pcre2_dfa_match()</code>, not increase them. LIMIT_RECURSION is an obsolete synonym for LIMIT_DEPTH. The application can lock out the use of (*UTF) and (*UCP) by setting the PCRE2_NEVER_UTF or PCRE2_NEVER_UCP options, respectively, at compile time.  </p>
-<h2>NEWLINE CONVENTION</h2>
-<p>These are recognized only at the very start of the pattern or after option settings with a similar syntax. </p>
-<p> <br/>
-&nbsp;&nbsp;(*CR)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;carriage return only <br/>
-&nbsp;&nbsp;(*LF)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;linefeed only <br/>
-&nbsp;&nbsp;(*CRLF)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;carriage return followed by linefeed <br/>
-&nbsp;&nbsp;(*ANYCRLF)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;all three of the above <br/>
-&nbsp;&nbsp;(*ANY)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;any Unicode newline sequence <br/>
-&nbsp;&nbsp;(*NUL)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;the NUL character&nbsp;(binary zero)  </p>
-<h2>WHAT \R MATCHES</h2>
-<p>These are recognized only at the very start of the pattern or after option setting with a similar syntax. </p>
-<p> <br/>
-&nbsp;&nbsp;(*BSR_ANYCRLF)&nbsp;&nbsp;CR, LF, or CRLF <br/>
-&nbsp;&nbsp;(*BSR_UNICODE)&nbsp;&nbsp;any Unicode newline sequence  </p>
-<h2>LOOKAHEAD AND LOOKBEHIND ASSERTIONS</h2>
-<p> <br/>
-&nbsp;&nbsp;(?=...)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;) <br/>
-&nbsp;&nbsp;(*pla:...)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)&nbsp;positive lookahead <br/>
-&nbsp;&nbsp;(*positive_lookahead:...)&nbsp;&nbsp;&nbsp;) </p>
-<p> <br/>
-&nbsp;&nbsp;(?!...)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;) <br/>
-&nbsp;&nbsp;(*nla:...)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)&nbsp;negative lookahead <br/>
-&nbsp;&nbsp;(*negative_lookahead:...)&nbsp;&nbsp;&nbsp;) </p>
-<p> <br/>
-&nbsp;&nbsp;(?&lt;=...)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;) <br/>
-&nbsp;&nbsp;(*plb:...)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)&nbsp;positive lookbehind <br/>
-&nbsp;&nbsp;(*positive_lookbehind:...)&nbsp;&nbsp;) </p>
-<p> <br/>
-&nbsp;&nbsp;(?&lt;!...)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;) <br/>
-&nbsp;&nbsp;(*nlb:...)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)&nbsp;negative lookbehind <br/>
-&nbsp;&nbsp;(*negative_lookbehind:...)&nbsp;&nbsp;) </p>
-<p>Each top-level branch of a lookbehind must be of a fixed length.  </p>
-<h2>NON-ATOMIC LOOKAROUND ASSERTIONS</h2>
-<p>These assertions are specific to PCRE2 and are not Perl-compatible. </p>
-<p> <br/>
-&nbsp;&nbsp;(*napla:...) <br/>
-&nbsp;&nbsp;(*non_atomic_positive_lookahead:...) </p>
-<p> <br/>
-&nbsp;&nbsp;(*naplb:...) <br/>
-&nbsp;&nbsp;(*non_atomic_positive_lookbehind:...)  </p>
-<h2>SCRIPT RUNS</h2>
-<p> <br/>
-&nbsp;&nbsp;(*script_run:...)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)&nbsp;script run, can be backtracked into <br/>
-&nbsp;&nbsp;(*sr:...)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;) </p>
-<p> <br/>
-&nbsp;&nbsp;(*atomic_script_run:...)&nbsp;&nbsp;&nbsp;&nbsp;)&nbsp;atomic script run <br/>
-&nbsp;&nbsp;(*asr:...)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)  </p>
-<h2>BACKREFERENCES</h2>
-<p> <br/>
-&nbsp;&nbsp;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;reference by number&nbsp;(can be ambiguous) <br/>
-&nbsp;&nbsp;\gn&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;reference by number <br/>
-&nbsp;&nbsp;\g{n}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;reference by number <br/>
-&nbsp;&nbsp;\g+n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;relative reference by number&nbsp;(PCRE2 extension) <br/>
-&nbsp;&nbsp;\g-n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;relative reference by number <br/>
-&nbsp;&nbsp;\g{+n}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;relative reference by number&nbsp;(PCRE2 extension) <br/>
-&nbsp;&nbsp;\g{-n}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;relative reference by number <br/>
-&nbsp;&nbsp;\k&lt;name&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;reference by name&nbsp;(Perl) <br/>
-&nbsp;&nbsp;\k&#8217;name&#8217;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;reference by name&nbsp;(Perl) <br/>
-&nbsp;&nbsp;\g{name}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;reference by name&nbsp;(Perl) <br/>
-&nbsp;&nbsp;\k{name}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;reference by name&nbsp;(.NET) <br/>
-&nbsp;&nbsp;(?P=name)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;reference by name&nbsp;(Python)  </p>
-<h2>SUBROUTINE REFERENCES (POSSIBLY RECURSIVE)</h2>
-<p> <br/>
-&nbsp;&nbsp;(?R)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;recurse whole pattern <br/>
-&nbsp;&nbsp;(?n)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;call subroutine by absolute number <br/>
-&nbsp;&nbsp;(?+n)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;call subroutine by relative number <br/>
-&nbsp;&nbsp;(?-n)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;call subroutine by relative number <br/>
-&nbsp;&nbsp;(?&amp;name)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;call subroutine by name&nbsp;(Perl) <br/>
-&nbsp;&nbsp;(?P&gt;name)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;call subroutine by name&nbsp;(Python) <br/>
-&nbsp;&nbsp;\g&lt;name&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;call subroutine by name&nbsp;(Oniguruma) <br/>
-&nbsp;&nbsp;\g&#8217;name&#8217;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;call subroutine by name&nbsp;(Oniguruma) <br/>
-&nbsp;&nbsp;\g&lt;n&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;call subroutine by absolute number&nbsp;(Oniguruma) <br/>
-&nbsp;&nbsp;\g&#8217;n&#8217;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;call subroutine by absolute number&nbsp;(Oniguruma) <br/>
-&nbsp;&nbsp;\g&lt;+n&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;call subroutine by relative number&nbsp;(PCRE2 extension) <br/>
-&nbsp;&nbsp;\g&#8217;+n&#8217;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;call subroutine by relative number&nbsp;(PCRE2 extension) <br/>
-&nbsp;&nbsp;\g&lt;-n&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;call subroutine by relative number&nbsp;(PCRE2 extension) <br/>
-&nbsp;&nbsp;\g&#8217;-n&#8217;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;call subroutine by relative number&nbsp;(PCRE2 extension)  </p>
-<h2>CONDITIONAL PATTERNS</h2>
-<p> <br/>
-&nbsp;&nbsp;(?(condition)yes-pattern) <br/>
-&nbsp;&nbsp;(?(condition)yes-pattern|no-pattern) </p>
-<p> <br/>
-&nbsp;&nbsp;(?(n)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;absolute reference condition <br/>
-&nbsp;&nbsp;(?(+n)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;relative reference condition <br/>
-&nbsp;&nbsp;(?(-n)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;relative reference condition <br/>
-&nbsp;&nbsp;(?(&lt;name&gt;)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;named reference condition&nbsp;(Perl) <br/>
-&nbsp;&nbsp;(?(&#8216;name&#8217;)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;named reference condition&nbsp;(Perl) <br/>
-&nbsp;&nbsp;(?(name)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;named reference condition&nbsp;(PCRE2, deprecated) <br/>
-&nbsp;&nbsp;(?(R)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;overall recursion condition <br/>
-&nbsp;&nbsp;(?(Rn)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;specific numbered group recursion condition <br/>
-&nbsp;&nbsp;(?(R&amp;name)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;specific named group recursion condition <br/>
-&nbsp;&nbsp;(?(DEFINE)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;define groups for reference <br/>
-&nbsp;&nbsp;(?(VERSION[&gt;]=n.m)&nbsp;&nbsp;test PCRE2 version <br/>
-&nbsp;&nbsp;(?(assert)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;assertion condition </p>
-<p>Note the ambiguity of (?(R) and (?(Rn) which might be named reference conditions or recursion tests. Such a condition is interpreted as a reference condition if the relevant named group exists.  </p>
-<h2>BACKTRACKING CONTROL</h2>
-<p>All backtracking control verbs may be in the form (*VERB:NAME). For (*MARK) the name is mandatory, for the others it is optional. (*SKIP) changes its behaviour if :NAME is present. The others just set a name for passing back to the caller, but this is not a name that (*SKIP) can see. The following act immediately they are reached: </p>
-<p> <br/>
-&nbsp;&nbsp;(*ACCEPT)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;force successful match <br/>
-&nbsp;&nbsp;(*FAIL)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;force backtrack;&nbsp;synonym&nbsp;(*F) <br/>
-&nbsp;&nbsp;(*MARK:NAME)&nbsp;&nbsp;&nbsp;&nbsp;set name to be passed back;&nbsp;synonym&nbsp;(*:NAME) </p>
-<p>The following act only when a subsequent match failure causes a backtrack to reach them. They all force a match failure, but they differ in what happens afterwards. Those that advance the start-of-match point do so only if the pattern is not anchored. </p>
-<p> <br/>
-&nbsp;&nbsp;(*COMMIT)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;overall failure, no advance of starting point <br/>
-&nbsp;&nbsp;(*PRUNE)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;advance to next starting character <br/>
-&nbsp;&nbsp;(*SKIP)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;advance to current matching position <br/>
-&nbsp;&nbsp;(*SKIP:NAME)&nbsp;&nbsp;&nbsp;&nbsp;advance to position corresponding to an earlier <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(*MARK:NAME);&nbsp;if not found, the&nbsp;(*SKIP)&nbsp;is ignored <br/>
-&nbsp;&nbsp;(*THEN)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;local failure, backtrack to next alternation </p>
-<p>The effect of one of these verbs in a group called as a subroutine is confined to the subroutine call.  </p>
-<h2>CALLOUTS</h2>
-<p> <br/>
-&nbsp;&nbsp;(?C)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;callout&nbsp;(assumed number 0) <br/>
-&nbsp;&nbsp;(?Cn)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;callout with numerical data n <br/>
-&nbsp;&nbsp;(?C&quot;text&quot;)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;callout with string data </p>
-<p>The allowed string delimiters are ` &#8216; &quot; ^ % # $ (which are the same for the start and the end), and the starting delimiter { matched with the ending delimiter }. To encode the ending delimiter within the string, double it.  </p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/3-pcre2pattern/">pcre2pattern</a></code>(3), <code><a href="/docs/linux/man/3-pcre2api/">pcre2api</a></code>(3), <code><a href="/docs/linux/man/3-pcre2callout/">pcre2callout</a></code>(3), <code><a href="/docs/linux/man/3-pcre2matching/">pcre2matching</a></code>(3), <code><a href="/docs/linux/man/3-pcre2/">pcre2</a></code>(3).  </p>
-<h2>AUTHOR</h2>
-<pre><code>Philip Hazel
-University Computing Service
-Cambridge, England.
-</code></pre>
-<h2>REVISION</h2>
-<pre><code>Last updated: 29 July 2019
-Copyright (c) 1997-2019 University of Cambridge.
-</code></pre>
+
+<p>PCRE2 – Perl-compatible regular expressions (revised API)</p> <h2>PCRE2 REGULAR EXPRESSION SYNTAX SUMMARY</h2>
+<p>The full syntax and semantics of the regular expression patterns that are supported by PCRE2 are described in the <b>pcre2pattern</b> documentation. This document contains a quick-reference summary of the pattern syntax followed by the syntax of replacement strings in substitution function. The full description of the latter is in the <b>pcre2api</b> documentation.</p> <h2>QUOTING</h2><p> \x where x is non-alphanumeric is a literal x <br/> \Q...\E treat enclosed characters as literal</p>
+<p>Note that white space inside \Q...\E is always treated as literal, even if PCRE2_EXTENDED is set, causing most other white space to be ignored. Note also that PCRE2's handling of \Q...\E has some differences from Perl's. See the <b>pcre2pattern</b> documentation for details.</p> <h2>BRACED ITEMS</h2>
+<p>With one exception, wherever brace characters { and } are required to enclose data for constructions such as \g{2} or \k{name}, space and/or horizontal tab characters that follow { or precede } are allowed and are ignored. In the case of quantifiers, they may also appear before or after the comma. The exception is \u{...} which is not Perl-compatible and is recognized only when PCRE2_EXTRA_ALT_BSUX is set. This is an ECMAScript compatibility feature, and follows ECMAScript's behaviour.</p> <h2>ESCAPED CHARACTERS</h2>
+<p>This table applies to ASCII and Unicode environments. An unrecognized escape sequence causes an error.</p>
+<p> <br/> \a alarm, that is, the BEL character (hex 07) <br/> \cx &quot;control-x&quot;, where x is a non-control ASCII character <br/> \e escape (hex 1B) <br/> \f form feed (hex 0C) <br/> \n newline (hex 0A) <br/> \r carriage return (hex 0D) <br/> \t tab (hex 09) <br/> \0dd character with octal code 0dd <br/> \ddd character with octal code ddd, or backreference <br/> \o{ddd..} character with octal code ddd.. <br/> \N{U+hh..} character with Unicode code point hh.. (Unicode mode only) <br/> \xhh character with hex code hh <br/> \x{hh..} character with hex code hh..</p>
+<p>\N{U+hh..} is synonymous with \x{hh..} but is not supported in environments that use EBCDIC code (mainly IBM mainframes). Note that \N not followed by an opening curly bracket has a different meaning (see below).</p>
+<p>If PCRE2_ALT_BSUX or PCRE2_EXTRA_ALT_BSUX is set (&quot;ALT_BSUX mode&quot;), the following are also recognized:</p>
+<p> <br/> \U the character &quot;U&quot; <br/> \uhhhh character with hex code hhhh <br/> \u{hh..} character with hex code hh.. but only for EXTRA_ALT_BSUX</p>
+<p>When \x is not followed by {, one or two hexadecimal digits are read, but in ALT_BSUX mode \x must be followed by two hexadecimal digits to be recognized as a hexadecimal escape; otherwise it matches a literal &quot;x&quot;. Likewise, if \u (in ALT_BSUX mode) is not followed by four hexadecimal digits or (in EXTRA_ALT_BSUX mode) a sequence of hex digits in curly brackets, it matches a literal &quot;u&quot;.</p>
+<p>Note that \0dd is always an octal code. The treatment of backslash followed by a non-zero digit is complicated; for details see the section &quot;Non-printing characters&quot; in the <b>pcre2pattern</b> documentation, where details of escape processing in EBCDIC environments are also given.</p> <h2>CHARACTER TYPES</h2><p> . any character except newline; <br/> in dotall mode, any character whatsoever <br/> \C one code unit, even in UTF mode (best avoided) <br/> \d a decimal digit <br/> \D a character that is not a decimal digit <br/> \h a horizontal white space character <br/> \H a character that is not a horizontal white space character <br/> \N a character that is not a newline <br/> \p{<i>xx</i>} a character with the <i>xx</i> property <br/> \P{<i>xx</i>} a character without the <i>xx</i> property <br/> \R a newline sequence <br/> \s a white space character <br/> \S a character that is not a white space character <br/> \v a vertical white space character <br/> \V a character that is not a vertical white space character <br/> \w a &quot;word&quot; character <br/> \W a &quot;non-word&quot; character <br/> \X a Unicode extended grapheme cluster</p>
+<p>\C is dangerous because it may leave the current matching point in the middle of a UTF-8 or UTF-16 character. The application can lock out the use of \C by setting the PCRE2_NEVER_BACKSLASH_C option. It is also possible to build PCRE2 with the use of \C permanently disabled.</p>
+<p>By default, \d, \s, and \w match only ASCII characters, even in UTF-8 mode or in the 16-bit and 32-bit libraries. However, if locale-specific matching is happening, \s and \w may also match characters with code points in the range 128-255. If the PCRE2_UCP option is set, the behaviour of these escape sequences is changed to use Unicode properties and they match many more characters, but there are some option settings that can restrict individual sequences to matching only ASCII characters.</p>
+<p>Property descriptions in \p and \P are matched caselessly; hyphens, underscores, and ASCII white space characters are ignored, in accordance with Unicode's &quot;loose matching&quot; rules. For example, \p{Bidi_Class=al} is the same as \p{ bidi class = AL }.</p> <h2>GENERAL CATEGORY PROPERTIES FOR \p and \P</h2><p> C Other <br/> Cc Control <br/> Cf Format <br/> Cn Unassigned <br/> Co Private use <br/> Cs Surrogate</p>
+<p> <br/> L Letter <br/> Lc Cased letter, the union of Ll, Lu, and Lt <br/> L&amp; Synonym of Lc <br/> Ll Lower case letter <br/> Lm Modifier letter <br/> Lo Other letter <br/> Lt Title case letter <br/> Lu Upper case letter</p>
+<p> <br/> M Mark <br/> Mc Spacing mark <br/> Me Enclosing mark <br/> Mn Non-spacing mark</p>
+<p> <br/> N Number <br/> Nd Decimal number <br/> Nl Letter number <br/> No Other number</p>
+<p> <br/> P Punctuation <br/> Pc Connector punctuation <br/> Pd Dash punctuation <br/> Pe Close punctuation <br/> Pf Final punctuation <br/> Pi Initial punctuation <br/> Po Other punctuation <br/> Ps Open punctuation</p>
+<p> <br/> S Symbol <br/> Sc Currency symbol <br/> Sk Modifier symbol <br/> Sm Mathematical symbol <br/> So Other symbol</p>
+<p> <br/> Z Separator <br/> Zl Line separator <br/> Zp Paragraph separator <br/> Zs Space separator</p>
+<p>From release 10.45, when caseless matching is set, Ll, Lu, and Lt are all equivalent to Lc.</p> <h2>PCRE2 SPECIAL CATEGORY PROPERTIES FOR \p and \P</h2><p> Xan Alphanumeric: union of properties L and N <br/> Xps POSIX space: property Z or tab, NL, VT, FF, CR <br/> Xsp Perl space: property Z or tab, NL, VT, FF, CR <br/> Xuc Universally-named character: one that can be <br/> represented by a Universal Character Name <br/> Xwd Perl word: property Xan or underscore</p>
+<p>Perl and POSIX space are now the same. Perl added VT to its space character set at release 5.18.</p> <h2>BINARY PROPERTIES FOR \p AND \P</h2>
+<p>Unicode defines a number of binary properties, that is, properties whose only values are true or false. You can obtain a list of those that are recognized by \p and \P, along with their abbreviations, by running this command:</p>
+<p> <br/> pcre2test -LP</p> <h2>SCRIPT MATCHING WITH \p AND \P</h2>
+<p>Many script names and their 4-letter abbreviations are recognized in \p{sc:...} or \p{scx:...} items, or on their own with \p (and also \P of course). You can obtain a list of these scripts by running this command:</p>
+<p> <br/> pcre2test -LS</p> <h2>THE BIDI_CLASS PROPERTY FOR \p AND \P</h2><p> \p{Bidi_Class:&lt;class&gt;} matches a character with the given class <br/> \p{BC:&lt;class&gt;} matches a character with the given class</p>
+<p>The recognized classes are:</p>
+<p> <br/> AL Arabic letter <br/> AN Arabic number <br/> B paragraph separator <br/> BN boundary neutral <br/> CS common separator <br/> EN European number <br/> ES European separator <br/> ET European terminator <br/> FSI first strong isolate <br/> L left-to-right <br/> LRE left-to-right embedding <br/> LRI left-to-right isolate <br/> LRO left-to-right override <br/> NSM non-spacing mark <br/> ON other neutral <br/> PDF pop directional format <br/> PDI pop directional isolate <br/> R right-to-left <br/> RLE right-to-left embedding <br/> RLI right-to-left isolate <br/> RLO right-to-left override <br/> S segment separator <br/> WS white space</p> <h2>CHARACTER CLASSES</h2><p> [...] positive character class <br/> [^...] negative character class <br/> [x-y] range (can be used for hex characters) <br/> [[:xxx:]] positive POSIX named set <br/> [[:^xxx:]] negative POSIX named set</p>
+<p> <br/> alnum alphanumeric <br/> alpha alphabetic <br/> ascii 0-127 <br/> blank space or tab <br/> cntrl control character <br/> digit decimal digit <br/> graph printing, excluding space <br/> lower lower case letter <br/> print printing, including space <br/> punct printing, excluding alphanumeric <br/> space white space <br/> upper upper case letter <br/> word same as \w <br/> xdigit hexadecimal digit</p>
+<p>In PCRE2, POSIX character set names recognize only ASCII characters by default, but some of them use Unicode properties if PCRE2_UCP is set. You can use \Q...\E inside a character class.</p>
+<p>When PCRE2_ALT_EXTENDED_CLASS is set, UTS#18 extended character classes may be used, allowing nested character classes, combined using set operators.</p>
+<p> <br/> [x&amp;&amp;[^y]] UTS#18 extended character class</p>
+<p> <br/> x||y set union (OR) <br/> x&amp;&amp;y set intersection (AND) <br/> x--y set difference (AND NOT) <br/> x~~y set symmetric difference (XOR)</p>
+ <h2>PERL EXTENDED CHARACTER CLASSES</h2><p> (?[...]) Perl extended character class <br/> (?[\p{Thai} &amp; \p{Nd}]) operators; whitespace ignored <br/> (?[(x - y) &amp; z]) parentheses for grouping</p>
+<p> <br/> (?[ [^3] &amp; \p{Nd} ]) [...] is a nested ordinary class <br/> (?[ [:alpha:] - [z] ]) POSIX set is allowed outside [...] <br/> (?[ \d - [3] ]) backslash-escaped set is allowed outside [...] <br/> (?[ !\n &amp; [:ascii:] ]) backslash-escaped character is allowed outside [...] <br/> all other characters or ranges must be enclosed in [...]</p>
+<p> <br/> x|y, x+y set union (OR) <br/> x&amp;y set intersection (AND) <br/> x-y set difference (AND NOT) <br/> x^y set symmetric difference (XOR) <br/> !x set complement (NOT)</p>
+<p>Inside a Perl extended character class, [...] switches mode to be interpreted as an ordinary character class. Outside of a nested [...], the only items permitted are backslash-escapes, POSIX sets, operators, and parentheses. Inside a nested ordinary class, ^ has its usual meaning (inverts the class when used as the first character); outside of a nested class, ^ is the XOR operator.</p> <h2>QUANTIFIERS</h2><p> ? 0 or 1, greedy <br/> ?+ 0 or 1, possessive <br/> ?? 0 or 1, lazy <br/> * 0 or more, greedy <br/> *+ 0 or more, possessive <br/> *? 0 or more, lazy <br/> + 1 or more, greedy <br/> ++ 1 or more, possessive <br/> +? 1 or more, lazy <br/> {n} exactly n <br/> {n,m} at least n, no more than m, greedy <br/> {n,m}+ at least n, no more than m, possessive <br/> {n,m}? at least n, no more than m, lazy <br/> {n,} n or more, greedy <br/> {n,}+ n or more, possessive <br/> {n,}? n or more, lazy <br/> {,m} zero up to m, greedy <br/> {,m}+ zero up to m, possessive <br/> {,m}? zero up to m, lazy</p> <h2>ANCHORS AND SIMPLE ASSERTIONS</h2><p> \b word boundary <br/> \B not a word boundary <br/> ^ start of subject <br/> also after an internal newline in multiline mode <br/> (after any newline if PCRE2_ALT_CIRCUMFLEX is set) <br/> \A start of subject <br/> $ end of subject <br/> also before newline at end of subject <br/> also before internal newline in multiline mode <br/> \Z end of subject <br/> also before newline at end of subject <br/> \z end of subject <br/> \G first matching position in subject</p> <h2>REPORTED MATCH POINT SETTING</h2><p> \K set reported start of match</p>
+<p>From release 10.38 \K is not permitted by default in lookaround assertions, for compatibility with Perl. However, if the PCRE2_EXTRA_ALLOW_LOOKAROUND_BSK option is set, the previous behaviour is re-enabled. When this option is set, \K is honoured in positive assertions, but ignored in negative ones.</p> <h2>ALTERNATION</h2><p> expr|expr|expr...</p> <h2>CAPTURING</h2><p> (...) capture group <br/> (?&lt;name&gt;...) named capture group (Perl) <br/> (?'name'...) named capture group (Perl) <br/> (?P&lt;name&gt;...) named capture group (Python) <br/> (?:...) non-capture group <br/> (?|...) non-capture group; reset group numbers for <br/> capture groups in each alternative</p>
+<p>In non-UTF modes, names may contain underscores and ASCII letters and digits; in UTF modes, any Unicode letters and Unicode decimal digits are permitted. In both cases, a name must not start with a digit.</p> <h2>ATOMIC GROUPS</h2><p> (?&gt;...) atomic non-capture group <br/> (*atomic:...) atomic non-capture group</p> <h2>COMMENT</h2><p> (?#....) comment (not nestable)</p> <h2>OPTION SETTING</h2>
+<p>Changes of these options within a group are automatically cancelled at the end of the group.</p>
+<p> <br/> (?a) all ASCII options <br/> (?aD) restrict \d to ASCII in UCP mode <br/> (?aS) restrict \s to ASCII in UCP mode <br/> (?aW) restrict \w to ASCII in UCP mode <br/> (?aP) restrict all POSIX classes to ASCII in UCP mode <br/> (?aT) restrict POSIX digit classes to ASCII in UCP mode <br/> (?i) caseless <br/> (?J) allow duplicate named groups <br/> (?m) multiline <br/> (?n) no auto capture <br/> (?r) restrict caseless to either ASCII or non-ASCII <br/> (?s) single line (dotall) <br/> (?U) default ungreedy (lazy) <br/> (?x) ignore white space except in classes or \Q...\E <br/> (?xx) as (?x) but also ignore space and tab in classes <br/> (?-...) unset the given option(s) <br/> (?^) unset imnrsx options</p>
+<p>(?aP) implies (?aT) as well, though this has no additional effect. However, it means that (?-aP) also implies (?-aT) and disables all ASCII restrictions for POSIX classes.</p>
+<p>Unsetting x or xx unsets both. Several options may be set at once, and a mixture of setting and unsetting such as (?i-x) is allowed, but there may be only one hyphen. Setting (but no unsetting) is allowed after (?^ for example (?^in). An option setting may appear at the start of a non-capture group, for example (?i:...).</p>
+<p>The following are recognized only at the very start of a pattern or after one of the newline or \R sequences or options with similar syntax. More than one of them may appear. For the first three, d is a decimal number.</p>
+<p> <br/> (*LIMIT_DEPTH=d) set the backtracking limit to d <br/> (*LIMIT_HEAP=d) set the heap size limit to d * 1024 bytes <br/> (*LIMIT_MATCH=d) set the match limit to d <br/> (*CASELESS_RESTRICT) set PCRE2_EXTRA_CASELESS_RESTRICT when matching <br/> (*NOTEMPTY) set PCRE2_NOTEMPTY when matching <br/> (*NOTEMPTY_ATSTART) set PCRE2_NOTEMPTY_ATSTART when matching <br/> (*NO_AUTO_POSSESS) no auto-possessification (PCRE2_NO_AUTO_POSSESS) <br/> (*NO_DOTSTAR_ANCHOR) no .* anchoring (PCRE2_NO_DOTSTAR_ANCHOR) <br/> (*NO_JIT) disable JIT optimization <br/> (*NO_START_OPT) no start-match optimization (PCRE2_NO_START_OPTIMIZE) <br/> (*TURKISH_CASING) set PCRE2_EXTRA_TURKISH_CASING when matching <br/> (*UTF) set appropriate UTF mode for the library in use <br/> (*UCP) set PCRE2_UCP (use Unicode properties for \d etc)</p>
+<p>Note that LIMIT_DEPTH, LIMIT_HEAP, and LIMIT_MATCH can only reduce the value of the limits set by the caller of <b>pcre2_match()</b> or <b>pcre2_dfa_match()</b>, not increase them. LIMIT_RECURSION is an obsolete synonym for LIMIT_DEPTH. The application can lock out the use of (*UTF) and (*UCP) by setting the PCRE2_NEVER_UTF or PCRE2_NEVER_UCP options, respectively, at compile time.</p> <h2>NEWLINE CONVENTION</h2>
+<p>These are recognized only at the very start of the pattern or after option settings with a similar syntax.</p>
+<p> <br/> (*CR) carriage return only <br/> (*LF) linefeed only <br/> (*CRLF) carriage return followed by linefeed <br/> (*ANYCRLF) all three of the above <br/> (*ANY) any Unicode newline sequence <br/> (*NUL) the NUL character (binary zero)</p> <h2>WHAT \R MATCHES</h2>
+<p>These are recognized only at the very start of the pattern or after option setting with a similar syntax.</p>
+<p> <br/> (*BSR_ANYCRLF) CR, LF, or CRLF <br/> (*BSR_UNICODE) any Unicode newline sequence</p> <h2>LOOKAHEAD AND LOOKBEHIND ASSERTIONS</h2><p> (?=...) ) <br/> (*pla:...) ) positive lookahead <br/> (*positive_lookahead:...) )</p>
+<p> <br/> (?!...) ) <br/> (*nla:...) ) negative lookahead <br/> (*negative_lookahead:...) )</p>
+<p> <br/> (?&lt;=...) ) <br/> (*plb:...) ) positive lookbehind <br/> (*positive_lookbehind:...) )</p>
+<p> <br/> (?&lt;!...) ) <br/> (*nlb:...) ) negative lookbehind <br/> (*negative_lookbehind:...) )</p>
+<p>Each top-level branch of a lookbehind must have a limit for the number of characters it matches. If any branch can match a variable number of characters, the maximum for each branch is limited to a value set by the caller of <b>pcre2_compile()</b> or defaulted. The default is set when PCRE2 is built (ultimate default 255). If every branch matches a fixed number of characters, the limit for each branch is 65535 characters.</p> <h2>NON-ATOMIC LOOKAROUND ASSERTIONS</h2>
+<p>These assertions are specific to PCRE2 and are not Perl-compatible.</p>
+<p> <br/> (?*...) ) <br/> (*napla:...) ) synonyms <br/> (*non_atomic_positive_lookahead:...) )</p>
+<p> <br/> (?&lt;*...) ) <br/> (*naplb:...) ) synonyms <br/> (*non_atomic_positive_lookbehind:...) )</p> <h2>SUBSTRING SCAN ASSERTION</h2>
+<p>This feature is not Perl-compatible.</p>
+<p> <br/> (*scan_substring:(grouplist)...) scan captured substring <br/> (*scs:(grouplist)...) scan captured substring</p>
+<p>The comma-separated list may identify groups in any of the following ways:</p>
+<p> <br/> n absolute reference <br/> +n relative reference <br/> -n relative reference <br/> &lt;name&gt; name <br/> 'name' name</p>
+ <h2>SCRIPT RUNS</h2><p> (*script_run:...) ) script run, can be backtracked into <br/> (*sr:...) )</p>
+<p> <br/> (*atomic_script_run:...) ) atomic script run <br/> (*asr:...) )</p> <h2>BACKREFERENCES</h2><p> \n reference by number (can be ambiguous) <br/> \gn reference by number <br/> \g{n} reference by number <br/> \g+n relative reference by number (PCRE2 extension) <br/> \g-n relative reference by number <br/> \g{+n} relative reference by number (PCRE2 extension) <br/> \g{-n} relative reference by number <br/> \k&lt;name&gt; reference by name (Perl) <br/> \k'name' reference by name (Perl) <br/> \g{name} reference by name (Perl) <br/> \k{name} reference by name (.NET) <br/> (?P=name) reference by name (Python)</p> <h2>SUBROUTINE REFERENCES (POSSIBLY RECURSIVE)</h2><p> (?R) recurse whole pattern <br/> (?n) call subroutine by absolute number <br/> (?+n) call subroutine by relative number <br/> (?-n) call subroutine by relative number <br/> (?&amp;name) call subroutine by name (Perl) <br/> (?P&gt;name) call subroutine by name (Python) <br/> \g&lt;name&gt; call subroutine by name (Oniguruma) <br/> \g'name' call subroutine by name (Oniguruma) <br/> \g&lt;n&gt; call subroutine by absolute number (Oniguruma) <br/> \g'n' call subroutine by absolute number (Oniguruma) <br/> \g&lt;+n&gt; call subroutine by relative number (PCRE2 extension) <br/> \g'+n' call subroutine by relative number (PCRE2 extension) <br/> \g&lt;-n&gt; call subroutine by relative number (PCRE2 extension) <br/> \g'-n' call subroutine by relative number (PCRE2 extension)</p> <h2>CONDITIONAL PATTERNS</h2><p> (?(condition)yes-pattern) <br/> (?(condition)yes-pattern|no-pattern)</p>
+<p> <br/> (?(n) absolute reference condition <br/> (?(+n) relative reference condition (PCRE2 extension) <br/> (?(-n) relative reference condition (PCRE2 extension) <br/> (?(&lt;name&gt;) named reference condition (Perl) <br/> (?('name') named reference condition (Perl) <br/> (?(name) named reference condition (PCRE2, deprecated) <br/> (?(R) overall recursion condition <br/> (?(Rn) specific numbered group recursion condition <br/> (?(R&amp;name) specific named group recursion condition <br/> (?(DEFINE) define groups for reference <br/> (?(VERSION[&gt;]=n.m) test PCRE2 version <br/> (?(assert) assertion condition</p>
+<p>Note the ambiguity of (?(R) and (?(Rn) which might be named reference conditions or recursion tests. Such a condition is interpreted as a reference condition if the relevant named group exists.</p> <h2>BACKTRACKING CONTROL</h2>
+<p>All backtracking control verbs may be in the form (*VERB:NAME). For (*MARK) the name is mandatory, for the others it is optional. (*SKIP) changes its behaviour if :NAME is present. The others just set a name for passing back to the caller, but this is not a name that (*SKIP) can see. The following act immediately they are reached:</p>
+<p> <br/> (*ACCEPT) force successful match <br/> (*FAIL) force backtrack; synonym (*F) <br/> (*MARK:NAME) set name to be passed back; synonym (*:NAME)</p>
+<p>The following act only when a subsequent match failure causes a backtrack to reach them. They all force a match failure, but they differ in what happens afterwards. Those that advance the start-of-match point do so only if the pattern is not anchored.</p>
+<p> <br/> (*COMMIT) overall failure, no advance of starting point <br/> (*PRUNE) advance to next starting character <br/> (*SKIP) advance to current matching position <br/> (*SKIP:NAME) advance to position corresponding to an earlier <br/> (*MARK:NAME); if not found, the (*SKIP) is ignored <br/> (*THEN) local failure, backtrack to next alternation</p>
+<p>The effect of one of these verbs in a group called as a subroutine is confined to the subroutine call.</p> <h2>CALLOUTS</h2><p> (?C) callout (assumed number 0) <br/> (?Cn) callout with numerical data n <br/> (?C&quot;text&quot;) callout with string data</p>
+<p>The allowed string delimiters are ` ' &quot; ^ % # $ (which are the same for the start and the end), and the starting delimiter { matched with the ending delimiter }. To encode the ending delimiter within the string, double it.</p> <h2>REPLACEMENT STRINGS</h2>
+<p>If the PCRE2_SUBSTITUTE_LITERAL option is set, a replacement string for <b>pcre2_substitute()</b> is not interpreted. Otherwise, by default, the only special character is the dollar character in one of the following forms:</p>
+<p> <br/> $$ insert a dollar character <br/> $n or ${n} insert the contents of group <i>n</i> <br/> $&lt;name&gt; insert the contents of named group <br/> $0 or $&amp; insert the entire matched substring <br/> $` insert the substring that precedes the match <br/> $' insert the substring that follows the match <br/> $_ insert the entire input string <br/> $*MARK or ${*MARK} insert a control verb name</p>
+<p>For ${n}, n can be a name or a number. If PCRE2_SUBSTITUTE_EXTENDED is set, there is additional interpretation:</p>
+<p>1. Backslash is an escape character, and the forms described in &quot;ESCAPED CHARACTERS&quot; above are recognized. Also:</p>
+<p> <br/> \Q...\E can be used to suppress interpretation <br/> \l force the next character to lower case <br/> \u force the next character to upper case <br/> \L force subsequent characters to lower case <br/> \U force subsequent characters to upper case <br/> \u\L force next character to upper case, then all lower <br/> \l\U force next character to lower case, then all upper <br/> \E end \L or \U case forcing <br/> \b backspace character (note: as in character class in pattern) <br/> \v vertical tab character (note: not the same as in a pattern)</p>
+<p>2. The Python form \g&lt;n&gt;, where the angle brackets are part of the syntax and <i>n</i> is either a group name or a number, is recognized as an alternative way of inserting the contents of a group, for example \g&lt;3&gt;.</p>
+<p>3. Capture substitution supports the following additional forms:</p>
+<p> <br/> ${n:-string} default for unset group <br/> ${n:+string1:string2} values for set/unset group</p>
+<p>The substitution strings themselves are expanded. Backslash can be used to escape colons and closing curly brackets.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/3-pcre2pattern/">pcre2pattern</a></b>(3), <b><a href="/docs/linux/man/3-pcre2api/">pcre2api</a></b>(3), <b><a href="/docs/linux/man/3-pcre2callout/">pcre2callout</a></b>(3), <b><a href="/docs/linux/man/3-pcre2matching/">pcre2matching</a></b>(3), <b><a href="/docs/linux/man/3-pcre2/">pcre2</a></b>(3).</p> <h2>AUTHOR</h2>
+<pre>Philip Hazel
+Retired from University Computing Service
+Cambridge, England.</pre> <h2>REVISION</h2>
+<pre>Last updated: 27 November 2024
+Copyright (c) 1997-2024 University of Cambridge.</pre>

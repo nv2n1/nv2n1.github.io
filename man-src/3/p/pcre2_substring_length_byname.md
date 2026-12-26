@@ -8,18 +8,11 @@ url: "/docs/linux/man/3-pcre2_substring_length_byname/"
 description: "PCRE2 – Perl-compatible regular expressions (revised API)"
 ---
 
-<p>PCRE2 &#8211; Perl-compatible regular expressions (revised API) </p>
-
-<p> <code>#include &lt;pcre2.h&gt;</code> </p>
-<pre><code>
- int pcre2_substring_length_byname(pcre2_match_data *  match_data ,
-   PCRE2_SPTR  name , PCRE2_SIZE * length );
-</code></pre>
-<h2>DESCRIPTION</h2>
-<p>This function returns the length of a matched substring, identified by name. The arguments are: </p>
-<p> <br/>
-&nbsp;&nbsp;<i>match_data</i>&nbsp;&nbsp;&nbsp;The match data block for the match <br/>
-&nbsp;&nbsp;<i>name</i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The substring name <br/>
-&nbsp;&nbsp;<i>length</i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Where to return the length </p>
-<p>The yield is zero on success, or an error code if the substring is not found. </p>
-<p>There is a complete description of the PCRE2 native API in the <code>pcre2api</code> page and a description of the POSIX API in the <code>pcre2posix</code> page. </p>
+<p>PCRE2 – Perl-compatible regular expressions (revised API)</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;pcre2.h&gt;
+int pcre2_substring_length_byname(pcre2_match_data *match_data,
+  PCRE2_SPTR name, PCRE2_SIZE *length);</code></pre><h2>DESCRIPTION</h2>
+<p>This function returns the length of a matched substring, identified by name. The arguments are:</p>
+<p> <br/> <i>match_data</i> The match data block for the match <br/> <i>name</i> The substring name <br/> <i>length</i> Where to return the length</p>
+<p>The yield is zero on success, or an error code if the substring is not found.</p>
+<p>There is a complete description of the PCRE2 native API in the <b>pcre2api</b> page and a description of the POSIX API in the <b>pcre2posix</b> page.</p>
