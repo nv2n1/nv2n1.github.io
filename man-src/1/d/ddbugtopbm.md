@@ -8,30 +8,38 @@ url: "/docs/linux/man/1-ddbugtopbm/"
 description: "ddbugtopbm – convert Diddle or DiddleBug sketches to PBM files"
 ---
 
-<p> ddbugtopbm &#8211; convert Diddle or DiddleBug sketches to PBM files </p>
-<h2>SYNOPSIS</h2>
-<p> <code>ddbugtopbm</code> </p>
-<h2>EXAMPLES</h2>
-<pre>
-<code>ddbugtopbm &lt;/path/to/palm/backup/dir/DiddleBugDB.pdb</code>
-<code>ddbugtopbm &lt;/path/to/palm/backup/dir/DiddleDB.pdb</code>
-<code>ddbugtopbm &lt;/path/to/palm/backup/dir/DiddleIDB.pdb</code>
+<p>ddbugtopbm – convert Diddle or DiddleBug sketches to PBM files</p>
+ <h2>SYNOPSIS</h2>
+<pre><code>ddbugtopbm</code></pre><h2>EXAMPLES</h2>
+<pre><b>ddbugtopbm &lt;/path/to/palm/backup/dir/DiddleBugDB.pdb</b>
+<b>ddbugtopbm &lt;/path/to/palm/backup/dir/DiddleDB.pdb</b>
+<b>ddbugtopbm &lt;/path/to/palm/backup/dir/DiddleIDB.pdb</b>
 </pre>
-<h2>DESCRIPTION</h2>
-<p> This program is part of <code><a href="/docs/linux/man/1-netpbm/">Netpbm</a></code>(1) </p>
-<p> <code>ddbugtopbm</code> converts all sketches present in a database used by the PalmOS programs <code>Diddle</code> or <code>DiddleBug</code> into appropriately-named PBM files. The backup copy of DiddleBug&#8217;s database you should use as this program&#8217;s input is usually called <code>DiddleBugDB.pdb</code>. Or if you use the original Diddle, it has two separate DBs &#8211; <code>DiddleDB.pdb</code>, containing unnamed `scratch&#8217; sketches, and <code>DiddleIDB.pdb</code>, containing the saved (and named) sketches which are listed by its `index&#8217; option. You can feed this program any of these three on standard input. </p>
-<h2>USING THE PROGRAM</h2>
-<p> I recommend you <i>not</i> run <code>ddbugtopbm</code> from your Palm backup directory, i.e. don&#8217;t run it from the directory the DB will normally be in. Instead, run it from some other directory (perhaps you could make a directory purely to hold the PBM files, just to keep things simple) and use an absolute or relative path to the DB. </p>
-<p> The filenames used for the output PBMs are based on the names given to each sketch; if you have an unnamed sketch, it&#8217;s given a name along the lines of <code>sketch-0123.pbm</code>. </p>
-<p> While the named sketches will overwrite any existing PBM file with the same name, the unnamed ones won&#8217;t &#8211; they&#8217;ll just try using another filename. (I think this is probably the right approach, as you can&#8217;t really tell the unnamed sketches apart.) </p>
-<h2>LIMITATIONS</h2>
-<p> The DiddleBug DB reader is only known to work with DBs from DiddleBug version 2.50. But it should probably work on later versions, and I think it&#8217;ll work on DBs from version 2.15 as well. </p>
-<p> It might fall over if fed an empty database, and doesn&#8217;t do much (if any) checking of the input. </p>
-<h2>AUTHOR</h2>
-<p> Russell Marks (<i>rus [at] svgalib.org</i>). </p>
-<p> Mitch Blevins&#8217;s decompression code is directly from DiddleBug itself, which like ddbugtopbm is distributed under the terms of the GNU GPL. </p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-palmtopnm/">palmtopnm</a></code>(1) , <code>pbm</code>(1) </p>
-<p> Jens-Chr. Heyer&#8217;s `didcon&#8217; script does something similar. </p>
-<h2>HISTORY</h2>
-<p> <code>ddbugtopbm</code> was new in Netpbm 10.18 (August 2003). It was written and independently distributed in August 2002. </p>
+
+ <h2>DESCRIPTION</h2>
+<p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
+<p><b>ddbugtopbm</b> converts all sketches present in a database used by the PalmOS programs <b>Diddle</b> or <b>DiddleBug</b> into appropriately-named PBM files. The backup copy of DiddleBug's database you should use as this program's input is usually called <b>DiddleBugDB.pdb</b>. Or if you use the original Diddle, it has two separate DBs - <b>DiddleDB.pdb</b>, containing unnamed `scratch' sketches, and <b>DiddleIDB.pdb</b>, containing the saved (and named) sketches which are listed by its `index' option. You can feed this program any of these three on standard input.</p>
+ <h2>OPTIONS</h2>
+<p>There are no command line options defined specifically for <b>ddbugtopbm</b>, but it recognizes the options common to all programs based on libnetpbm (See <a href="index.html#commonoptions"> <br/> Common Options</a> .)</p>
+ <h2>USING THE PROGRAM</h2>
+<p>I recommend you <i>not</i> run <b>ddbugtopbm</b> from your Palm backup directory, i.e. don't run it from the directory the DB will normally be in. Instead, run it from some other directory (perhaps you could make a directory purely to hold the PBM files, just to keep things simple) and use an absolute or relative path to the DB.</p>
+<p>The filenames used for the output PBMs are based on the names given to each sketch; if you have an unnamed sketch, it's given a name along the lines of <b>sketch-0123.pbm</b>.</p>
+<p>While the named sketches will overwrite any existing PBM file with the same name, the unnamed ones won't - they'll just try using another filename. (I think this is probably the right approach, as you can't really tell the unnamed sketches apart.)</p>
+
+ <h2>LIMITATIONS</h2>
+<p>The DiddleBug DB reader is only known to work with DBs from DiddleBug version 2.50. But it should probably work on later versions, and I think it'll work on DBs from version 2.15 as well.</p>
+<p>It might fall over if fed an empty database, and doesn't do much (if any) checking of the input.</p>
+
+ <h2>AUTHOR</h2>
+<p>Russell Marks (<i>rus@svgalib.org</i>).</p>
+<p>Mitch Blevins's decompression code is directly from DiddleBug itself, which like ddbugtopbm is distributed under the terms of the GNU GPL.</p>
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-palmtopnm/">palmtopnm</a></b>(1), <b>pbm</b>(1)</p>
+<p>Jens-Chr. Heyer's `didcon' script does something similar.</p>
+ <h2>HISTORY</h2>
+<p><b>ddbugtopbm</b> was new in Netpbm 10.18 (August 2003). It was written and independently distributed in August 2002.</p> <h2>DOCUMENT SOURCE</h2>
+<p>This manual page was generated by the Netpbm tool 'makeman' from HTML source. The master documentation is at</p>
+<dl> 
+ 
+<dd><b>http://netpbm.sourceforge.net/doc/ddbugtopbm.html</b></dd>
+</dl>

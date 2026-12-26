@@ -1402,7 +1402,7 @@
 {"id": 292409, "section": "1", "name": "cmp", "url": "/docs/linux/man/1-cmp/", "title": "cmp(1)", "description": "cmp – compare two files byte by byte"}
 {"id": 292410, "section": "1", "name": "cmsutil", "url": "/docs/linux/man/1-cmsutil/", "title": "cmsutil(1)", "description": "cmsutil – Performs basic cryptograpic operations, such as encryption and decryption, on Cryptographic Message Syntax (CMS) messages."}
 {"id": 292411, "section": "1", "name": "cmunipack", "url": "/docs/linux/man/1-cmunipack/", "title": "cmunipack(1)", "description": "cmunipack – CCD astrophotometry software package"}
-{"id": 292412, "section": "1", "name": "cmuwmtopbm", "url": "/docs/linux/man/1-cmuwmtopbm/", "title": "cmuwmtopbm(1)", "description": "cmuwmtopbm – convert a CMU window manager bitmap into a portable bitmap"}
+{"id": 292412, "section": "1", "name": "cmuwmtopbm", "url": "/docs/linux/man/1-cmuwmtopbm/", "title": "cmuwmtopbm(1)", "description": "cmuwmtopbm – convert a CMU window manager bitmap into a PBM image"}
 {"id": 292413, "section": "1", "name": "cmx2raw", "url": "/docs/linux/man/1-cmx2raw/", "title": "cmx2raw(1)", "description": "Usage: – debug the conversion library"}
 {"id": 292414, "section": "1", "name": "cmx2text", "url": "/docs/linux/man/1-cmx2text/", "title": "cmx2text(1)", "description": "Usage: – convert Corel Presentation Exchange file into plain text"}
 {"id": 292415, "section": "1", "name": "cmx2xhtml", "url": "/docs/linux/man/1-cmx2xhtml/", "title": "cmx2xhtml(1)", "description": "Usage: – convert Corel Presentation Exchange file into HTML"}
@@ -1435,7 +1435,7 @@
 {"id": 292442, "section": "1", "name": "column", "url": "/docs/linux/man/1-column/", "title": "column(1)", "description": "column – columnate lists"}
 {"id": 292443, "section": "1", "name": "columns", "url": "/docs/linux/man/1-columns/", "title": "columns(1)", "description": "columns – Columnize Input Text"}
 {"id": 292444, "section": "1", "name": "combine", "url": "/docs/linux/man/1-combine/", "title": "combine(1)", "description": "combine – combine sets of lines from two files using boolean operations"}
-{"id": 292445, "section": "1", "name": "combine_tessdata", "url": "/docs/linux/man/1-combine_tessdata/", "title": "combine_tessdata(1)", "description": "combine_tessdata – combine/extract/overwrite Tesseract data"}
+{"id": 292445, "section": "1", "name": "combine_tessdata", "url": "/docs/linux/man/1-combine_tessdata/", "title": "combine_tessdata(1)", "description": "combine_tessdata – combine/extract/overwrite/list/compact Tesseract data"}
 {"id": 292446, "section": "1", "name": "combined_log_format_to_db", "url": "/docs/linux/man/1-combined_log_format_to_db/", "title": "combined_log_format_to_db(1)", "description": "combined_log_format_to_db – convert Apache Combined Log Format to Fsdb"}
 {"id": 292447, "section": "1", "name": "combinediff", "url": "/docs/linux/man/1-combinediff/", "title": "combinediff(1)", "description": "combinediff – create a cumulative unified patch from two incremental patches"}
 {"id": 292448, "section": "1", "name": "comm", "url": "/docs/linux/man/1-comm/", "title": "comm(1)", "description": "comm – compare two sorted files line by line"}
@@ -1747,9 +1747,9 @@
 {"id": 292754, "section": "1", "name": "daily_cleanup", "url": "/docs/linux/man/1-daily_cleanup/", "title": "daily_cleanup(1)", "description": "daily_cleanup.py – Database clean-up for the Django Web framework"}
 {"id": 292755, "section": "1", "name": "dapltest", "url": "/docs/linux/man/1-dapltest/", "title": "dapltest(1)", "description": "dapltest – test for the Direct Access Programming Library (DAPL)"}
 {"id": 292756, "section": "1", "name": "dapltest1", "url": "/docs/linux/man/1-dapltest1/", "title": "dapltest1(1)", "description": "dapltest – test for the Direct Access Programming Library (DAPL)"}
-{"id": 292757, "section": "1", "name": "dar", "url": "/docs/linux/man/1-dar/", "title": "dar(1)", "description": "dar – creates, tests, lists, extracts, compares, merges, isolates dar archives"}
+{"id": 292757, "section": "1", "name": "dar", "url": "/docs/linux/man/1-dar/", "title": "dar(1)", "description": "dar – creates, tests, lists, extracts, compares, merges, isolates, repairs dar archives"}
 {"id": 292758, "section": "1", "name": "dar_cp", "url": "/docs/linux/man/1-dar_cp/", "title": "dar_cp(1)", "description": "dar_cp – 'cp' clone command that is able to copy data located after an I/O error"}
-{"id": 292759, "section": "1", "name": "dar_manager", "url": "/docs/linux/man/1-dar_manager/", "title": "dar_manager(1)", "description": "dar_manager – compiles several archives contents in a database to ease file restoration"}
+{"id": 292759, "section": "1", "name": "dar_manager", "url": "/docs/linux/man/1-dar_manager/", "title": "dar_manager(1)", "description": "dar_manager – compiles several backup contents into a database to ease file restoration"}
 {"id": 292760, "section": "1", "name": "dar_slave", "url": "/docs/linux/man/1-dar_slave/", "title": "dar_slave(1)", "description": "dar_slave – disk archive slave for remote access to a dar archive"}
 {"id": 292761, "section": "1", "name": "dar_split", "url": "/docs/linux/man/1-dar_split/", "title": "dar_split(1)", "description": "dar_split – dar helper to split an archive over several tapes"}
 {"id": 292762, "section": "1", "name": "dar_xform", "url": "/docs/linux/man/1-dar_xform/", "title": "dar_xform(1)", "description": "dar_xform – disk archive \"re-slicer\""}
@@ -2764,7 +2764,7 @@
 {"id": 293771, "section": "1", "name": "epydocgui", "url": "/docs/linux/man/1-epydocgui/", "title": "epydocgui(1)", "description": "epydocgui – graphical interface to epydoc"}
 {"id": 293772, "section": "1", "name": "epylint-3-4", "url": "/docs/linux/man/1-epylint-3-4/", "title": "epylint-3-4(1)", "description": "epylint – Emacs and Flymake compatible Pylint"}
 {"id": 293773, "section": "1", "name": "eqn", "url": "/docs/linux/man/1-eqn/", "title": "eqn(1)", "description": "eqn – format equations for troff or MathML"}
-{"id": 293774, "section": "1", "name": "eqn2graph", "url": "/docs/linux/man/1-eqn2graph/", "title": "eqn2graph(1)", "description": "eqn2graph – convert an EQN equation into a cropped image"}
+{"id": 293774, "section": "1", "name": "eqn2graph", "url": "/docs/linux/man/1-eqn2graph/", "title": "eqn2graph(1)", "description": "eqn2graph – convert an eqn equation into a cropped image"}
 {"id": 293775, "section": "1", "name": "eqntott", "url": "/docs/linux/man/1-eqntott/", "title": "eqntott(1)", "description": "eqntott – generate truth table from Boolean equations"}
 {"id": 293776, "section": "1", "name": "erancid", "url": "/docs/linux/man/1-erancid/", "title": "erancid(1)", "description": "rancid – Cisco configuration filter"}
 {"id": 293777, "section": "1", "name": "erb", "url": "/docs/linux/man/1-erb/", "title": "erb(1)", "description": "erb – Ruby Templating"}
@@ -3202,7 +3202,7 @@
 {"id": 294212, "section": "1", "name": "extractres", "url": "/docs/linux/man/1-extractres/", "title": "extractres(1)", "description": "extractres – filter to extract resources from a PostScript document"}
 {"id": 294213, "section": "1", "name": "extresso", "url": "/docs/linux/man/1-extresso/", "title": "extresso(1)", "description": "extresso – wrapper for wrestool and icotool"}
 {"id": 294214, "section": "1", "name": "eyed3", "url": "/docs/linux/man/1-eyed3/", "title": "eyed3(1)", "description": "eyeD3 – displays and manipulates id3-tags on mp3 files"}
-{"id": 294215, "section": "1", "name": "eyuvtoppm", "url": "/docs/linux/man/1-eyuvtoppm/", "title": "eyuvtoppm(1)", "description": "eyuvtoppm – convert a Berkeley YUV file to a portable pixmap file"}
+{"id": 294215, "section": "1", "name": "eyuvtoppm", "url": "/docs/linux/man/1-eyuvtoppm/", "title": "eyuvtoppm(1)", "description": "eyuvtoppm – convert a Berkeley YUV file to a PPM file"}
 {"id": 294216, "section": "1", "name": "ezstream-file", "url": "/docs/linux/man/1-ezstream-file/", "title": "ezstream-file(1)", "description": "ezstream-file.sh – script to stream files from the command line"}
 {"id": 294217, "section": "1", "name": "ezstream-file-sh", "url": "/docs/linux/man/1-ezstream-file-sh/", "title": "ezstream-file-sh(1)", "description": "ezstream-file.sh – script to stream files from the command line"}
 {"id": 294218, "section": "1", "name": "ezstream", "url": "/docs/linux/man/1-ezstream/", "title": "ezstream(1)", "description": "ezstream – source client for Icecast with external de-/encoder support"}
@@ -3248,7 +3248,7 @@
 {"id": 294259, "section": "1", "name": "fax", "url": "/docs/linux/man/1-fax/", "title": "fax(1)", "description": "fax – make, send, receive, view or print a fax"}
 {"id": 294260, "section": "1", "name": "fax2ps", "url": "/docs/linux/man/1-fax2ps/", "title": "fax2ps(1)", "description": "fax2ps – convert a TIFF facsimile to compressed PostScript™"}
 {"id": 294261, "section": "1", "name": "fax2tiff", "url": "/docs/linux/man/1-fax2tiff/", "title": "fax2tiff(1)", "description": "fax2tiff – create a TIFF Class F fax file from raw fax data"}
-{"id": 294262, "section": "1", "name": "faxformat", "url": "/docs/linux/man/1-faxformat/", "title": "faxformat(1)", "description": ""}
+{"id": 294262, "section": "1", "name": "faxformat", "url": "/docs/linux/man/1-faxformat/", "title": "faxformat(1)", "description": "This page, part of the Netpbm user's guide(1), describes FAX formats in relation to Netpbm facilities."}
 {"id": 294263, "section": "1", "name": "faxq", "url": "/docs/linux/man/1-faxq/", "title": "faxq(1)", "description": "faxq – display fax jobs queued by"}
 {"id": 294264, "section": "1", "name": "faxrm", "url": "/docs/linux/man/1-faxrm/", "title": "faxrm(1)", "description": "faxrm – remove fax jobs queued by"}
 {"id": 294265, "section": "1", "name": "faxrunq", "url": "/docs/linux/man/1-faxrunq/", "title": "faxrunq(1)", "description": "faxrunq – send fax jobs queued by"}

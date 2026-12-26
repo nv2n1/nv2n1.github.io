@@ -8,25 +8,14 @@ url: "/docs/linux/man/1-dehtmldiff/"
 description: "dehtmldiff – get usable diff from an HTML page"
 ---
 
-<p> dehtmldiff &#8211; get usable diff from an HTML page </p>
-<h2>SYNOPSIS</h2>
-<dl>
-<dt> <code>dehtmldiff</code> [<i>file</i>&#8230;]</dt>
-<dt> <code>dehtmldiff</code> {[--help] | [--version]}</dt></dl>
-<h2>DESCRIPTION</h2>
-<p> <code>dehtmldiff</code></p>
-<dd>creates usable diff files from HTML pages. This is useful in the scenario where a patch has been posted to a mailing list viewable via a web page. </dd>
-<p> The corrected diff is sent to standard output. Note that you will probably need to use the <code>-l</code> option when applying the patch, in order to ignore any whitespace differences there may be.</p>
-<h2>OPTIONS</h2>
-<p> <code>--help</code></p>
-<dl>
-<dd> Display a short usage message.</dd></dl>
-<p> <code>--version</code></p>
-<dl>
-<dd> Display the version number of dehtmldiff.</dd></dl>
-<h2>LIMITATIONS</h2>
-<p> The way this command works is fairly primitive; it boils down to some simple text replacements, followed by an <code>unwrapdiff</code> pass. As a result, all of the limitations that apply to <code>unwrapdiff</code> also apply to <code>dehtmldiff</code>.</p>
-<h2>AUTHOR</h2>
-<p> <code>Tim Waugh</code> &lt;twaugh [at] redhat.com&gt;</p>
-<dl>
-<dd> Package maintainer</dd></dl>
+<p>dehtmldiff – get usable diff from an HTML page</p> <h2>SYNOPSIS</h2>
+<p>dehtmldiff [file...]</p><p>dehtmldiff {[--help] | [--version]}</p><h2>DESCRIPTION</h2>
+<p><b>dehtmldiff</b> creates usable diff files from HTML pages. This is useful in the scenario where a patch has been posted to a mailing list viewable via a web page.</p>
+<p>The corrected diff is sent to standard output. Note that you will probably need to use the <b>-l</b> option when applying the patch, in order to ignore any whitespace differences there may be.</p> <h2>OPTIONS</h2>
+<p><b>--help</b></p>
+<p>Display a short usage message.</p>
+<p><b>--version</b></p>
+<p>Display the version number of dehtmldiff.</p> <h2>LIMITATIONS</h2>
+<p>The way this command works is fairly primitive; it boils down to some simple text replacements, followed by an <b>unwrapdiff</b> pass. As a result, all of the limitations that apply to <b>unwrapdiff</b> also apply to <b>dehtmldiff</b>.</p> <h2>AUTHOR</h2>
+<p><b>Tim Waugh</b> &lt;twaugh@redhat.com&gt;</p>
+<p>Package maintainer</p>
