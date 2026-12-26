@@ -7,38 +7,25 @@ url: "/docs/linux/man/8-iw/"
 description: "iw – show / manipulate wireless devices and their configuration"
 ---
 
-<p>iw &#8211; show / manipulate wireless devices and their configuration</p>
-<h2>Synopsis</h2>
-<pre><code>iw
-[ OPTIONS ] {
-    help [
-    command ]
-    |
-    OBJECT COMMAND }
-OBJECT := {
-    dev | phy | reg }
-OPTIONS := { --version | --debug }
-</code></pre>
-<h2>Options</h2>
-<dl>
-<dt><code> --version</code></dt>
-<dd>print version information and exit. </dd>
-<dt><code> --debug</code></dt>
-<dd>enable netlink message debugging. </dd>
-</dl>
-<h2>Iw &#8211; Command Syntax</h2>
-<h3><i>OBJECT</i></h3>
-<dl>
-<dt><code>dev &lt;interface name&gt;</code></dt>
-<dd>&#8211; network interface. </dd>
-<dt><code>phy &lt;phy name&gt;</code></dt>
-<dd>&#8211; wireless hardware device (by name).</dd>
-<dt><code>phy#&lt;phy index&gt;</code></dt>
-<dd>&#8211; wireless hardware device (by index). </dd>
-<dt><code>reg</code></dt>
-<dd>&#8211; regulatory agent. </dd>
-</dl>
-<h3><i>COMMAND</i></h3>
-<p>Specifies the action to perform on the object. The set of possible actions depends on the object type. <code>iw help</code> will print all supported commands, while <code>iw help command</code> will print the help for all matching commands.</p>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/8-ip/">ip</a></code>(8), <code><a href="/docs/linux/man/8-crda/">crda</a></code>(8), <code><a href="/docs/linux/man/8-regdbdump/">regdbdump</a></code>(8), <code><a href="/docs/linux/man/5-regulatory-bin/">regulatory.bin</a></code>(5) <code><a rel="nofollow" href="http://wireless.kernel.org/en/users/Documentation/iw">http://wireless.kernel.org/en/users/Documentation/iw</a></code> </p>
+<p>iw – show / manipulate wireless devices and their configuration</p> <h2>SYNOPSIS</h2>
+<p>iw [ OPTIONS ] { help [ command ] | OBJECT COMMAND }</p><p>OBJECT := { dev | phy | reg }</p><p>OPTIONS := { --version | --debug }</p><h2>OPTIONS</h2>
+<dl> 
+<dt><b> --version</b></dt> 
+<dd>print version information and exit.  </dd> 
+<dt><b> --debug</b></dt> 
+<dd>enable netlink message debugging.  </dd>
+</dl> <h2>IW - COMMAND SYNTAX</h2> <h3><i>OBJECT</i></h3>
+<dl> 
+<dt><b>dev &lt;interface name&gt;</b></dt> 
+<dd>- network interface.  </dd> 
+<dt><b>phy &lt;phy name&gt;</b></dt> 
+<dd>- wireless hardware device (by name).</dd> 
+<dt><b>phy#&lt;phy index&gt;</b></dt> 
+<dd>- wireless hardware device (by index).  </dd> 
+<dt><b>reg</b></dt> 
+<dd>- regulatory agent.  </dd>
+</dl> <h3><i>COMMAND</i></h3>
+<p>Specifies the action to perform on the object. The set of possible actions depends on the object type. <b>iw help</b> will print all supported commands, while <b>iw help command</b> will print the help for all matching commands.</p>
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/8-ip/">ip</a></b>(8), <b><a href="/docs/linux/man/8-crda/">crda</a></b>(8), <b><a href="/docs/linux/man/8-regdbdump/">regdbdump</a></b>(8), <b><a href="/docs/linux/man/5-regulatory-bin/">regulatory.bin</a></b>(5).</p>
+<p><a href="https://wireless.wiki.kernel.org/en/users/Documentation/iw">Documentation at kernel wiki</a>.</p>

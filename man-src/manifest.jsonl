@@ -51027,7 +51027,7 @@
 {"id": 345926, "section": "8", "name": "lsof", "url": "/docs/linux/man/8-lsof/", "title": "lsof(8)", "description": "lsof – list open files"}
 {"id": 345927, "section": "8", "name": "lspci", "url": "/docs/linux/man/8-lspci/", "title": "lspci(8)", "description": "lspci – list all PCI devices"}
 {"id": 345928, "section": "8", "name": "lspcmcia", "url": "/docs/linux/man/8-lspcmcia/", "title": "lspcmcia(8)", "description": "pccardctl – PCMCIA card control utility lspcmcia – display extended PCMCIA debugging information"}
-{"id": 345929, "section": "8", "name": "lsscsi", "url": "/docs/linux/man/8-lsscsi/", "title": "lsscsi(8)", "description": "lsscsi – list SCSI devices (or hosts) and their attributes"}
+{"id": 345929, "section": "8", "name": "lsscsi", "url": "/docs/linux/man/8-lsscsi/", "title": "lsscsi(8)", "description": "lsscsi – list SCSI devices (or hosts), list NVMe devices"}
 {"id": 345930, "section": "8", "name": "lsusb", "url": "/docs/linux/man/8-lsusb/", "title": "lsusb(8)", "description": "lsusb – list USB devices"}
 {"id": 345931, "section": "8", "name": "lttng-relayd", "url": "/docs/linux/man/8-lttng-relayd/", "title": "lttng-relayd(8)", "description": "lttng-relayd — LTTng remote trace collection daemon"}
 {"id": 345932, "section": "8", "name": "lttng-sessiond", "url": "/docs/linux/man/8-lttng-sessiond/", "title": "lttng-sessiond(8)", "description": "lttng-sessiond — LTTng 2.x central tracing registry session daemon."}
@@ -51194,7 +51194,7 @@
 {"id": 346093, "section": "8", "name": "mkreiserfs", "url": "/docs/linux/man/8-mkreiserfs/", "title": "mkreiserfs(8)", "description": "mkreiserfs – The create tool for the Linux ReiserFS filesystem."}
 {"id": 346094, "section": "8", "name": "mksmbpasswd", "url": "/docs/linux/man/8-mksmbpasswd/", "title": "mksmbpasswd(8)", "description": "mksmbpasswd – formats a /etc/passwd entry for a smbpasswd file"}
 {"id": 346095, "section": "8", "name": "mkswap", "url": "/docs/linux/man/8-mkswap/", "title": "mkswap(8)", "description": "mkswap – set up a Linux swap area"}
-{"id": 346096, "section": "8", "name": "mkudffs", "url": "/docs/linux/man/8-mkudffs/", "title": "mkudffs(8)", "description": "mkudffs – create an UDF filesystem"}
+{"id": 346096, "section": "8", "name": "mkudffs", "url": "/docs/linux/man/8-mkudffs/", "title": "mkudffs(8)", "description": "mkudffs – create a UDF filesystem"}
 {"id": 346097, "section": "8", "name": "mkzonedb", "url": "/docs/linux/man/8-mkzonedb/", "title": "mkzonedb(8)", "description": "mkzonedb – Utility create a zone file for isdnlog"}
 {"id": 346098, "section": "8", "name": "mmcli", "url": "/docs/linux/man/8-mmcli/", "title": "mmcli(8)", "description": "mmcli – Control and monitor the ModemManager"}
 {"id": 346099, "section": "8", "name": "mock_build_selinux", "url": "/docs/linux/man/8-mock_build_selinux/", "title": "mock_build_selinux(8)", "description": "mock_build_selinux – Security Enhanced Linux Policy for the mock_build processes"}
@@ -51242,7 +51242,7 @@
 {"id": 346141, "section": "8", "name": "mozilla_plugin_selinux", "url": "/docs/linux/man/8-mozilla_plugin_selinux/", "title": "mozilla_plugin_selinux(8)", "description": "mozilla_plugin_selinux – Security Enhanced Linux Policy for the mozilla_plugin processes"}
 {"id": 346142, "section": "8", "name": "mozilla_selinux", "url": "/docs/linux/man/8-mozilla_selinux/", "title": "mozilla_selinux(8)", "description": "mozilla_selinux – Security Enhanced Linux Policy for the mozilla processes"}
 {"id": 346143, "section": "8", "name": "mpathconf", "url": "/docs/linux/man/8-mpathconf/", "title": "mpathconf(8)", "description": "mpathconf – A tool for configuring device-mapper-multipath"}
-{"id": 346144, "section": "8", "name": "mpathpersist", "url": "/docs/linux/man/8-mpathpersist/", "title": "mpathpersist(8)", "description": "mpathpersist"}
+{"id": 346144, "section": "8", "name": "mpathpersist", "url": "/docs/linux/man/8-mpathpersist/", "title": "mpathpersist(8)", "description": "mpathpersist – Manages SCSI persistent reservations on dm multipath devices."}
 {"id": 346145, "section": "8", "name": "mpcd", "url": "/docs/linux/man/8-mpcd/", "title": "mpcd(8)", "description": "mpcd – ATM MPOA (Multi-Protocol Over ATM) client daemon"}
 {"id": 346146, "section": "8", "name": "mpd_selinux", "url": "/docs/linux/man/8-mpd_selinux/", "title": "mpd_selinux(8)", "description": "mpd_selinux – Security Enhanced Linux Policy for the mpd processes"}
 {"id": 346147, "section": "8", "name": "mplayer_selinux", "url": "/docs/linux/man/8-mplayer_selinux/", "title": "mplayer_selinux(8)", "description": "mplayer_selinux – Security Enhanced Linux Policy for the mplayer processes"}
@@ -51252,8 +51252,8 @@
 {"id": 346151, "section": "8", "name": "msgsnarf", "url": "/docs/linux/man/8-msgsnarf/", "title": "msgsnarf(8)", "description": "msgsnarf – sniff chat messages"}
 {"id": 346152, "section": "8", "name": "mtr-packet", "url": "/docs/linux/man/8-mtr-packet/", "title": "mtr-packet(8)", "description": "mtr-packet – send and receive network probes"}
 {"id": 346153, "section": "8", "name": "mtr", "url": "/docs/linux/man/8-mtr/", "title": "mtr(8)", "description": "mtr – a network diagnostic tool"}
-{"id": 346154, "section": "8", "name": "multipath", "url": "/docs/linux/man/8-multipath/", "title": "multipath(8)", "description": "multipath – Device mapper target autoconfig"}
-{"id": 346155, "section": "8", "name": "multipathd", "url": "/docs/linux/man/8-multipathd/", "title": "multipathd(8)", "description": "multipathd – multipath daemon"}
+{"id": 346154, "section": "8", "name": "multipath", "url": "/docs/linux/man/8-multipath/", "title": "multipath(8)", "description": "multipath – Device mapper target autoconfig."}
+{"id": 346155, "section": "8", "name": "multipathd", "url": "/docs/linux/man/8-multipathd/", "title": "multipathd(8)", "description": "multipathd – Multipath daemon."}
 {"id": 346156, "section": "8", "name": "munged", "url": "/docs/linux/man/8-munged/", "title": "munged(8)", "description": "munged – MUNGE daemon"}
 {"id": 346157, "section": "8", "name": "munin-check", "url": "/docs/linux/man/8-munin-check/", "title": "munin-check(8)", "description": "munin-check – A program to fix permissions of Munin directories and files"}
 {"id": 346158, "section": "8", "name": "munin-cron", "url": "/docs/linux/man/8-munin-cron/", "title": "munin-cron(8)", "description": "munin-cron – A program to batch other Munin master programs"}
@@ -51510,7 +51510,7 @@
 {"id": 346409, "section": "8", "name": "numactl", "url": "/docs/linux/man/8-numactl/", "title": "numactl(8)", "description": "numactl – Control NUMA policy for processes or shared memory"}
 {"id": 346410, "section": "8", "name": "numad", "url": "/docs/linux/man/8-numad/", "title": "numad(8)", "description": "numad – A user-level daemon that provides placement advice and process management for efficient use of CPUs and memory on systems with NUMA topology."}
 {"id": 346411, "section": "8", "name": "numad_selinux", "url": "/docs/linux/man/8-numad_selinux/", "title": "numad_selinux(8)", "description": "numad_selinux – Security Enhanced Linux Policy for the numad processes"}
-{"id": 346412, "section": "8", "name": "numastat", "url": "/docs/linux/man/8-numastat/", "title": "numastat(8)", "description": ""}
+{"id": 346412, "section": "8", "name": "numastat", "url": "/docs/linux/man/8-numastat/", "title": "numastat(8)", "description": "numastat – Show per-NUMA-node memory statistics for processes and the operating system"}
 {"id": 346413, "section": "8", "name": "nut-ipmipsu", "url": "/docs/linux/man/8-nut-ipmipsu/", "title": "nut-ipmipsu(8)", "description": "nut-ipmipsu – Driver for IPMI Power Supply Units (PSU)"}
 {"id": 346414, "section": "8", "name": "nut-recorder", "url": "/docs/linux/man/8-nut-recorder/", "title": "nut-recorder(8)", "description": "nut-recorder – Utility to record device status and values changes"}
 {"id": 346415, "section": "8", "name": "nut-scanner", "url": "/docs/linux/man/8-nut-scanner/", "title": "nut-scanner(8)", "description": "nut-scanner – Tool to scan communication buses for NUT devices"}
@@ -52489,13 +52489,13 @@
 {"id": 347389, "section": "8", "name": "sg_compare_and_write", "url": "/docs/linux/man/8-sg_compare_and_write/", "title": "sg_compare_and_write(8)", "description": "sg_compare_and_write – send the SCSI COMPARE AND WRITE command"}
 {"id": 347390, "section": "8", "name": "sg_copy_results", "url": "/docs/linux/man/8-sg_copy_results/", "title": "sg_copy_results(8)", "description": "sg_copy_results – send SCSI RECEIVE COPY RESULTS command (XCOPY related)"}
 {"id": 347391, "section": "8", "name": "sg_dd", "url": "/docs/linux/man/8-sg_dd/", "title": "sg_dd(8)", "description": "sg_dd – copy data to and from files and devices, especially SCSI devices"}
-{"id": 347392, "section": "8", "name": "sg_decode_sense", "url": "/docs/linux/man/8-sg_decode_sense/", "title": "sg_decode_sense(8)", "description": "sg_decode_sense – decode SCSI sense data"}
+{"id": 347392, "section": "8", "name": "sg_decode_sense", "url": "/docs/linux/man/8-sg_decode_sense/", "title": "sg_decode_sense(8)", "description": "sg_decode_sense – decode SCSI sense and related data"}
 {"id": 347393, "section": "8", "name": "sg_emc_trespass", "url": "/docs/linux/man/8-sg_emc_trespass/", "title": "sg_emc_trespass(8)", "description": "sg_emc_trespass – change ownership of SCSI LUN from another Service-Processor to this one"}
-{"id": 347394, "section": "8", "name": "sg_format", "url": "/docs/linux/man/8-sg_format/", "title": "sg_format(8)", "description": "sg_format – format or resize a SCSI disk (perhaps change its block size)"}
+{"id": 347394, "section": "8", "name": "sg_format", "url": "/docs/linux/man/8-sg_format/", "title": "sg_format(8)", "description": "sg_format – format, format with preset, resize SCSI disk; format tape"}
 {"id": 347395, "section": "8", "name": "sg_get_config", "url": "/docs/linux/man/8-sg_get_config/", "title": "sg_get_config(8)", "description": "sg_get_config – send SCSI GET CONFIGURATION command (MMC-4 +)"}
-{"id": 347396, "section": "8", "name": "sg_get_lba_status", "url": "/docs/linux/man/8-sg_get_lba_status/", "title": "sg_get_lba_status(8)", "description": "sg_get_lba_status – send SCSI GET LBA STATUS command"}
+{"id": 347396, "section": "8", "name": "sg_get_lba_status", "url": "/docs/linux/man/8-sg_get_lba_status/", "title": "sg_get_lba_status(8)", "description": "sg_get_lba_status – send SCSI GET LBA STATUS(16 or 32) command"}
 {"id": 347397, "section": "8", "name": "sg_ident", "url": "/docs/linux/man/8-sg_ident/", "title": "sg_ident(8)", "description": "sg_ident – send SCSI REPORT/SET IDENTIFYING INFORMATION command"}
-{"id": 347398, "section": "8", "name": "sg_inq", "url": "/docs/linux/man/8-sg_inq/", "title": "sg_inq(8)", "description": "sg_inq – issue SCSI INQUIRY command, output and decode response"}
+{"id": 347398, "section": "8", "name": "sg_inq", "url": "/docs/linux/man/8-sg_inq/", "title": "sg_inq(8)", "description": "sg_inq – issue SCSI INQUIRY command and/or decode its response"}
 {"id": 347399, "section": "8", "name": "sg_logs", "url": "/docs/linux/man/8-sg_logs/", "title": "sg_logs(8)", "description": "sg_logs – access log pages with SCSI LOG SENSE command"}
 {"id": 347400, "section": "8", "name": "sg_luns", "url": "/docs/linux/man/8-sg_luns/", "title": "sg_luns(8)", "description": ""}
 {"id": 347401, "section": "8", "name": "sg_map", "url": "/docs/linux/man/8-sg_map/", "title": "sg_map(8)", "description": "sg_map – displays mapping between Linux sg and other SCSI devices"}
