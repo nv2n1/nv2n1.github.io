@@ -9126,20 +9126,20 @@
 {"id": 300179, "section": "1", "name": "perlref", "url": "/docs/linux/man/1-perlref/", "title": "perlref(1)", "description": "perlref – Perl references and nested data structures"}
 {"id": 300180, "section": "1", "name": "perlreftut", "url": "/docs/linux/man/1-perlreftut/", "title": "perlreftut(1)", "description": "perlreftut – Mark's very short tutorial about references"}
 {"id": 300181, "section": "1", "name": "perlreguts", "url": "/docs/linux/man/1-perlreguts/", "title": "perlreguts(1)", "description": "perlreguts – Description of the Perl regular expression engine."}
-{"id": 300182, "section": "1", "name": "perlrepository", "url": "/docs/linux/man/1-perlrepository/", "title": "perlrepository(1)", "description": ""}
+{"id": 300182, "section": "1", "name": "perlrepository", "url": "/docs/linux/man/1-perlrepository/", "title": "perlrepository(1)", "description": "perlrepository – Links to current information on the Perl source repository"}
 {"id": 300183, "section": "1", "name": "perlrequick", "url": "/docs/linux/man/1-perlrequick/", "title": "perlrequick(1)", "description": "perlrequick – Perl regular expressions quick start"}
 {"id": 300184, "section": "1", "name": "perlreref", "url": "/docs/linux/man/1-perlreref/", "title": "perlreref(1)", "description": "perlreref – Perl Regular Expressions Reference"}
 {"id": 300185, "section": "1", "name": "perlretut", "url": "/docs/linux/man/1-perlretut/", "title": "perlretut(1)", "description": "perlretut – Perl regular expressions tutorial"}
-{"id": 300186, "section": "1", "name": "perlriscos", "url": "/docs/linux/man/1-perlriscos/", "title": "perlriscos(1)", "description": ""}
+{"id": 300186, "section": "1", "name": "perlriscos", "url": "/docs/linux/man/1-perlriscos/", "title": "perlriscos(1)", "description": "perlriscos – Perl version 5 for RISC OS"}
 {"id": 300187, "section": "1", "name": "perlrun", "url": "/docs/linux/man/1-perlrun/", "title": "perlrun(1)", "description": "perlrun – how to execute the Perl interpreter"}
 {"id": 300188, "section": "1", "name": "perlsec", "url": "/docs/linux/man/1-perlsec/", "title": "perlsec(1)", "description": "perlsec – Perl security"}
 {"id": 300189, "section": "1", "name": "perlsh", "url": "/docs/linux/man/1-perlsh/", "title": "perlsh(1)", "description": ""}
 {"id": 300190, "section": "1", "name": "perlsolaris", "url": "/docs/linux/man/1-perlsolaris/", "title": "perlsolaris(1)", "description": "perlsolaris – Perl version 5 on Solaris systems"}
-{"id": 300191, "section": "1", "name": "perlsource", "url": "/docs/linux/man/1-perlsource/", "title": "perlsource(1)", "description": ""}
+{"id": 300191, "section": "1", "name": "perlsource", "url": "/docs/linux/man/1-perlsource/", "title": "perlsource(1)", "description": "perlsource – A guide to the Perl source tree"}
 {"id": 300192, "section": "1", "name": "perlstyle", "url": "/docs/linux/man/1-perlstyle/", "title": "perlstyle(1)", "description": "perlstyle – Perl style guide"}
-{"id": 300193, "section": "1", "name": "perlsub", "url": "/docs/linux/man/1-perlsub/", "title": "perlsub(1)", "description": "perlsub – Perl subroutines"}
+{"id": 300193, "section": "1", "name": "perlsub", "url": "/docs/linux/man/1-perlsub/", "title": "perlsub(1)", "description": "perlsub – Perl subroutines (user-defined functions)"}
 {"id": 300194, "section": "1", "name": "perlsymbian", "url": "/docs/linux/man/1-perlsymbian/", "title": "perlsymbian(1)", "description": "perlsymbian – Perl version 5 on Symbian OS"}
-{"id": 300195, "section": "1", "name": "perlsyn", "url": "/docs/linux/man/1-perlsyn/", "title": "perlsyn(1)", "description": "perlsyn – Perl syntax"}
+{"id": 300195, "section": "1", "name": "perlsyn", "url": "/docs/linux/man/1-perlsyn/", "title": "perlsyn(1)", "description": "perlsyn – Perl syntax: declarations, statements, comments"}
 {"id": 300196, "section": "1", "name": "perlsynology", "url": "/docs/linux/man/1-perlsynology/", "title": "perlsynology(1)", "description": "perlsynology – Perl 5 on Synology DSM systems"}
 {"id": 300197, "section": "1", "name": "perltex", "url": "/docs/linux/man/1-perltex/", "title": "perltex(1)", "description": "perltex – enable LaTeX macros to be defined in terms of Perl code"}
 {"id": 300198, "section": "1", "name": "perlthanks", "url": "/docs/linux/man/1-perlthanks/", "title": "perlthanks(1)", "description": "perlbug – how to submit bug reports on Perl"}
@@ -9147,13 +9147,13 @@
 {"id": 300200, "section": "1", "name": "perltidy", "url": "/docs/linux/man/1-perltidy/", "title": "perltidy(1)", "description": "perltidy – a perl script indenter and reformatter"}
 {"id": 300201, "section": "1", "name": "perltie", "url": "/docs/linux/man/1-perltie/", "title": "perltie(1)", "description": "perltie – how to hide an object class in a simple variable"}
 {"id": 300202, "section": "1", "name": "perltoc", "url": "/docs/linux/man/1-perltoc/", "title": "perltoc(1)", "description": "perltoc – perl documentation table of contents"}
-{"id": 300203, "section": "1", "name": "perltodo", "url": "/docs/linux/man/1-perltodo/", "title": "perltodo(1)", "description": ""}
+{"id": 300203, "section": "1", "name": "perltodo", "url": "/docs/linux/man/1-perltodo/", "title": "perltodo(1)", "description": "perltodo – Link to the Perl to-do list"}
 {"id": 300204, "section": "1", "name": "perltrap", "url": "/docs/linux/man/1-perltrap/", "title": "perltrap(1)", "description": "perltrap – Perl traps for the unwary"}
 {"id": 300205, "section": "1", "name": "perltru64", "url": "/docs/linux/man/1-perltru64/", "title": "perltru64(1)", "description": "perltru64 – Perl version 5 on Tru64 (formerly known as Digital UNIX formerly known as DEC OSF/1) systems"}
 {"id": 300206, "section": "1", "name": "perlunicode", "url": "/docs/linux/man/1-perlunicode/", "title": "perlunicode(1)", "description": "perlunicode – Unicode support in Perl"}
-{"id": 300207, "section": "1", "name": "perlunifaq", "url": "/docs/linux/man/1-perlunifaq/", "title": "perlunifaq(1)", "description": ""}
+{"id": 300207, "section": "1", "name": "perlunifaq", "url": "/docs/linux/man/1-perlunifaq/", "title": "perlunifaq(1)", "description": "perlunifaq – Perl Unicode FAQ"}
 {"id": 300208, "section": "1", "name": "perluniintro", "url": "/docs/linux/man/1-perluniintro/", "title": "perluniintro(1)", "description": "perluniintro – Perl Unicode introduction"}
-{"id": 300209, "section": "1", "name": "perluniprops", "url": "/docs/linux/man/1-perluniprops/", "title": "perluniprops(1)", "description": "perluniprops – Index of Unicode Version 12.1.0 character properties in Perl"}
+{"id": 300209, "section": "1", "name": "perluniprops", "url": "/docs/linux/man/1-perluniprops/", "title": "perluniprops(1)", "description": "perluniprops – Index of Unicode Version 16.0.0 character properties in Perl"}
 {"id": 300210, "section": "1", "name": "perlunitut", "url": "/docs/linux/man/1-perlunitut/", "title": "perlunitut(1)", "description": "perlunitut – Perl Unicode Tutorial"}
 {"id": 300211, "section": "1", "name": "perlutil", "url": "/docs/linux/man/1-perlutil/", "title": "perlutil(1)", "description": "perlutil – utilities packaged with the Perl distribution"}
 {"id": 300212, "section": "1", "name": "perluts", "url": "/docs/linux/man/1-perluts/", "title": "perluts(1)", "description": ""}
@@ -9161,7 +9161,7 @@
 {"id": 300214, "section": "1", "name": "perlver", "url": "/docs/linux/man/1-perlver/", "title": "perlver(1)", "description": ""}
 {"id": 300215, "section": "1", "name": "perlvmesa", "url": "/docs/linux/man/1-perlvmesa/", "title": "perlvmesa(1)", "description": ""}
 {"id": 300216, "section": "1", "name": "perlvms", "url": "/docs/linux/man/1-perlvms/", "title": "perlvms(1)", "description": "perlvms – VMS-specific documentation for Perl"}
-{"id": 300217, "section": "1", "name": "perlvos", "url": "/docs/linux/man/1-perlvos/", "title": "perlvos(1)", "description": ""}
+{"id": 300217, "section": "1", "name": "perlvos", "url": "/docs/linux/man/1-perlvos/", "title": "perlvos(1)", "description": "perlvos – Perl for Stratus OpenVOS"}
 {"id": 300218, "section": "1", "name": "perlwin32", "url": "/docs/linux/man/1-perlwin32/", "title": "perlwin32(1)", "description": "perlwin32 – Perl under Windows"}
 {"id": 300219, "section": "1", "name": "perlxs", "url": "/docs/linux/man/1-perlxs/", "title": "perlxs(1)", "description": "perlxs – XS language reference manual"}
 {"id": 300220, "section": "1", "name": "perlxstut", "url": "/docs/linux/man/1-perlxstut/", "title": "perlxstut(1)", "description": "perlxstut – Tutorial for writing XSUBs"}
