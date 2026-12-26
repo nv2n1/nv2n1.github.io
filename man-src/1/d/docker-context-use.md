@@ -5,15 +5,14 @@ name: "docker-context-use"
 section: "1"
 letter: "d"
 url: "/docs/linux/man/1-docker-context-use/"
-description: "docker-context-use – Set the current docker context"
+description: "docker-context-use – Set the default docker context"
 ---
 
-<p> docker-context-use &#8211; Set the current docker context </p>
-<h2>SYNOPSIS</h2>
-<p> <code>docker context use CONTEXT</code> </p>
-<h2>DESCRIPTION</h2>
-<p> Set the current docker context </p>
-<h2>OPTIONS</h2>
-<p> <code>-h</code>, <code>--help</code>[=false] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>help for use</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-docker-context/">docker-context</a>(1)</code> </p>
+<p>docker-context-use – Set the default docker context</p>
+
+ <h2>SYNOPSIS</h2>
+<pre><code>docker context use CONTEXT</code></pre><h2>DESCRIPTION</h2>
+<p>Set the default docker context</p>
+
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-docker-context/">docker-context</a>(1)</b></p>
