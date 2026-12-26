@@ -5,19 +5,40 @@ name: "pnmrotate"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pnmrotate/"
-description: "pnmrotate – rotate a portable anymap by some angle"
+description: "pnmrotate – rotate a PNM image by some angle"
 ---
 
-<p> pnmrotate &#8211; rotate a portable anymap by some angle </p>
-<h2>SYNOPSIS</h2>
-<p> <code>pnmrotate</code> [<code>-noantialias</code>] <i>angle</i> [<i>pnmfile</i>]</p>
-<h2>DESCRIPTION</h2>
-<p> Reads a portable anymap as input. Rotates it by the specified angle and produces a portable anymap as output. If the input file is in color, the output will be too, otherwise it will be grayscale. The angle is in degrees (floating point), measured counter-clockwise. It can be negative, but it should be between -90 and 90. Also, for rotations greater than 45 degrees you may get better results if you first use <i>pnmflip</i> to do a 90 degree rotation and then <i>pnmrotate</i> less than 45 degrees back the other direction </p>
-<p> The rotation algorithm is Alan Paeth&#8217;s three-shear method. Each shear is implemented by looping over the source pixels and distributing fractions to each of the destination pixels. This has an &quot;anti-aliasing&quot; effect &#8211; it avoids jagged edges and similar artifacts. However, it also means that the original colors or gray levels in the image are modified. If you need to keep precisely the same set of colors, you can use the <code>-noantialias</code> flag. This does the shearing by moving pixels without changing their values. If you want anti-aliasing and don&#8217;t care about the precise colors, but still need a limited *number* of colors, you can run the result through <i>ppmquant</i>. </p>
-<p> All flags can be abbreviated to their shortest unique prefix.</p>
-<h2>REFERENCES</h2>
-<p> &quot;A Fast Algorithm for General Raster Rotation&quot; by Alan Paeth, Graphics Interface &#8217;86, pp. 77-81.</p>
-<h2>SEE ALSO</h2>
-<p> <a href="/docs/linux/man/1-pnmshear/">pnmshear</a>(1), <a href="/docs/linux/man/1-pnmflip/">pnmflip</a>(1), <a href="/docs/linux/man/5-pnm/">pnm</a>(5), <a href="/docs/linux/man/1-ppmquant/">ppmquant</a>(1)</p>
-<h2>AUTHOR</h2>
-<p> Copyright (C) 1989, 1991 by Jef Poskanzer. </p>
+<p>pnmrotate – rotate a PNM image by some angle</p>
+ <h2>SYNOPSIS</h2>
+<pre><code>pnmrotate [-noantialias]
+    [-background=color] angle [pnmfile]</code></pre><h2>DESCRIPTION</h2>
+<p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
+<p><b>pnmrotate</b> reads a PNM image as input. It rotates it by the specified angle and produces the same kind of PNM image as output.</p>
+<p>The input is the file named by <i>pnmfile</i> or Standard Input if you don't specify <i>pnmfile</i>. The output goes to Standard Output.</p>
+<p>The resulting image is a rectangle that contains the (rectangular) input image within it, rotated with respect to its bottom edge. The containing rectangle is as small as possible to contain the rotated image. The background of the containing image is a single color that <b>pnmrotate</b> determines to be the background color of the original image, or that you specify explicitly.</p>
+<p><i>angle</i> is in decimal degrees (floating point), measured counter-clockwise. It can be negative, but it should be between -90 and 90.</p>
+<p>You should use <b>pamflip</b> instead for rotations that are a multiple of a quarter turn. It is faster and more accurate.</p>
+<p>For rotations greater than 45 degrees you may get better results if you first use <i>pamflip</i> to do a 90 degree rotation and then <i>pnmrotate</i> less than 45 degrees back the other direction.</p>
+<p>The rotation algorithm is Alan Paeth's three-shear method. Each shear is implemented by looping over the source pixels and distributing fractions to each of the destination pixels. This has an &quot;anti-aliasing&quot; effect - it avoids jagged edges and similar artifacts. However, it also means that the original colors or gray levels in the image are modified. If you need to keep precisely the same set of colors, you can use the <b>-noantialias</b> option.</p>
+<p>The program runs faster and uses less real memory with the <b>-noantialias</b> option. It uses a large amount of virtual memory either way, as it keeps a copy of the input image and a copy of the output image in memory, using 12 bytes per pixel for each. But with <b>-noantialias</b>, it accesses this memory sequentially in half a dozen passes, with only a few pages of memory at a time required in real memory.</p>
+<p>In contrast, without <b>-noantialias</b>, the program's real memory working set size is one page per input image row plus one page per output image row. Before Netpbm 10.16 (June 2003), <b>-noantialias</b> had the same memory requirement.</p>
+ <h2>OPTIONS</h2>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pnmrotate</b> recognizes the following command line options:</p>
+<p>All options can be abbreviated to their shortest unique prefix. You may use two hyphens instead of one to designate an option. You may use either white space or equals signs between an option name and its value.</p>
+
+<dl> 
+<dt><b>-background=</b><i>color</i></dt> 
+<dd>This determines the color of the background on which the rotated image sits. <p>Specify the color (<i>color</i>) as described for the argument of the <b>pnm_parsecolor()</b> library routine .</p> <p>By default, if you don't specify this option, <b>pnmrotate</b> selects what appears to it to be the background color of the original image. It determines this color rather simplistically, by taking an average of the colors of the two top corners of the image.</p> <p>This option was new in Netpbm 10.15. Before that, <b>pnmrotate</b> always behaved as is the default now.</p>  </dd> 
+<dt><b>-noantialias</b></dt> 
+<dd>This option forces <b>pnmrotate</b> to simply move pixels around instead of synthesizing output pixels from multiple input pixels. The latter could cause the output to contain colors that are not in the input, which may not be desirable. It also probably makes the output contain a large number of colors. If you need a small number of colors, but it doesn't matter if they are the exact ones from the input, consider using <b>pnmquant</b> on the output instead of using <b>-noantialias</b>. <p>Note that to ensure the output does not contain colors that are not in the input, you also must consider the background color. See the <b>-background</b> option.</p>    </dd>
+</dl> <h2>REFERENCES</h2>
+<p>&quot;A Fast Algorithm for General Raster Rotation&quot; by Alan Paeth, Graphics Interface '86, pp. 77-81.</p>
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-pnmshear/">pnmshear</a></b>(1), <b><a href="/docs/linux/man/1-pamflip/">pamflip</a></b>(1), <b><a href="/docs/linux/man/1-pnmquant/">pnmquant</a></b>(1), <b>pnm</b>(1)</p>
+ <h2>AUTHOR</h2>
+<p>Copyright (C) 1989, 1991 by Jef Poskanzer.</p> <h2>DOCUMENT SOURCE</h2>
+<p>This manual page was generated by the Netpbm tool 'makeman' from HTML source. The master documentation is at</p>
+<dl> 
+ 
+<dd><b>http://netpbm.sourceforge.net/doc/pnmrotate.html</b></dd>
+</dl>

@@ -8,38 +8,43 @@ url: "/docs/linux/man/1-pnmstitch/"
 description: "pnmstitch – stitch together two panoramic (side-by-side) photographs"
 ---
 
-<p> pnmstitch &#8211; stitch together two panoramic (side-by-side) photographs</p>
-<h2>SYNOPSIS</h2>
-<p> <code>pnmstitch</code> [ [<i>left_filespec</i>] <i>right_filespec</i> | <i>left_filespec</i> <i>right_filespec</i> <i>output_filespec</i> ] [<code>-width=</code><i>width</i>] [<code>-height=</code><i>height</i>] [<code>-xrightpos=</code><i>column</i>] [<code>-yrightpos=</code><i>row</i>] [<code>-stitcher=</code>{<code>RotateSliver</code>, <code>BiLinearSliver</code>,<code>LinearSliver</code>}] [<code>-filter=</code>{<code>LineAtATime</code>,<code>HorizontalCrop</code>}] [<code>-output=</code><i>output_filespec</i>] [<code>-verbose</code>] </p>
-<p> All options can be abbreviated to their shortest unique prefix. You may use two hyphens instead of one. You may separate an option name and its value with white space instead of an equals sign. </p>
-<h2>DESCRIPTION</h2>
-<p> This program is part of <code><a href="/docs/linux/man/1-netpbm/">Netpbm</a></code>(1) </p>
-<p> <code>pnmstitch</code> stitches together two panoramic photographs. This means if you have photographs of the left and right side of something that is too big for a single camera frame, <code>pnmstitch</code> can join them into one wide picture. </p>
-<p> <code>pnmstitch</code> works only on side-by-side images, not top and bottom (though you could certainly use <code>pamflip</code> in combination with <code>pnmstitch</code> to achieve this). It stitches together two images, but you can use it repeatedly to stitch together as many as you need to. </p>
-<p> Your photographs must overlap in order for <code>pnmstitch</code> to work, and the overlap should be substantial. <code>pnmstitch</code> shifts and stretches the right hand image to match it up the left hand image. You probably want to crop the result with <code>pamcut</code> to make a nice rectangular image. </p>
-<p> If you&#8217;re just trying to join (concatenate) two images at their edges, use <code>pnmcat</code>. </p>
-<p> The <i>left_filespec</i> and <i>right_filespec</i> arguments are the specifications (names) of the PNM files containing the left hand and right hand images. If you specify only <i>right_filespec</i>, the left hand image comes from Standard Input. If you specify neither, both images come from Standard Input as a multi-image file containing first the left and then the right image. </p>
-<p> <i>output_filespec</i> is the specification (name) of the output PNM file. The <code>-output</code> option also specifies the output file. You cannot specify both the argument and the option. If you specify neither, the output goes to Standard Output. </p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-width=</code><i>width</i></dt>
-<dt><code>-height=</code><i>height</i></dt>
-<dt><code>-xrightpos=</code><i>column</i></dt>
-<dt><code>-yrightpos=</code><i>row</i></dt>
-<dd> These are constraints on where <code>pnmstitch</code> stitches the images together. For the <code>LinearSliver</code> method, <i>column</i> and <i>row</i> tell what location in the right hand image matches up to the top right corner of the left hand image.<br/>
-&nbsp;&nbsp;</dd>
-<dt><code>-stitcher=</code>{<code>RotateSliver</code>,<code>BiLinearSliver</code>,</dt>
-<dd> <code>LinearSliver</code>} The default is <code>RotateSliver</code>. </dd>
-<dt><code>-filter=</code>{<code>LineAtATime</code>,<code>HorizontalCrop</code>}</dt>
-<dd> No details available.<br/>
-&nbsp;&nbsp;</dd>
-<dt><code>-output=</code><i>output_filespec</i></dt>
-<dd> Name of output file. If you don&#8217;t specify this option, the output image goes to Standard Output. </dd>
-<dt><code>-verbose</code></dt>
-<dd> This option causes <code>pnmstitch</code> to issue messages to Standard Error about the stitching process.<br/>
-&nbsp;&nbsp; </dd>
+<p>pnmstitch – stitch together two panoramic (side-by-side) photographs</p>
+ <h2>SYNOPSIS</h2>
+<p>pnmstitch [ [left_filespec] right_filespec | left_filespec right_filespec output_filespec ] [-width=width] [-height=height] [-xrightpos=column] [-yrightpos=row] [-stitcher={RotateSliver, BiLinearSliver,LinearSliver}] [-filter={LineAtATime,HorizontalCrop}] [-output=output_filespec] [-verbose]</p><p>All options can be abbreviated to their shortest unique prefix. You may use two hyphens instead of one. You may separate an option name and its value with white space instead of an equals sign.</p><h2>DESCRIPTION</h2>
+<p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
+<p><b>pnmstitch</b> stitches together two panoramic photographs. This means if you have photographs of the left and right side of something that is too big for a single camera frame, <b>pnmstitch</b> can join them into one wide picture.</p>
+<p><b>pnmstitch</b> works only on side-by-side images, not top and bottom (though you could certainly use <b>pamflip</b> in combination with <b>pnmstitch</b> to achieve this). It stitches together two images, but you can use it repeatedly to stitch together as many as you need to.</p>
+<p>Your photographs must overlap in order for <b>pnmstitch</b> to work, and the overlap should be substantial. <b>pnmstitch</b> shifts and stretches the right hand image to match it up the left hand image. You probably want to crop the result with <b>pamcut</b> to make a nice rectangular image.</p>
+<p>If you're just trying to join (concatenate) two images at their edges, use <b>pamcat</b>.</p>
+<p>The <i>left_filespec</i> and <i>right_filespec</i> arguments are the specifications (names) of the PNM files containing the left hand and right hand images. If you specify only <i>right_filespec</i>, the left hand image comes from Standard Input. If you specify neither, both images come from Standard Input as a multi-image file containing first the left and then the right image.</p>
+<p><i>output_filespec</i> is the specification (name) of the output PNM file. The <b>-output</b> option also specifies the output file. You cannot specify both the argument and the option. If you specify neither, the output goes to Standard Output.</p>
+
+ <h2>OPTIONS</h2>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pnmstitch</b> recognizes the following command line options:</p>
+
+<dl> 
+<dt><b>-width=</b><i>width</i><b></b><i></i></dt> 
+ 
+<dt><b>-height=</b><i>height</i><b></b><i></i></dt> 
+ 
+<dt><b>-xrightpos=</b><i>column</i><b></b><i></i></dt> 
+ 
+<dt><b>-yrightpos=</b><i>row</i><b></b><i></i></dt> 
+<dd>These are constraints on where <b>pnmstitch</b> stitches the images together. For the <b>LinearSliver</b> method, <i>column</i> and <i>row</i> tell what location in the right hand image matches up to the top right corner of the left hand image.  </dd> 
+<dt><b>-stitcher=</b>{<b>RotateSliver</b>,<b>BiLinearSliver</b>,</dt> 
+<dd><b>LinearSliver</b>} The default is <b>RotateSliver</b>.  </dd> 
+<dt><b>-filter=</b>{<b>LineAtATime</b>,<b>HorizontalCrop</b>}</dt> 
+<dd>No details available.  </dd> 
+<dt><b>-output=</b><i>output_filespec</i></dt> 
+<dd>Name of output file. If you don't specify this option, the output image goes to Standard Output.  </dd> 
+<dt><b>-verbose</b></dt> 
+<dd>This option causes <b>pnmstitch</b> to issue messages to Standard Error about the stitching process.    </dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-pamcut/">pamcut</a></b>(1), <b>pamcat</b>(1), <b><a href="/docs/linux/man/1-pamflip/">pamflip</a></b>(1), <b>pnm</b>(1),</p>
+ <h2>HISTORY</h2>
+<p>This program was added to Netpbm in Release 10.7 (August 2002).</p> <h2>DOCUMENT SOURCE</h2>
+<p>This manual page was generated by the Netpbm tool 'makeman' from HTML source. The master documentation is at</p>
+<dl> 
+ 
+<dd><b>http://netpbm.sourceforge.net/doc/pnmstitch.html</b></dd>
 </dl>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-pamcut/">pamcut</a></code>(1) , <code><a href="/docs/linux/man/1-pnmcat/">pnmcat</a></code>(1) , <code><a href="/docs/linux/man/1-pamflip/">pamflip</a></code>(1) , <code>pnm</code>(1) , </p>
-<h2>HISTORY</h2>
-<p> This program was added to Netpbm in Release 10.7 (August 2002). </p>

@@ -9599,32 +9599,32 @@
 {"id": 300652, "section": "1", "name": "pnmquant", "url": "/docs/linux/man/1-pnmquant/", "title": "pnmquant(1)", "description": "pnmquant – quantize the colors in a Netpbm image to a smaller set"}
 {"id": 300653, "section": "1", "name": "pnmquantall", "url": "/docs/linux/man/1-pnmquantall/", "title": "pnmquantall(1)", "description": "pnmquantall – run Pnmquant on a bunch of files all at once, so they share a common colormap"}
 {"id": 300654, "section": "1", "name": "pnmremap", "url": "/docs/linux/man/1-pnmremap/", "title": "pnmremap(1)", "description": "pnmremap – replace colors in a PNM image with colors from another set"}
-{"id": 300655, "section": "1", "name": "pnmrotate", "url": "/docs/linux/man/1-pnmrotate/", "title": "pnmrotate(1)", "description": "pnmrotate – rotate a portable anymap by some angle"}
-{"id": 300656, "section": "1", "name": "pnmscale", "url": "/docs/linux/man/1-pnmscale/", "title": "pnmscale(1)", "description": "pnmscale – scale a portable anymap"}
-{"id": 300657, "section": "1", "name": "pnmscalefixed", "url": "/docs/linux/man/1-pnmscalefixed/", "title": "pnmscalefixed(1)", "description": "pnmscalefixed – scale a portable anymap quickly, but less accurate"}
-{"id": 300658, "section": "1", "name": "pnmshear", "url": "/docs/linux/man/1-pnmshear/", "title": "pnmshear(1)", "description": "pnmshear – shear a portable anymap by some angle"}
+{"id": 300655, "section": "1", "name": "pnmrotate", "url": "/docs/linux/man/1-pnmrotate/", "title": "pnmrotate(1)", "description": "pnmrotate – rotate a PNM image by some angle"}
+{"id": 300656, "section": "1", "name": "pnmscale", "url": "/docs/linux/man/1-pnmscale/", "title": "pnmscale(1)", "description": "pnmscale – replaced by pamscale"}
+{"id": 300657, "section": "1", "name": "pnmscalefixed", "url": "/docs/linux/man/1-pnmscalefixed/", "title": "pnmscalefixed(1)", "description": "pnmscalefixed – scale a PNM file quickly"}
+{"id": 300658, "section": "1", "name": "pnmshear", "url": "/docs/linux/man/1-pnmshear/", "title": "pnmshear(1)", "description": "pnmshear – shear a PNM image by a specified angle"}
 {"id": 300659, "section": "1", "name": "pnmsmooth", "url": "/docs/linux/man/1-pnmsmooth/", "title": "pnmsmooth(1)", "description": "pnmsmooth – smooth out an image"}
-{"id": 300660, "section": "1", "name": "pnmsplit", "url": "/docs/linux/man/1-pnmsplit/", "title": "pnmsplit(1)", "description": "pnmsplit – split a multi-image portable anymap into multiple single-image files"}
+{"id": 300660, "section": "1", "name": "pnmsplit", "url": "/docs/linux/man/1-pnmsplit/", "title": "pnmsplit(1)", "description": "pnmsplit – replaced by pamsplit"}
 {"id": 300661, "section": "1", "name": "pnmstitch", "url": "/docs/linux/man/1-pnmstitch/", "title": "pnmstitch(1)", "description": "pnmstitch – stitch together two panoramic (side-by-side) photographs"}
-{"id": 300662, "section": "1", "name": "pnmtile", "url": "/docs/linux/man/1-pnmtile/", "title": "pnmtile(1)", "description": "pnmtile – replicate a portable anymap into a specified size"}
-{"id": 300663, "section": "1", "name": "pnmtoddif", "url": "/docs/linux/man/1-pnmtoddif/", "title": "pnmtoddif(1)", "description": "pnmtoddif – Convert a portable anymap to DDIF format"}
-{"id": 300664, "section": "1", "name": "pnmtofiasco", "url": "/docs/linux/man/1-pnmtofiasco/", "title": "pnmtofiasco(1)", "description": "pnmtofiasco – Convert a portable anymap to FIASCO compressed file"}
-{"id": 300665, "section": "1", "name": "pnmtofits", "url": "/docs/linux/man/1-pnmtofits/", "title": "pnmtofits(1)", "description": "pnmtofits – convert a portable anymap into FITS format"}
+{"id": 300662, "section": "1", "name": "pnmtile", "url": "/docs/linux/man/1-pnmtile/", "title": "pnmtile(1)", "description": "pnmtile – replicate an image to fill a specified region"}
+{"id": 300663, "section": "1", "name": "pnmtoddif", "url": "/docs/linux/man/1-pnmtoddif/", "title": "pnmtoddif(1)", "description": "pnmtoddif – Convert a PNM image to DDIF format"}
+{"id": 300664, "section": "1", "name": "pnmtofiasco", "url": "/docs/linux/man/1-pnmtofiasco/", "title": "pnmtofiasco(1)", "description": "pnmtofiasco – Convert PNM file to FIASCO compressed file"}
+{"id": 300665, "section": "1", "name": "pnmtofits", "url": "/docs/linux/man/1-pnmtofits/", "title": "pnmtofits(1)", "description": "pnmtofits – replaced by pamtofits"}
 {"id": 300666, "section": "1", "name": "pnmtojbig", "url": "/docs/linux/man/1-pnmtojbig/", "title": "pnmtojbig(1)", "description": "pnmtojbig – PNM to JBIG file converter"}
 {"id": 300667, "section": "1", "name": "pnmtojpeg", "url": "/docs/linux/man/1-pnmtojpeg/", "title": "pnmtojpeg(1)", "description": "pnmtojpeg – convert PNM image to a JFIF (\"JPEG\") image"}
-{"id": 300668, "section": "1", "name": "pnmtopalm", "url": "/docs/linux/man/1-pnmtopalm/", "title": "pnmtopalm(1)", "description": "pnmtopalm – convert a portable anymap into a Palm pixmap"}
+{"id": 300668, "section": "1", "name": "pnmtopalm", "url": "/docs/linux/man/1-pnmtopalm/", "title": "pnmtopalm(1)", "description": "pnmtopalm – convert a PNM image to a Palm Bitmap"}
 {"id": 300669, "section": "1", "name": "pnmtopclxl", "url": "/docs/linux/man/1-pnmtopclxl/", "title": "pnmtopclxl(1)", "description": "pnmtopclxl – convert a PNM image to an HP LaserJet PCL XL printer stream"}
-{"id": 300670, "section": "1", "name": "pnmtoplainpnm", "url": "/docs/linux/man/1-pnmtoplainpnm/", "title": "pnmtoplainpnm(1)", "description": "pnmtoplainpnm – convert portable any map to plain (ASCII) anymap format"}
-{"id": 300671, "section": "1", "name": "pnmtopng", "url": "/docs/linux/man/1-pnmtopng/", "title": "pnmtopng(1)", "description": "pnmtopng – convert a portable anymap into a Portable Network Graphics file"}
+{"id": 300670, "section": "1", "name": "pnmtoplainpnm", "url": "/docs/linux/man/1-pnmtoplainpnm/", "title": "pnmtoplainpnm(1)", "description": "pnmtoplainpnm – replaced by pamtopnm"}
+{"id": 300671, "section": "1", "name": "pnmtopng", "url": "/docs/linux/man/1-pnmtopng/", "title": "pnmtopng(1)", "description": "pnmtopng – convert a PNM image to PNG"}
 {"id": 300672, "section": "1", "name": "pnmtopnm", "url": "/docs/linux/man/1-pnmtopnm/", "title": "pnmtopnm(1)", "description": "pnmtopnm – copy a PNM image"}
-{"id": 300673, "section": "1", "name": "pnmtops", "url": "/docs/linux/man/1-pnmtops/", "title": "pnmtops(1)", "description": "pnmtops – convert portable anymap to PostScript"}
-{"id": 300674, "section": "1", "name": "pnmtorast", "url": "/docs/linux/man/1-pnmtorast/", "title": "pnmtorast(1)", "description": "pnmtorast – convert a portable pixmap into a Sun rasterfile"}
+{"id": 300673, "section": "1", "name": "pnmtops", "url": "/docs/linux/man/1-pnmtops/", "title": "pnmtops(1)", "description": "pnmtops – convert PNM image to Postscript"}
+{"id": 300674, "section": "1", "name": "pnmtorast", "url": "/docs/linux/man/1-pnmtorast/", "title": "pnmtorast(1)", "description": "pnmtorast – convert a PPM into a Sun rasterfile"}
 {"id": 300675, "section": "1", "name": "pnmtorle", "url": "/docs/linux/man/1-pnmtorle/", "title": "pnmtorle(1)", "description": "pnmtorle – convert a Netpbm image file into an RLE image file."}
-{"id": 300676, "section": "1", "name": "pnmtosgi", "url": "/docs/linux/man/1-pnmtosgi/", "title": "pnmtosgi(1)", "description": "pnmtosgi – convert a portable anymap to a SGI image file"}
-{"id": 300677, "section": "1", "name": "pnmtosir", "url": "/docs/linux/man/1-pnmtosir/", "title": "pnmtosir(1)", "description": "pnmtosir – convert a portable anymap into a Solitaire format"}
-{"id": 300678, "section": "1", "name": "pnmtotiff", "url": "/docs/linux/man/1-pnmtotiff/", "title": "pnmtotiff(1)", "description": "pnmtotiff – convert a portable anymap into a TIFF file"}
-{"id": 300679, "section": "1", "name": "pnmtotiffcmyk", "url": "/docs/linux/man/1-pnmtotiffcmyk/", "title": "pnmtotiffcmyk(1)", "description": "pnmtotiffcmyk – convert a portable anymap into a CMYK encoded TIFF file"}
-{"id": 300680, "section": "1", "name": "pnmtoxwd", "url": "/docs/linux/man/1-pnmtoxwd/", "title": "pnmtoxwd(1)", "description": "pnmtoxwd – convert a portable anymap into an X11 window dump"}
+{"id": 300676, "section": "1", "name": "pnmtosgi", "url": "/docs/linux/man/1-pnmtosgi/", "title": "pnmtosgi(1)", "description": "pnmtosgi – convert a PNM image to a SGI image file"}
+{"id": 300677, "section": "1", "name": "pnmtosir", "url": "/docs/linux/man/1-pnmtosir/", "title": "pnmtosir(1)", "description": "pnmtosir – convert a PNM image into a Solitaire format"}
+{"id": 300678, "section": "1", "name": "pnmtotiff", "url": "/docs/linux/man/1-pnmtotiff/", "title": "pnmtotiff(1)", "description": "pnmtotiff – replaced by pamtotiff"}
+{"id": 300679, "section": "1", "name": "pnmtotiffcmyk", "url": "/docs/linux/man/1-pnmtotiffcmyk/", "title": "pnmtotiffcmyk(1)", "description": "pnmtotiffcmyk – convert a Netpbm image into a CMYK encoded TIFF file"}
+{"id": 300680, "section": "1", "name": "pnmtoxwd", "url": "/docs/linux/man/1-pnmtoxwd/", "title": "pnmtoxwd(1)", "description": "pnmtoxwd – convert a PNM into an X11 window dump"}
 {"id": 300681, "section": "1", "name": "pnmtoy4m", "url": "/docs/linux/man/1-pnmtoy4m/", "title": "pnmtoy4m(1)", "description": "pnmtoy4m – Convert PNM/PAM images to YUV4MPEG2 stream"}
 {"id": 300682, "section": "1", "name": "pnuke", "url": "/docs/linux/man/1-pnuke/", "title": "pnuke(1)", "description": "pnuke — parallel process kill program"}
 {"id": 300683, "section": "1", "name": "po2csv", "url": "/docs/linux/man/1-po2csv/", "title": "po2csv(1)", "description": "po2csv – Convert Gettext PO localization files to Comma-Separated Value (.csv) files."}
@@ -9722,7 +9722,7 @@
 {"id": 300775, "section": "1", "name": "portrelease", "url": "/docs/linux/man/1-portrelease/", "title": "portrelease(1)", "description": "portrelease – release previously-reserved ports"}
 {"id": 300776, "section": "1", "name": "portreserve", "url": "/docs/linux/man/1-portreserve/", "title": "portreserve(1)", "description": "portreserve – reserve ports to prevent portmap mapping them"}
 {"id": 300777, "section": "1", "name": "posegment", "url": "/docs/linux/man/1-posegment/", "title": "posegment(1)", "description": "posegment – Segment Gettext PO, XLIFF and TMX localization files at the sentence level."}
-{"id": 300778, "section": "1", "name": "post-grohtml", "url": "/docs/linux/man/1-post-grohtml/", "title": "post-grohtml(1)", "description": "grohtml – HTML driver for groff"}
+{"id": 300778, "section": "1", "name": "post-grohtml", "url": "/docs/linux/man/1-post-grohtml/", "title": "post-grohtml(1)", "description": "grohtml, post-grohtml, pre-grohtml – groff output driver for HTML"}
 {"id": 300779, "section": "1", "name": "postalias", "url": "/docs/linux/man/1-postalias/", "title": "postalias(1)", "description": "postalias – Postfix alias database maintenance"}
 {"id": 300780, "section": "1", "name": "postcat", "url": "/docs/linux/man/1-postcat/", "title": "postcat(1)", "description": "postcat – show Postfix queue file contents"}
 {"id": 300781, "section": "1", "name": "postconf", "url": "/docs/linux/man/1-postconf/", "title": "postconf(1)", "description": "postconf – Postfix configuration utility"}
@@ -9762,27 +9762,27 @@
 {"id": 300815, "section": "1", "name": "ppl-config", "url": "/docs/linux/man/1-ppl-config/", "title": "ppl-config(1)", "description": "ppl-config – obtain information about an installation of the Parma Polyhedra Library"}
 {"id": 300816, "section": "1", "name": "ppltotf", "url": "/docs/linux/man/1-ppltotf/", "title": "ppltotf(1)", "description": "ppltotf, uppltotf – Create Japanese pTeX font metric (JFM)"}
 {"id": 300817, "section": "1", "name": "ppm2tiff", "url": "/docs/linux/man/1-ppm2tiff/", "title": "ppm2tiff(1)", "description": "ppm2tiff – create a TIFF file from PPM, PGM and PBM image files"}
-{"id": 300818, "section": "1", "name": "ppm3d", "url": "/docs/linux/man/1-ppm3d/", "title": "ppm3d(1)", "description": ""}
-{"id": 300819, "section": "1", "name": "ppmbrighten", "url": "/docs/linux/man/1-ppmbrighten/", "title": "ppmbrighten(1)", "description": ""}
-{"id": 300820, "section": "1", "name": "ppmchange", "url": "/docs/linux/man/1-ppmchange/", "title": "ppmchange(1)", "description": "ppmchange – change all pixels of one color to another in a portable pixmap"}
+{"id": 300818, "section": "1", "name": "ppm3d", "url": "/docs/linux/man/1-ppm3d/", "title": "ppm3d(1)", "description": "ppm3d – convert two PPM images into an anaglyph (red/blue 3d glasses) PPM"}
+{"id": 300819, "section": "1", "name": "ppmbrighten", "url": "/docs/linux/man/1-ppmbrighten/", "title": "ppmbrighten(1)", "description": "ppmbrighten – replaced by pambrighten"}
+{"id": 300820, "section": "1", "name": "ppmchange", "url": "/docs/linux/man/1-ppmchange/", "title": "ppmchange(1)", "description": "ppmchange – change all pixels of one color to another in a PPM image"}
 {"id": 300821, "section": "1", "name": "ppmcie", "url": "/docs/linux/man/1-ppmcie/", "title": "ppmcie(1)", "description": "ppmcie – draw a CIE color chart as a PPM image"}
 {"id": 300822, "section": "1", "name": "ppmcolormask", "url": "/docs/linux/man/1-ppmcolormask/", "title": "ppmcolormask(1)", "description": "ppmcolormask – produce mask of areas of a certain color in a PPM file"}
-{"id": 300823, "section": "1", "name": "ppmcolors", "url": "/docs/linux/man/1-ppmcolors/", "title": "ppmcolors(1)", "description": "ppmcolors – generate a color map of all colors of a certain maxval"}
+{"id": 300823, "section": "1", "name": "ppmcolors", "url": "/docs/linux/man/1-ppmcolors/", "title": "ppmcolors(1)", "description": "ppmcolors – obsolete"}
 {"id": 300824, "section": "1", "name": "ppmdcfont", "url": "/docs/linux/man/1-ppmdcfont/", "title": "ppmdcfont(1)", "description": "ppmdcfont – Turn a Ppmdfont file into C source for a builtin font"}
 {"id": 300825, "section": "1", "name": "ppmddumpfont", "url": "/docs/linux/man/1-ppmddumpfont/", "title": "ppmddumpfont(1)", "description": "ppmddumpfont – dump a Ppmdfont file"}
-{"id": 300826, "section": "1", "name": "ppmdim", "url": "/docs/linux/man/1-ppmdim/", "title": "ppmdim(1)", "description": ""}
+{"id": 300826, "section": "1", "name": "ppmdim", "url": "/docs/linux/man/1-ppmdim/", "title": "ppmdim(1)", "description": "ppmdim – dim a PPM image"}
 {"id": 300827, "section": "1", "name": "ppmdist", "url": "/docs/linux/man/1-ppmdist/", "title": "ppmdist(1)", "description": "ppmdist – simplistic grayscale assignment for machine generated, color images"}
 {"id": 300828, "section": "1", "name": "ppmdither", "url": "/docs/linux/man/1-ppmdither/", "title": "ppmdither(1)", "description": "ppmdither – ordered dither for color images"}
-{"id": 300829, "section": "1", "name": "ppmdmkfont", "url": "/docs/linux/man/1-ppmdmkfont/", "title": "ppmdmkfont(1)", "description": "ppmdmkfont – Create Ppmdfont 'standard'."}
+{"id": 300829, "section": "1", "name": "ppmdmkfont", "url": "/docs/linux/man/1-ppmdmkfont/", "title": "ppmdmkfont(1)", "description": "ppmdmkfont – Create Ppmdfont \"standard\"."}
 {"id": 300830, "section": "1", "name": "ppmdraw", "url": "/docs/linux/man/1-ppmdraw/", "title": "ppmdraw(1)", "description": "ppmdraw – draw lines, text, etc on a PPM image"}
-{"id": 300831, "section": "1", "name": "ppmfade", "url": "/docs/linux/man/1-ppmfade/", "title": "ppmfade(1)", "description": "ppmfade – generate a transition between two image files using special effects."}
-{"id": 300832, "section": "1", "name": "ppmflash", "url": "/docs/linux/man/1-ppmflash/", "title": "ppmflash(1)", "description": ""}
+{"id": 300831, "section": "1", "name": "ppmfade", "url": "/docs/linux/man/1-ppmfade/", "title": "ppmfade(1)", "description": "ppmfade – generate a transition between two image files using special effects"}
+{"id": 300832, "section": "1", "name": "ppmflash", "url": "/docs/linux/man/1-ppmflash/", "title": "ppmflash(1)", "description": "ppmflash – brighten a picture to approach white"}
 {"id": 300833, "section": "1", "name": "ppmforge", "url": "/docs/linux/man/1-ppmforge/", "title": "ppmforge(1)", "description": "ppmforge – fractal forgeries of clouds, planets, and starry skies"}
 {"id": 300834, "section": "1", "name": "ppmglobe", "url": "/docs/linux/man/1-ppmglobe/", "title": "ppmglobe(1)", "description": "ppmglobe – generate strips to glue onto a sphere"}
-{"id": 300835, "section": "1", "name": "ppmhist", "url": "/docs/linux/man/1-ppmhist/", "title": "ppmhist(1)", "description": "ppmhist – print a histogram of a portable pixmap"}
-{"id": 300836, "section": "1", "name": "ppmlabel", "url": "/docs/linux/man/1-ppmlabel/", "title": "ppmlabel(1)", "description": "ppmlabel – add text to a portable pixmap"}
-{"id": 300837, "section": "1", "name": "ppmmake", "url": "/docs/linux/man/1-ppmmake/", "title": "ppmmake(1)", "description": "ppmmake – create a pixmap of a specified size and color"}
-{"id": 300838, "section": "1", "name": "ppmmix", "url": "/docs/linux/man/1-ppmmix/", "title": "ppmmix(1)", "description": "ppmmix – blend together two portable pixmaps"}
+{"id": 300835, "section": "1", "name": "ppmhist", "url": "/docs/linux/man/1-ppmhist/", "title": "ppmhist(1)", "description": "ppmhist – print a histogram of the colors in a PPM image"}
+{"id": 300836, "section": "1", "name": "ppmlabel", "url": "/docs/linux/man/1-ppmlabel/", "title": "ppmlabel(1)", "description": "ppmlabel – add text to a PPM image"}
+{"id": 300837, "section": "1", "name": "ppmmake", "url": "/docs/linux/man/1-ppmmake/", "title": "ppmmake(1)", "description": "ppmmake – create a PPM image of a specified color and dimensions"}
+{"id": 300838, "section": "1", "name": "ppmmix", "url": "/docs/linux/man/1-ppmmix/", "title": "ppmmix(1)", "description": "ppmmix – blend together two PPM images"}
 {"id": 300839, "section": "1", "name": "ppmnorm", "url": "/docs/linux/man/1-ppmnorm/", "title": "ppmnorm(1)", "description": "ppmnorm – replaced by pnmnorm"}
 {"id": 300840, "section": "1", "name": "ppmntsc", "url": "/docs/linux/man/1-ppmntsc/", "title": "ppmntsc(1)", "description": "ppmntsc – Make RGB colors legal for NTSC or PAL color systems."}
 {"id": 300841, "section": "1", "name": "ppmpat", "url": "/docs/linux/man/1-ppmpat/", "title": "ppmpat(1)", "description": "ppmpat – make a pretty PPM image"}

@@ -8,33 +8,43 @@ url: "/docs/linux/man/1-pnmtorle/"
 description: "pnmtorle – convert a Netpbm image file into an RLE image file."
 ---
 
-<p> pnmtorle &#8211; convert a Netpbm image file into an RLE image file. </p>
-<h2>SYNOPSIS</h2>
-<p> <code>pnmtorle</code> [ <code>-h</code> ] [ <code>-v</code> ] [ <code>-a</code> ] [ <code>-o</code><i> outfile</i> ] [ <i>pnmfile</i> ]</p>
-<h2>DESCRIPTION</h2>
-<p> This program converts Netpbm image files into Utah <code>RLE</code>(5) image files. You can include an alpha mask. If the input is a multiple image file, the output consists of several concatenated RLE images. </p>
-<p> The RLE file will contain either a three channel color image (24 bits) or a single channel grayscale image (8 bits) depending upon the pnm file depth. If a converted ppm is displayed on an 8 bit display, the image must be dithered. In order to produce a better looking image (on 8 bit displays), it is recommended that the image be quantizing (to 8 bit mapped color) prior to its display. This may be done by piping the output of this program into the Utah <code>mcut</code>(1) or <code>rlequant</code>(1) utilities. An example of this is shown later. </p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-v</code></dt>
-<dd> This option will cause pnmtorle to operate in verbose mode. The header information is written to &quot;stderr&quot;. Actually, there is not much header information stored in a Netpbm file, so this information is minimal.</dd>
-<dt><code>-h</code></dt>
-<dd> This option allows the header of the Netpbm image to be dumped to &quot;stderr&quot; without converting the file. It is equivalent to using the -v option except that no file conversion takes place.</dd>
-<dt><code>-a</code></dt>
-<dd> This option causes pnmtorle to include an alpha channel in the output image. The alpha channel is based on the image: Wherever a pixel is black, the corresponding alpha value is transparent. Everywhere else, the alpha value is fully opaque.</dd>
-<dt><code>-o</code><i> outfile</i></dt>
-<dd> If specified, the output will be written to this file. If <i>outfile</i> is &quot;-&quot;, or if it is not specified, the output will be written to the standard output stream.</dd>
-<dt><i>pnmfile</i></dt>
-<dd> The name of the Netpbm image data file to be converted. If not specified, standard input is assumed.</dd></dl>
-<h2>EXAMPLES</h2>
-<dl>
-<dt>pnmtorle -v file.ppm -o file.rle</dt>
-<dd> While running in verbose mode, convert file.ppm to RLE format and store resulting data in file.rle.</dd>
-<dt>pnmtorle -h file.pgm</dt>
-<dd> Dump the header information of the Netpbm file called file.pgm.</dd></dl>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-rletopnm/">rletopnm</a></code>(1), <code>urt</code>(1), <code>RLE</code>(5).</p>
-<h2>AUTHOR</h2>
-<p> Wes Barris<br/>
- Army High Performance Computing Research Center (AHPCRC)<br/>
- Minnesota Supercomputer Center, Inc. </p>
+<p>pnmtorle – convert a Netpbm image file into an RLE image file.</p>
+ <h2>SYNOPSIS</h2>
+<p>pnmtorle</p><p>[-header] [-verbose] [-alpha] [-outfile=outfile] [pnmfile]</p><p>Minimum unique abbreviation of option is acceptable. You may use double hyphens instead of single hyphen to denote options. You may use white space in place of the equals sign to separate an option name from its value.</p><h2>DESCRIPTION</h2>
+<p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
+<p>This program converts Netpbm image files into Utah RLE image files. You can include a transparency mask. If the input is a multiple image file, the output consists of several concatenated RLE images.</p>
+<p><i>pnmfile</i> is the name of the Netpbm image input file. If you don't specify this argument, input is from Standard Input.</p>
+<p>The RLE file will contain either a three channel color image (24 bits) or a single channel grayscale image (8 bits) depending upon the type of Netpbm input. If the Netpbm input is color, the RLE output is 3 channel 24 bit color. If the Netpbm input is grayscale or black and white, the RLE output is single channel grayscale.</p>
+
+ <h2>OPTIONS</h2>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pnmtorle</b> recognizes the following command line options:</p>
+
+<dl> 
+<dt><b>-verbose</b></dt> 
+<dd>This option will cause <b>pnmtorle</b> to operate in verbose mode. The <br/> program writes header information to Standard Error. Actually, there is not <br/> much header information stored in a Netpbm file, so this information is <br/> minimal. <p>Before Netpbm 10.98 (March 2022), this option is just <b>-v</b>.</p>  </dd> 
+<dt><b>-header</b></dt> 
+<dd>This option causes the program to dump the header of the Netpbm image to be Standard Error without converting the file. It is equivalent to using the <b>-verbose</b> option except that no file conversion takes place. <p>Before Netpbm 10.98 (March 2022), this option is just <b>-h</b>.</p>  </dd> 
+<dt><b>-alpha</b></dt> 
+<dd>This option causes <b>pnmtorle</b> to include a transparency channel in the output image. The transparency channel is based on the image: Wherever a pixel is black, the corresponding transparency value is transparent. Everywhere else, the transparency value is fully opaque.  </dd> 
+<dt><b>-outfile</b> <i>outfile</i></dt> 
+<dd>If you specify this option, <b>pnmtorle</b> writes the output to this file. If <i>outfile</i> is <b>-</b> or you don't specify <b>-outfile</b>, <b>pnmtorle</b> writes the output to Standard Output. <p>Before Netpbm 10.98 (March 2022), this option is just <b>-o</b>.and <br/> must be separated from its value by a space, not an equal sign.</p>    </dd>
+</dl> <h2>EXAMPLES</h2>
+<pre>   pnmtorle -verbose file.ppm -outfile=file.rle
+</pre>
+<p>While running in verbose mode, convert file.ppm to RLE format and store resulting data in file.rle.</p>
+
+<pre>   pnmtorle -header file.pgm
+</pre>
+<p>Dump the header information of the Netpbm file called file.pgm.</p>
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-rletopnm/">rletopnm</a></b>(1)</p>
+ <h2>AUTHOR</h2>
+<pre>Wes Barris,
+Army High Performance Computing Research Center (AHPCRC)
+Minnesota Supercomputer Center, Inc.
+</pre> <h2>DOCUMENT SOURCE</h2>
+<p>This manual page was generated by the Netpbm tool 'makeman' from HTML source. The master documentation is at</p>
+<dl> 
+ 
+<dd><b>http://netpbm.sourceforge.net/doc/pnmtorle.html</b></dd>
+</dl>

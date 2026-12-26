@@ -8,28 +8,36 @@ url: "/docs/linux/man/1-ppmcolormask/"
 description: "ppmcolormask – produce mask of areas of a certain color in a PPM file"
 ---
 
-<p> ppmcolormask &#8211; produce mask of areas of a certain color in a PPM file </p>
-<h2>SYNOPSIS</h2>
-<p> <code>ppmcolormask</code> <i>color</i> [<i>ppmfile</i>]</p>
-<h2>DESCRIPTION</h2>
-<p> Reads a PPM file as input. Produces a PBM (bitmap) file as output. The output file is the same dimensions as the input file and is black in all places where the input file is the color <i>color</i>, and white everywhere else. </p>
-<p> The output of <code>ppmcolormask</code> is useful as an alpha mask input to <code>pnmcomp</code>. Note that you can generate such an alpha mask automatically as you convert to PNG format with <code><a href="/docs/linux/man/1-pnmtopng/">pnmtopng</a></code>(1). Use its <code>-transparent</code> option. </p>
-<p> <i>ppmfile</i> is the input file. If you don&#8217;t specify <i>ppmfile</i>, the input is from Standard Input. </p>
-<p> The output goes to Standard Output. </p>
-<p> You can specify <i>color</i> five ways:</p>
-<dl>
-<dt>o</dt>
-<dd> An X11-style color name (e.g. <code>black</code>).</dd>
-<dt>o</dt>
-<dd> An X11-style hexadecimal specifier: rgb:r/g/b, where r g and b are each 1- to 4-digit hexadecimal numbers.</dd>
-<dt>o</dt>
-<dd> An X11-style decimal specifier: rgbi:r/g/b, where r g and b are floating point numbers between 0 and 1.</dd>
-<dt>o</dt>
-<dd> For backwards compatibility, an old-X11-style hexadecimal number: #rgb, #rrggbb, #rrrgggbbb, or #rrrrggggbbbb.</dd>
-<dt>o</dt>
-<dd> For backwards compatibility, a triplet of numbers separated by commas: r,g,b, where r g and b are floating point numbers between 0 and 1. (This style was added before MIT came up with the similar rgbi style.) </dd>
+<p>ppmcolormask – produce mask of areas of a certain color in a PPM file</p>
+ <h2>SYNOPSIS</h2>
+<p>ppmcolormask -color=color_list [ppmfile]</p><p>ppmcolormask color [ppmfile]</p><h2>EXAMPLES</h2>
+<pre>    ppmcolormask -color red testimg.ppm &gt;redmask.pbm
+    pamcomp background.ppm testimg.ppm -alpha=redmask.pbm &gt;test.ppm
+    ppmcolormask -color=red,pink,salmon testimg.ppm &gt;reddishmask.pbm
+    ppmcolormask -color=bk:red,bk:orange,bk:yellow testimg.ppm &gt;firemask.pbm
+
+</pre>
+ <h2>DESCRIPTION</h2>
+<p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
+<p><b>ppmcolormask</b> reads a PPM file as input and produces a PBM (bitmap) file as output. The output file is the same dimensions as the input file and is black in all places where the input file is a color indicated by the <b>-color</b> option, and white everywhere else.</p>
+<p>The output of <b>ppmcolormask</b> is useful as a transparency mask input to <b>pamcomp</b>. Note that you don't need <b>ppmcolormask</b> and <b>pamcomp</b> if you are ultimately converting to PNG with <b>pnmtopng</b> because the <b>-transparent</b> option on <b>pnmtopng</b> does the same thing.</p>
+<p><i>ppmfile</i> is the input file. If you don't specify <i>ppmfile</i>, the input is from Standard Input.</p>
+<p>The output goes to Standard Output.</p>
+<p>In the obsolete alternative syntax, specifying the <i>color</i> names a single exact color to be masked.</p>
+<p><b>ppmchange</b> does a similar thing: it modifies an image by changing colors you specify to other colors you specify. The two programs give you somewhat different means of specifying colors in the input image.</p>
+<p>To make a mask of an image's background, without having to tell it what color it is, use <b>pambackground</b>.</p>
+ <h2>OPTIONS</h2>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>ppmcolormask</b> recognizes the following command line option:</p>
+
+<dl> 
+<dt><b>-color=</b><i>color_list</i></dt> 
+<dd>This mandatory option specifies the colors that are to be masked (where the image is one of these colors, the output mask will be black). <p>Examples:</p>   </dd>
 </dl>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-pgmtoppm/">pgmtoppm</a></code>(1), <code><a href="/docs/linux/man/1-pnmcomp/">pnmcomp</a></code>(1), <code><a href="/docs/linux/man/1-pbmmask/">pbmmask</a></code>(1), <code><a href="/docs/linux/man/5-ppm/">ppm</a>(5)</code> </p>
-<h2>AUTHOR</h2>
-<p> Bryan Henderson (bryanh [at] giraffe-data.com) </p>
+<ul> <li><b>-color=red</b></li> <li><b>-color=red,pink,salmon</b></li> <li><b>-color=rgb:80/80/ff</b></li> <li><b>-color=bk:red,bk:orange,bk:yellow</b>  <p><i>color_list</i> is a list of colors separated by commas. Each color is either an exact color name as described for the argument of the <b>pnm_parsecolor()</b> library routine or one of the Berlin-Kay color names . In the latter case, all colors that are better described by that Berlin-Kay color name than any other are in the mask set.</p> <p>The algorithm <b>ppmcolormask</b> uses to determine to which colors a Berlin-Kay color name applies is based on a Sugeno-type fuzzy inference system developed by <i>Kenan Kalajdzic</i> in 2006. The fuzzy model consists of partially linear membership functions defined in the HSV color space. Although more complex algorithms for fuzzy color matching exist, this algorithm is intentionally simplified to achieve a satisfactory speed using relatively compact code.</p> <p>This option was new in Netpbm 10.34 (June 2006). Before that, you must use the <i>color</i> argument and cannot specify a Berlin-Kay color.</p>    </li>
+</ul> <h2>SEE ALSO</h2>
+<p><b>pamfind</b>(1), <b><a href="/docs/linux/man/1-pambackground/">pambackground</a></b>(1), <b><a href="/docs/linux/man/1-ppmchange/">ppmchange</a></b>(1), <b><a href="/docs/linux/man/1-pgmtoppm/">pgmtoppm</a></b>(1), <b><a href="/docs/linux/man/1-pamcomp/">pamcomp</a></b>(1), <b><a href="/docs/linux/man/1-pbmmask/">pbmmask</a></b>(1), <b><a href="/docs/linux/man/1-pnmtopng/">pnmtopng</a></b>(1), <b>ppm</b>(1)</p> <h2>DOCUMENT SOURCE</h2>
+<p>This manual page was generated by the Netpbm tool 'makeman' from HTML source. The master documentation is at</p>
+<dl> 
+ 
+<dd><b>http://netpbm.sourceforge.net/doc/ppmcolormask.html</b></dd>
+</dl>

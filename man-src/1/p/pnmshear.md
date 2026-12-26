@@ -5,28 +5,45 @@ name: "pnmshear"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pnmshear/"
-description: "pnmshear – shear a portable anymap by some angle"
+description: "pnmshear – shear a PNM image by a specified angle"
 ---
 
-<p> pnmshear &#8211; shear a portable anymap by some angle </p>
-<h2>SYNOPSIS</h2>
-<p> <code>pnmshear</code> [<code>-noantialias</code>] <i>angle</i> [<i>pnmfile</i>]</p>
-<h2>DESCRIPTION</h2>
-<p> Reads a portable anymap as input. Shears it by the specified angle and produces a portable anymap as output. If the input file is in color, the output will be too, otherwise it will be grayscale. The angle is in degrees (floating point), and measures this: </p>
-<pre><code>
-+ -- -- -- -+ +-- -- -- -+ | | |\ | OLD | | \ NEW | | | an\ + -- -- -- -+ | gle + -- -- -- -+
-</code></pre>
-<p> If the angle is negative, it shears the other way: </p>
-<pre><code>
-+ -- -- -- -+ | -an + -- -- -- -+ | | | gl / /
-    | OLD | | e / NEW /
-    | | | / /
-              +-- -- -- -+ +-- -- -- -+
-</code></pre>
-<p> The angle should not get too close to 90 or -90, or the resulting anymap will be unreasonably wide. </p>
-<p> The shearing is implemented by looping over the source pixels and distributing fractions to each of the destination pixels. This has an &quot;anti-aliasing&quot; effect &#8211; it avoids jagged edges and similar artifacts. However, it also means that the original colors or gray levels in the image are modified. If you need to keep precisely the same set of colors, you can use the <code>-noantialias</code> flag. This does the shearing by moving pixels without changing their values. If you want anti-aliasing and don&#8217;t care about the precise colors, but still need a limited *number* of colors, you can run the result through <i>ppmquant</i>. </p>
-<p> All flags can be abbreviated to their shortest unique prefix.</p>
-<h2>SEE ALSO</h2>
-<p> <a href="/docs/linux/man/1-pnmrotate/">pnmrotate</a>(1), <a href="/docs/linux/man/1-pnmflip/">pnmflip</a>(1), <a href="/docs/linux/man/5-pnm/">pnm</a>(5), <a href="/docs/linux/man/1-ppmquant/">ppmquant</a>(1)</p>
-<h2>AUTHOR</h2>
-<p> Copyright (C) 1989, 1991 by Jef Poskanzer. </p>
+<p>pnmshear – shear a PNM image by a specified angle</p>
+ <h2>SYNOPSIS</h2>
+<p>pnmshear</p><p>[-noantialias] [-background=color] angle [pnmfile]</p><p>All options can be abbreviated to their shortest unique prefix. You may use two hyphens instead of one to designate an option. You may use either white space or equals signs between an option name and its value.</p><h2>DESCRIPTION</h2>
+<p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
+<p><b>pnmshear</b> reads a PNM image as input and shears it by the specified angle and produce a PNM image as output. If the input file is in color, the output will be too, otherwise it will be grayscale. The angle is in degrees (floating point), and measures this:</p>
+
+<pre>    +-------+  +-------+
+    |       |  |\       \
+    |  OLD  |  | \  NEW  \
+    |       |  |an\       \
+    +-------+  |gle+-------+
+</pre>
+<p>If the angle is negative, it shears the other way:</p>
+<pre>    +-------+  |-an+-------+
+    |       |  |gl/       /
+    |  OLD  |  |e/  NEW  /
+    |       |  |/       /
+    +-------+  +-------+
+</pre>
+<p>The angle should not get too close to 90 or -90, or the resulting image will be unreasonably wide. In fact, if it gets too close, the width will be so large that <b>pnmshear</b> cannot do computations in the word sizes it uses, and the program detects this and fails.</p>
+<p><b>pnmshear</b> does the shearing by looping over the source pixels and distributing fractions to each of the destination pixels. This has an &quot;anti-aliasing&quot; effect - it avoids jagged edges and similar artifacts. However, it also means that the original colors in the image are modified and there are typically more of them than you started with. If you need to keep precisely the same set of colors, see the <b>-noantialias</b> option. If the expanded palette is a problem, you can run the result through <b>pnmquant</b>.</p>
+ <h2>OPTIONS</h2>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pnmshear</b> recognizes the following command line options:</p>
+
+<dl> 
+<dt><b>-background=</b><i>color</i></dt> 
+<dd>This determines the color of the background on which the sheared image sits. <p>Specify the color (<i>color</i>) as described for the argument of the <b>pnm_parsecolor()</b> library routine .</p> <p>By default, if you don't specify this option, <b>pnmshear</b> selects what appears to it to be the background color of the original image. It determines this color rather simplistically, by taking an average of the colors of the two top corners of the image.</p> <p>This option was new in Netpbm 10.37 (December 2006). Before that, <b>pnmshear</b> always behaved as is the default now.</p>  </dd> 
+<dt><b>-noantialias</b></dt> 
+<dd>This option forces <b>pnmshear</b> to simply move pixels around instead of synthesizing output pixels from multiple input pixels. The latter could cause the output to contain colors that are not in the input, which may not be desirable. It also probably makes the output contain a large number of colors. If you need a small number of colors, but it doesn't matter if they are the exact ones from the input, consider using <b>pnmquant</b> on the output instead of using <b>-noantialias</b>. <p>Note that to ensure the output does not contain colors that are not in the input, you also must consider the background color. See the <b>-background</b> option.</p>    </dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-pnmrotate/">pnmrotate</a></b>(1), <b><a href="/docs/linux/man/1-pamflip/">pamflip</a></b>(1), <b>pamhomography</b>(1), <b><a href="/docs/linux/man/1-pnmquant/">pnmquant</a></b>(1), <b>pamrestack</b>(1), <b>pnm</b>(1)</p>
+
+ <h2>AUTHOR</h2>
+<p>Copyright (C) 1989, 1991 by Jef Poskanzer.</p> <h2>DOCUMENT SOURCE</h2>
+<p>This manual page was generated by the Netpbm tool 'makeman' from HTML source. The master documentation is at</p>
+<dl> 
+ 
+<dd><b>http://netpbm.sourceforge.net/doc/pnmshear.html</b></dd>
+</dl>
