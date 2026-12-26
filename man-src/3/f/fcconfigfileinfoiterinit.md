@@ -7,11 +7,10 @@ url: "/docs/linux/man/3-fcconfigfileinfoiterinit/"
 description: "FcConfigFileInfoIterInit – Initialize the iterator"
 ---
 
-<p>FcConfigFileInfoIterInit &#8211; Initialize the iterator </p>
-<h2>Synopsis</h2>
-<p><code>#include &lt;fontconfig/fontconfig.h&gt; </p>
-<p> void FcConfigFileInfoIterInit (FcConfig *</code><i>config</i><code>, FcConfigFileInfoIter *</code><i>iter</i><code>); </code></p>
-<h2>Description</h2>
-<p>Initialize &#8216;iter&#8217; with the first iterator in the config file information list.</p>
-<h2>Since</h2>
+<p>FcConfigFileInfoIterInit – Initialize the iterator</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;fontconfig/fontconfig.h&gt;
+void FcConfigFileInfoIterInit (FcConfig *config, FcConfigFileInfoIter *iter);</code></pre><h2>DESCRIPTION</h2>
+<p>Initialize 'iter' with the first iterator in the config file information list.</p>
+<p>The config file information list is stored in numerical order for filenames i.e. how fontconfig actually read them.</p>
+<p>This function isn't MT-safe. <b>FcConfigReference</b> must be called before using this and then <b>FcConfigDestroy</b> when the relevant values are no longer referenced.</p> <h2>SINCE</h2>
 <p>version 2.12.91</p>

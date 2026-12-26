@@ -7,9 +7,7 @@ url: "/docs/linux/man/3-fcdircacheunload/"
 description: "FcDirCacheUnload – unload a cache file"
 ---
 
-<p>FcDirCacheUnload &#8211; unload a cache file </p>
-<h2>Synopsis</h2>
-<p><code>#include &lt;fontconfig/fontconfig.h&gt; </p>
-<p> void FcDirCacheUnload (FcCache *</code><i>cache</i><code>); </code></p>
-<h2>Description</h2>
+<p>FcDirCacheUnload – unload a cache file</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;fontconfig/fontconfig.h&gt;
+void FcDirCacheUnload (FcCache *cache);</code></pre><h2>DESCRIPTION</h2>
 <p>This function dereferences <i>cache</i>. When no other references to it remain, all memory associated with the cache will be freed.</p>
