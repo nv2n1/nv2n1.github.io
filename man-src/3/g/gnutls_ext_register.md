@@ -5,38 +5,41 @@ name: "gnutls_ext_register"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-gnutls_ext_register/"
-description: "gnutls_ext_register – Register a handler for a TLS extension"
+description: "gnutls_ext_register – API function"
 ---
 
-<p> gnutls_ext_register &#8211; Register a handler for a TLS extension</p>
-<h2>SYNOPSIS</h2>
-<p> <code>#include &lt;<a href="file:/usr/include/gnutls/gnutls.h">gnutls/gnutls.h</a>&gt;</code> </p>
-<p> <code>int gnutls_ext_register(int </code><i>type</i><code>, const char * </code><i>name</i><code>, gnutls_ext_parse_type_t </code><i>parse_type</i><code>, gnutls_ext_recv_func </code><i>recv_func</i><code>, gnutls_ext_send_func </code><i>send_func</i><code>);</code></p>
-<h2>ARGUMENTS</h2>
-<dl>
-<dt>int type</dt>
-<dd> the 16-bit integer referring to the extension type</dd>
-<dt>const char * name</dt>
-<dd> human printable name of the extension used for debugging</dd>
-<dt>gnutls_ext_parse_type_t parse_type</dt>
-<dd> either <code>GNUTLS_EXT_TLS</code> or <code>GNUTLS_EXT_APPLICATION</code>.</dd>
-<dt>gnutls_ext_recv_func recv_func</dt>
-<dd> a function to receive extension data</dd>
-<dt>gnutls_ext_send_func send_func</dt>
-<dd> a function to send extension data</dd></dl>
-<h2>DESCRIPTION</h2>
-<p> This function is used to register a new TLS extension handler.</p>
-<h2>RETURNS</h2>
-<p> <code>GNUTLS_E_SUCCESS</code> on success, or an error code.</p>
-<h2>SINCE</h2>
-<p> 2.6.0</p>
-<h2>REPORTING BUGS</h2>
-<p> Report bugs to &lt;bug-gnutls [at] gnu.org&gt;. GnuTLS home page: <a rel="nofollow" href="http://www.gnu.org/software/gnutls/">http://www.gnu.org/software/gnutls/</a> General help using GNU software: <a rel="nofollow" href="http://www.gnu.org/gethelp/">http://www.gnu.org/gethelp/</a></p>
-<h2>COPYRIGHT</h2>
-<p> Copyright &#169; 2008 Free Software Foundation.<br/>
- Copying and distribution of this file, with or without modification, are permitted in any medium without royalty provided the copyright notice and this notice are preserved.</p>
-<h2>SEE ALSO</h2>
-<p> The full documentation for <code>gnutls</code> is maintained as a Texinfo manual. If the <code>info</code> and <code>gnutls</code> programs are properly installed at your site, the command</p>
-<dl>
-<dd> <code>info gnutls</code></dd></dl>
-<p> should give you access to the complete manual. </p>
+<p>gnutls_ext_register – API function</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;gnutls/gnutls.h&gt;
+int gnutls_ext_register(const char * name, int id, gnutls_ext_parse_type_t parse_point, gnutls_ext_recv_func recv_func, gnutls_ext_send_func send_func, gnutls_ext_deinit_data_func deinit_func, gnutls_ext_pack_func pack_func, gnutls_ext_unpack_func unpack_func);</code></pre><h2>ARGUMENTS</h2>
+<dl> 
+<dt>const char * name</dt> 
+<dd>the name of the extension to register</dd> 
+<dt>int id</dt> 
+<dd>the numeric TLS id of the extension</dd> 
+<dt>gnutls_ext_parse_type_t parse_point</dt> 
+<dd>the parse type of the extension (see gnutls_ext_parse_type_t)</dd> 
+<dt>gnutls_ext_recv_func recv_func</dt> 
+<dd>a function to receive the data</dd> 
+<dt>gnutls_ext_send_func send_func</dt> 
+<dd>a function to send the data</dd> 
+<dt>gnutls_ext_deinit_data_func deinit_func</dt> 
+<dd>a function deinitialize any private data</dd> 
+<dt>gnutls_ext_pack_func pack_func</dt> 
+<dd>a function which serializes the extension's private data (used on session packing for resumption)</dd> 
+<dt>gnutls_ext_unpack_func unpack_func</dt> 
+<dd>a function which will deserialize the extension's private data</dd>
+</dl> <h2>DESCRIPTION</h2>
+<p>This function will register a new extension type. The extension will remain registered until <b>gnutls_global_deinit()</b> is called. If the extension type is already registered then <b>GNUTLS_E_ALREADY_REGISTERED</b> will be returned.</p>
+<p>Each registered extension can store temporary data into the gnutls_session_t structure using <b>gnutls_ext_set_data()</b>, and they can be retrieved using <b>gnutls_ext_get_data()</b>.</p>
+<p>Any extensions registered with this function are valid for the client and TLS1.2 server hello (or encrypted extensions for TLS1.3).</p>
+<p>This function is not thread safe.</p> <h2>RETURNS</h2>
+<p><b>GNUTLS_E_SUCCESS</b> on success, otherwise a negative error code.</p> <h2>SINCE</h2>
+<p>3.4.0</p> <h2>REPORTING BUGS</h2>
+<p>Report bugs to &lt;bugs@gnutls.org&gt;. <br/> Home page: https://www.gnutls.org</p>
+ <h2>COPYRIGHT</h2>
+<p>Copyright © 2001-2023 Free Software Foundation, Inc., and others. <br/> Copying and distribution of this file, with or without modification, are permitted in any medium without royalty provided the copyright notice and this notice are preserved.</p> <h2>SEE ALSO</h2>
+<p>The full documentation for <b>gnutls</b> is maintained as a Texinfo manual. If the /usr/share/doc/gnutls/ directory does not contain the HTML form visit</p>
+<dl> 
+<dt>https://www.gnutls.org/manual/</dt> 
+
+</dl>

@@ -29637,7 +29637,7 @@
 {"id": 322413, "section": "3", "name": "gnutls_error_is_fatal", "url": "/docs/linux/man/3-gnutls_error_is_fatal/", "title": "gnutls_error_is_fatal(3)", "description": "gnutls_error_is_fatal – API function"}
 {"id": 322414, "section": "3", "name": "gnutls_error_to_alert", "url": "/docs/linux/man/3-gnutls_error_to_alert/", "title": "gnutls_error_to_alert(3)", "description": "gnutls_error_to_alert – API function"}
 {"id": 322415, "section": "3", "name": "gnutls_est_record_overhead_size", "url": "/docs/linux/man/3-gnutls_est_record_overhead_size/", "title": "gnutls_est_record_overhead_size(3)", "description": "gnutls_est_record_overhead_size – API function"}
-{"id": 322416, "section": "3", "name": "gnutls_ext_register", "url": "/docs/linux/man/3-gnutls_ext_register/", "title": "gnutls_ext_register(3)", "description": "gnutls_ext_register – Register a handler for a TLS extension"}
+{"id": 322416, "section": "3", "name": "gnutls_ext_register", "url": "/docs/linux/man/3-gnutls_ext_register/", "title": "gnutls_ext_register(3)", "description": "gnutls_ext_register – API function"}
 {"id": 322417, "section": "3", "name": "gnutls_extra_check_version", "url": "/docs/linux/man/3-gnutls_extra_check_version/", "title": "gnutls_extra_check_version(3)", "description": "gnutls_extra_check_version – checks the libgnutls-extra version"}
 {"id": 322418, "section": "3", "name": "gnutls_fingerprint", "url": "/docs/linux/man/3-gnutls_fingerprint/", "title": "gnutls_fingerprint(3)", "description": "gnutls_fingerprint – API function"}
 {"id": 322419, "section": "3", "name": "gnutls_fips140_mode_enabled", "url": "/docs/linux/man/3-gnutls_fips140_mode_enabled/", "title": "gnutls_fips140_mode_enabled(3)", "description": "gnutls_fips140_mode_enabled – API function"}
