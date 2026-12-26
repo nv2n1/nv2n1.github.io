@@ -48476,15 +48476,15 @@
 {"id": 343338, "section": "7", "name": "gpm-types", "url": "/docs/linux/man/7-gpm-types/", "title": "gpm-types(7)", "description": "gpm-types – pointer types (mice, tablets, etc.) managed by gpm. The information below is extracted from the texinfo file, which is the preferred source of information."}
 {"id": 343340, "section": "7", "name": "graphviz", "url": "/docs/linux/man/7-graphviz/", "title": "graphviz(7)", "description": "graphviz – rich set of graph drawing tools"}
 {"id": 343341, "section": "7", "name": "groff", "url": "/docs/linux/man/7-groff/", "title": "groff(7)", "description": "groff – a short reference for the GNU roff language"}
-{"id": 343342, "section": "7", "name": "groff_char", "url": "/docs/linux/man/7-groff_char/", "title": "groff_char(7)", "description": "groff_char – groff glyph names"}
-{"id": 343343, "section": "7", "name": "groff_diff", "url": "/docs/linux/man/7-groff_diff/", "title": "groff_diff(7)", "description": "groff_diff – differences between GNU troff and classical troff"}
+{"id": 343342, "section": "7", "name": "groff_char", "url": "/docs/linux/man/7-groff_char/", "title": "groff_char(7)", "description": "groff_char – GNU roff special character and glyph repertoire"}
+{"id": 343343, "section": "7", "name": "groff_diff", "url": "/docs/linux/man/7-groff_diff/", "title": "groff_diff(7)", "description": "groff_diff – differences between GNU roff and AT&T troff"}
 {"id": 343344, "section": "7", "name": "groff_hdtbl", "url": "/docs/linux/man/7-groff_hdtbl/", "title": "groff_hdtbl(7)", "description": "groff_hdtbl – Heidelberger table macros for GNU roff"}
-{"id": 343345, "section": "7", "name": "groff_man", "url": "/docs/linux/man/7-groff_man/", "title": "groff_man(7)", "description": "groff_man – GNU roff macro package for formatting man pages"}
-{"id": 343346, "section": "7", "name": "groff_mdoc", "url": "/docs/linux/man/7-groff_mdoc/", "title": "groff_mdoc(7)", "description": "' macro is mandatory. If not specified, headers, footers and page layout defaults will not be set and things will be rather unpleasant. The NAME section consists of at least three items. The first ..."}
-{"id": 343347, "section": "7", "name": "groff_me", "url": "/docs/linux/man/7-groff_me/", "title": "groff_me(7)", "description": "groff_me – \"me\" macro package for formatting documents with GNU roff"}
+{"id": 343345, "section": "7", "name": "groff_man", "url": "/docs/linux/man/7-groff_man/", "title": "groff_man(7)", "description": "groff_man – compose manual pages with GNU roff"}
+{"id": 343346, "section": "7", "name": "groff_mdoc", "url": "/docs/linux/man/7-groff_mdoc/", "title": "groff_mdoc(7)", "description": "groff_mdoc – compose BSD-style manual (man) pages with GNU roff"}
+{"id": 343347, "section": "7", "name": "groff_me", "url": "/docs/linux/man/7-groff_me/", "title": "groff_me(7)", "description": "groff_me – “me” macro package for formatting roff documents"}
 {"id": 343348, "section": "7", "name": "groff_mm", "url": "/docs/linux/man/7-groff_mm/", "title": "groff_mm(7)", "description": "groff_mm – memorandum macros for GNU roff"}
 {"id": 343349, "section": "7", "name": "groff_mmse", "url": "/docs/linux/man/7-groff_mmse/", "title": "groff_mmse(7)", "description": ""}
-{"id": 343350, "section": "7", "name": "groff_mom", "url": "/docs/linux/man/7-groff_mom/", "title": "groff_mom(7)", "description": "groff_mom – groff \"mom\" macros; \"mom\" is a \"roff\" language, part of \"groff\""}
+{"id": 343350, "section": "7", "name": "groff_mom", "url": "/docs/linux/man/7-groff_mom/", "title": "groff_mom(7)", "description": "groff_mom – modern macros for document composition with GNU roff"}
 {"id": 343351, "section": "7", "name": "groff_ms", "url": "/docs/linux/man/7-groff_ms/", "title": "groff_ms(7)", "description": "groff_ms – GNU roff manuscript macro package for formatting documents"}
 {"id": 343352, "section": "7", "name": "groff_trace", "url": "/docs/linux/man/7-groff_trace/", "title": "groff_trace(7)", "description": "groff_trace – groff macro package trace.tmac"}
 {"id": 343353, "section": "7", "name": "groff_www", "url": "/docs/linux/man/7-groff_www/", "title": "groff_www(7)", "description": "groff_www – groff macros for authoring web pages"}
