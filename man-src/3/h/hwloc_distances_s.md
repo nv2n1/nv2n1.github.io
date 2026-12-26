@@ -5,34 +5,20 @@ name: "hwloc_distances_s"
 section: "3"
 letter: "h"
 url: "/docs/linux/man/3-hwloc_distances_s/"
-description: "hwloc_distances_s –"
+description: "hwloc_distances_s"
 ---
 
-<p> hwloc_distances_s &#8211; </p>
-<h2>SYNOPSIS</h2>
-<p> #include &lt;hwloc.h&gt;</p>
-<h3>Data Fields</h3>
-<p> unsigned <code>relative_depth</code> </p>
-<p> unsigned <code>nbobjs</code> </p>
-<p> float * <code>latency</code> </p>
-<p> float <code>latency_max</code> </p>
-<p> float <code>latency_base</code> </p>
-<h2>Detailed Description</h2>
-<p> Distances between objects. </p>
-<p> One object may contain a distance structure describing distances between all its descendants at a given relative depth. If the containing object is the root object of the topology, then the distances are available for all objects in the machine. </p>
-<p> If the latency pointer is not NULL, the pointed array contains memory latencies (non-zero values), see below. </p>
-<p> In the future, some other types of distances may be considered. In these cases, latency may be NULL.</p>
-<h2>Field Documentation</h2>
-<h3>float* hwloc_distances_s::latency</h3>
-<p> Matrix of latencies between objects, stored as a one-dimension array. May be NULL if the distances considered here are not latencies. Unless defined by the user, this currently contains latencies between NUMA nodes (as reported in the System Locality Distance Information Table (SLIT) in the ACPI specification), which may or may not be accurate. It corresponds to the latency for accessing the memory of one node from a core in another node. </p>
-<p> Values are normalized to get 1.0 as the minimal value in the matrix. Latency from i-th to j-th object is stored in slot i*nbobjs+j.</p>
-<h3>float hwloc_distances_s::latency_base</h3>
-<p> The multiplier that should be applied to latency matrix to retrieve the original OS-provided latencies. Usually 10 on Linux since ACPI SLIT uses 10 for local latency.</p>
-<h3>float hwloc_distances_s::latency_max</h3>
-<p> The maximal value in the latency matrix.</p>
-<h3>unsigned hwloc_distances_s::nbobjs</h3>
-<p> Number of objects considered in the matrix. It is the number of descendant objects at relative_depth below the containing object. It corresponds to the result of <code>hwloc_get_nbobjs_inside_cpuset_by_depth()</code>.</p>
-<h3>unsigned hwloc_distances_s::relative_depth</h3>
-<p> Relative depth of the considered objects below the object containing this distance information. </p>
-<h2>Author</h2>
-<p> Generated automatically by Doxygen for Hardware Locality (hwloc) from the source code. </p>
+<p>hwloc_distances_s</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;distances.h&gt;</code></pre><h3>Data Fields</h3><p>unsigned nbobjs hwloc_obj_t * objs unsigned long kind hwloc_uint64_t * values</p><h2>Detailed Description</h2>
+<p>Matrix of distances between a set of objects.</p>
+<p>The most common matrix contains latencies between NUMA nodes (as reported in the System Locality Distance Information Table (SLIT) in the ACPI specification), which may or may not be physically accurate. It corresponds to the latency for accessing the memory of one node from a core in another node. The corresponding kind is <b>HWLOC_DISTANCES_KIND_MEANS_LATENCY</b> | <b>HWLOC_DISTANCES_KIND_FROM_USER</b>. The name of this distances structure is &quot;NUMALatency&quot;.</p>
+
+<p>The matrix may also contain bandwidths between random sets of objects, possibly provided by the user, as specified in the kind attribute. Others common distance structures include and &quot;XGMIBandwidth&quot;, &quot;XGMIHops&quot;, &quot;XeLinkBandwidth&quot; and &quot;NVLinkBandwidth&quot;.</p>
+
+<p>Pointers objs and values should not be replaced, reallocated, freed, etc. However callers are allowed to modify kind as well as the contents of objs and values arrays. For instance, if there is a single NUMA node per Package, <b>hwloc_get_obj_with_same_locality()</b> may be used to convert between them and replace NUMA nodes in the objs array with the corresponding Packages. See also <b>hwloc_distances_transform()</b> for applying some transformations to the structure.</p> <h2>Field Documentation</h2> <h3>unsigned long hwloc_distances_s::kind</h3>
+<p>OR'ed set of <b>hwloc_distances_kind_e</b>.</p> <h3>unsigned hwloc_distances_s::nbobjs</h3>
+<p>Number of objects described by the distance matrix.</p> <h3><b>hwloc_obj_t</b>* hwloc_distances_s::objs</h3>
+<p>Array of objects described by the distance matrix. These objects are not in any particular order, see <b>hwloc_distances_obj_index()</b> and <b>hwloc_distances_obj_pair_values()</b> for easy ways to find objects in this array and their corresponding values.</p> <h3>hwloc_uint64_t* hwloc_distances_s::values</h3>
+<p>Matrix of distances between objects, stored as a one-dimension array. Distance from i-th to j-th object is stored in slot i*nbobjs+j. The meaning of the value depends on the kind attribute.</p>
+ <h2>Author</h2>
+<p>Generated automatically by Doxygen for Hardware Locality (hwloc) from the source code.</p>
