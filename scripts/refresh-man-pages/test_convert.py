@@ -547,6 +547,43 @@ class ReadSourceSoInclude(unittest.TestCase):
             "bson_init \u2013 The bson_init() function shall initialize a stack-allocated bson_t.",
         )
 
+    def test_extract_description_skips_admonitions_falls_back_after_pre_and_double_dash(self):
+        # Leading Warning: admonition skipped in favor of DESCRIPTION
+        admon_body = (
+            "<p><b>Warning:</b></p>\n<p>Deprecated API.</p>\n"
+            "<h2>DESCRIPTION</h2>\n<p><b>Note:</b></p>\n"
+            "<p>Provides a MongoDB GridFS implementation &lt;https://example.com/docs.&gt;.</p>"
+        )
+        self.assertEqual(
+            convert.extract_description(admon_body, "mongoc_gridfs_t"),
+            "mongoc_gridfs_t \u2013 Provides a MongoDB GridFS implementation.",
+        )
+
+        # Post-</pre> fallback when DESCRIPTION is absent
+        post_pre = (
+            "<pre><code>void mongoc_database_destroy (mongoc_database_t *db);</code></pre>\n"
+            "<p>Releases all resources associated with db.</p>"
+        )
+        self.assertEqual(
+            convert.extract_description(post_pre, "mongoc_database_destroy"),
+            "mongoc_database_destroy \u2013 Releases all resources associated with db.",
+        )
+
+        # Double-dash separator (apt-file Pod::Man style)
+        double_dash = "<p>apt-file -- APT package searching utility</p>"
+        self.assertEqual(
+            convert.extract_description(double_dash, "apt-file"),
+            "apt-file \u2013 APT package searching utility",
+        )
+
+    def test_clean_sphinx_local_anchors_gated_on_sphinx(self):
+        html = "<p>See Custom Log Handlers &lt;#custom-log-handlers&gt;.</p>"
+        self.assertEqual(convert.clean_external_artifacts(html, is_sphinx=False), html)
+        self.assertEqual(
+            convert.clean_external_artifacts(html, is_sphinx=True),
+            "<p>See Custom Log Handlers.</p>",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
