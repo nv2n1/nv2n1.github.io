@@ -4,7 +4,7 @@ name: "mongoc_iovec_t"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-mongoc_iovec_t/"
-description: "mongoc_iovec_t"
+description: "mongoc_iovec_t – The mongoc_iovec_t structure is a portability abstraction for consumers of the mongoc_stream_t interfaces."
 ---
 
 <pre><code>#include &lt;mongoc/mongoc.h&gt;

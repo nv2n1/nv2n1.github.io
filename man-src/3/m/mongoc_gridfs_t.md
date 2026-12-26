@@ -4,7 +4,7 @@ name: "mongoc_gridfs_t"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-mongoc_gridfs_t/"
-description: "Warning:"
+description: "mongoc_gridfs_t provides a MongoDB gridfs implementation."
 ---
 
 <p><b>Warning:</b></p> <p>This GridFS implementation does not conform to the MongoDB GridFS specification &lt;https://github.com/mongodb/specifications/blob/master/source/gridfs/gridfs-spec.md&gt;. For a spec compliant implementation, use mongoc_gridfs_bucket_t.</p><h2>SYNOPSIS</h2>
