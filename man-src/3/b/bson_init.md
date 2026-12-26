@@ -5,19 +5,14 @@ name: "bson_init"
 section: "3"
 letter: "b"
 url: "/docs/linux/man/3-bson_init/"
-description: "bson_init() – The bson_init() function shall initialize a bson_t that is placed on the stack. This is equivalent to initializing a bson_t to BSON_INITIALIZER."
+description: "bson_init – The bson_init() function shall initialize a bson_t that is placed on the stack."
 ---
 
-<p> bson_init() &#8211; The bson_init() function shall initialize a bson_t that is placed on the stack. This is equivalent to initializing a bson_t to BSON_INITIALIZER.</p>
-<h2>SYNOPSIS</h2>
-<pre><code>
-void bson_init(bson_t *b);
-</code></pre>
-<h2>PARAMETERS</h2>
-<dl>
-<dt><code>b</code></dt>
-<dd> A <code>bson_t</code> \&amp;.</dd></dl>
-<h2>DESCRIPTION</h2>
-<p> The <code><a href="/docs/linux/man/3-bson_init/">bson_init</a>(3)</code> function shall initialize a <code>bson_t</code> that is placed on the stack. This is equivalent to initializing a <code>bson_t</code> to <code>BSON_INITIALIZER</code> \&amp;. </p>
-<h2>COLOPHON</h2>
-<p> This page is part of libbson. Please report any bugs at <a rel="nofollow" href="https://jira.mongodb.org/browse/CDRIVER.">https://jira.mongodb.org/browse/CDRIVER.</a> </p>
+<pre><code>void
+bson_init (bson_t *b);</code></pre><h2>PARAMETERS</h2> <dl> 
+<dt>•</dt> 
+<dd><b>b</b>: A bson_t.</dd>
+</dl><h2>DESCRIPTION</h2>
+<p>The bson_init() function shall initialize a bson_t that is placed on the stack. This is equivalent to initializing a bson_t to <b>BSON_INITIALIZER</b>.</p> <h2>Author</h2>
+<p>MongoDB, Inc</p> <h2>Copyright</h2>
+<p>2009-present, MongoDB, Inc.</p>

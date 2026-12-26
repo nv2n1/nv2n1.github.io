@@ -5,30 +5,15 @@ name: "bson_init_static"
 section: "3"
 letter: "b"
 url: "/docs/linux/man/3-bson_init_static/"
-description: "bson_init_static() – The bson_init_static() function shall shall initialize a read-only bson_t on the stack using the data provided. No copies of the data will be made and therefore must remain val..."
+description: "bson_init_static – The bson_init_static() function shall initialize a read-only bson_t on the stack using the data provided."
 ---
 
-<p> bson_init_static() &#8211; The bson_init_static() function shall shall initialize a read-only bson_t on the stack using the data provided. No copies of the data will be made and therefore must remain valid for the lifetime of the bson_t.</p>
-<h2>SYNOPSIS</h2>
-<pre>
-bool
-bson_init_static (bson_t        *b,
-                  const uint8_t *data,
-                  size_t         length);
-</pre>
-<h2>PARAMETERS</h2>
-<dl>
-<dt><code>b</code></dt>
-<dd> A <code>bson_t</code> \&amp;.</dd></dl>
-<dl>
-<dt><code>data</code></dt>
-<dd> A buffer to initialize with.</dd></dl>
-<dl>
-<dt><code>length</code></dt>
-<dd> The length of <code>data</code> in bytes.</dd></dl>
-<h2>DESCRIPTION</h2>
-<p> The <code><a href="/docs/linux/man/3-bson_init_static/">bson_init_static</a>(3)</code> function shall shall initialize a read-only <code>bson_t</code> on the stack using the data provided. No copies of the data will be made and therefore must remain valid for the lifetime of the <code>bson_t</code> \&amp;. </p>
-<h2>RETURNS</h2>
-<p> <code><a href="/docs/linux/man/3-bson_init_static/">bson_init_static</a>(3)</code> will return <code>true</code> if the <code>bson_t</code> was successfully initialized. </p>
-<h2>COLOPHON</h2>
-<p> This page is part of libbson. Please report any bugs at <a rel="nofollow" href="https://jira.mongodb.org/browse/CDRIVER.">https://jira.mongodb.org/browse/CDRIVER.</a> </p>
+<pre><code>bool
+bson_init_static (bson_t *b, const uint8_t *data, size_t length);</code></pre><h2>PARAMETERS</h2> <ul> <li><b>b</b>: A bson_t.</li> <li><b>data</b>: A buffer to initialize with.</li> <li><b>length</b>: The length of <b>data</b> in bytes.</li>
+</ul><h2>DESCRIPTION</h2>
+<p>The bson_init_static() function shall initialize a read-only bson_t on the stack using the data provided. No copies of the data will be made and therefore must remain valid for the lifetime of the bson_t.</p>
+<p>The resulting <i>bson_t</i> has internal references and therefore must not be copied to avoid dangling pointers in the copy.</p>
+<p>It is an error if <b>length</b> does not match the length embedded in the first four bytes of the BSON data in <b>data</b>.</p> <h2>RETURNS</h2>
+<p>Returns <b>true</b> if bson_t was successfully initialized, otherwise <b>false</b>. The function can fail if <b>data</b> or <b>length</b> are invalid.</p> <h2>Author</h2>
+<p>MongoDB, Inc</p> <h2>Copyright</h2>
+<p>2009-present, MongoDB, Inc.</p>
