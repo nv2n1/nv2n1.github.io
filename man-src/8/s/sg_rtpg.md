@@ -7,39 +7,34 @@ url: "/docs/linux/man/8-sg_rtpg/"
 description: "sg_rtpg – send SCSI REPORT TARGET PORT GROUPS command"
 ---
 
-<p>sg_rtpg &#8211; send SCSI REPORT TARGET PORT GROUPS command</p>
-<h2>Synopsis</h2>
-<p><code>sg_rtpg</code> [<i>--decode</i>] [<i>--help</i>] [<i>--hex</i>] [<i>--raw</i>] [<i>--verbose</i>] [<i>--version</i>] <i>DEVICE</i></p>
-<h2>Description</h2>
-<p>Send a SCSI REPORT TARGET PORT GROUPS command to <i>DEVICE</i> and outputs the response. </p>
-<p> Target port group access is described in SPC-3 found at <a rel="nofollow" href="http://www.t10.org">www.t10.org</a> in section 5.8 (in rev 21c dated 2005/1/15). The Report Target Port Groups command is also described in that document.</p>
-<h2>Options</h2>
+<p>sg_rtpg – send SCSI REPORT TARGET PORT GROUPS command</p> <h2>SYNOPSIS</h2>
+<pre><code>sg_rtpg [--decode] [--help] [--hex]
+    [--raw] [--readonly] [--verbose] [--version]
+    DEVICE</code></pre><h2>DESCRIPTION</h2>
+<p>Send a SCSI REPORT TARGET PORT GROUPS command to <i>DEVICE</i> and outputs the response.</p>
+<p>Target port group access is described in SPC-3 and SPC-4 found at www.t10.org . The most recent draft of SPC-4 is revision 37 in which target port groups are described in section 5.15 .</p> <h2>OPTIONS</h2>
 <p>Arguments to long options are mandatory for short options as well.</p>
-<dl>
-<dt><code>-d</code>, <code>--decode</code></dt>
-<dd>decodes the status code and asymmetric access state from each target port group descriptor returned. The default action is not to decode these values.</dd>
-<dt><code>-e</code>, <code>--extended</code></dt>
-<dd>use extended header format for parameter data.</dd>
-<dt><code>-h</code>, <code>--help</code></dt>
-<dd>output the usage message then exit.</dd>
-<dt><code>-H</code>, <code>--hex</code></dt>
-<dd>output response in hex (rather than partially or fully decode it).</dd>
-<dt><code>-r</code>, <code>--raw</code></dt>
-<dd>output response in binary to stdout.</dd>
-<dt><code>-v</code>, <code>--verbose</code></dt>
-<dd>increase the level of verbosity, (i.e. debug output).</dd>
-<dt><code>-V</code>, <code>--version</code></dt>
-<dd>print the version string and then exit.</dd></dl>
-<h2>Notes</h2>
-<p>The Report Target Port Groups command should be supported whenever the TPGS bits in a standard INQUIRY response are greater than zero. [View with sg_inq utility.]</p>
-<h2>Exit Status</h2>
-<p>The exit status of sg_rtpg is 0 when it is successful. Otherwise see the <a href="/docs/linux/man/8-sg3_utils/">sg3_utils</a>(8) man page.</p>
-<h2>Authors</h2>
-<p>Written by Douglas Gilbert.</p>
-<h2>Reporting Bugs</h2>
-<p>Report bugs to &lt;dgilbert at interlog dot com&gt;.</p>
-<h2>Copyright</h2>
-<p>Copyright &#169; 2004-2012 Christophe Varoqui and Douglas Gilbert<br/>
- This software is distributed under a FreeBSD license. There is NO warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.</p>
-<h2>See Also</h2>
-<p><code>sg_inq(sg3_utils)</code> </p>
+<dl> 
+<dt><b>-d</b>, <b>--decode</b></dt> 
+<dd>decodes the status code and asymmetric access state from each target port group descriptor returned. The default action is not to decode these values.</dd> 
+<dt><b>-e</b>, <b>--extended</b></dt> 
+<dd>use extended header format for parameter data. This sets the PARAMETER DATA FORMAT field in the cdb to 1.</dd> 
+<dt><b>-h</b>, <b>--help</b></dt> 
+<dd>output the usage message then exit.</dd> 
+<dt><b>-H</b>, <b>--hex</b></dt> 
+<dd>output response in hex (rather than partially or fully decode it).</dd> 
+<dt><b>-r</b>, <b>--raw</b></dt> 
+<dd>output response in binary to stdout.</dd> 
+<dt><b>-R</b>, <b>--readonly</b></dt> 
+<dd>open the <i>DEVICE</i> read-only (e.g. in Unix with the O_RDONLY flag). The default is to open it read-write.</dd> 
+<dt><b>-v</b>, <b>--verbose</b></dt> 
+<dd>increase the level of verbosity, (i.e. debug output).</dd> 
+<dt><b>-V</b>, <b>--version</b></dt> 
+<dd>print the version string and then exit.</dd>
+</dl> <h2>NOTES</h2>
+<p>The Report Target Port Groups command should be supported whenever the TPGS bits in a standard INQUIRY response are greater than zero. [View with sg_inq utility.]</p> <h2>EXIT STATUS</h2>
+<p>The exit status of sg_rtpg is 0 when it is successful. Otherwise see the <a href="/docs/linux/man/8-sg3_utils/">sg3_utils</a>(8) man page.</p> <h2>AUTHORS</h2>
+<p>Written by Douglas Gilbert.</p> <h2>REPORTING BUGS</h2>
+<p>Report bugs to &lt;dgilbert at interlog dot com&gt;.</p> <h2>COPYRIGHT</h2>
+<p>Copyright © 2004-2014 Christophe Varoqui and Douglas Gilbert <br/> This software is distributed under a BSD-2-Clause license. There is NO warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.</p> <h2>SEE ALSO</h2>
+<p><b>sg_inq(sg3_utils)</b></p>

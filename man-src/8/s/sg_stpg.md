@@ -7,50 +7,47 @@ url: "/docs/linux/man/8-sg_stpg/"
 description: "sg_stpg – send SCSI SET TARGET PORT GROUPS command"
 ---
 
-<p>sg_stpg &#8211; send SCSI SET TARGET PORT GROUPS command</p>
-<h2>Synopsis</h2>
-<p><code>sg_stpg</code> [<i>--active</i>] [<i>--help</i>] [<i>--hex</i>] [<i>--offline</i>] [<i>--optimized</i>] [<i>--raw</i>] [<i>--standby</i>] [<i>--state=S,S&#8230;</i>] [<i>--tp=P,P&#8230;</i>] [<i>--unavailable</i>] [<i>--verbose</i>] [<i>--version</i>] <i>DEVICE</i></p>
-<h2>Description</h2>
-<p>Send a SCSI SET TARGET PORT GROUPS command to <i>DEVICE</i>. This utility has different modes depending on whether the <i>--tp=</i> option is given. If <i>--tp=</i> is given then the SET TARGET PORT GROUPS command parameter block is built with a descriptor for each element in the list given to <i>--tp=</i>. The corresponding asymmetric access state value is either taken from the <i>--state=</i> list or, if that is not given, from one of the explicit state options (e.g. <i>--unavailable</i>), used repeatedly if required. If <i>--tp=</i> is not given then a sequence of SCSI commands are sent to the <i>DEVICE</i> leading up to the SET TARGET PORT GROUPS command. First an INQUIRY is sent to fetch the device identification VPD page to find the (primary) target port group associated with <i>DEVICE</i>. Then a REPORT TARGET PORT GROUPS command is issued to find the current state and whether a transition to the requested state is supported. If so the SET TARGET PORT GROUPS command is sent. Target port group access is described in SPC-4 found at <a rel="nofollow" href="http://www.t10.org">www.t10.org</a> in sections 5.8 and 5.16 (in rev 36e dated 2012/8/24). The SET TARGET PORT GROUPS command is also described in section 6.45 of that document. </p>
-<h2>Options</h2>
+<p>sg_stpg – send SCSI SET TARGET PORT GROUPS command</p> <h2>SYNOPSIS</h2>
+<pre><code>sg_stpg [--active] [--help] [--hex]
+    [--offline] [--optimized] [--raw] [--standby]
+    [--state=S,S...] [--tp=P,P...] [--unavailable]
+    [--verbose] [--version] DEVICE</code></pre><h2>DESCRIPTION</h2>
+<p>Send a SCSI SET TARGET PORT GROUPS command to <i>DEVICE</i>. This utility has different modes depending on whether the <i>--tp=</i> option is given.</p>
+<p>If <i>--tp=</i> is given then the SET TARGET PORT GROUPS command parameter block is built with a descriptor for each element in the list given to <i>--tp=</i>. The corresponding asymmetric access state value is either taken from the <i>--state=</i> list or, if that is not given, from one of the explicit state options (e.g. <i>--unavailable</i>), used repeatedly if required.</p>
+<p>If <i>--tp=</i> is not given then a sequence of SCSI commands are sent to the <i>DEVICE</i> leading up to the SET TARGET PORT GROUPS command. First an INQUIRY is sent to fetch the device identification VPD page to find the (primary) target port group associated with <i>DEVICE</i>. Then a REPORT TARGET PORT GROUPS command is issued to find the current state and whether a transition to the requested state is supported. If so the SET TARGET PORT GROUPS command is sent.</p>
+<p>Target port group access is described in SPC-4 found at www.t10.org in sections 5.8 and 5.16 (in rev 36e dated 2012/8/24). The SET TARGET PORT GROUPS command is also described in section 6.45 of that document.</p> <h2>OPTIONS</h2>
 <p>Arguments to long options are mandatory for short options as well. The options are arranged in alphabetical order based on the long option name.</p>
-<dl>
-<dt><code>-a</code>, <code>--active</code></dt>
-<dd>set active/non-optimized state.</dd>
-<dt><code>-h</code>, <code>--help</code></dt>
-<dd>output the usage message then exit.</dd>
-<dt><code>-H</code>, <code>--hex</code></dt>
-<dd>output response to the REPORT TARGET PORT GROUPS command in hex then exit.</dd>
-<dt><code>-O</code>, <code>-l</code>, <code>--offline</code></dt>
-<dd>set offline state. This is the appropriate state to set a target port to prior to removing the device. Note that a relative target port identifier should be given with this state (rather than a target port group identifier that all other states take).</dd>
-<dt><code>-o</code>, <code>--optimized</code></dt>
-<dd>set active/optimized state. If no other state options or <i>--tp=</i> option are given then active/optimized is the default state.</dd>
-<dt><code>-r</code>, <code>--raw</code></dt>
-<dd>output response to the REPORT TARGET PORT GROUPS command in binary to stdout then exit.</dd>
-<dt><code>-s</code>, <code>--standby</code></dt>
-<dd>set standby state. Port group shall accept those commands listed for &quot;unavailable&quot; state plus LOG SELECT/SENSE, MODE SELECT/SENSE, RECEIVE DIAGNOSTIC RESULTS, SEND DIAGNOSTIC, PERSISTENT RESERVE IN/OUT commands.</dd>
-<dt><code>-S</code>, <code>--state</code>=<i>S,S&#8230;</i></dt>
-<dd>specifies a comma separated list (one element of more) of states. Either a number or an abbreviation can be given. A number is assumed to be a decimal number unless it is prefixed by &quot;0x&quot; or has a trailing &quot;h&quot; in which case a hexadecimal value is assumed. Only the values 0, 1, 2, 3 or 14 are accepted. The accepted abbreviations are &quot;an&quot;, &quot;ao&quot;, &quot;o&quot;, &quot;s&quot; or &quot;u&quot;; which represent active/non-optimized(1), active/optimized(0), offline(14), standby(2) or unavailable(3) respectively.</dd>
-<dt><code>-t</code>, <code>--tp</code>=<i>P,P&#8230;</i></dt>
-<dd>specifies a comma separated list (one element of more). Each elements is either a target port group identifier (when the corresponding state is other than &quot;offline&quot;) or a relative target port identifier (when the corresponding state is &quot;offline&quot;). Each element is assumed to be a decimal number unless it is prefixed by &quot;0x&quot; or has a trailing &quot;h&quot; in which case a hexadecimal value is assumed.</dd>
-<dt><code>-u</code>, <code>--unavailable</code></dt>
-<dd>set unavailable state. Port group shall only accept INQUIRY, REPORT LUNS, REPORT/SET TARGET PORT GROUPS, REQUEST SENSE and READ/WRITE BUFFER commands.</dd>
-<dt><code>-v</code>, <code>--verbose</code></dt>
-<dd>increase the level of verbosity, (i.e. debug output).</dd>
-<dt><code>-V</code>, <code>--version</code></dt>
-<dd>print the version string and then exit.</dd></dl>
-<h2>Notes</h2>
-<p>The SET TARGET PORT GROUPS command should be supported whenever the TPGS value in a standard INQUIRY response is 2 or 3. [View with sg_inq utility.] </p>
-<p> Notice that the offline state is termed as a &quot;secondary target port asymmetric access state&quot; and takes a relative target port identifier (i.e. acts on a single target port). All the other states are termed as &quot;primary target port asymmetric access states&quot; and each takes a target port group identifier (i.e. acts on one or more target ports). </p>
-<p> When <i>--tp=</i> is given then the same number of elements should be given to the <i>--state=</i> option. If more than one list element is given to <i>--tp=</i> and an equal number of elements is _not_ given to the <i>--state=</i> option, then if only one state is specified then it is repeated.</p>
-<h2>Exit Status</h2>
-<p>The exit status of sg_stpg is 0 when it is successful. Otherwise see the <a href="/docs/linux/man/8-sg3_utils/">sg3_utils</a>(8) man page.</p>
-<h2>Authors</h2>
-<p>Written by Douglas Gilbert.</p>
-<h2>Reporting Bugs</h2>
-<p>Report bugs to &lt;dgilbert at interlog dot com&gt;.</p>
-<h2>Copyright</h2>
-<p>Copyright &#169; 2007-2012 Hannes Reinecke, Christophe Varoqui and Douglas Gilbert<br/>
- This software is distributed under a FreeBSD license. There is NO warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.</p>
-<h2>See Also</h2>
-<p><code>sg_inq, sg_rtpg (sg3_utils)</code> </p>
+<dl> 
+<dt><b>-a</b>, <b>--active</b></dt> 
+<dd>set active/non-optimized state.</dd> 
+<dt><b>-h</b>, <b>--help</b></dt> 
+<dd>output the usage message then exit.</dd> 
+<dt><b>-H</b>, <b>--hex</b></dt> 
+<dd>output response to the REPORT TARGET PORT GROUPS command in hex then exit.</dd> 
+<dt><b>-O</b>, <b>-l</b>, <b>--offline</b></dt> 
+<dd>set offline state. This is the appropriate state to set a target port to prior to removing the device. Note that a relative target port identifier should be given with this state (rather than a target port group identifier that all other states take).</dd> 
+<dt><b>-o</b>, <b>--optimized</b></dt> 
+<dd>set active/optimized state. If no other state options or <i>--tp=</i> option are given then active/optimized is the default state.</dd> 
+<dt><b>-r</b>, <b>--raw</b></dt> 
+<dd>output response to the REPORT TARGET PORT GROUPS command in binary to stdout then exit.</dd> 
+<dt><b>-s</b>, <b>--standby</b></dt> 
+<dd>set standby state. Port group shall accept those commands listed for &quot;unavailable&quot; state plus LOG SELECT/SENSE, MODE SELECT/SENSE, RECEIVE DIAGNOSTIC RESULTS, SEND DIAGNOSTIC, PERSISTENT RESERVE IN/OUT commands.</dd> 
+<dt><b>-S</b>, <b>--state</b>=<i>S,S...</i></dt> 
+<dd>specifies a comma separated list (one element of more) of states. Either a number or an abbreviation can be given. A number is assumed to be a decimal number unless it is prefixed by &quot;0x&quot; or has a trailing &quot;h&quot; in which case a hexadecimal value is assumed. Only the values 0, 1, 2, 3 or 14 are accepted. The accepted abbreviations are &quot;an&quot;, &quot;ao&quot;, &quot;o&quot;, &quot;s&quot; or &quot;u&quot;; which represent active/non-optimized(1), active/optimized(0), offline(14), standby(2) or unavailable(3) respectively.</dd> 
+<dt><b>-t</b>, <b>--tp</b>=<i>P,P...</i></dt> 
+<dd>specifies a comma separated list (one element of more). Each elements is either a target port group identifier (when the corresponding state is other than &quot;offline&quot;) or a relative target port identifier (when the corresponding state is &quot;offline&quot;). Each element is assumed to be a decimal number unless it is prefixed by &quot;0x&quot; or has a trailing &quot;h&quot; in which case a hexadecimal value is assumed.</dd> 
+<dt><b>-u</b>, <b>--unavailable</b></dt> 
+<dd>set unavailable state. Port group shall only accept INQUIRY, REPORT LUNS, REPORT/SET TARGET PORT GROUPS, REQUEST SENSE and READ/WRITE BUFFER commands.</dd> 
+<dt><b>-v</b>, <b>--verbose</b></dt> 
+<dd>increase the level of verbosity, (i.e. debug output).</dd> 
+<dt><b>-V</b>, <b>--version</b></dt> 
+<dd>print the version string and then exit.</dd>
+</dl> <h2>NOTES</h2>
+<p>The SET TARGET PORT GROUPS command should be supported whenever the TPGS value in a standard INQUIRY response is 2 or 3. [View with sg_inq utility.]</p>
+<p>Notice that the offline state is termed as a &quot;secondary target port asymmetric access state&quot; and takes a relative target port identifier (i.e. acts on a single target port). All the other states are termed as &quot;primary target port asymmetric access states&quot; and each takes a target port group identifier (i.e. acts on one or more target ports).</p>
+<p>When <i>--tp=</i> is given then the same number of elements should be given to the <i>--state=</i> option. If more than one list element is given to <i>--tp=</i> and an equal number of elements is _not_ given to the <i>--state=</i> option, then if only one state is specified then it is repeated.</p> <h2>EXIT STATUS</h2>
+<p>The exit status of sg_stpg is 0 when it is successful. Otherwise see the <a href="/docs/linux/man/8-sg3_utils/">sg3_utils</a>(8) man page.</p> <h2>AUTHORS</h2>
+<p>Written by Douglas Gilbert.</p> <h2>REPORTING BUGS</h2>
+<p>Report bugs to &lt;dgilbert at interlog dot com&gt;.</p> <h2>COPYRIGHT</h2>
+<p>Copyright © 2007-2014 Hannes Reinecke, Christophe Varoqui and D Gilbert <br/> This software is distributed under a BSD-2-Clause license. There is NO warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.</p> <h2>SEE ALSO</h2>
+<p><b>sg_inq, sg_rtpg (sg3_utils)</b></p>

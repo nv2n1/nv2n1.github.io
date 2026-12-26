@@ -7,72 +7,86 @@ url: "/docs/linux/man/8-sg_sanitize/"
 description: "sg_sanitize – remove all user data from disk with SCSI SANITIZE command"
 ---
 
-<p>sg_sanitize &#8211; remove all user data from disk with SCSI SANITIZE command</p>
-<h2>Synopsis</h2>
-<p><code>sg_sanitize</code> [<i>--ause</i>] [<i>--block</i>] [<i>--count=OC</i>] [<i>--crypto</i>] [<i>--early</i>] [<i>--fail</i>] [<i>--help</i>] [<i>--invert</i>] [<i>--ipl=LEN</i>] [<i>--overwrite</i>] [<i>--pattern=PF</i>] [<i>--quick</i>] [<i>--test=TE</i>] [<i>--verbose</i>] [<i>--version</i>] [<i>--wait</i>] <i>DEVICE</i></p>
-<h2>Description</h2>
-<p>This utility invokes the SCSI SANITIZE command. This command was first introduced in the SBC-3 revision 27 draft. The purpose of the sanitize operation is to alter the information in the cache and on the medium of a logical unit (e.g. a disk) so that the recovery of user data is not possible. If that user data cannot be erased, or is in the process of being erased, then the sanitize operation prevents access to that user data. </p>
-<p> Once a SCSI SANITIZE command has successfully started, then user data from that disk is no longer available. Even if the disk is power cycled, the sanitize operation will continue after power is re-instated until it is complete. </p>
-<p> This utility requires either the <i>--block</i>, <i>--crypto</i>, <i>--fail</i> or <i>--overwrite</i> option. With the <i>--block</i>, <i>--crypto</i> or <i>--overwrite</i> option the user is given 15 seconds to reconsider whether they wish to erase all the data on a disk, unless the <i>--quick</i> option is given in which case the sanitize operation starts immediately. The disk&#8217;s INQUIRY response strings are printed out just in case the wrong <i>DEVICE</i> has been given. </p>
-<p> If the <i>--early</i> option is given this utility will exit soon after starting the SANITIZE command with the IMMED bit set. The user can monitor the progress of the sanitize operation with the &quot;sg_request --num=9999 --progress&quot; which sends a REQUEST SENSE command every 30 seconds. Otherwise if the <i>--wait</i> option is given then this utility will wait until the SANITIZE command completes (or fails) and that can be many hours. </p>
-<p> If neither the <i>--early</i> nor <i>--wait</i> option is given then the SANITIZE command is started with the IMMED bit set. After that this utility sends a REQUEST SENSE command every 60 seconds until there are no more progress indications.</p>
-<h2>Options</h2>
+<p>sg_sanitize – remove all user data from disk with SCSI SANITIZE command</p> <h2>SYNOPSIS</h2>
+<pre><code>sg_sanitize [--ause] [--block]
+    [--count=OC] [--crypto] [--dry-run] [--desc]
+    [--early] [--fail] [--help] [--invert]
+    [--ipl=LEN] [--overwrite] [--pattern=PF]
+    [--quick] [--test=TE] [--timeout=SECS]
+    [--verbose] [--version] [--wait] [--zero]
+    [--znr] DEVICE</code></pre><h2>DESCRIPTION</h2>
+<p>This utility invokes the SCSI SANITIZE command. This command was first introduced in the SBC-3 revision 27 draft. The purpose of the sanitize operation is to alter the information in the cache and on the medium of a logical unit (e.g. a disk) so that the recovery of user data is not possible. If that user data cannot be erased, or is in the process of being erased, then the sanitize operation prevents access to that user data.</p>
+<p>Once a SCSI SANITIZE command has successfully started, then user data from that disk is no longer available. Even if the disk is power cycled, the sanitize operation will continue after power is re-instated until it is complete.</p>
+<p>This utility requires either the <i>--block</i>, <i>--crypto</i>, <i>--fail</i> or <i>--overwrite</i> option. With the <i>--block</i>, <i>--crypto</i> or <i>--overwrite</i> option the user is given 15 seconds to reconsider whether they wish to erase all the data on a disk, unless the <i>--quick</i> option is given in which case the sanitize operation starts immediately. The disk's INQUIRY response strings are printed out just in case the wrong <i>DEVICE</i> has been given.</p>
+<p>If the <i>--early</i> option is given then this utility will exit soon after starting the SANITIZE command with the IMMED bit set. The user can monitor the progress of the sanitize operation with the &quot;sg_requests --num=9999 --progress&quot; which sends a REQUEST SENSE command every 30 seconds. Otherwise if the <i>--wait</i> option is given then this utility will wait until the SANITIZE command completes (or fails) and that can be many hours.</p>
+<p>If the <i>--wait</i> option is not given then the SANITIZE command is started with the IMMED bit set. If neither the <i>--early</i> nor the <i>--wait</i> options are given then this utility sends a REQUEST SENSE command after every 60 seconds until there are no more progress indications in which case this utility exits silently. If additionally the <i>--verbose</i> option is given the exit will be marked by a short message that the sanitize seems to have succeeded.</p> <h2>OPTIONS</h2>
 <p>Arguments to long options are mandatory for short options as well. The options are arranged in alphabetical order based on the long option name.</p>
-<dl>
-<dt><code>-A</code>, <code>--ause</code></dt>
-<dd>sets the AUSE bit in the cdb. AUSE is an acronym for &quot;allow unrestricted sanitize exit&quot;. Default action is to leave the bit cleared.</dd>
-<dt><code>-B</code>, <code>--block</code></dt>
-<dd>perform a &quot;block erase&quot; sanitize operation.</dd>
-<dt><code>-c</code>, <code>--count</code>=<i>OC</i></dt>
-<dd>where <i>OC</i> is the &quot;overwrite count&quot; associated with the &quot;overwrite&quot; sanitize operation. <i>OC</i> can be a value between 1 and 31 and 1 is the default.</dd>
-<dt><code>-C</code>, <code>--crypto</code></dt>
-<dd>perform a &quot;cryptographic erase&quot; sanitize operation.</dd>
-<dt><code>-e</code>, <code>--early</code></dt>
-<dd>the default action of this utility is to poll the disk every 60 seconds to fetch the progress indication until the sanitize is finished. When this option is given this utility will exit &quot;early&quot; as soon as the sanitize has commenced. This option and <i>--wait</i> cannot both be given.</dd>
-<dt><code>-F</code>, <code>--fail</code></dt>
-<dd>perform an &quot;exit failure mode&quot; sanitize operation. Typically requires the preceding SANITIZE command to have set the AUSE bit.</dd>
-<dt><code>-h</code>, <code>--help</code></dt>
-<dd>print out the usage information then exit.</dd>
-<dt><code>-i</code>, <code>--ipl</code>=<i>LEN</i></dt>
-<dd>set the initialization pattern length to <i>LEN</i> bytes. By default it is set to the length of the pattern file (<i>PF</i>). Only active when the <i>--overwrite</i> option is also given. It is the number of bytes from the <i>PF</i> file that will be used as the initialization pattern. The minimum size is 1 byte and the maximum is the logical block size of the <i>DEVICE</i> (and not to exceed 65535). If <i>LEN</i> exceeds the <i>PF</i> file size then the initialization pattern is padded with zeros.</dd>
-<dt><code>-I</code>, <code>--invert</code></dt>
-<dd>set the INVERT bit in the overwrite service action parameter list. This only affects the &quot;overwrite&quot; sanitize operation. The default is a clear INVERT bit. When the INVERT bit is set then the initialization pattern is inverted between consecutive overwrite passes.</dd>
-<dt><code>-O</code>, <code>--overwrite</code></dt>
-<dd>perform an &quot;overwrite&quot; sanitize operation. When this option is given then the <i>--pattern=PF</i> option is required.</dd>
-<dt><code>-p</code>, <code>--pattern</code>=<i>PF</i></dt>
-<dd>where <i>PF</i> is the filename of a file containing the initialization pattern required by an &quot;overwrite&quot; sanitize operation. The length of this file will be used as the length of the initialization pattern unless the <i>--ipl=LEN</i> option is given. The length of the initialization pattern must be from 1 to the logical block size of the <i>DEVICE</i>.</dd>
-<dt><code>-Q</code>, <code>--quick</code></dt>
-<dd>the default action (i.e. when the option is not given) is to give the user 15 seconds to reconsider doing a sanitize operation on the <i>DEVICE</i>. When this option is given that step (i.e. the 15 second warning period) is skipped.</dd>
-<dt><code>-T</code>, <code>--test</code>=<i>TE</i></dt>
-<dd>set the TEST field in the overwrite service action parameter list. This only affects the &quot;overwrite&quot; sanitize operation. The default is to place 0 in that field.</dd>
-<dt><code>-v</code>, <code>--verbose</code></dt>
-<dd>increase the level of verbosity, (i.e. debug output).</dd>
-<dt><code>-V</code>, <code>--version</code></dt>
-<dd>print the version string and then exit.</dd>
-<dt><code>-w</code>, <code>--wait</code></dt>
-<dd>the default action (i.e. without this option and the <i>--early</i> option) is to start the SANITIZE command with the IMMED bit set then poll for the progress indication with the REQUEST SENSE command until the sanitize operation is complete (or fails). When this option is given (and the <i>--early</i> option is not given) then the SANITIZE command is started with the IMMED bit clear. For a large disk this might take hours. [A cryptographic erase operation could potentially be very quick.]</dd></dl>
-<h2>Notes</h2>
-<p>The SCSI SANITIZE command is closely related to the ATA SANITIZE command, both are relatively new with the ATA command being the first one defined. The SCSI to ATA Translation (SAT) definition for the SCSI SANITIZE command appeared in the SAT-3 revision 4 draft. </p>
-<p> The SCSI SANITIZE command is related to the SCSI FORMAT UNIT command. It is likely that a block erase sanitize operation would take a similar amount of time as a format on the same disk (e.g. 9 hours for a 2 Terabyte disk). The primary goal of a format is the configuration of the disk at the end of a format (e.g. different logical block size or protection information added). Removal of user data is only a side effect of a format. With the SCSI SANITIZE command, removal of user data is the primary goal. If a sanitize operation is interrupted (e.g. the disk is power cycled) then after power up any remaining user data will not be available and the sanitize operation will continue. When a format is interrupted (e.g. the disk is power cycled) the drafts say very little about the state of the disk. In practice some of the original user data may remain and the format may need to be restarted. </p>
-<p> Finding out whether a disk (SCSI or ATA) supports SANITIZE can be a challenge. If the user really needs to find out and no other information is available then try &#8216;sg_sanitize --fail -vvv &lt;device&gt;&#8217; and observe the sense data returned may be the safest approach. Using the <i>--fail</i> variant of this utility should have no effect unless it follows an already failed sanitize operation. If the SCSI REPORT SUPPORTED OPERATION CODES command (see sg_opcodes) is supported then using it would be a better approach for finding if sanitize is supported.</p>
-<h2>Examples</h2>
-<p>These examples use Linux device names. For suitable device names in other supported Operating Systems see the <a href="/docs/linux/man/8-sg3_utils/">sg3_utils</a>(8) man page. As a precaution if this utility is called with no options then apart from printing a usage message, nothing happens:<br/>
-sg_sanitize&nbsp;/dev/sdm To do a &quot;block erase&quot; sanitize the <i>--block</i> option is required. The user will be given a 15 second period to reconsider, the SCSI SANITIZE command will be started with the IMMED bit set, then this utility will poll for a progress indication with a REQUEST SENSE command until the sanitize operation is finished:<br/>
-sg_sanitize --block&nbsp;/dev/sdm To start a &quot;block erase&quot; sanitize and return from this utility once it is started (but not yet completed) use the <i>--early</i> option:<br/>
-sg_sanitize --block --early&nbsp;/dev/sdm If the 15 second reconsideration time is not required add the <i>--quick</i> option:<br/>
-sg_sanitize --block --quick --early&nbsp;/dev/sdm To do an &quot;overwrite&quot; sanitize a pattern file is required: </p>
-<pre><code>sg_sanitize --overwrite --pattern=rand.img /dev/sdm</code></pre>
-<p> If the length of that &quot;rand.img&quot; is 512 bytes (a typically logical block size) then to use only the first 17 bytes (repeatedly) in the &quot;overwrite&quot; sanitize operation: </p>
-<pre><code>sg_sanitize --overwrite --pattern=rand.img --ipl=17 /dev/sdm
-</code></pre>
-<h2>Exit Status</h2>
+<dl> 
+<dt><b>-A</b>, <b>--ause</b></dt> 
+<dd>sets the AUSE bit in the cdb. AUSE is an acronym for &quot;allow unrestricted sanitize exit&quot;. The default action is to leave the AUSE bit cleared.</dd> 
+<dt><b>-B</b>, <b>--block</b></dt> 
+<dd>perform a &quot;block erase&quot; sanitize operation.</dd> 
+<dt><b>-c</b>, <b>--count</b>=<i>OC</i></dt> 
+<dd>where <i>OC</i> is the &quot;overwrite count&quot; associated with the &quot;overwrite&quot; sanitize operation. <i>OC</i> can be a value between 1 and 31 and 1 is the default.</dd> 
+<dt><b>-C</b>, <b>--crypto</b></dt> 
+<dd>perform a &quot;cryptographic erase&quot; sanitize operation. Note that this erase is often very quick as it simply overwrites an internal cryptographic key with a new value. Those keys are not accessible to users and encrypt all data written then decrypt all data read from the media. The primary reason for doing that is to make this operation fast. This operation can not be reversed.</dd> 
+<dt><b>-d</b>, <b>--desc</b></dt> 
+<dd>sets the DESC field in the REQUEST SENSE command used for polling. By default this field is set to zero. A REQUEST SENSE polling loop is used after the SANITIZE command is issued (assuming that neither the <i>--early</i> nor the <i>--wait</i> option have been given) to check on the progress of this command as it can take some time.</dd> 
+<dt><b>-D</b>, <b>--dry-run</b></dt> 
+<dd>this option will parse the command line, do all the preparation but bypass the actual SANITIZE command.</dd> 
+<dt><b>-e</b>, <b>--early</b></dt> 
+<dd>the default action of this utility is to poll the disk every 60 seconds to fetch the progress indication until the sanitize is finished. When this option is given this utility will exit &quot;early&quot; as soon as the SANITIZE command with the IMMED bit set to 1 has been acknowledged. This option and <i>--wait</i> cannot both be given.</dd> 
+<dt><b>-F</b>, <b>--fail</b></dt> 
+<dd>perform an &quot;exit failure mode&quot; sanitize operation. Typically requires the preceding SANITIZE command to have set the AUSE bit.</dd> 
+<dt><b>-h</b>, <b>--help</b></dt> 
+<dd>print out the usage information then exit.</dd> 
+<dt><b>-i</b>, <b>--ipl</b>=<i>LEN</i></dt> 
+<dd>set the initialization pattern length to <i>LEN</i> bytes. By default it is set to the length of the pattern file (<i>PF</i>) or 4 if the <i>--zero</i> option is given. Only active when the <i>--overwrite</i> option is also given. It is the number of bytes from the <i>PF</i> file that will be used as the initialization pattern (if the <i>--zero</i> option is not given). The minimum size is 1 byte and the maximum is the logical block size of the <i>DEVICE</i> (and not to exceed 65535). If <i>LEN</i> exceeds the <i>PF</i> file size then the initialization pattern is padded with zeros.</dd> 
+<dt><b>-I</b>, <b>--invert</b></dt> 
+<dd>set the INVERT bit in the overwrite service action parameter list. This only affects the &quot;overwrite&quot; sanitize operation. The default is a clear INVERT bit. When the INVERT bit is set then the initialization pattern is inverted between consecutive overwrite passes.</dd> 
+<dt><b>-O</b>, <b>--overwrite</b></dt> 
+<dd>perform an &quot;overwrite&quot; sanitize operation. When this option is given then the <i>--pattern=PF</i> or the <i>--zero</i> option is required.</dd> 
+<dt><b>-p</b>, <b>--pattern</b>=<i>PF</i></dt> 
+<dd>where <i>PF</i> is the filename of a file containing the initialization pattern required by an &quot;overwrite&quot; sanitize operation. The length of this file will be used as the length of the initialization pattern unless the <i>--ipl=LEN</i> option is given. The length of the initialization pattern must be from 1 to the logical block size of the <i>DEVICE</i>.</dd> 
+<dt><b>-Q</b>, <b>--quick</b></dt> 
+<dd>the default action (i.e. when the option is not given) is to give the user 15 seconds to reconsider doing a sanitize operation on the <i>DEVICE</i>. When this option is given that step (i.e. the 15 second warning period) is skipped.</dd> 
+<dt><b>-T</b>, <b>--test</b>=<i>TE</i></dt> 
+<dd>set the TEST field in the overwrite service action parameter list. This only affects the &quot;overwrite&quot; sanitize operation. The default is to place 0 in that field.</dd> 
+<dt><b>-t</b>, <b>--timeout</b>=<i>SECS</i></dt> 
+<dd>where <i>SECS</i> is the number of seconds used for the timeout on the SANITIZE command.</dd> 
+<dt><b>-v</b>, <b>--verbose</b></dt> 
+<dd>increase the level of verbosity, (i.e. debug output).</dd> 
+<dt><b>-V</b>, <b>--version</b></dt> 
+<dd>print the version string and then exit.</dd> 
+<dt><b>-w</b>, <b>--wait</b></dt> 
+<dd>the default action (i.e. without this option and the <i>--early</i> option) is to start the SANITIZE command with the IMMED bit set then poll for the progress indication with the REQUEST SENSE command until the sanitize operation is complete (or fails). When this option is given (and the <i>--early</i> option is not given) then the SANITIZE command is started with the IMMED bit clear. For a large disk this might take hours. [A cryptographic erase operation could potentially be very quick.]</dd> 
+<dt><b>-z</b>, <b>--zero</b></dt> 
+<dd>with an &quot;overwrite&quot; sanitize operation this option causes the initialization pattern to be zero (4 zeros are used as the initialization pattern). Cannot be used with the <i>--pattern=PF</i> option. If this option is given twice (e.g. '-zz') then 0xff is used as the initialization byte.</dd> 
+<dt><b>-Z</b>, <b>--znr</b></dt> 
+<dd>sets ZNR bit (zoned no reset) in cdb. Introduced in the SBC-4 revision 7 draft.</dd>
+</dl> <h2>NOTES</h2>
+<p>The SCSI SANITIZE command is closely related to the ATA SANITIZE command, both are relatively new with the ATA command being the first one defined. The SCSI to ATA Translation (SAT) definition for the SCSI SANITIZE command appeared in the SAT-3 revision 4 draft.</p>
+<p>When a SAT layer is used to a (S)ATA disk then for OVERWRITE the initialization pattern must be 4 bytes long. So this means either the <i>--zero</i> option may be given, or a pattern file (with the <i>--pattern=PF</i> option) that is 4 bytes long or set to that length with the <i>--ipl=LEN</i> option.</p>
+<p>The SCSI SANITIZE command is related to the SCSI FORMAT UNIT command. It is likely that a block erase sanitize operation would take a similar amount of time as a format on the same disk (e.g. 9 hours for a 2 Terabyte disk). The primary goal of a format is the configuration of the disk at the end of a format (e.g. different logical block size or protection information added). Removal of user data is only a side effect of a format. With the SCSI SANITIZE command, removal of user data is the primary goal. If a sanitize operation is interrupted (e.g. the disk is power cycled) then after power up any remaining user data will not be available and the sanitize operation will continue. When a format is interrupted (e.g. the disk is power cycled) the drafts say very little about the state of the disk. In practice some of the original user data may remain and the format may need to be restarted.</p>
+<p>Finding out whether a disk (SCSI or ATA) supports SANITIZE can be a challenge. If the user really needs to find out and no other information is available then try 'sg_sanitize --fail -vvv &lt;device&gt;' and observe the sense data returned may be the safest approach. Using the <i>--fail</i> variant of this utility should have no effect unless it follows an already failed sanitize operation. If the SCSI REPORT SUPPORTED OPERATION CODES command (see sg_opcodes) is supported then using it would be a better approach for finding if sanitize is supported.</p>
+<p>If using the dd command to check the before and after data of a particular block (i.e. check the erase actually worked) it is a good idea to use the 'iflag=direct' operand. Otherwise the first read might be cached and returned when the same LBA is read a little later. Obviously this utility should only be used to sanitize data on a disk whose mounted file systems (if any) have been unmounted prior to the erase!</p> <h2>EXAMPLES</h2>
+<p>These examples use Linux device names. For suitable device names in other supported Operating Systems see the <a href="/docs/linux/man/8-sg3_utils/">sg3_utils</a>(8) man page.</p>
+<p>As a precaution if this utility is called with no options then apart from printing a usage message, nothing happens:</p>
+<p> <br/> sg_sanitize /dev/sdm</p>
+<p>To do a &quot;block erase&quot; sanitize the <i>--block</i> option is required. The user will be given a 15 second period to reconsider, the SCSI SANITIZE command will be started with the IMMED bit set, then this utility will poll for a progress indication with a REQUEST SENSE command until the sanitize operation is finished:</p>
+<p> <br/> sg_sanitize --block /dev/sdm</p>
+<p>To start a &quot;block erase&quot; sanitize and return from this utility once it is started (but not yet completed) use the <i>--early</i> option:</p>
+<p> <br/> sg_sanitize --block --early /dev/sdm</p>
+<p>If the 15 second reconsideration time is not required add the <i>--quick</i> option:</p>
+<p> <br/> sg_sanitize --block --quick --early /dev/sdm</p>
+<p>To do an &quot;overwrite&quot; sanitize a pattern file may be given:</p>
+<p> <br/> sg_sanitize --overwrite --pattern=rand.img /dev/sdm</p>
+<p>If the length of that &quot;rand.img&quot; is 512 bytes (a typically logical block size) then to use only the first 17 bytes (repeatedly) in the &quot;overwrite&quot; sanitize operation:</p>
+<p> <br/> sg_sanitize --overwrite --pattern=rand.img --ipl=17 /dev/sdm</p>
+<p>To overwrite with zeros use: <br/> sg_sanitize --overwrite --zero /dev/sdm</p> <h2>EXIT STATUS</h2>
 <p>The exit status of sg_sanitize is 0 when it is successful. Otherwise see the <a href="/docs/linux/man/8-sg3_utils/">sg3_utils</a>(8) man page. Unless the <i>--wait</i> option is given, the exit status may not reflect the success of otherwise of the format.</p>
-<h2>Authors</h2>
-<p>Written by Douglas Gilbert.</p>
-<h2>Reporting Bugs</h2>
-<p>Report bugs to &lt;dgilbert at interlog dot com&gt;.</p>
-<h2>Copyright</h2>
-<p>Copyright &#169; 2011-2013 Douglas Gilbert<br/>
- This software is distributed under a FreeBSD license. There is NO warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.</p>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/8-sg_requests/">sg_requests</a>(8), <a href="/docs/linux/man/8-sg_format/">sg_format</a>(8)</code> </p>
+<p>The Unix convention is that &quot;no news is good news&quot; but that can be a bit unnerving after an operation like sanitize, especially if it finishes quickly (i.e. before the first progress poll is sent). Giving the <i>--verbose</i> option once should supply enough additional output to settle those nerves.</p> <h2>AUTHORS</h2>
+<p>Written by Douglas Gilbert.</p> <h2>REPORTING BUGS</h2>
+<p>Report bugs to &lt;dgilbert at interlog dot com&gt;.</p> <h2>COPYRIGHT</h2>
+<p>Copyright © 2011-2020 Douglas Gilbert <br/> This software is distributed under a BSD-2-Clause license. There is NO warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/8-sg_requests/">sg_requests</a>(8), <a href="/docs/linux/man/8-sg_format/">sg_format</a>(8)</b></p>

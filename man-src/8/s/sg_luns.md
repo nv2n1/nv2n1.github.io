@@ -4,158 +4,80 @@ name: "sg_luns"
 section: "8"
 letter: "s"
 url: "/docs/linux/man/8-sg_luns/"
-description: "sg_luns - send SCSI REPORT LUNS command or decode given LUN"
+description: "sg_luns – send SCSI REPORT LUNS command or decode given LUN"
 ---
 
-sg_luns - send SCSI REPORT LUNS command or decode given LUN
-
-<h2>Synopsis</h2>
-
-<b>sg_luns</b> [<i>--decode</i>] [<i>--help</i>] [<i>--hex</i>] [<i>--linux</i>] [<i>--maxlen=LEN</i>] [<i>--quiet</i>] [<i>--raw</i>] [<i>--select=SR</i>] [<i>--verbose</i>] [<i>--version</i>] <i>DEVICE</i> 
-
- <b>sg_luns</b> <i>--test=ALUN</i> [<i>--hex</i>] [<i>--verbose</i>]
-
-<h2>Description</h2>
-
-In the first form shown in the SYNOPSIS this utility sends the SCSI REPORT LUNS command to the <i>DEVICE</i> and outputs the response. The response should be a list of LUNs (&quot;a LUN inventory&quot;) for the I_T nexus associated with the <i>DEVICE</i>. Roughly speaking that is all LUNs that share the target device that the REPORT LUNS command is sent through. In the SPC-3 and SPC-4 SCSI standards support for the REPORT LUNS command is mandatory. 
-
- When the <i>--test=ALUN</i> option is given (the second form in the SYNOPSIS), then the <i>ALUN</i> value is decoded as outlined in SAM-3, SAM-4 and SAM-5 (revision 13, section 4.7) . 
-
- Where required below the first form shown in the SYNOPSIS is called &quot;device mode&quot; and the second form is called &quot;test mode&quot;.
-
-<h2>Options</h2>
-
-Arguments to long options are mandatory for short options as well.
-<dl><dt><b>-d</b>, <b>--decode</b>
-</dt><dd>decode LUNs into their component parts, as described in the LUN section of SAM-3, SAM-4 and SAM-5.
-</dd><dt><b>-h</b>, <b>--help</b>
-</dt><dd>output the usage message then exit.
-</dd><dt><b>-H</b>, <b>--hex</b>
-</dt><dd>[device mode] when given once this utility will output the SCSI response (i.e. the data-out buffer) to the REPORT LUNS command in ASCII hex then exit. When given twice it causes <i>--decode</i> to output component fields in hex rather than decimal.
-</dd><dt><b>-H</b>, <b>--hex</b>
-</dt><dd>[test mode] when this option is given, then decoded component fields of <i>ALUN</i> are output in hex.
-</dd><dt><b>-l</b>, <b>--linux</b>
-</dt><dd>this option is only available in Linux. After the T10 representation of each 64 bit LUN (in 16 hexadecimal digits), if this option is given then to the right, in square brackets, is the Linux LUN integer in decimal. If the <i>--hex</i> option is given twice (e.g. -HH) as well then the Linux LUN integer is output in hexadecimal.
-</dd><dt><b>-m</b>, <b>--maxlen</b>=<i>LEN</i>
-</dt><dd>where <i>LEN</i> is the (maximum) response length in bytes. It is placed in the cdb's &quot;allocation length&quot; field. If not given (or <i>LEN</i> is zero) then 8192 is used. The maximum allowed value of <i>LEN</i> is 1048576.
-</dd><dt><b>-q</b>, <b>--quiet</b>
-</dt><dd>output only the ASCII hex rendering of each report LUN, one per line. Without the <i>--quiet</i> option, there is header information printed before the LUN listing.
-</dd><dt><b>-r</b>, <b>--raw</b>
-</dt><dd>output the SCSI response (i.e. the data-out buffer) in binary (to stdout).
-</dd><dt><b>-s</b>, <b>--select</b>=<i>SR</i>
-</dt><dd>this option sets the SELECT REPORT field (<i>SR</i>) in the SCSI REPORT LUNS command. The default value is 0. For detailed information see the REPORT LUNS command in SPC (most recent is SPC-4 revision 36e in section 6.33). To simplify, for the I_T nexus associated with the <i>DEVICE</i>, the meanings of the <i>SR</i> values defined to date for SPC-4 are: 
-&nbsp;&nbsp;<b>0</b>&nbsp;: all LUNs excluding well known logical units 
-&nbsp;&nbsp;<b>1</b>&nbsp;: well known logical units 
-&nbsp;&nbsp;<b>2</b>&nbsp;: all LUNs 
- Values between 0xf8 and 0xff (inclusive) are vendor specific (SPC-4 rev 36e), other values greater than 2 are reserved. This utility will accept any value between 0 and 255 (0xff) for <i>SR</i> .
-</dd><dt><b>-t</b>, <b>--test</b>=<i>ALUN</i>
-</dt><dd><i>ALUN</i> is assumed to be a hexadecimal number in ASCII hex or the letter 'L' followed by a decimal number (see below). The hexadecimal number can be up to 64 bits in size (i.e. 16 hexadecimal digits) and is padded to the right if less than 16 hexadecimal digits are given (e.g. <i>--test=0122003a</i> represents T10 LUN 0122003a00000000). <i>ALUN</i> may be prefixed by '0x' or '0X' (e.g. the previous example could have been <i>--test=0x0122003a</i>). <i>ALUN</i> may also be given with spaces or tabs between each byte (or other grouping) but then <i>ALUN</i> would need to be surrounded by single or double quotes. In the decimal number case (i.e. following a 'L') that number is assumed to be a Linux &quot;word flipped&quot; LUN which is converted into a T10 LUN representation and printed. In both cases the number is interpreted as a LUN and decoded as if the <i>--decode</i> option had been given. Also when <i>ALUN</i> is a hexadecimal number it can have a trailing 'L' in which case the corresponding Linux &quot;word flipped&quot; LUN value is output. The LUN is decoded in all cases.
-</dd><dt><b>-v</b>, <b>--verbose</b>
-</dt><dd>increase the level of verbosity, (i.e. debug output).
-</dd><dt><b>-V</b>, <b>--version</b>
-</dt><dd>print the version string and then exit.</dd></dl>
-
-<h2>Notes</h2>
-
-The SCSI REPORT LUNS command is important for Logical Unit (LU) discovery. After a target device is discovered (usually via some transport specific mechanism), a REPORT LUNS command should either be sent to LUN 0 (which is Peripheral device addressing method with bus_id=0 and target/lun=0) or to the REPORT LUNS well known LUN (i.e. 0xc101000000000000). SAM-5 requires that one of these responds with an inventory of LUNS that are contained in this target device. 
-
- In test mode, if the <i>--hex</i> option is given once then in the decoded output, some of the component fields are printed in hex with leading zeros. The leading zeros are to indicate the size of the component field. For example: in the Peripheral device addressing method (16 bits overall), the bus ID is 6 bits wide and the target/LUN field is 8 bits wide; so both are shown with two hex digits (e.g. bus_id=0x02, target=0x3a).
-
-<h2>Examples</h2>
-
-Typically by the time user space programs get to run, SCSI LUs have been discovered. In Linux the lsscsi utility lists the LUs that are currently present. The LUN of a device (LU) is the fourth element in the tuple at the beginning of each line. Below we see a target (or &quot;I_T Nexus&quot;: &quot;6:0:0&quot;) has two LUNS: 1 and 49409. If 49409 is converted into T10 LUN format it is 0xc101000000000000 which is the REPORT LUNS well known LUN. 
-&nbsp;&nbsp;#&nbsp;lsscsi -g 
- 
-&nbsp;&nbsp;[6:0:0:1]&nbsp;&nbsp;&nbsp;&nbsp;disk&nbsp;&nbsp;&nbsp;&nbsp;Linux&nbsp;&nbsp;&nbsp;&nbsp;scsi_debug&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0004&nbsp;&nbsp;/dev/sdb&nbsp;&nbsp;&nbsp;/dev/sg1 
- 
-&nbsp;&nbsp;[6:0:0:49409]wlun&nbsp;&nbsp;&nbsp;&nbsp;Linux&nbsp;&nbsp;&nbsp;&nbsp;scsi_debug&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0004&nbsp;&nbsp;-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/dev/sg2 We could send a REPORT LUNS command to either /dev/sdb, /dev/sg1 or /dev/sg2 and get the same result. Below we use /dev/sg1 : <pre><code># sg_luns /dev/sg1
-Lun list length = 8 which imples 1 lun entry
-Report luns [select_report=0x0]:
-0001000000000000</code></pre> That is a bit noisy so cut down the clutter with <i>--quiet</i>: 
-&nbsp;&nbsp;#&nbsp;sg_luns -q&nbsp;/dev/sg1 
- 
-&nbsp;&nbsp;0001000000000000 Now decode that LUN into its component parts: # sg_luns -d -q /dev/sg1
-
-0001000000000000
-
-Peripheral device addressing: lun=1 Would like to see how wide that component LUN field is: 
-&nbsp;&nbsp;#&nbsp;sg_luns -d -q -HH&nbsp;/dev/sg1 
- 
-&nbsp;&nbsp;0001000000000000 
- 
-&nbsp;&nbsp;Peripheral device addressing: lun=0x01 So it is 8 bits wide (actually between 5 and 8 bits wide, inclusive). Now use <i>--select=1</i> to find out if there are any well known LUNs: 
-&nbsp;&nbsp;#&nbsp;sg_luns -q -s 1&nbsp;/dev/sg1 
- 
-&nbsp;&nbsp;c101000000000000 So how many LUNs do we have all together (associated with the current I_T Nexus): 
-&nbsp;&nbsp;#&nbsp;sg_luns -q -s 2&nbsp;/dev/sg1 
- 
-&nbsp;&nbsp;0001000000000000 
- 
-&nbsp;&nbsp;c101000000000000 # sg_luns -q -s 2 -d /dev/sg1
-
-0001000000000000
-
-Peripheral device addressing: lun=1
-
-c101000000000000
-
-REPORT LUNS well known logical unit The following example uses the <i>--linux</i> option and is not available in other operating systems. The extra number in square brackets is the Linux version of T10 LUN shown at the start of the line. 
-&nbsp;&nbsp;#&nbsp;sg_luns -q -s 2 -l&nbsp;/dev/sg1 
- 
-&nbsp;&nbsp;0001000000000000&nbsp;&nbsp;&nbsp;&nbsp;[1] 
- 
-&nbsp;&nbsp;c101000000000000&nbsp;&nbsp;&nbsp;&nbsp;[49409] Now we use the <i>--test=</i> option to decode LUNS input on the command line (rather than send a REPORT LUNS command and act on the response): # sg_luns --test=0001000000000000
-
-Decoded LUN:
-
-
-Peripheral device addressing: lun=1
-# sg_luns --test=&quot;c1 01&quot;
-
-Decoded LUN:
-
-
-REPORT LUNS well known logical unit
-# sg_luns -t 0x023a004b -H
-
-Decoded LUN:
-
-
-Peripheral device addressing: bus_id=0x02, target=0x3a
-
-
-&gt;&gt;Second level addressing:
-
-
-Peripheral device addressing: lun=0x4b The next example is Linux specific as we try to find out what the Linux LUN 49409 translates to in the T10 world: <pre><code># sg_luns --test=L49409
-64 bit LUN in T10 preferred (hex) format:  c1 01 00 00 00 00 00 00
-Decoded LUN:
-REPORT LUNS well known logical unit</code></pre> And the mapping between T10 and Linux LUN representations can be done the other way: 
-&nbsp;&nbsp;#&nbsp;sg_luns -t c101L 
- 
-&nbsp;&nbsp;Linux&nbsp;'word flipped'&nbsp;integer LUN representation: 49409 
- 
-&nbsp;&nbsp;Decoded LUN: 
- 
-&nbsp;REPORT LUNS well known logical unit
-
-<h2>Exit Status</h2>
-
-The exit status of sg_luns is 0 when it is successful. Otherwise see the <a HREF="/docs/linux/man/8-sg3_utils/">sg3_utils</a>(8) man page.
-
-<h2>Authors</h2>
-
-Written by Douglas Gilbert.
-
-<h2>Reporting Bugs</h2>
-
-Report bugs to &lt;dgilbert at interlog dot com&gt;.
-
-<h2>Copyright</h2>
-
-Copyright &#169; 2004-2013 Douglas Gilbert 
- This software is distributed under a FreeBSD license. There is NO warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
-
-<h2>See Also</h2>
-
-<b><a HREF="/docs/linux/man/8-sg_inq/">sg_inq</a>(8)</b> 
+<p>sg_luns – send SCSI REPORT LUNS command or decode given LUN</p> <h2>SYNOPSIS</h2>
+<p>sg_luns [--decode] [--help] [--hex] [--inhex=FN] [--inner-hex] [--json[=JO]] [--js-file=JFN] [--linux] [--lu_cong] [--maxlen=LEN] [--quiet] [--raw] [--readonly] [--select=SR] [--sinq_inraw=RFN] [--verbose] [--version] DEVICE</p><p>sg_luns --test=ALUN [--decode] [--hex] [--inner-hex] [--lu_cong] [--verbose]</p><h2>DESCRIPTION</h2>
+<p>In the first form shown in the SYNOPSIS this utility sends the SCSI REPORT LUNS command to the <i>DEVICE</i> and outputs the response. The response should be a list of LUNs (&quot;a LUN inventory&quot;) for the I_T nexus associated with the <i>DEVICE</i>. Roughly speaking that is all LUNs that share the target device that the REPORT LUNS command is sent through. This command is defined in the SPC-3 and SPC-4 SCSI standards and its support is mandatory. The most recent draft if SPC-6 revision 1.</p>
+<p>When the <i>--test=ALUN</i> option is given (the second form in the SYNOPSIS), then the <i>ALUN</i> value is decoded as outlined in various SCSI Architecture Model (SAM) standards and recent drafts (e.g. SAM-6 revision 2, section 4.7) .</p>
+<p>Where required below the first form shown in the SYNOPSIS is called &quot;device mode&quot; and the second form is called &quot;test mode&quot;.</p> <h2>OPTIONS</h2>
+<p>Arguments to long options are mandatory for short options as well.</p>
+<dl> 
+<dt><b>-d</b>, <b>--decode</b></dt> 
+<dd>decode LUNs into their component parts, as described in the LUN section of SAM-3, SAM-4 and SAM-5. <br/> [test mode] <i>ALUN</i> is decoded irrespective of whether this option is given or not. If this option is given once then the given <i>ALUN</i> is output in T10 preferred format (which is 8 pairs of hex digits, each separated by a space). If given twice then the given <i>ALUN</i> is output in an alternate T10 format made up of four quads of hex digits with each quad separated by a &quot;-&quot; (e.g. C101-0000-0000-0000).</dd> 
+<dt><b>-h</b>, <b>--help</b></dt> 
+<dd>output the usage message then exit.</dd> 
+<dt><b>-H</b>, <b>--hex</b></dt> 
+<dd>[device mode] when given once this utility will output the SCSI response (i.e. the data-out buffer) to the REPORT LUNS command in ASCII hex then exit. When given twice it causes <i>--decode</i> to output component fields in hex rather than decimal. Notice that this (i.e. how '-HH' is processed) differs from the description in <a href="/docs/linux/man/8-sg3_utils/">sg3_utils</a>(8). The <i>--inner-hex</i> option has the same action as '-HH'. When this option is used three (or more) times the hex output is suitable for placing in a file and using it with a later sg_luns invocation with the <i>--inhex=FN</i> option. <br/> [test mode] when this option is given, then decoded component fields of <i>ALUN</i> are output in hex. <br/> When this option is given three or more times, ASCII hex bytes are output (up to 16 per line) with no leading address or index. This output is suitable for placing in a file and later invocation of this utility decoding it with the <i>--inhex=FN</i> option. When this option is used four times, a comment line (starting with '#' is added before the hex) describing what the hex was generated by. A file containing such comments is still parsable by the <i>--inhex=FN</i> option.</dd> 
+<dt><b>-i</b>, <b>--inhex</b>=<i>FN</i></dt> 
+<dd><i>FN</i> is expected to be a file name (or '-' for stdin) which contains ASCII hexadecimal or binary representing a REPORT LUNS response. This utility will then decode that response. See the &quot;HEX, BINARY AND JSON FORMATS&quot; section in the sg3_utils manpage for more information. If the <i>--raw</i> option is also given then <i>FN</i> is treated as binary.</dd> 
+<dt><b>-I</b>, <b>--inner-hex</b></dt> 
+<dd>used together with the <i>--decode</i> option so that the decoded values are shown in hexadecimal. The default action is to show decoded values in decimal. This option has the same action as '-HH' but the intent is a little clearer with this option.</dd> 
+<dt><b>-j</b>[=<i>JO</i>], <b>--json</b>[=<i>JO</i>]</dt> 
+<dd>output is in JSON format instead of plain text form. Note that arguments to the short and long form are themselves optional and if present start with &quot;=&quot; and no whitespace is permitted around that &quot;=&quot;. <br/> See sg3_utils_json manpage or use '?' for <i>JO</i> to get a summary.</dd> 
+<dt><b>-J</b>, <b>--js-file</b>=<i>JFN</i></dt> 
+<dd>output is in JSON format and it is sent to a file named <i>JFN</i>. If that file exists then it is truncated. By default, the JSON output is sent to stdout. <br/> When this option is given, the <i>--json[=JO]</i> option is implied and need not be given. The <i>--json[=JO]</i> option may still be needed to set the <i>JO</i> parameter to non-default values.</dd> 
+<dt><b>-l</b>, <b>--linux</b></dt> 
+<dd>this option is only available in Linux. After the T10 representation of each 64 bit LUN (in 16 hexadecimal digits), if this option is given then to the right, in square brackets, is the Linux LUN integer in decimal. If the <i>--hex</i> option is given twice (e.g. -HH) as well then the Linux LUN integer is output in hexadecimal.</dd> 
+<dt><b>-L</b>, <b>--lu_cong</b></dt> 
+<dd>this option is only considered with <i>--decode</i>. When given once then the list of LUNs is decoded as if the LU_CONG bit was set in each LU's corresponding INQUIRY response. When given twice the list of LUNs is decoded as if the LU_CONG bit was clear in each LU's corresponding INQUIRY response. When this option is not given and <i>--decode</i> is given then an INQUIRY is sent to the <i>DEVICE</i> and the setting of its LU_CONG bit is used to decode the list of LUNs. <br/> [test mode] decode <i>ALUN</i> as if the LU_CONG bit is set in its corresponding standard INQUIRY response. In other words treat <i>ALUN</i> as if it is a conglomerate LUN. If not given (or given twice) then decode <i>ALUN</i> as if the LU_CONG bit is clear.</dd> 
+<dt><b>-m</b>, <b>--maxlen</b>=<i>LEN</i></dt> 
+<dd>where <i>LEN</i> is the (maximum) response length in bytes. It is placed in the cdb's &quot;allocation length&quot; field. If not given (or <i>LEN</i> is zero) then 8192 is used. The maximum allowed value of <i>LEN</i> is 1048576.</dd> 
+<dt><b>-q</b>, <b>--quiet</b></dt> 
+<dd>output only the ASCII hex rendering of each report LUN, one per line. Without the <i>--quiet</i> option, there is header information printed before the LUN listing.</dd> 
+<dt><b>-r</b>, <b>--raw</b></dt> 
+<dd>output the SCSI response (i.e. the data-out buffer) in binary (to stdout).</dd> 
+<dt><b>-R</b>, <b>--readonly</b></dt> 
+<dd>open the <i>DEVICE</i> read-only (e.g. in Unix with the O_RDONLY flag). The default is to open it read-write.</dd> 
+<dt><b>-s</b>, <b>--select</b>=<i>SR</i></dt> 
+<dd><i>SR</i> is placed in the SELECT REPORT field of the SCSI REPORT LUNS command. The default value is 0. Hexadecimal values may be given with a leading &quot;0x&quot; or a trailing &quot;h&quot;. For detailed information see the REPORT LUNS command in SPC (most recent is SPC-4 revision 37 in section 6.33). To simplify, for the I_T nexus associated with the <i>DEVICE</i>, the meanings of the <i>SR</i> values defined to date for SPC-4 are: <br/> <b>0</b> : most luns excluding well known logical unit numbers <br/> <b>1</b> : well known logical unit numbers <br/> <b>2</b> : all luns accessible to this I_T nexus <br/> <b>0x10</b> : only accessible administrative luns <br/> <b>0x11</b> : administrative luns plus non-conglomerate luns (see SPC-4) <br/> <b>0x12</b> : if <i>DEVICE</i> is an administrative LU, then report its <br/> lun plus its subsidiary luns <br/> For <i>SR</i> values 0x10 and 0x11, the <i>DEVICE</i> must be either LUN 0 or the REPORT LUNS well known logical unit. Values between 0xf8 and 0xff (inclusive) are vendor specific, other values are reserved. This utility will accept any value between 0 and 255 (0xff) for <i>SR</i> .</dd> 
+<dt><b>-Q</b>, <b>--sinq_inraw</b>=<i>RFN</i></dt> 
+<dd>where <i>RFN</i> is a filename containing binary standard INQUIRY response data that matches either <i>DEVICE</i> or <i>FN</i>. Linux places this standard INQUIRY response in its sysfs pseudo filesystem. A typical location is at /sys/class/scsi_device/&lt;hctl&gt;/device/inquiry where &lt;hctl&gt; is a four part numeric tuple separated by colons. This tuple distinguishes the device from any others on the system. <br/> Currently the LU_CONG field is read from the standard INQUIRY response when this option is given. The <i>--raw</i> option has no effect on this option. The <i>DEVICE</i> argument may be given with this option.</dd> 
+<dt><b>-t</b>, <b>--test</b>=<i>ALUN</i></dt> 
+<dd><i>ALUN</i> is assumed to be a hexadecimal number in ASCII hex or the letter 'L' followed by a decimal number (see below). The hexadecimal number can be up to 64 bits in size (i.e. 16 hexadecimal digits) and is padded to the right if less than 16 hexadecimal digits are given (e.g. <i>--test=0122003a</i> represents T10 LUN: 01 22 00 3a 00 00 00 00). <i>ALUN</i> may be prefixed by '0x' or '0X' (e.g. the previous example could have been <i>--test=0x0122003a</i>). <i>ALUN</i> may also be given with spaces, tabs, or a '-' between each byte (or other grouping (e.g. c101-0000-0000-0000)). However in the case of space or tab separators the <i>ALUN</i> would need to be surrounded by single or double quotes. <br/> In the leading 'L' case the, following decimal number (hex if preceded by '0x') is assumed to be a Linux &quot;word flipped&quot; LUN which is converted into a T10 LUN representation and printed. In both cases the number is interpreted as a LUN and decoded as if the <i>--decode</i> option had been given. Also when <i>ALUN</i> is a hexadecimal number it can have a trailing 'L' in which case the corresponding Linux &quot;word flipped&quot; LUN value is output. The LUN is decoded in all cases. <br/> The action when used with <i>--decode</i> is explained under that option.</dd> 
+<dt><b>-v</b>, <b>--verbose</b></dt> 
+<dd>increase the level of verbosity, (i.e. debug output).</dd> 
+<dt><b>-V</b>, <b>--version</b></dt> 
+<dd>print the version string and then exit.</dd>
+</dl> <h2>NOTES</h2>
+<p>The SCSI REPORT LUNS command is important for Logical Unit (LU) discovery. After a target device is discovered (usually via some transport specific mechanism) and after sending an INQUIRY command (to determine the LU_CONG setting), a REPORT LUNS command should either be sent to LUN 0 (which is Peripheral device addressing method with bus_id=0 and target/lun=0) or to the REPORT LUNS well known LUN (i.e. 0xc101000000000000). SAM-5 requires that one of these responds with an inventory of LUNS that are contained in this target device.</p>
+<p>In test mode, if the <i>--hex</i> option is given once then in the decoded output, some of the component fields are printed in hex with leading zeros. The leading zeros are to indicate the size of the component field. For example: in the Peripheral device addressing method (16 bits overall), the bus ID is 6 bits wide and the target/LUN field is 8 bits wide; so both are shown with two hex digits (e.g. bus_id=0x02, target=0x3a).</p> <h2>EXAMPLES</h2>
+<p>Typically by the time user space programs get to run, SCSI LUs have been discovered. In Linux the lsscsi utility lists the LUs that are currently present. The LUN of a device (LU) is the fourth element in the tuple at the beginning of each line. Below we see a target (or &quot;I_T Nexus&quot;: &quot;6:0:0&quot;) has two LUNS: 1 and 49409. If 49409 is converted into T10 LUN format it is 0xc101000000000000 which is the REPORT LUNS well known LUN.</p>
+<p> <br/> # lsscsi -g <br/> [6:0:0:1] disk Linux scsi_debug 0004 /dev/sdb /dev/sg1 <br/> [6:0:0:2] disk Linux scsi_debug 0004 /dev/sdc /dev/sg2 <br/> [6:0:0:49409]wlun Linux scsi_debug 0004 - /dev/sg3</p>
+<p>We could send a REPORT LUNS command (with <i>SR</i> 0x0, 0x1 or 0x2) to any of those file device nodes and get the same result. Below we use /dev/sg1 :</p>
+<p> <br/> # sg_luns /dev/sg1 <br/> Lun list length = 16 which implies 2 lun entries <br/> Report luns [select_report=0x0]: <br/> 0001000000000000 <br/> 0002000000000000</p>
+<p>That is a bit noisy so cut down the clutter with <i>--quiet</i>:</p>
+<p> <br/> # sg_luns -q /dev/sg1 <br/> 0001000000000000 <br/> 0002000000000000</p>
+<p>Now decode that LUN into its component parts:</p>
+<p> <br/> # sg_luns -d -q /dev/sg1 <br/> 0001000000000000 <br/> Peripheral device addressing: lun=1 <br/> 0002000000000000 <br/> Peripheral device addressing: lun=2</p>
+<p>Now use <i>--select=1</i> to find out if there are any well known LUNs:</p>
+<p> <br/> # sg_luns -q -s 1 /dev/sg1 <br/> c101000000000000</p>
+<p>So how many LUNs do we have all together (associated with the current I_T Nexus):</p>
+<p> <br/> # sg_luns -q -s 2 /dev/sg1 <br/> 0001000000000000 <br/> 0002000000000000 <br/> c101000000000000</p>
+<p> <br/> # sg_luns -q -s 2 -d /dev/sg1 <br/> 0001000000000000 <br/> Peripheral device addressing: lun=1 <br/> 0002000000000000 <br/> Peripheral device addressing: lun=1 <br/> c101000000000000 <br/> REPORT LUNS well known logical unit</p>
+<p>The following example uses the <i>--linux</i> option and is not available in other operating systems. The extra number in square brackets is the Linux version of T10 LUN shown at the start of the line.</p>
+<p> <br/> # sg_luns -q -s 2 -l /dev/sg1 <br/> 0001000000000000 [1] <br/> 0002000000000000 [2] <br/> c101000000000000 [49409]</p>
+<p>Now we use the <i>--test=</i> option to decode LUNS input on the command line (rather than send a REPORT LUNS command and act on the response):</p>
+<p> <br/> # sg_luns --test=0002000000000000 <br/> Decoded LUN: <br/> Peripheral device addressing: lun=2</p>
+<p> <br/> # sg_luns --test=&quot;c1 01&quot; <br/> Decoded LUN: <br/> REPORT LUNS well known logical unit</p>
+<p> <br/> # sg_luns -t 0x023a004b -H <br/> Decoded LUN: <br/> Peripheral device addressing: bus_id=0x02, target=0x3a <br/> &gt;&gt;Second level addressing: <br/> Peripheral device addressing: lun=0x4b</p>
+<p>The next example is Linux specific as we try to find out what the Linux LUN 49409 translates to in the T10 world:</p>
+<p> <br/> # sg_luns --test=L49409 <br/> 64 bit LUN in T10 preferred (hex) format: c1 01 00 00 00 00 00 00 <br/> Decoded LUN: <br/> REPORT LUNS well known logical unit</p>
+<p>And the mapping between T10 and Linux LUN representations can be done the other way:</p>
+<p> <br/> # sg_luns -t c101L <br/> Linux 'word flipped' integer LUN representation: 49409 <br/> Decoded LUN: <br/> REPORT LUNS well known logical unit</p> <h2>EXIT STATUS</h2>
+<p>The exit status of sg_luns is 0 when it is successful. Otherwise see the <a href="/docs/linux/man/8-sg3_utils/">sg3_utils</a>(8) man page.</p> <h2>AUTHORS</h2>
+<p>Written by Douglas Gilbert.</p> <h2>REPORTING BUGS</h2>
+<p>Report bugs to &lt;dgilbert at interlog dot com&gt;.</p> <h2>COPYRIGHT</h2>
+<p>Copyright © 2004-2023 Douglas Gilbert <br/> This software is distributed under a BSD-2-Clause license. There is NO warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/8-sg_inq/">sg_inq</a>(8),<a href="/docs/linux/man/8-sg3_utils/">sg3_utils</a>(8)</b></p>

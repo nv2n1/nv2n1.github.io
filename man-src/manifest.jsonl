@@ -52497,23 +52497,23 @@
 {"id": 347397, "section": "8", "name": "sg_ident", "url": "/docs/linux/man/8-sg_ident/", "title": "sg_ident(8)", "description": "sg_ident – send SCSI REPORT/SET IDENTIFYING INFORMATION command"}
 {"id": 347398, "section": "8", "name": "sg_inq", "url": "/docs/linux/man/8-sg_inq/", "title": "sg_inq(8)", "description": "sg_inq – issue SCSI INQUIRY command, output and decode response"}
 {"id": 347399, "section": "8", "name": "sg_logs", "url": "/docs/linux/man/8-sg_logs/", "title": "sg_logs(8)", "description": "sg_logs – access log pages with SCSI LOG SENSE command"}
-{"id": 347400, "section": "8", "name": "sg_luns", "url": "/docs/linux/man/8-sg_luns/", "title": "sg_luns(8)", "description": ""}
+{"id": 347400, "section": "8", "name": "sg_luns", "url": "/docs/linux/man/8-sg_luns/", "title": "sg_luns(8)", "description": "sg_luns – send SCSI REPORT LUNS command or decode given LUN"}
 {"id": 347401, "section": "8", "name": "sg_map", "url": "/docs/linux/man/8-sg_map/", "title": "sg_map(8)", "description": "sg_map – displays mapping between Linux sg and other SCSI devices"}
 {"id": 347402, "section": "8", "name": "sg_map26", "url": "/docs/linux/man/8-sg_map26/", "title": "sg_map26(8)", "description": "sg_map26 – map SCSI generic (sg) device to corresponding device names"}
 {"id": 347403, "section": "8", "name": "sg_modes", "url": "/docs/linux/man/8-sg_modes/", "title": "sg_modes(8)", "description": "sg_modes – reads mode pages with SCSI MODE SENSE command"}
 {"id": 347404, "section": "8", "name": "sg_opcodes", "url": "/docs/linux/man/8-sg_opcodes/", "title": "sg_opcodes(8)", "description": "sg_opcodes – report supported SCSI commands or task management functions"}
 {"id": 347405, "section": "8", "name": "sg_persist", "url": "/docs/linux/man/8-sg_persist/", "title": "sg_persist(8)", "description": "sg_persist – use SCSI PERSISTENT RESERVE command to access registrations and reservations"}
 {"id": 347406, "section": "8", "name": "sg_prevent", "url": "/docs/linux/man/8-sg_prevent/", "title": "sg_prevent(8)", "description": "sg_prevent – send SCSI PREVENT ALLOW MEDIUM REMOVAL command"}
-{"id": 347407, "section": "8", "name": "sg_raw", "url": "/docs/linux/man/8-sg_raw/", "title": "sg_raw(8)", "description": "sg_raw – send arbitrary SCSI command to a device"}
+{"id": 347407, "section": "8", "name": "sg_raw", "url": "/docs/linux/man/8-sg_raw/", "title": "sg_raw(8)", "description": "sg_raw – send arbitrary SCSI or NVMe command to a device"}
 {"id": 347408, "section": "8", "name": "sg_rbuf", "url": "/docs/linux/man/8-sg_rbuf/", "title": "sg_rbuf(8)", "description": "sg_rbuf – reads data using SCSI READ BUFFER command"}
 {"id": 347409, "section": "8", "name": "sg_rdac", "url": "/docs/linux/man/8-sg_rdac/", "title": "sg_rdac(8)", "description": "sg_rdac – display or modify SCSI RDAC Redundant Controller mode page"}
 {"id": 347410, "section": "8", "name": "sg_read", "url": "/docs/linux/man/8-sg_read/", "title": "sg_read(8)", "description": "sg_read – read multiple blocks of data, optionally with SCSI READ commands"}
 {"id": 347411, "section": "8", "name": "sg_read_block_limits", "url": "/docs/linux/man/8-sg_read_block_limits/", "title": "sg_read_block_limits(8)", "description": "sg_read_block_limits – send SCSI READ BLOCK LIMITS command"}
 {"id": 347412, "section": "8", "name": "sg_read_buffer", "url": "/docs/linux/man/8-sg_read_buffer/", "title": "sg_read_buffer(8)", "description": "sg_read_buffer – send SCSI READ BUFFER command"}
 {"id": 347413, "section": "8", "name": "sg_read_long", "url": "/docs/linux/man/8-sg_read_long/", "title": "sg_read_long(8)", "description": "sg_read_long – send a SCSI READ LONG command"}
-{"id": 347414, "section": "8", "name": "sg_readcap", "url": "/docs/linux/man/8-sg_readcap/", "title": "sg_readcap(8)", "description": ""}
+{"id": 347414, "section": "8", "name": "sg_readcap", "url": "/docs/linux/man/8-sg_readcap/", "title": "sg_readcap(8)", "description": "sg_readcap – send SCSI READ CAPACITY command"}
 {"id": 347415, "section": "8", "name": "sg_reassign", "url": "/docs/linux/man/8-sg_reassign/", "title": "sg_reassign(8)", "description": "sg_reassign – send SCSI REASSIGN BLOCKS command"}
-{"id": 347416, "section": "8", "name": "sg_referrals", "url": "/docs/linux/man/8-sg_referrals/", "title": "sg_referrals(8)", "description": ""}
+{"id": 347416, "section": "8", "name": "sg_referrals", "url": "/docs/linux/man/8-sg_referrals/", "title": "sg_referrals(8)", "description": "sg_referrals – send SCSI REPORT REFERRALS command"}
 {"id": 347417, "section": "8", "name": "sg_requests", "url": "/docs/linux/man/8-sg_requests/", "title": "sg_requests(8)", "description": "sg_requests – send one or more SCSI REQUEST SENSE commands"}
 {"id": 347418, "section": "8", "name": "sg_reset", "url": "/docs/linux/man/8-sg_reset/", "title": "sg_reset(8)", "description": "sg_reset – sends SCSI device, target, bus or host reset; or checks reset state"}
 {"id": 347419, "section": "8", "name": "sg_rmsn", "url": "/docs/linux/man/8-sg_rmsn/", "title": "sg_rmsn(8)", "description": "sg_rmsn – send SCSI READ MEDIA SERIAL NUMBER command"}
@@ -52533,9 +52533,9 @@
 {"id": 347433, "section": "8", "name": "sg_turs", "url": "/docs/linux/man/8-sg_turs/", "title": "sg_turs(8)", "description": "sg_turs – send one or more SCSI TEST UNIT READY commands"}
 {"id": 347434, "section": "8", "name": "sg_unmap", "url": "/docs/linux/man/8-sg_unmap/", "title": "sg_unmap(8)", "description": "sg_unmap – send SCSI UNMAP command (known as 'trim' in ATA specs)"}
 {"id": 347435, "section": "8", "name": "sg_verify", "url": "/docs/linux/man/8-sg_verify/", "title": "sg_verify(8)", "description": "sg_verify – invoke SCSI VERIFY command(s) on a block device"}
-{"id": 347436, "section": "8", "name": "sg_vpd", "url": "/docs/linux/man/8-sg_vpd/", "title": "sg_vpd(8)", "description": "sg_vpd – fetch Vital Product Data (VPD) pages via a SCSI INQUIRY command"}
+{"id": 347436, "section": "8", "name": "sg_vpd", "url": "/docs/linux/man/8-sg_vpd/", "title": "sg_vpd(8)", "description": "sg_vpd – fetch SCSI VPD page and/or decode its response"}
 {"id": 347437, "section": "8", "name": "sg_wr_mode", "url": "/docs/linux/man/8-sg_wr_mode/", "title": "sg_wr_mode(8)", "description": "sg_wr_mode – write (modify) SCSI mode page"}
-{"id": 347438, "section": "8", "name": "sg_write_buffer", "url": "/docs/linux/man/8-sg_write_buffer/", "title": "sg_write_buffer(8)", "description": "sg_write_buffer – send SCSI WRITE BUFFER command"}
+{"id": 347438, "section": "8", "name": "sg_write_buffer", "url": "/docs/linux/man/8-sg_write_buffer/", "title": "sg_write_buffer(8)", "description": "sg_write_buffer – send SCSI WRITE BUFFER commands"}
 {"id": 347439, "section": "8", "name": "sg_write_long", "url": "/docs/linux/man/8-sg_write_long/", "title": "sg_write_long(8)", "description": "sg_write_long – send SCSI WRITE LONG command"}
 {"id": 347440, "section": "8", "name": "sg_write_same", "url": "/docs/linux/man/8-sg_write_same/", "title": "sg_write_same(8)", "description": "sg_write_same – send SCSI WRITE SAME command"}
 {"id": 347441, "section": "8", "name": "sg_xcopy", "url": "/docs/linux/man/8-sg_xcopy/", "title": "sg_xcopy(8)", "description": "sg_xcopy – copy data to and from files and devices using SCSI EXTENDED COPY (XCOPY)"}
