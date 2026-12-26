@@ -7,9 +7,7 @@ url: "/docs/linux/man/3-fcnameregisterconstants/"
 description: "FcNameRegisterConstants – Register symbolic constants"
 ---
 
-<p>FcNameRegisterConstants &#8211; Register symbolic constants </p>
-<h2>Synopsis</h2>
-<p><code>#include &lt;fontconfig/fontconfig.h&gt; </p>
-<p> FcBool FcNameRegisterConstants (const FcConstant *</code><i>consts</i><code>, int </code><i>nconsts</i><code>); </code></p>
-<h2>Description</h2>
+<p>FcNameRegisterConstants – Register symbolic constants</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;fontconfig/fontconfig.h&gt;
+FcBool FcNameRegisterConstants (const FcConstant *consts, int nconsts);</code></pre><h2>DESCRIPTION</h2>
 <p>Deprecated. Does nothing. Returns FcFalse.</p>

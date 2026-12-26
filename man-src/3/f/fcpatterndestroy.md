@@ -7,9 +7,7 @@ url: "/docs/linux/man/3-fcpatterndestroy/"
 description: "FcPatternDestroy – Destroy a pattern"
 ---
 
-<p>FcPatternDestroy &#8211; Destroy a pattern </p>
-<h2>Synopsis</h2>
-<p><code>#include &lt;fontconfig/fontconfig.h&gt; </p>
-<p> void FcPatternDestroy (FcPattern *</code><i>p</i><code>); </code></p>
-<h2>Description</h2>
+<p>FcPatternDestroy – Destroy a pattern</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;fontconfig/fontconfig.h&gt;
+void FcPatternDestroy (FcPattern *p);</code></pre><h2>DESCRIPTION</h2>
 <p>Decrement the pattern reference count. If all references are gone, destroys the pattern, in the process destroying all related values.</p>
