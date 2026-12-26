@@ -4,46 +4,34 @@ name: "xcb_big_requests_enable_unchecked"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xcb_big_requests_enable_unchecked/"
-description: "xcb_big_requests_enable –"
+description: "xcb_big_requests_enable – Enable the BIG-REQUESTS extension"
 ---
 
-<p>xcb_big_requests_enable &#8211;</p>
-<h2>Synopsis</h2>
-<pre><code>#include &lt;xcb/bigreq.h&gt;
-Request function
-xcb_big_requests_enable_cookie_t xcb_big_requests_enable(xcb_connection_t *conn,</code></pre>
-<h3>Reply datastructure</h3>
-<pre>typedef struct xcb_big_requests_enable_reply_t {
- uint8_t <i>response_type</i>;
- uint8_t <i>pad0</i>;
- uint16_t <i>sequence</i>;
- uint32_t <i>length</i>;
- uint32_t <i>maximum_request_length</i>;
-} <code>xcb_big_requests_enable_reply_t</code>;</pre>
-<h3>Reply function</h3>
-<dl>
-<dd>xcb_big_requests_enable_reply_t *<code>xcb_big_requests_enable_reply</code>(xcb_connection_t&nbsp;*<i>conn</i>, xcb_big_requests_enable_cookie_t&nbsp;<i>cookie</i>, xcb_generic_error_t&nbsp;**<i>e</i>);
-</dd></dl>
-<h2>Request Arguments</h2>
-<dl>
-<dt><i>conn</i></dt>
-<dd>The XCB connection to X11.</dd></dl>
-<h2>Reply Fields</h2>
-<dl>
-<dt><i>response_type</i></dt>
-<dd>The type of this reply, in this case <i>XCB_BIG_REQUESTS_ENABLE</i>. This field is also present in the <i>xcb_generic_reply_t</i> and can be used to tell replies apart from each other.</dd>
-<dt><i>sequence</i></dt>
-<dd>The sequence number of the last request processed by the X11 server.</dd>
-<dt><i>length</i></dt>
-<dd>The length of the reply, in words (a word is 4 bytes).</dd>
-<dt><i>maximum_request_length</i></dt>
-<dd>TODO: NOT YET DOCUMENTED.</dd></dl>
-<h2>Description</h2>
-<h2>Return Value</h2>
-<p>Returns an <i>xcb_big_requests_enable_cookie_t</i>. Errors have to be handled when calling the reply function <i>xcb_big_requests_enable_reply</i>. </p>
-<p> If you want to handle errors in the event loop instead, use <i>xcb_big_requests_enable_unchecked</i>. See <code><a href="/docs/linux/man/3-xcb-requests/">xcb-requests</a>(3)</code> for details.</p>
-<h2>Errors</h2>
-<p>This request does never generate any errors.</p>
-<h2>See Also</h2>
-<h2>Author</h2>
-<p>Generated from bigreq.xml. Contact xcb [at] lists.freedesktop.org for corrections and improvements.</p>
+<p>xcb_big_requests_enable – Enable the BIG-REQUESTS extension</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;xcb/bigreq.h&gt;</code></pre><h3>Request function</h3><p>xcb_big_requests_enable_cookie_t xcb_big_requests_enable(xcb_connection_t *conn,</p><h3>Reply datastructure</h3><pre><code>typedef struct xcb_big_requests_enable_reply_t {
+    uint8_t  response_type;
+    uint8_t  pad0;
+    uint16_t sequence;
+    uint32_t length;
+    uint32_t maximum_request_length;
+} xcb_big_requests_enable_reply_t;</code></pre><h3>Reply function</h3><pre><code>xcb_big_requests_enable_reply_t *xcb_big_requests_enable_reply(xcb_connection_t *conn, xcb_big_requests_enable_cookie_t cookie, xcb_generic_error_t **e);</code></pre><h2>REQUEST ARGUMENTS</h2>
+<dl> 
+<dt><i>conn</i></dt> 
+<dd>The XCB connection to X11.</dd>
+</dl> <h2>REPLY FIELDS</h2>
+<dl> 
+<dt><i>response_type</i></dt> 
+<dd>The type of this reply, in this case <i>XCB_BIG_REQUESTS_ENABLE</i>. This field is also present in the <i>xcb_generic_reply_t</i> and can be used to tell replies apart from each other.</dd> 
+<dt><i>sequence</i></dt> 
+<dd>The sequence number of the last request processed by the X11 server.</dd> 
+<dt><i>length</i></dt> 
+<dd>The length of the reply, in words (a word is 4 bytes).</dd> 
+<dt><i>maximum_request_length</i></dt> 
+<dd>The maximum length of requests supported by the server, in 4-byte units.</dd>
+</dl> <h2>DESCRIPTION</h2>
+<p>This enables the BIG-REQUESTS extension, which allows for requests larger than 262140 bytes in length. When enabled, if the 16-bit length field is zero, it is immediately followed by a 32-bit length field specifying the length of the request in 4-byte units.</p> <h2>RETURN VALUE</h2>
+<p>Returns an <i>xcb_big_requests_enable_cookie_t</i>. Errors have to be handled when calling the reply function <i>xcb_big_requests_enable_reply</i>.</p>
+<p>If you want to handle errors in the event loop instead, use <i>xcb_big_requests_enable_unchecked</i>. See <b><a href="/docs/linux/man/3-xcb-requests/">xcb-requests</a>(3)</b> for details.</p> <h2>ERRORS</h2>
+<p>This request does never generate any errors.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/3-xcb-requests/">xcb-requests</a></b>(3)</p> <h2>AUTHOR</h2>
+<p>Generated from bigreq.xml. Contact xcb@lists.freedesktop.org for corrections and improvements.</p>
