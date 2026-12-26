@@ -4,54 +4,163 @@ name: "lldb"
 section: "1"
 letter: "l"
 url: "/docs/linux/man/1-lldb/"
-description: "Darwin"
+description: "lldb – manual page for lldb 22"
 ---
 
-<p>Darwin</p>
-<h2>NAME <code>lldb</code></h2>
-<p> &#8211; The debugger</p>
-<h2>SYNOPSIS <code>lldb</code></h2>
-<p> [-<code>hvdexw</code> ] [-<code>a </code><i>arch</i> ] [-<code>l </code><i>script-language</i> ] [-<code>s </code><i>lldb-commands</i> ] [-<code>n </code><i>process-name</i> ] [-<code>p </code><i>pid</i> ] <i>[[&#8211;] &lt;PROGRAM-ARG1&gt; &lt;PROGRAM-ARG2&gt; &#8230;]</i></p>
-<h2>DESCRIPTION <code>lldb</code></h2>
-<p> is the command line interface for the LLDB debugger library. <code>lldb</code> can debug C, C++, Objective-C, and Objective-C++ programs. </p>
-<p> The following options are available:</p>
-<dl>
-<dt><code>-h, -help </code></dt>
-<dd> Prints out the usage information for the <code>lldb</code> debugger. The <code>--help</code> text may be more up-to-date and authoritative than the command line options described in this man page.</dd>
-<dt><code>-v, -version </code></dt>
-<dd> Prints out the version number of the <code>lldb</code> debugger.</dd>
-<dt><code>-a, -arch </code><i>arch</i></dt>
-<dd> Specifies which architecture <code>lldb</code> will use when launching the specified program (assuming the provided executable is built for multiple architectures.)</dd>
-<dt><code>-f, -file </code><i>filename</i></dt>
-<dd> Specifies the executable file that will be launching / attaching to.</dd>
-<dt><code>-n, -attach-name </code><i>process-name</i></dt>
-<dd> Specifies the name of a currently-running process to attach to. (or the name of a process to wait for if <code>-w</code> is used.)</dd>
-<dt><code>-w, -wait-for</code></dt>
-<dd> When used in concert with <code>-n process-name-E</code>, indicates that <code>lldb</code> should wait for a new process of that name to be started &#8212; and attach to it as early in the process-launch as possible.</dd>
-<dt><code>-p, -attach-pid </code><i>pid</i></dt>
-<dd> Specifies a currently running process that <code>lldb</code> should attach to.</dd>
-<dt><code>-l, -script-language </code><i>language</i></dt>
-<dd> Tells the debugger to use the specified scripting language for user-defined scripts, rather than the default. Valid scripting languages that can be specified include Python, Perl, Ruby and Tcl. Currently only the Python extensions have been implemented.</dd>
-<dt><code>-d, -debug</code></dt>
-<dd> Tells the debugger to print out extra information for debugging itself.</dd>
-<dt><code>-s, -source </code><i>filename</i></dt>
-<dd> Tells <code>lldb</code> to read in and execute the file &quot;<code>filename</code>&quot;, which should contain <code>lldb</code> commands.</dd>
-<dt><code>-e, -editor</code></dt>
-<dd> Instructs <code>lldb</code> to open source files using the host&#8217;s &quot;external editor&quot; mechanism.</dd>
-<dt><code>-x, -no-lldbinit</code></dt>
-<dd> Do not automatically parse any &#8216;.lldbinit&#8217; files. </dd>
-<p> (If you don&#8217;t provide -f then the first argument will be the file to be debugged so &#8216;lldb &#8212; &lt;filename&gt; [&lt;ARG1&gt; [&lt;ARG2&gt;]]&#8217; also works. Remember to end the options with &quot;&#8211;&quot; if any of your arguments have a &quot;-&quot; in them.)</dl>
-<h2>USING LLDB</h2>
-<p> In <code>lldb</code> there is a <code>help</code> command which can be used to find descriptions and examples of all <code>lldb</code> commands. To get help on &quot;<code>breakpoint set</code>&quot; you would type &quot;<code>help breakpoint set</code>&quot;. </p>
-<p> There is also an <code>apropos</code> command which will search the help text of all commands for a given term &#8212; this is useful for locating a command by topic. For instance, &quot;<code>apropos breakpoint</code>&quot; will list any command that has the word <code>breakpoint</code> in its help text.</p>
-<h2>FILES</h2>
-<p> <code>lldb</code> will read settings/aliases/commands from three files at startup, if they exist. </p>
-<p> First, it will read a <code>~/.lldbinit-</code><i>debugger</i> command file. If you are using the <code>lldb</code> command line interface, this is <code>~/.lldbinit-lldb</code>. If you are using <code>lldb</code> inside a GUI debugger like <code>Xcode</code> this will be <code>~/.lldbinit-Xcode</code>. This is a useful place to put settings that you want to apply only when a given <code>lldb</code> command interpreter is used. </p>
-<p> Second, <code>~/.lldbinit</code> is read. </p>
-<p> Third, an .lldbinit file in the current working directory (where <code>lldb</code> is started) will be read.</p>
-<h2>SEE ALSO</h2>
-<p> The LLDB project page <a rel="nofollow" href="http://lldb.llvm.org/">http://lldb.llvm.org/</a> has many different resources for <code>lldb</code> users &#8212; the gdb/lldb command equivalence page <a rel="nofollow" href="http://lldb.llvm.org/lldb-gdb.html">http://lldb.llvm.org/lldb-gdb.html</a> can be especially helpful for users coming from gdb.</p>
-<h2>BUGS</h2>
-<p> To report bugs, please visit <a rel="nofollow" href="http://llvm.org/bugs/">http://llvm.org/bugs/</a></p>
-<h2>AUTHOR</h2>
-<p> Maintained by the LLDB Team, <a rel="nofollow" href="http://lldb.llvm.org/">http://lldb.llvm.org/</a> </p>
+<p>lldb – manual page for lldb 22</p> <h2>DESCRIPTION</h2>
+<p>OVERVIEW: LLDB</p>
+<p>USAGE: lldb [options]</p> <h3>ATTACHING:</h3>
+<p><b>--attach-name</b> &lt;name&gt; Tells the debugger to attach to a process with the given name.</p>
+<dl> 
+<dt><b>--attach-pid</b> &lt;pid&gt;</dt> 
+<dd>Tells the debugger to attach to a process with the given pid.</dd> 
+<dt><b>-n</b> &lt;value&gt;</dt> 
+<dd>Alias for <b>--attach-name</b></dd> 
+<dt><b>-p</b> &lt;value&gt;</dt> 
+<dd>Alias for <b>--attach-pid</b></dd> 
+<dt><b>--wait-for</b></dt> 
+<dd>Tells the debugger to wait for the process with the name specified by <b>--attach-name</b> to launch before attaching.</dd> 
+<dt><b>-w</b></dt> 
+<dd>Alias for <b>--wait-for</b></dd>
+</dl> <h3>COMMANDS:</h3>
+<dl> 
+<dt><b>--batch</b></dt> 
+<dd>Tells the debugger to run the commands from <b>-s</b>, <b>-S</b>, <b>-o</b> &amp; <b>-O</b>, and then quit.</dd> 
+<dt><b>-b</b></dt> 
+<dd>Alias for <b>--batch</b></dd> 
+<dt><b>-K</b> &lt;value&gt;</dt> 
+<dd>Alias for <b>--source-on-crash</b></dd> 
+<dt><b>-k</b> &lt;value&gt;</dt> 
+<dd>Alias for <b>--one-line-on-crash</b></dd> 
+<dt><b>--local-lldbinit</b></dt> 
+<dd>Allow the debugger to parse the .lldbinit files in the current working directory, unless <b>--no-lldbinit</b> is passed.</dd> 
+<dt><b>--no-lldbinit</b></dt> 
+<dd>Do not automatically parse any '.lldbinit' files.</dd> 
+<dt><b>--one-line-before-file</b> &lt;command&gt;</dt> 
+<dd>Tells the debugger to execute this one-line lldb command before any file provided on the command line has been loaded.</dd> 
+<dt><b>--one-line-on-crash</b> &lt;command&gt;</dt> 
+<dd>When in batch mode, tells the debugger to run this one-line lldb command if the target crashes.</dd>
+</dl>
+<p><b>--one-line</b> &lt;command&gt; Tells the debugger to execute this one-line lldb command after any file provided on the command line has been loaded.</p>
+<dl> 
+<dt><b>-O</b> &lt;value&gt;</dt> 
+<dd>Alias for <b>--one-line-before-file</b></dd> 
+<dt><b>-o</b> &lt;value&gt;</dt> 
+<dd>Alias for <b>--one-line</b></dd> 
+<dt><b>-Q</b></dt> 
+<dd>Alias for <b>--source-quietly</b></dd> 
+<dt><b>--source-before-file</b> &lt;file&gt;</dt> 
+<dd>Tells the debugger to read in and execute the lldb commands in the given file, before any file has been loaded.</dd> 
+<dt><b>--source-on-crash</b> &lt;file&gt;</dt> 
+<dd>When in batch mode, tells the debugger to source this file of lldb commands if the target crashes.</dd> 
+<dt><b>--source-quietly</b></dt> 
+<dd>Tells the debugger not to echo commands while sourcing files or one-line commands provided on the command line.</dd> 
+<dt><b>--source</b> &lt;file&gt;</dt> 
+<dd>Tells the debugger to read in and execute the lldb commands in the given file, after any file has been loaded.</dd> 
+<dt><b>-S</b> &lt;value&gt;</dt> 
+<dd>Alias for <b>--source-before-file</b></dd> 
+<dt><b>-s</b> &lt;value&gt;</dt> 
+<dd>Alias for <b>--source</b></dd> 
+<dt><b>-x</b></dt> 
+<dd>Alias for <b>--no-lldbinit</b></dd>
+</dl> <h3>OPTIONS:</h3>
+<p><b>--arch</b> &lt;architecture&gt; Tells the debugger to use the specified architecture when starting and running the program.</p>
+<dl> 
+<dt><b>-a</b> &lt;value&gt;</dt> 
+<dd>Alias for <b>--arch</b></dd> 
+<dt><b>--core</b> &lt;filename&gt;</dt> 
+<dd>Tells the debugger to use the full path to &lt;filename&gt; as the core file.</dd> 
+<dt><b>-c</b> &lt;value&gt;</dt> 
+<dd>Alias for <b>--core</b></dd> 
+<dt><b>--debug</b></dt> 
+<dd>Tells the debugger to print out extra information for debugging itself.</dd> 
+<dt><b>-d</b></dt> 
+<dd>Alias for <b>--debug</b></dd> 
+<dt><b>--editor</b></dt> 
+<dd>Tells the debugger to open source files using the host's &quot;external editor&quot; mechanism.</dd> 
+<dt><b>-e</b></dt> 
+<dd>Alias for <b>--editor</b></dd> 
+<dt><b>--file</b> &lt;filename&gt;</dt> 
+<dd>Tells the debugger to use the file &lt;filename&gt; as the program to be debugged.</dd> 
+<dt><b>-f</b> &lt;value&gt;</dt> 
+<dd>Alias for <b>--file</b></dd> 
+<dt><b>--help</b></dt> 
+<dd>Prints out the usage information for the LLDB debugger.</dd> 
+<dt><b>-h</b></dt> 
+<dd>Alias for <b>--help</b></dd> 
+<dt><b>--no-use-colors</b></dt> 
+<dd>Do not use colors.</dd> 
+<dt><b>--version</b></dt> 
+<dd>Prints out the current version number of the LLDB debugger.</dd> 
+<dt><b>-v</b></dt> 
+<dd>Alias for <b>--version</b></dd> 
+<dt><b>-X</b></dt> 
+<dd>Alias for <b>--no-use-colors</b></dd>
+</dl> <h3>REPL:</h3>
+<dl> 
+<dt><b>-r=</b>&lt;flags&gt;</dt> 
+<dd>Alias for <b>--repl=</b>&lt;flags&gt;</dd>
+</dl>
+<p><b>--repl-language</b> &lt;language&gt;</p>
+<dl> 
+ 
+<dd>Chooses the language for the REPL.</dd>
+</dl>
+<p><b>--repl=</b>&lt;flags&gt; Runs lldb in REPL mode with a stub process with the given flags.</p>
+<dl> 
+<dt><b>--repl</b></dt> 
+<dd>Runs lldb in REPL mode with a stub process.</dd> 
+<dt><b>-R</b> &lt;value&gt;</dt> 
+<dd>Alias for <b>--repl-language</b></dd> 
+<dt><b>-r</b></dt> 
+<dd>Alias for <b>--repl</b></dd>
+</dl> <h3>SCRIPTING:</h3>
+<dl> 
+<dt><b>-l</b> &lt;value&gt;</dt> 
+<dd>Alias for <b>--script-language</b></dd>
+</dl>
+<p><b>--print-script-interpreter-info</b></p>
+<dl> 
+ 
+<dd>Prints out a json dictionary with information about the scripting language interpreter.</dd>
+</dl>
+<p><b>--python-path</b> Prints out the path to the lldb.py file for this version of lldb.</p>
+<dl> 
+<dt><b>-P</b></dt> 
+<dd>Alias for <b>--python-path</b></dd>
+</dl>
+<p><b>--script-language</b> &lt;language&gt;</p>
+<dl> 
+ 
+<dd>Tells the debugger to use the specified scripting language for user-defined scripts.</dd>
+</dl> <h3>EXAMPLES:</h3>
+<dl> 
+ 
+<dd>The debugger can be started in several modes.</dd> 
+ 
+<dd>Passing an executable as a positional argument prepares lldb to debug the given executable. To disambiguate between arguments passed to lldb and arguments passed to the debugged executable, arguments starting with a - must be passed after <b>--</b>.</dd> 
+ 
+<dd>lldb <b>--arch</b> x86_64 <i>/path/to/program</i> program argument <b>--</b> <b>--arch</b> armv7</dd> 
+ 
+<dd>For convenience, passing the executable after <b>--</b> is also supported.</dd> 
+ 
+<dd>lldb <b>--arch</b> x86_64 <b>--</b> <i>/path/to/program</i> program argument <b>--arch</b> armv7</dd> 
+ 
+<dd>Passing one of the attach options causes lldb to immediately attach to the given process.</dd> 
+ 
+<dd>lldb <b>-p</b> &lt;pid&gt; lldb <b>-n</b> &lt;process-name&gt;</dd> 
+ 
+<dd>Passing <b>--repl</b> starts lldb in REPL mode.</dd> 
+ 
+<dd>lldb <b>-r</b></dd> 
+ 
+<dd>Passing <b>--core</b> causes lldb to debug the core file.</dd> 
+ 
+<dd>lldb <b>-c</b> <i>/path/to/core</i></dd> 
+ 
+<dd>Command options can be combined with these modes and cause lldb to run the specified commands before or after events, like loading the file or crashing, in the order provided on the command line.</dd> 
+ 
+<dd>lldb <b>-O</b> 'settings set stop-disassembly-count 20' <b>-o</b> 'run' <b>-o</b> 'bt' lldb <b>-S</b> <i>/source/before/file</i> <b>-s</b> <i>/source/after/file</i> lldb <b>-K</b> <i>/source/before/crash</i> <b>-k</b> <i>/source/after/crash</i></dd> 
+ 
+<dd>Note: In REPL mode no file is loaded, so commands specified to run after loading the file (via <b>-o</b> or <b>-s</b>) will be ignored.</dd>
+</dl>

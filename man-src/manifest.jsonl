@@ -160,7 +160,7 @@
 {"id": 291034, "section": "1", "name": "prettyprintcert", "url": "/docs/linux/man/1-prettyprintcert/", "title": "prettyprintcert(1)", "description": "PrettyPrintCert – print the contents of a certificate stored as ASCII base-64 encoded data to a readable format."}
 {"id": 291035, "section": "1", "name": "prettyprintcrl", "url": "/docs/linux/man/1-prettyprintcrl/", "title": "prettyprintcrl(1)", "description": "PrettyPrintCrl – reads a certificate revocation list (CRL) stored in an ASCII base-64 encoded file and outputs it in a readable format."}
 {"id": 291036, "section": "1", "name": "pythonnwssleighworker", "url": "/docs/linux/man/1-pythonnwssleighworker/", "title": "pythonnwssleighworker(1)", "description": "PythonNWSSleighWorker – Executes the Python NWS Sleigh Worker"}
-{"id": 291037, "section": "1", "name": "r", "url": "/docs/linux/man/1-r/", "title": "r(1)", "description": "r.what.color – Queries colors for a raster map layer."}
+{"id": 291037, "section": "1", "name": "r", "url": "/docs/linux/man/1-r/", "title": "r(1)", "description": "R – a language for data analysis and graphics"}
 {"id": 291038, "section": "1", "name": "rawlogviewer", "url": "/docs/linux/man/1-rawlogviewer/", "title": "rawlogviewer(1)", "description": "RawLogViewer – GUI dataset viewer and editor"}
 {"id": 291039, "section": "1", "name": "reactivenavigationdemo", "url": "/docs/linux/man/1-reactivenavigationdemo/", "title": "reactivenavigationdemo(1)", "description": "ReactiveNavigationDemo – GUI demo of robot reactive navigation"}
 {"id": 291040, "section": "1", "name": "replication", "url": "/docs/linux/man/1-replication/", "title": "replication(1)", "description": "Replication – Example of using QuantLib"}
@@ -6613,7 +6613,7 @@
 {"id": 297658, "section": "1", "name": "llc-14", "url": "/docs/linux/man/1-llc-14/", "title": "llc-14(1)", "description": "llc – LLVM static compiler"}
 {"id": 297659, "section": "1", "name": "llc", "url": "/docs/linux/man/1-llc/", "title": "llc(1)", "description": "llc – LLVM static compiler"}
 {"id": 297660, "section": "1", "name": "lldb-tblgen-14", "url": "/docs/linux/man/1-lldb-tblgen-14/", "title": "lldb-tblgen-14(1)", "description": "lldb-tblgen – Description to C++ Code for LLDB"}
-{"id": 297661, "section": "1", "name": "lldb", "url": "/docs/linux/man/1-lldb/", "title": "lldb(1)", "description": "Darwin"}
+{"id": 297661, "section": "1", "name": "lldb", "url": "/docs/linux/man/1-lldb/", "title": "lldb(1)", "description": "lldb – manual page for lldb 22"}
 {"id": 297662, "section": "1", "name": "lli-10", "url": "/docs/linux/man/1-lli-10/", "title": "lli-10(1)", "description": "lli – manual page for lli 10"}
 {"id": 297663, "section": "1", "name": "lli-14", "url": "/docs/linux/man/1-lli-14/", "title": "lli-14(1)", "description": "lli – manual page for lli 14"}
 {"id": 297664, "section": "1", "name": "lli-9", "url": "/docs/linux/man/1-lli-9/", "title": "lli-9(1)", "description": "lli – manual page for lli 9"}
@@ -6845,7 +6845,7 @@
 {"id": 297893, "section": "1", "name": "lxc-top", "url": "/docs/linux/man/1-lxc-top/", "title": "lxc-top(1)", "description": "lxc-top – monitor container statistics"}
 {"id": 297894, "section": "1", "name": "lxc-unfreeze", "url": "/docs/linux/man/1-lxc-unfreeze/", "title": "lxc-unfreeze(1)", "description": "lxc-unfreeze – thaw all the container's processes"}
 {"id": 297895, "section": "1", "name": "lxc-unshare", "url": "/docs/linux/man/1-lxc-unshare/", "title": "lxc-unshare(1)", "description": "lxc-unshare – Run a task in a new set of namespaces."}
-{"id": 297896, "section": "1", "name": "lxc-user-nic", "url": "/docs/linux/man/1-lxc-user-nic/", "title": "lxc-user-nic(1)", "description": "lxc-user-nic – Create and attach a nic to another network namespace."}
+{"id": 297896, "section": "1", "name": "lxc-user-nic", "url": "/docs/linux/man/1-lxc-user-nic/", "title": "lxc-user-nic(1)", "description": "lxc-user-nic – Manage nics in another network namespace"}
 {"id": 297897, "section": "1", "name": "lxc-usernsexec", "url": "/docs/linux/man/1-lxc-usernsexec/", "title": "lxc-usernsexec(1)", "description": "lxc-usernsexec – Run a task as root in a new user namespace."}
 {"id": 297898, "section": "1", "name": "lxc-wait", "url": "/docs/linux/man/1-lxc-wait/", "title": "lxc-wait(1)", "description": "lxc-wait – wait for a specific container state"}
 {"id": 297899, "section": "1", "name": "lxde-settings", "url": "/docs/linux/man/1-lxde-settings/", "title": "lxde-settings(1)", "description": "lxde-settings — lightweight XSettings daemon for LXDE"}
@@ -7300,7 +7300,7 @@
 {"id": 298348, "section": "1", "name": "mkofm", "url": "/docs/linux/man/1-mkofm/", "title": "mkofm(1)", "description": "mkofm – front end to mktextfm(1)"}
 {"id": 298349, "section": "1", "name": "mkpasswd", "url": "/docs/linux/man/1-mkpasswd/", "title": "mkpasswd(1)", "description": "mkpasswd – Overfeatured front end to crypt(3)"}
 {"id": 298350, "section": "1", "name": "mkrfc2734", "url": "/docs/linux/man/1-mkrfc2734/", "title": "mkrfc2734(1)", "description": "mkrfc2734 – Make Linux 2.4 IP over IEEE 1394 capable."}
-{"id": 298351, "section": "1", "name": "mksh", "url": "/docs/linux/man/1-mksh/", "title": "mksh(1)", "description": "mksh sh – MirBSD Korn shell"}
+{"id": 298351, "section": "1", "name": "mksh", "url": "/docs/linux/man/1-mksh/", "title": "mksh(1)", "description": "mksh, sh – MirBSD Korn shell"}
 {"id": 298352, "section": "1", "name": "mksquashfs", "url": "/docs/linux/man/1-mksquashfs/", "title": "mksquashfs(1)", "description": "mksquashfs – tool to create and append to squashfs filesystems"}
 {"id": 298353, "section": "1", "name": "mktap", "url": "/docs/linux/man/1-mktap/", "title": "mktap(1)", "description": "mktap – create twisted.servers"}
 {"id": 298354, "section": "1", "name": "mktemp", "url": "/docs/linux/man/1-mktemp/", "title": "mktemp(1)", "description": "mktemp – create a temporary file or directory"}
@@ -10169,7 +10169,7 @@
 {"id": 301224, "section": "1", "name": "qemu-kvm", "url": "/docs/linux/man/1-qemu-kvm/", "title": "qemu-kvm(1)", "description": ""}
 {"id": 301225, "section": "1", "name": "qemu-system-i386", "url": "/docs/linux/man/1-qemu-system-i386/", "title": "qemu-system-i386(1)", "description": "qemu-doc – QEMU version 4.2.0 User Documentation"}
 {"id": 301226, "section": "1", "name": "qemu-system-x86_64", "url": "/docs/linux/man/1-qemu-system-x86_64/", "title": "qemu-system-x86_64(1)", "description": "qemu-doc – QEMU version 4.2.0 User Documentation"}
-{"id": 301227, "section": "1", "name": "qemu-system", "url": "/docs/linux/man/1-qemu-system/", "title": "qemu-system(1)", "description": "qemu-doc – QEMU version 4.2.0 User Documentation"}
+{"id": 301227, "section": "1", "name": "qemu-system", "url": "/docs/linux/man/1-qemu-system/", "title": "qemu-system(1)", "description": "qemu – QEMU User Documentation"}
 {"id": 301228, "section": "1", "name": "qemu", "url": "/docs/linux/man/1-qemu/", "title": "qemu(1)", "description": "qemu-doc – QEMU Emulator User Documentation"}
 {"id": 301229, "section": "1", "name": "qevent", "url": "/docs/linux/man/1-qevent/", "title": "qevent(1)", "description": "qevent – subscribe and respond to xxQS_NAMExx events"}
 {"id": 301230, "section": "1", "name": "qfaxreader", "url": "/docs/linux/man/1-qfaxreader/", "title": "qfaxreader(1)", "description": ""}
