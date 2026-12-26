@@ -16185,7 +16185,7 @@
 {"id": 307254, "section": "3", "name": "fcstrsetequal", "url": "/docs/linux/man/3-fcstrsetequal/", "title": "fcstrsetequal(3)", "description": "FcStrSetEqual – check sets for equality"}
 {"id": 307255, "section": "3", "name": "fcstrsetmember", "url": "/docs/linux/man/3-fcstrsetmember/", "title": "fcstrsetmember(3)", "description": "FcStrSetMember – check set for membership"}
 {"id": 307256, "section": "3", "name": "fcstrstr", "url": "/docs/linux/man/3-fcstrstr/", "title": "fcstrstr(3)", "description": "FcStrStr – locate UTF-8 substring"}
-{"id": 307257, "section": "3", "name": "fcstrstrignorecase", "url": "/docs/linux/man/3-fcstrstrignorecase/", "title": "fcstrstrignorecase(3)", "description": "FcStrStrIgnoreCase – locate UTF-8 substring ignoring ASCII case"}
+{"id": 307257, "section": "3", "name": "fcstrstrignorecase", "url": "/docs/linux/man/3-fcstrstrignorecase/", "title": "fcstrstrignorecase(3)", "description": "FcStrStrIgnoreCase – locate UTF-8 substring ignoring case"}
 {"id": 307258, "section": "3", "name": "fctolower", "url": "/docs/linux/man/3-fctolower/", "title": "fctolower(3)", "description": "FcToLower – convert upper case ASCII to lower case"}
 {"id": 307259, "section": "3", "name": "fcucs4toutf8", "url": "/docs/linux/man/3-fcucs4toutf8/", "title": "fcucs4toutf8(3)", "description": "FcUcs4ToUtf8 – convert UCS4 to UTF-8"}
 {"id": 307260, "section": "3", "name": "fcutf16len", "url": "/docs/linux/man/3-fcutf16len/", "title": "fcutf16len(3)", "description": "FcUtf16Len – count UTF-16 encoded chars"}

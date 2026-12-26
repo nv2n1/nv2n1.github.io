@@ -7,9 +7,7 @@ url: "/docs/linux/man/3-fcstrcmp/"
 description: "FcStrCmp – compare UTF-8 strings"
 ---
 
-<p>FcStrCmp &#8211; compare UTF-8 strings </p>
-<h2>Synopsis</h2>
-<p><code>#include &lt;fontconfig/fontconfig.h&gt; </p>
-<p> int FcStrCmp (const FcChar8 *</code><i>s1</i><code>, const FcChar8 *</code><i>s2</i><code>); </code></p>
-<h2>Description</h2>
+<p>FcStrCmp – compare UTF-8 strings</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;fontconfig/fontconfig.h&gt;
+int FcStrCmp (const FcChar8 *s1, const FcChar8 *s2);</code></pre><h2>DESCRIPTION</h2>
 <p>Returns the usual &lt;0, 0, &gt;0 result of comparing <i>s1</i> and <i>s2</i>.</p>
