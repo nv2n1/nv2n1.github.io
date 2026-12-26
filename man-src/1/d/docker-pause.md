@@ -8,12 +8,11 @@ url: "/docs/linux/man/1-docker-pause/"
 description: "docker-pause – Pause all processes within one or more containers"
 ---
 
-<p> docker-pause &#8211; Pause all processes within one or more containers </p>
-<h2>SYNOPSIS</h2>
-<p> <code>docker pause CONTAINER [CONTAINER&#8230;]</code> </p>
-<h2>DESCRIPTION</h2>
-<p> Alias for docker container pause. </p>
-<h2>OPTIONS</h2>
-<p> <code>-h</code>, <code>--help</code>[=false] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>help for pause</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-docker/">docker</a>(1)</code> </p>
+<p>docker-pause – Pause all processes within one or more containers</p>
+
+ <h2>SYNOPSIS</h2>
+<pre><code>docker pause CONTAINER [CONTAINER...]</code></pre><h2>DESCRIPTION</h2>
+<p>Alias for <b>docker container pause</b>.</p>
+
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-docker/">docker</a>(1)</b></p>

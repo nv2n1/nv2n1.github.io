@@ -8,12 +8,11 @@ url: "/docs/linux/man/1-docker-node-demote/"
 description: "docker-node-demote – Demote one or more nodes from manager in the swarm"
 ---
 
-<p> docker-node-demote &#8211; Demote one or more nodes from manager in the swarm </p>
-<h2>SYNOPSIS</h2>
-<p> <code>docker node demote NODE [NODE&#8230;]</code> </p>
-<h2>DESCRIPTION</h2>
-<p> Demote one or more nodes from manager in the swarm </p>
-<h2>OPTIONS</h2>
-<p> <code>-h</code>, <code>--help</code>[=false] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>help for demote</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-docker-node/">docker-node</a>(1)</code> </p>
+<p>docker-node-demote – Demote one or more nodes from manager in the swarm</p>
+
+ <h2>SYNOPSIS</h2>
+<pre><code>docker node demote NODE [NODE...]</code></pre><h2>DESCRIPTION</h2>
+<p>Demote one or more nodes from manager in the swarm</p>
+
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-docker-node/">docker-node</a>(1)</b></p>

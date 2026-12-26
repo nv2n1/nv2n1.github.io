@@ -8,13 +8,14 @@ url: "/docs/linux/man/1-docker-plugin-inspect/"
 description: "docker-plugin-inspect – Display detailed information on one or more plugins"
 ---
 
-<p> docker-plugin-inspect &#8211; Display detailed information on one or more plugins </p>
-<h2>SYNOPSIS</h2>
-<p> <code>docker plugin inspect [OPTIONS] PLUGIN [PLUGIN&#8230;]</code> </p>
-<h2>DESCRIPTION</h2>
-<p> Display detailed information on one or more plugins </p>
-<h2>OPTIONS</h2>
-<p> <code>-f</code>, <code>--format</code>=&quot;&quot; <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Format the output using the given Go template</p>
-<p> <code>-h</code>, <code>--help</code>[=false] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>help for inspect</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-docker-plugin/">docker-plugin</a>(1)</code> </p>
+<p>docker-plugin-inspect – Display detailed information on one or more plugins</p>
+
+ <h2>SYNOPSIS</h2>
+<pre><code>docker plugin inspect [OPTIONS] PLUGIN [PLUGIN...]</code></pre><h2>DESCRIPTION</h2>
+<p>Display detailed information on one or more plugins</p>
+
+ <h2>OPTIONS</h2>
+<p><b>-f</b>, <b>--format</b>=&quot;&quot; 	Format output using a custom template: 'json': Print in JSON format 'TEMPLATE': Print output using the given Go template. Refer to https://docs.docker.com/go/formatting/ for more information about formatting output with templates</p>
+
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-docker-plugin/">docker-plugin</a>(1)</b></p>

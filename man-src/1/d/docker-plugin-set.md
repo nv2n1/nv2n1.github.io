@@ -8,12 +8,11 @@ url: "/docs/linux/man/1-docker-plugin-set/"
 description: "docker-plugin-set – Change settings for a plugin"
 ---
 
-<p> docker-plugin-set &#8211; Change settings for a plugin </p>
-<h2>SYNOPSIS</h2>
-<p> <code>docker plugin set PLUGIN KEY=VALUE [KEY=VALUE&#8230;]</code> </p>
-<h2>DESCRIPTION</h2>
-<p> Change settings for a plugin </p>
-<h2>OPTIONS</h2>
-<p> <code>-h</code>, <code>--help</code>[=false] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>help for set</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-docker-plugin/">docker-plugin</a>(1)</code> </p>
+<p>docker-plugin-set – Change settings for a plugin</p>
+
+ <h2>SYNOPSIS</h2>
+<pre><code>docker plugin set PLUGIN KEY=VALUE [KEY=VALUE...]</code></pre><h2>DESCRIPTION</h2>
+<p>Change settings for a plugin</p>
+
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-docker-plugin/">docker-plugin</a>(1)</b></p>
