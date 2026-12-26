@@ -8,28 +8,22 @@ url: "/docs/linux/man/1-perlgpl/"
 description: "perlgpl – the GNU General Public License, version 1"
 ---
 
-<p> perlgpl &#8211; the GNU General Public License, version 1 </p>
-<h2>SYNOPSIS</h2>
-<pre>
- You can refer to this document in Pod via &quot;L&lt;perlgpl&gt;&quot;
- Or you can see this document by entering &quot;perldoc perlgpl&quot;
-</pre>
-<h2>DESCRIPTION</h2>
-<p> Perl is free software; you can redistribute it and/or modify it under the terms of either: </p>
-<pre>
-        a) the GNU General Public License as published by the Free
+<p>perlgpl – the GNU General Public License, version 1</p> <h2>SYNOPSIS</h2>
+<pre><code> You can refer to this document in Pod via "L&lt;perlgpl&gt;"
+ Or you can see this document by entering "perldoc perlgpl"</code></pre><h2>DESCRIPTION</h2>
+<p>Perl is free software; you can redistribute it and/or modify it under the terms of either:</p>
+
+<pre>        a) the GNU General Public License as published by the Free
         Software Foundation; either version 1, or (at your option) any
         later version, or
         b) the &quot;Artistic License&quot; which comes with this Kit.
 </pre>
-<p> This is the <code>&#8220;</code><code>GNU</code><code> General Public License, version 1&#8221;</code>. It&#8217;s here so that modules, programs, etc., that want to declare this as their distribution license can link to it. </p>
-<p> For the Perl Artistic License, see perlartistic.</p>
-<h2>GNU GENERAL PUBLIC LICENSE</h2>
-<pre><code>
-                    GNU GENERAL PUBLIC LICENSE
+<p>This is the <b>&quot;GNU General Public License, version 1&quot;</b>. It's here so that modules, programs, etc., that want to declare this as their distribution license can link to it.</p>
+<p>For the Perl Artistic License, see perlartistic.</p> <h2>GNU GENERAL PUBLIC LICENSE</h2>
+<pre>                    GNU GENERAL PUBLIC LICENSE
                      Version 1, February 1989
   Copyright (C) 1989 Free Software Foundation, Inc.
-                51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
+                     &lt;https://fsf.org/&gt;
   Everyone is permitted to copy and distribute verbatim copies
   of this license document, but changing it is not allowed.
                             Preamble
@@ -70,25 +64,23 @@ description: "perlgpl – the GNU General Public License, version 1"
    0. This License Agreement applies to any program or other work which
  contains a notice placed by the copyright holder saying it may be
  distributed under the terms of this General Public License.  The
- "Program", below, refers to any such program or work, and a "work based
- on the Program" means either the Program or any work containing the
+ &quot;Program&quot;, below, refers to any such program or work, and a &quot;work based
+ on the Program&quot; means either the Program or any work containing the
  Program or a portion of it, either verbatim or with modifications.
- Each licensee is addressed as "you".
+ Each licensee is addressed as &quot;you&quot;.
    1. You may copy and distribute verbatim copies of the Program's
  source code as you receive it, in any medium, provided that you
  conspicuously and appropriately publish on each copy an appropriate
- copyright notice and disclaimer of warranty;
-                    keep intact all the
-                        notices that refer to this General Public License and to the absence of
-                            any warranty;
-                    and give any other recipients of the Program a copy of this General Public License along with the Program.You may charge a
-                            fee for the physical act of transferring a copy.2. You may modify your copy or
-                        copies of the Program or any portion of it,
-                        and copy and distribute such modifications under the terms of
-                            Paragraph 1 above,
-                        provided that you also do the following :
-                        a) cause the modified files to carry prominent notices stating that
-                        you changed the files and the date of any change; and
+ copyright notice and disclaimer of warranty; keep intact all the
+ notices that refer to this General Public License and to the absence of
+ any warranty; and give any other recipients of the Program a copy of
+ this General Public License along with the Program.  You may charge a
+ fee for the physical act of transferring a copy.
+   2. You may modify your copy or copies of the Program or any portion
+ of it, and copy and distribute such modifications under the terms of
+ Paragraph 1 above, provided that you also do the following:
+     a) cause the modified files to carry prominent notices stating that
+     you changed the files and the date of any change; and
      b) cause the whole of any work that you distribute or publish, that
      in whole or in part contains the Program or any part thereof,
      either with or without modifications, to be licensed at no charge
@@ -153,8 +145,8 @@ description: "perlgpl – the GNU General Public License, version 1"
  versions will be similar in spirit to the present version, but may
  differ in detail to address new problems or concerns.
  Each version is given a distinguishing version number.  If the Program
- specifies a version number of the license which applies to it and "any
- later version", you have the option of following the terms and
+ specifies a version number of the license which applies to it and &quot;any
+ later version&quot;, you have the option of following the terms and
  conditions either of that version or of any later version published by
  the Free Software Foundation.  If the Program does not specify a
  version number of the license, you may choose any version ever
@@ -170,7 +162,7 @@ description: "perlgpl – the GNU General Public License, version 1"
    9. BECAUSE THE PROGRAM IS LICENSED FREE OF CHARGE, THERE IS NO
  WARRANTY FOR THE PROGRAM, TO THE EXTENT PERMITTED BY APPLICABLE LAW.
  EXCEPT WHEN OTHERWISE STATED IN WRITING THE COPYRIGHT HOLDERS AND/OR
- OTHER PARTIES PROVIDE THE PROGRAM "AS IS" WITHOUT WARRANTY OF ANY KIND,
+ OTHER PARTIES PROVIDE THE PROGRAM &quot;AS IS&quot; WITHOUT WARRANTY OF ANY KIND,
  EITHER EXPRESSED OR IMPLIED, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
  WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
  THE ENTIRE RISK AS TO THE QUALITY AND PERFORMANCE OF THE PROGRAM IS
@@ -194,24 +186,29 @@ description: "perlgpl – the GNU General Public License, version 1"
  terms.
    To do so, attach the following notices to the program.  It is safest
  to attach them to the start of each source file to most effectively
- convey the exclusion of warranty;
-                    and each file should have at least
-                            the "copyright" line and a pointer to where the full notice is found.&lt;one line to give the program's name and a brief idea of what it does.&gt;Copyright(C) 19yy &lt; name of author
-                        &gt;
-                        This program is free software;
-                    you can redistribute it and / or
-                        modify it under the terms of the GNU General Public License as published by the Free Software Foundation;
-                    either version 1, or (at
-                                              your option) any later version.This program is distributed in the hope that it will be useful,
-                        but WITHOUT ANY WARRANTY; without even the implied warranty of
+ convey the exclusion of warranty; and each file should have at least
+ the &quot;copyright&quot; line and a pointer to where the full notice is found.
+     &lt;one line to give the program's name and a brief idea of what it
+     does.&gt;
+     Copyright (C) 19yy  &lt;name of author&gt;
+     This program is free software; you can redistribute it and/or
+     modify it under the terms of the GNU General Public License as
+     published by the Free Software Foundation; either version 1, or (at
+     your option) any later version.
+     This program is distributed in the hope that it will be useful,
+     but WITHOUT ANY WARRANTY; without even the implied warranty of
      MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
      GNU General Public License for more details.
      You should have received a copy of the GNU General Public License
-     along with this program;
-                    if
-                        not, write to the Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston MA 02110 - 1301 USA Also add information on how to contact you by electronic and paper mail.If the program is interactive, make it output a short notice like this when it starts in an interactive mode : Gnomovision version 69, Copyright(C) 19xx name of author Gnomovision comes with ABSOLUTELY NO WARRANTY; for
-                        details type 'show w'.This is free software, and you are welcome to
-                                                                         redistribute it under certain conditions; type 'show c' for
+     along with this program; if not, see &lt;https://www.gnu.org/licenses/&gt;.
+ Also add information on how to contact you by electronic and paper
+ mail.
+ If the program is interactive, make it output a short notice like this
+ when it starts in an interactive mode:
+     Gnomovision version 69, Copyright (C) 19xx name of author
+     Gnomovision comes with ABSOLUTELY NO WARRANTY; for details type
+     'show w'.  This is free software, and you are welcome to
+     redistribute it under certain conditions; type 'show c' for
      details.
  The hypothetical commands 'show w' and 'show c' should show the
  appropriate parts of the General Public License.  Of course, the
@@ -219,7 +216,12 @@ description: "perlgpl – the GNU General Public License, version 1"
  c'; they could even be mouse-clicks or menu items--whatever suits your
  program.
  You should also get your employer (if you work as a programmer) or your
- school, if any, to sign a "copyright disclaimer" for the program, if
- necessary.  Here a sample;
-                    alter the names : Yoyodyne, Inc., hereby disclaims all copyright interest in the program 'Gnomovision'(a program to direct compilers to make passes at assemblers)written by James Hacker.&lt;signature of Ty Coon&gt;, 1 April 1989 Ty Coon, President of Vice That's all there is to it!
-</code></pre>
+ school, if any, to sign a &quot;copyright disclaimer&quot; for the program, if
+ necessary.  Here a sample; alter the names:
+   Yoyodyne, Inc., hereby disclaims all copyright interest in the
+   program 'Gnomovision' (a program to direct compilers to make passes
+   at assemblers) written by James Hacker.
+   &lt;signature of Moe Ghoul&gt;, 1 April 1989
+   Moe Ghoul, President of Vice
+ That's all there is to it!
+</pre>
