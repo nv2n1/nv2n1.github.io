@@ -7,43 +7,41 @@ url: "/docs/linux/man/8-radsniff/"
 description: "radsniff – dump radius protocol"
 ---
 
-<p>radsniff &#8211; dump radius protocol</p>
-<h2>Synopsis</h2>
-<p><code>radsniff</code> [<code>-c</code> <i>count</i>] [<code>-d</code> <i>directory</i>] [<code>-F</code>] [<code>-f</code> <i>filter</i>] [<code>-h</code>] [<code>-i</code> <i>interface</i>] [<code>-I</code> <i>filename</i>] [<code>-m</code>] [<code>-p</code> <i>port</i>] [<code>-r</code> <i>filter</i>] [<code>-s</code> <i>secret</i>] [<code>-S</code>] [<code>-w</code> <i>file</i>] [<code>-x</code>] </p>
-<h2>Description</h2>
-<p><code>radsniff</code> is a simple wrapper around libpcap. It can also print out the contents of RADIUS packets using the FreeRADIUS dictionaries. </p>
-<h2>Options</h2>
-<dl>
-<dt>-c&nbsp;<i>count</i></dt>
-<dd>Number of packets to capture.</dd>
-<dt>-d&nbsp;<i>directory</i></dt>
-<dd>Directory where the dictionaries are found.</dd>
-<dt>-F</dt>
-<dd>Filter PCAP file from stdin to stdout. Output file will contain RADIUS packets.</dd>
-<dt>-f&nbsp;<i>filter</i></dt>
-<dd>PCAP filter. (default is udp port 1812 or 1813)</dd>
-<dt>-h</dt>
-<dd>Print usage help information.</dd>
-<dt>-i&nbsp;<i>interface</i></dt>
-<dd>Interface to capture.</dd>
-<dt>-I&nbsp;<i>filename</i></dt>
-<dd>Read packets from filename.</dd>
-<dt>-m</dt>
-<dd>Print packet headers only, not contents.</dd>
-<dt>-p&nbsp;<i>port</i></dt>
-<dd>Listen for packets on port.</dd>
-<dt>-r&nbsp;<i>filter</i></dt>
-<dd>RADIUS attribute filter.</dd>
-<dt>-s&nbsp;<i>secret</i></dt>
-<dd>RADIUS secret.</dd>
-<dt>-S</dt>
-<dd>Sort attributes in the packet. Used to compare server results.</dd>
-<dt>-w&nbsp;<i>file</i></dt>
-<dd>Write output packets to file.</dd>
-<dt>-x</dt>
-<dd>Print out debugging information. </dd>
-</dl>
-<h2>See Also</h2>
-<p><a href="/docs/linux/man/8-radiusd/">radiusd</a>(8),pcap(3)</p>
-<h2>Authors</h2>
-<p>Nicolas Baradakis &lt;nicolas.baradakis [at] cegetel.net&gt;</p>
+<p>radsniff – dump radius protocol</p> <h2>SYNOPSIS</h2>
+<pre><code>radsniff [-c count] [-d directory] [-F] [-f filter] [-h] [-i interface] [-I filename] [-m] [-p port] [-r requestfilter] [-R responsefilter] [-s secret] [-S] [-w file] [-x]</code></pre><h2>DESCRIPTION</h2>
+<p><b>radsniff</b> is a simple wrapper around libpcap. It can also print out the contents of RADIUS packets using the FreeRADIUS dictionaries.</p>
+ <h2>OPTIONS</h2>
+<dl> 
+<dt>-c <i>count</i></dt> 
+<dd>Number of packets to capture.</dd> 
+<dt>-d <i>directory</i></dt> 
+<dd>Directory where the dictionaries are found.</dd> 
+<dt>-F</dt> 
+<dd>Filter PCAP file from stdin to stdout. Output file will contain RADIUS packets.</dd> 
+<dt>-f <i>filter</i></dt> 
+<dd>PCAP filter. (default is udp port 1812 or 1813)</dd> 
+<dt>-h</dt> 
+<dd>Print usage help information.</dd> 
+<dt>-i <i>interface</i></dt> 
+<dd>Interface to capture.</dd> 
+<dt>-I <i>filename</i></dt> 
+<dd>Read packets from filename.</dd> 
+<dt>-m</dt> 
+<dd>Print packet headers only, not contents.</dd> 
+<dt>-p <i>port</i></dt> 
+<dd>Listen for packets on port.</dd> 
+<dt>-r <i>attribute-filter</i></dt> 
+<dd>RADIUS attribute request filter.</dd> 
+<dt>-R <i>attribute-filter</i></dt> 
+<dd>RADIUS attribute response filter.</dd> 
+<dt>-s <i>secret</i></dt> 
+<dd>RADIUS secret.</dd> 
+<dt>-S</dt> 
+<dd>Sort attributes in the packet. Used to compare server results.</dd> 
+<dt>-w <i>file</i></dt> 
+<dd>Write output packets to file.</dd> 
+<dt>-x</dt> 
+<dd>Print out debugging information.   </dd>
+</dl> <h2>SEE ALSO</h2>
+<p><a href="/docs/linux/man/8-radiusd/">radiusd</a>(8),pcap(3)</p> <h2>AUTHORS</h2>
+<p>Nicolas Baradakis &lt;nicolas.baradakis@cegetel.net&gt;</p>

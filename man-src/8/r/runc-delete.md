@@ -7,17 +7,18 @@ url: "/docs/linux/man/8-runc-delete/"
 description: "runc-delete – delete any resources held by the container"
 ---
 
-<p><code>runc-delete</code> &#8211; delete any resources held by the container </p>
-<h2>Synopsis</h2>
-<p><code>runc delete</code> [<code>--force</code>|<code>-f</code>] <i>container-id</i> </p>
-<h2>Options</h2>
-<dl>
-<dt><code>--force</code>|<code>-f</code></dt>
-<dd>Forcibly delete the running container, using <code>SIGKILL</code> <code><a href="/docs/linux/man/7-signal/">signal</a></code>(7) to stop it first. </dd>
-</dl>
-<h2>Examples</h2>
-<p>If the container id is <code>ubuntu01</code> and <code>runc list</code> currently shows its status as <code>stopped</code>, the following will delete resources held for <code>ubuntu01</code>, removing it from the <code>runc list</code>:  </p>
-<pre># runc delete ubuntu01</pre>
-</dl>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/8-runc-kill/">runc-kill</a></code>(8), <code><a href="/docs/linux/man/8-runc/">runc</a></code>(8). </p>
+<p><b>runc-delete</b> - delete any resources held by the container</p>
+
+ <h2>SYNOPSIS</h2>
+<pre><code>runc delete [--force|-f] container-id</code></pre><h2>OPTIONS</h2>
+<dl> 
+<dt><b>--force</b>|<b>-f</b></dt> 
+<dd>Forcibly delete the running container, using <b>SIGKILL</b> <b><a href="/docs/linux/man/7-signal/">signal</a></b>(7) to stop it first.   </dd>
+</dl> <h2>EXAMPLES</h2>
+<p>If the container id is <b>ubuntu01</b> and <b>runc list</b> currently shows its status as <b>stopped</b>, the following will delete resources held for <b>ubuntu01</b>, removing it from the <b>runc list</b>:</p>
+
+<pre># runc delete ubuntu01
+</pre>
+
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/8-runc-kill/">runc-kill</a></b>(8), <b><a href="/docs/linux/man/8-runc/">runc</a></b>(8).</p>

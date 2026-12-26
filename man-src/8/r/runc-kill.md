@@ -7,19 +7,19 @@ url: "/docs/linux/man/8-runc-kill/"
 description: "runc-kill – send a specified signal to container"
 ---
 
-<p><code>runc-kill</code> &#8211; send a specified signal to container </p>
-<h2>Synopsis</h2>
-<p><code>runc kill</code> [<code>--all</code>|<code>-a</code>] <i>container-id</i> [<i>signal</i>] </p>
-<h2>Description</h2>
-<p>By default, <code>runc kill</code> sends <code>SIGTERM</code> to the container&#8217;s initial process only. A different signal can be specified either by its name (with or without the <code>SIG</code> prefix), or its numeric value. Use <code><a href="/docs/linux/man/1-kill/">kill</a></code>(1) with <code>-l</code> option to list available signals. </p>
-<h2>Options</h2>
-<dl>
-<dt><code>--all</code>|<code>-a</code></dt>
-<dd>Send the signal to all processes inside the container. </dd>
-</dl>
-<h2>Examples</h2>
-<p>The following will send a <code>KILL</code> signal to the init process of the <code>ubuntu01</code> container:  </p>
-<pre># runc kill ubuntu01 KILL</pre>
-</dl>
-<h2>See Also</h2>
-<p><code>runc</code>(1). </p>
+<p><b>runc-kill</b> - send a specified signal to container</p>
+
+ <h2>SYNOPSIS</h2>
+<pre><code>runc kill container-id [signal]</code></pre><h2>DESCRIPTION</h2>
+<p>By default, <b>runc kill</b> sends <b>SIGTERM</b> to the container's initial process only.</p>
+
+<p>A different signal can be specified either by its name (with or without the <b>SIG</b> prefix), or its numeric value. Use <b><a href="/docs/linux/man/1-kill/">kill</a></b>(1) with <b>-l</b> option to list available signals.</p>
+
+ <h2>EXAMPLES</h2>
+<p>The following will send a <b>KILL</b> signal to the init process of the <b>ubuntu01</b> container:</p>
+
+<pre># runc kill ubuntu01 KILL
+</pre>
+
+ <h2>SEE ALSO</h2>
+<p><b>runc</b>(1).</p>
