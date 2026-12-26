@@ -8,23 +8,43 @@ url: "/docs/linux/man/1-pamstack/"
 description: "pamstack – stack planes of multiple PAM images into one PAM image"
 ---
 
-<p> pamstack &#8211; stack planes of multiple PAM images into one PAM image </p>
-<h2>SYNOPSIS</h2>
-<p> <code>pamstack</code> [<code>-tupletype </code><i>tupletype</i>] [<i>inputfilespec</i>] </p>
-<p> All options may be abbreviated to the shortest unique prefix. </p>
-<h2>DESCRIPTION</h2>
-<p> Reads multiple PAM or PNM images as input. Produces a PAM image as output, consisting of all the planes (channels) of the inputs, stacked in the order specified. </p>
-<p> The output is the same dimensions as the inputs, except that the depth is the sum of the depths of the inputs. It has the same maxval. <code>pamstack</code> fails if the inputs are not all the same width, height, and maxval. The tuple type is a null string unless you specify the <code>-tupletype</code> option. </p>
-<p> <code>pamchannel</code> does the opposite of <code>pamstack:</code> It extracts individual planes from a single PAM. </p>
-<p> Use <code>pamtopnm</code> to convert a suitable PAM image to a more traditional PNM (PBM, PGM, or PPM) image. </p>
-<p> One example of using <code>pamstack</code> is that some Netpbm programs accept as input a PAM that represents graphic image with transparency information &#8212; tuple type &quot;RGBA&quot;. In Netpbm, such images were traditionally represented as two images &#8211; a PPM for the color and a PGM for the transparency. To convert a PPM/PGM pair into PAM(RGBA) input that newer programs require, do something like this: </p>
-<p> pamstack -tupletype=RGBA myimage.ppm myalpha.pgm | pamtouil &gt;myimage.uil </p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-tupletype </code><i>tupletype</i></dt>
-<dd> This specified the tuple type name to be recorded in the output. You may use any string up to 255 characters. Some programs recognize some names. If you omit this option, the default tuple type name is null. </dd>
+<p>pamstack – stack planes of multiple PAM images into one PAM image</p>
+ <h2>SYNOPSIS</h2>
+<p>pamstack [-tupletype tupletype] [-firstmaxval,-lcmmaxval] [inputfilespec ...]</p><p>All options may be abbreviated to the shortest unique prefix. You may use two hyphens instead of one. You may separate an option from its value with a space instead of =.</p><h2>DESCRIPTION</h2>
+<p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
+<p><b>pamstack</b> reads multiple PAM or PNM images as input and produces a PAM image as output, consisting of all the planes (channels) of the inputs, stacked in the order specified.</p>
+<p>It can also just change the tuple type of a single PAM image.</p>
+
+<p>For any one (but not more) of the input files, you may specify &quot;-&quot; to mean Standard Input. If you specify no arguments at all, the input is one file: Standard Input.</p>
+<p>The output is the same dimensions as the inputs, except that the depth is <br/> the sum of the depths of the inputs. The maxval is the same as the inputs <br/> if they are all alike, and controlled by <b>-firstmaxval</b> <br/> and <b>-lcmmaxval</b> if not. The tuple type is a null string unless you <br/> specify the <b>-tupletype</b> option.</p>
+
+<p> <br/> <b>pamstack</b> fails if the inputs are not all the same width and height. It also fails if they do not all have the same maxval, unless you specify <b>-firstmaxval</b> or <b>-lcmmaxval</b>.</p>
+<p><b>pamstack</b> works with multi-image streams. It stacks the 1st image in all the streams into one output image (the first one in the output stream), then stacks the 2nd image in all the streams into the 2nd image in the output stream, and so on, until one of the streams runs dry. It's like a matrix operation.</p>
+<p>Before Netpbm 10.32 (February 2006), <b>pamstack</b> ignored all but the first image in each input stream.</p>
+<p><b>pamchannel</b> does the opposite of <b>pamstack</b>: It extracts individual planes from a single PAM.</p>
+<p>Use <b><a href="/docs/linux/man/1-pamtopnm/">pamtopnm</a></b>(1) to convert a suitable PAM image to a more traditional PNM (PBM, PGM, or PPM) image. (But there's no need to do that if you're going to feed it to a modern Netpbm program -- they all take suitable PAM input directly).</p>
+<p>One example of using <b>pamstack</b> is that some Netpbm programs accept as input a PAM that represents graphic image with transparency information. Taking a color image for example, this would be a PAM with tuple type &quot;RGB_ALPHA&quot;. In Netpbm, such images were traditionally represented as two images - a PPM for the color and a PGM for the transparency. To convert a PPM/PGM pair into PAM(RGB_ALPHA) input that newer programs require, do something like this:</p>
+
+<pre>$ pamstack -tupletype=RGB_ALPHA myimage.ppm myalpha.pgm | \
+      pamtouil &gt;myimage.uil
+
+</pre>
+ <h2>OPTIONS</h2>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pamstack</b> recognizes the following command line option:</p>
+
+<dl> 
+<dt><b>-tupletype </b><i>tupletype</i></dt> 
+<dd>This specifies the tuple type name to be recorded in the output. You may use any string up to 255 characters. Some programs recognize some names. If you omit this option, the default tuple type name is null.  </dd> 
+<dt><b>-firstmaxval</b></dt> 
+<dd>This says to make the maxval of the output the same as the maxval of the first image of the input; the program scales sample values of other images are as necessary. <p>By default, <b>pamstack</b> requires all the input images to have the same maxval. If they don't, it fails.</p> <p>You cannot specify this with <b>-lcmmaxval</b>.</p> <p>This option was new in Netpbm 11.03 (June 2023).</p>  </dd> 
+<dt><b>-lcmmaxval</b></dt> 
+<dd>This says to make the maxval of the output the least common multiple of the maxvals of the input images, limited to 65535 if the LCM is above that; the program scales sample values of other images are as necessary. <p>By default, <b>pamstack</b> requires all the input images to have the same maxval. If they don't, it fails.</p> <p>You cannot specify this with <b>-firstmaxval</b>.</p> <p>This option was new in Netpbm 11.03 (June 2023).</p>    </dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b>pam</b>(1) <b><a href="/docs/linux/man/1-pamchannel/">pamchannel</a></b>(1)</p>
+ <h2>HISTORY</h2>
+<p><b>pamstack</b> was new in Netpbm 10.0 (June 2002).</p> <h2>DOCUMENT SOURCE</h2>
+<p>This manual page was generated by the Netpbm tool 'makeman' from HTML source. The master documentation is at</p>
+<dl> 
+ 
+<dd><b>http://netpbm.sourceforge.net/doc/pamstack.html</b></dd>
 </dl>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/5-pam/">pam</a></code>(5) </p>
-<h2>AUTHOR</h2>
-<p> Copyright (C) by Bryan Henderson, San Jose CA 2000.08.05 </p>

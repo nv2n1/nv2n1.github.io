@@ -8,31 +8,30 @@ url: "/docs/linux/man/1-pamgradient/"
 description: "pamgradient – create a four-corner gradient PAM image"
 ---
 
-<p>&nbsp;&nbsp;</p>
+<p>pamgradient – create a four-corner gradient PAM image</p>
+ <h2>SYNOPSIS</h2>
+<p>pamgradient [-maxval=maxval] color-tl color-tr color-bl color-br width height</p><p>Minimum unique abbreviation of option is acceptable. You may use double hyphens instead of single hyphen to denote options. You may use white space in place of the equals sign to separate an option name from its value.</p><h2>DESCRIPTION</h2>
+<p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
+<p><b>pamgradient</b> creates an image of the specified dimensions <i>width</i> by <i>height</i> which contains a smooth, two-dimensional gradient between the specified colors of the four corners (from top left to bottom right).</p>
+<p>Specify the colors as described for the argument of the <b>pnm_parsecolor()</b> library routine .</p>
+<p>If all four colors are gray values, <b>pamgradient</b> creates a grayscale image (PAM tuple type GRAYSCALE). Otherwise, it creates a color image (PAM tuple type RGB).</p>
+ <h2>OPTIONS</h2>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pamgradient</b> recognizes the following command line option:</p>
 
-<p> pamgradient &#8211; create a four-corner gradient PAM image</p>
-<h2>SYNOPSIS</h2>
-<p> <code>pamgradient</code> [<code>-maxval=</code><i>maxval</i>] <i>color-tl</i> <i>color-tr</i> <i>color-bl</i> <i>color-br</i> <i>width</i> <i>height</i> </p>
-<p> Minimum unique abbreviation of option is acceptable. You may use double hyphens instead of single hyphen to denote options. You may use white space in place of the equals sign to separate an option name from its value. </p>
-<h2>DESCRIPTION</h2>
-<p> This program is part of <code><a href="/docs/linux/man/1-netpbm/">Netpbm</a></code>(1) </p>
-<p> <code>pamgradient</code> creates an image of the specified dimensions <i>width</i> by <i>height</i> which contains a smooth, two-dimensional gradient between the specified colors of the four corners (from top left to bottom right). </p>
-<p> Specify the colors as described for the argument of the <code>ppm_parsecolor()</code> library routine . </p>
-<p> If all four colors are gray values, <code>pamgradient</code> creates a grayscale image (PAM tuple type GRAYSCALE). Otherwise, it creates a color image (PAM tuple type RGB). </p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-maxval=</code><i>maxval</i></dt>
-<dd>
-<p>&nbsp;&nbsp; maxval of the generated image. (See <code>PAM</code>(1)<br/>
-&nbsp;and <code>PNM</code>(1)<br/>
-&nbsp;specifications). </p>
-</dd></dl>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-pamgradient/">pamgradient</a></code>(1) , <code><a href="/docs/linux/man/1-ppmmake/">ppmmake</a></code>(1) , <code><a href="/docs/linux/man/1-ppmrainbow/">ppmrainbow</a></code>(1) , <code><a href="/docs/linux/man/1-pgmramp/">pgmramp</a></code>(1) , <code><a href="/docs/linux/man/1-ppmpat/">ppmpat</a></code>(1) , <code>pam</code>(1) , <code>pnm</code>(1) </p>
-<h2>NOTE</h2>
-<p> Only the top left corner of the generated image has exactly the specified color. The color of the top right corner is a bit shifted to the left, the bottom left corner a bit up, and the bottom right corner left and up. This ensures nice transitions when combining adjacent (very narrow) gradients, and doesn&#8217;t play a role when the gradient butts against a solid surface. </p>
-<p> This effect is created by the integer arithmetic used for the interpolation of the color values, and since it doesn&#8217;t make a difference for all practical purposes I might as well sell it as a feature. </p>
-<h2>HISTORY</h2>
-<p> <code>pamgradient</code> was new in Netpbm 10.31 (December 2005). </p>
-<h2>AUTHOR</h2>
-<p> pamgradient was written by Daniel Haude in October 2005. </p>
+<dl> 
+<dt><b>-maxval=</b><i>maxval</i></dt> 
+<dd>  <p>maxval of the generated image. (See <b>PAM</b>(1) and <b>PNM</b>(1) specifications).</p>   </dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b><b>pamgradient</b></b>(1), <b><b>ppmmake</b></b>(1), <b><b>ppmrainbow</b></b>(1), <b><b>pgmramp</b></b>(1), <b><b>ppmpat</b></b>(1), <b>pam</b>(1), <b>pnm</b>(1)</p>
+ <h2>NOTE</h2>
+<p>Only the top left corner of the generated image has exactly the specified color. The color of the top right corner is a bit shifted to the left, the bottom left corner a bit up, and the bottom right corner left and up. This ensures nice transitions when combining adjacent (very narrow) gradients, and doesn't play a role when the gradient butts against a solid surface.</p>
+<p>This effect is created by the integer arithmetic used for the interpolation of the color values, and since it doesn't make a difference for all practical purposes I might as well sell it as a feature.</p>
+ <h2>HISTORY</h2>
+<p><b>pamgradient</b> was new in Netpbm 10.31 (December 2005).</p>
+ <h2>AUTHOR</h2>
+<p>pamgradient was written by Daniel Haude in October 2005.</p> <h2>DOCUMENT SOURCE</h2>
+<p>This manual page was generated by the Netpbm tool 'makeman' from HTML source. The master documentation is at</p>
+<dl> 
+ 
+<dd><b>http://netpbm.sourceforge.net/doc/pamgradient.html</b></dd>
+</dl>

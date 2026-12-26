@@ -8,17 +8,38 @@ url: "/docs/linux/man/1-pamfile/"
 description: "pamfile – describe a Netpbm (PAM or PNM) file"
 ---
 
-<p> pamfile &#8211; describe a Netpbm (PAM or PNM) file </p>
-<h2>SYNOPSIS</h2>
-<p> <code>pamfile</code> [<code>-allimages</code>] [<i>file &#8230;</i>] </p>
-<h2>DESCRIPTION</h2>
-<p> Reads one or more Netpbm files as input. Writes out short descriptions of the image type, size, etc. This is mostly for use in shell scripts, so the format is not particularly pretty. </p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-allimages</code></dt>
-<dd> Describe every image in each input file. Without this option, <code>pamfile</code> describes only the first image in each input file. Note that before July 2000, a file could not contain more than one image and many programs ignore all but the first. </dd>
+<p>pamfile – describe a Netpbm (PAM or PNM) file</p>
+ <h2>SYNOPSIS</h2>
+<p>pamfile</p><p>[-allimages] [-comments] [-count] [-machine] [-size]</p><p>[file ...]</p><p>Minimum unique abbreviations of options are acceptable. You may use double hyphens instead of single hyphen to denote options. You may use white space in place of the equals sign to separate an option name from its value.</p><h2>DESCRIPTION</h2>
+<p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
+<p><b>pamfile</b> reads one or more Netpbm files as input and writes out short descriptions of the image type, size, etc. This is partly for use in shell scripts, so the format is not particularly pretty.</p>
+<p>By default, <b>pamfile</b> reads only the header of the input file. If that file is a pipe, that might cause problems for the process that is feeding the pipe. In that case, see the <b>-allimages</b> option.</p>
+ <h2>OPTIONS</h2>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pamfile</b> recognizes the following command line options:</p>
+
+<dl> 
+<dt><b>-allimages</b></dt> 
+<dd>This option causes <b>pamfile</b> to describe every image in each input file. Without this option, <b>pamfile</b> describes only the first image in each input file. <p>This option also causes <b>pamfile</b> to read all the images from the input stream, whereas without it, <b>pamfile</b> reads only the header of the first one. If the input stream is from a pipe, the process that is feeding the pipe might require the entire stream to be consumed. In that case, use this option even if the stream contains only one image.</p> <p>This option has no effect if you also specify <b>-count</b>.</p> <p>Note that before July 2000, a file could not contain more than one image and many programs ignore all but the first.</p> <p>This option was new in Netpbm 9.5 (July 2000).</p>  </dd> 
+<dt><b>-comments</b></dt> 
+<dd>This option causes <b>pamfile</b> to include for each PAM image a report of the comments from the header of the image. <p>For a PBM, PGM, or PPM image, <b>pamfile</b> reports there are no comments, even if there are.</p> <p>This option was new in Netpbm 10.35 (August 2006).</p>  </dd> 
+<dt><b>-count</b></dt> 
+<dd>This option causes <b>pamfile</b> to display only a count of how many images are in each input file. <p>As with <b>-allimages</b>, this causes <b>pamfile</b> to read all the images.</p> <p>You may specify at most one of <b>-count</b>, <b>-machine</b>, and <b>-size</b>.</p> <p>This option was new with Netpbm 10.31 (December 2005).</p>  </dd> 
+<dt><b>-machine</b></dt> 
+<dd>This makes the output more convenient for a machine to use, while <br/> less convenient for a human. <b>pamfile</b> reports the same information <br/> as with no options. <p>The output is one line of ASCII text per image. Each line consists of <br/> the file name, followed by a colon, followed by a space, then the <br/> following tokens with a space in between:</p>   </dd>
 </dl>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/5-pam/">pam</a></code>(5), <code><a href="/docs/linux/man/1-file/">file</a></code>(1) </p>
-<h2>AUTHOR</h2>
-<p> Copyright (C) 1991 by Jef Poskanzer. </p>
+<ul> <li>Format: 'PAM', 'PBM', 'PGM', or <br/> 'PPM',</li> <li>Subformat: 'PLAIN' or 'RAW'</li> <li>Width: in pixels, in decimal</li> <li>Height: in pixels, in decimal</li> <li>Depth: in decimal</li> <li>Maxval: in decimal (1 if image is PBM)</li> <li>Tuple type (emulated if the image is not PAM)  <p>You may specify at most one of <b>-count</b>, <b>-machine</b>, and <b>-size</b>.</p> <p>This option was new in Netpbm 10.86 (March 2019).</p>  </li>
+</ul>
+<dl> 
+<dt><b>-size</b></dt> 
+<dd>This makes the output contain only the height and width of the image, in a form convenient for machine processing. <p>There is one line of output per image, consisting of two blank-delimited tokens:</p>   </dd>
+</dl>
+<ul> <li>Width: in pixels, in decimal</li> <li>Height: in pixels, in decimal  <p>Note that there is no way to tell which image is in which file, if you have multiple input files with multiple images. If that is your case, use <b>-machine</b> instead.</p> <p>You may specify at most one of <b>-count</b>, <b>-machine</b>, and <b>-size</b>.</p> <p>This option was new in Netpbm 10.86 (March 2019).</p>    </li>
+</ul> <h2>SEE ALSO</h2>
+<p><b>pam</b>(1), <b><a href="/docs/linux/man/1-ppmhist/">ppmhist</a></b>(1), <b>file</b></p>
+ <h2>AUTHOR</h2>
+<p>Copyright (C) 1991 by Jef Poskanzer.</p> <h2>DOCUMENT SOURCE</h2>
+<p>This manual page was generated by the Netpbm tool 'makeman' from HTML source. The master documentation is at</p>
+<dl> 
+ 
+<dd><b>http://netpbm.sourceforge.net/doc/pamfile.html</b></dd>
+</dl>

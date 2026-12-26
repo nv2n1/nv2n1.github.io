@@ -8471,8 +8471,8 @@
 {"id": 299522, "section": "1", "name": "opt-14", "url": "/docs/linux/man/1-opt-14/", "title": "opt-14(1)", "description": "opt – LLVM optimizer"}
 {"id": 299523, "section": "1", "name": "opt", "url": "/docs/linux/man/1-opt/", "title": "opt(1)", "description": "opt – LLVM optimizer"}
 {"id": 299524, "section": "1", "name": "optex", "url": "/docs/linux/man/1-optex/", "title": "optex(1)", "description": "optex – OPmac and Plain TeX for LuaTeX engine."}
-{"id": 299525, "section": "1", "name": "optipng", "url": "/docs/linux/man/1-optipng/", "title": "optipng(1)", "description": "OptiPNG – Optimize Portable Network Graphics files"}
-{"id": 299526, "section": "1", "name": "opusdec", "url": "/docs/linux/man/1-opusdec/", "title": "opusdec(1)", "description": "opusdec – decode audio from Opus format to WAV (or simple audio output)"}
+{"id": 299525, "section": "1", "name": "optipng", "url": "/docs/linux/man/1-optipng/", "title": "optipng(1)", "description": "optipng – optimize Portable Network Graphics (PNG) files"}
+{"id": 299526, "section": "1", "name": "opusdec", "url": "/docs/linux/man/1-opusdec/", "title": "opusdec(1)", "description": "opusdec – decode audio in Opus format to Wave or raw PCM"}
 {"id": 299527, "section": "1", "name": "opusenc", "url": "/docs/linux/man/1-opusenc/", "title": "opusenc(1)", "description": "opusenc – encode audio into the Opus format"}
 {"id": 299528, "section": "1", "name": "opusinfo", "url": "/docs/linux/man/1-opusinfo/", "title": "opusinfo(1)", "description": "opusinfo – gives information about Opus files and does extensive validity checking"}
 {"id": 299529, "section": "1", "name": "or", "url": "/docs/linux/man/1-or/", "title": "or(1)", "description": ""}
@@ -8588,7 +8588,7 @@
 {"id": 299640, "section": "1", "name": "pagesize", "url": "/docs/linux/man/1-pagesize/", "title": "pagesize(1)", "description": "pagesize – Print supported system page sizes"}
 {"id": 299641, "section": "1", "name": "pakiti-client", "url": "/docs/linux/man/1-pakiti-client/", "title": "pakiti-client(1)", "description": "pakiti-client – report the list of installed packages to a collecting server"}
 {"id": 299642, "section": "1", "name": "pal2rgb", "url": "/docs/linux/man/1-pal2rgb/", "title": "pal2rgb(1)", "description": "pal2rgb – convert a palette color TIFF image to a full color image"}
-{"id": 299643, "section": "1", "name": "palmtopnm", "url": "/docs/linux/man/1-palmtopnm/", "title": "palmtopnm(1)", "description": "palmtopnm – convert a Palm pixmap into a portable anymap"}
+{"id": 299643, "section": "1", "name": "palmtopnm", "url": "/docs/linux/man/1-palmtopnm/", "title": "palmtopnm(1)", "description": "palmtopnm – convert a Palm Bitmap to a PNM image"}
 {"id": 299644, "section": "1", "name": "pam-panel-icon", "url": "/docs/linux/man/1-pam-panel-icon/", "title": "pam-panel-icon(1)", "description": "pam-panel-icon – A notification area indicator of pam_timestamp status"}
 {"id": 299645, "section": "1", "name": "pam_wrapper", "url": "/docs/linux/man/1-pam_wrapper/", "title": "pam_wrapper(1)", "description": "pam_wrapper – A preloadable wrapper to test PAM applications and PAM Modules"}
 {"id": 299646, "section": "1", "name": "pamaddnoise", "url": "/docs/linux/man/1-pamaddnoise/", "title": "pamaddnoise(1)", "description": "pamaddnoise – add noise to a Netpbm image"}
@@ -8597,21 +8597,21 @@
 {"id": 299649, "section": "1", "name": "pambayer", "url": "/docs/linux/man/1-pambayer/", "title": "pambayer(1)", "description": "pambayer – interpret Bayer patterns"}
 {"id": 299650, "section": "1", "name": "pamchannel", "url": "/docs/linux/man/1-pamchannel/", "title": "pamchannel(1)", "description": "pamchannel – extract channels from a PAM image"}
 {"id": 299651, "section": "1", "name": "pamcomp", "url": "/docs/linux/man/1-pamcomp/", "title": "pamcomp(1)", "description": "pamcomp – composite (overlay) two Netpbm images together"}
-{"id": 299652, "section": "1", "name": "pamcut", "url": "/docs/linux/man/1-pamcut/", "title": "pamcut(1)", "description": "pamcut – cut a rectangle out of a PAM, PBM, PGM, or PPM image"}
-{"id": 299653, "section": "1", "name": "pamdeinterlace", "url": "/docs/linux/man/1-pamdeinterlace/", "title": "pamdeinterlace(1)", "description": "pamdeinterlace – remove ever other row from a PAM/PNM image"}
-{"id": 299654, "section": "1", "name": "pamdepth", "url": "/docs/linux/man/1-pamdepth/", "title": "pamdepth(1)", "description": "pamdepth – change the maxval in a Netpbm image"}
+{"id": 299652, "section": "1", "name": "pamcut", "url": "/docs/linux/man/1-pamcut/", "title": "pamcut(1)", "description": "pamcut – select a rectangular region of a PAM, PBM, PGM, or PPM image"}
+{"id": 299653, "section": "1", "name": "pamdeinterlace", "url": "/docs/linux/man/1-pamdeinterlace/", "title": "pamdeinterlace(1)", "description": "pamdeinterlace – remove every other row from a PAM/PNM image"}
+{"id": 299654, "section": "1", "name": "pamdepth", "url": "/docs/linux/man/1-pamdepth/", "title": "pamdepth(1)", "description": "pamdepth – change the depth (color resolution) in a Netpbm image"}
 {"id": 299655, "section": "1", "name": "pamdice", "url": "/docs/linux/man/1-pamdice/", "title": "pamdice(1)", "description": "pamdice – slice a Netpbm image into many horizontally and/or vertically"}
 {"id": 299656, "section": "1", "name": "pamditherbw", "url": "/docs/linux/man/1-pamditherbw/", "title": "pamditherbw(1)", "description": "pamditherbw – dither grayscale image to black and white"}
 {"id": 299657, "section": "1", "name": "pamedge", "url": "/docs/linux/man/1-pamedge/", "title": "pamedge(1)", "description": "pamedge – edge-detect an image"}
 {"id": 299658, "section": "1", "name": "pamendian", "url": "/docs/linux/man/1-pamendian/", "title": "pamendian(1)", "description": "pamendian – reverse endianness of a Netpbm image"}
-{"id": 299659, "section": "1", "name": "pamenlarge", "url": "/docs/linux/man/1-pamenlarge/", "title": "pamenlarge(1)", "description": "pamenlarge – Enlarge a Netpbm image N times"}
+{"id": 299659, "section": "1", "name": "pamenlarge", "url": "/docs/linux/man/1-pamenlarge/", "title": "pamenlarge(1)", "description": "pamenlarge – Enlarge a Netpbm image N times by duplicating pixels"}
 {"id": 299660, "section": "1", "name": "pamexec", "url": "/docs/linux/man/1-pamexec/", "title": "pamexec(1)", "description": "pamexec – Execute a shell command on each image in a Netpbm image stream"}
 {"id": 299661, "section": "1", "name": "pamfile", "url": "/docs/linux/man/1-pamfile/", "title": "pamfile(1)", "description": "pamfile – describe a Netpbm (PAM or PNM) file"}
 {"id": 299662, "section": "1", "name": "pamfix", "url": "/docs/linux/man/1-pamfix/", "title": "pamfix(1)", "description": "pamfix – repair a Netpbm image with various corruptions"}
-{"id": 299663, "section": "1", "name": "pamfixtrunc", "url": "/docs/linux/man/1-pamfixtrunc/", "title": "pamfixtrunc(1)", "description": "pamfixtrunc – repair a Netpbm image whose file is truncated"}
+{"id": 299663, "section": "1", "name": "pamfixtrunc", "url": "/docs/linux/man/1-pamfixtrunc/", "title": "pamfixtrunc(1)", "description": "pamfixtrunc – replaced by pamfix"}
 {"id": 299664, "section": "1", "name": "pamflip", "url": "/docs/linux/man/1-pamflip/", "title": "pamflip(1)", "description": "pamflip – flip or rotate a PAM or PNM image"}
 {"id": 299665, "section": "1", "name": "pamfunc", "url": "/docs/linux/man/1-pamfunc/", "title": "pamfunc(1)", "description": "pamfunc – Apply a simple monadic arithmetic function to a Netpbm image"}
-{"id": 299666, "section": "1", "name": "pamgauss", "url": "/docs/linux/man/1-pamgauss/", "title": "pamgauss(1)", "description": "pamgauss – create a two dimensional gaussian function as a PAM image"}
+{"id": 299666, "section": "1", "name": "pamgauss", "url": "/docs/linux/man/1-pamgauss/", "title": "pamgauss(1)", "description": "pamgauss – create a two-dimensional Gaussian function as a PAM image"}
 {"id": 299667, "section": "1", "name": "pamgradient", "url": "/docs/linux/man/1-pamgradient/", "title": "pamgradient(1)", "description": "pamgradient – create a four-corner gradient PAM image"}
 {"id": 299668, "section": "1", "name": "pamlookup", "url": "/docs/linux/man/1-pamlookup/", "title": "pamlookup(1)", "description": "pamlookup – map an image to a new image by using it as indices into a table"}
 {"id": 299669, "section": "1", "name": "pammasksharpen", "url": "/docs/linux/man/1-pammasksharpen/", "title": "pammasksharpen(1)", "description": "pammasksharpen – Sharpen an image via an unsharp mask"}
@@ -8625,10 +8625,10 @@
 {"id": 299677, "section": "1", "name": "pampick", "url": "/docs/linux/man/1-pampick/", "title": "pampick(1)", "description": "pampick – pick images out of a multi-image Netpbm image stream"}
 {"id": 299678, "section": "1", "name": "pampop9", "url": "/docs/linux/man/1-pampop9/", "title": "pampop9(1)", "description": "pampop9 – simulate a multi-lens camera such as the Pop9"}
 {"id": 299679, "section": "1", "name": "pamrecolor", "url": "/docs/linux/man/1-pamrecolor/", "title": "pamrecolor(1)", "description": "pamrecolor – alter colors without affecting luminance"}
-{"id": 299680, "section": "1", "name": "pamrgbatopng", "url": "/docs/linux/man/1-pamrgbatopng/", "title": "pamrgbatopng(1)", "description": "pamrgbatopng – convert PAM color/transparency image to PNG"}
+{"id": 299680, "section": "1", "name": "pamrgbatopng", "url": "/docs/linux/man/1-pamrgbatopng/", "title": "pamrgbatopng(1)", "description": "pamrgbatopng – replaced by pamtopng"}
 {"id": 299681, "section": "1", "name": "pamrubber", "url": "/docs/linux/man/1-pamrubber/", "title": "pamrubber(1)", "description": "pamrubber – a rubber-sheeting utility that stretches an image based on control points"}
 {"id": 299682, "section": "1", "name": "pamscale", "url": "/docs/linux/man/1-pamscale/", "title": "pamscale(1)", "description": "pamscale – scale a Netpbm image"}
-{"id": 299683, "section": "1", "name": "pamseq", "url": "/docs/linux/man/1-pamseq/", "title": "pamseq(1)", "description": "pamseq – generate PAM image of all possible tuple values, in sequence"}
+{"id": 299683, "section": "1", "name": "pamseq", "url": "/docs/linux/man/1-pamseq/", "title": "pamseq(1)", "description": "pamseq – generate PAM image of a numerical sequence of tuple values"}
 {"id": 299684, "section": "1", "name": "pamsharpmap", "url": "/docs/linux/man/1-pamsharpmap/", "title": "pamsharpmap(1)", "description": "pamsharpmap – create map of sharpness in a PNM/PAM image"}
 {"id": 299685, "section": "1", "name": "pamsharpness", "url": "/docs/linux/man/1-pamsharpness/", "title": "pamsharpness(1)", "description": "pamsharpness – measure the sharpness of a PNM/PAM image"}
 {"id": 299686, "section": "1", "name": "pamsistoaglyph", "url": "/docs/linux/man/1-pamsistoaglyph/", "title": "pamsistoaglyph(1)", "description": "pamsistoaglyph – convert a single-image stereogram to a red/cyan anaglyphic image"}

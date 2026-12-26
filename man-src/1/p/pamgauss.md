@@ -5,38 +5,44 @@ name: "pamgauss"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pamgauss/"
-description: "pamgauss – create a two dimensional gaussian function as a PAM image"
+description: "pamgauss – create a two-dimensional Gaussian function as a PAM image"
 ---
 
-<p> pamgauss &#8211; create a two dimensional gaussian function as a PAM image</p>
-<h2>SYNOPSIS</h2>
-<p> <code>pamgauss</code> <i>width</i> <i>height</i> <code>-sigma=</code><i>number</i> [<code>-maxval=</code><i>number</i>] [<code>-tupletype=</code><i>string</i>] </p>
-<p> Minimum unique abbreviation of option is acceptable. You may use double hyphens instead of single hyphen to denote options. You may use white space in place of the equals sign to separate an option name from its value. </p>
-<h2>EXAMPLES</h2>
-<pre>
-     pamgauss 3 3 -sigma=.5 -tupletype=GRAYSCALE | pamtopnm &gt;gauss.pgm
-     pnmconvol -nooffset gauss.pgm myimage.ppm &gt;blurred.ppm
+<p><b>pamgauss</b> - create a two-dimensional Gaussian function as a PAM image</p>
+ <h2>SYNOPSIS</h2>
+<p>pamgauss width height -sigma=number [-maxval=number] [-tupletype=string] [-maximize] [-oversample=number]</p><p>Minimum unique abbreviation of option is acceptable. You may use double hyphens instead of single hyphen to denote options. You may use white space in place of the equals sign to separate an option name from its value.</p><h2>EXAMPLES</h2>
+<pre>     pamgauss 7 7 -sigma=.5 -maximize -tupletype=GRAYSCALE | pamtopnm &gt;gauss.pgm
+     pnmconvol -nooffset -normalize gauss.pgm myimage.ppm &gt;blurred.ppm
 </pre>
-<h2>DESCRIPTION</h2>
-<p> This program is part of <code><a href="/docs/linux/man/1-netpbm/">Netpbm</a></code>(1) </p>
-<p> <code>pamgauss</code> generates a one-plane PAM image whose samples are a gaussian function of their distance from the center of the image. I.e. the sample value is highest in the center and goes down, in a bell curve shape, as you move away from the center. </p>
-<p> The values are scaled so that the volume under the surface of the two-dimensional Gaussian function is the maxval of the image. </p>
-<p> You can use this image as a convolution kernel with <code>pnmconvol</code> to blur an image. (This technique is known as Gaussian blurring). </p>
-<p> <i>width</i> and <i>height</i> are the dimensions of the image that <code>pamgauss</code> generates. Mathematically speaking, they are the domain of the two dimensional gaussian function. </p>
-<p> The sum of all the samples is equal to the image&#8217;s maxval (within rounding error). This is true even if you clip the Gaussian function by making the image too small. If you want to be sure you get a whole Gaussian function, make sure that you choose a sigma and image dimensions so that if you made it any larger, the sample values at the edges would be zero. </p>
-<p> The output image is PAM. To make it usable with <code>pnmconvol</code>, specify <code>-tupletype=GRAYSCALE</code> so <code>pnmconvol</code> can use it as if it were PGM. You must use the <code>-nooffset</code> option on <code>pnmconvol</code> because zero means zero in the PAM that <code>pamgauss</code> generates. </p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-sigma=</code><i>number</i></dt>
-<dd> This is the sigma parameter of the Gaussian function (if it were a Gaussian probability function, this would be its standard deviation). The higher the number, the more spread out the function is. Normally, you want to make this number low enough that the function reaches zero value before the edge of your image. </dd>
-<p> <i>number</i> is in units of pixels. </p>
-<p> This option is required. There is no default. </p>
-<dt><code>-maxval=</code><i>number</i></dt>
-<dd> This is the maxval for the output image. It defaults to 255. </dd>
-<dt><code>-tupletype=</code><i>string</i></dt>
-<dd> This is the value of the &quot;tuple_type&quot; attribute of the created PAM image. It can be any string up to 255 characters. If you don&#8217;t specify this, <code>pamgauss</code> generates a PAM with unspecified tuple type. </dd>
+ <h2>DESCRIPTION</h2>
+<p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
+<p><b>pamgauss</b> generates a one-plane PAM image whose samples are a Gaussian function of their distance from the center of the image. I.e. the sample value is highest in the center and goes down, in a bell curve shape, as you move away from the center.</p>
+<p>You can use this image as a convolution kernel with <b>pnmconvol</b> to blur an image. (This technique is known as Gaussian blurring).</p>
+<p><i>width</i> and <i>height</i> are the dimensions of the image that <b>pamgauss</b> generates. Mathematically speaking, they are the domain of the two-dimensional Gaussian function. If you want to be sure you get a whole Gaussian function, make sure that you choose a standard deviation and image dimensions so that if you made it any larger, the sample values at the edges would be zero.</p>
+<p>The output image is PAM. To make it usable with <b>pnmconvol</b>, specify <b>-tupletype=GRAYSCALE</b> so <b>pnmconvol</b> can use it as if it were PGM. You must use the <b>-nooffset</b> option on <b>pnmconvol</b> because zero means zero in the PAM that <b>pamgauss</b> generates.</p>
+<p>Without <b>-maximize</b>, the sum of all the samples is equal to the image's maxval (within rounding error). This is true even if you clip the Gaussian function by making the image too small. This is what is normally required of a convolution kernel.</p>
+<p><b>pamgauss</b> oversamples and averages to represent the continuous Gaussian function in discrete samples in the PAM output. Consider an image 11 samples wide and an oversampling factor of 10. The samples can be thought of as contiguous squares one unit wide. The center of the image is thus the center of the 6th sample from the left. The 3rd sample from the left covers a range of distances from 3 to 4 units from the center of the image. Because the oversampling factor is 10, <b>pamgauss</b> computes the value of the Gaussian function at 10 points evenly spaced between 3 and 4 units from the center of the image and assigns the 3rd sample from the left the mean of those 10 values.</p>
+
+ <h2>OPTIONS</h2>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pamgauss</b> recognizes the following command line options:</p>
+
+<dl> 
+<dt><b>-sigma=</b><i>number</i></dt> 
+<dd>This is the standard deviation of the Gaussian function. The higher the number, the more spread out the function is. Normally, you want to make this number low enough that the function reaches zero value before the edge of your image. <p><i>number</i> is in units of samples.</p> <p>This option is required. There is no default.</p>  </dd> 
+<dt><b>-maximize</b></dt> 
+<dd>Causes <b>pamgauss</b> to use the whole dynamic range available in the output PAM image by choosing an amplitude for the Gaussian function that causes the maximum value in the image to be the maxval of the image. <p>If you select this, you probably want to normalize the output (scale the samples down so the volume under the surface of the two-dimensional Gaussian function is the maxval) before you use it, for example with <b>pnmconvol</b>'s <b>-normalize</b> option. The reason this is different from just not using <b>-maximize</b> is that this subsequent normalization can be done with much more precision than can be represented in a PAM image.</p> <p>Without this option, <b>pamgauss</b> uses an amplitude that makes the volume under the surface of the two-dimensional Gaussian function the maxval of the image. This means all the samples in the image are normally considerably less than the maxval.</p> <p>This option was new in Netpbm 10.79 (June 2017).</p>  </dd> 
+<dt><b>-maxval=</b><i>number</i></dt> 
+<dd>This is the maxval for the output image. 65535 is almost always the best value to use. But there may be some programs (not part of Netpbm) that can't handle a maxval greater than 255. <p>The default is 255.</p>  </dd> 
+<dt><b>-tupletype=</b><i>string</i></dt> 
+<dd>This is the value of the &quot;tuple_type&quot; attribute of the created PAM image. It can be any string up to 255 characters. <p>If you don't specify this, <b>pamgauss</b> generates a PAM with unspecified tuple type.</p>  </dd> 
+<dt><b>-oversample=</b><i>number</i></dt> 
+<dd>This sets the oversampling factor. <b>pamgauss</b> samples the Gaussian function this many times, both horizontally and vertically, to get the value of each sample in the output. <p>An oversampling factor of 1 means no oversampling, which means each sample is based only on the value of the Gaussian function at the center of the sample.</p> <p>The default is 5 divided by the standard deviation, rounded up to a whole number.</p> <p>This option was new in Netpbm 10.79 (June 2017). Before that, it is essentially 1 - there is no oversampling.</p>    </dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-pnmconvol/">pnmconvol</a></b>(1), <b><a href="/docs/linux/man/1-pamtopnm/">pamtopnm</a></b>(1), <b><a href="/docs/linux/man/1-pgmkernel/">pgmkernel</a></b>(1), <b><a href="/docs/linux/man/1-pamseq/">pamseq</a></b>(1), <b>pam</b>(1)</p>
+ <h2>HISTORY</h2>
+<p><b>pamgauss</b> was new in Netpbm 10.23 (July 2004).</p> <h2>DOCUMENT SOURCE</h2>
+<p>This manual page was generated by the Netpbm tool 'makeman' from HTML source. The master documentation is at</p>
+<dl> 
+ 
+<dd><b>http://netpbm.sourceforge.net/doc/pamgauss.html</b></dd>
 </dl>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-pnmconvol/">pnmconvol</a></code>(1) , <code><a href="/docs/linux/man/1-pamtopnm/">pamtopnm</a></code>(1) , <code><a href="/docs/linux/man/1-pgmkernel/">pgmkernel</a></code>(1) , <code><a href="/docs/linux/man/1-pamseq/">pamseq</a></code>(1) , <code>pam</code>(1) </p>
-<h2>HISTORY</h2>
-<p> <code>pamgauss</code> was new in Netpbm 10.23 (July 2004). </p>
