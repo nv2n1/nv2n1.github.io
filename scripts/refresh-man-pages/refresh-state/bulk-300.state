@@ -1,4 +1,4 @@
-# bulk-300.state - 50 changed (50 updated, 0 added, 7545 lines)
+# bulk-300.state - 48 changed (48 updated, 0 added, 7545 lines)
 1:dh_listpackages
 1:dh_makeshlibs
 1:dh_md5sums
@@ -45,7 +45,5 @@
 1:git-alias
 1:git-archive-file
 1:git-authors
-1:git-changelog
 1:git-clear
 1:git-clear-soft
-1:git-commits-since
