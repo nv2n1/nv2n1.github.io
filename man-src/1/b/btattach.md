@@ -8,129 +8,27 @@ url: "/docs/linux/man/1-btattach/"
 description: "btattach – Attach serial devices to BlueZ stack"
 ---
 
-<p> btattach &#8211; Attach serial devices to BlueZ stack </p>
-<h2>SYNOPSIS</h2>
-<p> <code>btattach</code> [<code>-B</code> <i>device</i>] [<code>-A</code> <i>device</i>] [<code>-P</code> <i>protocol</i>] [<code>-R</code>]</p>
-<h2>DESCRIPTION</h2>
-<p> <code><a href="/docs/linux/man/1-btattach/">btattach</a>(1)</code> is used to attach a serial UART to the Bluetooth stack as a transport interface.</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-B</code><i>&nbsp;device</i>,<code>&nbsp;--brder</code><i>&nbsp;device</i></dt>
-<dd> Attach a BR/EDR controller</dd>
-<dt><code>-A</code><i>&nbsp;device</i>,<code>&nbsp;--amp</code><i>&nbsp;device</i></dt>
-<dd> Attach an AMP controller</dd>
-<dt><code>-P</code><i>&nbsp;protocol</i>,<code>&nbsp;--protocol</code><i>&nbsp;protocol</i></dt>
-<dd> Specify the protocol type for talking to the device. </dd>
-<p> Supported values are: <center></p>
-<table>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td> <i>protocol</i>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td> h4
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td> bcsp
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td> 3wire
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td> h4ds
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td> ll
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td> ath3k
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td> intel
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td> bcm
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td> qca
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-</tr>
-</table>
-<p></center></p>
-<dt><code>-S</code><i>&nbsp;baudrate</i>,<code>&nbsp;--speed</code><i>&nbsp;baudrate</i></dt>
-<dd> Specify wich baudrate to use</dd>
-<dt><code>-N</code>,<code> --noflowctl</code></dt>
-<dd> Disable flow control</dd>
-<dt><code>-v</code>,<code> --version</code></dt>
-<dd> Show version</dd>
-<dt><code>-h</code>,<code> --help</code></dt>
-<dd> Show help options</dd></dl>
-<h2>RESOURCES</h2>
-<p> <i><a rel="nofollow" href="http://www.bluez.org">http://www.bluez.org</a></i></p>
-<h2>REPORTING BUGS</h2>
-<p> <i>linux-bluetooth [at] vger.kernel.org</i></p>
-<h2>COPYRIGHT</h2>
-<p> Free use of this software is granted under ther terms of the GNU Lesser General Public Licenses (LGPL). </p>
+<p>btattach - Attach serial devices to BlueZ stack</p> <h2>SYNOPSIS</h2>
+<pre><code>btattach [-B device] [-A
+    device] [-P protocol] [-R]</code></pre><h2>DESCRIPTION</h2>
+<p><b><a href="/docs/linux/man/1-btattach/">btattach</a>(1)</b> is used to attach a serial UART to the Bluetooth stack as a transport interface.</p> <h2>OPTIONS</h2> <dl> 
+<dt><b>-B</b><i> device,<b></b></i><b><b> --brder</b></b><i><b> device</b></i></dt> 
+<dd>Attach a BR/EDR controller</dd> 
+<dt><b>-A</b><i> device,<b></b></i><b><b> --amp</b></b><i><b> device</b></i></dt> 
+<dd>Attach an AMP controller</dd> 
+<dt><b>-P</b><i> protocol,<b></b></i><b><b> --protocol</b></b><i><b> protocol</b></i></dt> 
+<dd>Specify the protocol type for talking to the device. <p>Supported values are:</p> </dd>
+</dl><table style="border-style: solid;"> <tr style="border-bottom-style: solid;"> <td><i>protocol</i></td> </tr> <tr style="border-bottom-style: solid;"> <td>h4</td> </tr> <tr style="border-bottom-style: solid;"> <td>bcsp</td> </tr> <tr style="border-bottom-style: solid;"> <td>3wire</td> </tr> <tr style="border-bottom-style: solid;"> <td>h4ds</td> </tr> <tr style="border-bottom-style: solid;"> <td>ll</td> </tr> <tr style="border-bottom-style: solid;"> <td>ath3k</td> </tr> <tr style="border-bottom-style: solid;"> <td>intel</td> </tr> <tr style="border-bottom-style: solid;"> <td>bcm</td> </tr> <tr> <td>qca</td> </tr>
+</table> <dl> 
+<dt><b>-S</b><i> baudrate,<b></b></i><b><b> --speed</b></b><i><b> baudrate</b></i></dt> 
+<dd>Specify which baudrate to use</dd> 
+<dt><b>-N<b>,</b><b> --noflowctl</b></b></dt> 
+<dd>Disable flow control</dd> 
+<dt><b>-v<b>,</b><b> --version</b></b></dt> 
+<dd>Show version</dd> 
+<dt><b>-h<b>,</b><b> --help</b></b></dt> 
+<dd>Show help options</dd>
+</dl><h2>RESOURCES</h2>
+<p>&lt;http://www.bluez.org&gt;</p> <h2>REPORTING BUGS</h2>
+<p>&lt;linux-bluetooth@vger.kernel.org&gt;</p> <h2>Copyright</h2>
+<p>Free use of this software is granted under the terms of the GNU Lesser General Public Licenses (LGPL).</p>

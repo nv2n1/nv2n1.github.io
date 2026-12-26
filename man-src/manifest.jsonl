@@ -52,7 +52,7 @@
 {"id": 290917, "section": "2", "name": "bind", "url": "/docs/linux/man/2-bind/", "title": "bind(2)", "description": "bind – bind a name to a socket"}
 {"id": 290918, "section": "2", "name": "listen", "url": "/docs/linux/man/2-listen/", "title": "listen(2)", "description": "listen – listen for connections on a socket"}
 {"id": 290919, "section": "1", "name": "2to3-2-7", "url": "/docs/linux/man/1-2to3-2-7/", "title": "2to3-2-7(1)", "description": "2to3-2.7 – Python2 to Python3 converter"}
-{"id": 290920, "section": "1", "name": "411toppm", "url": "/docs/linux/man/1-411toppm/", "title": "411toppm(1)", "description": "411toppm – convert Sony Mavica .411 image to ppm"}
+{"id": 290920, "section": "1", "name": "411toppm", "url": "/docs/linux/man/1-411toppm/", "title": "411toppm(1)", "description": "411toppm – convert Sony Mavica .411 image to PPM"}
 {"id": 290921, "section": "1", "name": "7z", "url": "/docs/linux/man/1-7z/", "title": "7z(1)", "description": "7z – A file archiver with high compression ratio format"}
 {"id": 290922, "section": "1", "name": "7za", "url": "/docs/linux/man/1-7za/", "title": "7za(1)", "description": "7za – A file archiver with high compression ratio format"}
 {"id": 290927, "section": "1", "name": "7zr", "url": "/docs/linux/man/1-7zr/", "title": "7zr(1)", "description": "7zr – A file archiver with high compression ratio format"}
@@ -288,7 +288,7 @@
 {"id": 291188, "section": "1", "name": "acyclic", "url": "/docs/linux/man/1-acyclic/", "title": "acyclic(1)", "description": "acyclic – make directed graph acyclic"}
 {"id": 291189, "section": "1", "name": "add-apt-repository", "url": "/docs/linux/man/1-add-apt-repository/", "title": "add-apt-repository(1)", "description": "add-apt-repository – Adds a repository into the /etc/apt/sources.list or /etc/apt/sources.list.d or removes an existing one"}
 {"id": 291190, "section": "1", "name": "adddebug", "url": "/docs/linux/man/1-adddebug/", "title": "adddebug(1)", "description": "adddebug – Modifies Makefile(s) to add debug info"}
-{"id": 291191, "section": "1", "name": "addftinfo", "url": "/docs/linux/man/1-addftinfo/", "title": "addftinfo(1)", "description": "addftinfo – add information to troff font files for use with groff"}
+{"id": 291191, "section": "1", "name": "addftinfo", "url": "/docs/linux/man/1-addftinfo/", "title": "addftinfo(1)", "description": "addftinfo – add font metrics to troff fonts for use with groff"}
 {"id": 291192, "section": "1", "name": "addr2line", "url": "/docs/linux/man/1-addr2line/", "title": "addr2line(1)", "description": "addr2line – convert addresses or symbol+offset into file names and line numbers"}
 {"id": 291193, "section": "1", "name": "addr2name", "url": "/docs/linux/man/1-addr2name/", "title": "addr2name(1)", "description": "addr2name, name2addr – perform DNS lookups from scripts"}
 {"id": 291194, "section": "1", "name": "addwords", "url": "/docs/linux/man/1-addwords/", "title": "addwords(1)", "description": "addwords – Adding words to specified dictionary collectively"}
@@ -307,7 +307,7 @@
 {"id": 291208, "section": "1", "name": "afm2afm", "url": "/docs/linux/man/1-afm2afm/", "title": "afm2afm(1)", "description": "afm2afm – reencode an afm file"}
 {"id": 291209, "section": "1", "name": "afm2pl", "url": "/docs/linux/man/1-afm2pl/", "title": "afm2pl(1)", "description": "afm2pl – convert AFM font metrics to TeX pl font metrics"}
 {"id": 291210, "section": "1", "name": "afm2tfm", "url": "/docs/linux/man/1-afm2tfm/", "title": "afm2tfm(1)", "description": "afm2tfm – convert Adobe font metrics to TeX font metrics"}
-{"id": 291211, "section": "1", "name": "afmtodit", "url": "/docs/linux/man/1-afmtodit/", "title": "afmtodit(1)", "description": "afmtodit – create font files for use with groff -Tps and -Tpdf"}
+{"id": 291211, "section": "1", "name": "afmtodit", "url": "/docs/linux/man/1-afmtodit/", "title": "afmtodit(1)", "description": "afmtodit – adapt Adobe Font Metrics files for groff PostScript and PDF output"}
 {"id": 291212, "section": "1", "name": "afp_client", "url": "/docs/linux/man/1-afp_client/", "title": "afp_client(1)", "description": "afp_client- Mount, unmount and control Apple Filing Protocol (AFP) sessions using the FUSE infrastructure."}
 {"id": 291213, "section": "1", "name": "afpcmd", "url": "/docs/linux/man/1-afpcmd/", "title": "afpcmd(1)", "description": "afpcmd – Transfer files over the networking using the Apple Filing Protocol (AFP)"}
 {"id": 291214, "section": "1", "name": "afpfsd", "url": "/docs/linux/man/1-afpfsd/", "title": "afpfsd(1)", "description": "afpfsd – Daemon to manage AFP sessions for the afpfs-ng FUSE client."}
@@ -419,7 +419,7 @@
 {"id": 291344, "section": "1", "name": "any2djvu", "url": "/docs/linux/man/1-any2djvu/", "title": "any2djvu(1)", "description": "any2djvu – Convert .ps/.ps.gz/.pdf to .djvu"}
 {"id": 291345, "section": "1", "name": "anyremote", "url": "/docs/linux/man/1-anyremote/", "title": "anyremote(1)", "description": ""}
 {"id": 291346, "section": "1", "name": "anytermd", "url": "/docs/linux/man/1-anytermd/", "title": "anytermd(1)", "description": "anytermd – A terminal-emulating HTTP daemon"}
-{"id": 291347, "section": "1", "name": "anytopnm", "url": "/docs/linux/man/1-anytopnm/", "title": "anytopnm(1)", "description": "anytopnm – attempt to convert an unknown type of image file to a portable anymap"}
+{"id": 291347, "section": "1", "name": "anytopnm", "url": "/docs/linux/man/1-anytopnm/", "title": "anytopnm(1)", "description": "anytopnm – convert an arbitrary type of image file to PBM, PGM, or PPM"}
 {"id": 291348, "section": "1", "name": "aoss", "url": "/docs/linux/man/1-aoss/", "title": "aoss(1)", "description": "aoss – Wrapper script to facilitate use of the ALSA OSS compatibility library."}
 {"id": 291349, "section": "1", "name": "apachetop", "url": "/docs/linux/man/1-apachetop/", "title": "apachetop(1)", "description": "apachetop – display real-time web server statistics"}
 {"id": 291351, "section": "1", "name": "apg", "url": "/docs/linux/man/1-apg/", "title": "apg(1)", "description": "apg – generates several random passwords"}
@@ -543,7 +543,7 @@
 {"id": 291495, "section": "1", "name": "arora-placesimport", "url": "/docs/linux/man/1-arora-placesimport/", "title": "arora-placesimport(1)", "description": "arora-placesimport – a tool for importing browser history from Firefox 3 and up"}
 {"id": 291496, "section": "1", "name": "arora", "url": "/docs/linux/man/1-arora/", "title": "arora(1)", "description": "Arora – Lightweight web browser based on Qt and WebKit"}
 {"id": 291497, "section": "1", "name": "arp-fingerprint", "url": "/docs/linux/man/1-arp-fingerprint/", "title": "arp-fingerprint(1)", "description": "arp-fingerprint – Fingerprint a system using ARP"}
-{"id": 291498, "section": "1", "name": "arp-scan", "url": "/docs/linux/man/1-arp-scan/", "title": "arp-scan(1)", "description": "arp-scan – The ARP scanner"}
+{"id": 291498, "section": "1", "name": "arp-scan", "url": "/docs/linux/man/1-arp-scan/", "title": "arp-scan(1)", "description": "arp-scan – Send ARP requests to target hosts and display responses"}
 {"id": 291499, "section": "1", "name": "arpaname", "url": "/docs/linux/man/1-arpaname/", "title": "arpaname(1)", "description": "arpaname – translate IP addresses to the corresponding ARPA names"}
 {"id": 291500, "section": "1", "name": "arrancid", "url": "/docs/linux/man/1-arrancid/", "title": "arrancid(1)", "description": "rancid – Cisco configuration filter"}
 {"id": 291501, "section": "1", "name": "artha", "url": "/docs/linux/man/1-artha/", "title": "artha(1)", "description": "Artha – An cross-platform thesaurus based on WordNet"}
@@ -554,7 +554,7 @@
 {"id": 291506, "section": "1", "name": "ascii", "url": "/docs/linux/man/1-ascii/", "title": "ascii(1)", "description": "ascii – report character aliases"}
 {"id": 291507, "section": "1", "name": "asciidoc", "url": "/docs/linux/man/1-asciidoc/", "title": "asciidoc(1)", "description": "asciidoc – converts an AsciiDoc text file to HTML or DocBook"}
 {"id": 291508, "section": "1", "name": "asciinema", "url": "/docs/linux/man/1-asciinema/", "title": "asciinema(1)", "description": "asciinema – terminal session recorder"}
-{"id": 291509, "section": "1", "name": "asciitopgm", "url": "/docs/linux/man/1-asciitopgm/", "title": "asciitopgm(1)", "description": "asciitopgm – convert ASCII graphics into a portable graymap"}
+{"id": 291509, "section": "1", "name": "asciitopgm", "url": "/docs/linux/man/1-asciitopgm/", "title": "asciitopgm(1)", "description": "asciitopgm – convert ASCII graphics into a PGM"}
 {"id": 291510, "section": "1", "name": "aseqdump", "url": "/docs/linux/man/1-aseqdump/", "title": "aseqdump(1)", "description": "aseqdump – show the events received at an ALSA sequencer port"}
 {"id": 291511, "section": "1", "name": "aseqnet", "url": "/docs/linux/man/1-aseqnet/", "title": "aseqnet(1)", "description": "aseqnet – ALSA sequencer connectors over network"}
 {"id": 291512, "section": "1", "name": "asfxload", "url": "/docs/linux/man/1-asfxload/", "title": "asfxload(1)", "description": "sfxload, asfxload – load a SoundFont file on the Emux WaveTable"}
@@ -571,7 +571,7 @@
 {"id": 291523, "section": "1", "name": "at", "url": "/docs/linux/man/1-at/", "title": "at(1)", "description": "at, batch, atq, atrm – queue, examine, or delete jobs for later execution"}
 {"id": 291524, "section": "1", "name": "atasm", "url": "/docs/linux/man/1-atasm/", "title": "atasm(1)", "description": "atasm – assembler targeted for the 6502 CPU with Atari-specific features"}
 {"id": 291525, "section": "1", "name": "aterm", "url": "/docs/linux/man/1-aterm/", "title": "aterm(1)", "description": "aterm (Afterstep XVT) – a VT102 emulator for the X window system"}
-{"id": 291526, "section": "1", "name": "atktopbm", "url": "/docs/linux/man/1-atktopbm/", "title": "atktopbm(1)", "description": "atktopbm – convert Andrew Toolkit raster object to portable bitmap"}
+{"id": 291526, "section": "1", "name": "atktopbm", "url": "/docs/linux/man/1-atktopbm/", "title": "atktopbm(1)", "description": "atktopbm – convert Andrew Toolkit raster object to PBM"}
 {"id": 291527, "section": "1", "name": "atobm", "url": "/docs/linux/man/1-atobm/", "title": "atobm(1)", "description": "bitmap, bmtoa, atobm – bitmap editor and converter utilities for the X Window System"}
 {"id": 291528, "section": "1", "name": "atomic-cluster", "url": "/docs/linux/man/1-atomic-cluster/", "title": "atomic-cluster(1)", "description": "atomic-cluster – Manage cluster hosts"}
 {"id": 291529, "section": "1", "name": "atomic-containers", "url": "/docs/linux/man/1-atomic-containers/", "title": "atomic-containers(1)", "description": "atomic-containers – operations on containers"}
@@ -690,7 +690,7 @@
 {"id": 291669, "section": "1", "name": "avrdude", "url": "/docs/linux/man/1-avrdude/", "title": "avrdude(1)", "description": "avrdude – driver program for \"simple\" Atmel AVR MCU programmer"}
 {"id": 291670, "section": "1", "name": "avstopam", "url": "/docs/linux/man/1-avstopam/", "title": "avstopam(1)", "description": "avstopam – convert an AVS X image to a Netpbm image"}
 {"id": 291671, "section": "1", "name": "axcall", "url": "/docs/linux/man/1-axcall/", "title": "axcall(1)", "description": "axcall – make an AX.25, NET/ROM or Rose connection."}
-{"id": 291672, "section": "1", "name": "axel", "url": "/docs/linux/man/1-axel/", "title": "axel(1)", "description": "Axel – A light download accelerator for Linux."}
+{"id": 291672, "section": "1", "name": "axel", "url": "/docs/linux/man/1-axel/", "title": "axel(1)", "description": "axel – light command line download accelerator"}
 {"id": 291673, "section": "1", "name": "axfer-list", "url": "/docs/linux/man/1-axfer-list/", "title": "axfer-list(1)", "description": "axfer-list – dump lists of available sound devices and nodes to transfer audio data frame."}
 {"id": 291674, "section": "1", "name": "axfer-transfer", "url": "/docs/linux/man/1-axfer-transfer/", "title": "axfer-transfer(1)", "description": "axfer-transfer – transferrer of audio data frame for sound devices and nodes."}
 {"id": 291675, "section": "1", "name": "axfer", "url": "/docs/linux/man/1-axfer/", "title": "axfer(1)", "description": "axfer – command-line sound recorder and player for sound devices and nodes supported by Linux sound subsystem (Advanced Linux Sound Architecture, also known as ALSA)."}
@@ -828,7 +828,7 @@
 {"id": 291835, "section": "1", "name": "bind", "url": "/docs/linux/man/1-bind/", "title": "bind(1)", "description": "bash, :, ., [, alias, bg, bind, break, builtin, caller, cd, command, compgen, complete, compopt, continue, declare, dirs, disown, echo, enable, eval, exec, exit, export, false, fc, fg, getopts, has..."}
 {"id": 291836, "section": "1", "name": "bindfs", "url": "/docs/linux/man/1-bindfs/", "title": "bindfs(1)", "description": "bindfs – mount –bind in user-space"}
 {"id": 291837, "section": "1", "name": "binlegs", "url": "/docs/linux/man/1-binlegs/", "title": "binlegs(1)", "description": "binlegs – Maintain the GMT index files for mgg supplement"}
-{"id": 291838, "section": "1", "name": "bioradtopgm", "url": "/docs/linux/man/1-bioradtopgm/", "title": "bioradtopgm(1)", "description": "bioradtopgm – convert a Biorad confocal file into a portable graymap"}
+{"id": 291838, "section": "1", "name": "bioradtopgm", "url": "/docs/linux/man/1-bioradtopgm/", "title": "bioradtopgm(1)", "description": "bioradtopgm – convert a Biorad confocal file into a PGM image"}
 {"id": 291839, "section": "1", "name": "biosdevname", "url": "/docs/linux/man/1-biosdevname/", "title": "biosdevname(1)", "description": "biosdevname – give BIOS-given name of a device"}
 {"id": 291840, "section": "1", "name": "bip", "url": "/docs/linux/man/1-bip/", "title": "bip(1)", "description": "bip – BIP IRC Proxy"}
 {"id": 291841, "section": "1", "name": "bipmkpw", "url": "/docs/linux/man/1-bipmkpw/", "title": "bipmkpw(1)", "description": "bipmkpw – Password hasher for BIP"}
@@ -872,13 +872,13 @@
 {"id": 291879, "section": "1", "name": "bluetooth-sendto", "url": "/docs/linux/man/1-bluetooth-sendto/", "title": "bluetooth-sendto(1)", "description": "bluetooth-sendto – GTK application for transferring files over Bluetooth"}
 {"id": 291880, "section": "1", "name": "bluetooth-wizard", "url": "/docs/linux/man/1-bluetooth-wizard/", "title": "bluetooth-wizard(1)", "description": "bluetooth-wizard – GTK wizard for setting up devices with the Linux Bluetooth stack"}
 {"id": 291881, "section": "1", "name": "bluetooth", "url": "/docs/linux/man/1-bluetooth/", "title": "bluetooth(1)", "description": "bluetooth – enable/disable internal bluetooth device"}
-{"id": 291882, "section": "1", "name": "bluetoothctl", "url": "/docs/linux/man/1-bluetoothctl/", "title": "bluetoothctl(1)", "description": "bluetoothctl: – interactive bluetooth control tool"}
+{"id": 291882, "section": "1", "name": "bluetoothctl", "url": "/docs/linux/man/1-bluetoothctl/", "title": "bluetoothctl(1)", "description": "bluetoothctl – Bluetooth Control Command Line Tool"}
 {"id": 291883, "section": "1", "name": "bluez-simple-agent", "url": "/docs/linux/man/1-bluez-simple-agent/", "title": "bluez-simple-agent(1)", "description": "bluez-simple-agent – A PIN management and agent program for pairing to Bluetooth device."}
 {"id": 291884, "section": "1", "name": "bmake", "url": "/docs/linux/man/1-bmake/", "title": "bmake(1)", "description": "bmake – maintain program dependencies"}
 {"id": 291885, "section": "1", "name": "bmp2tiff", "url": "/docs/linux/man/1-bmp2tiff/", "title": "bmp2tiff(1)", "description": "bmp2tiff – create a TIFF file from a Microsoft Windows Device Independent Bitmap image file"}
 {"id": 291886, "section": "1", "name": "bmpanel2", "url": "/docs/linux/man/1-bmpanel2/", "title": "bmpanel2(1)", "description": ""}
-{"id": 291887, "section": "1", "name": "bmptopnm", "url": "/docs/linux/man/1-bmptopnm/", "title": "bmptopnm(1)", "description": "bmptopnm – convert a BMP file into a portable anymap"}
-{"id": 291888, "section": "1", "name": "bmptoppm", "url": "/docs/linux/man/1-bmptoppm/", "title": "bmptoppm(1)", "description": "bmptopnm – convert a BMP file into a portable anymap"}
+{"id": 291887, "section": "1", "name": "bmptopnm", "url": "/docs/linux/man/1-bmptopnm/", "title": "bmptopnm(1)", "description": "bmptopnm – convert a BMP file into a PBM, PGM, or PNM image"}
+{"id": 291888, "section": "1", "name": "bmptoppm", "url": "/docs/linux/man/1-bmptoppm/", "title": "bmptoppm(1)", "description": "bmptoppm – replaced by bmptopnm"}
 {"id": 291889, "section": "1", "name": "bmtoa", "url": "/docs/linux/man/1-bmtoa/", "title": "bmtoa(1)", "description": "bitmap, bmtoa, atobm – bitmap editor and converter utilities for the X Window System"}
 {"id": 291890, "section": "1", "name": "bno_plot", "url": "/docs/linux/man/1-bno_plot/", "title": "bno_plot(1)", "description": "bno_plot – generate interactive 3D plot of IO blocks and sizes"}
 {"id": 291891, "section": "1", "name": "bochs", "url": "/docs/linux/man/1-bochs/", "title": "bochs(1)", "description": "bochs – Portable x86 Emulator."}
@@ -893,8 +893,8 @@
 {"id": 291900, "section": "1", "name": "boincmgr", "url": "/docs/linux/man/1-boincmgr/", "title": "boincmgr(1)", "description": "boincmgr – The graphical BOINC manager for the client."}
 {"id": 291901, "section": "1", "name": "boltctl", "url": "/docs/linux/man/1-boltctl/", "title": "boltctl(1)", "description": "boltctl – control the thunderbolt device manager"}
 {"id": 291902, "section": "1", "name": "bombardment", "url": "/docs/linux/man/1-bombardment/", "title": "bombardment(1)", "description": ""}
-{"id": 291903, "section": "1", "name": "bon_csv2html", "url": "/docs/linux/man/1-bon_csv2html/", "title": "bon_csv2html(1)", "description": "bon_csv2html program to convert CSV format Bonnie++ data to a HTML form using tables suitable for display on a web page. NB Lynx can't display this properly, and due to the size it probably require..."}
-{"id": 291904, "section": "1", "name": "bon_csv2txt", "url": "/docs/linux/man/1-bon_csv2txt/", "title": "bon_csv2txt(1)", "description": "bon_csv2html program to convert CSV format Bonnie++ data to a HTML form using tables suitable for display on a web page. NB Lynx can't display this properly, and due to the size it probably require..."}
+{"id": 291903, "section": "1", "name": "bon_csv2html", "url": "/docs/linux/man/1-bon_csv2html/", "title": "bon_csv2html(1)", "description": "bon_csv2html program to convert CSV format Bonnie++ data to a HTML form using tables suitable for display on a web page. NB Lynx can't display this properly, and due to the size it probably requires 1024x768 monitor to display properly."}
+{"id": 291904, "section": "1", "name": "bon_csv2txt", "url": "/docs/linux/man/1-bon_csv2txt/", "title": "bon_csv2txt(1)", "description": "bon_csv2html program to convert CSV format Bonnie++ data to a HTML form using tables suitable for display on a web page. NB Lynx can't display this properly, and due to the size it probably requires 1024x768 monitor to display properly."}
 {"id": 291905, "section": "1", "name": "bond2team", "url": "/docs/linux/man/1-bond2team/", "title": "bond2team(1)", "description": "bond2team — Converts bonding configuration to team"}
 {"id": 291906, "section": "1", "name": "bonobo-activation-server", "url": "/docs/linux/man/1-bonobo-activation-server/", "title": "bonobo-activation-server(1)", "description": "bonobo-activation-server – GNOME component tracker"}
 {"id": 291907, "section": "1", "name": "bookman", "url": "/docs/linux/man/1-bookman/", "title": "bookman(1)", "description": "bookman – Generate a book from man pages"}
@@ -913,7 +913,7 @@
 {"id": 291920, "section": "1", "name": "brltty", "url": "/docs/linux/man/1-brltty/", "title": "brltty(1)", "description": "brltty – refreshable braille display driver for Linux/Unix"}
 {"id": 291921, "section": "1", "name": "bro-cut", "url": "/docs/linux/man/1-bro-cut/", "title": "bro-cut(1)", "description": "bro-cut – parse Bro logs"}
 {"id": 291922, "section": "1", "name": "broadwayd", "url": "/docs/linux/man/1-broadwayd/", "title": "broadwayd(1)", "description": "broadwayd – Broadway display server"}
-{"id": 291923, "section": "1", "name": "brushtopbm", "url": "/docs/linux/man/1-brushtopbm/", "title": "brushtopbm(1)", "description": "brushtopbm – convert a doodle brush file into a portable bitmap"}
+{"id": 291923, "section": "1", "name": "brushtopbm", "url": "/docs/linux/man/1-brushtopbm/", "title": "brushtopbm(1)", "description": "brushtopbm – convert a doodle brush file into a PBM image"}
 {"id": 291924, "section": "1", "name": "bs11nread", "url": "/docs/linux/man/1-bs11nread/", "title": "bs11nread(1)", "description": "bs11nread – Barry Project's program to read database serialization files."}
 {"id": 291925, "section": "1", "name": "bsd-csh", "url": "/docs/linux/man/1-bsd-csh/", "title": "bsd-csh(1)", "description": "csh – a shell (command interpreter) with C-like syntax"}
 {"id": 291926, "section": "1", "name": "bsd-from", "url": "/docs/linux/man/1-bsd-from/", "title": "bsd-from(1)", "description": "from – print names of those who have sent mail"}
@@ -1249,7 +1249,7 @@
 {"id": 292256, "section": "1", "name": "checkmk", "url": "/docs/linux/man/1-checkmk/", "title": "checkmk(1)", "description": "checkmk – Awk script for generating C unit tests for use with the Check unit testing framework."}
 {"id": 292257, "section": "1", "name": "checkpto", "url": "/docs/linux/man/1-checkpto/", "title": "checkpto(1)", "description": "checkpto – Helper program for Hugin's Makefile assistant"}
 {"id": 292258, "section": "1", "name": "cheese", "url": "/docs/linux/man/1-cheese/", "title": "cheese(1)", "description": "cheese – tool to take pictures and videos from your webcam"}
-{"id": 292259, "section": "1", "name": "chem", "url": "/docs/linux/man/1-chem/", "title": "chem(1)", "description": "chem – groff preprocessor for producing chemical structure diagrams"}
+{"id": 292259, "section": "1", "name": "chem", "url": "/docs/linux/man/1-chem/", "title": "chem(1)", "description": "chem – embed chemical structure diagrams in groff documents"}
 {"id": 292260, "section": "1", "name": "chemtool", "url": "/docs/linux/man/1-chemtool/", "title": "chemtool(1)", "description": "chemtool – chemical structures editor"}
 {"id": 292261, "section": "1", "name": "cherryd", "url": "/docs/linux/man/1-cherryd/", "title": "cherryd(1)", "description": "cherryd – cherryd"}
 {"id": 292262, "section": "1", "name": "cherrytree", "url": "/docs/linux/man/1-cherrytree/", "title": "cherrytree(1)", "description": "cherrytree – a hierarchical note taking application"}

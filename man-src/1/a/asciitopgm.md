@@ -5,20 +5,36 @@ name: "asciitopgm"
 section: "1"
 letter: "a"
 url: "/docs/linux/man/1-asciitopgm/"
-description: "asciitopgm – convert ASCII graphics into a portable graymap"
+description: "asciitopgm – convert ASCII graphics into a PGM"
 ---
 
-<p> asciitopgm &#8211; convert ASCII graphics into a portable graymap </p>
-<h2>SYNOPSIS</h2>
-<p> <code>asciitopgm</code> <i>[</i>-d divisor<i>]</i> <i>height width</i> [<i>asciifile</i>]</p>
-<h2>DESCRIPTION</h2>
-<p> Reads ASCII data as input. Produces a portable graymap with pixel values which are an approximation of the &quot;brightness&quot; of the ASCII characters, assuming black-on-white printing. In other words, a capital M is very dark, a period is ver light, and a space is white. Input lines which are fewer than <i>width</i> characters are automatically padded with spaces. </p>
-<p> The <i>divisor</i> argument is a floating-point number by which the output pixels are divided; the default value is 1.0. This can be used to adjust the brightness of the graymap: for example, if the image is too dim, reduce the divisor. </p>
-<p> In keeping with (I believe) Fortran line-printer conventions, input lines beginning with a + (plus) character are assumed to &quot;overstrike&quot; the previous line, allowing a larger range of gray values. </p>
-<p> This tool contradicts the message in the <i>pbmtoascii</i> manual: &quot;Note that there is no asciitopbm tool &#8211; this transformation is one-way.&quot;</p>
-<h2>BUGS</h2>
-<p> The table of ASCII-to-grey values is subject to interpretation, and, of course, depends on the typeface intended for the input.</p>
-<h2>SEE ALSO</h2>
-<p> <a href="/docs/linux/man/1-pbmtoascii/">pbmtoascii</a>(1), <a href="/docs/linux/man/5-pgm/">pgm</a>(5)</p>
-<h2>AUTHOR</h2>
-<p> Wilson H. Bent. Jr. (whb [at] usc.edu) </p>
+<p>asciitopgm – convert ASCII graphics into a PGM</p>
+ <h2>SYNOPSIS</h2>
+<pre><code>asciitopgm
+[-divisor=integer]
+height width [asciifile]</code></pre><p>Minimum unique abbreviation of option is acceptable. You may use double hyphens instead of single hyphen to denote options. You may use white space in place of the equals sign to separate an option name from its value.</p><h2>DESCRIPTION</h2>
+<p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
+<p><b>asciitopgm</b> converts a text grayscale image to PGM. A text grayscale image is a way that people generated a grayscale graphical image with a black on white text printer in the early days. Each character printed is one pixel. A large character such as a capital M is a dark pixel, while a small character such as a period is a light pixel. A space is a fully white pixel. The viewer stands far back from the printed page so as to blur the text and sees a grayscale image. A common novelty use of the technique was to print out a photograph of a person's face in text.</p>
+<p>Obviously, <b>asciitopgm</b> assumes a certain font in assigning a brightness value to a character.</p>
+<p><b>asciitopgm</b> considers ASCII control characters to be all white (except for newline, which is never a pixel but rather indicates the end of a raster row as you would expect). For a lower case character, It assigns a special brightnesses which has nothing to do with what it looks like printed.</p>
+<p><b>asciitopgm</b> takes the ASCII character code from the lower 7 bits of each input byte. But it warns you if the most significant bit of any input byte is not zero.</p>
+<p>The output image is <i>height</i> pixels high by <i>width</i> pixels wide, truncating and padding with white on the right and bottom as necessary.</p>
+<p>In a sort of reminiscence of Fortran line printer carriage control, where a line starts with <b>+</b> (plus), <b>asciitopgm</b> combines it with the previous row of output instead of generating a new row. This allows a larger range of gray values. (In Fortran carriage control, the first character of every line sent to the printer tells how much to advance the paper, with <b>+</b> meaning not at all, so that the rest of the characters on the line overstrike the ones already on the paper. What <b>asciitopgm</b> does is rather different in that <b>asciitopgm</b> does not reserve the first character of every line that way. If the first character is anything but <b>+</b>, <b>asciitopgm</b> considers it just to be the first character of the image.</p>
+<p>The maxval of the output image is 127.</p>
+<p>If you're looking for something that creates an image of text, with that text specified in ASCII, that is something quite different. Use <b>pbmtext</b> for that.</p>
+
+ <h2>OPTIONS</h2>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>asciitopgm</b> recognizes the following command line option:</p>
+
+<dl> 
+<dt><b>-divisor=</b><i>integer</i></dt> 
+<dd>Specify the value by which the blackness of an input character is divided. This is an integer value. Larger values produce brighter output images. <p>The value must be positive.</p> <p>The default value is 1.</p> <p>You can use this to adjust the brightness of the output: for example, if the image is too dark, increase the divisor.</p> <p>Before Netpbm 11.14 (March 2006), this must be abbreviated <b>-d</b>, separated from its value by a space and not an equals sign, and appear before the non-option arguments.</p>    </dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-pbmtoascii/">pbmtoascii</a></b>(1), <b><a href="/docs/linux/man/1-pbmtext/">pbmtext</a></b>(1), <b>pgm</b>(1)</p>
+ <h2>AUTHOR</h2>
+<p>Wilson H. Bent. Jr. (<i>whb@usc.edu</i>)</p> <h2>DOCUMENT SOURCE</h2>
+<p>This manual page was generated by the Netpbm tool 'makeman' from HTML source. The master documentation is at</p>
+<dl> 
+ 
+<dd><b>http://netpbm.sourceforge.net/doc/asciitopgm.html</b></dd>
+</dl>
