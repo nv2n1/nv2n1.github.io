@@ -30782,7 +30782,7 @@
 {"id": 323564, "section": "3", "name": "hwloc_bitmap_compare", "url": "/docs/linux/man/3-hwloc_bitmap_compare/", "title": "hwloc_bitmap_compare(3)", "description": "hwlocality_bitmap – The bitmap API"}
 {"id": 323565, "section": "3", "name": "hwloc_bitmap_compare_first", "url": "/docs/linux/man/3-hwloc_bitmap_compare_first/", "title": "hwloc_bitmap_compare_first(3)", "description": "hwlocality_bitmap – The bitmap API"}
 {"id": 323566, "section": "3", "name": "hwloc_bitmap_copy", "url": "/docs/linux/man/3-hwloc_bitmap_copy/", "title": "hwloc_bitmap_copy(3)", "description": "hwlocality_bitmap – The bitmap API"}
-{"id": 323567, "section": "3", "name": "hwloc_bitmap_dup", "url": "/docs/linux/man/3-hwloc_bitmap_dup/", "title": "hwloc_bitmap_dup(3)", "description": ""}
+{"id": 323567, "section": "3", "name": "hwloc_bitmap_dup", "url": "/docs/linux/man/3-hwloc_bitmap_dup/", "title": "hwloc_bitmap_dup(3)", "description": "hwlocality_bitmap – The bitmap API"}
 {"id": 323568, "section": "3", "name": "hwloc_bitmap_fill", "url": "/docs/linux/man/3-hwloc_bitmap_fill/", "title": "hwloc_bitmap_fill(3)", "description": "hwlocality_bitmap – The bitmap API"}
 {"id": 323569, "section": "3", "name": "hwloc_bitmap_first", "url": "/docs/linux/man/3-hwloc_bitmap_first/", "title": "hwloc_bitmap_first(3)", "description": "hwlocality_bitmap – The bitmap API"}
 {"id": 323570, "section": "3", "name": "hwloc_bitmap_foreach_begin", "url": "/docs/linux/man/3-hwloc_bitmap_foreach_begin/", "title": "hwloc_bitmap_foreach_begin(3)", "description": "hwlocality_bitmap – The bitmap API"}
