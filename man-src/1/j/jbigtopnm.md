@@ -8,33 +8,39 @@ url: "/docs/linux/man/1-jbigtopnm/"
 description: "jbigtopnm – JBIG to PNM image file converter"
 ---
 
-<p> jbigtopnm &#8211; JBIG to PNM image file converter</p>
-<h2>SYNOPSIS</h2>
-<p> <code>jbigtopnm</code> [<i>options</i>] [<i>input-file</i> [<i>output-file</i>]] </p>
-<h2>DESCRIPTION</h2>
-<p> This program is part of <code><a href="/docs/linux/man/1-netpbm/">Netpbm</a></code>(1) </p>
-<p> <code>jbigtopnm</code> reads a JBIG bi-level image entity (BIE) from a file or standard input, decompresses it, and outputs a PBM or PGM file. If the input has one plane, or you choose just one plane of it, the output is PBM. Otherwise, the output is PGM. </p>
-<p> JBIG is a highly effective lossless compression algorithm for bi-level images (one bit per pixel), which is particularly suitable for scanned document pages. </p>
-<p> A JBIG encoded image can be stored in several resolutions in one or several BIEs. All resolution layers except the lowest one are stored efficiently as differences to the next lower resolution layer. You can use options <code>-x</code> and <code>-y</code> to stop the decompression at a specified maximal output image size. The input file can consist of several concatenated BIEs which contain different increasing resolution layers of the same image. </p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-x</code> <i>number</i></dt>
-<dd> Decode only up to the largest resolution layer which is still not more than <i>number</i> pixels wide. If no such resolution layer exists, then use the smallest one available. </dd>
-<dt><code>-y</code><i> number</i></dt>
-<dd> Decode only up to the largest resolution layer which is still not more than <i>number</i> pixels high. If no such resolution layer exists, then use the smallest one available. You can also use options <code>-x</code> and <code>-y</code> together which selects the largest layer that satisfies both limits. </dd>
-<dt><code>-b</code></dt>
-<dd> Use binary values instead of Gray code words in order to decode pixel values from multiple bitplanes. This option has effect only if the input has more than one bitplane and you don&#8217;t select just one of those bitplanes. Note that the decoder has to be used in the same mode as the encoder and cannot determine from the BIE, whether Gray or binary code words were used by the encoder. </dd>
-<dt><code>-d</code></dt>
-<dd> Diagnose a BIE. With this option, <code>jbigtopnm</code> only prints a summary of the header information found in the input file and then exits. </dd>
-<dt><code>-p</code><i> number</i></dt>
-<dd> If the input contains multiple bitplanes, then extract only the specified single plane as a PBM file. The first plane has number 0. </dd>
+<p>jbigtopnm – JBIG to PNM image file converter</p>
+ <h2>SYNOPSIS</h2>
+<p>jbigtopnm [-xmax] [-ymax] [-binary] [-diagnose] [-plane] [input-file [output-file]]</p><p>Minimum unique abbreviation of option is acceptable. You may use double hyphens instead of single hyphen to denote options. You may use white space in place of the equals sign to separate an option name from its value.</p><h2>DESCRIPTION</h2>
+<p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
+<p><b>jbigtopnm</b> reads a JBIG bi-level image entity (BIE) from a file or standard input, decompresses it, and outputs a PBM or PGM file. If the input has one plane, or you choose just one plane of it, the output is PBM. Otherwise, the output is PGM.</p>
+<p>JBIG is a highly effective lossless compression algorithm for bi-level images (one bit per pixel), which is particularly suitable for scanned document pages.</p>
+<p>A JBIG encoded image can be stored in several resolutions in one or several BIEs. All resolution layers except the lowest one are stored efficiently as differences to the next lower resolution layer. You can use options <b>-x</b> and <b>-y</b> to stop the decompression at a specified maximal output image size. The input file can consist of several concatenated BIEs which contain different increasing resolution layers of the same image.</p>
+ <h2>OPTIONS</h2>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>jbigtopnm</b> recognizes the following command line options:</p>
+<p>Before Netpbm 10.85 (December 2018), only single-character single-hyphen abbreviations of the options are accepted.</p>
+
+<dl> 
+<dt><b>-xmax</b> <i>number</i></dt> 
+<dd>Decode only up to the largest resolution layer which is still not more than <i>number</i> pixels wide. If no such resolution layer exists, then use the smallest one available.  </dd> 
+<dt><b>-ymax</b><i> number</i></dt> 
+<dd>Decode only up to the largest resolution layer which is still not more than <i>number</i> pixels high. If no such resolution layer exists, then use the smallest one available. You can also use options <b>-x</b> and <b>-y</b> together which selects the largest layer that satisfies both limits.  </dd> 
+<dt><b>-binary</b></dt> 
+<dd>Use binary values instead of Gray code words in order to decode pixel values from multiple bitplanes. This option has effect only if the input has more than one bitplane and you don't select just one of those bitplanes. Note that the decoder has to be used in the same mode as the encoder and cannot determine from the BIE, whether Gray or binary code words were used by the encoder.  </dd> 
+<dt><b>-diagnose</b></dt> 
+<dd>Diagnose a BIE. With this option, <b>jbigtopnm</b> only prints a summary of the header information found in the input file and then exits.  </dd> 
+<dt><b>-plane</b><i> number</i></dt> 
+<dd>If the input contains multiple bitplanes, then extract only the specified single plane as a PBM file. The first plane has number 0.    </dd>
+</dl> <h2>STANDARDS</h2>
+<p>This program implements the JBIG image coding algorithm as specified in ISO/IEC 11544:1993 and ITU-T T.82(1993).</p>
+ <h2>AUTHOR</h2>
+<p><b>jbigtopnm</b> is based on the JBIG library by Markus Kuhn, part of his <a href="http://www.cl.cam.ac.uk/~mgk25/jbigkit/"><b>JBIG-KIT</b> package</a> . The <b>jbgtopbm</b> program is part of the <b>JBIG-KIT</b> package.</p>
+<p><b>jbigtopnm</b> is part of the Netpbm package of graphics tools.</p>
+ <h2>SEE ALSO</h2>
+<p><b>pnm</b>(1), <b><a href="/docs/linux/man/1-pnmtojbig/">pnmtojbig</a></b>(1)</p>
+ <h2>LICENSE</h2>
+<p>There was at one time concern about the need for patent licenses to use <b>jbigtopnm</b>, but any relevant patents expired by 2012.</p> <h2>DOCUMENT SOURCE</h2>
+<p>This manual page was generated by the Netpbm tool 'makeman' from HTML source. The master documentation is at</p>
+<dl> 
+ 
+<dd><b>http://netpbm.sourceforge.net/doc/jbigtopnm.html</b></dd>
 </dl>
-<h2>STANDARDS</h2>
-<p> This program implements the JBIG image coding algorithm as specified in ISO/IEC 11544:1993 and ITU-T T.82(1993). </p>
-<h2>AUTHOR</h2>
-<p> <code>jbigtopnm</code> is based on the JBIG library by Markus Kuhn, part of his <code>JBIG-KIT</code> package . The <code>jbgtopbm</code> program is part of the <code>JBIG-KIT</code> package. </p>
-<p> <code>jbigtopnm</code> is part of the Netpbm package of graphics tools. </p>
-<h2>SEE ALSO</h2>
-<p> <code>pnm</code>(1) , <code><a href="/docs/linux/man/1-pnmtojbig/">pnmtojbig</a></code>(1) </p>
-<h2>LICENSE</h2>
-<p> If you use <code>jbigtopnm</code>, you are using various patents, particularly on its arithmetic encoding method, and in all probability you do not have a license from the patent owners to do so. </p>

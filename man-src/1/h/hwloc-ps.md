@@ -8,53 +8,82 @@ url: "/docs/linux/man/1-hwloc-ps/"
 description: "hwloc-ps – List currently-running processes or threads that are bound"
 ---
 
-<p> hwloc-ps &#8211; List currently-running processes or threads that are bound</p>
-<h2>SYNOPSIS</h2>
-<p> <code>hwloc-ps</code> [<i>options</i>]</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-a</code></dt>
-<dd> list all processes, even those that are not bound to any specific part of the machine.</dd>
-<dt><code>-p</code> <code>--physical</code></dt>
-<dd> report OS/physical indexes instead of logical indexes</dd>
-<dt><code>-l</code> <code>--logical</code></dt>
-<dd> report logical indexes instead of physical/OS indexes (default)</dd>
-<dt><code>-c</code> <code>--cpuset</code></dt>
-<dd> show process bindings as cpusets instead of objects.</dd>
-<dt><code>-t</code> <code>--threads</code></dt>
-<dd> show threads inside processes. If <code>-a</code> is given as well, list all threads within each process. Otherwise, show all threads inside each process where at least one thread is bound.</dd>
-<dt><code>-e</code> <code>--get-last-cpu-location</code></dt>
-<dd> Report the last processors where the process/thread ran. Note that the result may already be outdated when reported since the operating system may move the tasks to other processors at any time according to the binding.</dd>
-<dt><code>--whole-system</code></dt>
-<dd> Do not consider administration limitations.</dd>
-<dt><code>--pid-cmd &lt;cmd&gt;</code></dt>
-<dd> Append the output of the given command to each PID line. For each displayed process ID, execute the command <i>&lt;cmd&gt; &lt;pid&gt;</i> and append <code>the first line</code> of its output to the regular hwloc-ps line.</dd></dl>
-<h2>DESCRIPTION</h2>
-<p> By default, hwloc-ps lists only those currently-running processes that are bound. If <code>-t</code> is given, processes that are not bound but contain at least one bound thread are also displayed, as well as all their threads. </p>
-<p> hwloc-ps displays process identifier, command-line and binding. The binding may be reported as objects or cpusets. </p>
-<p> By default, process bindings are restricted to the currently available topology. If some processes are bound to processors that are not available to the current process, they are ignored unless <code>--whole-system</code> is given. </p>
-<p> The output is a plain list. If you wish to annotate the hierarchical topology with processes so as to see how they are actual distributed on the machine, you might want to use lstopo --ps instead (which also only shows processes that are bound). </p>
-<p> The <i>-a</i> switch can be used to show <i>all</i> processes, if desired.</p>
-<h2>EXAMPLES</h2>
-<p> If a process is bound, it appears in the default output: </p>
-<p>&nbsp;$&nbsp;utils/hwloc-ps<br/>
-&nbsp;4759<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Core:0<tt>&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>myprogram</p>
-<p> If a process is not bound but 3 of his 4 threads are bound, it only appears in the thread-aware output: </p>
-<p>&nbsp;$&nbsp;utils/hwloc-ps </p>
-<p>&nbsp;$&nbsp;utils/hwloc-ps -t<br/>
-&nbsp;4759<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Machine:0<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>myprogram</p>
-<p>&nbsp;&nbsp;4759<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Machine:0</p>
-<p>&nbsp;&nbsp;4761<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>PU:0</p>
-<p>&nbsp;&nbsp;4762<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>PU:2</p>
-<p>&nbsp;&nbsp;4765<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>PU:1</p>
-<p> To display the binding of already running MPI processes (launched by Open MPI) and append their MPI rank (in MPI_COMM_WORLD) to each line: </p>
-<p>&nbsp;$&nbsp;utils/hwloc-ps --pid-cmd myscript<br/>
-&nbsp;29093<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>L1dCache:0<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>myprogram<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>OMPI_COMM_WORLD_RANK=0</p>
-<p>&nbsp;29094<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>L1dCache:2<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>myprogram<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>OMPI_COMM_WORLD_RANK=1</p>
-<p>&nbsp;29095<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>L1dCache:1<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>myprogram<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>OMPI_COMM_WORLD_RANK=2</p>
-<p>&nbsp;29096<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>L1dCache:3<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>myprogram<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>OMPI_COMM_WORLD_RANK=3</p>
-<p> where <code>myscript</code> is a bash script doing: </p>
-<p>&nbsp;#!/bin/sh<br/>
-&nbsp;cat&nbsp;/proc/$1/environ 2&gt;/dev/null | xargs --null --max-args=1 echo | grep OMPI_COMM_WORLD_RANK </p>
-<h2>SEE ALSO</h2>
-<p> <a href="/docs/linux/man/7-hwloc/">hwloc</a>(7), lstopo(1), <a href="/docs/linux/man/1-hwloc-calc/">hwloc-calc</a>(1), <a href="/docs/linux/man/1-hwloc-distrib/">hwloc-distrib</a>(1) </p>
+<p>hwloc-ps – List currently-running processes or threads that are bound</p> <h2>SYNOPSIS</h2>
+<pre><code>hwloc-ps [options]</code></pre><h2>OPTIONS</h2>
+<dl> 
+<dt><b>-a</b></dt> 
+<dd>List all processes, even those that are not bound to any specific part of the machine.</dd> 
+<dt><b>--pid &lt;pid&gt;</b></dt> 
+<dd>Only show process of PID <i>&lt;pid&gt;</i>, even if it is not bound to any specific part of the machine.</dd> 
+<dt><b>--children-of-pid &lt;pid&gt;</b></dt> 
+<dd>Only show process of PID <i>&lt;pid&gt;</i> and its hierarchy of children, even if they are not bound to any specific part of the machine.</dd> 
+<dt><b>--name &lt;name&gt;</b></dt> 
+<dd>Only show processes whose name contains <i>&lt;name&gt;</i>, even if they are not bound to any specific part of the machine. This is not supported on all operating systems.</dd> 
+<dt><b>--uid &lt;uid&gt;</b></dt> 
+<dd>Only show processes of the user whose UID is <i>&lt;uid&gt;</i>, or processes of all users if <i>all</i> is given. By default, only processes of the current user are displayed. This is currently only supported on Linux.</dd> 
+<dt><b>-p</b> <b>--physical</b></dt> 
+<dd>Report OS/physical indexes instead of logical indexes</dd> 
+<dt><b>-l</b> <b>--logical</b></dt> 
+<dd>Report logical indexes instead of physical/OS indexes (default)</dd> 
+<dt><b>-c</b> <b>--cpuset</b></dt> 
+<dd>Show process bindings as cpusets instead of objects.</dd> 
+<dt><b>-t</b> <b>--threads</b></dt> 
+<dd>Show threads inside processes. If <b>-a</b> is given as well, list all threads within each process. Otherwise, show all threads inside each process where at least one thread is bound. This is currently only supported on Linux.</dd> 
+<dt><b>--single-ancestor</b></dt> 
+<dd>When the object is bound to different objects, report their common ancestor (even if it may be larger than the actual binding).</dd> 
+<dt><b>-e</b> <b>--get-last-cpu-location</b></dt> 
+<dd>Report the last processors where the process/thread ran. Note that the result may already be outdated when reported since the operating system may move the tasks to other processors at any time according to the binding.</dd> 
+<dt><b>--disallowed</b></dt> 
+<dd>Include objects disallowed by administrative limitations.</dd> 
+<dt><b>--pid-cmd &lt;cmd&gt;</b></dt> 
+<dd>Append the output of the given command to each PID line. For each displayed process ID, execute the command <i>&lt;cmd&gt; &lt;pid&gt;</i> and append <b>the first line</b> of its output to the regular hwloc-ps line.</dd> 
+<dt><b>--pid-cmd env=&lt;name&gt;</b></dt> 
+<dd>On Linux, try to read the value of environment variable <i>name</i> in each process and display it at the end of the line.</dd> 
+<dt><b>--pid-cmd mpirank</b></dt> 
+<dd>On Linux, try to find the process MPI rank (by querying some widespread environment variables) and display it at the end of the line.  </dd> 
+<dt><b>--lstopo-misc</b> &lt;file&gt;</dt> 
+<dd>Output a file that may be given to <b>lstopo --misc-from</b> for displaying processes/threads as Misc objects. See EXAMPLES below.</dd> 
+<dt><b>--json-server</b></dt> 
+<dd>Run the tool as a JSON server that waits for other process' requests on a port and sends back binding information. See contrib/hwloc-ps.www/ for details.</dd> 
+<dt><b>--json-port &lt;port&gt;</b></dt> 
+<dd>Use the given port number instead of the default 8888.</dd> 
+<dt><b>-v</b> <b>--verbose</b></dt> 
+<dd>Increase verbosity of the JSON server.</dd> 
+<dt><b>--short-name</b></dt> 
+<dd>Show only the process short name instead of the path.</dd> 
+<dt><b>--version</b></dt> 
+<dd>Report version and exit.</dd> 
+<dt><b>-h</b> <b>--help</b></dt> 
+<dd>Display help message and exit.</dd>
+</dl> <h2>DESCRIPTION</h2>
+<p>By default, hwloc-ps lists only those currently-running processes that are bound. If <b>-t</b> is given, processes that are not bound but contain at least one bound thread are also displayed, as well as all their threads.</p>
+<p>hwloc-ps displays process identifier, command-line and binding. The binding may be reported as objects or cpusets.</p>
+<p>By default, process bindings are restricted to the currently available topology. If some processes are bound to processors that are not available to the current process, they are ignored unless <b>--disallowed</b> is given.</p>
+<p>The output is a plain list. If you wish to annotate the hierarchical topology with processes so as to see how they are actual distributed on the machine, you might want to use lstopo --ps instead (which also only shows processes that are bound).</p>
+<p>The <i>-a</i> switch can be used to show <i>all</i> processes, if desired.</p> <h2>EXAMPLES</h2>
+<p>If a process is bound, it appears in the default output:</p>
+<p> <br/> $ hwloc-ps <br/> 4759	Core:0		myprogram</p>
+<p>If a process is bound on two cores of a larger package, the output will show these cores. Option --single-ancestor will rather return the package even if it is actually larger than the binding here (the process is not bound to Core:0 of Package:0):</p>
+<p> <br/> $ hwloc-ps <br/> 4863 Core:1 Core:2 myprogram <br/> $ hwloc-ps --single-ancestor <br/> 4863 Package:0 myprogram</p>
+<p>If a process is not bound but 3 of his 4 threads are bound, it only appears in the thread-aware output (or if explicitly selected):</p>
+<p> <br/> $ hwloc-ps</p>
+<p> <br/> $ hwloc-ps -t <br/> 4759	Machine:0		myprogram <br/> 4759	Machine:0 <br/> 4761	PU:0 <br/> 4762	PU:2 <br/> 4765	PU:1</p>
+<p> <br/> $ hwloc-ps --pid 4759 <br/> 4759	Machine:0		myprogram</p>
+ <h2>Example with lstopo integration</h2>
+<p>The output may be a file that lstopo uses for adding Misc objects (more flexible version of lstopo --top):</p>
+<p> <br/> $ hwloc-ps --misc-from foo <br/> $ cat foo <br/> name=12444 myprogram <br/> cpuset=0x000000f0 <br/> subtype=Process</p>
+<p> <br/> name=12444 mythread1 <br/> cpuset=0x00000050 <br/> subtype=Thread</p>
+<p> <br/> name=12444 mythread2 <br/> cpuset=0x000000a0 <br/> subtype=Thread</p>
+<p>This may be directly given to lstopo:</p>
+<p> <br/> $ hwloc-ps --misc-from - | lstopo --misc-from -</p>
+ <h2>Examples with MPI processes</h2>
+<p>On Linux, hwloc-ps may also display some process specific environment variable at the end of the line. This is for instance useful for identify MPI ranks among processes:</p>
+<p> <br/> $ hwloc-ps --pid-cmd env=OMPI_COMM_WORLD_RANK <br/> 29093	PU:0	myprogram	OMPI_COMM_WORLD_RANK=0 <br/> 29094	PU:2	myprogram	OMPI_COMM_WORLD_RANK=1 <br/> 29095	PU:1	myprogram	OMPI_COMM_WORLD_RANK=2 <br/> 29096	PU:3	myprogram	OMPI_COMM_WORLD_RANK=3</p>
+<p>Some widespread MPI specific environment variables (OMPI_COMM_WORLD_RANK, PMIX_RANK, PMI_RANK and SLURM_PROCID) are actually directly recognized by hwloc-ps when requesting the <i>mpirank</i> command:</p>
+<p> <br/> $ hwloc-ps --pid-cmd mpirank <br/> 29093	PU:0	myprogram	PMIX_RANK=0 <br/> 29094	PU:2	myprogram	PMIX_RANK=1 <br/> 29095	PU:1	myprogram	PMIX_RANK=2 <br/> 29096	PU:3	myprogram	PMIX_RANK=3</p>
+<p>Beside reading environment variables, hwloc-ps may also append the output of a custom program. Again, for reading the Open MPI process rank:</p>
+<p> <br/> $ hwloc-ps --pid-cmd myscript <br/> 29093	PU:0	myprogram	OMPI_COMM_WORLD_RANK=0 <br/> 29094	PU:2	myprogram	OMPI_COMM_WORLD_RANK=1 <br/> 29095	PU:1	myprogram	OMPI_COMM_WORLD_RANK=2 <br/> 29096	PU:3	myprogram	OMPI_COMM_WORLD_RANK=3</p>
+<p>where <b>myscript</b> is a shell script doing:</p>
+<p> <br/> #!/bin/sh <br/> cat /proc/$1/environ 2&gt;/dev/null | xargs --null --max-args=1 echo | grep OMPI_COMM_WORLD_RANK</p>
+ <h2>SEE ALSO</h2>
+<p><a href="/docs/linux/man/7-hwloc/">hwloc</a>(7), lstopo(1), <a href="/docs/linux/man/1-hwloc-calc/">hwloc-calc</a>(1), <a href="/docs/linux/man/1-hwloc-distrib/">hwloc-distrib</a>(1), and hwloc-ps.www/README</p>

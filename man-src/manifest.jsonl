@@ -5467,7 +5467,7 @@
 {"id": 296510, "section": "1", "name": "hwloc-distrib", "url": "/docs/linux/man/1-hwloc-distrib/", "title": "hwloc-distrib(1)", "description": "hwloc-distrib – Build a number of cpu masks distributed on the system"}
 {"id": 296511, "section": "1", "name": "hwloc-dump-hwdata", "url": "/docs/linux/man/1-hwloc-dump-hwdata/", "title": "hwloc-dump-hwdata(1)", "description": "hwloc-dump-hwdata – Dump topology and locality information from hardware tables"}
 {"id": 296512, "section": "1", "name": "hwloc-gather-topology", "url": "/docs/linux/man/1-hwloc-gather-topology/", "title": "hwloc-gather-topology(1)", "description": "hwloc-gather-topology – Saves the relevant Linux and x86 topology files and the lstopo textual and XML outputs for later (possibly offline) usage"}
-{"id": 296513, "section": "1", "name": "hwloc-info", "url": "/docs/linux/man/1-hwloc-info/", "title": "hwloc-info(1)", "description": "hwloc-info – Show some information about some objects or about a topology"}
+{"id": 296513, "section": "1", "name": "hwloc-info", "url": "/docs/linux/man/1-hwloc-info/", "title": "hwloc-info(1)", "description": "hwloc-info – Show some information about some objects, a topology or supported features"}
 {"id": 296514, "section": "1", "name": "hwloc-patch", "url": "/docs/linux/man/1-hwloc-patch/", "title": "hwloc-patch(1)", "description": "hwloc-patch – Apply a topology difference to an existing XML topology"}
 {"id": 296515, "section": "1", "name": "hwloc-ps", "url": "/docs/linux/man/1-hwloc-ps/", "title": "hwloc-ps(1)", "description": "hwloc-ps – List currently-running processes or threads that are bound"}
 {"id": 296516, "section": "1", "name": "hydra", "url": "/docs/linux/man/1-hydra/", "title": "hydra(1)", "description": "hydra – a very fast network logon cracker which support many different services"}
@@ -5592,7 +5592,7 @@
 {"id": 296635, "section": "1", "name": "icns2png", "url": "/docs/linux/man/1-icns2png/", "title": "icns2png(1)", "description": "icns2png – convert Mac OS icns files to png images"}
 {"id": 296636, "section": "1", "name": "ico", "url": "/docs/linux/man/1-ico/", "title": "ico(1)", "description": "ico – animate an icosahedron or other polyhedron"}
 {"id": 296637, "section": "1", "name": "icontainer2icns", "url": "/docs/linux/man/1-icontainer2icns/", "title": "icontainer2icns(1)", "description": "icontainer2icns – extract icns files from icontainers"}
-{"id": 296638, "section": "1", "name": "icontopbm", "url": "/docs/linux/man/1-icontopbm/", "title": "icontopbm(1)", "description": "icontopbm – convert a Sun icon into a portable bitmap"}
+{"id": 296638, "section": "1", "name": "icontopbm", "url": "/docs/linux/man/1-icontopbm/", "title": "icontopbm(1)", "description": "icontopbm – replaced by sunicontopnm"}
 {"id": 296639, "section": "1", "name": "iconv", "url": "/docs/linux/man/1-iconv/", "title": "iconv(1)", "description": "iconv – convert text from one character encoding to another"}
 {"id": 296640, "section": "1", "name": "icotool", "url": "/docs/linux/man/1-icotool/", "title": "icotool(1)", "description": "icotool – Convert and create Win32 icon and cursor files"}
 {"id": 296641, "section": "1", "name": "icp-slam", "url": "/docs/linux/man/1-icp-slam/", "title": "icp-slam(1)", "description": "icp-slam – SLAM method using scan matching"}
@@ -5665,7 +5665,7 @@
 {"id": 296708, "section": "1", "name": "ikiwiki-update-wikilist", "url": "/docs/linux/man/1-ikiwiki-update-wikilist/", "title": "ikiwiki-update-wikilist(1)", "description": ""}
 {"id": 296709, "section": "1", "name": "ikiwiki", "url": "/docs/linux/man/1-ikiwiki/", "title": "ikiwiki(1)", "description": ""}
 {"id": 296710, "section": "1", "name": "ilasm", "url": "/docs/linux/man/1-ilasm/", "title": "ilasm(1)", "description": "ilasm, ilasm2 – Mono IL assembler"}
-{"id": 296711, "section": "1", "name": "ilbmtoppm", "url": "/docs/linux/man/1-ilbmtoppm/", "title": "ilbmtoppm(1)", "description": "ilbmtoppm – convert an ILBM file into a portable pixmap"}
+{"id": 296711, "section": "1", "name": "ilbmtoppm", "url": "/docs/linux/man/1-ilbmtoppm/", "title": "ilbmtoppm(1)", "description": "ilbmtoppm – convert an ILBM file into a PPM image"}
 {"id": 296712, "section": "1", "name": "ils", "url": "/docs/linux/man/1-ils/", "title": "ils(1)", "description": "ils – List inode information"}
 {"id": 296713, "section": "1", "name": "im-chooser", "url": "/docs/linux/man/1-im-chooser/", "title": "im-chooser(1)", "description": "im-chooser – GUI Application to switch Input Method"}
 {"id": 296714, "section": "1", "name": "im-launch", "url": "/docs/linux/man/1-im-launch/", "title": "im-launch(1)", "description": "im-launch – launch input method and execute session program"}
@@ -5688,7 +5688,7 @@
 {"id": 296731, "section": "1", "name": "imginfo", "url": "/docs/linux/man/1-imginfo/", "title": "imginfo(1)", "description": "imginfo – Image information utility"}
 {"id": 296732, "section": "1", "name": "imgsc", "url": "/docs/linux/man/1-imgsc/", "title": "imgsc(1)", "description": "imgsc – Find HST GSC stars in FITS or IRAF image files"}
 {"id": 296733, "section": "1", "name": "imgsize", "url": "/docs/linux/man/1-imgsize/", "title": "imgsize(1)", "description": "imgsize – read the dimensions of an image in several popular formats"}
-{"id": 296734, "section": "1", "name": "imgtoppm", "url": "/docs/linux/man/1-imgtoppm/", "title": "imgtoppm(1)", "description": "imgtoppm – convert an Img-whatnot file into a portable pixmap"}
+{"id": 296734, "section": "1", "name": "imgtoppm", "url": "/docs/linux/man/1-imgtoppm/", "title": "imgtoppm(1)", "description": "imgtoppm – convert an Img-whatnot file into a PPM image"}
 {"id": 296735, "section": "1", "name": "imhead", "url": "/docs/linux/man/1-imhead/", "title": "imhead(1)", "description": "imhead – Print FITS or IRAF image header"}
 {"id": 296736, "section": "1", "name": "imlib-config", "url": "/docs/linux/man/1-imlib-config/", "title": "imlib-config(1)", "description": "imlib-config – Display Imlib and GDK-Imlib Library Configuration"}
 {"id": 296737, "section": "1", "name": "imlib_config", "url": "/docs/linux/man/1-imlib_config/", "title": "imlib_config(1)", "description": "imlib_config – Imlib Configuration Editor"}
@@ -5720,7 +5720,7 @@
 {"id": 296763, "section": "1", "name": "indent", "url": "/docs/linux/man/1-indent/", "title": "indent(1)", "description": "indent – changes the appearance of a C program by inserting or deleting whitespace."}
 {"id": 296764, "section": "1", "name": "indexdump", "url": "/docs/linux/man/1-indexdump/", "title": "indexdump(1)", "description": ""}
 {"id": 296765, "section": "1", "name": "indexmaker", "url": "/docs/linux/man/1-indexmaker/", "title": "indexmaker(1)", "description": "indexmaker – Creates index files for mrtg web sites (mrtg-2.17.4)"}
-{"id": 296766, "section": "1", "name": "indxbib", "url": "/docs/linux/man/1-indxbib/", "title": "indxbib(1)", "description": "indxbib – make inverted index for bibliographic databases"}
+{"id": 296766, "section": "1", "name": "indxbib", "url": "/docs/linux/man/1-indxbib/", "title": "indxbib(1)", "description": "indxbib – make inverted index of bibliographic databases"}
 {"id": 296767, "section": "1", "name": "inetutils-dnsdomainname", "url": "/docs/linux/man/1-inetutils-dnsdomainname/", "title": "inetutils-dnsdomainname(1)", "description": "dnsdomainname – show DNS domain name"}
 {"id": 296768, "section": "1", "name": "inetutils-hostname", "url": "/docs/linux/man/1-inetutils-hostname/", "title": "inetutils-hostname(1)", "description": "hostname – show or set the system host name"}
 {"id": 296769, "section": "1", "name": "inetutils-ifconfig", "url": "/docs/linux/man/1-inetutils-ifconfig/", "title": "inetutils-ifconfig(1)", "description": "ifconfig – configure network interfaces"}
@@ -6135,7 +6135,7 @@
 {"id": 297178, "section": "1", "name": "jpegicc", "url": "/docs/linux/man/1-jpegicc/", "title": "jpegicc(1)", "description": "jpegicc – little cms ICC profile applier for JPEG."}
 {"id": 297179, "section": "1", "name": "jpeginfo", "url": "/docs/linux/man/1-jpeginfo/", "title": "jpeginfo(1)", "description": "jpeginfo – prints information and tests integrity of JPEG/JFIF files."}
 {"id": 297180, "section": "1", "name": "jpegoptim", "url": "/docs/linux/man/1-jpegoptim/", "title": "jpegoptim(1)", "description": "jpegoptim – utility to optimize/compress JPEG/JFIF files."}
-{"id": 297181, "section": "1", "name": "jpegtopnm", "url": "/docs/linux/man/1-jpegtopnm/", "title": "jpegtopnm(1)", "description": "jpegtopnm – convert JPEG/JFIF file to portable pixmap or graymap"}
+{"id": 297181, "section": "1", "name": "jpegtopnm", "url": "/docs/linux/man/1-jpegtopnm/", "title": "jpegtopnm(1)", "description": "jpegtopnm – convert JPEG/JFIF file to PPM or PGM image"}
 {"id": 297182, "section": "1", "name": "jpegtran", "url": "/docs/linux/man/1-jpegtran/", "title": "jpegtran(1)", "description": "jpegtran – lossless transformation of JPEG files"}
 {"id": 297183, "section": "1", "name": "jpgicc", "url": "/docs/linux/man/1-jpgicc/", "title": "jpgicc(1)", "description": "jpgicc – little cms ICC profile applier for JPEG."}
 {"id": 297184, "section": "1", "name": "jpgicc2", "url": "/docs/linux/man/1-jpgicc2/", "title": "jpgicc2(1)", "description": "jpegicc – little cms ICC profile applier for JPEG."}
@@ -6525,7 +6525,7 @@
 {"id": 297570, "section": "1", "name": "ldo65", "url": "/docs/linux/man/1-ldo65/", "title": "ldo65(1)", "description": "ldo65 – linker for o65 object files"}
 {"id": 297571, "section": "1", "name": "ldrdf", "url": "/docs/linux/man/1-ldrdf/", "title": "ldrdf(1)", "description": "ldrdf – link RDOFF objects and libraries produced by rdflib(1)"}
 {"id": 297572, "section": "1", "name": "leaf", "url": "/docs/linux/man/1-leaf/", "title": "leaf(1)", "description": "leaf – Lightweight Editor of Ascii(and more) Files"}
-{"id": 297573, "section": "1", "name": "leaftoppm", "url": "/docs/linux/man/1-leaftoppm/", "title": "leaftoppm(1)", "description": "leaftoppm – convert Interleaf image format to a portable anymap"}
+{"id": 297573, "section": "1", "name": "leaftoppm", "url": "/docs/linux/man/1-leaftoppm/", "title": "leaftoppm(1)", "description": "leaftoppm – convert Interleaf image format to PPM image"}
 {"id": 297574, "section": "1", "name": "ledger", "url": "/docs/linux/man/1-ledger/", "title": "ledger(1)", "description": "ledger – Command-line, double-entry account reporting tool"}
 {"id": 297575, "section": "1", "name": "lefty", "url": "/docs/linux/man/1-lefty/", "title": "lefty(1)", "description": "lefty – A Programmable Graphics Editor"}
 {"id": 297576, "section": "1", "name": "lessecho", "url": "/docs/linux/man/1-lessecho/", "title": "lessecho(1)", "description": "lessecho – expand metacharacters"}
@@ -6601,7 +6601,7 @@
 {"id": 297646, "section": "1", "name": "lirc-lsplugins", "url": "/docs/linux/man/1-lirc-lsplugins/", "title": "lirc-lsplugins(1)", "description": "lirc-lsplugins – print dynamic modules info"}
 {"id": 297647, "section": "1", "name": "lirc-lsremotes", "url": "/docs/linux/man/1-lirc-lsremotes/", "title": "lirc-lsremotes(1)", "description": "lirc-lsremotes – parse lirc configuration files."}
 {"id": 297648, "section": "1", "name": "lircrcd", "url": "/docs/linux/man/1-lircrcd/", "title": "lircrcd(1)", "description": "lircrcd – daemon to handle consistent .lircrc state among client applications"}
-{"id": 297649, "section": "1", "name": "lispmtopgm", "url": "/docs/linux/man/1-lispmtopgm/", "title": "lispmtopgm(1)", "description": "lispmtopgm – convert a Lisp Machine bitmap file into pgm format"}
+{"id": 297649, "section": "1", "name": "lispmtopgm", "url": "/docs/linux/man/1-lispmtopgm/", "title": "lispmtopgm(1)", "description": "lispmtopgm – convert a Lisp Machine bitmap file to PGM"}
 {"id": 297650, "section": "1", "name": "list_audio_tracks", "url": "/docs/linux/man/1-list_audio_tracks/", "title": "list_audio_tracks(1)", "description": "list_audio_tracks is an alias for icedax."}
 {"id": 297651, "section": "1", "name": "listbasic", "url": "/docs/linux/man/1-listbasic/", "title": "listbasic(1)", "description": "listbasic – Extract the BASIC from a ZX Spectrum file"}
 {"id": 297652, "section": "1", "name": "listres", "url": "/docs/linux/man/1-listres/", "title": "listres(1)", "description": "listres – list resources in widgets"}
@@ -6724,7 +6724,7 @@
 {"id": 297769, "section": "1", "name": "loimpress", "url": "/docs/linux/man/1-loimpress/", "title": "loimpress(1)", "description": "libreoffice – LibreOffice office suite"}
 {"id": 297770, "section": "1", "name": "lomath", "url": "/docs/linux/man/1-lomath/", "title": "lomath(1)", "description": "libreoffice – LibreOffice office suite"}
 {"id": 297771, "section": "1", "name": "look", "url": "/docs/linux/man/1-look/", "title": "look(1)", "description": "look – display lines beginning with a given string"}
-{"id": 297772, "section": "1", "name": "lookbib", "url": "/docs/linux/man/1-lookbib/", "title": "lookbib(1)", "description": "lookbib – search bibliographic databases"}
+{"id": 297772, "section": "1", "name": "lookbib", "url": "/docs/linux/man/1-lookbib/", "title": "lookbib(1)", "description": "lookbib – search bibliographic databases interactively"}
 {"id": 297773, "section": "1", "name": "loose-envify", "url": "/docs/linux/man/1-loose-envify/", "title": "loose-envify(1)", "description": "loose-envify – replace Node.js environment variables with plain strings"}
 {"id": 297774, "section": "1", "name": "lorax", "url": "/docs/linux/man/1-lorax/", "title": "lorax(1)", "description": "lorax – Create installer boot iso"}
 {"id": 297775, "section": "1", "name": "lorder", "url": "/docs/linux/man/1-lorder/", "title": "lorder(1)", "description": "lorder – list dependencies for object files"}
@@ -6755,11 +6755,11 @@
 {"id": 297800, "section": "1", "name": "lpstat", "url": "/docs/linux/man/1-lpstat/", "title": "lpstat(1)", "description": "lpstat – print cups status information"}
 {"id": 297801, "section": "1", "name": "lrfviewer", "url": "/docs/linux/man/1-lrfviewer/", "title": "lrfviewer(1)", "description": "lrfviewer – view LRF ebook"}
 {"id": 297802, "section": "1", "name": "lrs", "url": "/docs/linux/man/1-lrs/", "title": "lrs(1)", "description": ""}
-{"id": 297803, "section": "1", "name": "lrunzip", "url": "/docs/linux/man/1-lrunzip/", "title": "lrunzip(1)", "description": ""}
-{"id": 297804, "section": "1", "name": "lrzcat", "url": "/docs/linux/man/1-lrzcat/", "title": "lrzcat(1)", "description": ""}
+{"id": 297803, "section": "1", "name": "lrunzip", "url": "/docs/linux/man/1-lrunzip/", "title": "lrunzip(1)", "description": "lrunzip – Uncompress LRZ files"}
+{"id": 297804, "section": "1", "name": "lrzcat", "url": "/docs/linux/man/1-lrzcat/", "title": "lrzcat(1)", "description": "lrzcat – Uncompress LRZ files to STDOUT"}
 {"id": 297806, "section": "1", "name": "lrzip", "url": "/docs/linux/man/1-lrzip/", "title": "lrzip(1)", "description": "lrzip – a large-file compression program"}
-{"id": 297807, "section": "1", "name": "lrztar", "url": "/docs/linux/man/1-lrztar/", "title": "lrztar(1)", "description": ""}
-{"id": 297808, "section": "1", "name": "lrzuntar", "url": "/docs/linux/man/1-lrzuntar/", "title": "lrzuntar(1)", "description": ""}
+{"id": 297807, "section": "1", "name": "lrztar", "url": "/docs/linux/man/1-lrztar/", "title": "lrztar(1)", "description": "lrztar – Directory wrapper for lrzip"}
+{"id": 297808, "section": "1", "name": "lrzuntar", "url": "/docs/linux/man/1-lrzuntar/", "title": "lrzuntar(1)", "description": "lrzuntar – Extract whole tarball from .tar.lrz files"}
 {"id": 297809, "section": "1", "name": "lsar", "url": "/docs/linux/man/1-lsar/", "title": "lsar(1)", "description": "lsar – list archive file contents"}
 {"id": 297810, "section": "1", "name": "lsattr", "url": "/docs/linux/man/1-lsattr/", "title": "lsattr(1)", "description": "lsattr – list file attributes on a Linux second extended file system"}
 {"id": 297811, "section": "1", "name": "lsb_release", "url": "/docs/linux/man/1-lsb_release/", "title": "lsb_release(1)", "description": "lsb_release – print distribution-specific information (minimal implementation)."}
@@ -6869,10 +6869,10 @@
 {"id": 297917, "section": "1", "name": "lyx", "url": "/docs/linux/man/1-lyx/", "title": "lyx(1)", "description": "LyX – A Document Processor"}
 {"id": 297918, "section": "1", "name": "lyxclient", "url": "/docs/linux/man/1-lyxclient/", "title": "lyxclient(1)", "description": "lyxclient – send commands to a running LyX editor"}
 {"id": 297919, "section": "1", "name": "lz", "url": "/docs/linux/man/1-lz/", "title": "lz(1)", "description": "lz – gunzips and shows a listing of a gzip'd tar'd archive"}
-{"id": 297920, "section": "1", "name": "lz4", "url": "/docs/linux/man/1-lz4/", "title": "lz4(1)", "description": "lz4 – lz4, unlz4, lz4cat – Compress or decompress .lz4 files"}
+{"id": 297920, "section": "1", "name": "lz4", "url": "/docs/linux/man/1-lz4/", "title": "lz4(1)", "description": "lz4 – lz4, unlz4, lz4cat - Compress or decompress .lz4 files"}
 {"id": 297921, "section": "1", "name": "lz4_decompress", "url": "/docs/linux/man/1-lz4_decompress/", "title": "lz4_decompress(1)", "description": "lz4_decompress – decompress mysqlpump LZ4-compressed output"}
-{"id": 297922, "section": "1", "name": "lz4c", "url": "/docs/linux/man/1-lz4c/", "title": "lz4c(1)", "description": "lz4 – lz4, unlz4, lz4cat – Compress or decompress .lz4 files"}
-{"id": 297923, "section": "1", "name": "lz4cat", "url": "/docs/linux/man/1-lz4cat/", "title": "lz4cat(1)", "description": "lz4 – lz4, unlz4, lz4cat – Compress or decompress .lz4 files"}
+{"id": 297922, "section": "1", "name": "lz4c", "url": "/docs/linux/man/1-lz4c/", "title": "lz4c(1)", "description": "lz4 – lz4, unlz4, lz4cat - Compress or decompress .lz4 files"}
+{"id": 297923, "section": "1", "name": "lz4cat", "url": "/docs/linux/man/1-lz4cat/", "title": "lz4cat(1)", "description": "lz4 – lz4, unlz4, lz4cat - Compress or decompress .lz4 files"}
 {"id": 297924, "section": "1", "name": "lzcat", "url": "/docs/linux/man/1-lzcat/", "title": "lzcat(1)", "description": "xz, unxz, xzcat, lzma, unlzma, lzcat – Compress or decompress .xz and .lzma files"}
 {"id": 297925, "section": "1", "name": "lzcmp", "url": "/docs/linux/man/1-lzcmp/", "title": "lzcmp(1)", "description": "xzcmp, xzdiff, lzcmp, lzdiff – compare compressed files"}
 {"id": 297926, "section": "1", "name": "lzdiff", "url": "/docs/linux/man/1-lzdiff/", "title": "lzdiff(1)", "description": "xzcmp, xzdiff, lzcmp, lzdiff – compare compressed files"}
@@ -6895,7 +6895,7 @@
 {"id": 297943, "section": "1", "name": "mace4", "url": "/docs/linux/man/1-mace4/", "title": "mace4(1)", "description": "mace4 – searches for finite countermodels of first-order statements"}
 {"id": 297944, "section": "1", "name": "machinectl", "url": "/docs/linux/man/1-machinectl/", "title": "machinectl(1)", "description": "machinectl – Control the systemd machine manager"}
 {"id": 297945, "section": "1", "name": "macpack", "url": "/docs/linux/man/1-macpack/", "title": "macpack(1)", "description": "macpack – Macintosh OS X Packager for managed gui assemblies"}
-{"id": 297946, "section": "1", "name": "macptopbm", "url": "/docs/linux/man/1-macptopbm/", "title": "macptopbm(1)", "description": "macptopbm – convert a MacPaint file into a portable bitmap"}
+{"id": 297946, "section": "1", "name": "macptopbm", "url": "/docs/linux/man/1-macptopbm/", "title": "macptopbm(1)", "description": "macptopbm – convert a MacPaint file into a PBM image"}
 {"id": 297947, "section": "1", "name": "mactime", "url": "/docs/linux/man/1-mactime/", "title": "mactime(1)", "description": "mactime – Create an ASCII time line of file activity"}
 {"id": 297948, "section": "1", "name": "madplay", "url": "/docs/linux/man/1-madplay/", "title": "madplay(1)", "description": "madplay – decode and play MPEG audio stream(s)"}
 {"id": 297949, "section": "1", "name": "mag", "url": "/docs/linux/man/1-mag/", "title": "mag(1)", "description": "mag – computes TeX fontsizes and magsteps"}
@@ -7090,7 +7090,7 @@
 {"id": 298138, "section": "1", "name": "md5sum", "url": "/docs/linux/man/1-md5sum/", "title": "md5sum(1)", "description": "md5sum – compute and check MD5 message digest"}
 {"id": 298139, "section": "1", "name": "md5sum-textutils", "url": "/docs/linux/man/1-md5sum-textutils/", "title": "md5sum-textutils(1)", "description": "md5sum – compute and check MD5 message digest"}
 {"id": 298140, "section": "1", "name": "mdassembler", "url": "/docs/linux/man/1-mdassembler/", "title": "mdassembler(1)", "description": "mdassembler – Compile documentation for use in monodoc browser"}
-{"id": 298141, "section": "1", "name": "mdatopbm", "url": "/docs/linux/man/1-mdatopbm/", "title": "mdatopbm(1)", "description": "mdatopbm – convert a Microdesign .mda or .mdp file into a portable bitmap"}
+{"id": 298141, "section": "1", "name": "mdatopbm", "url": "/docs/linux/man/1-mdatopbm/", "title": "mdatopbm(1)", "description": "mdatopbm – convert a Microdesign .mda or .mdp file into a PBM image"}
 {"id": 298142, "section": "1", "name": "mdb-array", "url": "/docs/linux/man/1-mdb-array/", "title": "mdb-array(1)", "description": "mdb-array – Export data in an MDB database table to a C array."}
 {"id": 298143, "section": "1", "name": "mdb-export", "url": "/docs/linux/man/1-mdb-export/", "title": "mdb-export(1)", "description": "mdb-export – Export data in an MDB database table to CSV format."}
 {"id": 298144, "section": "1", "name": "mdb-header", "url": "/docs/linux/man/1-mdb-header/", "title": "mdb-header(1)", "description": "mdb-header – Write header file from an MDB database"}
