@@ -8,102 +8,73 @@ url: "/docs/linux/man/1-perlembed/"
 description: "perlembed – how to embed perl in your C program"
 ---
 
-<p> perlembed - how to embed perl in your C program </p>
-<h2>DESCRIPTION</h2>
-<h3>PREAMBLE</h3>
-<p> Do you want to: </p>
-<dl>
-<dt><code>Use C from Perl?</code></dt>
-<dd> <p> Read perlxstut, perlxs, h2xs, perlguts, and perlapi. </p>
- </dd>
-<dt><code>Use a Unix program from Perl?</code></dt>
-<dd> <p> Read about back-quotes and about <code>&quot;system&quot;</code> and <code>&quot;exec&quot;</code> in perlfunc. </p>
- </dd>
-<dt><code>Use Perl from Perl?</code></dt>
-<dd> <p> Read about ``do&#8217;&#8216; in perlfunc and ``eval&#8217;&#8216; in perlfunc and ``require&#8217;&#8216; in perlfunc and ``use&#8217;&#8216; in perlfunc. </p>
- </dd>
-<dt><code>Use C from C?</code></dt>
-<dd> <p> Rethink your design. </p>
- </dd>
-<dt><code>Use Perl from C?</code></dt>
-<dd> <p> Read on... </p>
- </dd></dl>
-<h3>ROADMAP</h3>
-<dl>
-<dt>&bull;</dt>
-<dd> <p> Compiling your C program </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Adding a Perl interpreter to your C program </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Calling a Perl subroutine from your C program </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Evaluating a Perl statement from your C program </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Performing Perl pattern matches and substitutions from your C program </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Fiddling with the Perl stack from your C program </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Maintaining a persistent interpreter </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Maintaining multiple interpreter instances </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Using Perl modules, which themselves use C libraries, from your C program </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Embedding Perl under Win32 </p>
- </dd></dl>
-<h3>Compiling your C program</h3>
-<p> If you have trouble compiling the scripts in this documentation, you&#8217;re not alone. The cardinal rule: COMPILE THE PROGRAMS IN EXACTLY THE SAME WAY THAT YOUR PERL WAS COMPILED. (Sorry for yelling.) </p>
-<p> Also, every C program that uses Perl must link in the <i>perl library</i>. What&#8217;s that, you ask? Perl is itself written in C; the perl library is the collection of compiled C programs that were used to create your perl executable (<i>/usr/bin/perl</i> or equivalent). (Corollary: you can&#8217;t use Perl from your C program unless Perl has been compiled on your machine, or installed properly---that&#8217;s why you shouldn&#8217;t blithely copy Perl executables from machine to machine without also copying the <i>lib</i> directory.) </p>
-<p> When you use Perl from C, your C program will---usually--allocate, ``run&#8217;&#8216;, and deallocate a <i>PerlInterpreter</i> object, which is defined by the perl library. </p>
-<p> If your copy of Perl is recent enough to contain this documentation (version 5.002 or later), then the perl library (and <i></i><i>EXTERN</i><i>.h</i> and <i>perl.h</i>, which you&#8217;ll also need) will reside in a directory that looks like this: </p>
-<pre><code>    /usr/local/lib/perl5/your_architecture_here/CORE
-</code></pre>
-<p> or perhaps just </p>
-<pre><code>    /usr/local/lib/perl5/CORE
-</code></pre>
-<p> or maybe something like </p>
-<pre><code>    /usr/opt/perl5/CORE
-</code></pre>
-<p> Execute this statement for a hint about where to find CORE: </p>
-<pre><code>    perl -MConfig -e 'print $Config{archlib}'
-</code></pre>
-<p> Here&#8217;s how you&#8217;d compile the example in the next section, ``Adding a Perl interpreter to your C program&#8217;&#8216;, on my Linux box: </p>
-<pre><code>    % gcc -O2 -Dbool=char -DHAS_BOOL -I/usr/local/include
+<p>perlembed – how to embed perl in your C program</p> <h2>DESCRIPTION</h2> <h3>PREAMBLE</h3>
+<p>Do you want to:</p>
+<dl> 
+<dt><b>Use C from Perl?</b></dt> 
+<dd>Read perlxstut, perlxs, perlclib, h2xs, perlguts, and perlapi.</dd> 
+<dt><b>Use a Unix program from Perl?</b></dt> 
+<dd>Read about back-quotes and about &quot;system&quot; and &quot;exec&quot; in perlfunc.</dd> 
+<dt><b>Use Perl from Perl?</b></dt> 
+<dd>Read about &quot;do&quot; in perlfunc and &quot;eval&quot; in perlfunc and &quot;require&quot; in perlfunc and &quot;use&quot; in perlfunc.</dd> 
+<dt><b>Use C from C?</b></dt> 
+<dd>Rethink your design.</dd> 
+<dt><b>Use Perl from C?</b></dt> 
+<dd>Read on...</dd>
+</dl> <h3>ROADMAP</h3>
+<ul> <li>Compiling your C program</li> <li>Adding a Perl interpreter to your C program</li> <li>Calling a Perl subroutine from your C program</li> <li>Evaluating a Perl statement from your C program</li> <li>Performing Perl pattern matches and substitutions from your C program</li> <li>Fiddling with the Perl stack from your C program</li> <li>Maintaining a persistent interpreter</li> <li>Maintaining multiple interpreter instances</li> <li>Using Perl modules, which themselves use C libraries, from your C program</li> <li>Embedding Perl under Win32</li>
+</ul> <h3>Compiling your C program</h3>
+<p>If you have trouble compiling the scripts in this documentation, you're not alone. The cardinal rule: COMPILE THE PROGRAMS IN EXACTLY THE SAME WAY THAT YOUR PERL WAS COMPILED. (Sorry for yelling.)</p>
+<p>Also, every C program that uses Perl must link in the <i>perl library</i>. What's that, you ask? Perl is itself written in C; the perl library is the collection of compiled C programs that were used to create your perl executable (<i>/usr/bin/perl</i> or equivalent). (Corollary: you can't use Perl from your C program unless Perl has been compiled on your machine, or installed properly--that's why you shouldn't blithely copy Perl executables from machine to machine without also copying the <i>lib</i> directory.)</p>
+<p>When you use Perl from C, your C program will--usually--allocate, &quot;run&quot;, and deallocate a <i>PerlInterpreter</i> object, which is defined by the perl library.</p>
+<p>If your copy of Perl is recent enough to contain this documentation (version 5.002 or later), then the perl library (and <i>EXTERN.h</i> and <i>perl.h</i>, which you'll also need) will reside in a directory that looks like this:</p>
+
+<pre>    /usr/local/lib/perl5/your_architecture_here/CORE
+</pre>
+<p>or perhaps just</p>
+
+<pre>    /usr/local/lib/perl5/CORE
+</pre>
+<p>or maybe something like</p>
+
+<pre>    /usr/opt/perl5/CORE
+</pre>
+<p>Execute this statement for a hint about where to find CORE:</p>
+
+<pre>    perl -MConfig -e 'print $Config{archlib}'
+</pre>
+<p>Here's how you'd compile the example in the next section, &quot;Adding a Perl interpreter to your C program&quot;, on my Linux box:</p>
+
+<pre>    % gcc -O2 -Dbool=char -DHAS_BOOL -I/usr/local/include
     -I/usr/local/lib/perl5/i586-linux/5.003/CORE
     -L/usr/local/lib/perl5/i586-linux/5.003/CORE
     -o interp interp.c -lperl -lm
-</code></pre>
-<p> (That&#8217;s all one line.) On my DEC Alpha running old 5.003_05, the incantation is a bit different: </p>
-<pre><code>    % cc -O2 -Olimit 2900 -I/usr/local/include
+</pre>
+<p>(That's all one line.) On my DEC Alpha running old 5.003_05, the incantation is a bit different:</p>
+
+<pre>    % cc -O2 -Olimit 2900 -I/usr/local/include
     -I/usr/local/lib/perl5/alpha-dec_osf/5.00305/CORE
     -L/usr/local/lib/perl5/alpha-dec_osf/5.00305/CORE -L/usr/local/lib
     -D__LANGUAGE_C__ -D_NO_PROTO -o interp interp.c -lperl -lm
-</code></pre>
-<p> How can you figure out what to add? Assuming your Perl is post-5.001, execute a <code>&quot;perl -V&quot;</code> command and pay special attention to the ``cc&#8217;&#8216; and ``ccflags&#8217;&#8216; information. </p>
-<p> You&#8217;ll have to choose the appropriate compiler (<i>cc</i>, <i>gcc</i>, et al.) for your machine: <code>&quot;perl -MConfig -e &#8216;print $Config{cc}&#8216;&quot;</code> will tell you what to use. </p>
-<p> You&#8217;ll also have to choose the appropriate library directory (<i>/usr/local/lib/...</i>) for your machine. If your compiler complains that certain functions are undefined, or that it can&#8217;t locate <i>-lperl</i>, then you need to change the path following the <code>&quot;-L&quot;</code>. If it complains that it can&#8217;t find <i></i><i>EXTERN</i><i>.h</i> and <i>perl.h</i>, you need to change the path following the <code>&quot;-I&quot;</code>. </p>
-<p> You may have to add extra libraries as well. Which ones? Perhaps those printed by </p>
-<pre><code>   perl -MConfig -e 'print $Config{libs}'
-</code></pre>
-<p> Provided your perl binary was properly configured and installed the <code>ExtUtils::Embed</code> module will determine all of this information for you: </p>
-<pre><code>   % cc -o interp interp.c `perl -MExtUtils::Embed -e ccopts -e ldopts`
-</code></pre>
-<p> If the <code>ExtUtils::Embed</code> module isn&#8217;t part of your Perl distribution, you can retrieve it from &lt;<a rel="nofollow" href="http://www.perl.com/perl/CPAN/modules/by-module/ExtUtils/">http://www.perl.com/perl/CPAN/modules/by-module/ExtUtils/</a>&gt; (If this documentation came from your Perl distribution, then you&#8217;re running 5.004 or better and you already have it.) </p>
-<p> The <code>ExtUtils::Embed</code> kit on CPAN also contains all source code for the examples in this document, tests, additional examples and other information you may find useful.  </p>
-<h3>Adding a Perl interpreter to your C program</h3>
-<p> In a sense, perl (the C program) is a good example of embedding Perl (the language), so I&#8217;ll demonstrate embedding with <i>miniperlmain.c</i>, included in the source distribution. Here&#8217;s a bastardized, non-portable version of <i>miniperlmain.c</i> containing the essentials of embedding: </p>
-<pre><code> #include &lt;EXTERN.h&gt; /* from the Perl distribution */
- #include &lt;perl.h&gt; /* from the Perl distribution */
- static PerlInterpreter *my_perl; /*** The Perl interpreter ***/
+</pre>
+<p>How can you figure out what to add? Assuming your Perl is post-5.001, execute a &quot;perl -V&quot; command and pay special attention to the &quot;cc&quot; and &quot;ccflags&quot; information.</p>
+<p>You'll have to choose the appropriate compiler (<i>cc</i>, <i>gcc</i>, et al.) for your machine: &quot;perl -MConfig -e 'print $Config{cc}'&quot; will tell you what to use.</p>
+<p>You'll also have to choose the appropriate library directory (<i>/usr/local/lib/...</i>) for your machine. If your compiler complains that certain functions are undefined, or that it can't locate <i>-lperl</i>, then you need to change the path following the &quot;-L&quot;. If it complains that it can't find <i>EXTERN.h</i> and <i>perl.h</i>, you need to change the path following the &quot;-I&quot;.</p>
+<p>You may have to add extra libraries as well. Which ones? Perhaps those printed by</p>
+
+<pre>   perl -MConfig -e 'print $Config{libs}'
+</pre>
+<p>Provided your perl binary was properly configured and installed the <b>ExtUtils::Embed</b> module will determine all of this information for you:</p>
+
+<pre>   % cc -o interp interp.c `perl -MExtUtils::Embed -e ccopts -e ldopts`
+</pre>
+<p>If the <b>ExtUtils::Embed</b> module isn't part of your Perl distribution, you can retrieve it from &lt;https://metacpan.org/pod/ExtUtils::Embed&gt; (If this documentation came from your Perl distribution, then you're running 5.004 or better and you already have it.)</p>
+<p>The <b>ExtUtils::Embed</b> kit on CPAN also contains all source code for the examples in this document, tests, additional examples and other information you may find useful.</p> <h3>Adding a Perl interpreter to your C program</h3>
+<p>In a sense, perl (the C program) is a good example of embedding Perl (the language), so I'll demonstrate embedding with <i>miniperlmain.c</i>, included in the source distribution. Here's a bastardized, non-portable version of <i>miniperlmain.c</i> containing the essentials of embedding:</p>
+
+<pre> #include &lt;EXTERN.h&gt;               /* from the Perl distribution     */
+ #include &lt;perl.h&gt;                 /* from the Perl distribution     */
+ static PerlInterpreter *my_perl;  /***    The Perl interpreter    ***/
  int main(int argc, char **argv, char **env)
  {
         PERL_SYS_INIT3(&amp;argc,&amp;argv,&amp;env);
@@ -117,32 +88,35 @@ description: "perlembed – how to embed perl in your C program"
         PERL_SYS_TERM();
         exit(EXIT_SUCCESS);
  }
-</code></pre>
-<p> Notice that we don&#8217;t use the <code>&quot;env&quot;</code> pointer. Normally handed to <code>&quot;perl_parse&quot;</code> as its final argument, <code>&quot;env&quot;</code> here is replaced by <code>&quot;NULL&quot;</code>, which means that the current environment will be used. </p>
-<p> The macros <code>PERL_SYS_INIT3</code><code>()</code> and <code>PERL_SYS_TERM</code><code>()</code> provide system-specific tune up of the C runtime environment necessary to run Perl interpreters; they should only be called once regardless of how many interpreters you create or destroy. Call <code>PERL_SYS_INIT3</code><code>()</code> before you create your first interpreter, and <code>PERL_SYS_TERM</code><code>()</code> after you free your last interpreter. </p>
-<p> Since <code>PERL_SYS_INIT3</code><code>()</code> may change <code>&quot;env&quot;</code>, it may be more appropriate to provide <code>&quot;env&quot;</code> as an argument to <code>perl_parse()</code>. </p>
-<p> Also notice that no matter what arguments you pass to <code>perl_parse()</code>, <code>PERL_SYS_INIT3</code><code>()</code> must be invoked on the C <code>main()</code> argc, argv and env and only once. </p>
-<p> Mind that argv[argc] must be NULL, same as those passed to a main function in C. </p>
-<p> Now compile this program (I&#8217;ll call it <i>interp.c</i>) into an executable: </p>
-<pre><code>    % cc -o interp interp.c `perl -MExtUtils::Embed -e ccopts -e ldopts`
-</code></pre>
-<p> After a successful compilation, you&#8217;ll be able to use <i>interp</i> just like perl itself: </p>
-<pre><code>    % interp
+</pre>
+<p>Notice that we don't use the &quot;env&quot; pointer. Normally handed to &quot;perl_parse&quot; as its final argument, &quot;env&quot; here is replaced by &quot;NULL&quot;, which means that the current environment will be used.</p>
+<p>The macros <b>PERL_SYS_INIT3()</b> and <b>PERL_SYS_TERM()</b> provide system-specific tune up of the C runtime environment necessary to run Perl interpreters; they should only be called once regardless of how many interpreters you create or destroy. Call <b>PERL_SYS_INIT3()</b> before you create your first interpreter, and <b>PERL_SYS_TERM()</b> after you free your last interpreter.</p>
+<p>Since <b>PERL_SYS_INIT3()</b> may change &quot;env&quot;, it may be more appropriate to provide &quot;env&quot; as an argument to <b>perl_parse()</b>.</p>
+<p>Also notice that no matter what arguments you pass to <b>perl_parse()</b>, <b>PERL_SYS_INIT3()</b> must be invoked on the C <b>main()</b> argc, argv and env and only once.</p>
+<p>Mind that argv[argc] must be NULL, same as those passed to a main function in C.</p>
+<p>Now compile this program (I'll call it <i>interp.c</i>) into an executable:</p>
+
+<pre>    % cc -o interp interp.c `perl -MExtUtils::Embed -e ccopts -e ldopts`
+</pre>
+<p>After a successful compilation, you'll be able to use <i>interp</i> just like perl itself:</p>
+
+<pre>    % interp
     print &quot;Pretty Good Perl \n&quot;;
     print &quot;10890 - 9801 is &quot;, 10890 - 9801;
     &lt;CTRL-D&gt;
     Pretty Good Perl
     10890 - 9801 is 1089
-</code></pre>
-<p> or </p>
-<pre><code>    % interp -e 'printf(&quot;%x&quot;, 3735928559)'
+</pre>
+<p>or</p>
+
+<pre>    % interp -e 'printf(&quot;%x&quot;, 3735928559)'
     deadbeef
-</code></pre>
-<p> You can also read and execute Perl statements from a file while in the midst of your C program, by placing the filename in <i>argv[1]</i> before calling <i>perl_run</i>.  </p>
-<h3>Calling a Perl subroutine from your C program</h3>
-<p> To call individual Perl subroutines, you can use any of the <code>call_*</code> functions documented in perlcall. In this example we&#8217;ll use <code>&quot;call_argv&quot;</code>. </p>
-<p> That&#8217;s shown below, in a program I&#8217;ll call <i>showtime.c</i>. </p>
-<pre><code>    #include &lt;EXTERN.h&gt;
+</pre>
+<p>You can also read and execute Perl statements from a file while in the midst of your C program, by placing the filename in <i>argv[1]</i> before calling <i>perl_run</i>.</p> <h3>Calling a Perl subroutine from your C program</h3>
+<p>To call individual Perl subroutines, you can use any of the <b>call_*</b> functions documented in perlcall. In this example we'll use &quot;call_argv&quot;.</p>
+<p>That's shown below, in a program I'll call <i>showtime.c</i>.</p>
+
+<pre>    #include &lt;EXTERN.h&gt;
     #include &lt;perl.h&gt;
     static PerlInterpreter *my_perl;
     int main(int argc, char **argv, char **env)
@@ -160,28 +134,30 @@ description: "perlembed – how to embed perl in your C program"
         PERL_SYS_TERM();
         exit(EXIT_SUCCESS);
     }
-</code></pre>
-<p> where <i>showtime</i> is a Perl subroutine that takes no arguments (that&#8217;s the <i>G_NOARGS</i>) and for which I&#8217;ll ignore the return value (that&#8217;s the <i>G_DISCARD</i>). Those flags, and others, are discussed in perlcall. </p>
-<p> I&#8217;ll define the <i>showtime</i> subroutine in a file called <i>showtime.pl</i>: </p>
-<pre><code> print &quot;I shan't be printed.&quot;;
+</pre>
+<p>where <i>showtime</i> is a Perl subroutine that takes no arguments (that's the <i>G_NOARGS</i>) and for which I'll ignore the return value (that's the <i>G_DISCARD</i>). Those flags, and others, are discussed in perlcall.</p>
+<p>I'll define the <i>showtime</i> subroutine in a file called <i>showtime.pl</i>:</p>
+
+<pre> print &quot;I shan't be printed.&quot;;
  sub showtime {
      print time;
  }
-</code></pre>
-<p> Simple enough. Now compile and run: </p>
-<pre><code> % cc -o showtime showtime.c \
+</pre>
+<p>Simple enough. Now compile and run:</p>
+
+<pre> % cc -o showtime showtime.c \
      `perl -MExtUtils::Embed -e ccopts -e ldopts`
  % showtime showtime.pl
  818284590
-</code></pre>
-<p> yielding the number of seconds that elapsed between January 1, 1970 (the beginning of the Unix epoch), and the moment I began writing this sentence. </p>
-<p> In this particular case we don&#8217;t have to call <i>perl_run</i>, as we set the PL_exit_flag PERL_EXIT_DESTRUCT_END which executes END blocks in perl_destruct. </p>
-<p> If you want to pass arguments to the Perl subroutine, you can add strings to the <code>&quot;NULL&quot;</code>-terminated <code>&quot;args&quot;</code> list passed to <i>call_argv</i>. For other data types, or to examine return values, you&#8217;ll need to manipulate the Perl stack. That&#8217;s demonstrated in ``Fiddling with the Perl stack from your C program&#8217;&#8216;.  </p>
-<h3>Evaluating a Perl statement from your C program</h3>
-<p> Perl provides two API functions to evaluate pieces of Perl code. These are ``eval_sv&#8217;&#8216; in perlapi and ``eval_pv&#8217;&#8216; in perlapi. </p>
-<p> Arguably, these are the only routines you&#8217;ll ever need to execute snippets of Perl code from within your C program. Your code can be as long as you wish; it can contain multiple statements; it can employ ``use&#8217;&#8216; in perlfunc, ``require&#8217;&#8216; in perlfunc, and ``do&#8217;&#8216; in perlfunc to include external Perl files. </p>
-<p> <i>eval_pv</i> lets us evaluate individual Perl strings, and then extract variables for coercion into C types. The following program, <i>string.c</i>, executes three Perl strings, extracting an <code>&quot;int&quot;</code> from the first, a <code>&quot;float&quot;</code> from the second, and a <code>&quot;char *&quot;</code> from the third. </p>
-<pre><code> #include &lt;EXTERN.h&gt;
+</pre>
+<p>yielding the number of seconds that elapsed between January 1, 1970 (the beginning of the Unix epoch), and the moment I began writing this sentence.</p>
+<p>In this particular case we don't have to call <i>perl_run</i>, as we set the PL_exit_flag PERL_EXIT_DESTRUCT_END which executes END blocks in perl_destruct.</p>
+<p>If you want to pass arguments to the Perl subroutine, you can add strings to the &quot;NULL&quot;-terminated &quot;args&quot; list passed to <i>call_argv</i>. For other data types, or to examine return values, you'll need to manipulate the Perl stack. That's demonstrated in &quot;Fiddling with the Perl stack from your C program&quot;.</p> <h3>Evaluating a Perl statement from your C program</h3>
+<p>Perl provides two API functions to evaluate pieces of Perl code. These are &quot;eval_sv&quot; in perlapi and &quot;eval_pv&quot; in perlapi.</p>
+<p>Arguably, these are the only routines you'll ever need to execute snippets of Perl code from within your C program. Your code can be as long as you wish; it can contain multiple statements; it can employ &quot;use&quot; in perlfunc, &quot;require&quot; in perlfunc, and &quot;do&quot; in perlfunc to include external Perl files.</p>
+<p><i>eval_pv</i> lets us evaluate individual Perl strings, and then extract variables for coercion into C types. The following program, <i>string.c</i>, executes three Perl strings, extracting an &quot;int&quot; from the first, a &quot;float&quot; from the second, and a &quot;char *&quot; from the third.</p>
+
+<pre> #include &lt;EXTERN.h&gt;
  #include &lt;perl.h&gt;
  static PerlInterpreter *my_perl;
  main (int argc, char **argv, char **env)
@@ -193,47 +169,52 @@ description: "perlembed – how to embed perl in your C program"
      perl_parse(my_perl, NULL, 3, embedding, NULL);
      PL_exit_flags |= PERL_EXIT_DESTRUCT_END;
      perl_run(my_perl);
-     /** Treat $a as an integer **/
-     eval_pv(&quot;$a = 3; $a **= 2&quot;, TRUE);
-     printf(&quot;a = %d\n&quot;, SvIV(get_sv(&quot;a&quot;, 0)));
-     /** Treat $a as a float **/
-     eval_pv(&quot;$a = 3.14; $a **= 2&quot;, TRUE);
-     printf(&quot;a = %f\n&quot;, SvNV(get_sv(&quot;a&quot;, 0)));
-     /** Treat $a as a string **/
+     /** Treat $x as an integer **/
+     eval_pv(&quot;$x = 3; $x **= 2&quot;, TRUE);
+     printf(&quot;x = %d\n&quot;, SvIV(get_sv(&quot;x&quot;, 0)));
+     /** Treat $x as a float **/
+     eval_pv(&quot;$x = 3.14; $x **= 2&quot;, TRUE);
+     printf(&quot;x = %f\n&quot;, SvNV(get_sv(&quot;x&quot;, 0)));
+     /** Treat $x as a string **/
      eval_pv(
-       &quot;$a = 'rekcaH lreP rehtonA tsuJ'; $a = reverse($a);&quot;, TRUE);
-     printf(&quot;a = %s\n&quot;, SvPV_nolen(get_sv(&quot;a&quot;, 0)));
+       &quot;$x = 'rekcaH lreP rehtonA tsuJ'; $x = reverse($x);&quot;, TRUE);
+     printf(&quot;x = %s\n&quot;, SvPV_nolen(get_sv(&quot;x&quot;, 0)));
      perl_destruct(my_perl);
      perl_free(my_perl);
      PERL_SYS_TERM();
  }
-</code></pre>
-<p> All of those strange functions with <i>sv</i> in their names help convert Perl scalars to C types. They&#8217;re described in perlguts and perlapi. </p>
-<p> If you compile and run <i>string.c</i>, you&#8217;ll see the results of using <i></i>SvIV()<i></i> to create an <code>&quot;int&quot;</code>, <i></i>SvNV()<i></i> to create a <code>&quot;float&quot;</code>, and <i></i>SvPV()<i></i> to create a string: </p>
-<pre><code>   a = 9
+</pre>
+<p>All of those strange functions with <i>sv</i> in their names help convert Perl scalars to C types. They're described in perlguts and perlapi.</p>
+<p>If you compile and run <i>string.c</i>, you'll see the results of using <b><i>SvIV()</i></b><i></i> to create an &quot;int&quot;, <i></i><b><i>SvNV()</i></b><i></i> to create a &quot;float&quot;, and <i></i><b><i>SvPV()</i></b><i></i> to create a string:</p>
+
+<pre>   a = 9
    a = 9.859600
    a = Just Another Perl Hacker
-</code></pre>
-<p> In the example above, we&#8217;ve created a global variable to temporarily store the computed value of our eval&#8217;ed expression. It is also possible and in most cases a better strategy to fetch the return value from <i></i>eval_pv()<i></i> instead. Example: </p>
-<pre><code>   ...
+</pre>
+<p>In the example above, we've created a global variable to temporarily store the computed value of our eval'ed expression. It is also possible and in most cases a better strategy to fetch the return value from <b><i>eval_pv()</i></b><i></i> instead. Example:</p>
+
+<pre>   ...
    SV *val = eval_pv(&quot;reverse 'rekcaH lreP rehtonA tsuJ'&quot;, TRUE);
    printf(&quot;%s\n&quot;, SvPV_nolen(val));
    ...
-</code></pre>
-<p> This way, we avoid namespace pollution by not creating global variables and we&#8217;ve simplified our code as well.  </p>
-<h3>Performing Perl pattern matches and substitutions from your C program</h3>
-<p> The <i></i>eval_sv()<i></i> function lets us evaluate strings of Perl code, so we can define some functions that use it to ``specialize&#8217;&#8216; in matches and substitutions: <i></i>match()<i></i>, <i></i>substitute()<i></i>, and <i></i>matches()<i></i>. </p>
-<pre><code>   I32 match(SV *string, char *pattern);
-</code></pre>
-<p> Given a string and a pattern (e.g., <code>&quot;m/clasp/&quot;</code> or <code>&quot;/\b\w*\b/&quot;</code>, which in your C program might appear as ``/\\b\\w*\\b/&#8216;&#8216;), <code>match()</code> returns 1 if the string matches the pattern and 0 otherwise. </p>
-<pre><code>   int substitute(SV **string, char *pattern);
-</code></pre>
-<p> Given a pointer to an <code>&quot;SV&quot;</code> and an <code>&quot;=~&quot;</code> operation (e.g., <code>&quot;s/bob/robert/g&quot;</code> or <code>&quot;tr[A-Z][a-z]&quot;</code>), <code>substitute()</code> modifies the string within the <code>&quot;SV&quot;</code> as according to the operation, returning the number of substitutions made. </p>
-<pre><code>   SSize_t matches(SV *string, char *pattern, AV **matches);
-</code></pre>
-<p> Given an <code>&quot;SV&quot;</code>, a pattern, and a pointer to an empty <code>&quot;AV&quot;</code>, <code>matches()</code> evaluates <code>&quot;$string =~ $pattern&quot;</code> in a list context, and fills in <i>matches</i> with the array elements, returning the number of matches found. </p>
-<p> Here&#8217;s a sample program, <i>match.c</i>, that uses all three (long lines have been wrapped here): </p>
-<pre><code> #include &lt;EXTERN.h&gt;
+</pre>
+<p>This way, we avoid namespace pollution by not creating global variables and we've simplified our code as well.</p> <h3>Performing Perl pattern matches and substitutions from your C program</h3>
+<p>The <b><i>eval_sv()</i></b><i></i> function lets us evaluate strings of Perl code, so we can define some functions that use it to &quot;specialize&quot; in matches and substitutions: <i></i><b><i>match()</i></b><i></i>, <i></i><b><i>substitute()</i></b><i></i>, and <i></i><b><i>matches()</i></b><i></i>.</p>
+
+<pre>   I32 match(SV *string, char *pattern);
+</pre>
+<p>Given a string and a pattern (e.g., &quot;m/clasp/&quot; or &quot;/\b\w*\b/&quot;, which in your C program might appear as &quot;/\\b\\w*\\b/&quot;), <b>match()</b> returns 1 if the string matches the pattern and 0 otherwise.</p>
+
+<pre>   int substitute(SV **string, char *pattern);
+</pre>
+<p>Given a pointer to an &quot;SV&quot; and an &quot;=~&quot; operation (e.g., &quot;s/bob/robert/g&quot; or &quot;tr[A-Z][a-z]&quot;), <b>substitute()</b> modifies the string within the &quot;SV&quot; as according to the operation, returning the number of substitutions made.</p>
+
+<pre>   SSize_t matches(SV *string, char *pattern, AV **matches);
+</pre>
+<p>Given an &quot;SV&quot;, a pattern, and a pointer to an empty &quot;AV&quot;, <b>matches()</b> evaluates &quot;$string =~ $pattern&quot; in a list context, and fills in <i>matches</i> with the array elements, returning the number of matches found.</p>
+<p>Here's a sample program, <i>match.c</i>, that uses all three (long lines have been wrapped here):</p>
+
+<pre> #include &lt;EXTERN.h&gt;
  #include &lt;perl.h&gt;
  static PerlInterpreter *my_perl;
  /** my_eval_sv(code, error_check)
@@ -321,10 +302,10 @@ description: "perlembed – how to embed perl in your C program"
         &quot;bill comes to some amount like 76 cents, Maynard is &quot;
         &quot;aware that there is something he *should* do, something &quot;
         &quot;that will enable him to get back a quarter, but he has &quot;
-        &quot;no idea *what*. He fumbles through his red squeezey &quot;
+        &quot;no idea *what*.  He fumbles through his red squeezey &quot;
         &quot;changepurse and gives the boy three extra pennies with &quot;
         &quot;his dollar, hoping that he might luck into the correct &quot;
-        &quot;amount. The boy gives him back two of his own pennies &quot;
+        &quot;amount.  The boy gives him back two of his own pennies &quot;
         &quot;and then the big shiny quarter that is his prize. &quot;
         &quot;-RICHH&quot;);
      if (match(text, &quot;m/quarter/&quot;)) /** Does text contain 'quarter'? **/
@@ -359,54 +340,56 @@ description: "perlembed – how to embed perl in your C program"
      perl_free(my_perl);
      PERL_SYS_TERM();
  }
-</code></pre>
-<p> which produces the output (again, long lines have been wrapped here) </p>
-<pre><code>  match: Text contains the word 'quarter'.
+</pre>
+<p>which produces the output (again, long lines have been wrapped here)</p>
+
+<pre>  match: Text contains the word 'quarter'.
   match: Text doesn't contain the word 'eighth'.
   matches: m/(wi..)/g found 2 matches...
   match: will
   match: with
   substitute: s/[aeiou]//gi...139 substitutions made.
-  Now text is: Whn h s t cnvnnc str nd th bll cms t sm mnt lk 76 cnts,
+  Now text is: Whn h s t  cnvnnc str nd th bll cms t sm mnt lk 76 cnts,
   Mynrd s wr tht thr s smthng h *shld* d, smthng tht wll nbl hm t gt
-  bck qrtr, bt h hs n d *wht*. H fmbls thrgh hs rd sqzy chngprs nd
+  bck qrtr, bt h hs n d *wht*.  H fmbls thrgh hs rd sqzy chngprs nd
   gvs th by thr xtr pnns wth hs dllr, hpng tht h mght lck nt th crrct
-  mnt. Th by gvs hm bck tw f hs wn pnns nd thn th bg shny qrtr tht s
+  mnt.  Th by gvs hm bck tw f hs wn pnns nd thn th bg shny qrtr tht s
   hs prz. -RCHH
   substitute: s/Perl/C...No substitution made.
-</code></pre>
-<h3>Fiddling with the Perl stack from your C program</h3>
-<p> When trying to explain stacks, most computer science textbooks mumble something about spring-loaded columns of cafeteria plates: the last thing you pushed on the stack is the first thing you pop off. That&#8217;ll do for our purposes: your C program will push some arguments onto ``the Perl stack&#8217;&#8216;, shut its eyes while some magic happens, and then pop the results---the return value of your Perl subroutine---off the stack. </p>
-<p> First you&#8217;ll need to know how to convert between C types and Perl types, with <code>newSViv()</code> and <code>sv_setnv()</code> and <code>newAV()</code> and all their friends. They&#8217;re described in perlguts and perlapi. </p>
-<p> Then you&#8217;ll need to know how to manipulate the Perl stack. That&#8217;s described in perlcall. </p>
-<p> Once you&#8217;ve understood those, embedding Perl in C is easy. </p>
-<p> Because C has no builtin function for integer exponentiation, let&#8217;s make Perl&#8217;s ** operator available to it (this is less useful than it sounds, because Perl implements ** with C&#8217;s <i></i>pow()<i></i> function). First I&#8217;ll create a stub exponentiation function in <i>power.pl</i>: </p>
-<pre><code>    sub expo {
-        my ($a, $b) = @_;
-        return $a ** $b;
+</pre> <h3>Fiddling with the Perl stack from your C program</h3>
+<p>When trying to explain stacks, most computer science textbooks mumble something about spring-loaded columns of cafeteria plates: the last thing you pushed on the stack is the first thing you pop off. That'll do for our purposes: your C program will push some arguments onto &quot;the Perl stack&quot;, shut its eyes while some magic happens, and then pop the results--the return value of your Perl subroutine--off the stack.</p>
+<p>First you'll need to know how to convert between C types and Perl types, with <b>newSViv()</b> and <b>sv_setnv()</b> and <b>newAV()</b> and all their friends. They're described in perlguts and perlapi.</p>
+<p>Then you'll need to know how to manipulate the Perl stack. That's described in perlcall.</p>
+<p>Once you've understood those, embedding Perl in C is easy.</p>
+<p>Because C has no builtin function for integer exponentiation, let's make Perl's ** operator available to it (this is less useful than it sounds, because Perl implements ** with C's <b><i>pow()</i></b><i></i> function). First I'll create a stub exponentiation function in <i>power.pl</i>:</p>
+
+<pre>    sub expo {
+        my ($x, $y) = @_;
+        return $x ** $y;
     }
-</code></pre>
-<p> Now I&#8217;ll create a C program, <i>power.c</i>, with a function <i></i>PerlPower()<i></i> that contains all the perlguts necessary to push the two arguments into <i></i>expo()<i></i> and to pop the return value out. Take a deep breath... </p>
-<pre><code> #include &lt;EXTERN.h&gt;
+</pre>
+<p>Now I'll create a C program, <i>power.c</i>, with a function <b><i>PerlPower()</i></b><i></i> that contains all the perlguts necessary to push the two arguments into <i></i><b><i>expo()</i></b><i></i> and to pop the return value out. Take a deep breath...</p>
+
+<pre> #include &lt;EXTERN.h&gt;
  #include &lt;perl.h&gt;
  static PerlInterpreter *my_perl;
  static void
  PerlPower(int a, int b)
  {
-   dSP; /* initialize stack pointer */
-   ENTER; /* everything created after here */
-   SAVETMPS; /* ...is a temporary variable. */
-   PUSHMARK(SP); /* remember the stack pointer */
-   XPUSHs(sv_2mortal(newSViv(a))); /* push the base onto the stack */
-   XPUSHs(sv_2mortal(newSViv(b))); /* push the exponent onto stack */
-   PUTBACK; /* make local stack pointer global */
-   call_pv(&quot;expo&quot;, G_SCALAR); /* call the function */
-   SPAGAIN; /* refresh stack pointer */
+   dSP;                            /* initialize stack pointer      */
+   ENTER;                          /* everything created after here */
+   SAVETMPS;                       /* ...is a temporary variable.   */
+   PUSHMARK(SP);                   /* remember the stack pointer    */
+   XPUSHs(sv_2mortal(newSViv(a))); /* push the base onto the stack  */
+   XPUSHs(sv_2mortal(newSViv(b))); /* push the exponent onto stack  */
+   PUTBACK;                      /* make local stack pointer global */
+   call_pv(&quot;expo&quot;, G_SCALAR);      /* call the function             */
+   SPAGAIN;                        /* refresh stack pointer         */
                                  /* pop the return value from stack */
    printf (&quot;%d to the %dth power is %d.\n&quot;, a, b, POPi);
    PUTBACK;
-   FREETMPS; /* free that return value */
-   LEAVE; /* ...and the XPUSHed &quot;mortal&quot; args.*/
+   FREETMPS;                       /* free that return value        */
+   LEAVE;                       /* ...and the XPUSHed &quot;mortal&quot; args.*/
  }
  int main (int argc, char **argv, char **env)
  {
@@ -417,26 +400,27 @@ description: "perlembed – how to embed perl in your C program"
    perl_parse(my_perl, NULL, 2, my_argv, (char **)NULL);
    PL_exit_flags |= PERL_EXIT_DESTRUCT_END;
    perl_run(my_perl);
-   PerlPower(3, 4); /*** Compute 3 ** 4 ***/
+   PerlPower(3, 4);                      /*** Compute 3 ** 4 ***/
    perl_destruct(my_perl);
    perl_free(my_perl);
    PERL_SYS_TERM();
    exit(EXIT_SUCCESS);
  }
-</code></pre>
-<p> Compile and run: </p>
-<pre><code>    % cc -o power power.c `perl -MExtUtils::Embed -e ccopts -e ldopts`
+</pre>
+<p>Compile and run:</p>
+
+<pre>    % cc -o power power.c `perl -MExtUtils::Embed -e ccopts -e ldopts`
     % power
     3 to the 4th power is 81.
-</code></pre>
-<h3>Maintaining a persistent interpreter</h3>
-<p> When developing interactive and/or potentially long-running applications, it&#8217;s a good idea to maintain a persistent interpreter rather than allocating and constructing a new interpreter multiple times. The major reason is speed: since Perl will only be loaded into memory once. </p>
-<p> However, you have to be more cautious with namespace and variable scoping when using a persistent interpreter. In previous examples we&#8217;ve been using global variables in the default package <code>&quot;main&quot;</code>. We knew exactly what code would be run, and assumed we could avoid variable collisions and outrageous symbol table growth. </p>
-<p> Let&#8217;s say your application is a server that will occasionally run Perl code from some arbitrary file. Your server has no way of knowing what code it&#8217;s going to run. Very dangerous. </p>
-<p> If the file is pulled in by <code>&quot;perl_parse()&quot;</code>, compiled into a newly constructed interpreter, and subsequently cleaned out with <code>&quot;perl_destruct()&quot;</code> afterwards, you&#8217;re shielded from most namespace troubles. </p>
-<p> One way to avoid namespace collisions in this scenario is to translate the filename into a guaranteed-unique package name, and then compile the code into that package using ``eval&#8217;&#8216; in perlfunc. In the example below, each file will only be compiled once. Or, the application might choose to clean out the symbol table associated with the file after it&#8217;s no longer needed. Using ``call_argv&#8217;&#8216; in perlapi, We&#8217;ll call the subroutine <code>&quot;Embed::Persistent::eval_file&quot;</code> which lives in the file <code>&quot;persistent.pl&quot;</code> and pass the filename and boolean cleanup/cache flag as arguments. </p>
-<p> Note that the process will continue to grow for each file that it uses. In addition, there might be <code>&quot;AUTOLOAD&quot;</code>ed subroutines and other conditions that cause Perl&#8217;s symbol table to grow. You might want to add some logic that keeps track of the process size, or restarts itself after a certain number of requests, to ensure that memory consumption is minimized. You&#8217;ll also want to scope your variables with ``my&#8217;&#8216; in perlfunc whenever possible. </p>
-<pre><code> package Embed::Persistent;
+</pre> <h3>Maintaining a persistent interpreter</h3>
+<p>When developing interactive and/or potentially long-running applications, it's a good idea to maintain a persistent interpreter rather than allocating and constructing a new interpreter multiple times. The major reason is speed: since Perl will only be loaded into memory once.</p>
+<p>However, you have to be more cautious with namespace and variable scoping when using a persistent interpreter. In previous examples we've been using global variables in the default package &quot;main&quot;. We knew exactly what code would be run, and assumed we could avoid variable collisions and outrageous symbol table growth.</p>
+<p>Let's say your application is a server that will occasionally run Perl code from some arbitrary file. Your server has no way of knowing what code it's going to run. Very dangerous.</p>
+<p>If the file is pulled in by perl_parse(), compiled into a newly constructed interpreter, and subsequently cleaned out with perl_destruct() afterwards, you're shielded from most namespace troubles.</p>
+<p>One way to avoid namespace collisions in this scenario is to translate the filename into a guaranteed-unique package name, and then compile the code into that package using &quot;eval&quot; in perlfunc. In the example below, each file will only be compiled once. Or, the application might choose to clean out the symbol table associated with the file after it's no longer needed. Using &quot;call_argv&quot; in perlapi, We'll call the subroutine &quot;Embed::Persistent::eval_file&quot; which lives in the file &quot;persistent.pl&quot; and pass the filename and boolean cleanup/cache flag as arguments.</p>
+<p>Note that the process will continue to grow for each file that it uses. In addition, there might be &quot;AUTOLOAD&quot;ed subroutines and other conditions that cause Perl's symbol table to grow. You might want to add some logic that keeps track of the process size, or restarts itself after a certain number of requests, to ensure that memory consumption is minimized. You'll also want to scope your variables with &quot;my&quot; in perlfunc whenever possible.</p>
+
+<pre> package Embed::Persistent;
  #persistent.pl
  use strict;
  our %Cache;
@@ -537,38 +521,39 @@ description: "perlembed – how to embed perl in your C program"
      PERL_SYS_TERM();
      exit(exitstatus);
  }
-</code></pre>
-<p> Now compile: </p>
-<pre><code> % cc -o persistent persistent.c \
+</pre>
+<p>Now compile:</p>
+
+<pre> % cc -o persistent persistent.c \
         `perl -MExtUtils::Embed -e ccopts -e ldopts`
-</code></pre>
-<p> Here&#8217;s an example script file: </p>
-<pre><code> #test.pl
+</pre>
+<p>Here's an example script file:</p>
+
+<pre> #test.pl
  my $string = &quot;hello&quot;;
  foo($string);
  sub foo {
      print &quot;foo says: @_\n&quot;;
  }
-</code></pre>
-<p> Now run: </p>
-<pre><code> % persistent
+</pre>
+<p>Now run:</p>
+
+<pre> % persistent
  Enter file name: test.pl
  foo says: hello
  Enter file name: test.pl
  already compiled Embed::test_2epl-&gt;handler
  foo says: hello
  Enter file name: ^C
-</code></pre>
-<h3>Execution of END blocks</h3>
-<p> Traditionally END blocks have been executed at the end of the perl_run. This causes problems for applications that never call perl_run. Since perl 5.7.2 you can specify <code>&quot;PL_exit_flags |= PERL_EXIT_DESTRUCT_END&quot;</code> to get the new behaviour. This also enables the running of END blocks if the perl_parse fails and <code>&quot;perl_destruct&quot;</code> will return the exit value.  </p>
-<h3>$0 assignments</h3>
-<p> When a perl script assigns a value to <code>$0</code> then the perl runtime will try to make this value show up as the program name reported by ``ps&#8217;&#8216; by updating the memory pointed to by the argv passed to <code>perl_parse()</code> and also calling API functions like <code>setproctitle()</code> where available. This behaviour might not be appropriate when embedding perl and can be disabled by assigning the value <code>1</code> to the variable <code>&quot;PL_origalen&quot;</code> before <code>perl_parse()</code> is called. </p>
-<p> The <i>persistent.c</i> example above is for instance likely to segfault when <code>$0</code> is assigned to if the <code>&quot;PL_origalen = 1;&quot;</code> assignment is removed. This because perl will try to write to the read only memory of the <code>&quot;embedding[]&quot;</code> strings.  </p>
-<h3>Maintaining multiple interpreter instances</h3>
-<p> Some rare applications will need to create more than one interpreter during a session. Such an application might sporadically decide to release any resources associated with the interpreter. </p>
-<p> The program must take care to ensure that this takes place <i>before</i> the next interpreter is constructed. By default, when perl is not built with any special options, the global variable <code>&quot;PL_perl_destruct_level&quot;</code> is set to <code>0</code>, since extra cleaning isn&#8217;t usually needed when a program only ever creates a single interpreter in its entire lifetime. </p>
-<p> Setting <code>&quot;PL_perl_destruct_level&quot;</code> to <code>1</code> makes everything squeaky clean: </p>
-<pre><code>while(1) {
+</pre> <h3>Execution of END blocks</h3>
+<p>Traditionally END blocks have been executed at the end of the perl_run. This causes problems for applications that never call perl_run. Since perl 5.7.2 you can specify &quot;PL_exit_flags |= PERL_EXIT_DESTRUCT_END&quot; to get the new behaviour. This also enables the running of END blocks if the perl_parse fails and &quot;perl_destruct&quot; will return the exit value.</p> <h3>$0 assignments</h3>
+<p>When a perl script assigns a value to $0 then the perl runtime will try to make this value show up as the program name reported by &quot;ps&quot; by updating the memory pointed to by the argv passed to <b>perl_parse()</b> and also calling API functions like <b>setproctitle()</b> where available. This behaviour might not be appropriate when embedding perl and can be disabled by assigning the value 1 to the variable &quot;PL_origalen&quot; before <b>perl_parse()</b> is called.</p>
+<p>The <i>persistent.c</i> example above is for instance likely to segfault when $0 is assigned to if the &quot;PL_origalen = 1;&quot; assignment is removed. This because perl will try to write to the read only memory of the &quot;embedding[]&quot; strings.</p> <h3>Maintaining multiple interpreter instances</h3>
+<p>Some rare applications will need to create more than one interpreter during a session. Such an application might sporadically decide to release any resources associated with the interpreter.</p>
+<p>The program must take care to ensure that this takes place <i>before</i> the next interpreter is constructed. By default, when perl is not built with any special options, the global variable &quot;PL_perl_destruct_level&quot; is set to 0, since extra cleaning isn't usually needed when a program only ever creates a single interpreter in its entire lifetime.</p>
+<p>Setting &quot;PL_perl_destruct_level&quot; to 1 makes everything squeaky clean:</p>
+
+<pre> while(1) {
      ...
      /* reset global variables here with PL_perl_destruct_level = 1 */
      PL_perl_destruct_level = 1;
@@ -581,13 +566,15 @@ description: "perlembed – how to embed perl in your C program"
      ...
      /* let's go do it again! */
  }
-</code></pre>
-<p> When <i></i>perl_destruct()<i></i> is called, the interpreter&#8217;s syntax parse tree and symbol tables are cleaned up, and global variables are reset. The second assignment to <code>&quot;PL_perl_destruct_level&quot;</code> is needed because perl_construct resets it to <code>0</code>. </p>
-<p> Now suppose we have more than one interpreter instance running at the same time. This is feasible, but only if you used the Configure option <code>&quot;-Dusemultiplicity&quot;</code> or the options <code>&quot;-Dusethreads -Duseithreads&quot;</code> when building perl. By default, enabling one of these Configure options sets the per-interpreter global variable <code>&quot;PL_perl_destruct_level&quot;</code> to <code>1</code>, so that thorough cleaning is automatic and interpreter variables are initialized correctly. Even if you don&#8217;t intend to run two or more interpreters at the same time, but to run them sequentially, like in the above example, it is recommended to build perl with the <code>&quot;-Dusemultiplicity&quot;</code> option otherwise some interpreter variables may not be initialized correctly between consecutive runs and your application may crash. </p>
-<p> See also ``Thread-aware system interfaces&#8217;&#8216; in perlxs. </p>
-<p> Using <code>&quot;-Dusethreads -Duseithreads&quot;</code> rather than <code>&quot;-Dusemultiplicity&quot;</code> is more appropriate if you intend to run multiple interpreters concurrently in different threads, because it enables support for linking in the thread libraries of your system with the interpreter. </p>
-<p> Let&#8217;s give it a try: </p>
-<pre><code> #include &lt;EXTERN.h&gt;
+</pre>
+<p>When <b><i>perl_destruct()</i></b><i></i> is called, the interpreter's syntax parse tree and symbol tables are cleaned up, and global variables are reset. The second assignment to &quot;PL_perl_destruct_level&quot; is needed because perl_construct resets it to 0.</p>
+<p>Now suppose we have more than one interpreter instance running at the same time. This is feasible, but only if you used the Configure option &quot;-Dusemultiplicity&quot; or either of the options &quot;-Dusethreads -Duseithreads&quot; when building perl. By default, enabling one of these Configure options sets the per-interpreter global variable &quot;PL_perl_destruct_level&quot; to 1, so that thorough cleaning is automatic and interpreter variables are initialized correctly. Even if you don't intend to run two or more interpreters at the same time, but to run them sequentially, like in the above example, it is recommended to build perl with the &quot;-Dusemultiplicity&quot; option otherwise some interpreter variables may not be initialized correctly between consecutive runs and your application may crash.</p>
+<p>(It used to be that there were two forms of threads, with &quot;ithreads&quot; appearing later. But &quot;ithreads&quot; proved to be superior, and support for the older model was removed in Perl v5.10. But the documentation and code have never been purged of the earlier terminology; and perhaps some newer model will come along to supplant &quot;ithreads&quot;, so it seems best to retain both. If you don't care about the threading model used, use plain &quot;usethreads&quot; to protect your code from having to change with future developments. If your code is dependent on the &quot;ithreads&quot; model, use &quot;useithreads&quot; to make sure you will always get that. This applies as well to the C language symbols &quot;USE_THREADS&quot; and &quot;USE_ITHREADS&quot;.)</p>
+<p>See also &quot;Dealing with embedded perls and threads&quot; in perlclib.</p>
+<p>Using &quot;-Dusethreads -Duseithreads&quot; rather than &quot;-Dusemultiplicity&quot; is more appropriate if you intend to run multiple interpreters concurrently in different threads, because it enables support for linking in the thread libraries of your system with the interpreter.</p>
+<p>Let's give it a try:</p>
+
+<pre> #include &lt;EXTERN.h&gt;
  #include &lt;perl.h&gt;
  /* we're going to embed two interpreters */
  #define SAY_HELLO &quot;-e&quot;, &quot;print qq(Hi, I'm $^X\n)&quot;
@@ -622,30 +609,34 @@ description: "perlembed – how to embed perl in your C program"
      PERL_SYS_TERM();
      exit(EXIT_SUCCESS);
  }
-</code></pre>
-<p> Note the calls to <code>PERL_SET_CONTEXT</code><code>()</code>. These are necessary to initialize the global state that tracks which interpreter is the ``current&#8217;&#8216; one on the particular process or thread that may be running it. It should always be used if you have more than one interpreter and are making perl API calls on both interpreters in an interleaved fashion. </p>
-<p> PERL_SET_CONTEXT(interp) should also be called whenever <code>&quot;interp&quot;</code> is used by a thread that did not create it (using either <code>perl_alloc()</code>, or the more esoteric <code>perl_clone()</code>). </p>
-<p> Compile as usual: </p>
-<pre><code> % cc -o multiplicity multiplicity.c \
+</pre>
+<p>Note the calls to <b>PERL_SET_CONTEXT()</b>. These are necessary to initialize the global state that tracks which interpreter is the &quot;current&quot; one on the particular process or thread that may be running it. It should always be used if you have more than one interpreter and are making perl API calls on both interpreters in an interleaved fashion.</p>
+<p>PERL_SET_CONTEXT(interp) should also be called whenever &quot;interp&quot; is used by a thread that did not create it (using either <b>perl_alloc()</b>, or the more esoteric <b>perl_clone()</b>).</p>
+<p>Compile as usual:</p>
+
+<pre> % cc -o multiplicity multiplicity.c \
   `perl -MExtUtils::Embed -e ccopts -e ldopts`
-</code></pre>
-<p> Run it, Run it: </p>
-<pre><code> % multiplicity
+</pre>
+<p>Run it, Run it:</p>
+
+<pre> % multiplicity
  Hi, I'm one_perl
  Hi, I'm two_perl
-</code></pre>
-<h3>Using Perl modules, which themselves use C libraries, from your C program</h3>
-<p> If you&#8217;ve played with the examples above and tried to embed a script that <i></i>use()<i></i>s a Perl module (such as <i>Socket</i>) which itself uses a C or C++ library, this probably happened: </p>
-<pre><code> Can't load module Socket, dynamic loading not available in this perl.
+</pre> <h3>Using Perl modules, which themselves use C libraries, from your C program</h3>
+<p>If you've played with the examples above and tried to embed a script that <b><i>use()</i></b><i></i>s a Perl module (such as <i>Socket</i>) which itself uses a C or C++ library, this probably happened:</p>
+
+<pre> Can't load module Socket, dynamic loading not available in this perl.
   (You may need to build a new perl executable which either supports
   dynamic loading or has the Socket module statically linked into it.)
-</code></pre>
-<p> What&#8217;s wrong? </p>
-<p> Your interpreter doesn&#8217;t know how to communicate with these extensions on its own. A little glue will help. Up until now you&#8217;ve been calling <i></i>perl_parse()<i></i>, handing it NULL for the second argument: </p>
-<pre><code> perl_parse(my_perl, NULL, argc, my_argv, NULL);
-</code></pre>
-<p> That&#8217;s where the glue code can be inserted to create the initial contact between Perl and linked C/C++ routines. Let&#8217;s take a look some pieces of <i>perlmain.c</i> to see how Perl does this: </p>
-<pre><code> static void xs_init (pTHX);
+</pre>
+<p>What's wrong?</p>
+<p>Your interpreter doesn't know how to communicate with these extensions on its own. A little glue will help. Up until now you've been calling <b><i>perl_parse()</i></b><i></i>, handing it NULL for the second argument:</p>
+
+<pre> perl_parse(my_perl, NULL, argc, my_argv, NULL);
+</pre>
+<p>That's where the glue code can be inserted to create the initial contact between Perl and linked C/C++ routines. Let's take a look some pieces of <i>perlmain.c</i> to see how Perl does this:</p>
+
+<pre> static void xs_init (pTHX);
  EXTERN_C void boot_DynaLoader (pTHX_ CV* cv);
  EXTERN_C void boot_Socket (pTHX_ CV* cv);
  EXTERN_C void
@@ -656,41 +647,41 @@ description: "perlembed – how to embed perl in your C program"
         newXS(&quot;DynaLoader::boot_DynaLoader&quot;, boot_DynaLoader, file);
         newXS(&quot;Socket::bootstrap&quot;, boot_Socket, file);
  }
-</code></pre>
-<p> Simply put: for each extension linked with your Perl executable (determined during its initial configuration on your computer or when adding a new extension), a Perl subroutine is created to incorporate the extension&#8217;s routines. Normally, that subroutine is named <i></i>Module::bootstrap()<i></i> and is invoked when you say <i>use Module</i>. In turn, this hooks into an XSUB, <i>boot_Module</i>, which creates a Perl counterpart for each of the extension&#8217;s XSUBs. Don&#8217;t worry about this part; leave that to the <i>xsubpp</i> and extension authors. If your extension is dynamically loaded, DynaLoader creates <i></i>Module::bootstrap()<i></i> for you on the fly. In fact, if you have a working DynaLoader then there is rarely any need to link in any other extensions statically. </p>
-<p> Once you have this code, slap it into the second argument of <i></i>perl_parse()<i></i>: </p>
-<pre><code> perl_parse(my_perl, xs_init, argc, my_argv, NULL);
-</code></pre>
-<p> Then compile: </p>
-<pre><code> % cc -o interp interp.c `perl -MExtUtils::Embed -e ccopts -e ldopts`
+</pre>
+<p>Simply put: for each extension linked with your Perl executable (determined during its initial configuration on your computer or when adding a new extension), a Perl subroutine is created to incorporate the extension's routines. Normally, that subroutine is named <b><i>Module::bootstrap()</i></b><i></i> and is invoked when you say <i>use Module</i>. In turn, this hooks into an XSUB, <i>boot_Module</i>, which creates a Perl counterpart for each of the extension's XSUBs. Don't worry about this part; leave that to the <i>xsubpp</i> and extension authors. If your extension is dynamically loaded, DynaLoader creates <i></i><b><i>Module::bootstrap()</i></b><i></i> for you on the fly. In fact, if you have a working DynaLoader then there is rarely any need to link in any other extensions statically.</p>
+<p>Once you have this code, slap it into the second argument of <b><i>perl_parse()</i></b><i></i>:</p>
+
+<pre> perl_parse(my_perl, xs_init, argc, my_argv, NULL);
+</pre>
+<p>Then compile:</p>
+
+<pre> % cc -o interp interp.c `perl -MExtUtils::Embed -e ccopts -e ldopts`
  % interp
    use Socket;
    use SomeDynamicallyLoadedModule;
    print &quot;Now I can use extensions!\n&quot;'
-</code></pre>
-<p> <code>ExtUtils::Embed</code> can also automate writing the <i>xs_init</i> glue code. </p>
-<pre><code> % perl -MExtUtils::Embed -e xsinit -- -o perlxsi.c
+</pre>
+<p><b>ExtUtils::Embed</b> can also automate writing the <i>xs_init</i> glue code.</p>
+
+<pre> % perl -MExtUtils::Embed -e xsinit -- -o perlxsi.c
  % cc -c perlxsi.c `perl -MExtUtils::Embed -e ccopts`
- % cc -c interp.c `perl -MExtUtils::Embed -e ccopts`
+ % cc -c interp.c  `perl -MExtUtils::Embed -e ccopts`
  % cc -o interp perlxsi.o interp.o `perl -MExtUtils::Embed -e ldopts`
-</code></pre>
-<p> Consult perlxs, perlguts, and perlapi for more details.  </p>
-<h3>Using embedded Perl with POSIX locales</h3>
-<p> (See perllocale for information about these.) When a Perl interpreter normally starts up, it tells the system it wants to use the system&#8217;s default locale. This is often, but not necessarily, the ``C&#8217;&#8216; or ``POSIX&#8217;&#8216; locale. Absent a <code>&quot;use locale&quot;</code> within the perl code, this mostly has no effect (but see ``Not within the scope of &#8216;&#8216;use locale&quot;&quot; in perllocale). Also, there is not a problem if the locale you want to use in your embedded perl is the same as the system default. However, this doesn&#8217;t work if you have set up and want to use a locale that isn&#8217;t the system default one. Starting in Perl v5.20, you can tell the embedded Perl interpreter that the locale is already properly set up, and to skip doing its own normal initialization. It skips if the environment variable <code>&quot;PERL_SKIP_LOCALE_INIT&quot;</code> is set (even if set to 0 or <code>&quot;&quot;</code>). A perl that has this capability will define the C pre-processor symbol <code>&quot;HAS_SKIP_LOCALE_INIT&quot;</code>. This allows code that has to work with multiple Perl versions to do some sort of work-around when confronted with an earlier Perl. </p>
-<p> If your program is using the POSIX 2008 multi-thread locale functionality, you should switch into the global locale and set that up properly before starting the Perl interpreter. It will then properly switch back to using the thread-safe functions.  </p>
-<h2>Hiding Perl_</h2>
-<p> If you completely hide the short forms of the Perl public API, add -DPERL_NO_SHORT_NAMES to the compilation flags. This means that for example instead of writing </p>
-<pre><code>    warn(&quot;%d bottles of beer on the wall&quot;, bottlecount);
-</code></pre>
-<p> you will have to write the explicit full form </p>
-<pre><code>    Perl_warn(aTHX_ &quot;%d bottles of beer on the wall&quot;, bottlecount);
-</code></pre>
-<p> (See ``Background and PERL_IMPLICIT_CONTEXT&#8217;&#8216; in perlguts for the explanation of the <code>&quot;aTHX_&quot;</code>. ) Hiding the short forms is very useful for avoiding all sorts of nasty (C preprocessor or otherwise) conflicts with other software packages (Perl defines about 2400 APIs with these short names, take or leave few hundred, so there certainly is room for conflict.)  </p>
-<h2>MORAL</h2>
-<p> You can sometimes <i>write faster code</i> in C, but you can always <i>write code faster</i> in Perl. Because you can use each from the other, combine them as you wish.  </p>
-<h2>AUTHOR</h2>
-<p> Jon Orwant &lt;<i>orwant [at] media.mit.edu</i>&gt; and Doug MacEachern &lt;<i>dougm [at] covalent.net</i>&gt;, with small contributions from Tim Bunce, Tom Christiansen, Guy Decoux, Hallvard Furuseth, Dov Grobgeld, and Ilya Zakharevich. </p>
-<p> Doug MacEachern has an article on embedding in Volume 1, Issue 4 of The Perl Journal ( &lt;<a rel="nofollow" href="http://www.tpj.com/">http://www.tpj.com/</a>&gt; ). Doug is also the developer of the most widely-used Perl embedding: the mod_perl system (perl.apache.org), which embeds Perl in the Apache web server. Oracle, Binary Evolution, ActiveState, and Ben Sugars&#8217;s nsapi_perl have used this model for Oracle, Netscape and Internet Information Server Perl plugins.  </p>
-<h2>COPYRIGHT</h2>
-<p> Copyright (C) 1995, 1996, 1997, 1998 Doug MacEachern and Jon Orwant. All Rights Reserved. </p>
-<p> This document may be distributed under the same terms as Perl itself. </p>
+</pre>
+<p>Consult perlxs, perlclib, perlguts, and perlapi for more details.</p> <h3>Using embedded Perl with POSIX locales</h3>
+<p>(See perllocale for information about these.) When a Perl interpreter normally starts up, it tells the system it wants to use the system's default locale. This is often, but not necessarily, the &quot;C&quot; or &quot;POSIX&quot; locale. Absent a &quot;use locale&quot; within the perl code, this mostly has no effect (but see &quot;Not within the scope of &quot;use locale&quot;&quot; in perllocale). Also, there is not a problem if the locale you want to use in your embedded perl is the same as the system default. However, this doesn't work if you have set up and want to use a locale that isn't the system default one. Starting in Perl v5.20, you can tell the embedded Perl interpreter that the locale is already properly set up, and to skip doing its own normal initialization. It skips if the environment variable &quot;PERL_SKIP_LOCALE_INIT&quot; is set (even if set to 0 or &quot;&quot;). A perl that has this capability will define the C pre-processor symbol &quot;HAS_SKIP_LOCALE_INIT&quot;. This allows code that has to work with multiple Perl versions to do some sort of work-around when confronted with an earlier Perl.</p>
+<p>If your program is using the POSIX 2008 multi-thread locale functionality, you should switch into the global locale and set that up properly before starting the Perl interpreter. It will then properly switch back to using the thread-safe functions.</p> <h2>Hiding Perl_</h2>
+<p>If you completely hide the short forms of the Perl public API, add -DPERL_NO_SHORT_NAMES to the compilation flags. This means that for example instead of writing</p>
+
+<pre>    warn(&quot;%d bottles of beer on the wall&quot;, bottlecount);
+</pre>
+<p>you will have to write the explicit full form</p>
+
+<pre>    Perl_warn(aTHX_ &quot;%d bottles of beer on the wall&quot;, bottlecount);
+</pre>
+<p>(See &quot;Background and MULTIPLICITY&quot; in perlguts for the explanation of the &quot;aTHX_&quot;. ) Hiding the short forms is very useful for avoiding all sorts of nasty (C preprocessor or otherwise) conflicts with other software packages (Perl defines about 2400 APIs with these short names, take or leave few hundred, so there certainly is room for conflict.)</p> <h2>MORAL</h2>
+<p>You can sometimes <i>write faster code</i> in C, but you can always <i>write code faster</i> in Perl. Because you can use each from the other, combine them as you wish.</p> <h2>AUTHOR</h2>
+<p>Jon Orwant &lt;<i>orwant@media.mit.edu</i>&gt; and Doug MacEachern &lt;<i>dougm@covalent.net</i>&gt;, with small contributions from Tim Bunce, Tom Christiansen, Guy Decoux, Hallvard Furuseth, Dov Grobgeld, and Ilya Zakharevich.</p>
+<p>Doug MacEachern has an article on embedding in Volume 1, Issue 4 &lt;https://www.foo.be/docs/tpj/issues/vol1_4/ewtoc.html&gt; of The Perl Journal ( &lt;http://www.tpj.com/&gt; ). Doug is also the developer of the most widely-used Perl embedding: the mod_perl system (perl.apache.org), which embeds Perl in the Apache web server. Oracle, Binary Evolution, ActiveState, and Ben Sugars's nsapi_perl have used this model for Oracle, Netscape and Internet Information Server Perl plugins.</p> <h2>COPYRIGHT</h2>
+<p>Copyright (C) 1995, 1996, 1997, 1998 Doug MacEachern and Jon Orwant. All Rights Reserved.</p>
+<p>This document may be distributed under the same terms as Perl itself.</p>
