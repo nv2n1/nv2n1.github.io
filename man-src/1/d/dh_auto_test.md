@@ -8,21 +8,16 @@ url: "/docs/linux/man/1-dh_auto_test/"
 description: "dh_auto_test – automatically runs a package's test suites"
 ---
 
-<p> dh_auto_test &#8211; automatically runs a package&#8217;s test suites </p>
-<h2>SYNOPSIS</h2>
-<p> <code>dh_auto_test</code> [<i>build system options</i>] [<i>debhelper options</i>] [<code>&#8212;</code> <i>params</i>]</p>
-<h2>DESCRIPTION</h2>
-<p> <code>dh_auto_test</code> is a debhelper program that tries to automatically run a package&#8217;s test suite. It does so by running the appropriate command for the build system it detects the package uses. For example, if there&#8217;s a Makefile and it contains a <code>test</code> or <code>check</code> target, then this is done by running <code>make</code> (or <code>MAKE</code>, if the environment variable is set). If the test suite fails, the command will exit nonzero. If there&#8217;s no test suite, it will exit zero without doing anything. </p>
-<p> This is intended to work for about 90% of packages with a test suite. If it doesn&#8217;t work, you&#8217;re encouraged to skip using <code>dh_auto_test</code> at all, and just run the test suite manually.</p>
-<h2>OPTIONS</h2>
-<p> See &quot;<code>BUILD SYSTEM OPTIONS</code>&quot; in <i><a href="/docs/linux/man/7-debhelper/">debhelper</a></i>(7) for a list of common build system selection and control options.</p>
-<dl>
-<dt><code>&#8212;</code> <i>params</i></dt>
-<dd> Pass <i>params</i> to the program that is run, after the parameters that <code>dh_auto_test</code> usually passes.</dd></dl>
-<h2>NOTES</h2>
-<p> If the <code>DEB_BUILD_OPTIONS</code> environment variable contains <code>nocheck</code>, no tests will be performed.</p>
-<h2>SEE ALSO</h2>
-<p> <i><a href="/docs/linux/man/7-debhelper/">debhelper</a></i>(7) </p>
-<p> This program is a part of debhelper.</p>
-<h2>AUTHOR</h2>
-<p> Joey Hess &lt;joeyh [at] debian.org&gt; </p>
+<p>dh_auto_test – automatically runs a package's test suites</p> <h2>SYNOPSIS</h2>
+<pre><code>dh_auto_test [build system options] [debhelper options] [-- params]</code></pre><h2>DESCRIPTION</h2>
+<p><b>dh_auto_test</b> is a debhelper program that tries to automatically run a package's test suite. It does so by running the appropriate command for the build system it detects the package uses. For example, if there's a Makefile and it contains a <b>test</b> or <b>check</b> target, then this is done by running <b>make</b> (or <b>MAKE</b>, if the environment variable is set). If the test suite fails, the command will exit nonzero. If there's no test suite, it will exit zero without doing anything.</p>
+<p>This is intended to work for about 90% of packages with a test suite. If it doesn't work, you're encouraged to skip using <b>dh_auto_test</b> at all, and just run the test suite manually.</p> <h2>OPTIONS</h2>
+<p>See &quot;BUILD SYSTEM OPTIONS&quot; in <b><a href="/docs/linux/man/7-debhelper/">debhelper</a></b>(7) for a list of common build system selection and control options.</p>
+<dl> 
+<dt><b>--</b> <i>params</i></dt> 
+<dd>Pass <i>params</i> to the program that is run, after the parameters that <b>dh_auto_test</b> usually passes.</dd>
+</dl> <h2>NOTES</h2>
+<p>If the <b>DEB_BUILD_OPTIONS</b> environment variable contains <b>nocheck</b>, no tests will be performed.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/7-debhelper/">debhelper</a></b>(7)</p>
+<p>This program is a part of debhelper.</p> <h2>AUTHOR</h2>
+<p>Joey Hess &lt;joeyh@debian.org&gt;</p>
