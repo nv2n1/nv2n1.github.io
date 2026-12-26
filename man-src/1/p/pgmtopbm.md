@@ -5,26 +5,27 @@ name: "pgmtopbm"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pgmtopbm/"
-description: "pgmtopbm – convert a portable graymap into a portable bitmap"
+description: "pgmtopbm – convert a PGM image to PBM"
 ---
 
-<p> pgmtopbm &#8211; convert a portable graymap into a portable bitmap </p>
-<h2>SYNOPSIS</h2>
-<p> <code>pgmtopbm</code> [<code>-floyd</code>|<code>-fs</code>|<code>-threshold</code> |<code>-hilbert</code> |<code>-dither8</code>|<code>-d8</code>|<code>-cluster3</code> |<code>-c3</code>|<code>-cluster4</code>|<code>-c4</code> |<code>-cluster8</code>|<code>-c8</code>] [<code>-value</code> <i>val</i>] [<code>-clump</code> <i>size</i>] [<i>pgmfile</i>]</p>
-<h2>DESCRIPTION</h2>
-<p> Reads a portable graymap as input. Produces a portable bitmap as output. </p>
-<p> Note that there is no pbmtopgm converter. Any program that uses the Netpbm libraries to read PGM files, including virtually all programs in the Netpbm package, will read a PBM file automatically as if it were a PGM file. </p>
-<p> If you are using a less intelligent program that expects PGM input, use <code>pnmdepth</code> to convert the PBM file to PGM. As long as the depth is greater than 1, <code>pnmdepth</code> will generate PGM. This less intelligent program quite probably is also not intelligent enough to deal with general maxvals, so you should specify a depth of 255. </p>
-<h2>OPTIONS</h2>
-<p> The default quantization method is boustrophedonic Floyd-Steinberg error diffusion (<code>-floyd</code> or <code>-fs</code>). Also available are simple thresholding (<code>-threshold</code>); Bayer&#8217;s ordered dither (<code>-dither8</code>) with a 16&#215;16 matrix; and three different sizes of 45-degree clustered-dot dither (<code>-cluster3</code>, <code>-cluster4</code>, <code>-cluster8</code>). A space filling curve halftoning method using the Hilbert curve is also available. (<code>-hilbert</code>); </p>
-<p> Floyd-Steinberg will almost always give the best looking results; however, looking good is not always what you want. For instance, thresholding can be used in a pipeline with the <i>pnmconvol</i> tool, for tasks like edge and peak detection. And clustered-dot dithering gives a newspaper-ish look, a useful special effect. </p>
-<p> The <code>-value</code> flag alters the thresholding value for Floyd-Steinberg and simple thresholding. It should be a real number between 0 and 1. Above 0.5 means darker images; below 0.5 means lighter. </p>
-<p> The Hilbert curve method is useful for processing images before display on devices that do not render individual pixels distinctly (like laser printers). This dithering method can give better results than the dithering usually done by the laser printers themselves. The <code>-clump</code> flag alters the number of pixels in a clump. This is usually an integer between 2 and 100 (default 5). Smaller clump sizes smear the image less and are less grainy, but seem to loose some grey scale linearity. Typically a PGM image will have to be scaled to fit on a laser printer page (2400 x 3000 pixels for an A4 300 dpi page), and then dithered to a PBM image before being converted to a postscript file. A printing pipeline might look something like: pnmscale -xysize 2400 3000 image.pgm | pgmtopbm -hil | pnmtops -scale 0.25 &gt; image.ps </p>
-<p> All flags can be abbreviated to their shortest unique prefix.</p>
-<h2>REFERENCES</h2>
-<p> The only reference you need for this stuff is &quot;Digital Halftoning&quot; by Robert Ulichney, MIT Press, ISBN 0-262-21009-6. </p>
-<p> The Hilbert curve space filling method is taken from &quot;Digital Halftoning with Space Filling Curves&quot; by Luiz Velho, Computer Graphics Volume 25, Number 4, proceedings of SIGRAPH &#8217;91, page 81. ISBN 0-89791-436-8</p>
-<h2>SEE ALSO</h2>
-<p> <a href="/docs/linux/man/1-pbmreduce/">pbmreduce</a>(1), <a href="/docs/linux/man/5-pgm/">pgm</a>(5), <a href="/docs/linux/man/5-pbm/">pbm</a>(5), <a href="/docs/linux/man/1-pnmconvol/">pnmconvol</a>(1), <a href="/docs/linux/man/1-pnmscale/">pnmscale</a>(1), <a href="/docs/linux/man/1-pnmtops/">pnmtops</a>(1)</p>
-<h2>AUTHOR</h2>
-<p> Copyright (C) 1989 by Jef Poskanzer. </p>
+<p>pgmtopbm – convert a PGM image to PBM</p>
+ <h2>SYNOPSIS</h2>
+<p>pgmtopbm</p><p>[-floyd | -fs | -threshold | -hilbert | -dither8 | -d8 | -cluster3 | -c3 | -cluster4 | -c4 | -cluster8 | -c8]</p><p>[-value val]</p><p>[-clump size]</p><p>[-randomseed integer]</p><p>[pgmfile]</p><h2>DESCRIPTION</h2>
+<p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
+<p>This program is almost entirely obsolete since Netpbm 10.23 (July 2004). Use <b><b>pamditherbw</b></b>(1) to do what this program used to do.</p>
+<p><b>pgmtopbm</b> never was the simple converter it appeared to be. It was a dithering program. Unfortunately, it didn't do the dithering properly because it treated the PGM input samples as if they were directly proportional to light intensity, but they are actually gamma-adjusted.</p>
+<p><b>pamditherbw</b> is backward compatible with <b>pgmtopbm</b> except that it</p>
+
+<ul> <li>does the correct gamma adjustments.</li> <li>produces PAM output instead of PBM. (Modern Netpbm programs that accept PBM input also accept PAM input, but if you need actual PBM, you can use <b>pamtopnm</b> with <b>pamditherbw</b>). <p>So use the manual for <b>pamditherbw</b> for <b>pgmtopbm</b>, except ignore anything that says it was added after Netpbm Release 10.23 and ignore any options that are not shown in the synopsis above.</p> </li>
+</ul>
+<p>Although <b>pgmtopbm</b> is mostly obsolete, the simple threshold method (specified by <b>-threshold</b>) is an exception. Unlike the other conversion methods, gamma-adjustment is not an issue with simple thresholding and <b>pgmtopbm</b> can produce PBM output directly. Note that even in this basic mode of operation <b>pgmtopbm</b> may produce output which is slightly different from what <b>pamditherbw</b> does because of differences in internal calculation.</p>
+<p>If you just want to convert a PGM image with maxval 1 to PBM, use <b><b>pamtopnm</b></b>(1).</p>
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-pamditherbw/">pamditherbw</a></b>(1), <b><a href="/docs/linux/man/1-pamtopnm/">pamtopnm</a></b>(1), <b><a href="/docs/linux/man/1-pbmtopgm/">pbmtopgm</a></b>(1), <b><a href="/docs/linux/man/1-pamthreshold/">pamthreshold</a></b>(1), <b><a href="/docs/linux/man/1-pbmreduce/">pbmreduce</a></b>(1), <b>pgm</b>(1), <b>pbm</b>(1)</p>
+ <h2>AUTHOR</h2>
+<p>Copyright (C) 1989 by Jef Poskanzer.</p> <h2>DOCUMENT SOURCE</h2>
+<p>This manual page was generated by the Netpbm tool 'makeman' from HTML source. The master documentation is at</p>
+<dl> 
+ 
+<dd><b>http://netpbm.sourceforge.net/doc/pgmtopbm.html</b></dd>
+</dl>

@@ -8,41 +8,32 @@ url: "/docs/linux/man/1-pgmmorphconv/"
 description: "pgmmorphconv – perform morphological convolutions: dilation, erosion"
 ---
 
-<p> pgmmorphconv &#8211; perform morphological convolutions: dilation, erosion</p>
-<h2>SYNOPSIS</h2>
-<p> <code>pgmmorphconv</code> [ <code>-erode</code> | <code>-dilate</code> | <code>-open</code> | <code>-close</code> ] <i>templatefile</i> [<i>pgmfile</i>] </p>
-<p> Minimum unique abbreviation of option is acceptable. You may use double hyphens instead of single hyphen to denote options. You may use white space in place of the equals sign to separate an option name from its value. </p>
-<h2>DESCRIPTION</h2>
-<p> This program is part of <code><a href="/docs/linux/man/1-netpbm/">Netpbm</a></code>(1) </p>
-<p> <code>pgmmorphconv</code> performs morphological convolutions on a PGM image: dilation and erosion. </p>
-<p> <code>pgmmorphconv</code> performs a &quot;topological&quot; convolution. For each pixel of the input, <code>pgmmorphconv</code> generates an output pixel in the same position. To determine the intensity of the output pixel, <code>pgmmorphconv</code> lays the template image over the input image such that the middle pixel of the template is over the input pixel in question. <code>pgmmorphconv</code> looks at the input pixels underneath each white pixel in the template. For a dilation, the maximum intensity of all those pixels is the intensity of the output pixel. For an erosion, it is the minimum. </p>
-<p> Thus, the dilation effect is that bright areas of the input get bigger and dark areas smaller. The erosion effect is the opposite. The simplest template image would be one with a white pixel in the middle and the rest black. This would produce an output image identical to the input. Another simple template image is a fully white square. This causes bright or dark areas to expand in all directions. A template image that is white on the left side and black on the right would smear the image to the right. </p>
-<p> The template file named by <i>templatefile</i> contains the template image as a PBM image. It must have an odd number of rows and an odd number of columns, so there is a definite middle pixel. It must contain at least one white pixel. </p>
-<p> This is similar to the continuous convolution done by <code>pnmconvol</code>, except that with <code>pnmconvol</code> the output intensity is a weighted average of nearby input pixels instead of a minimum or maximum. </p>
-<p> This convolution changes the three Minkowski integrals in a predefined way, and can be used to filter an image to enhance certain features, to ease their automatic recognition. </p>
-<p> The options <code>-erode</code> and <code>-dilate</code> obviously produce an erosion or dilation, respectively. </p>
-<p> The <code>-open</code> option causes <code>pgmmorphconv</code> to perform first an erode and then a dilate operation. The <code>-close</code> option causes a dilate first and then an erode. If you specify none of these options, it is the same as <code>-dilate</code>. </p>
-<h2>SEE ALSO</h2>
-<dl>
-<dt>&bull;</dt>
-<dd>
-<p> <code><a href="/docs/linux/man/1-pgmminkowski/">pgmminkowski</a></code>(1) </p>
-</dd><dt>&bull;</dt>
-<dd>
-<p> <code><a href="/docs/linux/man/1-pnmconvol/">pnmconvol</a></code>(1) </p>
-</dd><dt>&bull;</dt>
-<dd>
-<p> <code>pgm</code>(1) </p>
-</dd></dl>
-<p> For more information about morphological convolutions, see e.g. </p>
-<dl>
-<dt>&bull;</dt>
-<dd>
-<p>&nbsp;K. Michielsen and H. De Raedt,&nbsp;&quot;Integral-Geometry Morphological Image Analysis&quot;,�&nbsp;Phys. Rep. 347, 461-538&nbsp;(2001). </p>
-</dd><dt>&bull;</dt>
-<dd>
-<p>&nbsp;J.S. Kole, K. Michielsen, and H. De Raedt,&nbsp;&quot;Morphological Image Analysis of Quantum Motion in Billiards&quot;, Phys. Rev. E 63, 016201-1 &#8211; 016201-7&nbsp;(2001)&nbsp; </p>
-</dd></dl>
-<h2>AUTHORS</h2>
-<p> Luuk van Dijk, 2001. </p>
-<p> Based on work which is Copyright (C) 1989, 1991 by Jef Poskanzer. </p>
+<p>pgmmorphconv – perform morphological convolutions: dilation, erosion</p>
+ <h2>SYNOPSIS</h2>
+<p>pgmmorphconv [ -erode | -dilate | -open | -close | -gradient ] templatefile [pgmfile]</p><p>Minimum unique abbreviation of option is acceptable. You may use double hyphens instead of single hyphen to denote options. You may use white space in place of the equals sign to separate an option name from its value.</p><h2>DESCRIPTION</h2>
+<p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
+<p><b>pgmmorphconv</b> performs morphological convolutions on a PGM image: dilation and erosion.</p>
+<p><b>pgmmorphconv</b> performs a &quot;topological&quot; convolution. For each pixel of the input, <b>pgmmorphconv</b> generates an output pixel in the same position. To determine the intensity of the output pixel, <b>pgmmorphconv</b> lays the template image over the input image such that the middle pixel of the template is over the input pixel in question. <b>pgmmorphconv</b> looks at the input pixels underneath each white pixel in the template. For a dilation, the maximum intensity of all those pixels is the intensity of the output pixel. For an erosion, it is the minimum.</p>
+<p>Thus, the dilation effect is that bright areas of the input get bigger and dark areas smaller. The erosion effect is the opposite. The simplest template image would be one with a white pixel in the middle and the rest black. This would produce an output image identical to the input. Another simple template image is a fully white square. This causes bright or dark areas to expand in all directions. A template image that is white on the left side and black on the right would smear the image to the right.</p>
+<p>The template file named by <i>templatefile</i> contains the template image as a PBM image. It must have an odd number of rows and an odd number of columns, so there is a definite middle pixel. It must contain at least one white pixel.</p>
+<p>This is similar to the continuous convolution done by <b>pnmconvol</b>, except that with <b>pnmconvol</b> the output intensity is a weighted average of nearby input pixels instead of a minimum or maximum.</p>
+<p>This convolution changes the three Minkowski integrals in a predefined way, and can be used to filter an image to enhance certain features, to ease their automatic recognition.</p>
+ <h2>OPTIONS</h2>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pgmmorphconv</b> recognizes the following command line options:</p>
+<p>The options <b>-erode</b> and <b>-dilate</b> obviously produce an erosion or dilation, respectively.</p>
+<p>The <b>-open</b> option causes <b>pgmmorphconv</b> to perform first an erode and then a dilate operation. The <b>-close</b> option causes a dilate first and then an erode. If you specify none of these options, it is the same as <b>-dilate</b>.</p>
+<p>With <b>-gradient</b>, <b>pgmmorphconv</b> produces an image which is the difference between the eroded image and the dilated image. <b>-gradient</b> was new in Netpbm 10.70 (March 2015).</p>
+ <h2>SEE ALSO</h2>
+<ul> <li><b><a href="/docs/linux/man/1-pgmminkowski/">pgmminkowski</a></b>(1)</li> <li><b><a href="/docs/linux/man/1-pnmconvol/">pnmconvol</a></b>(1)</li> <li><b>pgm</b>(1)  </li>
+</ul>
+<p>For more information about morphological convolutions, see e.g.</p>
+
+<ul> <li><a href="http://rugth30.phys.rug.nl/pdf/prechaos.pdf"> <br/> J.S. Kole, K. Michielsen, and H. De Raedt, &quot;Morphological Image Analysis of Quantum Motion in Billiards&quot;, Phys. Rev. E 63, 016201-1 - 016201-7 (2001)</a> </li> <li>K. Michielsen and H. De Raedt, &quot;Integral-Geometry Morphological Image Analysis&quot;, Phys. Rep. 347, 461-538 (2001).     </li>
+</ul> <h2>AUTHORS</h2>
+<p>Luuk van Dijk, 2001.</p>
+<p>Based on work which is Copyright (C) 1989, 1991 by Jef Poskanzer.</p> <h2>DOCUMENT SOURCE</h2>
+<p>This manual page was generated by the Netpbm tool 'makeman' from HTML source. The master documentation is at</p>
+<dl> 
+ 
+<dd><b>http://netpbm.sourceforge.net/doc/pgmmorphconv.html</b></dd>
+</dl>

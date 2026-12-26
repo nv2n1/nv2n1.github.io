@@ -8,17 +8,28 @@ url: "/docs/linux/man/1-pnmquantall/"
 description: "pnmquantall – run Pnmquant on a bunch of files all at once, so they share a common colormap"
 ---
 
-<p> pnmquantall &#8211; run Pnmquant on a bunch of files all at once, so they share a common colormap</p>
-<h2>SYNOPSIS</h2>
-<p> <code>pnmquantall</code> </p>
-<p> [<code>-ext</code> <i>extension</i>] <i>ncolors</i> <i>netpbm_file</i>&#8230; </p>
-<p> Note that the usual syntax rules for Netpbm programs <i>don&#8217;t apply</i> to this program. For example, you can&#8217;t abbreviation -ext and you can&#8217;t put it anywhere on the line you want. </p>
-<h2>DESCRIPTION</h2>
-<p> This program is part of <code><a href="/docs/linux/man/1-netpbm/">Netpbm</a></code>(1) </p>
-<p> <code>pnmquantall</code> takes a bunch of Netpbm image files as input, chooses <i>ncolors</i> colors to best represent all of the images, maps the existing colors to the new ones, and <code>overwrites the input files</code> with the new quantized versions. </p>
-<p> If you don&#8217;t want to overwrite your input files, use the <code>-ext</code> option. The output files are then named the same as the input files, plus a period and the extension text you specify. </p>
-<p> The purpose is this: Let&#8217;s say you&#8217;ve got a dozen PPMs that you want to display on the screen all at the same time. Your screen can only display 256 different colors, but the PPMs have a total of a thousand or so different colors. For a single image you solve this problem with <code>pnmquant</code>; <code>pnmquantall</code> solves it for multiple images. </p>
-<p> Note that another approach to this problem is to pre-select a set of colors and then use <code>pnmremap</code> to separately quantize each PPM to that set.) </p>
-<p> This is a rather simple program that runs <code>pnmcolormap</code> and <code>pnmremap</code>. If you are considering using it in a program of any sophistication, you should probably just run those programs directly. Even if you are typing it, you may want to do the steps manually because it gives you access to the various options of <code>pnmcolormap</code> and <code>pnmremap</code> for doing the quantization differently. </p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-pnmquant/">pnmquant</a></code>(1) , <code><a href="/docs/linux/man/1-pnmremap/">pnmremap</a></code>(1) , <code><a href="/docs/linux/man/1-pnmcolormap/">pnmcolormap</a></code>(1) , <code>pnm</code>(1) </p>
+<p>pnmquantall – run Pnmquant on a bunch of files all at once, so they share a common colormap</p>
+ <h2>SYNOPSIS</h2>
+<p>pnmquantall</p><p>[-ext extension] ncolors netpbm_file...</p><p>Note that the usual syntax rules for Netpbm programs don't apply to this program. For example, you can't abbreviate -ext and you can't put it anywhere on the line you want.</p><h2>DESCRIPTION</h2>
+<p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
+<p><b>pnmquantall</b> takes a bunch of Netpbm image files as input, chooses <i>ncolors</i> colors to best represent all of the images, maps the existing colors to the new ones, and <b>overwrites the input</b> <b>files</b> with the new quantized versions.</p>
+<p>If you don't want to overwrite your input files, use the <b>-ext</b> option. The output files are then named the same as the input files, plus a period and the extension text you specify.</p>
+<p>The purpose is this: Let's say you've got a dozen PPMs that you want to display on the screen all at the same time. Your screen can only display 256 different colors, but the PPMs have a total of a thousand or so different colors. For a single image you solve this problem with <b>pnmquant</b>; <b>pnmquantall</b> solves it for multiple images.</p>
+<p>Note that another approach to this problem is to pre-select a set of colors and then use <b>pnmremap</b> to separately quantize each PPM to that set.)</p>
+<p>This is a rather simple program that runs <b>pnmcolormap</b> and <b>pnmremap</b>. If you are considering using it in a program of any sophistication, you should probably just run those programs directly. Even if you are typing it, you may want to do the steps manually because it gives you access to the various options of <b>pnmcolormap</b> and <b>pnmremap</b> for doing the quantization differently.</p>
+
+ <h2>OPTIONS</h2>
+<p><b>pnmquantall</b> recognizes the following command line option:</p>
+
+<dl> 
+<dt><b>-ext</b> <i>extension</i></dt> 
+<dd>Specify an extension for the output files. By default the input files are overwritten.  </dd>
+</dl>
+<p><b>pnmquantall</b> does not recognize the options common to all programs based on libnetpbm (See Common Options .) However, the <b>-version</b> option works.</p>
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-pnmquant/">pnmquant</a></b>(1), <b><a href="/docs/linux/man/1-pnmremap/">pnmremap</a></b>(1), <b><a href="/docs/linux/man/1-pnmcolormap/">pnmcolormap</a></b>(1), <b>pnm</b>(1)</p> <h2>DOCUMENT SOURCE</h2>
+<p>This manual page was generated by the Netpbm tool 'makeman' from HTML source. The master documentation is at</p>
+<dl> 
+ 
+<dd><b>http://netpbm.sourceforge.net/doc/pnmquantall.html</b></dd>
+</dl>

@@ -5,40 +5,22 @@ name: "pngtopnm"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pngtopnm/"
-description: "pngtopnm – convert a Portable Network Graphics file into portable anymap"
+description: "pngtopnm – Convert a PNG image to PNM: replaced by pngtopam"
 ---
 
-<p> pngtopnm &#8211; convert a Portable Network Graphics file into portable anymap </p>
-<h2>SYNOPSIS</h2>
-<p> <code>pngtopnm</code> [-verbose] [-alpha | -mix] [-background color]<br/>
- [-gamma value] [-text file] [-time] [<i>pngfile</i>]</p>
-<h2>DESCRIPTION</h2>
-<p> Reads a Portable Network Graphics as input. Produces a portable anymap as output. The type of the output file depends on the input file &#8211; if it&#8217;s black &amp; white, a <i>pbm</i> file is written, else if it&#8217;s grayscale a <i>pgm</i> file, else a <i>ppm</i> file.</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-verbose</code></dt>
-<dd> Display the format of the input file and the type of the output file. If the chunks are part of the <i>png-file,</i> the alpha, transparency and gamma-values will be indicated.</dd>
-<dt><code>-alpha</code></dt>
-<dd> Output the alpha channel or transparency mask of the image. The result is either a <i>pbm</i> file or <i>pgm</i> file, depending on whether different levels of transparency appear.</dd>
-<dt><code>-mix</code></dt>
-<dd> Compose the image with the transparency or alpha mask against a the background. When a background chunk is available that color is taken, else black will do.</dd>
-<dt><code>-background color</code></dt>
-<dd> If no background color chunck is present in the <i>png-file,</i> or when another color is required this parameter can be used to set the background color of images. This is especially useful for alpha-channel images or those with transparency chunks. The format, to specify the color in, is either (in the case of orange) &quot;1.0,0.5,0.0&quot;, where the values are floats between zero and one, or with the syntax &quot;#RGB&quot;, &quot;#RRGGBB&quot; or &quot;#RRRRGGGGBBBB&quot; where R, G and B are hexa-decimal numbers.</dd>
-<dt><code>-gamma value</code></dt>
-<dd> Converts the image to a new display-gamma value. When a gAMA chunk is present in the <i>png-file,</i> the image-gamma value will be used. When not, the image-gamma is considered to be 1.0. Based on the image-gamma and the display-gamma given with this option the colors written to the <i>pnm-file</i> will be adjusted.<br/>
- Because the gamma&#8217;s of uncompensated monitors are around 2.6, which results in an image-gamma of 0.45, some typical situations are: when the image-gamma is 0.45 (use -verbose to check) and the picture is too light, your system is gamma-corrected, so convert with &quot;-gamma 1.0&quot;. When no gAMA chunk is present or the image-gamma is 1.0, use 2.2 to make the picture lighter and 0.45 to make the picture darker.</dd>
-<dt><code>-text file</code></dt>
-<dd> Writes the tEXt and zTXt chunks to a file, in a format as described in the <i>pnmtopng</i> man-page. These chunks contain text comments or annotations.</dd>
-<dt><code>-time</code></dt>
-<dd> Prints the tIME chunk to stderr.</dd></dl>
-<p> All flags can be abbreviated to their shortest unique prefix.</p>
-<h2>SEE ALSO</h2>
-<p> <a href="/docs/linux/man/1-pnmtopng/">pnmtopng</a>(1), ptot(1), <a href="/docs/linux/man/1-pnmgamma/">pnmgamma</a>(1), <a href="/docs/linux/man/5-pnm/">pnm</a>(5)</p>
-<h2>NOTE</h2>
-<p> Instead of pngtopnm|pnmtoxxx, a specific converter should be used, if available. E.g. <i>ptot</i> (PNG to TIFF conversion), etc.</p>
-<h2>BUGS</h2>
-<p> There could be an option to read the comment text from pnm comments instead of a separate file. </p>
-<p> The program could be much faster, with a bit of code optimizing.</p>
-<h2>AUTHORS</h2>
-<p> Copyright (C) 1995-1997 by Alexander Lehmann </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;and Willem van Schaik. </p>
+<p>pngtopnm – Convert a PNG image to PNM: replaced by pngtopam</p>
+ <h2>SYNOPSIS</h2>
+<p>pngtopnm [-verbose] [-alpha | -mix] [-background=color] [-gamma=value] [-text=filename] [-time] [pngfile]</p><p>Minimum unique abbreviation of option is acceptable. You may use double hyphens instead of single hyphen to denote options. You may use white space in place of the equals sign to separate an option name from its value.</p><h2>DESCRIPTION</h2>
+<p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
+<p><b>pngtopnm</b> was obsoleted by <b><b>pngtopam</b></b>(1), introduced with Netpbm 10.44 (September 2008). <b>pngtopam</b> is backward compatible with <b>pngtopnm</b>, plus adds many additional functions, including the ability to produce a PAM image that includes a transparency (alpha) channel.</p>
+<p>Starting in Release 10.48, <b>pngtopnm</b> is just an alias for <b>pngtopam</b>.</p>
+<p><b>pngtopnm</b> remained in the Netpbm package through Release 10.47 because it may have fewer bugs than <b>pngtopam</b> in those releases, and may be faster in some environments. But <b>pngtopnm</b>'s incompatibility with the most current PNG libraries makes it impractical to maintain along with <b>pngtopam</b> now.</p>
+<p>In releases before 10.48, you can use the <b>pngtopam</b> documentation for <b>pngtopnm</b>, considering the following differences:</p>
+
+<ul> <li><b>pngtopnm</b> options are a subset of <b>pngtopam</b>'s, as documented above.  </li> <li>Any change that the <b>pngtopam</b> manual says happened in or after Netpbm 10.44 doesn't apply to <b>pngtopnm</b>.</li>
+</ul> <h2>DOCUMENT SOURCE</h2>
+<p>This manual page was generated by the Netpbm tool 'makeman' from HTML source. The master documentation is at</p>
+<dl> 
+ 
+<dd><b>http://netpbm.sourceforge.net/doc/pngtopnm.html</b></dd>
+</dl>

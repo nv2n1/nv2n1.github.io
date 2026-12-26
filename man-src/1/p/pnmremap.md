@@ -5,42 +5,86 @@ name: "pnmremap"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pnmremap/"
-description: "pnmremap – replace colors in a PPM image with colors from another set"
+description: "pnmremap – replace colors in a PNM image with colors from another set"
 ---
 
-<p> pnmremap &#8211; replace colors in a PPM image with colors from another set</p>
-<h2>SYNOPSIS</h2>
-<p> <code>pnmremap</code> [<code>-floyd</code>|<code>-fs</code>|<code>-nfloyd</code>|<code>-nofs</code>] [<code>-firstisdefault</code>] [<code>-verbose</code>] [<code>-mapfile=</code><i>mapfile</i>] [<code>-missingcolor=</code><i>color</i>] [<i>pnmfile</i>] </p>
-<p> All options can be abbreviated to their shortest unique prefix. You may use two hyphens instead of one to designate an option. You may use either white space or an equals sign between an option name and its value. </p>
-<h2>DESCRIPTION</h2>
-<p> <code>pnmremap</code> replaces the colors in an input image with those from a colormap you specify. Where a color in the input is not in the colormap, you have three choices: 1) choose the closest color from the colormap; 2) choose the first color from the colormap; 3) use a color specified by a command option. (In this latter case, if the color you specify is not in your color map, the output will not necessarily contain only colors from the colormap). </p>
-<p> Two reasons to do this are: 1) you want to reduce the number of colors in the input image; and 2) you need to feed the image to something that can handle only certain colors. </p>
-<p> To reduce colors, you can generate the colormap with <code>ppmcolormap</code>. Example: </p>
-<p> <code>ppmcolormap testimg.ppm 256 &gt;colormap.ppm</code><br/>
- <code>ppmremap -map=colormap.ppm testimg.ppm </code><br/>
- <code>&gt;reduced_testimg.ppm</code> </p>
-<p> To limit colors to a certain set, a typical example is to create an image for posting on the World Wide Web, where different browsers know different colors. But all browsers are supposed to know the 216 &quot;web safe&quot; colors which are essentially all the colors you can represent in a PPM image with a maxval of 5. So you can do this: </p>
-<p> <code>ppmcolors 5 &gt;websafe.ppm</code><br/>
- <code>ppmremap -map=webafe.ppm testimg.ppm &gt;websafe_testimg.ppm</code> </p>
-<p> The output image has the same type and maxval as the map file. </p>
-<h2>PARAMETERS</h2>
-<p> There is one parameter, which is required: The file specifcation of the input PNM file. </p>
-<p> <code>OPTIONS</code></p>
-<dl>
-<dt><code>-floyd</code></dt>
-<dd> <code>-fs</code> <code>-nofloyd</code> <code>-nofs</code> These options determine whether Floyd-Steinberg dithering is done. Without Floyd-Steinberg, the selection of output color of a pixel is based on the color of only the corresponding input pixel. With Floyd-Steinberg, multiple input pixels are considered so that the average color of an area tends to stay more the same than without Floyd-Steinberg. For example, if you map an image with a black, gray, gray, and white pixel adjacent, through a map that contains only black and white, it might result in an output of black, black, white, white. Pixel-by-pixel mapping would instead map both the gray pixels to the same color. </dd>
-<p> <code>-fs</code> is a synomym for <code>-floyd</code>. <code>-nofs</code> is a synonym for <code>-nofloyd</code>. </p>
-<p> The default is <code>-nofloyd</code>. </p>
-<dt><code>-firstisdefault</code></dt>
-<dd> This affects what happens with a pixel in the input image whose color is not in the map file. If you specify neither <code>-firstisdefault</code> nor <code>-missingcolor</code>, <code>pnmremap</code> chooses for the output the color in the map which is closest to the color in the input. With <code>-firstisdefault</code>, <code>pnmremap</code> instead uses the first color in the colormap. </dd>
-<p> If you specify <code>-firstisdefault</code>, the maxval of your input must match the maxval of your colormap. </p>
-<dt><code>-missingcolor=</code><i>color</i></dt>
-<dd> This affects what happens with a pixel in the input image whose color is not in the map file. If you specify neither <code>-firstisdefault</code> nor <code>-missingcolor</code>, <code>pnmremap</code> chooses for the output the color in the map which is closest to the color in the input. With <code>-missingcolor</code>, <code>pnmremap </code> uses <i>color</i>. <i>color</i> need not be in the colormap. </dd>
-<p> If you specify <code>-missingcolor</code>, the maxval of your input must match the maxval of your colormap. </p>
-<dt><code>-verbose</code></dt>
-<dd> Display helpful messages about the mapping process. </dd>
+<p>pnmremap – replace colors in a PNM image with colors from another set</p>
+ <h2>SYNOPSIS</h2>
+<p>pnmremap</p><p>-mapfile=palettefile</p><p>[-floyd|-fs|-nfloyd|-nofs]</p><p>{[-norandom]|randomseed=n}</p><p>[-firstisdefault]</p><p>[-verbose]</p><p>[-missingcolor=colorspec]</p><p>[pnmfile]</p><p>All options can be abbreviated to their shortest unique prefix. You may use two hyphens instead of one to designate an option. You may use either white space or an equals sign between an option name and its value.</p><h2>DESCRIPTION</h2>
+<p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
+<p><b>pnmremap</b> replaces the colors in an input image with those from a palette you specify. Where colors in the input are present in the palette, they just stay the same in the output. But where the input contains a color that is not in the palette, <b>pnmremap</b> gives you these choices:</p>
+
+<ul> <li>Choose the closest color from the palette.  </li> <li>Choose the first color from the palette.  </li> <li>Use a color specified by a command option (<b>-missing</b>).  </li> <li>Dither. This means rather than mapping pixel by pixel, <b>pnmremap</b> uses colors from the palette to try to make multi-pixel regions of the output have the same average color as the input (for another kind of dithering, see <b>ppmdither</b>).   </li>
+</ul>
+<p>Two reasons to use this program are: 1) you want to reduce the number of colors in the input image; and 2) you need to feed the image to something that can handle only certain colors.</p>
+<p>To reduce colors, you can generate the palette with <b>pnmcolormap</b>.</p>
+<p>By default, <b>pnmremap</b> maps an input color that is not in the palette to the closest color that <i>is</i> in the palette. Closest means with the smallest Cartesian distance in the red, green, blue brightness space (smallest sum of the squares of the differences in red, green, and blue ITU-R Recommendation BT.709 gamma-adjusted intensities).</p>
+<p>You can instead specify a single default color for <b>pnmremap</b> to use for any color in the input image that is not in the palette. Use the <b>-missing</b> option for this.</p>
+<p>You can also specify that the first color in the palette image is the default. Use the <b>-firstisdefault</b> option for this.</p>
+<p>The palette is simply a PNM image. The colors of the pixels in the image are the colors in the palette. Where the pixels appear in the image, and the dimensions of the image, are irrelevant. Multiple pixels of the same color are fine. However, a palette image is typically a single row with one pixel per color.</p>
+<p>If you specify <b>-missing</b>, the color you so specify is in the palette in addition to whatever is in the palette image.</p>
+<p>For historical reasons, Netpbm sometimes calls the palette a &quot;colormap.&quot; But it doesn't really map anything. <b>pnmremap</b> creates its own map, based on the palette, to map colors from the input image to output colors.</p>
+ <h3>Palette/Image Type Mismatch</h3>
+<p>In the simple case, the palette image is of the same depth (number of planes, i.e. number of components in each tuple (pixel)) as the input image and <b>pnmremap</b> just does a straightforward search of the palette for each input tuple (pixel). In fact, <b>pnmremap</b> doesn't even care if the image is a visual image.</p>
+<p>But what about when the depths differ? In that case, <b>pnmremap</b> converts the input image (in its own memory) to match the palette and then proceeds as above.</p>
+<p>There are only two such cases in which <b>pnmremap</b> knows how to do the conversion: when one of them is tuple type RGB, depth 3, and the other is tuple type GRAYSCALE or BLACKANDWHITE, depth 1; and vice versa.</p>
+<p>In any other case, <b>pnmremap</b> issues and error message and fails.</p>
+<p>Note that as long as your input and palette images are PNM, they'll always fall into one of the cases <b>pnmremap</b> can handle. There's an issue only if you're using some exotic PAM image.</p>
+<p>Before Netpbm 10.27 (March 2005), <b>pnmremap</b> could not handle the case of a palette of greater depth than the input image. (It would issue an error message and fail in that case). You can use <b>ppmtoppm</b> to increase the depth of the input image to work around this limitation.</p>
+<p>In any case, the output image has the same tuple type and depth as the palette image.</p>
+ <h3>Multiple Image Stream</h3>
+<p><b>pnmremap</b> handles a multiple image input stream, producing a multiple image output stream. The input images need not be similar in any way.</p>
+<p>Before Netpbm 10.30 (October 2005), <b>pnmremap</b> ignored any image after the first.</p>
+
+ <h3>Examples</h3>
+<pre>pnmcolormap testimg.ppm 256 &gt;palette.ppm
+pnmremap -map=palette.ppm testimg.ppm &gt;reduced_testimg.ppm
+</pre>
+<p>To limit colors to a certain set, a typical example is to create an image for posting on the World Wide Web, where different browsers know different colors. But all browsers are supposed to know the 216 &quot;web safe&quot; colors which are essentially all the colors you can represent in a PPM image with a maxval of 5. So you can do this:</p>
+
+<pre>pamseq 3 5 &gt;websafe.pam
+pnmremap -map=websafe.pam testimg.ppm &gt;websafe_testimg.ppm
+</pre>
+<p>Another useful palette is one for the 8 color IBM TTL color set, which you can create with</p>
+<pre>pamseq 3 1 &gt;ibmttl.pam
+</pre>
+<p>If you want to quantize one image to use the colors in another one, just use the second one as the palette. You don't have to reduce it down to only one pixel of each color, just use it as is.</p>
+<p>The output image has the same type and maxval as the palette image.</p>
+ <h2>PARAMETERS</h2>
+<p>There is one parameter, which is required: The file specification of the input PNM file.</p>
+
+ <h2>OPTIONS</h2>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pnmremap</b> recognizes the following command line options:</p>
+
+<dl> 
+<dt><b>-mapfile=</b><i>palettefilename</i></dt> 
+<dd>This names the file that contains the palette image. <p>This option is mandatory.</p>  </dd> 
+<dt><b>-floyd</b></dt> 
+ 
+<dt><b>-fs</b></dt> 
+ 
+<dt><b>-nofloyd</b></dt> 
+ 
+<dt><b>-nofs</b></dt> 
+<dd>These options determine whether <b>pnmremap</b> does Floyd-Steinberg dithering. Without Floyd-Steinberg, <b>pnmremap</b> selects the output color of a pixel based on the color of only the corresponding input pixel. With Floyd-Steinberg, <b>pnmremap</b> considers regions of pixels such that the average color of a region is the same in the output as in the input. The dithering effect appears as a dot pattern up close, but from a distance, the dots blend so that you see more colors than are present in the color map. <p>As an example, if your color map contains only black and white, and the input image has 4 adjacent pixels of gray, <b>pnmremap</b> with Floyd-Steinberg would generate output pixels black, white, black, white, which from a distance looks gray. But without Floyd-Steinberg, <b>pnmremap</b> would generate 4 white pixels, white being the single-pixel approximation of gray.</p> <p>Floyd-Steinberg gives vastly better results on images where unmodified quantization has banding or other artifacts, especially when going to a small number of colors such as the above IBM set. However, it does take substantially more CPU time.</p> <p><b>-fs</b> is a synonym for <b>-floyd</b>. <b>-nofs</b> is a synonym for <b>-nofloyd</b>.</p> <p>The default is <b>-nofloyd</b>.</p> <p>Before Netpbm 10.46 (March 2009), dithering doesn't work quite as you expect if the color map has a lower maxval than the input. <b>pnmremap</b> reduces the color resolution to the color map's maxval before doing any dithering, so the dithering does not have the effect of making the image, at a distance, appear to have the original maxval. In current Netpbm, it does.</p>  </dd> 
+<dt><b>-norandom</b></dt> 
+<dd>This option affects a detail of the Floyd-Steinberg dithering process. It has no effect if you aren't doing Floyd-Steinberg dithering. <p>By default, <b>pnmremap</b> initializes the error propagation accumulator to random values to avoid the appearance of unwanted patterns. This is an extension of the original Floyd-Steinberg algorithm.</p> <p>A drawback of this is that the same <b>pnmremap</b> on the same input produces slightly different output every time, which makes comparison difficult.</p> <p>With <b>-norandom</b>, <b>pnmremap</b> initializes the error accumulators to zero and the output is completely predictable.</p> <p>Alternatively, you can use <b>-randomseed</b> to get randomization across the image, but still have repeatable results.</p> <p>You cannot specify this along with <b>-randomseed</b>.</p> <p><b>-norandom</b> was new in Netpbm 10.39 (June 2007).</p>   </dd> 
+<dt><b>-randomseed=</b><i>n</i></dt> 
+<dd>This option affects a detail of the Floyd-Steinberg dithering process. It has no effect if you aren't doing Floyd-Steinberg dithering. <p>This option supplies the seed for the random number generator used in the randomization process described in the explanation of the <b>-norandom</b> option. If you run <b>pnmremap</b> twice with the same <b>-randomseed</b> value, you will get identical results.</p> <p>If you do not specify <b>-randomseed</b>, <b>pnmremap</b> chooses a seed at random, adding another level of randomness to the dithering.</p> <p>You cannot specify this along with <b>-norandom</b>.</p> <p>This option was new in Netpbm 10.82 (March 2018).</p>   </dd> 
+<dt><b>-firstisdefault</b></dt> 
+<dd>This tells <b>pnmremap</b> to map any input color that is not in the palette to the first color in the palette (the color of the pixel in the top left corner of the palette image) <p>See DESCRIPTION .</p> <p>If you specify <b>-firstisdefault</b>, the maxval of your input must match the maxval of your palette image.</p>  </dd> 
+<dt><b>-missingcolor=</b><i>colorspec</i></dt> 
+<dd>This specifies the default color for <b>pnmremap</b> to map to a color in the input image that isn't in the palette. <i>color</i> may or may not be in the palette image; it is part of the palette regardless. <p><i>colorspec</i> is as described for the argument of the <b>pnm_parsecolor()</b> library routine .</p> <p>If you specify <b>-missingcolor</b>, the maxval of your input must match the maxval of your palette image.</p>  </dd> 
+<dt><b>-verbose</b></dt> 
+<dd>Display helpful messages about the mapping process.     </dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-pnmcolormap/">pnmcolormap</a></b>(1), <b><a href="/docs/linux/man/1-pamlookup/">pamlookup</a></b>(1), <b><a href="/docs/linux/man/1-pnmquant/">pnmquant</a></b>(1), <b><a href="/docs/linux/man/1-ppmquantall/">ppmquantall</a></b>(1), <b><a href="/docs/linux/man/1-pamdepth/">pamdepth</a></b>(1), <b><a href="/docs/linux/man/1-ppmdither/">ppmdither</a></b>(1), <b><a href="/docs/linux/man/1-ppmquant/">ppmquant</a></b>(1), <b><a href="/docs/linux/man/1-pamseq/">pamseq</a></b>(1), <b>ppm</b>(1)</p>
+ <h2>HISTORY</h2>
+<p><b>pnmremap</b> first appeared in Netpbm 9.23 (January 2002). Before that, its function was available only as part of the function of <b>pnmquant</b> (which was derived from the much older <b>ppmquant</b>). Color quantization really has two main subfunctions, so Netpbm 9.23 split it out into two separate programs: <b>pnmcolormap</b> and <b>pnmremap</b> and then Netpbm 9.24 replaced <b>pnmquant</b> with a program that simply calls <b>pnmcolormap</b> and <b>pnmremap</b>.</p>
+ <h2>AUTHOR</h2>
+<p>Copyright (C) 1989, 1991 by Jef Poskanzer.</p> <h2>DOCUMENT SOURCE</h2>
+<p>This manual page was generated by the Netpbm tool 'makeman' from HTML source. The master documentation is at</p>
+<dl> 
+ 
+<dd><b>http://netpbm.sourceforge.net/doc/pnmremap.html</b></dd>
 </dl>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-pnmcolormap/">pnmcolormap</a></code>(1), <code><a href="/docs/linux/man/1-ppmcolors/">ppmcolors</a></code>(1), <code><a href="/docs/linux/man/1-pnmquant/">pnmquant</a></code>(1), <code><a href="/docs/linux/man/1-ppmquantall/">ppmquantall</a></code>(1), <code><a href="/docs/linux/man/1-pnmdepth/">pnmdepth</a></code>(1), <code><a href="/docs/linux/man/1-ppmdither/">ppmdither</a></code>(1), <code><a href="/docs/linux/man/1-ppmquant/">ppmquant</a></code>(1), <code><a href="/docs/linux/man/5-ppm/">ppm</a></code>(5) </p>
-<h2>AUTHOR</h2>
-<p> Copyright (C) 1989, 1991 by Jef Poskanzer. Copyright (C) 2001 by Bryan Henderson. </p>

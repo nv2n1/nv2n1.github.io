@@ -5,44 +5,72 @@ name: "pnmgamma"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pnmgamma/"
-description: "pnmgamma – perform gamma correction on a portable anymap"
+description: "pnmgamma – perform gamma adjustment on a PNM image"
 ---
 
-<p> pnmgamma &#8211; perform gamma correction on a portable anymap</p>
-<h2>SYNOPSIS</h2>
-<p> <code>pnmgamma </code> [<code>-ungamma</code>] [<code>-cieramp</code>|<code>-srgbramp</code>] [<i>value</i> [<i>pnmfile</i>]]<br/>
- <code>pnmgamma</code> [<code>-ungamma</code>] [<code>-cieramp</code>|<code>-srgbramp</code>] <i>redgamma greengamma bluegamma</i> [<i>pnmfile</i>] </p>
-<h2>DESCRIPTION</h2>
-<p> Performs gamma correction on pseudo-PNM images. </p>
-<p> The PPM format specification specify that certain sample values in a file represent certain light intensities in an image. In particular, they specify that the sample values are directly proportional to gamma-corrected intensity values. The gamma correction they specify is CIE Rec. 709. </p>
-<p> However, people sometimes work with approximations of PPM and PGM where the relationship between the image intensities and the sample values are something else. For example, the sample value might be directly proportional to the intensity with no gamma correction (often called &quot;linear intensity&quot;). Or a different gamma transfer function may be used. </p>
-<p> <code>pnmgamma</code> allows you to manipulate the transfer function, thus working with and/or creating pseudo-PPM files that are useful for various things. </p>
-<p> For example, if you feed a true PPM to <code>pnmgamma -cieramp -ungamma</code>, you get as output a file which is PPM in every respect except that the sample values are directly proportional to the light intensities in the image. If you feed such a file to <code>pnmgamma -cieramp</code>, you get out a true PPM. </p>
-<p> The situation for PGM images is analogous. And <code>pnmgamma</code> treats PBM images as PGM images. </p>
-<p> When you feed a linear PPM image to a display program that expects a true PPM, the display appears darker than it should, so <code>pnmgamma</code> has the effect of lightening the image. When you feed a true PPM to a display program that expects linear sample values, and therefore does a gamma correction of its own on them, the display appears lighter than it should, so <code>pnmgamma</code> with a gamma value less than one (the multiplicative inverse of whatever gamma value the display program uses) has the effect of darkening the image. </p>
-<h2>PARAMETERS</h2>
-<p> The only parameters are the specification of the input image file and the gamma values. Every gamma transfer function <code>pnmgamma</code> uses contains an exponent, which is the gamma value, and you can choose that value. </p>
-<p> Furthermore, you can choose different values for each of the three RGB components. If you specify only one gamma value, <code>pnmgamma</code> uses that value for all three RGB components. </p>
-<p> If you don&#8217;t specify any gamma parameters, <code>pnmgamma</code> chooses a default. For the transfer functions defined by standards, the default is the value defined by the standard. If you specify anything else, you will be varying from the standard. For the simple power function transfer function, the default gamma is 1/.45. </p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-ungamma</code></dt>
-<dd> Apply the inverse of the specified transfer function (i.e. go from gamma-corrected nonlinear intensities to linear intensities). </dd>
-<dt><code>-cieramp</code></dt>
-<dd> Use the CIE Rec. 709 gamma transfer function. Note that it is true CIE Rec. 709 only if you use the default gamma value (i.e. don&#8217;t specify any gamma parameters). This transfer function is a power function modified with a linear ramp near black. </dd>
-<p> If you specify neither <code>-cieramp</code> nor <code>-srgbramp</code>, the transfer function defaults to a simple power function.</p>
-<dt><code>-srgbramp </code></dt>
-<dd> Use the Internation Electrotechnical Commission (IEC) SRGB gamma transfer function (as specified in the standard IEC 61966-2-1). Note that it is true SRGB only if you use the default gamma value (i.e. don&#8217;t specify any gamma parameters). This transfer function is like the one selected by <code>-cieramp</code>, but with different constants in it. </dd>
-<p> Note that SRGB is often spelled &quot;sRGB&quot;. In this document, we use standard English typography, though, which doesn&#8217;t allow for that kind of capitalization. </p>
-<p> If you specify neither <code>-cieramp</code> nor <code>-srgbramp</code>, the transfer function defaults to a simple power function. </p>
+<p>pnmgamma – perform gamma adjustment on a PNM image</p>
+ <h2>SYNOPSIS</h2>
+<p>pnmgamma { -bt709tolinear | -lineartobt709 | -bt709tosrgb | -srgbtobt709 } [-gamma=float] [-rgamma=float] [-ggamma=float] [-bgamma=float]</p><p>[pnmfile]</p><p>pnmgamma [ -bt709ramp | -srgbramp ] [-ungamma] [{gamma | redgamma greengamma bluegamma} [pnmfile]]</p><h2>DESCRIPTION</h2>
+<p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
+<p><b>Pnmgamma</b> performs gamma adjustment on pseudo-PNM images.</p>
+<p>The PPM format specification specifies that certain sample values in a file represent certain light intensities in an image. In particular, they specify that the sample values are directly proportional to luminance as defined by ITU-R Recommendation BT.709. BT.709 luminance as a function of radiance is a power function modified with a linear ramp near black.</p>
+<p>However, people sometimes work with approximations of PPM and PGM where the sample values represent intensity in different ways:</p>
+<p>In one common variation, the sample value is directly proportional to radiance (often called &quot;linear intensity&quot;).</p>
+<p>Another popular variation is to make the samples proportional to luminance as defined by the International Electrotechnical Commission (IEC) SRGB standard. The SRGB gamma transfer function is like the BT.709 one except with different constants in it.</p>
+<p>Note that SRGB is often spelled &quot;sRGB&quot;. In this document, we use standard English typography, though, which doesn't allow for that kind of capitalization.</p>
+<p><b>pnmgamma</b> allows you to manipulate the gamma transfer function, thus working with and/or creating pseudo-PPM files that are useful for various things.</p>
+<p>For example, if you feed a true PPM to pnmgamma -bt709tolinear , you get as output a file which is PPM in every respect except that the sample values are radiances. If you feed such a file to pnmgamma -linearto709, you get back a true PPM.</p>
+<p>The situation for PGM images is analogous. And <b>pnmgamma</b> treats PBM images as PGM images.</p>
+<p>When you feed a radiance-proportional pseudo-PPM image to a display program that expects a true PPM, the display appears darker than it should, so <b>pnmgamma</b> has the effect of lightening the image. When you feed a true PPM to a display program that expects radiance-proportional sample values, and therefore does a gamma adjustment of its own on them, the display appears lighter than it should, so <b>pnmgamma</b> with a gamma value less than one (the multiplicative inverse of whatever gamma value the display program uses) has the effect of darkening the image.</p>
+ <h2>PARAMETERS</h2>
+<p>The form of the parameters depends on whether you're using the old syntax or the new syntax. With the old syntax, the parameters are a mixture of gamma values and the input file name. With the new syntax, the only parameter is the input file name and you specify gamma values with option.</p>
+<p>You use the old syntax if you specify <b>-bt709ramp</b> (or its synonym <b>-cieramp</b>) or <b>-srgramp</b> or if you don't specify any transfer function at all (and thus default to a simple exponential). Otherwise, you use the new syntax.</p>
+<p>With the old syntax, you may specify a single gamma value or 3 separate gamma values (red, green, and blue) or no gamma values. In any case, the meanings of those parameters is the same as the more modern <b>-gamma</b>, <b>-rgamma</b>, <b>-ggamma</b>, and <b>-bgamma</b> options described below.</p>
+
+ <h2>OPTIONS</h2>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pnmgamma</b> recognizes the following command line options:</p>
+
+<dl> 
+<dt><b>-bt709tolinear</b></dt> 
+<dd>Convert the image from BT.709 luminance to radiance. I.e. convert from true PPM or PGM to a radiance-linear variation that can be used with certain tools that need it. <p>This option was new in Netpbm 10.32 (February 2006).</p>  </dd> 
+<dt><b>-lineartobt709</b></dt> 
+<dd>Convert the image from radiance to BT.709 luminance. I.e. convert to true PPM or PGM from a radiance-linear variation. <p>You get true BT.709 (ergo true PPM or PGM) only if you use the default gamma value (i.e. don't specify <b>-gamma</b>, etc.).</p> <p>This option was new in Netpbm 10.32 (February 2006).</p>  </dd> 
+<dt><b>-bt709tosrgb</b></dt> 
+<dd>Convert the image from BT.709 luminance to SRGB luminance. I.e. convert from true PPM or PGM to an SRGB-based variation that is required by certain tools and display devices. <p>You get true SRGB only if you use the default gamma value (i.e. don't specify <b>-gamma</b>, etc.).</p> <p>This option was new in Netpbm 10.32 (February 2006).</p>  </dd> 
+<dt><b>-srgbtobt709</b></dt> 
+<dd>Convert the image from SRGB luminance to BT.709 luminance. I.e. convert to true PPM or PGM from an SRGB-based variation. <p>This option was new in Netpbm 10.32 (February 2006).</p>  </dd> 
+<dt><b>-bt709ramp</b></dt> 
+<dd>Same as <b>-lineartobt709</b>, but using the old syntax. <p>This option was renamed in Netpbm 10.32 (February 2006). Before that, its name is <b>-cieramp</b>.</p>  </dd> 
+<dt><b>-cieramp</b></dt> 
+<dd>This is an obsolete synonym for <b>-bt709ramp</b>. <p>The name of this option comes from a former belief that this was a standard of CIE (International Commission On Illumination), but it now (August 2005) looks like it never was.</p>  </dd> 
+<dt><b>-srgbramp </b></dt> 
+<dd>Convert the image from radiance to SRGB luminance. Note that it is true SRGB only if you use the default gamma value (i.e. don't specify any gamma parameters). <p>This is an old syntax option. There is no equivalent in the new syntax because it really shouldn't be a function of <b>pnmgamma</b> at all. It exists solely for backward compatibility. The reason it shouldn't exist is that the way to do this conversion consistent with the Netpbm philosophy is do a <b>-lineartobt709</b> followed by a <b>-bt709tosrgb</b>. It's exactly analogous to the way you have to convert from PNG to TIFF by doing a <b>pngtopam</b> followed by a <b>pnmtotiff</b>. The <b>-srgbramp</b> option actually dates to before there was a standard definition of what the sample values of a Netpbm image measure, and <b>pnmgamma</b> considered radiance-linear to be the proper intermediate format.</p>  </dd> 
+<dt><b>-ungamma</b></dt> 
+<dd>Apply the inverse of the specified transfer function (i.e. go from gamma-adjusted luminance to radiance). <p>This is valid only with <b>-bt709ramp</b> (aka <b>-cieramp</b>), <b>-srgbramp</b>, and the default exponential transfer function.</p>  </dd> 
+<dt><b>-gamma=</b><i>float</i></dt> 
+<dd>This specifies the gamma value to use in the transfer function. All of the transfer functions involve an exponent, and the gamma value is that exponent. <p>The standards specify a particular gamma value. If you use anything else, you are varying from the standard.</p> <p>The default is the standard value. For the simple exponential transfer function (which is not a standard), the default is 2.2.</p> <p>In the <b>-bt709tosrgb</b> and <b>-srgbtobt709</b> conversions there are <i>two</i> exponents. <b>-gamma</b> affects the &quot;to&quot; function; the &quot;from&quot; function always uses the standard gamma value.</p> <p>If you specify one of the component-specific options (<b>-rgamma</b>, etc.), that overrides the <b>-gamma</b> value.</p> <p>With the <b>-bt709ramp</b> (aka <b>-cieramp</b>), <b>-srgbramp</b>, or the default exponential transfer function, you can't actually use this option, but you specify the same thing with parameters. </p> <p>This option was new in Netpbm 10.32 (February 2006).</p>  </dd> 
+<dt><b>-rgamma=</b><i>float</i></dt> 
+ 
+<dt><b>-ggamma=</b><i>float</i></dt> 
+ 
+<dt><b>-bgamma=</b><i>float</i></dt> 
+<dd>These options are just like <b>-gamma</b>, except they specify the value for a particular one of the color components. <p>If you don't specify this option for a particular color component, the default is the <b>-gamma</b> value (or <b>-gamma</b>'s default if you didn't specify that either).</p> <p>With the <b>-bt709ramp</b> (aka <b>-cieramp</b>), <b>-srgbramp</b>, or the default exponential transfer function, you can't actually use this option, but you specify the same thing with parameters. </p> <p>This option was new in Netpbm 10.32 (February 2006).</p>  </dd> 
+<dt><b>-maxval=</b><i>maxval</i></dt> 
+<dd>This is the maxval of the output image. By default, the maxval of the output is the same as that of the input. <p>Because the transformation is not linear, you need a greater maxval in the output in order not to lose any information from the input. For example, if you convert to radiance-linear sample values with -ungamma -bt709ramp and default gamma value, and your maxval is 255 on both input and output, 3 different input sample values all generate output sample value 254. In order to have a different output sample value for each input sample value, you would need an output maxval at least 3 times the input maxval.</p> <p>This option was new in Netpbm 10.32 (February 2006). Before that, you can achieve the same result by increasing the maxval of the input or decreasing the maxval of the output using <b>pamdepth</b>.</p>    </dd>
+</dl> <h2>WHAT IS GAMMA?</h2>
+<p>A good explanation of gamma is in Charles Poynton's Gamma FAQ at <b></b> http://www.poynton.com/GammaFAQ.html&quot; (1) and Color FAQ at <b></b> http://www.poynton.com/ColorFAQ.html&quot; (1).</p>
+<p>In brief: The simplest way to code an image is by using sample values that are directly proportional to the radiance of the color components. Radiance is a physical quantification based on the amount of power in the light; it is easily measurable in a laboratory, but does not take into account what the light looks like to a person. It wastes the sample space because the human eye can't discern differences between low-radiance colors as well as it can between high-radiance colors. So instead, we pass the radiance values through a transfer function that makes it so that changing a sample value by 1 causes the same level of perceived color change anywhere in the sample range. We store those resulting values in the image file. That transfer function is called the gamma transfer function and the transformation is called gamma adjusting.</p>
+<p>The gamma-adjusted value, proportional to subjective brightness, are known as the luminance of the pixel.</p>
+<p>There is no precise objective way to measure luminance, since it's psychological. Also, perception of brightness varies according to a variety of factors, including the surrounding in which an image is viewed. Therefore, there is not just one gamma transfer function.</p>
+<p>Virtually all image formats, either specified or de facto, use gamma-adjusted values for their sample values.</p>
+<p>What's really nice about gamma is that by coincidence, the inverse function that you have to do to convert the gamma-adjusted values back to radiance is done automatically by CRTs. You just apply a voltage to the CRT's electron gun that is proportional to the gamma-adjusted sample value, and the radiance of the light that comes out of the screen is close to the radiance value you had before you applied the gamma transfer function!</p>
+<p>And when you consider that computer video devices usually want you to store in video memory a value proportional to the signal voltage you want to go to the monitor, which the monitor turns into a proportional drive voltage on the electron gun, it is really convenient to work with gamma-adjusted sample values.</p>
+ <h2>SEE ALSO</h2>
+<p><b>pnm</b>(1)</p>
+ <h2>AUTHOR</h2>
+<p>Copyright (C) 1991 by Bill Davidson and Jef Poskanzer.</p> <h2>DOCUMENT SOURCE</h2>
+<p>This manual page was generated by the Netpbm tool 'makeman' from HTML source. The master documentation is at</p>
+<dl> 
+ 
+<dd><b>http://netpbm.sourceforge.net/doc/pnmgamma.html</b></dd>
 </dl>
-<h2>WHAT IS GAMMA?</h2>
-<p> A good explanation of gamma is in Charles Poynton&#8217;s GammaFAQ at &lt;<a rel="nofollow" href="http://www.poynton.com/notes/colour_and_gamma/ColorFAQ.html">http://www.poynton.com/notes/colour_and_gamma/ColorFAQ.html</a>&gt; and ColorFAQ at &lt;<a rel="nofollow" href="http://www.poynton.com/notes/colour_and_gamma/GammaFAQ.html">http://www.poynton.com/notes/colour_and_gamma/GammaFAQ.html</a>&gt; </p>
-<p> In brief: The simplest way to code an image is by using sample values that are directly proportional to the intensity of the color components. But that wastes the sample space because the human eye can&#8217;t discern differences between low-intensity colors as well as it can between high-intensity colors. So instead, we pass the light intensity values through a transfer function that makes it so that changing a sample value by 1 causes the same level of perceived color change anywhere in the sample range. We store those resulting values in the image file. That transfer function is called the gamma transfer function and the transformation is called gamma correcting. </p>
-<p> Virtually all image formats, either specified or de facto, use gamma-corrected values for their sample values. </p>
-<p> What&#8217;s really nice about gamma is that by coincidence, the inverse function that you have to do to convert the gamma-corrected values back to real light intensities is done automatically by CRTs. You just apply a voltage to the CRT&#8217;s electron gun that is proportional to the gamma-corrected sample value, and the intensity of light that comes out of the screen is close to the intensity value you had before you applied the gamma transfer function! </p>
-<p> And when you consider that computer video devices usually want you to store in video memory a value proportional to the signal voltage you want to go to the monitor, which the monitor turns into a proportional drive voltage on the electron gun, it is really convenient to work with gamma-corrected sample values. </p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/5-pnm/">pnm</a></code>(5) </p>
-<h2>AUTHOR</h2>
-<p> Copyright (C) 1991 by Bill Davidson and Jef Poskanzer. </p>
