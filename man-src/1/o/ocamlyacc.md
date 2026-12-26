@@ -8,30 +8,30 @@ url: "/docs/linux/man/1-ocamlyacc/"
 description: "ocamlyacc – The OCaml parser generator"
 ---
 
-<p> ocamlyacc &#8211; The OCaml parser generator</p>
-<h2>SYNOPSIS</h2>
-<p> <code>ocamlyacc</code> [ <code>-b</code><i>prefix</i> ] [ <code>-q</code> ] [ <code>-v</code> ] [ <code>-version</code> ] [ <code>-vnum</code> ] <i>filename.mly</i> </p>
-<h2>DESCRIPTION</h2>
-<p> The <code><a href="/docs/linux/man/1-ocamlyacc/">ocamlyacc</a></code>(1) command produces a parser from a LALR(1) context-free grammar specification with attached semantic actions, in the style of <code><a href="/docs/linux/man/1-yacc/">yacc</a></code>(1). Assuming the input file is <i>grammar</i>.mly, running <code>ocamlyacc</code> produces OCaml code for a parser in the file <i>grammar</i>.ml, and its interface in file <i>grammar</i>.mli. </p>
-<p> The generated module defines one parsing function per entry point in the grammar. These functions have the same names as the entry points. Parsing functions take as arguments a lexical analyzer (a function from lexer buffers to tokens) and a lexer buffer, and return the semantic attribute of the corresponding entry point. Lexical analyzer functions are usually generated from a lexer specification by the <code><a href="/docs/linux/man/1-ocamllex/">ocamllex</a></code>(1) program. Lexer buffers are an abstract data type implemented in the standard library module Lexing. Tokens are values from the concrete type token, defined in the interface file <i>grammar</i>.mli produced by <code><a href="/docs/linux/man/1-ocamlyacc/">ocamlyacc</a></code>(1). </p>
-<h2>OPTIONS</h2>
-<p> The <code><a href="/docs/linux/man/1-ocamlyacc/">ocamlyacc</a></code>(1) command recognizes the following options:</p>
-<dl>
-<dt><code>-b</code><i>prefix</i></dt>
-<dd> Name the output files <i>prefix</i>.ml, <i>prefix</i>.mli, <i>prefix</i>.output, instead of the default naming convention.</dd>
-<dt><code>-q</code></dt>
-<dd> This option has no effect.</dd>
-<dt><code>-v</code></dt>
-<dd> Generate a description of the parsing tables and a report on conflicts resulting from ambiguities in the grammar. The description is put in file <i>grammar</i>.output.</dd>
-<dt><code>-version</code></dt>
-<dd> Print version string and exit.</dd>
-<dt><code>-vnum</code></dt>
-<dd> Print short version number and exit.</dd>
-<dt><code>--</code></dt>
-<dd> Read the grammar specification from standard input. The default output file names are stdin.ml and stdin.mli.</dd>
-<dt><code>&#8212;</code><i>&nbsp;file</i></dt>
-<dd> Process <i>file</i> as the grammar specification, even if its name starts with a dash (-) character. This option must be the last on the command line. </dd>
-</dl>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-ocamllex/">ocamllex</a></code>(1).<br/>
- <i>The OCaml user&#8217;s manual</i>, chapter &quot;Lexer and parser generators&quot;. </p>
+<p>ocamlyacc – The OCaml parser generator</p>
+ <h2>SYNOPSIS</h2>
+<pre><code>ocamlyacc [ -b prefix ] [ -q ] [
+    -v ] [ -version ] [ -vnum ] filename.mly</code></pre><h2>DESCRIPTION</h2>
+<p>The <b><a href="/docs/linux/man/1-ocamlyacc/">ocamlyacc</a></b>(1) command produces a parser from a LALR(1) context-free grammar specification with attached semantic actions, in the style of <b><a href="/docs/linux/man/1-yacc/">yacc</a></b>(1). Assuming the input file is <i>grammar</i>.mly, running <b>ocamlyacc</b> produces OCaml code for a parser in the file <i>grammar</i>.ml, and its interface in file <i>grammar</i>.mli.</p>
+<p>The generated module defines one parsing function per entry point in the grammar. These functions have the same names as the entry points. Parsing functions take as arguments a lexical analyzer (a function from lexer buffers to tokens) and a lexer buffer, and return the semantic attribute of the corresponding entry point. Lexical analyzer functions are usually generated from a lexer specification by the <b><a href="/docs/linux/man/1-ocamllex/">ocamllex</a></b>(1) program. Lexer buffers are an abstract data type implemented in the standard library module Lexing. Tokens are values from the concrete type token, defined in the interface file <i>grammar</i>.mli produced by <b><a href="/docs/linux/man/1-ocamlyacc/">ocamlyacc</a></b>(1).</p>
+ <h2>OPTIONS</h2>
+<p>The <b><a href="/docs/linux/man/1-ocamlyacc/">ocamlyacc</a></b>(1) command recognizes the following options:</p>
+<dl> 
+<dt><b>-b</b><i> prefix</i></dt> 
+<dd>Name the output files <i>prefix</i>.ml, <i>prefix</i>.mli, <i>prefix</i>.output, instead of the default naming convention.</dd> 
+<dt><b>-q</b></dt> 
+<dd>This option has no effect.</dd> 
+<dt><b>--strict</b></dt> 
+<dd>Reject grammars with conflicts.</dd> 
+<dt><b>-v</b></dt> 
+<dd>Generate a description of the parsing tables and a report on conflicts resulting from ambiguities in the grammar. The description is put in file <i>grammar</i>.output.</dd> 
+<dt><b>-version</b></dt> 
+<dd>Print version string and exit.</dd> 
+<dt><b>-vnum</b></dt> 
+<dd>Print short version number and exit.</dd> 
+<dt><b>-</b></dt> 
+<dd>Read the grammar specification from standard input. The default output file names are <i>stdin.ml</i> and <i>stdin.mli</i>.</dd> 
+<dt><b>--</b><i> file</i></dt> 
+<dd>Process <i>file</i> as the grammar specification, even if its name starts with a dash (-) character. This option must be the last on the command line.  </dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-ocamllex/">ocamllex</a></b>(1). <br/> <i>The OCaml user's manual</i>, chapter &quot;Lexer and parser generators&quot;.</p>

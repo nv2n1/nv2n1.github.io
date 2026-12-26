@@ -8,174 +8,399 @@ url: "/docs/linux/man/1-nodejs/"
 description: "node – server-side JavaScript runtime"
 ---
 
-<p> <code>node</code> &#8211; server-side JavaScript runtime </p>
-<h2>SYNOPSIS</h2>
-<p> <code>node</code> [<i>options</i> ] [<i>v8-options</i> ] [-<code>e </code><i>string | script.js | &#8211; </i> ] [- ] [<i>arguments &#8230;</i> ]<br/>
-<code>node</code> <code>inspect</code> [-<code>e </code><i>string | script.js | &#8211;</i><code>| </code><i>&lt;host&gt;:&lt;port&gt;</i> ] <i>&#8230;</i><br/>
-<code>node</code> [-<code>-v8-options</code> ]</p>
-<h2>DESCRIPTION</h2>
-<p> Node.js is a set of libraries for JavaScript which allows it to be used outside of the browser. It is primarily focused on creating simple, easy-to-build network clients and servers. </p>
-<p> Execute <code>node</code> without arguments to start a REPL.</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>--</code></dt>
-<dd> Alias for stdin, analogous to the use of &#8211; in other command-line utilities. The executed script is read from stdin, and remaining arguments are passed to the script.</dd>
-<dt><code>-- </code></dt>
-<dd> Indicate the end of command-line options. Pass the rest of the arguments to the script. </dd>
-<p> If no script filename or eval/print script is supplied prior to this, then the next argument will be used as a script filename.</p>
-<dt><code>--abort-on-uncaught-exception</code></dt>
-<dd> Aborting instead of exiting causes a core file to be generated for analysis.</dd>
-<dt><code>--completion-bash</code></dt>
-<dd> Print source-able bash completion script for Node.js.</dd>
-<dt><code>--enable-fips</code></dt>
-<dd> Enable FIPS-compliant crypto at startup. Requires Node.js to be built with <code>./configure --openssl-fips</code></dd>
-<dt><code>--experimental-modules</code></dt>
-<dd> Enable experimental ES module support and caching modules.</dd>
-<dt><code>--experimental-repl-await</code></dt>
-<dd> Enable experimental top-level <code>await</code> keyword support in REPL.</dd>
-<dt><code>--experimental-vm-modules</code></dt>
-<dd> Enable experimental ES module support in VM module.</dd>
-<dt><code>--experimental-worker</code></dt>
-<dd> Enable experimental worker threads using worker_threads module.</dd>
-<dt><code>--force-fips</code></dt>
-<dd> Force FIPS-compliant crypto on startup (Cannot be disabled from script code). Same requirements as &#8211;<code>-enable-fips</code></dd>
-<dt><code>--http-parser = </code><i>library</i></dt>
-<dd> Chooses an HTTP parser library. Available values are <code>llhttp</code> or <code>legacy</code></dd>
-<dt><code>--icu-data-dir = </code><i>file</i></dt>
-<dd> Specify ICU data load path. Overrides <code>NODE_ICU_DATA</code></dd>
-<dt><code>--inspect-brk = </code><i>[host:]port</i></dt>
-<dd> Activate inspector on <i>host:port</i> and break at start of user script.</dd>
-<dt><code>--inspect-port = </code><i>[host:]port</i></dt>
-<dd> Set the <i>host:port</i> to be used when the inspector is activated.</dd>
-<dt><code>--inspect = </code><i>[host:]port</i></dt>
-<dd> Activate inspector on <i>host:port</i> Default is <code>127.0.0.1:9229</code> </dd>
-<p> V8 Inspector integration allows attaching Chrome DevTools and IDEs to Node.js instances for debugging and profiling. It uses the Chrome DevTools Protocol.</p>
-<dt><code>--loader = </code><i>file</i></dt>
-<dd> Specify the <i>file</i> as a custom loader, to load &#8211;<code>-experimental-modules</code></dd>
-<dt><code>--insecure-http-parser</code></dt>
-<dd> Use an insecure HTTP parser that accepts invalid HTTP headers. This may allow interoperability with non-conformant HTTP implementations. It may also allow request smuggling and other HTTP attacks that rely on invalid headers being accepted. Avoid using this option.</dd>
-<dt><code>--max-http-header-size = </code><i>size</i></dt>
-<dd> Specify the maximum size of HTTP headers in bytes. Defaults to 8KB.</dd>
-<dt><code>--napi-modules</code></dt>
-<dd> This option is a no-op. It is kept for compatibility.</dd>
-<dt><code>--no-deprecation</code></dt>
-<dd> Silence deprecation warnings.</dd>
-<dt><code>--no-force-async-hooks-checks</code></dt>
-<dd> Disable runtime checks for `async_hooks`. These will still be enabled dynamically when `async_hooks` is enabled.</dd>
-<dt><code>--no-warnings</code></dt>
-<dd> Silence all process warnings (including deprecations).</dd>
-<dt><code>--openssl-config = </code><i>file</i></dt>
-<dd> Load an OpenSSL configuration file on startup. Among other uses, this can be used to enable FIPS-compliant crypto if Node.js is built with <code>./configure --openssl-fips</code></dd>
-<dt><code>--pending-deprecation</code></dt>
-<dd> Emit pending deprecation warnings.</dd>
-<dt><code>--preserve-symlinks</code></dt>
-<dd> Instructs the module loader to preserve symbolic links when resolving and caching modules other than the main module.</dd>
-<dt><code>--preserve-symlinks-main</code></dt>
-<dd> Instructs the module loader to preserve symbolic links when resolving and caching the main module.</dd>
-<dt><code>--prof</code></dt>
-<dd> Generate V8 profiler output.</dd>
-<dt><code>--prof-process</code></dt>
-<dd> Process V8 profiler output generated using the V8 option &#8211;<code>-prof</code></dd>
-<dt><code>--redirect-warnings = </code><i>file</i></dt>
-<dd> Write process warnings to the given <i>file</i> instead of printing to stderr.</dd>
-<dt><code>--throw-deprecation</code></dt>
-<dd> Throw errors for deprecations.</dd>
-<dt><code>--title = </code><i>title</i></dt>
-<dd> Specify process.title on startup.</dd>
-<dt><code>--tls-cipher-list = </code><i>list</i></dt>
-<dd> Specify an alternative default TLS cipher list. Requires Node.js to be built with crypto support. (Default)</dd>
-<dt><code>--trace-deprecation</code></dt>
-<dd> Print stack traces for deprecations.</dd>
-<dt><code>--trace-event-categories </code><i>categories</i></dt>
-<dd> A comma-separated list of categories that should be traced when trace event tracing is enabled using &#8211;<code>-trace-events-enabled</code></dd>
-<dt><code>--trace-event-file-pattern </code><i>pattern</i></dt>
-<dd> Template string specifying the filepath for the trace event data, it supports <code>${rotation}</code> and <code>${pid}</code></dd>
-<dt><code>--trace-events-enabled</code></dt>
-<dd> Enable the collection of trace event tracing information.</dd>
-<dt><code>--trace-sync-io</code></dt>
-<dd> Print a stack trace whenever synchronous I/O is detected after the first turn of the event loop.</dd>
-<dt><code>--trace-warnings</code></dt>
-<dd> Print stack traces for process warnings (including deprecations).</dd>
-<dt><code>--track-heap-objects</code></dt>
-<dd> Track heap object allocations for heap snapshots.</dd>
-<dt><code>&#8212;unhandled-rejections=mode</code></dt>
-<dd> Define the behavior for unhandled rejections. Can be one of `strict` (raise an error), `warn` (enforce warnings) or `none` (silence warnings).</dd>
-<dt><code>--use-bundled-ca , --use-openssl-ca</code></dt>
-<dd> Use bundled Mozilla CA store as supplied by current Node.js version or use OpenSSL&#8217;s default CA store. The default store is selectable at build-time. </dd>
-<p> The bundled CA store, as supplied by Node.js, is a snapshot of Mozilla CA store that is fixed at release time. It is identical on all supported platforms. </p>
-<p> Using OpenSSL store allows for external modifications of the store. For most Linux and BSD distributions, this store is maintained by the distribution maintainers and system administrators. OpenSSL CA store location is dependent on configuration of the OpenSSL library but this can be altered at runtime using environment variables. </p>
-<p> See <code>SSL_CERT_DIR</code> and <code>SSL_CERT_FILE</code></p>
-<dt><code>--v8-options</code></dt>
-<dd> Print V8 command-line options.</dd>
-<dt><code>--v8-pool-size = </code><i>num</i></dt>
-<dd> Set V8&#8217;s thread pool size which will be used to allocate background jobs. If set to 0 then V8 will choose an appropriate size of the thread pool based on the number of online processors. If the value provided is larger than V8&#8217;s maximum, then the largest value will be chosen.</dd>
-<dt><code>--zero-fill-buffers</code></dt>
-<dd> Automatically zero-fills all newly allocated Buffer and SlowBuffer instances.</dd>
-<dt><code>-c , --check</code></dt>
-<dd> Check the script&#8217;s syntax without executing it. Exits with an error code if script is invalid.</dd>
-<dt><code>-e , --eval </code><i>string</i></dt>
-<dd> Evaluate <i>string</i> as JavaScript.</dd>
-<dt><code>-h , --help</code></dt>
-<dd> Print command-line options. The output of this option is less detailed than this document.</dd>
-<dt><code>-i , --interactive</code></dt>
-<dd> Open the REPL even if stdin does not appear to be a terminal.</dd>
-<dt><code>-p , --print </code><i>string</i></dt>
-<dd> Identical to &#8211;<code>e</code> but prints the result.</dd>
-<dt><code>-r , --require </code><i>module</i></dt>
-<dd> Preload the specified <i>module</i> at startup. Follows `require()`&#8217;s module resolution rules. <i>module</i> may be either a path to a file, or a Node.js module name.</dd>
-<dt><code>-v , --version</code></dt>
-<dd> Print node&#8217;s version.</dd></dl>
-<h2>ENVIRONMENT</h2>
-<dl>
-<dt><code>NODE_DEBUG </code><i>modules&#8230;</i></dt>
-<dd> Comma-separated list of core modules that should print debug information.</dd>
-<dt><code>NODE_DEBUG_NATIVE </code><i>modules&#8230;</i></dt>
-<dd> Comma-separated list of C++ core modules that should print debug information.</dd>
-<dt><code>NODE_DISABLE_COLORS</code></dt>
-<dd> When set to <i>1</i> colors will not be used in the REPL.</dd>
-<dt><code>NODE_EXTRA_CA_CERTS </code><i>file</i></dt>
-<dd> When set, the well-known &#8220;root&#8221; CAs (like VeriSign) will be extended with the extra certificates in <i>file</i> The file should consist of one or more trusted certificates in PEM format. </dd>
-<p> If <i>file</i> is missing or misformatted, a message will be emitted once using <code>process.emitWarning()</code> but any errors are otherwise ignored. </p>
-<p> This environment variable is ignored when `node` runs as setuid root or has Linux file capabilities set.</p>
-<dt><code>NODE_ICU_DATA </code><i>file</i></dt>
-<dd> Data path for ICU (Intl object) data. Will extend linked-in data when compiled with small-icu support.</dd>
-<dt><code>NODE_NO_WARNINGS</code></dt>
-<dd> When set to <i>1</i> process warnings are silenced.</dd>
-<dt><code>NODE_OPTIONS </code><i>options&#8230;</i></dt>
-<dd> A space-separated list of command-line <i>options</i> which are interpreted as if they had been specified on the command-line before the actual command (so they can be overridden). Node.js will exit with an error if an option that is not allowed in the environment is used, such as &#8211;<code>-print</code> or a script file.</dd>
-<dt><code>NODE_PATH </code><i>directories&#8230;</i></dt>
-<dd> A colon-separated list of <i>directories</i> prefixed to the module search path.</dd>
-<dt><code>NODE_PENDING_DEPRECATION</code></dt>
-<dd> When set to <i>1</i> emit pending deprecation warnings.</dd>
-<dt><code>NODE_PRESERVE_SYMLINKS</code></dt>
-<dd> When set to <i>1</i> the module loader preserves symbolic links when resolving and caching modules.</dd>
-<dt><code>NODE_REDIRECT_WARNINGS </code><i>file</i></dt>
-<dd> Write process warnings to the given <i>file</i> instead of printing to stderr. Equivalent to passing &#8211;<code>-redirect-warnings </code><i>file</i> on command-line.</dd>
-<dt><code>NODE_REPL_HISTORY </code><i>file</i></dt>
-<dd> Path to the <i>file</i> used to store persistent REPL history. The default path is <code>~/.node_repl_history</code> which is overridden by this variable. Setting the value to an empty string (&quot;&quot; or &quot; &quot;) will disable persistent REPL history.</dd>
-<dt><code>NODE_TLS_REJECT_UNAUTHORIZED</code></dt>
-<dd> When set to <i>0</i> TLS certificate validation is disabled.</dd>
-<dt><code>NODE_V8_COVERAGE </code><i>dir</i></dt>
-<dd> When set, Node.js writes JavaScript code coverage information to <i>dir</i></dd>
-<dt><code>OPENSSL_CONF </code><i>file</i></dt>
-<dd> Load an OpenSSL configuration file on startup. Among other uses, this can be used to enable FIPS-compliant crypto if Node.js is built with <code>./configure --openssl-fips</code> </dd>
-<p> If the &#8211;<code>-openssl-config</code> command-line option is used, this environment variable is ignored.</p>
-<dt><code>SSL_CERT_DIR </code><i>dir</i></dt>
-<dd> If &#8211;<code>-use-openssl-ca</code> is enabled, this overrides and sets OpenSSL&#8217;s directory containing trusted certificates.</dd>
-<dt><code>SSL_CERT_FILE </code><i>file</i></dt>
-<dd> If &#8211;<code>-use-openssl-ca</code> is enabled, this overrides and sets OpenSSL&#8217;s file containing trusted certificates.</dd>
-<dt><code>UV_THREADPOOL_SIZE </code><i>size</i></dt>
-<dd> Sets the number of threads used in libuv&#8217;s threadpool to <i>size</i></dd></dl>
-<h2>BUGS</h2>
-<p> Bugs are tracked in GitHub Issues: <code><a rel="nofollow" href="https://github.com/nodejs/node/issues">https://github.com/nodejs/node/issues</a></code></p>
-<h2>COPYRIGHT</h2>
-<p> Copyright Node.js contributors. Node.js is available under the MIT license. </p>
-<p> Node.js also includes external libraries that are available under a variety of licenses. See <code><a rel="nofollow" href="https://github.com/nodejs/node/blob/master/LICENSE">https://github.com/nodejs/node/blob/master/LICENSE</a></code> for the full license text.</p>
-<h2>SEE ALSO</h2>
-<p> Website: <code><a rel="nofollow" href="https://nodejs.org/">https://nodejs.org/</a></code> </p>
-<p> Documentation: <code><a rel="nofollow" href="https://nodejs.org/api/">https://nodejs.org/api/</a></code> </p>
-<p> GitHub repository &amp; Issue Tracker: <code><a rel="nofollow" href="https://github.com/nodejs/node">https://github.com/nodejs/node</a></code> </p>
-<p> IRC (general questions): <code>chat.freenode.net #node.js</code> (unofficial) </p>
-<p> IRC (Node.js core development): <code>chat.freenode.net #node-dev</code></p>
-<h2>AUTHORS</h2>
-<p> Written and maintained by 1000+ contributors: <code><a rel="nofollow" href="https://github.com/nodejs/node/blob/master/AUTHORS">https://github.com/nodejs/node/blob/master/AUTHORS</a></code> </p>
+<p><code>node</code> – server-side JavaScript runtime</p> <h2>SYNOPSIS</h2>
+<table> <tr> <td><code>node</code></td> <td>[<var>options</var>] [<var>v8-options</var>] [<code>-e</code> <var>string</var> | <var>script.js</var> | <code>-</code>] [<code>--</code>] [<var>arguments ...</var>]</td> </tr>
+</table><table> <tr> <td><code>node</code></td> <td><code>inspect</code> [<var>&lt;program-entry-point&gt;</var> | <code>-e</code> <var>string</var> | <var>&lt;host&gt;:&lt;port&gt;</var>] <var>...</var></td> </tr>
+</table><table> <tr> <td><code>node</code></td> <td>[<code>--v8-options</code>]</td> </tr>
+</table><h2>DESCRIPTION</h2>
+<p>Node.js is a set of libraries for JavaScript which allows it to be used outside of the browser. It is primarily focused on creating simple, easy-to-build network clients and servers.</p>
+<p>Execute <code>node</code> without arguments to start a REPL.</p> <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-</b></dt> 
+<dd>Alias for stdin, analogous to the use of - in other command-line utilities. The executed script is read from stdin, and remaining arguments are passed to the script.</dd> 
+<dt><code>--</code></dt> 
+<dd>Indicate the end of command-line options. Pass the rest of the arguments to the script. <p>If no script filename or eval/print script is supplied prior to this, then the next argument will be used as a script filename.</p> </dd> 
+<dt><code>--abort-on-uncaught-exception</code></dt> 
+<dd>Aborting instead of exiting causes a core file to be generated for analysis.</dd> 
+<dt><code>--allow-fs-read</code></dt> 
+<dd>Allow file system read access when using the permission model.</dd> 
+<dt><code>--allow-fs-write</code></dt> 
+<dd>Allow file system write access when using the permission model.</dd> 
+<dt><code>--allow-addons</code></dt> 
+<dd>Allow using native addons when using the permission model.</dd> 
+<dt><code>--allow-child-process</code></dt> 
+<dd>Allow spawning process when using the permission model.</dd> 
+<dt><code>--allow-inspector</code></dt> 
+<dd>Allow inspector access when using the permission model.</dd> 
+<dt><code>--allow-wasi</code></dt> 
+<dd>Allow execution of WASI when using the permission model.</dd> 
+<dt><code>--allow-worker</code></dt> 
+<dd>Allow creating worker threads when using the permission model.</dd> 
+<dt><code>--completion-bash</code></dt> 
+<dd>Print source-able bash completion script for Node.js.</dd> 
+<dt><code>-C</code>, <code>--conditions</code> <var>string</var></dt> 
+<dd>Use custom conditional exports conditions. <var>string</var></dd> 
+<dt><code>--cpu-prof</code></dt> 
+<dd>Start the V8 CPU profiler on start up, and write the CPU profile to disk before exit. If <code>--cpu-prof-dir</code> is not specified, the profile will be written to the current working directory with a generated file name.</dd> 
+<dt><code>--cpu-prof-dir</code></dt> 
+<dd>The directory where the CPU profiles generated by <code>--cpu-prof</code> will be placed. The default value is controlled by the <code>--diagnostic-dir</code>. command-line option.</dd> 
+<dt><code>--cpu-prof-interval</code></dt> 
+<dd>The sampling interval in microseconds for the CPU profiles generated by <code>--cpu-prof</code>. The default is <b>1000</b>.</dd> 
+<dt><code>--cpu-prof-name</code></dt> 
+<dd>File name of the V8 CPU profile generated with <code>--cpu-prof</code>.</dd> 
+<dt><code>--diagnostic-dir</code></dt> 
+<dd>Set the directory for all diagnostic output files. Default is current working directory. Set the directory to which all diagnostic output files will be written to. Defaults to current working directory. Affects the default output directory of: <code>--cpu-prof-dir</code>. <code>--heap-prof-dir</code>. <code>--redirect-warnings</code>.</dd> 
+<dt><code>--disable-proto</code>=<var>mode</var></dt> 
+<dd>Disable the `Object.prototype.__proto__` property. If <var>mode</var> is `delete`, the property will be removed entirely. If <var>mode</var> is `throw`, accesses to the property will throw an exception with the code `ERR_PROTO_ACCESS`.</dd> 
+<dt><code>--disable-wasm-trap-handler</code>=<var>mode</var></dt> 
+<dd>Disable trap-handler-based WebAssembly bound checks and fall back to inline bound checks so that WebAssembly can be run with limited virtual memory.</dd> 
+<dt><code>--disallow-code-generation-from-strings</code></dt> 
+<dd>Make built-in language features like `eval` and `new Function` that generate code from strings throw an exception instead. This does not affect the Node.js `vm` module.</dd> 
+<dt><code>--enable-fips</code></dt> 
+<dd>Enable FIPS-compliant crypto at startup. Requires Node.js to be built with <b>./configure --openssl-fips</b>.</dd> 
+<dt><code>--enable-source-maps</code></dt> 
+<dd>Enable Source Map V3 support for stack traces.</dd> 
+<dt><code>--entry-url</code></dt> 
+<dd>Interpret the entry point as a URL.</dd> 
+<dt><code>--experimental-addon-modules</code></dt> 
+<dd>Enable experimental addon module support.</dd> 
+<dt><code>--experimental-config-file</code>, <code>--experimental-config-file</code>=<var>config</var>, <code>--experimental-default-config-file</code></dt> 
+<dd>If present, Node.js will look for a configuration file at the specified path. If the path is not specified, Node.js will look for a <b>node.config.json</b> file in the current working directory. To specify a custom path, use the <b>--experimental-config-file=</b><b>path</b> form. The space-separated <b>--experimental-config-file path</b> form is not supported. Node.js will read the configuration file and apply the settings. The configuration file should be a JSON file with the following structure. <b>vX.Y.Z</b> in the <b>$schema</b> must be replaced with the version of Node.js you are using. <pre>{
+  &quot;$schema&quot;: &quot;https://nodejs.org/dist/vX.Y.Z/docs/node-config-schema.json&quot;,
+  &quot;nodeOptions&quot;: {
+    &quot;import&quot;: [
+      &quot;amaro/strip&quot;
+    ],
+    &quot;watch-path&quot;: &quot;src&quot;,
+    &quot;watch-preserve-output&quot;: true
+  },
+  &quot;testRunner&quot;: {
+    &quot;test-isolation&quot;: &quot;process&quot;
+  },
+  &quot;watch&quot;: {
+    &quot;watch-preserve-output&quot;: true
+  }
+}</pre> The configuration file supports namespace-specific options: <ul> <li>The <b>nodeOptions</b> field contains CLI flags that are allowed in <b>NODE_OPTIONS</b>.</li> <li>Namespace fields like <b>testRunner</b> contain configuration specific to that subsystem.</li> </ul> No-op flags are not supported. Not all V8 flags are currently supported. It is possible to use the official JSON schema to validate the configuration file, which may vary depending on the Node.js version. Each key in the configuration file corresponds to a flag that can be passed as a command-line argument. The value of the key is the value that would be passed to the flag. For example, the configuration file above is equivalent to the following command-line arguments: <pre>node --import amaro/strip --watch-path=src --watch-preserve-output --test-isolation=process</pre> The priority in configuration is as follows: <ul> <li>NODE_OPTIONS and command-line options</li> <li>Dotenv NODE_OPTIONS</li> <li>Configuration file</li> </ul> Values in the configuration file will not override the values in the environment variables, command-line options, or the <b>NODE_OPTIONS</b> env file parsed by the <b>--env-file</b> flag. Keys cannot be duplicated within the same or different namespaces. The configuration parser will throw an error if the configuration file contains unknown keys or keys that cannot be used in a namespace. Node.js will not sanitize or perform validation on the user-provided configuration, so <b>NEVER</b> use untrusted configuration files.</dd> 
+<dt><code>--experimental-default-config-file</code></dt> 
+<dd>This flag is an alias for <b>--experimental-config-file</b> without an argument. If present, Node.js will look for a <b>node.config.json</b> file in the current working directory and load it as a configuration file.</dd> 
+<dt><code>--experimental-import-meta-resolve</code></dt> 
+<dd>Enable experimental ES modules support for import.meta.resolve().</dd> 
+<dt><code>--experimental-import-text</code></dt> 
+<dd>Enable experimental support for importing modules with <b>with { type: 'text' }</b>.</dd> 
+<dt><code>--experimental-loader</code>=<var>module</var></dt> 
+<dd>Specify the <var>module</var> to use as a custom module loader.</dd> 
+<dt><code>--permission</code></dt> 
+<dd>Enable the permission model.</dd> 
+<dt><code>--experimental-shadow-realm</code></dt> 
+<dd>Use this flag to enable ShadowRealm support.</dd> 
+<dt><code>--experimental-test-coverage</code></dt> 
+<dd>Enable code coverage in the test runner.</dd> 
+<dt><code>--experimental-test-module-mocks</code></dt> 
+<dd>Enable module mocking in the test runner.</dd> 
+<dt><code>--experimental-transform-types</code></dt> 
+<dd>Enable transformation of TypeScript-only syntax into JavaScript code.</dd> 
+<dt><code>--experimental-eventsource</code></dt> 
+<dd>Enable experimental support for the EventSource Web API.</dd> 
+<dt><code>--no-experimental-websocket</code></dt> 
+<dd>Disable experimental support for the WebSocket API.</dd> 
+<dt><code>--experimental-webstorage</code></dt> 
+<dd>Enable experimental support for the Web Storage API.</dd> 
+<dt><code>--no-experimental-repl-await</code></dt> 
+<dd>Disable top-level await keyword support in REPL.</dd> 
+<dt><code>--no-experimental-sqlite</code></dt> 
+<dd>Disable the experimental node:sqlite module.</dd> 
+<dt><code>--no-require-module</code></dt> 
+<dd>Disable support for loading ECMAScript modules with require().</dd> 
+<dt><code>--no-strip-types</code></dt> 
+<dd>Disable type-stripping for TypeScript files.</dd> 
+<dt><code>--experimental-test-tag-filter</code> <var>tag</var></dt> 
+<dd>Run only tests whose tag set contains <i>tag</i>. May be specified multiple times; tests must contain every filter to run.</dd> 
+<dt><code>--experimental-vm-modules</code></dt> 
+<dd>Enable experimental ES module support in VM module.</dd> 
+<dt><code>--experimental-wasi-unstable-preview1</code></dt> 
+<dd>Enable experimental WebAssembly System Interface support. This flag is no longer required as WASI is enabled by default.</dd> 
+<dt><code>--experimental-quic</code></dt> 
+<dd>Enable the experimental QUIC support.</dd> 
+<dt><code>--experimental-inspector-network-resource</code></dt> 
+<dd>Enable experimental support for inspector network resources.  </dd> 
+<dt><code>--experimental-storage-inspection</code></dt> 
+<dd>Enable experimental support for storage inspection.  </dd> 
+<dt><code>--force-context-aware</code></dt> 
+<dd>Disable loading native addons that are not context-aware.</dd> 
+<dt><code>--force-fips</code></dt> 
+<dd>Force FIPS-compliant crypto on startup (Cannot be disabled from script code). Same requirements as <code>--enable-fips</code>.</dd> 
+<dt><code>--frozen-intrinsics</code></dt> 
+<dd>Enable experimental frozen intrinsics support.</dd> 
+<dt><code>--heapsnapshot-near-heap-limit</code>=<var>max_count</var></dt> 
+<dd>Generate heap snapshot when the V8 heap usage is approaching the heap limit. No more than the specified number of snapshots will be generated.</dd> 
+<dt><code>--heapsnapshot-signal</code>=<var>signal</var></dt> 
+<dd>Generate heap snapshot on specified signal.</dd> 
+<dt><code>--heap-prof</code></dt> 
+<dd>Start the V8 heap profiler on start up, and write the heap profile to disk before exit. If <code>--heap-prof-dir</code> is not specified, the profile will be written to the current working directory with a generated file name.</dd> 
+<dt><code>--heap-prof-dir</code></dt> 
+<dd>The directory where the heap profiles generated by <code>--heap-prof</code> will be placed. The default value is controlled by the <code>--diagnostic-dir</code>. command-line option.</dd> 
+<dt><code>--heap-prof-interval</code></dt> 
+<dd>The average sampling interval in bytes for the heap profiles generated by <code>--heap-prof</code>. The default is <b>512 * 1024</b>.</dd> 
+<dt><code>--heap-prof-name</code></dt> 
+<dd>File name of the V8 heap profile generated with <code>--heap-prof</code>.</dd> 
+<dt><code>--icu-data-dir</code>=<var>file</var></dt> 
+<dd>Specify ICU data load path. Overrides <code>NODE_ICU_DATA</code>.</dd> 
+<dt><code>--input-type</code>=<var>type</var></dt> 
+<dd>Set the module resolution type for input via --eval, --print or STDIN.</dd> 
+<dt><code>--inspect-brk</code>=<var>[host:]port</var></dt> 
+<dd>Activate inspector on <var>host:port</var> and break at start of user script.</dd> 
+<dt><code>--inspect-port</code>=<var>[host:]port</var></dt> 
+<dd>Set the <var>host:port</var> to be used when the inspector is activated.</dd> 
+<dt><code>--inspect-publish-uid=stderr,http</code></dt> 
+<dd>Specify how the inspector WebSocket URL is exposed. Valid values are <b>stderr</b> and <b>http</b>. Default is <b>stderr,http</b>.</dd> 
+<dt><code>--inspect-wait</code>=<var>[host:]port</var></dt> 
+<dd>Activate inspector on <var>host:port</var> and wait for debugger to be attached.</dd> 
+<dt><code>--inspect</code>=<var>[host:]port</var></dt> 
+<dd>Activate inspector on <var>host:port</var>. Default is <b>127.0.0.1:9229</b>. <p>V8 Inspector integration allows attaching Chrome DevTools and IDEs to Node.js instances for debugging and profiling. It uses the Chrome DevTools Protocol.</p> </dd> 
+<dt><code>--insecure-http-parser</code></dt> 
+<dd>Use an insecure HTTP parser that accepts invalid HTTP headers. This may allow interoperability with non-conformant HTTP implementations. It may also allow request smuggling and other HTTP attacks that rely on invalid headers being accepted. Avoid using this option.</dd> 
+<dt><code>--jitless</code></dt> 
+<dd>Disable runtime allocation of executable memory. This may be required on some platforms for security reasons. It can also reduce attack surface on other platforms, but the performance impact may be severe. <p>This flag is inherited from V8 and is subject to change upstream. It may disappear in a non-semver-major release.</p> </dd> 
+<dt><code>--localstorage-file</code>=<var>file</var></dt> 
+<dd>The file used to store localStorage data.</dd> 
+<dt><code>--max-http-header-size</code>=<var>size</var></dt> 
+<dd>Specify the maximum size of HTTP headers in bytes. Defaults to 16 KiB.</dd> 
+<dt><code>--max-old-space-size-percentage</code>=<var>percentage</var></dt> 
+<dd>Sets the maximum memory size of V8's old memory section as a percentage of available system memory. This flag takes precedence over <code>--max-old-space-size</code> when both are specified. The <var>percentage</var> parameter must be a number greater than 0 and up to 100, representing the percentage of available system memory to allocate to the V8 heap. <p>Note: This flag utilizes <code>--max-old-space-size</code>, which may be unreliable on 32-bit platforms due to integer overflow issues.</p> </dd> 
+<dt><code>--napi-modules</code></dt> 
+<dd>This option is a no-op. It is kept for compatibility.</dd> 
+<dt><code>--no-deprecation</code></dt> 
+<dd>Silence deprecation warnings.</dd> 
+<dt><code>--no-extra-info-on-fatal-exception</code></dt> 
+<dd>Hide extra information on fatal exception that causes exit.</dd> 
+<dt><code>--no-force-async-hooks-checks</code></dt> 
+<dd>Disable runtime checks for `async_hooks`. These will still be enabled dynamically when `async_hooks` is enabled.</dd> 
+<dt><code>--no-addons</code></dt> 
+<dd>Disable the `node-addons` exports condition as well as disable loading native addons. When `--no-addons` is specified, calling `process.dlopen` or requiring a native C++ addon will fail and throw an exception.</dd> 
+<dt><code>--no-global-search-paths</code></dt> 
+<dd>Do not search modules from global paths.</dd> 
+<dt><code>--no-warnings</code></dt> 
+<dd>Silence all process warnings (including deprecations).</dd> 
+<dt><code>--node-memory-debug</code></dt> 
+<dd>Enable extra debug checks for memory leaks in Node.js internals. This is usually only useful for developers debugging Node.js itself.</dd> 
+<dt><code>--openssl-config</code>=<var>file</var></dt> 
+<dd>Load an OpenSSL configuration file on startup. Among other uses, this can be used to enable FIPS-compliant crypto if Node.js is built with <b>./configure --openssl-fips</b>.</dd> 
+<dt><code>--pending-deprecation</code></dt> 
+<dd>Emit pending deprecation warnings.</dd> 
+<dt><code>--preserve-symlinks</code></dt> 
+<dd>Instructs the module loader to preserve symbolic links when resolving and caching modules other than the main module.</dd> 
+<dt><code>--preserve-symlinks-main</code></dt> 
+<dd>Instructs the module loader to preserve symbolic links when resolving and caching the main module.</dd> 
+<dt><code>--prof</code></dt> 
+<dd>Generate V8 profiler output.</dd> 
+<dt><code>--prof-process</code></dt> 
+<dd>Process V8 profiler output generated using the V8 option <code>--prof</code>.</dd> 
+<dt><code>--redirect-warnings</code>=<var>file</var></dt> 
+<dd>Write process warnings to the given <var>file</var> instead of printing to stderr.</dd> 
+<dt><code>--report-compact</code></dt> 
+<dd>Write <b>diagnostic reports</b> in a compact format, single-line JSON.</dd> 
+<dt><code>--report-dir</code> <code>--report-directory</code></dt> 
+<dd>Location at which the <b>diagnostic report</b> will be generated. The `file` name may be an absolute path. If it is not, the default directory it will be written to is controlled by the <code>--diagnostic-dir</code>. command-line option.</dd> 
+<dt><code>--report-filename</code></dt> 
+<dd>Name of the file to which the <b>diagnostic report</b> will be written.</dd> 
+<dt><code>--report-on-fatalerror</code></dt> 
+<dd>Enables the <b>diagnostic report</b> to be triggered on fatal errors (internal errors within the Node.js runtime such as out of memory) that leads to termination of the application. Useful to inspect various diagnostic data elements such as heap, stack, event loop state, resource consumption etc. to reason about the fatal error.</dd> 
+<dt><code>--report-on-signal</code></dt> 
+<dd>Enables <b>diagnostic report</b> to be generated upon receiving the specified (or predefined) signal to the running Node.js process. Default signal is SIGUSR2.</dd> 
+<dt><code>--report-signal</code></dt> 
+<dd>Sets or resets the signal for <b>diagnostic report</b> generation (not supported on Windows). Default signal is SIGUSR2.</dd> 
+<dt><code>--report-uncaught-exception</code></dt> 
+<dd>Enables <b>diagnostic report</b> to be generated on un-caught exceptions. Useful when inspecting JavaScript stack in conjunction with native stack and other runtime environment data.</dd> 
+<dt><code>--secure-heap</code>=<var>n</var></dt> 
+<dd>Specify the size of the OpenSSL secure heap. Any value less than 2 disables the secure heap. The default is 0. The value must be a power of two.</dd> 
+<dt><code>--secure-heap-min</code>=<var>n</var></dt> 
+<dd>Specify the minimum allocation from the OpenSSL secure heap. The default is 2. The value must be a power of two.</dd> 
+<dt><code>--test</code></dt> 
+<dd>Starts the Node.js command line test runner.</dd> 
+<dt><code>--test-concurrency</code></dt> 
+<dd>The maximum number of test files that the test runner CLI will execute concurrently.</dd> 
+<dt><code>--test-coverage-branches</code>=<var>threshold</var></dt> 
+<dd>Require a minimum threshold for branch coverage (0 - 100).</dd> 
+<dt><code>--test-coverage-exclude</code></dt> 
+<dd>A glob pattern that excludes matching files from the coverage report</dd> 
+<dt><code>--test-coverage-functions</code>=<var>threshold</var></dt> 
+<dd>Require a minimum threshold for function coverage (0 - 100).</dd> 
+<dt><code>--test-coverage-include</code></dt> 
+<dd>A glob pattern that only includes matching files in the coverage report</dd> 
+<dt><code>--test-coverage-lines</code>=<var>threshold</var></dt> 
+<dd>Require a minimum threshold for line coverage (0 - 100).</dd> 
+<dt><code>--test-force-exit</code></dt> 
+<dd>Configures the test runner to exit the process once all known tests have finished executing even if the event loop would otherwise remain active.</dd> 
+<dt><code>--test-global-setup</code></dt> 
+<dd>Specifies a module containing global setup and teardown functions for the test runner.</dd> 
+<dt><code>--test-isolation</code>=<var>mode</var></dt> 
+<dd>Configures the type of test isolation used in the test runner.</dd> 
+<dt><code>--test-name-pattern</code></dt> 
+<dd>A regular expression that configures the test runner to only execute tests whose name matches the provided pattern.</dd> 
+<dt><code>--test-random-seed</code></dt> 
+<dd>Set the seed used to randomize test execution order. This applies to both test file execution order and queued tests within each file. Providing this flag enables randomization implicitly, even without <b>--test-randomize</b>. The value must be an integer between 0 and 4294967295. This flag cannot be used with <b>--watch</b> or <b>--test-rerun-failures</b>.</dd> 
+<dt><code>--test-randomize</code></dt> 
+<dd>Randomize test execution order. This applies to both test file execution order and queued tests within each file. This can help detect tests that rely on shared state or execution order. The seed used for randomization is printed in the test summary and can be reused with <b>--test-random-seed</b>. This flag cannot be used with <b>--watch</b> or <b>--test-rerun-failures</b>.</dd> 
+<dt><code>--test-reporter</code></dt> 
+<dd>A test reporter to use when running tests.</dd> 
+<dt><code>--test-reporter-destination</code></dt> 
+<dd>The destination for the corresponding test reporter.</dd> 
+<dt><code>--test-rerun-failures</code></dt> 
+<dd>Configures the tests runner to persist the state of tests to allow rerunning only failed tests.</dd> 
+<dt><code>--test-only</code></dt> 
+<dd>Configures the test runner to only execute top level tests that have the `only` option set.</dd> 
+<dt><code>--test-shard</code></dt> 
+<dd>Test suite shard to execute in a format of &lt;index&gt;/&lt;total&gt;.</dd> 
+<dt><code>--test-skip-pattern</code></dt> 
+<dd>A regular expression that configures the test runner to skip tests whose name matches the provided pattern.</dd> 
+<dt><code>--test-timeout</code></dt> 
+<dd>A number of milliseconds the test execution will fail after.</dd> 
+<dt><code>--test-update-snapshots</code></dt> 
+<dd>Regenerates the snapshot file used by the test runner for snapshot testing.</dd> 
+<dt><code>--throw-deprecation</code></dt> 
+<dd>Throw errors for deprecations.</dd> 
+<dt><code>--title</code>=<var>title</var></dt> 
+<dd>Specify process.title on startup.</dd> 
+<dt><code>--tls-cipher-list</code>=<var>list</var></dt> 
+<dd>Specify an alternative default TLS cipher list. Requires Node.js to be built with crypto support. (Default)</dd> 
+<dt><code>--tls-keylog</code>=<var>file</var></dt> 
+<dd>Log TLS key material to a file. The key material is in NSS SSLKEYLOGFILE format and can be used by software (such as Wireshark) to decrypt the TLS traffic.</dd> 
+<dt><code>--tls-max-v1.2</code></dt> 
+<dd>Set default maxVersion to 'TLSv1.2'. Use to disable support for TLSv1.3.</dd> 
+<dt><code>--tls-max-v1.3</code></dt> 
+<dd>Set default maxVersion to 'TLSv1.3'. Use to enable support for TLSv1.3.</dd> 
+<dt><code>--tls-min-v1.0</code></dt> 
+<dd>Set default minVersion to 'TLSv1'. Use for compatibility with old TLS clients or servers.</dd> 
+<dt><code>--tls-min-v1.1</code></dt> 
+<dd>Set default minVersion to 'TLSv1.1'. Use for compatibility with old TLS clients or servers.</dd> 
+<dt><code>--tls-min-v1.2</code></dt> 
+<dd>Set default minVersion to 'TLSv1.2'. This is the default for 12.x and later, but the option is supported for compatibility with older Node.js versions.</dd> 
+<dt><code>--tls-min-v1.3</code></dt> 
+<dd>Set default minVersion to 'TLSv1.3'. Use to disable support for TLSv1.2 in favour of TLSv1.3, which is more secure.</dd> 
+<dt><code>--trace-deprecation</code></dt> 
+<dd>Print stack traces for deprecations.</dd> 
+<dt><code>--trace-event-categories</code> <var>categories</var></dt> 
+<dd>A comma-separated list of categories that should be traced when trace event tracing is enabled using <code>--trace-events-enabled</code>.</dd> 
+<dt><code>--trace-event-file-pattern</code> <var>pattern</var></dt> 
+<dd>Template string specifying the filepath for the trace event data, it supports <b>${rotation}</b> and <b>${pid}</b>.</dd> 
+<dt><code>--trace-events-enabled</code></dt> 
+<dd>Enable the collection of trace event tracing information.</dd> 
+<dt><code>--trace-exit</code></dt> 
+<dd>Prints a stack trace whenever an environment is exited proactively, i.e. invoking `process.exit()`.</dd> 
+<dt><code>--trace-sigint</code></dt> 
+<dd>Prints a stack trace on SIGINT.</dd> 
+<dt><code>--trace-sync-io</code></dt> 
+<dd>Print a stack trace whenever synchronous I/O is detected after the first turn of the event loop.</dd> 
+<dt><code>--trace-tls</code></dt> 
+<dd>Prints TLS packet trace information to stderr.</dd> 
+<dt><code>--trace-uncaught</code></dt> 
+<dd>Print stack traces for uncaught exceptions; usually, the stack trace associated with the creation of an <b>Error</b> is printed, whereas this makes Node.js also print the stack trace associated with throwing the value (which does not need to be an <b>Error</b> instance). <p>Enabling this option may affect garbage collection behavior negatively.</p> </dd> 
+<dt><code>--trace-warnings</code></dt> 
+<dd>Print stack traces for process warnings (including deprecations).</dd> 
+<dt><code>--track-heap-objects</code></dt> 
+<dd>Track heap object allocations for heap snapshots.</dd> 
+<dt><code>--unhandled-rejections=mode</code></dt> 
+<dd>Define the behavior for unhandled rejections. Can be one of `strict` (raise an error), `warn` (enforce warnings) or `none` (silence warnings).</dd> 
+<dt><code>--use-bundled-ca</code>, <code>--use-openssl-ca</code></dt> 
+<dd>Use bundled Mozilla CA store as supplied by current Node.js version or use OpenSSL's default CA store. The default store is selectable at build-time. <p>The bundled CA store, as supplied by Node.js, is a snapshot of Mozilla CA store that is fixed at release time. It is identical on all supported platforms.</p> <p>Using OpenSSL store allows for external modifications of the store. For most Linux and BSD distributions, this store is maintained by the distribution maintainers and system administrators. OpenSSL CA store location is dependent on configuration of the OpenSSL library but this can be altered at runtime using environment variables.</p> <p>See <code>SSL_CERT_DIR</code> and <code>SSL_CERT_FILE</code>.</p> </dd> 
+<dt><code>--use-env-proxy</code></dt> 
+<dd>Parse proxy settings from HTTP_PROXY/HTTPS_PROXY/NO_PROXY environment variables and apply the setting in global HTTP/HTTPS clients.</dd> 
+<dt><code>--use-system-ca</code></dt> 
+<dd>Use the trusted CA certificates present in the system store, in addition to the certificates in the bundled Mozilla CA store and certificates from `NODE_EXTRA_CA_CERTS`. On Windows and macOS, it uses system APIs to integrate additional trusted certificates. On other platforms it is similar to `--use-openssl-ca` with the difference being that it caches the certificates on first load, and the system certificates are added in a complementary manner without replacing certificates from other sources. This flag supersedes `--use-openssl-ca`.</dd> 
+<dt><code>--use-largepages</code>=<var>mode</var></dt> 
+<dd>Re-map the Node.js static code to large memory pages at startup. If supported on the target system, this will cause the Node.js static code to be moved onto 2 MiB pages instead of 4 KiB pages. <p><var>mode</var> must have one of the following values: `off` (the default value, meaning do not map), `on` (map and ignore failure, reporting it to stderr), or `silent` (map and silently ignore failure).</p> </dd> 
+<dt><code>--v8-options</code></dt> 
+<dd>Print V8 command-line options.</dd> 
+<dt><code>--v8-pool-size</code>=<var>num</var></dt> 
+<dd>Set V8's thread pool size which will be used to allocate background jobs. If set to 0 then V8 will choose an appropriate size of the thread pool based on the number of online processors. If the value provided is larger than V8's maximum, then the largest value will be chosen.</dd> 
+<dt><code>--watch</code></dt> 
+<dd>Starts Node.js in watch mode. When in watch mode, changes in the watched files cause the Node.js process to restart. <p>By default, watch mode will watch the entry point and any required or imported module. Use --watch-path to specify what paths to watch.</p> </dd> 
+<dt><code>--watch-path</code></dt> 
+<dd>Starts Node.js in watch mode and specifies what paths to watch. When in watch mode, changes in the watched paths cause the Node.js process to restart. <p>This will turn off watching of required or imported modules, even when used in combination with --watch.</p> </dd> 
+<dt><code>--watch-kill-signal</code></dt> 
+<dd>Customizes the signal sent to the process on watch mode restarts.</dd> 
+<dt><code>--zero-fill-buffers</code></dt> 
+<dd>Automatically zero-fills all newly allocated Buffer and SlowBuffer instances.</dd> 
+<dt><code>-c</code>, <code>--check</code></dt> 
+<dd>Check the script's syntax without executing it. Exits with an error code if script is invalid.</dd> 
+<dt><code>-e</code>, <code>--eval</code> <var>string</var></dt> 
+<dd>Evaluate <var>string</var> as JavaScript.</dd> 
+<dt><code>-h</code>, <code>--help</code></dt> 
+<dd>Print command-line options. The output of this option is less detailed than this document.</dd> 
+<dt><code>-i</code>, <code>--interactive</code></dt> 
+<dd>Open the REPL even if stdin does not appear to be a terminal.</dd> 
+<dt><code>-p</code>, <code>--print</code> <var>string</var></dt> 
+<dd>Identical to <code>-e</code>, but prints the result.</dd> 
+<dt><code>-r</code>, <code>--require</code> <var>module</var></dt> 
+<dd>Preload the specified <var>module</var> at startup. Follows `require()`'s module resolution rules. <var>module</var> may be either a path to a file, or a Node.js module name.</dd> 
+<dt><code>-v</code>, <code>--version</code></dt> 
+<dd>Print node's version.</dd>
+</dl> <h2>ENVIRONMENT</h2>
+<dl> 
+<dt><code>FORCE_COLOR</code></dt> 
+<dd>Used to enable ANSI colorized output. The value may be one of: <var>1</var> , <var>true</var> , or <var>an empty string</var> to indicate 16-color support, <var>2</var> to indicate 256-color support, or <var>3</var> to indicate 16 million-color support. When used and set to a supported value, both the NO_COLOR and NODE_DISABLE_COLORS environment variables are ignored. Any other value will result in colorized output being disabled.</dd> 
+<dt><code>NO_COLOR</code></dt> 
+<dd>Alias for NODE_DISABLE_COLORS</dd> 
+<dt><code>NODE_COMPILE_CACHE</code> <var>dir</var></dt> 
+<dd>Enable the <b>module compile cache</b> for the Node.js instance.</dd> 
+<dt><code>NODE_COMPILE_CACHE_PORTABLE</code></dt> 
+<dd>When set to '1' or 'true', the <b>module compile cache</b> will be hit as long as the location of the modules relative to the cache directory remain consistent. This can be used in conjunction with .Ev NODE_COMPILE_CACHE to enable portable on-disk caching.</dd> 
+<dt><code>NODE_DEBUG</code> <var>modules...</var></dt> 
+<dd>Comma-separated list of core modules that should print debug information.</dd> 
+<dt><code>NODE_DEBUG_NATIVE</code> <var>modules...</var></dt> 
+<dd>Comma-separated list of C++ core modules that should print debug information.</dd> 
+<dt><code>NODE_DISABLE_COMPILE_CACHE</code></dt> 
+<dd>Disable the <b>module compile cache</b> for the Node.js instance.</dd> 
+<dt><code>NODE_DISABLE_COLORS</code></dt> 
+<dd>When set to <var>1</var>, colors will not be used in the REPL.</dd> 
+<dt><code>NODE_EXTRA_CA_CERTS</code> <var>file</var></dt> 
+<dd>When set, the well-known “root” CAs (like VeriSign) will be extended with the extra certificates in <var>file</var>. The file should consist of one or more trusted certificates in PEM format. <p>If <var>file</var> is missing or misformatted, a message will be emitted once using <b>process.emitWarning()</b>, but any errors are otherwise ignored.</p> <p>This environment variable is ignored when `node` runs as setuid root or has Linux file capabilities set.</p> <p>The <var>NODE_EXTRA_CA_CERTS</var> environment variable is only read when the Node.js process is first launched. Changing the value at runtime using <var>process.env.NODE_EXTRA_CA_CERTS</var> has no effect on the current process.</p> </dd> 
+<dt><code>NODE_ICU_DATA</code> <var>file</var></dt> 
+<dd>Data path for ICU (Intl object) data. Will extend linked-in data when compiled with small-icu support.</dd> 
+<dt><code>NODE_NO_WARNINGS</code></dt> 
+<dd>When set to <var>1</var>, process warnings are silenced.</dd> 
+<dt><code>NODE_OPTIONS</code> <var>options...</var></dt> 
+<dd>A space-separated list of command-line <var>options</var>, which are interpreted as if they had been specified on the command line before the actual command (so they can be overridden). Node.js will exit with an error if an option that is not allowed in the environment is used, such as <code>--print</code> or a script file.</dd> 
+<dt><code>NODE_PATH</code> <var>directories...</var></dt> 
+<dd>A colon-separated list of <var>directories</var> prefixed to the module search path.</dd> 
+<dt><code>NODE_PENDING_DEPRECATION</code></dt> 
+<dd>When set to <var>1</var>, emit pending deprecation warnings.</dd> 
+<dt><code>NODE_PENDING_PIPE_INSTANCES</code></dt> 
+<dd>Set the number of pending pipe instance handles when the pipe server is waiting for connections. This setting applies to Windows only.</dd> 
+<dt><code>NODE_PRESERVE_SYMLINKS</code></dt> 
+<dd>When set to <var>1</var>, the module loader preserves symbolic links when resolving and caching modules.</dd> 
+<dt><code>NODE_REDIRECT_WARNINGS</code> <var>file</var></dt> 
+<dd>Write process warnings to the given <var>file</var> instead of printing to stderr. Equivalent to passing <code>--redirect-warnings</code> <var>file</var> on the command line.</dd> 
+<dt><code>NODE_REPL_HISTORY</code> <var>file</var></dt> 
+<dd>Path to the <var>file</var> used to store persistent REPL history. The default path is <b>~/.node_repl_history</b>, which is overridden by this variable. Setting the value to an empty string (&quot;&quot; or &quot; &quot;) will disable persistent REPL history.</dd> 
+<dt><code>NODE_REPL_EXTERNAL_MODULE</code> <var>file</var></dt> 
+<dd>Path to a Node.js module which will be loaded in place of the built-in REPL. Overriding this value to an empty string (`''`) will use the built-in REPL.</dd> 
+<dt><code>NODE_SKIP_PLATFORM_CHECK</code></dt> 
+<dd>When set to <var>1</var>, the check for a supported platform is skipped during Node.js startup. Node.js might not execute correctly. Any issues encountered on unsupported platforms will not be fixed.</dd> 
+<dt><code>NODE_TEST_CONTEXT</code></dt> 
+<dd>When set to <var>'child'</var> , test reporter options will be overridden and test output will be sent to stdout in the TAP format. If any other value is provided, Node.js makes no guarantees about the reporter format used or its stability.</dd> 
+<dt><code>NODE_TLS_REJECT_UNAUTHORIZED</code></dt> 
+<dd>When set to <var>0</var>, TLS certificate validation is disabled.</dd> 
+<dt><code>NODE_USE_ENV_PROXY</code></dt> 
+<dd>When enabled, Node.js parses the <var>HTTP_PROXY</var> , <var>HTTPS_PROXY</var> and <var>NO_PROXY</var> environment variables during startup, and tunnels requests over the specified proxy. <p>This currently only affects requests sent over <var>fetch()</var>. Support for other built-in http and https methods is under way.</p> </dd> 
+<dt><code>NODE_USE_SYSTEM_CA</code></dt> 
+<dd>Similar to <code>--use-system-ca</code>. Use the trusted CA certificates present in the system store, in addition to the certificates in the bundled Mozilla CA store and certificates from `NODE_EXTRA_CA_CERTS`.</dd> 
+<dt><code>NODE_V8_COVERAGE</code> <var>dir</var></dt> 
+<dd>When set, Node.js writes JavaScript code coverage information to <var>dir</var>.</dd> 
+<dt><code>OPENSSL_CONF</code> <var>file</var></dt> 
+<dd>Load an OpenSSL configuration file on startup. Among other uses, this can be used to enable FIPS-compliant crypto if Node.js is built with <b>./configure --openssl-fips</b>. <p>If the <code>--openssl-config</code> command-line option is used, this environment variable is ignored.</p> </dd> 
+<dt><code>SSL_CERT_DIR</code> <var>dir</var></dt> 
+<dd>If <code>--use-openssl-ca</code> is enabled, this overrides and sets OpenSSL's directory containing trusted certificates.</dd> 
+<dt><code>SSL_CERT_FILE</code> <var>file</var></dt> 
+<dd>If <code>--use-openssl-ca</code> is enabled, this overrides and sets OpenSSL's file containing trusted certificates.</dd> 
+<dt><code>TZ</code></dt> 
+<dd>Specify the timezone configuration.</dd> 
+<dt><code>UV_THREADPOOL_SIZE</code> <var>size</var></dt> 
+<dd>Sets the number of threads used in libuv's threadpool to <var>size</var>.</dd>
+</dl> <h2>BUGS</h2>
+<p>Bugs are tracked in GitHub Issues: <b>https://github.com/nodejs/node/issues</b></p> <h2>COPYRIGHT</h2>
+<p>Copyright Node.js contributors. Node.js is available under the MIT license.</p>
+<p>Node.js also includes external libraries that are available under a variety of licenses. See <b>https://github.com/nodejs/node/blob/HEAD/LICENSE</b> for the full license text.</p> <h2>SEE ALSO</h2>
+<p>Website: <b>https://nodejs.org/</b></p>
+<p>Documentation: <b>https://nodejs.org/api/</b></p>
+<p>GitHub repository and issue tracker: <b>https://github.com/nodejs/node</b></p>
