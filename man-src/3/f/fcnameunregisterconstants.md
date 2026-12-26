@@ -7,9 +7,7 @@ url: "/docs/linux/man/3-fcnameunregisterconstants/"
 description: "FcNameUnregisterConstants – Unregister symbolic constants"
 ---
 
-<p>FcNameUnregisterConstants &#8211; Unregister symbolic constants </p>
-<h2>Synopsis</h2>
-<p><code>#include &lt;fontconfig/fontconfig.h&gt; </p>
-<p> FcBool FcNameUnregisterConstants (const FcConstant *</code><i>consts</i><code>, int </code><i>nconsts</i><code>); </code></p>
-<h2>Description</h2>
+<p>FcNameUnregisterConstants – Unregister symbolic constants</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;fontconfig/fontconfig.h&gt;
+FcBool FcNameUnregisterConstants (const FcConstant *consts, int nconsts);</code></pre><h2>DESCRIPTION</h2>
 <p>Deprecated. Does nothing. Returns FcFalse.</p>
