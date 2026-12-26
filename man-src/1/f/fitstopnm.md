@@ -5,21 +5,47 @@ name: "fitstopnm"
 section: "1"
 letter: "f"
 url: "/docs/linux/man/1-fitstopnm/"
-description: "fitstopnm – convert a FITS file into a portable anymap"
+description: "fitstopnm – convert a FITS file into a PNM image"
 ---
 
-<p> fitstopnm &#8211; convert a FITS file into a portable anymap </p>
-<h2>SYNOPSIS</h2>
-<p> <code>fitstopnm</code> [<code>-image</code> <i>N</i>] [<code>-noraw</code>] [<code>-scanmax</code>] [<code>-printmax</code>] [<code>-min</code> <i>f</i>] [<code>-max</code> <i>f</i>] [<i>FITSfile</i>]</p>
-<h2>DESCRIPTION</h2>
-<p> Reads a FITS file as input. Produces a portable pixmap if the FITS file consists of 3 image planes (NAXIS = 3 and NAXIS3 = 3), a portable graymap if the FITS file consists of 2 image planes (NAXIS = 2), or whenever the <code>-image </code> flag is specified. The results may need to be flipped top for bottom; if so, just pipe the output through <code>pnmflip -tb.</code></p>
-<h2>OPTIONS</h2>
-<p> The <code>-image</code> option is for FITS files with three axes. The assumption is that the third axis is for multiple images, and this option lets you select which one you want. </p>
-<p> Flags <code>-min</code> and <code>-max </code> can be used to override the min and max values as read from the FITS header or the image data if no DATAMIN and DATAMAX keywords are found. Flag <code>-scanmax</code> can be used to force the program to scan the data even when DATAMIN and DATAMAX are found in the header. If <code>-printmax </code> is specified, the program will just print the min and max values and quit. Flag <code>-noraw</code> can be used to force the program to produce an ASCII portable anymap. </p>
-<p> The program will tell what kind of anymap is writing. All flags can be abbreviated to their shortest unique prefix.</p>
-<h2>REFERENCES</h2>
-<p> FITS stands for Flexible Image Transport System. A full description can be found in Astronomy &amp; Astrophysics Supplement Series 44 (1981), page 363.</p>
-<h2>SEE ALSO</h2>
-<p> <a href="/docs/linux/man/1-pnmtofits/">pnmtofits</a>(1), <a href="/docs/linux/man/5-pgm/">pgm</a>(5), <a href="/docs/linux/man/1-pnmflip/">pnmflip</a>(1)</p>
-<h2>AUTHOR</h2>
-<p> Copyright (C) 1989 by Jef Poskanzer, with modifications by Daniel Briggs (dbriggs [at] nrao.edu) and Alberto Accomazzi (alberto [at] cfa.harvard.edu). </p>
+<p>fitstopnm – convert a FITS file into a PNM image</p>
+ <h2>SYNOPSIS</h2>
+<p>fitstopnm [-image=N] [-scanmax] [-printmax] [-min=f] [-max=f] [-omaxval=N [FITSfile]</p><p>Minimum unique abbreviation of option is acceptable. You may use double hyphens instead of single hyphen to denote options. You may use white space in place of the equals sign to separate an option name from its value.</p><h2>DESCRIPTION</h2>
+<p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
+<p><b>fitstopnm</b> reads a FITS (Flexible Image Transport System) file as input and produces a PPM image if the FITS file consists of 3 image planes (NAXIS = 3 and NAXIS3 = 3), or a PGM image if the FITS file consists of 2 image planes (NAXIS = 2), or if you specify the <b>-image</b> option.</p>
+<p>Note that the PPM image is highly unlikely to be a true PPM image, as it is not normal for a FITS image to use the third axis as R, G, and B components of the pixels. The most common interpretation when there are 3 axes is that the third one is time. So the image is instead a pseudo-PPM in which the three sample values of a pixel represent something other than color components, for example gray levels at three instants (this variation on PPM is common in programs such as <b>fitstopnm</b> that predate the PAM format).</p>
+<p>If you work with FITS images with 3 axes, you should probably always use the <b>-image</b> option to avoid getting an unwanted pseudo-PPM image.</p>
+<p>The program tells you what kind of PNM image it is writing.</p>
+
+ <h2>OPTIONS</h2>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>fitstopnm</b> recognizes the following command line options:</p>
+
+<dl> 
+<dt><b>-image=</b><i>N</i></dt> 
+<dd>This is for FITS files with three axes. This option says that the third axis is for multiple images, and the option value <i>N</i> tells which one you want.  </dd> 
+<dt><b>-omaxval=</b><i>N</i></dt> 
+<dd> <p>This is the maxval that the output PNM image is to have.</p> <p>By default, the maxval is the least possible to retain all the precision of the FITS input. That means the difference between the highest and lowest sample value in the input. If the values range from -5 to 100, for example, the default maxval would be 106 and each PNM sample value would correspond to one FITS sample value.</p> <p>For a FITS input with floating point sample values, the precision is essentially unlimited, so this is not possible. In that case, the default maxval is simply 255.</p> <p>This option was new in Netpbm 10.39 (June 2007). Before that, the output maxval is always the default.</p>  </dd> 
+<dt><b>-min=</b><i>float</i></dt> 
+ 
+<dt><b>-max=</b><i>float</i></dt> 
+<dd> <p>You can use these options to override the min and max values as read from the FITS header or the image data if the header has no DATAMIN and DATAMAX keywords.</p>  </dd> 
+<dt><b>-scanmax</b></dt> 
+<dd>Use this option to force the program to scan the data even when the header has DATAMIN and DATAMAX.  </dd> 
+<dt><b>-printmax</b></dt> 
+<dd>With this option, the program just prints the min and max values and quits without doing its normal job. <p>This is for use in shell programs. Example:</p>  <pre>    eval 'fitstopnm -printmax $filename | \
+    awk {min = $1; max = $2} \
+          END {print &quot;min=&quot; min; &quot; max=&quot; max}'
+
+    </pre>    </dd>
+</dl> <h2>NOTES</h2> <h3>Pixel Order</h3>
+<p>You may need to pass the output of <b>fitstopnm</b> through <b>pamflip</b> <b>-topbottom</b>. See <a href="pamtofits.html#pixelorder"><b>pamtofits</b></a> </p>
+
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-pamtofits/">pamtofits</a></b>(1), <b><a href="/docs/linux/man/1-pamflip/">pamflip</a></b>(1), <b>pgm</b>(1)</p>
+ <h2>AUTHOR</h2>
+<p>Copyright (C) 1989 by Jef Poskanzer, with modifications by Daniel Briggs (<i>dbriggs@nrao.edu</i>) and Alberto Accomazzi (<i>alberto@cfa.harvard.edu</i>).</p> <h2>DOCUMENT SOURCE</h2>
+<p>This manual page was generated by the Netpbm tool 'makeman' from HTML source. The master documentation is at</p>
+<dl> 
+ 
+<dd><b>http://netpbm.sourceforge.net/doc/fitstopnm.html</b></dd>
+</dl>

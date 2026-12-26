@@ -8,209 +8,177 @@ url: "/docs/linux/man/1-git-branch/"
 description: "git-branch – List, create, or delete branches"
 ---
 
-<p> git-branch &#8211; List, create, or delete branches </p>
-<h2>SYNOPSIS</h2>
-<pre><code>
-git branch[--color[=&lt;when&gt;] | --no - color][--show - current]
-          [-v[--abbrev = &lt;n&gt; | --no - abbrev]]
-          [--column[=&lt;options&gt;] | --no - column][--sort = &lt;key&gt;]
-          [--merged[&lt;commit&gt;]][--no - merged[&lt;commit&gt;]]
-          [--contains[&lt;commit&gt;]][--no - contains[&lt;commit&gt;]]
-          [--points - at&lt;object&gt;][--format = &lt;format&gt;]
-          [(-r | --remotes) | (-a | --all)]
-          [--list][&lt;pattern&gt;...] git branch[--track | --no - track][-f]&lt;branchname&gt;[&lt;start - point&gt;] git branch(--set - upstream - to = &lt;upstream&gt; | -u&lt;upstream&gt;)[&lt;branchname&gt;] git branch-- unset
-    - upstream[&lt;branchname&gt;] git branch(-m | -M)[&lt;oldbranch&gt;]&lt;newbranch&gt; git branch(-c | -C)[&lt;oldbranch&gt;]&lt;newbranch&gt; git branch(-d | -D)[-r]&lt;branchname&gt;... git branch-- edit - description[&lt;branchname&gt;]
-</code></pre>
-<h2>DESCRIPTION</h2>
-<p> If <code>--list</code> is given, or if there are no non-option arguments, existing branches are listed; the current branch will be highlighted in green and marked with an asterisk. Any branches checked out in linked worktrees will be highlighted in cyan and marked with a plus sign. Option <code>-r</code> causes the remote-tracking branches to be listed, and option <code>-a</code> shows both local and remote branches. </p>
-<p> If a <code>&lt;pattern&gt;</code> is given, it is used as a shell wildcard to restrict the output to matching branches. If multiple patterns are given, a branch is shown if it matches any of the patterns. </p>
-<p> Note that when providing a <code>&lt;pattern&gt;</code>, you must use <code>--list</code>; otherwise the command may be interpreted as branch creation. </p>
-<p> With <code>--contains</code>, shows only the branches that contain the named commit (in other words, the branches whose tip commits are descendants of the named commit), <code>--no-contains</code> inverts it. With <code>--merged</code>, only branches merged into the named commit (i.e. the branches whose tip commits are reachable from the named commit) will be listed. With <code>--no-merged</code> only branches not merged into the named commit will be listed. If the &lt;commit&gt; argument is missing it defaults to <code>HEAD</code> (i.e. the tip of the current branch). </p>
-<p> The command&#8217;s second form creates a new branch head named &lt;branchname&gt; which points to the current <code>HEAD</code>, or &lt;start-point&gt; if given. As a special case, for &lt;start-point&gt;, you may use <code>&quot;A&#8230;B&quot;</code> as a shortcut for the merge base of <code>A</code> and <code>B</code> if there is exactly one merge base. You can leave out at most one of <code>A</code> and <code>B</code>, in which case it defaults to <code>HEAD</code>. </p>
-<p> Note that this will create the new branch, but it will not switch the working tree to it; use &quot;git switch &lt;newbranch&gt;&quot; to switch to the new branch. </p>
-<p> When a local branch is started off a remote-tracking branch, Git sets up the branch (specifically the <code>branch.&lt;name&gt;.remote</code> and <code>branch.&lt;name&gt;.merge</code> configuration entries) so that <i>git pull</i> will appropriately merge from the remote-tracking branch. This behavior may be changed via the global <code>branch.autoSetupMerge</code> configuration flag. That setting can be overridden by using the <code>--track</code> and <code>--no-track</code> options, and changed later using <code>git branch --set-upstream-to</code>. </p>
-<p> With a <code>-m</code> or <code>-M</code> option, &lt;oldbranch&gt; will be renamed to &lt;newbranch&gt;. If &lt;oldbranch&gt; had a corresponding reflog, it is renamed to match &lt;newbranch&gt;, and a reflog entry is created to remember the branch renaming. If &lt;newbranch&gt; exists, -M must be used to force the rename to happen. </p>
-<p> The <code>-c</code> and <code>-C</code> options have the exact same semantics as <code>-m</code> and <code>-M</code>, except instead of the branch being renamed, it will be copied to a new name, along with its config and reflog. </p>
-<p> With a <code>-d</code> or <code>-D</code> option, <code>&lt;branchname&gt;</code> will be deleted. You may specify more than one branch for deletion. If the branch currently has a reflog then the reflog will also be deleted. </p>
-<p> Use <code>-r</code> together with <code>-d</code> to delete remote-tracking branches. Note, that it only makes sense to delete remote-tracking branches if they no longer exist in the remote repository or if <i>git fetch</i> was configured not to fetch them again. See also the <i>prune</i> subcommand of <code><a href="/docs/linux/man/1-git-remote/">git-remote</a></code>(1) for a way to clean up all obsolete remote-tracking branches.</p>
-<h2>OPTIONS</h2>
-<p> -d, --delete</p>
-<dl>
-<dd> Delete a branch. The branch must be fully merged in its upstream branch, or in <code>HEAD</code> if no upstream was set with <code>--track</code> or <code>--set-upstream-to</code>.</dd></dl>
-<p> -D</p>
-<dl>
-<dd> Shortcut for <code>--delete --force</code>.</dd></dl>
-<p> --create-reflog</p>
-<dl>
-<dd> Create the branch&#8217;s reflog. This activates recording of all changes made to the branch ref, enabling use of date based sha1 expressions such as &quot;&lt;branchname&gt;@{yesterday}&quot;. Note that in non-bare repositories, reflogs are usually enabled by default by the <code>core.logAllRefUpdates</code> config option. The negated form <code>--no-create-reflog</code> only overrides an earlier <code>--create-reflog</code>, but currently does not negate the setting of <code>core.logAllRefUpdates</code>.</dd></dl>
-<p> -f, --force</p>
-<dl>
-<dd> Reset &lt;branchname&gt; to &lt;startpoint&gt;, even if &lt;branchname&gt; exists already. Without <code>-f</code>, <i>git branch</i> refuses to change an existing branch. In combination with <code>-d</code> (or <code>--delete</code>), allow deleting the branch irrespective of its merged status, or whether it even points to a valid commit. In combination with <code>-m</code> (or <code>--move</code>), allow renaming the branch even if the new branch name already exists, the same applies for <code>-c</code> (or <code>--copy</code>).</dd></dl>
-<p> -m, --move</p>
-<dl>
-<dd> Move/rename a branch, together with its config and reflog.</dd></dl>
-<p> -M</p>
-<dl>
-<dd> Shortcut for <code>--move --force</code>.</dd></dl>
-<p> -c, --copy</p>
-<dl>
-<dd> Copy a branch, together with its config and reflog.</dd></dl>
-<p> -C</p>
-<dl>
-<dd> Shortcut for <code>--copy --force</code>.</dd></dl>
-<p> --color[=&lt;when&gt;]</p>
-<dl>
-<dd> Color branches to highlight current, local, and remote-tracking branches. The value must be always (the default), never, or auto.</dd></dl>
-<p> --no-color</p>
-<dl>
-<dd> Turn off branch colors, even when the configuration file gives the default to color output. Same as <code>--color=never</code>.</dd></dl>
-<p> -i, --ignore-case</p>
-<dl>
-<dd> Sorting and filtering branches are case insensitive.</dd></dl>
-<p> --column[=&lt;options&gt;], --no-column</p>
-<dl>
-<dd> Display branch listing in columns. See configuration variable <code>column.branch</code> for option syntax. <code>--column</code> and <code>--no-column</code> without options are equivalent to <i>always</i> and <i>never</i> respectively. </dd>
-<p> This option is only applicable in non-verbose mode.</dl>
-<p> -r, --remotes</p>
-<dl>
-<dd> List or delete (if used with -d) the remote-tracking branches. Combine with <code>--list</code> to match the optional pattern(s).</dd></dl>
-<p> -a, --all</p>
-<dl>
-<dd> List both remote-tracking branches and local branches. Combine with <code>--list</code> to match optional pattern(s).</dd></dl>
-<p> -l, --list</p>
-<dl>
-<dd> List branches. With optional <code>&lt;pattern&gt;&#8230;</code>, e.g. <code>git branch --list &#8216;maint-*&#8217;</code>, list only the branches that match the pattern(s).</dd></dl>
-<p> --show-current</p>
-<dl>
-<dd> Print the name of the current branch. In detached HEAD state, nothing is printed.</dd></dl>
-<p> -v, -vv, --verbose</p>
-<dl>
-<dd> When in list mode, show sha1 and commit subject line for each head, along with relationship to upstream branch (if any). If given twice, print the path of the linked worktree (if any) and the name of the upstream branch, as well (see also <code>git remote show &lt;remote&gt;</code>). Note that the current worktree&#8217;s HEAD will not have its path printed (it will always be your current directory).</dd></dl>
-<p> -q, --quiet</p>
-<dl>
-<dd> Be more quiet when creating or deleting a branch, suppressing non-error messages.</dd></dl>
-<p> --abbrev=&lt;n&gt;</p>
-<dl>
-<dd> In the verbose listing that show the commit object name, show the shortest prefix that is at least <i>&lt;n&gt;</i> hexdigits long that uniquely refers the object. The default value is 7 and can be overridden by the <code>core.abbrev</code> config option.</dd></dl>
-<p> --no-abbrev</p>
-<dl>
-<dd> Display the full sha1s in the output listing rather than abbreviating them.</dd></dl>
-<p> -t, --track</p>
-<dl>
-<dd> When creating a new branch, set up <code>branch.&lt;name&gt;.remote</code> and <code>branch.&lt;name&gt;.merge</code> configuration entries to mark the start-point branch as &quot;upstream&quot; from the new branch. This configuration will tell git to show the relationship between the two branches in <code>git status</code> and <code>git branch -v</code>. Furthermore, it directs <code>git pull</code> without arguments to pull from the upstream when the new branch is checked out. </dd>
-<p> This behavior is the default when the start point is a remote-tracking branch. Set the branch.autoSetupMerge configuration variable to <code>false</code> if you want <code>git switch</code>, <code>git checkout</code> and <code>git branch</code> to always behave as if <code>--no-track</code> were given. Set it to <code>always</code> if you want this behavior when the start-point is either a local or remote-tracking branch.</dl>
-<p> --no-track</p>
-<dl>
-<dd> Do not set up &quot;upstream&quot; configuration, even if the branch.autoSetupMerge configuration variable is true.</dd></dl>
-<p> --set-upstream</p>
-<dl>
-<dd> As this option had confusing syntax, it is no longer supported. Please use <code>--track</code> or <code>--set-upstream-to</code> instead.</dd></dl>
-<p> -u &lt;upstream&gt;, --set-upstream-to=&lt;upstream&gt;</p>
-<dl>
-<dd> Set up &lt;branchname&gt;&#8217;s tracking information so &lt;upstream&gt; is considered &lt;branchname&gt;&#8217;s upstream branch. If no &lt;branchname&gt; is specified, then it defaults to the current branch.</dd></dl>
-<p> --unset-upstream</p>
-<dl>
-<dd> Remove the upstream information for &lt;branchname&gt;. If no branch is specified it defaults to the current branch.</dd></dl>
-<p> --edit-description</p>
-<dl>
-<dd> Open an editor and edit the text to explain what the branch is for, to be used by various other commands (e.g. <code>format-patch</code>, <code>request-pull</code>, and <code>merge</code> (if enabled)). Multi-line explanations may be used.</dd></dl>
-<p> --contains [&lt;commit&gt;]</p>
-<dl>
-<dd> Only list branches which contain the specified commit (HEAD if not specified). Implies <code>--list</code>.</dd></dl>
-<p> --no-contains [&lt;commit&gt;]</p>
-<dl>
-<dd> Only list branches which don&#8217;t contain the specified commit (HEAD if not specified). Implies <code>--list</code>.</dd></dl>
-<p> --merged [&lt;commit&gt;]</p>
-<dl>
-<dd> Only list branches whose tips are reachable from the specified commit (HEAD if not specified). Implies <code>--list</code>.</dd></dl>
-<p> --no-merged [&lt;commit&gt;]</p>
-<dl>
-<dd> Only list branches whose tips are not reachable from the specified commit (HEAD if not specified). Implies <code>--list</code>.</dd></dl>
-<p> &lt;branchname&gt;</p>
-<dl>
-<dd> The name of the branch to create or delete. The new branch name must pass all checks defined by <code><a href="/docs/linux/man/1-git-check-ref-format/">git-check-ref-format</a></code>(1). Some of these checks may restrict the characters allowed in a branch name.</dd></dl>
-<p> &lt;start-point&gt;</p>
-<dl>
-<dd> The new branch head will point to this commit. It may be given as a branch name, a commit-id, or a tag. If this option is omitted, the current HEAD will be used instead.</dd></dl>
-<p> &lt;oldbranch&gt;</p>
-<dl>
-<dd> The name of an existing branch to rename.</dd></dl>
-<p> &lt;newbranch&gt;</p>
-<dl>
-<dd> The new name for an existing branch. The same restrictions as for &lt;branchname&gt; apply.</dd></dl>
-<p> --sort=&lt;key&gt;</p>
-<dl>
-<dd> Sort based on the key given. Prefix <code>--</code> to sort in descending order of the value. You may use the --sort=&lt;key&gt; option multiple times, in which case the last key becomes the primary key. The keys supported are the same as those in <code>git for-each-ref</code>. Sort order defaults to the value configured for the <code>branch.sort</code> variable if exists, or to sorting based on the full refname (including <code>refs/&#8230;</code> prefix). This lists detached HEAD (if present) first, then local branches and finally remote-tracking branches. See <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1).</dd></dl>
-<p> --points-at &lt;object&gt;</p>
-<dl>
-<dd> Only list branches of the given object.</dd></dl>
-<p> --format &lt;format&gt;</p>
-<dl>
-<dd> A string that interpolates <code>%(fieldname)</code> from a branch ref being shown and the object it points at. The format is the same as that of <code><a href="/docs/linux/man/1-git-for-each-ref/">git-for-each-ref</a></code>(1).</dd></dl>
-<h2>CONFIGURATION</h2>
-<p> <code>pager.branch</code> is only respected when listing branches, i.e., when <code>--list</code> is used or implied. The default is to use a pager. See <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1).</p>
-<h2>EXAMPLES</h2>
-<p> Start development from a known tag</p>
-<dl>
-<dl>
-<dd>
-<pre>
-$ git clone <a href="git://git.kernel.org/pub/scm/.../linux-2.6">git://git.kernel.org/pub/scm/.../linux-2.6</a> my2.6
+<p>git-branch – List, create, or delete branches</p> <h2>SYNOPSIS</h2>
+<pre><code>git branch [--color[=&lt;when&gt;] | --no-color] [--show-current]
+           [-v [--abbrev=&lt;n&gt; | --no-abbrev]]
+           [--column[=&lt;options&gt;] | --no-column] [--sort=&lt;key&gt;]
+           [--merged [&lt;commit&gt;]] [--no-merged [&lt;commit&gt;]]
+           [--contains [&lt;commit&gt;]] [--no-contains [&lt;commit&gt;]]
+           [--points-at &lt;object&gt;] [--format=&lt;format&gt;]
+           [(-r|--remotes) | (-a|--all)]
+           [--list] [&lt;pattern&gt;...]
+git branch [--track[=(direct|inherit)] | --no-track] [-f]
+           [--recurse-submodules] &lt;branch-name&gt; [&lt;start-point&gt;]
+git branch (--set-upstream-to=&lt;upstream&gt;|-u &lt;upstream&gt;) [&lt;branch-name&gt;]
+git branch --unset-upstream [&lt;branch-name&gt;]
+git branch (-m|-M) [&lt;old-branch&gt;] &lt;new-branch&gt;
+git branch (-c|-C) [&lt;old-branch&gt;] &lt;new-branch&gt;
+git branch (-d|-D) [-r] &lt;branch-name&gt;...
+git branch --edit-description [&lt;branch-name&gt;]</code></pre><h2>DESCRIPTION</h2>
+<p>If <b>--list</b> is given, or if there are no non-option arguments, existing branches are listed; the current branch will be highlighted in green and marked with an asterisk. Any branches checked out in linked worktrees will be highlighted in cyan and marked with a plus sign. Option <b>-r</b> causes the remote-tracking branches to be listed, and option <b>-a</b> shows both local and remote branches.</p>
+<p>If a <i>&lt;pattern&gt;</i> is given, it is used as a shell wildcard to restrict the output to matching branches. If multiple patterns are given, a branch is shown if it matches any of the patterns.</p>
+<p>Note that when providing a <i>&lt;pattern&gt;</i>, you must use <b>--list</b>; otherwise the command may be interpreted as branch creation.</p>
+<p>With <b>--contains</b>, shows only the branches that contain the named commit (in other words, the branches whose tip commits are descendants of the named commit), <b>--no-contains</b> inverts it. With <b>--merged</b>, only branches merged into the named commit (i.e. the branches whose tip commits are reachable from the named commit) will be listed. With <b>--no-merged</b> only branches not merged into the named commit will be listed. If the <i>&lt;commit&gt;</i> argument is missing it defaults to <b>HEAD</b> (i.e. the tip of the current branch).</p>
+<p>The command’s second form creates a new branch head named <i>&lt;branch-name&gt;</i> which points to the current <b>HEAD</b>, or <i>&lt;start-point&gt;</i> if given. As a special case, for <i>&lt;start-point&gt;</i>, you may use <i>&lt;rev-A&gt;</i><b>...</b><i>&lt;rev-B&gt;</i> as a shortcut for the merge base of <i>&lt;rev-A&gt;</i> and <i>&lt;rev-B&gt;</i> if there is exactly one merge base. You can leave out at most one of <i>&lt;rev-A&gt;</i> and <i>&lt;rev-B&gt;</i>, in which case it defaults to <b>HEAD</b>.</p>
+<p>Note that this will create the new branch, but it will not switch the working tree to it; use <b>git</b> <b>switch</b> <i>&lt;new-branch&gt;</i> to switch to the new branch.</p>
+<p>When a local branch is started off a remote-tracking branch, Git sets up the branch (specifically the <b>branch.</b><i>&lt;name&gt;</i><b>.remote</b> and <b>branch.</b><i>&lt;name&gt;</i><b>.merge</b> configuration entries) so that <b>git</b> <b>pull</b> will appropriately merge from the remote-tracking branch. This behavior may be changed via the global <b>branch.autoSetupMerge</b> configuration flag. That setting can be overridden by using the <b>--track</b> and <b>--no-track</b> options, and changed later using <b>git</b> <b>branch</b> <b>--set-upstream-to</b>.</p>
+<p>With a <b>-m</b> or <b>-M</b> option, <i>&lt;old-branch&gt;</i> will be renamed to <i>&lt;new-branch&gt;</i>. If <i>&lt;old-branch&gt;</i> had a corresponding reflog, it is renamed to match <i>&lt;new-branch&gt;</i>, and a reflog entry is created to remember the branch renaming. If <i>&lt;new-branch&gt;</i> exists, <b>-M</b> must be used to force the rename to happen.</p>
+<p>The <b>-c</b> and <b>-C</b> options have the exact same semantics as <b>-m</b> and <b>-M</b>, except instead of the branch being renamed, it will be copied to a new name, along with its config and reflog.</p>
+<p>With a <b>-d</b> or <b>-D</b> option, <i>&lt;branch-name&gt;</i> will be deleted. You may specify more than one branch for deletion. If the branch currently has a reflog then the reflog will also be deleted.</p>
+<p>Use <b>-r</b> together with <b>-d</b> to delete remote-tracking branches. Note, that it only makes sense to delete remote-tracking branches if they no longer exist in the remote repository or if <b>git</b> <b>fetch</b> was configured not to fetch them again. See also the <b>prune</b> subcommand of <b><a href="/docs/linux/man/1-git-remote/">git-remote</a></b>(1) for a way to clean up all obsolete remote-tracking branches.</p> <h2>OPTIONS</h2>
+<p><b>-d</b>, <b>--delete</b></p>
+<p>Delete a branch. The branch must be fully merged in its upstream branch, or in <b>HEAD</b> if no upstream was set with <b>--track</b> or <b>--set-upstream-to</b>.</p>
+<p><b>-D</b></p>
+<p>Shortcut for <b>--delete</b> <b>--force</b>.</p>
+<p><b>--create-reflog</b></p>
+<p>Create the branch’s reflog. This activates recording of all changes made to the branch ref, enabling use of date based sha1 expressions such as <i>&lt;branch-name&gt;</i><b>@</b>{yesterday}. Note that in non-bare repositories, reflogs are usually enabled by default by the <b>core.logAllRefUpdates</b> config option. The negated form <b>--no-create-reflog</b> only overrides an earlier <b>--create-reflog</b>, but currently does not negate the setting of <b>core.logAllRefUpdates</b>.</p>
+<p><b>-f</b>, <b>--force</b></p>
+<p>Reset <i>&lt;branch-name&gt;</i> to <i>&lt;start-point&gt;</i>, even if <i>&lt;branch-name&gt;</i> exists already. Without <b>-f</b>, <b>git</b> <b>branch</b> refuses to change an existing branch. In combination with <b>-d</b> (or <b>--delete</b>), allow deleting the branch irrespective of its merged status, or whether it even points to a valid commit. In combination with <b>-m</b> (or <b>--move</b>), allow renaming the branch even if the new branch name already exists, the same applies for <b>-c</b> (or <b>--copy</b>).</p><p>Note that <b>git</b> <b>branch</b> <b>-f</b> <i>&lt;branch-name&gt;</i> [<i>&lt;start-point&gt;</i>], even with <b>-f</b>, refuses to change an existing branch <i>&lt;branch-name&gt;</i> that is checked out in another worktree linked to the same repository.</p> <p><b>-m</b>, <b>--move</b></p>
+<p>Move/rename a branch, together with its config and reflog.</p>
+<p><b>-M</b></p>
+<p>Shortcut for <b>--move</b> <b>--force</b>.</p>
+<p><b>-c</b>, <b>--copy</b></p>
+<p>Copy a branch, together with its config and reflog.</p>
+<p><b>-C</b></p>
+<p>Shortcut for <b>--copy</b> <b>--force</b>.</p>
+<p><b>--color</b>[<b>=</b><i>&lt;when&gt;</i>]</p>
+<p>Color branches to highlight current, local, and remote-tracking branches. The value must be <b>always</b> (the default), <b>never</b>, or <b>auto</b>.</p>
+<p><b>--no-color</b></p>
+<p>Turn off branch colors, even when the configuration file gives the default to color output. Same as <b>--color=never</b>.</p>
+<p><b>-i</b>, <b>--ignore-case</b></p>
+<p>Sorting and filtering branches are case insensitive.</p>
+<p><b>--omit-empty</b></p>
+<p>Do not print a newline after formatted refs where the format expands to the empty string.</p>
+<p><b>--column</b>[<b>=</b><i>&lt;options&gt;</i>], <b>--no-column</b></p>
+<p>Display branch listing in columns. See configuration variable <b>column.branch</b> for option syntax. <b>--column</b> and <b>--no-column</b> without options are equivalent to <b>always</b> and <b>never</b> respectively.</p><p>This option is only applicable in non-verbose mode.</p> <p><b>--sort=</b><i>&lt;key&gt;</i></p>
+<p>Sort based on <i>&lt;key&gt;</i>. Prefix <b>-</b> to sort in descending order of the value. You may use the <b>--sort=</b><i>&lt;key&gt;</i> option multiple times, in which case the last key becomes the primary key. The keys supported are the same as those in <b><a href="/docs/linux/man/1-git-for-each-ref/">git-for-each-ref</a></b>(1). Sort order defaults to the value configured for the <b>branch.sort</b> variable if it exists, or to sorting based on the full refname (including <b>refs/.</b>.. prefix). This lists detached <b>HEAD</b> (if present) first, then local branches and finally remote-tracking branches. See <b><a href="/docs/linux/man/1-git-config/">git-config</a></b>(1).</p>
+<p><b>-r</b>, <b>--remotes</b></p>
+<p>List or delete (if used with <b>-d</b>) the remote-tracking branches. Combine with <b>--list</b> to match the optional pattern(s).</p>
+<p><b>-a</b>, <b>--all</b></p>
+<p>List both remote-tracking branches and local branches. Combine with <b>--list</b> to match optional pattern(s).</p>
+<p><b>-l</b>, <b>--list</b></p>
+<p>List branches. With optional <i>&lt;pattern&gt;</i>..., e.g. <b>git</b> <b>branch</b> <b>--list</b> 'maint-*', list only the branches that match the pattern(s).</p>
+<p><b>--show-current</b></p>
+<p>Print the name of the current branch. In detached <b>HEAD</b> state, nothing is printed.</p>
+<p><b>-v</b>, <b>-vv</b>, <b>--verbose</b></p>
+<p>When in list mode, show sha1 and commit subject line for each head, along with relationship to upstream branch (if any). If given twice, print the path of the linked worktree (if any) and the name of the upstream branch, as well (see also <b>git</b> <b>remote</b> <b>show</b> <i>&lt;remote&gt;</i>). Note that the current worktree’s <b>HEAD</b> will not have its path printed (it will always be your current directory).</p>
+<p><b>-q</b>, <b>--quiet</b></p>
+<p>Be more quiet when creating or deleting a branch, suppressing non-error messages.</p>
+<p><b>--abbrev=</b><i>&lt;n&gt;</i></p>
+<p>In the verbose listing that show the commit object name, show the shortest prefix that is at least <i>&lt;n&gt;</i> hexdigits long that uniquely refers the object. The default value is 7 and can be overridden by the <b>core.abbrev</b> config option.</p>
+<p><b>--no-abbrev</b></p>
+<p>Display the full sha1s in the output listing rather than abbreviating them.</p>
+<p><b>-t</b>, <b>--track</b>[<b>=</b>(<b>direct</b>|<b>inherit</b>)]</p>
+<p>When creating a new branch, set up <b>branch.</b><i>&lt;name&gt;</i><b>.remote</b> and <b>branch.</b><i>&lt;name&gt;</i><b>.merge</b> configuration entries to set &quot;upstream&quot; tracking configuration for the new branch. This configuration will tell git to show the relationship between the two branches in <b>git</b> <b>status</b> and <b>git</b> <b>branch</b> <b>-v</b>. Furthermore, it directs <b>git</b> <b>pull</b> without arguments to pull from the upstream when the new branch is checked out.</p><p>The exact upstream branch is chosen depending on the optional argument: <b>-t</b>, <b>--track</b>, or <b>--track=direct</b> means to use the start-point branch itself as the upstream; <b>--track=inherit</b> means to copy the upstream configuration of the start-point branch.</p>
+<p>The <b>branch.autoSetupMerge</b> configuration variable specifies how <b>git</b> <b>switch</b>, <b>git</b> <b>checkout</b> and <b>git</b> <b>branch</b> should behave when neither <b>--track</b> nor <b>--no-track</b> are specified:</p>
+<p>The default option, <b>true</b>, behaves as though <b>--track=direct</b> were given whenever the start-point is a remote-tracking branch. <b>false</b> behaves as if <b>--no-track</b> were given. <b>always</b> behaves as though <b>--track=direct</b> were given. <b>inherit</b> behaves as though <b>--track=inherit</b> were given. <b>simple</b> behaves as though <b>--track=direct</b> were given only when the <i>&lt;start-point&gt;</i> is a remote-tracking branch and the new branch has the same name as the remote branch.</p>
+<p>See <b><a href="/docs/linux/man/1-git-pull/">git-pull</a></b>(1) and <b><a href="/docs/linux/man/1-git-config/">git-config</a></b>(1) for additional discussion on how the <b>branch.</b><i>&lt;name&gt;</i><b>.remote</b> and <b>branch.</b><i>&lt;name&gt;</i><b>.merge</b> options are used.</p> <p><b>--no-track</b></p>
+<p>Do not set up &quot;upstream&quot; configuration, even if the <b>branch.autoSetupMerge</b> configuration variable is set.</p>
+<p><b>--recurse-submodules</b></p>
+<p>THIS OPTION IS EXPERIMENTAL! Cause the current command to recurse into submodules if <b>submodule.propagateBranches</b> is enabled. See <b>submodule.propagateBranches</b> in <b><a href="/docs/linux/man/1-git-config/">git-config</a></b>(1). Currently, only branch creation is supported.</p><p>When used in branch creation, a new branch <i>&lt;branch-name&gt;</i> will be created in the superproject and all of the submodules in the superproject’s <i>&lt;start-point&gt;</i>. In submodules, the branch will point to the submodule commit in the superproject’s <i>&lt;start-point&gt;</i> but the branch’s tracking information will be set up based on the submodule’s branches and remotes e.g. <b>git</b> <b>branch</b> <b>--recurse-submodules</b> <b>topic</b> <b>origin/main</b> will create the submodule branch &quot;topic&quot; that points to the submodule commit in the superproject’s &quot;origin/main&quot;, but tracks the submodule’s &quot;origin/main&quot;.</p> <p><b>--set-upstream</b></p>
+<p>As this option had confusing syntax, it is no longer supported. Please use <b>--track</b> or <b>--set-upstream-to</b> instead.</p>
+<p><b>-u</b> <i>&lt;upstream&gt;</i>, <b>--set-upstream-to=</b><i>&lt;upstream&gt;</i></p>
+<p>Set up <i>&lt;branch-name&gt;</i>'s tracking information so <i>&lt;upstream&gt;</i> is considered <i>&lt;branch-name&gt;</i>'s upstream branch. If no <i>&lt;branch-name&gt;</i> is specified, then it defaults to the current branch.</p>
+<p><b>--unset-upstream</b></p>
+<p>Remove the upstream information for <i>&lt;branch-name&gt;</i>. If no branch is specified it defaults to the current branch.</p>
+<p><b>--edit-description</b></p>
+<p>Open an editor and edit the text to explain what the branch is for, to be used by various other commands (e.g. <b>format-patch</b>, <b>request-pull</b>, and <b>merge</b> (if enabled)). Multi-line explanations may be used.</p>
+<p><b>--contains</b> [<i>&lt;commit&gt;</i>]</p>
+<p>Only list branches which contain <i>&lt;commit&gt;</i> (<b>HEAD</b> if not specified). Implies <b>--list</b>.</p>
+<p><b>--no-contains</b> [<i>&lt;commit&gt;</i>]</p>
+<p>Only list branches which don’t contain <i>&lt;commit&gt;</i> (<b>HEAD</b> if not specified). Implies <b>--list</b>.</p>
+<p><b>--merged</b> [<i>&lt;commit&gt;</i>]</p>
+<p>Only list branches whose tips are reachable from <i>&lt;commit&gt;</i> (<b>HEAD</b> if not specified). Implies <b>--list</b>.</p>
+<p><b>--no-merged</b> [<i>&lt;commit&gt;</i>]</p>
+<p>Only list branches whose tips are not reachable from <i>&lt;commit&gt;</i> (<b>HEAD</b> if not specified). Implies <b>--list</b>.</p>
+<p><b>--points-at</b> <i>&lt;object&gt;</i></p>
+<p>Only list branches of <i>&lt;object&gt;</i>.</p>
+<p><b>--format</b> <i>&lt;format&gt;</i></p>
+<p>A string that interpolates <b>%</b>(<b>fieldname</b>) from a branch ref being shown and the object it points at. <i>&lt;format&gt;</i> is the same as that of <b><a href="/docs/linux/man/1-git-for-each-ref/">git-for-each-ref</a></b>(1).</p>
+<p><i>&lt;branch-name&gt;</i></p>
+<p>The name of the branch to create or delete. The new branch name must pass all checks defined by <b><a href="/docs/linux/man/1-git-check-ref-format/">git-check-ref-format</a></b>(1). Some of these checks may restrict the characters allowed in a branch name.</p>
+<p><i>&lt;start-point&gt;</i></p>
+<p>The new branch head will point to this commit. It may be given as a branch name, a commit-id, or a tag. If this option is omitted, the current <b>HEAD</b> will be used instead.</p>
+<p><i>&lt;old-branch&gt;</i></p>
+<p>The name of an existing branch. If this option is omitted, the name of the current branch will be used instead.</p>
+<p><i>&lt;new-branch&gt;</i></p>
+<p>The new name for an existing branch. The same restrictions as for <i>&lt;branch-name&gt;</i> apply.</p> <h2>CONFIGURATION</h2>
+<p><b>pager.branch</b> is only respected when listing branches, i.e., when <b>--list</b> is used or implied. The default is to use a pager. See <b><a href="/docs/linux/man/1-git-config/">git-config</a></b>(1).</p>
+<p>Everything above this line in this section isn’t included from the <b><a href="/docs/linux/man/1-git-config/">git-config</a></b>(1) documentation. The content that follows is the same as what’s found there:</p>
+<p><b>branch.autoSetupMerge</b></p>
+<p>Tells <b>git</b> <b>branch</b>, <b>git</b> <b>switch</b> and <b>git</b> <b>checkout</b> to set up new branches so that <b><a href="/docs/linux/man/1-git-pull/">git-pull</a></b>(1) will appropriately merge from the starting point branch. Note that even if this option is not set, this behavior can be chosen per-branch using the <b>--track</b> and <b>--no-track</b> options. This option defaults to <b>true</b>. The valid settings are:</p><p><b>false</b></p>
+<p>no automatic setup is done</p>
+<p><b>true</b></p>
+<p>automatic setup is done when the starting point is a remote-tracking branch</p>
+<p><b>always</b></p>
+<p>automatic setup is done when the starting point is either a local branch or remote-tracking branch</p>
+<p><b>inherit</b></p>
+<p>if the starting point has a tracking configuration, it is copied to the new branch</p>
+<p><b>simple</b></p>
+<p>automatic setup is done only when the starting point is a remote-tracking branch and the new branch has the same name as the remote branch.</p> <p><b>branch.autoSetupRebase</b></p>
+<p>When a new branch is created with <b>git</b> <b>branch</b>, <b>git</b> <b>switch</b> or <b>git</b> <b>checkout</b> that tracks another branch, this variable tells Git to set up pull to rebase instead of merge (see <b>branch.</b><i>&lt;name&gt;</i><b>.rebase</b>). The valid settings are:</p><p><b>never</b></p>
+<p>rebase is never automatically set to true.</p>
+<p><b>local</b></p>
+<p>rebase is set to true for tracked branches of other local branches.</p>
+<p><b>remote</b></p>
+<p>rebase is set to true for tracked branches of remote-tracking branches.</p>
+<p><b>always</b></p>
+<p>rebase will be set to true for all tracking branches.</p>
+<p>See <b>branch.autoSetupMerge</b> for details on how to set up a branch to track another branch. This option defaults to <b>never</b>.</p> <p><b>branch.sort</b></p>
+<p>This variable controls the sort ordering of branches when displayed by <b><a href="/docs/linux/man/1-git-branch/">git-branch</a></b>(1). Without the <b>--sort=</b><i>&lt;value&gt;</i> option provided, the value of this variable will be used as the default. See <b><a href="/docs/linux/man/1-git-for-each-ref/">git-for-each-ref</a></b>(1) field names for valid values.</p>
+<p><b>branch.</b><i>&lt;name&gt;</i><b>.remote</b></p>
+<p>When on branch <i>&lt;name&gt;</i>, it tells <b>git</b> <b>fetch</b> and <b>git</b> <b>push</b> which remote to fetch from or push to. The remote to push to may be overridden with <b>remote.pushDefault</b> (for all branches). The remote to push to, for the current branch, may be further overridden by <b>branch.</b><i>&lt;name&gt;</i><b>.pushRemote</b>. If no remote is configured, or if you are not on any branch and there is more than one remote defined in the repository, it defaults to <b>origin</b> for fetching and <b>remote.pushDefault</b> for pushing. Additionally, . (a period) is the current local repository (a dot-repository), see <b>branch.</b><i>&lt;name&gt;</i><b>.merge</b>'s final note below.</p>
+<p><b>branch.</b><i>&lt;name&gt;</i><b>.pushRemote</b></p>
+<p>When on branch <i>&lt;name&gt;</i>, it overrides <b>branch.</b><i>&lt;name&gt;</i><b>.remote</b> for pushing. It also overrides <b>remote.pushDefault</b> for pushing from branch <i>&lt;name&gt;</i>. When you pull from one place (e.g. your upstream) and push to another place (e.g. your own publishing repository), you would want to set <b>remote.pushDefault</b> to specify the remote to push to for all branches, and use this option to override it for a specific branch.</p>
+<p><b>branch.</b><i>&lt;name&gt;</i><b>.merge</b></p>
+<p>Defines, together with <b>branch.</b><i>&lt;name&gt;</i><b>.remote</b>, the upstream branch for the given branch. It tells <b>git</b> <b>fetch</b>/<b>git</b> <b>pull</b>/<b>git</b> <b>rebase</b> which branch to merge and can also affect <b>git</b> <b>push</b> (see <b>push.default</b>). When in branch <i>&lt;name&gt;</i>, it tells <b>git</b> <b>fetch</b> the default refspec to be marked for merging in <b>FETCH_HEAD</b>. The value is handled like the remote part of a refspec, and must match a ref which is fetched from the remote given by <b>branch.</b><i>&lt;name&gt;</i><b>.remote</b>. The merge information is used by <b>git</b> <b>pull</b> (which first calls <b>git</b> <b>fetch</b>) to lookup the default branch for merging. Without this option, <b>git</b> <b>pull</b> defaults to merge the first refspec fetched. Specify multiple values to get an octopus merge. If you wish to setup <b>git</b> <b>pull</b> so that it merges into <i>&lt;name&gt;</i> from another branch in the local repository, you can point <b>branch.</b><i>&lt;name&gt;</i><b>.merge</b> to the desired branch, and use the relative path setting . (a period) for <b>branch.</b><i>&lt;name&gt;</i><b>.remote</b>.</p>
+<p><b>branch.</b><i>&lt;name&gt;</i><b>.mergeOptions</b></p>
+<p>Sets default options for merging into branch <i>&lt;name&gt;</i>. The syntax and supported options are the same as those of <b><a href="/docs/linux/man/1-git-merge/">git-merge</a></b>(1), but option values containing whitespace characters are currently not supported.</p>
+<p><b>branch.</b><i>&lt;name&gt;</i><b>.rebase</b></p>
+<p>When true, rebase the branch <i>&lt;name&gt;</i> on top of the fetched branch, instead of merging the default branch from the default remote when <b>git</b> <b>pull</b> is run. See <b>pull.rebase</b> for doing this in a non branch-specific manner.</p><p>When <b>merges</b> (or just <b>m</b>), pass the <b>--rebase-merges</b> option to <b>git</b> <b>rebase</b> so that the local merge commits are included in the rebase (see <b><a href="/docs/linux/man/1-git-rebase/">git-rebase</a></b>(1) for details).</p>
+<p>When the value is <b>interactive</b> (or just <b>i</b>), the rebase is run in interactive mode.</p>
+<p><b>NOTE</b>: this is a possibly dangerous operation; do <b>not</b> use it unless you understand the implications (see <b><a href="/docs/linux/man/1-git-rebase/">git-rebase</a></b>(1) for details).</p> <p><b>branch.</b><i>&lt;name&gt;</i><b>.description</b></p>
+<p>Branch description, can be edited with <b>git</b> <b>branch</b> <b>--edit-description</b>. Branch description is automatically added to the <b>format-patch</b> cover letter or <b>request-pull</b> summary.</p> <h2>EXAMPLES</h2>
+<p>Start development from a known tag</p>  <pre>$ git clone git://git.kernel.org/pub/scm/.../linux-2.6 my2.6
 $ cd my2.6
-$ git branch my2.6.14 v2.6.14   <code>(1)</code>
-$ git switch my2.6.14
-</pre>
-</dd></dl>
-<p> <code>1. </code>This step and the next one could be combined into a single step with &quot;checkout -b my2.6.14 v2.6.14&quot;.
-</dl>
-<p> Delete an unneeded branch</p>
-<dl>
-<dl>
-<dd>
-<pre>
-$ git clone <a href="git://git.kernel.org/.../git.git">git://git.kernel.org/.../git.git</a> my.git
+$ git branch my2.6.14 v2.6.14   <b>(1)</b>
+$ git switch my2.6.14</pre> 
+<table> <tr> <td style="text-align: right;"><b>1.</b></td> <td>This step and the next one could be combined into a single step with &quot;checkout -b my2.6.14 v2.6.14&quot;.</td> </tr>
+</table> <p>Delete an unneeded branch</p>  <pre>$ git clone git://git.kernel.org/.../git.git my.git
 $ cd my.git
-$ git branch -d -r origin/todo origin/html origin/man   <code>(1)</code>
-$ git branch -D test                                    <code>(2)</code>
-</pre>
-</dd></dl>
-<p> <code>1. </code>Delete the remote-tracking branches &quot;todo&quot;, &quot;html&quot; and &quot;man&quot;. The next <i>fetch</i> or <i>pull</i> will create them again unless you configure them not to. See <code><a href="/docs/linux/man/1-git-fetch/">git-fetch</a></code>(1).<br/>
- <code>2. </code>Delete the &quot;test&quot; branch even if the &quot;master&quot; branch (or whichever branch is currently checked out) does not have all commits from the test branch.
+$ git branch -d -r origin/todo origin/html origin/man   <b>(1)</b>
+$ git branch -D test                                    <b>(2)</b></pre> 
+<table> <tr> <td style="text-align: right;"><b>1.</b></td> <td>Delete the remote-tracking branches &quot;todo&quot;, &quot;html&quot; and &quot;man&quot;. The next <b>git</b> <b>fetch</b> or <b>git</b> <b>pull</b> will create them again unless you configure them not to. See <b><a href="/docs/linux/man/1-git-fetch/">git-fetch</a></b>(1).</td> </tr> <tr> <td style="text-align: right;"><b>2.</b></td> <td>Delete the &quot;test&quot; branch even if the &quot;master&quot; branch (or whichever branch is currently checked out) does not have all commits from the test branch.</td> </tr>
+</table> <p>Listing branches from a specific remote</p>  <pre>$ git branch -r -l '&lt;remote&gt;/&lt;pattern&gt;'                 <b>(1)</b>
+$ git for-each-ref 'refs/remotes/&lt;remote&gt;/&lt;pattern&gt;'    <b>(2)</b></pre> 
+<table> <tr> <td style="text-align: right;"><b>1.</b></td> <td>Using <b>-a</b> would conflate <i>&lt;remote&gt;</i> with any local branches you happen to have been prefixed with the same <i>&lt;remote&gt;</i> pattern.</td> </tr> <tr> <td style="text-align: right;"><b>2.</b></td> <td><b>for-each-ref</b> can take a wide range of options. See <b><a href="/docs/linux/man/1-git-for-each-ref/">git-for-each-ref</a></b>(1)</td> </tr>
+</table> <p>Patterns will normally need quoting.</p> <h2>NOTES</h2>
+<p>If you are creating a branch that you want to switch to immediately, it is easier to use the <b>git</b> <b>switch</b> command with its <b>-c</b> option to do the same thing with a single command.</p>
+<p>The options <b>--contains</b>, <b>--no-contains</b>, <b>--merged</b> and <b>--no-merged</b> serve four related but different purposes:</p>
+
+<p>•<b>--contains</b> <i>&lt;commit&gt;</i> is used to find all branches which will need special attention if <i>&lt;commit&gt;</i> were to be rebased or amended, since those branches contain the specified <i>&lt;commit&gt;</i>.</p>
+
+<p>•<b>--no-contains</b> <i>&lt;commit&gt;</i> is the inverse of that, i.e. branches that don’t contain the specified <i>&lt;commit&gt;</i>.</p>
+
+<p>•<b>--merged</b> is used to find all branches which can be safely deleted, since those branches are fully contained by <b>HEAD</b>.</p>
+
+<p>•<b>--no-merged</b> is used to find branches which are candidates for merging into <b>HEAD</b>, since those branches are not fully contained by <b>HEAD</b>.</p>
+<p>When combining multiple <b>--contains</b> and <b>--no-contains</b> filters, only references that contain at least one of the <b>--contains</b> commits and contain none of the <b>--no-contains</b> commits are shown.</p>
+<p>When combining multiple <b>--merged</b> and <b>--no-merged</b> filters, only references that are reachable from at least one of the <b>--merged</b> commits and from none of the <b>--no-merged</b> commits are shown.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-git-check-ref-format/">git-check-ref-format</a></b>(1), <b><a href="/docs/linux/man/1-git-fetch/">git-fetch</a></b>(1), <b><a href="/docs/linux/man/1-git-remote/">git-remote</a></b>(1), <b>&quot;Understanding history: What is a branch?&quot;</b>[1] in the Git User’s Manual.</p> <h2>GIT</h2>
+<p>Part of the <b><a href="/docs/linux/man/1-git/">git</a></b>(1) suite</p> <h2>NOTES</h2>
+<dl> 
+<dt> 1.</dt> 
+<dd>&quot;Understanding history: What is a branch?&quot;</dd>
 </dl>
-<p> Listing branches from a specific remote</p>
-<dl>
-<dl>
-<dd>
-<pre>
-$ git branch -r -l '&lt;remote&gt;/&lt;pattern&gt;'                 <code>(1)</code>
-$ git for-each-ref 'refs/remotes/&lt;remote&gt;/&lt;pattern&gt;'    <code>(2)</code>
-</pre>
-</dd></dl>
-<p> <code>1. </code>Using <code>-a</code> would conflate &lt;remote&gt; with any local branches you happen to have been prefixed with the same &lt;remote&gt; pattern.<br/>
- <code>2. </code><code>for-each-ref</code> can take a wide range of options. See <code><a href="/docs/linux/man/1-git-for-each-ref/">git-for-each-ref</a></code>(1)
-</dl>
-<p> Patterns will normally need quoting.</p>
-<h2>NOTES</h2>
-<p> If you are creating a branch that you want to switch to immediately, it is easier to use the &quot;git switch&quot; command with its <code>-c</code> option to do the same thing with a single command. </p>
-<p> The options <code>--contains</code>, <code>--no-contains</code>, <code>--merged</code> and <code>--no-merged</code> serve four related but different purposes: </p>
-<dl>
-<dd> &bull; <code>--contains &lt;commit&gt;</code> is used to find all branches which will need special attention if &lt;commit&gt; were to be rebased or amended, since those branches contain the specified &lt;commit&gt;.</dd></dl>
-<dl>
-<dd> &bull; <code>--no-contains &lt;commit&gt;</code> is the inverse of that, i.e. branches that don&#8217;t contain the specified &lt;commit&gt;.</dd></dl>
-<dl>
-<dd> &bull; <code>--merged</code> is used to find all branches which can be safely deleted, since those branches are fully contained by HEAD.</dd></dl>
-<dl>
-<dd> &bull; <code>--no-merged</code> is used to find branches which are candidates for merging into HEAD, since those branches are not fully contained by HEAD.</dd></dl>
-<p> When combining multiple <code>--contains</code> and <code>--no-contains</code> filters, only references that contain at least one of the <code>--contains</code> commits and contain none of the <code>--no-contains</code> commits are shown. </p>
-<p> When combining multiple <code>--merged</code> and <code>--no-merged</code> filters, only references that are reachable from at least one of the <code>--merged</code> commits and from none of the <code>--no-merged</code> commits are shown.</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-git-check-ref-format/">git-check-ref-format</a></code>(1), <code><a href="/docs/linux/man/1-git-fetch/">git-fetch</a></code>(1), <code><a href="/docs/linux/man/1-git-remote/">git-remote</a></code>(1), m[blue]<code>&#8220;Understanding history: What is a branch?&#8221;</code>m[][1] in the Git User&#8217;s Manual.</p>
-<h2>GIT</h2>
-<p> Part of the <code><a href="/docs/linux/man/1-git/">git</a></code>(1) suite</p>
-<h2>NOTES</h2>
-<dl>
-<dt> 1.</dt>
-<dd> &#8220;Understanding history: What is a branch?&#8221;</dd>
-<dl>
-<dd> file:///usr/share/doc/git/html/user-manual.html#what-is-a-branch</dd></dl>
-</dl>
+<p>file:///usr/share/doc/git/html/user-manual.html#what-is-a-branch</p>

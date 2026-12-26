@@ -5,28 +5,40 @@ name: "g3topbm"
 section: "1"
 letter: "g"
 url: "/docs/linux/man/1-g3topbm/"
-description: "g3topbm – convert a Group 3 fax file into a portable bitmap"
+description: "g3topbm – convert a Group 3 fax file into a PBM image"
 ---
 
-<p> g3topbm &#8211; convert a Group 3 fax file into a portable bitmap </p>
-<h2>SYNOPSIS</h2>
-<p> <code>g3topbm</code> [<code>-kludge</code>] [<code>-reversebits</code>] [<code>-stretch</code>] [<i>g3file</i>]</p>
-<h2>DESCRIPTION</h2>
-<p> Reads a Group 3 fax file as input. Produces a portable bitmap as output.</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-kludge</code></dt>
-<dd> Tells <i>g3topbm</i> to ignore the first few lines of the file; sometimes fax files have some junk at the beginning.</dd>
-<dt><code>-reversebits</code></dt>
-<dd> Tells <i>g3topbm</i> to interpret bits least-significant first, instead of the default most-significant first. Apparently some fax modems do it one way and others do it the other way. If you get a whole bunch of &quot;bad code word&quot; messages, try using this flag.</dd>
-<dt><code>-stretch</code></dt>
-<dd> Tells <i>g3topbm</i> to stretch the image vertically by duplicating each row. This is for the low-quality transmission mode.</dd></dl>
-<p> All flags can be abbreviated to their shortest unique prefix.</p>
-<h2>REFERENCES</h2>
-<p> The standard for Group 3 fax is defined in CCITT Recommendation T.4.</p>
-<h2>BUGS</h2>
-<p> Probably.</p>
-<h2>SEE ALSO</h2>
-<p> <a href="/docs/linux/man/1-pbmtog3/">pbmtog3</a>(1), <a href="/docs/linux/man/5-pbm/">pbm</a>(5)</p>
-<h2>AUTHOR</h2>
-<p> Copyright (C) 1989 by Paul Haeberli &lt;paul [at] manray.sgi.com&gt;. </p>
+<p>g3topbm – convert a Group 3 fax file into a PBM image</p>
+ <h2>SYNOPSIS</h2>
+<p>g3topbm [-reversebits] [-stretch] [-width=pixels | paper_size={A3|A4|A5|A6|B4}] [-stop_error] [-correctlong] [-kludge] [g3file]</p><p>Minimum unique abbreviation of option is acceptable. You may use double hyphens instead of single hyphen to denote options. You may use white space in place of the equals sign to separate an option name from its value.</p><h2>DESCRIPTION</h2>
+<p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
+<p><b>g3topbm</b> reads a Group 3 fax file with MH (Modified Huffman) compression as input and produces a PBM image as output.</p>
+<p><b>g3topbm</b> tolerates various deviations from the standard, so as to recover some of the image if there was a transmission error. One thing it tolerates is lines of varying length. The standard requires all the lines to be the same length; <b>g3topbm</b> makes the output image as wide as the longest line in the input and pads the others on the right. It warns you when it does this.</p>
+<p>You can use the <b>stop_error</b> option to make <b>g3topbm</b> insist on valid input.</p>
+<p>There is no Netpbm program that understands the other G3 fax compression methods: MR (Modified Read) and MMR (Modified Modified Read).</p>
+<p>Note that the Group 3 fax file format does not include any kind of a signature so that <b>g3topbm</b> might verify it's actually looking at a G3 file or that the compression method is MH. The program will interpret any sequence of bytes you give it as if it is G3 and, while typically issuing a lot of error messages about the file not conforming to the G3 MH format, will produce output (unless you use <b>-stoperror</b>). In particular, if you feed <b>g3topbm</b> an MR or MMR file, it will not tell you of your mistake.</p>
+<p>There are subformats of TIFF that use the Group 3 fax encodings inside. See <b>tifftopnm</b>.</p>
+
+ <h2>OPTIONS</h2>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>g3topbm</b> recognizes the following command line options:</p>
+
+<dl> 
+<dt><b>-reversebits</b></dt> 
+<dd>Tells <b>g3topbm</b> to interpret bits least-significant first, instead of the default most-significant first. Apparently some fax modems do it one way and others do it the other way. If you get a whole bunch of &quot;bad code word&quot; messages, try using this option.  </dd> 
+<dt><b>-stretch</b></dt> 
+<dd>This option tells <b>g3topbm</b> to stretch the image vertically by duplicating each row. This is for the low-quality transmission mode.  </dd> 
+<dt><b>-width=</b><i>pixels</i></dt> 
+<dd>This option tells <b>g3topbm</b> that the image is supposed to be <i>pixels</i> pixels wide. If any line in it is not that size, <b>g3topbm</b> issues a warning or fails, depending on whether you specify <b>-stop_error</b>. <p>You cannot specify both <b>-width</b> and <b>-paper_size</b>.</p> <p>This option was new in Netpbm 10.33 (March 2006).</p>  </dd> 
+<dt><b>-paper_size=</b>{<b>A3</b>,<b>A4</b>,<b>A5</b>,<b>A6</b>,<b>B4</b>}</dt> 
+<dd>This option tells <b>g3topbm</b> for what size paper this image is supposed to be formatted. <b>g3topbm</b> uses the width of the paper the same way as with the <b>-width</b> option. <b>g3topbm</b> does not use the height of the paper for anything. <p>You cannot specify both <b>-width</b> and <b>-paper_size</b>.</p> <p>This option was new in Netpbm 10.33 (March 2006).</p>  </dd> 
+<dt><b>-stop_error</b></dt> 
+<dd>This option tells <b>g3topbm</b> to fail when it finds a problem in the input. &quot;Fail&quot; means it terminates with a nonzero status code with the contents of the output file undefined. <p>If you don't specify this option, <b>g3topbm</b> does its best to work around input errors and salvage as much of the image as possible in the output image. It first tries to resynchronize to a later line by searching for the next End Of Line marker, skipping any lines or partial lines in between. It saves the beginning of the line in which it encountered the problem. If the input file ends prematurely, <b>g3topbm</b> produces output containing the lines up to where it encountered the problem.</p> <p><b>g3topbm</b> issues warning messages when it continues in spite of input errors.</p> <p>This option was new in Netpbm 10.24 (August 2004). Before that, <b>g3topbm</b> always failed when it encountered premature EOF and never failed when it encountered other problems. <b>-correctlong</b></p> <p>This option helps with certain corrupted input files. Faxes often are corrupted because of communication line errors. A particularly annoying corruption causes a line to be much longer than it is supposed to be. One way that can happen is where an End of Line marker is missing, so two consecutive lines turn into one.</p> <p>Without this option, <b>g3topbm</b> faithfully renders the document as coded, so the output PBM image simply contains that long line. This is an especially problematic corruption because it makes the entire output image about twice as wide as it is supposed to be. But with <b>-correctlong</b>, <b>g3topbm</b> truncates that line so the overall effect of the input corruption is that a line is missing rather than that the image is twice as wide as it is supposed to be.</p> <p>Specifically, with <b>-correctlong</b>, the program looks at the lengths of all the lines (which would all be the same length in an uncorrupted G3 image) and considers the line length that occurs the most to be the intended image width. It truncates every line that is longer than that.</p> <p>The program warns you when corruption has caused the input image to have lines of more than one length, whether you specify <b>-correctlong</b> or not.</p> <p>Note that there is no point to specifying <b>-correctlong</b> if you also specify <b>-stop_error</b>.</p> <p>This option was new in Netpbm 11.04 (September 2023).</p>  </dd> 
+<dt><b>-kludge</b></dt> 
+<dd>Tells <b>g3topbm</b> to ignore the first few lines of the file; sometimes fax files have some junk at the beginning.     </dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-pbmtog3/">pbmtog3</a></b>(1), <b><a href="/docs/linux/man/1-tifftopnm/">tifftopnm</a></b>(1), <b>pbm</b>(1), <b>fax formats</b>(1)</p> <h2>DOCUMENT SOURCE</h2>
+<p>This manual page was generated by the Netpbm tool 'makeman' from HTML source. The master documentation is at</p>
+<dl> 
+ 
+<dd><b>http://netpbm.sourceforge.net/doc/g3topbm.html</b></dd>
+</dl>
