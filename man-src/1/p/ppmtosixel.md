@@ -5,26 +5,35 @@ name: "ppmtosixel"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-ppmtosixel/"
-description: "ppmtosixel – convert a portable pixmap into DEC sixel format"
+description: "ppmtosixel – convert a PPM image to DEC sixel format"
 ---
 
-<p> ppmtosixel &#8211; convert a portable pixmap into DEC sixel format </p>
-<h2>SYNOPSIS</h2>
-<p> <code>ppmtosixel</code> [<code>-raw</code>] [<code>-margin</code>] [<i>ppmfile</i>]</p>
-<h2>DESCRIPTION</h2>
-<p> Reads a portable pixmap as input. Produces sixel commands (SIX) as output. The output is formatted for color printing, e.g. for a DEC LJ250 color inkjet printer. </p>
-<p> If RGB values from the PPM file do not have maxval=100, the RGB values are rescaled. A printer control header and a color assignment table begin the SIX file. Image data is written in a compressed format by default. A printer control footer ends the image file.</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-raw</code></dt>
-<dd> If specified, each pixel will be explicitly described in the image file. If <code>-raw</code> is not specified, output will default to compressed format in which identical adjacent pixels are replaced by &quot;repeat pixel&quot; commands. A raw file is often an order of magnitude larger than a compressed file and prints much slower.</dd>
-<dt><code>-margin</code></dt>
-<dd> If <code>-margin</code> is not specified, the image will be start at the left margin (of the window, paper, or whatever). If <code>-margin</code> is specified, a 1.5 inch left margin will offset the image.</dd></dl>
-<h2>PRINTING</h2>
-<p> Generally, sixel files must reach the printer unfiltered. Use the lpr -x option or cat filename &gt; /dev/tty0?.</p>
-<h2>BUGS</h2>
-<p> Upon rescaling, truncation of the least significant bits of RGB values may result in poor color conversion. If the original PPM maxval was greater than 100, rescaling also reduces the image depth. While the actual RGB values from the ppm file are more or less retained, the color palette of the LJ250 may not match the colors on your screen. This seems to be a printer limitation.</p>
-<h2>SEE ALSO</h2>
-<p> <a href="/docs/linux/man/5-ppm/">ppm</a>(5)</p>
-<h2>AUTHOR</h2>
-<p> Copyright (C) 1991 by Rick Vinci. </p>
+<p>ppmtosixel – convert a PPM image to DEC sixel format</p>
+ <h2>SYNOPSIS</h2>
+<p>ppmtosixel</p><p>[-raw]</p><p>[-margin]</p><p>[-7bit]</p><p>[ppmfile]</p><h2>DESCRIPTION</h2>
+<p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
+<p><b>ppmtosixel</b> reads a PPM image as input and produces sixel commands (SIX) as output. The output is formatted for color printing (e.g. for a DEC LJ250 color inkjet printer) or for color display on DEC VT terminals and terminal emulators (VT240 and beyond).</p>
+<p>If RGB values from the PPM file do not have maxval=100, <b>ppmtosixel</b> rescales them to maxval 100. A printer control header and a color assignment table begin the SIX file. Image data is in a compressed format by default. A printer control footer ends the image file.</p>
+ <h2>OPTIONS</h2>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>ppmtosixel</b> recognizes the following command line options:</p>
+
+<dl> 
+<dt><b>-raw</b></dt> 
+<dd>If you specify this, each pixel will be explicitly described in the image file. If <b>-raw</b> is not specified, output will default to compressed format in which identical adjacent pixels are replaced by &quot;repeat pixel&quot; commands. A raw file is often an order of magnitude larger than a compressed file and prints much slower.  </dd> 
+<dt><b>-margin</b></dt> 
+<dd>If you don't specify <b>-margin</b>, the image will start at the left margin (of the window, paper, or whatever). If you do specify <b>-margin</b>, a 1.5 inch left margin will offset the image.  </dd> 
+<dt><b>-7bit</b></dt> 
+<dd>If you don't specify <b>-7bit</b>, each control code will be expressed as a single, 8-bit &quot;C1&quot; character. If you do specify <b>-7bit</b>, each control code will be expressed using two, 7-bit &quot;C0&quot; characters. (See <a href="https://en.wikipedia.org/wiki/C0_and_C1_control_codes">C0 and C1 control codes</a> for more information.) In other words, <b>-7bit</b> produces more portable sixel files, and its absence produces smaller sixel files. <p>This option was new in Netpbm 11.04 (September 2023).</p>    </dd>
+</dl> <h2>PRINTING</h2>
+<p>Generally, sixel files must reach the printer unfiltered. Use the lpr -x option or <b>cat filename &gt; /dev/tty0?</b>.</p>
+ <h2>LIMITATIONS</h2>
+<p>Upon rescaling, truncation of the least significant bits of RGB values may result in poor color conversion. If the original PPM maxval was greater than 100, rescaling also reduces the image depth. While the actual RGB values from the ppm file are more or less retained, the color palette of the LJ250 may not match the colors on your screen. This seems to be a printer limitation.</p>
+ <h2>SEE ALSO</h2>
+<p><b>ppm</b>(1)</p>
+ <h2>AUTHOR</h2>
+<p>Copyright (C) 1991 by Rick Vinci.</p> <h2>DOCUMENT SOURCE</h2>
+<p>This manual page was generated by the Netpbm tool 'makeman' from HTML source. The master documentation is at</p>
+<dl> 
+ 
+<dd><b>http://netpbm.sourceforge.net/doc/ppmtosixel.html</b></dd>
+</dl>

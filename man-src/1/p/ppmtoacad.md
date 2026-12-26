@@ -5,51 +5,53 @@ name: "ppmtoacad"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-ppmtoacad/"
-description: "ppmtoacad – convert portable pixmap to AutoCAD database or slide"
+description: "ppmtoacad – convert PPM to Autocad database or slide"
 ---
 
-<p> ppmtoacad &#8211; convert portable pixmap to AutoCAD database or slide </p>
-<h2>SYNOPSIS</h2>
-<p> <code>ppmtoacad</code> [<code>-dxb</code>] [<code>-poly</code>] [<code>-background</code> <i>colour</i>] [<code>-white</code>] [<code>-aspect</code> <i>ratio</i>] [<code>-8</code>] [<i>ppmfile</i>]</p>
-<h2>DESCRIPTION</h2>
-<p> Reads a portable pixmap as input. Produces an AutoCAD&#174; slide file or binary database import (.dxb) file as output. If no <i>ppmfile</i> is specified, input is read from standard input.</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-dxb</code></dt>
-<dd> An AutoCAD binary database import (.dxb) file is written. This file is read with the DXBIN command and, once loaded, becomes part of the AutoCAD geometrical database and can be viewed and edited like any other object. Each sequence of identical pixels becomes a separate object in the database; this can result in very large AutoCAD drawing files. However, if you want to trace over a bitmap, it lets you zoom and pan around the bitmap as you wish.</dd>
-<dt><code>-poly</code></dt>
-<dd> If the <code>-dxb</code> option is not specified, the output of <code>ppmtoacad</code> is an AutoCAD slide file. Normally each row of pixels is represented by an AutoCAD line entity. If <code>-poly</code> is selected, the pixels are rendered as filled polygons. If the slide is viewed on a display with higher resolution than the source pixmap, this will cause the pixels to expand instead of appearing as discrete lines against the screen background colour. Regrettably, this representation yields slide files which occupy more disc space and take longer to display.</dd>
-<dt><code>-background</code><i> colour</i></dt>
-<dd> Most AutoCAD display drivers can be configured to use any available colour as the screen background. Some users perfer a black screen background, others white, while splinter groups advocate burnt ocher, tawny puce, and shocking grey. Discarding pixels whose closest AutoCAD colour representation is equal to the background colour can substantially reduce the size of the AutoCAD database or slide file needed to represent a bitmap. If no <code>-background</code> colour is specified, the screen background colour is assumed to be black. Any AutoCAD colour number may be specified as the screen background; colour numbers are assumed to specify the hues defined in the standard AutoCAD 256 colour palette.</dd>
-<dt><code>-white</code></dt>
-<dd> Since many AutoCAD users choose a white screen background, this option is provided as a short-cut. Specifying <code>-white</code> is identical in effect to <code>-background 7</code>.</dd>
-<dt><code>-aspect</code><i> ratio</i></dt>
-<dd> If the source pixmap had non-square pixels, the ratio of the pixel width to pixel height should be specified as <i>ratio</i>. The resulting slide or .dxb file will be corrected so that pixels on the AutoCAD screen will be square. For example, to correct an image made for a 320&#215;200 VGA/MCGA screen, specify <code>-aspect 0.8333</code>.</dd>
-<dt><code>-8</code></dt>
-<dd> Restricts the colours in the output file to the 8 RGB shades.</dd></dl>
-<p> All flags can be abbreviated to their shortest unique prefix.</p>
-<h2>BUGS</h2>
-<p> AutoCAD has a fixed palette of 256 colours, distributed along the hue, lightness, and saturation axes. Pixmaps which contain many nearly-identical colours, or colours not closely approximated by AutoCAD&#8217;s palette, may be poorly rendered. </p>
-<p> <code>ppmtoacad</code> works best if the system displaying its output supports the full 256 colour AutoCAD palette. Monochrome, 8 colour, and 16 colour configurations will produce less than optimal results. </p>
-<p> When creating a .dxb file or a slide file with the <code>-poly</code> option, <code>ppmtoacad</code> finds both vertical and horizontal runs of identical pixels and consolidates them into rectangular regions to reduce the size of the output file. This is effective for images with large areas of constant colour but it&#8217;s no substitute for true raster to vector conversion. In particular, thin diagonal lines are not optimised at all by this process. </p>
-<p> Output files can be huge.</p>
-<h2>SEE ALSO</h2>
-<p> AutoCAD Reference Manual: <i>Slide File Format</i> and <i>Binary Drawing Interchange (DXB) Files</i>, <code><a href="/docs/linux/man/5-ppm/">ppm</a></code>(5)</p>
-<h2>AUTHOR</h2>
-<dl>
-<dd>
-<pre>
-John Walker
+<p>ppmtoacad – convert PPM to Autocad database or slide</p>
+ <h2>SYNOPSIS</h2>
+<p>ppmtoacad</p><p>[-dxb]</p><p>[-poly]</p><p>[-background color]</p><p>[-white]</p><p>[-aspect ratio]</p><p>[-8]</p><p>[ppmfile]</p><h2>DESCRIPTION</h2>
+<p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
+<p><b>ppmtoacad</b> reads a PPM image as input and produces an Autocad® slide file or binary database import (.dxb) file as output. If you don't specify <i>ppmfile</i>, <b>ppmtoacad</b> takes the input from Standard Input.</p>
+<p>(Typographical note: the name of Autocad is often rendered as AutoCAD. Netpbm documentation uses standard American typography, wherein that is not a valid form of capitalization).</p>
+ <h2>OPTIONS</h2>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>ppmtoacad</b> recognizes the following command line options:</p>
+<p>You may abbreviate any option to its shortest unique prefix.</p>
+
+<dl> 
+<dt><b>-dxb</b></dt> 
+<dd><b>ppmtoacad</b> writes an Autocad binary database import (.dxb) file. You read this file with the DXBIN command and, once loaded, it becomes part of the Autocad geometrical database, so you can view and edit it like any other object. Each sequence of identical pixels becomes a separate object in the database; this can result in very large Autocad drawing files. However, if you want to trace over a bitmap, it lets you zoom and pan around the bitmap as you wish.  </dd> 
+<dt><b>-poly</b></dt> 
+<dd>If you don't specify the <b>-dxb</b> option, <b>ppmtoacad</b> generates an Autocad slide file. Normally each row of pixels is represented by an Autocad line entity. If you specify <b>-poly</b>, <b>ppmtoacad</b> renders the pixels as filled polygons. If you view the slide on a display with higher resolution than the source image, this will cause the pixels to expand instead of appearing as discrete lines against the screen background color. Regrettably, this representation yields slide files which occupy more storage space and take longer to display.  </dd> 
+<dt><b>-background</b> <i>color</i></dt> 
+<dd>Most Autocad display drivers can be configured to use any available color as the screen background. Some users prefer a black screen background, others white, while splinter groups advocate burnt ocher, tawny puce, and shocking gray. Discarding pixels whose closest Autocad color representation is equal to the background color can substantially reduce the size of the Autocad database or slide file needed to represent a bitmap. If you don't specify <b>-background</b>, <b>ppmtoacad</b> assumes the screen background color to be black. You may specify any Autocad color number as the screen background; <b>ppmtoacad</b> assumes color numbers to specify the hues defined in the standard Autocad 256 color palette.  </dd> 
+<dt><b>-white</b></dt> 
+<dd>Since many Autocad users choose a white screen background, this option is provided as a short-cut. Specifying <b>-white</b> is identical in effect to <b>-background 7</b>.  </dd> 
+<dt><b>-aspect</b> <i>ratio</i></dt> 
+<dd>If the source image had non-square pixels (which means it is not standard PPM), specify the ratio of the pixel width to pixel height as <i>ratio</i>. <b>ppmtoacad</b> will correct the resulting slide or .dxb file so that pixels on the Autocad screen will be square. For example, to correct an image made for a 320x200 VGA/MCGA screen, specify <b>-aspect 0.8333</b>.  </dd> 
+<dt><b>-8</b></dt> 
+<dd>Restricts the colors in the output file to the 8 RGB shades.   </dd>
+</dl> <h2>RESTRICTIONS</h2>
+<p>Autocad has a fixed palette of 256 colors, distributed along the hue, lightness, and saturation axes. So it may poorly render images which contain many nearly-identical colors, or colors not closely approximated by Autocad's palette.</p>
+<p><b>ppmtoacad</b> works best if the system displaying its output can display the full 256 color Autocad palette. Monochrome, 8 color, and 16 color configurations will produce less than optimal results.</p>
+<p>When creating a .dxb file or a slide file with the <b>-poly</b> option, <b>ppmtoacad</b> finds both vertical and horizontal runs of identical pixels and consolidates them into rectangular regions to reduce the size of the output file. This is effective for images with large areas of constant color but it's no substitute for true raster to vector conversion. In particular, this process does not optimize thin diagonal lines at all.</p>
+<p>Output files can be huge.</p>
+ <h2>SEE ALSO</h2>
+<p>Autocad Reference Manual: <i>Slide File Format</i> and <i>Binary</i> <i>Drawing Interchange (DXB) Files</i>, <b>ppm</b>(1)</p>
+ <h2>AUTHOR</h2>
+<pre>John Walker
 Autodesk SA
 Avenue des Champs-Montants 14b
 CH-2074 MARIN
 Suisse/Schweiz/Svizzera/Svizra/Switzerland
-</dd><dl>
-<dt>Usenet:</dt><dd>kelvin [at] Autodesk.com
-</dd><dt>Fax:</dt><dd>038/33 88 15
-</dd><dt>Voice:</dt><dd>038/33 76 33
+    <b>Usenet:</b><i>kelvin@Autodesk.com</i>
+    <b>Fax:</b>038/33 88 15
+    <b>Voice:</b>038/33 76 33
 </pre>
-</dd></dl>
+<p>Permission to use, copy, modify, and distribute this software and its documentation for any purpose and without fee is hereby granted, without any conditions or restrictions. This software is provided &quot;as is&quot; without express or implied warranty.</p>
+<p>Autocad and Autodesk are registered trademarks of Autodesk, Inc.</p> <h2>DOCUMENT SOURCE</h2>
+<p>This manual page was generated by the Netpbm tool 'makeman' from HTML source. The master documentation is at</p>
+<dl> 
+ 
+<dd><b>http://netpbm.sourceforge.net/doc/ppmtoacad.html</b></dd>
 </dl>
-<p> Permission to use, copy, modify, and distribute this software and its documentation for any purpose and without fee is hereby granted, without any conditions or restrictions. This software is provided &#8220;as is&#8221; without express or implied warranty. </p>
-<p> AutoCAD and Autodesk are registered trademarks of Autodesk, Inc. </p>

@@ -8,30 +8,41 @@ url: "/docs/linux/man/1-ppmrainbow/"
 description: "ppmrainbow – Generate a rainbow"
 ---
 
-<p> ppmrainbow &#8211; Generate a rainbow</p>
-<h2>SYNOPSIS</h2>
-<p> <code>ppmrainbow</code> [<code>-width=</code><i>number</i>] [<code>-height=</code><i>number</i>]<br/>
- [<code>-tmpdir=</code><i>directory</i>] [<code>-verbose</code>] <i>color</i> &#8230; </p>
-<p> All options can be abbreviated to their shortest unique prefix. You may use two hyphens instead of one to designate an option. You may use either white space or equals signs between an option name and its value. </p>
-<h2>DESCRIPTION</h2>
-<p> <code>ppmrainbow</code> generates a PPM image that fades from one color to another to another from left to right, like a rainbow. The colors are those you specify on the command line, in that order. The first color is added again on the right end of the image. </p>
-<p> If you want a vertical or other non-horizontal rainbow, run the output through <code>pnmrotate</code>. </p>
-<p> One use for such a rainbow is to compose it with another image under an alpha mask in order to add a rainbow area to another image. In fact, you can make rainbow-colored text by using <code>pbmtext</code>, <code>pnmcomp</code>, and <code>ppmrainbow</code>. </p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-width </code><i>number</i></dt>
-<dd> The width in pixels of the output image. </dd>
-<p> Default is 600.</p>
-<dt><code>-height </code><i>number</i></dt>
-<dd> The height in pixels of the output image. </dd>
-<p> Default is 8.</p>
-<dt><code>-tmpdir</code></dt>
-<dd> The directory specification of the directory <code>ppmrainbow</code> is to use for temporary files. </dd>
-<p> Default is the value of the <code>TMPDIR </code> environment variable, or <i>/tmp</i> if <code>TMPDIR </code> is not set.</p>
-<dt><code>-verbose</code></dt>
-<dd> Print the &quot;commands&quot; (invocations of other Netpbm programs) that <code>ppmrainbow</code> uses to create the image. </dd>
+<p>ppmrainbow – Generate a rainbow</p>
+ <h2>SYNOPSIS</h2>
+<p>ppmrainbow</p><p>[-width=number] [-height=number] [-tmpdir=directory] [-norepeat] [-verbose] color ...</p><h2>DESCRIPTION</h2>
+<p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
+<p><b>ppmrainbow</b> generates a PPM image that fades from one color to another to another from left to right, like a rainbow.</p>
+<p>If you want a vertical or other non-horizontal rainbow, run the output through <b>pnmrotate</b> or <b>pamflip</b>.</p>
+<p>One use for such a rainbow is to compose it with another image under a transparency mask in order to add a rainbow area to another image. In fact, you can make rainbow-colored text by using <b>pbmtext</b>, <b>pamcomp</b>, and <b>ppmrainbow</b>.</p>
+<p><b>pgmramp</b> does a similar thing for grayscale images.</p>
+<p>If you just want an image containing all the possible colors (for some kind of processing; not to look at), see <b>pamseq</b>.</p>
+
+ <h2>ARGUMENTS</h2>
+<p><i>color</i> ... is the list of colors, in order from left to right, to go into the rainbow.</p>
+<p>The first color is added again on the right end of the image unless you specify the <b>-norepeat</b> option. This means you can concatenate multiple copies (tile, as with <b>pnmtile</b>) to make a continuous larger image.</p>
+<p><i>color</i> is as described for the <a href="libnetpbm_image.html#colorname">argument of the <b>pnm_parsecolor()</b> library routine</a> .</p>
+
+ <h2>OPTIONS</h2>
+<p>All options can be abbreviated to their shortest unique prefix. You may use two hyphens instead of one to designate an option. You may use either white space or equals signs between an option name and its value.</p>
+
+<dl> 
+<dt><b>-width </b><i>number</i></dt> 
+<dd>The width in pixels of the output image. <p>Default is 600.</p>  </dd> 
+<dt><b>-height </b><i>number</i></dt> 
+<dd>The height in pixels of the output image. <p>Default is 8.</p>  </dd> 
+<dt><b>-norepeat</b></dt> 
+<dd> <p>This option makes <b>ppmrainbow</b> end the rainbow with the last color you specify. Without this option, <b>ppmrainbow</b> adds the first color you specify to the right end of the rainbow as if you had repeated it.</p>  </dd> 
+<dt><b>-tmpdir</b></dt> 
+<dd>The directory specification of the directory <b>ppmrainbow</b> is to use for temporary files. <p>Default is the value of the <b>TMPDIR</b> environment variable, or <b>/tmp</b> if <b>TMPDIR</b> is not set.</p> <p><b>ppmrainbow</b> always creates a directory within this directory and creates all its files within that directory.</p>  </dd> 
+<dt><b>-verbose</b></dt> 
+<dd>Print the &quot;commands&quot; (invocations of other Netpbm programs) that <b>ppmrainbow</b> uses to create the image.    </dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-pgmramp/">pgmramp</a></b>(1), <b><a href="/docs/linux/man/1-pamseq/">pamseq</a></b>(1), <b><a href="/docs/linux/man/1-pamgradient/">pamgradient</a></b>(1), <b><a href="/docs/linux/man/1-ppmmake/">ppmmake</a></b>(1), <b><a href="/docs/linux/man/1-ppmfade/">ppmfade</a></b>(1), <b>ppm</b>(1).</p>
+ <h2>AUTHOR</h2>
+<p>Arjen Bax wrote <b>ppmrainbow</b> in June 2001 and contributed it to the Netpbm package. Bryan Henderson wrote this manual in July 2001.</p> <h2>DOCUMENT SOURCE</h2>
+<p>This manual page was generated by the Netpbm tool 'makeman' from HTML source. The master documentation is at</p>
+<dl> 
+ 
+<dd><b>http://netpbm.sourceforge.net/doc/ppmrainbow.html</b></dd>
 </dl>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-ppmmake/">ppmmake</a></code>(1), <code><a href="/docs/linux/man/1-pnmcomp/">pnmcomp</a></code>(1), <code><a href="/docs/linux/man/1-pbmtext/">pbmtext</a></code>(1), <code><a href="/docs/linux/man/1-ppmfade/">ppmfade</a></code>(1), <code><a href="/docs/linux/man/5-ppm/">ppm</a></code>(5). </p>
-<h2>AUTHOR</h2>
-<p> Arjen Bax wrote <code>ppmrainbow</code> in June 2001 and contributed it to the Netpbm package. Bryan Henderson wrote this man page in July 2001. </p>

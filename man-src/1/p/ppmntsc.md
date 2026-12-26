@@ -5,35 +5,40 @@ name: "ppmntsc"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-ppmntsc/"
-description: "ppmntsc – make a portable pixmap look like taken from an American TV"
+description: "ppmntsc – Make RGB colors legal for NTSC or PAL color systems."
 ---
 
-<p> ppmntsc &#8211; make a portable pixmap look like taken from an American TV </p>
-<h2>SYNOPSIS</h2>
-<p> <code>ppmntsc</code> [ <code>--pal</code> ] [ <code>--legalonly</code> ] [ <code>--illegalonly</code> ] [ <code>--correctedonly</code> ] [ <code>--verbose</code> ] [ <code>--debug</code> ] [ <i>infile</i> ] </p>
-<p> Minimum unique abbreviations of options are acceptable. </p>
-<h2>DESCRIPTION</h2>
-<p> This program makes colors legal in the NTSC (or PAL) color systems. Often, images generated on the computer are made for use in movies which ultimately end up on video tape. However, the range of colors (as specified by their RGB values) on a computer does not match the range of colors that can be represented using the NTSC (or PAL) systems. If an image with &quot;illegal&quot; colors is sent directly to an NTSC (or PAL) video system for recording, the &quot;illegal&quot; colors will be clipped. This may result in an undesirable looking picture. </p>
-<p> This utility tests each pixel in an image to see if it falls within the legal NTSC (or PAL) range. If not, it raises or lowers the pixel&#8217;s saturation in the output so that it does fall within legal limits. Pixels that are already OK just go unmodified into the output. </p>
-<p> Input is from the file named <i>input</i>. If <i>input </i> is <code>--</code>, input is from Standard Input. If you don&#8217;t specify <i>input</i>, input is from Standard Input. </p>
-<p> Output is always to Standard Output. </p>
-<p> This program handles multi-image PPM input, producing multi-image PPM output. </p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>--pal</code></dt>
-<dd> Use the PAL transform instead of the default NTSC.</dd>
-<dt><code>--verbose</code></dt>
-<dd> Print a grand total of the number of illegal pixels.</dd>
-<dt><code>--debug</code></dt>
-<dd> Produce a humongous listing of illegal colors and their legal counterparts. NOTE: This option may produce a great deal of output.</dd>
-<dt><code>--legalonly</code></dt>
-<dd> Output only pixels that are already legal. Output black in place of pixels that are not.</dd>
-<dt><code>--illegalonly</code></dt>
-<dd> Output only pixels that are illegal (and output them uncorrected). Output black in place of pixels that are already legal.</dd>
-<dt><code>--correctedonly</code></dt>
-<dd> Output only pixels that are corrected versions of illegal pixels. Output black in place of pixels that are already legal. </dd>
+<p>ppmntsc – Make RGB colors legal for NTSC or PAL color systems.</p>
+ <h2>SYNOPSIS</h2>
+<p>ppmntsc</p><p>[--pal] [--legalonly] [--illegalonly] [--correctedonly] [--verbose] [--debug] [infile]</p><p>Minimum unique abbreviations of options are acceptable.</p><h2>DESCRIPTION</h2>
+<p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
+<p>This program makes colors legal in the NTSC (or PAL) color systems. Often, images generated on the computer are made for use in movies which ultimately end up on a television screen. However, the range of colors (as specified by their RGB values) on a computer does not match the range of colors that can be represented using the NTSC (or PAL) systems. If an image with &quot;illegal&quot; colors is sent directly to an NTSC (or PAL) video system for recording, the &quot;illegal&quot; colors will be clipped. This may result in an undesirable looking picture.</p>
+<p>This utility tests each pixel in an image to see if it falls within the legal NTSC (or PAL) range. If not, it raises or lowers the pixel's saturation in the output so that it does fall within legal limits. Pixels that are already OK just go unmodified into the output.</p>
+<p>Input is from the file named <i>input</i>. If <i>input</i> is <b>-</b>, input is from Standard Input. If you don't specify <i>input</i>, input is from Standard Input.</p>
+<p>Output is always to Standard Output.</p>
+<p>This program handles multi-image PPM input, producing multi-image PPM output.</p>
+ <h2>OPTIONS</h2>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>ppmntsc</b> recognizes the following command line options:</p>
+
+<dl> 
+<dt><b>--pal</b></dt> 
+<dd>Use the PAL transform instead of the default NTSC.  </dd> 
+<dt><b>--verbose</b></dt> 
+<dd>Print a grand total of the number of illegal pixels.  </dd> 
+<dt><b>--debug</b></dt> 
+<dd>Produce a humongous listing of illegal colors and their legal counterparts. NOTE: This option may produce a great deal of output.  </dd> 
+<dt><b>--legalonly</b></dt> 
+<dd>Output only pixels that are already legal. Output black in place of pixels that are not.  </dd> 
+<dt><b>--illegalonly</b></dt> 
+<dd>Output only pixels that are illegal (and output them uncorrected). Output black in place of pixels that are already legal.  </dd> 
+<dt><b>--correctedonly</b></dt> 
+<dd>Output only pixels that are corrected versions of illegal pixels. Output black in place of pixels that are already legal.    </dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-pamdepth/">pamdepth</a></b>(1), <b><a href="/docs/linux/man/1-ppmdim/">ppmdim</a></b>(1), <b>pambrighten</b>(1), <b>ppm</b>(1)</p>
+ <h2>AUTHOR</h2>
+<p>Wes Barris, Minnesota Supercomputer Center, Inc., Bryan Henderson</p> <h2>DOCUMENT SOURCE</h2>
+<p>This manual page was generated by the Netpbm tool 'makeman' from HTML source. The master documentation is at</p>
+<dl> 
+ 
+<dd><b>http://netpbm.sourceforge.net/doc/ppmntsc.html</b></dd>
 </dl>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/5-ppm/">ppm</a></code>(5), <code>ppmdepth</code>(1), <code><a href="/docs/linux/man/1-ppmdim/">ppmdim</a></code>(1), <code><a href="/docs/linux/man/1-ppmbrighten/">ppmbrighten</a></code>(1)</p>
-<h2>AUTHOR</h2>
-<p> Wes Barris, Minnesota Supercomputer Center, Inc., Bryan Henderson </p>

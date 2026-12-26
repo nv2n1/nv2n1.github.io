@@ -5,28 +5,39 @@ name: "ppmtobmp"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-ppmtobmp/"
-description: "ppmtobmp – convert a portable pixmap into a BMP file"
+description: "ppmtobmp – convert a PPM image into a BMP file"
 ---
 
-<p> ppmtobmp &#8211; convert a portable pixmap into a BMP file </p>
-<h2>SYNOPSIS</h2>
-<p> <code>ppmtobmp</code> [<code>-windows</code>] [<code>-os2</code>] [<code>-bpp=</code><i>bits_per_pixel</i>] [<i>ppmfile</i>]</p>
-<h2>DESCRIPTION</h2>
-<p> Reads a portable pixmap as input. Produces a Microsoft Windows or OS/2 BMP file as output.</p>
-<h2>OPTIONS</h2>
-<p> All options can be abbreviated to their shortest unique prefix and you can use a double dash in place of the single dash, GNU-style.</p>
-<dl>
-<dt><code>-windows</code></dt>
-<dd> Tells the program to produce a Microsoft Windows BMP file. (This is the default.)</dd>
-<dt><code>-os2</code></dt>
-<dd> Tells the program to produce an OS/2 BMP file. (Before August 2000, this was the default).</dd>
-<dt><code>-bpp</code></dt>
-<dd> This determines how many bits per pixel you want the BMP file to contain. Only 1, 4, 8, and 24 are possible. By default, <code>ppmtobmp</code> chooses the smallest number with which it can represent all the colors in the input image. If you specify a number too small to represent all the colors in the input image, <code>ppmtobmp</code> tells you and terminates. You can use <code>ppmquant</code> or <code>ppmdither</code> to reduce the number of colors in the image. </dd>
+<p>ppmtobmp – convert a PPM image into a BMP file</p>
+ <h2>SYNOPSIS</h2>
+<p>ppmtobmp</p><p>[-windows]</p><p>[-os2]</p><p>[-bpp=bits_per_pixel]</p><p>[-mapfile=filename]</p><p>[ppmfile]</p><p>Minimum unique abbreviation of option is acceptable. You may use double hyphens instead of single hyphen to denote options. You may use white space in place of the equals sign to separate an option name from its value.</p><h2>DESCRIPTION</h2>
+<p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
+<p><b>ppmtobmp</b> reads a PPM image as input and produces a Microsoft Windows or OS/2 BMP file as output.</p>
+ <h2>OPTIONS</h2>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>ppmtobmp</b> recognizes the following command line options:</p>
+
+<dl> 
+<dt><b>-windows</b></dt> 
+<dd>Tells the program to produce a Microsoft Windows BMP file. (This is the default.)  </dd> 
+<dt><b>-os2</b></dt> 
+<dd>Tells the program to produce an OS/2 BMP file. (Before August 2000, this was the default).  </dd> 
+<dt><b>-bpp</b></dt> 
+<dd>This tells how many bits per pixel you want the BMP file to contain. Only 1, 4, 8, and 24 are possible. By default, <b>ppmtobmp</b> chooses the smallest number with which it can represent all the colors in the input image. If you specify a number too small to represent all the colors in the input image, <b>ppmtobmp</b> tells you and terminates. You can use <b>pnmquant</b> or <b>ppmdither</b> to reduce the number of colors in the image. <p>Before Netpbm 10.85 (December 2018), <b>ppmtobmp</b> ignores this option if the input is PBM and produces a BMP with 1 bit per pixel. With these versions, if you want more than that, use <b>pbmtopgm</b> to convert the PBM to PGM first.</p>  </dd> 
+<dt><b>-mapfile=</b><i>filename</i></dt> 
+<dd>This identifies a file to use as the BMP palette (aka &quot;colormap&quot;). In one BMP subformat, the BMP stream contains a palette of up to 256 colors, and represents the image raster as indices into that palette. Normally, <b>ppmtobmp</b> takes care of computing a suitable palette, but if you are going to dissect the BMP output in some way, you may want certain values for the palette indices. E.g. you might want red to be 13, where <b>ppmtobmp</b> would (arbitrarily) choose 39. In that case, you can construct the palette yourself and use this option to tell <b>ppmtobmp</b> to use your palette. <p>This option does <i>not</i> control what colors are in the output. The colors in the output are exactly those in the input, and the palette you supply must contain at least all the colors that are in the input. You can use <b>pnmremap</b> to adjust your input image so that it contains only colors from your palette.</p> <p>The palette file is a Netpbm format file with one pixel per palette entry. Each pixel must have a distinct color (no repeats). The order of the BMP palette <b>ppmtobmp</b> generates is the order of the pixels in the palette file, going from top to bottom, left to right.</p> <p>A BMP palette may have at most 256 colors, so the palette file must have at most 256 pixels.</p> <p>You may find <b>pnmcolormap</b> useful in generating the palette file. <b>pamseq</b> too.</p> <p>In the case of grayscale image, if you are processing the BMP image, it <br/> may be convenient for you to have the actual gray values in the raster <br/> part of the image rather than arbitrary indices into a palette. There is <br/> no BMP format specifically for that, but you can achieve it by using a <br/> palette in which each index is equal to the indexed gray value, and then <br/> ignoring the palette when you process the BMP image.</p> <p>Here is an example of doing that:</p>  <pre>    
+    $ pamseq 1 255 &gt; mapfile.pgm
+    $ ppmtobmp -mapfile=mapfile.pgm input.pgm &gt; output.bmp
+    
+    </pre> <p>This option was new in Netpbm 10.45 (December 2008).</p>     </dd>
+</dl> <h2>NOTES</h2>
+<p>To get a faithful reproduction of the input image, the maxval of the input image must be 255. If it is something else, the colors in the BMP file may be slightly different from the colors in the input.</p>
+<p>Windows icons are not BMP files. Use <b>ppmtowinicon</b> to create those.</p>
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-bmptoppm/">bmptoppm</a></b>(1), <b><a href="/docs/linux/man/1-ppmtowinicon/">ppmtowinicon</a></b>(1), <b><a href="/docs/linux/man/1-pnmquant/">pnmquant</a></b>(1), <b><a href="/docs/linux/man/1-ppmdither/">ppmdither</a></b>(1), <b><a href="/docs/linux/man/1-pnmremap/">pnmremap</a></b>(1), <b>ppm</b>(1)</p>
+ <h2>AUTHOR</h2>
+<p>Copyright (C) 1992 by David W. Sanderson.</p> <h2>DOCUMENT SOURCE</h2>
+<p>This manual page was generated by the Netpbm tool 'makeman' from HTML source. The master documentation is at</p>
+<dl> 
+ 
+<dd><b>http://netpbm.sourceforge.net/doc/ppmtobmp.html</b></dd>
 </dl>
-<h2>NOTES</h2>
-<p> To get a faithful reproduction of the input image, the maxval of the input image must be 255. If it is something else, <code>ppmtobmp</code> the colors in the BMP file may be slightly different from the colors in the input. </p>
-<p> Windows icons are not BMP files. Use <code>ppmtowinicon</code> to create those. </p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-bmptoppm/">bmptoppm</a></code>(1), <code><a href="/docs/linux/man/1-ppmtowinicon/">ppmtowinicon</a></code>(1), <code><a href="/docs/linux/man/1-ppmquant/">ppmquant</a></code>(1), <code><a href="/docs/linux/man/1-ppmdither/">ppmdither</a></code>(1), <code><a href="/docs/linux/man/5-ppm/">ppm</a></code>(5) </p>
-<h2>AUTHOR</h2>
-<p> Copyright (C) 1992 by David W. Sanderson. </p>

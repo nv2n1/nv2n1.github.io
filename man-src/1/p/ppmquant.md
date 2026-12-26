@@ -5,39 +5,24 @@ name: "ppmquant"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-ppmquant/"
-description: "ppmquant – quantize the colors in a portable pixmap down to a specified number"
+description: "ppmquant – quantize the colors in a PPM image down to a specified number"
 ---
 
-<p> ppmquant &#8211; quantize the colors in a portable pixmap down to a specified number </p>
-<h2>SYNOPSIS</h2>
-<p> <code>ppmquant</code> [<code>-floyd</code>|<code>-fs</code>] <i>ncolors</i> [<i>ppmfile</i>]<br/>
- <code>ppmquant</code> [<code>-floyd</code>|<code>-fs</code>] [<code>-nofloyd</code>|<code>-nofs</code>] <code>-mapfile</code> <i>mapfile</i> [<i>ppmfile</i>] </p>
-<p> All options can be abbreviated to their shortest unique prefix. You may use two hyphens instead of one to designate an option. You may use either white space or equals signs between an option name and its value. </p>
-<h2>DESCRIPTION</h2>
-<p> <code>pnmquant </code> is a newer, more general program that is backward compatible with <code>ppmquant</code>. <code>ppmquant</code> may be faster, though. </p>
-<p> Reads a PPM image as input. Chooses <i>ncolors</i> colors to best represent the image, maps the existing colors to the new ones, and writes a PPM image as output. </p>
-<p> The quantization method is Heckbert&#8217;s &quot;median cut&quot;. </p>
-<p> Alternately, you can skip the color-choosing step by specifying your own set of colors with the <code>-mapfile</code> option. The <i>mapfile</i> is just a <i>ppm</i> file; it can be any shape, all that matters is the colors in it. For instance, to quantize down to the 8-color IBM TTL color set, you might use: </p>
-<pre>
-    P3
-    8 1
-    255
-      0   0   0
-    255   0   0
-      0 255   0
-      0   0 255
-    255 255   0
-    255   0 255
-      0 255 255
-    255 255 255
-</pre>
-<p> If you want to quantize one image to use the colors in another one, just use the second one as the mapfile. You don&#8217;t have to reduce it down to only one pixel of each color, just use it as is. </p>
-<p> If you use a mapfile, the output image has the same maxval as the mapfile. Otherwise, the output maxval is the same as the input maxval, or less in some cases where the quantization process reduces the necessary resolution. </p>
-<p> The <code>-floyd</code>/<code>-fs</code> option enables a Floyd-Steinberg error diffusion step. Floyd-Steinberg gives vastly better results on images where the unmodified quantization has banding or other artifacts, especially when going to a small number of colors such as the above IBM set. However, it does take substantially more CPU time, so the default is off. </p>
-<p> <code>-nofloyd</code>/<code>-nofs</code> means not to use the Floyd-Steinberg error diffusion. This is the default. </p>
-<h2>REFERENCES</h2>
-<p> &quot;Color Image Quantization for Frame Buffer Display&quot; by Paul Heckbert, SIGGRAPH &#8217;82 Proceedings, page 297. </p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-pnmquant/">pnmquant</a></code>(1), <code><a href="/docs/linux/man/1-ppmquantall/">ppmquantall</a></code>(1), <code><a href="/docs/linux/man/1-pnmdepth/">pnmdepth</a></code>(1), <code><a href="/docs/linux/man/1-ppmdither/">ppmdither</a></code>(1), <code><a href="/docs/linux/man/5-ppm/">ppm</a></code>(5) </p>
-<h2>AUTHOR</h2>
-<p> Copyright (C) 1989, 1991 by Jef Poskanzer. </p>
+<p>ppmquant – quantize the colors in a PPM image down to a specified number</p>
+ <h2>SYNOPSIS</h2>
+<p>ppmquant [-floyd|-fs] ncolors [ppmfile] ppmquant [-floyd|-fs] [-nofloyd|-nofs] -mapfile mapfile [ppmfile]</p><p>All options can be abbreviated to their shortest unique prefix. You may use two hyphens instead of one to designate an option. You may use either white space or equals signs between an option name and its value.</p><h2>DESCRIPTION</h2>
+<p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
+<p><b>ppmquant</b> is obsolete. All it does now is invoke <b>pnmquant</b> or <b>pnmremap</b>. You should use one of those programs in any new program, or if you are modifying an old program, and your program does not have to work with a version of Netpbm before 9.21 (January 2001). <b>ppmquant</b> exists only for name compatibility.</p>
+<p><b>pnmquant</b> is fully backward compatible with <b>ppmquant</b> <i>without</i> the <b>-mapfile</b> option; <b>pnmremap</b> is fully backward compatible with <b>ppmquant</b> <i>with</i> the <b>-mapfile</b> option.</p>
+<p>Except with differences suggested by the syntax synopsis above, <b>ppmquant</b>'s function is the same as <b>pnmquant</b> and <b>pnmremap</b>.</p>
+<p>Before Netpbm 10.19 (November 2003), <b>ppmquant</b> was a completely separate program from <b>pnmquant</b>, and was a bona fide PPM program. That means if you gave it a PGM or PBM image as input, it would process it as if it were PPM and generate a PPM output. Now, since it is really a PNM program, it processes PBM and PGM inputs as what they are and produces the same kind of output.</p>
+<p>Note: The reason <b>ppmquant</b> was changed in Netpbm 10.19 is that for some time before that, <b>ppmquant</b> had a serious bug that would have been difficult to fix -- it chose the wrong color set. Maintaining two versions of the same code did not make sense.</p>
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-pnmquant/">pnmquant</a></b>(1), <b><a href="/docs/linux/man/1-pnmremap/">pnmremap</a></b>(1), <b><a href="/docs/linux/man/1-pnmcolormap/">pnmcolormap</a></b>(1), <b><a href="/docs/linux/man/1-pamseq/">pamseq</a></b>(1), <b>ppm</b>(1)</p>
+ <h2>AUTHOR</h2>
+<p>Copyright (C) 1989, 1991 by Jef Poskanzer.</p> <h2>DOCUMENT SOURCE</h2>
+<p>This manual page was generated by the Netpbm tool 'makeman' from HTML source. The master documentation is at</p>
+<dl> 
+ 
+<dd><b>http://netpbm.sourceforge.net/doc/ppmquant.html</b></dd>
+</dl>

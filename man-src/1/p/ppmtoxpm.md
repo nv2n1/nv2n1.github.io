@@ -5,46 +5,45 @@ name: "ppmtoxpm"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-ppmtoxpm/"
-description: "ppmtoxpm – convert a portable pixmap into an X11 pixmap"
+description: "ppmtoxpm – convert a PPM image to an X11 pixmap"
 ---
 
-<p> ppmtoxpm &#8211; convert a portable pixmap into an X11 pixmap</p>
-<h2>SYNOPSIS</h2>
-<p> <code>ppmtoxpm </code> [<code>-name=</code><i>xpmname</i>] [<code>-rgb=</code><i>rgb-textfile</i>] [<code>-alphamask=</code><i>pgmfile</i>] [<i>ppmfile</i>] </p>
-<p> Minimum unique abbrevations are acceptable. </p>
-<h2>DESCRIPTION</h2>
-<p> Reads a portable pixmap as input. Produces X11 pixmap (version 3) as output which can be loaded directly by the XPM library. </p>
-<p> For example, to convert the file &quot;dot&quot; (found in /usr/include/X11/bitmaps), from xbm to xpm one could specify</p>
-<dl>
-<dd> xbmtopbm dot | ppmtoxpm -name dot</dd></dl>
-<p> or, with a rgb text file (in the local directory)</p>
-<dl>
-<dd> xbmtopbm dot | ppmtoxpm -name dot -rgb rgb.txt </dd>
+<p>ppmtoxpm – convert a PPM image to an X11 pixmap</p>
+ <h2>SYNOPSIS</h2>
+<p>ppmtoxpm [-name=xpmname] [-hexonly] [-rgb=rgb-textfile] [-alphamask=pgmfile] [ppmfile]</p><p>Minimum unique abbreviation of option is acceptable. You may use double hyphens instead of single hyphen to denote options. You may use white space in place of the equals sign to separate an option name from its value.</p><h2>DESCRIPTION</h2>
+<p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
+<p><b>ppmtoxpm</b> reads a PPM image as input and produces X11 pixmap (version 3) as output. This format can be loaded by the XPM library.</p>
+<p>In the XPM output, colors may be identified by name, such as &quot;Red&quot;, or in hexadecimal, for example &quot;#FF0000&quot;. In the hexadecimal format, there may be from 1 through 4 hexadecimal digits per RGB component.</p>
+<p>By default, <b>ppmtoxpbm</b> tries to find a name for each color in the image in the <a href="libppm.html#dictionary">system color dictionary</a> , and if it finds one, uses it. If it doesn't it uses hexadecimal. You can force <b>ppmtoxpbm</b> to use hexadecimal only with the <b>-hexonly</b> option. You can specify a different color dictionary with the <b>-rgb</b> option.</p>
+<p>When <b>ppmtoxpm</b> uses the hexadecimal format for identifying a color, it uses the one that uses the least number of hexadecimal digits that it takes to represent the maxval of the input PPM. E.g. if the maxval of the input PPM is 100, <b>ppmtoxpm</b> uses 2 digits per component, as in &quot;#FF0000&quot;.</p>
+<p>Some programs do not properly handle one-digit-per-component hexadecimal color specifiers. They see the wrong colors. To produce an XPM that such a program can handle, make sure the maxval of the input PPM is greater than 15, such as by running it through <b>pamdepth 255</b>.</p>
+ <h3>Color Code Lengths - Image Size</h3>
+<p>In the XPM format, there is a palette (&quot;color map&quot;) that assigns each color in the image to a unique sequence of printable characters called a color code, and a raster that identifies the color of each pixel of the image with one of those color codes. The length of the color code affects the size of the image stream.</p>
+<p>All color codes in an image are the same length, and <b>ppmtoxpm</b> tries to make it as short as possible. That length is, of course, determined by the number of colors in the image. <b>ppmtoxpm</b> counts the colors in the image, excluding those that will be transparent in the output because of your transparency mask, and chooses a color code length accordingly. There are 92 printable characters that can be used in a color code. Therefore, if you have 92 or fewer colors, your color codes will be one character. If you have more than 92 but not more than 92 * 92, your color codes will be two characters. And so on.</p>
+<p>There's one exception to the above: If you specify a transparency mask (the <b>-alpha</b> option, one unique color code represents &quot;transparent.&quot; This is true even if the transparency mask doesn't actually produce any transparent pixels. So subtract one from the number of possible colors if you use <b>-alpha</b>.</p>
+
+ <h2>OPTIONS</h2>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>ppmtoxpm</b> recognizes the following command line options:</p>
+
+<dl> 
+<dt><b>-name=</b><i>xpmname</i></dt> 
+<dd>This option specifies the prefix string which is specified in the resulting XPM output. If you don't use the <b>-name</b> otpion, <b>ppmtoxpm</b> defaults to the filename (without extension) of the <i>ppmfile</i> parameter. If you do not specify <b>-name</b> or <i>ppmfile</i> (i.e. your input is from Standard Input), the prefix string defaults to the string <b>noname</b>.  </dd> 
+<dt><b>-hexonly</b></dt> 
+<dd>This option says never to put color names in the XPM file, but rather to identify names by hexadecimal strings that explicitly identify RGB component intensities. This means the reader of the file need not have access to a suitable color dictionary to interpret it. <p>This option was introduced in Netpbm 10.15 (April 2003). Before that, it was the default, overridden by specifying <b>-rgb</b>.</p>  </dd> 
+<dt><b>-rgb=</b><i>rgb-textfile</i></dt> 
+<dd>This option names the file in which the color dictionary you want to use resides. By default, <b>ppmtoxpm</b> uses the <a href="libppm.html#dictionary">system color dictionary</a> , and if it cannot open that file, uses hexadecimal color specifiers. <p>This option in meaningless when you specify <b>-hexonly</b>.</p> <p>Before Netpbm 10.15 (April 2003), <b>ppmtoxpm</b> did not default to the system color dictionary. If you didn't specify <b>-rgb</b>, <b>ppmtoxpbm</b> would use only hexadecimal color specifiers.</p>  </dd> 
+<dt><b>-alphamask=</b><i>pgmfile</i></dt> 
+<dd>This option names a PGM file to use as a transparency (alpha) mask. The file must contain an image the same dimensions as the input image. <b>ppmtoxpm</b> marks as transparent any pixel whose position in the transparency mask image is at most half white. <p>If you don't specify <b>-alphamask</b>, <b>ppmtoxpm</b> makes all pixels in the output opaque.</p> <p><b>ppmcolormask</b> is one way to generate a transparency mask file. You might also generate it by extracting transparency information from an XPM file with the <b>-alphaout</b> option to <b>xpmtoppm</b>.</p> <p>There are similar options on other Netpbm converters that convert from formats that include transparency information too.</p>   </dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-ppmcolormask/">ppmcolormask</a></b>(1), <b><a href="/docs/linux/man/1-xpmtoppm/">xpmtoppm</a></b>(1), <b><a href="/docs/linux/man/1-pamdepth/">pamdepth</a></b>(1), <b>ppm</b>(1) XPM Manual by Arnaud Le Hors <i>lehors@mirsa.inria.fr</i></p>
+ <h2>AUTHOR</h2>
+<p>Copyright (C) 1990 by Mark W. Snitily.</p>
+<p>Permission to use, copy, modify, and distribute this software and its documentation for any purpose and without fee is hereby granted, provided that the above copyright notice appear in all copies and that both that copyright notice and this permission notice appear in supporting documentation. This software is provided &quot;as is&quot; without express or implied warranty.</p>
+<p>This tool was developed for Schlumberger Technologies, ATE Division, and with their permission is being made available to the public with the above copyright notice and permission notice.</p>
+<p>Upgraded to XPM2 by Paul Breslaw, Mecasoft SA, Zurich, Switzerland (<i>paul@mecazh.uu.ch</i>), November 8, 1990.</p>
+<p>Upgraded to XPM version 3 by Arnaud Le Hors(<i>lehors@mirsa.inria.fr</i>), April 9, 1991.</p> <h2>DOCUMENT SOURCE</h2>
+<p>This manual page was generated by the Netpbm tool 'makeman' from HTML source. The master documentation is at</p>
+<dl> 
+ 
+<dd><b>http://netpbm.sourceforge.net/doc/ppmtoxpm.html</b></dd>
 </dl>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-name=</code><i>xpmname</i></dt>
-<dd> The <code>-name </code> option allows you to specify the prefix string which is printed in the resulting XPM output. If not specified, will default to the filename (without extension) of the &lt;ppmfile&gt; argument. If you do not specify <code>-name </code> or <i>ppmfile</i>, (i.e. your input is from Standad Input), the prefix string defaults to the string <code>noname</code>.</dd>
-<dt><code>rgb=</code><i>rgb-textfile</i></dt>
-<dd> The <code>-rgb </code> option allows you to specify an X11 rgb text file for the lookup of color name mnemonics. This rgb text file is typically the /usr/lib/X11/rgb.txt of the MIT X11 distribution, but any file using the same format may be used. When specified and a RGB value from the ppm input matches a RGB value from the &lt;rgb-textfile&gt;, then the corresponding color name mnemonic is printed in the XPM&#8217;s colormap. If you don&#8217;t specify <code>-rgb or if the RGB values don&#8217;t</code> match, then <code>ppmtoxpm produces the color specifications in the #RGB, #RRGGBB,</code> #RRRGGGBBB, or #RRRRGGGGBBBB hexadecimal format. </dd>
-<dt><code>-alphamask=</code><i>pgmfile</i></dt>
-<dd> This option names a PGM file to use as an alpha (transparency) mask. The file must contain an image the same dimensions as the input image. <code>ppmtoxpm</code> marks as transparent any pixel whose position in the alpha mask image is at most half white. </dd>
-<p> If you don&#8217;t specify <code>-alphamask</code>, <code>ppmtoxpm</code> makes all pixels in the output opaque. </p>
-<p> <code>ppmcolormask</code> is one way to generate an alpha mask file. You might also generate it by extracting transparency information from an XPM file with the <code>-alphaout</code> option to <code>xpmtoppm</code>. There are similar options on other Netpbm converters that convert from formats that include transparency information too. </p>
-</dl>
-<h2>LIMITATIONS</h2>
-<p> An option to match the closest (rather than exact) color name mnemonic from the rgb text would be a desirable enhancement. </p>
-<p> Truncation of the least significant bits of a RGB value may result in nonexact matches when performing color name mnemonic lookups. </p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-ppmcolormask/">ppmcolormask</a></code>(1), <code><a href="/docs/linux/man/1-xpmtoppm/">xpmtoppm</a></code>(1), <code><a href="/docs/linux/man/5-ppm/">ppm</a></code>(5)<br/>
- XPM Manual by Arnaud Le Hors lehors [at] mirsa.inria.fr</p>
-<h2>AUTHOR</h2>
-<p> Copyright (C) 1990 by Mark W. Snitily. </p>
-<p> Permission to use, copy, modify, and distribute this software and its documentation for any purpose and without fee is hereby granted, provided that the above copyright notice appear in all copies and that both that copyright notice and this permission notice appear in supporting documentation. This software is provided &quot;as is&quot; without express or implied warranty. </p>
-<p> This tool was developed for Schlumberger Technologies, ATE Division, and with their permission is being made available to the public with the above copyright notice and permission notice. </p>
-<p> Upgraded to XPM2 by<br/>
-&nbsp;&nbsp;&nbsp;Paul Breslaw, Mecasoft SA, Zurich, Switzerland&nbsp;(paul [at] mecazh.uu.ch)<br/>
-&nbsp;&nbsp;&nbsp;Thu Nov&nbsp;&nbsp;8 16:01:17 1990 </p>
-<p> Upgraded to XPM version 3 by<br/>
-&nbsp;&nbsp;&nbsp;Arnaud Le Hors&nbsp;(lehors [at] mirsa.inria.fr)<br/>
-&nbsp;&nbsp;&nbsp;Tue Apr 9 1991 </p>
