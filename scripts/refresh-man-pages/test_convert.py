@@ -547,6 +547,60 @@ class ReadSourceSoInclude(unittest.TestCase):
             "bson_init \u2013 The bson_init() function shall initialize a stack-allocated bson_t.",
         )
 
+    def test_extract_description_skips_admonitions_falls_back_after_pre_and_double_dash(self):
+        # Leading Warning: admonition and Note: label+body pair both skipped
+        admon_body = (
+            "<p><b>Warning:</b></p>\n<p>Deprecated API.</p>\n"
+            "<h2>DESCRIPTION</h2>\n<p><b>Note:</b></p>\n"
+            "<p>To pass additional options, use another function.</p>\n"
+            "<p>Provides a MongoDB GridFS implementation &lt;https://example.com/docs/.&gt;.</p>"
+        )
+        self.assertEqual(
+            convert.extract_description(admon_body, "mongoc_gridfs_t"),
+            "mongoc_gridfs_t \u2013 Provides a MongoDB GridFS implementation.",
+        )
+
+        # Grammatical inline URLs (no trailing dot inside <>) are preserved
+        url_body = (
+            "<pre><code>void bson_iter_symbol (void);</code></pre>\n"
+            "<h2>DESCRIPTION</h2>\n"
+            "<p>Defined in the BSON spec at &lt;http://bsonspec.org&gt;.</p>"
+        )
+        self.assertEqual(
+            convert.extract_description(url_body, "bson_iter_symbol"),
+            "bson_iter_symbol \u2013 Defined in the BSON spec at <http://bsonspec.org>.",
+        )
+
+        # Post-</pre> fallback when DESCRIPTION is absent
+        post_pre = (
+            "<pre><code>void mongoc_database_destroy (mongoc_database_t *db);</code></pre>\n"
+            "<p>Releases all resources associated with db.</p>"
+        )
+        self.assertEqual(
+            convert.extract_description(post_pre, "mongoc_database_destroy"),
+            "mongoc_database_destroy \u2013 Releases all resources associated with db.",
+        )
+
+        # Double-dash separator (apt-file Pod::Man style) and multi-name single-dash before --
+        double_dash = "<p>apt-file -- APT package searching utility</p>"
+        self.assertEqual(
+            convert.extract_description(double_dash, "apt-file"),
+            "apt-file \u2013 APT package searching utility",
+        )
+        multi = "<p>foo, bar - baz -- qux</p>"
+        self.assertEqual(
+            convert.extract_description(multi, "foo"),
+            "foo, bar \u2013 baz -- qux",
+        )
+
+    def test_clean_sphinx_local_anchors_gated_on_sphinx(self):
+        html = "<p>See Custom Log Handlers &lt;#custom-log-handlers&gt;.</p>"
+        self.assertEqual(convert.clean_external_artifacts(html, is_sphinx=False), html)
+        self.assertEqual(
+            convert.clean_external_artifacts(html, is_sphinx=True),
+            "<p>See Custom Log Handlers.</p>",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

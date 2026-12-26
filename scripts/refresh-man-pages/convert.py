@@ -485,7 +485,7 @@ def clean_external_artifacts(x, is_sphinx=False):
     """Unwrap broken relative *.html and file:/// links (e.g. Netpbm makeman,
     groff local doc links) and strip Sphinx C/C++ anchor and linux.die.net URL tails.
     When is_sphinx is True (docutils/reStructuredText roff source), also strip
-    empty Sphinx cross-reference tails (' <>') including inside 'See also:' <pre> blocks."""
+    empty Sphinx cross-reference tails (' <>') and local anchor tails (' <#...>')."""
     def unwrap_link(m):
         inner = re.sub(r"^\s*<br\s*/?>\s*", "", m.group(1), flags=re.I)
         return inner.strip()
@@ -504,39 +504,84 @@ def clean_external_artifacts(x, is_sphinx=False):
     x = re.sub(r"[ \t]*&lt;https://linux\.die\.net/man/[^&]*?&gt;", "", x)
     if is_sphinx:
         x = re.sub(r"[ \t]+&lt;&gt;", "", x)
+        x = re.sub(r"[ \t]+&lt;#[a-z0-9_.-]+&gt;", "", x, flags=re.I)
     return x
+
+
+_ADMONITION_LABEL_RE = re.compile(
+    r"^(?:Warning|Note|Important|Deprecated|Caution|Tip):?$", re.I
+)
+
+
+def _clean_desc_sentence(sent):
+    # Strip Sphinx-mangled trailing-dot URL tails like "<https://.../docs/.>"
+    # without touching grammatical prose URLs like "at <http://bsonspec.org>."
+    sent = re.sub(r"\s*<https?://[^>]+\.>", "", sent)
+    sent = re.sub(r"\s+", " ", sent).strip()
+    # Trim to first sentence (avoiding abbreviations like e.g. / i.e.)
+    sm = re.match(r"(.+?(?<!\be\.g)(?<!\bi\.e)[.!?])(?:\s|$)", sent)
+    if sm:
+        sent = sm.group(1)
+    if len(sent) > 180:
+        sent = sent[:177].rsplit(" ", 1)[0].rstrip(",;:") + "..."
+    return sent
+
+
+def _first_non_admonition_p(html_chunk):
+    """Return the first <p> text in html_chunk, skipping admonition label+body
+    pairs like <p><b>Note:</b></p><p>To pass additional options...</p>."""
+    skip_next = False
+    for raw in re.findall(r"<p>(.*?)</p>", html_chunk, re.S):
+        cand = inline_text(raw)
+        if not cand:
+            continue
+        if _ADMONITION_LABEL_RE.match(cand):
+            skip_next = True
+            continue
+        if skip_next:
+            skip_next = False
+            continue
+        return cand
+    return ""
 
 
 def extract_description(body_html, name):
     m = re.search(r"<h2>\s*NAME\s*</h2>\s*<p>(.*?)</p>", body_html, re.S | re.I)
     if not m:
         m = re.search(r"^\s*<p>(.*?)</p>", body_html, re.S)
-    if m:
-        text = inline_text(m.group(1))
-    else:
-        # Sphinx function pages omit NAME and open with SYNOPSIS (<pre><code>),
-        # so fall back to the first sentence under DESCRIPTION.
-        md = re.search(r"<h2>\s*DESCRIPTION\s*</h2>\s*<p>(.*?)</p>", body_html, re.S | re.I)
-        if not md:
-            return name
-        sent = re.sub(r"\s+", " ", inline_text(md.group(1))).strip()
-        if not sent:
-            return name
-        # Trim to first sentence (avoiding abbreviations like e.g. / i.e.)
-        sm = re.match(r"(.+?(?<!\be\.g)(?<!\bi\.e)[.!?])(?:\s|$)", sent)
-        if sm:
-            sent = sm.group(1)
-        if len(sent) > 180:
-            sent = sent[:177].rsplit(" ", 1)[0].rstrip(",;:") + "..."
-        if re.match(rf"{re.escape(name)}\b", sent, re.I):
-            return sent
-        return f"{name} \u2013 {sent}"
-    text = re.sub(r"\s+", " ", text)
-    mm = re.match(rf"({re.escape(name)})\s+[-\u2013\u2014]\s*(.+)$", text, re.I)
+    text = inline_text(m.group(1)) if m else ""
+    if not text or _ADMONITION_LABEL_RE.match(text):
+        # Sphinx/admonition pages may omit NAME or open with <p><b>Warning:</b></p>
+        # or SYNOPSIS (<pre><code>); fall back through DESCRIPTION, lead post-</pre>, RETURNS.
+        chunks = []
+        md = re.search(r"<h2>\s*DESCRIPTION\s*</h2>(.*?)(?:<h2>|$)", body_html, re.S | re.I)
+        if md:
+            chunks.append(md.group(1))
+        lead = re.split(r"<h2>", body_html, maxsplit=1)[0]
+        mp = re.search(r"</pre>(.*)$", lead, re.S)
+        if mp:
+            chunks.append(mp.group(1))
+        mr = re.search(r"<h2>\s*RETURNS\s*</h2>(.*?)(?:<h2>|$)", body_html, re.S | re.I)
+        if mr:
+            chunks.append(mr.group(1))
+        for chunk in chunks:
+            cand = _first_non_admonition_p(chunk)
+            if not cand:
+                continue
+            sent = _clean_desc_sentence(cand)
+            if not sent or _ADMONITION_LABEL_RE.match(sent):
+                continue
+            if re.match(rf"{re.escape(name)}\b", sent, re.I):
+                return sent
+            return f"{name} \u2013 {sent}"
+        return name
+    text = re.sub(r"\s*<https?://[^>]+\.>", "", text)
+    text = re.sub(r"\s+", " ", text).strip()
+    mm = re.match(rf"({re.escape(name)})\s+[-\u2013\u2014]{{1,3}}\s*(.+)$", text, re.I)
     if mm:
         text = f"{mm.group(1)} \u2013 {mm.group(2).strip()}"
-    elif " - " in text:
-        text = text.replace(" - ", " \u2013 ", 1)
+    elif re.search(r" -{1,3} ", text):
+        text = re.sub(r" -{1,3} ", " \u2013 ", text, count=1)
     # drop a dangling list comma before the dash (upstream man-pages typos,
     # e.g. "printf, ..., vdprintf, – formatted output conversion")
     return re.sub(r",\s*\u2013", " \u2013", text)
