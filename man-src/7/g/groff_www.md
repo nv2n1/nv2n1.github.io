@@ -4,348 +4,78 @@ name: "groff_www"
 section: "7"
 letter: "g"
 url: "/docs/linux/man/7-groff_www/"
-description: "groff_www – groff macros for authoring web pages"
+description: "groff_www – GNU roff macros for authoring web pages"
 ---
 
-<p>groff_www &#8211; groff macros for authoring web pages</p>
-<h2>Synopsis</h2>
-<p>[<i>option</i> &#8230;] [<i>input-file</i> &#8230;]</p>
-<h2>Description</h2>
-<p>This manual page describes the GNU -mwww macro package, which is part of the groff document formatting system. The manual page is very a basic guide, and the HTML device driver (<code>grohtml</code>) has been completely rewritten but still remains as in an alpha state. It has been included into the distribution so that a lot of people have a chance to test it. Note that this macro file is automatically called (via the <i>troffrc</i> file) if you use <code>-Thtml</code> or <code>-Txhtml</code>. </p>
-<p> To see the hyperlinks in action, please format this man page with the <code>grohtml</code> device. </p>
-<p> Here is a summary of the functions found in this macro set. </p>
-<table>
-<tr VALIGN=top>
-<td>.JOBNAME</td>
-<td>split output into multiple files
-</td>
-</tr>
-<tr VALIGN=top>
-<td>.HX</td>
-<td>automatic heading level cut off
-</td>
-</tr>
-<tr VALIGN=top>
-<td>.BCL</td>
-<td>specify colours on a web page
-</td>
-</tr>
-<tr VALIGN=top>
-<td>.BGIMG</td>
-<td>specify background image
-</td>
-</tr>
-<tr VALIGN=top>
-<td>.URL</td>
-<td>create a URL using two parameters
-</td>
-</tr>
-<tr VALIGN=top>
-<td>.FTP</td>
-<td>create an FTP reference
-</td>
-</tr>
-<tr VALIGN=top>
-<td>.MTO</td>
-<td>create an HTML email address
-</td>
-</tr>
-<tr VALIGN=top>
-<td>.TAG</td>
-<td>generate an HTML name
-</td>
-</tr>
-<tr VALIGN=top>
-<td>.IMG</td>
-<td>include an image file
-</td>
-</tr>
-<tr VALIGN=top>
-<td>.PIMG</td>
-<td>include PNG image
-</td>
-</tr>
-<tr VALIGN=top>
-<td>.MPIMG</td>
-<td>place PNG on the margin and wrap text around it
-</td>
-</tr>
-<tr VALIGN=top>
-<td>.HnS</td>
-<td>begin heading
-</td>
-</tr>
-<tr VALIGN=top>
-<td>.HnE</td>
-<td>end heading
-</td>
-</tr>
-<tr VALIGN=top>
-<td>.LK</td>
-<td>emit automatically collected links.
-</td>
-</tr>
-<tr VALIGN=top>
-<td>.HR</td>
-<td>produce a horizontal rule
-</td>
-</tr>
-<tr VALIGN=top>
-<td>.NHR</td>
-<td>suppress automatic generation of rules.
-</td>
-</tr>
-<tr VALIGN=top>
-<td>.HTL</td>
-<td>only generate HTML title
-</td>
-</tr>
-<tr VALIGN=top>
-<td>.HEAD</td>
-<td>add data to &lt;head&gt; block
-</td>
-</tr>
-<tr VALIGN=top>
-<td>.ULS</td>
-<td>unorder list begin
-</td>
-</tr>
-<tr VALIGN=top>
-<td>.ULE</td>
-<td>unorder list end
-</td>
-</tr>
-<tr VALIGN=top>
-<td>.OLS</td>
-<td>ordered list begin
-</td>
-</tr>
-<tr VALIGN=top>
-<td>.OLE</td>
-<td>ordered list end
-</td>
-</tr>
-<tr VALIGN=top>
-<td>.DLS</td>
-<td>definition list begin
-</td>
-</tr>
-<tr VALIGN=top>
-<td>.DLE</td>
-<td>definition list end
-</td>
-</tr>
-<tr VALIGN=top>
-<td>.LI</td>
-<td>insert a list item
-</td>
-</tr>
-<tr VALIGN=top>
-<td>.DC</td>
-<td>generate a drop capital
-</td>
-</tr>
-<tr VALIGN=top>
-<td>.HTML</td>
-<td>pass an HTML raw request to the device driver
-</td>
-</tr>
-<tr VALIGN=top>
-<td>.CDS</td>
-<td>code example begin
-</td>
-</tr>
-<tr VALIGN=top>
-<td>.CDE</td>
-<td>code example end
-</td>
-</tr>
-<tr VALIGN=top>
-<td>.ALN</td>
-<td>place links on left of main text.
-</td>
-</tr>
-<tr VALIGN=top>
-<td>.LNS</td>
-<td>start a new two-column table with links in the left.
-</td>
-</tr>
-<tr VALIGN=top>
-<td>.LNE</td>
-<td>end the two-column table.
-</td>
-</tr>
-<tr VALIGN=top>
-<td>.LINKSTYLE</td>
-<td>initialize default URL attributes.
-</td>
-</tr>
-</table>
-<p> Output of the <code>pic</code>, <code>eqn</code>, <code>refer</code>, and <code>tbl</code> preprocessors is acceptable as input.</p>
-<h2>Requests</h2>
-<dl>
-<dt><code>.JOBNAME filename</code></dt>
-<dd>Split output into multiple HTML files. A file is split whenever a .SH or .NH 1 is encountered. Its argument is the file stem name for future output files. This option is equivalent to <code>grohtml</code>&#8216;s <code>-j</code> option.</dd>
-<dt><code>.HX n</code></dt>
-<dd>Specify the cut off depth when generating links from section headings. For example, a parameter of~2 would cause <code>grohtml</code> to generate a list of links for <code>.NH 1</code> and <code>.NH 2</code> but not for <code>.NH 3</code>. Whereas</dd>
-<dl>
-<dl>
-<dd>
-<pre><code>.HX 0</code></pre>
-</dd></dl>
-</dl>
-<dd>tells <code>grohtml</code> that no heading links should be created at all. Another method for turning automatic headings off is by issuing the command-line switch <code>-P-l</code> to <code>groff</code>.</dd>
-<dt><code>.BCL foreground background active not-visited visited</code></dt>
-<dd>This macro takes five parameters: foreground, background, active hypertext link, hypertext link not yet visited, and visited hypertext link colour.</dd>
-<dt><code>.BGIMG imagefile</code></dt>
-<dd>the only parameter to this macro is the background image file.</dd>
-<dt><code>.URL url [description] [after]</code></dt>
-<dd>generates a URL using either one, two or three arguments. The first parameter is the actual URL, the second is the name of the link, and the third is optional stuff to be printed immediately afterwards. If <code>description</code> and <code>after</code> are absent then the <code>URL</code> becomes the anchor text. Hyphenation is disabled while printing the actual URL; explicit breakpoints should be inserted with the <code>\:</code> escape. Here is how to encode foo</dd>
-<dl>
-<dl>
-<dd><code>.URL <a rel="nofollow" href="http://\:foo.\:org/">http://\:foo.\:org/</a> foo :</code></dd></dl>
-</dl>
-<dd>If this is processed by a device other than <code>-Thtml</code> or <code>-Txhtml</code> it appears as:</dd>
-<dl>
-<dl>
-<dd>foo &lt;<a rel="nofollow" href="http://foo.org">http://foo.org</a>&gt;:</dd></dl>
-</dl>
-<dd>The URL macro can be of any type; for example we can reference Eric Raymond&#8217;s pic guide by:</dd>
-<dl>
-<dl>
-<dd><code>.URL pic.html &quot;Eric Raymond&#8217;s pic guide&quot;</code></dd></dl>
-</dl>
-<dt><code>.MTO address [description] [after]</code></dt>
-<dd>Generate an email HTML reference. The first argument is mandatory as the email address. The optional second argument is the text you see in your browser. If an empty argument is given, <code>address</code> is used instead. An optional third argument is stuff printed immediately afterwards. Hyphenation is disabled while printing the actual email address. For example, Joe User can be achieved by the following macro:</dd>
-<dl>
-<dl>
-<dd><code>.MTO joe [at] user.org &quot;Joe User&quot;</code></dd></dl>
-</dl>
-<dd>Note that all the URLs actually are treated as consuming no textual space in groff. This could be considered as a bug since it causes some problems. To circumvent this, <code><a rel="nofollow" href="http://www.tmac">www.tmac</a></code> inserts a zero-width character which expands to a harmless space (only if run with <code>-Thtml</code> or <code>-Txhtml</code>).</dd>
-<dt><code>.FTP url [description] [after]</code></dt>
-<dd>indicates that data can be obtained via FTP. The first argument is the URL and the second is the browser text. A third argument, similar to the macros above, is intended for stuff printed immediately afterwards. The second and the third parameter are optional. Hyphenation is disabled while printing the actual URL. As an example, here is the location of the GNU FTP server The macro example above can be specified as:</dd>
-<dl>
-<dl>
-<dd><code>.FTP <a href="ftp://\:ftp.gnu.org/">ftp://\:ftp.gnu.org/</a> &quot;GNU FTP server&quot; .</code></dd></dl>
-</dl>
-<dt><code>.TAG name</code></dt>
-<dd>Generates an HTML name tag from its argument. This can then be referenced using the URL macro. As you can see, you must precede the tag name with <code>#</code> since it is a local reference. This link was achieved via placing a TAG in the URL description above; the source looks like this:</dd>
-<dl>
-<dl>
-<dd>
-<pre><code>.TP
-.B URL
-generates
-.TAG URL
-a URL using either two or three arguments.
-...
-</code></pre>
-</dd></dl>
-</dl>
-<dt><code>.IMG [-R|-L|-C] filename [width] [height]</code></dt>
-<dd>Include a picture into the document. The first argument is the horizontal location: right, left, or center (<code>-R</code>, <code>-L</code>, or <code>-C</code>). Alignment is centered by default (<code>-C</code>). The second argument is the filename. The optional third and fourth arguments are the width and height. If the width is absent it defaults to 1~inch. If the height is absent it defaults to the width. This maps onto an HTML img tag. If you are including a PNG image then it is advisable to use the <code>PIMG</code> macro.</dd>
-<dt><code>.PIMG [-R|-L|-C] filename [width [height]]</code></dt>
-<dd>Include an image in PNG format. This macro takes exactly the same parameters as the <code>IMG</code> macro; it has the advantage of working with PostScript and HTML devices also since it can automatically convert the image into the EPS format, using the following programs of the <code>netpbm</code> package: <code>pngtopnm</code>, <code>pnmcrop</code>, and <code>pnmtops</code>. If the document isn&#8217;t processed with <code>-Thtml</code> or <code>-Txhtml</code> it is necessary to use the <code>-U</code> option of groff.</dd>
-<dt><code>.MPIMG [-R|-L] [-G gap] filename [width [height]]</code></dt>
-<dd>Place a PNG image on the margin and wrap text around it. The first parameters are optional. The alignment: left or right (<code>-L</code> or <code>-R</code>) specifies the margin where the picture is placed at. The default alignment is left (<code>-L</code>). Optionally, <code>-G</code><i>~gap</i> can be used to arrange a gap between the picture and the text that wraps around it. The default gap width is zero.<br/>
- The first non-optional argument is the filename. The optional following arguments are the width and height. If the width is absent it defaults to 1~inch. If the height is absent it defaults to the width. Example:</dd>
-<dl>
-<dl>
-<dd>
-<pre><code>.MPIMG -L -G 2c foo.png 3c 1.5c
-</code></pre>
-</dd></dl>
-</dl>
-<dd>The height and width may also be given as percentages. The PostScript device calculates the width from the <code>.l</code> register and the height from the <code>.p</code> register. For example:</dd>
-<dl>
-<dl>
-<dd>
-<pre><code>.MPIMG -L -G 2c foo.png 15%
-</code></pre>
-</dd></dl>
-</dl>
-<dt><code>.HnS n</code></dt>
-<dd>Begin heading. The numeric heading level <i>n</i> is specified by the first parameter. Use this macro if your headings contain URL, FTP or MTO macros. Example:</dd>
-<dl>
-<dl>
-<dd>
-<pre><code>.HnS 1
-.HR
-GNU Troff
-.URL <a rel="nofollow" href="http://groff.ffii.org">http://groff.ffii.org</a> (Groff)
---- a
-.URL <a rel="nofollow" href="http://www.gnu.org/">http://www.gnu.org/</a> GNU
-project.
-Hosted by
-.URL <a rel="nofollow" href="http://ffii.org/">http://ffii.org/</a> FFII .
-.HR
-.HnE
-</code></pre>
-</dd></dl>
-</dl>
-<dd>In this case you might wish to disable automatic links to headings. This can be done via <code>-P-l</code> from the command line.</dd>
-<dt><code>.HnE</code></dt>
-<dd>End heading.</dd>
-<dt><code>.LK</code></dt>
-<dd>Force grohtml to place the automatically generated links at this position. If this manual page has been processed with <code>-Thtml</code> or <code>-Txhtml</code> those links can be seen right here.</dd>
-<dt><code>.HR</code></dt>
-<dd>Generate a full-width horizontal rule for <code>-Thtml</code> and <code>-Txhtml</code>. No effect for all other devices.</dd>
-<dt><code>.NHR</code></dt>
-<dd>Suppress generation of the top and bottom rules which grohtml emits by default.</dd>
-<dt><code>.HTL</code></dt>
-<dd>Generate an HTML title only. This differs from the <code>TL</code> macro of the <code>ms</code> macro package which generates both an HTML title and an &lt;H1&gt; heading. Use it to provide an HTML title as search engine fodder but a graphic title in the document. The macro terminates when a space or break is seen (.sp, .br).</dd>
-<dt><code>.HEAD</code></dt>
-<dd>Add arbitrary HTML data to the &lt;head&gt; block. Ignored if not processed with <code>-Thtml</code> or <code>-Txhtml</code>. Example:</dd>
-<dl>
-<dl>
-<dd>
-<pre><code>.HEAD &quot;&lt;link \</code>
-<code> rel=&quot;&quot;icon&quot;&quot; \</code>
-<code> type=&quot;&quot;image/png&quot;&quot; \</code>
-<code> href=&quot;&quot;<a rel="nofollow" href="http://foo.org//bar.png">http://foo.org//bar.png</a>&quot;&quot;/&gt;&quot;</code></pre>
-</dd></dl>
-</dl>
-<dt><code>.HTML</code></dt>
-<dd>All text after this macro is treated as raw HTML. If the document is processed without <code>-Thtml</code> or <code>-Txhtml</code> then the macro is ignored. Internally, this macro is used as a building block for other higher-level macros.</dd>
-<dd>For example, the <code>BGIMG</code> macro is defined as</dd>
-<dl>
-<dl>
-<dd>
-<pre><code>.de BGIMG
-. HTML &lt;body background=\$1&gt;
-..
-</code></pre>
-</dd></dl>
-</dl>
-<dt><code>.DC l text [color]</code></dt>
-<dd>Produce a drop capital. The first parameter is the letter to be dropped and enlarged, the second parameter <code>text</code> is the adjoining text whose height the first letter should not exceed. The optional third parameter is the color of the dropped letter. It defaults to black.</dd>
-<dt><code>.CDS</code></dt>
-<dd>Start displaying a code section in constant width font.</dd>
-<dt><code>.CDE</code></dt>
-<dd>End code display</dd>
-<dt><code>.ALN [color] [percentage]</code></dt>
-<dd>Place section heading links automatically to the left of the main text. The color argument is optional and if present indicates which HTML background color is to be used under the links. The optional percentage indicates the amount of width to devote to displaying the links. The default values are #eeeeee and 30 for color and percentage width, respectively. This macro should only be called once at the beginning of the document. After calling this macro each section heading emits an HTML table consisting of the links in the left and the section text on the right.</dd>
-<dt><code>.LNS</code></dt>
-<dd>Start a new two-column table with links in the left column. This can be called if the document has text before the first .SH and if .ALN is used. Typically this is called just before the first paragraph and after the main title as it indicates that text after this point should be positioned to the right of the left-hand navigational links.</dd>
-<dt><code>.LNE</code></dt>
-<dd>End a two-column table. This should be called at the end of the document if .ALN was used.</dd>
-<dt><code>.LINKSTYLE color [ fontstyle [ openglyph closeglyph ] ]</code></dt>
-<dd>Initialize default URL attributes to be used if this macro set is not used with the HTML device. The macro set initializes itself with the following call</dd>
-<dl>
-<dl>
-<dd>
-<pre><code>.LINKSTYLE blue CR \[la] \[ra]
-</code></pre>
-</dd></dl>
-</dl>
-<dd>but these values will be superseded by a user call to LINKSTYLE.</dd></dl>
-<h2>Section Heading Links</h2>
-<p>By default <code>grohtml</code> generates links to all section headings and places these at the top of the HTML document. (See LINKS for details of how to switch this off or alter the position).</p>
-<h2>Limitations Of Grohtml</h2>
-<p><code>tbl</code> information is currently rendered as a PNG image.</p>
-<h2>Files</h2>
-<p><i>/usr/:share/:groff/:1.22.4/:tmac/<a rel="nofollow" href="http://www.tmac">www.tmac</a></i></p>
-<h2>Authors</h2>
-<p>The <i>www</i> macro package was written by Gaius Mulley with additions by Werner Lemberg and Bernd Warken</p>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/1-groff/">groff</a></code>(1), <code><a href="/docs/linux/man/1-troff/">troff</a></code>(1), <code><a href="/docs/linux/man/1-grohtml/">grohtml</a></code>(1), <code><a href="/docs/linux/man/1-netpbm/">netpbm</a></code>(1) </p>
+<p>groff_www - GNU <i>roff</i> macros for authoring web pages</p> <h2>Synopsis</h2>
+<table> <tr> <td><code>groff -m www</code></td> <td>[<i>option </i>...] [<i>file </i>...]</td> </tr>
+</table><h2>Description</h2>
+<p>This manual page describes the GNU <i>www</i> macro package, which is part of the <i><a href="/docs/linux/man/7-groff/">groff</a></i>(7) document formatting system. This macro file is automatically loaded by the default <i>troffrc</i> file when the formatter (usually <i><a href="/docs/linux/man/1-groff/">groff</a></i>(1)) is called with either of the options “<b>-T html</b>” or “<b>-T xhtml</b>”. The HTML output driver <i><a href="/docs/linux/man/1-grohtml/">grohtml</a></i>(1) is in a beta state; <i>groff</i> distributes these macros to encourage its testing.</p>
+
+<table> <tr style="border-bottom-style: solid;"> <td>Macro</td> <td>Meaning</td> </tr> <tr> <td><b>JOBNAME</b></td> <td>split output into multiple files</td> </tr> <tr> <td><b>HX</b></td> <td>automatic heading level cut-off</td> </tr> <tr> <td><b>BCL</b></td> <td>specify colours on a web page</td> </tr> <tr> <td><b>BGIMG</b></td> <td>specify background image</td> </tr> <tr> <td><b>URL</b></td> <td>create a URL using two parameters</td> </tr> <tr> <td><b>MTO</b></td> <td>create an HTML email address</td> </tr> <tr> <td><b>TAG</b></td> <td>generate an HTML name</td> </tr> <tr> <td><b>IMG</b></td> <td>include an image file</td> </tr> <tr> <td><b>PIMG</b></td> <td>include PNG image</td> </tr> <tr> <td><b>MPIMG</b></td> <td>place PNG on the margin and wrap text around it</td> </tr> <tr> <td><b>HnS</b></td> <td>begin heading</td> </tr> <tr> <td><b>HnE</b></td> <td>end heading</td> </tr> <tr> <td><b>LK</b></td> <td>emit automatically collected links</td> </tr> <tr> <td><b>HR</b></td> <td>produce a horizontal rule</td> </tr> <tr> <td><b>NHR</b></td> <td>suppress automatic generation of rules</td> </tr> <tr> <td><b>HTL</b></td> <td>record document title as HTML metadata only</td> </tr> <tr> <td><b>HEAD</b></td> <td>add data to &lt;head&gt; block</td> </tr> <tr> <td><b>ULS</b></td> <td>unordered list begin</td> </tr> <tr> <td><b>ULE</b></td> <td>unordered list end</td> </tr> <tr> <td><b>OLS</b></td> <td>ordered list begin</td> </tr> <tr> <td><b>OLE</b></td> <td>ordered list end</td> </tr> <tr> <td><b>DLS</b></td> <td>definition list begin</td> </tr> <tr> <td><b>DLE</b></td> <td>definition list end</td> </tr> <tr> <td><b>LI</b></td> <td>insert a list item</td> </tr> <tr> <td><b>DC</b></td> <td>generate a drop capital</td> </tr> <tr> <td><b>HTML</b></td> <td>transmit raw HTML to output driver</td> </tr> <tr> <td><b>CDS</b></td> <td>code example begin</td> </tr> <tr> <td><b>CDE</b></td> <td>code example end</td> </tr> <tr> <td><b>ALN</b></td> <td>place links on left of main text</td> </tr> <tr> <td><b>LNS</b></td> <td>start two-column table with links on the left</td> </tr> <tr> <td><b>LNE</b></td> <td>end two-column table started with <b>.LNS</b></td> </tr> <tr> <td><b>LINKSTYLE</b></td> <td>initialize default URL attributes</td> </tr>
+</table> <h2>Macros</h2>
+<dl> 
+<dt><b>JOBNAME </b><i>file-name-stem</i></dt> 
+<dd>Split output into multiple HTML files. In <i>ms</i> documents, a file is split whenever an <b>.SH</b> or “<b>.NH 1</b>” call is encountered. Its argument is the file name stem used for output files. This option is equivalent to <i>grohtml</i>'s <b>-j</b> option.</dd> 
+<dt><b>HX </b><i>n</i></dt> 
+<dd>Set section heading level above which <i>grohtml</i> is not to automatically generate links to <i>n.</i> For example, when used with the <i><a href="/docs/linux/man/7-groff_ms/">groff_ms</a></i>(7) package, “<b>.HX 2</b>” causes <i>grohtml</i> to generate a list of links for <i>ms</i> macro calls “<b>.NH 1</b>” and “<b>.NH 2</b>” but not for “<b>.NH 3</b>”, whereas “<b>.HX 0</b>” generates no hyperlinks to section headings. Giving <i>groff</i> the option “<b>-P -l</b>” disables automatic heading linkage.</dd> 
+<dt><b>BCL </b><i>foreground background active not-visited visited</i></dt> 
+<dd>Configure colours used for page foreground, page background, active hypertext link, hypertext links not yet visited, and visited hypertext links.</dd> 
+<dt><b>BGIMG </b><i>file</i></dt> 
+<dd>Set the background image to <i>file.</i></dd> 
+<dt><b>URL </b><i>url </i>[<i>link-text</i> [<i>post</i>]]</dt> 
+<dd>Generate a hyperlink to <i>url</i> with optional <i>link-text</i> followed immediately by non-linked text <i>post.</i></dd>
+<dd>If <i>link-text</i> is absent, <i>url</i> is formatted as the link text. Hyphenation is disabled while formatting a URL; insert explicit break points with the <b>\:</b> escape sequence.</dd></dl>
+<dl> 
+<dt><b>MTO </b><i>address </i>[<i>link-text</i> [<i>post</i>]]</dt> 
+<dd>Generate an email hyperlink to <i>address</i> with optional <i>link-text</i> followed immediately by non-linked text <i>post.</i></dd>
+<dd>If <i>link-text</i> is absent, <i>address</i> is formatted as the link text. Hyphenation is disabled while formatting a URL; insert explicit break points with the <b>\:</b> escape sequence.</dd></dl>
+<dl> 
+<dt><b>TAG </b><i>name</i></dt> 
+<dd>Generate an anchor <i>name</i> marking its location in the document as a target for hyperlinks.</dd> 
+<dt><b>IMG </b><i>file-name </i>[<b>-C</b>|<b>-L</b>|<b>-R</b>] [<i>width</i> [<i>height</i>]]</dt> 
+<dd>Insert graphical image <i>file-name.</i> The optional second argument aligns the image to the center (<b>-C</b>; default), left (<b>-L</b>), or right (<b>-R</b>). The optional <i>width</i> defaults to 100 units (in the context of the HTML renderer) and the optional <i>height</i> to the same measurement as <i>width .</i></dd> 
+<dt><b>PIMG </b>[<b>-C</b>|<b>-L</b>|<b>-R</b>] <i>file-name </i>[<i>width</i> [<i>height</i>]]</dt> 
+<dd>Insert graphical image <i>file-name,</i> assumed to be in PNG format. Compared to <b>IMG</b>, this macro has the advantage of working with both PostScript and HTML devices since it converts <i>file-name</i> into EPS format using <i><a href="/docs/linux/man/1-pngtopnm/">pngtopnm</a></i>(1), <i><a href="/docs/linux/man/1-pnmcrop/">pnmcrop</a></i>(1), and <i><a href="/docs/linux/man/1-pnmtops/">pnmtops</a></i>(1). <i>height</i> and <i>width</i> may be given as percentages (of the line length <b>\n[.l]</b> and page length <b>\n[.p]</b>, respectively).</dd>
+<dd>If the document isn't processed with “<b>-T html</b>” or “<b>-T xhtml</b>”, you must use <i><a href="/docs/linux/man/1-groff/">groff</a></i>(1)'s <b>-U</b> option.</dd></dl>
+<dl> 
+<dt><b>MPIMG </b>[<b>-L</b>|<b>-R</b>] [<b>-G </b><i>gap</i>] <i>file-name </i>[<i>width</i> [<i>height</i>]]</dt> 
+<dd>As <b>PIMG</b>, but place the image at a margin and wrap text around it. The image is aligned the to the left (<b>-L</b>, default) or right (<b>-R</b>) margin. <b>-G</b><i> gap</i> imposes horizontal space of <i>gap</i> pixels between the picture and the text that wraps around it. The default <i>gap</i> is zero.</dd> 
+<dt><b>HnS </b><i>n</i></dt> 
+<dd>Begin heading at level <i>n.</i></dd> 
+<dt><b>HnE</b></dt> 
+<dd>End heading text.</dd> 
+<dt><b>LK</b></dt> 
+<dd>Direct <i>grohtml</i> to emit the list of automatically generated hyperlinks at this location.</dd> 
+<dt><b>HR</b></dt> 
+<dd>Generate a full-width horizontal rule when used with “<b>-T html</b>” or “<b>-T xhtml</b>”.</dd> 
+<dt><b>NHR</b></dt> 
+<dd>Suppress the horizontal rules at the document's top and bottom that <i>grohtml</i> emits by default.</dd> 
+<dt><b>HTL</b></dt> 
+<dd>Generate an HTML title only. This differs from <i><a href="/docs/linux/man/7-groff_ms/">groff_ms</a></i>(7)'s <b>TL</b> macro, which generates both an HTML title and an &lt;H1&gt; heading. Use it to provide an HTML title as document metadata but not as formatted text. The title ends when vertical space (<b>.sp</b>) or a break (<b>.br</b>) is seen.</dd> 
+<dt><b>HEAD</b></dt> 
+<dd>Add arbitrary data to the HTML &lt;head&gt; element. Ignored if not processed with “<b>-T html</b>” or “<b>-T xhtml</b>”.</dd> 
+<dt><b>HTML</b></dt> 
+<dd>All text after this macro is treated as raw HTML. Ignored if not processed with “<b>-T html</b>” or “<b>-T xhtml</b>”.</dd> 
+<dt><b>DC </b><i>L text</i><b> </b>[<i>color</i>]</dt> 
+<dd>Format a “drop cap”—a large character <i>L</i> (usually a capital letter) at a larger size and with a lower text baseline than the following <i>text,</i> such that the cap-heights of <i>L</i> and <i>text</i> align, in the specified <i>color</i> (default: black).</dd> 
+<dt><b>CDS</b></dt> 
+<dd>Begin code display; a monospaced font is selected and filling is disabled.</dd> 
+<dt><b>CDE</b></dt> 
+<dd>End code display.</dd> 
+<dt><b>ALN</b> [<i>color </i>[<i>width-percentage</i>]]</dt> 
+<dd>Enable a “navigation pane” containing links to section headings, aligned to the left of running text, and configure its rendering parameters. Columnation is achieved with an HTML table. <i>color</i> indicates an HTML background color to be used in the navigation column; the default is <b>#eeeeee</b>. <i>width-percentage</i> allocates the given percentage of the navigation pane's table column; the default is <b>30</b>. Call this macro at most once, at the beginning of the document.</dd> 
+<dt><b>LNS</b></dt> 
+<dd>Begin text indexed by the navigation pane configured by <b>ALN</b>.</dd> 
+<dt><b>LNE</b></dt> 
+<dd>End text indexed by navigation pane started by <b>LNS</b>.</dd> 
+<dt><b>LINKSTYLE </b><i>color </i>[<i>font-style </i>[<i>open-glyph close-glyph</i>]]</dt> 
+<dd>Configure rendering of formatted hyperlink targets for devices other than <b>html</b> and <b>xhtml</b>; render targets in <i>color</i> (default: blue) using the typeface <i>font-style</i> (default: <b>CR</b>) bracketed with <i>open-glyph</i> and <i>close-glyph</i> (defaults: <b>\[la]</b> and <b>\[ra]</b>, respectively).</dd>
+</dl> <h2>Section heading links</h2>
+<p>By default <i>grohtml</i> generates links to all section headings and places these at the top of the HTML document. Configure this behavior with <b>HX</b> and/or <b>LK</b>.</p> <h2>Limitations of <i>grohtml</i></h2>
+<p><i><a href="/docs/linux/man/1-tbl/">tbl</a></i>(1) tables are rendered as PNG images.</p>
+<p>All URLs currently are treated as consuming no textual space in <i>groff</i>. This could be considered as a bug since it causes some problems. To circumvent this, <i>www.tmac</i> inserts a zero-width character which expands to a harmless space (only if run with <b>-Thtml</b> or <b>-Txhtml</b>).</p>
+<p>Some of the macros, like <b>ALN</b>, <b>LNS</b>, and <b>LNE</b>, are integrated only with the <i><a href="/docs/linux/man/7-groff_ms/">groff_ms</a></i>(7) package.</p> <h2>Files</h2>
+<p><i>/usr/share/groff/1.24.1/tmac/www.tmac</i></p> <h2>Authors</h2>
+<p>The <i>www</i> macro package was written by <a href="mailto:gaius@glam.ac.uk">Gaius Mulley</a>, with additions by <a href="mailto:wl@gnu.org">Werner Lemberg</a> and <a href="mailto:groff-bernd.warken-72@web.de">Bernd Warken</a>.</p> <h2>See also</h2>
+<p><i><a href="/docs/linux/man/1-groff/">groff</a></i>(1), <i><a href="/docs/linux/man/1-troff/">troff</a></i>(1), <i><a href="/docs/linux/man/1-grohtml/">grohtml</a></i>(1), <i><a href="/docs/linux/man/1-netpbm/">netpbm</a></i>(1)</p>

@@ -7,21 +7,11 @@ url: "/docs/linux/man/8-fidentify/"
 description: "fidentify – Determine file type using PhotoRec database"
 ---
 
-<p>fidentify &#8211; Determine file type using PhotoRec database</p>
-<h2>Synopsis</h2>
-<p><code>fidentify [--check] [directory|file]</code> <code>fidentify --version</code> </p>
-<h2>Description</h2>
-<p><code>fidentify</code>&nbsp;identify the file type, the&nbsp;&quot;extension&quot;, by using the same database than PhotoRec.<br/>
-When a file or directory is specified, fidentify will output the type of file, or files under the specified directory.<br/>
-If given no arguments, fidentify will output type of files under current directory.<br/>
-fidentify is similar to&nbsp;<a href="/docs/linux/man/1-file/">file</a>(1).</p>
-<h2>Options</h2>
-<dl>
-<dt><code>--check</code></dt>
-<dd>check the file format like PhotoRec does by default</dd></dl>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/8-photorec/">photorec</a>(8),</code><a href="/docs/linux/man/8-testdisk/">testdisk</a>(8),<code><a href="/docs/linux/man/1-file/">file</a>(1)</code></p>
-<h2>Author</h2>
-<p>PhotoRec 7.0, Data Recovery Utility, April 2015<br/>
- Christophe GRENIER &lt;grenier [at] cgsecurity.org&gt;<br/>
- <a rel="nofollow" href="http://www.cgsecurity.org">http://www.cgsecurity.org</a></p>
+<p>fidentify – Determine file type using PhotoRec database</p> <h2>SYNOPSIS</h2>
+<p>fidentify [--check] [directory|file]</p><p>fidentify --version</p><h2>DESCRIPTION</h2><p> <b>fidentify</b> identify the file type, the &quot;extension&quot;, by using the same database than PhotoRec. <br/> When a file or directory is specified, fidentify will output the type of file, or files under the specified directory. <br/> If given no arguments, fidentify will output type of files under current directory. <br/> fidentify is similar to <a href="/docs/linux/man/1-file/">file</a>(1).</p> <h2>OPTIONS</h2>
+<dl> 
+<dt><b>--check</b></dt> 
+<dd>check the file format like PhotoRec does by default</dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/8-photorec/">photorec</a></b>(8), <b><a href="/docs/linux/man/8-testdisk/">testdisk</a></b>(8), <b><a href="/docs/linux/man/1-file/">file</a></b>(1)</p> <h2>AUTHOR</h2>
+<p>PhotoRec 7.2, Data Recovery Utility, February 2024 <br/> Christophe GRENIER &lt;grenier@cgsecurity.org&gt; <br/> https://www.cgsecurity.org</p>

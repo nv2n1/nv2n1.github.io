@@ -7,193 +7,179 @@ url: "/docs/linux/man/7-vcl/"
 description: "VCL – Varnish Configuration Language"
 ---
 
-<p>VCL &#8211; Varnish Configuration Language</p>
-<h2>Description</h2>
-<p>The VCL language is a small domain-specific language designed to be used to describe request handling and document caching policies for Varnish Cache. When a new configuration is loaded, the varnishd management process translates the VCL code to C and compiles it to a shared object which is then loaded into the server process. This document focuses on the syntax of the VCL language. For a full description of syntax and semantics, with ample examples, please see the online documentation at <i><a rel="nofollow" href="https://www.varnish-cache.org/docs/">https://www.varnish-cache.org/docs/</a></i> . Starting with Varnish 4.0, each VCL file must start by declaring its version with a special &quot;vcl 4.0;&quot; marker at the top of the file.</p>
-<h3>Operators</h3>
-<p>The following operators are available in VCL:</p>
-<dl>
-<dt><code>=</code></dt>
-<dd>Assignment operator.</dd>
-<dt><code>==</code></dt>
-<dd>Comparison.</dd>
-<dt><code>~</code></dt>
-<dd>Match. Can either be used with regular expressions or ACLs.</dd>
-<dt><code>!</code></dt>
-<dd>Negation.</dd>
-<dt><code>&amp;&amp;</code></dt>
-<dd>Logical and.</dd>
-<dt><code>||</code></dt>
-<dd>Logical or.</dd></dl>
+<p>VCL - Varnish Configuration Language</p> <h2>DESCRIPTION</h2>
+<p>The VCL language is a small domain-specific language designed to be used to describe request handling and document caching policies for Varnish Cache.</p>
+<p>When a new configuration is loaded, the varnishd management process translates the VCL code to C and compiles it to a shared object which is then loaded into the server process.</p>
+<p>This document focuses on the syntax of the VCL language. For a full description of syntax and semantics, with ample examples, please see the online documentation at &lt;https://www.varnish-cache.org/docs/&gt; .</p>
+<p>Starting with Varnish 4.0, each VCL file must start by declaring its version with <b>vcl</b> <i>&lt;major&gt;.&lt;minor&gt;</i><b>;</b> marker at the top of the file. See more about this under Versioning below.</p> <h3>Identifiers</h3>
+<p>VCL language elements are generally written in ASCII.</p>
+<p>Identifiers start with an ASCII alphabetic character and continue with any combination of alphabetic or numerical character, <b>-</b> or <b>_</b>.</p>
+<p>To illustrate, <b>e1xam_p-le</b> is a valid identifier, <b>1try</b> and <b>a%remainder</b> are not.</p> <h3>Character Sets</h3>
+<p>While identifiers can only consist of this subset of ASCII, <b>strings</b> can contain any bytes except <i>NUL</i> (zero, 0), which marks the end of the string. The Varnish Configuration Language itself is not concerned with the character encoding of strings. VCL code handling strings in different character sets needs to track encodings itself. VMODs &lt;https://varnish-cache.org/docs/trunk/reference/vmod.html&gt; exist to help with such tasks (e.g. <b>iconv</b>).</p>
+<p>To illustrate, <b>&quot;🥬&quot;</b> is a valid <b>string</b> which, when interpreted as UTF-8, happens to represent code point <b>U+1F96C</b> (Leafy Green) but <b>🥬</b> is not a valid <i>identifier</i>.</p> <h3>Character Sets in HTTP</h3>
+<p>Not all valid strings in VCL are valid in HTTP elements other than the body (e.g. URLs and headers). For example, HTTP header field values can not contain control characters, see also the <b>validate_headers</b> <i>ref_param_feature</i>.</p> <h3>Operators</h3>
+<p>The following operators are available in VCL:</p> <dl> 
+<dt><b><b>=</b></b></dt> 
+<dd>Assignment operator.</dd> 
+<dt><b><b>+</b>, <b>-</b>, <b>*</b>, <b>/</b>, <b>%</b></b></dt> 
+<dd>Basic math on numerical values.</dd> 
+<dt><b><b>+=</b>, <b>-=</b>, <b>*=</b>, <b>/=</b></b></dt> 
+<dd>Assign and increment/decrement/multiply/divide operator. <p>For strings, <b>+=</b> appends.</p> </dd> 
+<dt><b><b>(</b>, <b>)</b></b></dt> 
+<dd>Evaluate separately.</dd> 
+<dt><b><b>==</b>, <b>!=</b>, <b>&lt;</b>, <b>&gt;</b>, <b>&lt;=</b>, <b>&gt;=</b></b></dt> 
+<dd>Comparisons</dd> 
+<dt><b><b>~</b>, <b>!~</b></b></dt> 
+<dd>Match / non-match. Can either be used with regular expressions or ACLs.</dd> 
+<dt><b><b>!</b></b></dt> 
+<dd>Negation.</dd> 
+<dt><b><b>&amp;&amp;</b> / <b>||</b></b></dt> 
+<dd>Logical and/or.</dd>
+</dl>
 <h3>Conditionals</h3>
-<p>VCL has <i>if</i> and <i>else</i> statements. Nested logic can be implemented with the <i>elseif</i> statement. (<i>elsif</i>/<i>elif</i>/<i>else if</i> is equivalent.) Note that are no loops or iterators of any kind in VCL.</p>
-<h3>Strings, booleans, time, duration and integers</h3>
-<p>These are the data types in Varnish. You can <i>set</i> or <i>unset</i> these. Example: </p>
-<pre>set req.http.User-Agent = &quot;unknown&quot;;
-unset req.http.Range;</pre>
-<h3>Strings</h3>
-<p>Basic strings are enclosed in double quotes (&quot; &#8230; &quot;), and may not contain newlines. Long strings are enclosed in {&quot; &#8230; &quot;}. They may contain any character including single double quotes (&quot;), newline and other control characters except for the NUL (0x00) character.</p>
-<h3>Booleans</h3>
-<p>Booleans can be either <i>true</i> or <i>false</i>.</p>
-<h3>Time</h3>
-<p>VCL has time. The function <i>now</i> returns a time. A duration can be added to a time to make another time. In string context they return a formatted string.</p>
-<h3>Durations</h3>
-<p>Durations are defined by a number and a designation. The number can be a real so 1.5w is allowed.</p>
-<dl>
-<dt><code>ms</code></dt>
-<dd>milliseconds</dd>
-<dt><code>s</code></dt>
-<dd>seconds</dd>
-<dt><code>m</code></dt>
-<dd>minutes</dd>
-<dt><code>h</code></dt>
-<dd>hours</dd>
-<dt><code>d</code></dt>
-<dd>days</dd>
-<dt><code>w</code></dt>
-<dd>weeks</dd>
-<dt><code>y</code></dt>
-<dd>years</dd></dl>
-<h3>Integers</h3>
-<p>Certain fields are integers, used as expected. In string context they return a string.</p>
-<h3>Real numbers</h3>
-<p>VCL understands real numbers. As with integers, when used in a string context they will return a string.</p>
-<h3>Regular Expressions</h3>
-<p>Varnish uses Perl-compatible regular expressions (PCRE). For a complete description please see the <a href="/docs/linux/man/3-pcre/">pcre</a>(3) man page. To send flags to the PCRE engine, such as to do case insensitive matching, add the flag within parens following a question mark, like this: </p>
+<p>VCL has <b>if</b> and <b>else</b> statements. Nested logic can be implemented with the <b>elseif</b> statement (<b>elsif</b>/<b>elif</b>/<b>else if</b> are equivalent).</p>
+<p>Note that there are no loops or iterators of any kind in VCL.</p> <h3>Variables</h3>
+<p>VCL does most of the work by examining, <b>set</b>'ing and <b>unset</b>'ing variables:</p> 
+<pre>if (req.url == &quot;/mistyped_url.html&quot;) {
+    set req.url = &quot;/correct_url.html&quot;;
+    unset req.http.cookie;
+}
+</pre>
+<p>There are obvious limitations to what can be done, for instance it makes no sense to <b>unset req.url;</b> - a request must have some kind of URL to be valid, and likewise trying to manipulate a backend response when there is none (yet) makes no sense. The VCL compiler will detect such errors.</p>
+<p>Variables have types. Most of them a STRINGS, and anything in VCL can be turned into a STRING, but some variables have types like <b>DURATION</b>, <b>IP</b> etc.</p>
+<p>When setting a such variables, the right hand side of the equal sign must have the correct variables type, you cannot assign a STRING to a variable of type NUMBER, even if the string is <b>&quot;42&quot;</b>.</p>
+<p>Explicit conversion functions are available in <i><a href="/docs/linux/man/3-vmod_std/">vmod_std</a>(3)</i>.</p>
+<p>For the complete album of VCL variables see: <i>vcl-var(7)</i>.</p> <h3>Strings</h3>
+<p>Basic strings are enclosed in double quotes <b>&quot;</b><i>...</i><b>&quot;</b>, and may not contain newlines. Long strings are enclosed in <b>{&quot;</b><i>...</i><b>&quot;}</b> or <b>&quot;&quot;&quot;</b><i>...</i><b>&quot;&quot;&quot;</b>. They may contain any character including single double quotes <b>&quot;</b>, newline and other control characters except for the <i>NUL</i> (0x00) character.</p> <h3>Booleans</h3>
+<p>Booleans can be either <b>true</b> or <b>false</b>. In addition, in a boolean context some data types will evaluate to <b>true</b> or <b>false</b> depending on their value.</p>
+<p>String types will evaluate to <b>false</b> if they are unset. This allows checks of the type <b>if (req.http.opthdr) {}</b> to test if a header exists, even if it is empty, whereas <b>if (req.http.opthdr == &quot;&quot;) {}</b> does not distinguish if the header does not exist or if it is empty.</p>
+<p>Backend types will evaluate to <b>false</b> if they don't have a backend assigned; integer types will evaluate to <b>false</b> if their value is zero; duration types will evaluate to <b>false</b> if their value is equal or less than zero.</p> <h3>Time</h3>
+<p>VCL has time. A duration can be added to a time to make another time. In string context they return a formatted string in RFC1123 format, e.g. <b>Sun, 06 Nov 1994 08:49:37 GMT</b>.</p>
+<p>The keyword <b>now</b> returns a notion of the current time, which is kept consistent during VCL subroutine invocations, so during the execution of a VCL state subroutine (<b>vcl_* {}</b>), including all user-defined subroutines being called, <b>now</b> always returns the same value.</p> <h3>Durations</h3>
+<p>Durations are defined by a number followed by a unit. The number can include a fractional part, e.g. <b>1.5s</b>. The supported units are:</p> <dl> 
+<dt><b><b>ms</b></b></dt> 
+<dd>milliseconds</dd> 
+<dt><b><b>s</b></b></dt> 
+<dd>seconds</dd> 
+<dt><b><b>m</b></b></dt> 
+<dd>minutes</dd> 
+<dt><b><b>h</b></b></dt> 
+<dd>hours</dd> 
+<dt><b><b>d</b></b></dt> 
+<dd>days</dd> 
+<dt><b><b>w</b></b></dt> 
+<dd>weeks</dd> 
+<dt><b><b>y</b></b></dt> 
+<dd>years</dd>
+</dl>
+<p>In string context they return a string with their value rounded to 3 decimal places and excluding the unit, e.g. <b>1.500</b>.</p> <h3>Integers</h3>
+<p>Certain fields are integers, used as expected. In string context they return a string, e.g. <b>1234</b>.</p> <h3>Real numbers</h3>
+<p>VCL understands real numbers. In string context they return a string with their value rounded to 3 decimal places, e.g. <b>3.142</b>.</p> <h3>Regular Expressions</h3>
+<p>Varnish uses Perl-compatible regular expressions (PCRE). For a complete description please see the <a href="/docs/linux/man/3-pcre/">pcre</a>(3) man page.</p>
+<p>To send flags to the PCRE engine, such as to do case-insensitive matching, add the flag within parens following a question mark, like this:</p> 
 <pre># If host is NOT example dot com..
-if (req.http.host !~ &quot;(?i)example.com$&quot;) {
- ...
-}</pre>
+if (req.http.host !~ &quot;(?i)example\.com$&quot;) {
+    ...
+}
+</pre>
 <h3>Include statement</h3>
-<p>To include a VCL file in another file use the include keyword: </p>
-<pre>include &quot;foo.vcl&quot;;</pre>
-<h3>Import statement</h3>
-<p>The <i>import</i> statement is used to load Varnish Modules (VMODs.) Example: </p>
+<p>To include a VCL file in another file use the <b>include</b> keyword:</p> 
+<pre>include &quot;foo.vcl&quot;;
+</pre>
+<p>The included file can be specified as follows:</p> <ul> <li>If the path starts with '/', it is an absolute path.</li> <li>If the path starts with './', it is relative to the including VCL file.</li> <li>Otherwise, it is a relative path searched in one of the <b>vcl_path</b> directories.</li>
+</ul><p>Optionally, the <b>include</b> keyword can take a <b>+glob</b> flag to include all files matching a glob pattern:</p> 
+<pre>include +glob &quot;/etc/varnish/example.org/*.vcl&quot;;
+</pre>
+<p>Note that the <b>+glob</b> option can only be used with absolute paths and relative paths starting with './', which means that <b>+glob</b> includes cannot be searched in <b>vcl_path</b> directories.</p> <h3>Import statement</h3>
+<p>The <b>import</b> statement is used to load Varnish Modules (VMODs.)</p>
+<p>Example:</p> 
 <pre>import std;
 sub vcl_recv {
- std.log(&quot;foo&quot;);
-}</pre>
+    std.log(&quot;foo&quot;);
+}
+</pre>
 <h3>Comments</h3>
-<p>Single lines of VCL can be commented out using // or #. Multi-line blocks can be commented out with /* block /*. Example: </p>
+<p>Single lines of VCL can be commented out using <b>//</b> or <b>#</b>. Multi-line blocks can be commented out with <b>/*</b><i>block</i><b>*/</b>.</p>
+<p>Example:</p> 
 <pre>sub vcl_recv {
- // Single line of out-commented VCL.
- # Another way of commenting out a single line.
- /*
- Multi-line block of commented-out VCL.
- */
-}</pre>
-<h3>Backend definition</h3>
-<p>A backend declaration creates and initialises a named backend object. A declaration start with the keyword <i>backend</i> followed by the name of the backend. The actual declaration is in curly brackets, in a key/value fashion.: </p>
-<pre><code>backend name {
-    .attribute = &quot;value&quot;;
-}</code></pre>
-<p> The only mandatory attribute is <i>host</i>. The attributes will inherit their defaults from the global parameters. The following attributes are available:</p>
-<dl>
-<dt><code>host (mandatory)</code></dt>
-<dd>The host to be used. IP address or a hostname that resolves to a single IP address.</dd>
-<dt><code>port</code></dt>
-<dd>The port on the backend that Varnish should connect to.</dd>
-<dt><code>host_header</code></dt>
-<dd>A host header to add.</dd>
-<dt><code>connect_timeout</code></dt>
-<dd>Timeout for connections.</dd>
-<dt><code>first_byte_timeout</code></dt>
-<dd>Timeout for first byte.</dd>
-<dt><code>between_bytes_timeout</code></dt>
-<dd>Timeout between bytes.</dd>
-<dt><code>probe</code></dt>
-<dd>Attach a probe to the backend. See Probes.</dd>
-<dt><code>max_connections</code></dt>
-<dd>Maximum number of open connections towards this backend. If Varnish reaches the maximum Varnish it will start failing connections. Backends can be used with <i>directors</i>. Please see the <a href="/docs/linux/man/3-vmod_directors/">vmod_directors</a>(3) man page for more information.</dd></dl>
-<h3>Probes</h3>
-<p>Probes will query the backend for status on a regular basis and mark the backend as down it they fail. A probe is defined as this:: probe name {<br/>
-    .attribute = &quot;value&quot;;<br/>
-} There are no mandatory options. These are the options you can set:</p>
-<dl>
-<dt><code>url</code></dt>
-<dd>The URL to query. Defaults to &quot;/&quot;.</dd>
-<dt><code>request</code></dt>
-<dd>Specify a full HTTP request using multiple strings. .request will have rn automatically inserted after every string. If specified,</dd>
-<dt><code>expected_response</code></dt>
-<dd>The expected HTTP response code. Defaults to 200.</dd>
-<dt><code>timeout</code></dt>
-<dd>The timeout for the probe. Default is 2s.</dd>
-<dt><code>interval</code></dt>
-<dd>How often the probe is run. Default is 5s.</dd>
-<dt><code>initial</code></dt>
-<dd>How many of the polls in .window are considered good when Varnish starts. Defaults to the value of threshold &#8211; 1. In this case, the backend starts as sick and requires one single poll to be considered healthy.</dd>
-<dt><code>window</code></dt>
-<dd>How many of the latest polls we examine to determine backend health. Defaults to 8.</dd>
-<dt><code>threshold</code></dt>
-<dd>How many of the polls in .window must have succeeded for us to consider the backend healthy. Defaults to 3.</dd></dl>
-<h3>Access Control List (ACL)</h3>
-<p>An Access Control List (ACL) declaration creates and initialises a named access control list which can later be used to match client addresses: </p>
+    // Single line of out-commented VCL.
+    # Another way of commenting out a single line.
+    /*
+        Multi-line block of commented-out VCL.
+    */
+}
+</pre>
+<h3>Backends and health probes</h3>
+<p>Please see <i>vcl-backend(7)</i> and <i>vcl-probe(7)</i></p> <h3>Access Control List (ACL)</h3>
+<p>An Access Control List (ACL) declaration creates and initialises a named access control list which can later be used to match client addresses:</p> 
 <pre>acl localnetwork {
- &quot;localhost&quot;; # myself
- &quot;192.0.2.0&quot;/24; # and everyone on the local network
- ! &quot;192.0.2.23&quot;; # except for the dial-in router
-}</pre>
-<p>If an ACL entry specifies a host name which Varnish is unable to resolve, it will match any address it is compared to. Consequently, if it is preceded by a negation mark, it will reject any address it is compared to, which may not be what you intended. If the entry is enclosed in parentheses, however, it will simply be ignored. To match an IP address against an ACL, simply use the match operator: if (client.ip ~localnetwork) {<br/>
-    return (pipe);<br/>
-}</p>
-<p>VCL objects A VCL object can be made with the <i>new</i> keyword. Example: </p>
+    &quot;localhost&quot;;    # myself
+    &quot;192.0.2.0&quot;/24; # and everyone on the local network
+    ! &quot;192.0.2.23&quot;; # except for the dial-in router
+}
+</pre>
+<p>If an ACL entry specifies a host name which Varnish is unable to resolve, it will match any address it is compared to. Consequently, if it is preceded by a negation mark, it will reject any address it is compared to, which may not be what you intended. If the entry is enclosed in parentheses, however, it will simply be ignored if the host name cannot be resolved.</p>
+<p>To match an IP address against an ACL, simply use the match operator:</p> 
+<pre>if (client.ip ~ localnetwork) {
+    return (pipe);
+}
+</pre>
+<p>ACLs have feature flags which can be set or cleared for each ACL individually:</p> <ul> <li><i>+log</i> - Emit a <i>Acl</i> record in VSL to tell if a match was found or not.</li> <li><i>+table</i> - Implement the ACL with a table instead of compiled code. This runs a little bit slower, but compiles large ACLs much faster.</li> <li><i>-pedantic</i> - Allow masks to cover non-zero host-bits. This allows the following to work:</li>
+</ul> 
+<pre>acl foo -pedantic +log {
+    &quot;firewall.example.com&quot; / 24;
+}
+</pre>
+<p>However, if the name resolves to both IPv4 and IPv6 you will still get an error.</p>
+<dl> 
+<dt>•</dt> 
+<dd><i>+fold</i> - Fold ACL supernets and adjacent networks. <p>With this parameter set to on, ACLs are optimized in that subnets contained in other entries are skipped (e.g. if 1.2.3.0/24 is part of the ACL, an entry for 1.2.3.128/25 will not be added) and adjacent entries get folded (e.g. if both 1.2.3.0/25 and 1.2.3.128/25 are added, they will be folded to 1.2.3.0/24).</p> <p>Skip and fold operations on VCL entries are output as warnings during VCL compilation as entries from the VCL are processed in order.</p> <p>Logging under the <b>VCL_acl</b> tag can change with this parameter enabled: Matches on skipped subnet entries are now logged as matches on the respective supernet entry. Matches on folded entries are logged with a shorter netmask which might not be contained in the original ACL as defined in VCL. Such log entries are marked by <b>fixed: folded</b>.</p> <p>Negated ACL entries are never folded.</p> </dd>
+</dl><h3>VCL objects</h3>
+<p>A VCL object can be instantiated with the <b>new</b> keyword:</p> 
 <pre>sub vcl_init {
- new b = directors.round_robin()
- b.add_backend(node1);
-}</pre>
-<h3>Subroutines</h3>
-<p>A subroutine is used to group code for legibility or reusability: </p>
-<pre><code>sub pipe_if_local
-{
-    if (client.ip ~localnetwork) {
+    new b = directors.round_robin();
+    b.add_backend(node1);
+}
+</pre>
+<p>The object name (<b>b</b> in the example) needs to be a valid <i>Identifier</i> <i>&lt;Identifiers&gt;</i>.</p>
+<p>This is only available in <b>vcl_init</b>.</p> <h3>Subroutines</h3>
+<p>A subroutine is used to group code for legibility or reusability:</p> 
+<pre>sub pipe_if_local {
+    if (client.ip ~ localnetwork) {
         return (pipe);
     }
-}</code></pre>
-<p> Subroutines in VCL do not take arguments, nor do they return values. The built in subroutines all have names beginning with vcl_, which is reserved. To call a subroutine, use the call keyword followed by the subroutine&#8217;s name: </p>
+}
+</pre>
+<p>Subroutines in VCL do not take arguments, nor do they return values. The built in subroutines all have names beginning with <b>vcl_</b>, which is reserved.</p>
+<p>To call a subroutine, use the <b>call</b> keyword followed by the subroutine's name:</p> 
 <pre>sub vcl_recv {
- call pipe_if_local;
-}</pre>
+    call pipe_if_local;
+}
+</pre>
 <h3>Return statements</h3>
-<p>The ongoing vcl_* subroutine execution ends when a return(<i>action</i>) statement is made. The <i>action</i> specifies how execution should proceed. The context defines which actions are available.</p>
+<p>The ongoing <b>vcl_*</b> subroutine execution ends when a <b>return(</b><i>&lt;action&gt;</i><b>)</b> statement is made.</p>
+<p>The <i>&lt;action&gt;</i> specifies how execution should proceed. The context defines which actions are available.</p>
+<p>It is possible to exit a subroutine that is not part of the built-in ones using a simple <b>return</b> statement without specifying an action. It exits the subroutine without transitioning to a different state:</p> 
+<pre>sub filter_cookies {
+    if (!req.http.cookie) {
+        return;
+    }
+    # complex cookie filtering
+}
+</pre>
 <h3>Multiple subroutines</h3>
-<p>If multiple subroutines with the name of one of the built-in ones are defined, they are concatenated in the order in which they appear in the source. The built-in VCL distributed with Varnish will be implicitly concatenated when the VCL is compiled.</p>
-<h3>Variables</h3>
-<p>In VCL you have access to certain variable objects. These contain requests and responses currently being worked on. What variables are available depends on context.</p>
-<h3>bereq</h3>
-<p>bereq Type: HTTP Readable from: backend The entire backend request HTTP data structure bereq.backend Type: BACKEND Readable from: vcl_pipe, backend Writable from: vcl_pipe, backend bereq.between_bytes_timeout Type: DURATION Readable from: backend Writable from: backend The time in seconds to wait between each received byte from the backend. Not available in pipe mode. bereq.connect_timeout Type: DURATION Readable from: vcl_pipe, backend Writable from: vcl_pipe, backend The time in seconds to wait for a backend connection. bereq.first_byte_timeout Type: DURATION Readable from: backend Writable from: backend The time in seconds to wait for the first byte from the backend. Not available in pipe mode. bereq.http. Type: HEADER Readable from: vcl_pipe, backend Writable from: vcl_pipe, backend The corresponding HTTP header. bereq.method Type: STRING Readable from: vcl_pipe, backend Writable from: vcl_pipe, backend The request type (e.g. &quot;GET&quot;, &quot;HEAD&quot;). bereq.proto Type: STRING Readable from: vcl_pipe, backend Writable from: vcl_pipe, backend The HTTP protocol version used to talk to the server. bereq.retries Type: INT Readable from: backend A count of how many times this request has been retried. bereq.uncacheable Type: BOOL Readable from: backend Indicates whether this request is uncacheable due to a pass in the client side or a hit on an existing uncacheable object (aka hit-for-pass). bereq.url Type: STRING Readable from: vcl_pipe, backend Writable from: vcl_pipe, backend The requested URL. bereq.xid Type: STRING Readable from: backend Unique ID of this request.</p>
-<h3>beresp</h3>
-<p>beresp Type: HTTP Readable from: vcl_backend_response, vcl_backend_error The entire backend response HTTP data structure beresp.backend.ip Type: IP Readable from: vcl_backend_response, vcl_backend_error IP of the backend this response was fetched from. beresp.backend.name Type: STRING Readable from: vcl_backend_response, vcl_backend_error Name of the backend this response was fetched from. beresp.do_esi Type: BOOL Readable from: vcl_backend_response, vcl_backend_error Writable from: vcl_backend_response, vcl_backend_error Boolean. ESI-process the object after fetching it. Defaults to false. Set it to true to parse the object for ESI directives. Will only be honored if req.esi is true. beresp.do_gunzip Type: BOOL Readable from: vcl_backend_response, vcl_backend_error Writable from: vcl_backend_response, vcl_backend_error Boolean. Unzip the object before storing it in the cache. Defaults to false. beresp.do_gzip Type: BOOL Readable from: vcl_backend_response, vcl_backend_error Writable from: vcl_backend_response, vcl_backend_error Boolean. Gzip the object before storing it. Defaults to false. When http_gzip_support is on Varnish will request already compressed content from the backend and as such compression in Varnish is not needed. beresp.do_stream Type: BOOL Readable from: vcl_backend_response, vcl_backend_error Writable from: vcl_backend_response, vcl_backend_error Deliver the object to the client directly without fetching the whole object into varnish. If this request is pass&#8217;ed it will not be stored in memory. beresp.grace Type: DURATION Readable from: vcl_backend_response, vcl_backend_error Writable from: vcl_backend_response, vcl_backend_error Set to a period to enable grace. beresp.http. Type: HEADER Readable from: vcl_backend_response, vcl_backend_error Writable from: vcl_backend_response, vcl_backend_error The corresponding HTTP header. beresp.keep Type: DURATION Readable from: vcl_backend_response, vcl_backend_error Writable from: vcl_backend_response, vcl_backend_error Set to a period to enable conditional backend requests. The keep time is cache lifetime in addition to the ttl. Objects with ttl expired but with keep time left may be used to issue conditional (If-Modified-Since / If-None-Match) requests to the backend to refresh them. beresp.proto Type: STRING Readable from: vcl_backend_response, vcl_backend_error Writable from: vcl_backend_response, vcl_backend_error The HTTP protocol version used the backend replied with. beresp.reason Type: STRING Readable from: vcl_backend_response, vcl_backend_error Writable from: vcl_backend_response, vcl_backend_error The HTTP status message returned by the server. beresp.status Type: INT Readable from: vcl_backend_response, vcl_backend_error Writable from: vcl_backend_response, vcl_backend_error The HTTP status code returned by the server. beresp.storage_hint Type: STRING Readable from: vcl_backend_response, vcl_backend_error Writable from: vcl_backend_response, vcl_backend_error Hint to Varnish that you want to save this object to a particular storage backend. beresp.ttl Type: DURATION Readable from: vcl_backend_response, vcl_backend_error Writable from: vcl_backend_response, vcl_backend_error The object&#8217;s remaining time to live, in seconds. beresp.ttl is writable. beresp.uncacheable Type: BOOL Readable from: vcl_backend_response, vcl_backend_error Writable from: vcl_backend_response, vcl_backend_error Inherited from bereq.uncacheable, see there. Setting this variable makes the object uncacheable, which may get stored as a hit-for-pass object in the cache. Clearing the variable has no effect and will log the warning &quot;Ignoring attempt to reset beresp.uncacheable&quot;.</p>
-<h3>client</h3>
-<p>client.identity Type: STRING Readable from: client Writable from: client Identification of the client, used to load balance in the client director. client.ip Type: IP Readable from: client The client&#8217;s IP address.</p>
-<h3>now</h3>
-<p>now Type: TIME Readable from: vcl_all The current time, in seconds since the epoch. When used in string context it returns a formatted string.</p>
-<h3>obj</h3>
-<p>obj.grace Type: DURATION Readable from: vcl_hit The object&#8217;s remaining grace period in seconds. obj.hits Type: INT Readable from: vcl_hit, vcl_deliver The count of cache-hits on this object. A value of 0 indicates a cache miss. obj.http. Type: HEADER Readable from: vcl_hit The corresponding HTTP header. obj.keep Type: DURATION Readable from: vcl_hit The object&#8217;s remaining keep period in seconds. obj.proto Type: STRING Readable from: vcl_hit The HTTP protocol version used when the object was retrieved. obj.reason Type: STRING Readable from: vcl_hit The HTTP status message returned by the server. obj.status Type: INT Readable from: vcl_hit The HTTP status code returned by the server. obj.ttl Type: DURATION Readable from: vcl_hit The object&#8217;s remaining time to live, in seconds. obj.uncacheable Type: BOOL Readable from: vcl_deliver Whether the object is uncacheable (pass or hit-for-pass).</p>
-<h3>req</h3>
-<p>req Type: HTTP Readable from: client The entire request HTTP data structure req.backend_hint Type: BACKEND Readable from: client Writable from: client Set bereq.backend to this if we attempt to fetch. req.can_gzip Type: BOOL Readable from: client Does the client accept the gzip transfer encoding. req.esi Type: BOOL Readable from: client Writable from: client Boolean. Set to false to disable ESI processing regardless of any value in beresp.do_esi. Defaults to true. This variable is subject to change in future versions, you should avoid using it. req.esi_level Type: INT Readable from: client A count of how many levels of ESI requests we&#8217;re currently at. req.hash_always_miss Type: BOOL Readable from: vcl_recv Writable from: vcl_recv Force a cache miss for this request. If set to true Varnish will disregard any existing objects and always (re)fetch from the backend. req.hash_ignore_busy Type: BOOL Readable from: vcl_recv Writable from: vcl_recv Ignore any busy object during cache lookup. You would want to do this if you have two server looking up content from each other to avoid potential deadlocks. req.http. Type: HEADER Readable from: client Writable from: client The corresponding HTTP header. req.method Type: STRING Readable from: client Writable from: client The request type (e.g. &quot;GET&quot;, &quot;HEAD&quot;). req.proto Type: STRING Readable from: client Writable from: client The HTTP protocol version used by the client. req.restarts Type: INT Readable from: client A count of how many times this request has been restarted. req.ttl Type: DURATION Readable from: client Writable from: client req.url Type: STRING Readable from: client Writable from: client The requested URL. req.xid Type: STRING Readable from: client Unique ID of this request.</p>
-<h3>resp</h3>
-<p>resp Type: HTTP Readable from: vcl_deliver, vcl_synth The entire response HTTP data structure resp.http. Type: HEADER Readable from: vcl_deliver, vcl_synth Writable from: vcl_deliver, vcl_synth The corresponding HTTP header. resp.proto Type: STRING Readable from: vcl_deliver, vcl_synth Writable from: vcl_deliver, vcl_synth The HTTP protocol version to use for the response. resp.reason Type: STRING Readable from: vcl_deliver, vcl_synth Writable from: vcl_deliver, vcl_synth The HTTP status message that will be returned. resp.status Type: INT Readable from: vcl_deliver, vcl_synth Writable from: vcl_deliver, vcl_synth The HTTP status code that will be returned.</p>
-<h3>server</h3>
-<p>server.hostname Type: STRING Readable from: vcl_all The host name of the server. server.identity Type: STRING Readable from: vcl_all The identity of the server, as set by the -i parameter. If the -i parameter is not passed to varnishd, server.identity will be set to the name of the instance, as specified by the -n parameter. server.ip Type: IP Readable from: client The IP address of the socket on which the client connection was received.</p>
-<h3>storage</h3>
-<p>storage.&lt;name&gt;.free_space Type: BYTES Readable from: client, backend Free space available in the named stevedore. Only available for the malloc stevedore. storage.&lt;name&gt;.used_space Type: BYTES Readable from: client, backend Used space in the named stevedore. Only available for the malloc stevedore. storage.&lt;name&gt;.happy Type: BOOL Readable from: client, backend Health status for the named stevedore. Not available in any of the current stevedores.</p>
-<h3>Functions</h3>
-<p>The following built-in functions are available:</p>
-<dl>
-<dt><code>ban(expression)</code></dt>
-<dd>Invalidates all objects in cache that match the expression with the ban mechanism.</dd>
-<dt><code>call(subroutine)</code></dt>
-<dd>Run a VCL subroutine within the current scope.</dd>
-<dt><code>hash_data(input)</code></dt>
-<dd>Adds an input to the hash input. In the built-in VCL hash_data() is called on the host and URL of the <i>request</i>. Available in vcl_hash.</dd>
-<dt><code>new()</code></dt>
-<dd>Instanciate a new VCL object. Available in vcl_init.</dd>
-<dt><code>return()</code></dt>
-<dd>End execution of the current VCL subroutine, and continue to the next step in the request handling state machine.</dd>
-<dt><code>rollback()</code></dt>
-<dd>Restore <i>req</i> HTTP headers to their original state. This function is deprecated. Use std.rollback() instead.</dd>
-<dt><code>synthetic(STRING)</code></dt>
-<dd>Prepare a synthetic response body containing the STRING. Available in vcl_synth and vcl_backend_error.</dd>
-<dt><code>regsub(str, regex, sub)</code></dt>
-<dd>Returns a copy of str with the first occurrence of the regular expression regex replaced with sub. Within sub, 
-</dd></dl>
+<p>If multiple subroutines with the name of one of the built-in ones are defined, they are concatenated in the order in which they appear in the source.</p>
+<p>The built-in VCL distributed with Varnish will be implicitly concatenated when the VCL is compiled.</p> <h3>Functions</h3>
+<p>The following built-in functions are available:</p> <h3>ban(STRING)</h3> <p>Deprecated. See <i>std.ban()</i>.</p><p>The <b>ban()</b> function is identical to <i>std.ban()</i>, but does not provide error reporting.</p>
+<h3>hash_data(input)</h3> <p>Adds an input to the hash input. In the built-in VCL <b>hash_data()</b> is called on the host and URL of the request. Available in <b>vcl_hash</b>.</p><h3>synthetic(STRING)</h3> <p>Prepare a synthetic response body containing the <i>STRING</i>. Available in <b>vcl_synth</b> and <b>vcl_backend_error</b>.</p><p>Identical to <b>set resp.body</b> / <b>set beresp.body</b>.</p>
+<h3>regsub(str, regex, sub)</h3> <p>Returns a copy of <i>str</i> with the first occurrence of the regular expression <i>regex</i> replaced with <i>sub</i>. Within <i>sub</i>, <b>\0</b> (which can also be spelled <b>\&amp;</b>) is replaced with the entire matched string, and <b>\</b><i>n</i> is replaced with the contents of subgroup <i>n</i> in the matched string.</p><h3>regsuball(str, regex, sub)</h3> <p>As <b>regsub()</b>, but this replaces all occurrences.</p><p>For converting or casting VCL values between data types use the functions available in the std VMOD.</p> <h2>Versioning</h2>
+<p>Multiple versions of the VCL syntax can coexist within certain constraints.</p>
+<p>The VCL syntax version at the start of VCL file specified with <b>-f</b> sets the hard limit that cannot be exceeded anywhere, and it selects the appropriate version of the builtin VCL.</p>
+<p>That means that you can never include <b>vcl 9.1;</b> from <b>vcl 8.7;</b>, but the opposite <i>may</i> be possible, to the extent the compiler supports it.</p>
+<p>Files pulled in via <b>include</b> do not need to have a <b>vcl</b> <i>X.Y</i><b>;</b> but it may be a good idea to do it anyway, to not have surprises in the future. The syntax version set in an included file only applies to that file and any files it includes - unless these set their own VCL syntax version.</p>
+<p>The version of Varnish this file belongs to supports syntax 4.0 and 4.1.</p> <h2>EXAMPLES</h2>
+<p>For examples, please see the online documentation.</p> <h2>SEE ALSO</h2> <ul> <li><i><a href="/docs/linux/man/1-varnishd/">varnishd</a>(1)</i></li> <li><i>vcl-backend(7)</i></li> <li><i>vcl-probe(7)</i></li> <li><i>vcl-step(7)</i></li> <li><i>vcl-var(7)</i></li> <li><i><a href="/docs/linux/man/3-vmod_directors/">vmod_directors</a>(3)</i></li> <li><i><a href="/docs/linux/man/3-vmod_std/">vmod_std</a>(3)</i></li>
+</ul><h2>HISTORY</h2>
+<p>VCL was developed by Poul-Henning Kamp in cooperation with Verdens Gang AS, Redpill Linpro and Varnish Software. This manual page is written by Per Buer, Poul-Henning Kamp, Martin Blix Grydeland, Kristian Lyngstøl, Lasse Karstensen and others.</p> <h2>COPYRIGHT</h2>
+<p>This document is licensed under the same license as Varnish itself. See LICENSE for details.</p> <ul> <li>Copyright (c) 2006 Verdens Gang AS</li> <li>Copyright (c) 2006-2015 Varnish Software AS</li>
+</ul>

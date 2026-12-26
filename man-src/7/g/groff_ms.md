@@ -8,847 +8,415 @@ url: "/docs/linux/man/7-groff_ms/"
 description: "groff_ms – GNU roff manuscript macro package for formatting documents"
 ---
 
-<p>groff_ms &#8211; GNU roff manuscript macro package for formatting documents </p>
+<p>groff_ms - GNU <i>roff</i> manuscript macro package for formatting documents</p> <h2>Synopsis</h2>
+<table> <tr> <td><code>groff -ms</code></td> <td>[<i>option </i>...] [<i>file </i>...]</td> </tr>
+</table><table> <tr> <td><code>groff -m ms</code></td> <td>[<i>option </i>...] [<i>file </i>...]</td> </tr>
+</table><h2>Description</h2>
+<p>The GNU implementation of the <i>ms</i> macro package is part of the <i>groff</i> document formatting system. The <i>ms</i> package is suitable for the composition of letters, memoranda, reports, and books.</p>
+<p>These <i>groff</i> macros support cover page and table of contents generation, automatically numbered headings, several paragraph styles, a variety of text styling options, footnotes, and multi-column page layouts. <i>ms</i> supports the <i><a href="/docs/linux/man/1-tbl/">tbl</a></i>(1), <i><a href="/docs/linux/man/1-eqn/">eqn</a></i>(1), <i><a href="/docs/linux/man/1-pic/">pic</a></i>(1), and <i><a href="/docs/linux/man/1-refer/">refer</a></i>(1) preprocessors for inclusion of tables, mathematical equations, diagrams, and consistently formatted bibliographic citations.</p>
+<p><i>groff ms</i> is mostly compatible with the documented interface and behavior of AT&amp;T Unix Version 7 <i>ms</i>. It recreates most extensions from 4.2BSD (Berkeley) and Research Tenth Edition Unix.</p> <h2>Document structure</h2>
+<p>The <i>ms</i> macro package expects a certain amount of structure: a well-formed document contains at least one paragraphing or heading macro call. To compose a simple document from scratch, begin it by calling <b>LP</b> or <b>PP</b>. Organize longer documents as follows.</p>
+<dl> 
+<dt><b>Document type</b></dt> 
+<dd>Calling the <b>RP</b> macro at the beginning of your document puts the document description (see below) on a cover page. Otherwise, <i>ms</i> places this information on the first page, followed immediately by the body text. Some document types found in other <i>ms</i> implementations are specific to AT&amp;T or Berkeley, and are not supported in <i>groff ms</i>.</dd> 
+<dt><b>Format and layout</b></dt> 
+<dd>By setting registers and strings, you can configure your document's typeface, margins, spacing, headers and footers, and footnote arrangement. See subsection “Document control settings” below.</dd> 
+<dt><b>Document description</b></dt> 
+<dd>A document description consists of any of: a title, one or more authors' names and affiliated institutions, an abstract, and a date or other identifier. See subsection “Document description macros” below.</dd> 
+<dt><b>Body text</b></dt> 
+<dd>The main matter of your document follows its description (if any). <i>ms</i> supports highly structured text consisting of paragraphs interspersed with multi-level headings (chapters, sections, subsections, and so forth) and augmented by lists, footnotes, tables, diagrams, and similar material. The preponderance of subsections below covers these matters.</dd> 
+<dt><b>Table of contents</b></dt> 
+<dd>Macros enable the collection of entries for a table of contents (or index) as the material they discuss appears in the document. A macro call at the end of the document emits the collected entries. This material necessarily follows the rest of the text since GNU <i>troff</i> is a single-pass formatter; it cannot determine the page number of a division of the text until it has been set and output. Since <i>ms</i> output was designed for the production of hard copy, the traditional procedure was to manually relocate the pages containing the table of contents between the cover page and the body text. Today, page resequencing is more often done in the digital domain. An index works similarly, but because it typically needs to be sorted after collection, its preparation requires separate processing.</dd>
+</dl> <h3>Document control settings</h3>
+<p>The following tables list the document control registers, strings, and special characters. For any parameter whose default is unsatisfactory, define it before calling any <i>ms</i> macro other than <b>RP</b>.</p>
 
-<p> [<i>option</i> ...] [<i>input-file</i> ...] [<i>option</i> ...] [<i>input-file</i> ...]  </p>
-<h2>DESCRIPTION</h2>
-<p> This manual page describes the GNU version of the <i>ms</i> macros, part of the <i>groff</i> typesetting system. The <i>ms</i> macros are mostly compatible with the documented behavior of the 4.3 BSD Unix <i>ms</i> macros (see <i>Differences from troff ms</i> below for details). The <i>ms</i> macros are suitable for reports, letters, books, and technical documentation.  </p>
-<h2>USAGE</h2>
-<p> The <i>ms</i> macro package expects files to have a certain amount of structure. The simplest documents can begin with a paragraph macro and consist of text separated by paragraph macros or even blank lines. Longer documents have a structure as follows: </p>
-<dl>
-<dt><code>Document type</code></dt>
-<dd> <p> If you use the <code>RP</code> (report) macro at the beginning of the document, <i>groff</i> prints the cover page information on its own page; otherwise it prints the information on the first page with your document text immediately following. Other document formats found in AT&amp;T <i>troff</i> are specific to AT&amp;T or Berkeley, and are not supported in <i>groff ms</i>. </p>
- </dd>
-<dt><code>Format and layout</code></dt>
-<dd> <p> By setting number registers, you can change your document&#8217;s margins, spacing, headers and footers, footnotes, and the base point size for the text. See <i>Document control registers</i> below for more details. </p>
- </dd>
-<dt><code>Cover page</code></dt>
-<dd> <p> A cover page consists of a title, and optionally the author&#8217;s name and institution, an abstract, and the date. See <i>Cover page macros</i> below for more details. </p>
- </dd>
-<dt><code>Body</code></dt>
-<dd> <p> Following the cover page is your document. It consists of paragraphs, headings, and lists. </p>
- </dd>
-<dt><code>Table of contents</code></dt>
-<dd> <p> Longer documents usually include a table of contents, which you can add by placing the <code>TC</code> macro at the end of your document. </p>
- </dd></dl>
-<h3>Document control registers</h3>
-<p> The following table lists the document control number registers. For the sake of consistency, set registers related to margins at the beginning of your document, or just after the <code>RP</code> macro. </p>
-<p> <code>Margin settings</code> </p>
-<dl>
-<dd> <table>
-<tr VALIGN=top>
-<td><code>Reg.</code></td>
-<td><code>Definition</code></td>
-<td><code>Effective</code></td>
-<td><code>Default</code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td><hr />
-</td>
-</tr>
-<tr VALIGN=top>
-<td>PO</td>
-<td>Page offset (left margin)</td>
-<td>next page</td>
-<td>1i
-</td>
-</tr>
-<tr VALIGN=top>
-<td>LL</td>
-<td>Line length</td>
-<td>next paragraph</td>
-<td>6i
-</td>
-</tr>
-<tr VALIGN=top>
-<td>LT</td>
-<td>Header/footer length</td>
-<td>next paragraph</td>
-<td>6i
-</td>
-</tr>
-<tr VALIGN=top>
-<td>HM</td>
-<td>Top (header) margin</td>
-<td>next page</td>
-<td>1i
-</td>
-</tr>
-<tr VALIGN=top>
-<td>FM</td>
-<td>Bottom (footer) margin</td>
-<td>next page</td>
-<td>1i
-</td>
-</tr>
-<tr VALIGN=top>
-<td><hr />
-</td>
-</tr>
+<table> <tr> <td colspan="4" style="text-align: center;"><b>Margin settings</b></td> </tr> <tr style="border-bottom-style: solid;"> <td style="text-align: center;"><b>Parameter</b></td> <td style="text-align: center;"><b>Definition</b></td> <td style="text-align: center;"><b>Effective</b></td> <td style="text-align: center;"><b>Default</b></td> </tr> <tr> <td>\n[PO]</td> <td>Page offset (left margin)</td> <td>next page</td> <td>1i (0)</td> </tr> <tr> <td>\n[LL]</td> <td>Line length</td> <td>next paragraph</td> <td>6.5i (65n)</td> </tr> <tr> <td>\n[LT]</td> <td>Title line length</td> <td>next paragraph</td> <td>6.5i (65n)</td> </tr> <tr> <td>\n[HM]</td> <td>Top (header) margin</td> <td>next page</td> <td>1i</td> </tr> <tr style="border-bottom-style: solid;"> <td>\n[FM]</td> <td>Bottom (footer) margin</td> <td>next page</td> <td>1i</td> </tr>
 </table>
- </dd></dl>
-<p> <code>Text settings</code> </p>
-<dl>
-<dd> <table>
-<tr VALIGN=top>
-<td><code>Reg.</code></td>
-<td><code>Definition</code></td>
-<td><code>Effective</code></td>
-<td><code>Default</code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td><hr />
-</td>
-</tr>
-<tr VALIGN=top>
-<td>PS</td>
-<td> Point size </td>
-<td>next paragraph</td>
-<td>10p
-</td>
-</tr>
-<tr VALIGN=top>
-<td>VS</td>
-<td> Line spacing (leading) </td>
-<td>next paragraph</td>
-<td>12p
-</td>
-</tr>
-<tr VALIGN=top>
-<td>PSINCR</td>
-<td> Point size increment for section headings of increasing importance </td>
-<td>next heading</td>
-<td>1p
-</td>
-</tr>
-<tr VALIGN=top>
-<td>GROWPS</td>
-<td> Heading level beyond which PSINCR is ignored </td>
-<td>next heading</td>
-<td>0
-</td>
-</tr>
-<tr VALIGN=top>
-<td><hr />
-</td>
-</tr>
+
+<table> <tr> <td colspan="4" style="text-align: center;"><b>Titles (headers, footers)</b></td> </tr> <tr style="border-bottom-style: solid;"> <td style="text-align: center;"><b>Parameter</b></td> <td style="text-align: center;"><b>Definition</b></td> <td style="text-align: center;"><b>Effective</b></td> <td style="text-align: center;"><b>Default</b></td> </tr> <tr> <td>\*[LH]</td> <td>Left header text</td> <td>next header</td> <td><i>empty</i></td> </tr> <tr> <td>\*[CH]</td> <td>Center header text</td> <td>next header</td> <td>-\n[%]-</td> </tr> <tr> <td>\*[RH]</td> <td>Right header text</td> <td>next header</td> <td><i>empty</i></td> </tr> <tr> <td>\*[LF]</td> <td>Left footer text</td> <td>next footer</td> <td><i>empty</i></td> </tr> <tr> <td>\*[CF]</td> <td>Center footer text</td> <td>next footer</td> <td><i>empty</i></td> </tr> <tr style="border-bottom-style: solid;"> <td>\*[RF]</td> <td>Right footer text</td> <td>next footer</td> <td><i>empty</i></td> </tr>
 </table>
- </dd></dl>
-<p> <code>Paragraph settings</code> </p>
-<dl>
-<dd> <table>
-<tr VALIGN=top>
-<td><code>Reg.</code></td>
-<td><code>Definition</code></td>
-<td><code>Effective</code></td>
-<td><code>Default</code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td><hr />
-</td>
-</tr>
-<tr VALIGN=top>
-<td>PI</td>
-<td> Initial indent </td>
-<td>next paragraph</td>
-<td>5n
-</td>
-</tr>
-<tr VALIGN=top>
-<td>PD</td>
-<td> Space between paragraphs </td>
-<td>next paragraph</td>
-<td>0.3v
-</td>
-</tr>
-<tr VALIGN=top>
-<td>QI</td>
-<td> Quoted paragraph indent </td>
-<td>next paragraph</td>
-<td>5n
-</td>
-</tr>
-<tr VALIGN=top>
-<td>PORPHANS</td>
-<td> Number of initial lines to be kept together </td>
-<td>next paragraph</td>
-<td>1
-</td>
-</tr>
-<tr VALIGN=top>
-<td>HORPHANS</td>
-<td> Number of initial lines to be kept with heading </td>
-<td>next heading</td>
-<td>1
-</td>
-</tr>
-<tr VALIGN=top>
-<td><hr />
-</td>
-</tr>
+
+<table> <tr> <td colspan="4" style="text-align: center;"><b>Text settings</b></td> </tr> <tr style="border-bottom-style: solid;"> <td style="text-align: center;"><b>Parameter</b></td> <td style="text-align: center;"><b>Definition</b></td> <td style="text-align: center;"><b>Effective</b></td> <td style="text-align: center;"><b>Default</b></td> </tr> <tr> <td>\n[PS]</td> <td>Point (type) size</td> <td>next paragraph</td> <td>10p</td> </tr> <tr> <td>\n[VS]</td> <td>Vertical spacing (leading)</td> <td>next paragraph</td> <td>12p</td> </tr> <tr> <td>\n[HY]</td> <td>Hyphenation mode</td> <td>next paragraph</td> <td>6</td> </tr> <tr style="border-bottom-style: solid;"> <td>\*[FAM]</td> <td>Font family</td> <td>next paragraph</td> <td>T</td> </tr>
 </table>
- </dd></dl>
-<p> <code>Footnote settings</code> </p>
-<dl>
-<dd> <table>
-<tr VALIGN=top>
-<td><code>Reg.</code></td>
-<td><code>Definition</code></td>
-<td><code>Effective</code></td>
-<td><code>Default</code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td><hr />
-</td>
-</tr>
-<tr VALIGN=top>
-<td>FL</td>
-<td>Footnote length</td>
-<td>next footnote</td>
-<td>\n[LL]*5/6
-</td>
-</tr>
-<tr VALIGN=top>
-<td>FI</td>
-<td>Footnote indent</td>
-<td>next footnote</td>
-<td>2n
-</td>
-</tr>
-<tr VALIGN=top>
-<td>FF</td>
-<td>Footnote format</td>
-<td>next footnote</td>
-<td>0
-</td>
-</tr>
-<tr VALIGN=top>
-<td>FPS</td>
-<td>Point size</td>
-<td>next footnote</td>
-<td>\n[PS]-2
-</td>
-</tr>
-<tr VALIGN=top>
-<td>FVS</td>
-<td>Vert. spacing</td>
-<td>next footnote</td>
-<td>\n[FPS]+2
-</td>
-</tr>
-<tr VALIGN=top>
-<td>FPD</td>
-<td>Para. spacing</td>
-<td>next footnote</td>
-<td>\n[PD]/2
-</td>
-</tr>
-<tr VALIGN=top>
-<td><hr />
-</td>
-</tr>
+
+<table> <tr> <td colspan="4" style="text-align: center;"><b>Paragraph settings</b></td> </tr> <tr style="border-bottom-style: solid;"> <td style="text-align: center;"><b>Parameter</b></td> <td style="text-align: center;"><b>Definition</b></td> <td style="text-align: center;"><b>Effective</b></td> <td style="text-align: center;"><b>Default</b></td> </tr> <tr> <td>\n[PI]</td> <td>Indentation</td> <td>next paragraph</td> <td>5n</td> </tr> <tr> <td>\n[PD]</td> <td>Paragraph distance (spacing)</td> <td>next paragraph</td> <td>0.3v (1v)</td> </tr> <tr> <td>\n[QI]</td> <td>Quotation indentation</td> <td>next paragraph</td> <td>5n</td> </tr> <tr style="border-bottom-style: solid;"> <td>\n[PORPHANS]</td> <td># of initial lines kept</td> <td>next paragraph</td> <td>1</td> </tr>
 </table>
- </dd></dl>
-<p> <code>Other settings</code> </p>
-<dl>
-<dd> <table>
-<tr VALIGN=top>
-<td><code>Reg.</code></td>
-<td><code>Definition</code></td>
-<td><code>Effective</code></td>
-<td><code>Default</code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td><hr />
-</td>
-</tr>
-<tr VALIGN=top>
-<td>DD</td>
-<td>Display, table, eqn, pic spacing</td>
-<td>next para.</td>
-<td>0.5v
-</td>
-</tr>
-<tr VALIGN=top>
-<td>MINGW</td>
-<td>Minimum width between columns</td>
-<td>next page</td>
-<td>2n
-</td>
-</tr>
-<tr VALIGN=top>
-<td><hr />
-</td>
-</tr>
+
+<table> <tr> <td colspan="4" style="text-align: center;"><b>Heading settings</b></td> </tr> <tr style="border-bottom-style: solid;"> <td style="text-align: center;"><b>Parameter</b></td> <td style="text-align: center;"><b>Definition</b></td> <td style="text-align: center;"><b>Effective</b></td> <td style="text-align: center;"><b>Default</b></td> </tr> <tr> <td>\n[PSINCR]</td> <td>Point (type) size increment</td> <td>next heading</td> <td>1p</td> </tr> <tr> <td>\n[GROWPS]</td> <td>Size increase depth limit</td> <td>next heading</td> <td>0</td> </tr> <tr> <td>\n[HORPHANS]</td> <td># of following lines kept</td> <td>next heading</td> <td>1</td> </tr> <tr style="border-bottom-style: solid;"> <td>\*[SN-STYLE]</td> <td>Numbering style (alias)</td> <td>next heading</td> <td>\*[SN-DOT]</td> </tr>
 </table>
- </dd></dl>
-<h3>Cover page macros</h3>
-<p> Use the following macros to create a cover page for your document in the order shown. </p>
-<dl>
-<dt><code>.RP </code>[<code>no</code>] </dt>
-<dd> <p> Specifies the report format for your document. The report format creates a separate cover page. With no <code>RP</code> macro, <i>groff</i> prints a subset of the cover page on page~1 of your document. </p>
- </dd>
-<dd> <p> If you use the optional <code>no</code> argument, <i>groff</i> prints a title page but does not repeat any of the title page information (title, author, abstract, etc.) on page~1 of the document. </p>
- </dd>
-<dt><code>.P1</code></dt>
-<dd> <p> (P-one) Prints the header on page~1. The default is to suppress the header. </p>
- </dd>
-<dt><code>.DA</code></dt>
-<dd> <p> [<i>xxx</i>] (optional) Print the current date, or the arguments to the macro if any, on the title page (if specified) and in the footers. This is the default for <i>nroff</i>. </p>
- </dd>
-<dt><code>.ND</code></dt>
-<dd> <p> [<i>xxx</i>] (optional) Print the current date, or the arguments to the macro if any, on the title page (if specified) but not in the footers. This is the default for <i>troff</i>. </p>
- </dd>
-<dt><code>.TL</code></dt>
-<dd> <p> Specifies the document title. <i>Groff</i> collects text following the <code>TL</code> macro into the title, until reaching the author name or abstract. </p>
- </dd>
-<dt><code>.AU</code></dt>
-<dd> <p> Specifies the author&#8217;s name. You can specify multiple authors by using an <code>AU</code> macro for each author. </p>
- </dd>
-<dt><code>.AI</code></dt>
-<dd> <p> Specifies the author&#8217;s institution. You can specify multiple institutions. </p>
- </dd>
-<dt><code>.AB </code>[<code>no</code>] </dt>
-<dd> <p> Begins the abstract. The default is to print the word <code>ABSTRACT</code>, centered and in italics, above the text of the abstract. The option <code>no</code> suppresses this heading. </p>
- </dd>
-<dt><code>.AE</code></dt>
-<dd> <p> End the abstract. </p>
- </dd></dl>
-<h3>Paragraphs</h3>
-<p> Use the <code>PP</code> macro to create indented paragraphs, and the <code>LP</code> macro to create paragraphs with no initial indent. </p>
-<p>The <code>QP</code> macro indents all text at both left and right margins by the amount of the register <code>QI</code>. The effect is reminiscent of the HTML <code>&lt;BLOCKQUOTE&gt;</code> tag. The next paragraph or heading returns the margins to normal. <code>QP</code> inserts the vertical space specified in register <code>PD</code> as inter-paragraph spacing. </p>
-<p>A paragraph bracketed between the macros <code>QS</code> and <code>QE</code> has the same appearance as a paragraph started with <code>QP</code> and a following paragraph started with <code>LP</code>. Both <code>QS</code> and <code>QE</code> insert the inter-paragraph spacing specified in <code>PD</code> and the text is indented on both sides by the amount of register <code>QI</code>. The text between <code>QS</code> and <code>QE</code> can be split into further paragraphs by using <code>.LP</code> or <code>.PP</code>. </p>
-<p>The <code>XP</code> macro produces an "exdented" paragraph; that is, one with a hanging indent. The first line of the paragraph begins at the left margin, and subsequent lines are indented (the opposite of <code>PP</code>). </p>
-<p>For each of the above paragraph types, and also for any list entry introduced by the <code>IP</code> macro (described later), the document control register <code>PORPHANS</code>, sets the <i>minimum</i> number of lines which must be printed, after the start of the paragraph, and before any page break occurs. If there is insufficient space remaining on the current page to accommodate this number of lines, then a page break is forced <i>before</i> the first line of the paragraph is printed. </p>
-<p>Similarly, when a section heading (see subsection "Headings" below) precedes any of these paragraph types, the <code>HORPHANS</code> document control register specifies the <i>minimum</i> number of lines of the paragraph which must be kept on the same page as the heading. If insufficient space remains on the current page to accommodate the heading and this number of lines of paragraph text, then a page break is forced <i>before</i> the heading is printed.  </p>
-<h3>Headings</h3>
-<p> Use headings to create a hierarchical structure for your document. By default, the <i>ms</i> macros print headings in <code>bold</code> using the same font family and point size as the body text. For output devices which support scalable fonts, this behaviour may be modified by defining the document control registers <code>GROWPS</code> and <code>PSINCR</code>. </p>
-<p>The following heading macros are available: </p>
-<dl>
-<dt><code>.NH&nbsp;</code><i>xx</i></dt>
-<dd> <p> Numbered heading. The argument <i>xx</i> is either a numeric argument to indicate the level of the heading, or <code>S~</code><i>xx~xx~</i>... to set the section number explicitly. If you specify heading levels out of sequence, such as invoking <code>.NH 3</code> after <code>.NH 1</code>, <i>groff</i> prints a warning on standard error. </p>
- </dd>
-<dd> <p> If the <code>GROWPS</code> register is set to a value greater than the level of the heading, then the point size of the heading will be increased by <code>PSINCR</code> units over the text size specified by the <code>PS</code> register, for each level by which the heading level is less than the value of <code>GROWPS</code>. For example, the sequence: </p>
- </dd>
-<dl>
-<dd> <pre><code>
- </dd>
-<dl>
+<p><b>\*[SN-STYLE]</b> can alternatively be made an alias of <b>\*[SN-NO-DOT]</b> with the <b>als</b> request.</p>
 
-<dd> .nr PS 10
-.nr GROWPS 3
-.nr PSINCR 1.5p
-.
-.NH 1
-Top Level Heading
-.
-.NH 2
-Second Level Heading
-.
-.NH 3
-Third Level Heading
-</code></pre>
- </dd></dl>
-</dl>
-<dd> <p> will cause ``<i>1. Top Level Heading</i>&#8216;&#8216; to be printed in 13pt <code>bold</code> text, followed by ``<i>1.1. Second Level Heading</i>&#8216;&#8216; in 11.5pt <code>bold</code> text, while ``<i>1.1.1. Third Level Heading</i>&#8216;&#8216;, and all more deeply nested heading levels, will remain in the 10pt <code>bold</code> text which is specified by the <code>PS</code> register. </p>
- </dd>
-<dd> <p> Note that the value stored in <code>PSINCR</code> is interpreted in <i>groff</i> basic units; the <i>p</i> scaling factor should be employed when assigning a value specified in points. </p>
- </dd>
-<dd> <p> The style used to represent the section number, within a numbered heading, is controlled by the <code>SN-STYLE</code> string; this may be set to either the <code>SN-DOT</code> or the <code>SN-NO-DOT</code> style, (described below), by aliasing <code>SN-STYLE</code> accordingly. By default, <code>SN-STYLE</code> is initialised by defining the alias </p>
- </dd>
-<dl>
-<dd> <pre><code>
- </dd>
-<dl>
-
-<dd> .als SN-STYLE SN-DOT
-</code></pre>
- </dd></dl>
-</dl>
-<dd> <p> it may be changed to the <code>SN-NO-DOT</code> style, if preferred, by defining the alternative alias </p>
- </dd>
-<dl>
-<dd> <pre><code>
- </dd>
-<dl>
-
-<dd> .als SN-STYLE SN-NO-DOT
-</code></pre>
- </dd></dl>
-</dl>
-<dd> <p> Any such change becomes effective with the first use of <code>.NH</code>, <i>after</i> the new alias is defined. </p>
- </dd>
-<dd> <p> After invoking <code>.NH</code>, the assigned heading number is available in the strings <code>SN-DOT</code> (as it appears in the default formatting style for numbered headings, with a terminating period following the number), and <code>SN-NO-DOT</code> (with this terminating period omitted). The string <code>SN</code> is also defined, as an alias for <code>SN-DOT</code>; if preferred, the user may redefine it as an alias for <code>SN-NO-DOT</code>, by including the initialisation: </p>
- </dd>
-<dl>
-<dd> <pre><code>
- </dd>
-<dl>
-
-<dd> .als SN SN-NO-DOT
-</code></pre>
- </dd></dl>
-</dl>
-<dd> <p> at any time; the change becomes effective with the next use of <code>.NH</code>, <i>after</i> the new alias is defined. </p>
- </dd>
-<dt><code>.SH</code></dt>
-<dd> <p> [<i>xx</i>] Unnumbered subheading. The use of the optional <i>xx</i> argument is a GNU extension, which adjusts the point size of the unnumbered subheading to match that of a numbered heading, introduced using <code>.NH&nbsp;</code><i>xx</i> with the same value of <i>xx</i>. For example, given the same settings for <code>PS</code>, <code>GROWPS</code> and <code>PSINCR</code>, as used in the preceding <code>.NH</code> example, the sequence: </p>
- </dd>
-<dl>
-<dd> <pre><code>
- </dd>
-<dl>
-
-<dd> .SH 2
-An Unnumbered Subheading
-</code></pre>
- </dd></dl>
-</dl>
-<dd> <p> will print ``<i>An Unnumbered Subheading</i>&#8216;&#8216; in 11.5pt <code>bold</code> text. </p>
- </dd></dl>
-<h3>Highlighting</h3>
-<p> The <i>ms</i> macros provide a variety of methods to highlight or emphasize text: </p>
-<dl>
-<dt><code>.B</code></dt>
-<dd> <p> [<i>txt</i> [<i>post</i> [<i>pre</i>]]] Sets its first argument in <code>bold type</code>. If you specify a second argument, <i>groff</i> prints it in the previous font after the bold text, with no intervening space (this allows you to set punctuation after the highlighted text without highlighting the punctuation). Similarly, it prints the third argument (if any) in the previous font <code>before</code> the first argument. For example, </p>
- </dd>
-<dl>
-
-<dl>
-<dd> <p> .B foo ) ( </p>
- </dd></dl>
-</dl>
-<dd> <p> prints "(<code>foo</code>)". </p>
- </dd>
-<dd> <p> If you give this macro no arguments, <i>groff</i> prints all text following in bold until the next highlighting, paragraph, or heading macro. </p>
- </dd>
-<dt><code>.R</code></dt>
-<dd> <p> [<i>txt</i> [<i>post</i> [<i>pre</i>]]] Sets its first argument in roman (or regular) type. It operates similarly to the <code>B</code> macro otherwise. </p>
- </dd>
-<dt><code>.I</code></dt>
-<dd> <p> [<i>txt</i> [<i>post</i> [<i>pre</i>]]] Sets its first argument in <i>italic type</i>. It operates similarly to the <code>B</code> macro otherwise. </p>
- </dd>
-<dt><code>.CW</code></dt>
-<dd> <p> [<i>txt</i> [<i>post</i> [<i>pre</i>]]] Sets its first argument in a constant-width face. It operates similarly to the <code>B</code> macro otherwise. </p>
- </dd>
-<dt><code>.BI</code></dt>
-<dd> <p> [<i>txt</i> [<i>post</i> [<i>pre</i>]]] Sets its first argument in bold italic type. It operates similarly to the <code>B</code> macro otherwise. </p>
- </dd>
-<dt><code>.BX</code></dt>
-<dd> <p> [<i>txt</i>] Prints its argument and draws a box around it. If you want to box a string that contains spaces, use a digit-width space (\0). </p>
- </dd>
-<dt><code>.UL</code></dt>
-<dd> <p> [<i>txt</i> [<i>post</i>]] Prints its first argument with an underline. If you specify a second argument, <i>groff</i> prints it in the previous font after the underlined text, with no intervening space. </p>
- </dd>
-<dt><code>.LG</code></dt>
-<dd> <p> Prints all text following in larger type (2~points larger than the current point size) until the next font size, highlighting, paragraph, or heading macro. You can specify this macro multiple times to enlarge the point size as needed. </p>
- </dd>
-<dt><code>.SM</code></dt>
-<dd> <p> Prints all text following in smaller type (2~points smaller than the current point size) until the next type size, highlighting, paragraph, or heading macro. You can specify this macro multiple times to reduce the point size as needed. </p>
- </dd>
-<dt><code>.NL</code></dt>
-<dd> <p> Prints all text following in the normal point size (that is, the value of the <code>PS</code> register). </p>
- </dd>
-<dt><code>\*{</code><i>text</i><code>\*}</code></dt>
-<dd> <p> Print the enclosed <i>text</i> as a superscript. </p>
- </dd></dl>
-<h3>Indents</h3>
-<p> You may need to indent sections of text. A typical use for indents is to create nested lists and sublists. </p>
-<p>Use the <code>RS</code> and <code>RE</code> macros to start and end a section of indented text, respectively. The <code>PI</code> register controls the amount of indent. </p>
-<p>You can nest indented sections as deeply as needed by using multiple, nested pairs of <code>RS</code> and <code>RE</code>.  </p>
-<h3>Lists</h3>
-<p> The <code>IP</code> macro handles duties for all lists. Its syntax is as follows: </p>
-<dl>
-<dt><code>.IP</code></dt>
-<dd> <p> [<i>marker</i> [<i>width</i>]] The <i>marker</i> is usually a bullet character <code>\(bu</code> for unordered lists, a number (or auto-incrementing number register) for numbered lists, or a word or phrase for indented (glossary-style) lists. </p>
- </dd>
-<dd> <p> The <i>width</i> specifies the indent for the body of each list item. Once specified, the indent remains the same for all list items in the document until specified again. <br/>
- </p>
- </dd></dl>
-<h3>Tab stops</h3>
-<p> Use the <code>ta</code> request to set tab stops as needed. Use the <code>TA</code> macro to reset tabs to the default (every 5n). You can redefine the <code>TA</code> macro to create a different set of default tab stops.  </p>
-<h3>Displays and keeps</h3>
-<p> Use displays to show text-based examples or figures (such as code listings). Displays turn off filling, so lines of code can be displayed as-is without inserting <code>br</code> requests in between each line. Displays can be <i>kept</i> on a single page, or allowed to break across pages. The following table shows the display types available. </p>
-<dl>
-<dd> <table>
-<tr VALIGN=top>
-<td><code>Display macro</code></td>
-<td><code>Type of display</code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>With keep</code></td>
-<td><code>No keep</code></td>
-</tr>
-<tr VALIGN=top>
-<td><hr />
-</td>
-</tr>
-<tr VALIGN=top>
-<td>.DS L</td>
-<td>.LD</td>
-<td>Left-justified.
-</td>
-</tr>
-<tr VALIGN=top>
-<td>.DS I [,<i>indent/</i>]</td>
-<td>.ID</td>
-<td> Indented (default indent in the <code>DI</code> register). 
-</td>
-</tr>
-<tr VALIGN=top>
-<td>.DS B</td>
-<td>.BD</td>
-<td> Block-centered (left-justified, longest line centered). 
-</td>
-</tr>
-<tr VALIGN=top>
-<td>.DS C</td>
-<td>.CD</td>
-<td>Centered.
-</td>
-</tr>
-<tr VALIGN=top>
-<td>.DS R</td>
-<td>.RD</td>
-<td>Right-justified.
-</td>
-</tr>
-<tr VALIGN=top>
-<td><hr />
-</td>
-</tr>
+<table> <tr> <td colspan="4" style="text-align: center;"><b>Footnote settings</b></td> </tr> <tr style="border-bottom-style: solid;"> <td style="text-align: center;"><b>Parameter</b></td> <td style="text-align: center;"><b>Definition</b></td> <td style="text-align: center;"><b>Effective</b></td> <td style="text-align: center;"><b>Default</b></td> </tr> <tr> <td>\n[FI]</td> <td>Indentation</td> <td>next footnote</td> <td>2n</td> </tr> <tr> <td>\n[FF]</td> <td>Format</td> <td>next footnote</td> <td>0</td> </tr> <tr> <td>\n[FPS]</td> <td>Point (type) size</td> <td>next footnote</td> <td>\n[PS]-2p</td> </tr> <tr> <td>\n[FVS]</td> <td>Vertical spacing (leading)</td> <td>next footnote</td> <td>\n[FPS]+2p</td> </tr> <tr> <td>\n[FPD]</td> <td>Paragraph distance (spacing)</td> <td>next footnote</td> <td>\n[PD]/2</td> </tr> <tr style="border-bottom-style: solid;"> <td>\*[FR]</td> <td>Line length ratio</td> <td><i>special</i></td> <td>11/12</td> </tr>
 </table>
- </dd></dl>
-<p>Use the <code>DE</code> macro to end any display type. The macros <code>Ds</code> and <code>De</code> were formerly provided as aliases for <code>DS</code> and <code>DE</code>, respectively, but they have been removed, and should no longer be used. X11 documents which actually use <code>Ds</code> and <code>De</code> always load a specific macro file from the X11 distribution (<i>macros.t</i>) which provides proper definitions for the two macros. </p>
-<p>To <i>keep</i> text together on a page, such as a paragraph that refers to a table (or list, or other item) immediately following, use the <code>KS</code> and <code>KE</code> macros. The <code>KS</code> macro begins a block of text to be kept on a single page, and the <code>KE</code> macro ends the block. </p>
-<p>You can specify a <i>floating keep</i> using the <code>KF</code> and <code>KE</code> macros. If the keep cannot fit on the current page, <i>groff</i> holds the contents of the keep and allows text following the keep (in the source file) to fill in the remainder of the current page. When the page breaks, whether by an explicit <code>bp</code> request or by reaching the end of the page, <i>groff</i> prints the floating keep at the top of the new page. This is useful for printing large graphics or tables that do not need to appear exactly where specified. </p>
-<p>The macros <code>B1</code> and <code>B2</code> can be used to enclose a text within a box; <code>.B1</code> begins the box, and <code>.B2</code> ends it. Text in the box is automatically placed in a diversion (keep).  </p>
-<h3>Tables, figures, equations, and references</h3>
-<p> The <i>ms</i> macros support the standard <i>groff</i> preprocessors: <i>tbl</i>, <i>pic</i>, <i>eqn</i>, and <i>refer</i>. Mark text meant for preprocessors by enclosing it in pairs of tags as follows: </p>
-<dl>
-<dt><code>.TS</code> [<code>H</code>] and <code>.TE</code></dt>
-<dd> <p> Denote a table to be processed by the <i>tbl</i> preprocessor. The optional <code>H</code>~argument instructs <i>groff</i> to create a running header with the information up to the <code>TH</code> macro. <i>Groff</i> prints the header at the beginning of the table; if the table runs onto another page, <i>groff</i> prints the header on the next page as well. </p>
- </dd>
-<dt><code>.PS</code> and <code>.PE</code></dt>
-<dd> <p> Denote a graphic to be processed by the <i>pic</i> preprocessor. You can create a <i>pic</i> file by hand, using the AT&amp;T <i>pic</i> manual available on the Web as a reference, or by using a graphics program such as <i>xfig</i>. </p>
- </dd>
-<dt><code>.EQ</code></dt>
-<dd> <p> [<i>align</i>] and <code>.EN</code> Denote an equation to be processed by the <i>eqn</i> preprocessor. The optional <i>align</i> argument can be <code>C</code>, <code>L</code>, or~<code>I</code> to center (the default), left-justify, or indent the equation, respectively. </p>
- </dd>
-<dt><code>.[</code> and <code>.]</code></dt>
-<dd> <p> Denote a reference to be processed by the <i>refer</i> preprocessor. The GNU <i><a href="/docs/linux/man/1-refer/">refer</a></i>(1) manual page provides a comprehensive reference to the preprocessor and the format of the bibliographic database. </p>
- </dd></dl>
-<h3>Footnotes</h3>
-<p> The <i>ms</i> macros provide a flexible footnote system. You can specify a numbered footnote by using the <code>\**</code> escape, followed by the text of the footnote enclosed by <code>FS</code> and <code>FE</code> macros. </p>
-<p>You can specify symbolic footnotes by placing the mark character (such as <code>\(dg</code> for the dagger character) in the body text, followed by the text of the footnote enclosed by <code>FS&nbsp;\(dg</code> and <code>FE</code> macros. </p>
-<p>You can control how <i>groff</i> prints footnote numbers by changing the value of the <code>FF</code> register as follows: </p>
-<dl>
 
-<dl>
-<dt>0</dt>
-<dd> <p> Prints the footnote number as a superscript; indents the footnote (default). </p>
- </dd>
-<dt>1</dt>
-<dd> <p> Prints the number followed by a period (that is,~"1.") and indents the footnote. </p>
- </dd>
-<dt>2</dt>
-<dd> <p> Like~1, without an indent. </p>
- </dd>
-<dt>3</dt>
-<dd> <p> Like~1, but prints the footnote number as a paragraph with a hanging indent. </p>
- </dd></dl>
-</dl>
-<p>You can use footnotes safely within keeps and displays, but avoid using numbered footnotes within floating keeps. You can set a second <code>\**</code> between a <code>\**</code> and its corresponding <code>.FS</code>; as long as each <code>.FS</code> occurs <i>after</i> the corresponding <code>\**</code> and the occurrences of <code>.FS</code> are in the same order as the corresponding occurrences of <code>\**</code>.  </p>
-<h3>Headers and footers</h3>
-<p> There are three ways to define headers and footers: </p>
-<dl>
-<dt>&bull;</dt>
-<dd> <p> Use the strings <code>LH</code>, <code>CH</code>, and <code>RH</code> to set the left, center, and right headers. Use <code>LF</code>, <code>CF</code>, and <code>RF</code> to set the left, center, and right footers. The string-setting approach works best for documents that do not distinguish between odd and even pages. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Use the <code>OH</code> and <code>EH</code> macros to define headers for the odd and even pages, and <code>OF</code> and <code>EF</code> macros to define footers for the odd and even pages. This is more flexible than defining the individual strings. The syntax for these macros is as follows: </p>
- </dd>
-<dl>
+<table> <tr> <td colspan="4" style="text-align: center;"><b>Display settings</b></td> </tr> <tr style="border-bottom-style: solid;"> <td style="text-align: center;"><b>Parameter</b></td> <td style="text-align: center;"><b>Definition</b></td> <td style="text-align: center;"><b>Effective</b></td> <td style="text-align: center;"><b>Default</b></td> </tr> <tr> <td>\n[DD]</td> <td>Display distance (spacing)</td> <td><i>special</i></td> <td>0.5v (1v)</td> </tr> <tr style="border-bottom-style: solid;"> <td>\n[DI]</td> <td>Display indentation</td> <td><i>special</i></td> <td>0.5i</td> </tr>
+</table>
 
-<dl>
-<dd> <p> <code>.</code><i>XX</i><code> &#8216;</code><i>left</i><code>&#8216;</code><i>center</i><code>&#8216;</code><i>right</i><code>&#8216;</code> </p>
- </dd></dl>
+<table> <tr> <td colspan="4" style="text-align: center;"><b>Other settings</b></td> </tr> <tr style="border-bottom-style: solid;"> <td style="text-align: center;"><b>Parameter</b></td> <td style="text-align: center;"><b>Definition</b></td> <td style="text-align: center;"><b>Effective</b></td> <td style="text-align: center;"><b>Default</b></td> </tr> <tr> <td>\n[MINGW]</td> <td>Minimum gutter width</td> <td>next page</td> <td>2n</td> </tr> <tr> <td>\n[TC-MARGIN]</td> <td>TOC page number margin width</td> <td>next <b>PX</b> call</td> <td>\w'000'</td> </tr> <tr style="border-bottom-style: solid;"> <td>\[TC-LEADER]</td> <td>TOC leader character</td> <td>next <b>PX</b> call</td> <td>.\h'1m'</td> </tr>
+</table>
+<p>For entries marked “<i>special</i>” in the “Effective” column, see the discussion in the applicable section below. The <b>PO</b>, <b>LL</b>, and <b>LT</b> register defaults vary by output device and paper format; the values shown are for typesetters using U.S. letter paper, and then terminals. See section “Paper format” of <i><a href="/docs/linux/man/1-groff/">groff</a></i>(1). The <b>PD</b> and <b>DD</b> registers use the larger value if the vertical motion quantum of the output device is too coarse for the smaller one; usually, this is the case only for output to terminals. The “gutter” affected by <b>\n[MINGW]</b> is the gap between columns in multiple-column page arrangements. The <b>TC-MARGIN</b> register and <b>TC-LEADER</b> special character affect the formatting of tables of contents assembled by the <b>XS</b>, <b>XA</b>, and <b>XE</b> macros.</p> <h3>Document description macros</h3>
+<p>Define information describing the document by calling the macros below in the order shown; <b>DA</b> or <b>ND</b> can be called to set the document date (or other identifier) at any time before (a) the abstract, if present, or (b) its information is required in a header or footer. Use of these macros is optional, except that <b>TL</b> is mandatory if any of <b>RP</b>, <b>AU</b>, <b>AI</b>, or <b>AB</b> is called, and <b>AE</b> is mandatory if <b>AB</b> is called.</p>
+<dl> 
+<dt><b>.RP </b>[<b>no-repeat-info</b>] [<b>no-renumber</b>]</dt> 
+<dd>Use the “report” (AT&amp;T: “released paper”) format for your document, creating a separate cover page. The default arrangement is to place most of the document description (title, author names and institutions, and abstract, but not the date) at the top of the first page. If the optional <b>no-repeat-info</b> argument is given, <i>ms</i> produces a cover page but does not repeat any of its information subsequently (but see the <b>DA</b> macro below regarding the date). Normally, <b>RP</b> sets the page number following the cover page to 1. Specifying the optional <b>no-renumber</b> argument suppresses this alteration. Optional arguments can occur in any order. <i>ms</i> recognizes <b>no</b> as a synonym of <b>no-repeat-info</b> to maintain AT&amp;T compatibility. Options other than <b>no</b> are GNU extensions.</dd> 
+<dt><b>.TL</b></dt> 
+<dd>Specify the document title. <i>ms</i> collects text on input lines following this call into the title until reaching <b>AU</b>, <b>AB</b>, or a heading or paragraphing macro call.</dd> 
+<dt><b>.AU</b></dt> 
+<dd>Specify an author's name. <i>ms</i> collects text on input lines following this call into the author's name until reaching <b>AI</b>, <b>AB</b>, another <b>AU</b>, or a heading or paragraphing macro call. Call it repeatedly to specify multiple authors.</dd> 
+<dt><b>.AI</b></dt> 
+<dd>Specify the preceding author's institutional affiliation. An <b>AU</b> call is usefully followed by at most one <b>AI</b> call; if there are more, the last <b>AI</b> call controls. <i>ms</i> collects text on input lines following this call into the author's institution until reaching <b>AU</b>, <b>AB</b>, or a heading or paragraphing macro call.</dd> 
+<dt><b>.DA</b> [<i>x</i> ...]</dt> 
+<dd>Typeset the current date, or any arguments <i>x</i>, in the center footer, and, if <b>RP</b> is also called, left-aligned at the end of the document description on the cover page.</dd> 
+<dt><b>.ND</b> [<i>x</i> ...]</dt> 
+<dd>Typeset the current date, or any arguments <i>x</i>, if <b>RP</b> is also called, left-aligned at the end of the document description on the cover page. This is <i>groff ms</i>'s default.</dd> 
+<dt><b>.AB </b>[<b>no</b>]</dt> 
+<dd>Begin the abstract. <i>ms</i> collects text on input lines following this call into the abstract until reaching an <b>AE</b> call. By default, <i>ms</i> places the word “ABSTRACT” centered and in italics above the text of the abstract. The optional argument “<b>no</b>” suppresses this heading.</dd> 
+<dt><b>.AE</b></dt> 
+<dd>End the abstract.</dd>
+</dl> <h3>Text settings</h3>
+<p>The <b>FAM</b> string, a GNU extension, sets the font family for body text; the default is “<b>T</b>”. The <b>PS</b> and <b>VS</b> registers set the type size and vertical spacing (distance between text baselines), respectively. The font family and type size are ignored on terminals. Set these parameters before the first call of a heading, paragraphing, or (non-date) document description macro to apply them to headers, footers, and (for <b>FAM</b>) footnotes. <br/>
+</p>
+<p>The <b>HY</b> register defines the automatic hyphenation mode used with the <b>hy</b> request. Setting <b>\n[HY]</b> to <b>0</b> disables automatic hyphenation. This is a Research Tenth Edition Unix extension.</p> <h3>Typographical symbols</h3>
+<p><i>ms</i> provides a few strings to obtain typographical symbols not easily entered with the keyboard. These and many others are available as special character escape sequences—see <i><a href="/docs/linux/man/7-groff_char/">groff_char</a></i>(7).</p>
+<dl> 
+<dt><b>\*[-]</b></dt> 
+<dd>Interpolate an em dash.</dd> 
+<dt><b>\*[Q]</b></dt> 
+ 
+<dt><b>\*[U]</b></dt> 
+<dd>Interpolate typographer's quotation marks where available, and neutral double quotes otherwise. <b>\*[Q]</b> is the left quote and <b>\*[U]</b> the right.</dd>
+</dl> <h3>Paragraphs</h3>
+<p>Paragraphing macros <i>break</i>, or terminate, any pending output line so that a new paragraph can begin. Several paragraph types are available, differing in how indentation applies to them: to left, right, or both margins; to the first output line of the paragraph, all output lines, or all but the first. These calls insert vertical space in the amount stored in the <b>PD</b> register, except at page or column breaks, or adjacent to displays.</p>
+<p>The <b>PORPHANS</b> register defines the minimum number of initial lines of any paragraph that must be kept together to avoid isolated lines at the bottom of a page. If a new paragraph starts close to the bottom of a page, and there is insufficient space to accommodate <b>\n[PORPHANS]</b> lines before an automatic page break, <i>groff ms</i> forces a page break before formatting the paragraph. This is a GNU extension.</p>
+<dl> 
+<dt><b>.LP</b></dt> 
+<dd>Set a paragraph without any (additional) indentation.</dd> 
+<dt><b>.PP</b></dt> 
+<dd>Set a paragraph with a first-line left indentation in the amount stored in the <b>PI</b> register.</dd> 
+<dt><b>.IP</b> [<i>mark</i> [<i>width</i>]]</dt> 
+<dd>Set a paragraph with a left indentation. The optional <i>mark</i> is not indented, is useful in the construction of lists, and is empty by default. <i>width</i> overrides the indentation amount in <b>\n[PI]</b>; its default unit is “<b>n</b>”. Once specified, <i>width</i> applies to further <b>IP</b> calls until specified again or a heading or different paragraphing macro is called.</dd> 
+<dt><b>.QP</b></dt> 
+<dd>Set a paragraph indented from both left and right margins by <b>\n[QI]</b>.</dd> 
+<dt><b>.QS</b></dt> 
+ 
+<dt><b>.QE</b></dt> 
+<dd>Begin (<b>QS</b>) and end (<b>QE</b>) a region where each paragraph is indented from both margins by <b>\n[QI]</b>. The text between <b>QS</b> and <b>QE</b> can be structured further by use of other paragraphing macros.</dd> 
+<dt><b>.XP</b></dt> 
+<dd>Set an “exdented” paragraph—one with a left indentation of <b>\n[PI]</b> on every line <i>except</i> the first (also known as a hanging indent). This is a Berkeley extension.</dd>
+</dl> <h3>Headings</h3>
+<p>Use headings to create a hierarchical structure for your document. The <i>ms</i> macros print headings in <b>bold</b> using the same font family and, by default, type size as the body text. Headings are available with and without automatic numbering. Text on input lines following the macro call becomes the heading's title. Call a paragraphing macro to end the heading text and start the section's content.</p>
+<dl> 
+<dt><b>.NH</b> [<i>depth</i>]</dt> 
+<dd>Set an automatically numbered heading. <i>ms</i> produces a numbered heading in the form <i>a</i>.<i>b</i>.<i>c</i>..., to any level desired, with the numbering of each depth increasing automatically and being reset to zero when a more significant depth is increased. “<b>1</b>” is the most significant or coarsest division of the document. Only non-zero values are output. If <i>depth</i> is omitted, <i>ms</i> assumes “<b>1</b>”. If you specify <i>depth</i> such that an ascending gap occurs relative to the previous <b>NH</b> call—that is, you “skip a depth”, as by “<b>.NH 1</b>” and then “<b>.NH 3</b>”, <i>groff ms</i> emits a warning on the standard error stream.</dd> 
+<dt><b>.NH S </b><i>heading-depth-index </i>...</dt> 
+<dd>Alternatively, you can give <b>NH</b> a first argument of “<b>S</b>”, followed by integers to number the heading depths explicitly. Further automatic numbering, if used, resumes using the specified indices as their predecessors. This feature is a Berkeley extension.</dd>
 </dl>
-<dd> <p> where <i>XX</i> is one of the foregoing four macros and each of <i>left</i>, <i>center</i>, and <i>right</i> is text of your choice. You can replace the quote (&#8216;) marks with any character not appearing in the header or footer text. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> You can redefine the <code>PT</code> and <code>BT</code> macros to change the behavior of the header and footer, respectively. The header process also calls the (undefined) <code>HD</code> macro after <code>PT</code>; you can define this macro if you need additional processing after printing the header (for example, to draw a line below the header). </p>
- </dd></dl>
-<h3>Margins</h3>
-<p> You control margins using a set of number registers. The following table lists the register names and defaults: </p>
-<dl>
-<dd> <table>
-<tr VALIGN=top>
-<td><code>Reg.</code></td>
-<td><code>Definition</code></td>
-<td><code>Effective</code></td>
-<td><code>Default</code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td><hr />
-</td>
-</tr>
-<tr VALIGN=top>
-<td>PO</td>
-<td>Page offset (left margin)</td>
-<td>next page</td>
-<td>1i
-</td>
-</tr>
-<tr VALIGN=top>
-<td>LL</td>
-<td>Line length</td>
-<td>next paragraph</td>
-<td>6i
-</td>
-</tr>
-<tr VALIGN=top>
-<td>LT</td>
-<td>Header/footer length</td>
-<td>next paragraph</td>
-<td>6i
-</td>
-</tr>
-<tr VALIGN=top>
-<td>HM</td>
-<td>Top (header) margin</td>
-<td>next page</td>
-<td>1i
-</td>
-</tr>
-<tr VALIGN=top>
-<td>FM</td>
-<td>Bottom (footer) margin</td>
-<td>next page</td>
-<td>1i
-</td>
-</tr>
-<tr VALIGN=top>
-<td><hr />
-</td>
-</tr>
-</table>
- </dd></dl>
-<p>Note that there is no right margin setting. The combination of page offset and line length provide the information necessary to derive the right margin.  </p>
-<h3>Multiple columns</h3>
-<p> The <i>ms</i> macros can set text in as many columns as will reasonably fit on the page. The following macros are available. All of them force a page break if a multi-column mode is already set. However, if the current mode is single-column, starting a multi-column mode does <i>not</i> force a page break. </p>
-<dl>
-<dt><code>.1C</code></dt>
-<dd> <p> Single-column mode. </p>
- </dd>
-<dt><code>.2C</code></dt>
-<dd> <p> Two-column mode. </p>
- </dd>
-<dt><code>.MC</code></dt>
-<dd> <p> [<i>column-width</i> [<i>gutter-width</i>]] Multi-column mode. If you specify no arguments, it is equivalent to the <code>2C</code> macro. Otherwise, <i>column-width</i> is the width of each column and <i>gutter-width</i> is the space between columns. The <code>MINGW</code> number register is the default gutter width. </p>
- </dd></dl>
-<h3>Creating a table of contents</h3>
-<p> Wrap text that you want to appear in the table of contents in <code>XS</code> and <code>XE</code> macros. Use the <code>TC</code> macro to print the table of contents at the end of the document, resetting the page number to~<code>i</code> (Roman numeral~1). </p>
-<p>You can manually create a table of contents by specifying a page number as the first argument to <code>XS</code>. Add subsequent entries using the <code>XA</code> macro. For example: </p>
-<dl>
-<dd> <pre><code>.XS 1
-Introduction
-.XA 2
-A Brief History of the Universe
-.XA 729
-Details of Galactic Formation
-...
-.XE
-</code></pre>
- </dd></dl>
-<p>Use the <code>PX</code> macro to print a manually-generated table of contents without resetting the page number. </p>
-<p>If you give the argument <code>no</code> to either <code>PX</code> or <code>TC</code>, <i>groff</i> suppresses printing the title specified by the <code>\*[TOC]</code> string.  </p>
-<h3>Fractional point sizes</h3>
-<p> Traditionally, the <i>ms</i> macros only support integer values for the document&#8217;s font size and vertical spacing. To overcome this restriction, values larger than or equal to 1000 are taken as fractional values, multiplied by 1000. For example, &#8216;.nr~PS~10250&#8217; sets the font size to 10.25 points. </p>
-<p>The following four registers accept fractional point sizes: <code>PS</code>, <code>VS</code>, <code>FPS</code>, and <code>FVS</code>. </p>
-<p>Due to backwards compatibility, the value of <code>VS</code> must be smaller than 40000 (this is 40.0 points).  </p>
-<h2>DIFFERENCES FROM troff ms</h2>
-<p> The <i>groff ms</i> macros are a complete re-implementation, using no original AT&amp;T code. Since they take advantage of the extended features in <i>groff</i>, they cannot be used with AT&amp;T <i>troff</i>. Other differences include: </p>
-<dl>
-<dt>&bull;</dt>
-<dd> <p> The internals of <i>groff ms</i> differ from the internals of Unix <i>ms</i>. Documents that depend upon implementation details of Unix <i>ms</i> may not format properly with <i>groff ms</i>. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> The error-handling policy of <i>groff ms</i> is to detect and report errors, rather than silently to ignore them. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Some Bell Labs localisms are not implemented by default. However, if you call the otherwise undocumented <code>SC</code> section-header macro, you will enable implementations of three other archaic Bell Labs macros: <code>UC</code>, <code>P1</code>, and <code>P2</code>. These are not enabled by default because (a)~they were not documented, in the original <i>ms manual</i>, and (b)~the <code>P1</code> and <code>UC</code> macros both collide with different macros in the Berkeley version of <i>ms</i>. </p>
- </dd>
-<dd> <p> These emulations are sufficient to give back the 1976 Kernighan~&amp; Cherry paper <i>Typesetting Mathematics - User&#8217;s Guide</i> its section headings, and restore some text that had gone missing as arguments of undefined macros. No warranty express or implied is given as to how well the typographic details these produce match the original Bell Labs macros. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Berkeley localisms, in particular the <code>TM</code> and <code>CT</code> macros, are not implemented. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <i>Groff ms</i> does not work in compatibility mode (e.g., with the <code>-C</code> option). </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> There is no support for typewriter-like devices. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <i>Groff ms</i> does not provide cut marks. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Multiple line spacing is not supported (use a larger vertical spacing instead). </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Some Unix <i>ms</i> documentation says that the <code>CW</code> and <code>GW</code> number registers can be used to control the column width and gutter width, respectively. These number registers are not used in <i>groff ms</i>. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Macros that cause a reset (paragraphs, headings, etc.) may change the indent. Macros that change the indent do not increment or decrement the indent, but rather set it absolutely. This can cause problems for documents that define additional macros of their own. The solution is to use not the <code>in</code> request but instead the <code>RS</code> and <code>RE</code> macros. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> The number register <code>GS</code> is set to~1 by the <i>groff ms</i> macros, but is not used by the Unix <i>ms</i> macros. Documents that need to determine whether they are being formatted with Unix <i>ms</i> or <i>groff ms</i> should use this number register. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> To make <i>groff ms</i> use the default page offset (which also specifies the left margin), the <code>PO</code> number register must stay undefined until the first <code>ms</code> macro is evaluated. This implies that <code>PO</code> should not be used early in the document, unless it is changed also: remember that accessing an undefined register automatically defines it. <br/>
- </p>
- </dd></dl>
-<h3>Strings</h3>
-<p> You can redefine the following strings to adapt the <i>groff ms</i> macros to languages other than English: </p>
-<dl>
-<dd> <table>
-<tr VALIGN=top>
-<td><code>String</code></td>
-<td><code>Default Value</code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td><hr />
-</td>
-</tr>
-<tr VALIGN=top>
-<td>REFERENCES</td>
-<td>References
-</td>
-</tr>
-<tr VALIGN=top>
-<td>ABSTRACT</td>
-<td>ABSTRACT
-</td>
-</tr>
-<tr VALIGN=top>
-<td>TOC</td>
-<td>Table of Contents
-</td>
-</tr>
-<tr VALIGN=top>
-<td>MONTH1</td>
-<td>January
-</td>
-</tr>
-<tr VALIGN=top>
-<td>MONTH2</td>
-<td>February
-</td>
-</tr>
-<tr VALIGN=top>
-<td>MONTH3</td>
-<td>March
-</td>
-</tr>
-<tr VALIGN=top>
-<td>MONTH4</td>
-<td>April
-</td>
-</tr>
-<tr VALIGN=top>
-<td>MONTH5</td>
-<td>May
-</td>
-</tr>
-<tr VALIGN=top>
-<td>MONTH6</td>
-<td>June
-</td>
-</tr>
-<tr VALIGN=top>
-<td>MONTH7</td>
-<td>July
-</td>
-</tr>
-<tr VALIGN=top>
-<td>MONTH8</td>
-<td>August
-</td>
-</tr>
-<tr VALIGN=top>
-<td>MONTH9</td>
-<td>September
-</td>
-</tr>
-<tr VALIGN=top>
-<td>MONTH10</td>
-<td>October
-</td>
-</tr>
-<tr VALIGN=top>
-<td>MONTH11</td>
-<td>November
-</td>
-</tr>
-<tr VALIGN=top>
-<td>MONTH12</td>
-<td>December
-</td>
-</tr>
-<tr VALIGN=top>
-<td><hr />
-</td>
-</tr>
-</table>
- </dd></dl>
-<p>The <code>\*-</code> string produces an em dash---like this. </p>
-<p>Use <code>\*Q</code> and <code>\*U</code> to get a left and right typographer&#8217;s quote, respectively, in <i>troff</i> (and plain quotes in <i>nroff</i>).  </p>
-<h3>Text Settings</h3>
-<p> The <code>FAM</code> string sets the default font family. If this string is undefined at initialization, it is set to Times. </p>
-<p>The point size, vertical spacing, and inter-paragraph spacing for footnotes are controlled by the number registers <code>FPS</code>, <code>FVS</code>, and <code>FPD</code>; at initialization these are set to <code>\n(PS-2</code>, <code>\n[FPS]+2</code>, and <code>\n(PD/2</code>, respectively. If any of these registers are defined before initialization, the initialization macro does not change them. </p>
-<p>The hyphenation flags (as set by the <code>hy</code> request) are set from the <code>HY</code> register; the default is~6. </p>
-<p>Improved accent marks (as originally defined in Berkeley&#8217;s <i>ms</i> version) are available by specifying the <code>AM</code> macro at the beginning of your document. You can place an accent over most characters by specifying the string defining the accent directly after the character. For example, <code>n\*~</code> produces an n with a tilde over it.  </p>
-<h2>NAMING CONVENTIONS</h2>
-<p> The following conventions are used for names of macros, strings, and number registers. External names available to documents that use the <i>groff ms</i> macros contain only uppercase letters and digits. </p>
-<p>Internally the macros are divided into modules; naming conventions are as follows: </p>
-<dl>
-<dt>&bull;</dt>
-<dd> <p> Names used only within one module are of the form <i>module</i><code>*</code><i>name</i>. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Names used outside the module in which they are defined are of the form <i>module</i><code>@</code><i>name</i>. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Names associated with a particular environment are of the form <i>environment</i><code>:</code><i>name</i>; these are used only within the <code>par</code> module. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> <i>name</i> does not have a module prefix. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Constructed names used to implement arrays are of the form <i>array</i><code>!</code><i>index</i>. </p>
- </dd></dl>
-<p>Thus the groff ms macros reserve the following names: </p>
-<dl>
-<dt>&bull;</dt>
-<dd> <p> Names containing the characters <code>*</code>, <code>@</code>, and~<code>:</code>. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Names containing only uppercase letters and digits. </p>
- </dd></dl>
-<h2>FILES</h2>
-<p> <i>/usr/:share/:groff/:1.22.4/:tmac/ms.tmac</i> (a wrapper file for <i>s.tmac</i>) <br/>
- <i>/usr/:share/:groff/:1.22.4/:tmac/s.tmac</i>  </p>
-<h2>AUTHORS</h2>
-<p> The GNU version of the <i>ms</i> macro package was written by James Clark and contributors. This document was (re-)written by Larry Kollar  </p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-groff/">groff</a></code>(1), <code><a href="/docs/linux/man/1-troff/">troff</a></code>(1), <code><a href="/docs/linux/man/1-tbl/">tbl</a></code>(1), <code><a href="/docs/linux/man/1-pic/">pic</a></code>(1), <code><a href="/docs/linux/man/1-eqn/">eqn</a></code>(1), <code><a href="/docs/linux/man/1-refer/">refer</a></code>(1) </p>
-<p> <i>Groff: The GNU Implementation of troff</i>, by Trent A. Fisher and Werner Lemberg </p>
+<p>After <b>NH</b> is called, the assigned number is made available in the strings <b>SN-DOT</b> (as it appears in a printed heading with default formatting, followed by a terminating period) and <b>SN-NO-DOT</b> (with the terminating period omitted). These, and <b>SN-STYLE</b>, are GNU extensions.</p>
+<p>You can control the style used to print numbered headings by defining an appropriate alias for the string <b>SN-STYLE</b>. By default, <b>\*[SN-STYLE]</b> is aliased to <b>\*[SN-DOT]</b>. If you prefer to omit the terminating period from numbers appearing in numbered headings, you may alias it to <b>\*[SN-NO-DOT]</b>. Any such change in numbering style becomes effective from the next use of <b>NH</b> following redefinition of the alias for <b>\*[SN-STYLE]</b>. The formatted number of the current heading is available in <b>\*[SN]</b> (a feature first documented by Berkeley); this string facilitates its inclusion in, for example, table captions, equation labels, and <b>XS</b>/<b>XA</b>/<b>XE</b> table of contents entries.</p>
+<dl> 
+<dt><b>.SH</b> [<i>depth</i>]</dt> 
+<dd>Set an unnumbered heading. The optional <i>depth</i> argument is a GNU extension indicating the heading depth corresponding to the <i>depth</i> argument of <b>NH</b>. It matches the type size at which the heading is set to that of a numbered heading at the same depth when the <b>\n[GROWPS]</b> and <b>\n[PSINCR]</b> heading size adjustment mechanism is in effect.</dd>
+</dl>
+<p>The <b>PSINCR</b> register defines an increment in type size to be applied to a heading at a lesser depth than that specified in <b>\n[GROWPS]</b>. The value of <b>\n[PSINCR]</b> should be specified in points with the “<b>p</b>” scaling unit and may include a fractional component.</p>
+<p>The <b>GROWPS</b> register defines the heading depth above which the type size increment set by <b>\n[PSINCR]</b> becomes effective. For each heading depth less than the value of <b>\n[GROWPS]</b>, the type size is increased by <b>\n[PSINCR]</b>. Setting <b>\n[GROWPS]</b> to a value less than 2 disables the incremental heading size feature.</p>
+<p>In other words, if the value of <b>GROWPS</b> register is greater than the <i>depth</i> argument to a <b>NH</b> or <b>SH</b> call, the type size of a heading produced by these macros increases by <b>\n[PSINCR]</b> units over <b>\n[PS]</b> multiplied by the difference of <b>\n[GROWPS]</b> and <i>depth</i>. <b>GROWPS</b> and <b>PSINCR</b> are GNU extensions.</p>
+<p>In <i>groff ms,</i> the <b>NH</b> and <b>SH</b> macros consult the <b>HORPHANS</b> register to prevent the output of isolated headings at the bottom of a page; it specifies the minimum number of lines of the subsequent paragraph that must be kept on the same page as the heading. If insufficient space remains on the current page to accommodate the heading and this number of lines of paragraph text, <i>groff ms</i> forces a page break before setting the heading. Any display macro call or <i>tbl</i>, <i>pic</i>, or <i>eqn</i> region between the heading and the subsequent paragraph suppresses this grouping. This is a GNU extension.</p> <h3>Typeface and decoration</h3>
+<p>The <i>ms</i> macros provide a variety of ways to style text. Attend closely to the ordering of arguments labeled <i>pre</i> and <i>post,</i> which is not intuitive. Support for <i>pre</i> arguments is a GNU extension.</p>
+<dl> 
+<dt><b>.B</b> [<i>text</i> [<i>post</i> [<i>pre</i>]]]</dt> 
+<dd>Style <i>text</i> in bold, followed by <i>post</i> in the previous font style without intervening space, and preceded by <i>pre</i> similarly. Without arguments, <i>ms</i> styles subsequent text in bold until the next paragraphing, heading, or no-argument typeface macro call.</dd> 
+<dt><b>.R</b> [<i>text</i> [<i>post</i> [<i>pre</i>]]]</dt> 
+<dd>As <b>B</b>, but use the roman style (upright text of normal weight) instead of bold. Argument recognition is a GNU extension.</dd> 
+<dt><b>.I</b> [<i>text</i> [<i>post</i> [<i>pre</i>]]]</dt> 
+<dd>As <b>B</b>, but use an italic or oblique style instead of bold.</dd> 
+<dt><b>.BI</b> [<i>text</i> [<i>post</i> [<i>pre</i>]]]</dt> 
+<dd>As <b>B</b>, but use a bold italic or bold oblique style instead of upright bold. This is a Research Tenth Edition Unix extension.</dd> 
+<dt><b>.CW</b> [<i>text</i> [<i>post</i> [<i>pre</i>]]]</dt> 
+<dd>As <b>B</b>, but use a constant-width (monospaced) roman typeface instead of bold. This is a Research Tenth Edition Unix extension.</dd> 
+<dt><b>.BX</b> [<i>text</i>]</dt> 
+<dd>Typeset <i>text</i> and draw a box around it. On terminals, reverse video is used instead. If you want <i>text</i> to contain space, use unbreakable space or horizontal motion escape sequences (<b>\~</b>, <b>\</b><i>space</i>, <b>\^</b>, <b>\|</b>, <b>\0</b>, or <b>\h</b>).</dd> 
+<dt><b>.UL</b> [<i>text</i> [<i>post</i>]]</dt> 
+<dd>Typeset <i>text</i> with an underline. On terminals, <i>text</i> is bracketed with underscores (“_”). <i>post,</i> if present, is set after <i>text</i> with no intervening space.</dd> 
+<dt><b>.LG</b></dt> 
+<dd>Set subsequent text in larger type (2 points larger than the current size) until the next type size, paragraphing, or heading macro call. Call the macro multiple times to enlarge the type size further.</dd> 
+<dt><b>.SM</b></dt> 
+<dd>Set subsequent text in smaller type (2 points smaller than the current size) until the next type size, paragraphing, or heading macro call. Call the macro multiple times to reduce the type size further.</dd> 
+<dt><b>.NL</b></dt> 
+<dd>Set subsequent text at the normal type size (<b>\n[PS]</b>).</dd>
+</dl>
+<p>When <i>pre</i> is used, a hyphenation control escape sequence <b>\%</b> that would ordinarily start <i>text</i> must start <i>pre</i> instead.</p>
+<p><i>groff ms</i> also offers strings to begin and end super- and subscripting. These are GNU extensions.</p>
+<dl> 
+<dt><b>\*{</b></dt> 
+ 
+<dt><b>\*}</b></dt> 
+<dd>Begin and end superscripting, respectively.</dd> 
+<dt><b>\*&lt;</b></dt> 
+ 
+<dt><b>\*&gt;</b></dt> 
+<dd>Begin and end subscripting, respectively.</dd>
+</dl> <h3>Indented regions</h3>
+<p>You can indent a region of text while otherwise formatting it normally. Such indented regions can be nested.</p>
+<dl> 
+<dt><b>.RS</b></dt> 
+<dd>Begin a region where headings, paragraphs, and displays are indented (further) by <b>\n[PI]</b>.</dd> 
+<dt><b>.RE</b></dt> 
+<dd>End the (next) most recent indented region.</dd>
+</dl> <h3>Keeps, boxed keeps, and displays</h3>
+<p>On occasion, you may want to <i>keep</i> several lines of text, or a region of a document, together on a single page, preventing an automatic page break within certain boundaries. This can cause a page break to occur earlier than it normally would.</p>
+<p>You can alternatively specify a <i>floating keep:</i> if a keep cannot fit on the current page, <i>ms</i> holds it, allowing text following the keep (in the source document) to fill in the remainder of the current page. When the page breaks by reaching its bottom or by <b>bp</b> request, <i>ms</i> puts the floating keep at the beginning of the next page.</p>
+<dl> 
+<dt><b>.KS</b></dt> 
+<dd>Begin a keep.</dd> 
+<dt><b>.KF</b></dt> 
+<dd>Begin a floating keep.</dd> 
+<dt><b>.KE</b></dt> 
+<dd>End (floating) keep.</dd>
+</dl>
+<p>As an alternative to the keep mechanism, the <b>ne</b> request forces a page break if there is not at least the amount of vertical space specified in its argument remaining on the page. <br/>
+</p>
+<p>A <i>boxed keep</i> has a frame drawn around it.</p>
+<dl> 
+<dt><b>.B1</b></dt> 
+<dd>Begin a keep with a box drawn around it.</dd> 
+<dt><b>.B2</b></dt> 
+<dd>End boxed keep.</dd>
+</dl>
+<p>Boxed keep macros cause breaks; to box words within a line, recall <b>BX</b> in section “Highlighting” above. <i>ms</i> draws box lines close to the text they enclose so that they are usable within paragraphs. When boxing entire paragraphs thus, you may improve their appearance by calling <b>B1</b> after the first paragraphing macro, and invoking the <b>sp</b> request before calling <b>B2</b>.</p>
+<p>If you want a boxed keep to float, enclose the <b>B1</b> and <b>B2</b> calls within a pair of <b>KF</b> and <b>KE</b> calls. <br/>
+</p>
+<p><i>Displays</i> turn off filling; lines of verse or program code are shown with their lines broken as in the source document without requiring <b>br</b> requests between lines. Displays can be kept on a single page or allowed to break across pages. The <b>DS</b> macro begins a kept display of the layout specified in its first argument; non-kept displays are begun with dedicated macros corresponding to their layout.</p>
+<dl> 
+<dt><b>.DS L</b></dt> 
+ 
+<dt><b>.LD</b></dt> 
+<dd>Begin (<b>DS</b>: kept) left-aligned display.</dd> 
+<dt><b>.DS</b> [<b>I</b> [<i>indent</i>]]</dt> 
+ 
+<dt><b>.ID</b> [<i>indent</i>]</dt> 
+<dd>Begin (<b>DS</b>: kept) display indented by <i>indent</i> if specified, <b>\n[DI]</b> otherwise.</dd> 
+<dt><b>.DS B</b></dt> 
+ 
+<dt><b>.BD</b></dt> 
+<dd>Begin (<b>DS</b>: kept) block display: the entire display is left-aligned, but indented such that the longest line in the display is centered on the page.</dd> 
+<dt><b>.DS C</b></dt> 
+ 
+<dt><b>.CD</b></dt> 
+<dd>Begin (<b>DS</b>: kept) centered display: each line in the display is centered.</dd> 
+<dt><b>.DS R</b></dt> 
+ 
+<dt><b>.RD</b></dt> 
+<dd>Begin (<b>DS</b>: kept) right-aligned display. This is a GNU extension.</dd> 
+<dt><b>.DE</b></dt> 
+<dd>End any display.</dd>
+</dl>
+<p><i>groff ms</i> inserts the distance stored in <b>\n[DD]</b> before and after each pair of display macros; this is a Berkeley extension. This distance replaces any adjacent inter-paragraph distance or subsequent spacing prior to a section heading. The <b>DI</b> register is a GNU extension; its value is an indentation applied to displays created with <b>DS</b> and <b>ID</b> without arguments, to “<b>.DS I</b>” without an indentation argument, and to equations set with “<b>.EQ I</b>”. Changes to either register take effect at the next display boundary.</p> <h3>Tables, figures, equations, and references</h3>
+<p><i>ms</i> often sees use with the <i>tbl</i>, <i>pic</i>, <i>eqn</i>, and <i>refer</i> preprocessors. <i>groff ms</i> applies the <b>\n[DD]</b> distance to regions of the document preprocessed with <i>eqn</i>, <i>pic</i>, and <i>tbl</i>. Mark text meant for preprocessors by enclosing it in pairs of tokens as follows, with nothing between the dot and the macro name. Preprocessors match these tokens only at the start of an input line. The formatter interprets them as macro calls.</p>
+<dl> 
+<dt><b>.TS</b> [<b>H</b>]</dt> 
+ 
+<dt><b>.TE</b></dt> 
+<dd>Demarcate a table to be processed by the <i>tbl</i> preprocessor. The optional <b>H</b> argument instructs <i>ms</i> to repeat table rows (often column headings) at the top of each new page the table spans, if applicable; calling the <b>TH</b> macro marks the end of such rows. <i><a href="/docs/linux/man/1-tbl/">tbl</a></i>(1) provides a comprehensive reference to the preprocessor and offers examples of its use.</dd> 
+<dt><b>.PS </b><i>h v</i></dt> 
+ 
+<dt><b>.PE</b></dt> 
+ 
+<dt><b>.PF</b></dt> 
+<dd><b>PS</b> marks the start of a <i><a href="/docs/linux/man/1-pic/">pic</a></i>(1) preprocessor diagram; either of <b>PE</b> or <b>PF</b> ends it, the latter with “flyback” to the vertical position at its top. <i>h</i> and <i>v</i> are the horizontal and vertical dimensions of the picture; <i>pic</i> supplies them automatically.</dd> 
+<dt><b>.EQ</b> [<i>align</i> [<i>label</i>]]</dt> 
+ 
+<dt><b>.EN</b></dt> 
+<dd>Demarcate mathematics to be processed by the <i>eqn</i> preprocessor. <i>ms</i> centers the equation by default; <i>align</i> can be <b>C</b>, <b>L</b>, or <b>I</b> to (explicitly) center, left-align, or indent it by <b>\n[DI]</b>, respectively. <i>ms</i> right-aligns any <i>label</i>. See <i><a href="/docs/linux/man/1-eqn/">eqn</a></i>(1).</dd> 
+<dt><b>.[</b></dt> 
+ 
+<dt><b>.]</b></dt> 
+<dd>Demarcate a bibliographic citation to be processed by the <i>refer</i> preprocessor. <i><a href="/docs/linux/man/1-refer/">refer</a></i>(1) provides a comprehensive reference to the preprocessor and the format of its bibliographic database.</dd>
+</dl>
+<p>When <i>refer</i> emits collected references (as might be done on a “Works Cited” page), it interpolates the string <b>\*[REFERENCES]</b> as an unnumbered heading (<b>.SH</b>). <br/>
+</p>
+<p>Attempting to place a multi-page table inside a keep can lead to unpleasant results, particularly if the <i>tbl</i> “<b>allbox</b>” option is used.</p> <h3>Footnotes</h3>
+<p>A footnote is typically anchored to a place in the text with a <i>mark,</i> which is a small integer, a symbol, or arbitrary user-specified text.</p>
+<dl> 
+<dt><b>\**</b></dt> 
+<dd>Place an <i>automatic number,</i> an automatically generated numeric footnote mark, in the text. Each time this string is interpolated, the number it produces increments by one. Automatic numbers start at 1. This is a Berkeley extension.</dd>
+</dl>
+<p>Enclose the footnote text in <b>FS</b> and <b>FE</b> macro calls to set it at the nearest available “foot”, or bottom, of a text column or page.</p>
+<dl> 
+<dt><b>.FS</b> [<i>mark</i>]</dt> 
+<dd>Begin a footnote. The <b>FS-MARK</b> hook (see below) is called with any supplied <i>mark</i> argument, which is then also placed at the beginning of the footnote text. If <i>mark</i> is omitted, the next pending automatic number enqueued by interpolation of the <b>*</b> string is used, and if none exists, nothing is prefixed.</dd> 
+<dt><b>.FE</b></dt> 
+<dd>End footnote text.</dd>
+</dl>
+<p><i>groff ms</i> provides a hook macro, <b>FS-MARK</b>, for user-determined operations to be performed when the <b>FS</b> macro is called. It is passed the same arguments as <b>FS</b> itself. By default, this macro has an empty definition. <b>FS-MARK</b> is a GNU extension.</p>
+<p>Footnote text is formatted as paragraphs are, using analogous parameters. The registers <b>FI</b>, <b>FPD</b>, <b>FPS</b>, and <b>FVS</b> correspond to <b>PI</b>, <b>PD</b>, <b>PS</b>, and <b>VS</b>, respectively; <b>FPD</b>, <b>FPS</b>, and <b>FVS</b> are GNU extensions.</p>
+<p>The <b>FF</b> register controls the formatting of automatically numbered footnote paragraphs, and those for which <b>FS</b> is given a <i>mark</i> argument, at the bottom of a column or page as follows.</p> <dl> 
+<dt>0</dt> 
+<dd>Set an automatic number, or a specified <b>FS</b> <i>mark</i> argument, as a superscript (on typesetters) or surrounded by square brackets (on terminals). The footnote paragraph is indented as with <b>PP</b> if there is an <b>FS</b> argument or an automatic number, and as with <b>LP</b> otherwise. This is the default.</dd> 
+<dt>1</dt> 
+<dd>As <b>0</b>, but set <i>mark</i> as regular text, and follow an automatic number with a period.</dd> 
+<dt>2</dt> 
+<dd>As <b>1</b>, but without indentation (like <b>LP</b>).</dd> 
+<dt>3</dt> 
+<dd>As <b>1</b>, but set the footnote paragraph with <i>mark</i> hanging (like <b>IP</b>).</dd>
+</dl> <h3>Language and localization</h3>
+<p><i>groff ms</i> provides several strings that you can customize for your own purposes, or redefine to adapt the macro package to languages other than English. It is already localized for Czech, German, Spanish, French, Italian, Polish, Russian, and Swedish. Load the desired localization macro package after <i>ms</i>; see <i><a href="/docs/linux/man/5-groff_tmac/">groff_tmac</a></i>(5).</p>
+ <table> <tr style="border-bottom-style: solid;"> <td style="text-align: center;"><b>String</b></td> <td style="text-align: center;"><b>Default</b></td> </tr> <tr> <td>\*[REFERENCES]</td> <td>References</td> </tr> <tr> <td>\*[ABSTRACT]</td> <td>\f[I]ABSTRACT\f[]</td> </tr> <tr> <td>\*[TOC]</td> <td>Table of Contents</td> </tr> <tr> <td>\*[MONTH1]</td> <td>January</td> </tr> <tr> <td>\*[MONTH2]</td> <td>February</td> </tr> <tr> <td>\*[MONTH3]</td> <td>March</td> </tr> <tr> <td>\*[MONTH4]</td> <td>April</td> </tr> <tr> <td>\*[MONTH5]</td> <td>May</td> </tr> <tr> <td>\*[MONTH6]</td> <td>June</td> </tr> <tr> <td>\*[MONTH7]</td> <td>July</td> </tr> <tr> <td>\*[MONTH8]</td> <td>August</td> </tr> <tr> <td>\*[MONTH9]</td> <td>September</td> </tr> <tr> <td>\*[MONTH10]</td> <td>October</td> </tr> <tr> <td>\*[MONTH11]</td> <td>November</td> </tr> <tr style="border-bottom-style: solid;"> <td>\*[MONTH12]</td> <td>December</td> </tr>
+</table><p>The default for <b>ABSTRACT</b> includes font selection escape sequences to set the word in italics.</p><h3>Headers and footers</h3>
+<p>There are multiple ways to produce headers and footers. One is to define the strings <b>LH</b>, <b>CH</b>, and <b>RH</b> to set the left, center, and right headers, respectively; and <b>LF</b>, <b>CF</b>, and <b>RF</b> to set the left, center, and right footers. This approach suffices for documents that do not distinguish odd- and even-numbered pages.</p>
+<p>Another method is to call macros that set headers or footers for odd- or even-numbered pages. Each such macro takes a delimited argument separating the left, center, and right header or footer texts from each other. You can replace the neutral apostrophes (') shown below with any character not appearing in the header or footer text. These macros are Berkeley extensions. <br/>
+</p>
+<dl> 
+<dt><b>.OH</b> '<i>left</i>'<i>center</i>'<i>right</i>'</dt> 
+ 
+<dt><b>.OF</b> '<i>left</i>'<i>center</i>'<i>right</i>'</dt> 
+ 
+<dt><b>.EH</b> '<i>left</i>'<i>center</i>'<i>right</i>'</dt> 
+ 
+<dt><b>.EF</b> '<i>left</i>'<i>center</i>'<i>right</i>'</dt> 
+<dd>The <b>OH</b> and <b>EH</b> macros define headers for odd- (recto) and even-numbered (verso) pages, respectively; the <b>OF</b> and <b>EF</b> macros define footers for them.</dd>
+</dl>
+<p>With either method, a percent sign <b>%</b> in header or footer text is replaced by the current page number. By default, <i>ms</i> places no header on a page numbered “1” (regardless of its number format).</p>
+<dl> 
+<dt><b>.P1</b></dt> 
+<dd>Typeset the header even on page 1. To be effective, this macro must be called before the header trap is sprung on any page numbered “1”. This is a Berkeley extension.</dd>
+</dl>
+<p>For even greater flexibility, <i>ms</i> is designed to permit the redefinition of the macros that are called when formatter traps that ordinarily cause the headers and footers to be output are sprung. <b>PT</b> (“page trap”) is called by <i>ms</i> when the header is to be written, and <b>BT</b> (“bottom trap”) when the footer is to be. The <i>groff</i> page location trap that <i>ms</i> sets up to format the header also calls the (normally undefined) <b>HD</b> macro after <b>PT</b>; you can define <b>HD</b> if you need additional processing after setting the header. The <b>HD</b> hook is a Berkeley extension. Any such macros you (re)define must implement any desired specialization for odd-, even-, or first numbered pages.</p> <h3>Tab stops</h3>
+<p>Use the <b>ta</b> request to set tab stops as needed.</p>
+<dl> 
+<dt><b>.TA</b></dt> 
+<dd>Reset the tab stops to the <i>ms</i> default (every 5 ens). Redefine this macro to create a different set of default tab stops.</dd>
+</dl> <h3>Margins</h3>
+<p>Control margins using the registers summarized in the “Margins” portion of the table in section “Document control settings” above. There is no setting for the right margin; the combination of page offset <b>\n[PO]</b> and line length <b>\n[LL]</b> determines it.</p> <h3>Multiple columns</h3>
+<p><i>ms</i> can set text in as many columns as reasonably fit on the page. The following macros force a page break if a multi-column layout is active when they are called. <b>\n[MINGW]</b> is the default minimum gutter width; it is a GNU extension. When multiple columns are in use, keeps and the <b>HORPHANS</b> and <b>PORPHANS</b> registers work with respect to column breaks instead of page breaks.</p>
+<dl> 
+<dt><b>.1C</b></dt> 
+<dd>Arrange page text in a single column (the default).</dd> 
+<dt><b>.2C</b></dt> 
+<dd>Arrange page text in two columns.</dd> 
+<dt><b>.MC</b> [<i>column-width</i> [<i>gutter-width</i>]]</dt> 
+<dd>Arrange page text in multiple columns. If you specify no arguments, it is equivalent to the <b>2C</b> macro. Otherwise, <i>column-width</i> is the width of each column and <i>gutter-width</i> is the minimum distance between columns.</dd>
+</dl> <h3>Creating a table of contents</h3>
+<p>Define an entry to appear in the table of contents by bracketing its text between calls to the <b>XS</b> and <b>XE</b> macros. A typical application is to call them immediately after <b>NH</b> or <b>SH</b> and repeat the heading text within them. The <b>XA</b> macro, used within <b>XS</b>/<b>XE</b> pairs, supplements an entry—for instance, when it requires multiple output lines, whether because a heading is too long to fit or because style dictates that page numbers not be repeated. You may wish to indent the text thus wrapped to correspond to its heading depth; this can be done in the entry text by prefixing it with tabs or horizontal motion escape sequences, or by providing a second argument to the <b>XA</b> macro. <b>XS</b> and <b>XA</b> automatically associate the page number where they are called with the text following them, but they accept arguments to override this behavior. At the end of the document, call <b>TC</b> or <b>PX</b> to emit the table of contents; <b>TC</b> resets the page number to <b>i</b> (Roman numeral one), and then calls <b>PX</b>. All of these macros are Berkeley extensions.</p>
+<dl> 
+<dt><b>.XS</b> [<i>page-number</i>]</dt> 
+ 
+<dt><b>.XA</b> [<i>page-number</i> [<i>indentation</i>]]</dt> 
+ 
+<dt><b>.XE</b></dt> 
+<dd>Begin, supplement, and end a table of contents entry. Each entry is associated with <i>page-number</i> (otherwise the current page number); a <i>page-number</i> of “<b>no</b>” prevents a leader and page number from being emitted for that entry. Use of <b>XA</b> within <b>XS</b>/<b>XE</b> is optional; it can be repeated. If <i>indentation</i> is present, a supplemental entry is indented by that amount; ens are assumed if no unit is indicated. Text on input lines between <b>XS</b> and <b>XE</b> is stored for later recall by <b>PX</b>.</dd> 
+<dt><b>.PX</b> [<b>no</b>]</dt> 
+<dd>Switch to single-column layout. Unless “<b>no</b>” is specified, center and interpolate <b>\*[TOC]</b> in bold and two points larger than the body text. Emit the table of contents entries.</dd> 
+<dt><b>.TC</b> [<b>no</b>]</dt> 
+<dd>Set the page number to 1, the page number format to lowercase Roman numerals, and call <b>PX</b> (with a “<b>no</b>” argument, if present).</dd>
+</dl>
+<p>The remaining features in this subsection are GNU extensions. <i>groff ms</i> obviates the need to repeat heading text after <b>XS</b> calls. Call <b>XN</b> and <b>XH</b> after <b>NH</b> and <b>SH</b>, respectively. Text to be appended to the formatted section heading, but not to appear in the table of contents entry, can follow these calls.</p>
+<dl> 
+<dt><b>.XN </b><i>heading-text</i></dt> 
+<dd>Format <i>heading-text</i> and create a corresponding table of contents entry; the indentation is computed from the <i>depth</i> argument of the preceding <b>NH</b> call.</dd> 
+<dt><b>.XH </b><i>depth heading-text</i></dt> 
+<dd>As <b>XN</b>, but use <i>depth</i> to determine the indentation.</dd>
+</dl>
+<p><i>groff ms</i> encourages customization of table of contents entry production. (Re-)define any of the following macros as desired.</p>
+<dl> 
+<dt><b>.XN-REPLACEMENT </b><i>heading-text</i></dt> 
+ 
+<dt><b>.XH-REPLACEMENT </b><i>depth heading-text</i></dt> 
+<dd>These hook macros implement <b>XN</b> and <b>XH</b>, and call <b>XN-INIT</b> and <b>XH-INIT</b>, respectively, then call <b>XH-UPDATE-TOC</b> with the arguments given them.</dd> 
+<dt><b>.XH-INIT</b></dt> 
+ 
+<dt><b>.XN-INIT</b></dt> 
+<dd>These hook macros do nothing by default.</dd> 
+<dt><b>.XH-UPDATE-TOC </b><i>depth heading-text</i></dt> 
+<dd>Bracket <i>heading-text</i> with <b>XS</b> and <b>XE</b> calls, indenting it by 2 ens per level of <i>depth</i> beyond the first.</dd>
+</dl>
+<p>You can customize the style of the leader that bridges each table of contents entry with its page number; define the <b>TC-LEADER</b> special character by using the <b>char</b> request. A typical leader combines the dot glyph “<b>.</b>” with a horizontal motion escape sequence to spread the dots. The width of the page number field is stored in the <b>TC-MARGIN</b> register.</p> <h2>Differences from AT&amp;T <i>ms</i></h2>
+<p>The <i>groff ms</i> macros are an independent reimplementation, using no AT&amp;T code. Since they take advantage of the extended features of <i>groff</i>, they cannot be used with AT&amp;T <i>troff</i>. <i>groff ms</i> supports features described above as Berkeley and Research Tenth Edition Unix extensions, and adds several of its own.</p>
+<dl> 
+<dt>•</dt> 
+<dd>The internals of <i>groff ms</i> differ from those of AT&amp;T <i>ms</i>. Documents that depend upon implementation details of AT&amp;T <i>ms</i> may not format properly with <i>groff ms</i>. Such details include macros whose function was not documented in the AT&amp;T <i>ms</i> manual (“Typing Documents on the UNIX System: Using the -ms Macros with Troff and Nroff”, M. E. Lesk, Bell Laboratories, 1978).</dd> 
+<dt>•</dt> 
+<dd>The error-handling policy of <i>groff ms</i> is to detect and report errors, rather than to ignore them silently.</dd> 
+<dt>•</dt> 
+<dd>Research Tenth Edition Unix supported <b>P1</b>/<b>P2</b> macros to bracket code examples; <i>groff ms</i> does not.</dd> 
+<dt>•</dt> 
+<dd><i>groff ms</i> does not work in GNU <i>troff</i>'s AT&amp;T compatibility mode. If loaded when that mode is enabled, it aborts processing with a diagnostic message.</dd> 
+<dt>•</dt> 
+<dd>Multiple line spacing is not supported. Use a larger vertical spacing instead.</dd> 
+<dt>•</dt> 
+<dd><i>groff ms</i> uses the same header and footer defaults in both <i>nroff</i> and <i>troff</i> modes as AT&amp;T <i>ms</i> does in <i>troff</i> mode; AT&amp;T's default in <i>nroff</i> mode is to put the date, in U.S. traditional format (e.g., “January 1, 2021”), in the center footer (the <b>CF</b> string).</dd> 
+<dt>•</dt> 
+<dd>Many <i>groff ms</i> macros, including those for paragraphs, headings, and displays, cause a reset of paragraph rendering parameters, and may change the indentation; they do so not by incrementing or decrementing it, but by setting it absolutely. This can cause problems for documents that define additional macros of their own that manipulate indentation. Use <b>RS</b> and <b>RE</b> instead of the <b>in</b> request.</dd> 
+<dt>•</dt> 
+<dd>AT&amp;T <i>ms</i> interpreted the values of the registers <b>PS</b> and <b>VS</b> in points, and did not support the use of scaling units with them. <i>groff ms</i> interprets values of the registers <b>PS</b>, <b>VS</b>, <b>FPS</b>, and <b>FVS</b>, equal to or larger than 1,000 (one thousand) as decimal fractions multiplied by 1,000. (Register values are converted to and stored as basic units. See “Measurements” in the <i>groff</i> Texinfo manual or in <i><a href="/docs/linux/man/7-groff/">groff</a></i>(7)). This threshold makes use of a scaling unit with these parameters practical for high-resolution devices while preserving backward compatibility. It also permits expression of non-integral type sizes. For example, “<b>groff -rPS=10.5p</b>” at the shell prompt is equivalent to placing “<b>.nr PS 10.5p</b>” at the beginning of the document.</dd> 
+<dt>•</dt> 
+<dd>AT&amp;T <i>ms</i>'s <b>AU</b> macro supported arguments whose values were used with some non-<b>RP</b> document types; that of <i>groff ms</i> does not.</dd> 
+<dt>•</dt> 
+<dd>Right-aligned displays are available. The AT&amp;T <i>ms</i> manual observes that “it is tempting to assume that “<b>.DS R</b>” will right adjust lines, but it doesn't work”. In <i>groff ms</i>, it does.</dd> 
+<dt>•</dt> 
+<dd>To make <i>groff ms</i> use the default page offset (which also specifies the left margin), the <b>PO</b> register must stay undefined until the first <i>ms</i> macro is called. This implies that <b>\n[PO]</b> should not be used early in the document, unless it is changed also: accessing an undefined register automatically defines it.</dd> 
+<dt>•</dt> 
+<dd><i>groff ms</i> supports the <b>PN</b> register, but it is not necessary; you can access the page number via the usual <b>%</b> register and invoke the <b>af</b> request to assign a different format to it if desired. (If you redefine the <i>ms</i> <b>PT</b> macro and desire special treatment of certain page numbers—like “<b>1</b>”—you may need to handle a non-Arabic page number format, as <i>groff ms</i>'s <b>PT</b> does; see the macro package source. <i>groff ms</i> aliases the <b>PN</b> register to <b>%</b>.)</dd> 
+<dt>•</dt> 
+<dd>The AT&amp;T <i>ms</i> manual documents registers <b>CW</b> and <b>GW</b> as setting the default column width and “intercolumn gap”, respectively, and which applied when <b>MC</b> was called with fewer than two arguments. <i>groff ms</i> instead treats <b>MC</b> without arguments as synonymous with <b>2C</b>; there is thus no occasion for a default column width register. Further, the <b>MINGW</b> register and the second argument to <b>MC</b> specify a <i>minimum</i> space between columns, not the fixed gutter width of AT&amp;T <i>ms</i>.</dd> 
+<dt>•</dt> 
+<dd>The AT&amp;T <i>ms</i> manual did not document the <b>QI</b> register; Berkeley and <i>groff ms</i> do.</dd> 
+<dt>•</dt> 
+<dd><i>groff ms</i> sets the register <b>GS</b> to 1; the AT&amp;T <i>ms</i> package does not use it. A document can test its value to determine whether it is being formatted with <i>groff ms</i> or another implementation.</dd>
+</dl> <h3>Unix Version 7 macros unimplemented by <i>groff ms</i></h3>
+<p>Several macros described in the Unix Version 7 <i>ms</i> documentation are unimplemented by <i>groff ms</i> because they are specific to the requirements of documents produced internally by Bell Laboratories, some of which also require a glyph for the Bell System logo that <i>groff</i> does not support. These macros implemented several document type formats (<b>EG</b>, <b>IM</b>, <b>MF</b>, <b>MR</b>, <b>TM</b>, <b>TR</b>), were meaningful only in conjunction with the use of certain document types (<b>AT</b>, <b>CS</b>, <b>CT</b>, <b>OK</b>, <b>SG</b>), stored the postal addresses of Bell Labs sites (<b>HO</b>, <b>IH</b>, <b>MH</b>, <b>PY</b>, <b>WH</b>), or lacked a stable definition over time (<b>UX</b>).</p> <h2>Legacy features</h2>
+<p><i>groff ms</i> retains some legacy features solely to support formatting of historical documents; contemporary ones should not use them because they can render poorly. See <i><a href="/docs/linux/man/7-groff_char/">groff_char</a></i>(7) instead.</p> <h3>AT&amp;T <i>ms</i> accent mark strings</h3>
+<p>AT&amp;T <i>ms</i> defined accent mark strings as follows.</p>
+
+<table> <tr style="border-bottom-style: solid;"> <td style="text-align: center;"><b>String</b></td> <td><b>Description</b></td> </tr> <tr> <td>\*[']</td> <td>Apply acute accent to subsequent glyph.</td> </tr> <tr> <td>\*[`]</td> <td>Apply grave accent to subsequent glyph.</td> </tr> <tr> <td>\*[:]</td> <td>Apply dieresis (umlaut) to subsequent glyph.</td> </tr> <tr> <td>\*[^]</td> <td>Apply circumflex accent to subsequent glyph.</td> </tr> <tr> <td>\*[~]</td> <td>Apply tilde accent to subsequent glyph.</td> </tr> <tr> <td>\*[C]</td> <td>Apply caron to subsequent glyph.</td> </tr> <tr> <td>\*[,]</td> <td>Apply cedilla to subsequent glyph.</td> </tr>
+</table> <h3>Berkeley <i>ms</i> accent mark and glyph strings</h3>
+<p>Berkeley <i>ms</i> offered an <b>AM</b> macro; calling it redefined the AT&amp;T accent mark strings (except for <b>\*C</b>), applied them to the <i>preceding</i> glyph, and defined additional strings, some for spacing glyphs.</p>
+<dl> 
+<dt><b>.AM</b></dt> 
+<dd>Enable alternative accent mark and glyph-producing strings.</dd>
+</dl>
+
+<table> <tr style="border-bottom-style: solid;"> <td style="text-align: center;"><b>String</b></td> <td><b>Description</b></td> </tr> <tr> <td>\*[']</td> <td>Apply acute accent to preceding glyph.</td> </tr> <tr> <td>\*[`]</td> <td>Apply grave accent to preceding glyph.</td> </tr> <tr> <td>\*[:]</td> <td>Apply dieresis (umlaut) to preceding glyph.</td> </tr> <tr> <td>\*[^]</td> <td>Apply circumflex accent to preceding glyph.</td> </tr> <tr> <td>\*[~]</td> <td>Apply tilde accent to preceding glyph.</td> </tr> <tr> <td>\*[,]</td> <td>Apply cedilla to preceding glyph.</td> </tr> <tr> <td>\*[/]</td> <td>Apply stroke (slash) to preceding glyph.</td> </tr> <tr> <td>\*[v]</td> <td>Apply caron to preceding glyph.</td> </tr> <tr> <td>\*[_]</td> <td>Apply macron to preceding glyph.</td> </tr> <tr> <td>\*[.]</td> <td>Apply underdot to preceding glyph.</td> </tr> <tr style="border-bottom-style: solid;"> <td>\*[o]</td> <td>Apply ring accent to preceding glyph.</td> </tr> <tr> <td>\*[?]</td> <td>Interpolate inverted question mark.</td> </tr> <tr> <td>\*[!]</td> <td>Interpolate inverted exclamation mark.</td> </tr> <tr> <td>\*[8]</td> <td>Interpolate small letter sharp s.</td> </tr> <tr> <td>\*[q]</td> <td>Interpolate small letter o with hook accent (ogonek).</td> </tr> <tr> <td>\*[3]</td> <td>Interpolate small letter yogh.</td> </tr> <tr> <td>\*[d-]</td> <td>Interpolate small letter eth.</td> </tr> <tr> <td>\*[D-]</td> <td>Interpolate capital letter eth.</td> </tr> <tr> <td>\*[th]</td> <td>Interpolate small letter thorn.</td> </tr> <tr> <td>\*[TH]</td> <td>Interpolate capital letter thorn.</td> </tr> <tr> <td>\*[ae]</td> <td>Interpolate small ae ligature.</td> </tr> <tr> <td>\*[AE]</td> <td>Interpolate capital ae ligature.</td> </tr> <tr> <td>\*[oe]</td> <td>Interpolate small oe ligature.</td> </tr> <tr> <td>\*[OE]</td> <td>Interpolate capital oe ligature.</td> </tr>
+</table> <h2>Naming conventions</h2>
+<p>External names available to documents that use the <i>groff ms</i> macros contain only uppercase letters and digits. The package reserves for internal use the following identifiers:</p>
+<dl> 
+<dt>•</dt> 
+<dd>those containing the characters <b>*</b>, <b>@</b>, and <b>:</b>; and</dd> 
+<dt>•</dt> 
+<dd>those containing only uppercase letters and digits.</dd>
+</dl>
+<p>When selecting a name for your document's own macros, strings, and registers, avoid those reserved by <i>groff ms</i> and those defined by GNU <i>troff</i>. See <i><a href="/docs/linux/man/7-groff/">groff</a></i>(7) for complete lists thereof.</p>
+<p><i>groff ms</i> organizes most of its internal names into modules. The naming convenion is as follows.</p>
+<dl> 
+<dt>•</dt> 
+<dd>Names used only within one module are of the form <i>module</i><b>*</b><i>name</i>.</dd> 
+<dt>•</dt> 
+<dd>Names used outside the module in which they are defined are of the form <i>module</i><b>@</b><i>name</i>.</dd> 
+<dt>•</dt> 
+<dd>Names associated with a particular environment are of the form <i>environment</i><b>:</b><i>name</i>; these are used only within the <b>par</b> module.</dd> 
+<dt>•</dt> 
+<dd><i>name</i> does not have a module prefix.</dd> 
+<dt>•</dt> 
+<dd>Names constructed to implement arrays are of the form <i>array</i><b>!</b><i>index</i>.</dd>
+</dl> <h2>Files</h2>
+<dl> 
+<dt><i>/usr/share/groff/1.24.1/tmac/s.tmac</i></dt> 
+<dd>implements the package.</dd> 
+<dt><i>/usr/share/groff/1.24.1/tmac/refer-ms.tmac</i></dt> 
+<dd>implements <i><a href="/docs/linux/man/1-refer/">refer</a></i>(1) support for <i>ms</i>.</dd> 
+<dt><i>/usr/share/groff/1.24.1/tmac/ms.tmac</i></dt> 
+<dd>is a wrapper enabling the package to be loaded with the option “<b>-m ms</b>”.</dd>
+</dl> <h2>Authors</h2>
+<p>The GNU version of the <i>ms</i> macro package was written by James Clark and contributors. This document was written by Clark, <a href="mailto:lkollar@despammed.com">Larry Kollar</a>, and <a href="mailto:g.branden.robinson@gmail.com">G. Branden Robinson</a>.</p> <h2>See also</h2>
+<p>A manual is available in source and rendered form. On your system, it may be compressed and/or available in additional formats.</p>
+<dl> 
+<dt><i>/usr/share/doc/groff-base/ms.ms</i></dt> 
+ 
+<dt><i>/usr/share/doc/groff-base/ms.ps</i></dt> 
+<dd>“Using <i>groff</i> with the <i>ms</i> Macro Package”; Larry Kollar and G. Branden Robinson.</dd> 
+<dt><i>/usr/share/doc/groff-base/msboxes.ms</i></dt> 
+ 
+<dt><i>/usr/share/doc/groff-base/msboxes.pdf</i></dt> 
+<dd>“Using PDF boxes with <i>groff</i> and the <i>ms</i> macros”; Deri James. <b>BOXSTART</b> and <b>BOXSTOP</b> macros are available via the <i>sboxes</i> extension package, enabling colored, bordered boxes when the <b>pdf</b> output device is used.</dd>
+</dl>
+<p><i>Groff: The GNU Implementation of troff</i>, by Trent A. Fisher and Werner Lemberg, is the primary <i>groff</i> manual. You can browse it interactively with “info groff”.</p>
+<p><i><a href="/docs/linux/man/1-groff/">groff</a></i>(1), <i><a href="/docs/linux/man/1-troff/">troff</a></i>(1), <i><a href="/docs/linux/man/1-tbl/">tbl</a></i>(1), <i><a href="/docs/linux/man/1-pic/">pic</a></i>(1), <i><a href="/docs/linux/man/1-eqn/">eqn</a></i>(1), <i><a href="/docs/linux/man/1-refer/">refer</a></i>(1)</p>

@@ -7,40 +7,30 @@ url: "/docs/linux/man/8-ddns-confgen/"
 description: "ddns-confgen – ddns key generation tool"
 ---
 
-<p>ddns-confgen &#8211; ddns key generation tool</p>
-<h2>Synopsis</h2>
-<dl>
-<dt> <code>ddns-confgen</code> [<code>-a&nbsp;</code><i>algorithm</i>] [<code>-h</code>] [<code>-k&nbsp;</code><i>keyname</i>] [<code>-r&nbsp;</code><i>randomfile</i>] [-s&nbsp;<i>name</i> | -z&nbsp;<i>zone</i>] [<code>-q</code>] [name]</dt></dl>
-<h2>Description</h2>
-<p><code>ddns-confgen</code></p>
-<dd>generates a key for use by <code>nsupdate</code> and <code>named</code>. It simplifies configuration of dynamic zones by generating a key and providing the <code>nsupdate</code> and <code>named.conf</code> syntax that will be needed to use it, including an example <code>update-policy</code> statement. </dd>
-<p> If a domain name is specified on the command line, it will be used in the name of the generated key and in the sample <code>named.conf</code> syntax. For example, <code>ddns-confgen example.com</code> would generate a key called &quot;ddns-key.example.com&quot;, and sample <code>named.conf</code> command that could be used in the zone definition for &quot;example.com&quot;. </p>
-<p> Note that <code>named</code> itself can configure a local DDNS key for use with <code>nsupdate -l</code>. <code>ddns-confgen</code> is only needed when a more elaborate configuration is required: for instance, if <code>nsupdate</code> is to be used from a remote system.</p>
-<h2>Options</h2>
-<p>-a <i>algorithm</i></p>
-<dl>
-<dd>Specifies the algorithm to use for the TSIG key. Available choices are: hmac-md5, hmac-sha1, hmac-sha224, hmac-sha256, hmac-sha384 and hmac-sha512. The default is hmac-sha256.</dd></dl>
-<p> -h</p>
-<dl>
-<dd>Prints a short summary of the options and arguments to <code>ddns-confgen</code>.</dd></dl>
-<p> -k <i>keyname</i></p>
-<dl>
-<dd>Specifies the key name of the DDNS authentication key. The default is <code>ddns-key</code> when neither the <code>-s</code> nor <code>-z</code> option is specified; otherwise, the default is <code>ddns-key</code> as a separate label followed by the argument of the option, e.g., <code>ddns-key.example.com.</code> The key name must have the format of a valid domain name, consisting of letters, digits, hyphens and periods.</dd></dl>
-<p> -q</p>
-<dl>
-<dd>Quiet mode: Print only the key, with no explanatory text or usage examples.</dd></dl>
-<p> -r <i>randomfile</i></p>
-<dl>
-<dd>Specifies a source of random data for generating the authorization. If the operating system does not provide a <i>/dev/random</i> or equivalent device, the default source of randomness is keyboard input. <i>randomdev</i> specifies the name of a character device or file containing random data to be used instead of the default. The special value <i>keyboard</i> indicates that keyboard input should be used.</dd></dl>
-<p> -s <i>name</i></p>
-<dl>
-<dd>Single host mode: The example <code>named.conf</code> text shows how to set an update policy for the specified <i>name</i> using the &quot;name&quot; nametype. The default key name is ddns-key.<i>name</i>. Note that the &quot;self&quot; nametype cannot be used, since the name to be updated may differ from the key name. This option cannot be used with the <code>-z</code> option.</dd></dl>
-<p> -z <i>zone</i></p>
-<dl>
-<dd>zone mode: The example <code>named.conf</code> text shows how to set an update policy for the specified <i>zone</i> using the &quot;zonesub&quot; nametype, allowing updates to all subdomain names within that <i>zone</i>. This option cannot be used with the <code>-s</code> option.</dd></dl>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/1-nsupdate/">nsupdate</a></code>(1), <code><a href="/docs/linux/man/5-named-conf/">named.conf</a></code>(5), <code><a href="/docs/linux/man/8-named/">named</a></code>(8), BIND 9 Administrator Reference Manual.</p>
-<h2>Author</h2>
-<p>Internet Systems Consortium</p>
-<h2>Copyright</h2>
-<p>Copyright &#169; 2009 Internet Systems Consortium, Inc. (&quot;ISC&quot;)</p>
+<p>ddns-confgen – ddns key generation tool</p> <h2>SYNOPSIS</h2>
+<pre><code>ddns-confgen [-a algorithm] [-h] [-k
+    keyname] [-q] [-s name] [-z zone]</code></pre><h2>DESCRIPTION</h2>
+<p><b>ddns-confgen</b> is an utility that generates keys for use in TSIG signing. The resulting keys can be used, for example, to secure dynamic DNS updates to a zone, or for the <b>rndc</b> &lt;#std-iscman-rndc&gt; command channel.</p>
+<p>The key name can specified using <b>-k</b> parameter and defaults to <b>ddns-key</b>. The generated key is accompanied by configuration text and instructions that can be used with <b>nsupdate</b> &lt;#std-iscman-nsupdate&gt; and <b>named</b> &lt;#std-iscman-named&gt; when setting up dynamic DNS, including an example <b>update-policy</b> statement. (This usage is similar to the <b>rndc-confgen</b> &lt;#std-iscman-rndc-confgen&gt; command for setting up command-channel security.)</p>
+<p>Note that <b>named</b> &lt;#std-iscman-named&gt; itself can configure a local DDNS key for use with <b>nsupdate -l</b> &lt;#cmdoption-nsupdate-l&gt;; it does this when a zone is configured with <b>update-policy local;</b>. <b>ddns-confgen</b> is only needed when a more elaborate configuration is required: for instance, if <b>nsupdate</b> &lt;#std-iscman-nsupdate&gt; is to be used from a remote system.</p> <h2>OPTIONS</h2> <dl> 
+<dt><b>-a algorithm</b></dt> 
+<dd>This option specifies the algorithm to use for the TSIG key. Available choices are: hmac-md5, hmac-sha1, hmac-sha224, hmac-sha256, hmac-sha384, and hmac-sha512. The default is hmac-sha256. Options are case-insensitive, and the &quot;hmac-&quot; prefix may be omitted.</dd>
+</dl><dl> 
+<dt><b>-h</b></dt> 
+<dd>This option prints a short summary of options and arguments.</dd>
+</dl><dl> 
+<dt><b>-k keyname</b></dt> 
+<dd>This option specifies the key name of the DDNS authentication key. The default is <b>ddns-key</b> when neither the <b>-s</b> nor <b>-z</b> option is specified; otherwise, the default is <b>ddns-key</b> as a separate label followed by the argument of the option, e.g., <b>ddns-key.example.com.</b> The key name must have the format of a valid domain name, consisting of letters, digits, hyphens, and periods.</dd>
+</dl><dl> 
+<dt><b>-q</b></dt> 
+<dd>This option enables quiet mode, which prints only the key, with no explanatory text or usage examples. This is essentially identical to <b>tsig-keygen</b> &lt;#std-iscman-tsig-keygen&gt;.</dd>
+</dl><dl> 
+<dt><b>-s name</b></dt> 
+<dd>This option generates a configuration example to allow dynamic updates of a single hostname. The example <b>named.conf</b> &lt;#std-iscman-named.conf&gt; text shows how to set an update policy for the specified name using the &quot;name&quot; nametype. The default key name is <b>ddns-key.name</b>. Note that the &quot;self&quot; nametype cannot be used, since the name to be updated may differ from the key name. This option cannot be used with the <b>-z</b> option.</dd>
+</dl><dl> 
+<dt><b>-z zone</b></dt> 
+<dd>This option generates a configuration example to allow dynamic updates of a zone. The example <b>named.conf</b> &lt;#std-iscman-named.conf&gt; text shows how to set an update policy for the specified zone using the &quot;zonesub&quot; nametype, allowing updates to all subdomain names within that zone. This option cannot be used with the <b>-s</b> option.</dd>
+</dl><h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-nsupdate/">nsupdate</a>(1)</b> &lt;#std-iscman-nsupdate&gt;, <b><a href="/docs/linux/man/5-named-conf/">named.conf</a>(5)</b> &lt;#std-iscman-named.conf&gt;, <b><a href="/docs/linux/man/8-named/">named</a>(8)</b> &lt;#std-iscman-named&gt;, BIND 9 Administrator Reference Manual.</p> <h2>Author</h2>
+<p>Internet Systems Consortium</p> <h2>Copyright</h2>
+<p>2026, Internet Systems Consortium</p>
