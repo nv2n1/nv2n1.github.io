@@ -1,0 +1,10 @@
+# bulk-248.state - 9 changed (9 updated, 0 added, 1193 lines)
+8:update-initramfs
+8:update-perl-sax-parsers
+8:vsftpd
+8:wpa_action
+8:wpa_background
+8:wpa_cli
+8:wpa_passphrase
+8:wpa_supplicant
+8:zcav
