@@ -7,9 +7,7 @@ url: "/docs/linux/man/3-fcconfiggetcurrent/"
 description: "FcConfigGetCurrent – Return current configuration"
 ---
 
-<p>FcConfigGetCurrent &#8211; Return current configuration </p>
-<h2>Synopsis</h2>
-<p><code>#include &lt;fontconfig/fontconfig.h&gt; </p>
-<p> FcConfig * FcConfigGetCurrent (void</code><i></i><code>); </code></p>
-<h2>Description</h2>
+<p>FcConfigGetCurrent – Return current configuration</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;fontconfig/fontconfig.h&gt;
+FcConfig * FcConfigGetCurrent (void);</code></pre><h2>DESCRIPTION</h2>
 <p>Returns the current default configuration.</p>
