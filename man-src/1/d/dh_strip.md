@@ -8,48 +8,34 @@ url: "/docs/linux/man/1-dh_strip/"
 description: "dh_strip – strip executables, shared libraries, and some static libraries"
 ---
 
-<p> dh_strip &#8211; strip executables, shared libraries, and some static libraries </p>
-<h2>SYNOPSIS</h2>
-<p> <code>dh_strip</code> [<i>debhelper options</i>] [<code>-X</code><i>item</i>] [<code>--dbg-package=</code><i>package</i>] [<code>--keep-debug</code>]</p>
-<h2>DESCRIPTION</h2>
-<p> <code>dh_strip</code> is a debhelper program that is responsible for stripping executables, shared libraries, and static libraries that are not used for debugging. </p>
-<p> This program examines your package build directories and works out what to strip on its own. It uses <i><a href="/docs/linux/man/1-file/">file</a></i>(1) and file permissions and filenames to figure out what files are shared libraries (<i>*.so</i>), executable binaries, and static (<i>lib*.a</i>) and debugging libraries (<i>lib*_g.a</i>, <i>debug/*.so</i>), and strips each as much as is possible. (Which is not at all for debugging libraries.) In general it seems to make very good guesses, and will do the right thing in almost all cases. </p>
-<p> Since it is very hard to automatically guess if a file is a module, and hard to determine how to strip a module, <code>dh_strip</code> does not currently deal with stripping binary modules such as <i>.o</i> files.</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-X</code><i>item</i>, <code>--exclude=</code><i>item</i></dt>
-<dd> Exclude files that contain <i>item</i> anywhere in their filename from being stripped. You may use this option multiple times to build up a list of things to exclude.</dd>
-<dt><code>--dbg-package=</code><i>package</i></dt>
-<dd> <code>This option is a now special purpose option that you normally do not need</code>. In most cases, there should be little reason to use this option for new source packages as debhelper automatically generates debug packages (&#8220;dbgsym packages&#8221;). <code>If you have a manual --dbg-package</code> that you want to replace with an automatically generated debug symbol package, please see the <code>--dbgsym-migration</code> option. </dd>
-<p> Causes <code>dh_strip</code> to save debug symbols stripped from the packages it acts on as independent files in the package build directory of the specified debugging package. </p>
-<p> For example, if your packages are libfoo and foo and you want to include a <i>foo-dbg</i> package with debugging symbols, use <code>dh_strip --dbg-package=</code><i>foo-dbg</i>. </p>
-<p> This option implies <code>--no-automatic-dbgsym</code> and <i>cannot</i> be used with <code>--automatic-dbgsym</code> or <code>--dbgsym-migration</code>.</p>
-<dt><code>-k</code>, <code>--keep-debug</code></dt>
-<dd> <code>This option is a now special purpose option that you normally do not need</code>. In most cases, there should be little reason to use this option for new source packages as debhelper automatically generates debug packages (&#8220;dbgsym packages&#8221;). <code>If you have a manual --dbg-package</code> that you want to replace with an automatically generated debug symbol package, please see the <code>--dbgsym-migration</code> option. </dd>
-<p> Debug symbols will be retained, but split into an independent file in <i>usr/lib/debug/</i> in the package build directory. <code>--dbg-package</code> is easier to use than this option, but this option is more flexible. </p>
-<p> This option implies <code>--no-automatic-dbgsym</code> and <i>cannot</i> be used with <code>--automatic-dbgsym</code>.</p>
-<dt><code>--dbgsym-migration=</code><i>package-relation</i></dt>
-<dd> This option is used to migrate from a manual &#8220;-dbg&#8221; package (created with <code>--dbg-package</code>) to an automatic generated debug symbol package. This option should describe a valid <code>Replaces</code>&#8211; and <code>Breaks</code>-relation, which will be added to the debug symbol package to avoid file conflicts with the (now obsolete) -dbg package. </dd>
-<p> This option implies <code>--automatic-dbgsym</code> and <i>cannot</i> be used with <code>--keep-debug</code>, <code>--dbg-package</code> or <code>--no-automatic-dbgsym</code>. </p>
-<p> Examples: </p>
-<pre>
-  dh_strip --dbgsym-migration='libfoo-dbg (&lt;&lt; 2.1-3~)'
+<p>dh_strip – strip executables, shared libraries, and some static libraries</p> <h2>SYNOPSIS</h2>
+<pre><code>dh_strip [debhelper options] [-Xitem] [--dbg-package=package] [--keep-debug]</code></pre><h2>DESCRIPTION</h2>
+<p><b>dh_strip</b> is a debhelper program that is responsible for stripping out debug symbols in executables, shared libraries, and static libraries that are not needed during execution.</p>
+<p>This program examines your package build directories and works out what to strip on its own. It uses <b><a href="/docs/linux/man/1-file/">file</a></b>(1) and file permissions and filenames to figure out what files are shared libraries (<i>*.so</i>), executable binaries, and static (<i>lib*.a</i>) and debugging libraries (<i>lib*_g.a</i>, <i>debug/*.so</i>), and strips each as much as is possible. (Which is not at all for debugging libraries.) In general it seems to make very good guesses, and will do the right thing in almost all cases.</p>
+<p>Since it is very hard to automatically guess if a file is a module, and hard to determine how to strip a module, <b>dh_strip</b> does not currently deal with stripping binary modules such as <i>.o</i> files.</p> <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-X</b><i>item</i>, <b>--exclude=</b><i>item</i></dt> 
+<dd>Exclude files that contain <i>item</i> anywhere in their filename from being stripped. You may use this option multiple times to build up a list of things to exclude.</dd> 
+<dt><b>--dbg-package=</b><i>package</i></dt> 
+<dd><b>This option is a now special purpose option that you normally do not</b> <b>need</b>. In most cases, there should be little reason to use this option for new source packages as debhelper automatically generates debug packages (&quot;dbgsym packages&quot;). <b>If you have a manual</b> <b>--dbg-package</b> that you want to replace with an automatically generated debug symbol package, please see the <b>--dbgsym-migration</b> option. <p>Causes <b>dh_strip</b> to save debug symbols stripped from the packages it acts on as independent files in the package build directory of the specified debugging package.</p> <p>For example, if your packages are libfoo and foo and you want to include a <i>foo-dbg</i> package with debugging symbols, use <b>dh_strip --dbg-package=</b><i>foo-dbg</i>.</p> <p>This option implies <b>--no-automatic-dbgsym</b> and <i>cannot</i> be used with <b>--automatic-dbgsym</b> or <b>--dbgsym-migration</b>.</p> </dd> 
+<dt><b>-k</b>, <b>--keep-debug</b></dt> 
+<dd><b>This option is a now special purpose option that you normally do not</b> <b>need</b>. In most cases, there should be little reason to use this option for new source packages as debhelper automatically generates debug packages (&quot;dbgsym packages&quot;). <b>If you have a manual</b> <b>--dbg-package</b> that you want to replace with an automatically generated debug symbol package, please see the <b>--dbgsym-migration</b> option. <p>Debug symbols will be retained, but split into an independent file in <i>usr/lib/debug/</i> in the package build directory. <b>--dbg-package</b> is easier to use than this option, but this option is more flexible.</p> <p>This option implies <b>--no-automatic-dbgsym</b> and <i>cannot</i> be used with <b>--automatic-dbgsym</b>.</p> </dd> 
+<dt><b>--dbgsym-migration=</b><i>package-relation</i></dt> 
+<dd>This option is used to migrate from a manual &quot;-dbg&quot; package (created with <b>--dbg-package</b>) to an automatic generated debug symbol package. This option should describe a valid <b>Replaces</b>- and <b>Breaks</b>-relation, which will be added to the debug symbol package to avoid file conflicts with the (now obsolete) -dbg package. <p>This option implies <b>--automatic-dbgsym</b> and <i>cannot</i> be used with <b>--keep-debug</b>, <b>--dbg-package</b> or <b>--no-automatic-dbgsym</b>.</p> <p>Examples:</p>  <pre>  dh_strip --dbgsym-migration='libfoo-dbg (&lt;&lt; 2.1-3~)'
   dh_strip --dbgsym-migration='libfoo-tools-dbg (&lt;&lt; 2.1-3~), libfoo2-dbg (&lt;&lt; 2.1-3~)'
-</pre>
-<dt><code>--automatic-dbgsym</code>, <code>--no-automatic-dbgsym</code></dt>
-<dd> Control whether <code>dh_strip</code> should be creating debug symbol packages when possible. </dd>
-<p> The default is to create debug symbol packages.</p>
-<dt><code>--ddebs</code>, <code>--no-ddebs</code></dt>
-<dd> Historical name for <code>--automatic-dbgsym</code> and <code>--no-automatic-dbgsym</code>.</dd>
-<dt><code>--ddeb-migration=</code><i>package-relation</i></dt>
-<dd> Historical name for <code>--dbgsym-migration</code>.</dd></dl>
-<h2>NOTES</h2>
-<p> If the <code>DEB_BUILD_OPTIONS</code> environment variable contains <code>nostrip</code>, nothing will be stripped, in accordance with Debian policy (section 10.1 &#8220;Binaries&#8221;). This will also inhibit the automatic creation of debug symbol packages. </p>
-<p> The automatic creation of debug symbol packages can also be prevented by adding <code>noautodbgsym</code> to the <code>DEB_BUILD_OPTIONS</code> environment variable. However, <code>dh_strip</code> will still add debuglinks to ELF binaries when this flag is set. This is to ensure that the regular deb package will be identical with and without this flag (assuming it is otherwise &#8220;bit-for-bit&#8221; reproducible).</p>
-<h2>CONFORMS TO</h2>
-<p> Debian policy, version 3.0.1</p>
-<h2>SEE ALSO</h2>
-<p> <i><a href="/docs/linux/man/7-debhelper/">debhelper</a></i>(7) </p>
-<p> This program is a part of debhelper.</p>
-<h2>AUTHOR</h2>
-<p> Joey Hess &lt;joeyh [at] debian.org&gt; </p>
+    </pre> </dd> 
+<dt><b>--automatic-dbgsym</b>, <b>--no-automatic-dbgsym</b></dt> 
+<dd>Control whether <b>dh_strip</b> should be creating debug symbol packages when possible. <p>The default is to create debug symbol packages.</p> </dd> 
+<dt><b>--ddebs</b>, <b>--no-ddebs</b></dt> 
+<dd>Historical name for <b>--automatic-dbgsym</b> and <b>--no-automatic-dbgsym</b>.</dd> 
+<dt><b>--ddeb-migration=</b><i>package-relation</i></dt> 
+<dd>Historical name for <b>--dbgsym-migration</b>.</dd> 
+<dt><b>--keep-lto</b></dt> 
+<dd>Sections containing information generated by <b>-flto -ffat-lto-objects</b> are normally removed from static archives, because the streaming format changes even in minor GCC versions, and because cross package link time optimizations are normally not desired. This option allows to keep this information in the static libraries.</dd>
+</dl> <h2>NOTES</h2>
+<p>If the <b>DEB_BUILD_OPTIONS</b> environment variable contains <b>nostrip</b>, nothing will be stripped, in accordance with Debian policy (section 10.1 &quot;Binaries&quot;). This will also inhibit the automatic creation of debug symbol packages.</p>
+<p>The automatic creation of debug symbol packages can also be prevented by adding <b>noautodbgsym</b> to the <b>DEB_BUILD_OPTIONS</b> environment variable. However, <b>dh_strip</b> will still add debuglinks to ELF binaries when this flag is set. This is to ensure that the regular deb package will be identical with and without this flag (assuming it is otherwise &quot;bit-for-bit&quot; reproducible).</p> <h2>CONFORMS TO</h2>
+<p>Debian policy, version 3.0.1</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/7-debhelper/">debhelper</a></b>(7)</p>
+<p>This program is a part of debhelper.</p> <h2>AUTHOR</h2>
+<p>Joey Hess &lt;joeyh@debian.org&gt;</p>

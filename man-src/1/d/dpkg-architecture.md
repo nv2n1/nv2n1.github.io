@@ -8,220 +8,216 @@ url: "/docs/linux/man/1-dpkg-architecture/"
 description: "dpkg-architecture – set and determine the architecture for package building"
 ---
 
-<p> dpkg-architecture &#8211; set and determine the architecture for package building </p>
-<h2>SYNOPSIS</h2>
-<p> <code>dpkg-architecture</code> [<i>option</i>&#8230;] [<i>command</i>]</p>
-<h2>DESCRIPTION</h2>
-<p> <code>dpkg-architecture</code> provides a facility to determine and set the build and host architecture for package building. </p>
-<p> The build architecture is always determined by either the <code>DEB_BUILD_ARCH</code> variable if set (and <code>--force</code> not being specified) or by an external call to <code><a href="/docs/linux/man/1-dpkg/">dpkg</a></code>(1), and cannot be set at the command line. </p>
-<p> You can specify the host architecture by providing one or both of the options <code>--host-arch</code> and <code>--host-type</code>, otherwise the <code>DEB_HOST_ARCH</code> variable is used if set (and <code>--force</code> not being specified). The default is determined by an external call to <code><a href="/docs/linux/man/1-gcc/">gcc</a></code>(1), or the same as the build architecture if <code>CC</code> or gcc are both not available. One out of <code>--host-arch</code> and <code>--host-type</code> is sufficient, the value of the other will be set to a usable default. Indeed, it is often better to only specify one, because <code>dpkg-architecture</code> will warn you if your choice does not match the default.</p>
-<h2>COMMANDS</h2>
-<dl>
-<dt><code>-l</code>, <code>--list</code></dt>
-<dd> Print the environment variables, one each line, in the format <i>VARIABLE=value</i>. This is the default action.</dd>
-<dt><code>-e</code>, <code>--equal</code> <i>architecture</i></dt>
-<dd> Check for equality of architecture (since dpkg 1.13.13). It compares the current or specified Debian host architecture against <i>architecture</i>, to check if they are equal. This action will not expand the architecture wildcards. Command finishes with an exit status of 0 if matched, 1 if not matched.</dd>
-<dt><code>-i</code>, <code>--is</code> <i>architecture-wildcard</i></dt>
-<dd> Check for identity of architecture (since dpkg 1.13.13). It compares the current or specified Debian host architecture against <i>architecture-wildcard</i> after having expanded it as an architecture wildcard, to check if they match. Command finishes with an exit status of 0 if matched, 1 if not matched.</dd>
-<dt><code>-q</code>, <code>--query</code> <i>variable-name</i></dt>
-<dd> Print the value of a single variable.</dd>
-<dt><code>-s</code>, <code>--print-set</code></dt>
-<dd> Print an export command. This can be used to set the environment variables using the POSIX shell or make <code>eval</code>, depending on the output format.</dd>
-<dt><code>-u</code>, <code>--print-unset</code></dt>
-<dd> Print a similar command to <code>--print-set</code> but to unset all variables.</dd>
-<dt><code>-c</code>, <code>--command</code> <i>command-string</i></dt>
-<dd> Execute a <i>command-string</i> in an environment which has all variables set to the determined value.</dd>
-<dt><code>-L</code>, <code>--list-known</code></dt>
-<dd> Print a list of valid architecture names. Possibly restricted by one or more of the matching options <code>--match-wildcard</code>, <code>--match-bits</code> or <code>--match-endian</code> (since dpkg 1.17.14).</dd>
-<dt><code>-?</code>, <code>--help</code></dt>
-<dd> Show the usage message and exit.</dd>
-<dt><code>--version</code></dt>
-<dd> Show the version and exit.</dd></dl>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-a</code>, <code>--host-arch</code> <i>architecture</i></dt>
-<dd> Set the host Debian architecture.</dd>
-<dt><code>-t</code>, <code>--host-type</code> <i>gnu-system-type</i></dt>
-<dd> Set the host GNU system type.</dd>
-<dt><code>-A</code>, <code>--target-arch</code> <i>architecture</i></dt>
-<dd> Set the target Debian architecture (since dpkg 1.17.14).</dd>
-<dt><code>-T</code>, <code>--target-type</code> <i>gnu-system-type</i></dt>
-<dd> Set the target GNU system type (since dpkg 1.17.14).</dd>
-<dt><code>-W</code>, <code>--match-wildcard</code> <i>architecture-wildcard</i></dt>
-<dd> Restrict the architectures listed by <code>--list-known</code> to ones matching the specified architecture wildcard (since dpkg 1.17.14).</dd>
-<dt><code>-B</code>, <code>--match-bits</code> <i>architecture-bits</i></dt>
-<dd> Restrict the architectures listed by <code>--list-known</code> to ones with the specified CPU bits (since dpkg 1.17.14). Either <code>32</code> or <code>64</code>.</dd>
-<dt><code>-E</code>, <code>--match-endian</code> <i>architecture-endianness</i></dt>
-<dd> Restrict the architectures listed by <code>--list-known</code> to ones with the specified endianness (since dpkg 1.17.14). Either <code>little</code> or <code>big</code>.</dd>
-<dt><code>--print-format</code> <i>format</i></dt>
-<dd> Sets the output format for <code>--print-set</code> and <code>--print-unset</code> (since dpkg 1.20.6), to either <code>shell</code> (default) or <code>make</code>.</dd>
-<dt><code>-f</code>, <code>--force</code></dt>
-<dd> Values set by existing environment variables with the same name as used by the scripts are honored (i.e. used by <code>dpkg-architecture</code>), except if this force flag is present. This allows the user to override a value even when the call to <code>dpkg-architecture</code> is buried in some other script (for example <code><a href="/docs/linux/man/1-dpkg-buildpackage/">dpkg-buildpackage</a></code>(1)).</dd></dl>
-<h2>TERMS</h2>
-<dl>
-<dt>build machine</dt>
-<dd> The machine the package is built on.</dd>
-<dt>host machine</dt>
-<dd> The machine the package is built for.</dd>
-<dt>target machine</dt>
-<dd> The machine the compiler is building for, or the emulator will run code for. This is only needed when building a cross-toolchain (or emulator), one that will be built on the build architecture, to be run on the host architecture, and to build (or run emulated) code for the target architecture.</dd>
-<dt>Debian architecture</dt>
-<dd> The Debian architecture string, which specifies the binary tree in the FTP archive. Examples: i386, sparc, hurd-i386.</dd>
-<dt>Debian architecture tuple</dt>
-<dd> A Debian architecture tuple is the fully qualified architecture with all its components spelled out. This differs with Debian architectures in that at least the <i>cpu</i> component does not embed the <i>abi</i>. The current tuple has the form <i>abi</i>&#8211;<i>libc</i>&#8211;<i>os</i>&#8211;<i>cpu</i>. Examples: base-gnu-linux-amd64, eabihf-musl-linux-arm.</dd>
-<dt>Debian architecture wildcard</dt>
-<dd> A Debian architecture wildcard is a special architecture string that will match any real architecture being part of it. The general form is a Debian architecture tuple with four or less elements, and with at least one of them being <code>any</code>. Missing elements of the tuple are prefixed implicitly as <code>any</code>, and thus the following pairs are equivalent:</dd>
-<dl>
-<dl>
-<dt><code>any</code>&#8211;<code>any</code>&#8211;<code>any</code>&#8211;<code>any</code> = <code>any</code></dt>
-<dt><code>any</code>&#8211;<code>any</code>&#8211;<i>os</i>&#8211;<code>any</code> = <i>os</i>&#8211;<code>any</code></dt>
-<dt><code>any</code>&#8211;<i>libc</i>&#8211;<code>any</code>&#8211;<code>any</code> = <i>libc</i>&#8211;<code>any</code>&#8211;<code>any</code></dt>
-</dl>
-</dl>
-<dl>
-<dd>
-<p> Examples: linux-any, any-i386, hurd-any, eabi-any-any-arm, musl-any-any.</dd></dl>
-<dt>GNU system type</dt>
-<dd> An architecture specification string consisting of two parts separated by a hyphen: cpu and system. Examples: i586-linux-gnu, sparc-linux-gnu, i686-gnu, x86_64-netbsd.</dd>
-<dt>multiarch triplet</dt>
-<dd> The clarified GNU system type, used for filesystem paths. This triplet does not change even when the baseline ISA gets bumped, so that the resulting paths are stable over time. The only current difference with the GNU system type is that the CPU part for i386 based systems is always i386. Examples: i386-linux-gnu, x86_64-linux-gnu. Example paths: /lib/powerpc64le-linux-gnu/, /usr/lib/i386-kfreebsd-gnu/.</dd></dl>
-<h2>VARIABLES</h2>
-<p> The following variables are read from the environment (unless <code>--force</code> has been specified) and set by <code>dpkg-architecture</code> (see the <code>TERMS</code> section for a description of the naming scheme):</p>
-<dl>
-<dt><code>DEB_BUILD_ARCH</code></dt>
-<dd> The Debian architecture of the build machine.</dd>
-<dt><code>DEB_BUILD_ARCH_ABI</code></dt>
-<dd> The Debian ABI name of the build machine (since dpkg 1.18.11).</dd>
-<dt><code>DEB_BUILD_ARCH_LIBC</code></dt>
-<dd> The Debian libc name of the build machine (since dpkg 1.18.11).</dd>
-<dt><code>DEB_BUILD_ARCH_OS</code></dt>
-<dd> The Debian system name of the build machine (since dpkg 1.13.2).</dd>
-<dt><code>DEB_BUILD_ARCH_CPU</code></dt>
-<dd> The Debian CPU name of the build machine (since dpkg 1.13.2).</dd>
-<dt><code>DEB_BUILD_ARCH_BITS</code></dt>
-<dd> The pointer size of the build machine (in bits; since dpkg 1.15.4).</dd>
-<dt><code>DEB_BUILD_ARCH_ENDIAN</code></dt>
-<dd> The endianness of the build machine (little / big; since dpkg 1.15.4).</dd>
-<dt><code>DEB_BUILD_GNU_CPU</code></dt>
-<dd> The GNU CPU part of <code>DEB_BUILD_GNU_TYPE</code>.</dd>
-<dt><code>DEB_BUILD_GNU_SYSTEM</code></dt>
-<dd> The GNU system part of <code>DEB_BUILD_GNU_TYPE</code>.</dd>
-<dt><code>DEB_BUILD_GNU_TYPE</code></dt>
-<dd> The GNU system type of the build machine.</dd>
-<dt><code>DEB_BUILD_MULTIARCH</code></dt>
-<dd> The clarified GNU system type of the build machine, used for filesystem paths (since dpkg 1.16.0).</dd>
-<dt><code>DEB_HOST_ARCH</code></dt>
-<dd> The Debian architecture of the host machine.</dd>
-<dt><code>DEB_HOST_ARCH_ABI</code></dt>
-<dd> The Debian ABI name of the host machine (since dpkg 1.18.11).</dd>
-<dt><code>DEB_HOST_ARCH_LIBC</code></dt>
-<dd> The Debian libc name of the host machine (since dpkg 1.18.11).</dd>
-<dt><code>DEB_HOST_ARCH_OS</code></dt>
-<dd> The Debian system name of the host machine (since dpkg 1.13.2).</dd>
-<dt><code>DEB_HOST_ARCH_CPU</code></dt>
-<dd> The Debian CPU name of the host machine (since dpkg 1.13.2).</dd>
-<dt><code>DEB_HOST_ARCH_BITS</code></dt>
-<dd> The pointer size of the host machine (in bits; since dpkg 1.15.4).</dd>
-<dt><code>DEB_HOST_ARCH_ENDIAN</code></dt>
-<dd> The endianness of the host machine (little / big; since dpkg 1.15.4).</dd>
-<dt><code>DEB_HOST_GNU_CPU</code></dt>
-<dd> The GNU CPU part of <code>DEB_HOST_GNU_TYPE</code>.</dd>
-<dt><code>DEB_HOST_GNU_SYSTEM</code></dt>
-<dd> The GNU system part of <code>DEB_HOST_GNU_TYPE</code>.</dd>
-<dt><code>DEB_HOST_GNU_TYPE</code></dt>
-<dd> The GNU system type of the host machine.</dd>
-<dt><code>DEB_HOST_MULTIARCH</code></dt>
-<dd> The clarified GNU system type of the host machine, used for filesystem paths (since dpkg 1.16.0).</dd>
-<dt><code>DEB_TARGET_ARCH</code></dt>
-<dd> The Debian architecture of the target machine (since dpkg 1.17.14).</dd>
-<dt><code>DEB_TARGET_ARCH_ABI</code></dt>
-<dd> The Debian ABI name of the target machine (since dpkg 1.18.11).</dd>
-<dt><code>DEB_TARGET_ARCH_LIBC</code></dt>
-<dd> The Debian libc name of the target machine (since dpkg 1.18.11).</dd>
-<dt><code>DEB_TARGET_ARCH_OS</code></dt>
-<dd> The Debian system name of the target machine (since dpkg 1.17.14).</dd>
-<dt><code>DEB_TARGET_ARCH_CPU</code></dt>
-<dd> The Debian CPU name of the target machine (since dpkg 1.17.14).</dd>
-<dt><code>DEB_TARGET_ARCH_BITS</code></dt>
-<dd> The pointer size of the target machine (in bits; since dpkg 1.17.14).</dd>
-<dt><code>DEB_TARGET_ARCH_ENDIAN</code></dt>
-<dd> The endianness of the target machine (little / big; since dpkg 1.17.14).</dd>
-<dt><code>DEB_TARGET_GNU_CPU</code></dt>
-<dd> The GNU CPU part of <code>DEB_TARGET_GNU_TYPE</code> (since dpkg 1.17.14).</dd>
-<dt><code>DEB_TARGET_GNU_SYSTEM</code></dt>
-<dd> The GNU system part of <code>DEB_TARGET_GNU_TYPE</code> (since dpkg 1.17.14).</dd>
-<dt><code>DEB_TARGET_GNU_TYPE</code></dt>
-<dd> The GNU system type of the target machine (since dpkg 1.17.14).</dd>
-<dt><code>DEB_TARGET_MULTIARCH</code></dt>
-<dd> The clarified GNU system type of the target machine, used for filesystem paths (since dpkg 1.17.14).</dd></dl>
-<h2>FILES</h2>
-<h3>Architecture tables</h3>
-<p> All these files have to be present for <code>dpkg-architecture</code> to work. Their location can be overridden at runtime with the environment variable <code>DPKG_DATADIR</code>. These tables contain a format <code>Version</code> pseudo-field on their first line to mark their format, so that parsers can check if they understand it, such as &#8220;# Version=1.0&#8221;.</p>
-<dl>
-<dt><i>/usr/share/dpkg/cputable</i></dt>
-<dd> Table of known CPU names and mapping to their GNU name. Format version 1.0 (since dpkg 1.13.2).</dd>
-<dt><i>/usr/share/dpkg/ostable</i></dt>
-<dd> Table of known operating system names and mapping to their GNU name. Format version 2.0 (since dpkg 1.18.11).</dd>
-<dt><i>/usr/share/dpkg/tupletable</i></dt>
-<dd> Mapping between Debian architecture tuples and Debian architecture names. Format version 1.0 (since dpkg 1.18.11).</dd>
-<dt><i>/usr/share/dpkg/abitable</i></dt>
-<dd> Table of Debian architecture ABI attribute overrides. Format version 2.0 (since dpkg 1.18.11).</dd></dl>
-<h3>Packaging support</h3>
-<dl>
-<dt><i>/usr/share/dpkg/architecture.mk</i></dt>
-<dd> Makefile snippet that properly sets and exports all the variables that <code>dpkg-architecture</code> outputs (since dpkg 1.16.1).</dd></dl>
-<h2>EXAMPLES</h2>
-<p> <code>dpkg-buildpackage</code> accepts the <code>-a</code> option and passes it to <code>dpkg-architecture</code>. Other examples: </p>
-<pre>
- CC=i386-gnu-gcc dpkg-architecture -c debian/rules build
+<p>dpkg-architecture – set and determine the architecture for package building</p> <h2>SYNOPSIS</h2>
+<pre><code>dpkg-architecture [option...] [command]</code></pre><h2>DESCRIPTION</h2>
+<p><b>dpkg-architecture</b> provides a facility to determine and set the build and host architecture for package building.</p>
+<p>The build architecture is always determined by either the <b>DEB_BUILD_ARCH</b> variable if set (and <b>--force</b> not being specified) or by an external call to <b><a href="/docs/linux/man/1-dpkg/">dpkg</a></b>(1), and cannot be set at the command line.</p>
+<p>You can specify the host architecture by providing one or both of the options <b>--host-arch</b> and <b>--host-type</b>, otherwise the <b>DEB_HOST_ARCH</b> variable is used if set (and <b>--force</b> not being specified). The default is determined by an external call to <b><a href="/docs/linux/man/1-gcc/">gcc</a></b>(1), or the same as the build architecture if <b>CC</b> or gcc are both not available. One out of <b>--host-arch</b> and <b>--host-type</b> is sufficient, the value of the other will be set to a usable default. Indeed, it is often better to only specify one, because <b>dpkg-architecture</b> will warn you if your choice does not match the default.</p> <h2>COMMANDS</h2>
+<dl> 
+<dt><b>-l</b>, <b>--list</b></dt> 
+<dd>Print the environment variables, one each line, in the format <i>VARIABLE=value</i>. This is the default action.</dd> 
+<dt><b>-e</b>, <b>--equal</b> <i>architecture</i></dt> 
+<dd>Check for equality of architecture (since dpkg 1.13.13). It compares the current or specified Debian host architecture against <i>architecture</i>, to check if they are equal. This action will not expand the architecture wildcards. Command finishes with an exit status of 0 if matched, 1 if not matched.</dd> 
+<dt><b>-i</b>, <b>--is</b> <i>architecture-wildcard</i></dt> 
+<dd>Check for identity of architecture (since dpkg 1.13.13). It compares the current or specified Debian host architecture against <i>architecture-wildcard</i> after having expanded it as an architecture wildcard, to check if they match. Command finishes with an exit status of 0 if matched, 1 if not matched.</dd> 
+<dt><b>-q</b>, <b>--query</b> <i>variable-name</i></dt> 
+<dd>Print the value of a single variable.</dd> 
+<dt><b>-s</b>, <b>--print-set</b></dt> 
+<dd>Print an export command. This can be used to set the environment variables using the POSIX shell or make <b>eval</b>, depending on the output format.</dd> 
+<dt><b>-u</b>, <b>--print-unset</b></dt> 
+<dd>Print a similar command to <b>--print-set</b> but to unset all variables.</dd> 
+<dt><b>-c</b>, <b>--command</b> <i>command-string</i></dt> 
+<dd>Execute a <i>command-string</i> in an environment which has all variables set to the determined value. <p>If the <i>command-string</i> contains shell metacharacters, then it will be invoked through the system bourne shell.</p> </dd> 
+<dt><b>-L</b>, <b>--list-known</b></dt> 
+<dd>Print a list of valid architecture names. Possibly restricted by one or more of the matching options <b>--match-wildcard</b>, <b>--match-bits</b> or <b>--match-endian</b> (since dpkg 1.17.14).</dd> 
+<dt><b>-?</b>, <b>--help</b></dt> 
+<dd>Show the usage message and exit.</dd> 
+<dt><b>--version</b></dt> 
+<dd>Show the version and exit.</dd>
+</dl> <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-a</b>, <b>--host-arch</b> <i>architecture</i></dt> 
+<dd>Set the host Debian architecture.</dd> 
+<dt><b>-t</b>, <b>--host-type</b> <i>gnu-system-type</i></dt> 
+<dd>Set the host GNU system type.</dd> 
+<dt><b>-A</b>, <b>--target-arch</b> <i>architecture</i></dt> 
+<dd>Set the target Debian architecture (since dpkg 1.17.14).</dd> 
+<dt><b>-T</b>, <b>--target-type</b> <i>gnu-system-type</i></dt> 
+<dd>Set the target GNU system type (since dpkg 1.17.14).</dd> 
+<dt><b>-W</b>, <b>--match-wildcard</b> <i>architecture-wildcard</i></dt> 
+<dd>Restrict the architectures listed by <b>--list-known</b> to ones matching the specified architecture wildcard (since dpkg 1.17.14).</dd> 
+<dt><b>-B</b>, <b>--match-bits</b> <i>architecture-bits</i></dt> 
+<dd>Restrict the architectures listed by <b>--list-known</b> to ones with the specified CPU bits (since dpkg 1.17.14). Either <b>32</b> or <b>64</b>.</dd> 
+<dt><b>-E</b>, <b>--match-endian</b> <i>architecture-endianness</i></dt> 
+<dd>Restrict the architectures listed by <b>--list-known</b> to ones with the specified endianness (since dpkg 1.17.14). Either <b>little</b> or <b>big</b>.</dd> 
+<dt><b>--print-format</b> <i>format</i></dt> 
+<dd>Sets the output format for <b>--print-set</b> and <b>--print-unset</b> (since dpkg 1.20.6), to either <b>shell</b> (default) or <b>make</b>.</dd> 
+<dt><b>-f</b>, <b>--force</b></dt> 
+<dd>Values set by existing environment variables with the same name as used by the scripts are honored (i.e. used by <b>dpkg-architecture</b>), except if this force flag is present. This allows the user to override a value even when the call to <b>dpkg-architecture</b> is buried in some other script (for example <b><a href="/docs/linux/man/1-dpkg-buildpackage/">dpkg-buildpackage</a></b>(1)).</dd>
+</dl> <h2>TERMS</h2>
+<dl> 
+<dt>build machine</dt> 
+<dd>The machine the package is built on.</dd> 
+<dt>host machine</dt> 
+<dd>The machine the package is built for.</dd> 
+<dt>target machine</dt> 
+<dd>The machine the compiler is building for, or the emulator will run code for. This is only needed when building a cross-toolchain (or emulator), one that will be built on the build architecture, to be run on the host architecture, and that itself will build (or run emulated) code for the target architecture.</dd> 
+<dt>Debian architecture</dt> 
+<dd>A Debian architecture describes a “machine” (considering it as an abstraction not necessarily tied to an actual physical device) representing a specific execution environment, including its CPU and attributes (such as endianness and bits), an operating system (usually a kernel, but other paradigms using userland services are possible) and its interfaces towards userland including the executable format and their ABI, and a libc library and its ABI. <p>The special architecture <b>all</b> denotes an architecture independent execution environment, used for things such as shell and Perl scripts or documentation.</p> <p>A Debian architecture is used in binary package metadata and filenames (which specifies the binary tree in a package repository), and can appear in package relationships.</p> <p>An architecture must start with an alphanumeric character (“0-9a-zA-Z”), and then gets followed by alphanumeric or dash (“-”) characters.</p> <p>Examples: amd64, i386, sparc64, hurd-amd64, musl-linux-riscv64.</p> </dd> 
+<dt>Debian architecture tuple</dt> 
+<dd>A Debian architecture tuple is the fully qualified architecture with all its components spelled out. This differs with Debian architectures in that at least the <i>cpu</i> component does not embed the <i>abi</i>. The current tuple has the form <i>abi</i>-<i>libc</i>-<i>os</i>-<i>cpu</i>. <p>Examples: base-gnu-linux-amd64, eabihf-musl-linux-arm.</p> </dd> 
+<dt>Debian architecture wildcard</dt> 
+<dd>A Debian architecture wildcard is a special architecture that acts as a pattern and will match any ”machine” architecture being part of it (except for <b>all</b>). <p>The general form is a Debian architecture tuple with four or less elements, and with at least one of them being <b>any</b>. Missing elements of the tuple are prefixed implicitly as <b>any</b>, and thus the following pairs are equivalent:</p> </dd>
+</dl> <dl> 
+<dt><b>any</b>-<b>any</b>-<b>any</b>-<b>any</b> = <b>any</b></dt> 
+ 
+<dt><b>any</b>-<b>any</b>-<i>os</i>-<b>any</b> = <i>os</i>-<b>any</b></dt> 
+ 
+<dt><b>any</b>-<i>libc</i>-<b>any</b>-<b>any</b> = <i>libc</i>-<b>any</b>-<b>any</b></dt> 
+
+</dl> <p>Examples: linux-any, any-i386, hurd-any, eabi-any-any-arm, musl-any-any.</p> <dl> 
+<dt>GNU system type</dt> 
+<dd>A GNU architecture specification string consisting of two parts separated by a hyphen: CPU and system. <p>The CPU part never contains a hyphen, while the system part might itself contain a hyphen to separate a kernel from its general ABI, where the general ABI might contain both runtime (such as libc) and executable ABI specifiers joined without a hyphen.</p> <p>Examples: i586-linux-gnu, sparc64-linux-gnu, i686-gnu, x86_64-netbsd.</p> </dd> 
+<dt>multiarch triplet</dt> 
+<dd>The clarified GNU system type, used for filesystem paths. This triplet does not change even when the baseline ISA gets bumped, so that the resulting paths are stable over time. The only current difference with the GNU system type is that the CPU part for i386 based systems is always i386. <p>Examples: i386-linux-gnu, x86_64-linux-gnu. Example paths: /lib/powerpc64le-linux-gnu/, /usr/lib/i386-gnu/.</p> </dd>
+</dl> <h2>VARIABLES</h2>
+<p>The following variables are read from the environment (unless <b>--force</b> has been specified) and set by <b>dpkg-architecture</b> (see the <b>TERMS</b> section for a description of the naming scheme):</p>
+<dl> 
+<dt><b>DEB_BUILD_ARCH</b></dt> 
+<dd>The Debian architecture of the build machine. <p><b>Note</b>: If you are not building tools that need to run during the build, these are probably not the variables you are looking for. Please see &quot;TERMS&quot; section for the meanings of these terms.</p> </dd> 
+<dt><b>DEB_BUILD_ARCH_ABI</b></dt> 
+<dd>The Debian ABI name of the build machine (since dpkg 1.18.11).</dd> 
+<dt><b>DEB_BUILD_ARCH_LIBC</b></dt> 
+<dd>The Debian libc name of the build machine (since dpkg 1.18.11).</dd> 
+<dt><b>DEB_BUILD_ARCH_OS</b></dt> 
+<dd>The Debian system name of the build machine (since dpkg 1.13.2).</dd> 
+<dt><b>DEB_BUILD_ARCH_CPU</b></dt> 
+<dd>The Debian CPU name of the build machine (since dpkg 1.13.2).</dd> 
+<dt><b>DEB_BUILD_ARCH_BITS</b></dt> 
+<dd>The pointer size of the build machine (in bits; since dpkg 1.15.4).</dd> 
+<dt><b>DEB_BUILD_ARCH_ENDIAN</b></dt> 
+<dd>The endianness of the build machine (little / big; since dpkg 1.15.4).</dd> 
+<dt><b>DEB_BUILD_GNU_CPU</b></dt> 
+<dd>The GNU CPU part of <b>DEB_BUILD_GNU_TYPE</b>.</dd> 
+<dt><b>DEB_BUILD_GNU_SYSTEM</b></dt> 
+<dd>The GNU system part of <b>DEB_BUILD_GNU_TYPE</b>.</dd> 
+<dt><b>DEB_BUILD_GNU_TYPE</b></dt> 
+<dd>The GNU system type of the build machine.</dd> 
+<dt><b>DEB_BUILD_MULTIARCH</b></dt> 
+<dd>The clarified GNU system type of the build machine, used for filesystem paths (since dpkg 1.16.0).</dd> 
+<dt><b>DEB_HOST_ARCH</b></dt> 
+<dd>The Debian architecture of the host machine.</dd> 
+<dt><b>DEB_HOST_ARCH_ABI</b></dt> 
+<dd>The Debian ABI name of the host machine (since dpkg 1.18.11).</dd> 
+<dt><b>DEB_HOST_ARCH_LIBC</b></dt> 
+<dd>The Debian libc name of the host machine (since dpkg 1.18.11).</dd> 
+<dt><b>DEB_HOST_ARCH_OS</b></dt> 
+<dd>The Debian system name of the host machine (since dpkg 1.13.2).</dd> 
+<dt><b>DEB_HOST_ARCH_CPU</b></dt> 
+<dd>The Debian CPU name of the host machine (since dpkg 1.13.2).</dd> 
+<dt><b>DEB_HOST_ARCH_BITS</b></dt> 
+<dd>The pointer size of the host machine (in bits; since dpkg 1.15.4).</dd> 
+<dt><b>DEB_HOST_ARCH_ENDIAN</b></dt> 
+<dd>The endianness of the host machine (little / big; since dpkg 1.15.4).</dd> 
+<dt><b>DEB_HOST_GNU_CPU</b></dt> 
+<dd>The GNU CPU part of <b>DEB_HOST_GNU_TYPE</b>.</dd> 
+<dt><b>DEB_HOST_GNU_SYSTEM</b></dt> 
+<dd>The GNU system part of <b>DEB_HOST_GNU_TYPE</b>.</dd> 
+<dt><b>DEB_HOST_GNU_TYPE</b></dt> 
+<dd>The GNU system type of the host machine.</dd> 
+<dt><b>DEB_HOST_MULTIARCH</b></dt> 
+<dd>The clarified GNU system type of the host machine, used for filesystem paths (since dpkg 1.16.0).</dd> 
+<dt><b>DEB_TARGET_ARCH</b></dt> 
+<dd>The Debian architecture of the target machine (since dpkg 1.17.14). <p><b>Note</b>: If you are not building cross-toolchains (or emulators), these are probably not the variables you are looking for. Please see &quot;TERMS&quot; section for the meanings of these terms.</p> </dd> 
+<dt><b>DEB_TARGET_ARCH_ABI</b></dt> 
+<dd>The Debian ABI name of the target machine (since dpkg 1.18.11).</dd> 
+<dt><b>DEB_TARGET_ARCH_LIBC</b></dt> 
+<dd>The Debian libc name of the target machine (since dpkg 1.18.11).</dd> 
+<dt><b>DEB_TARGET_ARCH_OS</b></dt> 
+<dd>The Debian system name of the target machine (since dpkg 1.17.14).</dd> 
+<dt><b>DEB_TARGET_ARCH_CPU</b></dt> 
+<dd>The Debian CPU name of the target machine (since dpkg 1.17.14).</dd> 
+<dt><b>DEB_TARGET_ARCH_BITS</b></dt> 
+<dd>The pointer size of the target machine (in bits; since dpkg 1.17.14).</dd> 
+<dt><b>DEB_TARGET_ARCH_ENDIAN</b></dt> 
+<dd>The endianness of the target machine (little / big; since dpkg 1.17.14).</dd> 
+<dt><b>DEB_TARGET_GNU_CPU</b></dt> 
+<dd>The GNU CPU part of <b>DEB_TARGET_GNU_TYPE</b> (since dpkg 1.17.14).</dd> 
+<dt><b>DEB_TARGET_GNU_SYSTEM</b></dt> 
+<dd>The GNU system part of <b>DEB_TARGET_GNU_TYPE</b> (since dpkg 1.17.14).</dd> 
+<dt><b>DEB_TARGET_GNU_TYPE</b></dt> 
+<dd>The GNU system type of the target machine (since dpkg 1.17.14).</dd> 
+<dt><b>DEB_TARGET_MULTIARCH</b></dt> 
+<dd>The clarified GNU system type of the target machine, used for filesystem paths (since dpkg 1.17.14).</dd>
+</dl> <h2>FILES</h2> <h3>Architecture tables</h3>
+<p>All these files have to be present for <b>dpkg-architecture</b> to work. Their location can be overridden at runtime with the environment variable <b>DPKG_DATADIR</b>. These tables contain a format <b>Version</b> pseudo-field on their first line to mark their format, so that parsers can check if they understand it, such as &quot;# Version=1.0&quot;.</p>
+<dl> 
+<dt><i>/usr/share/dpkg/cputable</i></dt> 
+<dd>Table of known CPU names and mapping to their GNU name. Format version 1.0 (since dpkg 1.13.2).</dd> 
+<dt><i>/usr/share/dpkg/ostable</i></dt> 
+<dd>Table of known operating system names and mapping to their GNU name. Format version 2.0 (since dpkg 1.18.11).</dd> 
+<dt><i>/usr/share/dpkg/tupletable</i></dt> 
+<dd>Mapping between Debian architecture tuples and Debian architecture names. Format version 1.0 (since dpkg 1.18.11).</dd> 
+<dt><i>/usr/share/dpkg/abitable</i></dt> 
+<dd>Table of Debian architecture ABI attribute overrides. Format version 2.0 (since dpkg 1.18.11).</dd>
+</dl> <h3>Packaging support</h3>
+<dl> 
+<dt><i>/usr/share/dpkg/architecture.mk</i></dt> 
+<dd>Makefile snippet that properly sets and exports all the variables that <b>dpkg-architecture</b> outputs (since dpkg 1.16.1).</dd>
+</dl> <h2>EXAMPLES</h2>
+<p><b>dpkg-buildpackage</b> accepts the <b>-a</b> option and passes it to <b>dpkg-architecture</b>. Other examples:</p>
+
+<pre> CC=i386-gnu-gcc dpkg-architecture -c debian/rules build
  eval $(dpkg-architecture -u)
 </pre>
-<p> Check if the current or specified host architecture is equal to an architecture: </p>
-<pre>
- dpkg-architecture -elinux-alpha
- dpkg-architecture -amips -elinux-mips
+<p>Check if the current or specified host architecture is equal to an architecture:</p>
+
+<pre> dpkg-architecture -elinux-arm64
+ dpkg-architecture -ariscv64 -elinux-riscv64
 </pre>
-<p> Check if the current or specified host architecture is a Linux system: </p>
-<pre>
- dpkg-architecture -ilinux-any
- dpkg-architecture -ai386 -ilinux-any
+<p>Check if the current or specified host architecture is a Linux system:</p>
+
+<pre> dpkg-architecture -ilinux-any
+ dpkg-architecture -aamd64 -ilinux-any
+</pre> <h3>Usage in debian/rules</h3>
+<p>The environment variables set by <b>dpkg-architecture</b> are passed to <i>debian/rules</i> as make variables (see make documentation). However, you should not rely on them, as this breaks manual invocation of the script. Instead, you should always initialize them using <b>dpkg-architecture</b> with the <b>-q</b> option. Here are some examples, which also show how you can improve the cross compilation support in your package:</p>
+<p>Retrieving the GNU system type and forwarding it to ./configure:</p>
+
+<pre> DEB_BUILD_GNU_TYPE ?= $(shell dpkg-architecture -qDEB_BUILD_GNU_TYPE)
+ DEB_HOST_GNU_TYPE ?= $(shell dpkg-architecture -qDEB_HOST_GNU_TYPE)
+ [...]
+ ifeq ($(DEB_BUILD_GNU_TYPE), $(DEB_HOST_GNU_TYPE))
+   confflags += --build=$(DEB_HOST_GNU_TYPE)
+ else
+   confflags += --build=$(DEB_BUILD_GNU_TYPE) \
+                --host=$(DEB_HOST_GNU_TYPE)
+ endif
+ [...]
+ ./configure $(confflags)
 </pre>
-<h3>Usage in debian/rules</h3>
-<p> The environment variables set by <code>dpkg-architecture</code> are passed to <i>debian/rules</i> as make variables (see make documentation). However, you should not rely on them, as this breaks manual invocation of the script. Instead, you should always initialize them using <code>dpkg-architecture</code> with the <code>-q</code> option. Here are some examples, which also show how you can improve the cross compilation support in your package: </p>
-<p> Retrieving the GNU system type and forwarding it to ./configure: </p>
-<pre><code>
-DEB_BUILD_GNU_TYPE ? = $(shell dpkg - architecture - qDEB_BUILD_GNU_TYPE)
-                         DEB_HOST_GNU_TYPE
-                     ? = $(shell dpkg - architecture - qDEB_HOST_GNU_TYPE)
-                           [...] ifeq($(DEB_BUILD_GNU_TYPE), $(DEB_HOST_GNU_TYPE))
-                               confflags += --build = $(DEB_HOST_GNU_TYPE) else confflags += --build = $(DEB_BUILD_GNU_TYPE)-- host = $(DEB_HOST_GNU_TYPE)
-                                                                                                                                          endif
-                                                                                                                                              [...]
-                                                                                                                                                  ./
-                                                                                                                                      configure $(confflags)
-</code></pre>
-<p> Doing something only for a specific architecture: </p>
-<pre>
- DEB_HOST_ARCH ?= $(shell dpkg-architecture -qDEB_HOST_ARCH)
- ifeq ($(DEB_HOST_ARCH),alpha)
+<p>Doing something only for a specific architecture:</p>
+
+<pre> DEB_HOST_ARCH ?= $(shell dpkg-architecture -qDEB_HOST_ARCH)
+ ifeq ($(DEB_HOST_ARCH),arm64)
    [...]
  endif
 </pre>
-<p> or if you only need to check the CPU or OS type, use the <code>DEB_HOST_ARCH_CPU</code> or <code>DEB_HOST_ARCH_OS</code> variables. </p>
-<p> Note that you can also rely on an external Makefile snippet to properly set all the variables that <code>dpkg-architecture</code> can provide: </p>
-<pre><code>
-include / usr / share / dpkg / architecture.mk ifeq($(DEB_HOST_ARCH), alpha)[...] endif
-</code></pre>
-<p> In any case, you should never use <code>dpkg --print-architecture</code> to get architecture information during a package build.</p>
-<h2>ENVIRONMENT</h2>
-<dl>
-<dt><code>DPKG_DATADIR</code></dt>
-<dd> If set, it will be used as the <code>dpkg</code> data directory, where the architecture tables are located (since dpkg 1.14.17). Defaults to &laquo;/usr/share/dpkg&raquo;.</dd>
-<dt><code>DPKG_COLORS</code></dt>
-<dd> Sets the color mode (since dpkg 1.18.5). The currently accepted values are: <code>auto</code> (default), <code>always</code> and <code>never</code>.</dd>
-<dt><code>DPKG_NLS</code></dt>
-<dd> If set, it will be used to decide whether to activate Native Language Support, also known as internationalization (or i18n) support (since dpkg 1.19.0). The accepted values are: <code>0</code> and <code>1</code> (default).</dd></dl>
-<h2>NOTES</h2>
-<p> All long command and option names available only since dpkg 1.17.17.</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-dpkg-buildpackage/">dpkg-buildpackage</a></code>(1). </p>
+<p>or if you only need to check the CPU or OS type, use the <b>DEB_HOST_ARCH_CPU</b> or <b>DEB_HOST_ARCH_OS</b> variables.</p>
+<p>Note that you can also rely on an external Makefile snippet to properly set all the variables that <b>dpkg-architecture</b> can provide:</p>
+
+<pre> include /usr/share/dpkg/architecture.mk
+ ifeq ($(DEB_HOST_ARCH),arm64)
+   [...]
+ endif
+</pre>
+<p>In any case, you should never use <b>dpkg --print-architecture</b> to get architecture information during a package build.</p> <h2>ENVIRONMENT</h2>
+<dl> 
+<dt><b>DPKG_DATADIR</b></dt> 
+<dd>If set, it will be used as the <b>dpkg</b> data directory, where the architecture tables are located (since dpkg 1.14.17). Defaults to «/usr/share/dpkg».</dd> 
+<dt><b>DPKG_COLORS</b></dt> 
+<dd>Sets the color mode (since dpkg 1.18.5). The currently accepted values are: <b>auto</b> (default), <b>always</b> and <b>never</b>.</dd> 
+<dt><b>DPKG_NLS</b></dt> 
+<dd>If set, it will be used to decide whether to activate Native Language Support, also known as internationalization (or i18n) support (since dpkg 1.19.0). The accepted values are: <b>0</b> and <b>1</b> (default).</dd>
+</dl> <h2>NOTES</h2>
+<p>All long command and option names available only since dpkg 1.17.17.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-dpkg-buildpackage/">dpkg-buildpackage</a></b>(1).</p>
