@@ -8,12 +8,11 @@ url: "/docs/linux/man/1-docker-config-rm/"
 description: "docker-config-rm – Remove one or more configs"
 ---
 
-<p> docker-config-rm &#8211; Remove one or more configs </p>
-<h2>SYNOPSIS</h2>
-<p> <code>docker config rm CONFIG [CONFIG&#8230;]</code> </p>
-<h2>DESCRIPTION</h2>
-<p> Remove one or more configs </p>
-<h2>OPTIONS</h2>
-<p> <code>-h</code>, <code>--help</code>[=false] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>help for rm</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-docker-config/">docker-config</a>(1)</code> </p>
+<p>docker-config-rm – Remove one or more configs</p>
+
+ <h2>SYNOPSIS</h2>
+<pre><code>docker config rm CONFIG [CONFIG...]</code></pre><h2>DESCRIPTION</h2>
+<p>Remove one or more configs</p>
+
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-docker-config/">docker-config</a>(1)</b></p>

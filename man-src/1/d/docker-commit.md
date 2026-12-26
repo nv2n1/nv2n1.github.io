@@ -8,17 +8,20 @@ url: "/docs/linux/man/1-docker-commit/"
 description: "docker-commit – Create a new image from a container's changes"
 ---
 
-<p> docker-commit &#8211; Create a new image from a container&#8217;s changes </p>
-<h2>SYNOPSIS</h2>
-<p> <code>docker commit [OPTIONS] CONTAINER [REPOSITORY[:TAG]]</code> </p>
-<h2>DESCRIPTION</h2>
-<p> Alias for docker container commit. </p>
-<h2>OPTIONS</h2>
-<p> <code>-a</code>, <code>--author</code>=&quot;&quot; <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Author (e.g., &quot;John Hannibal Smith hannibal [at] a-team.com<br/>
- &lt;mailto:hannibal [at] a-team.com&gt;&quot;) </p>
-<p> <code>-c</code>, <code>--change</code>= <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Apply Dockerfile instruction to the created image</p>
-<p> <code>-h</code>, <code>--help</code>[=false] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>help for commit</p>
-<p> <code>-m</code>, <code>--message</code>=&quot;&quot; <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Commit message</p>
-<p> <code>-p</code>, <code>--pause</code>[=true] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Pause container during commit</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-docker/">docker</a>(1)</code> </p>
+<p>docker-commit – Create a new image from a container's changes</p>
+
+ <h2>SYNOPSIS</h2>
+<pre><code>docker commit [OPTIONS] CONTAINER [REPOSITORY[:TAG]]</code></pre><h2>DESCRIPTION</h2>
+<p>Alias for <b>docker container commit</b>.</p>
+
+ <h2>OPTIONS</h2>
+<p><b>-a</b>, <b>--author</b>=&quot;&quot; 	Author (e.g., &quot;John Hannibal Smith hannibal@a-team.com ⟨mailto:hannibal@a-team.com⟩&quot;)</p>
+
+<p><b>-c</b>, <b>--change</b>= 	Apply Dockerfile instruction to the created image</p>
+
+<p><b>-m</b>, <b>--message</b>=&quot;&quot; 	Commit message</p>
+
+<p><b>--no-pause</b>[=false] 	Disable pausing container during commit</p>
+
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-docker/">docker</a>(1)</b></p>

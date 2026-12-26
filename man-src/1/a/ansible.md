@@ -5,148 +5,28 @@ name: "ansible"
 section: "1"
 letter: "a"
 url: "/docs/linux/man/1-ansible/"
-description: "ansible – run a task on a target host(s)"
+description: "ansible – Define and run a single task 'playbook' against a set of hosts"
 ---
 
-<p> ansible &#8211; run a task on a target host(s) </p>
-<h2>SYNOPSIS</h2>
-<p> ansible &lt;host-pattern&gt; [-m module_name] [-a args] [options]</p>
-<h2>DESCRIPTION</h2>
-<p> <code>Ansible</code> is an extra-simple tool/framework/API for doing &#8216;remote things&#8217;. This is the adhoc command that allows for a &#8216;single task playbook&#8217; run.</p>
-<h2>ARGUMENTS</h2>
-<p> <code>host-pattern</code></p>
-<dl>
-<dd> A name of a group in the inventory, a shell-like glob selecting hosts in inventory or any combination of the two separated by commas.</dd></dl>
-<h2>OPTIONS</h2>
-<p> <code>-a</code> &#8216;<i>ARGUMENTS</i>&#8216;, <code>--args=</code>&#8216;<i>ARGUMENTS</i>&#8216;</p>
-<dl>
-<dd> The <i>ARGUMENTS</i> to pass to the module.</dd></dl>
-<p> <code>-b</code>, <code>--become</code></p>
-<dl>
-<dd> Use privilege escalation (specific one depends on become_method), this does not imply prompting for passwords.</dd></dl>
-<p> <code>-K</code>, <code>--ask-become-pass</code></p>
-<dl>
-<dd> Ask for privilege escalation password.</dd></dl>
-<p> <code>-k</code>, <code>--ask-pass</code></p>
-<dl>
-<dd> Prompt for the connection password, if it is needed for the transport used. For example, using ssh and not having a key-based authentication with ssh-agent.</dd></dl>
-<p> <code>--ask-su-pass</code></p>
-<dl>
-<dd> Prompt for su password, used with --su (deprecated, use become).</dd></dl>
-<p> <code>--ask-sudo-pass</code></p>
-<dl>
-<dd> Prompt for the password to use with --sudo, if any (deprecated, use become).</dd></dl>
-<p> <code>--ask-vault-pass</code></p>
-<dl>
-<dd> Prompt for vault password.</dd></dl>
-<p> <code>-B</code> <i>NUM</i>, <code>--background=</code><i>NUM</i></p>
-<dl>
-<dd> Run commands in the background, killing the task after <i>NUM</i> seconds.</dd></dl>
-<p> <code>--become-method=</code><i>BECOME_METHOD</i></p>
-<dl>
-<dd> Privilege escalation method to use (default=sudo), valid choices: [ sudo | su | pbrun | pfexec | doas | dzdo | ksu ]</dd></dl>
-<p> <code>--become-user=</code><i>BECOME_USER</i></p>
-<dl>
-<dd> Run operations as this user (default=root).</dd></dl>
-<p> <code>-C</code>, <code>--check</code></p>
-<dl>
-<dd> Do not make any changes on the remote system, but test resources to see what might have changed. Note this can not scan all possible resource types and is only a simulation.</dd></dl>
-<p> <code>-c</code> <i>CONNECTION</i>, <code>--connection=</code><i>CONNECTION</i></p>
-<dl>
-<dd> Connection type to use. Most common options are <i>paramiko</i> (SSH), <i>ssh</i>, <i>winrm</i> and <i>local</i>. <i>local</i> is mostly useful for crontab or kickstarts.</dd></dl>
-<p> <code>-e</code> <i>EXTRA_VARS, </i><i></i><code>--extra-vars=</code><i>&#8216;EXTRA_VARS</i></p>
-<dl>
-<dd> Extra variables to inject into a playbook, in key=value key=value format or as quoted YAML/JSON (hashes and arrays). To load variables from a file, specify the file preceded by @ (e.g. @vars.yml).</dd></dl>
-<p> <code>-f</code> <i>NUM</i>, <code>--forks=</code><i>NUM</i></p>
-<dl>
-<dd> Level of parallelism. <i>NUM</i> is specified as an integer, the default is 5.</dd></dl>
-<p> <code>-h</code>, <code>--help</code></p>
-<dl>
-<dd> Show help message and exit.</dd></dl>
-<p> <code>-i</code> <i>PATH</i>, <code>--inventory=</code><i>PATH</i></p>
-<dl>
-<dd> The <i>PATH</i> to the inventory, which defaults to <i>/etc/ansible/hosts</i>. Alternatively you can use a comma separated list of hosts or single host with trailing comma <i>host,</i>.</dd></dl>
-<p> <code>-l</code> <i>SUBSET</i>, <code>--limit=</code><i>SUBSET</i></p>
-<dl>
-<dd> Further limits the selected host/group patterns. You can prefix it with <i>~</i> to indicate that the pattern is a regex.</dd></dl>
-<p> <code>--list-hosts</code></p>
-<dl>
-<dd> Outputs a list of matching hosts; does not execute anything else.</dd></dl>
-<p> <code>-m</code> <i>NAME</i>, <code>--module-name=</code><i>NAME</i></p>
-<dl>
-<dd> Execute the module called <i>NAME</i>.</dd></dl>
-<p> <code>-M</code> <i>DIRECTORY</i>, <code>--module-path=</code><i>DIRECTORY</i></p>
-<dl>
-<dd> The <i>DIRECTORY</i> search path to load modules from. The default is <i>/usr/share/ansible</i>. This can also be set with the ANSIBLE_LIBRARY environment variable.</dd></dl>
-<p> <code>-o</code>, <code>--one-line</code></p>
-<dl>
-<dd> Try to output everything on one line.</dd></dl>
-<p> <code>-P</code> <i>NUM</i>, <code>--poll=</code><i>NUM</i></p>
-<dl>
-<dd> Poll a background job every <i>NUM</i> seconds. Requires <code>-B</code>.</dd></dl>
-<p> <code>--private-key=</code><i>PRIVATE_KEY_FILE</i></p>
-<dl>
-<dd> Use this file to authenticate the connection.</dd></dl>
-<p> <code>-S</code>, <code>--su</code></p>
-<dl>
-<dd> Run operations with su (deprecated, use become).</dd></dl>
-<p> <code>-R</code> <i>SU_USER</i>, <code>--se-user=</code><i>SUDO_USER</i></p>
-<dl>
-<dd> Run operations with su as this user (default=root) (deprecated, use become).</dd></dl>
-<p> <code>-s</code>, <code>--sudo</code></p>
-<dl>
-<dd> Run the command as the user given by -u and sudo to root (deprecated, use become).</dd></dl>
-<p> <code>--ssh-common-args=</code><i>&#8216;-o ProxyCommand=&quot;ssh -W %h:%p &#8230;&quot; &#8230;</i>&#8216;</p>
-<dl>
-<dd> Add the specified arguments to any sftp/scp/ssh command-line. Useful to set a ProxyCommand to use a jump host, but any arguments that are accepted by all three programs may be specified.</dd></dl>
-<p> <code>--sftp-extra-args=</code><i>&#8216;-f &#8230;</i>&#8216;</p>
-<dl>
-<dd> Add the specified arguments to any sftp command-line.</dd></dl>
-<p> <code>--scp-extra-args=</code><i>&#8216;-l &#8230;</i>&#8216;</p>
-<dl>
-<dd> Add the specified arguments to any scp command-line.</dd></dl>
-<p> <code>--ssh-extra-args=</code><i>&#8216;-R &#8230;</i>&#8216;</p>
-<dl>
-<dd> Add the specified arguments to any ssh command-line.</dd></dl>
-<p> <code>-U</code> <i>SUDO_USERNAME</i>, <code>--sudo-user=</code><i>SUDO_USERNAME</i></p>
-<dl>
-<dd> Sudo to <i>SUDO_USERNAME</i> default is root. (deprecated, use become).</dd></dl>
-<p> <code>-t</code> <i>DIRECTORY</i>, <code>--tree=</code><i>DIRECTORY</i></p>
-<dl>
-<dd> Save contents in this output <i>DIRECTORY</i>, with the results saved in a file named after each host.</dd></dl>
-<p> <code>-T</code> <i>SECONDS</i>, <code>--timeout=</code><i>SECONDS</i></p>
-<dl>
-<dd> Connection timeout to use when trying to talk to hosts, in <i>SECONDS</i>.</dd></dl>
-<p> <code>-u</code> <i>USERNAME</i>, <code>--user=</code><i>USERNAME</i></p>
-<dl>
-<dd> Use this <i>USERNAME</i> to login to the target host, instead of the current user.</dd></dl>
-<p> <code>--vault-password-file=</code><i>VAULT_PASSWORD_FILE</i></p>
-<dl>
-<dd> A file containing the vault password to be used during the decryption of vault encrypted files. Be sure to keep this file secured if it is used. If the file is executable, it will be run and its standard output will be used as the password.</dd></dl>
-<p> <code>-v</code>, <code>--verbose</code></p>
-<dl>
-<dd> Verbose mode, more output from successful actions will be shown. Give up to three times for more output.</dd></dl>
-<p> <code>--version</code></p>
-<dl>
-<dd> Show program version number and exit.</dd></dl>
-<h2>INVENTORY</h2>
-<p> Ansible stores the hosts it can potentially operate on in an inventory. This can be an ini-like file, a script, directory or a list. The ini syntax is one host per line. Groups headers are allowed and are included on their own line, enclosed in square brackets that start the line. </p>
-<p> Ranges of hosts are also supported. For more information and additional options, see the documentation on <a rel="nofollow" href="http://docs.ansible.com/.">http://docs.ansible.com/.</a></p>
-<h2>ENVIRONMENT</h2>
-<p> The following environment variables may be specified. </p>
-<p> ANSIBLE_INVENTORY &#8212; Override the default ansible inventory file </p>
-<p> ANSIBLE_LIBRARY &#8212; Override the default ansible module library path </p>
-<p> ANSIBLE_CONFIG &#8212; Override the default ansible config file </p>
-<p> Many more are available for most options in ansible.cfg</p>
-<h2>FILES</h2>
-<p> /etc/ansible/hosts &#8212; Default inventory file </p>
-<p> /usr/share/ansible/ &#8212; Default module library </p>
-<p> /etc/ansible/ansible.cfg &#8212; Config file, used if present </p>
-<p> ~/.ansible.cfg &#8212; User config file, overrides the default config if present</p>
-<h2>AUTHOR</h2>
-<p> Ansible was originally written by Michael DeHaan. See the AUTHORS file for a complete list of contributors.</p>
-<h2>COPYRIGHT</h2>
-<p> Copyright &#169; 2012, Michael DeHaan Ansible is released under the terms of the GPLv3 License.</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-ansible-playbook/">ansible-playbook</a></code>(1), <code><a href="/docs/linux/man/1-ansible-pull/">ansible-pull</a></code>(1), <code><a href="/docs/linux/man/1-ansible-doc/">ansible-doc</a></code>(1), <code><a href="/docs/linux/man/1-ansible-vault/">ansible-vault</a></code>(1), <code><a href="/docs/linux/man/1-ansible-galaxy/">ansible-galaxy</a></code>(1) </p>
-<p> Extensive documentation is available in the documentation site: <a rel="nofollow" href="http://docs.ansible.com.">http://docs.ansible.com.</a> IRC and mailing list info can be found in file CONTRIBUTING.md, available in: <a href="https://github.com/ansible/ansible">https://github.com/ansible/ansible</a> </p>
+<p>ansible - Define and run a single task 'playbook' against a set of hosts</p> <h2>SYNOPSIS</h2>
+<dl> 
+<dt><b>usage: ansible [-h] [--version] [-v] [-b] [--become-method BECOME_METHOD]</b></dt> 
+<dd>[--become-user BECOME_USER] [-K | --become-password-file BECOME_PASSWORD_FILE] [-i INVENTORY] [--list-hosts] [-l SUBSET] [--flush-cache] [-P POLL_INTERVAL] [-B SECONDS] [-o] [-t TREE] [--private-key PRIVATE_KEY_FILE] [-u REMOTE_USER] [-c CONNECTION] [-T TIMEOUT] [--ssh-common-args SSH_COMMON_ARGS] [--sftp-extra-args SFTP_EXTRA_ARGS] [--scp-extra-args SCP_EXTRA_ARGS] [--ssh-extra-args SSH_EXTRA_ARGS] [-k | --connection-password-file CONNECTION_PASSWORD_FILE] [-C] [-D] [-e EXTRA_VARS] [--vault-id VAULT_IDS] [-J | --vault-password-file VAULT_PASSWORD_FILES] [-f FORKS] [-M MODULE_PATH] [--playbook-dir BASEDIR] [--task-timeout TASK_TIMEOUT] [-a MODULE_ARGS] [-m MODULE_NAME] pattern</dd>
+</dl><h2>DESCRIPTION</h2>
+<p>is an extra-simple tool/framework/API for doing 'remote things'. this command allows you to define and run a single task 'playbook' against a set of hosts</p> <h2>COMMON OPTIONS</h2> <p>host pattern</p><p><b>--become-method</b> 'BECOME_METHOD'</p> <p>privilege escalation method to use (default=sudo), use <i>ansible-doc -t become -l</i> to list valid choices.</p><p><b>--become-password-file</b> 'BECOME_PASSWORD_FILE', <b>--become-pass-file</b> 'BECOME_PASSWORD_FILE'</p> <p>Become password file</p><p><b>--become-user</b> 'BECOME_USER'</p> <p>run operations as this user (default=root)</p><p><b>--connection-password-file</b> 'CONNECTION_PASSWORD_FILE', <b>--conn-pass-file</b> 'CONNECTION_PASSWORD_FILE'</p> <p>Connection password file</p><p><b>--flush-cache</b></p> <p>clear the fact cache for every host in inventory</p><p><b>--list-hosts</b></p> <p>outputs a list of matching hosts; does not execute anything else</p><p><b>--playbook-dir</b> 'BASEDIR'</p> <p>Since this tool does not use playbooks, use this as a substitute playbook directory. This sets the relative path for many features including roles/ group_vars/ etc.</p><p><b>--private-key</b> 'PRIVATE_KEY_FILE', <b>--key-file</b> 'PRIVATE_KEY_FILE'</p> <p>use this file to authenticate the connection</p><p><b>--scp-extra-args</b> 'SCP_EXTRA_ARGS'</p> <p>specify extra arguments to pass to scp only (e.g. -l)</p><p><b>--sftp-extra-args</b> 'SFTP_EXTRA_ARGS'</p> <p>specify extra arguments to pass to sftp only (e.g. -f, -l)</p><p><b>--ssh-common-args</b> 'SSH_COMMON_ARGS'</p> <p>specify common arguments to pass to sftp/scp/ssh (e.g. ProxyCommand)</p><p><b>--ssh-extra-args</b> 'SSH_EXTRA_ARGS'</p> <p>specify extra arguments to pass to ssh only (e.g. -R)</p><p><b>--task-timeout</b> 'TASK_TIMEOUT'</p> <p>set task timeout limit in seconds, must be positive integer.</p><p><b>--vault-id</b></p> <p>the vault identity to use. This argument may be specified multiple times.</p><p><b>--vault-password-file</b>, <b>--vault-pass-file</b></p> <p>vault password file</p><p><b>--version</b></p> <p>show program's version number, config file location, configured module search path, module location, executable location and exit</p><p><b>-B</b> 'SECONDS', <b>--background</b> 'SECONDS'</p> <p>run asynchronously, failing after X seconds (default=N/A)</p><p><b>-C</b>, <b>--check</b></p> <p>don't make any changes; instead, try to predict some of the changes that may occur</p><p><b>-D</b>, <b>--diff</b></p> <p>when changing (small) files and templates, show the differences in those files; works great with --check</p><p><b>-J</b>, <b>--ask-vault-password</b>, <b>--ask-vault-pass</b></p> <p>ask for vault password</p><p><b>-K</b>, <b>--ask-become-pass</b></p> <p>ask for privilege escalation password</p><p><b>-M</b>, <b>--module-path</b></p> <p>prepend colon-separated path(s) to module library (default={{ ANSIBLE_HOME ~ &quot;/plugins/modules:/usr/share/ansible/plugins/modules&quot; }}). This argument may be specified multiple times.</p><p><b>-P</b> 'POLL_INTERVAL', <b>--poll</b> 'POLL_INTERVAL'</p> <p>set the poll interval if using -B (default=15)</p><p><b>-T</b> 'TIMEOUT', <b>--timeout</b> 'TIMEOUT'</p> <p>override the connection timeout in seconds (default depends on connection)</p><p><b>-a</b> 'MODULE_ARGS', <b>--args</b> 'MODULE_ARGS'</p> <p>The action's options in space separated k=v format: -a 'opt1=val1 opt2=val2' or a json string: -a '{&quot;opt1&quot;: &quot;val1&quot;, &quot;opt2&quot;: &quot;val2&quot;}'</p><p><b>-b</b>, <b>--become</b></p> <p>run operations with become (does not imply password prompting)</p><p><b>-c</b> 'CONNECTION', <b>--connection</b> 'CONNECTION'</p> <p>connection type to use (default=ssh)</p><p><b>-e</b>, <b>--extra-vars</b></p> <p>set additional variables as key=value or YAML/JSON, if filename prepend with @. This argument may be specified multiple times.</p><p><b>-f</b> 'FORKS', <b>--forks</b> 'FORKS'</p> <p>specify number of parallel processes to use (default=5)</p><p><b>-h</b>, <b>--help</b></p> <p>show this help message and exit</p><p><b>-i</b>, <b>--inventory</b>, <b>--inventory-file</b></p> <p>specify inventory host path or comma separated host list. This argument may be specified multiple times.</p><p><b>-k</b>, <b>--ask-pass</b></p> <p>ask for connection password</p><p><b>-l</b> 'SUBSET', <b>--limit</b> 'SUBSET'</p> <p>further limit selected hosts to an additional pattern</p><p><b>-m</b> 'MODULE_NAME', <b>--module-name</b> 'MODULE_NAME'</p> <p>Name of the action to execute (default=command)</p><p><b>-o</b>, <b>--one-line</b></p> <p>condense output</p><p><b>-t</b> 'TREE', <b>--tree</b> 'TREE'</p> <p>log output to this directory</p><p><b>-u</b> 'REMOTE_USER', <b>--user</b> 'REMOTE_USER'</p> <p>connect as this user (default=None)</p><p><b>-v</b>, <b>--verbose</b></p> <p>Causes Ansible to print more debug messages. Adding multiple -v will increase the verbosity, the builtin plugins currently evaluate up to -vvvvvv. A reasonable level to start is -vvv, connection debugging might require -vvvv. This argument may be specified multiple times.</p><h2>INVENTORY</h2>
+<p>Ansible stores the hosts it can potentially operate on in an inventory. This can be an YAML file, ini-like file, a script, directory, list, etc. For additional options, see the documentation on &lt;https://docs.ansible.com/&gt;.</p> <h2>ENVIRONMENT</h2>
+<p>The following environment variables may be specified.</p>
+<p>ANSIBLE_INVENTORY -- Override the default ansible inventory sources</p>
+<p>ANSIBLE_LIBRARY -- Override the default ansible module library path</p>
+<p>ANSIBLE_CONFIG -- Specify override location for the ansible config file</p>
+<p>Many more are available for most options in ansible.cfg</p>
+<p>For a full list check &lt;https://docs.ansible.com/&gt;. or use the <i>ansible-config</i> command.</p> <h2>FILES</h2>
+<p>/etc/ansible/hosts -- Default inventory file</p>
+<p>/etc/ansible/ansible.cfg -- Config file, used if present</p>
+<p>~/.ansible.cfg -- User config file, overrides the default config if present</p>
+<p>./ansible.cfg -- Local config file (in current working directory) assumed to be 'project specific' and overrides the rest if present.</p>
+<p>As mentioned above, the ANSIBLE_CONFIG environment variable will override all others.</p> <h2>AUTHOR</h2>
+<p>Ansible was originally written by Michael DeHaan.</p> <h2>COPYRIGHT</h2>
+<p>Copyright © 2018 Red Hat, Inc | Ansible. Ansible is released under the terms of the GPLv3 license.</p> <h2>SEE ALSO</h2>
+<p><b>ansible-config</b> (1), <b>ansible-console</b> (1), <b>ansible-doc</b> (1), <b>ansible-galaxy</b> (1), <b>ansible-inventory</b> (1), <b>ansible-playbook</b> (1), <b>ansible-pull</b> (1), <b>ansible-vault</b> (1)</p>
+<p>Extensive documentation is available in the documentation site: &lt;&lt;https://docs.ansible.com&gt;&gt;. IRC and mailing list info can be found in file CONTRIBUTING.md, available in: &lt;&lt;https://github.com/ansible/ansible&gt;&gt;</p>

@@ -404,12 +404,12 @@
 {"id": 291329, "section": "1", "name": "anno", "url": "/docs/linux/man/1-anno/", "title": "anno(1)", "description": "anno – annotate messages"}
 {"id": 291330, "section": "1", "name": "annotate-output", "url": "/docs/linux/man/1-annotate-output/", "title": "annotate-output(1)", "description": "annotate-output – annotate program output with time and stream"}
 {"id": 291331, "section": "1", "name": "anrancid", "url": "/docs/linux/man/1-anrancid/", "title": "anrancid(1)", "description": "rancid – Cisco configuration filter"}
-{"id": 291332, "section": "1", "name": "ansible-doc", "url": "/docs/linux/man/1-ansible-doc/", "title": "ansible-doc(1)", "description": "ansible-doc – show documentation on Ansible modules"}
-{"id": 291333, "section": "1", "name": "ansible-galaxy", "url": "/docs/linux/man/1-ansible-galaxy/", "title": "ansible-galaxy(1)", "description": "ansible-galaxy – manage roles using galaxy.ansible.com"}
-{"id": 291334, "section": "1", "name": "ansible-playbook", "url": "/docs/linux/man/1-ansible-playbook/", "title": "ansible-playbook(1)", "description": "ansible-playbook – run an ansible playbook"}
-{"id": 291335, "section": "1", "name": "ansible-pull", "url": "/docs/linux/man/1-ansible-pull/", "title": "ansible-pull(1)", "description": "ansible-pull – pull playbooks from VCS server and run them using this machine as the target."}
-{"id": 291336, "section": "1", "name": "ansible-vault", "url": "/docs/linux/man/1-ansible-vault/", "title": "ansible-vault(1)", "description": "ansible-vault – manage encrypted ansible vars files (YAML)."}
-{"id": 291337, "section": "1", "name": "ansible", "url": "/docs/linux/man/1-ansible/", "title": "ansible(1)", "description": "ansible – run a task on a target host(s)"}
+{"id": 291332, "section": "1", "name": "ansible-doc", "url": "/docs/linux/man/1-ansible-doc/", "title": "ansible-doc(1)", "description": "ansible-doc – plugin documentation tool"}
+{"id": 291333, "section": "1", "name": "ansible-galaxy", "url": "/docs/linux/man/1-ansible-galaxy/", "title": "ansible-galaxy(1)", "description": "ansible-galaxy – Perform various Role and Collection related operations."}
+{"id": 291334, "section": "1", "name": "ansible-playbook", "url": "/docs/linux/man/1-ansible-playbook/", "title": "ansible-playbook(1)", "description": "ansible-playbook – Runs Ansible playbooks, executing the defined tasks on the targeted hosts."}
+{"id": 291335, "section": "1", "name": "ansible-pull", "url": "/docs/linux/man/1-ansible-pull/", "title": "ansible-pull(1)", "description": "ansible-pull – pulls playbooks from a VCS repo and executes them on target host"}
+{"id": 291336, "section": "1", "name": "ansible-vault", "url": "/docs/linux/man/1-ansible-vault/", "title": "ansible-vault(1)", "description": "ansible-vault – encryption/decryption utility for Ansible data files"}
+{"id": 291337, "section": "1", "name": "ansible", "url": "/docs/linux/man/1-ansible/", "title": "ansible(1)", "description": "ansible – Define and run a single task 'playbook' against a set of hosts"}
 {"id": 291338, "section": "1", "name": "ansifilter", "url": "/docs/linux/man/1-ansifilter/", "title": "ansifilter(1)", "description": "Ansifilter – ANSI escape code processor and converter"}
 {"id": 291339, "section": "1", "name": "antiword", "url": "/docs/linux/man/1-antiword/", "title": "antiword(1)", "description": "antiword – show the text and images of MS Word documents"}
 {"id": 291340, "section": "1", "name": "anxenc", "url": "/docs/linux/man/1-anxenc/", "title": "anxenc(1)", "description": "anxenc — Encapsulate annotations and data into annodexed media"}
@@ -1553,7 +1553,7 @@
 {"id": 292560, "section": "1", "name": "copr-cli", "url": "/docs/linux/man/1-copr-cli/", "title": "copr-cli(1)", "description": ""}
 {"id": 292561, "section": "1", "name": "copr", "url": "/docs/linux/man/1-copr/", "title": "copr(1)", "description": ""}
 {"id": 292562, "section": "1", "name": "copydatabase", "url": "/docs/linux/man/1-copydatabase/", "title": "copydatabase(1)", "description": "copydatabase – Perform a document-by-document copy of one or more Xapian databases"}
-{"id": 292563, "section": "1", "name": "coredumpctl", "url": "/docs/linux/man/1-coredumpctl/", "title": "coredumpctl(1)", "description": "coredumpctl – Retrieve coredumps from the journal"}
+{"id": 292563, "section": "1", "name": "coredumpctl", "url": "/docs/linux/man/1-coredumpctl/", "title": "coredumpctl(1)", "description": "coredumpctl – Retrieve and process saved core dumps and metadata"}
 {"id": 292564, "section": "1", "name": "corelist", "url": "/docs/linux/man/1-corelist/", "title": "corelist(1)", "description": "corelist – a commandline frontend to Module::CoreList"}
 {"id": 292565, "section": "1", "name": "cover", "url": "/docs/linux/man/1-cover/", "title": "cover(1)", "description": ""}
 {"id": 292566, "section": "1", "name": "coverpg", "url": "/docs/linux/man/1-coverpg/", "title": "coverpg(1)", "description": "make.coverpg – create a fax coverpg on stdout"}
@@ -1597,7 +1597,7 @@
 {"id": 292604, "section": "1", "name": "cpttext", "url": "/docs/linux/man/1-cpttext/", "title": "cpttext(1)", "description": "cpttext – print text coloured by a GMT colour palette table (cpt) file."}
 {"id": 292605, "section": "1", "name": "cpufreq-aperf", "url": "/docs/linux/man/1-cpufreq-aperf/", "title": "cpufreq-aperf(1)", "description": "cpufreq-aperf – Calculates the average frequency over a time period"}
 {"id": 292606, "section": "1", "name": "cpufreq-info", "url": "/docs/linux/man/1-cpufreq-info/", "title": "cpufreq-info(1)", "description": "cpufreq-info – Utility to retrieve cpufreq kernel information"}
-{"id": 292607, "section": "1", "name": "cpufreq-set", "url": "/docs/linux/man/1-cpufreq-set/", "title": "cpufreq-set(1)", "description": "cpufreq-set – A small tool which allows to modify cpufreq settings."}
+{"id": 292607, "section": "1", "name": "cpufreq-set", "url": "/docs/linux/man/1-cpufreq-set/", "title": "cpufreq-set(1)", "description": "cpufreq-set – A small tool which allows a user to modify cpufreq settings."}
 {"id": 292608, "section": "1", "name": "cpuid", "url": "/docs/linux/man/1-cpuid/", "title": "cpuid(1)", "description": "cpuid – Dump CPUID information for each CPU"}
 {"id": 292609, "section": "1", "name": "cpupower-frequency-info", "url": "/docs/linux/man/1-cpupower-frequency-info/", "title": "cpupower-frequency-info(1)", "description": "cpupower frequency-info – Utility to retrieve cpufreq kernel information"}
 {"id": 292610, "section": "1", "name": "cpupower-frequency-set", "url": "/docs/linux/man/1-cpupower-frequency-set/", "title": "cpupower-frequency-set(1)", "description": "cpupower frequency-set – A small tool which allows to modify cpufreq settings."}
@@ -2210,7 +2210,7 @@
 {"id": 293217, "section": "1", "name": "docker-config-inspect", "url": "/docs/linux/man/1-docker-config-inspect/", "title": "docker-config-inspect(1)", "description": "docker-config-inspect – Display detailed information on one or more configs"}
 {"id": 293218, "section": "1", "name": "docker-config-ls", "url": "/docs/linux/man/1-docker-config-ls/", "title": "docker-config-ls(1)", "description": "docker-config-ls – List configs"}
 {"id": 293219, "section": "1", "name": "docker-config-rm", "url": "/docs/linux/man/1-docker-config-rm/", "title": "docker-config-rm(1)", "description": "docker-config-rm – Remove one or more configs"}
-{"id": 293220, "section": "1", "name": "docker-config", "url": "/docs/linux/man/1-docker-config/", "title": "docker-config(1)", "description": "docker-config – Manage Docker configs"}
+{"id": 293220, "section": "1", "name": "docker-config", "url": "/docs/linux/man/1-docker-config/", "title": "docker-config(1)", "description": "docker-config – Manage Swarm configs"}
 {"id": 293221, "section": "1", "name": "docker-container-attach", "url": "/docs/linux/man/1-docker-container-attach/", "title": "docker-container-attach(1)", "description": "docker-container-attach – Attach local standard input, output, and error streams to a running container"}
 {"id": 293222, "section": "1", "name": "docker-container-commit", "url": "/docs/linux/man/1-docker-container-commit/", "title": "docker-container-commit(1)", "description": "docker-container-commit – Create a new image from a container's changes"}
 {"id": 293223, "section": "1", "name": "docker-container-cp", "url": "/docs/linux/man/1-docker-container-cp/", "title": "docker-container-cp(1)", "description": "docker-container-cp – Copy files/folders between a container and the local filesystem"}
@@ -2236,7 +2236,7 @@
 {"id": 293243, "section": "1", "name": "docker-container-unpause", "url": "/docs/linux/man/1-docker-container-unpause/", "title": "docker-container-unpause(1)", "description": "docker-container-unpause – Unpause all processes within one or more containers"}
 {"id": 293244, "section": "1", "name": "docker-container-update", "url": "/docs/linux/man/1-docker-container-update/", "title": "docker-container-update(1)", "description": "docker-container-update – Update configuration of one or more containers"}
 {"id": 293245, "section": "1", "name": "docker-container-wait", "url": "/docs/linux/man/1-docker-container-wait/", "title": "docker-container-wait(1)", "description": "docker-container-wait – Block until one or more containers stop, then print their exit codes"}
-{"id": 293246, "section": "1", "name": "docker-container", "url": "/docs/linux/man/1-docker-container/", "title": "docker-container(1)", "description": ""}
+{"id": 293246, "section": "1", "name": "docker-container", "url": "/docs/linux/man/1-docker-container/", "title": "docker-container(1)", "description": "docker-container – Manage containers"}
 {"id": 293247, "section": "1", "name": "docker-context-create", "url": "/docs/linux/man/1-docker-context-create/", "title": "docker-context-create(1)", "description": "docker-context-create – Create a context"}
 {"id": 293248, "section": "1", "name": "docker-context-export", "url": "/docs/linux/man/1-docker-context-export/", "title": "docker-context-export(1)", "description": "docker-context-export – Export a context to a tar archive FILE or a tar stream on STDOUT."}
 {"id": 293249, "section": "1", "name": "docker-context-import", "url": "/docs/linux/man/1-docker-context-import/", "title": "docker-context-import(1)", "description": "docker-context-import – Import a context from a tar or zip file"}
