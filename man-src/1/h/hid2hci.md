@@ -8,26 +8,20 @@ url: "/docs/linux/man/1-hid2hci/"
 description: "hid2hci – Bluetooth HID to HCI mode switching utility"
 ---
 
-<p> hid2hci &#8211; Bluetooth HID to HCI mode switching utility </p>
-<h2>SYNOPSIS</h2>
-<p> <code>hid2hci</code> [<i>OPTIONS</i>]</p>
-<h2>DESCRIPTION</h2>
-<p> <code><a href="/docs/linux/man/1-hid2hci/">hid2hci</a>(1)</code> is used to set up switch supported Bluetooth devices into the HCI mode and back.</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>--mode=[</code><i>mode</i>] Sets the mode to the device into. The possible values</dt>
-<dd> for <i>mode</i> are <code>hid</code>, <code>hci</code>.</dd>
-<dt><code>--method=[</code><i>method</i>] Which vendor method to use for switching the device.</dt>
-<dd> The possible values for <i>method</i> are <code>csr</code>, <code>csr2</code>, <code>logitech-hdi</code>, <code>dell</code>.</dd>
-<dt><code>--devpath</code></dt>
-<dd> Specifies the device path in /sys</dd>
-<dt><code>--help</code></dt>
-<dd> Gives a list of possible options.</dd></dl>
-<h2>RESOURCES</h2>
-<p> <i><a rel="nofollow" href="http://www.bluez.org">http://www.bluez.org</a></i></p>
-<h2>REPORTING BUGS</h2>
-<p> <i>linux-bluetooth [at] vger.kernel.org</i></p>
-<h2>AUTHOR</h2>
-<p> Marcel Holtmann &lt;marcel [at] holtmann.org&gt;</p>
-<h2>COPYRIGHT</h2>
-<p> Free use of this software is granted under ther terms of the GNU Lesser General Public Licenses (LGPL). </p>
+<p>hid2hci - Bluetooth HID to HCI mode switching utility</p> <h2>SYNOPSIS</h2>
+<pre><code>hid2hci [OPTIONS]</code></pre><h2>DESCRIPTION</h2>
+<p><b><a href="/docs/linux/man/1-hid2hci/">hid2hci</a>(1)</b> is used to set up switch supported Bluetooth devices into the HCI mode and back.</p> <h2>OPTIONS</h2> <dl> 
+<dt><b>--mode=[<i>mode</i>] Sets the mode to the device into. The possible values</b></dt> 
+<dd>for <i>mode</i> are <b>hid</b>, <b>hci</b>.</dd> 
+<dt><b>--method=[<i>method</i>] Which vendor method to use for switching the device.</b></dt> 
+<dd>The possible values for <i>method</i> are <b>csr</b>, <b>csr2</b>, <b>logitech-hdi</b>, <b>dell</b>.</dd>
+</dl><dl> 
+<dt><b>--devpath</b></dt> 
+<dd>Specifies the device path in /sys</dd> 
+<dt><b>--help</b></dt> 
+<dd>Gives a list of possible options.</dd>
+</dl><h2>RESOURCES</h2>
+<p>&lt;http://www.bluez.org&gt;</p> <h2>REPORTING BUGS</h2>
+<p>&lt;linux-bluetooth@vger.kernel.org&gt;</p> <h2>Author</h2>
+<p>Marcel Holtmann &lt;marcel@holtmann.org&gt;</p> <h2>Copyright</h2>
+<p>Free use of this software is granted under the terms of the GNU Lesser General Public Licenses (LGPL).</p>
