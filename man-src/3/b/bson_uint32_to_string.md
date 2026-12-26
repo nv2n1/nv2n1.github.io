@@ -5,37 +5,29 @@ name: "bson_uint32_to_string"
 section: "3"
 letter: "b"
 url: "/docs/linux/man/3-bson_uint32_to_string/"
-description: "bson_uint32_to_string() – Converts value to a string."
+description: "bson_uint32_to_string – Converts value to a string."
 ---
 
-<p> bson_uint32_to_string() &#8211; Converts value to a string.</p>
-<h2>SYNOPSIS</h2>
-<pre><code>
-size_t
-bson_uint32_to_string(uint32_t value,
-                      const char **strptr,
-                      char *str,
-                      size_t size);
-</code></pre>
-<h2>PARAMETERS</h2>
-<dl>
-<dt><code>value</code></dt>
-<dd> A uint32_t.</dd></dl>
-<dl>
-<dt><code>strptr</code></dt>
-<dd> A location for the resulting string pointer.</dd></dl>
-<dl>
-<dt><code>str</code></dt>
-<dd> A location to buffer the string.</dd></dl>
-<dl>
-<dt><code>size</code></dt>
-<dd> A size_t containing the size of <code>str</code> \&amp;.</dd></dl>
-<h2>DESCRIPTION</h2>
-<p> Converts <code>value</code> to a string. </p>
-<p> If <code>value</code> is from 0 to 999, it will use a constant string in the data section of the library. </p>
-<p> If not, a string will be formatted using <code>str</code> and <code><a href="/docs/linux/man/3-snprintf/">snprintf</a>(3)</code> \&amp;. </p>
-<p> <code>strptr</code> will always be set. It will either point to <code>str</code> or a constant string. You will want to use this as your key. </p>
+<pre><code>size_t
+bson_uint32_to_string (uint32_t value,
+                       const char **strptr,
+                       char *str,
+                       size_t size);</code></pre><h2>PARAMETERS</h2> <ul> <li><b>value</b>: A uint32_t.</li> <li><b>strptr</b>: A location for the resulting string pointer.</li> <li><b>str</b>: A location to buffer the string.</li> <li><b>size</b>: A size_t containing the size of <b>str</b>.</li>
+</ul><h2>DESCRIPTION</h2>
+<p>Converts <b>value</b> to a string.</p>
+<p>If <b>value</b> is from 0 to 999, it will use a constant string in the data section of the library.</p>
+<p>If not, a string will be formatted using <b>str</b> and <b>snprintf()</b>.</p>
+<p><b>strptr</b> will always be set. It will either point to <b>str</b> or a constant string. Use this as your key.</p> <h2>ARRAY ELEMENT KEY BUILDING</h2>
+<p>Each element in a BSON array has a monotonic string key like <b>&quot;0&quot;</b>, <b>&quot;1&quot;</b>, etc. This function is optimized for generating such string keys.</p> 
+<pre>char str[16];
+const char *key;
+uint32_t i;
+for (i = 0; i &lt; 10; i++) {
+   bson_uint32_to_string (i, &amp;key, str, sizeof str);
+   printf (&quot;Key: %s\n&quot;, key);
+}
+</pre>
 <h2>RETURNS</h2>
-<p> The number of bytes in the resulting string. </p>
-<h2>COLOPHON</h2>
-<p> This page is part of libbson. Please report any bugs at <a rel="nofollow" href="https://jira.mongodb.org/browse/CDRIVER.">https://jira.mongodb.org/browse/CDRIVER.</a> </p>
+<p>The number of bytes in the resulting string.</p> <h2>Author</h2>
+<p>MongoDB, Inc</p> <h2>Copyright</h2>
+<p>2009-present, MongoDB, Inc.</p>

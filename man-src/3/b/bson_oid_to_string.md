@@ -5,23 +5,12 @@ name: "bson_oid_to_string"
 section: "3"
 letter: "b"
 url: "/docs/linux/man/3-bson_oid_to_string/"
-description: "bson_oid_to_string() – Converts oid into a hex encoded string."
+description: "bson_oid_to_string – Converts oid into a hex encoded string."
 ---
 
-<p> bson_oid_to_string() &#8211; Converts oid into a hex encoded string.</p>
-<h2>SYNOPSIS</h2>
-<pre><code>
-void bson_oid_to_string(const bson_oid_t *oid,
-                        char str[25]);
-</code></pre>
-<h2>PARAMETERS</h2>
-<dl>
-<dt><code>oid</code></dt>
-<dd> A <code>bson_oid_t</code> \&amp;.</dd></dl>
-<dl>
-<dt><code>str</code></dt>
-<dd> A location for the resulting string.</dd></dl>
-<h2>DESCRIPTION</h2>
-<p> Converts <code>oid</code> into a hex encoded string. </p>
-<h2>COLOPHON</h2>
-<p> This page is part of libbson. Please report any bugs at <a rel="nofollow" href="https://jira.mongodb.org/browse/CDRIVER.">https://jira.mongodb.org/browse/CDRIVER.</a> </p>
+<pre><code>void
+bson_oid_to_string (const bson_oid_t *oid, char str[25]);</code></pre><h2>PARAMETERS</h2> <ul> <li><b>oid</b>: A bson_oid_t.</li> <li><b>str</b>: A location for the resulting string.</li>
+</ul><h2>DESCRIPTION</h2>
+<p>Converts <b>oid</b> into a hex encoded string.</p> <h2>Author</h2>
+<p>MongoDB, Inc</p> <h2>Copyright</h2>
+<p>2009-present, MongoDB, Inc.</p>
