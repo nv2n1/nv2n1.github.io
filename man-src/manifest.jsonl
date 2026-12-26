@@ -7213,7 +7213,7 @@
 {"id": 298261, "section": "1", "name": "mgetty_fax", "url": "/docs/linux/man/1-mgetty_fax/", "title": "mgetty_fax(1)", "description": "fax – fax sending and receiving with mgetty+sendfax"}
 {"id": 298262, "section": "1", "name": "mglconv", "url": "/docs/linux/man/1-mglconv/", "title": "mglconv(1)", "description": "mglconv – Execute MathGL scripts to generate graphical output."}
 {"id": 298263, "section": "1", "name": "mglview", "url": "/docs/linux/man/1-mglview/", "title": "mglview(1)", "description": "mglview – Execute MathGL scripts and show in an window"}
-{"id": 298264, "section": "1", "name": "mgrtopbm", "url": "/docs/linux/man/1-mgrtopbm/", "title": "mgrtopbm(1)", "description": "mgrtopbm – convert a MGR bitmap into a portable bitmap"}
+{"id": 298264, "section": "1", "name": "mgrtopbm", "url": "/docs/linux/man/1-mgrtopbm/", "title": "mgrtopbm(1)", "description": "mgrtopbm – convert a MGR bitmap into a PBM image"}
 {"id": 298265, "section": "1", "name": "mh-chart", "url": "/docs/linux/man/1-mh-chart/", "title": "mh-chart(1)", "description": "mh-chart – Chart of nmh Commands"}
 {"id": 298266, "section": "1", "name": "mh-mkstemp", "url": "/docs/linux/man/1-mh-mkstemp/", "title": "mh-mkstemp(1)", "description": "mkstemp – create a temporary file"}
 {"id": 298267, "section": "1", "name": "mha-dbedit", "url": "/docs/linux/man/1-mha-dbedit/", "title": "mha-dbedit(1)", "description": "mha-dbedit – make database edits to a MHonArc archive"}
@@ -7347,7 +7347,7 @@
 {"id": 298395, "section": "1", "name": "mmount", "url": "/docs/linux/man/1-mmount/", "title": "mmount(1)", "description": "mmount – mount an MSDOS disk"}
 {"id": 298396, "section": "1", "name": "mmove", "url": "/docs/linux/man/1-mmove/", "title": "mmove(1)", "description": "mmove – move or rename an MSDOS file or subdirectory"}
 {"id": 298397, "section": "1", "name": "mmpfb", "url": "/docs/linux/man/1-mmpfb/", "title": "mmpfb(1)", "description": "mmpfb – creates single-master fonts from multiple master fonts"}
-{"id": 298398, "section": "1", "name": "mmroff", "url": "/docs/linux/man/1-mmroff/", "title": "mmroff(1)", "description": "mmroff – cross-reference preprocessor for GNU roff mm macro package"}
+{"id": 298398, "section": "1", "name": "mmroff", "url": "/docs/linux/man/1-mmroff/", "title": "mmroff(1)", "description": "mmroff – reference- and PostScript inclusion-handling front end for GNU roff mm macro package"}
 {"id": 298399, "section": "1", "name": "mmstat", "url": "/docs/linux/man/1-mmstat/", "title": "mmstat(1)", "description": "mmstat – Display details about the volume system (partition tables)"}
 {"id": 298400, "section": "1", "name": "mmv", "url": "/docs/linux/man/1-mmv/", "title": "mmv(1)", "description": "mmv – move/copy/append/link multiple files by wildcard patterns"}
 {"id": 298401, "section": "1", "name": "moar", "url": "/docs/linux/man/1-moar/", "title": "moar(1)", "description": ""}
@@ -7584,7 +7584,7 @@
 {"id": 298634, "section": "1", "name": "mtrace", "url": "/docs/linux/man/1-mtrace/", "title": "mtrace(1)", "description": "mtrace – interpret the malloc trace log"}
 {"id": 298635, "section": "1", "name": "mtrancid", "url": "/docs/linux/man/1-mtrancid/", "title": "mtrancid(1)", "description": "rancid – Cisco configuration filter"}
 {"id": 298636, "section": "1", "name": "mtt", "url": "/docs/linux/man/1-mtt/", "title": "mtt(1)", "description": "mtt – teletext browser for X11 and console."}
-{"id": 298637, "section": "1", "name": "mtvtoppm", "url": "/docs/linux/man/1-mtvtoppm/", "title": "mtvtoppm(1)", "description": "mtvtoppm – convert output from the MTV or PRT ray tracers into a portable pixmap"}
+{"id": 298637, "section": "1", "name": "mtvtoppm", "url": "/docs/linux/man/1-mtvtoppm/", "title": "mtvtoppm(1)", "description": "mtvtoppm – convert output from an MTV or PRT ray tracer into a PPM"}
 {"id": 298638, "section": "1", "name": "mtx-babel", "url": "/docs/linux/man/1-mtx-babel/", "title": "mtx-babel(1)", "description": "mtx-babel – Babel Input To UTF Conversion"}
 {"id": 298639, "section": "1", "name": "mtx-base", "url": "/docs/linux/man/1-mtx-base/", "title": "mtx-base(1)", "description": "mtx-base – ConTeXt TDS Management Tool (aka luatools)"}
 {"id": 298640, "section": "1", "name": "mtx-bibtex", "url": "/docs/linux/man/1-mtx-bibtex/", "title": "mtx-bibtex(1)", "description": "mtx-bibtex – bibtex helpers"}
@@ -7777,7 +7777,7 @@
 {"id": 298827, "section": "1", "name": "namei", "url": "/docs/linux/man/1-namei/", "title": "namei(1)", "description": "namei – follow a pathname until a terminal point is found"}
 {"id": 298828, "section": "1", "name": "nano", "url": "/docs/linux/man/1-nano/", "title": "nano(1)", "description": "nano – Nano's ANOther text editor, inspired by Pico"}
 {"id": 298829, "section": "1", "name": "nasl", "url": "/docs/linux/man/1-nasl/", "title": "nasl(1)", "description": "nasl – Nessus Attack Scripting Language"}
-{"id": 298830, "section": "1", "name": "nasm", "url": "/docs/linux/man/1-nasm/", "title": "nasm(1)", "description": "nasm – the Netwide Assembler, a portable 80×86 assembler"}
+{"id": 298830, "section": "1", "name": "nasm", "url": "/docs/linux/man/1-nasm/", "title": "nasm(1)", "description": "nasm – the Netwide Assembler, a portable 80x86 assembler"}
 {"id": 298831, "section": "1", "name": "native2ascii-java-1-6-0-openjdk", "url": "/docs/linux/man/1-native2ascii-java-1-6-0-openjdk/", "title": "native2ascii-java-1-6-0-openjdk(1)", "description": "native2ascii – Native-to-ASCII Converter"}
 {"id": 298832, "section": "1", "name": "native2ascii-java-1-7-0-openjdk-1-7-0-131-2-6-9-0-el7_3-x86_64", "url": "/docs/linux/man/1-native2ascii-java-1-7-0-openjdk-1-7-0-131-2-6-9-0-el7_3-x86_64/", "title": "native2ascii-java-1-7-0-openjdk-1-7-0-131-2-6-9-0-el7_3-x86_64(1)", "description": "native2ascii – Native-to-ASCII Converter"}
 {"id": 298833, "section": "1", "name": "native2ascii-java-1-8-0-openjdk-1-8-0-121-0-b13-el7_3-x86_64-debug", "url": "/docs/linux/man/1-native2ascii-java-1-8-0-openjdk-1-8-0-121-0-b13-el7_3-x86_64-debug/", "title": "native2ascii-java-1-8-0-openjdk-1-8-0-121-0-b13-el7_3-x86_64-debug(1)", "description": "native2ascii – Creates localizable applications by converting a file with characters in any supported character encoding to one with ASCII and/or Unicode escapes or vice versa."}
@@ -7885,7 +7885,7 @@
 {"id": 298935, "section": "1", "name": "ndctl-zero-labels", "url": "/docs/linux/man/1-ndctl-zero-labels/", "title": "ndctl-zero-labels(1)", "description": "ndctl-zero-labels – zero out the label area on a dimm or set of dimms"}
 {"id": 298936, "section": "1", "name": "ndctl", "url": "/docs/linux/man/1-ndctl/", "title": "ndctl(1)", "description": "ndctl – Manage \"libnvdimm\" subsystem devices (Non-volatile Memory)"}
 {"id": 298937, "section": "1", "name": "ndiff", "url": "/docs/linux/man/1-ndiff/", "title": "ndiff(1)", "description": "ndiff – Utility to compare the results of Nmap scans"}
-{"id": 298938, "section": "1", "name": "ndisasm", "url": "/docs/linux/man/1-ndisasm/", "title": "ndisasm(1)", "description": "ndisasm – the Netwide Disassembler, an 80×86 binary file disassembler"}
+{"id": 298938, "section": "1", "name": "ndisasm", "url": "/docs/linux/man/1-ndisasm/", "title": "ndisasm(1)", "description": "ndisasm – the Netwide Disassembler, an 80x86 binary file disassembler"}
 {"id": 298939, "section": "1", "name": "ndmetis", "url": "/docs/linux/man/1-ndmetis/", "title": "ndmetis(1)", "description": "ndmetis – Computes a fill-reducing ordering of the vertices of the graph using multilevel nested dissection."}
 {"id": 298940, "section": "1", "name": "ndrdump", "url": "/docs/linux/man/1-ndrdump/", "title": "ndrdump(1)", "description": "ndrdump – DCE/RPC Packet Parser and Dumper"}
 {"id": 298941, "section": "1", "name": "nearblack", "url": "/docs/linux/man/1-nearblack/", "title": "nearblack(1)", "description": "nearblack – nearblack convert nearly black/white borders to black"}
@@ -7897,7 +7897,7 @@
 {"id": 298947, "section": "1", "name": "nemo", "url": "/docs/linux/man/1-nemo/", "title": "nemo(1)", "description": "nemo – the Cinnamon File Manager"}
 {"id": 298948, "section": "1", "name": "neofetch", "url": "/docs/linux/man/1-neofetch/", "title": "neofetch(1)", "description": "Neofetch – A fast, highly customizable system info script"}
 {"id": 298949, "section": "1", "name": "neon-config", "url": "/docs/linux/man/1-neon-config/", "title": "neon-config(1)", "description": "neon-config – script providing information about installed copy of neon library"}
-{"id": 298950, "section": "1", "name": "neotoppm", "url": "/docs/linux/man/1-neotoppm/", "title": "neotoppm(1)", "description": ""}
+{"id": 298950, "section": "1", "name": "neotoppm", "url": "/docs/linux/man/1-neotoppm/", "title": "neotoppm(1)", "description": "neotoppm – convert an Atari Neochrome .neo into a PPM image"}
 {"id": 298951, "section": "1", "name": "neqn", "url": "/docs/linux/man/1-neqn/", "title": "neqn(1)", "description": "neqn – format equations for ASCII output"}
 {"id": 298952, "section": "1", "name": "nessus-config", "url": "/docs/linux/man/1-nessus-config/", "title": "nessus-config(1)", "description": "nessus-config – displays compiler/linker flags for the Nessus libraries"}
 {"id": 298953, "section": "1", "name": "nessus-fetch", "url": "/docs/linux/man/1-nessus-fetch/", "title": "nessus-fetch(1)", "description": "nessus-fetch – A simple utility to retrieve plugins from www.nessus.org"}
@@ -7915,7 +7915,7 @@
 {"id": 298965, "section": "1", "name": "netkit-ftp", "url": "/docs/linux/man/1-netkit-ftp/", "title": "netkit-ftp(1)", "description": "ftp – Internet file transfer program"}
 {"id": 298966, "section": "1", "name": "netmask", "url": "/docs/linux/man/1-netmask/", "title": "netmask(1)", "description": "netmask – a netmask generation and conversion program"}
 {"id": 298967, "section": "1", "name": "netmonitor", "url": "/docs/linux/man/1-netmonitor/", "title": "netmonitor(1)", "description": "netmonitor – Network Bandwidth Monitor"}
-{"id": 298968, "section": "1", "name": "netpbm", "url": "/docs/linux/man/1-netpbm/", "title": "netpbm(1)", "description": "netpbm – package of graphics manipulation programs and libraries"}
+{"id": 298968, "section": "1", "name": "netpbm", "url": "/docs/linux/man/1-netpbm/", "title": "netpbm(1)", "description": "netpbm – netpbm library overview"}
 {"id": 298969, "section": "1", "name": "netreport", "url": "/docs/linux/man/1-netreport/", "title": "netreport(1)", "description": "netreport – request notification of network interface changes"}
 {"id": 298970, "section": "1", "name": "netstat-nat", "url": "/docs/linux/man/1-netstat-nat/", "title": "netstat-nat(1)", "description": "netstat-nat – Show the natted connections on a linux iptable firewall"}
 {"id": 298971, "section": "1", "name": "netstiff", "url": "/docs/linux/man/1-netstiff/", "title": "netstiff(1)", "description": "netstiff – powerful and easy tool to check for Web and FTP updates"}
@@ -8332,7 +8332,7 @@
 {"id": 299382, "section": "1", "name": "ofm2opl", "url": "/docs/linux/man/1-ofm2opl/", "title": "ofm2opl(1)", "description": "ofm2opl – convert Omega and TeX font-metric files to property-list files"}
 {"id": 299383, "section": "1", "name": "ofxconnect", "url": "/docs/linux/man/1-ofxconnect/", "title": "ofxconnect(1)", "description": "ofxconnect – Create a statement request file"}
 {"id": 299384, "section": "1", "name": "ofxdump", "url": "/docs/linux/man/1-ofxdump/", "title": "ofxdump(1)", "description": "ofxdump – Dump content of OFX files as human-readable text"}
-{"id": 299385, "section": "1", "name": "ogg123", "url": "/docs/linux/man/1-ogg123/", "title": "ogg123(1)", "description": "ogg123 – plays Ogg Vorbis files"}
+{"id": 299385, "section": "1", "name": "ogg123", "url": "/docs/linux/man/1-ogg123/", "title": "ogg123(1)", "description": "ogg123 – plays Ogg, and FLAC files"}
 {"id": 299386, "section": "1", "name": "oggcat", "url": "/docs/linux/man/1-oggcat/", "title": "oggcat(1)", "description": "oggCat – concatenates two ogg video files (.ogv, .ogg or oga)"}
 {"id": 299387, "section": "1", "name": "oggcut", "url": "/docs/linux/man/1-oggcut/", "title": "oggcut(1)", "description": "oggCut – extracts parts of an ogg file (.ogv, .ogg and .oga)"}
 {"id": 299388, "section": "1", "name": "oggjoin", "url": "/docs/linux/man/1-oggjoin/", "title": "oggjoin(1)", "description": "oggJOIN – multiplexes ogg streams (.ogv, .ogg or oga)"}
