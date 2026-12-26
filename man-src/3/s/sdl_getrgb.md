@@ -4,15 +4,30 @@ name: "sdl_getrgb"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-sdl_getrgb/"
-description: "SDL_GetRGB – Get RGB values from a pixel in the specified pixel format."
+description: "SDL_GetRGB – Get RGB values from a pixel in the specified format."
 ---
 
-<p>SDL_GetRGB &#8211; Get RGB values from a pixel in the specified pixel format.</p>
-<h2>Synopsis</h2>
-<p><code>#include &quot;SDL.h&quot; </p>
-<p> void SDL_GetRGB</code>(<code>Uint32 pixel, SDL_PixelFormat *fmt, Uint8 *r, Uint8 *g, Uint8 *b</code>);</p>
-<h2>Description</h2>
-<p>Get RGB component values from a pixel stored in the specified pixel format. </p>
-<p> This function uses the entire 8-bit [0..255] range when converting color components from pixel formats with less than 8-bits per RGB component (e.g., a completely white pixel in 16-bit RGB565 format would return [0xff, 0xff, 0xff] not [0xf8, 0xfc, 0xf8]).</p>
-<h2>See Also</h2>
-<p><i></i><code>SDL_GetRGBA</code>, <i></i><code>SDL_MapRGB</code>, <i></i><code>SDL_MapRGBA</code>, <i></i><code>SDL_PixelFormat</code></p>
+<p>SDL_GetRGB – Get RGB values from a pixel in the specified format.</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;SDL3/SDL_pixels.h&gt;
+void SDL_GetRGB(Uint32 pixelvalue, const SDL_PixelFormatDetails *format, const SDL_Palette *palette, Uint8 *r, Uint8 *g, Uint8 *b);</code></pre><h2>DESCRIPTION</h2>
+<p>This function uses the entire 8-bit [0..255] range when converting color components from pixel formats with less than 8-bits per RGB component (e.g., a completely white pixel in 16-bit RGB565 format would return [0xff, 0xff, 0xff] not [0xf8, 0xfc, 0xf8]).</p>
+ <h2>FUNCTION PARAMETERS</h2>
+<dl> 
+<dt><i>pixelvalue</i></dt> 
+<dd>a pixel value.</dd> 
+<dt><i>format</i></dt> 
+<dd>a pointer to <b>SDL_PixelFormatDetails</b> describing the pixel format.</dd> 
+<dt><i>palette</i></dt> 
+<dd>an optional palette for indexed formats, may be NULL.</dd> 
+<dt><i>r</i></dt> 
+<dd>a pointer filled in with the red component, may be NULL.</dd> 
+<dt><i>g</i></dt> 
+<dd>a pointer filled in with the green component, may be NULL.</dd> 
+<dt><i>b</i></dt> 
+<dd>a pointer filled in with the blue component, may be NULL.</dd>
+</dl> <h2>THREAD SAFETY</h2>
+<p>It is safe to call this function from any thread, as long as the palette is not modified.</p>
+ <h2>AVAILABILITY</h2>
+<p>This function is available since SDL 3.2.0.</p>
+ <h2>SEE ALSO</h2>
+<p><b>SDL_GetPixelFormatDetails</b>(3), <b><a href="/docs/linux/man/3-sdl_getrgba/">SDL_GetRGBA</a></b>(3), <b><a href="/docs/linux/man/3-sdl_maprgb/">SDL_MapRGB</a></b>(3), <b><a href="/docs/linux/man/3-sdl_maprgba/">SDL_MapRGBA</a></b>(3)</p>

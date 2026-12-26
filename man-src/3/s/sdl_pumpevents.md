@@ -4,20 +4,17 @@ name: "sdl_pumpevents"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-sdl_pumpevents/"
-description: "SDL_PumpEvents – Pumps the event loop, gathering events from the input devices."
+description: "SDL_PumpEvents – Pump the event loop, gathering events from the input devices."
 ---
 
-<p>SDL_PumpEvents &#8211; Pumps the event loop, gathering events from the input devices.</p>
-<h2>Synopsis</h2>
-<p><code>#include &quot;SDL.h&quot; </p>
-<p> void SDL_PumpEvents</code>(<code>void</code>);</p>
-<h2>Description</h2>
-<p>Pumps the event loop, gathering events from the input devices. </p>
-<p> <code>SDL_PumpEvents</code> gathers all the pending input information from devices and places it on the event queue. Without calls to <code>SDL_PumpEvents</code> no events would ever be placed on the queue. Often calls the need for <code>SDL_PumpEvents</code> is hidden from the user since <i></i><code>SDL_PollEvent</code> and <i></i><code>SDL_WaitEvent</code> implicitly call <code>SDL_PumpEvents</code>. However, if you are not polling or waiting for events (e.g. your filtering them), then you must call <code>SDL_PumpEvents</code> to force an event queue update. </p>
-<dl COMPACT>
-<dd><code>Note: </dd>
-<p> You can only call this function in the thread that set the video mode.</dl>
-<p> </code></p>
-<h2>See Also</h2>
-<p><i></i><code>SDL_PollEvent</code></p>
-</p>
+<p>SDL_PumpEvents – Pump the event loop, gathering events from the input devices.</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;SDL3/SDL_events.h&gt;
+void SDL_PumpEvents(void);</code></pre><h2>DESCRIPTION</h2>
+<p>This function updates the event queue and internal input device state.</p>
+<p><b>SDL_PumpEvents</b>() gathers all the pending input information from devices and places it in the event queue. Without calls to <b>SDL_PumpEvents</b>() no events would ever be placed on the queue. Often the need for calls to <b>SDL_PumpEvents</b>() is hidden from the user since <b>SDL_PollEvent</b>() and <b>SDL_WaitEvent</b>() implicitly call <b>SDL_PumpEvents</b>(). However, if you are not polling or waiting for events (e.g. you are filtering them), then you must call <b>SDL_PumpEvents</b>() to force an event queue update.</p>
+ <h2>THREAD SAFETY</h2>
+<p>This function should only be called on the main thread.</p>
+ <h2>AVAILABILITY</h2>
+<p>This function is available since SDL 3.2.0.</p>
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/3-sdl_pollevent/">SDL_PollEvent</a></b>(3), <b><a href="/docs/linux/man/3-sdl_waitevent/">SDL_WaitEvent</a></b>(3)</p>

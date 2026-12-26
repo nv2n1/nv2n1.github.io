@@ -4,22 +4,16 @@ name: "sdl_rect"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-sdl_rect/"
-description: "SDL_Rect – Defines a rectangular area"
+description: "SDL_Rect – A rectangle, with the origin at the upper left (using integers)."
 ---
 
-<p>SDL_Rect &#8211; Defines a rectangular area</p>
-<h2>Structure Definition</h2>
-<pre><tt>typedef struct{
- Sint16 x, y;
- Uint16 w, h;
-} SDL_Rect;</tt></pre>
-<h2>Structure Data</h2>
-<dl COMPACT>
-<dt><code>x, y</code></dt>
-<dd>Position of the upper-left corner of the rectangle</dd>
-<dt><code>w, h</code></dt>
-<dd>The width and height of the rectangle</dd></dl>
-<h2>Description</h2>
-<p>A <code>SDL_Rect</code> defines a rectangular area of pixels. It is used by <i></i><code>SDL_BlitSurface</code> to define blitting regions and by several other video functions.</p>
-<h2>See Also</h2>
-<p><i></i><code>SDL_BlitSurface</code>, <i></i><code>SDL_UpdateRect</code></p>
+<p>SDL_Rect – A rectangle, with the origin at the upper left (using integers).</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;SDL3/SDL_rect.h&gt;
+typedef struct SDL_Rect
+{
+    int x, y;
+    int w, h;
+} SDL_Rect;</code></pre><h2>AVAILABILITY</h2>
+<p>This struct is available since SDL 3.2.0.</p>
+ <h2>SEE ALSO</h2>
+<p><b>SDL_RectEmpty</b>(3), <b>SDL_RectsEqual</b>(3), <b>SDL_HasRectIntersection</b>(3), <b>SDL_GetRectIntersection</b>(3), <b>SDL_GetRectAndLineIntersection</b>(3), <b>SDL_GetRectUnion</b>(3), <b>SDL_GetRectEnclosingPoints</b>(3)</p>

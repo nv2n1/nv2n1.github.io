@@ -4,34 +4,35 @@ name: "sdl_loadwav"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-sdl_loadwav/"
-description: "SDL_LoadWAV – Load a WAVE file"
+description: "SDL_LoadWAV – Loads a WAV from a file path."
 ---
 
-<p>SDL_LoadWAV &#8211; Load a WAVE file</p>
-<h2>Synopsis</h2>
-<p><code>#include &quot;SDL.h&quot; </p>
-<p> SDL_AudioSpec *SDL_LoadWAV</code>(<code>const char *file, SDL_AudioSpec *spec, Uint8 **audio_buf, Uint32 *audio_len</code>);</p>
-<h2>Description</h2>
-<p><code>SDL_LoadWAV</code> This function loads a WAVE <code>file</code> into memory. </p>
-<p> If this function succeeds, it returns the given <i></i><code>SDL_AudioSpec</code>, filled with the audio data format of the wave data, and sets <code>audio_buf</code> to a <code>malloc</code>&#8216;d buffer containing the audio data, and sets <code>audio_len</code> to the length of that audio buffer, in bytes. You need to free the audio buffer with <i></i><code>SDL_FreeWAV</code> when you are done with it. </p>
-<p> This function returns <code>NULL</code> and sets the SDL error message if the wave file cannot be opened, uses an unknown data format, or is corrupt. Currently raw, MS-ADPCM and IMA-ADPCM WAVE files are supported.</p>
-<h2>Example</h2>
-<pre><tt>SDL_AudioSpec wav_spec;
-Uint32 wav_length;
-Uint8 *wav_buffer;
-/* Load the WAV */
-if( SDL_LoadWAV(&quot;test.wav&quot;, &amp;wav_spec, &amp;wav_buffer, &amp;wav_length) == NULL ){
- fprintf(stderr, &quot;Could not open test.wav: %s
-&quot;, SDL_GetError());
- exit(-1);
-}
-.
-.
-.
-/* Do stuff with the WAV */
-.
-.
-/* Free It */
-SDL_FreeWAV(wav_buffer);</tt></pre>
-<h2>See Also</h2>
-<p><i></i><code>SDL_AudioSpec</code>, <i></i><code>SDL_OpenAudio</code>, <i></i><code>SDL_FreeWAV</code></p>
+<p>SDL_LoadWAV – Loads a WAV from a file path.</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;SDL3/SDL_audio.h&gt;
+bool SDL_LoadWAV(const char *path, SDL_AudioSpec *spec, Uint8 **audio_buf, Uint32 *audio_len);</code></pre><h2>DESCRIPTION</h2>
+<p>This is a convenience function that is effectively the same as:</p>
+
+<dl> 
+ 
+<dd> <pre>SDL_LoadWAV_IO(SDL_IOFromFile(path, &quot;rb&quot;), true, spec, audio_buf, audio_len);
+    </pre> </dd>
+</dl> <h2>FUNCTION PARAMETERS</h2>
+<dl> 
+<dt><i>path</i></dt> 
+<dd>the file path of the WAV file to open.</dd> 
+<dt><i>spec</i></dt> 
+<dd>a pointer to an <b>SDL_AudioSpec</b> that will be set to the WAVE data's format details on successful return.</dd> 
+<dt><i>audio_buf</i></dt> 
+<dd>a pointer filled with the audio data, allocated by the function.</dd> 
+<dt><i>audio_len</i></dt> 
+<dd>a pointer filled with the length of the audio data buffer in bytes.</dd>
+</dl> <h2>RETURN VALUE</h2>
+<p>Returns true on success. <b>audio_buf</b> will be filled with a pointer to an allocated buffer containing the audio data, and <b>audio_len</b> is filled with the length of that audio buffer in bytes.</p>
+<p>This function returns false if the .WAV file cannot be opened, uses an unknown data format, or is corrupt; call <b>SDL_GetError</b>() for more information.</p>
+<p>When the application is done with the data returned in <b>audio_buf</b>, it should call <b>SDL_free</b>() to dispose of it.</p>
+ <h2>THREAD SAFETY</h2>
+<p>It is safe to call this function from any thread.</p>
+ <h2>AVAILABILITY</h2>
+<p>This function is available since SDL 3.2.0.</p>
+ <h2>SEE ALSO</h2>
+<p><b>SDL_free</b>(3), <b>SDL_LoadWAV_IO</b>(3)</p>
