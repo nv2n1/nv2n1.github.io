@@ -5,7 +5,7 @@ name: "apt-file"
 section: "1"
 letter: "a"
 url: "/docs/linux/man/1-apt-file/"
-description: "apt-file – - APT package searching utility -- command-line interface"
+description: "apt-file – APT package searching utility -- command-line interface"
 ---
 
 <p>apt-file -- APT package searching utility -- command-line interface</p> <h2>SYNOPSIS</h2>
