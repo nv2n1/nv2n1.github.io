@@ -8,52 +8,39 @@ url: "/docs/linux/man/1-sdptool/"
 description: "sdptool – control and interrogate SDP servers"
 ---
 
-<p> sdptool &#8211; control and interrogate SDP servers </p>
-<h2>SYNOPSIS</h2>
-<p> <code>sdptool</code> [<i>OPTIONS</i>] [<i>COMMAND</i> [<i>PARAMETERS</i>]]</p>
-<h2>DESCRIPTION</h2>
-<p> <code><a href="/docs/linux/man/1-sdptool/">sdptool</a>(1)</code> provides the interface for performing SDP queries on Bluetooth devices, and administering a local SDP database.</p>
-<h2>COMMANDS</h2>
-<p> The following commands are available. In all cases <code>bdaddr</code> specifies the device to search or browse. If <i>local</i> is used for <code>bdaddr</code>, then the local SDP database is searched. </p>
-<p> Services are identified and manipulated with a 4-byte <code>record_handle</code> (NOT the service name). To find a service&#8217;s <code>record_handle</code>, look for the &quot;Service RecHandle&quot; line in the <code>search</code> or <code>browse</code> results</p>
-<dl>
-<dt><code>search [--bdaddr bdaddr] [--tree] [--raw] [--xml] service_name</code></dt>
-<dd> Search for services.. </dd>
-<p> Known service names are <code>DID</code>, <code>SP</code>, <code>DUN</code>, <code>LAN</code>, <code>FAX</code>, <code>OPUSH</code>, <code>FTP</code>, <code>HS</code>, <code>HF</code>, <code>HFAG</code>, <code>SAP</code>, <code>NAP</code>, <code>GN</code>, <code>PANU</code>, <code>HCRP</code>, <code>HID</code>, <code>CIP</code>, <code>A2SRC</code>, <code>A2SNK</code>, <code>AVRCT</code>, <code>AVRTG</code>, <code>UDIUE</code>, <code>UDITE</code> and <code>SYNCML</code>.</p>
-<dt><code>browse [--tree] [--raw] [--xml] [bdaddr]</code></dt>
-<dd> Browse all available services on the device specified by a Bluetooth address as a parameter.</dd>
-<dt><code>records [--tree] [--raw] [--xml] bdaddr</code></dt>
-<dd> Retrieve all possible service records.</dd>
-<dt><code>add [ --handle=N --channel=N ]</code></dt>
-<dd> Add a service to the local SDP database. </dd>
-<p> You can specify a handle for this record using the <code>--handle</code> option. </p>
-<p> You can specify a channel to add the service on using the <code>--channel</code> option. </p>
-<p> NOTE: Local adapters configuration will not be updated and this command should be used only for SDP testing.</p>
-<dt><code>del record_handle</code></dt>
-<dd> Remove a service from the local SDP database. </dd>
-<p> NOTE: Local adapters configuration will not be updated and this command should be used only for SDP testing.</p>
-<dt><code>get [--tree] [--raw] [--xml] [--bdaddr bdaddr] record_handle</code></dt>
-<dd> Retrieve a service from the local SDP database.</dd>
-<dt><code>setattr record_handle attrib_id attrib_value</code></dt>
-<dd> Set or add an attribute to an SDP record.</dd>
-<dt><code>setseq record_handle attrib_id attrib_values</code></dt>
-<dd> Set or add an attribute sequence to an SDP record.</dd></dl>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>--help</code></dt>
-<dd> Displays help on using sdptool.</dd></dl>
-<h2>EXAMPLES</h2>
-<pre>
-$ sdptool browse 00:80:98:24:15:6D
+<p>sdptool - control and interrogate SDP servers</p> <h2>SYNOPSIS</h2>
+<pre><code>sdptool [OPTIONS] [COMMAND
+    [PARAMETERS]]</code></pre><h2>DESCRIPTION</h2>
+<p><b><a href="/docs/linux/man/1-sdptool/">sdptool</a>(1)</b> provides the interface for performing SDP queries on Bluetooth devices, and administering a local SDP database.</p> <h2>COMMANDS</h2>
+<p>The following commands are available. In all cases <b>bdaddr</b> specifies the device to search or browse. If <i>local</i> is used for <b>bdaddr</b>, then the local SDP database is searched.</p>
+<p>Services are identified and manipulated with a 4-byte <b>record_handle</b> (NOT the service name). To find a service's <b>record_handle</b>, look for the &quot;Service RecHandle&quot; line in the <b>search</b> or <b>browse</b> results</p> <dl> 
+<dt><b>search [--bdaddr bdaddr] [--tree] [--raw] [--xml] service_name</b></dt> 
+<dd>Search for services.. <p>Known service names are <b>DID</b>, <b>SP</b>, <b>DUN</b>, <b>LAN</b>, <b>FAX</b>, <b>OPUSH</b>, <b>FTP</b>, <b>HS</b>, <b>HF</b>, <b>HFAG</b>, <b>SAP</b>, <b>NAP</b>, <b>GN</b>, <b>PANU</b>, <b>HCRP</b>, <b>HID</b>, <b>CIP</b>, <b>A2SRC</b>, <b>A2SNK</b>, <b>AVRCT</b>, <b>AVRTG</b>, <b>UDIUE</b>, <b>UDITE</b> and <b>SYNCML</b>.</p> </dd> 
+<dt><b>browse [--tree] [--raw] [--xml] [bdaddr]</b></dt> 
+<dd>Browse all available services on the device specified by a Bluetooth address as a parameter.</dd> 
+<dt><b>records [--tree] [--raw] [--xml] bdaddr</b></dt> 
+<dd>Retrieve all possible service records.</dd> 
+<dt><b>add [ --handle=N --channel=N ]</b></dt> 
+<dd>Add a service to the local SDP database. <p>You can specify a handle for this record using the <b>--handle</b> option.</p> <p>You can specify a channel to add the service on using the <b>--channel</b> option.</p> <p>NOTE: Local adapters configuration will not be updated and this command should be used only for SDP testing.</p> </dd> 
+<dt><b>del record_handle</b></dt> 
+<dd>Remove a service from the local SDP database. <p>NOTE: Local adapters configuration will not be updated and this command should be used only for SDP testing.</p> </dd> 
+<dt><b>get [--tree] [--raw] [--xml] [--bdaddr bdaddr] record_handle</b></dt> 
+<dd>Retrieve a service from the local SDP database.</dd> 
+<dt><b>setattr record_handle attrib_id attrib_value</b></dt> 
+<dd>Set or add an attribute to an SDP record.</dd> 
+<dt><b>setseq record_handle attrib_id attrib_values</b></dt> 
+<dd>Set or add an attribute sequence to an SDP record.</dd>
+</dl><h2>OPTIONS</h2> <dl> 
+<dt><b>--help</b></dt> 
+<dd>Displays help on using sdptool.</dd>
+</dl><h2>EXAMPLES</h2> 
+<pre>$ sdptool browse 00:80:98:24:15:6D
 $ sdptool browse local
 $ sdptool add DUN
 $ sdptool del 0x10000
 </pre>
 <h2>RESOURCES</h2>
-<p> <i><a rel="nofollow" href="http://www.bluez.org">http://www.bluez.org</a></i></p>
-<h2>REPORTING BUGS</h2>
-<p> <i>linux-bluetooth [at] vger.kernel.org</i></p>
-<h2>AUTHOR</h2>
-<p> Maxim Krasnyansky &lt;maxk [at] qualcomm.com&gt;, Edd Dumbill &lt;ejad [at] debian.org&gt;</p>
-<h2>COPYRIGHT</h2>
-<p> Free use of this software is granted under ther terms of the GNU Lesser General Public Licenses (LGPL). </p>
+<p>&lt;http://www.bluez.org&gt;</p> <h2>REPORTING BUGS</h2>
+<p>&lt;linux-bluetooth@vger.kernel.org&gt;</p> <h2>Author</h2>
+<p>Maxim Krasnyansky &lt;maxk@qualcomm.com&gt;, Edd Dumbill &lt;ejad@debian.org&gt;</p> <h2>Copyright</h2>
+<p>Free use of this software is granted under the terms of the GNU Lesser General Public Licenses (LGPL).</p>

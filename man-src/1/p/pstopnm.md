@@ -5,66 +5,137 @@ name: "pstopnm"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pstopnm/"
-description: "pstopnm – convert a PostScript file into a portable anymap"
+description: "pstopnm – convert a PostScript file to a PNM image"
 ---
 
-<p> pstopnm &#8211; convert a PostScript file into a portable anymap </p>
-<h2>SYNOPSIS</h2>
-<p> <code>pstopnm</code> [<code>-stdout</code>] [<code>-forceplain</code>] [<code>-help</code>] [<code>-llx</code> <i>s</i>] [<code>-lly</code> <i>s</i>] [<code>-landscape</code>] [<code>-portrait</code>] [<code>-nocrop</code>] [<code>-pbm</code> |<code>-pgm</code> |<code>-ppm</code>] [<code>-urx</code> <i>s</i>] [<code>-ury</code> <i>s</i>] [<code>-verbose</code>] [<code>-xborder</code> <i>n</i>] [<code>-xmax</code> <i>n</i>] [<code>-xsize</code> <i>f</i>] [<code>-yborder</code> <i>f</i>] [<code>-ymax</code> <i>n</i>] [<code>-ysize</code> <i>n</i>] <i>psfile</i>[<i></i><code>.ps</code>]</p>
-<h2>DESCRIPTION</h2>
-<p> Reads a PostScript file as input. Produces PBM, PGM, or PPM files as output. This program simply uses <code>GhostScript</code> to render a PostScript file with its PNM device drivers. If you don&#8217;t have <code>GhostScript</code> installed (invoked by a <code>gs</code> command), or the version you have installed was not built with the relevant PNM device drivers, <code>pstopnm</code> will fail. You can see if you have the proper environment by issuing the command <code>gs --help </code>. If it responds and lists under &quot;Available Devices&quot; <code>pbm</code>, <code>pbmraw</code>, <code>pgm</code>, <code>pgmraw</code>, <code>pnm</code>, <code>pnmraw</code>, <code>ppm</code>, or <code>ppmraw</code>, you&#8217;re in business. </p>
-<p> <code>pstopnm</code> does not use the Netpbm libraries to generate the output files, so may not be entirely consistent with most Netpbm programs. </p>
-<p> <i>psfile</i>[<i></i><code>.ps</code>] is the name of the input file. <code>.pstopnm</code> will add the <code>ps</code> to the end of the name you specify if no file exists by the exact name you specify, but one with added does. Use <code>--</code> to indicate Standard Input. </p>
-<p> If you use the <code>-stdout </code> option, <code>pstopnm</code> outputs images of all the pages as a multi-image file to Standard Output. Otherwise, <code>pstopnm</code> creates one file for each page in the Postscript document. The files are named as follows: If the input file is named <code>psfile.ps</code>, the name of the files will be <code>psfile001.ppm</code>, <code>psfile002.ppm</code>, etc. The filetype suffix is <code>.ppm</code>, <code>.pgm</code>, or <code>.pbm</code>, depending on which kind of output you choose with your invocation options. If the input file name does not end in <code>.ps</code>, the whole file name is used in the output file name. For example, if the input file is named <code>psfile.old</code>, the output file name is <code>psfile.old001.ppm</code>, etc. </p>
-<p> Note that the output file selection is inconsistent with most Netpbm programs, because it does not default to Standard Output. This is for historical reasons, based on the fact that the Netpbm formats did not always provide for a sequence of images in a single file. </p>
-<p> Each output file contains the image of a rectangular part of the page to which it pertains. The selected area will always be centered in the output file, and may have borders around it. The image area to be extracted from the PostScript file and rendered into a portable anymap is defined by four numbers, the lower left corner and the upper right corner x and y coordinates. These coordinates are usually specified by the BoundingBox comment in the PostScript file header, but they can be overridden by the user by specifying one or more of the following options: <code>-llx</code>, <code>-lly</code>, <code>-urx</code>, and <code>-ury</code>. The presence and thickness of a border to be left around the image area is controlled by the use of the options <code>-xborder</code> and <code>-yborder</code>. If <code>pstopnm </code> does not find BoundingBox parameters in the input, and you don&#8217;t specify image area coordinates on the command line, <code>pstopnm</code> uses default values. If your input is from Standard Input, <code>pstopnm</code> does not use the BoundingBox parameters (due to the technical difficulty of extracting that information and still feeding the file to Ghostscript), so you either have to specify the image area coordinates or take the default. </p>
-<p> Unless you specify both output file width and height, via the <code>-xsize </code> and <code>-ysize </code> options, <code>pstopnm </code> maps the document into the output image by preserving its aspect ratio. </p>
-<p> It has been reported that on some Postscript Version 1 input, Ghostscript, and therefore <code>pstopnm</code>, produces no output. To solve this problem, you can convert the file to Postscript Version 3 with the program <code>ps2ps</code>. It is reported that the program <code>pstops</code> does not work. </p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-forceplain</code></dt>
-<dd> forces the output file to be in plain (text) format. Otherwise, it is in raw (binary) format. See <code>pbm</code>(1), etc.</dd>
-<dt><code>-llx </code><i>bx</i></dt>
-<dd> selects <i>bx</i> as the lower left corner x coordinate (in inches).</dd>
-<dt><code>-lly </code><i>by</i></dt>
-<dd> selects <i>by</i> as the lower left corner y coordinate (in inches).</dd>
-<dt><code>-landscape</code></dt>
-<dd> renders the image in landscape mode.</dd>
-<dt><code>-portrait</code></dt>
-<dd> renders the image in portrait mode.</dd>
-<dt><code>-nocrop</code></dt>
-<dd> does not crop the output image dimensions to match the PostScript image area dimensions.</dd>
-<dt><code>-pbm -pgm -ppm</code></dt>
-<dd> selects the format of the output file. By default, all files are rendered as portable pixmaps (ppm format).</dd>
-<dt><code>-stdout</code></dt>
-<dd> causes output to go to Standard Output instead of to regular files, one per page (see description of output files above). Use <code>pnmsplit</code> to extract individual pages from Standard Output.</dd>
-<dt><code>-urx </code><i>tx</i></dt>
-<dd> selects <i>tx</i> as the upper right corner x coordinate (in inches).</dd>
-<dt><code>-ury </code><i>ty</i></dt>
-<dd> selects <i>ty</i> as the upper right corner y coordinate (in inches).</dd>
-<dt><code>-verbose</code></dt>
-<dd> prints processing information to stdout.</dd>
-<dt><code>-xborder </code><i>frac</i></dt>
-<dd> specifies that the border width along the Y axis should be <i>frac</i> times the document width as specified by the bounding box comment in the PostScript file header. The default value is 0.1.</dd>
-<dt><code>-xmax </code><i>xs</i></dt>
-<dd> specifies that the maximum output image width should have a size less or equal to <i>xs</i> pixels (default: 612).</dd>
-<dt><code>-xsize </code><i>xsize</i></dt>
-<dd> specifies that the output image width must be exactly <i>xs</i> pixels.</dd>
-<dt><code>-yborder </code><i>frac</i></dt>
-<dd> specifies that the border width along the X axis should be <i>frac</i> times the document width as specified by the bounding box comment in the PostScript file header. The default value is 0.1.</dd>
-<dt><code>-ymax </code><i>ys</i></dt>
-<dd> specifies that the maximum output image height should have a size less or equal to <i>ys</i> pixels (default: 792).</dd>
-<dt><code>-ysize </code><i>ys</i></dt>
-<dd> specifies that the output image height must be exactly <i>ys</i> pixels. </dd>
+<p>pstopnm – convert a PostScript file to a PNM image</p>
+ <h2>SYNOPSIS</h2>
+<p>pstopnm</p><p>[-stdout]</p><p>[-forceplain]</p><p>[-help]</p><p>[-dpi=dpi]</p><p>[-xsize=pixels] [-ysize=pixels]</p><p>[-xborder=frac] [-yborder=frac] [-landscape]</p><p>[-portrait]</p><p>[-nocrop]</p><p>[-pbm</p><p>|-pgm</p><p>|-ppm]</p><p>[-llx=s] [-lly=s] [-urx=s] [-ury=s]</p><p>[-verbose]</p><p>[-xmax=pixels] [-ymax=pixels]</p><p>[-textalphabits={1,2,4}]</p><p>psfile[.ps]</p><h2>OPTION USAGE</h2>
+<p>Minimum unique abbreviation of option is acceptable. You may use double hyphens instead of single hyphen to denote options. You may use white space in place of the equals sign to separate an option name from its value.</p>
+ <h2>DESCRIPTION</h2>
+<p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
+<p><b>pstopnm</b> reads a PostScript or PDF file as input and produces PBM, PGM, or PPM images as output. This program simply uses GhostScript to render a PostScript file with its PNM device drivers. If you don't have GhostScript installed or the version you have installed was not built with the relevant PNM device drivers, <b>pstopnm</b> will fail. You can see if you have the proper environment by issuing the command gs --help . If it responds and lists under &quot;Available Devices&quot; <b>pbm</b>, <b>pbmraw</b>, <b>pgm</b>, <b>pgmraw</b>, <b>pnm</b>, <b>pnmraw</b>, <b>ppm</b>, or <b>ppmraw</b>, you're in business.</p>
+<p>It's important to understand that <b>pstopnm</b> is a Netpbm image file format converter only in the broadest sense of the word, because Postscript is far from an image file format. What <b>pstopnm</b> really is is a Postscript renderer - an image generator. One place you'll notice the difference is where you expect pstopnm | pnmtops to be idempotent (which is not the case). There are details on this kind of conversion below.</p>
+<p><b>pstopnm</b> uses the value of the <b>GHOSTSCRIPT</b> environment variable as the file name for the Ghostscript program. If <b>GHOSTSCRIPT</b> is not set, <b>pstopnm</b> searches your <b>PATH</b> for a regular file named <b>gs</b>. If it doesn't find one, it assumes Ghostscript is in the file <b>/usr/bin/gs</b>.</p>
+<p><b>pstopnm</b> does not use the Netpbm libraries to generate the output files, so may not be entirely consistent with most Netpbm programs.</p>
+<p><i>psfile</i>[<b>.ps</b>] is the name of the input file. <b>pstopnm</b> will add the <b>ps</b> to the end of the name you specify if no file exists by the exact name you specify, but one with <b>.ps</b>added does. For Standard Input, use <b>-</b> or just don't give any argument.</p>
+<p>If you use the <b>-stdout </b> option or your input is from Standard Input, <b>pstopnm</b> outputs images of all the pages as a multi-image file to Standard Output. Otherwise, <b>pstopnm</b> creates one file for each page in the Postscript input. The files are named as follows: If the input file is named <b>psfile.ps</b>, the name of the files will be <b>psfile001.ppm</b>, <b>psfile002.ppm</b>, etc. The filetype suffix is <b>.ppm</b>, <b>.pgm</b>, or <b>.pbm</b>, depending on which kind of output you choose with your invocation options. If the input file name does not end in <b>.ps</b>, the whole file name is used in the output file name. For example, if the input file is named <b>psfile.old</b>, the output file name is <b>psfile.old001.ppm</b>, etc.</p>
+<p>Note that the output file selection is inconsistent with most Netpbm programs, because it does not default to Standard Output. This is for historical reasons, based on the fact that the Netpbm formats did not always provide for a sequence of images in a single file.</p>
+<p>When your input is from Standard Input, you may feed multiple Encapsulated Postscript documents, one after another, and <b>pstopnm</b> converts every document and places it in the Standard Output stream as an image. But if your input is from a named file, <b>pstopnm</b> expects the file to be an Encapsulated Postscript file, which means it contains only one Enapsulated Postscript document. If the file contains multiple concatenated documents, <b>pstopnm</b> ignores every document but the first. This distinction does not exist for non-EPSF Postscript input - <b>pstopnm</b> generates an output image for each page of the input regardless of whether the input is from Standard Input or from a named file.</p>
+<p>Note that you can generate both kinds of files - concatenated EPSF and multi-page non-EPSF - with <b>pnmtops</b>, selecting with the <b>-setpage</b> option.</p>
+<p>Each output image contains a rectangular area of the page to which it pertains. See the Dimensions section for details on what part of the input image goes into the output image and how big it is in the output and what borders and margins are in the output image.</p>
+<p>It has been reported that on some Postscript Version 1 input, Ghostscript, and therefore <b>pstopnm</b>, produces no output. To solve this problem, you can convert the file to Postscript Version 3 with the program <b>ps2ps</b>. It is reported that the program <b>pstops</b> does not work.</p>
+ <h3>Dimensions</h3>
+<p>This section describes what part of the input image gets used in the output and the dimensions of the output, including borders and background.</p>
+<p>Note that an output image is associated with a single input page.</p>
+<p><b>pstopnm</b> starts by taking a rectangular area from the input page. That is called the subject image.</p>
+<p><b>pstopnm</b> may add borders to the subject image to form what is called the bordered subject image.</p>
+<p><b>pstopnm</b> places the bordered subject image in the center of the output image and clips the edges as necessary to fit the computed output image size.</p>
+<p>The location of the subject image in the Postscript input page is defined by four numbers, the lower left corner and the upper right corner x and y coordinates. These coordinates are usually specified by the BoundingBox DSC statement (a Postscript comment) in the PostScript file, but they can be overridden by the user by specifying one or more of the following options: <b>-llx</b>, <b>-lly</b>, <b>-urx</b>, and <b>-ury</b>.</p>
+<p>The presence and thickness of a border to be added to the subject image to form the bordered subject image is controlled by the options <b>-xborder</b> and <b>-yborder</b>. If <b>pstopnm</b> does not find a BoundingBox statement in the input, and you don't specify image area coordinates on the command line, <b>pstopnm</b> uses default values. If your input is from Standard Input, <b>pstopnm</b> does not use the BoundingBox values (because of the technical difficulty of extracting that information and still feeding the file to Ghostscript), so you either have to specify the image area coordinates or take the default.</p>
+<p>The output image size is a confusing thing. In a Postscript file, things have spatial dimensions. For example, a particular line may be 3 centimeters long. A Postscript printer is supposed to print the line 3 centimeters long, using however many pixels that takes, without regard to how big the sheet of paper on which it is printing is. In a PNM image, by contrast, there is no spatial dimension; there are only pixels. You might have a line that is 100 pixels long, but the PNM image says nothing about how long that line should be on a printed page.</p>
+<p><b>pstopnm</b> fills the role of a Postscript printer. The PNM image is a virtual printed page. <b>pstopnm</b> must determine how many pixels it will use in the output image to represent an inch of input image, which is the &quot;output device resolution.&quot; Think of it as the number of dots per inch the virtual printer prints on the virtual page.</p>
+<p>The simplest thing is for you to tell <b>pstopnm</b> exactly what output device resolution to use, using the <b>-dpi</b> option. If you say for example <b>-dpi=300</b> and the bordered subject image is 2 inches by 3 inches, the PNM output will be 600 pixels by 900 pixels. Using this method, the output device resolution has to be the same in both directions.</p>
+<p>Or you can set the output image dimensions with <b>-xsize</b> and <b>-ysize</b>. For example, if you say <b>-xsize=1200 -ysize=1800</b> and the bordered subject image is 2 inches wide by 3 inches high, the output image is 1200 by 1800 pixels, with each pixel representing 1/600 inch of input image.</p>
+<p>In the unlikely event that you want different output device resolutions in the two directions, you could use <b>-xsize</b> and <b>-ysize</b> to do that. In the above example, if you change <b>-ysize</b> to 900, a pixel still represents 1/600 inch horizontally, but 1/300 inch vertically.</p>
+<p>If you specify one of <b>-xsize</b> and <b>-ysize</b> and not the other, <b>pstopnm</b> defaults the other such that the output device resolution is the same in both directions.</p>
+<p>The &quot;x&quot; and &quot;y&quot; of <b>-xsize</b> and <b>-ysize</b> refer to the image being printed on the page, not the page. So if <b>pstopnm</b> prints it in landscape orientation, &quot;x&quot; would pertain to the vertical direction on the page, i.e. the vertical direction in the output PNM image.</p>
+<p>If you specify neither the output size nor the output device resolution, <b>pstopnm</b> does some weird computation which exists mainly for historical reasons:</p>
+<p>If you specify <b>-nocrop</b>, <b>pstopnm</b> uses the values of <b>-xmax</b> and <b>-ymax</b> for the output image dimensions. These default to 612 and 792 pixels, respectively.</p>
+<p>The final case, the default, is where you don't specify any size or resolution options or <b>-nocrop</b>. This is the most complicated case. In this case, <b>pstopnm</b> first chooses an output device resolution that would generate the number of pixels indicated by <b>-xmax</b> and <b>-ymax</b> from the bordered subject image. Then, based on that resolution, it chooses an output image size that is just large enough to accommodate the subject image (no borders). Remember (above) that <b>pstopnm</b> trims the edges of the bordered subject image to fit the computed output size.</p>
+
+ <h3>Ghostscript Limitations</h3>
+<p>Tests done in 2013 with Ghostscript 8.71 indicate that Ghostscript's <b>pgmraw</b> output driver has some kind of rounding error that causes the pixel values to change slightly, and that means <b>pstopnm</b> generates incorrect output when you have monochrome Postscript input. But with color Postscript input, <b>pstopnm</b> uses Ghostscript's <b>ppmraw</b> output driver and generates correct PPM output.</p>
+
+ <h3>Usage Notes</h3>
+<p>There is some good advice on converting to and from Postscript, in the document <b></b> Postcript File Conversions&quot; (1) by Andrew T. Young.</p>
+<p><b>Reversible Conversion</b></p>
+<p>If you're trying to do the equivalent of the naive pnmtops | pstopnm, the following steps will do it.</p>
+
+<pre>    $ pnmtops -nocenter -equalpixels -dpi 72 -noturn testimg.ppm &gt; testimg.ps
+    $ pstopnm -xborder=0 -yborder=0 -xsize=<i>XSIZE</i> -ysize=<i>YSIZE</i> \
+        -portrait -stdout -quiet testimg.ps &gt;testimg2.ppm
+<i></i>
+</pre>
+<p><i>XSIZE</i> and <i>YSIZE</i> above are the image dimensions, which you can get from testimg.ps like in the following example (the grep, awk and echo commands are just to help demonstrate how the other commands work - you wouldn't use those in a program).</p>
+
+<pre>    $ grep &quot;BoundingBox&quot; testimg.ps
+    %%BoundingBox: 0 0 227 149
+    $ awk  '/%%BoundingBox/ {print $4,$5}' testimg.ps
+     227 149
+ 
+    $ xysize=$(awk  '/%%BoundingBox/ {print &quot;-xsize=&quot;$4,&quot;-ysize=&quot;$5}' testimg.ps)
+    $ echo $xysize
+     -xsize=227 -ysize=149
+    $ pstopnm -xborder=0 -yborder=0 $xysize -portrait ... testimg.ps
+
+</pre>
+<p>Note that Ghostscript bugs can keep this from doing a perfect reversible conversion.</p>
+<p>PDF is a subset of Postscript, so <b>pstopnm</b> can convert from PDF to Netpbm format, but often produces the wrong size image because of <b>pstopnm</b>'s reliance on a BoundingBox DSC statement, which PDF does not have. With pure text PDFs, it works fine. In other cases, you can get better results by converting to general Postscript with the <b>pdf2ps</b> program that comes with Ghostscript. For more information about converting to and from PDF, see <a href="index.html#document">Document/Graphics Software</a> .</p>
+
+ <h2>OPTIONS</h2>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pstopnm</b> recognizes the following command line options:</p>
+
+<dl> 
+<dt><b>-forceplain</b></dt> 
+<dd>forces the output file to be in plain (text) format. Otherwise, it is in raw (binary) format. See <b>pbm</b>(1), etc. Use this instead of the <b>-plain</b> common option if you need plain format output.  </dd> 
+<dt><b>-llx=</b><i>bx</i></dt> 
+<dd>selects <i>bx</i> as the lower left corner x coordinate (in inches) on the Postscript input page of the subject image. See the Dimensions section .  </dd> 
+<dt><b>-lly=</b><i>by</i></dt> 
+<dd>selects <i>by</i> as the lower left corner y coordinate (in inches) on the Postscript input page of the subject image. See the Dimensions section .  </dd> 
+<dt><b>-landscape</b></dt> 
+<dd>renders the image in landscape orientation. <p>If you specify neither <b>-portrait</b> nor <b>-landscape</b>, <b>pstopnm</b> chooses the orientation that best fits the image on the output page.</p> <p>Landscape means printed sideways on the page, not printed the long way. Those are different things if the long edge of the page is the top one.</p>  </dd> 
+<dt><b>-portrait</b></dt> 
+<dd>renders the image in portrait orientation. <p>See <b>-landscape</b>.</p>  </dd> 
+<dt><b>-nocrop</b></dt> 
+<dd>This option causes <b>pstopnm</b> to make the output image exactly the dimensions of the bordered subject image. By default, <b>pstopnm</b> makes the output image the dimensions specified by <b>-xmax</b> and <b>-ymax</b>. See the Dimensions section .  </dd> 
+<dt><b>-pbm</b></dt> 
+ 
+<dt><b>-pgm</b></dt> 
+ 
+<dt><b>-ppm</b></dt> 
+<dd>selects the format of the output file. By default, all files are rendered as PPM.  </dd> 
+<dt><b>-stdout</b></dt> 
+<dd>causes output to go to Standard Output instead of to regular files, one per page (see description of output files above). Use <b>pnmsplit</b> to extract individual pages from Standard Output.  </dd> 
+<dt><b>-urx=</b><i>tx</i></dt> 
+<dd>selects <i>tx</i> as the upper right corner x coordinate (in inches) on the Postscript input page of the subject image. See the Dimensions section .  </dd> 
+<dt><b>-ury=</b><i>ty</i></dt> 
+<dd>selects <i>ty</i> as the upper right corner y coordinate (in inches) on the Postscript input page of the subject image. See the Dimensions section .   </dd> 
+<dt><b>-verbose</b></dt> 
+<dd>prints processing information to stdout.  </dd> 
+<dt><b>-xborder=</b><i>frac</i></dt> 
+<dd>specifies that the left and right borders added to the subject image are to be <i>frac</i> times the subject image width. The default value is 0.1. See the Dimensions section .   </dd> 
+<dt><b>-xmax=</b><i>xmax</i></dt> 
+<dd>specifies that the output image is to be <i>xmax</i> pixels wide. The default is 612. See the Dimensions section .   </dd> 
+<dt><b>-xsize=</b><i>xsize</i></dt> 
+<dd>specifies that the output image is to be <i>xsize</i> pixels wide. See the Dimensions section .  </dd> 
+<dt><b>-yborder=</b><i>frac</i></dt> 
+<dd>specifies that the top and bottom borders added to the subject image are to be <i>frac</i> times the subject image height. The default value is 0.1. See the Dimensions section .   </dd> 
+<dt><b>-ymax=</b><i>ymax</i></dt> 
+<dd>specifies that the output image is to be <i>ymax</i> pixels high. The default is 792. See the Dimensions section .  </dd> 
+<dt><b>-ysize=</b><i>ysize</i></dt> 
+<dd>specifies that the output image is to be <i>ymax</i> pixels high. See the Dimensions section .  </dd> 
+<dt><b>-dpi=</b><i>dpi</i></dt> 
+<dd>specifies the output device resolution, in dots per inch, of the Postscript printer that <b>pstopnm</b> simulates. This is the number of PNM pixels <b>pstopnm</b> generates for each inch of image. See the Dimensions section . <p>This option was new in Netpbm 10.21 (March 2004).</p>  </dd> 
+<dt><b>-textalphabits=</b>{<b>1</b>,<b>2</b>,<b>4</b>}</dt> 
+<dd>This controls subsample antialiasing of text. Antialiasing is a form of smoothing that eliminates jagged edges on characters. Subsample antialiasing is a kind of antialiasing that uses subpixels in a box, and the value of this option is the size of that box. 4 gives you the best looking output, while 1 causes no antialiasing. Smaller numbers make <b>pnmtops</b> use less CPU time. <p>Pstopnm uses Ghostscript's <b>TextAlphaBits</b> parameter for this.</p> <p>The default is 4.</p> <p>This option was new in Netpbm 10.53 (December 2010). Older versions of <b>pstopnm</b> do no antialiasing.</p>     </dd>
+</dl> <h2>LIMITATIONS</h2>
+<p>The program will produce incorrect results with PostScript files that initialize the current transformation matrix. In these cases, page translation and rotation will not have any effect. To render these files, probably the best bet is to use the following options:</p>
+
+<pre>    pstopnm -xborder 0 -yborder 0 -portrait -nocrop file.ps
+</pre>
+<p>Additional options may be needed if the document is supposed to be rendered on a medium different from letter-size paper.</p>
+ <h2>SEE ALSO</h2>
+<p><b>gs</b>, <b><a href="/docs/linux/man/1-pnmtops/">pnmtops</a></b>(1), <b><a href="/docs/linux/man/1-psidtopgm/">psidtopgm</a></b>(1), <b><a href="/docs/linux/man/1-pbmtolps/">pbmtolps</a></b>(1), <b><a href="/docs/linux/man/1-pbmtoepsi/">pbmtoepsi</a></b>(1), <b><a href="/docs/linux/man/1-pnmsplit/">pnmsplit</a></b>(1), <b>pstofits</b></p>
+
+ <h2>COPYRIGHT</h2>
+<p>Copyright (c) 1992 Smithsonian Astrophysical Observatory</p>
+<p>PostScript is a Trademark of Adobe Systems Incorporated.</p>
+
+ <h2>AUTHOR</h2>
+<p>Alberto Accomazzi, WIPL, Center for Astrophysics.</p> <h2>DOCUMENT SOURCE</h2>
+<p>This manual page was generated by the Netpbm tool 'makeman' from HTML source. The master documentation is at</p>
+<dl> 
+ 
+<dd><b>http://netpbm.sourceforge.net/doc/pstopnm.html</b></dd>
 </dl>
-<h2>BUGS</h2>
-<p> The program will produce incorrect results with PostScript files that initialize the current transformation matrix. In these cases, page translation and rotation will not have any effect. To render these files, probably the best bet is to use the following options: </p>
-<p> &nbsp;&nbsp;&nbsp;pstopnm -xborder 0 -yborder 0 -portrait -nocrop file.ps </p>
-<p> Additional options may be needed if the document is supposed to be rendered on a medium different from letter-size paper.</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-gs/">gs</a></code>(1), <code>pstofits</code>(1), <code><a href="/docs/linux/man/1-pnmtops/">pnmtops</a></code>(1), <code><a href="/docs/linux/man/1-psidtopgm/">psidtopgm</a></code>(1), <code><a href="/docs/linux/man/1-pbmtolps/">pbmtolps</a></code>(1), <code><a href="/docs/linux/man/1-pbmtoepsi/">pbmtoepsi</a></code>(1), <code><a href="/docs/linux/man/1-pnmsplit/">pnmsplit</a></code>(1) </p>
-<h2>COPYRIGHT</h2>
-<p> Copyright (c) 1992 Smithsonian Astrophysical Observatory<br/>
- PostScript is a Trademark of Adobe Systems Incorporated.</p>
-<h2>AUTHOR</h2>
-<p> Alberto Accomazzi, WIPL, Center for Astrophysics. </p>

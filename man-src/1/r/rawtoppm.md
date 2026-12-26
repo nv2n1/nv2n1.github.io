@@ -5,25 +5,33 @@ name: "rawtoppm"
 section: "1"
 letter: "r"
 url: "/docs/linux/man/1-rawtoppm/"
-description: "rawtoppm – convert raw RGB bytes into a portable pixmap"
+description: "rawtoppm – convert a stream of raw RGB bytes to a PPM image"
 ---
 
-<p> rawtoppm &#8211; convert raw RGB bytes into a portable pixmap </p>
-<h2>SYNOPSIS</h2>
-<p> <code>rawtoppm</code> [<code>-headerskip</code> <i>N</i>] [<code>-rowskip</code> <i>N</i>] [<code>-rgb</code>|<code>-rbg</code>|<code>-grb</code> |<code>-gbr</code>|<code>-brg</code>|<code>-bgr</code> ] [<code>-interpixel</code>|<code>-interrow</code>] <i>width height</i> [<i>imagedata</i>]</p>
-<h2>DESCRIPTION</h2>
-<p> Reads raw RGB bytes as input. Produces a portable pixmap as output. The input file is just RGB bytes. You have to specify the width and height on the command line, since the program obviously can&#8217;t get them from the file. The maxval is assumed to be 255. If the resulting image is upside down, run it through <code>pnmflip -tb .</code></p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-headerskip</code></dt>
-<dd> If the file has a header, you can use this flag to skip over it.</dd>
-<dt><code>-rowskip</code></dt>
-<dd> If there is padding at the ends of the rows, you can skip it with this flag.</dd>
-<dt><code>-rgb -rbg -grb -gbr -brg -bgr</code></dt>
-<dd> These flags let you specify alternate color orders. The default is <code>-rgb</code>.</dd>
-<dt><code>-interpixel -interrow</code></dt>
-<dd> These flags let you specify how the colors are interleaved. The default is <code>-interpixel</code>, meaning interleaved by pixel. A byte of red, a byte of green, and a byte of blue, or whatever color order you specified. <code>-interrow</code> means interleaved by row &#8211; a row of red, a row of green, a row of blue, assuming standard rgb color order. An <code>-interplane</code> flag &#8211; all the red pixels, then all the green, then all the blue &#8211; would be an obvious extension, but is not implemented. You could get the same effect by splitting the file into three parts (perhaps using <i>dd</i>), turning each part into a PGM file with rawtopgm, and then combining them with rgb3toppm.</dd></dl>
-<h2>SEE ALSO</h2>
-<p> <a href="/docs/linux/man/5-ppm/">ppm</a>(5), <a href="/docs/linux/man/1-rawtopgm/">rawtopgm</a>(1), <a href="/docs/linux/man/1-rgb3toppm/">rgb3toppm</a>(1), <a href="/docs/linux/man/1-pnmflip/">pnmflip</a>(1)</p>
-<h2>AUTHOR</h2>
-<p> Copyright (C) 1991 by Jef Poskanzer. </p>
+<p>rawtoppm – convert a stream of raw RGB bytes to a PPM image</p>
+ <h2>SYNOPSIS</h2>
+<p>rawtoppm</p><p>[-headerskip N]</p><p>[-rowskip N]</p><p>[ -rgb|-rbg|-grb |-gbr|-brg|-bgr ]</p><p>[-interpixel|-interrow] width height</p><p>[imagedata]</p><h2>DESCRIPTION</h2>
+<p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
+<p><b>rawtoppm</b> reads raw RGB bytes as input and produces a PPM image as output. The input file is just RGB bytes. You have to specify the width and height on the command line, since the program obviously can't get them from the file. <b>rawtoppm</b> assumes the maxval of the input samples is 255, and makes the maxval of the output PPM 255.</p>
+<p><b>rawtoppm</b> assumes the pixels come top first in the input stream. If they are actually bottom first, the resulting PPM is upside down, so run it through <b>pamflip -tb</b>.</p>
+ <h2>OPTIONS</h2>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>rawtoppm</b> recognizes the following command line options:</p>
+
+<dl> 
+<dt><b>-headerskip</b></dt> 
+<dd>Skip over this many bytes at the beginning of the input stream. Use this option when the input has some kind of header followed by a raster suitable for <b>rawtoppm</b>.  </dd> 
+<dt><b>-rowskip</b></dt> 
+<dd>Skip this many bytes at the end of each row of the raster. (Some input streams have padding at the end of rows).  </dd> 
+<dt><b>-rgb -rbg -grb -gbr -brg -bgr</b></dt> 
+<dd>This option specifies the order of the color components for each pixel. The default is <b>-rgb</b>.  </dd> 
+<dt><b>-interpixel -interrow</b></dt> 
+<dd>These options specify how the colors are interleaved. The default is <b>-interpixel</b>, meaning interleaved by pixel. A byte of red, a byte of green, and a byte of blue, or whatever color order you specified. <b>-interrow</b> means interleaved by row - a row of red, a row of green, a row of blue, assuming standard rgb color order. An <b>-interplane</b> option - all the red pixels, then all the green, then all the blue - would be an obvious extension, but is not implemented. You could get the same effect by splitting the file into three parts (perhaps using <b>dd</b>), turning each part into a PGM file with <b>rawtopgm</b>, and then combining them with <b>rgb3toppm</b>.    </dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b>ppm</b>(1), <b><a href="/docs/linux/man/1-rawtopgm/">rawtopgm</a></b>(1), <b><a href="/docs/linux/man/1-rgb3toppm/">rgb3toppm</a></b>(1), <b><a href="/docs/linux/man/1-pamflip/">pamflip</a></b>(1)</p>
+ <h2>AUTHOR</h2>
+<p>Copyright (C) 1991 by Jef Poskanzer.</p> <h2>DOCUMENT SOURCE</h2>
+<p>This manual page was generated by the Netpbm tool 'makeman' from HTML source. The master documentation is at</p>
+<dl> 
+ 
+<dd><b>http://netpbm.sourceforge.net/doc/rawtoppm.html</b></dd>
+</dl>

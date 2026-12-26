@@ -8,69 +8,78 @@ url: "/docs/linux/man/1-readmsg/"
 description: "readmsg.mailutils – print messages."
 ---
 
-<p> readmsg.mailutils &#8211; print messages. </p>
-<h2>SYNOPSIS</h2>
-<p> <code>readmsg.mailutils</code> [<i>OPTION</i>&#8230;]</p>
-<h2>DESCRIPTION</h2>
-<p> GNU readmsg <code>&#8212;</code> print messages.</p>
-<dl>
-<dt><code>-a</code>, <code>--[no-]show-all-match</code></dt>
-<dd> print all messages matching pattern, not only the first</dd>
-<dt><code>-d</code>, <code>--debug</code></dt>
-<dd> display debugging information</dd>
-<dt><code>-f</code>, <code>--folder</code>=<i>FOLDER</i></dt>
-<dd> folder to use</dd>
-<dt><code>-h</code>, <code>--[no-]header</code></dt>
-<dd> display entire headers</dd>
-<dt><code>-n</code>, <code>--[no-]no-header</code></dt>
-<dd> exclude all headers</dd>
-<dt><code>-p</code>, <code>--[no-]form-feeds</code></dt>
-<dd> output formfeeds between messages</dd>
-<dt><code>-w</code>, <code>--weedlist</code>=<i>LIST</i></dt>
-<dd> list of header names separated by whitespace or commas</dd>
-<dd> Global debugging settings</dd>
-<dt><code>--debug-level</code>=<i>LEVEL</i></dt>
-<dd> set Mailutils debugging level</dd>
-<dt> <code>--[no-]debug-line-info</code> show source info with debugging messages</dt>
+<p>readmsg.mailutils – print messages.</p> <h2>SYNOPSIS</h2>
+<pre><code>readmsg.mailutils [OPTION...]</code></pre><h2>DESCRIPTION</h2>
+<p>GNU readmsg <b>--</b> print messages.</p>
+<dl> 
+<dt><b>-a</b>, <b>--[no-]show-all-match</b></dt> 
+<dd>print all messages matching pattern, not only the first</dd> 
+<dt><b>-d</b>, <b>--debug</b></dt> 
+<dd>display debugging information</dd> 
+<dt><b>-e</b>, <b>--exact</b></dt> 
+<dd>match exact string (default)</dd> 
+<dt><b>-f</b>, <b>--folder</b>=<i>FOLDER</i></dt> 
+<dd>folder to use</dd> 
+<dt><b>-g</b>, <b>--glob</b></dt> 
+<dd>match using globbing pattern</dd> 
+<dt><b>-h</b>, <b>--[no-]header</b></dt> 
+<dd>display entire headers</dd> 
+<dt><b>-i</b>, <b>--ignorecase</b></dt> 
+<dd>case-insensitive matching</dd> 
+<dt><b>-m</b>, <b>--[no-]mime</b></dt> 
+<dd>decode MIME messages on output</dd> 
+<dt><b>-n</b>, <b>--[no-]no-header</b></dt> 
+<dd>exclude all headers</dd> 
+<dt><b>-p</b>, <b>--[no-]form-feeds</b></dt> 
+<dd>output formfeeds between messages</dd> 
+<dt><b>-r</b>, <b>--regex</b></dt> 
+<dd>match using POSIX regular expressions</dd> 
+<dt><b>-w</b>, <b>--weedlist</b>=<i>LIST</i></dt> 
+<dd>list of header names separated by whitespace or commas</dd>
+<dd>Global debugging settings</dd></dl>
+<dl> 
+<dt><b>--debug-level</b>=<i>LEVEL</i></dt> 
+<dd>set Mailutils debugging level</dd>
+</dl>
+<p><b>--[no-]debug-line-info</b> show source info with debugging messages</p>
+<dl> 
+ 
 <dd>Configuration handling</dd>
-<dt><code>--config-file</code>=<i>FILE</i></dt>
-<dd> load this configuration file; implies <code>--no-config</code></dd>
-<dt><code>--config-lint</code></dt>
-<dd> check configuration file syntax and exit</dd>
-<dt><code>--config-verbose</code></dt>
-<dd> verbosely log parsing of the configuration files</dd>
-<dt><code>--no-config</code></dt>
-<dd> do not load site and user configuration files</dd>
-<dt><code>--no-site-config</code></dt>
-<dd> do not load site-wide configuration file</dd>
-<dt><code>--no-user-config</code></dt>
-<dd> do not load user configuration file</dd>
-<dt><code>--set</code>=<i>PARAM=VALUE</i></dt>
-<dd> set configuration parameter</dd>
-<dd> Informational options</dd>
-<dt><code>--config-help</code></dt>
-<dd> show configuration file summary</dd>
-<dt><code>--show-config-options</code></dt>
-<dd> show compilation options</dd>
-<dt>-?, <code>--help</code></dt>
-<dd> give this help list</dd>
-<dt><code>--usage</code></dt>
-<dd> give a short usage message</dd>
-<dt><code>-V</code>, <code>--version</code></dt>
-<dd> print program version</dd></dl>
-<p> Mandatory or optional arguments to long options are also mandatory or optional for any corresponding short options.</p>
-<h2>REPORTING BUGS</h2>
-<p> Report bugs to &lt;bug-mailutils [at] gnu.org&gt;.<br/>
- GNU Mailutils home page: &lt;<a rel="nofollow" href="http://mailutils.org">http://mailutils.org</a>&gt;<br/>
- General help using GNU software: &lt;<a rel="nofollow" href="http://www.gnu.org/gethelp/">http://www.gnu.org/gethelp/</a>&gt;</p>
-<h2>COPYRIGHT</h2>
-<p> Copyright &#169; 2007-2019 Free Software Foundation, inc. License GPLv3+: GNU GPL version 3 or later &lt;<a rel="nofollow" href="http://gnu.org/licenses/gpl.html">http://gnu.org/licenses/gpl.html</a>&gt;<br/>
- This is free software: you are free to change and redistribute it. There is NO WARRANTY, to the extent permitted by law.</p>
-<h2>SEE ALSO</h2>
-<p> The complete GNU mailutils documentation is maintained as a Texinfo manual. If the <code>mailutils-doc</code> package is installed, the command</p>
-<dl>
-<dd> <code>info mailutils</code></dd></dl>
-<p> should give you access to the complete manual.<br/>
- You can also find this manual online in the GNU mailutils webpage:<br/>
- <a rel="nofollow" href="https://www.gnu.org/software/mailutils/manual/index.html.">https://www.gnu.org/software/mailutils/manual/index.html.</a><br/>
- Please note this manpage was automatically generated by the Debian mailutils packagers. Do not file bugs for its content to the GNU Mailutils upstream authors. </p>
+</dl>
+<dl> 
+<dt><b>--config-file</b>=<i>FILE</i></dt> 
+<dd>load this configuration file; implies <b>--no-config</b></dd> 
+<dt><b>--config-lint</b></dt> 
+<dd>check configuration file syntax and exit</dd> 
+<dt><b>--config-verbose</b></dt> 
+<dd>verbosely log parsing of the configuration files</dd> 
+<dt><b>--no-config</b></dt> 
+<dd>do not load site and user configuration files</dd> 
+<dt><b>--no-site-config</b></dt> 
+<dd>do not load site-wide configuration file</dd> 
+<dt><b>--no-user-config</b></dt> 
+<dd>do not load user configuration file</dd> 
+<dt><b>--set</b>=<i>PARAM=VALUE</i></dt> 
+<dd>set configuration parameter</dd>
+<dd>Informational options</dd></dl>
+<dl> 
+<dt><b>--config-help</b></dt> 
+<dd>show configuration file summary</dd> 
+<dt><b>--show-config-options</b></dt> 
+<dd>show compilation options</dd> 
+<dt>-?, <b>--help</b></dt> 
+<dd>give this help list</dd> 
+<dt><b>--usage</b></dt> 
+<dd>give a short usage message</dd> 
+<dt><b>-V</b>, <b>--version</b></dt> 
+<dd>print program version</dd>
+</dl>
+<p>Mandatory or optional arguments to long options are also mandatory or optional for any corresponding short options.</p> <h2>REPORTING BUGS</h2>
+<p>Report bugs to &lt;bug-mailutils@gnu.org&gt;. <br/> GNU Mailutils home page: &lt;http://mailutils.org&gt; <br/> General help using GNU software: &lt;http://www.gnu.org/gethelp/&gt;</p> <h2>COPYRIGHT</h2>
+<p>Copyright © 2007-2025 Free Software Foundation, inc. License GPLv3+: GNU GPL version 3 or later &lt;http://gnu.org/licenses/gpl.html&gt; <br/> This is free software: you are free to change and redistribute it. There is NO WARRANTY, to the extent permitted by law.</p> <h2>SEE ALSO</h2>
+<p>The complete GNU mailutils documentation is maintained as a Texinfo manual. If the <b>mailutils-doc</b> package is installed, the command</p>
+<dl> 
+ 
+<dd><b>info mailutils</b></dd>
+</dl>
+<p>should give you access to the complete manual. <br/> You can also find this manual online in the GNU mailutils webpage: <br/> https://www.gnu.org/software/mailutils/manual/index.html. <br/> Please note this manpage was automatically generated by the Debian mailutils packagers. Do not file bugs for its content to the GNU Mailutils upstream authors.</p>

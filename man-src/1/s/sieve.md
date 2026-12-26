@@ -8,101 +8,99 @@ url: "/docs/linux/man/1-sieve/"
 description: "sieve – a mail filtering tool."
 ---
 
-<p> sieve &#8211; a mail filtering tool. </p>
-<h2>SYNOPSIS</h2>
-<p> <code>sieve</code> [<i>OPTION</i>&#8230;] <i>SCRIPT</i></p>
-<h2>DESCRIPTION</h2>
-<p> GNU sieve <code>&#8212;</code> a mail filtering tool.</p>
-<dl>
-<dt><code>-c</code>, <code>--[no-]compile-only</code></dt>
-<dd> compile script and exit</dd>
-<dt><code>-D</code>, <code>--dump</code></dt>
-<dd> compile script, dump disassembled sieve code to terminal and exit</dd>
-<dt><code>-d</code>, <code>--debug</code>[=<i>FLAGS</i>]</dt>
-<dd> debug flags (defaults to &quot;TPt&quot;)</dd>
-<dt><code>-E</code>, <code>--[no-]expression</code></dt>
-<dd> treat SCRIPT as Sieve program text</dd>
-<dt><code>-e</code>, <code>--email</code>=<i>ADDRESS</i></dt>
-<dd> override user email address</dd>
-<dt><code>--environment</code>=<i>NAME=VALUE</i></dt>
-<dd> set sieve environment value</dd>
-<dt><code>-f</code>, <code>--mbox-url</code>=<i>MBOX</i></dt>
-<dd> mailbox to sieve (defaults to user&#8217;s mail spool)</dd>
-<dt><code>-k</code>, <code>--[no-]keep-going</code></dt>
-<dd> keep on going if execution fails on a message</dd>
-<dt><code>--line-info</code>=<i>BOOL</i></dt>
-<dd> print source location along with action logs (default)</dd>
-<dt><code>-n</code>, <code>--[no-]dry-run</code>, <code>--no-actions</code></dt>
-<dd> do not execute any actions, just print what would be done</dd>
-<dt><code>--no-program-name</code></dt>
-<dd> do not prefix diagnostic messages with the program name</dd>
-<dt><code>-t</code>, <code>--ticket</code>=<i>TICKET</i></dt>
-<dd> ticket file for user authentication</dd>
-<dt><code>-v</code>, <code>--[no-]verbose</code></dt>
-<dd> log all actions</dd>
-<dt><code>--variable</code>=<i>NAME=VALUE</i></dt>
-<dd> set sieve variable</dd>
-<dd> Global debugging settings</dd>
-<dt><code>--debug-level</code>=<i>LEVEL</i></dt>
-<dd> set Mailutils debugging level</dd>
-<dt> <code>--[no-]debug-line-info</code> show source info with debugging messages</dt>
-<dt><code>--log-facility</code>=<i>FACILITY</i></dt>
-<dd>output logs to syslog FACILITY</dd>
-<dt><code>-M</code>, <code>--mailer</code>=<i>MAILER</i></dt>
-<dd> use specified URL as the default mailer</dd>
-<dd> Sieve options</dd>
-<dt><code>--clear-include-path</code></dt>
-<dd> clear Sieve include path</dd>
-<dt><code>--clear-library-path</code>, <code>--clearpath</code></dt>
-<dd> clear Sieve library path</dd>
-<dt><code>-I</code>, <code>--includedir</code>=<i>DIR</i></dt>
-<dd> append DIR to the list of directories searched for include files</dd>
-<dt><code>-L</code>, <code>--libdir</code>=<i>DIR</i></dt>
-<dd> append DIR to the list of directories searched for library files</dd>
-<dt><code>--libdir-prefix</code>=<i>DIR</i></dt>
-<dd> add DIR to the beginning of the list of directories searched for library files</dd>
-<dd> Configuration handling</dd>
-<dt><code>--config-file</code>=<i>FILE</i></dt>
-<dd> load this configuration file; implies <code>--no-config</code></dd>
-<dt><code>--config-lint</code></dt>
-<dd> check configuration file syntax and exit</dd>
-<dt><code>--config-verbose</code></dt>
-<dd> verbosely log parsing of the configuration files</dd>
-<dt><code>--no-config</code></dt>
-<dd> do not load site and user configuration files</dd>
-<dt><code>--no-site-config</code></dt>
-<dd> do not load site-wide configuration file</dd>
-<dt><code>--no-user-config</code></dt>
-<dd> do not load user configuration file</dd>
-<dt><code>--set</code>=<i>PARAM=VALUE</i></dt>
-<dd> set configuration parameter</dd>
-<dd> Informational options</dd>
-<dt><code>--config-help</code></dt>
-<dd> show configuration file summary</dd>
-<dt><code>--show-config-options</code></dt>
-<dd> show compilation options</dd>
-<dt>-?, <code>--help</code></dt>
-<dd> give this help list</dd>
-<dt><code>--usage</code></dt>
-<dd> give a short usage message</dd>
-<dt><code>-V</code>, <code>--version</code></dt>
-<dd> print program version</dd></dl>
-<p> Mandatory or optional arguments to long options are also mandatory or optional for any corresponding short options. </p>
-<p> Sieve-specific debug levels: </p>
-<p> trace1 &#8211; print parse tree before optimization trace2 &#8211; print parse tree after optimization trace3 &#8211; print parser traces trace4 &#8211; print tests and actions being executed trace9 &#8211; print each Sieve instruction being executed </p>
-<p> Compatibility debug flags: g &#8211; main parser traces T &#8211; mailutils traces (same as <code>--debug-level</code>=<i>sieve</i>.trace0-trace1) P &#8211; network protocols (same as <code>--debug-level</code>=<i>sieve</i>.=prot) t &#8211; sieve trace (same as <code>--debug-level</code>=<i>sieve</i>.=trace4) i &#8211; sieve instructions trace (same as <code>--debug-level</code>=<i>sieve</i>.=trace9)</p>
-<h2>REPORTING BUGS</h2>
-<p> Report bugs to &lt;bug-mailutils [at] gnu.org&gt;.<br/>
- GNU Mailutils home page: &lt;<a rel="nofollow" href="http://mailutils.org">http://mailutils.org</a>&gt;<br/>
- General help using GNU software: &lt;<a rel="nofollow" href="http://www.gnu.org/gethelp/">http://www.gnu.org/gethelp/</a>&gt;</p>
-<h2>COPYRIGHT</h2>
-<p> Copyright &#169; 2007-2019 Free Software Foundation, inc. License GPLv3+: GNU GPL version 3 or later &lt;<a rel="nofollow" href="http://gnu.org/licenses/gpl.html">http://gnu.org/licenses/gpl.html</a>&gt;<br/>
- This is free software: you are free to change and redistribute it. There is NO WARRANTY, to the extent permitted by law.</p>
-<h2>SEE ALSO</h2>
-<p> The complete GNU mailutils documentation is maintained as a Texinfo manual. If the <code>mailutils-doc</code> package is installed, the command</p>
-<dl>
-<dd> <code>info mailutils</code></dd></dl>
-<p> should give you access to the complete manual.<br/>
- You can also find this manual online in the GNU mailutils webpage:<br/>
- <a rel="nofollow" href="https://www.gnu.org/software/mailutils/manual/index.html.">https://www.gnu.org/software/mailutils/manual/index.html.</a><br/>
- Please note this manpage was automatically generated by the Debian mailutils packagers. Do not file bugs for its content to the GNU Mailutils upstream authors. </p>
+<p>sieve – a mail filtering tool.</p> <h2>SYNOPSIS</h2>
+<pre><code>sieve [OPTION...] SCRIPT</code></pre><h2>DESCRIPTION</h2>
+<p>GNU sieve <b>--</b> a mail filtering tool.</p>
+<dl> 
+<dt><b>-c</b>, <b>--[no-]compile-only</b></dt> 
+<dd>compile script and exit</dd> 
+<dt><b>-D</b>, <b>--dump</b></dt> 
+<dd>compile script, dump disassembled sieve code to terminal and exit</dd> 
+<dt><b>-d</b>, <b>--debug</b>[=<i>FLAGS</i>]</dt> 
+<dd>debug flags (defaults to &quot;TPt&quot;)</dd> 
+<dt><b>-E</b>, <b>--[no-]expression</b></dt> 
+<dd>treat SCRIPT as Sieve program text</dd> 
+<dt><b>-e</b>, <b>--email</b>=<i>ADDRESS</i></dt> 
+<dd>override user email address</dd> 
+<dt><b>--environment</b>=<i>NAME=VALUE</i></dt> 
+<dd>set sieve environment value</dd> 
+<dt><b>-f</b>, <b>--mbox-url</b>=<i>MBOX</i></dt> 
+<dd>mailbox to sieve (defaults to user's mail spool)</dd> 
+<dt><b>-k</b>, <b>--[no-]keep-going</b></dt> 
+<dd>keep on going if execution fails on a message</dd> 
+<dt><b>--line-info</b>=<i>BOOL</i></dt> 
+<dd>print source location along with action logs (default)</dd> 
+<dt><b>-n</b>, <b>--[no-]dry-run</b>, <b>--no-actions</b></dt> 
+<dd>do not execute any actions, just print what would be done</dd> 
+<dt><b>--no-program-name</b></dt> 
+<dd>do not prefix diagnostic messages with the program name</dd> 
+<dt><b>-t</b>, <b>--ticket</b>=<i>TICKET</i></dt> 
+<dd>ticket file for user authentication</dd> 
+<dt><b>-v</b>, <b>--[no-]verbose</b></dt> 
+<dd>log all actions</dd> 
+<dt><b>--variable</b>=<i>NAME=VALUE</i></dt> 
+<dd>set sieve variable</dd>
+<dd>Global debugging settings</dd></dl>
+<dl> 
+<dt><b>--debug-level</b>=<i>LEVEL</i></dt> 
+<dd>set Mailutils debugging level</dd>
+</dl>
+<p><b>--[no-]debug-line-info</b> show source info with debugging messages</p>
+<dl> 
+<dt><b>--log-facility</b>=<i>FACILITY</i></dt> 
+<dd>output logs to syslog FACILITY</dd> 
+<dt><b>-M</b>, <b>--mailer</b>=<i>MAILER</i></dt> 
+<dd>use specified URL as the default mailer</dd>
+<dd>Sieve options</dd></dl>
+<dl> 
+<dt><b>--clear-include-path</b></dt> 
+<dd>clear Sieve include path</dd> 
+<dt><b>--clear-library-path</b>, <b>--clearpath</b></dt> 
+<dd>clear Sieve library path</dd> 
+<dt><b>-I</b>, <b>--includedir</b>=<i>DIR</i></dt> 
+<dd>append DIR to the list of directories searched for include files</dd> 
+<dt><b>-L</b>, <b>--libdir</b>=<i>DIR</i></dt> 
+<dd>append DIR to the list of directories searched for library files</dd> 
+<dt><b>--libdir-prefix</b>=<i>DIR</i></dt> 
+<dd>add DIR to the beginning of the list of directories searched for library files</dd>
+<dd>Configuration handling</dd></dl>
+<dl> 
+<dt><b>--config-file</b>=<i>FILE</i></dt> 
+<dd>load this configuration file; implies <b>--no-config</b></dd> 
+<dt><b>--config-lint</b></dt> 
+<dd>check configuration file syntax and exit</dd> 
+<dt><b>--config-verbose</b></dt> 
+<dd>verbosely log parsing of the configuration files</dd> 
+<dt><b>--no-config</b></dt> 
+<dd>do not load site and user configuration files</dd> 
+<dt><b>--no-site-config</b></dt> 
+<dd>do not load site-wide configuration file</dd> 
+<dt><b>--no-user-config</b></dt> 
+<dd>do not load user configuration file</dd> 
+<dt><b>--set</b>=<i>PARAM=VALUE</i></dt> 
+<dd>set configuration parameter</dd>
+<dd>Informational options</dd></dl>
+<dl> 
+<dt><b>--config-help</b></dt> 
+<dd>show configuration file summary</dd> 
+<dt><b>--show-config-options</b></dt> 
+<dd>show compilation options</dd> 
+<dt>-?, <b>--help</b></dt> 
+<dd>give this help list</dd> 
+<dt><b>--usage</b></dt> 
+<dd>give a short usage message</dd> 
+<dt><b>-V</b>, <b>--version</b></dt> 
+<dd>print program version</dd>
+</dl>
+<p>Mandatory or optional arguments to long options are also mandatory or optional for any corresponding short options.</p>
+<p>Sieve-specific debug levels:</p>
+<p>trace1 - print parse tree before optimization trace2 - print parse tree after optimization trace3 - print parser traces trace4 - print tests and actions being executed trace9 - print each Sieve instruction being executed</p>
+<p>Compatibility debug flags: g - main parser traces T - mailutils traces (same as <b>--debug-level</b>=<i>sieve</i>.trace0-trace1) P - network protocols (same as <b>--debug-level</b>=<i>sieve</i>.=prot) t - sieve trace (same as <b>--debug-level</b>=<i>sieve</i>.=trace4) i - sieve instructions trace (same as <b>--debug-level</b>=<i>sieve</i>.=trace9)</p> <h2>REPORTING BUGS</h2>
+<p>Report bugs to &lt;bug-mailutils@gnu.org&gt;. <br/> GNU Mailutils home page: &lt;http://mailutils.org&gt; <br/> General help using GNU software: &lt;http://www.gnu.org/gethelp/&gt;</p> <h2>COPYRIGHT</h2>
+<p>Copyright © 2007-2025 Free Software Foundation, inc. License GPLv3+: GNU GPL version 3 or later &lt;http://gnu.org/licenses/gpl.html&gt; <br/> This is free software: you are free to change and redistribute it. There is NO WARRANTY, to the extent permitted by law.</p> <h2>SEE ALSO</h2>
+<p>The complete GNU mailutils documentation is maintained as a Texinfo manual. If the <b>mailutils-doc</b> package is installed, the command</p>
+<dl> 
+ 
+<dd><b>info mailutils</b></dd>
+</dl>
+<p>should give you access to the complete manual. <br/> You can also find this manual online in the GNU mailutils webpage: <br/> https://www.gnu.org/software/mailutils/manual/index.html. <br/> Please note this manpage was automatically generated by the Debian mailutils packagers. Do not file bugs for its content to the GNU Mailutils upstream authors.</p>
